@@ -2,14 +2,15 @@
  * (h109/director.js `pack`): its plan and save (model.js createH138: a level per work per visit), its acts (acts.js), its world (world.js).
  * The opening (rule 3: where am I): from the Heichal's door westward, the west end where the two parochot will hang and, past it, only
  * black — the room nobody sees; a tap skips it. After work 1 the parochot hang by themselves (a short look, once).
- * THE FINALE IS OPEN (the owner 27.11 11:31 UTC: a crescendo with a flood of dopamine, or straight to the film; a brainstorm first): for
- * now the stage ends on the result card after work 2 — no finale of its own is built until he decides. */
+ * THE FINALE (spec v5, chosen by ירון 28.11 19:43 UTC): after work 2 the result card, then "הנשימה האחרונה" (the player's last deed)
+ * and "המקדש מתעורר" (the gold wave out to the rock, 6.5 s) — finale.js; no cut to the film after it (the camera is already far out). */
 import { h131Card } from '../h131/card.js';
 import { PLAN, LINES, NEXT_STAGE, TITLES, KINDS, LOSS, MUL, createH138, fromOld } from './model.js';
 import { ACTS } from './acts.js';
 import { SH15, initWorld, finalWorld, restWorld, sync as syncWorld } from './world.js';
 import { endRound } from '../h137/pack.js';
 import { BOOK } from '../world/grid.js';
+import { runFinale } from './finale.js';
 
 const B = BOOK.s15;
 const near = (X, on) => { try { if (X.view && X.view.closeCam) X.view.closeCam(!!on, 'h138-film'); } catch (e) { /* */ } };
@@ -53,7 +54,13 @@ async function hungLook(X) {
   try { near(X, true); X.shot([-120, 34, 8], [-138.5, 30, 0], 1.6); try { X.line('שתי הפרוכות נתלות, וביניהן אמה (יומא ה, א)', 3600); } catch (e) { /* */ } await beat(X, 2600); }
   finally { SH15.looking = false; near(X, false); }
 }
+/** the stars of the wave (spec "לפי כוכבים"): the mean of the two works' best and the last breath's (gold 3, good 2, ok 1) */
+export function waveStars(st, grade) {
+  const g = grade === 'gold' ? 3 : grade === 'good' ? 2 : grade === 'ok' ? 1 : null, a = KINDS.map((k) => starsOf(st, k) || 1);
+  if (g) a.push(g); return Math.max(1, Math.min(3, Math.round(a.reduce((s, x) => s + x, 0) / a.length)));
+}
 export function makePack15(env = {}) {
+  const fin = (X, M, only) => runFinale(X, { only, stars: (gr) => waveStars(M.st, gr), total: env.score, G: env.G });
   const RD = endRound();
   const P = {
     time: env,
@@ -83,6 +90,8 @@ export function makePack15(env = {}) {
     before(m, X, M) {
       try { globalThis.__H138_X = X; } catch (e) { /* (the probes) */ }
       const st = M.st;
+      // the finale's own pages (#neshima: the last breath and the wave; #hatzafa: the wave alone, three stars)
+      const only = globalThis.__H138_FIN; if (only && !m && !SH15.finRan) { SH15.finRan = 1; st.intro = 1; return fin(X, M, only).catch((e) => console.warn('[h138] finale', e && e.message)); }
       if (m || st.intro) return null;
       return (async () => {
         st.intro = 1; X.save(); near(X, true);
@@ -95,10 +104,14 @@ export function makePack15(env = {}) {
         near(X, false);
       })();
     },
-    /** the finale is open (see above): the result card only */
+    /** the finale (see above): the result card, the last breath, the Temple awakes; once (a later end only the card) */
     async finale(X) {
       const M = X.M; finalWorld(X);
       const low = await resultCard(M);
+      if (!M.st.finale) {
+        try { await fin(X, M); } catch (e) { console.warn('[h138] finale', e && e.message); }
+        M.st.finale = 1; X.save(); P.film = [];
+      }
       if (low) { P.again = low; try { X.line(`שוב, לשיפור: ${TITLES[low]}. הולכים אל העבודה`, 4000); } catch (e) { /* */ } }
       h131Card(true);
     },

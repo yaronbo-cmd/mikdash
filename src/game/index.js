@@ -258,9 +258,11 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   if (H137_FULL && !H9_ONLY && !H137_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /h137 ──
   // ── h138 ── stage 15 "קודש הקדשים" (build 138): its own page (window.__H138_FULL, or ?stage=15 / #stage=15: a fresh game with stages
-  // 01–14 done, the crews'), each work's own page (#teivah1 … #parochot3); __H138_KEEP keeps the save. (The finale is open: no page.)
+  // 01–14 done, the crews'), each work's own page (#teivah1 … #parochot3), the finale's (#neshima, #hatzafa); __H138_KEEP keeps the save.
   const H138_ONLY = KINDS15.includes(H9_ONLY);
-  const H138_FULL = (() => { try { return !!globalThis.__H138_FULL || /[?&#]stage=15\b/.test(H135_QS); } catch (e) { return false; } })();
+  // (the finale's pages: #neshima — the last breath and the wave; #hatzafa — the wave alone, three stars: a stage-15 page that opens on it)
+  try { const f = /[?&#](neshima|hatzafa)\b/.exec(H135_QS); if (f && !globalThis.__H138_FIN) globalThis.__H138_FIN = f[1]; } catch (e) { /* */ }
+  const H138_FULL = (() => { try { return !!globalThis.__H138_FULL || !!globalThis.__H138_FIN || /[?&#]stage=15\b/.test(H135_QS); } catch (e) { return false; } })();
   const H138_KEEP = (() => { try { return !!globalThis.__H138_KEEP; } catch (e) { return false; } })();
   const H138_ON = H138_FULL || H138_ONLY || H138_KEEP;
   if (H138_FULL && !H9_ONLY && !H138_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
@@ -4097,7 +4099,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!JU && ui.root) juiceMake();
     try { if (H9 && H9.site !== 'kodesh' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'kodesh') return H9;
-    const pack = makePack15({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
+    const pack = makePack15({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); }, score: () => { try { return SCR.get().total | 0; } catch (e) { return 0; } }, G: () => G });   // ── h138 ── (score, G: the finale's counter and its rare ring) ── /h138 ──
     H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h38Done(), pack });
     return H9;

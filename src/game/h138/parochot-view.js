@@ -9,6 +9,7 @@ import * as P from './parochot-model.js';
 
 const MUL = [1, 1, 2, 4];
 export function parochotView(SC, lv, opt = {}) {
+  const mul = MUL[lv] || 1;   // (the finale 'neshima': no level multiplier)
   const { g, hit, loss, bonus, pop, snd, buzz, hand, F } = SC;
   const take = (r) => SC.take(r), sweep = () => SC.sweep();
 
@@ -113,11 +114,12 @@ export function parochotView(SC, lv, opt = {}) {
         const gp = grip(e);
         if (ev.e === 'light') { lights.push({ e: ev.edge, A: Math.min(0.25, ev.A), a: 1 }); }
         if (ev.e === 'pulse') snd('cloth');
-        if (ev.e === 'step') { hit(gp.x, gp.y - 40, ev.grade, MUL[lv]); }
+        if (ev.e === 'step') { hit(gp.x, gp.y - 40, ev.grade, mul); }
         if (ev.e === 'hooked') { snd('cloth'); buzz(30); }
         if (ev.e === 'slip') { pop(gp.x, gp.y - 30, 'הבד עוד נע', '#FFE0A0'); }
-        if (ev.e === 'tear') { snd('tear'); buzz(80); loss(gp.x, gp.y - 50, 20 * MUL[lv], 'קרע בשפה'); }
+        if (ev.e === 'tear') { snd('tear'); buzz(80); loss(gp.x, gp.y - 50, 20 * mul, 'קרע בשפה'); }
         if (ev.e === 'catch') { const at = ev.who === 'H' ? { x: HELP.x, y: HELP.y } : ev.edge === 'S' ? grip('S') : grip('N'); snd(ev.kind === 'catch' ? 'catch' : 'cloth'); if (ev.kind === 'catch') buzz(15); pop(at.x, at.y - 34, ev.kind === 'catch' ? 'נתפס' : ev.kind === 'part' ? 'כמעט' : ev.kind === 'fast' ? 'חזק מדי' : 'חלש מדי', ev.kind === 'catch' ? '#BFF7C0' : '#FFE0A0'); }
+        if (ev.e === 'second' && opt.onCaught && !S.caughtSent) { S.caughtSent = 1; opt.onCaught(S); }   // (the finale: the second catch is the player's last deed)
         if (ev.e === 'to-box') fade = 0.001;
         if (ev.e === 'done') { endT = 0.01; }
         if (opt.onEvent) opt.onEvent(ev, S);
@@ -125,12 +127,18 @@ export function parochotView(SC, lv, opt = {}) {
       if (S.palm && lv === 1 && !S.palmBonus) { S.palmBonus = 1; bonus(ZX(S.palm.z), OUT_Y + 60, 10, 'ריסון'); }
     }
     if (S && S.moving) fade = Math.min(1, S.moving > 3 ? (6 - S.moving) / 2 : S.moving / 2); else if (fade > 0 && !(S && S.moving)) fade = Math.max(0, fade - dt * 1.5);
-    if (endT > 0 && !ended) { endT += dt; if (endT > 2.2) { ended = true; const r = P.result(S, MUL[lv]); if (opt.onEnd) opt.onEnd(r, lv === 3 ? 'האמה שקטה וחשוכה' : lv === 2 ? 'שתי הפרוכות פרופות' : 'הפרוכת פרופה', S); } }
+    if (endT > 0 && !ended) { endT += dt; if (endT > 2.2) { ended = true; const r = P.result(S, mul); if (opt.onEnd) opt.onEnd(r, lv === 3 ? 'האמה שקטה וחשוכה' : lv === 2 ? 'שתי הפרוכות פרופות' : 'הפרוכת פרופה', S); } }
     if (opt.three && S) { try { opt.three.frame(S, { SC, HOOK, grip, dt }); } catch (e) { console.error('[h138] parochot3d', e && e.message); } }
     SC.frameDp(); g.clearRect(-1000, -1000, 3000, 3000);
     if (S) drawScene();
     if (fade > 0) { g.fillStyle = `rgba(0,0,0,${Math.min(1, fade)})`; g.fillRect(-1000, -1000, 3000, 3000); }
     try { globalThis.__P138 = S; } catch (e) { /* */ }
   }
-  return { frame, get S() { return S; }, get ended() { return ended; } };
+  /** the finale after the last catch: the model stops, the 3D holds the still cloths, the box rises by k (0 … 2.9), the screen is clear */
+  function still(dt, k = 0) {
+    if (!S) return; S.moving = k > 0 ? Math.min(2.9, k) : 0; S.pulses.length = 0;
+    if (opt.three) { try { opt.three.frame(S, { SC, HOOK, grip, dt }); } catch (e) { /* */ } }
+    SC.frameDp(); g.clearRect(-1000, -1000, 3000, 3000);
+  }
+  return { frame, still, get S() { return S; }, get ended() { return ended; } };
 }

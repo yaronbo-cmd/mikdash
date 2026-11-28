@@ -12,7 +12,7 @@ export function overlayAct(m, X, viewOf, o = {}) {
   const flawOf = o.flawOf || (() => null);
   function begin() {
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h138-screen';
-    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:55;display:block;background:#000;touch-action:none;pointer-events:auto';
+    cv.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;z-index:55;display:block;background:${o.three ? 'transparent' : '#000'};touch-action:none;pointer-events:auto`;
     document.body.appendChild(cv); A.el = cv;
     A.SC = makeScreen(cv, {
       add(n, why) { if (n > 0) { try { X.bonus(n, 'h138-' + why, ''); } catch (e) { /* */ } } },
@@ -22,8 +22,10 @@ export function overlayAct(m, X, viewOf, o = {}) {
     });
     try { X.kohen(false); } catch (e) { /* */ }
     try { X.line(''); } catch (e) { /* */ }
+    if (o.three) { try { A.three = o.three(X, lv); } catch (e) { console.error('[h138] 3d', e && e.message); A.three = null; } }
     A.view = viewOf(A.SC, lv, {
-      onEnd(r) { if (A.finished) return; A.finished = true; A.res = r; setTimeout(() => { try { X.end({ stars: r.stars, q: r.q, pts: r.pts, perfect: r.perfect, flags: { dmg: r.dmg } }); } catch (e) { /* */ } }, 300); },
+      three: A.three,
+      onEnd(r) { if (A.finished) return; A.finished = true; A.res = r; setTimeout(() => { try { X.end({ stars: r.stars, q: r.q, pts: r.pts, perfect: r.perfect, flags: { dmg: r.dmg }, film: o.film || undefined }); } catch (e) { /* */ } }, 300); },
       onEvent(e) { A.ev.push(e.e); if (A.ev.length > 30) A.ev.shift(); if (o.onEvent) o.onEvent(e); },
     });
   }
@@ -33,7 +35,7 @@ export function overlayAct(m, X, viewOf, o = {}) {
     update(dt) { A.t += dt; try { if (A.view) { const k = Math.min(40, globalThis.__H138_FF | 0 || 1); for (let i = 0; i < k; i++) A.view.frame(dt); } }   /* __H138_FF: the probes' fast-forward (slow headless frames) */ catch (e) { if (!A.errT || A.t - A.errT > 5) { A.errT = A.t; console.error('[h138]', m.k, e && e.message); } } },
     down() {}, move() {}, up() {}, cancel() {},
     wants() { return false; }, holds() { return !!(A.SC && A.SC.F.size); },
-    end() { A.ended = true; try { A.SC && A.SC.dispose(); } catch (e) { /* */ } try { A.el && A.el.remove(); } catch (e) { /* */ } try { X.kohen(true); } catch (e) { /* */ } },
+    end() { A.ended = true; try { A.three && A.three.dispose(); } catch (e) { /* */ } try { A.SC && A.SC.dispose(); } catch (e) { /* */ } try { A.el && A.el.remove(); } catch (e) { /* */ } try { X.kohen(true); } catch (e) { /* */ } },
     at() { return null; },
     dbg() { const S = A.view && A.view.S; return { id: m.id, lv, finished: A.finished, ev: A.ev.slice(-10), k: S && S.k, steps: S && S.steps ? S.steps.map((s) => s.grade[0]).join('') : S && S.grades ? S.grades.join(',') : null }; },
     probe() { return { A, S: A.view && A.view.S }; },

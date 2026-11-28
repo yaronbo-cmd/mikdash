@@ -6,6 +6,7 @@
 import { BOOK } from '../world/grid.js';
 import { overlayAct } from './kit15.js';
 import { teivahView } from './teivah-view.js';
+import { teivah3D } from './teivah3d.js';
 import { parochotView } from './parochot-view.js';
 import { initWorld, frameWorld, SH15 } from './world.js';
 
@@ -16,7 +17,7 @@ export const TEIVAH_ACT = {
   walkLine: () => 'האומן בתיבה: אל הלול שבעלייה, מעל קודש הקדשים',
   stand() { return { x: B.stand.heichal.x + 2, z: 0, face: [-150, 0] }; },
   prepare() {},
-  make: (m, X) => overlayAct(m, X, teivahView, { flawOf: flaw({ 'קמט': 'teivah.crease', 'שריטה': 'teivah.scratch' }) }),
+  make: (m, X) => overlayAct(m, X, teivahView, { three: teivah3D, film: { eye: [-120, 34, 8], aim: [-138.5, 30, 0], secs: 2.6 }, flawOf: flaw({ 'קמט': 'teivah.crease', 'שריטה': 'teivah.scratch' }) }),
 };
 export const PAROCHOT_ACT = {
   icon: '🧵', title: 'להשתיק שתי פרוכות',

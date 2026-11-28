@@ -18,7 +18,7 @@ export function teivahView(SC, lv, opt = {}) {
   const SHUT = { x: O.x - O.r - 10, y: O.y };
   const ROPE = { y1: 30 };
   let S = null, t = 0, fx = [], ended = false, fade = 0, sheen = 0, rise = 0, riseHold = 0, poleY = 0, poleX0 = 0, turn0 = 0, shutV = 0;
-  S = T.enter(T.fresh(lv)); fade = 1;
+  S = T.enter(T.fresh(lv)); fade = 1;   // (with opt.three: the world's camera is the craftsman's eye: teivah3d.js)
   const inZone = (f, z) => f.x >= z.x0 && f.x <= z.x1 && f.y >= z.y0 && f.y <= z.y1;
   SC.fingers((f) => {
     if (!S || ended) return null;
@@ -71,6 +71,7 @@ export function teivahView(SC, lv, opt = {}) {
     g.strokeStyle = '#2A1A0C'; g.lineWidth = 6; g.beginPath(); g.roundRect(O.x - O.r, O.y - O.r, O.r * 2, O.r * 2, 26); g.stroke();
   }
   function drawBox() {
+    if (opt.three) { g.strokeStyle = '#B79A6A'; g.lineWidth = 5; g.beginPath(); g.moveTo(300, 0); g.lineTo(300, 24); g.moveTo(340, 0); g.lineTo(340, 24); g.stroke(); if (riseHold > 0) { g.fillStyle = 'rgba(255,230,170,.6)'; g.fillRect(260, 2, 120 * riseHold, 5); } return; }
     // the box's dark wood, lit faintly from the lul above
     const gr = g.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, '#4A3420'); gr.addColorStop(1, '#1E140A');
     g.fillStyle = gr; g.fillRect(-400, -100, 1440, 560);
@@ -133,7 +134,7 @@ export function teivahView(SC, lv, opt = {}) {
         if (opt.onEvent) opt.onEvent(e, S);
         if (e.e === 'snap') { snd('snap'); buzz(20); }
         if (e.e === 'station') { hit(O.x, O.y - 40, e.grade, MUL[lv]); sheen = 0.01; }
-        if (e.e === 'next') { fade = 1; B = bands(S.k); shutV = 0; S.shutter = 0; }
+        if (e.e === 'next') { fade = opt.three ? 0 : 1; B = bands(S.k); shutV = 0; S.shutter = 0; }
         if (e.e === 'rise') { rise = 0.01; }
       }
     }
@@ -141,7 +142,8 @@ export function teivahView(SC, lv, opt = {}) {
     if (fade > 0) fade = Math.max(0, fade - dt * 1.2);
     if (rise > 0 && !ended) { rise += dt * 0.6; if (rise >= 1) { ended = true; const r = T.result(S, MUL[lv]); if (opt.onEnd) opt.onEnd(r, S.early ? 'עלית לפני הזמן' : 'מתקנין מה שצריך בלבד, ועולין', S); } }
     SC.frameDp(); g.clearRect(-1000, -1000, 3000, 3000);
-    drawBox(); if (S) { const vc = T.viewC(S); drawOpening(vc); drawHandle(); drawPole(); }
+    if (opt.three && S) { try { opt.three.frame(S, { br: sheen > 0 ? 0 : remaining(), sheen, dt }); } catch (e) { console.error('[h138] teivah3d', e && e.message); } }
+    drawBox(); if (S) { const vc = T.viewC(S); if (!opt.three) drawOpening(vc); drawHandle(); drawPole(); }
     if (S && S.nDrags === 0) hand(true, (HANDLE.x0 + HANDLE.x1) / 2, HANDLE.y - 46, t);
     if (fade > 0 || rise > 0) { g.fillStyle = rise > 0 ? `rgba(255,248,228,${Math.min(1, rise)})` : `rgba(0,0,0,${fade})`; g.fillRect(-1000, -1000, 3000, 3000); }
     try { globalThis.__T138 = S; } catch (e) { /* */ }

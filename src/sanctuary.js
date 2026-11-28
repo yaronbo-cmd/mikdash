@@ -1250,7 +1250,8 @@ export function createSanctuary(ctx) {
     S.fovK = ap(S.fovK || 0, inR || inUlam(p) ? 1 : 0, 2.5);
     if (inR && controls && controls.autoRotate) controls.autoRotate = false;
     if ((inR || inUlam(p)) && !S.savedCtl) setControlsInside(true);
-    if (inR && !walk && !tween && controls) {
+    // ── build 138 ── (stage 15's box: the craftsman's eye is lowered into the Holy of Holies by the act itself — no clamp while it holds it) ── /build 138 ──
+    if (inR && !walk && !tween && controls && !globalThis.__H138_EYE) {
       const t = controls.target;
       if (!(inHeichalRoom(t) || inDoorway(t) || inUlam(t))) { setControlsInside(false); }
       else { p.x = clamp(p.x, S.room === 'kodesh' ? K.x0 + 0.5 : PL.AMAH_TRAKSIN.x1 + 0.4, H.x1 + 5.5); p.z = clamp(p.z, -9.5, 9.5); p.y = clamp(p.y, FLOOR + 0.8, WALL - 1); }

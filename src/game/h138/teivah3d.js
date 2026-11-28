@@ -34,7 +34,7 @@ export function teivah3D(X, lv) {
   const M = {
     board: basic({ map: wood, side: THREE.DoubleSide }), frame: basic({ color: '#2A1A0C' }), slot: basic({ color: '#0E0804' }),
     black: basic({ color: '#000000', side: THREE.DoubleSide }), sheet: basic({ color: '#B98A2C', side: THREE.DoubleSide }),
-    side: basic({ color: '#8C6620', side: THREE.DoubleSide }), tip: basic({ color: '#D9C09A' }), rod: basic({ color: '#4A3420' }), shut: basic({ color: '#5B3F22', side: THREE.DoubleSide }),
+    side: basic({ color: '#8C6620', side: THREE.DoubleSide }), tip: basic({ color: '#D9C09A' }), rod: basic({ color: '#4A3420', transparent: true, opacity: 0.55 }), shut: basic({ color: '#5B3F22', side: THREE.DoubleSide }),
   };
   // (the frame's OutputPass tone-maps everything and the Heichal's eye adapts — exposure 0.76: the painted colours get a gain to read as
   // on the prototype; measured in the game, 28.11)

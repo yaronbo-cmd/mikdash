@@ -53,16 +53,16 @@ export function parochot3D(X, lv) {
   // the cut's dark edge along each top (the section line)
   const hem = (s) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NZ + 1) * 3), 3)); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: '#1A1008', toneMapped: false, fog: false })); l.frustumCulled = false; root.add(l); return l; };
   const hemO = hem(outer), hemI = hem(inner);
-  function shape(s, sgn, hemL, S) {
+  function shape(s, sgn, hemL, S, amp = AMP) {
     const pos = s.g.attributes.position, col = s.g.attributes.color, n = pos.count, hp = hemL.geometry.attributes.position;
     for (let i = 0; i < n; i++) {
       const z = pos.getZ(i), u = P.uAt(S, z), du = (P.uAt(S, z + 0.12) - P.uAt(S, z - 0.12)) / 0.24;
-      pos.setX(i, s.x0 + sgn * u * AMP);
+      pos.setX(i, s.x0 + sgn * u * amp);
       const sh = Math.max(-0.6, Math.min(0.5, -du * sgn * 1.4)), top = pos.getY(i) > s.y1 - 0.01 ? 0.45 : 1, k = (1 + sh) * top;   // (the cut's edge reads dark)
       col.setXYZ(i, k, k, k);
     }
     pos.needsUpdate = true; col.needsUpdate = true;
-    for (let i = 0; i <= NZ; i++) { const z = PO.z0 + (PO.z1 - PO.z0) * i / NZ; hp.setXYZ(i, s.x0 + sgn * P.uAt(S, z) * AMP, s.y1 + 0.02, z); }
+    for (let i = 0; i <= NZ; i++) { const z = PO.z0 + (PO.z1 - PO.z0) * i / NZ; hp.setXYZ(i, s.x0 + sgn * P.uAt(S, z) * amp, s.y1 + 0.02, z); }
     hp.needsUpdate = true;
   }
   // ── the folds (the end strip doubled back over the face) and the clasps
@@ -100,7 +100,7 @@ export function parochot3D(X, lv) {
     frame(S, info) {
       if (!S) return;
       if (cam.fov !== fov0) { /* (the act keeps the game's lens) */ }
-      shape(outer, 1, hemO, S); shape(inner, -1, hemI, S);
+      shape(outer, 1, hemO, S); shape(inner, -1, hemI, S, 0.9);   // (the inner bulges toward the void only 0.9 × u: it never enters the black block behind it)
       const SC = info.SC;
       for (const e of ['S', 'N']) {
         const d = S.edges[e], s = e === 'S' ? outer : inner, sgn = 1, xf = s.x0 + 0.06,   // (both folds lie on the face toward the Heichal)

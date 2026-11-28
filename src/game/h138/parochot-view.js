@@ -12,10 +12,20 @@ export function parochotView(SC, lv, opt = {}) {
   const { g, hit, loss, bonus, pop, snd, buzz, hand, F } = SC;
   const take = (r) => SC.take(r), sweep = () => SC.sweep();
 
-  const ZX = (z) => 320 - z * 25.6, XZ = (x) => (320 - x) / 25.6, UY = 76.8;
-  const IN_Y = 118, OUT_Y = 196, OUT_B = 340;
+  let ZX = (z) => 320 - z * 25.6, XZ = (x) => (320 - x) / 25.6;
+  const UY = 76.8;
+  let IN_Y = 118, OUT_Y = 196;
+  const OUT_B = 340;
   const REST = { S: { x: 72, y: 250 }, N: { x: 566, y: IN_Y } };
   const HOOK = { S: { x: 72 + P.PV.FOLD + 10, y: 250 + P.PV.HOOK_Y }, N: { x: 566 - P.PV.FOLD - 10, y: IN_Y + P.PV.HOOK_Y } };
+  // (opt.three: the world's camera draws the section — parochot3d.js; the rest points, the tops and ZX / XZ come from its projection)
+  function relayout() {
+    if (!opt.three) return; let L = null; try { L = opt.three.layout(SC); } catch (e) { L = null; } if (!L) return;
+    ZX = L.ZX; XZ = L.XZ; IN_Y = L.IN_Y; OUT_Y = L.OUT_Y;
+    for (const e of ['S', 'N']) { REST[e].x = L.REST[e].x; REST[e].y = L.REST[e].y; }
+    HOOK.S.x = REST.S.x + P.PV.FOLD + 10; HOOK.S.y = REST.S.y + P.PV.HOOK_Y; HOOK.N.x = REST.N.x - P.PV.FOLD - 10; HOOK.N.y = REST.N.y + P.PV.HOOK_Y;
+  }
+  let laidT = 0;
   const HELP = { x: 548, y: 262 };
   let S = null, t = 0, ended = false, fade = 0, endT = 0, words = '';
   S = P.fresh(lv); fade = 1;
@@ -37,21 +47,21 @@ export function parochotView(SC, lv, opt = {}) {
   function u(z) { return P.uAt(S, z); }
   function drawScene() {
     // the void (never drawn: black), the amah's floor, the Heichal's side (dim gold light)
-    g.fillStyle = '#000'; g.fillRect(-1000, -1000, 3000, 3000);
+    if (!opt.three) { g.fillStyle = '#000'; g.fillRect(-1000, -1000, 3000, 3000);
     const hg = g.createLinearGradient(0, OUT_Y, 0, 400); hg.addColorStop(0, '#3A2C18'); hg.addColorStop(1, '#6E5630'); g.fillStyle = hg; g.fillRect(-1000, OUT_Y, 3000, 1000);
-    g.fillStyle = '#120D08'; g.fillRect(ZX(10), IN_Y, ZX(-10) - ZX(10), OUT_Y - IN_Y);
+    g.fillStyle = '#120D08'; g.fillRect(ZX(10), IN_Y, ZX(-10) - ZX(10), OUT_Y - IN_Y); }
     // the light seams on the floor (a free edge lifted)
     for (let i = lights.length - 1; i >= 0; i--) { const L = lights[i]; L.a -= 1 / 60 / 1.1; if (L.a <= 0) { lights.splice(i, 1); continue; } const x = ZX(L.e === 'S' ? 10 : -10), w = 150 * L.A / 0.25; const gr = g.createLinearGradient(x, 0, x + (L.e === 'S' ? w : -w), 0); gr.addColorStop(0, `rgba(255,236,170,${0.85 * L.a})`); gr.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = gr; g.fillRect(Math.min(x, x + (L.e === 'S' ? w : -w)), IN_Y + 8, w, OUT_Y - IN_Y - 16); }
     // the walls at the two ends
-    g.fillStyle = '#8E8070'; g.fillRect(-1000, 60, 1000 + ZX(10), 400); g.fillRect(ZX(-10), 60, 1000, 400);
+    if (!opt.three) { g.fillStyle = '#8E8070'; g.fillRect(-1000, 60, 1000 + ZX(10), 400); g.fillRect(ZX(-10), 60, 1000, 400); }
     // the palm (level 2): a translucent hand on the cloth
     if (S.palm) { const x = ZX(S.palm.z), y = S.phase === 'heichal' ? OUT_Y + 40 : IN_Y - 4; g.fillStyle = 'rgba(127,216,255,.35)'; g.beginPath(); g.ellipse(x, y, 18, 24, 0, 0, 7); g.fill(); }
     // the inner: a heavy line, bulging toward the void (up)
-    cloth(IN_Y, -1, 14, ['#26346A', '#4E2752', '#74222A', '#A9A291']);
+    if (!opt.three) cloth(IN_Y, -1, 14, ['#26346A', '#4E2752', '#74222A', '#A9A291']);
     // the outer: a hanging face seen from the Heichal, its top bulging toward us (down)
-    cloth(OUT_Y, 1, OUT_B - OUT_Y, ['#26346A', '#4E2752', '#74222A', '#A9A291']);
+    if (!opt.three) cloth(OUT_Y, 1, OUT_B - OUT_Y, ['#26346A', '#4E2752', '#74222A', '#A9A291']);
     // the folds and the hooks
-    for (const e of ['S', 'N']) {
+    for (const e of (opt.three ? [] : ['S', 'N'])) {
       const d = S.edges[e], h = HOOK[e], r = REST[e], dir = e === 'S' ? 1 : -1;
       g.fillStyle = '#E8C04A'; g.strokeStyle = '#6A4A10'; g.lineWidth = 2; g.beginPath(); g.arc(h.x, h.y, 7, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(h.x, h.y + (e === 'S' ? 26 : -26)); g.stroke();
       if (d.fold > 0.01 || d.hooked) {
@@ -64,7 +74,7 @@ export function parochotView(SC, lv, opt = {}) {
       }
     }
     // the box at the north end (the narrow teivah let down through the lul)
-    if (S.phase === 'teivah' || (S.moving && S.moving < 3)) { const bx = ZX(-9.3), by = S.moving ? 40 + (3 - S.moving) * 20 : 100; g.strokeStyle = '#B79A6A'; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, -100); g.lineTo(bx, by - 30); g.stroke(); g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.beginPath(); g.roundRect(bx - 16, by - 30, 32, 70, 4); g.fill(); g.stroke(); }
+    if (!opt.three && (S.phase === 'teivah' || (S.moving && S.moving < 3))) { const bx = ZX(-9.3), by = S.moving ? 40 + (3 - S.moving) * 20 : 100; g.strokeStyle = '#B79A6A'; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, -100); g.lineTo(bx, by - 30); g.stroke(); g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.beginPath(); g.roundRect(bx - 16, by - 30, 32, 70, 4); g.fill(); g.stroke(); }
     // the grips (the work edge pulses until the first pull), the helper's place in the box
     const e = S.phase === 'heichal' ? 'S' : 'N';
     if (!S.moving) {
@@ -90,6 +100,7 @@ export function parochotView(SC, lv, opt = {}) {
   }
   function frame(dt) {
     dt = Math.min(0.033, dt); t += dt;
+    if (opt.three) { laidT -= dt; if (laidT <= 0) { laidT = 0.5; relayout(); } }
     if (S && !ended) {
       const e = S.phase === 'heichal' ? 'S' : 'N';
       const wf = take('work'), hf = take('help'); sweep();
@@ -115,6 +126,7 @@ export function parochotView(SC, lv, opt = {}) {
     }
     if (S && S.moving) fade = Math.min(1, S.moving > 3 ? (6 - S.moving) / 2 : S.moving / 2); else if (fade > 0 && !(S && S.moving)) fade = Math.max(0, fade - dt * 1.5);
     if (endT > 0 && !ended) { endT += dt; if (endT > 2.2) { ended = true; const r = P.result(S, MUL[lv]); if (opt.onEnd) opt.onEnd(r, lv === 3 ? 'האמה שקטה וחשוכה' : lv === 2 ? 'שתי הפרוכות פרופות' : 'הפרוכת פרופה', S); } }
+    if (opt.three && S) { try { opt.three.frame(S, { SC, HOOK, grip, dt }); } catch (e) { console.error('[h138] parochot3d', e && e.message); } }
     SC.frameDp(); g.clearRect(-1000, -1000, 3000, 3000);
     if (S) drawScene();
     if (fade > 0) { g.fillStyle = `rgba(0,0,0,${Math.min(1, fade)})`; g.fillRect(-1000, -1000, 3000, 3000); }

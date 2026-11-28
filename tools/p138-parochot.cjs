@@ -17,7 +17,9 @@ module.exports = async ({ pg, st, shot, log, wait, unmodal }) => {
   const s1 = await S();
   if (!s1.done && !process.env.FULL) {
     // fast-forward: the real fold was checked above; close the remaining steps in the model so the act reaches its end
-    await pg.evaluate(() => { const S = globalThis.__P138; S.edges.S.hooked = true; S.edges.N.hooked = true; S.moving = 0; S.ph = S.P.phases.length - 1; S.phase = S.P.phases[S.ph]; S.step = null; });
+    await pg.evaluate(() => { const S = globalThis.__P138; S.edges.S.hooked = true; S.edges.N.hooked = true; S.moving = 0; S.ph = S.P.phases.length - 1; S.phase = S.P.phases[S.ph]; });
+    await wait(2500); await shot('ff-phase');
+    await pg.evaluate(() => { globalThis.__P138.step = null; });
   } else if (!s1.done) {
     for (let i = 0; i < 30; i++) { const s = await S(); if (s.ph === 'teivah' && !s.mv) break; await wait(500); }
     await calm();

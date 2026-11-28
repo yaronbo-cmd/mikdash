@@ -7,6 +7,7 @@ import { BOOK } from '../world/grid.js';
 import { overlayAct } from './kit15.js';
 import { teivahView } from './teivah-view.js';
 import { teivah3D } from './teivah3d.js';
+import { parochot3D } from './parochot3d.js';
 import { parochotView } from './parochot-view.js';
 import { initWorld, frameWorld, SH15 } from './world.js';
 
@@ -24,7 +25,7 @@ export const PAROCHOT_ACT = {
   walkLine: () => 'שתי הפרוכות: אל הכותל הדרומי, מול הפרוכת החיצונה',
   stand() { return { x: B.stand.heichal.x, z: B.stand.heichal.z, face: [-150, B.stand.heichal.z] }; },
   prepare() {},
-  make: (m, X) => overlayAct(m, X, parochotView, { flawOf: flaw({ 'קרע': 'parochot.tear' }) }),
+  make: (m, X) => overlayAct(m, X, parochotView, { three: parochot3D, film: { eye: [-120, 34, 8], aim: [-138.5, 30, 0], secs: 2.6 }, flawOf: flaw({ 'קרע': 'parochot.tear' }) }),
 };
 export const ACTS = {
   teivah: TEIVAH_ACT,

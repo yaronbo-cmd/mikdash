@@ -28,7 +28,7 @@ function boxAt(X, mat, x0, y0, z0, x1, y1, z1, D, name) {
 }
 export function sync(X, M) {
   if (!SH15.g || !M) return;
-  const st = M.st, key = JSON.stringify([st.done, st.crews, st.hung, (st.flaws || []).length]);
+  const st = M.st, key = JSON.stringify([st.done, st.crews, st.hung, (st.flaws || []).length, !!SH15.hideCloth]);
   if (key === SH15.key) return; SH15.key = key;
   const D = SH15.g, Mt = mats(X); clear(D);
   // the void: never drawn (a flat black block inside KODESH, just short of the inner parochet)
@@ -37,6 +37,7 @@ export function sync(X, M) {
   const PS = B.aliyah.pispasin; boxAt(X, Mt.stone, PS.x0, PS.y - 0.02, PS.z0, PS.x1, PS.y + 0.06, PS.z1, D, 'h138-pispasin');
   for (const L of Object.values(B.aliyah.lul)) boxAt(X, Mt.wood, L.x - L.w / 2, B.aliyah.y, L.z - L.w / 2, L.x + L.w / 2, B.aliyah.y + 0.08, L.z + L.w / 2, D, 'h138-lul');
   if (!(st.hung || M.hungWanted())) return;
+  if (SH15.hideCloth) return;   // (work 2 draws its own cut cloths while it runs: parochot3d.js)
   const PO = B.parochet.outer, PI = B.parochet.inner, th = B.parochet.thick, done2 = M.built('parochot');
   // the two parochot: open (folded into the hook) at opposite ends once work 2 is done — the outer from the south, the inner from the north
   const gap = done2 ? 1.6 : 0;

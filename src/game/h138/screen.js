@@ -55,7 +55,7 @@ export function makeScreen(cv, sink = {}) {
   cv.style.touchAction = 'none';
   cv.addEventListener('pointerdown', dn); cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('contextmenu', ctx);
   return {
-    g, V, frameDp, toDp, pop, hit, loss, bonus, snd, buzz, hand, F,
+    g, V, frameDp, toDp, toPx, pop, hit, loss, bonus, snd, buzz, hand, F,
     fingers(fn) { claim = fn; },
     take(role) { for (const f of F.values()) if (f.role === role) { const o = { ...f }; f.dx = 0; f.dy = 0; return o; } return null; },
     has(role) { for (const f of F.values()) if (f.role === role) return true; return false; },

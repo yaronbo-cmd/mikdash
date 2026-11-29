@@ -16,8 +16,10 @@ import { act3d, DP } from './act3d.js';
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 /** the road of one visit: from its station along the quarry road's direction, the level's bends, every amah a point */
 export function roadOf(station, P) {
-  const e = ST(station) || ST('road:n'), main = BOOK.s01.site.road.main;
-  let i = main.findIndex(([x, z]) => Math.hypot(x - e.x, z - e.z) < 1); if (i < 0 || i >= main.length - 1) i = 0;
+  const e = ST(station) || ST('road:n'), R = BOOK.s01.site.road;
+  let main = R.main, i = -1;
+  for (const L of [R.main, R.east, R.south]) { const j = L.findIndex(([x, z]) => Math.hypot(x - e.x, z - e.z) < 1); if (j >= 0 && j < L.length - 1) { main = L; i = j; break; } }
+  if (i < 0) { main = R.main; i = 0; }
   const nx = main[i + 1][0] - e.x, nz = main[i + 1][1] - e.z; let h = Math.atan2(nz, nx);
   const pts = []; let x = e.x, z = e.z;
   for (let s = 0; s <= P.L + 12; s++) {
@@ -30,11 +32,12 @@ export function roadOf(station, P) {
 }
 const at = (road, s) => { const i = Math.max(0, Math.min(road.length - 2, Math.floor(s))), k = Math.max(0, Math.min(1, s - i)), a = road[i], b = road[i + 1]; return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, h: a.h + (b.h - a.h) * k }; };
 const STATION = { 1: 'road:n', 2: 'road:bend', 3: 'road:steep' };
+const stationOf = (lv, region) => (region === 'e' ? 'road:e' : STATION[lv] || 'road:n');
 
 export const HOVALA_ACT = {
   icon: '🪢', title: 'מהמחצבה לאתר',
   walkLine: () => 'אל הדרך: מורידים אבן מהמחצבה',
-  stand(m, X) { const lv = (X.M.st.lv.hovala | 0) || m.lv || 1, e = ST(STATION[lv] || 'road:n'); return { x: e.x - 6, z: e.z - 4, face: [e.x, e.z] }; },
+  stand(m, X) { const lv = (X.M.st.lv.hovala | 0) || m.lv || 1, w = X.M.stationOf('hovala'), e = ST(stationOf(lv, w && w.region)); return { x: e.x - 6, z: e.z - 4, face: [e.x, e.z] }; },
   prepare() {},
   make: (m, X) => {
     let M = null, road = null;
@@ -42,7 +45,7 @@ export const HOVALA_ACT = {
     const yAt = (A, s) => { const p = at(road, s); return A.ground(p.x, p.z); };
     const def = {
       build(A) {
-        const st = STATION[A.lv] || 'road:n';
+        const st = stationOf(A.lv, A.region);
         M = makeHovala({ lv: A.lv, region: A.region === 'e' ? 'e' : A.region === 's' ? 's' : 'sw', dest: A.region });
         A.model = M; road = roadOf(st, M.P); A.stand = { x: road[0].x, z: road[0].z };
         const T = A.T;
@@ -108,7 +111,8 @@ export const HOVALA_ACT = {
         M.step(dt);
         const out = A.drain(M, () => A.at());
         for (const e of out) {
-          if (e.k === 'lock') { A.snd('thud'); A.buzz(15); if (M.pending()) A.hint = 'החבל נעול. הקישו על המקום המסומן לפני האבן: הגליל עובר קדימה'; }
+          if (['unlock', 'thump', 'tear', 'slip', 'ropeEnd', 'out'].includes(e.k)) S.lockClean = false;
+          if (e.k === 'lock') { S.lockClean = !M.pending() && !M.broken; A.snd('thud'); A.buzz(15); if (M.pending()) A.hint = 'החבל נעול. הקישו על המקום המסומן לפני האבן: הגליל עובר קדימה'; }
           if (e.k === 'out') A.hint = 'גליל יצא מאחור! עצרו, עזבו את הבלם, והניחו אותו לפני האבן';
           if (e.k === 'thump') { A.snd('thud'); A.hint = 'האבן נעצרה בחבטה על 3 גלילים: הגליל נשחק. הניחו את הגליל מלפנים'; }
           if (e.k === 'break') A.hint = 'הגליל נשבר. הקישו על ערימת הרזרבה';
@@ -119,7 +123,7 @@ export const HOVALA_ACT = {
         }
         void was;
         // the stop by the mark, at the road's end
-        if (M.canFinish() && !M.pending() && !M.broken && !A.has('brake')) { S.stopT += dt; if (S.stopT > 0.6) { M.finish(); A.drain(M, () => A.at()); } } else S.stopT = 0;
+        if (M.canFinish() && (S.lockClean || M.s >= M.P.L + 7.9) && !M.pending() && !M.broken && !A.has('brake')) { S.stopT += dt; if (S.stopT > 0.6) { M.finish(); A.drain(M, () => A.at()); } } else S.stopT = 0;
         if ((M.done || M.lost) && !A.finished) { const r = M.result(); if (M.phase === 'done' && !M.lost) A.snd('settle'); A.finish(r, { lost: !!M.lost, dest: A.region }); }
         if (A.cart) { const c = M.cartIn(); const ph = (M.t % HOV.cart.every) / HOV.cart.cross; S.cartX = c ? -7 + 14 * ph : -9; }
         place(A);
@@ -153,7 +157,7 @@ export const HOVALA_ACT = {
       at(A) { if (!road) return null; const p = at(road, M ? M.s : 0); return { x: p.x, y: A.ground(p.x, p.z) + 2.4, z: p.z }; },
       dbg() { return M ? { s: +M.s.toFixed(1), v: +M.v.toFixed(2), locked: M.locked, phase: M.phase, post: M.post, back: M.back.length, rollers: M.rollers.length, tension: Math.round(M.tension), pts: M.pts, max: M.max, done: M.done } : {}; },
     };
-    function view(A) { const p = at(road, M ? M.s : 0), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h), sx = -fz, sz = fx; return { eye: [p.x - fx * 17 + sx * 7, y + 13, p.z - fz * 17 + sz * 7], aim: [p.x + fx * 15, y - 1, p.z + fz * 15] }; }
+    function view(A) { const p = at(road, M ? M.s : 0), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h), sx = -fz, sz = fx; return { eye: [p.x - fx * 14 + sx * 13, y + 13, p.z - fz * 14 + sz * 13], aim: [p.x + fx * 12, y - 1, p.z + fz * 12] }; }
     function stoneScr(A) { const p = at(road, M.s); return A.scr(p.x, A.ground(p.x, p.z) + 1.4, p.z); }
     function ropeEndScr(A) { const p = at(road, M.s - 1.9); return A.scr(p.x, A.ground(p.x, p.z) + 1.2, p.z); }
     function postMark(A, k) { const P = A.posts.filter((q) => q.s === M.P.posts[k]); const x = P.reduce((a, q) => a + q.x, 0) / P.length, z = P.reduce((a, q) => a + q.z, 0) / P.length, y = P[0].y; return A.scr(x, y, z); }

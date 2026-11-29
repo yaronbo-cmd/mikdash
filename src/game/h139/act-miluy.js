@@ -19,6 +19,7 @@ const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 export const COLW = 8, CELL = 6;
 /** the section's frame: o at the wall's foot line, a inward from the wall, b along the wall (the camera on +b) */
 export function sectionOf(region) {
+  if (region === 'e') { const e = ST('e:fill'); return { o: { x: 271, z: e.z }, a: { x: -1, z: 0 }, b: { x: 0, z: 1 } }; }
   if (region === 's') { const e = ST('s:fill'); return { o: { x: e.x, z: 396 }, a: { x: 0, z: -1 }, b: { x: 1, z: 0 } }; }
   const e = ST('sw:fill'); return { o: { x: -296, z: e.z }, a: { x: 1, z: 0 }, b: { x: 0, z: 1 } };
 }
@@ -37,7 +38,7 @@ export const MILUY_ACT = {
         void need;
         F = sectionOf(A.region);
         const safe = X.M.safeOf(A.region);
-        M = makeMiluy({ lv: A.lv, region: A.region === 's' ? 's' : 'sw' }); A.model = M;
+        M = makeMiluy({ lv: A.lv, region: ['s', 'e'].includes(A.region) ? A.region : 'sw' }); A.model = M;
         // the visit starts from the site's fill; the cap of each column is the wall's safe line (or the target, the lower)
         M.cols.forEach((C, c) => { const h0 = Math.min(R.cols[c] || 0, C.need); C.cap = Math.min(C.need, safe[c]); for (const cell of C.cells) cell.h = h0; });
         M.safe = Infinity; M.cols.forEach((C) => { C.need0 = C.need; C.need = C.cap; });
@@ -58,7 +59,7 @@ export const MILUY_ACT = {
         A.oxen = A.box(1.3, 1.2, 2.6, A.mat('#6A5A48')); A.oxen.visible = false;
         syncCells(A);
       },
-      cam(A) { const n = M.nCol, c = W(n * COLW / 2, 0, yTop); return { eye: [c.x + F.b.x * 34, yTop + 14, c.z + F.b.z * 34], aim: [c.x, yTop - 2.5, c.z] }; },
+      cam(A) { const n = M.nCol, c = W(n * COLW / 2, 0, yTop); return { eye: [c.x + F.b.x * 36, yTop + 15, c.z + F.b.z * 36], aim: [c.x, yTop + 0.5, c.z] }; },
       ready(A) { A.bot = { point: (c) => pointScr(A, c), dump: () => dumpBtn(A), roller: () => (S.roll ? rollerScr(A) : null), along: (c, b) => A.scr(W(c * COLW + COLW / 2, b, topY(c) + 0.9)), right: () => A.right(), start: () => chanScr(A, 0), exit: (i) => exitScr(A, i), seg: (i) => chanMid(A, i), cloud: () => cloudBtn(A) }; A.hint = M.lv === 3 ? 'גררו מנקודת ההתחלה אל אחת משלוש היציאות: שם תעבור התעלה' : 'הקישו על נקודת שפיכה מעל טור: העגלה יוצאת'; },
       claim(f, A) {
         if (!M || M.done) return null;
@@ -201,7 +202,7 @@ export const MILUY_ACT = {
       else A.roller.visible = false;
       if (S.oxenT >= 0 && S.oxenT < 3) { const k = S.oxenT / 3, c = Math.min(M.nCol - 1, Math.floor(k * M.nCol)), b = ((k * M.nCol) % 1) * 3 * CELL - 1.5 * CELL; const p = W(c * COLW + COLW / 2, (c % 2 ? -b : b), topY(c) + 0.6); A.oxen.visible = true; A.oxen.position.set(p.x, p.y, p.z); } else A.oxen.visible = false;
     }
-    const pointScr = (A, c) => A.scr(W(c * COLW + COLW / 2, -CELL * 1.5, yTop + 3));
+    const pointScr = (A, c) => A.scr(W(c * COLW + COLW / 2, -CELL * 1.5 + 1, yTop + 1.2));
     const rollerScr = (A) => A.scr(W(S.roll.c * COLW + COLW / 2, S.roll.b, topY(S.roll.c) + 0.9));
     const dumpBtn = (A) => { const R = A.right(); return { x: R.x, y: R.y - 10 }; };
     const cloudBtn = (A) => ({ x: A.W - 70, y: 150 });

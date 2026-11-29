@@ -66,7 +66,7 @@ export function makeMiluy({ lv = 1, region = 'sw', safe = Infinity } = {}) {
   /** the roller: the left hand drags it from end to end of a column's layer; the right pushes (the view gives a pass when both did) */
   M.pass = (c) => {
     const C = M.cols[c]; if (!C || C.layer <= 0) return null;
-    const t = C.layer, g = M.grade(t);
+    const t = C.layer, g0 = M.grade(t), g = g0 === 'little' && M.full(c) ? 'thin' : g0;   // (the last thin rest under the line is pressed as a thin layer)
     if (g === 'little') return ev({ k: 'tooLittle', c, t });
     C.passes++;
     const need = g === 'thick' ? 2 : 1;

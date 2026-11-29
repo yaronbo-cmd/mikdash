@@ -35,7 +35,7 @@ function tapOr(X, ms) {
 /** the first success (§1): two stakes by the rock; tap the first, then the second — the rope stretches and the line turns gold */
 function ropeStretch(X) {
   return new Promise((res) => {
-    const T = X.THREE, R = rockSpot('sw:rock'), G = new T.Group(); G.name = 'h139-rope';
+    const T = X.THREE, R = rockSpot('n:quarry'), G = new T.Group(); G.name = 'h139-rope';
     const L = Math.hypot(R.x, R.z) || 1, bx = -R.x / L, bz = -R.z / L, sx = -bz, sz = bx;
     const P = [-1, 1].map((k) => { const x = R.x + bx * 7 + sx * 6 * k, z = R.z + bz * 7 + sz * 6 * k; return { x, z, y: X.ground(x, z) }; });
     const stake = (p) => { const m = new T.Mesh(new T.CylinderGeometry(0.16, 0.1, 2.2, 8), new T.MeshStandardMaterial({ color: '#7A5A3A' })); m.position.set(p.x, p.y + 1.1, p.z); G.add(m); };
@@ -61,7 +61,7 @@ function ropeStretch(X) {
       if (t < 1.1 || step >= 2) return; const q = scr(P[step]); if (Math.hypot(e.clientX - q.x, e.clientY - q.y) > 48) return;
       step++; try { X.play('rope'); } catch (er) { /* */ } try { X.haptic && X.haptic(12); } catch (er) { /* */ }
       if (step === 2) {
-        try { X.line('הקו נמתח. מכאן נבקע הסלע, וממנו נפתחת הדרך לאזור', 3200); } catch (er) { /* */ }
+        try { X.line('הקו נמתח. כאן, במחצבה, נבקע הגוש הראשון, וממנו נפתחת הדרך', 3200); } catch (er) { /* */ }
         try { X.sparks(P[1].x, P[1].y + 2, P[1].z, 10); } catch (er) { /* */ }
         setTimeout(() => { cancelAnimationFrame(raf); cv.remove(); setTimeout(() => { try { G.parent && G.parent.remove(G); } catch (er) { /* */ } }, 4000); near(X, false); res(); }, 1500);
       }
@@ -77,7 +77,7 @@ export function makePack01(env = {}) {
     freeFilms: true,
     workLinks: true,
     workSeed(M) { M.st.intro = 1; },
-    endTitle: 'אתר הר הבית: הדרום־מערב והדרום נבנו!',
+    endTitle: 'אתר הר הבית נבנה!',
     endSub: 'החומה עומדת מעל הגיא, והעמק מתמלא (מלחמות ה, ה, א)',
     film: BOOK.s01.cam.film,
     upStrip: true,
@@ -94,7 +94,7 @@ export function makePack01(env = {}) {
       const r = ON_REGIONS.find((q) => M.regionDone(q) && !st.units.includes(q)); if (!r) return null;
       st.units.push(r); const n = st.units.length;
       for (const k of M.milestonesDue()) M.mark(k);
-      return { title: `אזור ${RN(r)} הושלם!`, sub: n === 1 ? 'החומה הראשונה עומדת. מכוש ברזל נפתח' : 'מרכז ההר מתגלה', bonus: `אזור ${RN(r)}` };
+      return { title: `אזור ${RN(r)} הושלם!`, sub: n === 1 ? 'החומה הראשונה עומדת. מכוש ברזל נפתח, והמזרח נפתח' : n === 2 ? 'מרכז ההר מתגלה. ראש ההר בצפון נפתח' : n === 3 ? 'שלושה אזורים: השרטוט של שלב 2 נדלק במרכז ההר' : 'ההר כולו מיושר ומוקף', bonus: `אזור ${RN(r)}` };
     },
     pullView(m, M) {
       const r = M.st.last && M.st.last.region; const R = r && BOOK.s01.site.regions[r]; if (!R) return null;
@@ -113,9 +113,9 @@ export function makePack01(env = {}) {
           near(X, true);
           X.line('אתר הר הבית: השרטוט הזהוב פרוש על ההר. כל אבן וכל שכבה שתבנו יחליפו בו זהב בחומר', 0);
           X.shot([40, 620, 520], [0, 0, 60], 0.01);
-          X.shot([-60, 360, 520], [-200, -20, 260], 3.2);
+          X.shot([-60, 360, 520], [-200, -20, 260], 3.2);   // (the south-west: the deep valley, the wall's place)
           const skipped = await tapOr(X, 3600);
-          if (!skipped) { X.shot([-170, 40, 250], [-200, -18, 200], 3.0); await tapOr(X, 3200); }
+          if (!skipped) { X.line('הגוש הראשון יוצא מהמחצבה שבצפון', 0); X.shot([110, 60, -380], [60, -30, -430], 3.0); await tapOr(X, 3200); }
           X.line('');
           near(X, false);
         }

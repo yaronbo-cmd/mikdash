@@ -39,13 +39,12 @@ export function sync(X, M) {
   const st = M.st, B = busy(X), key = JSON.stringify([st.regions, st.blocks, st.opened, B, st.milestones]);
   if (key === SH.key) return; SH.key = key;
   const D = SH.g, Mt = mats(X), T = X.THREE; clear(D);
-  // ── the rock of the south-west (its split opens the way to the region) ──
-  {
-    const R = rockSpot('sw:rock'), y = gnd(X, R.x, R.z), r = st.regions.sw;
-    if (!(B && B.k === 'bkia' && B.region === 'sw')) {
-      if (!r.rock) { const m = new T.Mesh(boulderGeo(T, R.r, (1 * 13 + R.x) | 0, 0.62), Mt.rock); m.position.set(R.x, y + R.r * 0.28, R.z); m.castShadow = m.receiveShadow = true; D.add(m); }
-      else { box(X, D, Mt.cut, 10, 0.5, 8, R.x, y + 0.25, R.z); box(X, D, Mt.line, 9, 0.06, 0.18, R.x, y + 0.52, R.z); box(X, D, Mt.stone, 3.2, 1.8, 2.4, R.x + 6.5, y + 0.9, R.z + 2); }
-    }
+  // ── the rocks of the regions (the south-west's split opens the way to it; the east's, the north's top) ──
+  for (const rg of ['sw', 'e', 'n']) {
+    const R = rockSpot(rg + ':rock'), y = gnd(X, R.x, R.z), r = st.regions[rg]; if (!r) continue;
+    if (B && B.k === 'bkia' && B.region === rg) continue;
+    if (!r.rock) { const m = new T.Mesh(boulderGeo(T, R.r, (1 * 13 + R.x) | 0, 0.62), Mt.rock); m.position.set(R.x, y + R.r * 0.28, R.z); m.castShadow = m.receiveShadow = true; D.add(m); }
+    else { box(X, D, Mt.cut, 10, 0.5, 8, R.x, y + 0.25, R.z); box(X, D, Mt.line, 9, 0.06, 0.18, R.x, y + 0.52, R.z); box(X, D, Mt.stone, 3.2, 1.8, 2.4, R.x + 6.5, y + 0.9, R.z + 2); }
   }
   // ── the quarry: its face, the blocks waiting ──
   {
@@ -55,7 +54,8 @@ export function sync(X, M) {
     for (let i = 0; i < Math.min(6, st.blocks | 0); i++) box(X, D, Mt.stone, 3.2, 1.8, 2.4, q.x + 4 + (i % 3) * 4, y + 0.9 + Math.floor(i / 3) * 1.8, q.z + 10);
   }
   for (const rg of ON_REGIONS) {
-    const r = st.regions[rg], N = NEED[rg];
+    const r = st.regions[rg], N = NEED[rg]; if (!r) continue;
+    if (!N.courses) { board(X, D, rg, M); continue; }
     // ── the wall: the courses laid in stone, the rest in gold ──
     const len = rg === 's' ? 16 : 12, F = facesOf(1, rg, len).A, mid = { x: F.o.x + F.dir.x * len * UNIT / 2, z: F.o.z + F.dir.z * len * UNIT / 2 }, foot = gnd(X, mid.x, mid.z);
     const hideGhost = B && B.k === 'choma' && B.region === rg;

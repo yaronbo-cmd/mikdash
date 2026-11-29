@@ -19,13 +19,14 @@ export const UNIT = 5, COURSE_H = 2.6;
 /** the faces of one visit in the world: origin (unit 0), dir (along the row), n (outward, toward the camera) */
 export function facesOf(lv, region, len) {
   if (lv === 2) { const c = ST('sw:corner'); return { A: { o: { x: c.x, z: c.z }, dir: { x: 0, z: -1 }, n: { x: -1, z: 0 } }, B: { o: { x: c.x, z: c.z }, dir: { x: 1, z: 0 }, n: { x: 0, z: 1 } } }; }
+  if (region === 'e') { const e = ST('e:wall'); return { A: { o: { x: e.x + 2, z: e.z - (len * UNIT) / 2 }, dir: { x: 0, z: 1 }, n: { x: 1, z: 0 } } }; }
   if (region === 's') { const e = ST('s:wall'); return { A: { o: { x: e.x - (len * UNIT) / 2, z: e.z + 2 }, dir: { x: 1, z: 0 }, n: { x: 0, z: 1 } } }; }
   const e = ST('sw:wall'); return { A: { o: { x: e.x - 4, z: e.z - (len * UNIT) / 2 }, dir: { x: 0, z: 1 }, n: { x: -1, z: 0 } } };
 }
 export const CHOMA_ACT = {
   icon: '🧱', title: 'חומת הענקים',
   walkLine: () => 'אל החומה: מניחים נדבך של אבני ענק',
-  stand(m, X) { const w = X.M.stationOf('choma') || { station: 'sw:wall' }, e = ST(w.station) || ST('sw:wall'); return { x: e.x + (e.x < -250 ? 10 : 0), z: e.z - (e.x < -250 ? 0 : 10), face: [e.x, e.z] }; },
+  stand(m, X) { const w = X.M.stationOf('choma') || { station: 'sw:wall' }, e = ST(w.station) || ST('sw:wall'); const dx = e.x < -250 ? 10 : e.x > 250 ? -10 : 0, dz = Math.abs(e.x) > 250 ? 0 : -10; return { x: e.x + dx, z: e.z + dz, face: [e.x, e.z] }; },
   prepare() {},
   make: (m, X) => {
     let M = null, FC = null, base = 0, foot = 0;

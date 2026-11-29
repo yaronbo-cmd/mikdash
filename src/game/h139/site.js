@@ -19,18 +19,20 @@ export const LEVELS = Object.freeze([1, 2, 3]);
 export const PLAN = Object.freeze(KINDS.flatMap((k) => LEVELS.map((lv) => ({ k, id: k + lv, lv, work: k }))).map((m, i) => Object.freeze({ ...m, n: i })));
 export const TITLES = Object.freeze({ bkia: 'מבקעים את הסלע', hovala: 'מהמחצבה לאתר', choma: 'חומת הענקים', miluy: 'ממלאים את העמק' });
 export const ICONS = Object.freeze({ bkia: '⛏', hovala: '🪢', choma: '🧱', miluy: '🐂' });
-export const ON_REGIONS = Object.freeze(['sw', 's']);   // (this build: §10 — the east and the north come next)
+export const ON_REGIONS = Object.freeze(['sw', 's', 'e', 'n']);   // (§10: the south-west and the south first, then the east and the north)
 /** what each region needs (§12.6; המחשה where the spec gives no number) */
 export const NEED = Object.freeze({
   sw: { rock: 1, courses: 8, fillCols: [4, 3] },
   s: { rock: 0, courses: 4, fillCols: [3, 3, 2] },
+  e: { rock: 1, courses: 4, fillCols: [3, 2] },
+  n: { rock: 1, courses: 0, fillCols: [] },   // (§12.6: the north has no wall and no fill — it is levelled by splitting)
 });
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 export const titleOf = (k) => TITLES[String(k).replace(/\d+$/, '')] || '';
 
 export function freshH139() {
   return { v: 1, cur: null, lv: { bkia: 1, hovala: 1, choma: 1, miluy: 1 }, wins: { bkia: 0, hovala: 0, choma: 0, miluy: 0 }, plays: {}, res: {}, best: 0, intro: 0, opened: 0,
-    blocks: 0, quarried: 0, delivered: 0, done: [], milestones: [], regions: { sw: freshRegion(), s: freshRegion() }, flaws: [], last: null };
+    blocks: 0, quarried: 0, delivered: 0, done: [], milestones: [], regions: { sw: freshRegion(), s: freshRegion(), e: freshRegion(), n: freshRegion() }, flaws: [], last: null };
 }
 function freshRegion() { return { rock: 0, pile: 0, courses: 0, cols: null, stable: 0, drain: 0, chain: 0 }; }
 
@@ -47,10 +49,10 @@ export function createH139(save) {
     levelOf: (m) => (m && m.lv) | 0 || 1,
     /** how high the fill may go in region r (amot of each column): the wall's safe line (§2: courses / needed × the column's depth) */
     safeOf(r) { const k = Math.min(1, R(r).courses / NEED[r].courses); return NEED[r].fillCols.map((d) => +(d * k).toFixed(2)); },
-    fillDone(r) { return R(r).cols.every((h, i) => h >= NEED[r].fillCols[i] - 1e-6) && !!R(r).stable; },
+    fillDone(r) { return !NEED[r].fillCols.length || (R(r).cols.every((h, i) => h >= NEED[r].fillCols[i] - 1e-6) && !!R(r).stable); },
     wallDone(r) { return R(r).courses >= NEED[r].courses; },
     rockDone(r) { return R(r).rock >= NEED[r].rock; },
-    regionOpen(r) { return r === 's' ? M.rockDone('sw') || !!st.opened : true; },   // (the south's way goes past the south-west's rock)
+    regionOpen(r) { if (r === 's') return M.rockDone('sw') || !!st.opened; if (r === 'e') return M.nDone() >= 1 || st.link === 'e'; if (r === 'n') return M.nDone() >= 2 || st.link === 'n'; return true; },   // (the south's way goes past the south-west's rock; the east after a first region, the north's top after a second)
     regionDone(r) { return M.rockDone(r) && M.wallDone(r) && M.fillDone(r); },
     /** the work board of a region (§1): the three big signs — a stone missing, a course missing, a fill missing */
     board(r) {
@@ -61,10 +63,11 @@ export function createH139(save) {
     stationOf(k) {
       const open = ON_REGIONS.filter((r) => M.regionOpen(r));
       if (k === 'bkia') {
+        if (!st.quarried && !st.link && st.blocks < 1 && open.some((q) => !M.wallDone(q))) return { region: 'n', station: 'n:quarry' };   // (§6: the first split is the quarry's, in the north: its block opens the road)
         const r = open.find((q) => !M.rockDone(q)); if (r) return { region: r, station: r + ':rock' };
         const want = open.some((q) => !M.wallDone(q)) && st.blocks < 1; return want ? { region: 'n', station: 'n:quarry' } : null;
       }
-      if (k === 'hovala') { if (st.blocks < 1) return null; const lv = st.lv.hovala; const r = open.find((q) => !M.wallDone(q) && R(q).pile < 1); return r ? { region: r, station: lv === 1 ? 'road:n' : lv === 2 ? 'road:bend' : 'road:steep' } : null; }
+      if (k === 'hovala') { if (st.blocks < 1) return null; const lv = st.lv.hovala; const r = open.find((q) => !M.wallDone(q) && R(q).pile < 1); return r ? { region: r, station: r === 'e' ? 'road:e' : lv === 1 ? 'road:n' : lv === 2 ? 'road:bend' : 'road:steep' } : null; }
       if (k === 'choma') { const r = open.find((q) => !M.wallDone(q) && R(q).pile > 0); return r ? { region: r, station: r + ':wall' } : null; }
       if (k === 'miluy') { const r = open.find((q) => R(q).courses > 0 && !M.fillDone(q) && M.safeOf(q).some((h, i) => R(q).cols[i] < h - 1e-6 || (M.wallDone(q) && !R(q).stable))); return r ? { region: r, station: r + ':fill' } : null; }
       return null;
@@ -78,6 +81,7 @@ export function createH139(save) {
     pick(id) { const m = id ? byId(id) : null; st.cur = m && (M.canDo(m) || st.link) ? m.id : null; if (st.cur) st.where = M.stationOf(m.k); return M.mission(); },
     finished() { return ON_REGIONS.every((r) => M.regionDone(r)); },
     nDone() { return ON_REGIONS.filter((r) => M.regionDone(r)).length; },
+    nDoneOf(rs) { return rs.filter((r) => M.regionDone(r)).length; },
     count() { return [M.nDone(), ON_REGIONS.length]; },
     /** the share of the site built (the gold → stone and earth: §4) */
     progress() {
@@ -93,7 +97,7 @@ export function createH139(save) {
       if (!st.res[m.id] || stars > st.res[m.id].stars) st.res[m.id] = rec;
       st.plays[m.id] = (st.plays[m.id] | 0) + 1; if (!st.done.includes(m.id)) st.done.push(m.id);
       const out = res.out || {};
-      if (m.k === 'bkia' && stars > 0) { if (r && r !== 'n' && R(r)) R(r).rock = Math.max(R(r).rock, 1); else { st.blocks++; st.quarried++; } if (r === 'sw') st.opened = 1; }
+      if (m.k === 'bkia' && stars > 0) { if (where.station !== 'n:quarry' && r && R(r)) R(r).rock = Math.max(R(r).rock, 1); else { st.blocks++; st.quarried++; } if (r === 'sw') st.opened = 1; }
       if (m.k === 'hovala' && stars > 0 && !out.lost && st.blocks > 0) { st.blocks--; st.delivered++; const to = (where && where.region) || out.dest; if (R(to)) { R(to).pile++; R(to).chainPending = (R(to).chainPending | 0) + 1; } }
       if (m.k === 'choma' && r && R(r) && out.courses > 0) { R(r).courses = Math.min(NEED[r].courses, R(r).courses + out.courses); if (R(r).pile > 0) R(r).pile--; if (R(r).chainPending > 0) { R(r).chainPending--; R(r).chain++; st.chainDue = (st.chainDue | 0) + 1; } }
       if (m.k === 'miluy' && r && R(r) && out.cols) { const safe = M.safeOf(r); R(r).cols = R(r).cols.map((h, i) => Math.min(safe[i], Math.max(h, out.cols[i] || 0))); if (out.stable && M.wallDone(r)) R(r).stable = 1; if (out.drain) R(r).drain = 1; }
@@ -107,7 +111,7 @@ export function createH139(save) {
     /** the milestones (§2, §6): each once, in order — their moments are the pack's */
     milestonesDue() {
       const due = [];
-      const want = [['region1', () => ON_REGIONS.some((r) => M.regionDone(r))], ['region2', () => ON_REGIONS.filter((r) => M.regionDone(r)).length >= 2]];
+      const want = [['region1', () => M.nDone() >= 1], ['region2', () => M.nDone() >= 2], ['region3', () => M.nDone() >= 3], ['region4', () => M.nDone() >= 4]];
       for (const [k, f] of want) if (!st.milestones.includes(k) && f()) due.push(k);
       return due;
     },

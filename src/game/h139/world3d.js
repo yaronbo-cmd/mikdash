@@ -49,7 +49,7 @@ export function sync(X, M) {
   // ── the quarry: its face, the blocks waiting ──
   {
     const q = ST('n:quarry'), R = rockSpot('n:quarry'), y = gnd(X, R.x, R.z);
-    box(X, D, Mt.quarry, 22, 6, 5, q.x - 14, y + 3, q.z + 28);
+    box(X, D, Mt.quarry, 22, 6, 5, q.x - 14, y + 3, q.z + 14);   // (the cut face behind the rock, away from the Mount)
     if (!(B && B.k === 'bkia' && B.station === 'n:quarry')) { const m = new T.Mesh(boulderGeo(T, R.r, 5, 0.62), Mt.rock); m.position.set(R.x, y + R.r * 0.28, R.z); m.castShadow = true; D.add(m); }
     for (let i = 0; i < Math.min(6, st.blocks | 0); i++) box(X, D, Mt.stone, 3.2, 1.8, 2.4, q.x + 4 + (i % 3) * 4, y + 0.9 + Math.floor(i / 3) * 1.8, q.z + 10);
   }

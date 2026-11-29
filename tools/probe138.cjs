@@ -30,6 +30,6 @@ const srv = http.createServer((q, s) => { s.writeHead(200, { 'content-type': 'te
     for (let i = 0; i < 40; i++) { await unmodal(); const s = await st(); if (s && s.phase === 'act' && s.act) { log('act', JSON.stringify(s.act).slice(0, 600)); break; } if (i % 5 === 0) log('state', s && s.site, s && s.phase, s && s.mission); await wait(1000); }
     await wait(1500); log('still', await shot('act'));
   }
-  log(`page errors: ${errs.length}`, errs.filter((e) => !/toNonIndexed|GPU stall/.test(e)).slice(0, 14).join(' | '));
+  log(`page errors: ${errs.length}`, errs.filter((e) => !/toNonIndexed|GPU stall/.test(e)).slice(0, +(process.env.NERR||14)).join(' | '));
   await b.close(); srv.close();
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

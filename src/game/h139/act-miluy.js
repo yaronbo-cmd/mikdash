@@ -88,7 +88,7 @@ export const MILUY_ACT = {
       },
       up(f, A) {
         if (f.role === 'send') { if (A.dist(f, { x: f.x0, y: f.y0 }) > 30) return; if (M.full(f.data.c)) { A.hint = M.cols[f.data.c].cap < M.cols[f.data.c].need0 ? 'הטור הגיע לקו הבטוח: צריך עוד נדבכים בחומה' : 'הטור הזה מלא'; return; } const e = M.send(f.data.c); if (e) { A.snd('cart'); S.wagon = { c: f.data.c, t: 0 }; A.hint = 'העגלה בדרך. כשתגיע: החזיקו את כפתור השפיכה (מימין)'; } return; }
-        if (f.role === 'dump') { M.hold(false); const c = M.wagon ? M.wagon.c : 0; if (M.cols[c].layer > 0) { S.roll = { c, b: -CELL * 1.5 + 0.8, from: -1, passes: 0 }; M.wagon = null; S.wagon = null; A.hint = M.lv >= 2 ? 'גררו את המכבש מקצה לקצה, ודחפו במחוון (מימין)' : 'גררו את המכבש מקצה לקצה של הטור'; } return; }
+        if (f.role === 'dump') { M.hold(false); const c = M.wagon ? M.wagon.c : 0; if (M.cols[c].layer > 0) { S.roll = { c, b: -CELL * 1.5 + 0.8, from: null, passes: 0 }; M.wagon = null; S.wagon = null; A.hint = M.lv >= 2 ? 'גררו את המכבש מקצה לקצה, ודחפו במחוון (מימין)' : 'גררו את המכבש מקצה לקצה של הטור'; } return; }
         if (f.role === 'push') { S.push = 0; return; }
         if (f.role === 'path') {
           const p = { x: f.x, y: f.y }; let best = null, bd = 64; M.exits.forEach((x, i) => { const q = exitScr(A, i), d = A.dist(p, q); if (d < bd) { bd = d; best = x; } });
@@ -109,10 +109,9 @@ export const MILUY_ACT = {
           const lf = A.has('roll'); const canMove = M.lv < 2 || S.push > 0.15;
           if (lf && canMove) { const p0 = W(S.roll.c * COLW + COLW / 2, 0, yTop); const p = A.onPlane(lf.x, lf.y, { x: p0.x, y: topY(S.roll.c) + 0.8, z: p0.z }); if (p) { const b = (p.x - F.o.x) * F.b.x + (p.z - F.o.z) * F.b.z; const lim = CELL * 1.5 - 0.8, nb = Math.max(-lim, Math.min(lim, b)); const step = M.lv >= 2 ? Math.sign(nb - S.roll.b) * Math.min(Math.abs(nb - S.roll.b), dt * 10 * S.push) : nb - S.roll.b; S.roll.b += step; } }
           const lim = CELL * 1.5 - 0.9;
-          if (S.roll.from < 0 && S.roll.b <= -lim) S.roll.from = -lim;
-          if (S.roll.from < 0 && S.roll.b >= lim) S.roll.from = lim;
-          if (S.roll.from !== -1 && Math.abs(S.roll.b - -S.roll.from) < 0.05) {
-            const e = M.pass(S.roll.c); S.roll.from = S.roll.b > 0 ? lim : -lim; A.snd('grind');
+          if (S.roll.from == null && Math.abs(S.roll.b) >= lim) S.roll.from = Math.sign(S.roll.b);
+          if (S.roll.from != null && Math.sign(S.roll.b) === -S.roll.from && Math.abs(S.roll.b) >= lim) {
+            const e = M.pass(S.roll.c); S.roll.from = Math.sign(S.roll.b); A.snd('grind');
             try { const p = W(S.roll.c * COLW + COLW / 2, S.roll.b, topY(S.roll.c)); X.dust(p.x, p.y, p.z, 8, 2.5); } catch (er) { /* */ }
             if (e && e.k === 'pressed') { S.roll = null; A.hint = e.g === 'good' ? 'שכבה טובה, מהודקת!' : e.g === 'thin' ? 'שכבה דקה: הודקה, בלי נקודות' : e.g === 'thick' ? 'שכבה עבה: שני מעברים' : e.g === 'pocket' ? 'עבה מדי: נשאר כיס רך מתחת' : A.hint; }
             else if (e && e.k === 'passMore') A.hint = 'שכבה עבה: עוד מעבר אחד';

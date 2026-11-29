@@ -153,7 +153,7 @@ export const HOVALA_ACT = {
       at(A) { if (!road) return null; const p = at(road, M ? M.s : 0); return { x: p.x, y: A.ground(p.x, p.z) + 2.4, z: p.z }; },
       dbg() { return M ? { s: +M.s.toFixed(1), v: +M.v.toFixed(2), locked: M.locked, phase: M.phase, post: M.post, back: M.back.length, rollers: M.rollers.length, tension: Math.round(M.tension), pts: M.pts, max: M.max, done: M.done } : {}; },
     };
-    function view(A) { const p = at(road, M ? M.s : 0), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h), sx = -fz, sz = fx; return { eye: [p.x - fx * 12 + sx * 8, y + 9, p.z - fz * 12 + sz * 8], aim: [p.x + fx * 10, y + 0.5, p.z + fz * 10] }; }
+    function view(A) { const p = at(road, M ? M.s : 0), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h), sx = -fz, sz = fx; return { eye: [p.x - fx * 17 + sx * 7, y + 13, p.z - fz * 17 + sz * 7], aim: [p.x + fx * 15, y - 1, p.z + fz * 15] }; }
     function stoneScr(A) { const p = at(road, M.s); return A.scr(p.x, A.ground(p.x, p.z) + 1.4, p.z); }
     function ropeEndScr(A) { const p = at(road, M.s - 1.9); return A.scr(p.x, A.ground(p.x, p.z) + 1.2, p.z); }
     function postMark(A, k) { const P = A.posts.filter((q) => q.s === M.P.posts[k]); const x = P.reduce((a, q) => a + q.x, 0) / P.length, z = P.reduce((a, q) => a + q.z, 0) / P.length, y = P[0].y; return A.scr(x, y, z); }

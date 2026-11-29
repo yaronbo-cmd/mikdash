@@ -51,6 +51,16 @@ for (const k of ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09'])
   for (const e of S.entries) L.push(`| \`${e.id}\` | ${KIND[e.kind] || e.kind} | ${e.label} | ${n(e.x)} | ${n(e.z)} | ${e.y != null ? n(e.y) : ''} | ${e.cell} | ${e.src} |`);
   L.push('');
 }
+// ── h139 ── the new stage 01 site (build 139, docs/specs/shlav-01-he.md §5): the stations of the four minigames in every region
+{
+  const T = BOOK.s01.site, G = { quarry: 'מחצבה', bkia: 'מבקעים את הסלע', hovala: 'מהמחצבה לאתר', choma: 'חומת הענקים', miluy: 'ממלאים את העמק', corner: 'פינה', giant: 'אבן הענק' };
+  const R = (k) => (T.regions[k] ? T.regions[k].name : k === 'w' ? 'מערב' : k);
+  L.push('### שלב 01 החדש — אתר הר הבית (בנייה 139)', '', 'העמדות של ארבעת המשחקונים בכל אזור (האפיון docs/specs/shlav-01-he.md סעיף 5). הכתובות הישנות של שלב 01 למעלה נשארות.', '');
+  L.push('| מזהה | משחקון | אזור | מה רואים מכאן | x | z | תא | מקור |', '|---|---|---|---|---|---|---|---|');
+  for (const e of T.entries) L.push(`| \`${e.id}\` | ${G[e.kind] || e.kind} | ${R(e.region)} | ${e.label} | ${n(e.x)} | ${n(e.z)} | ${e.cell} | ${e.src} |`);
+  L.push('');
+}
+// ── /h139 ──
 // ── h128 ── the sea sheet of stage 06 (outside the Mount's grid: its own cells of 30 km)
 {
   const SEA = BOOK.s06.sea;

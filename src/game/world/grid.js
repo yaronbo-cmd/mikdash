@@ -544,9 +544,56 @@ function s01() {
   E.push(ent('letters:corner', 'corner', L.face.x, L.face.z, 'הפינה הדרומית-מערבית של ההר: בית התקיעה', 'מלחמות ד, ט, יב'));
   E.push(ent('letters:trumpeter', 'crew', L.trumpeter.x, L.trumpeter.z, 'מקום התוקע בפינה', ILL));
   E.push(ent('letters:stone', 'stone', L.stone[0], L.stone[2], 'אבן הכתובת "לבית התקיעה"', 'חפירות ב. מזר, 1968'));
-  return { stage: 1, name: 'שיטוח ההר', bounds: S01.platform, square: { x0: EAST - SQ_N * CELL, x1: EAST, z0: NORTH, z1: NORTH + SQ_N * CELL }, ...S01, entries: E };
+  return { stage: 1, name: 'שיטוח ההר', bounds: S01.platform, square: { x0: EAST - SQ_N * CELL, x1: EAST, z0: NORTH, z1: NORTH + SQ_N * CELL }, ...S01, entries: E, site: s01site() };   // ── h139 ── site ── /h139 ──
 }
 // ── /h127 ──
+
+/* ───────── ── h139 ── the new stage 01, "אתר הר הבית" (build 139, rule 65: the addresses before the code) ───────── */
+/** docs/specs/shlav-01-he.md v2 §5 (BOOK.s01, המחשה): every minigame has a station in every region where its work exists, so the child
+ *  walks the whole Mount. The old stage 01's keys above (the corner stone, the crane, the east courses, the trumpeting corner) stay as
+ *  they were; whether they show as part of the east region is decided in the build and shown to the owner. `site.regions`: the four
+ *  regions (its centre, its problem); `site.road`: the quarry road's line (x, z), north to south-west, the south branch and the east
+ *  branch; `site.proto`: what the gray prototype holds (two regions, the quarry, two wagons on the road, wall and fill). */
+const S01_SITE = {
+  regions: {
+    sw: { name: 'דרום־מערב', x: -240, z: 300, problem: 'עמק עמוק. החומה גבוהה, והמילוי לוחץ עליה' },
+    s: { name: 'דרום', x: 0, z: 360, problem: 'חומה ארוכה, הרבה עגלות. ערימה במקום לא נכון חוסמת את הדרך' },
+    e: { name: 'מזרח', x: 240, z: 0, problem: 'שפת הקדרון. סלע שנופל לא נכון מתגלגל לתהום' },
+    n: { name: 'צפון', x: 0, z: -380, problem: 'סלע קשה, והמחצבה הקרובה שמספקת לכל ההר' },
+  },
+  // [id, minigame, region, x, z, what one sees from here]
+  stations: [
+    ['n:quarry', 'quarry', 'n', 60, -440, 'צפונה לבזתא. דרומה כל ההר בירידה'],
+    ['n:rock', 'bkia', 'n', -50, -350, 'ראש ההר, הסלע הגבוה ביותר'],
+    ['e:rock', 'bkia', 'e', 230, -60, 'הקדרון והר הזיתים. סלע שנופל לא נכון מתגלגל לתהום'],
+    ['sw:rock', 'bkia', 'sw', -200, 200, 'הגיא והעיר העליונה'],
+    ['road:n', 'hovala', 'n', -120, -300, 'השיירה יורדת מהמחצבה'],
+    ['road:bend', 'hovala', 'w', -240, -100, 'העיקול מעל הגיא'],
+    ['road:steep', 'hovala', 'sw', -270, 250, 'הירידה לעמק העמוק'],
+    ['road:e', 'hovala', 'e', 240, -100, 'שפת הקדרון'],
+    ['sw:wall', 'choma', 'sw', -296, 340, 'החומה מעל הגיא. מכאן רואים אותה עולה'],
+    ['s:wall', 'choma', 's', 0, 396, 'עיר דוד והעופל מדרום'],
+    ['e:wall', 'choma', 'e', 273, 100, 'הקדרון והר הזיתים'],
+    ['sw:fill', 'miluy', 'sw', -255, 345, 'חתך העמק מול החומה'],
+    ['s:fill', 'miluy', 's', 0, 370, 'המשטח הרחב מתמלא'],
+    ['e:fill', 'miluy', 'e', 245, 100, 'המילוי שלוחץ על החומה מעל התהום'],
+    ['sw:corner', 'corner', 'sw', -300, 400, 'פינת בית התקיעה. נשארת במקומה; האבן "לבית התקיעה" עוברת לשלב של ראש הפינה'],
+    ['giant', 'giant', 'w', -300, 0, 'החומה המערבית. האבן המערבית, 13.55 מ\', 250–300 טון (המחשה לגבי המקום)'],
+  ],
+  // the quarry road (המחשה): from the quarry down the west side to the deep valley; the south branch off it; the east branch
+  road: {
+    main: [[60, -440], [-120, -300], [-240, -100], [-262, 100], [-270, 250], [-255, 345]],
+    south: [[-262, 100], [-180, 230], [-80, 320], [0, 370]],
+    east: [[60, -440], [180, -300], [240, -100], [245, 100]],
+  },
+  proto: { regions: ['sw', 's'], wagons: 2 },
+};
+function s01site() {
+  const src = (id) => (id === 'giant' ? 'האבן המערבית: 13.55 מ\', 250–300 טון' : id === 'sw:corner' ? 'מלחמות ד, ט, יב' : ILL);
+  const entries = S01_SITE.stations.map(([id, game, region, x, z, view]) => ent(id, game, x, z, view, src(id), { extra: { region } }));
+  return { ...S01_SITE, entries };
+}
+// ── /h139 ──
 
 /* ───────── ── h128 ── stage 06's section (build 128, rule 65: the book first; docs/specs/build128-brief.md §1) ───────── */
 /** stage 06, Nicanor's gate and the fifteen steps. Every row of the brief's §1 checked against what the world draws (build 128):

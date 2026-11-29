@@ -156,7 +156,7 @@ export const CHOMA_ACT = {
     function camOf(A) {
       const F = FC[M ? M.face : 'A'], len = M ? M.len() : 12, mid = { x: F.o.x + F.dir.x * (M ? M.from() + len / 2 : 6) * UNIT, z: F.o.z + F.dir.z * (M ? M.from() + len / 2 : 6) * UNIT };
       const y = yOf(M ? M.course : 0) + COURSE_H, Lw = (len + 2) * UNIT, aspect = Math.max(1.2, (A.W || innerWidth) / (A.H || innerHeight)), fov = (X.camera.fov || 32) * Math.PI / 180;
-      const D = Math.max(30, (Lw / 2) / (Math.tan(fov / 2) * aspect) * 0.62), el = 15 * Math.PI / 180;
+      const D = Math.max(30, (Lw / 2) / (Math.tan(fov / 2) * aspect) * 0.62), el = 24 * Math.PI / 180;   // (higher: the course line mid-screen, clear of the thumbs' controls)
       return { eye: [mid.x + F.n.x * D * Math.cos(el), y + D * Math.sin(el), mid.z + F.n.z * D * Math.cos(el)], aim: [mid.x, y - 0.5, mid.z] };
     }
     /** the meshes of this visit's laid stones, and the held one */

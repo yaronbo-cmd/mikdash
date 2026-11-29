@@ -14,7 +14,7 @@ import { NEED, ON_REGIONS } from './site.js';
 import { rockSpot } from './act-bkia.js';
 import { facesOf, UNIT, COURSE_H } from './act-choma.js';
 import { sectionOf, COLW, CELL } from './act-miluy.js';
-import { boulderGeo } from './act3d.js';
+import { boulderGeo, shownGround } from './act3d.js';
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 export const SH = { X: null, g: null, key: '', mats: null, boards: {} };
@@ -30,7 +30,7 @@ function mats(X) {
 const clear = (G) => { for (let i = G.children.length - 1; i >= 0; i--) { const o = G.children[i]; G.remove(o); o.traverse && o.traverse((q) => { if (q.geometry) q.geometry.dispose(); if (q.material && q.material.map) { q.material.map.dispose(); q.material.dispose(); } }); } };
 function box(X, D, mat, w, h, d, x, y, z, name) { const T = X.THREE, m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; m.name = name || 'h139'; D.add(m); return m; }
 function ghostBox(X, D, w, h, d, x, y, z) { const T = X.THREE, M = mats(X), m = box(X, D, M.ghost, w, h, d, x, y, z, 'h139-ghost'); m.castShadow = false; const e = new T.LineSegments(new T.EdgesGeometry(m.geometry), M.ghostEdge); m.add(e); return m; }
-const gnd = (X, x, z) => { try { return X.ground(x, z); } catch (e) { return 0; } };
+const gnd = (X, x, z) => shownGround(X, x, z);
 /** what the act now running covers (its station's world things are hidden meanwhile) */
 function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.mission, w = X.M && X.M.st.where; return m && w ? { k: m.k, region: w.region, station: w.station } : null; } catch (e) { return null; } }
 

@@ -12,6 +12,7 @@ import { BKIA_ACT, rockSpot } from './act-bkia.js';
 import { HOVALA_ACT } from './act-hovala.js';
 import { CHOMA_ACT } from './act-choma.js';
 import { MILUY_ACT } from './act-miluy.js';
+import { shownGround } from './act3d.js';
 import { initWorld, frameWorld, restWorld, sync as syncWorld, SH } from './world3d.js';
 import { BOOK } from '../world/grid.js';
 
@@ -37,7 +38,7 @@ function ropeStretch(X) {
   return new Promise((res) => {
     const T = X.THREE, R = rockSpot('n:quarry'), G = new T.Group(); G.name = 'h139-rope';
     const L = Math.hypot(R.x, R.z) || 1, bx = -R.x / L, bz = -R.z / L, sx = -bz, sz = bx;
-    const P = [-1, 1].map((k) => { const x = R.x + bx * 7 + sx * 6 * k, z = R.z + bz * 7 + sz * 6 * k; return { x, z, y: X.ground(x, z) }; });
+    const P = [-1, 1].map((k) => { const x = R.x + bx * 7 + sx * 6 * k, z = R.z + bz * 7 + sz * 6 * k; return { x, z, y: shownGround(X, x, z) }; });
     const stake = (p) => { const m = new T.Mesh(new T.CylinderGeometry(0.16, 0.1, 2.2, 8), new T.MeshStandardMaterial({ color: '#7A5A3A' })); m.position.set(p.x, p.y + 1.1, p.z); G.add(m); };
     P.forEach(stake);
     const rope = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1, 6), new T.MeshStandardMaterial({ color: '#C9A86A' })); rope.visible = false; G.add(rope);
@@ -45,7 +46,7 @@ function ropeStretch(X) {
     const mid = { x: (P[0].x + P[1].x) / 2, z: (P[0].z + P[1].z) / 2 };
     // the camera: on the Mount's side of the stakes, looking back at them and the quarry face behind; always well above the ground on the way
     let top = Math.max(P[0].y, P[1].y);
-    for (let k = 0; k <= 18; k += 3) { try { top = Math.max(top, X.ground(mid.x + bx * k, mid.z + bz * k)); } catch (e) { /* */ } }
+    for (let k = 0; k <= 18; k += 3) { try { top = Math.max(top, shownGround(X, mid.x + bx * k, mid.z + bz * k)); } catch (e) { /* */ } }
     const midY = (P[0].y + P[1].y) / 2;
     near(X, true); X.shot([mid.x + bx * 18, top + 11, mid.z + bz * 18], [mid.x - bx * 3, midY + 0.6, mid.z - bz * 3], 1.0);
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h139-rope'; cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:55;touch-action:none;pointer-events:auto';

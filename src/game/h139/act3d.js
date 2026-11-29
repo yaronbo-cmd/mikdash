@@ -11,6 +11,14 @@
  *    word and no points, medium −20, severe −40 (X.loss: never under zero). The stars, and the full-screen perfect, are the director's.
  *  · no timer: nothing fails from waiting.
  */
+/** the ground as it is SHOWN: the world's floor (X.ground) and the Mount's hill mesh, whichever is higher. (Beyond the old platform's
+ *  bounds X.ground answers the valley's terrain, while the hill's own mesh still shows up to ~2.2 amot above it at the SW corner:
+ *  stones set on X.ground there sank into the hill.) */
+export function shownGround(X, x, z) {
+  let y = 0; try { y = X.ground(x, z); } catch (e) { y = 0; }
+  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
+  return y;
+}
 export const DP = { slider: 160, target: 64, snap: 48, lift: 72, gap: 12 };
 const LBL = {
   chip: 'שבב', deviated: 'הסדק סטה', crater: 'מכתש', fork: 'הסדק התפצל', aside: 'הסדק פנה הצידה',
@@ -41,7 +49,7 @@ export function act3d(m, X, def) {
   A.mat = (c, o = {}) => { const key = c + JSON.stringify(o); return A.mats[key] || (A.mats[key] = new T.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0, ...o })); };
   A.box = (w, h, d, mat, x = 0, y = 0, z = 0, parent = A.G) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), mat); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; parent.add(b); return b; };
   A.cyl = (r, h, mat, parent = A.G, seg = 12) => { const c = new T.Mesh(new T.CylinderGeometry(r, r, h, seg), mat); c.castShadow = true; parent.add(c); return c; };
-  A.ground = (x, z) => { try { return X.ground(x, z); } catch (e) { return 0; } };
+  A.ground = (x, z) => shownGround(X, x, z);
   // ── the screen: the world's projection, and back onto a plane ──
   A.scr = (x, y, z) => { if (x && typeof x === 'object') { z = x.z; y = x.y; x = x.x; } const q = X.view.project(x, y, z); return { x: q.x, y: q.y, on: q.on }; };
   const RC = new T.Raycaster(), V2 = new T.Vector2(), PL = new T.Plane(), HIT = new T.Vector3();

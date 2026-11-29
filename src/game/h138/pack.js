@@ -110,7 +110,7 @@ export function makePack15(env = {}) {
       const low = await resultCard(M);
       if (!M.st.finale) {
         try { await fin(X, M); } catch (e) { console.warn('[h138] finale', e && e.message); }
-        M.st.finale = 1; X.save(); P.film = [];
+        M.st.finale = 1; X.save(); P.film = []; P.endTitle = '';   // (review 29.11: no title after the flood)
       }
       if (low) { P.again = low; try { X.line(`שוב, לשיפור: ${TITLES[low]}. הולכים אל העבודה`, 4000); } catch (e) { /* */ } }
       h131Card(true);

@@ -45,9 +45,9 @@ export const PATH = Object.freeze([
   { t: 0.55, p: [-117, 34, 0], a: [-80, 32, 0] },
   { t: 1.1, p: [-99, 37, 0], a: [-52, 30, 0] },
   { t: 1.7, p: [-84, 72, 0], a: [-40, 22, 0] },
-  { t: 2.35, p: [-66, 118, 14], a: [-34, 18, -2] },
-  { t: 3.1, p: [-36, 168, 62], a: [-28, 16, -18] },
-  { t: 5.0, p: [24, 250, 150], a: [-40, 20, -12] },
+  { t: 2.35, p: [-66, 112, 16], a: [-34, 18, -2] },
+  { t: 3.3, p: [-26, 96, 50], a: [-36, 22, -6] },
+  { t: 5.0, p: [-2, 60, 46], a: [-48, 30, -6] },   // (review 29.11: the last picture low and three-quarter from the south-east, the altar and its flame the heart of it, the House and the sunset sky behind)
 ]);
 export const THRESHOLD_X = -98;   // the Heichal's door (BOOK.s14: the Heichal x −138 … −98): the wave begins only once the camera is past it
 
@@ -138,7 +138,7 @@ function glows(X) {
   }
   // the flame (the first torch of stage 16's film): a column of two glows that flicker
   function flame(at) {
-    const a = new THREE.Sprite(new THREE.SpriteMaterial({ map: fl, color: '#FFB24A', blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, toneMapped: false, fog: false, opacity: 0 }));
+    const a = new THREE.Sprite(new THREE.SpriteMaterial({ map: fl, color: '#FF8A2A', blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, toneMapped: false, fog: false, opacity: 0 }));
     const b = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: '#FFF0C0', blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, toneMapped: false, fog: false, opacity: 0 }));
     a.position.set(at[0], at[1] + 5, at[2]); b.position.set(at[0], at[1] + 3.5, at[2]); a.renderOrder = b.renderOrder = 999; root.add(a); root.add(b);
     items.push({ s: a, s2: b, t: 0, life: 1e9, kind: 'flame', at }); return a;
@@ -160,7 +160,7 @@ function glows(X) {
       } else if (it.kind === 'flame') {
         const k = Math.min(1, it.t / 0.6), fz = 1 + 0.12 * Math.sin(it.t * 23) + 0.08 * Math.sin(it.t * 37 + 1);
         it.s.material.opacity = 0.95 * k * (it.fade == null ? 1 : it.fade); it.s2.material.opacity = 0.85 * k * (it.fade == null ? 1 : it.fade);
-        it.s.scale.set(7 * fz, 11 * fz, 1); it.s2.scale.set(4.2, 5.6 * fz, 1);
+        it.s.scale.set(4.2 * fz, 9 * fz, 1); it.s2.scale.set(1.8, 3.8 * fz, 1);
       } else if (it.kind === 'ring') {
         const u = Math.min(1, it.t / 1.2); it.m.opacity = 0.85; it.bars.forEach((b, j) => { b.scale.x = Math.max(0.001, Math.min(1, u * 4 - j)); });
       }
@@ -251,21 +251,22 @@ async function awaken(X, o, B1) {
   const total = Math.max(0, o.total | 0), gain = o.gain | 0, step = (total + gain) / Math.max(1, reach);
   snd.breath(k);
   let t = 0, last = performance.now(), waveT = -1, idx = 0, trumpet = false, flameOn = false, sunset = false;
-  const T_END = 5.0, WSTEP = 1.9 / 7;   // (the wave runs ≈ 1.9 s to the rock; fewer stars stop it sooner at the same pace)
+  const T_END = 6.5, T_MOVE = 5.0, WSTEP = 1.9 / 7;   // (review 29.11: the motion as approved, then the last picture held 1.5 s)
+  let exp0 = null; const RN = (() => { try { return globalThis.__T && globalThis.__T.renderer; } catch (e) { return null; } })();   // (the wave runs ≈ 1.9 s to the rock; fewer stars stop it sooner at the same pace; RN: the exposure dimmed while the gold runs)
   while (t < T_END) {
     const now = await raf(), dt = Math.min(0.25, (now - last) / 1000); last = now; t += dt;
     // the box rises (the first second), then the section is put away
     if (B1 && B1.three) { if (t < 1.0) B1.view.still(dt, ss(Math.min(1, t)) * 2.9); else { try { B1.three.dispose(); } catch (e) { /* */ } B1.three = null; try { if (X.view && X.view.closeCam) X.view.closeCam(true, 'h138-fin'); } catch (e) { /* */ } } }
     // the doors open to the day
     if (sanc && sanc.setDoors && t < 1.6) { try { sanc.setDoors(Math.min(1, t / 1.2)); } catch (e) { /* */ } }
-    const [p, a] = camAt(path, t); X.shot(p, a, 0.001);
+    const [p, a] = camAt(path, Math.min(t, T_MOVE)); X.shot(p, a, 0.001);
     if (waveT < 0 && cam.position.x > THRESHOLD_X) waveT = 0;
     if (waveT >= 0) {
       waveT += dt;
       while (idx < places.length && waveT >= idx * WSTEP) {
         const w = places[idx]; G.flash(w.at, w.r * 1.3, 1.5); for (const s of w.side || []) G.flash(s, w.r * 0.45, 1.2);
         try { X.sparks(w.at[0], w.at[1], w.at[2], 26); } catch (e) { /* */ }
-        snd.layer(idx, T_END - t, k); O.count(Math.round(step * (idx + 1)));
+        snd.layer(idx, T_END - t, k); O.count(Math.round(step * (idx + 1) * 0.85));
         try { if (X.haptic) X.haptic(12 + idx * 3); } catch (e) { /* */ }
         idx++;
         if (idx === places.length && o.bonus && stars === 3) G.ring(yOf);
@@ -274,13 +275,17 @@ async function awaken(X, o, B1) {
       const end = places.length * WSTEP, u = (waveT - (end - WSTEP)) / 0.9;
       if (stars === 1) O.band(Math.max(0, Math.min(1, waveT / (end + 0.6))));
       else if (u > 0) O.veil(stars, Math.max(0, Math.sin(Math.min(1, u) * Math.PI)) * (stars === 3 ? 0.92 : 0.7));
-      if (!trumpet && waveT >= Math.max(end, 1.9) + 0.05) { trumpet = true; snd.trumpet(stars === 3 ? 1.2 : stars === 2 ? 0.55 : 0.8, k); try { X.shake(0.25, 0.35); } catch (e) { /* */ } try { if (X.haptic) X.haptic([30, 30, 60]); } catch (e) { /* */ } }
+      if (!trumpet && waveT >= Math.max(end, 1.9) + 0.05) { trumpet = true; snd.trumpet(stars === 3 ? 1.2 : stars === 2 ? 0.55 : 0.8, k); O.count(Math.round(step * places.length)); /* (the counter peaks with the blast) */ try { X.shake(0.25, 0.35); } catch (e) { /* */ } try { if (X.haptic) X.haptic([30, 30, 60]); } catch (e) { /* */ } }
     }
     // the wave gathers into one flame on the altar (the first torch of stage 16's film) and the sky turns to sunset under a warm veil
     if (!flameOn && t >= 3.5) { flameOn = true; G.flame([-38, 25.5, -3.5]); }
-    if (t >= 3.4 && t < 4.4) { const v = Math.sin(((t - 3.4) / 1.0) * Math.PI); O.warm(v * 0.55); if (!sunset && t >= 3.9) { sunset = true; try { const E = X.pack && X.pack.time; if (E && E.setTime) E.setTime('dusk'); } catch (e) { /* */ } } } else O.warm(0);
+    // review 29.11: the warm light comes AS the wave starts (under a short warm veil) and the world is a little darker while it runs —
+    // the gold (not tone-mapped) stands out of it instead of drowning in a white noon
+    if (waveT >= 0 && waveT < 0.7) { const v = Math.sin((waveT / 0.7) * Math.PI); O.warm(v * 0.55); if (!sunset && waveT >= 0.3) { sunset = true; try { const E = X.pack && X.pack.time; if (E && E.setTime) E.setTime('dusk'); } catch (e) { /* */ } } } else O.warm(0);
+    if (sunset && RN) { if (exp0 == null) exp0 = RN.toneMappingExposure; const dim = t < T_MOVE ? 0.68 : 0.68 + 0.32 * Math.min(1, (t - T_MOVE) / 1.5); RN.toneMappingExposure = exp0 * dim; }
     G.tick(dt); O.tick(dt);
   }
+  if (RN && exp0 != null) RN.toneMappingExposure = exp0;
   O.out(); snd.stop();
   // the flame stays into the film, then dies down quietly
   (async () => { let f = 1; while (f > 0) { await raf(); f -= 1 / 60 / 4; G.fadeFlame(Math.max(0, f)); G.tick(1 / 60); } G.dispose(); })();

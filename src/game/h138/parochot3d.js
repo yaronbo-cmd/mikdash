@@ -107,6 +107,7 @@ export function parochot3D(X, lv) {
         zEnd = e === 'S' ? PO.z1 : PO.z0;
         const hp = onPlane(SC, info.HOOK[e], xf + sgn * 0.02);
         hook[e].visible = !!hp; if (hp) hook[e].position.set(hp[0], hp[1], hp[2]);
+        { const on = S.readyOn && (S.phase === 'heichal' ? 'S' : 'N') === e; const sc = on ? 1.6 + 0.2 * Math.sin(performance.now() / 90) : 1; hook[e].scale.set(sc, sc, sc); }   // (ready: the open clasp grows and beats)
         const show = d.fold > 0.01 || d.hooked; flap[e].visible = show;
         if (show) {
           const gp = onPlane(SC, d.hooked ? info.HOOK[e] : info.grip(e), xf);

@@ -83,6 +83,11 @@ export function parochotView(SC, lv, opt = {}) {
       g.strokeStyle = wf ? '#FFC94A' : `rgba(255,201,74,${0.5 + 0.4 * Math.sin(t * 4)})`; g.lineWidth = 3; g.beginPath(); g.arc(gp.x, gp.y, 30, 0, 7); g.stroke();
       if (S.phase === 'teivah' && S.P.palm === 'none' || S.finale) { const hf = [...F.values()].find((o) => o.role === 'help'); g.strokeStyle = hf ? '#7FD8FF' : 'rgba(127,216,255,.55)'; g.beginPath(); g.arc(HELP.x, HELP.y + S.helper.y, 30, 0, 7); g.stroke(); }
       if (S.free && !S.pulses.length) hand(true, gp.x + (e === 'S' ? 40 : -40), gp.y + 20, t);
+      // the way out's hint (after three misses): as a wave nears the north end, the edge to move and its direction pulse once
+      if (S.hint) for (const p of S.pulses) { if (p.dir >= 0 || Math.abs(p.A) < P.PV.QUIET) continue; const ta = (p.z + 10) / P.PV.SPEED; if (ta > 0.9 || ta < 0) continue;
+        const k = 1 - ta / 0.9, at = S.P.palm === 'none' || S.finale ? [grip('N'), { x: HELP.x, y: HELP.y + S.helper.y }] : [grip('N')];
+        for (const q of at) { g.strokeStyle = `rgba(255,236,170,${0.25 + 0.6 * k})`; g.lineWidth = 3 + 3 * k; g.beginPath(); g.arc(q.x, q.y, 34 + 14 * (1 - k), 0, 7); g.stroke(); g.beginPath(); g.moveTo(q.x, q.y - 26); g.lineTo(q.x, q.y - 50); g.moveTo(q.x - 7, q.y - 42); g.lineTo(q.x, q.y - 50); g.lineTo(q.x + 7, q.y - 42); g.stroke(); }
+        break; }
     }
   }
   function cloth(y0, sgn, depth, cols) {
@@ -120,10 +125,13 @@ export function parochotView(SC, lv, opt = {}) {
         if (ev.e === 'tear') { snd('tear'); buzz(80); loss(gp.x, gp.y - 50, 20 * mul, 'קרע בשפה'); }
         if (ev.e === 'catch') { const at = ev.who === 'H' ? { x: HELP.x, y: HELP.y } : ev.edge === 'S' ? grip('S') : grip('N'); snd(ev.kind === 'catch' ? 'catch' : 'cloth'); if (ev.kind === 'catch') buzz(15); pop(at.x, at.y - 34, ev.kind === 'catch' ? 'נתפס' : ev.kind === 'part' ? 'כמעט' : ev.kind === 'fast' ? 'חזק מדי' : 'חלש מדי', ev.kind === 'catch' ? '#BFF7C0' : '#FFE0A0'); }
         if (ev.e === 'second' && opt.onCaught && !S.caughtSent) { S.caughtSent = 1; opt.onCaught(S); }   // (the finale: the second catch is the player's last deed)
+        if (ev.e === 'way-out') pop(320, 120, 'ממשיכים הלאה', '#FFE0A0');
         if (ev.e === 'to-box') fade = 0.001;
         if (ev.e === 'done') { endT = 0.01; }
         if (opt.onEvent) opt.onEvent(ev, S);
       }
+      // the hook ready (review 29.11): the full fold held, the cloth at that end calm — one soft click, the clasp's ring lights (3D)
+      { const d = S.edges[e]; const rdy = !!(wf && !wf.up && !d.hooked && d.fold >= 0.95 && Math.abs(P.uAt(S, e === 'S' ? 10 : -10)) < P.PV.CALM); if (rdy && !S.readyOn) { snd('tick'); buzz(8); } S.readyOn = rdy; }
       if (S.palm && lv === 1 && !S.palmBonus) { S.palmBonus = 1; bonus(ZX(S.palm.z), OUT_Y + 60, 10, 'ריסון'); }
     }
     if (S && S.moving) fade = Math.min(1, S.moving > 3 ? (6 - S.moving) / 2 : S.moving / 2); else if (fade > 0 && !(S && S.moving)) fade = Math.max(0, fade - dt * 1.5);

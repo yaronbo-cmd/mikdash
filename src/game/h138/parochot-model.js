@@ -220,7 +220,7 @@ function decide(S, p) {
   let best = null;
   for (const h of H) { const v = w.peak[h.who]; if (v == null || v < PV.CATCH_MIN) continue; const r = (v - vs) / vs; if (!best || Math.abs(r) < Math.abs(best.r)) best = { who: h.who, v, r }; }
   if (S.finale && best && S.finale.got === 1 && best.who === 'N') best = null;   // the echo: the other hand (the inner's fold sits in its hook)
-  if (!best) { E.push({ e: 'miss', edge: w.e, A: p.Aarr }); if (S.finale) S.finale.tries += 0; return E; }
+  if (!best) { E.push({ e: 'miss', edge: w.e, A: p.Aarr }); if (H.length && Math.abs(p.Aarr) >= PV.QUIET) E.push(...missed(S)); return E; }   // (a miss counts only where a hand waits, and on a wave worth catching)
   let kind;
   if (Math.abs(best.r) <= PV.TOL) { p.A = p.Aarr * PV.CATCH_BACK; kind = 'catch'; }
   else if (best.r > PV.TOL) { p.A = p.Aarr * PV.CATCH_BACK; const ex = emit(S, w.e, Math.sign(p.Aarr) * PV.AMAX * (best.v - vs) / PV.VREF, 'excess'); kind = 'fast'; void ex; }
@@ -230,9 +230,10 @@ function decide(S, p) {
   const isFree = p.free && (p.why !== 'running' || !S.touched);
   const c = { kind, who: best.who, A: p.Aarr, r: best.r, t: S.t, free: isFree };
   S.catches.push(c); E.push({ e: 'catch', ...c, edge: w.e });
+  if ((kind === 'fast' || kind === 'slow') && !isFree) E.push(...missed(S));
   if (!isFree) {
     const st = S.step;
-    if (st && st.k === 'catch' && (kind === 'catch' || kind === 'part')) E.push(closeStep(S, kind === 'catch' ? 'gold' : 'good'));
+    if (st && st.k === 'catch' && (kind === 'catch' || kind === 'part')) { S.hint = false; E.push(closeStep(S, kind === 'catch' ? (st.miss >= MISS.HINT ? 'good' : 'gold') : 'good')); }
     if (S.finale) {
       const F = S.finale;
       if (kind === 'catch' && F.got === 0 && best.who === 'N' && p.why === 'last') { F.got = 1; p.why = 'echo'; E.push({ e: 'first' }); }
@@ -240,6 +241,15 @@ function decide(S, p) {
     }
   }
   return E;
+}
+/** the way out (review 29.11, rule 67: a child who cannot catch is never locked in): every miss on a catch step counts; from the third
+ * the view pulses the edge to move as the next wave comes (S.hint); the sixth closes the step 'ok' — the work goes on, fewer points */
+export const MISS = Object.freeze({ HINT: 3, OUT: 6 });
+function missed(S) {
+  const st = S.step; if (!st || st.k !== 'catch' || S.finale) return [];
+  st.miss = (st.miss | 0) + 1; S.misses = (S.misses | 0) + 1; if (st.miss >= MISS.HINT) S.hint = true;
+  if (st.miss >= MISS.OUT) { S.hint = false; const e = closeStep(S, 'ok', 'out'); return e ? [{ e: 'way-out' }, e] : []; }
+  return [];
 }
 /** the finale: the outer's fold settles into its hook in the south and sends one big wave north (on the first touch, not by a clock) */
 function finaleWave(S) {

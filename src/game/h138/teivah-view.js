@@ -86,7 +86,7 @@ export function teivahView(SC, lv, opt = {}) {
     // the handle: a wooden bar; along it the ENGRAVED straight line, and the tool's light body beside it, bending over a lip
     const { x0, x1, y } = HANDLE, L = x1 - x0;
     g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 - 10, y - 20, L + 20, 40, 14); g.fill(); g.stroke();
-    const sep = (S.bend / T.TV.BEND) * 24;            // dp between the arc and the line (≤ 24 at 12°)
+    const sep = (S.bend / T.TV.BEND) * 24 * (lv === 1 ? 1.6 : lv === 2 ? 1.25 : 1);   // dp between the arc and the line (≤ 24 at 12°; review 29.11: generous at level 1, finer after, never gone)
     const snapped = S.bend < T.TV.SNAP * 0.5;
     // the body (light wood), an arc
     g.strokeStyle = snapped ? '#FFF2CF' : '#EED8AE'; g.lineWidth = 7; g.lineCap = 'round';
@@ -125,8 +125,11 @@ export function teivahView(SC, lv, opt = {}) {
       const rf = take('rope'); if (rf && !rf.up) { riseHold += dt; if (riseHold >= 1) inp.rise = true; } else riseHold = 0;
       sweep();
       const E = T.step(S, dt, inp);
+      { const band = Math.floor((S.bend || 0) / 2.5); if (band > (S.bandWas | 0)) snd('tick'); S.bandWas = band; }
       for (const e of E) {
         if (e.e === 'tick') { snd('tick'); buzz(8); }
+        if (e.e === 'pole') { snd('snap'); buzz(12); }
+        if (e.e === 'pole-off') snd('cloth');
         if (e.e === 'crease') { snd('crease'); buzz(60); loss(O.x, O.y, 20 * MUL[lv], 'קמט בריקוע'); }
         if (e.e === 'scratch') { snd('crease'); loss(O.x, O.y + 40, 20 * MUL[lv], 'שריטה'); }
         if (e.e === 'pole-off' && e.knocked) { pop(120, 250, 'המוט זז', '#FFD9A0'); }

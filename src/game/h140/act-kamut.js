@@ -49,6 +49,7 @@ export const KAMUT_ACT = {
     const trayAt = (i) => { const k = (i * 7919) % 97; return { x: -3.85 + ((k % 7) / 6) * 1.1 - 0.55 + 0.55, z: -2.4 + ((Math.floor(k / 7) % 14) / 13) * 4.8, y: 0.25 + (i % 3) * 0.06 }; };
     const def = {
       build(A) {
+        A.dustScale = 0.3;   // (the table's close-up: small puffs)
         M = makeKamut({ lv: A.lv, region: A.region }); A.model = M;
         const e = E0('yard:wax'), g = A.ground(e.x, e.z); C = { x: e.x, y: g + 2.75, z: e.z }; A.stand = { x: e.x, z: e.z };
         const wood = A.mat('#8A6440', { flatShading: true }), wood2 = A.mat('#6E4E30', { flatShading: true }), wax = A.mat('#C9A24A', { roughness: 0.5 });
@@ -72,7 +73,7 @@ export const KAMUT_ACT = {
         syncTray(A);
         X.kohen(false);
       },
-      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.4, C.y + 13.5 * k, C.z + 8.2 * k], aim: [C.x + 0.4, C.y - 0.2, C.z + 0.9] }; },
+      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.4, C.y + 16 * k, C.z + 9.5 * k], aim: [C.x + 0.4, C.y - 0.2, C.z - 1.2] }; },
       ready(A) { A.hint = M.lv === 3 ? 'אסימוני מאה. הניחו את המוט על צללית (הקישו עליה)' : 'הניחו את המוט על צללית (הקישו עליה): השורה שלה מחכה'; S.ready = true; A.bot = { sil: (i) => silScr(A, i), tray: () => trayScr(A), tablet: (i) => pitScr(A, i, 4), rail: (t) => railBtn(A, t), seal: () => sealBtn(A), handle: () => A.right(), frame: (f) => frameBtn(A, f), pit: (j) => pitScr(A, M.g ? M.g.row : 0, j), tool: (k) => toolBtn(A, k), splitAt: () => splitScr(A) }; },
       claim(f, A) {
         if (!M || M.done) return null;
@@ -133,7 +134,7 @@ export const KAMUT_ACT = {
           const a = q.a, b = q.jump && u > 0.6 ? q.a : q.b, uu = q.jump ? (u < 0.6 ? u / 0.6 : (u - 0.6) / 0.4) : u, from = q.jump && u > 0.6 ? q.b : a;
           q.m.position.set(from.x + (b.x - from.x) * uu, from.y + (b.y - from.y) * uu + Math.sin(uu * Math.PI) * (q.jump && u > 0.6 ? 1.2 : 0.8), from.z + (b.z - from.z) * uu);
           q.m.rotation.y += dt * (q.jump ? 14 : 4);
-          if (u >= 1) { S.fly.splice(i, 1); if (q.jump) { A.G.remove(q.m); } else { q.m.rotation.y = 0; A.snd('stone'); A.buzz(6); try { X.dust(q.b.x, q.b.y, q.b.z, 2, 0.4); } catch (e) { /* */ } } if (!S.fly.length) { syncAll(A); if (M.g && M.g.pits.length >= KAMUT.group) A.hint = M.lv === 2 && !M.frame ? 'קבוצה מלאה. בחרו אמה, ומשכו את ידית המכבש (מימין) עד הסוף' : 'קבוצה מלאה! משכו את ידית המכבש (מימין) עד הסוף'; } }
+          if (u >= 1) { S.fly.splice(i, 1); if (q.jump) { A.G.remove(q.m); } else { q.m.rotation.y = 0; A.snd('stone'); A.buzz(6); } if (!S.fly.length) { syncAll(A); if (M.g && M.g.pits.length >= KAMUT.group) A.hint = M.lv === 2 && !M.frame ? 'קבוצה מלאה. בחרו אמה, ומשכו את ידית המכבש (מימין) עד הסוף' : 'קבוצה מלאה! משכו את ידית המכבש (מימין) עד הסוף'; } }
         }
         if (S.sink > 0 && S.sink < 1) S.sink = Math.min(1, S.sink + dt * 4);
         if (S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
@@ -168,7 +169,7 @@ export const KAMUT_ACT = {
         else if (can && !A.F.size && M.loops < 2) A.hand(Rc.x, Rc.y - 60);
         else if (sOk && !A.F.size && M.loops < 2) A.hand(sb.x, sb.y);
         if (S.flash) { const k = S.flash.t / S.flash.T; A.text(S.flash.s, A.W / 2, A.H * 0.36 - (1 - k) * 30, { px: S.flash.big ? 40 : 28, c: '#FFE27A' }); }
-        A.text(`כתב הכמויות · ${M.region === 'global' ? 'גיליון כללי' : 'גיליון ' + (BOOK.s01.site.regions[M.region] || { name: '' }).name} · רמה ${M.lv}`, A.W / 2, 150, { px: 15 });
+        
       },
       at() { return C ? groupWorld(M && M.g ? M.g.row : 0) : null; },
       dbg() { return M ? { sel: M.sel, rail: M.rail, frame: M.frame, pits: M.g ? M.g.pits.length : null, pressed: M.g ? M.g.pressed : null, mark: M.g ? M.g.mark : null, rows: M.rows.map((r) => `${r.type}:${r.filled}/${r.groups}`), loops: M.loops, pts: M.pts, max: M.max, done: M.done, fly: S.fly.length, splitDue: M.splitDue, q: M.quality() } : {}; },
@@ -196,7 +197,7 @@ export const KAMUT_ACT = {
     }
     function onPress(A, e) {
       S.sink = 0.01; A.buzz(e && e.k === 'mark' ? [30, 40, 60] : [25, 20, 25]); A.snd(e && e.k === 'mark' ? 'crack' : 'tier');
-      try { const p = groupWorld(M.g.row); X.dust(p.x, p.y, p.z, 8, 1.2); } catch (er) { /* */ }
+      try { const p = groupWorld(M.g.row); X.sparks(p.x, p.y + 0.2, p.z, 10); } catch (er) { /* */ }
       A.hint = e && e.k === 'mark' ? (e.why === 'frame' ? 'נמדד באמה הלא נכונה: סימן אדמדם. גרדו אותו' : 'ספירה כפולה: אסימון של קבוצה אחרת נדחס. גרדו') : 'נדחס! הקישו על החותם';
     }
     function stamp(A) {

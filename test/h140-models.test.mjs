@@ -100,3 +100,28 @@ test('stage 0: the chain, the first readiness (four level-A sheets in the south-
   const up = S.finish('seker', 1, 'sw', { q: 'exact', stars: 3 }); assert.equal(up.up, true); assert.equal(S.levelOf('seker'), 2);
   void st; assert.equal(PLAN0.length, 12);
 });
+
+import { makeGram, leafCoords, PLAN_SEGS, ELEV_SEGS, GRAM } from '../src/game/h140/m-gram.js';
+function drawAll(M) { for (const s of M.need) { const [a, b] = s.split('-'); M.setAnchor(a); M.drop(b); } }
+test('gram A: the plan lines locked in one pull each, the fold opens the elevation; exact, 3 stars, perfect', () => {
+  const M = makeGram({ lv: 1 }); assert.equal(M.need.length, PLAN_SEGS(true).length);
+  drawAll(M); assert.equal(M.phase, 'fold');
+  assert.equal(M.fold(100), null, 'short'); M.fold(GRAM.fold); assert.ok(M.done);
+  const r = M.result(); assert.equal(r.q, 'exact'); assert.equal(r.stars, 3); assert.ok(r.perfect); assert.equal(r.pts, r.max);
+});
+test('gram A: a pair not required creases once per pair (light), the line returns; four creases = wrong', () => {
+  const M = makeGram({ lv: 1 }); M.setAnchor('c1');
+  assert.equal(M.drop('p3').k, 'crease'); M.drop('p3'); assert.equal(M.creases.length, 1, 'the same pair: one crease');
+  M.drop('d3'); M.drop('p2'); M.drop('d2'); assert.equal(M.quality(), 'wrong'); assert.equal(M.dmg.light, 4);
+  assert.equal(M.drop(null).k, 'back');
+  M.drop('c2'); assert.equal(M.pts, GRAM.pts.more, 'after wrong tries: 10');
+});
+test('gram B: the elevation lines (with fill) then the fold back; gram C: two folds, the view held at 30° for 0.8 s rises', () => {
+  const B = makeGram({ lv: 2 }); assert.deepEqual(B.need, ELEV_SEGS(true)); drawAll(B); B.fold(130); assert.ok(B.done); assert.equal(B.result().stars, 3);
+  const C = makeGram({ lv: 3 }); assert.equal(C.phase, 'fold'); C.fold(120); assert.equal(C.leaf, 'elev'); C.fold(120); assert.equal(C.phase, 'view');
+  C.turnStart(); C.turn(28); assert.equal(C.view.deg, 30); for (let t = 0; t < 0.9; t += 0.1) C.step(0.1);
+  assert.ok(C.done); assert.equal(C.result().pts, C.max);
+  const pts = { c1: { x: 0, z: 0, y: 0 }, c2: { x: 10, z: 0, y: 1 }, inward: { x: 0, z: 1 } };
+  for (const k of ['p1', 'p2', 'p3', 'p4', 'd1', 'd2', 'd3']) pts[k] = { x: 5, z: 3, y: 0.5 };
+  const L = leafCoords(pts); assert.deepEqual(L.plan.c1, [0.1, 0.2 * 0.62]); assert.ok(Math.abs(L.plan.c2[0] - 0.9) < 1e-9);
+});

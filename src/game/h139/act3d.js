@@ -73,7 +73,7 @@ export function act3d(m, X, def) {
     const out = model.events.slice(A.ev); A.ev = model.events.length;
     for (const e of out) {
       const at = (atOf && atOf(e)) || A.at();
-      if (e.k === 'score') { try { X.hit(at, GR[e.grade] || 'ok', { text: '', craft: 'בונים', lift: 1.2 }); } catch (er) { /* */ } if (e.grade === 'gold') { try { X.quick(at, 'מדויק!'); } catch (er) { /* */ } } }
+      if (e.k === 'score') { try { X.hit(at, GR[e.grade] || 'ok', { text: '', craft: 'בונים', lift: 1.2, dust: A.dustScale }); } catch (er) { /* */ } if (e.grade === 'gold') { try { X.quick(at, 'מדויק!'); } catch (er) { /* */ } } }
       else if (e.k === 'damage') A.damage(e.level, e.why, at);
     }
     return out;

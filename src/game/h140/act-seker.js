@@ -128,7 +128,7 @@ export const SEKER_ACT = {
         for (const e of out) {
           if (e.k === 'locked') { A.snd('tier'); A.buzz([20, 30, 20]); S.flash = { s: 'מפולס!', t: 1 }; A.hint = 'הכורובטס מפולס. הקישו על חותם המגילה (🔏)'; try { const p = worldAt(); X.sparks(p.x, p.y + 3.5, p.z, 10); } catch (er) { /* */ } }
           if (e.k === 'sealed') { A.snd('rope'); S.scroll.push({ k: 'st', i: e.i }); }
-          if (e.k === 'next') { S.camKey = ''; place(A); A.hint = e.phase === 'depth' ? 'נקודת עומק: משכו את החבל למטה (בחצי הימני). עוצרים כשהאנך נוגע בקרקע' : e.phase === 'drain' ? 'החזיקו את הכד (מימין) מעל הנקודה המסומנת: לאן המים זורמים?' : 'לתחנה הבאה: כוונו אל המוט של התחנה שלפניה'; }
+          if (e.k === 'next') { S.camKey = ''; place(A); A.hint = e.phase === 'depth' ? 'נקודת עומק: משכו את החבל למטה (בחצי הימני). עוצרים כשהאנך נוגע בקרקע' : e.phase === 'drain' ? 'החזיקו את הכד (מימין) מעל הנקודה המסומנת: לאן המים זורמים?' : `לתחנה הבאה (${(M.cur() && M.cur().name) || ''}): כוונו אל המוט של התחנה שלפניה`; }
           if (e.k === 'knot') { A.snd(e.touch ? 'stone' : 'rope'); if (e.touch) { A.buzz(30); A.hint = 'האנך נגע בקרקע: החבל התרפה. הקישו על החותם'; } else if (e.past) A.hint = 'החבל מתפתל על הקרקע: יותר מדי. החזירו קצת למעלה'; else if (e.near) { A.buzz([8, 20, 8]); A.hint = 'האנך כמעט בקרקע: עוד קשר אחד, לאט'; } else A.buzz(6); }   // (the review of build 140: a warning knot before the ground)
           if (e.k === 'depthSealed') { S.scroll.push({ k: 'dp', j: e.j, err: e.err }); A.hint = e.err === 0 ? 'עומק מדויק!' : `טעות של ${Math.abs(e.err)} ${Math.abs(e.err) === 1 ? 'קשר' : 'קשרים'}: נשמר בגיליון`; }
           if (e.k === 'flow') { S.wayShown = 3; A.snd('water'); A.buzz(20); A.hint = 'ראו לאן המים זרמו. גררו את סימן הניקוז (משמאל) אל אחת משלוש היציאות'; }
@@ -147,8 +147,9 @@ export const SEKER_ACT = {
         const Rc = A.right(), s = M.cur();
         // the plumbs against their marks (§12.1): two little gauges over the chorobates' ends
         if (M.phase === 'station' && s) {
-          const L = A.scr(choWorld(-3.2, 2.2)), Rr = A.scr(choWorld(3.2, 2.2)), dev = Math.max(-60, Math.min(60, s.dev)), ok = Math.abs(s.dev) <= SEKER.mark;
-          for (const q of [L, Rr]) { A.rr(q.x - 40, q.y - 12, 80, 24, 8, 'rgba(25,16,6,.6)'); A.seg({ x: q.x, y: q.y - 14 }, { x: q.x, y: q.y + 14 }, '#FFD24A', 3); A.disc(q.x + dev * 0.6, q.y, 7, ok ? '#9EF08A' : '#E8DCC0', '#222', 2); }
+          const L = A.scr(choWorld(-3.2, 2.2)), Rr = A.scr(choWorld(3.2, 2.2)), dev = Math.max(-60, Math.min(60, s.dev)), ok = Math.abs(s.dev) <= (s.mark || SEKER.mark);
+          const mw = (s.mark || SEKER.mark) * 0.6; for (const q of [L, Rr]) { A.rr(q.x - 40, q.y - 12, 80, 24, 8, 'rgba(25,16,6,.6)'); A.rr(q.x - mw, q.y - 10, 2 * mw, 20, 4, 'rgba(255,210,74,.28)'); A.seg({ x: q.x, y: q.y - 14 }, { x: q.x, y: q.y + 14 }, '#FFD24A', 3); A.disc(q.x + dev * 0.6, q.y, 7, ok ? '#9EF08A' : '#E8DCC0', '#222', 2); }
+          A.text(`תחנה ${s.i + 1}: ${s.name || ''}`, A.W / 2, A.H - 24, { px: 16, c: s.ground === 'flat' ? '#FFF6E0' : '#FFD24A' });   // (round 2 of the review: each station its ground)
           if (!s.aimed) { A.text('⟷', A.W * 0.25, A.H * 0.62, { px: 34 }); A.text(`${Math.round(Math.abs(s.yaw))}°`, A.W * 0.25, A.H * 0.62 + 30, { px: 15 }); if (!A.F.size) A.hand(A.W * 0.25 + 30 * Math.sin(A.t * 2), A.H * 0.55); }
           A.vslider(Rc.x, Rc.y - 110, s.k, { icon: '🦵', label: 'רגל', fill: s.aimed ? undefined : 'rgba(100,100,100,.3)' });
           if (s.aimed && !s.touched && !A.F.size) A.hand(Rc.x, Rc.y - 60);

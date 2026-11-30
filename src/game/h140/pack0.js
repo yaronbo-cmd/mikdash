@@ -203,7 +203,15 @@ function unfold(X, M) {
     const layers = [[], [], []];
     SW.forEach((sg, i) => { const [a, b] = sg.split('-').map((id) => pointOf('sw', id)); if (a && b) layers[i % 2].push(groundLine(X, G, gold, a, b, 4.2, 0.6)); });
     for (const r of REGIONS) if (r !== 'sw') { const a = pointOf(r, 'c1'), b = pointOf(r, 'c2'); layers[2].push(groundLine(X, G, pale, a, b, 3.2, 0.5)); }
-    X.shot([-150, 250, 560], [-255, -25, 315], 1.4);   // (the south-west's lines in the middle of the frame, the other regions' wall lines beyond)
+    // (round 2 of the review: what the plan lacks is marked now, in red, before it costs in stage 01)
+    const ALL = ['c1-c2', 'c1-p1', 'c2-p4', 'p1-p2', 'p2-p3', 'p3-p4'], missing = ALL.filter((sg) => !SW.includes(sg) && !SW.includes(sg.split('-').reverse().join('-')));
+    const red = new T.MeshBasicMaterial({ color: '#E0583A', transparent: true, opacity: 0, depthWrite: false });
+    for (const sg of missing) { const [a, b] = sg.split('-').map((id) => pointOf('sw', id)); if (a && b) layers[1].push(groundLine(X, G, red, a, b, 3.0, 0.62)); }
+    const owed = (M.owed && M.owed('sw')) || {}, OWE = { stakes: 'יתדות', course: 'נדבך', rounds: 'סבב הובלה', carts: 'עגלות', tie: 'אבן קשירה', drainWrong: 'גומה בניקוז' };
+    const lacks = Object.entries(OWE).filter(([k]) => (owed[k] | 0) > 0).map(([k, n]) => (owed[k] > 1 ? `${n} ×${owed[k]}` : n));
+    // (round 2 of the review: the camera goes with the pulls — close on the south-west, then up, then the whole Mount)
+    const EYE = [-150, 250, 560], AIM = [-255, -25, 315], at = (f) => EYE.map((v, i) => AIM[i] + (v - AIM[i]) * f);
+    X.shot(at(0.55), AIM, 1.4);
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h140-tab'; cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:56;touch-action:none;pointer-events:auto';
     document.body.appendChild(cv); const g = cv.getContext('2d');
     let pulls = 0, drag = null, raf = 0, t = 0, op = [0, 0, 0], ended = false; const t0 = performance.now();
@@ -212,6 +220,8 @@ function unfold(X, M) {
       if (pulls >= 3) return; pulls++;
       try { X.play(pulls === 3 ? 'fanfare' : 'swoosh'); } catch (er) { /* */ } try { X.haptic && X.haptic(pulls === 3 ? [30, 40, 60] : 24); } catch (er) { /* */ }
       try { X.shake(0.15, 0.2); } catch (er) { /* */ }
+      try { X.shot(at(pulls === 1 ? 0.75 : pulls === 2 ? 1 : 1.6), AIM, pulls === 3 ? 1.6 : 0.9); } catch (er) { /* */ }
+      if (pulls === 2) X.line(lacks.length ? `באדום: מה שחסר בתוכנית (${lacks.join(' · ')}). זה יעלה בשלב 1` : 'בלי חוסרים: התוכנית שלמה!', 0);
       if (pulls === 3) { ended = true; globalThis.__H140_SHOW1 = true; setTimeout(() => { cancelAnimationFrame(raf); cv.remove(); X.line(''); setTimeout(() => { try { G.parent && G.parent.remove(G); } catch (er) { /* */ } sync0(X, M); }, 6000); res(); }, 1400); }
     };
     const tab = () => ({ x: innerWidth / 2, y: innerHeight - 90 });
@@ -219,7 +229,7 @@ function unfold(X, M) {
       t = (performance.now() - t0) / 1000; const dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(innerWidth * dpr)) { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
       for (let i = 0; i < 3; i++) { const want = pulls > i ? 1 : 0; op[i] += (want - op[i]) * 0.06; }
-      gold.opacity = Math.min(0.95, Math.max(op[0], op[1] * 0.95)); pale.opacity = op[2] * 0.5;
+      gold.opacity = Math.min(0.95, Math.max(op[0], op[1] * 0.95)); pale.opacity = op[2] * 0.5; red.opacity = op[1] * (0.55 + 0.3 * Math.sin(t * 5));
       for (let i = 0; i < 2; i++) for (const m of layers[i]) m.visible = op[i] > 0.02;
       if (!ended) {
         const p = tab(), dy = drag ? Math.max(0, Math.min(140, drag.y0 - drag.y)) : 0;

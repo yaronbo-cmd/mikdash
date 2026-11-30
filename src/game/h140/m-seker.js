@@ -23,8 +23,16 @@ export const SEKER = { aimTol: 4, mark: 12, hold: 0.8, legGain: 0.9, sway: 18, k
 /** the stations' hidden leg settings (0..1) and their first aims (deg off), by region — fixed, never random */
 export function stationsOf(region, lv) {
   const base = { sw: [0.62, 0.38, 0.71, 0.47], s: [0.44, 0.66, 0.35, 0.58], e: [0.69, 0.41, 0.56, 0.33], n: [0.36, 0.6, 0.45, 0.72] }[region] || [0.6, 0.4, 0.7, 0.5];
-  return base.map((k, i) => ({ i, kT: k, aim0: (i % 2 ? -1 : 1) * (26 + 9 * i + 4 * lv) }));
+  return base.map((k, i) => ({ i, kT: k, aim0: (i % 2 ? -1 : 1) * (26 + 9 * i + 4 * lv), ...TERRAIN[i % TERRAIN.length] }));
 }
+/** (the rule-67 review of build 140, round 2: four stations, four grounds — the same hands, a different touch) the leg's gain and the
+ *  marks' width by the ground: flat; a slope (the leg moves the plumbs fast: pull slowly); rock (narrow marks); the valley's lip (both) */
+export const TERRAIN = [
+  { ground: 'flat', name: 'מישור', gain: 0.9, mark: 12 },
+  { ground: 'slope', name: 'מדרון: הרגל רגישה, משכו לאט', gain: 1.45, mark: 12 },
+  { ground: 'rock', name: 'סלע: הסימנים צרים', gain: 0.9, mark: 8 },
+  { ground: 'lip', name: 'שפת הגיא: רגישה וצרה', gain: 1.45, mark: 8 },
+];
 
 export function makeSeker(o = {}) {
   const lv = Math.max(1, Math.min(3, o.lv | 0 || 1)), region = o.region || 'sw';
@@ -44,7 +52,7 @@ export function makeSeker(o = {}) {
   M.aim = (d) => { const s = M.cur(); if (M.phase !== 'station' || !s || s.aimed) return null; s.yaw = Math.max(-80, Math.min(80, s.yaw + d)); if (Math.abs(s.yaw) <= SEKER.aimTol) { s.yaw = 0; s.aimed = true; return ev({ k: 'aimed', i: s.i }); } return null; };
   /** the plumbs' deviation now (dp): the leg's error, and the wind's swing at level B and up until the channel is poured */
   M.swing = () => (lv >= 2 && !M.water ? SEKER.sway * Math.sin(M.swayT * 2.6) : 0);
-  M.devOf = (s) => (s.k - s.kT) * 160 * SEKER.legGain;
+  M.devOf = (s) => (s.k - s.kT) * 160 * (s.gain || SEKER.legGain);
   /** LEVEL (right): the leg's slider; step(dt, holding) runs the lock */
   M.leg = (k) => { const s = M.cur(); if (M.phase !== 'station' || !s || !s.aimed || s.locked) return null; s.touched = true; s.k = Math.max(0, Math.min(1, k)); return s; };
   M.pour = () => { if (lv < 2 || M.water) return null; M.water = true; return ev({ k: 'water' }); };
@@ -52,10 +60,10 @@ export function makeSeker(o = {}) {
     M.swayT += dt;
     const s = M.cur(); if (M.phase !== 'station' || !s || !s.aimed || s.locked) return;
     const dev = M.devOf(s), seen = dev + M.swing(); s.dev = seen;
-    const sg = Math.abs(dev) <= SEKER.mark ? 0 : Math.sign(dev);
+    const mk = s.mark || SEKER.mark, sg = Math.abs(dev) <= mk ? 0 : Math.sign(dev);
     if (s.touched && sg && s.lastSign && sg !== s.lastSign) s.cross++;
     if (sg) s.lastSign = sg;
-    if (Math.abs(seen) <= SEKER.mark && Math.abs(dev) <= SEKER.mark && s.touched) { s.held += dt; if (s.held >= SEKER.hold) { s.locked = true; s.devAt = dev; s.pts = gain(s.cross <= 1 ? 40 : s.cross <= 3 ? 20 : 10, 'level'); ev({ k: 'locked', i: s.i, dev }); } }
+    if (Math.abs(seen) <= mk && Math.abs(dev) <= mk && s.touched) { s.held += dt; if (s.held >= SEKER.hold) { s.locked = true; s.devAt = dev; s.pts = gain(s.cross <= 1 ? 40 : s.cross <= 3 ? 20 : 10, 'level'); ev({ k: 'locked', i: s.i, dev }); } }
     else s.held = 0;
     void holding;
   };

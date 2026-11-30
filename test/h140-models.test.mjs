@@ -76,7 +76,7 @@ test('seker B: the wind swings the plumbs past the mark (no lock) until the chan
 test('seker C: the jug flows after 1.5 s, the drain to the right outlet; the loop open → yellow, the worst station measured again turns red', () => {
   const M = makeSeker({ lv: 3, region: 'sw', knots: [1, 1, 1], exits: { ids: ['o1', 'o2', 'o3'], ok: ['o3'] } });
   M.pour();
-  for (let i = 0; i < 4; i++) { const s = M.cur(); M.aim(-s.yaw); M.leg(s.kT + (i === 1 ? 10 : 2) / (160 * SEKER.legGain)); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true); assert.ok(s.locked); M.seal(); }   // (one locked 10 dp high, three 2: 16 in all, more than a mark)
+  for (let i = 0; i < 4; i++) { const s = M.cur(); M.aim(-s.yaw); M.leg(s.kT + (i === 1 ? 7 : 2) / (160 * s.gain)); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true); assert.ok(s.locked); M.seal(); }   // (one locked 10 dp high, three 2: 16 in all, more than a mark)
   for (let j = 0; j < 3; j++) { M.pull(SEKER.knotDp + 1); M.seal(); }
   assert.equal(M.phase, 'drain'); for (let t = 0; t < 1.6; t += 0.1) M.jugHold(0.1); assert.ok(M.jug.flowed);
   M.drainTo('o3'); M.seal();

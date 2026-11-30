@@ -70,7 +70,7 @@ export const GRAM_ACT = {
       move(f, A) {
         if (f.role === 'line' || f.role === 'cross') { S.drag.x = f.x; S.drag.y = f.y; if (f.role === 'cross' && A.dist(f, { x: f.x0, y: f.y0 }) > 24 && M.anchor !== f.data.id) { M.setAnchor(f.data.id); A.snd('stone'); } }
         if (f.role === 'tab') { S.tab.d = Math.hypot(f.x - f.x0, f.y - f.y0); }
-        if (f.role === 'turn') { const e = M.turn(S.turn.deg0 + (f.x - S.turn.x0) * 0.3); if (e) { A.snd('stone'); A.buzz(5); S.dirty = true; } }
+        if (f.role === 'turn') { const e = M.turn(S.turn.deg0 + (f.x - S.turn.x0) * 0.3); if (e) { const on = viewMatch(A), near = Math.max(0, 1 - Math.abs(M.view.deg - GRAM.viewOk) / 45); A.snd(on > (S.lastOn || 0) ? (on >= 9 ? 'ting' : 'tick') : 'stone'); A.buzz(Math.round(4 + 16 * near)); S.lastOn = on; S.dirty = true; } }   // (round 2 of the review: the click sharpens toward the angle, and a point that lands on its mark ticks)
       },
       up(f, A) {
         if (f.role === 'cross' && A.dist(f, { x: f.x0, y: f.y0 }) <= 24) { S.drag = null; const e = M.setAnchor(f.data.id); if (e) { A.snd('rope'); A.buzz(8); A.hint = 'העוגן במקומו. גררו ממנו קו אל צלב אחר'; S.dirty = true; } return; }

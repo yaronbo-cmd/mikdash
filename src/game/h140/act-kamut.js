@@ -28,7 +28,15 @@ export const KAMUT_ACT = {
   prepare() {},
   make: (m, X) => {
     let M = null, C = null;
-    const S = { press: 0, fly: [], meshes: new Map(), signs: [], lastSel: -2, sweep: null, scrape: null, bump: 0, sink: 0, rim: null, flash: null, tools: null, drag: null };
+    const S = { press: 0, fly: [], meshes: new Map(), signs: [], lastSel: -2, sweep: null, scrape: null, bump: 0, sink: 0, rim: null, flash: null, tools: null, drag: null, squash: [] };
+    /** (the rule-67 review of build 140, round 2) each kind lands its own way: a giant low and heavy with a thud and a puff, a long stone a
+     *  knock, a small one a light tick, a cart rolls in, a craftsman a quick hop, a garment floats down without a sound of stone */
+    const LAND = {
+      giant: { arc: 0.35, spin: 1, snd: 'thud', buzz: 14, dust: 4, squash: 0.7 }, long: { arc: 0.7, spin: 3, snd: 'stone', buzz: 8, dust: 0, squash: 0.82 },
+      short: { arc: 0.9, spin: 6, snd: 'tick', buzz: 4, dust: 0, squash: 0.9 }, corner: { arc: 0.8, spin: 5, snd: 'stone', buzz: 6, dust: 0, squash: 0.86 },
+      cart: { arc: 0.3, spin: 0, snd: 'cart', buzz: 6, dust: 2, squash: 0.92 }, man: { arc: 1.1, spin: 2, snd: 'tap', buzz: 4, dust: 0, squash: 0.85 },
+      priest: { arc: 1.1, spin: 2, snd: 'ting', buzz: 4, dust: 0, squash: 0.85 }, garment: { arc: 1.3, spin: 1.5, snd: 'swoosh', buzz: 0, dust: 0, squash: 1, sway: true },
+    };
     const T = X.THREE;
     const W = (x, y, z) => ({ x: C.x + x, y: C.y + y, z: C.z + z });   // the table's frame (its top's centre)
     const geos = {};
@@ -132,10 +140,12 @@ export const KAMUT_ACT = {
           const q = S.fly[i]; q.t += dt; const u = Math.max(0, Math.min(1, (q.t - q.d) / 0.42));
           if (u <= 0) continue;
           const a = q.a, b = q.jump && u > 0.6 ? q.a : q.b, uu = q.jump ? (u < 0.6 ? u / 0.6 : (u - 0.6) / 0.4) : u, from = q.jump && u > 0.6 ? q.b : a;
-          q.m.position.set(from.x + (b.x - from.x) * uu, from.y + (b.y - from.y) * uu + Math.sin(uu * Math.PI) * (q.jump && u > 0.6 ? 1.2 : 0.8), from.z + (b.z - from.z) * uu);
-          q.m.rotation.y += dt * (q.jump ? 14 : 4);
-          if (u >= 1) { S.fly.splice(i, 1); if (q.jump) { A.G.remove(q.m); } else { q.m.rotation.y = 0; A.snd('stone'); A.buzz(6); } if (!S.fly.length) { syncAll(A); if (M.g && M.g.pits.length >= KAMUT.group) A.hint = M.lv === 2 && !M.frame ? 'קבוצה מלאה. בחרו אמה, ומשכו את ידית המכבש (מימין) עד הסוף' : 'קבוצה מלאה! משכו את ידית המכבש (מימין) עד הסוף'; } }
+          const fk = LAND[q.kind] || LAND.long;
+          q.m.position.set(from.x + (b.x - from.x) * uu, from.y + (b.y - from.y) * uu + Math.sin(uu * Math.PI) * (q.jump && u > 0.6 ? 1.2 : fk.arc), from.z + (b.z - from.z) * uu);
+          q.m.rotation.y += dt * (q.jump ? 14 : fk.spin); if (fk.sway && !q.jump) q.m.rotation.z = Math.sin(uu * 9) * 0.35;
+          if (u >= 1) { S.fly.splice(i, 1); if (q.jump) { A.G.remove(q.m); } else { q.m.rotation.y = 0; q.m.rotation.z = 0; const fk = LAND[q.kind] || LAND.long; A.snd(fk.snd); if (fk.buzz) A.buzz(fk.buzz); if (fk.dust) { try { X.sparks(q.m.position.x, q.m.position.y + 0.05, q.m.position.z, fk.dust); } catch (er) { /* */ } } if (!S.squash.includes(q.m)) { q.m.userData.sy = q.m.scale.y; S.squash.push(q.m); } q.m.scale.y = q.m.userData.sy * fk.squash; } if (!S.fly.length) { syncAll(A); if (M.g && M.g.pits.length >= KAMUT.group) A.hint = M.lv === 2 && !M.frame ? 'קבוצה מלאה. בחרו אמה, ומשכו את ידית המכבש (מימין) עד הסוף' : 'קבוצה מלאה! משכו את ידית המכבש (מימין) עד הסוף'; } }
         }
+        for (let i = S.squash.length - 1; i >= 0; i--) { const m = S.squash[i]; const sy = m.userData.sy || 1; m.scale.y += (sy - m.scale.y) * Math.min(1, dt * 10); if (Math.abs(m.scale.y - sy) < 0.01 * sy) { m.scale.y = sy; S.squash.splice(i, 1); } }
         if (S.sink > 0 && S.sink < 1) S.sink = Math.min(1, S.sink + dt * 4);
         if (S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
         A.drain(M, () => groupWorld(M.g ? M.g.row : Math.max(0, M.sel)));
@@ -161,6 +171,7 @@ export const KAMUT_ACT = {
         // the tools (C)
         if (M.splitDue) { for (const k of ['chisel', 'saw']) { const row = M.rows.find((r) => r.split === 0); if (row && row.tools && row.tools.includes(k)) continue; const p = S.tools && S.tools.k === k ? S.tools : toolBtn(A, k); A.button(p.x, p.y, 32, k === 'chisel' ? '🔨' : '🪚', { label: k === 'chisel' ? 'מפסלת' : 'מסור', px: 26 }); } const sp = splitScr(A); A.disc(sp.x, sp.y, 36 + 4 * Math.sin(A.t * 6), null, '#FFD24A', 3); }
         // the mark (B, C): its stroke count
+        M.rows.forEach((r, i) => { if (r.filled >= r.groups && r.split !== 0) { const q = silScr(A, i); if (q) { A.rr(q.x - 34, q.y - 40, 68, 22, 11, 'rgba(40,90,30,.85)'); A.text('✓ הושלם', q.x, q.y - 29, { px: 13, c: '#D8FFC8', stroke: false }); } } });   // (round 2 of the review: a closed section reads at a glance)
         if (M.g && M.g.mark) { const p = pitScr(A, M.g.row, 4); A.text(M.g.mark === 'frame' ? 'אמה לא נכונה: גרדו (3 תנועות הלוך ושוב)' : 'ספירה כפולה: גרדו (3 תנועות הלוך ושוב)', p.x, p.y - 50, { px: 15, c: '#FFB0A0' }); A.text('↔'.repeat(Math.max(0, 3 - M.g.scrapes)), p.x, p.y + 44, { px: 22, c: '#FFB0A0' }); }
         // the sweep's trail, the hand
         const sw = A.has('sweep'); if (sw && S.sweep) A.seg({ x: S.sweep.x0, y: S.sweep.y0 }, sw, 'rgba(255,233,160,.8)', 6);
@@ -189,7 +200,7 @@ export const KAMUT_ACT = {
     function flyGroup(A, e) {
       const base = M.g.pits.length - e.settled.length; let k = 0;
       const from = (i) => { const p = trayAt(i); return W(p.x, p.y, p.z); };
-      e.settled.forEach((t, j) => { const m = S.meshes.get(t.id) || tokenMesh(A, t.t); if (!m.parent) A.G.add(m); S.meshes.set(t.id, m); S.fly.push({ m, a: { ...m.position }, b: pitWorld(M.g.row, base + j), t: 0, d: k++ * 0.06, jump: false }); if (!m.position.x && !m.position.y) { const p = from(t.id); m.position.set(p.x, p.y, p.z); S.fly[S.fly.length - 1].a = p; } });
+      e.settled.forEach((t, j) => { const m = S.meshes.get(t.id) || tokenMesh(A, t.t); if (!m.parent) A.G.add(m); S.meshes.set(t.id, m); S.fly.push({ m, a: { ...m.position }, b: pitWorld(M.g.row, base + j), t: 0, d: k++ * 0.06, jump: false, kind: t.t }); if (!m.position.x && !m.position.y) { const p = from(t.id); m.position.set(p.x, p.y, p.z); S.fly[S.fly.length - 1].a = p; } });
       e.jumped.forEach((t) => { const m = tokenMesh(A, t.t); A.G.add(m); const p = from(t.id); m.position.set(p.x, p.y, p.z); S.fly.push({ m, a: p, b: pitWorld(M.g.row, 4), t: 0, d: k++ * 0.06, jump: true }); });
       A.snd('swoosh'); A.buzz(10);
       if (e.jumped.length) A.hint = `${e.jumped.length === 1 ? 'אסימון אחד קפץ' : e.jumped.length + ' אסימונים קפצו'} החוצה: הוא לא מתאים לתבנית של הסעיף. כוונו את המסילה`;

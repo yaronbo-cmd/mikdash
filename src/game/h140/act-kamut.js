@@ -73,14 +73,14 @@ export const KAMUT_ACT = {
         syncTray(A);
         X.kohen(false);
       },
-      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.6, C.y + 15 * k, C.z + 9 * k], aim: [C.x + 0.6, C.y - 0.2, C.z + 0.6] }; },
+      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.2, C.y + 13.5 * k, C.z + 8.2 * k], aim: [C.x + 0.2, C.y - 0.2, C.z - 0.8] }; },
       ready(A) { A.hint = M.lv === 3 ? 'אסימוני מאה. הניחו את המוט על צללית (הקישו עליה)' : 'הניחו את המוט על צללית (הקישו עליה): השורה שלה מחכה'; S.ready = true; A.bot = { sil: (i) => silScr(A, i), tray: () => trayScr(A), tablet: (i) => pitScr(A, i, 4), rail: (t) => railBtn(A, t), seal: () => sealBtn(A), handle: () => A.right(), frame: (f) => frameBtn(A, f), pit: (j) => pitScr(A, M.g ? M.g.row : 0, j), tool: (k) => toolBtn(A, k), splitAt: () => splitScr(A) }; },
       claim(f, A) {
         if (!M || M.done) return null;
         const Rc = A.right();
         // the right corner: the seal over the press's handle
         if (A.dist(f, sealBtn(A)) <= 36) return 'seal';
-        if (Math.abs(f.x - Rc.x) <= 56 && f.y >= Rc.y - 130 && f.y <= Rc.y + 110) return 'press';
+        if (Math.abs(f.x - Rc.x) <= 56 && f.y >= Rc.y - 160 && f.y <= Rc.y + 80) return 'press';
         // the left corner: the rail's detents; the frames (B); the tools (C)
         for (const t of railOf(M.lv, M.region)) if (A.dist(f, railBtn(A, t)) <= 34) { f.data = { t }; return 'rail'; }
         if (M.lv === 2) for (const fr of ['small', 'big']) if (A.dist(f, frameBtn(A, fr)) <= 34) { f.data = { fr }; return 'frame'; }
@@ -153,7 +153,7 @@ export const KAMUT_ACT = {
         if (M.lv === 2) M.rows.forEach((r, i) => { const p = silScr(A, i); A.text(r.dir === 'in' ? '⬅ נלקח' : 'מוחזר ➡', p.x, p.y - 40, { px: 13, c: r.dir === 'in' ? '#BFE8FF' : '#FFD0A0' }); });
         // the press's handle and the seal (bottom-right)
         const can = M.g && M.g.pits.length >= KAMUT.group && !M.g.pressed;
-        A.vslider(Rc.x, Rc.y - 80, A.has('press') ? S.press : 0, { icon: '⬇', label: 'מכבש', fill: can ? 'rgba(255,210,90,.55)' : undefined, knob: can ? '#FFD24A' : undefined });
+        A.vslider(Rc.x, Rc.y - 112, A.has('press') ? S.press : 0, { icon: '⬇', label: 'מכבש', fill: can ? 'rgba(255,210,90,.55)' : undefined, knob: can ? '#FFD24A' : undefined });
         const sb = sealBtn(A), sOk = M.g && M.g.pressed && !M.g.mark;
         A.button(sb.x, sb.y, 32, '🔏', { fill: sOk ? 'rgba(200,150,40,.9)' : 'rgba(30,20,10,.45)', label: 'חותם', px: 26 });
         // the rows' counts: what is stamped of what is wanted (the child sees pits fill, the count is for the eye)
@@ -166,7 +166,7 @@ export const KAMUT_ACT = {
         const sw = A.has('sweep'); if (sw && S.sweep) A.seg({ x: S.sweep.x0, y: S.sweep.y0 }, sw, 'rgba(255,233,160,.8)', 6);
         if (S.ready && M.sel < 0 && !A.F.size) { const p = silScr(A, M.rows.findIndex((r) => r.filled < r.groups || r.split === 0)); if (p) A.hand(p.x, p.y); }
         else if (M.g && !M.g.pits.length && !S.fly.length && !A.F.size && M.loops < 2) { const tr = trayScr(A); A.hand((tr.x0 + tr.x1) / 2, (tr.y0 + tr.y1) / 2); }
-        else if (can && !A.F.size && M.loops < 2) A.hand(Rc.x, Rc.y - 60);
+        else if (can && !A.F.size && M.loops < 2) A.hand(Rc.x, Rc.y - 92);
         else if (sOk && !A.F.size && M.loops < 2) A.hand(sb.x, sb.y);
         if (S.flash) { const k = S.flash.t / S.flash.T; A.text(S.flash.s, A.W / 2, A.H * 0.36 - (1 - k) * 30, { px: S.flash.big ? 40 : 28, c: '#FFE27A' }); }
         
@@ -184,7 +184,7 @@ export const KAMUT_ACT = {
     const railBtn = (A, t) => { const L = A.left(), rs = railOf(M.lv, M.region), i = rs.indexOf(t); return { x: L.x - 70 + i * 68, y: L.y + 24 }; };
     const frameBtn = (A, f) => { const L = A.left(); return { x: L.x - 40 + (f === 'big' ? 80 : 0), y: L.y - 76 }; };
     const toolBtn = (A, k) => { const L = A.left(); return { x: L.x - 40 + (k === 'saw' ? 84 : 0), y: L.y - 150 }; };
-    const sealBtn = (A) => { const R = A.right(); return { x: R.x - 96, y: R.y - 40 }; };
+    const sealBtn = (A) => { const R = A.right(); return { x: R.x - 100, y: R.y + 50 }; };   // (low, clear of the rows' counts)
     // ── the sweep's flight ──
     function flyGroup(A, e) {
       const base = M.g.pits.length - e.settled.length; let k = 0;

@@ -70,7 +70,7 @@ export const GRAM_ACT = {
       move(f, A) {
         if (f.role === 'line' || f.role === 'cross') { S.drag.x = f.x; S.drag.y = f.y; if (f.role === 'cross' && A.dist(f, { x: f.x0, y: f.y0 }) > 24 && M.anchor !== f.data.id) { M.setAnchor(f.data.id); A.snd('stone'); } }
         if (f.role === 'tab') { S.tab.d = Math.hypot(f.x - f.x0, f.y - f.y0); }
-        if (f.role === 'turn') { const e = M.turn(S.turn.deg0 + (f.x - S.turn.x0) * 0.3); if (e) { const on = viewMatch(A), near = Math.max(0, 1 - Math.abs(M.view.deg - GRAM.viewOk) / 45); A.snd(on > (S.lastOn || 0) ? (on >= 9 ? 'ting' : 'tick') : 'stone'); A.buzz(Math.round(4 + 16 * near)); S.lastOn = on; S.dirty = true; } }   // (round 2 of the review: the click sharpens toward the angle, and a point that lands on its mark ticks)
+        if (f.role === 'turn') { const e = M.turn(S.turn.deg0 + (f.x - S.turn.x0) * 0.3); if (e) { const on = viewMatch(A), near = Math.max(0, 1 - Math.abs(M.view.deg - GRAM.viewOk) / 45); A.snd(on > (S.lastOn || 0) ? (on >= 9 ? 'ting' : 'tick') : 'stone'); A.buzz(Math.round(4 + 16 * near)); if (on >= 9 && (S.lastOn || 0) < 9) { S.gold9 = 0.5; A.buzz([20, 30, 20]); } S.lastOn = on; S.dirty = true; } }   // (round 2 of the review: the click sharpens toward the angle, and a point that lands on its mark ticks)
       },
       up(f, A) {
         if (f.role === 'cross' && A.dist(f, { x: f.x0, y: f.y0 }) <= 24) { S.drag = null; const e = M.setAnchor(f.data.id); if (e) { A.snd('rope'); A.buzz(8); A.hint = 'העוגן במקומו. גררו ממנו קו אל צלב אחר'; S.dirty = true; } return; }
@@ -111,6 +111,7 @@ export const GRAM_ACT = {
           if (S.dir && M.anchor) { const a = crossScr(A, M.leaf, M.anchor), b = crossScr(A, M.leaf, S.dir.to); if (a && b) { const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, u = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, e2 = { x: a.x + u.x * 46, y: a.y + u.y * 46 }; A.seg(a, e2, 'rgba(255,226,122,' + Math.min(1, S.dir.t) + ')', 5); A.disc(e2.x, e2.y, 6, '#FFE27A'); } }
         }
         if (M.phase === 'fold') { const t = tabScr(A); if (t) { const dd = S.tab ? Math.min(GRAM.fold, S.tab.d) : 0; A.rr(t.x - 48, t.y - 32 - dd * 0.4, 96, 64, 10, 'rgba(217,199,154,.95)', '#7A5A3A', 3); A.text(`${Math.round(dd / GRAM.fold * 100)}%`, t.x, t.y - dd * 0.4, { px: 15, c: '#3A2810', stroke: false }); if (!A.F.size) { A.hand(t.x, t.y); A.text('⬆', t.x, t.y - 52 - 6 * Math.sin(A.t * 5), { px: 24 }); } } }
+        if (S.gold9 > 0) { S.gold9 -= 1 / 60; A.rr(0, 0, A.W, A.H, 0, `rgba(255,210,74,${Math.max(0, S.gold9) * 0.5})`); }   // (round 3 of the review: all nine on their marks — a short gold flash before the hold locks)
         if (M.phase === 'view') { const on = viewMatch(A); A.text(`${on} / 9 נקודות על הסימנים`, A.W / 2, A.H - 30, { px: 16, c: on === 9 ? '#9EF08A' : '#FFF6E0' }); A.text(`${M.view.deg}°`, A.W * 0.25, A.H * 0.62, { px: 22 }); A.text('⟲ ⟳', A.W * 0.25, A.H * 0.62 + 30, { px: 26 }); if (!A.F.size && M.view.moves < 1) A.hand(A.W * 0.25 + 30 * Math.sin(A.t * 2), A.H * 0.55); }
         if (S.flash) A.text(S.flash.s, A.W / 2, A.H * 0.36, { px: 32, c: '#FFE27A' });
       },

@@ -70,8 +70,8 @@ export const ISHUR_ACT = {
       },
       cam(A) {
         const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp);
-        if (A.lv === 2) return { eye: [C.x - 1.5, C.y + 4.6 * k, C.z + 13 * k], aim: [C.x + 0.4, C.y + 2.8, C.z] };
-        return { eye: [C.x, C.y + 4.2 * k, C.z + 12.5 * k], aim: [C.x, C.y + 3.0, C.z] };
+        if (A.lv === 2) return { eye: [C.x - 1.5, C.y + 5.4 * k, C.z + 17.5 * k], aim: [C.x + 0.6, C.y + 3.2, C.z] };
+        return { eye: [C.x, C.y + 4.4 * k, C.z + 14 * k], aim: [C.x, C.y + 3.4, C.z] };
       },
       ready(A) {
         A.hint = A.lv === 1 ? 'גררו סמך עץ (משמאל) אל אחד מחמשת המקומות מתחת לאבן. אחר כך את השני' : A.lv === 3 ? 'גררו את האבן העליונה למקומה, והקישו על שקעי הקשירה' : 'גררו הצידה (משמאל) כדי לסובב את הקיר אל אור השמש';

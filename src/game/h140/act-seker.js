@@ -150,7 +150,7 @@ export const SEKER_ACT = {
           const L = A.scr(choWorld(-3.2, 2.2)), Rr = A.scr(choWorld(3.2, 2.2)), dev = Math.max(-60, Math.min(60, s.dev)), ok = Math.abs(s.dev) <= SEKER.mark;
           for (const q of [L, Rr]) { A.rr(q.x - 40, q.y - 12, 80, 24, 8, 'rgba(25,16,6,.6)'); A.seg({ x: q.x, y: q.y - 14 }, { x: q.x, y: q.y + 14 }, '#FFD24A', 3); A.disc(q.x + dev * 0.6, q.y, 7, ok ? '#9EF08A' : '#E8DCC0', '#222', 2); }
           if (!s.aimed) { A.text('⟷', A.W * 0.25, A.H * 0.62, { px: 34 }); A.text(`${Math.round(Math.abs(s.yaw))}°`, A.W * 0.25, A.H * 0.62 + 30, { px: 15 }); if (!A.F.size) A.hand(A.W * 0.25 + 30 * Math.sin(A.t * 2), A.H * 0.55); }
-          A.vslider(Rc.x, Rc.y - 80, s.k, { icon: '🦵', label: 'רגל', fill: s.aimed ? undefined : 'rgba(100,100,100,.3)' });
+          A.vslider(Rc.x, Rc.y - 110, s.k, { icon: '🦵', label: 'רגל', fill: s.aimed ? undefined : 'rgba(100,100,100,.3)' });
           if (s.aimed && !s.touched && !A.F.size) A.hand(Rc.x, Rc.y - 60);
           if (M.lv >= 2 && !M.water) { const c = coverBtn(A); A.button(c.x, c.y, 30, '💧', { label: 'מכסה התעלה', px: 24 }); if (s.aimed && !A.F.size) A.hand(c.x, c.y); }
         }
@@ -187,7 +187,7 @@ export const SEKER_ACT = {
       if (M.phase === 'depth') { const n = BOOK.s00.points[R].inward, P = BOOK.s00.points[R], ux = (P.c2.x - P.c1.x) / P.len, uz = (P.c2.z - P.c1.z) / P.len; return { eye: [p.x + n.x * 26 + ux * 10, y + 12, p.z + n.z * 26 + uz * 10], aim: [p.x, y + 3, p.z] }; }
       if (M.phase === 'drain') { const o = pt('o2'), n = BOOK.s00.points[R].inward; return { eye: [p.x + n.x * 70, y + 75, p.z + n.z * 70], aim: [(p.x + o.x) / 2, A.ground(o.x, o.z), (p.z + o.z) / 2] }; }
       const t = aimTo(), a = Math.atan2(t.z - p.z, t.x - p.x), ux = Math.cos(a), uz = Math.sin(a);
-      return { eye: [p.x - ux * 13, y + 8.5, p.z - uz * 13], aim: [p.x + ux * 10, y + 3, p.z + uz * 10] };
+      return { eye: [p.x - ux * 16, y + 10, p.z - uz * 16], aim: [p.x + ux * 10, y + 1.8, p.z + uz * 10] };   // (the chorobates and its plumbs whole in the frame, the staff ahead)
     }
     const stationScr = (A, i) => { const p = pt('p' + (i + 1)); return A.scr(p.x, A.ground(p.x, p.z) + 4, p.z); };
     const exitScr = (A, id) => { const p = pt(id); return A.scr(p.x, A.ground(p.x, p.z) + 1, p.z); };

@@ -23,6 +23,7 @@ import { KAMUT_ACT } from './act-kamut.js';
 import { ISHUR_ACT } from './act-ishur.js';
 import { initWorld0, frameWorld0, restWorld0, sync0, W0, groundLine, pointOf } from './world0.js';
 import { shownGround } from '../h139/act3d.js';
+import { SH as SH1 } from '../h139/world3d.js';
 
 export const PLAN = Object.freeze([...PLAN0, ...PLAN1]);
 const RN = (r) => (BOOK.s01.site.regions[r] ? BOOK.s01.site.regions[r].name : r);
@@ -131,7 +132,7 @@ let X0 = null, M0 = null;
 /** the ending (§4): the slots, the old house, the three pulls, the full screen, the dive */
 async function ending(X, M) {
   const s0 = M.st.s0, e = E0('yard:board'), by = shownGround(X, e.x, e.z);
-  s0.ended = 1; X.save();
+  globalThis.__H140_ENDING = true;   // (s0.ended only after the pulls: the director may ask before() again meanwhile — no second film over it)
   near(X, true);
   // 1. the three documents into their slots (a drag, or a tap on each: no way to fail; a long wait goes on by itself)
   X.shot([e.x + 9, by + 7.5, e.z - 4], [e.x, by + 4.2, e.z], 1.0);
@@ -143,6 +144,7 @@ async function ending(X, M) {
   X.shot([hx + 110, hy + 70, 60], [hx, hy + 30, 0], 2.6); await tapOr(X, 2600);
   // 3. the plan's tab: three pulls, the leaves open over the Mount and the locked lines stretch in gold
   await unfold(X, M);
+  s0.ended = 1; X.save();
   // 4. the full screen
   try { X.sparks(-280, shownGround(X, -280, 325) + 6, 325, 40); } catch (er) { /* */ }
   try { await X.perfectScreen('השרטוט נפרש על ההר', 'הדרום־מערב מוכן לבנייה!'); } catch (er) { /* */ }
@@ -152,6 +154,7 @@ async function ending(X, M) {
   X.shot([-200, 120, 470], [-280, 0, 330], 2.2); await beat(X, 2300);
   near(X, false);
   globalThis.__H140_UNFOLDED = true;   // (stage 01's own opening goes on without its blueprint film: this was it)
+  globalThis.__H140_ENDING = false;
   sync0(X, M);
 }
 function slotsDrag(X, M) {
@@ -198,9 +201,9 @@ function unfold(X, M) {
     const gold = new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0, depthWrite: false }), pale = new T.MeshBasicMaterial({ color: '#FFE9A0', transparent: true, opacity: 0, depthWrite: false });
     const SW = (s0.lines.sw && s0.lines.sw.length ? s0.lines.sw : ['c1-c2', 'c1-p1', 'c2-p4', 'p1-p2', 'p2-p3', 'p3-p4']);
     const layers = [[], [], []];
-    SW.forEach((sg, i) => { const [a, b] = sg.split('-').map((id) => pointOf('sw', id)); if (a && b) layers[i % 2].push(groundLine(X, G, gold, a, b, 2.4, 0.5)); });
-    for (const r of REGIONS) if (r !== 'sw') { const a = pointOf(r, 'c1'), b = pointOf(r, 'c2'); layers[2].push(groundLine(X, G, pale, a, b, 2, 0.5)); }
-    X.shot([-60, 380, 560], [-120, -20, 240], 1.4);
+    SW.forEach((sg, i) => { const [a, b] = sg.split('-').map((id) => pointOf('sw', id)); if (a && b) layers[i % 2].push(groundLine(X, G, gold, a, b, 4.2, 0.6)); });
+    for (const r of REGIONS) if (r !== 'sw') { const a = pointOf(r, 'c1'), b = pointOf(r, 'c2'); layers[2].push(groundLine(X, G, pale, a, b, 3.2, 0.5)); }
+    X.shot([-150, 250, 560], [-255, -25, 315], 1.4);   // (the south-west's lines in the middle of the frame, the other regions' wall lines beyond)
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h140-tab'; cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:56;touch-action:none;pointer-events:auto';
     document.body.appendChild(cv); const g = cv.getContext('2d');
     let pulls = 0, drag = null, raf = 0, t = 0, op = [0, 0, 0], ended = false; const t0 = performance.now();
@@ -209,7 +212,7 @@ function unfold(X, M) {
       if (pulls >= 3) return; pulls++;
       try { X.play(pulls === 3 ? 'fanfare' : 'swoosh'); } catch (er) { /* */ } try { X.haptic && X.haptic(pulls === 3 ? [30, 40, 60] : 24); } catch (er) { /* */ }
       try { X.shake(0.15, 0.2); } catch (er) { /* */ }
-      if (pulls === 3) { ended = true; setTimeout(() => { cancelAnimationFrame(raf); cv.remove(); X.line(''); setTimeout(() => { try { G.parent && G.parent.remove(G); } catch (er) { /* */ } sync0(X, M); }, 6000); res(); }, 1400); }
+      if (pulls === 3) { ended = true; globalThis.__H140_SHOW1 = true; setTimeout(() => { cancelAnimationFrame(raf); cv.remove(); X.line(''); setTimeout(() => { try { G.parent && G.parent.remove(G); } catch (er) { /* */ } sync0(X, M); }, 6000); res(); }, 1400); }
     };
     const tab = () => ({ x: innerWidth / 2, y: innerHeight - 90 });
     const draw = () => {
@@ -245,7 +248,7 @@ export function makePack00(env = {}) {
       ...P1.ACTS, seker: SEKER_ACT, gram: GRAM_ACT, kamut: KAMUT_ACT, ishur: ISHUR_ACT,
       __init(X) { P1.ACTS.__init(X); initWorld0(X); },
       __sh: P1.ACTS.__sh,
-      __frame(dt, X) { P1.ACTS.__frame(dt, X); frameWorld0(dt, X); },
+      __frame(dt, X) { P1.ACTS.__frame(dt, X); frameWorld0(dt, X); try { if (SH1.g) SH1.g.visible = !(M0 && M0.st && M0.st.s0 && !M0.st.s0.ended) || !!globalThis.__H140_SHOW1; } catch (e) { /* */ } },   // (stage 01's blueprint and stations are not on the Mount before the plan is drawn: they appear with the ending's third pull)
     },
     create: (save) => { M0 = createH140(save); return M0; },
     count: (M) => M.count(),
@@ -272,6 +275,7 @@ export function makePack00(env = {}) {
       const s0 = M.st.s0;
       if (m) return null;
       if (!s0.intro) return opening0(X, M);
+      if (globalThis.__H140_ENDING) return null;
       if (!s0.ended && M.S0.ready()) return (async () => { await ending(X, M); const p = P1.before(null, X, M); if (p && p.then) await p; })();
       if (!s0.ended) return null;
       return P1.before(null, X, M);

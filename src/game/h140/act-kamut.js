@@ -73,7 +73,7 @@ export const KAMUT_ACT = {
         syncTray(A);
         X.kohen(false);
       },
-      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.4, C.y + 16 * k, C.z + 9.5 * k], aim: [C.x + 0.4, C.y - 0.2, C.z - 1.2] }; },
+      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.6, C.y + 15 * k, C.z + 9 * k], aim: [C.x + 0.6, C.y - 0.2, C.z + 0.6] }; },
       ready(A) { A.hint = M.lv === 3 ? 'אסימוני מאה. הניחו את המוט על צללית (הקישו עליה)' : 'הניחו את המוט על צללית (הקישו עליה): השורה שלה מחכה'; S.ready = true; A.bot = { sil: (i) => silScr(A, i), tray: () => trayScr(A), tablet: (i) => pitScr(A, i, 4), rail: (t) => railBtn(A, t), seal: () => sealBtn(A), handle: () => A.right(), frame: (f) => frameBtn(A, f), pit: (j) => pitScr(A, M.g ? M.g.row : 0, j), tool: (k) => toolBtn(A, k), splitAt: () => splitScr(A) }; },
       claim(f, A) {
         if (!M || M.done) return null;

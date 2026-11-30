@@ -116,6 +116,7 @@ function makeBook() {
   stages.s12 = s12(stages.s10, stages.s07);
   stages.s13 = s13(stages.s12);   // ── h136 ── (build 136: stage 13's section, derived from places.js ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL) ── /h136 ──   // ── h135 ── (build 135: stage 12's section, derived from places.js KIYOR, KIYOR_MECHANISM, GAZIT) ── /h135 ──
   stages.s14 = s14(stages.s13, stages.s05);   // ── h137 ── (build 137: stage 14's section, derived from places.js HEICHAL, KODESH, UPPER_OPENINGS and stage 05's wood chamber) ── /h137 ──
+  stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -594,6 +595,58 @@ function s01site() {
   return { ...S01_SITE, entries };
 }
 // ── /h139 ──
+
+/* ───────── ── h140 ── stage 0 "התכנון" (build 140, rule 65: the addresses before the code) ───────── */
+/** docs/specs/shlav-00-he.md v5 §6 (המחשה): the yard of the preparations by the quarry road in the west (the approvals board, the scroll's
+ *  stand, the wax tablets' table, the test rig, the sample wall facing south to the sun), the drafting table south of the old house, the
+ *  survey's zero station at the centre of the 500 square, and each region's survey station on its stage-01 address. §14.10: the old
+ *  house on the Heichal's address (places.js HEICHAL), 60 × 60 and 60 high (Ezra 6:3, as an illustration of its look), its door east.
+ *  §15.2 / §15.8.4: every region's points — c1, c2 the ends of its wall line; p1 … p4 the survey stations on a line parallel to it,
+ *  30 amot in, at 0, 1/3, 2/3, 1 of its length; d1 … d3 the depth points at 1/4, 1/2, 3/4, 15 amot in; §15.3: o1, o2, o3 the drain's
+ *  three outlets on the wall line (near c1, the middle, near c2). y is read from the ground at (x, z) at run time, never kept here.
+ *  `sun`: the sun's fixed direction for "the waves of the sea" (§15.8.6: from the south, 35° over the horizon). */
+const S00_WALLS = {
+  // [c1, c2, inward unit (x, z)] — the stage-01 walls: the south-west's west wall to its corner, the south's long wall, the east's over
+  // the Kidron, the north's line by the quarry (it has no wall in stage 01: levelled by splitting; its plan is the Mount's edge)
+  sw: [[-300, 250], [-300, 400], [1, 0]],
+  s: [[-120, 398], [120, 398], [0, -1]],
+  e: [[273, -60], [273, 160], [-1, 0]],
+  n: [[-150, -400], [50, -400], [0, 1]],
+};
+function s00() {
+  const E = [], r2 = (v) => +v.toFixed(2);
+  E.push(ent('yard', 'yard', -262, -140, 'חצר ההכנות: לוח האישורים, מעמד המגילה, הערימות. מזרחה הבית הישן, דרומה כל ההר', ILL));
+  E.push(ent('yard:board', 'board', -258, -132, 'לוח האישורים עם שלושת החריצים', ILL));
+  E.push(ent('yard:scroll', 'stand', -266, -128, 'מעמד מגילת הסקר', ILL));
+  E.push(ent('yard:wax', 'table', -270, -155, 'שולחן לוחות השעווה. הערימות והעגלות מתמלאות מולו', ILL));
+  E.push(ent('yard:heaps', 'heap', -250, -168, 'הערימות ושורות העגלות של כתב הכמויות', ILL));
+  E.push(ent('yard:rig', 'rig', -250, -120, 'מתקן אבן הניסיון', ILL));
+  E.push(ent('yard:wall', 'wall', -240, -105, 'קיר הדוגמה, פונה דרומה לשמש. רואים אותו מהחצר ומהמרכז', ILL));
+  E.push(ent('table', 'table', 27, 200, 'שולחן השרטוט של הגרמושקה, מדרום לבית הישן על שטח פתוח: צפונה הבית הישן, ומסביב כל הקווים', ILL));
+  E.push(ent('datum', 'stake', 27, 66, 'תחנת האפס של הסקר: מרכז הריבוע של 500', ILL));
+  const SURVEY = { sw: [-255, 345, 'העמק העמוק'], s: [0, 370, 'המדרון הארוך'], e: [245, 100, 'שפת הקדרון'], n: [-50, -350, 'ראש ההר'] };
+  for (const [r, [x, z, v]] of Object.entries(SURVEY)) E.push(ent(r + ':survey', 'stand', x, z, `תחנת הסקר: ${v}`, ILL, { extra: { region: r } }));
+  const H = { x0: -148, x1: -88, z0: -30, z1: 30, h: 60 };
+  E.push(ent('oldhouse', 'house', (H.x0 + H.x1) / 2, 0, 'הבית הישן, מוגן. עומד שלם לאורך שלב 0 ושלב 1', 'קדמוניות טו 388–389; המראה המחשה (עזרא ו, ג)'));
+  // the regions' points (§15.8.4: the coordinates themselves, computed by the rule)
+  const pts = {};
+  for (const [r, [c1, c2, inn]] of Object.entries(S00_WALLS)) {
+    const P = {}, at = (f, d) => ({ x: r2(c1[0] + (c2[0] - c1[0]) * f + inn[0] * d), z: r2(c1[1] + (c2[1] - c1[1]) * f + inn[1] * d) });
+    P.c1 = at(0, 0); P.c2 = at(1, 0);
+    [0, 1 / 3, 2 / 3, 1].forEach((f, i) => { P['p' + (i + 1)] = at(f, 30); });
+    [0.25, 0.5, 0.75].forEach((f, i) => { P['d' + (i + 1)] = at(f, 15); });
+    [0.1, 0.5, 0.9].forEach((f, i) => { P['o' + (i + 1)] = at(f, 0); });
+    pts[r] = { ...P, inward: { x: inn[0], z: inn[1] }, len: r2(Math.hypot(c2[0] - c1[0], c2[1] - c1[1])) };
+    for (const [k, p] of Object.entries(P)) E.push(ent(`${r}:${k}`, k[0] === 'c' ? 'corner' : k[0] === 'p' ? 'stake' : k[0] === 'd' ? 'mark' : 'outlet', p.x, p.z,
+      k[0] === 'c' ? `קצה קו החומה (${k})` : k[0] === 'p' ? `תחנת סקר ${k.slice(1)}` : k[0] === 'd' ? `נקודת עומק ${k.slice(1)}` : `יציאת ניקוז ${k.slice(1)}`, ILL, { extra: { region: r } }));
+  }
+  return {
+    stage: 0, name: 'התכנון', bounds: { x0: -320, x1: 300, z0: -480, z1: 420 }, entries: E, points: pts, oldhouse: H,
+    sun: { from: 'south', elev: 35 },
+    regions: ['sw', 's', 'e', 'n'],
+  };
+}
+// ── /h140 ──
 
 /* ───────── ── h128 ── stage 06's section (build 128, rule 65: the book first; docs/specs/build128-brief.md §1) ───────── */
 /** stage 06, Nicanor's gate and the fifteen steps. Every row of the brief's §1 checked against what the world draws (build 128):

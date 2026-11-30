@@ -15,6 +15,7 @@ const KIND = {
   // ── h127 ── (build 127) the kinds stages 01 and 05's moved places brought
   brake: 'עמוד בלם', block: 'גלגלת', scaffold: 'פיגום', pile: 'ערמת אבנים', lane: 'שביל', cross: 'מעבר', mark: 'סימון', jar: 'כד',
   crane: 'מנוף', course: 'נדבך', corner: 'פינה',
+  house: 'בית', board: 'לוח', rig: 'מתקן ניסוי', outlet: 'יציאת ניקוז', wall: 'קיר',   // ── h140 ── (build 140) stage 0's kinds ── /h140 ──
   // ── /h127 ──
   // ── h128 ── (build 128) stage 06's kinds
   sledge: 'מזחלת', ramp: 'כבש', sill: 'סף', notch: 'שקע עצירה', rough: 'קורה מחוספסת', capstan: 'כננת', end: 'קצה', table: 'שולחן', gap: 'רווח',
@@ -42,7 +43,7 @@ const L = [
   'הרשת לעולם אינה מצוירת במשחק. "המחשה" — מידה שאינה במקורות.',
   '',
 ];
-for (const k of ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09']) {   // ── h131 ── (+ s08) ── /h131 ──   // ── h132 ── (+ s09) ── /h132 ──
+for (const k of ['s00', 's01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09']) {   // ── h131 ── (+ s08) ── /h131 ──   // ── h132 ── (+ s09) ── /h132 ──
     // ── h128 ── (+ s06) ── /h128 ──   // ── h129 ── (+ s07) ── /h129 ──   // ── h127 ── (build 127: stage 01's section too) ── /h127 ──
   const S = BOOK[k], B = S.bounds;
   L.push(`## שלב ${String(S.stage).padStart(2, '0')} — ${S.name}`, '');

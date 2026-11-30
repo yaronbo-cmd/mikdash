@@ -1,0 +1,102 @@
+// build 140 — stage 0 "התכנון": the four documents' rules (docs/specs/shlav-00-he.md v5) and the stage's model, played by their rules
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makeKamut, railOf, SHEETS } from '../src/game/h140/m-kamut.js';
+import { makeSeker, SEKER } from '../src/game/h140/m-seker.js';
+import { createS0, PLAN0 } from '../src/game/h140/plan0.js';
+
+/** a group of the quantities, played clean: the rail to the row's kind, sweeps until full, the press, the stamp */
+function cleanGroup(M, i) {
+  M.select(i); const r = M.rows[i];
+  M.setRail(M.lv === 3 ? (r.type === 'cart' ? 'cart' : r.type === 'garment' ? 'garment' : 'people') : r.type);
+  if (M.lv === 2) M.setFrame(r.dir === 'in' ? 'small' : 'big');
+  for (let k = 0; k < 6 && M.g.pits.length < 10; k++) { M.sweep(); for (const t of [...M.g.pits]) if (t.t !== r.type) M.unsettle(t.id); }
+  M.press(1); return M.stamp();
+}
+function playKamut(M) { for (let n = 0; n < 40 && !M.done; n++) { const i = M.rows.findIndex((r) => r.filled < r.groups); if (i < 0) { if (M.splitDue) { M.split('chisel'); M.split('saw'); } continue; } cleanGroup(M, i); } return M.result(); }
+
+test('kamut A: 6–9 loops a sheet, played clean = exact, 3 stars, perfect', () => {
+  for (const r of ['sw', 's', 'e', 'n']) {
+    const M = makeKamut({ lv: 1, region: r }), res = playKamut(M);
+    assert.ok(M.done, r); assert.ok(M.loops >= 6 && M.loops <= 9, `${r} loops ${M.loops}`);
+    assert.equal(res.q, 'exact'); assert.equal(res.stars, 3); assert.ok(res.perfect, r);
+  }
+});
+test('kamut A: a token that does not fit jumps out (light), never settles; the press needs a full group; a short pull springs back', () => {
+  const M = makeKamut({ lv: 1, region: 'sw' }); M.select(0); M.setRail('short');
+  const e = M.sweep(); assert.equal(e.settled.length, 0); assert.ok(e.jumped.length > 0); assert.ok(M.dmg.light > 0);
+  assert.equal(M.press(1), null, 'no press on an empty group');
+  M.setRail('long'); M.sweep(); assert.equal(M.g.pits.length, 10);
+  assert.equal(M.press(0.7), null); assert.equal(M.release().k, 'spring'); assert.equal(M.g.pressed, false);
+  assert.equal(M.press(1).k, 'pressed'); assert.equal(M.stamp().k, 'stamped');
+  assert.equal(M.rows[0].filled, 1);
+});
+test('kamut B: the wrong frame leaves a reddish mark (medium); three strokes scrape it, the tokens back; then it is pressed right', () => {
+  const M = makeKamut({ lv: 2, region: 'sw' }); M.select(0); M.setRail('long'); M.sweep();
+  M.setFrame('big');   // (row 0 is "in": taken → the small one)
+  assert.equal(M.press(1).k, 'mark'); assert.equal(M.dmg.medium, 1); assert.equal(M.stamp(), null);
+  M.scrape(); M.scrape(); assert.equal(M.scrape().k, 'scraped'); assert.equal(M.g.pits.length, 0);
+  M.sweep(); M.setFrame('small'); assert.equal(M.press(1).k, 'pressed'); M.stamp();
+  const res = playKamut(M); assert.equal(res.q, 'partial'); assert.ok(res.stars < 3);
+});
+test('kamut C: one global sheet of hundreds — 13 loops, the thousand, the priests split by two tools, the ten thousand; a priest among the craftsmen pressed = double count', () => {
+  const M = makeKamut({ lv: 3, region: 'sw' });
+  assert.equal(M.region, 'global'); assert.deepEqual(railOf(3, 'global'), ['cart', 'garment', 'people']);
+  const res = playKamut(M);
+  assert.equal(M.loops, 13); assert.ok(M.events.some((e) => e.k === 'tenThousand')); assert.ok(M.events.some((e) => e.k === 'thousand'));
+  assert.equal(M.rows.find((r) => r.type === 'priest').split, 1); assert.equal(res.q, 'exact');
+  const N = makeKamut({ lv: 3 }); const men = N.rows.findIndex((r) => r.type === 'man'); N.select(men); N.setRail('people');
+  for (let k = 0; k < 4 && N.g.pits.length < 10; k++) N.sweep();
+  if (N.g.pits.some((t) => t.t === 'priest')) { assert.equal(N.press(1).k, 'mark'); assert.equal(N.g.mark, 'double'); }
+  else assert.fail('the tray brings a priest among the craftsmen');
+  assert.equal(SHEETS.global.find((r) => r[0] === 'man')[1], 10000);
+});
+
+test('seker A: aim, level (lock after 0.8 s within the mark), seal — four stations; 40 for a lock with no more than one crossing', () => {
+  const M = makeSeker({ lv: 1, region: 'sw' });
+  for (let i = 0; i < 4; i++) {
+    const s = M.cur(); M.aim(-s.yaw); assert.ok(s.aimed);
+    M.leg(s.kT); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true);
+    assert.ok(s.locked, `station ${i}`); assert.equal(s.pts, 40); M.seal();
+  }
+  assert.ok(M.done); const r = M.result(); assert.equal(r.q, 'exact'); assert.equal(r.stars, 3); assert.equal(r.pts, r.max);
+});
+test('seker B: the wind swings the plumbs past the mark (no lock) until the channel is poured; the rope: the right knot exact, one late = partial', () => {
+  const M = makeSeker({ lv: 2, region: 'sw', knots: [3, 4, 2] });
+  let s = M.cur(); M.aim(-s.yaw); M.leg(s.kT); for (let t = 0; t < 3; t += 0.05) M.step(0.05, true);
+  assert.equal(s.locked, false, 'the wind'); assert.ok(SEKER.sway > SEKER.mark);
+  M.pour(); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true); assert.ok(s.locked); M.seal();
+  for (let i = 1; i < 4; i++) { s = M.cur(); M.aim(-s.yaw); M.leg(s.kT); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true); M.seal(); }
+  assert.equal(M.phase, 'depth');
+  M.pull(3 * SEKER.knotDp + 1); assert.equal(M.cur().knots, 3); M.seal();
+  M.pull(5 * SEKER.knotDp + 1); M.seal();   // (one late: 5 of 4)
+  M.pull(2 * SEKER.knotDp + 1); M.seal();
+  assert.ok(M.done); assert.equal(M.knotErr, 1); assert.equal(M.result().q, 'partial'); assert.equal(M.dmg.medium, 1);
+});
+test('seker C: the jug flows after 1.5 s, the drain to the right outlet; the loop open → yellow, the worst station measured again turns red', () => {
+  const M = makeSeker({ lv: 3, region: 'sw', knots: [1, 1, 1], exits: { ids: ['o1', 'o2', 'o3'], ok: ['o3'] } });
+  M.pour();
+  for (let i = 0; i < 4; i++) { const s = M.cur(); M.aim(-s.yaw); M.leg(s.kT + (i === 1 ? 10 : 2) / (160 * SEKER.legGain)); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true); assert.ok(s.locked); M.seal(); }   // (one locked 10 dp high, three 2: 16 in all, more than a mark)
+  for (let j = 0; j < 3; j++) { M.pull(SEKER.knotDp + 1); M.seal(); }
+  assert.equal(M.phase, 'drain'); for (let t = 0; t < 1.6; t += 0.1) M.jugHold(0.1); assert.ok(M.jug.flowed);
+  M.drainTo('o3'); M.seal();
+  assert.ok(M.loop.yellow, 'the loop is open'); const w = M.loop.wrong; assert.equal(w, 1);
+  M.remeasure(w); const s = M.st[w]; assert.ok(s.red); M.leg(s.kT); for (let t = 0; t < 1; t += 0.1) M.step(0.1, true); M.seal();
+  assert.ok(M.done, 'closed after the wrong one'); assert.equal(M.result().q, 'exact');
+});
+
+test('stage 0: the chain, the first readiness (four level-A sheets in the south-west), the levels after three 3-star sheets, the account', () => {
+  const st = {}; const S = createS0(null, { regionOpen: () => false });
+  assert.equal(S.unlocked('seker'), true); assert.equal(S.unlocked('gram'), false);
+  S.finish('seker', 1, 'sw', { q: 'exact', stars: 3 }); assert.equal(S.unlocked('gram'), true); assert.equal(S.unlocked('kamut'), false);
+  S.finish('gram', 1, 'sw', { q: 'partial', stars: 2 }); S.finish('kamut', 1, 'sw', { q: 'wrong', stars: 1 });
+  assert.equal(S.ready(), false);
+  const r = S.finish('ishur', 1, 'sw', { q: 'partial', stars: 2 }); assert.equal(r.ready, true); assert.deepEqual(r.gold, ['sw']);
+  const d = S.debts('sw'); assert.equal(d.stakes, 1); assert.equal(d.rounds, 2); assert.equal(d.tie, 1);
+  // mending a sheet erases its debt (§5)
+  S.finish('kamut', 1, 'sw', { q: 'exact', stars: 3 }); assert.equal(S.debts('sw').rounds, 0);
+  // the level: three 3-star sheets (a replay counts)
+  S.finish('seker', 1, 'sw', { q: 'exact', stars: 3 }); assert.equal(S.levelOf('seker'), 1);
+  const up = S.finish('seker', 1, 'sw', { q: 'exact', stars: 3 }); assert.equal(up.up, true); assert.equal(S.levelOf('seker'), 2);
+  void st; assert.equal(PLAN0.length, 12);
+});

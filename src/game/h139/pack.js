@@ -176,7 +176,7 @@ export function makePack01(env = {}) {
         st.intro = 1; X.save();
         try { initWorld(X); } catch (e) { /* */ }
         // the opening: the blueprint over the whole Mount from high, then the dive to the south-west (a tap skips)
-        if (!globalThis.__NO_OPENING || globalThis.__H139_OPEN) {
+        if ((!globalThis.__NO_OPENING || globalThis.__H139_OPEN) && !globalThis.__H140_UNFOLDED) {   // ── h140 ── (after stage 0's ending its unfolding WAS the blueprint over the Mount: no second film) ── /h140 ──
           near(X, true);
           X.line('אתר הר הבית: השרטוט הזהוב פרוש על ההר. כל אבן וכל שכבה שתבנו יחליפו בו זהב בחומר', 0);
           X.shot([40, 620, 520], [0, 0, 60], 0.01);

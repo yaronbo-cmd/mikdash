@@ -42,6 +42,10 @@ export const MILUY_ACT = {
         // the visit starts from the site's fill; the cap of each column is the wall's safe line (or the target, the lower)
         M.cols.forEach((C, c) => { const h0 = Math.min(R.cols[c] || 0, C.need); C.cap = Math.min(C.need, safe[c]); for (const cell of C.cells) cell.h = h0; });
         M.safe = Infinity; M.cols.forEach((C) => { C.need0 = C.need; C.need = C.cap; });
+        // ── h140 ── the account of stage 0 (spec shlav-00 §14.12, §15.6): a depth measured short leaves a hollow in this region's fill — the
+        // deepest column's earth sank by the knots' wagons (1–3 layers), paid once, only where there is earth to sink ── /h140 ──
+        try { const C0 = M.cols[0], h0 = C0 ? M.heightOf(0) : 0, n = X.M.debtTake ? X.M.debtTake(A.region, 'carts', h0) : 0; if (n > 0) { for (const cell of C0.cells) cell.h = Math.max(0, cell.h - n); S.hollow = n; } } catch (e) { /* */ }
+        // ── /h140 ──
         if (A.lv < 3) M.max = M.cols.reduce((a, C) => a + Math.max(0, Math.ceil((C.need - M.heightOf(C.c)) / MIL.layer - 1e-6)) * (MIL.pts.thick + MIL.pts.pressed), 0) + MIL.pts.oxen;
         const n = M.nCol, dMax = Math.max(...M.cols.map((C) => C.need0));
         yTop = A.ground(F.o.x + F.a.x * n * COLW / 2, F.o.z + F.a.z * n * COLW / 2) + dMax + 0.6;
@@ -60,7 +64,7 @@ export const MILUY_ACT = {
         syncCells(A);
       },
       cam(A) { const n = M.nCol, c = W(n * COLW / 2, 0, yTop); return { eye: [c.x + F.b.x * 36, yTop + 15, c.z + F.b.z * 36], aim: [c.x, yTop + 0.5, c.z] }; },
-      ready(A) { A.bot = { point: (c) => pointScr(A, c), dump: () => dumpBtn(A), roller: () => (S.roll ? rollerScr(A) : null), along: (c, b) => A.scr(W(c * COLW + COLW / 2, b, topY(c) + 0.9)), right: () => A.right(), start: () => chanScr(A, 0), exit: (i) => exitScr(A, i), seg: (i) => chanMid(A, i), cloud: () => cloudBtn(A) }; A.hint = M.lv === 3 ? 'גררו מנקודת ההתחלה אל אחת משלוש היציאות: שם תעבור התעלה' : 'הקישו על נקודת שפיכה מעל טור: העגלה יוצאת'; },
+      ready(A) { A.bot = { point: (c) => pointScr(A, c), dump: () => dumpBtn(A), roller: () => (S.roll ? rollerScr(A) : null), along: (c, b) => A.scr(W(c * COLW + COLW / 2, b, topY(c) + 0.9)), right: () => A.right(), start: () => chanScr(A, 0), exit: (i) => exitScr(A, i), seg: (i) => chanMid(A, i), cloud: () => cloudBtn(A) }; A.hint = M.lv === 3 ? 'גררו מנקודת ההתחלה אל אחת משלוש היציאות: שם תעבור התעלה' : 'הקישו על נקודת שפיכה מעל טור: העגלה יוצאת'; if (S.hollow) A.hint = `שקע במילוי: העומק נמדד קצר בדו"ח 0. ${S.hollow === 1 ? 'עוד עגלה אחת' : 'עוד ' + S.hollow + ' עגלות'} לטור העמוק`; },   // ── h140 ── ── /h140 ──
       claim(f, A) {
         if (!M || M.done) return null;
         const Rc = A.right();

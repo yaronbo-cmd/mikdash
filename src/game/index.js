@@ -85,7 +85,9 @@ import { makePack14, migrate14 } from './h137/pack.js';   // ── h137 ── 
 import { PLAN as PLAN14, KINDS as KINDS14, STAGE_FLOW as FLOW14, NEXT_STAGE as NEXT14S } from './h137/model.js';   // ── h137 ── ── /h137 ──
 import { makePack15, migrate15 } from './h138/pack.js';
 import { makePack01 } from './h139/pack.js';   // ── h139 ── (build 139: the NEW stage 01 "אתר הר הבית", the same director) ── /h139 ──
-import { PLAN as PLAN01N } from './h139/site.js';   // ── h139 ── ── /h139 ──   // ── h138 ── (build 138: stage 15 "קודש הקדשים", the same director) ── /h138 ──
+import { PLAN as PLAN01N } from './h139/site.js';
+import { makePack00 } from './h140/pack0.js';   // ── h140 ── (build 140: stage 0 "התכנון" in front of the new stage 01, the same director) ── /h140 ──
+import { PLAN0 } from './h140/plan0.js';   // ── h140 ── ── /h140 ──   // ── h139 ── ── /h139 ──   // ── h138 ── (build 138: stage 15 "קודש הקדשים", the same director) ── /h138 ──
 import { PLAN as PLAN15, KINDS as KINDS15, STAGE_FLOW as FLOW15 } from './h138/model.js';   // ── h138 ── ── /h138 ──
 import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ── (build 132: stage 09 "הסובב וחוט הסיקרא", the same director) ── /h132 ──   // ── h131 ── (build 131: stage 08 "יסוד המזבח", the same director) ── /h131 ──
 import { makePack04 } from './h113/pack.js';   // ── h113 ── (build 113: stage 04 "שערי העזרה" in the old world, the same director) ── /h113 ──   // ── h112 ── (build 112: stage 03 "הסורג והחיל" in the old world, the same director) ── /h112 ──
@@ -153,10 +155,10 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h109 ── a one-minigame page (window.__H109_ONLY, or ?only= / #only=) always starts fresh and without the opening films
   // ── b131 ── a link for every work (window.__H109_WORK, ?work= / #work=, or a plain #<id>): stage 08's works for now — the page is its
   // kind's ONLY page, opened at that work (h109/director.js workFlag); an unknown id: the stage's own page, with a warning ── /b131 ──
-  const H9_WORK = workFlag([...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15, ...PLAN01N].map((m) => m.id));   // ── h138 ── (+ stage 15's works) ── /h138 ──   // ── h137 ── (+ stage 14's works) ── /h137 ──   // ── h136 ── (+ stage 13's works) ── /h136 ──   // ── h135 ── (+ stage 12's works) ── /h135 ──   // ── h134 ── (+ stage 11's stations) ── /h134 ──   // ── h133 ── (+ stage 10's works) ── /h133 ──   // ── h132 ── (+ stage 09's works) ── /h132 ──
+  const H9_WORK = workFlag([...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15, ...PLAN01N, ...PLAN0].map((m) => m.id));   // ── h140 ── (+ stage 0's works) ── /h140 ──   // ── h138 ── (+ stage 15's works) ── /h138 ──   // ── h137 ── (+ stage 14's works) ── /h137 ──   // ── h136 ── (+ stage 13's works) ── /h136 ──   // ── h135 ── (+ stage 12's works) ── /h135 ──   // ── h134 ── (+ stage 11's stations) ── /h134 ──   // ── h133 ── (+ stage 10's works) ── /h133 ──   // ── h132 ── (+ stage 09's works) ── /h132 ──
   const H9_WORK_BAD = !!(H9_WORK.asked && !H9_WORK.id);
   if (H9_WORK_BAD) console.warn('[h131] work page: no work', H9_WORK.asked, '— the stage page');
-  const H9_ONLY = H9_WORK.id ? [...PLAN01N, ...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15].find((m) => m.id === H9_WORK.id).k : (() => { try { return globalThis.__H109_ONLY || (String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')).match(/[?&#]only=(\w+)/)?.[1] || null; } catch (e) { return null; } })();
+  const H9_ONLY = H9_WORK.id ? [...PLAN0, ...PLAN01N, ...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15].find((m) => m.id === H9_WORK.id).k : (() => { try { return globalThis.__H109_ONLY || (String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')).match(/[?&#]only=(\w+)/)?.[1] || null; } catch (e) { return null; } })();
   if (H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── h139 ── the new stage 01 "אתר הר הבית" (build 139): its own page (window.__H139_FULL, or ?stage=1 / #stage=1: a fresh game, the
   // stage's own opening over the blueprint); ?h139=0 plays the old stage 01 (h109). A save in the old stage 01's middle (G.h109 with
@@ -165,8 +167,14 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const H139_OFF = /[?&#]h139=0\b/.test(H139_QS);
   const H139_FULL = !H139_OFF && (() => { try { return !!globalThis.__H139_FULL || /[?&#]stage=1\b/.test(H139_QS); } catch (e) { return false; } })();
   if (H139_FULL && !H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; globalThis.__H139_OPEN = true; }
-  const H139_ONLY = !!(H9_ONLY && PLAN01N.some((m) => m.k === H9_ONLY));
-  const h139Use = () => !H139_OFF && (H139_ONLY || H139_FULL || !(G && G.h109 && !G.h139 && Array.isArray(G.h109.done) && G.h109.done.length > 0));
+  // ── h140 ── stage 0 "התכנון" (build 140): its own page (window.__H140_FULL, or ?stage=0 / #stage=0: a fresh game — stage 0's opening,
+  // its four documents, the ending, then stage 01 goes on). A new game plays stage 0 first. Stage 01's own page (#stage=1) skips it.
+  const H140_FULL = !H139_OFF && (() => { try { return !!globalThis.__H140_FULL || /[?&#]stage=0\b/.test(H139_QS); } catch (e) { return false; } })();
+  if (H140_FULL && !H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; globalThis.__H140_OPEN = true; }
+  if (H139_FULL) globalThis.__H140_SKIP0 = true;
+  // ── /h140 ──
+  const H139_ONLY = !!(H9_ONLY && [...PLAN01N, ...PLAN0].some((m) => m.k === H9_ONLY));   // ── h140 ── (+ stage 0's) ── /h140 ──
+  const h139Use = () => !H139_OFF && (H139_ONLY || H139_FULL || H140_FULL || !(G && G.h109 && !G.h139 && Array.isArray(G.h109.done) && G.h109.done.length > 0));
   // ── /h139 ──
   const H11_ONLY = ['stakes', 'bond', 'plumb', 'lever', 'gates', 'closing'].includes(H9_ONLY);   // ── h111 ── (a stage-02 minigame's own page)
   // ── h111 ── the whole of stage 02 on its own page (window.__H111_FULL, or ?stage=2 / #stage=2): a fresh game with the Mount done
@@ -3265,7 +3273,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const S0 = world && (world.stages || world);
     if (!JU && ui.root) juiceMake();
     H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
-      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack01() : undefined });   // ── h139 ── (the new stage 01) ── /h139 ──
+      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack00() : undefined });   // ── h139 ── (the new stage 01) ── /h139 ──   // ── h140 ── (stage 0 in front of it: h140/pack0.js wraps makePack01) ── /h140 ──
     return H9;
   }
   function h9Done() {

@@ -141,7 +141,7 @@ async function ending(X, M) {
   // 2. the board: all three there; the camera passes slowly over the old house, whole
   X.line('שלושת המסמכים בלוח. והבית הישן עומד שלם', 0);
   const H = BOOK.s00.oldhouse, hx = (H.x0 + H.x1) / 2, hy = W0.house ? W0.house.y0 : shownGround(X, hx, 0);
-  X.shot([hx + 110, hy + 70, 60], [hx, hy + 30, 0], 2.6); await tapOr(X, 2600);
+  X.shot([hx + 110, hy + 70, 60], [hx, hy + 30, 0], 1.5); await tapOr(X, 1500);   // (the review of build 140: short, the pulls are the peak)
   // 3. the plan's tab: three pulls, the leaves open over the Mount and the locked lines stretch in gold
   await unfold(X, M);
   s0.ended = 1; X.save();
@@ -168,7 +168,7 @@ function slotsDrag(X, M) {
     const slotScr = (i) => { const lx = (i - 1) * 2.3, q = X.view.project(e.x + lx * ca, by + 4.3, e.z - lx * sa); return { x: q.x, y: q.y }; };
     const home = (i) => ({ x: innerWidth / 2 + (i - 1) * 120, y: innerHeight - 78 });
     let drag = null, t = 0, raf = 0, ended = false; const t0 = performance.now();
-    X.line('גררו כל מסמך אל החריץ שלו בלוח', 0);
+    X.line('גררו כל מסמך אל החריץ שלו. פסי השעווה עליהם הם האישורים', 0);
     const put = (k) => { if (s0.slots[k]) return; s0.slots[k] = 1; X.save(); try { X.play(SND[k]); } catch (er) { /* */ } try { X.haptic && X.haptic(k === 'kamut' ? [20, 30, 20] : 18); } catch (er) { /* */ } sync0(X, M); if (K.every((q) => s0.slots[q]) && !ended) { ended = true; setTimeout(() => { cancelAnimationFrame(raf); cv.remove(); res(); }, 900); } };
     const draw = () => {
       t = (performance.now() - t0) / 1000; const dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(innerWidth * dpr)) { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }

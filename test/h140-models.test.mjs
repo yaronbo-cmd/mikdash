@@ -150,3 +150,15 @@ test('ishur C: the seam with two ties holds both tests green; one tie: the offse
   M = makeIshur({ lv: 3 }); M.setTop('seam'); M.tie(0); hold(M, 70); hold(M, 70); assert.deepEqual(M.result().colors, ['yellow', 'red']); assert.equal(M.result().q, 'partial');
   M = makeIshur({ lv: 3 }); M.setTop('left'); hold(M, 70); assert.equal(M.cracks, 1); assert.equal(M.ti, 0); M.setTop('seam'); M.tie(0); M.tie(1); hold(M, 70); hold(M, 70); assert.ok(M.done);
 });
+import { ELEV_PRE } from '../src/game/h140/m-gram.js';
+test('gram B (review of build 140): the wall from its base up — the top before the heights creases, then the order holds', () => {
+  const M = makeGram({ lv: 2 }); M.setAnchor('c1t'); const e = M.drop('c2t'); assert.equal(e.why, 'order'); assert.equal(M.creases.length, 1);
+  assert.ok(ELEV_PRE['f1-f3']); drawAll(M); assert.equal(M.phase, 'fold'); assert.equal(M.quality(), 'exact');
+});
+test('ishur (review of build 140): C keeps the passed push while the arrangement stands; a change starts from the first; B: gold first slides (no points), then stone 20', () => {
+  let M = makeIshur({ lv: 3 }); M.setTop('seam'); M.tie(0); hold(M, 70); assert.equal(M.test(), 'offset');
+  hold(M, 80); assert.equal(M.cracks, 1); assert.equal(M.ti, 1, 'the push stays passed'); assert.equal(M.events.filter((e) => e.k === 'crack').pop().cause, 'ties');
+  M.tie(1); assert.equal(M.ti, 0, 'a new tie: from the first test'); hold(M, 70); hold(M, 70); assert.ok(M.done); assert.equal(M.result().q, 'exact');
+  M = makeIshur({ lv: 2 }); M.turnStart(); M.setTurn(70); for (let t = 0; t < 1; t += 0.1) M.step(0.1);
+  M.lime('gold', ISHUR.lime); assert.equal(M.phase, 'lime'); const p = M.pts; M.lime('stone', ISHUR.lime); assert.equal(M.pts - p, ISHUR.pts.lime); M.carve(); assert.ok(M.done); assert.ok(M.result().pts < M.result().max);
+});

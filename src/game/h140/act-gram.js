@@ -79,7 +79,7 @@ export const GRAM_ACT = {
           const e = M.drop(id); S.dirty = true;
           if (!e) return;
           if (e.k === 'locked') { A.snd('tier'); A.buzz([18, 40, 18]); onLock(A, e.seg); A.hint = M.phase === 'fold' ? 'כל הקווים נעולים! משכו את הלשונית כדי לקפל' : 'נעול! הקצה הוא העוגן הבא. עוד קו'; }
-          else if (e.k === 'crease') { A.snd('scrape'); A.hint = 'הקו הזה לא שייך לתוכנית: קמט אדמדם. נסו צלב אחר'; }
+          else if (e.k === 'crease') { A.snd('scrape'); A.buzz([10, 30, 10]); if (e.why === 'order') A.hint = 'קיר נבנה מלמטה: קודם קו הבסיס, אחר כך שני הגבהים, ראש הקיר, ופני המילוי'; else { A.hint = 'הקו הזה לא שייך לתוכנית: קמט אדמדם. החץ מראה לאן הקו ממשיך'; const nx = M.need.find((q) => !M.locked.includes(q) && q.split('-').includes(M.anchor)); if (nx) { const to = nx.split('-').find((q) => q !== M.anchor); S.dir = { to, t: 1.8 }; } } }   // (the review of build 140: a crease shows the direction, not the end)
           else if (e.k === 'back') A.hint = 'הקו חזר: עוזבים אותו על צלב';
           return;
         }
@@ -95,6 +95,7 @@ export const GRAM_ACT = {
         if (S.rise > 0 && S.rise < 1) { S.rise = Math.min(1, S.rise + dt * 0.8); S.rises.scale.y = S.rise; }
         if (S.dirty) { S.dirty = false; paint(); }
         if (S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
+        if (S.dir) { S.dir.t -= dt; if (S.dir.t <= 0) S.dir = null; }
         const c = camOf(A), key = JSON.stringify(c); if (key !== S.camKey && A.landed) { S.camKey = key; try { X.shot(c.eye, c.aim, 0.8); } catch (er) { /* */ } }
         if (M.done && !A.finished && (M.lv !== 3 || S.rise >= 1) && Math.abs(S.want.elev - S.open.elev) < 1e-3) { const r = M.result(); A.finish(r, { q: r.q, errs: r.errs, lines: M.lv === 1 ? M.locked.slice() : [] }); }
       },
@@ -107,9 +108,10 @@ export const GRAM_ACT = {
           if (!M.anchor && !A.F.size) { const q = crossScr(A, M.leaf, M.lv === 2 ? 'c1b' : 'c1'); if (q) A.hand(q.x, q.y); }
           else if (M.anchor && !A.F.size && M.locked.length < 1) { const q = crossScr(A, M.leaf, M.anchor); if (q) A.hand(q.x + 30 * Math.sin(A.t * 2), q.y); }
           A.text(`${M.locked.length} / ${M.need.length} קווים`, A.W / 2, A.H - 30, { px: 16 });
+          if (S.dir && M.anchor) { const a = crossScr(A, M.leaf, M.anchor), b = crossScr(A, M.leaf, S.dir.to); if (a && b) { const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, u = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, e2 = { x: a.x + u.x * 46, y: a.y + u.y * 46 }; A.seg(a, e2, 'rgba(255,226,122,' + Math.min(1, S.dir.t) + ')', 5); A.disc(e2.x, e2.y, 6, '#FFE27A'); } }
         }
         if (M.phase === 'fold') { const t = tabScr(A); if (t) { const dd = S.tab ? Math.min(GRAM.fold, S.tab.d) : 0; A.rr(t.x - 48, t.y - 32 - dd * 0.4, 96, 64, 10, 'rgba(217,199,154,.95)', '#7A5A3A', 3); A.text(`${Math.round(dd / GRAM.fold * 100)}%`, t.x, t.y - dd * 0.4, { px: 15, c: '#3A2810', stroke: false }); if (!A.F.size) { A.hand(t.x, t.y); A.text('⬆', t.x, t.y - 52 - 6 * Math.sin(A.t * 5), { px: 24 }); } } }
-        if (M.phase === 'view') { A.text(`${M.view.deg}°`, A.W * 0.25, A.H * 0.62, { px: 22 }); A.text('⟲ ⟳', A.W * 0.25, A.H * 0.62 + 30, { px: 26 }); if (!A.F.size && M.view.moves < 1) A.hand(A.W * 0.25 + 30 * Math.sin(A.t * 2), A.H * 0.55); }
+        if (M.phase === 'view') { const on = viewMatch(A); A.text(`${on} / 9 נקודות על הסימנים`, A.W / 2, A.H - 30, { px: 16, c: on === 9 ? '#9EF08A' : '#FFF6E0' }); A.text(`${M.view.deg}°`, A.W * 0.25, A.H * 0.62, { px: 22 }); A.text('⟲ ⟳', A.W * 0.25, A.H * 0.62 + 30, { px: 26 }); if (!A.F.size && M.view.moves < 1) A.hand(A.W * 0.25 + 30 * Math.sin(A.t * 2), A.H * 0.55); }
         if (S.flash) A.text(S.flash.s, A.W / 2, A.H * 0.36, { px: 32, c: '#FFE27A' });
       },
       at() { return C ? { x: C.x, y: C.y + 0.5, z: C.z } : null; },
@@ -121,6 +123,9 @@ export const GRAM_ACT = {
     function crossWorld(leaf, id) { const c = coordsOf(leaf)[id]; if (!c) return null; const ms = S.leaves[leaf]; ms.updateWorldMatrix(true, false); const v = new T.Vector3((c[0] - 0.5) * LW, 0.02, -(c[1] - LH0 / 2) * LW); return ms.localToWorld(v); }
     function crossScr(A, leaf, id) { const w = crossWorld(leaf, id); return w ? A.scr(w.x, w.y, w.z) : null; }
     function nearest(A, f, r) { let best = null, bd = r; for (const id of M.crosses()) { const q = crossScr(A, M.leaf, id); if (!q) continue; const d = A.dist(f, q); if (d <= bd) { bd = d; best = id; } } return best; }
+    /** level C: how many of the nine points sit within 12 dp of their marks at the turn now (the review of build 140: the points converge, it is not a number to find) */
+    function viewMatch(A) { const now = LC.view(M.view.deg), tg = LC.view(GRAM.viewOk); let n = 0; for (const id of Object.keys(tg)) { const a = leafScr(A, now[id]), b = leafScr(A, tg[id]); if (a && b && A.dist(a, b) <= 12) n++; } return n; }
+    function leafScr(A, c) { if (!c) return null; const ms = S.leaves.view; ms.updateWorldMatrix(true, false); const w = ms.localToWorld(new T.Vector3((c[0] - 0.5) * LW, 0.02, -(c[1] - LH0 / 2) * LW)); return A.scr(w.x, w.y, w.z); }
     function tabScr(A) {
       // the tab at the free edge of the leaf to fold: the elevation's far edge when it lies on the plan (closed: its far edge is over the
       // plan's near edge), the view's likewise; level B the elevation's free edge, to fold it back

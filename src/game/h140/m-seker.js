@@ -86,7 +86,7 @@ export function makeSeker(o = {}) {
     return null;
   };
   /** the rope (B, C): the pull in dp (cumulative; up takes it back); the knots it gives */
-  M.pull = (dp) => { const d = M.cur(); if (M.phase !== 'depth' || !d || d.sealed) return null; d.pull = Math.max(0, d.pull + dp); const was = d.knots; d.knots = Math.floor(d.pull / SEKER.knotDp); if (d.knots !== was) ev({ k: 'knot', n: d.knots, touch: d.knots === d.target, past: d.knots > d.target }); return d; };
+  M.pull = (dp) => { const d = M.cur(); if (M.phase !== 'depth' || !d || d.sealed) return null; d.pull = Math.max(0, d.pull + dp); const was = d.knots; d.knots = Math.floor(d.pull / SEKER.knotDp); if (d.knots !== was) ev({ k: 'knot', n: d.knots, touch: d.knots === d.target, past: d.knots > d.target, near: d.knots === d.target - 1 }); return d; };
   /** the jug (C): held over the point; flows after 1.5 s */
   M.jugHold = (dt) => { if (M.phase !== 'drain' || M.jug.flowed) return null; M.jug.held += dt; if (M.jug.held >= SEKER.jug) { M.jug.flowed = true; return ev({ k: 'flow' }); } return null; };
   M.jugLet = () => { if (!M.jug.flowed) M.jug.held = 0; };

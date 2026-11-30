@@ -91,7 +91,7 @@ export const ISHUR_ACT = {
           return null;
         }
         if (A.lv === 3) {
-          if (M.load > 0 || M.ti > 0) return null;
+          if (M.load > 0) return null;
           for (let i = 0; i < 2; i++) { const p = A.scr(W(i ? 1 : -1, 1.85, 0.5)); if (A.dist(f, p) < 40 && M.top != null) { f.data = { i }; return 'tie'; } }
           const p = A.scr(W(S.topX, 2.4, 0)); if (A.dist(f, p) < 90) { S.drag = { top: true }; return 'top'; }
           return null;
@@ -128,7 +128,7 @@ export const ISHUR_ACT = {
           return;
         }
         if (f.role === 'turn') { S.turn = null; return; }
-        if (f.role === 'lime') { const w = f.data.w, dp = S.lime[w] * ISHUR.lime; const e = M.lime(w, dp); if (e === true) { if (w === 'gold') dropLime(A); A.snd(w === 'stone' ? 'stone' : 'swoosh'); A.hint = w === 'stone' ? 'הסיד נתפס בשקעים שבין השורות' : 'על הזהב החלק הסיד מחליק ונופל'; if (M.phase === 'lime') A.hint += '. עכשיו הקיר השני'; } else { S.lime[w] = 0; A.hint = 'משיכה אחת עד הסוף, לאורך הקיר'; } return; }
+        if (f.role === 'lime') { const w = f.data.w, dp = S.lime[w] * ISHUR.lime; const e = M.lime(w, dp); if (e === true) { if (w === 'gold') dropLime(A); A.snd(w === 'stone' ? 'stone' : 'swoosh'); A.hint = w === 'stone' ? 'הסיד נתפס בשקעים שבין השורות!' : 'החכמים: על הזהב החלק הסיד מחליק ונופל. נסו את החצי השני'; } else { S.lime[w] = 0; A.hint = 'משיכה אחת עד הסוף, לאורך הקיר'; } return; }
         if (f.role === 'carve') { M.carve(); A.snd('tier'); A.buzz([20, 40, 20]); S.flash = { s: 'נחרט בעלה החזית: "כך יפה יותר"', t: 2.2 }; return; }
       },
       frame(dt, A) {
@@ -136,10 +136,11 @@ export const ISHUR_ACT = {
         M.step(dt);
         const out = A.drain(M, () => (A.lv === 2 ? W(0, 3, 0.8) : W(0, 3.4, 0.9)));
         for (const e of out) {
-          if (e.k === 'crack') { S.crack.visible = true; S.crackT = 1.6; X.shake(0.25, 0.4); try { X.dust(C.x, C.y + 2.6, C.z + 0.9, 10, 1.2); } catch (er) { /* */ } A.snd('crack'); A.buzz([40, 30, 60]); A.hint = A.lv === 3 ? 'האבן נסדקה. משנים את הסידור, ומתחילים שוב מהניסוי הראשון' : 'האבן נסדקה! הסמכים לא במקום טוב. ניסיון חוזר, חינם'; }
+          if (e.k === 'crack') { S.crack.visible = true; S.crackT = 1.6; X.shake(0.25, 0.4); try { X.dust(C.x, C.y + 2.6, C.z + 0.9, 10, 1.2); } catch (er) { /* */ } A.snd('crack'); A.buzz([40, 30, 60]); A.hint = ({ props: 'האבן נסדקה! הסמכים רחוקים מדי זה מזה, או צמודים מדי. ניסיון חוזר, חינם', pegs: 'האבן נסדקה: סמך בלי יתד זז תחת המשקל. תקעו יתדות', seam: 'הסדק נפתח לאורך התפר: האבן העליונה לא מגשרת עליו', ties: 'האבן העליונה החליקה: חסרה יתד קשירה' })[e.cause] || 'האבן נסדקה. ניסיון חוזר, חינם'; if (A.lv === 3 && M.ti > 0) A.hint += '. הדחיפה מהצד כבר עברה ונשמרת'; }
           if (e.k === 'passed') { S.flash = { s: e.color === 'green' ? 'מחזיקה! ירוק' : e.color === 'yellow' ? 'מחזיקה, בצהוב' : 'מחזיקה בקושי, באדום', t: 1.6 }; A.snd(e.color === 'green' ? 'tier' : 'stone'); A.buzz(e.color === 'green' ? [18, 40, 18] : 20); if (e.color === 'green') try { X.sparks(C.x, C.y + 3.4, C.z + 0.9, 14); } catch (er) { /* */ } }
           if (e.k === 'nextTest') A.hint = 'עכשיו העומס המוסט: הורידו את המשקל (מימין) עד הקו הזהוב';
-          if (e.k === 'waves') { A.snd('fanfare'); A.buzz([20, 30, 40]); S.flash = { s: 'כגלי ים!', t: 2 }; A.hint = 'משכו את כף הסיד לאורך כל אחד משני הקירות'; }
+          if (e.k === 'fromFirst') A.hint = 'הסידור השתנה: מתחילים שוב מהדחיפה מהצד';
+          if (e.k === 'waves') { A.snd('fanfare'); A.buzz([20, 30, 40]); S.flash = { s: 'כגלי ים!', t: 2 }; A.hint = 'על איזה חצי הסיד ייתפס? משכו את הכף לאורכו'; }
           if (e.k === 'carveNow') A.hint = 'הקישו על עלה החזית כדי לחרוט את ההכרעה';
         }
         if (A.lv !== 2) {
@@ -195,6 +196,9 @@ export const ISHUR_ACT = {
           S.pegs[i].visible = !!M.pegs[i]; S.pegs[i].position.set(p.x, C.y + 2.05, p.z);
         }
         const st = M.ready(); for (const b of S.blocks) b.visible = !st;
+        // (the review of build 140) the stone shows the load before it cracks: it tilts toward its unsupported end, more as the load rises
+        const mid = st ? (M.props[0] + M.props[1]) / 2 - 3 : 0, ratio = M.cap() ? Math.min(1.3, M.load / M.cap()) : 0, tilt = -mid * 0.03 * ratio - (st && Math.abs(M.props[0] - M.props[1]) < 2 ? 0.02 * ratio : 0);
+        S.stone.rotation.z = tilt; S.line.rotation.z = tilt;
         S.stone.position.set(C.x + jit, C.y + 2.6 - lift * 0.08, C.z);
         S.line.position.set(C.x + jit, C.y + 2.75 - lift * 0.08, C.z + 0.82);
       } else {

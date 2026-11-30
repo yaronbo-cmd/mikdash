@@ -159,6 +159,17 @@ export function sync0(X, M) {
   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
   try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
   try { mountMarks(X, D, s0, B); } catch (e) { console.warn('[h140] marks', e && e.message); }
+  try { beacon(X, D, s0, B); } catch (e) { /* */ }
+}
+/** (the review of build 140: "the first station must lead") before the ending, a tall pale-gold pillar of light over the next document's
+ *  station in the chain, seen from the yard and from afar; gone while that document is played */
+function beacon(X, D, s0, B) {
+  if (!s0 || s0.ended || B) return;
+  const at = { seker: 'sw:survey', gram: 'table', kamut: 'yard:wax', ishur: 'yard:rig' };
+  const k = ['seker', 'gram', 'kamut', 'ishur'].find((d) => !(s0.sheets && s0.sheets[d + ':sw:1'])); if (!k) return;
+  const e = E0(at[k]); if (!e) return;
+  const T = X.THREE, mat = W0.beam || (W0.beam = new T.MeshBasicMaterial({ color: '#FFE27A', transparent: true, opacity: 0.32, depthWrite: false }));
+  const y = gnd(X, e.x, e.z), m = cyl(X, D, mat, 1.6, 2.4, 60, e.x, y + 30, e.z, 16); m.castShadow = false; m.name = 'h140-beacon';
 }
 export function initWorld0(X) {
   W0.X = X; mats(X);

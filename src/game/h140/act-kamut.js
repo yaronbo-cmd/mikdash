@@ -80,7 +80,7 @@ export const KAMUT_ACT = {
         const Rc = A.right();
         // the right corner: the seal over the press's handle
         if (A.dist(f, sealBtn(A)) <= 36) return 'seal';
-        if (Math.abs(f.x - Rc.x) <= 56 && f.y >= Rc.y - 160 && f.y <= Rc.y + 80) return 'press';
+        if (Math.abs(f.x - Rc.x) <= 56 && f.y >= Rc.y - 160 && f.y <= Rc.y + 80) { S.p0 = M.g && !M.g.pressed ? S.press : 0; return 'press'; }   // (the rule-67 review of build 140: let go midway, the plate stays; the pull goes on from there)
         // the left corner: the rail's detents; the frames (B); the tools (C)
         for (const t of railOf(M.lv, M.region)) if (A.dist(f, railBtn(A, t)) <= 34) { f.data = { t }; return 'rail'; }
         if (M.lv === 2) for (const fr of ['small', 'big']) if (A.dist(f, frameBtn(A, fr)) <= 34) { f.data = { fr }; return 'frame'; }
@@ -98,14 +98,14 @@ export const KAMUT_ACT = {
         return null;
       },
       move(f, A) {
-        if (f.role === 'press') { S.press = Math.max(0, Math.min(1, (f.y - f.y0) / DP.slider)); if (S.press >= 1 && M.g && !M.g.pressed && M.g.pits.length >= KAMUT.group) { const e = M.press(1); onPress(A, e); } }
+        if (f.role === 'press') { S.press = Math.max(0, Math.min(1, (S.p0 || 0) + (f.y - f.y0) / DP.slider)); if (S.press >= 1 && M.g && !M.g.pressed && M.g.pits.length >= KAMUT.group) { const e = M.press(1); onPress(A, e); } }
         if (f.role === 'scrape' && S.scrape) { const dx = f.x - S.scrape.x, d = Math.sign(dx); if (Math.abs(dx) > 8) { if (d !== S.scrape.dir && S.scrape.run >= 50) { const e = M.scrape(); A.snd('scrape'); A.buzz(12); S.scrape.run = 0; if (e && e.k === 'scraped') { A.hint = 'נגרד. מטביעים שוב, הפעם נכון'; S.sink = 0; } } else if (d === S.scrape.dir) S.scrape.run += Math.abs(dx); else S.scrape.run = Math.abs(dx); S.scrape.dir = d; S.scrape.x = f.x; } }
         if (f.role === 'tool' && S.tools) { S.tools.x = f.x; S.tools.y = f.y; }
       },
       up(f, A) {
         const tap = A.dist(f, { x: f.x0, y: f.y0 }) < 30;
         if (f.role === 'seal') { if (!tap) return; stamp(A); return; }
-        if (f.role === 'press') { if (M.g && !M.g.pressed && S.press > 0.05 && S.press < 1 && M.g.pits.length >= KAMUT.group) { M.release(); A.hint = 'המכבש קפץ בחזרה: מושכים עד הסוף'; A.snd('swoosh'); } S.press = 0; return; }
+        if (f.role === 'press') { if (M.g && !M.g.pressed && S.press > 0.05 && S.press < 1 && M.g.pits.length >= KAMUT.group) { A.hint = 'המכבש נשאר באמצע. ממשיכים למשוך עד הסוף'; A.snd('stone'); } else S.press = 0; return; }
         if (f.role === 'rail') { M.setRail(f.data.t); A.snd('stone'); A.buzz(8); return; }
         if (f.role === 'frame') { M.setFrame(f.data.fr); A.snd('stone'); A.buzz(8); return; }
         if (f.role === 'sil') { if (!tap) return; const e = M.select(f.data.i); if (e && e.k === 'full') A.hint = 'הסעיף הזה מלא'; else if (e && e.k === 'busy') A.hint = 'קבוצה באמצע עבודה בשורה אחרת: גמרו אותה קודם'; else if (e) { A.snd('rope'); A.hint = M.splitDue ? 'גררו את המפסלת ואת המסור אל אלף הכהנים' : M.lv === 2 ? 'כוונו את מסילת המיון, גרפו מהערימה, ובחרו אמה (קטנה למה שנלקח, גדולה למה שמוחזר)' : 'כוונו את מסילת המיון (משמאל למטה) לסוג של השורה, וגרפו מהערימה אל הלוח'; } return; }
@@ -148,12 +148,12 @@ export const KAMUT_ACT = {
         // the rail's detents (bottom-left)
         rails.forEach((t) => { const p = railBtn(A, t), on = M.rail === t; A.button(p.x, p.y, 30, RAIL_ICON[t], { fill: on ? 'rgba(200,150,40,.85)' : 'rgba(30,20,10,.6)', line: on ? '#FFF6C0' : 'rgba(255,235,190,.6)', label: RAIL_NAME[t], px: 22 }); });
         A.text('מסילת המיון', railBtn(A, rails[0]).x + (rails.length - 1) * 34, railBtn(A, rails[0]).y - 50, { px: 13 });
-        if (M.lv === 2) for (const fr of ['small', 'big']) { const p = frameBtn(A, fr), on = M.frame === fr; A.button(p.x, p.y, 30, fr === 'small' ? '◻' : '⬜', { fill: on ? 'rgba(200,150,40,.85)' : 'rgba(30,20,10,.6)', label: fr === 'small' ? 'אמה קטנה' : 'אמה גדולה', px: fr === 'small' ? 20 : 28 }); }
+        if (M.lv === 2) for (const fr of ['small', 'big']) { const p = frameBtn(A, fr), on = M.frame === fr; A.button(p.x, p.y, 30, fr === 'small' ? '◻' : '⬜', { fill: on ? 'rgba(200,150,40,.85)' : 'rgba(30,20,10,.6)', label: fr === 'small' ? '⬅ אמה קטנה' : 'אמה גדולה ➡', px: fr === 'small' ? 20 : 28 }); }
         // the direction of each row (B): into the tablet = taken (small), out of it = returned (big)
         if (M.lv === 2) M.rows.forEach((r, i) => { const p = silScr(A, i); A.text(r.dir === 'in' ? '⬅ נלקח' : 'מוחזר ➡', p.x, p.y - 40, { px: 13, c: r.dir === 'in' ? '#BFE8FF' : '#FFD0A0' }); });
         // the press's handle and the seal (bottom-right)
         const can = M.g && M.g.pits.length >= KAMUT.group && !M.g.pressed;
-        A.vslider(Rc.x, Rc.y - 112, A.has('press') ? S.press : 0, { icon: '⬇', label: 'מכבש', fill: can ? 'rgba(255,210,90,.55)' : undefined, knob: can ? '#FFD24A' : undefined });
+        A.vslider(Rc.x, Rc.y - 112, M.g && !M.g.pressed ? S.press : 0, { icon: '⬇', label: 'מכבש', fill: can ? 'rgba(255,210,90,.55)' : undefined, knob: can ? '#FFD24A' : undefined });
         const sb = sealBtn(A), sOk = M.g && M.g.pressed && !M.g.mark;
         A.button(sb.x, sb.y, 32, '🔏', { fill: sOk ? 'rgba(200,150,40,.9)' : 'rgba(30,20,10,.45)', label: 'חותם', px: 26 });
         // the rows' counts: what is stamped of what is wanted (the child sees pits fill, the count is for the eye)

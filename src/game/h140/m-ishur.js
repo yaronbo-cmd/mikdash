@@ -47,6 +47,7 @@ export function makeIshur(o = {}) {
     turn: 0, moves: 0, lightT: 0, waves: false, limed: { gold: 0, stone: 0 }, carved: false,
   };
   M.max = lv === 2 ? ISHUR.pts.light + 2 * ISHUR.pts.lime + ISHUR.pts.carve : M.tests.length * ISHUR.pts.green;
+  const sig = () => JSON.stringify([M.top, M.ties]);
   const ev = (e) => { M.events.push(e); return e; };
   const gain = (n, why) => { M.pts += n; ev({ k: 'score', pts: n, grade: n >= 40 ? 'gold' : n >= 20 ? 'good' : 'ok', why }); return n; };
   M.test = () => M.tests[M.ti] || null;
@@ -57,8 +58,10 @@ export function makeIshur(o = {}) {
   M.place = (i, slot) => { if (lv !== 1 || M.load > 0 || M.done) return null; if (slot < 1 || slot > 5 || M.props[1 - i] === slot) return null; M.props[i] = slot; M.pegs[i] = false; return ev({ k: 'placed', i, slot }); };
   M.peg = (i) => { if (lv !== 1 || M.load > 0 || M.props[i] == null || M.done) return null; M.pegs[i] = !M.pegs[i]; return ev({ k: 'peg', i, on: M.pegs[i] }); };
   /** level C: the top stone's place, a tie peg (0 | 1) */
-  M.setTop = (p) => { if (lv !== 3 || M.load > 0 || M.done || M.ti > 0) return null; M.top = p; return ev({ k: 'top', p }); };
-  M.tie = (i) => { if (lv !== 3 || M.load > 0 || M.done || M.ti > 0) return null; M.ties[i] = !M.ties[i]; return ev({ k: 'tie', i, on: M.ties[i] }); };
+  M.setTop = (p) => { if (lv !== 3 || M.load > 0 || M.done || M.phase === 'load') return null; M.top = p; redo(); return ev({ k: 'top', p }); };
+  M.tie = (i) => { if (lv !== 3 || M.load > 0 || M.done || M.phase === 'load') return null; M.ties[i] = !M.ties[i]; redo(); return ev({ k: 'tie', i, on: M.ties[i] }); };
+  /** (the review of build 140) a test already passed stays passed while its arrangement stands; a change of the arrangement starts again from the first */
+  function redo() { if (M.ti > 0 && M.passedSig !== sig()) { M.ti = 0; M.results = []; ev({ k: 'fromFirst' }); } }
   /** the right hand: the load 0 … 100 */
   M.setLoad = (v) => { if (lv === 2 || M.done || !M.ready()) return null; M.load = Math.max(0, Math.min(100, v)); if (M.phase === 'set' && M.load > 0) M.phase = 'load'; return M.load; };
   M.step = (dt) => {
@@ -72,15 +75,16 @@ export function makeIshur(o = {}) {
     if (M.holdT >= ISHUR.hold) return pass(C);
   };
   function crack() {
-    M.cracks++; M.dmg.light++; ev({ k: 'damage', level: 'light', why: 'סדק' }); ev({ k: 'crack', test: M.test() });
-    // a free retry: the arrangement stays to edit; level C starts again from the first test
-    M.ti = 0; M.results = []; M.load = 0; M.holdT = 0; M.crackT = 0; M.phase = 'set';
+    const cause = lv === 1 ? (M.pegs.some((p) => !p) && capA(M.props, [true, true]) > ISHUR.target ? 'pegs' : 'props') : M.top !== 'seam' ? 'seam' : 'ties';
+    M.cracks++; M.dmg.light++; ev({ k: 'damage', level: 'light', why: 'סדק' }); ev({ k: 'crack', test: M.test(), cause });
+    // a free retry: the arrangement stays to edit; level C keeps a test already passed while the arrangement stands (the review of build 140)
+    M.load = 0; M.holdT = 0; M.crackT = 0; M.phase = 'set';
     return null;
   }
   function pass(C) {
-    const c = colorOf(M.load, C), t = M.test(); M.results.push(c); gain(ISHUR.pts[c], 'test'); ev({ k: 'passed', test: t, color: c, cap: C });
+    const c = colorOf(M.load, C), t = M.test(); M.results.push(c); M.passedSig = sig(); gain(ISHUR.pts[c], 'test'); ev({ k: 'passed', test: t, color: c, cap: C });
     M.ti++; M.load = 0; M.holdT = 0; M.crackT = 0;
-    if (M.ti >= M.tests.length) { M.phase = 'end'; finish(); } else { M.phase = 'load'; ev({ k: 'nextTest', test: M.test() }); }
+    if (M.ti >= M.tests.length) { M.phase = 'end'; finish(); } else { M.phase = 'set'; ev({ k: 'nextTest', test: M.test() }); }
     return null;
   }
   /** level B */
@@ -89,8 +93,12 @@ export function makeIshur(o = {}) {
   M.lime = (wall, dp) => {
     if (lv !== 2 || M.phase !== 'lime' || M.limed[wall]) return null;
     if (dp < ISHUR.lime) return ev({ k: 'limeShort', wall });
-    M.limed[wall] = 1; gain(ISHUR.pts.lime, 'lime'); ev({ k: wall === 'stone' ? 'limeHolds' : 'limeSlides', wall });
-    if (M.limed.gold && M.limed.stone) { M.phase = 'carve'; ev({ k: 'carveNow' }); }
+    // (the review of build 140: a choice that can be wrong) the drafted half first: 40; on the gold the lime slides off — the sages say no, nothing
+    // is lost, the drafted half still waits; the stone after the gold: 20
+    M.limed[wall] = 1;
+    if (wall === 'gold') { ev({ k: 'limeSlides', wall }); return true; }
+    gain(M.limed.gold ? ISHUR.pts.lime : 2 * ISHUR.pts.lime, 'lime'); ev({ k: 'limeHolds', wall });
+    M.phase = 'carve'; ev({ k: 'carveNow' });
     return true;
   };
   M.carve = () => { if (lv !== 2 || M.phase !== 'carve') return null; M.carved = true; gain(ISHUR.pts.carve, 'carve'); ev({ k: 'carved' }); M.phase = 'end'; return finish(); };

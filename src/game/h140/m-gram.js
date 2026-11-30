@@ -25,6 +25,9 @@ const IDS = ['c1', 'c2', 'p1', 'p2', 'p3', 'p4', 'd1', 'd2', 'd3'];
 export const PLAN_SEGS = (fill) => ['c1-c2', 'c1-p1', 'c2-p4', 'p1-p2', 'p2-p3', 'p3-p4', ...(fill ? ['d1-d2', 'd2-d3'] : [])];
 export const ELEV_SEGS = (fill) => ['c1b-c2b', 'c1b-c1t', 'c2b-c2t', 'c1t-c2t', ...(fill ? ['f1-f3'] : [])];
 const key = (a, b) => [a, b].sort().join('-');
+/** level B's order (the rule-67 review of build 140, the spec's Middot order): a wall is drawn from its base up — the base line, then a
+ *  height line at each end, then the wall's top, then the fill's level. A required line drawn before its time creases like a wrong one. */
+export const ELEV_PRE = { 'c1b-c1t': ['c1b-c2b'], 'c2b-c2t': ['c1b-c2b'], 'c1t-c2t': ['c1b-c1t', 'c2b-c2t'], 'f1-f3': ['c1t-c2t'] };
 
 /** the leaves' coordinates of a region's points (§15.8.3, §15.9.3): pts { id: { x, z, y } }, the region's c1, c2, inward n; the leaf
  *  is 1 wide and H high; returns { plan: { id: [u, v] }, elev: { id: [u, v] }, view(θ): { id: [u, v] } } */
@@ -65,6 +68,12 @@ export function makeGram(o = {}) {
     if (!id || id === M.anchor) return ev({ k: 'back' });
     const k = key(M.anchor, id);
     if (M.locked.includes(k)) return ev({ k: 'already', seg: k });
+    const early = lv === 2 && ELEV_PRE[k] && ELEV_PRE[k].filter((q) => !M.locked.includes(q));
+    if (M.need.includes(k) && early && early.length) {
+      M.failsHere++; M.tries[k] = (M.tries[k] | 0) + 1;
+      if (!M.wrong.has(k)) { M.wrong.add(k); M.creases.push(k); M.dmg.light++; ev({ k: 'damage', level: 'light', why: 'קמט' }); }
+      return ev({ k: 'crease', seg: k, why: 'order', before: early });
+    }
     if (M.need.includes(k)) {
       const n = M.tries[k] | 0; M.locked.push(k);
       gain(n === 0 && M.failsHere === 0 ? GRAM.pts.one : n + M.failsHere <= 1 ? GRAM.pts.two : GRAM.pts.more, 'line');

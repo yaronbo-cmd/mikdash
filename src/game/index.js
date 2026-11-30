@@ -87,7 +87,8 @@ import { makePack15, migrate15 } from './h138/pack.js';
 import { makePack01 } from './h139/pack.js';   // ── h139 ── (build 139: the NEW stage 01 "אתר הר הבית", the same director) ── /h139 ──
 import { PLAN as PLAN01N } from './h139/site.js';
 import { makePack00 } from './h140/pack0.js';   // ── h140 ── (build 140: stage 0 "התכנון" in front of the new stage 01, the same director) ── /h140 ──
-import { PLAN0 } from './h140/plan0.js';   // ── h140 ── ── /h140 ──   // ── h139 ── ── /h139 ──   // ── h138 ── (build 138: stage 15 "קודש הקדשים", the same director) ── /h138 ──
+import { PLAN0 } from './h140/plan0.js';
+import { createBase141 } from './base141/index.js';   // ── b141 ── (build 141: the shared base without a server — the menu screens, the purse, the collection, the summary) ── /b141 ──   // ── h140 ── ── /h140 ──   // ── h139 ── ── /h139 ──   // ── h138 ── (build 138: stage 15 "קודש הקדשים", the same director) ── /h138 ──
 import { PLAN as PLAN15, KINDS as KINDS15, STAGE_FLOW as FLOW15 } from './h138/model.js';   // ── h138 ── ── /h138 ──
 import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ── (build 132: stage 09 "הסובב וחוט הסיקרא", the same director) ── /h132 ──   // ── h131 ── (build 131: stage 08 "יסוד המזבח", the same director) ── /h131 ──
 import { makePack04 } from './h113/pack.js';   // ── h113 ── (build 113: stage 04 "שערי העזרה" in the old world, the same director) ── /h113 ──   // ── h112 ── (build 112: stage 03 "הסורג והחיל" in the old world, the same director) ── /h112 ──
@@ -375,6 +376,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   /** a coin whose celebration is waiting: at the next natural pause (≥ 1.8 s without an act, nothing open, nothing playing), at most 30 s after it was won */
   function dinarTick() {
     if (dinarBusy || !started) return;
+    if (B141) { for (const d of SCR.unseen()) { const i = SCR.list().findIndex((x) => x.n === d.n); if (i >= 0) SCR.seen(i); } return; }   // ── b141 ── (the summary pays the dinars now: they fly to the purse there) ── /b141 ──
     const u = SCR.unseen(); if (!u.length) { dinarT = 0; return; }
     const t = performance.now(); if (!dinarT) dinarT = t;
     const js = JU ? JU.stats() : null, quiet = !ui.busy && !momentBusy && !overlay && !whole && !opening && !(js && (js.big || js.busy)) && !(ui.root && ui.root.querySelector('.gm-modal.on,.gm-mo,.fx-mg.on,.m3'));
@@ -3273,9 +3275,18 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const S0 = world && (world.stages || world);
     if (!JU && ui.root) juiceMake();
     H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
-      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack00() : undefined });   // ── h139 ── (the new stage 01) ── /h139 ──   // ── h140 ── (stage 0 in front of it: h140/pack0.js wraps makePack01) ── /h140 ──
+      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack00() : undefined,
+      ...(h139Use() ? { summary: (info) => base141().summary(info), home: () => base141().openHome() } : {}) });   // ── b141 ── ── /b141 ──
+    if (h139Use()) base141();   // ── b141 ── ── /b141 ──   // ── h139 ── (the new stage 01) ── /h139 ──   // ── h140 ── (stage 0 in front of it: h140/pack0.js wraps makePack01) ── /h140 ──
     return H9;
   }
+  // ── b141 ── the shared base (build 141), made once for the new line's stages 0–1 ── /b141 ──
+  let B141 = null;
+  function base141() {
+    if (!B141) B141 = createBase141({ G: () => G, persist: () => persist(), score: SCR, sfx, haptic, director: () => H9, rest: () => { try { return isRestDay(S.dayKey(now())); } catch (e) { return false; } }, isNew: () => isNew, hero: () => globalThis.__HERO35 || null });
+    return B141;
+  }
+  // ── /b141 ──
   function h9Done() {
     if (S.isDone(G, 'har')) return;
     G.bh = (G.bh || []).map(() => 0);
@@ -4579,6 +4590,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     get busy() { return ui.busy || momentBusy || opening || h120InvHold; },   // ── h120 ── (h120InvHold) ── /h120 ──
     get juice() { return JU; },   // ── juice18 ── ── /juice18 ──
     get h109() { return H9; },   // ── h109 ── ── /h109 ──
+    get base141() { return B141; },   // ── b141 ── ── /b141 ──
     get hook20() { return { chain: EC, ar: AR20, rd: RD20, solve: riddleSolved20, emit: (t, d) => emit(t, d), why: () => ({ started, demo: G.demo, whole, opening, momentBusy, overlay: !!overlay, jobBusy, SC: !!SC, busy: ui.busy, cam: tNow() - camHold, js: !!(JU && JU.stats().busy), dom: !!(ui.root && ui.root.querySelector('.gm-modal.on,.gm-mo,.fx-mg.on,.m3,.gm-dn,.gm-cine.on')), hands: !!(globalThis.__HANDS && globalThis.__HANDS.twin), pend: EC && EC.pending }) }; },   // ── hook20 ── (tests)
     get score() { return SCR; },   // ── hook19 ── (add(n, why) · grade(g) · get() · list() · unseen())
     get whole() { return whole; },

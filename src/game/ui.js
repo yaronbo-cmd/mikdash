@@ -9,6 +9,7 @@
  * Per-frame work (frame()) only moves a handful of pooled elements; nothing is created per frame.
  * ──────────────────────────────────────────────────────────────────────────── */
 import { CSS } from './ui.css.js';
+import { MILESTONE } from './score.js';   // ── b141 ── ── /b141 ──
 import { PROJ, PH, PH_N, FIELD_N, FIELD_OF, SOURCES, UPGRADES, EVENTS, keyOf, keyWords, SEG } from './content.js';
 import { PAY } from './content.js';   // ── econ14 ── ── /econ14 ──
 import * as SHOP from './shop.js';   // ── econ14 ── אוצר המלאכה ── /econ14 ──
@@ -591,7 +592,7 @@ export function createUI({ root, ctx }) {
   let scView = null, scDash = '', scNext = 0;
   function scPaint() {
     if (!E.sc || !scView) return;
-    const v = ctShown('score', performance.now()), f = scView.unseen ? 1 : (((v % 10000) + 10000) % 10000) / 10000, t = fmtN(v);
+    const v = ctShown('score', performance.now()), f = scView.unseen ? 1 : (((v % MILESTONE) + MILESTONE) % MILESTONE) / MILESTONE, t = fmtN(v);
     if (E.scN.textContent !== t) E.scN.textContent = t;
     const d = `${(f * 100).toFixed(1)} 100`; if (d !== scDash) { scDash = d; E.scFg.setAttribute('stroke-dasharray', d); }
     E.sc.classList.toggle('glow', f >= 0.9);
@@ -658,7 +659,7 @@ export function createUI({ root, ctx }) {
   }
   /** the treasure's sheet: the score, the way to the next coin, the title ladder, the 15 faces (what is had, what is still to come) */
   function treasureHTML(G) {
-    const g = ctx.score ? ctx.score() : { total: 0, coins: 0, unseen: 0, next: 10000, left: 10000, frac: 0, title: null, nextTitle: null };
+    const g = ctx.score ? ctx.score() : { total: 0, coins: 0, unseen: 0, next: MILESTONE, left: MILESTONE, frac: 0, title: null, nextTitle: null };
     const have = Math.max(0, g.coins - g.unseen), list = (G.dinars || []).slice(0, have), by = {};
     for (const d of list) by[d.stage || '?'] = (by[d.stage || '?'] || 0) + 1;
     const lad = [[1, 'פועל'], [3, 'אומן'], [6, 'אומן בכיר'], [10, 'ראש אומנים'], [15, 'בונה הבית']];

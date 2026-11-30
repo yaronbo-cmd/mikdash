@@ -932,6 +932,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (act.close && view.closeCam) view.closeCam(true, 'h109'); } catch (e) { /* */ }
     const g = document.querySelector('.gm'); if (g) g.classList.add('h109-own');
     try { figGate().begin(); } catch (e) { /* */ }   // ── h128 ── (the figures there before the act are the world's) ── /h128 ──
+    try { SUM.pts0 = SCo && SCo.get ? SCo.get().total : 0; SUM.lv0 = M.levelOf ? M.levelOf(mission) : 1; } catch (e) { /* */ }   // ── b141 ── (the summary's points: this act's own) ── /b141 ──
     call(act.begin);
     emit('h109act', { id: mission.id, on: true });
     log('act', mission.id, 'lv', M.levelOf(mission));
@@ -980,6 +981,9 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (J && J.flushUps) J.flushUps('עלית רמה בזכות העבודה המדויקת במשחקון', PK.upStrip ? { strip: true } : undefined); }   /* ── h132 ── (P5: a pack may ask for the strip) ── /h132 ── */ catch (e) { /* */ }   // ── h114 ── ── /h114 ──
     document.body.classList.remove('h109-act');
     try { if (view.closeCam) view.closeCam(false, 'h109'); } catch (e) { /* */ }
+    // ── b141 ── (build 141, nihul v8 §10: the summary after every minigame, after the full-screen perfect and the film; its three buttons) ── /b141 ──
+    let sumChoice = null;
+    if (o.summary && !globalThis.__B141_NOSUM) { try { sumChoice = await o.summary(sumInfo(m, res, stars, perfect)); } catch (e) { console.warn('[h109] summary', e && e.message); } }
     phase = 'walk';
     if (ONLY) {
       onlyNext();
@@ -989,6 +993,24 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (VIS.on) { const h = heroAt(); VIS.from = h && Number.isFinite(h.x) ? { x: h.x, z: h.z } : null; VIS.lastK = m && m.k; }   // ── h132 ── (lastK: the station he just finished is not picked again until he has walked out of its circle) ── /h132 ──
     openMission();
     if (ONLY) setTimeout(() => goTo(), 400);
+    else if (sumChoice === 'again') setTimeout(() => goKind(m.k), 250);   // ── b141 ── ── /b141 ──
+    else if (sumChoice === 'next') setTimeout(() => goTo(), 250);
+    if (sumChoice === 'home' && o.home) { try { o.home(); } catch (e) { /* */ } }
+  }
+  // ── b141 ── the summary's facts (the base draws it: base141/ui.js) · go to a kind of work (נסה שוב, the home's missions) ── /b141 ──
+  const SUM = { pts0: 0, lv0: 1 };
+  function sumInfo(m, res, stars, perfect) {
+    let lv = 1, wins = 0; try { const st = M.st || {}, k = m.k; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || 1; wins = (st.wins && st.wins[k]) | 0; if (st.s0 && st.s0.three && st.s0.three[k]) wins = Math.min(3, st.s0.three[k][lv] | 0); } catch (e) { /* */ }
+    const A = ACTS[m.k], tot = SCo && SCo.get ? SCo.get().total : 0;
+    return { id: m.id, game: m.k, title: (A && A.title) || m.k, stars, perfect, lost: !!res.lost, loss: lossNow | 0, pts: Math.max(0, tot - SUM.pts0), lv, lvUp: lv > (SUM.lv0 | 0), wins };
+  }
+  function goKind(k) {
+    if (phase !== 'walk' || !FREE()) return goTo();
+    const q = OPEN.find((x) => x.m.k === k) || null;
+    if (!q) return goTo();
+    if (mission && mission.id !== q.m.id) { try { M.pick(null); } catch (e) { /* */ } mission = null; }
+    if (!mission && !pickNow(q.m, false)) return false;
+    return goTo();
   }
   /** spec ש7: the camera rises over what was just done and the crews round it, then the follow camera takes him again */
   function pullBack(at, secs, F) {
@@ -1126,6 +1148,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     get M() { return M; }, only: ONLY, work: WORK, site: PK.id, get pack() { return PK; },
     state: () => ({ at: act && act.at ? call(act.at) : null, look: { u: +LOOK.u.toFixed(3), yaw: +LOOK.yaw.toFixed(3), play: zone5(LOOK.u, LOOK.yaw) === 'play', away: lookAway() }, wl: { on: WL.on, u: +WL.u.toFixed(3), yaw: +WL.yaw.toFixed(3), lift: +WL.lift.toFixed(3), dy: +WL.dy.toFixed(2) }, fov: +camera.fov.toFixed(1), started, phase, mission: mission ? mission.id : FREE() && phase === 'walk' ? ((nearestOpen() || {}).m || {}).id || null : null, open: FREE() && !mission ? OPEN.map((q) => q.m.id) : null, i: M ? M.st.i : -1, n: PLAN.length, progress: M ? +M.progress().toFixed(3) : 0, act: act ? { t: +act.t.toFixed(2), ...(act.dbg ? act.dbg() : {}) } : null, cam: CAM.on, streak: streakShown, best: M ? M.st.best : 0 }),   // ── h120 ── (zone5) ── /h120 ──
     act: () => act,
+    goKind, openList: () => { const L = OPEN.map((q) => ({ id: q.m.id, k: q.m.k, lv: q.m.lv | 0 || 1 })); if (mission && !L.some((q) => q.id === mission.id)) L.unshift({ id: mission.id, k: mission.k, lv: mission.lv | 0 || 1 }); return L; }, phase: () => phase,   // ── b141 ── ── /b141 ──
     // ── h114 ── the top pill: the stage's works done of all (the old world's pill said "מדידה" all through stage 01) ── /h114 ──
     pill: () => { if (!FREE() || !started) return ''; const [n, of] = PK.count ? PK.count(M) : [M.st.done.length, PLAN.length]; return `<span class="gm-k">המטרה</span><span><b>${PK.name || 'שיטוח ההר'}</b> <span class="gm-sub">· ${n} מתוך ${of} עבודות</span></span>`; },   // ── h120 ── (PK.count: the pack's own n of m) ── /h120 ──
     X,

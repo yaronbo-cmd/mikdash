@@ -27,7 +27,7 @@
  */
 export const HOV = {
   lv: {
-    1: { L: 40, deg: 8, acc: 0.4, posts: [0], pairs: false, rollers: 3, load: 30, bends: [] },
+    1: { L: 40, deg: 8, acc: 0.4, posts: [0], pairs: false, rollers: 0, load: 30, bends: [] },   // (the rule-67 review of build 139, both tools: level A is the brake and the rope only; the rollers' cycle comes in at level B)
     2: { L: 100, deg: 12, acc: 0.6, posts: [0, 40, 80], pairs: false, rollers: 8, load: 40, bends: [[44, 70, 24]] },
     3: { L: 120, deg: 16, acc: 0.8, posts: [0, 40, 80], pairs: true, rollers: 10, load: 50, bends: [[18, 38, -20], [62, 84, 26], [96, 112, -14]] },
   },
@@ -131,7 +131,7 @@ export function makeHovala({ lv = 1, region = 'sw', dest = null } = {}) {
       if (M.seg.warn) wear(M.rollers[0], 'warn');
       M.seg = { from: M.s, warn: false, good: 0 };
       if (M.broken) return;
-      const r = M.rollers.shift(); if (r) { M.back.push(r); ev({ k: 'out' }); }
+      if (P.rollers > 0) { const r = M.rollers.shift(); if (r) { M.back.push(r); ev({ k: 'out' }); } }
     }
     // on 3 rollers (one is waiting in the hand): one amah more, then a thump and a stop by itself
     if (M.rollers.length < 4 && !M.locked) {

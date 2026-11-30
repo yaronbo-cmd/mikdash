@@ -74,7 +74,11 @@ test('the road: the tension (A full brake at 1.5 = 90%, at 2.0 = 110%; C at 1.5 
   M.v = 2.0; M.brake = 1; M.step(0.0001); assert.ok(Math.abs(M.tension - 110) < 0.5);
   const C = makeHovala({ lv: 3 }); C.attach(); C.setBrake(0.5); C.v = 1.5; C.brake = 1; C.step(0.0001); assert.ok(Math.abs(C.tension - 110) < 0.5);
   // the cycle: run to 12, the rear roller comes back; not stopping = a thump after one amah
-  const R = makeHovala({ lv: 1 }); R.attach(); R.setBrake(0.2);
+  // (level A has no roller cycle since the rule-67 review of build 139: the brake and the rope only)
+  const A1 = makeHovala({ lv: 1 }); A1.attach(); A1.setBrake(0.2);
+  for (let i = 0; i < 1200 && A1.s < 30; i++) { A1.setBrake(A1.v > 1.0 ? 0.6 : 0.05); A1.step(0.05); }
+  assert.ok(A1.s >= 30); assert.ok(!A1.events.some((e) => e.k === 'out' || e.k === 'thump')); assert.equal(A1.rollers.length, 4);
+  const R = makeHovala({ lv: 2 }); R.attach(); R.setBrake(0.2);
   let guard = 0; while (!R.events.some((e) => e.k === 'thump') && guard++ < 4000) { R.setBrake(R.v > 1.0 ? 0.6 : 0.05); R.step(0.05); }
   assert.ok(R.events.some((e) => e.k === 'out')); assert.ok(R.events.some((e) => e.k === 'thump')); assert.equal(R.rollers[0].hp, 2);
   assert.ok(R.locked); assert.equal(R.placeRoller().k, 'roller'); assert.equal(R.rollers.length, 4);

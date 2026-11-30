@@ -40,7 +40,9 @@ export const CHOMA_ACT = {
         const f = FC.A, mid = { x: f.o.x + f.dir.x * len0 * UNIT / 2, z: f.o.z + f.dir.z * len0 * UNIT / 2 };
         foot = A.ground(mid.x, mid.z); A.stand = mid;
         // the plinth under this visit's courses (the courses laid before stand in the world: world3d.js)
-        for (const k of M.plan.faces) { const F = FC[k], L = (k === 'A' ? 8 : 8) * UNIT, cx = F.o.x + F.dir.x * L / 2, cz = F.o.z + F.dir.z * L / 2; if (A.lv === 2) A.box(Math.abs(F.dir.x) * L + Math.abs(F.dir.z) * UNIT + 0.01, 0.6, Math.abs(F.dir.z) * L + Math.abs(F.dir.x) * UNIT + 0.01, A.mat('#8C7E66'), cx - F.n.x * UNIT / 2, foot + 0.3, cz - F.n.z * UNIT / 2); }
+        for (const k of M.plan.faces) { const F = FC[k], L = (A.lv === 2 ? 8 : len0) * UNIT, cx = F.o.x + F.dir.x * L / 2, cz = F.o.z + F.dir.z * L / 2; if (A.lv === 2 || base === 0) A.box(Math.abs(F.dir.x) * L + Math.abs(F.dir.z) * UNIT + 0.01, 0.6, Math.abs(F.dir.z) * L + Math.abs(F.dir.x) * UNIT + 0.01, A.mat('#8C7E66'), cx - F.n.x * UNIT / 2, foot + 0.3, cz - F.n.z * UNIT / 2); }
+        // (the rule-67 review of build 139: the wall opens on a footing that is there and on the row to fill, never on bare ground)
+        A.rowGhost = A.box(1, 1, 1, A.mat('#FFD24A', { transparent: true, opacity: 0.2, depthWrite: false })); A.rowGhost.visible = false;
         A.held = A.box(1, COURSE_H - 0.12, 1, A.mat('#E2D6BA', { flatShading: true })); A.held.visible = false;
         A.ghost = A.box(1, 0.1, UNIT, A.mat('#000000', { transparent: true, opacity: 0.25 })); A.ghost.visible = false;
       },
@@ -107,6 +109,7 @@ export const CHOMA_ACT = {
         if (M.lead) M.leadStep(dt);
         const out = A.drain(M, (e) => (e.at != null ? stoneWorld(A, M.face, M.course, e.at) : null));
         for (const e of out) {
+          if (e.k === 'open') S.flash = { face: M.face, c: M.course, at: e.at, t: 2.2 };
           if (e.k === 'open') A.hint = 'תפר פתוח: מתחתיו תפר קרוב. בשורה הבאה מסיטים את התפר';
           if (e.k === 'slip') A.hint = 'שלושה תפרים פתוחים זה מעל זה: הנדבך גלש. מניחים אותו מחדש';
           if (e.k === 'row') A.hint = e.clean ? 'שורה שלמה, כל התפרים קשורים!' : 'השורה נסגרה';
@@ -115,6 +118,7 @@ export const CHOMA_ACT = {
           if (e.k === 'leadNow') A.hint = 'עופרת: הקישו על נקודת חיבור';
           if (e.k === 'overflow') A.hint = 'העופרת גלשה: שריטה';
         }
+        if (S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
         sync(A);
         if (M.done && !A.finished) { A.finish(M.result(), { courses: M.plan.courses }); }
       },
@@ -125,13 +129,19 @@ export const CHOMA_ACT = {
         for (let c = Math.max(0, M.course - 1); c <= M.course; c++) {
           const r = M.row(M.face, c); for (const s of r) if (s.joint) { const a = stoneScr(A, M.face, c, s.joint.at, -0.5), b = stoneScr(A, M.face, c, s.joint.at, 0.5); A.seg(a, b, s.joint.bound ? '#FFD24A' : '#FF5A4A', 4); }
         }
+        // the joint that sat over a joint: it flashes, with the one under it (the reason for the flaw is seen at once)
+        if (S.flash) { const fl = S.flash, k = 0.5 + 0.5 * Math.sin(A.t * 14), a = stoneScr(A, fl.face, fl.c, fl.at, 0.5), b = stoneScr(A, fl.face, fl.c, fl.at, -1.5), m = stoneScr(A, fl.face, fl.c, fl.at, -0.5);
+          A.seg(a, b, `rgba(255,70,50,${0.55 + 0.45 * k})`, 7); const g2 = g; g2.save(); g2.beginPath(); g2.arc(m.x, m.y, 20 + 8 * k, 0, Math.PI * 2); g2.lineWidth = 4; g2.strokeStyle = `rgba(255,70,50,${0.6 + 0.4 * k})`; g2.stroke(); g2.restore();
+          A.text('תפר מעל תפר', m.x, m.y - 40, { px: 15, c: '#FFB0A0' }); }
+        // what is left of the row, in units (a long stone is 3, a short one 2): the choice of the next stone is a choice of the next joint
+        if (!M.lead && !M.done) { const u0 = M.cursor(), u1 = M.from() + M.len(), left = Math.round((u1 - u0) * 10) / 10; if (left > 0) { const a = stoneScr(A, M.face, M.course, u0, 0.72), b = stoneScr(A, M.face, M.course, u1, 0.72), a2 = stoneScr(A, M.face, M.course, u0, 0.55), b2 = stoneScr(A, M.face, M.course, u1, 0.55); A.seg(a, b, 'rgba(255,233,160,.9)', 2); A.seg(a, a2, 'rgba(255,233,160,.9)', 2); A.seg(b, b2, 'rgba(255,233,160,.9)', 2); A.text(`נשארו ${left}`, (a.x + b.x) / 2, (a.y + b.y) / 2 + 16, { px: 15, c: '#FFE9A0' }); } }
         // the cursor (the next stone's start) and, while one hangs, its shadow on the row
         if (!M.lead) { const q0 = stoneScr(A, M.face, M.course, M.cursor(), -0.5), q1 = stoneScr(A, M.face, M.course, M.cursor(), 0.5); A.seg(q0, q1, 'rgba(255,255,255,.6)', 2, [4, 4]); }
         if (M.held && S.held) { const u = Math.round(S.held.u * 2) / 2, a = stoneScr(A, M.face, M.course, u - M.held.len / 2, -0.45), b = stoneScr(A, M.face, M.course, u + M.held.len / 2, -0.45); A.seg(a, b, 'rgba(0,0,0,.4)', 8); }
         // the heap (left) and the turn arrow (B)
         if (!M.lead) {
           const h = M.heap[M.face];
-          for (const [len, p] of heapBtns(A)) { const n = len === 3 ? h.l : h.s; A.button(p.x, p.y, 32, '', { fill: M.held ? 'rgba(30,20,10,.3)' : 'rgba(30,20,10,.6)', badge: n, label: len === 3 ? 'ארוכה' : 'קצרה' }); A.rr(p.x - (len === 3 ? 22 : 15), p.y - 8, len === 3 ? 44 : 30, 16, 3, n ? '#E2D6BA' : 'rgba(200,190,170,.35)', '#5A4A30', 2); }
+          for (const [len, p] of heapBtns(A)) { const n = len === 3 ? h.l : h.s; A.button(p.x, p.y, 32, '', { fill: M.held ? 'rgba(30,20,10,.3)' : 'rgba(30,20,10,.6)', badge: n, label: len === 3 ? 'ארוכה · 3' : 'קצרה · 2' }); A.rr(p.x - (len === 3 ? 22 : 15), p.y - 8, len === 3 ? 44 : 30, 16, 3, n ? '#E2D6BA' : 'rgba(200,190,170,.35)', '#5A4A30', 2); }
           if (!M.held && !M.row().length && M.course === 0) A.hand(heapBtns(A)[0][1].x + 30, heapBtns(A)[0][1].y - 20);
           if (M.plan.faces.length > 1 && !M.held) { const t = turnBtn(A); A.button(t.x, t.y, 30, '↻', { label: M.face === 'A' ? 'לפן ב' : 'לפן א', px: 28 }); }
           A.vslider(Rc.x, Rc.y - 80, M.held ? (A.has('lower') && !S.needUp ? S.k : 0) : 0, { icon: '⬇', label: 'הורדה' });
@@ -170,6 +180,10 @@ export const CHOMA_ACT = {
           S.meshes.push(b);
         }));
       }
+      // the row in work, in gold: from the cursor to the row's end
+      { const F = FC[M.face], u0 = M.cursor(), u1 = M.from() + M.len(), n = u1 - u0;
+        if (!M.done && !M.lead && n > 0.01) { const p = stoneWorld(A, M.face, M.course, (u0 + u1) / 2), w = n * UNIT; A.rowGhost.visible = true; A.rowGhost.scale.set(Math.abs(F.dir.x) * w + Math.abs(F.n.x) * UNIT, COURSE_H, Math.abs(F.dir.z) * w + Math.abs(F.n.z) * UNIT); A.rowGhost.position.set(p.x - F.n.x * (UNIT / 2 - 0.05), p.y, p.z - F.n.z * (UNIT / 2 - 0.05)); }
+        else A.rowGhost.visible = false; }
       // the held stone over the row (lowered by the slider), with its sway
       if (M.held && S.held) {
         const F = FC[M.face], w = M.held.len * UNIT - 0.14, p = stoneWorld(A, M.face, M.course, S.held.u), k = A.has('lower') && !S.needUp ? S.k : 0;

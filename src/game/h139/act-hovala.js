@@ -148,7 +148,7 @@ export const HOVALA_ACT = {
         if (M.pending()) A.button(Rc.x, sy - 30, 22, '🪵', { badge: M.pending(), px: 18 });
         if (M.broken) A.button(Rc.x - 92, Rc.y + 30, 32, '🪵', { label: 'רזרבה', badge: M.reserve, px: 20 });
         // the rollers' wear (under the stone)
-        const hp = M.rollers.map((r) => r.hp); A.text(hp.map((h) => (h >= 3 ? '●' : h === 2 ? '◐' : '○')).join(' '), Rc.x - 90, sy - 30, { px: 16, c: '#F2E2B8' });
+        const hp = !M.P.rollers ? [] : M.rollers.map((r) => r.hp); if (hp.length) A.text(hp.map((h) => (h >= 3 ? '●' : h === 2 ? '◐' : '○')).join(' '), Rc.x - 90, sy - 30, { px: 16, c: '#F2E2B8' });
         // the left: the balance (C)
         if (M.P.pairs && M.phase === 'run') A.hslider(Lc.x - 80, Lc.y + 40, S.bal, { target: M.balTarget(), label: M.balOff > HOV.bal.warn ? 'האבן נוטה!' : 'איזון החבלים' });
         // the distance to the mark

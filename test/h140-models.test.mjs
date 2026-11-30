@@ -125,3 +125,28 @@ test('gram B: the elevation lines (with fill) then the fold back; gram C: two fo
   for (const k of ['p1', 'p2', 'p3', 'p4', 'd1', 'd2', 'd3']) pts[k] = { x: 5, z: 3, y: 0.5 };
   const L = leafCoords(pts); assert.deepEqual(L.plan.c1, [0.1, 0.2 * 0.62]); assert.ok(Math.abs(L.plan.c2[0] - 0.9) < 1e-9);
 });
+
+import { makeIshur, capA, capC, ISHUR } from '../src/game/h140/m-ishur.js';
+const hold = (M, v, s = 1) => { M.setLoad(v); for (let t = 0; t < s; t += 0.1) M.step(0.1); };
+test('ishur A: the props table (§15.8.1), a missing peg a step down; 2&4 with pegs green = exact; 1&5 yellow = partial; 1&3 cracks, a free retry', () => {
+  assert.equal(capA([2, 4], [true, true]), 110); assert.equal(capA([5, 1], [true, true]), 90); assert.equal(capA([1, 4], [true, true]), 75); assert.equal(capA([1, 3], [true, true]), 60);
+  assert.equal(capA([2, 4], [true, false]), 90); assert.equal(capA([1, 3], [false, false]), 60);
+  let M = makeIshur({ lv: 1 }); M.place(0, 2); M.place(1, 4); M.peg(0); M.peg(1);
+  hold(M, 70); assert.ok(M.done); let r = M.result(); assert.equal(r.q, 'exact'); assert.equal(r.stars, 3); assert.ok(r.perfect);
+  M = makeIshur({ lv: 1 }); M.place(0, 1); M.place(1, 5); M.peg(0); M.peg(1); hold(M, 70); r = M.result(); assert.equal(r.colors[0], 'yellow'); assert.equal(r.q, 'partial'); assert.ok(r.stars <= 2);
+  M = makeIshur({ lv: 1 }); M.place(0, 1); M.place(1, 3); hold(M, 70); assert.equal(M.done, false); assert.equal(M.cracks, 1); assert.equal(M.load, 0, 'the load back');
+  assert.equal(M.place(1, 5).k, 'placed'); M.peg(0); M.peg(1); hold(M, 72); assert.ok(M.done);
+  M = makeIshur({ lv: 1 }); M.place(0, 2); M.place(1, 4); hold(M, 50, 3); assert.equal(M.done, false, 'stopping elsewhere is no result');
+});
+test('ishur B: the wall turned into the window and held → the waves; a lime pull on each half; the carving; always exact', () => {
+  const M = makeIshur({ lv: 2 }); M.turnStart(); M.setTurn(40); M.step(1); assert.equal(M.waves, false);
+  M.setTurn(66); for (let t = 0; t < 1; t += 0.1) M.step(0.1); assert.ok(M.waves);
+  assert.equal(M.lime('stone', 100).k, 'limeShort'); M.lime('stone', ISHUR.lime); M.lime('gold', ISHUR.lime); M.carve();
+  assert.ok(M.done); const r = M.result(); assert.equal(r.q, 'exact'); assert.equal(r.pts, r.max); assert.equal(r.stars, 3);
+});
+test('ishur C: the seam with two ties holds both tests green; one tie: the offset test red (partial); off the seam cracks and starts over', () => {
+  assert.equal(capC('seam', 1, 'side'), 90); assert.equal(capC('seam', 1, 'offset'), 75); assert.equal(capC('left', 2, 'side'), 60);
+  let M = makeIshur({ lv: 3 }); M.setTop('seam'); M.tie(0); M.tie(1); hold(M, 70); assert.equal(M.test(), 'offset'); hold(M, 70); assert.ok(M.done); assert.equal(M.result().q, 'exact');
+  M = makeIshur({ lv: 3 }); M.setTop('seam'); M.tie(0); hold(M, 70); hold(M, 70); assert.deepEqual(M.result().colors, ['yellow', 'red']); assert.equal(M.result().q, 'partial');
+  M = makeIshur({ lv: 3 }); M.setTop('left'); hold(M, 70); assert.equal(M.cracks, 1); assert.equal(M.ti, 0); M.setTop('seam'); M.tie(0); M.tie(1); hold(M, 70); hold(M, 70); assert.ok(M.done);
+});

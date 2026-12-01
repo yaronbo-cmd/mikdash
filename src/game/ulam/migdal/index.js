@@ -13,8 +13,10 @@ const titleOf = (n) => `שלב ${n}`;
 let lastSeen = [];   // (the hall's levels(ctx) call carries G.ulam.seen; run gets no ctx.ulam — kept from there)
 
 export const CARDS = {
-  race: { title: 'טיפוס לדגל', text: 'בנו מגדל עד קו הדגל. גררו כדי להזיז את האבן, הקישו כדי לסובב, ו״הנח״ מפיל אותה. האבנים לא ננעלות: הן מחליקות ונופלות!' },
-  puzzle: { title: 'חידה', text: 'הניחו את כל האבנים, וכל המגדל נשאר מתחת לקו האור. מגדל שחוצה את הקו — נכשל. אבן שנופלת לוקחת לב.' },
+  race: { title: 'טיפוס לדגל', text: 'בנו מגדל עד קו הדגל. גררו את האצבע כדי להזיז את האבן, ו״הנח״ מפיל אותה. האבנים לא ננעלות: הן מחליקות ונופלות!' },
+  // ── u143 review 1 (T6) ── turning comes on its own, at level 2 (level 1 is drag and "הנח" only)
+  turn: { title: 'סיבוב', text: 'הקישו על המשטח, או על הכפתור ״סובב״, והאבן מסתובבת ברבע סיבוב. כך היא נכנסת בדיוק למקום.' },
+  puzzle: { title: 'חידה', text: 'הניחו את כל האבנים, וכל המגדל נשאר מתחת לקו האור. מגדל שחוצה את הקו — נכשל. אבן שנופלת לוקחת לב. למושלם: בלי נפילה, ומתחת לקו הזהב.' },
   survival: { title: 'הישרדות', text: 'הניחו את כל האבנים. יש 3 לבבות, וכל אבן שנופלת מהמגדל לוקחת לב אחד.' },
   help: { title: 'חיזוק', text: 'הכפתור ״חיזוק״ מקבע את האבן האחרונה ואת האבנים שנוגעות בה: הן כבר לא ייפלו. בכל שלב יש מספר קבוע.' },
   slip: { title: 'אבן חלקה', text: 'אבן שיש מבריקה: היא מחליקה בקלות. רואים אותה מראש בתור — חפשו לה משטח ישר.' },
@@ -26,7 +28,7 @@ export const CARDS = {
 /** the "חדש" cards of a level that this child has not seen (ids 'migdal:<feature>') */
 export function cardsFor(L, seen = []) {
   const has = new Set(seen || []), out = [];
-  const want = [L.mode, ...(L.help > 0 ? ['help'] : []), ...['slip', 'heavy', 'big', 'lock'].filter((k) => L.haz && L.haz[k]), ...(L.wind ? ['wind'] : [])];
+  const want = [L.mode, ...(L.noTurn ? [] : ['turn']), ...(L.help > 0 ? ['help'] : []), ...['slip', 'heavy', 'big', 'lock'].filter((k) => L.haz && L.haz[k]), ...(L.wind ? ['wind'] : [])];
   for (const k of want) if (!has.has('migdal:' + k)) out.push({ id: 'migdal:' + k, ...CARDS[k] });
   return out;
 }

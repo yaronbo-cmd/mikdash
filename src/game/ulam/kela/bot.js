@@ -126,6 +126,14 @@ export const BAND = [null, [0.3, 0.6], [0.25, 0.5], [0.2, 0.4], [0.15, 0.3], [0.
 
 /** G and P from w (w[k] for k = 1…N) — §2.9 steps 2–3; gMax = the hand cap on G (gMaxOf), P then follows from k < G */
 export const gMaxOf = (b, N) => (b && b.hand && b.hand.G === 'N-1' ? N - 1 : N);
+/** ── u143 review 1 (K5) ── G and P of a level row: pickGP, then the row's `hand` — `hand: { P: 'G', G: 'G+1' }` (levels where the bot
+ *  never reaches "מושלם"): P = the calibrated G and G = that G + 1 (the calibration adds an 'R' when G + 1 would pass N) */
+export const shiftOf = (b) => !!(b && b.hand && b.hand.P === 'G' && b.hand.G === 'G+1');
+export function gpOf(b, w, N, n) {
+  const gp = pickGP(w, N, n, gMaxOf(b, N));
+  if (shiftOf(b) && gp.G + 1 <= N) return { G: gp.G + 1, P: gp.G, how: 'hand+1' };
+  return gp;
+}
 export function pickGP(w, N, n, gMax = N) {
   let G = N;
   for (let k = 1; k <= N; k++) if (w[k] >= 0.5) { G = k; break; }

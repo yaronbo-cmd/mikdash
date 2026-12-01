@@ -15,7 +15,7 @@
  * The games never know it is a challenge (only chafira: daily:true, §4.6). This module never touches points, crowns or the save.
  * ──────────────────────────────────────────────────────────────────────────── */
 import { tasksOf, archiveKeys, inArchive, dateHe, EPOCH } from './tasks.js';
-import { dailyCard, dailyScreen, stepIntro, stepResult } from './view.js';
+import { dailyCard, dailyScreen, stepIntro, stepResult, noteDailyProgress } from './view.js';
 
 export const GRADES = ['fail', 'ok', 'good', 'perfect'];
 export const gi = (g) => Math.max(0, GRADES.indexOf(g));
@@ -135,7 +135,8 @@ export const DAILY = {
       const inner = document.createElement('div');
       inner.style.cssText = 'position:absolute;inset:0';
       root.appendChild(inner);
-      const banner = stepIntro(root, { key, step, task: T, taste, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need] });
+      const archive = o.today != null && +o.today !== key;   // ── u143 review 1 (D2) ── an archive day says so over the game too
+      const banner = stepIntro(root, { key, archive, step, task: T, taste, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need] });
       let r = null;
       try {
         r = await mod.run({ root: inner, level: T.level, seed: key, sfx, haptic, runId: `${runId}:${step}`, rank: o.rank, daily: true, seen: o.seen });
@@ -145,7 +146,8 @@ export const DAILY = {
       const out = outcome(st, step, r, T.need);
       if (out.quit) return { ...base, stats: { step, game: T.game } };
       const stats = { step, game: T.game, inner: r.grade, innerDone: r.done !== false, need: T.need, seen: r.stats && r.stats.seen };
-      await stepResult(root, { ok: out.ok, step, before: st.done, done: out.state.done, task: T, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need], innerGrade: r.grade, innerDone: r.done !== false, sfx, haptic });
+      if (out.state.done > st.done) noteDailyProgress(key, st.done);   // ── u143 review 1 (D3) ── the daily screen plays the moment
+      await stepResult(root, { key, archive, ok: out.ok, step, before: st.done, done: out.state.done, task: T, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need], innerGrade: r.grade, innerDone: r.done !== false, sfx, haptic });
       return { grade: out.grade, done: true, quit: false, level, runId, score: Math.max(0, +r.score || 0), stats, state: out.state };
     } catch (e) {
       try { console.warn('[daily]', e); } catch (x) { /* */ }

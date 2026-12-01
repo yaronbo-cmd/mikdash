@@ -10,7 +10,7 @@
  * root.__migdal exposes the layout and the game for the test robot (read-only use).
  * The ashlar of src/games/stack.js (gradient, a drafted margin around a flat boss, two tones) is COPIED here (§3.10), richer. */
 import { orient, CELL } from './shapes.js';
-import { leftRange, rectsAt, snap12, makeGame } from './model.js';
+import { leftRange, rectsAt, snap12, makeGame, perfectLine, CALM_N } from './model.js';
 import { MODE_HE } from './levels.js';
 
 const now = () => (globalThis.performance ? performance.now() : Date.now());
@@ -46,6 +46,12 @@ const CSS = `
 .mg-drop.wait span{color:#4A4A4A}
 .mg-drop .hg{display:none}.mg-drop.wait .hg{display:block}.mg-drop.wait .ar{display:none}
 .mg-drop.ready{animation:mg-ready 1.6s ease-in-out infinite}
+.mg-drop.wait span{font-size:calc(12px*var(--bk,1));line-height:1.05;white-space:nowrap;text-align:center;margin-top:2px}
+.mg-drop.wait .hg{width:30px;height:30px;animation:mg-hg 1.4s ease-in-out infinite}
+@keyframes mg-hg{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
+.mg-drop.pop{animation:mg-back .42s cubic-bezier(.3,1.7,.5,1)}
+@keyframes mg-back{0%{transform:scale(.86);filter:brightness(1.5)}55%{transform:scale(1.12);filter:brightness(1.25)}100%{transform:none;filter:none}}
+.mg-rot.gone{display:none}
 @keyframes mg-ready{0%,100%{box-shadow:0 6px 0 #8A5208,0 10px 20px rgba(0,0,0,.45),0 0 0 0 rgba(255,220,90,.0)}50%{box-shadow:0 6px 0 #8A5208,0 10px 20px rgba(0,0,0,.45),0 0 0 8px rgba(255,220,90,.35)}}
 .mg-help{right:26px;width:64px;height:64px;background:radial-gradient(circle at 35% 28%,#FFFBE8,#F7D774 40%,#B98A1C);border:3px solid #FFF2C0;box-shadow:0 4px 0 #6E5008,0 8px 16px rgba(0,0,0,.4);color:#3A2304}
 .mg-help svg{width:28px;height:28px}
@@ -111,6 +117,8 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     const pauseBtn = mkb('mg-pause', '❚❚', 'השהיה');
     const rotBtn = mkb('mg-rot', ICON_ROT + '<span>סובב</span>', 'סובב');
     const dropBtn = mkb('mg-drop wait', ICON_DROP + '<span>הנח</span>', 'הנח');
+    if (def.noTurn) rotBtn.classList.add('gone');   // ── u143 review 1 (T6) ── level 1: drag and "הנח" only (turning comes at level 2)
+    let dropWas = null, dropLab = '';               // ── u143 review 1 (T2) ── the button's last state and label
     const helpBtn = def.help > 0 ? mkb('mg-help off', ICON_HELP + '<span>חיזוק</span><i>0</i>', 'חיזוק') : null;
     const ov = document.createElement('div'); ov.className = 'mg-ov'; wrap.appendChild(ov);
     root.appendChild(wrap);
@@ -137,7 +145,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       bg = paintBg();
       const k = Math.max(0.82, Math.min(1.25, H / 390));
       const sz = (b, px) => { b.style.width = b.style.height = Math.round(px * k) + 'px'; };
-      sz(rotBtn, 72); sz(dropBtn, 88); sz(pauseBtn, 48); pauseBtn.style.lineHeight = Math.round(48 * k) + 'px';
+      sz(rotBtn, 72); sz(dropBtn, 88); dropBtn.style.setProperty('--bk', Math.max(1, k).toFixed(2)); sz(pauseBtn, 48); pauseBtn.style.lineHeight = Math.round(48 * k) + 'px';
       if (helpBtn) { sz(helpBtn, 64); helpBtn.style.bottom = Math.round(14 + 88 * k + 14) + 'px'; helpBtn.style.right = Math.round(14 + 12 * k) + 'px'; }
     }
     const X = (x) => fx0 + x * s;
@@ -262,6 +270,22 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
         for (let k = 0; k < 6; k++) { const xx = ((t / 6 + k * W / 6) % W); g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.arc(xx, y, 2.2, 0, Math.PI * 2); g.fill(); }
         g.restore();
       }
+      // ── u143 review 1 (T4) ── the thin gold "קו המושלם" M cells under the line of light: the top of a "מושלם" tower stays under it
+      const pl = perfectLine(def);
+      if (pl != null) {
+        const yp = Y(-pl * CELL);
+        if (yp >= TOPM - 2 && yp <= H) {
+          const lost = game.height > pl + 0.02;
+          g.save(); g.setLineDash([12, 6]); g.lineDashOffset = t / 50; g.lineWidth = 2.2; g.strokeStyle = lost ? 'rgba(200,170,110,0.55)' : '#FFD24A'; g.shadowColor = '#FFE58A'; g.shadowBlur = lost ? 0 : 6;
+          g.beginPath(); g.moveTo(PW, yp); g.lineTo(W - RW, yp); g.stroke(); g.setLineDash([]); g.shadowBlur = 0;
+          const lx = X(def.plat * CELL / 2 + CELL * 1.2), fs = Math.max(13, Math.min(16, cellPx * 0.62));
+          g.font = `900 ${fs}px ${FONT}`; g.direction = 'rtl'; const tw = g.measureText('מושלם').width + 14;
+          g.fillStyle = lost ? 'rgba(60,40,20,0.55)' : lin(g, 0, yp - fs, 0, yp + 2, [[0, '#FFF1A8'], [1, '#E8A317']]);
+          g.beginPath(); g.roundRect(lx, yp - fs - 5, tw, fs + 6, (fs + 6) / 2); g.fill();
+          text('מושלם', lx + tw / 2, yp - fs / 2 - 1.5, fs, lost ? '#BFAE90' : '#3A2304', 900, 'center');
+          g.restore();
+        }
+      }
       if (!vis && y < TOPM) {
         // the edge arrow (a half-edge for something important off the screen)
         const d = Math.max(0, lineC - game.height), lab = `${mode === 'race' ? 'הדגל' : 'קו האור'} ↑ ${fmtC(d)}`;
@@ -334,6 +358,14 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
         g.restore();
         g.strokeStyle = '#FFD24A'; g.lineWidth = 2; for (const r of st.local) g.strokeRect(r.x * s + 1, r.y * s + 1, r.w * s - 2, r.h * s - 2);
       }
+      // ── u143 review 1 (T2) ── while the tower settles, every stone that still moves wears a soft pulsing outline: the child sees
+      // that he waits for the tower, not for the game
+      if (!game.settled && st.state === 'free' && !b.isSleeping && st.calm < CALM_N && !over) {
+        const pz = 0.5 + 0.5 * Math.sin(t / 140);
+        g.save(); g.strokeStyle = `rgba(255,236,170,${0.45 + 0.45 * pz})`; g.lineWidth = Math.max(2, cellPx * 0.09); g.shadowColor = 'rgba(255,220,120,0.9)'; g.shadowBlur = 6 + 6 * pz;
+        for (const r of st.local) g.strokeRect(r.x * s - 1, r.y * s - 1, r.w * s + 2, r.h * s + 2);
+        g.restore();
+      }
       const gl = glow.get(st.i);
       if (gl && t - gl < 700) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - (t - gl) / 700; g.fillStyle = 'rgba(255,230,140,0.8)'; for (const r of st.local) g.fillRect(r.x * s, r.y * s, r.w * s, r.h * s); g.restore(); }
       g.restore();
@@ -367,15 +399,22 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
         g.beginPath(); g.moveTo(X(h.left) + 0.5, yTop); g.lineTo(X(h.left) + 0.5, yLand); g.moveTo(X(h.left + w) - 0.5, yTop); g.lineTo(X(h.left + w) - 0.5, yLand); g.stroke(); g.setLineDash([]);
         g.restore();
       }
-      // the shadow: where it first touches (orange with "!" when its centre of mass is not over its support)
+      // the shadow: where it first touches. ── u143 review 1 (T1) ── the expected stability at a glance, from geometry only (no physics
+      // look-ahead): GREEN when the centre of mass is well inside the support (≥ ½ cell from both its ends, and from the downwind end
+      // when the wind blows at that height), GOLD when it is just inside (it may hold), ORANGE with "!" when it is outside (it tips).
+      // Under it the SUPPORT BAR: the stone's underside, half a cell a segment — gold where it rests on something, red where it
+      // hangs over nothing — with the centre of mass marked; beside it small signs for a slippery stone, a heavy one, and the wind.
       if (!gh.fall) {
         const gr = rectsAt(o, h.cell, h.left, gh.bottom);
+        const st = stabOf(gh, h);
         g.save();
-        const col = ok ? 'rgba(255,255,255,0.42)' : 'rgba(255,140,40,0.5)', edge = ok ? 'rgba(255,255,255,0.95)' : '#FF8A1E';
-        g.fillStyle = col; g.strokeStyle = edge; g.lineWidth = 2; g.setLineDash([5, 3]);
+        const C = { good: ['rgba(120,230,120,0.34)', '#5BE36A'], edge: ['rgba(255,236,170,0.36)', '#FFE27A'], tip: ['rgba(255,140,40,0.5)', '#FF8A1E'] }[st.k];
+        g.fillStyle = C[0]; g.strokeStyle = C[1]; g.lineWidth = 2.4; g.setLineDash([5, 3]);
         for (const r of gr) { g.fillRect(X(r.x), Y(r.y), r.w * s, r.h * s); }
-        outline(gr); g.setLineDash([]);
-        if (!ok) {
+        g.shadowColor = C[1]; g.shadowBlur = 6; outline(gr); g.setLineDash([]); g.shadowBlur = 0;
+        supportBar(gh, h, st, t);
+        hazHints(gr, gh, h, st, t);
+        if (st.k === 'tip') {
           const cx = X(gh.com.x), cy = Y(gh.com.y), rr = Math.max(9, cellPx * 0.42);
           g.fillStyle = '#FF7A1A'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2); g.fill(); g.stroke();
           g.fillStyle = '#fff'; g.font = `900 ${rr * 1.4}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', cx, cy + 1);
@@ -395,6 +434,69 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       g.strokeStyle = lin(g, cx - 40, cy - 40, cx + 40, cy + 40, GOLD); g.lineWidth = Math.max(2.5, cellPx * 0.11);
       g.save(); g.translate(0, bob); outline(rs); g.restore();
       g.restore();
+    }
+    /** ── u143 review 1 (T1) ── the shadow's expected stability from geometry: { k:'good'|'edge'|'tip', windOn, margin } */
+    function stabOf(gh, h) {
+      const windOn = !!(def.wind && gh.com && gh.com.y < -def.wind.from * CELL);
+      if (!gh.ok) return { k: 'tip', windOn, margin: 0 };
+      let m = Math.min(gh.com.x - gh.lo, gh.hi - gh.com.x);
+      if (windOn) m = Math.min(m, def.wind.dir > 0 ? gh.hi - gh.com.x - CELL * 0.25 : gh.com.x - gh.lo - CELL * 0.25);   // the wind pushes to one side
+      return { k: m >= h.cell * 0.5 - 1e-6 ? 'good' : 'edge', windOn, margin: m };
+    }
+    function supportBar(gh, h, st, t) {
+      if (!gh.cols || !gh.cols.length) return;
+      const half = h.cell / 2, y0 = Y(gh.bottom) + 3, bh = Math.max(6, cellPx * 0.28);
+      g.save();
+      g.fillStyle = 'rgba(30,16,4,0.55)'; g.beginPath(); g.roundRect(X(gh.cols[0].x0) - 2, y0 - 2, (gh.cols[gh.cols.length - 1].x0 + half - gh.cols[0].x0) * s + 4, bh + 4, (bh + 4) / 2); g.fill();
+      for (const c of gh.cols) {
+        const x = X(c.x0) + 1, w = half * s - 2;
+        g.fillStyle = c.sup ? lin(g, 0, y0, 0, y0 + bh, [[0, '#FFF1A8'], [0.5, '#FFC83A'], [1, '#B8780A']]) : lin(g, 0, y0, 0, y0 + bh, [[0, '#FF9A8A'], [0.5, '#E8402A'], [1, '#8A1A0A']]);
+        g.beginPath(); g.roundRect(x, y0, w, bh, Math.min(3, bh / 2)); g.fill();
+      }
+      // the centre of mass on the bar: a plumb line with a bob (white when it is over the gold, orange when not)
+      const cx = X(gh.com.x), col = st.k === 'tip' ? '#FF7A1A' : '#FFFFFF', r0 = Math.max(3.5, bh * 0.55);
+      g.strokeStyle = 'rgba(30,16,4,0.9)'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx, y0 - 7); g.lineTo(cx, y0 + bh + 3); g.stroke();
+      g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, y0 - 7); g.lineTo(cx, y0 + bh + 3); g.stroke();
+      g.fillStyle = col; g.strokeStyle = 'rgba(30,16,4,0.9)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, y0 + bh + 3 + r0, r0, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.restore();
+    }
+    /** small signs on the shadow: a slippery stone slides (⇆ on a shine), a heavy one presses (a weight ↓), the wind at that height pushes (→) */
+    function hazHints(gr, gh, h, st, t) {
+      const signs = [];
+      if (h.haz.slip) signs.push('slip');
+      if (h.haz.heavy) signs.push('heavy');
+      if (st.windOn) signs.push('wind');
+      if (!signs.length) return;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity;
+      for (const r of gr) { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x + r.w); minY = Math.min(minY, r.y); }
+      const R = Math.max(11, Math.min(16, cellPx * 0.6));
+      // on the downwind side when there is wind, else the right side; above the shadow's top
+      const right = !(st.windOn && def.wind.dir < 0);
+      let x = right ? X(maxX) + R + 4 : X(minX) - R - 4;
+      const y = Y(minY) + R + 2;
+      for (const k of signs) {
+        g.save(); g.translate(x, y);
+        g.fillStyle = k === 'wind' ? 'rgba(47,111,181,0.92)' : k === 'heavy' ? 'rgba(38,38,44,0.92)' : 'rgba(230,240,248,0.95)';
+        g.strokeStyle = '#FFFFFF'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.strokeStyle = k === 'slip' ? '#1D4F80' : '#FFFFFF'; g.fillStyle = g.strokeStyle; g.lineWidth = Math.max(2, R * 0.16); g.lineCap = 'round'; g.lineJoin = 'round';
+        const a = R * 0.55, wob = Math.sin(t / 160) * R * 0.12;
+        if (k === 'wind') {
+          const d = def.wind.dir;
+          for (const dy of [-R * 0.32, R * 0.12]) { g.beginPath(); g.moveTo(-a * d + wob * d, dy); g.quadraticCurveTo(0, dy - R * 0.18, a * d + wob * d, dy); g.stroke(); }
+          g.beginPath(); g.moveTo(a * d + wob * d, R * 0.12); g.lineTo(a * d * 0.45 + wob * d, -R * 0.12); g.moveTo(a * d + wob * d, R * 0.12); g.lineTo(a * d * 0.45 + wob * d, R * 0.42); g.stroke();
+        } else if (k === 'heavy') {
+          g.beginPath(); g.moveTo(0, -a); g.lineTo(0, a * 0.7); g.stroke();
+          g.beginPath(); g.moveTo(-a * 0.55, a * 0.2); g.lineTo(0, a * 0.8); g.lineTo(a * 0.55, a * 0.2); g.stroke();
+          g.fillRect(-a * 0.7, -a * 1.0, a * 1.4, R * 0.14);
+        } else {
+          // slides: a double arrow over two shine lines
+          g.beginPath(); g.moveTo(-a + wob, -R * 0.15); g.lineTo(a + wob, -R * 0.15); g.stroke();
+          g.beginPath(); g.moveTo(-a * 0.5 + wob, -R * 0.45); g.lineTo(-a + wob, -R * 0.15); g.lineTo(-a * 0.5 + wob, R * 0.15); g.moveTo(a * 0.5 + wob, -R * 0.45); g.lineTo(a + wob, -R * 0.15); g.lineTo(a * 0.5 + wob, R * 0.15); g.stroke();
+          g.lineWidth = 1.4; g.strokeStyle = 'rgba(29,79,128,0.6)'; g.beginPath(); g.moveTo(-a, R * 0.42); g.lineTo(a, R * 0.42); g.stroke();
+        }
+        g.restore();
+        x += (right ? 1 : -1) * (R * 2 + 4);
+      }
     }
     function outline(rs) {
       // the outer edge of a set of rectangles (world units) — the cell edges that are not shared
@@ -487,8 +589,9 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     function onDown(e) {
       if (paused || over) return;
       const p = pt(e);
-      if (!fieldHit(p)) return;
-      pd = { id: e.pointerId, x0: p.x, y0: p.y, t0: now(), left0: game.hang ? game.hang.left : null, i: game.hang ? game.hang.i : 0, moved: 0, dropped: false, shifted: false };
+      // ── u143 review 1 (T3) ── the drag is relative (the stone keeps its offset from the finger) and may start anywhere on the canvas
+      // (the buttons are their own elements), so the finger never has to cover the stone or its shadow; a tap turns only in the field
+      pd = { id: e.pointerId, x0: p.x, y0: p.y, t0: now(), left0: game.hang ? game.hang.left : null, i: game.hang ? game.hang.i : 0, moved: 0, dropped: false, shifted: false, field: fieldHit(p) };
       try { cv.setPointerCapture(e.pointerId); } catch (er) { /* synthetic */ }
       e.preventDefault();
     }
@@ -508,11 +611,11 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     function onUp(e) {
       if (!pd || e.pointerId !== pd.id) return;
       const q = pd; pd = null;
-      if (!q.dropped && !q.shifted && q.moved <= 10) doTurn();   // a tap turns (a drag that moved the stone never does)
+      if (!q.dropped && !q.shifted && q.moved <= 10 && q.field) doTurn();   // a tap turns (a drag that moved the stone never does)
     }
     const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     function doTurn() {
-      if (paused || over || !game.hang) return;
+      if (paused || over || !game.hang || def.noTurn) return;   // (── u143 review 1 (T6) ── level 1: a tap does nothing)
       if (game.hang.haz.lock || game.hang.key === 'O') { rotBtn.classList.remove('blink'); void rotBtn.offsetWidth; rotBtn.classList.add('blink'); sfx('no'); haptic(8); return; }
       game.turnHang(); sfx('swoosh'); haptic(6);
     }
@@ -551,7 +654,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     // ── the "new" cards (what is new in this level; shown once — the hall keeps them in G.ulam.seen)
     let cardI = 0;
     function nextCard() {
-      if (cardI >= cards.length) { paused = false; ov.classList.remove('on'); last = now(); acc = 0; if (intro) banner(intro, { size: Math.max(16, Math.min(26, H * 0.05)), dur: 2600, y: H * 0.86, pill: true, col: [[0, '#FFFFFF'], [1, '#FFE7A8']] }); return; }
+      if (cardI >= cards.length) { paused = false; ov.classList.remove('on'); last = now(); acc = 0; if (intro) introBanner(); return; }
       const c = cards[cardI++]; shown.push(c.id);
       ov.innerHTML = `<div class="mg-card"><span class="tag">חדש!</span><h2>${esc(c.title)}</h2><canvas width="240" height="96" style="width:240px;height:96px"></canvas><p>${esc(c.text)}</p><button class="mg-btn go" data-a="next">${cardI >= cards.length ? 'לבנות!' : 'הבא'}</button></div>`;
       ov.classList.add('on');
@@ -604,6 +707,9 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
         return [done(def.N), done(def.G), done(def.P)];
       }
       const st = (need) => (L < need ? 'lost' : won ? 'on' : dead ? 'lost' : 'wait');
+      const pl = perfectLine(def);   // ── u143 review 1 (T4) ── over the gold line, "מושלם" is out of reach
+      if (pl != null && game.height > pl + 0.02) return [st(1), st(2), 'lost'];
+      if (won && game.grade() !== 'perfect') return [st(1), st(2), 'lost'];
       return [st(1), st(2), st(3)];
     }
     function drawBoard(t) {
@@ -658,7 +764,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       // what each mark asks (when there is room)
       if (showReq) {
         let ly = my + mh + 10 * u + line / 2;
-        const req = mode === 'race' ? [`עד ${def.N} אבנים`, `עד ${def.G} אבנים`, `עד ${def.P} אבנים`] : ['לב אחד', '2 לבבות', '3 לבבות'];
+        const req = mode === 'race' ? [`עד ${def.N} אבנים`, `עד ${def.G} אבנים`, `עד ${def.P} אבנים`] : mode === 'puzzle' && perfectLine(def) != null ? ['לב אחד', '2 לבבות', '3 + קו זהב'] : ['לב אחד', '2 לבבות', '3 לבבות'];
         const fs = (w < 160 ? 10.5 : 11.5) * Math.min(1.3, u);
         for (let k = 0; k < 3; k++) {
           g.fillStyle = ['#D9DEE6', '#FFD45A', '#FFF1A8'][k]; g.beginPath(); g.arc(R - 4 * u, ly, 4 * u, 0, Math.PI * 2); g.fill();
@@ -666,7 +772,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
         }
       }
     }
-    const rotTop = () => { const r = rotBtn.getBoundingClientRect(), q = wrap.getBoundingClientRect(); return H - (r.top - q.top); };
+    const rotTop = () => { if (def.noTurn) return 14; const r = rotBtn.getBoundingClientRect(), q = wrap.getBoundingClientRect(); return H - (r.top - q.top); };   // (── u143 review 1 ── no "סובב" on level 1: the board may run down to the bottom margin)
     function drawQueue(t) {
       const u = UI, x = W - RW + 4, w = RW - 12, top = 10;
       const q = game.queue(3);
@@ -769,6 +875,12 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
 
     function syncButtons() {
       const can = game.canDrop();
+      // ── u143 review 1 (T2) ── waiting says what it waits for: "המגדל נרגע…" (or "יורדת…" while the stone is on its way down);
+      // when the tower settles, a soft tick and the button pops back to gold
+      const lab = can || over ? 'הנח' : game.descending ? 'יורדת…' : game.status === 'play' && !game.settled ? 'המגדל<br>נרגע…' : 'רגע…';
+      if (lab !== dropLab) { dropLab = lab; const sp = dropBtn.querySelector('span'); if (sp) sp.innerHTML = lab; dropBtn.setAttribute('aria-label', lab.replace('<br>', ' ')); }
+      if (dropWas === false && can && !over && game.used > 0) { dropBtn.classList.remove('pop'); void dropBtn.offsetWidth; dropBtn.classList.add('pop'); sfx('tick'); haptic(5); }
+      dropWas = can;
       dropBtn.classList.toggle('wait', !can && !over);
       dropBtn.classList.toggle('ready', can && game.used === 0 && !over);
       const h = game.hang;
@@ -777,6 +889,12 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       const hide = !!over; for (const b of [rotBtn, dropBtn, helpBtn]) if (b) b.style.opacity = hide ? '0' : '';
     }
 
+    function wantCam() {
+      const topY = -game.height * CELL;
+      let want = topY - 0.55 * 384;
+      const h = game.hang; if (h) { const o = orient(h.key, h.rot); want = Math.min(want, h.bottom - o.h * h.cell - (TOPM - 6) / s); }
+      return Math.min(want, -(0.55 * 384) - 0);   // never lower than the start (the platform's top at 45%)
+    }
     function frame() {
       if (!alive) return;
       raf = requestAnimationFrame(frame);
@@ -793,10 +911,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       if (paused) dt = 0;
       if (def.wind && !windSaid && game.stones.some((q) => q.state === 'free' && q.body.position.y < -def.wind.from * CELL)) { windSaid = true; sfx('wind'); }
       // the camera: the tower's top at 45% of the game's height from the bottom, the hanging stone always in view
-      const topY = -game.height * CELL;
-      let want = topY - 0.55 * 384;
-      const h = game.hang; if (h) { const o = orient(h.key, h.rot); want = Math.min(want, h.bottom - o.h * h.cell - (TOPM - 6) / s); }
-      want = Math.min(want, -(0.55 * 384) - 0);   // never lower than the start (the platform's top at 45%)
+      const want = wantCam();
       camWant = want;
       cam = cam == null ? want : cam + (want - cam) * Math.min(1, dt * 6);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -814,7 +929,16 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       syncButtons();
     }
     layout();
-    if (cards.length) nextCard(); else if (intro) banner(intro, { size: Math.max(16, Math.min(26, H * 0.05)), dur: 2600, y: H * 0.86, pill: true, col: [[0, '#FFFFFF'], [1, '#FFE7A8']] });
+    if (cards.length) nextCard(); else if (intro) introBanner();
+    // ── u143 review 1 (T3) ── the intro line sits in the open sky between the hanging stone and the tower's top (it never covers the
+    // platform or the rock under it, even at 640×360); computed from the camera the first frame will have
+    function introBanner() {
+      const c0 = cam == null ? wantCam() : cam, Yc = (y) => TOPM + (y - c0) * s;
+      const h = game.hang, top = Yc(-game.height * CELL), hb = h ? Yc(h.bottom) : TOPM + 40;
+      const size = Math.max(16, Math.min(24, H * 0.05));
+      const y = Math.max(TOPM + size, Math.min(top - size * 1.4, (hb + top) / 2));
+      banner(intro, { size, dur: 2600, y, pill: true, col: [[0, '#FFFFFF'], [1, '#FFE7A8']] });
+    }
     raf = requestAnimationFrame(frame);
     // the robot's window into the screen (positions in CSS px relative to the root)
     root.__migdal = {

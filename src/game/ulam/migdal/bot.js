@@ -62,7 +62,7 @@ export function scoreOf(def, f) {
 export function candidates(g) {
   const h = g.hang; if (!h) return [];
   const def = g.def, out = [];
-  const rots = h.haz.lock ? [h.rot] : Array.from({ length: rotsOf(h.key) }, (_, r) => r);
+  const rots = h.haz.lock || def.noTurn ? [h.rot] : Array.from({ length: rotsOf(h.key) }, (_, r) => r);
   for (const rot of rots) {
     const o = orient(h.key, rot), w = o.w * h.cell, [lo, hi] = leftRange(def.plat, w), centre = -w / 2 / 12;
     for (let left = lo; left <= hi; left += 12) {

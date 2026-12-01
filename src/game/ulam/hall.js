@@ -102,7 +102,12 @@ export function topRow(H) {
     // ── u142 review round 1 ── a bright bar a child reads at a glance: a visible stone track, the gold fill, the NEXT prize's icon at its
     // end, and "עוד N כתרים ל<הפרס>" (was: a near-black bar and "<prize> ב־N")
     const left = rn.item ? Math.max(0, rn.next - rn.total) : 0;
-    road.innerHTML = `<span class="u-rcrown">${CROWN(26)}<b class="u-rn">${fmt(rn.total)}</b></span><span class="u-rtrack"><span class="u-rbar u-rbar2"><i style="width:${Math.max(rn.frac > 0 ? 4 : 0, Math.round(rn.frac * 100))}%"></i><em>${rn.item ? `${fmt(rn.total - rn.prev)}/100` : ''}</em></span><span class="u-rprize k-${rn.item ? rn.item.kind : 'done'}">${prizeIcon(rn.item)}</span></span><small>${rn.item ? `עוד <b>${fmt(left)}</b> כתרים ${esc(prizeTo(rn.item))}` : 'כל דרך הכתרים הושלמה!'}</small>${dot ? '<span class="u-dot"></span>' : ''}`;
+    // ── u143 review 1 (H3) ── the strip names concretely what opens next: the next game still locked, with its small icon
+    // ("עוד 10 כתרים: מגדל הנדבכים"); when every game is open, the next prize as before
+    const ng = nextGameOf(u, H.reg);
+    const line = ng ? `<i class="u-rgic" style="--t1:${TINT[ng.id][0]};--t2:${TINT[ng.id][1]}">${GICON[ng.id] || '·'}</i>עוד <b>${fmt(ng.left)}</b> כתרים: <b>${esc(M.GAME_HE[ng.id])}</b>`
+      : rn.item ? `עוד <b>${fmt(left)}</b> כתרים ${esc(prizeTo(rn.item))}` : 'כל דרך הכתרים הושלמה!';
+    road.innerHTML = `<span class="u-rcrown">${CROWN(26)}<b class="u-rn">${fmt(rn.total)}</b></span><span class="u-rtrack"><span class="u-rbar u-rbar2"><i style="width:${Math.max(rn.frac > 0 ? 4 : 0, Math.round(rn.frac * 100))}%"></i><em>${rn.item ? `${fmt(rn.total - rn.prev)}/100` : ''}</em></span><span class="u-rprize k-${rn.item ? rn.item.kind : 'done'}">${prizeIcon(rn.item)}</span></span><small class="${ng ? 'u-rnext' : ''}">${line}</small>${dot ? '<span class="u-dot"></span>' : ''}`;
     if (!mount) { const p = H.purse(); purse.innerHTML = `<div class="u-pline"><span class="u-coin">◉</span><b>${fmt(p.points)}</b><span class="u-coin d">◎</span><b>${fmt(p.dinars)}</b></div>`; }
     let day = purse.querySelector('.u-today'); if (!day) { day = el('div', 'u-today'); purse.appendChild(day); }
     day.innerHTML = `היום: <span>${M.dayDots(u).split('').map((c) => `<i class="${c === '●' ? 'on' : ''}">${c}</i>`).join('')}</span>`;
@@ -111,6 +116,39 @@ export function topRow(H) {
   return { el: row, update, road, purse };
 }
 
+/* ── u143 review 1 (H3) ── the games' small icons (the challenge's set) and the next game the crown road opens */
+const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★' };
+export function nextGameOf(u, reg) {
+  const t = M.roadTotal(u);
+  let best = null;
+  for (const id of ORDER) {
+    const at = M.OPEN_AT[id];
+    if (at == null || at <= t || (reg && !reg[id])) continue;
+    if (!best || at < best.at) best = { id, at, left: at - t };
+  }
+  return best;
+}
+/* ── u143 review 1 (H2) ── a played game's last achievement in one line: the furthest level with a result and its stars
+ * ("שלב 7 · ★★☆"; chafira "אתר 3"; otzar by its field); gazit's endless record when only that was played */
+export function lastAchOf(u, id) {
+  const b = (u.best && u.best[id]) || {};
+  let top = null;
+  for (const [k, g] of Object.entries(b)) {
+    if (M.gi(g) < 1 || k === 'practice' || k === 'endless') continue;
+    const m = /(\d+)$/.exec(k); if (!m) continue;
+    const n = +m[1], f = /^otzar:(\w+):/.exec(k);
+    const rank = (f ? ({ quarry: 0, forest: 1000, gold: 2000 }[f[1]] || 0) : 0) + n;
+    if (!top || rank > top.rank) top = { rank, n, k, g, field: f ? f[1] : null };
+  }
+  const st = (g) => '★'.repeat(M.gi(g)) + '☆'.repeat(3 - M.gi(g));
+  if (top) {
+    const lab = id === 'chafira' ? `אתר ${top.n}` : top.field ? `${top.field === 'forest' ? 'יער' : top.field === 'gold' ? 'מכרה' : 'מחצבה'} ${top.n}` : `שלב ${top.n}`;
+    return { text: `${lab} · ${st(top.g)}`, lab, stars: M.gi(top.g) };
+  }
+  const e = u.endless && u.endless[id];
+  if (e && e.record > 0) return { text: `שיא: ${fmt(e.record)}`, lab: 'שיא', stars: 0 };
+  return null;
+}
 /** one big card → element */
 function card(H, id, k) {
   const u = H.u(), mod = H.reg[id], tint = TINT[id] || TINT.daily;
@@ -141,6 +179,8 @@ function card(H, id, k) {
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
     c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
+    const la = played ? lastAchOf(u, id) : null;   // ── u143 review 1 (H2) ──
+    if (la) c.appendChild(el('div', 'u-clast', `<span>${esc(la.lab)}</span>${la.stars ? `<em>${'★'.repeat(la.stars)}<i>${'★'.repeat(3 - la.stars)}</i></em>` : `<b>${esc(la.text.replace(/^שיא: /, ''))}</b>`}`, { 'aria-label': la.text }));
     if (tags.length) c.appendChild(el('div', 'u-tags', tags.join('')));
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) c.appendChild(el('span', 'u-dot'));
   } else if (soon) {
@@ -533,6 +573,23 @@ export function hallCss() {
 .u142 .u-smv{opacity:.9}.u142 .u-sgoal2{opacity:.75;font-weight:600}
 .u142 .u-srow.got{padding-left:28px}.u142 .u-srow i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#9AF07A;font-weight:900;font-size:calc(17px*var(--k))}
 .u142 .u-dsoon{align-self:center;padding:1px 10px;border-radius:10px;background:rgba(20,8,40,.7);border:1px solid rgba(230,210,255,.55);color:#F2E6FF;font-weight:800;font-size:calc(12px*var(--k));text-align:center}
+/* ── u143 review 1 (H1) ── the cards' bottom texts never under 13 CSS px (at 640×360 --k is 0.76): the letters keep their size, the
+   art area (flex:1) gives the room; (H2) a played game's last achievement in one line; (H3) the next game on the crown road */
+.u142 .u-cname{font-size:max(16px,calc(19px*var(--k)))}
+.u142 .u-crank{font-size:max(13px,calc(14px*var(--k)))}
+.u142 .u-crank .u-badge,.u142 .u-crank svg{flex:none}
+.u142 .u-atara{font-size:max(13px,calc(11px*var(--k)))}
+.u142 .u-tag{font-size:max(13px,calc(12px*var(--k)))}
+.u142 .u-lock{font-size:max(13px,calc(14px*var(--k)))}
+.u142 .u-lock small{font-size:max(13px,calc(12px*var(--k)))}
+.u142 .u-soon{font-size:max(20px,calc(26px*var(--k)))}
+.u142 .u-clast{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:calc(-2px*var(--k));font-size:max(13px,calc(14px*var(--k)));font-weight:800;color:#FFF6DE;text-shadow:0 1px 2px rgba(0,0,0,.65);white-space:nowrap;line-height:1.15}
+.u142 .u-clast span{padding:0 7px;border-radius:8px;background:rgba(20,10,0,.32)}
+.u142 .u-clast em{font-style:normal;color:#FFD45A;letter-spacing:1px;text-shadow:0 0 4px rgba(255,200,60,.8),0 1px 1px #7A4A06}.u142 .u-clast em i{font-style:normal;color:rgba(255,255,255,.35);text-shadow:none}
+.u142 .u-clast b{color:#FFF1A8}
+.u142 .u-roadbar small{font-size:max(13px,calc(12px*var(--k)))}.u142 .u-roadbar small b{font-size:max(13px,calc(13px*var(--k)))}
+.u142 .u-roadbar small.u-rnext{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.u142 .u-rgic{display:inline-grid;place-items:center;width:max(18px,calc(20px*var(--k)));height:max(18px,calc(20px*var(--k)));border-radius:6px;font-style:normal;font-weight:900;font-size:max(12px,calc(13px*var(--k)));color:#2A1A08;background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.5);flex:none}
 `;
   document.head.appendChild(s);
 }

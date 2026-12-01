@@ -47,14 +47,27 @@ export function rangeOf(T, table, cal) {
 export function outcome(T, run, x) {
   for (const [inTower, lives, height, used] of run.settles) {
     if (T.mode === 'race') {
-      if (height >= x - 0.02) return { won: true, used, lives };
+      if (height >= x - 0.02) return { won: true, used, lives, height };
       if (used >= T.N) return { won: false };
     } else {
       if (T.mode === 'puzzle' && height > T.L + 0.02) return { won: false };
-      if (inTower >= x) return { won: true, used, lives };
+      if (inTower >= x) return { won: true, used, lives, height };
     }
   }
   return { won: false };
+}
+// ── u143 review 1 ── the table row as the game plays it: level 1 has no turning (levels.js NO_TURN, T6)
+let NO_TURN_SET = new Set();
+const asPlayed = (T) => (NO_TURN_SET.has(T.n) ? { ...T, noTurn: true } : T);
+// ── u143 review 1 (T4) ── a puzzle's "מושלם": no stone fell AND the finished tower's top ≤ L − M (+0.02). M is one of these, the one
+// whose perfect rate is inside the group's band (nearest its middle; a tie: the larger M); none inside: the nearest (reported).
+export const M_STEPS = [0.5, 1, 1.5, 2];
+export function pickM(T, oc, band) {
+  const N = oc.length, [bl, bh] = band, mid = (bl + bh) / 2;
+  const dist = (p) => (p < bl ? bl - p : p > bh ? p - bh : 0);
+  const vs = M_STEPS.map((M) => ({ M, perfect: oc.filter((x) => x.won && x.lives >= 3 && x.height <= T.L - M + 0.02).length / N }));
+  vs.sort((x, y) => dist(x.perfect) - dist(y.perfect) || Math.abs(x.perfect - mid) - Math.abs(y.perfect - mid) || y.M - x.M);
+  return { ...vs[0], inBand: dist(vs[0].perfect) === 0, all: vs };
 }
 
 if (!isMainThread) {
@@ -86,7 +99,10 @@ async function main() {
   const S = +opt('--seeds', 200), JOBS = +opt('--jobs', 4), WRITE = args.includes('--write'), JSON_OUT = opt('--json', null);
   const [a, b] = String(opt('--levels', '1-30')).split('-').map(Number);
   const RESCUE = opt('--rescue', null), MODES = opt('--modes', 'race,puzzle,survival').split(','), PLUS = +opt('--plus', 2);
-  const { TABLE, CAL: OLD } = await import('../src/game/ulam/migdal/levels.js');
+  const { TABLE: TABLE0, CAL: OLD, LEVELS, NO_TURN } = await import('../src/game/ulam/migdal/levels.js');
+  NO_TURN_SET = NO_TURN || new Set();
+  const TABLE = TABLE0.map(asPlayed);
+  const PLINE = args.includes('--perfect-line'), LOWER = opt('--lower', null), OKMIN = +opt('--okmin', 0.35);
   const pool = Array.from({ length: JOBS }, () => new Worker(fileURLToPath(import.meta.url)));
   let nextId = 0; const waiting = new Map();
   for (const w of pool) w.on('message', ({ id, out }) => { const f = waiting.get(id); waiting.delete(id); f(out); });
@@ -108,7 +124,44 @@ async function main() {
       console.log(`level ${String(n).padStart(2)} ${T.mode.padEnd(8)} ${JSON.stringify(r.cal)}  (${r.tries.join(' · ')})  ${((Date.now() - t1) / 1000).toFixed(0)}s / ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
   }
-  for (let n = 1; n <= 30 && !RESCUE; n++) {
+  // ── u143 review 1 (T4) ── the puzzle levels' "קו המושלם": the level as calibrated (seed, K, help), one run per bot seed, M picked
+  if (PLINE) {
+    CAL.push(...OLD);
+    for (let n = a; n <= b; n++) {
+      const T = TABLE[n - 1]; if (T.mode !== 'puzzle') continue;
+      const t1 = Date.now(), L = LEVELS[n - 1], c0 = OLD[n - 1];
+      const res = await runAll({ ...L, M: undefined });
+      const oc = res.map((run) => outcome(T, run, L.K)), N = oc.length;
+      const ok = oc.filter((x) => x.won).length / N, good = oc.filter((x) => x.won && x.lives >= 2).length / N;
+      const pm = pickM(T, oc, BAND[groupOf(n)]);
+      const old = (c0.note || '').replace(/;? ?perfect outside the band( \(the ok bar wins\))?/g, '').replace(/;? ?perfect line M [\d.]+[^;]*/g, '').replace(/^; /, '');
+      const note = [old, `perfect line M ${pm.M} (build 143 review: perfect = no stone fell and the top ≤ L − M)`, pm.inBand ? '' : 'perfect outside the band'].filter(Boolean).join('; ');
+      CAL[n - 1] = { ...c0, M: pm.M, rates: { ok: r3(ok), good: r3(good), perfect: r3(pm.perfect) }, note };
+      report.push({ n, M: pm.M, all: pm.all, ok, good });
+      console.log(`level ${String(n).padStart(2)} puzzle K ${L.K} L ${L.L}: ok ${r3(ok)} good ${r3(good)} old perfect ${c0.rates.perfect} → M ${pm.M} perfect ${r3(pm.perfect)}${pm.inBand ? '' : ' (outside the band)'}  [${pm.all.map((v) => `M${v.M} ${r3(v.perfect)}`).join(' ')}]  ${((Date.now() - t1) / 1000).toFixed(0)}s`);
+    }
+  }
+  // ── u143 review 1 (T5) ── a survival level the bot cannot pass: K lower than the floor (hazards, wind and help kept) until ok ≥ OKMIN
+  if (LOWER) {
+    if (!CAL.length) CAL.push(...OLD);
+    for (const n of LOWER.split(',').map(Number)) {
+      const T = TABLE[n - 1], t1 = Date.now(), L = LEVELS[n - 1], c0 = OLD[n - 1];
+      const res = await runAll({ ...L });
+      let v = null;
+      for (let K = L.K; K >= 1; K--) {
+        const oc = res.map((run) => outcome(T, run, K)), N = oc.length;
+        v = { K, ok: oc.filter((x) => x.won).length / N, good: oc.filter((x) => x.won && x.lives >= 2).length / N, perfect: oc.filter((x) => x.won && x.lives >= 3).length / N };
+        console.log(`  level ${n} K ${K}: ok ${r3(v.ok)} good ${r3(v.good)} perfect ${r3(v.perfect)}`);
+        if (v.ok >= OKMIN) break;
+      }
+      let note = (c0.note || '').replace(/K \d+→\d+/, `K ${T.K}→${v.K}`).replace(/;? ?still under 0\.6: hand check \([\d.]+\)/, '').replace(/;? ?K lowered under the floor[^;]*/, '');
+      note += `; K lowered under the floor to ${v.K} (build 143 review: ok ≥ ${OKMIN}; hazards, wind and help kept)`;
+      if (v.ok < RESCUE_OK) note += `; still under ${RESCUE_OK}: hand check (${r3(v.ok)})`;
+      CAL[n - 1] = { ...c0, K: v.K, rates: { ok: r3(v.ok), good: r3(v.good), perfect: r3(v.perfect) }, note };
+      console.log(`level ${String(n).padStart(2)} ${JSON.stringify(CAL[n - 1])}  ${((Date.now() - t1) / 1000).toFixed(0)}s`);
+    }
+  }
+  for (let n = 1; n <= 30 && !RESCUE && !PLINE && !LOWER; n++) {
     const T = TABLE[n - 1];
     if (n < a || n > b || !MODES.includes(T.mode)) { CAL.push(OLD[n - 1] || null); continue; }
     const t1 = Date.now();

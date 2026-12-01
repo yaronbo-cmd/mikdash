@@ -71,8 +71,13 @@ const comOf = (rs) => { let a = 0, x = 0, y = 0; for (const r of rs) { const s =
 export function gradeOf(def, r) {
   if (!r.won) return 'fail';
   if (def.mode === 'race') return r.used <= (def.P ?? -1) ? 'perfect' : r.used <= (def.G ?? -1) ? 'good' : 'ok';
+  // ── u143 review 1 (T4) ── a puzzle's "מושלם" is an achievement: no stone fell AND the finished tower's top is at least M cells
+  // under the line of light (the gold "קו המושלם", L − M; the same 0.02 of a cell as the line itself). M comes from the CAL block.
+  if (def.mode === 'puzzle' && def.M != null && r.lives >= 3 && !(r.height != null && r.height <= perfectLine(def) + 0.02)) return 'good';
   return r.lives >= 3 ? 'perfect' : r.lives >= 2 ? 'good' : 'ok';
 }
+/** ── u143 review 1 (T4) ── the gold "קו המושלם" of a puzzle level, in cells (null when the level has none) */
+export const perfectLine = (def) => (def && def.mode === 'puzzle' && def.M != null ? def.L - def.M : null);
 export function scoreOf(def, r) {
   if (!r.won) return 0;
   return def.mode === 'race' ? 1000 + 100 * Math.max(0, def.N - r.used) : 1000 * r.lives;
@@ -317,7 +322,7 @@ export function makeGame(def) {
     queue(n = 3) { const out = []; const from = used + (hang || descending ? 2 : 1); for (let k = 0; k < n; k++) { if (mode === 'race' && from + k > def.N) break; out.push(specOf(from + k)); } return out; },
     moveHang(left) { if (!hang) return; const o = orient(hang.key, hang.rot), [lo, hi] = leftRange(plat, o.w * hang.cell); hang.left = Math.max(lo, Math.min(hi, snap12(left))); },
     turnHang() {
-      if (!hang || hang.haz.lock || hang.key === 'O') return false;
+      if (!hang || hang.haz.lock || hang.key === 'O' || def.noTurn) return false;   // (── u143 review 1 (T6) ── level 1: no turning yet)
       const a = orient(hang.key, hang.rot), b = orient(hang.key, hang.rot + 1);
       hang.left = turnedLeft(hang.left, a.w * hang.cell, b.w * hang.cell, plat); hang.rot = b.rot; return true;
     },
@@ -325,7 +330,7 @@ export function makeGame(def) {
     /** drop the hanging stone (or the given rotation and left edge): recorded as { step, drop:{ shape, rot, k } } */
     drop(rot, left) {
       if (!g.canDrop()) return false;
-      if (rot != null) { hang.rot = hang.haz.lock || hang.key === 'O' ? 0 : orient(hang.key, rot).rot; }
+      if (rot != null) { hang.rot = hang.haz.lock || hang.key === 'O' || def.noTurn ? 0 : orient(hang.key, rot).rot; }
       if (left != null) g.moveHang(left);
       const a = { step, drop: { shape: hang.key, rot: hang.rot, k: Math.round(hang.left / 12) } };
       log.push(a); pending.push({ drop: a.drop, bottom: hang.bottom }); hang = null;
@@ -351,7 +356,7 @@ export function makeGame(def) {
     get t0() { return t0; },
     _supported: () => supportedSet(),
     _edges: () => supportEdges(),
-    grade: () => gradeOf(def, { won: status === 'won', used, lives }),
+    grade: () => gradeOf(def, { won: status === 'won', used, lives, height }),
     score: () => scoreOf(def, { won: status === 'won', used, lives }),
     stats: () => ({ mode, used, fallen, lives, inTower: inTower(), height: Math.round(height * 100) / 100, maxHeight: Math.round(maxHeight * 100) / 100, helpUsed, steps: step, why, forced }),
     hash() {

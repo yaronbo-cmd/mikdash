@@ -19,6 +19,9 @@ const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const fmtN = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const TAU = Math.PI * 2;
 export const WHIRL_MS = 240, STAMP_GAP = 250, SPARE_GAP = 300;
+// ── u143 review 1 (K1) ── a target that falls: the world stands still HIT_STOP ms (a hit-stop) while a bright ring and a zoom pulse
+// mark that very target, and its icon on the goal board flips to ✓ at the same moment; only then the dust and the sparks
+export const HIT_STOP = 120, RING_MS = 460;
 export const CARDS = {
   Q: { name: 'שלישייה', line: 'שלישייה: הקש באוויר והיא מתפצלת לשלוש. טובה נגד חרס' },
   H: { name: 'כבדה', line: 'כבדה: אבן גדולה וכבדה, בלי הקשה. טובה נגד אבני גזית' },
@@ -72,6 +75,7 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
     let drag = null, whirl = null, paused = false, cardOpen = false, alive = true, raf = 0, acc = 0, last = now();
     let over = null, finale = null, msg = null, tipOn = !!L.tip, intro = null, shake = { t: 0, a: 0 }, pathCur = [], spareJump = [], ghosts = [];
     let stampQ = [], stampEnd = 0, bannerEnd = 0, perThrow = {}, goalBump = -1e9;
+    let hits = [], hitStop = 0, iconPop = {}, flashes = [], trails = new Map();   // ── u143 review 1 (K1, K2)
     const P = [], floaters = [], banners = [], shown = [];
 
     function layout() {
@@ -126,17 +130,32 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
       } else if (ev.k === 'down' || ev.k === 'goliath') {
         const k = ev.n || 0; perThrow[k] = (perThrow[k] || 0) + 1;
         const cnt = perThrow[k];
-        ghosts.push({ x: p.x, y: p.y, head: ev.head || 'helmet', t0: now() });
-        puff(p.x, p.y, 18, ['#FFE27A', '#FFF6C8', '#F2A81D'], { v: 2.4 * s, size: 3 * s, kind: 'spark', g: 0.02, life: 900 });
-        puff(p.x, p.y + 10 * s, 10, 'rgba(255,226,150,0.6)', { v: 1 * s, size: 8 * s, life: 1000, g: -0.01 });
-        const at = Math.max(now(), stampEnd + STAMP_GAP); stampEnd = at;
+        // ── u143 review 1 (K1) ── the hit-stop: ring + zoom on the target now, its board icon ✓ now; the dust after the stop
+        const t1 = now();
+        hits.push({ i: ev.i, wx: ev.x, wy: ev.y, gol: ev.k === 'goliath', t0: t1 }); hitStop = Math.max(hitStop, t1 + HIT_STOP); iconPop[ev.i] = t1;
+        sfx('hit'); haptic(25);
+        setTimeout(() => {
+          if (!alive) return;
+          ghosts.push({ x: p.x, y: p.y, head: ev.head || 'helmet', t0: now() });
+          puff(p.x, p.y, 18, ['#FFE27A', '#FFF6C8', '#F2A81D'], { v: 2.4 * s, size: 3 * s, kind: 'spark', g: 0.02, life: 900 });
+          puff(p.x, p.y + 10 * s, 10, 'rgba(255,226,150,0.6)', { v: 1 * s, size: 8 * s, life: 1000, g: -0.01 });
+        }, HIT_STOP);
+        const at = Math.max(now() + HIT_STOP, stampEnd + STAMP_GAP); stampEnd = at;
         stampQ.push({ x: p.x, y: p.y, t0: at, n: cnt });
         setTimeout(() => { if (!alive) return; sfx('chime', { combo: cnt }); haptic(30 + 10 * cnt); goalBump = now(); if (cnt >= 2) banner(MULTI[Math.min(4, cnt)], { size: cnt >= 3 ? 46 : 40, dur: 1500, y: Hd * 0.34 }); }, at - now());
         if (cnt >= 2) bannerEnd = Math.max(bannerEnd, at + 1250);
-        if (ev.k === 'goliath') { shake = { t: now(), a: 8 }; puff(p.x, p.y, 16, ['#FFFFFF', '#FFE27A'], { v: 3 * s, size: 3 * s, kind: 'spark', life: 800 }); }
+        if (ev.k === 'goliath') setTimeout(() => { if (!alive) return; shake = { t: now(), a: 8 }; puff(p.x, p.y, 16, ['#FFFFFF', '#FFE27A'], { v: 3 * s, size: 3 * s, kind: 'spark', life: 800 }); }, HIT_STOP);
       } else if (ev.k === 'fell') { puff(p.x, p.y, 24, 'rgba(226,206,160,0.75)', { v: 2.4 * s, size: 9 * s, life: 1200, dir: Math.PI, spread: TAU, g: -0.005 }); sfx('thud', { mass: 2 }); haptic(60); shake = { t: now(), a: 10 }; }
-      else if (ev.k === 'split') { puff(p.x, p.y, 14, ['#FFFFFF', '#BFE4FF', '#8FD0FF'], { v: 2.6 * s, size: 2.6 * s, kind: 'spark', g: 0, life: 420 }); sfx('swoosh'); haptic(18); }
-      else if (ev.k === 'boost') { const c = W.cur; const a = c ? Math.atan2(c.velocity.y, c.velocity.x) + Math.PI : 0; puff(p.x, p.y, 12, ['#FFF1A8', '#FFD45A', '#FFFFFF'], { v: 3 * s, size: 2.6 * s, kind: 'spark', g: 0, dir: a, spread: 0.7, life: 420 }); sfx('wind'); haptic(18); }
+      else if (ev.k === 'split') {
+        puff(p.x, p.y, 14, ['#FFFFFF', '#BFE4FF', '#8FD0FF'], { v: 2.6 * s, size: 2.6 * s, kind: 'spark', g: 0, life: 420 }); sfx('swoosh'); haptic(18);
+        // ── u143 review 1 (K2) ── a flash where it splits, and a short bright trail behind each of the three
+        flashes.push({ x: ev.x, y: ev.y, t0: now(), col: ['rgba(255,255,255,1)', 'rgba(170,220,255,0.9)', 'rgba(120,190,255,0)'] });
+        for (const b of W.shots) if (!b.plugin.gone && b.plugin.pebble && !trails.has(b)) trails.set(b, { pts: [{ x: ev.x, y: ev.y }], until: now() + 520, col: '190,228,255' });
+      } else if (ev.k === 'boost') {
+        const c = W.cur; const a = c ? Math.atan2(c.velocity.y, c.velocity.x) + Math.PI : 0; puff(p.x, p.y, 12, ['#FFF1A8', '#FFD45A', '#FFFFFF'], { v: 3 * s, size: 2.6 * s, kind: 'spark', g: 0, dir: a, spread: 0.7, life: 420 }); sfx('wind'); haptic(18);
+        flashes.push({ x: ev.x, y: ev.y, t0: now(), col: ['rgba(255,255,255,1)', 'rgba(255,226,120,0.9)', 'rgba(255,180,60,0)'] });   // ── u143 review 1 (K2)
+        if (c) trails.set(c, { pts: [{ x: ev.x, y: ev.y }], until: now() + 560, col: '255,214,90' });
+      }
       else if (ev.k === 'win') startFinale('win');
       else if (ev.k === 'fail') startFinale('fail');
     }
@@ -180,6 +199,7 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
     function restart() {
       W = makeWorld(L); drag = null; whirl = null; over = null; finale = null; msg = null; tipOn = !!L.tip; pathCur = []; spareJump = []; ghosts = [];
       stampQ = []; stampEnd = 0; bannerEnd = 0; perThrow = {}; P.length = 0; floaters.length = 0; banners.length = 0; acc = 0;
+      hits = []; hitStop = 0; iconPop = {}; flashes = []; trails = new Map();
       layout(); showIntro();
     }
 
@@ -270,7 +290,8 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
     function drawWorld(t) {
       g.save(); g.translate(ox, oy); g.scale(s, s);
       // the previous throw's path: faded dots every 4 steps (until the next throw)
-      if (pathCur.length) { g.save(); g.globalAlpha = 0.35; g.fillStyle = '#FFFFFF'; for (let i = 3; i < pathCur.length; i += 4) { g.beginPath(); g.arc(pathCur[i].x, pathCur[i].y, 2.6, 0, TAU); g.fill(); } g.restore(); }
+      // ── u143 review 1 (K3) ── a little stronger than before (0.35, 2.6): white dots with a soft dark rim, so the direction reads
+      if (pathCur.length) { g.save(); g.globalAlpha = 0.58; g.fillStyle = '#FFFFFF'; g.strokeStyle = 'rgba(60,34,8,0.35)'; g.lineWidth = 0.9; for (let i = 3; i < pathCur.length; i += 4) { g.beginPath(); g.arc(pathCur[i].x, pathCur[i].y, 3, 0, TAU); g.fill(); g.stroke(); } g.restore(); }
       // the bodies, each with a soft cast shadow (they stand out from the pale wall)
       g.save(); g.shadowColor = 'rgba(40,22,5,0.42)'; g.shadowBlur = 5; g.shadowOffsetX = 2; g.shadowOffsetY = 3;
       for (const b of W.blocks) if (!b.plugin.gone) drawBlock(g, b, t);
@@ -279,6 +300,46 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
       for (const b of W.targets) if (!b.goliath && !b.down) drawTarget(g, b);
       g.restore();
       for (const b of W.targets) if (!b.goliath && !b.down) drawTarget(g, b, 0.25 + 0.15 * Math.sin(t / 300), true);
+      // ── u143 review 1 (K4) ── Goliath's forehead, the one weak point: a pulsing glow while the child aims (stronger while pulling)
+      if (W.goliath && !W.goliath.down && W.goliath.fall < 0 && W.goliath.brow && (drag || ready())) {
+        const bp = W.goliath.brow.position, pz = 0.5 + 0.5 * Math.sin(t / (drag ? 140 : 260)), R = (drag ? 15 : 12) + 4 * pz;
+        g.save(); g.globalCompositeOperation = 'lighter';
+        g.fillStyle = rad(g, bp.x, bp.y, 1, R * 1.8, [[0, `rgba(255,250,210,${0.75 + 0.25 * pz})`], [0.45, `rgba(255,210,90,${0.45 + 0.3 * pz})`], [1, 'rgba(255,170,40,0)']]);
+        g.beginPath(); g.arc(bp.x, bp.y, R * 1.8, 0, TAU); g.fill(); g.restore();
+        g.save(); g.strokeStyle = `rgba(255,236,150,${0.55 + 0.45 * pz})`; g.lineWidth = 2; g.setLineDash([4, 3]); g.lineDashOffset = -t / 60; g.beginPath(); g.arc(bp.x, bp.y, R + 3, 0, TAU); g.stroke(); g.restore();
+      }
+      // ── u143 review 1 (K1) ── the target that just fell, held still a moment: a zoom pulse, a white flash on it and a bright ring
+      for (const h of hits) {
+        const q = (t - h.t0) / RING_MS; if (q > 1) continue;
+        const tb = W.targets[h.i];
+        const head = h.gol ? (W.goliath && W.goliath.brow ? W.goliath.brow.position : { x: h.wx, y: h.wy }) : ((tb && tb.parts && tb.parts.find((p2) => p2.plugin && /helmet|shield|great/.test(p2.plugin.kind))) || { position: { x: h.wx, y: h.wy } }).position;
+        const qs = Math.min(1, (t - h.t0) / (HIT_STOP + 60));
+        if (!h.gol && tb && tb.parts && qs < 1) {
+          const z = 1 + 0.3 * Math.sin(Math.PI * qs);
+          g.save(); g.translate(head.x, head.y); g.scale(z, z); g.translate(-head.x, -head.y); drawTarget(g, tb); g.restore();
+          g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.85 * (1 - qs); g.fillStyle = rad(g, head.x, head.y, 1, 26, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(255,240,180,0)']]); g.beginPath(); g.arc(head.x, head.y, 26, 0, TAU); g.fill(); g.restore();
+        }
+        const rr = 12 + 34 * ease(q);
+        g.save(); g.globalAlpha = 1 - q; g.lineWidth = 5 * (1 - q) + 1; g.strokeStyle = '#FFFFFF'; g.shadowColor = '#FFE27A'; g.shadowBlur = 12;
+        g.beginPath(); g.arc(head.x, head.y, rr, 0, TAU); g.stroke();
+        g.lineWidth = 2.5 * (1 - q) + 0.5; g.strokeStyle = '#FFC83A'; g.beginPath(); g.arc(head.x, head.y, rr * 0.72, 0, TAU); g.stroke(); g.restore();
+      }
+      if (hits.length && t - hits[0].t0 > RING_MS) hits = hits.filter((h) => t - h.t0 <= RING_MS);
+      // ── u143 review 1 (K2) ── the flash of a split / a boost, and the short trails behind the stones it made faster or more
+      for (let k = flashes.length - 1; k >= 0; k--) {
+        const f = flashes[k], q = (t - f.t0) / 260; if (q > 1) { flashes.splice(k, 1); continue; }
+        const R = 8 + 30 * ease(q);
+        g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - q;
+        g.fillStyle = rad(g, f.x, f.y, 0, R, [[0, f.col[0]], [0.45, f.col[1]], [1, f.col[2]]]); g.beginPath(); g.arc(f.x, f.y, R, 0, TAU); g.fill(); g.restore();
+      }
+      for (const [b, tr] of trails) {
+        if (t > tr.until + 300 || b.plugin.gone) { trails.delete(b); continue; }
+        const fade = t > tr.until ? 1 - (t - tr.until) / 300 : 1, pts = tr.pts, n = pts.length;
+        if (n < 2) continue;
+        g.save(); g.lineCap = 'round';
+        for (let i = 1; i < n; i++) { const a = i / n; g.strokeStyle = `rgba(${tr.col},${0.85 * a * fade})`; g.lineWidth = (b.plugin.r || 5) * 1.5 * a; g.beginPath(); g.moveTo(pts[i - 1].x, pts[i - 1].y); g.lineTo(pts[i].x, pts[i].y); g.stroke(); }
+        g.restore();
+      }
       // the stones in the air
       for (const b of W.shots) {
         if (b.plugin.gone) continue;
@@ -306,6 +367,15 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
         g.lineWidth = 1.2; g.strokeStyle = 'rgba(60,34,8,.65)';
         dots.forEach((p, i) => { if (i % 3 !== 2) return; g.globalAlpha = Math.max(0.35, 1 - i / 200); g.fillStyle = '#FFFBEF'; g.beginPath(); g.arc(p.x, p.y, 3.4, 0, TAU); g.fill(); g.stroke(); });
         g.globalAlpha = 1;
+        // ── u143 review 1 (K3) ── the short arc (from level 5) ends in a clear arrowhead along the flight: the direction, not the impact
+        if (L.n > 4 && dots.length > 6) {
+          const e = dots[dots.length - 1], b0 = dots[dots.length - 5], a = Math.atan2(e.y - b0.y, e.x - b0.x), A2 = 11;
+          const tip = { x: e.x + Math.cos(a) * 6, y: e.y + Math.sin(a) * 6 };
+          g.save(); g.translate(tip.x, tip.y); g.rotate(a);
+          g.fillStyle = '#FFFBEF'; g.strokeStyle = 'rgba(60,34,8,.8)'; g.lineWidth = 1.6; g.lineJoin = 'round';
+          g.beginPath(); g.moveTo(0, 0); g.lineTo(-A2 * 1.25, -A2 * 0.72); g.lineTo(-A2 * 0.8, 0); g.lineTo(-A2 * 1.25, A2 * 0.72); g.closePath(); g.fill(); g.stroke();
+          g.restore();
+        }
       }
       g.restore();
     }
@@ -367,7 +437,11 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
       text('מטרות', B.x + B.w - 12, B.y + 13, 13, '#F8E6C2', 800);
       const icS = 28, gap = 4, row = n * icS + (n - 1) * gap, numW = 92;
       const x0 = B.x + B.w - 12 - row;
-      tg.forEach((x, i) => { const cx = x0 + row - icS / 2 - i * (icS + gap); targetIcon(g, x.goliath ? 'goliath' : x.plugin.head, cx, B.y + 38, icS, x.down); });
+      tg.forEach((x, i) => {
+        const cx = x0 + row - icS / 2 - i * (icS + gap), pp = iconPop[i] != null ? Math.max(0, 1 - (t - iconPop[i]) / 260) : 0;   // ── u143 review 1 (K1) ── the ✓ pops in
+        if (pp > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = pp; g.fillStyle = rad(g, cx, B.y + 38, 1, icS, [[0, 'rgba(255,250,210,1)'], [1, 'rgba(255,200,80,0)']]); g.beginPath(); g.arc(cx, B.y + 38, icS, 0, TAU); g.fill(); g.restore(); }
+        targetIcon(g, x.goliath ? 'goliath' : x.plugin.head, cx, B.y + 38, icS * (1 + 0.4 * pp), x.down);
+      });
       g.save(); g.translate(B.x + 12 + numW / 2, B.y + B.h / 2 + 1); g.scale(pop, pop);
       g.font = `900 30px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr';
       g.lineWidth = 5; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(`${dn} / ${n}`, 0, 0);
@@ -421,7 +495,7 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
       }
       // ── messages: the tip (until the first throw), "משוך ימינה…", the intro
       if (msg && t - msg.t0 > 1800) msg = null;
-      const mt = msg ? msg.text : tipOn && L.tip && W.thrown === 0 && !intro ? L.tip : null;
+      const mt = msg ? msg.text : L.tip && !intro && !over && (L.goliath || (tipOn && W.thrown === 0)) ? L.tip : null;   // ── u143 review 1 (K4) ── Goliath's tip stays
       if (mt) {
         g.font = `800 14px ${FONT}`; const tw = Math.min(Wd - 140, g.measureText(mt).width + 28), my = board.y + board.h + 8;
         chip((Wd - tw) / 2, my, tw, 30, msg ? 'rgba(120,30,10,0.85)' : 'rgba(20,12,4,0.72)', 15);
@@ -464,7 +538,8 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
       if (!alive) return;
       raf = requestAnimationFrame(frame);
       const t = now(), dt = Math.min(0.1, (t - last) / 1000); last = t;
-      if (!paused && !cardOpen) {
+      if (!paused && !cardOpen && t < hitStop) { /* ── u143 review 1 (K1) ── the hit-stop: the world stands still (no steps are owed after it) */ }
+      else if (!paused && !cardOpen) {
         if (whirl && t - whirl.t0 >= whirl.dur && !over) {   // the sling lets go: this step's input (§2.2)
           if (canLaunch(W)) { input(W, { launch: { vx: whirl.v.x, vy: whirl.v.y } }); pathCur = []; }
           whirl = null;
@@ -475,6 +550,8 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
           acc -= STEP_MS / 1000; n++;
           for (const ev of stepWorld(W)) onEvent(ev);
           const c = W.cur; if (c && !c.plugin.gone && pathCur.length < 600 && W.step - W.launchStep < 400) pathCur.push({ x: c.position.x, y: c.position.y });
+          for (const [b, tr] of trails) if (t <= tr.until && !b.plugin.gone) { tr.pts.push({ x: b.position.x, y: b.position.y }); if (tr.pts.length > 12) tr.pts.shift(); }
+          if (t < hitStop) break;
         }
         if (n >= 4) acc = 0;   // a slow device slows the game; it does not change it (§0.3)
       }

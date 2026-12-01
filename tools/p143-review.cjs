@@ -26,7 +26,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // preparation: some crowns and a week of the challenge (stars on the strip)
   await pg.evaluate(() => {
     const u = window.__ULAM.state();
-    Object.assign(u.crowns, { otzar: 64, gazit: 230, chevel: 40, kela: 120, migdal: 0, daily: 36 });
+    // ── u143 review 1 ── 290 crowns (was 490): migdal (300) still locked, so the road strip shows what opens next (H3)
+    Object.assign(u.crowns, { otzar: 64, gazit: 110, chevel: 40, kela: 40, migdal: 0, daily: 36 });
     u.best.daily = { d20261202: 'perfect', d20261203: 'good', d20261205: 'perfect', d20261206: 'ok', d20261207: 'perfect', d20261208: 'perfect' };
     u.paid.daily = { ...u.best.daily };
     u.daily.tries = { d20261208: [1, 2, 3], d20261207: [1, 1, 2] };
@@ -46,7 +47,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const older = await pg.$('[data-u=daily-older]'); if (older) { await older.click(); await sleep(900); await shot('daily-calendar-older'); }
   await pg.evaluate(() => window.__ULAM.close());
   // kela
-  async function kela(lv, tag, { aim = true, hits = [300, 600, 900, 1300], fin = true } = {}) {
+  async function kela(lv, tag, { aim = true, hits = [300, 600, 900, 1300], fin = true, ring = false } = {}) {
     await pg.evaluate(() => window.__ULAM.open()); await sleep(600);
     pg.evaluate((lv) => window.__ULAM.play('kela', lv), lv);
     for (let i = 0; i < 60; i++) { const s = await pg.evaluate(() => window.__KB.st()); if (s && s.card) { const bb = await pg.$('.kl-ov.on .kl-btn'); if (bb) await bb.click(); } else if (s && s.ready) break; await sleep(200); }
@@ -60,7 +61,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await pg.mouse.move(press.x, press.y); await pg.mouse.down();
       for (let k = 1; k <= 8; k++) { await pg.mouse.move(press.x + plan.pull.x * k / 8, press.y + plan.pull.y * k / 8); await sleep(14); }
       if (t === 0 && aim) { await sleep(200); await shot(`${tag}-aim`); }
+      const d0 = (await pg.evaluate(() => window.__KB.st())).down;
       await pg.mouse.up();
+      // ── u143 review 1 ── (K1) the hit-stop: a shot the moment a target falls (the ring and the zoom, before the dust)
+      if (ring && t === 0) { for (let k = 0; k < 300; k++) { const z = await pg.evaluate(() => window.__KB.st()); if (z.down > d0) { await sleep(40); await shot(`${tag}-ring`); await sleep(60); await shot(`${tag}-ring2`); break; } await sleep(10); } }
       let last = 0;
       for (const h of hits) { if (plan.tapX != null && h === hits[0]) { for (let k = 0; k < 200; k++) { const z = await pg.evaluate(() => window.__KB.st()); if (z.canTap && z.curX != null && z.curX <= plan.tapX) { await pg.mouse.click(press.x - 40, press.y - 60); break; } await sleep(8); } } await sleep(h - last); last = h; await shot(`${tag}-t${t}-${h}`); }
     }
@@ -70,11 +74,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const h = await pg.$('.u142 .u-cfoot [data-u=home]'); if (h) await h.click(); await sleep(600);
     await pg.evaluate(() => window.__ULAM.close());
   }
-  await kela(3, 'kela3');
+  await kela(3, 'kela3', { ring: true });
   await kela(9, 'kela9');
   await kela(25, 'kela25');
   // migdal
-  async function migdal(lv, tag, { every = [], waste = 0 } = {}) {
+  async function migdal(lv, tag, { every = [], waste = 0, settle = [] } = {}) {
     await pg.evaluate(() => window.__ULAM.open()); await sleep(600);
     pg.evaluate((lv) => window.__ULAM.play('migdal', lv), lv);
     for (let k = 0; k < 40; k++) { const bb = await pg.$('.mg-ov.on .mg-btn'); if (bb) { await bb.click(); await sleep(400); continue; } const s = await pg.evaluate(() => window.__MB.st()); if (s && s.can) break; await sleep(200); }
@@ -93,6 +97,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (every.includes(stones)) { await sleep(150); await shot(`${tag}-s${stones}`); }
       await pg.mouse.click(s.L.drop.x, s.L.drop.y); stones++;
       if (every.includes(-stones)) { await sleep(500); await shot(`${tag}-fall${stones}`); }
+      if (settle.includes(stones)) { for (let k = 0; k < 40; k++) { const z = await pg.evaluate(() => { const s2 = window.__MB.st(); return s2 && !s2.can && s2.hang; }); if (z) break; await sleep(25); } await sleep(160); await shot(`${tag}-settling${stones}`); }
     }
     for (const h of [300, 900, 1600]) { await sleep(h === 300 ? 300 : 600); await shot(`${tag}-finale-${h}`); }
     for (let i = 0; i < 100 && !(await pg.$('.u142 .u-cfoot.on')); i++) { const sk = await pg.$('.u142 .u-skip'); if (sk) await sk.click().catch(() => {}); await sleep(150); }
@@ -101,9 +106,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await pg.evaluate(() => window.__ULAM.close());
   }
   await migdal(1, 'migdal1', { every: [0, 1, 2] });
-  await migdal(6, 'migdal6', { every: [2, 3, 4] });
+  await migdal(6, 'migdal6', { every: [2, 3, 4], settle: [3, 4] });
+  await migdal(14, 'migdal14', { every: [1, 4, 5, 9], settle: [5] });
   await migdal(7, 'migdal7', { every: [1, 3, 4] });
   await migdal(22, 'migdal22', { every: [4, 7, 10, 12, 14] });
+  // ── u143 review 1 ── (D3) the progress moment: the screen is seen with a step of today done, then a second step is done (the
+  // robot writes it into the save, as the preparation above) and the screen is opened again; (D2) an archive day's step over the game
+  await pg.evaluate(() => { const u = window.__ULAM.state(); u.best.daily.d20261209 = 'ok'; u.paid.daily.d20261209 = 'ok'; window.__ULAM.close(); window.__ULAM.open(); });
+  await sleep(900); await pg.click('.u142 .u-card.g-daily'); await sleep(1500); await shot('daily-before');
+  await pg.evaluate(() => { window.__ULAM.close(); const u = window.__ULAM.state(); u.best.daily.d20261209 = 'good'; u.paid.daily.d20261209 = 'good'; window.__ULAM.open(); });
+  await sleep(900); await pg.click('.u142 .u-card.g-daily'); await sleep(700); await shot('daily-moment-a'); await sleep(500); await shot('daily-moment-b'); await sleep(900); await shot('daily-moment-c');
+  await pg.click('[data-u=daily-day-20261206]'); await sleep(900); await shot('daily-archive-6');
+  const pl = await pg.$('[data-u=daily-play-1]'); if (pl) { await pl.evaluate((e) => e.click()); await sleep(2200); await shot('daily-archive-ingame'); }
   console.log('shots', n, 'errors', errs.length ? errs.join(' | ') : 'none');
   await b.close(); srv.close();
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

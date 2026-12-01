@@ -34,7 +34,7 @@ export const POOL = Object.freeze({
   ],
   kela: [
     [t(2, 'ok'), t(5, 'ok'), t(9, 'ok'), t(3, 'ok'), t(6, 'ok')],
-    [t(7, 'good'), t(12, 'good'), t(14, 'good'), t(20, 'good'), t(19, 'perfect')],
+    [t(7, 'good'), t(21, 'good'), t(9, 'good'), t(14, 'perfect'), t(19, 'perfect')],
     [t(15, 'perfect'), t(16, 'perfect'), t(24, 'good'), t(22, 'perfect'), t(3, 'perfect')],
   ],
   chafira: [
@@ -45,7 +45,7 @@ export const POOL = Object.freeze({
   migdal: [
     [t(1, 'ok'), t(7, 'ok'), t(13, 'ok'), t(2, 'ok'), t(8, 'ok')],
     [t(6, 'good'), t(17, 'good'), t(15, 'good'), t(26, 'good'), t(16, 'good')],
-    [t(29, 'perfect'), t(22, 'perfect'), t(28, 'perfect'), t(24, 'perfect'), t(21, 'perfect')],
+    [t(23, 'perfect'), t(22, 'perfect'), t(28, 'perfect'), t(24, 'perfect'), t(21, 'perfect')],
   ],
   otzar: [
     [t(q(2), 'ok'), t(q(4), 'ok'), t(q(5), 'ok'), t(q(3), 'ok'), t(f(1), 'ok')],
@@ -82,6 +82,10 @@ export const REPLACED = Object.freeze([
   { game: 'migdal', tier: 2, index: 2, from: [4, 'perfect'], to: [28, 'perfect'], rate: [0.72, 0.19] },
   { game: 'migdal', tier: 2, index: 3, from: [19, 'perfect'], to: [24, 'perfect'], rate: [0.63, 0.23] },
   { game: 'migdal', tier: 2, index: 4, from: [25, 'perfect'], to: [21, 'perfect'], rate: [0.46, 0.17] },
+  { game: 'kela', tier: 1, index: 1, from: [12, 'good'], to: [21, 'good'], rate: [0.91, 0.44] },
+  { game: 'kela', tier: 1, index: 2, from: [14, 'good'], to: [9, 'good'], rate: [0.93, 0.61] },
+  { game: 'kela', tier: 1, index: 3, from: [20, 'good'], to: [14, 'perfect'], rate: [0.97, 0.53] },
+  { game: 'migdal', tier: 2, index: 0, from: [29, 'perfect'], to: [23, 'perfect'], rate: [0.04, 0.21] },
 ]);
 
 /* ── dates ── */

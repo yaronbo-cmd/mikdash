@@ -7,6 +7,8 @@
 //      G = 1 → P = 1, G = 2. Level 25 (Goliath) is fixed (N 5, G 3, P 1): measured, not calibrated.
 //   A level row may carry `hand: { G: 'N-1', why }` (levels.js, the integration of build 143): G is then capped at N − 1 (a
 //   calibrated G = N would make "good" mean the same as "ok"), P is picked below it by the same rules; it survives every re-run.
+//   ── u143 review 1 (K5) ── `hand: { P: 'G', G: 'G+1' }` (levels where the bot never reached "מושלם"): P = the calibrated G, G = G + 1;
+//   when G + 1 would pass N, one more 'R' is added (bot.js gpOf).
 //   node tools/p143-kela-calibrate.mjs                 print the table (4 workers)
 //   node tools/p143-kela-calibrate.mjs --write         and write the CAL block into src/game/ulam/kela/levels.js
 //   node tools/p143-kela-calibrate.mjs 3 17 --seeds 40 only those levels / fewer seeds (printing only)
@@ -17,9 +19,9 @@ import { fileURLToPath } from 'url';
 import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
 
 const SELF = fileURLToPath(import.meta.url);
-import { BAR, pickGP, gMaxOf } from '../src/game/ulam/kela/bot.js';
+import { BAR, pickGP, gMaxOf, gpOf, shiftOf } from '../src/game/ulam/kela/bot.js';
 async function work({ n, seeds }) {
-  const { levelRow } = await import('../src/game/ulam/kela/levels.js');
+  const { levelRow, BASE } = await import('../src/game/ulam/kela/levels.js');
   const { playLevel } = await import('../src/game/ulam/kela/bot.js');
   const out = { n, tries: [] };
   for (let add = 0; ; add++) {
@@ -31,7 +33,9 @@ async function work({ n, seeds }) {
     for (let k = 1; k <= N; k++) w[k] = wins.filter((r) => r.thrown <= k).length / seeds;
     const clean = playLevel(L, { noise: false });
     out.tries.push({ add, N, win: wins.length / seeds, w, clean: clean.result === 'win' ? clean.thrown : 0 });
-    if (L.goliath || wins.length / seeds >= BAR(n) || N >= 6) break;
+    // ── u143 review 1 (K5) ── a row with hand { P: 'G', G: 'G+1' } needs G + 1 ≤ N: one more 'R' when it would pass N
+    const needMore = shiftOf(BASE[n - 1]) && pickGP(w, N, n, gMaxOf(BASE[n - 1], N)).G + 1 > N;
+    if (L.goliath || ((wins.length / seeds >= BAR(n)) && !needMore) || N >= 6) break;
   }
   return out;
 }
@@ -67,7 +71,7 @@ if (!isMainThread) {
     const r = res[n]; if (!r) { console.log(`level ${n}: no result`); bad++; continue; }
     const t = r.tries[r.tries.length - 1];
     const fixed = BASE[n - 1].fixed;
-    const gp = fixed ? { G: fixed.G, P: fixed.P, how: 'fixed' } : pickGP(t.w, t.N, n, gMaxOf(BASE[n - 1], t.N));
+    const gp = fixed ? { G: fixed.G, P: fixed.P, how: 'fixed' } : gpOf(BASE[n - 1], t.w, t.N, n);
     const ok = fixed || t.win >= BAR(n);
     if (!ok) bad++;
     const row = { n, add: t.add, N: t.N, G: gp.G, P: gp.P, win: +t.win.toFixed(2), wG: +t.w[gp.G].toFixed(2), wP: +t.w[gp.P].toFixed(2), w: t.w.slice(1).map((x) => +x.toFixed(2)) };

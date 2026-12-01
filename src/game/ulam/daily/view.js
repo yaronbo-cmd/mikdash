@@ -58,6 +58,12 @@ export function dailyCard(ctx = {}) {
   return { destroy() { box.remove(); } };
 }
 
+/* ── u143 review 1 (D3) ── the progress moment: what the challenge screen last showed of each date (and, from a run, the "before"
+ * of a step just done). Coming back to the screen with more steps done plays it once: ✓ stamps on the card, the star fills, the next
+ * card unlocks. In memory only (a reload shows the screen as it is, with no moment). */
+const seenDone = new Map();
+export function noteDailyProgress(key, before) { const k = +key; if (!seenDone.has(k) || seenDone.get(k) > before) seenDone.set(k, before); }
+
 /* ── the challenge screen ── */
 export function dailyScreen(ctx = {}) {
   dailyCss();
@@ -80,12 +86,23 @@ export function dailyScreen(ctx = {}) {
   const isOpen = (g) => (typeof ctx.open === 'function' ? !!ctx.open(g) : true);
   function drawSteps() {
     const done = doneOf(u, sel), tries = triesOf(u, sel), steps = tasksOf(sel, has(reg));
+    // ── u143 review 1 (D3) ── a step done since this date was last shown: the moment plays once
+    const was = seenDone.has(sel) ? seenDone.get(sel) : done, moment = done > was ? { from: was, to: done } : null;
+    seenDone.set(sel, done);
+    // ── u143 review 1 (D2) ── an archive day: a persistent "ארכיון · <date>" ribbon and the whole column in another tint
+    const arch = sel !== today;
+    col.className = 'd-steps' + (arch ? ' arch' : '');
     col.innerHTML = '';
-    col.appendChild(el('div', 'd-dtitle', `<b>אתגר ${esc(dateHe(sel))}</b>${stars(done, 'big')}<small>${sel === today ? 'היום' : `ארכיון · ${dayIndex(today) - dayIndex(sel) === 1 ? 'אתמול' : `לפני ${dayIndex(today) - dayIndex(sel)} ימים`}`}</small>`));
+    const ago = dayIndex(today) - dayIndex(sel);
+    const st0 = stars(done, 'big');
+    const stH = moment ? st0.split('<em').map((x, j) => (j > moment.from && j <= moment.to ? x.replace(/^ class="on"/, ' class="on fill"') : x)).join('<em') : st0;
+    col.appendChild(el('div', 'd-dtitle', arch
+      ? `<span class="d-arch">ארכיון · ${esc(dateHe(sel))}</span>${stH}<small>${ago === 1 ? 'אתמול' : `לפני ${ago} ימים`}</small>`
+      : `<b>אתגר ${esc(dateHe(sel))}</b>${stH}<small>היום</small>`));
     steps.forEach((s, i) => {
       const state = i < done ? 'done' : i === done ? 'next' : 'lock';
       const playable = state !== 'lock' || ctx.direct;
-      const c = el('div', `d-step s-${state}`, null, { 'data-step': String(i) });
+      const c = el('div', `d-step s-${state}${moment && i >= moment.from && i < moment.to ? ' just' : ''}${moment && i === moment.to && state === 'next' ? ' unlock' : ''}`, null, { 'data-step': String(i) });
       const taste = !isOpen(s.game);
       c.innerHTML = `${gic(s.game, 'big')}<div class="d-sbody"><b class="d-sline"><span class="d-tier t${i}">${esc(s.tier)}</span> <span class="d-nw">${esc(GAME_HE[s.game])} ·</span> <span class="d-nw">${esc(lvLabel(s.game, s.level))}</span>${taste ? ' <em class="d-taste">טעימה</em>' : ''}</b><span class="d-need"><b>${esc(NEED_HE[s.need])}:</b> ${esc(needOf(s) || '')}</span><small>ניסיונות: ${tries[i]}</small></div>`;
       const act = el('div', 'd-act');
@@ -102,6 +119,10 @@ export function dailyScreen(ctx = {}) {
       c.appendChild(act);
       col.appendChild(c);
     });
+    if (moment) {
+      setTimeout(() => { try { const ok = col.querySelector('.d-step.just .d-ok'); if (ok) { const [x, y] = center(ok); fx.burst(x, y, { n: 24, v: 5 }); } sfx('chime'); } catch (e) { /* */ } }, REDUCED ? 0 : 420);
+      setTimeout(() => { try { const st = col.querySelector('.d-dtitle em.fill'); if (st) { const [x, y] = center(st); fx.burst(x, y, { n: 18, v: 4 }); } sfx(moment.to >= 3 ? 'fanfare' : 'win3'); } catch (e) { /* */ } }, REDUCED ? 0 : 760);
+    }
   }
   function drawSide() {
     side.innerHTML = '';
@@ -169,7 +190,7 @@ function countDaysLocal(u, today) {
 /* ── over a running step ── */
 export function stepIntro(root, o) {
   dailyCss();
-  const b = el('div', 'd-intro', `<b>אתגר היום · ${esc(o.task.tier)} · שלב ${o.step + 1} מתוך 3</b><span>${esc(o.title)} · ${esc(o.label)} · צריך: <b>${esc(o.need)}</b></span><small>נספר לאתגר היום${o.taste ? ' · <em>טעימה</em>' : ''}</small>`);
+  const b = el('div', 'd-intro' + (o.archive ? ' arch' : ''), `<b>${o.archive ? `ארכיון · ${esc(dateHe(o.key))}` : 'אתגר היום'} · ${esc(o.task.tier)} · שלב ${o.step + 1} מתוך 3</b><span>${esc(o.title)} · ${esc(o.label)} · צריך: <b>${esc(o.need)}</b></span><small>נספר לאתגר היום${o.taste ? ' · <em>טעימה</em>' : ''}</small>`);
   root.appendChild(b);
   const t1 = setTimeout(() => b.classList.add('out'), REDUCED ? 2500 : 4200);
   return { destroy() { clearTimeout(t1); b.remove(); } };
@@ -186,7 +207,7 @@ export function stepResult(root, o) {
     const newStar = o.ok && o.done > o.before;
     const inner = o.innerGrade ? NEED_HE[o.innerGrade] || '' : '';
     ov.insertAdjacentHTML('beforeend', `<div class="d-rbox u-dark">
-      <div class="d-rhead">${gic(o.task.game, 'big')}<div><small>אתגר היום · שלב ${o.step + 1} · ${esc(o.task.tier)}</small><b>${esc(o.title)} · ${esc(o.label)}</b></div></div>
+      <div class="d-rhead">${gic(o.task.game, 'big')}<div><small>${o.archive && o.key ? `ארכיון · ${esc(dateHe(o.key))}` : 'אתגר היום'} · שלב ${o.step + 1} · ${esc(o.task.tier)}</small><b>${esc(o.title)} · ${esc(o.label)}</b></div></div>
       <h2>${o.ok ? (newStar ? `שלב ${o.step + 1} הושלם!` : 'הצלחת שוב!') : 'עוד לא הפעם'}</h2>
       <div class="d-rstars">${[0, 1, 2].map((i) => `<em class="${i < o.done ? 'on' : ''}${newStar && i === o.done - 1 ? ' pop' : ''}">★</em>`).join('')}</div>
       <p>${o.ok ? `הדרישה: <b>${esc(o.need)}</b> · נספר לאתגר היום` : !o.innerDone ? `נגמרו המכות לפני שהכול נחשף · צריך: <b>${esc(o.need)}</b>` : `צריך: <b>${esc(o.need)}</b>${inner ? ` · הגעת ל: <b>${esc(inner)}</b>` : ''}`}</p>
@@ -226,16 +247,16 @@ export function dailyCss() {
 .u142 .d-art{width:100%;height:100%}
 .u142 .d-rays{transform-origin:100px 56px;animation:u-drays 18s linear infinite}
 .u142 .d-conf{animation:u-dconf 3.2s ease-in-out infinite}
-.u142 .d-cdate{position:absolute;top:calc(2px*var(--k));right:calc(2px*var(--k));padding:1px 8px;border-radius:8px;background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304;font-weight:900;font-size:calc(12px*var(--k));box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-4deg)}
+.u142 .d-cdate{position:absolute;top:calc(2px*var(--k));right:calc(2px*var(--k));padding:1px 8px;border-radius:8px;background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304;font-weight:900;font-size:max(13px,calc(12px*var(--k)));box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-4deg)}
 .u142 .d-crows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(3px*var(--k))}
-.u142 .d-crows li{display:flex;align-items:center;gap:calc(5px*var(--k));padding:calc(2px*var(--k)) calc(5px*var(--k));border-radius:9px;background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(233,216,180,.95));color:#2A1A08;font-size:calc(12px*var(--k));line-height:1.15;box-shadow:0 2px 0 rgba(40,20,70,.55)}
+.u142 .d-crows li{display:flex;align-items:center;gap:calc(5px*var(--k));padding:calc(2px*var(--k)) calc(5px*var(--k));border-radius:9px;background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(233,216,180,.95));color:#2A1A08;font-size:max(13px,calc(12px*var(--k)));line-height:1.15;box-shadow:0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-crows li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u142 .d-crows li.is-lock{opacity:.72}.u142 .d-crows li.is-done{background:linear-gradient(180deg,#E9FFD8,#B8E89A)}
 .u142 .d-crows li.is-next{box-shadow:0 0 0 2px #FFD45A,0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-cst{flex:none;font-style:normal;font-weight:900;font-size:calc(13px*var(--k));display:grid;place-items:center;width:calc(18px*var(--k))}
 .u142 .is-done .d-cst{color:#2E8B1A}.u142 .is-next .d-cst{color:#C77A0A;animation:u-beat 1.2s ease-in-out infinite}
 .u142 .d-cfoot{display:flex;align-items:center;justify-content:center;gap:8px;font-size:calc(16px*var(--k))}
-.u142 .d-cfoot small{font-size:calc(11px*var(--k));font-weight:800;color:#F2E6FF}
+.u142 .d-cfoot small{font-size:max(13px,calc(11px*var(--k)));font-weight:800;color:#F2E6FF}
 .u142 .u-tag.today{background:linear-gradient(180deg,#FF9AD0,#D3408A);color:#fff}
 /* the screen */
 .u142 .d-scr{position:relative;flex:1;display:flex;gap:calc(14px*var(--k));min-width:0;min-height:0}
@@ -305,6 +326,35 @@ export function dailyCss() {
 .u142.d-res p{margin:0;font-size:max(13px,calc(16px*var(--k)))}.u142.d-res p b{color:#FFE58A}
 .u142.d-res .d-rnext{font-size:max(12px,calc(14px*var(--k)));color:#CFE8FF;font-weight:700}
 .u142.d-res .d-rgo{min-height:52px;min-width:180px;font-size:max(20px,calc(24px*var(--k)));margin-top:6px}
+/* ── u143 review 1 (D1) ── the active step dominates: taller, brighter, bigger words; the done and locked cards are compact and quiet;
+   the tries are a small dim note */
+.u142 .d-step.s-next{min-height:max(84px,calc(104px*var(--k)));padding:calc(8px*var(--k)) calc(12px*var(--k));z-index:1;background:linear-gradient(180deg,#FFFDF2,#F2DCA8)}
+.u142 .d-step.s-next .d-sline{font-size:max(15px,calc(18px*var(--k)))}
+.u142 .d-step.s-next .d-need{font-size:max(13px,calc(15px*var(--k)));opacity:1;-webkit-line-clamp:2}
+.u142 .d-step.s-next .d-gic.big{width:max(46px,calc(56px*var(--k)));height:max(46px,calc(56px*var(--k)));font-size:max(26px,calc(32px*var(--k)))}
+.u142 .d-step.s-done,.u142 .d-step.s-lock{min-height:max(54px,calc(62px*var(--k)));padding-top:calc(4px*var(--k));padding-bottom:calc(4px*var(--k))}
+.u142 .d-step.s-done .d-need,.u142 .d-step.s-lock .d-need{-webkit-line-clamp:1}
+.u142 .d-step.s-done .d-gic.big,.u142 .d-step.s-lock .d-gic.big{width:max(34px,calc(40px*var(--k)));height:max(34px,calc(40px*var(--k)));font-size:max(19px,calc(23px*var(--k)))}
+.u142 .d-step.s-lock{opacity:.78}
+.u142 .d-sbody small{font-size:max(10px,calc(11px*var(--k)));opacity:.55;font-weight:600}
+/* ── u143 review 1 (D2) ── an archive day: the ribbon, and the whole step column in a sepia-blue tint */
+.u142 .d-steps.arch{padding:calc(6px*var(--k)) calc(8px*var(--k));margin:calc(-6px*var(--k)) calc(-8px*var(--k)) 0;border-radius:calc(16px*var(--k));background:linear-gradient(180deg,rgba(120,150,190,.34),rgba(70,90,130,.3));box-shadow:inset 0 0 0 2px rgba(190,215,255,.45)}
+.u142 .d-steps.arch .d-step{background:linear-gradient(180deg,rgba(236,240,246,.97),rgba(196,206,222,.97))}
+.u142 .d-steps.arch .d-step.s-done{background:linear-gradient(180deg,#E6F4EA,#B6D4C0)}
+.u142 .d-steps.arch .d-step.s-next{background:linear-gradient(180deg,#F6F8FC,#CCD8EA)}
+.u142 .d-arch{display:inline-flex;align-items:center;padding:2px 12px;border-radius:10px;background:linear-gradient(180deg,#CFE2FF,#6E8FC4);color:#14284A;font:900 max(15px,calc(19px*var(--k))) "Frank Ruhl Libre","Heebo",serif;box-shadow:0 2px 0 #2E4A7A,0 3px 8px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.d-intro.arch{background:linear-gradient(180deg,rgba(78,108,160,.94),rgba(34,52,92,.94));box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 2px rgba(190,215,255,.7)}
+/* ── u143 review 1 (D3) ── the progress moment: the ✓ stamps, the star fills, the next card unlocks */
+.u142 .d-step.just .d-ok{animation:d-stamp .62s cubic-bezier(.2,1.6,.4,1) .3s both}
+@keyframes d-stamp{0%{transform:scale(2.8) rotate(-28deg);opacity:0}55%{transform:scale(.88) rotate(5deg);opacity:1}100%{transform:none;opacity:1}}
+.u142 .d-step.just{animation:d-justin .5s ease-out both}
+@keyframes d-justin{0%{filter:brightness(1.35)}100%{filter:none}}
+.u142 .d-dtitle .d-stars em.fill{display:inline-block;animation:d-starpop .8s cubic-bezier(.2,1.6,.4,1) .65s both}
+.u142 .d-step.unlock{animation:d-unlock .8s cubic-bezier(.3,1.4,.5,1) 1s both}
+@keyframes d-unlock{0%{filter:grayscale(1) brightness(.75);transform:scale(.95)}45%{filter:brightness(1.35);transform:scale(1.04)}100%{filter:none;transform:none}}
+.u142 .d-step.unlock:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;animation:d-shine .9s ease-out 1.05s both}
+@keyframes d-shine{from{background-position:130% 0}to{background-position:-40% 0}}
+@media (prefers-reduced-motion:reduce){.u142 .d-step.just,.u142 .d-step.just .d-ok,.u142 .d-step.unlock,.u142 .d-step.unlock:after,.u142 .d-dtitle .d-stars em.fill{animation:none}}
 `;
   document.head.appendChild(s);
 }

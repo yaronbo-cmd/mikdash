@@ -5,10 +5,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import Matter from '../src/games/vendor/matter.min.js';
 import { SHAPES, KEYS, orient, bag, sequence, rotsOf, CELL, BIG_CELL } from '../src/game/ulam/migdal/shapes.js';
-import { makeGame, playOut, gradeOf, scoreOf, hazOf, leftRange, turnedLeft, CALM_N, DAMP_AT, FORCE_AT } from '../src/game/ulam/migdal/model.js';
+import { makeGame, playOut, gradeOf, scoreOf, hazOf, leftRange, turnedLeft, perfectLine, CALM_N, DAMP_AT, FORCE_AT } from '../src/game/ulam/migdal/model.js';
 import { makeBot, candidates, features, tryPlace, lookOrder } from '../src/game/ulam/migdal/bot.js';
-import { rangeOf, RESCUE_OK } from '../tools/p143-migdal-calibrate.mjs';
-import { TABLE, LEVELS, CAL, goalsOf } from '../src/game/ulam/migdal/levels.js';
+import { rangeOf, RESCUE_OK, M_STEPS } from '../tools/p143-migdal-calibrate.mjs';
+import { TABLE, LEVELS, CAL, goalsOf, NO_TURN } from '../src/game/ulam/migdal/levels.js';
 import { MIGDAL, cardsFor } from '../src/game/ulam/migdal/index.js';
 
 const lvl = (o) => ({ n: 0, mode: 'survival', plat: 6, K: 99, lives: 3, haz: {}, wind: null, help: 0, bag: 7, seed: 1, ...o });
@@ -327,7 +327,11 @@ test('9. CAL: every level inside the lead\'s limits (K/H ±25% of the table, nev
     if (rescued) {
       assert.ok(T.mode !== 'race' && L.help > T.help && L.help <= T.help + 2, `level ${n}: help ${L.help} vs table ${T.help}`);
       assert.ok(new RegExp(`help ${T.help}→${L.help}`).test(note), `level ${n}: help change in the note`);
-      assert.ok(x >= Math.max(Math.round(v * 0.65), floor) && x <= hi, `level ${n}: K ${x} under −35% / the floor ${floor}`);
+      // ── u143 review 1 (T5) ── levels 27 and 30 only: K under the floor (hazards, wind and help kept) until the bot passes ≥ 35%
+      const t5 = /K lowered under the floor to \d+ \(build 143 review/.test(note);
+      assert.ok(!t5 || [27, 30].includes(n), `level ${n}: only 27 and 30 go under the floor`);
+      if (t5) assert.ok(c.rates.ok >= 0.35, `level ${n}: ok ${c.rates.ok} ≥ 0.35 after T5`);
+      assert.ok(t5 || (x >= Math.max(Math.round(v * 0.65), floor) && x <= hi), `level ${n}: K ${x} under −35% / the floor ${floor}`);
       if (x < lo) assert.equal(L.help, T.help + 2, `level ${n}: K under the ±25% range only with help +2`);
       continue;
     }
@@ -345,6 +349,42 @@ test('9. CAL: every level inside the lead\'s limits (K/H ±25% of the table, nev
       assert.ok(inBand || /outside the band/.test(note), `level ${n}: perfect ${c.rates.perfect} outside [${bl}, ${bh}] and not reported`);
     }
   }
+});
+// ── u143 review 1 (T4) ── a puzzle's "מושלם" = no stone fell AND the top ≤ L − M; M from the calibration, named in the goals
+test('9c. puzzle "מושלם" is an achievement: every puzzle level has M ∈ {0.5, 1, 1.5, 2}; the grade needs 3 hearts AND the top ≤ L − M; the goals name "קו המושלם"', () => {
+  for (const L of LEVELS) {
+    if (L.mode !== 'puzzle') { assert.equal(perfectLine(L), null); continue; }
+    assert.ok(M_STEPS.includes(L.M), `level ${L.n}: M ${L.M}`);
+    assert.equal(perfectLine(L), L.L - L.M);
+    assert.match(goalsOf(L).perfect, /קו המושלם/); assert.match(goalsOf(L).perfect, new RegExp(String(L.L - L.M)));
+    assert.match(CAL[L.n - 1].note, /perfect line M/);
+  }
+  const d = { mode: 'puzzle', L: 8, M: 1.5 };
+  assert.equal(gradeOf(d, { won: true, lives: 3, height: 6.5 }), 'perfect');
+  assert.equal(gradeOf(d, { won: true, lives: 3, height: 6.52 }), 'perfect', 'the same 0.02 of a cell as the line');
+  assert.equal(gradeOf(d, { won: true, lives: 3, height: 6.6 }), 'good', 'three hearts over the gold line: good');
+  assert.equal(gradeOf(d, { won: true, lives: 2, height: 3 }), 'good');
+  assert.equal(gradeOf(d, { won: true, lives: 1, height: 3 }), 'ok');
+  // in the real game: a low tower with three hearts is perfect, a tower between the gold line and the light line is good
+  const lo = makeGame(lvl({ mode: 'puzzle', plat: 6, L: 4, K: 1, M: 2 })); lo._place('I', 0, -48, 0); untilSettled(lo);
+  assert.equal(lo.status, 'won'); assert.equal(lo.grade(), 'perfect');
+  const hi = makeGame(lvl({ mode: 'puzzle', plat: 6, L: 4, K: 1, M: 2 })); hi._place('L', 0, -24, 0); untilSettled(hi);
+  assert.equal(hi.status, 'won'); assert.ok(hi.height > 2.02, `height ${hi.height}`); assert.equal(hi.grade(), 'good');
+});
+// ── u143 review 1 (T6) ── one new thing at a time: level 1 is drag and "הנח" only; turning (with its "חדש" card) from level 2
+test('9d. level 1 has no turning (the model refuses it, the bot never asks for it); level 2 brings the "סיבוב" card; no help on levels without it', () => {
+  assert.deepEqual([...NO_TURN], [1]); assert.equal(LEVELS[0].noTurn, true); assert.ok(!LEVELS[1].noTurn);
+  const g = makeGame(LEVELS[0]);
+  let turned = false; for (let k = 0; k < 7 && !turned; k++) { if (g.hang && g.hang.key !== 'O') turned = g.turnHang(); if (!turned) { g.drop(); untilSettled(g); } }
+  assert.equal(turned, false, 'no turn on level 1');
+  const p = playOut(makeGame(LEVELS[0]), makeBot(3));
+  assert.ok(p.log.filter((a) => a.drop).every((a) => a.drop.rot === 0), 'the bot drops every stone as it comes');
+  const g2 = makeGame(LEVELS[1]); while (g2.hang && g2.hang.key === 'O') { g2.drop(); untilSettled(g2); }
+  assert.equal(g2.turnHang(), true, 'level 2 turns');
+  assert.deepEqual(cardsFor(LEVELS[0], []).map((c) => c.id), ['migdal:race'], 'level 1: only the race card');
+  assert.deepEqual(cardsFor(LEVELS[1], ['migdal:race']).map((c) => c.id), ['migdal:turn'], 'level 2: the turning card');
+  assert.doesNotMatch(cardsFor(LEVELS[0], [])[0].text, /סובב/, 'the first card does not talk about turning');
+  for (const L of LEVELS.slice(0, 12)) assert.equal(L.help, 0);
 });
 test('9b. CAL is the model: the stored rates of levels 1 and 7 are measured again exactly (200 bot seeds)', () => {
   for (const n of [1, 7]) {
@@ -432,7 +472,7 @@ test('module: the contract (levels, goals, lock chain, "חדש" cards)', async (
   for (const r of rows) for (const k of ['ok', 'good', 'perfect']) assert.ok(typeof r.goals[k] === 'string' && r.goals[k].length > 4);
   assert.match(goalsOf(LEVELS[0]).ok, /דגל/);
   const c = cardsFor(LEVELS[29], ['migdal:survival']).map((x) => x.id);
-  assert.deepEqual(c, ['migdal:help', 'migdal:slip', 'migdal:heavy', 'migdal:big', 'migdal:lock', 'migdal:wind']);
+  assert.deepEqual(c, ['migdal:turn', 'migdal:help', 'migdal:slip', 'migdal:heavy', 'migdal:big', 'migdal:lock', 'migdal:wind']);
   const r = await MIGDAL.run({ root: null, level: 1 });
   assert.equal(r.quit, true); assert.equal(r.grade, null);
   const r2 = await MIGDAL.run({ root: {}, level: 99 });

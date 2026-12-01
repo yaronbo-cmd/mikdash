@@ -187,6 +187,8 @@ test('the 30 levels: the spec\'s goals, symmetric layouts, nothing overlaps, no 
   LEVELS.forEach((L, i) => {
     const j = i % 5, grp = Math.floor(i / 5);
     const want = [{ lines: lines[j] }, { marked: true }, { rocks: true }, { logs: true }, { lines: big[j], combo: K[j] }, { rocks: true, logs: true }][grp];
+    // ── u142 integ ── levels 16, 17 and 19 also ask for courses (the logs alone gave T 10 / 5 / 7: half a minute; the lead's call)
+    if (i + 1 === 16) want.lines = 4; if (i + 1 === 17 || i + 1 === 19) want.lines = 5;
     assert.deepEqual(L.goal, want, `level ${i + 1} goal`);
     if (grp === 1) assert.equal(L.pre.length, marked[j]);
     if (grp === 2) assert.equal(L.rocks.length, rocks[j]);
@@ -217,6 +219,12 @@ test('every level is solvable by the bot, and its stored seed and T are the cali
     assert.equal(LEVELS[i].T, c.T, `level ${i + 1} T`);
     assert.ok(c.rate >= 0.4);
   }
+});
+
+test('── u142 integ ── every one of the 30 levels has its own seed (no two share trays); levels 16–20 last at least 12 stones', () => {
+  const seeds = LEVELS.map((L) => L.seed);
+  assert.equal(new Set(seeds).size, 30, `shared seeds: ${seeds.filter((s, i) => seeds.indexOf(s) !== i).join(', ')}`);
+  for (let i = 15; i < 20; i++) assert.ok(LEVELS[i].T >= 12, `level ${i + 1}: T ${LEVELS[i].T}`);
 });
 
 test('the contract: GAZIT.levels() is the 30 levels plus endless', () => {

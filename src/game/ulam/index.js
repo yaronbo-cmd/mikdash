@@ -186,7 +186,7 @@ function fromHash() {
   const m = HASH.exec(location.hash || ''); if (!m) return false;
   if (running) return false;   // (a run is on: the link waits; the game owns the screen)
   const g = m[1] === 'ulam' ? null : m[1], n = m[2] ? +m[2] : null;
-  const level = g && n != null ? (g === 'otzar' ? `otzar:quarry:${n}` : n) : undefined;
+  const level = g && n != null ? (g === 'otzar' ? `otzar:quarry:${n}` : g === 'chafira' ? `s${n}` : n) : undefined;   // (chafira's sites are 's1'…'s8')
   if (root) closeHall();
   openHall({ game: g, level, direct: g });
   return true;

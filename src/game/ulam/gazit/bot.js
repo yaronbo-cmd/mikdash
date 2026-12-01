@@ -63,10 +63,13 @@ export function botRun(def, botSeed) {
 
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };   // (even count: the upper middle)
 
-/** calibrate a level row: from its seed upward, the first seed the bot wins at least 40% of 200 runs; T = the median */
+/** calibrate a level row: from its seed upward, the first seed the bot wins at least 40% of 200 runs; T = the median.
+ *  ── u142 integ ── a replaced seed steps by the row's own stride (row.seedStride: levels.js gives 30, the number of levels, and
+ *  level i starts at SEED0 + i), so the seeds of two levels never meet (levels 26–30 had all landed on 4234: the same trays). */
 export function calibrate(row, { runs = 200, maxTries = 40 } = {}) {
+  const stride = row.seedStride || 1;
   for (let t = 0; t < maxTries; t++) {
-    const seed = row.seed + t, def = { ...row, seed };
+    const seed = row.seed + t * stride, def = { ...row, seed };
     const won = [];
     for (let b = 1; b <= runs; b++) { const x = botRun(def, b); if (x.won) won.push(x.stones); }
     if (won.length >= 0.4 * runs) return { seed, T: median(won), rate: won.length / runs, tries: t + 1 };

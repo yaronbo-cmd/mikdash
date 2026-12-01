@@ -5,7 +5,7 @@
  * number of rocks or logs cannot be mirrored in kind: the occupied cells are symmetric, and the twin of an unpaired rock or log
  * is plain stone. In levels 6–10 every opening stone is a marked stone; elsewhere opening stones are plain.
  * seed and T come from tools/p142-gazit-calibrate.mjs (the greedy bot, 200 bot seeds, 10% second-best, median; a level the
- * bot wins under 40% moves to seed+1) — the block CAL below is written by that script (`--write`); never edit it by hand. */
+ * bot wins under 40% moves to seed+30, so no two levels share a seed) — the block CAL below is written by that script (`--write`); never edit it by hand. */
 
 const mir = (cells) => cells.flatMap(([r, c]) => [[r, c], [r, 7 - c]]);
 const mirLog = (logs) => logs.flatMap(([r, c]) => [[r, c], [r, 5 - c]]);
@@ -39,11 +39,12 @@ const BASE = [
   { pre: [[7, 4]], rocks: [...mir([[2, 1], [5, 2]]), [7, 3]], weights: MID, goal: { rocks: true } },
   { pre: mir([[7, 0]]), rocks: mir([[2, 3], [4, 1], [6, 2]]), weights: MID, goal: { rocks: true } },
   // 16–20: cedar logs 1×3, out only when their whole row clears; take them all out. The gaps a log row needs are capped by
-  // stones above or below, so only some stones can close them.
-  { pre: [...logTwin([4, 1]), ...mir([[3, 0]])], logs: [[4, 1]], weights: MID, goal: { logs: true } },
-  { pre: [...logTwin([6, 1]), ...logTwin([2, 4]), ...mir([[1, 0], [5, 0]])], logs: [[6, 1], [2, 4]], weights: MID, goal: { logs: true } },
+  // stones above or below, so only some stones can close them. ── u142 integ ── 16, 17 and 19 also ask for N courses: calibrated on
+  // the logs alone their T came out 10, 5 and 7 stones (half a minute of play); with the courses they last about a minute.
+  { pre: [...logTwin([4, 1]), ...mir([[3, 0]])], logs: [[4, 1]], weights: MID, goal: { lines: 4, logs: true } },
+  { pre: [...logTwin([6, 1]), ...logTwin([2, 4]), ...mir([[1, 0], [5, 0]])], logs: [[6, 1], [2, 4]], weights: MID, goal: { lines: 5, logs: true } },
   { pre: mir([[4, 0], [7, 1], [2, 2]]), logs: mirLog([[5, 1]]), weights: MID, goal: { logs: true } },
-  { pre: [...logTwin([2, 0]), ...mir([[5, 0], [1, 3], [3, 3]])], logs: [...mirLog([[6, 1]]), [2, 0]], weights: MID, goal: { logs: true } },
+  { pre: [...logTwin([2, 0]), ...mir([[5, 0], [1, 3], [3, 3]])], logs: [...mirLog([[6, 1]]), [2, 0]], weights: MID, goal: { lines: 5, logs: true } },
   { pre: [...logTwin([5, 1]), ...mir([[2, 3], [4, 0], [7, 2]])], logs: [...mirLog([[1, 0]]), [5, 1]], weights: MID, goal: { logs: true } },
   // 21–25: big shapes (5 in a line, 3×3), and the tray shows the next tray too; N courses, K of them in combos
   { pre: [], weights: BIG, goal: { lines: 10, combo: 2 }, showNext: true },
@@ -74,23 +75,23 @@ export const CAL = [
   { seed: 4211, T: 37 },   // 11
   { seed: 4212, T: 44 },   // 12
   { seed: 4213, T: 52 },   // 13
-  { seed: 4216, T: 48 },   // 14
-  { seed: 4216, T: 46 },   // 15
-  { seed: 4216, T: 10 },   // 16
-  { seed: 4217, T: 5 },   // 17
+  { seed: 4244, T: 46 },   // 14
+  { seed: 4245, T: 43 },   // 15
+  { seed: 4216, T: 13 },   // 16
+  { seed: 4217, T: 14 },   // 17
   { seed: 4218, T: 12 },   // 18
-  { seed: 4219, T: 7 },   // 19
+  { seed: 4219, T: 13 },   // 19
   { seed: 4220, T: 14 },   // 20
   { seed: 4221, T: 22 },   // 21
-  { seed: 4223, T: 31 },   // 22
-  { seed: 4226, T: 31 },   // 23
-  { seed: 4226, T: 34 },   // 24
-  { seed: 4252, T: 36 },   // 25
-  { seed: 4234, T: 52 },   // 26
-  { seed: 4234, T: 46 },   // 27
-  { seed: 4234, T: 52 },   // 28
-  { seed: 4234, T: 52 },   // 29
-  { seed: 4234, T: 52 },   // 30
+  { seed: 4252, T: 25 },   // 22
+  { seed: 4433, T: 32 },   // 23
+  { seed: 4494, T: 37 },   // 24
+  { seed: 4435, T: 40 },   // 25
+  { seed: 4256, T: 37 },   // 26
+  { seed: 4317, T: 33 },   // 27
+  { seed: 5368, T: 46 },   // 28
+  { seed: 4529, T: 47 },   // 29
+  { seed: 4740, T: 46 },   // 30
 ];
 // ── /CAL ──
 
@@ -100,7 +101,8 @@ export const LEVELS = BASE.map((b, i) => {
   return Object.freeze({ n: i + 1, seed: cal.seed, pre: b.pre || [], rocks: b.rocks || [], logs: b.logs || [], weights: b.weights, goal: b.goal, T: cal.T, showNext: !!b.showNext });
 });
 /** the row before calibration (seed SEED0+i), for the calibration script */
-export const baseRow = (i) => ({ ...LEVELS[i], seed: SEED0 + i, T: 99 });
+export const SEED_STRIDE = 30;   // ── u142 integ ── (a replaced seed steps by 30: level i only ever takes SEED0 + i + 30k — never another level's)
+export const baseRow = (i) => ({ ...LEVELS[i], seed: SEED0 + i, T: 99, seedStride: SEED_STRIDE });
 
 const GROUP = (n) => Math.ceil(n / 5);   // 1: lines · 2: marked · 3: rocks · 4: logs · 5: lines+combo · 6: rocks+logs
 export const groupOf = GROUP;

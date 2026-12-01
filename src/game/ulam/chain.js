@@ -23,16 +23,55 @@ const STAMP = { fail: ['כמעט!', 'fail'], ok: ['רגיל', 'silver'], good: [
  */
 export async function playChain(o) {
   const rc = o.rc || {}, grade = (o.result && o.result.grade) || 'fail';
-  const base = B.summary({
-    game: 'ulam:' + o.game.id, title: o.game.title + (o.levelTitle ? ' · ' + o.levelTitle : ''), stars: gi(grade), pts: rc.pts | 0, perfect: grade === 'perfect',
-    best: o.best || '', next: 'לשלב הבא', noNext: !o.hasNext,
-    rows: [
-      { label: 'כתרים', value: rc.crowns ? `+${rc.crowns} · ${RANKS[o.after.rank].he} ${o.after.crowns}` : `${RANKS[o.after.rank].he} ${o.after.crowns}`, gold: !!rc.crowns },
-      { label: 'דרך הכתרים', value: `${fmt(o.after.road)} / ${fmt(o.roadNext.next)}${rc.road && rc.road.reached && rc.road.reached.length ? ' · פרס מחכה לך' : ''}`, gold: !!(rc.road && rc.road.reached && rc.road.reached.length) },
-    ],
-  });
-  if (base) { try { const r = await base; return r === 'again' || r === 'next' ? r : 'home'; } catch (e) { /* our own chain */ } }
+  if (B.baseUp()) {
+    // the hall's own full-screen moments still play first: "מושלם!" (§1.3 step 1) and "שיא חדש!" (§2.1); then the base's summary
+    if (grade === 'perfect' || rc.newRecord) await celebrate(o, rc, grade);
+    const rows = [];   // (the base escapes its values: a left-to-right isolate keeps "110 / 200" from reading "200 / 110" in RTL)
+    if (rc.afterSix) rows.push({ label: 'קיבלת את כל הפרסים של היום. ממשיכים לשיא!', value: o.best || '', gold: true });
+    rows.push({ label: 'כתרים', value: rc.crowns ? `+${rc.crowns} · ${RANKS[o.after.rank].he} ${o.after.crowns}` : `${RANKS[o.after.rank].he} ${o.after.crowns}`, gold: !!rc.crowns });
+    rows.push({ label: 'דרך הכתרים', value: `\u2066${fmt(o.after.road)} / ${fmt(o.roadNext.next)}\u2069${rc.road && rc.road.reached && rc.road.reached.length ? ' · פרס מחכה לך' : ''}`, gold: !!(rc.road && rc.road.reached && rc.road.reached.length) });
+    if (o.before.rank !== o.after.rank) rows.push({ label: `עלית ל${RANKS[o.after.rank].he}!`, value: '⬆', gold: true });
+    if (rc.crown && rc.crown.atara) rows.push({ label: 'עטרה! המונה מתחיל מחדש', value: `×${o.after.atara}`, gold: true });
+    if (rc.newRecord) rows.push({ label: 'שיא חדש!', value: fmt(rc.record), gold: true });
+    if (rc.pick) rows.push({ label: 'מכוש לחפירה', value: '+1', gold: true });
+    for (const p of o.prizes || []) rows.push({ label: p.he, value: '✦', gold: true });
+    const base = B.summary({
+      game: 'ulam:' + o.game.id, title: o.game.title + (o.levelTitle ? ' · ' + o.levelTitle : ''), stars: gi(grade), pts: rc.pts | 0, perfect: grade === 'perfect',
+      best: o.best || '', next: 'לשלב הבא', noNext: !o.hasNext, rows,
+    });
+    if (base) { try { const r = await base; return r === 'again' || r === 'next' ? r : 'home'; } catch (e) { /* our own chain */ } }
+  }
   return ownChain(o, rc, grade);
+}
+
+/** the full-screen "מושלם!" (a white-gold flash, rays, sparks, a small shake, the trumpets) and "שיא חדש!" before the base's summary;
+ *  a tap skips it */
+function celebrate(o, rc, grade) {
+  css();
+  return new Promise((resolve) => {
+    const host = o.host, sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
+    const L = el('div', `u-chain u-screen u-cele${grade === 'perfect' ? ' perfect' : ''}`); host.appendChild(L);
+    const fx = fxLayer(L);
+    let skipped = false, ended = false;
+    const end = () => { if (ended) return; ended = true; fx.destroy(); L.classList.add('out'); setTimeout(() => L.remove(), 180); resolve(); };
+    L.addEventListener('pointerdown', () => { skipped = true; end(); });
+    const wait = (ms) => (skipped ? Promise.resolve() : sleep(ms));
+    L.appendChild(el('div', 'u-chead', `<div class="u-cgame">${esc(o.game.title)}${o.levelTitle ? ' · ' + esc(o.levelTitle) : ''}</div>`));
+    (async () => {
+      if (grade === 'perfect') {
+        const stamp = el('div', 'u-stamp perf', `<span>${STAMP.perfect[0]}</span>`); L.appendChild(stamp);
+        sfx('fanfare'); await wait(60); stamp.classList.add('on');
+        const fl = el('div', 'u-flash'); L.appendChild(fl); setTimeout(() => fl.remove(), 800);
+        fx.rays(true); const [x, y] = center(stamp); fx.burst(x, y, { n: 70, v: 9, s: 7, life: 1.6 });
+        setTimeout(() => !skipped && fx.burst(x - 120, y + 20, { n: 30 }), 250); setTimeout(() => !skipped && fx.burst(x + 120, y + 20, { n: 30 }), 420);
+        L.classList.add('u-shake'); haptic(60); await wait(1100); L.classList.remove('u-shake'); await wait(REDUCED ? 100 : 500);
+      }
+      if (rc.newRecord && !skipped) {
+        const f = el('div', 'u-bigrec', '<span>שיא חדש!</span>'); L.appendChild(f); fx.rays(true); const [x, y] = center(f); fx.burst(x, y, { n: 60, v: 8 }); sfx('fanfare'); await wait(1300); f.remove();
+      }
+      end();
+    })();
+  });
 }
 
 function ownChain(o, rc, grade) {

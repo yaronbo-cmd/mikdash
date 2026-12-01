@@ -1,5 +1,5 @@
 // ── u142 ── tools/p142-gazit-calibrate.mjs — calibrates T (and the seed) of the 30 levels of "נדבכי גזית" with the greedy bot
-// (spec v4 §4.2): 200 bot seeds, 10% second-best, T = the median; a level the bot wins under 40% moves to seed+1.
+// (spec v4 §4.2): 200 bot seeds, 10% second-best, T = the median; a level the bot wins under 40% moves to seed+30 (the per-level stride: no two levels share a seed).
 //   node tools/p142-gazit-calibrate.mjs            print the table
 //   node tools/p142-gazit-calibrate.mjs --write    and write the CAL block into src/game/ulam/gazit/levels.js
 //   node tools/p142-gazit-calibrate.mjs 1 8 17     only those levels (printing only)

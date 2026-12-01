@@ -10,6 +10,7 @@
  * memory and the points in a counter, so the hall still runs.
  * ──────────────────────────────────────────────────────────────────────────── */
 import { BASE } from '../base141/api.js';
+import { DICE } from './kit.js';
 
 let host = { game: () => null };
 const mem = { G: { score: 0 }, pts: 0 };
@@ -38,7 +39,19 @@ export function purse() {
 /** the base's resource bar inside `el` when the base runs → { update, destroy } | null (then the hall draws its own) */
 export function purseBar(el) { if (!baseUp()) return null; try { return BASE.purseBar(el, { compact: true }); } catch (e) { return null; } }
 /** the base's end screen, when the base runs → Promise<'again'|'next'|'home'> | null */
-export function summary(o) { if (!baseUp()) return null; try { return BASE.summary(o); } catch (e) { return null; } }
+export function summary(o) {
+  if (!baseUp()) return null;
+  try {
+    const p = BASE.summary(o);
+    // the base's layers sit at z-index 80 and the hall at 9000: the summary (made synchronously by the call) is lifted over the hall,
+    // and so are the dinars it flies to the bar (.b41-fly)
+    liftCss(); document.body.classList.add('u142-sum');
+    const all = document.querySelectorAll('.b41.b41-sumL'), e = all[all.length - 1]; if (e) e.style.zIndex = '9600';
+    return Promise.resolve(p).finally(() => document.body.classList.remove('u142-sum'));
+  } catch (e) { document.body.classList.remove('u142-sum'); return null; }
+}
+let lifted = false;
+function liftCss() { if (lifted) return; lifted = true; const s = document.createElement('style'); s.textContent = 'body.u142-sum .b41-fly,body.u142-sum .b41-cer{z-index:9700!important}'; document.head.appendChild(s); }
 /** an item prize: to the collection when the base runs, else owed (G.ulam.owed) → true when handed now */
 export function grant(u, item) {
   if (baseUp()) { try { if (BASE.grantItem(item.id, item.from || 'ulam')) return true; } catch (e) { /* owed */ } }
@@ -52,7 +65,7 @@ export function flushOwed(u) {
   return n;
 }
 /** the "משחקים" button on the base's home screen (§0.1 table) */
-export function homeSlot(onTap, badge) { try { return BASE.homeSlot('games', { label: 'משחקים', icon: 'dice', side: 'right', badge, onTap }); } catch (e) { return false; } }
+export function homeSlot(onTap, badge) { try { return BASE.homeSlot('games', { label: 'משחקים', icon: DICE(40).replace('<svg ', '<svg class="b41-ico" '), side: 'right', badge, onTap }); } catch (e) { return false; } }   // (the icon is markup: the base draws o.icon as is)
 /** is the kohen inside a work minigame / a modal of the game (the button hides; §1.1) */
 export function busy() {
   const g = gameOf(); if (!g) return false;

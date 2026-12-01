@@ -88,7 +88,7 @@ function card(H, id, k) {
     c.appendChild(el('div', 'u-soon', 'בקרוב'));
   } else {
     const need = M.OPEN_AT[id], have = M.roadTotal(u);
-    c.appendChild(el('div', 'u-lock', `${LOCK(34)}<b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small>${fmt(have)} / ${fmt(need)}</small>`));
+    c.appendChild(el('div', 'u-lock', `${LOCK(34)}<b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small><bdi dir="ltr">${fmt(have)} / ${fmt(need)}</bdi></small>`));   // (── u142 integ ── bdi: in RTL "100 / 200" read as "200 / 100")
   }
   c.addEventListener('click', () => {
     if (open) { H.sfx('card'); H.openGame(id, c); return; }
@@ -292,11 +292,19 @@ export function hallCss() {
 .u142 .u-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:9px;font-size:calc(12px*var(--k));font-weight:900;box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-3deg)}
 .u142 .u-tag.new{background:linear-gradient(180deg,#9AF07A,#3AA02A);color:#fff}.u142 .u-tag.goal{background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304}
 .u142 .u-tag.pick{background:linear-gradient(180deg,#FFFFFF,#C9CED6);color:#2A2F38}.u142 .u-tag.hard{background:#5A4A3A;color:#fff}
-.u142 .u-card.locked,.u142 .u-card.soon{background:linear-gradient(180deg,#3A3046,#191422);border-color:rgba(160,140,190,.45)}
-.u142 .u-card.locked .u-art,.u142 .u-card.soon .u-art{filter:brightness(.32) saturate(0) contrast(1.5) sepia(.4) hue-rotate(220deg)}
-.u142 .u-card.locked .u-cname,.u142 .u-card.soon .u-cname{color:#B8AECB}
-.u142 .u-lock{position:absolute;inset:calc(8px*var(--k)) calc(8px*var(--k)) auto;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:calc(14px*var(--k))}
-.u142 .u-lock .u-rbar{width:80%;flex:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}.u142 .u-lock small{opacity:.8}
+/* ── u142 integ ── a locked card: the game's OWN card, drawn, in a dark desaturated silhouette (its tint kept, dimmed), the lock over it
+   (was a flat black box: brightness .32 + contrast 1.5 crushed the art to black) */
+.u142 .u-card.soon{background:linear-gradient(180deg,#3A3046,#191422);border-color:rgba(160,140,190,.45)}
+.u142 .u-card.soon .u-art{filter:brightness(.32) saturate(0) contrast(1.5) sepia(.4) hue-rotate(220deg)}
+.u142 .u-card.locked{background:linear-gradient(180deg,var(--t1),var(--t2));border-color:rgba(200,190,220,.5);box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45)}
+.u142 .u-card.locked:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(26,20,40,.55),rgba(14,10,22,.72));pointer-events:none}
+.u142 .u-card.locked .u-art{filter:grayscale(.85) brightness(.62) contrast(1.05) sepia(.25) hue-rotate(200deg)}
+.u142 .u-card.locked .u-art:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(20,14,32,.15),rgba(20,14,32,.6) 75%);pointer-events:none}
+.u142 .u-card.locked .u-cname,.u142 .u-card.soon .u-cname{color:#D8D0E6;position:relative}
+.u142 .u-lock{position:absolute;inset:calc(8px*var(--k)) calc(8px*var(--k)) auto;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:calc(14px*var(--k));z-index:2}
+.u142 .u-lock>b{padding:2px 10px;border-radius:10px;background:rgba(14,10,22,.62);text-shadow:0 1px 2px #000}
+.u142 .u-lock svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))}
+.u142 .u-lock .u-rbar{width:80%;flex:none;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35)}.u142 .u-lock small{opacity:.95;padding:0 8px;border-radius:8px;background:rgba(14,10,22,.55)}
 .u142 .u-lock.flash .u-rbar{animation:u-glow .7s}
 @keyframes u-glow{0%,100%{box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}40%{box-shadow:0 0 0 3px #FFD45A,0 0 18px #FFC83A}}
 .u142 .u-soon{position:absolute;inset:calc(8px*var(--k)) calc(8px*var(--k)) auto;height:62%;display:grid;place-items:center;font:900 calc(26px*var(--k)) "Frank Ruhl Libre","Heebo",serif;color:#D9C8F2;text-shadow:0 0 14px rgba(170,140,240,.7);letter-spacing:2px}

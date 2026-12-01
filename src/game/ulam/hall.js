@@ -1,0 +1,409 @@
+/* ── u142 ── ulam/hall.js — the hall's screens (spec §1.2, copied from Brawl Stars' events screen; motion as the base spec §10):
+ *  · the HALL: the mountain at sunset, blurred, behind; it slides in (0.25 s); back = the arrow at the top left.
+ *    The top row: on the right my kohen in a circle with his title; in the middle the CROWN ROAD's bar (a crown, the number, the bar to
+ *    the next prize; a tap opens the road); on the left the points and dinars and under them "היום: ●●●○○○".
+ *    The row of big cards (horizontal scroll, 3 seen), in the fixed order: לוח האוצר · נדבכי גזית · חבל המידה · החפירה · אתגר היום.
+ *    An open game's card is full and alive (its own drawing moving a little, its name, my rank badge and crowns "כסף 240", a tag:
+ *    "חדש", "יעד היום", "מכושים: 3"); a game not yet open is a dark silhouette with a lock, "נפתח ב־100 כתרים" and a bar (a tap shakes
+ *    it and shows the bar, never enters); אתגר היום: a silhouette with "בקרוב", no lock, no bar.
+ *    "כל המשחקים" at the bottom left: the catalog of 16 tiles (the 4 of this build open or locked, 12 "בקרוב").
+ *  · the GAME SCREEN: the card grows to full screen (0.3 s): the level choice, the goal, the three lines רגיל / טוב / מושלם and the big
+ *    yellow "שחק" (otzar draws its own winding map: otzar.js screen()).
+ *  · the CROWN ROAD: the fixed table to 2,000, a prize every 100, collected by a touch (it shakes, opens, shows what it is).
+ * Every button springs; small motion 100–150 ms, screens 180–260 ms, a prize 500–900 ms with "דלג".
+ * ──────────────────────────────────────────────────────────────────────────── */
+import { el, btn, esc, fmt, sleep, fxLayer, center, rankBadge, CROWN, LOCK, PICK, KOHEN, REDUCED } from './kit.js';
+import * as M from './model.js';
+import { goalLines } from './otzar.js';
+
+export const ORDER = ['otzar', 'gazit', 'chevel', 'chafira', 'daily'];
+export const FUTURE = ['קלע המחצבה', 'מגדל הנדבכים', 'אתגר היום', 'ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
+const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'] };
+
+/** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
+export function backdrop(host) {
+  const wrap = el('div', 'u-bg'); const c = el('canvas'); wrap.appendChild(c); host.appendChild(wrap);
+  const paint = () => {
+    const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1); c.width = W * dpr; c.height = H * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#6A3478'); sky.addColorStop(0.22, '#C4527E'); sky.addColorStop(0.48, '#F5964A'); sky.addColorStop(0.66, '#FFD27A'); sky.addColorStop(1, '#C2763A'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    const sun = g.createRadialGradient(W * 0.38, H * 0.66, 4, W * 0.38, H * 0.66, H * 0.5); sun.addColorStop(0, 'rgba(255,250,210,1)'); sun.addColorStop(0.12, 'rgba(255,226,140,.9)'); sun.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = sun; g.fillRect(0, 0, W, H);
+    const hill = (y0, amp, f, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 10) g.lineTo(x, y0 + Math.sin(x / W * f + 1) * amp + Math.sin(x / 37) * amp * 0.12); g.lineTo(W, H); g.fill(); };
+    hill(H * 0.6, H * 0.05, 5, 'rgba(170,86,92,.55)'); hill(H * 0.7, H * 0.06, 3.3, 'rgba(130,60,56,.75)');
+    // the Mount and the House on it (a silhouette)
+    g.fillStyle = 'rgba(96,42,34,.92)'; g.beginPath(); g.moveTo(W * 0.3, H); g.lineTo(W * 0.42, H * 0.7); g.lineTo(W * 0.78, H * 0.7); g.lineTo(W * 0.92, H); g.fill();
+    g.fillRect(W * 0.46, H * 0.62, W * 0.28, H * 0.08); g.fillRect(W * 0.53, H * 0.5, W * 0.12, H * 0.12); g.fillRect(W * 0.555, H * 0.44, W * 0.07, H * 0.06);
+    g.fillStyle = 'rgba(255,200,110,.5)'; for (let i = 0; i < 6; i++) g.fillRect(W * (0.48 + i * 0.042), H * 0.645, 3, 6);
+    hill(H * 0.88, H * 0.03, 6, 'rgba(84,40,26,.95)');
+  };
+  paint(); addEventListener('resize', paint);
+  for (let i = 0; i < (REDUCED ? 0 : 14); i++) { const m = el('i', 'u-mote'); m.style.left = (i * 37 % 100) + '%'; m.style.animationDelay = (-i * 1.3) + 's'; m.style.animationDuration = (9 + (i % 5) * 2) + 's'; wrap.appendChild(m); }
+  return { destroy() { removeEventListener('resize', paint); wrap.remove(); } };
+}
+
+/** the top row (my kohen · the crown road · the purse and the day's six) → { el, update() } */
+export function topRow(H) {
+  const row = el('div', 'u-top');
+  const me = el('div', 'u-me', `<span class="u-avatar">${KOHEN(48)}</span><div><b>${esc(H.name())}</b><small>${esc(H.title())}</small></div>`);
+  const road = btn('u-roadbar u-dark', '', () => H.openRoad(), { sfx: H.sfx, id: 'road', label: 'דרך הכתרים' });
+  const purse = el('div', 'u-purse');
+  const back = btn('u-back u-dark', '<span>➜</span>', () => H.back(), { sfx: H.sfx, id: 'back', label: 'חזרה' });
+  row.append(me, road, purse, back);
+  const mount = H.purseBar && H.purseBar(purse);
+  const update = () => {
+    const u = H.u(), rn = M.roadNext(u), dot = M.roadUnclaimed(u).length > 0;
+    road.innerHTML = `${CROWN(26)}<b class="u-rn">${fmt(rn.total)}</b><span class="u-rbar"><i style="width:${Math.round(rn.frac * 100)}%"></i></span><small>${rn.item ? `${esc(rn.item.he)} ב־${fmt(rn.next)}` : 'הדרך הושלמה'}</small>${dot ? '<span class="u-dot"></span>' : ''}`;
+    if (!mount) { const p = H.purse(); purse.innerHTML = `<div class="u-pline"><span class="u-coin">◉</span><b>${fmt(p.points)}</b><span class="u-coin d">◎</span><b>${fmt(p.dinars)}</b></div>`; }
+    let day = purse.querySelector('.u-today'); if (!day) { day = el('div', 'u-today'); purse.appendChild(day); }
+    day.innerHTML = `היום: <span>${M.dayDots(u).split('').map((c) => `<i class="${c === '●' ? 'on' : ''}">${c}</i>`).join('')}</span>`;
+  };
+  update();
+  return { el: row, update, road, purse };
+}
+
+/** one big card → element */
+function card(H, id, k) {
+  const u = H.u(), mod = H.reg[id], tint = TINT[id] || TINT.daily;
+  const soon = id === 'daily' || !mod;
+  const open = !soon && (M.isOpen(u, id) || H.direct === id);
+  const c = el('div', `u-card g-${id}${open ? ' open' : soon ? ' soon' : ' locked'}`, null, { 'data-g': id, role: 'button', tabindex: '0', 'aria-label': (mod && mod.title) || M.GAME_HE[id] || 'אתגר היום' });
+  c.style.setProperty('--t1', tint[0]); c.style.setProperty('--t2', tint[1]);
+  c.style.animationDelay = (k * 60) + 'ms';
+  const art = el('div', 'u-art'); c.appendChild(art);
+  const title = (mod && mod.title) || M.GAME_HE[id] || 'אתגר היום';
+  let live = null;
+  if (open || (!soon && !open)) {
+    requestAnimationFrame(() => { try { live = mod.card({ el: art, w: art.clientWidth || 200, h: art.clientHeight || 120, picks: u.picks, ulam: u }); } catch (e) { console.warn('[ulam] card', id, e && e.message); } });
+  }
+  c.appendChild(el('div', 'u-cname', esc(title)));
+  if (open) {
+    const r = M.cardRank(u, id), tags = [];
+    const played = u.best[id] && Object.keys(u.best[id]).length;
+    if (!played) tags.push('<span class="u-tag new">חדש</span>');
+    if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
+    if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
+    c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
+    if (tags.length) c.appendChild(el('div', 'u-tags', tags.join('')));
+    if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) c.appendChild(el('span', 'u-dot'));
+  } else if (soon) {
+    c.appendChild(el('div', 'u-soon', 'בקרוב'));
+  } else {
+    const need = M.OPEN_AT[id], have = M.roadTotal(u);
+    c.appendChild(el('div', 'u-lock', `${LOCK(34)}<b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small>${fmt(have)} / ${fmt(need)}</small>`));
+  }
+  c.addEventListener('click', () => {
+    if (open) { H.sfx('card'); H.openGame(id, c); return; }
+    H.sfx('ui'); c.classList.remove('u-shake'); void c.offsetWidth; c.classList.add('u-shake'); H.haptic(15);
+    const l = c.querySelector('.u-lock'); if (l) { l.classList.remove('flash'); void l.offsetWidth; l.classList.add('flash'); }
+  });
+  spring(c);
+  c._destroy = () => { try { if (live && live.destroy) live.destroy(); } catch (e) { /* */ } };
+  return c;
+}
+function spring(e) {
+  e.addEventListener('pointerdown', () => { e.classList.remove('u-pop'); e.classList.add('u-press'); });
+  const up = () => { if (!e.classList.contains('u-press')) return; e.classList.remove('u-press'); void e.offsetWidth; e.classList.add('u-pop'); };
+  e.addEventListener('pointerup', up); e.addEventListener('pointerleave', () => e.classList.remove('u-press'));
+}
+
+/** the hall screen → { el, update, destroy } */
+export function hallScreen(H) {
+  const s = el('div', 'u-hall u-screen u-in-r');
+  const top = topRow(H); s.appendChild(top.el);
+  const row = el('div', 'u-cards'); s.appendChild(row);
+  const cards = ORDER.map((id, k) => card(H, id, k)); row.append(...cards);
+  const bottom = el('div', 'u-bottom');
+  const all = btn('u-stone u-all', `<span class="u-grid4"><i></i><i></i><i></i><i></i></span>כל המשחקים`, () => H.openCatalog(), { sfx: H.sfx, id: 'all' });
+  bottom.append(el('div', 'u-hint', H.hint ? esc(H.hint) : ''), all);
+  s.appendChild(bottom);
+  // the row starts at the right edge (RTL) and scrolls by a touch drag or the wheel
+  row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { row.scrollLeft -= e.deltaY; e.preventDefault(); } }, { passive: false });
+  return { el: s, top, update: () => top.update(), destroy() { for (const c of cards) c._destroy(); s.remove(); } };
+}
+
+/** the catalog of 16 tiles → { el, destroy } */
+export function catalogScreen(H) {
+  const s = el('div', 'u-cat u-screen u-in-r');
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, `${4} בבניית האולם · ${FUTURE.length} בבניות הבאות`));
+  const grid = el('div', 'u-catgrid');
+  const u = H.u();
+  for (const id of ['otzar', 'gazit', 'chevel', 'chafira']) {
+    const mod = H.reg[id], open = !!mod && (M.isOpen(u, id) || H.direct === id);
+    const t = btn(`u-tile g-${id}${open ? ' open' : ' locked'}`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
+    grid.appendChild(t);
+  }
+  FUTURE.forEach((n, i) => grid.appendChild(el('div', 'u-tile soon', `<span class="u-tart"></span><b>${esc(n)}</b><small>בקרוב</small>`, { style: `animation-delay:${(i + 4) * 30}ms` })));
+  s.append(head, grid);
+  return { el: s, destroy() { s.remove(); } };
+}
+
+/** the game screen (the card grown to full screen): levels, the goal, the three lines, "שחק" → { el, destroy } */
+export function gameScreen(H, id, opts = {}) {
+  const mod = H.reg[id], u = H.u(), tint = TINT[id] || TINT.daily;
+  const s = el('div', `u-game u-screen g-${id}`); s.style.setProperty('--t1', tint[0]); s.style.setProperty('--t2', tint[1]);
+  const r = M.cardRank(u, id);
+  const head = el('div', 'u-shead');
+  head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, esc(mod.title)),
+    el('div', 'u-grank', `${rankBadge(r.i, 34, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b><small>${CROWN(14)} עוד ${Math.max(0, r.next - r.crowns)} ל${esc(r.nextHe)}</small></span>`));
+  if (id === 'chafira') head.appendChild(el('div', 'u-picks', `${PICK(18)} <b>${u.picks}</b> מכושים`));
+  s.appendChild(head);
+  const body = el('div', 'u-gbody'); s.appendChild(body);
+  let sub = null;
+  if (typeof mod.screen === 'function') {
+    sub = mod.screen({ host: body, best: u.best[id] || {}, onPlay: (lv) => H.play(id, lv), sfx: H.sfx, focus: opts.level, direct: H.direct === id });
+  } else {
+    let rows = [];
+    try { rows = mod.levels(levelsCtx(u, id)) || []; } catch (e) { console.warn('[ulam] levels', id, e && e.message); }
+    const list = el('div', 'u-levels'), side = el('div', 'u-side u-dark');
+    body.append(list, side);
+    const best = u.best[id] || {};
+    let first = null; const chips = [];
+    rows.forEach((L, i) => {
+      const key = String(L.id), b = best[key], endless = key === 'endless', practice = key === 'practice';
+      const locked = !!L.locked && H.direct !== id;
+      const ch = btn(`u-lv${locked ? ' locked' : ''}${endless ? ' endless' : ''}${practice ? ' practice' : ''}${b && M.gi(b) >= 1 ? ' done' : ''}`, endless ? `<b>∞</b><small>אינסופי</small>` : practice ? `<b>✎</b><small>אימון</small>` : `<b>${esc(L.short || (typeof L.id === 'number' ? L.id : i + 1))}</b><span class="u-nst">${[1, 2, 3].map((q) => `<em class="${q <= M.gi(b) ? 'on' : ''}">★</em>`).join('')}</span>${locked ? `<i class="u-nlock">${LOCK(12)}</i>` : ''}`, () => {
+        if (locked) { ch.classList.remove('u-shake'); void ch.offsetWidth; ch.classList.add('u-shake'); return; }
+        pick(L, ch);
+      }, { sfx: H.sfx, id: 'lv-' + key, label: L.title });
+      list.appendChild(ch);
+      chips.push({ ch, L, key, locked, done: !!(b && M.gi(b) >= 1) });
+    });
+    const want = chips.find((x) => opts.level != null && x.key === String(opts.level)) || chips.find((x) => !x.locked && !x.done && x.key !== 'practice') || chips.find((x) => !x.locked);
+    if (want) { first = want.ch; first._L = want.L; }
+    function pick(L, ch) {
+      for (const x of list.querySelectorAll('.sel')) x.classList.remove('sel'); ch.classList.add('sel');
+      side.innerHTML = '';
+      const key = String(L.id), endless = key === 'endless';
+      let goals = L.goals || {};
+      if (endless) { const t = M.endlessTarget(u, id); goals = { ok: `לנקות ${Math.ceil(t * 0.6)} נדבכים במשחק אחד`, good: `יעד היום: לנקות ${t} נדבכים במשחק אחד`, perfect: `לנקות ${Math.ceil(t * 1.3)} נדבכים במשחק אחד` }; }
+      side.appendChild(el('div', 'u-sidet', `${esc(L.title || '')}${endless ? ` <span class="u-tag goal">יעד היום: ${M.endlessTarget(u, id)}</span>` : ''}`));
+      if (endless) { const e = u.endless[id]; side.appendChild(el('div', 'u-rec', `השיא שלך: <b>${fmt(e ? e.record : 0)}</b>`)); }
+      side.appendChild(goalLines(goals, endless ? (u.endless[id] && u.endless[id].dayPaid) : (u.best[id] || {})[key]));
+      const need = id === 'chafira' && H.needsPick && H.needsPick(key);
+      if (need && u.picks <= 0 && key !== 'practice') {
+        side.appendChild(el('div', 'u-nopick', `${PICK(18)} אין מכושים — מכוש בא מכל משחקון עבודה, ומ"מושלם" באחד המשחקים`));
+        const pr = rows.find((x) => String(x.id) === 'practice');
+        if (pr) side.appendChild(btn('u-tek u-play', 'אימון', () => H.play(id, pr.id), { sfx: H.sfx, id: 'practice' }));
+      } else {
+        side.appendChild(btn('u-yellow u-play', need ? `שחק <small>(${PICK(16)} מכוש אחד)</small>` : 'שחק', () => H.play(id, L.id), { sfx: H.sfx, id: 'play' }));
+      }
+      side.classList.remove('u-pop'); void side.offsetWidth; side.classList.add('u-pop');
+    }
+    if (first) setTimeout(() => { pick(first._L, first); first.scrollIntoView && first.scrollIntoView({ block: 'nearest', inline: 'center' }); }, 0);
+  }
+  return { el: s, destroy() { try { if (sub && sub.destroy) sub.destroy(); } catch (e) { /* */ } s.remove(); } };
+}
+/** what a game's levels() is given: every G.ulam field, plus ulam and best (each coder's contract note) */
+export const levelsCtx = (u, id) => ({ ...u, ulam: u, best: u.best[id] || {} });
+
+/** the crown road (Trophy Road): every 100 to 2,000 → { el, destroy } */
+export function roadScreen(H) {
+  const u = H.u(), s = el('div', 'u-roadscr u-screen u-in-r');
+  const fx = fxLayer(s);
+  const t = M.roadTotal(u);
+  const head = el('div', 'u-shead');
+  head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, `${CROWN(26)} דרך הכתרים`), el('small', null, `${fmt(t)} כתרים · כל הכתרים מכל המשחקים ומהבנייה (${fmt(u.bniya.c)})`));
+  const track = el('div', 'u-track'), inner = el('div', 'u-tinner');
+  track.appendChild(inner);
+  const STEP = 120, W = STEP * (M.ROAD.length + 1);
+  inner.style.width = `calc(${W + 60}px * var(--k))`;
+  inner.appendChild(el('div', 'u-tline', `<i style="width:calc(${Math.min(M.ROAD_MAX, t) / 100 * STEP + 40}px * var(--k))"></i>`));
+  const ICON = { game: '🎲', points: '◉', pick: PICK(28), item: '✦' };
+  for (const r of M.ROAD) {
+    const got = u.road.claimed.includes('r:' + r.at), reach = t >= r.at;
+    const n = el('div', `u-rnode ${got ? 'got' : reach ? 'ready' : 'future'} k-${r.kind}`);
+    n.style.right = `calc(${(r.at / 100) * STEP + 40}px * var(--k))`;
+    const box = btn('u-prize', `<span class="u-pic">${r.kind === 'game' ? `<b>${esc(M.GAME_HE[r.game])}</b>` : ICON[r.kind]}</span>${got ? '<i class="u-ok">✓</i>' : ''}`, async () => {
+      if (!reach) { box.classList.remove('u-shake'); void box.offsetWidth; box.classList.add('u-shake'); return; }
+      if (got || n.classList.contains('got')) return;
+      // the prize shakes, opens, and shows what it is (500–900 ms), then it is collected
+      box.classList.add('opening'); H.haptic(20); H.sfx('ui');
+      await sleep(520);
+      const p = H.claim(r.at); if (!p) return;
+      n.classList.remove('ready'); n.classList.add('got'); box.classList.remove('opening'); box.classList.add('opened');
+      box.insertAdjacentHTML('beforeend', '<i class="u-ok">✓</i>');
+      const [x, y] = center(box); fx.burst(x, y, { n: 40, v: 7 }); H.sfx('fanfare'); H.haptic(40);
+      const msg = el('div', 'u-claimed', `<b>${esc(p.he)}</b>${p.kind === 'game' ? '<small>המשחק פתוח באולם!</small>' : p.kind === 'item' ? '<small>נשמר לאוסף, לשונית "אותות"</small>' : ''}`); s.appendChild(msg); setTimeout(() => msg.remove(), 1800);
+    }, { id: 'prize-' + r.at, label: r.he });
+    n.append(box, el('div', 'u-rat', `${CROWN(14)} ${fmt(r.at)}`), el('div', 'u-rlab', esc(r.he)));
+    if (reach && !got) n.appendChild(el('span', 'u-dot'));
+    inner.appendChild(n);
+  }
+  inner.appendChild(el('div', 'u-tme', `${KOHEN(40)}`, { style: `right:calc(${Math.min(M.ROAD_MAX, t) / 100 * STEP + 40}px * var(--k))` }));
+  const rn = M.roadNext(u);
+  const foot = el('div', 'u-rfoot', rn.item ? `הפרס הבא: <b>${esc(rn.item.he)}</b> ב־${fmt(rn.next)} ${CROWN(16)} · עוד <b>${fmt(rn.next - t)}</b> כתרים` : 'כל הדרך הושלמה!');
+  s.append(head, track, foot);
+  setTimeout(() => { const me = inner.querySelector('.u-tme'); if (me) track.scrollLeft = me.offsetLeft - track.clientWidth / 2; }, 30);
+  return { el: s, destroy() { fx.destroy(); s.remove(); } };
+}
+
+/** the building's crowns in one ceremony (an old save's first entry, or what was built since) → Promise */
+export function bniyaCeremony(H, got) {
+  return new Promise((res) => {
+    const s = el('div', 'u-cere u-screen u-in-r'); H.root.appendChild(s);
+    const fx = fxLayer(s);
+    s.innerHTML += `<div class="u-cbox u-dark"><h2>${CROWN(34)} כתרי הבנייה</h2><p>על מה שבנית בהר: <b class="u-big">+${fmt(got.c)}</b> כתרים</p>${got.picks ? `<p>${PICK(20)} <b>+${got.picks}</b> מכושים לחפירה</p>` : ''}${got.road.reached.length ? `<p class="u-wait">פרס מחכה לך בדרך הכתרים!</p>` : ''}</div>`;
+    const ok = btn('u-yellow u-play', 'אסוף', () => { fx.destroy(); s.remove(); res(); }, { sfx: H.sfx, id: 'collect' });
+    s.querySelector('.u-cbox').appendChild(ok);
+    requestAnimationFrame(() => { const b = s.querySelector('.u-big'); if (b) { const [x, y] = center(b); fx.burst(x, y, { n: 50, v: 7 }); } H.sfx('fanfare'); });
+  });
+}
+
+let on = false;
+export function hallCss() {
+  if (on) return; on = true;
+  const s = document.createElement('style'); s.id = 'u142-hall-css';
+  s.textContent = `
+.u142 .u-bg{position:absolute;inset:0;overflow:hidden;background:#2A1B4A}
+.u142 .u-bg canvas{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);filter:blur(5px) saturate(1.1)}
+.u142 .u-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(30,8,30,.35) 100%)}
+.u142 .u-mote{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,230,160,.85);box-shadow:0 0 8px #FFD45A;animation:u-mote 12s linear infinite}
+@keyframes u-mote{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-40px,-110vh);opacity:0}}
+.u142 .u-top{display:flex;align-items:center;gap:calc(10px*var(--k));padding:calc(8px*var(--k)) 16px 0;position:relative;z-index:5}
+.u142 .u-me{display:flex;align-items:center;gap:8px;min-width:0}
+.u142 .u-avatar{display:grid;place-items:center;width:calc(52px*var(--k));height:calc(52px*var(--k));border-radius:50%;border:3px solid #FFD45A;box-shadow:0 0 0 2px #7A4A06,0 4px 10px rgba(0,0,0,.5);overflow:hidden;background:#C77A0A;flex:none}
+.u142 .u-avatar svg{width:100%;height:100%}
+.u142 .u-me b{display:block;font-size:calc(16px*var(--k));text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
+.u142 .u-me small{display:block;font-size:calc(12px*var(--k));color:#FFE58A;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.u142 .u-roadbar{position:relative;flex:1;max-width:calc(330px*var(--k));display:flex;align-items:center;gap:8px;padding:4px 12px;margin:0 auto;flex-wrap:wrap;row-gap:0}
+.u142 .u-roadbar .u-rn{font-size:calc(20px*var(--k));color:#FFE58A;text-shadow:0 2px 2px rgba(0,0,0,.6)}
+.u142 .u-roadbar small{flex-basis:100%;text-align:center;font-size:calc(11px*var(--k));opacity:.85;margin-top:-2px}
+.u142 .u-rbar{flex:1;display:block;height:calc(12px*var(--k));min-width:60px;border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+.u142 .u-rbar i{display:block;height:100%;background:linear-gradient(180deg,#FFF1A8,#FFC83A 50%,#D88A10);border-radius:7px;box-shadow:0 0 10px rgba(255,210,80,.8)}
+.u142 .u-purse{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.u142 .u-pline{display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;background:rgba(20,10,4,.6);border:1px solid rgba(255,214,120,.3)}
+.u142 .u-pline b{font-size:calc(16px*var(--k));color:#FFE58A;margin-left:6px}
+.u142 .u-coin{display:inline-grid;place-items:center;width:calc(20px*var(--k));height:calc(20px*var(--k));border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C0,#F2C230 55%,#9A6008);color:#7A4A06;font-size:calc(12px*var(--k))}
+.u142 .u-coin.d{background:radial-gradient(circle at 35% 30%,#FFFFFF,#C9CED6 55%,#6E7A8A);color:#3A4350}
+.u142 .u-today{font-size:calc(13px*var(--k));font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.8);padding:0 6px}
+.u142 .u-today span{letter-spacing:1px;margin-right:4px}.u142 .u-today i{font-style:normal;color:rgba(255,255,255,.55)}.u142 .u-today i.on{color:#FFD45A;text-shadow:0 0 6px #FFC83A}
+.u142 .u-back{display:grid;place-items:center;width:calc(48px*var(--k));height:calc(48px*var(--k));flex:none;font-size:calc(24px*var(--k));font-weight:900;color:#FFE58A}
+.u142 .u-cards{position:relative;z-index:4;flex:1;display:flex;gap:calc(14px*var(--k));overflow-x:auto;overflow-y:hidden;padding:calc(10px*var(--k)) 16px calc(6px*var(--k));scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch;min-height:0}
+.u142 .u-cards::-webkit-scrollbar{display:none}
+.u142 .u-card{position:relative;flex:0 0 calc((100vw - 32px - 28px*var(--k)) / 3.15);max-height:100%;scroll-snap-align:start;border-radius:calc(18px*var(--k));padding:calc(8px*var(--k));display:flex;flex-direction:column;gap:calc(4px*var(--k));cursor:pointer;
+  background:linear-gradient(180deg,var(--t1),var(--t2));border:3px solid rgba(255,240,200,.85);box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6);animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both;transition:transform .12s}
+@keyframes u-cardin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.u142 .u-card.u-press{transform:scale(.96)}
+.u142 .u-art{flex:1;min-height:0;border-radius:calc(12px*var(--k));overflow:hidden;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);position:relative}
+.u142 .u-art canvas{width:100%!important;height:100%!important;display:block}
+.u142 .u-cname{font:900 calc(19px*var(--k))/1.15 "Frank Ruhl Libre","Heebo",serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 8px rgba(0,0,0,.3);text-align:center}
+.u142 .u-crank{display:flex;align-items:center;justify-content:center;gap:6px;font-size:calc(14px*var(--k));font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.u142 .u-crank b{color:#FFF1A8}.u142 .u-atara{font-style:normal;background:#5AAA4A;padding:0 6px;border-radius:8px;font-size:calc(11px*var(--k))}
+.u142 .u-tags{position:absolute;top:calc(14px*var(--k));right:calc(14px*var(--k));display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.u142 .u-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:9px;font-size:calc(12px*var(--k));font-weight:900;box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-3deg)}
+.u142 .u-tag.new{background:linear-gradient(180deg,#9AF07A,#3AA02A);color:#fff}.u142 .u-tag.goal{background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304}
+.u142 .u-tag.pick{background:linear-gradient(180deg,#FFFFFF,#C9CED6);color:#2A2F38}.u142 .u-tag.hard{background:#5A4A3A;color:#fff}
+.u142 .u-card.locked,.u142 .u-card.soon{background:linear-gradient(180deg,#3A3046,#191422);border-color:rgba(160,140,190,.45)}
+.u142 .u-card.locked .u-art,.u142 .u-card.soon .u-art{filter:brightness(.32) saturate(0) contrast(1.5) sepia(.4) hue-rotate(220deg)}
+.u142 .u-card.locked .u-cname,.u142 .u-card.soon .u-cname{color:#B8AECB}
+.u142 .u-lock{position:absolute;inset:calc(8px*var(--k)) calc(8px*var(--k)) auto;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:calc(14px*var(--k))}
+.u142 .u-lock .u-rbar{width:80%;flex:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}.u142 .u-lock small{opacity:.8}
+.u142 .u-lock.flash .u-rbar{animation:u-glow .7s}
+@keyframes u-glow{0%,100%{box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}40%{box-shadow:0 0 0 3px #FFD45A,0 0 18px #FFC83A}}
+.u142 .u-soon{position:absolute;inset:calc(8px*var(--k)) calc(8px*var(--k)) auto;height:62%;display:grid;place-items:center;font:900 calc(26px*var(--k)) "Frank Ruhl Libre","Heebo",serif;color:#D9C8F2;text-shadow:0 0 14px rgba(170,140,240,.7);letter-spacing:2px}
+.u142 .u-card .u-dot,.u142 .u-roadbar .u-dot,.u142 .u-rnode .u-dot{top:-6px;left:-6px}
+.u142 .u-bottom{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 16px calc(8px*var(--k));gap:10px}
+.u142 .u-hint{font-size:calc(13px*var(--k));text-shadow:0 1px 3px rgba(0,0,0,.8);opacity:.95}
+.u142 .u-all{display:flex;align-items:center;gap:8px;padding:0 calc(16px*var(--k));min-height:max(44px,calc(46px*var(--k)));font-size:calc(16px*var(--k))}
+.u142 .u-grid4{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:18px;height:18px}.u142 .u-grid4 i{background:#7A5420;border-radius:2px}
+.u142 .u-shead{display:flex;align-items:center;gap:calc(12px*var(--k));padding:calc(8px*var(--k)) 16px;position:relative;z-index:5;flex-direction:row-reverse;justify-content:flex-end}
+.u142 .u-shead h2{margin:0;font:900 calc(24px*var(--k)) "Frank Ruhl Libre","Heebo",serif;text-shadow:0 2px 0 rgba(0,0,0,.4);display:flex;align-items:center;gap:6px}
+.u142 .u-shead small{font-size:calc(12px*var(--k));opacity:.85}
+.u142 .u-shead .u-back{margin-right:auto}
+.u142 .u-cat,.u142 .u-roadscr,.u142 .u-game{background:linear-gradient(180deg,rgba(40,20,56,.82),rgba(14,8,22,.9))}
+.u142 .u-catgrid{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:calc(8px*var(--k));padding:0 16px calc(10px*var(--k));min-height:0;align-content:center}
+.u142 .u-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:calc(6px*var(--k)) 4px;border-radius:calc(12px*var(--k));min-height:calc(110px*var(--k));text-align:center;background:linear-gradient(180deg,#4A3C5E,#211A2E);border:2px solid rgba(200,180,230,.3);box-shadow:0 4px 10px rgba(0,0,0,.4);animation:u-cardin .3s both;font-size:calc(13px*var(--k));color:#fff}
+.u142 .u-tile b{font-size:calc(13px*var(--k));line-height:1.15}.u142 .u-tile small{font-size:calc(11px*var(--k));opacity:.8;display:flex;align-items:center;gap:2px}
+.u142 .u-tart{flex:1;width:100%;border-radius:8px;background:linear-gradient(160deg,var(--t1,#555),var(--t2,#222));box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.u142 .u-tile.open{border-color:#FFE58A;background:linear-gradient(180deg,#6A4A20,#2A1A08)}
+.u142 .u-tile.locked .u-tart{filter:brightness(.25) saturate(0)}
+.u142 .u-tile.soon .u-tart{background:repeating-linear-gradient(135deg,#2A2238 0 8px,#231C30 8px 16px)}
+.u142 .u-tile.soon{opacity:.85}
+.u142 .u-game{background:linear-gradient(180deg,color-mix(in srgb,var(--t2) 55%,#120A1E),#120A1E)}
+.u142 .u-game.grow{animation:none}
+.u142 .u-grank{display:flex;align-items:center;gap:6px;font-weight:700;font-size:calc(15px*var(--k))}
+.u142 .u-grank small{display:flex;align-items:center;gap:3px;font-size:calc(11px*var(--k));opacity:.8;margin-right:6px}
+.u142 .u-picks{display:flex;align-items:center;gap:4px;padding:2px 10px;border-radius:10px;background:rgba(0,0,0,.35);font-size:calc(14px*var(--k))}
+.u142 .u-gbody{flex:1;display:flex;min-height:0;gap:calc(12px*var(--k));padding:0 16px calc(10px*var(--k))}
+.u142 .u-levels{flex:1;display:flex;flex-wrap:wrap;gap:calc(8px*var(--k));align-content:flex-start;overflow-y:auto;padding:4px;min-width:0}
+.u142 .u-lv{position:relative;width:calc(62px*var(--k));height:calc(62px*var(--k));border-radius:calc(14px*var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF6DE,#D9BE88);color:#3A2304;box-shadow:0 4px 0 #7A5A2A,0 6px 10px rgba(0,0,0,.4);font-size:calc(20px*var(--k))}
+.u142 .u-lv.done{background:linear-gradient(180deg,#FFF3A0,#F2B02A)}
+.u142 .u-lv.endless{background:linear-gradient(180deg,#9AD7FF,#2F6FB5);color:#fff;width:calc(84px*var(--k))}.u142 .u-lv.practice{background:linear-gradient(180deg,#E0E4EA,#8A94A2);color:#22262C}
+.u142 .u-lv small{font-size:calc(11px*var(--k));font-weight:800}
+.u142 .u-lv.locked{background:linear-gradient(180deg,#5A5064,#2E2838);color:#9A90A8;box-shadow:0 4px 0 #1A1422}
+.u142 .u-lv.sel{outline:3px solid #fff;outline-offset:2px;transform:translateY(-3px)}
+.u142 .u-nst{display:flex;gap:1px;font-size:calc(11px*var(--k));line-height:1}.u142 .u-nst em{font-style:normal;color:rgba(0,0,0,.25)}.u142 .u-nst em.on{color:#E8A317;text-shadow:0 0 3px #fff}
+.u142 .u-nlock{position:absolute;bottom:2px;left:2px}
+.u142 .u-side,.u142 .u-otzside{width:calc(300px*var(--k));max-width:46%;flex:none;display:flex;flex-direction:column;gap:calc(6px*var(--k));padding:calc(10px*var(--k)) calc(12px*var(--k));overflow-y:auto}
+.u142 .u-sidet{font:900 calc(19px*var(--k)) "Frank Ruhl Libre","Heebo",serif;color:#FFE58A}
+.u142 .u-sideg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.u142 .u-goal{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9px;background:rgba(255,240,210,.15);font-weight:800;font-size:calc(14px*var(--k))}
+.u142 .u-rec{font-size:calc(14px*var(--k))}.u142 .u-rec b{color:#FFE58A}
+.u142 .u-goals{display:flex;flex-direction:column;gap:calc(5px*var(--k))}
+.u142 .u-gl{position:relative;display:flex;flex-direction:column;padding:calc(5px*var(--k)) 10px;border-radius:10px;border-right:6px solid;background:rgba(255,248,230,.1);font-size:calc(13px*var(--k));line-height:1.3}
+.u142 .u-gl b{font-size:calc(15px*var(--k))}
+.u142 .u-gl.silver{border-color:#C9D2DE}.u142 .u-gl.silver b{color:#E9EEF4}
+.u142 .u-gl.gold{border-color:#FFC83A}.u142 .u-gl.gold b{color:#FFD45A}
+.u142 .u-gl.perf{border-color:#FF8A3A;background:linear-gradient(90deg,rgba(255,200,80,.08),rgba(255,140,60,.2))}.u142 .u-gl.perf b{color:#FFB060}
+.u142 .u-gl.got i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#9AF07A;font-weight:900;font-size:calc(18px*var(--k))}
+.u142 .u-play{margin-top:auto;min-height:max(52px,calc(58px*var(--k)));font-size:calc(26px*var(--k));animation:u-breathe 1.8s ease-in-out infinite}
+.u142 .u-play small{font-size:calc(12px*var(--k));display:inline-flex;align-items:center}
+@keyframes u-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.u142 .u-nopick{font-size:calc(13px*var(--k));padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.3);display:flex;gap:6px;align-items:center}
+/* the otzar map */
+.u142 .u-otzmap{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.u142 .u-otzmap{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:calc(6px*var(--k)) calc(12px*var(--k))}
+.u142 .u-otztabs{grid-column:1;display:flex;gap:8px}
+.u142 .u-otztab{display:flex;align-items:center;gap:5px;padding:0 14px;border-radius:12px;background:rgba(0,0,0,.35);border:2px solid rgba(255,230,180,.3);font-weight:800;font-size:calc(14px*var(--k))}
+.u142 .u-otztab small{font-size:calc(10px*var(--k));opacity:.8;font-weight:500}
+.u142 .u-otztab.on{background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304;border-color:#fff}
+.u142 .u-otztab.locked{opacity:.75}
+.u142 .u-otzpath{grid-column:1;grid-row:2;position:relative;overflow-x:auto;overflow-y:hidden;border-radius:calc(16px*var(--k));background:linear-gradient(180deg,var(--f1),var(--f2) 55%,var(--f3));box-shadow:inset 0 3px 10px rgba(0,0,0,.5);scrollbar-width:thin;min-height:0}
+.u142 .u-otzinner{position:relative}
+.u142 .u-otzbg{position:absolute;inset:0}
+.u142 .u-otzside{grid-column:2;grid-row:1/3;max-width:none}
+.u142 .u-node{position:absolute;width:calc(56px*var(--k));height:calc(56px*var(--k));transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#FFFFFF,#F2DDB0 45%,#B88A4A);color:#3A2304;border:3px solid #FFF6DE;box-shadow:0 5px 0 #6A4A1E,0 8px 14px rgba(0,0,0,.45);font-size:calc(20px*var(--k));z-index:2}
+.u142 .u-node.done{background:radial-gradient(circle at 35% 30%,#FFFDE0,#FFD45A 45%,#C77A0A)}
+.u142 .u-node.gen{border-color:#E9D8B4}
+.u142 .u-node.next{animation:u-nodebeat 1.2s ease-in-out infinite}
+@keyframes u-nodebeat{0%,100%{box-shadow:0 5px 0 #6A4A1E,0 0 0 0 rgba(255,220,100,.9)}50%{box-shadow:0 5px 0 #6A4A1E,0 0 0 calc(12px*var(--k)) rgba(255,220,100,0)}}
+.u142 .u-node.locked{background:radial-gradient(circle at 35% 30%,#9A9088,#5A524A 60%,#3A342E);color:#D9D2C4;border-color:#7A7268}
+.u142 .u-node.sel{outline:4px solid #fff;outline-offset:2px;transform:translate(-50%,-50%) scale(1.12);z-index:3}
+.u142 .u-node .u-skull{position:absolute;top:-10px;right:-8px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.u142 .u-node .u-nst{position:absolute;bottom:-14px;font-size:calc(13px*var(--k))}.u142 .u-node .u-nst em{color:rgba(0,0,0,.35)}
+.u142 .u-node .u-nst em.on{color:#FFD45A;text-shadow:0 0 2px #7A4A06,0 0 4px #7A4A06}
+.u142 .u-gl.got{padding-left:30px}
+/* the crown road */
+.u142 .u-track{flex:1;overflow-x:auto;overflow-y:hidden;position:relative;min-height:0;scrollbar-width:thin}
+.u142 .u-tinner{position:relative;height:100%;min-height:calc(220px*var(--k))}
+.u142 .u-tline{position:absolute;right:0;left:0;top:50%;height:calc(14px*var(--k));transform:translateY(-50%);background:rgba(0,0,0,.5);border-radius:8px;box-shadow:inset 0 2px 4px rgba(0,0,0,.7)}
+.u142 .u-tline i{position:absolute;right:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(180deg,#FFF1A8,#FFC83A 50%,#D88A10);box-shadow:0 0 12px rgba(255,210,80,.9)}
+.u142 .u-rfoot{align-self:center;margin:0 16px calc(12px*var(--k));padding:6px 18px;border-radius:14px;background:rgba(20,10,30,.6);border:1px solid rgba(255,214,120,.35);font-size:calc(15px*var(--k));display:flex;align-items:center;gap:6px}
+.u142 .u-rfoot b{color:#FFE58A}
+.u142 .u-rnode{position:absolute;top:50%;transform:translate(50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.u142 .u-prize{position:relative;width:calc(74px*var(--k));height:calc(74px*var(--k));border-radius:calc(14px*var(--k));display:grid;place-items:center;background:linear-gradient(180deg,#5A4A6E,#2A2038);border:3px solid rgba(200,180,230,.4);box-shadow:0 5px 0 #140E1E,0 8px 14px rgba(0,0,0,.5);font-size:calc(28px*var(--k));color:#FFE58A;margin-bottom:calc(64px*var(--k))}
+.u142 .u-pic b{font-size:calc(12px*var(--k));line-height:1.1;display:block;color:#fff;padding:2px}
+.u142 .u-rnode.ready .u-prize{background:linear-gradient(180deg,#FFF3A0,#F2A81D);border-color:#fff;color:#7A4A06;animation:u-beat 1.4s ease-in-out infinite}
+.u142 .u-rnode.ready .u-pic b{color:#3A2304}
+.u142 .u-rnode.got .u-prize{background:linear-gradient(180deg,#6A8A5A,#2A4A20);border-color:#9AF07A}
+.u142 .u-prize.opening{animation:u-shake .5s}
+.u142 .u-prize .u-ok{position:absolute;bottom:-6px;left:-6px;width:24px;height:24px;border-radius:50%;background:#3AA02A;color:#fff;font-style:normal;display:grid;place-items:center;font-weight:900;border:2px solid #fff}
+.u142 .u-rat{position:absolute;top:calc(50% + 4px);display:flex;align-items:center;gap:2px;font-weight:800;font-size:calc(13px*var(--k))}
+.u142 .u-rlab{position:absolute;top:calc(50% + 24px*var(--k));font-size:calc(12px*var(--k));white-space:nowrap;opacity:.9}
+.u142 .u-rnode.future{opacity:.75}
+.u142 .u-tme{position:absolute;top:calc(50% - 46px*var(--k));transform:translate(50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #FFD45A;overflow:hidden;box-shadow:0 0 14px #FFC83A;z-index:3}
+.u142 .u-claimed{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:60;padding:14px 26px;border-radius:16px;background:linear-gradient(180deg,#FFF6DE,#E9D3A2);color:#3A2304;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:u-pop .4s}
+.u142 .u-claimed b{display:block;font-size:calc(22px*var(--k))}
+.u142 .u-cere{z-index:45;display:grid;place-items:center;background:rgba(10,6,16,.78)}
+.u142 .u-cbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(14px*var(--k)) calc(30px*var(--k));text-align:center;animation:u-pop .45s}
+.u142 .u-cbox h2{margin:0;display:flex;align-items:center;gap:8px;font:900 calc(26px*var(--k)) "Frank Ruhl Libre","Heebo",serif;color:#FFE58A}
+.u142 .u-cbox p{margin:0;font-size:calc(16px*var(--k));display:flex;align-items:center;gap:6px}
+.u142 .u-cbox .u-big{font-size:calc(34px*var(--k));color:#FFE58A}
+.u142 .u-cbox .u-wait{color:#FFD45A;font-weight:800;animation:u-beat 1.4s infinite}
+.u142 .u-cbox .u-play{margin-top:8px;padding:0 40px}
+.u142 .u-grower{position:absolute;z-index:30;border-radius:18px;background:linear-gradient(180deg,var(--t1),var(--t2));transition:all .3s cubic-bezier(.3,.9,.3,1)}
+.u142 .u-run{position:fixed;inset:0;z-index:9500}
+.u142 .u-toast{position:absolute;left:50%;bottom:calc(64px*var(--k));transform:translateX(-50%);z-index:48;padding:8px 18px;border-radius:14px;background:linear-gradient(180deg,#FFF6DE,#E9D3A2);color:#3A2304;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.45);animation:u-pop .35s;font-size:calc(15px*var(--k));text-align:center;max-width:90%}
+@media (max-height:380px){.u142 .u-catgrid{grid-template-columns:repeat(8,1fr)}.u142 .u-tile{min-height:calc(96px*var(--k))}}
+`;
+  document.head.appendChild(s);
+}

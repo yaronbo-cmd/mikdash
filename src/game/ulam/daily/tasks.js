@@ -34,8 +34,8 @@ export const POOL = Object.freeze({
   ],
   kela: [
     [t(2, 'ok'), t(5, 'ok'), t(9, 'ok'), t(3, 'ok'), t(6, 'ok')],
-    [t(7, 'good'), t(10, 'good'), t(14, 'good'), t(11, 'good'), t(17, 'ok')],
-    [t(4, 'perfect'), t(13, 'perfect'), t(18, 'good'), t(8, 'perfect'), t(21, 'good')],
+    [t(7, 'good'), t(12, 'good'), t(14, 'good'), t(20, 'good'), t(19, 'perfect')],
+    [t(15, 'perfect'), t(16, 'perfect'), t(24, 'good'), t(22, 'perfect'), t(3, 'perfect')],
   ],
   chafira: [
     [t('s1', 'ok'), t('s2', 'ok'), t('s3', 'ok'), t('s4', 'ok'), t('s1', 'good')],
@@ -44,8 +44,8 @@ export const POOL = Object.freeze({
   ],
   migdal: [
     [t(1, 'ok'), t(7, 'ok'), t(13, 'ok'), t(2, 'ok'), t(8, 'ok')],
-    [t(6, 'good'), t(9, 'good'), t(15, 'good'), t(30, 'good'), t(16, 'good')],
-    [t(29, 'perfect'), t(22, 'perfect'), t(4, 'perfect'), t(19, 'perfect'), t(25, 'perfect')],
+    [t(6, 'good'), t(17, 'good'), t(15, 'good'), t(26, 'good'), t(16, 'good')],
+    [t(29, 'perfect'), t(22, 'perfect'), t(28, 'perfect'), t(24, 'perfect'), t(21, 'perfect')],
   ],
   otzar: [
     [t(q(2), 'ok'), t(q(4), 'ok'), t(q(5), 'ok'), t(q(3), 'ok'), t(f(1), 'ok')],
@@ -69,6 +69,19 @@ export const REPLACED = Object.freeze([
   { game: 'migdal', tier: 2, index: 2, from: [19, 'good'], to: [4, 'perfect'], rate: [0.59, 0.16] },
   { game: 'migdal', tier: 2, index: 3, from: [17, 'perfect'], to: [19, 'perfect'], rate: [0.45, 0.25] },
   { game: 'migdal', tier: 2, index: 4, from: [23, 'good'], to: [25, 'perfect'], rate: [0.57, 0.27] },
+  { game: 'kela', tier: 1, index: 1, from: [10, 'good'], to: [12, 'good'], rate: [0.76, 0.54] },
+  { game: 'kela', tier: 1, index: 3, from: [11, 'good'], to: [20, 'good'], rate: [0.90, 0.62] },
+  { game: 'kela', tier: 1, index: 4, from: [17, 'ok'], to: [19, 'perfect'], rate: [1.00, 0.56] },
+  { game: 'kela', tier: 2, index: 0, from: [4, 'perfect'], to: [15, 'perfect'], rate: [0.36, 0.12] },
+  { game: 'kela', tier: 2, index: 1, from: [13, 'perfect'], to: [16, 'perfect'], rate: [0.58, 0.28] },
+  { game: 'kela', tier: 2, index: 2, from: [18, 'good'], to: [24, 'good'], rate: [0.76, 0.24] },
+  { game: 'kela', tier: 2, index: 3, from: [8, 'perfect'], to: [22, 'perfect'], rate: [0.78, 0.07] },
+  { game: 'kela', tier: 2, index: 4, from: [21, 'good'], to: [3, 'perfect'], rate: [0.44, 0.15] },
+  { game: 'migdal', tier: 1, index: 1, from: [9, 'good'], to: [17, 'good'], rate: [0.73, 0.48] },
+  { game: 'migdal', tier: 1, index: 3, from: [30, 'good'], to: [26, 'good'], rate: [0.02, 0.57] },
+  { game: 'migdal', tier: 2, index: 2, from: [4, 'perfect'], to: [28, 'perfect'], rate: [0.72, 0.19] },
+  { game: 'migdal', tier: 2, index: 3, from: [19, 'perfect'], to: [24, 'perfect'], rate: [0.63, 0.23] },
+  { game: 'migdal', tier: 2, index: 4, from: [25, 'perfect'], to: [21, 'perfect'], rate: [0.46, 0.17] },
 ]);
 
 /* ── dates ── */

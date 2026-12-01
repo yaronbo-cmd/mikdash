@@ -5,6 +5,8 @@
 //   3. P = the smallest k < G with w(k) inside the group's "perfect" band (1: 30–60% · 2: 25–50% · 3: 20–40% · 4: 15–30% ·
 //      5: 10–20% · 6: 5–15%); else the k < G whose w(k) is nearest the band's middle and not under 3% (a tie: the smaller);
 //      G = 1 → P = 1, G = 2. Level 25 (Goliath) is fixed (N 5, G 3, P 1): measured, not calibrated.
+//   A level row may carry `hand: { G: 'N-1', why }` (levels.js, the integration of build 143): G is then capped at N − 1 (a
+//   calibrated G = N would make "good" mean the same as "ok"), P is picked below it by the same rules; it survives every re-run.
 //   node tools/p143-kela-calibrate.mjs                 print the table (4 workers)
 //   node tools/p143-kela-calibrate.mjs --write         and write the CAL block into src/game/ulam/kela/levels.js
 //   node tools/p143-kela-calibrate.mjs 3 17 --seeds 40 only those levels / fewer seeds (printing only)
@@ -15,7 +17,7 @@ import { fileURLToPath } from 'url';
 import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
 
 const SELF = fileURLToPath(import.meta.url);
-import { BAR, pickGP } from '../src/game/ulam/kela/bot.js';
+import { BAR, pickGP, gMaxOf } from '../src/game/ulam/kela/bot.js';
 async function work({ n, seeds }) {
   const { levelRow } = await import('../src/game/ulam/kela/levels.js');
   const { playLevel } = await import('../src/game/ulam/kela/bot.js');
@@ -65,7 +67,7 @@ if (!isMainThread) {
     const r = res[n]; if (!r) { console.log(`level ${n}: no result`); bad++; continue; }
     const t = r.tries[r.tries.length - 1];
     const fixed = BASE[n - 1].fixed;
-    const gp = fixed ? { G: fixed.G, P: fixed.P, how: 'fixed' } : pickGP(t.w, t.N, n);
+    const gp = fixed ? { G: fixed.G, P: fixed.P, how: 'fixed' } : pickGP(t.w, t.N, n, gMaxOf(BASE[n - 1], t.N));
     const ok = fixed || t.win >= BAR(n);
     if (!ok) bad++;
     const row = { n, add: t.add, N: t.N, G: gp.G, P: gp.P, win: +t.win.toFixed(2), wG: +t.w[gp.G].toFixed(2), wP: +t.w[gp.P].toFixed(2), w: t.w.slice(1).map((x) => +x.toFixed(2)) };

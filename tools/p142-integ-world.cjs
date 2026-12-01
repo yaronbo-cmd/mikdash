@@ -10,7 +10,7 @@ module.exports = async (o) => {
   const hid = await pg.evaluate(() => document.querySelector('.u142w').hidden);
   log('inside a work minigame (phase act): world button hidden =', hid, hid ? 'OK' : 'MISMATCH');
   await shot('work-minigame-no-games-button');
-  pg.evaluate(() => window.__T.game.h109._end({ stars: 3, q: 1 }));
+  pg.evaluate(() => window.__T.game.h109._end({ stars: 3, q: 1 })).catch(() => {});   // ── u143 ── (not awaited: a later reload must not crash the robot)
   for (let i = 0; i < 40; i++) { if (await pg.$('.b41-sum .btns button')) break; await wait(1000); }
   const cer = await pg.$('.b41-cer [data-a="later"]'); if (cer) await cer.click();
   await pg.click('.b41-sum [data-a="home"]', { force: true }).catch(() => {}); await wait(3000);

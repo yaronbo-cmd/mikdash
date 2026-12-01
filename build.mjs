@@ -24,7 +24,7 @@ const contentStrip = {
 // ── build6 ── (BUILD, wave 6) the Phase A parts main.js imports from other branches (MATCH3's boards, KINGS' courts, FUN's
 // precision games). A branch built alone lacks their files: an absent part resolves to an empty module (logged), and the game
 // falls back to its cards. On the merged tree the real modules are bundled; nothing is stubbed there.
-const OPTIONAL_PART = /^\.\/(match3\/index|kings\/index|game\/minigames\/index)\.js$|^\.\.\/content\/facts\.json$|^\.\/(gazit|chevel|chafira)\/index\.js$/;   // ── u142 ── (+ the hall's games under src/game/ulam: an absent one is "בקרוב") ── /u142 ──   // (flow8: FACTS8B's facts.json too)
+const OPTIONAL_PART = /^\.\/(match3\/index|kings\/index|game\/minigames\/index)\.js$|^\.\.\/content\/facts\.json$|^\.\/(gazit|chevel|chafira|kela|migdal|daily)\/index\.js$/;   // ── u142 ── (+ the hall's games under src/game/ulam: an absent one is "בקרוב") ── /u142 ──   // ── u143 ── + kela, migdal, daily ── /u143 ──   // (flow8: FACTS8B's facts.json too)
 const optionalParts = {
   name: 'optional-parts',
   setup(b) {

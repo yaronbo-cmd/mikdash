@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import Matter from '../src/games/vendor/matter.min.js';
 import * as K from '../src/game/ulam/kela/model.js';
 import { LEVELS, BASE, CAL, levelRow, goalsOf, groupOf } from '../src/game/ulam/kela/levels.js';
-import { playLevel, candidates, BAR, pickGP, MAX_CANDS } from '../src/game/ulam/kela/bot.js';
+import { playLevel, candidates, BAR, pickGP, gMaxOf, MAX_CANDS } from '../src/game/ulam/kela/bot.js';
 import { KELA } from '../src/game/ulam/kela/index.js';
 
 const { Body, Bodies, Composite, Sleeping, Engine } = Matter;
@@ -284,8 +284,20 @@ test('(8) CAL: a row for each level; 1 ≤ P < G ≤ N; N = the queue; G and P f
     assert.ok(L.P >= 1 && L.P < L.G && L.G <= L.N, `level ${L.n}: N ${L.N} G ${L.G} P ${L.P}`);
     assert.equal(L.N, L.ammo.length); assert.ok(L.N <= 6);
     const c = CAL[L.n - 1]; assert.equal(c.n, L.n); assert.equal(c.N, L.N);
-    if (!BASE[L.n - 1].fixed) { const gp = pickGP([0, ...c.w], c.N, L.n); assert.deepEqual([gp.G, gp.P], [c.G, c.P], `level ${L.n}`); }
+    if (!BASE[L.n - 1].fixed) { const gp = pickGP([0, ...c.w], c.N, L.n, gMaxOf(BASE[L.n - 1], c.N)); assert.deepEqual([gp.G, gp.P], [c.G, c.P], `level ${L.n}`); }
   }
+});
+// ── u143 ── (integration) levels 21 and 24: the calibration gave G = N; the hand cap (levels.js `hand: { G: 'N-1' }`) makes G = N − 1
+test('(8) CAL: the hand cap — levels 21 and 24 have G = N − 1 (good is less than ok), P < G; no level has G = N unless the bot needs it', () => {
+  for (const n of [21, 24]) {
+    const L = LEVELS[n - 1];
+    assert.deepEqual(BASE[n - 1].hand, { G: 'N-1' }, `level ${n} carries the hand cap`);
+    assert.equal(L.G, L.N - 1, `level ${n}: G ${L.G} N ${L.N}`); assert.ok(L.P < L.G);
+    assert.equal(gMaxOf(BASE[n - 1], L.N), L.N - 1);
+  }
+  assert.equal(gMaxOf({}, 6), 6);
+  assert.deepEqual(pickGP([0, 0, 0, 0.03, 0.14, 0.44, 0.81], 6, 21), { G: 6, P: 4, how: 'band' });
+  assert.deepEqual(pickGP([0, 0, 0, 0.03, 0.14, 0.44, 0.81], 6, 21, 5), { G: 5, P: 4, how: 'band' });
 });
 test('(8) CAL: the stored rates meet the build targets — the bot wins ≥ 70% everywhere (≥ 85% in 1–8); 1 ≤ P < G ≤ N; the perfect rate of 21–24 is printed', () => {
   // ── u143 ── the build's wish for 21–24 is a perfect rate of 5–20%. After the hardening round 21, 22 and 24 meet it, 23 does not

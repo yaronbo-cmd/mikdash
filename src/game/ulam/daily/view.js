@@ -115,7 +115,7 @@ export function dailyScreen(ctx = {}) {
     for (let k = 0; k < 7; k++) {
       const key = addDays(newest, -k), ok = inArchive(key, today);
       const n = ok ? doneOf(u, key) : 0;
-      const cell = btn(`d-day${key === today ? ' today' : ''}${key === sel ? ' sel' : ''}${ok ? '' : ' off'}${n >= 3 ? ' full' : ''}`, `<small>${WD[weekday(key)]}</small><b>${key % 100}</b>${ok ? stars(n, 'mini') : ''}`, () => {
+      const cell = btn(`d-day${key === today ? ' today' : ''}${key === sel ? ' sel' : ''}${ok ? '' : ' off'}${key < EPOCH ? ' pre' : ''}${n >= 3 ? ' full' : ''}`, `<small>${WD[weekday(key)]}</small><b>${key % 100}</b>${ok ? stars(n, 'mini') : ''}`, () => {
         if (!ok) return;
         sel = key; drawSteps(); drawSide();
         const [x, y] = center(cell); fx.burst(x, y, { n: 10, v: 3, s: 3 });
@@ -279,6 +279,7 @@ export function dailyCss() {
 .u142 .d-day.full{background:linear-gradient(180deg,#FFF3A0,#F2B02A)}
 .u142 .d-day.today{box-shadow:0 0 0 3px #fff,0 0 0 5px #C77A0A,0 3px 0 #7A5A2A,0 0 14px rgba(255,210,80,.8)}
 .u142 .d-day.sel{transform:translateY(-3px);outline:3px solid #8FD0FF;outline-offset:1px}
+.u142 .d-day.pre{visibility:hidden}   /* ── u143 integ ── a day before the first challenge (1.12.2026) is no day of the archive: an empty place, not a grey date */
 .u142 .d-day.off{background:rgba(255,255,255,.08);color:rgba(255,255,255,.35);box-shadow:none;cursor:default}
 .u142 .d-count{text-align:center;font-size:max(12px,calc(15px*var(--k)));font-weight:700;padding:calc(4px*var(--k)) 8px;border-radius:10px;background:rgba(20,10,30,.55);border:1px solid rgba(255,214,120,.3)}
 .u142 .d-count b{color:#FFE58A}
@@ -292,7 +293,7 @@ export function dailyCss() {
 .d-intro b{color:#FFE58A}.d-intro small{opacity:.9}.d-intro em{font-style:normal;padding:0 6px;border-radius:6px;background:#B58AF0}
 .d-intro.out{opacity:0;transform:translateX(-50%) translateY(12px)}
 @keyframes d-introin{from{opacity:0;transform:translateX(-50%) translateY(20px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
-.u142.d-res{z-index:60;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,rgba(60,30,100,.78),rgba(10,6,18,.9))}
+.u142.d-res{z-index:60;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,rgba(60,30,100,.78),rgba(10,6,18,.9)),#140A24}   /* ── u143 integ ── opaque: the hall steps aside during a run, so a see-through verdict showed the base's home under it */
 .u142.d-res .d-rbox{display:flex;flex-direction:column;align-items:center;gap:calc(6px*var(--k));padding:calc(14px*var(--k)) calc(28px*var(--k));text-align:center;animation:u-pop .45s;max-width:92vw}
 .u142.d-res .d-rhead{display:flex;align-items:center;gap:10px;text-align:right}.u142.d-res .d-rhead small{display:block;font-size:max(11px,calc(13px*var(--k)));opacity:.85}.u142.d-res .d-rhead b{font-size:max(14px,calc(17px*var(--k)))}
 .u142.d-res h2{margin:0;font:900 max(24px,calc(34px*var(--k))) "Frank Ruhl Libre","Heebo",serif;color:#FFE58A;text-shadow:0 3px 0 rgba(0,0,0,.4)}

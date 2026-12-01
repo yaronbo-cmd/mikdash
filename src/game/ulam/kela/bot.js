@@ -124,10 +124,12 @@ const group = (n) => Math.min(6, Math.ceil(n / 4));
 export const BAR = (n) => (n <= 8 ? 0.85 : n <= 16 ? 0.75 : 0.7);
 export const BAND = [null, [0.3, 0.6], [0.25, 0.5], [0.2, 0.4], [0.15, 0.3], [0.1, 0.2], [0.05, 0.15]];
 
-/** G and P from w (w[k] for k = 1…N) — §2.9 steps 2–3 */
-export function pickGP(w, N, n) {
+/** G and P from w (w[k] for k = 1…N) — §2.9 steps 2–3; gMax = the hand cap on G (gMaxOf), P then follows from k < G */
+export const gMaxOf = (b, N) => (b && b.hand && b.hand.G === 'N-1' ? N - 1 : N);
+export function pickGP(w, N, n, gMax = N) {
   let G = N;
   for (let k = 1; k <= N; k++) if (w[k] >= 0.5) { G = k; break; }
+  if (G > gMax) G = Math.max(2, gMax);   // ── u143 ── a hand override (levels.js `hand.G`): "good" must mean less than "ok" ── /u143 ──
   if (G === 1) return { G: 2, P: 1, how: 'G=1' };
   const [lo, hi] = BAND[group(n)], mid = (lo + hi) / 2;
   for (let k = 1; k < G; k++) if (w[k] >= lo && w[k] <= hi) return { G, P: k, how: 'band' };

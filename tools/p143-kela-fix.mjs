@@ -7,7 +7,7 @@
 import os from 'os';
 import { fileURLToPath } from 'url';
 import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
-import { BAR, pickGP } from '../src/game/ulam/kela/bot.js';
+import { BAR, pickGP, gMaxOf } from '../src/game/ulam/kela/bot.js';
 
 const SELF = fileURLToPath(import.meta.url);
 // the groups that move together (a pole stands on what is under it); single items are tried too
@@ -44,7 +44,7 @@ async function measure({ n, items, seeds }) {
     best = { add, N, win: wins.length / seeds, w, clean: clean.result === 'win' };
     if (best.win >= BAR(n) || N >= 6) break;
   }
-  const gp = pickGP(best.w, best.N, n);
+  const gp = pickGP(best.w, best.N, n, gMaxOf(b, best.N));
   return { n, items, stands: true, ...best, ...gp, wP: best.w[gp.P] };
 }
 export function cost(r, n) {

@@ -5,7 +5,7 @@ module.exports = async ({ pg, st, shot, log, wait, errs, unmodal }) => {
   await shot('walk-homebtn');
   // give some progress so the screens have content
   await pg.evaluate(() => { const g = window.__T.game; const S = g.score; S.add(3400, 'probe'); const M = g.base141.model; M.evaluate({ lv: { bkia: 2, choma: 3, seker: 2 }, s1: 0.3 }); });
-  await pg.evaluate(() => window.__T.game.base141.openHome()); await wait(2500); await shot('home');
+  await pg.evaluate(() => window.__T.game.base141.openHome()); await wait(9000); await shot('home');
   for (const k of ['profile', 'osef', 'shop', 'missions', 'kamut', 'menu', 'team']) { await pg.evaluate((k) => window.__T.game.base141.ui.screen(k), k); await wait(1400); await shot('scr-' + k); }
   await pg.evaluate(() => window.__T.game.base141.ui.screen('osef', { tab: 'tool' })); await wait(1000);
   await pg.click('.b41-it >> nth=0'); await wait(1200); await shot('osef-tool-pick');

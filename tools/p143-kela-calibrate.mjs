@@ -8,6 +8,7 @@
 //   node tools/p143-kela-calibrate.mjs                 print the table (4 workers)
 //   node tools/p143-kela-calibrate.mjs --write         and write the CAL block into src/game/ulam/kela/levels.js
 //   node tools/p143-kela-calibrate.mjs 3 17 --seeds 40 only those levels / fewer seeds (printing only)
+//   node tools/p143-kela-calibrate.mjs 21 22 --write  re-calibrate those levels (100 seeds) and replace only their CAL rows
 import fs from 'fs';
 import os from 'os';
 import { fileURLToPath } from 'url';
@@ -73,10 +74,13 @@ if (!isMainThread) {
     if (r.tries.length > 1) console.log('           tries: ' + r.tries.map((q) => `N ${q.N}: ${pct(q.win)}`).join(' · '));
   }
   console.log(`(${seeds} seeds, ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
-  if (write && !only.length && seeds === 100) {
+  if (write && seeds === 100) {
     const p = fileURLToPath(new URL('../src/game/ulam/kela/levels.js', import.meta.url));
     const src = fs.readFileSync(p, 'utf8');
-    const body = 'export const CAL = [\n' + cal.map((c) => `  { n: ${c.n}, add: ${c.add}, N: ${c.N}, G: ${c.G}, P: ${c.P}, win: ${c.win}, wG: ${c.wG}, wP: ${c.wP}, w: [${c.w.join(', ')}] },`).join('\n') + '\n];';
+    // only some levels: their rows replace the stored ones, the rest stay as written
+    let all = cal;
+    if (only.length) { const { CAL: old } = await import('../src/game/ulam/kela/levels.js'); all = old.map((c) => cal.find((x) => x.n === c.n) || c); }
+    const body = 'export const CAL = [\n' + all.map((c) => `  { n: ${c.n}, add: ${c.add}, N: ${c.N}, G: ${c.G}, P: ${c.P}, win: ${c.win}, wG: ${c.wG}, wP: ${c.wP}, w: [${c.w.join(', ')}] },`).join('\n') + '\n];';
     fs.writeFileSync(p, src.replace(/export const CAL = \[[\s\S]*?\];/, body));
     console.log('written: ' + p + (bad ? ` (${bad} level(s) under the bar)` : ''));
   }

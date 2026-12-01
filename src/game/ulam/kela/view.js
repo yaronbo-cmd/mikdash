@@ -403,8 +403,17 @@ export function playKela({ root, L, title = '', sfx = () => {}, haptic = () => {
       const topW = -oy / s;
       for (const b of W.shots) {
         if (b.plugin.gone || b.position.y > topW - 2) continue;
-        const sx2 = Math.max(40, Math.min(Wd - 40, (ox + b.position.x * s) / U)), up = Math.round((topW - b.position.y) / 10) * 10;
-        const ay = 4;
+        const VWd = Wd / U;
+        let sx2 = Math.max(40, Math.min(VWd - 40, (ox + b.position.x * s) / U)), ay = 4;
+        const up = Math.round((topW - b.position.y) / 10) * 10;
+        // ── u143 ── the pill never touches the goal board or the grade strip: shift it sideways to the nearer free side; if no side
+        // is free, drop it under the board
+        const hits = (x) => [{ x: 8, w: 48 }, strip, board].filter((R) => R && x + 36 + 6 > R.x && x - 36 - 6 < R.x + R.w);
+        for (let k = 0; k < 2 && hits(sx2).length; k++) {
+          const R = hits(sx2)[0], L1 = R.x - 6 - 36, R1 = R.x + R.w + 6 + 36;
+          sx2 = Math.abs(sx2 - L1) <= Math.abs(sx2 - R1) && L1 >= 40 ? L1 : R1 <= VWd - 40 ? R1 : L1;
+        }
+        if (hits(sx2).length || sx2 < 40 || sx2 > VWd - 40) { sx2 = Math.max(40, Math.min(VWd - 40, (ox + b.position.x * s) / U)); ay = board.y + board.h + 8; }
         g.save(); g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 6; chip(sx2 - 36, ay, 72, 30, 'rgba(40,24,8,0.85)', 15); g.restore();
         g.fillStyle = '#FFE27A'; g.beginPath(); g.moveTo(sx2, ay - 3); g.lineTo(sx2 - 7, ay + 5); g.lineTo(sx2 + 7, ay + 5); g.closePath(); g.fill();
         drawStone(g, b.plugin.type, sx2 + 20, ay + 16, 7);

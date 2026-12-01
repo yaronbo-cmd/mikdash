@@ -107,6 +107,7 @@ async function play(browser, file, { name, level, vw, vh, bot = 1, seen = '', pa
     { name: 'L25-640', level: 25, vw: 640, vh: 360, bot: 5, seen: 'Q,H,F,weak' },
     { name: 'L21-1280', level: 21, vw: 1280, vh: 720, bot: 6, seen: 'Q,H,F,weak', pauseQuit: true },
     { name: 'L05-640', level: 5, vw: 640, vh: 360, bot: 7, wrongShot: true },
+    { name: 'L24-844', level: 24, vw: 844, vh: 390, bot: 8, seen: 'Q,H,F,weak' },
   ];
   const only = process.argv.slice(3);
   const out = [];

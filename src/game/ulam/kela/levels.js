@@ -29,12 +29,15 @@ export const BASE = [
   { name: 'הקורה השבורה', ammo: 'FRQR', items: [['col', 300, 370, 2, 'stone'], ['col', 440, 370, 2, 'stone'], ['plank', 370, 310, 170], ['pole', 330, 300, 'helmet', 40], ['pole', 410, 300, 'shield', 40], ['pole', 370, 370, 'helmet', 36]], weak: [[2, 0]] },
   { name: 'מגדל על כדים', ammo: 'QHR', items: [['jar', 340, 370], ['jar', 370, 370], ['jar', 400, 370], ['slab', 370, 340, 110], ['col', 370, 322, 3, 'stone'], ['pole', 370, 232, 'helmet', 40], ['pole', 220, 370, 'shield', 46]] },
   { name: 'שתי מצודות', ammo: 'HFQR', items: [['hut', 220, 370, 'stone'], ['hut', 460, 370, 'wood'], ['pole', 220, 292, 'shield', 44], ['pole', 460, 300, 'helmet', 44], ['pole', 340, 370, 'helmet', 50]], weak: [[0, 0]] },
-  { name: 'המבצר', ammo: 'HFQRR', items: [['wall', 180, 370, 2, 3, 'stone'], ['wall', 480, 370, 2, 3, 'stone'], ['slab', 330, 280, 340], ['pole', 270, 262, 'helmet', 44], ['pole', 390, 262, 'helmet', 44], ['pole', 330, 370, 'shield', 52]] },
-  { name: 'שלושה מגדלים', ammo: 'QFHR', items: [['col', 200, 370, 4, 'clay'], ['col', 320, 370, 4, 'wood'], ['col', 440, 370, 4, 'stone'], ['pole', 200, 250, 'helmet', 40], ['pole', 320, 250, 'shield', 40], ['pole', 440, 250, 'helmet', 40]] },
+  // hardened (build 143, the last group must be harder at "perfect"): one more target, a shield on the ground behind the left wall
+  { name: 'המבצר', ammo: 'HFQRR', items: [['wall', 180, 370, 2, 3, 'stone'], ['wall', 480, 370, 2, 3, 'stone'], ['slab', 330, 280, 340], ['pole', 270, 262, 'helmet', 44], ['pole', 390, 262, 'helmet', 44], ['pole', 330, 370, 'shield', 52], ['pole', 120, 370, 'shield', 44]] },
+  // hardened (build 143): the towers are wood, stone, stone (the spec: clay, wood, stone)
+  { name: 'שלושה מגדלים', ammo: 'QFHR', items: [['col', 200, 370, 4, 'wood'], ['col', 320, 370, 4, 'stone'], ['col', 440, 370, 4, 'stone'], ['pole', 200, 250, 'helmet', 40], ['pole', 320, 250, 'shield', 40], ['pole', 440, 250, 'helmet', 40]] },
   { name: 'החומה הכפולה', ammo: 'HQFRR', items: [['wall', 480, 370, 2, 4, 'stone'], ['col', 300, 370, 2, 'wood'], ['pole', 300, 310, 'helmet', 40], ['gate', 200, 370], ['pole', 200, 370, 'shield', 40], ['pole', 390, 370, 'helmet', 50]] },
   // moved (calibration): the shield from x 260 (inside the stone hut, under the wooden one) to x 330, beside the hut on the hill
   // (item 2, +70; at +50 and +60 its foot pressed the hut's wall out of place) — inside, no throw reached it: the bot without noise lost, and with noise won 25% (bar 70%)
-  { name: 'המצודה הגבוהה', ammo: 'HFQFR', items: [['hill', 260, 220, 80], ['hut', 260, 290, 'stone'], ['pole', 330, 290, 'shield', 40], ['hut', 260, 212, 'wood'], ['pole', 260, 142, 'helmet', 40], ['col', 520, 370, 3, 'stone'], ['pole', 470, 370, 'helmet', 50]] },
+  // hardened (build 143): one more target, a helmet on the ground behind the hill
+  { name: 'המצודה הגבוהה', ammo: 'HFQFR', items: [['hill', 260, 220, 80], ['hut', 260, 290, 'stone'], ['pole', 330, 290, 'shield', 40], ['hut', 260, 212, 'wood'], ['pole', 260, 142, 'helmet', 40], ['col', 520, 370, 3, 'stone'], ['pole', 470, 370, 'helmet', 50], ['pole', 125, 370, 'helmet', 44]] },
   { name: 'גָּלְיָת', ammo: 'RRRRR', items: [['col', 508, 370, 2, 'stone'], ['pole', 508, 310, 'great', 104], ['blk', 464, 370, 'stone'], ['slab', 464, 340, 30]], goliath: { x: 410 }, fixed: { N: 5, G: 3, P: 1 }, tip: 'רק אבן במצח מפילה את גָּלְיָת · ״חֲמִשָּׁה חַלֻּקֵי אֲבָנִים״ (שמואל א יז, מ)' },
 ];
 
@@ -60,10 +63,10 @@ export const CAL = [
   { n: 18, add: 0, N: 4, G: 3, P: 2, win: 0.99, wG: 0.76, wP: 0.37, w: [0.01, 0.37, 0.76, 0.99] },
   { n: 19, add: 0, N: 3, G: 2, P: 1, win: 1, wG: 0.93, wP: 0.56, w: [0.56, 0.93, 1] },
   { n: 20, add: 0, N: 4, G: 2, P: 1, win: 0.99, wG: 0.62, wP: 0, w: [0, 0.62, 0.97, 0.99] },
-  { n: 21, add: 0, N: 5, G: 3, P: 2, win: 1, wG: 0.88, wP: 0.39, w: [0, 0.39, 0.88, 0.99, 1] },
-  { n: 22, add: 0, N: 4, G: 3, P: 2, win: 0.99, wG: 0.8, wP: 0.49, w: [0.02, 0.49, 0.8, 0.99] },
+  { n: 21, add: 1, N: 6, G: 6, P: 4, win: 0.81, wG: 0.81, wP: 0.14, w: [0, 0, 0.03, 0.14, 0.44, 0.81] },
+  { n: 22, add: 0, N: 4, G: 3, P: 2, win: 1, wG: 0.69, wP: 0.07, w: [0, 0.07, 0.69, 1] },
   { n: 23, add: 0, N: 5, G: 4, P: 3, win: 0.98, wG: 0.72, wP: 0.45, w: [0, 0, 0.45, 0.72, 0.98] },
-  { n: 24, add: 0, N: 5, G: 4, P: 3, win: 0.87, wG: 0.68, wP: 0.29, w: [0, 0, 0.29, 0.68, 0.87] },
+  { n: 24, add: 1, N: 6, G: 6, P: 4, win: 0.76, wG: 0.76, wP: 0.08, w: [0, 0, 0.03, 0.08, 0.24, 0.76] },
   { n: 25, add: 0, N: 5, G: 3, P: 1, win: 1, wG: 1, wP: 0.93, w: [0.93, 1, 1, 1, 1] },
 ];
 // ── /CAL ──

@@ -42,38 +42,38 @@ export const TABLE = [
 ];
 
 // ── CAL (written by tools/p143-migdal-calibrate.mjs --write) ──
-// bot seeds 1…200; written 2026-12-01
+// bot seeds 1…200 (with the look-ahead); written 2026-12-01
 export const CAL = [
-  {seed: 7301, H: 6, G: 4, P: 3, rates: {ok: 1, good: 0.905, perfect: 0.84}, note: "P raised to the fewest stones the bot needed"},   // 1
+  {seed: 7301, H: 6, G: 4, P: 3, rates: {ok: 1, good: 0.955, perfect: 0.84}, note: "P raised to the fewest stones the bot needed"},   // 1
   {seed: 7302, H: 7, G: 4, P: 3, rates: {ok: 1, good: 0.94, perfect: 0.795}, note: "P raised to the fewest stones the bot needed"},   // 2
-  {seed: 7303, H: 8, G: 5, P: 4, rates: {ok: 1, good: 0.51, perfect: 0.3}},   // 3
-  {seed: 7304, H: 8, G: 6, P: 3, rates: {ok: 1, good: 0.675, perfect: 0.28}},   // 4
-  {seed: 7305, H: 10, G: 6, P: 5, rates: {ok: 0.995, good: 0.64, perfect: 0.47}},   // 5
-  {seed: 7306, H: 12, G: 10, P: 5, rates: {ok: 0.975, good: 0.53, perfect: 0.375}},   // 6
-  {seed: 7307, K: 5, rates: {ok: 0.895, good: 0.79, perfect: 0.625}, note: "K 6→5; perfect outside the band (the ok bar wins)"},   // 7
-  {seed: 7308, K: 5, rates: {ok: 0.95, good: 0.855, perfect: 0.615}, note: "K 7→5; perfect outside the band (the ok bar wins)"},   // 8
-  {seed: 7309, K: 7, rates: {ok: 0.805, good: 0.675, perfect: 0.505}, note: "K 8→7; perfect outside the band (the ok bar wins)"},   // 9
-  {seed: 7310, K: 6, rates: {ok: 0.88, good: 0.79, perfect: 0.67}, note: "K 9→6; perfect outside the band (the ok bar wins)"},   // 10
-  {seed: 7311, K: 7, rates: {ok: 0.88, good: 0.805, perfect: 0.6}, note: "K 10→7; perfect outside the band (the ok bar wins)"},   // 11
-  {seed: 7372, K: 7, rates: {ok: 0.82, good: 0.695, perfect: 0.495}, note: "seed+30; K 12→7; perfect outside the band (the ok bar wins)"},   // 12
-  {seed: 7343, K: 7, rates: {ok: 0.77, good: 0.665, perfect: 0.495}, note: "seed+30; K 12→7; perfect outside the band (the ok bar wins)"},   // 13
-  {seed: 7344, K: 9, rates: {ok: 0.765, good: 0.59, perfect: 0.415}, note: "seed+30; K 14→9; perfect outside the band (the ok bar wins)"},   // 14
-  {seed: 7315, K: 8, rates: {ok: 0.765, good: 0.585, perfect: 0.38}, note: "K 16→8; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 15
-  {seed: 7316, K: 8, rates: {ok: 0.735, good: 0.565, perfect: 0.4}, note: "K 18→8; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 16
-  {seed: 7317, K: 9, rates: {ok: 0.74, good: 0.65, perfect: 0.445}, note: "K 20→9; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 17
-  {seed: 7318, K: 8, rates: {ok: 0.745, good: 0.61, perfect: 0.435}, note: "K 22→8; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 18
-  {seed: 7319, H: 12, G: 10, P: 5, rates: {ok: 0.99, good: 0.59, perfect: 0.25}},   // 19
-  {seed: 7320, K: 6, rates: {ok: 0.875, good: 0.795, perfect: 0.56}, note: "K 10→6; perfect outside the band (the ok bar wins)"},   // 20
-  {seed: 7321, K: 9, rates: {ok: 0.71, good: 0.525, perfect: 0.38}, note: "K 20→9; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 21
-  {seed: 7322, H: 14, G: 11, P: 7, rates: {ok: 0.92, good: 0.52, perfect: 0.3}},   // 22
-  {seed: 7353, K: 7, rates: {ok: 0.7, good: 0.57, perfect: 0.495}, note: "seed+30; K 12→7; perfect outside the band (the ok bar wins)"},   // 23
-  {seed: 7324, K: 9, rates: {ok: 0.745, good: 0.66, perfect: 0.505}, note: "K 24→9; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 24
-  {seed: 7325, H: 14, G: 7, P: 5, rates: {ok: 0.98, good: 0.61, perfect: 0.345}},   // 25
-  {seed: 7326, K: 7, rates: {ok: 0.715, good: 0.625, perfect: 0.465}, note: "K 11→7; perfect outside the band (the ok bar wins)"},   // 26
-  {seed: 7327, K: 7, rates: {ok: 0.735, good: 0.62, perfect: 0.4}, note: "K 24→7; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 27
-  {seed: 7328, H: 14, G: 16, P: 9, rates: {ok: 0.74, good: 0.395, perfect: 0.105}, note: "H 16→14"},   // 28
-  {seed: 7329, K: 7, rates: {ok: 0.705, good: 0.45, perfect: 0.19}, note: "K 14→7; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 29
-  {seed: 7330, K: 5, rates: {ok: 0.73, good: 0.55, perfect: 0.415}, note: "K 30→5; no seed held the bar within 5 changes: K lowered further; perfect outside the band"},   // 30
+  {seed: 7303, H: 8, G: 5, P: 4, rates: {ok: 1, good: 0.645, perfect: 0.345}},   // 3
+  {seed: 7304, H: 8, G: 4, P: 3, rates: {ok: 1, good: 0.785, perfect: 0.725}, note: "P raised to the fewest stones the bot needed"},   // 4
+  {seed: 7305, H: 10, G: 6, P: 5, rates: {ok: 1, good: 0.73, perfect: 0.525}, note: "P raised to the fewest stones the bot needed"},   // 5
+  {seed: 7306, H: 12, G: 6, P: 5, rates: {ok: 1, good: 0.52, perfect: 0.4}},   // 6
+  {seed: 7307, K: 5, rates: {ok: 0.895, good: 0.805, perfect: 0.665}, note: "K 6→5; perfect outside the band (the ok bar wins)"},   // 7
+  {seed: 7308, K: 6, rates: {ok: 0.925, good: 0.79, perfect: 0.57}, note: "K 7→6; perfect outside the band (the ok bar wins)"},   // 8
+  {seed: 7309, K: 7, rates: {ok: 0.845, good: 0.73, perfect: 0.595}, note: "K 8→7; perfect outside the band (the ok bar wins)"},   // 9
+  {seed: 7310, K: 7, rates: {ok: 0.905, good: 0.825, perfect: 0.61}, note: "K 9→7; perfect outside the band (the ok bar wins)"},   // 10
+  {seed: 7311, K: 8, rates: {ok: 0.88, good: 0.805, perfect: 0.6}, note: "K 10→8; perfect outside the band (the ok bar wins)"},   // 11
+  {seed: 7342, K: 9, rates: {ok: 0.79, good: 0.685, perfect: 0.565}, note: "seed+30; K 12→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 12
+  {seed: 7313, K: 13, rates: {ok: 0.705, good: 0.585, perfect: 0.355}, note: "K 12→13; perfect outside the band (the ok bar wins)"},   // 13
+  {seed: 7314, K: 12, rates: {ok: 0.745, good: 0.6, perfect: 0.425}, note: "K 14→12; perfect outside the band (the ok bar wins)"},   // 14
+  {seed: 7345, K: 12, rates: {ok: 0.72, good: 0.615, perfect: 0.4}, note: "seed+30; K 16→12; perfect outside the band (the ok bar wins)"},   // 15
+  {seed: 7376, K: 14, rates: {ok: 0.565, good: 0.445, perfect: 0.24}, note: "seed+60; K 18→14; K at the limit 14: ok under the bar"},   // 16
+  {seed: 7347, K: 15, rates: {ok: 0.625, good: 0.465, perfect: 0.27}, note: "seed+30; K 20→15; K at the limit 15: ok under the bar"},   // 17
+  {seed: 7348, K: 17, rates: {ok: 0.535, good: 0.395, perfect: 0.2}, note: "seed+30; K 22→17; K at the limit 17: ok under the bar"},   // 18
+  {seed: 7319, H: 12, G: 6, P: 5, rates: {ok: 1, good: 0.7, perfect: 0.63}, note: "P raised to the fewest stones the bot needed"},   // 19
+  {seed: 7350, K: 9, rates: {ok: 0.71, good: 0.655, perfect: 0.425}, note: "seed+30; K 10→9; perfect outside the band (the ok bar wins)"},   // 20
+  {seed: 7321, K: 17, rates: {ok: 0.325, good: 0.25, perfect: 0.16}, note: "K 20→17; K at the limit 17: ok under the bar"},   // 21
+  {seed: 7322, H: 14, G: 12, P: 9, rates: {ok: 0.975, good: 0.585, perfect: 0.15}},   // 22
+  {seed: 7383, K: 9, rates: {ok: 0.51, good: 0.43, perfect: 0.335}, note: "seed+60; K 12→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 23
+  {seed: 7324, K: 18, rates: {ok: 0.23, good: 0.145, perfect: 0.075}, note: "K 24→18; K at the limit 18: ok under the bar; perfect outside the band"},   // 24
+  {seed: 7325, H: 14, G: 7, P: 5, rates: {ok: 0.99, good: 0.615, perfect: 0.455}},   // 25
+  {seed: 7356, K: 9, rates: {ok: 0.585, good: 0.535, perfect: 0.41}, note: "seed+30; K 11→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 26
+  {seed: 7357, K: 18, rates: {ok: 0.095, good: 0.05, perfect: 0.01}, note: "seed+30; K 24→18; K at the limit 18: ok under the bar; perfect outside the band"},   // 27
+  {seed: 7328, H: 16, G: 15, P: 8, rates: {ok: 0.8, good: 0.45, perfect: 0.19}},   // 28
+  {seed: 7329, K: 11, rates: {ok: 0.225, good: 0.22, perfect: 0.2}, note: "K 14→11; K at the limit 11: ok under the bar; perfect outside the band"},   // 29
+  {seed: 7390, K: 23, rates: {ok: 0.005, good: 0, perfect: 0}, note: "seed+60; K 30→23; K at the limit 23: ok under the bar; perfect outside the band"},   // 30
 ];
 // ── /CAL ──
 

@@ -8,13 +8,41 @@
  * − 1000·[top > L]; survival 1000·support − 25·holes − 10·over − 10·top − 4·dist. Ties: the smaller |k − centre|, then the smaller
  * rotation. "חיזוק": after every sixth stone, when the height is at least 4 cells and one is left. A child's noise from
  * mulberry32(botSeed): 10% the second-best place; 20% the position moves half a cell right or left (half and half).
- * No look-ahead in the physics: it plays the real physics.
+ * Look-ahead in the physics (the lead's change to §3.7): the 6 best places by the score are each tried on the real world inside
+ * g.trial (model.js: everything — bodies, the engine's pairs and cached impulses, the detector's order, the game's state — is
+ * saved and put back exactly, so the trial is the real future and the real game is not changed by a single bit): the stone is
+ * dropped from the hanging height and the world runs until the tower settles. A place where a stone falls (in a puzzle, also one
+ * where the tower crosses the line) is rejected; the best place left is chosen; when none is left, the one that loses the fewest
+ * stones (then the score). The child's noise comes after that choice ("second best" = the next in that order). (Decision,
+ * reported: a cloned world was tried first and disagreed with the real one in ~20% of the drops — matter's cached contact
+ * impulses and the detector's sort order are part of the state — hence the exact save/restore.)
  * (Decision, reported: `top` is read as the stone's own top after the drop, -ghost.top / 24 cells. Read as the whole tower's height,
  * every place below the current top scores the same, and the bot built thin spires; measured, both readings lose about as many
  * stones, and the stone's own top keeps puzzles low.) */
 import { rng } from '../gazit/model.js';
 import { orient, rotsOf, CELL } from './shapes.js';
 import { leftRange } from './model.js';
+
+export const LOOK = 6;
+/** try one place on the game itself inside g.trial (everything is put back exactly): { lost, crossed } */
+export function tryPlace(g, c) {
+  if (c.f.gh.fall) return { lost: 1, crossed: false };
+  return g.trial((t) => {
+    const f0 = t.fallen;
+    t.drop(c.rot, c.left);
+    let n = 0;
+    do { t.tick(); } while (t.status === 'play' && !t.settled && ++n < 3000);
+    return { lost: t.fallen - f0, crossed: t.def.mode === 'puzzle' && t.height > t.def.L + 0.02 };
+  });
+}
+/** the candidates in the order of the look-ahead: the first `look` by the score, tried; the surviving first */
+export function lookOrder(g, C = candidates(g), look = LOOK) {
+  const top = C.slice(0, look);
+  const tried = top.map((c, j) => ({ c, j, ...tryPlace(g, c) }));
+  const ok = tried.filter((t) => !t.lost && !t.crossed), bad = tried.filter((t) => t.lost || t.crossed);
+  bad.sort((x, y) => x.lost - y.lost || x.crossed - y.crossed || x.j - y.j);
+  return [...ok, ...bad].map((t) => ({ ...t.c, lost: t.lost, crossed: t.crossed })).concat(C.slice(look));
+}
 
 export function features(g, key, rot, left, cell) {
   const gh = g.ghost(key, rot, left, cell);
@@ -43,13 +71,14 @@ export function candidates(g) {
   out.sort((a, b) => b.score - a.score || a.tie - b.tie || a.rot - b.rot || a.left - b.left);
   return out;
 }
-/** the bot as a player for model.playOut: botSeed 0 = no noise */
-export function makeBot(botSeed = 0) {
+/** the bot as a player for model.playOut: botSeed 0 = no noise; look = how many places the look-ahead tries (0 = none) */
+export function makeBot(botSeed = 0, look = LOOK) {
   const R = botSeed ? rng(botSeed) : null;
   let lastHelpAt = 0;
   return (g) => {
     if (g.help > 0 && g.used > 0 && g.used % 6 === 0 && g.used !== lastHelpAt && g.height >= 4 && g.canReinforce()) { lastHelpAt = g.used; return { reinforce: true }; }
-    const C = candidates(g); if (!C.length) return null;
+    let C = candidates(g); if (!C.length) return null;
+    if (look > 0) C = lookOrder(g, C, look);
     let m = C[0];
     if (R) {
       const a = R(), b = R(), c = R();

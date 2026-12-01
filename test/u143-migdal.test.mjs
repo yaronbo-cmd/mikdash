@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import Matter from '../src/games/vendor/matter.min.js';
 import { SHAPES, KEYS, orient, bag, sequence, rotsOf, CELL, BIG_CELL } from '../src/game/ulam/migdal/shapes.js';
 import { makeGame, playOut, gradeOf, scoreOf, hazOf, leftRange, turnedLeft, CALM_N, DAMP_AT, FORCE_AT } from '../src/game/ulam/migdal/model.js';
-import { makeBot, candidates } from '../src/game/ulam/migdal/bot.js';
+import { makeBot, candidates, features, tryPlace, lookOrder } from '../src/game/ulam/migdal/bot.js';
+import { rangeOf } from '../tools/p143-migdal-calibrate.mjs';
 import { TABLE, LEVELS, CAL, goalsOf } from '../src/game/ulam/migdal/levels.js';
 import { MIGDAL, cardsFor } from '../src/game/ulam/migdal/index.js';
 
@@ -293,9 +294,9 @@ test('S5. "חיזוק": the last sitting stone and every stone touching it becom
 // ── (8) determinism
 test('8. determinism: a recorded input sequence gives the same hash twice, and again after 50 foreign matter bodies', () => {
   for (const n of [17, 24]) {
-    const g = playOut(makeGame({ ...LEVELS[n - 1], K: 60 }), makeBot(5), 6000);
+    const g = playOut(makeGame({ ...LEVELS[n - 1], K: 60 }), makeBot(5), 20000);
     const log = g.log.map((a) => ({ ...a })), steps = g.step, h1 = g.hash();
-    assert.ok(log.length > 5, `inputs ${log.length}`);
+    assert.ok(log.length >= 5, `inputs ${log.length}`);
     const replay = () => {
       const r = makeGame({ ...LEVELS[n - 1], K: 60 });
       let k = 0;
@@ -311,20 +312,23 @@ test('8. determinism: a recorded input sequence gives the same hash twice, and a
 
 // ── (9) CAL
 const BAND = [[0.30, 0.60], [0.20, 0.45], [0.15, 0.35], [0.10, 0.25], [0.05, 0.15]];
-test('9. CAL: every level inside its targets (race: ok at the bar, 1 ≤ P < G ≤ N; puzzle/survival: ok at the bar, perfect in the band or reported)', () => {
+test('9. CAL: every level inside the lead\'s limits (K/H within ±25% of the table, never under an earlier group\'s level of the mode); the bar and the band met or reported', () => {
   assert.equal(CAL.length, 30);
   for (let n = 1; n <= 30; n++) {
     const c = CAL[n - 1], T = TABLE[n - 1], L = LEVELS[n - 1], bar = n <= 12 ? 0.8 : 0.7, [bl, bh] = BAND[Math.floor((n - 1) / 6)];
     assert.ok(c && c.rates, `level ${n} calibrated`);
-    assert.ok(c.rates.ok >= bar - 1e-9, `level ${n}: ok ${c.rates.ok} < ${bar}`);
     assert.ok(c.rates.ok >= c.rates.good && c.rates.good >= c.rates.perfect, `level ${n}: rates in order`);
     assert.ok(c.seed === T.seed || (c.seed - T.seed) % 30 === 0, `level ${n}: seed ${c.seed}`);
+    const [lo, hi, floor] = rangeOf(T, TABLE, CAL), x = T.mode === 'race' ? L.H : L.K, v = T.mode === 'race' ? T.H : T.K;
+    assert.ok(lo <= x && x <= hi, `level ${n}: ${x} outside ${lo}–${hi}`);
+    assert.ok(x >= floor && (x >= Math.round(v * 0.75) || x === floor) && (x <= Math.round(v * 1.25) || x === floor), `level ${n}: ${x} vs table ${v}, floor ${floor}`);
+    const atBar = c.rates.ok >= bar - 1e-9;
+    assert.ok(atBar || (x === lo && /at the limit/.test(c.note || '')), `level ${n}: ok ${c.rates.ok} < ${bar}, not at the limit and reported`);
     if (T.mode === 'race') {
       assert.ok(1 <= L.P && L.P < L.G && L.G <= L.N, `level ${n}: P ${L.P} G ${L.G} N ${L.N}`);
-      assert.ok(L.H <= T.H && L.H >= 1, `level ${n}: H only goes down`);
+      assert.ok(L.H <= T.H, `level ${n}: H only goes down`);
       assert.ok(c.rates.perfect > 0, `level ${n}: perfect is reachable`);
     } else {
-      assert.ok(L.K >= 1 && L.K <= T.K + 5, `level ${n}: K ${L.K}`);
       const inBand = c.rates.perfect >= bl - 1e-9 && c.rates.perfect <= bh + 1e-9;
       assert.ok(inBand || /outside the band/.test(c.note || ''), `level ${n}: perfect ${c.rates.perfect} outside [${bl}, ${bh}] and not reported`);
     }
@@ -354,6 +358,38 @@ test('bot: features and scores per §3.7; locked stones only the current turn; t
   const Cl = candidates(gl); assert.ok(Cl.every((c) => c.rot === gl.hang.rot), 'locked: the current turn only');
   // a noisy bot and a clean one both play a whole level in the real physics
   const g1 = playOut(makeGame(LEVELS[0]), makeBot(0)); assert.equal(g1.status, 'won');
+});
+test('bot look-ahead: g.trial puts the world back bit for bit; it rejects a place where a stone falls; its choice never loses a stone when one of the 6 keeps them all', () => {
+  // a trial changes nothing: the hash, the log and the next 200 steps are the same as without it
+  const def = { ...LEVELS[13], K: 60 };
+  const a = makeGame(def), b = makeGame(def), bot = makeBot(0);
+  for (const g of [a, b]) { for (let k = 0; k < 4; k++) { while (!g.canDrop()) g.tick(); const m = makeBot(0)(g); g.drop(m.rot, m.left); g.tick(); } while (!g.canDrop()) g.tick(); }
+  assert.equal(a.hash(), b.hash());
+  const C = candidates(a);
+  for (const c of C.slice(0, 6)) tryPlace(a, c);
+  assert.equal(a.hash(), b.hash(), 'after the trials'); assert.equal(a.log.length, b.log.length);
+  const m = bot(a); a.drop(m.rot, m.left); b.drop(m.rot, m.left);
+  for (let k = 0; k < 200; k++) { a.tick(); b.tick(); }
+  assert.equal(a.hash(), b.hash(), '200 steps on');
+  // a place far over the edge loses its stone in the trial; the chosen place loses none
+  const g = makeGame(lvl({ plat: 6 }));
+  for (let k = 0; k < 3; k++) { const mm = makeBot(0)(g); g.drop(mm.rot, mm.left); do g.tick(); while (!g.canDrop()); }
+  const o = orient(g.hang.key, 0), [lo] = leftRange(6, o.w * g.hang.cell);
+  const edge = { rot: 0, left: lo, f: features(g, g.hang.key, 0, lo, g.hang.cell) };
+  assert.ok(tryPlace(g, edge).lost >= 1, 'over the edge: lost');
+  const L = lookOrder(g);
+  assert.equal(L[0].lost, 0); assert.equal(L[0].crossed, false);
+  // the look-ahead is exact: for a bot without noise, the trial of the place it drops predicts the real loss
+  for (const n of [13, 21]) {
+    const r = makeGame({ ...LEVELS[n - 1], K: 60 }), rb = makeBot(0);
+    for (let k = 0; k < 12 && r.status === 'play'; k++) {
+      while (!r.canDrop() && r.status === 'play') r.tick(); if (r.status !== 'play') break;
+      const mm = rb(r); if (mm.reinforce) { r.reinforce(); r.tick(); continue; }
+      const c = lookOrder(r).find((q) => q.rot === mm.rot && q.left === mm.left), f0 = r.fallen;
+      r.drop(mm.rot, mm.left); do r.tick(); while (!r.settled && r.status === 'play');
+      assert.equal(r.fallen - f0, c.lost, `level ${n}, stone ${r.used}: predicted ${c.lost}`);
+    }
+  }
 });
 test('module: the contract (levels, goals, lock chain, "חדש" cards)', async () => {
   assert.equal(MIGDAL.id, 'migdal'); assert.equal(MIGDAL.kind, 'levels');

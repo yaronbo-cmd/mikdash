@@ -29,7 +29,7 @@
 import Matter from '../../../games/vendor/matter.min.js';
 import { CELL, BIG_CELL, orient, bag, rotsOf } from './shapes.js';
 
-const { Engine, Bodies, Body, Composite, Events, Sleeping, Collision, Bounds } = Matter;
+const { Engine, Bodies, Body, Composite, Events, Sleeping, Collision, Bounds, Common } = Matter;
 
 export const STEP_MS = 1000 / 60;
 export const DROP_V = 2.4;                 // the steady descent before the first touch (6 cells a second)
@@ -340,6 +340,11 @@ export function makeGame(def) {
       return false;
     },
     tick,
+    /** run fn(g) on this very game and then put everything back exactly — the engine's bodies, its pairs with their cached
+     *  impulses, the detector's order, the world's lists, matter's id counter and the game's own state — so that the next real
+     *  step is bit for bit the step it would have been (the bot's look-ahead, §3.7; the determinism test replays a game the
+     *  look-ahead bot played and must reach the same hash). Returns what fn returns. */
+    trial(fn) { const sv = saveAll(); try { return fn(g); } finally { restoreAll(sv); } },
     ghost: (key, rot, left, cell, opt) => ghost(key, rot, left, cell, opt),
     /** a test hook: put a stone straight into the world as a free stone (its box's left edge and bottom), not counted as used */
     _place(key, rot, left, bottom, haz = {}, o = {}) { const st = addStone({ i: stones.length + 1000, key, haz, cell: haz.big ? BIG_CELL : CELL }, rot, left, bottom, 'free'); settled = false; if (!o.keepClock || t0 == null) t0 = step; return st; },
@@ -407,6 +412,66 @@ export function makeGame(def) {
       return { lo, hi, com: { x: cx, y: cy }, ok: lo < cx - 1e-6 && cx + 1e-6 < hi, holes, over, cols: colBottoms };
     }
   }
+  // ── save / restore everything (g.trial)
+  const BODY_V = ['position', 'positionPrev', 'velocity', 'positionImpulse', 'constraintImpulse', 'force'];
+  const BODY_N = ['angle', 'anglePrev', 'angularVelocity', 'speed', 'angularSpeed', 'motion', 'sleepCounter', 'isSleeping', 'totalContacts', 'torque', 'deltaTime'];
+  function saveB(b) {
+    const o = { b, v: BODY_V.map((k) => ({ ...b[k] })), n: BODY_N.map((k) => b[k]), vx: b.vertices.map((v) => [v.x, v.y]), ax: b.axes.map((v) => [v.x, v.y]),
+      bo: [b.bounds.min.x, b.bounds.min.y, b.bounds.max.x, b.bounds.max.y] };
+    return o;
+  }
+  function restoreB(o) {
+    const b = o.b;
+    BODY_V.forEach((k, j) => Object.assign(b[k], o.v[j]));
+    BODY_N.forEach((k, j) => { b[k] = o.n[j]; });
+    b.vertices.forEach((v, j) => { v.x = o.vx[j][0]; v.y = o.vx[j][1]; });
+    b.axes.forEach((v, j) => { v.x = o.ax[j][0]; v.y = o.ax[j][1]; });
+    b.bounds.min.x = o.bo[0]; b.bounds.min.y = o.bo[1]; b.bounds.max.x = o.bo[2]; b.bounds.max.y = o.bo[3];
+  }
+  function savePair(p) {
+    const c = p.collision;
+    return { p, f: { ...p }, c, cf: { ...c, normal: { ...c.normal }, tangent: { ...c.tangent }, penetration: { ...c.penetration }, supports: c.supports.slice() },
+      ct: p.contacts.slice(), ctf: p.contacts.map((q) => ({ ...q })) };
+  }
+  function restorePair(o) {
+    const { p, c } = o;
+    Object.assign(p, o.f);
+    const { normal, tangent, penetration, supports, ...rest } = o.cf;
+    Object.assign(c, rest); Object.assign(c.normal, normal); Object.assign(c.tangent, tangent); Object.assign(c.penetration, penetration);
+    c.supports.length = 0; c.supports.push(...supports);
+    p.contacts.length = 0; p.contacts.push(...o.ct); o.ct.forEach((q, j) => Object.assign(q, o.ctf[j]));
+  }
+  const arr = (a) => (a ? { a, c: a.slice() } : null);
+  const putArr = (o) => { if (o) { o.a.length = 0; o.a.push(...o.c); } };
+  function saveAll() {
+    const det = engine.detector, P = engine.pairs;
+    const bodies = [];
+    for (const b of Composite.allBodies(world)) { bodies.push(saveB(b)); if (b.parts.length > 1) for (const q of b.parts.slice(1)) bodies.push(saveB(q)); }
+    return {
+      bodies, pairs: P.list.map(savePair), table: Object.entries(P.table), list: arr(P.list),
+      cs: arr(P.collisionStart), ca: arr(P.collisionActive), ce: arr(P.collisionEnd),
+      det: det.bodies, detC: det.bodies.slice(), wb: arr(world.bodies), mod: world.isModified, cache: { ...world.cache }, cacheAll: arr(world.cache.allBodies),
+      timing: { ...engine.timing }, nextId: Common._nextId,
+      vars: { step, used, fallen, lives, help, helpUsed, height, settled, t0, status, why, descending, wonAt, maxHeight, forced, damped, hang, events, newHangLater },
+      hangF: hang ? { ...hang } : null, nStones: stones.length, st: stones.map((t) => [t.state, t.calm, t.touch]), pending: pending.slice(), nLog: log.length,
+    };
+  }
+  function restoreAll(sv) {
+    const det = engine.detector, P = engine.pairs;
+    for (const o of sv.bodies) restoreB(o);
+    for (const o of sv.pairs) restorePair(o);
+    for (const k of Object.keys(P.table)) delete P.table[k];
+    for (const [k, v] of sv.table) P.table[k] = v;
+    putArr(sv.list); putArr(sv.cs); putArr(sv.ca); putArr(sv.ce);
+    det.bodies = sv.det; det.bodies.length = 0; det.bodies.push(...sv.detC);
+    putArr(sv.wb); world.isModified = sv.mod; Object.assign(world.cache, sv.cache); putArr(sv.cacheAll);
+    Object.assign(engine.timing, sv.timing); Common._nextId = sv.nextId;
+    ({ step, used, fallen, lives, help, helpUsed, height, settled, t0, status, why, descending, wonAt, maxHeight, forced, damped, hang, events, newHangLater } = sv.vars);
+    if (hang) Object.assign(hang, sv.hangF);
+    stones.length = sv.nStones; stones.forEach((t, j) => { [t.state, t.calm, t.touch] = sv.st[j]; });
+    pending.length = 0; pending.push(...sv.pending); log.length = sv.nLog;
+  }
+
   return g;
 }
 

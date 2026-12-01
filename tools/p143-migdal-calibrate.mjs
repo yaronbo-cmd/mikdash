@@ -85,6 +85,7 @@ async function main() {
   const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
   const S = +opt('--seeds', 200), JOBS = +opt('--jobs', 4), WRITE = args.includes('--write'), JSON_OUT = opt('--json', null);
   const [a, b] = String(opt('--levels', '1-30')).split('-').map(Number);
+  const RESCUE = opt('--rescue', null), MODES = opt('--modes', 'race,puzzle,survival').split(','), PLUS = +opt('--plus', 2);
   const { TABLE, CAL: OLD } = await import('../src/game/ulam/migdal/levels.js');
   const pool = Array.from({ length: JOBS }, () => new Worker(fileURLToPath(import.meta.url)));
   let nextId = 0; const waiting = new Map();
@@ -97,12 +98,23 @@ async function main() {
   };
   const t0 = Date.now();
   const CAL = [], report = [];
-  for (let n = 1; n <= 30; n++) {
+  if (RESCUE) {
+    const list = RESCUE === 'auto' ? OLD.map((c, k) => (c && c.rates.ok < 0.6 ? k + 1 : 0)).filter(Boolean) : RESCUE.split(',').map(Number);
+    CAL.push(...OLD);
+    for (const n of list) {
+      const t1 = Date.now(), T = TABLE[n - 1];
+      const r = await rescue(T, OLD[n - 1], rangeOf(T, TABLE, OLD), runAll, PLUS);
+      CAL[n - 1] = r.cal; report.push({ n, mode: T.mode, table: T.K, ...r.cal, tries: r.tries, secs: (Date.now() - t1) / 1000 });
+      console.log(`level ${String(n).padStart(2)} ${T.mode.padEnd(8)} ${JSON.stringify(r.cal)}  (${r.tries.join(' · ')})  ${((Date.now() - t1) / 1000).toFixed(0)}s / ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    }
+  }
+  for (let n = 1; n <= 30 && !RESCUE; n++) {
     const T = TABLE[n - 1];
-    if (n < a || n > b) { CAL.push(OLD[n - 1] || null); continue; }
+    if (n < a || n > b || !MODES.includes(T.mode)) { CAL.push(OLD[n - 1] || null); continue; }
     const t1 = Date.now();
     const range = rangeOf(T, TABLE, CAL);
-    const r = T.mode === 'race' ? await calRace(T, range, runAll) : await calCount(T, range, runAll);
+    let r = T.mode === 'race' ? await calRace(T, range, runAll) : await calCount(T, range, runAll);
+    if (T.mode !== 'race' && r.cal.rates.ok < RESCUE_OK) { const r2 = await rescue(T, r.cal, range, runAll, PLUS); r = { cal: r2.cal, tries: [...r.tries, ...r2.tries] }; }
     CAL.push(r.cal); report.push({ n, mode: T.mode, table: T.mode === 'race' ? T.H : T.K, range, ...r.cal, tries: r.tries, secs: (Date.now() - t1) / 1000 });
     console.log(`level ${String(n).padStart(2)} ${T.mode.padEnd(8)} range ${range[0]}–${range[1]} ${JSON.stringify(r.cal)}  (${r.tries.join(' · ')})  ${((Date.now() - t1) / 1000).toFixed(0)}s / ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
@@ -176,6 +188,35 @@ async function calCount(T, [lo, hi], runAll) {
   const c = countCal(T, best.seed, best.v);
   c.note = (c.note ? c.note + '; ' : '') + `K at the limit ${best.v.K}: ok under the bar${dist(best.v) > 0 ? '; perfect outside the band' : ''}`;
   return { cal: c, tries };
+}
+// ── the lead's rescue of a puzzle or survival level still under 0.60 after the calibration above (final round): K as calibrated,
+// "חיזוק" +1, then +2 over the table (no more); only then K lower, to at most −35% of the table (the same floor). No hazard is
+// softened. What is still under 0.60 stays, noted "still under 0.6: hand check".
+export const RESCUE_OK = 0.6;
+async function rescue(T, c, [, , floor], runAll, plus = 2) {
+  const tries = [], seed = c.seed, K0 = c.K, lo = Math.max(Math.round(T.K * 0.65), floor);
+  const rates = (res, K) => { const oc = res.map((run) => outcome(T, run, K)), N = oc.length; return { K, ok: oc.filter((x) => x.won).length / N, good: oc.filter((x) => x.won && x.lives >= 2).length / N, perfect: oc.filter((x) => x.won && x.lives >= 3).length / N }; };
+  const pc = (v) => `${(v.ok * 100).toFixed(1)}%`;
+  const done = (v, help, note = []) => {
+    const cal = { seed, K: v.K, help, rates: { ok: r3(v.ok), good: r3(v.good), perfect: r3(v.perfect) } };
+    const notes = [seed !== T.seed ? `seed+${seed - T.seed}` : '', v.K !== T.K ? `K ${T.K}→${v.K}` : '', `help ${T.help}→${help}`, ...note];
+    if (v.ok < RESCUE_OK) notes.push(`still under ${RESCUE_OK}: hand check (${r3(v.ok)})`);
+    cal.note = notes.filter(Boolean).join('; ');
+    return { cal, tries };
+  };
+  let res, h;
+  for (h = T.help + 1; h <= T.help + plus; h++) {
+    res = await runAll({ ...T, seed, K: K0, help: h, lives: 3 });
+    const v = rates(res, K0); tries.push(`K${K0} help ${h}: ${pc(v)}`);
+    if (v.ok >= RESCUE_OK) return done(v, h);
+  }
+  h = T.help + plus;
+  let v = rates(res, K0);
+  for (let K = K0 - 1; K >= lo; K--) {
+    v = rates(res, K); tries.push(`K${K} help ${h}: ${pc(v)}`);
+    if (v.ok >= RESCUE_OK) break;
+  }
+  return done(v, h, v.K < K0 ? [`K lowered (help +${plus} not enough)`] : []);
 }
 function countCal(T, seed, v) {
   const c = { seed, K: v.K, rates: { ok: r3(v.ok), good: r3(v.good), perfect: r3(v.perfect) } };

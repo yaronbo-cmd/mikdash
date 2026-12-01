@@ -7,7 +7,7 @@ import Matter from '../src/games/vendor/matter.min.js';
 import { SHAPES, KEYS, orient, bag, sequence, rotsOf, CELL, BIG_CELL } from '../src/game/ulam/migdal/shapes.js';
 import { makeGame, playOut, gradeOf, scoreOf, hazOf, leftRange, turnedLeft, CALM_N, DAMP_AT, FORCE_AT } from '../src/game/ulam/migdal/model.js';
 import { makeBot, candidates, features, tryPlace, lookOrder } from '../src/game/ulam/migdal/bot.js';
-import { rangeOf } from '../tools/p143-migdal-calibrate.mjs';
+import { rangeOf, RESCUE_OK } from '../tools/p143-migdal-calibrate.mjs';
 import { TABLE, LEVELS, CAL, goalsOf } from '../src/game/ulam/migdal/levels.js';
 import { MIGDAL, cardsFor } from '../src/game/ulam/migdal/index.js';
 
@@ -312,25 +312,37 @@ test('8. determinism: a recorded input sequence gives the same hash twice, and a
 
 // ── (9) CAL
 const BAND = [[0.30, 0.60], [0.20, 0.45], [0.15, 0.35], [0.10, 0.25], [0.05, 0.15]];
-test('9. CAL: every level inside the lead\'s limits (K/H within ±25% of the table, never under an earlier group\'s level of the mode); the bar and the band met or reported', () => {
+test('9. CAL: every level inside the lead\'s limits (K/H ±25% of the table, never under an earlier group\'s level of the mode; a level under 0.60 rescued by "חיזוק" +1, +2, then K to −35%; hazards as in the table; what is left noted for the hand check)', () => {
   assert.equal(CAL.length, 30);
   for (let n = 1; n <= 30; n++) {
     const c = CAL[n - 1], T = TABLE[n - 1], L = LEVELS[n - 1], bar = n <= 12 ? 0.8 : 0.7, [bl, bh] = BAND[Math.floor((n - 1) / 6)];
     assert.ok(c && c.rates, `level ${n} calibrated`);
+    const note = c.note || '';
     assert.ok(c.rates.ok >= c.rates.good && c.rates.good >= c.rates.perfect, `level ${n}: rates in order`);
     assert.ok(c.seed === T.seed || (c.seed - T.seed) % 30 === 0, `level ${n}: seed ${c.seed}`);
     const [lo, hi, floor] = rangeOf(T, TABLE, CAL), x = T.mode === 'race' ? L.H : L.K, v = T.mode === 'race' ? T.H : T.K;
+    assert.ok(c.rates.ok >= RESCUE_OK - 1e-9 || /still under 0\.6: hand check/.test(note), `level ${n}: ok ${c.rates.ok} under ${RESCUE_OK}, not noted for the hand check`);
+    assert.deepEqual(L.haz, T.haz, `level ${n}: hazards as in the table`); assert.deepEqual(L.wind, T.wind, `level ${n}: wind as in the table`);
+    const rescued = c.help != null;
+    if (rescued) {
+      assert.ok(T.mode !== 'race' && L.help > T.help && L.help <= T.help + 2, `level ${n}: help ${L.help} vs table ${T.help}`);
+      assert.ok(new RegExp(`help ${T.help}→${L.help}`).test(note), `level ${n}: help change in the note`);
+      assert.ok(x >= Math.max(Math.round(v * 0.65), floor) && x <= hi, `level ${n}: K ${x} under −35% / the floor ${floor}`);
+      if (x < lo) assert.equal(L.help, T.help + 2, `level ${n}: K under the ±25% range only with help +2`);
+      continue;
+    }
+    assert.equal(L.help, T.help, `level ${n}: help as in the table`);
     assert.ok(lo <= x && x <= hi, `level ${n}: ${x} outside ${lo}–${hi}`);
     assert.ok(x >= floor && (x >= Math.round(v * 0.75) || x === floor) && (x <= Math.round(v * 1.25) || x === floor), `level ${n}: ${x} vs table ${v}, floor ${floor}`);
     const atBar = c.rates.ok >= bar - 1e-9;
-    assert.ok(atBar || (x === lo && /at the limit/.test(c.note || '')), `level ${n}: ok ${c.rates.ok} < ${bar}, not at the limit and reported`);
+    assert.ok(atBar || (x === lo && /at the limit/.test(note)), `level ${n}: ok ${c.rates.ok} < ${bar}, not at the limit and reported`);
     if (T.mode === 'race') {
       assert.ok(1 <= L.P && L.P < L.G && L.G <= L.N, `level ${n}: P ${L.P} G ${L.G} N ${L.N}`);
       assert.ok(L.H <= T.H, `level ${n}: H only goes down`);
       assert.ok(c.rates.perfect > 0, `level ${n}: perfect is reachable`);
     } else {
       const inBand = c.rates.perfect >= bl - 1e-9 && c.rates.perfect <= bh + 1e-9;
-      assert.ok(inBand || /outside the band/.test(c.note || ''), `level ${n}: perfect ${c.rates.perfect} outside [${bl}, ${bh}] and not reported`);
+      assert.ok(inBand || /outside the band/.test(note), `level ${n}: perfect ${c.rates.perfect} outside [${bl}, ${bh}] and not reported`);
     }
   }
 });
@@ -390,6 +402,27 @@ test('bot look-ahead: g.trial puts the world back bit for bit; it rejects a plac
       assert.equal(r.fallen - f0, c.lost, `level ${n}, stone ${r.used}: predicted ${c.lost}`);
     }
   }
+});
+test('bot "חיזוק" (§3.7, the lead\'s rule): only on a settled tower ≥ 4 cells; after every 5th stone, or when no place of the look-ahead survives', () => {
+  let seenA = 0, seenB = 0;
+  for (const [n, s] of [[16, 1], [16, 2], [21, 3], [24, 4]]) {
+    const def = { ...LEVELS[n - 1], K: 60 }, g = playOut(makeGame(def), makeBot(s), 30000);
+    const r = makeGame(def); let k = 0, drops = 0;
+    while (r.step < g.step && k < g.log.length) {
+      while (k < g.log.length && g.log[k].step === r.step) {
+        const a = g.log[k++];
+        if (a.reinforce) {
+          assert.ok(r.height >= 4 && r.help > 0 && r.canReinforce(), `level ${n}: a "חיזוק" on a low or unsettled tower`);
+          if (drops % 5 === 0) seenB++;
+          else { const L = lookOrder(r); assert.ok(L[0].lost || L[0].crossed, `level ${n}: a "חיזוק" after stone ${drops} with a surviving place`); seenA++; }
+        } else drops++;
+        assert.ok(r.input(a));
+      }
+      r.tick();
+    }
+    assert.ok(g.helpUsed <= def.help);
+  }
+  assert.ok(seenA + seenB > 0, 'the bot used "חיזוק"');
 });
 test('module: the contract (levels, goals, lock chain, "חדש" cards)', async () => {
   assert.equal(MIGDAL.id, 'migdal'); assert.equal(MIGDAL.kind, 'levels');

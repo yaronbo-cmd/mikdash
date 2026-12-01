@@ -56,24 +56,24 @@ export const CAL = [
   {seed: 7310, K: 7, rates: {ok: 0.905, good: 0.825, perfect: 0.61}, note: "K 9→7; perfect outside the band (the ok bar wins)"},   // 10
   {seed: 7311, K: 8, rates: {ok: 0.88, good: 0.805, perfect: 0.6}, note: "K 10→8; perfect outside the band (the ok bar wins)"},   // 11
   {seed: 7342, K: 9, rates: {ok: 0.79, good: 0.685, perfect: 0.565}, note: "seed+30; K 12→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 12
-  {seed: 7313, K: 13, rates: {ok: 0.705, good: 0.585, perfect: 0.355}, note: "K 12→13; perfect outside the band (the ok bar wins)"},   // 13
-  {seed: 7314, K: 12, rates: {ok: 0.745, good: 0.6, perfect: 0.425}, note: "K 14→12; perfect outside the band (the ok bar wins)"},   // 14
-  {seed: 7345, K: 12, rates: {ok: 0.72, good: 0.615, perfect: 0.4}, note: "seed+30; K 16→12; perfect outside the band (the ok bar wins)"},   // 15
-  {seed: 7376, K: 14, rates: {ok: 0.565, good: 0.445, perfect: 0.24}, note: "seed+60; K 18→14; K at the limit 14: ok under the bar"},   // 16
-  {seed: 7347, K: 15, rates: {ok: 0.625, good: 0.465, perfect: 0.27}, note: "seed+30; K 20→15; K at the limit 15: ok under the bar"},   // 17
-  {seed: 7348, K: 17, rates: {ok: 0.535, good: 0.395, perfect: 0.2}, note: "seed+30; K 22→17; K at the limit 17: ok under the bar"},   // 18
+  {seed: 7313, K: 12, rates: {ok: 0.74, good: 0.615, perfect: 0.37}, note: "perfect outside the band (the ok bar wins)"},   // 13
+  {seed: 7314, K: 11, rates: {ok: 0.745, good: 0.645, perfect: 0.445}, note: "K 14→11; perfect outside the band (the ok bar wins)"},   // 14
+  {seed: 7375, K: 12, rates: {ok: 0.715, good: 0.605, perfect: 0.365}, note: "seed+60; K 16→12; perfect outside the band (the ok bar wins)"},   // 15
+  {seed: 7406, K: 14, rates: {ok: 0.68, good: 0.56, perfect: 0.325}, note: "seed+90; K 18→14; K at the limit 14: ok under the bar"},   // 16
+  {seed: 7317, K: 15, rates: {ok: 0.635, good: 0.485, perfect: 0.245}, note: "K 20→15; K at the limit 15: ok under the bar"},   // 17
+  {seed: 7408, K: 17, help: 4, rates: {ok: 0.615, good: 0.475, perfect: 0.16}, note: "seed+90; K 22→17; help 2→4"},   // 18
   {seed: 7319, H: 12, G: 6, P: 5, rates: {ok: 1, good: 0.7, perfect: 0.63}, note: "P raised to the fewest stones the bot needed"},   // 19
-  {seed: 7350, K: 9, rates: {ok: 0.71, good: 0.655, perfect: 0.425}, note: "seed+30; K 10→9; perfect outside the band (the ok bar wins)"},   // 20
-  {seed: 7321, K: 17, rates: {ok: 0.325, good: 0.25, perfect: 0.16}, note: "K 20→17; K at the limit 17: ok under the bar"},   // 21
+  {seed: 7350, K: 9, rates: {ok: 0.66, good: 0.61, perfect: 0.41}, note: "seed+30; K 10→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 20
+  {seed: 7321, K: 17, help: 4, rates: {ok: 0.455, good: 0.355, perfect: 0.17}, note: "K 20→17; help 2→4; still under 0.6: hand check (0.455)"},   // 21
   {seed: 7322, H: 14, G: 12, P: 9, rates: {ok: 0.975, good: 0.585, perfect: 0.15}},   // 22
-  {seed: 7383, K: 9, rates: {ok: 0.51, good: 0.43, perfect: 0.335}, note: "seed+60; K 12→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 23
-  {seed: 7324, K: 18, rates: {ok: 0.23, good: 0.145, perfect: 0.075}, note: "K 24→18; K at the limit 18: ok under the bar; perfect outside the band"},   // 24
+  {seed: 7383, K: 9, help: 3, rates: {ok: 0.48, good: 0.45, perfect: 0.385}, note: "seed+60; K 12→9; help 1→3; still under 0.6: hand check (0.48)"},   // 23
+  {seed: 7324, K: 17, help: 4, rates: {ok: 0.49, good: 0.39, perfect: 0.225}, note: "K 24→17; help 2→4; K lowered (help +2 not enough); still under 0.6: hand check (0.49)"},   // 24
   {seed: 7325, H: 14, G: 7, P: 5, rates: {ok: 0.99, good: 0.615, perfect: 0.455}},   // 25
-  {seed: 7356, K: 9, rates: {ok: 0.585, good: 0.535, perfect: 0.41}, note: "seed+30; K 11→9; K at the limit 9: ok under the bar; perfect outside the band"},   // 26
-  {seed: 7357, K: 18, rates: {ok: 0.095, good: 0.05, perfect: 0.01}, note: "seed+30; K 24→18; K at the limit 18: ok under the bar; perfect outside the band"},   // 27
+  {seed: 7356, K: 9, help: 2, rates: {ok: 0.615, good: 0.57, perfect: 0.41}, note: "seed+30; K 11→9; help 1→2"},   // 26
+  {seed: 7327, K: 17, help: 4, rates: {ok: 0.195, good: 0.125, perfect: 0.05}, note: "K 24→17; help 2→4; K lowered (help +2 not enough); still under 0.6: hand check (0.195)"},   // 27
   {seed: 7328, H: 16, G: 15, P: 8, rates: {ok: 0.8, good: 0.45, perfect: 0.19}},   // 28
-  {seed: 7329, K: 11, rates: {ok: 0.225, good: 0.22, perfect: 0.2}, note: "K 14→11; K at the limit 11: ok under the bar; perfect outside the band"},   // 29
-  {seed: 7390, K: 23, rates: {ok: 0.005, good: 0, perfect: 0}, note: "seed+60; K 30→23; K at the limit 23: ok under the bar; perfect outside the band"},   // 30
+  {seed: 7329, K: 9, help: 3, rates: {ok: 0.44, good: 0.375, perfect: 0.255}, note: "K 14→9; help 1→3; K lowered (help +2 not enough); still under 0.6: hand check (0.44)"},   // 29
+  {seed: 7390, K: 20, help: 5, rates: {ok: 0.035, good: 0.02, perfect: 0.005}, note: "seed+60; K 30→20; help 3→5; K lowered (help +2 not enough); still under 0.6: hand check (0.035)"},   // 30
 ];
 // ── /CAL ──
 
@@ -85,6 +85,9 @@ export const LEVELS = TABLE.map((t, k) => {
   const row = { ...t, lives: 3, seed: c.seed ?? t.seed };
   if (t.mode === 'race') { row.H = c.H ?? t.H; row.G = c.G ?? Math.ceil(t.N * 0.6); row.P = c.P ?? Math.ceil(t.N * 0.4); }
   else row.K = c.K ?? t.K;
+  if (c.help != null) row.help = c.help;          // (the lead's rescue: more "חיזוק" before a shorter tower)
+  if (c.haz) row.haz = c.haz;                     // (… and only then one hazard or the wind one notch softer)
+  if (c.wind) row.wind = c.wind;
   if (c.rates) row.rates = c.rates;
   return Object.freeze(row);
 });

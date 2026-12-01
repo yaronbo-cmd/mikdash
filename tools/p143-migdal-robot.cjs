@@ -112,6 +112,9 @@ async function play(browser, file, { name, level, vw, vh, seen = '', quitAfter =
     { name: 'L23-844', level: 23, vw: 844, vh: 390, seen: 'all', shotEvery: [2, 5] },
     { name: 'L22-640', level: 22, vw: 640, vh: 360, seen: 'all', quitAfter: 6, shotEvery: [1, 4] },
     { name: 'L07-640', level: 7, vw: 640, vh: 360, shotEvery: [1] },
+    { name: 'L16-844', level: 16, vw: 844, vh: 390, seen: 'all', shotEvery: [3, 8] },
+    { name: 'L24-844', level: 24, vw: 844, vh: 390, seen: 'all', shotEvery: [3, 8] },
+    { name: 'L30-1280', level: 30, vw: 1280, vh: 720, seen: 'all', shotEvery: [3, 8] },
   ];
   const only = process.argv[3] ? process.argv[3].split(',') : null;
   const res = [];

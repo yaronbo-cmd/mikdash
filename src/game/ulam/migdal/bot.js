@@ -6,7 +6,9 @@
  *   centre of mass from the platform's centre, in cells.
  * The score: race 1000·support − 20·holes − 8·over + 15·top − 3·dist; puzzle 1000·support − 20·holes − 8·over − 25·top − 3·dist
  * − 1000·[top > L]; survival 1000·support − 25·holes − 10·over − 10·top − 4·dist. Ties: the smaller |k − centre|, then the smaller
- * rotation. "חיזוק": after every sixth stone, when the height is at least 4 cells and one is left. A child's noise from
+ * rotation. "חיזוק" (the lead's rule, §3.7): when one is left, the tower has settled and is at least 4 cells high — (a) whenever the
+ * look-ahead finds that none of its 6 places survives (then it chooses again, once per stone), and (b) otherwise after every 5th
+ * placed stone. A child's noise from
  * mulberry32(botSeed): 10% the second-best place; 20% the position moves half a cell right or left (half and half).
  * Look-ahead in the physics (the lead's change to §3.7): the 6 best places by the score are each tried on the real world inside
  * g.trial (model.js: everything — bodies, the engine's pairs and cached impulses, the detector's order, the game's state — is
@@ -74,11 +76,15 @@ export function candidates(g) {
 /** the bot as a player for model.playOut: botSeed 0 = no noise; look = how many places the look-ahead tries (0 = none) */
 export function makeBot(botSeed = 0, look = LOOK) {
   const R = botSeed ? rng(botSeed) : null;
-  let lastHelpAt = 0;
+  let lastHelpAt = 0, rescuedAt = -1;
   return (g) => {
-    if (g.help > 0 && g.used > 0 && g.used % 6 === 0 && g.used !== lastHelpAt && g.height >= 4 && g.canReinforce()) { lastHelpAt = g.used; return { reinforce: true }; }
+    const canHelp = () => g.help > 0 && g.height >= 4 && g.canReinforce();
+    if (g.used > 0 && g.used % 5 === 0 && g.used !== lastHelpAt && canHelp()) { lastHelpAt = g.used; return { reinforce: true }; }
     let C = candidates(g); if (!C.length) return null;
-    if (look > 0) C = lookOrder(g, C, look);
+    if (look > 0) {
+      C = lookOrder(g, C, look);
+      if ((C[0].lost || C[0].crossed) && rescuedAt !== g.used && canHelp()) { rescuedAt = g.used; return { reinforce: true }; }   // (a): then it chooses again
+    }
     let m = C[0];
     if (R) {
       const a = R(), b = R(), c = R();

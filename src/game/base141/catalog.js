@@ -94,7 +94,25 @@ export const PROF_PIN = Object.freeze({ plan: 'pin-01', hatziva: 'pin-02', hoval
 
 export const THINGS = Object.freeze([...LOOKS, ...TOOLS, ...WEAR, ...EXCEL]);   // 31: the collection level
 export const BADGES = Object.freeze([...TITLES, ...PINS, ...FRAMES]);            // 19
-export const ALL = Object.freeze([...THINGS, ...BADGES]);                         // 50
+export const ALL0 = Object.freeze([...THINGS, ...BADGES]);                         // 50
+/* ── the games hall's prizes (build 142, src/game/ulam): handed in through api.js grantItem; shown in the badges tab, under "אולם המשחקים";
+ * NOT counted in the 31 things nor in the 19 badges (the collection level stays as approved). Ids as the hall's model makes them:
+ * ulam-<pin|frame|color|title>-<game>, ulam-card-N, ulam-symbol-N. kind 'mark' = a keepsake: shown, not worn. ── */
+export const ULAM_GAMES = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה' });
+const ULAM_TITLE = { gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר' };
+export const ULAM = Object.freeze([
+  ...Object.entries(ULAM_GAMES).flatMap(([g, n]) => [
+    Object.freeze({ id: `ulam-title-${g}`, kind: 'title', n: ULAM_TITLE[g], how: `אולם המשחקים: ${n}`, rarity: 'heseg', ulam: g }),
+    Object.freeze({ id: `ulam-pin-${g}`, kind: 'pin', n: `סיכת ${n}`, how: `אולם המשחקים: ${n}`, rarity: 'heseg', ulam: g }),
+    Object.freeze({ id: `ulam-frame-${g}`, kind: 'mark', m: 'frame', n: `מסגרת ${n}`, how: `אולם המשחקים: ${n}`, rarity: 'heseg', ulam: g }),
+    Object.freeze({ id: `ulam-color-${g}`, kind: 'mark', m: 'color', n: `צבע כרטיס: ${n}`, how: `אולם המשחקים: ${n}`, rarity: 'heseg', ulam: g }),
+  ]),
+  ...[1, 2, 3].flatMap((i) => [
+    Object.freeze({ id: `ulam-card-${i}`, kind: 'mark', m: 'card', n: `קלף אוסף ${i}`, how: 'אולם המשחקים: נקודות האולם', rarity: 'yachad', ulam: 'hall' }),
+    Object.freeze({ id: `ulam-symbol-${i}`, kind: 'mark', m: 'symbol', n: `סמל ${i}`, how: 'אולם המשחקים: נקודות האולם', rarity: 'yachad', ulam: 'hall' }),
+  ]),
+]);
+export const ALL = Object.freeze([...ALL0, ...ULAM]);
 export const byId = (id) => ALL.find((x) => x.id === id) || null;
 export const profOf = (it) => (it && (it.prof || (it.game && GAMES.find((g) => g.k === it.game).prof))) || null;
 /** the collection level's one-time rewards (§9): points → badge / look */

@@ -62,6 +62,11 @@ export function pic(it) {
   }
   const R = C.RARITY[it.rarity] || C.RARITY.yachad;
   if (it.kind === 'title') return P(`<path d="M8 20h44v20H8z" fill="#FFF2D6" stroke="#141026" stroke-width="2.4"/><path d="M8 20l-4 10 4 10M52 20l4 10-4 10" fill="none" stroke="#141026" stroke-width="2.4"/><path d="M16 30h28" stroke="${R.c}" stroke-width="4" stroke-linecap="round"/>`);
+  if (it.kind === 'mark') {   // the games hall's keepsakes (build 142)
+    if (it.m === 'color') return P(`<circle cx="30" cy="30" r="19" fill="${R.c}" stroke="#141026" stroke-width="2.6"/><path d="M18 30a12 12 0 0 1 24 0z" fill="#FFF2D6" opacity=".6"/>`);
+    if (it.m === 'card') return P(`<rect x="15" y="8" width="30" height="44" rx="5" fill="#FFF2D6" stroke="#141026" stroke-width="2.6"/><path d="M30 20l3.5 7 7.5 1-5.5 5 1.5 7.5-7-4-7 4 1.5-7.5-5.5-5 7.5-1z" fill="${R.c}"/>`);
+    if (it.m === 'symbol') return P(`<path d="M30 8l19 11v22L30 52 11 41V19z" fill="${R.c}" stroke="#141026" stroke-width="2.6"/><circle cx="30" cy="30" r="7" fill="#FFF2D6"/>`);
+  }
   if (it.kind === 'pin') return P(`<circle cx="30" cy="30" r="20" fill="${R.c}" stroke="#141026" stroke-width="2.6"/><path d="M30 18l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#FFF2D6"/>`);
   return P(`<rect x="8" y="8" width="44" height="44" rx="10" fill="none" stroke="${R.c}" stroke-width="7"/><rect x="8" y="8" width="44" height="44" rx="10" fill="none" stroke="#141026" stroke-width="2"/>`);
 }

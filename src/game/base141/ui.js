@@ -20,6 +20,11 @@ const fmt = (n) => String(Math.max(0, Math.floor(+n || 0))).replace(/\B(?=(\d{3}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const stars = (n) => '★'.repeat(n | 0) + '☆'.repeat(3 - (n | 0));
 const LV = ['', 'א', 'ב', 'ג'];
+/** a light tint of a rarity colour (the tile's gradient: the rarity seen from afar, round 1 of the review) */
+const tint = (hex, k = 0.62) => { const n = parseInt(String(hex).slice(1), 16), m = (c) => Math.round(c + (255 - c) * k); return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`; };
+const KIND = { look: 'מראה לכהן', tool: 'כלי עבודה', wear: 'בגד עבודה', title: 'תואר לכרטיס', pin: 'סיכה לכרטיס', frame: 'מסגרת לכרטיס' };
+/** the seal's run as five stones that light one by one (what counts is seen before he gets stuck) */
+const pips = (n, cls = '') => `<span class="b41-pips ${cls}">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 
 export function createUI(H, B) {
   let css = false, root = null, home = null, stage = null, sumOpen = false, homeBtn = null, scr = null;
@@ -45,11 +50,22 @@ export function createUI(H, B) {
     const draw = (bump) => {
       const p = B.purse(), d = H.hebDate ? H.hebDate() : '';
       box.innerHTML = `<div class="b41-res" data-r="d">${ICO.dinar.replace('b41-ico', '')}<span class="b41-num">${fmt(p.dinars)}</span>${o.compact ? '' : `<small>· עוד ${fmt(p.toNext)} נק'</small>`}</div>`
-        + `<div class="b41-res" data-r="s">${ICO.seal.replace('b41-ico', '')}<span>${fmt(p.seals)}</span></div>`
+        + `<div class="b41-res" data-r="s" data-x="s">${ICO.seal.replace('b41-ico', '')}<span>${fmt(p.seals)}</span>${pips(((B.b && B.b.run) || []).length)}</div>`
         + (o.compact || !d ? '' : `<div class="b41-res"><small style="font-size:12.5px;opacity:1">${esc(d)}</small></div>`);
       if (bump) { const r = box.querySelector(`[data-r="${bump}"]`); if (r) { r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); } }
     };
+    box.addEventListener('click', (e) => { const r = e.target.closest('[data-r]'); if (!r || o.noTip) return; e.stopPropagation(); snd('tap', { level: 1 }); explain(r.dataset.r, box.closest('.b41-scr') || box.closest('.b41') || document.body); });
     draw(); const ref = { el: box, update: draw, destroy() { bars.delete(ref); box.remove(); } }; bars.add(ref); return ref;
+  }
+  /** a touch on the dinars or the seals: what they are and how to get the next one, in one card */
+  function explain(kind, parent) {
+    const p = B.purse(), b = B.b || {}, run = (b.run || []).length, day = b.sealDay && b.sealDay.k === new Date().toISOString().slice(0, 10) ? b.sealDay.n | 0 : (b.sealDay && b.sealDay.n) | 0;
+    const twice = Object.entries((b.run || []).reduce((a, x) => { a[x] = (a[x] | 0) + 1; return a; }, {})).filter(([, n]) => n >= 2).map(([k]) => { const g = C.GAMES.find((x) => k.startsWith(x.k)); return g ? g.n : k; });
+    const html = kind === 's'
+      ? `<h3 class="b41-t">חותם מופת</h3>${pips(run, 'big')}<p>${run}/5 עבודות מושלמות ברצף. עבודה מושלמת: בלי נזק, ${'★'.repeat(3)} ברמה א, ${'★'.repeat(2)} לפחות ברמה ב–ג.</p><p style="font-size:13px;opacity:.9">אותה עבודה נספרת עד פעמיים ברצף${twice.length ? ` (כבר פעמיים: ${esc(twice.join(', '))}, בחרו עבודה אחרת)` : ''}. עד 3 חותמים ביום (היום: ${Math.min(3, day)}/3). חותם שהושג לא הולך לאיבוד.</p>`
+      : `<h3 class="b41-t">דינרים</h3><div class="b41-bar" style="width:220px;height:14px;margin:6px auto"><i style="width:${Math.round(p.frac * 100)}%"></i></div><p>כל 1,000 נקודות בעבודה = דינר. עוד ${fmt(p.toNext)} נקודות לדינר הבא.</p><p style="font-size:13px;opacity:.9">דינר שהושג לא יורד גם אם נקודות יורדות בנזק. פעם ביום, אחרי עבודה אמיתית, קצבת מתלמד של 10 דינרים.</p>`;
+    const d = document.createElement('div'); d.className = 'b41-dlg'; d.innerHTML = `<div>${html}<div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
+    parent.appendChild(d); wire(d, { ok: () => d.remove() }); d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
   }
   const barsUpdate = (bump) => { for (const r of bars) { if (!r.el.isConnected) { bars.delete(r); continue; } r.update(bump); } fire('purse', B.purse()); };
   /** count a number up in an element, with the coins' ticks */
@@ -87,7 +103,7 @@ export function createUI(H, B) {
     const b = B.b, L = C.LOOKS.find((x) => x.id === b.look) || C.LOOKS[0], lvl = B.level();
     const fr = b.own['frame-03'] ? 'b41-frame3' : b.own['frame-02'] ? 'b41-frame2' : b.own['frame-01'] ? 'b41-frame1' : '';
     const title = b.show.map((id) => C.byId(id)).find((x) => x && x.kind === 'title');
-    return `<button class="b41-btn b41-card" data-a="profile"><span class="b41-av ${fr}">${pic(L).replace('class="pic"', 'style="width:100%;height:100%"')}</span><span style="text-align:right"><b class="b41-t">${esc(H.name ? H.name() || 'הכהן שלי' : 'הכהן שלי')}</b><small>${esc(title ? title.n : 'כהן צעיר')} · אוסף ${lvl.n}/${lvl.of}</small><span class="b41-bar"><i style="width:${Math.round(lvl.frac * 100)}%"></i></span></span></button>`;
+    return `<button class="b41-btn b41-card" data-a="profile"><span class="b41-av ${fr}">${pic(L).replace('class="pic"', 'style="width:100%;height:100%"')}</span><span style="text-align:right"><b class="b41-t">${esc(H.name ? H.name() || 'הכהן שלי' : 'הכהן שלי')}</b><small>${esc(title ? title.n : 'כהן צעיר')} · אוסף ${lvl.n}/${lvl.of}${(() => { const r = C.COL_REWARDS.find((x) => x.at > lvl.n); return r ? ` · עוד ${r.at - lvl.n} לפרס` : ''; })()}</small><span class="b41-bar"><i style="width:${Math.round(lvl.frac * 100)}%"></i></span></span></button>`;
   }
   function homeHtml() {
     const nw = nextWork(), p = P(), dotOsef = C.ALL.filter((x) => B.isNew(x.id)).length, dotMis = (p.newGames || 0);
@@ -98,7 +114,7 @@ export function createUI(H, B) {
     return `<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
       <div class="b41-top">${profileCard()}<div class="b41-pb"></div><button class="b41-btn w b41-menu" data-a="menu" aria-label="תפריט">${ICO.menu}</button></div>
       <div class="b41-col l">${tile('shop', ICO.shop, 'שוק')}${tile('osef', ICO.osef, 'אוסף', dotOsef)}${tile('missions', ICO.missions, 'משימות', dotMis)}${extra('left')}</div>
-      <div class="b41-col r">${tile('kamut', ICO.kamut, 'כתב כמויות')}${tile('news', ICO.news, 'חדשות ההר', B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length)}${tile('team', ICO.team, 'הצוות', 0, true)}${extra('right')}</div>
+      <div class="b41-col r s2">${tile('kamut', ICO.kamut, 'כתב כמויות')}${tile('news', ICO.news, 'חדשות ההר', B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length)}${tile('team', ICO.team, 'הצוות', 0, true)}${extra('right')}</div>
       <div class="b41-name"><b class="b41-t">${esc(L.n)}</b><small class="b41-t">${esc(p.stageName || '')}</small></div>
       <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`;
   }
@@ -109,6 +125,10 @@ export function createUI(H, B) {
     home.innerHTML = homeHtml(); purseBar(home.querySelector('.b41-pb'));
     stage = createStage(home.querySelector('.b41-stage canvas'), { yaw: 0.35, dist: 7.6 });
     stage.ready.then(() => { stage.set(B.lookNow()); });
+    // my kohen is alive: a touch makes him cheer; now and then he looks at his tool (Brawl Stars' lobby: the brawler reacts)
+    { const cv = home.querySelector('.b41-stage canvas'); let x0 = 0; cv.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+      cv.addEventListener('pointerup', (e) => { if (Math.abs(e.clientX - x0) < 8 && stage) { stage.play('Cheer', true); snd('pop', { level: 2 }); buzz(8); } });
+      let n = 0; const idle = setInterval(() => { if (!home || !stage) { clearInterval(idle); return; } if (!less() && !scr) stage.play(++n % 2 ? 'Interact' : 'Cheer', true); }, 11000); }
     wire(home, {
       profile: () => screen('profile'), menu: () => screen('menu'), shop: () => screen('shop'), osef: () => screen('osef'), missions: () => screen('missions'),
       kamut: () => screen('kamut'), news: () => screen('news'), team: () => screen('team'),
@@ -160,16 +180,18 @@ export function createUI(H, B) {
     const b = B.b, lvl = B.level(), p = P(), L = C.LOOKS.find((x) => x.id === b.look);
     const fr = b.own['frame-03'] ? 'מסגרת הזהב' : b.own['frame-02'] ? 'מסגרת הכסף' : b.own['frame-01'] ? 'מסגרת האתר' : 'עוד אין מסגרת';
     const shown = b.show.map((id) => C.byId(id)).filter(Boolean);
-    const recs = C.GAMES.map((g) => { const r = b.rec[g.k] || {}, lv = (p.lv && p.lv[g.k]) || 1, open = (p.openK || []).includes(g.k);
-      return `<button class="b41-row" data-a="beat" data-k="${g.k}"><span class="n">${LV[lv]}</span><span class="tx"><b>${esc(g.n)}</b><small>${r.plays ? `שיא ${fmt(r.pts)} נקודות · ${r.plays} פעמים` : 'עוד לא שיחקת'}${open ? '' : ' · עוד לא נפתח'}</small></span><span class="st">${stars(r.stars || 0)}</span>${open ? '<span class="b41-btn y" style="min-height:36px;font-weight:900;font-size:13px">שבור את השיא ›</span>' : ''}</button>`; });
+    const recs = C.GAMES.map((g) => { const r = b.rec[g.k] || {}, lv = (p.lv && p.lv[g.k]) || 1, open = (p.openK || []).includes(g.k), top = lv >= 3 && (r.stars | 0) >= 3;
+      return `<button class="b41-row${top ? ' gold' : ''}" data-a="beat" data-k="${g.k}"><span class="n">${LV[lv]}</span><span class="tx"><b>${esc(g.n)}</b><small>${r.plays ? `שיא ${fmt(r.pts)} נקודות · ${r.plays} פעמים` : 'עוד לא שיחקת'}${open ? '' : ' · עוד לא נפתח'}</small></span><span class="st">${stars(r.stars || 0)}</span>${open ? '<span class="b41-btn y" style="min-height:36px;font-weight:900;font-size:13px">שבור את השיא ›</span>' : ''}</button>`; });
     body.innerHTML = `<div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap">
       <div style="width:220px;height:250px;position:relative;border:3px solid #141026;border-radius:16px;background:radial-gradient(ellipse at 50% 60%,#6AA6FF,#1D3E9A 70%);box-shadow:0 4px 0 #141026${b.own['frame-03'] ? ',0 0 0 4px #FFCF33,0 0 18px #FFCF33' : b.own['frame-02'] ? ',0 0 0 4px #D8DDE6' : b.own['frame-01'] ? ',0 0 0 4px #7FD0FF' : ''}"><canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
       <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:8px">
         <div class="b41-t" style="font-size:24px">${esc(H.name ? H.name() || 'הכהן שלי' : 'הכהן שלי')}</div>
         <div style="font-weight:800">${esc(L.n)} · ${esc(fr)}</div>
         <div class="b41-lv">רמת אוסף <span class="b41-bar"><i style="width:${Math.round(lvl.frac * 100)}%"></i></span> ${lvl.n} מתוך ${lvl.of} · אותות ${lvl.badges} מתוך ${lvl.badgesOf}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${shown.length ? shown.map((x) => `<span class="b41-res" style="height:30px">${esc(x.n)}</span>`).join('') : '<span style="opacity:.85;font-weight:700">בחרו תואר וסיכה בלשונית "אותות" באוסף</span>'}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="b41-res">${ICO.dinar.replace('b41-ico', '')}${fmt(B.purse().dinars)} דינרים</span><span class="b41-res">${ICO.seal.replace('b41-ico', '')}${fmt(B.purse().seals)} חותמי מופת</span><span class="b41-res">${fmt(B.purse().points)} נקודות</span></div>
+        ${(() => { const r = C.COL_REWARDS.find((x) => x.at > lvl.n), it = r && C.byId(r.id); return it ? `<div style="font-weight:800;font-size:13.5px">הפרס הבא באוסף: <b style="color:var(--gold)">${esc(it.n)}</b> · עוד ${r.at - lvl.n} פריטים</div>` : ''; })()}
+        <div class="b41-badges">${shown.length ? shown.map((x) => { const R = C.RARITY[x.rarity] || C.RARITY.basic; return `<span class="b41-bdg" style="--rc:${R.c};--rt:${tint(R.c)}">${pic(x)}<b>${esc(x.n)}</b></span>`; }).join('') : '<span style="opacity:.85;font-weight:700">בחרו תואר וסיכה בלשונית "אותות" באוסף</span>'}</div>
+        ${(() => { const all3 = C.GAMES.filter((g) => ((b.rec[g.k] || {}).stars | 0) >= 3).length, lv3 = C.GAMES.filter((g) => ((p.lv && p.lv[g.k]) || 1) >= 3).length, best = Math.max(0, ...C.GAMES.map((g) => (b.rec[g.k] || {}).pts | 0));
+          return `<div class="b41-hl"><span><b>${all3}</b><small>משחקונים ב-★★★</small></span><span><b>${lv3}</b><small>ברמה ג</small></span><span><b>${fmt(best)}</b><small>השיא הגבוה</small></span></div>`; })()}
       </div></div>
       <h3 class="b41-t" style="margin:16px 0 8px">השיאים שלי</h3>${rowsOf(recs)}`;
     const st = createStage(body.querySelector('canvas'), { yaw: 0.3, dist: 7.4 }); st.ready.then(() => { st.set(B.lookNow()); st.play('Cheer', true); });
@@ -196,10 +218,11 @@ export function createUI(H, B) {
       const near = B.nearest(P());
       const g = wrap.querySelector('.grid');
       g.innerHTML = `<div class="b41-lv">רמת אוסף <span class="b41-bar"><i style="width:${Math.round(L.frac * 100)}%"></i></span> ${tab === 'badge' ? `${L.badges} מתוך ${L.badgesOf}` : `${L.n} מתוך ${L.of}`}</div>
+        <div style="font-size:12px;font-weight:700;opacity:.85;margin-top:2px">${tab === 'badge' ? 'האותות נספרים לחוד: הם לא חלק מ-31 פריטי האוסף.' : `31 פריטי האוסף: 12 מראות, 11 בגדים, 8 כלים. ${(() => { const r = C.COL_REWARDS.find((x) => x.at > L.n), it = r && C.byId(r.id); return it ? `עוד ${r.at - L.n} ← ${esc(it.n)}` : ''; })()}`}</div>
         <div class="b41-fl">${[['all', 'הכול'], ['mine', 'שלי'], ['lock', 'סגור']].map(([k, n]) => `<button class="b41-btn b41-tab${filt === k ? ' on' : ''}" data-a="filt" data-k="${k}">${n}</button>`).join('')}
         ${tab === 'look' ? `<span style="flex:1"></span>${[0, 1, 2].map((i) => `<button class="b41-btn b41-tab" data-a="outfit" data-k="${i}" title="תלבושת שמורה">${B.b.outfits[i] ? `תלבושת ${i + 1}` : `+ שמור ${i + 1}`}</button>`).join('')}` : ''}</div>
         ${list.length ? `<div class="b41-tiles">${list.map((it) => { const R = C.RARITY[it.rarity] || C.RARITY.basic, own = B.owns(it.id);
-          return `<button class="b41-it${own ? '' : ' lk'}${sel === it.id ? ' sel' : ''}" style="--rc:${R.c}" data-a="pick" data-k="${it.id}"><span class="rb"></span><span class="sym" title="${R.n}">${R.sym}</span>${pic(it)}${own ? '' : ICO.lock}${B.isNew(it.id) ? '<span class="new"></span>' : ''}${B.worn(it.id) ? '<span class="on">עליי</span>' : ''}<span>${esc(own ? it.n : it.how)}</span></button>`; }).join('')}</div>`
+          return `<button class="b41-it${own ? '' : ' lk'}${sel === it.id ? ' sel' : ''}${it.rarity === 'metzuyanut' ? ' ex' : ''}" style="--rc:${R.c};--rt:${tint(R.c)}" data-a="pick" data-k="${it.id}"><span class="rb"></span><span class="sym" title="${R.n}">${R.sym}</span>${pic(it)}${own ? '' : ICO.lock}${B.isNew(it.id) ? '<span class="new"></span>' : ''}${B.worn(it.id) ? '<span class="on">עליי</span>' : ''}<span>${esc(own ? it.n : it.how)}</span></button>`; }).join('')}</div>`
           : `<div class="b41-note">עוד אין כאן פריטים.${near ? ` הקרוב ביותר: ${esc(near.n)} (${esc(near.how)}). <button class="b41-btn y" style="display:inline-flex;min-height:34px;margin-inline-start:6px" data-a="go" data-k="${near.game}">למשימה ›</button>` : ''}</div>`}
         ${tab === 'wear' ? `<div class="b41-note" style="margin-top:12px">ארבעת בגדי הכהן ההדיוט (כתונת, מכנסיים, מגבעת, אבנט) נלבשים רק בעבודת הקודש, בשלב ב. בזמן הבנייה לובשים בגדי עבודה. <small>(רמב"ם, כלי המקדש ח, יא–יב)</small></div>` : ''}`;
       act();
@@ -208,7 +231,7 @@ export function createUI(H, B) {
       const box = wrap.querySelector('.act'), pv = wrap.querySelector('.prev'); const it = sel && C.byId(sel);
       if (!it) { box.innerHTML = ''; pv.textContent = ''; st.set(B.lookNow()); return; }
       const R = C.RARITY[it.rarity] || C.RARITY.basic, own = B.owns(it.id);
-      pv.innerHTML = `${esc(it.n)} <small style="color:${R.c};background:#141026;border-radius:6px;padding:0 5px">${R.sym} ${R.n}</small>${it.src ? `<br><small style="font-weight:700">${esc(it.src)}</small>` : ''}`;
+      pv.innerHTML = `${own ? '' : '<span class="b41-only">תצוגה בלבד</span><br>'}${esc(it.n)} <small style="color:${R.c};background:#141026;border-radius:6px;padding:0 5px">${R.sym} ${R.n}</small><br><small style="font-weight:800">${esc(KIND[it.kind] || '')}${own ? '' : ` · ${esc(it.how || '')}`}</small>${it.src ? `<br><small style="font-weight:700">${esc(it.src)}</small>` : ''}`;
       if (it.kind !== 'title' && it.kind !== 'pin' && it.kind !== 'frame') st.set(B.lookNow(it.id));   // a preview: on the stage only (§4)
       let h = '';
       if (own) {
@@ -231,37 +254,70 @@ export function createUI(H, B) {
     s._dispose = () => st.dispose();
     draw();
   }
-  function confirm(title, price, yes) {
-    const d = document.createElement('div'); d.className = 'b41-dlg'; d.innerHTML = `<div><h3 class="b41-t">${esc(title)}</h3><p>${esc(price)}</p><div class="row"><button class="b41-btn y" data-a="yes">קנה</button><button class="b41-btn w" data-a="no">לא עכשיו</button></div></div>`;
-    (scr || home || document.body).appendChild(d); wire(d, { yes: () => { d.remove(); yes(); }, no: () => d.remove() });
-    d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
+  /** buy: the price, what stays in the purse after it, "קנה" / "לא עכשיו" (never one touch); on Shabbat the till is closed, looking is open */
+  function confirm(title, price, yes, o = {}) {
+    const shut = !!(H.rest && H.rest()) && o.cur;
+    const after = o.cur ? (() => { const p = B.purse(), have = o.cur === 'seal' ? p.seals : p.dinars, left = have - (o.cost | 0); return left >= 0 ? `יישארו לך ${fmt(left)} ${o.cur === 'seal' ? 'חותמים' : 'דינרים'}` : `חסרים ${fmt(-left)} ${o.cur === 'seal' ? 'חותמים' : 'דינרים'}`; })() : '';
+    const d = document.createElement('div'); d.className = 'b41-dlg'; d.innerHTML = `<div><h3 class="b41-t">${esc(title)}</h3><p>${esc(price)}</p>${after ? `<p style="font-size:13.5px;opacity:.9;margin-top:-6px">${esc(after)}</p>` : ''}<div class="row">${shut ? '<span class="b41-btn dis" style="min-width:200px">🕯 הקופה נפתחת בצאת השבת</span>' : '<button class="b41-btn y" data-a="yes">קנה</button>'}<button class="b41-btn w" data-a="no">${shut ? 'סגור' : 'לא עכשיו'}</button></div></div>`;
+    const close = () => { d.remove(); if (o.no) o.no(); };
+    (scr || home || document.body).appendChild(d); wire(d, { yes: () => { d.remove(); yes(); }, no: close });
+    d.addEventListener('click', (e) => { if (e.target === d) close(); });
   }
   function noMoney(r, cur) {
-    const msg = r.closed ? 'שבת שלום! השוק סגור בשבת, ושום דבר לא הולך לאיבוד.' : r.lack ? `עוד ${fmt(r.lack)} ${cur}: כל 1,000 נקודות בעבודה = דינר.` : 'אי אפשר כרגע.';
+    const msg = r.closed ? 'שבת שלום! הקופה סגורה בשבת, ושום דבר לא הולך לאיבוד.' : r.lack ? `עוד ${fmt(r.lack)} ${cur}: ${cur === 'דינרים' ? 'כל 1,000 נקודות בעבודה = דינר.' : '5 עבודות מושלמות ברצף = חותם.'}` : 'אי אפשר כרגע.';
     const d = document.createElement('div'); d.className = 'b41-dlg'; d.innerHTML = `<div><h3 class="b41-t">${r.closed ? 'ההר שובת' : 'עוד קצת'}</h3><p>${esc(msg)}</p><div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
     (scr || home || document.body).appendChild(d); wire(d, { ok: () => d.remove() });
   }
-  /* the shop: finishes on what I have, colour variants of the base garments (nihul §6.6, osef §6); nothing else is sold */
+  /* the shop: finishes on what I have, colour variants of the base garments (nihul §6.6, osef §6); nothing else is sold.
+   * Round 1 of the review: my kohen on a stage at the side wears every finish the moment it is touched (before / after), "אפשר לקנות
+   * עכשיו" first, owned and worn marked, and on Shabbat a shop window: look and try everything, the till opens after Shabbat. */
   function scrShop(s, body, map, arg) {
     const shut = H.rest && H.rest();
+    body.remove();
+    const wrap = document.createElement('div'); wrap.className = 'b41-osef b41-shop'; s.appendChild(wrap);
+    wrap.innerHTML = `<div class="stg"><canvas></canvas><div class="prev b41-t"></div><div class="act"></div></div><div class="grid"></div>`;
+    const st = createStage(wrap.querySelector('canvas'), { yaw: 0.35, dist: 7.2 });
+    st.ready.then(() => st.set(B.lookNow()));
+    s._dispose = () => st.dispose();
+    const pv = wrap.querySelector('.prev'), list = wrap.querySelector('.grid');
+    const coin = (cur) => (cur === 'seal' ? ICO.seal : ICO.dinar).replace('b41-ico', 'b41-ico" style="width:20px;height:20px');
+    /** show on the stage: an item in a finish, or a colour variant */
+    function preview(id, f, v) {
+      const look = B.lookNow(id || null);
+      if (id && f) look.fin[id] = f;
+      if (v) look.vars = { ...look.vars, [v.on]: v.id };
+      st.set(look);
+      pv.innerHTML = id ? `${esc(C.byId(id).n)}<br><small style="font-weight:800">${esc(C.FINISH[f].n)}: ${esc(C.FINISH[f].d)}</small>` : v ? `${esc(v.n)}<br><small style="font-weight:800">צבע בלבד</small>` : '';
+      snd('tool', { level: 1 });
+    }
+    const reset = () => { st.set(B.lookNow()); pv.innerHTML = ''; };
     const draw = () => {
+      const p = B.purse();
       const mine = [...C.TOOLS, ...C.WEAR].filter((x) => B.owns(x.id));
-      const fin = (it) => ['mehudar', 'mofet'].map((f) => { const p = B.finishPrice(it.id, f), have = B.b.fin[it.id] && B.b.fin[it.id][f], on = B.finishOf(it.id) === f;
-        return have ? `<button class="b41-btn ${on ? 'g' : 'w'}" style="min-height:36px" data-a="finOn" data-k="${it.id}:${f}">${C.FINISH[f].n}${on ? ' ✓' : ''}</button>` : `<button class="b41-btn y" style="min-height:36px" data-a="fin" data-k="${it.id}:${f}">${C.FINISH[f].n} · ${p.cur === 'seal' ? ICO.seal.replace('b41-ico', 'b41-ico" style="width:20px;height:20px') : ICO.dinar.replace('b41-ico', 'b41-ico" style="width:20px;height:20px')}${p.cost}</button>`; }).join('');
-      body.innerHTML = (shut ? `<div class="b41-note" style="margin-bottom:10px"><b>שבת שלום!</b> השוק סגור בשבת. אפשר להסתכל; שום דבר לא הולך לאיבוד.</div>` : '')
-        + `<div class="b41-note" style="margin-bottom:12px">כאן קונים רק <b>מראה</b>: גימור יפה יותר לכלי או לבגד שכבר שלכם, וצבעים לבגדי הבסיס. הם לא מקלים ולא מוסיפים נקודות, ולא נספרים באוסף. כלים, בגדים ומראות נפתחים רק בעבודה.</div>`
-        + `<h3 class="b41-t" style="margin:4px 0 8px">גימורים לכלים ולבגדים שלי</h3>`
-        + (mine.length ? rowsOf(mine.map((it) => `<div class="b41-row${arg && arg.item === it.id ? ' me' : ''}" style="cursor:default"><span style="width:52px;height:52px;display:block">${pic(it).replace('class="pic"', 'style="width:52px;height:52px"')}</span><span class="tx"><b>${esc(it.n)}</b><small>עכשיו: ${C.FINISH[B.finishOf(it.id)].n} · ${esc(C.FINISH.mehudar.d)}</small></span><button class="b41-btn ${B.finishOf(it.id) === 'ragil' ? 'g' : 'w'}" style="min-height:36px" data-a="finOn" data-k="${it.id}:ragil">רגיל</button>${fin(it)}</div>`))
+      const offers = [];
+      for (const it of mine) for (const f of ['mehudar', 'mofet']) { if (B.b.fin[it.id] && B.b.fin[it.id][f]) continue; const pr = B.finishPrice(it.id, f); offers.push({ k: 'fin', key: `${it.id}:${f}`, n: `${it.n} · ${C.FINISH[f].n}`, it, cost: pr.cost, cur: pr.cur }); }
+      for (const v of C.VARIANTS) if (!B.b.vars[v.id]) offers.push({ k: 'var', key: v.id, n: v.n, v, cost: v.price, cur: 'dinar' });
+      const can = offers.filter((x) => (x.cur === 'seal' ? p.seals : p.dinars) >= x.cost).sort((a, b) => a.cost - b.cost);
+      const card = (x) => `<button class="b41-it b41-offer" style="--rc:${x.cur === 'seal' ? C.RARITY.metzuyanut.c : C.RARITY.amal.c};--rt:${tint(x.cur === 'seal' ? C.RARITY.metzuyanut.c : C.RARITY.amal.c)}" data-a="${x.k}" data-k="${x.key}"><span class="rb"></span>${x.it ? pic(x.it) : `<span style="width:44px;height:44px;border-radius:10px;border:3px solid #141026;background:${x.v.c};margin-bottom:4px;${x.v.hem ? `box-shadow:inset 0 -9px 0 ${x.v.hem}` : ''}"></span>`}<span class="nm">${esc(x.n)}</span><span class="pr">${coin(x.cur)}${x.cost}</span></button>`;
+      list.innerHTML = (shut ? `<div class="b41-note" style="margin-bottom:10px"><b>🕯 שבת שלום! חלון ראווה.</b> אפשר להסתכל ולמדוד הכול על הכהן; הקופה נפתחת בצאת השבת. שום דבר לא הולך לאיבוד.</div>` : '')
+        + `<div class="b41-note" style="margin-bottom:10px;padding:10px">כאן קונים רק <b>מראה</b>: גימור לכלי או לבגד שכבר שלכם, וצבעים לבגדי הבסיס. לא מקל ולא מוסיף נקודות, ולא נספר באוסף. נגיעה מלבישה את הכהן מיד. <span class="b41-lnk" data-a="xd">עוד ${fmt(p.toNext)} נק' לדינר הבא ›</span></div>`
+        + (can.length ? `<h3 class="b41-t" style="margin:4px 0 8px">✨ אפשר לקנות עכשיו</h3><div class="b41-tiles">${can.slice(0, 8).map(card).join('')}</div>` : `<h3 class="b41-t" style="margin:4px 0 8px">אפשר לקנות עכשיו</h3><div class="b41-note" style="padding:10px">${offers.length ? `הכי קרוב: ${esc(offers.sort((a, b) => a.cost - b.cost)[0].n)}, עוד ${fmt(Math.max(0, offers[0].cost - (offers[0].cur === 'seal' ? p.seals : p.dinars)))} ${offers[0].cur === 'seal' ? 'חותמים' : 'דינרים'}.` : 'קניתם הכול! כל הכבוד.'}</div>`)
+        + `<h3 class="b41-t" style="margin:14px 0 8px">גימורים לכלים ולבגדים שלי</h3>`
+        + (mine.length ? rowsOf(mine.map((it) => `<div class="b41-row${arg && arg.item === it.id ? ' me' : ''}" style="cursor:default"><span style="width:52px;height:52px;display:block">${pic(it).replace('class="pic"', 'style="width:52px;height:52px"')}</span><span class="tx"><b>${esc(it.n)}</b><small>עכשיו: ${C.FINISH[B.finishOf(it.id)].n}</small></span>${['ragil', 'mehudar', 'mofet'].map((f) => { const have = f === 'ragil' || (B.b.fin[it.id] && B.b.fin[it.id][f]), on = B.finishOf(it.id) === f, pr = B.finishPrice(it.id, f);
+            return have ? `<button class="b41-btn ${on ? 'g' : 'w'}" style="min-height:36px" data-a="finOn" data-k="${it.id}:${f}">${C.FINISH[f].n}${on ? ' ✓ לבוש' : ' · שלי'}</button>` : `<button class="b41-btn y" style="min-height:36px" data-a="fin" data-k="${it.id}:${f}">${C.FINISH[f].n} · ${coin(pr.cur)}${pr.cost}</button>`; }).join('')}</div>`))
           : `<div class="b41-note">כשתפתחו כלי ראשון (רמה ב במשחקון), תוכלו לקנות לו גימור מהודר כאן.</div>`)
         + `<h3 class="b41-t" style="margin:16px 0 8px">צבעים לבגדי הבסיס</h3>`
-        + rowsOf(C.VARIANTS.map((v) => { const have = B.b.vars[v.id], on = B.b.varOn[v.on] === v.id; return `<div class="b41-row" style="cursor:default"><span style="width:40px;height:40px;border-radius:10px;border:3px solid #141026;background:${v.c};${v.hem ? `box-shadow:inset 0 -9px 0 ${v.hem}` : ''}"></span><span class="tx"><b>${esc(v.n)}</b><small>צבע בלבד</small></span>${have ? `<button class="b41-btn ${on ? 'g' : 'w'}" style="min-height:36px" data-a="varOn" data-k="${v.id}">${on ? 'לבוש ✓' : 'לבש'}</button>` : `<button class="b41-btn y" style="min-height:36px" data-a="var" data-k="${v.id}">${ICO.dinar.replace('b41-ico', 'b41-ico" style="width:20px;height:20px')}${v.price}</button>`}</div>`; }))
+        + rowsOf(C.VARIANTS.map((v) => { const have = B.b.vars[v.id], on = B.b.varOn[v.on] === v.id; return `<div class="b41-row" style="cursor:default"><span style="width:40px;height:40px;border-radius:10px;border:3px solid #141026;background:${v.c};${v.hem ? `box-shadow:inset 0 -9px 0 ${v.hem}` : ''}"></span><span class="tx"><b>${esc(v.n)}</b><small>${have ? 'שלי' : 'צבע בלבד'}</small></span>${have ? `<button class="b41-btn ${on ? 'g' : 'w'}" style="min-height:36px" data-a="varOn" data-k="${v.id}">${on ? 'לבוש ✓' : 'לבש'}</button>` : `<button class="b41-btn y" style="min-height:36px" data-a="var" data-k="${v.id}">${coin('dinar')}${v.price}</button>`}</div>`; }))
         + `<p style="opacity:.8;font-weight:700;font-size:12.5px;margin-top:12px">מחירים קבועים, בלי הגרלות, בלי שעון ובלי כסף אמיתי.</p>`;
     };
-    map.fin = (k) => { const [id, f] = k.split(':'), p = B.finishPrice(id, f); confirm(`גימור ${C.FINISH[f].n}: ${C.byId(id).n}`, `${p.cost} ${p.cur === 'seal' ? 'חותמי מופת' : 'דינרים'} · ${C.FINISH[f].d}`, () => { const r = B.buyFinish(id, f); if (r.ok) { H.persist(); snd('coinsIn', { level: 3 }); buzz([20, 30, 20]); barsUpdate(p.cur === 'seal' ? 's' : 'd'); applyWorld(); draw(); } else noMoney(r, p.cur === 'seal' ? 'חותמי מופת' : 'דינרים'); }); };
-    map.finOn = (k) => { const [id, f] = k.split(':'); if (B.setFinish(id, f)) { H.persist(); applyWorld(); draw(); } };
-    map.var = (k) => { const v = C.VARIANTS.find((x) => x.id === k); confirm(v.n, `${v.price} דינרים · צבע בלבד`, () => { const r = B.buyVariant(k); if (r.ok) { H.persist(); snd('coinsIn', { level: 3 }); barsUpdate('d'); applyWorld(); draw(); } else noMoney(r, 'דינרים'); }); };
-    map.varOn = (k) => { const v = C.VARIANTS.find((x) => x.id === k); B.setVariant(v.on, B.b.varOn[v.on] === k ? null : k); H.persist(); applyWorld(); draw(); };
+    map.xd = () => explain('d', s);
+    map.fin = (k) => { const [id, f] = k.split(':'), p = B.finishPrice(id, f); preview(id, f);
+      confirm(`גימור ${C.FINISH[f].n}: ${C.byId(id).n}`, `${p.cost} ${p.cur === 'seal' ? 'חותמי מופת' : 'דינרים'} · ${C.FINISH[f].d}`, () => { const r = B.buyFinish(id, f); if (r.ok) { B.setFinish(id, f); H.persist(); snd('coinsIn', { level: 3 }); buzz([20, 30, 20]); barsUpdate(p.cur === 'seal' ? 's' : 'd'); fireworks(wrap.querySelector('.stg'), 18); applyWorld(); reset(); draw(); } else { reset(); noMoney(r, p.cur === 'seal' ? 'חותמי מופת' : 'דינרים'); } }, { cur: p.cur, cost: p.cost, no: reset }); };
+    map.finOn = (k) => { const [id, f] = k.split(':'); if (B.setFinish(id, f)) { H.persist(); applyWorld(); reset(); preview(id, f); draw(); } };
+    map.var = (k) => { const v = C.VARIANTS.find((x) => x.id === k); preview(null, null, v); confirm(v.n, `${v.price} דינרים · צבע בלבד`, () => { const r = B.buyVariant(k); if (r.ok) { B.setVariant(v.on, k); H.persist(); snd('coinsIn', { level: 3 }); buzz([20, 30, 20]); barsUpdate('d'); fireworks(wrap.querySelector('.stg'), 18); applyWorld(); reset(); draw(); } else { reset(); noMoney(r, 'דינרים'); } }, { cur: 'dinar', cost: v.price, no: reset }); };
+    map.varOn = (k) => { const v = C.VARIANTS.find((x) => x.id === k); B.setVariant(v.on, B.b.varOn[v.on] === k ? null : k); H.persist(); applyWorld(); reset(); draw(); };
     draw();
+    if (arg && arg.item) setTimeout(() => { const r = list.querySelector('.b41-row.me'); if (r) r.scrollIntoView({ block: 'center' }); }, 260);
   }
   function scrMissions(s, body, map) {
     const p = P();
@@ -307,22 +363,35 @@ export function createUI(H, B) {
   }
 
   /* ───────── the unlock ceremony (osef §10): the lock shakes and breaks, the flash, fireworks, the rarity; "דלג" always ───────── */
+  /* Round 1 of the review: the child breaks the lock with his own finger (Brawl Stars' Starr Drop: tap, tap, boom). The taps follow the
+   * rarity: basic 1, עמל 2, higher 3; each tap shakes harder and cracks it; "פחות תנועה" = one tap. No timer: the lock waits for him.
+   * "דלג" comes after 0.8 s, in the far corner, so an excited tap in the middle never skips. */
   async function ceremony(ids, parent) {
     for (const id of ids) {
       const it = C.byId(id); if (!it) continue;
       B.seen(id); H.persist();
       const R = C.RARITY[it.rarity] || C.RARITY.basic, big = it.rarity === 'metzuyanut' ? 3 : it.rarity === 'heseg' || it.rarity === 'yachad' ? 2 : 1;
+      const taps = less() ? 1 : it.rarity === 'basic' ? 1 : it.rarity === 'amal' ? 2 : 3;
       const el = document.createElement('div'); el.className = 'b41-cer'; el.style.setProperty('--rc', R.c);
-      el.innerHTML = `<button class="b41-btn w b41-skip" data-a="skip">דלג ›</button><div class="flash"></div><div class="pk">${pic(it)}${ICO.lock}</div><span class="rar">${R.sym} ${R.n}</span><h3 class="b41-t">${esc(it.n)}</h3><p>${esc(it.how || '')}</p><div class="row"></div>`;
+      el.innerHTML = `<button class="b41-btn w b41-skip" data-a="skip" style="visibility:hidden">דלג ›</button><div class="flash"></div><span class="rar">${R.sym} ${R.n}</span><button class="pk" data-a="hit">${pic(it)}${ICO.lock}<span class="crk"></span></button><div class="hint b41-t">${taps > 1 ? `הקישו על המנעול! ${'●'.repeat(taps)}` : 'הקישו על המנעול!'}</div><h3 class="b41-t" style="visibility:hidden">${esc(it.n)}</h3><p style="visibility:hidden">${esc(KIND[it.kind] || '')} · הושג: ${esc(it.how || '')}</p><div class="row"></div>`;
       (parent || scr || home || layer('b41-cerL')).appendChild(el);
-      let skip = false; const done = new Promise((res) => wire(el, { skip: () => { skip = true; res(); }, yes: () => { B.wear(id); H.persist(); applyWorld(); res(); }, later: () => res() }));
-      const wait = (ms) => Promise.race([sleep(less() ? 60 : ms), done]);
-      snd('rise', { level: 2 }); await wait(250);
-      if (!skip) { el.classList.add('shake'); snd('creak', { level: 2 }); buzz(15); await wait(big > 1 ? 620 : 420); }
-      el.classList.add('open'); snd(big > 2 ? 'fanfare' : 'shatter', { level: 4 }); buzz(big > 1 ? [30, 40, 60] : 25); if (!skip) fireworks(el, 14 + big * 10, [R.c, '#FFCF33', '#fff']);
+      setTimeout(() => { const k = el.querySelector('.b41-skip'); if (k) k.style.visibility = ''; }, less() ? 0 : 800);
+      let hits = 0, skip = false, opened;
+      const open = new Promise((res) => { opened = res; });
+      const done = new Promise((res) => wire(el, {
+        skip: () => { skip = true; opened(); res(); },
+        hit: () => { if (hits >= taps) return; hits++; const pk = el.querySelector('.pk'); el.style.setProperty('--sh', String(hits)); pk.classList.remove('hit'); void pk.offsetWidth; pk.classList.add('hit');
+          el.querySelector('.hint').textContent = hits < taps ? `עוד ${taps - hits}! ${'●'.repeat(taps - hits)}` : ''; el.classList.add('c' + Math.min(hits, 2));
+          if (hits < taps) { snd('creak', { level: 2 + hits }); buzz(10 + hits * 8); fireworks(pk, 5 + hits * 3, [R.c, '#fff']); } else opened(); },
+        yes: () => { B.wear(id); H.persist(); applyWorld(); res(); }, later: () => res() }));
+      snd('rise', { level: 2 });
+      await open;
+      el.querySelector('.hint').textContent = '';
+      el.classList.add('open'); el.querySelector('h3').style.visibility = ''; el.querySelector('p').style.visibility = '';
+      snd(big > 2 ? 'fanfare' : 'shatter', { level: 4 }); buzz(big > 1 ? [30, 40, 60] : 25); if (!skip) fireworks(el, 14 + big * 12, [R.c, '#FFCF33', '#fff']);
       const wearable = it.kind === 'tool' || it.kind === 'wear' || it.kind === 'look' || it.kind === 'title' || it.kind === 'pin';
-      if (wearable) { el.querySelector('.row').innerHTML = `<button class="b41-btn g" data-a="yes" style="min-width:140px;height:48px;font-weight:900;font-size:17px">${it.kind === 'look' ? 'בחר עכשיו' : it.kind === 'tool' ? 'קח ביד עכשיו' : it.kind === 'title' || it.kind === 'pin' ? 'הצג בכרטיס' : 'לבש עכשיו'}</button><button class="b41-btn w" data-a="later" style="min-width:110px;height:48px;font-weight:900">אחר כך</button>`; el.querySelector('.b41-skip').remove(); await done; }
-      else await Promise.race([sleep(less() ? 300 : 1400), done]);
+      if (wearable && !skip) { el.querySelector('.row').innerHTML = `<button class="b41-btn g" data-a="yes" style="min-width:150px;height:50px;font-weight:900;font-size:17px">${it.kind === 'look' ? 'בחר עכשיו' : it.kind === 'tool' ? 'קח ביד עכשיו' : it.kind === 'title' || it.kind === 'pin' ? 'הצג בכרטיס' : 'לבש עכשיו'}</button><button class="b41-btn w" data-a="later" style="min-width:100px;height:44px;font-weight:800;font-size:14px">אחר כך</button>`; const k = el.querySelector('.b41-skip'); if (k) k.remove(); await done; }
+      else if (!skip) await Promise.race([sleep(less() ? 300 : 1400), done]);
       el.remove(); fire('unlock', id);
     }
   }
@@ -359,16 +428,21 @@ export function createUI(H, B) {
       for (let i = 0; i < 3; i++) { await w(i ? 180 : 260); si[i].className = i < (o.stars | 0) ? 'on' : 'off'; if (i < (o.stars | 0)) { snd('starPop', { level: 2 + i }); buzz(8); } }
       // the points, counting up
       await countUp(el.querySelector('.big'), 0, o.pts | 0, skipAll ? 1 : 750);
-      if (rec.best) { el.querySelector('.nb').innerHTML = `<span class="b41-best">שיא חדש! +${fmt((o.pts | 0) - rec.prev)}</span>`; snd('pb', { level: 3 }); buzz([15, 30, 15]); }
+      if (rec.best) { el.querySelector('.nb').innerHTML = `<span class="b41-best">שיא חדש!</span>${rec.prev ? `<small style="font-weight:800;margin-inline-start:6px">שיפור של ${fmt((o.pts | 0) - rec.prev)} נק'</small>` : ''}`; snd('pb', { level: 3 }); buzz([15, 30, 15]); }
+      // a new level is an event of its own, not a line among the rewards
+      if (o.lvUp && o.lv) { const bn = document.createElement('div'); bn.className = 'b41-lvup b41-t'; bn.innerHTML = `⬆ עלית לרמה ${LV[o.lv]}!<small>${esc(o.title || '')}: עכשיו קשה יותר באמת</small>`; el.querySelector('.res').appendChild(bn); snd('fanfare', { level: 3 }); buzz([20, 40, 20]); fireworks(bn, 18); await w(1300); bn.classList.add('out'); setTimeout(() => bn.remove(), 400); }
       // the lines: the game's own, then the base's
       const lines = [...(o.rows || [])];
-      if (o.lv) lines.push({ label: o.lvUp ? `עלית לרמה ${LV[o.lv]}!` : o.lv >= 3 ? 'רמה ג, הגבוהה' : `לרמה ${LV[(o.lv | 0) + 1]}`, value: o.lvUp ? '⬆' : o.lv >= 3 ? '✓' : `${o.wins | 0}/3 ★★★`, gold: !!o.lvUp });
+      if (o.lv) lines.push({ label: o.lvUp ? `עלית לרמה ${LV[o.lv]}!` : o.lv >= 3 ? 'רמה ג, הגבוהה' : `לרמה ${LV[(o.lv | 0) + 1]}: משחקונים של ★★★`, value: o.lvUp ? '⬆' : o.lv >= 3 ? '✓' : `${o.wins | 0}/3`, gold: !!o.lvUp });
       if (!rec.first && !rec.best) lines.push({ label: 'השיא שלך', value: fmt(rec.prev) });
       if (dGain > 0) lines.push({ label: allow ? `דינרים (וקצבת מתלמד ${allow})` : 'דינרים', value: `+${dGain}`, gold: true });
       else lines.push({ label: 'עד הדינר הבא', value: `${fmt(p1.toNext)} נק'` });
-      lines.push(sr.seal ? { label: 'חותם מופת!', value: '+1', gold: true } : { label: `רצף מופת (בלי נזק, ${sr.bar || 3}★)`, value: `${sr.run | 0}/5` });
+      lines.push(sr.seal ? { label: 'חותם מופת!', value: '+1', gold: true }
+        : sr.same ? { label: 'רצף מופת: העבודה הזו כבר נספרה פעמיים. בחרו עבודה אחרת', html: pips(sr.run | 0) }
+        : sr.capped ? { label: 'רצף מופת: 3 חותמים היום. מחר עוד', html: pips(5) }
+        : { label: `רצף מופת (בלי נזק, ${sr.bar || 3}★)`, html: pips(sr.run | 0) });
       const L = el.querySelector('.lines');
-      for (const r of lines) { await w(110); L.insertAdjacentHTML('beforeend', `<span>${esc(r.label)}</span><b class="${r.gold ? 'g' : ''}">${esc(r.value)}</b>`); snd('pop', { level: 1 }); }
+      for (const r of lines) { await w(110); L.insertAdjacentHTML('beforeend', `<span>${esc(r.label)}</span><b class="${r.gold ? 'g' : ''}">${r.html || esc(r.value)}</b>`); snd('pop', { level: 1 }); }
       if (dGain > 0) await flyTo(el.querySelector('.big'), 'd');
       if (sr.seal) { snd('seal', { level: 4 }); await flyTo(el.querySelector('.big'), 's'); }
       barsUpdate();
@@ -376,7 +450,7 @@ export function createUI(H, B) {
       if (B.b.choice === 'p50') await choosePair(el);
       // the buttons
       const bt = el.querySelector('.btns');
-      bt.innerHTML = `${o.noAgain ? '' : '<button class="b41-btn w" data-a="again">נסה שוב</button>'}${o.noNext ? '' : `<button class="b41-btn y big2" data-a="next">${esc(o.next || 'לעבודה הבאה')}</button>`}<button class="b41-btn" data-a="home">${ICO.home}חזור להר</button>`;
+      bt.innerHTML = `${o.noNext ? '' : `<button class="b41-btn y big2" data-a="next">${esc(o.next || 'לעבודה הבאה')} ›</button>`}${o.noAgain ? '' : '<button class="b41-btn w" data-a="again">↻ נסה שוב</button>'}<button class="b41-btn sm" data-a="home">${ICO.home}חזור להר</button>`;
       if ((o.stars | 0) >= 3) fireworks(el.querySelector('.res'), 16);
       const choice = await new Promise((res) => wire(el, { again: () => res('again'), next: () => res('next'), home: () => res('home') }));
       st.dispose(); el.style.transition = 'opacity .18s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 200);

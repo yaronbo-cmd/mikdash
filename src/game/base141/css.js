@@ -5,8 +5,8 @@ export const CSS = `
 .b41{--ink:#141026;--blue1:#3C7BEA;--blue2:#1B3E9A;--night:#0D1A44;--gold:#FFCF33;--gold2:#F29A12;--cream:#FFF6E2;--green:#46C35A;--red:#E8503A;
   position:fixed;inset:0;z-index:80;direction:rtl;font-family:Heebo,'Rubik','Segoe UI',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;
   -webkit-tap-highlight-color:transparent;overflow:hidden}
-.b41 *{box-sizing:border-box}
-.b41 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:where(.b41) *{box-sizing:border-box}
+:where(.b41) button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .b41-bg{position:absolute;inset:0;background:radial-gradient(ellipse 46% 62% at 50% 56%,#5C9BFF 0%,#2E62D6 34%,#16348C 70%,#0B1638 100%)}
 .b41-bg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 22px,rgba(255,255,255,0) 22px 44px)}
 .b41-rays{position:absolute;left:50%;top:56%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;pointer-events:none;
@@ -38,7 +38,7 @@ export const CSS = `
 .b41-av canvas{width:100%;height:100%}
 .b41-frame1{box-shadow:0 0 0 3px #7FD0FF}.b41-frame2{box-shadow:0 0 0 3px #D8DDE6,0 0 8px #fff}.b41-frame3{box-shadow:0 0 0 3px var(--gold),0 0 12px var(--gold)}
 .b41-card b{display:block;font-size:15px;line-height:1.1}.b41-card small{display:block;font-size:11.5px;opacity:.92;font-weight:700}
-.b41-bar{height:9px;border-radius:5px;background:#0C1A4A;border:2px solid var(--ink);overflow:hidden;margin-top:3px;width:120px}
+.b41-bar{display:block;height:9px;border-radius:5px;background:#0C1A4A;border:2px solid var(--ink);overflow:hidden;margin-top:3px;width:120px}
 .b41-bar i{display:block;height:100%;background:linear-gradient(90deg,#7FE36C,#2FBF45);border-radius:3px;transition:width .6s cubic-bezier(.2,1.2,.4,1)}
 .b41-purse{display:flex;gap:6px;margin-inline-start:auto;margin-inline-end:auto}
 .b41-res{display:flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 6px;border-radius:17px;background:rgba(8,14,40,.72);border:2.5px solid var(--ink);font:900 15px Heebo,system-ui;color:#fff;white-space:nowrap}

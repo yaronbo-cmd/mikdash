@@ -57,3 +57,6 @@
 - **Assassin's Creed Discovery Tour**: מסלולים מוארים בעולם, בכל אתר סיור קולי וקטע קצר עם איור; בלי ניקוד ובלי פרסים. [Vice](https://www.vice.com/en/article/assassins-creed-discovery-tour-history-museum-mode)
 - **Animal Crossing, המוזיאון**: אוספים בעבודה בעולם ותורמים לאוצר; רשימות אוסף לפי אגף; התרומה לא משלמת כסף, הפרס הוא המוזיאון המלא שאפשר לטייל בו; יצירות מזויפות שהאוצר דוחה. [Source Gaming](https://sourcegaming.info/2023/03/20/center-stage-the-museum-animal-crossing-series/)
 - **Trivia Crack**: שש קטגוריות; כתר = שאלה שמזכה בתג הקטגוריה; מנצח מי שאוסף שישה תגים ראשון; 3 נכונות ברצף = שאלת כתר; דו-קרב עם חברים. הגלגל הוא מזל, ולכן אצלנו בוחרים קטגוריה ולא מסובבים. [MobyGames](https://www.mobygames.com/game/72918/)
+
+## 7. תשובת שרשור משחקי הביניים (06:22 UTC)
+Wordle של המקדש וחידוני המידות עוברים לאפיון הזה כמשחקי הידע, ויורדים מהגלים של האולם. כניסה לאולם דרך החוזה בסעיף 7 של mischakei-beinayim-he.md (ענף claude/project-thread-fn2hwa); ניקוד האולם בסעיף 2 (100/200/400, שש תוצאות מתוגמלות ביום לכל האולם, כתרים 8/10/12, תשלום רק על שיפור). דוגמה: src/game/ulam/gazit/index.js. "אתגר היום" (בנייה 143) יוכל לשלוף גם שלבי ידע.

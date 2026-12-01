@@ -38,7 +38,14 @@ async function waitEnd(pg, wait, shot, tag) {
     const dlg = await pg.$('.b41-sumL .b41-dlg [data-a=pick]'); if (dlg) { await shot(tag + '-base-pair'); await dlg.click({ force: true }).catch(() => {}); await wait(400); continue; }
     const cer = await pg.$('.b41-sumL .b41-cer [data-a=later], .b41-sumL .b41-cer [data-a=skip]'); if (cer) { if (!o.cer) { o.cer = 1; await shot(tag + '-base-ceremony'); } await cer.click({ force: true }).catch(() => {}); await wait(400); continue; }
     if (i && i % 130 === 0) await shot(tag + '-waiting-' + i);
-    if (await pg.$('.b41-sumL .btns button')) { await wait(300); await shot(tag + '-base-summary'); return { kind: 'base', cele }; }
+    if (await pg.$('.b41-sumL .btns button')) {
+      await wait(300); await shot(tag + '-base-summary');
+      // ── u142 (base 1afca5a) ── a hall run is no building work (o.noWork): no apprentice allowance, no seal-run row; "חזרה לאולם"
+      const t = await pg.evaluate(() => { const e = document.querySelector('.b41-sumL'); const h = e && e.querySelector('[data-a=home]'); return { all: e ? e.textContent : '', home: h ? h.textContent.trim() : '' }; });
+      const nw = { allowance: /קצבת מתלמד/.test(t.all), sealRow: /רצף מופת|חותם מופת|חותמים היום|כבר תרמה/.test(t.all), home: t.home };
+      console.log(`[noWork] ${tag}: allowance row ${nw.allowance}, seal row ${nw.sealRow}, home button "${nw.home}"`, !nw.allowance && !nw.sealRow && /חזרה לאולם/.test(nw.home) ? 'NOWORK OK' : 'NOWORK BAD');
+      return { kind: 'base', cele, nw };
+    }
     if (await pg.$('.u142 .u-cfoot.on')) { await wait(300); await shot(tag + '-own-chain'); return { kind: 'own', cele }; }
     if (!(await pg.$('.u142-run')) && !(await pg.$('.u142 .u-chain')) && !(await pg.$('.b41-sumL')) && i > 20) return { kind: 'none', cele };
     await wait(150);

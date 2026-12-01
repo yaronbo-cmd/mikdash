@@ -38,6 +38,7 @@ export async function playChain(o) {
     const base = B.summary({
       game: 'ulam:' + o.game.id, title: o.game.title + (o.levelTitle ? ' · ' + o.levelTitle : ''), stars: gi(grade), pts: rc.pts | 0, perfect: grade === 'perfect',
       best: o.best || '', next: 'לשלב הבא', noNext: !o.hasNext, rows,
+      noWork: true, homeLabel: 'חזרה לאולם',   // ── u142 (base 1afca5a) ── a hall run is not a building work: no allowance, no seal run, no seal row
     });
     if (base) { try { const r = await base; return r === 'again' || r === 'next' ? r : 'home'; } catch (e) { /* our own chain */ } }
   }

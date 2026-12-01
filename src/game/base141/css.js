@@ -114,6 +114,9 @@ export const CSS = `
 .b41-only{display:inline-block;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-size:12px;margin-bottom:2px}
 .b41-offer{height:118px}.b41-offer .nm{font-size:11px}.b41-offer .pr{display:flex;align-items:center;gap:2px;font:900 14px Heebo,system-ui;margin-top:2px}
 .b41-shop .b41-row{flex-wrap:wrap;row-gap:6px}.b41-shop .b41-row .tx{min-width:140px}.b41-shop .b41-row .b41-btn{font-size:13px;padding:2px 8px!important}
+.b41-it .nx{position:absolute;top:3px;left:4px;font-size:10px;font-weight:900;background:var(--gold);color:var(--ink);border-radius:6px;padding:0 4px;border:1.5px solid var(--ink);animation:b41pulse 1.4s ease-in-out infinite}
+.b41-why{display:flex;flex-direction:column;gap:6px;text-align:right;font-weight:800;font-size:14.5px;margin:4px 0 12px;background:rgba(6,12,36,.35);border-radius:12px;padding:8px 12px}
+.b41-res[data-r]{cursor:pointer;min-height:40px}
 .b41-lnk{text-decoration:underline;cursor:pointer;color:var(--gold);white-space:nowrap}
 .b41-pips{display:inline-flex;gap:3px;margin-inline-start:4px;vertical-align:middle}
 .b41-pips i{width:9px;height:9px;border-radius:50%;background:#26305A;border:1.5px solid var(--ink)}

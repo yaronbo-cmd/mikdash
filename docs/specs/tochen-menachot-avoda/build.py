@@ -2,6 +2,8 @@
 # Builds tochen-menachot-avoda.json and the tables in the spec from one list.
 # Content only (no game code). Every source was read on Sefaria on 2026-12-01.
 import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from not_proves import NP
 
 ITEMS, QS = [], []
 TYPES = {"zihui": "שמות וזיהוי", "makom": "מקום ומרחב", "retzef": "סדר ורצף",
@@ -10,13 +12,15 @@ TYPES = {"zihui": "שמות וזיהוי", "makom": "מקום ומרחב", "retz
 def I(id, group, level, type, he, more, source, proves, status="verified"):
     assert type in TYPES
     ITEMS.append(dict(id=id, group=group, level=level, type=type, he=he, more=more,
-                      source=source, proves=proves, status=status))
+                      source=source, proves=proves, status=status,
+                      evidence_scope=dict(proves=proves, not_proves=NP[id])))
 
 def Q(item, type, q, a, ok, ex):
     it = next(x for x in ITEMS if x["id"] == item)
     n = sum(1 for x in QS if x["item"] == item) + 1
     QS.append(dict(id="q-" + item + "-" + str(n), item=item, type=type, q=q, a=a, ok=ok,
-                   ex=ex, source=it["source"]))
+                   ex=ex, source=it["source"], status="verified",
+                   evidence_scope=dict(proves=ex, not_proves=it["evidence_scope"]["not_proves"])))
 
 # ======================= קבוצה 6: עבודת הקרבן =======================
 G = 6
@@ -399,6 +403,9 @@ for x in ITEMS + QS:
     for v in x.values():
         s = json.dumps(v, ensure_ascii=False)
         assert "יהוה" not in s and "אלהים" not in s, x["id"]
+assert all(x["evidence_scope"]["not_proves"] for x in ITEMS)
+pool = [q for q in QS if q["status"] == "verified" and next(i for i in ITEMS if i["id"] == q["item"])["status"] == "verified"]
+assert len(pool) == len(QS)
 groups = {6: "עבודת הקרבן: מהשחיטה עד ההקטרה", 8: "מנחות ולחם הפנים"}
 report = []
 for g in (6, 8):
@@ -421,11 +428,11 @@ for g in (6, 8):
     md.append("## קבוצה %d: %s\n" % (g, groups[g]))
     for lv in (1, 2, 3, 4):
         md.append("### רמה %d\n" % lv)
-        md.append("| מזהה | סוג | פריט (כרטיס) | מקור | מה המקור מוכיח |")
-        md.append("|---|---|---|---|---|")
+        md.append("| מזהה | סוג | פריט (כרטיס) | מקור | מה המקור מוכיח | מה הוא לא מוכיח |")
+        md.append("|---|---|---|---|---|---|")
         for x in ITEMS:
             if x["group"] == g and x["level"] == lv:
-                md.append("| %s | %s | %s | %s | %s |" % (x["id"], x["type"], x["he"], x["source"], x["proves"]))
+                md.append("| %s | %s | %s | %s | %s | %s |" % (x["id"], x["type"], x["he"], x["source"], x["proves"], x["evidence_scope"]["not_proves"]))
         md.append("")
         md.append("**שאלות:**")
         md.append("")

@@ -15,6 +15,7 @@ import { FINDS, FIND_IDS, findArt, drawWhole, boxOf, wholeBox } from './finds.js
 import { neigh, sizeOf } from './model.js';
 
 const FONT = '"Heebo", system-ui, sans-serif';
+const OLD_PANEL = false, OLD_LIST = false;   // ── u142 review round 1 ── the new strikes panel (drawCounter142) and list tiles (drawTile142)
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const easeIO = (t) => { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -203,6 +204,7 @@ export function dig(o) {
   const P = []; for (let i = 0; i < 260; i++) P.push({ on: 0 });
   const swings = [];                               // { i, t0 }
   const listGlow = new Map();                      // shape k → t0 (the list's silhouette lights)
+  let findGlow = null;                             // ── u142 review round 1 ── { ks, t0 }: the whole find lit before its ceremony
   const exposed = [];
   let endResolve = null;
   const ended = new Promise((r) => { endResolve = r; });
@@ -355,6 +357,34 @@ export function dig(o) {
         }
       });
     }
+    // ── u142 review round 1 ── the whole find lit (both parts of the tiles, joined by a gold line), pulsing, until the ceremony ends
+    if (findGlow && L) {
+      const a = 0.75 + 0.25 * Math.sin((t - findGlow.t0) / 90), m = 1;
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      const path = new Path2D();
+      for (const k of findGlow.ks) {
+        const sh = L[k], inS = new Set(sh.cells);
+        for (const i of sh.cells) {
+          const r = (i / C) | 0, c = i % C, x = bx + c * u, y = by + r * u;
+          if (!inS.has(i - C) || r === 0) { path.moveTo(x - m, y - m); path.lineTo(x + u + m, y - m); }
+          if (!inS.has(i + C) || r === R - 1) { path.moveTo(x - m, y + u + m); path.lineTo(x + u + m, y + u + m); }
+          if (c === 0 || !inS.has(i - 1)) { path.moveTo(x - m, y - m); path.lineTo(x - m, y + u + m); }
+          if (c === C - 1 || !inS.has(i + 1)) { path.moveTo(x + u + m, y - m); path.lineTo(x + u + m, y + u + m); }
+        }
+      }
+      g.fillStyle = `rgba(255,236,160,${0.18 * a})`;
+      for (const k of findGlow.ks) for (const i of L[k].cells) g.fillRect(bx + (i % C) * u, by + ((i / C) | 0) * u, u, u);
+      g.strokeStyle = 'rgba(90,50,0,0.7)'; g.lineWidth = Math.max(4, u * 0.12); g.stroke(path);
+      g.shadowColor = '#FFD75E'; g.shadowBlur = u * 0.45 * a; g.strokeStyle = `rgba(255,224,110,${a})`; g.lineWidth = Math.max(3, u * 0.08); g.stroke(path);
+      if (findGlow.ks.length > 1) {
+        const ctr = findGlow.ks.map((k) => { const sh = L[k]; return [bx + (sh.c + sh.w / 2) * u, by + (sh.r + sh.h / 2) * u]; });
+        g.setLineDash([u * 0.18, u * 0.14]); g.lineDashOffset = -(t - findGlow.t0) / 25;
+        g.lineWidth = Math.max(3, u * 0.09); g.beginPath(); g.moveTo(ctr[0][0], ctr[0][1]); for (const [x, y] of ctr.slice(1)) g.lineTo(x, y); g.stroke();
+        g.setLineDash([]);
+        for (const [x, y] of ctr) { g.fillStyle = '#FFE9A8'; g.beginPath(); g.arc(x, y, Math.max(4, u * 0.1), 0, Math.PI * 2); g.fill(); }
+      }
+      g.restore(); live(30);
+    }
     // the pick swinging
     for (let s = swings.length - 1; s >= 0; s--) {
       const w = swings[s], k = (t - w.t0) / 240;
@@ -384,7 +414,8 @@ export function dig(o) {
     const top = 10 + clamp(H * 0.13, 44, 58) + 10, x0 = 10, w = lp - 20, st = G.state;
     const fs = clamp(H * 0.04, 12, 17);
     // the counter of this entry: the strikes left (big), then the site's total on a track with the P (gold) and Q (silver) marks
-    const ch = clamp(H * 0.27, 92, 132);
+    const ch = OLD_PANEL ? clamp(H * 0.27, 92, 132) : clamp(H * 0.31, 104, 150);
+    if (!OLD_PANEL) { drawCounter142(t, x0, top, w, ch); drawList(t, x0, top + ch + 10, w); return; }
     g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
     g.fillStyle = lin(g, 0, top, 0, top + ch, [[0, '#FFF6DC'], [1, '#EBD6A6']]); g.beginPath(); g.roundRect(x0, top, w, ch, 14); g.fill(); g.restore();
     g.strokeStyle = '#D8B060'; g.lineWidth = 2; g.beginPath(); g.roundRect(x0 + 2, top + 2, w - 4, ch - 4, 12); g.stroke();
@@ -424,22 +455,84 @@ export function dig(o) {
       g.textAlign = near ? (side > 0 ? 'left' : 'right') : 'center';
       g.font = `800 ${clamp(ch * 0.1, 9, 13)}px ${FONT}`; g.fillText(String(v), near ? xx - side * 2 : xx, ty + 14);
     }
+    drawList(t, x0, top + ch + 10, w);
+  }
+  function drawList(t, x0, ly, w) {
     // the list of the site's finds: exact silhouettes in their orientation (before the first strike: as listed, lying)
-    const ly = top + ch + 10, lh = H - ly - 10;
+    const lh = H - ly - 10;
     const items = listItems();
     const cols = items.length > 3 ? 2 : 1, rows = Math.ceil(items.length / cols);
     const iw = (w - (cols - 1) * 8) / cols, ih = Math.min((lh - (rows - 1) * 8) / rows, 120);
     items.forEach((it, n) => {
       const cx = x0 + w - (n % cols) * (iw + 8) - iw, cy = ly + ((n / cols) | 0) * (ih + 8);   // RTL order
-      g.save(); g.fillStyle = 'rgba(40,20,5,0.35)'; g.beginPath(); g.roundRect(cx, cy, iw, ih, 10); g.fill();
       const done = it.ks.length && it.ks.every((k) => G.layout && G.shapeDone(k));
-      if (done) { g.strokeStyle = '#FFD75E'; g.lineWidth = 2; g.stroke(); }
-      g.restore();
       const labH = Math.max(11, ih * 0.2);
-      drawListItem(it, cx + 4, cy + 3, iw - 8, ih - labH - 6, t);
-      g.font = `700 ${clamp(labH * 0.72, 9, 13)}px ${FONT}`; g.textAlign = 'center'; g.fillStyle = done ? '#FFE9A8' : '#F1DDB4';
-      g.fillText(shortName(it.find) + (it.half ? ' ½' : ''), cx + iw / 2, cy + ih - labH / 2 - 2, iw - 6);
+      if (OLD_LIST) {
+        g.save(); g.fillStyle = 'rgba(40,20,5,0.35)'; g.beginPath(); g.roundRect(cx, cy, iw, ih, 10); g.fill();
+        if (done) { g.strokeStyle = '#FFD75E'; g.lineWidth = 2; g.stroke(); }
+        g.restore();
+        drawListItem(it, cx + 4, cy + 3, iw - 8, ih - labH - 6, t);
+      } else drawTile142(it, cx, cy, iw, ih, labH, done, t);
+      if (OLD_LIST) {
+        g.font = `700 ${clamp(labH * 0.72, 9, 13)}px ${FONT}`; g.textAlign = 'center'; g.fillStyle = done ? '#FFE9A8' : '#F1DDB4';
+        g.fillText(shortName(it.find) + (it.half ? ' ½' : ''), cx + iw / 2, cy + ih - labH / 2 - 2, iw - 6);
+      }
     });
+  }
+  /* ── u142 review round 1 ── the strikes panel in two clear lines: "נותרו בכניסה: N" and "מכות באתר: X", the bar of X against the
+   *  מושלם (P) and טוב (Q) marks, and a one-line hint when the entry is about to end */
+  function drawCounter142(t, x0, top, w, ch) {
+    const st = G.state;
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+    g.fillStyle = lin(g, 0, top, 0, top + ch, [[0, '#FFF6DC'], [1, '#EBD6A6']]); g.beginPath(); g.roundRect(x0, top, w, ch, 14); g.fill(); g.restore();
+    g.strokeStyle = '#D8B060'; g.lineWidth = 2; g.beginPath(); g.roundRect(x0 + 2, top + 2, w - 4, ch - 4, 12); g.stroke();
+    g.direction = 'rtl'; g.textBaseline = 'middle';
+    const left = practice ? null : G.left(), low = left != null && left <= 2, pulse = low ? 1 + Math.sin(t / 160) * 0.08 : 1;
+    if (low) live(30);
+    const tot = st.totalStrikes, fsL = clamp(ch * 0.13, 12, 17), fsN = clamp(ch * 0.2, 17, 28);
+    // line 1: the strikes left in this entry
+    const y1 = top + ch * 0.17;
+    if (!practice) pickIcon(g, x0 + 50, y1 - ch * 0.07, ch * 0.15, 0.55);
+    g.textAlign = 'right'; g.font = `800 ${fsL}px ${FONT}`; g.fillStyle = '#5A3405';
+    const lab1 = practice ? 'אימון: בלי מכוש' : 'נותרו בכניסה:';
+    g.fillText(lab1, x0 + w - 12, y1, w - 76);
+    if (!practice) {
+      g.save(); g.translate(x0 + 24, y1); g.scale(pulse, pulse); g.textAlign = 'center';
+      g.font = `900 ${fsN}px ${FONT}`; g.lineWidth = 3; g.strokeStyle = '#FFF6DC'; g.strokeText(String(left), 0, 0);
+      g.fillStyle = low ? '#C2361F' : '#5A3405'; g.fillText(String(left), 0, 0); g.restore();
+    }
+    // line 2: the strikes at the site, all entries
+    const y2 = top + ch * 0.38;
+    g.textAlign = 'right'; g.font = `800 ${fsL}px ${FONT}`; g.fillStyle = '#4A3720';
+    g.fillText(practice ? 'מכות באימון:' : 'מכות באתר:', x0 + w - 12, y2, w - 76);
+    const col = tot <= site.P ? '#C98A10' : tot <= site.Q ? '#5E7084' : '#8A5A2C';
+    g.textAlign = 'center'; g.font = `900 ${fsN}px ${FONT}`; g.fillStyle = col; g.fillText(String(tot), x0 + 24, y2);
+    // the bar: X against the marks (RTL: it fills from the right)
+    const ty = top + ch * 0.6, tx0 = x0 + 12, tx1 = x0 + w - 12, max = site.Q + Math.max(4, Math.round(site.Q * 0.25));
+    const X = (v) => tx1 - (tx1 - tx0) * Math.min(1, v / max);
+    g.fillStyle = '#CDB98E'; g.beginPath(); g.roundRect(tx0, ty - 6, tx1 - tx0, 12, 6); g.fill();
+    g.strokeStyle = 'rgba(90,60,20,0.45)'; g.lineWidth = 1; g.stroke();
+    // the zones: up to P gold-tinted, P..Q silver-tinted
+    g.save(); g.beginPath(); g.roundRect(tx0, ty - 6, tx1 - tx0, 12, 6); g.clip();
+    g.fillStyle = 'rgba(255,215,94,0.35)'; g.fillRect(X(site.P), ty - 6, tx1 - X(site.P), 12);
+    g.fillStyle = 'rgba(160,176,196,0.35)'; g.fillRect(X(site.Q), ty - 6, X(site.P) - X(site.Q), 12);
+    if (tot > 0) { g.fillStyle = lin(g, 0, ty - 6, 0, ty + 6, tot <= site.P ? [[0, '#FFE9A8'], [1, '#D89A1E']] : tot <= site.Q ? [[0, '#E4EBF1'], [1, '#8FA0B2']] : [[0, '#D8B080'], [1, '#8A5A2C']]); g.fillRect(X(tot), ty - 6, tx1 - X(tot), 12); }
+    g.restore();
+    const fsM = clamp(ch * 0.085, 9, 12), near = Math.abs(X(site.P) - X(site.Q)) < 56;
+    for (const [v, c, lab, side] of [[site.P, '#B57A06', 'מושלם', 1], [site.Q, '#5E7084', 'טוב', -1]]) {
+      const xx = X(v);
+      g.fillStyle = c; g.fillRect(xx - 1.5, ty - 10, 3, 20);
+      g.font = `900 ${fsM + 2}px ${FONT}`; g.textAlign = 'center'; g.fillText('★', xx, ty - 15);
+      g.font = `800 ${fsM}px ${FONT}`; g.textAlign = near ? (side > 0 ? 'left' : 'right') : 'center';
+      g.fillText(`${lab} ${v}`, near ? xx - side * 3 : xx, ty + 17);
+    }
+    // the hint when the entry is about to end
+    if (low) {
+      const y4 = top + ch * 0.9;
+      g.fillStyle = 'rgba(194,54,31,0.12)'; g.beginPath(); g.roundRect(x0 + 6, y4 - ch * 0.075, w - 12, ch * 0.15, 6); g.fill();
+      g.textAlign = 'center'; g.font = `800 ${clamp(ch * 0.085, 9, 12)}px ${FONT}`; g.fillStyle = '#A02A14';
+      g.fillText('הלוח יישמר; מכוש נוסף ממשיך מכאן', x0 + w / 2, y4, w - 16);
+    }
   }
   const SHORT = { tekia: 'בית התקיעה', soreg: 'כתובת הסורג', shekel: 'שקל צורי', katros: 'משקולת', sefel: 'ספל אבן', chotam: 'חותם', paamon: 'פעמון זהב', arichim: 'אריחים' };
   const shortName = (id) => SHORT[id] || FINDS[id].name;
@@ -474,6 +567,58 @@ export function dig(o) {
         g.fillRect(x - 4, y - 4, w + 8, h + 8); g.restore(); live(30);
       }
     }
+  }
+  /** ── u142 review round 1 ── one list tile: a stone frame, the find's OWN silhouette (its drawing filled dark, with a light rim) at one
+   *  display size whatever its cell count, its exposed part in colour, and the grid-shape as a small cell diagram in the corner */
+  const silCache = new Map();
+  function silhouette(sh, u) {
+    const key = sh.find + ':' + (sh.part == null ? '' : sh.part) + ':' + sh.rot + ':' + sh.w + 'x' + sh.h + ':' + Math.round(u * dpr);
+    let c = silCache.get(key); if (c) return c;
+    const pad = 3, cw = sh.w * u * dpr + pad * 2, chh = sh.h * u * dpr + pad * 2;
+    const art = mkc(cw, chh), ag = art.getContext('2d');
+    drawShapeArt(ag, { ...sh, r: 0, c: 0 }, pad, pad, u * dpr, null, C);
+    c = mkc(cw, chh); const q = c.getContext('2d');
+    // a light rim: the shape grown by a pixel or two in parchment, then the dark body
+    const rim = mkc(cw, chh), rg = rim.getContext('2d'); rg.drawImage(art, 0, 0); rg.globalCompositeOperation = 'source-in'; rg.fillStyle = 'rgba(255,240,200,0.85)'; rg.fillRect(0, 0, cw, chh);
+    for (const [dx, dy] of [[-1.5, 0], [1.5, 0], [0, -1.5], [0, 1.5]]) q.drawImage(rim, dx * dpr, dy * dpr);
+    const body = mkc(cw, chh), bg2 = body.getContext('2d'); bg2.drawImage(art, 0, 0); bg2.globalCompositeOperation = 'source-in';
+    bg2.fillStyle = lin(bg2, 0, 0, 0, chh, [[0, '#4A3018'], [1, '#22140A']]); bg2.fillRect(0, 0, cw, chh);
+    q.globalCompositeOperation = 'source-over'; q.drawImage(body, 0, 0);
+    if (silCache.size > 60) silCache.clear();
+    silCache.set(key, c); return c;
+  }
+  function drawTile142(it, cx, cy, iw, ih, labH, done, t) {
+    // the stone frame
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.shadowOffsetY = 2;
+    g.fillStyle = lin(g, cx, cy, cx, cy + ih, [[0, '#EFE3C6'], [1, '#B9A378']]); g.beginPath(); g.roundRect(cx, cy, iw, ih, 10); g.fill(); g.restore();
+    const ins = 4, ix = cx + ins, iy = cy + ins, iW = iw - ins * 2, iH = ih - labH - ins * 2 - 2;
+    g.fillStyle = lin(g, ix, iy, ix, iy + iH, [[0, '#C8B48A'], [1, '#DCCBA4']]); g.beginPath(); g.roundRect(ix, iy, iW, iH, 7); g.fill();
+    g.strokeStyle = 'rgba(90,60,25,0.45)'; g.lineWidth = 1; g.stroke();
+    if (done) { g.save(); g.strokeStyle = '#FFD75E'; g.shadowColor = '#FFD75E'; g.shadowBlur = 8; g.lineWidth = 2.5; g.beginPath(); g.roundRect(cx + 1, cy + 1, iw - 2, ih - 2, 10); g.stroke(); g.restore(); }
+    // the find in its orientation on the board (before the first strike: as it lies in the list)
+    const k = it.ks[0], sh0 = G.layout ? G.layout[k] : null, b = boxOf(it.find);
+    const sh = sh0 || { find: it.find, part: it.part, r: 0, c: 0, rot: 0, w: FINDS[it.find].shape.kind === 'L3' ? 2 : b.w, h: FINDS[it.find].shape.kind === 'L3' ? 2 : b.h };
+    const dg = Math.min(iW, iH) * 0.3;   // room kept for the diagram in the corner
+    const u = Math.min((iW - 10) / sh.w, (iH - 8) / sh.h, (iW - dg) / Math.max(1, sh.w) * 1.15);
+    const ox = ix + (iW - sh.w * u) / 2, oy = iy + (iH - sh.h * u) / 2;
+    const sil = silhouette(sh, u);
+    g.drawImage(sil, ox - 3, oy - 3, sil.width / dpr, sil.height / dpr);
+    if (sh0) {
+      const open = sh0.cells.filter((i) => G.isOpen(i));
+      if (open.length) { const rel = open.map((i) => (((i / C) | 0) - sh0.r) * C + (i % C - sh0.c)); drawShapeArt(g, { ...sh0, r: 0, c: 0 }, ox, oy, u, rel, C); }
+      const g0 = listGlow.get(k);
+      if (g0 && t - g0 < 1200) { const a = 1 - (t - g0) / 1200; g.save(); g.globalAlpha = a; g.fillStyle = rad(g, ix + iW / 2, iy + iH / 2, 2, Math.max(iW, iH), [[0, 'rgba(255,236,170,0.9)'], [1, 'rgba(255,236,170,0)']]); g.fillRect(ix, iy, iW, iH); g.restore(); live(30); }
+    }
+    // the cell diagram (its true grid shape) in the tile's top-left corner
+    const cells = sh0 ? sh0.cells.map((i) => [((i / C) | 0) - sh0.r, i % C - sh0.c]) : orientCells(it.find);
+    const dn = Math.max(sh.w, sh.h), dc = clamp(Math.min(iW, iH) * 0.36 / dn, 4, 8), dx0 = ix + 3, dy0 = iy + 3;
+    g.fillStyle = 'rgba(255,248,230,0.85)'; g.beginPath(); g.roundRect(dx0 - 1.5, dy0 - 1.5, sh.w * dc + 3, sh.h * dc + 3, 3); g.fill();
+    for (let r = 0; r < sh.h; r++) for (let c = 0; c < sh.w; c++) {
+      const on = cells.some(([a, bb]) => a === r && bb === c);
+      g.fillStyle = on ? '#6A3E10' : 'rgba(106,62,16,0.15)'; g.fillRect(dx0 + c * dc + 0.5, dy0 + r * dc + 0.5, dc - 1, dc - 1);
+    }
+    g.font = `800 ${clamp(labH * 0.72, 9, 13)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.fillStyle = done ? '#7A4A08' : '#4A3018';
+    g.fillText(shortName(it.find) + (it.half ? ' ½' : ''), cx + iw / 2, cy + ih - labH / 2 - 3, iw - 6);
   }
   function orientCells(id) {
     if (FINDS[id].shape.kind === 'L3') return [[0, 0], [1, 0], [1, 1]];
@@ -530,9 +675,17 @@ export function dig(o) {
         if (res.find) {
           exposed.push(res.find);
           locked = true;
-          await sleep(450);
+          // ── u142 review round 1 ── the last cell: hold ~0.4 s and light the WHOLE find with a gold outline (the two-part tiles: both
+          // parts, and a gold line joining them), then the ceremony
+          const ks = G.layout.map((s2, k2) => (s2.find === res.find ? k2 : -1)).filter((k2) => k2 >= 0);
+          findGlow = { ks, t0: now() }; live(1200);
+          for (const k2 of ks) for (const c2 of G.layout[k2].cells) { const q = cellXY(c2); emit(4, q.x, q.y, 'spark'); }
+          sfx('cf-shape'); buzz(25);
+          await sleep(700);
+          if (!alive) return;
           if (owned.has(res.find) || practice) await shortCeremony(res.find, res.shape);
           else { await ceremony(res.find); owned.add(res.find); }
+          findGlow = null;
           locked = false;
         } else if (sh.part != null) {
           const q = cellXY(sh.cells[0]); toast('חצי מהאריחים! עוד חצי', q.x, q.y - cs * 0.5);

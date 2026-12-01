@@ -40,6 +40,52 @@ export function backdrop(host) {
   return { destroy() { removeEventListener('resize', paint); wrap.remove(); } };
 }
 
+/* ── u142 review round 1 ── the next road prize: its small icon, and "ל<הפרס>" for "עוד N כתרים ל…" */
+const COIN_SVG = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="rcoin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8C8"/><stop offset=".55" stop-color="#F2C230"/><stop offset="1" stop-color="#9A6008"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#rcoin)" stroke="#7A4A06" stroke-width="1.4"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#7A4A06" stroke-width="1" stroke-opacity=".6"/><path d="M12 7.5 L13.4 10.6 L16.6 10.9 L14.2 13 L14.9 16.2 L12 14.5 L9.1 16.2 L9.8 13 L7.4 10.9 L10.6 10.6 Z" fill="#FFF6C8" stroke="#9A6008" stroke-width=".6"/></svg>`;
+const CARD_SVG = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="#F5E9CF" stroke="#7A4A06" stroke-width="1.4" transform="rotate(-8 12 12)"/><rect x="7.5" y="5" width="9" height="9" rx="1.5" fill="#5AA9E6" transform="rotate(-8 12 12)"/><path d="M8 17.5 H16" stroke="#C77A0A" stroke-width="1.6" transform="rotate(-8 12 12)"/></svg>`;
+const SYMBOL_SVG = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 6 V13 C20 17.5 16.5 20.5 12 22 C7.5 20.5 4 17.5 4 13 V6 Z" fill="#7BC86C" stroke="#2E6A22" stroke-width="1.4"/><path d="M12 6.5 L13.6 10 L17.3 10.3 L14.5 12.7 L15.4 16.3 L12 14.4 L8.6 16.3 L9.5 12.7 L6.7 10.3 L10.4 10 Z" fill="#FFF1A8" stroke="#8A5A08" stroke-width=".7"/></svg>`;
+const GAME_SVG = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#5AA9E6" stroke="#163D6E" stroke-width="1.4"/><path d="M8 12 H16 M12 8 V16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+export function prizeIcon(item) {
+  if (!item) return CROWN(22);
+  if (item.kind === 'points') return COIN_SVG(22);
+  if (item.kind === 'pick') return PICK(22);
+  if (item.kind === 'game') return GAME_SVG(22);
+  return /symbol/.test(item.item || '') ? SYMBOL_SVG(22) : CARD_SVG(22);
+}
+export function prizeTo(item) {
+  if (!item) return '';
+  if (item.kind === 'game') return `לפתיחת ${M.GAME_HE[item.game] || 'משחק חדש'}`;
+  if (item.kind === 'points') return `ל־${fmt(item.n)} נקודות`;
+  if (item.kind === 'pick') return 'למכוש';
+  return /symbol/.test(item.item || '') ? 'לסמל' : 'לקלף אוסף';
+}
+
+/** ── u142 review round 1 ── "אתגר היום": an event teaser (its own drawing, three example tasks from the hall's games, "opens in the next
+ *  update"); still not a game: no lock, no bar, a tap only wiggles it */
+export const DAILY_TASKS = [
+  { g: 'gazit', he: 'נקה 3 נדבכים כפולים' },
+  { g: 'chafira', he: 'חשוף ממצא בלי מכה מיותרת' },
+  { g: 'chevel', he: 'כבוש <bdi dir="ltr">40%</bdi> מהרחבה' },
+];
+const DAILY_ART = `<svg class="u-dart" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>
+  <radialGradient id="dsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF8D0"/><stop offset=".5" stop-color="#FFD45A" stop-opacity=".85"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></radialGradient>
+  <linearGradient id="dpage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF0"/><stop offset="1" stop-color="#E9D8B4"/></linearGradient>
+  <linearGradient id="dtop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B58AF0"/><stop offset="1" stop-color="#6A3EB0"/></linearGradient>
+  <linearGradient id="dstar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".5" stop-color="#FFC83A"/><stop offset="1" stop-color="#C77A0A"/></linearGradient></defs>
+  <g class="u-drays">${Array.from({ length: 12 }, (_, i) => `<path d="M100 56 L${100 + Math.cos(i * Math.PI / 6 - 0.09) * 120} ${56 + Math.sin(i * Math.PI / 6 - 0.09) * 120} L${100 + Math.cos(i * Math.PI / 6 + 0.09) * 120} ${56 + Math.sin(i * Math.PI / 6 + 0.09) * 120} Z" fill="#FFE9A0" fill-opacity=".16"/>`).join('')}</g>
+  <circle cx="100" cy="56" r="54" fill="url(#dsun)"/>
+  <g transform="rotate(-6 100 58)"><rect x="70" y="22" width="60" height="66" rx="8" fill="url(#dpage)" stroke="#5A3E8A" stroke-width="2.5"/>
+  <path d="M70 34 V30 a8 8 0 0 1 8 -8 H122 a8 8 0 0 1 8 8 V40 H70 Z" fill="url(#dtop)"/><circle cx="84" cy="22" r="3.4" fill="#3A2460"/><circle cx="116" cy="22" r="3.4" fill="#3A2460"/>
+  <path d="M100 47 L106 59 L119 60.5 L109.5 69 L112.5 82 L100 75 L87.5 82 L90.5 69 L81 60.5 L94 59 Z" fill="url(#dstar)" stroke="#8A5A08" stroke-width="1.8" stroke-linejoin="round"/></g>
+  <g class="u-dconf"><rect x="34" y="26" width="7" height="4" rx="1" fill="#FF7A7A" transform="rotate(25 37 28)"/><rect x="160" y="20" width="7" height="4" rx="1" fill="#7BC8FF" transform="rotate(-30 163 22)"/><rect x="150" y="80" width="7" height="4" rx="1" fill="#9AF07A" transform="rotate(40 153 82)"/><rect x="42" y="78" width="7" height="4" rx="1" fill="#FFD45A" transform="rotate(-20 45 80)"/>
+  <circle cx="54" cy="50" r="2.6" fill="#FFF1A8"/><circle cx="148" cy="52" r="2.6" fill="#FFF1A8"/><circle cx="170" cy="62" r="2" fill="#FF9AD0"/><circle cx="28" cy="58" r="2" fill="#9AD7FF"/></g></svg>`;
+const TASK_ICON = { gazit: '▦', chafira: '⛏', chevel: '◔' };
+function dailyTeaser() {
+  return `<div class="u-daily"><div class="u-dhead">${DAILY_ART}<span class="u-dribbon">אירוע יומי</span></div>
+    <ul class="u-dtasks">${DAILY_TASKS.map((t) => `<li class="t-${t.g}"><i>${TASK_ICON[t.g]}</i><span>${t.he}</span></li>`).join('')}</ul>
+    <div class="u-dsoon">נפתח בעדכון הבא</div></div>`;
+}
+
 /** the top row (my kohen · the crown road · the purse and the day's six) → { el, update() } */
 export function topRow(H) {
   const row = el('div', 'u-top');
@@ -51,7 +97,10 @@ export function topRow(H) {
   const mount = H.purseBar && H.purseBar(purse);
   const update = () => {
     const u = H.u(), rn = M.roadNext(u), dot = M.roadUnclaimed(u).length > 0;
-    road.innerHTML = `${CROWN(26)}<b class="u-rn">${fmt(rn.total)}</b><span class="u-rbar"><i style="width:${Math.round(rn.frac * 100)}%"></i></span><small>${rn.item ? `${esc(rn.item.he)} ב־${fmt(rn.next)}` : 'הדרך הושלמה'}</small>${dot ? '<span class="u-dot"></span>' : ''}`;
+    // ── u142 review round 1 ── a bright bar a child reads at a glance: a visible stone track, the gold fill, the NEXT prize's icon at its
+    // end, and "עוד N כתרים ל<הפרס>" (was: a near-black bar and "<prize> ב־N")
+    const left = rn.item ? Math.max(0, rn.next - rn.total) : 0;
+    road.innerHTML = `<span class="u-rcrown">${CROWN(26)}<b class="u-rn">${fmt(rn.total)}</b></span><span class="u-rtrack"><span class="u-rbar u-rbar2"><i style="width:${Math.max(rn.frac > 0 ? 4 : 0, Math.round(rn.frac * 100))}%"></i><em>${rn.item ? `${fmt(rn.total - rn.prev)}/100` : ''}</em></span><span class="u-rprize k-${rn.item ? rn.item.kind : 'done'}">${prizeIcon(rn.item)}</span></span><small>${rn.item ? `עוד <b>${fmt(left)}</b> כתרים ${esc(prizeTo(rn.item))}` : 'כל דרך הכתרים הושלמה!'}</small>${dot ? '<span class="u-dot"></span>' : ''}`;
     if (!mount) { const p = H.purse(); purse.innerHTML = `<div class="u-pline"><span class="u-coin">◉</span><b>${fmt(p.points)}</b><span class="u-coin d">◎</span><b>${fmt(p.dinars)}</b></div>`; }
     let day = purse.querySelector('.u-today'); if (!day) { day = el('div', 'u-today'); purse.appendChild(day); }
     day.innerHTML = `היום: <span>${M.dayDots(u).split('').map((c) => `<i class="${c === '●' ? 'on' : ''}">${c}</i>`).join('')}</span>`;
@@ -85,7 +134,8 @@ function card(H, id, k) {
     if (tags.length) c.appendChild(el('div', 'u-tags', tags.join('')));
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) c.appendChild(el('span', 'u-dot'));
   } else if (soon) {
-    c.appendChild(el('div', 'u-soon', 'בקרוב'));
+    if (id === 'daily') { c.classList.add('daily'); art.innerHTML = dailyTeaser(); }   // ── u142 review round 1 ── (was: "בקרוב" alone)
+    else c.appendChild(el('div', 'u-soon', 'בקרוב'));
   } else {
     const need = M.OPEN_AT[id], have = M.roadTotal(u);
     c.appendChild(el('div', 'u-lock', `${LOCK(34)}<b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small><bdi dir="ltr">${fmt(have)} / ${fmt(need)}</bdi></small>`));   // (── u142 integ ── bdi: in RTL "100 / 200" read as "200 / 100")
@@ -412,6 +462,66 @@ export function hallCss() {
 .u142 .u-run{position:fixed;inset:0;z-index:9500}
 .u142 .u-toast{position:absolute;left:50%;bottom:calc(64px*var(--k));transform:translateX(-50%);z-index:48;padding:8px 18px;border-radius:14px;background:linear-gradient(180deg,#FFF6DE,#E9D3A2);color:#3A2304;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.45);animation:u-pop .35s;font-size:calc(15px*var(--k));text-align:center;max-width:90%}
 @media (max-height:380px){.u142 .u-catgrid{grid-template-columns:repeat(8,1fr)}.u142 .u-tile{min-height:calc(96px*var(--k))}}
+/* ── u142 review round 1 ── the crown-road bar: a bright stone track, the gold fill, the next prize at its end, "עוד N כתרים ל…" */
+.u142 .u-roadbar.u-dark{background:linear-gradient(180deg,rgba(122,84,40,.96),rgba(70,44,18,.96));border:2px solid #FFD45A;box-shadow:0 3px 0 #6A3E06,0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.45);padding:3px 10px 2px;gap:6px}
+.u142 .u-rcrown{display:inline-flex;align-items:center;gap:3px;flex:none}
+.u142 .u-roadbar .u-rn{font-size:calc(21px*var(--k));color:#FFF1A8}
+.u142 .u-rtrack{flex:1;display:flex;align-items:center;min-width:0;position:relative}
+.u142 .u-rbar.u-rbar2{position:relative;height:calc(16px*var(--k));min-height:12px;background:linear-gradient(180deg,#F4E6C6,#C9A86A);border:2px solid #5E3A0E;border-radius:10px;box-shadow:inset 0 2px 3px rgba(94,58,14,.55);overflow:hidden;margin-left:-6px}
+.u142 .u-rbar.u-rbar2 i{background:linear-gradient(180deg,#FFF6B8 0%,#FFD43A 40%,#F2A81D 75%,#C77A0A 100%);border-radius:8px 0 0 8px;box-shadow:0 0 8px rgba(255,200,60,.9),inset 0 1px 0 rgba(255,255,255,.8);position:relative;float:right;border-radius:0 8px 8px 0}
+.u142 .u-rbar.u-rbar2 em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:calc(11px*var(--k));color:#3A2304;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:ltr}
+.u142 .u-rprize{flex:none;display:grid;place-items:center;width:calc(30px*var(--k));height:calc(30px*var(--k));min-width:26px;min-height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFFBEA,#F2DDA8 60%,#C9A86A);border:2px solid #FFD45A;box-shadow:0 0 0 2px #6A3E06,0 0 12px rgba(255,214,90,.85);z-index:1;animation:u-beat 1.8s ease-in-out infinite}
+.u142 .u-rprize svg{width:72%;height:72%}
+.u142 .u-roadbar small{font-size:calc(12px*var(--k));opacity:1;color:#FFF6DE;text-shadow:0 1px 2px rgba(0,0,0,.8);margin-top:0}
+.u142 .u-roadbar small b{color:#FFE58A;font-size:calc(13px*var(--k))}
+/* ── u142 review round 1 ── "אתגר היום": an event teaser (drawing, three example tasks, "opens in the next update") */
+.u142 .u-card.soon.daily{background:linear-gradient(180deg,#8A62C8,#3E2470);border-color:#E6D2FF;box-shadow:0 calc(6px*var(--k)) 0 rgba(30,10,60,.5),0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(190,150,255,.35),inset 0 2px 0 rgba(255,255,255,.5)}
+.u142 .u-card.soon.daily .u-art{filter:none;background:radial-gradient(ellipse at 50% 30%,#6A48A8,#2A1650 80%)}
+.u142 .u-card.soon.daily .u-cname{color:#fff}
+.u142 .u-daily{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;padding:calc(4px*var(--k)) calc(6px*var(--k)) calc(5px*var(--k));gap:calc(3px*var(--k))}
+.u142 .u-dhead{position:relative;flex:1 1 0;min-height:calc(34px*var(--k));display:grid;place-items:center}
+.u142 .u-dart{width:100%;height:100%;max-height:100%}
+.u142 .u-drays{transform-origin:100px 56px;animation:u-drays 18s linear infinite}
+@keyframes u-drays{to{transform:rotate(360deg)}}
+.u142 .u-dconf{animation:u-dconf 3.2s ease-in-out infinite}
+@keyframes u-dconf{50%{transform:translateY(-3px)}}
+.u142 .u-dribbon{position:absolute;top:calc(2px*var(--k));right:calc(2px*var(--k));padding:1px 8px;border-radius:8px;background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304;font-weight:900;font-size:calc(11px*var(--k));box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-4deg)}
+.u142 .u-dtasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(3px*var(--k))}
+.u142 .u-dtasks li{display:flex;align-items:center;gap:6px;padding:calc(2px*var(--k)) 6px;border-radius:9px;background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(233,216,180,.95));color:#2A1A08;font-weight:800;font-size:calc(12px*var(--k));line-height:1.2;box-shadow:0 2px 0 rgba(40,20,70,.55)}
+.u142 .u-dtasks li i{flex:none;display:grid;place-items:center;width:calc(18px*var(--k));height:calc(18px*var(--k));border-radius:6px;font-style:normal;font-size:calc(12px*var(--k));color:#fff;background:#7A6A52}
+.u142 .u-dtasks li.t-chafira i{background:#9A5E2A}.u142 .u-dtasks li.t-chevel i{background:#2F6FB5}
+/* ── u142 review round 1 ── otzar: chapter progress on the tabs, the journey markers, the star table */
+.u142 .u-otztab{flex-direction:column;justify-content:center;align-items:stretch;gap:1px;padding:3px 12px;min-height:max(44px,calc(46px*var(--k)))}
+.u142 .u-otztab .u-otn{text-align:center}
+.u142 .u-otp{display:flex;flex-direction:column;align-items:center;gap:2px}
+.u142 .u-otp small{font-size:calc(11px*var(--k));font-weight:800;opacity:1;white-space:nowrap}.u142 .u-otp em{font-style:normal;color:#FFD45A;text-shadow:0 0 2px #7A4A06}
+.u142 .u-otztab.on .u-otp em{color:#B5650A;text-shadow:none}
+.u142 .u-otbar{display:block;width:100%;height:5px;border-radius:3px;background:rgba(0,0,0,.4);overflow:hidden}.u142 .u-otbar i{display:block;height:100%;background:linear-gradient(90deg,#FFF1A8,#FFC83A);border-radius:3px;margin-right:0;margin-left:auto}
+.u142 .u-otztab.on .u-otbar{background:rgba(90,50,0,.35)}.u142 .u-otztab.on .u-otbar i{background:linear-gradient(90deg,#7A4A06,#B5650A)}
+.u142 .u-here{position:absolute;z-index:4;transform:translate(-50%,calc(-100% - 30px*var(--k)));display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:u-herebob 1.4s ease-in-out infinite}
+.u142 .u-here .u-hav{display:grid;place-items:center;width:calc(34px*var(--k));height:calc(34px*var(--k));border-radius:50%;border:3px solid #fff;background:#C77A0A;overflow:hidden;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.u142 .u-here .u-hav svg{width:100%;height:100%}
+.u142 .u-here small{margin-top:1px;padding:0 6px;border-radius:7px;background:#fff;color:#3A2304;font-weight:900;font-size:calc(10px*var(--k));white-space:nowrap;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+@keyframes u-herebob{50%{transform:translate(-50%,calc(-100% - 36px*var(--k)))}}
+.u142 .u-mflag,.u142 .u-mchest{position:absolute;z-index:2;transform:translate(-50%,calc(26px*var(--k)));display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.u142 .u-mflag i{display:block;width:calc(22px*var(--k));height:calc(16px*var(--k));background:linear-gradient(180deg,#8FD0FF,#2F6FB5);clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);border-left:3px solid #5A3A18}
+.u142 .u-mflag small,.u142 .u-mchest small{padding:0 6px;border-radius:7px;background:rgba(20,10,4,.72);color:#FFF1C8;font-weight:800;font-size:calc(10px*var(--k));white-space:nowrap}
+.u142 .u-mflag.got i{background:linear-gradient(180deg,#FFF1A8,#F2A81D)}
+.u142 .u-mchest svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.u142 .u-mchest.got svg{filter:drop-shadow(0 0 6px #FFD45A)}
+.u142 .u-sttl{font-weight:900;font-size:calc(13px*var(--k));color:#FFE58A;margin-top:2px}
+.u142 .u-stars3{display:flex;flex-direction:column;gap:calc(4px*var(--k))}
+.u142 .u-srow{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:calc(4px*var(--k)) 10px;border-radius:10px;background:rgba(255,248,230,.1);border-right:5px solid #C9D2DE}
+.u142 .u-srow.s2{border-color:#FFC83A}.u142 .u-srow.s3{border-color:#FF8A3A;background:linear-gradient(90deg,rgba(255,200,80,.08),rgba(255,140,60,.2))}
+.u142 .u-sst{display:flex;flex-direction:row;align-items:center;gap:1px;line-height:1;font-size:calc(16px*var(--k));min-width:calc(46px*var(--k))}
+.u142 .u-srow .u-sreq{grid-column:1/3}
+.u142 .u-sst em{font-style:normal;color:#FFD45A;text-shadow:0 0 2px #7A4A06,0 0 4px #7A4A06}.u142 .u-sst em.off{display:none}
+.u142 .u-srow .u-shead{font-size:calc(13px*var(--k));color:#E9EEF4}.u142 .u-srow.s2 .u-shead{color:#FFD45A}.u142 .u-srow.s3 .u-shead{color:#FFB060}
+.u142 .u-sreq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:calc(13px*var(--k));font-weight:700}
+.u142 .u-sreq b{font-size:calc(17px*var(--k));color:#FFF1A8}
+.u142 .u-sgoal{display:inline-flex;align-items:center;gap:3px;padding:0 6px;border-radius:8px;background:rgba(255,240,210,.16);font-weight:800}
+.u142 .u-smv{opacity:.9}.u142 .u-sgoal2{opacity:.75;font-weight:600}
+.u142 .u-srow.got{padding-left:28px}.u142 .u-srow i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#9AF07A;font-weight:900;font-size:calc(17px*var(--k))}
+.u142 .u-dsoon{align-self:center;padding:1px 10px;border-radius:10px;background:rgba(20,8,40,.7);border:1px solid rgba(230,210,255,.55);color:#F2E6FF;font-weight:800;font-size:calc(12px*var(--k));text-align:center}
 `;
   document.head.appendChild(s);
 }

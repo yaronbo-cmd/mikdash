@@ -29,6 +29,9 @@ export const RAD = 48;
 export const HZ = 60;
 export const DT = 1 / HZ;
 export const CFG = { speed: 8, hunterFast: 8.5, l1Speed: 7, turnDeg: 300, plotR: 4, ring: 34, respawn: 4, decide: 0.3, slowK: 0.6, slowT: 1, huntR: 14 };
+// ── u142 review round 1 ── the hunters are weakened (docs/brainstorm/build-142/02-sevev-1-tshuvot-he.md): hunt range 14 → 10 cells,
+// and a hunter decides every 0.45 s instead of 0.3 s. The old numbers stay above (huntR / decide) for the others and for history.
+CFG.huntR142 = 10; CFG.decideHunter = 0.45;
 /** L and W ranges and R (the escape radius) per character (§5.3) */
 export const CHAR = { z: { LW: [4, 6], R: 10 }, h: { LW: [10, 16], R: 4 }, c: { LW: [5, 8], R: 7 } };
 export const COLORS = ['tekhelet', 'argaman', 'shani', 'zahav', 'yarok', 'argaman2'];
@@ -331,7 +334,7 @@ export function makeChevel(o = {}) {
       }
     }
     if (k.ch === 'c') {
-      // 2. hunt: the nearest open trail cell within 14 that I reach before its owner reaches his land
+      // 2. hunt: the nearest open trail cell within 10 (was 14) that I reach before its owner reaches his land
       let best = -1, bd = Infinity;
       for (const j of kohanim) {
         if (j === k || !j.alive || !j.trail.length) continue;
@@ -339,7 +342,7 @@ export function makeChevel(o = {}) {
         if (j.cells > 0) { const h = nearest(j.cell, (c) => owner[c] === j.id); if (h >= 0) jd = d2(j.cell, h); }
         for (const c of j.trail) {
           const dd = d2(k.cell, c);
-          if (dd <= CFG.huntR * CFG.huntR && dd < jd && (dd < bd || (dd === bd && c < best))) { bd = dd; best = c; }
+          if (dd <= CFG.huntR142 * CFG.huntR142 && dd < jd && (dd < bd || (dd === bd && c < best))) { bd = dd; best = c; }
         }
       }
       if (best >= 0) { k.mode = 'hunt'; return setTarget(k, best); }
@@ -475,7 +478,7 @@ export function makeChevel(o = {}) {
       let want = null;
       if (o.manual && k.id > 0) want = M.inputs[k.id] ?? null;
       else if (k.ch) {
-        if ((M.steps + k.id * 3) % Math.round(CFG.decide * HZ) === 0) decide(k);
+        if ((M.steps + k.id * 3) % Math.round((k.ch === 'c' ? CFG.decideHunter : CFG.decide) * HZ) === 0) decide(k);
         want = steer(k);
         if (k.id === 0 && o.hint && !o.auto) { k.hint = want; want = M.inputA; }
       } else want = M.inputA;

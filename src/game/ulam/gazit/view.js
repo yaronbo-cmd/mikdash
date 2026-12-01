@@ -11,7 +11,9 @@ import { SHAPES } from './shapes.js';
 import { makeGame, N, EMPTY, STONE, MARKED, ROCK, CRACKED, LOG, endlessBars } from './model.js';
 import { gazitArt, lin, rad, GOLD, hueOf } from './art.js';
 
-export const LIFT = 66;   // a finger and a half above the touch (a finger ≈ 44 dp)
+export const LIFT = 66;
+const OLD_GHOST = false;
+const OLD_HUD = false;   // ── u142 review round 1 ── the small goal rows are replaced by drawGoal142 (a big number and the three marks)   // ── u142 review round 1 ── the flat gold ghost is replaced by the stone's own art + a gold outline   // a finger and a half above the touch (a finger ≈ 44 dp)
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const FONT = '"Heebo",system-ui,sans-serif', SERIF = '"Frank Ruhl Libre","Heebo",serif';
@@ -55,7 +57,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
     let drag = null, paused = false, over = null, alive = true, raf = 0;
     let shake = { t: 0, a: 0 }, streakShown = 0, endlessStamp = 0;
     const fx = [], P = [], banners = [], waves = [], logFly = [], floaters = [];
-    let clean = null, finale = null;
+    let clean = null, finale = null, boardFlash = -1e9;
     const trayAnim = [0, 0, 0];   // when a tray slot was (re)filled → the pop-in
 
     function layout() {
@@ -137,7 +139,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       if (ev.lines) clearFx(ev, t);
       floaters.push({ text: '+' + ev.points, x: bx + (c + SHAPES[si].w / 2) * cs, y: by + r * cs, t0: t });
       if (ev.combo >= 2) {
-        banner(ev.combo === 2 ? 'נדבך כפול!' : 'משולש!', { size: ev.combo === 2 ? 40 : 48, sub: `×${ev.combo}` });
+        banner(ev.combo === 2 ? 'נדבך כפול!' : 'משולש!', { size: ev.combo === 2 ? 44 : 52, sub: `×${ev.combo}`, dur: 1500 + 300 * ev.combo });
         sfx('gazit-combo'); haptic(40); shake = { t, a: 7 };
       }
       if (ev.streak >= 2 && ev.lines) { streakShown = t; if (!ev.combo) banner(`רצף ×${ev.streak}`, { size: 28, y: by + B * 0.6, dur: 900, col: [[0, '#FFFFFF'], [1, '#9FD8FF']] }); }
@@ -155,9 +157,20 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       return true;
     }
     function clearFx(ev, t) {
+      // ── u142 review round 1 ── a multi-course clear: the gold wave runs the full length of each cleared course ONE AFTER ANOTHER
+      // (GAP apart), each with its own rising sound (clear1, clear2, clear3 …), a short haptic and a jolt; the stones of a course go as
+      // its own wave passes them; at the end a gold flash over the board and a bigger shake
+      const multi = ev.rows.length + ev.cols.length >= 2, GAP = multi ? 300 : 0;
+      const order = [...ev.rows.map((r) => ({ row: r })), ...ev.cols.map((c) => ({ col: c }))];
+      const rowK = new Map(), colK = new Map();
+      order.forEach((o, k) => { if (o.row != null) rowK.set(o.row, k); else colK.set(o.col, k); });
       const rowSet = new Set(ev.rows), colSet = new Set(ev.cols), STEP = 38;
-      const delayOf = (i) => { const r = (i / N) | 0, c = i % N; let d = 1e9; if (rowSet.has(r)) d = Math.min(d, (N - 1 - c) * STEP); if (colSet.has(c)) d = Math.min(d, r * STEP); return d === 1e9 ? 0 : d; };
-      for (const r of ev.rows) waves.push({ row: r, t0: t }); for (const c of ev.cols) waves.push({ col: c, t0: t });
+      const delayOf = (i) => { const r = (i / N) | 0, c = i % N; let d = 1e9; if (rowSet.has(r)) d = Math.min(d, rowK.get(r) * GAP + (N - 1 - c) * STEP); if (colSet.has(c)) d = Math.min(d, colK.get(c) * GAP + r * STEP); return d === 1e9 ? 0 : d; };
+      order.forEach((o, k) => {
+        waves.push({ ...o, t0: t + k * GAP, k });
+        if (multi) setTimeout(() => { if (!alive) return; sfx('gazit-clear' + Math.min(4, k + 1)); haptic(22 + 8 * k); shake = { t: now(), a: 3 + 2 * k }; }, k * GAP);
+      });
+      if (multi) setTimeout(() => { if (!alive) return; boardFlash = now(); shake = { t: now(), a: 9 + 2 * order.length }; haptic(50); sfx('gazit-combo'); }, order.length * GAP + 120);
       const st = game.state();
       for (const i of ev.gone) {
         const k0 = st.kind[i];
@@ -171,9 +184,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
         hitAt[i] = t + delayOf(i); setTimeout(() => { puff(bx + (i % N + 0.5) * cs, by + (((i / N) | 0) + 0.5) * cs, 7, '#8E8576', 0.25, 0.15, 700, cs * 0.09); sfx('gazit-crack'); haptic(25); }, delayOf(i));
       }
       for (const id of ev.logsOut) { const L = st.logs[id]; logFly.push({ r: L.r, c: L.c, t0: t + 200 }); setTimeout(() => sfx('gazit-log'), 200); }
-      for (let k = 0; k < ev.lines; k++) setTimeout(() => sfx('gazit-clear' + Math.min(4, k + 1)), k * 110);   // the rising sound
-      haptic(30 + 10 * ev.lines);
-      shake = { t, a: 4 + 2 * ev.lines };
+      if (!multi) { for (let k = 0; k < ev.lines; k++) setTimeout(() => sfx('gazit-clear' + Math.min(4, k + 1)), k * 110); haptic(30 + 10 * ev.lines); shake = { t, a: 4 + 2 * ev.lines }; }   // one course: the rising sound at once
     }
 
     function startFinale(kind) {
@@ -244,12 +255,13 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       const st = game.state(), kind = st.kind;
       // the drag preview: target cells and lines that will complete
       let pv = null;
+      ghostEdge = null;
       if (drag) { const { r, c } = dropCell(drag); pv = game.preview(drag.slot, r, c); drag.ok = pv.ok; drag.r = r; drag.c = c; }
       if (pv && pv.ok) {
         const pulse = 0.55 + 0.45 * Math.sin(t / 90);
         g.save();
-        for (const y of pv.rows) { g.fillStyle = `rgba(255,214,90,${0.18 + 0.22 * pulse})`; g.fillRect(bx, by + y * cs, B, cs); }
-        for (const x of pv.cols) { g.fillStyle = `rgba(255,214,90,${0.18 + 0.22 * pulse})`; g.fillRect(bx + x * cs, by, cs, B); }
+        for (const y of pv.rows) { g.fillStyle = `rgba(255,214,90,${0.22 + 0.25 * pulse})`; g.fillRect(bx, by + y * cs, B, cs); }
+        for (const x of pv.cols) { g.fillStyle = `rgba(255,214,90,${0.22 + 0.25 * pulse})`; g.fillRect(bx + x * cs, by, cs, B); }
         g.restore();
       }
       for (let i = 0; i < N * N; i++) {
@@ -272,14 +284,53 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
         g.drawImage(art.log(), -1.5 * cs, -0.5 * cs, cs * 3, cs); g.restore();
       }
       // the cells the stone will take: gold
-      if (pv && pv.ok) {
-        const sh = shapeOf(drag.slot);
+      if (pv && pv.ok && OLD_GHOST) {
         g.save(); g.globalAlpha = 0.85;
         for (const [r, c] of pv.cells) { g.drawImage(art.ghost(), bx + c * cs, by + r * cs, cs, cs); }
         g.strokeStyle = '#FFE680'; g.lineWidth = 2.5; g.shadowColor = '#FFD040'; g.shadowBlur = 12;
         for (const [r, c] of pv.cells) { g.strokeRect(bx + c * cs + 2, by + r * cs + 2, cs - 4, cs - 4); }
         g.restore();
+      }
+      if (pv && pv.ok) {
+        const sh = shapeOf(drag.slot);
+        // ── u142 review round 1 ── the ghost: the stone's own art at ~55% exactly where it will land, with one gold outline around
+        // the whole shape (an illegal place shows none)
+        if (sh) {
+          g.save(); g.globalAlpha = 0.55;
+          const sp = art.stone(hueOf(sh.key));
+          for (const [r, c] of pv.cells) g.drawImage(sp, bx + c * cs, by + r * cs, cs, cs);
+          g.restore();
+          const inS = new Set(pv.cells.map(([r, c]) => r * N + c)), has = (r, c) => r >= 0 && c >= 0 && r < N && c < N && inS.has(r * N + c);
+          const edge = new Path2D();
+          for (const [r, c] of pv.cells) {
+            const x0 = bx + c * cs, y0 = by + r * cs, x1 = x0 + cs, y1 = y0 + cs;
+            if (!has(r - 1, c)) { edge.moveTo(x0, y0); edge.lineTo(x1, y0); }
+            if (!has(r + 1, c)) { edge.moveTo(x0, y1); edge.lineTo(x1, y1); }
+            if (!has(r, c - 1)) { edge.moveTo(x0, y0); edge.lineTo(x0, y1); }
+            if (!has(r, c + 1)) { edge.moveTo(x1, y0); edge.lineTo(x1, y1); }
+          }
+          ghostEdge = edge;
+          g.save(); g.lineCap = 'round';
+          g.strokeStyle = 'rgba(58,30,4,0.8)'; g.lineWidth = Math.max(4, cs * 0.12); g.stroke(edge);
+          g.strokeStyle = '#FFE27A'; g.shadowColor = '#FFC830'; g.shadowBlur = 12; g.lineWidth = Math.max(2.5, cs * 0.07); g.stroke(edge);
+          g.restore();
+        }
         if (sh && (pv.rows.length || pv.cols.length)) {
+          // ── u142 review round 1 ── every course this placement completes: a pulsing gold band along its whole length (over the
+          // stones), with bright rails and a glow
+          const pz = 0.5 + 0.5 * Math.sin(t / 110);
+          g.save(); g.globalCompositeOperation = 'lighter';
+          const band = (x, y, w, h, horiz) => {
+            g.fillStyle = horiz ? lin(g, 0, y, 0, y + h, [[0, 'rgba(255,214,90,0.0)'], [0.5, `rgba(255,226,120,${0.25 + 0.25 * pz})`], [1, 'rgba(255,214,90,0.0)']]) : lin(g, x, 0, x + w, 0, [[0, 'rgba(255,214,90,0.0)'], [0.5, `rgba(255,226,120,${0.25 + 0.25 * pz})`], [1, 'rgba(255,214,90,0.0)']]);
+            g.fillRect(x, y, w, h);
+          };
+          for (const y of pv.rows) band(bx, by + y * cs, B, cs, true);
+          for (const x of pv.cols) band(bx + x * cs, by, cs, B, false);
+          g.restore();
+          g.save(); g.strokeStyle = `rgba(255,236,150,${0.7 + 0.3 * pz})`; g.shadowColor = '#FFC830'; g.shadowBlur = 10 + 8 * pz; g.lineWidth = 3;
+          for (const y of pv.rows) { g.beginPath(); g.roundRect(bx + 1.5, by + y * cs + 1.5, B - 3, cs - 3, 6); g.stroke(); }
+          for (const x of pv.cols) { g.beginPath(); g.roundRect(bx + x * cs + 1.5, by + 1.5, cs - 3, B - 3, 6); g.stroke(); }
+          g.restore();
           // the stones of the courses that will complete flash beforehand
           g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.45 + 0.4 * Math.sin(t / 70);
           g.fillStyle = '#FFD860';
@@ -304,11 +355,19 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       // the gold wave along each cleared course (from the right edge, or from the top)
       for (let k = waves.length - 1; k >= 0; k--) {
         const w = waves[k], q = (t - w.t0) / 560; if (q > 1) { waves.splice(k, 1); continue; }
-        g.save(); g.globalCompositeOperation = 'lighter';
+        if (q < 0) continue;   // ── u142 review round 1 ── a later course waits its turn
+        g.save(); g.beginPath(); g.rect(bx, by, B, B); g.clip(); g.globalCompositeOperation = 'lighter';
+        // the course itself glows while its wave runs (strongest at the start)
+        g.globalAlpha = 0.55 * (1 - q); g.fillStyle = '#FFD860';
+        if (w.row != null) g.fillRect(bx, by + w.row * cs, B, cs); else g.fillRect(bx + w.col * cs, by, cs, B);
+        g.globalAlpha = 1;
         if (w.row != null) { const x = bx + B - ease(q) * (B + cs * 2), y = by + w.row * cs; g.fillStyle = lin(g, x, 0, x + cs * 2.2, 0, [[0, 'rgba(255,230,120,0)'], [0.3, 'rgba(255,235,150,0.95)'], [1, 'rgba(255,200,60,0)']]); g.fillRect(x, y - 3, cs * 2.2, cs + 6); }
         else { const y = by - cs * 2 + ease(q) * (B + cs * 2), x = bx + w.col * cs; g.fillStyle = lin(g, 0, y, 0, y + cs * 2.2, [[0, 'rgba(255,200,60,0)'], [0.7, 'rgba(255,235,150,0.95)'], [1, 'rgba(255,230,120,0)']]); g.fillRect(x - 3, y, cs + 6, cs * 2.2); }
         g.restore();
       }
+      // ── u142 review round 1 ── the gold flash over the board at the end of a multi-course clear
+      const fq = (t - boardFlash) / 420;
+      if (fq >= 0 && fq < 1) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.5 * (1 - fq); g.fillStyle = rad(g, bx + B / 2, by + B / 2, 0, B * 0.75, [[0, '#FFF6C0'], [1, 'rgba(255,190,40,0)']]); g.fillRect(bx, by, B, B); g.restore(); }
       g.restore();
     }
     function chip(x, y, w, h, fill) { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, Math.min(12, h / 2)); g.fill(); }
@@ -339,6 +398,79 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       else if (kind === 'combo') { g.drawImage(art.stone(2), x, y, s * 0.6, s * 0.6); g.drawImage(art.stone(0), x + s * 0.4, y + s * 0.4, s * 0.6, s * 0.6); }
       else for (let k = 0; k < 3; k++) g.drawImage(art.stone(0), x + k * s * 0.34, y + s * 0.3, s * 0.36, s * 0.36);
     }
+    // ── u142 review round 1 ── the goal is the side panel's centre: a big "1 / 3" and a thick bar; the other goals compact under it;
+    // then the stones against T and ONE thick bar of three marks רגיל / טוב / מושלם that light as they are earned (and go dim when lost)
+    function drawGoal142(t, y, rows, st) {
+      const X = hud.x + hud.w, w = hud.w, x0 = hud.x;
+      const main = rows[0];
+      if (main) {
+        const done = main.v >= main.of, bn = Math.round(Math.max(26, Math.min(46, w * 0.24))), ch = 10 + 16 + bn + 6 + 14 + 10;
+        chip(x0, y, w, ch, done ? 'rgba(255,214,90,0.30)' : 'rgba(10,6,24,0.55)');
+        g.save(); g.strokeStyle = done ? 'rgba(255,226,120,0.9)' : 'rgba(255,220,160,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x0 + 0.75, y + 0.75, w - 1.5, ch - 1.5, 12); g.stroke(); g.restore();
+        const is = 18;
+        icon(main.icon, X - is - 8, y + 8, is);
+        text(main.label, X - is - 14, y + 17, w < 140 ? 13 : 14.5, '#F8E6C2', 800);
+        text('היעד', x0 + 8, y + 17, 11, '#D8C8B0', 700, 'left');
+        const pop = 1 + 0.15 * Math.max(0, 1 - (t - (goalBump || -1e9)) / 260);
+        g.save(); g.translate(x0 + w / 2, y + 26 + bn / 2); g.scale(pop, pop);
+        g.font = `900 ${bn}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr';
+        const s1 = `${main.v} / ${main.of}`;
+        g.lineWidth = Math.max(4, bn * 0.14); g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(s1, 0, 0);
+        g.fillStyle = done ? lin(g, 0, -bn / 2, 0, bn / 2, GOLD) : '#FFFFFF'; g.fillText(s1, 0, 0);
+        g.restore();
+        if (main.v !== lastMainV) { if (lastMainV != null && main.v > lastMainV) goalBump = t; lastMainV = main.v; }
+        const by2 = y + 26 + bn + 6;
+        bar(x0 + 8, by2, w - 16, 14, main.v / main.of);
+        g.save(); g.strokeStyle = 'rgba(255,240,200,0.5)'; g.lineWidth = 1; g.beginPath(); g.roundRect(x0 + 8, by2, w - 16, 14, 7); g.stroke(); g.restore();
+        y += ch + 6;
+      }
+      for (const r of rows.slice(1)) {
+        const done = r.v >= r.of, h = 28;
+        chip(x0, y, w, h, done ? 'rgba(255,214,90,0.28)' : 'rgba(10,6,24,0.45)');
+        icon(r.icon, X - 22, y + 5, 16);
+        text(r.label, X - 27, y + 11, 12, '#F8E6C2', 700);
+        text(`${r.v} / ${r.of}`, x0 + 8, y + 11, 14, done ? '#FFE27A' : '#FFFFFF', 900, 'left', FONT, 'ltr');
+        bar(x0 + 8, y + 20, w - 16, 5, r.v / r.of);
+        y += h + 4;
+      }
+      // the stones against T, and the three marks
+      const within = st.stones <= game.T, goalDone = rows.every((r) => r.v >= r.of);
+      const combo = st.combos > 0 || st.cleans > 0;
+      const ch2 = 74;
+      chip(x0, y, w, ch2, 'rgba(10,6,24,0.55)');
+      text('אבנים', X - 8, y + 13, 13, '#F8E6C2', 800);
+      text(`${st.stones} / ${game.T}`, x0 + 8, y + 14, 17, within ? '#FFFFFF' : '#C9B9A8', 900, 'left', FONT, 'ltr');
+      // the stones bar: the gold fills toward T; past T it turns grey
+      const sb = y + 25;
+      chip(x0 + 8, sb, w - 16, 8, 'rgba(0,0,0,0.35)');
+      const fr = Math.min(1, st.stones / game.T), fw = fr * (w - 16);
+      if (fw > 1) { g.fillStyle = within ? lin(g, x0 + w - 8, 0, x0 + w - 8 - fw, 0, GOLD) : '#8E8576'; g.beginPath(); g.roundRect(x0 + w - 8 - fw, sb, fw, 8, 4); g.fill(); }
+      // the three marks, one thick segmented bar
+      const my = y + 40, mh = 24, segW = (w - 16) / 3;
+      const marks = [
+        ['רגיל', goalDone ? 'on' : 'wait', '#D9DEE6'],
+        ['טוב', !within ? 'lost' : goalDone ? 'on' : 'wait', '#FFD45A'],
+        ['מושלם', !within ? 'lost' : goalDone && combo ? 'on' : combo ? 'half' : 'wait', '#FFF1A8'],
+      ];
+      marks.forEach(([lab, stt, col], k) => {
+        const sx = X - 8 - segW * (k + 1);   // RTL: רגיל on the right
+        const r0 = k === 2 ? [mh / 2, 0, 0, mh / 2] : k === 0 ? [0, mh / 2, mh / 2, 0] : 0;
+        g.save();
+        g.beginPath(); g.roundRect(sx + 1, my, segW - 2, mh, r0);
+        if (stt === 'on') { g.fillStyle = lin(g, 0, my, 0, my + mh, k === 0 ? [[0, '#FFFFFF'], [1, '#AEB8C6']] : GOLD); g.shadowColor = '#FFD040'; g.shadowBlur = 8; }
+        else if (stt === 'half') g.fillStyle = 'rgba(255,214,90,0.35)';
+        else if (stt === 'lost') g.fillStyle = 'rgba(40,30,30,0.6)';
+        else g.fillStyle = 'rgba(255,255,255,0.10)';
+        g.fill(); g.shadowBlur = 0;
+        g.strokeStyle = stt === 'lost' ? 'rgba(160,140,130,0.4)' : 'rgba(255,236,190,0.55)'; g.lineWidth = 1.2; g.stroke();
+        g.restore();
+        const fs = segW < 40 ? 10.5 : 12;
+        text(lab, sx + segW / 2, my + mh / 2, fs, stt === 'on' ? '#3A2200' : stt === 'lost' ? '#8E8576' : col, 900, 'center');
+        if (stt === 'lost') { g.save(); g.strokeStyle = 'rgba(200,180,170,0.7)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx + 6, my + mh / 2); g.lineTo(sx + segW - 6, my + mh / 2); g.stroke(); g.restore(); }
+      });
+      return y + ch2 + 6;
+    }
+    let goalBump = null, lastMainV = null, ghostEdge = null;
     function drawHud(t) {
       const st = game.state(), X = hud.x + hud.w, w = hud.w;
       let y = hud.y + 4;
@@ -346,7 +478,8 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       text(title, X, y + big / 2 + 2, big, '#FFE7A8', 900, 'right', SERIF); y += big + 12;
       const rows = goalRows();
       const rh = Math.max(40, Math.min(54, (hud.h - (showNext ? 70 : 0) - 150) / Math.max(1, rows.length)));
-      for (const r of rows) {
+      if (!endless && !OLD_HUD) y = drawGoal142(t, y, rows, st);
+      else for (const r of rows) {
         const done = r.v >= r.of;
         chip(hud.x, y, w, rh - 6, done ? 'rgba(255,214,90,0.28)' : 'rgba(10,6,24,0.45)');
         const is = Math.min(20, rh * 0.42), l1 = y + (rh - 6) * 0.34, fs = w < 140 ? 12 : 13.5;
@@ -356,7 +489,21 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
         bar(hud.x + 8, y + (rh - 6) * 0.7, w - 16, 7, r.v / r.of);
         y += rh;
       }
-      if (endless) {
+      if (endless && !OLD_HUD) {
+        // ── u142 review round 1 ── endless: the lines against the day's target big in the middle, a thick bar with the three marks
+        const b = endlessBars(game.target), L = st.lines, bn = Math.round(Math.max(26, Math.min(44, w * 0.22))), h2 = 22 + bn + 8 + 16 + 22;
+        chip(hud.x, y, w, h2, L >= b.good ? 'rgba(255,214,90,0.28)' : 'rgba(10,6,24,0.55)');
+        text('יעד היום', X - 8, y + 13, 13.5, '#F8E6C2', 800);
+        text(`${game.target} נדבכים`, hud.x + 8, y + 13, 12, '#D8C8B0', 700, 'left');
+        g.save(); g.font = `900 ${bn}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr';
+        const s1 = `${L} / ${game.target}`; g.lineWidth = Math.max(4, bn * 0.14); g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(s1, hud.x + w / 2, y + 22 + bn / 2);
+        g.fillStyle = L >= b.good ? lin(g, 0, y + 22, 0, y + 22 + bn, GOLD) : '#FFFFFF'; g.fillText(s1, hud.x + w / 2, y + 22 + bn / 2); g.restore();
+        const by3 = y + 22 + bn + 8;
+        bar(hud.x + 8, by3, w - 16, 16, L / b.perfect, [b.ok / b.perfect, b.good / b.perfect]);
+        const lab = (s2, f, on) => text(s2, Math.max(hud.x + 22, Math.min(X - 22, hud.x + 8 + (w - 16) * (1 - f))), by3 + 28, 11, on ? '#FFE27A' : '#E8DCC8', 900, 'center');
+        lab('רגיל', b.ok / b.perfect, L >= b.ok); lab('טוב', b.good / b.perfect, L >= b.good); lab('מושלם', 1, L >= b.perfect);
+        y += h2 + 6;
+      } else if (endless) {
         const b = endlessBars(game.target), L = st.lines, h2 = 74;
         chip(hud.x, y, w, h2, 'rgba(10,6,24,0.45)');
         text('יעד היום', X - 8, y + 14, 13, '#F8E6C2', 700);
@@ -368,7 +515,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
         text('טוב', hud.x + 8 + (w - 16) * (1 - b.good / b.perfect), y + 66, 10, '#E8DCC8', 700, 'center');
         text('מושלם', hud.x + 14, y + 66, 10, '#FFE27A', 700, 'left');
         y += h2 + 6;
-      } else {
+      } else if (OLD_HUD) {
         // the stones against the budget T
         const within = st.stones <= game.T, h2 = 46;
         chip(hud.x, y, w, h2, 'rgba(10,6,24,0.45)');
@@ -394,7 +541,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
         const b = endless ? endlessBars(game.target) : null;
         const L3 = endless
           ? [['רגיל', `${b.ok} נדבכים`, '#D9DEE6'], ['טוב', `${b.good} נדבכים`, '#FFD45A'], ['מושלם', `${b.perfect} נדבכים`, '#FFF1A8']]
-          : [['רגיל', 'היעד', '#D9DEE6'], ['טוב', `עד ${game.T} אבנים`, '#FFD45A'], ['מושלם', `עד ${game.T} + קומבו`, '#FFF1A8']];
+          : [['רגיל', 'היעד', '#D9DEE6'], ['טוב', `עד ${game.T} אבנים`, '#FFD45A'], ['מושלם', w < 170 ? 'טוב + קומבו' : `עד ${game.T} + קומבו`, '#FFF1A8']];
         const fs = w < 140 ? 11 : 12.5;
         L3.forEach(([a, bb, col], k) => {
           const yy = ly + 6 + lh * (k + 0.5);
@@ -436,7 +583,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
         const sh = shapeOf(drag.slot), grow = ease((t - drag.t0) / 120), s = tcs + (cs - tcs) * grow;
         const x = drag.x - (sh.w * s) / 2, y = drag.y - LIFT * grow - (sh.h * s) / 2;
         g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 18; g.shadowOffsetY = 12;
-        drawShape(sh, x, y, s, hueOf(sh.key), drag.ok ? 0.95 : 1);
+        drawShape(sh, x, y, s, hueOf(sh.key), drag.ok ? 0.62 : 1);   // ── u142 review round 1 ── see-through over a legal place, so the ghost shows
         g.restore();
       }
     }
@@ -507,6 +654,8 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       g.restore();
       drawHud(t);
       drawTray(t);
+      // ── u142 review round 1 ── the landing outline once more over the held stone: where it lands is always readable
+      if (drag && drag.ok && ghostEdge) { g.save(); g.lineCap = 'round'; g.globalAlpha = 0.9; g.strokeStyle = '#FFE27A'; g.shadowColor = '#FFC830'; g.shadowBlur = 10; g.lineWidth = Math.max(2.5, cs * 0.07); g.stroke(ghostEdge); g.restore(); }
       drawFx(t);
     }
     layout();

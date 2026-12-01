@@ -27,9 +27,15 @@ export const LEVELS = [
   { id: 12, opp: ['h', 'c', 'h', 'c', 'z'], pillars: [[48, 30], [30, 48], [66, 48]], wall: { gap: [43, 52] }, stones: { n: 12, r: 20, from: 15, step: 30 }, seed: 5112 },
 ];
 
+/* ── u142 review round 1 ── "מושלם" per level after the hunters were weakened (model.js CFG.huntR142 / decideHunter) and re-measured with
+ *  tools/p142-chevel-measure.mjs (20 player variations, 5-minute cap): on every level where the scripted player reached "מושלם" in
+ *  under 5% of runs, the threshold went down in 5-point steps until 5%–15% of runs reach it, never below that level's "טוב" + 10.
+ *  רגיל and טוב are the spec's (GROUP_GOALS above, unchanged). Levels 8–12 stop at the floor (good + 10). Table: docs/makel/bniya-142-he.md */
+export const PERFECT_142 = { 6: 50, 7: 55, 8: 55, 9: 55, 10: 60, 11: 60, 12: 60 };
 export function goalsOf(id) {
   const g = GROUP_GOALS.find((q) => q.levels.includes(+id)) || GROUP_GOALS[0];
-  return { ok: g.ok, good: g.good, perfect: g.perfect };
+  const perfect = PERFECT_142[+id] != null ? Math.max(g.good + 10, PERFECT_142[+id]) : g.perfect;
+  return { ok: g.ok, good: g.good, perfect };
 }
 export function levelOf(id) {
   const n = Math.max(1, Math.min(12, parseInt(id, 10) || 1));

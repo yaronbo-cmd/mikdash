@@ -22,6 +22,7 @@ export const PAL = [
   { name: 'נחושת', main: '#B5652B', light: '#F2B27E', dark: '#6A3612', rope: '#F6C9A2' },
 ];
 const GRADE_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם', fail: 'עוד לא' };
+const OLD_STAMP = false;   // ── u142 review round 1 ── the small stamp is replaced by gradeMoment (the flag's sparks, the pulse, the ribbon)
 
 // ── smooth land outlines: marching squares on the cell centres, chained into loops, drawn with quadratic curves ──
 const W2 = 2 * N + 6;
@@ -204,6 +205,19 @@ function drawIcon(g, ch, x, y, r) {
   }
   g.restore();
 }
+/** ── u142 review round 1 ── a small red "!" badge (danger), pulsing */
+function drawBang(g, x, y, r, t) {
+  const s = 1 + 0.12 * Math.sin(t * 16);
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = '#5A0E06'; g.beginPath(); g.arc(0, r * 0.08, r * 1.08, 0, Math.PI * 2); g.fill();
+  const gr = g.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
+  gr.addColorStop(0, '#FF9A7A'); gr.addColorStop(0.6, '#E0241A'); gr.addColorStop(1, '#9A0F08');
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#FFE08A'; g.lineWidth = r * 0.16; g.stroke();
+  g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(-r * 0.14, -r * 0.62, r * 0.28, r * 0.74, r * 0.1); g.fill();
+  g.beginPath(); g.arc(0, r * 0.42, r * 0.16, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
 function drawKohen(g, k, P, t, me, size = 1.3) {
   const x = k.x, y = k.y, a = k.a, r = 0.95, big = size / r;   // drawn at r 0.95 and scaled to a radius of 1.3 cells
   g.save(); g.translate(x, y); g.scale(big, big); g.translate(-x, -y);
@@ -238,9 +252,28 @@ function drawKohen(g, k, P, t, me, size = 1.3) {
   }
   g.restore();
 }
-function drawRope(g, pts, hx, hy, P, t) {
+function drawRope(g, pts, hx, hy, P, t, mine = 0, warn = 0) {
   if (!pts.length) return;
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  if (mine) {
+    // ── u142 review round 1 ── MY open rope stands out against the floor: a dark outline, a soft glow, a bright core that pulses
+    // gently; in danger (warn 0…1) it flashes red-gold
+    const path = new Path2D();
+    path.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) { const mx = (pts[i - 1][0] + pts[i][0]) / 2, my = (pts[i - 1][1] + pts[i][1]) / 2; path.quadraticCurveTo(pts[i - 1][0], pts[i - 1][1], mx, my); }
+    path.lineTo(hx, hy);
+    const pulse = 0.5 + 0.5 * Math.sin(t * 5.5);
+    const flash = warn > 0 && Math.floor(t * 10) % 2 === 0;
+    g.strokeStyle = 'rgba(20,10,0,0.35)'; g.lineWidth = 1.25; g.save(); g.translate(0.14, 0.26); g.stroke(path); g.restore();
+    g.save(); g.shadowColor = warn > 0 ? 'rgba(255,80,40,0.95)' : `rgba(120,200,255,${0.55 + 0.35 * pulse})`; g.shadowBlur = 14 + 10 * pulse;
+    g.strokeStyle = warn > 0 ? '#5A0E06' : '#071A38'; g.lineWidth = 1.3; g.stroke(path); g.restore();
+    g.strokeStyle = warn > 0 ? (flash ? '#FF3B2A' : '#FFD24A') : P.main; g.lineWidth = 0.95; g.stroke(path);
+    g.strokeStyle = warn > 0 ? (flash ? '#FFE28A' : '#FF6A3A') : '#E6F4FF'; g.lineWidth = 0.42 + 0.12 * pulse; g.stroke(path);
+    g.setLineDash([0.3, 0.32]); g.lineDashOffset = -t * 1.6; g.globalAlpha = 0.6;
+    g.strokeStyle = warn > 0 ? '#FFFFFF' : P.light; g.lineWidth = 0.42; g.stroke(path);
+    g.restore();
+    return;
+  }
   const path = new Path2D();
   path.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length; i++) {
@@ -325,6 +358,31 @@ const CSS = `
 .chv-full .chv-cta{flex:none;width:220px;margin-top:22px;position:relative}
 .chv-cut{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(255,250,235,.95);color:#5A300A;border-radius:14px;padding:6px 14px;font:800 15px "Heebo",sans-serif;
  box-shadow:0 4px 14px rgba(0,0,0,.4);animation:chvstamp 1.6s ease-out forwards;white-space:nowrap}
+/* ── u142 review round 1 ── the grade moment: the ribbon across the top, the percent's pulse, the flag's burst */
+.chv-ribbon{position:absolute;top:calc(env(safe-area-inset-top,0px) + max(118px,25vh));left:0;right:0;display:flex;justify-content:center;pointer-events:none;animation:chvrib 1.35s cubic-bezier(.2,.9,.3,1) forwards}
+.chv-ribbon span{position:relative;padding:6px 44px;font:900 clamp(20px,6vh,30px)/1.1 "Frank Ruhl Libre","Heebo",serif;color:#4A2A00;white-space:nowrap;
+ background:linear-gradient(180deg,#FFF6C8,#FFD24A 55%,#E0A11E);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.8);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.chv-ribbon.good span{background:linear-gradient(180deg,#FFFFFF,#D9E2EA 55%,#9FB2C4);color:#22303C}
+.chv-ribbon.ok span{background:linear-gradient(180deg,#FFE2C2,#F0C597 55%,#C98A4B);color:#2A1404}
+@keyframes chvrib{0%{transform:translateX(110%)}22%{transform:translateX(0)}78%{transform:translateX(0);opacity:1}100%{transform:translateX(-110%);opacity:.6}}
+.chv-pct.gpulse{animation:chvgp 1.2s ease-out;transform-origin:50% 0}
+.chv-pct.gpulse.g-perfect{color:#FFE9A0}
+@keyframes chvgp{0%{transform:scale(1)}15%{transform:scale(1.45)}30%{transform:scale(1.05)}45%{transform:scale(1.28)}65%{transform:scale(1)}100%{transform:scale(1)}}
+.chv-flag.burst{animation:chvburst .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes chvburst{0%{transform:translateX(-50%) scale(1)}25%{transform:translateX(-50%) scale(1.8);box-shadow:0 0 0 4px #FFF,0 0 24px 8px #FFD24A}100%{transform:translateX(-50%) scale(1.15);box-shadow:0 0 0 2px #FFF,0 0 10px 2px #FFD24A}}
+.chv-flag.on{transform:translateX(-50%) scale(1.15)}
+.chv-flags.stag{height:32px}.chv-flag.low{top:26px}.chv-flag.low::before{top:-19px;border-width:4px;border-bottom-width:17px}
+/* ── u142 review round 1 ── small screens (640×360): a compact leaderboard (it stays in the top corner, off the player), a smaller
+   percent block and zoom button */
+@media (max-height:400px){
+ .chv-pct{font-size:clamp(26px,8vh,34px)}
+ .chv-top{width:min(40vw,300px)}
+ .chv-lv{font-size:14px}.chv-lv small{font-size:10px}
+ .chv-board{gap:2px;font-size:10.5px;margin-top:3px}
+ .chv-board div{min-width:64px;padding:2px 6px 2px 5px}
+ .chv-board div.more{display:none}
+ .chv-zoom{width:44px;height:44px;font-size:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px)}
+}
 `;
 
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -361,6 +419,8 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
     for (const m of [25, 50, 75, 100]) { const b = el('b', null, `<span>${m}</span>`); b.style.left = m + '%'; bar.appendChild(b); }
     const flags = el('div', 'chv-flags'), flagEl = {};
     for (const gk of ['ok', 'good', 'perfect']) { const f = el('div', 'chv-flag ' + gk, GRADE_HE[gk]); f.style.left = lv.goals[gk] + '%'; flags.appendChild(f); flagEl[gk] = f; }
+    // ── u142 review round 1 ── close flags (מושלם now as near as טוב + 10) stand on two rows
+    if (lv.goals.perfect - lv.goals.good < 16 || lv.goals.good - lv.goals.ok < 16) { flags.classList.add('stag'); flagEl.good.classList.add('low'); }
     top.append(pctEl, bar, flags);
     const lvEl = el('div', 'chv-lv', `שלב ${lv.id}<small>חבל המידה</small>`);
     const board = el('div', 'chv-board');
@@ -394,6 +454,9 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
 
     // ── input: the left thumb's floating stick, the right side's zoom, mouse, keys ──
     const stick = { id: null, bx: 0, by: 0, x: 0, y: 0, on: false };
+    // ── u142 review round 1 ── on a small screen the stick is smaller (radius 44, was 56), and where it comes near the player in the
+    // middle it is drawn faint, so the play area around the player stays readable
+    const stickR = () => (Hh < 400 ? 44 : 56);
     const onDown = (e) => {
       if (!running || paused || ended) return;
       const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -412,7 +475,7 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
       stick.x = e.clientX - r.left; stick.y = e.clientY - r.top;
       const dx = stick.x - stick.bx, dy = stick.y - stick.by, d = Math.hypot(dx, dy);
       if (d > 6) M.input(Math.atan2(dy, dx));
-      const max = 56;
+      const max = stickR();
       if (d > max) { stick.bx = stick.x - (dx / d) * max; stick.by = stick.y - (dy / d) * max; }   // the base follows the thumb (floating)
     };
     const onUp = (e) => { if (e.pointerId !== stick.id) return; stick.id = null; stick.on = false; M.input(null); };
@@ -489,7 +552,10 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
     // ── events from the model ──
     const P0 = PAL[0];
     function onEvents() {
-      for (const e of M.drain()) {
+      const evs = M.drain();
+      // ── u142 review round 1 ── several grade lines crossed by one closing: one moment, for the highest of them
+      const stampsNow = evs.filter((e) => e.k === 'stamp').map((e) => e.grade), topStamp = ['perfect', 'good', 'ok'].find((gk) => stampsNow.includes(gk));
+      for (const e of evs) {
         if (e.k === 'close') {
           const ax = (e.at % N) + 0.5, ay = ((e.at / N) | 0) + 0.5;
           let far = 0;
@@ -524,9 +590,10 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
             hud.appendChild(n); setTimeout(() => n.remove(), 1700);
           } else if (e.id !== 0) S('pop');
         } else if (e.k === 'stamp') {
-          const n = el('div', 'chv-stamp ' + e.grade, `${GRADE_HE[e.grade]} הושג`);
-          hud.appendChild(n); setTimeout(() => n.remove(), 2000);
+          if (OLD_STAMP) { const n = el('div', 'chv-stamp ' + e.grade, `${GRADE_HE[e.grade]} הושג`); hud.appendChild(n); setTimeout(() => n.remove(), 2000); }
           flagEl[e.grade].classList.add('on');
+          if (e.grade !== topStamp) continue;
+          gradeMoment(e.grade);
           S(e.grade === 'perfect' ? 'perfect' : 'stamp'); H(e.grade === 'perfect' ? 60 : 30);
           if (e.grade === 'perfect') confetti(70);
         } else if (e.k === 'stone' && e.id === 0) {
@@ -538,11 +605,42 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
         }
       }
     }
+    // ── u142 review round 1 ── crossing a grade line: the bar's flag bursts with sparks, the big percent pulses, a ribbon
+    // "<grade> הושג!" slides across the top for about a second; the game never stops (was: a small stamp)
+    function gradeMoment(gk) {
+      const f = flagEl[gk];
+      f.classList.remove('burst'); void f.offsetWidth; f.classList.add('burst');
+      pctEl.classList.remove('gpulse'); void pctEl.offsetWidth; pctEl.classList.add('gpulse', 'g-' + gk);
+      setTimeout(() => pctEl.classList.remove('gpulse'), 1300);
+      const br = box.getBoundingClientRect(), fr = f.getBoundingClientRect();
+      const fx = fr.left - br.left + fr.width / 2, fy = fr.top - br.top + fr.height / 2;
+      const cols = gk === 'perfect' ? ['#FFD24A', '#FFF6C8', '#FFFFFF', '#FFB020'] : gk === 'good' ? ['#FFFFFF', '#D9E2EA', '#8CC4FF', '#FFE08A'] : ['#F0C597', '#FFE08A', '#FFFFFF', '#C98A4B'];
+      for (let i = 0; i < (gk === 'perfect' ? 44 : 30); i++) { const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260; parts.push({ sx: fx, sy: fy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, t: now, life: 0.9 + Math.random() * 0.5, c: cols[i % cols.length], r: 2.5 + Math.random() * 3, screen: true }); }
+      boardT = 0;   // the leaderboard shows the new share at once
+      const rb = el('div', 'chv-ribbon ' + gk, `<span>${GRADE_HE[gk]} הושג!</span>`);
+      hud.appendChild(rb); setTimeout(() => rb.remove(), 1500);
+    }
     function confetti(n) {
       const cols = ['#FFD24A', '#8CC4FF', '#FFFFFF', '#E08ED3', '#FF9A8A'];
       for (let i = 0; i < n; i++) parts.push({ sx: W / 2 + (Math.random() - 0.5) * W * 0.4, sy: Hh * 0.3, vx: (Math.random() - 0.5) * 600, vy: -200 - Math.random() * 400, t: now, life: 1.6, c: cols[i % cols.length], r: 4 + Math.random() * 4, screen: true });
     }
     let wasTrail = false;
+    // ── u142 review round 1 ── danger: an opponent's head within 8 cells of my open rope → the rope flashes red-gold, "!" over him, a
+    // soft warning sound hook and a haptic — at most once a second
+    const danger = new Set();
+    let warnUntil = -1, lastWarn = -9;
+    function dangerTick() {
+      danger.clear();
+      const me = M.player;
+      if (!me.alive || !me.trail.length) return;
+      for (const k of M.kohanim) {
+        if (!k.id || !k.alive) continue;
+        let best = Infinity;
+        for (let i = 0; i < me.trail.length; i++) { const c = me.trail[i]; const d = (k.x - (c % N) - 0.5) ** 2 + (k.y - ((c / N) | 0) - 0.5) ** 2; if (d < best) best = d; }
+        if (best <= 64) danger.add(k.id);
+      }
+      if (danger.size && now - lastWarn >= 1) { lastWarn = now; warnUntil = now + 0.6; S('warn'); H(18); }
+    }
 
     // ── the frame ──
     function syncLand() {
@@ -593,13 +691,14 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
         g.beginPath(); d.pts.forEach(([x, y], j) => (j ? g.lineTo(x, y + (now - d.t) * 3) : g.moveTo(x, y + (now - d.t) * 3))); g.stroke();
         g.restore();
       }
-      for (const k of M.kohanim) if (k.alive && k.trail.length) drawRope(g, k.rope, k.x, k.y, PAL[k.id], now);
+      for (const k of M.kohanim) if (k.alive && k.trail.length) drawRope(g, k.rope, k.x, k.y, PAL[k.id], now, k.id === 0 ? 1 : 0, k.id === 0 && now < warnUntil ? 1 : 0);
       // the kohanim (the player on top)
       for (let i = M.kohanim.length - 1; i >= 0; i--) {
         const k = M.kohanim[i];
         if (!k.alive && !(i === 0 && M.over)) continue;
         drawKohen(g, k, PAL[i], now, i === 0);
         if (i > 0) drawIcon(g, k.ch, k.x, k.y - 3.0, 1.0);
+        if (i > 0 && danger.has(i)) drawBang(g, k.x + 1.9, k.y - 3.4, 0.95, now);   // ── u142 review round 1 ── "!" over a head near my rope
       }
       // sparks, then the popups
       for (let i = parts.length - 1; i >= 0; i--) {
@@ -635,13 +734,64 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
       g.globalAlpha = 1;
       if (stick.on) {
         g.fillStyle = 'rgba(255,250,235,0.16)'; g.strokeStyle = 'rgba(255,250,235,0.55)'; g.lineWidth = 2;
-        g.beginPath(); g.arc(stick.bx, stick.by, 56, 0, Math.PI * 2); g.fill(); g.stroke();
-        const dx = stick.x - stick.bx, dy = stick.y - stick.by, d = Math.hypot(dx, dy), m = Math.min(d, 56);
+        const SR = stickR();
+        const nearMid = Math.hypot(stick.bx - W / 2, stick.by - Hh / 2) < SR + Math.min(W, Hh) * 0.22;
+        g.save(); if (nearMid) g.globalAlpha = 0.4;
+        g.beginPath(); g.arc(stick.bx, stick.by, SR, 0, Math.PI * 2); g.fill(); g.stroke();
+        const dx = stick.x - stick.bx, dy = stick.y - stick.by, d = Math.hypot(dx, dy), m = Math.min(d, SR);
         const kx = stick.bx + (d ? (dx / d) * m : 0), ky = stick.by + (d ? (dy / d) * m : 0);
         const kg = g.createRadialGradient(kx - 6, ky - 6, 2, kx, ky, 26);
         kg.addColorStop(0, '#C8E6FF'); kg.addColorStop(1, '#2F78D0');
-        g.fillStyle = kg; g.beginPath(); g.arc(kx, ky, 24, 0, Math.PI * 2); g.fill();
+        g.fillStyle = kg; g.beginPath(); g.arc(kx, ky, SR * 0.43, 0, Math.PI * 2); g.fill();
         g.strokeStyle = '#FFFFFF'; g.lineWidth = 2; g.stroke();
+        g.restore();
+      }
+      drawEdgeArrows(sc);
+    }
+    // ── u142 review round 1 ── an opponent off the screen: an arrow at the screen's edge in his colour pointing at him, with his
+    // character icon; bigger when he is nearer; none while he is on the screen
+    let hudRects = [], hudRectT = -1;
+    function drawEdgeArrows(sc) {
+      const p = M.player, padX = 30, padTop = 30, padBot = 30;
+      if (now - hudRectT > 0.5 || hudRectT < 0) {
+        hudRectT = now; const br = box.getBoundingClientRect();
+        hudRects = [top, lvEl, pauseBtn, zoomEl].map((e) => { const r = e.getBoundingClientRect(); return { l: r.left - br.left, r: r.right - br.left, t: r.top - br.top, b: r.bottom - br.top }; }).filter((r) => r.r > r.l);
+      }
+      for (const k of M.kohanim) {
+        if (!k.id || !k.alive) continue;
+        const sx = W / 2 + (k.x - cam.x) * sc, sy = Hh / 2 + (k.y - cam.y) * sc;
+        if (sx > -6 && sx < W + 6 && sy > -6 && sy < Hh + 6) continue;
+        const dx = sx - W / 2, dy = sy - Hh / 2;
+        // the ray from the centre to him, cut at the inset rectangle
+        const hx = W / 2 - padX, hyU = Hh / 2 - padTop, hyD = Hh / 2 - padBot;
+        const tx = dx ? hx / Math.abs(dx) : Infinity, ty = dy ? (dy < 0 ? hyU : hyD) / Math.abs(dy) : Infinity;
+        const tt = Math.min(tx, ty);
+        let ex = W / 2 + dx * tt, ey = Hh / 2 + dy * tt;
+        // keep clear of the HUD (the percent block, the leaderboard, the pause and zoom buttons): slide along the edge out of them
+        for (const R2 of hudRects) {
+          if (ex > R2.l - 24 && ex < R2.r + 24 && ey > R2.t - 24 && ey < R2.b + 24) {
+            if (R2.t < Hh / 2) ey = R2.b + 30; else ey = R2.t - 30;
+            if (ey > Hh - padBot) ey = Hh - padBot; if (ey < padTop) ey = padTop;
+          }
+        }
+        const dist = Math.hypot(k.x - p.x, k.y - p.y);
+        const near = Math.max(0, Math.min(1, 1 - (dist - 12) / 50));
+        const r = 13 + 9 * near, a = Math.atan2(dy, dx), P = PAL[k.id];
+        g.save(); g.translate(ex, ey);
+        g.globalAlpha = 0.7 + 0.3 * near;
+        // the pointer
+        g.save(); g.rotate(a);
+        g.fillStyle = P.dark; g.beginPath(); g.moveTo(r + 11 + 3 * near, 0); g.lineTo(r - 2, -r * 0.62); g.lineTo(r - 2, r * 0.62); g.closePath(); g.fill();
+        g.fillStyle = P.main; g.beginPath(); g.moveTo(r + 8 + 3 * near, 0); g.lineTo(r - 1, -r * 0.46); g.lineTo(r - 1, r * 0.46); g.closePath(); g.fill();
+        g.restore();
+        // the disc in his colour with his character icon
+        g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+        g.fillStyle = P.main; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+        g.shadowColor = 'transparent';
+        g.lineWidth = 2.5; g.strokeStyle = danger.has(k.id) ? (Math.floor(now * 8) % 2 ? '#FF3B2A' : '#FFD24A') : '#FFF6E4'; g.stroke();
+        drawIcon(g, k.ch, 0, 0, r * 0.72);
+        g.restore();
+        if (danger.has(k.id)) drawBang(g, ex + r * 0.8, ey - r * 0.9, 9, now);
       }
     }
     function hudTick(dt) {
@@ -653,7 +803,7 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
       if (boardT <= 0) {
         boardT = 0.5;
         const rows = M.kohanim.map((k) => ({ k, v: (100 * k.cells) / map.freeTotal })).sort((a, b) => b.v - a.v || a.k.id - b.k.id);
-        board.innerHTML = rows.map(({ k, v }) => `<div class="${k.id === 0 ? 'me' : ''}"><i style="background:${PAL[k.id].main}"></i><span>${k.id === 0 ? 'אני' : CH_HE[k.ch]}</span><b dir="ltr">${k.alive || k.id === 0 ? v.toFixed(1) + '%' : '…'}</b></div>`).join('');
+        board.innerHTML = rows.map(({ k, v }, ri) => `<div class="${k.id === 0 ? 'me' : ri >= 3 ? 'more' : ''}"><i style="background:${PAL[k.id].main}"></i><span>${k.id === 0 ? 'אני' : CH_HE[k.ch]}</span><b dir="ltr">${k.alive || k.id === 0 ? v.toFixed(1) + '%' : '…'}</b></div>`).join('');
       }
     }
     function frame(t) {
@@ -674,6 +824,7 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
         if (tr && !wasTrail) S('rope');
         wasTrail = tr;
         onEvents();
+        dangerTick();
         hudTick(dt);
         if (M.over && !ended) onOver();
       } else now += paused ? 0 : dt;
@@ -719,7 +870,8 @@ export function playChevel({ root, level = 1, seed, sfx = () => {}, haptic = () 
         stats: { peak: Math.round(M.peak * 10) / 10, final: Math.round(M.pct * 10) / 10, seconds: Math.round(M.t), closings: M.closings, taken: M.taken, end },
       });
     }
-    if (dbg) globalThis.__chevel = { M, start: () => { closeCard(); begin(); }, openPause, finish, get running() { return running; }, get ended() { return ended; } };
+    if (dbg) globalThis.__chevel = { M, start: () => { closeCard(); begin(); }, openPause, finish, gradeMoment: (gk) => { gradeMoment(gk); flagEl[gk].classList.add('on'); },   // (── u142 review round 1 ── gradeMoment: the robot's stills)
+       get running() { return running; }, get ended() { return ended; } };
     raf = requestAnimationFrame(frame);
     startCard();
   });

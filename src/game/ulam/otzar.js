@@ -13,7 +13,7 @@
 import { runLevel, levelInfo, FIELDS, FIELD_IDS } from '../../match3/index.js';
 import { GOAL_HE } from '../../match3/ui.js';
 import { ICON, scene } from '../../match3/art.js';
-import { el, btn, esc, fmt, spring, sleep, LOCK } from './kit.js';
+import { el, btn, esc, fmt, spring, sleep, LOCK, KOHEN } from './kit.js';
 import { gi, GRADE_HE } from './model.js';
 
 export const OPEN_AFTER = Object.freeze({ quarry: null, forest: ['quarry', 10], gold: ['forest', 10] });
@@ -116,8 +116,32 @@ export const OTZAR = {
   screen(ctx) { return mapScreen(ctx); },
 };
 
+const OLD_LINES = false;   // ── u142 review round 1 ── the level screen shows starTable (the real thresholds) instead of goalLines
 const SKULL = '<svg width="16" height="16" viewBox="0 0 20 20" aria-label="שלב קשה"><path d="M10 2 C5 2 2.5 5.5 2.5 9 C2.5 11.5 4 13 5.5 13.6 V16.5 H14.5 V13.6 C16 13 17.5 11.5 17.5 9 C17.5 5.5 15 2 10 2 Z" fill="#D9D2C4" stroke="#4A4236" stroke-width="1.2"/><circle cx="7" cy="9" r="2" fill="#3A3228"/><circle cx="13" cy="9" r="2" fill="#3A3228"/><path d="M8 16.5 V14.5 M10 16.5 V14.5 M12 16.5 V14.5" stroke="#4A4236"/></svg>';
 const FIELD_BG = { quarry: ['#F3D7A2', '#B8834F', '#4E3016'], forest: ['#BFE0B8', '#4E8A5A', '#163A24'], gold: ['#8C6438', '#4A3018', '#140C05'] };
+
+/** ── u142 review round 1 ── a chapter's progress: levels passed (of the ladder's 15, or more once past it) and the stars earned */
+export function chapterProgress(best, f) {
+  let done = 0, stars = 0, top = 0;
+  for (let n = 1; n < 400; n++) { const b = best && best[levelId(f, n)]; if (gi(b) >= 1) { done++; stars += starsOf(b); top = n; } else if (n > top + 1) break; }
+  return { done, stars, of: Math.max(LADDER, top) };
+}
+/** ── u142 review round 1 ── exactly what one, two and three stars need on this level: the engine's own thresholds (levelInfo().stars,
+ *  the calibrated spec.stars of src/match3), in the level's own units (the goal in moves, then points) */
+export function starTable(I, best) {
+  const st = I.stars || [0, 0, 0], have = starsOf(best);
+  const goal = (I.goals || []).map((g) => `<span class="u-sgoal"><canvas width="1" height="1" data-ic="${esc(g.t)}"></canvas>${g.n} ${esc(GOAL_HE[g.t] || g.t)}</span>`).join('');
+  const rows = [
+    [1, 'רגיל', `<span class="u-sreq">${goal}<span class="u-smv">ב־${I.moves || '?'} מהלכים</span></span>`],
+    [2, 'טוב', `<span class="u-sreq"><span class="u-sgoal2">היעד +</span><b dir="ltr">${fmt(st[1])}</b> נקודות</span>`],
+    [3, 'מושלם!', `<span class="u-sreq"><span class="u-sgoal2">היעד +</span><b dir="ltr">${fmt(st[2])}</b> נקודות</span>`],
+  ];
+  const box = el('div', 'u-stars3', rows.map(([n, he, req]) => `<div class="u-srow s${n}${have >= n ? ' got' : ''}"><span class="u-sst">${'<em>★</em>'.repeat(n)}${'<em class="off">★</em>'.repeat(3 - n)}</span><b class="u-shead">${he}</b>${req}${have >= n ? '<i>✓</i>' : ''}</div>`).join(''));
+  for (const cnv of box.querySelectorAll('canvas[data-ic]')) {
+    try { const ic = ICON(cnv.dataset.ic, 20); cnv.width = ic.width; cnv.height = ic.height; cnv.getContext('2d').drawImage(ic, 0, 0); cnv.style.cssText = 'width:18px;height:18px'; } catch (e) { cnv.remove(); }
+  }
+  return box;
+}
 
 function mapScreen(ctx) {
   const { best = {}, onPlay, sfx, field: want, focus } = ctx;
@@ -131,7 +155,9 @@ function mapScreen(ctx) {
     tabs.innerHTML = '';
     for (const f of FIELD_IDS) {
       const open = fieldOpen(best, f), o = OPEN_AFTER[f];
-      const b = btn('u-otztab' + (f === field ? ' on' : '') + (open ? '' : ' locked'), `${open ? '' : LOCK(16)}<span>${esc(FIELDS[f].he)}</span>${open ? '' : `<small>אחרי שלב ${o[1]} ב${esc(FIELDS[o[0]].he.replace(/^ה/, ""))}</small>`}`, () => {
+      // ── u142 review round 1 ── each chapter's progress on its tab: "N מתוך M", the stars earned, a small bar
+      const pr = chapterProgress(best, f);
+      const b = btn('u-otztab' + (f === field ? ' on' : '') + (open ? '' : ' locked'), `${open ? '' : LOCK(16)}<span class="u-otn">${esc(FIELDS[f].he)}</span>${open ? `<span class="u-otp"><small><bdi>${pr.done} מתוך ${pr.of}</bdi> · <em>★</em> <bdi dir="ltr">${pr.stars}/${pr.of * 3}</bdi></small><i class="u-otbar"><i style="width:${Math.round(100 * pr.done / pr.of)}%"></i></i></span>` : `<small>אחרי שלב ${o[1]} ב${esc(FIELDS[o[0]].he.replace(/^ה/, ""))}</small>`}`, () => {
         if (!open && !ctx.direct) { b.classList.remove('u-shake'); void b.offsetWidth; b.classList.add('u-shake'); return; }
         field = f; sel = null; draw();
       }, { sfx, id: 'tab-' + f });
@@ -166,10 +192,15 @@ function mapScreen(ctx) {
       }, { sfx, id: 'node-' + n, label: `שלב ${n}` });
       node.style.left = p.x + 'px'; node.style.top = p.y + 'px';
       inner.appendChild(node);
+      // ── u142 review round 1 ── the journey: "אתה כאן" over the next level, a flag where the next chapter opens, a chest at the ladder's end
+      if (open && n === nx) { const m = el('div', 'u-here', `<span class="u-hav">${KOHEN(30)}</span><small>אתה כאן</small>`); m.style.left = p.x + 'px'; m.style.top = p.y + 'px'; inner.appendChild(m); }
+      const opens = FIELD_IDS.find((f2) => OPEN_AFTER[f2] && OPEN_AFTER[f2][0] === field && OPEN_AFTER[f2][1] === n);
+      if (opens) { const m = el('div', 'u-mflag' + (passed(best, field, n) ? ' got' : ''), `<i></i><small>נפתח: ${esc(FIELDS[opens].he)}</small>`); m.style.left = p.x + 'px'; m.style.top = p.y + 'px'; inner.appendChild(m); }
+      if (n === LADDER) { const m = el('div', 'u-mchest' + (passed(best, field, n) ? ' got' : ''), `<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect x="3" y="12" width="28" height="15" rx="2" fill="#9A5E2A" stroke="#4A2A0E" stroke-width="1.6"/><path d="M3 13 C3 4 31 4 31 13 Z" fill="#C77A3A" stroke="#4A2A0E" stroke-width="1.6"/><rect x="3" y="12" width="28" height="3" fill="#FFD45A"/><rect x="14.5" y="11" width="5" height="7" rx="1" fill="#FFE58A" stroke="#7A4A06"/></svg><small>סוף הפרק</small>`); m.style.left = p.x + 'px'; m.style.top = p.y + 'px'; inner.appendChild(m); }
       if ((focus && parseId(focus) && parseId(focus).field === field && parseId(focus).level === n) || (!focus && n === Math.min(nx, len))) setTimeout(() => { if (!dead) pick(n, node, true); }, 0);
     }
     // scroll so the chosen level is in view (RTL: level 1 at the right edge)
-    setTimeout(() => { const c = inner.querySelector('.u-node.sel') || inner.querySelector('.u-node.next'); if (c) wrap.scrollLeft = c.offsetLeft - wrap.clientWidth * 0.5; }, 30);
+    setTimeout(() => { const c = inner.querySelector('.u-node.sel') || inner.querySelector('.u-node.next'); if (c) { const wr = wrap.getBoundingClientRect(), cr = c.getBoundingClientRect(); wrap.scrollLeft += (cr.left + cr.width / 2) - (wr.left + wr.width / 2); } }, 30);   // ── u142 review round 1 ── centre it by its real box (RTL scrollLeft is negative: the old offsetLeft sum left it at the edge)
   }
   function pick(n, node, quiet) {
     for (const x of wrap.querySelectorAll('.u-node.sel')) x.classList.remove('sel');
@@ -180,7 +211,8 @@ function mapScreen(ctx) {
     for (const cnv of side.querySelectorAll('canvas[data-ic]')) {
       try { const ic = ICON(cnv.dataset.ic, 22); cnv.width = ic.width; cnv.height = ic.height; cnv.getContext('2d').drawImage(ic, 0, 0); cnv.style.cssText = 'width:22px;height:22px'; } catch (e) { cnv.remove(); }
     }
-    side.appendChild(goalLines(G, b));
+    if (OLD_LINES) side.appendChild(goalLines(G, b));
+    else { side.appendChild(el('div', 'u-sttl', 'מה צריך לכל כוכב')); side.appendChild(starTable(I, b)); }
     const play = btn('u-yellow u-play', 'שחק', () => onPlay && onPlay(levelId(field, n)), { sfx, id: 'play' });
     side.appendChild(play);
     if (!quiet) { side.classList.remove('u-pop'); void side.offsetWidth; side.classList.add('u-pop'); }

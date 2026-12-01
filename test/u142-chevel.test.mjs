@@ -13,8 +13,11 @@ test('the 12 maps: the table literally (seeds 5101–5112, the opponents, the th
   assert.equal(LEVELS.length, 12);
   LEVELS.forEach((L, i) => assert.equal(L.seed, 5101 + i));
   assert.deepEqual(LEVELS.map((L) => L.opp.join('')), ['zz', 'zz', 'zz', 'zzh', 'zhz', 'hzh', 'zhcz', 'zchz', 'hczh', 'zchcz', 'hczch', 'hchcz']);
-  assert.deepEqual([1, 4, 7, 10].map(goalsOf), [{ ok: 20, good: 35, perfect: 50 }, { ok: 25, good: 40, perfect: 60 }, { ok: 25, good: 45, perfect: 65 }, { ok: 30, good: 50, perfect: 75 }]);
+  // ── u142 review round 1 ── רגיל / טוב as the spec; מושלם lowered per level on 6–12 after measuring (never below טוב + 10)
+  assert.deepEqual([1, 4, 7, 10].map(goalsOf), [{ ok: 20, good: 35, perfect: 50 }, { ok: 25, good: 40, perfect: 60 }, { ok: 25, good: 45, perfect: 55 }, { ok: 30, good: 50, perfect: 60 }]);
   assert.deepEqual(goalsOf(12), goalsOf(10));
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => goalsOf(n).perfect), [50, 50, 50, 60, 60, 50, 55, 55, 55, 60, 60, 60]);
+  for (let n = 1; n <= 12; n++) assert.ok(goalsOf(n).perfect >= goalsOf(n).good + 10);
   assert.equal(levelOf(1).oppSpeed, 7);
   assert.deepEqual(levelOf(3).zLW, [5, 8]);
   assert.deepEqual(levelOf(9).wall.gap, [20, 29]);
@@ -387,14 +390,20 @@ test('the opponents\' mind: escape to the nearest own cell, the hunter hunts a n
   const k = M.test.decide(1);
   assert.equal(k.mode, 'escape');
   assert.equal(k.target, C(23, 31));
-  // the hunter (level 7, id 3 at (68,20)) and my open trail ~10 cells from him, my land far away
+  // the hunter (level 7, id 3 at (68,20)) and my open trail 9 cells from him, my land far away (── u142 review round 1 ── the hunt
+  // range is 10 cells now, was 14: a trail 11 cells away is not hunted)
   const H = makeChevel({ level: 7, manual: true });
   assert.equal(H.kohanim[3].ch, 'c');
-  H.test.setTrail(0, [C(66, 31), C(67, 31), C(68, 31)]);
-  H.test.place(0, 68.5, 31.5, 0);
+  H.test.setTrail(0, [C(66, 29), C(67, 29), C(68, 29)]);
+  H.test.place(0, 68.5, 29.5, 0);
   const h = H.test.decide(3);
   assert.equal(h.mode, 'hunt');
-  assert.equal(h.target, C(68, 31));
+  assert.equal(h.target, C(68, 29));
+  const F = makeChevel({ level: 7, manual: true });
+  F.test.setTrail(0, [C(66, 31), C(67, 31), C(68, 31)]);
+  F.test.place(0, 68.5, 31.5, 0);
+  assert.notEqual(F.test.decide(3).mode, 'hunt');
+  assert.equal(CFG.huntR142, 10); assert.equal(CFG.decideHunter, 0.45);
   // the BFS: the same path as an independent BFS with the order up, right, down, left
   const B = makeChevel({ level: 3, manual: true });
   const from = C(40, 40), to = C(57, 52);
@@ -446,7 +455,7 @@ test('60 s of every level: no head ever leaves the plaza or enters a blocked cel
 test('the result: by the peak of the round (kept after a loss); the round ends only when caught, at 100% or by finish()', () => {
   assert.equal(gradeOf(19.99, goalsOf(1)), 'fail'); assert.equal(gradeOf(20, goalsOf(1)), 'ok');
   assert.equal(gradeOf(35, goalsOf(1)), 'good'); assert.equal(gradeOf(50, goalsOf(1)), 'perfect');
-  assert.equal(gradeOf(74.9, goalsOf(11)), 'good'); assert.equal(gradeOf(75, goalsOf(11)), 'perfect');
+  assert.equal(gradeOf(59.9, goalsOf(11)), 'good'); assert.equal(gradeOf(60, goalsOf(11)), 'perfect');
   const M = makeChevel({ level: 2, manual: true });
   M.step(); assert.equal(M.over, null);
   M.finish(); assert.equal(M.over, 'saved');

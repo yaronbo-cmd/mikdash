@@ -1,6 +1,6 @@
 # שלב 2, סבב 1: ההצעה של Claude (נכתבה לפני קריאת תשובות הכלים)
 
-צ'אטים של הסבב (נשלחו 1.12.2026, 23:05 UTC): ChatGPT Think https://chatgpt.com/c/6b0f4d4b-692c-83ed-b277-d160d885033d · Gemini https://gemini.google.com/app/c9af720545fd0318 · Perplexity https://www.perplexity.ai/session/c14b714c-0f46-4feb-aa30-101988632f9b
+צ'אטים של הסבב (נשלחו 1.12.2026, 22:42 UTC): ChatGPT Think https://chatgpt.com/c/6b0f4d4b-692c-83ed-b277-d160d885033d · Gemini https://gemini.google.com/app/c9af720545fd0318 · Perplexity https://www.perplexity.ai/session/c14b714c-0f46-4feb-aa30-101988632f9b
 
 ## מה השתנה
 שלב 1 החדש לקח את בחירת האבן, קשירת התפרים, קו העומס, הפינה, הגלילים והבלימה. לכן "האבן שנוחתת" מהסיעור הראשוני (גלילים) לא יכולה להישאר כמו שהיא, וגם לא "נדבך בקשר".

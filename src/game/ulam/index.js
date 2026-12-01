@@ -13,6 +13,9 @@ import * as GZ from './gazit/index.js';
 import * as CV from './chevel/index.js';
 import * as CF from './chafira/index.js';
 import { OTZAR } from './otzar.js';
+// ── u143 ── the wave-2 games (spec gal-2 §1.2): daily (ours, imported here); kela and migdal by dynamic import (below), so a missing
+// file in a dev tree or a module that throws while it loads is a rejected promise — the hall still runs and the card says "בקרוב"
+import * as DY from './daily/index.js';
 import * as M from './model.js';
 import * as B from './base.js';
 import { bniyaReport } from './bniya.js';
@@ -22,8 +25,19 @@ import { playChain } from './chain.js';
 
 const okMod = (m) => (m && typeof m.run === 'function' && typeof m.levels === 'function' && typeof m.card === 'function' ? m : null);
 export const REG = { otzar: OTZAR, gazit: okMod(GZ.GAZIT), chevel: okMod(CV.CHEVEL), chafira: okMod(CF.CHAFIRA) };
+// ── u143 ── REG gains kela, migdal, daily (same okMod). The wave-2 games come in by dynamic import: REG.kela / REG.migdal stay null
+// until (and unless) their module loads cleanly; `regReady` resolves when both tries are over (the links wait for it)
+const safeMod = (f) => { try { return okMod(f()); } catch (e) { return null; } };
+REG.daily = safeMod(() => DY.DAILY);
+REG.kela = null; REG.migdal = null;
+const loadW2 = (id, name, imp) => { try { return imp().then((m) => { REG[id] = safeMod(() => m[name] || (m.default && m.default.id === id ? m.default : null) || Object.values(m).find((x) => x && typeof x === 'object' && x.id === id)); }, (e) => { console.warn('[ulam] ' + id + ' not loaded', e && e.message); }); } catch (e) { return Promise.resolve(); } };
+export const regReady = Promise.all([
+  loadW2('kela', 'KELA', () => import('./kela/index.js')),
+  loadW2('migdal', 'MIGDAL', () => import('./migdal/index.js')),
+]).catch(() => {});
 const needsPickFn = typeof CF.needsPick === 'function' ? CF.needsPick : (st) => !st || st.status !== 'active' || !(st.entryStrikes > 0);
-const now = () => Date.now();
+// ── u143 ── the test clock (§1.2): window.__U143_NOW when it is a number (robots only), else the real time
+const now = () => (typeof globalThis.__U143_NOW === 'number' ? globalThis.__U143_NOW : Date.now());
 const G = () => B.saveObj();
 export const ulam = () => { const u = M.norm(G()); M.rollDay(u, now()); return u; };
 
@@ -38,7 +52,7 @@ const H = {
   title: () => { try { return titleOf(ulam()); } catch (e) { return ''; } },
   purse: () => B.purse(), purseBar: (elx) => B.purseBar(elx),
   back: () => closeHall(), closeTop: () => pop(), openRoad: () => push(roadScreen(H)), openCatalog: () => push(catalogScreen(H)),
-  openGame: (id, from) => openGame(id, from), play: (id, lv) => play(id, lv),
+  openGame: (id, from) => openGame(id, from), play: (id, lv, extra) => play(id, lv, extra), now: () => now(),
   claim: (at) => claim(at), needsPick: (lv) => { const u = ulam(); return lv !== 'practice' && needsPickFn(u.sites[lv], lv); },
   get hint() { const u = ulam(); return u.ledger.length ? '' : 'בחר משחק! כל תוצאה מקדמת אותך בדרך הכתרים'; },
 };
@@ -89,7 +103,7 @@ export async function openHall(opts = {}) {
     const got = M.bniyaSync(u, bniyaReport(G()));
     if (got.c > 0 || got.picks > 0) { B.persist(); refreshHall(); hallTop.el.style.display = ''; await bniyaCeremony(H, got); }
   } catch (e) { console.warn('[ulam] building crowns', e && e.message); }
-  if (opts.game && REG[opts.game]) openGame(opts.game, null, opts.level);
+  if (opts.game) { await regReady; if (REG[opts.game] && root) openGame(opts.game, null, opts.level, opts.step); }   // ── u143 ── (the wave-2 modules may still be loading)
 }
 function onResize() { if (root) fitScale(root); }
 export function closeHall() {
@@ -102,7 +116,7 @@ export function closeHall() {
   direct = null;
 }
 /** the card grows to full screen (0.3 s), then the game's screen */
-async function openGame(id, from, level) {
+async function openGame(id, from, level, step) {
   if (!REG[id] || !root) return;
   if (from && from.getBoundingClientRect) {
     const r = from.getBoundingClientRect(), g = el('div', `u-grower g-${id}`);
@@ -113,20 +127,26 @@ async function openGame(id, from, level) {
     await sleep(300); g.remove();
   }
   if (!root) return;
-  push(gameScreen(H, id, { level }));
+  push(gameScreen(H, id, { level, step }));
 }
 function levelsOf(id) { try { return REG[id].levels(levelsCtx(ulam(), id)) || []; } catch (e) { return []; } }
 function levelTitle(id, lv) { const L = levelsOf(id).find((x) => String(x.id) === String(lv)); return L ? L.title || '' : String(lv) === 'endless' ? 'אינסופי' : ''; }
-function nextLevel(id, lv) { const L = levelsOf(id), i = L.findIndex((x) => String(x.id) === String(lv)); const n = i >= 0 ? L[i + 1] : null; return n && (!n.locked || direct === id) && String(n.id) !== 'practice' && String(n.id) !== 'endless' ? n.id : null; }
+function nextLevel(id, lv) {
+  if (id === 'daily') return M.gi((ulam().best.daily || {})[String(lv)]) < 3 ? lv : null;   // ── u143 ── the same date while done < 3
+  const L = levelsOf(id), i = L.findIndex((x) => String(x.id) === String(lv)); const n = i >= 0 ? L[i + 1] : null; return n && (!n.locked || direct === id) && String(n.id) !== 'practice' && String(n.id) !== 'endless' ? n.id : null; }
 const snap = (u, id) => ({ ...B.purse(), crowns: u.crowns[id] | 0, rank: M.rankOf(u.crowns[id]), atara: u.atara[id] | 0, road: M.roadTotal(u) });
 
 /** one run of a game, its payment saved before the chain, the chain, and what the child picks next */
-export async function play(id, level) {
+export async function play(id, level, extra = {}) {
   const mod = REG[id]; if (!mod || running) return null;
   running = true;
   const lv = String(level), u0 = ulam();
   const runId = `${id}:${lv}:${now().toString(36)}:${Math.random().toString(36).slice(2, 8)}`;
-  const args = { level, sfx, haptic, runId, state: undefined };
+  const args = { level, sfx, haptic, runId, state: undefined, seen: u0.seen.slice() };   // ── u143 ── (seen: the "חדש" cards shown already, §5)
+  if (id === 'daily') {   // ── u143 ── §1.2: the challenge's state and the registry (it runs the other games by their own contract)
+    args.state = { done: M.gi((u0.best.daily || {})[lv]), tries: (u0.daily.tries[lv] || [0, 0, 0]).slice() };
+    args.reg = REG; args.step = extra && extra.step; args.direct = direct === 'daily'; args.open = (g) => M.isOpen(u0, g);
+  }
   if (lv === 'endless') { const s = M.endlessSeed(u0, id, now()); args.seed = s.seed; args.rank = M.rankOf(u0.crowns[id]); args.target = M.endlessTarget(u0, id); args.free = s.free; }
   else args.rank = M.rankOf(u0.crowns[id]);
   if (id === 'chafira') {
@@ -143,6 +163,10 @@ export async function play(id, level) {
   if (!r || typeof r !== 'object') r = { quit: true };
   if (root) { bg = backdrop(root); root.insertBefore(root.lastChild, root.firstChild); }
   const u = ulam();
+  // ── u143 ── §5: the "חדש" cards a game showed (r.stats.seen), the inner best score of kela / migdal, the challenge's tries
+  try { for (const x of (r.stats && Array.isArray(r.stats.seen) ? r.stats.seen : [])) if (typeof x === 'string' && !u.seen.includes(x)) u.seen.push(x); } catch (e) { /* */ }
+  if ((id === 'kela' || id === 'migdal') && !r.quit && r.grade != null && +r.score > 0) { if (!u.scores[id] || typeof u.scores[id] !== 'object') u.scores[id] = {}; u.scores[id][lv] = Math.max(+u.scores[id][lv] || 0, Math.floor(+r.score)); }
+  if (id === 'daily' && !r.quit && r.state && Array.isArray(r.state.tries)) { u.daily.tries[lv] = r.state.tries.slice(0, 3).map((x) => Math.max(0, x | 0)); M.pruneDaily(u); }
   if (id === 'chafira' && lv !== 'practice') {
     if (r.state && typeof r.state === 'object') M.keepSite(u, lv, r.state);
     for (const f of (r.stats && r.stats.exposed) || []) if (!u.finds.includes(f)) u.finds.push(f);
@@ -151,7 +175,7 @@ export async function play(id, level) {
   if (noResult) {
     B.persist(); running = false;
     // back on the game's screen, rebuilt (the map and the numbers may have moved in runs before this one)
-    if (root) { while (stack.length) stack.pop().destroy(); hallTop = push(hallScreen(H)); hallTop.el.classList.remove('u-in-r'); push(gameScreen(H, id, { level })); }
+    if (root) { while (stack.length) stack.pop().destroy(); hallTop = push(hallScreen(H)); hallTop.el.classList.remove('u-in-r'); push(gameScreen(H, id, { level, step: extra && extra.step })); }
     if (!r.quit && r.done === false && id === 'chafira' && lv !== 'practice') toast('המכות של הכניסה נגמרו — האתר נשמר. מכוש נוסף ממשיך מאותו מקום.', 3600);
     return r;
   }
@@ -173,7 +197,7 @@ export async function play(id, level) {
   running = false;
   window.__ULAM_LAST.ch = ch;
   if (!root) return r;
-  if (ch === 'again') return play(id, level);
+  if (ch === 'again') return play(id, level, extra);   // ── u143 ── (the challenge: the same step again)
   if (ch === 'next' && nx != null) return play(id, nx);
   // back to the hall (rebuilt: the numbers moved)
   while (stack.length) stack.pop().destroy();
@@ -181,14 +205,15 @@ export async function play(id, level) {
   return r;
 }
 
-const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira)(\d*)$/;   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
+const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
 function fromHash() {
   const m = HASH.exec(location.hash || ''); if (!m) return false;
   if (running) return false;   // (a run is on: the link waits; the game owns the screen)
   const g = m[1] === 'ulam' ? null : m[1], n = m[2] ? +m[2] : null;
-  const level = g && n != null ? (g === 'otzar' ? `otzar:quarry:${n}` : g === 'chafira' ? `s${n}` : n) : undefined;   // (chafira's sites are 's1'…'s8')
+  const level = g && n != null ? (g === 'otzar' ? `otzar:quarry:${n}` : g === 'chafira' ? `s${n}` : g === 'daily' ? undefined : n) : undefined;   // (chafira's sites are 's1'…'s8')
+  const step = g === 'daily' && n != null && n >= 1 && n <= 3 ? n - 1 : undefined;   // ── u143 ── #daily1…#daily3: a step of today
   if (root) closeHall();
-  openHall({ game: g, level, direct: g });
+  openHall({ game: g, level, step, direct: g });
   return true;
 }
 
@@ -198,7 +223,7 @@ export function mountUlam(o = {}) {
   B.bindHost({ game: o.game || (() => null) });
   if (mounted) { fromHash(); return; }
   mounted = true; css();
-  B.homeSlot(() => openHall(), () => (M.redDot(ulam(), now()) ? 1 : 0));
+  B.homeSlot(() => openHall(), () => (M.redDot(ulam(), now(), { daily: !!REG.daily }) ? 1 : 0));
   // the temporary "משחקים" button in the world view (until the base's home screen is on the branch)
   const b = btn('u-worldbtn', `${DICE(36)}<span>משחקים</span><i class="u-wdot" hidden></i>`, () => openHall(), { sfx, id: 'games', label: 'משחקים' });
   const wrap = el('div', 'u142w'); wrap.appendChild(b); document.body.appendChild(wrap);
@@ -215,10 +240,10 @@ export function mountUlam(o = {}) {
   const tick = () => {
     const hide = !!root || running || B.busy();
     wrap.hidden = hide;
-    if (!hide) { try { b.querySelector('.u-wdot').hidden = !M.redDot(ulam(), now()); } catch (e) { /* */ } }
+    if (!hide) { try { b.querySelector('.u-wdot').hidden = !M.redDot(ulam(), now(), { daily: !!REG.daily }); } catch (e) { /* */ } }
   };
   setInterval(tick, 600); tick();
   addEventListener('hashchange', fromHash);
   fromHash();
-  window.__ULAM = { open: openHall, close: closeHall, play, state: () => ulam(), reg: REG, model: M };
+  window.__ULAM = { open: openHall, close: closeHall, play, state: () => ulam(), reg: REG, model: M, ready: regReady };
 }

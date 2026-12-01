@@ -24,13 +24,15 @@ export const RANKS = Object.freeze([
 ]);
 export const ATARA_AT = 1000;
 /** the four games of build 142, in the hall's fixed order, and the crowns that open each (the road's table) */
-export const GAMES = Object.freeze(['otzar', 'gazit', 'chevel', 'chafira']);
-export const GAME_HE = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה' });
-export const OPEN_AT = Object.freeze({ otzar: 0, gazit: 0, chevel: 100, chafira: 200 });
-/** the games that give a pick on a perfect (the "three other games" of §2.2) */
-export const PICK_GAMES = Object.freeze(['otzar', 'gazit', 'chevel']);
+// ── u143 ── wave 2 (docs/specs/mischakei-beinayim-gal-2-he.md §1.3): additions only — kela, migdal and daily join every table;
+// GAMES is also the order of the hall's cards (אתגר היום first)
+export const GAMES = Object.freeze(['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira']);
+export const GAME_HE = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום' });
+export const OPEN_AT = Object.freeze({ otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0 });
+/** the games that give a pick on a perfect (the "three other games" of §2.2; ── u143 ── + kela, migdal, daily) */
+export const PICK_GAMES = Object.freeze(['otzar', 'gazit', 'chevel', 'kela', 'migdal', 'daily']);
 /** each game's fixed prizes (§2.2): at 250 its pin, 500 its card's frame, 750 its colour for the work garment, 1,000 its title */
-export const GAME_TITLE = Object.freeze({ gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר' });
+export const GAME_TITLE = Object.freeze({ gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד' });
 export const GAME_PRIZES = Object.freeze([
   { at: 250, kind: 'pin', he: 'סיכה' }, { at: 500, kind: 'frame', he: 'מסגרת לכרטיס' },
   { at: 750, kind: 'color', he: 'צבע לבגד העבודה' }, { at: 1000, kind: 'title', he: 'תואר' },
@@ -42,7 +44,7 @@ export const ROAD_MAX = 2000;
 export const ROAD = Object.freeze([
   { at: 100, kind: 'game', game: 'chevel', he: 'נפתח: חבל המידה' },
   { at: 200, kind: 'game', game: 'chafira', he: 'נפתח: החפירה' },
-  { at: 300, kind: 'points', n: 500, he: '500 נקודות' },
+  { at: 300, kind: 'points', n: 500, he: '500 נקודות', also: 'migdal', alsoHe: 'נפתח: מגדל הנדבכים' },   // ── u143 ── the same prize, an extra label (§1.1)
   { at: 400, kind: 'pick', n: 1, he: 'מכוש' },
   { at: 500, kind: 'item', item: 'ulam-card-1', he: 'קלף אוסף' },
   { at: 600, kind: 'points', n: 500, he: '500 נקודות' },
@@ -81,6 +83,7 @@ export function fresh() {
   return {
     day: 0, paidToday: 0, streak: 0, crowns: {}, atara: {}, best: {}, paid: {}, endless: {}, road: { claimed: [] },
     picks: 0, picksDay: 0, owed: [], sites: {}, finds: [], ledger: [], bniya: { c: 0, picks: 0 },
+    daily: { tries: {} }, scores: {}, seen: [],   // ── u143 ── §5
   };
 }
 /** G.ulam made or mended (an old save has none: it opens as a fresh hall) → the ulam object */
@@ -97,8 +100,34 @@ export function norm(G) {
   u.paidToday = Math.min(DAY_MAX, u.paidToday); u.picksDay = Math.min(PICKS_DAY_MAX, u.picksDay);
   u.bniya.c = nat(u.bniya.c); u.bniya.picks = nat(u.bniya.picks);
   if (u.ledger.length > LEDGER_MAX) u.ledger = u.ledger.slice(-LEDGER_MAX);
+  // ── u143 ── §5: daily.tries, scores, seen; the daily dates pruned
+  if (!isObj(u.daily.tries)) u.daily.tries = {};
+  u.seen = u.seen.filter((x) => typeof x === 'string');
+  pruneDaily(u);
   return u;
 }
+
+/* ── u143 ── אתגר היום (spec gal-2 §1.3, §4.3, §5) ── */
+export const DAILY_BEST_KEEP = 60, DAILY_TRIES_KEEP = 40;
+/** a challenge date's level id in the save: 'd' + yyyymmdd */
+export const dailyId = (key) => 'd' + key;
+/** keep the newest n keys of an object whose keys are 'd<yyyymmdd>' (the rest are dropped) */
+function keepNewest(o, n) {
+  if (!isObj(o)) return;
+  const ks = Object.keys(o).sort();
+  for (const k of ks.slice(0, Math.max(0, ks.length - n))) delete o[k];
+}
+/** best.daily / paid.daily: the last 60 dates; daily.tries: the last 40 */
+export function pruneDaily(u) {
+  keepNewest(u.best && u.best.daily, DAILY_BEST_KEEP);
+  keepNewest(u.paid && u.paid.daily, DAILY_BEST_KEEP);
+  if (u.daily && isObj(u.daily.tries)) {
+    for (const k of Object.keys(u.daily.tries)) { const t = u.daily.tries[k]; u.daily.tries[k] = [0, 1, 2].map((i) => nat(Array.isArray(t) ? t[i] : 0)); }
+    keepNewest(u.daily.tries, DAILY_TRIES_KEEP);
+  }
+}
+/** how many steps of a challenge date are done (0…3) = its best grade's index */
+export const dailyDone = (u, key) => gi(u.best && u.best.daily && u.best.daily[dailyId(key)]);
 /** a new day (04:00): the six, the day's picks and every endless dayPaid start again */
 export function rollDay(u, now) {
   const k = dayKey(now);
@@ -191,8 +220,11 @@ export function settle(u, r) {
   const g = gOf(r.grade), game = String(r.game), lv = String(r.level);
   const endless = r.kind === 'endless' || lv === 'endless';
   // the streak (all games): a perfect lengthens it, anything else ends it
-  u.streak = g === 'perfect' ? u.streak + 1 : 0;
-  const mult = streakMult(u.streak);
+  // ── u143 ── the daily rule (§1.3): a daily run never breaks it (not even a fail); only its perfect lengthens it — and the
+  // multiplier is the perfect's (a daily step that is not a perfect is paid ×1)
+  const daily = r.kind === 'daily';
+  u.streak = g === 'perfect' ? u.streak + 1 : daily ? u.streak : 0;
+  const mult = daily && g !== 'perfect' ? 1 : streakMult(u.streak);
   // best (always)
   if (!isObj(u.best[game])) u.best[game] = {};
   const bestBefore = u.best[game][lv];
@@ -241,9 +273,11 @@ export function endlessSeed(u, game, now, rnd = Math.random) {
 export const endlessTarget = (u, game) => ENDLESS_TARGET[rankOf(u.crowns[game])];
 /** the red dot (§1.1): only on something available — a road prize not collected, a game just opened (its road prize), or gazit's
  *  daily target not yet reached (dayPaid below "טוב") */
-export function redDot(u, now) {
+export function redDot(u, now, o = {}) {
   if (now != null) rollDay(u, now);
   if (roadUnclaimed(u).length) return true;
+  // ── u143 ── + today's challenge not yet "מושלם" (all three steps) — when the hall has the daily game (o.daily)
+  if (o && o.daily && dailyDone(u, now != null ? dayKey(now) : u.day) < 3) return true;
   const e = u.endless.gazit;
   return !(e && gi(e.dayPaid) >= gi('good'));
 }

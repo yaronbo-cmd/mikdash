@@ -16,9 +16,11 @@ import { el, btn, esc, fmt, sleep, fxLayer, center, rankBadge, CROWN, LOCK, PICK
 import * as M from './model.js';
 import { goalLines } from './otzar.js';
 
-export const ORDER = ['otzar', 'gazit', 'chevel', 'chafira', 'daily'];
-export const FUTURE = ['קלע המחצבה', 'מגדל הנדבכים', 'אתגר היום', 'ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
-const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'] };
+// ── u143 ── wave 2 (spec gal-2 §1.1): the fixed order אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · מגדל הנדבכים ·
+// החפירה (= model GAMES); the catalog: these 7 built + 9 "בקרוב"
+export const ORDER = ['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira'];
+export const FUTURE = ['ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
+const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'] };
 
 /** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
 export function backdrop(host) {
@@ -55,7 +57,7 @@ export function prizeIcon(item) {
 export function prizeTo(item) {
   if (!item) return '';
   if (item.kind === 'game') return `לפתיחת ${M.GAME_HE[item.game] || 'משחק חדש'}`;
-  if (item.kind === 'points') return `ל־${fmt(item.n)} נקודות`;
+  if (item.kind === 'points') return `ל־${fmt(item.n)} נקודות${item.also ? ` ולפתיחת ${M.GAME_HE[item.also]}` : ''}`;   // ── u143 ── (300: also opens migdal)
   if (item.kind === 'pick') return 'למכוש';
   return /symbol/.test(item.item || '') ? 'לסמל' : 'לקלף אוסף';
 }
@@ -112,8 +114,9 @@ export function topRow(H) {
 /** one big card → element */
 function card(H, id, k) {
   const u = H.u(), mod = H.reg[id], tint = TINT[id] || TINT.daily;
-  const soon = id === 'daily' || !mod;
+  const soon = !mod;   // ── u143 ── (was: daily always "soon"; now any game whose module is missing)
   const open = !soon && (M.isOpen(u, id) || H.direct === id);
+  const now = H.now ? H.now() : Date.now(), today = M.dayKey(now);
   const c = el('div', `u-card g-${id}${open ? ' open' : soon ? ' soon' : ' locked'}`, null, { 'data-g': id, role: 'button', tabindex: '0', 'aria-label': (mod && mod.title) || M.GAME_HE[id] || 'אתגר היום' });
   c.style.setProperty('--t1', tint[0]); c.style.setProperty('--t2', tint[1]);
   c.style.animationDelay = (k * 60) + 'ms';
@@ -121,10 +124,17 @@ function card(H, id, k) {
   const title = (mod && mod.title) || M.GAME_HE[id] || 'אתגר היום';
   let live = null;
   if (open || (!soon && !open)) {
-    requestAnimationFrame(() => { try { live = mod.card({ el: art, w: art.clientWidth || 200, h: art.clientHeight || 120, picks: u.picks, ulam: u }); } catch (e) { console.warn('[ulam] card', id, e && e.message); } });
+    requestAnimationFrame(() => { try { live = mod.card({ el: art, w: art.clientWidth || 200, h: art.clientHeight || 120, picks: u.picks, ulam: u, now, today, reg: H.reg, open: (g) => M.isOpen(u, g) }); } catch (e) { console.warn('[ulam] card', id, e && e.message); } });
   }
   c.appendChild(el('div', 'u-cname', esc(title)));
-  if (open) {
+  if (open && id === 'daily') {
+    // ── u143 ── the live card (§1.1): the module draws the page, today's three steps and the stars; the hall adds "חדש היום!" until
+    // the first step of today is done, and the red dot while today is not "מושלם"
+    c.classList.add('dlive');
+    const d = M.dailyDone(u, today);
+    if (d < 1) c.appendChild(el('div', 'u-tags', '<span class="u-tag today">חדש היום!</span>'));
+    if (d < 3) c.appendChild(el('span', 'u-dot'));
+  } else if (open) {
     const r = M.cardRank(u, id), tags = [];
     const played = u.best[id] && Object.keys(u.best[id]).length;
     if (!played) tags.push('<span class="u-tag new">חדש</span>');
@@ -173,15 +183,15 @@ export function hallScreen(H) {
 /** the catalog of 16 tiles → { el, destroy } */
 export function catalogScreen(H) {
   const s = el('div', 'u-cat u-screen u-in-r');
-  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, `${4} בבניית האולם · ${FUTURE.length} בבניות הבאות`));
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות`));   // ── u143 ── "7 באולם · 9 בבניות הבאות"
   const grid = el('div', 'u-catgrid');
   const u = H.u();
-  for (const id of ['otzar', 'gazit', 'chevel', 'chafira']) {
+  for (const id of ORDER) {   // ── u143 ── the 7 built, in the hall's order
     const mod = H.reg[id], open = !!mod && (M.isOpen(u, id) || H.direct === id);
-    const t = btn(`u-tile g-${id}${open ? ' open' : ' locked'}`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
+    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
-  FUTURE.forEach((n, i) => grid.appendChild(el('div', 'u-tile soon', `<span class="u-tart"></span><b>${esc(n)}</b><small>בקרוב</small>`, { style: `animation-delay:${(i + 4) * 30}ms` })));
+  FUTURE.forEach((n, i) => grid.appendChild(el('div', 'u-tile soon', `<span class="u-tart"></span><b>${esc(n)}</b><small>בקרוב</small>`, { style: `animation-delay:${(i + ORDER.length) * 30}ms` })));
   s.append(head, grid);
   return { el: s, destroy() { s.remove(); } };
 }
@@ -199,7 +209,8 @@ export function gameScreen(H, id, opts = {}) {
   const body = el('div', 'u-gbody'); s.appendChild(body);
   let sub = null;
   if (typeof mod.screen === 'function') {
-    sub = mod.screen({ host: body, best: u.best[id] || {}, onPlay: (lv) => H.play(id, lv), sfx: H.sfx, focus: opts.level, direct: H.direct === id });
+    sub = mod.screen({ host: body, best: u.best[id] || {}, onPlay: (lv, extra) => H.play(id, lv, extra), sfx: H.sfx, haptic: H.haptic, focus: opts.level, focusStep: opts.step, direct: H.direct === id,
+      ulam: u, reg: H.reg, now: H.now ? H.now() : Date.now(), open: (g) => M.isOpen(u, g) });   // ── u143 ── (+ what the challenge's screen reads)
   } else {
     let rows = [];
     try { rows = mod.levels(levelsCtx(u, id)) || []; } catch (e) { console.warn('[ulam] levels', id, e && e.message); }
@@ -272,9 +283,9 @@ export function roadScreen(H) {
       n.classList.remove('ready'); n.classList.add('got'); box.classList.remove('opening'); box.classList.add('opened');
       box.insertAdjacentHTML('beforeend', '<i class="u-ok">✓</i>');
       const [x, y] = center(box); fx.burst(x, y, { n: 40, v: 7 }); H.sfx('fanfare'); H.haptic(40);
-      const msg = el('div', 'u-claimed', `<b>${esc(p.he)}</b>${p.kind === 'game' ? '<small>המשחק פתוח באולם!</small>' : p.kind === 'item' ? '<small>נשמר לאוסף, לשונית "אותות"</small>' : ''}`); s.appendChild(msg); setTimeout(() => msg.remove(), 1800);
+      const msg = el('div', 'u-claimed', `<b>${esc(p.he)}</b>${p.alsoHe ? `<small>${esc(p.alsoHe)}</small>` : ''}${p.kind === 'game' ? '<small>המשחק פתוח באולם!</small>' : p.kind === 'item' ? '<small>נשמר לאוסף, לשונית "אותות"</small>' : ''}`); s.appendChild(msg); setTimeout(() => msg.remove(), 1800);
     }, { id: 'prize-' + r.at, label: r.he });
-    n.append(box, el('div', 'u-rat', `${CROWN(14)} ${fmt(r.at)}`), el('div', 'u-rlab', esc(r.he)));
+    n.append(box, el('div', 'u-rat', `${CROWN(14)} ${fmt(r.at)}`), el('div', 'u-rlab', esc(r.he) + (r.alsoHe ? `<br><small>${esc(r.alsoHe)}</small>` : '')));   // ── u143 ── 300: "500 נקודות · נפתח: מגדל הנדבכים"
     if (reach && !got) n.appendChild(el('span', 'u-dot'));
     inner.appendChild(n);
   }

@@ -19,6 +19,34 @@ import { dig } from './view.js';
 export { SITES, FINDS, FIND_IDS };
 export const PRACTICE = 'practice';
 
+/* ── u143 ── אתגר היום (spec gal-2 §4.6): the shared opening cell. The game itself makes the first strike, on the cell
+ * mulberry32(seed)() × (the cells that are not rock), in row order — so the board is the same for every child of that day. */
+export function FIRST0(site, seed) {
+  const s = siteOf(site), cells = M.legalFirsts(s);
+  return cells[Math.min(cells.length - 1, Math.floor(M.rng(seed >>> 0)() * cells.length))];
+}
+/** the board of a daily dig: generate(site, seed, FIRST0) — no input of the player in it */
+export const dailyBoard = (site, seed) => { const s = siteOf(site); return M.generate(s, seed >>> 0, FIRST0(s, seed)); };
+/* the daily dig's words over the view's own (the view is not changed): the opening line, the ceremony's line, the out / pause cards */
+function dailyWords(root, wrapHost) {
+  const fix = () => {
+    for (const t of root.querySelectorAll('.cf-txt:not([data-u143])')) { t.dataset.u143 = '1'; const row = t.querySelector('.cf-row'); const d = document.createElement('div'); d.className = 'cf-src'; d.style.cssText = 'font-weight:900;color:#FFE58A'; d.textContent = 'ממצא של אתגר היום'; t.insertBefore(d, row || null); }
+    for (const c of root.querySelectorAll('.cf-card:not([data-u143])')) {
+      const h = c.querySelector('.cf-h'); if (!h) continue; c.dataset.u143 = '1';
+      const ps = c.querySelectorAll('.cf-p');
+      if (h.textContent === 'הלוח נשמר') { h.textContent = 'נגמרו המכות'; if (ps[0]) ps[0].textContent = 'השלב של אתגר היום לא הושלם הפעם.'; if (ps[1]) ps[1].textContent = 'ניסיון חוזר חינם: אותו אתר, מההתחלה.'; const b = c.querySelector('.cf-row button'); if (b) b.textContent = 'המשך'; }
+      else if (h.textContent === 'הפסקה') { if (ps[0]) ps[0].textContent = 'יציאה עכשיו: השלב לא נספר. אפשר לחזור מתי שרוצים.'; }
+    }
+  };
+  const obs = new MutationObserver(fix); obs.observe(root, { childList: true, subtree: true });
+  const cap = document.createElement('div');
+  cap.textContent = 'המכה הראשונה כבר נעשתה: לכולם אותו אתר';
+  cap.style.cssText = 'position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;pointer-events:none;padding:6px 14px;border-radius:12px;background:rgba(50,28,8,.86);color:#FFE9A8;font:800 clamp(12px,3.6vh,16px) "Heebo",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,215,94,.5);direction:rtl;white-space:nowrap;transition:opacity .8s';
+  wrapHost.appendChild(cap);
+  const t1 = setTimeout(() => { cap.style.opacity = '0'; }, 5200);
+  return () => { obs.disconnect(); clearTimeout(t1); cap.remove(); };
+}
+
 export function needsPick(state, level) {
   if (level === PRACTICE) return false;
   return M.needsPick(state);
@@ -91,17 +119,21 @@ async function run(ctx = {}) {
   const level = ctx.level || 's1', runId = ctx.runId || null, root = ctx.root || document.body;
   const practice = level === PRACTICE;
   const site0 = siteOf(practice ? (ctx.practiceSite || (ctx.state && ctx.state.site) || 1) : level) || SITES[0];
-  let state = practice ? null : M.beginEntry(ctx.state, site0);
+  const daily = !!ctx.daily && !practice;   // ── u143 ── a fresh site from the given seed, an empty state; u.sites never touched (the hall keeps nothing)
+  let state = practice ? null : daily ? M.beginEntry(Object.assign(M.newState(site0), { seed: (ctx.seed >>> 0) || site0.seed }), site0) : M.beginEntry(ctx.state, site0);
   const base = { grade: null, done: false, quit: false, level, runId, score: 0, stats: {}, state: state || undefined };
   try {
     let pstate = null;
     if (practice) { pstate = M.newState(site0); pstate.seed = ((ctx.seed != null ? ctx.seed : Date.now()) >>> 0) % 1e9; pstate.entry = 1; }
     const G = M.createGame(site0, practice ? pstate : state, practice ? { B: Infinity } : {});
+    if (daily) G.strike(FIRST0(site0, state.seed));   // ── u143 ── the shared first strike (one of the budget, as in a normal dig)
     const owned = new Set(Array.isArray(ctx.finds) ? ctx.finds.filter((f) => FINDS[f]) : []);
     const bot = ctx.__bot || (globalThis.__CF_BOT ? (globalThis.__CF_BOT = globalThis.__CF_BOT || {}) : null);
-    const r = await dig({ root, site: site0, game: G, practice, owned, sfx: ctx.sfx, haptic: ctx.haptic, __bot: bot });
+    const unwords = daily && typeof MutationObserver !== 'undefined' ? dailyWords(root, root) : null;
+    let r;
+    try { r = await dig({ root, site: site0, game: G, practice, owned, sfx: ctx.sfx, haptic: ctx.haptic, __bot: bot }); } finally { if (unwords) unwords(); }
     const st = practice ? pstate : state;
-    const stats = { exposed: practice ? [] : r.exposed, totalStrikes: st.totalStrikes, entryStrikes: st.entryStrikes, B: G.B, Q: site0.Q, P: site0.P };
+    const stats = { exposed: practice ? [] : r.exposed, daily: daily || undefined, totalStrikes: st.totalStrikes, entryStrikes: st.entryStrikes, B: G.B, Q: site0.Q, P: site0.P };
     if (practice) { stats.practice = true; stats.site = site0.n; return { ...base, quit: r.end === 'quit', stats, state: undefined }; }
     const score = Math.max(0, 1000 - st.totalStrikes * 10);
     if (r.end === 'quit') return { ...base, quit: true, stats, state };
@@ -115,5 +147,5 @@ async function run(ctx = {}) {
   }
 }
 
-export const CHAFIRA = { id: 'chafira', title: 'החפירה', kind: 'site', levels, card, run, needsPick, practiceSiteOf };
+export const CHAFIRA = { id: 'chafira', title: 'החפירה', kind: 'site', levels, card, run, needsPick, practiceSiteOf, FIRST0 };
 export default CHAFIRA;

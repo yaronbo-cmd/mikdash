@@ -80,8 +80,9 @@ export function createBase141(o = {}) {
   }
   // test pages: #osef #profile #shop #summary open their screen straight away
   const hashOpen = () => {
-    const m = typeof location !== 'undefined' && /#(osef|profile|shop|missions|summary141|menu141)\b/.exec(location.hash || ''); if (!m) return;
+    const m = typeof location !== 'undefined' && /#(osef|profile|shop|missions|summary141|menu141|home|bayit)\b/.exec(location.hash || ''); if (!m) return;
     if (m[1] === 'summary141') U.summary({ game: 'choma', id: 'choma2', title: 'חומת הענקים', stars: 3, pts: 1460, perfect: false, lv: 2, wins: 1, rows: [{ label: 'נדבכים שהונחו', value: '6' }] });
+    else if (m[1] === 'home' || m[1] === 'bayit') U.openHome();   // (#stage=1#home: the home at once, not waiting for the walk — the live page reported it never opened)
     else U.screen(m[1].replace('141', ''));
   };
   setTimeout(hashOpen, 1500);

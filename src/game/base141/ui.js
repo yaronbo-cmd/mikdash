@@ -22,7 +22,7 @@ const stars = (n) => '★'.repeat(n | 0) + '☆'.repeat(3 - (n | 0));
 const LV = ['', 'א', 'ב', 'ג'];
 /** a light tint of a rarity colour (the tile's gradient: the rarity seen from afar, round 1 of the review) */
 const tint = (hex, k = 0.62) => { const n = parseInt(String(hex).slice(1), 16), m = (c) => Math.round(c + (255 - c) * k); return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`; };
-const KIND = { look: 'מראה לכהן', tool: 'כלי עבודה', wear: 'בגד עבודה', title: 'תואר לכרטיס', pin: 'סיכה לכרטיס', frame: 'מסגרת לכרטיס' };
+const KIND = { mark: 'מזכרת מאולם המשחקים', look: 'מראה לכהן', tool: 'כלי עבודה', wear: 'בגד עבודה', title: 'תואר לכרטיס', pin: 'סיכה לכרטיס', frame: 'מסגרת לכרטיס' };
 /** the seal's run as five stones that light one by one (what counts is seen before he gets stuck) */
 const pips = (n, cls = '') => `<span class="b41-pips ${cls}">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 
@@ -210,7 +210,7 @@ export function createUI(H, B) {
     const head = s.querySelector('.b41-head');
     const tabs = document.createElement('div'); tabs.className = 'b41-tabs'; head.insertBefore(tabs, head.querySelector('.sp'));
     const TABS = [['look', 'הכהן'], ['wear', 'לבוש'], ['tool', 'כלים'], ['badge', 'אותות']];
-    const listOf = (t) => (t === 'look' ? C.LOOKS : t === 'wear' ? [...C.WEAR, ...C.EXCEL] : t === 'tool' ? C.TOOLS : C.BADGES);
+    const listOf = (t) => (t === 'look' ? C.LOOKS : t === 'wear' ? [...C.WEAR, ...C.EXCEL] : t === 'tool' ? C.TOOLS : [...C.BADGES, ...C.ULAM.filter((x) => B.owns(x.id) || x.kind !== 'mark' || x.ulam !== 'hall')]);
     const order = (arr) => { const own = arr.filter((x) => B.owns(x.id)), lock = arr.filter((x) => !B.owns(x.id)); return [...own, ...lock]; };
     function draw() {
       tabs.innerHTML = TABS.map(([k, n]) => `<button class="b41-btn b41-tab${tab === k ? ' on' : ''}" data-a="tab" data-k="${k}">${n}${(() => { const c = listOf(k).filter((x) => !B.owns(x.id) && x.seals && B.purse().seals >= x.seals).length; return c ? `<span class="b41-dot" style="top:-9px;left:-9px">${c}</span>` : listOf(k).some((x) => B.isNew(x.id)) ? '<span class="b41-dot" style="top:-7px;left:-7px;min-width:14px;height:14px"></span>' : ''; })()}</button>`).join('');
@@ -235,7 +235,8 @@ export function createUI(H, B) {
       if (it.kind !== 'title' && it.kind !== 'pin' && it.kind !== 'frame') st.set(B.lookNow(it.id));   // a preview: on the stage only (§4)
       let h = '';
       if (own) {
-        if (it.kind === 'frame') h = `<span class="b41-res">${B.b.own['frame-03'] && it.id !== 'frame-03' ? 'מוצגת המסגרת הגבוהה' : 'מוצגת בכרטיס'}</span>`;
+        if (it.kind === 'mark') h = `<span class="b41-res">באוסף שלך</span>`;
+        else if (it.kind === 'frame') h = `<span class="b41-res">${B.b.own['frame-03'] && it.id !== 'frame-03' ? 'מוצגת המסגרת הגבוהה' : 'מוצגת בכרטיס'}</span>`;
         else h = B.worn(it.id) ? `<button class="b41-btn g" data-a="wear" data-k="${it.id}">${it.kind === 'look' ? 'זה הכהן שלי' : 'לבוש עכשיו ✓'}</button>` : `<button class="b41-btn g" data-a="wear" data-k="${it.id}">${it.kind === 'look' ? 'בחר' : it.kind === 'tool' ? 'קח ביד' : it.kind === 'title' || it.kind === 'pin' ? 'הצג בכרטיס' : 'לבש'}</button>`;
         if ((it.kind === 'tool' || (it.kind === 'wear' && !it.excel))) h += `<button class="b41-btn" data-a="toshop" data-k="${it.id}">גימורים ›</button>`;
       } else if (it.seals) h = `<button class="b41-btn y" data-a="seal" data-k="${it.id}">${ICO.seal}${it.seals} חותמים</button>`;
@@ -408,8 +409,8 @@ export function createUI(H, B) {
       sync();
       const purse0 = B.purse(), d0 = purse0.dinars;
       const rec = B.record(o.game || '?', { pts: o.pts | 0, stars: o.stars | 0, lv: o.lv });
-      const sr = B.result({ id: o.id || o.game, k: o.game, lv: o.lv, stars: o.stars, lost: o.lost, loss: o.loss, perfect: o.perfect });
-      const allow = (o.stars | 0) > 0 ? B.workDone() : 0;
+      const sr = o.noWork ? {} : B.result({ id: o.id || o.game, k: o.game, lv: o.lv, stars: o.stars, lost: o.lost, loss: o.loss, perfect: o.perfect });
+      const allow = (o.stars | 0) > 0 && !o.noWork ? B.workDone() : 0;   // (o.noWork: the games hall, build 142 — not a building work: no allowance, no seal run)
       if (o.perfect) B.log(`משחקון מושלם: ${o.title || ''}`); else if ((o.stars | 0) > 0) B.log(`${o.title || 'משחקון'}: ${'★'.repeat(o.stars | 0)}`);
       if (o.lvUp) B.log(`עלית לרמה ${LV[o.lv]} ב${o.title || 'משחקון'}`);
       const fresh = (() => { sync(); return B.b.fresh.slice(); })();
@@ -440,7 +441,7 @@ export function createUI(H, B) {
       if (!rec.first && !rec.best) lines.push({ label: 'השיא שלך', value: fmt(rec.prev) });
       if (dGain > 0) lines.push({ label: allow ? `דינרים (וקצבת מתלמד ${allow})` : 'דינרים', value: `+${dGain}`, gold: true });
       else lines.push({ label: 'עד הדינר הבא', value: `${fmt(p1.toNext)} נק'` });
-      lines.push(sr.seal ? { label: 'חותם מופת!', value: '+1', gold: true }
+      if (!o.noWork) lines.push(sr.seal ? { label: 'חותם מופת!', value: '+1', gold: true }
         : sr.same ? { label: 'העבודה הזו כבר תרמה פעמיים לרצף. נסו עבודה אחרת כדי להמשיך!', html: pips(sr.run | 0) }
         : sr.capped ? { label: '3 חותמים היום, מקסימום! מחר עוד. השיאים והרמות ממשיכים לעלות', html: pips(5) }
         : { label: `רצף מופת (בלי נזק, ${sr.bar || 3}★)`, html: pips(sr.run | 0) });
@@ -453,7 +454,7 @@ export function createUI(H, B) {
       if (B.b.choice === 'p50') await choosePair(el);
       // the buttons
       const bt = el.querySelector('.btns');
-      bt.innerHTML = `${o.noNext ? '' : `<button class="b41-btn y big2" data-a="next">${esc(o.next || 'לעבודה הבאה')} ›</button>`}${o.noAgain ? '' : '<button class="b41-btn w" data-a="again">↻ נסה שוב</button>'}<button class="b41-btn sm" data-a="home">${ICO.home}חזור להר</button>`;
+      bt.innerHTML = `${o.noNext ? '' : `<button class="b41-btn y big2" data-a="next">${esc(o.next || 'לעבודה הבאה')} ›</button>`}${o.noAgain ? '' : '<button class="b41-btn w" data-a="again">↻ נסה שוב</button>'}<button class="b41-btn sm" data-a="home">${ICO.home}${esc(o.homeLabel || 'חזור להר')}</button>`;
       if ((o.stars | 0) >= 3 && !o.perfect) fireworks(el.querySelector('.res'), 16);   // (after the full-screen "מושלם!" the summary is about what I earned, not a second party)
       const choice = await new Promise((res) => wire(el, { again: () => res('again'), next: () => res('next'), home: () => res('home') }));
       st.dispose(); el.style.transition = 'opacity .18s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 200);

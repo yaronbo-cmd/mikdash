@@ -7,7 +7,7 @@
  *   BASE.purseBar(el, { compact })    → { update(), destroy() }   the resource bar (dinars, seals, Hebrew date) as a component, in any element
  *   BASE.summary(o)                   → Promise<'again' | 'next' | 'home'>   the end-of-minigame screen (Brawl Stars' end screen):
  *        o = { game: 'id', title, stars 0..3, pts, perfect, lv, lvFrac 0..1, best, rows: [{ label, value, gold? }], next: 'label',
- *              noAgain?, noNext? }   (rows: the game's own lines under the result; the base adds the dinars, the seal run and any unlock)
+ *              noAgain?, noNext?, noWork? (not a building work: no allowance, no seal run — the games hall), homeLabel? (the third button) }   (rows: the game's own lines under the result; the base adds the dinars, the seal run and any unlock)
  *   BASE.grantItem(id, why)           → boolean   a collection id (catalog.js) given now; the unlock ceremony plays on the next summary
  *   BASE.homeSlot(key, { label, icon, side: 'left' | 'right', badge?: () => n, onTap })   a button on the home screen (e.g. key 'games')
  *   BASE.openHome() · BASE.closeHome() · BASE.isHomeOpen()

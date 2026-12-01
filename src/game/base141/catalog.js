@@ -28,7 +28,7 @@ export const GAMES = Object.freeze([
 export const PROFS = Object.freeze({ plan: 'תכנון', hatziva: 'חציבה', hovala: 'הובלה', binya: 'בנייה' });
 
 /* ── the looks: one young kohen, the same skeleton and the same animations; only the face's colours and the hair change (§3) ── */
-const SKIN = { light: '#F2C4A0', olive: '#D9A77E', tan: '#C08A5E', deep: '#9A6A44' };
+const SKIN = { light: '#FAD9BC', olive: '#EDC29C', tan: '#DDAA7E', deep: '#BC875E' };
 const HAIR = { black: '#1E1712', dark: '#3A2618', brown: '#6A4426', auburn: '#8E3E1E', gold: '#9A6A2A' };
 const L = (id, n, skin, hair, style, open, how, extra = {}) => Object.freeze({ id, kind: 'look', n, skin: SKIN[skin], hair: HAIR[hair], style, rarity: open ? 'basic' : extra.rarity || 'heseg', open, how, ...extra });
 export const LOOKS = Object.freeze([

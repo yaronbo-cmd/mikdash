@@ -10,6 +10,8 @@ import { playMigdal, artFor } from './view.js';
 
 const GRADE_OK = new Set(['ok', 'good', 'perfect']);
 const titleOf = (n) => `שלב ${n}`;
+/** ── u143 review 2 ── the seen id of the support bar's legend (shown once ever, the first time a stone is dragged) */
+export const SUPPORT_SEEN = 'migdal:support';
 let lastSeen = [];   // (the hall's levels(ctx) call carries G.ulam.seen; run gets no ctx.ulam — kept from there)
 
 export const CARDS = {
@@ -56,7 +58,8 @@ export const MIGDAL = {
       if (!L) return base;
       const seen = ctx.seen || (ctx.ulam && ctx.ulam.seen) || lastSeen;
       const cards = cardsFor(L, seen);
-      const r = await playMigdal({ root, def: L, title: `${titleOf(n)} · ${MODE_HE[L.mode]}`, intro: goalText(L), cards, sfx: safe(sfx), haptic: safe(haptic) });
+      const legend = !(Array.isArray(seen) && seen.includes(SUPPORT_SEEN));   // ── u143 review 2 ── the support bar's legend, once ever
+      const r = await playMigdal({ root, def: L, title: `${titleOf(n)} · ${MODE_HE[L.mode]}`, intro: goalText(L), cards, legend, sfx: safe(sfx), haptic: safe(haptic) });
       const g = r.game;
       for (const s of r.shown) if (!lastSeen.includes(s)) lastSeen.push(s);
       const stats = { ...g.stats(), seen: r.shown };

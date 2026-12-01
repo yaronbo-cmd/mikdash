@@ -15,6 +15,8 @@ import { tasksOf, archiveKeys, addDays, dayIndex, dateHe, weekday, inArchive, IC
 
 const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים' };
 const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
+// ── u143 review 2 ── the hall card's rows on a narrow screen (640 wide): one word a game, so no row is cut with "…"
+const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל' };
 const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'] };
 const WD = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 const okMod = (m) => !!(m && typeof m.run === 'function' && typeof m.levels === 'function');
@@ -52,7 +54,7 @@ export function dailyCard(ctx = {}) {
   const u = ctx.ulam || {}, key = todayOf(ctx), done = doneOf(u, key);
   const steps = tasksOf(key, has(ctx.reg));
   const box = el('div', 'd-card', `<div class="d-chead">${DAILY_ART}<span class="d-cdate">${esc(dateHe(key))}</span></div>
-    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}">${gic(s.game)}<span><b>${esc(GAME_HE[s.game])}</b> · ${esc(lvLabel(s.game, s.level))}</span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
+    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}">${gic(s.game)}<span><b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b> · ${esc(lvLabel(s.game, s.level))}</span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
     <div class="d-cfoot">${stars(done)}<small>${done >= 3 ? 'הושלם היום!' : `${done} מתוך 3`}</small></div>`);
   host.appendChild(box);
   return { destroy() { box.remove(); } };
@@ -191,9 +193,17 @@ function countDaysLocal(u, today) {
 export function stepIntro(root, o) {
   dailyCss();
   const b = el('div', 'd-intro' + (o.archive ? ' arch' : ''), `<b>${o.archive ? `ארכיון · ${esc(dateHe(o.key))}` : 'אתגר היום'} · ${esc(o.task.tier)} · שלב ${o.step + 1} מתוך 3</b><span>${esc(o.title)} · ${esc(o.label)} · צריך: <b>${esc(o.need)}</b></span><small>נספר לאתגר היום${o.taste ? ' · <em>טעימה</em>' : ''}</small>`);
+  // ── u143 review 2 ── the line is shown BEFORE the inner game starts (o.hold ms, over a dim backdrop, centred) and is gone when the
+  // game appears, so it never overlaps the game's own start card; `ready` resolves when the game may start
+  if (o.hold > 0) {
+    const bg = el('div', 'd-prebg'); root.appendChild(bg); b.classList.add('pre'); root.appendChild(b);
+    let t1 = 0, t2 = 0;
+    const ready = new Promise((res) => { t1 = setTimeout(() => { b.classList.add('out'); bg.classList.add('out'); }, Math.max(0, o.hold - 260)); t2 = setTimeout(() => { b.remove(); bg.remove(); res(); }, o.hold); });
+    return { ready, destroy() { clearTimeout(t1); clearTimeout(t2); b.remove(); bg.remove(); } };
+  }
   root.appendChild(b);
   const t1 = setTimeout(() => b.classList.add('out'), REDUCED ? 2500 : 4200);
-  return { destroy() { clearTimeout(t1); b.remove(); } };
+  return { ready: Promise.resolve(), destroy() { clearTimeout(t1); b.remove(); } };
 }
 /** the step's verdict: a full card over the run's root → Promise (resolved by "המשך") */
 export function stepResult(root, o) {
@@ -251,6 +261,8 @@ export function dailyCss() {
 .u142 .d-crows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(3px*var(--k))}
 .u142 .d-crows li{display:flex;align-items:center;gap:calc(5px*var(--k));padding:calc(2px*var(--k)) calc(5px*var(--k));border-radius:9px;background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(233,216,180,.95));color:#2A1A08;font-size:max(13px,calc(12px*var(--k)));line-height:1.15;box-shadow:0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-crows li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u142 .d-crows .d-cshort{display:none}
+@media (max-width:760px){.u142 .d-crows .d-cfull{display:none}.u142 .d-crows .d-cshort{display:inline}}
 .u142 .d-crows li.is-lock{opacity:.72}.u142 .d-crows li.is-done{background:linear-gradient(180deg,#E9FFD8,#B8E89A)}
 .u142 .d-crows li.is-next{box-shadow:0 0 0 2px #FFD45A,0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-cst{flex:none;font-style:normal;font-weight:900;font-size:calc(13px*var(--k));display:grid;place-items:center;width:calc(18px*var(--k))}
@@ -313,6 +325,11 @@ export function dailyCss() {
   font-size:clamp(11px,3.4vh,15px);transition:opacity .6s,transform .6s;animation:d-introin .45s cubic-bezier(.2,1.4,.4,1)}
 .d-intro b{color:#FFE58A}.d-intro small{opacity:.9}.d-intro em{font-style:normal;padding:0 6px;border-radius:6px;background:#B58AF0}
 .d-intro.out{opacity:0;transform:translateX(-50%) translateY(12px)}
+.d-prebg{position:absolute;inset:0;z-index:39;background:radial-gradient(ellipse at 50% 50%,#3C285A,#100A1C);transition:opacity .26s}
+.d-prebg.out{opacity:0}
+.d-intro.pre{top:50%;bottom:auto;transform:translate(-50%,-50%) scale(1.15);padding:10px 22px;animation:d-prein .35s cubic-bezier(.2,1.4,.4,1)}
+.d-intro.pre.out{opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .26s,transform .26s}
+@keyframes d-prein{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
 @keyframes d-introin{from{opacity:0;transform:translateX(-50%) translateY(20px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
 .u142.d-res{z-index:60;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,rgba(60,30,100,.78),rgba(10,6,18,.9)),#140A24}   /* ── u143 integ ── opaque: the hall steps aside during a run, so a see-through verdict showed the base's home under it */
 .u142.d-res .d-rbox{display:flex;flex-direction:column;align-items:center;gap:calc(6px*var(--k));padding:calc(14px*var(--k)) calc(28px*var(--k));text-align:center;animation:u-pop .45s;max-width:92vw}

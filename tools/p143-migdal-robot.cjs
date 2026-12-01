@@ -26,8 +26,9 @@ async function bundle() {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function play(browser, file, { name, level, vw, vh, seen = '', quitAfter = 0, maxStones = 60, shotEvery = [] }) {
-  const page = await browser.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: 1 });
+async function play(browser, file, { name, level, vw, vh, seen = '', quitAfter = 0, maxStones = 60, shotEvery = [], legend = false, dsf = 1 }) {
+  const page = await browser.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: dsf });
+  const legLog = [];   // ── u143 review 2 ── the support legend: seen after the first drag, gone after 3 stones
   const errors = []; page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(m.text()); });
   await page.goto('file://' + file + `?level=${level}&bot=3${seen ? '&seen=' + seen : ''}`); await sleep(700);
   const shot = async (tag) => page.screenshot({ path: path.join(OUT, 'shots', `${name}-${tag}.png`) });
@@ -80,6 +81,20 @@ async function play(browser, file, { name, level, vw, vh, seen = '', quitAfter =
     }
     const got = await page.evaluate(() => { const h = document.getElementById('root').__migdal.game.hang; return h && { left: h.left, rot: h.rot }; });
     if (!got || got.left !== m.left) errors.push(`stone ${stones + 1}: the drag put it at ${got && got.left}, the bot wanted ${m.left}`);
+    if (legend && stones === 0) {
+      await sleep(3300); await shot('legend');
+      const lg = await page.evaluate(() => document.getElementById('root').__migdal.legend());
+      const hb = await page.evaluate(() => { const z = document.getElementById('root').__migdal, g = z.game, h = g.hang, gh = h && g.ghost(h.key, h.rot, h.left, h.cell); const xs = gh && gh.cols && gh.cols.length ? gh.cols.map((c) => c.x0) : [h.left]; return h && { lo: z.screenX(Math.min(h.left, ...xs)), hi: z.screenX(Math.max(...xs) + h.cell / 2), L: z.layout() }; });
+      legLog.push({ at: 0, ...lg, hang: hb && { lo: hb.lo, hi: hb.hi }, drop: hb && hb.L.drop, PW: hb && hb.L.PW, RW: hb && hb.L.RW, W: hb && hb.L.W });
+      if (!lg || !lg.on || lg.gone || !lg.box) errors.push('legend: not showing after the first drag');
+      else {
+        const b = lg.box, d = hb.L.drop, over = (x0, x1) => b.x < x1 && b.x + b.w > x0;
+        if (over(hb.lo, hb.hi)) errors.push('legend: over the stone/shadow columns');
+        if (b.x < hb.L.PW || b.x + b.w > hb.L.W - hb.L.RW) errors.push('legend: outside the field');
+        if (b.x < d.x + d.w / 2 && b.x + b.w > d.x - d.w / 2 && b.y < d.y + d.h / 2 && b.y + b.h > d.y - d.h / 2) errors.push('legend: over the drop button');
+      }
+    }
+    if (legend && stones === 3) { const lg = await page.evaluate(() => document.getElementById('root').__migdal.legend()); legLog.push({ at: 3, ...lg }); if (!lg || !lg.gone) errors.push('legend: still there after 3 stones'); }
     if (shotEvery.includes(stones)) { await sleep(60); await shot(`2-aim${shotN++}`); }
     await page.mouse.click(L.drop.x, L.drop.y); stones++;
     log.push(`${m.rot}/${m.left}`);
@@ -100,14 +115,16 @@ async function play(browser, file, { name, level, vw, vh, seen = '', quitAfter =
   const sfx = await page.evaluate(() => [...new Set(window.__sfx)]);
   const rootEmpty = await page.evaluate(() => document.getElementById('root').children.length === 0);
   await page.close();
-  return { name, level, stones, turns, drags, helps, cards, sizes, result: result && { grade: result.grade, quit: result.quit, score: result.score, stats: result.stats }, rootEmpty, sfx, errors };
+  if (legend && !(result && result.stats && Array.isArray(result.stats.seen) && result.stats.seen.includes('migdal:support'))) errors.push('legend: migdal:support not in stats.seen');
+  return { name, level, legLog: legend ? legLog : undefined, stones, turns, drags, helps, cards, sizes, result: result && { grade: result.grade, quit: result.quit, score: result.score, stats: result.stats }, rootEmpty, sfx, errors };
 }
 
 (async () => {
   const file = await bundle();
   const browser = await chromium.launch();
   const runs = [
-    { name: 'L01-844', level: 1, vw: 844, vh: 390, shotEvery: [0, 3] },
+    { name: 'L01-844', level: 1, vw: 844, vh: 390, shotEvery: [0, 3], legend: true, dsf: 2 },
+    { name: 'L01-640', level: 1, vw: 640, vh: 360, shotEvery: [0, 3], legend: true, dsf: 2 },   // ── u143 review 2 ── the legend at 640
     { name: 'L14-1280', level: 14, vw: 1280, vh: 720, seen: 'migdal:survival', shotEvery: [5] },
     { name: 'L23-844', level: 23, vw: 844, vh: 390, seen: 'all', shotEvery: [2, 5] },
     { name: 'L22-640', level: 22, vw: 640, vh: 360, seen: 'all', quitAfter: 6, shotEvery: [1, 4] },

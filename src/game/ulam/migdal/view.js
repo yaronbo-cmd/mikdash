@@ -107,7 +107,7 @@ function artFor(px) {
   };
 }
 
-export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx = () => {}, haptic = () => {} }) {
+export function playMigdal({ root, def, title = '', intro = '', cards = [], legend = false, sfx = () => {}, haptic = () => {} }) {
   return new Promise((resolve) => {
     const game = makeGame(def), mode = def.mode;
     const wrap = document.createElement('div'); wrap.className = 'mg-wrap';
@@ -130,6 +130,11 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     const P = [], banners = [], floaters = [], ghosts = [], glow = new Map();
     let rays = 0, flash = -1e9, perfectFx = null, lastTop = 0;
     const shown = [];
+    // ── u143 review 2 ── the support bar's legend: the first time the bar is seen (the first stone that is dragged), three chips beside
+    // the shadow — green ✓ "נתמך", gold "קרוב לקצה", orange ! "באוויר" — pointing at the bar; gone after 3 stones placed or a tap on
+    // it; remembered as seen 'migdal:support' (the hall's G.ulam.seen) and never shown again
+    const leg = legend ? { on: false, gone: false, t0: 0, t1: 0, used0: 0, box: null } : null;
+    let introEnd = 0;
 
     function layout() {
       const r = root.getBoundingClientRect();
@@ -414,6 +419,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
         g.shadowColor = C[1]; g.shadowBlur = 6; outline(gr); g.setLineDash([]); g.shadowBlur = 0;
         supportBar(gh, h, st, t);
         hazHints(gr, gh, h, st, t);
+        if (leg) legendOf(gr, gh, h, st, t);
         if (st.k === 'tip') {
           const cx = X(gh.com.x), cy = Y(gh.com.y), rr = Math.max(9, cellPx * 0.42);
           g.fillStyle = '#FF7A1A'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2); g.fill(); g.stroke();
@@ -450,7 +456,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       g.fillStyle = 'rgba(30,16,4,0.55)'; g.beginPath(); g.roundRect(X(gh.cols[0].x0) - 2, y0 - 2, (gh.cols[gh.cols.length - 1].x0 + half - gh.cols[0].x0) * s + 4, bh + 4, (bh + 4) / 2); g.fill();
       for (const c of gh.cols) {
         const x = X(c.x0) + 1, w = half * s - 2;
-        g.fillStyle = c.sup ? lin(g, 0, y0, 0, y0 + bh, [[0, '#FFF1A8'], [0.5, '#FFC83A'], [1, '#B8780A']]) : lin(g, 0, y0, 0, y0 + bh, [[0, '#FF9A8A'], [0.5, '#E8402A'], [1, '#8A1A0A']]);
+        g.fillStyle = c.sup ? lin(g, 0, y0, 0, y0 + bh, [[0, '#C8FFC0'], [0.5, '#4FD65E'], [1, '#1E7A2A']]) : lin(g, 0, y0, 0, y0 + bh, [[0, '#FF9A8A'], [0.5, '#E8402A'], [1, '#8A1A0A']]);
         g.beginPath(); g.roundRect(x, y0, w, bh, Math.min(3, bh / 2)); g.fill();
       }
       // the centre of mass on the bar: a plumb line with a bob (white when it is over the gold, orange when not)
@@ -460,6 +466,52 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       g.fillStyle = col; g.strokeStyle = 'rgba(30,16,4,0.9)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, y0 + bh + 3 + r0, r0, 0, Math.PI * 2); g.fill(); g.stroke();
       g.restore();
     }
+    /** ── u143 review 2 ── the legend chips beside the shadow (see `leg`): the side with more room in the field, centred on the bar,
+     *  kept inside the field (clear of the goal board, the queue and the buttons), a dashed pointer to the bar's near end */
+    function legendOf(gr, gh, h, st, t) {
+      if (!leg.on || !gh.cols || !gh.cols.length) { if (leg) leg.box = null; return; }
+      if (!leg.gone && game.used >= leg.used0 + 3) legGone();
+      const tt = now();
+      if (tt < leg.t0) { leg.box = null; return; }
+      const a = leg.gone ? 1 - Math.min(1, (tt - leg.t1) / 300) : Math.min(1, (tt - leg.t0) / 250);
+      if (a <= 0) { leg.box = null; return; }
+      let minX = Infinity, maxX = -Infinity;
+      for (const r of gr) { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x + r.w); }
+      const o = orient(h.key, h.rot); minX = Math.min(minX, h.left); maxX = Math.max(maxX, h.left + o.w * h.cell);   // (clear of the stone too)
+      const fs = Math.round(Math.max(13, Math.min(15, H * 0.038))), ch = fs + 12, gap = 4, totalH = ch * 3 + gap * 2;
+      const items = [['good', '✓', 'נתמך', '#2FB53F'], ['edge', '', 'קרוב לקצה', '#E8B21E'], ['tip', '!', 'באוויר', '#FF6A1A']];
+      g.save(); g.font = `800 ${fs}px ${FONT}`;
+      const cw = Math.ceil(Math.max(...items.map((it) => g.measureText(it[2]).width))) + ch + 16;
+      const half = h.cell / 2, barY = Y(gh.bottom) + 3 + Math.max(6, cellPx * 0.28) / 2;
+      const hazR = (h.haz.slip || h.haz.heavy || st.windOn) ? Math.max(11, Math.min(16, cellPx * 0.6)) * 2 + 10 : 0;
+      const lRoom = X(minX) - PW, rRoom = (W - RW) - X(maxX) - hazR;
+      const left = lRoom >= rRoom;
+      let x = left ? X(minX) - 16 - cw : X(maxX) + hazR + 16;
+      x = Math.max(PW + 4, Math.min(W - RW - 4 - cw, x));
+      const yMax = Math.min(H - 8, dropTop() - 6) - totalH;
+      const y = Math.max(TOPM + 4, Math.min(yMax, barY - totalH / 2));
+      leg.box = { x, y, w: cw, h: totalH };
+      g.globalAlpha = a;
+      // the pointer: from the chips' inner edge to the bar's near end
+      const bx = left ? X(gh.cols[0].x0) - 3 : X(gh.cols[gh.cols.length - 1].x0 + half) + 3, sx = left ? x + cw : x;
+      g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 2; g.setLineDash([3, 3]);
+      g.beginPath(); g.moveTo(sx, y + totalH / 2); g.lineTo(bx, barY); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, barY, 3, 0, Math.PI * 2); g.fill();
+      items.forEach(([k, ic, word, col], i) => {
+        const cy = y + i * (ch + gap);
+        g.fillStyle = 'rgba(30,18,8,0.86)'; g.strokeStyle = col; g.lineWidth = 2;
+        g.beginPath(); g.roundRect(x, cy, cw, ch, ch / 2); g.fill(); g.stroke();
+        // the icon: a coloured disc at the chip's right (RTL: the icon first), with ✓ / ! (gold: a half-filled disc, "almost")
+        const ix = x + cw - ch / 2, iy = cy + ch / 2, ir = ch / 2 - 4;
+        g.fillStyle = col; g.beginPath(); g.arc(ix, iy, ir, 0, Math.PI * 2); g.fill();
+        if (k === 'edge') { g.fillStyle = 'rgba(30,18,8,0.86)'; g.beginPath(); g.arc(ix, iy, ir - 2, -Math.PI / 2, Math.PI / 2); g.fill(); }
+        else { g.fillStyle = '#fff'; g.font = `900 ${Math.round(ir * 1.5)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ic, ix, iy + 1); }
+        g.fillStyle = '#FFF6E0'; g.font = `800 ${fs}px ${FONT}`; g.textAlign = 'right'; g.textBaseline = 'middle';
+        g.fillText(word, x + cw - ch - 4, iy + 1);
+      });
+      g.restore();
+    }
+    function dropTop() { try { const r = dropBtn.getBoundingClientRect(), q = cv.getBoundingClientRect(); return (r.left - q.left) < W - RW - 4 ? r.top - q.top : H; } catch (e) { return H; } }
     /** small signs on the shadow: a slippery stone slides (⇆ on a shine), a heavy one presses (a weight ↓), the wind at that height pushes (→) */
     function hazHints(gr, gh, h, st, t) {
       const signs = [];
@@ -589,9 +641,11 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     function onDown(e) {
       if (paused || over) return;
       const p = pt(e);
+      const onLeg = !!(leg && leg.on && !leg.gone && leg.box && p.x >= leg.box.x && p.x <= leg.box.x + leg.box.w && p.y >= leg.box.y && p.y <= leg.box.y + leg.box.h);   // (a tap there closes it; a drag still moves the stone)
+      if (leg && !leg.on && !leg.gone && game.hang) { leg.on = true; leg.t0 = Math.max(now(), introEnd); leg.used0 = game.used; if (!shown.includes('migdal:support')) shown.push('migdal:support'); }
       // ── u143 review 1 (T3) ── the drag is relative (the stone keeps its offset from the finger) and may start anywhere on the canvas
       // (the buttons are their own elements), so the finger never has to cover the stone or its shadow; a tap turns only in the field
-      pd = { id: e.pointerId, x0: p.x, y0: p.y, t0: now(), left0: game.hang ? game.hang.left : null, i: game.hang ? game.hang.i : 0, moved: 0, dropped: false, shifted: false, field: fieldHit(p) };
+      pd = { id: e.pointerId, x0: p.x, y0: p.y, t0: now(), left0: game.hang ? game.hang.left : null, i: game.hang ? game.hang.i : 0, moved: 0, dropped: false, shifted: false, field: fieldHit(p), onLeg };
       try { cv.setPointerCapture(e.pointerId); } catch (er) { /* synthetic */ }
       e.preventDefault();
     }
@@ -611,9 +665,11 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
     function onUp(e) {
       if (!pd || e.pointerId !== pd.id) return;
       const q = pd; pd = null;
+      if (q.onLeg && !q.dropped && !q.shifted && q.moved <= 10) { legGone(); sfx('ui'); return; }   // (── u143 review 2 ── a tap on the legend)
       if (!q.dropped && !q.shifted && q.moved <= 10 && q.field) doTurn();   // a tap turns (a drag that moved the stone never does)
     }
     const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    function legGone() { if (leg && !leg.gone) { leg.gone = true; leg.t1 = now(); } }
     function doTurn() {
       if (paused || over || !game.hang || def.noTurn) return;   // (── u143 review 1 (T6) ── level 1: a tap does nothing)
       if (game.hang.haz.lock || game.hang.key === 'O') { rotBtn.classList.remove('blink'); void rotBtn.offsetWidth; rotBtn.classList.add('blink'); sfx('no'); haptic(8); return; }
@@ -938,6 +994,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       const size = Math.max(16, Math.min(24, H * 0.05));
       const y = Math.max(TOPM + size, Math.min(top - size * 1.4, (hb + top) / 2));
       banner(intro, { size, dur: 2600, y, pill: true, col: [[0, '#FFFFFF'], [1, '#FFE7A8']] });
+      introEnd = now() + 2700;   // (── u143 review 2 ── the legend waits for the intro line to go)
     }
     raf = requestAnimationFrame(frame);
     // the robot's window into the screen (positions in CSS px relative to the root)
@@ -947,6 +1004,8 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], sfx 
       /** where a stone's box left edge is on the screen, for a drag */
       screenX: (x) => X(x), screenY: (y) => Y(y),
       get over() { return over; }, get paused() { return paused; },
+      /** ── u143 review 2 ── the support legend's state (null when this run has none) */
+      legend: () => leg && { on: leg.on, gone: leg.gone, box: leg.box && { ...leg.box } },
     };
     function box(b) { const r = b.getBoundingClientRect(), q = root.getBoundingClientRect(); return { x: r.left - q.left + r.width / 2, y: r.top - q.top + r.height / 2, w: r.width, h: r.height }; }
   });

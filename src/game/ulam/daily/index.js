@@ -20,6 +20,8 @@ import { dailyCard, dailyScreen, stepIntro, stepResult, noteDailyProgress } from
 export const GRADES = ['fail', 'ok', 'good', 'perfect'];
 export const gi = (g) => Math.max(0, GRADES.indexOf(g));
 export const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים' };
+/** ── u143 review 2 ── the step's line is shown this long BEFORE the inner game (so it never covers the game's start card) */
+const INTRO_HOLD = 1500;
 export const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
 const okMod = (m) => !!(m && typeof m.run === 'function' && typeof m.levels === 'function');
 
@@ -136,8 +138,9 @@ export const DAILY = {
       inner.style.cssText = 'position:absolute;inset:0';
       root.appendChild(inner);
       const archive = o.today != null && +o.today !== key;   // ── u143 review 1 (D2) ── an archive day says so over the game too
-      const banner = stepIntro(root, { key, archive, step, task: T, taste, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need] });
+      const banner = stepIntro(root, { hold: INTRO_HOLD, key, archive, step, task: T, taste, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need] });
       let r = null;
+      try { await banner.ready; } catch (e) { /* */ }
       try {
         r = await mod.run({ root: inner, level: T.level, seed: key, sfx, haptic, runId: `${runId}:${step}`, rank: o.rank, daily: true, seen: o.seen });
       } catch (e) { r = null; }

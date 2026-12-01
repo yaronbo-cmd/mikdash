@@ -60,3 +60,17 @@ test('T4: the gold "קו המושלם" of every puzzle level lies 0.5–2 cells 
   assert.equal(P.length, 10);
   for (const L of P) { const pl = perfectLine(L); assert.ok(pl >= L.L - 2 && pl <= L.L - 0.5, `level ${L.n}: ${pl}`); }
 });
+// ── u143 review 2 ── the support legend (once ever, seen id migdal:support), the short card rows at 640, the step line before the game
+test('review 2: the support legend is once ever (migdal:support), the 640 card rows use one word a game, the step line comes before the game', async () => {
+  const { SUPPORT_SEEN } = await import('../src/game/ulam/migdal/index.js');
+  assert.equal(SUPPORT_SEEN, 'migdal:support');
+  const mi = fs.readFileSync(new URL('../src/game/ulam/migdal/index.js', import.meta.url), 'utf8');
+  assert.match(mi, /const legend = !\(Array\.isArray\(seen\) && seen\.includes\(SUPPORT_SEEN\)\)/);
+  const mv = fs.readFileSync(new URL('../src/game/ulam/migdal/view.js', import.meta.url), 'utf8');
+  for (const w of ["'נתמך'", "'קרוב לקצה'", "'באוויר'"]) assert.ok(mv.includes(w), w);
+  assert.match(mv, /game\.used >= leg\.used0 \+ 3/);
+  const dv = fs.readFileSync(new URL('../src/game/ulam/daily/view.js', import.meta.url), 'utf8');
+  assert.match(dv, /@media \(max-width:760px\)\{\.u142 \.d-crows \.d-cfull\{display:none\}/);
+  const di = fs.readFileSync(new URL('../src/game/ulam/daily/index.js', import.meta.url), 'utf8');
+  assert.match(di, /await banner\.ready;[\s\S]{0,80}r = await mod\.run\(/);
+});

@@ -3,7 +3,7 @@
 const L = require('./p142-integ-lib.cjs');
 module.exports = async (o) => {
   const { pg, shot, log, wait, click } = o;
-  const hall = async () => { if (!(await pg.$('.u142 .u-hall'))) { await pg.evaluate(() => window.__ULAM.open()); } await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(700); };
+  const hall = async () => { if (!(await pg.$('.u142 .u-hall'))) { await pg.evaluate(() => { window.__ULAM.open(); }); } await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(700); };
   async function playOne(tag, { dumb = false, quitAfter = 0, max = 400 } = {}) {
     await pg.waitForFunction(() => { const r = document.querySelector('.u142-run'); return r && r.__gazit; }, null, { timeout: 20000 });
     await wait(900);

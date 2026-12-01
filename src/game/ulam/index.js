@@ -98,7 +98,7 @@ export function closeHall() {
   hallTop = null; if (bg) bg.destroy(); bg = null;
   root.remove(); root = null; removeEventListener('resize', onResize);
   B.hold(false);
-  if (direct || /^#(ulam|otzar|gazit|chevel|chafira)\d*$/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ } }
+  if (direct || HASH.test(location.hash)) { try { const rest = location.hash.replace(HASH, ''); history.replaceState(null, '', location.pathname + location.search + (rest && rest !== '#' ? rest : '')); } catch (e) { /* */ } }
   direct = null;
 }
 /** the card grows to full screen (0.3 s), then the game's screen */
@@ -181,7 +181,7 @@ export async function play(id, level) {
   return r;
 }
 
-const HASH = /^#(ulam|otzar|gazit|chevel|chafira)(\d*)$/;
+const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira)(\d*)$/;   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
 function fromHash() {
   const m = HASH.exec(location.hash || ''); if (!m) return false;
   if (running) return false;   // (a run is on: the link waits; the game owns the screen)

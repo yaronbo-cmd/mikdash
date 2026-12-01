@@ -1,6 +1,6 @@
 // ── u142 ── the fallback path (the base NOT up: a fresh save on '#ulam', before the director starts): the hall's own purse and its own
 // end chain; the locks at 0 crowns (chevel 100, chafira 200); a direct link (#chevel1) opens a locked game.
-//   W=1280 H=720 node tools/probe138.cjs dist/temple3d.html OUT '#ulam' tools/p142-integ-fallback.cjs
+//   W=1280 H=720 node tools/probe138.cjs dist/temple3d.html OUT '?h109=0#ulam' tools/p142-integ-fallback.cjs   (h109=0: no director, so the base never comes up)
 const path = require('path');
 const L = require('./p142-integ-lib.cjs');
 module.exports = async ({ pg, shot, log, wait, errs }) => {

@@ -26,10 +26,10 @@ export async function playChain(o) {
   if (B.baseUp()) {
     // the hall's own full-screen moments still play first: "מושלם!" (§1.3 step 1) and "שיא חדש!" (§2.1); then the base's summary
     if (grade === 'perfect' || rc.newRecord) await celebrate(o, rc, grade);
-    const rows = [];   // (the base escapes its values: a left-to-right isolate keeps "110 / 200" from reading "200 / 110" in RTL)
+    const rows = [];   // ("110 מתוך 200": in the base's RTL line "110 / 200" read "200 / 110")
     if (rc.afterSix) rows.push({ label: 'קיבלת את כל הפרסים של היום. ממשיכים לשיא!', value: o.best || '', gold: true });
     rows.push({ label: 'כתרים', value: rc.crowns ? `+${rc.crowns} · ${RANKS[o.after.rank].he} ${o.after.crowns}` : `${RANKS[o.after.rank].he} ${o.after.crowns}`, gold: !!rc.crowns });
-    rows.push({ label: 'דרך הכתרים', value: `\u2066${fmt(o.after.road)} / ${fmt(o.roadNext.next)}\u2069${rc.road && rc.road.reached && rc.road.reached.length ? ' · פרס מחכה לך' : ''}`, gold: !!(rc.road && rc.road.reached && rc.road.reached.length) });
+    rows.push({ label: 'דרך הכתרים', value: `${fmt(o.after.road)} מתוך ${fmt(o.roadNext.next)}${rc.road && rc.road.reached && rc.road.reached.length ? ' · פרס מחכה לך' : ''}`, gold: !!(rc.road && rc.road.reached && rc.road.reached.length) });
     if (o.before.rank !== o.after.rank) rows.push({ label: `עלית ל${RANKS[o.after.rank].he}!`, value: '⬆', gold: true });
     if (rc.crown && rc.crown.atara) rows.push({ label: 'עטרה! המונה מתחיל מחדש', value: `×${o.after.atara}`, gold: true });
     if (rc.newRecord) rows.push({ label: 'שיא חדש!', value: fmt(rc.record), gold: true });

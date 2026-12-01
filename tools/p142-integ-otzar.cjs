@@ -3,7 +3,7 @@
 const L = require('./p142-integ-lib.cjs');
 module.exports = async (o) => {
   const { pg, shot, log, wait, click } = o;
-  if (!(await pg.$('.u142 .u-hall'))) await pg.evaluate(() => window.__ULAM.open());
+  if (!(await pg.$('.u142 .u-hall'))) await pg.evaluate(() => { window.__ULAM.open(); });
   await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(800);
   await click('.u142 .u-card.g-otzar', 'otzar card'); await wait(800); await shot('otzar-map');
   async function board(tag, lv) {

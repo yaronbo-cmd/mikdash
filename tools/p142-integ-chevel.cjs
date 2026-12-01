@@ -5,7 +5,7 @@ module.exports = async (o) => {
   const { pg, shot, log, wait, click, box } = o;
   const CAP = +(process.env.CHEVEL_CAP || 70);
   const vp = pg.viewportSize();
-  if (!(await pg.$('.u142 .u-hall'))) await pg.evaluate(() => window.__ULAM.open());
+  if (!(await pg.$('.u142 .u-hall'))) await pg.evaluate(() => { window.__ULAM.open(); });
   await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(800);
   log('chevel card open:', !!(await pg.$('.u142 .u-card.g-chevel.open')), 'chafira card locked:', !!(await pg.$('.u142 .u-card.g-chafira.locked')), 'road', (await L.snap(pg)).u.bniya);
   await click('.u142 .u-card.g-chevel', 'chevel card'); await wait(700); await shot('chevel-screen');

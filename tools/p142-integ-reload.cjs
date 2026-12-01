@@ -2,8 +2,9 @@
 // does not come back and nothing is paid twice (G.ulam and the points after the reload = what was saved before it)
 module.exports = async (o) => {
   const { pg, shot, log, wait, click } = o;
-  if (!(await pg.$('.u142 .u-hall'))) await pg.evaluate(() => window.__ULAM.open());
-  await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(600);
+  if (!(await pg.$('.u142 .u-hall'))) await pg.evaluate(() => { window.__ULAM.open(); });
+  await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(1500);
+  if (await pg.$('.u-cere')) { await shot('reload-bniya-ceremony'); await click('.u-cere [data-u=collect]', 'collect'); await wait(800); }
   await pg.evaluate(() => { location.hash = '#gazit3'; }); await wait(2500);
   await click('.u142 .u-side [data-u=play]', 'play');
   await pg.waitForFunction(() => { const r = document.querySelector('.u142-run'); return r && r.__gazit; }, null, { timeout: 20000 }); await wait(800);
@@ -12,7 +13,7 @@ module.exports = async (o) => {
     if (!m) break;
     await pg.mouse.move(m.from.x, m.from.y); await pg.mouse.down(); await pg.mouse.move(m.to.x, m.to.y, { steps: 8 }); await pg.mouse.up(); await wait(250);
   }
-  for (let i = 0; i < 200 && !(await pg.$('.b41-sumL, .u142 .u-chain:not(.u-cele)')); i++) await wait(150);
+  for (let i = 0; i < 400 && !(await pg.$('.b41-sumL .btns button, .u142 .u-cfoot.on')); i++) await wait(150);
   await wait(400); await shot('reload-chain-up');
   const before = await pg.evaluate(() => ({ u: JSON.stringify(window.__ULAM.state()), score: window.__T.game.score.get().total, last: window.__ULAM_LAST }));
   log('chain up; paid', before.last.rc.pts, 'runId', before.last.runId);

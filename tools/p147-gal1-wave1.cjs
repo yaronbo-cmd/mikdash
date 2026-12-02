@@ -3,13 +3,16 @@
 module.exports = async ({ pg, shot, log, wait }) => {
   const ev = (f, a) => pg.evaluate(f, a);
   await pg.waitForFunction(() => globalThis.__MIDRASH, null, { timeout: 60000 }); await wait(1500);
-  await ev(() => { localStorage.removeItem('m148-tab'); globalThis.__MIDRASH.open(); });
+  await ev(() => { localStorage.removeItem('m147w-tab'); globalThis.__MIDRASH.open(); });
   await pg.waitForSelector('.mx'); await wait(600);
   log('still', await shot('hub-play'));
   await pg.click('.mx-g[data-g="1"]'); await wait(400); log('still', await shot('sheet-g1'));
   await pg.click('.mx-sheet', { position: { x: 5, y: 5 } }).catch(() => {}); await wait(200);
   await pg.click('.mx-tab[data-tab="learn"]'); await wait(400); log('still', await shot('hub-learn'));
-  await pg.click('.mx-it'); await wait(200); log('still', await shot('learn-proof'));
+  // the proof of an entry: tap the second entry, its "מה המקור מוכיח / מה אי אפשר להסיק" opens under it
+  await ev(() => { const e = document.querySelectorAll('.mx-it')[1]; e.click(); e.scrollIntoView({ block: 'center' }); }); await wait(400);
+  log('open-proof', await ev(() => [...document.querySelectorAll('.mx-it em')].filter((x) => !x.hidden).length));
+  log('still', await shot('learn-proof'));
   await pg.click('.mx-tab[data-tab="ach"]'); await wait(400); log('still', await shot('hub-ach'));
   await pg.click('.mx-tab[data-tab="play"]'); await wait(300);
   const summary = async (name) => {
@@ -57,8 +60,8 @@ module.exports = async ({ pg, shot, log, wait }) => {
   }
   await summary('mapa-summary');
 
-  // ── סדר העבודה 1-2: the first card placed wrong once
-  await ev(() => { globalThis.__MIDRASH.play('seder', 2, { group: 1 }); });
+  // ── סדר העבודה 9-2 (the order of the tamid's work): the first card placed wrong once
+  await ev(() => { globalThis.__MIDRASH.play('seder', 2, { group: 9 }); });
   await pg.waitForSelector('.mq-row'); await wait(500); log('still', await shot('seder-start'));
   let missed = false, guard = 0;
   while (guard++ < 60) {
@@ -72,13 +75,30 @@ module.exports = async ({ pg, shot, log, wait }) => {
   }
   await summary('seder-summary');
 
-  // ── the memune: two level-1 groups "baki" by state → rank 2 calls
-  await ev(() => { const m = globalThis.__MIDRASH.state(); m.rank = 1; for (const g of [1, 2]) { const s = globalThis.__MIDRASH.model.level(m, g, 1); s.st = 'baki'; } globalThis.__MIDRASH.open(); });
+  // ── the memune: two level-1 groups "baki" (one game) by state → rank 2 calls
+  await ev(() => { const m = globalThis.__MIDRASH.state(); m.rank = 1; for (const g of [1, 2]) { const s = globalThis.__MIDRASH.model.level(m, g, 1); s.st = 'baki'; s.one = 1; } globalThis.__MIDRASH.open(); });
   await wait(600); log('still', await shot('hub-call'));
   await ev(() => { globalThis.__MIDRASH.memune(2); }); await pg.waitForSelector('.mm-scene'); await wait(500);
   log('still', await shot('memune-report'));
   await pg.click('[data-u="mm-go"]'); await wait(1600); log('still', await shot('memune-ceremony'));
   await pg.click('[data-u="mm-done"]'); await wait(600);
   log('still', await shot('hub-after'));
-  log('state', (await ev(() => JSON.stringify({ rank: globalThis.__MIDRASH.state().rank, levels: globalThis.__MIDRASH.state().levels }))).slice(0, 600));
+  // ── rank 3 in wave 1: all five open groups "baki" → the memune gives the passage test early; it is recorded, the rank waits
+  await ev(() => { const m = globalThis.__MIDRASH.state(); for (const g of [1, 2, 9, 10, 12]) { const s = globalThis.__MIDRASH.model.level(m, g, 1); s.st = 'baki'; s.one = 1; } globalThis.__MIDRASH.open(); });
+  await wait(400); await pg.click('.mx-tab[data-tab="ach"]'); await wait(500); log('still', await shot('ach-prep'));
+  await ev(() => { globalThis.__MIDRASH.memune(3); }); await pg.waitForSelector('.mm-scene'); await wait(500);
+  log('still', await shot('memune-prep'));
+  await pg.click('[data-u="mm-go"]'); await wait(800);
+  for (let guard = 0; guard < 8; guard++) {
+    if (!(await pg.$('.ms-board'))) break;
+    const nb = await ev(() => globalThis.__M147W_SHEMOT.boards.length);
+    for (let b = 0; b < nb; b++) { await pairs(false); await wait(b + 1 < nb ? 1700 : 1200); }
+    await wait(600);
+  }
+  await pg.waitForSelector('[data-u="mm-back"]', { timeout: 8000 }).catch(() => {}); await wait(400);
+  log('still', await shot('memune-prep-done'));
+  await pg.click('[data-u="mm-back"]').catch(() => {}); await wait(600);
+  await pg.click('.mx-tab[data-tab="ach"]').catch(() => {}); await wait(500);
+  log('still', await shot('ach-after'));
+  log('state', (await ev(() => JSON.stringify({ rank: globalThis.__MIDRASH.state().rank, tests: globalThis.__MIDRASH.state().tests }))).slice(0, 600));
 };

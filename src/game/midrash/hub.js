@@ -10,7 +10,10 @@ import * as D from './data.js';
 import * as RK from './ranks.js';
 import { el, btn, esc, rankBadge, LOCK } from '../ulam/kit.js';
 
-const ST_COL = { none: '#D8CBB0', intro: '#F2B620', baki: '#5ABF6A', shalet: '#2E8BD8', closed: '#00000014' };
+const ST_COL = { none: '#D8CBB0', intro: '#F2B620', baki1: 'linear-gradient(90deg,#5ABF6A 50%,#E8F6EA 50%)', baki: '#5ABF6A', shalet: '#2E8BD8', closed: '#00000014' };
+const ST_LEG = { none: 'טרם נלמד', intro: 'בהיכרות', baki1: 'בקיא במשחק אחד', baki: 'בקיא', shalet: 'שולט', closed: 'בקרוב' };
+/** round-1 review: the four dots explained (both tools): one row, under the grid, the sheet and the meters */
+const legend = (cls = '') => el('div', 'mx-legend ' + cls, Object.keys(ST_LEG).map((s) => `<span><i style="background:${ST_COL[s]}"></i>${ST_LEG[s]}</span>`).join(''));
 const ICON = {
   1: '<rect x="8" y="10" width="48" height="44" rx="3" fill="#F2E6C8" stroke="#7A5A30" stroke-width="2.5"/><rect x="14" y="22" width="26" height="20" fill="#FFF9EC" stroke="#7A5A30" stroke-width="2"/><rect x="40" y="26" width="10" height="12" fill="#E2D2A8" stroke="#7A5A30" stroke-width="1.5"/><rect x="17" y="27" width="10" height="10" fill="#C9A860"/>',
   2: '<path d="M12 50h40V26H12z" fill="#F4F1EA" stroke="#6A5A40" stroke-width="2.5"/><path d="M12 26l-3-6h6zM52 26l3-6h-6z" fill="#F4F1EA" stroke="#6A5A40" stroke-width="2"/><path d="M12 38h40" stroke="#C8321E" stroke-width="2.5"/><path d="M27 26c0-6 5-8 5-14 2 4 6 7 5 14z" fill="#FFB020" stroke="#C86A10" stroke-width="1.5"/>',
@@ -51,7 +54,7 @@ export function draw(R, m, o) {
     const b = btn('mx-tab' + (TAB === k ? ' on' : ''), he + (k === 'ach' && call ? '<i class="mx-call">!</i>' : ''), () => { TAB = k; try { localStorage.setItem('m147w-tab', k); } catch (e) { /* */ } draw(R, m, o); }, { sfx: o.sfx });
     b.dataset.tab = k; tabs.appendChild(b);
   }
-  if (call) tabs.appendChild(btn('mx-callbar', `${call.blocked ? 'הממונה ממתין לך מחר' : 'הממונה קורא לך'} · ${esc(RK.RANKS[call.n].he)}`, () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx }));
+  if (call) tabs.appendChild(btn('mx-callbar', `${call.blocked ? 'הממונה ממתין לך מחר' : 'הממונה קורא לך'} · ${call.prep ? 'מבחן מעבר' : esc(RK.RANKS[call.n].he)}`, () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx }));
   const body = h.querySelector('.mx-body');
   if (TAB === 'learn') learn(body, m, o);
   else if (TAB === 'ach') ach(body, m, o, call);
@@ -64,9 +67,9 @@ function play(body, m, o) {
   const side = el('div', 'mx-side');
   const rc = el('div', 'mx-rec');
   if (rec) {
-    rc.innerHTML = `<small>אתגר מומלץ</small><div class="mx-rech">${gicon(rec.g, 46)}<div><b>${esc(D.GROUP_HE[rec.g])}</b><span>רמה ${rec.l}: ${esc(D.LEVEL_HE[rec.l])} · ${esc(M.STATE_HE[M.level(m, rec.g, rec.l).st])}</span></div></div>`;
+    rc.innerHTML = `<small>אתגר מומלץ</small><div class="mx-rech">${gicon(rec.g, 46)}<div><b>${esc(D.GROUP_HE[rec.g])}</b><span>רמה ${rec.l}: ${esc(D.LEVEL_HE[rec.l])} · ${esc(M.stateHe(M.level(m, rec.g, rec.l)))}</span></div></div>`;
     rc.appendChild(btn('mx-go', `${gameIcon(rec.game, 30)}<span>שחק: ${esc(D.GAME_HE[rec.game])}</span>`, () => o.play(rec.game, rec.g, rec.l), { sfx: o.sfx, id: 'rec' }));
-  } else rc.innerHTML = '<small>אתגר מומלץ</small><b>כל הרמות הפתוחות ״בקיא״! עוד רמות נפתחות בגל הבא.</b>';
+  } else rc.innerHTML = '<small>אתגר מומלץ</small><b>כל הרמות הפתוחות ״בקיא״! עוד רמות ומשחקים בקרוב.</b>';
   side.appendChild(rc);
   const due = D.dueCount(m);
   const mix = btn('mx-mix' + (m.rank >= 2 ? '' : ' lock'), m.rank >= 2 ? `<b>אתגר מעורב</b><span>${due ? due + ' לחזרה היום' : 'אין חזרות היום'}</span>` : `${LOCK(20)}<b>אתגר מעורב</b><span>נפתח בדרגה 2, פרח כהונה</span>`, () => { if (m.rank >= 2 && due) o.review(); }, { sfx: o.sfx, id: 'mix' });
@@ -77,7 +80,7 @@ function play(body, m, o) {
   for (let g = 1; g <= 12; g++) {
     const live = D.WAVE.includes(g) && D.liveGroups().includes(g), proto = g === 4 || g === 5;
     const dots = live ? D.dots(m, g) : proto ? [1, 2, 3, 4].map((l) => (g === 4 ? M.level(m, 4, l).st : l === 2 ? M.level(m, 5, 2).st : 'closed')) : ['closed', 'closed', 'closed', 'closed'];
-    const t = btn('mx-g' + (live || proto ? '' : ' off'), `${gicon(g, 34)}<b>${esc(D.GROUP_HE[g])}</b><span class="mx-dots">${dots.map((s) => `<i style="background:${ST_COL[s]}"></i>`).join('')}</span>${live ? '' : proto ? '<em>אב-טיפוס</em>' : '<em>בגל הבא</em>'}`, () => (live || proto) && sheet(body.parentNode, m, o, g), { sfx: o.sfx });
+    const t = btn('mx-g' + (live || proto ? '' : ' off'), `${gicon(g, 28)}<div class="mx-gt"><b>${esc(D.GROUP_HE[g])}</b><span class="mx-dots">${dots.map((s) => `<i style="background:${ST_COL[s]}"></i>`).join('')}</span></div>${live ? '' : proto ? '<em>אב-טיפוס</em>' : '<em>בקרוב</em>'}`, () => (live || proto) && sheet(body.parentNode, m, o, g), { sfx: o.sfx });
     t.dataset.g = g; grid.appendChild(t);
   }
   main.appendChild(grid);
@@ -87,7 +90,7 @@ function play(body, m, o) {
   adv.appendChild(btn('mx-a', `<b>קרבן</b><span>אב-טיפוס פתוח: תיק קרבן</span>`, () => o.play('tik', 5, 2), { sfx: o.sfx }));
   for (const [he, gs] of [['מקום ועבודה', [1, 2, 9]], ['עבודת המקדש', [9, 10, 3, 12]]]) {
     const miss = L2(gs);
-    adv.appendChild(btn('mx-a lock', `${LOCK(18)}<b>${he}</b><span>חסר: רמה 2 ״בקיא״ ב${esc(miss.slice(0, 2).join(', '))}${miss.length > 2 ? ' ועוד ' + (miss.length - 2) : ''}</span>`, () => {}, { sfx: o.sfx }));
+    adv.appendChild(btn('mx-a lock', `<b>${LOCK(14)} ${he}</b><span>חסר: רמה 2 ״בקיא״ ב${miss.length === 1 ? esc(miss[0]) : '-' + miss.length + ' קבוצות'}</span>`, () => {}, { sfx: o.sfx, label: `${he}: חסר רמה 2 בקיא ב${miss.join(', ')}` }));
   }
   main.appendChild(adv);
   body.appendChild(main);
@@ -104,15 +107,16 @@ function sheet(host, m, o, g) {
     let games, open, why = '';
     if (g === 4) { games = ['bodek']; open = l === 1 || D.isGood(m, 4, l - 1) || globalThis.__M147_ALL === true; why = open ? '' : `נפתחת ב״בקיא״ ברמה ${l - 1}`; }
     else if (g === 5) { games = l === 2 ? ['tik'] : []; open = l === 2; why = open ? '' : 'בגל 2'; }
-    else { const s = D.levelOpen(m, g, l); games = D.levelInfo(g, l).games; open = s.open; why = s.why === 'wave' ? 'התוכן והמשחקים שלה מגיעים בגל הבא' : s.why === 'prev' ? `נפתחת ב״בקיא״ ברמה ${l - 1}` : ''; }
+    else { const s = D.levelOpen(m, g, l); games = D.levelInfo(g, l).games; open = s.open; why = s.why === 'wave' ? 'בקרוב: התוכן והמשחקים שלה מגיעים בגל הבא' : s.why === 'prev' ? `נפתחת ב״בקיא״ ברמה ${l - 1}` : ''; }
     const st = M.level(m, g === 5 ? 5 : g, l).st;
-    row.innerHTML = `<div class="mx-lvh"><b>רמה ${l}</b><span>${esc(D.LEVEL_HE[l])}</span><i style="background:${ST_COL[open ? st : 'closed']}"></i><small>${open ? esc(M.STATE_HE[st]) : ''}</small></div>`;
+    row.innerHTML = `<div class="mx-lvh"><b>רמה ${l}</b><span>${esc(D.LEVEL_HE[l])}</span><i style="background:${ST_COL[open ? (st === 'baki' && M.level(m, g === 5 ? 5 : g, l).one ? 'baki1' : st) : 'closed']}"></i><small>${open ? esc(M.stateHe(M.level(m, g === 5 ? 5 : g, l))) : ''}</small></div>`;
     const bx = el('div', 'mx-lvg');
     if (open && games.length) for (const k of games) bx.appendChild(btn('mx-gb', `${GAME_ICON[k] ? gameIcon(k, 24) : ''}<span>${esc(D.GAME_HE[k])}</span>`, () => { w.remove(); o.play(k, g, l); }, { sfx: o.sfx, id: `${k}-${g}-${l}` }));
     else bx.innerHTML = `<span class="mx-why">${LOCK(16)} ${esc(why)}</span>`;
-    if (open && D.levelInfo(g, l).solo && g !== 4 && g !== 5) bx.appendChild(el('span', 'mx-solo', 'בגל הזה משחק אחד לרמה: ״בקיא״ = שני סיבובים טובים, בשני ימי משחק'));
+    if (open && D.levelInfo(g, l).solo && g !== 4 && g !== 5) bx.appendChild(el('span', 'mx-solo', 'בינתיים משחק אחד לרמה הזאת: שני סיבובים טובים = ״בקיא במשחק אחד״. כשיגיע המשחק השני, סיבוב טוב בו משלים ל״בקיא״.'));
     row.appendChild(bx); card.appendChild(row);
   }
+  card.appendChild(legend('dark'));
   w.appendChild(card);
   w.addEventListener('click', (e) => { if (e.target === w) w.remove(); });
   host.appendChild(w);
@@ -138,7 +142,7 @@ function learn(body, m, o) {
   for (let l = 1; l <= 4; l++) {
     const its = D.itemsOf(LG, l), s = D.levelOpen(m, LG, l);
     const sec = el('div', 'mx-sec' + (s.open ? '' : ' lock'));
-    sec.innerHTML = `<h4>רמה ${l}: ${esc(D.LEVEL_HE[l])} <small>${its.length} ערכים${s.open ? '' : s.why === 'wave' ? ' · בגל הבא' : ' · נפתחת ב״בקיא״ ברמה ' + (l - 1)}</small></h4>`;
+    sec.innerHTML = `<h4>רמה ${l}: ${esc(D.LEVEL_HE[l])} <small>${its.length} ערכים${s.open ? '' : s.why === 'wave' ? ' · בקרוב' : ' · נפתחת ב״בקיא״ ברמה ' + (l - 1)}</small></h4>`;
     if (s.open) {
       for (const it of its) {
         const e = btn('mx-it', `<b>${esc(it.he)}</b>${it.more ? `<span>${esc(it.more)}</span>` : ''}<small>${esc(it.source)}</small><em hidden><u>מה המקור מוכיח:</u> ${esc(it.proves)}${it.np ? `<br><u>מה אי אפשר להסיק ממנו:</u> ${esc(it.np)}` : ''}</em>`, () => { const x = e.querySelector('em'); x.hidden = !x.hidden; }, { sfx: o.sfx });
@@ -158,7 +162,7 @@ function ach(body, m, o, call) {
   const c = nx ? RK.cond(m, n) : null;
   const shield = el('div', 'mx-shield');
   shield.innerHTML = `${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 96)}<b>${m.rank ? esc(RK.RANKS[m.rank].he) : 'עוד אין דרגה'}</b><small>${m.rank ? 'דרגה ' + m.rank + ' · ' + esc(RK.RANKS[m.rank].src) : ''}</small>
-    ${nx ? `<div class="mx-next"><span>הדרגה הבאה: <b>${esc(nx.he)}</b></span><div class="mx-bar"><i style="width:${Math.min(100, (100 * c.have) / Math.max(1, c.need))}%"></i></div><span>${esc(c.text)} (${c.have}/${c.need})</span><span>פותחת: ${esc(nx.opens)}</span></div>` : ''}
+    ${nx ? `<div class="mx-next"><span>הדרגה הבאה: <b>${esc(nx.he)}</b></span><div class="mx-bar">${c.part ? `<u class="mx-bp" style="width:${Math.min(100, (100 * c.part) / Math.max(1, c.need))}%"></u>` : ''}<i style="width:${Math.min(100, (100 * c.have) / Math.max(1, c.need))}%"></i></div><span>${esc(c.text)} (${c.have}/${c.need}${c.part ? ` · בקיא במשחק אחד: ${c.part}` : ''})</span><span>פותחת: ${esc(nx.opens)}</span></div>` : ''}
     <p class="mx-note">${esc(RK.NOTE)}</p>`;
   if (call) shield.appendChild(btn('mx-go', call.blocked ? 'הממונה ממתין לך מחר' : 'לך לממונה בלשכת הגזית', () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx, id: 'memune' }));
   body.appendChild(shield);
@@ -167,8 +171,7 @@ function ach(body, m, o, call) {
     const d = D.WAVE.includes(g) ? D.dots(m, g) : ['closed', 'closed', 'closed', 'closed'];
     meters.appendChild(el('div', 'mx-meter' + (RK.memune(m).includes(g) ? ' gold' : ''), `${gicon(g, 22)}<span>${esc(D.GROUP_HE[g])}</span><div>${d.map((s) => `<i style="background:${ST_COL[s]}"></i>`).join('')}</div>`));
   }
-  const legend = el('div', 'mx-legend', ['none', 'intro', 'baki', 'shalet'].map((s) => `<span><i style="background:${ST_COL[s]}"></i>${M.STATE_HE[s]}</span>`).join('') + '<span><i style="background:#00000014"></i>בגל הבא</span>');
-  const right = el('div', 'mx-mcol'); right.append(meters, legend);
+  const right = el('div', 'mx-mcol'); right.append(meters, legend());
   body.appendChild(right);
 }
 
@@ -190,16 +193,16 @@ export const HUB_CSS = `
 .mx-go{margin-top:auto;min-height:56px;border-radius:18px;border:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:18px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 4px 0 #8A5208}
 .mx-mix{min-height:52px;border-radius:16px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2F6FB5;color:#fff;box-shadow:0 4px 0 #163D6E}.mx-mix b{font-size:15px}.mx-mix span{font-size:12px;opacity:.85}
 .mx-mix.lock{background:#ffffff18;box-shadow:none;color:#E9D8B4;flex-direction:row;gap:6px;flex-wrap:wrap}
-.mx-main{flex:1;min-width:0;overflow:auto;padding-bottom:4px}
+.mx-main{flex:1;min-width:0;overflow:auto;padding:7px 0 4px}
 .mx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.mx-g{min-height:72px;border-radius:14px;border:0;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(#FFF6DE,#E9D3A2);color:#2E2014;box-shadow:0 3px 0 #8A6A30;position:relative}
-.mx-g b{font-size:11.5px;line-height:1.15;font-weight:900}.mx-g.off{opacity:.45;filter:grayscale(.6)}
-.mx-g em{position:absolute;top:3px;inset-inline-start:5px;font-style:normal;font-size:9.5px;font-weight:900;color:#8A5208}
-.mx-dots{display:flex;gap:3px}.mx-dots i,.mx-meter i,.mx-legend i,.mx-lvh i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #0002}
-.mx-h4{margin:10px 2px 6px;font-size:13px;color:#FFE9A8}
+.mx-g{min-height:58px;height:58px;border-radius:14px;border:0;padding:4px 6px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;text-align:right;background:linear-gradient(#FFF6DE,#E9D3A2);color:#2E2014;box-shadow:0 3px 0 #8A6A30;position:relative}
+.mx-gt{display:flex;flex-direction:column;gap:4px;min-width:0}.mx-g b{font-size:11.5px;line-height:1.15;font-weight:900}.mx-g .mx-gi{flex:0 0 auto}.mx-g.off{opacity:.45;filter:grayscale(.6)}
+.mx-g em{position:absolute;top:-7px;inset-inline-end:6px;background:#FFE9A8;border-radius:8px;padding:0 6px;line-height:14px;box-shadow:0 1px 3px #0003;font-style:normal;font-size:9.5px;font-weight:900;color:#8A5208}
+.mx-dots{display:flex;gap:4px}.mx-dots i,.mx-meter i,.mx-legend i,.mx-lvh i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #0002}
+.mx-h4{margin:6px 2px 4px;font-size:13px;color:#FFE9A8}
 .mx-adv{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.mx-a{min-height:56px;border-radius:14px;border:0;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#FFF6DE,#E9D3A2);color:#2E2014;box-shadow:0 3px 0 #8A6A30}
-.mx-a b{font-size:14px}.mx-a span{font-size:11px;color:#5A4430;line-height:1.2}.mx-a.lock{background:#ffffff14;color:#E9D8B4;box-shadow:none}.mx-a.lock span{color:#D9C8A4}
+.mx-a{height:48px;min-height:48px;overflow:hidden;min-width:0;border-radius:14px;border:0;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#FFF6DE,#E9D3A2);color:#2E2014;box-shadow:0 3px 0 #8A6A30}
+.mx-a b{font-size:14px}.mx-a span{font-size:11px;color:#5A4430;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.mx-a.lock{background:#ffffff14;color:#E9D8B4;box-shadow:none}.mx-a.lock span{color:#D9C8A4}
 .mx-sheet{position:absolute;inset:0;z-index:20;background:#1A100899;display:flex;align-items:center;justify-content:center;animation:mg-pop .2s}
 .mx-scard{width:min(92%,640px);max-height:94%;overflow:auto;border-radius:18px;background:#FFF9EC;color:#2E2014;padding:10px 14px;box-shadow:0 10px 30px #0008}
 .mx-sh{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;margin-bottom:4px}
@@ -222,10 +225,10 @@ export const HUB_CSS = `
 .mx-prac{min-height:44px;padding:0 16px;border-radius:22px;border:0;display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#fff;background:#2F6FB5;box-shadow:0 3px 0 #163D6E}
 .mx-ach .mx-shield{flex:0 0 40%;border-radius:18px;background:linear-gradient(#FFF6DE,#E9D3A2);color:#2E2014;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:auto;box-shadow:0 5px 0 #8A6A30}
 .mx-shield>b{font-size:20px}.mx-shield>small{color:#6A4420}
-.mx-next{width:100%;display:flex;flex-direction:column;gap:3px;font-size:13px;text-align:center}.mx-bar{height:14px;border-radius:7px;background:#0002;overflow:hidden}.mx-bar i{display:block;height:100%;background:linear-gradient(90deg,#5ABF6A,#FFD45A)}
+.mx-next{width:100%;display:flex;flex-direction:column;gap:3px;font-size:13px;text-align:center}.mx-bar{height:14px;border-radius:7px;background:#0002;overflow:hidden}.mx-bar{position:relative}.mx-bar i{position:relative;display:block;margin-inline-start:0;height:100%;background:linear-gradient(90deg,#5ABF6A,#FFD45A)}.mx-bar .mx-bp{position:absolute;top:0;bottom:0;right:0;left:auto;display:block;background:repeating-linear-gradient(45deg,#5ABF6A80 0 6px,#5ABF6A30 6px 12px)}
 .mx-note{font-size:11px;color:#8A6A40;margin:4px 0;text-align:center}
 .mx-mcol{flex:1;overflow:auto;min-width:0}.mx-meters{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 .mx-meter{display:flex;align-items:center;gap:5px;border-radius:12px;background:#ffffff14;padding:3px 7px;font-size:12px;font-weight:800;min-height:38px}.mx-meter span{flex:1;line-height:1.15}.mx-meter div{display:flex;gap:2px}
 .mx-meter.gold{background:#FFD45A40;outline:2px solid #FFD45A}
-.mx-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;margin-top:8px;opacity:.85}.mx-legend span{display:flex;align-items:center;gap:3px}
+.mx-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;margin-top:8px;opacity:.9}.mx-legend.dark{color:#5A4430;border-top:1px solid #E7D5AE;padding-top:6px}.mx-legend span{display:flex;align-items:center;gap:3px}
 `;

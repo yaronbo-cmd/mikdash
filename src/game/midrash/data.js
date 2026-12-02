@@ -68,5 +68,5 @@ export function dueUnits(m) {
   return out;
 }
 export const dueCount = (m) => { const d = dueUnits(m); return d.shemot.length + d.mapa.length + d.seder.length; };
-/** the four mastery dots of a group (state per level; 'closed' when the wave has no content for it) */
-export const dots = (m, g) => [1, 2, 3, 4].map((l) => (levelInfo(g, l).open ? M.level(m, g, l).st : 'closed'));
+/** the four mastery dots of a group (state per level; 'baki1' = baki in one game; 'closed' when the wave has no content for it) */
+export const dots = (m, g) => [1, 2, 3, 4].map((l) => { if (!levelInfo(g, l).open) return 'closed'; const s = M.level(m, g, l); return s.st === 'baki' && s.one ? 'baki1' : s.st; });

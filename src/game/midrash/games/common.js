@@ -64,20 +64,22 @@ export const GAMES_CSS = `
 /* שמות */
 .ms-board{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;height:100%}
 .ms-col{display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0}
+.ms-col.two{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:7px}
 .ms-col h5{margin:0;font-size:12px;color:#8A6A40;text-align:center}
 .ms-c{min-height:50px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:800;line-height:1.25;padding:6px 12px;color:#2E2014;background:linear-gradient(#FFFDF4,#F1E2BE);box-shadow:0 3px 0 #B89A60,0 5px 10px #0002;text-align:center}
 .ms-c.q{background:linear-gradient(#FFF6DE,#EED9A6);text-align:right}
-.ms-c.sel{outline:3px solid #E08A10;background:#FFE9A8}
+.ms-c{position:relative}.ms-c.sel{outline:4px solid #E08A10;background:#FFE9A8;transform:translateY(-3px) scale(1.04);box-shadow:0 6px 0 #B86A08,0 10px 18px #0004}
+.ms-c.sel::after{content:'✓ נבחר';position:absolute;top:-9px;inset-inline-end:8px;background:#E08A10;color:#fff;font-size:11px;font-weight:900;border-radius:8px;padding:0 6px;line-height:16px}
 .ms-c.no{animation:mg-shake .35s;background:#FCD6CC}
 .ms-c.gone{visibility:hidden}
 .ms-c.ok{background:#CFF2C8;transition:opacity .35s,transform .35s;opacity:0;transform:scale(.85)}
 /* סדר העבודה */
 .mq-wrap{display:flex;flex-direction:column;height:100%;gap:8px}
-.mq-ends{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#8A6A40;padding:0 6px}
+.mq-ends{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;color:#6A4420;padding:0 4px}.mq-ends span{background:#F2D27A;border-radius:10px;padding:2px 10px}.mq-ends i{flex:1;height:4px;border-radius:2px;background:linear-gradient(270deg,#F2D27A,#C9A86A);position:relative}.mq-ends i::after{content:'';position:absolute;left:-2px;top:-6px;border:8px solid transparent;border-right:12px solid #C9A86A;border-left:0}
 .mq-row{flex:1;display:flex;align-items:center;justify-content:center;gap:0;min-height:0}
 .mq-card{flex:0 1 112px;min-width:58px;min-height:78px;border-radius:12px;background:linear-gradient(#FFFDF4,#F1E2BE);box-shadow:0 3px 0 #B89A60,0 5px 10px #0002;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:14px;font-weight:800;line-height:1.2}
 .mq-card.new{animation:mg-pop .3s}.mq-card.anchor{background:linear-gradient(#FFF1C0,#F2D27A)}
-.mq-gap{flex:0 0 30px;align-self:stretch;margin:0 3px;border-radius:10px;border:2px dashed #C9A86A;background:#FFF9EC80;display:flex;align-items:center;justify-content:center;color:#B08A50;font-size:20px;font-weight:900;min-height:78px}
+.mq-gap{flex:0 0 36px;align-self:stretch;margin:0 3px;border-radius:10px;border:2px dashed #C9A86A;background:#FFF9EC80;display:flex;align-items:center;justify-content:center;color:#B08A50;font-size:20px;font-weight:900;min-height:78px}
 .mq-gap.hot{animation:mg-glow .6s 2;border-color:#E08A10;background:#FFE9A8}
 .mq-deck{display:flex;align-items:center;justify-content:center;gap:12px}
 .mq-draw{min-width:190px;min-height:64px;border-radius:14px;background:linear-gradient(#FFF6C8,#FFD45A);box-shadow:0 4px 0 #A8650A,0 8px 16px #0003;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;padding:6px 16px;text-align:center}
@@ -87,6 +89,8 @@ export const GAMES_CSS = `
 .mm-wrap{position:absolute;inset:0;display:flex;align-items:stretch;justify-content:center;padding:6px 10px}
 .mm-svg{flex:1;height:100%;touch-action:none}
 .mm-r{fill:#FFF3CF66;stroke:#8A6A40;stroke-width:1.2;stroke-dasharray:5 3;cursor:pointer;vector-effect:non-scaling-stroke}
+.mm-r.illus{stroke-dasharray:2 4;stroke-width:1;fill:#FFF3CF44}
+.mm-ill{font-weight:800;fill:#8A1E10;paint-order:stroke;stroke:#FFF9EC;stroke-width:3px;pointer-events:none;font-style:italic}
 .mm-r.ok{fill:#FFD45ACC;stroke:#C77A0A;stroke-dasharray:none;stroke-width:3}
 .mm-r.no{fill:#E0503A88;stroke:#8A1E10;stroke-dasharray:none}
 .mm-ref{fill:none;stroke:#C77A0A;stroke-width:3;vector-effect:non-scaling-stroke}

@@ -11,7 +11,7 @@ const grp = (T, ...kids) => { const g = new T.Group(); for (const k of kids) g.a
 export const MATS = {
   stone: { color: 0xf1ede4, roughness: 0.9 }, stone2: { color: 0xe2dbcc, roughness: 0.95 }, red: { color: 0xb5301f, roughness: 0.7 },
   ash: { color: 0x8a847a, roughness: 1 }, fire: { color: 0xffa020, emissive: 0xff7a10, emissiveIntensity: 0.8 },
-  gold: { color: 0xf2c230, metalness: 0.85, roughness: 0.3 }, bronze: { color: 0xb87333, metalness: 0.7, roughness: 0.4 },
+  gold: { color: 0xf2c230, metalness: 0.45, roughness: 0.35, emissive: 0x3a2800, emissiveIntensity: 0.35 }, bronze: { color: 0xb87333, metalness: 0.7, roughness: 0.4 },
   wood: { color: 0x8a5a30, roughness: 0.8 }, water: { color: 0x7fc8ff, transparent: true, opacity: 0.75, roughness: 0.1 },
 };
 
@@ -39,7 +39,7 @@ const MEN = (() => {
     id: 'menorah', he: 'המנורה', fit: 4.2, front: 1, look: [0, 1.7, 0],
     parts: [
       { id: 'kane', he: 'הקנה האמצעי', item: 'kl-3-05', at: [0, 1.2, 0.07], ex: [0, 0, 0], make: (T, M) => grp(T, cyl(T, M.gold, 0.06, 0.06, H - 0.1, 0, 0.35, 0), cyl(T, M.gold, 0.28, 0.36, 0.2, 0, 0.15, 0), box(T, M.gold, 0.8, 0.08, 0.5, 0, 0.08, 0)) },
-      { id: 'kanim', he: 'ששת הקנים', item: 'kl-1-05', illus: 1, at: [0.78, 2.3, 0.07], ex: [0, 0, 1.2], make: (T, M) => grp(T, ...arms.flatMap((w, i) => [1, -1].map((s) => { const y0 = 1.25 + i * 0.25, top = H; const L = Math.hypot(w, top - y0); const o = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, L, 8), M.gold); o.position.set((s * w) / 2, (y0 + top) / 2, 0); o.rotation.z = -s * Math.atan2(w, top - y0); return o; }))) },
+      { id: 'kanim', he: 'ששת הקנים', item: 'kl-1-05', illus: 'קנים ישרים באלכסון, כמו בציור שמיוחס לרמב״ם בכתב ידו. יש שיטות שהקנים מעוגלים; המקור כאן קובע רק שיש שישה קנים ושבעה נרות.', at: [0.78, 2.3, 0.07], ex: [0, 0, 1.2], make: (T, M) => grp(T, ...arms.flatMap((w, i) => [1, -1].map((s) => { const y0 = 1.25 + i * 0.25, top = H; const L = Math.hypot(w, top - y0); const o = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, L, 8), M.gold); o.position.set((s * w) / 2, (y0 + top) / 2, 0); o.rotation.z = -s * Math.atan2(w, top - y0); return o; }))) },
       { id: 'nerot', he: 'שבעת הנרות', item: 'kl-1-05', at: [-1.14, 3.12, 0], ex: [0, 0.8, 0], make: (T, M) => grp(T, ...[-1.14, -0.78, -0.42, 0, 0.42, 0.78, 1.14].flatMap((x) => [cyl(T, M.gold, 0.09, 0.05, 0.08, x, H, 0, 10), cyl(T, M.fire, 0, 0.04, 0.12, x, H + 0.08, 0, 6)])) },
       { id: 'maaravi', he: 'הנר המערבי', item: 'kl-4-09', at: [0, 3.3, 0], ex: [0, 1.4, 0], make: (T, M) => cyl(T, M.fire, 0, 0.06, 0.2, 0, H + 0.1, 0, 6) },
       { id: 'gviim', he: 'גביעים, כפתורים ופרחים', item: 'kl-3-06', at: [0.1, 0.8, 0.12], ex: [0, 0, -1.2], make: (T, M) => grp(T, ...[0.6, 0.85, 1.25, 1.5, 1.75, 2.2].flatMap((y, i) => [i % 2 ? new T.Mesh(new T.SphereGeometry(0.1, 10, 8), M.gold) : new T.Mesh(new T.ConeGeometry(0.11, 0.16, 10), M.gold)].map((o) => { o.position.set(0, y, 0); if (!(i % 2)) o.rotation.x = Math.PI; return o; }))) },
@@ -51,18 +51,20 @@ const MEN = (() => {
 const KIYOR = {
   id: 'kiyor', he: 'הכיור', fit: 4.5, look: [0, 1.3, 0],
   parts: [
-    { id: 'agan', he: 'הכיור', item: 'kl-1-04', illus: 1, at: [0.9, 1.9, 0.9], ex: [0, 1.4, 0], make: (T, M) => grp(T, cyl(T, M.bronze, 1.2, 0.8, 0.7, 0, 1.4, 0, 24), cyl(T, M.water, 1.12, 1.12, 0.05, 0, 2.02, 0, 24)) },
+    { id: 'agan', he: 'הכיור', item: 'kl-1-04', illus: 'המקור קובע מה עושים בכיור, לא את צורתו ואת גודלו. הצורה במודל אפשרית בלבד.', at: [0.9, 1.9, 0.9], ex: [0, 1.4, 0], make: (T, M) => grp(T, cyl(T, M.bronze, 1.2, 0.8, 0.7, 0, 1.4, 0, 24), cyl(T, M.water, 1.12, 1.12, 0.05, 0, 2.02, 0, 24)) },
     { id: 'dadim', he: 'שנים עשר הדדים', item: 'kl-3-04', at: [1.05, 1.55, 0], ex: [0, 0.6, 0], make: (T, M) => grp(T, ...Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; const o = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.35, 8), M.bronze); o.rotation.z = Math.PI / 2; o.rotation.y = -a; o.position.set(Math.cos(a) * 1.05, 1.6, Math.sin(a) * 1.05); return o; })) },
     { id: 'basis', he: 'הבסיס', item: 'kl-2-03', illus: 1, at: [0, 0.8, 0.45], ex: [0, 0, 0], make: (T, M) => grp(T, cyl(T, M.bronze, 0.4, 0.6, 1.4, 0, 0, 0, 16)) },
     { id: 'mochani', he: 'המוכני', item: 'kl-4-07', illus: 1, at: [1.3, 0.35, 0], ex: [0, -0.2, 1.8], make: (T, M) => grp(T, new T.Mesh(new T.TorusGeometry(0.5, 0.08, 8, 20), M.wood), box(T, M.wood, 1.6, 0.1, 0.1, 0, 0.0, 0)).translateX(1.4).translateY(0.5) },
   ],
 };
-// מזבח הקטורת: אמה על אמה, וגובהו שתי אמות (kl-3-07); בקודש, בין המנורה לשולחן (kl-2-01).
+// מזבח הקטורת: אמה על אמה, וגובהו שתי אמות (kl-3-07, שמות ל, ב); בקודש, בין המנורה לשולחן (kl-2-01). review r1 (ChatGPT): הקרנות
+// הן חלק מהגדרת המזבח באותו פסוק (״ממנו קרנתיו״, שמות ל, ב) ולכן הן במודל, כחלק עם הערה שמצטטת את הפסוק. צורת הקרן: המחשה.
 const ZAHAV = {
   id: 'zahav', he: 'מזבח הקטורת', fit: 3.4, look: [0, 1, 0],
   parts: [
-    { id: 'guf', he: 'מזבח הקטורת', item: 'kl-3-07', at: [0.5, 1.4, 0.5], ex: [0, 0, 0], make: (T, M) => grp(T, box(T, M.gold, 1, 2, 1, 0, 0, 0)) },
-    { id: 'makom', he: 'מקומו בקודש', item: 'kl-2-01', at: [0, 2.05, 0], ex: [0, 0.6, 0], make: (T, M) => cyl(T, M.fire, 0, 0.08, 0.2, 0, 2, 0, 6) },
+    { id: 'guf', he: 'מזבח הקטורת', item: 'kl-3-07', at: [0.5, 1.4, 0.5], ex: [0, 0, 0], make: (T, M) => grp(T, box(T, M.gold, 1, 1.86, 1, 0, 0, 0), box(T, M.gold, 1.08, 0.08, 1.08, 0, 1.78, 0)) },
+    { id: 'keranot', he: 'ארבע הקרנות', item: 'kl-3-07', note: 'באותו פסוק: ״ממנו קרנתיו״ (שמות ל, ב). לכל פינה קרן.', illus: 'המקור קובע שיש קרנות, לא את צורתן המדויקת.', at: [0.45, 2.05, 0.45], ex: [0, 0.7, 0], make: (T, M) => grp(T, ...[[-0.45, -0.45], [0.45, -0.45], [-0.45, 0.45], [0.45, 0.45]].map(([x, z]) => box(T, M.gold, 0.14, 0.14, 0.14, x, 1.86, z))) },
+    { id: 'makom', he: 'מקומו בקודש', item: 'kl-2-01', at: [0, 2.05, 0], ex: [0, 1.2, 0], make: (T, M) => cyl(T, M.fire, 0, 0.08, 0.2, 0, 1.94, 0, 6) },
   ],
 };
 // השולחן: 12 על 6 טפחים לפי פסק הרמב״ם (kl-4-06; לדעת רבי יהודה 10 על 5); בצפון הקודש (kl-2-01). כאן יחידה = טפח / 6.

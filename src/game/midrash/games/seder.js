@@ -42,7 +42,8 @@ export function run(root, o = {}) {
     const m = S.main; m.innerHTML = '';
     const w = el('div', 'mq-wrap');
     // RTL: the chain reads right → left, "from" on the right
-    w.appendChild(el('div', 'mq-ends', `<span>${esc(ch.from || '')} ◀</span><span>◀ ${esc(ch.to || '')}</span>`));
+    // review r1: the direction is a labelled arrow from "from" (right) to "to" (left)
+    w.appendChild(el('div', 'mq-ends', `<span>${esc(ch.from || '')}</span><i></i><span>${esc(ch.to || '')}</span>`));
     const row = el('div', 'mq-row');
     for (let g = 0; g <= placed.length; g++) {
       const gap = btn('mq-gap' + (hot === g ? ' hot' : ''), '+', () => put(g), { sfx, label: 'רווח ' + (g + 1) });
@@ -87,7 +88,8 @@ export function run(root, o = {}) {
     const clean = ch.steps.every((_, k) => first.get(cardId(ch, k)));
     if (clean) { try { S.fx && S.fx.rays(true); } catch (e) { /* */ } sfx('perfect'); }
     await proof(S.scr, { head: clean ? 'השרשרת שלמה, בלי טעות!' : 'השרשרת שלמה', sfx, go: ci + 1 < chains.length ? 'לשרשרת הבאה' : 'סיום',
-      rows: [{ ok: clean, title: ch.title, text: it ? it.he : ch.steps.join(' ← '), source: ch.source }] });
+      // review r1: not only the chain and the source: the sentence that sets the order and what the source proves
+      rows: [{ ok: clean, title: `${ch.title}: ${ch.steps.join(' ← ')}`, text: it ? `${it.he}${it.proves ? ` · מה המקור מוכיח: ${it.proves}` : ''}` : '', source: ch.source }] });
     try { S.fx && S.fx.rays(false); } catch (e) { /* */ }
     ci++; placed0 = -1; lastNew = -1; busy = false;
     if (ci < chains.length) return start();

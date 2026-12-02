@@ -3,7 +3,8 @@
  *   1. the memune calls, the child reports (the mastery he sees)          2. the passage test where the rank has one (12, pass 10)
  *   3. pass → the ceremony: full screen, the badge, the title and its source, what it opens; BASE.grantItem('midrash-rank-N')
  *      fail → only the test waits for the next play-day ("הממונה ממתין לך מחר"); everything else goes on
- *   run(root, { m, n, sfx, haptic, purseBar, games: { shemot, mapa, seder }, grant(id), persist() }) → Promise<'up' | 'fail' | null>
+ *   4. wave 1, rank 3 early (ranks.cond().prep): the test is given and recorded; the rank waits for the 12 groups (no ceremony yet)
+ *   run(root, { m, n, sfx, haptic, purseBar, games: { shemot, mapa, seder }, grant(id), persist() }) → Promise<'up' | 'prep' | 'fail' | null>
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as RK from './ranks.js';
 import * as D from './data.js';
@@ -33,7 +34,8 @@ export const MEMUNE_CSS = `
 .mm-stage{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:8px}
 .mm-fig{display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:12px;color:#5A3E22}
 .mm-bub{position:relative;align-self:center;max-width:46%;background:#FFF9EC;border-radius:18px;padding:10px 14px;box-shadow:0 6px 18px #0004;font-size:15px;line-height:1.45;margin-bottom:60px}
-.mm-bub b{display:block;font-size:16px}.mm-bub ul{margin:6px 0 0;padding:0 16px 0 0;font-size:13px}
+.mm-bub b{display:block;font-size:16px}.mm-bub p{margin:6px 0 0;font-size:13.5px}.mm-chips{margin-top:6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mm-chip{font-style:normal;background:#5ABF6A30;border:1px solid #5ABF6A;border-radius:10px;padding:1px 8px;font-weight:800}
+.mm-stamp{display:inline-block;margin:8px 0 2px;padding:4px 14px;border:3px solid #B5301F;color:#B5301F;border-radius:10px;font-weight:900;font-size:18px;transform:rotate(-6deg)}.mm-bub ul{margin:6px 0 0;padding:0 16px 0 0;font-size:13px}
 .mm-acts{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;padding:0 0 12px}
 .mm-btn{min-height:52px;padding:0 24px;border-radius:26px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 4px 0 #8A5208}
 .mm-btn.sec{background:#ffffffcc;box-shadow:0 3px 0 #8A6A40}
@@ -53,12 +55,20 @@ export async function run(root, o) {
     for (const [label, val, sec] of acts) A.appendChild(btn('mm-btn' + (sec ? ' sec' : ''), esc(label), () => res(val), { sfx, id: 'mm-' + val }));
   });
   const c = RK.cond(m, n);
+  const call = RK.calling(m) || {};
+  const prep = !!call.prep;
   const lv = n <= 3 ? 1 : 2;
-  const good = D.WAVE.filter((g) => D.isGood(m, g, lv)).map((g) => D.GROUP_HE[g]);
-  const a = await say(`<b>${n === 2 ? 'שמעתי עליך. בוא, דווח לי.' : 'הגעת. דווח לי מה למדת.'}</b>${esc(c.text)}: ${c.have} מתוך ${c.need}.<ul>${good.map((g) => `<li>רמה ${lv} ״בקיא״: ${esc(g)}</li>`).join('')}</ul>${R.test ? `<p>לפני דרגת <b style="display:inline">${esc(R.he)}</b> יש מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.</p>` : ''}`,
-    [[R.test ? 'אני מוכן למבחן' : 'קבל את הדרגה', 'go'], ['לא עכשיו', 'no', 1]]);
+  const done = R.test && m.tests && m.tests['rank' + n] && m.tests['rank' + n].passed != null;
+  const chips = D.WAVE.filter((g) => D.isGood(m, g, lv)).map((g) => `<i class="mm-chip">${esc(D.GROUP_HE[g])}</i>`).join('');
+  // round-1 review (Gemini): the report is short: one line of status, the groups as chips, one line of what comes next
+  const head = prep ? 'כל הקבוצות הפתוחות ״בקיא״. אפשר כבר לעבור את המבחן.' : n === 2 ? 'שמעתי עליך. בוא, דווח לי.' : 'הגעת. דווח לי מה למדת.';
+  const nextLine = prep
+    ? `המבחן נרשם לך. את דרגת <b style="display:inline">${esc(R.he)}</b> תקבל כשכל 12 הקבוצות ייפתחו ותהיה בקיא בהן, בלי מבחן שני.`
+    : R.test && !done ? 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.' : '';
+  const a = await say(`<b>${head}</b><div class="mm-chips">רמה ${lv} ״בקיא״: ${chips}</div>${nextLine ? `<p>${nextLine}</p>` : ''}`,
+    [[R.test && !done ? 'אני מוכן למבחן' : 'קבל את הדרגה', 'go'], ['לא עכשיו', 'no', 1]]);
   if (a !== 'go') { scene.remove(); return null; }
-  if (R.test) {
+  if (R.test && !done) {
     const draw = RK.testDraw(m, n);
     let right = 0, total = 0;
     for (const game of ['shemot', 'mapa', 'seder']) {
@@ -77,6 +87,11 @@ export async function run(root, o) {
       sfx('no');
       await say(`<b>עוד לא. ${of12} מתוך 12.</b>צריך 10. כל התרגול והסיבובים ממשיכים כרגיל, והמבחן מחכה לך ביום המשחק הבא.`, [['חזרה לבית המדרש', 'back']]);
       scene.remove(); return 'fail';
+    }
+    if (prep) {
+      sfx('perfect');
+      await say(`<b>${of12} מתוך 12. עברת את המבחן!</b><div class="mm-stamp">המבחן נרשם</div><p>הדרגה <b style="display:inline">${esc(R.he)}</b> מחכה לך: היא ניתנת כשכל 12 הקבוצות ״בקיא״ מלא. עוד ${12 - D.WAVE.filter((g) => D.levelInfo(g, 1).open).length} קבוצות מגיעות בגלים הבאים.</p>`, [['חזרה לבית המדרש', 'back']]);
+      scene.remove(); return 'prep';
     }
     await say(`<b>${of12} מתוך 12. עברת!</b>${n === 3 ? 'נמצאת כשר. לבש לבנים (מידות ה, ד: ״שנמצא כשר ותמים, לובש לבנים״).' : 'בוא לטקס.'}`, [['לטקס', 'go']]);
   }

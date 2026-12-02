@@ -154,13 +154,13 @@ export async function play(game, lv = 1, extra = {}) {
   if (r.grade === 'perfect') sfx('perfect');
   const rows = [
     { label: 'נכון בניסיון ראשון', value: `${r.right} מתוך ${r.total}` },
-    { label: 'מצב הרמה', value: M.STATE_HE[r.before] === M.STATE_HE[r.after] ? M.STATE_HE[r.after] : `${M.STATE_HE[r.before]} ← ${M.STATE_HE[r.after]}`, gold: r.before !== r.after },
+    { label: 'מצב הרמה', value: r.beforeHe === r.afterHe ? r.afterHe : `${r.beforeHe} ← ${r.afterHe}`, gold: r.beforeHe !== r.afterHe },
   ];
   if (r.due.length) rows.push({ label: 'נכנסו לחזרה מחר', value: String(r.due.length) });
   if (firstRank) rows.push({ label: 'דרגה', value: 'כהן קטן', gold: true });
   const stars = { fail: 0, ok: 1, good: 2, perfect: 3 }[r.grade];
   const call = RK.calling(m);
-  if (call && !call.blocked) rows.push({ label: 'הממונה קורא לך', value: RK.RANKS[call.n].he, gold: true });
+  if (call && !call.blocked) rows.push({ label: 'הממונה קורא לך', value: call.prep ? 'מבחן מעבר' : RK.RANKS[call.n].he, gold: true });
   const title = GAMES[game] ? `${D.GAME_HE[game]} · ${D.GROUP_HE[group]} · רמה ${lv}` : game === 'bodek' ? `בודק המומים · רמה ${lv}` : 'תיק קרבן';
   const ans = B.summary({ game: 'midrash-' + game, title, stars, pts: r.pay.total, perfect: r.grade === 'perfect', rows, next: 'סיבוב נוסף', noWork: true, homeLabel: 'לבית המדרש', noNext: true });
   if (!ans) { open(); return r; }

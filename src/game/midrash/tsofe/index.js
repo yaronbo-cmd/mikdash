@@ -25,8 +25,8 @@ export const TSOFE_CSS = `
 .mv-dot span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#3A2304}
 .mv-dot.seen i{background:radial-gradient(circle at 35% 30%,#D8FFD0,#5ABF6A 60%,#2A7A34)}.mv-dot.now i{outline:3px solid #2F6FB5}.mv-dot.far{opacity:.3}
 .mv-lab{position:absolute;left:0;top:0;transform:translate(-50%,-140%);background:#FFF9ECee;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:900;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #0003}
-.mv-card{position:absolute;top:8px;inset-inline-start:8px;width:min(36%,290px);max-height:calc(100% - 16px);overflow:auto;background:#FFF9EC;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px #0003;z-index:3;font-size:14px;line-height:1.45}
-.mv-card h4{margin:0 0 4px;font-size:17px}.mv-card small{display:block;color:#8A6A40;font-size:12px}.mv-card em{display:block;font-style:normal;font-size:12.5px;background:#F3E6C8;border-radius:8px;padding:4px 8px;margin-top:6px}
+.mv-card{position:absolute;top:8px;inset-inline-start:8px;width:min(40%,330px);max-height:calc(100% - 16px);overflow:auto;background:#FFF9EC;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px #0003;z-index:3;font-size:15px;line-height:1.45}
+.mv-card h4{margin:0 0 4px;font-size:17px}.mv-card small{display:block;color:#7A5A30;font-size:13px;font-weight:700}.mv-note{font-size:13.5px;margin-top:5px;background:#E9F3FF;border-radius:8px;padding:4px 8px}.mv-ill{font-size:13px;margin-top:5px;color:#8A1E10;font-weight:800}.mv-card em{display:block;font-style:normal;font-size:13.5px;background:#F3E6C8;border-radius:8px;padding:4px 8px;margin-top:6px}
 .mv-row{display:flex;gap:6px;margin-top:8px}.mv-go{flex:1;min-height:44px;border-radius:22px;border:0;font:inherit;font-weight:900;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mv-go.sec{background:#E9DDBF;box-shadow:0 3px 0 #B89A60}
 .mv-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#2E2014cc;color:#FFF4D8;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
@@ -91,9 +91,11 @@ export function run(root, o = {}) {
   function show(i) {
     cur = i; seen.add(i);
     const P = parts[i], it = P.item;
-    const a = P.p.at; want.th = Math.atan2(a[0], a[2]); if (V.front) want.th = Math.max(-0.55, Math.min(0.55, want.th));   // (a flat vessel, the menorah: seen from the front, never edge-on) want.ph = Math.max(0.12, Math.min(0.9, 0.3 + (a[1] - V.look[1]) / V.fit)); want.dist = home.dist * 0.72;
+    const a = P.p.at; want.th = Math.atan2(a[0], a[2]);
+    if (V.front) want.th = Math.max(-0.55, Math.min(0.55, want.th));   // (a flat vessel, the menorah: seen from the front, never edge-on)
+    want.ph = Math.max(0.12, Math.min(0.9, 0.3 + (a[1] - V.look[1]) / V.fit)); want.dist = home.dist * (V.fit < 5 ? 0.95 : 0.72);   // a small vessel stays whole beside the card
     card.hidden = false;
-    card.innerHTML = `<h4>${i + 1}. ${esc(P.p.he)}</h4>${it ? `<div>${esc(it.he)}</div><small>${esc(it.source)}</small><em><u>מה המקור מוכיח:</u> ${esc(it.proves)}</em>` : ''}${P.p.illus ? '<small>צורת החלק במודל: המחשה</small>' : ''}`;
+    card.innerHTML = `<h4>${i + 1}. ${esc(P.p.he)}</h4>${it ? `<div>${esc(it.he)}</div><small>${esc(it.source)}</small><em><u>מה המקור מוכיח:</u> ${esc(it.proves)}</em>` : ''}${P.p.note ? `<div class="mv-note">${esc(P.p.note)}</div>` : ''}${P.p.illus ? `<div class="mv-ill">המחשה: ${esc(typeof P.p.illus === 'string' ? P.p.illus : 'המקור לא קובע את צורת החלק, והמודל מראה צורה אפשרית')}</div>` : ''}`;
     const row = el('div', 'mv-row');
     row.appendChild(btn('mv-go', i + 1 < parts.length ? 'הבא ←' : 'מהתחלה', () => show((i + 1) % parts.length), { sfx, id: 'next' }));
     row.appendChild(btn('mv-go sec', 'סגור', () => { card.hidden = true; cur = -1; }, { sfx }));
@@ -171,7 +173,16 @@ export function run(root, o = {}) {
       const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
       P.dot.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
       P.dot.classList.toggle('far', far); P.dot.classList.toggle('seen', seen.has(i)); P.dot.classList.toggle('now', i === cur);
-      P.lab.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-140%)`;
+      P._lx = x; P._ly = y;
+    }
+    // review r1 (Gemini): the floating names never cover each other: from the top down, a label that hits one above it moves down
+    const shown = parts.filter((P) => !P.lab.hidden).sort((a, b) => a._ly - b._ly), boxes = [];
+    for (const P of shown) {
+      const w = P._lw || (P._lw = P.lab.offsetWidth || 80), h = 24;
+      let y = P._ly - 30;
+      for (let t = 0; t < 6; t++) { const hit = boxes.find((b) => Math.abs(b.x - P._lx) < (b.w + w) / 2 + 4 && Math.abs(b.y - y) < h); if (!hit) break; y = hit.y + h; }
+      boxes.push({ x: P._lx, y, w });
+      P.lab.style.transform = `translate(${P._lx.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
     }
   }
   let resolve;

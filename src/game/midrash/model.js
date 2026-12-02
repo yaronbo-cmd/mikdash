@@ -3,6 +3,8 @@
  *   §3  first attempt only; triples: the triple's first submission decides its three items; % = correct / all, no rounding
  *   §3  grades: fail < 60% ≤ ok < 80% ≤ good < 100% = perfect (hints count as wrong)
  *   §5  mastery per group-level: none → intro (any round) → baki (≥80% in two rounds, different questions, two different games)
+ *       (wave 1: a level with ONE game reaches "baki" in that game only, marked s.one = 1 and shown "בקיא (משחק אחד)"; a good
+ *        round in a second game clears it; the ranks that need "all 12" count only full baki — ranks.js)
  *       → shalet (after baki, a round ≥90% without hints at least 2 play-days later); drop one state on <60% in two review rounds
  *   §5.3 spaced review: a wrong item is due after 1, 3, 7 play-days (play-days, not calendar days: Shabbat never breaks it)
  *   §9  pay: (a) 10 per item, once per item id, the first time it is right on a first attempt (anywhere: here or the hall);
@@ -16,6 +18,10 @@ export const ITEM_PTS = 10;
 export const BONUS = { fail: 0, ok: 0, good: 20, perfect: 40 };
 export const STATES = ['none', 'intro', 'baki', 'shalet'];
 export const STATE_HE = { none: 'טרם נלמד', intro: 'בהיכרות', baki: 'בקיא', shalet: 'שולט' };
+/** the state as the child sees it: "בקיא" reached in one game only (wave 1, one game per level) says so */
+export const stateHe = (s) => (s && (s.st === 'baki' || s.st === 'shalet') && s.one ? STATE_HE[s.st] + ' (משחק אחד)' : STATE_HE[(s && s.st) || 'none']);
+/** full mastery = baki or shalet in two different games (spec §5); "one" = in one game only (a wave-1 level with one game) */
+export const isFull = (s) => !!s && (s.st === 'baki' || s.st === 'shalet') && !s.one;
 export const REVIEW_STEPS = [1, 3, 7];
 
 /** the grade of a round from its counts — exact fractions, no rounding (5/9 is 55.6%, not 60%) */
@@ -94,7 +100,7 @@ export function scoreRound(m, r) {
     if (!(m.rounds[gk] >= pct)) { newBest = m.rounds[gk] != null; m.rounds[gk] = pct; }
   }
   // mastery
-  const s = level(m, r.group, r.level), before = s.st;
+  const s = level(m, r.group, r.level), before = s.st, beforeHe = stateHe(s);
   const ids = res.map((x) => x.id);
   if (s.st === 'none') s.st = 'intro';
   if (!r.review && pct >= 80) {
@@ -103,8 +109,12 @@ export function scoreRound(m, r) {
     if (s.st === 'intro') {
       // solo (one game can play this level so far): the same game counts; when the level's pool is too small for two different
       // sets (a board of 6 names is always the same 6), two good rounds on two different play-days prove it instead (wave 1)
-      const ok2 = s.hi.some((a, i) => s.hi.some((b, j) => j > i && (r.solo || a.game !== b.game) && (differentSets(a.ids, b.ids) || (r.small && a.day !== b.day))));
-      if (ok2) { s.st = 'baki'; s.bakiDay = day; }
+      const pair = (cross) => s.hi.some((a, i) => s.hi.some((b, j) => j > i && (cross ? a.game !== b.game : true) && (differentSets(a.ids, b.ids) || (r.small && a.day !== b.day))));
+      if (pair(true)) { s.st = 'baki'; s.bakiDay = day; s.one = 0; }
+      else if (r.solo && pair(false)) { s.st = 'baki'; s.bakiDay = day; s.one = 1; }
+    } else if ((s.st === 'baki' || s.st === 'shalet') && s.one && s.hi.some((h) => h.game !== r.game)) {
+      // round-1 review (ChatGPT): "בקיא" from one game is marked "במשחק אחד" until a good round in a second game completes it
+      s.one = 0;
     }
   }
   if (s.st === 'baki' && pct >= 90 && day - s.bakiDay >= 2 && before === 'baki') s.st = 'shalet';
@@ -114,7 +124,7 @@ export function scoreRound(m, r) {
   }
   m.log.push({ d: day, g: r.group, l: r.level, game: r.game, pct: Math.round(pct * 10) / 10, rv: r.review ? 1 : 0 });
   if (m.log.length > 200) m.log.splice(0, m.log.length - 200);
-  return { right, total, pct, grade, pay: { items: itemPts, bonus, total: itemPts + bonus }, before, after: s.st, due, newBest };
+  return { right, total, pct, grade, pay: { items: itemPts, bonus, total: itemPts + bonus }, before, after: s.st, beforeHe, afterHe: stateHe(s), due, newBest };
 }
 /** items whose review is due today (the badge on the home button counts them, at most 9 shown) */
 export function dueItems(m) { const d = m.days; return Object.keys(m.items).filter((id) => m.items[id].due && m.items[id].due <= d); }

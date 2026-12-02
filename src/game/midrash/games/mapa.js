@@ -51,7 +51,8 @@ export function run(root, o = {}) {
   function draw() {
     const t = tasks[ti], Q = t.Q, vb = VIEWS[t.view] || VIEWS.azara;
     const fs = vb[2] / 30;
-    S.q(`${esc(Q.q)}<small>שאלה ${ti + 1} מתוך ${tasks.length} · גע במקום הנכון במפה${t.show ? '' : ' (צפון למעלה, מזרח מימין)'}</small>`);
+    const anyIllus = t.opts.some((id) => (SPOT.get(id) || {}).illus);
+    S.q(`${esc(Q.q)}<small>שאלה ${ti + 1} מתוך ${tasks.length} · גע במקום הנכון במפה${t.show ? '' : ' (צפון למעלה, מזרח מימין)'}${anyIllus ? ' · קו דק ומקוטע = מקום משוער (המחשה)' : ''}</small>`);
     S.msg('');
     const m = S.main; m.innerHTML = '';
     const w = el('div', 'mm-wrap');
@@ -61,7 +62,7 @@ export function run(root, o = {}) {
       <defs><marker id="mm-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C8321E"/></marker></defs>
       ${planSVG()}
       ${ref ? `<rect class="mm-ref" x="${ref.r[0]}" y="${ref.r[1]}" width="${ref.r[2]}" height="${ref.r[3]}"/><text class="mm-lab" x="${cen(ref)[0]}" y="${ref.r[1] + ref.r[3] / 2}" text-anchor="middle" font-size="${fs}">${esc(ref.he)}</text>` : ''}
-      ${opts.map(({ s, k }) => `<rect class="mm-r" data-k="${k}" x="${s.r[0]}" y="${s.r[1]}" width="${s.r[2]}" height="${s.r[3]}" rx="${Math.min(s.r[2], s.r[3]) * 0.12}"/>`).join('')}
+      ${opts.map(({ s, k }) => `<rect class="mm-r${s.illus ? ' illus' : ''}" data-k="${k}" x="${s.r[0]}" y="${s.r[1]}" width="${s.r[2]}" height="${s.r[3]}" rx="${Math.min(s.r[2], s.r[3]) * 0.12}"/>`).join('')}
       ${t.show ? opts.map(({ s }) => `<text class="mm-lab" x="${cen(s)[0]}" y="${s.r[1] - fs * 0.3}" text-anchor="middle" font-size="${fs * 0.85}">${esc(s.he)}</text>`).join('') : ''}
       ${compass(vb)}
       <g class="mm-fx"></g></svg>`;
@@ -88,11 +89,12 @@ export function run(root, o = {}) {
       busy = true;
       r.classList.add('ok'); S.burst(r, { n: 30 }); sfx('lock'); haptic(15);
       const s = SPOT.get(t.opts[k]);
-      svg.querySelector('.mm-fx').innerHTML = `<text class="mm-lab" x="${cen(s)[0]}" y="${cen(s)[1]}" text-anchor="middle" dominant-baseline="middle" font-size="${(VIEWS[t.view] || VIEWS.azara)[2] / 26}">${esc(s.he)}</text>`;
+      const vf = (VIEWS[t.view] || VIEWS.azara)[2];
+      svg.querySelector('.mm-fx').innerHTML = `<text class="mm-lab" x="${cen(s)[0]}" y="${cen(s)[1]}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 26}">${esc(s.he)}</text>${s.illus ? `<text class="mm-ill" x="${cen(s)[0]}" y="${cen(s)[1] + vf / 22}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 34}">המחשה: המקור לא קובע את המקום המדויק</text>` : ''}`;
       prog();
       await sleep(500);
       await proof(S.scr, { head: first.get(t.q) ? 'נכון בניסיון ראשון' : 'נמצא', sfx, go: ti + 1 < tasks.length ? 'לשאלה הבאה' : 'סיום',
-        rows: [{ ok: first.get(t.q), title: `${Q.q} ${Q.a[Q.ok]}`, text: Q.ex + (s.illus ? ' (המקום המדויק במפה: המחשה)' : ''), source: Q.source }] });
+        rows: [{ ok: first.get(t.q), title: `${Q.q} ${Q.a[Q.ok]}`, text: Q.ex + (s.illus ? ' · המקור קובע את הצד, לא את הנקודה: המקום המדויק במפה הוא המחשה.' : ''), source: Q.source }] });
       busy = false;
       ti++;
       if (ti < tasks.length) return draw();
@@ -105,7 +107,8 @@ export function run(root, o = {}) {
     const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz) || 1, cut = Math.min(L * 0.25, 20);
     svg.querySelector('.mm-fx').innerHTML = `<path class="mm-arrow" d="M${x0 + (dx / L) * cut} ${z0 + (dz / L) * cut} L${x1 - (dx / L) * cut} ${z1 - (dz / L) * cut}"/>`;
     const dir = (Math.abs(dz) > Math.abs(dx) * 0.5 ? (dz < 0 ? 'צפונה' : 'דרומה') : '') + (Math.abs(dx) > Math.abs(dz) * 0.5 ? (Math.abs(dz) > Math.abs(dx) * 0.5 ? ' ו' : '') + (dx > 0 ? 'מזרחה' : 'מערבה') : '');
-    S.msg(`לא כאן. המקום הנכון ${dir}, בערך ${dist(a, b)} אמה מכאן. נסו שוב.`, 'no');
+    // review r1: the distance is measured on the game's map (and says so when a spot is only an illustration)
+    S.msg(`לא כאן. המקום הנכון ${dir}, בערך ${dist(a, b)} אמה מכאן במפת המשחק${a.illus || b.illus ? ' (מקום משוער)' : ''}. נסו שוב.`, 'no');
     prog();
   }
   if (!tasks.length) { S.destroy(); return Promise.resolve(null); }

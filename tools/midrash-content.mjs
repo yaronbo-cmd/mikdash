@@ -7,7 +7,8 @@
  *   · question: id, item, type, q, a[≥2], ok (index in a), ex, source, its own evidence_scope + status (not inherited)
  *   · only a verified question of a verified item enters the pool the game draws from; anything else in the ACTIVE pool = build blocked
  *   · no explicit divine name in any text (rule of the house, §13)
- *   · a level opens with ≥8 items and ≥8 questions; the games that can play it are listed (wave 1: שמות, מפת העזרה, סדר העבודה)
+ *   · a level opens with ≥8 items and ≥8 questions, on top of an open level below it; the games that can play it are listed
+ *     (wave 1: שמות, מפת העזרה, סדר העבודה; the spec's gate is two games, a level with one is marked gate 'wave1')
  * Chains for "סדר העבודה" (Timeline) come only from a verified item whose own sentence states the order (seq.json names the item and
  * the steps; the tool checks that every step is a substring of the item's text, in the same order). Map tasks (map.json) name a verified
  * makom question and the map spots of its answers; the tool checks that every question and spot exists.
@@ -120,9 +121,18 @@ export function check(c, { wave = WAVE } = {}) {
       seder: chains.filter((ch) => ch.group === g && ch.level === l).reduce((n, ch) => n + ch.steps.length, 0),
     };
     const games = WAVE_GAMES.filter((k) => units[k] >= MIN.unit);
-    const open = its.length >= MIN.items && qs.length >= MIN.questions && games.length >= 1;
-    levels[`${g}-${l}`] = { items: its.length, questions: qs.length, units, games, open, solo: games.length === 1 };
+    // review r1: (a) a level opens only on top of an open level below it (spec §5.2: level N+1 after N), so content alone never
+    // opens a level the child cannot reach; (b) the spec's gate is TWO games; wave 1 opens with one and marks it (gate: 'wave1')
+    const below = l === 1 || (levels[`${g}-${l - 1}`] || {}).open;
+    const open = its.length >= MIN.items && qs.length >= MIN.questions && games.length >= 1 && !!below;
+    levels[`${g}-${l}`] = { items: its.length, questions: qs.length, units, games, open, solo: games.length === 1, gate: games.length >= 2 ? 'spec' : 'wave1' };
+    // every pair on a שמות board must be the only match: two zihui questions of a level with the same right answer are reported
+    const seen = new Map();
+    for (const q of qs.filter((x) => x.type === 'zihui')) { const a = q.a[q.ok]; if (seen.has(a)) warn(`${q.id}: same answer as ${seen.get(a)} ("${a}"); never on the same board`); else seen.set(a, q.id); }
   }
+  // one kind of thinking per game (spec §3): a question belongs to exactly one wave game by its type
+  const TYPE_GAME = { zihui: 'shemot', makom: 'mapa' };
+  for (const q of pool.questions) if (TYPE_GAME[q.type] === 'shemot' && tasks.some((t) => t.q === q.id)) err(`${q.id}: in two games`);
   return { errors, warnings, pool, chains, tasks, levels, spots: [...spots.values()] };
 }
 

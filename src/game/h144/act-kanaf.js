@@ -217,8 +217,8 @@ export const KANAF_ACT = {
 
     /* ── level C: the upper storey's floor ── */
     const Fl = { beams: [], boards: [], kohen: null, u: 0.5, w: 0.5, guardT: -1 };
-    const Fn = frameOf('nitzotz'), FY = W4.floorY;
-    const beamX = (i) => Fn.c - 5 + i * 5, boardZ = (b) => -73.1 + b * 1.0;
+    const Fn = frameOf('nitzotz'), FY = W4.floorY + 0.7;   // (the boards' plane: the beams lie on the ascent stones)
+    const beamX = (i) => Fn.c - 4 + i * 4, boardZ = (b) => -73.1 + b * 1.0;
     function buildFloor(A) {
       const Ms = mats(A.T);
       for (let i = 0; i < 3; i++) Fl.beams.push(A.box(0.7, 0.7, 6.2, Ms.cedarD, beamX(i), FY - 0.35, -70.5));

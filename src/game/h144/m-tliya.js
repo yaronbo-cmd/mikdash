@@ -69,8 +69,9 @@ export function makeTliya(o = {}) {
   M.rub = (s) => {
     const f = Lf(); if (M.part !== 'soot' || f.fitted || !f.black) return null;
     const wasBlack = f.black[s]; f.ring[s]--; f.rubs++;
-    f.black = null;   // (the stone changed: a new check shows the new contact)
-    if (!wasBlack) { f.extra++; f.pits.push(s); hurt('light', 'pit'); return ev({ k: 'pit', s }); }
+    // (a rubbed place is no longer in contact: its soot is gone; the others' stays until the next check shows the new contact)
+    if (!wasBlack) { f.extra++; f.pits.push(s); f.black = null; hurt('light', 'pit'); return ev({ k: 'pit', s }); }
+    f.black[s] = false; if (!f.black.some(Boolean)) f.black = null;
     return ev({ k: 'rub', s });
   };
   /** the rocking test: the pattern pressed on side s (0 … 7): it rocks when a sector there is lower than the rest */

@@ -41,7 +41,7 @@ export const BARIACH_ACT = {
         A.stand = { x: F.c, z: F.inn(9) };
       },
       cam(A) { return gateCam(gk, { d: 22, up: 7, ty: FLOOR + 4 }); },
-      ready(A) { A.bot = { right: () => rightBtn(A), left: () => leftBtn(A), edge: (i) => edgePt(A, i), lens: (L) => lenPt(A, L), hole: (i) => holePt(A, i), step: () => stepPt(A) }; },
+      ready(A) { A.bot = { right: () => rightBtn(A), left: () => leftBtn(A), edge: (i) => edgePt(A, i), lens: (L) => lenPt(A, L), hole: (i) => holePt(A, i), step: () => stepPt(A), seq: (w) => seqPt(A, w) }; },
       claim(f, A) {
         if (!M || M.done) return null;
         const p = M.part, R = rightBtn(A), Lb = leftBtn(A);

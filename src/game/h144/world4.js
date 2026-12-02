@@ -129,10 +129,11 @@ function ensure(X) {
   // the upper storey's floor over שער הניצוץ (on the wall's top, BOOK nitzotz:floor) and its gold blueprint
   const Fn = frameOf('nitzotz');
   SH.floor = new T.Group(); SH.root.add(SH.floor);
-  for (let b = 0; b < 6; b++) box(T, 12, 0.35, 0.98, Ms.cedar, Fn.c, W4.floorY + 0.2, -73.1 + b * 1.0, SH.floor);
-  for (const x of [-6, 6]) box(T, 0.3, 2.4, 0.3, Ms.cedarD, Fn.c + x, W4.floorY + 1.4, -67.8, SH.floor);
-  box(T, 12.3, 0.25, 0.25, Ms.cedarD, Fn.c, W4.floorY + 2.5, -67.8, SH.floor);
-  SH.floorGhost = box(T, 12, 0.35, 6, Ms.gold, Fn.c, W4.floorY + 0.2, -70.5, SH.root);
+  for (let i = 0; i < 3; i++) box(T, 0.7, 0.7, 6.2, Ms.cedarD, Fn.c - 4 + i * 4, W4.floorY + 0.35, -70.5, SH.floor);
+  for (let b = 0; b < 6; b++) box(T, 12, 0.35, 0.98, Ms.cedar, Fn.c, W4.floorY + 0.9, -73.1 + b * 1.0, SH.floor);
+  for (const x of [-6, 6]) box(T, 0.3, 2.4, 0.3, Ms.cedarD, Fn.c + x, W4.floorY + 2.1, -67.8, SH.floor);
+  box(T, 12.3, 0.25, 0.25, Ms.cedarD, Fn.c, W4.floorY + 3.2, -67.8, SH.floor);
+  SH.floorGhost = box(T, 12, 0.35, 6, Ms.gold, Fn.c, W4.floorY + 0.9, -70.5, SH.root);
   // Beit HaMoked's slab on the chel side, its ring and chain (BOOK moked:slab)
   SH.slab = new T.Group(); SH.root.add(SH.slab);
   { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); }

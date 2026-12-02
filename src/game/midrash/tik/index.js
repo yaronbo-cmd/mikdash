@@ -10,7 +10,12 @@ import { el, btn, esc, sleep } from '../../ulam/kit.js';
 const SLOT_HE = { name: 'הקרבן', sh: 'מקום השחיטה', eat: 'למי', where: 'איפה', until: 'עד מתי' };
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
-  const cards = T.makeRound(o.seed || ((Date.now() / 1000) | 0)).map((s) => ({ ...s, fill: {}, firstOk: null, tries: 0, nearUsed: false, solved: false }));
+  const cards = T.makeRound(o.seed || ((Date.now() / 1000) | 0)).map((s) => {
+    // a slot the scene already tells (its clue is the very fact) comes written in and locked: the child fills only what must be deduced
+    const fill = {}, given = new Set();
+    for (const id of s.c) { const [p] = T.CLUE[id]; if (p === 'sh' || p === 'eat' || p === 'until') { fill[p] = T.WORD[p][T.K[s.a][p]]; given.add(p); } }
+    return { ...s, fill, given, firstOk: null, tries: 0, nearUsed: false, solved: false };
+  });
   let i = 0, sel = 'name', done = null;
   try { globalThis.__M147_TIK = { cards, T, get i() { return i; } }; } catch (e) { /* robots only */ }
   const scr = el('div', 'mt-scr'); root.appendChild(scr);
@@ -35,13 +40,14 @@ export function run(root, o = {}) {
   }
   function slotBtn(slot) {
     const c = cards[i], v = c.fill[slot];
+    if (c.given.has(slot)) return `<span class="mt-slot given" title="ידוע מהזירה">${esc(v)}</span>`;
     return `<button type="button" class="mt-slot ${v ? 'full' : ''} ${sel === slot ? 'sel' : ''}" data-slot="${slot}">${v ? esc(v) : `<em>${SLOT_HE[slot]}</em>`}</button>`;
   }
   function drawCard() {
     const c = cards[i];
     const S = scr.querySelector('.mt-sent');
     S.innerHTML = `${slotBtn('name')} נשחט ${slotBtn('sh')}, ונאכל ${slotBtn('eat')} ${slotBtn('where')}, ${slotBtn('until')}.`;
-    S.querySelectorAll('.mt-slot').forEach((b) => b.addEventListener('click', () => {
+    S.querySelectorAll('button.mt-slot').forEach((b) => b.addEventListener('click', () => {
       const s = b.dataset.slot;
       if (c.solved) return;
       if (c.fill[s]) { delete c.fill[s]; sel = s; sfx('ui'); } else sel = s;
@@ -103,6 +109,7 @@ export const TIK_CSS = `
 .mt-paper{background:linear-gradient(#FFFDF4,#F4EAD0);border-radius:12px;padding:14px;box-shadow:0 4px 0 #C9B48A,0 8px 18px #0003}
 .mt-sent{font-size:18px;font-weight:700;line-height:2.4}
 .mt-slot{display:inline-block;min-width:96px;min-height:40px;padding:2px 10px;border-radius:10px;border:2px dashed #A88A50;background:#FFF8E6;font:inherit;font-size:16px;font-weight:900;color:#3E2A50;vertical-align:middle;line-height:1.3}
+.mt-slot.given{display:inline-flex;align-items:center;justify-content:center;border-style:solid;border-color:#7FA86A;background:#E6F2DC;color:#2E5020}
 .mt-slot em{font-style:normal;font-weight:600;font-size:12px;color:#A88A50}.mt-slot.full{border-style:solid;background:#EDE4FF}.mt-slot.sel{outline:3px solid #FFB020;outline-offset:1px}
 .mt-bank{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:0}
 .mt-w{border:0;border-radius:12px;background:#fff;padding:6px 12px;font:inherit;font-weight:800;font-size:14px;min-height:40px;box-shadow:0 2px 0 #C9B48A}.mt-w.used{opacity:.3}

@@ -4,15 +4,15 @@ module.exports = async ({ pg, shot, log, wait }) => {
   await wait(1200);
   log('still', await shot('tik-start'));
   for (let n = 0; n < 6; n++) {
-    const card = await pg.evaluate(() => { const X = globalThis.__M147_TIK; const c = X.cards[X.i]; return X.T.card(c.a); });
+    const card = await pg.evaluate(() => { const X = globalThis.__M147_TIK; const c = X.cards[X.i]; return X.T.card(c.a).filter((b) => !c.given.has(b.slot)); });
     const fill = async (words) => { for (const [slot, w] of words) { await pg.click(`.mt-slot[data-slot="${slot}"]`); await pg.click(`.mt-w:text-is("${w}")`).catch(async () => { await pg.evaluate((w) => [...document.querySelectorAll('.mt-w')].find((b) => b.textContent === w).click(), w); }); await wait(60); } };
     if (n === 0) {
-      const wrong = card.map((b) => [b.slot, b.right]); wrong[3][1] = wrong[3][1] === 'בעזרה' ? 'בכל העיר' : 'בעזרה'; wrong[4][1] = wrong[4][1] === 'ליום ולילה, עד חצות' ? 'לשני ימים ולילה אחד' : 'ליום ולילה, עד חצות';
+      const wrong = card.map((b) => [b.slot, b.slot === 'where' ? (b.right === 'בעזרה' ? 'בכל העיר' : 'בעזרה') : b.slot === 'name' ? (b.right === 'שלמים' ? 'תודה' : 'שלמים') : b.right]);
       await fill(wrong); log('still', await shot('tik-filled'));
       await pg.click('.mt-go'); await wait(500); log('still', await shot('tik-near'));
       log('msg', await pg.evaluate(() => document.querySelector('.mt-msg')?.textContent));
-      for (const s of ['where', 'until']) await pg.click(`.mt-slot[data-slot="${s}"]`);
-      await fill(card.slice(3).map((b) => [b.slot, b.right]));
+      for (const s of ['where', 'name']) await pg.click(`.mt-slot[data-slot="${s}"]`);
+      await fill(card.filter((b) => b.slot === 'where' || b.slot === 'name').map((b) => [b.slot, b.right]));
     } else await fill(card.map((b) => [b.slot, b.right]));
     await pg.click('.mt-go'); await wait(1100);
     if (n === 0) log('still', await shot('tik-solved'));

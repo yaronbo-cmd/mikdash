@@ -12,7 +12,8 @@ import { BOOK } from '../world/grid.js';
 import { GATES, GATE } from './plan4.js';
 
 export const W4 = BOOK.s04.w4;
-export const FLOOR = W4.floor, HEAD = W4.head, LEAF_H = 20.3, LEAF_W = 5, POST_R = 0.25, THICK = 0.42;
+export let FLOOR = W4.floor;   // (the court's floor as the world shows it: set from the world, see floorFrom)
+export const HEAD = W4.head, LEAF_H = 20.3, LEAF_W = 5, POST_R = 0.25, THICK = 0.42;
 export const OPEN_DAY = 1.45;   // (by day the leaves stand open into the court, §1.3)
 /** a gate's frame: c (x of its middle), f (the court's face z), k (+1 north: into the court is +z), zp (the pivots' line), zb (the beam's) */
 export function frameOf(gk) {
@@ -115,8 +116,12 @@ function gateGroup(T, gk) {
   Q.key = box(T, 0.5, 0.9, 0.12, Ms.cedarL, F.c - 7.6, FLOOR + 4.4, F.f + F.k * 0.55, Q.lock);
   return Q;
 }
+/** the court's floor in front of the gates as the world shows it now (the new line's world: 16; the openings were cut from 6, stage 2's
+ *  BOOK: the new stage 2 will set the openings and lintels on the court's floor — until then the leaves stand on the floor that is there) */
+export function floorFrom(X) { try { const y = X.ground(GATES[1].c, W4.face.N + 8); if (Number.isFinite(y)) FLOOR = y; } catch (e) { /* */ } return FLOOR; }
 function ensure(X) {
   if (SH.root && SH.root.parent && SH.X === X) return true;
+  floorFrom(X);
   const T = X.THREE; if (!T || !X.props || !X.props.root) return false;
   SH.X = X; SH.root = new T.Group(); SH.root.name = 'h144-world'; X.props.root.add(SH.root); SH.gates = {};
   for (const g of GATES) { const Q = gateGroup(T, g.key); SH.root.add(Q.G); SH.gates[g.key] = Q; }

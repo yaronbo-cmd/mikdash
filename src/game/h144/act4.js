@@ -4,7 +4,8 @@
  * over three pegs, and THE CLOSE LOOK: where exactness is asked the place is shown enlarged in a round window (the material itself:
  * wood, light, soot; no gauge, no number, §0), so that the 40 tolerance is ≥ 16 dp a side and the 20 one ≥ 32 dp. */
 import { act3d, addLabels, DP } from '../h139/act3d.js';
-import { leafMesh, frameOf, pivotOf, hideGate, FLOOR, LEAF_H, LEAF_W, POST_R, mats } from './world4.js';
+import { leafMesh, frameOf, pivotOf, hideGate, FLOOR, LEAF_H, LEAF_W, POST_R, mats, floorFrom } from './world4.js';
+export { floorFrom };
 
 addLabels({
   crush: 'כתף השגם נמעכה', pegBreak: 'היתד נשבר', plankCrack: 'הלוח נסדק', pit: 'גומה באבן', slam: 'טריקה: שבב בשפת הכנף',
@@ -24,6 +25,7 @@ export function gateOfWork(m, X) {
 export function standAt(gk, d = 9, dx = 0) { const F = frameOf(gk); return { x: F.c + dx, z: F.inn(d), face: [F.c, F.f] }; }
 /** the act's own copy of the gate: two leaves (wood, and their gold blueprint), the world's gate hidden until the act ends */
 export function gateInAct(A, gk, o = {}) {
+  floorFrom(A.X);
   const T = A.T, F = frameOf(gk), Q = { F, leaves: [], ghosts: [] };
   for (let i = 0; i < 2; i++) {
     const P = pivotOf(gk, i);

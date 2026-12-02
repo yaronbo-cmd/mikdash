@@ -1,0 +1,179 @@
+/* ── build 144 ── h144/act-bariach.js — minigame 3 "הבריח והמפתח" in the world (spec nusach 7 §3.3; the rules: m-bariach.js).
+ * The gate's two leaves are shut (a leaf may stand a finger open). The beam's axis 0.7 amah off the wall: the bracket west, the pin
+ * house on the west leaf, the loop on the east one, the pocket east.
+ *  · THE PIN HOUSE: LEFT moves it up and down; the close look is the sight through its passage to the pocket's mouth; RIGHT pegs it.
+ *  · THE BEAM: LEFT raises its head up the guide; RIGHT slides it east. An ajar leaf stops it: LEFT presses that leaf's edge.
+ *  · THE KEY: LEFT stands the soft plate, RIGHT presses (each pin's shoulder leaves a line); LEFT puts a peg from the tray in a hole
+ *    (seen against its black line), RIGHT sets it. The trial: LEFT pushes the key in and up, RIGHT pulls the beam.
+ *  · ONE LOCKING, THEN THE GATE OPENS: each step at its place, one at a time.
+ *  · LEVEL C (Beit HaMoked): the wicket's lock built from the soot alone, tried by what it does; the slab, the keys on its chain, and the
+ *    order of Middot 1:9 / Tamid 1:3. */
+import { makeBariach, BR } from './m-bariach.js';
+import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, loupe, loupeAt, rightBtn, leftBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
+import { W4 } from './world4.js';
+
+const LENS = [3, 4, 5, 6, 7];
+const TL_LBL = { cover: 'סוגרים את המכסה', keyUp: 'המפתח פנימה ולמעלה', boltIn: 'הנגר פנימה', keyOut: 'המפתח החוצה', pull: 'מושכים: נעול' };
+const OP_LBL = { keyUp: 'המפתח פנימה ולמעלה', boltOut: 'הנגר יוצא', leafA: 'דוחפים את הכנף המערבית', leafB: 'דוחפים את המזרחית', hook: 'המפתח על הוו' };
+const SQ_LBL = { ring: 'מגביהים בטבעת', take: 'נוטלים את המפתח', wopen: 'פותחים את הפשפש', wlock: 'נועלים אותו', back: 'המפתח לשלשלת', down: 'הטבלה למקומה' };
+export const BARIACH_ACT = {
+  icon: '🔑', title: 'הבריח והמפתח',
+  walkLine: (m) => (m && m.lv === 3 ? 'אל בית המוקד: המנעול של הפשפש, והטבלה' : 'אל השער: נגר, מנעול ומפתח'),
+  stand(m, X) { const gk = gateOfWork(m, X); return standAt(gk, 9, -3); },
+  prepare() {},
+  make: (m, X) => {
+    let M = null, Q = null, gk = 'korban', F = null, hole = 0, keyK = 0;
+    const V = {};
+    const st = X.M && X.M.st, seed = ((st && st.seed) | 0) + ((st && st.visits.bariach) | 0) * 29 + 5;
+    const def = {
+      build(A) {
+        gk = gateOfWork(m, X); F = frameOf(gk);
+        const R0 = (seed * 9301 + 49297) % 233280 / 233280;
+        M = makeBariach({ lv: A.lv, seed, ajar: A.lv === 3 ? [false, false] : [R0 < 0.5, R0 >= 0.5 && A.lv === 2], keys: 6 }); A.model = M;
+        Q = gateInAct(A, gk, { ghost: false });
+        const Ms = mats(A.T);
+        for (const L of Q.leaves) { for (const r of L.pegs) for (const p of r) p.visible = true; if (L.loop) L.loop.visible = true; }
+        if (A.lv === 3) Q.leaves[1].wicket.visible = true;
+        V.bracket = A.box(1.4, 1.8, 1.1, Ms.stone, F.c - 6, FLOOR + 3, F.zb);
+        V.pocket = A.box(1.6, 1.8, 1.1, Ms.stone, F.c + 6, FLOOR + 3, F.zb);
+        V.beam = A.box(13, 0.55, 0.55, Ms.cedarD, 0, 0, 0);
+        V.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], FLOOR + 0.15, W4.slab[1]); V.slab.visible = false;
+        A.stand = { x: F.c, z: F.inn(9) };
+      },
+      cam(A) { return gateCam(gk, { d: 22, up: 7, ty: FLOOR + 4 }); },
+      ready(A) { A.bot = { right: () => rightBtn(A), left: () => leftBtn(A), edge: (i) => edgePt(A, i), lens: (L) => lenPt(A, L), hole: (i) => holePt(A, i), step: () => stepPt(A) }; },
+      claim(f, A) {
+        if (!M || M.done) return null;
+        const p = M.part, R = rightBtn(A), Lb = leftBtn(A);
+        if (p === 'box') { if (near(f, R, 56)) { M.boxPeg(); A.snd('wedge'); return 'tap'; } if (isLeft(f, A)) { f.data = { y0: M.box.y }; return 'boxy'; } return null; }
+        if (p === 'head') { if (isLeft(f, A)) return 'head'; if (near(f, R, 56) && M.box.rub) { M.boxAgain(); return 'tap'; } return null; }
+        if (p === 'slide') { for (const i of [0, 1]) if (M.ajar[i] && near(f, edgePt(A, i), 70)) { M.press(i); A.snd('wood'); return 'tap'; } if (!isLeft(f, A)) { f.data = { last: 0 }; return 'slide'; } return null; }
+        if (p === 'soot') { if (!M.plate && near(f, Lb, 56)) { M.plateIn(); A.snd('stone'); return 'tap'; } if (M.plate && near(f, R, 56)) { M.pressPlate(); A.snd('thud'); return 'tap'; } return null; }
+        if (p === 'key' || (p === 'trial' && !A.has('key'))) {
+          for (let i = 0; i < M.n; i++) if (near(f, holePt(A, i), 26)) { hole = i; A.snd('tap'); return 'tap'; }
+          for (const L of LENS) if (near(f, lenPt(A, L), 22)) { M.place(hole, L); A.snd('wood'); return 'tap'; }
+          if (p === 'key' && near(f, R, 56) && M.pegs[hole] != null) { M.setPeg(hole); A.snd('wedge'); const nx = M.set.findIndex((s, i) => !s && M.pegs[i] == null); if (nx >= 0) hole = nx; return 'tap'; }
+          if (p === 'trial') {
+            if (A.lv === 3 && near(f, R, 56)) { M.wtry(); A.snd('tap'); return 'tap'; }
+            if (isLeft(f, A)) { f.data = { k0: 0 }; return 'key'; }
+            if (near(f, R, 56)) { M.pullBolt(); A.snd('wood'); return 'tap'; }
+          }
+          return null;
+        }
+        if (p === 'trial') { if (near(f, R, 56)) { M.pullBolt(); A.snd('wood'); return 'tap'; } return null; }
+        if (p === 'tlock' || p === 'open' || p === 'seq') { if (near(f, stepPt(A), 56)) return 'step'; if (p === 'seq') for (const w of Object.keys(SQ_LBL)) if (near(f, seqPt(A, w), 30)) { M.order(w); A.snd('tap'); return 'tap'; } return null; }
+        if (p === 'slab') { if (near(f, R, 56)) { M.slabDown(); A.snd('stone'); return 'tap'; } if (isLeft(f, A)) { f.data = { x0: M.slab.x }; return 'slabx'; } return null; }
+        if (p === 'hang') { if (near(f, R, 56)) { M.hangKey(); A.snd('tap'); return 'tap'; } return null; }
+        return null;
+      },
+      move(f, A) {
+        if (f.role === 'boxy') M.boxY(f.data.y0 + (f.y - f.y0));
+        else if (f.role === 'head') M.headUp((f.y0 - f.y) / 120);
+        else if (f.role === 'slide') { const dp = Math.max(0, f.x - f.x0) * (F.k > 0 ? 1 : 1); const d = dp - f.data.last; if (d > 0) M.slide(d); f.data.last = Math.max(f.data.last, dp); }
+        else if (f.role === 'key') { keyK = Math.max(0, Math.min(1, (f.y0 - f.y) / 96)); M.keyIn(keyK); }
+        else if (f.role === 'slabx') M.slabX(f.data.x0 + (f.x - f.x0));
+      },
+      up(f, A) {
+        if (f.role === 'slide') M.slideEnd();
+        else if (f.role === 'key' && M.part !== 'trial') keyK = 0;
+        else if (f.role === 'step') {
+          if (M.part === 'tlock') { M.tlock(M.tlockStep()); A.snd('wood'); }
+          else if (M.part === 'open') { M.open(M.openStep()); A.snd('wood'); }
+        }
+      },
+      frame(dt, A) {
+        if (!M) return;
+        for (const e of A.drain(M)) onEvent(e, A);
+        // the leaves: shut, a finger open where ajar; opened at the end
+        const op = M.part === 'open' ? M.seq : M.done && A.lv !== 3 ? 5 : 0;
+        for (const i of [0, 1]) { const L = Q.leaves[i], tgt = (op >= 3 && i === 0) || (op >= 4 && i === 1) ? 1.45 : M.ajar[i] ? 0.06 : 0; L.th0 = (L.th0 || 0) + (tgt - (L.th0 || 0)) * Math.min(1, dt * 2.5); L.setTheta(L.th0); if (L.house) { L.house.visible = true; L.house.position.y = 3 + (M.box.set ? 0 : -M.box.y * 0.02); } }
+        // the beam: lying on the guide, its head up, sliding east through the stations
+        const B = M.bolt, out = M.part === 'open' && M.seq >= 2;
+        const x = F.c - 6 - 6.5 + 13 * B.x * (out ? 0 : 1) + (B.head < 1 && B.x === 0 ? -1 : 0), y = FLOOR + (B.head >= 1 && !out ? 3 : 0.3 + 2.7 * B.head);
+        V.beam.position.set(x + (B.x > 0 && !out ? 0 : 0), y, F.zb + (B.head >= 1 && !out ? 0 : F.k * 0.3)); V.beam.rotation.z = B.head > 0 && B.head < 1 ? 0.2 * B.head : 0;
+        if (A.lv === 3) { V.beam.visible = false; V.slab.visible = M.slab.set || M.part === 'slab'; V.slab.position.x = W4.slab[0] + (M.slab.set ? 0 : M.slab.x * 0.03); V.slab.position.y = FLOOR + 0.15 + (M.slab.set ? 0 : 0.6); }
+        if (M.done && !A.sent) { A.sent = true; A.say(A.lv === 3 ? 'המפתחות בשלשלת, והטבלה במקומה' : 'השער נפתח במפתח שבניתם', 2600); A.snd('tier'); A.finish(M.result(), M.out()); }
+        hintOf(A);
+      },
+      draw(g, A) {
+        if (!M || M.done) return;
+        const p = M.part, R = rightBtn(A), Lb = leftBtn(A), P = loupeAt(A, 0);
+        if (p === 'box') { drawSight(A, P); A.button(R.x, R.y, 40, '🔨', { label: 'יתדות' }); }
+        if (p === 'head') { const h = S(A, V.beam.position); A.disc(h.x - 40, h.y, 18 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('⬆', Lb.x, Lb.y, { px: 36, stroke: false }); if (M.box.rub) A.button(R.x, R.y, 30, '↺', { label: 'מחדש' }); }
+        if (p === 'slide') { A.text('➡', R.x, R.y, { px: 36, stroke: false }); for (const i of [0, 1]) if (M.ajar[i] && M.bolt.stuck === i) { const e = edgePt(A, i); A.disc(e.x, e.y, 26 + 3 * Math.sin(A.t * 6), null, '#FFD24A', 3); A.hand(e.x, e.y); } }
+        if (p === 'soot') { if (!M.plate) A.button(Lb.x, Lb.y, 40, '▭', { label: 'הלוח הרך' }); else A.button(R.x, R.y, 40, '✋', { label: 'לוחצים' }); }
+        if (p === 'key' || p === 'trial') drawKey(A, P);
+        if (p === 'tlock' || p === 'open') { const s = stepPt(A), w = p === 'tlock' ? TL_LBL[M.tlockStep()] : OP_LBL[M.openStep()]; A.button(s.x, s.y, 40, p === 'tlock' ? '🔒' : '🔓', { label: w || '' }); }
+        if (p === 'slab') { A.button(R.x, R.y, 40, '⬇', { label: 'מורידים' }); A.text('↔', Lb.x, Lb.y, { px: 36, stroke: false }); }
+        if (p === 'hang') A.button(R.x, R.y, 40, '🗝', { label: 'תולים מפתח', badge: Math.max(0, M.keys + 1 - M.hung) });
+        if (p === 'seq') for (const w of Object.keys(SQ_LBL)) { const q = seqPt(A, w); A.button(q.x, q.y, 26, '•', { label: SQ_LBL[w], px: 18 }); }
+      },
+      at() { return Q ? onLeaf(A0.T, Q.leaves[0], 3.5, 3, 0) : null; },
+      dbg() { return M ? { part: M.part, pts: M.pts, x: +M.bolt.x.toFixed(3), ajar: M.ajar.slice(), sh: M.sh.slice(), pegs: M.pegs.slice(), seq: M.seq, done: M.done } : {}; },
+    };
+    let A0 = null; const b0 = def.build; def.build = (A) => { A0 = A; b0(A); };
+    const edgePt = (A, i) => S(A, onLeaf(A.T, Q.leaves[i], 4.6, 6, 0));
+    const lenPt = (A, L) => { const Lb = leftBtn(A); return { x: Lb.x - 50 + LENS.indexOf(L) * 34, y: Lb.y + 20 }; };
+    const holePt = (A, i) => { const P = loupeAt(A, 0); return { x: P.x - 30 + i * 30 - (M.n - 1) * 15 + 30, y: P.y + P.R + 30 }; };
+    const stepPt = (A) => (({ cover: 1, keyUp: 0, keyOut: 0, pull: 0 })[M.part === 'tlock' ? M.tlockStep() : M.openStep()] === 0 ? leftBtn(A) : rightBtn(A));
+    const seqPt = (A, w) => { const i = Object.keys(SQ_LBL).indexOf(w), n = 6; return { x: A.W / 2 + (i - (n - 1) / 2) * Math.min(96, A.W / 7), y: A.H - 70 }; };
+    function onEvent(e, A) {
+      const k = e.k;
+      if (k === 'boxSet') { if (e.pts < 20) A.hint = 'הפתח לא נראה כולו: הנגר יעבור בחיכוך'; }
+      else if (k === 'onBracket') A.snd('wood');
+      else if (k === 'stammer') { A.snd('thud'); A.hint = 'הנגר נעצר: הכנף פתוחה כאצבע. לוחצים על שפתה'; }
+      else if (k === 'inPocket') { A.snd('wood'); A.buzz(25); }
+      else if (k === 'armed') { for (let i = 0; i < e.pins; i++) setTimeout(() => A.snd('tap'), 180 * i); }
+      else if (k === 'marks') A.say('כל כתף השאירה קו של פיח', 1800);
+      else if (k === 'keyLong') { A.snd('thud'); A.hint = 'המפתח לא נכנס עד הסוף: יתד ארוך מדי'; }
+      else if (k === 'clicks') { for (let i = 0; i < e.n; i++) setTimeout(() => A.snd('tap'), 150 * i); }
+      else if (k === 'stillLocked') { A.snd('thud'); A.hint = 'נעול: פין אחד לא עלה. יתד קצר מדי'; }
+      else if (k === 'freed') { A.snd('settle'); A.say('הנגר השתחרר', 1600); }
+      else if (k === 'held') { A.snd('thud'); A.say('הנגר לא זז: נעול', 1800); }
+      else if (k === 'notYet') { A.snd('tap'); A.hint = 'לא עכשיו: ' + SQ_LBL[e.want]; }
+      else if (k === 'slabOff') A.hint = 'הטבלה לא מעל מקומה';
+    }
+    function hintOf(A) {
+      const p = M.part;
+      if (p === 'box') A.hint = 'שמאל: מזיזים את בית הפינים עד שרואים את פי הכיס כולו · ימין: יתדות';
+      else if (p === 'head') A.hint = 'שמאל: מרימים את ראש הנגר על המוביל';
+      else if (p === 'slide' && M.bolt.stuck == null) A.hint = 'ימין: מחליקים את הנגר מזרחה';
+      else if (p === 'soot') A.hint = M.plate ? 'ימין: לוחצים על הלוח' : 'שמאל: הלוח הרך ברצפת החריץ';
+      else if (p === 'key') A.hint = 'נוגעים בחור, ובוחרים יתד מול הקו השחור · ימין: קובעים';
+      else if (p === 'trial') A.hint = A.lv === 3 ? 'ימין: מנסים את המפתח בבית הסגור' : 'שמאל: המפתח פנימה ולמעלה · ימין: מושכים את הנגר';
+      else if (p === 'tlock') A.hint = 'נעילת ניסיון: ' + TL_LBL[M.tlockStep()];
+      else if (p === 'open') A.hint = 'השער נפתח: ' + OP_LBL[M.openStep()];
+      else if (p === 'slab') A.hint = 'שמאל: הטבלה מעל מקומה · ימין: מורידים';
+      else if (p === 'hang') A.hint = 'תולים את המפתחות על השלשלת';
+      else if (p === 'seq') A.hint = 'הסדר: הטבלה, המפתח, הפשפש, ובחזרה';
+    }
+    function drawSight(A, P) {
+      loupe(A, P.x, P.y, P.R, (g) => {
+        g.fillStyle = '#5C3B1E'; g.fillRect(-P.R, -P.R, 2 * P.R, 2 * P.R);
+        g.fillStyle = '#FFF2C0'; g.fillRect(-P.R, -26, 2 * P.R, 52);   // the passage (light through it)
+        const o = M.box.y; g.fillStyle = '#B7A684'; g.fillRect(-P.R, -26, 2 * P.R, Math.max(0, o)); g.fillRect(-P.R, 26 + Math.min(0, o), 2 * P.R, Math.max(0, -o));
+        g.beginPath(); g.arc(0, o * 0.0, 20, 0, Math.PI * 2); g.fillStyle = 'rgba(20,14,8,.85)'; g.fill();   // the pocket's mouth, far
+      });
+    }
+    function drawKey(A, P) {
+      const R = rightBtn(A);
+      loupe(A, P.x, P.y, P.R, (g) => {
+        g.fillStyle = '#CDBE98'; g.fillRect(-P.R, -P.R, 2 * P.R, 2 * P.R);
+        const n = M.n, w = 30, x0 = -(n - 1) * w / 2, u = 9;   // (9 dp per finger)
+        for (let i = 0; i < n; i++) {
+          const x = x0 + i * w;
+          if (M.marks || A.lv === 3) { g.fillStyle = '#1E1A16'; g.fillRect(x - 10, 50 - M.sh[i] * u, 20, 3); }   // the soot line of each shoulder
+          const L = M.pegs[i]; if (L != null) { g.fillStyle = M.set[i] ? '#8A5A2E' : '#C8955A'; g.fillRect(x - 5, 50 - L * u - (M.key.lift || 0) * u, 10, L * u); }
+          if (i === hole) { g.strokeStyle = '#FFD24A'; g.lineWidth = 2; g.strokeRect(x - 12, -P.R + 4, 24, 2 * P.R - 8); }
+        }
+        g.fillStyle = '#7C5230'; g.fillRect(-P.R, 50 - (M.key.lift || 0) * u, 2 * P.R, 10);   // the key's board
+      });
+      for (let i = 0; i < M.n; i++) { const q = holePt(A, i); A.disc(q.x, q.y, 13, i === hole ? '#E8B060' : 'rgba(30,20,10,.6)', 'rgba(255,235,190,.8)', 2); }
+      for (const L of LENS) { const q = lenPt(A, L); A.rr(q.x - 6, q.y - L * 4, 12, L * 4, 3, '#C8955A', '#3A2410', 2); }
+      if (M.part === 'key') A.button(R.x, R.y, 40, '🔨', { label: 'קובעים' });
+      else A.button(R.x, R.y, 40, A.lv === 3 ? '🔑' : '⬅', { label: A.lv === 3 ? 'מנסים' : 'מושכים' });
+    }
+    void BR;
+    return act4(m, X, def);
+  },
+};

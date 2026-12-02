@@ -1,0 +1,89 @@
+/* ── build 144 ── h144/act-neila.js — the ending "הגיע זמן הנעילה" (spec nusach 7 §3.5; Middot 1:9): evening; the child does every step
+ * himself: lifts the slab by its ring (RIGHT drags up, it is heavy and rises slowly), takes the keys (a touch), then the six gates one
+ * after the other — one push for each leaf (the pushes he tuned himself: a well tuned gate shuts quietly, another with a creak; no
+ * penalty), THAT gate's key in and up (the clicks), the beam slides in, the key out (the pins drop). Then the keys back on the chain,
+ * the slab down. The first real locking: till now the gates stood open. */
+import { act4, gateInAct, gateCam, standAt, leftBtn, rightBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
+import { ORDER, GATE } from './plan4.js';
+import { W4, hideGate } from './world4.js';
+import { mag } from './m-swing.js';
+
+const STEPS = ['leafA', 'leafB', 'keyUp', 'boltIn', 'keyOut'];
+const LBL = { ring: 'מגביהים את הטבלה בטבעת', take: 'נוטלים את המפתחות', leafA: 'דוחפים את הכנף המערבית', leafB: 'דוחפים את המזרחית', keyUp: 'המפתח של השער: פנימה ולמעלה', boltIn: 'הנגר מחליק פנימה', keyOut: 'המפתח החוצה', back: 'המפתחות לשלשלת', down: 'הטבלה למקומה' };
+const RIGHTS = { ring: 1, leafA: 1, leafB: 1, boltIn: 1, down: 1 };
+export const NEILA_ACT = {
+  icon: '🗝', title: 'הגיע זמן הנעילה',
+  walkLine: () => 'הגיע זמן הנעילה: אל הטבלה של בית המוקד',
+  stand() { return standAt('moked', 8, 2); },
+  prepare() {},
+  make: (m, X) => {
+    const seq = ['ring', 'take', ...ORDER.flatMap((g) => STEPS.map((s) => g + ':' + s)), 'back', 'down'];
+    let i = 0, pts = 0, max = 0, gk = null, Q = null, slabY = 0, ringK = 0, A0 = null;
+    const st = X.M.st;
+    const cur = () => seq[i] || null;
+    const kind = () => { const c = cur(); return c && c.includes(':') ? c.split(':')[1] : c; };
+    function goGate(A, g) {
+      if (Q) { for (const L of Q.leaves) A.G.remove(L.g); hideGate(gk, false); }
+      gk = g; Q = gateInAct(A, g, { ghost: false });
+      for (const L of Q.leaves) { L.setTheta(1.45); if (L.house) L.house.visible = true; if (L.loop) L.loop.visible = true; for (const r of L.pegs) for (const p of r) p.visible = true; if (L.wicket) L.wicket.visible = g === 'moked'; }
+      const F = frameOf(g); Q.beam = A.box(13, 0.55, 0.55, mats(A.T).cedarD, F.c - 12.8, FLOOR + 0.3, F.zb + F.k * 0.3);
+      const c = gateCam(g, { d: 24, up: 9, ty: FLOOR + 6 }); X.shot(c.eye, c.aim, 1.1);
+    }
+    const def = {
+      build(A) {
+        A0 = A;
+        try { const E = X.pack && X.pack.time; if (E && E.setTime) E.setTime('dusk'); } catch (e) { /* */ }
+        const Ms = mats(A.T); let gy = FLOOR; try { gy = X.ground(W4.slab[0], W4.slab[1]); } catch (e) { /* */ }
+        A.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], gy + 0.15, W4.slab[1]); slabY = gy + 0.15;
+        A.keys = A.box(0.6, 1.0, 0.15, Ms.cedarL, W4.slab[0], gy + 0.6, W4.slab[1]);
+        A.stand = { x: W4.slab[0], z: W4.slab[1] + 6 };
+        max = 40 * 6 + 40;
+      },
+      cam() { return { eye: [W4.slab[0] + 4, FLOOR + 9, W4.slab[1] - 10], aim: [W4.slab[0], FLOOR, W4.slab[1]] }; },
+      ready(A) { A.bot = { step: () => btn(A) }; A.hint = LBL.ring; },
+      claim(f, A) { if (A.finished || !cur()) return null; return near(f, btn(A), 60) ? (kind() === 'ring' ? 'ring' : 'step') : null; },
+      move(f) { if (f.role === 'ring') ringK = Math.max(ringK, Math.min(1, (f.y0 - f.y) / 160)); },
+      up(f, A) {
+        if (f.role === 'ring') { if (ringK < 0.98) return; }
+        step(A);
+      },
+      frame(dt, A) {
+        if (A.slab) A.slab.position.y = slabY + (kind() === 'ring' ? ringK * 0.8 : i > 0 && i < seq.length - 1 ? 0.8 : 0);
+        if (Q) {
+          const c = cur() || '', s = c.split(':')[1], n = c.startsWith(gk + ':') ? STEPS.indexOf(s) : (ORDER.indexOf(gk) < ORDER.indexOf((c.split(':')[0]) || '') || !c.includes(':') ? 5 : 0);
+          Q.leaves.forEach((L, j) => { const shut = n > j; const tgt = shut ? 0 : 1.45; L.th0 = (L.th0 == null ? 1.45 : L.th0) + (tgt - (L.th0 == null ? 1.45 : L.th0)) * Math.min(1, dt * 2.2); L.setTheta(L.th0); });
+          const F = frameOf(gk); if (n >= 4) Q.beam.position.set(F.c, FLOOR + 3, F.zb);
+        }
+        A.hint = cur() ? LBL[kind()] : '';
+      },
+      draw(g, A) { if (!cur()) return; const p = btn(A), k = kind(); A.button(p.x, p.y, 40, k === 'ring' ? '⬆' : RIGHTS[k] ? '✋' : '🔑', { label: LBL[k] }); if (k === 'ring' && A.has('ring')) A.seg(p, A.has('ring'), 'rgba(255,235,190,.6)', 4); },
+      at() { return Q ? { x: frameOf(gk).c, y: FLOOR + 6, z: frameOf(gk).f } : { x: W4.slab[0], y: FLOOR + 2, z: W4.slab[1] }; },
+      dbg() { return { step: cur(), i, n: seq.length, pts }; },
+    };
+    const btn = (A) => (RIGHTS[kind()] ? rightBtn(A) : leftBtn(A));
+    function step(A) {
+      const c = cur(); if (!c) return; const k = kind();
+      if (c.includes(':')) {
+        const g = c.split(':')[0];
+        if (g !== gk) goGate(A, g);
+        if (k === 'leafA' || k === 'leafB') {
+          const hang = (st.gates[g].hang || [])[k === 'leafA' ? 0 : 1] || { L: [0, 0] }, quiet = mag(hang.L || [0, 0]) < 2;
+          A.snd(quiet ? 'wood' : 'grind'); if (k === 'leafB') { const q2 = mag(((st.gates[g].hang || [])[0] || { L: [0, 0] }).L || [0, 0]) < 2; const n = quiet && q2 ? 40 : 20; pts += n; try { X.hit(A.at(), n >= 40 ? 'gold' : 'good', { text: '' }); } catch (e) { /* */ } }
+        } else if (k === 'keyUp') { for (let j = 0; j < 3; j++) setTimeout(() => A.snd('tap'), 150 * j); }
+        else if (k === 'boltIn') A.snd('wood');
+        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); }
+      } else if (k === 'take') { A.keys.visible = false; A.snd('rope'); if (Q === null) goGate(A, ORDER[0]); }
+      else if (k === 'back') { A.snd('rope'); const c2 = { eye: [W4.slab[0] + 4, FLOOR + 9, W4.slab[1] - 10], aim: [W4.slab[0], FLOOR, W4.slab[1]] }; X.shot(c2.eye, c2.aim, 1.2); }
+      else if (k === 'down') { A.snd('stone'); pts += 40; }
+      i++; ringK = 0;
+      if (i >= seq.length) {
+        try { const E = X.pack && X.pack.time; if (E && E.setTime) E.setTime('night'); } catch (e) { /* */ }
+        A.say('ששת השערים נעולים. פתח ניקנור עוד מחכה לדלתותיו', 3200);
+        const share = max ? pts / max : 1;
+        A.finish({ stars: 3, share, pts, perfect: share >= 0.999, dmg: { light: 0, medium: 0, severe: 0 } }, {});
+      }
+    }
+    void A0;
+    return act4(m, X, def);
+  },
+};

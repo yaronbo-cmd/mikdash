@@ -1,0 +1,286 @@
+<title>פתחי הסורג</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f4f2ee; --panel:#fbfaf7; --fg:#26231f; --muted:#6b655c; --rule:#d9d3c9;
+  --fence:#7a4a22; --accent:#c2410c; --accent-soft:rgba(194,65,12,.14);
+  --step:#d8d1c4; --step-line:#a99f8f; --terrace:#ebe6dc; --court:#f6f3ed;
+  --wall:#8d867b; --pillar:#5d5850; --closed:#9a9184;
+  --pos:#2f7a4a; --neg:#a3352a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1a18; --panel:#22211e; --fg:#ece7de; --muted:#a59e92; --rule:#3a3732;
+    --fence:#d39a62; --accent:#ff8a4c; --accent-soft:rgba(255,138,76,.18);
+    --step:#36332e; --step-line:#5e584f; --terrace:#2b2925; --court:#242320;
+    --wall:#8a8378; --pillar:#d6cfc3; --closed:#7d766b;
+    --pos:#6cc38c; --neg:#f0857a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1a18; --panel:#22211e; --fg:#ece7de; --muted:#a59e92; --rule:#3a3732;
+  --fence:#d39a62; --accent:#ff8a4c; --accent-soft:rgba(255,138,76,.18);
+  --step:#36332e; --step-line:#5e584f; --terrace:#2b2925; --court:#242320;
+  --wall:#8a8378; --pillar:#d6cfc3; --closed:#7d766b;
+  --pos:#6cc38c; --neg:#f0857a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:"Assistant","Heebo","Arial Hebrew","Noto Sans Hebrew",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));text-align:right}
+h1,h2,h3{font-family:"Frank Ruhl Libre","David Libre","Times New Roman",serif;font-weight:700;line-height:1.25;margin:0}
+h1{font-size:clamp(28px,5vw,40px);margin-bottom:12px}
+h2{font-size:22px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h3{font-size:19px}
+p{margin:0 0 12px;max-width:65ch}
+.intro{font-size:18px;color:var(--fg)}
+
+.legend{list-style:none;margin:20px 0 8px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend svg{width:34px;height:16px;flex:none}
+
+.plan{margin-top:30px}
+.plan .num{font-family:"Frank Ruhl Libre",serif;color:var(--muted);font-size:15px;display:block;margin-bottom:2px}
+.plan h3{margin-bottom:6px}
+.plan figure{margin:10px 0 8px;background:var(--panel);border:1px solid var(--rule);padding:6px}
+.plan figure svg{display:block;width:100%;height:auto}
+.route{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin:6px 0 8px}
+.route svg{width:40px;height:12px;flex:none}
+.caption{color:var(--muted);font-size:16px}
+
+/* svg classes */
+svg text{direction:rtl;unicode-bidi:plaintext;font-family:"Assistant","Heebo",Arial,sans-serif}
+.s-step{fill:var(--step);stroke:none}
+.s-stepline{fill:none;stroke:var(--step-line);stroke-width:.5}
+.s-terrace{fill:var(--terrace);stroke:none}
+.s-wall{fill:var(--wall);stroke:none;fill-rule:evenodd}
+.s-court{fill:var(--court);stroke:none}
+.s-gate{fill:var(--court);stroke:none}
+.s-fence{fill:none;stroke:var(--fence);stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter}
+.s-open{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:miter}
+.s-openfill{fill:var(--accent-soft);stroke:none}
+.s-closed{fill:none;stroke:var(--closed);stroke-width:1.2}
+.s-pillar{fill:var(--pillar);stroke:none}
+.s-route{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:6 4;stroke-linejoin:round}
+.s-arrow{fill:var(--accent);stroke:none}
+.s-ink{fill:var(--fg);stroke:none}
+.s-inkline{fill:none;stroke:var(--fg);stroke-width:1.2}
+.t-big{fill:var(--fg);font-size:16px;font-weight:600}
+.t-gate{fill:var(--fg);font-size:13px;font-weight:700}
+.t-small{fill:var(--muted);font-size:13px}
+.t-compass{fill:var(--fg);font-size:14px;font-weight:700}
+.s-white{fill:var(--panel);stroke:var(--fg);stroke-width:1}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin-top:6px}
+.choice h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-family:"Assistant",Arial,sans-serif;font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);padding:0 7px;line-height:1.6}
+.choice ul{list-style:none;margin:0;padding:0}
+.choice li{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:7px 0;border-top:1px solid var(--rule);max-width:65ch}
+.choice li:last-child{border-bottom:1px solid var(--rule)}
+.mk{font-weight:700;font-size:18px;line-height:1.45;text-align:center}
+.mk.plus{color:var(--pos)}
+.mk.minus{color:var(--neg)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .choices{grid-template-columns:1fr}
+  .plan figure{padding:2px}
+}
+</style>
+
+<div class="wrap" dir="rtl" lang="he">
+<h1>כמה פתחים יש בסורג?</h1>
+<p class="intro">הסורג הוא גדר העץ הנמוכה שמקיפה את החיל והעזרות. בשלב 3 הילד בונה אותו. בעולם של המשחק הוא מצויר היום עם שבעה פתחים, ובאפיון של שלב 3 יש בו כניסה אחת. צריך לבחור אחד מהשניים.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto" markerUnits="strokeWidth">
+      <path class="s-arrow" d="M0,0 L10,5 L0,10 Z"/>
+    </marker>
+  </defs>
+</svg>
+
+<ul class="legend">
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><line class="s-fence" x1="2" y1="8" x2="32" y2="8"/></svg>הסורג</li>
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><line class="s-fence" x1="1" y1="11" x2="10" y2="11"/><line class="s-fence" x1="24" y1="11" x2="33" y2="11"/><path class="s-open" d="M10,6 V3 H24 V6"/></svg>פתח בסורג</li>
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><line class="s-fence" x1="1" y1="11" x2="33" y2="11"/><line class="s-closed" x1="17" y1="9" x2="17" y2="3"/></svg>פתח שנסגר</li>
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><line class="s-fence" x1="1" y1="8" x2="33" y2="8"/><rect class="s-pillar" x="12" y="4" width="10" height="8"/></svg>עמוד כתובת (מוגדל בשרטוט)</li>
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><line class="s-route" x1="32" y1="8" x2="6" y2="8" marker-end="url(#arr)"/></svg>הדרך אל שער הקרבן</li>
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><rect class="s-step" x="1" y="2" width="32" height="12"/><rect class="s-stepline" x="3" y="4" width="28" height="8"/><rect class="s-terrace" x="6" y="6" width="22" height="4"/></svg>החיל ומעלותיו</li>
+  <li><svg viewBox="0 0 34 16" aria-hidden="true"><rect class="s-wall" x="1" y="5" width="32" height="6"/></svg>חומות העזרה</li>
+</ul>
+
+<!-- ============ PLAN 1 ============ -->
+<section class="plan">
+  <span class="num">שרטוט 1</span>
+  <h3>היום בעולם של המשחק: שבעה פתחים</h3>
+  <figure>
+  <svg viewBox="-232 -138 432 268" role="img" aria-label="תוכנית מבט מלמעלה: סורג עם שבעה פתחים">
+    <!-- chel: step band + terrace -->
+    <rect class="s-step" x="-208.5" y="-89" width="371" height="178"/>
+    <rect class="s-stepline" x="-206.67" y="-87.17" width="367.33" height="174.33"/>
+    <rect class="s-stepline" x="-204.83" y="-85.33" width="363.67" height="170.67"/>
+    <rect class="s-terrace" x="-203" y="-83.5" width="360" height="167"/>
+    <!-- courts -->
+    <rect class="s-court" x="-193" y="-73.5" width="340" height="147"/>
+    <path class="s-wall" d="M-193,-73.5 H147 V73.5 H-193 Z M-187,-67.5 V67.5 H0 V-67.5 Z M6,-67.5 V67.5 H141 V-67.5 Z"/>
+    <!-- gates -->
+    <rect class="s-gate" x="-169" y="-74" width="18" height="7"/>
+    <rect class="s-gate" x="-104" y="-74" width="18" height="7"/>
+    <rect class="s-gate" x="-47" y="-74" width="18" height="7"/>
+    <rect class="s-gate" x="-169" y="67" width="18" height="7"/>
+    <rect class="s-gate" x="-127" y="67" width="18" height="7"/>
+    <rect class="s-gate" x="-47" y="67" width="18" height="7"/>
+    <rect class="s-gate" x="140.5" y="-13" width="7" height="26"/>
+    <text class="t-big" x="-93" y="5" text-anchor="middle">העזרה</text>
+    <text class="t-big" x="73.5" y="5" text-anchor="middle">עזרת נשים</text>
+    <text class="t-gate" x="-95" y="-54" text-anchor="middle">שער הקרבן</text>
+
+    <!-- opening highlights -->
+    <rect class="s-openfill" x="-166" y="-97" width="12" height="11"/>
+    <rect class="s-openfill" x="-101" y="-97" width="12" height="11"/>
+    <rect class="s-openfill" x="-44" y="-97" width="12" height="11"/>
+    <rect class="s-openfill" x="-166" y="86" width="12" height="11"/>
+    <rect class="s-openfill" x="-124" y="86" width="12" height="11"/>
+    <rect class="s-openfill" x="-44" y="86" width="12" height="11"/>
+    <rect class="s-openfill" x="159.5" y="-8" width="11" height="16"/>
+
+    <!-- soreg: seven pieces -->
+    <path class="s-fence" d="M165,-8 V-91.5 H-32"/>
+    <path class="s-fence" d="M-44,-91.5 H-89"/>
+    <path class="s-fence" d="M-101,-91.5 H-154"/>
+    <path class="s-fence" d="M-166,-91.5 H-211 V91.5 H-166"/>
+    <path class="s-fence" d="M-154,91.5 H-124"/>
+    <path class="s-fence" d="M-112,91.5 H-44"/>
+    <path class="s-fence" d="M-32,91.5 H165 V8"/>
+
+    <!-- opening brackets (outside) -->
+    <path class="s-open" d="M-166,-95 V-100 H-154 V-95"/>
+    <path class="s-open" d="M-101,-95 V-100 H-89 V-95"/>
+    <path class="s-open" d="M-44,-95 V-100 H-32 V-95"/>
+    <path class="s-open" d="M-166,95 V100 H-154 V95"/>
+    <path class="s-open" d="M-124,95 V100 H-112 V95"/>
+    <path class="s-open" d="M-44,95 V100 H-32 V95"/>
+    <path class="s-open" d="M169,-8 H174 V8 H169"/>
+
+    <!-- route -->
+    <path class="s-route" d="M-95,-120 V-75" marker-end="url(#arr)"/>
+
+    <!-- compass -->
+    <g>
+      <path class="s-ink" d="M184,-122 L178,-100 L184,-105 L190,-100 Z"/>
+      <text class="t-compass" x="184" y="-126" text-anchor="middle">צ</text>
+    </g>
+    <!-- scale -->
+    <g>
+      <rect class="s-white" x="-211" y="108" width="25" height="4"/>
+      <rect class="s-ink" x="-186" y="108" width="25" height="4"/>
+      <line class="s-inkline" x1="-211" y1="105" x2="-211" y2="115"/>
+      <line class="s-inkline" x1="-161" y1="105" x2="-161" y2="115"/>
+      <text class="t-small" x="-186" y="126" text-anchor="middle">50 אמה</text>
+    </g>
+  </svg>
+  </figure>
+  <div class="route"><svg viewBox="0 0 40 12" aria-hidden="true"><line class="s-route" x1="38" y1="6" x2="6" y2="6" marker-end="url(#arr)"/></svg><span>אל שער הקרבן: ישר דרך הפתח שמולו</span></div>
+  <p class="caption">מול כל שער בצפון ובדרום יש פתח בסורג, שלושה בצפון ושלושה בדרום, ובמזרח פתח רחב של 16 אמות. הסורג עומד בשבעה קטעים נפרדים.</p>
+</section>
+
+<!-- ============ PLAN 2 ============ -->
+<section class="plan">
+  <span class="num">שרטוט 2</span>
+  <h3>לפי האפיון של שלב 3: כניסה אחת במזרח</h3>
+  <figure>
+  <svg viewBox="-232 -138 432 268" role="img" aria-label="תוכנית מבט מלמעלה: סורג סגור עם כניסה אחת במזרח">
+    <rect class="s-step" x="-208.5" y="-89" width="371" height="178"/>
+    <rect class="s-stepline" x="-206.67" y="-87.17" width="367.33" height="174.33"/>
+    <rect class="s-stepline" x="-204.83" y="-85.33" width="363.67" height="170.67"/>
+    <rect class="s-terrace" x="-203" y="-83.5" width="360" height="167"/>
+    <rect class="s-court" x="-193" y="-73.5" width="340" height="147"/>
+    <path class="s-wall" d="M-193,-73.5 H147 V73.5 H-193 Z M-187,-67.5 V67.5 H0 V-67.5 Z M6,-67.5 V67.5 H141 V-67.5 Z"/>
+    <rect class="s-gate" x="-169" y="-74" width="18" height="7"/>
+    <rect class="s-gate" x="-104" y="-74" width="18" height="7"/>
+    <rect class="s-gate" x="-47" y="-74" width="18" height="7"/>
+    <rect class="s-gate" x="-169" y="67" width="18" height="7"/>
+    <rect class="s-gate" x="-127" y="67" width="18" height="7"/>
+    <rect class="s-gate" x="-47" y="67" width="18" height="7"/>
+    <rect class="s-gate" x="140.5" y="-13" width="7" height="26"/>
+    <text class="t-big" x="-93" y="5" text-anchor="middle">העזרה</text>
+    <text class="t-big" x="73.5" y="5" text-anchor="middle">עזרת נשים</text>
+    <text class="t-gate" x="-95" y="-54" text-anchor="middle">שער הקרבן</text>
+
+    <!-- opening highlight -->
+    <rect class="s-openfill" x="159.5" y="-4.5" width="11" height="9"/>
+
+    <!-- soreg: one ring -->
+    <path class="s-fence" d="M165,-4.5 V-91.5 H-211 V91.5 H165 V4.5"/>
+
+    <!-- former openings, now closed -->
+    <line class="s-closed" x1="-160" y1="-95" x2="-160" y2="-101"/>
+    <line class="s-closed" x1="-95" y1="-95" x2="-95" y2="-101"/>
+    <line class="s-closed" x1="-38" y1="-95" x2="-38" y2="-101"/>
+    <line class="s-closed" x1="-160" y1="95" x2="-160" y2="101"/>
+    <line class="s-closed" x1="-118" y1="95" x2="-118" y2="101"/>
+    <line class="s-closed" x1="-38" y1="95" x2="-38" y2="101"/>
+
+    <!-- inscription pillars (enlarged) -->
+    <rect class="s-pillar" x="163" y="-13.5" width="4" height="6"/>
+    <rect class="s-pillar" x="163" y="7.5" width="4" height="6"/>
+    <rect class="s-pillar" x="37" y="-93.5" width="6" height="4"/>
+    <rect class="s-pillar" x="-103" y="-93.5" width="6" height="4"/>
+    <rect class="s-pillar" x="37" y="89.5" width="6" height="4"/>
+    <rect class="s-pillar" x="-103" y="89.5" width="6" height="4"/>
+
+    <!-- entrance bracket -->
+    <path class="s-open" d="M171,-4.5 H176 V4.5 H171"/>
+
+    <!-- route -->
+    <path class="s-route" d="M194,0 H160 V-80 H-95 V-75" marker-end="url(#arr)"/>
+
+    <g>
+      <path class="s-ink" d="M184,-122 L178,-100 L184,-105 L190,-100 Z"/>
+      <text class="t-compass" x="184" y="-126" text-anchor="middle">צ</text>
+    </g>
+    <g>
+      <rect class="s-white" x="-211" y="108" width="25" height="4"/>
+      <rect class="s-ink" x="-186" y="108" width="25" height="4"/>
+      <line class="s-inkline" x1="-211" y1="105" x2="-211" y2="115"/>
+      <line class="s-inkline" x1="-161" y1="105" x2="-161" y2="115"/>
+      <text class="t-small" x="-186" y="126" text-anchor="middle">50 אמה</text>
+    </g>
+  </svg>
+  </figure>
+  <div class="route"><svg viewBox="0 0 40 12" aria-hidden="true"><line class="s-route" x1="38" y1="6" x2="6" y2="6" marker-end="url(#arr)"/></svg><span>אל שער הקרבן: נכנסים במזרח והולכים בתוך החיל, כ־340 אמה</span></div>
+  <p class="caption">הסורג הוא טבעת אחת רצופה. נשאר בו פתח אחד של 9 אמות במזרח, ומשני צדיו עמודי אבן עם כתובת האזהרה. עוד ארבעה עמודי כתובת עומדים בצפון ובדרום. הילד בונה את הטבעת עד שהיא נסגרת.</p>
+</section>
+
+<h2>מה כל בחירה אומרת למשחק</h2>
+<div class="choices">
+  <div class="choice">
+    <h3>כניסה אחת במזרח <span class="tag">ההמלצה</span></h3>
+    <ul>
+      <li><span class="mk plus" aria-label="יתרון">+</span><span>הטבעת נסגרת, ורגע הסגירה הוא שיא המשחקון.</span></li>
+      <li><span class="mk plus" aria-label="יתרון">+</span><span>נכנסים במקום אחד, ליד כתובת האזהרה.</span></li>
+      <li><span class="mk minus" aria-label="מחיר">−</span><span>הדרך אל שערי הצפון והדרום ארוכה יותר.</span></li>
+      <li><span class="mk minus" aria-label="מחיר">−</span><span>צריך לסגור בעולם את ששת הפתחים הקיימים, ולבדוק ששום מסלול של שלב אחר אינו עובר בהם.</span></li>
+    </ul>
+  </div>
+  <div class="choice">
+    <h3>להשאיר את הפתחים</h3>
+    <ul>
+      <li><span class="mk plus" aria-label="יתרון">+</span><span>הדרך אל כל שער קצרה.</span></li>
+      <li><span class="mk plus" aria-label="יתרון">+</span><span>העולם נשאר כמו שהוא.</span></li>
+      <li><span class="mk minus" aria-label="מחיר">−</span><span>אין טבעת שנסגרת: הסורג נבנה בשבעה קטעים.</span></li>
+      <li><span class="mk minus" aria-label="מחיר">−</span><span>צריך עוד סבב אפיון לשלב 3 לפני הקוד.</span></li>
+    </ul>
+  </div>
+</div>
+
+<h2>מה אומר המקור</h2>
+<p>המשנה (מידות ב, ג) מתארת סורג בגובה עשרה טפחים, ושלוש עשרה פרצות שנפרצו בו ונגדרו. היא אינה אומרת כמה פתחים היו בו. לכן זו הכרעה של המשחק, ולא של המקור.</p>
+</div>

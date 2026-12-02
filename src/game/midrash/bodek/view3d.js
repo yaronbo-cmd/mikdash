@@ -54,7 +54,7 @@ export function createView(host, o = {}) {
   const R0 = Math.max(0.6, d.r);
   const target = new THREE.Vector3(0, d.bird ? d.piv[0][1] : d.piv[0][1] * 0.78, 0);
   // the orbit: theta around, phi up, dist
-  const home = { th: 0.95, ph: 0.3, dist: R0 * (d.bird ? 3.2 : 3.0) };
+  const home = { th: 0.95, ph: 0.3, dist: R0 * (d.bird ? 2.7 : 2.5) };
   const cam = { ...home }, want = { ...home };
   let W = 1, H = 1, shiftPx = 0, shiftWant = 0, lastBack = -1;
   // while the loupe covers one side of the stage, the picture slides to the free side (a view offset: the animal stays whole)
@@ -132,7 +132,7 @@ export function createView(host, o = {}) {
       pos.push({ b, far: far || !!h.path, back: far && !s.done, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H });
     }
     // labels never sit on each other (the head's ear, eye, nose and horns crowd at a side view): push apart, two passes
-    const GAP = 34;
+    const GAP = 40;
     for (let pass = 0; pass < 3; pass++) {
       for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
         const a = pos[i], c = pos[j]; if (a.far || c.far) continue;

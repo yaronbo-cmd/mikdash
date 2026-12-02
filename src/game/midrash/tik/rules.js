@@ -5,13 +5,13 @@
  * the tests check that exactly one korban fits every clue of every scene (unique()).
  * ──────────────────────────────────────────────────────────────────────────── */
 export const K = {
-  'חטאת': { sh: 'tz', eat: 'kz', where: 'az', until: 'yl', fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט' },
-  'אשם': { sh: 'tz', eat: 'kz', where: 'az', until: 'yl', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
-  'שלמים': { sh: 'km', eat: 'ka', where: 'ir', until: '2y', dam: '24', fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
-  'תודה': { sh: 'km', eat: 'ka', where: 'ir', until: 'yl', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
-  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', dam: '1', src: 'משנה זבחים ה, ח' },
-  'מעשר': { sh: 'km', eat: 'ka', where: 'ir', until: '2y', dam: '1', src: 'משנה זבחים ה, ח' },
-  'פסח': { sh: 'km', eat: 'mn', until: 'll', dam: '1', src: 'משנה זבחים ה, ח' },
+  'חטאת': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט' },
+  'אשם': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
+  'שלמים': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '24', fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
+  'תודה': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
+  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', dam: '1', toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
+  'מעשר': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '1', src: 'משנה זבחים ה, ח' },
+  'פסח': { sh: 'km', toKohen: false, eat: 'mn', until: 'll', dam: '1', src: 'משנה זבחים ה, ח' },
   'עולה': { sh: 'tz', eat: 'no', dam: '24', onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
 };
 export const NAMES = Object.keys(K);
@@ -35,6 +35,7 @@ export const CLUE = {
   eK: ['eat', 'k', 'נאכל לכהנים', 'משנה זבחים ה, ח'],
   bread: ['bread', true, 'בא עם לחם', 'רמב״ם מעשה הקרבנות א, ו'],
   fem: ['fem', true, 'בא גם מנקבה', 'רמב״ם מעשה הקרבנות א, ט; א, יא'],
+  toKohen: ['toKohen', true, 'הבעלים לא אוכלים ממנו: הבשר כולו לכהנים', 'רמב״ם בכורות א, א (״וכלן לכהנים״); משנה זבחים ה, ג–ה'],
   rams: ['onlyRams', true, 'בא רק מזכרי כבשים', 'רמב״ם מעשה הקרבנות א, י'],
   murem: ['murem', true, 'חלק ממנו (המורם) נאכל לכהנים, לנשיהם, לבניהם ולעבדיהם', 'משנה זבחים ה, ו–ז'],
 };
@@ -44,7 +45,7 @@ export const SCENES = [
   { a: 'תודה', c: ['bread', 'uYl', 'eKa'] }, { a: 'תודה', c: ['shKm', 'uYl', 'murem'] },
   { a: 'אשם', c: ['shTz', 'rams', 'eKz'] }, { a: 'אשם', c: ['d24', 'eKz', 'uYl', 'rams'] },
   { a: 'חטאת', c: ['shTz', 'fem', 'eKz'] }, { a: 'חטאת', c: ['fem', 'uYl', 'eKz'] },
-  { a: 'בכור', c: ['eK', 'd1', 'u2y'] }, { a: 'בכור', c: ['eK', 'shKm', 'u2y'] },
+  { a: 'בכור', c: ['toKohen', 'd1', 'u2y'] }, { a: 'בכור', c: ['toKohen', 'shKm', 'u2y'] },
   { a: 'מעשר', c: ['eKa', 'd1', 'u2y'] }, { a: 'מעשר', c: ['d1', 'eKa', 'shKm'] },
 ];
 /** does korban k fit clue id? true / false / null (unknown: the facts we hold do not say) */

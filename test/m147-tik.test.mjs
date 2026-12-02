@@ -20,3 +20,14 @@ test('the card is checked as a whole', () => {
 test('a round: one card per answer, shuffled by the seed', () => {
   for (let s = 1; s < 50; s++) { const r = T.makeRound(s); assert.equal(r.length, 6); assert.equal(new Set(r.map((x) => x.a)).size, 6); }
 });
+
+test('cross-reference: no scene is solved by one clue alone (the deduction needs two or more)', () => {
+  for (const s of T.SCENES) for (const id of s.c) assert.ok(T.candidates([id]).length > 1, `${s.a}: ${id} alone solves it`);
+});
+test('every plausible wrong card is caught: each wrong word in any blank makes the card wrong', () => {
+  const B = T.bank();
+  for (const a of ['שלמים', 'תודה', 'אשם', 'חטאת', 'בכור', 'מעשר']) {
+    const right = Object.fromEntries(T.card(a).map((b) => [b.slot, b.right]));
+    for (const b of T.card(a)) for (const w of B) if (w !== b.right) assert.ok(T.wrongCount(a, { ...right, [b.slot]: w }) === 1);
+  }
+});

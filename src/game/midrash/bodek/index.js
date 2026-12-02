@@ -13,6 +13,8 @@ import { el, btn, esc, sleep } from '../../ulam/kit.js';
 
 /** the clauses that speak about each check (the book drawer lists them first after that check) */
 const REL = { min: ['minim'], shalem: ['tamim', 'of'], zachar: ['olah', 'chatat', 'asham', 'shlamim'], gil: ['kevesh', 'egel', 'yom8', 'palgas'], ozen: ['ozen'], ayin: ['ayin'], chotem: ['chotem'], zanav: ['zanav', 'egelzanav'], regel: ['regel'], or: ['over'], keren: ['keren'] };
+/** the book's chapters (a child reads a short chapter, not 19 rules in a row) */
+const CHAPTERS = [['כללי', ['minim', 'tamim', 'of']], ['איזה קרבן ממה', ['olah', 'chatat', 'asham', 'shlamim']], ['שמות וגילים', ['kevesh', 'egel', 'yom8', 'palgas']], ['מומים בגוף', ['ozen', 'ayin', 'chotem', 'zanav', 'regel', 'over', 'egelzanav', 'keren']]];
 const NOTE_HE = { korban: 'הקרבן', min: 'הבהמה', zachar: 'זכר או נקבה', gil: 'הגיל' };
 const tokHe = (t, c) => {
   const [k, v] = [t.slice(0, 1), t.slice(2)];
@@ -58,21 +60,27 @@ export function run(root, o = {}) {
     bookOpen = !!on; $('.mb-book').hidden = !bookOpen; bookBtn.classList.toggle('on', bookOpen);
     if (bookOpen) {
       // what speaks about the last check comes first, lit
-      const rel = new Set(REL[lastCk] || []);
-      const L = $('.mb-clauses'), items = [...L.children];
-      items.sort((a, b) => (rel.has(b.dataset.tok.slice(2)) ? 1 : 0) - (rel.has(a.dataset.tok.slice(2)) ? 1 : 0) || (+a.dataset.i - +b.dataset.i));
-      for (const e of items) { e.classList.toggle('rel', rel.has(e.dataset.tok.slice(2))); L.appendChild(e); }
-      L.scrollTop = 0;
+      const rel = new Set(REL[lastCk] || []), L = $('.mb-book');
+      let first = null;
+      for (const e of L.querySelectorAll('.mb-cl')) { const on = rel.has(e.dataset.tok.slice(2)); e.classList.toggle('rel', on); if (on && !first) first = e; }
+      L.scrollTop = first ? Math.max(0, first.offsetTop - 40) : 0;
     }
   }
 
   // the book (opened clauses only), tappable in mark mode; a long press / tap outside mark mode shows its source
   const book = R.BOOK.filter((c) => c.lv <= lv);
-  book.forEach((cl, i) => {
+  const bookIds = new Set(book.map((q) => q.id));
+  for (const [title, ids] of CHAPTERS) {
+    const here = ids.filter((id) => bookIds.has(id));
+    if (!here.length) continue;
+    $('.mb-clauses').insertAdjacentHTML('beforeend', `<h4 class="mb-ch">${title}</h4>`);
+    for (const id of here) {
+    const cl = R.CLAUSE[id], i = book.indexOf(cl);
     const b = el('button', 'mb-cl' + (cl.lv === lv && lv > 1 ? ' new' : ''), `<span>${esc(cl.t)}</span><small>${esc(cl.source)}</small>`, { type: 'button', 'data-tok': 'b:' + cl.id, 'data-i': String(i) });
     b.addEventListener('click', () => tapTok('b:' + cl.id, b));
     $('.mb-clauses').appendChild(b);
-  });
+    }
+  }
   function c() { return cases[tri * 3 + cur]; }
   function drawTri() {
     $('.mb-tri').innerHTML = triples.map((t, i) => `<span class="mb-t ${t.locked ? 'lock' : i === tri ? 'now' : ''}">${[0, 1, 2].map((j) => { const x = cases[i * 3 + j]; return `<i class="${x.dec ? (x.dec.verdict === 'kasher' ? 'k' : 'p') : ''}"></i>`; }).join('')}</span>`).join('');
@@ -128,7 +136,7 @@ export function run(root, o = {}) {
   function drawActs() {
     const x = c(), all = x.checks.every((k) => x.found[k]);
     const A = $('.mb-acts'); A.innerHTML = '';
-    A.appendChild(btn('mb-mark' + (mark ? ' on' : ''), mark ? 'ביטול סימון' : 'סמן סתירה', () => { mark = mark ? null : []; scr.classList.toggle('marking', !!mark); clearSel(); drawActs(); openBook(!!mark); msg(mark ? 'גע בשני דברים שסותרים זה את זה: שורה בפתק, ממצא, או סעיף בספר' : ''); }, { sfx }));
+    A.appendChild(btn('mb-mark' + (mark ? ' on' : ''), mark ? 'ביטול סימון' : 'סמן סתירה', () => { mark = mark ? null : []; scr.classList.toggle('marking', !!mark); clearSel(); drawActs(); openBook(!!mark); msg(mark ? 'גע בשני דברים שסותרים זה את זה: שורה בפתק, ממצא, או סעיף בספר. זהירות: סימון שגוי מבטל את ״ניסיון ראשון״ של השלשה.' : '', 'top'); }, { sfx }));
     const k = btn('mb-kasher' + (all ? '' : ' off'), all ? 'חותמת כשר' : `כשר (עוד ${x.checks.filter((q) => !x.found[q]).length} בדיקות)`, () => {
       if (!all) { msg('קודם בודקים הכול: כשר רק אחרי שכל הבדיקות ברשימה נעשו'); sfx('no'); return; }
       x.dec = { verdict: 'kasher', checked: x.checks.slice() }; stamp(); }, { sfx });
@@ -204,7 +212,8 @@ export function run(root, o = {}) {
         const P = R.contradictions(x, lv), full = { ...x, found: Object.fromEntries(x.checks.map((k) => [k, R.finding(x, k)])) };
         if (!P.length) return `<li class="k"><b>בהמה ${tri * 3 + j + 1}: כשרה</b><span>כל ${x.checks.length} הבדיקות תקינות${trapOf(x) ? '. שים לב: ' + esc(R.CLAUSE[trapOf(x)].t) + ' (' + esc(R.CLAUSE[trapOf(x)].source) + ')' : ''}</span></li>`;
         const cl = [...P[0]].find((q) => q.startsWith('b:'));
-        return `<li class="p"><b>בהמה ${tri * 3 + j + 1}: פסולה</b><span>${esc(tokHe(P[0][0], full))} מול ${esc(tokHe(P[0][1], full))}${cl ? ' (' + esc(R.CLAUSE[cl.slice(2)].source) + ')' : ''}</span></li>`;
+        const why = P[0].filter((q) => !q.startsWith('b:')).map((q) => esc(tokHe(q, full))).join(' · ');
+        return `<li class="p"><b>בהמה ${tri * 3 + j + 1}: פסולה</b><span><em>מה ראינו:</em> ${why}</span>${cl ? `<span><em>מה ההלכה:</em> ${esc(R.CLAUSE[cl.slice(2)].t)} (${esc(R.CLAUSE[cl.slice(2)].source)})</span>` : '<span><em>מה ההלכה:</em> הפתק והבהמה לא מתאימים: אי אפשר להקריב אותה בתור מה שכתוב</span>'}</li>`;
       });
       const box = el('div', 'mb-proof', `<div class="mb-pcard"><h3>השלשה ננעלה${triples[tri].firstOk ? ' בניסיון ראשון!' : ''}</h3><ul>${rows.join('')}</ul></div>`);
       box.querySelector('.mb-pcard').appendChild(btn('mb-pgo', tri < 2 ? 'לשלשה הבאה' : 'לסיכום', () => { box.remove(); res(); }, { sfx }));
@@ -248,11 +257,13 @@ export const BODEK_CSS = `
 .mb-proof{position:absolute;inset:0;z-index:8;background:#2E2014aa;display:flex;align-items:center;justify-content:center;animation:mb-pop .25s}
 .mb-pcard{background:#FFF9EC;border-radius:18px;padding:12px 16px;max-width:82%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center}
 .mb-pcard h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#2E8A3A}.mb-pcard ul{list-style:none;margin:0 0 8px;padding:0;text-align:right}
+.mb-pcard li span{display:block}.mb-pcard li em{font-style:normal;font-weight:800;color:#6A4420}
 .mb-pcard li{padding:6px 8px;border-radius:10px;margin-bottom:5px;font-size:13px;line-height:1.35}.mb-pcard li b{display:block;font-size:14px}.mb-pcard li.k{background:#E6F6E2}.mb-pcard li.p{background:#FCE6E0}
 .mb-pgo{min-height:46px;padding:0 26px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mb-book,.mb-desk{background:#FFF9EC;border-radius:14px;box-shadow:0 2px 0 #C9B48A,0 6px 14px #0002;padding:8px;overflow:auto;min-height:0}
 .mb-book h3,.mb-desk h4{margin:2px 4px 6px;font-size:15px;font-weight:900;color:#6A4420}
-.mb-cl{display:block;width:100%;text-align:right;border:0;background:#F3E6C8;border-radius:10px;padding:7px 9px;margin:0 0 6px;font:inherit;font-size:13px;line-height:1.35;color:#2E2014;min-height:44px}
+.mb-ch{margin:8px 4px 4px;font-size:12px;font-weight:900;color:#8A6A40;letter-spacing:.02em;border-bottom:1px solid #E7D5AE}
+.mb-cl{display:block;width:100%;text-align:right;border:0;background:#F3E6C8;border-radius:10px;padding:7px 9px;margin:0 0 6px;font:inherit;font-size:14px;line-height:1.4;color:#2E2014;min-height:44px}
 .mb-cl small{display:block;color:#8A6A40;font-size:11px;margin-top:2px}
 .mb-stage{position:relative;display:flex;flex-direction:column;min-height:0}
 .mb-animal{position:relative;flex:1;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#FFF6DE,#D9C49A);box-shadow:inset 0 0 0 3px #C9B48A;touch-action:none}
@@ -266,6 +277,7 @@ export const BODEK_CSS = `
 @keyframes mb-pulse{50%{transform:scale(1.18)}}
 .mb-tabs{display:flex;gap:6px;justify-content:center;padding:6px 0 2px}.mb-tab{min-height:40px;padding:0 12px;border-radius:18px;border:0;background:#E7D5AE;font:inherit;font-weight:800;font-size:13px}.mb-tab.on{background:#5A3E22;color:#FFF4D8}
 .mb-checks{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;padding:4px 0}.mb-cl-h{font-weight:900;font-size:13px}
+.mb-ck,.mb-tab{position:relative}.mb-ck::after,.mb-tab::after{content:"";position:absolute;inset:-3px -2px}
 .mb-ck{border:0;border-radius:14px;background:#fff;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;min-height:38px;box-shadow:0 1px 0 #C9B48A;display:inline-flex;align-items:center}.mb-ck.on{background:#CFEFC8;color:#1E5A26}
 .mb-loupe{position:absolute;top:6px;bottom:6px;inset-inline-start:6px;width:min(44%,210px);background:#FFF9ECf2;border-radius:16px;box-shadow:0 8px 24px #0005;padding:6px;text-align:center;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px}
 .mb-loupe[hidden]{display:none}
@@ -292,7 +304,8 @@ export const BODEK_CSS = `
 @keyframes mb-glow{50%{box-shadow:0 3px 0 #8A5208,0 0 0 8px #FFD45A55}}
 .mb-reveal{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid #8A6A40;font:inherit;font-weight:900;background:#fff;box-shadow:0 4px 12px #0005}
 .mb-msg{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);max-width:64%;background:#2E2014e8;color:#FFF4D8;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;z-index:6;text-align:center;line-height:1.4}
+.mb-msg.top{top:52px;bottom:auto;left:31%;transform:none;max-width:28%;font-size:13px;background:#5A3E22f0}
 .mb-msg.good{background:#2E8A3Ae8}.mb-msg.bad{background:#C8321Ee8}.mb-msg.info{background:#1B4E7Ae8;text-align:right}
 .mb-scr.flash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#FFF6C8cc,#FFD45A00 70%);animation:mb-fl .9s forwards;pointer-events:none}@keyframes mb-fl{from{opacity:1}to{opacity:0}}
-@media (max-height:420px){.mb-cl{font-size:12px;padding:5px 7px}.mb-top{min-height:38px;padding:3px 10px}.mb-nl{min-height:34px;padding:3px}.mb-f{min-height:34px}.mb-acts .u-btn{min-height:44px}}
+@media (max-height:420px){.mb-cl{font-size:13px;padding:5px 7px}.mb-top{min-height:38px;padding:3px 10px}.mb-nl{min-height:34px;padding:3px}.mb-f{min-height:34px}.mb-acts .u-btn{min-height:44px}}
 `;

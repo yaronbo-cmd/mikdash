@@ -9,7 +9,7 @@ import { el, btn, esc, sleep } from '../../ulam/kit.js';
 
 const SLOT_HE = { name: 'הקרבן', sh: 'מקום השחיטה', eat: 'למי', where: 'איפה', until: 'עד מתי' };
 /** each kind of fact has its colour and its icon: a clue and the blank it fills look alike (the child sees what is known, what is missing) */
-const KIND_OF = { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat' };
+const KIND_OF = { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat', toKohen: 'eat' };
 const ICON = {
   sh: '<path d="M6 18 L18 6 L21 9 L9 21 Z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M4 20l3-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   eat: '<circle cx="12" cy="13" r="8" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M8 13h8" stroke="currentColor" stroke-width="2"/>',
@@ -99,7 +99,13 @@ export function run(root, o = {}) {
       scr.classList.add('flash'); await sleep(600); scr.classList.remove('flash');
       // the case is cracked: the stamp, and why only this korban fits every clue (with the sources)
       const others = T.NAMES.filter((k) => k !== c.a && k !== 'פסח');
-      const why = c.c.map((id) => { const [, , t, src] = T.CLUE[id]; const out = others.filter((k) => T.fits(k, id) === false); return `<li><b>${esc(t)}</b> <small>(${esc(src)})</small>${out.length ? `<span>זה מוציא: ${esc(out.join(', '))}</span>` : ''}</li>`; });
+      let left = T.NAMES.filter((k) => k !== 'פסח');
+      const why = c.c.map((id) => {
+        const [, , t, src] = T.CLUE[id];
+        const out = left.filter((k) => T.fits(k, id) === false);
+        left = left.filter((k) => T.fits(k, id) !== false);
+        return `<li><b>${esc(t)}</b> <small>(${esc(src)})</small>${out.length ? `<span class="no">הראיה שוללת: ${esc(out.join(', '))}</span>` : '<span class="no">לא שוללת עוד</span>'}<span class="yes">נשאר אפשרי: ${esc(left.join(', '))}</span></li>`;
+      });
       const box = el('div', 'mt-proof', `<div class="mt-pcard"><div class="mt-pst">פוענח</div><h3>${esc(c.a)}${c.firstOk ? ' · בניסיון ראשון!' : ''}</h3><ul>${why.join('')}</ul><p class="mt-psrc">הכרטיס המלא: ${esc(T.K[c.a].src)}</p></div>`);
       scr.appendChild(box);
       await new Promise((r) => box.querySelector('.mt-pcard').appendChild(btn('mt-pgo', 'המשך', () => { box.remove(); r(); }, { sfx })));
@@ -137,7 +143,7 @@ export const TIK_CSS = `
 .mt-proof{position:absolute;inset:0;z-index:8;background:#24183Aaa;display:flex;align-items:center;justify-content:center}
 .mt-pcard{position:relative;background:#FFFDF4;border-radius:18px;padding:12px 18px;max-width:80%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center;animation:mb-pop .3s}
 .mt-pcard h3{margin:0 0 6px;font-size:22px;font-weight:900;color:#3E2A50}.mt-pcard ul{list-style:none;margin:0 0 6px;padding:0;text-align:right}
-.mt-pcard li{background:#F3ECDD;border-radius:10px;padding:5px 8px;margin-bottom:4px;font-size:13px;line-height:1.35}.mt-pcard li small{color:#7A5A30}.mt-pcard li span{display:block;color:#2E8A3A;font-weight:700}
+.mt-pcard li{background:#F3ECDD;border-radius:10px;padding:5px 8px;margin-bottom:4px;font-size:13px;line-height:1.35}.mt-pcard li small{color:#7A5A30}.mt-pcard li span{display:block;font-weight:700}.mt-pcard li .no{color:#A8202A}.mt-pcard li .yes{color:#2E8A3A}
 .mt-psrc{margin:0 0 8px;font-size:12px;color:#7A5A30}.mt-pst{position:absolute;top:8px;inset-inline-end:12px;font-size:20px;font-weight:900;color:#2E8A3A;border:4px solid #2E8A3A;border-radius:8px;padding:0 10px;transform:rotate(-10deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
 .mt-pgo{min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mt-clue small{display:block;font-weight:600;font-size:11px;color:#7A5A30;margin-top:3px}
@@ -146,7 +152,7 @@ export const TIK_CSS = `
 .mt-sent{font-size:18px;font-weight:700;line-height:2.4}
 .mt-slot{display:inline-block;min-width:96px;min-height:40px;padding:2px 10px;border-radius:10px;border:2px dashed #A88A50;background:#FFF8E6;font:inherit;font-size:16px;font-weight:900;color:#3E2A50;vertical-align:middle;line-height:1.3}
 .mt-slot.given{display:inline-flex;align-items:center;justify-content:center;border-style:solid;border-color:#7FA86A;background:#E6F2DC;color:#2E5020}
-.mt-slot em{font-style:normal;font-weight:600;font-size:12px;color:#A88A50}.mt-slot.full{border-style:solid;background:#EDE4FF}.mt-slot.sel{outline:3px solid #FFB020;outline-offset:1px}
+.mt-slot em{font-style:normal;font-weight:600;font-size:12px;color:#A88A50}.mt-slot.full{border-style:solid;background:#EDE4FF}.mt-slot.sel{outline:4px solid #FFB020;outline-offset:2px;transform:scale(1.08);box-shadow:0 0 0 7px #FFB02033;animation:mt-sel 1.2s ease-in-out infinite}@keyframes mt-sel{50%{box-shadow:0 0 0 11px #FFB02018}}
 .mt-bank{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:0}
 .mt-w{border:0;border-radius:12px;background:#fff;padding:6px 14px;font:inherit;font-weight:800;font-size:15px;min-height:44px;box-shadow:0 2px 0 #C9B48A}.mt-w.used{opacity:.3}
 .mt-acts{display:flex;gap:8px;justify-content:center}.mt-acts .u-btn{min-height:52px;padding:0 26px;border-radius:26px;border:3px solid #FFF6DE;font:inherit;font-weight:900;font-size:17px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 5px 0 #8A5208}

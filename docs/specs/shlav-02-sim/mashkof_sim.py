@@ -95,15 +95,42 @@ if __name__=="__main__":
     for seats in ((3,7),(3,11),(7,11)):
         goal,res=explore(seats,K,D,G,C3,verbose=False)
         print(seats,'safe order exists:',bool(goal),'| heaviest-first:',res['most'][:2],'| lightest-first:',res['least'][:5],'| W-M-E:',res['robin'][:5],'| one end first:',res['west_first'][:5],res['east_first'][:5])
-    # two props
-    W2=6.0; C2=0.58*W2
+    # the heaviest-first rule with every tie-break ("when two carry the same, either one"): none may crack or shout
+    def ties(seats):
+        loads=[(7,6.0)]+[(s,2.0) for s in seats]; base=make([4,7,10],loads,G*D,K); res=[]
+        def st(n):
+            m=dict(base); m['tops']=[t-ni*D for t,ni in zip(base['tops'],n)]; return state(m)
+        def go(n,seq,mx):
+            s=st(n); mx=max(mx,max(s['F']))
+            if s['jl']+s['jr']>=0.999*W3 or len(seq)>30: res.append((seq,mx)); return
+            alive=[i for i in range(3) if s['F'][i]>1e-9 or n[i]==0]
+            top=max(s['F'][i] for i in alive)
+            for i in alive:
+                if s['F'][i]>=top-0.02:
+                    m=list(n); m[i]+=1; go(tuple(m),seq+'WME'[i],mx)
+        go((0,0,0),'',0.0); return res
+    for seats in ((3,7),(3,11),(7,11)):
+        r=ties(seats); peak=max(x[1] for x in r)
+        print(seats,'heaviest-first, all tie-breaks:',len(r),'routes, steps',min(len(x[0]) for x in r),'to',max(len(x[0]) for x in r),'| peak prop load',round(peak,2),'| below warn:',peak<WARN3)
+    # two props (levels A and B). Thresholds for the two-prop gates: shout above 57%, crack above 63% of the 6 t lintel.
+    # The loads that can occur are 3.0 (normal), 3.11 and 3.34 (one end has landed, normal), 3.67 (a two-step lead with one end down), 4.0 (three steps on one side).
+    W2=6.0; C2=0.63*W2; WARN2=0.57*W2; MARK=10.0  # MARK: plumb stays on the mark up to a tilt of one step (10 mm over the 12 amot between the jambs)
     def two(seq, tall=0):
+        """W / E: one step on the west / east wedge pair. J: the stuck west pair jumps two steps (level B)."""
         m=make([4,10],[(7,W2)],G*D,K,offs=[0,tall]); out=[]
         for ch in seq:
-            i='WE'.index(ch); m['tops'][i]-=D; s=state(m)
-            out.append((ch,[round(f,2) for f in s['F']],round(s['jl']+s['jr'],2),round(s['tilt'],1),'CRACK' if max(s['F'])>C2 else ''))
+            if ch=='J': m['tops'][0]-=2*D
+            else: m['tops']['WE'.index(ch)]-=D
+            s=state(m); f=max(s['F']); landed=s['jl']>1e-9 or s['jr']>1e-9; off=abs(s['tilt'])>MARK+1e-6
+            note='CRACK' if f>C2 else ('chip (an end landed with the plumb off) + shout' if landed and off else ('plumb off' if off else ''))
+            out.append((ch,[round(x,2) for x in s['F']],'jambs',round(s['jl'],2),round(s['jr'],2),'tilt mm',round(s['tilt'],1),note))
         return out
-    print('two props, alternate:'); [print('  ',r) for r in two('WEWEWEWE')]
-    print('two props, west only:'); [print('  ',r) for r in two('WWWWW')]
-    print('level B, east prop 10 mm tall, level first then alternate:'); [print('  ',r) for r in two('EEEWWEWEWE',tall=10)]
-
+    print('two props: crack above',round(C2,2),'shout above',round(WARN2,2))
+    print('level A, alternate (40 points):'); [print('  ',r) for r in two('WEWEWEWE')]
+    print('level A, west only (cracks on the third step):'); [print('  ',r) for r in two('WWW')]
+    print('level A, two steps ahead when the end lands (chip):'); [print('  ',r) for r in two('WWEW')]
+    print('level B (east prop 10 mm tall, west pair stuck). Route 1: level, lead by one, free, alternate (40 points):'); [print('  ',r) for r in two('EEEJEWEWE',tall=10)]
+    print('level B. Route 2: level, lead by one, free, east twice, west twice (40 points):'); [print('  ',r) for r in two('EEEJEEWWE',tall=10)]
+    print('level B. Route 3: level and free at once (plumb off once, 20 points):'); [print('  ',r) for r in two('EEJEEWEWE',tall=10)]
+    print('level B. Route 4: free the stuck pair before lowering the tall prop (chip, 10 points):'); [print('  ',r) for r in two('JEEEEWEWE',tall=10)]
+    print('level B. Route 5: never free the stuck pair (cracks):'); [print('  ',r) for r in two('EEEEE',tall=10)]

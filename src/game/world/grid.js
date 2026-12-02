@@ -296,7 +296,7 @@ const S04 = {
   // from the court's floor (y 6) to the stone over them (y 26: stages.js HOLE_Y). The gates' own ids above stay on the old gatehouse
   // line (z ∓78, ∓76 at Beit HaMoked); the new places stand on the wall's face, as the spec's table. The wall's top: s02.ring.top)
   w4: {
-    face: { N: -67.5, S: 67.5 }, floor: 6, head: 26, top: 44, boltOff: 0.7, half: 5,
+    face: { N: -67.5, S: 67.5 }, floor: 16, head: 36, top: 44, boltOff: 0.7, half: 5,   // (build 146's openings: foot on the court's finished floor 16, lintel underside 36: BOOK.s02.n146.opening)
     // the upper storey of שער הניצוץ (Middot 1:5): on the wall's top over the opening (the old world's wall is solid over the openings: the
     // top, not the stone over the opening, carries it); Beit HaMoked's slab on the chel side, where its house will stand (s07.door.chel)
     floorY: 44, slab: [-160, -82], wicket: [-157.5, -67.5],

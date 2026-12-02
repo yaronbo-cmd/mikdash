@@ -78,7 +78,7 @@ function holeRects() {
 }
 function holesSync(X) {
   try { if (!SH.opened && X.stages.siteOpen) SH.opened = X.stages.siteOpen('wall', true); } catch (e) { /* */ }
-  try { if (X.stages.wallHoles) X.stages.wallHoles(holeRects()); } catch (e) { /* */ }
+  try { if (X.stages.wallHoles) X.stages.wallHoles(holeRects(), W4.floor, W4.head); }   // (build 146: the openings' heights) catch (e) { /* */ }
 }
 function gateGroup(T, gk) {
   const Ms = mats(T), F = frameOf(gk), G = new T.Group(); G.name = 'h144-gate-' + gk;

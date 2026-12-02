@@ -181,7 +181,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── /h139 ──
   const H11_ONLY = ['stakes', 'bond', 'plumb', 'lever', 'gates', 'closing'].includes(H9_ONLY);
   // ── h146 ── the NEW stage 02 (build 146) plays in stage 02's place: ?h146=0 / #h146=0 plays the old one (h111); its works' pages
-  // (#menof1 … #sgira, #layla, #memune) are stage-02 pages ── /h146 ──
+  // (#menof1 … #sgira, #geshem — #layla is stage 12's —, #memune) are stage-02 pages ── /h146 ──
   const H146_OFF = (() => { try { return /[?&#]h146=0\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')); } catch (e) { return false; } })();
   const H146_ONLY = !H146_OFF && PLAN146.some((m) => m.k === H9_ONLY);
   const h146Use = () => !H146_OFF && !(G && G.h111 && !G.h146 && Array.isArray(G.h111.done) && G.h111.done.length > 0);   // (a save in the old stage 02's middle goes on there)

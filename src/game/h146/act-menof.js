@@ -22,7 +22,7 @@ export function craneKit(A, F, stones, o = {}) {
   const X = A.X, T = A.T, before = new Set(A.G.children);
   const M = makeMenof({ lv: o.lv || 1, n: stones.length, from: o.from, gap: o.gap, gapAt: o.gapAt, swing: o.swing, firstB: o.firstB, T: o.T });
   const K = { M, i: -1, stone: null, shadow: null, mark: null, crane: null, flash: 0, spark: null, ev: 0, done: false, landT: 0 };
-  const mat = A.mat('#EEE4CC', { flatShading: true }), boss = A.mat('#CBBE9F', { flatShading: true });
+  const mat = A.mat('#F3E2BC', { flatShading: true, emissive: '#3A2A10', emissiveIntensity: 0.12 }), boss = A.mat('#CBBE9F', { flatShading: true });
   K.crane = makeCrane(A, F, { along: stones[0].along, top: o.top || 52 });
   // the hanging stone (with its two bosses and the rope's loops on them)
   function stoneMesh(s) { const g = new T.Group(); const b = A.box(s.L, s.h, s.D || TH, mat, 0, 0, 0, g); void b; if (s.bosses !== false) for (const side of [-1, 1]) A.box(1.3, 0.9, 0.7, boss, 0, s.h / 2 - 0.45, side * ((s.D || TH) / 2 + 0.35), g); A.G.add(g); g.rotation.y = F.yaw; return g; }
@@ -111,6 +111,9 @@ export function craneKit(A, F, stones, o = {}) {
   return K;
 }
 
+/** the crane's camera (§3.1): at the seat's height, back along the wall's line and a little into the court; the seat low in the frame,
+ *  the hanging stone over it, both clear of the top bar */
+export function menofCam(F, s, dir = 1, back = 17) { const hi = back > 17, e = F.at(s.along - back * dir, -11, s.y + (hi ? 3 : 2.6)), t = F.at(s.along + dir, 0, s.y + (hi ? 3.4 : 2.7)); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
 export const MENOF_ACT = {
   icon: '🏗', title: TITLES.menof,
   walkLine: (m) => `${TITLES.menof} · ${placeName(m.place)}`,
@@ -127,12 +130,12 @@ export const MENOF_ACT = {
         if (lv === 3) { const a = KS[0], b = KS[1]; neighbours.push({ along: a.along - a.L - 0.08, y: a.y, L: a.L, h: a.h }); neighbours.push({ along: b.along - b.L - MENOF.gap * VS, y: b.y, L: b.L, h: b.h }, { along: b.along + b.L + MENOF.gap * VS, y: b.y, L: b.L, h: b.h }); }
         setLive({ place, n: 0, bosses: true });
         K = craneKit(A, F, KS.map((k) => ({ ...k })), { lv, from: lv >= 2 ? 'heap' : 'over', firstB, neighbours,
-          cam: (i) => { const s = KS[i]; const e = F.at(s.along - 15, -8, s.y + 4.5), t = F.at(s.along + 3, 0, s.y + 0.8); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; },
+          cam: (i) => menofCam(F, KS[i]),
           onSeat: (i) => { setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
           onDone: () => { A.finish({ ...K.M.result(), perfect: K.M.result().stars >= 3 }, { stones: K.M.stones }); } });
         A.model = K.M; K.crane.kohen(X);
       },
-      cam(A) { const s = keyStones(place)[0], e = F.at(s.along - 15, -8, s.y + 4.5), t = F.at(s.along + 3, 0, s.y + 0.8); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; },
+      cam() { return menofCam(F, keyStones(place)[0]); },
       ready(A) {
         A.hint = lv === 1 ? 'ימין: מושכים את החבל למטה, לאט ליד המושב. שמאל: מכוונים מעל סימן הזהב' : lv === 2 ? 'שמאל: מסיעים את הזרוע אל הערימה. בקצה התנודה מזיזים חצי ממנה: פעימה, ועוד פעימה' : 'אבן של 5 טון: קו נסיגה, ואחר כך הרווח הצר. נכנסים בלי תנודה ויורדים ישר';
         if (firstB) st.arrowSeen = 1;

@@ -10,7 +10,7 @@
  *    along three stones and it rocks on the highest hump; two gentle flat blows level it; he checks again and goes. No hump: he nods,
  *    the "straight" bonus.  A fix 20 (once); "dry" / "straight" 40. A re-seated stone does not score its placement again. */
 import { act3d } from '../h139/act3d.js';
-import { craneKit } from './act-menof.js';
+import { craneKit, menofCam } from './act-menof.js';
 import { bossKit, bossSpots } from './act-zizim.js';
 import { makeZizim } from './m-zizim.js';
 import { MENOF } from './m-menof.js';
@@ -33,8 +33,8 @@ export const SGIRA_ACT = {
     let K = null, Bk = null, Z = null, phase = 'crane', stonePts = 0, tries = 0, placed = null; const dref = { ev: 0 };
     const kit = (A) => {
       tries++; dref.ev = 0;
-      K = craneKit(A, C, [{ ...S }], { lv: 3, from: 'over', gap: 1, gapAt: 0, T: [MENOF.T[2]], swing: 8,
-        cam: () => camOf(C, 0, C.y, 15, -5),
+      K = craneKit(A, C, [{ ...S }], { lv: 3, from: 'over', gap: 1, gapAt: 0, T: [MENOF.T[2]], swing: [8, 5, 3, 1][Math.min(3, tries - 1)],   /* (each new try the crew holds the guide rope a little steadier: no endless loop) */
+        cam: () => menofCam(C, S, 1, 22),
         onDone: () => {
           const rec = K.M.stones[0] || { dev: 9, pts: 10 }; const k0 = K; K = null; k0.dispose();
           if (rec.dev > 1 + 1e-9) {   // one joint only: up again (a side is not enough)
@@ -60,18 +60,18 @@ export const SGIRA_ACT = {
     const K0dmg = { medium: 0 };
     const def = {
       build(A) { hebrew(A); A.stand = C.at(0, -10); setLive({ place: 'sgira' }); kit(A); },
-      cam() { return camOf(C, 0, C.y, 15, -5); },
+      cam() { return menofCam(C, S, 1, 22); },
       ready(A) { A.hint = 'האבן האחרונה: סנטימטר מכל צד. נכנסים בלי תנודה ויורדים ישר'; },
       claim(f) { if (K) return K.claim(f); if (Bk) { const r = Bk.claim(f); if (r && Bk.down) Bk.down(f); return r; } return null; },
       move(f) { if (K) K.move(f); else if (Bk) Bk.move(f); },
       up(f) { if (K) K.up(f); else if (Bk) Bk.up(f); },
       frame(dt, A) {
-        if (K) { K.frame(dt); const n0 = A.F.size; void n0; for (; dref.ev < (K ? K.M.events.length : 0); dref.ev++) { const e = K.M.events[dref.ev]; if (e.k === 'damage') { K0dmg.medium++; A.damage(e.level, e.why, A.at()); } } return; }
+        if (K) { const k0 = K; k0.frame(dt); for (; dref.ev < k0.M.events.length; dref.ev++) { const e = k0.M.events[dref.ev]; if (e.k === 'damage') { K0dmg.medium++; A.damage(e.level, e.why, A.at()); } } return; }
         if (Bk) { Bk.frame(dt); A.drain(Z, () => A.at()); }
       },
-      draw(g, A) { if (K) K.draw(); else if (Bk) Bk.draw(); A.text(`${TITLES.sgira}${tries > 1 ? ` · ניסיון ${tries}` : ''}`, A.W / 2, 124, { px: 13 }); },
+      draw(g, A) { if (K) K.draw(); else if (Bk) Bk.draw(); A.text(`${TITLES.sgira}${tries > 1 ? ` · ניסיון ${tries}` : ''}`, A.W / 2, 150, { px: 14 }); },
       at() { return C.at(0, 0, C.y + 1.5); },
-      dbg() { return { phase, tries, stonePts, crane: K ? { i: K.M.i, phase: K.M.phase, h: +K.M.h.toFixed(2), x: +K.M.x.toFixed(1) } : null, boss: Z ? Z.cur : null }; },
+      dbg() { return { cur: Z ? Z.cur : -1, stage: Z ? Z.stage() : null, adv: Z ? Z.advice() : null, steep: Z ? Z.steep() : null, bdone: Z ? Z.B.filter((q) => q.done).length : 0, turning: 0, untie: Bk ? Bk.untie : 0, phase, tries, stonePts, crane: K ? { i: K.M.i, phase: K.M.phase, h: +K.M.h.toFixed(2), x: +K.M.x.toFixed(1) } : null }; },
       dispose() { setLive(null); },
     };
     return act3d(m, X, def);
@@ -110,7 +110,7 @@ export const LAYLA_ACT = {
           phase = 'crane'; A.hint = 'פס רטיבות במישק הפתוח ביותר: מרימים את האבן ומושיבים אותה מחדש, בלי טיט';
           setLive({ place, n: KS.length, bosses: true, lift: i });
           K = craneKit(A, F, [{ ...S }], { lv: Math.min(2, st.lv.menof || 1), from: 'over', T: [MENOF.T[Math.min(2, i)]], swing: 12,
-            cam: () => camOf(F, S.along, S.y, 15, -10),
+            cam: () => menofCam(F, S),
             onDone: () => {
               rec = K.M.stones[0] || { dev: 9 }; const k0 = K; K = null; k0.dispose(); setLive({ place, n: KS.length, bosses: true });
               try { const c = st.crane[place]; if (c && c.stones[i]) c.stones[i].wet = false; } catch (e) { /* */ }
@@ -125,8 +125,8 @@ export const LAYLA_ACT = {
       claim(f) { return K ? K.claim(f) : null; },
       move(f) { if (K) K.move(f); },
       up(f) { if (K) K.up(f); },
-      frame(dt, A) { t += dt; if (K) { K.frame(dt); drainDamage(A, K.M, dref); } },
-      draw(g, A) { if (K) K.draw(); A.text(`${TITLES.layla} · ${placeName(place)}`, A.W / 2, 124, { px: 13 }); },
+      frame(dt, A) { t += dt; if (K) { const k0 = K; k0.frame(dt); drainDamage(A, k0.M, dref); } },
+      draw(g, A) { if (K) K.draw(); A.text(`${TITLES.layla} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); },
       at() { return F.at(S.along, 0, S.y + 1); },
       dbg() { return { phase, i, dev: due.dev, crane: K ? { phase: K.M.phase, h: +K.M.h.toFixed(2) } : null }; },
       dispose() { setLive(null); call('restoreTime'); call('rain', false); },
@@ -174,11 +174,15 @@ export const MEMUNE_ACT = {
         man = new A.T.Group(); A.G.add(man);
         A.box(1.1, 2.6, 0.8, A.mat('#5C4A7A'), 0, 1.3, 0, man); const hd = new A.T.Mesh(new A.T.SphereGeometry(0.42, 10, 8), A.mat('#C99A72')); hd.position.y = 3.0; man.add(hd);
         A.box(1.25, 0.35, 0.95, A.mat('#E8DCC0'), 0, 2.9 + 0.35, 0, man);   // (his head cloth)
+        // his light tower by the face (the scaffold is gone with the bosses): a deck at the hump's height on four posts
+        const deckY = Math.max(0, sp.p.y - 2.6), tw = new A.T.Group(); A.G.add(tw); const tp = F.at(ks.along, side * 4.2, 0); tw.position.set(tp.x, 0, tp.z); tw.rotation.y = F.yaw;
+        if (deckY > 0.5) { A.box(5, 0.3, 3, A.mat('#6E5233'), 0, deckY, 0, tw); for (const a of [-2.3, 2.3]) for (const b of [-1.3, 1.3]) A.box(0.3, deckY, 0.3, A.mat('#8B6A44'), a, deckY / 2, b, tw); }
+        man.userData.y = deckY + 0.15;
         const p0 = F.at(sp.along - 14, side * 4, 0); man.position.set(p0.x, A.ground(p0.x, p0.z), p0.z);
         edge = new A.T.Group(); A.G.add(edge); A.box(13, 0.32, 0.18, A.mat('#9A7A4E'), 0, 0, 0, edge);
         const q = F.at(ks.along, side * (TH / 2 + 0.95), sp.p.y); edge.position.set(q.x, q.y, q.z); edge.rotation.y = Math.atan2(-F.u.z, F.u.x); edge.visible = false;
       },
-      cam() { return { eye: (() => { const e = F.at(ks.along - 5, side * 13, sp.p.y + 3); return [e.x, e.y, e.z]; })(), aim: [sp.p.x, sp.p.y, sp.p.z] }; },
+      cam() { const e = F.at(ks.along - 9, side * 24, sp.p.y + 3.5), t = F.at(ks.along, side * 2, sp.p.y + 0.6); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; },
       ready(A) { A.hint = 'ממונה הבנייה בא עם סרגל ואנך: הוא בודק רק עבודה גמורה'; phase = 'walk'; },
       claim(f) { if (Bk) { const r = Bk.claim(f); if (r && Bk.down) Bk.down(f); return r; } return null; },
       move(f) { if (Bk) Bk.move(f); },
@@ -186,7 +190,7 @@ export const MEMUNE_ACT = {
       frame(dt, A) {
         t += dt;
         if (phase === 'walk') {
-          const k = Math.min(1, t / (globalThis.__H146_FAST ? 0.4 : 2.4)), p = F.at(sp.along - 14 + 12 * k, side * 4, 0); man.position.set(p.x, A.ground(p.x, p.z), p.z); man.rotation.y = Math.atan2(F.u.x, F.u.z);
+          const k = Math.min(1, t / (globalThis.__H146_FAST ? 0.4 : 2.4)), p = F.at(ks.along - 1.5, side * 4.2, 0); man.position.set(p.x, A.ground(p.x, p.z) + man.userData.y * k, p.z); man.rotation.y = Math.atan2(-F.n.x * side, -F.n.z * side); man.visible = k > 0.15;   // (he climbs his tower)
           if (k >= 1) { phase = 'check'; t = 0; edge.visible = true; A.snd('measure'); }
         }
         if (phase === 'check') {
@@ -200,9 +204,9 @@ export const MEMUNE_ACT = {
         if (phase === 'fix' && Bk) { Bk.frame(dt); A.drain(Z, () => A.at()); edge.rotation.z = Math.sin(t * 7) * 0.05; }
         if (phase === 'recheck') { edge.rotation.z = 0; if (t > 1.2 && t - dt <= 1.2) { try { X.bonus(20, 'h146-fix', 'תיקון'); } catch (e) { /* */ } A.hint = 'הסרגל שוכב ישר. הממונה בודק שוב, ומהנהן'; A.snd('chime'); } man.rotation.x = Math.sin(t * 6) * 0.1; if (t > 2.4) { phase = 'end'; A.finish({ stars: Z && Z.dmg.light ? 2 : 3, share: 1, pts: 0, perfect: false, dmg: {} }, { fix: { i: due.i } }); } }
       },
-      draw(g, A) { if (Bk && phase === 'fix') Bk.draw(); A.text(`${TITLES.memune} · ${placeName(place)}`, A.W / 2, 124, { px: 13 }); },
+      draw(g, A) { if (Bk && phase === 'fix') Bk.draw(); A.text(`${TITLES.memune} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); },
       at() { return { x: sp.p.x, y: sp.p.y, z: sp.p.z }; },
-      dbg() { return { phase, straight, i: due.i, fix: Z ? Z.B[0].at : null }; },
+      dbg() { return { cur: Z && !Z.done ? 0 : -1, stage: Z ? Z.stage() : null, adv: Z ? Z.advice() : null, steep: Z ? Z.steep() : null, bdone: Z && Z.done ? 1 : 0, turning: 0, untie: 0, phase, straight, i: due.i, fix: Z ? Z.B[0].at : null }; },
       dispose() { setLive(null); },
     };
     void syncWorld;

@@ -153,7 +153,7 @@ function scaffold(X, D, F, K) {
   const Mt = mats(X), top = Math.max(...K.map((k) => k.y + k.h)) + 1.5, span = 14;
   for (const side of [-1, 1]) {
     const out = side * (TH / 2 + 1.4);
-    for (const a of [-span / 2, 0, span / 2]) box(X, D, Mt.wood, F, a, out, Y0, 0.35, top - Y0, 0.35);
+    for (const a of [-span / 2 - 0.4, span / 2 + 0.4]) box(X, D, Mt.wood, F, a, out, Y0, 0.35, top - Y0, 0.35);   // (the poles at the ends: none before a boss)
     for (const k of K) box(X, D, Mt.woodD, F, 0, out, k.y - 1.2, span + 0.6, 0.25, 1.6);
   }
 }

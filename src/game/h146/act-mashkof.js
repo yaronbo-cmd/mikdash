@@ -21,7 +21,7 @@
 import { makeMashkof, MASH } from './m-mashkof.js';
 import { makeZizim } from './m-zizim.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { craneKit } from './act-menof.js';
+import { craneKit, menofCam } from './act-menof.js';
 import { bossKit } from './act-zizim.js';
 import { gateOf, TH } from './geom2.js';
 import { setLive, wave } from './world2.js';
@@ -94,7 +94,7 @@ export const MASHKOF_ACT = {
     function newKit(A, stoneSpec, done) {
       const clv = Math.min(2, st.lv.menof || 1);
       K = craneKit(A, F, [stoneSpec], { lv: clv, from: 'over', T: [2.0],
-        cam: () => { const e = F.at(stoneSpec.along - 12, -12, stoneSpec.y + 5), a = F.at(stoneSpec.along, 0, stoneSpec.y + 0.5); return { eye: [e.x, e.y, e.z], aim: [a.x, a.y, a.z] }; },
+        cam: () => menofCam(F, stoneSpec),
         onDone: () => { const rec = K.M.stones[0] || { pts: 10 }; const k0 = K; K = null; k0.dispose(); done(rec); } });
       dref.ev = 0;
     }
@@ -103,7 +103,7 @@ export const MASHKOF_ACT = {
       s.position.set(p.x, p.y, p.z); s.rotation.y = F.yaw; seated.push(s); void rec;
       for (const sd of [-1, 1]) { const b = A.box(1.1, 0.8, 0.6, A.mat('#CBBE9F', { flatShading: true })), q = F.at(sAl(MASH.seats[k]), sd * (TH / 2 + 0.3), y + 1.6); b.position.set(q.x, q.y, q.z); b.rotation.y = F.yaw; seated.push(b); }
     }
-    const camMain = () => { const e = F.at(0, -15, LY - 5), a = F.at(0, 0, LY - 0.4); return { eye: [e.x, e.y, e.z], aim: [a.x, a.y, a.z] }; };
+    const camMain = () => { const e = F.at(0, -22, LY - 2), a = F.at(0, 0, LY + 1.2); return { eye: [e.x, e.y, e.z], aim: [a.x, a.y, a.z] }; };
     const look = (c, s = 0.9) => { try { X.shot(c.eye, c.aim, s); } catch (e) { /* */ } };
     function toRelease(A) {
       phase = 'release'; look(camMain());
@@ -161,7 +161,8 @@ export const MASHKOF_ACT = {
         if (phase === 'seat') return 'seat';
         if (phase === 'release' || phase === 'recover') {
           if (guide && guide.step < 5) return null;
-          if (f.x < A.W * 0.5) { const i = nearestProp(A, f); if (phase === 'recover') { if (i === M.broken && lift >= 0.6) { M.replace(); props.forEach((P) => { P.gone = false; P.fall = -1; P.g.rotation.z = 0; P.g.visible = true; }); hang = 1.2; phase = 'lower'; A.hint = 'תומכת חדשה. הורידו שוב את המשקוף והתחילו מחדש'; A.snd('settle'); } else if (lift < 0.6) A.hint = 'קודם הרימו מעט בחבל (ימין למעלה)'; return 'sel'; } sel = i; const e = M.select(i); if (e) voice(A, i, e.voice); return 'sel'; }
+          const onProp = nearProp(A, f, 56);
+          if (onProp >= 0 || f.x < A.W * 0.5) { const i = onProp >= 0 ? onProp : nearestProp(A, f); if (phase === 'recover') { if (i === M.broken && lift >= 0.6) { M.replace(); props.forEach((P) => { P.gone = false; P.fall = -1; P.g.rotation.z = 0; P.g.visible = true; }); hang = 1.2; phase = 'lower'; A.hint = 'תומכת חדשה. הורידו שוב את המשקוף והתחילו מחדש'; A.snd('settle'); } else if (lift < 0.6) A.hint = 'קודם הרימו מעט בחבל (ימין למעלה)'; return 'sel'; } sel = i; const e = M.select(i); if (e) voice(A, i, e.voice); return 'sel'; }
           return 'pull';
         }
         return null;
@@ -171,6 +172,7 @@ export const MASHKOF_ACT = {
         if (K) return K.up(f); if (Bk && phase === 'finish') return Bk.up(f);
         if (f.role === 'rope' && phase === 'test' && testT >= 0) { if (f.y - f.y0 > 30) testT = Math.max(testT, 0.01); return; }
         if (f.role === 'seat') { const k = nearestSeat(A, f); if (k >= 0 && !M.seats.includes(k)) chooseSeat(A, k); return; }
+        if (f.role === 'sel' && phase === 'release' && sel >= 0 && f.x - f.x0 > 24) { M.pull(f.x - f.x0 > 60 ? 2 : 1); return; }   // (a prop grabbed and pulled outward: select and pull in one gesture)
         if (f.role !== 'pull' || phase !== 'release') return;
         const dx = Math.abs(f.x - f.x0), dy = Math.abs(f.y - f.y0), d = Math.max(dx, dy);
         if (d < 14) { const e = M.knock(); if (!e) { A.snd('ui'); if (sel < 0) A.hint = 'קודם שמאל: בחרו תומכת'; } return; }
@@ -178,7 +180,7 @@ export const MASHKOF_ACT = {
         M.pull(d > 60 ? 2 : 1);
       },
       frame(dt, A) {
-        if (K) { K.frame(dt); drainDamage(A, K.M, dref); place3(); return; }
+        if (K) { const k0 = K; k0.frame(dt); drainDamage(A, k0.M, dref); place3(); return; }
         if (Bk && phase === 'finish') { Bk.frame(dt); drainDamage(A, Zf, dref); return; }
         if (phase === 'lower') {
           const rf = A.has('rope'); if (rf) hang = Math.max(0, hang - Math.max(0, (rf.y - rf.y0 - 20) / 140) * 1.4 * dt);
@@ -216,9 +218,9 @@ export const MASHKOF_ACT = {
         A.drain(M, () => A.at());
       },
       draw(g, A) {
-        if (K) { K.draw(); A.text(`${TITLES.mashkof} · ${placeName(place)}`, A.W / 2, 124, { px: 13 }); return; }
+        if (K) { K.draw(); A.text(`${TITLES.mashkof} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); return; }
         if (Bk && phase === 'finish') { Bk.draw(); return; }
-        A.text(`${TITLES.mashkof} · ${gateName(place)}`, A.W / 2, 124, { px: 13 });
+        A.text(`${TITLES.mashkof} · ${gateName(place)}`, A.W / 2, 150, { px: 14 });
         const Rt = A.right(), Lf = A.left();
         if (phase === 'lower' || (phase === 'test' && !C3)) {
           const rf = A.has('rope'), k = rf ? Math.max(-1, Math.min(1, (rf.y - rf.y0) / DP.slider)) : 0;
@@ -236,8 +238,8 @@ export const MASHKOF_ACT = {
           A.seg({ x: c.x, y: c.y }, { x: c.x + off, y: c.y + 52 }, '#3A2A1A', 2); A.disc(c.x + off, c.y + 56, 6, '#5A4A3A', '#FFF0C8', 2);
           // the props' tap targets (≥ 64 dp), the selected one framed; the right hand's swipe zone
           props.forEach((P, i) => { if (P.gone) return; const q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z); if (sel === i) A.disc(q.x, q.y, 34, null, '#FFD24A', 3); });
-          A.rr(A.W * 0.5 + 16, A.H * 0.55, A.W * 0.5 - 32, A.H * 0.4, 18, 'rgba(255,240,200,.06)', 'rgba(255,235,190,.25)', 2);
-          A.text('ימין: החלקה החוצה = צעד · הקשה = מכה על זוג תקוע', A.W * 0.75, A.H * 0.55 + 22, { px: 13 });
+          A.rr(A.W * 0.64, A.H - 120, A.W * 0.36 - 16, 104, 18, 'rgba(255,240,200,.08)', 'rgba(255,235,190,.3)', 2);
+          A.text('ימין: החלקה החוצה = צעד', A.W * 0.82 - 8, A.H - 86, { px: 13 }); A.text('הקשה = מכה על זוג תקוע', A.W * 0.82 - 8, A.H - 60, { px: 12 }); A.text('⇢', A.W * 0.82 - 8, A.H - 34, { px: 22, stroke: false });
           A.text('שמאל: הקשה על תומכת', Lf.x + 40, Lf.y + 40, { px: 13 });
           if (demo && demo.t < 3 && props[0]) { const q = A.scr(props[0].g.position.x, props[0].g.position.y + 1, props[0].g.position.z); if (demo.t < 1.4) A.hand(q.x, q.y); else A.hand(A.W * 0.62 + Math.min(1, (demo.t - 1.4) / 1.2) * 120, A.H * 0.72); }
           if (guide && guide.at != null && props[guide.at]) { const P = props[guide.at], q = A.scr(P.g.position.x, P.g.position.y + 1, P.g.position.z); A.hand(q.x, q.y); }
@@ -245,10 +247,11 @@ export const MASHKOF_ACT = {
         }
       },
       at() { return F.at(0, 0, LY + 1); },
-      dbg() { return { phase, sel, hang: +hang.toFixed(2), n: M.n.slice(), F: M.st ? M.st.F.map((v) => +v.toFixed(2)) : null, tilt: M.st ? +M.st.tilt.toFixed(1) : 0, mphase: M.phase, seats: M.seats.slice(), pts: M.pts, guide: guide ? guide.step : null, crane: K ? { i: K.M.i, phase: K.M.phase } : null, boss: Zf ? Zf.cur : null }; },
+      dbg(A) { return { broken: M.broken, ps: props.map((P) => { const q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z); return [Math.round(q.x), Math.round(q.y)]; }), zf: Zf ? { stage: Zf.stage(), steep: Zf.steep(), cur: Zf.cur } : null, phase, sel, hang: +hang.toFixed(2), n: M.n.slice(), F: M.st ? M.st.F.map((v) => +v.toFixed(2)) : null, tilt: M.st ? +M.st.tilt.toFixed(1) : 0, mphase: M.phase, seats: M.seats.slice(), pts: M.pts, guide: guide ? guide.step : null, crane: K ? { i: K.M.i, phase: K.M.phase, h: +K.M.h.toFixed(2) } : null, boss: Zf ? Zf.cur : null }; },
       dispose() { setLive(null); },
     };
     function propAt(i) { const P = props[i]; return P ? { x: P.g.position.x, y: P.g.position.y + PH, z: P.g.position.z } : def.at(); }
+    function nearProp(A, f, r) { const i = nearestProp(A, f); if (i < 0) return -1; const P = props[i], q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z); return Math.abs(q.x - f.x) < r && Math.abs(q.y - f.y) < r * 2 ? i : -1; }
     function nearestProp(A, f) { let b = -1, bd = 1e9; props.forEach((P, i) => { if (P.gone) return; const q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z), d = Math.hypot(q.x - f.x, q.y - f.y); if (d < bd) { bd = d; b = i; } }); return b; }
     function nearestSeat(A, f) { let b = -1, bd = 1e9; MASH.seats.forEach((s, k) => { if (M.seats.includes(k)) return; const q = A.scr(F.at(sAl(s), 0, LY + 2.2)), d = Math.hypot(q.x - f.x, q.y - f.y); if (d < bd) { bd = d; b = k; } }); return bd < 140 ? b : -1; }
     function voice(A, i, v) {

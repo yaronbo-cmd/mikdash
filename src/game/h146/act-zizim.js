@@ -11,7 +11,7 @@
  *    line of the blueprint lights along the stone. */
 import { makeZizim, bossesOf } from './m-zizim.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { craneKit } from './act-menof.js';
+import { craneKit, menofCam } from './act-menof.js';
 import { mainFrame, keyStones, cornerFrame, TH } from './geom2.js';
 import { setLive, wave } from './world2.js';
 import { TITLES, placeName, GIANT, CORNERS } from './site2.js';
@@ -31,6 +31,8 @@ export function bossSpots(place, kind) {
   return B.map(([face, stone, type]) => { const k = K[stone], side = face === 'in' ? -1 : 1;
     return { face, stone, type, p: F.at(k.along, side * TH / 2, k.y + k.h / 2), nrm: { x: F.n.x * side, z: F.n.z * side }, F, along: k.along, L: k.L, y: k.y }; });
 }
+/** the bosses' camera: before the face, past the scaffold (its poles 4.4 out), a little to the side and over, the boss a little low */
+export function bossCam(s) { const side = { x: -s.nrm.z, z: s.nrm.x }; return { eye: [s.p.x + s.nrm.x * 15 + side.x * 4, s.p.y + 3.2, s.p.z + s.nrm.z * 15 + side.z * 4], aim: [s.p.x, s.p.y + 0.9, s.p.z] }; }
 /** the boss kit: model Z (m-zizim), spots (bossSpots or the caller's own). o: { onBoss(i, b), onDone(), cam(i) → { eye, aim }, kohen } */
 export function bossKit(A, Z, spots, o = {}) {
   const X = A.X, T = A.T, before = new Set(A.G.children);
@@ -68,8 +70,7 @@ export function bossKit(A, Z, spots, o = {}) {
   }
   K.cam = (i) => {
     if (o.cam) return o.cam(i);
-    const s = spots[i]; if (!s) return null; const side = { x: -s.nrm.z, z: s.nrm.x };
-    return { eye: [s.p.x + s.nrm.x * 8.5 + side.x * 3, s.p.y + 2.2, s.p.z + s.nrm.z * 8.5 + side.z * 3], aim: [s.p.x, s.p.y - 0.2, s.p.z] };
+    return spots[i] ? bossCam(spots[i]) : null;
   };
   function look(i, secs) { const c = K.cam(i); if (!c) return; K.camAt = i; try { X.shot(c.eye, c.aim, secs); } catch (e) { /* */ } if (o.kohen) o.kohen(i); }
   K.claim = (f) => { if (K.done || K.untie > 0 || Z.turning > 0) return null; return f.x < A.W * 0.5 ? 'ang' : 'hit'; };
@@ -130,7 +131,7 @@ export function bossKit(A, Z, spots, o = {}) {
     if (k > 0) { A.g.beginPath(); A.g.arc(Rt.x, Rt.y, 54, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); A.g.lineWidth = 6; A.g.strokeStyle = '#FFD24A'; A.g.stroke(); }
     A.text(k >= 1 ? 'עמוקה: שחררו' : 'הקשה עדינה · החזקה עמוקה', Rt.x, Rt.y + 66, { px: 12 });
     // the bosses' row (done ones in their grade's colour)
-    const n = Z.B.length; Z.B.forEach((q, i) => A.disc(A.W / 2 + (i - (n - 1) / 2) * 26, 150, 9, q.done ? (q.pts >= 40 ? '#FFD24A' : q.pts >= 20 ? '#E8E0C8' : '#B89A7A') : i === Z.cur ? 'rgba(255,240,200,.5)' : 'rgba(30,20,10,.5)', 'rgba(255,235,190,.7)', 2));
+    const n = Z.B.length; Z.B.forEach((q, i) => A.disc(A.W / 2 + (i - (n - 1) / 2) * 26, 174, 9, q.done ? (q.pts >= 40 ? '#FFD24A' : q.pts >= 20 ? '#E8E0C8' : '#B89A7A') : i === Z.cur ? 'rgba(255,240,200,.5)' : 'rgba(30,20,10,.5)', 'rgba(255,235,190,.7)', 2));
   };
   K.start = () => { look(0, 1.0); };
   K.dispose = () => { for (const c of [...A.G.children]) if (!before.has(c)) A.G.remove(c); };
@@ -164,12 +165,12 @@ export const ZIZIM_ACT = {
           setLive({ place, n: 0 });
           const KS = keyStones(place), clv = Math.min(2, st.lv.menof || 1);
           C = craneKit(A, F, KS.map((k) => ({ ...k })), { lv: clv, from: 'over',
-            cam: (i) => { const s = KS[i], e = F.at(14, -10, s.y + 5), t = F.at(0, 0, s.y + 1); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; },
+            cam: (i) => menofCam(F, KS[i], -1),
             onDone: () => { C.dispose(); setLive({ place, n: 2 }); setTimeout(() => startBosses(A), 600); } });
           C.crane.kohen(X);
         } else setLive({ place, n: keyStones(place).length, bosses: false });
       },
-      cam() { const F = corner ? cornerFrame(place) : mainFrame(place), s = keyStones(place)[0], e = F.at(corner ? 14 : 0, corner ? -10 : -10, s.y + 4), t = F.at(0, 0, s.y + 1); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; },
+      cam() { const F = corner ? cornerFrame(place) : mainFrame(place), s = keyStones(place)[0]; if (corner) return menofCam(F, s, -1); const q = bossSpots(place, kind)[0]; return bossCam(q); },
       ready(A) { if (corner) A.hint = 'קודם שתי אבני הפינה: מורידים אותן בעגורן'; else startBosses(A); },
       claim(f, A) { const K = phase === 'crane' ? C : B; if (!K) return null; const r = K.claim(f); if (r && K.down) K.down(f, A); return r; },
       move(f) { const K = phase === 'crane' ? C : B; if (K) K.move(f); },
@@ -178,9 +179,9 @@ export const ZIZIM_ACT = {
         if (phase === 'crane' && C) { C.frame(dt); drainDamage(A, C.M, dref); return; }
         if (B) { B.frame(dt); A.drain(Z, () => A.at()); }
       },
-      draw(g, A) { if (phase === 'crane' && C) C.draw(); else if (B) B.draw(); A.text(`${TITLES.zizim} · ${placeName(place)}`, A.W / 2, 124, { px: 13 }); },
+      draw(g, A) { if (phase === 'crane' && C) C.draw(); else if (B) B.draw(); A.text(`${TITLES.zizim} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); },
       at() { const s = Z && Z.boss ? bossSpots(place, kind)[Z.cur] : bossSpots(place, kind)[0]; return s ? { x: s.p.x, y: s.p.y, z: s.p.z } : null; },
-      dbg() { return { phase, cur: Z ? Z.cur : -1, ang: Z ? Z.ang : 0, pts: Z ? Z.pts : 0, turning: Z ? Z.turning : 0, untie: B ? B.untie : 0, crane: C ? { i: C.M.i, phase: C.M.phase } : null }; },
+      dbg() { return { phase, cur: Z ? Z.cur : -1, stage: Z ? Z.stage() : null, adv: Z ? Z.advice() : null, steep: Z ? Z.steep() : null, bdone: Z ? Z.B.filter((q) => q.done).length : 0, ang: Z ? Z.ang : 0, pts: Z ? Z.pts : 0, turning: Z ? Z.turning : 0, untie: B ? B.untie : 0, crane: C && !C.done ? { i: C.M.i, phase: C.M.phase, h: +C.M.h.toFixed(2) } : null }; },
       dispose() { setLive(null); },
     };
     return act3d(m, X, def);

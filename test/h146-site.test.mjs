@@ -36,7 +36,7 @@ test('the first crane is stretch 1; then every regular crane opens; the sparks g
   const ids = M.open().map((m) => m.id); assert.ok(ids.includes('menof1@s2') && ids.includes('zizim1@s1') && ids.includes('mashkof1@g0') && !ids.includes('mashkof3@g2'));
 });
 test('work links set the stage up for their work', () => {
-  for (const id of ['menof1', 'menof2', 'menof3', 'zizim1', 'zizim2', 'zizim3', 'mashkof1', 'mashkof2', 'mashkof3', 'sgira', 'layla', 'memune']) {
-    const M = createH146(freshH146()); const m = M.autoTo((q) => q.id === id); assert.ok(m, id); assert.equal(m.base, id);
+  for (const id of ['menof1', 'menof2', 'menof3', 'zizim1', 'zizim2', 'zizim3', 'mashkof1', 'mashkof2', 'mashkof3', 'sgira', 'geshem', 'memune']) {
+    const M = createH146(freshH146()); const m = M.autoTo((q) => q.id === id); assert.ok(m, id); assert.equal(m.base, id === 'geshem' ? 'layla' : id);
   }
 });

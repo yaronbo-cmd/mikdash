@@ -21,7 +21,7 @@ import { BOOK } from '../world/grid.js';
 export const KINDS = Object.freeze(['menof', 'zizim', 'mashkof']);
 export const PLAN = Object.freeze([
   ...KINDS.flatMap((k) => [1, 2, 3].map((lv) => ({ k, id: k + lv, lv }))),
-  { k: 'sgira', id: 'sgira', lv: 1 }, { k: 'layla', id: 'layla', lv: 1 }, { k: 'memune', id: 'memune', lv: 1 },
+  { k: 'sgira', id: 'sgira', lv: 1 }, { k: 'layla', id: 'geshem', lv: 1 }, { k: 'memune', id: 'memune', lv: 1 },
 ].map((m, i) => Object.freeze({ ...m, n: i })));
 export const TITLES = Object.freeze({ menof: 'מורידים את הענק', zizim: 'מסירים את זיזי ההרמה', mashkof: 'המשקוף נושא', sgira: 'אבן הסגירה', layla: 'הלילה שופט', memune: 'העולם מגיב' });
 export const N2 = BOOK.s02.n146;

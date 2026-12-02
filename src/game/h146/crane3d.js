@@ -5,7 +5,7 @@
 export const VS = 1 / 16;   // the visual scale of the crane's centimetres (×3: a 1 cm miss is seen; a 40 cm swing 2.5 amot)
 export function makeCrane(A, F, o = {}) {
   const T = A.T, wood = A.mat('#8B6A44'), woodD = A.mat('#6E5233'), rope = A.mat('#C9A86A'), iron = A.mat('#4A4038', { metalness: 0.3 }), G = new T.Group(); A.G.add(G);
-  const top = o.top || 52, inward = o.inward || 9, floor = o.floor != null ? o.floor : A.ground(F.c.x - F.n.x * inward, F.c.z - F.n.z * inward);
+  const top = o.top || 52, inward = o.inward || 16, floor = o.floor != null ? o.floor : A.ground(F.c.x - F.n.x * inward, F.c.z - F.n.z * inward);
   const base = F.at(o.along || 0, -inward, floor), tip = (along) => F.at(along, 0, top);
   const put = (m, p) => { m.position.set(p.x, p.y, p.z); return m; };
   // the legs and the boom: a frame standing in the court, leaning over the wall (a static frame; the trolley runs along the boom's head)

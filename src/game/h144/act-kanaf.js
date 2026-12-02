@@ -30,6 +30,8 @@ export const KANAF_ACT = {
     const seamX = (lv, j) => (lv === 1 && j === 1 ? 0.25 + 3 * PW : 0.25);
     /** the seam's three peg points (top, middle, foot) on the screen, of leaf i, joint j */
     const seamPts = (A, i, j) => { const L = Q.leaves[i]; return [17.3, 10.15, 3].map((y) => S(A, onLeaf(A.T, L, seamX(m.lv, j), y, 0))); };
+    /** the push's direction on the screen: from the new plank toward the part that stands */
+    const pushVec = (A) => { const pts = seamPts(A, M.leaf, M.j), mid = S(A, onLeaf(A.T, Q.leaves[M.leaf], seamX(m.lv, M.j) + 1.2, 10.15, 0)); const dx = pts[1].x - mid.x, dy = pts[1].y - mid.y, n = Math.hypot(dx, dy) || 1; return { x: dx / n, y: dy / n }; };
     const battenPts = (A, i) => { const L = Q.leaves[i]; return PEG_U.map((u) => S(A, onLeaf(A.T, L, u, BAT_Y[1], L.k * 0.5))); };
     const def = {
       build(A) {
@@ -48,7 +50,7 @@ export const KANAF_ACT = {
       },
       cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
-        A.bot = { seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => rightBtn(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
+        A.bot = { push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => rightBtn(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
         A.hint = A.lv === 3 ? 'קורה ראשונה: שמאל מכוון את קצה הקורה אל הגומה שבאבן, ימין דוחף פנימה' : 'שמאל: גובה הלוח מול השקעים · ימין: דוחפים אותו אל החלק העומד';
       },
       claim(f, A) {
@@ -81,8 +83,7 @@ export const KANAF_ACT = {
         if (A.lv === 3) return moveFloor(f, A);
         if (f.role === 'height') { M.height(f.data.y0 + (f.y0 - f.y) * KN.mmPerDp); }
         else if (f.role === 'push') {
-          const pts = seamPts(A, M.leaf, M.j), L = Q.leaves[M.leaf], mid = S(A, onLeaf(A.T, L, seamX(m.lv, M.j) + 1.2, 10.15, 0));
-          const dx = pts[1].x - mid.x, dy = pts[1].y - mid.y, n = Math.hypot(dx, dy) || 1, dp = Math.max(0, way(f, { x: dx / n, y: dy / n }));
+          const dp = Math.max(0, way(f, pushVec(A)));
           if (dp < f.data.last - 1) M.pushBack(dp); M.pushTo(dp); f.data.last = dp;
         } else if (f.role === 'sweep' || f.role === 'resweep') { const before = f.data.order.length; sweepMove(f, seamPts(A, M.leaf, f.role === 'resweep' ? f.data.i : M.j)); if (f.data.order.length > before) { A.snd('tap'); A.buzz(8); } }
         else if (f.role === 'bsweep') { const before = f.data.order.length; sweepMove(f, battenPts(A, M.leaf)); if (f.data.order.length > before) { A.snd('tap'); A.buzz(8); } }

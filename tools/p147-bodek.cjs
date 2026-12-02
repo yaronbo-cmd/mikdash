@@ -16,6 +16,7 @@ module.exports = async ({ pg, shot, log, wait, errs }) => {
       if (plan.kasher) { await pg.click('.mb-kasher'); }
       else {
         await pg.click('.mb-mark');
+        if (t === 0 && !globalThis.__markShot) { globalThis.__markShot = 1; await wait(300); log('still', await shot('bodek-mark-book')); }
         for (const tok of plan.pair) await pg.click(`[data-tok="${tok}"]`);
       }
       await wait(1100);
@@ -38,10 +39,18 @@ module.exports = async ({ pg, shot, log, wait, errs }) => {
       }
       await pg.click('.mb-submit'); await wait(400);
     }
+    await pg.waitForSelector('.mb-pgo', { timeout: 6000 }); await wait(300);
+    if (t === 0) log('still', await shot('bodek-proof'));
+    await pg.click('.mb-pgo');
     await wait(1300);
   }
   await wait(1500);
   log('still', await shot('bodek-summary'));
+  await wait(1500);
+  log('hint', await pg.evaluate(() => { const h = document.querySelector('.hint'); if (!h) return 'none'; const r = h.getBoundingClientRect(); return h.textContent + ' @' + Math.round(r.top) + '-' + Math.round(r.bottom) + ' vis=' + getComputedStyle(h).visibility; }));
+  for (let i = 0; i < 4; i++) { await pg.evaluate(() => document.querySelector('.pk')?.click()); await wait(450); }
+  await wait(1500);
+  log('still', await shot('bodek-summary-opened'));
   const m = await pg.evaluate(() => JSON.stringify(window.__MIDRASH.state()));
   log('state', m.slice(0, 600));
   const sum = await pg.evaluate(() => document.querySelector('.b41-sumL')?.innerText?.slice(0, 400) || 'no base summary');

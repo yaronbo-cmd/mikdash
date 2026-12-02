@@ -1,7 +1,7 @@
 /* ── m147 ── bodek/view3d.js — the animal at the gate, in real 3D (the world's own animals.js rig, the same low-poly flock), turned by
  * the child's finger like a product page (model-viewer: drag = turn around it, pinch / wheel = zoom, double tap = the first view) with
  * hotspots on the body (model-viewer's hotspots / Sketchfab's numbered points): a tap on one inspects that part.
- *   createView(host, { kind, onSpot(check) }) → { setSpots([{ id, label, done }]), focus(id), walkIn(), dispose() }
+ *   createView(host, { kind, onSpot(check), onFar(n unchecked spots behind) }) → { setSpots([{ id, label, done }]), focus(id), walkIn(), dispose() }
  * Hotspot positions are in the model's own frame, read from the rig's pivots (d.piv: body, neck, 4 legs, tail, 2 ears; birds: body,
  * head, 2 wings, tail), so they follow each kind's size.
  * ──────────────────────────────────────────────────────────────────────────── */
@@ -56,7 +56,7 @@ export function createView(host, o = {}) {
   // the orbit: theta around, phi up, dist
   const home = { th: 0.95, ph: 0.3, dist: R0 * (d.bird ? 3.2 : 3.0) };
   const cam = { ...home }, want = { ...home };
-  let W = 1, H = 1, shiftPx = 0, shiftWant = 0;
+  let W = 1, H = 1, shiftPx = 0, shiftWant = 0, lastBack = -1;
   // while the loupe covers one side of the stage, the picture slides to the free side (a view offset: the animal stays whole)
   function applyShift() {
     if (Math.abs(shiftPx) < 0.5) camera.clearViewOffset(); else camera.setViewOffset(W, H, shiftPx, 0, W, H);
@@ -129,7 +129,7 @@ export function createView(host, o = {}) {
       v.set(h.x + p[0] * cy + p[2] * sy, h.y + p[1], h.z - p[0] * sy + p[2] * cy);
       const far = camera.position.distanceTo(v) > dc + R0 * 0.18;
       v.project(camera);
-      pos.push({ b, far: far || !!h.path, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H });
+      pos.push({ b, far: far || !!h.path, back: far && !s.done, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H });
     }
     // labels never sit on each other (the head's ear, eye, nose and horns crowd at a side view): push apart, two passes
     const GAP = 34;
@@ -143,6 +143,9 @@ export function createView(host, o = {}) {
         a.x -= dx * push; a.y -= dy * push; c.x += dx * push; c.y += dy * push;
       }
     }
+    // how many unchecked spots hide on the far side (the stage says "turn it"); told only when it changes
+    const nBack = h.path ? 0 : pos.filter((q) => q.back).length;
+    if (nBack !== lastBack) { lastBack = nBack; if (o.onFar) o.onFar(nBack); }
     for (const q of pos) {
       q.b.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
       q.b.classList.toggle('far', q.far);

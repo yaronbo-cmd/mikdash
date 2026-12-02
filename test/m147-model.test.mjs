@@ -63,3 +63,11 @@ test('the triple rule: a triple wrong on its first submission makes its three it
   const r = M.tripleResults([{ ids: ['a', 'b', 'c'], firstOk: true }, { ids: ['d', 'e', 'f'], firstOk: false }]);
   assert.deepEqual(r.map((x) => x.ok), [true, true, true, false, false, false]);
 });
+
+test('solo: with one game per level, two good rounds of different sets make baki', () => {
+  const m = fresh();
+  const res = (a) => a.map((id) => ({ id, ok: true }));
+  M.scoreRound(m, { group: 4, level: 1, game: 'bodek', date: '2026-12-02', results: res(['a', 'b', 'c', 'd']), solo: true });
+  const r = M.scoreRound(m, { group: 4, level: 1, game: 'bodek', date: '2026-12-02', results: res(['e', 'f', 'g', 'h']), solo: true });
+  assert.equal(r.after, 'baki');
+});

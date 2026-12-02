@@ -8,6 +8,24 @@ import * as T from './rules.js';
 import { el, btn, esc, sleep } from '../../ulam/kit.js';
 
 const SLOT_HE = { name: 'הקרבן', sh: 'מקום השחיטה', eat: 'למי', where: 'איפה', until: 'עד מתי' };
+/** each kind of fact has its colour and its icon: a clue and the blank it fills look alike (the child sees what is known, what is missing) */
+const KIND_OF = { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat' };
+const ICON = {
+  sh: '<path d="M6 18 L18 6 L21 9 L9 21 Z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M4 20l3-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  eat: '<circle cx="12" cy="13" r="8" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M8 13h8" stroke="currentColor" stroke-width="2"/>',
+  until: '<circle cx="12" cy="12" r="9" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  dam: '<path d="M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#fff" stroke="currentColor" stroke-width="2"/>',
+  x: '<path d="M4 18h16M6 18V9l6-4 6 4v9" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+};
+const ico = (k) => `<svg class="mt-ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.x}</svg>`;
+/** the words each blank may take (the bank shows only those of the chosen blank) */
+function slotWords(words) {
+  const by = { name: [], sh: Object.values(T.WORD.sh), eat: Object.values(T.WORD.eat), where: Object.values(T.WORD.where), until: Object.values(T.WORD.until) };
+  const other = new Set([...by.sh, ...by.eat, ...by.where, ...by.until]);
+  by.name = words.filter((w) => !other.has(w));
+  for (const k of ['sh', 'eat', 'where', 'until']) by[k] = by[k].filter((w) => words.includes(w));
+  return by;
+}
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
   const cards = T.makeRound(o.seed || ((Date.now() / 1000) | 0)).map((s) => {
@@ -19,7 +37,7 @@ export function run(root, o = {}) {
   let i = 0, sel = 'name', done = null;
   try { globalThis.__M147_TIK = { cards, T, get i() { return i; } }; } catch (e) { /* robots only */ }
   const scr = el('div', 'mt-scr'); root.appendChild(scr);
-  const words = T.bank();
+  const words = T.bank(), BY = slotWords(words);
   function draw() {
     const c = cards[i];
     scr.innerHTML = `<div class="mt-top"><div class="mt-title">תיק קרבן</div><div class="mt-prog">${cards.map((x, j) => `<i class="${x.solved ? (x.firstOk ? 'ok' : 'late') : j === i ? 'now' : ''}"></i>`).join('')}</div><div class="mt-purse"></div></div>
@@ -31,8 +49,8 @@ export function run(root, o = {}) {
     scr.querySelector('.mt-top').appendChild(btn('mb-x', '✕', () => finish(true), { label: 'יציאה' }));
     const cl = scr.querySelector('.mt-clues');
     for (const id of c.c) {
-      const [, , t, src] = T.CLUE[id];
-      const b = el('button', 'mt-clue', `<span>${esc(t)}</span>`, { type: 'button' });
+      const [p, , t, src] = T.CLUE[id], kd = KIND_OF[p] || 'x';
+      const b = el('button', 'mt-clue k-' + kd, `${ico(kd)}<span>${esc(t)}</span>`, { type: 'button' });
       b.addEventListener('click', () => { b.classList.toggle('src'); b.querySelector('small') ? b.querySelector('small').remove() : b.insertAdjacentHTML('beforeend', `<small>${esc(src)}</small>`); sfx('ui'); });
       cl.appendChild(b);
     }
@@ -40,8 +58,8 @@ export function run(root, o = {}) {
   }
   function slotBtn(slot) {
     const c = cards[i], v = c.fill[slot];
-    if (c.given.has(slot)) return `<span class="mt-slot given" title="ידוע מהזירה">${esc(v)}</span>`;
-    return `<button type="button" class="mt-slot ${v ? 'full' : ''} ${sel === slot ? 'sel' : ''}" data-slot="${slot}">${v ? esc(v) : `<em>${SLOT_HE[slot]}</em>`}</button>`;
+    if (c.given.has(slot)) return `<span class="mt-slot given k-${slot}" title="ידוע מהזירה">${esc(v)}</span>`;
+    return `<button type="button" class="mt-slot k-${slot} ${v ? 'full' : ''} ${sel === slot ? 'sel' : ''}" data-slot="${slot}">${v ? esc(v) : `<em>${SLOT_HE[slot]}</em>`}</button>`;
   }
   function drawCard() {
     const c = cards[i];
@@ -55,13 +73,14 @@ export function run(root, o = {}) {
     }));
     const used = new Set(Object.values(c.fill));
     const B = scr.querySelector('.mt-bank'); B.innerHTML = '';
-    for (const w of words) {
+    B.insertAdjacentHTML('beforeend', `<span class="mt-bh k-${sel}">${SLOT_HE[sel]}:</span>`);
+    for (const w of BY[sel] || words) {
       const b = el('button', 'mt-w' + (used.has(w) ? ' used' : ''), esc(w), { type: 'button' });
       b.addEventListener('click', () => {
         if (c.solved || used.has(w)) return;
         c.fill[sel] = w; sfx('ui'); haptic(5);
         const order = ['name', 'sh', 'eat', 'where', 'until'];
-        const nx = order.find((s) => !c.fill[s]); if (nx) sel = nx;
+        const nx = order.find((s) => !c.fill[s] && !c.given.has(s)); if (nx) sel = nx;
         drawCard();
       });
       B.appendChild(b);
@@ -77,13 +96,19 @@ export function run(root, o = {}) {
     if (c.firstOk === null) c.firstOk = wrong === 0;
     if (!wrong) {
       c.solved = true; sfx('lock'); haptic(40);
-      msg(c.firstOk ? 'נכון! התיק נפתר' : 'נכון. התיק נפתר (בניסיון חוזר)', 'good');
-      scr.classList.add('flash'); await sleep(800); scr.classList.remove('flash');
+      scr.classList.add('flash'); await sleep(600); scr.classList.remove('flash');
+      // the case is cracked: the stamp, and why only this korban fits every clue (with the sources)
+      const others = T.NAMES.filter((k) => k !== c.a && k !== 'פסח');
+      const why = c.c.map((id) => { const [, , t, src] = T.CLUE[id]; const out = others.filter((k) => T.fits(k, id) === false); return `<li><b>${esc(t)}</b> <small>(${esc(src)})</small>${out.length ? `<span>זה מוציא: ${esc(out.join(', '))}</span>` : ''}</li>`; });
+      const box = el('div', 'mt-proof', `<div class="mt-pcard"><div class="mt-pst">פוענח</div><h3>${esc(c.a)}${c.firstOk ? ' · בניסיון ראשון!' : ''}</h3><ul>${why.join('')}</ul><p class="mt-psrc">הכרטיס המלא: ${esc(T.K[c.a].src)}</p></div>`);
+      scr.appendChild(box);
+      await new Promise((r) => box.querySelector('.mt-pcard').appendChild(btn('mt-pgo', 'המשך', () => { box.remove(); r(); }, { sfx })));
       drawCard(); scr.querySelector('.mt-prog').innerHTML = cards.map((x, j) => `<i class="${x.solved ? (x.firstOk ? 'ok' : 'late') : j === i ? 'now' : ''}"></i>`).join('');
       return;
     }
     sfx('no'); haptic(20);
-    if (wrong <= 2 && !c.nearUsed) { c.nearUsed = true; msg('קרוב: שתיים או פחות שגויות', 'near'); }
+    const free = 5 - c.given.size;
+    if (wrong <= (free >= 4 ? 2 : 1) && !c.nearUsed) { c.nearUsed = true; msg(`קרוב: ${free - wrong} מתוך ${free} נכונים (לא נאמר אילו)`, 'near'); }
     else msg('לא נכון. בדוק שוב את הזירה ואת הכרטיס', 'bad');
     if (c.tries >= 3) {
       const b = btn('mt-reveal', 'הראה את הפתרון', () => { for (const x of T.card(c.a)) c.fill[x.slot] = x.right; c.solved = true; msg(`זה ${c.a}. (${T.K[c.a].src})`, 'info'); drawCard(); }, { sfx });
@@ -104,6 +129,17 @@ export const TIK_CSS = `
 .mt-scene{background:#2E2236;color:#F4E8FF;border-radius:16px;padding:10px;overflow:auto;box-shadow:0 6px 16px #0004}
 .mt-scene h3{margin:0 0 4px;font-size:16px}.mt-scene h3 small{font-weight:600;opacity:.7;font-size:12px}.mt-lead{margin:0 0 8px;font-size:13px;opacity:.85}
 .mt-clue{display:block;width:100%;text-align:right;border:0;border-radius:12px;background:linear-gradient(#FFF6DA,#F2DFAE);color:#2E2014;font:inherit;font-weight:800;font-size:15px;padding:10px;margin-bottom:8px;min-height:48px;box-shadow:0 3px 0 #A88A50}
+.mt-clue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-inline-start:6px solid var(--kc,#A88A50)}.mt-clue span{flex:1}.mt-clue small{flex-basis:100%;
+}.mt-ico{width:22px;height:22px;flex:none;color:var(--kc,#7A5A30)}
+.k-name{--kc:#6A3FB0}.k-sh{--kc:#C8501E}.k-eat{--kc:#1F6FB8}.k-where{--kc:#1F8A80}.k-until{--kc:#B07A10}.k-dam{--kc:#A8202A}.k-x{--kc:#7A5A30}
+.mt-slot{border-color:var(--kc,#A88A50)!important}.mt-slot em{color:var(--kc,#A88A50)!important}
+.mt-bh{align-self:center;font-weight:900;font-size:13px;color:var(--kc);margin-inline-end:4px}
+.mt-proof{position:absolute;inset:0;z-index:8;background:#24183Aaa;display:flex;align-items:center;justify-content:center}
+.mt-pcard{position:relative;background:#FFFDF4;border-radius:18px;padding:12px 18px;max-width:80%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center;animation:mb-pop .3s}
+.mt-pcard h3{margin:0 0 6px;font-size:22px;font-weight:900;color:#3E2A50}.mt-pcard ul{list-style:none;margin:0 0 6px;padding:0;text-align:right}
+.mt-pcard li{background:#F3ECDD;border-radius:10px;padding:5px 8px;margin-bottom:4px;font-size:13px;line-height:1.35}.mt-pcard li small{color:#7A5A30}.mt-pcard li span{display:block;color:#2E8A3A;font-weight:700}
+.mt-psrc{margin:0 0 8px;font-size:12px;color:#7A5A30}.mt-pst{position:absolute;top:8px;inset-inline-end:12px;font-size:20px;font-weight:900;color:#2E8A3A;border:4px solid #2E8A3A;border-radius:8px;padding:0 10px;transform:rotate(-10deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
+.mt-pgo{min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mt-clue small{display:block;font-weight:600;font-size:11px;color:#7A5A30;margin-top:3px}
 .mt-card{display:flex;flex-direction:column;gap:8px;min-height:0}
 .mt-paper{background:linear-gradient(#FFFDF4,#F4EAD0);border-radius:12px;padding:14px;box-shadow:0 4px 0 #C9B48A,0 8px 18px #0003}
@@ -112,7 +148,7 @@ export const TIK_CSS = `
 .mt-slot.given{display:inline-flex;align-items:center;justify-content:center;border-style:solid;border-color:#7FA86A;background:#E6F2DC;color:#2E5020}
 .mt-slot em{font-style:normal;font-weight:600;font-size:12px;color:#A88A50}.mt-slot.full{border-style:solid;background:#EDE4FF}.mt-slot.sel{outline:3px solid #FFB020;outline-offset:1px}
 .mt-bank{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:0}
-.mt-w{border:0;border-radius:12px;background:#fff;padding:6px 12px;font:inherit;font-weight:800;font-size:14px;min-height:40px;box-shadow:0 2px 0 #C9B48A}.mt-w.used{opacity:.3}
+.mt-w{border:0;border-radius:12px;background:#fff;padding:6px 14px;font:inherit;font-weight:800;font-size:15px;min-height:44px;box-shadow:0 2px 0 #C9B48A}.mt-w.used{opacity:.3}
 .mt-acts{display:flex;gap:8px;justify-content:center}.mt-acts .u-btn{min-height:52px;padding:0 26px;border-radius:26px;border:3px solid #FFF6DE;font:inherit;font-weight:900;font-size:17px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 5px 0 #8A5208}
 .mt-go.off{background:#CFC6B4;color:#6A6050;box-shadow:none;font-size:14px}.mt-reveal{background:#fff!important;font-size:14px!important}
 .mt-msg{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:#2E2014e8;color:#fff;font-weight:800;z-index:5}

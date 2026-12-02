@@ -77,7 +77,7 @@ export async function play(game, lv = 1, extra = {}) {
     results = out.cards.map((c) => ({ id: c.id, ok: !!c.firstOk })); group = 5; lv = 2;
   }
   const m = state();
-  const r = M.scoreRound(m, { group, level: lv, game, date: today(), results });
+  const r = M.scoreRound(m, { group, level: lv, game, date: today(), results, solo: true /* until wave 1 brings a second game per group-level */ });
   let firstRank = false;
   if (m.rank < 1) { m.rank = 1; firstRank = true; }
   B.persist();

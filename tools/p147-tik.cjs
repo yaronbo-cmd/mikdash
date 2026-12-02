@@ -14,8 +14,9 @@ module.exports = async ({ pg, shot, log, wait }) => {
       for (const s of ['where', 'name']) await pg.click(`.mt-slot[data-slot="${s}"]`);
       await fill(card.filter((b) => b.slot === 'where' || b.slot === 'name').map((b) => [b.slot, b.right]));
     } else await fill(card.map((b) => [b.slot, b.right]));
-    await pg.click('.mt-go'); await wait(1100);
+    await pg.click('.mt-go'); await wait(1300);
     if (n === 0) log('still', await shot('tik-solved'));
+    await pg.click('.mt-pgo'); await wait(300);
     await pg.click('.mt-next'); await wait(300);
   }
   await wait(1500); log('still', await shot('tik-summary'));

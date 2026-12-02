@@ -12,7 +12,8 @@
  *   S.list()  → G.dinars = [{ n, stage, t, seen? }] · S.seen(i) · S.unseen() → the coins whose celebration has not played
  * The save: G.score (a number) · G.dinars (the coins) · G.scf (the once-only flags: welcome, a craft's first time at a stage, a read entry).
  * ──────────────────────────────────────────────────────────────────────────── */
-export const MILESTONE = 10000;
+// ── b141 ── (build 141, ירון 30.11.2026: "דינר לכל 1,000 נקודות" — the new line's purse; the old line keeps 10,000) ── /b141 ──
+export const MILESTONE = (typeof __LINE_NEW__ !== 'undefined' && __LINE_NEW__) ? 1000 : 10000;
 /** the scoring act: ok · good · gold, and a gold in a run of 3 or more golds */
 export const ACT = { ok: 10, good: 20, gold: 40, streak: 50 };
 export const STREAK_FROM = 3;
@@ -21,6 +22,8 @@ export const JOB_END = [0, 50, 100, 200];
 export const BONUS = { fresh: 100, course: 250, stage: 1000, read: 500, quiz: 200, welcome: 1000 };
 /** the title ladder on the kohen's name (המחשה: UI words): the coins at which each begins */
 export const TITLES = [{ at: 1, t: 'פועל' }, { at: 3, t: 'אומן' }, { at: 6, t: 'אומן בכיר' }, { at: 10, t: 'ראש אומנים' }, { at: 15, t: 'בונה הבית' }];
+/* ── b141 ── (the new line pays 10× the coins: the ladder stands at the same points) ── /b141 ── */
+if (MILESTONE === 1000) for (const x of TITLES) x.at *= 10;
 export const titleOf = (n) => { let t = null; for (const x of TITLES) if (n >= x.at) t = x; return t ? t.t : null; };
 /** the next title: { at, t, left } (null at the top) */
 export const nextTitle = (n) => { for (const x of TITLES) if (n < x.at) return { at: x.at, t: x.t, left: x.at - n }; return null; };

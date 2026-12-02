@@ -45,6 +45,7 @@ import FACTS from '../content/facts.json';
 import { setFacts, bootFact } from './game/facts.js';
 import { PRESENT_URL } from './game/present.js';   // ── present132 ── ── /present132 ──
 import { deepLinkOf } from './deeplink.js';   // ── deep132 ── (#hatzaga / #siyur: the presentation links) ── /deep132 ──
+import { mountUlam } from './game/ulam/index.js';   // ── u142 ── (build 142) "אולם המשחקים": the hall's button, its #ulam / #otzar / #gazit / #chevel / #chafira links, the base's home slot ── /u142 ──
 setFacts(FACTS);
 try { bootFact(document.getElementById('load')); } catch (e) { /* no loader (a test page) */ }
 // ── /build8 ──
@@ -1005,6 +1006,7 @@ function startGame() {
     onEvent: (type, d) => { if (window.__GAME_LOG) window.__GAME_LOG.push({ t: performance.now(), type, d }); music.event(type, d, 'A'); },   // ── music ── (the score follows the game)
   });
   game.start();
+  try { mountUlam({ game: () => game }); } catch (e) { console.warn('[ulam] mount', e); }   // ── u142 ── ── /u142 ──
 }
 
 /* ───────── Phase B, "העבודה בבית" (src/avodah; PROJECT.md §12) ─────────

@@ -71,3 +71,13 @@ test('solo: with one game per level, two good rounds of different sets make baki
   const r = M.scoreRound(m, { group: 4, level: 1, game: 'bodek', date: '2026-12-02', results: res(['e', 'f', 'g', 'h']), solo: true });
   assert.equal(r.after, 'baki');
 });
+
+test('small pool: the same set on two different play-days makes baki; on the same day it does not', () => {
+  const m = fresh();
+  const res = (a) => a.map((id) => ({ id, ok: true }));
+  M.scoreRound(m, { group: 9, level: 1, game: 'shemot', date: 'd1', results: res(['a', 'b', 'c', 'd']), solo: true, small: true });
+  let r = M.scoreRound(m, { group: 9, level: 1, game: 'shemot', date: 'd1', results: res(['a', 'b', 'c', 'd']), solo: true, small: true });
+  assert.equal(r.after, 'intro');
+  r = M.scoreRound(m, { group: 9, level: 1, game: 'shemot', date: 'd2', results: res(['a', 'b', 'c', 'd']), solo: true, small: true });
+  assert.equal(r.after, 'baki');
+});

@@ -1,7 +1,10 @@
-/* ── m147 ── midrash/index.js — בית המדרש (docs/specs/beit-midrash-he.md v3, approved by ירון 2.12.2026). BUILD 147 = the prototype
+/* ── m147/m148 ── midrash/index.js — בית המדרש (docs/specs/beit-midrash-he.md v3, approved by ירון 2.12.2026). BUILD 147 = the prototype
  * the spec orders before wave 1 (§14): the two risky mechanics, "בודק המומים" (§3.6) and the combined test "תיק קרבן" (§7), on the
  * real base: points through BASE.addPoints, the end screen BASE.summary, the home button BASE.homeSlot('midrash').
  *   mountMidrash({ game })   (main.js)  ·  links: #midrash (the hub) · #bodek1…#bodek4 · #tik
+ * BUILD 148 = wave 1 (§14): the hub with three tabs (hub.js), the games שמות / מפת העזרה / סדר העבודה (games/), ranks 1–5 with the
+ * memune (ranks.js, memune.js), the verified content of groups 1, 2, 9, 10, 12 (content.js, made by tools/midrash-content.mjs).
+ *   links: #midrash · #shemot-G-L · #mapa-G-L · #seder-G-L (e.g. #shemot-1-1) · #midrash-proto (the build-147 prototype hub)
  *   window.__MIDRASH = { open, play, state, model }  (robots)
  * Touches the base only through the hall's adapter (../ulam/base.js), the one door the hall already uses.
  * ──────────────────────────────────────────────────────────────────────────── */
@@ -11,6 +14,15 @@ import { BASE } from '../base141/api.js';
 import { el, btn, esc } from '../ulam/kit.js';
 import * as BOD from './bodek/index.js';
 import * as TIK from './tik/index.js';
+import * as D from './data.js';
+import * as RK from './ranks.js';
+import * as HUB from './hub.js';
+import * as MEM from './memune.js';
+import * as SHEMOT from './games/shemot.js';
+import * as MAPA from './games/mapa.js';
+import * as SEDER from './games/seder.js';
+import { GAMES_CSS } from './games/common.js';
+const GAMES = { shemot: SHEMOT.run, mapa: MAPA.run, seder: SEDER.run };
 
 const SND = { tick: 'ui', stamp: 'thud', lock: 'win3', no: 'm3fail', perfect: 'fanfare' };
 const sfx = (n, o) => B.sfx(SND[n] || n, o), haptic = (ms) => B.haptic(ms);
@@ -33,14 +45,55 @@ function css() {
 .mh-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}
 .mh-h{display:flex;align-items:center;gap:10px}.mh-ico{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 3px #0003)}
 .mh-note{font-size:12px;opacity:.75;padding:0 16px 10px}
-${BOD.BODEK_CSS}${TIK.TIK_CSS}`;
+${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}`;
   document.head.appendChild(s);
 }
 function layer() { if (!root) { css(); root = el('div', 'm147'); document.body.appendChild(root); B.hold(true); } return root; }   // (the world's loop waits while we are open: one 3D scene at a time)
 export function close() { if (root) { root.remove(); root = null; B.hold(false); } }
 
-/** the hub of the prototype: the two mechanics, the levels and their mastery */
+/** wave 1: the hub (spec §8) */
 export function open() {
+  const R = layer();
+  const m = state();
+  if (m.rank < 1 && (m.log || []).length) m.rank = 1;
+  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune });
+}
+/** the rank-up at the memune (§6) */
+async function memune(n) {
+  const R = layer(); const m = state();
+  const out = await MEM.run(R, { m, n, sfx, haptic, purseBar: (e) => B.purseBar(e), games: GAMES, grant: (id) => { try { BASE.grantItem(id, 'midrash'); } catch (e) { /* */ } }, persist: () => B.persist() });
+  open();
+  return out;
+}
+/** "אתגר מעורב" (§5.3, from rank 2): the items whose review is due, each in its own game; review rounds pay 10 a right item, no bonus */
+async function review() {
+  const R = layer(); R.innerHTML = '';
+  const m = state(), due = D.dueUnits(m);
+  const parts = [
+    ['shemot', D.C.questions.filter((q) => due.shemot.includes(q.id))],
+    ['mapa', D.C.tasks.filter((t) => due.mapa.includes(t.q)).map((t) => ({ ...t, Q: D.question(t.q) }))],
+    ['seder', D.C.chains.filter((c) => due.seder.includes(c.id))],
+  ].filter(([, u]) => u.length);
+  let total = 0, right = 0, pay = 0;
+  for (const [k, units] of parts) {
+    R.innerHTML = '';
+    const out = await GAMES[k](R, { units, sfx, haptic, purseBar: (e) => B.purseBar(e), title: 'אתגר מעורב', sub: D.GAME_HE[k] });
+    if (!out) return open();
+    // each item back in its own group-level (mastery and the review steps live there)
+    const by = new Map();
+    for (const r of out.results) { const it = D.item((D.question(r.id.split('#')[0]) || {}).item) || D.item((D.C.chains.find((c) => c.id === r.id.split('#')[0]) || {}).item); const key = it ? `${it.group}-${it.level}` : '0-0'; if (!by.has(key)) by.set(key, []); by.get(key).push(r); }
+    const mm = state();
+    for (const [key, results] of by) { const [g, l] = key.split('-').map(Number); const r = M.scoreRound(mm, { group: g, level: l, game: k, review: true, date: today(), results }); pay += r.pay.total; }
+    total += out.results.length; right += out.results.filter((r) => r.ok).length;
+  }
+  B.persist();
+  if (pay) B.addPoints(pay, 'midrash:review');
+  const ans = B.summary({ game: 'midrash-review', title: 'אתגר מעורב', stars: { fail: 0, ok: 1, good: 2, perfect: 3 }[M.gradeOf(right, total)], pts: pay, rows: [{ label: 'נכון בניסיון ראשון', value: `${right} מתוך ${total}` }], noWork: true, homeLabel: 'לבית המדרש', noNext: true });
+  if (ans) await ans;
+  open();
+}
+/** the hub of the prototype (build 147): the two mechanics, the levels and their mastery — kept (#midrash-proto) */
+export function openProto() {
   const R = layer(); R.innerHTML = '';
   const m = state();
   const st = (g, l) => M.STATE_HE[M.level(m, g, l).st];
@@ -67,7 +120,15 @@ export async function play(game, lv = 1, extra = {}) {
   const R = layer(); R.innerHTML = '';
   const purseBar = (e) => B.purseBar(e);
   let out, results, group;
-  if (game === 'bodek') {
+  let solo = true, small = false;
+  if (GAMES[game]) {
+    group = extra.group || 1;
+    const units = D.unitsOf(game, group, lv);
+    out = await GAMES[game](R, { units, sfx, haptic, purseBar, sub: `${D.GROUP_HE[group]} · רמה ${lv}` });
+    if (!out) return open();
+    results = out.results;
+    solo = D.levelInfo(group, lv).games.length < 2; small = D.smallPool(game, group, lv);
+  } else if (game === 'bodek') {
     out = await BOD.run(R, { level: lv, seed: extra.seed, sfx, haptic, purseBar });
     if (!out) return open();
     results = M.tripleResults(out.triples); group = 4;
@@ -77,7 +138,7 @@ export async function play(game, lv = 1, extra = {}) {
     results = out.cards.map((c) => ({ id: c.id, ok: !!c.firstOk })); group = 5; lv = 2;
   }
   const m = state();
-  const r = M.scoreRound(m, { group, level: lv, game, date: today(), results, solo: true /* until wave 1 brings a second game per group-level */ });
+  const r = M.scoreRound(m, { group, level: lv, game, date: today(), results, solo, small });
   let firstRank = false;
   if (m.rank < 1) { m.rank = 1; firstRank = true; }
   B.persist();
@@ -91,11 +152,13 @@ export async function play(game, lv = 1, extra = {}) {
   if (r.due.length) rows.push({ label: 'נכנסו לחזרה מחר', value: String(r.due.length) });
   if (firstRank) rows.push({ label: 'דרגה', value: 'כהן קטן', gold: true });
   const stars = { fail: 0, ok: 1, good: 2, perfect: 3 }[r.grade];
-  const title = game === 'bodek' ? `בודק המומים · רמה ${lv}` : 'תיק קרבן';
+  const call = RK.calling(m);
+  if (call && !call.blocked) rows.push({ label: 'הממונה קורא לך', value: RK.RANKS[call.n].he, gold: true });
+  const title = GAMES[game] ? `${D.GAME_HE[game]} · ${D.GROUP_HE[group]} · רמה ${lv}` : game === 'bodek' ? `בודק המומים · רמה ${lv}` : 'תיק קרבן';
   const ans = B.summary({ game: 'midrash-' + game, title, stars, pts: r.pay.total, perfect: r.grade === 'perfect', rows, next: 'סיבוב נוסף', noWork: true, homeLabel: 'לבית המדרש', noNext: true });
   if (!ans) { open(); return r; }
   const a = await ans;
-  if (a === 'again') return play(game, lv);
+  if (a === 'again') return play(game, lv, { group });
   if (a === 'home') { close(); try { BASE.openHome(); } catch (e) { /* */ } return r; }
   open();
   return r;
@@ -103,6 +166,9 @@ export async function play(game, lv = 1, extra = {}) {
 
 function fromHash() {
   const h = decodeURIComponent(location.hash || '');
+  const w = h.match(/#(shemot|mapa|seder)-(\d+)-(\d)(?:$|[#&?])/);
+  if (w) return play(w[1], +w[3], { group: +w[2] });
+  if (/#midrash-proto(?:$|[#&?])/.test(h)) return openProto();
   const mm = h.match(/#(midrash|bodek|tik)(\d)?(?:$|[#&?])/);
   if (!mm) return;
   if (mm[1] === 'midrash') open();
@@ -115,9 +181,9 @@ export function mountMidrash(o = {}) {
   if (o.game) { try { B.bindHost({ game: o.game }); } catch (e) { /* the hall binds the same host */ } }
   try {
     const icon = `<svg class="b41-ico" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 10 C14 6 7 6 3 8 V32 C7 30 14 30 20 34 C26 30 33 30 37 32 V8 C33 6 26 6 20 10 Z" fill="#FFF6DE" stroke="#8A5208" stroke-width="2"/><path d="M20 10 V34" stroke="#8A5208" stroke-width="2"/><path d="M7 14 H16 M7 18 H16 M7 22 H15 M24 14 H33 M24 18 H33 M25 22 H33" stroke="#C49A30" stroke-width="1.6"/></svg>`;
-    BASE.homeSlot('midrash', { label: 'בית המדרש', icon, side: 'right', badge: () => Math.min(9, M.dueItems(state()).length), onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } open(); } });
+    BASE.homeSlot('midrash', { label: 'בית המדרש', icon, side: 'right', badge: () => Math.min(9, D.dueCount(state()) || M.dueItems(state()).length), onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } open(); } });
   } catch (e) { /* the base is away: the links still work */ }
   addEventListener('hashchange', fromHash);
   setTimeout(fromHash, 0);
-  window.__MIDRASH = { open, close, play, state, model: M };
+  window.__MIDRASH = { open, openProto, close, play, review, memune, state, model: M, data: D, ranks: RK };
 }

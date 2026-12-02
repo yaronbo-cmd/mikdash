@@ -1,6 +1,11 @@
 import { build } from 'esbuild';
 import fs from 'fs';
 import zlib from 'zlib';
+import { execFileSync } from 'child_process';
+
+// ── m148 ── בית המדרש (spec §10): unverified content in the active pool blocks the build; the tool regenerates content.js first
+try { execFileSync(process.execPath, ['tools/midrash-content.mjs'], { stdio: 'inherit' }); }
+catch (e) { console.error('✗ midrash content gate failed (tools/midrash-content.mjs): build blocked'); process.exit(1); }
 
 /* The content files ship without the reviewers' fields: `note` (the content agents' notes for Yaron's review),
  * `do_not_show_he` (filming rules for the scenes' authors) and `views` (supporting sources, shown only for

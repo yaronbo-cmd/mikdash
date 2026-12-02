@@ -61,6 +61,7 @@ export function differentSets(a, b) {
 /**
  * one finished round → what it changes. r = { group, level, game, review?: bool, date, results: [{ id, ok, hint? }] }
  *   solo: true while this group-level has only one game (the prototype): two rounds of the same game with different sets count
+ *   small: true when the level's whole pool fits in one round: two good rounds on two different play-days count instead of two sets
  *   results: one per item, ok = right on the first attempt (for triple games the caller already applied the triple rule)
  * → { right, total, pct, grade, pay: { items, bonus, total }, before, after, due: [ids], newBest }
  */
@@ -100,7 +101,9 @@ export function scoreRound(m, r) {
     s.hi.push({ game: r.game, ids, day });
     if (s.hi.length > 12) s.hi.splice(0, s.hi.length - 12);
     if (s.st === 'intro') {
-      const ok2 = s.hi.some((a, i) => s.hi.some((b, j) => j > i && (r.solo || a.game !== b.game) && differentSets(a.ids, b.ids)));
+      // solo (one game can play this level so far): the same game counts; when the level's pool is too small for two different
+      // sets (a board of 6 names is always the same 6), two good rounds on two different play-days prove it instead (wave 1)
+      const ok2 = s.hi.some((a, i) => s.hi.some((b, j) => j > i && (r.solo || a.game !== b.game) && (differentSets(a.ids, b.ids) || (r.small && a.day !== b.day))));
       if (ok2) { s.st = 'baki'; s.bakiDay = day; }
     }
   }

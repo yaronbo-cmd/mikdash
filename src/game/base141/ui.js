@@ -109,7 +109,7 @@ export function createUI(H, B) {
     const nw = nextWork(), p = P(), dotOsef = C.ALL.filter((x) => B.isNew(x.id)).length, dotMis = (p.newGames || 0);
     const sl = apiSlots();
     const tile = (a, ico, n, dot, lock) => `<button class="b41-btn b41-tile${lock ? ' lock' : ''}" data-a="${a}">${ico}<span class="b41-t">${n}</span>${dot ? `<span class="b41-dot">${dot}</span>` : ''}${lock ? ICO.lockS : ''}</button>`;
-    const extra = (side) => sl.filter(([, o]) => (o.side || 'left') === side).map(([k, o]) => tile('slot', o.icon || ICO.osef, esc(o.label || k), (() => { try { return o.badge ? o.badge() : 0; } catch (e) { return 0; } })(), false).replace('data-a="slot"', `data-a="slot" data-k="${esc(k)}"`)).join('');
+    const extra = (side) => sl.filter(([, o]) => (o.side || 'left') === side).map(([k, o]) => tile('slot', o.icon || ICO.osef, esc(o.label || k), (() => { try { const n = o.badge ? o.badge() : 0; return typeof n === 'number' && n > 9 ? '9+' : n; } catch (e) { return 0; } })(), false).replace('data-a="slot"', `data-a="slot" data-k="${esc(k)}"`)).join('');
     const L = C.LOOKS.find((x) => x.id === B.b.look) || C.LOOKS[0];
     return `<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
       <div class="b41-top">${profileCard()}<div class="b41-pb"></div><button class="b41-btn w b41-menu" data-a="menu" aria-label="תפריט">${ICO.menu}${B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length ? '<span class="b41-dot" style="min-width:16px;height:16px;top:-7px;left:-7px"></span>' : ''}</button></div>
@@ -210,7 +210,7 @@ export function createUI(H, B) {
     const head = s.querySelector('.b41-head');
     const tabs = document.createElement('div'); tabs.className = 'b41-tabs'; head.insertBefore(tabs, head.querySelector('.sp'));
     const TABS = [['look', 'הכהן'], ['wear', 'לבוש'], ['tool', 'כלים'], ['badge', 'אותות']];
-    const listOf = (t) => (t === 'look' ? C.LOOKS : t === 'wear' ? [...C.WEAR, ...C.EXCEL] : t === 'tool' ? C.TOOLS : [...C.BADGES, ...C.ULAM.filter((x) => B.owns(x.id) || x.kind !== 'mark' || x.ulam !== 'hall')]);
+    const listOf = (t) => (t === 'look' ? C.LOOKS : t === 'wear' ? [...C.WEAR, ...C.EXCEL] : t === 'tool' ? C.TOOLS : [...C.BADGES, ...C.ULAM.filter((x) => B.owns(x.id) || x.kind !== 'mark' || x.ulam !== 'hall'), ...C.MIDRASH]);
     const order = (arr) => { const own = arr.filter((x) => B.owns(x.id)), lock = arr.filter((x) => !B.owns(x.id)); return [...own, ...lock]; };
     function draw() {
       tabs.innerHTML = TABS.map(([k, n]) => `<button class="b41-btn b41-tab${tab === k ? ' on' : ''}" data-a="tab" data-k="${k}">${n}${(() => { const c = listOf(k).filter((x) => !B.owns(x.id) && x.seals && B.purse().seals >= x.seals).length; return c ? `<span class="b41-dot" style="top:-9px;left:-9px">${c}</span>` : listOf(k).some((x) => B.isNew(x.id)) ? '<span class="b41-dot" style="top:-7px;left:-7px;min-width:14px;height:14px"></span>' : ''; })()}</button>`).join('');

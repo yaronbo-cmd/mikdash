@@ -112,7 +112,18 @@ export const ULAM = Object.freeze([
     Object.freeze({ id: `ulam-symbol-${i}`, kind: 'mark', m: 'symbol', n: `סמל ${i}`, how: 'אולם המשחקים: נקודות האולם', rarity: 'yachad', ulam: 'hall' }),
   ]),
 ]);
-export const ALL = Object.freeze([...ALL0, ...ULAM]);
+/* ── בית המדרש (build 147, docs/specs/beit-midrash-he.md §6, §9, approved by ירון 2.12.2026): the ranks, "ממונה על…", the two garbs;
+ * handed in through grantItem; in the badges tab; NOT counted in 31/19; the garbs are never sold (the shop sells finishes only). ── */
+const MIDRASH_RANKS = ['כהן קטן', 'פרח כהונה', 'כהן', 'ראש בית אב', 'ראש משמר', 'גזבר', 'אמרכל', 'קתיקול', 'סגן הכהנים', 'כהן גדול'];
+export const MIDRASH_GROUPS = Object.freeze(['מקומות ומידות', 'המזבח והכלים', 'בגדי כהונה', 'בעלי החיים ומומיהם', 'סוגי הקרבנות', 'עבודת הקרבן', 'איזהו מקומן', 'מנחות ולחם הפנים', 'התמיד וסדר היום', 'הקטורת', 'מועדים, מוספים ויום הכיפורים', 'הכהונה, המשמרות והממונים']);
+export const MIDRASH = Object.freeze([
+  ...MIDRASH_RANKS.map((n, i) => Object.freeze({ id: `midrash-rank-${i + 1}`, kind: 'title', n, how: `בית המדרש: דרגה ${i + 1}`, rarity: i >= 9 ? 'metzuyanut' : i >= 4 ? 'heseg' : 'amal', midrash: 1 })),
+  Object.freeze({ id: 'midrash-rank-10-full', kind: 'title', n: 'כהן גדול — בקיאות מלאה', how: 'בית המדרש: שליטה בכל 12 הקבוצות', rarity: 'metzuyanut', midrash: 1 }),
+  ...MIDRASH_GROUPS.map((g, i) => Object.freeze({ id: `midrash-memune-${i + 1}`, kind: 'pin', n: `ממונה על ${g}`, how: `בית המדרש: שליטה בכל 4 הרמות של "${g}"`, rarity: 'heseg', midrash: 1 })),
+  Object.freeze({ id: 'midrash-garb-lavan', kind: 'mark', m: 'garb', c: '#F4F1E8', n: 'בגדי לבן', how: 'בית המדרש: דרגה 3, כהן', rarity: 'heseg', midrash: 1 }),
+  Object.freeze({ id: 'midrash-garb-zahav', kind: 'mark', m: 'garb', c: '#E2B33C', n: 'בגדי זהב', how: 'בית המדרש: דרגה 10, כהן גדול', rarity: 'metzuyanut', midrash: 1 }),
+]);
+export const ALL = Object.freeze([...ALL0, ...ULAM, ...MIDRASH]);
 export const byId = (id) => ALL.find((x) => x.id === id) || null;
 export const profOf = (it) => (it && (it.prof || (it.game && GAMES.find((g) => g.k === it.game).prof))) || null;
 /** the collection level's one-time rewards (§9): points → badge / look */

@@ -291,7 +291,19 @@ const S04 = {
     lintel: [[3, 15, -103], [0, 12, -78]],
   },
   // ── /h126 ──
+  // ── h144 ── (build 144: the new stage 4, docs/specs/shlav-04-he.md nusach 7 §5; verified against the world before the code, rule 65:
+  // the courts' wall's band (s02.band, stages.js S20_IN) puts the court's face of the wall at z ∓67.5; the openings are 10 amot wide,
+  // from the court's floor (y 6) to the stone over them (y 26: stages.js HOLE_Y). The gates' own ids above stay on the old gatehouse
+  // line (z ∓78, ∓76 at Beit HaMoked); the new places stand on the wall's face, as the spec's table. The wall's top: s02.ring.top)
+  w4: {
+    face: { N: -67.5, S: 67.5 }, floor: 6, head: 26, top: 44, boltOff: 0.7, half: 5,
+    // the upper storey of שער הניצוץ (Middot 1:5): on the wall's top over the opening (the old world's wall is solid over the openings: the
+    // top, not the stone over the opening, carries it); Beit HaMoked's slab on the chel side, where its house will stand (s07.door.chel)
+    floorY: 44, slab: [-160, -82], wicket: [-157.5, -67.5],
+  },
+  // ── /h144 ──
 };
+const BOOK_W4_N = -70.5;   // ── h144 ── (the north side's wall line: s02.side.N.c) ── /h144 ──
 function s04() {
   const E = S04.gates.map(([key, n, c, zf]) => ent('gate:' + key, 'gate', c, zf, n, 'מידות א, ד'));
   E.push(ent('nikanor', 'gate', S04.nikanor[0], S04.nikanor[1], 'שער ניקנור', 'מידות ב, ו'));
@@ -299,7 +311,27 @@ function s04() {
   // ── h126 ── the places moved into the book in build 126
   E.push(ent('yard:rack', 'rack', (S04.yardMore.rack[0] + S04.yardMore.rack[1]) / 2, S04.yard.z, 'מתלה הקרשים בחצר הנגרים', ILL));
   // ── /h126 ──
-  return { stage: 4, name: 'שערי העזרה', bounds: { x0: -175, x1: 10, z0: -90, z1: 90 }, gates: S04.gates, nikanor: S04.nikanor, yard: S04.yard, yardMore: S04.yardMore, houses: S04.houses, cam: S04.cam, entries: E };   // ── h126 ── (yardMore … cam) ── /h126 ──
+  // ── h144 ── (build 144: the new stage 4's places, spec nusach 7 §5 — on the wall's court face, the bolt's line 0.7 amah off it)
+  const W4 = S04.w4;
+  for (const [key, n, c] of S04.gates) {   // (the inward sign k: north + (into the court), south −)
+    const s = S04.gates.find((g) => g[0] === key)[3] < 0 ? 'N' : 'S', f = W4.face[s], k = s === 'N' ? 1 : -1;
+    const zs = +(f + k * 0.3).toFixed(4), zb = +(f + k * W4.boltOff).toFixed(4);
+    E.push(ent('frame:' + key, 'frame', c, f, `מסגרת הבנייה והכנפיים, ${n}`, ILL));
+    E.push(ent(`socket:${key}:a`, 'socket', c - W4.half, zs, `אבן הציר של הכנף המערבית, ${n}`, ILL));
+    E.push(ent(`socket:${key}:b`, 'socket', c + W4.half, zs, `אבן הציר של הכנף המזרחית, ${n}`, ILL));
+    E.push(ent(`collar:${key}:a`, 'collar', c - W4.half, zs, `החבק של הכנף המערבית, ${n}`, ILL, { y: 20.5 }));
+    E.push(ent(`collar:${key}:b`, 'collar', c + W4.half, zs, `החבק של הכנף המזרחית, ${n}`, ILL, { y: 20.5 }));
+    E.push(ent('stop:' + key, 'stop', c, f, `מדרגת הסף, ${n}`, ILL));
+    E.push(ent('lockbox:' + key, 'lockbox', c - 1.5, zb, `בית הפינים, ${n}`, ILL, { y: 3 }));
+    E.push(ent('loop:' + key, 'loop', c + 1.5, zb, `לולאת העץ על הכנף המזרחית, ${n}`, ILL, { y: 3 }));
+    E.push(ent('bracket:' + key, 'bracket', c - 6, zb, `תושבת הנגר והמוביל, ${n}`, ILL, { y: 3 }));
+    E.push(ent('bolt:' + key, 'bolt', c + 6, zb, `כיס האבן של הנגר, ${n}`, 'עירובין י, יא (המקום המחשה)', { y: 3 }));
+  }
+  E.push(ent('nitzotz:floor', 'floor', -38, BOOK_W4_N, 'רצפת העלייה של שער הניצוץ', 'מידות א, ה', { y: W4.floorY }));
+  E.push(ent('moked:slab', 'slab', W4.slab[0], W4.slab[1], 'הטבלה, הטבעת והשלשלת', 'מידות א, ט', { y: 0 }));
+  E.push(ent('moked:wicket', 'wicket', W4.wicket[0], W4.wicket[1], 'הפשפש בכנף המזרחית של שער בית המוקד', 'מידות א, ז; תמיד א, ג', { y: 0 }));
+  // ── /h144 ──
+  return { stage: 4, name: 'שערי העזרה', bounds: { x0: -175, x1: 10, z0: -90, z1: 90 }, gates: S04.gates, nikanor: S04.nikanor, yard: S04.yard, yardMore: S04.yardMore, houses: S04.houses, cam: S04.cam, w4: S04.w4, entries: E };   // ── h126 ── (yardMore … cam) ── /h126 ──
 }
 
 /** stage 05, the women's court (Middot 2:5: 135 × 135, a chamber of 40 in each corner): THE source of its places — h120/layout.js,

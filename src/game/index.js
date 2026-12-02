@@ -94,6 +94,8 @@ import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ──
 import { makePack144 } from './h144/pack4.js';   // ── h144 ── (build 144: the NEW stage 04 "שערי העזרה", the same director) ── /h144 ──
 import { PLAN as PLAN144 } from './h144/plan4.js';   // ── h144 ── ── /h144 ──
 import { makePack04 } from './h113/pack.js';   // ── h113 ── (build 113: stage 04 "שערי העזרה" in the old world, the same director) ── /h113 ──   // ── h112 ── (build 112: stage 03 "הסורג והחיל" in the old world, the same director) ── /h112 ──
+import { makePack02N } from './h146/pack2.js';   // ── h146 ── (build 146: the NEW stage 02 "חומת העזרה", spec docs/specs/shlav-02-he.md v5; ?h146=0 plays the old one) ── /h146 ──
+import { PLAN as PLAN146 } from './h146/site2.js';
 import { makePack02 } from './h111/pack.js';   // ── h111 ── (build 111: stage 02 "חומת העזרה" in the old world, played by the same director) ── /h111 ──   // ── h109 ── (build 109: stage 01 "שיטוח ההר" played in the old world, spec docs/specs/shlav-01-olam-yashan-he.md) ── /h109 ──
 import { createJuice18 } from './juice.js';   // ── juice18 ── every visual answer to a touch and to a result; the craft points (craftxp.js) ── /juice18 ──   // ── twin17 ── two thumbs at the Mount in landscape (PRINCIPLES §2–§4) ── /twin17 ──
 
@@ -158,10 +160,10 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h109 ── a one-minigame page (window.__H109_ONLY, or ?only= / #only=) always starts fresh and without the opening films
   // ── b131 ── a link for every work (window.__H109_WORK, ?work= / #work=, or a plain #<id>): stage 08's works for now — the page is its
   // kind's ONLY page, opened at that work (h109/director.js workFlag); an unknown id: the stage's own page, with a warning ── /b131 ──
-  const H9_WORK = workFlag([...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15, ...PLAN01N, ...PLAN0, ...PLAN144].map((m) => m.id));   // ── h144 ── (+ the new stage 4's works) ── /h144 ──   // ── h140 ── (+ stage 0's works) ── /h140 ──   // ── h138 ── (+ stage 15's works) ── /h138 ──   // ── h137 ── (+ stage 14's works) ── /h137 ──   // ── h136 ── (+ stage 13's works) ── /h136 ──   // ── h135 ── (+ stage 12's works) ── /h135 ──   // ── h134 ── (+ stage 11's stations) ── /h134 ──   // ── h133 ── (+ stage 10's works) ── /h133 ──   // ── h132 ── (+ stage 09's works) ── /h132 ──
+  const H9_WORK = workFlag([...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15, ...PLAN01N, ...PLAN0, ...PLAN146, ...PLAN144].map((m) => m.id));   // ── h144 ── (+ the new stage 4's works) ── /h144 ──   // ── h146 ── (+ the new stage 02's works) ── /h146 ──   // ── h140 ── (+ stage 0's works) ── /h140 ──   // ── h138 ── (+ stage 15's works) ── /h138 ──   // ── h137 ── (+ stage 14's works) ── /h137 ──   // ── h136 ── (+ stage 13's works) ── /h136 ──   // ── h135 ── (+ stage 12's works) ── /h135 ──   // ── h134 ── (+ stage 11's stations) ── /h134 ──   // ── h133 ── (+ stage 10's works) ── /h133 ──   // ── h132 ── (+ stage 09's works) ── /h132 ──
   const H9_WORK_BAD = !!(H9_WORK.asked && !H9_WORK.id);
   if (H9_WORK_BAD) console.warn('[h131] work page: no work', H9_WORK.asked, '— the stage page');
-  const H9_ONLY = H9_WORK.id ? [...PLAN144, ...PLAN0, ...PLAN01N, ...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15].find((m) => m.id === H9_WORK.id).k : (() => { try { return globalThis.__H109_ONLY || (String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')).match(/[?&#]only=(\w+)/)?.[1] || null; } catch (e) { return null; } })();
+  const H9_ONLY = H9_WORK.id ? [...PLAN144, ...PLAN146, ...PLAN0, ...PLAN01N, ...PLAN08, ...PLAN09, ...PLAN10, ...PLAN11, ...PLAN12, ...PLAN13, ...PLAN14, ...PLAN15].find((m) => m.id === H9_WORK.id).k : (() => { try { return globalThis.__H109_ONLY || (String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')).match(/[?&#]only=(\w+)/)?.[1] || null; } catch (e) { return null; } })();
   if (H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── h139 ── the new stage 01 "אתר הר הבית" (build 139): its own page (window.__H139_FULL, or ?stage=1 / #stage=1: a fresh game, the
   // stage's own opening over the blueprint); ?h139=0 plays the old stage 01 (h109). A save in the old stage 01's middle (G.h109 with
@@ -179,7 +181,13 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const H139_ONLY = !!(H9_ONLY && [...PLAN01N, ...PLAN0].some((m) => m.k === H9_ONLY));   // ── h140 ── (+ stage 0's) ── /h140 ──
   const h139Use = () => !H139_OFF && (H139_ONLY || H139_FULL || H140_FULL || !(G && G.h109 && !G.h139 && Array.isArray(G.h109.done) && G.h109.done.length > 0));
   // ── /h139 ──
-  const H11_ONLY = ['stakes', 'bond', 'plumb', 'lever', 'gates', 'closing'].includes(H9_ONLY);   // ── h111 ── (a stage-02 minigame's own page)
+  const H11_ONLY = ['stakes', 'bond', 'plumb', 'lever', 'gates', 'closing'].includes(H9_ONLY);
+  // ── h146 ── the NEW stage 02 (build 146) plays in stage 02's place: ?h146=0 / #h146=0 plays the old one (h111); its works' pages
+  // (#menof1 … #sgira, #geshem — #layla is stage 12's —, #memune) are stage-02 pages ── /h146 ──
+  const H146_OFF = (() => { try { return /[?&#]h146=0\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')); } catch (e) { return false; } })();
+  const H146_ONLY = !H146_OFF && PLAN146.some((m) => m.k === H9_ONLY);
+  const h146Use = () => !H146_OFF && !(G && G.h111 && !G.h146 && Array.isArray(G.h111.done) && G.h111.done.length > 0);   // (a save in the old stage 02's middle goes on there)
+  // ── /h146 ──   // ── h111 ── (a stage-02 minigame's own page)
   // ── h111 ── the whole of stage 02 on its own page (window.__H111_FULL, or ?stage=2 / #stage=2): a fresh game with the Mount done
   const H11_FULL = (() => { try { return !!globalThis.__H111_FULL || /[?&#]stage=2\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')); } catch (e) { return false; } })();
   if (H11_FULL && !H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
@@ -2781,7 +2789,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
         if (H109_ON && H130_ON) { h20Only(); return; }   // ── h130 ── (a stage-05 page: the Mount, the wall, the soreg and the gates done) ── /h130 ──
         if (H109_ON && (H13_ONLY || H13_FULL)) { h13Only(); return; }   // ── h113 ── (a stage-04 page: the Mount, the wall and the soreg done) ── /h113 ──
         if (H109_ON && (H12_ONLY || H12_FULL)) { h12Only(); return; }   // ── h112 ── (a stage-03 page: the Mount and the wall done, straight to it) ── /h112 ──
-        if (H109_ON && (H11_ONLY || H11_FULL)) { h11Only(); return; }   // ── h111 ── (a stage-02 minigame's own page: the Mount done, straight to it) ── /h111 ──
+        if (H109_ON && (H11_ONLY || H146_ONLY || H11_FULL)) { h11Only(); return; }   // ── h111 ── (a stage-02 minigame's own page: the Mount done, straight to it) ── /h111 ──
         if (H109_ON && H9_ONLY) { ui.refresh(); h9Make().start(); return; }   // ── h109 ── (a one-minigame page: straight to it)
         const plan = W.showPlan(2600 * F);
         await ui.vision(T.vision, 2200 * F);
@@ -3311,6 +3319,13 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!JU && ui.root) juiceMake();
     try { if (H9 && H9.site !== 'wall' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'wall') return H9;
+    if (h146Use()) {   // ── h146 ── the new stage 02 ── /h146 ──
+      const pack = makePack02N({ setTime: (k) => W.setTimeOfDay(k), rain: (on) => W.rain(on), restoreTime: () => { tod = null; syncTime(); } });
+      H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+        bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h11Done(), pack,
+        ...(h139Use() ? { summary: (info) => base141().summary(info), home: () => base141().openHome() } : {}) });
+      return H9;
+    }
     const pack = makePack02({ setTime: (k) => W.setTimeOfDay(k), rain: (on) => W.rain(on), restoreTime: () => { tod = null; syncTime(); } });
     H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h11Done(), pack });

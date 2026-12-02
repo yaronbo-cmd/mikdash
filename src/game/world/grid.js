@@ -188,6 +188,53 @@ const S02 = {
   },
   // ── /h126 ──
 };
+// ── h146 ── build 146: the NEW stage 02 (docs/specs/shlav-02-he.md v5 §2, §5). The ring as it stands in the world (temple.js 'wall':
+// the west wall x −193 … −187, the north and south z ∓73.5 … ∓67.5, the east wall x 0 … 6; the court's floor y 6, the top y 44) cut
+// into the places of the new stage: each piece [side, from, to] along the side (x on N and S, z on W and E), whole height unless said.
+// CORRECTED against the world (rule 65, "הספר והעולם קובעים"): the old stretch7 (S −118) and stretch8 (S −38) of S02 lie on the
+// bechorot and water gates' openings, and giant6/giant8 both lie at S −65; the new stage's stretches 6, 7, 8 share the south's long
+// piece between the bechorot and water gates (−109 … −47), and its NE / SE corners go to stretches 10 / 9. The old entries stay for h111.
+const S02N = {
+  y0: 0, top: 44, T: 6,   // (the wall from the Mount's floor — its footings 0 … 6 are the wall's, temple.js — to its top 44)
+  sideName: { N: 'הצפונית', W: 'המערבית', S: 'הדרומית', E: 'המזרחית' },
+  line: { N: -70.5, S: 70.5, W: -190, E: 3 },
+  seg: [
+    { id: 'seg1', place: 's1', label: 'קטע 1: בין שער הקרבן לשער הניצוץ', parts: [['N', -86, -47]] },
+    { id: 'seg2', place: 's2', label: 'קטע 2: בין בית המוקד לשער הקרבן', parts: [['N', -151, -104]] },
+    { id: 'seg3', place: 's3', label: 'קטע 3: החומה המערבית, צפון', parts: [['W', -55.5, -4.8]] },
+    { id: 'seg4', place: 's4', label: 'קטע 4: החומה המערבית, דרום (האבן הגדולה)', parts: [['W', -4.8, 55.5]] },
+    { id: 'seg5', place: 's5', label: 'קטע 5: בין שער הדלק לשער הבכורות', parts: [['S', -151, -127]] },
+    { id: 'seg6', place: 's6', label: 'קטע 6: מזרחית לשער הבכורות (האבן הגדולה)', parts: [['S', -109, -88]] },
+    { id: 'seg7', place: 's7', label: 'קטע 7: באמצע הצלע הדרומית', parts: [['S', -88, -68]] },
+    { id: 'seg8', place: 's8', label: 'קטע 8: מערבית לשער המים (האבן הגדולה)', parts: [['S', -68, -47]] },
+    { id: 'seg9', place: 's9', label: 'קטע 9: מזרחית לשער המים, עד הפינה', parts: [['S', -29, 6]] },
+    { id: 'seg10', place: 's10', label: 'קטע 10: הצלע המזרחית מצפון לשער ניקנור, והפינה', parts: [['E', -67.5, -14], ['N', -29, 6]] },
+    { id: 'seg11', place: 's11', label: 'קטע 11: הצלע המזרחית מדרום לשער ניקנור', parts: [['E', 14, 67.5]] },
+    { id: 'segNW', place: 'cNW', label: 'הפינה הצפונית-מערבית', parts: [['N', -193, -169], ['W', -67.5, -55.5]] },
+    { id: 'segSW', place: 'cSW', label: 'הפינה הדרומית-מערבית', parts: [['S', -193, -169], ['W', 55.5, 67.5]] },
+    { id: 'segG0', place: 'g0', label: 'פתח בית המוקד', parts: [['N', -169, -151]], gate: 0 },
+    { id: 'segG1', place: 'g1', label: 'פתח שער הקרבן', parts: [['N', -104, -86]], gate: 1 },
+    { id: 'segG2', place: 'g2', label: 'פתח שער הניצוץ', parts: [['N', -47, -29]], gate: 2 },
+    { id: 'segG3', place: 'g3', label: 'פתח שער הדלק', parts: [['S', -169, -151]], gate: 3 },
+    { id: 'segG4', place: 'g4', label: 'פתח שער הבכורות', parts: [['S', -127, -109]], gate: 4 },
+    { id: 'segG5', place: 'g5', label: 'פתח שער המים', parts: [['S', -47, -29]], gate: 5 },
+    { id: 'segG6', place: 'g6', label: 'פתח שער ניקנור', parts: [['E', -14, 14]], gate: 6 },
+  ],
+  // the closing stone (§3.5): the top course's gap in the west wall between stretches 3 and 4 (z from, to; y from, to)
+  closing: { z: [-8, -1.6], y: [41, 44] },
+  // the opening: 10 wide and 20 high (Middot 2:3), its foot on the court's floor as the finished world has it (stages.js groundAt: 16
+  // west of x −11; Nicanor at the top of its fifteen steps, 13.5); the lintel 14 long and 2 high over it, a course stone over the lintel.
+  // (The stage-4 thread, build 144, hangs its leaves from this foot to this head: the same numbers there.)
+  opening: { w: 10, h: 20, foot: { N: 16, S: 16, E: 13.5 }, lintel: [14, 2], course: 2.5 },
+  // the cranes (§5): on the inner floor, 8 amot from the wall
+  crane: { N: [-95, -62.5], W: [-182, 0], S: [-95, 62.5], E: [-8, -30] },
+  corner: { NW: [-190, -70.5], SW: [-190, 70.5] },
+  propsYard: [-126, 6],
+};
+const segMid = (q) => { const [k, a, b] = q.parts[0], m = (a + b) / 2, c = S02N.line[k]; return k === 'N' || k === 'S' ? { x: m, z: c } : { x: c, z: m }; };
+/** the kohen's stand in an opening: 3 amot into the court from the wall's inner face */
+function lintelStand(k, at) { if (k === 'E') return { x: -3, z: 0 }; return { x: at, z: k === 'N' ? -64.5 : 64.5 }; }
+// ── /h146 ──
 function s02() {
   const sp = (k, at) => { const S = S02.side[k], ns = k === 'N' || k === 'S'; return { x: ns ? at : S.c, z: ns ? S.c : at, nx: S.n[0], nz: S.n[1], ux: ns ? (k === 'N' ? -1 : 1) : 0, uz: ns ? 0 : (k === 'W' ? 1 : -1) }; };
   const E = [];
@@ -208,7 +255,17 @@ function s02() {
   E.push(ent('gates:point', 'crew', GA.point[0], GA.point[1], 'איש הצוות שמראה את הפתחים', ILL));
   E.push(ent('closing', 'stone', S02.closing[0], S02.closing[1], 'אבן הסגירה בחומה המערבית', ILL, { y: 42.5 }));
   // ── /h126 ──
-  return { stage: 2, name: 'חומת העזרה', bounds: { x0: -200, x1: 150, z0: -80, z1: 80 }, side: S02.side, ring: S02.ring, stretch: S02.stretch, stakes: S02.stakes, gates: S02.gates, giant: S02.giant, band: S02.band, gatesAct: S02.gatesAct, closing: S02.closing, cam: S02.cam, entries: E };   // ── h126 ── (giant … cam) ── /h126 ──
+  // ── h146 ── (build 146: the NEW stage 02, docs/specs/shlav-02-he.md v5 §5) the ring as the new stage builds it: every piece of the
+  // courts' wall belongs to exactly one place — eleven stretches, seven gates, two west corners, the closing stone (S02N below)
+  for (const q of S02N.seg) { const c = segMid(q); E.push(ent(q.id, 'seg', c.x, c.z, q.label, ILL, { extra: { place: q.place } })); }
+  E.push(ent('stretch10', 'stretch', 3, -40, 'קטע 10 של החומה: הצלע המזרחית מצפון לשער ניקנור', ILL, { extra: { side: 'E', at: -40 } }));
+  E.push(ent('stretch11', 'stretch', 3, 40, 'קטע 11 של החומה: הצלע המזרחית מדרום לשער ניקנור', ILL, { extra: { side: 'E', at: 40 } }));
+  for (const [k, [x, z]] of Object.entries(S02N.crane)) E.push(ent('crane:' + k, 'crane', x, z, `מקום העגורן בצלע ${S02N.sideName[k]}`, ILL));
+  for (const [k, [x, z]] of Object.entries(S02N.corner)) E.push(ent('corner:' + k, 'corner', x, z, `אבני הפינה ה${k === 'NW' ? 'צפונית' : 'דרומית'}-מערבית`, ILL));
+  S02.gates.forEach(([k, at, n], i) => { const p = lintelStand(k, at); E.push(ent('stand:lintel' + i, 'stand', p.x, p.z, `עמדת הכהן בפתח ${n}`, ILL)); });
+  E.push(ent('props:yard', 'yard', S02N.propsYard[0], S02N.propsYard[1], 'ערימת התומכות והטריזים', ILL));
+  // ── /h146 ──
+  return { stage: 2, name: 'חומת העזרה', bounds: { x0: -200, x1: 150, z0: -80, z1: 80 }, side: S02.side, ring: S02.ring, stretch: S02.stretch, stakes: S02.stakes, gates: S02.gates, giant: S02.giant, band: S02.band, gatesAct: S02.gatesAct, closing: S02.closing, cam: S02.cam, n146: S02N, entries: E };   // ── h146 ── (n146) ── /h146 ──   // ── h126 ── (giant … cam) ── /h126 ──
 }
 
 /** stage 03, the soreg and the chel (h112/model.js RUNS, STEPS; registered): each run's posts (who sets each), the sighting's eye,

@@ -56,10 +56,15 @@ export function createView(host, o = {}) {
   // the orbit: theta around, phi up, dist
   const home = { th: 0.95, ph: 0.3, dist: R0 * (d.bird ? 3.2 : 3.0) };
   const cam = { ...home }, want = { ...home };
-  let W = 1, H = 1;
+  let W = 1, H = 1, shiftPx = 0, shiftWant = 0;
+  // while the loupe covers one side of the stage, the picture slides to the free side (a view offset: the animal stays whole)
+  function applyShift() {
+    if (Math.abs(shiftPx) < 0.5) camera.clearViewOffset(); else camera.setViewOffset(W, H, shiftPx, 0, W, H);
+    camera.updateProjectionMatrix();
+  }
   function resize() {
     const r = host.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
-    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    renderer.setSize(W, H, false); camera.aspect = W / H; applyShift();
   }
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
   // the finger: drag = turn, two fingers = zoom, double tap = home
@@ -106,6 +111,7 @@ export function createView(host, o = {}) {
     raf = requestAnimationFrame(frame);
     const t = performance.now(), dt = Math.min(0.05, (t - t0) / 1000); t0 = t;
     const k = 1 - Math.pow(0.0015, dt);
+    if (Math.abs(shiftWant - shiftPx) > 0.3) { shiftPx += (shiftWant - shiftPx) * k; applyShift(); }
     cam.th += (want.th - cam.th) * k; cam.ph += (want.ph - cam.ph) * k; cam.dist += (want.dist - cam.dist) * k;
     target.x += ((inT && h.path ? h.x * 0.6 : 0) - target.x) * k;
     camera.position.set(target.x + Math.sin(cam.th) * Math.cos(cam.ph) * cam.dist, target.y + Math.sin(cam.ph) * cam.dist, target.z + Math.cos(cam.th) * Math.cos(cam.ph) * cam.dist);
@@ -145,6 +151,8 @@ export function createView(host, o = {}) {
   frame();
   return {
     setSpots, focus, walkIn, home: () => Object.assign(want, home),
+    /** px: slide the picture left by px (the loupe covers the right side in RTL); 0 = centred */
+    shift(px) { shiftWant = px || 0; },
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* */ } canvas.remove(); layer.remove(); },
   };
 }

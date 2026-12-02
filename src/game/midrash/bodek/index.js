@@ -100,7 +100,8 @@ export function run(root, o = {}) {
     const L = $('.mb-loupe');
     L.innerHTML = `<div class="mb-lens">${loupeSvg(k, x, f.flaw)}</div><p>${esc(f.text)}</p>`;
     L.hidden = false; L.classList.remove('pop'); void L.offsetWidth; L.classList.add('pop');
-    const cl = btn('mb-lx', 'סגור', () => { L.hidden = true; view.home(); }, { sfx }); L.appendChild(cl);
+    view.shift((L.offsetWidth + 6) / 2);
+    const cl = btn('mb-lx', 'סגור', () => { L.hidden = true; view.shift(0); view.home(); }, { sfx }); L.appendChild(cl);
     if (first) { sfx('tick'); haptic(8); }
     if (x.dec && x.dec.verdict === 'kasher') { /* the checks only grow */ }
     drawChecks(); drawFound(); drawActs();

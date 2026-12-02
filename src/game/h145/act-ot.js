@@ -107,7 +107,7 @@ export const OT_ACT = {
     /** the camera square to the tablet; the focus letter in the middle (level C: the whole word, right of the shelf) */
     function shotFor(i, dur) {
       const W = S.W; let cx, cy;
-      if (lv >= 3) { cx = W.W / 2; cy = W.H / 2; } else { const L = W.letters[i]; cx = L.x0 + L.w / 2; cy = 60; }
+      if (lv >= 3) { cx = W.W / 2; cy = W.H / 2; } else { const L = W.letters[i]; cx = L.x0 + L.w / 2; cy = 60 - 0.1 * A0.H; }   // (the letter a little under the middle: the hint holds the top)
       const p = wordToWorld(cx, cy), fov = 15; lens(fov);
       const tn = 2 * Math.tan((fov / 2) * Math.PI / 180);
       if (lv >= 3) {
@@ -123,7 +123,7 @@ export const OT_ACT = {
     }
     function shotWhole(dur = 0.8) { const W = S.W, p = wordToWorld(W.W / 2, W.H / 2), D = Math.max(S.geo.wA * 1.25 * (A0.H / A0.W), S.geo.hA * 1.3) / (2 * Math.tan(20 * Math.PI / 180)); lens(40); X.shot([p[0] + f[0] * D, p[1], p[2] + f[1] * D], p, dur); }
     /** the oblique building view: outside, a little to the side, the pillar's height in the middle */
-    function buildShot(dur = 0.9, h = 1.0, far = 4.2) { lens(40); const e = W3P(-1.6, far, h + 1.6), a = W3P(0, 0.2, h); X.shot(e, a, dur); }
+    function buildShot(dur = 0.9, h = 1.0, far = 4.2) { lens(40); far *= 1.5; const e = W3P(-far * 0.45, far, h + 2.2), a = W3P(0, 0.2, h); X.shot(e, a, dur); }
 
     /* ═════════ the tablet's face ═════════ */
     function paint() {

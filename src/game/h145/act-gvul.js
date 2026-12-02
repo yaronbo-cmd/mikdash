@@ -152,7 +152,7 @@ export const GVUL_ACT = {
     /* ═════════ the beam cycle (§3.1 "מחזור לקורה") — used by the straight places, the corners' arms, the closing, the overseer ═════════ */
     // C: { row, sd, Mst, gi, B, md, step, lv, two (layers), onLocked(sc), onDone(), longLayer, demo, keepFrame }
     function beamStart(C) {
-      S.cur = C; C.B = makeBeam(C.row, C.sd); C.layersDone = 0;
+      S.cur = C; C.B = makeBeam(C.row, C.sd); C.layersDone = 0; S.step = 'beam';   // (the wave handed the camera over: a tap is the beam's again)
       eyeShot(C.row, C.Mst, C.sd);
       C.step = 'pole'; A0.hint = 'נועצים את מוט הכיוון בקצה הקורה: נגיעה בכפתור';
     }
@@ -504,7 +504,7 @@ export const GVUL_ACT = {
       const C = { row: nomRow, sd, Mst, gi: best.gi, onlyAim: true, offDp: null,
         onLocked(sc) { g.ang[best.gi] = this.ang; S.fixes = (S.fixes | 0) + 1; },
         onDone() { A0.G.remove(this.B.G); for (const id of ['W', 'SW', 'C']) ownBuild(id); closeMeetAgain(); } };
-      S.cur = C; C.B = makeBeam(nomRow, sd, { e: Math.tan(old) * SR.BEAM }); poseBeam(C.B); C.B.pole.visible = true;
+      S.cur = C; S.step = 'beam'; C.B = makeBeam(nomRow, sd, { e: Math.tan(old) * SR.BEAM }); poseBeam(C.B); C.B.pole.visible = true;
       eyeShot(nomRow, Mst, sd, 0.8); C.step = 'aimWait'; later(1000, () => { kOf(C.B); C.step = 'aim'; A0.hint = 'כוונו את הקורה בעין · ימין: הפין'; });
       return true;
     }
@@ -586,7 +586,7 @@ export const GVUL_ACT = {
           const C = { row, sd, Mst, gi: worst, onlyAim: true,
             onLocked(sc2) { const g = M.gv(id); g.ang[worst] = this.ang; if (sc2 > (g.scores[worst] | 0)) { g.scores[worst] = sc2; } },
             onDone() { A0.G.remove(this.B.G); ownBuild(id); A0.hint = 'הממונה מביט שוב'; S.fig.nod = 1; later(1800, () => { S.fig.phase = 'out'; try { X.bonus(20, 'h145-fix', 'תיקון'); } catch (er) { /* */ } later(1500, () => end(null, false, { noStars: true })); }); } };
-          S.cur = C; C.B = makeBeam(row, sd, { e: Math.tan((s.ang || [])[worst] || 0) * SR.BEAM }); poseBeam(C.B); C.B.pole.visible = true; eyeShot(row, Mst, sd, 0.8);
+          S.cur = C; S.step = 'beam'; C.B = makeBeam(row, sd, { e: Math.tan((s.ang || [])[worst] || 0) * SR.BEAM }); poseBeam(C.B); C.B.pole.visible = true; eyeShot(row, Mst, sd, 0.8);
           C.step = 'aimWait'; later(1000, () => { kOf(C.B); C.step = 'aim'; A0.hint = 'שמאל: כוונו את הקורה · ימין: הפין'; });
         });
       });

@@ -46,7 +46,7 @@ export const HISH_ACT = {
       const at = [k.p[0] + o[0] * 1.3, k.p[1] + o[1] * 1.3];
       K.position.set(at[0], gy(at[0], at[1]), at[1]); K.rotation.y = Math.atan2(-(-o[1]), -o[0]); bow(0);
       // (the view behind him changes side by side: the camera from outside and along the side, a little higher at each mark)
-      const e = [k.p[0] + o[0] * 6 + k.dir[0] * 4.5, gy(k.p[0], k.p[1]) + 2.6 + (i % 3) * 0.3, k.p[1] + o[1] * 6 + k.dir[1] * 4.5];
+      const sd = i % 2 ? -1 : 1, e = [k.p[0] + o[0] * 3.6 + k.dir[0] * 7 * sd, gy(k.p[0], k.p[1]) + 3.2 + (i % 3) * 0.3, k.p[1] + o[1] * 3.6 + k.dir[1] * 7 * sd];
       lens(40); X.shot(e, [k.p[0], gy(k.p[0], k.p[1]) + 0.7, k.p[1]], i ? 1.0 : 1.2);
       S.i = i; S.prog = 0; S.pin = 0; S.step = 'mark';
       A0.hint = `סימן ${i + 1} מתוך 13 · ימין: מחליקים למטה ומחזיקים`;
@@ -100,23 +100,23 @@ export const HISH_ACT = {
       ready() { markGo(0); },
       claim(f, A) {
         if (S.step === 'mark' && f.x >= A.W / 2) { f.data = { y0: f.y, ok: false }; return 'bow'; }
-        if (S.step === 'climb' && f.x < A.W / 2) { f.data = { c0: S.climb }; return 'climb'; }
+        if (S.step === 'climb' && f.x < A.W / 2) { f.data = { c0: S.climb }; S.climbHeld = true; return 'climb'; }
         return null;
       },
       move(f) {
         if (f.role === 'bow') { if (!f.data.ok && f.y - f.data.y0 > 40) { f.data.ok = true; S.held = true; } }
         if (f.role === 'climb') { S.climb = Math.max(S.climb, Math.min(1, f.data.c0 + Math.hypot(f.x - f.x0, f.y - f.y0) / 520)); climbPose(); if (S.climb >= 1 && S.step === 'climb') top(); }
       },
-      up(f) { if (f.role === 'bow') S.held = false; },
-      frame(dt) { S.t += dt; if (S.step === 'mark') markFrame(dt); },
+      up(f) { if (f.role === 'bow') S.held = false; if (f.role === 'climb') S.climbHeld = false; },
+      frame(dt) { S.t += dt; if (S.step === 'mark') markFrame(dt); if (S.step === 'climb' && S.climbHeld) { S.climb = Math.min(1, S.climb + dt * 0.14); climbPose(); if (S.climb >= 1) top(); } },   // (the left thumb held: he walks up, a step a little over half a second)
       draw(g, A) {
         if (S.step === 'mark') {
-          const x = A.W * 0.78, y = A.H * 0.5;
+          const x = A.W * 0.78, y = A.H * 0.66;
           A.hand(x, y - 30 + ((S.t * 60) % 60)); A.text('⬇ ומחזיקים', x, y - 70, { px: 16 });
           const w = 160; A.rr(A.W / 2 - w / 2, A.H - 34, w, 10, 5, 'rgba(30,20,10,.5)'); A.rr(A.W / 2 - w / 2, A.H - 34, w * (S.prog / 2.4), 10, 5, '#FFD36A');
         }
         if (S.step === 'climb') { A.hand(A.W * 0.22, A.H * 0.6); A.text('↖ עולים', A.W * 0.22, A.H * 0.6 - 44, { px: 16 }); }
-        if (S.step !== 'top' && S.step !== 'intro') A.text(`${Math.min(13, (st.marks | 0))} / 13`, A.W - 60, 120, { px: 18 });
+        if (S.step !== 'top' && S.step !== 'intro') A.text(`${Math.min(13, (st.marks | 0))} / 13`, A.W - 60, 158, { px: 18 });
       },
       at() { return K ? { x: K.position.x, y: K.position.y + 2, z: K.position.z } : null; },
       dispose() { try { lens(S.fov0); } catch (e) { /* */ } try { if (S.unlow) S.unlow(); } catch (e) { /* */ } for (const t of S.timers) clearTimeout(t); try { X.kohen(true); } catch (e) { /* */ } },

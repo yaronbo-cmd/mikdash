@@ -3358,6 +3358,9 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const pack = H145_OFF || H12_ONLY ? makePack03() : makePack3();   // ── h145 ── (the new stage 03; h112's stays behind ?h145=0) ── /h145 ──
     H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h12Done(), pack });
+    // ── h145 ── (the sighting eye looks at a mast 333 amot away: the world controls' idle turn after 16 s would swing it; off while the
+    // new stage 03 is the director's) ── /h145 ──
+    if (pack.key === 'h145') { try { if (hooks.setAutoRotate) { hooks.setAutoRotate(false); const iv = setInterval(() => { try { if (!H9 || H9.site !== 'sorag') { clearInterval(iv); return; } hooks.setAutoRotate(false); } catch (e) { /* */ } }, 4000); } } catch (e) { /* */ } }
     return H9;
   }
   function h12Begin() {

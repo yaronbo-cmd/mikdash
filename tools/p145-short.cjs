@@ -16,10 +16,11 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
     if (d.step === 'align') {
       if (d.gap > 15) { const g0 = d.gap; await pg.mouse.move(150, H / 2); await pg.mouse.down(); await pg.mouse.move(190, H / 2, { steps: 5 }); await pg.mouse.up(); await wait(300); const g1 = (await dbg()).gap; if (g1 > g0) { await pg.mouse.move(150, H / 2); await pg.mouse.down(); await pg.mouse.move(70, H / 2, { steps: 5 }); await pg.mouse.up(); } await wait(300); continue; }
       await click(W - 92, H - 92);
+    } else if (d.step === 'mark' && d.i === 1 && !process.env.ALL13) { await P(() => { const A = window.__T.game.h109.act().probe145(); window.__T.game.h109.M.st.marks = 12; A.markGo(12); }); await wait(1500);
     } else if (d.step === 'mark') {
       await pg.mouse.move(W * 0.75, H * 0.4); await pg.mouse.down(); await pg.mouse.move(W * 0.75, H * 0.4 + 70, { steps: 5 }); await wait(2900); await pg.mouse.up();
     } else if (d.step === 'climb') {
-      await pg.mouse.move(120, H * 0.7); await pg.mouse.down(); await pg.mouse.move(120, H * 0.7 - 300, { steps: 20 }); await pg.mouse.move(300, H * 0.7 - 300, { steps: 20 }); await pg.mouse.up();
+      await pg.mouse.move(120, H * 0.7); await pg.mouse.down(); await pg.mouse.move(120, H * 0.7 - 200, { steps: 20 }); await pg.mouse.move(280, H * 0.7 - 200, { steps: 20 }); await pg.mouse.up();
     }
     await wait(400);
   }

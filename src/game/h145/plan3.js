@@ -178,7 +178,7 @@ export function create3(save, o = {}) {
     },
     /** the work links (b131): every plan work before the asked one is put in the world as if played straight (§12 links) */
     autoTo(want) {
-      const target = PLAN3.find((m) => want(m)); if (!target) return null;
+      const target = PLAN3.find((m) => want(m) && !isDone(m.id)) || PLAN3.find((m) => want(m)); if (!target) return null;   // (the kind's page after a work: its next work not yet done)
       st.link = 1; st.intro = 1; st.pend = null;
       for (const m of PLAN3) { if (m === target) break; if (!isDone(m.id)) M.seed(m); }
       st.cur = target.id; return M.mission();

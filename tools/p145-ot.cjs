@@ -43,13 +43,16 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
   const nL = await P(() => window.__T.game.h109.act().probe145().S.W.letters.length);
   for (let li = 0; li < nL; li++) {
     await wait(900);
+    for (let q = 0; q < 20; q++) { const a = await P(() => window.__T.game.h109.act().probe145().toScr(0, 0)); await wait(500); const b = await P(() => window.__T.game.h109.act().probe145().toScr(0, 0)); if (Math.hypot(a.x - b.x, a.y - b.y) < 0.5) break; }
     const pts = await feed(li);
     for (const [x, y, n] of pts) {
+      const need = await P(() => window.__T.game.h109.act().probe145().S.brush.n);
+      if (need < n) { await click(70, H - 54); await wait(1500); }
       await P(([x, y]) => { const S = window.__T.game.h109.act().probe145().S; S.brush.x = x; S.brush.y = y; S.brush.tool = 'brush'; }, [x, y]);
       for (let k = 0; k < n; k++) { await click(W - 60, H / 2 - 60); await wait(120); }
       await wait(250);
     }
-    await wait(2200);
+    for (let q = 0; q < 30; q++) { const L = await P((li) => { const L = window.__T.game.h109.act().probe145().S.W.letters[li]; return L.done; }, li); if (L) break; await wait(700); }
     log('letter', li, JSON.stringify(await dbg()).slice(0, 220));
     if (li === 0) await shot('letter0');
   }

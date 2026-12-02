@@ -72,6 +72,7 @@ export const GAMES_CSS = `
 .ms-c.sel::after{content:'✓ נבחר';position:absolute;top:-9px;inset-inline-end:8px;background:#E08A10;color:#fff;font-size:11px;font-weight:900;border-radius:8px;padding:0 6px;line-height:16px}
 .ms-c.no{animation:mg-shake .35s;background:#FCD6CC}
 .ms-c.gone{visibility:hidden}
+.ms-c.decoy{opacity:.55;transform:scale(.92) rotate(-2deg);transition:all .4s;background:#E9E2D2}.ms-c.decoy::after{content:'בלי זוג';position:absolute;top:-9px;inset-inline-end:8px;background:#8A6A40;color:#fff;font-size:11px;font-weight:900;border-radius:8px;padding:0 6px;line-height:16px}
 .ms-c.ok{background:#CFF2C8;transition:opacity .35s,transform .35s;opacity:0;transform:scale(.85)}
 /* סדר העבודה */
 .mq-wrap{display:flex;flex-direction:column;height:100%;gap:8px}
@@ -94,6 +95,7 @@ export const GAMES_CSS = `
 .mm-r.ok{fill:#FFD45ACC;stroke:#C77A0A;stroke-dasharray:none;stroke-width:3}
 .mm-r.no{fill:#E0503A88;stroke:#8A1E10;stroke-dasharray:none}
 .mm-ref{fill:none;stroke:#C77A0A;stroke-width:3;vector-effect:non-scaling-stroke}
+.mm-wl{font-weight:900;fill:#6A4A20;paint-order:stroke;stroke:#F6EDD6;stroke-width:3px;pointer-events:none;letter-spacing:.5px}.mm-wl.az{fill:#8A5A20}
 .mm-lab{font-weight:900;fill:#2E2014;paint-order:stroke;stroke:#FFF9EC;stroke-width:3px;pointer-events:none}
 .mm-arrow{stroke:#C8321E;stroke-width:3;fill:none;vector-effect:non-scaling-stroke;marker-end:url(#mm-ah)}
 .mm-side{position:absolute;top:8px;inset-inline-start:10px;display:flex;flex-direction:column;gap:6px;width:min(30%,240px);z-index:2}

@@ -162,7 +162,7 @@ function ach(body, m, o, call) {
   const c = nx ? RK.cond(m, n) : null;
   const shield = el('div', 'mx-shield');
   shield.innerHTML = `${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 96)}<b>${m.rank ? esc(RK.RANKS[m.rank].he) : 'עוד אין דרגה'}</b><small>${m.rank ? 'דרגה ' + m.rank + ' · ' + esc(RK.RANKS[m.rank].src) : ''}</small>
-    ${nx ? `<div class="mx-next"><span>הדרגה הבאה: <b>${esc(nx.he)}</b></span><div class="mx-bar">${c.part ? `<u class="mx-bp" style="width:${Math.min(100, (100 * c.part) / Math.max(1, c.need))}%"></u>` : ''}<i style="width:${Math.min(100, (100 * c.have) / Math.max(1, c.need))}%"></i></div><span>${esc(c.text)} (${c.have}/${c.need}${c.part ? ` · בקיא במשחק אחד: ${c.part}` : ''})</span><span>פותחת: ${esc(nx.opens)}</span></div>` : ''}
+    ${nx ? `<div class="mx-next"><span>הדרגה הבאה: <b>${esc(nx.he)}</b></span><div class="mx-bar">${c.part ? `<u class="mx-bp" style="width:${Math.min(100, (100 * c.part) / Math.max(1, c.need))}%"></u>` : ''}<i style="width:${Math.min(100, (100 * c.have) / Math.max(1, c.need))}%"></i></div><span>${esc(c.text)} (${c.have}/${c.need}${c.part ? ` · בקיא במשחק אחד: ${c.part}` : ''})</span>${c.part ? '<small class="mx-barl">פס מלא = ״בקיא״ מלא (שני משחקים) · פס מפוספס = ״בקיא במשחק אחד״</small>' : ''}<span>פותחת: ${esc(nx.opens)}</span></div>` : ''}
     <p class="mx-note">${esc(RK.NOTE)}</p>`;
   if (call) shield.appendChild(btn('mx-go', call.blocked ? 'הממונה ממתין לך מחר' : 'לך לממונה בלשכת הגזית', () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx, id: 'memune' }));
   body.appendChild(shield);
@@ -226,6 +226,7 @@ export const HUB_CSS = `
 .mx-ach .mx-shield{flex:0 0 40%;border-radius:18px;background:linear-gradient(#FFF6DE,#E9D3A2);color:#2E2014;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:auto;box-shadow:0 5px 0 #8A6A30}
 .mx-shield>b{font-size:20px}.mx-shield>small{color:#6A4420}
 .mx-next{width:100%;display:flex;flex-direction:column;gap:3px;font-size:13px;text-align:center}.mx-bar{height:14px;border-radius:7px;background:#0002;overflow:hidden}.mx-bar{position:relative}.mx-bar i{position:relative;display:block;margin-inline-start:0;height:100%;background:linear-gradient(90deg,#5ABF6A,#FFD45A)}.mx-bar .mx-bp{position:absolute;top:0;bottom:0;right:0;left:auto;display:block;background:repeating-linear-gradient(45deg,#5ABF6A80 0 6px,#5ABF6A30 6px 12px)}
+.mx-barl{font-size:11.5px;color:#6A4420;font-weight:700}
 .mx-note{font-size:11px;color:#8A6A40;margin:4px 0;text-align:center}
 .mx-mcol{flex:1;overflow:auto;min-width:0}.mx-meters{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 .mx-meter{display:flex;align-items:center;gap:5px;border-radius:12px;background:#ffffff14;padding:3px 7px;font-size:12px;font-weight:800;min-height:38px}.mx-meter span{flex:1;line-height:1.15}.mx-meter div{display:flex;gap:2px}

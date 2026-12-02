@@ -7,6 +7,7 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 import { el, btn, esc, sleep } from '../../ulam/kit.js';
 import { shell, proof, shuffle } from './common.js';
+import { CONTENT } from '../content.js';
 
 export const answerOf = (q) => q.a[q.ok];
 /** boards of at most 5 pairs; two questions with the same answer never share a board (every pair is the only match, review r1) */
@@ -22,9 +23,12 @@ export function boards(units, rnd = Math.random) {
 }
 /** review r1 (a board of 3–4 pairs was too easy): the answer column is filled up to 5 cards with "decoy" answers, taken from the
  *  wrong options of the board's own verified questions, never equal to any right answer on the board */
-export function decoys(qs, rnd = Math.random) {
-  const right = new Set(qs.map(answerOf));
-  const pool = [...new Set(qs.flatMap((q) => q.a.filter((_, i) => i !== q.ok)))].filter((t) => !right.has(t));
+export function decoys(qs, rnd = Math.random, level = qs) {
+  // never a right answer of the level, and never a text the hand-audited veto list (content/midrash/decoys.json) bars next to a
+  // question on this board (a decoy that could be read as right for another question, review r2)
+  const right = new Set(level.map(answerOf));
+  const veto = new Set(qs.flatMap((q) => (CONTENT.veto || {})[q.id] || []));
+  const pool = [...new Set(qs.flatMap((q) => q.a.filter((_, i) => i !== q.ok)))].filter((t) => !right.has(t) && !veto.has(t));
   return shuffle(pool, rnd).slice(0, Math.max(0, 5 - qs.length));
 }
 
@@ -50,7 +54,7 @@ export function run(root, o = {}) {
     const board = el('div', 'ms-board');
     const cq = el('div', 'ms-col'), ca = el('div', 'ms-col');
     for (const q of qs) cq.appendChild(card(q, 'q', q.q));
-    const D = decoys(qs);
+    const D = decoys(qs, Math.random, all);
     for (const x of shuffle([...qs.map((q) => ({ q, t: answerOf(q) })), ...D.map((t) => ({ q: null, t }))])) ca.appendChild(card(x.q, 'a', x.t));
     if (qs.length + D.length > 4) ca.classList.add('two');   // 5 answers: two short columns, every card stays ≥ 44 px tall
     if (D.length) S.q(`חברו כל שאלה לתשובה שלה<small>לוח ${bi + 1} מתוך ${B.length} · ${D.length === 1 ? 'תשובה אחת' : D.length + ' תשובות'} בלי זוג: היזהרו!</small>`);
@@ -88,6 +92,9 @@ export function run(root, o = {}) {
     }
   }
   async function next() {
+    // the decoys left on the board fold away with a tag (Gemini r2: the child sees why two cards stayed)
+    const left = [...S.main.querySelectorAll('.ms-c[data-decoy="1"]')];
+    if (left.length) { for (const d of left) d.classList.add('decoy'); await sleep(900); }
     const clean = B[bi].every((q) => first.get(q.id));
     if (clean) { S.msg('לוח נקי!', 'ok'); try { S.fx && S.fx.rays(true); } catch (e) { /* */ } sfx('perfect'); await sleep(900); try { S.fx && S.fx.rays(false); } catch (e) { /* */ } }
     bi++;

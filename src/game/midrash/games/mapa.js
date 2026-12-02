@@ -11,6 +11,10 @@ import { CONTENT } from '../content.js';
 
 const SPOT = new Map((CONTENT.spots || []).map((s) => [s.id, s]));
 const VIEWS = { mount: [-235, -195, 525, 525], azara: [-215, -105, 365, 210], heichal: [-182, -58, 116, 116], altar: [-72, -34, 76, 84] };
+// review r2 (ChatGPT): the map says what it shows; on the mount view the two walls are named, so a gate of the mount (שערי חולדה,
+// מדות א, ג) is never read as a gate of the azara
+const SCOPE = { mount: 'הר הבית כולו', azara: 'העזרה', heichal: 'ההיכל', altar: 'המזבח והכבש' };
+const WALLS = (vb) => { const f = vb[2] / 22; return `<g class="mm-walls"><text class="mm-wl" x="-110" y="${-183.5 + f * 1.3}" text-anchor="middle" font-size="${f}">חומת הר הבית</text><text class="mm-wl az" x="-100" y="${-87.5 - f * 0.4}" text-anchor="middle" font-size="${f * 0.85}">העזרה וחומתה</text></g>`; };
 const cen = (s) => [s.r[0] + s.r[2] / 2, s.r[1] + s.r[3] / 2];
 export const dist = (a, b) => { const [x0, z0] = cen(a), [x1, z1] = cen(b); return Math.round(Math.hypot(x1 - x0, z1 - z0)); };
 
@@ -52,7 +56,7 @@ export function run(root, o = {}) {
     const t = tasks[ti], Q = t.Q, vb = VIEWS[t.view] || VIEWS.azara;
     const fs = vb[2] / 30;
     const anyIllus = t.opts.some((id) => (SPOT.get(id) || {}).illus);
-    S.q(`${esc(Q.q)}<small>שאלה ${ti + 1} מתוך ${tasks.length} · גע במקום הנכון במפה${t.show ? '' : ' (צפון למעלה, מזרח מימין)'}${anyIllus ? ' · קו דק ומקוטע = מקום משוער (המחשה)' : ''}</small>`);
+    S.q(`${esc(Q.q)}<small>שאלה ${ti + 1} מתוך ${tasks.length} · המפה: ${SCOPE[t.view] || SCOPE.azara} · גע במקום הנכון${t.show ? '' : ' (צפון למעלה, מזרח מימין)'}${anyIllus ? ' · קו דק ומקוטע = מקום משוער (המחשה)' : ''}</small>`);
     S.msg('');
     const m = S.main; m.innerHTML = '';
     const w = el('div', 'mm-wrap');
@@ -64,6 +68,7 @@ export function run(root, o = {}) {
       ${ref ? `<rect class="mm-ref" x="${ref.r[0]}" y="${ref.r[1]}" width="${ref.r[2]}" height="${ref.r[3]}"/><text class="mm-lab" x="${cen(ref)[0]}" y="${ref.r[1] + ref.r[3] / 2}" text-anchor="middle" font-size="${fs}">${esc(ref.he)}</text>` : ''}
       ${opts.map(({ s, k }) => `<rect class="mm-r${s.illus ? ' illus' : ''}" data-k="${k}" x="${s.r[0]}" y="${s.r[1]}" width="${s.r[2]}" height="${s.r[3]}" rx="${Math.min(s.r[2], s.r[3]) * 0.12}"/>`).join('')}
       ${t.show ? opts.map(({ s }) => `<text class="mm-lab" x="${cen(s)[0]}" y="${s.r[1] - fs * 0.3}" text-anchor="middle" font-size="${fs * 0.85}">${esc(s.he)}</text>`).join('') : ''}
+      ${t.view === 'mount' ? WALLS(vb) : ''}
       ${compass(vb)}
       <g class="mm-fx"></g></svg>`;
     m.appendChild(w);
@@ -88,6 +93,7 @@ export function run(root, o = {}) {
     if (ok) {
       busy = true;
       r.classList.add('ok'); S.burst(r, { n: 30 }); sfx('lock'); haptic(15);
+      S.msg('');   // review r2: the red miss line never stays under a success
       const s = SPOT.get(t.opts[k]);
       const vf = (VIEWS[t.view] || VIEWS.azara)[2];
       svg.querySelector('.mm-fx').innerHTML = `<text class="mm-lab" x="${cen(s)[0]}" y="${cen(s)[1]}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 26}">${esc(s.he)}</text>${s.illus ? `<text class="mm-ill" x="${cen(s)[0]}" y="${cen(s)[1] + vf / 22}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 34}">המחשה: המקור לא קובע את המקום המדויק</text>` : ''}`;

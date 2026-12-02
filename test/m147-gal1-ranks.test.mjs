@@ -51,3 +51,20 @@ test('Match: up to 10 pairs, boards of at most 5', () => {
   const B = boards(q, () => 0.5);
   assert.equal(B.flat().length, 7); assert.ok(B.every((b) => b.length <= 5));
 });
+test('Match decoys: wrong options only, never a right answer of the level, never a vetoed text next to its question', async () => {
+  const { decoys } = await import('../src/game/midrash/games/shemot.js');
+  const D = await import('../src/game/midrash/data.js');
+  for (const [g, l] of [[1, 1], [2, 1], [9, 1], [10, 1], [12, 1]]) {
+    const U = D.unitsOf('shemot', g, l);
+    for (let k = 0; k < 30; k++) {
+      const qs = U.slice(k % U.length).concat(U).slice(0, 3);
+      const d = decoys(qs, Math.random, U);
+      const right = new Set(U.map((q) => q.a[q.ok]));
+      for (const t of d) {
+        assert.ok(!right.has(t), t);
+        assert.ok(qs.some((q) => q.a.some((a, i) => a === t && i !== q.ok)), t);
+        for (const q of qs) assert.ok(!((D.C.veto || {})[q.id] || []).includes(t), `${q.id} ${t}`);
+      }
+    }
+  }
+});

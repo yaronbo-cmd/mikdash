@@ -51,8 +51,11 @@ module.exports = async ({ pg, shot, log, wait }) => {
   await ev(() => { globalThis.__MIDRASH.play('mapa', 2, { group: 1 }); });
   await pg.waitForSelector('.mm-svg'); await wait(600); log('still', await shot('mapa-start'));
   const nT = await ev(() => globalThis.__M147W_MAPA.tasks.length);
+  let shotMount = false;
   for (let t = 0; t < nT; t++) {
     const ok = await ev(() => { const X = globalThis.__M147W_MAPA; return X.tasks[X.ti].Q.ok; });
+    const view = await ev(() => { const X = globalThis.__M147W_MAPA; return X.tasks[X.ti].view; });
+    if (view === 'mount' && !shotMount) { shotMount = true; log('still', await shot('mapa-mount')); }
     if (t === 0) { await ev((k) => document.querySelector(`.mm-r[data-k="${k}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), (ok + 1) % 3); await wait(400); log('still', await shot('mapa-miss')); }
     await ev((k) => document.querySelector(`.mm-r[data-k="${k}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), ok); await wait(900);
     if (t === 0) log('still', await shot('mapa-proof'));

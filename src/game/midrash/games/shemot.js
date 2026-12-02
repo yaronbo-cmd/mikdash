@@ -1,4 +1,4 @@
-/* ── m148 ── games/shemot.js — "שמות" (spec §3.1, levels 1–2: Quizlet Match). Boards of up to 5 pairs: a question card and its
+/* ── m147 גל 1 ── games/shemot.js — "שמות" (spec §3.1, levels 1–2: Quizlet Match). Boards of up to 5 pairs: a question card and its
  * answer card. Tap one, then its partner: right = both vanish in a spark; wrong = both shake and go back. No clock.
  * First attempt only (§3): a card's first pairing decides its item; a wrong pair marks both items it touched.
  * A clean board = a gold flash. At the end, "מה למדנו": every item missed, with its explanation and source.
@@ -22,7 +22,7 @@ export function run(root, o = {}) {
   const first = new Map();            // q.id → true/false (the first decision on it)
   let bi = 0, sel = null, left = 0;
   const prog = () => S.prog(all.map((q) => (first.has(q.id) ? (first.get(q.id) ? 'k' : 'p') : (B[bi] || []).includes(q) ? 'now' : '')));
-  try { globalThis.__M148_SHEMOT = { boards: B, answerOf, get bi() { return bi; } }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_SHEMOT = { boards: B, answerOf, get bi() { return bi; } }; } catch (e) { /* robots */ }
 
   let resolve;
   const done = new Promise((r) => { resolve = r; });

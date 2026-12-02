@@ -1,4 +1,4 @@
-/* ── m148 ── midrash/games/common.js — what the three wave-1 games share: the screen (the same parchment and brown bar as בודק
+/* ── m147 גל 1 ── midrash/games/common.js — what the three wave-1 games share: the screen (the same parchment and brown bar as בודק
  * המומים), the progress dots, the message line, the proof card ("מה למדנו": the explanation and the source of every item missed, Duolingo's
  * end-of-lesson review), the exit. Every game: run(root, o) → Promise<{ results: [{ id, ok }], extra } | null (left)>.
  * ──────────────────────────────────────────────────────────────────────────── */
@@ -41,6 +41,7 @@ export function proof(host, { head, rows, go = 'המשך', sfx }) {
 export function shuffle(a, rnd = Math.random) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 export const GAMES_CSS = `
+.m147 .u-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .mg-scr{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(#F6EBD3,#E6D2AA);color:#2E2014;font-family:"Heebo",sans-serif;direction:rtl;overflow:hidden;user-select:none;-webkit-user-select:none}
 .mg-top{display:flex;align-items:center;gap:12px;padding:6px 12px;background:linear-gradient(#5A3E22,#3E2A16);color:#FFF4D8;min-height:44px}
 .mg-title{font-weight:900;font-size:17px}.mg-title b{font-weight:700;opacity:.8;margin-inline-start:8px;font-size:14px}

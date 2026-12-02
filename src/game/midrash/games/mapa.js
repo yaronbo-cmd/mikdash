@@ -1,4 +1,4 @@
-/* ── m148 ── games/mapa.js — "מפת העזרה" (spec §3.2: Seterra; a miss shows Worldle's arrow and distance). A plan of the mount
+/* ── m147 גל 1 ── games/mapa.js — "מפת העזרה" (spec §3.2: Seterra; a miss shows Worldle's arrow and distance). A plan of the mount
  * from above, in the world's own coordinates (x east, z south, amot; the address book docs/specs/sefer-ktovot-he.md), north up.
  * The verified question stands above the map in its approved wording; each of its answers is a place on the map. Tap the place.
  * Right = it lights gold. A miss = an arrow from the tapped place toward the right one, with the distance in amot; tap again.
@@ -43,7 +43,7 @@ export function run(root, o = {}) {
   const first = new Map();
   let ti = 0, busy = false;
   const prog = () => S.prog(tasks.map((t, i) => (first.has(t.q) ? (first.get(t.q) ? 'k' : 'p') : i === ti ? 'now' : '')));
-  try { globalThis.__M148_MAPA = { tasks, get ti() { return ti; } }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_MAPA = { tasks, get ti() { return ti; } }; } catch (e) { /* robots */ }
   let resolve;
   const done = new Promise((r) => { resolve = r; });
   S.left.then(() => { S.destroy(); resolve(null); });

@@ -1,4 +1,4 @@
-/* ── m148 ── midrash/hub.js — בית המדרש, the screen (spec §8): three tabs.
+/* ── m147 גל 1 ── midrash/hub.js — בית המדרש, the screen (spec §8): three tabs.
  *   משחק   : "אתגר מומלץ" (two taps from home to a game, §1), the 12 groups with their four mastery dots, "אתגר מעורב" (reviews,
  *            from rank 2), "אזור מתקדם" (always visible: the three combined tests; a locked card says what is missing)
  *   לימוד   : the book in 12 sections; an entry = two lines, the source, "מה המקור מוכיח" on a tap, "לתרגול"
@@ -34,7 +34,7 @@ const GAME_ICON = {
 const gameIcon = (k, s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${GAME_ICON[k] || ''}</svg>`;
 
 let TAB = 'play';
-try { TAB = localStorage.getItem('m148-tab') || 'play'; } catch (e) { /* */ }
+try { TAB = localStorage.getItem('m147w-tab') || 'play'; } catch (e) { /* */ }
 
 export function draw(R, m, o) {
   R.innerHTML = '';
@@ -48,7 +48,7 @@ export function draw(R, m, o) {
   try { o.purseBar(h.querySelector('.mx-purse')); } catch (e) { /* */ }
   const tabs = h.querySelector('.mx-tabs');
   for (const [k, he] of [['play', 'משחק'], ['learn', 'לימוד'], ['ach', 'הישגים']]) {
-    const b = btn('mx-tab' + (TAB === k ? ' on' : ''), he + (k === 'ach' && call ? '<i class="mx-call">!</i>' : ''), () => { TAB = k; try { localStorage.setItem('m148-tab', k); } catch (e) { /* */ } draw(R, m, o); }, { sfx: o.sfx });
+    const b = btn('mx-tab' + (TAB === k ? ' on' : ''), he + (k === 'ach' && call ? '<i class="mx-call">!</i>' : ''), () => { TAB = k; try { localStorage.setItem('m147w-tab', k); } catch (e) { /* */ } draw(R, m, o); }, { sfx: o.sfx });
     b.dataset.tab = k; tabs.appendChild(b);
   }
   if (call) tabs.appendChild(btn('mx-callbar', `${call.blocked ? 'הממונה ממתין לך מחר' : 'הממונה קורא לך'} · ${esc(RK.RANKS[call.n].he)}`, () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx }));
@@ -130,6 +130,11 @@ function learn(body, m, o) {
   body.appendChild(nav);
   const page = el('div', 'mx-page');
   page.appendChild(el('h3', '', `${gicon(LG, 30)} ${esc(D.GROUP_HE[LG])}`));
+  if (LG === 2 && o.tsofe) {
+    const vr = el('div', 'mx-vrow', '<b>הצופה התלת-ממדי:</b>');
+    for (const [id, he] of [['altar', 'מזבח העולה'], ['menorah', 'המנורה'], ['kiyor', 'הכיור'], ['zahav', 'מזבח הקטורת'], ['table', 'השולחן']]) vr.appendChild(btn('mx-vb', esc(he), () => o.tsofe(id), { sfx: o.sfx, id: 'ts-' + id }));
+    page.appendChild(vr);
+  }
   for (let l = 1; l <= 4; l++) {
     const its = D.itemsOf(LG, l), s = D.levelOpen(m, LG, l);
     const sec = el('div', 'mx-sec' + (s.open ? '' : ' lock'));
@@ -208,6 +213,7 @@ export const HUB_CSS = `
 .mx-ng.on{background:#FFD45A;color:#3A2304}.mx-ng.off{opacity:.4}
 .mx-page{flex:1;overflow:auto;border-radius:16px;background:#FFF9EC;color:#2E2014;padding:8px 12px}
 .mx-page h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font-size:18px}
+.mx-vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 6px;font-size:13px}.mx-vb{min-height:44px;padding:0 14px;border-radius:22px;border:0;font-weight:900;font-size:14px;color:#fff;background:#2F6FB5;box-shadow:0 3px 0 #163D6E}
 .mx-sec h4{margin:10px 0 6px;font-size:15px;color:#6A4420}.mx-sec h4 small{font-weight:600;color:#8A6A40;font-size:12px}
 .mx-sec.lock{opacity:.5}
 .mx-it{display:block;width:100%;text-align:right;border:0;border-radius:12px;background:#F3E6C8;padding:7px 10px;margin:0 0 6px;font:inherit;color:#2E2014;min-height:44px}
@@ -218,8 +224,8 @@ export const HUB_CSS = `
 .mx-shield>b{font-size:20px}.mx-shield>small{color:#6A4420}
 .mx-next{width:100%;display:flex;flex-direction:column;gap:3px;font-size:13px;text-align:center}.mx-bar{height:14px;border-radius:7px;background:#0002;overflow:hidden}.mx-bar i{display:block;height:100%;background:linear-gradient(90deg,#5ABF6A,#FFD45A)}
 .mx-note{font-size:11px;color:#8A6A40;margin:4px 0;text-align:center}
-.mx-mcol{flex:1;overflow:auto}.mx-meters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.mx-meter{display:flex;align-items:center;gap:5px;border-radius:12px;background:#ffffff14;padding:5px 7px;font-size:12px;font-weight:800}.mx-meter span{flex:1;line-height:1.15}.mx-meter div{display:flex;gap:2px}
+.mx-mcol{flex:1;overflow:auto;min-width:0}.mx-meters{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.mx-meter{display:flex;align-items:center;gap:5px;border-radius:12px;background:#ffffff14;padding:3px 7px;font-size:12px;font-weight:800;min-height:38px}.mx-meter span{flex:1;line-height:1.15}.mx-meter div{display:flex;gap:2px}
 .mx-meter.gold{background:#FFD45A40;outline:2px solid #FFD45A}
 .mx-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;margin-top:8px;opacity:.85}.mx-legend span{display:flex;align-items:center;gap:3px}
 `;

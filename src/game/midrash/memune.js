@@ -1,4 +1,4 @@
-/* ── m148 ── midrash/memune.js — the rank-up at the memune (spec §6; Pokémon Legends: Arceus: you report to a person, and only
+/* ── m147 גל 1 ── midrash/memune.js — the rank-up at the memune (spec §6; Pokémon Legends: Arceus: you report to a person, and only
  * then the rank rises, in a ceremony). The scene is לשכת הגזית (מידות ה, ד: there the Sanhedrin sat and judged the kehuna).
  *   1. the memune calls, the child reports (the mastery he sees)          2. the passage test where the rank has one (12, pass 10)
  *   3. pass → the ceremony: full screen, the badge, the title and its source, what it opens; BASE.grantItem('midrash-rank-N')
@@ -39,6 +39,7 @@ export const MEMUNE_CSS = `
 .mm-btn.sec{background:#ffffffcc;box-shadow:0 3px 0 #8A6A40}
 .mm-cer{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 45%,#7A5420,#24160A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFF4D8;text-align:center;gap:6px}
 .mm-cer .u-rank{animation:mm-grow 1s cubic-bezier(.3,1.6,.5,1)}@keyframes mm-grow{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.mm-cer>*:not(.u-fx){position:relative;z-index:60}
 .mm-cer h2{margin:0;font-size:30px;font-weight:900;color:#FFE9A8;text-shadow:0 3px 10px #000}.mm-cer p{margin:0;font-size:14px;max-width:70%}.mm-cer small{opacity:.75;font-size:12px;max-width:70%}
 `;
 

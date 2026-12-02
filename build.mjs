@@ -3,7 +3,7 @@ import fs from 'fs';
 import zlib from 'zlib';
 import { execFileSync } from 'child_process';
 
-// ── m148 ── בית המדרש (spec §10): unverified content in the active pool blocks the build; the tool regenerates content.js first
+// ── m147 גל 1 ── בית המדרש (spec §10): unverified content in the active pool blocks the build; the tool regenerates content.js first
 try { execFileSync(process.execPath, ['tools/midrash-content.mjs'], { stdio: 'inherit' }); }
 catch (e) { console.error('✗ midrash content gate failed (tools/midrash-content.mjs): build blocked'); process.exit(1); }
 

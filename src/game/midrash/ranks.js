@@ -1,8 +1,8 @@
-/* ── m148 ── midrash/ranks.js — דרגות הכהונה 1–5 (spec §6, wave 1). Pure: the conditions, the passage test's draw, the rank-up.
+/* ── m147 גל 1 ── midrash/ranks.js — דרגות הכהונה 1–5 (spec §6, wave 1). Pure: the conditions, the passage test's draw, the rank-up.
  * Structure of Pokémon Legends: Arceus: when the condition holds, "הממונה קורא לך"; the child goes to the memune in לשכת הגזית
  * (מידות ה, ד), reports (sees the mastery), passes the passage test where the rank has one, and receives the rank in a ceremony.
  * WAVE 1: only groups 1, 2, 9, 10, 12 have content, so "בכל 12" reads "בכל הקבוצות שהתוכן שלהן פתוח ברמה הזאת" until the other
- * groups open (said on the screen, docs/makel/bniya-148-he.md); "ב-4" reads "ב-4, או בכל הפתוחות אם הן פחות".
+ * groups open (said on the screen, docs/makel/bniya-147-he.md); "ב-4" reads "ב-4, או בכל הפתוחות אם הן פחות".
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as M from './model.js';
 import * as D from './data.js';

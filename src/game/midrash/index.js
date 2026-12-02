@@ -1,10 +1,10 @@
-/* ── m147/m148 ── midrash/index.js — בית המדרש (docs/specs/beit-midrash-he.md v3, approved by ירון 2.12.2026). BUILD 147 = the prototype
+/* ── m147 ── midrash/index.js — בית המדרש (docs/specs/beit-midrash-he.md v3, approved by ירון 2.12.2026). BUILD 147 = the prototype
  * the spec orders before wave 1 (§14): the two risky mechanics, "בודק המומים" (§3.6) and the combined test "תיק קרבן" (§7), on the
  * real base: points through BASE.addPoints, the end screen BASE.summary, the home button BASE.homeSlot('midrash').
  *   mountMidrash({ game })   (main.js)  ·  links: #midrash (the hub) · #bodek1…#bodek4 · #tik
- * BUILD 148 = wave 1 (§14): the hub with three tabs (hub.js), the games שמות / מפת העזרה / סדר העבודה (games/), ranks 1–5 with the
+ * WAVE 1 of build 147 (§14): the hub with three tabs (hub.js), the games שמות / מפת העזרה / סדר העבודה (games/), ranks 1–5 with the
  * memune (ranks.js, memune.js), the verified content of groups 1, 2, 9, 10, 12 (content.js, made by tools/midrash-content.mjs).
- *   links: #midrash · #shemot-G-L · #mapa-G-L · #seder-G-L (e.g. #shemot-1-1) · #midrash-proto (the build-147 prototype hub)
+ *   links: #midrash · #tsofe-altar|menorah|kiyor|zahav|table (the 3D viewer, tsofe/) · #shemot-G-L · #mapa-G-L · #seder-G-L (e.g. #shemot-1-1) · #midrash-proto (the build-147 prototype hub)
  *   window.__MIDRASH = { open, play, state, model }  (robots)
  * Touches the base only through the hall's adapter (../ulam/base.js), the one door the hall already uses.
  * ──────────────────────────────────────────────────────────────────────────── */
@@ -22,6 +22,7 @@ import * as SHEMOT from './games/shemot.js';
 import * as MAPA from './games/mapa.js';
 import * as SEDER from './games/seder.js';
 import { GAMES_CSS } from './games/common.js';
+import * as TSOFE from './tsofe/index.js';
 const GAMES = { shemot: SHEMOT.run, mapa: MAPA.run, seder: SEDER.run };
 
 const SND = { tick: 'ui', stamp: 'thud', lock: 'win3', no: 'm3fail', perfect: 'fanfare' };
@@ -45,7 +46,7 @@ function css() {
 .mh-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}
 .mh-h{display:flex;align-items:center;gap:10px}.mh-ico{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 3px #0003)}
 .mh-note{font-size:12px;opacity:.75;padding:0 16px 10px}
-${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}`;
+${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}${TSOFE.TSOFE_CSS}`;
   document.head.appendChild(s);
 }
 function layer() { if (!root) { css(); root = el('div', 'm147'); document.body.appendChild(root); B.hold(true); } return root; }   // (the world's loop waits while we are open: one 3D scene at a time)
@@ -56,7 +57,13 @@ export function open() {
   const R = layer();
   const m = state();
   if (m.rank < 1 && (m.log || []).length) m.rank = 1;
-  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune });
+  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune, tsofe });
+}
+/** the 3D viewer (§4): the tour always; apart + assembly once level 1 of group 2 is "בקיא" */
+export async function tsofe(vessel) {
+  const R = layer(); R.innerHTML = '';
+  await TSOFE.run(R, { vessel, canExplode: D.isGood(state(), 2, 1) || globalThis.__M147_ALL === true, sfx, haptic });
+  open();
 }
 /** the rank-up at the memune (§6) */
 async function memune(n) {
@@ -159,7 +166,7 @@ export async function play(game, lv = 1, extra = {}) {
   if (!ans) { open(); return r; }
   const a = await ans;
   if (a === 'again') return play(game, lv, { group });
-  if (a === 'home') { close(); try { BASE.openHome(); } catch (e) { /* */ } return r; }
+  // 'home' is the button "לבית המדרש" (homeLabel): back to the hub, not to the base's home
   open();
   return r;
 }
@@ -169,6 +176,8 @@ function fromHash() {
   const w = h.match(/#(shemot|mapa|seder)-(\d+)-(\d)(?:$|[#&?])/);
   if (w) return play(w[1], +w[3], { group: +w[2] });
   if (/#midrash-proto(?:$|[#&?])/.test(h)) return openProto();
+  const ts = h.match(/#tsofe(?:-([a-z]+))?(?:$|[#&?])/);
+  if (ts) return tsofe(ts[1]);
   const mm = h.match(/#(midrash|bodek|tik)(\d)?(?:$|[#&?])/);
   if (!mm) return;
   if (mm[1] === 'midrash') open();
@@ -185,5 +194,5 @@ export function mountMidrash(o = {}) {
   } catch (e) { /* the base is away: the links still work */ }
   addEventListener('hashchange', fromHash);
   setTimeout(fromHash, 0);
-  window.__MIDRASH = { open, openProto, close, play, review, memune, state, model: M, data: D, ranks: RK };
+  window.__MIDRASH = { open, openProto, close, play, review, memune, tsofe, state, model: M, data: D, ranks: RK };
 }

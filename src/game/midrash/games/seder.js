@@ -1,4 +1,4 @@
-/* ── m148 ── games/seder.js — "סדר העבודה" (spec §3.3: Timeline, Asmodee). A chain across the screen; one card at a time from
+/* ── m147 גל 1 ── games/seder.js — "סדר העבודה" (spec §3.3: Timeline, Asmodee). A chain across the screen; one card at a time from
  * the deck; tap the gap it belongs in. Right = it stays. Wrong = it goes back to the bottom of the deck and the right gap flashes.
  * First attempt only: a card is right only if its first placement was. Every chain comes from one verified item whose own sentence
  * states the order (tools/midrash-content.mjs checks it); a finished chain shows that sentence and its source.
@@ -20,7 +20,7 @@ export function run(root, o = {}) {
   const allIds = chains.flatMap((ch) => ch.steps.map((_, k) => cardId(ch, k)));
   let ci = 0, placed = [], deck = [], busy = false;
   const prog = () => S.prog(allIds.map((id) => (first.has(id) ? (first.get(id) ? 'k' : 'p') : '')));
-  try { globalThis.__M148_SEDER = { chains, get ci() { return ci; }, get placed() { return placed; }, get deck() { return deck; }, rightGap }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_SEDER = { chains, get ci() { return ci; }, get placed() { return placed; }, get deck() { return deck; }, rightGap }; } catch (e) { /* robots */ }
 
   let resolve;
   const done = new Promise((r) => { resolve = r; });

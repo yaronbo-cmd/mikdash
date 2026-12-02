@@ -1665,9 +1665,10 @@ export function createStages(ctx) {
   // ── h111 ── (stage 02, the owner 8.11: the seven gates of the azara, Middot 1:4) the openings left in the courts' wall: 10 amot wide
   // through its 6, from the terrace's level (6) to the lintel (26, the gates' 20 amot: Middot 2:3); the reveal shader drops the stones
   // there (batch.js uBcHole), and below the lintel the top of the wall over an opening is no floor
-  const HOLES = [], HOLE_Y = [6, 26];
+  const HOLES = [], HOLE_Y = [6, 26];   // ── h146 ── (settable: wallHoles(list, y0, y1)) ── /h146 ──
   const inHole = (x, z) => { for (const h of HOLES) if (x > h[0] && x < h[2] && z > h[1] && z < h[3]) return true; return false; };
-  function wallHoles(list) {
+  function wallHoles(list, y0, y1) {
+    if (Number.isFinite(y0) && Number.isFinite(y1)) { HOLE_Y[0] = y0; HOLE_Y[1] = y1; }   // ── h146 ── (the new stage 02: the openings' foot on the court's floor, BOOK.s02.n146.opening) ── /h146 ──
     HOLES.length = 0; for (const h of list || []) if (Array.isArray(h) && h.length >= 4 && HOLES.length < 8) HOLES.push(h.slice(0, 4));
     const st = ST.wall; if (!st || !st.U) return HOLES.length;
     const U = st.U; if (!U.uHole) return HOLES.length;

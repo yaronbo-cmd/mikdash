@@ -195,7 +195,7 @@ const S02 = {
 // bechorot and water gates' openings, and giant6/giant8 both lie at S −65; the new stage's stretches 6, 7, 8 share the south's long
 // piece between the bechorot and water gates (−109 … −47), and its NE / SE corners go to stretches 10 / 9. The old entries stay for h111.
 const S02N = {
-  y0: 6, top: 44, T: 6,
+  y0: 0, top: 44, T: 6,   // (the wall from the Mount's floor — its footings 0 … 6 are the wall's, temple.js — to its top 44)
   sideName: { N: 'הצפונית', W: 'המערבית', S: 'הדרומית', E: 'המזרחית' },
   line: { N: -70.5, S: 70.5, W: -190, E: 3 },
   seg: [
@@ -222,8 +222,10 @@ const S02N = {
   ],
   // the closing stone (§3.5): the top course's gap in the west wall between stretches 3 and 4 (z from, to; y from, to)
   closing: { z: [-8, -1.6], y: [41, 44] },
-  // the opening: 10 wide, from the floor to the lintel (Middot 2:3: 20 high); the lintel 14 long and 2 high over it
-  opening: { w: 10, y1: 26, lintel: [14, 2] },
+  // the opening: 10 wide and 20 high (Middot 2:3), its foot on the court's floor as the finished world has it (stages.js groundAt: 16
+  // west of x −11; Nicanor at the top of its fifteen steps, 13.5); the lintel 14 long and 2 high over it, a course stone over the lintel.
+  // (The stage-4 thread, build 144, hangs its leaves from this foot to this head: the same numbers there.)
+  opening: { w: 10, h: 20, foot: { N: 16, S: 16, E: 13.5 }, lintel: [14, 2], course: 2.5 },
   // the cranes (§5): on the inner floor, 8 amot from the wall
   crane: { N: [-95, -62.5], W: [-182, 0], S: [-95, 62.5], E: [-8, -30] },
   corner: { NW: [-190, -70.5], SW: [-190, 70.5] },

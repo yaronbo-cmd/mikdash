@@ -50,8 +50,9 @@ export const BARIACH_ACT = {
         if (p === 'slide') { for (const i of [0, 1]) if (M.ajar[i] && near(f, edgePt(A, i), 70)) { M.press(i); A.snd('wood'); return 'tap'; } if (!isLeft(f, A)) { f.data = { last: 0 }; return 'slide'; } return null; }
         if (p === 'soot') { if (!M.plate && near(f, Lb, 56)) { M.plateIn(); A.snd('stone'); return 'tap'; } if (M.plate && near(f, R, 56)) { M.pressPlate(); A.snd('thud'); return 'tap'; } return null; }
         if (p === 'key' || (p === 'trial' && !A.has('key'))) {
-          for (let i = 0; i < M.n; i++) if (near(f, holePt(A, i), 26)) { hole = i; A.snd('tap'); return 'tap'; }
-          for (const L of LENS) if (near(f, lenPt(A, L), 22)) { M.place(hole, L); A.snd('wood'); return 'tap'; }
+          // (a hole touched in the trial takes that peg out again: back to the key's board; the tray only while the board is open)
+          for (let i = 0; i < M.n; i++) if (near(f, holePt(A, i), 26)) { hole = i; if (p === 'trial') M.place(i, M.pegs[i]); A.snd('tap'); return 'tap'; }
+          if (p === 'key') for (const L of LENS) if (near(f, lenPt(A, L), 16)) { M.place(hole, L); A.snd('wood'); return 'tap'; }
           if (p === 'key' && near(f, R, 56) && M.pegs[hole] != null) { M.setPeg(hole); A.snd('wedge'); const nx = M.set.findIndex((s, i) => !s && M.pegs[i] == null); if (nx >= 0) hole = nx; return 'tap'; }
           if (p === 'trial') {
             if (A.lv === 3 && near(f, R, 56)) { M.wtry(); A.snd('tap'); return 'tap'; }
@@ -169,7 +170,7 @@ export const BARIACH_ACT = {
         g.fillStyle = '#7C5230'; g.fillRect(-P.R, 50 - (M.key.lift || 0) * u, 2 * P.R, 10);   // the key's board
       });
       for (let i = 0; i < M.n; i++) { const q = holePt(A, i); A.disc(q.x, q.y, 13, i === hole ? '#E8B060' : 'rgba(30,20,10,.6)', 'rgba(255,235,190,.8)', 2); }
-      for (const L of LENS) { const q = lenPt(A, L); A.rr(q.x - 6, q.y - L * 4, 12, L * 4, 3, '#C8955A', '#3A2410', 2); }
+      if (M.part === 'key') for (const L of LENS) { const q = lenPt(A, L); A.rr(q.x - 6, q.y - L * 4, 12, L * 4, 3, '#C8955A', '#3A2410', 2); }
       if (M.part === 'key') A.button(R.x, R.y, 40, '🔨', { label: 'קובעים' });
       else A.button(R.x, R.y, 40, A.lv === 3 ? '🔑' : '⬅', { label: A.lv === 3 ? 'מנסים' : 'מושכים' });
     }

@@ -133,6 +133,10 @@ function ensure(X) {
   for (let b = 0; b < 6; b++) box(T, 12, 0.35, 0.98, Ms.cedar, Fn.c, W4.floorY + 0.9, -73.1 + b * 1.0, SH.floor);
   for (const x of [-6, 6]) box(T, 0.3, 2.4, 0.3, Ms.cedarD, Fn.c + x, W4.floorY + 2.1, -67.8, SH.floor);
   box(T, 12.3, 0.25, 0.25, Ms.cedarD, Fn.c, W4.floorY + 3.2, -67.8, SH.floor);
+  // the sparks gate's three ascent stones on its lintel (build 146 draws them when its save is there; on a page that starts at stage 4
+  // without it, the same three stones stand here, so the storey's floor always has its seats)
+  SH.ascent = new T.Group(); SH.root.add(SH.ascent);
+  for (const dx of [-4, 0, 4]) box(T, 3.6, 2.5, 6.1, Ms.stone, Fn.c + dx, W4.floorY - 1.25, -70.5, SH.ascent);
   SH.floorGhost = box(T, 12, 0.35, 6, Ms.gold, Fn.c, W4.floorY + 0.9, -70.5, SH.root);
   // Beit HaMoked's slab on the chel side, its ring and chain (BOOK moked:slab)
   SH.slab = new T.Group(); SH.root.add(SH.slab);
@@ -159,6 +163,7 @@ export function sync(X, M) {
     Q.beamDay.visible = !!x.lock && !fin; Q.beamNight.visible = !!x.lock && fin; Q.key.visible = !!x.lock && !fin;
   }
   SH.floor.visible = !!st.gates.nitzotz.floor;
+  if (SH.ascentOwn == null || (SH.tAsc = (SH.tAsc | 0) + 1) % 20 === 0) { let own = false; try { own = !!X.scene.getObjectByName('h146-ascent'); } catch (e) { /* */ } SH.ascentOwn = own; SH.ascent.visible = !own; }
   SH.floorGhost.visible = !st.gates.nitzotz.floor && !!st.gates.nitzotz.built;
   SH.slab.visible = !!st.gates.moked.slab;
   SH.nik.visible = !!st.neila;

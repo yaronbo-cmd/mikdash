@@ -7,12 +7,12 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
   const A = (expr) => pg.evaluate((e) => { const a = window.__T.game.h109.act(); const A = a && a.probe ? a.probe() : null; if (!A) return null; const M = A.model; return new Function('A', 'M', 'return (' + e + ')')(A, M); }, expr);
   const tap = async (p) => { if (!p) return; await pg.mouse.move(p.x, p.y); await pg.mouse.down(); await wait(60); await pg.mouse.up(); await wait(200); };
   const path = async (pts, n = 5) => { await pg.mouse.move(pts[0].x, pts[0].y); await pg.mouse.down(); for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; for (let i = 1; i <= n; i++) { await pg.mouse.move(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n); await wait(30); } } await wait(80); await pg.mouse.up(); await wait(250); };
-  const lv = await A('M.lv'); log('start lv', lv); let pushes = 0;
+  const lv = await A('M.lv'); log('start lv', lv); let pushes = 0; await pg.evaluate(() => { globalThis.__H139_FF = 4; });
   const W = await A('A.W'), H = await A('A.H');
-  for (let guard = 0; guard < 140; guard++) {
+  for (let guard = 0; guard < 400; guard++) {
     const s = await A('(() => { const f = M.cur(); return { part: M.part, leaf: M.leaf, done: M.done, black: f.black, ring: f.ring, rock: f.rock, stone: f.stone, collar: f.collar, L: f.L, still: f.swing ? f.swing.still() : null, th: f.swing ? f.swing.th : null, band: M.part === "band" ? M.bandNow() : null, W: M.wicket }; })()');
     if (!s || s.done) break;
-    log('step', s.part, s.leaf, s.L ? s.L.map((v) => v.toFixed(2)).join(',') : '', s.part === 'soot' ? JSON.stringify({ b: s.black, r: s.ring, k: s.rock }) : '');
+    log('step', s.part, s.leaf, s.th != null ? 'th ' + s.th.toFixed(3) + ' still ' + s.still : '', s.L ? s.L.map((v) => v.toFixed(2)).join(',') : '', s.part === 'soot' ? JSON.stringify({ b: s.black, r: s.ring, k: s.rock }) : '');
     const P = await A('A.bot.loupe()');
     if (s.part === 'soot') {
       if (!s.black) { await tap(await A('A.bot.left()')); continue; }

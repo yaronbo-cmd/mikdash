@@ -96,7 +96,7 @@ export function createView(host, o = {}) {
   function focus(id) {
     const p = spotLocal(d, id);
     const a = Math.atan2(p[0], p[2]);
-    want.th = a; want.ph = Math.max(0.1, Math.min(0.8, (p[1] - target.y) / R0 + 0.25)); want.dist = R0 * (d.bird ? 2.4 : 2.2);
+    want.th = a; want.ph = Math.max(0.1, Math.min(0.8, (p[1] - target.y) / R0 + 0.25)); want.dist = R0 * (d.bird ? 2.6 : 2.5);
   }
   const v = new THREE.Vector3(), c0 = new THREE.Vector3();
   let raf = 0, t0 = performance.now(), alive = true, inT = 0;
@@ -116,15 +116,30 @@ export function createView(host, o = {}) {
     const cy = Math.cos(h.yaw), sy = Math.sin(h.yaw);
     c0.set(h.x, target.y, h.z);
     const dc = camera.position.distanceTo(c0);
+    const pos = [];
     for (const s of spots) {
       const b = dots.get(s.id); if (!b) continue;
       const p = spotLocal(d, s.id);
       v.set(h.x + p[0] * cy + p[2] * sy, h.y + p[1], h.z - p[0] * sy + p[2] * cy);
       const far = camera.position.distanceTo(v) > dc + R0 * 0.18;
       v.project(camera);
-      const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H;
-      b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-      b.classList.toggle('far', far || !!h.path);
+      pos.push({ b, far: far || !!h.path, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H });
+    }
+    // labels never sit on each other (the head's ear, eye, nose and horns crowd at a side view): push apart, two passes
+    const GAP = 34;
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
+        const a = pos[i], c = pos[j]; if (a.far || c.far) continue;
+        let dx = c.x - a.x, dy = c.y - a.y; const dd = Math.hypot(dx, dy);
+        if (dd >= GAP) continue;
+        if (dd < 0.5) { dx = 0; dy = 1; } else { dx /= dd; dy /= dd; }
+        const push = (GAP - dd) / 2;
+        a.x -= dx * push; a.y -= dy * push; c.x += dx * push; c.y += dy * push;
+      }
+    }
+    for (const q of pos) {
+      q.b.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
+      q.b.classList.toggle('far', q.far);
     }
   }
   frame();

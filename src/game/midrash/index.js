@@ -31,6 +31,7 @@ function css() {
 .mh-lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.mh-lv .u-btn{flex:1;min-width:70px;min-height:56px;border-radius:16px;border:0;font-weight:900;font-size:15px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 4px 0 #8A5208;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .mh-lv .u-btn small{font-weight:700;font-size:11px;opacity:.8}.mh-lv .u-btn.lock{background:#CFC6B4;box-shadow:none;color:#6A6050}
 .mh-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}
+.mh-h{display:flex;align-items:center;gap:10px}.mh-ico{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 3px #0003)}
 .mh-note{font-size:12px;opacity:.75;padding:0 16px 10px}
 ${BOD.BODEK_CSS}${TIK.TIK_CSS}`;
   document.head.appendChild(s);
@@ -45,8 +46,8 @@ export function open() {
   const st = (g, l) => M.STATE_HE[M.level(m, g, l).st];
   const h = el('div', 'mh');
   h.innerHTML = `<div class="mh-top"><h2>בית המדרש</h2><small>אב-טיפוס: שתי המכניקות הראשונות</small><div class="mh-purse"></div></div>
-    <div class="mh-grid"><div class="mh-card" data-g="bodek"><h3>בודק המומים</h3><p>בהמה מגיעה לשער עם פתק הבעלים. בודקים אותה מכל הצדדים מול ספר הבדיקה, ומסמנים סתירה. ״כשר״ רק אחרי שכל הבדיקות נעשו. כל שלוש בהמות נבדקות יחד.</p><div class="mh-lv"></div></div>
-    <div class="mh-card" data-g="tik"><h3>תיק קרבן</h3><p>מבחן משולב: מהרמזים שבזירה מסיקים איזה קרבן זה, וממלאים את הכרטיס: איפה נשחט, למי נאכל, איפה ועד מתי. הכרטיס נבדק כולו.</p><div class="mh-lv"></div></div></div>
+    <div class="mh-grid"><div class="mh-card" data-g="bodek"><div class="mh-h"><svg class="mh-ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="27" cy="36" rx="17" ry="12" fill="#FFFDF4" stroke="#7A5A30" stroke-width="2.5"/><circle cx="18" cy="31" r="5" fill="#fff" stroke="#7A5A30" stroke-width="2"/><circle cx="30" cy="27" r="6" fill="#fff" stroke="#7A5A30" stroke-width="2"/><ellipse cx="9" cy="33" rx="6" ry="5" fill="#3A2A1A"/><path d="M18 46v9M34 46v9" stroke="#3A2A1A" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="22" r="10" fill="#BFE3FF88" stroke="#8A5208" stroke-width="4"/><path d="M53 29l8 8" stroke="#8A5208" stroke-width="6" stroke-linecap="round"/></svg><h3>בודק המומים</h3></div><p>בהמה מגיעה לשער עם פתק הבעלים. בודקים אותה מכל הצדדים מול ספר הבדיקה, ומסמנים סתירה. ״כשר״ רק אחרי שכל הבדיקות נעשו. כל שלוש בהמות נבדקות יחד.</p><div class="mh-lv"></div></div>
+    <div class="mh-card" data-g="tik"><div class="mh-h"><svg class="mh-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18h20l5 6h27v30H6z" fill="#E0A848" stroke="#7A5A30" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="28" width="38" height="22" rx="3" fill="#FFFDF4" stroke="#7A5A30" stroke-width="2"/><path d="M19 35h14M19 41h22M19 46h10" stroke="#B08A50" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="38" r="4.5" fill="#2E8B57"/></svg><h3>תיק קרבן</h3></div><p>מבחן משולב: מהרמזים שבזירה מסיקים איזה קרבן זה, וממלאים את הכרטיס: איפה נשחט, למי נאכל, איפה ועד מתי. הכרטיס נבדק כולו.</p><div class="mh-lv"></div></div></div>
     <div class="mh-note">דרגות, לשוניות ושאר המשחקים מגיעים בגל 1, אחרי שירון יבדוק את האב-טיפוס.</div>`;
   R.appendChild(h);
   h.querySelector('.mh-top').appendChild(btn('mh-x', '✕', close, { sfx, label: 'יציאה' }));

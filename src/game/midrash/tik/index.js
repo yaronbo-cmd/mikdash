@@ -143,7 +143,7 @@ export const TIK_CSS = `
 .mt-proof{position:absolute;inset:0;z-index:8;background:#24183Aaa;display:flex;align-items:center;justify-content:center}
 .mt-pcard{position:relative;background:#FFFDF4;border-radius:18px;padding:12px 18px;max-width:80%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center;animation:mb-pop .3s}
 .mt-pcard h3{margin:0 0 6px;font-size:22px;font-weight:900;color:#3E2A50}.mt-pcard ul{list-style:none;margin:0 0 6px;padding:0;text-align:right}
-.mt-pcard li{background:#F3ECDD;border-radius:10px;padding:5px 8px;margin-bottom:4px;font-size:13px;line-height:1.35}.mt-pcard li small{color:#7A5A30}.mt-pcard li span{display:block;font-weight:700}.mt-pcard li .no{color:#A8202A}.mt-pcard li .yes{color:#2E8A3A}
+.mt-pcard li{background:#F3ECDD;border-radius:10px;padding:5px 8px;margin-bottom:4px;font-size:14px;line-height:1.35}.mt-pcard li small{color:#7A5A30}.mt-pcard li span{display:block;font-weight:700}.mt-pcard li .no{color:#A8202A}.mt-pcard li .yes{color:#2E8A3A}
 .mt-psrc{margin:0 0 8px;font-size:12px;color:#7A5A30}.mt-pst{position:absolute;top:8px;inset-inline-end:12px;font-size:20px;font-weight:900;color:#2E8A3A;border:4px solid #2E8A3A;border-radius:8px;padding:0 10px;transform:rotate(-10deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
 .mt-pgo{min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mt-clue small{display:block;font-weight:600;font-size:11px;color:#7A5A30;margin-top:3px}

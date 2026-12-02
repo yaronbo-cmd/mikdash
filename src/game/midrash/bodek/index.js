@@ -250,7 +250,7 @@ export const BODEK_CSS = `
 .mb-book h3 small{font-weight:600;font-size:11px;color:#8A6A40;margin-inline-start:6px}
 @keyframes mb-slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 .mb-bookbtn{position:absolute;top:8px;inset-inline-end:8px;z-index:3;min-height:44px;padding:4px 12px;border-radius:12px;border:0;background:#5A3E22;color:#FFF4D8;font:inherit;display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:0 3px 0 #2E1E0E}.mb-bookbtn b{font-size:13px}.mb-bookbtn small{font-size:10px;opacity:.8}.mb-bookbtn.on{background:#C8321E}
-.mb-cl.rel{background:#FFE9A8;box-shadow:inset 4px 0 0 #E08A10}.mb-cl.new span::before{content:"חדש ";color:#C8321E;font-weight:900;font-size:11px}
+.mb-cl.rel{background:#FFE9A8;box-shadow:inset 4px 0 0 #E08A10;animation:mb-relf .9s ease-out 2}@keyframes mb-relf{30%{background:#FFD45A}}.mb-cl.new span::before{content:"חדש ";color:#C8321E;font-weight:900;font-size:11px}
 .mb-far{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#2E2014cc;color:#FFF4D8;font-size:12px;font-weight:800;padding:4px 12px;border-radius:12px;pointer-events:none;z-index:2;white-space:nowrap}.mb-far[hidden]{display:none}
 .mb-ck i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#F2B620;color:#3A2304;font-size:11px;font-weight:900;margin-inline-end:5px}.mb-ck.on i{background:#5ABF6A;color:#fff}
 .mb-tab small{font-weight:700;opacity:.75;font-size:11px}
@@ -258,7 +258,7 @@ export const BODEK_CSS = `
 .mb-pcard{background:#FFF9EC;border-radius:18px;padding:12px 16px;max-width:82%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center}
 .mb-pcard h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#2E8A3A}.mb-pcard ul{list-style:none;margin:0 0 8px;padding:0;text-align:right}
 .mb-pcard li span{display:block}.mb-pcard li em{font-style:normal;font-weight:800;color:#6A4420}
-.mb-pcard li{padding:6px 8px;border-radius:10px;margin-bottom:5px;font-size:13px;line-height:1.35}.mb-pcard li b{display:block;font-size:14px}.mb-pcard li.k{background:#E6F6E2}.mb-pcard li.p{background:#FCE6E0}
+.mb-pcard li{padding:6px 8px;border-radius:10px;margin-bottom:5px;font-size:14px;line-height:1.35}.mb-pcard li b{display:block;font-size:14px}.mb-pcard li.k{background:#E6F6E2}.mb-pcard li.p{background:#FCE6E0}
 .mb-pgo{min-height:46px;padding:0 26px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mb-book,.mb-desk{background:#FFF9EC;border-radius:14px;box-shadow:0 2px 0 #C9B48A,0 6px 14px #0002;padding:8px;overflow:auto;min-height:0}
 .mb-book h3,.mb-desk h4{margin:2px 4px 6px;font-size:15px;font-weight:900;color:#6A4420}

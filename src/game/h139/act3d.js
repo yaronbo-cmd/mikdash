@@ -27,6 +27,8 @@ const LBL = {
   crack: 'החומה נסדקה', wallCrack: 'המים בכו לרגל החומה: החומה נסדקה',
 };
 export const labelOf = (why) => LBL[why] || why || '';
+/** ── h144 ── (build 144: a later stage's acts add their own damage words and flaw keys, never replacing these) ── /h144 ── */
+export function addLabels(lbl = {}, flaw = {}) { for (const k of Object.keys(lbl)) if (!LBL[k]) LBL[k] = lbl[k]; for (const k of Object.keys(flaw)) if (!FLAW[k]) FLAW[k] = flaw[k]; }
 const FLAW = { chip: 'bkia.chip', deviated: 'bkia.deviated', crater: 'bkia.crater', fork: 'bkia.fork', aside: 'bkia.aside', tear: 'hovala.tear', fast: 'hovala.slip', cart: 'hovala.slip', ropeEnd: 'hovala.scratch', roller: 'hovala.roller', turn: 'hovala.turn', overturn: 'hovala.overturn', lost: 'hovala.lost', scratch: 'choma.scratch', slip: 'choma.slip', overflow: 'choma.lead', crack: 'miluy.crack', wallCrack: 'miluy.crack' };
 
 /** an act of the director (h109/director.js) for one minigame. def: {

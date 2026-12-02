@@ -243,8 +243,10 @@ const HOLES = () => {
 };
 export function holesSync(X) {
   const S0 = X.stages; if (!S0) return;
-  try { const i = S0.siteInfo ? S0.siteInfo('sorag') : null; if (i && i.status !== 'done') S0.setStage('sorag', 'done', 1, { instant: true }); } catch (e) { /* */ }
-  try { if (S0.siteOpen) S0.siteOpen('sorag', true); } catch (e) { /* */ }
+  // (siteOpen recompiles the site's materials: only once, and again only after the site's status was set anew)
+  let fresh = !W3.opened;
+  try { const i = S0.siteInfo ? S0.siteInfo('sorag') : null; if (i && i.status !== 'done') { S0.setStage('sorag', 'done', 1, { instant: true }); fresh = true; } } catch (e) { /* */ }
+  if (fresh) { try { if (S0.siteOpen) W3.opened = !!S0.siteOpen('sorag', true); } catch (e) { /* */ } }
   try { if (S0.siteHoles) S0.siteHoles('sorag', HOLES(), -1, 6.02); } catch (e) { /* */ }
 }
 

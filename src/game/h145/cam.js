@@ -3,6 +3,8 @@
  * everywhere once the Mount is done — so the sighting eye could never stand at 2. While a stage-03 act runs, inside the soreg's
  * band (the strip along the line, both long sides, and the east), the floor is the ground + 1; everywhere else the old floor
  * stands. The old function is kept and put back on dispose (old code is never deleted). */
+/** the soreg's whole ring (build 145, the full stage): a strip 14 amot each side of the middle line, and the flight's place */
+export const ringBand = (x, z) => x > -228 && x < 182 && Math.abs(z) < 108 && (Math.abs(z) > 77 || x > 150 || x < -197);
 export function lowEye(X, band = (x, z) => Math.abs(z) > 80 && Math.abs(z) < 104 && x > -230 && x < 140) {
   // (the game's world is Object.create(stages) — main.js avodahWorld: the floor is patched on the object that owns it, the one
   //  main.js clampCam reads at every render; on the child alone the director's camera stood at 2 and the frame was drawn from 7)

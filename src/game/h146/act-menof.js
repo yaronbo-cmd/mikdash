@@ -114,6 +114,12 @@ export function craneKit(A, F, stones, o = {}) {
 /** the crane's camera (§3.1): at the seat's height, back along the wall's line and a little into the court; the seat low in the frame,
  *  the hanging stone over it, both clear of the top bar */
 export function menofCam(F, s, dir = 1, back = 17) { const hi = back > 17, e = F.at(s.along - back * dir, -11, s.y + (hi ? 3 : 2.6)), t = F.at(s.along + dir, 0, s.y + (hi ? 3.4 : 2.7)); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
+/** level A: along the wall; B: wider, the heap in the frame; C: from the court nearly square to the wall — the neighbours on the course
+ *  stood between a camera along the line and the stone, and the gap between two stones is read from the front */
+function camFor(lv, F, s) {
+  if (lv >= 3) { const e = F.at(s.along - 8, -26, s.y + 5.5), t = F.at(s.along + 2, 0, s.y + 2.6); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
+  return lv >= 2 ? menofCam(F, { along: s.along + 5, y: s.y }, 1, 26) : menofCam(F, s);
+}
 export const MENOF_ACT = {
   icon: '🏗', title: TITLES.menof,
   walkLine: (m) => `${TITLES.menof} · ${placeName(m.place)}`,
@@ -130,12 +136,12 @@ export const MENOF_ACT = {
         if (lv === 3) { const a = KS[0], b = KS[1]; neighbours.push({ along: a.along - a.L - 0.08, y: a.y, L: a.L, h: a.h }); neighbours.push({ along: b.along - b.L - MENOF.gap * VS, y: b.y, L: b.L, h: b.h }, { along: b.along + b.L + MENOF.gap * VS, y: b.y, L: b.L, h: b.h }); }
         setLive({ place, n: 0, bosses: true });
         K = craneKit(A, F, KS.map((k) => ({ ...k })), { lv, from: lv >= 2 ? 'heap' : 'over', firstB, neighbours,
-          cam: (i) => menofCam(F, KS[i]),
+          cam: (i) => camFor(lv, F, KS[i]),   /* (from the heap: the heap, the hook and the seat in one wider frame) */
           onSeat: (i) => { setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
           onDone: () => { A.finish({ ...K.M.result(), perfect: K.M.result().stars >= 3 }, { stones: K.M.stones }); } });
         A.model = K.M; K.crane.kohen(X);
       },
-      cam() { return menofCam(F, keyStones(place)[0]); },
+      cam() { return camFor(lv, F, keyStones(place)[0]); },
       ready(A) {
         A.hint = lv === 1 ? 'ימין: מושכים את החבל למטה, לאט ליד המושב. שמאל: מכוונים מעל סימן הזהב' : lv === 2 ? 'שמאל: מסיעים את הזרוע אל הערימה. בקצה התנודה מזיזים חצי ממנה: פעימה, ועוד פעימה' : 'אבן של 5 טון: קו נסיגה, ואחר כך הרווח הצר. נכנסים בלי תנודה ויורדים ישר';
         if (firstB) st.arrowSeen = 1;

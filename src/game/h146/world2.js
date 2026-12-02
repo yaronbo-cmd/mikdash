@@ -162,14 +162,18 @@ export function setLive(v) { SW.live = v ? { ...v } : null; SW.key = ''; if (SW.
 function build(X) { const g = new X.THREE.Group(); g.name = 'h146-ring'; X.props.root.add(g); SW.g = g; }
 export function initWorld(X) {
   SW.X = X; mats(X); SW.rest = false;
+  hideOld(X);
   try { window.__H146_SW = SW; } catch (e) { /* (the probes' eyes) */ }
   if (!SW.g || !SW.g.parent) build(X);
   try { X.stages.setWork('wall', { phase: 'survey', stones: 0, ghost: 0, instant: true }); } catch (e) { /* */ }
   SW.key = ''; sync(X, X.M);
 }
 let jT = 0;
+/** the old world's wall (stages.js 'stage-wall', temple.js's pieces) is out while the new ring is built: in its survey phase some of its
+ *  pieces still stood (the west wall's, full height, over the gold of stretch 4); it comes back whole at the stage's end (restWorld) */
+function hideOld(X) { try { const g = SW.old || (SW.old = X.scene.getObjectByName('stage-wall')); if (g && !SW.rest && g.visible) g.visible = false; } catch (e) { /* */ } }
 export function frameWorld(dt, X) {
-  if (!SW.X) return; jT -= dt; if (jT <= 0) { jT = 0.5; sync(X, X.M); }
+  if (!SW.X) return; jT -= dt; if (jT <= 0) { jT = 0.5; sync(X, X.M); hideOld(X); }
   SW.pulse += dt; if (SW.mats) SW.mats.ghost.opacity = 0.15 + 0.05 * Math.sin(SW.pulse * 2.2);
   for (let i = SW.wave.length - 1; i >= 0; i--) { const w = SW.wave[i]; w.t += dt; w.m.material.emissiveIntensity = Math.max(0, 1.2 - w.t); w.m.position.y = w.y0 + w.t * 2; if (w.t > 1.4) { w.m.parent && w.m.parent.remove(w.m); SW.wave.splice(i, 1); } }
 }
@@ -177,5 +181,5 @@ export function frameWorld(dt, X) {
 export function wave(X, F, along, y, L) {
   try { const m = new X.THREE.Mesh(geo(X), mats(X).gold.clone()); const p = F.at(along, 0, y); m.position.set(p.x, p.y, p.z); m.rotation.y = F.yaw; m.scale.set(L, 0.3, TH + 0.3); X.props.root.add(m); SW.wave.push({ m, t: 0, y0: p.y }); } catch (e) { /* */ }
 }
-export function restWorld(X, M) { SW.X = X; mats(X); if (!SW.g || !SW.g.parent) build(X); SW.rest = true; SW.key = ''; sync(X, M); }
+export function restWorld(X, M) { SW.X = X; mats(X); if (!SW.g || !SW.g.parent) build(X); SW.rest = true; SW.key = ''; sync(X, M); try { const g = SW.old || X.scene.getObjectByName('stage-wall'); if (g) g.visible = true; } catch (e) { /* */ } }
 void N2; void CORNERS;

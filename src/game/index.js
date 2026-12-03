@@ -3305,6 +3305,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h151 ── build 151 (one world, spec olam-patuach-ramot §10): on the new line every stage's director gets the shared base's summary
   // and home (build 141), not only stages 0, 1, 2 and 4; a director that names its own keeps them ── /h151 ──
   function dirNew(o) {
+    if (!o.replayEnd) o = { ...o, replayEnd: () => { if (OLAM_VISIT) olamBack(); } };   // rule 67: a finished return visit goes back to the stage being built
     if (h139Use() && !o.summary) { o = { ...o, summary: (info) => base141().summary(info), home: () => base141().openHome() }; try { base141(); } catch (e) { /* */ } }
     return createH109Director(o);
   }
@@ -3347,8 +3348,8 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     return OLAM.map(([n, site, name]) => {
       const built = S.isDone(G, site); let state = built ? 'built' : 'locked';
       if (!built && !nowSeen) { state = 'now'; nowSeen = true; }
-      const lv = {}; try { const T = G.ramot || {}; for (const [k, v] of Object.entries(T)) if (k.startsWith(KEY_OF[site] + ':')) lv[k.split(':')[1]] = v.lv; } catch (e) { /* */ }
-      return { n, site, name: n === 1 && !(G.h139 && G.h139.s0 && G.h139.s0.ended) && !built ? 'התכנון ואתר הר הבית' : name, state, levels: lv, canVisit: built && !!G[KEY_OF[site]], visiting: OLAM_VISIT === n };
+      const lv = {}; try { const T = G.ramot || {}; for (const [k, v] of Object.entries(T)) if (k.startsWith(KEY_OF[site] + ':')) lv[k.split(':')[1]] = v.t ? { lv: v.lv, t: v.t, s3: v.s3 | 0 } : v.lv; } catch (e) { /* */ }
+      const prev = OLAM.find((q) => q[0] === n - 1); return { n, site, name: n === 1 && !(G.h139 && G.h139.s0 && G.h139.s0.ended) && !built ? 'התכנון ואתר הר הבית' : name, state, levels: lv, canVisit: built && !!G[KEY_OF[site]], visiting: OLAM_VISIT === n, prevName: prev ? prev[2] : '', champ: !!(G.ramotChamp && G.ramotChamp[KEY_OF[site]]) };
     });
   }
   function olamVisit(n) {

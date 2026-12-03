@@ -24,3 +24,17 @@ test('index.js: the rests of the new stages on a reload, stage 04 goes on after 
   assert.match(D, /replays: \(\) => \{\n\s+if \(PK\.visits\) \{ const ok = api\.visits\(\);/);
   assert.match(D, /if \(REP\.on && REP\.real && M !== REP\.real\) return;/, 'the world stays built during a visit');
 });
+test('seedNew: a part-built stage is continued from the child\'s own save, never replaced (rule 67, ChatGPT 3.12)', () => {
+  const M = createH146(null); M.st.intro = 1; const m0 = M.next(); M.pick(m0.id); M.done({ stars: 1, pts: 7, q: 0.2, out: {} });
+  const mine = JSON.parse(JSON.stringify(M.st)); const G = { h146: mine };
+  seedNew(G, 3);
+  assert.ok(createH146(G.h146).finished());
+  assert.equal(G.h146.done[0], mine.done[0], 'his first work stays first');
+  assert.deepEqual(G.h146.plays[m0.id] || null, mine.plays[m0.id] || null, 'and its result is his');
+});
+test('director: a return visit plays every minigame once, then ends; 3 of the last 4 lift the level (rule 67)', () => {
+  const D = readFileSync(new URL('../src/game/h109/director.js', import.meta.url), 'utf8');
+  assert.match(D, /if \(REP\.done\.has\(k\)\) continue;/);
+  assert.match(D, /REP\.kinds\.every\(\(k\) => REP\.done\.has\(k\)\)/);
+  assert.match(D, /concat\(stars >= 3 \? 1 : 0\)\.slice\(-4\)/);
+});

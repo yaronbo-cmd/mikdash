@@ -648,12 +648,21 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // Nothing new is built (the spec's kind 1); the points are the act's and the stars' as always; the level rises after three three-star
   // visits in a row (as jobs.js); the levels are saved in G.ramot['<pack key>:<kind>'] = { lv, s3, n } (spec §9). Stage 09's own visits
   // (PK.visits) stay its own. ── /h151 ──
-  const REP = { on: false, real: null, sc: {}, by: {}, kinds: [] };
+  const REP = { on: false, real: null, sc: {}, by: {}, kinds: [], done: new Set(), ending: false };
   function repKinds() { const ks = []; for (const m of PLAN) if (!ks.includes(m.k) && PLAN.filter((q) => q.k === m.k).length >= 2) ks.push(m.k); return ks; }
   function repRec(k) {
     const g = G(); const T = g.ramot || (g.ramot = {}); const key = PK.key + ':' + k;
-    if (!T[key]) { let lv = 1; try { const st = (REP.real && REP.real.st) || {}; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || (REP.real && REP.real.lvOf ? REP.real.lvOf(k) : 0) || 1; } catch (e) { /* */ } T[key] = { lv: Math.max(1, Math.min(3, lv | 0 || 1)), s3: 0, n: 0 }; }
+    if (!T[key]) { let lv = 1; try { const st = (REP.real && REP.real.st) || {}; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || (REP.real && REP.real.lvOf ? REP.real.lvOf(k) : 0) || repPlayed(k) || 1; } catch (e) { /* */ } T[key] = { lv: Math.max(1, Math.min(3, lv | 0 || 1)), s3: 0, n: 0 }; }
+    if (!T[key].t) { try { const A = ACTS[k]; if (A && A.title) T[key].t = String(A.title); } catch (e) { /* */ } }   // rule 67 (ChatGPT 3.12): the list names each minigame's level
     return T[key];
+  }
+  // rule 67 (ChatGPT 3.12): a model with no level table (stage 03's create3 has levelOf(m) only) opens at the highest level the child
+  // finished in the building, not at א
+  function repPlayed(k) {
+    const R = REP.real; if (!R) return 0; let best = 0;
+    const done = (id) => { try { return R.isDone ? R.isDone(id) : !!(R.st && Array.isArray(R.st.done) && R.st.done.includes(id)); } catch (e) { return false; } };
+    for (const m of PLAN) if (m.k === k && done(m.id)) { let l = 0; try { l = R.levelOf ? R.levelOf(m) : m.lv; } catch (e) { l = m.lv; } best = Math.max(best, l | 0); }
+    return Math.min(3, best);
   }
   function repPlan(k) { const lv = repRec(k).lv; const L = PLAN.filter((m) => m.k === k); return L.find((m) => (m.lv | 0) === lv) || L[L.length - 1] || null; }
   function repScratch(m0) {
@@ -668,6 +677,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   function repOpen() {
     const L = [];
     for (const k of REP.kinds) {
+      if (REP.done.has(k)) continue;
       const m0 = repPlan(k); if (!m0 || !ACTS[k]) continue;
       const sc = repScratch(m0); let mm = null; try { mm = sc.mission ? sc.mission() : null; } catch (e) { mm = null; }
       if (!mm) { log('replay: no work for', k, m0.id); continue; }
@@ -676,17 +686,27 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     }
     return L;
   }
+  function repChamp() { const ks = repKinds(); return ks.length > 0 && ks.every((k) => repRec(k).lv >= 3); }
+  function repNext(k) { const R = repRec(k); return R.lv >= 3 ? 'הרמה הגבוהה' : `★★★ ${R.s3 | 0} מתוך 3 לרמה ${'אבג'[R.lv]}`; }
   function repEnd(m, stars) {
-    const R = repRec(m.k); R.n++; let up = false;
-    if (stars >= 3) { R.s3++; if (R.s3 >= 3 && R.lv < 3) { R.lv++; R.s3 = 0; up = true; } } else R.s3 = 0;
+    const R = repRec(m.k); R.n++; let up = false; REP.done.add(m.k);
+    // rule 67 (Gemini 3.12): a miss no longer wipes the run: 3 three-star visits out of the last 4 lift the level
+    const h = (Array.isArray(R.h) ? R.h : []).concat(stars >= 3 ? 1 : 0).slice(-4); R.h = h; R.s3 = h.reduce((a, b) => a + b, 0);
+    if (R.s3 >= 3 && R.lv < 3) { R.lv++; R.h = []; R.s3 = 0; up = true; }
+    if (up && repChamp()) { const g = G(); (g.ramotChamp || (g.ramotChamp = {}))[PK.key] = 1; REP.champNow = true; }
     REP.sc = {}; REP.by = {}; M = REP.real; mission = null;
     save(); log('replay end', m.id, 'stars', stars, 'lv', R.lv, up ? 'UP' : '');
     return up;
   }
   // ── /h151 ──
-  const lvTag = (m) => (((VIS.on && PK.visits) || REP.on) && m && m.lv ? ` · רמה ${'אבג'[(m.lv | 0) - 1] || m.lv}` : '');   // ── h151 ── (the return visits too) ── /h151 ──
+  const lvTag = (m) => (((VIS.on && PK.visits) || REP.on) && m && m.lv ? ` · רמה ${'אבג'[(m.lv | 0) - 1] || m.lv}` + (REP.on && m.k ? ` · ${repNext(m.k)}` : '') : '');   // ── h151 ── (the return visits too) ── /h151 ──
   const mkAt = (sp) => ({ x: sp.mx != null ? sp.mx : sp.x, z: sp.mz != null ? sp.mz : sp.z });
   function openList() {
+    if (REP.on && REP.kinds.length && REP.kinds.every((k) => REP.done.has(k))) {   // rule 67 (ChatGPT 3.12): every minigame once per visit; then the visit ends
+      OPEN = []; props().markers([]);
+      if (!REP.ending) { REP.ending = true; try { const J = o.juice && o.juice(); if (J && J.big) J.big('course', { title: 'הביקור הושלם!', sub: `${PK.name || ''} · חוזרים לבנייה` }); } catch (e) { /* */ } log('replay visit done'); setTimeout(() => { try { if (o.replayEnd) o.replayEnd(); } catch (e) { /* */ } }, 2200); }
+      return;
+    }
     if (REP.on) { OPEN = repOpen(); props().markers(OPEN.map((q) => mkAt(q.sp))); return; }   // ── h151 ── ── /h151 ──
     OPEN = M.open().map((m) => { if (m.free && ACTS.__ensure) { try { ACTS.__ensure(m, X); } catch (e) { /* */ } } return { m, sp: standOf(m) }; }).filter((q) => q.sp);
     // ── h116 ── the stakes: every plan work, and the six free works nearest him (the free ones are many: rock cells, quarters) ── /h116 ──
@@ -1023,7 +1043,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (S0.crowd) S0.crowd.setEnabled(true); } catch (e) { /* */ }   // ── h118 ── ── /h118 ── ── b131 ── (after the film) ── /b131 ──
     if (res.film && typeof res.film.after === 'function') { try { res.film.after(); } catch (e) { console.warn('[h109] film after', e && e.message); } }
     if (KOH.off) X.kohen(true);   // ── h129 ── ── /h129 ──   // ── h129 ── (closing round: what an act left standing for its film — the court seated, the Levite in the door — goes when the film ends) ── /h129 ──
-    if (repUp) { try { if (J && J.big) J.big('course', { title: `עלית לרמה ${'אבג'[repRec(m.k).lv - 1]}!`, sub: (ACTS[m.k] && ACTS[m.k].title) || '' }); } catch (e) { /* */ } }   // ── h151 ── ── /h151 ──
+    if (repUp) { try { if (J && J.big) J.big('course', REP.champNow ? { title: 'חותם שלמות!', sub: `${PK.name || ''} · כל המשחקונים ברמה ג` } : { title: `עלית לרמה ${'אבג'[repRec(m.k).lv - 1]}!`, sub: (ACTS[m.k] && ACTS[m.k].title) || '' }); } catch (e) { /* */ } REP.champNow = false; }   // ── h151 ── ── /h151 ──
     try { if (J && J.flushUps) J.flushUps('עלית רמה בזכות העבודה המדויקת במשחקון', PK.upStrip ? { strip: true } : undefined); }   /* ── h132 ── (P5: a pack may ask for the strip) ── /h132 ── */ catch (e) { /* */ }   // ── h114 ── ── /h114 ──
     document.body.classList.remove('h109-act');
     try { if (view.closeCam) view.closeCam(false, 'h109'); } catch (e) { /* */ }
@@ -1198,7 +1218,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     act: () => act,
     goKind, openList: () => { const L = OPEN.map((q) => ({ id: q.m.id, k: q.m.k, lv: q.m.lv | 0 || 1 })); if (mission && !L.some((q) => q.id === mission.id)) L.unshift({ id: mission.id, k: mission.k, lv: mission.lv | 0 || 1 }); return L; }, phase: () => phase,   // ── b141 ── ── /b141 ──
     // ── h114 ── the top pill: the stage's works done of all (the old world's pill said "מדידה" all through stage 01) ── /h114 ──
-    pill: () => { if (!FREE() || !started) return ''; if (REP.on) return `<span class="gm-k">חוזרים</span><span><b>${PK.name || ''}</b> <span class="gm-sub">· הרמה הבאה בכל משחקון</span></span>`;   /* ── h151 ── ── /h151 ── */ const [n, of] = PK.count ? PK.count(M) : [M.st.done.length, PLAN.length]; return `<span class="gm-k">המטרה</span><span><b>${PK.name || 'שיטוח ההר'}</b> <span class="gm-sub">· ${n} מתוך ${of} עבודות</span></span>`; },   // ── h120 ── (PK.count: the pack's own n of m) ── /h120 ──
+    pill: () => { if (!FREE() || !started) return ''; if (REP.on) return `<span class="gm-k">חוזרים</span><span><b>${PK.name || ''}</b> <span class="gm-sub">· ${REP.done.size} מתוך ${REP.kinds.length} משחקונים בביקור</span></span>`;   /* ── h151 ── ── /h151 ── */ const [n, of] = PK.count ? PK.count(M) : [M.st.done.length, PLAN.length]; return `<span class="gm-k">המטרה</span><span><b>${PK.name || 'שיטוח ההר'}</b> <span class="gm-sub">· ${n} מתוך ${of} עבודות</span></span>`; },   // ── h120 ── (PK.count: the pack's own n of m) ── /h120 ──
     X,
     // ── h120 ── a finished stage drawn as he built it after a reload (the pack's rest(X, M)): the save read, no UI, no film, no crews ── /h120 ──
     rest: () => { if (started || !PK.rest) return false; const g = G(); if (!g || !g[PK.key]) return false; const m = PK.create(g[PK.key]); if (!m.finished || !m.finished()) return false; M = m; try { PK.rest(X, M); } catch (e) { console.warn('[h109] rest', e && e.message); return false; } return true; },
@@ -1242,7 +1262,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
       const g = G(); if (!g || !g[PK.key]) return false;
       const real = PK.create(g[PK.key]); if (!real.finished || !real.finished()) return false;
       if (REP.on && started) return true;
-      M = real; REP.on = true; REP.real = real; REP.sc = {}; REP.by = {}; REP.kinds = repKinds();
+      M = real; REP.on = true; REP.real = real; REP.sc = {}; REP.by = {}; REP.kinds = repKinds(); REP.done = new Set(); REP.ending = false;
       closing = true; started = true; phase = 'walk'; tPhase = 0; act = null; mission = null;
       { const h = heroAt(); VIS.from = h && Number.isFinite(h.x) ? { x: h.x, z: h.z } : null; }
       uiMount(); chipSync(false);
@@ -1253,6 +1273,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
       try { if (PK.rest) PK.rest(X, M); } catch (e) { /* */ }
       syncMount(true);
       openMission();
+      // rule 67 (ChatGPT 3.12): a wide look over the whole Mount as the visit opens (the one world), then the camera comes back to him
+      try { const tw = wlTw(); if (tw) { const CO = { el: 0.95, d: 150, az: 0.75, ox: 0, oz: 0, oy: 0, rep151: true }; tw.camOver = CO; setTimeout(() => { try { if (tw.camOver === CO) tw.camOver = null; } catch (e) { /* */ } }, 2600); } } catch (e) { /* */ }
       log('replays', OPEN.map((q) => q.m.id).join(','));
       return true;
     },

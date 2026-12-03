@@ -1,8 +1,8 @@
 # בית המדרש — דוח תוכן (נוצר אוטומטית)
 
-קבצים: tochen-sevev-1.json, tochen-sevev-2.json, tochen-sevev-3.json. קבוצות הגל: 1, 2, 4, 5, 7, 9, 10, 11, 12.
+קבצים: tochen-menachot-avoda.json, tochen-sevev-1.json, tochen-sevev-2.json, tochen-sevev-3.json. קבוצות הגל: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12.
 
-במאגר הפעיל: 376 פריטים, 460 שאלות, 10 שרשראות, 19 משימות מפה. שגיאות: 0. אזהרות: 81 (31 לא מתאימות למשחק, 50 תוכן חסר).
+במאגר הפעיל: 515 פריטים, 637 שאלות, 18 שרשראות, 24 משימות מפה. שגיאות: 0. אזהרות: 111 (39 לא מתאימות למשחק, 72 תוכן חסר).
 
 ## כיסוי לפי משחק
 
@@ -18,6 +18,10 @@
 | 2-2 | 9 | 11 | — | 4/10 ק | 1 שרשרת ✓ | — | — |  | כן | מלאה (2 משחקים) |
 | 2-3 | 11 | 11 | — | — | — | — | 6/10 ק |  | כן | במשחק אחד |
 | 2-4 | 11 | 13 | — | — | — | 10/9 ✓✓ | 1 — |  | כן | במשחק אחד |
+| 3-1 | 11 | 17 | 7/10 ק | — | — | 5/9 ק | 2 — |  | כן | מלאה (2 משחקים) |
+| 3-2 | 15 | 23 | 9/10 ק | — | 2 שרשראות ✓✓ | 3 — | 1 — |  | כן | מלאה (2 משחקים) |
+| 3-3 | 12 | 19 | 1 — | — | — | — | 13/10 ✓✓ |  | כן | במשחק אחד |
+| 3-4 | 16 | 24 | 2 — | — | — | 18/9 ✓✓ | 1 — |  | כן | במשחק אחד |
 | 4-1 | 10 | 12 | 3 — | — | — | 8/9 ק | 1 — | נוצר ✓✓ (3 סעיפים) | כן | מלאה (2 משחקים) |
 | 4-2 | 9 | 14 | 8/10 ק | — | — | 4/9 ק | — | נוצר ✓✓ (10 סעיפים) | כן | מלאה (3 משחקים) |
 | 4-3 | 12 | 19 | 4/10 ק | — | — | 3 — | 7/10 ק | מדרגה 5 (16 סעיפים) | כן | מלאה (2 משחקים) |
@@ -26,10 +30,18 @@
 | 5-2 | 10 | 12 | 6/10 ק | — | — | 6/9 ק | — |  | כן | מלאה (2 משחקים) |
 | 5-3 | 10 | 14 | 1 — | — | 2 שרשראות ✓✓ | 4/9 ק | 3 — |  | כן | מלאה (2 משחקים) |
 | 5-4 | 12 | 16 | 1 — | — | — | 12/9 ✓✓ | 1 — |  | כן | במשחק אחד |
+| 6-1 | 9 | 11 | 5/10 ק | — | 2 שרשראות ✓✓ | 3 — | — |  | כן | מלאה (2 משחקים) |
+| 6-2 | 9 | 10 | — | 4/10 ק | 1 שרשרת ✓ | 1 — | — |  | כן | מלאה (2 משחקים) |
+| 6-3 | 9 | 9 | — | — | 1 שרשרת ✓ | — | 4/10 ק |  | כן | מלאה (2 משחקים) |
+| 6-4 | 13 | 15 | — | — | — | 14/9 ✓✓ | — |  | כן | במשחק אחד |
 | 7-1 | 11 | 14 | — | — | — | 6/9 ק | — |  | כן | במשחק אחד |
 | 7-2 | 10 | 11 | — | — | — | 4/9 ק | — |  | כן | במשחק אחד |
 | 7-3 | 10 | 13 | 2 — | — | 1 שרשרת ✓ | 5/9 ק | — |  | כן | מלאה (2 משחקים) |
 | 7-4 | 12 | 14 | — | — | — | 10/9 ✓✓ | 1 — |  | כן | במשחק אחד |
+| 8-1 | 10 | 11 | 7/10 ק | — | — | 2 — | — |  | כן | במשחק אחד |
+| 8-2 | 13 | 14 | — | 1 — | 2 שרשראות ✓✓ | — | — |  | כן | במשחק אחד |
+| 8-3 | 11 | 12 | 1 — | — | — | — | 9/10 ק |  | כן | במשחק אחד |
+| 8-4 | 11 | 12 | — | — | — | 10/9 ✓✓ | 2 — |  | כן | במשחק אחד |
 | 9-1 | 10 | 11 | 4/10 ק | — | — | 2 — | 1 — |  | כן | במשחק אחד |
 | 9-2 | 10 | 11 | — | 2 — | 2 שרשראות ✓✓ | — | — |  | כן | במשחק אחד |
 | 9-3 | 11 | 14 | — | — | — | — | 10/10 ✓ |  | כן | במשחק אחד |
@@ -50,6 +62,16 @@
 בודק המומים לא בונה על פריטי התוכן: הבהמות נוצרות בכל סיבוב מספר הבדיקה (src/game/midrash/bodek/rules.js), ולכן אין לו סיבוב קצר.
 
 ## אזהרות: תוכן חסר (משחק צריך משהו שעוד אין)
+- q-av-2-04-1: makom without a map task (not in מפת העזרה yet)
+- q-av-2-07-1: makom without a map task (not in מפת העזרה yet)
+- q-av-3-05-1: makom without a map task (not in מפת העזרה yet)
+- q-av-3-09-1: makom without a map task (not in מפת העזרה yet)
+- q-av-4-12-1: makom without a map task (not in מפת העזרה yet)
+- q-mn-2-03-1: makom without a map task (not in מפת העזרה yet)
+- q-mn-2-04-1: makom without a map task (not in מפת העזרה yet)
+- q-mn-2-05-1: makom without a map task (not in מפת העזרה yet)
+- q-mn-2-07-1: makom without a map task (not in מפת העזרה yet)
+- q-mn-2-09-1: makom without a map task (not in מפת העזרה yet)
 - q-mk-1-06-1: makom without a map task (not in מפת העזרה yet)
 - q-mk-1-08-1: makom without a map task (not in מפת העזרה yet)
 - q-mk-2-07-1: makom without a map task (not in מפת העזרה yet)
@@ -100,8 +122,24 @@
 - q-md-2-08-1: makom without a map task (not in מפת העזרה yet)
 - q-md-2-09-1: makom without a map task (not in מפת העזרה yet)
 - q-md-4-04-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-1-07-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-1-08-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-1-08-2: makom without a map task (not in מפת העזרה yet)
+- q-bk-2-02-2: makom without a map task (not in מפת העזרה yet)
+- q-bk-2-03-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-2-04-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-2-05-2: makom without a map task (not in מפת העזרה yet)
+- q-bk-4-16-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-3-15-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-2-17-1: makom without a map task (not in מפת העזרה yet)
+- q-bk-3-03-2: makom without a map task (not in מפת העזרה yet)
+- q-bk-4-10-2: makom without a map task (not in מפת העזרה yet)
 
 ## אזהרות: לא מתאים למשחק (השאלה תקינה, הצורה שלה לא מתאימה)
+- q-av-3-01-1: midot without one number ("שתי מתנות שהן ארבע") → not in בנה במידות yet
+- q-av-3-02-1: midot without one number ("חטאת") → not in בנה במידות yet
+- q-mn-3-01-1: midot without one number ("לוג") → not in בנה במידות yet
+- q-mn-3-10-1: midot without one number ("כשני זיתים") → not in בנה במידות yet
 - q-mk-1-02-1: midot without one number ("500 על 500 אמה") → not in בנה במידות yet
 - q-mk-3-01-1: midot without one number ("135 על 135 אמה") → not in בנה במידות yet
 - q-mk-3-06-1: midot without one number ("שתיים וחצי אמות") → not in בנה במידות yet
@@ -133,3 +171,7 @@
 - q-md-1-12-1: midot without one number ("בעשירי לחודש השביעי") → not in בנה במידות yet
 - q-md-3-03-1: midot without one number ("אחת למעלה ושבע למטה") → not in בנה במידות yet
 - q-md-4-05-1: midot without one number ("אמה") → not in בנה במידות yet
+- q-bk-3-02-2: midot without one number ("כ־3 אצבעות") → not in בנה במידות yet
+- q-bk-3-04-1: midot without one number ("זרת על זרת") → not in בנה במידות yet
+- q-bk-3-12-1: midot without one number ("עד מעל העקב") → not in בנה במידות yet
+- q-bk-4-04-1: midot without one number ("3 על 3 אצבעות") → not in בנה במידות yet

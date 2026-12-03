@@ -8,7 +8,7 @@ import { playNumber } from './num.js';
 export const C = CONTENT;
 export const GROUP_HE = { 1: 'מקומות ומידות המקדש', 2: 'המזבח והכלים', 3: 'בגדי כהונה', 4: 'בעלי החיים ומומיהם', 5: 'סוגי הקרבנות', 6: 'עבודת הקרבן', 7: 'איזהו מקומן', 8: 'מנחות ולחם הפנים', 9: 'התמיד וסדר היום', 10: 'הקטורת', 11: 'מועדים, מוספים ויום הכיפורים', 12: 'הכהונה, המשמרות והממונים', ...C.groups };
 export const LEVEL_HE = { 1: 'יסודות', 2: 'מקום וסדר', 3: 'מספרים ומידות', 4: 'הלכה מדויקת' };
-export const GAME_HE = { shemot: 'שמות', mapa: 'מפת העזרה', seder: 'סדר העבודה', shearim: 'השערים', midot: 'בנה במידות', bodek: 'בודק המומים', tik: 'תיק קרבן', tik2: 'מקום ועבודה' };
+export const GAME_HE = { shemot: 'שמות', mapa: 'מפת העזרה', seder: 'סדר העבודה', shearim: 'השערים', midot: 'בנה במידות', bodek: 'בודק המומים', tik: 'תיק קרבן', tik2: 'מקום ועבודה', tik3: 'עבודת המקדש' };
 export const GAME_OF_TYPE = { zihui: 'shemot', makom: 'mapa', retzef: 'seder', miyun: 'shearim', midot: 'midot' };
 export const WAVE = C.wave;
 
@@ -93,7 +93,9 @@ export const dots = (m, g) => [1, 2, 3, 4].map((l) => { if (!levelInfo(g, l).ope
 export const COMBOS = [
   { id: 'combo-korban', he: 'קרבן', groups: [5, 6, 7], game: 'tik', early: true },
   { id: 'combo-makom', he: 'מקום ועבודה', groups: [1, 2, 9], game: 'tik2' },
-  { id: 'combo-avoda', he: 'עבודת המקדש', groups: [9, 10, 3, 12], game: null },
+  // wave 3: "עבודת המקדש" (tik/avoda.js). Groups 10 and 12 have no level-2 content a game can play yet (their level-2 questions are
+  // single facts, not chains or map tasks), so it opens EARLY on 9 and 3, as practice, like "קרבן" did in wave 2
+  { id: 'combo-avoda', he: 'עבודת המקדש', groups: [9, 10, 3, 12], game: 'tik3', early: true },
 ];
 export function comboState(m, id) {
   const t = COMBOS.find((x) => x.id === id);

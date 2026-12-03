@@ -21,7 +21,7 @@ import { BOOK as BODEK_BOOK } from '../src/game/midrash/bodek/rules.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'content/midrash/source');
-export const WAVE = [1, 2, 4, 5, 7, 9, 10, 11, 12];   // §14 wave 1 groups (1, 2, 9, 10, 12) + wave 2 (4, 5, 7, 11)
+export const WAVE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];   // §14 wave 1 (1, 2, 9, 10, 12) + wave 2 (4, 5, 7, 11) + wave 3 (3, 6, 8): all 12
 export const TYPES = ['zihui', 'makom', 'retzef', 'miyun', 'midot', 'bdika'];
 export const GAME_OF = { zihui: 'shemot', makom: 'mapa', retzef: 'seder', miyun: 'shearim', midot: 'midot', bdika: 'bodek' };
 export const WAVE_GAMES = ['shemot', 'mapa', 'seder', 'shearim', 'midot'];   // wave 2 adds השערים and בנה במידות
@@ -33,7 +33,7 @@ export const MIN = { items: 8, questions: 8, unit: 4 };
 export const ROUND = { shemot: 10, mapa: 10, seder: 1, shearim: 9, midot: 10 };      // §10; a game counts for a level with ≥ unit playable things
 
 export function load(dir = SRC) {
-  const files = fs.readdirSync(dir).filter((f) => /^tochen-sevev-\d+\.json$/.test(f)).sort();
+  const files = fs.readdirSync(dir).filter((f) => /^tochen-(sevev-\d+|menachot-avoda)\.json$/.test(f)).sort();
   const groups = {}, items = [], questions = [];
   for (const f of files) {
     const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));

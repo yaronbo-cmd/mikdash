@@ -15,6 +15,7 @@ import { el, btn, esc } from '../ulam/kit.js';
 import * as BOD from './bodek/index.js';
 import * as TIK from './tik/index.js';
 import * as MAKOM from './tik/makom.js';
+import * as AVODA from './tik/avoda.js';
 import * as D from './data.js';
 import * as RK from './ranks.js';
 import * as HUB from './hub.js';
@@ -24,6 +25,7 @@ import * as MAPA from './games/mapa.js';
 import * as SEDER from './games/seder.js';
 import * as SHEARIM from './games/shearim.js';
 import * as MIDOT from './games/midot.js';
+import * as EIFO from './games/eifo.js';
 import { GAMES_CSS } from './games/common.js';
 import * as TSOFE from './tsofe/index.js';
 const GAMES = { shemot: SHEMOT.run, mapa: MAPA.run, seder: SEDER.run, shearim: SHEARIM.run, midot: MIDOT.run };
@@ -49,7 +51,7 @@ function css() {
 .mh-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}
 .mh-h{display:flex;align-items:center;gap:10px}.mh-ico{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 3px #0003)}
 .mh-note{font-size:12px;opacity:.75;padding:0 16px 10px}
-${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${SHEARIM.SHEARIM_CSS}${MIDOT.MIDOT_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}${TSOFE.TSOFE_CSS}`;
+${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${SHEARIM.SHEARIM_CSS}${MIDOT.MIDOT_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}${TSOFE.TSOFE_CSS}${EIFO.EIFO_CSS}`;
   document.head.appendChild(s);
 }
 function layer() { if (!root) { css(); root = el('div', 'm147'); document.body.appendChild(root); B.hold(true); } return root; }   // (the world's loop waits while we are open: one 3D scene at a time)
@@ -60,12 +62,12 @@ export function open() {
   const R = layer();
   const m = state();
   if (m.rank < 1 && (m.log || []).length) m.rank = 1;
-  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune, tsofe });
+  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune, tsofe, eifo: (mode) => eifo({ mode }) });
 }
 /** the 3D viewer (§4): the tour always; apart + assembly once level 1 of group 2 is "בקיא" */
 export async function tsofe(vessel) {
   const R = layer(); R.innerHTML = '';
-  await TSOFE.run(R, { vessel, canExplode: D.isGood(state(), 2, 1) || globalThis.__M147_ALL === true, sfx, haptic });
+  await TSOFE.run(R, { vessel, canExplode: D.isGood(state(), 2, 1) || globalThis.__M147_ALL === true, canShitot: (state().rank | 0) >= 9 || globalThis.__M147_ALL === true, sfx, haptic });
   open();
 }
 /** the rank-up at the memune (§6) */
@@ -132,7 +134,7 @@ function confirmLocked() { return false; }
 export async function combo(game, extra = {}) {
   const R = layer(); R.innerHTML = '';
   const t = D.COMBOS.find((x) => x.game === game) || D.COMBOS[0];
-  const out = await TIK.run(R, { seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e), rules: game === 'tik2' ? MAKOM : undefined, practice: D.comboState(state(), t.id).practice ? 'תרגול מוקדם · גרסת גל 2 · לא נספר לדרגה' : '' });
+  const out = await TIK.run(R, { seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e), rules: game === 'tik2' ? MAKOM : game === 'tik3' ? AVODA : undefined, practice: D.comboState(state(), t.id).practice ? `תרגול מוקדם · חסר עוד: ${D.comboState(state(), t.id).waitAll.map((g) => D.GROUP_HE[g]).join(', ')} · לא נספר לדרגה` : '' });
   if (!out) return open();
   const right = out.cards.filter((c) => c.firstOk).length, of = out.cards.length;
   const m = state();
@@ -151,8 +153,8 @@ export async function combo(game, extra = {}) {
   if (pts) B.addPoints(pts, 'midrash:' + t.id);
   const grade = M.gradeOf(right, of);
   if (grade === 'perfect') sfx('perfect');
-  const rows = [{ label: 'כרטיסים נכונים בניסיון ראשון', value: `${right} מתוך ${of}` }, { label: practice ? 'תרגול מוקדם' : 'המבחן', value: pass ? (practice ? 'עבר בתרגול · המבחן המלא בגל הבא' : first ? 'עבר! (נרשם)' : 'עבר') : `עוברים ב-${Math.ceil(D.COMBO_PASS * of)} מתוך ${of}`, gold: first && !practice }];
-  if (practice) rows.push({ label: 'לדרגה', value: 'לא נספר: המבחן המלא כולל גם את קבוצה 6' });
+  const rows = [{ label: 'כרטיסים נכונים בניסיון ראשון', value: `${right} מתוך ${of}` }, { label: practice ? 'תרגול מוקדם' : 'המבחן', value: pass ? (practice ? 'עבר בתרגול · המבחן המלא כשכל הקבוצות יהיו פתוחות' : first ? 'עבר! (נרשם)' : 'עבר') : `עוברים ב-${Math.ceil(D.COMBO_PASS * of)} מתוך ${of}`, gold: first && !practice }];
+  if (practice) rows.push({ label: 'לדרגה', value: `לא נספר: המבחן המלא כולל גם את ${D.comboState(m, t.id).waitAll.map((g) => D.GROUP_HE[g] + ' רמה 2').join(' ואת ')}` });
   const call = RK.calling(m);
   if (call && !call.blocked) rows.push({ label: 'הממונה קורא לך', value: call.prep ? 'מבחן מעבר' : RK.RANKS[call.n].he, gold: true });
   const ans = B.summary({ game: 'midrash-' + game, title: practice ? `תרגול מוקדם: ${t.he}` : `מבחן משולב: ${t.he}`, stars: { fail: 0, ok: 1, good: 2, perfect: 3 }[grade], pts, perfect: grade === 'perfect', rows, next: 'שוב', noWork: true, homeLabel: 'לבית המדרש', noNext: true });
@@ -161,6 +163,29 @@ export async function combo(game, extra = {}) {
   if (a === 'again') return combo(game);
   open();
   return { right, of, pass };
+}
+/** wave 3: "איפה אני" (spec §3.2 מפת העזרה רמה 4, GeoGuessr; opens at rank 8). Not a content level: its best is kept in m.tests.eifo
+ *  per mode; it pays 10 for each place right, only above the best already paid for that mode (like the hall: payment on improvement) */
+export async function eifo(extra = {}) {
+  const R = layer(); R.innerHTML = '';
+  const mode = extra.mode || 'look';
+  const out = await EIFO.run(R, { mode, seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e) });
+  if (!out) return open();
+  const right = out.results.filter((r) => r.ok).length, of = out.results.length;
+  const m = state(); m.tests = m.tests || {};
+  const rec = m.tests.eifo || (m.tests.eifo = {});
+  const was = rec[mode] || 0, pts = Math.max(0, right - was) * 10 + (right === of && was < of ? 40 : 0);
+  rec[mode] = Math.max(was, right);
+  B.persist();
+  if (pts) B.addPoints(pts, 'midrash:eifo');
+  const grade = M.gradeOf(right, of);
+  if (grade === 'perfect') sfx('perfect');
+  const rows = [{ label: 'מקומות נכונים', value: `${right} מתוך ${of}` }, { label: 'מצב', value: EIFO.MODES[mode].he }, { label: 'השיא שלך במצב הזה', value: `${rec[mode]} מתוך ${of}`, gold: right > was }];
+  const ans = B.summary({ game: 'midrash-eifo', title: 'איפה אני', stars: { fail: 0, ok: 1, good: 2, perfect: 3 }[grade], pts, perfect: grade === 'perfect', rows, next: 'שוב', noWork: true, homeLabel: 'לבית המדרש', noNext: true });
+  if (!ans) { open(); return { right, of }; }
+  if ((await ans) === 'again') return eifo({ mode });
+  open();
+  return { right, of };
 }
 /** play one round, pay, show the base's summary */
 export async function play(game, lv = 1, extra = {}) {
@@ -181,7 +206,8 @@ export async function play(game, lv = 1, extra = {}) {
     if (!out) return open();
     results = M.tripleResults(out.triples); group = 4;
     solo = D.gamesOf(state(), 4, lv).length < 2;   // wave 2: בודק המומים is one of the level's games in group 4
-  } else return combo(game, extra);
+  } else if (game === 'eifo') return eifo(extra);
+  else return combo(game, extra);
   const m = state();
   const r = M.scoreRound(m, { group, level: lv, game, date: today(), results, solo, small });
   let firstRank = false;
@@ -217,11 +243,13 @@ function fromHash() {
   if (/#midrash-proto(?:$|[#&?])/.test(h)) return openProto();
   const ts = h.match(/#tsofe(?:-([a-z]+))?(?:$|[#&?])/);
   if (ts) return tsofe(ts[1]);
+  const ei = h.match(/#eifo(?:-(move|look|frozen))?(?:$|[#&?])/);
+  if (ei) return eifo({ mode: ei[1] || 'look' });
   const mm = h.match(/#(midrash|bodek|tik)(\d)?(?:$|[#&?])/);
   if (!mm) return;
   if (mm[1] === 'midrash') open();
   else if (mm[1] === 'bodek') play('bodek', Math.max(1, Math.min(4, +(mm[2] || 1))));
-  else combo(mm[2] === '2' ? 'tik2' : 'tik');
+  else combo(mm[2] === '2' ? 'tik2' : mm[2] === '3' ? 'tik3' : 'tik');
 }
 export function mountMidrash(o = {}) {
   if (mounted) { fromHash(); return; }
@@ -233,5 +261,5 @@ export function mountMidrash(o = {}) {
   } catch (e) { /* the base is away: the links still work */ }
   addEventListener('hashchange', fromHash);
   setTimeout(fromHash, 0);
-  window.__MIDRASH = { open, openProto, close, play, combo, review, memune, tsofe, state, model: M, data: D, ranks: RK };
+  window.__MIDRASH = { open, openProto, close, play, combo, eifo, review, memune, tsofe, state, model: M, data: D, ranks: RK };
 }

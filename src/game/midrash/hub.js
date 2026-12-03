@@ -47,7 +47,7 @@ export function draw(R, m, o) {
   const call = RK.calling(m);
   const rk = RK.RANKS[m.rank] || null;
   const h = el('div', 'mx');
-  h.innerHTML = `<div class="mx-top"><h2>בית המדרש</h2><div class="mx-rank">${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 30)}<span>${rk ? esc(rk.he) : 'עוד אין דרגה'}</span></div><div class="mx-purse"></div></div>
+  h.innerHTML = `<div class="mx-top"><h2>בית המדרש</h2><div class="mx-rank">${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 30, (m.rank | 0) >= 9 ? 1 : 0)}<span>${rk ? esc(rk.he) : 'עוד אין דרגה'}</span></div><div class="mx-purse"></div></div>
     <div class="mx-tabs"></div><div class="mx-body"></div>`;
   R.appendChild(h);
   h.querySelector('.mx-top').appendChild(btn('mx-x', '✕', o.close, { sfx: o.sfx, label: 'יציאה' }));
@@ -94,8 +94,16 @@ function play(body, m, o) {
   for (const t of D.COMBOS) {
     const st = D.comboState(m, t.id);
     const best = (m.tests && m.tests[t.id]) || null;
-    const sub = st.open && st.practice ? `תרגול מוקדם · גרסת גל 2 · לא נספר לדרגה${best && best.pBest ? ` · הטוב ביותר ${best.pBest} מתוך ${best.of}` : ''}` : st.open ? (best && best.passed != null || best && best.best ? `הטוב ביותר: ${best.best} מתוך ${best.of}${best.passed != null ? ' · עבר ✓' : ''}` : 'פתוח: תיק עבודה במקדש') : st.wait && !st.miss.length ? `בקרוב: ${esc(st.wait.map((g) => D.GROUP_HE[g]).join(', '))}` : `חסר: רמה 2 ״בקיא״ ב${st.miss.length === 1 ? esc(D.GROUP_HE[st.miss[0]]) : '-' + st.miss.length + ' קבוצות'}`;
+    const sub = st.open && st.practice ? `תרגול מוקדם · חסר עוד: ${esc(st.waitAll.map((g) => D.GROUP_HE[g]).join(', '))} · לא נספר לדרגה${best && best.pBest ? ` · הטוב ביותר ${best.pBest} מתוך ${best.of}` : ''}` : st.open ? (best && best.passed != null || best && best.best ? `הטוב ביותר: ${best.best} מתוך ${best.of}${best.passed != null ? ' · עבר ✓' : ''}` : 'פתוח: תיק עבודה במקדש') : st.wait && !st.miss.length ? `בקרוב: ${esc(st.wait.map((g) => D.GROUP_HE[g]).join(', '))}` : `חסר: רמה 2 ״בקיא״ ב${st.miss.length === 1 ? esc(D.GROUP_HE[st.miss[0]]) : '-' + st.miss.length + ' קבוצות'}`;
     adv.appendChild(btn('mx-a' + (st.open ? '' : ' lock'), `<b>${st.open ? '' : LOCK(14) + ' '}${esc(t.he)}</b><span>${sub}</span>`, () => { if (st.open) o.play(t.game, 0, 0); }, { sfx: o.sfx, id: 'combo-' + t.id, label: st.open ? t.he : `${t.he}: ${sub}` }));
+  }
+  // wave 3 (spec §3.2, §11): "איפה אני" — מפת העזרה רמה 4 (GeoGuessr), from rank 8; three modes like GeoGuessr's
+  {
+    const on = (m.rank | 0) >= 8 || globalThis.__M147_ALL === true, best = (m.tests && m.tests.eifo) || {};
+    const MODES = [['move', 'מותר לזוז'], ['look', 'רק לסובב'], ['frozen', 'תמונה קפואה']];
+    const e = el('div', 'mx-a mx-eifo' + (on ? '' : ' lock'), `<b>${on ? '' : LOCK(14) + ' '}איפה אני</b><span>${on ? 'עומדים בעזרה ומסמנים על המפה איפה' : 'נפתח בדרגה 8, קתיקול'}</span>`);
+    if (on) { const r = el('div', 'mx-emodes'); for (const [k, he] of MODES) r.appendChild(btn('mx-em', `${esc(he)}${best[k] != null ? `<small>שיא ${best[k]}/5</small>` : ''}`, () => o.eifo(k), { sfx: o.sfx, id: 'eifo-' + k })); e.appendChild(r); }
+    adv.appendChild(e);
   }
   main.appendChild(adv);
   body.appendChild(main);
@@ -166,7 +174,7 @@ function ach(body, m, o, call) {
   const n = (m.rank | 0) + 1, nx = RK.RANKS[n];
   const c = nx ? RK.cond(m, n) : null;
   const shield = el('div', 'mx-shield');
-  shield.innerHTML = `<em class="mx-cap">הדרגה שלך</em>${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 96)}<b>${m.rank ? esc(RK.RANKS[m.rank].he) : 'עוד אין דרגה'}</b><small>${m.rank ? 'דרגה ' + m.rank + ' · ' + esc(RK.RANKS[m.rank].src) : ''}</small>
+  shield.innerHTML = `<em class="mx-cap">הדרגה שלך</em>${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 96, (m.rank | 0) >= 9 ? 1 : 0)}<b>${m.rank ? esc(RK.RANKS[m.rank].he) : 'עוד אין דרגה'}</b>${RK.fullTitle(m) ? '<b class="mx-full">כהן גדול — בקיאות מלאה</b>' : ''}<small>${m.rank ? 'דרגה ' + m.rank + ' · ' + esc(RK.RANKS[m.rank].src) : ''}</small>
     ${nx ? `<div class="mx-next"><span>הדרגה הבאה: <b>${esc(nx.he)}</b></span><div class="mx-bar">${c.part ? `<u class="mx-bp" style="width:${Math.min(100, (100 * c.part) / Math.max(1, c.need))}%"></u>` : ''}<i style="width:${Math.min(100, (100 * c.have) / Math.max(1, c.need))}%"></i></div><span>${esc(c.text)} (${c.have}/${c.need}${c.part ? ` · בקיא במשחק אחד: ${c.part}` : ''})</span>${c.part ? '<small class="mx-barl">פס מלא = ״בקיא״ מלא (שני משחקים) · פס מפוספס = ״בקיא במשחק אחד״</small>' : ''}<span>פותחת: ${esc(nx.opens)}</span></div>` : ''}
     <p class="mx-note">${esc(RK.NOTE)}</p>`;
   if (call) shield.appendChild(btn('mx-go', call.blocked ? 'הממונה ממתין לך מחר' : 'לך לממונה בלשכת הגזית', () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx, id: 'memune' }));
@@ -197,6 +205,8 @@ function ach(body, m, o, call) {
 export const HUB_CSS = `
 .mx{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#5A3E22,#24160A);color:#FFF4D8;display:flex;flex-direction:column}
 .mx-top{display:flex;align-items:center;gap:12px;padding:6px 14px}.mx-top h2{margin:0;font-size:21px;font-weight:900}
+.mx-a.mx-eifo{height:auto;min-height:92px;grid-column:1/-1;gap:4px}.mx-eifo>span{white-space:normal}.mx-emodes{display:flex;gap:4px}.mx-em{flex:1;min-height:44px;border-radius:12px;border:0;background:#2F6FB5;color:#fff;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mx-em small{font-size:10.5px;opacity:.85}
+.mx-full{color:#FFD45A;font-size:13px}
 .mx-rank{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:16px;padding:2px 10px 2px 4px;font-weight:800;font-size:14px}
 .mx-purse{margin-inline-start:auto;min-width:120px}
 .mx-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}.mx-x.dark{background:#5A3E2230;color:#5A3E22;margin-inline-start:auto}

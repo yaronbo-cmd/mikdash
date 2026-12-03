@@ -31,6 +31,12 @@ const ALTAR = {
     { id: 'kevesh', he: 'הכבש', item: 'kl-2-02', at: [0, 4.5, 30], ex: [0, 0, 12], make: (T, M) => { const s = new T.Shape(); s.moveTo(0, 0); s.lineTo(32, 0); s.lineTo(0, 9); s.lineTo(0, 0); const g = new T.ExtrudeGeometry(s, { depth: 16, bevelEnabled: false }); const o = new T.Mesh(g, M.stone2); o.rotation.y = -Math.PI / 2; o.position.set(8, 0, 15); return o; } },
     { id: 'nekavim', he: 'שני הנקבים', item: 'kl-2-09', at: [-15.2, 1.6, 14.6], ex: [-10, 0, 12], make: (T, M) => grp(T, cyl(T, M.red, 0.35, 0.35, 0.2, -14.8, 1.05, 14.2, 10), cyl(T, M.red, 0.35, 0.35, 0.2, -14.2, 1.05, 14.8, 10)) },
   ],
+  // wave 3, rank 9: the altar of the first house and of the second (kl-3-12, Middot 3:1, as רבי יוסי): the exiles added 4 amot on the
+  // south and on the west, "כמין גמא" — so the first altar is the same corner in the north-east, 28 on 28 (the model is scaled from it)
+  shitot: [
+    { id: 'b2', he: 'בית שני: 32 על 32', who: 'בני הגולה הוסיפו 4 אמות מדרום וממערב, ״כמין גמא״ (לדעת רבי יוסי)', src: 'משנה מדות ג, א', item: 'kl-3-12' },
+    { id: 'b1', he: 'בית ראשון: 28 על 28', who: 'לדעת רבי יוסי, לפני התוספת של בני הגולה', src: 'משנה מדות ג, א', item: 'kl-3-12', fit: { s: [28 / 32, 1, 28 / 32], t: [2, 0, -2] } },
+  ],
 };
 // המנורה: גובה 18 טפחים (kl-3-05) = 3 אמות; כאן יחידה = טפח / 6 → 18 טפחים = 3. שבעה נרות (kl-1-05), גביעים כפתורים ופרחים (kl-3-06),
 // הנר האמצעי פונה לקודש הקודשים (kl-4-09), ולפניה אבן ובה שלוש מעלות (kl-2-08). צורת הקנים: המחשה (ישרים באלכסון, כמו בעולם).
@@ -45,6 +51,14 @@ const MEN = (() => {
       { id: 'maaravi', he: 'הנר המערבי', item: 'kl-4-09', at: [0, 3.3, 0], ex: [0, 1.4, 0], make: (T, M) => cyl(T, M.fire, 0, 0.06, 0.2, 0, H + 0.1, 0, 6) },
       { id: 'gviim', he: 'גביעים, כפתורים ופרחים', item: 'kl-3-06', at: [0.1, 0.8, 0.12], ex: [0, 0, -1.2], make: (T, M) => grp(T, ...[0.6, 0.85, 1.25, 1.5, 1.75, 2.2].flatMap((y, i) => [i % 2 ? new T.Mesh(new T.SphereGeometry(0.1, 10, 8), M.gold) : new T.Mesh(new T.ConeGeometry(0.11, 0.16, 10), M.gold)].map((o) => { o.position.set(0, y, 0); if (!(i % 2)) o.rotation.x = Math.PI; return o; }))) },
       { id: 'even', he: 'האבן ושלוש המעלות', item: 'kl-2-08', at: [0, 0.35, 0.9], ex: [0, 0, 1.6], make: (T, M) => grp(T, box(T, M.stone, 0.9, 0.12, 0.3, 0, 0, 0.95), box(T, M.stone, 0.9, 0.24, 0.3, 0, 0, 0.75), box(T, M.stone, 0.9, 0.36, 0.3, 0, 0, 0.55)) },
+    ],
+    // wave 3, rank 9 (spec §4: "קני המנורה: אלכסון ישר … או מעוגלים"). The straight line is Rashi's words (checked on the text,
+    // Sefaria export, 3.12.2026); the round arms are a FIND only (the relief on the Arch of Titus) — shown as a find, never as the
+    // binding shape, and the base of that relief is never shown (house rule in content/vessels.json)
+    shitot: [
+      { id: 'rashi', he: 'קנים ישרים באלכסון', who: 'רש״י: ״לכאן ולכאן באלכסון, נמשכים ועולין עד כנגד גבהה של מנורה שהוא קנה האמצעי״', src: 'רש״י שמות כה, לב' },
+      { id: 'titus', he: 'קנים מעוגלים', who: 'ממצא: התבליט בקשת טיטוס ברומא. ממצא בלבד, לא צורה מחייבת', src: 'ממצא ארכיאולוגי (לא מקור הלכתי)', find: 1, parts: {
+        kanim: (T, M) => grp(T, ...arms.map((w) => { const o = new T.Mesh(new T.TorusGeometry(w, 0.045, 8, 28, Math.PI), M.gold); o.rotation.z = Math.PI; o.position.set(0, H, 0); return o; })) } },
     ],
   };
 })();
@@ -74,6 +88,13 @@ const TABLE = {
   parts: [
     { id: 'tavla', he: 'השולחן', item: 'kl-4-06', at: [1, 1.05, 0.5], ex: [0, 0.8, 0], make: (T, M) => box(T, M.gold, 2, 0.1, 1, 0, 0.9, 0) },
     { id: 'raglaim', he: 'מקומו בצפון', item: 'kl-2-01', illus: 1, at: [0.9, 0.5, 0.45], ex: [0, 0, 0], make: (T, M) => grp(T, ...[[-0.9, -0.42], [0.9, -0.42], [-0.9, 0.42], [0.9, 0.42]].map(([x, z]) => box(T, M.gold, 0.1, 0.9, 0.1, x, 0, z))) },
+  ],
+  // wave 3, rank 9 (spec §4 "מחלוקות"): two shapes, each with its source; we show, we do not decide (kl-4-06)
+  shitot: [
+    { id: 'rm', he: '12 על 6 טפחים', who: 'רבי מאיר, וכך פסק הרמב״ם', src: 'משנה מנחות יא, ה; רמב״ם בית הבחירה ג, יב', item: 'kl-4-06' },
+    { id: 'ry', he: '10 על 5 טפחים', who: 'רבי יהודה', src: 'משנה מנחות יא, ה', item: 'kl-4-06', parts: {
+      tavla: (T, M) => box(T, M.gold, 10 / 6, 0.1, 5 / 6, 0, 0.9, 0),
+      raglaim: (T, M) => grp(T, ...[[-0.75, -0.34], [0.75, -0.34], [-0.75, 0.34], [0.75, 0.34]].map(([x, z]) => box(T, M.gold, 0.1, 0.9, 0.1, x, 0, z))) } },
   ],
 };
 export const VESSELS = [ALTAR, MEN, KIYOR, ZAHAV, TABLE];

@@ -2,7 +2,8 @@
  * labelled hotspots, the camera flies to a hotspot), Sketchfab Annotations (a numbered tour, "הבא"), Assemble with Care (the parts
  * apart in the air, then drag each back; a part in its place clicks in; no penalty).
  *   modes: סיור (open from the start) · מבט מפורק והרכבה (open when level 1 of the vessel's group is "בקיא", §4 / §11)
- *   run(root, { vessel?, canExplode, sfx, haptic }) → Promise<void> (on exit)
+ *   run(root, { vessel?, canExplode, canShitot, sfx, haptic }) → Promise<void> (on exit)
+ *   wave 3: שיטות (from rank 9, §4): a vessel with two sourced shapes (vessels.js shitot) shows both, side by side in turn; we do not decide
  * Touch: drag = turn around it, two fingers / wheel = zoom, double tap = the first view.
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as THREE from 'three';
@@ -29,6 +30,8 @@ export const TSOFE_CSS = `
 .mv-card h4{margin:0 0 4px;font-size:17px}.mv-card small{display:block;color:#7A5A30;font-size:13px;font-weight:700}.mv-note{font-size:13.5px;margin-top:5px;background:#E9F3FF;border-radius:8px;padding:4px 8px}.mv-ill{font-size:13px;margin-top:5px;color:#8A1E10;font-weight:800}.mv-card em{display:block;font-style:normal;font-size:13.5px;background:#F3E6C8;border-radius:8px;padding:4px 8px;margin-top:6px}
 .mv-row{display:flex;gap:6px;margin-top:8px}.mv-go{flex:1;min-height:44px;border-radius:22px;border:0;font:inherit;font-weight:900;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mv-go.sec{background:#E9DDBF;box-shadow:0 3px 0 #B89A60}
+.mv-shrow{display:flex;gap:6px;margin-top:8px}.mv-sh{flex:1;min-height:48px;border-radius:14px;border:2px solid #C9A86A;background:#FFF;font:inherit;font-size:14px;color:#3E2A16}.mv-sh.on{background:#2F6FB5;border-color:#2F6FB5;color:#fff}
+.mv-shw{margin-top:8px;background:#F3E6C8;border-radius:10px;padding:6px 8px;font-size:14px}.mv-shw.find{background:#FFE6DA;border:2px dashed #C8501E}.mv-shw small{margin-top:3px}
 .mv-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#2E2014cc;color:#FFF4D8;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
 `;
 
@@ -62,7 +65,8 @@ export function run(root, o = {}) {
     root3 = new THREE.Group(); scene.add(root3);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(v.fit * 1.1, 48), new THREE.MeshStandardMaterial({ color: 0xe6d6b4, roughness: 0.95 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; root3.add(floor);
-    parts = v.parts.map((p, i) => { const obj = p.make(THREE, M); const g = new THREE.Group(); g.add(obj); root3.add(g); g.userData.k = i; return { p, g, off: 0, offWant: 0, drag: null, placed: true, item: D.item(p.item) }; });
+    parts = v.parts.map((p, i) => { const obj = p.make(THREE, M); const g = new THREE.Group(); g.add(obj); root3.add(g); g.userData.k = i; return { p, g, obj, off: 0, offWant: 0, drag: null, placed: true, item: D.item(p.item) }; });
+    sh = 0;
     home = { th: v.front ? 0.3 : 0.8, ph: v.front ? 0.2 : 0.42, dist: v.fit * 2.3 }; Object.assign(want, home); Object.assign(cam, home);
     tWant.set(...v.look); target.copy(tWant);
     cur = -1; seen.clear(); card.hidden = true;
@@ -76,10 +80,32 @@ export function run(root, o = {}) {
     const md = $('.mv-modes'); md.innerHTML = '';
     md.appendChild(btn('mv-mb' + (mode === 'tour' ? ' on' : ''), 'סיור', () => setMode('tour'), { sfx, id: 'm-tour' }));
     md.appendChild(btn('mv-mb' + (mode === 'apart' ? ' on' : '') + (o.canExplode ? '' : ' lock'), (o.canExplode ? '' : '🔒 ') + 'מפורק והרכבה', () => { if (o.canExplode) setMode('apart'); else { hint.textContent = 'נפתח כשרמה 1 של ״המזבח והכלים״ בקיא'; sfx('no'); } }, { sfx, id: 'm-apart' }));
+    // wave 3, spec §4/§11: "שיטות" (from rank 9) on a vessel that has two sourced shapes
+    if (V.shitot) md.appendChild(btn('mv-mb' + (mode === 'shitot' ? ' on' : '') + (o.canShitot ? '' : ' lock'), (o.canShitot ? '' : '🔒 ') + 'שיטות', () => { if (o.canShitot) setMode('shitot'); else { hint.textContent = 'נפתח בדרגה 9, סגן הכהנים'; sfx('no'); } }, { sfx, id: 'm-shitot' }));
     md.appendChild(btn('mv-x', '✕', () => quit(), { sfx, label: 'יציאה' }));
   }
+  /** wave 3: show shape k of the vessel's shitot (parts it replaces are rebuilt; a "fit" scales the whole vessel from a corner) */
+  let sh = 0;
+  function shita(k) {
+    sh = k; const S = V.shitot[k];
+    for (const P of parts) {
+      P.g.remove(P.obj);
+      const mk = (S.parts && S.parts[P.p.id]) || P.p.make, obj = mk(THREE, M);
+      if (S.fit) { const w = new THREE.Group(); w.scale.set(...S.fit.s); w.position.set(...S.fit.t); w.add(obj); P.obj = w; P.at = P.p.at.map((x, i) => x * S.fit.s[i] + S.fit.t[i]); } else { P.obj = obj; P.at = null; }
+      P.g.add(P.obj);
+    }
+    card.hidden = false;
+    card.innerHTML = `<h4>שיטות: ${esc(V.he)}</h4><div class="mv-note">שתי צורות, ולכל אחת המקור שלה. לא מכריעים, מציגים.</div>`;
+    const row = el('div', 'mv-shrow');
+    V.shitot.forEach((x, i) => row.appendChild(btn('mv-sh' + (i === k ? ' on' : ''), `<b>${esc(x.he)}</b>`, () => { shita(i); sfx('ui'); }, { sfx, id: 'sh-' + x.id })));
+    card.appendChild(row);
+    card.insertAdjacentHTML('beforeend', `<div class="mv-shw${S.find ? ' find' : ''}"><b>${S.find ? 'ממצא' : 'שיטה'}: ${esc(S.he)}</b><div>${esc(S.who)}</div><small>${esc(S.src)}</small></div>`);
+    hint.textContent = S.find ? 'ממצא, לא צורה מחייבת · גרור לסיבוב' : 'גרור לסיבוב · גע בשיטה השנייה כדי להשוות';
+  }
   function setMode(m) {
+    if (mode === 'shitot' && m !== 'shitot' && sh) shita(0);
     mode = m; card.hidden = true;
+    if (m === 'shitot') { for (const P of parts) { P.offWant = 0; P.placed = true; P.lab.hidden = true; P.dot.hidden = true; } want.dist = home.dist; tWant.set(...V.look); drawTop(); shita(sh); return; }
     for (const P of parts) { const moves = P.p.ex.some((x) => x !== 0); P.offWant = m === 'apart' && moves ? 1 : 0; P.placed = m !== 'apart' || !moves; P.lab.hidden = m !== 'apart' || !moves; P.dot.hidden = m === 'apart'; }
     hint.textContent = m === 'tour' ? 'גע במספר כדי ללמוד את החלק · גרור לסיבוב, צבוט לזום' : 'גרור כל חלק בחזרה למקומו (חלק עם תווית). אין עונש.';
     // apart: the parts fly up and out, so the camera backs off and looks a little higher
@@ -148,7 +174,7 @@ export function run(root, o = {}) {
     try { fx.rays(true); const r = stage.getBoundingClientRect(); fx.burst(r.width / 2, r.height / 2, { n: 50, v: 8 }); await sleep(1400); fx.rays(false); } catch (e) { /* */ }
   }
   const v3 = new THREE.Vector3();
-  function partPos(P, off) { return v3.set(P.p.at[0] + P.p.ex[0] * off, P.p.at[1] + P.p.ex[1] * off, P.p.at[2] + P.p.ex[2] * off); }
+  function partPos(P, off) { const a = P.at || P.p.at; return v3.set(a[0] + P.p.ex[0] * off, a[1] + P.p.ex[1] * off, a[2] + P.p.ex[2] * off); }
   function screenOf(P, off) { partPos(P, off).project(camera); return [(v3.x * 0.5 + 0.5) * W, (-v3.y * 0.5 + 0.5) * H]; }
   let raf = 0, t0 = performance.now(), alive = true;
   function frame() {
@@ -188,7 +214,7 @@ export function run(root, o = {}) {
   let resolve;
   const out = new Promise((r) => { resolve = r; });
   function quit() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); try { fx && fx.destroy(); renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* */ } scr.remove(); resolve(); }
-  try { globalThis.__M147W_TSOFE = { get parts() { return parts; }, show, setMode, load, VESSELS, screenOf: (i, off) => screenOf(parts[i], off) }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_TSOFE = { get parts() { return parts; }, show, setMode, load, shita, VESSELS, screenOf: (i, off) => screenOf(parts[i], off) }; } catch (e) { /* robots */ }
   load(VESSELS.find((v) => v.id === o.vessel) || VESSELS[0]);
   frame();
   return out;

@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as AV from '../src/game/midrash/tik/avoda.js';
+import * as TK from '../src/game/midrash/tik/rules.js';
+import { CONTENT } from '../src/game/midrash/content.js';
+
+const ITEMS = new Set(CONTENT.items.map((i) => i.id));
+test('עבודת המקדש: every scene leads to exactly one service', () => {
+  for (const s of AV.SCENES) assert.deepEqual(AV.candidates(s.c), [s.a], `${s.a}: ${s.c.join(',')} → ${AV.candidates(s.c).join(',')}`);
+});
+test('עבודת המקדש: every clue of a scene is TRUE for its answer (never unknown)', () => {
+  for (const s of AV.SCENES) for (const id of s.c) assert.equal(AV.fits(s.a, id), true, `${s.a} ${id}`);
+});
+test('עבודת המקדש: no clue settles a scene alone', () => {
+  for (const s of AV.SCENES) for (const id of s.c) assert.ok(AV.candidates([id]).length > 1, `${s.a}: ${id} alone`);
+});
+test('עבודת המקדש: every clue stands on a verified item in the pool', () => {
+  for (const [id, c] of Object.entries(AV.CLUE)) assert.ok(ITEMS.has(c[4]), `${id} → ${c[4]}`);
+});
+test('עבודת המקדש: every service has a scene, and a round is 6 different services', () => {
+  for (const n of AV.NAMES) assert.ok(AV.SCENES.some((s) => s.a === n), n);
+  for (let s = 1; s < 60; s++) { const r = AV.makeRound(s); assert.equal(r.length, 6); assert.equal(new Set(r.map((x) => x.a)).size, 6); }
+});
+test('עבודת המקדש: each wrong word in any blank makes the card wrong; every right word is in the bank', () => {
+  const B = AV.bank();
+  for (const a of AV.NAMES) {
+    const right = Object.fromEntries(AV.card(a).map((b) => [b.slot, b.right]));
+    for (const b of AV.card(a)) { assert.ok(B.includes(b.right)); for (const w of B) if (w !== b.right) assert.equal(AV.wrongCount(a, { ...right, [b.slot]: w }), 1); }
+  }
+});
+test('קרבן (wave 3): group 6 joins — the card asks how the blood is given, and חטאת is the one on the four horns', () => {
+  assert.ok(TK.SPEC.slots.includes('dam'));
+  assert.equal(TK.card('חטאת').find((b) => b.slot === 'dam').right, 'בארבע מתנות על ארבע הקרנות');
+  assert.equal(TK.card('עולה').find((b) => b.slot === 'dam').right, 'בשתי מתנות שהן ארבע');
+  assert.ok(TK.SCENES.some((s) => s.a === 'חטאת' && s.c.includes('karet')), 'a חטאת scene says when it is brought');
+});
+test('groups 3, 6 and 8 are in the pool, every level open', () => {
+  for (const g of [3, 6, 8]) for (let l = 1; l <= 4; l++) assert.ok(CONTENT.levels[`${g}-${l}`].open, `${g}-${l}`);
+});
+
+import * as D from '../src/game/midrash/data.js';
+import * as M from '../src/game/midrash/model.js';
+import * as RK from '../src/game/midrash/ranks.js';
+import * as EI from '../src/game/midrash/games/eifo.js';
+const fresh = () => M.norm({});
+test('ranks 9–10: level-4 mastery + "עבודת המקדש"; rank 10 needs 5, 6, 7, 9 among 8 and the Yom Kippur test (90%)', () => {
+  const m = fresh(); m.rank = 8;
+  for (const g of [1, 2, 3, 4, 5, 6]) Object.assign(M.level(m, g, 4), { st: 'baki', one: 0 });
+  assert.equal(RK.cond(m, 9).ok, false);
+  m.tests = { 'combo-avoda': { best: 6, of: 6, passed: 4 } };
+  assert.equal(RK.cond(m, 9).ok, true); assert.equal(RK.rise(m, 9), 9);
+  for (const g of [1, 2, 3, 4, 8, 10, 11, 12]) M.level(m, g, 4).st = 'shalet';
+  assert.equal(RK.cond(m, 10).ok, false, '5, 6, 7, 9 are a must'); assert.match(RK.cond(m, 10).text, /עבודת הקרבן/);
+  for (const g of [5, 6, 7, 9]) M.level(m, g, 4).st = 'shalet';
+  assert.equal(RK.cond(m, 10).ok, true);
+  assert.equal(RK.rise(m, 10), 0, 'no rank 10 before the Yom Kippur test');
+  const d = RK.ykDraw(); assert.ok(d.length >= 6, 'the test has questions: ' + d.length);
+  assert.equal(RK.passOf(10, 10), 9); assert.equal(RK.passOf(10, 7), 7);
+  RK.testDone(m, 10, RK.PASS); assert.equal(RK.rise(m, 10), 10);
+  assert.equal(RK.RANKS[10].garb, 'midrash-garb-zahav');
+});
+test('איפה אני: every place inside the plan, distinct, and a round of 5 different places', () => {
+  for (const L of EI.LOCS) assert.ok(L.x > -215 && L.x < 150 && L.z > -105 && L.z < 105 && L.src, L.id);
+  for (let s = 1; s < 40; s++) { const r = EI.pickRound(s); assert.equal(new Set(r.map((x) => x.id)).size, 5); }
+  assert.equal(EI.distOf({ x: 0, z: 0 }, [3, 4]), 5);
+});
+test('the Yom Kippur draw is only Yom Kippur, only playable games', () => {
+  for (const x of RK.ykDraw()) { assert.ok(['shemot', 'midot', 'seder'].includes(x.game)); const it = D.item(x.u.item); assert.match(it.he + ' ' + (it.more || ''), RK.YK); }
+});

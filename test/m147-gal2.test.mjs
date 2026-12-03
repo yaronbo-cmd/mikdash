@@ -69,8 +69,14 @@ test('combined tests open by content at any rank; "קרבן" early on 5 and 7, "
   assert.equal(D.comboState(m, 'combo-makom').open, true);
   assert.equal(D.comboState(m, 'combo-korban').open, false);
   for (const g of [5, 7]) M.level(m, g, 2).st = 'baki';
-  const k = D.comboState(m, 'combo-korban'); assert.equal(k.open, true);
-  assert.equal(D.comboState(m, 'combo-avoda').open, false); assert.ok(D.comboState(m, 'combo-avoda').wait.includes(3));
+  // wave 3: group 6 is here, so "קרבן" is the full test: it waits for 6 too, and it is no longer practice
+  assert.equal(D.comboState(m, 'combo-korban').open, false); assert.deepEqual(D.comboState(m, 'combo-korban').miss, [6]);
+  M.level(m, 6, 2).st = 'baki';
+  const k = D.comboState(m, 'combo-korban'); assert.equal(k.open, true); assert.equal(k.practice, false);
+  // wave 3: "עבודת המקדש" opens early on 9 and 3 (10 and 12 have no playable level 2 yet), as practice
+  assert.equal(D.comboState(m, 'combo-avoda').open, false); assert.ok(D.comboState(m, 'combo-avoda').miss.includes(3));
+  M.level(m, 3, 2).st = 'baki';
+  const a = D.comboState(m, 'combo-avoda'); assert.equal(a.open, true); assert.equal(a.practice, true); assert.deepEqual(a.waitAll, [10, 12]);
 });
 test('ranks 6–8: level-3 mastery plus the combined test; never skipped', () => {
   const m = fresh(); m.rank = 5;
@@ -80,7 +86,7 @@ test('ranks 6–8: level-3 mastery plus the combined test; never skipped', () =>
   assert.equal(RK.cond(m, 6).ok, true);
   assert.equal(RK.rise(m, 7), 0); assert.equal(RK.rise(m, 6), 6);
   assert.equal(RK.cond(m, 7).ok, false);
-  assert.equal(RK.RANKS.length, 9);
+  assert.equal(RK.RANKS.length, 11);
 });
 test('group 4 has בודק המומים at levels 1–2, and at 3–4 only from rank 5', () => {
   const m = fresh();
@@ -96,11 +102,12 @@ test('review r1: the round sizes agree between the content tool and the game', a
   assert.equal(D.shortRound('midot', 1, 3), false);   // 13 of 10
 });
 
-test('review r1: the early "קרבן" is practice and does not count for rank 6', () => {
-  const st = D.comboState({ levels: {} }, 'combo-korban');
+test('review r1 (wave 3): an early test is practice and does not count for a rank — now "עבודת המקדש" for rank 9', () => {
+  assert.equal(D.comboState({ levels: {} }, 'combo-korban').practice, false);
+  const st = D.comboState({ levels: {} }, 'combo-avoda');
   assert.equal(st.practice, true);
-  const m = { rank: 5, tests: { 'combo-korban': { pPassed: 3, pBest: 9 } }, levels: {} };
-  assert.match(RK.cond(m, 6).text, /לא נספר/); assert.equal(RK.cond(m, 6).ok, false);
+  const m = { rank: 8, tests: { 'combo-avoda': { pPassed: 3, pBest: 6 } }, levels: {} };
+  assert.match(RK.cond(m, 9).text, /לא נספר/); assert.equal(RK.cond(m, 9).ok, false);
 });
 
 test('review r1: בנה במידות level 3 is "פירוק והרכבה" (no cubes in the tray)', () => {

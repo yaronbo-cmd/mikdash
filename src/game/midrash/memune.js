@@ -57,21 +57,21 @@ export async function run(root, o) {
   const c = RK.cond(m, n);
   const call = RK.calling(m) || {};
   const prep = !!call.prep;
-  const lv = n <= 3 ? 1 : 2;
+  const lv = n <= 3 ? 1 : n <= 5 ? 2 : n <= 8 ? 3 : 4;
   const done = R.test && m.tests && m.tests['rank' + n] && m.tests['rank' + n].passed != null;
   const chips = D.WAVE.filter((g) => D.isGood(m, g, lv)).map((g) => `<i class="mm-chip">${esc(D.GROUP_HE[g])}</i>`).join('');
   // round-1 review (Gemini): the report is short: one line of status, the groups as chips, one line of what comes next
   const head = prep ? 'כל הקבוצות הפתוחות ״בקיא״. אפשר כבר לעבור את המבחן.' : n === 2 ? 'שמעתי עליך. בוא, דווח לי.' : 'הגעת. דווח לי מה למדת.';
   const nextLine = prep
     ? `המבחן נרשם לך. את דרגת <b style="display:inline">${esc(R.he)}</b> תקבל כשכל 12 הקבוצות ייפתחו ותהיה בקיא בהן, בלי מבחן שני.`
-    : R.test && !done ? 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.' : '';
+    : R.test && !done ? (n === 10 ? `מבחן יום הכיפורים: ${RK.ykDraw().length} שאלות על עבודת היום, בלי רמזים. עוברים ב-90%.` : 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.') : '';
   const a = await say(`<b>${head}</b><div class="mm-chips">רמה ${lv} ״בקיא״: ${chips}</div>${nextLine ? `<p>${nextLine}</p>` : ''}`,
     [[R.test && !done ? 'אני מוכן למבחן' : 'קבל את הדרגה', 'go'], ['לא עכשיו', 'no', 1]]);
   if (a !== 'go') { scene.remove(); return null; }
   if (R.test && !done) {
     const draw = RK.testDraw(m, n);
     let right = 0, total = 0;
-    for (const game of ['shemot', 'mapa', 'seder']) {
+    for (const game of ['shemot', 'mapa', 'seder', 'midot']) {
       const units = draw.filter((x) => x.game === game).map((x) => x.u);
       if (!units.length) continue;
       scene.innerHTML = '';
@@ -79,13 +79,13 @@ export async function run(root, o) {
       if (!out) { scene.remove(); return null; }
       right += out.results.filter((r) => r.ok).length; total += out.results.length;
     }
-    // the test is 12 on paper; a game may count more cards (a chain): scale to 12 without rounding up
-    const of12 = total ? Math.floor((right * 12) / total) : 0;
-    const pass = RK.testDone(m, n, of12);
+    // the test is 12 on paper; a game may count more cards (a chain): scale to 12 without rounding up. Rank 10 (Yom Kippur): 90% of what was asked
+    const yk = n === 10, of12 = yk ? right : total ? Math.floor((right * 12) / total) : 0, of = yk ? total : 12, need = RK.passOf(n, total);
+    const pass = RK.testDone(m, n, yk ? (right >= need ? RK.PASS : 0) : of12);
     o.persist();
     if (!pass) {
       sfx('no');
-      await say(`<b>עוד לא. ${of12} מתוך 12.</b>צריך 10. כל התרגול והסיבובים ממשיכים כרגיל, והמבחן מחכה לך ביום המשחק הבא.`, [['חזרה לבית המדרש', 'back']]);
+      await say(`<b>עוד לא. ${of12} מתוך ${of}.</b>צריך ${need}. כל התרגול והסיבובים ממשיכים כרגיל, והמבחן מחכה לך ביום המשחק הבא.`, [['חזרה לבית המדרש', 'back']]);
       scene.remove(); return 'fail';
     }
     if (prep) {
@@ -93,7 +93,7 @@ export async function run(root, o) {
       await say(`<b>${of12} מתוך 12. עברת את המבחן!</b><div class="mm-stamp">המבחן נרשם</div><p>הדרגה <b style="display:inline">${esc(R.he)}</b> מחכה לך: היא ניתנת כשכל 12 הקבוצות ״בקיא״ מלא. עוד ${12 - D.WAVE.filter((g) => D.levelInfo(g, 1).open).length} קבוצות מגיעות בגלים הבאים.</p>`, [['חזרה לבית המדרש', 'back']]);
       scene.remove(); return 'prep';
     }
-    await say(`<b>${of12} מתוך 12. עברת!</b>${n === 3 ? 'נמצאת כשר. לבש לבנים (מידות ה, ד: ״שנמצא כשר ותמים, לובש לבנים״).' : 'בוא לטקס.'}`, [['לטקס', 'go']]);
+    await say(`<b>${of12} מתוך ${of}. עברת!</b>${n === 3 ? 'נמצאת כשר. לבש לבנים (מידות ה, ד: ״שנמצא כשר ותמים, לובש לבנים״).' : 'בוא לטקס.'}`, [['לטקס', 'go']]);
   }
   const up = RK.rise(m, n);
   if (!up) { scene.remove(); return null; }
@@ -102,7 +102,7 @@ export async function run(root, o) {
   o.persist();
   // the ceremony: full screen, like "מושלם"
   const cer = el('div', 'mm-cer');
-  cer.innerHTML = `${rankBadge(Math.min(4, n - 1), 150)}<h2>${esc(R.he)}</h2><p>דרגה ${n} · מקור התואר: ${esc(R.src)}</p><p>נפתח: ${esc(R.opens)}</p>${R.garb ? '<p>באוסף: אות ״בגדי לבן״</p>' : ''}<small>${esc(RK.NOTE)}</small>`;
+  cer.innerHTML = `${rankBadge(Math.min(4, n - 1), 150, n >= 9 ? 1 : 0)}<h2>${esc(R.he)}</h2><p>דרגה ${n} · מקור התואר: ${esc(R.src)}</p><p>נפתח: ${esc(R.opens)}</p>${R.garb ? `<p>באוסף: אות ״${esc(RK.GARB_HE[R.garb] || '')}״</p>` : ''}<small>${esc(RK.NOTE)}</small>`;
   scene.appendChild(cer);
   let fx = null; try { fx = fxLayer(cer); fx.rays(true); } catch (e) { /* */ }
   sfx('perfect'); o.haptic && o.haptic(60);

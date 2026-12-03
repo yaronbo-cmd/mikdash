@@ -1,4 +1,4 @@
-/* ── m147 גל 1–2 ── midrash/ranks.js — דרגות הכהונה 1–8 (spec §6; wave 1: 1–5, wave 2: 6–8). Pure: the conditions, the passage test's draw, the rank-up.
+/* ── m147 גל 1–3 ── midrash/ranks.js — דרגות הכהונה 1–10 (spec §6; wave 1: 1–5, wave 2: 6–8, wave 3: 9–10). Pure: the conditions, the passage test's draw, the rank-up.
  * Structure of Pokémon Legends: Arceus: when the condition holds, "הממונה קורא לך"; the child goes to the memune in לשכת הגזית
  * (מידות ה, ד), reports (sees the mastery), passes the passage test where the rank has one, and receives the rank in a ceremony.
  * WAVE 1 (after review round 1): the conditions stay the spec's ("בכל 12" = 12). Only 5 groups are open, so ranks 3–5 wait for the
@@ -18,7 +18,13 @@ export const RANKS = [
   { n: 6, he: 'גזבר', src: 'משנה שקלים ה, ב', opens: 'מבחנים משולבים ברמה 3 (זירות עם פרטי מידות ומספרים)', combo: 'combo-korban' },
   { n: 7, he: 'אמרכל', src: 'משנה שקלים ה, ב', opens: '״מפתחות״: ערכים מתקדמים', combo: 'combo-makom' },
   { n: 8, he: 'קתיקול', src: 'רמב״ם כלי המקדש ד, יז', opens: '״איפה אני״ (מפת העזרה, רמה 4)' },
+  // wave 3 (spec §6): ranks 9–10
+  { n: 9, he: 'סגן הכהנים', src: 'משנה אבות ג, ב; משנה יומא ג, ט', opens: 'מחלוקות בצופה: כפתור ״שיטות״', combo: 'combo-avoda' },
+  { n: 10, he: 'כהן גדול', src: 'רמב״ם כלי המקדש ד, יב', opens: 'אות ״בגדי זהב״ באוסף (לא נקנה)', test: 'yk', garb: 'midrash-garb-zahav' },
 ];
+export const GARB_HE = { 'midrash-garb-lavan': 'בגדי לבן', 'midrash-garb-zahav': 'בגדי זהב' };
+/** spec §6: rank 10 needs level 4 "שולט" in 8 groups at least, and these four among them */
+export const R10_MUST = [5, 6, 7, 9];
 export const NOTE = 'דרגות ידע במשחק. התארים מהמקורות; במקדש ניתנו לפי ייחוס ומינוי, לא לפי מבחן.';
 
 const goodAt = (m, l) => D.WAVE.filter((g) => D.isGood(m, g, l));
@@ -50,6 +56,14 @@ export function cond(m, n) {
     return { ok: have >= need && done, have: Math.min(have, need) + (done ? 1 : 0), need: need + 1, text: `רמה 3 ״בקיא״ מלא ב-${need} קבוצות (${Math.min(have, need)}/${need}) ומבחן משולב ״${he(id)}״ (${done ? 'עבר ✓' : practiced(id) ? 'עבר רק בתרגול המוקדם, לא נספר' : 'עוד לא'})` };
   }
   if (n === 8) { const o = openAt(3).length, have = D.WAVE.filter((g) => M.level(m, g, 3).st === 'shalet').length; return { ok: have >= 12, have, need: 12, text: `רמה 3 ״שולט״ בכל 12 הקבוצות${wait(o)}` }; }
+  if (n === 9) {
+    const have = fullAt(m, 4).length, id = RANKS[9].combo, done = combo(id);
+    return { ok: have >= 6 && done, have: Math.min(have, 6) + (done ? 1 : 0), need: 7, text: `רמה 4 ״בקיא״ מלא ב-6 קבוצות (${Math.min(have, 6)}/6) ומבחן משולב ״${he(id)}״ (${done ? 'עבר ✓' : practiced(id) ? 'עבר רק בתרגול המוקדם, לא נספר' : 'עוד לא'})` };
+  }
+  if (n === 10) {
+    const sh = D.WAVE.filter((g) => M.level(m, g, 4).st === 'shalet'), miss = R10_MUST.filter((g) => !sh.includes(g));
+    return { ok: sh.length >= 8 && !miss.length, have: Math.min(sh.length, 8), need: 8, text: `רמה 4 ״שולט״ ב-8 קבוצות לפחות (${Math.min(sh.length, 8)}/8)${miss.length ? `, וחובה גם ${miss.map((g) => D.GROUP_HE[g]).join(', ')}` : ''}, ומבחן יום הכיפורים בלי רמזים (90%)` };
+  }
   return { ok: false, have: 0, need: 1, text: 'בגל הבא' };
 }
 const passed = (m, n) => !!(m.tests && m.tests['rank' + n] && m.tests['rank' + n].passed != null);
@@ -66,6 +80,7 @@ export function calling(m) {
 /** spec §6 the passage test: 12 items in all, spread as evenly as possible over the condition's groups (at least one each), from
  *  the condition's level, in as many different games as the level has (wave 1: the level-1 games), no hints; pass = 10 of 12 */
 export function testDraw(m, n, rnd = Math.random) {
+  if (n === 10) return ykDraw();
   const l = n <= 3 ? 1 : 2;
   const groups = openAt(l);  // wave 1: the groups open now (the test is given early, see cond.prep)
   const per = Object.fromEntries(groups.map((g) => [g, 0]));
@@ -80,6 +95,17 @@ export function testDraw(m, n, rnd = Math.random) {
   return out;
 }
 export const PASS = 10;
+/** wave 3, rank 10 (spec §6): "מבחן יום הכיפורים": every verified question about Yom Kippur that a game can play (group 11, all
+ *  levels: שמות, בנה במידות, and the chains), no hints; pass = 90% */
+export const YK = /כיפור|הכפורים|הכיפורים/;
+export function ykDraw() {
+  const ids = new Set(D.C.items.filter((i) => i.group === 11 && YK.test(i.he + ' ' + (i.more || ''))).map((i) => i.id));
+  const out = [];
+  for (let l = 1; l <= 4; l++) for (const game of ['shemot', 'midot', 'seder']) for (const u of D.unitsOf(game, 11, l)) if (ids.has(u.item)) out.push({ game, u, g: 11, l });
+  return out;
+}
+/** the pass mark of a rank's test, out of the number actually asked */
+export const passOf = (n, total) => (n === 10 ? Math.ceil(0.9 * total) : PASS);
 /** after the test: pass → the rank rises; fail → only the test waits for the next play-day */
 export function testDone(m, n, right) {
   m.tests = m.tests || {};
@@ -94,5 +120,7 @@ export function rise(m, n) {
   if (RANKS[n].test && !passed(m, n)) return 0;
   m.rank = n; return n;
 }
+/** spec §6: all 12 groups, all four levels "שולט" = the extra title "כהן גדול — בקיאות מלאה" */
+export const fullTitle = (m) => (m.rank | 0) >= 10 && D.WAVE.length === 12 && D.WAVE.every((g) => [1, 2, 3, 4].every((l) => M.level(m, g, l).st === 'shalet'));
 /** the badges "ממונה על…" (§6): a group whose four levels are all "שולט" */
 export const memune = (m) => D.WAVE.filter((g) => [1, 2, 3, 4].every((l) => M.level(m, g, l).st === 'shalet'));

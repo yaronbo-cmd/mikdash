@@ -61,6 +61,15 @@ function sheep(lane, z) {
 }
 const fruit = (lane, z, Y) => ({ lane, X: laneX(lane), z, Y });
 const item = (kind, lane, z) => ({ kind, lane, X: laneX(lane), z, Y: 0.8 });
+/** the pieces, for the tests and the hall card (absolute z) */
+export const PIECE = { low, high, cart, ramp, mover, sheep, fruit, item };
+/** a hand-made course (tests): pieces → a course like buildCourse's (sorted, with ids; every fruit its own row) */
+export function labCourse({ obs = [], fruits = [], items = [], marks = [], len = 200 } = {}) {
+  const o = obs.map((x) => ({ ...x, ch: 0 })).sort((a, b) => a.z0 - b.z0), f = fruits.map((x) => ({ ...x, g: 0 })).sort((a, b) => a.z - b.z);
+  const it = items.map((x) => ({ ...x, ch: 0 })).sort((a, b) => a.z - b.z);
+  o.forEach((x, i) => { x.id = i; }); f.forEach((x, i) => { x.id = i; x.gs = f.length; }); it.forEach((x, i) => { x.id = i; });
+  return { len, chunks: [{ id: 'lab', c: 0, k: 1, end: len }], obs: o, fruits: f, items: it, marks, F_total: f.length };
+}
 
 /** one chunk at absolute z c. Returns its obstacles, fruits (each with its row g), items, and `end` (the z its pieces reach) */
 export function placeChunk(id, k, k1, k2, c, ctx = {}) {

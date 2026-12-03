@@ -39,7 +39,7 @@ export function makeRun(def) {
   const endless = !!def.endless || !Number.isFinite(def.len);
   let course, builder = null;
   if (endless) { builder = makeBuilder(def); course = { len: Infinity, chunks: [], obs: [], fruits: [], items: [], marks: [], F_total: 0 }; }
-  else course = courseOf(def);
+  else course = def.course || courseOf(def);   // (def.course: a hand-made course, tests only)
   const R = {
     def, endless, course, bst: builder ? builder.st : null,
     step: 0, simT: 0, d: 0, X: 0, lane: 1, from: 1, back: false, buf: null,
@@ -54,7 +54,7 @@ export function makeRun(def) {
   return R;
 }
 /** the endless course: chunks up to 120 m ahead (§3.12 ח). The builder's state is R.bst only. */
-function grow(R) {
+export function grow(R) {
   if (!R.endless) return;
   const b = makeBuilder(R.def); b.st.c = R.bst.c; b.st.i = R.bst.i; b.st.prev = R.bst.prev; b.st.lastItem = R.bst.lastItem;
   let added = false;

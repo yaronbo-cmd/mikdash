@@ -52,7 +52,36 @@ for (let i = 0; i < BASE0.length; i++) {
 export const BASE = BASE0;
 
 // ── CAL (written by tools/p148-regel-calibrate.mjs --write) ──
-export const CAL = null;
+export const CAL = {
+  seeds: 200,
+  levels: [
+    {n: 1, vmax: 10, gap: 14, count: 10, F: 60, Fsafe: 60, forks: 0, clean: 60, G: 56, P: 57, ok: 1, wG: 0.61, wP: 0.345, bar: 0.85, band: [0.35, 0.65], flag: "P outside the band"},
+    {n: 2, vmax: 10.5, gap: 14, count: 12, F: 66, Fsafe: 66, forks: 0, clean: 66, G: 61, P: 62, ok: 0.96, wG: 0.685, wP: 0.475, bar: 0.85, band: [0.35, 0.65]},
+    {n: 3, vmax: 10.5, gap: 14, count: 13, F: 54, Fsafe: 54, forks: 0, clean: 54, G: 49, P: 50, ok: 1, wG: 0.665, wP: 0.455, bar: 0.85, band: [0.35, 0.65]},
+    {n: 4, vmax: 11, gap: 13, count: 15, F: 57, Fsafe: 57, forks: 0, clean: 57, G: 52, P: 53, ok: 0.925, wG: 0.565, wP: 0.42, bar: 0.85, band: [0.35, 0.65]},
+    {n: 5, vmax: 11, gap: 13, count: 14, F: 72, Fsafe: 72, forks: 0, clean: 72, G: 55, P: 56, ok: 0.985, wG: 0.515, wP: 0.45, bar: 0.85, band: [0.3, 0.55]},
+    {n: 6, vmax: 10, gap: 15, count: 13, F: 83, Fsafe: 53, forks: 3, clean: 83, G: 53, P: 54, ok: 0.855, wG: 0.515, wP: 0.43, bar: 0.85, band: [0.3, 0.55], vmax0: 11.5, gap0: 13},
+    {n: 7, vmax: 12, gap: 12, count: 11, F: 108, Fsafe: 78, forks: 3, clean: 108, G: 51, P: 79, ok: 0.855, wG: 0.545, wP: 0.005, bar: 0.85, band: [0.3, 0.55], flag: "P under 3%"},
+    {n: 8, vmax: 11.5, gap: 12, count: 15, F: 100, Fsafe: 60, forks: 4, clean: 100, G: 62, P: 64, ok: 0.885, wG: 0.53, wP: 0.4, bar: 0.85, band: [0.3, 0.55], vmax0: 12},
+    {n: 9, vmax: 12.5, gap: 12, count: 13, F: 87, Fsafe: 57, forks: 3, clean: 87, G: 57, P: 59, ok: 0.955, wG: 0.5, wP: 0.31, bar: 0.75, band: [0.25, 0.45]},
+    {n: 10, vmax: 13, gap: 12, count: 12, F: 85, Fsafe: 65, forks: 2, clean: 85, G: 50, P: 66, ok: 0.89, wG: 0.56, wP: 0.005, bar: 0.75, band: [0.25, 0.45], flag: "P under 3%"},
+    {n: 11, vmax: 13, gap: 12, count: 13, F: 78, Fsafe: 58, forks: 2, clean: 78, G: 52, P: 59, ok: 0.95, wG: 0.605, wP: 0.135, bar: 0.75, band: [0.25, 0.45], flag: "P outside the band"},
+    {n: 12, vmax: 13.5, gap: 11, count: 16, F: 112, Fsafe: 82, forks: 3, clean: 112, G: 60, P: 83, ok: 0.78, wG: 0.53, wP: 0, bar: 0.75, band: [0.25, 0.45], flag: "P under 3%"},
+    {n: 13, vmax: 12.5, gap: 13, count: 13, F: 90, Fsafe: 60, forks: 3, clean: 90, G: 53, P: 61, ok: 0.755, wG: 0.545, wP: 0.145, bar: 0.75, band: [0.15, 0.35], vmax0: 14, gap0: 11, flag: "P outside the band"},
+    {n: 14, vmax: 14.5, gap: 11, count: 14, F: 104, Fsafe: 84, forks: 2, clean: 104, G: 66, P: 85, ok: 0.885, wG: 0.505, wP: 0.005, bar: 0.75, band: [0.15, 0.35], flag: "P under 3%"},
+    {n: 15, vmax: 14, gap: 11, count: 16, F: 106, Fsafe: 76, forks: 3, clean: 106, G: 69, P: 77, ok: 0.755, wG: 0.535, wP: 0.2, bar: 0.75, band: [0.15, 0.35], vmax0: 15},
+    {n: 16, vmax: 15.5, gap: 10, count: 21, F: 123, Fsafe: 103, forks: 2, clean: 121, G: 95, P: 104, ok: 0.85, wG: 0.51, wP: 0.155, bar: 0.75, band: [0.15, 0.35]},
+    {n: 17, vmax: 16, gap: 10, count: 17, F: 120, Fsafe: 70, forks: 5, clean: 120, G: 75, P: 84, ok: 0.85, wG: 0.515, wP: 0.17, bar: 0.65, band: [0.1, 0.25]},
+    {n: 18, vmax: 15, gap: 12, count: 15, F: 138, Fsafe: 108, forks: 3, clean: 138, G: 56, P: 109, ok: 0.72, wG: 0.505, wP: 0, bar: 0.65, band: [0.1, 0.25], vmax0: 16.5, gap0: 10, flag: "P under 3%"},
+    {n: 19, vmax: 17, gap: 10, count: 17, F: 150, Fsafe: 70, forks: 8, clean: 150, G: 78, P: 90, ok: 0.895, wG: 0.5, wP: 0.17, bar: 0.65, band: [0.1, 0.25]},
+    {n: 20, vmax: 17.5, gap: 10, count: 21, F: 138, Fsafe: 108, forks: 3, clean: 138, G: 89, P: 109, ok: 0.71, wG: 0.51, wP: 0.04, bar: 0.65, band: [0.1, 0.25], flag: "P outside the band"},
+    {n: 21, vmax: 18, gap: 9, count: 26, F: 162, Fsafe: 142, forks: 2, clean: 162, G: 110, P: 143, ok: 0.755, wG: 0.5, wP: 0, bar: 0.65, band: [0.05, 0.15], flag: "P under 3%"},
+    {n: 22, vmax: 17, gap: 10, count: 19, F: 152, Fsafe: 112, forks: 4, clean: 152, G: 74, P: 113, ok: 0.635, wG: 0.5, wP: 0, bar: 0.65, band: [0.05, 0.15], vmax0: 18.5, gap0: 9, flag: "manual: ok under the bar; P under 3%"},
+    {n: 23, vmax: 17.5, gap: 12, count: 28, F: 151, Fsafe: 131, forks: 2, clean: 151, G: 113, P: 132, ok: 0.66, wG: 0.51, wP: 0.035, bar: 0.65, band: [0.05, 0.15], vmax0: 19, gap0: 9, flag: "P outside the band"},
+    {n: 24, vmax: 18.5, gap: 8, count: 31, F: 175, Fsafe: 145, forks: 3, clean: 175, G: 111, P: 146, ok: 0.505, wG: 0.405, wP: 0.005, bar: 0.65, band: [0.05, 0.15], vmax0: 20, flag: "manual: ok under the bar; P under 3%"},
+  ],
+  endless: {T0: 850, targets: [850, 1350, 1850, 2400, 3050], median: 850, min: 75, max: 3742, runs: 30},
+};
 // ── /CAL ──
 
 export const ENDLESS_OPEN_AT = 8;

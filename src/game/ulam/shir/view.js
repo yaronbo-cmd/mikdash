@@ -140,6 +140,7 @@ export function playShir(o) {
       starsGot = 0; combo = 0; finale = null; rewound = false; vignette = 0; verseGlow = 0; lastBeat = -1;
       for (let i = 0; i < 4; i++) { flash[i] = 0; padLit[i] = 0; }
       if (A) A.stopAll();
+      D = delayOf(prefs, A && A.ctx);   // (one correction: the calibration's, else the output latency; read again after a calibration)
       startAt(-0.4);
       phase = 'play'; paused = false; pauseBtn.style.display = '';
       if (muted) banner('בלי צליל: עקבו אחרי האור', { dur: 2600, size: 20, y: 0.3 });
@@ -308,7 +309,7 @@ export function playShir(o) {
       ov.innerHTML = `<div class="sh-card"><h2>${esc(title)}</h2><div class="sh-sub">המנגינה: המחשה</div><p>${esc(goal)}</p>${src}<small>${esc(torches ? TORCHES_SRC : SOURCES[1])}</small>${muted ? '<p><b>בלי צליל: עקבו אחרי האור</b></p>' : ''}<button type="button" class="sh-btn go" data-a="play">נגן ♫</button><button type="button" class="sh-btn out" data-a="quit">חזרה</button></div>`;
     }
     function startPlay() {
-      if (clock === 'audio' && !A) { A = makeAudio({ muted }); if (!A) clock = 'perf'; else A.ctx.onstatechange = () => { if (A && A.ctx.state !== 'running' && !A.ours && phase === 'play' && !paused) pause('audio'); }; }
+      if (clock === 'audio' && !A) { A = makeAudio({ muted }); if (!A) clock = 'perf'; else A.ctx.onstatechange = () => { if (!A) return; const mine = A.ours; if (A.ctx.state !== 'running' && !mine && phase === 'play' && !paused) pause('audio'); }; }
       if (A && A.ctx.state !== 'running') A.ctx.resume().catch(() => {});
       if (clock === 'audio' && !prefs.shirCal && !calOffered) { calOffered = true; calOffer(); return; }
       loadThenRun();

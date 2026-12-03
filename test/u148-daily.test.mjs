@@ -80,7 +80,9 @@ test('(4) every new game\'s 15 tasks differ (also between tiers); five per cell;
     assert.equal(new Set(all.map(([l, q]) => `${l}|${q}`)).size, 15, g);
     for (const [l] of all) assert.ok(Number.isInteger(l) && l >= 1 && l <= 24, `${g} ${l}`);
   }
-  for (const x of T.REPLACED.filter((r) => NEW.includes(r.game))) assert.deepEqual([...T.POOL[x.game][x.tier][x.index]], x.to, JSON.stringify(x));
+  // the last replacement of each cell (a later check run may replace a replacement) is what the POOL holds
+  const lastOf = new Map(); for (const x of T.REPLACED.filter((r) => NEW.includes(r.game))) lastOf.set(`${x.game}|${x.tier}|${x.index}`, x);
+  for (const x of lastOf.values()) assert.deepEqual([...T.POOL[x.game][x.tier][x.index]], x.to, JSON.stringify(x));
   for (const [, line] of SAVED143) for (const part of line.split('/')) {
     const [g, l, q] = part.split('|'); const lv = /^\d+$/.test(l) ? +l : l;
     assert.ok(T.POOL[g].flat().some(([a, b]) => a === lv && b === q), part);

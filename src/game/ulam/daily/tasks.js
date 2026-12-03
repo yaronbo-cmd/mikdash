@@ -75,8 +75,8 @@ export const POOL = Object.freeze({
   ],
   shayara: [
     [t(1, 'ok'), t(2, 'ok'), t(4, 'ok'), t(3, 'ok'), t(6, 'ok')],
-    [t(17, 'good'), t(5, 'perfect'), t(10, 'ok'), t(7, 'perfect'), t(12, 'ok')],
-    [t(13, 'perfect'), t(12, 'good'), t(20, 'good'), t(9, 'perfect'), t(11, 'ok')],
+    [t(17, 'good'), t(5, 'perfect'), t(19, 'ok'), t(7, 'perfect'), t(24, 'ok')],
+    [t(22, 'perfect'), t(21, 'perfect'), t(20, 'good'), t(9, 'perfect'), t(10, 'perfect')],
   ],
 });
 /** the replacements made by the bands check (game, tier, index: from → to, and why) — filled by the check's report */
@@ -130,6 +130,11 @@ export const REPLACED = Object.freeze([
   { game: 'shayara', tier: 2, index: 1, from: [11, 'good'], to: [12, 'good'], rate: [0.03, 0.18] },
   { game: 'shayara', tier: 2, index: 2, from: [14, 'good'], to: [20, 'good'], rate: [0.03, 0.07] },
   { game: 'shayara', tier: 2, index: 4, from: [17, 'ok'], to: [11, 'ok'], rate: [0.77, 0.07] },
+  { game: 'shayara', tier: 1, index: 2, from: [10, 'ok'], to: [19, 'ok'], rate: [0.77, 0.57] },
+  { game: 'shayara', tier: 1, index: 4, from: [12, 'ok'], to: [24, 'ok'], rate: [0.78, 0.57] },
+  { game: 'shayara', tier: 2, index: 0, from: [13, 'perfect'], to: [22, 'perfect'], rate: [0.40, 0.20] },
+  { game: 'shayara', tier: 2, index: 1, from: [12, 'good'], to: [21, 'perfect'], rate: [0.53, 0.22] },
+  { game: 'shayara', tier: 2, index: 4, from: [11, 'ok'], to: [10, 'perfect'], rate: [0.93, 0.23] },
 ]);
 
 /* ── dates ── */

@@ -104,7 +104,7 @@ export const keshetOpen = (done) => done.has(12);
 export function fresh() {
   return {
     v: VERSION, inv: { gevil: 0, gazit: 0, etz: 0, sid: 0, nechoshet: 0 }, cart: {}, paid: {}, backfilled: false,
-    plot: { blocks: [], items: [], decos: [] }, decoInv: {}, models: [null, null, null], recipes: [], dagam: {}, keshet: { paid: false, best: 0 },
+    plot: { blocks: [], items: [], decos: [] }, decoInv: {}, models: [null, null, null], recipes: [], dagam: {}, keshet: { paid: false, best: 0, gaps: {} }, roomLv: {},
     row: false, kohen: null, tut: 0, arrivals: 0, roomDeco: {}, seenOpen: false, lastTier: 'a', seenRecipes: [], tierSeen: 'a',
   };
 }
@@ -117,7 +117,8 @@ export function norm(s) {
   o.models = [0, 1, 2].map((i) => (Array.isArray(s.models) && s.models[i]) || null);
   o.keshet = { ...f.keshet, ...(s.keshet || {}) };
   for (const k of ['recipes', 'seenRecipes']) o[k] = Array.isArray(s[k]) ? s[k] : [];
-  for (const k of ['dagam', 'decoInv', 'roomDeco']) o[k] = { ...(s[k] || {}) };
+  for (const k of ['dagam', 'decoInv', 'roomDeco', 'roomLv']) o[k] = { ...(s[k] || {}) };
+  o.keshet.gaps = { ...((s.keshet && s.keshet.gaps) || {}) };
   return o;
 }
 export function load(store) { try { return norm(JSON.parse(store.getItem(SAVE_KEY) || 'null')); } catch (e) { return fresh(); } }
@@ -189,18 +190,18 @@ export function createBoard(o = {}) {
     if (!B.has(mat)) return 'mat';
     return '';
   };
-  function rawPut(x, y, z, s, r, m) {
+  function rawPut(x, y, z, s, r, m, f) {
     const k = K(x, y, z), c = B.cells.get(k);
-    if (c && ((s === 'lo' && c.s === 'hi') || (s === 'hi' && c.s === 'lo'))) { const lo = s === 'lo' ? m : c.m, hi = s === 'hi' ? m : c.m; B.cells.set(k, { s: 'dbl', r: 0, m: lo, m2: hi }); return { merged: true, prev: c }; }
-    B.cells.set(k, { s, r: r | 0, m }); return { merged: false };
+    if (c && ((s === 'lo' && c.s === 'hi') || (s === 'hi' && c.s === 'lo'))) { const lo = s === 'lo' ? m : c.m, hi = s === 'hi' ? m : c.m; B.cells.set(k, { s: 'dbl', r: 0, m: lo, m2: hi, ...(c.f || f ? { f: c.f || f } : {}) }); return { merged: true, prev: c }; }
+    B.cells.set(k, f ? { s, r: r | 0, m, f } : { s, r: r | 0, m }); return { merged: false };
   }
   function rawDel(x, y, z) { const k = K(x, y, z), c = B.cells.get(k); if (c) B.cells.delete(k); return c; }
   function pushUndo(a) { B.undo.push(a); if (B.undo.length > UNDO_MAX) B.undo.shift(); B.redo.length = 0; B.rev++; }
   /** one block → { ok, why } (−1 from the stock) */
   B.place = (x, y, z, shape, rot, mat, opt = {}) => {
     const w = B.why(x, y, z, shape, mat); if (w) return { ok: false, why: w };
-    const r = rawPut(x, y, z, shape, rot, mat); B.spend(mat);
-    if (!opt.noUndo) pushUndo({ t: 'place', list: [[x, y, z, shape, rot | 0, mat, r.merged ? r.prev : null]] });
+    const r = rawPut(x, y, z, shape, rot, mat, opt.f | 0); B.spend(mat);
+    if (!opt.noUndo) pushUndo({ t: 'place', list: [[x, y, z, shape, rot | 0, mat, r.merged ? r.prev : null, opt.f | 0]] });
     B.rev++; return { ok: true, merged: r.merged };
   };
   /** the cells of a row from (x,y,z) along axis a ∈ 'x' | 'z' | 'y', sign ±1, length n (≤ 12) → [{x,y,z,ok,why}], cut to what the stock pays */
@@ -222,12 +223,47 @@ export function createBoard(o = {}) {
     }
     return out;
   };
+  /** a rectangle (build 149 review): from (x,y,z) n1 cells along a1 (sign s1) × n2 along a2 (s2), each side ≤ 12; a cell leans on the
+   *  ground / a block, or on a cell of the same rectangle that already leans → [{x,y,z,ok,why}] (the stock cuts the last ones: 'mat') */
+  B.rectCells = (x, y, z, a1, s1, n1, a2, s2, n2, shape, mat) => {
+    n1 = Math.max(1, Math.min(ROW_MAX, n1 | 0)); n2 = Math.max(1, Math.min(ROW_MAX, n2 | 0));
+    let left = B.unlimited || (MATS[mat] && MATS[mat].free) ? 1e9 : (B.inv[mat] | 0);
+    const at = (i, j) => [x + (a1 === 'x' ? s1 * i : 0) + (a2 === 'x' ? s2 * j : 0), y + (a1 === 'y' ? s1 * i : 0) + (a2 === 'y' ? s2 * j : 0), z + (a1 === 'z' ? s1 * i : 0) + (a2 === 'z' ? s2 * j : 0)];
+    const list = []; for (let j = 0; j < n2; j++) for (let i = 0; i < n1; i++) { const [cx, cy, cz] = at(i, j); list.push({ x: cx, y: cy, z: cz, ok: false, why: '' }); }
+    const okSet = new Set(); let fresh = 0;
+    for (const c of list) {
+      if (!B.inBoard(c.x, c.y, c.z) || !B.inArea(c.x, c.z)) c.why = 'lock';
+      else if (c.y >= B.h) c.why = 'high';
+      else if (B.cells.has(K(c.x, c.y, c.z)) || B.items.has(K(c.x, c.y, c.z)) || B.decos.has(K(c.x, c.y, c.z))) c.why = 'occupied';
+    }
+    // the cells that lean: from the ground / blocks outward through the rectangle (a few passes are enough for 12 × 12)
+    for (let pass = 0; pass < 24; pass++) {
+      let grew = false;
+      for (const c of list) {
+        if (c.why || c.ok) continue;
+        const nb = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, d]) => okSet.has(K(c.x + a, c.y + b, c.z + d)));
+        if (!(B.supported(c.x, c.y, c.z) || nb)) continue;
+        if (B.cells.size + fresh >= B.max) { c.why = 'full'; continue; }
+        if (left <= 0) { c.why = 'mat'; continue; }
+        c.ok = true; left--; fresh++; okSet.add(K(c.x, c.y, c.z)); grew = true;
+      }
+      if (!grew) break;
+    }
+    for (const c of list) if (!c.ok && !c.why) c.why = 'air';
+    return list;
+  };
   /** the row placed as ONE undo step → number placed */
-  B.placeRow = (cells, shape, rot, mat) => {
+  B.placeRow = (cells, shape, rot, mat, f = 0) => {
     const list = [];
-    for (const c of cells) { if (!c.ok) continue; if (!B.has(mat)) break; rawPut(c.x, c.y, c.z, shape, rot, mat); B.spend(mat); list.push([c.x, c.y, c.z, shape, rot | 0, mat, null]); }
+    for (const c of cells) { if (!c.ok) continue; if (!B.has(mat)) break; const r = rawPut(c.x, c.y, c.z, shape, rot, mat, f | 0); B.spend(mat); list.push([c.x, c.y, c.z, shape, rot | 0, mat, r.merged ? r.prev : null, f | 0]); }
     if (list.length) pushUndo({ t: 'place', list });
     B.rev++; return list.length;
+  };
+  /** the last n steps, all removals, become one step (the erase brush: one ↶ brings the whole stroke back) */
+  B.groupUndo = (n) => {
+    n = Math.min(n | 0, B.undo.length); if (n < 2) return false;
+    const tail = B.undo.slice(-n); if (!tail.every((a) => a.t === 'remove')) return false;
+    B.undo.splice(-n, n, { t: 'remove', list: tail.flatMap((a) => a.list) }); return true;
   };
   /** remove what is in a cell (a block, an item or a decoration) → { ok, what } — everything comes back in full */
   B.remove = (x, y, z, opt = {}) => {
@@ -261,9 +297,9 @@ export function createBoard(o = {}) {
   };
   function apply(a, back) {
     const L = a.list;
-    if (a.t === 'place') for (const [x, y, z, s, r, m, prev] of (back ? [...L].reverse() : L)) {
+    if (a.t === 'place') for (const [x, y, z, s, r, m, prev, f] of (back ? [...L].reverse() : L)) {
       if (back) { rawDel(x, y, z); B.refund(m); if (prev) B.cells.set(K(x, y, z), prev); }
-      else { rawPut(x, y, z, s, r, m); B.spend(m); }
+      else { rawPut(x, y, z, s, r, m, f); B.spend(m); }
     }
     else if (a.t === 'remove') for (const [x, y, z, c] of L) {
       if (back) { B.cells.set(K(x, y, z), c); B.spend(c.m); if (c.s === 'dbl') B.spend(c.m2); }
@@ -293,13 +329,13 @@ export function createBoard(o = {}) {
   B.doRedo = () => { const a = B.redo[B.redo.length - 1]; if (!a || !affordable(a, false)) return false; B.redo.pop(); apply(a, false); B.undo.push(a); B.rev++; return true; };
   /** the packed lists (§9: x, y, z, shape, way, material) */
   B.pack = () => ({
-    blocks: [...B.cells.entries()].map(([k, c]) => [...k.split(',').map(Number), c.s, c.r | 0, c.m, ...(c.m2 ? [c.m2] : [])]),
+    blocks: [...B.cells.entries()].map(([k, c]) => [...k.split(',').map(Number), c.s, c.r | 0, c.m, ...(c.m2 || c.f ? [c.m2 || 0] : []), ...(c.f ? [c.f] : [])]),   // (a finish 1…2 after the second half's slot)
     items: [...B.items.entries()].map(([k, it]) => [...k.split(',').map(Number), it.t, it.r | 0]),
     decos: [...B.decos.entries()].map(([k, d]) => [...k.split(',').map(Number), d.t, d.r | 0]),
   });
   B.unpack = (p) => {
     B.cells.clear(); B.items.clear(); B.decos.clear();
-    for (const b of (p && p.blocks) || []) { const [x, y, z, s, r, m, m2] = b; if (MATS[m]) B.cells.set(K(x, y, z), m2 ? { s, r, m, m2 } : { s, r, m }); }
+    for (const b of (p && p.blocks) || []) { const [x, y, z, s, r, m, m2, f] = b; if (MATS[m]) B.cells.set(K(x, y, z), { s, r, m, ...(m2 && MATS[m2] ? { m2 } : {}), ...(f ? { f: f | 0 } : {}) }); }
     for (const b of (p && p.items) || []) { const [x, y, z, t, r] = b; if (ITEMS[t]) B.items.set(K(x, y, z), { t, r }); }
     for (const b of (p && p.decos) || []) { const [x, y, z, t, r] = b; if (DECOS[t]) B.decos.set(K(x, y, z), { t, r }); }
     B.undo.length = 0; B.redo.length = 0; B.rev++;
@@ -412,6 +448,13 @@ export function findRooms(B, open = RECIPES.map((r) => r.id)) {
 }
 function centreOf(list, y) { let sx = 0, sz = 0; for (const [x, z] of list) { sx += x; sz += z; } return { x: sx / list.length + 0.5, y, z: sz / list.length + 0.5 }; }
 
+/** a room's level (build 149 review, DQB2's room grades): ★ the recipe · ★★ 2 decorations inside · ★★★ 4 → 1…3 */
+export function roomLevel(B, room) {
+  let n = 0; for (const [x, z] of room.cells) if (B.decos.has(`${x},${room.y},${z}`)) n++;
+  return n >= 4 ? 3 : n >= 2 ? 2 : 1;
+}
+export const ROOM_LV_PTS = 10;
+
 /* ───────── the arch (§3.2.4) ───────── */
 /**
  * the arch's frame: two pillars `gap` apart (3…5) and 4 rows over them; stones = [[i, j]] in the plane (i across 0…gap+1, j up 0…3, the
@@ -445,7 +488,7 @@ export function archCheck(fr, stones) {
   }
   const keyIn = at(Math.floor(fr.key.i), fr.key.j) || at(Math.ceil(fr.key.i), fr.key.j);
   const all = S.length >= 5 && S.length <= 9 && reached && S.every((s) => col.get(s) === 'green');
-  return { colors: stones.map((_, n) => col.get(S[n])), reached, keyIn, locked: all && keyIn, count: S.length };
+  return { colors: stones.map((_, n) => col.get(S[n])), reached, keyIn, locked: all && keyIn, count: S.length, chain: chain.map((c) => [c.i, c.j]) };
 }
 /** the keystone cell(s): for an odd width one cell, else two (either may take it) */
 export function keyCells(fr) { return fr.key.i % 1 ? [[Math.floor(fr.key.i), fr.key.j], [Math.ceil(fr.key.i), fr.key.j]] : [[fr.key.i, fr.key.j]]; }
@@ -470,20 +513,26 @@ export const DAGAM = Object.freeze({
 export function checkModel(B, id) {
   const D = DAGAM[id]; if (!D) return { rules: [], stars: 0 };
   const cells = [...B.cells.keys()].map((k) => k.split(',').map(Number));
-  if (!cells.length) return { rules: D.rules.map((r) => ({ ...r, v: r.src ? 'red' : 'grey' })), stars: 0 };
+  if (!cells.length) return { rules: D.rules.map((r) => ({ ...r, v: r.src ? 'red' : 'grey', bad: [], hint: r.src ? 'הלוח ריק: התחילו מבסיס של אבנים' : '' })), stars: 0, pct: 0 };
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
   for (const [x, , z] of cells) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-  const W = x1 - x0 + 1, Dd = z1 - z0 + 1;
-  const col = (x, z) => cells.some(([a, y, b]) => a === x && b === z && y >= 1);   // (a wall: something over the base's first layer)
-  const v = {};
-  v.square = W === Dd && W >= 4 ? 'green' : 'red';
-  let ring = W >= 3 && Dd >= 3; if (ring) { for (let x = x0; x <= x1 && ring; x++) ring = col(x, z0) && col(x, z1); for (let z = z0; z <= z1 && ring; z++) ring = col(x0, z) && col(x1, z); }
-  v.wall = ring ? 'green' : 'red';
-  let flat = true; for (let x = x0 + 1; x < x1 && flat; x++) for (let z = z0 + 1; z < z1 && flat; z++) { const top = cells.filter(([a, , b]) => a === x && b === z).reduce((m, [, y]) => Math.max(m, y), -1); if (top !== 0) flat = false; }
-  v.flat = W >= 3 && Dd >= 3 && flat ? 'green' : 'red';
-  const rules = D.rules.map((r) => ({ ...r, v: r.src ? v[r.id] || 'grey' : 'grey' }));
+  const W = x1 - x0 + 1, Dd = z1 - z0 + 1, has = (x, y, z) => B.cells.has(`${x},${y},${z}`);
+  const v = {}, bad = {}, hint = {};
+  // the square (build 149 review: a real base, not only the bounds): length = width ≥ 4, and the first layer whole under it
+  const holes = []; for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) if (!has(x, 0, z)) holes.push([x, 0, z]);
+  if (W !== Dd || W < 4) { v.square = 'red'; hint.square = W < 4 || Dd < 4 ? 'הבסיס קטן מדי: לפחות 4 על 4' : `אורך ${W} ורוחב ${Dd}: השוו אותם`; const lng = W > Dd ? 'x' : 'z', m = Math.min(W, Dd); bad.square = cells.filter(([x, , z]) => (lng === 'x' ? x - x0 : z - z0) >= m); }
+  else if (holes.length) { v.square = 'red'; hint.square = `יש ${holes.length} חורים בבסיס`; bad.square = holes; }
+  else { v.square = 'green'; bad.square = []; }
+  // the wall all round: on every cell of the base's edge, a stone on the base and one over it (the wall at least 2 high, continuous)
+  const miss = [];
+  if (W >= 3 && Dd >= 3) { for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) if ((x === x0 || x === x1 || z === z0 || z === z1) && !(has(x, 0, z) && has(x, 1, z))) miss.push([x, 1, z]); }
+  v.wall = W >= 3 && Dd >= 3 && !miss.length ? 'green' : 'red'; bad.wall = miss; hint.wall = W < 3 || Dd < 3 ? 'אין עדיין שטח לחומה' : miss.length ? `בחומה חסרות ${miss.length} אבנים (גובה 2 לפחות, מסביב)` : '';
+  // the Mount's top levelled: inside the wall, nothing over the first layer
+  const bumps = cells.filter(([x, y, z]) => x > x0 && x < x1 && z > z0 && z < z1 && y >= 1);
+  v.flat = W >= 3 && Dd >= 3 && !bumps.length ? 'green' : 'red'; bad.flat = bumps; hint.flat = W < 3 || Dd < 3 ? 'אין עדיין שטח בתוך החומה' : bumps.length ? `${bumps.length} אבנים בולטות בתוך ההר` : '';
+  const rules = D.rules.map((r) => ({ ...r, v: r.src ? v[r.id] || 'grey' : 'grey', bad: r.src ? bad[r.id] || [] : [], hint: r.src ? hint[r.id] || '' : 'המקור לא קובע; כל גובה טוב' }));
   const counted = rules.filter((r) => r.v !== 'grey'), ok = counted.filter((r) => r.v === 'green').length, pct = counted.length ? ok / counted.length : 0;
-  const stars = pct >= 1 ? 3 : pct >= 0.75 ? 2 : pct >= 0.5 ? 1 : 0;
+  const stars = pct >= 1 ? 3 : pct >= 0.66 ? 2 : pct >= 0.33 ? 1 : 0;
   return { rules, stars, pct };
 }
 /** the model points: the best kept, only the difference paid (★ 10, ★★ 20, ★★★ 40 in total) */

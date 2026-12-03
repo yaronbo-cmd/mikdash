@@ -145,6 +145,8 @@ export function createCampWorld(o) {
   /* ── the blocks of a board: one InstancedMesh per (material, shape); rebuilt when the board's rev moves ── */
   const boards = new Map();   // key → { grp, meshes: Map, rev, items: Group }
   const dummy = new T.Object3D();
+  // the finishes (🎨, build 149 review, Animal Crossing's customise): the same stone plain, dark, or warm — a tint, no new material
+  const FIN = [new T.Color(1, 1, 1), new T.Color(0.62, 0.6, 0.58), new T.Color(1, 0.84, 0.62)];
   function drawBoard(key, B, org) {
     let D = boards.get(key);
     if (!D) { D = { grp: new T.Group(), meshes: new Map(), rev: -1, items: new T.Group() }; D.grp.add(D.items); root.add(D.grp); boards.set(key, D); }
@@ -155,7 +157,7 @@ export function createCampWorld(o) {
     for (const [k, c] of B.cells) {
       const [x, y, z] = k.split(',').map(Number);
       const parts = c.s === 'dbl' ? [['lo', c.m], ['hi', c.m2]] : [[c.s, c.m]];
-      for (const [s, m] of parts) { const id = `${m}|${s}`; if (!want.has(id)) want.set(id, []); want.get(id).push([x, y, z, c.r | 0]); }
+      for (const [s, m] of parts) { const id = `${m}|${s}`; if (!want.has(id)) want.set(id, []); want.get(id).push([x, y, z, c.r | 0, c.f | 0]); }
     }
     for (const [id, M] of D.meshes) if (!want.has(id)) { M.count = 0; M.visible = false; }
     for (const [id, list] of want) {
@@ -165,10 +167,11 @@ export function createCampWorld(o) {
         const [m, s] = id.split('|');
         M = new T.InstancedMesh(GEO[s] || GEO.full, MAT3[m], Math.max(64, Math.ceil(list.length * 1.5)));
         M.castShadow = true; M.receiveShadow = true; M.frustumCulled = false; D.grp.add(M); D.meshes.set(id, M);
+        for (let i = 0; i < M.instanceMatrix.count; i++) M.setColorAt(i, FIN[0]);
       }
       M.visible = true; M.count = list.length;
-      list.forEach(([x, y, z, r], i) => { dummy.position.set(x + 0.5, y + 0.5, z + 0.5); dummy.rotation.set(0, -r * Math.PI / 2, 0); dummy.updateMatrix(); M.setMatrixAt(i, dummy.matrix); });
-      M.instanceMatrix.needsUpdate = true;
+      list.forEach(([x, y, z, r, f], i) => { dummy.position.set(x + 0.5, y + 0.5, z + 0.5); dummy.rotation.set(0, -r * Math.PI / 2, 0); dummy.updateMatrix(); M.setMatrixAt(i, dummy.matrix); M.setColorAt(i, FIN[f] || FIN[0]); });
+      M.instanceMatrix.needsUpdate = true; if (M.instanceColor) M.instanceColor.needsUpdate = true;
     }
     // items and decorations: small low-poly models (few: rebuilt whole)
     while (D.items.children.length) { const c = D.items.children.pop(); c.traverse((n) => { if (n.geometry) n.geometry.dispose(); }); }
@@ -249,6 +252,20 @@ export function createCampWorld(o) {
     }
   }
 
+  /* ── the blueprint (📐, DQB2's plans on the floor, build 149 review): blue glass where a wall stone goes, a gold square where an item goes ── */
+  const planMat = { wall: new T.MeshBasicMaterial({ color: '#5AB4FF', transparent: true, opacity: 0.28, depthWrite: false }), item: new T.MeshBasicMaterial({ color: '#FFD45A', transparent: true, opacity: 0.55, depthWrite: false, side: T.DoubleSide }) };
+  const planEdge = new T.LineBasicMaterial({ color: '#BFE4FF', transparent: true, opacity: 0.8 });
+  const planGrp = new T.Group(); root.add(planGrp); const planPool = [];
+  const planItemGeo = new T.PlaneGeometry(0.8, 0.8).rotateX(-Math.PI / 2), planEdgeGeo = new T.EdgesGeometry(GEO.full);
+  function showPlan(list) {
+    while (planPool.length < list.length) { const g = new T.Group(); const m = new T.Mesh(GEO.full, planMat.wall), e = new T.LineSegments(planEdgeGeo, planEdge), q = new T.Mesh(planItemGeo, planMat.item); g.add(m, e, q); g.userData = { m, e, q }; g.renderOrder = 4; planGrp.add(g); planPool.push(g); }
+    planPool.forEach((g, i) => {
+      const L = list[i]; g.visible = !!L; if (!L) return;
+      g.userData.m.visible = g.userData.e.visible = !L.item; g.userData.q.visible = !!L.item;
+      g.position.set(L.x, L.y, L.z); g.userData.q.position.y = L.item ? -0.47 : 0; g.scale.setScalar(L.item ? 1 : 0.98);
+    });
+  }
+
   /* ── the scaffold under the kohen (§3.1, only in build mode, never saved) ── */
   const scaf = new T.Group(); scaf.visible = false; root.add(scaf);
   function setScaffold(on, x, y0, z, h) {
@@ -281,8 +298,10 @@ export function createCampWorld(o) {
   const U = C.unload, R0 = { x: C.road.to.x, z: C.road.to.z };
   let cartAnim = null;
   /** play the cart's visit → Promise (resolves when it has unloaded; it then drives off by itself) */
+  const loose = new T.Group(); root.add(loose);   // the crates set down in the bay, waiting for the child's touch (build 149 review)
   function cartVisit(mats) {
     const crates = cart.userData.crates; while (crates.children.length) crates.remove(crates.children[0]);
+    while (loose.children.length) loose.remove(loose.children[0]);
     mats.slice(0, 6).forEach((m, i) => box(0.7, 0.55, 0.7, MAT3[m] || wood, -0.45 + (i % 2) * 0.9, 0.28, -1.1 + Math.floor(i / 2) * 1.0, crates));
     cart.visible = true;
     return new Promise((res) => { cartAnim = { t: 0, res, phase: 'in' }; });
@@ -296,8 +315,18 @@ export function createCampWorld(o) {
       cart.position.set(p.x, p.y, p.z); cart.rotation.y = Math.atan2(-(U.x - R0.x), -(U.z - R0.z)) + Math.PI;
       if (u >= 1) { A.phase = 'unload'; A.t = 0; }
     } else if (A.phase === 'unload') {
-      const crates = cart.userData.crates; crates.children.forEach((c, i) => { c.position.y = 0.28 + Math.max(0, A.t - i * 0.15) * 3; c.visible = c.position.y < 4; });
-      if (A.t > 1.3) { A.phase = 'out'; A.t = 0; if (A.res) { A.res(); A.res = null; } }
+      // the crates come down off the cart onto the bay's floor, one by one, a little bounce each
+      const crates = cart.userData.crates;
+      if (!A.from) {
+        cart.updateMatrixWorld(true); A.from = []; A.to = [];
+        const n = crates.children.length, y0 = streetY(U.x, U.z);
+        crates.children.slice().forEach((c, i) => { const w = new T.Vector3(); c.getWorldPosition(w); A.from.push(w); A.to.push(new T.Vector3(U.x0 + 1 + (U.x1 - U.x0 - 2) * (n > 1 ? i / (n - 1) : 0.5), y0 + 0.36, U.z - 2.2)); loose.add(c); c.position.copy(w); });
+      }
+      const L = loose.children;
+      L.forEach((c, i) => { const u = Math.min(1, Math.max(0, (A.t - i * 0.18) / 0.5)); c.position.lerpVectors(A.from[i], A.to[i], u); c.position.y += Math.sin(Math.PI * u) * 1.6; c.rotation.y = u * 0.6 * (i % 2 ? 1 : -1); });
+      if (A.t > 0.5 + L.length * 0.18) { A.phase = 'wait'; A.t = 0; if (A.res) { A.res(A.to.map((v) => v.clone())); A.res = null; } }
+    } else if (A.phase === 'wait') {
+      // (the ox breathes; the cart waits for the crates to be opened)
     } else {
       const u = Math.min(1, A.t / 4), p = path(1 - u);
       cart.position.set(p.x, p.y, p.z); cart.rotation.y = Math.atan2(-(U.x - R0.x), -(U.z - R0.z));
@@ -310,8 +339,12 @@ export function createCampWorld(o) {
 
   return {
     root, plotY: (n) => plotY[n], streetY, ground: groundAll, campY, MAT3, GEO, mySign, table, setArea, drawBoard, hideBoard, showGhosts, setScaffold, setHalos,
-    cartVisit, arch, itemModel, decoModel, box, std,
+    cartVisit, arch, itemModel, decoModel, box, std, showPlan,
     update(dt) { stepCart(dt); },
     get cartBusy() { return !!cartAnim; },
+    /** a crate opened: it jumps, spins and is gone */
+    openCrate(i) { const c = loose.children[i]; if (!c || c.userData.open) return; c.userData.open = true; const t0 = performance.now(), y = c.position.y; const f = () => { const u = (performance.now() - t0) / 380; if (u >= 1) { c.visible = false; return; } c.position.y = y + Math.sin(u * Math.PI) * 0.9; c.scale.setScalar(1 + u * 0.6); c.rotation.y += 0.3; requestAnimationFrame(f); }; f(); },
+    /** the cart drives off (all crates opened, or the child left) */
+    cartGo() { for (const c of loose.children) c.visible = false; if (cartAnim && cartAnim.phase === 'wait') { cartAnim.phase = 'out'; cartAnim.t = 0; } },
   };
 }

@@ -80,7 +80,7 @@ export function mountMachane(host) {
     on: false, mode: 'walk',   // walk · build · dagam · keshet
     cam: { yaw: 0.6, pitch: 0.5, dist: 13, over: false, fly: null, t: new T.Vector3() },
     kohen: { x: P1.stand.x, z: P1.stand.z - 2, h: 0, yaw: Math.PI / 2, y: 0, walkTo: null, busy: 0 },
-    sel: { kind: 'block', mat: 'even', shape: 'full', rot: 0, t: null }, joy: { x: 0, y: 0 }, keys: new Set(),
+    sel: { kind: 'block', mat: 'even', shape: 'full', rot: 0, t: null, f: 0 }, pick: false, plan: null, hl: null, joy: { x: 0, y: 0 }, keys: new Set(),
     saved: null, rooms: [], signs: [], ghost: null, rev: -1, prevRooms: new Set(), tutBlocks: 0,
   };
   if (S.kohen && Number.isFinite(S.kohen[0])) { [st.kohen.x, st.kohen.z, st.kohen.h, st.kohen.yaw] = S.kohen; st.kohen.h = 0; }
@@ -102,13 +102,13 @@ export function mountMachane(host) {
 
   /* ── where he may walk: the camp's paths, plot 1, the bay; never into a friend's roped plot or through a block ── */
   function inPlot(x, z, p = P1) { return x >= p.x0 && x < p.x1 && z >= p.z0 && z < p.z1; }
-  function walkable(x, z) {
+  function walkable(x, z, h = st.kohen.h) {
     const B = CAMP.box, U = CAMP.unload;
     const inCamp = x > B.x0 + 0.4 && x < B.x1 - 0.4 && z > B.z0 + 0.4 && z < B.z1 + 0.6;
     const inBay = x > U.x0 && x < U.x1 && z > B.z1 - 1 && z < U.z1;
     if (!inCamp && !inBay) return false;
     for (const p of Object.values(CAMP.plots)) if (p.n !== 1 && x > p.x0 + 0.6 && x < p.x1 - 0.6 && z > p.z0 + 0.6 && z < p.z1 - 0.6) return false;
-    if (inPlot(x, z)) { const bx = Math.floor(x - P1.x0), bz = Math.floor(z - P1.z0), h = st.kohen.h; if (plot.get(bx, h, bz) || plot.get(bx, h + 1, bz) || plot.items.has(`${bx},${h},${bz}`)) return false; }
+    if (inPlot(x, z)) { const bx = Math.floor(x - P1.x0), bz = Math.floor(z - P1.z0); if (plot.get(bx, h, bz) || plot.get(bx, h + 1, bz) || plot.items.has(`${bx},${h},${bz}`)) return false; }
     return true;
   }
   const groundY = (x, z) => (inPlot(x, z) ? world().plotY(1) : world().streetY(x, z));
@@ -124,7 +124,7 @@ export function mountMachane(host) {
     controls.enabled = false; controls.autoRotate = false;
     camera.near = 0.3; camera.updateProjectionMatrix();
     document.body.classList.add('mch-on');
-    buildRoot();
+    buildRoot(); showStand();
     // the tier may have grown since the last visit (§7: the rope falls, the new earth spreads in gold dust)
     const tr = tier(), TT = M.TIERS[tr];
     plot.h = TT.h; const grew = TT.area > plot.area; plot.area = TT.area; world().setArea(plot.area);
@@ -139,19 +139,21 @@ export function mountMachane(host) {
     if (grew && S.tierSeen !== tr) { S.tierSeen = tr; persist(); sfx('fanfare', { level: 3 }); buzz([20, 40, 20]); await party(root, { title: 'המגרש גדל!', sub: `שטח בנייה ${TT.area}×${TT.area}, גובה ${TT.h}`, ms: 2200 }); }
     else S.tierSeen = tr;
     if (M.cartSize(S) > 0) await cartArrives();
+    if (!st.on || st.leaving) return;
     if (TEST && TEST[1] === 'dagam') openModel();
     else if (TEST && TEST[1] === 'keshet') openArch();
     else if ((S.tut | 0) < 3) setMode('build');
     refreshHud();
   }
   async function exit() {
-    if (!st.on) return;
-    closeSheets();
+    if (!st.on || st.leaving) return;
+    st.leaving = true;
+    closeSheets(); if (st.crates) st.crates.finish();
     if (st.mode !== 'walk') setMode('walk');
     S.kohen = [st.kohen.x, st.kohen.z, 0, st.kohen.yaw]; persist();
     st.cam.over = true;
     const back = st.saved; await flyCam({ p: back.p.clone(), t: back.t.clone() }, 2200);
-    st.on = false; st.cam.cur = null; st.cam.lastT = null;
+    st.on = false; st.leaving = false; st.cam.cur = null; st.cam.lastT = null;
     controls.target.copy(back.t); camera.position.copy(back.p); controls.enabled = back.en !== false;
     camera.near = back.near; camera.updateProjectionMatrix();
     document.body.classList.remove('mch-on');
@@ -222,7 +224,8 @@ export function mountMachane(host) {
     if (K) { K.update(dt); }
     walk(dt);
     if (tick % 2 === 0) placeLabels();
-    if (st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet') { if (!drag && !st.cam.fly) aimGhost(innerWidth / 2, innerHeight * (st.mode === 'build' ? 0.36 : 0.5), true); }   // (in build mode a little over his head: the ground in front of him, not under him)
+    if (st.hl && st.mode === 'dagam') { const blink = 0.75 + 0.25 * Math.sin(performance.now() / 160); for (const g of W.root.children) if (g.userData && g.userData.m && g.visible) g.userData.m.material.opacity = 0.35 + 0.35 * blink; }
+    else if (st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet') { if (!drag && !st.cam.fly) aimGhost(innerWidth / 2, innerHeight * (st.mode === 'build' ? 0.36 : 0.5), true); }   // (in build mode a little over his head: the ground in front of him, not under him)
   }
   function tryWorld() { const g = gameOf(); if (!g) return; try { world(); redraw(); } catch (e) { console.warn('[machane] world', e && e.message); } }
   let plotRev = -1;
@@ -230,7 +233,7 @@ export function mountMachane(host) {
     plotRev = plot.rev; const O = org();
     W.drawBoard('plot', plot, O);
     if (st.mode === 'dagam' || st.on) { const t = tableOrg(); const D = W.drawBoard('model', model, t); D.grp.scale.setScalar(t.s); }
-    if (st.mode === 'keshet') W.drawBoard('arch', archB, archOrg()); else W.hideBoard('arch');
+    if (st.mode === 'keshet' || standing) W.drawBoard('arch', archB, archOrg()); else W.hideBoard('arch');
     const R = M.findRooms(plot, M.recipesOpen(done()));
     st.rooms = R.rooms; st.signs = R.signs;
     W.setHalos(R.rooms.filter((r) => r.recipe), O);
@@ -251,10 +254,21 @@ export function mountMachane(host) {
     const mx = (fy * -jy + rx * -jx), mz = (fz * -jy + rz * -jx), L = Math.hypot(mx, mz) || 1, sp = 4.5 * Math.min(1, Math.hypot(jx, jy));
     const nx = k.x + mx / L * sp * dt, nz = k.z + mz / L * sp * dt;
     if (walkable(nx, nz)) { k.x = nx; k.z = nz; } else if (walkable(nx, k.z)) k.x = nx; else if (walkable(k.x, nz)) k.z = nz;
+    else if (inPlot(nx, nz) && stepUp(nx, nz)) { k.x = nx; k.z = nz; }
     k.yaw = Math.atan2(mx, mz);
-    if (!inPlot(k.x, k.z) && k.h) { k.h = 0; refreshHud(); }
+    if (!inPlot(k.x, k.z) && k.h) { k.h = 0; k.scaf = false; refreshHud(); }
+    if (inPlot(k.x, k.z) && k.h > 0 && !k.scaf) { const bx = Math.floor(k.x - P1.x0), bz = Math.floor(k.z - P1.z0); if (!standOn(plot.get(bx, k.h - 1, bz))) { let y = k.h - 1; while (y > 0 && !standOn(plot.get(bx, y - 1, bz))) y--; k.h = y; } }   // (off a step: down to what is under him)
     k.y = groundY(k.x, k.z) + k.h;
-    if (st.mode === 'build') W.setScaffold(k.h > 0, k.x, groundY(k.x, k.z), k.z, k.h);
+    if (st.mode === 'build') W.setScaffold(k.h > 0 && k.scaf, k.x, groundY(k.x, k.z), k.z, k.h);
+  }
+
+  /* ── a step of one block (build 149 review, Minecraft's auto-jump): walking into a block whose top is free for 2, he stands on it ── */
+  const standOn = (c) => !!c;
+  function stepUp(x, z) {
+    const k = st.kohen, bx = Math.floor(x - P1.x0), bz = Math.floor(z - P1.z0), c = plot.get(bx, k.h, bz);
+    if (!c || plot.items.has(`${bx},${k.h},${bz}`) || k.h + 1 >= plot.h) return false;
+    if (plot.get(bx, k.h + 1, bz) || plot.get(bx, k.h + 2, bz)) return false;
+    k.h += 1; k.scaf = false; sfx('tap'); W.setScaffold(false); return true;
   }
 
   /* ───────── the shadow under the finger or the screen's middle (§3.1) ───────── */
@@ -275,7 +289,7 @@ export function mountMachane(host) {
     let n = [0, 0, 0];
     for (let i = 0; i < 600 && tmin < tmax; i++) {
       if (y < 0 && x >= 0 && z >= 0 && x < B.w && z < B.d) return { hit: null, n: [0, 1, 0], cell: [x, 0, z], ground: true };
-      if (y >= 0 && x >= 0 && z >= 0 && x < B.w && z < B.d && (B.cells.has(`${x},${y},${z}`) || B.items.has(`${x},${y},${z}`) || B.decos.has(`${x},${y},${z}`))) return { hit: [x, y, z], n, cell: [x + n[0], y + n[1], z + n[2]] };
+      if (y >= 0 && x >= 0 && z >= 0 && x < B.w && z < B.d && (B.cells.has(`${x},${y},${z}`) || B.items.has(`${x},${y},${z}`) || B.decos.has(`${x},${y},${z}`))) return { hit: [x, y, z], n, cell: [x + n[0], y + n[1], z + n[2]], t: tmin };
       if (tx < ty && tx < tz) { x += sx; tmin = tx; tx += tdx; n = [-sx, 0, 0]; }
       else if (ty < tz) { y += sy; tmin = ty; ty += tdy; n = [0, -sy, 0]; }
       else { z += sz; tmin = tz; tz += tdz; n = [0, 0, -sz]; }
@@ -292,14 +306,25 @@ export function mountMachane(host) {
       const t = (0.5 - R0.o[2]) / R0.d[2]; if (t > 0) { const x = Math.floor(R0.o[0] + R0.d[0] * t), y = Math.floor(R0.o[1] + R0.d[1] * t); P = { hit: archB.get(x, y, 0) ? [x, y, 0] : null, n: [0, 0, 0], cell: [x, y, 0] }; }
     } else P = pick(B, R0);
     if (!P) { W.showGhosts([]); st.ghost = null; return null; }
-    const [x, y, z] = P.cell, sel = st.sel, s = O.s || 1;
+    let [x, y, z] = P.cell; const sel = st.sel, s = O.s || 1;
+    // the halves by the finger (build 149 review): the low half on a top or on the ground, the high one under a ceiling; on a side, the
+    // half the finger touches; a half on a half's free side fills its cell
+    let shape = sel.shape;
+    if (st.mode !== 'keshet' && sel.kind === 'block' && (shape === 'lo' || shape === 'hi')) {
+      if (!P.hit || P.ground) shape = 'lo';
+      else if (P.n[1] === 1) { const c = B.get(...P.hit); if (c && c.s === 'lo') { [x, y, z] = P.hit; shape = 'hi'; } else shape = 'lo'; }
+      else if (P.n[1] === -1) { const c = B.get(...P.hit); if (c && c.s === 'hi') { [x, y, z] = P.hit; shape = 'lo'; } else shape = 'hi'; }
+      else { const hy = R0.o[1] + R0.d[1] * (P.t || 0), fr = hy - Math.floor(hy); shape = fr >= 0.5 ? 'hi' : 'lo'; }
+    }
     let ok, why;
     if (st.mode === 'keshet') { why = archWhy(x, y, z); ok = !why; }
     else if (sel.kind === 'item') { why = B.canItem(x, y, z, sel.t); ok = !why; }
     else if (sel.kind === 'deco') { why = B.canItem(x, y, z, null) || ((S.decoInv[sel.t] | 0) > 0 ? '' : 'mat'); ok = !why; }
-    else { why = B.why(x, y, z, sel.shape, sel.mat); ok = !why; }
-    st.ghost = { x, y, z, ok, why, P };
-    W.showGhosts([{ x: O.x0 + (x + 0.5) * s, y: O.y + (y + 0.5) * s, z: O.z0 + (z + 0.5) * s, ok, shape: st.mode === 'keshet' ? 'wedge' : sel.kind === 'block' ? sel.shape : 'full', rot: sel.rot, item: sel.kind !== 'block' }]);
+    else { why = B.why(x, y, z, shape, sel.mat); ok = !why; }
+    if (st.pick) { ok = !!P.hit; why = ok ? '' : 'pick'; }
+    st.ghost = { x, y, z, ok, why, P, shape };
+    if (st.pick && P.hit) { const [hx, hy, hz] = P.hit; W.showGhosts([{ x: O.x0 + (hx + 0.5) * s, y: O.y + (hy + 0.5) * s, z: O.z0 + (hz + 0.5) * s, ok: true, shape: 'full', rot: 0 }]); }
+    else W.showGhosts([{ x: O.x0 + (x + 0.5) * s, y: O.y + (y + 0.5) * s, z: O.z0 + (z + 0.5) * s, ok, shape: st.mode === 'keshet' ? 'wedge' : sel.kind === 'block' ? shape : 'full', rot: sel.rot, item: sel.kind !== 'block' }]);
     const gs = W.root.children; void gs;
     if (s !== 1) for (const g of W.root.children) if (g.userData && g.userData.m && g.visible) g.scale.setScalar(s * 1.02);
     return st.ghost;
@@ -313,12 +338,13 @@ export function mountMachane(host) {
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { stageEl.setPointerCapture(e.pointerId); } catch (er) { /* */ }
     if (ptrs.size === 2) { cancelHold(); drag = null; const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: st.cam.dist, over: st.cam.over }; W.showGhosts([]); return; }
+    if (st.hl) clearHl();
     drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), moved: false, kind: 'tap', yaw: st.cam.yaw, pitch: st.cam.pitch };
     const building = st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet';
     if (building) {
       const g = aimGhost(e.clientX, e.clientY);
-      if (st.mode !== 'keshet' && S.row && st.sel.kind === 'block' && g && g.P) { drag.kind = 'row'; drag.start = g; drag.axis = null; }
-      else startHold(e.clientX, e.clientY);
+      if (st.mode !== 'keshet' && S.row && st.sel.kind === 'block' && !st.pick && g && g.P) { drag.kind = 'row'; drag.start = g; drag.axis = null; }
+      startHold(e.clientX, e.clientY);
     }
   }
   function onMove(e) {
@@ -328,7 +354,9 @@ export function mountMachane(host) {
     drag.x = e.clientX; drag.y = e.clientY;
     const mv = Math.hypot(drag.x - drag.x0, drag.y - drag.y0);
     if (mv > 10) { drag.moved = true; cancelHold(); }
-    if (drag.kind === 'row') { rowPreview(); return; }
+    if (drag.kind === 'erase') { eraseAt(drag.x, drag.y); return; }
+    if (drag.kind === 'removed') return;
+    if (drag.kind === 'row') { if (drag.moved) rowPreview(); return; }
     if (drag.moved) { drag.kind = 'cam'; st.cam.yaw = drag.yaw + (drag.x - drag.x0) * 0.008; st.cam.pitch = Math.max(0.08, Math.min(1.35, drag.pitch + (drag.y - drag.y0) * 0.006)); if (st.mode !== 'walk') aimGhost(drag.x, drag.y); }
   }
   function onUp(e) {
@@ -336,16 +364,20 @@ export function mountMachane(host) {
     if (pinch) { if (ptrs.size < 2) pinch = null; return; }
     if (!drag || drag.id !== e.pointerId) return;
     const D = drag; drag = null; cancelHold();
-    if (D.kind === 'row') { commitRow(D); return; }
-    if (D.kind === 'removed') return;
-    if (!D.moved && performance.now() - D.t0 < 450) tap(D.x, D.y);
+    if (D.kind === 'row' && D.moved) { commitRow(D); return; }
+    if (D.kind === 'removed' || D.kind === 'erase') { if (D.erased > 1) { curBoard()[0].groupUndo(D.erased); refreshHud(); toast(`פורקו ${D.erased} · ↶ מחזיר הכול`, '🧹'); } return; }
+    if (!D.moved && performance.now() - D.t0 < 500) { hud.cost.style.display = 'none'; tap(D.x, D.y); }   // (review: a touch up to 0.5 s places; the removal comes at 0.55 s — no dead gap between them)
   }
   function startHold(x, y) {
     cancelHold(); const ring = hud.ring; const t0 = performance.now();
     holdT = setInterval(() => {
-      const u = (performance.now() - t0 - 120) / 500; if (u < 0) return;
+      const u = (performance.now() - t0 - 200) / 350; if (u < 0) return;
       ring.style.display = 'block'; ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.style.setProperty('--p', Math.min(100, u * 100).toFixed(0) + '%');
-      if (u >= 1) { cancelHold(); if (drag) drag.kind = 'removed'; removeAt(x, y); }
+      if (u >= 1) {
+        cancelHold(); const r = removeAt(x, y);
+        // keep the finger down and drag: every block under it comes off too (the erase brush, build 149 review); an item is lifted to move
+        if (drag && r && r.ok) { drag.kind = r.what === 'block' && st.mode !== 'keshet' ? 'erase' : 'removed'; drag.erased = 1; drag.lastHit = r.at; }
+      }
     }, 30);
   }
   function cancelHold() { if (holdT) { clearInterval(holdT); holdT = null; } if (hud.ring) hud.ring.style.display = 'none'; }
@@ -358,63 +390,88 @@ export function mountMachane(host) {
   function onWheel(e) { if (!st.on) return; e.preventDefault(); zoomTo(st.cam.dist * (e.deltaY > 0 ? 1.12 : 0.89), { dist: st.cam.dist, over: st.cam.over }); }
 
   /* ── a tap: place (build), or walk / interact (walk) ── */
+  const PLACE_SFX = { even: 'thud', gevil: 'thud', gazit: 'chisel', etz: 'wood', sid: 'brush', nechoshet: 'bell' };
   function tap(x, y) {
     if (st.mode === 'walk') { tapWorld(x, y); return; }
     const g = aimGhost(x, y); if (!g) return;
-    if (st.mode === 'keshet') { archPlace(g); return; }
+    if (st.mode === 'keshet') { if (archB.get(g.x, g.y, 0)) { archExplain(g.x, g.y); return; } archPlace(g); return; }
     const [B] = curBoard();
+    // the dropper (🎯, Minecraft's pick block): a touch on a block takes its material, shape, way and finish
+    if (st.pick) {
+      st.pick = false; const h = g.P && g.P.hit; const k = h && h.join(',');
+      const c = h && B.get(...h), it = k && B.items.get(k), d = k && B.decos.get(k);
+      if (c) { st.sel = { ...st.sel, kind: 'block', mat: c.s === 'dbl' ? c.m : c.m, shape: c.s === 'dbl' ? 'full' : c.s === 'wedge' ? 'full' : c.s, rot: c.r | 0, f: c.f | 0 }; toast(`נבחר: ${M.MATS[st.sel.mat].he} · ${M.SHAPE_HE[st.sel.shape]}`, '🎯'); }
+      else if (it) { st.sel = { ...st.sel, kind: 'item', t: it.t, rot: it.r | 0 }; toast(`נבחר: ${M.ITEMS[it.t].he}`, '🎯'); }
+      else if (d) { st.sel = { ...st.sel, kind: 'deco', t: d.t, rot: d.r | 0 }; toast(`נבחר: ${M.DECOS[d.t].he}`, '🎯'); }
+      else toast('הטפטפת: נוגעים בבלוק קיים', '🎯');
+      sfx('tap'); refreshHud(); return;
+    }
     let r;
-    if (st.sel.kind === 'item') r = B.placeItem(g.x, g.y, g.z, st.sel.t, st.sel.rot);
+    if (st.sel.kind === 'item') { r = B.placeItem(g.x, g.y, g.z, st.sel.t, st.sel.rot); }
     else if (st.sel.kind === 'deco') r = B.placeDeco(g.x, g.y, g.z, st.sel.t, st.sel.rot);
-    else r = B.place(g.x, g.y, g.z, st.sel.shape, st.sel.rot, st.sel.mat);
+    else r = B.place(g.x, g.y, g.z, g.shape || st.sel.shape, st.sel.rot, st.sel.mat, { f: st.sel.f | 0 });
     if (r.ok) {
-      sfx(st.sel.kind === 'block' ? (st.sel.mat === 'etz' ? 'wood' : 'thud') : 'pop', { level: 1 }); buzz(10); dust(x, y);
-      if (B === plot) { st.tutBlocks++; if ((S.tut | 0) < 3) { S.tut = (S.tut | 0) + 1; if (S.tut >= 3 && hud.hand) { hud.hand.remove(); hud.hand = null; } } persist(); }
+      sfx(st.sel.kind === 'block' ? PLACE_SFX[st.sel.mat] || 'thud' : 'pop', { level: 1 }); buzz(10); dust(x, y);
+      if (B === plot) { st.tutBlocks++; if ((S.tut | 0) < 3) { S.tut = (S.tut | 0) + 1; if (S.tut >= 3 && hud.hand) { hud.hand.remove(); hud.hand = null; } } planTick([[g.x, g.y, g.z]]); persist(); }
       else saveModel();
       refreshHud();
     } else { sfx('m3bad'); toast(WHY[r.why] || 'אי אפשר כאן', r.why === 'mat' ? '🛒' : '⛔'); }
   }
   function removeAt(x, y) {
     const [B] = curBoard(); const P = st.mode === 'keshet' ? { hit: [0, 0, 0] } : pick(B, boardRay(x, y, curBoard()[1]));
-    if (!P || !P.hit) return;
-    if (st.mode === 'keshet') { const g = aimGhost(x, y); if (!g || !archB.get(g.x, g.y, 0)) return; const [i, j] = [g.x, g.y]; archB.remove(i, j, 0, { noUndo: true }); archOrder = archOrder.filter(([a, b]) => !(a === i && b === j)); redraw(); return; }
+    if (!P || !P.hit) return null;
+    if (st.mode === 'keshet') { const g = aimGhost(x, y); if (!g || !archB.get(g.x, g.y, 0)) return null; const [i, j] = [g.x, g.y]; archB.remove(i, j, 0, { noUndo: true }); archOrder = archOrder.filter(([a, b]) => !(a === i && b === j)); clearArchColors(); redraw(); archLive(); return { ok: true, what: 'stone' }; }
     const r = B.remove(...P.hit);
-    if (r.ok) { sfx('pop', { level: 1 }); buzz(14); if (B === plot) persist(); else saveModel(); refreshHud(); }
+    if (r.ok) {
+      sfx('pop', { level: 1 }); buzz(14); if (B === plot) persist(); else saveModel();
+      // an item or a decoration is LIFTED (build 149 review: move without paying again): it is in the hand, the next touch sets it down
+      if (r.what === 'item') { st.sel = { ...st.sel, kind: 'item', t: r.t }; toast(`${M.ITEMS[r.t].he} ביד: נגיעה = מניחים במקום חדש`, '✋'); }
+      else if (r.what === 'deco') { st.sel = { ...st.sel, kind: 'deco', t: r.t }; toast(`${M.DECOS[r.t].he} ביד: נגיעה = מניחים במקום חדש`, '✋'); }
+      refreshHud();
+    }
+    return { ...r, at: P.hit.join(',') };
+  }
+  let eraseT = 0;
+  function eraseAt(x, y) {
+    const now = performance.now(); if (now - eraseT < 70) return; const [B, O] = curBoard(); const P = pick(B, boardRay(x, y, O));
+    if (!P || !P.hit || !B.get(...P.hit)) return; const k = P.hit.join(','); if (k === drag.lastHit) return;
+    eraseT = now; const r = B.remove(...P.hit);
+    if (r.ok) { drag.erased++; drag.lastHit = k; sfx('xpTick', { n: Math.min(9, drag.erased) }); buzz(8); dust(x, y); if (B === plot) persist(); else saveModel(); refreshHud(); }
   }
   /* ── the row (§3.1): a drag from a surface; on a floor a row along x or z, on a wall's face a column; the count and price before the lift ── */
   function rowPreview() {
     const D = drag, g = D.start; if (!g) return;
     const [B, O] = curBoard(), s = O.s || 1;
-    const vert = g.P.n && g.P.n[1] === 0;   // a face of a wall → up
-    let axis = 'y', sg = 1, n = 1;
-    if (vert) { n = 1 + Math.max(0, Math.round((D.y0 - D.y) / 26)); }
-    else {
-      // the drag's direction on the screen → the world axis it is closest to
-      const p0 = V(O.x0 + (g.x + 0.5) * s, O.y + g.y * s, O.z0 + (g.z + 0.5) * s), sc0 = p0.clone().project(viewCam);
-      const ax = V(p0.x + 1, p0.y, p0.z).project(viewCam), az = V(p0.x, p0.y, p0.z + 1).project(viewCam);
-      const vx = [(ax.x - sc0.x) * innerWidth / 2, -(ax.y - sc0.y) * innerHeight / 2], vz = [(az.x - sc0.x) * innerWidth / 2, -(az.y - sc0.y) * innerHeight / 2];
-      const dd = [D.x - D.x0, D.y - D.y0];
-      const px = (dd[0] * vx[0] + dd[1] * vx[1]) / (Math.hypot(...vx) || 1), pz = (dd[0] * vz[0] + dd[1] * vz[1]) / (Math.hypot(...vz) || 1);
-      const lx = Math.hypot(...vx) || 1, lz = Math.hypot(...vz) || 1;
-      if (Math.abs(px) / lx >= Math.abs(pz) / lz) { axis = 'x'; sg = Math.sign(px) || 1; n = 1 + Math.round(Math.abs(px) / lx); }
-      else { axis = 'z'; sg = Math.sign(pz) || 1; n = 1 + Math.round(Math.abs(pz) / lz); }
-    }
-    n = Math.min(M.ROW_MAX, n);
-    const cells = B.rowCells(g.x, g.y, g.z, axis, sg, n, st.sel.shape, st.sel.mat);
-    D.cells = cells;
-    W.showGhosts(cells.map((c) => ({ x: O.x0 + (c.x + 0.5) * s, y: O.y + (c.y + 0.5) * s, z: O.z0 + (c.z + 0.5) * s, ok: c.ok, shape: st.sel.shape, rot: st.sel.rot })));
+    const p0 = V(O.x0 + (g.x + 0.5) * s, O.y + (g.y + 0.5) * s, O.z0 + (g.z + 0.5) * s), sc0 = p0.clone().project(viewCam);
+    const axisV = (a) => { const q = V(p0.x + (a === 'x' ? s : 0), p0.y + (a === 'y' ? s : 0), p0.z + (a === 'z' ? s : 0)).project(viewCam); return [(q.x - sc0.x) * innerWidth / 2, -(q.y - sc0.y) * innerHeight / 2]; };
+    const dd = [D.x - D.x0, D.y - D.y0];
+    const along = (a) => { const v = axisV(a), L = Math.hypot(...v) || 1; const pr = (dd[0] * v[0] + dd[1] * v[1]) / L; return { sg: Math.sign(pr) || 1, n: 1 + Math.round(Math.abs(pr) / L), q: Math.abs(pr) / L }; };
+    // on a floor: a rectangle along x and z; on a wall's face: along the face and up (build 149 review: rows grew into rectangles ≤ 12 × 12)
+    const n = g.P.n || [0, 1, 0], vert = n[1] === 0;
+    const A1 = vert ? (n[0] !== 0 ? 'z' : 'x') : 'x', A2 = vert ? 'y' : 'z';
+    const a1 = along(A1), a2 = along(A2);
+    // a thin drag stays a row: the side the finger hardly moved along is 1
+    let n1 = a1.n, n2 = a2.n; if (a1.q < 0.6) n1 = 1; if (a2.q < 0.6) n2 = 1;
+    const cells = B.rectCells(g.x, g.y, g.z, A1, a1.sg, n1, A2, a2.sg, n2, g.shape || st.sel.shape, st.sel.mat);
+    D.cells = cells; D.shape = g.shape || st.sel.shape;
+    W.showGhosts(cells.map((c) => ({ x: O.x0 + (c.x + 0.5) * s, y: O.y + (c.y + 0.5) * s, z: O.z0 + (c.z + 0.5) * s, ok: c.ok, shape: D.shape, rot: st.sel.rot })));
     if (s !== 1) for (const gg of W.root.children) if (gg.userData && gg.userData.m && gg.visible) gg.scale.setScalar(s * 1.02);
-    const okN = cells.filter((c) => c.ok).length, cut = cells.length - okN, free = B.unlimited || M.MATS[st.sel.mat].free;
+    const okN = cells.filter((c) => c.ok).length, cut = cells.filter((c) => c.why === 'mat').length, free = B.unlimited || M.MATS[st.sel.mat].free;
     const C = hud.cost; C.style.display = 'block'; C.style.left = D.x + 'px'; C.style.top = D.y + 'px';
-    C.innerHTML = `${okN} בלוקים · ${free ? 'חינם' : `${okN} ${M.MATS[st.sel.mat].he}`}${cut ? ` · <em>${cut} חסרים</em>` : ''}`;
+    C.innerHTML = `${n1 > 1 && n2 > 1 ? `${n1}×${n2} · ` : ''}${okN} בלוקים · ${free ? 'חינם' : `${okN} ${M.MATS[st.sel.mat].he}`}${cut ? ` · <em>חסרים ${cut}</em>` : ''}`;
     // a drag to the screen's edge turns the camera slowly (§11.4)
     if (D.x < 40) st.cam.yaw -= 0.01; else if (D.x > innerWidth - 40) st.cam.yaw += 0.01;
   }
   function commitRow(D) {
     hud.cost.style.display = 'none';
     if (!D.cells) { tap(D.x, D.y); return; }
-    const [B] = curBoard(); const n = B.placeRow(D.cells, st.sel.shape, st.sel.rot, st.sel.mat);
-    if (n) { sfx('grind', { level: 1 }); buzz([10, 20, 10]); if (B === plot) { if ((S.tut | 0) < 3) S.tut = 3; persist(); } else saveModel(); refreshHud(); }
+    const [B] = curBoard(); const ok = D.cells.filter((c) => c.ok); const n = B.placeRow(D.cells, D.shape || st.sel.shape, st.sel.rot, st.sel.mat, st.sel.f | 0);
+    if (n) {
+      // the notes climb with the stones (Minecraft's juice, build 149 review): one tick a stone, up the scale, then the thud
+      for (let i = 0; i < Math.min(n, 9); i++) setTimeout(() => sfx('xpTick', { n: i + 1 }), i * 45);
+      setTimeout(() => sfx(PLACE_SFX[st.sel.mat] || 'thud', { level: 1 }), Math.min(n, 9) * 45);
+      buzz([10, 20, 10]); if (B === plot) { if ((S.tut | 0) < 3) S.tut = 3; planTick(ok.slice(0, n).map((c) => [c.x, c.y, c.z])); persist(); } else saveModel(); refreshHud();
+    }
     else { sfx('m3bad'); toast('אין כאן מקום לשורה', '⛔'); }
   }
   function dust(x, y) { const d = el('div', 'm-lbl m-spark', '✨'); d.style.left = x + 'px'; d.style.top = y + 'px'; root.appendChild(d); setTimeout(() => d.remove(), 450); }
@@ -443,6 +500,10 @@ export function mountMachane(host) {
       st.kohen.yaw = Math.atan2(wx - st.kohen.x, wz - st.kohen.z); st.kohen.busy = 3;
       try { K && K.play && K.play('Interact', { once: true }); } catch (e) { /* */ }
       sfx(R.id === 1 ? 'chisel' : R.id === 4 ? 'wood' : R.id === 8 ? 'hammer' : 'tool');
+      // each station its own work (build 149 review): its chips fly while he works, and its sound again on the beat
+      const FX = { 1: ['🪨', 'chisel'], 2: ['🔧', 'tool'], 3: ['💧', 'pour'], 4: ['🪵', 'wood'], 5: ['💤', 'leaf'], 6: ['🔥', 'tool'], 7: ['✍️', 'page'], 8: ['✨', 'hammer'] }[R.id] || ['✨', 'tool'];
+      const wp = V(wx, groundY(wx, wz) + at[1] + 1.2, wz);
+      for (let i = 1; i <= 5; i++) setTimeout(() => { if (!st.on) return; const q = wp.clone().project(viewCam); burst((q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight, FX[0], 3); if (i % 2) sfx(FX[1]); }, i * 500);
       setTimeout(() => {
         const given = S.roomDeco[R.id] | 0;
         if (given < (S.arrivals | 0) && decoTotal() < M.MAX_DECOS) { S.roomDeco[R.id] = S.arrivals | 0; S.decoInv[R.deco] = (S.decoInv[R.deco] | 0) + 1; persist(); sfx('find', { level: 2 }); buzz([10, 30, 10]); toast(`${M.DECOS[R.deco].he}: קישוט חדש! (בתפריט הקישוטים)`, '🌿'); }
@@ -451,6 +512,10 @@ export function mountMachane(host) {
       }, 3000);
     };
     if (near) st.kohen.walkTo = { x: near.x, z: near.z, then: go }; else go();
+  }
+  function burst(x, y, ch, n = 6) {
+    if (!root) return;
+    for (let i = 0; i < n; i++) { const d = el('div', 'm-burst', ch); d.style.left = x + 'px'; d.style.top = y + 'px'; const a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 50; d.style.setProperty('--dx', (Math.cos(a) * r).toFixed(0) + 'px'); d.style.setProperty('--dy', (Math.sin(a) * r - 40).toFixed(0) + 'px'); root.appendChild(d); setTimeout(() => d.remove(), 800); }
   }
   const decoTotal = () => plot.decos.size + Object.values(S.decoInv).reduce((a, n) => a + (n | 0), 0);
 
@@ -461,26 +526,60 @@ export function mountMachane(host) {
     st.prevRooms = now;
     for (const r of fresh) {
       const R = M.RECIPES.find((x) => x.id === r.recipe);
+      if (st.plan && st.plan.rid === R.id) { st.plan = null; W.showPlan([]); }
       if (!S.recipes.includes(R.id)) {
         S.recipes.push(R.id); const pts = M.GRADE_PTS[R.grade]; persist();
         try { BASE.addPoints(pts, 'machane:room'); } catch (e) { /* */ }
         sfx('fanfare', { level: 3 }); buzz([20, 40, 20, 40]);
         await party(root, { title: `${R.he}!`, sub: 'החדר מוכן. נגיעה בתחנה = הכהן עובד בה ומוציא קישוט', pts });
-      } else { sfx('chime', { level: 2 }); toast(`${R.he} עומד שוב`, '✨'); }
+      } else { sfx('chime', { level: 2 }); toast(`עוד ${R.he}! (הנקודות ניתנו בחדר הראשון)`, '✨'); burstAtRoom(r, '✨'); }
+    }
+    // the room's level by its decorations (build 149 review, DQB2): ★★ with 2 inside, ★★★ with 4; +10 a new level, once a recipe
+    for (const r of st.rooms) {
+      if (!r.recipe || !S.recipes.includes(r.recipe)) continue;
+      const lv = M.roomLevel(plot, r), had = Math.max(1, S.roomLv[r.recipe] | 0);
+      if (lv > had) {
+        S.roomLv[r.recipe] = lv; const pts = (lv - had) * M.ROOM_LV_PTS; persist();
+        try { BASE.addPoints(pts, 'machane:roomlv'); } catch (e) { /* */ }
+        const R = M.RECIPES.find((x) => x.id === r.recipe);
+        sfx('levelUp', { level: lv }); buzz([15, 30, 15]); burstAtRoom(r, '⭐', 10);
+        toast(`${R.he} ${'★'.repeat(lv)}: ${lv === 3 ? 'חדר של אומן!' : 'החדר עלה רמה!'} +${pts} נקודות`, '⭐');
+      }
     }
   }
+  function burstAtRoom(r, ch, n = 8) { const O = org(); const q = V(O.x0 + r.centre.x, O.y + r.y + 1.5, O.z0 + r.centre.z).project(viewCam); if (q.z < 1) burst((q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight, ch, n); }
 
   /* ───────── the cart (§1.4) ───────── */
-  async function cartArrives() {
+  async function cartArrives(o = {}) {
     const mats = Object.entries(S.cart).filter(([, n]) => n > 0).map(([m]) => m);
     st.cam.fly = null;
     const bay = V(CAMP.unload.x, W.streetY(CAMP.unload.x, CAMP.unload.z), CAMP.unload.z);
     await flyCam({ t: bay.clone().add(V(0, 1, 0)), p: bay.clone().add(V(-14, 9, -12)) }, 1200);
     sfx('cart', { level: 2 });
     const hold = viewCam.position.clone(); st.cam.fly = { s: performance.now(), ms: 1e9, p0: hold, t0: bay.clone(), p1: hold.clone(), t1: bay.clone(), res: null };   // (the pose as rendered: the shared camera holds the follow camera's between frames)
-    await W.cartVisit(mats);
-    const got = M.unload(S); persist();
-    for (const { mat, n } of got) { flyMat(mat); toast(`+${n} ${M.MATS[mat].he}`, '📦'); sfx('coinsIn', { level: 1 }); await new Promise((r) => setTimeout(r, 380)); }
+    const spots = await W.cartVisit(mats);
+    const got = M.unload(S); persist();   // (the stock is safe at once; opening the crates is the child's own moment)
+    // the crates wait on the bay's floor: a touch on each opens it and its material flies to the bar (build 149 review: the child unloads)
+    await new Promise((res) => {
+      let left = got.length; const btns = [];
+      const finish = () => { btns.forEach((b) => b.remove()); W.cartGo(); res(); };
+      if (!left || !root) { finish(); return; }
+      got.forEach(({ mat, n }, i) => {
+        const q = (spots[i] || bay).clone().add(V(0, 0.9, 0)).project(viewCam);
+        const b = btn('m-crate', `📦<small>+${n} ${M.MATS[mat].he}</small>`, `ארגז ${M.MATS[mat].he}`, () => {
+          if (b.dataset.open) return; b.dataset.open = '1'; b.remove();
+          W.openCrate(i); flyMat(mat); burst(parseFloat(b.style.left), parseFloat(b.style.top), '✨', 6); toast(`+${n} ${M.MATS[mat].he}`, '📦'); sfx('coinsIn', { level: 1 }); buzz([10, 20]);
+          if (--left <= 0) setTimeout(finish, 650);
+        });
+        b.style.left = ((q.x + 1) / 2 * innerWidth).toFixed(0) + 'px'; b.style.top = ((1 - q.y) / 2 * innerHeight).toFixed(0) + 'px';
+        root.appendChild(b); btns.push(b);
+      });
+      if (got.length > 1) toast('העגלה הגיעה! נגיעה בארגזים פותחת אותם', '📦');
+      st.crates = { open: () => btns.slice().forEach((b, i) => setTimeout(() => b.click(), i * 120)), finish };
+      if (o.auto) st.crates.open();
+    });
+    st.crates = null;
+    if (st.leaving || !st.on) return;
     st.cam.fly = null;
     await flyCam(camPose(), 1300);
     refreshHud();
@@ -495,8 +594,10 @@ export function mountMachane(host) {
   /* ───────── the modes ───────── */
   function setMode(m) {
     if (m === st.mode) { refreshHud(); return; }
-    st.mode = m; closeSheets();
-    if (m === 'walk') { W.showGhosts([]); W.setScaffold(false); st.kohen.h = 0; st.kohen.y = groundY(st.kohen.x, st.kohen.z); st.cam.dist = 17; W.hideBoard('arch'); }
+    const prev = st.mode; st.mode = m; closeSheets();
+    if (st.hl) clearHl(); st.pick = false;
+    if (prev === 'keshet') showStand();
+    if (m === 'walk') { W.showGhosts([]); W.setScaffold(false); st.kohen.h = 0; st.kohen.scaf = false; st.kohen.y = groundY(st.kohen.x, st.kohen.z); st.cam.dist = 17; }
     if (m === 'build') { st.cam.dist = Math.max(14, Math.min(st.cam.dist, 20)); st.cam.over = false; if ((S.tut | 0) < 3 && !hud.hand) { hud.hand = el('div', 'm-hand', '👆'); hud.hand.style.left = '50%'; hud.hand.style.top = '55%'; root.appendChild(hud.hand); toast('נגיעה = בלוק', '👆'); } }
     if (m === 'dagam') { st.cam.dist = 3.6; st.cam.pitch = 0.75; st.cam.over = false; }
     if (m === 'keshet') { st.cam.dist = 16; st.cam.pitch = 0.32; st.cam.over = false; st.cam.yaw = -Math.PI / 2; }
@@ -511,30 +612,62 @@ export function mountMachane(host) {
     const ids = Object.keys(M.DAGAM).filter((id) => S.test || done().has(M.DAGAM[id].stage));
     if (!ids.length) { toast('אתגר הדגם נפתח אחרי שבונים מבנה במקדש', '🔒'); return; }
     const id = ids[0], D = M.DAGAM[id], r = M.checkModel(model, id);
-    const sh = el('div', 'm-sheet'); const head = el('h2', '', `🏛 השווה למקור: ${esc(D.he)}<span class="m-sp"></span>`); head.appendChild(btn('', '✕', 'סגור', () => sh.remove())); sh.appendChild(head);
-    const body = el('div', 'm-body'); body.style.display = 'block';
+    closeSheets();
+    // a side panel (build 149 review): the model stays in view; each rule a row; a touch on a rule lights ITS stones on the model
+    const sh = el('div', 'm-sheet m-side'); const head = el('h2', '', `🏛 ${esc(D.he)}<span class="m-sp"></span>`); head.appendChild(btn('', '✕', 'סגור', () => { sh.remove(); clearHl(); })); sh.appendChild(head);
+    const body = el('div', 'm-body m-rulesb');
     const C = { green: '#3FAE4A', red: '#E03A2A', grey: '#9A9A9A' }, W2 = { green: 'תואם', red: 'סותר', grey: 'לא מוכרע במקור' };
-    body.innerHTML = `<div class="rules">${r.rules.map((x) => `<span><i style="background:${C[x.v]}"></i><b>${W2[x.v]}</b> · ${esc(x.he)}${x.src ? ` <small>(${esc(x.src)})</small>` : ''}</span>`).join('')}</div>
-      <div style="font:900 30px Heebo;color:#E9A92A;margin:8px 0">${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</div><small>הכוכבים לפי הכללים הירוקים מתוך הירוקים והאדומים; האפורים לא נספרים. נשמרת התוצאה הטובה ביותר.</small>`;
+    body.appendChild(el('div', 'm-starsb', `${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}`));
+    const rows = [];
+    for (const x of r.rules) {
+      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${C[x.v]}"></i><span><b>${W2[x.v]}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
+      row.addEventListener('pointerdown', (e) => e.stopPropagation());
+      row.addEventListener('click', (e) => { e.stopPropagation(); rows.forEach((q) => q.classList.remove('m-sel')); row.classList.add('m-sel'); showHl(x); sfx('tap'); });
+      body.appendChild(row); rows.push(row);
+    }
+    body.appendChild(el('small', '', 'נגיעה בכלל מאירה את האבנים שלו על הדגם. הכוכבים לפי הירוקים מתוך הירוקים והאדומים; האפורים לא נספרים.'));
     sh.appendChild(body); root.appendChild(sh);
+    const firstRed = r.rules.findIndex((x) => x.v === 'red');
+    if (firstRed >= 0) { rows[firstRed].classList.add('m-sel'); showHl(r.rules[firstRed]); }
     const pts = M.payModel(S, id, r.stars);
-    if (pts) { persist(); try { BASE.addPoints(pts, 'machane:dagam'); } catch (e) { /* */ } sfx('fanfare', { level: 2 }); await party(root, { title: `${'★'.repeat(r.stars)} ${D.he}`, sub: 'הדגם שלך תואם למקור', pts, ms: 2000 }); }
+    if (pts) { persist(); try { BASE.addPoints(pts, 'machane:dagam'); } catch (e) { /* */ } sfx('fanfare', { level: 2 }); await party(root, { title: `${'★'.repeat(r.stars)} ${D.he}`, sub: r.stars === 3 ? 'הדגם שלך תואם למקור בכל הכללים!' : 'הדגם שלך השתפר', pts, ms: 2000 }); }
+    else if (r.stars === 3) { sfx('chime', { level: 2 }); }
   }
+  /** the stones of one rule, lit on the model: red where it breaks, a soft green over the whole model where it holds */
+  function showHl(rule) {
+    const O = tableOrg(), s = O.s; let list;
+    if (rule.v === 'red' && rule.bad.length) list = rule.bad.map(([x, y, z]) => ({ x: O.x0 + (x + 0.5) * s, y: O.y + (y + 0.5) * s, z: O.z0 + (z + 0.5) * s, ok: false, shape: 'full' }));
+    else list = rule.v === 'green' ? [...model.cells.keys()].slice(0, 400).map((k) => { const [x, y, z] = k.split(',').map(Number); return { x: O.x0 + (x + 0.5) * s, y: O.y + (y + 0.5) * s, z: O.z0 + (z + 0.5) * s, ok: true, shape: 'full' }; }) : [];
+    st.hl = { t: performance.now() }; W.showGhosts(list);
+    for (const g of W.root.children) if (g.userData && g.userData.m && g.visible) g.scale.setScalar(s * 1.05);
+    if (rule.v !== 'green' && rule.hint) toast(rule.hint, rule.v === 'red' ? '🔴' : '⚪');
+  }
+  function clearHl() { st.hl = null; W.showGhosts([]); for (const g of W.root.children) if (g.userData && g.userData.m) g.userData.m.material.opacity = 0.42; }
 
   /* ── the arch (§3.2.4): two pillars gap 3…5 apart, 5…9 wedge stones, "בדוק עומס", the keystone last ── */
+  /** the last locked arch stands by the gate (build 149 review: what the child built stays in the world) */
+  let standing = false;
+  function showStand() {
+    const sd = S.keshet && S.keshet.stand;
+    if (!sd || !W) { standing = false; if (W) { W.arch.visible = false; W.hideBoard('arch'); } return; }
+    clearArchColors(); archGap = sd.gap; const fr = M.archFrame(archGap); archB.w = fr.w; archB.cells.clear(); archB.items.clear();
+    for (const [i, j] of sd.stones) archB.cells.set(`${i},${j},0`, { s: 'wedge', r: 0, m: 'gazit' });
+    archB.rev++; archOrder = sd.stones.slice(); st.archFr = fr; buildArchFrame(fr, true); standing = true; redraw();
+  }
   function openArch() {
     if (!M.keshetOpen(done()) && !S.test) { toast('אתגר הקשת נפתח אחרי שלב 12', '🔒'); return; }
-    archGap = 3; resetArch(); setMode('keshet');
+    standing = false; archGap = 3; resetArch(); setMode('keshet');
   }
   function resetArch() {
     const fr = M.archFrame(archGap); archB.w = fr.w; archB.cells.clear(); archB.items.clear(); archB.rev++; archOrder = [];
     st.archFr = fr; buildArchFrame(fr); redraw();
   }
-  function buildArchFrame(fr) {
+  function buildArchFrame(fr, stand) {
     const A = W.arch; while (A.children.length) A.remove(A.children[0]);
     const O = archOrg(); A.position.set(O.x0, O.y, O.z0); A.visible = true;
     const pil = W.std('#D8CFB6'); W.box(1, 3, 1, pil, 0.5, -1.5 + 0.0, 0.5, A); W.box(1, 3, 1, pil, fr.w - 0.5, -1.5, 0.5, A);
     W.box(fr.w + 2, 0.3, 3, W.std('#B89A70'), fr.w / 2, -3.15, 0.5, A);
+    if (stand) { archB.h = fr.rows; return; }
     // the slots' light grid in the plane, the keystone's cell gold
     const gm = new T.LineBasicMaterial({ color: '#FFF4DA', transparent: true, opacity: 0.45 });
     for (let i = 0; i <= fr.w; i++) { const g = new T.BufferGeometry().setFromPoints([V(i, 0, 0.5), V(i, fr.rows, 0.5)]); A.add(new T.Line(g, gm)); }
@@ -557,23 +690,57 @@ export function mountMachane(host) {
     if (why) { toast(why === 'key' ? 'אבן הראשה היא האחרונה שמניחים' : why === 'full' ? 'קשת היא 5 עד 9 אבנים' : 'כאן אי אפשר', '⛔'); sfx('m3bad'); return; }
     archB.cells.set(`${g.x},${g.y},0`, { s: 'wedge', r: 0, m: 'gazit' }); archB.rev++; archOrder.push([g.x, g.y]);
     sfx('thud', { level: 1 }); buzz(10); redraw(); clearArchColors();
+    archLive();
+  }
+  /** after every stone (build 149 review): the colours at once and the gold line of the load through the stones; the lock by itself */
+  function archLive() {
+    const fr = st.archFr; if (!fr || !archOrder.length) { clearArchColors(); return; }
+    const stones = archOrder.slice(), r = M.archCheck(fr, stones);
+    paintArch(r, stones);
+    const keyLast = M.keyCells(fr).some(([i, j]) => i === stones[stones.length - 1][0] && j === stones[stones.length - 1][1]);
+    if (r.locked && keyLast) archLock();
+    else if (r.reached && stones.length >= 3) sfx('xpTick', { n: Math.min(9, r.colors.filter((c) => c === 'green').length) });
+  }
+  function archExplain(i, j) {
+    const fr = st.archFr, n = archOrder.findIndex(([a, b]) => a === i && b === j); if (n < 0) return;
+    const r = M.archCheck(fr, archOrder), c = r.colors[n];
+    toast(c === 'green' ? 'האבן הזאת נשענת טוב על שתי שכנותיה' : !r.reached ? 'הקשת עוד לא מגיעה מעמוד לעמוד: הוסיפו אבנים בין העמודים' : c === 'yellow' ? 'כמעט: קו העומס עובר בקצה האבן. נסו להזיז אותה' : 'קו העומס יוצא מהאבן: היא צריכה שתי שכנות משני צדדיה', c === 'green' ? '🟩' : c === 'yellow' ? '🟨' : '🟥');
   }
   let archCol = [];
   function clearArchColors() { for (const m of archCol) W.arch.remove(m); archCol = []; }
-  async function archCheckNow() {
-    const fr = st.archFr, stones = archOrder.slice(), r = M.archCheck(fr, stones);
+  function paintArch(r, stones) {
     clearArchColors();
     const C = { green: '#4CE06A', yellow: '#F5D02E', red: '#F04A3A' };
     stones.forEach(([i, j], n) => { const m = new T.Mesh(new T.BoxGeometry(1.06, 1.06, 1.06), new T.MeshBasicMaterial({ color: C[r.colors[n]], transparent: true, opacity: 0.45, depthWrite: false })); m.position.set(i + 0.5, j + 0.5, 0.5); W.arch.add(m); archCol.push(m); });
-    const keyLast = stones.length && M.keyCells(fr).some(([i, j]) => i === stones[stones.length - 1][0] && j === stones[stones.length - 1][1]);
-    if (r.locked && keyLast) {
-      sfx('joint', { level: 3 }); buzz([30, 30, 60]);
-      const pts = S.keshet.paid ? 0 : 40; if (pts) { S.keshet.paid = true; persist(); try { BASE.addPoints(pts, 'machane:keshet'); } catch (e) { /* */ } }
-      await party(root, { title: 'הקשת ננעלה!', sub: 'אבן הראשה במקומה, וכל האבנים נשענות', pts });
-    } else if (!r.keyIn) toast('עוד חסרה אבן הראשה, העליונה שבאמצע. היא האחרונה.', '🔑');
-    else { sfx('creak'); toast('האבנים הצהובות והאדומות: הוסיפו תמיכה', '🟨'); }
+    // the line of the load: pillar → stones → pillar, gold where it holds
+    if (r.chain && r.chain.length > 1) {
+      const pts = r.chain.map(([i, j]) => V(i + 0.5, j + 0.5, -0.1));
+      const line = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: r.reached ? '#FFD45A' : '#FFFFFF', transparent: true, opacity: 0.95, depthTest: false }));
+      line.renderOrder = 9; W.arch.add(line); archCol.push(line);
+    }
   }
-
+  async function archCheckNow() {
+    const fr = st.archFr, stones = archOrder.slice(), r = M.archCheck(fr, stones);
+    paintArch(r, stones);
+    const keyLast = stones.length && M.keyCells(fr).some(([i, j]) => i === stones[stones.length - 1][0] && j === stones[stones.length - 1][1]);
+    if (r.locked && keyLast) await archLock();
+    else if (!r.keyIn) toast('עוד חסרה אבן הראשה, העליונה שבאמצע. היא האחרונה.', '🔑');
+    else { sfx('creak'); toast('האבנים הצהובות והאדומות: נגיעה באבן מסבירה מה חסר', '🟨'); }
+  }
+  let locking = false;
+  async function archLock() {
+    if (locking) return; locking = true;
+    try {
+      sfx('joint', { level: 3 }); buzz([30, 30, 60]);
+      // each span its own lock, 40 points once each (3, 4 and 5 amot); the locked arch stays standing by the camp's gate
+      const gaps = S.keshet.gaps || (S.keshet.gaps = {});
+      const pts = gaps[archGap] ? 0 : 40; gaps[archGap] = archOrder.length; S.keshet.paid = true; S.keshet.stand = { gap: archGap, stones: archOrder.slice() }; persist();
+      if (pts) { try { BASE.addPoints(pts, 'machane:keshet'); } catch (e) { /* */ } }
+      const n = Object.keys(gaps).length;
+      await party(root, { title: 'הקשת ננעלה!', sub: `קשת של ${archGap} אמות מ־${archOrder.length} אבנים${n < 3 ? ` · עוד ${3 - n} מרחקים לנסות` : ' · שלושת המרחקים!'}`, pts });
+      refreshHud();
+    } finally { locking = false; }
+  }
   /* ───────── the screen layer ───────── */
   function buildRoot() {
     if (root) root.remove();
@@ -614,26 +781,32 @@ export function mountMachane(host) {
     if (newR) bk.appendChild(el('span', 'm-dot', String(newR))); top.appendChild(bk);
     if (m !== 'dagam') top.appendChild(btn('', '🧱 שולחן הדגמים', 'שולחן הדגמים', () => openModel()));
     if ((M.keshetOpen(done()) || S.test === 'c') && m !== 'keshet') top.appendChild(btn('', '🌉 קשת', 'אתגר הקשת', () => openArch()));
+    if (m === 'build') top.appendChild(btn(st.plan ? 'm-on' : '', '📐', 'שרטוט חדר', () => togglePlan()));
+    top.appendChild(btn('', '📷', 'צילום המחנה', () => photo()));
     top.appendChild(el('span', 'm-sp'));
     const T2 = M.TIERS[tier()];
     top.appendChild(el('span', 'm-pill', m === 'dagam' ? `🧱 דגם ${modelSlot + 1}/3 · חומר בלי הגבלה` : m === 'keshet' ? `🌉 קשת · ${archOrder.length} אבנים (5–9)` : `🏕 המגרש שלי · ${T2.area}×${T2.area} · גובה ${T2.h} · ${plot.count()}/${M.MAX_BLOCKS}`));
     // right: rotate, up / down, row, undo, redo — or the table's and the arch's own
-    const R = hud.right; R.innerHTML = '';
+    const R = hud.right; R.innerHTML = ''; R.classList.toggle('m-grid', building && m !== 'keshet');
     if (building && m !== 'keshet') {
       const r1 = el('div', 'm-row2');
-      r1.appendChild(btn('', '↻', 'סיבוב', () => { st.sel.rot = (st.sel.rot + 1) % 4; sfx('tap'); }));
-      if (m === 'build') { r1.appendChild(btn('', '▲', 'עלייה על הפיגום', () => upDown(1))); r1.appendChild(btn('', '▼', 'ירידה', () => upDown(-1))); }
+      r1.appendChild(btn('', '↻<small>סיבוב</small>', 'סיבוב', () => { st.sel.rot = (st.sel.rot + 1) % 4; sfx('tap'); }));
+      r1.appendChild(btn(st.pick ? 'm-on' : '', '🎯<small>טפטפת</small>', 'טפטפת: לבחור בלוק מהעולם', () => { st.pick = !st.pick; if (st.pick) toast('נוגעים בבלוק קיים כדי לבנות עוד כמוהו', '🎯'); sfx('tap'); refreshHud(); }));
+      const FIN = ['רגיל', 'כהה', 'חם'];
+      const fb = btn(st.sel.f ? 'm-on' : '', `🎨<small>${FIN[st.sel.f | 0]}</small>`, 'גימור', () => { st.sel.f = ((st.sel.f | 0) + 1) % 3; st.sel.kind = 'block'; toast(`גימור: ${FIN[st.sel.f]} (בלי חומר נוסף)`, '🎨'); sfx('brush'); refreshHud(); });
+      r1.appendChild(fb);
+      if (m === 'build') { r1.appendChild(btn('', '▲<small>פיגום</small>', 'עלייה על הפיגום', () => upDown(1))); r1.appendChild(btn('', '▼<small>ירידה</small>', 'ירידה', () => upDown(-1))); }
       R.appendChild(r1);
       const r2 = el('div', 'm-row2');
-      r2.appendChild(btn(S.row ? 'm-on' : '', '⇶ שורה', 'מצב שורה', () => { S.row = !S.row; persist(); sfx('tap'); refreshHud(); }));
+      r2.appendChild(btn(S.row ? 'm-on' : '', '⇶<small>שורה</small>', 'מצב שורה', () => { S.row = !S.row; persist(); sfx('tap'); refreshHud(); }));
       const [B] = curBoard();
-      r2.appendChild(btn(B.undo.length ? '' : 'm-dim', '↶', 'בטל', () => { if (B.doUndo()) { sfx('swoosh'); B === plot ? persist() : saveModel(); refreshHud(); } else if (B.undo.length) toast('אין מספיק חומר כדי לבטל את הפירוק', '🛒'); }));
-      r2.appendChild(btn(B.redo.length ? '' : 'm-dim', '↷', 'חזור', () => { if (B.doRedo()) { sfx('swoosh'); B === plot ? persist() : saveModel(); refreshHud(); } }));
+      r2.appendChild(btn(B.undo.length ? '' : 'm-dim', '↶<small>בטל</small>', 'בטל', () => { if (B.doUndo()) { sfx('swoosh'); B === plot ? persist() : saveModel(); refreshHud(); } else if (B.undo.length) toast('אין מספיק חומר כדי לבטל את הפירוק', '🛒'); }));
+      r2.appendChild(btn(B.redo.length ? '' : 'm-dim', '↷<small>חזור</small>', 'חזור', () => { if (B.doRedo()) { sfx('swoosh'); B === plot ? persist() : saveModel(); refreshHud(); } }));
       R.appendChild(r2);
       if (m === 'build') {
         const r3 = el('div', 'm-row2');
-        r3.appendChild(btn(st.sel.kind === 'item' ? 'm-on' : '', '🪑 פריטים', 'פריטים', () => { closeSheets(); itemsMenu(root, { inv: S.inv, sel: st.sel.t, onPick: (t) => { st.sel = { ...st.sel, kind: 'item', t }; refreshHud(); } }); }));
-        const dk = btn(st.sel.kind === 'deco' ? 'm-on' : '', '🌿', 'קישוטים', () => { closeSheets(); itemsMenu(root, { deco: true, decoInv: S.decoInv, shop: M.SHOP_DECOS, sel: st.sel.t, onPick: (t, have) => { if (have) { st.sel = { ...st.sel, kind: 'deco', t }; refreshHud(); } else buyDeco(t); } }); });
+        r3.appendChild(btn(st.sel.kind === 'item' ? 'm-on' : '', '🪑<small>פריטים</small>', 'פריטים', () => { closeSheets(); itemsMenu(root, { inv: S.inv, sel: st.sel.t, onPick: (t) => { st.sel = { ...st.sel, kind: 'item', t }; refreshHud(); } }); }));
+        const dk = btn(st.sel.kind === 'deco' ? 'm-on' : '', '🌿<small>קישוטים</small>', 'קישוטים', () => { closeSheets(); itemsMenu(root, { deco: true, decoInv: S.decoInv, shop: M.SHOP_DECOS, sel: st.sel.t, onPick: (t, have) => { if (have) { st.sel = { ...st.sel, kind: 'deco', t }; refreshHud(); } else buyDeco(t); } }); });
         const dn = Object.values(S.decoInv).reduce((a, n) => a + (n | 0), 0); if (dn) dk.appendChild(el('span', 'm-dot', String(dn)));
         r3.appendChild(dk); R.appendChild(r3);
       }
@@ -642,14 +815,14 @@ export function mountMachane(host) {
         for (let i = 0; i < 3; i++) r3.appendChild(btn(modelSlot === i ? 'm-on' : '', String(i + 1), `דגם ${i + 1}`, () => { saveModel(); modelSlot = i; model.unpack(S.models[i] || null); refreshHud(); }));
         R.appendChild(r3);
         const r4 = el('div', 'm-row2');
-        r4.appendChild(btn('', '🗑', 'למחוק את הדגם', async () => { if (await ask(root, 'למחוק את הדגם?', 'כן, למחוק', 'לא')) { model.unpack(null); saveModel(); refreshHud(); } }));
-        r4.appendChild(btn('y', '🏛 השווה למקור', 'אתגר הדגם', () => modelChallenge()));
+        r4.appendChild(btn('', '🗑<small>מחיקה</small>', 'למחוק את הדגם', async () => { if (await ask(root, 'למחוק את הדגם?', 'כן, למחוק', 'לא')) { model.unpack(null); saveModel(); refreshHud(); } }));
+        r4.appendChild(btn('y m-wide', '🏛 השווה למקור', 'אתגר הדגם', () => modelChallenge()));
         R.appendChild(r4);
       }
     }
     if (m === 'keshet') {
       const r1 = el('div', 'm-row2');
-      for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
+      for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות${S.keshet.gaps && S.keshet.gaps[g] ? ' ✓' : ''}`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
       R.appendChild(r1);
       const r2 = el('div', 'm-row2');
       r2.appendChild(btn('', '↺ מההתחלה', 'מההתחלה', () => { resetArch(); refreshHud(); }));
@@ -672,8 +845,65 @@ export function mountMachane(host) {
     if (nh === k.h) { toast(d > 0 ? 'גובה מקסימלי' : 'כבר על הקרקע', d > 0 ? '⛔' : '🪜'); return; }
     const bx = Math.floor(k.x - P1.x0), bz = Math.floor(k.z - P1.z0);
     if (d > 0 && (plot.get(bx, nh + 1, bz) || plot.get(bx, nh, bz))) { toast('יש בלוק מעל הראש', '⛔'); return; }
-    k.h = nh; k.y = groundY(k.x, k.z) + k.h; sfx('wood'); W.setScaffold(k.h > 0, k.x, groundY(k.x, k.z), k.z, k.h);
+    k.h = nh; k.scaf = nh > 0; k.y = groundY(k.x, k.z) + k.h; sfx('wood'); W.setScaffold(k.h > 0, k.x, groundY(k.x, k.z), k.z, k.h);
   }
+  /* ── 📷 the camp's photo (build 149 review): the screen layer hides, the camera steps back, one frame is kept; a sheet to save it ── */
+  async function photo() {
+    if (!root || st.cam.fly || st.snapping) return;
+    st.snapping = true; closeSheets(); W.showGhosts([]);
+    const keep = { dist: st.cam.dist, pitch: st.cam.pitch };
+    root.classList.add('m-snap'); st.cam.dist = Math.max(st.cam.dist, 22); st.cam.pitch = Math.max(st.cam.pitch, 0.6);
+    await new Promise((r) => setTimeout(r, 750));
+    let url = '';
+    try { host.renderer.render(host.scene, viewCam); url = host.renderer.domElement.toDataURL('image/jpeg', 0.9); } catch (e) { /* a tainted or lost canvas: no photo */ }
+    sfx('seal'); buzz(20);
+    const fl = el('div', 'm-flash'); root.appendChild(fl); setTimeout(() => fl.remove(), 400);
+    root.classList.remove('m-snap'); Object.assign(st.cam, keep); st.snapping = false;
+    if (!url) { toast('הצילום לא הצליח', '📷'); return; }
+    const sh = el('div', 'm-sheet m-photo'); const head = el('h2', '', `📷 המחנה שלי<span class="m-sp"></span>`);
+    const a = el('a', 'b y', '💾 לשמור תמונה'); a.href = url; a.download = 'machane-habonim.jpg'; a.addEventListener('pointerdown', (e) => e.stopPropagation());
+    head.appendChild(a); head.appendChild(btn('', '✕', 'סגור', () => sh.remove())); sh.appendChild(head);
+    const im = el('img'); im.src = url; im.alt = 'המחנה שלי'; sh.appendChild(im); root.appendChild(sh);
+  }
+
+  /* ── 📐 the blueprint (DQB2's plans, build 149 review): a 5 × 5 room in blue glass near the kohen (walls 2 high, one door toward
+   *    him), gold squares for the recipe's items; every stone set in it rings a rising note; it goes when the room stands ── */
+  function togglePlan() {
+    if (st.plan) { st.plan = null; W.showPlan([]); refreshHud(); return; }
+    const open = M.recipesOpen(done()); const rid = open.find((id) => !S.recipes.includes(id)) || open[0]; const R = M.RECIPES.find((r) => r.id === rid);
+    const k = st.kohen, kx = Math.floor(k.x - P1.x0), kz = Math.floor(k.z - P1.z0), lo = plot.lo(), hi = plot.lo() + plot.area - 5;
+    const free = (x0, z0) => { for (let x = x0; x < x0 + 5; x++) for (let z = z0; z < z0 + 5; z++) for (let y = 0; y < 2; y++) { const key = `${x},${y},${z}`; if (plot.cells.has(key) || plot.items.has(key) || plot.decos.has(key)) return false; } return true; };
+    let best = null;
+    for (let x0 = lo; x0 <= hi; x0++) for (let z0 = lo; z0 <= hi; z0++) { if (!free(x0, z0)) continue; const d = Math.hypot(x0 + 2.5 - kx, z0 + 2.5 - kz); if (d >= 2.5 && (!best || d < best.d)) best = { x0, z0, d }; }
+    if (!best) { toast('אין מקום פנוי של 5 על 5 במגרש', '📐'); return; }
+    const { x0, z0 } = best;
+    // the door: the middle of the side that faces the kohen
+    const dx = kx - (x0 + 2), dz = kz - (z0 + 2); const door = Math.abs(dx) > Math.abs(dz) ? [dx > 0 ? x0 + 4 : x0, z0 + 2] : [x0 + 2, dz > 0 ? z0 + 4 : z0];
+    const walls = [];
+    for (let x = x0; x < x0 + 5; x++) for (let z = z0; z < z0 + 5; z++) { if (!(x === x0 || x === x0 + 4 || z === z0 || z === z0 + 4)) continue; if (x === door[0] && z === door[1]) continue; for (let y = 0; y < 2; y++) walls.push([x, y, z]); }
+    const inner = []; for (let x = x0 + 1; x < x0 + 4; x++) for (let z = z0 + 1; z < z0 + 4; z++) inner.push([x, z]);
+    inner.sort((a, b) => Math.hypot(b[0] - door[0], b[1] - door[1]) - Math.hypot(a[0] - door[0], a[1] - door[1]));   // (the items far from the door)
+    st.plan = { rid, walls, items: R.items.map((t, i) => ({ t, at: inner[i] })) };
+    planDraw(); sfx('page'); refreshHud();
+    const cnt = {}; for (const t of R.items) cnt[t] = (cnt[t] | 0) + 1;
+    toast(`שרטוט ${R.he}: הקירות הכחולים, ואז ${Object.entries(cnt).map(([t, n]) => `${n > 1 ? n + ' ' : ''}${M.ITEMS[t].he}`).join(', ')}`, '📐');
+  }
+  function planDraw() {
+    if (!st.plan) { W.showPlan([]); return; }
+    const O = org(), list = [];
+    for (const [x, y, z] of st.plan.walls) if (!plot.get(x, y, z)) list.push({ x: O.x0 + x + 0.5, y: O.y + y + 0.5, z: O.z0 + z + 0.5 });
+    for (const it of st.plan.items) { const [x, z] = it.at; if (!plot.items.has(`${x},0,${z}`)) list.push({ x: O.x0 + x + 0.5, y: O.y + 0.5, z: O.z0 + z + 0.5, item: true }); }
+    W.showPlan(list);
+  }
+  function planTick(cells) {
+    const P = st.plan; if (!P) return;
+    const key = new Set(P.walls.map((c) => c.join(',')));
+    if (!cells.some((c) => key.has(c.join(',')))) { planDraw(); return; }
+    const n = P.walls.filter(([x, y, z]) => plot.get(x, y, z)).length;
+    sfx('xpTick', { n: 1 + (n % 9) }); planDraw();
+    if (n === P.walls.length && !P.wallsDone) { P.wallsDone = true; sfx('chime', { level: 2 }); toast('הקירות עומדים! עכשיו הפריטים על הריבועים הזהובים (🪑)', '📐'); }
+  }
+
   async function buyDeco(t) {
     const D = M.DECOS[t]; if (!D || !M.SHOP_DECOS.includes(t)) return;
     if (decoTotal() >= M.MAX_DECOS) { toast('הגעת ל־60 קישוטים', '⛔'); return; }
@@ -695,10 +925,12 @@ export function mountMachane(host) {
     if (st.mode === 'walk' || st.mode === 'build') {
       for (const r of st.rooms) if (r.recipe) {
         const R = M.RECIPES.find((x) => x.id === r.recipe);
-        want.set('r' + r.key, { x: O.x0 + r.centre.x, y: O.y + r.y + 2.6, z: O.z0 + r.centre.z, html: esc(R.he), cls: 'm-lbl m-gold' });
+        const lv = S.recipes.includes(R.id) ? M.roomLevel(plot, r) : 1;
+        want.set('r' + r.key, { x: O.x0 + r.centre.x, y: O.y + r.y + 2.6, z: O.z0 + r.centre.z, html: `${esc(R.he)} ${'★'.repeat(lv)}${lv < 3 ? `<small style="opacity:.7"> · ${lv === 1 ? 2 : 4} קישוטים = ★${lv + 1}</small>` : ''}`, cls: 'm-lbl m-gold' });
         const st0 = [...plot.items.entries()].find(([k, it]) => { const [x, y, z] = k.split(',').map(Number); return y === r.y && it.t === R.items[0] && r.cells.some(([a, b]) => a === x && b === z); });
         if (st0 && (S.roomDeco[R.id] | 0) < (S.arrivals | 0)) { const [x, y, z] = st0[0].split(',').map(Number); want.set('s' + r.key, { x: O.x0 + x + 0.5, y: O.y + y + 1.4, z: O.z0 + z + 0.5, html: '✨', cls: 'm-lbl m-spark' }); }
       }
+      if (W && W.table) { const best = Math.max(0, ...Object.values(S.dagam).map((n) => n | 0)); const tp = W.table.position; want.set('dagam', { x: tp.x, y: tp.y + 2.4, z: tp.z, html: best ? `🏛 הדגם שלך ${'★'.repeat(best)}` : '🧱 שולחן הדגמים', cls: 'm-lbl' + (best === 3 ? ' m-gold' : '') }); }
       for (const s of st.signs) want.set('g' + s.text + s.at.x + s.at.z, { x: O.x0 + s.at.x, y: O.y + s.at.y + 2.4, z: O.z0 + s.at.z, html: (s.kind === 'miss' ? '🧩 ' : s.kind === 'open' ? '🚪 ' : '📏 ') + esc(s.text), cls: 'm-lbl' });
     }
     for (const [k, e] of labels) if (!want.has(k)) { e.remove(); labels.delete(k); }
@@ -749,7 +981,7 @@ export function mountMachane(host) {
 
   const api = {
     enter: (o) => enter({ force: true, ...(o || {}) }), exit, setMode, openModel, openArch,
-    state: () => ({ k3: K && K.state ? K.state() : null, cartBusy: !!(W && W.cartBusy), camAt: camera.position.toArray().map(Math.round), viewAt: viewCam.position.toArray().map(Math.round), on: st.on, mode: st.mode, tier: tier(), open: isOpen(), inv: { ...S.inv }, cart: { ...S.cart }, blocks: plot.count(), items: plot.items.size, decos: plot.decos.size, rooms: st.rooms.map((r) => ({ recipe: r.recipe, n: r.cells.length, y: r.y })), signs: st.signs.map((s) => s.text), recipes: S.recipes.slice(), kohen: { ...st.kohen, walkTo: null }, cam: { dist: st.cam.dist, over: st.cam.over, fly: !!st.cam.fly }, tut: S.tut, arrivals: S.arrivals, keshet: { ...S.keshet, stones: archOrder.length }, dagam: { ...S.dagam }, models: S.models.map((m) => (m ? m.blocks.length : 0)) }),
+    state: () => ({ k3: K && K.state ? K.state() : null, cartBusy: !!(W && W.cartBusy), camAt: camera.position.toArray().map(Math.round), viewAt: viewCam.position.toArray().map(Math.round), on: st.on, mode: st.mode, tier: tier(), open: isOpen(), inv: { ...S.inv }, cart: { ...S.cart }, blocks: plot.count(), items: plot.items.size, decos: plot.decos.size, rooms: st.rooms.map((r) => ({ recipe: r.recipe, n: r.cells.length, y: r.y })), signs: st.signs.map((s) => s.text), recipes: S.recipes.slice(), kohen: { ...st.kohen, walkTo: null }, cam: { dist: st.cam.dist, over: st.cam.over, fly: !!st.cam.fly }, tut: S.tut, arrivals: S.arrivals, keshet: { ...S.keshet, stones: archOrder.length }, sel: { ...st.sel }, pick: st.pick, plan: st.plan ? { rid: st.plan.rid, walls: st.plan.walls.length, done: !!st.plan.wallsDone } : null, hl: !!st.hl, crates: !!st.crates, roomLv: { ...S.roomLv }, dagam: { ...S.dagam }, models: S.models.map((m) => (m ? m.blocks.length : 0)) }),
     // robots: place / remove in board cells, pick a material / shape / item, check the arch / the model
     place: (x, y, z, shape = 'full', mat = 'even') => { const r = plot.place(x, y, z, shape, 0, mat); if (r.ok) persist(); return r; },
     item: (x, y, z, t) => { const r = plot.placeItem(x, y, z, t, 0); if (r.ok) persist(); return r; },
@@ -758,7 +990,8 @@ export function mountMachane(host) {
     archPut: (i, j) => archPlace({ x: i, y: j, z: 0 }), archCheck: () => archCheckNow(),
     modelPut: (x, y, z) => { const r = model.place(x, y, z, 'full', 0, 'gazit'); saveModel(); return r; }, modelCheck: () => modelChallenge(),
     credit: (k, lv, stars) => { const c = M.creditStars(S, k, lv, stars); persist(); return c; },
-    cart: () => cartArrives(), tap: (x, y) => tap(x, y), aim: (x, y) => { const g = aimGhost(x, y); return g && { x: g.x, y: g.y, z: g.z, ok: g.ok, why: g.why, hit: g.P && g.P.hit, ground: g.P && g.P.ground, out: g.P && g.P.out }; }, cam: (o) => Object.assign(st.cam, o || {}), board: () => plot, world: () => W, M, ground: (x, z) => host.ground(x, z),
+    dbg: () => ({ row: S.row, drag: drag && { kind: drag.kind, moved: drag.moved, start: !!drag.start }, ptrs: ptrs.size, sel: st.sel, pick: st.pick }),
+    cart: (o) => cartArrives({ auto: true, ...(o || {}) }), openCrates: () => st.crates && st.crates.open(), tap: (x, y) => tap(x, y), aim: (x, y) => { const g = aimGhost(x, y); return g && { x: g.x, y: g.y, z: g.z, ok: g.ok, why: g.why, hit: g.P && g.P.hit, ground: g.P && g.P.ground, out: g.P && g.P.out }; }, cam: (o) => Object.assign(st.cam, o || {}), board: () => plot, world: () => W, M, ground: (x, z) => host.ground(x, z),
   };
   try { globalThis.__MCH = api; } catch (e) { /* */ }
   return api;

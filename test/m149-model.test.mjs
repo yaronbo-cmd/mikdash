@@ -111,3 +111,44 @@ test('the save: pack / unpack, versioned', () => {
   assert.equal(C.get(1, 0, 1).r, 2); assert.equal(C.items.size, 1);
   assert.equal(M.norm({ v: 99 }).v, M.VERSION);
 });
+
+/* ── the build 149 review, round 1 ── */
+test('a rectangle: a floor 4 × 3 in one step, cut by the stock; a wall over a row leans on it', () => {
+  const inv = { gazit: 10 };
+  const B = M.createBoard({ w: 12, d: 12, h: 6, inv });
+  const R = B.rectCells(1, 0, 1, 'x', 1, 4, 'z', 1, 3, 'full', 'gazit');
+  assert.equal(R.length, 12); assert.equal(R.filter((c) => c.ok).length, 10); assert.equal(R.filter((c) => c.why === 'mat').length, 2);
+  assert.equal(B.placeRow(R, 'full', 0, 'gazit'), 10); assert.equal(inv.gazit, 0);
+  B.doUndo(); assert.equal(B.count(), 0); assert.equal(inv.gazit, 10);
+  const E = M.createBoard({ w: 12, d: 12, h: 6 });
+  const wall = E.rectCells(0, 0, 0, 'x', 1, 5, 'y', 1, 3, 'full', 'even');
+  assert.equal(wall.filter((c) => c.ok).length, 15);   // (the upper rows lean on the row under them)
+  const air = E.rectCells(0, 3, 0, 'x', 1, 3, 'z', 1, 3, 'full', 'even');
+  assert.ok(air.every((c) => !c.ok && c.why === 'air'));
+});
+test('a finish is kept through undo, pack and unpack', () => {
+  const B = M.createBoard({ w: 8, d: 8, h: 4 });
+  B.place(1, 0, 1, 'full', 0, 'even', { f: 2 }); B.place(2, 0, 1, 'lo', 0, 'even');
+  const P = B.pack(); const C = M.createBoard({ w: 8, d: 8, h: 4 }); C.unpack(P);
+  assert.equal(C.get(1, 0, 1).f, 2); assert.equal(C.get(2, 0, 1).f, undefined); assert.equal(C.get(2, 0, 1).s, 'lo');
+  B.doUndo(); B.doUndo(); B.doRedo(); assert.equal(B.get(1, 0, 1).f, 2);
+});
+test('the model check: bounds alone are not a square; a broken wall names its missing stones', () => {
+  const B = M.createBoard({ w: 20, d: 20, h: 12, unlimited: true });
+  for (const [x, z] of [[0, 0], [5, 0], [0, 5], [5, 5]]) B.place(x, 0, z, 'full', 0, 'gazit');
+  let r = M.checkModel(B, 'har'); const sq = r.rules.find((x) => x.id === 'square');
+  assert.equal(sq.v, 'red'); assert.equal(sq.bad.length, 32); assert.ok(sq.hint);
+  for (let x = 0; x < 6; x++) for (let z = 0; z < 6; z++) if (!B.get(x, 0, z)) B.place(x, 0, z, 'full', 0, 'gazit');
+  for (let x = 0; x < 6; x++) for (let z = 0; z < 6; z++) if (x === 0 || x === 5 || z === 0 || z === 5) B.place(x, 1, z, 'full', 0, 'gazit');
+  B.remove(3, 1, 0);
+  r = M.checkModel(B, 'har'); const w = r.rules.find((x) => x.id === 'wall');
+  assert.equal(w.v, 'red'); assert.deepEqual(w.bad, [[3, 1, 0]]); assert.equal(r.stars, 2);
+  B.place(3, 1, 0, 'full', 0, 'gazit'); r = M.checkModel(B, 'har'); assert.equal(r.stars, 3);
+});
+test('a room grows with the decorations inside it', () => {
+  const B = M.createBoard({ w: 8, d: 8, h: 4 });
+  const room = { y: 0, cells: [[1, 1], [1, 2], [2, 1], [2, 2]] };
+  assert.equal(M.roomLevel(B, room), 1);
+  B.decos.set('1,0,1', { t: 'agan', r: 0 }); B.decos.set('2,0,2', { t: 'agan', r: 0 }); assert.equal(M.roomLevel(B, room), 2);
+  B.decos.set('1,0,2', { t: 'agan', r: 0 }); B.decos.set('2,0,1', { t: 'agan', r: 0 }); assert.equal(M.roomLevel(B, room), 3);
+});

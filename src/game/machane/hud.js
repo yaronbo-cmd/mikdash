@@ -70,7 +70,32 @@ export const CSS = `
 .mch .m-rules{display:flex;flex-direction:column;gap:6px;margin:4px 0}
 .mch .m-rules span{display:flex;gap:8px;align-items:center;font:700 14px Heebo}
 .mch .m-rules i{width:14px;height:14px;border-radius:7px;display:inline-block;flex:none}
+.mch .m-right.m-grid{display:grid;grid-template-columns:repeat(4,54px);gap:6px;direction:rtl}
+.mch .m-right.m-grid .m-row2{display:contents}
+.mch .m-right.m-grid .b{min-width:54px;width:54px;height:54px;padding:0;flex-direction:column;gap:0;font-size:20px;line-height:1}
+.mch .m-right.m-grid .b small{font:800 10px Heebo;margin-top:2px}
+.mch .m-right.m-grid .b.m-wide{grid-column:span 3;width:auto;flex-direction:row;font-size:15px;gap:4px}
+.mch .m-burst{position:absolute;pointer-events:none;font-size:22px;transform:translate(-50%,-50%);animation:mchBurst .8s ease-out forwards}
+@keyframes mchBurst{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
+.mch .b.m-crate{position:absolute;transform:translate(-50%,-100%);flex-direction:column;gap:0;font-size:30px;min-width:64px;min-height:64px;background:linear-gradient(#FFE07A,#F5B82E);box-shadow:0 3px 0 #B07A12,0 0 0 4px rgba(255,255,255,.7),0 6px 16px rgba(0,0,0,.35);animation:mchBob .8s ease-in-out infinite alternate}
+.mch .b.m-crate small{font:900 12px Heebo}
+.mch .b small{font:800 11px Heebo}
+.mch .m-sheet.m-side{inset:62px auto 10px max(10px,env(safe-area-inset-left));width:min(320px,42vw)}
+.mch .m-sheet.m-side .m-body{display:flex;flex-direction:column;gap:8px}
+.mch .m-starsb{flex:none;font:900 30px Heebo;color:#E9A92A;text-align:center}
+.mch .m-rule{flex:none;display:flex;gap:8px;align-items:flex-start;text-align:right;background:#fff;border:0;border-radius:12px;padding:8px 10px;min-height:48px;font:700 14px Heebo;color:#2A1E10;box-shadow:0 2px 5px rgba(0,0,0,.12);cursor:pointer}
+.mch .m-rule i{width:16px;height:16px;border-radius:8px;flex:none;margin-top:3px}
+.mch .m-rule span{display:flex;flex-direction:column;gap:2px}
+.mch .m-rule em{font-style:normal;color:#B0281A;font-weight:900}
+.mch .m-rule small{opacity:.65;font-size:11px}
+.mch .m-rule.m-sel{box-shadow:0 0 0 3px #3D9BE0}
+.mch.m-snap>*:not(.m-stage):not(.m-flash){visibility:hidden!important}
+.mch .m-flash{position:absolute;inset:0;background:#fff;animation:mchFlashOut .4s ease-out forwards;pointer-events:none}
+@keyframes mchFlashOut{to{opacity:0}}
+.mch .m-sheet.m-photo img{flex:1;min-height:0;object-fit:contain;background:#2A1E10}
+.mch .m-sheet.m-photo a.b{text-decoration:none}
 body.mch-on>*:not(canvas):not(.mch):not(script):not(style):not(.mch-keep){visibility:hidden!important}
+body.mch-on>*:not(canvas):not(.mch):not(script):not(style):not(.mch-keep) *{visibility:hidden!important}
 @media (max-height:420px){.mch .m-slot{width:50px;height:58px}.mch .m-slot .m-sw{width:28px;height:24px}.mch .m-right{bottom:94px}.mch .m-joy{width:116px;height:116px}.mch .m-joy i{left:33px;top:33px}}
 `;
 

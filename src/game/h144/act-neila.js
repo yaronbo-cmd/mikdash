@@ -29,17 +29,20 @@ export const NEILA_ACT = {
       const F = frameOf(g); Q.beam = A.box(13, 0.55, 0.55, mats(A.T).cedarD, F.c - 12.8, FLOOR + 0.3, F.zb + F.k * 0.3);
       const c = gateCam(g, { d: 24, up: 9, ty: FLOOR + 6 }); X.shot(c.eye, c.aim, 1.1);
     }
+    let gy0 = FLOOR;
+    /** the slab seen from the court's side of it, from above (the wall of the chel side is behind the camera otherwise) */
+    const slabCam = () => ({ eye: [W4.slab[0] + 7, gy0 + 8, W4.slab[1] + 5], aim: [W4.slab[0], gy0, W4.slab[1]] });
     const def = {
       build(A) {
         A0 = A;
         try { const E = X.pack && X.pack.time; if (E && E.setTime) E.setTime('dusk'); } catch (e) { /* */ }
-        const Ms = mats(A.T); let gy = FLOOR; try { gy = X.ground(W4.slab[0], W4.slab[1]); } catch (e) { /* */ }
+        const Ms = mats(A.T); let gy = FLOOR; try { gy = X.ground(W4.slab[0], W4.slab[1]); } catch (e) { /* */ } gy0 = gy;
         A.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], gy + 0.15, W4.slab[1]); slabY = gy + 0.15;
         A.keys = A.box(0.6, 1.0, 0.15, Ms.cedarL, W4.slab[0], gy + 0.6, W4.slab[1]);
         A.stand = { x: W4.slab[0], z: W4.slab[1] + 6 };
         max = 40 * 6 + 40;
       },
-      cam() { return { eye: [W4.slab[0] + 4, FLOOR + 9, W4.slab[1] - 10], aim: [W4.slab[0], FLOOR, W4.slab[1]] }; },
+      cam() { return slabCam(); },
       ready(A) { A.bot = { step: () => btn(A) }; A.hint = LBL.ring; },
       claim(f, A) { if (A.finished || !cur()) return null; return near(f, btn(A), 60) ? (kind() === 'ring' ? 'ring' : 'step') : null; },
       move(f) { if (f.role === 'ring') ringK = Math.max(ringK, Math.min(1, (f.y0 - f.y) / 160)); },
@@ -81,7 +84,7 @@ export const NEILA_ACT = {
           A.snd(quiet ? 'wood' : 'grind'); if (k === 'leafB') { const q2 = mag(((st.gates[g].hang || [])[0] || { L: [0, 0] }).L || [0, 0]) < 2; const n = quiet && q2 ? 40 : 20; pts += n; try { X.hit(A.at(), n >= 40 ? 'gold' : 'good', { text: '' }); } catch (e) { /* */ } }
         } else if (k === 'keyUp') { for (let j = 0; j < 3; j++) setTimeout(() => A.snd('tap'), 150 * j); }
         else if (k === 'boltIn') A.snd('wood');
-        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); if (g === ORDER[ORDER.length - 1]) { const c2 = { eye: [W4.slab[0] + 4, FLOOR + 9, W4.slab[1] - 10], aim: [W4.slab[0], FLOOR, W4.slab[1]] }; X.shot(c2.eye, c2.aim, 1.2); } }
+        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); if (g === ORDER[ORDER.length - 1]) { const c2 = slabCam(); X.shot(c2.eye, c2.aim, 1.2); } }
       } else if (k === 'take') { A.keys.visible = false; A.snd('rope'); if (Q === null) goGate(A, ORDER[0]); }
       else if (k === 'back') { A.snd('rope'); A.keys.visible = true; }
       else if (k === 'down') { A.snd('stone'); pts += 40; }

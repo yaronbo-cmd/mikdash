@@ -28,6 +28,8 @@ export const TLIYA_ACT = {
     const visit = X.M && X.M.visitNo ? X.M.visitNo('tliya') : 1;
     const LF = () => (M ? M.cur() : null);
     const pivotScr = (A, i) => { const P = pivotOf(gk, i); return S(A, { x: P.x, y: FLOOR + 0.2, z: P.z }); };
+    /** the loupe: in the middle; while the leaf swings, on the side away from its free edge (the edge is what the left hand holds) */
+    const lp = (A) => { const p = M && M.part; if (Q && (p === 'swing' || p === 'wtune' || p === 'wtest' || p === 'wicket' || p === 'band')) { const e = edgeScr(A, M.leaf); return loupeAt(A, e.x > A.W / 2 ? -1 : 1); } return loupeAt(A, 0); };
     const edgeScr = (A, i) => S(A, onLeaf(A.T, Q.leaves[i], LEAF_W - 0.4, 9, 0));
     const def = {
       build(A) {
@@ -54,12 +56,12 @@ export const TLIYA_ACT = {
       },
       cam(A) { return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
-        A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = loupeAt(A, 0); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => actPt(A), left: () => leftPt(A), again: () => againPt(A), loupe: () => loupeAt(A, 0), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w), edgeAt: (th) => { const P = pivotOf(gk, M.leaf), r = LEAF_W - 0.4; return S(A, { x: P.x + Math.cos(th) * r * (M.leaf ? -1 : 1), y: FLOOR + 9, z: P.z + Math.sin(th) * r * F.k }); } };
+        A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = lp(A); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => actPt(A), left: () => leftPt(A), again: () => againPt(A), loupe: () => lp(A), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w), edgeAt: (th) => { const P = pivotOf(gk, M.leaf), r = LEAF_W - 0.4; return S(A, { x: P.x + Math.cos(th) * r * (M.leaf ? -1 : 1), y: FLOOR + 9, z: P.z + Math.sin(th) * r * F.k }); } };
         A.hint = A.lv === 3 ? 'הפשפש: נוגעים בחור שבכנף, והוא נעמד בו' : 'אבן הציר: "בדיקה" בשמאל משחירה איפה שהשבלונה נוגעת';
       },
       claim(f, A) {
         if (!M || M.done) return null;
-        const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = loupeAt(A, 0), f0 = LF();
+        const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = lp(A), f0 = LF();
         if (part === 'soot') {
           if (near(f, cupPt(A), 24)) { M.check(); A.snd('scrape'); V.rockT = 0.3; return 'tap'; }
           for (const s of [0, 1]) if (near(f, { x: P.x + (s ? 1 : -1) * (P.R - 14), y: P.y }, 26)) { M.rock(s); A.snd('stone'); V.rockT = 0.6; V.rockS = s; return 'tap'; }
@@ -137,7 +139,7 @@ export const TLIYA_ACT = {
       },
       draw(g, A) {
         if (!M || M.done) return;
-        const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = loupeAt(A, 0), f0 = LF();
+        const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = lp(A), f0 = LF();
         if (part === 'soot') { drawCup(A, P); const c = cupPt(A); A.disc(c.x, c.y, 22 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('בדיקה', c.x, c.y + P.R - 6, { px: 13 }); }
         if (part === 'stone') { drawStone(A, P); const w = stoneWedgePt(A); A.disc(w.x, w.y, 26 + 2 * Math.sin(A.t * 5), 'rgba(110,70,30,.85)', '#FFD24A', 3); A.text('◤', w.x, w.y, { px: 22, stroke: false }); }
         if (part === 'lift' || part === 'lower') { const p = S(A, V.lever.position); A.disc(p.x, p.y, 18 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); const h = A.has(part === 'lift' ? 'lift' : 'lower'); if (h) A.seg(p, h, 'rgba(255,235,190,.6)', 4); else A.text(part === 'lift' ? '⬇' : '⬆', R.x, R.y, { px: 40, stroke: false }); }
@@ -158,8 +160,8 @@ export const TLIYA_ACT = {
     const trestlePt = (A, i) => S(A, V.trestles[M.leaf][i].position);
     /** THE PARTS THE HANDS TOUCH (spec §0: "נוגעים בחלק שרואים"): the template's pivot in the cup (the check), the wedge by
      *  the stone, the collar on the axis' head, the wicket itself — no button in a corner */
-    const cupPt = (A) => { const P = loupeAt(A, 0); return { x: P.x, y: P.y }; };
-    const stoneWedgePt = (A) => { const P = loupeAt(A, 0); return { x: P.x + P.R * 0.6, y: P.y + P.R * 0.62 }; };
+    const cupPt = (A) => { const P = lp(A); return { x: P.x, y: P.y }; };
+    const stoneWedgePt = (A) => { const P = lp(A); return { x: P.x + P.R * 0.6, y: P.y + P.R * 0.62 }; };
     const collarPt = (A) => { const P = pivotOf(gk, M.leaf); return S(A, { x: P.x, y: FLOOR + LEAF_H + 0.4, z: P.z }); };
     const againPt = (A) => { const c = collarPt(A); return { x: c.x, y: c.y - 64 }; };
     const wickPt = (A) => (V.wick && V.wick.visible ? S(A, V.wick.position) : S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)));
@@ -173,7 +175,7 @@ export const TLIYA_ACT = {
     }
     function leftPt(A) { const p = M.part; if (p === 'soot') return cupPt(A); if (p === 'collar') return collarPt(A); return leftBtn(A); }
     const latchPt = (A) => S(A, { x: F.c + (M.leaf ? 5.6 : -5.6), y: FLOOR + 11, z: F.inn(1.2) });
-    const wedgePt = (A, w) => { const P = loupeAt(A, 0), a = (WEDGE_DEG[w] * Math.PI) / 180; return { x: P.x + Math.cos(a) * P.R * 0.62 * (M.leaf ? -1 : 1), y: P.y - Math.sin(a) * P.R * 0.62 }; };
+    const wedgePt = (A, w) => { const P = lp(A), a = (WEDGE_DEG[w] * Math.PI) / 180; return { x: P.x + Math.cos(a) * P.R * 0.62 * (M.leaf ? -1 : 1), y: P.y - Math.sin(a) * P.R * 0.62 }; };
     const bandPt = (A, leaf, w) => { const L = leftBtn(A); return { x: L.x - 36 + w * 36 + (leaf ? 0 : 0), y: L.y - 70 + leaf * 58 }; };
     /** the leaf's angle under the left thumb: the thumb on the floor's plane at the edge's height, its angle round the pivot */
     function thetaAt(A, f) {
@@ -181,12 +183,12 @@ export const TLIYA_ACT = {
       const dx = (q.x - P.x) * (M.leaf ? -1 : 1), dz = (q.z - P.z) * F.k; return Math.max(0, Math.min(SW.MAX, Math.atan2(dz, dx)));
     }
     function claimSwing(f, A) {
-      const P = loupeAt(A, 0), R = rightBtn(A);
+      const P = lp(A), R = rightBtn(A);
       if (M.part === 'wtune' && near(f, wickPt(A), 44) && !A.has('hammer')) { M.wTuned(); A.snd('wood'); return 'tap'; }
       for (let w = 0; w < 3; w++) if (near(f, wedgePt(A, w), 26)) { wSel = w; A.snd('tap'); return 'tap'; }
       if (near(f, edgeScr(A, M.leaf), 70)) { const th = thetaAt(A, f); if (th != null) M.hold(th); return 'hold'; }
-      if (isLeft(f, A)) return null;
       if (Math.hypot(f.x - P.x, f.y - P.y) < P.R + 40 && M.part !== 'wtest') return 'hammer';
+      if (isLeft(f, A)) return null;
       return M.part === 'wtune' ? 'hammer' : 'push';
     }
     function onEvent(e, A) {

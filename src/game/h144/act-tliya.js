@@ -54,7 +54,7 @@ export const TLIYA_ACT = {
       },
       cam(A) { return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
-        A.bot = { right: () => rightBtn(A), left: () => leftBtn(A), loupe: () => loupeAt(A, 0), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w) };
+        A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = loupeAt(A, 0); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => rightBtn(A), left: () => leftBtn(A), loupe: () => loupeAt(A, 0), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w) };
         A.hint = A.lv === 3 ? 'הפשפש: נוגעים בחור שבכנף, והוא נעמד בו' : 'אבן הציר: "בדיקה" בשמאל משחירה איפה שהשבלונה נוגעת';
       },
       claim(f, A) {
@@ -200,6 +200,7 @@ export const TLIYA_ACT = {
       else if (p === 'peg') A.hint = 'מוציאים את היתד שמחזיק את המנוף';
       else if (p === 'lower') A.hint = 'ימין: מעלים לאט, והכנף יורדת בדיוק כמו האגודל';
       else if (p === 'collar') A.hint = f0.collar ? 'נוגעים בתפס המסגרת: הכנף משתחררת' : 'שמאל: חצי החבק · ימין: סוגרים';
+      else if (p === 'swing' && M.sw() && M.sw().th < 0.05) A.hint = 'הכנף סגורה: שמאל פותח אותה בשפתה, ואז דוחפים';
       else if (p === 'swing') { const S0 = M.sw(); A.hint = S0 && S0.stands() ? 'הכנף עומדת. ימין: מושכים לאחור ומשחררים, אל המעצור' : 'שמאל: מחזיקים את הכנף ועוזבים · טריז: בוחרים, וימין מושך פטיש'; }
       else if (p === 'band') A.hint = 'הטריזים של שתי הכנפיים משמאל · ימין: פטיש · נגיעה בפס: גמרנו';
       else if (p === 'wicket') { const W = M.wicket; A.hint = !W.stood ? 'נוגעים בחור: הפשפש נעמד בו' : !W.up ? 'ימין: מרימים אותו על שני הפינים' : 'פס האור סביב הפשפש: נוגעים בפין שבצד הרחב'; }

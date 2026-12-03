@@ -40,14 +40,16 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
       }
       if (s.part === 'wtune') { await tap(await A('A.bot.right()')); continue; }
       if (!s.still) { await wait(500); continue; }
+      if (s.th < 0.05) { const e = await A(`A.bot.edge(${s.leaf})`); await path([e, { x: e.x, y: e.y + 130 }], 8); await wait(600); continue; }
       // the push: as a child learns it — from a middle pull, longer after a push that stopped short (the windows move with the tilt)
       const short = await A('M.cur().short | 0'); const dp = Math.min(150, 30 + 14 * short);
       const R = await A('A.bot.right()'); const a = { x: R.x - 20, y: R.y - 140 };
       await path([a, { x: a.x - dp, y: a.y }], 6); await wait(4500); continue;
     }
     if (s.part === 'wicket') {
-      if (!s.W.stood) { await tap(await A('A.bot.edge(1)')); const p = await A('A.scr(0,0,0)'); void p; }
-      log('wicket needs a bot point'); break;
+      if (!s.W.stood) { await tap(await A('A.bot.hole()')); continue; }
+      if (!s.W.up) { await tap(await A('A.bot.right()')); continue; }
+      const i = Math.abs(s.W.pins[0]) >= Math.abs(s.W.pins[1]) ? 0 : 1; await tap(await A(`A.bot.pin(${i})`)); continue;
     }
     log('stuck at', JSON.stringify(s)); break;
   }

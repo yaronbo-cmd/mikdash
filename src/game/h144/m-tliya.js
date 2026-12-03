@@ -133,7 +133,8 @@ export function makeTliya(o = {}) {
   M.wedge = (w, dp) => { const f = Lf(); if (M.part !== 'swing' && M.part !== 'band' && M.part !== 'wtune') return null; const S = f.swing; const d = hammerMm(dp); S.wedge(w, d); f.L = S.L.slice(); return ev({ k: 'wedge', w, d, L: f.L.slice(), stands: mag(f.L) < SW.STATIC }); };
   M.hold = (th) => { const S = M.sw(); if (S && (M.part === 'swing' || M.part === 'wtest')) S.hold(th); };
   M.release = () => { const S = M.sw(); if (S) S.release(); };
-  M.push = (dp) => { const f = Lf(), S = f.swing; if (!S || (M.part !== 'swing' && M.part !== 'wtest')) return null; f.pushes++; S.pushBy(dp); f.pending = true; return ev({ k: 'push', dp }); };
+  M.push = (dp) => { const f = Lf(), S = f.swing; if (!S || (M.part !== 'swing' && M.part !== 'wtest')) return null;
+    if (S.th < 0.05) return ev({ k: 'atStop' });   // (a leaf already at its stop: open it by its edge first, then push) f.pushes++; S.pushBy(dp); f.pending = true; return ev({ k: 'push', dp }); };
   M.step = (dt) => {
     const f = Lf(), S = f.swing; if (!S) return;
     const n0 = S.events.length; S.step(dt);

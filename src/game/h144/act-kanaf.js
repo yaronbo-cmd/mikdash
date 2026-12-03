@@ -50,7 +50,7 @@ export const KANAF_ACT = {
       },
       cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
-        A.bot = { push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => rightBtn(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
+        A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => rightBtn(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
         A.hint = A.lv === 3 ? 'קורה ראשונה: שמאל מכוון את קצה הקורה אל הגומה שבאבן, ימין דוחף פנימה' : 'שמאל: גובה הלוח מול השקעים · ימין: דוחפים אותו אל החלק העומד';
       },
       claim(f, A) {

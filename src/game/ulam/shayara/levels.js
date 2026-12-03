@@ -79,13 +79,18 @@ export function featuresOf(L) {
 }
 
 export const GOALS = { ok: 'לצרף את השיירה הגדולה', good: 'בלי לאבד יותר מלב אחד', perfect: 'בלי לאבד לב' };
-/** the goals of a level; "perfect" in levels 1–8 also asks for `pxp` points (XP) at the end (review round 1: no heart lost was too easy) */
-export const goalsOf = (L) => ({ ...GOALS, ...(L && L.pxp ? { perfect: `${GOALS.perfect}, ועם ${L.pxp} נקודות לפחות` } : {}) });
+/** the hunt a level's "perfect" may ask for (review round 3): 2 = "ציד כפול", 3 = "ציד משולש" (the banners the child sees), 4 */
+export const huntName = (k) => ({ 2: 'ציד כפול', 3: 'ציד משולש', 4: 'ציד של 4 ברצף' }[k] || `ציד של ${k} ברצף`);
+/** the goals of a level; "perfect" may also ask for `pxp` points (XP) at the end (review round 1: no heart lost was too easy) and
+ *  for a hunt chain of `pch` (review round 3: where the points cluster at "all there is") */
+export const goalsOf = (L) => ({ ...GOALS, ...(L && (L.pxp || L.pch) ? { perfect: GOALS.perfect + (L.pxp ? `, ועם ${L.pxp} נקודות לפחות` : '') + (L.pch ? `, ועם ${huntName(L.pch)}` : '') } : {}) });
+/** the short line of the level's intro card: "מושלם: 38 נקודות · ציד כפול · בלי לאבד לב" ('' when perfect is just no heart lost) */
+export const perfectLine = (L) => (L.pxp || L.pch ? `מושלם: ${[L.pxp ? `${L.pxp} נקודות` : '', L.pch ? huntName(L.pch) : '', 'בלי לאבד לב'].filter(Boolean).join(' · ')}` : '');
 export const goalLine = (L) => `לגדול לרמה ${L.boss.lvl + 1} ולצרף את השיירה הגדולה (${L.boss.lvl})`;
 
 export const LEVELS = TABLE.map((t, k) => {
   const c = CAL[k] || {};
-  const row = { ...t, name: NAMES[k], h: c.h ?? t.h ?? 0.8, see: c.see ?? t.see, bossSee: c.bossSee ?? 6, pxp: c.pxp ?? 0 };
+  const row = { ...t, name: NAMES[k], h: c.h ?? t.h ?? 0.8, see: c.see ?? t.see, bossSee: c.bossSee ?? 6, pxp: c.pxp ?? 0, pch: c.pch ?? 0 };
   if (c.rates) row.rates = c.rates;
   return Object.freeze(row);
 });

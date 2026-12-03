@@ -355,7 +355,7 @@ export function stepWorld(W) {
       if (my > c.lvl) {                                  // it joins
         c.on = false; W.xp += c.lvl; W.absorbed++;
         const inChain = me.D <= W.chain.until;
-        W.chain.n = inChain ? W.chain.n + 1 : 1; W.maxChain = Math.max(W.maxChain, W.chain.n);
+        W.chain.n = inChain ? W.chain.n + 1 : 1; if (c.kind !== 'boss') W.maxChain = Math.max(W.maxChain, W.chain.n);   // the hunts the child sees called out (the boss ends the level)
         W.chain.until = me.D + CHAIN_D;
         W.events.push({ k: 'absorb', id: c.id, lvl: c.lvl, len: c.len, x: c.x, y: c.y, boss: c.kind === 'boss', chain: W.chain.n });
         if (W.chain.n >= 2 && c.kind !== 'boss') W.events.push({ k: 'chain', n: W.chain.n });
@@ -396,8 +396,10 @@ export function replay(L, inputs, n, o) {
   return W;
 }
 
-/** the grade: ok = a win; good = 2 hearts (or 3 short of the level's `pxp` points); perfect = 3 hearts and at least `pxp` XP */
-export const gradeOf = (W) => (W.over === 'win' ? (W.lives >= 3 ? ((W.xp || 0) >= ((W.L && W.L.pxp) || 0) ? 'perfect' : 'good') : W.lives === 2 ? 'good' : 'ok') : W.over === 'fail' ? 'fail' : null);
+/** the grade: ok = a win; good = 2 hearts (or 3 short of what the level's perfect asks); perfect = 3 hearts, at least `pxp` XP and,
+ *  on a level with `pch` (review round 3), a hunt chain of at least `pch` ("ציד כפול" = 2, "ציד משולש" = 3) */
+export const perfectOf = (W) => W.lives >= 3 && (W.xp || 0) >= ((W.L && W.L.pxp) || 0) && (W.maxChain || 0) >= ((W.L && W.L.pch) || 0);
+export const gradeOf = (W) => (W.over === 'win' ? (W.lives >= 3 ? (perfectOf(W) ? 'perfect' : 'good') : W.lives === 2 ? 'good' : 'ok') : W.over === 'fail' ? 'fail' : null);
 export const scoreOf = (W) => 1000 * Math.max(0, W.lives) + W.xp;
 
 /** a hash of the whole state, numbers rounded to 1e-6 (§0.3) */

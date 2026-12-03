@@ -11,6 +11,9 @@
 //   1–4:  measured and reported only (R_see stays).
 //   any level whose perfect rate stays over its band (1–8 first, round 1; any level, round 2): "perfect" also asks for `pxp` points at the end (review round 1), set so the perfect rate lands in its band while the
 //         no-noise bot still makes it; see the comment in calibrate().
+//   any level still over its band after that (review round 3: 3, 8, 11, 19, 20, where the points cluster at "all there is"):
+//         "perfect" also asks for a hunt chain of `pch` (2 = "ציד כפול", 3 = "ציד משולש", 4), the nearest to the band that a measured
+//         run makes; then, on a level with hunters, h +0.025 (up to 0.95) while ok stays over its bar and perfect over the band.
 //   A move is taken only while the bot with no noise still wins the level with 3 hearts and with 2 (§4.11 יא).
 // --write replaces the CAL block of src/game/ulam/shayara/levels.js. Everything is deterministic (bot seeds 1…N).
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
@@ -23,8 +26,8 @@ const BOT_URL = new URL('../src/game/ulam/shayara/bot.js', import.meta.url);
 if (!isMainThread) {
   const { TABLE } = await import(LEVELS_URL.href);
   const { playOut } = await import(BOT_URL.href);
-  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed, lives, pxp, hold }) => {
-    const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee, pxp: pxp || 0 };
+  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed, lives, pxp, pch, hold }) => {
+    const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee, pxp: pxp || 0, pch: pch || 0 };
     const r = playOut(L, profile, seed, { ...(lives ? { lives } : {}), ...(hold || pxp ? { holdXp: hold || pxp } : {}) });
     parentPort.postMessage({ id, grade: r.grade, xp: r.W.xp, lives: r.W.lives });
   });
@@ -52,11 +55,11 @@ if (!isMainThread) {
 
   const cache = new Map();
   /** the rates of one setting on one profile: { win, perfect } over SEEDS seeds */
-  async function rates(n, h, see, bossSee, profile, pxp = 0) {
-    const key = [n, h, see, bossSee, profile, pxp].join('|');
+  async function rates(n, h, see, bossSee, profile, pxp = 0, pch = 0) {
+    const key = [n, h, see, bossSee, profile, pxp, pch].join('|');
     if (!cache.has(key)) {
       cache.set(key, (async () => {
-        const rs = await Promise.all(Array.from({ length: SEEDS }, (_, k) => play({ n, h, see, bossSee, profile, pxp, seed: k + 1 }))), gs = rs.map((r) => r.grade);
+        const rs = await Promise.all(Array.from({ length: SEEDS }, (_, k) => play({ n, h, see, bossSee, profile, pxp, pch, seed: k + 1 }))), gs = rs.map((r) => r.grade);
         const win = gs.filter((g) => g === 'ok' || g === 'good' || g === 'perfect').length / SEEDS;
         const perfect = gs.filter((g) => g === 'perfect').length / SEEDS;
         const k = gs.indexOf('perfect');
@@ -66,7 +69,7 @@ if (!isMainThread) {
     return cache.get(key);
   }
   async function measure(n, s) {
-    const [a, b] = await Promise.all([rates(n, s.h, s.see, s.bossSee, OK_PROF(n), s.pxp || 0), rates(n, s.h, s.see, s.bossSee, PERF_PROF(n), s.pxp || 0)]);
+    const [a, b] = await Promise.all([rates(n, s.h, s.see, s.bossSee, OK_PROF(n), s.pxp || 0, s.pch || 0), rates(n, s.h, s.see, s.bossSee, PERF_PROF(n), s.pxp || 0, s.pch || 0)]);
     return { okRate: a.win, perfRate: b.perfect, xp3: b.xp3, pseed: b.pseed };
   }
 
@@ -123,8 +126,31 @@ if (!isMainThread) {
       }
       if (best) { pxp = best.p; m = best.m; }
     }
+    // review round 3: still over the band (the points cluster at "all there is") → a hunt chain too, then h on a level with hunters
+    let pch = 0;
+    if (m.perfRate > hi) {
+      const reach = async (q, m2) => { if (!m2.pseed) return false; const [a, b] = await Promise.all([play({ n, ...s, ...q, profile: 'exact', seed: 1 }), play({ n, ...s, ...q, profile: 'exact', seed: 1, lives: 2 })]); return a.lives >= 3 && (a.grade === 'perfect' || a.grade === 'good') && b.grade === 'good'; };
+      let best = null;
+      for (const c of [2, 3, 4]) {
+        const q = { pxp, pch: c }, m2 = await measure(n, { ...s, ...q }), can = await reach(q, m2);
+        log.push(`pch ${c}: ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}${can ? '' : ' (not reachable)'}`);
+        if (!can) break;
+        const score = (m2.perfRate >= lo ? 0 : lo - m2.perfRate) + (m2.perfRate <= hi ? 0 : m2.perfRate - hi);
+        if (score < m.perfRate - hi && (!best || score < best.score)) best = { c, m: m2, score };
+        if (m2.perfRate < lo) break;
+      }
+      if (best) { pch = best.c; m = best.m; }
+      for (let k = 0; k < 4 && hunters && m.perfRate > hi && s.h < H_MAX - 1e-9; k++) {
+        const next = { ...s, h: r3(Math.min(H_MAX, s.h + H_STEP)) }, q = { pxp, pch };
+        if (!(await solvable(n, next))) break;
+        const m2 = await measure(n, { ...next, ...q });
+        log.push(`${next.h}/${next.see} (pxp ${pxp}, pch ${pch}): ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}`);
+        if (m2.okRate < bar || !m2.pseed) break;
+        Object.assign(s, next); m = m2;
+      }
+    }
     const ok = m.okRate >= bar, band = m.perfRate >= lo && m.perfRate <= hi;
-    const row = { n, h: s.h, see: s.see, bossSee: s.bossSee, ...(pxp ? { pxp, pseed: m.pseed } : {}), rates: { okProf: OK_PROF(n), ok: r3(m.okRate), perfProf: PERF_PROF(n), perfect: r3(m.perfRate), seeds: SEEDS }, ok, band };
+    const row = { n, h: s.h, see: s.see, bossSee: s.bossSee, ...(pxp ? { pxp } : {}), ...(pch ? { pch } : {}), ...(pxp || pch ? { pseed: m.pseed } : {}), rates: { okProf: OK_PROF(n), ok: r3(m.okRate), perfProf: PERF_PROF(n), perfect: r3(m.perfRate), seeds: SEEDS }, ok, band };
     console.log(`level ${String(n).padStart(2)}  ok ${(m.okRate * 100).toFixed(1).padStart(5)}% (bar ${bar * 100}%, ${OK_PROF(n)})${ok ? '' : ' BELOW'}  perfect ${(m.perfRate * 100).toFixed(1).padStart(5)}% (band ${Math.round(lo * 100)}–${Math.round(hi * 100)}%, ${PERF_PROF(n)})${band ? '' : ' OUT'}  h ${s.h ?? '-'} see ${s.see}   [${log.join(' → ')}]`);
     return row;
   }

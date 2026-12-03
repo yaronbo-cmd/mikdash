@@ -13,7 +13,7 @@
  * root.__shayara exposes the world and the layout to a test robot (read-only use). */
 import { makeWorld, input, stepWorld, gradeOf, mine, bodyOf, levelOf, lenOf, quantDir, R_HEAD, JUGS_MAX, DT } from './model.js';
 import { paintSand, drawRock, drawBundle, drawJug, drawOasis, drawCamel, drawGlow, drawTag, drawHeart, CLOTH, ME_CLOTH, BOSS_CLOTH, TAG, lin, rad, GOLD, FONT, SERIF } from './art.js';
-import { goalLine, featuresOf } from './levels.js';
+import { goalLine, featuresOf, perfectLine, huntName } from './levels.js';
 
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
@@ -408,6 +408,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       }
       // the points "perfect" asks for (levels 1–8), beside the hearts
       if (L.pxp) { const got = W.xp >= L.pxp; text(`${got ? '✓ ' : ''}נקודות ${Math.min(W.xp, L.pxp)}/${L.pxp}`, VW / 2 - 104, b.y + b.h + 18, 14, got ? '#B8FF9A' : '#FFF6E0', 800, 'center', FONT, 'rtl', 4); }
+      // the hunt chain "perfect" asks for (review round 3), on the hearts' other side
+      if (L.pch) { const got = W.maxChain >= L.pch; text(`${got ? '✓ ' : ''}${huntName(L.pch)}`, VW / 2 + 104, b.y + b.h + 18, 14, got ? '#B8FF9A' : '#FFF6E0', 800, 'center', FONT, 'rtl', 4); }
       // the jugs on the button
       if (hasJugs) { boostBtn.querySelector('b').textContent = `${W.jugs}/${JUGS_MAX}`; boostBtn.classList.toggle('off', W.jugs === 0 && W.boostD <= 0); boostBtn.classList.toggle('on', W.boostD > 0); }
       // the mini-map
@@ -489,7 +491,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
           chip((Wd - ww) / 2, cy - hh / 2, ww, hh, 'rgba(20,12,4,0.7)', 18);
           g.font = `900 26px ${SERIF}`; const f1 = Math.min(26, (26 * (ww - 30)) / Math.max(1, g.measureText(title).width));
           text(title, Wd / 2, cy - 14, f1, '#FFE27A', 900, 'center', SERIF, 'rtl', 5);
-          const gl = goalLine(L) + (L.pxp ? ` · מושלם: ${L.pxp} נקודות בלי לאבד לב` : ''); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
+          const gl = goalLine(L) + (perfectLine(L) ? ` · ${perfectLine(L)}` : ''); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
           text(gl, Wd / 2, cy + 22, Math.max(10.5, f3), '#FFF3D6', 800, 'center');
           g.restore();
         }
@@ -507,7 +509,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
           g.restore();
         }
         const msg = win ? 'השיירה הגדולה הצטרפה!' : 'הלבבות נגמרו';
-        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: W.lives >= 3 ? `טוב! למושלם: ${L.pxp} נקודות (היו ${W.xp})` : 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
+        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: W.lives >= 3 ? `טוב! למושלם: ${[L.pxp && W.xp < L.pxp ? `${L.pxp} נקודות (היו ${W.xp})` : '', L.pch && W.maxChain < L.pch ? huntName(L.pch) : ''].filter(Boolean).join(' ו') || 'עוד קצת'}` : 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
         g.save(); g.globalAlpha = q; g.font = `900 ${sz}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         g.lineWidth = sz * 0.15; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(msg, Wd / 2, Hd * 0.4);
         g.fillStyle = win ? lin(g, 0, Hd * 0.4 - sz / 2, 0, Hd * 0.4 + sz / 2, GOLD) : '#F2E8DA'; g.fillText(msg, Wd / 2, Hd * 0.4);

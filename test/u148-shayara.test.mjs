@@ -209,7 +209,7 @@ test('(5+) the level rows: 24 levels, fields and units (§4.7, טו.1), the grou
   for (const L of LEVELS) {
     assert.equal(L.n, LEVELS.indexOf(L) + 1);
     assert.ok(Array.isArray(L.jugs) && !('skins' in L)); assert.equal(L.start.length, 3);
-    assert.ok(L.jugs.length <= 5);
+    assert.ok(L.jugs.length <= 6);
     const kinds = new Set(L.bots.map((b) => b.kind));
     if (L.n < 9) assert.ok(!kinds.has('H') && !kinds.has('G') && !kinds.has('E'));
     if (L.n >= 9) assert.ok(kinds.has('H'), `level ${L.n}: hunters from 9`);

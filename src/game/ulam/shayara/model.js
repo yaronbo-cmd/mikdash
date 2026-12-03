@@ -340,7 +340,7 @@ export function stepWorld(W) {
         W.events.push({ k: 'absorb', id: c.id, lvl: c.lvl, len: c.len, x: c.x, y: c.y, boss: c.kind === 'boss', chain: W.chain.n });
         if (W.chain.n >= 2 && c.kind !== 'boss') W.events.push({ k: 'chain', n: W.chain.n });
         setLevel(W);
-        if (c.kind === 'boss') { W.over = 'win'; W.events.push({ k: 'win' }); return W.events; }
+        if (c.kind === 'boss') { W.over = 'win'; W.events.push({ k: 'win' }); W.step++; return W.events; }
       } else if (my === c.lvl) {                         // an equal level: both knocked back, no damage; the pair rests 4 units
         if ((W.pairCd[c.id] ?? -1) > me.D) continue;
         W.pairCd[c.id] = me.D + PAIR_D;

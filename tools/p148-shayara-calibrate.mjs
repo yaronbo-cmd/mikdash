@@ -8,6 +8,7 @@
 //         0.95) only while ok stays over its bar; under the band → h −0.025. Six moves at most; ok wins over perfect (reported).
 //   5–8:  no hunters, so only R_see moves (the range a small caravan starts to flee at; the boss does not hunt before 9).
 //   1–4:  measured and reported only.
+//   A move is taken only while the bot with no noise still wins the level with 3 hearts and with 2 (§4.11 יא).
 // --write replaces the CAL block of src/game/ulam/shayara/levels.js. Everything is deterministic (bot seeds 1…N).
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -19,9 +20,9 @@ const BOT_URL = new URL('../src/game/ulam/shayara/bot.js', import.meta.url);
 if (!isMainThread) {
   const { TABLE } = await import(LEVELS_URL.href);
   const { playOut } = await import(BOT_URL.href);
-  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed }) => {
+  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed, lives }) => {
     const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee };
-    const r = playOut(L, profile, seed);
+    const r = playOut(L, profile, seed, lives ? { lives } : {});
     parentPort.postMessage({ id, grade: r.grade });
   });
 } else {
@@ -64,6 +65,11 @@ if (!isMainThread) {
     return { okRate: a.win, perfRate: b.perfect };
   }
 
+  /** a move must keep the level solvable (§4.11 יא): the bot with no noise wins with 3 hearts, and with 2 */
+  async function solvable(n, s) {
+    const [a, b] = await Promise.all([play({ n, ...s, profile: 'exact', seed: 1 }), play({ n, ...s, profile: 'exact', seed: 1, lives: 2 })]);
+    return a === 'perfect' && b === 'good';
+  }
   async function calibrate(n) {
     const T = TABLE[n - 1], bar = OK_BAR(n), [lo, hi] = BAND(n), hunters = n >= 9;
     const s = { h: hunters ? (T.h ?? 0.8) : null, see: T.see, bossSee: 6 };
@@ -80,6 +86,7 @@ if (!isMainThread) {
         else if (hunters && m.perfRate < lo && s.h > H_MIN + 1e-9) next = { ...s, h: r3(s.h - H_STEP) };
         else if (!hunters && m.perfRate < lo && s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
         if (!next) break;
+        if (!(await solvable(n, next))) { log.push(`${next.h ?? '-'}/${next.see}: not solvable`); break; }
         const m2 = await measure(n, next);
         log.push(`${next.h ?? '-'}/${next.see}: ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}`);
         // raising h must keep ok over its bar (ok wins over perfect)

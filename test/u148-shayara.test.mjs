@@ -290,8 +290,8 @@ test('(7) the bot with no noise wins every level with 3 hearts, and also when it
   for (const L of LEVELS) {
     // a level with a points target ("perfect" needs pxp XP too): 3 hearts is the check, and perfect is reached by the recorded run
     const a = playOut(L, 'exact', 1, { holdXp: L.pxp });
-    if (L.pxp && a.grade === 'good' && a.W.lives >= 3) a.grade = 'perfect';
-    if (L.pxp) { const c = CAL[L.n - 1], p = playOut(L, c.rates.perfProf, c.pseed, { holdXp: L.pxp }); if (p.grade !== 'perfect') bad.push(`level ${L.n}: the recorded perfect run (seed ${c.pseed}) is ${p.grade}`); }
+    if ((L.pxp || L.pch) && a.grade === 'good' && a.W.lives >= 3) a.grade = 'perfect';
+    if (L.pxp || L.pch) { const c = CAL[L.n - 1], p = playOut(L, c.rates.perfProf, c.pseed, { holdXp: L.pxp }); if (p.grade !== 'perfect') bad.push(`level ${L.n}: the recorded perfect run (seed ${c.pseed}) is ${p.grade}`); }
     if (a.grade !== 'perfect') bad.push(`level ${L.n}: ${a.grade} (${a.W.lives} hearts, ${(a.steps / 60).toFixed(0)} s)`);
     const b = playOut(L, 'exact', 1, { lives: 2 });
     if (b.grade !== 'good') bad.push(`level ${L.n} with 2: ${b.grade}`);
@@ -404,4 +404,15 @@ test('(r2) focus: the nearest caravan you can join and the nearest bigger one wi
   const f = focusOf(W);
   assert.equal(f.prey.id, 'b1'); assert.equal(f.danger.id, 'b2');
   W.ghost = 3; assert.equal(focusOf(W).danger, null);   // a ghost has nothing to fear
+});
+
+// ── review round 3: a hunt chain on the levels whose points cluster at "all there is"
+test('(r3) perfect may also ask for a hunt chain (pch), said on the level card; only the hunts the child sees count', () => {
+  const L3 = LEVELS[2];
+  assert.ok(L3.pch >= 2);
+  const W = { over: 'win', lives: 3, xp: L3.pxp, maxChain: L3.pch - 1, L: L3 };
+  assert.equal(M.gradeOf(W), 'good');
+  W.maxChain = L3.pch; assert.equal(M.gradeOf(W), 'perfect');
+  assert.ok(goalsOf(L3).perfect.includes('ציד'));
+  for (const L of LEVELS) assert.ok(L.pch >= 0 && L.pch <= 4 && (!L.pch || L.pch <= L.bots.length), `level ${L.n}: pch ${L.pch}`);
 });

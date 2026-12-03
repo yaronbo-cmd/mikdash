@@ -131,6 +131,7 @@ export const HOVALA_ACT = {
           else if (e.k === 'slip') A.hint = e.why === 'cart' ? 'עגלה בצומת! עוצרים ונותנים לה לעבור' : 'מהר מדי: האבן גלשה מהדרך. ממשיכים מכאן, לאט';
           if (e.k === 'moving') A.hint = e.inMotion ? 'העוגן עובר בתנועה' : 'העוגן עובר';
           if (e.k === 'lost') A.hint = 'האבן נפלה לקדרון';
+          if (e.k === 'fall') { S.fall = { t: 0, east: e.east, sign: S.sideSign || 1 }; A.snd(e.east ? 'hovBad' : 'scrape'); A.buzz(40); try { X.shake(0.3, 0.6); } catch (er) { /* */ } }
           if (e.k === 'drift') { A.hint = 'האבן סוטה אל השפה! בולמים עד הפס הירוק'; A.snd('scrape'); A.buzz(25); }
           if (e.k === 'saved') { const q = stoneScr(A); A.pop(q.x, q.y - 50, 'הצלתם את האבן!', '#9EF08A'); A.hint = 'האבן חזרה למרכז הדרך'; }
         }
@@ -139,7 +140,8 @@ export const HOVALA_ACT = {
         if (M.tension > 85 && !M.locked) { S.creakT = (S.creakT || 0) - dt; if (S.creakT <= 0) { S.creakT = 0.7; try { X.play('creak', { tension: Math.min(1, (M.tension - 60) / 50) }); } catch (er) { /* */ } } }
         // the stop by the mark, at the road's end
         if (M.canFinish() && (S.lockClean || M.s >= M.P.L + 7.9) && !M.pending() && !M.broken && !A.has('brake')) { S.stopT += dt; if (S.stopT > 0.6) { M.finish(); A.drain(M, () => A.at()); } } else S.stopT = 0;
-        if ((M.done || M.lost) && !A.finished) { const r = M.result(); if (M.phase === 'done' && !M.lost) A.snd('settle'); A.finish(r, { lost: !!M.lost, dest: A.region }); }
+        if ((M.done || M.lost) && !A.finished && !(S.fall && S.fall.east && S.fall.t < 2.0)) { const r = M.result(); if (M.phase === 'done' && !M.lost) A.snd('settle'); A.finish(r, { lost: !!M.lost, dest: A.region }); }
+        if (S.fall) { S.fall.t += dt; if (S.fall.east && S.fall.t > 1.0 && !S.fall.dust) { S.fall.dust = true; try { X.dust(A.stone.position.x, A.stone.position.y, A.stone.position.z, 30, 6); } catch (er) { /* */ } } }
         if (A.cart) { const c = M.cartIn(); const ph = (M.t % HOV.cart.every) / HOV.cart.cross; S.cartX = c ? -7 + 14 * ph : -9; }
         place(A);
         const v = view(A); try { X.track(v.eye, v.aim, 2.2); } catch (e) { /* */ }
@@ -167,7 +169,9 @@ export const HOVALA_ACT = {
         // the left: the balance (C)
         if (M.P.pairs && M.phase === 'run') A.hslider(Lc.x - 80, Lc.y + 40, S.bal, { target: M.balTarget(), label: M.balOff > HOV.bal.warn ? 'האבן נוטה!' : 'איזון החבלים' });
         // build 152 (ג6): the drift — a red mark at the edge the stone is heading for
-        if (M.side > 0.4) { const p = at(road, M.s + 2), sg = S.sideSign || 1, x = p.x - Math.sin(p.h) * 2.8 * sg, z = p.z + Math.cos(p.h) * 2.8 * sg, q = A.scr(x, A.ground(x, z) + 0.3, z), k = Math.min(1, M.side / HOV.drift.edge); A.disc(q.x, q.y, 16 + 10 * k, `rgba(230,70,50,${0.25 + 0.4 * k})`, '#FF5A4A', 3 + 2 * Math.sin(A.t * 12)); A.text(M.region === 'e' ? 'הקדרון!' : 'השפה!', q.x, q.y - 30, { px: 14, c: '#FFB0A0' }); }
+        // build 152 (Gemini): in the east the Kidron's side is always marked along the road ahead, before anything drifts
+        if (M.region === 'e' && M.phase === 'run') for (const ds of [4, 10]) { const p = at(road, M.s + ds), sg = -Math.sin(p.h) >= 0 ? 1 : -1, x = p.x - Math.sin(p.h) * 3.1 * sg, z = p.z + Math.cos(p.h) * 3.1 * sg, q = A.scr(x, A.ground(x, z) + 0.2, z); A.text(ds === 4 ? 'שפת הקדרון' : '▼', q.x, q.y, { px: 13, c: '#FFC8B0' }); }
+        if (M.side > 0.15) { const p = at(road, M.s + 2), sg = S.sideSign || 1, x = p.x - Math.sin(p.h) * 2.8 * sg, z = p.z + Math.cos(p.h) * 2.8 * sg, q = A.scr(x, A.ground(x, z) + 0.3, z), k = Math.min(1, M.side / HOV.drift.edge); A.disc(q.x, q.y, 16 + 10 * k, `rgba(230,70,50,${0.25 + 0.4 * k})`, '#FF5A4A', 3 + 2 * Math.sin(A.t * 12)); A.text(M.region === 'e' ? 'הקדרון!' : 'השפה!', q.x, q.y - 30, { px: 14, c: '#FFB0A0' }); }
         // the distance to the mark
         const left = Math.max(0, M.P.L - M.s); A.text(left > 0.5 ? `עוד ${left.toFixed(0)} אמות` : 'כאן עוצרים', A.W / 2, 150, { px: 15 });
       },
@@ -183,8 +187,12 @@ export const HOVALA_ACT = {
       const p = at(road, M.s), y = A.ground(p.x, p.z), ahead = at(road, M.s + 1.5), yb = A.ground(ahead.x, ahead.z);
       // build 152 (ג6, ו2): the drift to the road's outer edge (or the Kidron's side in the east)
       if (M.side < 0.05) { const bd = M.bendAt(M.s); S.sideSign = bd ? Math.sign(bd) : (-Math.sin(p.h) >= 0 ? 1 : -1); }
-      const off = M.side * (S.sideSign || 1), nX = -Math.sin(p.h), nZ = Math.cos(p.h);
-      A.stone.position.set(p.x + nX * off, y + 0.35, p.z + nZ * off); A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
+      let off = M.side * (S.sideSign || 1), drop = 0; const nX = -Math.sin(p.h), nZ = Math.cos(p.h);
+      // build 152 (ChatGPT): the slide off the edge is SEEN — over the lip and down (the east: down into the Kidron, gone); elsewhere it
+      // lies off the road a moment and is hauled back on (the play goes on from there)
+      if (S.fall) { const k = Math.min(1, S.fall.t / 1.4); off = S.fall.sign * (HOV.drift.edge + k * (S.fall.east ? 7 : 2.4)); drop = S.fall.east ? k * k * 14 : Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 0.6; if (!S.fall.east && S.fall.t > 2.2) S.fall = null; }
+      A.stone.visible = !(S.fall && S.fall.east && S.fall.t > 1.6);
+      A.stone.position.set(p.x + nX * off, y + 0.35 - drop, p.z + nZ * off); A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
       A.stone.rotateX(-Math.atan2(yb - y, 1.5) * 0.8);
       if (M.balOff > HOV.bal.warn && M.P.pairs) A.stone.rotateZ(0.08 * Math.sin(M.t * 9));
       if (M.zone() === 'warn' || M.zone() === 'over') { A.stone.position.y += 0.09 * Math.abs(Math.sin(M.t * 22)); S.dustT = (S.dustT || 0) + 1 / 60; if (S.dustT > 0.35) { S.dustT = 0; try { X.dust(A.stone.position.x, y + 0.2, A.stone.position.z, 4, 1.4); } catch (e) { /* */ } } }   // (build 152, ג3: the stone bounces, dust)

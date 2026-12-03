@@ -167,8 +167,8 @@ export function makePack01(env = {}) {
         // build 152 (rule-67 ו5): a region done opens the next one — the camera goes on to it, and says what waits there
         try { const st = M.st; st.shownR = st.shownR || []; const nr = ON_REGIONS.find((q) => q !== r && M.regionOpen(q) && !M.regionDone(q) && !st.shownR.includes(q)), Q = nr && BOOK.s01.site.regions[nr];
           if (Q) { st.shownR.push(nr); const b = M.board(nr), need = [b.rock ? 'סלע לבקוע' : '', 'חומה לבנות', 'עמק למלא'].filter(Boolean).join(', ');
-            setTimeout(() => { try { X0 && X0.line(`נפתח אזור ${RN(nr)}: ${need}`, 3800); } catch (e) { /* */ } }, 3100);
-            return { shots: [[[R.x * 0.5, 160, R.z * 0.5 - 40], [R.x, -30, R.z], 3.0], [[Q.x * 0.6, 120, Q.z * 0.6 + 60], [Q.x, -30, Q.z], 3.4]] }; } } catch (e) { /* */ }
+            setTimeout(() => { try { X0 && X0.line(`נפתח אזור ${RN(nr)}: ${need}`, 3800); } catch (e) { /* */ } }, 2300);
+            return { shots: [[[R.x * 0.5, 160, R.z * 0.5 - 40], [R.x, -30, R.z], 2.2], [[Q.x * 0.6, 120, Q.z * 0.6 + 60], [Q.x, -30, Q.z], 3.0]] }; } } catch (e) { /* */ }
         return [[R.x * 0.5, 160, R.z * 0.5 - 40], [R.x, -30, R.z]];
       }
       // after a wall visit: the fill behind it, where the safe line climbs (world3d.js) — the wall is seen opening the fill's way

@@ -127,9 +127,12 @@ export function makeMiluy({ lv = 1, region = 'sw', safe = Infinity } = {}) {
     if (!M.dug() || M.rain) return null;
     const shape = M.shape(), bad = shape.map((s, i) => (s === 'down' ? -1 : i)).filter((i) => i >= 0);
     let result;
-    if (M.exit.wall) { result = 'wall'; hurt('medium', 'wallCrack'); }
+    // build 152 (ChatGPT, rule 67 round 1): the water's path first — a flat or rising segment stops it there (a puddle), and only water
+    // that runs the whole way reaches the outlet: the pit, the fill's middle, or the wall's foot (which then cracks)
+    if (bad.length) result = 'puddle';
+    else if (M.exit.wall) { result = 'wall'; hurt('medium', 'wallCrack'); }
     else if (M.exit.mid) result = 'mid';
-    else result = bad.length ? 'puddle' : 'good';
+    else result = 'good';
     if (result === 'good') { gain(MIL.pts.rain, 'rain', 'gold'); M.stable = true; }
     M.rain = { t: 0, result, bad, shape }; M.phase = 'rain';
     return ev({ k: 'rain', result, bad });

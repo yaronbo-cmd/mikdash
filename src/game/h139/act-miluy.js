@@ -68,7 +68,7 @@ export const MILUY_ACT = {
           if (M.phase === 'path') { const s = chanScr(A, 0); if (A.dist(f, s) <= 40) { S.drag = { x: f.x, y: f.y }; return 'path'; } return null; }
           if (M.phase === 'dig') {
             if (A.dist(f, cloudBtn(A)) <= 36) return 'cloud';
-            for (let i = 0; i < MIL.seg; i++) { const p = chanMid(A, i); if (A.dist(f, p) <= 30) { f.data = { i }; return 'segment'; } }
+            { let bi = -1, bd = 30; for (let i = 0; i < MIL.seg; i++) { const d = A.dist(f, chanMid(A, i)); if (d <= bd) { bd = d; bi = i; } } if (bi >= 0) { f.data = { i: bi }; return 'segment'; } }   // (build 152: the NEAREST segment — on a phone they stand ~25 dp apart, and the first within reach was often the one before)
             if (S.sel >= 0 && Math.abs(f.x - Rc.x) <= 56 && f.y >= Rc.y - 130) return 'depth';
             if (A.dist(f, chanScr(A, MIL.seg)) <= 36) return 'repath';
           }
@@ -162,9 +162,12 @@ export const MILUY_ACT = {
             }
           });
           if (M.ready() && !S.roll) A.button(dumpBtn(A).x, dumpBtn(A).y, 42, '🪣', { label: 'החזיקו לשפיכה', fill: A.has('dump') ? 'rgba(160,110,40,.8)' : 'rgba(30,20,10,.6)' });
-          if (S.roll) { const p = rollerScr(A); if (!A.has('roll')) A.hand(p.x, p.y); if (M.lv >= 2) A.vslider(Rc.x, Rc.y - 80, A.has('push') ? S.push : 0, { icon: '💪', label: 'דחיפה' }); }
+          if (S.roll) { const p = rollerScr(A); if (!A.has('roll')) A.hand(p.x, p.y);
+            { const C = M.cols[S.roll.c], gname = M.grade(C.layer), need = gname === 'thick' ? 2 : 1; A.text(`מעבר ${Math.min(need, C.passes + 1)} מתוך ${need}`, p.x, p.y - 36, { px: 15, c: need > 1 ? '#FFD080' : '#FFF6E0' }); }   // (build 152, Gemini: how many passes are left) if (M.lv >= 2) A.vslider(Rc.x, Rc.y - 80, A.has('push') ? S.push : 0, { icon: '💪', label: 'דחיפה' }); }
           if (M.lv === 2) { const L = A.left(), lim = MIL.lean[M.region] || MIL.lean.s, k = Math.min(1, M.lean / lim[1]); A.disc(L.x, L.y, 60, 'rgba(30,20,10,.5)', 'rgba(255,235,190,.7)', 2); const ang = -Math.PI / 2 + (k - 0.0) * 1.2 + (M.leanLevel !== 'ok' ? Math.sin(A.t * 30) * 0.06 : 0); A.seg(L, { x: L.x + Math.cos(ang) * 50, y: L.y + Math.sin(ang) * 50 }, M.leanLevel === 'crack' ? '#E2584A' : M.leanLevel === 'warn' ? '#FFB040' : '#9EF08A', 5); A.text('נטיית החומה', L.x, L.y + 76, { px: 13 }); }
           if (S.cut) drawCut(A, g);
+          // build 152 (Gemini): the oxen's path ahead of them, cell by cell — every cell they will step on, the ones done ticked
+          if (S.oxenT >= 0 && S.oxenT < 3) for (let c = 0; c < M.nCol; c++) for (let j = 0; j < 3; j++) { const q = A.scr(W(c * COLW + COLW / 2, (j - 1) * CELL, topY(c))), done = S.oxenT >= reachT(c, j); if (!done) A.disc(q.x, q.y, 7, 'rgba(255,246,224,.55)', 'rgba(60,40,10,.6)', 2); }
           if (S.oxenT >= 0 && S.oxenT < 3) for (const [c, j] of S.sank) if (S.oxenT >= reachT(c, j)) { const p = A.scr(W(c * COLW + COLW / 2, (j - 1) * CELL, topY(c))); A.disc(p.x, p.y, 16 + 6 * Math.sin(A.t * 8), 'rgba(120,60,20,.5)', '#FF7A5A', 3); }
         } else {
           // the channel: the start, the three outlets; the section along it; the cloud
@@ -175,7 +178,7 @@ export const MILUY_ACT = {
             const shape = M.shape();
             for (let i = 0; i < MIL.seg; i++) { const a = chanScr(A, i), b = chanScr(A, i + 1), sh = shape[i]; A.seg(a, b, M.depths[i] == null ? 'rgba(255,255,255,.5)' : sh === 'down' ? '#7AC8FF' : '#E2584A', i === S.sel ? 9 : 6); const p = chanMid(A, i); A.text(M.depths[i] == null ? '·' : sh === 'down' ? '↘' : sh === 'flat' ? '→' : '↗', p.x, p.y - 18, { px: 18 }); }
             // the section along the channel (a panel at the top): the depth at each segment's end
-            const px = A.W / 2 - 170, py = 140, w = 340, h = 90; A.rr(px - 10, py - 10, w + 20, h + 26, 12, 'rgba(25,16,6,.66)');
+            const px = 16, py = 150, w = 220, h = 70;   /* build 152: the section's panel to the left — in the middle it covered the channel itself on a phone */ A.rr(px - 10, py - 10, w + 20, h + 26, 12, 'rgba(25,16,6,.66)');
             const yOf = (d) => py + (d / MIL.dMax) * h; let prev = { x: px, y: yOf(MIL.d0) };
             for (let i = 0; i < MIL.seg; i++) { const d = M.depths[i]; const q = { x: px + ((i + 1) / MIL.seg) * w, y: yOf(d == null ? (i ? (M.depths[i - 1] || MIL.d0) : MIL.d0) : d) }; A.seg(prev, q, d == null ? 'rgba(255,255,255,.4)' : shape[i] === 'down' ? '#7AC8FF' : '#E2584A', 4); if (i === S.sel) A.disc(q.x, q.y, 7, '#FFD24A'); prev = q; }
             if (M.region === 'e' && M.exit.rock) for (const k of [3, 6]) { const x = px + (k / MIL.seg) * w; A.rr(x - 6, yOf(MIL.rock[k]), 12, py + h - yOf(MIL.rock[k]) + 4, 2, 'rgba(150,140,120,.9)'); }

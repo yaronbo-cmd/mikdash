@@ -124,7 +124,7 @@ export function makeHovala({ lv = 1, region = 'sw', dest = null } = {}) {
       if (M.v > D.from && lean > 0) M.side += D.rate * (M.v - D.from) * lean * dt; else M.side = Math.max(0, M.side - D.back * dt);
       if (!M.danger && M.side >= D.danger) { M.danger = true; ev({ k: 'drift' }); }
       if (M.danger && M.side <= D.safe) { M.danger = false; M.saves++; M.pts += D.save; ev({ k: 'score', why: 'save', pts: D.save, grade: 'good' }); ev({ k: 'saved' }); }
-      if (M.side >= D.edge) { M.side = 0; M.danger = false; return void slip('drift'); } }
+      if (M.side >= D.edge) { M.side = 0; M.danger = false; ev({ k: 'fall', east: region === 'e' }); return void slip('drift'); } }   // (fall: the view shows the slide off the road — ChatGPT, rule 67 round 1)
     // the south's cart in the crossing
     if (region === 's' && Math.abs(M.s - HOV.cart.at) < HOV.cart.half && M.cartIn() && M.v > HOV.stopV) return void slip('cart');
     // C: the balance between the two ropes

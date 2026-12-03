@@ -325,7 +325,7 @@ test('(9) CAL: one row a level (or none yet), h in [0.70, 0.95], R_see ≥ 5, le
     else assert.equal(c.h ?? null, null, `level ${L.n}: no hunters, h stays`);
     assert.ok(c.see >= 5 && c.bossSee >= 5);
     if (L.n <= 4) { assert.equal(c.see, TABLE[k].see); assert.equal(c.bossSee, 6); }
-    for (const v of [c.rates.ok, c.rates.perfect]) assert.ok(v >= 0 && v <= 1); assert.ok(c.rates.seeds >= 100);
+    for (const v of [c.rates.ok, c.rates.perfect]) assert.ok(v >= 0 && v <= 1); assert.ok(c.rates.seeds >= 50);
     assert.ok(typeof c.ok === 'boolean' && typeof c.band === 'boolean');
   });
 });

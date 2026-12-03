@@ -13,7 +13,7 @@
 import * as M from './model.js';
 import { MOVER_LEN, SHEEP, laneX } from './chunks.js';
 import { goalLine, featuresOf } from './levels.js';
-import { drawFruit, fruitKind, drawItem, drawRunner, drawStars, drawSheep, drawOx, drawFlute, paintSky, drawHills, drawCity, drawGate, lin, rad, GOLD, FONT, SERIF, hash, SPECIES } from './art.js';
+import { drawFruit, drawJar, fruitKind, drawItem, drawRunner, drawStars, drawSheep, drawOx, drawFlute, paintSky, drawHills, drawCity, drawGate, lin, rad, GOLD, FONT, SERIF, hash, SPECIES } from './art.js';
 
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
@@ -30,6 +30,8 @@ export const CARDS = {
   magnet: { name: 'הסל המושך', line: 'הסל מושך אליכם כל פרי שלפניכם, בכל הנתיבים, למשך 150 מטר.' },
   shield: { name: 'המגן', line: 'המגן סופג פגיעה אחת: מלפנים או מהצד. אחר כך הוא נעלם.' },
   jr: { name: 'קפוץ והתגלגל', line: 'גדר ומיד אחריה ענף: קפצו, ובאוויר החליקו למטה. נוחתים ישר בגלגול.' },
+  fork: { name: 'פיצול', line: 'השלט מראה שתי דרכים: הבטוחה עם 3 פירות, או המאתגרת על הגגות עם 10 פירות וכד זהב. אתם בוחרים!' },
+  combo: { name: 'צירוף', line: 'כמה מכשולים ברצף: קפיצה, מעבר נתיב וגלגול. יש מספיק זמן בין אחד לשני. תכננו מראש!' },
 };
 const ITEM_HE = { shoes: 'נעלי קפיצה!', magnet: 'הסל המושך!', shield: 'מגן!' };
 
@@ -88,7 +90,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
     let R = M.makeRun(def), Xc = 0, tries = 1, buttons = !!prefs.regelButtons, prefsOut = null;
     let state = 'cards', paused = false, alive = true, raf = 0, acc = 0, last = now(), vt = 0;   // vt: the view's own clock (stops when paused)
     let Wd = 0, Hd = 0, U = 1, dpr = 1, f = 300, yh = 100, bg = null, board = null, strip = null;
-    let finale = null, crashAt = 0, shake = { t: -1e9, a: 0 }, boardBump = -1e9, stumbleT = -1e9, pressHint = 0;
+    let finale = null, crashAt = 0, shake = { t: -1e9, a: 0 }, boardBump = -1e9, stumbleT = -1e9, pressHint = 0, multT = -1e9, edgeT = -1e9;
     const P = [], flyers = [], floaters = [], banners = [], shown = [];
     const swipe = M.swipeTracker(), ignore = new Set();
 
@@ -146,8 +148,14 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
         const fr = R.course.fruits[ev.id], p = proj(fr.X, fr.Y, fr.z) || runnerScreen(), to = boardFruitAt();
         flyers.push({ x0: p.x, y0: p.y, x1: to.x, y1: to.y, t0: vt, dur: 120, kind: fruitKind(ev.id), last: ev.last, r: Math.max(6, (p.s || 20) * 0.35) });
         sfx('coin', { semi: Math.min(12, ev.n - 1), rate: Math.pow(2, Math.min(12, ev.n - 1) / 12) }); haptic(4);
+        if (ev.jar) { sfx('find'); haptic(25); floater('+כד!', p.x, p.y - 20, { size: 24, col: '#FFE27A', dur: 1100 }); puff(p.x, p.y, 18, ['#FFE27A', '#FFF6C8', '#E8A317'], { kind: 'spark', v: 2.8, size: 3, g: 0.02, life: 800 }); }
         if (ev.last) puff(p.x, p.y, 10, ['#FFE27A', '#FFF6C8', '#FFFFFF'], { kind: 'spark', v: 2.2, size: 2.6, g: 0.02, life: 600 });
       } else if (k === 'row') { sfx('chime'); haptic(20); const p = runnerScreen(); floater('+שורה!', p.x, p.y - p.s * 1.3, { size: 22, col: '#FFE27A', dur: 1000 }); }
+      else if (k === 'mult') {
+        // §3.14 3: the row streak's multiplier (the inner score only): a rising sound; ×3 flashes the screen's edge in gold
+        multT = vt;
+        if (ev.m > 1) { sfx('combo', { semi: ev.m === 3 ? 7 : 4, rate: ev.m === 3 ? 1.5 : 1.26 }); haptic(ev.m === 3 ? 35 : 20); if (ev.m === 3) edgeT = vt; }
+      }
       else if (k === 'item') { sfx('chime', { item: ev.kind }); haptic(30); banner(ITEM_HE[ev.kind], { size: 30, dur: 1100, y: Hd * 0.3 }); const p = runnerScreen(); puff(p.x, p.y, 16, ['#FFFFFF', '#FFE27A', '#8FD0FF'], { kind: 'spark', v: 2.6, size: 3, g: 0.01, life: 700 }); }
       else if (k === 'stumble') {
         sfx('thud', { mass: 2 }); haptic(50); stumbleT = vt; shake = { t: vt, a: 6 };
@@ -280,7 +288,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       }
       // the gold strips of PS (always, §3.12 יב)
       for (const m of R.course.marks) {
-        if (m.z1 < zn || m.z0 > zf) continue;
+        if (m.t !== 'gold' || m.z1 < zn || m.z0 > zf) continue;
         const a = Math.max(m.z0, zn), b = Math.min(m.z1, zf), sh = 0.55 + 0.25 * Math.sin(vt / 160);
         for (const l of m.lanes) { const x = laneX(l); quad([proj(x - 0.8, 0.01, a), proj(x + 0.8, 0.01, a), proj(x + 0.8, 0.01, b), proj(x - 0.8, 0.01, b)], `rgba(255,205,60,${sh})`); }
       }
@@ -409,6 +417,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       for (let i = R.pf; i < C.fruits.length; i++) { const fr = C.fruits[i]; if (fr.z > zc + M.VIEW) break; if (R.got[i] || fr.z < zc + 0.8) continue; list.push({ key: fr.z, fr, i }); }
       for (let i = R.pi; i < C.items.length; i++) { const it = C.items[i]; if (it.z > zc + M.VIEW) break; if (R.igot[i] || it.z < zc + 0.8) continue; list.push({ key: it.z, it }); }
       if (!endless && C.len + GATE_AT < zc + M.VIEW) list.push({ key: C.len + GATE_AT, gate: true });
+      for (const m of C.marks) if (m.t === 'fork' && m.z > zc + 1.5 && m.z < zc + M.VIEW) list.push({ key: m.z, fork: m });
       list.push({ key: R.d + extraZ(), runner: true });
       list.sort((a, b) => b.key - a.key);
       for (const e of list) {
@@ -416,7 +425,11 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
         else if (e.o) drawObstacle(e.o);
         else if (e.fr) {
           const p = proj(e.fr.X, e.fr.Y, e.fr.z); if (!p) continue;
-          g.save(); g.globalAlpha = fadeOf(p.dz); shadowAt(e.fr.X, e.fr.z, 0.3, e.fr.Y > 2.0 ? 2.0 : 0); drawFruit(g, fruitKind(e.i), p.x, p.y, Math.max(1.5, 0.35 * p.s * 1.25), M.magnetOn(R) && e.fr.z - R.d < 8 ? 1 : 0); g.restore();
+          g.save(); g.globalAlpha = fadeOf(p.dz); shadowAt(e.fr.X, e.fr.z, 0.3, e.fr.Y > 2.0 ? 2.0 : 0);
+          if (e.fr.jar) drawJar(g, p.x, p.y, Math.max(3, 0.55 * p.s), vt);
+          else drawFruit(g, fruitKind(e.i), p.x, p.y, Math.max(1.5, 0.35 * p.s * 1.25), M.magnetOn(R) && e.fr.z - R.d < 8 ? 1 : 0);
+          g.restore();
+        } else if (e.fork) { drawForkSign(e.fork);
         } else if (e.it) {
           const p = proj(e.it.X, e.it.Y + 0.1 * Math.sin(vt / 200), e.it.z); if (!p) continue;
           g.save(); g.globalAlpha = fadeOf(p.dz); shadowAt(e.it.X, e.it.z, 0.4); drawItem(g, e.it.kind, p.x, p.y, Math.max(4, 0.9 * p.s), vt); g.restore();
@@ -429,7 +442,50 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       // the signs over the obstacles (after them, so never hidden)
       if (!finale) {
         M.nearObs(R, (o) => drawSign(o));
-        if (def.n === 13) for (const m of C.marks) { const dz = m.z0 - R.d; if (dz > 0 && dz < 35) { const p = proj(laneX(m.lanes[0]), 1.2, (m.z0 + m.z1) / 2); if (p) signAt(p.x, p.y, Math.max(16, Math.min(34, p.s * 0.75)), 'jump'); } }
+        if (def.n === 13) for (const m of C.marks) { if (m.t !== 'gold') continue; const dz = m.z0 - R.d; if (dz > 0 && dz < 35) { const p = proj(laneX(m.lanes[0]), 1.2, (m.z0 + m.z1) / 2); if (p) signAt(p.x, p.y, Math.max(16, Math.min(34, p.s * 0.75)), 'jump'); } }
+      }
+    }
+    /** the fork's sign (§3.14 1): two boards on a beam over the road at the fork's start, read from 40 m and more —
+     *  over the safe lane a shield and "3", over the challenging one a grape, "10 + כד" and the jar; arrows down to the lanes */
+    function drawForkSign(m) {
+      const z = m.z, fade = fadeOf(z - zCam()); if (fade <= 0) return;
+      const pL = proj(-3.3, 0, z), pR = proj(3.3, 0, z), top = proj(0, 3.75, z); if (!pL || !pR || !top) return;
+      g.save(); g.globalAlpha = fade;
+      const s = pL.s;
+      g.fillStyle = '#6A4422';
+      g.fillRect(pL.x - 0.09 * s, top.y, 0.18 * s, pL.y - top.y); g.fillRect(pR.x - 0.09 * s, top.y, 0.18 * s, pR.y - top.y);
+      g.fillRect(pL.x, top.y - 0.08 * s, pR.x - pL.x, 0.16 * s);
+      for (const [lane, safe] of [[m.safe, true], [m.hard, false]]) {
+        const c = proj(laneX(lane), 3.1, z); if (!c) continue;
+        const bw = 2.1 * s, bh = 0.9 * s;
+        g.fillStyle = safe ? '#F2E6C8' : lin(g, 0, c.y - bh / 2, 0, c.y + bh / 2, GOLD);
+        g.strokeStyle = '#4A2A08'; g.lineWidth = Math.max(1, 0.06 * s);
+        g.beginPath(); g.roundRect(c.x - bw / 2, c.y - bh / 2, bw, bh, 0.15 * s); g.fill(); g.stroke();
+        forkLabel(c.x, c.y, s, safe);
+        const a = proj(laneX(lane), 2.5, z); if (a) { g.fillStyle = safe ? '#F2E6C8' : '#FFD45A'; g.beginPath(); g.moveTo(a.x, a.y + 0.3 * s); g.lineTo(a.x - 0.3 * s, a.y - 0.05 * s); g.lineTo(a.x + 0.3 * s, a.y - 0.05 * s); g.closePath(); g.fill(); g.stroke(); }
+      }
+      g.restore();
+    }
+    /** the content of a fork board, centred at (x, y), s px a metre: a shield and "3", or a grape, "10 +" and the jar */
+    function forkLabel(x, y, s, safe) {
+      const fs = Math.max(5, 0.5 * s);
+      if (safe) { drawItem(g, 'shield', x + 0.4 * s, y, 0.6 * s, vt); text('3', x - 0.35 * s, y + 0.03 * s, fs * 1.25, '#3A2200', 900, 'center', SERIF, 'ltr'); }
+      else { drawFruit(g, 'grape', x + 0.74 * s, y, 0.2 * s); text('10 +', x - 0.02 * s, y + 0.03 * s, fs, '#3A2200', 900, 'center', SERIF, 'ltr'); drawJar(g, x - 0.8 * s, y, 0.55 * s, vt); }
+    }
+    /** the fork ahead, on the HUD too (§3.14 1, "the choice is visible in advance"): from 50 m before it, under the board,
+     *  a board for each side: the safe one on the safe lane's side of the screen */
+    function drawForkHint(VW, B) {
+      const C = R.course; let m = null;
+      for (const x of C.marks) if (x.t === 'fork' && x.at - R.d > 0 && x.at - R.d <= 50) { m = x; break; }
+      if (!m || finale) return;
+      const y = B.y + B.h + 6 + (R.d < R.stumbleUntil ? 28 : 0), w = 104, h = 34, gap = 8, cx = B.x + B.w / 2;
+      const safeLeft = m.safe === 0;
+      for (const safe of [true, false]) {
+        const left = safe === safeLeft, x = left ? cx - gap / 2 - w : cx + gap / 2;
+        g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 6;
+        chip(x, y, w, h, safe ? 'rgba(242,230,200,0.96)' : lin(g, 0, y, 0, y + h, GOLD), 10); g.restore();
+        g.save(); forkLabel(x + w / 2 + (left ? 6 : -6), y + h / 2, 36, safe); g.restore();
+        text(left ? '◀' : '▶', left ? x + 9 : x + w - 9, y + h / 2, 12, '#4A2A08', 900, 'center', FONT, 'ltr');
       }
     }
     function drawProcession(p) {
@@ -463,8 +519,18 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
         g.save(); g.translate(B.x + B.w / 2 - 14, B.y + 18); g.scale(pop, pop);
         const full = R.fruits >= R.def.P;
         g.font = `900 22px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr';
-        g.lineWidth = 4; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(`${R.fruits} / ${R.course.F_total}`, 0, 0);
-        g.fillStyle = full ? lin(g, 0, -11, 0, 11, GOLD) : '#FFFFFF'; g.fillText(`${R.fruits} / ${R.course.F_total}`, 0, 0); g.restore();
+        g.lineWidth = 4; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(`${R.fruits} / ${R.course.F_max}`, 0, 0);
+        g.fillStyle = full ? lin(g, 0, -11, 0, 11, GOLD) : '#FFFFFF'; g.fillText(`${R.fruits} / ${R.course.F_max}`, 0, 0); g.restore();
+      }
+      drawForkHint(VW, B);
+      // the row streak's multiplier (§3.14 3): a glowing tag beside the board
+      if (R.mult > 1) {
+        const tw = 50, th = 30, tx = B.x - tw - 8, ty = B.y + 11, pulse = 1 + 0.22 * Math.max(0, 1 - (vt - multT) / 260);
+        g.save(); g.translate(tx + tw / 2, ty + th / 2); g.scale(pulse, pulse);
+        g.shadowColor = R.mult === 3 ? '#FFB020' : '#FFE27A'; g.shadowBlur = 10 + 6 * Math.sin(vt / 180);
+        chip(-tw / 2, -th / 2, tw, th, lin(g, 0, -th / 2, 0, th / 2, GOLD), 10); g.shadowBlur = 0;
+        text('×' + R.mult, 0, 1, 20, '#3A2200', 900, 'center', SERIF, 'ltr');
+        g.restore();
       }
       // the road bar: from the right (the start) to the gate on the left
       const bx = B.x + 34, bw = B.w - 120, by = B.y + 38, frac = endless ? Math.min(1, R.d / Math.max(1, target)) : Math.min(1, R.d / R.course.len);
@@ -511,7 +577,17 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
         chip(x + 5, y + 43, 34, 5, 'rgba(255,255,255,0.18)', 2); chip(x + 5, y + 43, 34 * Math.max(0, Math.min(1, k)), 5, k < 0.2 ? '#FF7A50' : '#FFD45A', 2);
       });
     }
+    function drawEdgeFlash() {
+      const q = (vt - edgeT) / 450; if (q < 0 || q > 1) return;
+      const w = Math.max(10, Math.min(Wd, Hd) * 0.05);
+      g.save(); g.globalAlpha = (1 - q) * 0.9;
+      for (const [x0, y0, x1, y1, x, y, ww, hh] of [[0, 0, 0, w, 0, 0, Wd, w], [0, Hd, 0, Hd - w, 0, Hd - w, Wd, w], [0, 0, w, 0, 0, 0, w, Hd], [Wd, 0, Wd - w, 0, Wd - w, 0, w, Hd]]) {
+        g.fillStyle = lin(g, x0, y0, x1, y1, [[0, 'rgba(255,214,70,1)'], [1, 'rgba(255,214,70,0)']]); g.fillRect(x, y, ww, hh);
+      }
+      g.restore();
+    }
     function drawFx() {
+      drawEdgeFlash();
       for (let k = P.length - 1; k >= 0; k--) {
         const p = P[k], a = (vt - p.t0) / p.life; if (a >= 1) { P.splice(k, 1); continue; }
         const dt = (vt - p.t0) / 16.7, x = p.x + p.vx * dt, y = p.y + p.vy * dt + 0.5 * p.g * dt * dt;
@@ -573,7 +649,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
           }
           const sz = Math.min(Wd * 0.08, Hd * 0.14) * (0.7 + 0.3 * ease(q));
           const head = perfect ? 'מושלם!' : 'הגעתם לירושלים!';
-          const sub = `${R.fruits} פירות מתוך ${R.course.F_total} · ${{ perfect: 'מושלם', good: 'טוב!', ok: 'רגיל: הגעתם לשער' }[finale.grade] || ''}`;
+          const sub = `${R.fruits} פירות מתוך ${R.course.F_max} · ${{ perfect: 'מושלם', good: 'טוב!', ok: 'רגיל: הגעתם לשער' }[finale.grade] || ''}`;
           g.save(); g.globalAlpha = q; g.font = `900 ${sz}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
           g.lineWidth = sz * 0.15; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(head, Wd / 2, Hd * 0.4);
           g.fillStyle = lin(g, 0, Hd * 0.4 - sz / 2, 0, Hd * 0.4 + sz / 2, GOLD); g.fillText(head, Wd / 2, Hd * 0.4);
@@ -656,6 +732,22 @@ function cardArt(q, k, w, h) {
     q.fillStyle = '#4A2E18'; q.beginPath(); q.arc(w * 0.36, h * 0.82, 7, 0, Math.PI * 2); q.arc(w * 0.64, h * 0.82, 7, 0, Math.PI * 2); q.fill();
     if (k === 'ramp') { q.fillStyle = '#B88A52'; q.beginPath(); q.moveTo(w * 0.3, h * 0.9); q.lineTo(w * 0.7, h * 0.9); q.lineTo(w * 0.62, h * 0.82); q.lineTo(w * 0.38, h * 0.82); q.fill(); drawRunner(q, w / 2, h * 0.26, 28, {}); }
     else { q.fillStyle = rad(q, w / 2, h * 0.38, 0, 16, [[0, '#FFFBE0'], [0.4, '#FFB028'], [1, 'rgba(255,120,20,0)']]); q.beginPath(); q.arc(w / 2, h * 0.38, 16, 0, Math.PI * 2); q.fill(); }
+    return;
+  }
+  if (k === 'fork') {
+    // two boards: the shield and 3 over one lane, the grape, "10 + כד" and the jar over the other
+    q.fillStyle = '#6A4422'; q.fillRect(w * 0.12, h * 0.12, 4, h * 0.8); q.fillRect(w * 0.88 - 4, h * 0.12, 4, h * 0.8); q.fillRect(w * 0.12, h * 0.12, w * 0.76, 4);
+    q.fillStyle = '#F2E6C8'; q.fillRect(w * 0.16, h * 0.2, w * 0.3, h * 0.3); q.fillStyle = lin(q, 0, h * 0.2, 0, h * 0.5, GOLD); q.fillRect(w * 0.54, h * 0.2, w * 0.3, h * 0.3);
+    drawItem(q, 'shield', w * 0.26, h * 0.35, 22, 0); q.font = `900 18px ${SERIF}`; q.fillStyle = '#3A2200'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('3', w * 0.38, h * 0.36);
+    drawFruit(q, 'grape', w * 0.6, h * 0.35, 8); drawJar(q, w * 0.76, h * 0.35, 18, 0);
+    drawRunner(q, w / 2, h * 0.95, 30, {});
+    return;
+  }
+  if (k === 'combo') {
+    drawSheep(q, w * 0.2, h * 0.86, 30, 1, 0, 1);
+    q.fillStyle = '#A0703C'; q.fillRect(w * 0.42, h * 0.5, w * 0.16, h * 0.34);
+    q.fillStyle = '#4E7E2C'; q.fillRect(w * 0.66, h * 0.36, w * 0.24, h * 0.16);
+    q.strokeStyle = '#FFE27A'; q.lineWidth = 3; q.setLineDash([5, 4]); q.beginPath(); q.moveTo(w * 0.08, h * 0.8); q.quadraticCurveTo(w * 0.2, h * 0.3, w * 0.34, h * 0.8); q.lineTo(w * 0.62, h * 0.86); q.lineTo(w * 0.92, h * 0.86); q.stroke(); q.setLineDash([]);
     return;
   }
   if (k === 'sheep') { drawSheep(q, w * 0.45, h * 0.85, 46, 1, 0, 1); q.strokeStyle = '#3A2304'; q.lineWidth = 3; q.beginPath(); q.moveTo(w * 0.7, h * 0.3); q.lineTo(w * 0.9, h * 0.3); q.lineTo(w * 0.84, h * 0.22); q.moveTo(w * 0.9, h * 0.3); q.lineTo(w * 0.84, h * 0.38); q.stroke(); }

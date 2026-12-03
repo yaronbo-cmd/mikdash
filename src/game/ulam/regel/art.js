@@ -61,6 +61,23 @@ export function drawFruit(g, kind, x, y, r, glow = 0) {
   g.restore();
 }
 export const fruitKind = (id) => SPECIES[(id >>> 0) % 7];
+/** the gold jar at the end of the fork's challenging path (§3.14 1): a little amphora that glints; s = its height in px */
+export function drawJar(g, x, y, s, t = 0) {
+  g.save(); g.translate(x, y);
+  g.fillStyle = rad(g, 0, 0, s * 0.1, s * 1.1, [[0, 'rgba(255,240,170,0.75)'], [1, 'rgba(255,210,90,0)']]); g.beginPath(); g.arc(0, 0, s * 1.1, 0, TAU); g.fill();
+  g.fillStyle = lin(g, -s * 0.4, 0, s * 0.4, 0, [[0, '#B87A10'], [0.35, '#FFE27A'], [0.6, '#F2B630'], [1, '#9A6408']]);
+  g.strokeStyle = '#5A3A06'; g.lineWidth = Math.max(0.8, s * 0.05);
+  g.beginPath();
+  g.moveTo(-s * 0.16, -s * 0.5); g.lineTo(s * 0.16, -s * 0.5);
+  g.quadraticCurveTo(s * 0.14, -s * 0.32, s * 0.36, -s * 0.12); g.quadraticCurveTo(s * 0.5, s * 0.2, s * 0.14, s * 0.5);
+  g.lineTo(-s * 0.14, s * 0.5); g.quadraticCurveTo(-s * 0.5, s * 0.2, -s * 0.36, -s * 0.12); g.quadraticCurveTo(-s * 0.14, -s * 0.32, -s * 0.16, -s * 0.5);
+  g.closePath(); g.fill(); g.stroke();
+  g.fillRect(-s * 0.22, -s * 0.56, s * 0.44, s * 0.08);
+  for (const d of [-1, 1]) { g.beginPath(); g.arc(d * s * 0.3, -s * 0.28, s * 0.1, 0, TAU); g.stroke(); }
+  const gl = 0.5 + 0.5 * Math.sin(t / 150);
+  g.fillStyle = `rgba(255,255,255,${0.5 + 0.4 * gl})`; g.beginPath(); g.ellipse(-s * 0.15, -s * 0.05, s * 0.05, s * 0.16, 0.3, 0, TAU); g.fill();
+  g.restore();
+}
 
 // ── the items: the shoes (sandals with wings), the basket that pulls (the magnet), the shield
 export function drawItem(g, kind, x, y, s, t = 0) {

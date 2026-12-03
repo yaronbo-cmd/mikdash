@@ -147,7 +147,7 @@ export function placeChunk(id, k, k1, k2, c, ctx = {}) {
       for (const z of [9.5, 12, 14.5, 17]) F(k1, z, 2.8, { sub: 2 });
       for (const z of [23.5, 25.5, 27.5, 29.5, 31.5, 33.5]) F(k2, z, 2.8, { sub: 2 });
       F(k2, 35.2, 2.8, { sub: 2, val: JAR, jar: true });
-      marks.push({ t: 'fork', z: c, safe: k, hard: k1, hard2: k2 });
+      marks.push({ t: 'fork', z: c - 40, at: c, safe: k, hard: k1, hard2: k2 });   // the sign stands 40 m before the fork (§3.14 1)
       break;
     case 'CB1':
       // §3.14 2, 4: a grazing sheep in k at z 6 (jump), carts in k and k' at z 30–46 (move to k'' between 18 and 30), a high

@@ -62,6 +62,9 @@ export function createH139(save) {
     /** where a minigame would work now: { region, station } or null (no need for it anywhere) */
     stationOf(k) {
       const open = ON_REGIONS.filter((r) => M.regionOpen(r));
+      // ── b150 ── (a flag touched on a region: that region's work first, when it has work of this kind — st.prefer { k, r }, set by the
+      //    management layer and cleared when the work is picked; nothing else changes) ── /b150 ──
+      if (st.prefer && st.prefer.k === k && open.includes(st.prefer.r)) { open.splice(open.indexOf(st.prefer.r), 1); open.unshift(st.prefer.r); }
       if (k === 'bkia') {
         if (!st.quarried && !st.link && st.blocks < 1 && open.some((q) => !M.wallDone(q))) return { region: 'n', station: 'n:quarry' };   // (§6: the first split is the quarry's, in the north: its block opens the road)
         const r = open.find((q) => !M.rockDone(q)); if (r) return { region: r, station: r + ':rock' };
@@ -78,7 +81,7 @@ export function createH139(save) {
     canDo(m) { return !!m && m.lv === (st.lv[m.k] || 1) && !!M.stationOf(m.k); },
     open() { return KINDS.map((k) => M.visitOf(k)).filter((m) => M.canDo(m)); },
     next() { return M.open()[0] || null; },
-    pick(id) { const m = id ? byId(id) : null; st.cur = m && (M.canDo(m) || st.link) ? m.id : null; if (st.cur) st.where = M.stationOf(m.k); return M.mission(); },
+    pick(id) { const m = id ? byId(id) : null; st.cur = m && (M.canDo(m) || st.link) ? m.id : null; if (st.cur) st.where = M.stationOf(m.k); if (st.cur) st.prefer = null; return M.mission(); },   // ── b150 ── (prefer: once) ── /b150 ──
     finished() { return ON_REGIONS.every((r) => M.regionDone(r)); },
     nDone() { return ON_REGIONS.filter((r) => M.regionDone(r)).length; },
     nDoneOf(rs) { return rs.filter((r) => M.regionDone(r)).length; },

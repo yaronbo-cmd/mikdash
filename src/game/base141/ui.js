@@ -27,6 +27,9 @@ const KIND = { mark: 'מזכרת מאולם המשחקים', look: 'מראה ל�
 const pips = (n, cls = '') => `<span class="b41-pips ${cls}">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 
 export function createUI(H, B) {
+  // ── b150 ── (build 150, the management layer: nihul150/) other modules add screens and purse chips through U.ext — the base's own
+  //    screens stay as they were; a kind added here wins over the base's placeholder (הצוות, the rankings tab) ── /b150 ──
+  const EXT = { screens: new Map(), chips: [], home: [] };
   let css = false, root = null, home = null, stage = null, sumOpen = false, homeBtn = null, scr = null;
   const less = () => !!(B.b && B.b.less) || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const snd = (n, o) => { try { if (H.sfx) H.sfx(n, o); } catch (e) { /* */ } };
@@ -51,10 +54,11 @@ export function createUI(H, B) {
       const p = B.purse(), d = H.hebDate ? H.hebDate() : '';
       box.innerHTML = `<div class="b41-res" data-r="d">${ICO.dinar.replace('b41-ico', '')}<span class="b41-num">${fmt(p.dinars)}</span>${o.compact ? '' : `<small>· עוד ${fmt(p.toNext)} נק'</small>`}</div>`
         + `<div class="b41-res" data-r="s" data-x="s">${ICO.seal.replace('b41-ico', '')}<span>${fmt(p.seals)}</span>${pips(((B.b && B.b.run) || []).length)}</div>`
+        + (o.compact ? '' : EXT.chips.map((f) => { try { return f(o) || ''; } catch (e) { return ''; } }).join(''))   // ── b150 ── (the four materials) ── /b150 ──
         + (o.compact || !d ? '' : `<div class="b41-res"><small style="font-size:12.5px;opacity:1">${esc(d)}</small></div>`);
       if (bump) { const r = box.querySelector(`[data-r="${bump}"]`); if (r) { r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); } }
     };
-    box.addEventListener('click', (e) => { const r = e.target.closest('[data-r]'); if (!r || o.noTip) return; e.stopPropagation(); snd('tap', { level: 1 }); explain(r.dataset.r, box.closest('.b41-scr') || box.closest('.b41') || document.body); });
+    box.addEventListener('click', (e) => { const r = e.target.closest('[data-r]'); if (!r || o.noTip) return; e.stopPropagation(); snd('tap', { level: 1 }); const par = box.closest('.b41-scr') || box.closest('.b41') || document.body; if (r.dataset.ext && EXT.explain) { EXT.explain(r.dataset.r, par); return; } explain(r.dataset.r, par); });   // ── b150 ── (data-ext: a chip of nihul150's) ── /b150 ──
     draw(); const ref = { el: box, update: draw, destroy() { bars.delete(ref); box.remove(); } }; bars.add(ref); return ref;
   }
   /** a touch on the dinars or the seals: what they are and how to get the next one, in one card */
@@ -114,7 +118,7 @@ export function createUI(H, B) {
     return `<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
       <div class="b41-top">${profileCard()}<div class="b41-pb"></div><button class="b41-btn w b41-menu" data-a="menu" aria-label="תפריט">${ICO.menu}${B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length ? '<span class="b41-dot" style="min-width:16px;height:16px;top:-7px;left:-7px"></span>' : ''}</button></div>
       <div class="b41-col l">${tile('shop', ICO.shop, 'שוק')}${tile('osef', ICO.osef, 'אוסף', dotOsef)}${tile('missions', ICO.missions, 'משימות', dotMis)}${extra('left')}</div>
-      <div class="b41-col r s2">${tile('team', ICO.team, 'הצוות', 0, true)}${extra('right')}</div>
+      <div class="b41-col r s2">${tile('team', ICO.team, 'הצוות', (() => { try { return EXT.teamDot ? EXT.teamDot() : 0; } catch (e) { return 0; } })(), !EXT.screens.has('team'))}${extra('right')}</div>${EXT.home.map((f) => { try { return f() || ''; } catch (e) { return ''; } }).join('')}
       <div class="b41-name"><b class="b41-t">${esc(L.n)}</b><small class="b41-t">${esc(p.stageName || '')}</small></div>
       <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`;
   }
@@ -134,6 +138,7 @@ export function createUI(H, B) {
       kamut: () => screen('kamut'), news: () => screen('news'), team: () => screen('team'),
       slot: (k) => { const s = apiSlots().find(([key]) => key === k); if (s && s[1].onTap) { try { s[1].onTap(); } catch (e) { console.warn('[b141] slot', e && e.message); } } },
       work: (k) => goWork(k),
+      x150: (k, b) => { const f = EXT.acts && EXT.acts[k]; if (f) { try { f(b); } catch (e) { console.warn('[b150] act', k, e && e.message); } } },   // ── b150 ── ── /b150 ──
     });
     if (B.b.choice === 'p50') setTimeout(() => choosePair(home), 400);
     fire('home', true);
@@ -165,13 +170,15 @@ export function createUI(H, B) {
     if (scr) { try { scr._dispose && scr._dispose(); } catch (e) { /* */ } scr.remove(); }
     const s = document.createElement('div'); s.className = 'b41-scr'; home.appendChild(s); scr = s;
     const titles = { profile: 'הפרופיל שלי', osef: 'האוסף', shop: 'השוק', missions: 'משימות', kamut: 'כתב הכמויות', news: 'חדשות ההר', team: 'הצוות', menu: 'תפריט' };
-    s.innerHTML = `<div class="b41-head"><button class="b41-btn w b41-x" data-a="back" aria-label="חזור">${ICO.back}</button><h2 class="b41-t">${titles[kind] || ''}</h2><span class="sp"></span><div class="b41-pb2"></div></div><div class="b41-body"></div>`;
+    const X = EXT.screens.get(kind);   // ── b150 ── ── /b150 ──
+    s.innerHTML = `<div class="b41-head"><button class="b41-btn w b41-x" data-a="back" aria-label="חזור">${ICO.back}</button><h2 class="b41-t">${esc((X && X.title) || titles[kind] || '')}</h2><span class="sp"></span><div class="b41-pb2"></div></div><div class="b41-body"></div>`;
     purseBar(s.querySelector('.b41-pb2'), { compact: true });
     requestAnimationFrame(() => s.classList.add('on')); snd('swoosh', { level: 1 });
     const back = () => { try { s._dispose && s._dispose(); } catch (e) { /* */ } s._dispose = null; s.classList.remove('on'); setTimeout(() => { s.remove(); if (scr === s) scr = null; }, 240); refreshHome(); };
     const body = s.querySelector('.b41-body');
     const map = { back };
-    ({ profile: scrProfile, osef: scrOsef, shop: scrShop, missions: scrMissions, kamut: scrKamut, news: scrNews, team: scrTeam, menu: scrMenu }[kind] || (() => {}))(s, body, map, arg);
+    if (X) { try { X.draw(s, body, map, arg, kit); } catch (e) { console.warn('[b150] screen', kind, e && e.message); } }   // ── b150 ── ── /b150 ──
+    else ({ profile: scrProfile, osef: scrOsef, shop: scrShop, missions: scrMissions, kamut: scrKamut, news: scrNews, team: scrTeam, menu: scrMenu }[kind] || (() => {}))(s, body, map, arg);
     wire(s, map);
     return s;
   }
@@ -347,6 +354,7 @@ export function createUI(H, B) {
     const draw = () => {
       body.innerHTML = `<div class="b41-tabs" style="margin-bottom:12px">${[['kamut', 'כתב כמויות'], ['news', 'חדשות ההר'], ['rank', 'דירוגים'], ['set', 'הגדרות']].map(([k, n]) => `<button class="b41-btn b41-tab${tab === k ? ' on' : ''}" data-a="tab" data-k="${k}">${n}</button>`).join('')}</div><div class="b41-mb"></div>`;
       const mb = body.querySelector('.b41-mb');
+      if (EXT.screens.has(tab === 'rank' ? 'rank' : tab)) { try { EXT.screens.get(tab === 'rank' ? 'rank' : tab).draw(s, mb, map, { inMenu: true }, kit); } catch (e) { console.warn('[b150] tab', e && e.message); } wire(mb, map); return; }   // ── b150 ── ── /b150 ──
       if (tab === 'kamut') { scrKamut(s, mb, map); return; }
       if (tab === 'news') { scrNews(s, mb); return; }
       mb.innerHTML = (tab === 'rank' ? `<div class="b41-tabs" style="margin-bottom:10px">${['ליגת ההרים', 'הכיתה', 'ארצי'].map((n, i) => `<span class="b41-btn b41-tab${i ? '' : ' on'}">${n}</span>`).join('')}</div><div class="b41-note">הדירוגים מתחילים כשיש הר משותף ושרת. יש בהם רק צוותים וכיתות, אף פעם לא דירוג ארצי של ילדים.<br>עד אז, השיאים שלכם נמצאים בפרופיל.</div><button class="b41-btn y" style="margin-top:12px;min-width:180px" data-a="prof">לשיאים שלי ›</button>`
@@ -469,5 +477,16 @@ export function createUI(H, B) {
     const n = C.ALL.filter((x) => B.isNew(x.id)).length, dot = homeBtn.querySelector('.b41-dot'); dot.style.display = n ? '' : 'none'; dot.textContent = n;
   }
 
-  return { openHome, closeHome, refreshHome, isHomeOpen: () => !!home, screen, summary, purseBar, barsUpdate, homeButton, ceremony, applyWorld, get summaryOpen() { return sumOpen; } };
+  // ── b150 ── the kit an added screen draws with (the base's own look, sounds and motion) ── /b150 ──
+  const kit = { esc, fmt, LV, rowsOf, ICO, snd, buzz, countUp, flyTo, fireworks, goWork, screen: (k, a) => screen(k, a), confirm: (...a) => confirm(...a), P, B, H, wire, purseBar, barsUpdate, less, layer, ceremony: (...a) => ceremony(...a), refreshHome: () => refreshHome(), home: () => home };
+  const ext = {
+    kit,
+    addScreen(kind, title, draw) { EXT.screens.set(kind, { title, draw }); refreshHome(); },
+    addChip(f) { EXT.chips.push(f); barsUpdate(); },
+    addHome(f) { EXT.home.push(f); refreshHome(); },
+    set explain(f) { EXT.explain = f; },
+    homeAction(k, f) { (EXT.acts || (EXT.acts = {}))[k] = f; },
+    set teamDot(f) { EXT.teamDot = f; },
+  };
+  return { openHome, closeHome, refreshHome, isHomeOpen: () => !!home, screen, summary, purseBar, barsUpdate, homeButton, ceremony, applyWorld, ext, get summaryOpen() { return sumOpen; } };
 }

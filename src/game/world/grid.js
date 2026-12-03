@@ -117,6 +117,7 @@ function makeBook() {
   stages.s13 = s13(stages.s12);   // ── h136 ── (build 136: stage 13's section, derived from places.js ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL) ── /h136 ──   // ── h135 ── (build 135: stage 12's section, derived from places.js KIYOR, KIYOR_MECHANISM, GAZIT) ── /h135 ──
   stages.s14 = s14(stages.s13, stages.s05);   // ── h137 ── (build 137: stage 14's section, derived from places.js HEICHAL, KODESH, UPPER_OPENINGS and stage 05's wood chamber) ── /h137 ──
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
+  stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -595,6 +596,30 @@ function s01site() {
   return { ...S01_SITE, entries };
 }
 // ── /h139 ──
+
+/* ───────── ── b150 ── the management layer on the Mount (build 150, rule 65: the addresses before the code) ───────── */
+/** docs/specs/nihul-habniya-v2-he.md v8 §3.2 (המחשה): a FLAG by every work site of stage 01, in one of five states (פנוי, חסר חומר, צוות
+ *  בעבודה, מוכן לידיים, שחקן עובד); a done site gets the completion seal in the flag's place. Each flag stands 8–10 amot from its
+ *  station toward the Mount's middle (the road 6+ amot away, the wall line 8+ amot away: test/b150-book.test.mjs), so it never blocks
+ *  the kohen's way to the work nor the minigame's own things. The hovala flag of a road is shown only where the transport works now.
+ *  §11: the tables are SCREENS, not places — they have no address here. The main store (`stock:main`) is the quarry's yard, where the
+ *  split blocks wait (stage 01 has no other store); the unloading area (`unload`) waits for the first supply contract (§13). */
+const NIHUL_FLAGS = [
+  // [station, x, z]  (from tools: the station + 8–10 amot toward the Mount's middle, checked against the roads and the walls)
+  ['n:quarry', 59, -430], ['n:rock', -49, -342], ['e:rock', 222, -58], ['sw:rock', -194, 194],
+  ['road:n', -117, -293], ['road:bend', -233, -97], ['road:steep', -262, 249], ['road:e', 233, -97],
+  ['sw:wall', -291, 334], ['s:wall', 0, 388], ['e:wall', 265, 97],
+  ['sw:fill', -247, 342], ['s:fill', 0, 362], ['e:fill', 238, 97],
+];
+function nihul150() {
+  const st = (id) => S01_SITE.stations.find((q) => q[0] === id);
+  const flags = NIHUL_FLAGS.map(([id, x, z]) => { const q = st(id); return ent('flag:' + id, 'flag', x, z, `דגל העבודה: ${q[5]}`, ILL, { extra: { station: id, game: q[1], region: q[2] } }); });
+  const E = [...flags,
+    ent('stock:main', 'stock', 72, -424, 'המחסן של שלב 01: חצר המחצבה, שם מחכות האבנים שנבקעו', ILL),
+    ent('unload', 'unload', 96, -452, 'אזור הפריקה של המשלוחים, מצפון לחצר המחצבה (נפתח עם החוזה הראשון)', ILL)];
+  return { name: 'ניהול הבנייה', entries: E, flags };
+}
+// ── /b150 ──
 
 /* ───────── ── h140 ── stage 0 "התכנון" (build 140, rule 65: the addresses before the code) ───────── */
 /** docs/specs/shlav-00-he.md v5 §6 (המחשה): the yard of the preparations by the quarry road in the west (the approvals board, the scroll's

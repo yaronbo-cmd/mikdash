@@ -117,6 +117,7 @@ function makeBook() {
   stages.s13 = s13(stages.s12);   // ── h136 ── (build 136: stage 13's section, derived from places.js ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL) ── /h136 ──   // ── h135 ── (build 135: stage 12's section, derived from places.js KIYOR, KIYOR_MECHANISM, GAZIT) ── /h135 ──
   stages.s14 = s14(stages.s13, stages.s05);   // ── h137 ── (build 137: stage 14's section, derived from places.js HEICHAL, KODESH, UPPER_OPENINGS and stage 05's wood chamber) ── /h137 ──
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
+  stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -323,6 +324,45 @@ function s03() {
   // ── /h126 ──
   return { stage: 3, name: 'הסורג והחיל', bounds: { x0: 150, x1: 175, z0: -100, z1: 100 }, runs: S03.runs, steps: S03.steps, holes: S03.holes, eye2: S03.eye2, stepsHole: S03.stepsHole, ring: S03.ring, east: S03.east, flight: S03.flight, podium: S03.podium, stepStand: S03.stepStand, stepsKeep: S03.stepsKeep, cam: S03.cam, entries: E };   // ── h126 ── (holes … cam) ── /h126 ──
 }
+
+/* ───────── ── h145 ── the new stage 03 (build 145; spec shlav-03 nusach 15 §5 "ספר הכתובות"). Every number on the soreg's MIDDLE
+ * line (x 165 / −211, z ∓91.5 — temple.js; S03.ring above is the outer rectangle of its foot). The anchors are the drawing's; in the game
+ * an anchor inside a side is where the group before it really ended (h145/ring.js, the line model). ───────── */
+const S03N = {
+  line: { x0: -211, x1: 165, z0: -91.5, z1: 91.5 },
+  gap: [-4.5, 4.5],                                   // the one east opening, 9 amot (ירון 2.12.2026 21:34 UTC), before the steps
+  targets: { E: [165, 93.5], NE: [165, -93.5], N: [-213, -91.5], 'N:e': [167, -91.5], S: [-213, 91.5], 'S:e': [167, 91.5], W: [-211, 93.5], 'W:n': [-211, -93.5] },
+  anchors: {
+    E: [165, -6.5], E2: [165, 6.5], N: [120, -91.5], S: [120, 91.5], 'N:2': [39, -91.5], 'S:2': [39, 91.5], 'N:3': [-101, -91.5], 'S:3': [-101, 91.5],
+    W1: [-211, -69], 'W:2': [-211, -33.2], 'W:3': [-211, 2.6], closing: [-211, 42.15],
+    'NE:e': [165, -90.5], 'SE:e': [165, 90.5], 'NE:n': [164, -91.5], 'SE:s': [164, 91.5], 'NW:n': [-210, -91.5], 'SW:s': [-210, 91.5], 'NW:w': [-211, -90.5], 'SW:w': [-211, 90.5],
+  },
+  corners: { NE: [165, -91.5], SE: [165, 91.5], NW: [-211, -91.5], SW: [-211, 91.5] },
+  tablets: { E1: [165, -5.458], E2: [165, 5.458], N1: [40, -91.5], N2: [-100, -91.5], S1: [40, 91.5], S2: [-100, 91.5] },
+  eyesW: { n: [-211, -93], s: [-211, 93] },
+  poleClosing: [-212, 69],
+  // the 13 memory marks' starting points (§3.5): south and north x 90, 15, −61, −136; east z −46, 0, 46; west z −31, 31 (each moves
+  // to the nearest joint between two sills: h145/ring.js marksOf)
+  marks: [['S', 90], ['S', 15], ['S', -61], ['S', -136], ['N', 90], ['N', 15], ['N', -61], ['N', -136], ['E', -46], ['E', 0], ['E', 46], ['W', -31], ['W', 31]],
+  steps: { x0: 156.5, x1: 163.2, z0: -4, z1: 4, podium: 157, rise: 0.5, tread: 0.5, n: 12 },
+  // the four places where the stands are kept off the ring (the kohen beside each work: on the Mount's side of the line, 2.4 amot out)
+  out: 2.4,
+};
+function s03n() {
+  const E = [];
+  const lab = { E: 'המזרח הצפוני', E2: 'המזרח הדרומי', N: 'הצפון', S: 'הדרום', W1: 'המערב', closing: 'סגירת הטבעת' };
+  for (const [id, [x, z]] of Object.entries(S03N.anchors)) E.push(ent('anchor:' + id, 'anchor', x, z, lab[id] ? `תחילת ${lab[id]}` : `עוגן ${id}`, ILL));
+  for (const [id, [x, z]] of Object.entries(S03N.targets)) E.push(ent('target:' + id, 'target', x, z, `מוט המטרה ${id}`, ILL));
+  for (const [id, [x, z]] of Object.entries(S03N.corners)) E.push(ent('corner:' + id, 'corner', x, z, `פינה ${id}`, ILL));
+  for (const [id, [x, z]] of Object.entries(S03N.tablets)) E.push(ent('tablet:' + id, 'tablet', x, z, `עמוד כתובת ${id}`, 'יוספוס, מלחמות ה, 193–194; המחשה'));
+  E.push(ent('eye:W:n', 'eye', S03N.eyesW.n[0], S03N.eyesW.n[1], 'העין הצפונית של הצלע המערבית', ILL));
+  E.push(ent('eye:W:s', 'eye', S03N.eyesW.s[0], S03N.eyesW.s[1], 'העין הדרומית של הצלע המערבית', ILL));
+  E.push(ent('pole:closing', 'pole', S03N.poleClosing[0], S03N.poleClosing[1], 'מוט הסגירה', ILL));
+  E.push(ent('gap:E', 'gap', 165, 0, 'הפתח שמול המעלות', ILL));
+  E.push(ent('flight3', 'steps', (S03N.steps.x0 + S03N.steps.x1) / 2, 0, 'שתים עשרה המעלות', 'מידות ב, ג'));
+  return { stage: 3, name: 'הסורג והחיל', ...S03N, entries: E };
+}
+/* ───────── ── /h145 ── ───────── */
 
 /** stage 04, the Azarah's gates (h113/model.js GATES, SOUTH, YARD; h111's Nikanor; registered): the frame's outer face at the
  *  opening's middle, the carpenters' yard on the chel */

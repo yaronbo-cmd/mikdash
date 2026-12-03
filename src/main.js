@@ -45,6 +45,7 @@ import FACTS from '../content/facts.json';
 import { setFacts, bootFact } from './game/facts.js';
 import { PRESENT_URL } from './game/present.js';   // ── present132 ── ── /present132 ──
 import { deepLinkOf } from './deeplink.js';   // ── deep132 ── (#hatzaga / #siyur: the presentation links) ── /deep132 ──
+import { mountMidrash } from './game/midrash/index.js';   // ── m147 ── (build 147) בית המדרש: the home button, #midrash #bodek1–4 #tik ── /m147 ──
 import { mountUlam } from './game/ulam/index.js';   // ── u142 ── (build 142) "אולם המשחקים": the hall's button, its #ulam / #otzar / #gazit / #chevel / #chafira links, the base's home slot ── /u142 ──
 setFacts(FACTS);
 try { bootFact(document.getElementById('load')); } catch (e) { /* no loader (a test page) */ }
@@ -1007,6 +1008,7 @@ function startGame() {
   });
   game.start();
   try { mountUlam({ game: () => game }); } catch (e) { console.warn('[ulam] mount', e); }   // ── u142 ── ── /u142 ──
+  try { mountMidrash({ game: () => game }); } catch (e) { console.warn('[midrash] mount', e); }   // ── m147 ── ── /m147 ──
 }
 
 /* ───────── Phase B, "העבודה בבית" (src/avodah; PROJECT.md §12) ─────────

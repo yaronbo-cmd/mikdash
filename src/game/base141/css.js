@@ -26,7 +26,7 @@ export const CSS = `
 .b41-btn.w{background:linear-gradient(#FFFFFF,#DCE6F7)!important;color:var(--ink)}
 .b41-btn.p{background:linear-gradient(#C98BFF,#7B3FD3)!important}
 .b41-btn.dis{filter:saturate(.25) brightness(.85)}
-.b41-btn .b41-dot{position:absolute;top:-9px;left:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--red);border:2.5px solid var(--ink);
+.b41-btn .b41-dot{direction:ltr;position:absolute;top:-9px;left:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--red);border:2.5px solid var(--ink);
   font:900 12px/17px Heebo,system-ui;color:#fff;text-align:center;padding:0 4px;animation:b41pop .35s cubic-bezier(.3,1.8,.5,1)}
 @keyframes b41pop{from{transform:scale(0)}to{transform:scale(1)}}
 .b41-ico{width:30px;height:30px;flex:none;display:block}

@@ -1,0 +1,9 @@
+{
+  "_doc": "שמות, 'תשובות בלי זוג' (review r2, ChatGPT: a decoy must not be a right answer, even in meaning, to another question on the same board). Every decoy is a verified WRONG option of a question on the board; the tool also drops any text that is a right answer anywhere in the level. Here: decoys that are wrong for their own question but could be read as right for another question of the same level. When the key question is on the board, these texts are never shown as decoys. Audited by hand over all wave-1 levels (1-1, 2-1, 9-1, 10-1, 12-1), 3.12.2026.",
+  "veto": {
+    "q-mk-1-05-1": ["לשכת הגזית"],
+    "q-kl-1-02-1": ["השולחן"],
+    "q-kl-1-01-1": ["מזבח העולה"],
+    "q-tm-1-06-1": ["הלוי", "הכהנים"]
+  }
+}

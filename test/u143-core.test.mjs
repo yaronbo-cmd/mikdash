@@ -12,9 +12,11 @@ const G0 = () => { const G = {}; M.norm(G); return G; };
 const src = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('seven games in GAMES, in the hall\'s card order; their names; OPEN_AT (a new child sees four open)', () => {
-  assert.deepEqual([...M.GAMES], ['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira']);
+  // (build 148 adds shir, regel, shayara between them — test/u148-core.test.mjs; the wave-2 games keep their order)
+  assert.deepEqual(M.GAMES.filter((g) => !['shir', 'regel', 'shayara'].includes(g)), ['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira']);
   assert.equal(M.GAME_HE.kela, 'קלע המחצבה'); assert.equal(M.GAME_HE.migdal, 'מגדל הנדבכים'); assert.equal(M.GAME_HE.daily, 'אתגר היום');
-  assert.deepEqual({ ...M.OPEN_AT }, { otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0 });
+  const { shir, regel, shayara, ...w2 } = M.OPEN_AT; void shir; void regel; void shayara;
+  assert.deepEqual(w2, { otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0 });
   const u = G0().ulam;
   assert.deepEqual(M.GAMES.filter((g) => M.isOpen(u, g)), ['daily', 'otzar', 'kela', 'gazit']);
   u.bniya.c = 299; assert.equal(M.isOpen(u, 'migdal'), false);
@@ -22,10 +24,11 @@ test('seven games in GAMES, in the hall\'s card order; their names; OPEN_AT (a n
   assert.equal(u.road.claimed.length, 0);
   // the hall's ORDER (hall.js) is the same order; the catalog: 7 built + 9 "בקרוב"
   const hall = src('src/game/ulam/hall.js');
-  const order = JSON.parse(/export const ORDER = (\[[^\]]*\])/.exec(hall)[1].replace(/'/g, '"'));
-  assert.deepEqual(order, [...M.GAMES]);
+  assert.match(hall, /export const ORDER = M\.GAMES\.slice\(\);/);   // (build 148: ORDER is GAMES itself)
+  const order = [...M.GAMES];
   const fut = JSON.parse(/export const FUTURE = (\[[^\]]*\])/.exec(hall)[1].replace(/'/g, '"'));
-  assert.deepEqual(fut, ['ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות']);
+  // build 148: shir, regel, shayara left "בקרוב" for the hall; the rest as in 143
+  assert.deepEqual(fut, ['ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'].filter((x) => !Object.values(M.GAME_HE).includes(x)));
   assert.equal(order.length + fut.length, 16);
   assert.match(hall, /\$\{ORDER\.length\} באולם · \$\{FUTURE\.length\} בבניות הבאות/);
 });
@@ -34,13 +37,13 @@ test('the road at 300: the same 500 points, with the extra label also:migdal; th
   const r = M.ROAD.find((x) => x.at === 300);
   assert.equal(r.kind, 'points'); assert.equal(r.n, 500); assert.equal(r.he, '500 נקודות'); assert.equal(r.also, 'migdal');
   assert.equal(`${r.he} · ${r.alsoHe}`, '500 נקודות · נפתח: מגדל הנדבכים');
-  assert.equal(M.ROAD.length, 20); assert.equal(M.ROAD.filter((x) => x.also).length, 1);
+  assert.equal(M.ROAD.length, 20); assert.equal(M.ROAD.filter((x) => x.also && x.at <= 300).length, 1);   // (build 148 adds also at 400/500/600)
   const u = G0().ulam; u.bniya.c = 300;
   const p = M.claimRoad(u, 300); assert.equal(p.n, 500); assert.equal(M.isOpen(u, 'migdal'), true);
 });
 
 test('PICK_GAMES: + kela, migdal, daily — still at most 2 a day; chafira gives none', () => {
-  assert.deepEqual([...M.PICK_GAMES].sort(), ['chevel', 'daily', 'gazit', 'kela', 'migdal', 'otzar']);
+  assert.deepEqual([...M.PICK_GAMES].filter((g) => !['shir', 'regel', 'shayara'].includes(g)).sort(), ['chevel', 'daily', 'gazit', 'kela', 'migdal', 'otzar']);   // (build 148: + shir, regel, shayara)
   const u = G0().ulam;
   run(u, { game: 'kela', level: 1, grade: 'perfect' }); assert.equal(u.picks, 1);
   run(u, { game: 'chafira', level: 's1', kind: 'site', grade: 'perfect' }); assert.equal(u.picks, 1);

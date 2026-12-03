@@ -13,11 +13,11 @@ import { el, btn, esc, fxLayer, center, fitScale, LOCK, REDUCED } from '../kit.j
 import { dayKey, gi as mgi } from '../model.js';
 import { tasksOf, archiveKeys, addDays, dayIndex, dateHe, weekday, inArchive, ICON, EPOCH, ARCHIVE_DAYS } from './tasks.js';
 
-const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים' };
+const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' };   // ── u148 ──
 const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
 // ── u143 review 2 ── the hall card's rows on a narrow screen (640 wide): one word a game, so no row is cut with "…"
-const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל' };
-const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'] };
+const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל', shir: 'השיר', regel: 'הריצה', shayara: 'השיירה' };
+const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'] };
 const WD = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 const okMod = (m) => !!(m && typeof m.run === 'function' && typeof m.levels === 'function');
 const has = (reg) => (g) => !reg || okMod(reg[g]);

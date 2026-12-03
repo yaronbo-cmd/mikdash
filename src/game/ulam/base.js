@@ -89,3 +89,13 @@ export function sfx(name, o) {
   } catch (e) { /* sound is never load-bearing */ }
 }
 export function haptic(ms) { try { const g = gameOf(), st = g && g.settings ? g.settings() : null; if (st && st.haptics === false) return; if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* */ } }
+/** ── u148 ── is the game's sound off (the settings' השתקה)? (spec gal-3 §0.1, §2.12: shir shows the beat as light then); never throws */
+export function muted() {
+  const g = gameOf();
+  try {
+    const st = g && typeof g.settings === 'function' ? g.settings() : null;
+    if (st && st.mute != null) return !!st.mute;
+    if (g && g.sfx && g.sfx.muted != null) return !!g.sfx.muted;
+  } catch (e) { /* */ }
+  return false;
+}

@@ -7,7 +7,7 @@ import { createBaseModel, DINAR_EVERY } from '../src/game/base141/model.js';
 const mk = (o = {}) => { const G = {}; let t = Date.UTC(2026, 11, 1, 10); let pts = 0; const M = createBaseModel({ G: () => G, now: () => t, score: () => pts, rest: () => !!o.rest }); return { G, M, setPts: (n) => { pts = n; }, day: () => { t += 864e5; } }; };
 
 test('50 unique ids: 31 things, 19 badges; 6 looks open from the start', () => {
-  assert.equal(C.ALL0.length, 50); assert.equal(new Set(C.ALL.map((x) => x.id)).size, C.ALL.length); assert.equal(C.ULAM.length, 34);
+  assert.equal(C.ALL0.length, 50); assert.equal(new Set(C.ALL.map((x) => x.id)).size, C.ALL.length); assert.equal(C.ULAM.length, 46);   // (build 148: + 12 ids of shir, regel, shayara)
   assert.equal(C.THINGS.length, 31); assert.equal(C.BADGES.length, 19);
   const { M } = mk(); assert.deepEqual(M.level(), { n: 6, of: 31, badges: 0, badgesOf: 19, frac: 6 / 31 });
 });

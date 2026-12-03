@@ -66,7 +66,7 @@ test('the game: stage 08 is a pack after stage 07, its page flags and kinds, its
   assert.match(src, /__H131_FULL/); assert.match(src, /stage=8/);
   assert.match(src, /function h31Begin\(\) \{\n    if \(!H109_ON \|\| !S\.isDone\(G, 'lishka'\) \|\| S\.isDone\(G, 'yesod'\)\) return false;/);
   assert.match(src, /else \{ h9Quiet = true; setTimeout\(\(\) => h31Begin\(\), 1600\); \}/);
-  assert.match(src, /S\.isDone\(G, 'lishka'\) && !S\.isDone\(G, 'yesod'\)\) setTimeout\(\(\) => \{ h20Rest\(\); h28Rest\(\); h29Rest\(\); if \(!h31Begin\(\)\)/);
+  assert.match(src, /S\.isDone\(G, 'lishka'\) && !S\.isDone\(G, 'yesod'\)\) setTimeout\(\(\) => \{ (restNew\(\); )?h20Rest\(\); h28Rest\(\); h29Rest\(\); if \(!h31Begin\(\)\)/);
   assert.match(src, /if \(h31Begin\(\)\) return;/);
   // the kinds are no other stage's
   const kinds = [...src.matchAll(/const H\w+_ONLY = \[([^\]]*)\]/g)].filter((m) => !/H131/.test(m[0])).flatMap((m) => m[1].match(/'(\w+)'/g) || []);

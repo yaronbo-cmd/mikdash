@@ -670,9 +670,9 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     for (const k of REP.kinds) {
       const m0 = repPlan(k); if (!m0 || !ACTS[k]) continue;
       const sc = repScratch(m0); let mm = null; try { mm = sc.mission ? sc.mission() : null; } catch (e) { mm = null; }
-      if (!mm) continue;
+      if (!mm) { log('replay: no work for', k, m0.id); continue; }
       mm = { ...mm, lv: repRec(k).lv }; const prev = M; let sp = null; M = sc; try { sp = standOf(mm); } catch (e) { sp = null; } finally { M = prev; }
-      if (sp) { REP.by[mm.id] = sc; L.push({ m: mm, sp }); }
+      if (sp) { REP.by[mm.id] = sc; L.push({ m: mm, sp }); } else log('replay: no stand for', mm.id);
     }
     return L;
   }
@@ -1238,7 +1238,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     visiting: () => VIS.on,
     // ── h151 ── a finished stage opened again for return visits (any pack; stage 09's own visits first) ── /h151 ──
     replays: () => {
-      if (PK.visits) return api.visits();
+      if (PK.visits) { const ok = api.visits(); if (ok && (OPEN.length || mission)) return true; VIS.on = false; }   // (a pack's own visits first; a model that offers none after its end — stage 02 — gets the generic ones)
       const g = G(); if (!g || !g[PK.key]) return false;
       const real = PK.create(g[PK.key]); if (!real.finished || !real.finished()) return false;
       if (REP.on && started) return true;

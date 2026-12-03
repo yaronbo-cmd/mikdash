@@ -66,7 +66,7 @@ export async function run(root, o) {
   const head = prep ? 'כל הקבוצות הפתוחות ״בקיא״. אפשר כבר לעבור את המבחן.' : n === 2 ? 'שמעתי עליך. בוא, דווח לי.' : 'הגעת. דווח לי מה למדת.';
   const nextLine = prep
     ? `המבחן נרשם לך. את דרגת <b style="display:inline">${esc(R.he)}</b> תקבל כשכל 12 הקבוצות ייפתחו ותהיה בקיא בהן, בלי מבחן שני.`
-    : R.test && !done ? (n === 10 ? `מבחן יום הכיפורים: ${RK.ykDraw().length} שאלות על עבודת היום, בלי רמזים. עוברים ב-90%: ${hearts(RK.ykDraw().length)}, ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length) ? `מותרות ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length)} טעויות` : 'בלי טעות אחת'}.` : 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.') : '';
+    : R.test && !done ? (n === 10 ? `מבחן יום הכיפורים: ${RK.ykDraw().length} שאלות על עבודת היום, בלי רמזים. עוברים ב-90%: ${hearts(RK.ykDraw().length)}, ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length) ? `מותרות ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length)} טעויות` : 'ביום הכיפורים אין מקום לטעות: לב אחד בלבד'}.` : 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.') : '';
   const a = await say(`<b>${head}</b><div class="mm-chips">רמה ${lv} ״בקיא״: ${chips}</div>${nextLine ? `<p>${nextLine}</p>` : ''}`,
     [[R.test && !done ? 'אני מוכן למבחן' : 'קבל את הדרגה', 'go'], ['לא עכשיו', 'no', 1]]);
   if (a !== 'go') { scene.remove(); return null; }

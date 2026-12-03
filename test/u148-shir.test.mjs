@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import * as M from '../src/game/ulam/shir/model.js';
 import { SONGS } from '../src/game/ulam/shir/songs.js';
 import { LEVELS, CAL, ENDLESS_TARGETS, calOf, cardsFor, endlessGrade, endlessBars } from '../src/game/ulam/shir/levels.js';
-import { botTaps, playLevel, PROFILES } from '../src/game/ulam/shir/bot.js';
-import { renderAll, bankJobs, accompEvents } from '../src/game/ulam/shir/audio.js';
+import { botTaps, playLevel, PROFILES, missP } from '../src/game/ulam/shir/bot.js';
+import { renderAll, bankJobs, accompEvents, mixOffline, clipCurve, LIMIT } from '../src/game/ulam/shir/audio.js';
 import { SHIR } from '../src/game/ulam/shir/index.js';
 
 const { W1, W2, W3, WE, TREMOR } = M;
@@ -148,15 +148,24 @@ test('(4) the groups bring what §2.8 says: 1–4 single quarters only, holds fr
 test('(4) the music (§2.12.ב): a 2-bar motif heard 3 times, ≥ 70% steps, no leap over an octave, range ≤ 15, the end on the tonic from a neighbour, no three leaps in a row', () => {
   for (const S of SONGS) { const m = M.musical(S); assert.ok(m.ok, `song ${S.id}: ${JSON.stringify(m)}`); }
 });
-test('(4) var3 (§2.12.א): at most 25% of the notes, each a quarter split into two eighths, the first keeps its pitch', () => {
+test('(4) v3 (§2.13.2): verse 3 is the frozen full list; 10%–25% of the quarters are replaced by two eighths (the first the same time and pitch, the second half a beat later, the same pitch or ≤ 2 semitones toward the next note)', () => {
   for (const S of SONGS) {
-    assert.ok(S.var3.length <= Math.floor(S.notes.length * 0.25), `song ${S.id}`);
+    assert.ok(Array.isArray(S.v3) && !('var3' in S), `song ${S.id}: v3 is the data`);
     const v3 = M.verseNotes(S, 3), v1 = M.verseNotes(S, 1);
-    assert.equal(v3.length, v1.length + S.var3.length);
-    for (const [i, , m2] of S.var3) {
-      const x = S.notes[i], nx = S.notes.find((y) => y[0] > x[0]);
-      assert.equal(nx[0] - x[0], 4, `song ${S.id}: not a quarter`); assert.ok(!x[3] && !x[4]);
-      assert.ok(Math.abs(m2 - x[2]) <= 3, `song ${S.id}: the passing tone`);
+    assert.deepEqual(v3.map((n) => [n.s16, n.lane, n.midi]), S.v3.map((x) => [x[0], x[1], x[2]]), `song ${S.id}: the game plays v3`);
+    const seconds = S.v3.filter((x) => x[4] === 'v'), rest = S.v3.filter((x) => x[4] !== 'v');
+    assert.deepEqual(rest, S.notes, `song ${S.id}: every other note as in verse 1`);
+    assert.equal(v1.length + seconds.length, v3.length);
+    const share = seconds.length / S.notes.length;
+    assert.ok(share >= 0.10 && share <= 0.25, `song ${S.id}: ${(share * 100).toFixed(1)}% split`);
+    for (const y of seconds) {
+      const x = S.notes.find((z) => z[0] === y[0] - 2);            // the first eighth: the quarter itself, same time, lane and pitch
+      assert.ok(x, `song ${S.id}: a second eighth with no first`);
+      assert.equal(S.notes.filter((z) => z[0] === x[0]).length, 1); assert.ok(!x[3] && !x[4], `song ${S.id}: a plain quarter`);
+      const nx = S.notes.find((z) => z[0] > x[0]);
+      assert.equal(nx[0] - x[0], 4, `song ${S.id}: not a quarter`); assert.equal(y[3], 0);
+      const d = y[2] - x[2];
+      assert.ok(d === 0 || (Math.abs(d) <= 2 && Math.sign(d) === Math.sign(nx[2] - x[2])), `song ${S.id}: the passing tone ${x[2]}→${y[2]}→${nx[2]}`);
     }
   }
 });
@@ -223,14 +232,29 @@ test('(7) the pause: back 2.0 s; a note alive at the pause is not missed and is 
 });
 
 // ── (8) the endless night
-test('(8) the endless night: the same seed → the same order; f goes up by 0.04 and stops at 1.80; from segment 20 the densest windows by rising density', () => {
+test('(8) the endless night (§2.13.3, §2.13.8): the same seed → the same order; K never drops (inside a quad of 0–19 by ≤ 0.05; the cycle\'s wrap aside); f up by 0.04 to 1.80', () => {
   const a = M.endlessOrder(20261203, 40, SONGS), b = M.endlessOrder(20261203, 40, SONGS), c = M.endlessOrder(20261204, 40, SONGS);
   assert.deepEqual(a, b); assert.notDeepEqual(a.slice(0, 20), c.slice(0, 20));
   assert.deepEqual(a.slice(0, 20).map((x) => x.song).sort((x, y) => x - y), Array.from({ length: 20 }, (_, i) => i + 1));
-  const dense = a.slice(20, 36).map((x) => SONGS[x.song - 1].dense[1]);
-  for (let i = 1; i < dense.length; i++) assert.ok(dense[i] >= dense[i - 1]);
-  assert.ok(a.slice(20, 36).every((x) => x.song >= 9));
-  const top3 = a.slice(33, 36).map((x) => x.song); assert.deepEqual(a.slice(36, 39).map((x) => x.song), top3);
+  // K is the stored value: k1 of songs 1–20, dense[2] of the windows of 9–24, every one in 0…1
+  for (const S of SONGS) { if (S.id <= 20) assert.ok(S.k1 >= 0 && S.k1 <= 1); if (S.id >= 9) assert.ok(S.dense && S.dense[2] >= 0 && S.dense[2] <= 1); }
+  const byK = SONGS.filter((S) => S.id <= 20).sort((x, y) => x.k1 - y.k1 || x.id - y.id).map((S) => S.id);
+  const dense = SONGS.filter((S) => S.dense).sort((x, y) => x.dense[2] - y.dense[2] || x.id - y.id), top3 = dense.slice(-3).map((S) => S.id);
+  for (let seed = 20261201; seed < 20261261; seed++) {
+    const o = M.endlessOrder(seed, 45, SONGS);
+    for (let q = 0; q < 20; q += 4) assert.deepEqual(o.slice(q, q + 4).map((x) => x.song).sort((x, y) => x - y), byK.slice(q, q + 4).sort((x, y) => x - y), `seed ${seed}: quad ${q / 4}`);
+    for (let i = 1; i < 45; i++) {
+      const sameQuad = i < 20 && i % 4 !== 0, wrap = i > 20 && o[i].song === top3[0] && o[i - 1].song === top3[2];
+      if (wrap) continue;
+      assert.ok(o[i].K >= o[i - 1].K - (sameQuad ? 0.05 + 1e-9 : 1e-12), `seed ${seed}: K drops at segment ${i} (${o[i - 1].K} → ${o[i].K})`);
+    }
+    assert.ok(o.slice(20).every((x) => x.song >= 9 && x.from === SONGS[x.song - 1].dense[0]));
+    assert.ok(o[20].K >= o[19].K);
+    assert.deepEqual(o.slice(-3).map((x) => x.song).sort(), top3.slice().sort(), `seed ${seed}: the cycle`);
+  }
+  // no window as hard as segment 19: straight to the cycle of the 3 hardest
+  const flat = SONGS.map((S) => (S.id === 7 ? { ...S, k1: 0.99 } : S)), f = M.endlessOrder(1, 26, flat);
+  assert.equal(f[19].song, 7); assert.deepEqual(f.slice(20, 26).map((x) => x.song), [...top3, ...top3]);
   for (let i = 0; i < 40; i++) assert.equal(M.endlessF(i), Math.min(1.8, Math.round((1 + 0.04 * i) * 1e6) / 1e6));
   assert.equal(M.endlessF(20), 1.8); assert.equal(M.endlessF(35), 1.8); assert.ok(M.endlessF(19) < 1.8);
   const ch = SHIR._endless(20261203, 30);
@@ -304,6 +328,36 @@ test('the screen (§2.2): the lanes at 640×360 and 844×390, and the touch → 
   assert.equal(M.laneAt(a, 169.2 + 40, 200), 1); assert.equal(M.laneAt(a, 169.2 + 40.5, 200), -1);
   assert.equal(M.laneAt(a, 30, 40), -1);                       // above y 48
   assert.equal(M.laneAt(a, 0, 200), 0);                        // the edge of the screen belongs to the nearest lane
+  // §2.13.1: inside a rectangle always counts; between two lanes the nearest centre, a tie → the lower number
+  for (let i = 0; i < 4; i++) { assert.equal(M.laneAt(a, a.x[i] + 0.01, 300), i); assert.equal(M.laneAt(a, a.x[i] + a.w - 0.01, 300), i); }
+  assert.equal(M.laneAt(a, a.x[0] + a.w + a.gap / 2, 300), 0); assert.equal(M.laneAt(a, a.x[0] + a.w + a.gap / 2 + 0.01, 300), 1);
+  assert.equal(M.laneAt(a, a.x[3] + a.w + 39.999, 300), 3); assert.equal(M.laneAt(a, a.x[3] + a.w + 40.01, 300), -1);
+  assert.equal(M.laneAt(a, a.x[2] - 39.999, 300), 2); assert.equal(M.laneAt(a, a.x[2] - 40.01, 300), -1);
+  // §2.13.7: the calibration is kept as accepted, −50…350 ms
+  assert.equal(M.delayOf({ shirCal: true, shirOffset: 300 }, {}), 0.3); assert.equal(M.delayOf({ shirCal: true, shirOffset: -50 }, {}), -0.05);
+  assert.equal(M.delayOf({ shirCal: true, shirOffset: 500 }, {}), 0.35); assert.equal(M.delayOf({ shirCal: true, shirOffset: -90 }, {}), -0.05);
+});
+test('§2.13.9: 8 dense bars with every layer through the output chain (limiter, master 0.8, the clip) peak at ≤ 0.89', () => {
+  const bank = renderAll(0x5148);
+  assert.deepEqual({ ...LIMIT }, { threshold: -6, knee: 0, ratio: 20, attack: 0.001, release: 0.1, ceiling: 0.89 });
+  const cc = clipCurve(); assert.equal(cc[0], Math.fround(-0.89)); assert.equal(cc[cc.length - 1], Math.fround(0.89)); assert.equal(cc[(cc.length - 1) / 2], 0);
+  for (const id of [22, 24]) {
+    const S = SONGS[id - 1], ch = M.buildChart(S, calOf(LEVELS[id - 1])), v = ch.verses[2], b = 4 * v.b;
+    const from = v.start + S.dense[0] * b, { out, pre, sum } = mixOffline(ch, from, from + 8 * b, bank);
+    const peak = (x) => x.reduce((m, y) => Math.max(m, Math.abs(y)), 0);
+    assert.ok(peak(sum) > 0.3, `song ${id}: the mix is not silent`);
+    assert.ok(peak(out) <= 0.89 + 1e-6, `song ${id}: peak ${peak(out)}`);
+    assert.ok(out.every(Number.isFinite) && pre.every(Number.isFinite));
+  }
+});
+test('§2.13.4: the bot\'s miss chance stacks its additions and stays in 0…1', () => {
+  assert.deepEqual(PROFILES.beginner.sigma, [0.045, 0.035]);
+  const Mp = PROFILES.medium, n0 = { t: 10, lane: 0, flags: '', ta: 1.5 }, nd = { t: 10.1, lane: 2, flags: 'd', ta: 1.5 };
+  const base = missP({ ...nd, flags: '' }, { ...n0, lane: 2 }, 1, Mp);                  // no addition
+  const both = missP(nd, n0, 1, Mp);                                                     // a double right after a change of hand
+  assert.ok(Math.abs(both - (base + 0.010 + 0.008 + 0.010 + 0.010)) < 1e-12, `${both} vs ${base}`);
+  assert.equal(missP({ ...nd, ta: 0.9 }, n0, 40, Mp), 1);                                // clamped at 1
+  assert.ok(missP(n0, null, 0, PROFILES.skilled) >= 0);
 });
 test('the contract: 24 levels and the endless night (opens after "רגיל" in 6), names without any divine name, the "חדש" cards in order', () => {
   const rows = SHIR.levels({ best: {} });

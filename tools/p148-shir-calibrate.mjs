@@ -36,7 +36,7 @@ export function rates(song, cal, profile, seeds = 200) {
 }
 export function calibrateLevel(n, seeds = 200) {
   const song = SONGS[n - 1], g = groupOf(n), bar = BAR(g), band = BAND[g], notes = [];
-  let L = 3, dbpm = 0;
+  let L = 3, dbpm = 0, adj = null;
   const okRate = (L2, d = dbpm) => rates(song, { L: L2, s: 0.15, dbpm: d }, OK_BOT(g), seeds)[0];
   let ok = okRate(L);
   while (ok < bar && L < 5) { L++; ok = okRate(L); }
@@ -51,6 +51,18 @@ export function calibrateLevel(n, seeds = 200) {
     const key = [dist(p), Math.abs(p - mid)];
     if (!best || key[0] < best.key[0] - 1e-12 || (Math.abs(key[0] - best.key[0]) < 1e-12 && key[1] < best.key[1] - 1e-12)) best = { s, p, key };
   }
+  // "perfect" still out of its band: try L ± 1 (in [2, 5]) with every s, keeping "רגיל" at its bar (no per-group timing windows)
+  if (best.key[0] > 0) {
+    for (const L2 of [L - 1, L + 1]) {
+      if (L2 < 2 || L2 > 5 || okRate(L2) < bar) continue;
+      for (const s2 of S_LIST) {
+        const p = rates(song, { L: L2, s: s2, dbpm }, PERF_BOT(g), seeds)[2]; tried.push([s2, p, L2]);
+        const key = [dist(p), Math.abs(p - mid)];
+        if (key[0] < best.key[0] - 1e-12 || (Math.abs(key[0] - best.key[0]) < 1e-12 && key[1] < best.key[1] - 1e-12)) best = { s: s2, p, key, L: L2 };
+      }
+    }
+    if (best.L) { adj = `L ${L}→${best.L} for מושלם`; L = best.L; }
+  }
   let s = best.s;
   const old = OLD.find((r) => r.n === n), hand = old && old.hand;
   if (hand) { if (hand.L) L = hand.L; if (hand.s) s = hand.s; if (hand.dbpm != null) dbpm = hand.dbpm; }
@@ -59,7 +71,7 @@ export function calibrateLevel(n, seeds = 200) {
   const pr = R[PERF_BOT(g)[0]];
   if (dist(pr[2]) > 0) notes.push(`מושלם ${(pr[2] * 100).toFixed(0)}% מחוץ ל־${Math.round(band[0] * 100)}–${Math.round(band[1] * 100)}%`);
   if (!(pr[0] > pr[1] && pr[1] > pr[2] && pr[1] >= pr[2] + 0.05)) notes.push('סדר');
-  return { n, L, s, dbpm, R, notes, tried, hand };
+  return { n, L, s, dbpm, R, notes, tried, hand, adj };
 }
 export function calibrateEndless(seeds = 200, days = 30) {
   const sc = [];
@@ -80,7 +92,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (only.length && !only.includes(n)) continue;
     const r = calibrateLevel(n, seeds); rows.push(r);
     const g = groupOf(n);
-    console.log(`level ${String(n).padStart(2)} (g${g}) L ${r.L} s ${r.s.toFixed(3)} bpm ${SONGS[n - 1].bpm + r.dbpm}${r.dbpm ? ` (${r.dbpm})` : '     '}  beginner ${r.R.b.map(pc).join('')}  medium ${r.R.m.map(pc).join('')}  skilled ${r.R.s.map(pc).join('')}  [${OK_BOT(g)[0]}/${PERF_BOT(g)[0]}]${r.notes.length ? '  ✗ ' + r.notes.join('; ') : ''}`);
+    console.log(`level ${String(n).padStart(2)} (g${g}) L ${r.L} s ${r.s.toFixed(3)} bpm ${SONGS[n - 1].bpm + r.dbpm}${r.dbpm ? ` (${r.dbpm})` : '     '}  beginner ${r.R.b.map(pc).join('')}  medium ${r.R.m.map(pc).join('')}  skilled ${r.R.s.map(pc).join('')}  [${OK_BOT(g)[0]}/${PERF_BOT(g)[0]}]${r.adj ? '  · ' + r.adj : ''}${r.notes.length ? '  ✗ ' + r.notes.join('; ') : ''}`);
   }
   const E = only.length ? null : calibrateEndless(seeds);
   if (E) console.log(`endless: median ${E.med} (min ${E.min}, max ${E.max}) → T0 ${E.T0} → ENDLESS_TARGETS.shir = [${E.targets.join(', ')}]`);

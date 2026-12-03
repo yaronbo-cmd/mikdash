@@ -6,7 +6,7 @@
  * bigger caravan that comes within 5 of you with its head off screen), banners and floaters. DOM: the pause button (48×48, top
  * left) and its menu (המשך · התחל מחדש · יציאה), the "רוח" button (76 px, bottom right, with the jugs), the "new" cards.
  *   playShayara({ root, L, title, sfx, haptic, seen }) → Promise<{ outcome: 'win'|'fail'|'quit', W, shown }>
- * Touch (one control only, §4.11 ג): a press in the left 60% of the screen (off a button) puts a floating joystick base (radius
+ * Touch (one control only, §4.11 ג): a press in the left 55% of the screen (off a button) puts a floating joystick base (radius
  * 56 px) under the finger; the direction is base → finger, a dead zone of 10 px keeps the last one; the base follows a finger
  * that leaves it; on release the caravan goes straight on. Keys (a desk): arrows / WASD steer, space is "רוח".
  * The world runs on fixed steps of 1/60 s (0–4 a frame; a slow device slows the game, §0.3); paused, it stands still.
@@ -20,7 +20,7 @@ const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(p
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const TAU = Math.PI * 2, hyp = Math.hypot;
 export const YOU_MS = 3000;
-export const JOY_R = 56, DEAD = 10, BOOST_PX = 76, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
+export const JOY_R = 56, DEAD = 10, BOOST_PX = 88, JOY_SIDE = 0.55, SMALL_ARROWS = 2, SMALL_NEAR = 16, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
 export const CARDS = {
   P: { name: 'שיירה גדולה שלא רודפת', line: 'המספר שלה אדום: היא גדולה ממך. היא לא רודפת, רק מסיירת. אל תיכנס בה, ואל תעמוד בדרך של הראש שלה!' },
   boost: { name: 'נאדות ו״רוח״', line: 'אספו נאד מים ולחצו על ״רוח״: השיירה רצה מהר יותר לזמן קצר. אפשר לשאת עד 3 נאדות.' },
@@ -86,6 +86,11 @@ export function arrowsOf(W) {
     }
     if (near) out.push({ c, boss: false });
   }
+  // review round 1: green arrows for the nearest smaller caravans (prey) within SMALL_NEAR, nearest first (the caller draws the
+  // first SMALL_ARROWS of them whose head is off screen)
+  const prey = W.bots.filter((c) => c.on && c.kind !== 'boss' && c.lvl < my && hyp(c.x - me.x, c.y - me.y) < SMALL_NEAR)
+    .sort((a, b) => hyp(a.x - me.x, a.y - me.y) - hyp(b.x - me.x, b.y - me.y));
+  for (const c of prey) out.push({ c, boss: false, small: true });
   return out;
 }
 
@@ -180,21 +185,23 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       layout(); intro = { t0: now() }; startAt = now();
     }
 
-    // ── input: the floating joystick (left 60%), the "רוח" button, the keys
+    // ── input: the floating joystick (left 55%), the "רוח" button, the keys
     const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     function onDown(e) {
       if (e.target && e.target.closest && e.target.closest('button')) return;
       if (paused || cardOpen || !alive) return;
       if (over) { if (finale && now() > finale.t0 + 700) finishEarly(); return; }
       const p = pt(e);
-      if (p.x > Wd * 0.6 || joy) return;
+      if (p.x > Wd * JOY_SIDE || joy) return;
       e.preventDefault();
-      joy = { id: e.pointerId, bx: p.x, by: p.y, fx: p.x, fy: p.y };
+      // the ring appears where the thumb lands, kept clear of the goal board, the hearts and the screen's edges
+      const top = (board().y + BOARD_H + 40) * U + JOY_R, bx = Math.max(JOY_R + 4, p.x), by = Math.min(Hd - JOY_R - 4, Math.max(top, p.y));
+      joy = { id: e.pointerId, bx, by, fx: bx, fy: by, ox: bx - p.x, oy: by - p.y };   // (a moved ring keeps the thumb's offset)
       try { wrap.setPointerCapture(e.pointerId); } catch (er) { /* synthetic */ }
     }
     function onMove(e) {
       if (!joy || e.pointerId !== joy.id) return;
-      const p = pt(e); joy.fx = p.x; joy.fy = p.y;
+      const p0 = pt(e), p = { x: p0.x + joy.ox, y: p0.y + joy.oy }; joy.fx = p.x; joy.fy = p.y;
       const dx = p.x - joy.bx, dy = p.y - joy.by, d = hyp(dx, dy);
       if (d > JOY_R) { joy.bx = p.x - (dx / d) * JOY_R; joy.by = p.y - (dy / d) * JOY_R; }   // the base follows the finger
       e.preventDefault();
@@ -372,31 +379,34 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       for (const c of W.bots) {
         if (!c.on) continue;
         if (c.kind === 'boss') { drawMiniCrown(mx + c.x * ms, my0 + c.y * ms, W.green); continue; }
-        g.fillStyle = tagColour(c.lvl, my); g.beginPath(); g.arc(mx + c.x * ms, my0 + c.y * ms, 2.6, 0, TAU); g.fill();
+        g.fillStyle = tagColour(c.lvl, my); g.strokeStyle = 'rgba(40,20,4,0.7)'; g.lineWidth = 0.8; g.beginPath(); g.arc(mx + c.x * ms, my0 + c.y * ms, 3.2, 0, TAU); g.fill(); g.stroke();
       }
-      g.fillStyle = '#FFFFFF'; g.strokeStyle = '#1B3E6E'; g.lineWidth = 1; g.beginPath(); g.arc(mx + W.me.x * ms, my0 + W.me.y * ms, 3, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = '#FFD24A'; g.strokeStyle = '#3A1E00'; g.lineWidth = 1.4; g.beginPath(); g.arc(mx + W.me.x * ms, my0 + W.me.y * ms, 4.2, 0, TAU); g.fill(); g.stroke();   // you: a gold dot
       // the view's frame on the map
       g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 0.8; g.strokeRect(mx + (cam.cx - Wd / 2 / cam.s) * ms, my0 + (cam.cy - Hd / 2 / cam.s) * ms, (Wd / cam.s) * ms, (Hd / cam.s) * ms);
       g.restore();
       // edge arrows (CSS px, not scaled by U for their position)
-      for (const { c, boss } of arrowsOf(W)) {
+      let nSmall = 0;
+      for (const { c, boss, small } of arrowsOf(W)) {
         const p = toScreen(c.x, c.y);
         if (p.x > 0 && p.y > 0 && p.x < Wd && p.y < Hd) continue;
+        if (small && nSmall++ >= SMALL_ARROWS) continue;
         const a = Math.atan2(p.y - Hd / 2, p.x - Wd / 2), m2 = 30 * U;
         const kx = (Wd / 2 - m2) / Math.max(1e-6, Math.abs(Math.cos(a))), ky = (Hd / 2 - m2) / Math.max(1e-6, Math.abs(Math.sin(a))), k = Math.min(kx, ky);
         let ax = Wd / 2 + Math.cos(a) * k, ay = Hd / 2 + Math.sin(a) * k;
         ay = Math.max((b.y + b.h + 44) * U, ay);   // never over the goal board and the hearts
-        const col = boss ? (W.green ? '#FFD24A' : '#D8342A') : '#D8342A';
+        const col = boss ? (W.green ? '#FFD24A' : '#D8342A') : small ? '#3FAE3A' : '#D8342A';
         g.save(); g.translate(ax, ay); g.rotate(a);
         g.fillStyle = col; g.strokeStyle = '#FFFFFF'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(24 * U, 0); g.lineTo(8 * U, -11 * U); g.lineTo(8 * U, 11 * U); g.closePath(); g.fill(); g.stroke();
         g.restore();
-        drawTag(g, ax, ay, c.lvl, boss && W.green ? TAG.gold : TAG.red, { size: 24 * U, crown: boss });
+        drawTag(g, ax, ay, c.lvl, boss && W.green ? TAG.gold : small ? TAG.green : TAG.red, { size: 24 * U, crown: boss });
       }
       // the joystick
       if (joy) {
-        g.save(); g.globalAlpha = 0.85;
-        g.fillStyle = 'rgba(40,24,8,0.25)'; g.strokeStyle = 'rgba(255,246,224,0.8)'; g.lineWidth = 3; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.fill(); g.stroke();
-        g.fillStyle = rad(g, joy.fx - 6, joy.fy - 6, 2, 30, [[0, '#FFFFFF'], [1, '#E2A93A']]); g.beginPath(); g.arc(joy.fx, joy.fy, 26, 0, TAU); g.fill();
+        g.save();   // a faint ring and a soft knob: it shows where the thumb is without hiding the sand
+        g.fillStyle = 'rgba(40,24,8,0.08)'; g.strokeStyle = 'rgba(255,246,224,0.38)'; g.lineWidth = 2; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.fill(); g.stroke();
+        const kx = joy.bx + Math.max(-JOY_R, Math.min(JOY_R, joy.fx - joy.bx)), ky = joy.by + Math.max(-JOY_R, Math.min(JOY_R, joy.fy - joy.by));
+        g.globalAlpha = 0.5; g.fillStyle = rad(g, kx - 6, ky - 6, 2, 26, [[0, '#FFFFFF'], [1, '#E2A93A']]); g.beginPath(); g.arc(kx, ky, 20, 0, TAU); g.fill();
         g.restore();
       } else if (!moved && !over && !intro) {   // the first hint: where the thumb goes
         const hx = Wd * 0.22, hy = Hd * 0.68, w2 = Math.sin(t / 300) * 14;

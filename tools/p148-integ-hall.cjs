@@ -50,6 +50,19 @@ module.exports = async (o) => {
   await openHall(); await shot('hall-veteran');
   const open = await pg.evaluate(() => [...document.querySelectorAll('.u142 .u-cards .u-card')].filter((c) => c.classList.contains('open')).map((c) => c.dataset.g));
   ok('veteran (620 crowns of building): all ten cards open', open.length === 10, open.join());
+  // ── u148 review 1 ── discovery: the row's first view shows a new wave-3 card (gold frame, "חדש!" ribbon), fully in view
+  const inView = () => pg.evaluate(() => { const row = document.querySelector('.u142 .u-cards'), r = row.getBoundingClientRect(); return [...row.querySelectorAll('.u-card')].filter((c) => { const b = c.getBoundingClientRect(); return b.left >= r.left - 2 && b.right <= r.right + 2; }).map((c) => c.dataset.g + (c.classList.contains('u-fresh') ? '*' : '') + (c.querySelector('.u-ribbon') ? '!' : '')); });
+  const v1 = await inView();
+  ok('discovery (620, three new games unplayed): a new wave-3 card in full view, framed and ribboned', v1.some((x) => /^(shir|regel|shayara)\*!$/.test(x)), v1.join(' '));
+  await pg.evaluate(() => { const u = window.__ULAM.state(); u.bniya.c = 430; u.best.shir = {}; delete u.best.shir; });
+  await openHall(); await shot('hall-discover-shir');
+  const v2 = await inView();
+  ok('discovery (430: shir just opened): shir in full view with the ribbon', v2.includes('shir*!'), v2.join(' '));
+  await pg.evaluate(() => { const u = window.__ULAM.state(); u.bniya.c = 350; for (const g of ['otzar', 'kela', 'gazit', 'chevel', 'chafira', 'migdal']) u.best[g] = u.best[g] && Object.keys(u.best[g]).length ? u.best[g] : { 1: 'ok' }; });
+  await openHall(); await shot('hall-discover-next');
+  const v3 = await inView();
+  ok('discovery (350, all open played): the next to unlock (shir, locked) in full view', v3.includes('shir'), v3.join(' '));
+  await pg.evaluate(() => { const u = window.__ULAM.state(); u.bniya.c = 620; });
   const nx = await pg.evaluate(() => { const e = document.querySelector('.u142 .u-roadbar small'); return e ? e.textContent : ''; });
   log('road strip:', nx);
   await pg.evaluate(() => window.__ULAM.close()); await wait(400);

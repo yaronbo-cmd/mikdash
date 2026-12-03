@@ -29,6 +29,9 @@ module.exports = async (o) => {
   };
   const today = await stepsOf();
   log('10.12 steps:', today.join(' | '));
+  // ── u148 review 1 ── "היום: 0/3" at the top, the tasting step's gold "טעימה: שיירת הגמלים"
+  const top0 = await pg.evaluate(() => { const e = document.querySelector('.d-dtitle .d-ctoday'); return e ? e.textContent : ''; });
+  ok('review 1: the screen says "היום: 0/3" at the top; step 1 is "טעימה: שיירת הגמלים"', top0 === 'היום: 0/3' && /טעימה: שיירת הגמלים/.test(today[0]), top0);
   ok('10.12 (after SWITCH3): שיירת הגמלים 1 · נדבכי גזית 8 · קלע המחצבה 15', /שיירת הגמלים/.test(today[0]) && /נדבכי גזית/.test(today[1]) && /קלע המחצבה/.test(today[2]), today.join(' | '));
   /* ── A ── */
   for (const [key, re, what] of [
@@ -49,6 +52,9 @@ module.exports = async (o) => {
     await L.startBot(pg, wait, game, opts);
     await pg.waitForSelector('.d-res .d-rgo', { timeout: 240000 }); await wait(900);
     const v = await pg.evaluate(() => document.querySelector('.d-res h2').textContent);
+    const tb = await pg.evaluate(() => { const e = document.querySelector('.d-res .d-rtaste'); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; });
+    const need = { shir: 400, regel: 500, shayara: 600 }[game], name = { shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' }[game];
+    ok(`review 1: ${key} the tasting result shows "עוד N כתרים לפתיחת ${name}" and its bar`, new RegExp(`עוד \\d+ כתרים לפתיחת ${name}`).test(tb) && tb.includes(`/ ${need}`), tb);
     await shot(`daily-${key}-${game}-verdict`);
     await click('.d-res [data-u=daily-continue]', 'המשך');
     const end = await L.waitEnd(pg, wait, shot, `daily-${key}`);
@@ -71,6 +77,12 @@ module.exports = async (o) => {
   const share = await pg.evaluate(() => window.__U143_LASTSHARE);
   log('share:\n' + share);
   ok('C: the share text names שיירת הגמלים with ∿', /^אתגר היום · 10\.12\.2026\n★☆☆\n1 ∿ שיירת הגמלים ✓ 1\n2 ▦ נדבכי גזית ·\n3 ➶ קלע המחצבה ·$/.test(share || ''), JSON.stringify(share));
+  // ── u148 review 1 ── the hall's daily card: "היום: 1/3 ✓" at the top
+  await pg.evaluate(() => window.__ULAM.close()); await wait(300);
+  await pg.evaluate(() => { window.__ULAM.open(); }); await pg.waitForSelector('.u142 .u-hall', { timeout: 20000 }); await wait(1500);
+  await shot('daily-hall-card');
+  const cardTop = await pg.evaluate(() => { const e = document.querySelector('.u142 .u-card.g-daily .d-ctoday'); return e ? e.textContent : ''; });
+  ok('review 1: the hall\'s daily card says "היום: 1/3 ✓"', cardTop === 'היום: 1/3 ✓', cardTop);
   const u = await o.U();
   ok('B: three dates paid from today\'s six (paidToday 3)', u.paidToday === 3 && ['d20261204', 'd20261207', 'd20261210'].every((k) => (u.best.daily || {})[k] === 'ok'), JSON.stringify(u.best.daily));
   await pg.evaluate(() => window.__ULAM.close());

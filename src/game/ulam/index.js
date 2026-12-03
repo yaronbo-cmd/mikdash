@@ -155,6 +155,7 @@ export async function play(id, level, extra = {}) {
   if (id === 'daily') {   // ── u143 ── §1.2: the challenge's state and the registry (it runs the other games by their own contract)
     args.state = { done: M.gi((u0.best.daily || {})[lv]), tries: (u0.daily.tries[lv] || [0, 0, 0]).slice() };
     args.reg = REG; args.step = extra && extra.step; args.direct = direct === 'daily'; args.open = (g) => M.isOpen(u0, g);
+    args.crowns = M.roadTotal(u0);   // ── u148 review 1 ── (a tasting step's result: "עוד N כתרים לפתיחת <game>")
     args.today = M.dayKey(now());   // ── u143 review 1 (D2) ── (an archive day's step says "ארכיון" over the game)
   }
   if (lv === 'endless') { const s = M.endlessSeed(u0, id, now()); args.seed = s.seed; args.rank = M.rankOf(u0.crowns[id]); args.target = M.endlessTarget(u0, id); args.free = s.free; }

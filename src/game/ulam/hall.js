@@ -178,7 +178,7 @@ function card(H, id, k) {
   } else if (open) {
     const r = M.cardRank(u, id), tags = [];
     const played = u.best[id] && Object.keys(u.best[id]).length;
-    if (!played) tags.push('<span class="u-tag new">חדש</span>');
+    if (!played) { tags.push('<span class="u-tag new">חדש</span>'); if (id !== 'daily') { c.classList.add('u-fresh'); c.appendChild(el('span', 'u-ribbon', 'חדש!')); } }   // ── u148 review 1 ── a gold glowing frame and a ribbon
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
     c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
@@ -220,7 +220,36 @@ export function hallScreen(H) {
   s.appendChild(bottom);
   // the row starts at the right edge (RTL) and scrolls by a touch drag or the wheel
   row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { row.scrollLeft -= e.deltaY; e.preventDefault(); } }, { passive: false });
+  // ── u148 review 1 ── discovery: the row scrolls to the card a child should see first — a new (open, never played) wave-3 game, else any
+  // new game, else the next game the crown road opens — when it is not already in full view
+  const target = discoverOf(H.u(), H.reg, (id) => H.direct === id);
+  if (target) {
+    const tc = cards[ORDER.indexOf(target)];
+    if (tc) {
+      tc.classList.add('u-goal');
+      let tries = 0;
+      const go = () => {
+        if (!s.isConnected || row.clientWidth === 0) { if (tries++ < 40) setTimeout(go, 50); return; }
+        const r = row.getBoundingClientRect(), c = tc.getBoundingClientRect();
+        if (c.left >= r.left + 8 && c.right <= r.right - 8) return;
+        row.style.scrollSnapType = 'none';
+        row.scrollLeft += (c.left + c.width / 2) - (r.left + r.width / 2);
+        setTimeout(() => { row.style.scrollSnapType = ''; }, 80);
+      };
+      requestAnimationFrame(go);
+    }
+  }
   return { el: s, top, update: () => top.update(), destroy() { for (const c of cards) c._destroy(); s.remove(); } };
+}
+
+/** ── u148 review 1 ── the card the hall's row shows first: a new wave-3 game (open, not played), else any new game, else the next to unlock */
+export const WAVE3 = Object.freeze(['shir', 'regel', 'shayara']);
+export function discoverOf(u, reg, direct = () => false) {
+  const fresh = (id) => id !== 'daily' && reg && reg[id] && (M.isOpen(u, id) || direct(id)) && !(u.best && u.best[id] && Object.keys(u.best[id]).length);
+  const w = ORDER.find((id) => WAVE3.includes(id) && fresh(id));
+  if (w) return w;
+  const any = ORDER.find(fresh); if (any) return any;
+  const ng = nextGameOf(u, reg); return ng ? ng.id : null;
 }
 
 /** the catalog of 16 tiles → { el, destroy } */
@@ -398,6 +427,12 @@ export function hallCss() {
 .u142 .u-tags{position:absolute;top:calc(14px*var(--k));right:calc(14px*var(--k));display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .u142 .u-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:9px;font-size:calc(12px*var(--k));font-weight:900;box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-3deg)}
 .u142 .u-tag.new{background:linear-gradient(180deg,#9AF07A,#3AA02A);color:#fff}.u142 .u-tag.goal{background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304}
+/* ── u148 review 1 ── a new (just opened, never played) card: a gold glowing frame and a "חדש!" ribbon across its corner */
+.u142 .u-card.u-fresh{border-color:#FFE27A;box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 0 0 2px #FFC83A,0 0 calc(22px*var(--k)) rgba(255,205,70,.85),inset 0 2px 0 rgba(255,255,255,.6);animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both,u-freshglow 1.8s ease-in-out .4s infinite}
+@keyframes u-freshglow{0%,100%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 0 0 2px #FFC83A,0 0 calc(14px*var(--k)) rgba(255,205,70,.6),inset 0 2px 0 rgba(255,255,255,.6)}50%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 0 0 3px #FFE27A,0 0 calc(30px*var(--k)) rgba(255,215,90,1),inset 0 2px 0 rgba(255,255,255,.6)}}
+.u142 .u-card .u-ribbon{position:absolute;top:calc(10px*var(--k));left:calc(-8px*var(--k));z-index:5;padding:2px calc(14px*var(--k)) 2px calc(12px*var(--k));border-radius:4px 10px 10px 4px;background:linear-gradient(180deg,#FFF3A0,#F2A81D 60%,#C77A0A);color:#3A2304;font:900 max(14px,calc(15px*var(--k)))/1.2 "Heebo",sans-serif;box-shadow:0 2px 0 #7A4A06,0 3px 8px rgba(0,0,0,.45);transform:rotate(-8deg);pointer-events:none}
+.u142 .u-card.u-fresh .u-tag.new{display:none}
+@media (prefers-reduced-motion:reduce){.u142 .u-card.u-fresh{animation:u-cardin .36s both}}
 .u142 .u-tag.pick{background:linear-gradient(180deg,#FFFFFF,#C9CED6);color:#2A2F38}.u142 .u-tag.hard{background:#5A4A3A;color:#fff}
 /* ── u142 integ ── a locked card: the game's OWN card, drawn, in a dark desaturated silhouette (its tint kept, dimmed), the lock over it
    (was a flat black box: brightness .32 + contrast 1.5 crushed the art to black) */

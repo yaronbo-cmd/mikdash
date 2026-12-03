@@ -15,6 +15,7 @@
  * The games never know it is a challenge (only chafira: daily:true, §4.6). This module never touches points, crowns or the save.
  * ──────────────────────────────────────────────────────────────────────────── */
 import { tasksOf, archiveKeys, inArchive, dateHe, EPOCH, ICON } from './tasks.js';
+import { OPEN_AT } from '../model.js';
 import { dailyCard, dailyScreen, stepIntro, stepResult, noteDailyProgress } from './view.js';
 
 export const GRADES = ['fail', 'ok', 'good', 'perfect'];
@@ -150,7 +151,7 @@ export const DAILY = {
       if (out.quit) return { ...base, stats: { step, game: T.game, prefs } };
       const stats = { step, game: T.game, inner: r.grade, innerDone: r.done !== false, need: T.need, seen: r.stats && r.stats.seen, prefs };
       if (out.state.done > st.done) noteDailyProgress(key, st.done);   // ── u143 review 1 (D3) ── the daily screen plays the moment
-      await stepResult(root, { key, archive, ok: out.ok, step, before: st.done, done: out.state.done, task: T, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need], innerGrade: r.grade, innerDone: r.done !== false, sfx, haptic });
+      await stepResult(root, { key, archive, ok: out.ok, step, before: st.done, done: out.state.done, task: T, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need], taste: taste ? tasteOf(T.game, o.crowns) : null, innerGrade: r.grade, innerDone: r.done !== false, sfx, haptic });
       return { grade: out.grade, done: true, quit: false, level, runId, score: Math.max(0, +r.score || 0), stats, state: out.state };
     } catch (e) {
       try { console.warn('[daily]', e); } catch (x) { /* */ }
@@ -160,5 +161,11 @@ export const DAILY = {
     }
   },
 };
+/** ── u148 review 1 ── a tasting step's way to the game: the crowns the child has and the crowns that open it */
+export function tasteOf(game, crowns) {
+  const need = OPEN_AT[game], have = Math.max(0, +crowns || 0);
+  if (need == null) return null;
+  return { game, title: GAME_HE[game] || game, have, need, left: Math.max(0, need - have) };
+}
 export { inArchive, archiveKeys };
 export default DAILY;

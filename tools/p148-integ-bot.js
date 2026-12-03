@@ -108,11 +108,18 @@ window.__SYB = {
       const z = h.__shayara, W = z.W;
       if (W !== L.W) { L.W = W; L.bot = makeBot(o.naive ? 'begin' : 'exact', o.seed || 1); L.lastBlock = -1; }
       if (z.over || z.cardOpen || z.paused || W.over) return;
+      const me = W.me, my = mine(W);
+      const nearestBig = () => { let best = null, bd = 1e9; for (const c of W.bots) { if (c.on === false || c.lvl <= my) continue; const d = Math.hypot(c.x - me.x, c.y - me.y); if (d < bd) { bd = d; best = c; } } return best; };
       if (keep === 0 || W.lives > keep) {   // a heart lost on purpose: the head into the nearest bigger caravan
-        const me = W.me, my = mine(W); let best = null, bd = 1e9;
-        for (const c of W.bots) { if (c.on === false || c.lvl <= my) continue; const d = Math.hypot(c.x - me.x, c.y - me.y); if (d < bd) { bd = d; best = c; } }
+        const best = nearestBig();
         if (best) z.steer(Math.atan2(best.y - me.y, best.x - me.x));
-        L.hurtSteps++;
+        L.hurtSteps++; L.hurtAt = W.step;
+        return;
+      }
+      // right after the last heart lost on purpose: away from that caravan for 1.5 s, then the bot (it does not dive back in)
+      if (L.hurtAt != null && W.step - L.hurtAt < 90) {
+        const best = nearestBig();
+        if (best) z.steer(Math.atan2(me.y - best.y, me.x - best.x));
         return;
       }
       // the bot decides every 6 steps of the world (a frame may hold 0–4 steps: the decision is taken on the first frame of a block)

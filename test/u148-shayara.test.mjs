@@ -238,6 +238,27 @@ test('(5+) the level rows: 24 levels, fields and units (§4.7, טו.1), the grou
   }
 });
 
+
+// ── review round 1: a hunter never traps a child
+test('(r1) a hunter: "!" for 0.8 s, a chase of at most 4 s, 3 s back to its route, no chase when you are cornered', () => {
+  assert.equal(M.ALERT_STEPS, 48); assert.equal(M.CHASE_STEPS, 240); assert.equal(M.COOL_STEPS, 180);
+  // I go round in a small circle; the hunter sees me, warns, chases, gives up and cools down
+  const W = M.makeWorld(lab({ start: [6, 9, 0], h: 0.95, see: 7, bots: [{ lvl: 9, kind: 'H', path: [[12, 9], [12, 12], [15, 12], [15, 9]] }] }));
+  const c = W.bots[0]; const log = [];
+  for (let i = 0; i < 1500 && !W.over; i++) { steer(W, Math.PI + i * 0.004); const st = c.st; M.stepWorld(W); if (c.st !== st) log.push([W.step, c.st]); }
+  const a = log.find(([, s]) => s === 'alert'), h = log.find(([k, s]) => s === 'hunt' && k > a[0]);
+  assert.ok(a && h, JSON.stringify(log)); assert.equal(h[0] - a[0], M.ALERT_STEPS);
+  const end = log.find(([k, s]) => k > h[0] && s !== 'hunt');
+  assert.ok(end && end[0] - h[0] <= M.CHASE_STEPS);
+  if (end[1] === 'rest') { const next = log.find(([k, s]) => k > end[0] && s === 'alert'); assert.ok(!next || next[0] - end[0] >= M.COOL_STEPS); }
+  // cornered: every way out within 90° of straight away from it is shut within 4 → it does not start
+  const V = M.makeWorld(lab({ start: [0.6, 0.6, Math.PI * 1.25], see: 7, bots: [{ lvl: 9, kind: 'H', path: [[4.5, 4.5], [8, 4.5], [8, 8], [4.5, 8]] }] }));
+  assert.equal(M.canEscape(V, V.bots[0]), false);
+  for (let i = 0; i < 30; i++) { steer(V, Math.PI * 1.25); M.stepWorld(V); assert.notEqual(V.bots[0].st, 'alert'); }
+  const O = M.makeWorld(lab({ start: [3, 9, 0], bots: [{ lvl: 9, kind: 'H', path: [[8, 9], [8, 12], [11, 12], [11, 9]] }] }));
+  assert.equal(M.canEscape(O, O.bots[0]), true);
+});
+
 // ── (6) the wall
 test('(6) the wall and the rocks: a head driven into them slides along, no damage, never out of the arena', () => {
   const W = M.makeWorld(lab({ start: [5, 3, -Math.PI / 2], rocks: [[20, 2.5, 1]] }));

@@ -21,8 +21,12 @@ export const BOOST_K = 1.6, BOOST_D = 12, JUGS_MAX = 3; // "רוח": ×1.6 for 1
 export const GHOST_D = 6, REST_D = 10, CHASE_D = 12, FLEE_D = 22, WIND_D = 6, PAIR_D = 4, CHAIN_D = 14, CHAIN_R = 12;
 export const R_HEAD = 0.45, R_CAMEL = 0.42, R_FOOD = 0.3, R_JUG = 0.3, GAP = 1.0, MAX_LEN = 14, PUSH_GAP = 0.3;
 export const K_PATROL = 0.7, K_FLEE = 0.8, K_WIND = 0.5, K_CALM = 0.5;
-export const BOSS_R = 4, GUARD_R = 3, BOSS_SEE = 6, ALERT_STEPS = 30, REACH = 0.5, SLIDE_NEAR = 1.5, G_MAX_UP = 3;
+export const BOSS_R = 4, GUARD_R = 3, BOSS_SEE = 6, ALERT_STEPS = 48, REACH = 0.5, SLIDE_NEAR = 1.5, G_MAX_UP = 3;
 export const BOSS_VALUE = 1000;
+/* review round 1: a hunter never traps a child — "!" for 0.8 s (ALERT_STEPS), a chase of at most 4 s (CHASE_STEPS; and 12 road
+ * units), then 3 s wandering back to its route (COOL_STEPS), and no chase at all when every way out of yours is shut by a wall or
+ * a rock within ESCAPE_R (the 5 headings from straight away from it to 90° either side) */
+export const CHASE_STEPS = 240, COOL_STEPS = 180, ESCAPE_R = 4;
 
 export const levelOf = (xp) => Math.floor(xp / 3) + 1;
 export const lenOf = (lvl) => Math.min(2 + lvl, MAX_LEN);
@@ -62,7 +66,7 @@ function makeCaravan(o) {
     id: o.id, kind: o.kind, x: o.x, y: o.y, ang: o.ang, want: o.ang, lvl: o.lvl, lvl0: o.lvl, xp: 3 * (o.lvl - 1), len: lenOf(o.lvl),
     D: 0, tx: [], ty: [], ts: [], t0: 0, bstep: -1, bx: [], by: [], on: true,
     path: o.path || null, orbit: o.orbit || null, wp: 1 % Math.max(1, (o.path || [0]).length),
-    st: 'patrol', alert: 0, chase: 0, rest: 0, flee: 0, wind: 0, hunt: !!o.hunt, see: o.see, h: o.h, calm: false,
+    st: 'patrol', alert: 0, chase: 0, chaseT: 0, cool: 0, rest: 0, flee: 0, wind: 0, hunt: !!o.hunt, see: o.see, h: o.h, calm: false,
   };
   // the trail behind the head: along the given polyline (the patrol loop backwards), then straight on; one point every 0.25
   const back = o.back || [];
@@ -187,6 +191,22 @@ function patrolTarget(W, c) {
   if (hyp(p[0] - c.x, p[1] - c.y) <= REACH) { c.wp = (c.wp + 1) % c.path.length; p = c.path[c.wp]; }
   return p;
 }
+/** the free road from (x, y) toward angle a before a wall or a rock, up to `max` */
+export function freeRun(W, x, y, a, max = ESCAPE_R) {
+  const [aw, ah] = W.arena, dx = Math.cos(a), dy = Math.sin(a);
+  for (let d = 0.25; d <= max + 1e-9; d += 0.25) {
+    const px = x + dx * d, py = y + dy * d;
+    if (px < R_HEAD || py < R_HEAD || px > aw - R_HEAD || py > ah - R_HEAD) return d - 0.25;
+    for (const k of W.rocks) if (hyp(px - k.x, py - k.y) < k.r + R_HEAD) return d - 0.25;
+  }
+  return max;
+}
+/** can you get away from caravan c: one of the 5 headings within 90° of straight away is free for ESCAPE_R */
+export function canEscape(W, c) {
+  const me = W.me, a0 = Math.atan2(me.y - c.y, me.x - c.x);
+  for (const k of [0, -1, 1, -2, 2]) if (freeRun(W, me.x, me.y, a0 + (k * Math.PI) / 4) >= ESCAPE_R - 1e-9) return true;
+  return false;
+}
 function backToPatrol(c) { c.st = 'patrol'; c.flee = 0; c.chase = 0; if (c.path) c.wp = nearestWp(c); }
 
 /** one caravan of the computer: decide (§4.5, §4.11 א, ד, יג) and move */
@@ -199,15 +219,15 @@ function stepBot(W, c, ghostOn) {
   switch (c.st) {
     case 'patrol':
       if (smaller && c.kind !== 'boss' && d < see) { c.st = 'flee'; c.flee = 0; }
-      else if (bigger && c.hunt && d < see && !ghostOn) { c.st = 'alert'; c.alert = ALERT_STEPS; W.events.push({ k: 'alert', id: c.id }); }
+      else if (bigger && c.hunt && d < see && !ghostOn && canEscape(W, c)) { c.st = 'alert'; c.alert = ALERT_STEPS; W.events.push({ k: 'alert', id: c.id }); }
       break;
     case 'alert':
       if (!bigger) backToPatrol(c);
-      else if (--c.alert <= 0) { c.st = 'hunt'; c.chase = 0; }
+      else if (--c.alert <= 0) { if (canEscape(W, c)) { c.st = 'hunt'; c.chase = 0; c.chaseT = 0; } else backToPatrol(c); }
       break;
     case 'hunt':
       if (!bigger) backToPatrol(c);
-      else if (d > see + 3) { c.st = 'rest'; c.rest = REST_D; if (c.path) c.wp = nearestWp(c); }
+      else if (d > see + 3) { c.st = 'rest'; c.rest = REST_D; c.cool = COOL_STEPS; if (c.path) c.wp = nearestWp(c); }
       break;
     case 'flee':
       if (!smaller) backToPatrol(c);
@@ -230,14 +250,14 @@ function stepBot(W, c, ghostOn) {
   turnTo(c, c.want);
   const moved = moveHead(W, c, k * VSTEP);
   // counters in the caravan's own road units
-  if (c.st === 'hunt') { c.chase += moved; if (c.chase >= CHASE_D) { c.st = 'rest'; c.rest = REST_D; if (c.path) c.wp = nearestWp(c); } }
+  if (c.st === 'hunt') { c.chase += moved; c.chaseT++; if (c.chase >= CHASE_D || c.chaseT >= CHASE_STEPS) { c.st = 'rest'; c.rest = REST_D; c.cool = COOL_STEPS; if (c.path) c.wp = nearestWp(c); } }
   else if (c.st === 'flee') { c.flee += moved; if (c.flee >= FLEE_D) { c.st = 'wind'; c.wind = WIND_D; c.flee = 0; if (c.path) c.wp = nearestWp(c); } }
   else if (c.st === 'wind') { c.wind -= moved; if (c.wind <= 0) backToPatrol(c); }
   else if (c.st === 'rest') {
-    c.rest -= moved;
-    if (c.rest <= 0) {
+    c.rest -= moved; if (c.cool > 0) c.cool--;
+    if (c.rest <= 0 && !(c.cool > 0)) {
       c.st = 'patrol';
-      if (bigger && c.hunt && hyp(me.x - c.x, me.y - c.y) < see && !ghostOn) { c.st = 'alert'; c.alert = ALERT_STEPS; W.events.push({ k: 'alert', id: c.id }); }
+      if (bigger && c.hunt && hyp(me.x - c.x, me.y - c.y) < see && !ghostOn && canEscape(W, c)) { c.st = 'alert'; c.alert = ALERT_STEPS; W.events.push({ k: 'alert', id: c.id }); }
     }
   }
   // a growing caravan picks up the bundles its head touches, until it has gone up G_MAX_UP levels (§4.11 י)
@@ -383,7 +403,7 @@ export const scoreOf = (W) => 1000 * Math.max(0, W.lives) + W.xp;
 export function hashState(W) {
   const r = (v) => Math.round(v * 1e6);
   const parts = [W.step, W.xp, W.lives, W.jugs, r(W.ghost), r(W.boostD), W.over || '-'];
-  for (const c of [W.me, ...W.bots]) parts.push(c.id, c.on ? 1 : 0, r(c.x), r(c.y), r(c.ang), r(c.D), c.lvl, c.st, c.wp, r(c.chase), r(c.rest), r(c.flee), r(c.wind), c.alert);
+  for (const c of [W.me, ...W.bots]) parts.push(c.id, c.on ? 1 : 0, r(c.x), r(c.y), r(c.ang), r(c.D), c.lvl, c.st, c.wp, r(c.chase), r(c.rest), r(c.flee), r(c.wind), c.alert, c.chaseT, c.cool);
   for (const f of W.food) parts.push(f.on ? 1 : 0);
   for (const j of W.jugsOn) parts.push(j.on ? 1 : 0);
   const s = parts.join(',');

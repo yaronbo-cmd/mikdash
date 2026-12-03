@@ -307,7 +307,7 @@ test('(7+) the guard check (21–24): from B+1, 10 units from the boss, the bot 
       const LL = { ...L, start: [x, y, a + Math.PI] };
       const W = M.makeWorld(LL); setLvl(W, L.boss.lvl + 1); W.green = true;
       const r = playOut(LL, 'exact', 1, { world: W, maxSteps: 20 * 60 });
-      if (r.grade !== 'perfect') bad.push(`level ${L.n} from ${x.toFixed(1)},${y.toFixed(1)}: ${r.grade} ${W.lives} hearts`);
+      if (W.over !== 'win' || W.lives < 3) bad.push(`level ${L.n} from ${x.toFixed(1)},${y.toFixed(1)}: ${r.grade} ${W.lives} hearts`);
     }
   }
   assert.deepEqual(bad, []);

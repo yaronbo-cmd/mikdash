@@ -18,7 +18,7 @@ import { goalLines } from './otzar.js';
 
 // ── u143 ── wave 2 (spec gal-2 §1.1): the fixed order = model GAMES
 // ── u148 ── wave 3 (spec gal-3 §1.1): אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · שיר הלויים · מגדל הנדבכים ·
-// עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("10 באולם · 6 בבניות הבאות")
+// עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("13 באולם · 3 בבניות הבאות")
 export const ORDER = M.GAMES.slice();
 export const FUTURE = ['Wordle של המקדש', 'שותפים', 'אתגרי צוות'];   // ── u153 ── gal-4 §1.1: 13 built, 3 soon
 const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'], arba: ['#EDE3CF', '#6E5A36'], maalot: ['#FFE1C2', '#A2552A'], sefer: ['#F3E6C4', '#6A4A1E'] };   // ── u148 ──
@@ -182,7 +182,7 @@ function card(H, id, k) {
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
     const bk = id === 'sefer' && H.sefer ? H.sefer() : null;   // ── u153 ── the book has no crowns: its fill and waiting cards (gal-4 §4.8)
-    if (bk) c.appendChild(el('div', 'u-crank', `<span>הספר מלא ב־<b>${bk.pct}%</b>${bk.pending ? ` · ${bk.pending} מחכים להצבה` : ''}</span>`));
+    if (bk) c.appendChild(el('div', 'u-crank', `<span>הספר: <b>${bk.pct}%</b>${bk.pending ? ` · ${bk.pending} מחכים` : ''}</span>`));
     else c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
     const la = played ? lastAchOf(u, id) : null;   // ── u143 review 1 (H2) ──
     if (la) c.appendChild(el('div', 'u-clast', `<span>${esc(la.lab)}</span>${la.stars ? `<em>${'★'.repeat(la.stars)}<i>${'★'.repeat(3 - la.stars)}</i></em>` : `<b>${esc(la.text.replace(/^שיא: /, ''))}</b>`}`, { 'aria-label': la.text }));
@@ -229,12 +229,12 @@ export function hallScreen(H) {
 /** the catalog of 16 tiles → { el, destroy } */
 export function catalogScreen(H) {
   const s = el('div', 'u-cat u-screen u-in-r');
-  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine()));   // ── u148 ── "10 באולם · 6 בבניות הבאות"
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine()));   // ── u148 ── "13 באולם · 3 בבניות הבאות"
   const grid = el('div', 'u-catgrid');
   const u = H.u();
   for (const id of ORDER) {   // ── u143 ── the built games, in the hall's order (── u148 ── 10)
     const mod = H.reg[id], open = !!mod && (M.isOpen(u, id) || H.direct === id);
-    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
+    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : id === 'sefer' && H.sefer && H.sefer() ? `הספר ${H.sefer().pct}%` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
   FUTURE.forEach((n, i) => grid.appendChild(el('div', 'u-tile soon', `<span class="u-tart"></span><b>${esc(n)}</b><small>בקרוב</small>`, { style: `animation-delay:${(i + ORDER.length) * 30}ms` })));
@@ -302,7 +302,7 @@ export function gameScreen(H, id, opts = {}) {
 }
 /** what a game's levels() is given: every G.ulam field, plus ulam and best (each coder's contract note) */
 export const levelsCtx = (u, id) => ({ ...u, ulam: u, best: u.best[id] || {}, rank: M.rankOf(u.crowns[id]), target: M.endlessTarget(u, id) });   // ── u148 ── (+ rank, target: the endless rows of shir / regel)
-/** ── u148 ── the catalog's heading from the lengths: "10 באולם · 6 בבניות הבאות" */
+/** ── u148 ── the catalog's heading from the lengths: "13 באולם · 3 בבניות הבאות" */
 export const catalogLine = () => `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות`;
 
 /** the crown road (Trophy Road): every 100 to 2,000 → { el, destroy } */

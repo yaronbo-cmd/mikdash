@@ -2,12 +2,12 @@
 // (dist/temple3d.html) over a local static server, in Playwright's chromium, at 640×360 and 844×390 (deviceScaleFactor 1), a fresh
 // browser and a fresh save for each size:
 //   · the hall opens by '#stage=1#ulam'; 13 cards in the order of §1.1; arba / maalot locked for a new child ("נפתח ב־700 / 800"),
-//     sefer open with its book line ("הספר מלא ב־0%"); the catalog "13 באולם · 3 בבניות הבאות" (16 tiles, 3 "בקרוב");
+//     sefer open with its book line ("הספר: 0%"); the catalog "13 באולם · 3 בבניות הבאות" (16 tiles, 3 "בקרוב");
 //   · the road strip names the next game the crowns open (650 crowns → "עוד 50 כתרים: ארבע בנדבך"); the road's 700 / 800 labels;
 //   · the direct links #arba #maalot #sefer (and #arba2 #maalot1 #sefer2, after '#stage=1' too) open the game's screen;
 //   · one run of each game through the hall's own "שחק" button, played through the game's test hook (root.__arba, root.__maalot with
 //     the game's own bot bundled in, root.__sefer), to a result; the hall pays (best / crowns / points) and comes back;
-//   · the road's "קלף אוסף" at 500 gives the book a wild card, and the sefer card shows the red dot and "1 מחכים להצבה";
+//   · the road's "קלף אוסף" at 500 gives the book a wild card, and the sefer card shows the red dot and "1 מחכים";
 //   · no console error.
 // Screens → docs/brainstorm/build-153/screens/, the results → docs/brainstorm/build-153/integ.md.
 //   npm ci && LINE=new FILM=1 node build.mjs && node tools/p153-integ.cjs [--only=640x360]
@@ -104,7 +104,7 @@ async function runSize(W, H) {
     ok('13 cards in the order of §1.1', cs.map((c) => c.g).join() === 'daily,otzar,kela,gazit,chevel,shir,migdal,regel,shayara,arba,maalot,chafira,sefer', cs.map((c) => c.g).join());
     const k = Object.fromEntries(cs.map((c) => [c.g, c]));
     ok('arba locked "נפתח ב־700", maalot locked "נפתח ב־800" (a fresh save)', k.arba && k.arba.locked && /700/.test(k.arba.txt) && k.maalot && k.maalot.locked && /800/.test(k.maalot.txt), `${k.arba && k.arba.txt} | ${k.maalot && k.maalot.txt}`);
-    ok('sefer open, "הספר מלא ב־0%", no red dot', k.sefer && k.sefer.open && /הספר מלא ב־0%/.test(k.sefer.txt) && !k.sefer.dot, k.sefer && k.sefer.txt);
+    ok('sefer open, "הספר: 0%", no red dot', k.sefer && k.sefer.open && /הספר: 0%/.test(k.sefer.txt) && !k.sefer.dot, k.sefer && k.sefer.txt);
     await pg.evaluate(() => { const r = document.querySelector('.u142 .u-cards'); if (r) r.scrollBy({ left: -4000 }); }); await wait(900); await shot('hall-end');
     const strip0 = await pg.evaluate(() => { const e = document.querySelector('.u142 .u-roadbar small'); return e ? e.textContent : ''; });
     ok('road strip (0 crowns): the next game is חבל המידה', /חבל המידה/.test(strip0), strip0);
@@ -145,7 +145,7 @@ async function runSize(W, H) {
     await pg.evaluate(() => { const c = document.querySelector('.u142 .u-card[data-g=sefer]'); if (c) c.scrollIntoView({ inline: 'center', block: 'nearest' }); }); await wait(700);
     await shot('hall-sefer-dot');
     const pend = after500.sefer ? after500.sefer.wild + Object.values(after500.sefer.got || {}).filter((v) => v === 'wait').length : 0;
-    ok(`sefer card: the red dot and "${pend} מחכים להצבה" (the wild card + the cards the crowns earned)`, sf && sf.dot && after500.sefer.wild >= 1 && new RegExp(`· ${pend} מחכים להצבה`).test(sf.txt), sf && sf.txt);
+    ok(`sefer card: the red dot and "${pend} מחכים" (the wild card + the cards the crowns earned)`, sf && sf.dot && after500.sefer.wild >= 1 && new RegExp(`· ${pend} מחכים`).test(sf.txt), sf && sf.txt);
     // open arba and maalot: crowns past 800
     await pg.evaluate(() => { const u = window.__ULAM.state(), t = window.__ULAM.model.roadTotal(u); u.crowns.gazit = (u.crowns.gazit | 0) + Math.max(0, 820 - t); }); await save();
     await openHall();

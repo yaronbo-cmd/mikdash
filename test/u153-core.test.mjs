@@ -67,7 +67,7 @@ test('§1.1 the catalog: 13 built + 3 "בקרוב" = 16, "13 באולם · 3 ב�
   u.bniya.c = 0; assert.notEqual(HALL.nextGameOf(u, reg).id, 'sefer', 'sefer (0) is never "next"');
   const hall = src('src/game/ulam/hall.js');
   assert.match(hall, /arba: '◫', maalot: '⌂', sefer: '❡'/);   // GICON (§11.1.1)
-  assert.match(hall, /הספר מלא ב־<b>\$\{bk\.pct\}%<\/b>/);   // the book's card (§11.1.3)
+  assert.match(hall, /הספר: <b>\$\{bk\.pct\}%<\/b>/);   // the book's card (§11.1.3)
   assert.match(hall, /if \(bk && bk\.pending > 0\) c\.appendChild\(el\('span', 'u-dot'\)\)/);
 });
 

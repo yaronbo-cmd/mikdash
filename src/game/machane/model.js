@@ -265,6 +265,12 @@ export function createBoard(o = {}) {
     const tail = B.undo.slice(-n); if (!tail.every((a) => a.t === 'remove')) return false;
     B.undo.splice(-n, n, { t: 'remove', list: tail.flatMap((a) => a.list) }); return true;
   };
+  /** the last two steps (a lift and a set-down) become one move: one ↶ puts the item back where it stood */
+  B.groupMove = () => {
+    const n = B.undo.length; if (n < 2) return false; const a = B.undo[n - 2], b = B.undo[n - 1];
+    const ok = (a.t === 'unitem' && b.t === 'item') || (a.t === 'undeco' && b.t === 'deco'); if (!ok) return false;
+    B.undo.splice(n - 2, 2, { t: 'multi', acts: [a, b] }); return true;
+  };
   /** remove what is in a cell (a block, an item or a decoration) → { ok, what } — everything comes back in full */
   B.remove = (x, y, z, opt = {}) => {
     const k = K(x, y, z);
@@ -296,6 +302,7 @@ export function createBoard(o = {}) {
     B.decos.set(K(x, y, z), { t, r: rot | 0 }); pushUndo({ t: 'deco', list: [[x, y, z, t, rot | 0]] }); B.rev++; return { ok: true };
   };
   function apply(a, back) {
+    if (a.t === 'multi') { for (const x of (back ? [...a.acts].reverse() : a.acts)) apply(x, back); return; }
     const L = a.list;
     if (a.t === 'place') for (const [x, y, z, s, r, m, prev, f] of (back ? [...L].reverse() : L)) {
       if (back) { rawDel(x, y, z); B.refund(m); if (prev) B.cells.set(K(x, y, z), prev); }
@@ -317,7 +324,7 @@ export function createBoard(o = {}) {
   }
   /** can the step be undone with the stock as it is (an undo of a removal spends again) */
   const affordable = (a, back) => {
-    if (B.unlimited) return true;
+    if (B.unlimited || a.t === 'multi') return true;   // (a move costs nothing either way)
     const need = {};
     const add = (m, n) => { if (!(MATS[m] && MATS[m].free)) need[m] = (need[m] | 0) + n; };
     if (a.t === 'remove' && back) for (const [, , , c] of a.list) { add(c.m, 1); if (c.s === 'dbl') add(c.m2, 1); }
@@ -466,26 +473,28 @@ export function archFrame(gap) { const g = Math.max(3, Math.min(5, gap | 0)); re
 export function archCheck(fr, stones) {
   const S = stones.map(([i, j]) => ({ i, j })), at = (i, j) => S.some((s) => s.i === i && s.j === j);
   const L = { i: 0, j: -1 }, R = { i: fr.w - 1, j: -1 };   // the pillars' tops
-  // the chain: from the left pillar, each next stone = an unused 8-neighbour, preferring the one nearest the right pillar
-  const used = new Set(), chain = [L]; let cur = L, guard = 0;
-  while (guard++ < 20) {
-    const nb = S.filter((s) => !used.has(s) && Math.abs(s.i - cur.i) <= 1 && Math.abs(s.j - cur.j) <= 1 && !(s.i === cur.i && s.j === cur.j));
-    if (!nb.length) break;
-    nb.sort((a, b) => (Math.hypot(a.i - R.i, a.j - R.j) - Math.hypot(b.i - R.i, b.j - R.j)) || (b.j - a.j));
-    cur = nb[0]; used.add(cur); chain.push(cur);
-    if (Math.abs(cur.i - R.i) <= 1 && Math.abs(cur.j - R.j) <= 1) { chain.push(R); break; }
+  const nb = (a, b) => Math.abs(a.i - b.i) <= 1 && Math.abs(a.j - b.j) <= 1 && !(a.i === b.i && a.j === b.j);
+  // the colour of a stone between its two contacts: half way to each neighbour; the distance of its centre from the line between them
+  const colour = (a, s, b) => { const ax = (a.i + s.i) / 2, ay = (a.j + s.j) / 2, bx = (b.i + s.i) / 2, by = (b.j + s.j) / 2; const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, d = Math.abs((s.i - ax) * dy - (s.j - ay) * dx) / len; return d <= 0.5 ? 'green' : d <= 0.85 ? 'yellow' : 'red'; };
+  // build 149 review: every simple path pillar → stones → pillar is tried (≤ 9 stones), and the best one carries the arch: the most green,
+  // then the fewest red, then the most stones — never a greedy guess that paints a good arch red
+  let best = null;
+  const score = (path) => { let g = 0, y = 0, r = 0; for (let n = 1; n < path.length - 1; n++) { const c = colour(path[n - 1], path[n], path[n + 1]); if (c === 'green') g++; else if (c === 'yellow') y++; else r++; } return g * 100 + y * 10 - r * 50 + (path.length - 2); };
+  const used = new Set();
+  const dfs = (cur, path) => {
+    if (nb(cur, R) && path.length > 1) { const p = [...path, R], sc = score(p); if (!best || sc > best.sc) best = { p, sc }; }
+    for (const s of S) { if (used.has(s) || !nb(cur, s)) continue; used.add(s); path.push(s); dfs(s, path); path.pop(); used.delete(s); }
+  };
+  dfs(L, [L]);
+  const col = new Map(); for (const s of S) col.set(s, 'red');
+  let chain;
+  if (best) { chain = best.p; for (let n = 1; n < chain.length - 1; n++) col.set(chain[n], colour(chain[n - 1], chain[n], chain[n + 1])); }
+  else {
+    // not reaching yet: the longest run from the left pillar, its stones yellow (on the way), the rest red
+    let run = [L]; const walk = (cur, path) => { if (path.length > run.length) run = path.slice(); for (const s of S) { if (used.has(s) || !nb(cur, s)) continue; used.add(s); path.push(s); walk(s, path); path.pop(); used.delete(s); } };
+    walk(L, [L]); chain = run; for (const s of run.slice(1)) col.set(s, 'yellow');
   }
-  const reached = chain[chain.length - 1] === R;
-  const col = new Map();
-  for (const s of S) col.set(s, 'red');
-  for (let n = 1; n < chain.length - 1; n++) {
-    const a = chain[n - 1], s = chain[n], b = chain[n + 1];
-    if (!b) break;
-    // the contacts: half way to each neighbour; the distance of the stone's centre from the line between them
-    const ax = (a.i + s.i) / 2, ay = (a.j + s.j) / 2, bx = (b.i + s.i) / 2, by = (b.j + s.j) / 2;
-    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, dist = Math.abs((s.i - ax) * dy - (s.j - ay) * dx) / len;
-    col.set(s, !reached ? 'yellow' : dist <= 0.5 ? 'green' : dist <= 0.85 ? 'yellow' : 'red');
-  }
+  const reached = !!best;
   const keyIn = at(Math.floor(fr.key.i), fr.key.j) || at(Math.ceil(fr.key.i), fr.key.j);
   const all = S.length >= 5 && S.length <= 9 && reached && S.every((s) => col.get(s) === 'green');
   return { colors: stones.map((_, n) => col.get(S[n])), reached, keyIn, locked: all && keyIn, count: S.length, chain: chain.map((c) => [c.i, c.j]) };

@@ -152,3 +152,16 @@ test('a room grows with the decorations inside it', () => {
   B.decos.set('1,0,1', { t: 'agan', r: 0 }); B.decos.set('2,0,2', { t: 'agan', r: 0 }); assert.equal(M.roomLevel(B, room), 2);
   B.decos.set('1,0,2', { t: 'agan', r: 0 }); B.decos.set('2,0,1', { t: 'agan', r: 0 }); assert.equal(M.roomLevel(B, room), 3);
 });
+test('a moved item comes back with one undo; the arch finds its best path', () => {
+  const inv = { gazit: 50, etz: 50, gevil: 50, sid: 50, nechoshet: 50 };
+  const B = M.createBoard({ w: 8, d: 8, h: 4, inv });
+  assert.equal(B.placeItem(1, 0, 1, 'situt', 0).ok, true); const before = { ...inv };
+  B.remove(1, 0, 1); assert.equal(B.placeItem(4, 0, 4, 'situt', 0).ok, true); assert.ok(B.groupMove());
+  assert.deepEqual(inv, before); B.doUndo(); assert.ok(B.items.has('1,0,1')); assert.ok(!B.items.has('4,0,4')); assert.deepEqual(inv, before);
+  for (const gap of [3, 4, 5]) {
+    const fr = M.archFrame(gap), w = fr.w;
+    const stones = gap === 3 ? [[0, 0], [1, 1], [3, 1], [4, 0], [2, 2]] : gap === 4 ? [[0, 0], [1, 1], [4, 1], [5, 0], [2, 2], [3, 2]] : [[0, 0], [1, 1], [2, 2], [4, 2], [5, 1], [6, 0], [3, 3]];
+    void w; const r = M.archCheck(fr, stones);
+    assert.equal(r.reached, true, 'gap ' + gap);
+  }
+});

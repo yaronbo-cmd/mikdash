@@ -338,7 +338,7 @@ export function mountMachane(host) {
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { stageEl.setPointerCapture(e.pointerId); } catch (er) { /* */ }
     if (ptrs.size === 2) { cancelHold(); drag = null; const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: st.cam.dist, over: st.cam.over }; W.showGhosts([]); return; }
-    if (st.hl) clearHl();
+    if (st.hl && !(st.hl.keep > performance.now())) clearHl();
     drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), moved: false, kind: 'tap', yaw: st.cam.yaw, pitch: st.cam.pitch };
     const building = st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet';
     if (building) {
@@ -366,7 +366,7 @@ export function mountMachane(host) {
     const D = drag; drag = null; cancelHold();
     if (D.kind === 'row' && D.moved) { commitRow(D); return; }
     if (D.kind === 'removed' || D.kind === 'erase') { if (D.erased > 1) { curBoard()[0].groupUndo(D.erased); refreshHud(); toast(`פורקו ${D.erased} · ↶ מחזיר הכול`, '🧹'); } return; }
-    if (!D.moved && performance.now() - D.t0 < 500) { hud.cost.style.display = 'none'; tap(D.x, D.y); }   // (review: a touch up to 0.5 s places; the removal comes at 0.55 s — no dead gap between them)
+    if (!D.moved) { hud.cost.style.display = 'none'; tap(D.x, D.y); }   // (review round 2: one rule at the release — not removed yet = it places; no gap at all)   // (review: a touch up to 0.5 s places; the removal comes at 0.55 s — no dead gap between them)
   }
   function startHold(x, y) {
     cancelHold(); const ring = hud.ring; const t0 = performance.now();
@@ -400,7 +400,8 @@ export function mountMachane(host) {
     if (st.pick) {
       st.pick = false; const h = g.P && g.P.hit; const k = h && h.join(',');
       const c = h && B.get(...h), it = k && B.items.get(k), d = k && B.decos.get(k);
-      if (c) { st.sel = { ...st.sel, kind: 'block', mat: c.s === 'dbl' ? c.m : c.m, shape: c.s === 'dbl' ? 'full' : c.s === 'wedge' ? 'full' : c.s, rot: c.r | 0, f: c.f | 0 }; toast(`נבחר: ${M.MATS[st.sel.mat].he} · ${M.SHAPE_HE[st.sel.shape]}`, '🎯'); }
+      if (c && c.s === 'dbl') { const R0 = boardRay(x, y, curBoard()[1]), hy = R0.o[1] + R0.d[1] * (g.P.t || 0), top = hy - Math.floor(hy) >= 0.5 && g.P.n[1] !== -1 || g.P.n[1] === 1; st.sel = { ...st.sel, kind: 'block', mat: top ? c.m2 : c.m, shape: top ? 'hi' : 'lo', rot: 0, f: c.f | 0 }; toast(`נבחר: ${M.MATS[st.sel.mat].he} · ${M.SHAPE_HE[st.sel.shape]}`, '🎯'); }
+      else if (c) { st.sel = { ...st.sel, kind: 'block', mat: c.m, shape: c.s === 'wedge' ? 'full' : c.s, rot: c.r | 0, f: c.f | 0 }; toast(`נבחר: ${M.MATS[st.sel.mat].he} · ${M.SHAPE_HE[st.sel.shape]}`, '🎯'); }
       else if (it) { st.sel = { ...st.sel, kind: 'item', t: it.t, rot: it.r | 0 }; toast(`נבחר: ${M.ITEMS[it.t].he}`, '🎯'); }
       else if (d) { st.sel = { ...st.sel, kind: 'deco', t: d.t, rot: d.r | 0 }; toast(`נבחר: ${M.DECOS[d.t].he}`, '🎯'); }
       else toast('הטפטפת: נוגעים בבלוק קיים', '🎯');
@@ -410,6 +411,7 @@ export function mountMachane(host) {
     if (st.sel.kind === 'item') { r = B.placeItem(g.x, g.y, g.z, st.sel.t, st.sel.rot); }
     else if (st.sel.kind === 'deco') r = B.placeDeco(g.x, g.y, g.z, st.sel.t, st.sel.rot);
     else r = B.place(g.x, g.y, g.z, g.shape || st.sel.shape, st.sel.rot, st.sel.mat, { f: st.sel.f | 0 });
+    if (r.ok && st.lifted && st.sel.kind !== 'block') { B.groupMove(); st.lifted = false; }   // (a move is one step: ↶ puts it back)
     if (r.ok) {
       sfx(st.sel.kind === 'block' ? PLACE_SFX[st.sel.mat] || 'thud' : 'pop', { level: 1 }); buzz(10); dust(x, y);
       if (B === plot) { st.tutBlocks++; if ((S.tut | 0) < 3) { S.tut = (S.tut | 0) + 1; if (S.tut >= 3 && hud.hand) { hud.hand.remove(); hud.hand = null; } } planTick([[g.x, g.y, g.z]]); persist(); }
@@ -425,6 +427,7 @@ export function mountMachane(host) {
     if (r.ok) {
       sfx('pop', { level: 1 }); buzz(14); if (B === plot) persist(); else saveModel();
       // an item or a decoration is LIFTED (build 149 review: move without paying again): it is in the hand, the next touch sets it down
+      if (r.what === 'item' || r.what === 'deco') st.lifted = true;
       if (r.what === 'item') { st.sel = { ...st.sel, kind: 'item', t: r.t }; toast(`${M.ITEMS[r.t].he} ביד: נגיעה = מניחים במקום חדש`, '✋'); }
       else if (r.what === 'deco') { st.sel = { ...st.sel, kind: 'deco', t: r.t }; toast(`${M.DECOS[r.t].he} ביד: נגיעה = מניחים במקום חדש`, '✋'); }
       refreshHud();
@@ -498,6 +501,7 @@ export function mountMachane(host) {
     const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => ({ x: wx + a, z: wz + b })).find((p) => walkable(p.x, p.z));
     const go = () => {
       st.kohen.yaw = Math.atan2(wx - st.kohen.x, wz - st.kohen.z); st.kohen.busy = 3;
+      if (((S.roomDeco[`${R.id}|${room.key}`] | 0) < (S.arrivals | 0))) toast(`הכהן עובד… יוצא: ${M.DECOS[R.deco].he}`, '🔨');
       try { K && K.play && K.play('Interact', { once: true }); } catch (e) { /* */ }
       sfx(R.id === 1 ? 'chisel' : R.id === 4 ? 'wood' : R.id === 8 ? 'hammer' : 'tool');
       // each station its own work (build 149 review): its chips fly while he works, and its sound again on the beat
@@ -505,8 +509,8 @@ export function mountMachane(host) {
       const wp = V(wx, groundY(wx, wz) + at[1] + 1.2, wz);
       for (let i = 1; i <= 5; i++) setTimeout(() => { if (!st.on) return; const q = wp.clone().project(viewCam); burst((q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight, FX[0], 3); if (i % 2) sfx(FX[1]); }, i * 500);
       setTimeout(() => {
-        const given = S.roomDeco[R.id] | 0;
-        if (given < (S.arrivals | 0) && decoTotal() < M.MAX_DECOS) { S.roomDeco[R.id] = S.arrivals | 0; S.decoInv[R.deco] = (S.decoInv[R.deco] | 0) + 1; persist(); sfx('find', { level: 2 }); buzz([10, 30, 10]); toast(`${M.DECOS[R.deco].he}: קישוט חדש! (בתפריט הקישוטים)`, '🌿'); }
+        const rk = `${R.id}|${room.key}`, given = S.roomDeco[rk] | 0;   // (review round 2: each room its own decoration an arrival, not each recipe)
+        if (given < (S.arrivals | 0) && decoTotal() < M.MAX_DECOS) { S.roomDeco[rk] = S.arrivals | 0; S.decoInv[R.deco] = (S.decoInv[R.deco] | 0) + 1; persist(); sfx('find', { level: 2 }); buzz([10, 30, 10]); toast(`${M.DECOS[R.deco].he}: קישוט חדש! (בתפריט הקישוטים)`, '🌿'); }
         else toast('הקישוט הבא יוצא אחרי שהעגלה תביא חומר חדש מהמקדש', '🛒');
         refreshHud();
       }, 3000);
@@ -621,13 +625,21 @@ export function mountMachane(host) {
     const body = el('div', 'm-body m-rulesb');
     const C = { green: '#3FAE4A', red: '#E03A2A', grey: '#9A9A9A' }, W2 = { green: 'תואם', red: 'סותר', grey: 'לא מוכרע במקור' };
     body.appendChild(el('div', 'm-starsb', `${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}`));
-    const rows = [];
+    const rows = [], prev = st.lastCheck && st.lastCheck.slot === modelSlot ? st.lastCheck.v : {};
+    let fixed = 0;
     for (const x of r.rules) {
-      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${C[x.v]}"></i><span><b>${W2[x.v]}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
+      const was = prev[x.id], nowFixed = was === 'red' && x.v === 'green'; if (nowFixed) fixed++;
+      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${C[x.v]}"></i><span><b>${W2[x.v]}${nowFixed ? ' <u class="m-fixed">✓ תוקן!</u>' : ''}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
       row.addEventListener('pointerdown', (e) => e.stopPropagation());
       row.addEventListener('click', (e) => { e.stopPropagation(); rows.forEach((q) => q.classList.remove('m-sel')); row.classList.add('m-sel'); showHl(x); sfx('tap'); });
+      // a red rule: straight back to the model with its stones still blinking (review round 2)
+      if (x.v === 'red') { const back = btn('m-back', '✏ לתקן', 'חזרה לבנייה', () => { sh.remove(); showHl(x); st.hl.keep = performance.now() + 4000; }); row.appendChild(back); }
       body.appendChild(row); rows.push(row);
     }
+    st.lastCheck = { slot: modelSlot, v: Object.fromEntries(r.rules.map((x) => [x.id, x.v])) };
+    if (fixed) { sfx('chime', { level: 2 }); buzz([10, 20]); toast(fixed > 1 ? `תיקנת ${fixed} כללים!` : 'תיקנת כלל! אדום → ירוק', '✅'); }
+    // ★★★: the model becomes a blueprint on the plot (Gemini, review round 2) — the success stands in the child's own yard
+    if (r.stars === 3) body.appendChild(btn('y m-wide2', '📐 לבנות במגרש שלי', 'שרטוט הדגם במגרש', () => { sh.remove(); clearHl(); modelToPlot(); }));
     body.appendChild(el('small', '', 'נגיעה בכלל מאירה את האבנים שלו על הדגם. הכוכבים לפי הירוקים מתוך הירוקים והאדומים; האפורים לא נספרים.'));
     sh.appendChild(body); root.appendChild(sh);
     const firstRed = r.rules.findIndex((x) => x.v === 'red');
@@ -641,7 +653,7 @@ export function mountMachane(host) {
     const O = tableOrg(), s = O.s; let list;
     if (rule.v === 'red' && rule.bad.length) list = rule.bad.map(([x, y, z]) => ({ x: O.x0 + (x + 0.5) * s, y: O.y + (y + 0.5) * s, z: O.z0 + (z + 0.5) * s, ok: false, shape: 'full' }));
     else list = rule.v === 'green' ? [...model.cells.keys()].slice(0, 400).map((k) => { const [x, y, z] = k.split(',').map(Number); return { x: O.x0 + (x + 0.5) * s, y: O.y + (y + 0.5) * s, z: O.z0 + (z + 0.5) * s, ok: true, shape: 'full' }; }) : [];
-    st.hl = { t: performance.now() }; W.showGhosts(list);
+    st.hl = { t: performance.now(), keep: 0 }; W.showGhosts(list);
     for (const g of W.root.children) if (g.userData && g.userData.m && g.visible) g.scale.setScalar(s * 1.05);
     if (rule.v !== 'green' && rule.hint) toast(rule.hint, rule.v === 'red' ? '🔴' : '⚪');
   }
@@ -702,7 +714,10 @@ export function mountMachane(host) {
     paintArch(r, stones);
     const keyLast = M.keyCells(fr).some(([i, j]) => i === stones[stones.length - 1][0] && j === stones[stones.length - 1][1]);
     if (r.locked && keyLast) archLock();
-    else if (r.reached && stones.length >= 3) sfx('xpTick', { n: Math.min(9, r.colors.filter((c) => c === 'green').length) });
+    else if (r.reached) {
+      sfx('xpTick', { n: Math.min(9, r.colors.filter((c) => c === 'green').length) });
+      if (!st.archReached) { st.archReached = true; sfx('chime', { level: 1 }); toast(r.keyIn ? 'הקשת מגיעה מעמוד לעמוד! עכשיו כל האבנים ירוקות' : 'הקשת מגיעה מעמוד לעמוד! חסרה רק אבן הראשה', '🌉'); }
+    } else st.archReached = false;
   }
   function archExplain(i, j) {
     const fr = st.archFr, n = archOrder.findIndex(([a, b]) => a === i && b === j); if (n < 0) return;
@@ -828,6 +843,7 @@ export function mountMachane(host) {
       for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות${S.keshet.gaps && S.keshet.gaps[g] ? ' ✓' : ''}`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
       R.appendChild(r1);
       const r2 = el('div', 'm-row2');
+      r2.appendChild(btn(archOrder.length ? '' : 'm-dim', '↶ אבן', 'להוריד את האבן האחרונה', () => { const l = archOrder.pop(); if (!l) return; archB.remove(l[0], l[1], 0, { noUndo: true }); clearArchColors(); redraw(); archLive(); sfx('pop'); refreshHud(); }));
       r2.appendChild(btn('', '↺ מההתחלה', 'מההתחלה', () => { resetArch(); refreshHud(); }));
       r2.appendChild(btn('y', '⚖ בדוק עומס', 'בדוק עומס', () => archCheckNow()));
       R.appendChild(r2);
@@ -891,6 +907,18 @@ export function mountMachane(host) {
     const cnt = {}; for (const t of R.items) cnt[t] = (cnt[t] | 0) + 1;
     toast(`שרטוט ${R.he}: הקירות הכחולים, ואז ${Object.entries(cnt).map(([t, n]) => `${n > 1 ? n + ' ' : ''}${M.ITEMS[t].he}`).join(', ')}`, '📐');
   }
+  /** the model (★★★) as a blueprint on the plot, at full size, in front of the kohen; it may be cut by the plot's square */
+  function modelToPlot() {
+    const cells = [...model.cells.keys()].map((k) => k.split(',').map(Number)); if (!cells.length) return;
+    let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const [x, , z] of cells) { x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x); z1 = Math.max(z1, z); }
+    const w = x1 - x0 + 1, d = z1 - z0 + 1, lo = plot.lo(), A = plot.area;
+    if (w > A || d > A) { toast(`הדגם (${w}×${d}) גדול מהמגרש (${A}×${A}). המגרש יגדל עם השלבים`, '📐'); return; }
+    const k = st.kohen, kx = Math.floor(k.x - P1.x0), kz = Math.floor(k.z - P1.z0);
+    const ox = Math.max(lo, Math.min(lo + A - w, kx + 2)), oz = Math.max(lo, Math.min(lo + A - d, kz - Math.floor(d / 2)));
+    st.plan = { rid: 0, walls: cells.filter(([, y]) => y < plot.h).map(([x, y, z]) => [x - x0 + ox, y, z - z0 + oz]), items: [], model: true };
+    if (st.mode !== 'build') setMode('build');
+    planDraw(); sfx('page'); refreshHud(); toast('הדגם שלך על המגרש! בונים על השרטוט הכחול', '📐');
+  }
   function planDraw() {
     if (!st.plan) { W.showPlan([]); return; }
     const O = org(), list = [];
@@ -904,7 +932,11 @@ export function mountMachane(host) {
     if (!cells.some((c) => key.has(c.join(',')))) { planDraw(); return; }
     const n = P.walls.filter(([x, y, z]) => plot.get(x, y, z)).length;
     sfx('xpTick', { n: 1 + (n % 9) }); planDraw();
-    if (n === P.walls.length && !P.wallsDone) { P.wallsDone = true; sfx('chime', { level: 2 }); toast('הקירות עומדים! עכשיו הפריטים על הריבועים הזהובים (🪑)', '📐'); }
+    if (n === P.walls.length && !P.wallsDone) {
+      P.wallsDone = true;
+      if (P.model) { st.plan = null; W.showPlan([]); sfx('fanfare', { level: 2 }); buzz([20, 40, 20]); party(root, { title: 'הדגם עומד במגרש!', sub: 'בנית אותו בגודל מלא', ms: 1800 }); refreshHud(); }
+      else { sfx('chime', { level: 2 }); toast('הקירות עומדים! עכשיו הפריטים על הריבועים הזהובים (🪑)', '📐'); }
+    }
   }
 
   async function buyDeco(t) {
@@ -929,9 +961,9 @@ export function mountMachane(host) {
       for (const r of st.rooms) if (r.recipe) {
         const R = M.RECIPES.find((x) => x.id === r.recipe);
         const lv = S.recipes.includes(R.id) ? M.roomLevel(plot, r) : 1;
-        want.set('r' + r.key, { x: O.x0 + r.centre.x, y: O.y + r.y + 2.6, z: O.z0 + r.centre.z, html: `${esc(R.he)} ${'★'.repeat(lv)}${lv < 3 ? `<small style="opacity:.7"> · ${lv === 1 ? 2 : 4} קישוטים = ★${lv + 1}</small>` : ''}`, cls: 'm-lbl m-gold' });
+        want.set('r' + r.key, { x: O.x0 + r.centre.x, y: O.y + r.y + 2.6, z: O.z0 + r.centre.z, html: `${esc(R.he)} ${'★'.repeat(lv)}${lv < 3 ? ` <small>${(() => { let n = 0; for (const [a, b] of r.cells) if (plot.decos.has(`${a},${r.y},${b}`)) n++; const need = lv === 1 ? 2 : 4; return '🟨'.repeat(Math.min(n, need)) + '⬜'.repeat(Math.max(0, need - n)); })()} = ★${lv + 1}</small>` : ''}`, cls: 'm-lbl m-gold' });
         const st0 = [...plot.items.entries()].find(([k, it]) => { const [x, y, z] = k.split(',').map(Number); return y === r.y && it.t === R.items[0] && r.cells.some(([a, b]) => a === x && b === z); });
-        if (st0 && (S.roomDeco[R.id] | 0) < (S.arrivals | 0)) { const [x, y, z] = st0[0].split(',').map(Number); want.set('s' + r.key, { x: O.x0 + x + 0.5, y: O.y + y + 1.4, z: O.z0 + z + 0.5, html: '✨', cls: 'm-lbl m-spark' }); }
+        if (st0 && (S.roomDeco[`${R.id}|${r.key}`] | 0) < (S.arrivals | 0)) { const [x, y, z] = st0[0].split(',').map(Number); want.set('s' + r.key, { x: O.x0 + x + 0.5, y: O.y + y + 1.4, z: O.z0 + z + 0.5, html: '✨', cls: 'm-lbl m-spark' }); }
       }
       if (W && W.table) { const best = Math.max(0, ...Object.values(S.dagam).map((n) => n | 0)); const tp = W.table.position; want.set('dagam', { x: tp.x, y: tp.y + 2.4, z: tp.z, html: best ? `🏛 הדגם שלך ${'★'.repeat(best)}` : '🧱 שולחן הדגמים', cls: 'm-lbl' + (best === 3 ? ' m-gold' : '') }); }
       for (const s of st.signs) want.set('g' + s.text + s.at.x + s.at.z, { x: O.x0 + s.at.x, y: O.y + s.at.y + 2.4, z: O.z0 + s.at.z, html: (s.kind === 'miss' ? '🧩 ' : s.kind === 'open' ? '🚪 ' : '📏 ') + esc(s.text), cls: 'm-lbl' });

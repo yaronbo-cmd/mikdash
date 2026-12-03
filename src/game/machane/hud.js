@@ -88,6 +88,9 @@ export const CSS = `
 .mch .m-rule span{display:flex;flex-direction:column;gap:2px}
 .mch .m-rule em{font-style:normal;color:#B0281A;font-weight:900}
 .mch .m-rule small{opacity:.65;font-size:11px}
+.mch .m-rule .b.m-back{min-height:40px;min-width:64px;font-size:13px;margin-inline-start:auto;flex:none;align-self:center}
+.mch .m-fixed{text-decoration:none;color:#fff;background:#3FAE4A;border-radius:8px;padding:0 6px;font-size:12px;animation:mchPop .4s}
+.mch .b.m-wide2{flex:none;min-height:52px}
 .mch .m-rule.m-sel{box-shadow:0 0 0 3px #3D9BE0}
 .mch.m-snap>*:not(.m-stage):not(.m-flash){visibility:hidden!important}
 .mch .m-flash{position:absolute;inset:0;background:#fff;animation:mchFlashOut .4s ease-out forwards;pointer-events:none}

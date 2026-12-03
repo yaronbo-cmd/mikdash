@@ -12,7 +12,7 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
   for (let guard = 0; guard < 400; guard++) {
     const s = await A('(() => { const f = M.cur(); return { part: M.part, leaf: M.leaf, done: M.done, black: f.black, ring: f.ring, rock: f.rock, stone: f.stone, collar: f.collar, L: f.L, still: f.swing ? f.swing.still() : null, th: f.swing ? f.swing.th : null, band: M.part === "band" ? M.bandNow() : null, W: M.wicket }; })()');
     if (!s || s.done) break;
-    log('step', s.part, s.leaf, s.th != null ? 'th ' + s.th.toFixed(3) + ' still ' + s.still : '', s.L ? s.L.map((v) => v.toFixed(2)).join(',') : '', s.part === 'soot' ? JSON.stringify({ b: s.black, r: s.ring, k: s.rock }) : '');
+    if (process.env.SHOTS && s.part !== globalThis.__shotP) { globalThis.__shotP = s.part; await wait(900); await shot(String(s.part).replace(/\W/g, '_')); } log('step', s.part, s.leaf, s.th != null ? 'th ' + s.th.toFixed(3) + ' still ' + s.still : '', s.L ? s.L.map((v) => v.toFixed(2)).join(',') : '', s.part === 'soot' ? JSON.stringify({ b: s.black, r: s.ring, k: s.rock }) : '');
     const P = await A('A.bot.loupe()');
     if (s.part === 'soot') {
       if (!s.black) { await tap(await A('A.bot.left()')); continue; }
@@ -40,7 +40,7 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
       }
       if (s.part === 'wtune') { await tap(await A('A.bot.right()')); continue; }
       if (!s.still) { await wait(500); continue; }
-      if (s.th < 0.05) { const e = await A(`A.bot.edge(${s.leaf})`); await path([e, { x: e.x, y: e.y + 130 }], 8); await wait(600); continue; }
+      if (s.th < 0.05) { const e = await A('A.bot.edgeAt(0.02)'), e2 = await A('A.bot.edgeAt(0.6)'); log('open by edge', JSON.stringify(e), JSON.stringify(e2)); await path([e, e2], 8); await wait(600); continue; }
       // the push: as a child learns it — from a middle pull, longer after a push that stopped short (the windows move with the tilt)
       const short = await A('M.cur().short | 0'); const dp = Math.min(150, 30 + 14 * short);
       const R = await A('A.bot.right()'); const a = { x: R.x - 20, y: R.y - 140 };

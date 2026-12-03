@@ -13,7 +13,7 @@ const main = async ({ pg, st, shot, log, wait, errs }) => {
   for (let guard = 0; guard < 80; guard++) {
     const s = await A('({ part: M.part, leaf: M.leaf, j: M.j, done: M.done, J: M.join && M.join() ? { y: M.join().y, h: M.join().h, ch: M.join().ch } : null, peg: M.peg && M.peg() ? { ...M.peg() } : null, loose: M.cur() ? M.cur().loose : null, fixing: M.cur() ? M.cur().fixing : null, fixOut: M.cur() ? M.cur().fixOut : null, stump: M.cur() && M.cur().batten ? M.cur().batten.stump : null })');
     if (!s || s.done) break;
-    log('step', s.part, s.leaf, s.j, s.J ? JSON.stringify(s.J) : '');
+    if (process.env.SHOTS && s.part !== globalThis.__shotP) { globalThis.__shotP = s.part; await wait(900); await shot(String(s.part).replace(/\W/g, '_')); } log('step', s.part, s.leaf, s.j, s.J ? JSON.stringify(s.J) : '');
     if (s.part === 'join') {
       const up = (-s.J.h - s.J.y) / 0.5; const a = { x: W * 0.25, y: H * 0.62 };
       await path([a, { x: a.x, y: a.y - up }]);
@@ -53,7 +53,7 @@ module.exports.floor = async ({ pg, st, shot, log, wait }) => {
   const W = await A('A.W'), H = await A('A.H'); await shot('floor0');
   for (let g = 0; g < 60; g++) {
     const s = await A('({ part: M.part, done: M.done, b: M.floor.b, beam: M.beam(), board: M.board(), faults: M.floor.faults, fixed: M.floor.fixed })');
-    if (!s || s.done) break; log('step', s.part, s.b);
+    if (!s || s.done) break; if (process.env.SHOTS && s.part !== globalThis.__shotP) { globalThis.__shotP = s.part; await wait(900); await shot(String(s.part).replace(/\W/g, '_')); } log('step', s.part, s.b);
     if (s.part === 'beam' || (s.part === 'board' && !s.board.in)) {
       const it = s.part === 'beam' ? s.beam : s.board, e0 = s.part === 'beam' ? it.e0 : it.h, up = (-e0 - it.y) / 0.5, a = { x: W * 0.25, y: H * 0.6 };
       await path([a, { x: a.x, y: a.y - up }], 6); await tap(await A('A.bot.right()')); continue;

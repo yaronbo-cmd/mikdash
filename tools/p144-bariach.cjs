@@ -13,7 +13,7 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
   for (let guard = 0; guard < 80; guard++) {
     const s = await A('({ part: M.part, done: M.done, box: M.box, bolt: M.bolt, ajar: M.ajar, plate: M.plate, sh: M.sh, pegs: M.pegs, set: M.set, n: M.n, key: M.key, seq: M.seq, slab: M.slab, step: M.part === "tlock" ? M.tlockStep() : M.part === "open" ? M.openStep() : null })');
     if (!s || s.done) break;
-    log('step', s.part, s.step || '', JSON.stringify(s.pegs));
+    if (process.env.SHOTS && s.part !== globalThis.__shotP) { globalThis.__shotP = s.part; await wait(900); await shot(String(s.part).replace(/\W/g, '_')); } log('step', s.part, s.step || '', JSON.stringify(s.pegs));
     if (s.part === 'box') { const a = { x: W * 0.25, y: H * 0.45 }; await path([a, { x: a.x, y: a.y - s.box.y }], 8); await tap(await A('A.bot.right()')); continue; }
     if (s.part === 'head') { const a = { x: W * 0.25, y: H * 0.8 }; await path([a, { x: a.x, y: a.y - 130 }], 8); continue; }
     if (s.part === 'slide') {

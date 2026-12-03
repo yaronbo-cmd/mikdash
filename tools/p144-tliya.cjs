@@ -40,7 +40,7 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
       }
       if (s.part === 'wtune') { await tap(await A('A.bot.right()')); continue; }
       if (!s.still) { await wait(500); continue; }
-      if (s.th < 0.05) { const e = await A('A.bot.edgeAt(0.02)'), e2 = await A('A.bot.edgeAt(0.6)'); log('open by edge', JSON.stringify(e), JSON.stringify(e2)); await path([e, e2], 8); await wait(600); continue; }
+      if (s.th < 0.05) { const e = await A(`A.bot.edge(${s.leaf})`), e2 = { x: e.x, y: e.y + 70 }; log('open by edge', JSON.stringify(e), JSON.stringify(e2)); await path([e, e2], 8); await wait(600); continue; }
       // the push: as a child learns it — from a middle pull, longer after a push that stopped short (the windows move with the tilt)
       const short = await A('M.cur().short | 0'); const dp = Math.min(150, 30 + 14 * short);
       const R = await A('A.bot.right()'); const a = { x: R.x - 20, y: R.y - 140 };

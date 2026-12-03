@@ -29,6 +29,7 @@ export const TLIYA_ACT = {
     const LF = () => (M ? M.cur() : null);
     const pivotScr = (A, i) => { const P = pivotOf(gk, i); return S(A, { x: P.x, y: FLOOR + 0.2, z: P.z }); };
     /** the loupe: in the middle; while the leaf swings, on the side away from its free edge (the edge is what the left hand holds) */
+    const HOLD_DP = 110;   // dp of thumb travel per radian of the leaf held by its edge
     const lp = (A) => { const p = M && M.part; if (Q && (p === 'swing' || p === 'wtune' || p === 'wtest' || p === 'wicket' || p === 'band')) { const e = edgeScr(A, M.leaf); return loupeAt(A, e.x > A.W / 2 ? -1 : 1); } return loupeAt(A, 0); };
     const edgeScr = (A, i) => S(A, onLeaf(A.T, Q.leaves[i], LEAF_W - 0.4, 9, 0));
     const def = {
@@ -103,7 +104,7 @@ export const TLIYA_ACT = {
         if (f.role === 'slide') M.slide(f.data.s0 + (f.x - f.x0) * TL.mmPerDp);
         else if (f.role === 'lift') M.lift(Math.max(0, f.y - f.y0));
         else if (f.role === 'lower') { const k = f.data.base + Math.max(0, f.y0 - f.y); if (k > lowBase) { lowBase = k; M.lower(lowBase); } }
-        else if (f.role === 'hold') { const th = thetaAt(A, f); if (th != null) M.hold(th); }
+        else if (f.role === 'hold') M.hold(Math.max(0, Math.min(SW.MAX, f.data.th0 + (f.y - f.y0) / HOLD_DP)));   // (the leaf comes toward the camera: the thumb pulls it down the screen)
       },
       up(f, A) {
         if (f.role === 'lift') { if (M.part === 'lift') { M.liftLet(); A.hint = 'המנוף חזר: מושכים עד הסוף, עד שהוא נתפס'; } }
@@ -186,7 +187,7 @@ export const TLIYA_ACT = {
       const P = lp(A), R = rightBtn(A);
       if (M.part === 'wtune' && near(f, wickPt(A), 44) && !A.has('hammer')) { M.wTuned(); A.snd('wood'); return 'tap'; }
       for (let w = 0; w < 3; w++) if (near(f, wedgePt(A, w), 26)) { wSel = w; A.snd('tap'); return 'tap'; }
-      if (near(f, edgeScr(A, M.leaf), 70)) { const th = thetaAt(A, f); if (th != null) M.hold(th); return 'hold'; }
+      if (near(f, edgeScr(A, M.leaf), 70)) { const S0 = M.sw(); f.data = { th0: S0 ? S0.th : 0 }; M.hold(f.data.th0); return 'hold'; }
       if (Math.hypot(f.x - P.x, f.y - P.y) < P.R + 40 && M.part !== 'wtest') return 'hammer';
       if (isLeft(f, A)) return null;
       return M.part === 'wtune' ? 'hammer' : 'push';

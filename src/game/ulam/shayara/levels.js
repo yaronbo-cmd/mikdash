@@ -38,7 +38,33 @@ export const TABLE = [
 ];
 
 // ── CAL (written by tools/p148-shayara-calibrate.mjs --write) ──
-export const CAL = [];
+// 60 seeds a setting; ok = the ok bar is met, band = the perfect rate is inside its band (false = reported, §4.8)
+export const CAL = [
+  {n: 1, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.96, seeds: 100}, ok: true, band: false},
+  {n: 2, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.93, seeds: 100}, ok: true, band: false},
+  {n: 3, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 0.98, perfProf: "mid", perfect: 0.89, seeds: 100}, ok: true, band: false},
+  {n: 4, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.89, seeds: 100}, ok: true, band: false},
+  {n: 5, h: null, see: 6, bossSee: 6, rates: {okProf: "begin", ok: 0.93, perfProf: "mid", perfect: 0.66, seeds: 100}, ok: true, band: false},
+  {n: 6, h: null, see: 7, bossSee: 6, rates: {okProf: "begin", ok: 0.85, perfProf: "mid", perfect: 0.54, seeds: 100}, ok: true, band: true},
+  {n: 7, h: null, see: 9, bossSee: 6, rates: {okProf: "begin", ok: 0.91, perfProf: "mid", perfect: 0.76, seeds: 100}, ok: true, band: false},
+  {n: 8, h: null, see: 9, bossSee: 6, rates: {okProf: "begin", ok: 0.91, perfProf: "mid", perfect: 0.79, seeds: 100}, ok: true, band: false},
+  {n: 9, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.817, perfProf: "mid", perfect: 0.35, seeds: 60}, ok: true, band: true},
+  {n: 10, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.767, perfProf: "mid", perfect: 0.233, seeds: 60}, ok: true, band: false},
+  {n: 11, h: 0.8, see: 7, bossSee: 6, rates: {okProf: "mid", ok: 0.05, perfProf: "mid", perfect: 0, seeds: 100}, ok: false, band: false},
+  {n: 12, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.783, perfProf: "mid", perfect: 0.25, seeds: 60}, ok: true, band: true},
+  {n: 13, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.833, perfProf: "mid", perfect: 0.4, seeds: 60}, ok: true, band: false},
+  {n: 14, h: 0.84, see: 7, bossSee: 6, rates: {okProf: "mid", ok: 0.06, perfProf: "mid", perfect: 0, seeds: 100}, ok: false, band: false},
+  {n: 15, h: 0.75, see: 7, bossSee: 6, rates: {okProf: "mid", ok: 0, perfProf: "mid", perfect: 0, seeds: 100}, ok: false, band: false},
+  {n: 16, h: 0.86, see: 7, bossSee: 6, rates: {okProf: "mid", ok: 0.02, perfProf: "mid", perfect: 0.01, seeds: 100}, ok: false, band: false},
+  {n: 17, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.783, perfProf: "pro", perfect: 0.25, seeds: 60}, ok: true, band: true},
+  {n: 18, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.733, perfProf: "pro", perfect: 0.333, seeds: 60}, ok: true, band: false},
+  {n: 19, h: 0.75, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.06, perfProf: "pro", perfect: 0.02, seeds: 100}, ok: false, band: false},
+  {n: 20, h: 0.725, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.11, perfProf: "pro", perfect: 0.02, seeds: 100}, ok: false, band: false},
+  {n: 21, h: 0.9, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0, perfProf: "pro", perfect: 0, seeds: 100}, ok: false, band: false},
+  {n: 22, h: 0.81, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.07, perfProf: "pro", perfect: 0.05, seeds: 100}, ok: false, band: true},
+  {n: 23, h: 0.92, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.01, perfProf: "pro", perfect: 0, seeds: 100}, ok: false, band: false},
+  {n: 24, h: 0.93, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.01, perfProf: "pro", perfect: 0.01, seeds: 100}, ok: false, band: false},
+];
 // ── /CAL ──
 
 export const NAMES = ['הצרורות הראשונים', 'דיונות זהב', 'בין האוהלים', 'נווה המדבר', 'השיירה הגדולה עוברת', 'נאדות המים', 'דרך הבשמים', 'שיירות רבות',

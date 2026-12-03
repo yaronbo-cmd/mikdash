@@ -8,6 +8,8 @@ module.exports = async ({ pg, st, shot, log, wait, errs, unmodal }) => {
   for (let i = 0; i < 60; i++) { const did = await pg.evaluate(() => { const q = (s) => document.querySelector(s); const b = q('.b41-cer [data-a="skip"]') || q('.b41-sum [data-a="home"]'); if (b) { b.click(); return b.dataset.a; } return null; }); if (did === 'home') break; await wait(700); }
   await wait(1500); await pg.evaluate(() => window.__T.game.base141.ui.closeHome()); await wait(2000);
   log('flags', JSON.stringify(await pg.evaluate(() => window.__N150.flags.list.filter((f) => f.show).map((f) => f.id + ':' + f.state))));
+  await pg.evaluate(() => window.__N150.flags.domino(new Map(window.__N150.flags.list.map((f) => [f.id, f.state === 'ready' ? 'free' : f.state])))); await wait(900); await shot('domino');
+  log('domino', await pg.evaluate(() => [...document.querySelectorAll('.n150-dom div')].map((d) => d.textContent).join(' | ')));
   await pg.evaluate(() => window.__T.game.h109.X.hero.setPos(-240, 296, 0)); await wait(3500); await shot('walk-edge-chips');
   await pg.evaluate(() => window.__T.game.h109._hold([-262, -22, 306], [-291, -40, 334])); await wait(2500); await shot('flags-sw');
   await pg.evaluate(() => window.__T.game.h109._hold([66, -20, -410], [59, -30, -430])); await wait(2500); await shot('flag-quarry-ready');

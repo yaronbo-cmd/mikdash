@@ -12,6 +12,9 @@ import { STATES } from './model.js';
 import { shownGround } from '../h139/act3d.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// ── round 1 of rule 67 (ChatGPT + Gemini): the button and the edge chip say the ACTION, not only the place ──
+export const VERB = Object.freeze({ bkia: 'צא לבקוע אבן', hovala: 'צא להביא אבן', choma: 'צא לבנות נדבך', miluy: 'צא למלא את העמק' });
+export const SHORT = Object.freeze({ bkia: 'בקע אבן', hovala: 'הבא אבן', choma: 'בנה נדבך', miluy: 'מלא' });
 const POLE = 11, CW = 5.2, CH = 3.2, SEG = [10, 5];
 
 const CSS = `
@@ -40,7 +43,14 @@ const CSS = `
 .n150-why button{font:900 17px Heebo,system-ui;border:3px solid #1B1340;border-radius:14px;box-shadow:0 4px 0 #1B1340;min-height:50px;padding:0 16px;cursor:pointer;color:#1B1340;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
 .n150-why button:active{transform:translateY(2px) scale(.94)}
 .n150-why .y{background:linear-gradient(#FFE266,#FFB21C)}.n150-why .w{background:linear-gradient(#fff,#DCE6F7)}
-@media (prefers-reduced-motion:reduce){.n150-chip.ready{animation:none}}
+.n150-why li.first{background:rgba(255,162,58,.28);border:2.5px solid #FFA23A;font-size:16px;flex-wrap:wrap}.n150-why li.first small{flex-basis:100%;margin:2px 34px 0 0;font-size:13px;opacity:1}
+.n150-why .more{font-weight:700;font-size:12.5px;opacity:.8;text-align:center;margin:-4px 0 6px}
+.n150-chip.edge .act{font-weight:900;background:rgba(255,255,255,.55);border-radius:8px;padding:0 6px}
+.n150-dom{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:41;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;direction:rtl;font-family:Heebo,system-ui,sans-serif}
+.n150-dom div{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:16px;border:3px solid #1B1340;box-shadow:0 4px 0 #1B1340;font:900 17px Heebo,system-ui;white-space:nowrap;animation:n150dom 2.6s ease-out forwards}
+.n150-dom div i{font-style:normal;font-size:20px}
+@keyframes n150dom{0%{transform:scale(.4);opacity:0}12%{transform:scale(1.12);opacity:1}20%{transform:scale(1)}85%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.n150-chip.ready{animation:none}.n150-dom div{animation-duration:3.2s}}
 `;
 
 export function createFlags(o = {}) {
@@ -125,7 +135,25 @@ export function createFlags(o = {}) {
       a.needsUpdate = true;
       if (O.ring.visible) { const k = 0.35 + 0.25 * Math.sin(t * 4); O.ring.material.opacity = k; O.ring.scale.setScalar(1 + 0.08 * Math.sin(t * 4)); }
     }
+    // ── round 1 (both tools' "one thing": the domino of the hill) ── back from a minigame, every site that my work woke (became ready or
+    // was sealed) answers in turn: its flag jumps, and a line pops at the top — "✋ המילוי · דרום: אפשר לעבוד!". No camera cut, no card.
+    if (ph !== 'walk') { if (!snap) snap = new Map(list.map((f) => [f.id, f.state])); domAt = 0; }
+    else if (snap && !(o.hidden && o.hidden())) { if (!domAt) domAt = t + 0.7; else if (t >= domAt) { const sn = snap; snap = null; domAt = 0; domino(sn); } }
+    for (const O of objs.values()) if (O.pop > 0) { O.pop = Math.max(0, O.pop - dt * 1.4); const k = 1 + 0.45 * Math.sin(O.pop * Math.PI * 3) * O.pop; O.g.scale.setScalar(k); if (!O.pop) O.g.scale.setScalar(1); }
     chips(X0, ph);
+  }
+  let snap = null, domAt = 0, dom = null;
+  function domino(sn) {
+    const woke = list.filter((f) => sn.has(f.id) && sn.get(f.id) !== f.state && (f.state === 'ready' || f.state === 'seal')).slice(0, 3);
+    if (!woke.length) return;
+    css(); if (!dom || !dom.parentNode) { dom = document.createElement('div'); dom.className = 'n150-dom'; document.body.appendChild(dom); }
+    woke.forEach((f, i) => setTimeout(() => {
+      const S = STATES[f.state] || STATES.free, O = objs.get(f.id); if (O) O.pop = 1;
+      const d = document.createElement('div'); d.style.background = S.c; d.style.color = S.ink;
+      d.innerHTML = `<i>${S.ico}</i>${esc(f.name)}: ${f.state === 'seal' ? 'הושלם!' : 'אפשר לעבוד!'}`;
+      dom.appendChild(d); setTimeout(() => d.remove(), 3300);
+      snd(f.state === 'seal' ? 'seal' : 'starPop', { level: 2 });
+    }, i * 650));
   }
   function refresh(X0) {
     try { list = o.flags ? o.flags() || [] : []; } catch (e) { list = []; }
@@ -150,7 +178,8 @@ export function createFlags(o = {}) {
       P.set(f.x, O.g.position.y + top, f.z); const d = P.distanceTo(cp); if (d > far) continue;
       P.project(cam);
       const inside = P.z < 1 && P.x >= -1.02 && P.x <= 1.02 && P.y >= -1.02 && P.y <= 1.4;
-      if (inside) { vis.push({ f, d, sx: (P.x * 0.5 + 0.5) * W, sy: (-P.y * 0.5 + 0.5) * H, edge: 0 }); continue; }
+      // (round 1: on the frame only the flags that want him get a chip — ready, lacking, his own; the quiet ones only on the map)
+      if (inside) { if (ov || f.state === 'ready' || f.state === 'lack' || f.state === 'me') vis.push({ f, d, sx: (P.x * 0.5 + 0.5) * W, sy: (-P.y * 0.5 + 0.5) * H, edge: 0 }); continue; }
       // (off the frame but near, and it wants him — ready or lacking: its chip waits at the frame's edge, pointing the way, so a lack is
       //  seen within 5 s (§3.12); the free and the sealed stay quiet)
       if (ov || d > edgeFar || !(f.state === 'ready' || f.state === 'lack')) continue;
@@ -158,11 +187,14 @@ export function createFlags(o = {}) {
       const k = Math.max(Math.abs(x) / 0.86, Math.abs(y) / 0.78, 1); x /= k; y /= k;
       vis.push({ f, d: d + 1000, sx: (x * 0.5 + 0.5) * W, sy: (-y * 0.5 + 0.5) * H, edge: P.x < 0 || (P.z > 1 && P.x > 0) ? -1 : 1 });
     }
-    vis.sort((a, b) => a.d - b.d); vis.length = Math.min(vis.length, ov ? 10 : 5);
+    vis.sort((a, b) => a.d - b.d);
+    // (round 1: ONE edge chip — the most important next site: a ready one before a lacking one, the nearer first)
+    { let best = null; for (const q of vis) if (q.edge && (!best || (q.f.state === 'ready') > (best.f.state === 'ready'))) best = q; for (let i = vis.length - 1; i >= 0; i--) if (vis[i].edge && vis[i] !== best) vis.splice(i, 1); }
+    vis.length = Math.min(vis.length, ov ? 10 : 4);
     const key = vis.map((q) => q.f.id + q.f.state + q.edge).join('|');
     if (key !== lastKey) {
       lastKey = key;
-      layer.innerHTML = vis.map((q) => { const S = STATES[q.f.state] || STATES.free; const arrow = q.edge ? `<b class="ar">${q.edge < 0 ? '◀' : '▶'}</b>` : ''; return `<button class="n150-chip ${q.f.state}${q.edge ? ' edge' : ''}" data-f="${esc(q.f.id)}" style="background:${S.c};color:${S.ink}" aria-label="${esc(q.f.name)}: ${esc(S.n)}">${q.edge > 0 ? '' : arrow}<i>${S.ico}</i><span>${esc(q.f.name)}</span><small>· ${esc(S.n)}</small>${q.edge > 0 ? arrow : ''}</button>`; }).join('');
+      layer.innerHTML = vis.map((q) => { const S = STATES[q.f.state] || STATES.free; const arrow = q.edge ? `<b class="ar">${q.edge < 0 ? '◀' : '▶'}</b>` : ''; return `<button class="n150-chip ${q.f.state}${q.edge ? ' edge' : ''}" data-f="${esc(q.f.id)}" style="background:${S.c};color:${S.ink}" aria-label="${esc(q.f.name)}: ${esc(S.n)}">${q.edge > 0 ? '' : arrow}<i>${S.ico}</i><span>${esc(q.f.name)}</span>${q.edge && q.f.fix && SHORT[q.f.fix.k] ? `<span class="act">${esc(SHORT[q.f.fix.k])}</span>` : `<small>· ${esc(S.n)}</small>`}${q.edge > 0 ? arrow : ''}</button>`; }).join('');
     }
     const els = layer.children;
     // (on the frame: over its flag; at the edge: hugging the side it points to, in the middle band — clear of the top bar, the stick and
@@ -194,15 +226,18 @@ export function createFlags(o = {}) {
     if (!why) return;
     const key = JSON.stringify([f.state, f.label, f.conds, f.fix]); if (why._key === key) return; why._key = key;   // (re-drawn only when it changed: the pop plays once)
     const S = STATES[f.state] || STATES.free, q = f.state === 'seal' ? 'האתר הושלם' : f.stuck ? 'למה זה תקוע?' : f.state === 'ready' ? 'מוכן לעבודה' : 'מה קורה כאן?';
-    const goTxt = f.fix ? (f.fix.k === f.go && f.state === 'ready' ? 'רד לעבודה' : `רד לעבודה: ${f.fix.n}`) : '';
+    const goTxt = f.fix ? (f.state === 'ready' ? `רד לעבודה: ${f.title}` : VERB[f.fix.k] || `רד לעבודה: ${f.fix.n}`) : '';
+    // (round 1: the FIRST blocker of the chain stands out, with who frees it; the later ones wait — one problem at a time)
+    const first = f.conds.find((c) => !c.ok && !c.info), more = f.conds.filter((c) => !c.ok && !c.info).length - 1;
+    const rows = f.conds.filter((c) => c.ok || c.info || c === first);
     why.innerHTML = `<div><h3>${esc(f.name)} <span class="n150-st" style="background:${S.c};color:${S.ink}">${S.ico} ${esc(S.n)}</span></h3>
       <div class="lbl">${esc(q)}${f.label ? ` · ${esc(f.label)}` : ''}</div>
-      <ul>${f.conds.map((c) => `<li class="${c.info ? 'info' : c.ok ? 'ok' : 'no'}"><b>${c.info ? 'i' : c.ok ? '✓' : '✗'}</b><span>${esc(c.txt)}</span>${!c.ok && c.fixN ? `<small>מי משחרר? ${esc(c.fixN)}</small>` : ''}</li>`).join('')}</ul>
+      <ul>${rows.map((c) => `<li class="${c.info ? 'info' : c.ok ? 'ok' : 'no first'}"><b>${c.info ? 'i' : c.ok ? '✓' : '✗'}</b><span>${esc(c.txt)}</span>${!c.ok && c.fixN ? `<small>מי משחרר? ${esc(c.fixN)}</small>` : ''}</li>`).join('')}</ul>${more > 0 ? `<div class="more">ואחרי זה עוד ${more === 1 ? 'דבר אחד' : more + ' דברים'}</div>` : ''}
       <div class="row">${goTxt ? `<button class="y" data-a="go">${esc(goTxt)}</button>` : ''}<button class="w" data-a="x">${goTxt ? 'לא עכשיו' : 'סגור'}</button></div></div>`;
   }
   function closeWhy(quick) { if (!why) return; const w = why; why = null; if (quick) { w.remove(); return; } w.style.transition = 'opacity .15s'; w.style.opacity = '0'; setTimeout(() => w.remove(), 160); }
 
   function start() { if (!raf) raf = requestAnimationFrame(frame); }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (layer) layer.style.display = 'none'; }
-  return { start, stop, openWhy, closeWhy, get list() { return list; }, objs, get group() { return G; } };
+  return { start, stop, openWhy, closeWhy, domino, get list() { return list; }, objs, get group() { return G; } };
 }

@@ -117,12 +117,12 @@ export function createScreens(o) {
       if (D) members.push(...DEMO_FRIENDS);
       body.innerHTML = `<div class="n150-club"><span class="n150-badge">⛰️</span><div><h3 class="b41-t">${esc(hill())}${D ? '<span class="n150-demo">הדגמה</span>' : ''}</h3><small>${D ? 'הר משותף · 6 מתוך 10' : 'הר אישי · נשמר תמיד, גם בלי רשת'}</small><small>${esc(P().stageName || '')}</small></div>
         <div class="n150-stats"><div><b>${w ? w.n : 0}</b>השבוע</div><div><b>${c.hands + c.supply}</b>נבנה בסך הכול</div><div><b>${members.length}/10</b>חברים</div></div></div>
-        ${goalHtml()}${tabs([['members', 'חברים'], ['give', 'תרומות'], ['class', 'הכיתה']], tab)}<div class="n150-tb"></div>`;
+        ${goalHtml()}${tabs(D ? [['members', 'חברים'], ['give', 'תרומות'], ['class', 'הכיתה']] : [['members', 'חברים'], ['give', 'התרומות שלי']], tab)}<div class="n150-tb"></div>`;
       const tb = body.querySelector('.n150-tb');
       if (tab === 'members') {
         const rows = members.map((m) => ({ av: m.av, n: m.n + (m.me ? ' (אני)' : ''), sub: `${m.role} · ${m.doing}`, val: m.val, me: m.me }));
-        if (!D) for (let i = 0; i < 3; i++) rows.push({ av: '➕', n: 'מקום פנוי', sub: 'הזמנת חבר נפתחת עם ההר המשותף', ghost: true, a: 'invite' });
-        tb.innerHTML = table(rows) + (D ? '' : `<div class="b41-note" style="margin-top:10px">עד 10 ילדים בונים את אותו הר, וכל אחד מקבל את מה שעשה. בשביל זה צריך חשבון הורה ושרת, והם עוד לא מחוברים. עד אז ההר האישי שלכם נשמר, וכל מה שבניתם בו יעלה איתכם כ"מורשת ההר".</div>`);
+        // (round 1: no empty seats on show — one honest line instead; the invite answers from it)
+        tb.innerHTML = table(rows) + (D ? '' : `<button class="b41-note" data-a="invite" style="margin-top:10px;width:100%;text-align:right;cursor:pointer">⛰️ <b>ההר שלכם.</b> הר משותף עם חברים ייפתח עם חשבון הורה, וכל מה שבניתם כאן יעלה איתכם.</button>`);
       } else if (tab === 'give') {
         const rows = [
           { av: '✋', n: 'ידיים', sub: 'סלעים שנבקעו, נדבכים, מילוי והידוק', val: c.hands, me: true },
@@ -157,10 +157,11 @@ export function createScreens(o) {
 
   /* ───────── דירוגים (☰) ───────── */
   function drawRank(s, body, map) {
-    let tab = 'league';
+    // (round 1: without a server the league and the class have no real rows — they show only on the review sample; my records first)
+    let tab = demo() ? 'league' : 'rec';
     const draw = () => {
       const D = demo(), w = N.week(), c = N.contrib();
-      body.innerHTML = tabs([['league', 'ליגת ההרים'], ['class', 'הכיתה'], ['nat', 'ארצי'], ['rec', 'השיאים שלי']], tab) + '<div class="n150-rb"></div>';
+      body.innerHTML = tabs(D ? [['league', 'ליגת ההרים'], ['class', 'הכיתה'], ['nat', 'ארצי'], ['rec', 'השיאים שלי']] : [['rec', 'השיאים שלי'], ['nat', 'כל הילדים בונים']], tab) + '<div class="n150-rb"></div>';
       const rb = body.querySelector('.n150-rb');
       if (tab === 'league') {
         if (D) { const rows = DEMO_LEAGUE.map((x, i) => ({ rk: i + 1, av: x.av, n: x.n, sub: `${x.m} תורמים · ממוצע לתורם`, val: x.v, me: !!x.me })); rb.innerHTML = `<div class="b41-note" style="margin-bottom:8px">ליגה שבועית בין צוותים בגודל ובפעילות דומים. ממוצע של מי שתרם השבוע, עם תקרה אישית. מי שלא שיחק לא מוריד את הממוצע.<span class="n150-demo">הדגמה</span></div>` + table(rows, { slide: true }); return; }
@@ -189,17 +190,19 @@ export function createScreens(o) {
     const rows = N.kamut(M, b), mats = N.mats(M, b);
     if (!rows.length) { body.innerHTML = `<div class="b41-note">כתב הכמויות נפתח בשלב 0. גשו ללוח הכמויות בחצר ההכנות.</div>`; return; }
     const z = (v, cls = '') => `<td class="${v ? cls : 'zero'}">${v}</td>`;
-    body.innerHTML = `<div class="n150-mats">${mats.map((m) => `<div class="${m.on ? '' : 'off'}"><span class="e">${m.ico}</span>${esc(m.n)}: ${m.on ? `<b>${m.free}</b> במחסן${m.alloc ? ` · ${m.alloc} ליד החומות` : ''}${m.way ? ' · 1 בדרך' : ''}` : 'עוד לא בשלב הזה'}</div>`).join('')}</div>
-      <table class="n150-kt"><thead><tr><th style="text-align:right">מה בונים</th><th>נדרש</th><th>במחסן</th><th>מוקצה</th><th>בדרך</th><th>נבנה</th><th>חסר</th><th></th></tr></thead><tbody>
-      ${rows.map((r) => { const done = r.built >= r.need, act = !r.open ? '' : done ? '✓' : actFor(r); return `<tr class="${done ? 'done' : !r.open ? 'shut' : ''}"><td>${esc(r.n)}</td>${z(r.need)}${z(r.free)}${z(r.alloc)}${z(r.way)}${z(r.built)}${z(r.lack, 'lack')}<td>${act}</td></tr>`; }).join('')}
-      </tbody></table><div class="b41-note" style="margin-top:8px">נדרש = נבנה + מוקצה + בדרך + חסר. "במחסן" = אבנים בחצר המחצבה, לכל החומות יחד. נגיעה בכפתור מובילה לעבודה.</div>`;
+    body.innerHTML = `<div class="n150-mats">${mats.filter((m) => m.on).map((m) => `<div><span class="e">${m.ico}</span>${esc(m.n)}: <b>${m.free}</b> במחסן${m.alloc ? ` · ${m.alloc} ליד החומות` : ''}${m.way ? ' · 1 בדרך' : ''}</div>`).join('')}${mats.some((m) => !m.on) ? `<div class="off">${mats.filter((m) => !m.on).map((m) => m.ico).join(' ')} יגיעו בהמשך</div>` : ''}</div>
+      <table class="n150-kt"><thead><tr><th style="text-align:right">מה בונים</th><th>צריך</th><th>יש לנו</th><th>נבנה</th><th></th></tr></thead><tbody>
+      ${rows.map((r) => { const done = r.built >= r.need, act = !r.open ? '' : done ? '✓' : actFor(r), have = (r.free | 0) + (r.alloc | 0) + (r.way | 0);
+        const sub = done ? 'הושלם' : !r.open ? 'נפתח בהמשך' : [r.lack ? `חסרים ${r.lack}` : '', r.alloc ? `${r.alloc} ליד האתר` : '', r.way ? `${r.way} בדרך` : ''].filter(Boolean).join(' · ');
+        return `<tr class="${done ? 'done' : !r.open ? 'shut' : ''}"><td>${esc(r.n)}${sub ? `<small style="display:block;font-size:11.5px;opacity:.85;${r.lack && !done ? 'color:#FFCF33' : ''}">${esc(sub)}</small>` : ''}</td>${z(r.need)}${z(have)}${z(r.built)}<td>${act}</td></tr>`; }).join('')}
+      </tbody></table><div class="b41-note" style="margin-top:8px">"יש לנו" = אבנים במחסן, ליד האתר ובדרך. כפתור אחד בכל שורה מוביל לעבודה שמקדמת אותה.</div>`;
     map.take = (k) => { const [id, kk] = String(k).split('|'); goFix({ k: kk, prefer: id.split(':')[0] }); };
     map.why = (k) => { K.H.persist(); try { ext.kit.home() && (document.querySelector('.b41-homeL') ? null : null); } catch (e) { /* */ } why(k); };
   }
   function actFor(r) {
     const f = (flagsOf() || []).find((q) => q.id === r.id); if (!f) return '';
     if (f.state === 'ready') return `<button class="b41-btn y" data-a="take" data-k="${r.id}|${r.k}">קח משימה</button>`;
-    if (f.state === 'lack' && f.fix) return `<button class="b41-btn w" data-a="why" data-k="${r.id}">${f.fix.k === 'hovala' ? 'הבא אבן' : 'למה תקוע?'}</button>`;
+    if (f.state === 'lack' && f.fix) return `<button class="b41-btn w" data-a="take" data-k="${r.id}|${f.fix.k}">${({ hovala: 'הבא אבן', bkia: 'בקע אבן', choma: 'בנה נדבך' })[f.fix.k] || 'מה חסר?'}</button>`;
     return '';
   }
 
@@ -208,7 +211,7 @@ export function createScreens(o) {
     const w = N.week(), rc = N.rcBox(), ad = N.adar();
     let h = '<div class="n150-hb">';
     if (w) { const nx = w.next, due = w.due.length; h += `<button class="b41-btn n150-wk" data-a="x150" data-k="goal"><small>יעד השבוע של ההר${due ? ' · תיבה מחכה!' : ''}</small><b class="b41-t">🎁 ${w.n} מתוך ${nx ? nx.at : w.top}</b><span class="n150-wkbar"><i style="width:${Math.min(100, (w.n / w.top) * 100)}%"></i>${w.tiers.map((T) => `<u class="${T.paid ? 'on' : T.reached ? 'on due' : ''}" style="right:${(T.at / w.top) * 100}%">${T.paid ? '✓' : ''}</u>`).join('')}</span></button>`; }
-    if (rc) h += `<button class="b41-btn n150-chest${rc.isRC && !rc.paid ? ' due' : ''}" data-a="x150" data-k="rc"><span class="e">${rc.paid ? '✨' : '🎁'}</span>${rc.isRC ? (rc.paid ? 'נפתחה' : 'ראש חודש!') : `ר"ח ${esc(rc.month)}`}<small>${rc.isRC ? (rc.paid ? 'חודש טוב' : 'גע לפתוח') : `בעוד ${rc.days} ימים`}</small></button>`;
+    if (rc) h += `<button class="b41-btn n150-chest${rc.isRC && !rc.paid ? ' due' : ''}" data-a="x150" data-k="rc"><span class="e">${rc.paid ? '✨' : '🎁'}</span>${rc.isRC ? (rc.paid ? 'נפתחה' : 'ראש חודש!') : `ר"ח ${esc(rc.month)}`}<small>${rc.isRC ? (rc.paid ? 'חודש טוב' : 'גע לפתוח') : 'נפתחת בר"ח'}</small></button>`;
     if (ad && ad.on) h += `<button class="b41-btn n150-chest${ad.placed ? '' : ' due'}" data-a="x150" data-k="adar"><span class="e">🪙</span>מחצית השקל<small>${ad.placed ? 'בתיבת ההר ✓' : 'הניחו בתיבה'}</small></button>`;
     return h + '</div>';
   }
@@ -226,19 +229,32 @@ export function createScreens(o) {
       const a = N.adar(); if (!a || !a.on) return;
       if (a.placed) { toast(home, 'מחצית השקל שלכם כבר בתיבת ההר. "העשיר לא ירבה והדל לא ימעיט" (שמות ל, טו): כל ילד נותן בדיוק אותו דבר.'); return; }
       const r = N.placeShekel(); if (r.closed) { toast(home, 'בשבת ההר שובת. האסימון מחכה לכם'); return; }
-      persist(); K.snd('fanfare', { level: 3 }); K.buzz([20, 40, 30]); K.fireworks(home, 34);
+      persist(); await shekelRite(home);
       toast(home, 'הנחתם את מחצית השקל בתיבת ההר! אותו אסימון לכל ילד, בחינם, פעם בשנה באדר. (המחשה בהשראת שמות ל, יא–טו)'); K.refreshHome();
     }
+  }
+  /** round 1: the half shekel is a rite, bigger than a chest — the token waits over the hill's box; a touch drops it in, the box glows */
+  async function shekelRite(parent) {
+    const L = document.createElement('div'); L.className = 'n150-open';
+    L.innerHTML = `<div class="b41-t" style="font-size:22px">מחצית השקל</div><div class="box" role="button" style="font-size:64px;height:80px">🪙</div><div class="box" style="font-size:96px;cursor:default">🧰</div><div class="hint">גע באסימון כדי להניח אותו בתיבת ההר</div>`;
+    parent.appendChild(L); const [coin, box] = L.querySelectorAll('.box'), hint = L.querySelector('.hint');
+    await new Promise((res) => coin.addEventListener('click', res, { once: true }));
+    K.snd('coin', { level: 2 }); coin.style.transition = 'transform .55s cubic-bezier(.5,0,.8,.4),opacity .55s'; coin.style.transform = 'translateY(110px) scale(.5)'; coin.style.opacity = '0';
+    await new Promise((r) => setTimeout(r, 560));
+    box.style.filter = 'drop-shadow(0 0 28px #FFD24A)'; box.classList.add('sh'); K.snd('fanfare', { level: 3 }); K.buzz([20, 40, 30]); K.fireworks(L, 34);
+    hint.textContent = 'אותו אסימון לכל ילד. ההר כולו שותף.';
+    await new Promise((r) => setTimeout(r, 1600));
+    L.style.transition = 'opacity .25s'; L.style.opacity = '0'; setTimeout(() => L.remove(), 260);
   }
   /* ───────── the four materials in the top bar ───────── */
   function chips() {
     const ms = N.mats(site(), busy());
-    return ms.map((m) => `<div class="b41-res n150-m${m.on ? '' : ' off'}" data-r="m-${m.k}" data-ext="1" title="${esc(m.n)}"><span class="e">${m.ico}</span><span>${m.on ? fmt(m.free) : '–'}</span></div>`).join('');
+    return ms.filter((m) => m.on).map((m) => `<div class="b41-res n150-m${m.on ? '' : ' off'}" data-r="m-${m.k}" data-ext="1" title="${esc(m.n)}"><span class="e">${m.ico}</span><span>${m.on ? fmt(m.free) : '–'}</span></div>`).join('');
   }
   function explainMats(kind, parent) {
     const ms = N.mats(site(), busy());
     const d = document.createElement('div'); d.className = 'b41-dlg';
-    d.innerHTML = `<div><h3 class="b41-t">ארבעת החומרים</h3><div class="b41-why" style="text-align:right">${ms.map((m) => `<span>${m.ico} <b>${esc(m.n)}</b>: ${m.on ? `${m.free} במחסן${m.alloc ? `, ${m.alloc} ליד החומות` : ''}` : 'עוד לא'} · ${esc(m.why)}</span>`).join('')}<span>🧺 חומרי הבנייה שייכים להר ולא לכיס: ילד עם 0 דינר בונה הכול.</span></div><div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
+    d.innerHTML = `<div><h3 class="b41-t">חומרי ההר</h3><div class="b41-why" style="text-align:right">${ms.filter((m) => m.on).map((m) => `<span>${m.ico} <b>${esc(m.n)}</b>: ${m.on ? `${m.free} במחסן${m.alloc ? `, ${m.alloc} ליד החומות` : ''}` : 'עוד לא'} · ${esc(m.why)}</span>`).join('')}${ms.some((m) => !m.on) ? `<span>${ms.filter((m) => !m.on).map((m) => m.ico).join(' ')} <b>${ms.filter((m) => !m.on).map((m) => m.n).join(', ')}</b> יגיעו בשלבים הבאים.</span>` : ''}<span>🧺 חומרי הבנייה שייכים להר ולא לכיס: ילד עם 0 דינר בונה הכול.</span></div><div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
     parent.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-a="ok"]')) d.remove(); });
   }
 

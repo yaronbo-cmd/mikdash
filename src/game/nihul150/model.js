@@ -22,11 +22,11 @@ export const MATS = Object.freeze([
 ]);
 /** the five states of a flag (§3.2) + the seal; colours read from afar, no red "failed" anywhere */
 export const STATES = Object.freeze({
-  free: { n: 'פנוי', c: '#F4EEDC', ink: '#3A2A12', ico: '⚑' },
-  lack: { n: 'חסר חומר', c: '#FFA23A', ink: '#3A1E00', ico: '🪨' },
+  free: { n: 'ממתין', c: '#F4EEDC', ink: '#3A2A12', ico: '⚑' },
+  lack: { n: 'חסרה אבן', c: '#FFA23A', ink: '#3A1E00', ico: '🪨' },
   crew: { n: 'צוות בעבודה', c: '#B98A5A', ink: '#2A1800', ico: '👷' },
-  ready: { n: 'מוכן לידיים', c: '#5BD66A', ink: '#08320E', ico: '✋' },
-  me: { n: 'שחקן עובד', c: '#5BB8FF', ink: '#062A4A', ico: '⚒' },
+  ready: { n: 'אפשר לעבוד', c: '#5BD66A', ink: '#08320E', ico: '✋' },
+  me: { n: 'אתה כאן', c: '#5BB8FF', ink: '#062A4A', ico: '⚒' },
   seal: { n: 'הושלם', c: '#FFD24A', ink: '#3A2A00', ico: '✓' },
 });
 /** the weekly goal's tiers (המחשה, to calibrate on children: §15): units of physical building this week → dinars to everyone who built */
@@ -235,7 +235,7 @@ export function createNihul(o = {}) {
       if (crews[id]) f.state = f.state === 'me' ? 'me' : 'crew';
       // the work that frees it: the first ✗ with a fix, else its own work when it is ready
       const bad = f.conds.find((c) => !c.ok && c.fix);
-      f.fix = f.state === 'ready' ? { k: f.go, n: f.title, prefer: f.prefer } : bad ? { k: bad.fix, n: bad.fixN } : f.go && open && f.state !== 'seal' ? { k: f.go, n: f.title, prefer: f.prefer } : null;
+      f.fix = f.state === 'ready' ? { k: f.go, n: f.title, prefer: f.prefer } : bad ? { k: bad.fix, n: bad.fixN, prefer: r === 'w' ? 'sw' : r } : f.go && open && f.state !== 'seal' ? { k: f.go, n: f.title, prefer: f.prefer } : null;
       f.stuck = f.state === 'lack' || (f.state === 'free' && !open);
       f.label = label(r === 'w' ? 'sw' : r, M, act);
       out.push(f);

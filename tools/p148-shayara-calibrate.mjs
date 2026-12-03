@@ -1,12 +1,13 @@
 // ── p148 ── tools/p148-shayara-calibrate.mjs — the calibration of "שיירת הגמלים" (spec gal-3 §4.8, §4.11 יא).
-//   node tools/p148-shayara-calibrate.mjs [--seeds 200] [--from 1] [--to 24] [--workers N] [--write]
+//   node tools/p148-shayara-calibrate.mjs [--seeds 200] [--from 1] [--to 24] [--workers N] [--save rows.json] [--write]
 // The result is fixed (hearts), so the LEVEL is calibrated, not the bars:
 //   ok bar (win rate):  levels 1–8 85% on the beginner bot; 9–16 75% and 17–24 65% on the intermediate bot.
 //   perfect band:       groups 1–4 (levels 1–16) on the intermediate bot, groups 5–6 on the skilled bot:
 //                       [35–65] [30–55] [25–45] [15–35] [10–25] [5–15] %.
 //   9–24: below the ok bar → h −0.025 (not under 0.70), then R_see −1 (not under 5); perfect over the band → h +0.025 (up to
 //         0.95) only while ok stays over its bar; under the band → h −0.025. Six moves at most; ok wins over perfect (reported).
-//   5–8:  no hunters, so only R_see moves (the range a small caravan starts to flee at; the boss does not hunt before 9).
+//   5–8:  no hunters, so only R_see moves (the range a small caravan starts to flee at; the boss does not hunt before 9):
+//         −1 (not under 5) below the ok bar or under the band, +1 (up to 9) over the band while ok stays over its bar.
 //   1–4:  measured and reported only.
 //   A move is taken only while the bot with no noise still wins the level with 3 hearts and with 2 (§4.11 יא).
 // --write replaces the CAL block of src/game/ulam/shayara/levels.js. Everything is deterministic (bot seeds 1…N).
@@ -28,7 +29,7 @@ if (!isMainThread) {
 } else {
   const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
   const SEEDS = +arg('seeds', 200), FROM = +arg('from', 1), TO = +arg('to', 24), NW = +arg('workers', Math.max(1, cpus().length));
-  const WRITE = process.argv.includes('--write');
+  const WRITE = process.argv.includes('--write'), SAVE = arg('save', null);   // --save rows.json: keep the rows of a chunk (merged by level)
   const { TABLE } = await import(LEVELS_URL.href);
 
   const OK_BAR = (n) => (n <= 8 ? 0.85 : n <= 16 ? 0.75 : 0.65);
@@ -36,7 +37,7 @@ if (!isMainThread) {
   const BANDS = [[0.35, 0.65], [0.30, 0.55], [0.25, 0.45], [0.15, 0.35], [0.10, 0.25], [0.05, 0.15]];
   const BAND = (n) => BANDS[Math.ceil(n / 4) - 1];
   const PERF_PROF = (n) => (n <= 16 ? 'mid' : 'pro');
-  const H_MIN = 0.70, H_MAX = 0.95, H_STEP = 0.025, SEE_MIN = 5, MOVES = 6;
+  const H_MIN = 0.70, H_MAX = 0.95, H_STEP = 0.025, SEE_MIN = 5, SEE_MAX = 9, MOVES = 6;
   const r3 = (v) => Math.round(v * 1000) / 1000;
 
   // a pool of workers; a job = one play-out
@@ -80,23 +81,24 @@ if (!isMainThread) {
       for (let k = 0; k < MOVES; k++) {
         let next = null;
         if (m.okRate < bar) {
-          if (hunters && s.h > H_MIN + 1e-9) next = { ...s, h: r3(s.h - H_STEP) };
+          if (hunters && s.h > H_MIN + 1e-9) next = { ...s, h: r3(Math.max(H_MIN, s.h - H_STEP)) };
           else if (s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
-        } else if (hunters && m.perfRate > hi && s.h < H_MAX - 1e-9) next = { ...s, h: r3(s.h + H_STEP) };
-        else if (hunters && m.perfRate < lo && s.h > H_MIN + 1e-9) next = { ...s, h: r3(s.h - H_STEP) };
+        } else if (hunters && m.perfRate > hi && s.h < H_MAX - 1e-9) next = { ...s, h: r3(Math.min(H_MAX, s.h + H_STEP)) };
+        else if (hunters && m.perfRate < lo && s.h > H_MIN + 1e-9) next = { ...s, h: r3(Math.max(H_MIN, s.h - H_STEP)) };
         else if (!hunters && m.perfRate < lo && s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
+        else if (!hunters && m.perfRate > hi && s.see < SEE_MAX) next = { ...s, see: s.see + 1 };
         if (!next) break;
         if (!(await solvable(n, next))) { log.push(`${next.h ?? '-'}/${next.see}: not solvable`); break; }
         const m2 = await measure(n, next);
         log.push(`${next.h ?? '-'}/${next.see}: ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}`);
         // raising h must keep ok over its bar (ok wins over perfect)
-        if (next.h > (s.h ?? 0) && m2.okRate < bar) break;
+        if ((next.h > (s.h ?? 0) || next.see > s.see) && m2.okRate < bar) break;
         Object.assign(s, next); m = m2;
       }
     }
     const ok = m.okRate >= bar, band = m.perfRate >= lo && m.perfRate <= hi;
     const row = { n, h: s.h, see: s.see, bossSee: s.bossSee, rates: { okProf: OK_PROF(n), ok: r3(m.okRate), perfProf: PERF_PROF(n), perfect: r3(m.perfRate), seeds: SEEDS }, ok, band };
-    console.log(`level ${String(n).padStart(2)}  ok ${(m.okRate * 100).toFixed(1).padStart(5)}% (bar ${bar * 100}%, ${OK_PROF(n)})${ok ? '' : ' BELOW'}  perfect ${(m.perfRate * 100).toFixed(1).padStart(5)}% (band ${lo * 100}–${hi * 100}%, ${PERF_PROF(n)})${band ? '' : ' OUT'}  h ${s.h ?? '-'} see ${s.see}   [${log.join(' → ')}]`);
+    console.log(`level ${String(n).padStart(2)}  ok ${(m.okRate * 100).toFixed(1).padStart(5)}% (bar ${bar * 100}%, ${OK_PROF(n)})${ok ? '' : ' BELOW'}  perfect ${(m.perfRate * 100).toFixed(1).padStart(5)}% (band ${Math.round(lo * 100)}–${Math.round(hi * 100)}%, ${PERF_PROF(n)})${band ? '' : ' OUT'}  h ${s.h ?? '-'} see ${s.see}   [${log.join(' → ')}]`);
     return row;
   }
 
@@ -105,8 +107,14 @@ if (!isMainThread) {
   for (let n = FROM; n <= TO; n++) rows.push(await calibrate(n));
   for (const w of workers) w.terminate();
   console.log(`${rows.length} levels, ${SEEDS} seeds, ${((Date.now() - t0) / 1000).toFixed(0)} s; below the ok bar: ${rows.filter((r) => !r.ok).map((r) => r.n).join(', ') || 'none'}; out of the perfect band: ${rows.filter((r) => !r.band).map((r) => r.n).join(', ') || 'none'}`);
+  if (SAVE) {
+    let old = {}; try { old = JSON.parse(readFileSync(SAVE, 'utf8')); } catch (e) { /* a new file */ }
+    for (const r of rows) old[r.n] = r;
+    writeFileSync(SAVE, JSON.stringify(old));
+    rows.length = 0; for (let n = 1; n <= 24; n++) if (old[n]) rows.push(old[n]);
+  }
   if (WRITE) {
-    if (FROM !== 1 || TO !== 24) { console.error('--write needs all 24 levels'); process.exit(1); }
+    if (rows.length !== 24) { console.error('--write needs all 24 levels (run chunks with --save)'); process.exit(1); }
     const src = readFileSync(LEVELS_URL, 'utf8');
     const A = '// ── CAL (written by tools/p148-shayara-calibrate.mjs --write) ──', B = '// ── /CAL ──';
     const i = src.indexOf(A), j = src.indexOf(B);

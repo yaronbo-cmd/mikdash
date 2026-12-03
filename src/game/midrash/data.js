@@ -35,6 +35,10 @@ export function gamesOf(m, g, l) {
   if (g === 4 && (l <= 2 || (m && m.rank >= 5) || globalThis.__M147_ALL === true)) gs.push('bodek');
   return gs;
 }
+/** one round's size per game (same as tools/midrash-content.mjs ROUND; seder: one chain) — a smaller pool plays a SHORT round,
+ *  marked on its screen; its grade is a percentage of what was played (review round 1) */
+export const ROUND = { shemot: 10, mapa: 10, seder: 1, shearim: 9, midot: 10 };
+export const shortRound = (game, g, l) => (game in ROUND && game !== 'seder' ? Math.max(0, unitsOf(game, g, l).length) < ROUND[game] : false);
 /** "small": the level's pool for this game fits in one round (two rounds can never differ) → the model's play-day rule (wave 1) */
 export function smallPool(game, g, l) {
   if (game === 'bodek') return false;
@@ -97,7 +101,10 @@ export function comboState(m, id) {
   const here = t.groups.filter((g) => !wait.includes(g));
   const miss = here.filter((g) => !isGood(m, g, 2));
   const open = globalThis.__M147_ALL === true ? !!t.game : !!t.game && here.length > 0 && miss.length === 0 && (wait.length === 0 || !!t.early);
-  return { open, wait: open || !wait.length ? null : wait, miss, here };
+  // review round 1: a test given early, before all its groups are here, is PRACTICE ("תרגול מוקדם · גרסת גל 2"): it pays, it keeps
+  // its best score, but it is not the test and does not count for a rank (rank 6 asks for the full "קרבן", with group 6)
+  const practice = !!t.early && wait.length > 0;
+  return { open, wait: open || !wait.length ? null : wait, miss, here, practice, waitAll: wait };
 }
 /** a combined test passes at 80% of its cards right the first time ("טוב", spec §3: the grades are percentages) */
 export const COMBO_PASS = 0.8;

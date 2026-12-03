@@ -94,7 +94,7 @@ function play(body, m, o) {
   for (const t of D.COMBOS) {
     const st = D.comboState(m, t.id);
     const best = (m.tests && m.tests[t.id]) || null;
-    const sub = st.open ? (best ? `הטוב ביותר: ${best.best} מתוך ${best.of}${best.passed != null ? ' · עבר ✓' : ''}` : 'פתוח: תיק עבודה במקדש') : st.wait && !st.miss.length ? `בקרוב: ${esc(st.wait.map((g) => D.GROUP_HE[g]).join(', '))}` : `חסר: רמה 2 ״בקיא״ ב${st.miss.length === 1 ? esc(D.GROUP_HE[st.miss[0]]) : '-' + st.miss.length + ' קבוצות'}`;
+    const sub = st.open && st.practice ? `תרגול מוקדם · גרסת גל 2 · לא נספר לדרגה${best && best.pBest ? ` · הטוב ביותר ${best.pBest} מתוך ${best.of}` : ''}` : st.open ? (best && best.passed != null || best && best.best ? `הטוב ביותר: ${best.best} מתוך ${best.of}${best.passed != null ? ' · עבר ✓' : ''}` : 'פתוח: תיק עבודה במקדש') : st.wait && !st.miss.length ? `בקרוב: ${esc(st.wait.map((g) => D.GROUP_HE[g]).join(', '))}` : `חסר: רמה 2 ״בקיא״ ב${st.miss.length === 1 ? esc(D.GROUP_HE[st.miss[0]]) : '-' + st.miss.length + ' קבוצות'}`;
     adv.appendChild(btn('mx-a' + (st.open ? '' : ' lock'), `<b>${st.open ? '' : LOCK(14) + ' '}${esc(t.he)}</b><span>${sub}</span>`, () => { if (st.open) o.play(t.game, 0, 0); }, { sfx: o.sfx, id: 'combo-' + t.id, label: st.open ? t.he : `${t.he}: ${sub}` }));
   }
   main.appendChild(adv);
@@ -179,10 +179,17 @@ function ach(body, m, o, call) {
   // wave 2: the whole ladder 1–8 at a glance (Arceus shows the ranks ahead); a tap on a rank shows its condition
   const lad = el('div', 'mx-ladder');
   const info = el('div', 'mx-lnote', '');
+  // review round 1: the selected rank is marked and the line under the ladder always speaks of it (the next rank at first)
+  const showRank = (k) => {
+    const r = RK.RANKS[k], got = (m.rank | 0) >= k;
+    lad.querySelectorAll('.mx-rk').forEach((b) => { const on = b.dataset.u === 'rank-' + k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    info.innerHTML = `<b>דרגה ${k}: ${esc(r.he)}</b> (${esc(r.src)}) · ${got ? 'הושגה ✓' : esc(RK.cond(m, k).text)} · פותחת: ${esc(r.opens)}`;
+  };
   for (let k = 1; k < RK.RANKS.length; k++) {
     const r = RK.RANKS[k], got = (m.rank | 0) >= k;
-    lad.appendChild(btn('mx-rk' + (got ? ' got' : k === (m.rank | 0) + 1 ? ' next' : ''), `<i>${k}</i><span>${esc(r.he)}</span>`, () => { info.innerHTML = `<b>${k}. ${esc(r.he)}</b> (${esc(r.src)}): ${got ? 'הושגה ✓' : esc(RK.cond(m, k).text)} · פותחת: ${esc(r.opens)}`; }, { sfx: o.sfx, id: 'rank-' + k }));
+    lad.appendChild(btn('mx-rk' + (got ? ' got' : k === (m.rank | 0) + 1 ? ' next' : ''), `<i>${k}</i><span>${esc(r.he)}</span>`, () => showRank(k), { sfx: o.sfx, id: 'rank-' + k }));
   }
+  showRank(Math.min((m.rank | 0) + 1, RK.RANKS.length - 1));
   const right = el('div', 'mx-mcol'); right.append(lad, info, meters, legend());
   body.appendChild(right);
 }
@@ -244,7 +251,7 @@ export const HUB_CSS = `
 .mx-ladder{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:4px}
 .mx-rk{min-height:44px;border:0;border-radius:10px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffff14;color:#E9D8B4;font:inherit}
 .mx-rk i{font-style:normal;font-weight:900;font-size:13px}.mx-rk span{font-size:9.5px;font-weight:800;line-height:1.1;text-align:center}
-.mx-rk.got{background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);color:#3A2304}.mx-rk.next{outline:2px dashed #FFD45A}
+.mx-rk.got{background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);color:#3A2304}.mx-rk.next{outline:2px dashed #FFD45A}.mx-rk.sel{outline:3px solid #fff;outline-offset:1px;transform:translateY(-2px)}
 .mx-lnote{font-size:12px;line-height:1.35;margin:0 0 6px;color:#FFE9A8;min-height:0}.mx-meters{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 .mx-meter{display:flex;align-items:center;gap:5px;border-radius:12px;background:#ffffff14;padding:3px 7px;font-size:12px;font-weight:800;min-height:38px}.mx-meter span{flex:1;line-height:1.15}.mx-meter div{display:flex;gap:2px}
 .mx-meter.gold{background:#FFD45A40;outline:2px solid #FFD45A}

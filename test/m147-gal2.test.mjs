@@ -52,6 +52,11 @@ test('מקום ועבודה: every scene leads to exactly one answer, every clue
   for (const s of MK.SCENES) assert.ok(MK.unique(s), JSON.stringify(s) + ' → ' + MK.candidates(s.c));
   for (const [id, c] of Object.entries(MK.CLUE)) { const it = ids.get(c[4]); assert.ok(it && it.status === 'verified', id + ' ' + c[4]); }
   for (const a of MK.NAMES) assert.ok(MK.SCENES.some((s) => s.a === a), a);
+  // review round 1: 3–4 clues, every clue true for the answer, and no single clue settles the scene
+  for (const s of MK.SCENES) {
+    assert.ok(s.c.length >= 3 && s.c.length <= 4, JSON.stringify(s));
+    for (const id of s.c) { assert.equal(MK.fits(s.a, id), true, s.a + ' ' + id); assert.ok(MK.candidates([id]).length > 1, s.a + ' alone ' + id); }
+  }
   for (const a of MK.NAMES) for (const b of MK.card(a)) assert.ok(MK.bank().includes(b.right), b.right);
   const r = MK.makeRound(7); assert.equal(r.length, MK.NAMES.length);
   assert.equal(MK.wrongCount('הכיור', Object.fromEntries(MK.card('הכיור').map((b) => [b.slot, b.right]))), 0);
@@ -82,4 +87,25 @@ test('group 4 has בודק המומים at levels 1–2, and at 3–4 only from 
   assert.ok(D.gamesOf(m, 4, 1).includes('bodek')); assert.ok(!D.gamesOf(m, 4, 3).includes('bodek'));
   m.rank = 5; assert.ok(D.gamesOf(m, 4, 3).includes('bodek'));
   assert.ok(!D.gamesOf(m, 5, 1).includes('bodek'));
+});
+
+test('review r1: the round sizes agree between the content tool and the game', async () => {
+  const T = await import('../tools/midrash-content.mjs');
+  assert.deepEqual(T.ROUND, D.ROUND);
+  assert.equal(D.shortRound('shemot', 1, 1), true);   // 6 of 10 (content report)
+  assert.equal(D.shortRound('midot', 1, 3), false);   // 13 of 10
+});
+
+test('review r1: the early "קרבן" is practice and does not count for rank 6', () => {
+  const st = D.comboState({ levels: {} }, 'combo-korban');
+  assert.equal(st.practice, true);
+  const m = { rank: 5, tests: { 'combo-korban': { pPassed: 3, pBest: 9 } }, levels: {} };
+  assert.match(RK.cond(m, 6).text, /לא נספר/); assert.equal(RK.cond(m, 6).ok, false);
+});
+
+test('review r1: בנה במידות level 3 is "פירוק והרכבה" (no cubes in the tray)', () => {
+  const small = [{ type: 'midot', q: 'כמה כבשים?', a: ['14 כבשים'], ok: 0 }], big = [{ type: 'midot', q: 'כמה אמה גובהו?', a: ['187 אמה'], ok: 0 }];
+  assert.deepEqual(trayOf(small, 1), [10, 1]);
+  assert.deepEqual(trayOf(small, 3), [10]);
+  assert.deepEqual(trayOf(big, 3), [100, 10]);
 });

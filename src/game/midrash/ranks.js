@@ -41,11 +41,13 @@ export function cond(m, n) {
   }
   if (n === 4) { const o = openAt(2).length, have = fullAt(m, 2).length; return { ok: have >= 4, have, need: 4, text: `רמה 2 ״בקיא״ מלא בארבע קבוצות${o < 4 ? ` · עכשיו פתוחות ${o}, הרביעית מגיעה בגל הבא` : ''}` }; }
   if (n === 5) { const o = openAt(2).length, have = fullAt(m, 2).length; return { ok: have >= 12, have, need: 12, text: `רמה 2 ״בקיא״ מלא בכל 12 הקבוצות${wait(o)}` }; }
+  // the full test only: an early PRACTICE pass (pPassed, review round 1) never counts for a rank
   const combo = (id) => !!(m.tests && m.tests[id] && m.tests[id].passed != null);
+  const practiced = (id) => !!(m.tests && m.tests[id] && m.tests[id].pPassed != null);
   const he = (id) => (D.COMBOS.find((t) => t.id === id) || {}).he;
   if (n === 6 || n === 7) {
     const need = n === 6 ? 3 : 6, have = fullAt(m, 3).length, id = RANKS[n].combo, done = combo(id);
-    return { ok: have >= need && done, have: Math.min(have, need) + (done ? 1 : 0), need: need + 1, text: `רמה 3 ״בקיא״ מלא ב-${need} קבוצות (${Math.min(have, need)}/${need}) ומבחן משולב ״${he(id)}״ (${done ? 'עבר ✓' : 'עוד לא'})` };
+    return { ok: have >= need && done, have: Math.min(have, need) + (done ? 1 : 0), need: need + 1, text: `רמה 3 ״בקיא״ מלא ב-${need} קבוצות (${Math.min(have, need)}/${need}) ומבחן משולב ״${he(id)}״ (${done ? 'עבר ✓' : practiced(id) ? 'עבר רק בתרגול המוקדם, לא נספר' : 'עוד לא'})` };
   }
   if (n === 8) { const o = openAt(3).length, have = D.WAVE.filter((g) => M.level(m, g, 3).st === 'shalet').length; return { ok: have >= 12, have, need: 12, text: `רמה 3 ״שולט״ בכל 12 הקבוצות${wait(o)}` }; }
   return { ok: false, have: 0, need: 1, text: 'בגל הבא' };

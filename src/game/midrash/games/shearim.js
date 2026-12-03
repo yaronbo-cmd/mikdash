@@ -1,4 +1,6 @@
-/* ── m147 גל 2 ── games/shearim.js — "השערים של זבחים" (spec §3.4: Zoombinis, with the triple confirmation of Return of the Obra Dinn).
+/* ── m147 גל 2 ── games/shearim.js — "השערים של זבחים" (spec §3.4). Review round 1 (ChatGPT): presented honestly as what it is, a
+ * TRIPLES PUZZLE (the triple confirmation of Return of the Obra Dinn), not a Zoombinis sort by one shared rule: each card has its own
+ * gates, and the screen says that the FIRST submission is the score (trying the 27 combinations afterwards only teaches, it never pays).
  * Each card (a verified miyun question: a korban, an animal, a rule case) stands before its gates (the question's own options, shuffled);
  * the child leads every card of the triple through one gate, then submits the triple. No gate ever says "right" on a single card:
  * three right decisions lock together with a sound (Obra Dinn locks fates in threes and never says which one is wrong). A triple that
@@ -41,7 +43,7 @@ export function run(root, o = {}) {
 
   function draw() {
     const qs = T[ti]; pick = new Map(); tries = 0;
-    S.q(`הובילו כל אחד לשער שלו<small>${qs.length === 3 ? 'שלשה' : 'זוג'} ${ti + 1} מתוך ${T.length} · ${qs.length === 3 ? 'השלושה נבדקים' : 'השניים נבדקים'} יחד, שער לא אומר ״נכון״ לבד · 📖 = הספר</small>`);
+    S.q(`חידת ${qs.length === 3 ? 'שלשות' : 'זוגות'}: הובילו כל אחד לשער שלו<small>${qs.length === 3 ? 'שלשה' : 'זוג'} ${ti + 1} מתוך ${T.length} · ${qs.length === 3 ? 'השלושה נבדקים' : 'השניים נבדקים'} יחד ושער לא אומר ״נכון״ לבד · ההגשה הראשונה קובעת את הניקוד, אחריה מתקנים כדי ללמוד · 📖 = הספר</small>`);
     S.msg('');
     const m = S.main; m.innerHTML = '';
     const row = el('div', 'mz-row'); row.style.setProperty('--n', qs.length);

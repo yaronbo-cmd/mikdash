@@ -132,26 +132,30 @@ function confirmLocked() { return false; }
 export async function combo(game, extra = {}) {
   const R = layer(); R.innerHTML = '';
   const t = D.COMBOS.find((x) => x.game === game) || D.COMBOS[0];
-  const out = await TIK.run(R, { seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e), rules: game === 'tik2' ? MAKOM : undefined });
+  const out = await TIK.run(R, { seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e), rules: game === 'tik2' ? MAKOM : undefined, practice: D.comboState(state(), t.id).practice ? 'תרגול מוקדם · גרסת גל 2 · לא נספר לדרגה' : '' });
   if (!out) return open();
   const right = out.cards.filter((c) => c.firstOk).length, of = out.cards.length;
   const m = state();
   m.tests = m.tests || {};
+  const practice = D.comboState(m, t.id).practice;
   const rec = m.tests[t.id] || (m.tests[t.id] = { best: 0, of, tries: 0 });
-  rec.tries++; rec.best = Math.max(rec.best, right); rec.of = of;
+  rec.tries++; rec.of = of;
   const pass = right >= Math.ceil(D.COMBO_PASS * of);
-  const first = pass && rec.passed == null;
-  if (pass && rec.passed == null) rec.passed = m.days || 0;
+  // practice (given early, review round 1): its own best and "passed", never the test's — the rank waits for the full test
+  if (practice) { rec.pBest = Math.max(rec.pBest || 0, right); } else rec.best = Math.max(rec.best, right);
+  const first = pass && (practice ? rec.pPassed == null : rec.passed == null);
+  if (first) { if (practice) rec.pPassed = m.days || 0; else rec.passed = m.days || 0; }
   if (m.rank < 1) m.rank = 1;
   B.persist();
   const pts = right * 20 + (first ? 100 : 0);
   if (pts) B.addPoints(pts, 'midrash:' + t.id);
   const grade = M.gradeOf(right, of);
   if (grade === 'perfect') sfx('perfect');
-  const rows = [{ label: 'כרטיסים נכונים בניסיון ראשון', value: `${right} מתוך ${of}` }, { label: 'המבחן', value: pass ? (first ? 'עבר! (נרשם)' : 'עבר') : `עוברים ב-${Math.ceil(D.COMBO_PASS * of)} מתוך ${of}`, gold: first }];
+  const rows = [{ label: 'כרטיסים נכונים בניסיון ראשון', value: `${right} מתוך ${of}` }, { label: practice ? 'תרגול מוקדם' : 'המבחן', value: pass ? (practice ? 'עבר בתרגול · המבחן המלא בגל הבא' : first ? 'עבר! (נרשם)' : 'עבר') : `עוברים ב-${Math.ceil(D.COMBO_PASS * of)} מתוך ${of}`, gold: first && !practice }];
+  if (practice) rows.push({ label: 'לדרגה', value: 'לא נספר: המבחן המלא כולל גם את קבוצה 6' });
   const call = RK.calling(m);
   if (call && !call.blocked) rows.push({ label: 'הממונה קורא לך', value: call.prep ? 'מבחן מעבר' : RK.RANKS[call.n].he, gold: true });
-  const ans = B.summary({ game: 'midrash-' + game, title: `מבחן משולב: ${t.he}`, stars: { fail: 0, ok: 1, good: 2, perfect: 3 }[grade], pts, perfect: grade === 'perfect', rows, next: 'שוב', noWork: true, homeLabel: 'לבית המדרש', noNext: true });
+  const ans = B.summary({ game: 'midrash-' + game, title: practice ? `תרגול מוקדם: ${t.he}` : `מבחן משולב: ${t.he}`, stars: { fail: 0, ok: 1, good: 2, perfect: 3 }[grade], pts, perfect: grade === 'perfect', rows, next: 'שוב', noWork: true, homeLabel: 'לבית המדרש', noNext: true });
   if (!ans) { open(); return { right, of, pass }; }
   const a = await ans;
   if (a === 'again') return combo(game);
@@ -167,7 +171,7 @@ export async function play(game, lv = 1, extra = {}) {
   if (GAMES[game]) {
     group = extra.group || 1;
     const units = D.unitsOf(game, group, lv);
-    out = await GAMES[game](R, { units, sfx, haptic, purseBar, sub: `${D.GROUP_HE[group]} · רמה ${lv}` });
+    out = await GAMES[game](R, { units, lv, sfx, haptic, purseBar, sub: `${D.GROUP_HE[group]} · רמה ${lv}${D.shortRound(game, group, lv) ? ` · סיבוב קצר (${units.length})` : ''}` });
     if (!out) return open();
     results = out.results;
     solo = D.gamesOf(state(), group, lv).length < 2; small = D.smallPool(game, group, lv);
@@ -191,6 +195,7 @@ export async function play(game, lv = 1, extra = {}) {
     { label: 'מצב הרמה', value: r.beforeHe === r.afterHe ? r.afterHe : `${r.beforeHe} ← ${r.afterHe}`, gold: r.beforeHe !== r.afterHe },
   ];
   if (r.due.length) rows.push({ label: 'נכנסו לחזרה מחר', value: String(r.due.length) });
+  if (GAMES[game] && D.shortRound(game, group, lv)) rows.push({ label: 'סיבוב קצר', value: `${r.total} במקום ${D.ROUND[game]} · הציון באחוזים: ${Math.round((100 * r.right) / r.total)}%` });
   if (firstRank) rows.push({ label: 'דרגה', value: 'כהן קטן', gold: true });
   const stars = { fail: 0, ok: 1, good: 2, perfect: 3 }[r.grade];
   const call = RK.calling(m);

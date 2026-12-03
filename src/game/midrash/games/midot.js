@@ -1,11 +1,12 @@
-/* ── m147 גל 2 ── games/midot.js — "בנה במידות" (spec §3.5: DragonBox Numbers, levels 1–3). In DragonBox Numbers the numbers are
- * creatures ("nooms") that stack and split; here they are blocks: a cube = 1, a rod = 10, a plate = 100 (of the question's own unit:
+/* ── m147 גל 2 ── games/midot.js — "בנה במידות" (spec §3.5, levels 1–3). Inspired by DragonBox Numbers, where numbers are creatures
+ * ("nooms") that the child stacks and slices; we take only that idea (stack and split units), not its screens. Here they are blocks: a cube = 1, a rod = 10, a plate = 100 (of the question's own unit:
  * אמות, כבשים, פרים…). The child builds the quantity the question asks for, by stacking from the tray and cutting a block off with a
  * tap, then presses "בנו". No clock, nothing breaks.
  * A miss (§3.5 "טעות"): the ruler shows the required line next to the build, the difference and the direction ("חסרים 5 כבשים ↑");
  * the child fixes it and builds again. First attempt only (§3): the first "בנו" decides the item.
  * Only a verified midot question whose answer is ONE number plays here (src/game/midrash/num.js; the tool checks it).
- *   run(root, { units: [question], sfx, haptic, purseBar, title, sub }) → Promise<{ results } | null>
+ * Levels 1–2: stack from the tray (1 / 10 / 100). Level 3+: "פירוק והרכבה", the tray has no cubes (trayOf).
+ *   run(root, { units: [question], lv, sfx, haptic, purseBar, title, sub }) → Promise<{ results } | null>
  * ──────────────────────────────────────────────────────────────────────────── */
 import { el, btn, esc, sleep } from '../../ulam/kit.js';
 import { shell, proof, shuffle } from './common.js';
@@ -14,8 +15,14 @@ import { playNumber, unitOf } from '../num.js';
 export const target = (q) => playNumber(q);
 /** the blocks of a number: hundreds, tens, ones (the tower always shows a number in its fewest blocks, like DragonBox's merge) */
 export const blocksOf = (n) => ({ h: Math.floor(n / 100), t: Math.floor((n % 100) / 10), o: n % 10 });
-/** the tray of a round: plates only when some answer of the round reaches 100 (the tray never hints at one question's size) */
-export const trayOf = (qs) => (qs.some((q) => target(q) >= 100) ? [100, 10, 1] : [10, 1]);
+/** the tray of a round: plates only when some answer of the round reaches 100 (the tray never hints at one question's size).
+ *  Review round 1 (ChatGPT): level 3 and up is "פירוק והרכבה" — the tray has NO cubes: every unit comes from splitting a rod
+ *  (and a plate) and taking the extra away, so the level truly differs from 1–2, where the child only stacks. */
+export const trayOf = (qs, lv = 1) => {
+  const big = qs.some((q) => target(q) >= 100);
+  if (lv >= 3) return big ? [100, 10] : [10];
+  return big ? [100, 10, 1] : [10, 1];
+};
 /** the message of a miss: how many are missing or extra, and the arrow */
 export function missText(built, need, unit) {
   const d = need - built;
@@ -26,11 +33,13 @@ export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
   const S = shell(root, { title: o.title || 'בנה במידות', sub: o.sub || '', purseBar: o.purseBar, sfx, cls: 'md' });
   const qs = shuffle((o.units || []).filter((q) => target(q) != null)).slice(0, 10);
-  const tray = trayOf(qs);
+  const lv = o.lv || 1, tray = trayOf(qs, lv);
   const first = new Map();
   let qi = 0, val = 0, tries = 0, busy = false;
+  let B = { h: 0, t: 0, o: 0 };   // the blocks as built (review r1, Gemini: a tap on a rod splits it into 10 cubes, a plate into 10 rods, like DragonBox)
+  const setVal = (v) => { val = v; B = blocksOf(v); };
   const prog = () => S.prog(qs.map((q, i) => (first.has(q.id) ? (first.get(q.id) ? 'k' : 'p') : i === qi ? 'now' : '')));
-  try { globalThis.__M147W_MIDOT = { qs, target, get qi() { return qi; }, get val() { return val; }, set val(v) { val = v; redraw(); } }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_MIDOT = { qs, target, get qi() { return qi; }, get val() { return val; }, set val(v) { setVal(v); redraw(); } }; } catch (e) { /* robots */ }
 
   let resolve;
   const done = new Promise((r) => { resolve = r; });
@@ -39,8 +48,10 @@ export function run(root, o = {}) {
   const unit = () => unitOf(qs[qi].q, qs[qi].a[qs[qi].ok]);
 
   function draw() {
-    const q = qs[qi]; val = 0; tries = 0;
-    S.q(`${esc(q.q)}<small>בנו את הכמות: נגיעה בבלוק במגש מוסיפה אותו, נגיעה בבלוק במגדל חותכת אותו · כל קובייה = 1 ${esc(unit())}</small>`);
+    const q = qs[qi]; setVal(0); tries = 0;
+    S.q(lv >= 3
+      ? `${esc(q.q)}<small>פירוק והרכבה: במגש אין קוביות. בנו ממוטות${tray.includes(100) ? ' ולוחות' : ''}, נגיעה במוט מפרקת אותו ל-10 קוביות, ונגיעה בקובייה מורידה אותה · כל קובייה = 1 ${esc(unit())}</small>`
+      : `${esc(q.q)}<small>בנו את הכמות: נגיעה בבלוק במגש מוסיפה אותו, נגיעה בקובייה במגדל מורידה אותה · כל קובייה = 1 ${esc(unit())} · נגיעה במוט מפרקת אותו ל-10 קוביות</small>`);
     S.msg('');
     const m = S.main; m.innerHTML = '';
     const wrap = el('div', 'md-wrap');
@@ -54,7 +65,7 @@ export function run(root, o = {}) {
     const side = el('div', 'md-side');
     $count = el('div', 'md-count');
     $go = btn('md-go', 'בנו', build, { sfx, id: 'midot-go' });
-    side.append($count, $go, btn('md-clr', 'פירוק הכול', () => { if (!busy) { val = 0; redraw(); } }, { sfx, id: 'midot-clear' }));
+    side.append($count, $go, btn('md-clr', 'פירוק הכול', () => { if (!busy) { setVal(0); redraw(); } }, { sfx, id: 'midot-clear' }));
     wrap.append(tr, stage, side);
     m.appendChild(wrap);
     redraw(); prog();
@@ -64,19 +75,26 @@ export function run(root, o = {}) {
     if (v === 10) return '<i class="md-r"></i>';
     return '<i class="md-c"></i>';
   }
-  function add(v) { if (busy) return; if (val + v > 999) return; val += v; haptic(6); redraw(true); }
-  function cut(v) { if (busy) return; val = Math.max(0, val - v); haptic(6); redraw(); }
+  function add(v) { if (busy || val + v > 999) return; B[v === 100 ? 'h' : v === 10 ? 't' : 'o']++; val += v; haptic(6); redraw(true); }
+  /** a tap on a block in the tower: a cube goes away; a rod splits into 10 cubes, a plate into 10 rods (nothing is lost by mistake) */
+  function cut(v) {
+    if (busy) return;
+    if (v === 100 && B.h) { B.h--; B.t += 10; S.msg('הלוח התפרק ל-10 מוטות', 'info'); }
+    else if (v === 10 && B.t) { B.t--; B.o += 10; S.msg('המוט התפרק ל-10 קוביות', 'info'); }
+    else if (v === 1 && B.o) { B.o--; val--; }
+    haptic(6); redraw();
+  }
   function redraw(grew, need) {
-    const b = blocksOf(val);
+    const b = B;
     $tower.innerHTML = '';
     const rows = [];
     for (let i = 0; i < b.h; i++) rows.push(100);
     for (let i = 0; i < b.t; i++) rows.push(10);
     const ones = b.o;
     // plates and rods side by side in rows of 5, cubes at the top: the tower reads bottom-up like a built wall
-    const g = el('div', 'md-blocks' + (val <= 12 ? ' big' : ''));
-    rows.forEach((v) => g.appendChild(btn('md-blk md-' + (v === 100 ? 'pl' : 'rd'), '', () => cut(v), { sfx, label: `חיתוך ${v}` })));
-    for (let i = 0; i < ones; i++) g.appendChild(btn('md-blk md-cb', '', () => cut(1), { sfx, label: 'חיתוך 1' }));
+    const g = el('div', 'md-blocks' + (b.h + b.t + b.o <= 12 && !b.h && !b.t ? ' big' : ''));
+    rows.forEach((v) => g.appendChild(btn('md-blk md-' + (v === 100 ? 'pl' : 'rd'), '', () => cut(v), { sfx, label: `פירוק ${v}` })));
+    for (let i = 0; i < ones; i++) g.appendChild(btn('md-blk md-cb', '', () => cut(1), { sfx, label: 'הורדת קובייה' }));
     if (grew && g.lastChild) g.lastChild.classList.add('new');
     $tower.appendChild(g);
     $count.innerHTML = `<b>${val}</b><span>${esc(unit())}</span>`;

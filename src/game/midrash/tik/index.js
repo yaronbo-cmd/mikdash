@@ -41,7 +41,7 @@ export function run(root, o = {}) {
   const words = T.bank(), BY = slotWords(T, words);
   function draw() {
     const c = cards[i];
-    scr.innerHTML = `<div class="mt-top"><div class="mt-title">${esc(SP.title)}</div><div class="mt-prog">${cards.map((x, j) => `<i class="${x.solved ? (x.firstOk ? 'ok' : 'late') : j === i ? 'now' : ''}"></i>`).join('')}</div><div class="mt-purse"></div></div>
+    scr.innerHTML = `<div class="mt-top"><div class="mt-title">${esc(SP.title)}${o.practice ? `<small class="mt-prac">${esc(o.practice)}</small>` : ''}</div><div class="mt-prog">${cards.map((x, j) => `<i class="${x.solved ? (x.firstOk ? 'ok' : 'late') : j === i ? 'now' : ''}"></i>`).join('')}</div><div class="mt-purse"></div></div>
       <div class="mt-body">
         <section class="mt-scene"><h3>הזירה <small>כרטיס ${i + 1} מתוך ${cards.length}</small></h3><p class="mt-lead">${esc(SP.lead)}</p><div class="mt-clues"></div></section>
         <section class="mt-card"><div class="mt-paper"><div class="mt-sent"></div></div><div class="mt-bank"></div><div class="mt-acts"></div></section>
@@ -60,7 +60,9 @@ export function run(root, o = {}) {
   function slotBtn(slot) {
     const c = cards[i], v = c.fill[slot];
     if (c.given.has(slot)) return `<span class="mt-slot given k-${slot}" title="ידוע מהזירה">${esc(v)}</span>`;
-    return `<button type="button" class="mt-slot k-${slot} ${v ? 'full' : ''} ${sel === slot ? 'sel' : ''}" data-slot="${slot}">${v ? esc(v) : `<em>${SLOT_HE[slot]}</em>`}</button>`;
+    // review r1 (Gemini): two steps, like Golden Idol — first who/what (deduced from the scene), then the rest of the card opens
+    const wait = slot !== 'name' && !c.fill.name;
+    return `<button type="button" class="mt-slot k-${slot} ${v ? 'full' : ''} ${sel === slot ? 'sel' : ''} ${wait ? 'wait' : ''}" data-slot="${slot}"${wait ? ' aria-disabled="true"' : ''}>${v ? esc(v) : `<em>${wait ? '🔒 ' : ''}${SLOT_HE[slot]}</em>`}</button>`;
   }
   function drawCard() {
     const c = cards[i];
@@ -68,7 +70,7 @@ export function run(root, o = {}) {
     S.innerHTML = SP.sentence(slotBtn);
     S.querySelectorAll('button.mt-slot').forEach((b) => b.addEventListener('click', () => {
       const s = b.dataset.slot;
-      if (c.solved) return;
+      if (c.solved || b.classList.contains('wait')) return;
       if (c.fill[s]) { delete c.fill[s]; sel = s; sfx('ui'); } else sel = s;
       drawCard();
     }));
@@ -113,7 +115,7 @@ export function run(root, o = {}) {
     }
     sfx('no'); haptic(20);
     const free = SLOTS.length - c.given.size;
-    if (wrong <= (free >= 4 ? 2 : 1) && !c.nearUsed) { c.nearUsed = true; msg(`קרוב: ${free - wrong} מתוך ${free} נכונים (לא נאמר אילו)`, 'near'); }
+    if (wrong <= (free >= 4 ? 2 : 1) && !c.nearUsed) { c.nearUsed = true; msg(free >= 4 ? 'קרוב: שתיים או פחות שגויות. לא נאמר אילו.' : 'קרוב: רק אחת שגויה. לא נאמר איזו.', 'near'); }
     else msg('לא נכון. בדוק שוב את הזירה ואת הכרטיס', 'bad');
     if (c.tries >= 3) {
       const b = btn('mt-reveal', 'הראה את הפתרון', () => { for (const x of T.card(c.a)) c.fill[x.slot] = x.right; c.solved = true; msg(`זה ${c.a}. (${SP.srcOf(c.a)})`, 'info'); drawCard(); }, { sfx });
@@ -128,7 +130,7 @@ export function run(root, o = {}) {
 export const TIK_CSS = `
 .mt-scr{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(#EFE2C4,#D8C08E);font-family:"Heebo",sans-serif;direction:rtl;color:#2E2014;overflow:hidden}
 .mt-top{display:flex;align-items:center;gap:12px;padding:6px 12px;background:linear-gradient(#3E2A50,#24183A);color:#F4E8FF;min-height:44px}
-.mt-title{font-weight:900;font-size:17px}.mt-prog{display:flex;gap:5px;margin-inline-start:auto}.mt-prog i{width:14px;height:14px;border-radius:4px;background:#ffffff30}.mt-prog i.now{outline:2px solid #FFD45A}.mt-prog i.ok{background:#FFD45A}.mt-prog i.late{background:#9FB4C8}
+.mt-title{font-weight:900;font-size:17px}.mt-prac{display:block;font-size:10.5px;font-weight:800;color:#FFD45A}.mt-prog{display:flex;gap:5px;margin-inline-start:auto}.mt-prog i{width:14px;height:14px;border-radius:4px;background:#ffffff30}.mt-prog i.now{outline:2px solid #FFD45A}.mt-prog i.ok{background:#FFD45A}.mt-prog i.late{background:#9FB4C8}
 .mt-purse{min-width:120px}
 .mt-body{flex:1;display:grid;grid-template-columns:34% 1fr;gap:10px;padding:10px;min-height:0}
 .mt-scene{background:#2E2236;color:#F4E8FF;border-radius:16px;padding:10px;overflow:auto;box-shadow:0 6px 16px #0004}
@@ -155,9 +157,9 @@ export const TIK_CSS = `
 .mt-bank{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:0}
 .mt-w{border:0;border-radius:12px;background:#fff;padding:6px 14px;font:inherit;font-weight:800;font-size:15px;min-height:44px;box-shadow:0 2px 0 #C9B48A}.mt-w.used{opacity:.3}
 .mt-acts{display:flex;gap:8px;justify-content:center}.mt-acts .u-btn{min-height:52px;padding:0 26px;border-radius:26px;border:3px solid #FFF6DE;font:inherit;font-weight:900;font-size:17px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 5px 0 #8A5208}
-.mt-go.off{background:#CFC6B4;color:#6A6050;box-shadow:none;font-size:14px}.mt-reveal{background:#fff!important;font-size:14px!important}
-.mt-msg{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:#2E2014e8;color:#fff;font-weight:800;z-index:5}
+.mt-slot.wait{opacity:.45;border-style:dotted}.mt-go.off{background:#CFC6B4;color:#6A6050;box-shadow:none;font-size:14px}.mt-reveal{background:#fff!important;font-size:14px!important}
+.mt-msg{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:#2E2014e8;color:#fff;font-weight:800;z-index:5}
 .mt-msg.good{background:#2E8A3Ae8}.mt-msg.bad{background:#C8321Ee8}.mt-msg.near{background:#E08A10f0}.mt-msg.info{background:#1B4E7Ae8}
 .mt-scr.flash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#FFF6C8cc,#FFD45A00 70%);animation:mb-fl .8s forwards;pointer-events:none}
-@media (max-height:420px){.mt-sent{font-size:15px;line-height:2.2}.mt-slot{min-height:34px;font-size:14px;min-width:80px}.mt-clue{font-size:13px;min-height:40px;padding:7px}.mt-w{min-height:36px;font-size:13px}}
+@media (max-height:420px){.mt-sent{font-size:15px;line-height:2.2}.mt-slot{min-height:40px;font-size:14px;min-width:80px}.mt-clue{font-size:13px;min-height:40px;padding:7px}.mt-w{min-height:44px;font-size:13px}}
 `;

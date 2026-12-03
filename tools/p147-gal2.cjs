@@ -55,6 +55,13 @@ module.exports = async ({ pg, shot, log, wait }) => {
     const tray = await ev(() => [...document.querySelectorAll('.md-add')].map((b) => +b.dataset.u.split('-').pop()));
     let left = n;
     for (const v of tray) { while (left >= v) { await pg.click(`[data-u="midot-add-${v}"]`); left -= v; } }
+    // level 3+ ("פירוק והרכבה", no cubes in the tray): one more rod, split it, take the extra cubes away
+    if (left > 0 && !tray.includes(1)) {
+      await pg.click('[data-u="midot-add-10"]'); await wait(80);
+      await pg.locator('.md-blk.md-rd').last().click(); await wait(120);
+      if (!globalThis.__splitShot) { globalThis.__splitShot = 1; log('still', await shot('midot-split')); }
+      for (let k = 0; k < 10 - left; k++) { await pg.locator('.md-blk.md-cb').last().click(); await wait(40); }
+    }
   };
   const midot = async (g, l, tag) => {
     await ev(([g, l]) => { globalThis.__MIDRASH.play('midot', l, { group: g }); }, [g, l]);
@@ -101,6 +108,23 @@ module.exports = async ({ pg, shot, log, wait }) => {
   }
   await summary('tik2-summary');
   await pg.click('.mx-tab[data-tab="ach"]'); await wait(400);
-  await pg.click('[data-u="rank-7"]'); await wait(300); log('still', await shot('ach-ladder'));
+  log('still', await shot('ach-ladder-default'));
+  for (const k of [6, 7, 8]) { await pg.click(`[data-u="rank-${k}"]`); await wait(300); log('still', await shot(`ach-rank-${k}`)); }
+  // ── the early "קרבן": groups 5 and 7 level 2 "baki" → it opens as PRACTICE (group 6 comes later); it never counts for rank 6
+  await ev(() => { const m = globalThis.__MIDRASH.state(); for (const g of [5, 7]) globalThis.__MIDRASH.model.level(m, g, 2).st = 'baki'; localStorage.removeItem('m147w-tab'); globalThis.__MIDRASH.open(); });
+  await wait(500); await pg.click('.mx-tab[data-tab="play"]'); await wait(400);
+  await ev(() => document.querySelector('.mx-main').scrollTo(0, 999)); await wait(300); log('still', await shot('hub-korban-practice'));
+  await pg.click('[data-u="combo-combo-korban"]');
+  await pg.waitForSelector('.mt-scr', { timeout: 10000 }); await wait(800); log('still', await shot('tik-practice-start'));
+  for (let n = 0; n < 8; n++) {
+    const card = await ev(() => { const X = globalThis.__M147_TIK; if (!X || !document.querySelector('.mt-scr')) return null; const c = X.cards[X.i]; return X.T.card(c.a).filter((b) => !c.given.has(b.slot)).map((b) => [b.slot, b.right]); });
+    if (!card) break;
+    await fill(card); await pg.click('.mt-go'); await wait(1300);
+    await pg.click('.mt-pgo').catch(() => {}); await wait(300);
+    await pg.click('.mt-next', { timeout: 3000 }).catch(() => {}); await wait(300);
+  }
+  await summary('tik-practice-summary');
+  await pg.click('.mx-tab[data-tab="ach"]').catch(() => {}); await wait(400);
+  await pg.click('[data-u="rank-6"]').catch(() => {}); await wait(300); log('still', await shot('ach-rank-6-after-practice'));
   log('state', (await ev(() => JSON.stringify({ rank: globalThis.__MIDRASH.state().rank, tests: globalThis.__MIDRASH.state().tests }))).slice(0, 600));
 };

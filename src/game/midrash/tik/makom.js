@@ -2,8 +2,8 @@
  * (tik/index.js; The Case of the Golden Idol): a scene of clues → deduce which vessel or place of the Temple it is → fill the card
  * (where it stands, on which side, what is done there) → the whole card is checked; "two or fewer wrong" once per card.
  * Every fact quotes a verified content item (content/midrash/source/tochen-sevev-1.json; groups 1, 2, 9 and 10, approved by ירון);
- * `item` is its id. A clue that a source states about ONE thing (the kiyor's 12 faucets, the altar's "תפוח") is false for every other
- * thing in the book (`only`), so a scene leads to one answer; the tests check that every scene has exactly one (unique()).
+ * `item` is its id. Each clue is a property that several things share; only the scene's clues together leave one thing
+ * (the tests check: one candidate per scene, and more than one for every single clue).
  * ──────────────────────────────────────────────────────────────────────────── */
 export const K = {
   'מזבח העולה': { in: 'az', side: 'alt', work: 'alt', src: 'רמב״ם בית הבחירה א, ו; משנה מדות ה, א; רמב״ם תמידין ומוספין ב, ד' },
@@ -21,46 +21,59 @@ export const WORD = {
   side: { alt: 'ממערב לעזרת כהנים', kev: 'בדרום המזבח', kiy: 'בין האולם ולמזבח, משוך לדרום', men: 'בדרום', zah: 'בין המנורה לשולחן', mok: 'בצפון', shu: 'בצפון' },
   work: { alt: 'עליו שלוש מערכות אש', kev: 'עולים בו למזבח', kiy: 'מקדשים בו ידיים ורגליים', men: 'הכהן מטיב את נרותיה', zah: 'מקטירים עליו רק קטורת', mok: 'ממנו נכנסים הכהנים בבוקר' },
 };
-/** the clues: [prop, value, text, source, item]; prop 'f:<thing>' = a feature the source states about that one thing */
-export const CLUE = {
-  stone: ['f:מזבח העולה', true, 'בנוי מאבנים שלמות, שלא נגע בהן ברזל', 'משנה מדות ג, ד', 'kl-1-07'],
-  tapuach: ['f:מזבח העולה', true, 'באמצעו ערמת אפר שנקראת ״תפוח״', 'משנה תמיד ב, ב', 'kl-2-06'],
-  nekavim: ['f:מזבח העולה', true, 'בקרן המערבית דרומית שלו שני נקבים, והדם יורד בהם לנחל קדרון', 'משנה מדות ג, ב–ג', 'kl-2-09'],
-  deshen: ['f:מזבח העולה', true, 'העבודה הראשונה בבוקר: תורמים ממנו את הדשן', 'רמב״ם תמידין ומוספין ד, ה', 'tm-1-02'],
-  tables: ['f:הכבש', true, 'ממערב לו שני שולחנות: של שיש לאיברים ושל כסף לכלי השרת', 'משנה שקלים ו, ד', 'kl-2-07'],
-  gechalim: ['f:הכבש', true, 'התורם צובר את הגחלים על הרצפה, שלושה טפחים ממנו', 'משנה תמיד א, ד', 'tm-2-07'],
-  evarim: ['f:הכבש', true, 'מניחים עליו את איברי התמיד, ואחר כך יורדים ללשכת הגזית', 'משנה תמיד ד, ג', 'tm-2-06'],
-  len32: ['f:הכבש', true, 'אורכו 32 אמה ורוחבו 16', 'משנה מדות ג, ג', 'kl-3-03'],
-  dadim: ['f:הכיור', true, 'יש לו 12 ברזים (״דדים״); בן קטין הוסיף אותם', 'משנה יומא ג, י', 'kl-3-04'],
-  mochni: ['f:הכיור', true, 'עשו לו ״מוכני״, כדי שהמים לא ייפסלו בלינה', 'משנה יומא ג, י', 'kl-4-07'],
-  nerot: ['f:המנורה', true, 'שבעה נרות: שלושה קנים מכל צד ועוד הקנה האמצעי', 'שמות כה, לב; שמות כה, לז', 'kl-1-05'],
-  even3: ['f:המנורה', true, 'לפניה אבן ובה שלוש מעלות', 'משנה תמיד ג, ט', 'kl-2-08'],
-  ama: ['f:מזבח הזהב', true, 'אמה על אמה, וגובהו שתי אמות', 'שמות ל, ב', 'kl-3-07'],
-  teni: ['f:מזבח הזהב', true, 'מדשנים אותו בכלי שנקרא ״טני״', 'רמב״ם תמידין ומוספין ג, ד', 'kt-2-02'],
-  machta: ['f:מזבח הזהב', true, 'בעל המחתה צובר עליו את הגחלים ומרדד אותן', 'משנה תמיד ו, ב', 'kt-2-04'],
-  chinuch: ['f:מזבח הזהב', true, 'מתחנך רק בקטורת של בין הערבים', 'רמב״ם תמידין ומוספין ג, א', 'kt-4-06'],
-  kipa: ['f:בית המוקד', true, 'בית גדול עם כיפה', 'רמב״ם בית הבחירה ה, ט', 'mk-2-06'],
-  ptachim: ['f:בית המוקד', true, 'פתח אחד לעזרה ופתח אחד לחיל', 'משנה מדות א, ז', 'mk-2-06'],
-  zkenim: ['f:בית המוקד', true, 'ישנים בו זקני בית אב עם מפתחות העזרה', 'משנה מדות א, ח', 'kh-2-02'],
-  lishkot: ['f:בית המוקד', true, 'ארבע לשכות לו, ואחת מהן לשכת הטלאים', 'משנה מדות א, ו', 'mk-4-07'],
+/** wave 2, review round 1 (ChatGPT): every scene has 3–4 clues and NO clue settles it alone — each clue is a property that holds
+ *  for several things in the book, and only together do they leave one. FACT[clue][thing]: true / false; a thing missing from
+ *  the table = the sources don't say (it may fit, so it stays a candidate). The table (השולחן) is in the book as a decoy only. */
+const A = 'מזבח העולה', KV = 'הכבש', KI = 'הכיור', MN = 'המנורה', Z = 'מזבח הזהב', MO = 'בית המוקד', SH = 'השולחן';
+const f = (yes, no) => Object.fromEntries([...yes.map((k) => [k, true]), ...no.map((k) => [k, false])]);
+export const FACT = {
+  inAz: f([A, KV, KI], [MN, Z, SH]),            // kl-1-01, kl-1-02; בית המוקד: חציו בקודש וחציו בחול (mk-4-07) → not stated
+  inKd: f([MN, Z, SH], [A, KV, KI, MO]),        // kl-1-02; mk-2-06
+  notKd: f([A, KV, KI, MO], [MN, Z, SH]),
+  north: f([SH, MO], [MN, Z, KV, KI]),          // kl-2-01, mk-2-06; kl-2-02, kl-2-03; the altar: not stated
+  south: f([MN, KV, KI], [SH, Z, MO]),          // kl-2-01, kl-2-02, kl-2-03
+  gold: f([MN, Z], [A, MO]),                    // kl-1-05 (שמות כה), kt-1-02; kl-1-07 (stones)
+  mayim: f([KI, A], [Z]),                       // kl-1-04, md-1-09; kt-1-06 (no libation on the golden altar)
+  water: f([KI], [KV, MN, Z, SH]),              // kl-4-07 (״מימיו״)
+  deshen: f([A, Z], [KI, KV, SH, MO]),          // tm-1-02, kt-2-02
+  gechalim: f([A, Z], [KI, KV, SH, MN]),        // kt-2-01, kt-2-04
+  evarim: f([KV, A], [KI, MN, Z, SH, MO]),      // tm-2-06, tm-2-01; kt-1-06 (no olah on the golden altar)
+  len32: f([KV, A], [Z, MN, SH]),               // kl-3-03, mk-2-10; kl-3-07
+  notAltar: f([KV, KI, MN, SH, MO], [A, Z]),    // kl-1-01, kl-1-02
 };
-/** the scenes: one or two per answer, every one leads to one thing */
+/** the clues: [prop, true, text, source, item] — the item is the verified content item the clue stands on */
+export const CLUE = {
+  inAz: ['p:inAz', true, 'עומד בעזרה', 'רמב״ם בית הבחירה א, ו', 'kl-1-01'],
+  inKd: ['p:inKd', true, 'עומד בקודש, בתוך ההיכל', 'רמב״ם בית הבחירה א, ו', 'kl-1-02'],
+  notKd: ['p:notKd', true, 'עומד מחוץ להיכל', 'רמב״ם בית הבחירה א, ו; ה, ט', 'kl-1-02'],
+  north: ['p:north', true, 'עומד בצד הצפון', 'רמב״ם בית הבחירה א, ז; ה, ט', 'kl-2-01'],
+  south: ['p:south', true, 'עומד בצד הדרום', 'רמב״ם בית הבחירה א, ז; משנה מדות ג, ג; ג, ו', 'kl-2-02'],
+  gold: ['p:gold', true, 'עשוי זהב', 'שמות כה, לא; רמב״ם תמידין ומוספין ג, א', 'kt-1-02'],
+  mayim: ['p:mayim', true, 'יש בו עבודה עם מים', 'רמב״ם בית הבחירה א, ו; רמב״ם תמידין ומוספין י, ו', 'md-1-09'],
+  water: ['p:water', true, 'מחזיק מים בתוכו', 'משנה יומא ג, י', 'kl-4-07'],
+  deshen: ['p:deshen', true, 'בבוקר מדשנים אותו', 'רמב״ם תמידין ומוספין ד, ה; ג, ד', 'tm-1-02'],
+  gechalim: ['p:gechalim', true, 'יש עליו גחלים בוערות', 'משנה תמיד ב, ה; ו, ב', 'kt-2-04'],
+  evarim: ['p:evarim', true, 'מניחים עליו את איברי התמיד', 'משנה תמיד ד, ג; משנה יומא ב, ד', 'tm-2-06'],
+  len32: ['p:len32', true, 'אורכו 32 אמה', 'משנה מדות ג, ג; ה, א', 'kl-3-03'],
+  notAltar: ['p:notAltar', true, 'זה לא מזבח', 'רמב״ם בית הבחירה א, ו', 'kl-1-01'],
+};
+/** the scenes: two per answer where the sources allow (בית המוקד: one), 3–4 clues each, every one leads to one thing */
 export const SCENES = [
-  { a: 'מזבח העולה', c: ['stone', 'tapuach'] }, { a: 'מזבח העולה', c: ['nekavim', 'deshen'] },
-  { a: 'הכבש', c: ['tables', 'gechalim'] }, { a: 'הכבש', c: ['evarim', 'len32'] },
-  { a: 'הכיור', c: ['dadim', 'mochni'] },
-  { a: 'המנורה', c: ['nerot', 'even3'] },
-  { a: 'מזבח הזהב', c: ['ama', 'teni'] }, { a: 'מזבח הזהב', c: ['machta', 'chinuch'] },
-  { a: 'בית המוקד', c: ['kipa', 'ptachim'] }, { a: 'בית המוקד', c: ['zkenim', 'lishkot'] },
+  { a: A, c: ['mayim', 'deshen', 'gechalim'] }, { a: A, c: ['inAz', 'deshen', 'evarim'] },
+  { a: KV, c: ['south', 'evarim', 'notAltar'] }, { a: KV, c: ['evarim', 'len32', 'notAltar'] },
+  { a: KI, c: ['south', 'water', 'notAltar'] }, { a: KI, c: ['inAz', 'south', 'water', 'notAltar'] },
+  { a: MN, c: ['inKd', 'south', 'gold'] }, { a: MN, c: ['inKd', 'south', 'notAltar'] },
+  { a: Z, c: ['inKd', 'gold', 'gechalim'] }, { a: Z, c: ['gold', 'deshen', 'gechalim'] },
+  { a: MO, c: ['notKd', 'north', 'notAltar'] },
 ];
-/** does thing k fit clue id? a feature (f:) is true only for its own thing */
+/** every thing the child weighs: the answers and the decoy */
+export const ALL = [...Object.keys(K), SH];
+/** does thing k fit clue id? true / false / null (the sources don't say — it stays a candidate) */
 export function fits(k, id) {
-  const [p, v] = CLUE[id];
-  if (p.startsWith('f:')) return p.slice(2) === k ? v : false;
-  const x = K[k][p];
-  return x === undefined ? null : x === v;
+  const x = FACT[CLUE[id][0].slice(2)][k];
+  return x === undefined ? null : x === CLUE[id][1];
 }
-export const candidates = (clues) => NAMES.filter((k) => clues.every((id) => fits(k, id) !== false));
+export const candidates = (clues) => ALL.filter((k) => clues.every((id) => fits(k, id) !== false));
 export const unique = (s) => { const c = candidates(s.c); return c.length === 1 && c[0] === s.a; };
 export function card(a) {
   const k = K[a];

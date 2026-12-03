@@ -38,3 +38,11 @@ test('director: a return visit plays every minigame once, then ends; 3 of the la
   assert.match(D, /REP\.kinds\.every\(\(k\) => REP\.done\.has\(k\)\)/);
   assert.match(D, /concat\(stars >= 3 \? 1 : 0\)\.slice\(-4\)/);
 });
+test('seed01: the planning done but the Mount part-built is continued, not skipped (rule 67 r2)', () => {
+  const G = {}; seedNew(G, 2); const full = G.h139;
+  const M = createH140(null); M.st.intro = 1; M.st.s0.intro = 1;
+  for (let i = 0; i < 40 && !M.S0.ready(); i++) { const m = M.next(); if (!m) break; M.pick(m.id); M.done({ stars: 3, out: {} }); }
+  M.st.s0.ended = 1; const G2 = { h139: JSON.parse(JSON.stringify(M.st)) };
+  assert.ok(!createH140(G2.h139).finished());
+  seedNew(G2, 2); assert.ok(createH140(G2.h139).finished(), 'the Mount is finished by the crews'); assert.ok(full);
+});

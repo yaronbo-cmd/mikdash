@@ -25,7 +25,7 @@ function playThrough(M, outOf, max = 600, prefer = null) {
   return M.finished();
 }
 export function seed01(G) {
-  if (G.h139 && G.h139.s0 && G.h139.s0.ended) return false;
+  if (G.h139) { try { if (createH140(JSON.parse(JSON.stringify(G.h139))).finished()) return false; } catch (e) { /* (a save the model cannot read is continued below from a fresh one) */ } }   // rule 67 r2 (ChatGPT): the planning ended is not the Mount built
   const M = from(G.h139, (x) => createH140(x), () => null); const s0 = M.st.s0; s0.intro = 1; M.st.intro = 1;
   for (let i = 0; i < 40 && !M.S0.ready(); i++) { const m = M.next(); if (!m) break; M.pick(m.id); M.done({ stars: 3, out: OUT0[m.k] || {} }); }
   s0.ended = 1; s0.mountSeen = 1;

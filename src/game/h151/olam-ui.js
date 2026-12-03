@@ -27,6 +27,9 @@ const CSS = `
 @media (max-height:420px){.h151-row{min-height:50px;padding:6px 10px}.h151-tx b{font-size:15px}}
 `;
 const LV = ['', 'א', 'ב', 'ג'];
+const one = (x) => (x && typeof x === 'object' ? `${x.t} ${LV[x.lv] || x.lv}` : `רמה ${LV[x] || x}`);
+// rule 67 r2 (Gemini): a stage with many minigames (stage 01 has 8) shows two by name and the rest as a count, so the row stays short
+const lvLine = (lv) => (lv.length > 3 ? `${lv.slice(0, 2).map(one).join(' · ')} · ועוד ${lv.length - 2}` : lv.map(one).join(' · '));
 let el = null;
 export function closeOlam() { if (el) { el.remove(); el = null; } }
 export function openOlam(o) {
@@ -37,7 +40,7 @@ export function openOlam(o) {
   const visiting = L.find((s) => s.visiting);
   const rows = L.map((s) => {
     const lv = Object.values(s.levels || {});
-    const sub = s.state === 'built' ? (s.champ ? '🏅 חותם שלמות · כל המשחקונים ברמה ג' : lv.length ? `נבנה ✓ · ${lv.map((x) => (x && typeof x === 'object' ? `${x.t} ${LV[x.lv] || x.lv}` : `רמה ${LV[x] || x}`)).join(' · ')}` : s.canVisit ? 'נבנה ✓ · אפשר לחזור ברמה הבאה' : 'נבנה ✓')
+    const sub = s.state === 'built' ? (s.champ ? '🏅 חותם שלמות · כל המשחקונים ברמה ג' : lv.length ? `נבנה ✓ · ${lvLine(lv)}` : s.canVisit ? 'נבנה ✓ · אפשר לחזור ברמה הבאה' : 'נבנה ✓')
       : s.state === 'now' ? 'בבנייה עכשיו' : `נפתח אחרי שלב ${s.n - 1}${s.prevName ? ' · ' + s.prevName : ''}`;
     const btn = s.visiting ? '<span style="font-weight:900">אתם כאן</span>'
       : s.state === 'built' && s.canVisit ? `<button class="h151-go b" data-v="${s.n}">ביקור חוזר ›</button>`

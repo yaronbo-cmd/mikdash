@@ -687,7 +687,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     return L;
   }
   function repChamp() { const ks = repKinds(); return ks.length > 0 && ks.every((k) => repRec(k).lv >= 3); }
-  function repNext(k) { const R = repRec(k); return R.lv >= 3 ? 'הרמה הגבוהה' : `★★★ ${R.s3 | 0} מתוך 3 לרמה ${'אבג'[R.lv]}`; }
+  function repNext(k) { const R = repRec(k); if (R.lv >= 3) return 'הרמה הגבוהה'; const h = Array.isArray(R.h) ? R.h : []; const box = [...h.map((x) => (x ? '★' : '▫')), ...Array(Math.max(0, 4 - h.length)).fill('·')].join(''); return `${box} · ★★★ ב־3 מתוך 4 → רמה ${'אבג'[R.lv]}`; }   // rule 67 r2 (ChatGPT): the last four visits as four boxes
   function repEnd(m, stars) {
     const R = repRec(m.k); R.n++; let up = false; REP.done.add(m.k);
     // rule 67 (Gemini 3.12): a miss no longer wipes the run: 3 three-star visits out of the last 4 lift the level
@@ -704,7 +704,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   function openList() {
     if (REP.on && REP.kinds.length && REP.kinds.every((k) => REP.done.has(k))) {   // rule 67 (ChatGPT 3.12): every minigame once per visit; then the visit ends
       OPEN = []; props().markers([]);
-      if (!REP.ending) { REP.ending = true; try { const J = o.juice && o.juice(); if (J && J.big) J.big('course', { title: 'הביקור הושלם!', sub: `${PK.name || ''} · חוזרים לבנייה` }); } catch (e) { /* */ } log('replay visit done'); setTimeout(() => { try { if (o.replayEnd) o.replayEnd(); } catch (e) { /* */ } }, 2200); }
+      if (!REP.ending) { REP.ending = true; try { const left = REP.kinds.filter((k) => repRec(k).lv < 3).length; if (SCo && SCo.add) SCo.add(40, 'visit'); const J = o.juice && o.juice(); if (J && J.big) J.big('course', { title: 'הביקור הושלם! +40', sub: left ? `${PK.name || ''} · לחותם שלמות: עוד ${left} משחקונים לרמה ג` : `${PK.name || ''} · חותם שלמות ✓` }); } catch (e) { /* */ }   /* rule 67 r2 (Gemini): the visit's own reward and the next goal */ log('replay visit done'); setTimeout(() => { try { if (o.replayEnd) o.replayEnd(); } catch (e) { /* */ } }, 2200); }
       return;
     }
     if (REP.on) { OPEN = repOpen(); props().markers(OPEN.map((q) => mkAt(q.sp))); return; }   // ── h151 ── ── /h151 ──
@@ -1028,7 +1028,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     // ── b131 ── (the onlookers come back when the film ends, not before it: the scribe's table stood in the pit's after-film) ── /b131 ──
     phase = 'film'; tPhase = 0; act = null; ending = false;
     M.done({ ...res, stars, loss: lossNow });   // ── h125 ── (the points the act's damage cost — the score's −N — in its result too) ── /h125 ──
-    const repUp = REP.on ? repEnd(m, stars) : false;   // ── h151 ── (the visit's level; the real model draws the world again) ── /h151 ──
+    const repUp = REP.on ? repEnd(m, stars) : false;
+    if (REP.on && !repUp) { try { const R = repRec(m.k); const h = heroAt(); if (h && R.lv < 3) word({ x: h.x, y: (h.y || 0) + 2.4, z: h.z }, stars >= 3 ? `★★★ נספר · ${R.s3} מתוך 3 לרמה ${'אבג'[R.lv]}` : `צריך ★★★ כדי שייספר · ${R.s3} מתוך 3`); } catch (e) { /* */ } }   // rule 67 r2 (Gemini): why the count moved, or not   // ── h151 ── (the visit's level; the real model draws the world again) ── /h151 ──
     syncMount(REP.on);
     // a sector closed: its grade on the hill and the pull-back (spec ש7: the hill came down there)
     // ── h111 ── (a pack says what closes a unit: stage 01 a sector, stage 02 a stretch of the wall) ── /h111 ──

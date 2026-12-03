@@ -61,8 +61,8 @@ export const CAL = [
   {n: 19, h: 0.75, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.06, perfProf: "pro", perfect: 0.02, seeds: 100}, ok: false, band: false},
   {n: 20, h: 0.725, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.11, perfProf: "pro", perfect: 0.02, seeds: 100}, ok: false, band: false},
   {n: 21, h: 0.9, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0, perfProf: "pro", perfect: 0, seeds: 100}, ok: false, band: false},
-  {n: 22, h: 0.81, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.07, perfProf: "pro", perfect: 0.05, seeds: 100}, ok: false, band: true},
-  {n: 23, h: 0.92, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.01, perfProf: "pro", perfect: 0, seeds: 100}, ok: false, band: false},
+  {n: 22, h: 0.7, see: 5, bossSee: 6, rates: {okProf: "mid", ok: 0.483, perfProf: "pro", perfect: 0.233, seeds: 60}, ok: false, band: false},
+  {n: 23, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.183, perfProf: "pro", perfect: 0.017, seeds: 60}, ok: false, band: false},
   {n: 24, h: 0.93, see: 8, bossSee: 6, rates: {okProf: "mid", ok: 0.01, perfProf: "pro", perfect: 0.01, seeds: 100}, ok: false, band: false},
 ];
 // ── /CAL ──

@@ -7,6 +7,7 @@ import * as M from '../src/game/ulam/shayara/model.js';
 import { LEVELS, TABLE, CAL, featuresOf, goalsOf, NAMES } from '../src/game/ulam/shayara/levels.js';
 import { makeBot, playOut, PROFILES } from '../src/game/ulam/shayara/bot.js';
 import { SHAYARA } from '../src/game/ulam/shayara/index.js';
+import { cameraOf, arrowsOf, BOOST_PX, JOY_SIDE } from '../src/game/ulam/shayara/view.js';
 
 const hyp = Math.hypot;
 const run = (W, n, f) => { const ev = []; for (let i = 0; i < n && !W.over; i++) { if (f) f(W, i); ev.push(...M.stepWorld(W)); } return ev; };
@@ -372,4 +373,21 @@ test('the contract: id, title, kind, levels(ctx) with locks and goals, run never
   }
   assert.equal(typeof SHAYARA.card({}).destroy, 'function'); // no DOM: a no-op card
   assert.ok(Object.keys(PROFILES).join() === 'begin,mid,pro,exact');
+});
+
+// ── review round 1: the screen
+test('(r1) the camera never shows outside the arena; the wind button ≥ 88 px; the ring in the left 55%; green arrows for prey', () => {
+  for (const [Wd, Hd] of [[640, 360], [844, 390]]) for (const L of [LEVELS[0], LEVELS[23]]) {
+    const W = M.makeWorld(L);
+    for (const [x, y, a] of [[0.5, 0.5, Math.PI], [L.arena[0] - 0.5, L.arena[1] - 0.5, 0], [L.arena[0] / 2, 0.5, -Math.PI / 2]]) {
+      W.me.x = x; W.me.y = y; W.me.ang = a;
+      const c = cameraOf(W, Wd, Hd), hw = Wd / c.s / 2, hh = Hd / c.s / 2;
+      assert.ok(c.cx - hw >= -1e-9 && c.cx + hw <= L.arena[0] + 1e-9, `x at ${Wd}`);
+      assert.ok(c.cy - hh >= -1e-9 && c.cy + hh <= L.arena[1] + 1e-9, `y at ${Wd}`);
+    }
+  }
+  assert.ok(BOOST_PX >= 88); assert.equal(JOY_SIDE, 0.55);
+  const W = M.makeWorld(lab({ start: [3, 9, 0], bots: [{ lvl: 1, kind: 'P', path: [[12, 9], [12, 12], [15, 12], [15, 9]] }, { lvl: 1, kind: 'P', path: [[3, 14], [6, 14], [6, 16], [3, 16]] }] })); setLvl(W, 3);
+  const prey = arrowsOf(W).filter((a) => a.small);
+  assert.equal(prey.length, 2); assert.equal(prey[0].c.id, 'b1');
 });

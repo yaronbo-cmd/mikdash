@@ -32,7 +32,7 @@ export const HOV = {
     3: { L: 120, deg: 16, acc: 0.8, posts: [0, 40, 80], pairs: true, rollers: 10, load: 50, bends: [[18, 38, -20], [62, 84, 26], [96, 112, -14]] },
   },
   dec: 1.5, slow: 0.5, good: 1.5, warn: 2.2, slipSecs: 0.5, tear: 100, tearSecs: 0.8, rope: 45, seg: 12, stopV: 0.1,
-  drift: { from: 1.5, rate: 0.9, back: 0.8, danger: 1.0, safe: 0.3, edge: 2.2, east: 0.6, perDeg: 1 / 20, save: 10 },   // build 152 (ג6, ו2): המחשה
+  drift: { from: 1.5, rate: 0.9, back: 0.8, danger: 1.0, safe: 0.3, edge: 2.2, east: 0.6, perDeg: 1 / 20, save: 10, brakeBack: 1.8 },   // build 152 (ג6, ו2): המחשה
   runOn: 1, hp: 3, reserve: 2, blink: 10, moveSecs: 0.5, bal: { ok: 10, warn: 15, turn: 30, secs: 1 },
   stop: [3, 6], pts: { roller: 10, move: 20, seg: 20, stop: 40, stopGood: 20, chain: 50 }, dmg: { light: 0, medium: 20, severe: 40 },
   cart: { at: 30, every: 14, cross: 4, half: 3 },   // the south: a cart crosses at the road's 30th amah every 14 s for 4 s (המחשה)
@@ -121,7 +121,7 @@ export function makeHovala({ lv = 1, region = 'sw', dest = null } = {}) {
     // toward the Kidron, so even on the straight). Braking back into the good band brings it back: a save. At the edge it slips (the
     // east: it falls to the Kidron — the spec's severe loss).
     { const D = HOV.drift, lean = Math.abs(M.bendAt(M.s)) * D.perDeg + (region === 'e' ? D.east : 0);
-      if (M.v > D.from && lean > 0) M.side += D.rate * (M.v - D.from) * lean * dt; else M.side = Math.max(0, M.side - D.back * dt);
+      if (M.v > D.from && lean > 0) M.side += D.rate * (M.v - D.from) * lean * dt; else M.side = Math.max(0, M.side - D.back * (1 + D.brakeBack * M.brake) * dt);   // build 152 round 2 (Gemini): a firm brake steadies the stone fast
       if (!M.danger && M.side >= D.danger) { M.danger = true; ev({ k: 'drift' }); }
       if (M.danger && M.side <= D.safe) { M.danger = false; M.saves++; M.pts += D.save; ev({ k: 'score', why: 'save', pts: D.save, grade: 'good' }); ev({ k: 'saved' }); }
       if (M.side >= D.edge) { M.side = 0; M.danger = false; ev({ k: 'fall', east: region === 'e' }); return void slip('drift'); } }   // (fall: the view shows the slide off the road — ChatGPT, rule 67 round 1)

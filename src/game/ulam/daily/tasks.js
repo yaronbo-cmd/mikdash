@@ -70,13 +70,13 @@ export const POOL = Object.freeze({
   ],
   regel: [
     [t(1, 'ok'), t(3, 'ok'), t(5, 'ok'), t(2, 'ok'), t(7, 'ok')],
-    [t(4, 'good'), t(8, 'good'), t(24, 'ok'), t(6, 'good'), t(23, 'ok')],
+    [t(19, 'good'), t(21, 'good'), t(24, 'ok'), t(22, 'good'), t(23, 'ok')],
     [t(9, 'perfect'), t(16, 'perfect'), t(17, 'perfect'), t(12, 'perfect'), t(18, 'perfect')],
   ],
   shayara: [
     [t(1, 'ok'), t(2, 'ok'), t(4, 'ok'), t(3, 'ok'), t(6, 'ok')],
-    [t(17, 'good'), t(5, 'perfect'), t(19, 'ok'), t(7, 'perfect'), t(24, 'ok')],
-    [t(22, 'perfect'), t(21, 'perfect'), t(20, 'good'), t(9, 'perfect'), t(10, 'perfect')],
+    [t(17, 'good'), t(2, 'perfect'), t(19, 'ok'), t(4, 'perfect'), t(24, 'ok')],
+    [t(22, 'perfect'), t(21, 'perfect'), t(23, 'perfect'), t(14, 'perfect'), t(20, 'perfect')],
   ],
 });
 /** the replacements made by the bands check (game, tier, index: from → to, and why) — filled by the check's report */
@@ -135,6 +135,14 @@ export const REPLACED = Object.freeze([
   { game: 'shayara', tier: 2, index: 0, from: [13, 'perfect'], to: [22, 'perfect'], rate: [0.40, 0.20] },
   { game: 'shayara', tier: 2, index: 1, from: [12, 'good'], to: [21, 'perfect'], rate: [0.53, 0.22] },
   { game: 'shayara', tier: 2, index: 4, from: [11, 'ok'], to: [10, 'perfect'], rate: [0.93, 0.23] },
+  { game: 'regel', tier: 1, index: 0, from: [4, 'good'], to: [19, 'good'], rate: [0.87, 0.52] },
+  { game: 'regel', tier: 1, index: 1, from: [8, 'good'], to: [21, 'good'], rate: [0.83, 0.52] },
+  { game: 'regel', tier: 1, index: 3, from: [6, 'good'], to: [22, 'good'], rate: [0.80, 0.51] },
+  { game: 'shayara', tier: 1, index: 1, from: [5, 'perfect'], to: [2, 'perfect'], rate: [0.30, 0.52] },
+  { game: 'shayara', tier: 1, index: 3, from: [7, 'perfect'], to: [4, 'perfect'], rate: [0.27, 0.53] },
+  { game: 'shayara', tier: 2, index: 2, from: [20, 'good'], to: [23, 'perfect'], rate: [0.37, 0.20] },
+  { game: 'shayara', tier: 2, index: 3, from: [9, 'perfect'], to: [14, 'perfect'], rate: [0.38, 0.23] },
+  { game: 'shayara', tier: 2, index: 4, from: [10, 'perfect'], to: [20, 'perfect'], rate: [0.42, 0.13] },
 ]);
 
 /* ── dates ── */

@@ -75,7 +75,7 @@ export const POOL = Object.freeze({
   ],
   shayara: [
     [t(1, 'ok'), t(2, 'ok'), t(4, 'ok'), t(3, 'ok'), t(6, 'ok')],
-    [t(17, 'good'), t(2, 'perfect'), t(19, 'ok'), t(4, 'perfect'), t(24, 'ok')],
+    [t(17, 'good'), t(2, 'perfect'), t(23, 'ok'), t(4, 'perfect'), t(24, 'ok')],
     [t(22, 'perfect'), t(21, 'perfect'), t(23, 'perfect'), t(14, 'perfect'), t(20, 'perfect')],
   ],
 });
@@ -146,6 +146,7 @@ export const REPLACED = Object.freeze([
   { game: 'shir', tier: 1, index: 2, from: [17, 'ok'], to: [22, 'ok'], rate: [0.74, 0.67] },
   { game: 'shir', tier: 1, index: 4, from: [21, 'ok'], to: [14, 'good'], rate: [0.78, 0.51] },
   { game: 'regel', tier: 1, index: 2, from: [24, 'ok'], to: [20, 'good'], rate: [0.71, 0.50] },
+  { game: 'shayara', tier: 1, index: 2, from: [19, 'ok'], to: [23, 'ok'], rate: [0.73, 0.67] },
 ]);
 
 /* ── dates ── */

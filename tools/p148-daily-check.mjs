@@ -11,6 +11,7 @@
 //   regel    its CAL block (tools/p148-regel-calibrate.mjs): ok, wG, wP of the calibration bot (200 seeds a level)
 //   shayara  its CAL holds only ok / perfect, each on a different profile; so the medium bot ('mid', bot.js playOut) is run here on
 //            every level, bot seeds 1…RUNS (default 60), in worker threads — ok+, good+, perfect from the same runs
+//            (── r2 ── with holdXp = the level's pxp, as tools/p148-shayara-calibrate.mjs plays it: the child knows the points target)
 //   node tools/p148-daily-check.mjs [--runs=60]            print the table and the proposed replacements
 //   node tools/p148-daily-check.mjs --write                and write the final POOL rows of the three (and REPLACED) into tasks.js
 import fs from 'fs';
@@ -23,7 +24,7 @@ if (!isMainThread) {
   const { playOut } = await import('../src/game/ulam/shayara/bot.js');
   parentPort.on('message', ({ id, n, seed }) => {
     let grade = 'fail';
-    try { grade = playOut(LEVELS[n - 1], 'mid', seed).grade || 'fail'; } catch (e) { grade = 'fail'; }
+    try { grade = playOut(LEVELS[n - 1], 'mid', seed, LEVELS[n - 1].pxp ? { holdXp: LEVELS[n - 1].pxp } : {}).grade || 'fail'; } catch (e) { grade = 'fail'; }
     parentPort.postMessage({ id, n, grade });
   });
 } else {

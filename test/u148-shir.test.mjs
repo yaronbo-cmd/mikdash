@@ -333,6 +333,14 @@ test('the screen (§2.2): the lanes at 640×360 and 844×390, and the touch → 
   assert.equal(M.laneAt(a, a.x[0] + a.w + a.gap / 2, 300), 0); assert.equal(M.laneAt(a, a.x[0] + a.w + a.gap / 2 + 0.01, 300), 1);
   assert.equal(M.laneAt(a, a.x[3] + a.w + 39.999, 300), 3); assert.equal(M.laneAt(a, a.x[3] + a.w + 40.01, 300), -1);
   assert.equal(M.laneAt(a, a.x[2] - 39.999, 300), 2); assert.equal(M.laneAt(a, a.x[2] - 40.01, 300), -1);
+  // review round 1: each lane's hit zone is the whole column, from the top of the lane (y 48) down to the bottom of its button
+  for (const Lx of [a, b, M.lanesFor(844, 390, 47, 47)]) {
+    for (let l = 0; l < 4; l++) for (let y = Lx.yTop; y <= Lx.H; y += 3) {
+      assert.equal(M.laneAt(Lx, Lx.x[l] + Lx.w / 2, y), l, `lane ${l} at y ${y}`);
+      assert.equal(M.laneAt(Lx, Lx.x[l] + 1, y), l); assert.equal(M.laneAt(Lx, Lx.x[l] + Lx.w - 1, y), l);
+    }
+    assert.ok(Lx.yHit + Lx.padH <= Lx.H + 1e-9);
+  }
   // §2.13.7: the calibration is kept as accepted, −50…350 ms
   assert.equal(M.delayOf({ shirCal: true, shirOffset: 300 }, {}), 0.3); assert.equal(M.delayOf({ shirCal: true, shirOffset: -50 }, {}), -0.05);
   assert.equal(M.delayOf({ shirCal: true, shirOffset: 500 }, {}), 0.35); assert.equal(M.delayOf({ shirCal: true, shirOffset: -90 }, {}), -0.05);

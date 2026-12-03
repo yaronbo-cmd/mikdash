@@ -89,6 +89,7 @@ export function playShir(o) {
     let lastBeat = -1, beatFlash = 0, verseGlow = 0;
     const queue = [], held = new Map(), fx = [], words = [], banners = [], flash = [0, 0, 0, 0], padLit = [0, 0, 0, 0], stars = [];
     let vignette = 0, starsGot = 0, combo = 0, comboPop = 0, finale = null, shown = [];
+    let mileT = -1e9, verseStep = 1, verseT = -1e9;   // (the streak's milestone pop; the verse the song is in and when it began)
     const torches = endless || (n && n >= 22);
 
     function layout() {
@@ -137,7 +138,7 @@ export function playShir(o) {
       chart = endless ? buildEndless(endless.seed, 24, endless.songs) : buildChart(song, o.cal);
       J = makeJudge(chart);
       queue.length = 0; held.clear(); fx.length = 0; words.length = 0; banners.length = 0; stars.length = 0;
-      starsGot = 0; combo = 0; finale = null; rewound = false; vignette = 0; verseGlow = 0; lastBeat = -1;
+      starsGot = 0; combo = 0; finale = null; rewound = false; vignette = 0; verseGlow = 0; lastBeat = -1; mileT = -1e9; verseStep = 1; verseT = -1e9;
       for (let i = 0; i < 4; i++) { flash[i] = 0; padLit[i] = 0; }
       if (A) A.stopAll();
       D = delayOf(prefs, A && A.ctx);   // (one correction: the calibration's, else the output latency; read again after a calibration)
@@ -162,7 +163,7 @@ export function playShir(o) {
         burst(x, Lo.yHit, e.q === 'c' ? 16 : 10, GOLD, { v: e.q === 'c' ? 4 : 3, size: 3 });
         padLit[nn.lane] = now(); for (let k = words.length - 1; k >= 0; k--) if (words[k].lane === nn.lane) words.splice(k, 1); words.push({ text: Q_HE[e.q], lane: nn.lane, t0: now(), q: e.q });
         combo = e.combo; comboPop = now();
-        if (combo > 0 && combo % 25 === 0) { banner(`רצף ${combo}!`, { size: 34, dur: 1200 }); haptic(25); sfx('combo'); }
+        if (combo > 0 && combo % 25 === 0) { mileT = now(); haptic(25); sfx('combo'); }   // (the one streak label pops; no second label)
         haptic(e.q === 'c' ? 8 : 5);
         if (!chart.endless && nn.verse === 1) checkStars();
       } else if (e.k === 'miss' || e.k === 'discord') {
@@ -174,8 +175,9 @@ export function playShir(o) {
       } else if (e.k === 'hold') {
         if (e.beats > 0 && !e.cut) { const nn = chart.notes[e.i]; burst(laneCx(nn.lane), Lo.yHit, 8, ['#FFFFFF', '#FFE27A'], { v: 2.5, size: 2.6 }); }
       } else if (e.k === 'verse') {
-        if (e.v === 1) { starsGot = 3; banner('★★★ השיר נשמע!', { size: 32, dur: 1500 }); banner('הבית המהיר!', { size: 30, dur: 1500, delay: 1500 }); sfx('win3'); haptic(40); verseGlow = 1; }
-        if (e.v === 2) { banner('טוב! ועכשיו הקצב המהיר ביותר', { size: 26, dur: 1800 }); sfx('win3'); haptic(40); verseGlow = 2; }
+        // (the verse's banner comes at the boundary itself, in frame(): "בית 2 · הליווי נכנס", "בית 3 · הקצב מתפצל")
+        if (e.v === 1) { starsGot = 3; sfx('win3'); haptic(40); verseGlow = 1; }
+        if (e.v === 2) { sfx('win3'); haptic(40); verseGlow = 2; }
         if (e.v === 3) startFinale('perfect');
       } else if (e.k === 'dead') {
         deadT = now();
@@ -384,6 +386,11 @@ export function playShir(o) {
         }
         const bt = beatAt(sN);
         if (bt !== lastBeat) { lastBeat = bt; beatFlash = now(); }
+        // the verse boundary: a 1.2 s banner, the hall warms, the lanes glow; the song goes on
+        if (!chart.endless && !J.S.dead && verseStep < 3 && sN >= chart.verses[verseStep].start - 1e-9) {
+          verseStep++; verseT = now();
+          banner(verseStep === 2 ? 'בית 2 · הליווי נכנס' : 'בית 3 · הקצב מתפצל', { size: 28, dur: 1200, y: 0.3 });
+        }
       } else if (phase === 'end') for (const e of J.S.events.splice(0)) onEvent(e);
       draw();
     }
@@ -402,16 +409,26 @@ export function playShir(o) {
       g.fillRect(Lo.x[1] + Lo.w, 0, Lo.x[2] - Lo.x[1] - Lo.w, Hd);
       g.restore();
       drawFlames(g, Wd, Hd, Lo, T, torches, verseGlow);
-      drawLevites(g, Wd, Hd, Lo, T, combo);
+      const playing = phase === 'play' && chart;
+      // during play the Levites and the podium step back (dimmed): the eye stays on the lanes
+      g.save(); if (playing) g.globalAlpha = 0.45; drawLevites(g, Wd, Hd, Lo, T, combo); g.restore();
+      if (playing) { g.fillStyle = 'rgba(10,6,16,0.38)'; g.fillRect(Lo.x[1] + Lo.w + 2, Lo.yTop + 60, Lo.x[2] - Lo.x[1] - Lo.w - 4, Hd - Lo.yTop - 60); }
+      // the verse's step up: the hall warms (a little more each verse, a pulse at the boundary)
+      const wk = Math.max(0, 1 - (T - verseT) / 1200);
+      if (playing && (verseStep > 1 || wk > 0)) {
+        g.save(); g.globalCompositeOperation = 'lighter';
+        g.fillStyle = rad(g, cx, Hd * 0.45, 10, Wd * 0.7, [[0, `rgba(255,140,50,${0.05 * (verseStep - 1) + 0.16 * wk})`], [1, `rgba(255,110,30,${0.03 * (verseStep - 1) + 0.06 * wk})`]]);
+        g.fillRect(0, 0, Wd, Hd); g.restore();
+      }
       // the lanes
       for (let l = 0; l < 4; l++) drawLane(l, sN, T);
       if (chart) drawTiles(sN, T);
       drawPads(T);
       // feedback words above the line
       for (let i = words.length - 1; i >= 0; i--) {
-        const w = words[i], k = (T - w.t0) / 650; if (k >= 1) { words.splice(i, 1); continue; }
-        g.save(); g.globalAlpha = 1 - k * k; g.font = `900 ${w.q === 'c' ? 19 : 16}px ${FONT}`; g.textAlign = 'center'; g.direction = 'rtl';
-        g.lineWidth = 3.5; g.strokeStyle = 'rgba(30,14,4,.85)'; const y = Lo.yHit - 56 - k * 22, x = laneCx(w.lane);
+        const w = words[i], k = (T - w.t0) / 400; if (k >= 1) { words.splice(i, 1); continue; }   // (small, gone within 0.4 s)
+        g.save(); g.globalAlpha = 1 - k; g.font = `800 ${w.q === 'c' ? 14 : 13}px ${FONT}`; g.textAlign = 'center'; g.direction = 'rtl';
+        g.lineWidth = 3; g.strokeStyle = 'rgba(30,14,4,.85)'; const y = Lo.yHit - 34 - k * 14, x = laneCx(w.lane);
         g.strokeText(w.text, x, y); g.fillStyle = w.q === 'x' ? '#FF8A7A' : w.q === 'c' ? '#FFF3A8' : w.q === 'n' ? '#FFD45A' : '#E8C9A0'; g.fillText(w.text, x, y); g.restore();
       }
       // particles
@@ -453,13 +470,18 @@ export function playShir(o) {
       }
       const fk = Math.max(0, 1 - (T - flash[l]) / 300);
       if (fk > 0) { g.fillStyle = `rgba(224,36,26,${0.45 * fk})`; rr(g, x, top - 6, w, h + 6, 8); g.fill(); }
-      // the hit line
-      g.fillStyle = lin(g, x, 0, x + w, 0, [[0, '#A8650A'], [0.5, '#FFE27A'], [1, '#A8650A']]); g.fillRect(x, Lo.yHit - 2, w, 4);
+      // a new verse: the lanes glow for 1.2 s
+      const gk = phase === 'play' ? Math.max(0, 1 - (T - verseT) / 1200) : 0;
+      if (gk > 0) { g.save(); g.strokeStyle = `rgba(255,200,90,${0.9 * gk})`; g.lineWidth = 3; g.shadowColor = '#FFB347'; g.shadowBlur = 16 * gk; rr(g, x + 1, top - 5, w - 2, h + 4, 8); g.stroke(); g.restore(); }
+      // the hit line: thick and bright
+      g.save(); g.shadowColor = 'rgba(255,226,122,0.9)'; g.shadowBlur = 10;
+      g.fillStyle = lin(g, x, 0, x + w, 0, [[0, '#C98A22'], [0.5, '#FFF6C8'], [1, '#C98A22']]); g.fillRect(x, Lo.yHit - 3.5, w, 7); g.restore();
     }
     const taOf = (B) => { const seg = chart.endless ? chart.segs[B.seg] : null; return seg ? seg.ta : chart.verses[B.verse - 1].ta; };
     function drawTiles(sN, T) {
       const top = Lo.yTop, span = Lo.yHit - top, N = chart.notes, w = Lo.w - 8;
       g.save(); g.beginPath(); g.rect(0, top - 6, Wd, Hd - top + 6); g.clip();
+      let nextT = null;   // (the next tile to hit, and its twin: a bright glowing edge)
       for (let i = 0; i < N.length; i++) {
         const nn = N[i], v = span / nn.ta;
         const y = Lo.yHit - (nn.t - sN) * v;
@@ -481,7 +503,8 @@ export function playShir(o) {
         const missed = r && r.q === 'm';
         const deadOne = J.S.dead && J.S.deadNote === i;
         if (missed) g.globalAlpha = deadOne ? 1 : Math.max(0, 0.7 - (sN - nn.t) * 1.5);
-        drawTile(x, y, w, tail, nn, missed || deadOne, nn.t - sN <= 0.25 && nn.t - sN > -0.14 && !missed);
+        if (!r && nextT == null && nn.t - sN > -0.14) nextT = nn.t;
+        drawTile(x, y, w, tail, nn, missed || deadOne, !r && !J.S.dead && nextT != null && Math.abs(nn.t - nextT) < 1e-9);
         g.globalAlpha = 1;
       }
       g.restore();
@@ -499,7 +522,7 @@ export function playShir(o) {
       g.fillStyle = 'rgba(255,255,255,0.45)'; rr(g, x + 5, yT + 4, w - 10, 7, 4); g.fill();
       if (nn.flags.includes('d')) { g.fillStyle = 'rgba(90,40,4,0.55)'; g.font = `900 14px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('✦', x + w / 2, y + 3); }
       if (nn.flags.includes('t')) { g.strokeStyle = 'rgba(90,40,4,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x + w * 0.3, y + 6); g.lineTo(x + w * 0.5, y - 2); g.lineTo(x + w * 0.7, y + 6); g.stroke(); }
-      if (ring) { g.strokeStyle = '#FFFFFF'; g.lineWidth = 3; rr(g, x - 3, yT - 3, w + 6, h + 6, 12); g.stroke(); }
+      if (ring) { g.save(); g.shadowColor = '#FFF3B0'; g.shadowBlur = 14; g.strokeStyle = '#FFFFFF'; g.lineWidth = 3.5; rr(g, x - 3, yT - 3, w + 6, h + 6, 12); g.stroke(); g.restore(); }
     }
     function drawPads(T) {
       for (let l = 0; l < 4; l++) {
@@ -544,11 +567,13 @@ export function playShir(o) {
         }
       }
       // the streak, big, over the stand
+      // the streak: ONE label; every 25 it pops for 0.9 s as "רצף N!" (bigger, gold), then goes back to "רצף N"
       if (combo >= 3 && phase === 'play') {
-        const k = Math.max(0, 1 - (T - comboPop) / 160);
-        g.save(); g.translate(Wd / 2, Hd * 0.5); g.scale(1 + 0.12 * k, 1 + 0.12 * k);
-        g.font = `900 ${Math.max(26, Math.min(40, Hd * 0.1))}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-        g.lineWidth = 6; g.strokeStyle = 'rgba(30,14,4,0.8)'; g.strokeText(`רצף ${combo}`, 0, 0); g.fillStyle = '#FFE9A8'; g.fillText(`רצף ${combo}`, 0, 0); g.restore();
+        const k = Math.max(0, 1 - (T - comboPop) / 160), mk = T - mileT < 900 ? Math.max(0, 1 - (T - mileT) / 900) : 0, txt = mk > 0 ? `רצף ${combo}!` : `רצף ${combo}`;
+        const sc = 1 + 0.12 * k + 0.3 * mk;
+        g.save(); g.translate(Wd / 2, Hd * 0.5); g.scale(sc, sc); g.globalAlpha = mk > 0 ? 1 : 0.85;
+        g.font = `900 ${Math.max(24, Math.min(36, Hd * 0.09))}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+        g.lineWidth = 6; g.strokeStyle = 'rgba(30,14,4,0.8)'; g.strokeText(txt, 0, 0); g.fillStyle = mk > 0 ? '#FFD23A' : '#FFE9A8'; g.fillText(txt, 0, 0); g.restore();
       }
       // the stars flying to the board
       for (let i = stars.length - 1; i >= 0; i--) {

@@ -77,3 +77,24 @@ test('answers are real and once: store now, later after the next work; a missed 
   assert.equal(W.current(), null, `gone after ${STAY} works`);
   assert.equal(N150.store.free('even'), 4, 'no fine');
 });
+
+test('the stone gate: only stone works from stage 3 on; reserved at the start, used on a finished work, given back on a lost one', () => {
+  const { W, N150 } = setup({ built: 3 });
+  assert.equal(W.gate({ id: 'kanaf1', k: 'kanaf' }, 'h144'), null, 'a door is not stone');
+  assert.equal(W.gate({ id: 'y', k: 'yesod' }, 'h131'), null, 'the altar is field stones, not from this store');
+  const g = W.gate({ id: 'maalot', k: 'maalot' }, 'h145'); assert.ok(g.ok); assert.equal(N150.store.free('even'), 4 - 2, 'the opening stock, 2 reserved');
+  assert.ok(W.gate({ id: 'maalot', k: 'maalot' }, 'h145').again, 'the same work asked again reserves once');
+  W.workEnd({ stars: 0, lost: true }); assert.equal(N150.store.free('even'), 4, 'a lost work gives the stone back');
+  W.gate({ id: 'maalot', k: 'maalot' }, 'h145'); const e = W.workEnd({ stars: 2 }); assert.equal(e.used, 2); assert.equal(N150.store.free('even'), 2);
+  W.gate({ id: 'maalot2', k: 'maalot' }, 'h145'); W.workEnd({ stars: 3 }); assert.equal(N150.store.free('even'), 0);
+  const no = W.gate({ id: 'ot1', k: 'ot' }, 'h145'); assert.equal(no.ok, false); assert.equal(no.lack, 1);
+});
+
+test('the quarry by hand gives stones by the quality of the work (free: 0 dinars builds everything); replays use no stone', () => {
+  const { W, N150, B } = setup({ built: 3, dinars: 0 });
+  W.opening(); const s0 = N150.store.free('even');
+  W.workEnd({ stars: 3, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(N150.store.free('even'), s0 + 4);
+  W.workEnd({ stars: 1, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(N150.store.free('even'), s0 + 6);
+  W.workEnd({ stars: 3, rep: true, pack: 'h139', k: 'choma' }); assert.equal(N150.store.free('even'), s0 + 6, 'only the quarry');
+  assert.equal(B.purse().dinars, 0);
+});

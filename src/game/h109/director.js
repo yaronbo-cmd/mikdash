@@ -977,6 +977,12 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // ── /h111 ──
   function beginAct() {
     const A = ACTS[mission.k]; if (!A) { M.done({ stars: 0 }); openMission(); return; }
+    // ── b154 ── (build 154, management wave 2: a building work that takes material from the hill's store — the gate answers; a work
+    // whose material is not there does not begin: the mission opens again and the management shows why and the way to get it) ── /b154 ──
+    if (o.gate && !REP.on && !ONLY) {
+      let gt = null; try { gt = o.gate(mission, PK); } catch (e) { gt = null; }
+      if (gt && gt.ok === false) { const m0 = mission; try { M.pick(null); } catch (e) { /* */ } mission = null; byWalk = false; VIS.lastK = m0.k; emit('h109gate', { id: m0.id, k: m0.k, pack: PK.key, ...gt }); openMission(); return; }
+    }
     props().marker(null);
     phase = 'act'; tPhase = 0; line(''); ptr.down = false; lossNow = 0; actWord = null;
     // ── b131 ── (fix round 1: every act begins with no finger of another's — a finger kept from the last act's pinch map or look (its
@@ -1030,6 +1036,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     phase = 'film'; tPhase = 0; act = null; ending = false;
     M.done({ ...res, stars, loss: lossNow });   // ── h125 ── (the points the act's damage cost — the score's −N — in its result too) ── /h125 ──
     const repUp = REP.on ? repEnd(m, stars) : false;
+    emit('h109end', { id: m.id, k: m.k, stars, lost: !!res.lost, rep: !!REP.on, pack: (PK && PK.key) || '' });   // ── b154 ── (build 154: the management's wave 2 hears every finished work: a shift's crew goes home, a messenger's 'later' comes) ── /b154 ──
     if (REP.on && !repUp) { try { const R = repRec(m.k); const h = heroAt(); if (h && R.lv < 3) word({ x: h.x, y: (h.y || 0) + 2.4, z: h.z }, stars >= 3 ? `★★★ נספר · ${R.s3} מתוך 3 לרמה ${'אבג'[R.lv]}` : `צריך ★★★ כדי שייספר · ${R.s3} מתוך 3`); } catch (e) { /* */ } }   // rule 67 r2 (Gemini): why the count moved, or not   // ── h151 ── (the visit's level; the real model draws the world again) ── /h151 ──
     syncMount(REP.on);
     // a sector closed: its grade on the hill and the pull-back (spec ש7: the hill came down there)
@@ -1259,12 +1266,12 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     },
     visiting: () => VIS.on,
     // ── h151 ── a finished stage opened again for return visits (any pack; stage 09's own visits first) ── /h151 ──
-    replays: () => {
-      if (PK.visits) { const ok = api.visits(); if (ok && (OPEN.length || mission)) return true; VIS.on = false; }   // (a pack's own visits first; a model that offers none after its end — stage 02 — gets the generic ones)
+    replays: (only) => {
+      if (PK.visits && !only) { const ok = api.visits(); if (ok && (OPEN.length || mission)) return true; VIS.on = false; }   // (a pack's own visits first; a model that offers none after its end — stage 02 — gets the generic ones)
       const g = G(); if (!g || !g[PK.key]) return false;
       const real = PK.create(g[PK.key]); if (!real.finished || !real.finished()) return false;
       if (REP.on && started) return true;
-      M = real; REP.on = true; REP.real = real; REP.sc = {}; REP.by = {}; REP.kinds = repKinds(); REP.done = new Set(); REP.ending = false;
+      M = real; REP.on = true; REP.real = real; REP.sc = {}; REP.by = {}; REP.kinds = repKinds(); if (Array.isArray(only) && only.length) { const f = REP.kinds.filter((k) => only.includes(k)); if (f.length) REP.kinds = f; }   /* ── b154 ── (a visit for one work only: the quarry for stone) ── /b154 ── */ REP.done = new Set(); REP.ending = false;
       closing = true; started = true; phase = 'walk'; tPhase = 0; act = null; mission = null;
       { const h = heroAt(); VIS.from = h && Number.isFinite(h.x) ? { x: h.x, z: h.z } : null; }
       uiMount(); chipSync(false);

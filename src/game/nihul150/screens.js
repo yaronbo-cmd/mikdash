@@ -257,7 +257,8 @@ export function createScreens(o) {
   /* ───────── the four materials in the top bar ───────── */
   function chips() {
     const ms = N.mats(site(), busy());
-    return ms.filter((m) => m.on).map((m) => `<div class="b41-res n150-m${m.on ? '' : ' off'}" data-r="m-${m.k}" data-ext="1" title="${esc(m.n)}"><span class="e">${m.ico}</span><span>${m.on ? fmt(m.free) : '–'}</span></div>`).join('');
+    const w2 = (() => { try { return !!(globalThis.__N154 && globalThis.__N154.W.open().crews); } catch (e) { return false; } })();   // ── b154 ── (wave 2 open: the stone chip is the hill's store's, build 154) ── /b154 ──
+    return ms.filter((m) => m.on && !(w2 && m.k === 'even')).map((m) => `<div class="b41-res n150-m${m.on ? '' : ' off'}" data-r="m-${m.k}" data-ext="1" title="${esc(m.n)}"><span class="e">${m.ico}</span><span>${m.on ? fmt(m.free) : '–'}</span></div>`).join('');
   }
   function explainMats(kind, parent) {
     const ms = N.mats(site(), busy());

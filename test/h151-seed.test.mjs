@@ -19,9 +19,9 @@ test('seedNew: stages 01–04 finished by their own models; only the stages befo
 test('index.js: the rests of the new stages on a reload, stage 04 goes on after a reload, the home slot and the visits', () => {
   const I = readFileSync(new URL('../src/game/index.js', import.meta.url), 'utf8');
   assert.match(I, /S\.isDone\(G, 'sorag'\) && !S\.isDone\(G, 'gates'\)\) setTimeout\(\(\) => \{ restNew\(\); if \(!h13Begin\(\)\)/);
-  assert.match(I, /function restNew\(\)/); assert.match(I, /BASE\.homeSlot\('olam'/); assert.match(I, /d\.replays && d\.replays\(\)/);
+  assert.match(I, /function restNew\(\)/); assert.match(I, /BASE\.homeSlot\('olam'/); assert.match(I, /d\.replays && d\.replays\((only)?\)/);
   const D = readFileSync(new URL('../src/game/h109/director.js', import.meta.url), 'utf8');
-  assert.match(D, /replays: \(\) => \{\n\s+if \(PK\.visits\) \{ const ok = api\.visits\(\);/);
+  assert.match(D, /replays: \((only)?\) => \{\n\s+if \(PK\.visits( && !only)?\) \{ const ok = api\.visits\(\);/);
   assert.match(D, /if \(REP\.on && REP\.real && M !== REP\.real\) return;/, 'the world stays built during a visit');
 });
 test('seedNew: a part-built stage is continued from the child\'s own save, never replaced (rule 67, ChatGPT 3.12)', () => {

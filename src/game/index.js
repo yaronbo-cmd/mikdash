@@ -3305,7 +3305,8 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h151 ── build 151 (one world, spec olam-patuach-ramot §10): on the new line every stage's director gets the shared base's summary
   // and home (build 141), not only stages 0, 1, 2 and 4; a director that names its own keeps them ── /h151 ──
   function dirNew(o) {
-    if (!o.replayEnd) o = { ...o, replayEnd: () => { if (OLAM_VISIT) olamBack(); } };   // rule 67: a finished return visit goes back to the stage being built
+    if (!o.replayEnd) o = { ...o, replayEnd: () => { if (OLAM_VISIT) olamBack(); } };
+    if (!o.gate) o = { ...o, gate: (m, pk) => (typeof globalThis.__N154_GATE === 'function' ? globalThis.__N154_GATE(m, pk) : null) };   // ── b154 ── (management wave 2: material from the hill's store) ── /b154 ──   // rule 67: a finished return visit goes back to the stage being built
     if (h139Use() && !o.summary) { o = { ...o, summary: (info) => base141().summary(info), home: () => base141().openHome() }; try { base141(); } catch (e) { /* */ } }
     return createH109Director(o);
   }
@@ -3352,12 +3353,12 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
       const prev = OLAM.find((q) => q[0] === n - 1); return { n, site, name: n === 1 && !(G.h139 && G.h139.s0 && G.h139.s0.ended) && !built ? 'התכנון ואתר הר הבית' : name, state, levels: lv, canVisit: built && !!G[KEY_OF[site]], visiting: OLAM_VISIT === n, prevName: prev ? prev[2] : '', champ: !!(G.ramotChamp && G.ramotChamp[KEY_OF[site]]) };
     });
   }
-  function olamVisit(n) {
+  function olamVisit(n, only) {   // ── b154 ── (only: the kinds of this visit — the quarry alone, for stone) ── /b154 ──
     const e = OLAM.find((q) => q[0] === n); if (!e || !S.isDone(G, e[1])) return false;
     if (H9 && H9.acting && H9.acting()) return false;
     try { if (H9 && H9.dispose) H9.dispose(); } catch (e2) { /* */ }
     H9 = null;
-    let ok = false; try { const d = e[3](); ok = !!(d && d.replays && d.replays()); } catch (e2) { console.warn('[h151] visit', n, e2 && e2.message); }
+    let ok = false; try { const d = e[3](); ok = !!(d && d.replays && d.replays(only)); } catch (e2) { console.warn('[h151] visit', n, e2 && e2.message); }
     if (!ok) { olamBack(); return false; }
     OLAM_VISIT = n; persist(); ui.refresh();
     try { if (H9 && H9.goTo) setTimeout(() => H9.goTo(), 500); } catch (e2) { /* */ }
@@ -3378,7 +3379,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { const L = seedNew(G, n); if (L.length) persist(); } catch (e) { console.warn('[h151] seed', e && e.message); }
     restNew();
   }
-  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G, visit: (n) => olamVisit(n), seedOld: () => seedOld(G, [['h130', (x) => makePack130({}).create(x)], ['h128', (x) => makePack06().create(x)], ['h129', (x) => makePack07({}).create(x)]]), back: () => olamBack(), stages: () => olamStages(), open: () => olamOpen(), done: (n) => ({ 1: h9Done, 2: h11Done, 3: h12Done, 4: h13Done, 5: h20Done })[n](), dir: () => H9 }; } catch (e) { /* (the probes' hands) */ }
+  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G, visit: (n, only) => olamVisit(n, only), seedOld: () => seedOld(G, [['h130', (x) => makePack130({}).create(x)], ['h128', (x) => makePack06().create(x)], ['h129', (x) => makePack07({}).create(x)]]), back: () => olamBack(), stages: () => olamStages(), open: () => olamOpen(), done: (n) => ({ 1: h9Done, 2: h11Done, 3: h12Done, 4: h13Done, 5: h20Done })[n](), dir: () => H9 }; } catch (e) { /* (the probes' hands) */ }
   // ── /h151 ──
   // ── b141 ── the shared base (build 141), made once for the new line's stages 0–1 ── /b141 ──
   let B141 = null;

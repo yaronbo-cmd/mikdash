@@ -16,6 +16,17 @@ export const SHIFT_MIN = 2, SHIFT_MAX = 5;
 export const DAY_EVENTS = 2;               // (messages a day per messenger: §3.10 + round 2 of the brainstorm, "עד 2 בקשות ביום")
 export const STAY = 2;                     // (an unanswered opportunity goes on its way after this many finished works)
 
+/** §3.3–3.5 + §4 ("כל יחידה שנבנית עוברת במשחקון ידיים", "הקושי בתכנון"): the building works from stage 3 on that lay STONE take it
+ *  from the hill's store — only where the source says the thing is of stone: stage 3 the twelve steps of the חיל (Middot 2:3; a pair of
+ *  steps a work → 2) and the warning pillars (Josephus, War 5.5.2: stone pillars; the Greek warning tablet found is limestone); stage 6
+ *  Nikanor's fifteen steps (Middot 2:5); stage 7 לשכת הגזית (hewn stone, Middot 5:4) and the arches. The altar (8–11) is built of field
+ *  stones from Beit Kerem, never hewn (Middot 3:4): not from this store. Cedar and the rest open in wave 3 (their first station). */
+export const NEED = Object.freeze({ 'h145:maalot': 2, 'h145:ot': 1, 'h128:steps': 1, 'h129:gazit': 1, 'h129:vault': 1 });
+export const START_STONES = 4;             // (the stones left in the quarry's yard from stage 1, given once when the wave opens: המחשה)
+export const QUARRY_PACK = 'h139', QUARRY_KIND = 'bkia';
+/** the quarry by hand (a visit to stage 1's quarry, free, two touches): stones by the quality of the work — 1★ 2, 2★ 3, 3★ 4 */
+export const quarryYield = (stars) => (stars > 0 ? 1 + Math.min(3, stars | 0) : 0);
+
 /** the shift's tasks (§3.7 "משימת הכנה, ייצור או הובלה מכתב הכמויות"): what the workers are seen doing, and what they leave in the store */
 export const TASKS = Object.freeze({
   chatziva: { n: 'חציבה במחצבה', verb: 'חוצבים אבן', mat: 'even', per: 1, anim: 'chisel', where: 'quarry', why: 'כל פועל חוצב אבן אחת: הן נכנסות למחסן ההר' },
@@ -28,18 +39,18 @@ export const EVENTS = Object.freeze([
     a: [{ n: 'שיביאו 2 אבנים עכשיו', eff: [{ k: 'store', mat: 'even', n: 2 }] }, { n: 'שיחכו לאחר העבודה הבאה: 4 אבנים', eff: [{ k: 'later', mat: 'even', n: 4 }] }] },
   { id: 'shayara', kind: 'opp', from: 'שליח מן הדרך', t: 'שיירה ריקה חוזרת מן העיר ומציעה לשאת אבנים מן המחצבה', src: 'המחשה: הובלה בעגלות (מלכים א ה,כט–לא: נושאי הסבל)',
     a: [{ n: 'שתישא 3 אבנים מהחצר', eff: [{ k: 'yard', n: 3 }] }, { n: 'שתעזור לחוצבים: אבן אחת עכשיו', eff: [{ k: 'store', mat: 'even', n: 1 }] }] },
-  { id: 'nagan', kind: 'look', from: 'שליח מבית השיר', t: 'הלויים מציעים לתלות דגל חג על המחסן', src: 'המחשה (מראה בלבד, בלי יתרון)',
-    a: [{ n: 'דגל תכלת', eff: [{ k: 'look', id: 'flag-tchelet' }] }, { n: 'דגל ארגמן', eff: [{ k: 'look', id: 'flag-argaman' }] }] },
+  { id: 'nagan', kind: 'look', from: 'שליח מבית השיר', t: 'הלויים מציעים צבע לחגורות של פועלי ההר', src: 'המחשה (מראה בלבד, בלי יתרון): תכלת וארגמן, צבעי המשכן (שמות כו,א)',
+    a: [{ n: 'חגורות תכלת', eff: [{ k: 'look', id: 'sash:#2F5FA8' }] }, { n: 'חגורות ארגמן', eff: [{ k: 'look', id: 'sash:#8A2A6A' }] }] },
   { id: 'chotzvim', kind: 'opp', from: 'שליח מן המחצבה', t: 'חוצבים מבית לחם סיימו מוקדם ושואלים אם להמשיך', src: 'המחשה: חציבה במחצבות סביב ירושלים',
     a: [{ n: 'שיחצבו אבן אחת עכשיו', eff: [{ k: 'store', mat: 'even', n: 1 }] }, { n: 'שיחצבו 3 ויביאו אחרי העבודה הבאה', eff: [{ k: 'later', mat: 'even', n: 3 }] }] },
   { id: 'sadak', kind: 'field', from: 'הממונה', t: 'באבן גדולה בחצר המחצבה נמצא סדק. מה עושים?', src: 'משנה מידות ג,ד: אבן שנפגמה פסולה למזבח; המחשה לאבני הבניין',
     a: [{ n: 'לבקוע אותה לשתי אבנים קטנות', eff: [{ k: 'store', mat: 'even', n: 2 }] }, { n: 'להניח אותה בצד ולבדוק אחרי העבודה הבאה', eff: [{ k: 'later', mat: 'even', n: 3 }] }] },
-  { id: 'shabbat', kind: 'look', from: 'שליח מן העיר', t: 'בעלי המלאכה מבקשים לקשט את פתח המחסן לקראת שבת', src: 'המחשה (מראה בלבד)',
-    a: [{ n: 'זר ענפי זית', eff: [{ k: 'look', id: 'gate-zayit' }] }, { n: 'זר ענפי תמר', eff: [{ k: 'look', id: 'gate-tamar' }] }] },
+  { id: 'siman', kind: 'look', from: 'שליח מן העיר', t: 'בעלי המלאכה מבקשים סימן לצוות של ההר', src: 'המחשה (מראה בלבד): ענפי זית ותמר, מפירות הארץ (דברים ח,ח)',
+    a: [{ n: 'ענף זית', eff: [{ k: 'look', id: 'sign:🫒' }] }, { n: 'ענף תמר', eff: [{ k: 'look', id: 'sign:🌴' }] }] },
 ]);
 
 export function freshN154() {
-  return { v: 1, shift: null, shifts: 0, ev: null, evI: 0, day: { k: '', n: 0 }, later: [], looks: {}, help: 0, hist: [], works: 0, done: {}, doneN: [] };
+  return { v: 1, held: null, start: 0, quarried: 0, shift: null, shifts: 0, ev: null, evI: 0, day: { k: '', n: 0 }, later: [], looks: {}, help: 0, hist: [], works: 0, done: {}, doneN: [] };
 }
 export function ensureN154(G) {
   if (!G) return null;
@@ -85,13 +96,31 @@ export function createWave2(o = {}) {
     n.hist.unshift({ t: now(), txt: `מימנת משמרת של ${size} פועלים: ${T.n}` }); if (n.hist.length > 30) n.hist.length = 30;
     return { ok: true, cost, shift: n.shift };
   }
-  /** a finished work (the director's end): the shift's units land, the "later" answers come, unanswered events age → what happened */
+  /** the wave opened: the yard's leftover stones once (op id) */
+  function opening() { const n = N(), s = S(); if (!n || n.start || !open().crews || !s || !s.store) return 0; s.store.add('start154', 'even', START_STONES); n.start = 1; return START_STONES; }
+  /** the director asks before a building work begins (§3.5: reserved by op id; released if not finished; consumed once) */
+  function gate(m, key, test = 0) {
+    const n = N(), s = S(); if (!n || !m || !s || !s.store) return null;
+    const need = NEED[`${key}:${m.k}`] || test; if (!need || !open().crews) return null;
+    opening();
+    if (n.held && n.held.id === m.id && s.n && s.n.store.even.held[n.held.op]) return { ok: true, again: true };
+    if (n.held) { s.store.release(n.held.op, n.held.mat); n.held = null; }
+    const op = `g154:${key}:${m.id}:${now()}`;
+    const r = s.store.reserve(op, 'even', need);
+    if (!r.ok) return { ok: false, mat: 'even', need, have: s.store.free('even'), lack: r.lack || need };
+    n.held = { op, mat: 'even', n: need, id: m.id, key };
+    return { ok: true, n: need };
+  }
+  /** a finished work (the director's end): the reserved stone is used (or given back), the quarry's stones come, the shift's units land,
+   *  the "later" answers come, unanswered events age → what happened */
   function workEnd(res = {}) {
     const n = N(); if (!n) return { landed: [] };
-    const out = { landed: [], gone: null };
+    const out = { landed: [], gone: null, used: 0 };
+    const s = S();
+    if (n.held && s && s.store) { if (res.stars > 0 && !res.lost && !res.rep) { const c = s.store.consume(n.held.op, n.held.mat); out.used = c.k || 0; } else s.store.release(n.held.op, n.held.mat); n.held = null; }
+    if (res.rep && res.pack === QUARRY_PACK && res.k === QUARRY_KIND && res.stars > 0 && open().crews && s && s.store) { const k = quarryYield(res.stars); s.store.add(`q154:${now()}:${n.works}`, 'even', k); n.quarried += k; out.landed.push({ from: 'quarry', mat: 'even', n: k }); n.hist.unshift({ t: now(), txt: `חצבת בידיים: ${k} אבנים למחסן` }); }
     if (!(res.stars > 0)) return out;   // (only a real finished work moves the day on)
     n.works++;
-    const s = S();
     if (n.shift) {
       const sh = n.shift, T = TASKS[sh.task];
       if (s && s.store) { s.store.add('s154land:' + sh.op, T.mat, sh.units); }
@@ -143,7 +172,7 @@ export function createWave2(o = {}) {
       if (x.k === 'store' && s && s.store) { s.store.add(op + ':s', x.mat, x.n); got.push({ k: 'store', mat: x.mat, n: x.n }); }
       else if (x.k === 'yard') { const k = Math.min(x.n, yard()); if (k > 0) { if (o.takeYard) o.takeYard(k); if (s && s.store) s.store.add(op + ':y', 'even', k); } got.push({ k: 'store', mat: 'even', n: k }); }
       else if (x.k === 'later') { n.later.push({ op, mat: x.mat, n: x.n, at: n.works + 1, why: E.t }); got.push({ k: 'later', mat: x.mat, n: x.n }); }
-      else if (x.k === 'look') { n.looks[E.kind === 'look' ? E.id : x.id] = x.id; got.push({ k: 'look', id: x.id }); }
+      else if (x.k === 'look') { const [kk, v] = String(x.id).split(':'); n.looks[kk] = v; got.push({ k: 'look', id: x.id, kind: kk, v }); }
     }
     mark(n, op); n.ev.answered = true; n.ev = null;
     n.hist.unshift({ t: now(), txt: `${E.from}: ${A.n}` }); if (n.hist.length > 30) n.hist.length = 30;
@@ -152,5 +181,5 @@ export function createWave2(o = {}) {
   /** "later" / not now: he goes on his way (no fine) */
   function dismiss() { const n = N(); if (!n || !n.ev) return false; n.ev = null; return true; }
 
-  return { get n() { return N(); }, open, TASKS, shiftCost, canTask, fund, workEnd, due, arrive, current, answer, dismiss };
+  return { get n() { return N(); }, open, opening, gate, NEED, TASKS, shiftCost, canTask, fund, workEnd, due, arrive, current, answer, dismiss };
 }

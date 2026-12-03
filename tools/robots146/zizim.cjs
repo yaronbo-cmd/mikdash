@@ -5,6 +5,8 @@ module.exports = async (o) => {
   await wait(1200); await shot('start');
   while (Date.now() - t0 < 160000) {
     const s = await st(), a = s && s.act; if (!a || a.finished || s.phase !== 'act') { log('out', s && s.phase); break; }
+    if (a.phase === 'find' && a.find && a.find.a && !a.find.hit) { const A0 = a.find.a, B0 = a.find.b; await pg.mouse.move(A0.x, A0.y); await pg.mouse.down(); await pg.mouse.move(B0.x, B0.y, { steps: 24 }); await pg.mouse.up(); await shot('find'); await wait(600); continue; }
+    if (a.phase === 'check' && a.hp && a.found === false) { await wait(1200); await pg.mouse.click(a.hp.x, a.hp.y); await shot('found'); await wait(600); continue; }
     if (a.crane) { await L.crane(pg, a.crane, R, S); await wait(120); continue; }
     if (S.down) { await pg.mouse.up(); S.down = false; }
     if (a.cur < 0 || a.untie > 0 || a.turning > 0 || !a.stage) { await wait(300); continue; }

@@ -67,6 +67,12 @@ export function bossKit(A, Z, spots, o = {}) {
     q.m.scale.z = d; q.m.position.z = d / 2; q.m.visible = !b.done || (b.hump > 0);
     if (b.done) { const h = b.hump > 0 ? 0.08 * b.hump : 0; q.m.scale.set(0.9, 0.8, Math.max(0.02, h)); q.m.position.z = h / 2; }
     q.m.material.color.lerpColors(weath, fresh, Math.min(1, 1 - left + (b.done ? 1 : 0)));
+    // rule-67 fix: the FINE stage shows on the stone itself, before the blow — the boss narrows to a neck, its edges pale, and a thin
+    // scribed gold line (round 2: a target line, not a crack — Hardspace: Shipbreaker's cut line) rings its foot: what is left now wants a gentle flat blow
+    const fine = !b.done && b.stages[b.at] === 'f';
+    if (fine) { q.m.scale.x = 0.72; q.m.scale.y = 0.66; q.m.material.color.lerp(new T.Color('#FFF6E0'), 0.35); } else if (!b.done) { q.m.scale.x = q.m.scale.y = 1; }
+    if (!q.neck) { q.neck = new T.Mesh(new T.TorusGeometry(0.5, 0.025, 4, 18), new T.MeshBasicMaterial({ color: '#F2D27A' })); q.neck.scale.set(1.25, 0.95, 1); q.neck.position.z = 0.02; q.g.add(q.neck); }
+    q.neck.visible = fine && Z.lv >= 2;
   }
   K.cam = (i) => {
     if (o.cam) return o.cam(i);
@@ -91,9 +97,11 @@ export function bossKit(A, Z, spots, o = {}) {
       const e = Z.events[K.ev], q = K.meshes[e.i];
       if (e.k === 'blow' && q) {
         const p = q.g.position, n = spots[e.i].nrm;
-        A.snd(e.deep ? 'hammer' : 'chisel'); A.buzz(e.deep ? 22 : 10);
-        try { X.sparks(p.x + n.x * 0.6, p.y, p.z + n.z * 0.6, e.deep ? 12 : 6); } catch (er) { /* */ }
-        try { X.dust(p.x + n.x * 0.6, p.y - 0.2, p.z + n.z * 0.6, e.deep ? 10 : 5, 2); } catch (er) { /* */ }
+        // rule-67 fix: coarse, mid and fine feel different — big chips and a jolt, small chips, then a fine powder with no sparks
+        const was = (Z.B[e.i].stages[Math.max(0, e.at - (e.stage ? 1 : 0))] || 'f'), big = was === 'c', fine = was === 'f';
+        A.snd(fine ? 'chisel' : e.deep ? 'hammer' : 'chisel'); A.buzz(big ? (e.deep ? 30 : 14) : fine ? 6 : e.deep ? 18 : 10);
+        try { if (!fine) X.sparks(p.x + n.x * 0.6, p.y, p.z + n.z * 0.6, big ? (e.deep ? 16 : 8) : e.deep ? 8 : 4); } catch (er) { /* */ }
+        try { X.dust(p.x + n.x * 0.6, p.y - 0.2, p.z + n.z * 0.6, big ? 14 : fine ? 4 : 7, big ? 3 : fine ? 1 : 2); if (big && e.deep) X.shake(0.06, 0.12); } catch (er) { /* */ }
         if (e.stage) A.pop(A.W / 2, A.H * 0.42, e.at >= e.of ? '' : '·'.repeat(e.at));
         redraw(e.i);
       }

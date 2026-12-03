@@ -31,3 +31,14 @@ test('the corner: a deep blow at the edge breaks the corner; gentle there is saf
   const M = makeZizim({ lv: 3, kind: 'corner' }); M.setAngle(60); M.blow(true); assert.ok(M.events.some((e) => e.why === 'cornerBreak'));
   const N = perfect(makeZizim({ lv: 3, kind: 'corner' })); assert.equal(N.dmg.medium, 0); assert.ok(N.done);
 });
+
+// rule-67 review (3.12): 40 = the true fewest blows; one extra = 20; any harm = 10 (a deep steep blow takes exactly one stage)
+test('h146 zizim: the fewest blows score 40, one more 20, a harm 10', () => {
+  const run = (lv, plan) => { const Z = makeZizim({ lv, kind: 'stretch' }); const b = Z.B[0]; for (const [ang, deep] of plan(b)) { Z.setAngle(ang); Z.blow(deep); if (b.done) break; } return b; };
+  const best = (b) => { const out = []; for (const s of b.stages) { if (s === 'f') { out.push([20, false], [20, false]); } else out.push([60, true]); } return out; };
+  const a = run(2, best); assert.equal(a.pts, 40, JSON.stringify(a));
+  const extra = (b) => [[60, false], [60, false], ...best(b).slice(1)];
+  const c = run(2, extra); assert.equal(c.pts, 20, JSON.stringify(c));
+  const harm = (b) => [...best(b).slice(0, b.stages.length - 1), [60, true]];
+  const d = run(2, harm); assert.equal(d.pts, 10, JSON.stringify(d));
+});

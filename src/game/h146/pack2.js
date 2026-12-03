@@ -63,6 +63,7 @@ function stakeLine(X) {
     const stretched = () => {
       setStep(2); fx('rope', 14); rope.visible = true; try { X.sparks(P[1].x, P[1].y + 2, P[1].z, 12); } catch (e) { /* */ }
       say('הקו נמתח, ושרטוט הצלע הצפונית עולה לאורכו', 0);
+      try { X.word({ x: P[1].x, y: P[1].y + 3, z: P[1].z }, 'מתחתם את הקו!'); X.play('chime'); } catch (e) { /* */ }   // (rule-67 fix: the child's own stretch, said big at the stake)
       try { waveSide(X, 'N', Y0 + 1); setTimeout(() => waveSide(X, 'N', TOP * 0.5), 350); setTimeout(() => waveSide(X, 'N', TOP - 1), 700); } catch (e) { /* */ }
       setTimeout(() => { if (ended) return; ended = true; cancelAnimationFrame(raf); cv.remove(); setTimeout(() => { try { G.parent && G.parent.remove(G); } catch (e) { /* */ } }, 3000); near(X, false); res(); }, 1800);
     };

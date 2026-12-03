@@ -80,7 +80,7 @@ export const MASHKOF_ACT = {
       const t = A0 ? A0.t : 0;
       props.forEach((P, i) => {
         if (P.gone) { if (P.fall >= 0 && P.fall < 1) { P.fall = Math.min(1, P.fall + 0.03); P.g.rotation.z = P.fall * 1.4 * (i % 2 ? 1 : -1); P.g.position.y -= 0.05; } return; }
-        const n = M.n[i] || 0, top = Math.min(propTop(i), uy(P.s)), k = M.loadK(i), sh = k > 0.35 ? Math.sin(t * 52 + i * 2) * 0.05 * k * k : 0;
+        const n = M.n[i] || 0, top = Math.min(propTop(i), uy(P.s)), k = M.loadK(i), sh = (k > 0.35 ? Math.sin(t * 52 + i * 2) * 0.05 * k * k : 0) + (P.tap > 0 ? Math.sin(t * 70) * 0.09 * Math.max(0.15, k) * P.tap : 0); if (P.tap > 0) P.tap = Math.max(0, P.tap - 1 / 60);   // (rule-67 fix: a tap shakes the post by its load for a second)
         const p = F.at(sAl(P.s) + sh, 0, platY()), wh = Math.max(0.1, top - platY() - PH);   // (the platform stays; the wedge stack thins as the heads come out)
         P.g.position.set(p.x, p.y, p.z); P.g.rotation.y = F.yaw;
         const out = 0.45 + n * 0.22;   // (the heads pulled out, each to its side)
@@ -88,6 +88,10 @@ export const MASHKOF_ACT = {
         P.post.position.y = wh + PH / 2;
         if (sel === i) { P.post.material = SELM || (SELM = A0.mat('#B08A54', { emissive: '#5A3A00', emissiveIntensity: 0.3 })); SELM.emissiveIntensity = 0.25 + 0.2 * Math.sin(t * 8); } else P.post.material = A0.mat('#8B6A44');
         P.crk.visible = M.phase === 'recover' && M.broken === i || k > 0.85;
+        // rule-67 fix (PLUMB / bridge builders): the load is read by eye too — a loaded post squeezes a little and drops a puff of wood dust before
+        // it shouts, so a child playing without sound still sees which post carries
+        const bul = Math.max(0, k - 0.55) / 0.45; P.post.scale.y = 1 - 0.07 * bul; P.post.scale.x = P.post.scale.z = 1 + 0.06 * bul;   // (round 2: a squeeze, not a swelling)
+        if (k > 0.8 && !P.puffed) { P.puffed = true; try { const q = P.post.getWorldPosition(new A0.T.Vector3()); X.dust(q.x, q.y, q.z, 6, 2); } catch (er) { /* */ } } else if (k < 0.6) P.puffed = false;
       });
       for (const S of strips) { const top = uy(S.s), gap = Math.max(0, top - LY); S.m.visible = gap > 0.02 && phase !== 'lower'; const p = F.at(sAl(S.s), 0, LY + gap / 2); S.m.position.set(p.x, p.y, p.z); S.m.rotation.y = F.yaw; S.m.scale.set(1.6, Math.max(0.01, gap), 1); }
     }
@@ -255,7 +259,7 @@ export const MASHKOF_ACT = {
     function nearestProp(A, f) { let b = -1, bd = 1e9; props.forEach((P, i) => { if (P.gone) return; const q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z), d = Math.hypot(q.x - f.x, q.y - f.y); if (d < bd) { bd = d; b = i; } }); return b; }
     function nearestSeat(A, f) { let b = -1, bd = 1e9; MASH.seats.forEach((s, k) => { if (M.seats.includes(k)) return; const q = A.scr(F.at(sAl(s), 0, LY + 2.2)), d = Math.hypot(q.x - f.x, q.y - f.y); if (d < bd) { bd = d; b = k; } }); return bd < 140 ? b : -1; }
     function voice(A, i, v) {
-      const k = M.loadK(i);
+      const k = M.loadK(i); if (props[i]) props[i].tap = 1;
       if (v === 'loaded') { try { X.play('creak', { tension: Math.min(1, k) }); } catch (e) { /* */ } A.buzz(Math.round(8 + k * 20)); const P = props[i]; if (P && k > 0.6) { const p = P.g.position; try { X.dust(p.x, p.y + 0.4, p.z, Math.round(k * 6), 1.5); } catch (e) { /* */ } } }
       else if (v === 'free') A.snd('strike'); else A.snd('grind');
     }
@@ -270,10 +274,10 @@ export const MASHKOF_ACT = {
      *  and the child eases it one step (the guide ends with his own step) */
     function runGuide(A, dt) {
       guide.t += dt;
-      const at = [0.8, 2.6, 4.4];
+      const at = [0.5, 1.7, 2.9];   // (rule-67 fix: the guided demo in about 5 s, was 7.6; the child acts from the moment the hand stops)
       if (guide.step < 3 && guide.t >= at[guide.step]) { const i = guide.step; guide.at = i; sel = i; const e = M.select(i); if (e) voice(A, i, e.voice); guide.step++; }
-      if (guide.step === 3 && guide.t >= 6.2) { const F2 = M.st.F, i = F2.indexOf(Math.max(...F2)); guide.at = i; sel = i; M.select(i); guide.step = 4; }
-      if (guide.step === 4 && guide.t >= 7.6) { guide.step = 5; guide.at = null; }
+      if (guide.step === 3 && guide.t >= 4.1) { const F2 = M.st.F, i = F2.indexOf(Math.max(...F2)); guide.at = i; sel = i; M.select(i); guide.step = 4; }
+      if (guide.step === 4 && guide.t >= 5.0) { guide.step = 5; guide.at = null; }
     }
     return act3d(m, X, def);
   },

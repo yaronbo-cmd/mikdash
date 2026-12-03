@@ -12,13 +12,14 @@
  * The world runs on fixed steps of 1/60 s (0–4 a frame; a slow device slows the game, §0.3); paused, it stands still.
  * root.__shayara exposes the world and the layout to a test robot (read-only use). */
 import { makeWorld, input, stepWorld, gradeOf, mine, bodyOf, levelOf, lenOf, quantDir, R_HEAD, JUGS_MAX, DT } from './model.js';
-import { paintSand, drawRock, drawBundle, drawJug, drawOasis, drawCamel, drawTag, drawHeart, CLOTH, ME_CLOTH, BOSS_CLOTH, TAG, lin, rad, GOLD, FONT, SERIF } from './art.js';
+import { paintSand, drawRock, drawBundle, drawJug, drawOasis, drawCamel, drawGlow, drawTag, drawHeart, CLOTH, ME_CLOTH, BOSS_CLOTH, TAG, lin, rad, GOLD, FONT, SERIF } from './art.js';
 import { goalLine, featuresOf } from './levels.js';
 
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const TAU = Math.PI * 2, hyp = Math.hypot;
+export const YOU_MS = 3000;
 export const JOY_R = 56, DEAD = 10, BOOST_PX = 76, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
 export const CARDS = {
   P: { name: 'שיירה גדולה שלא רודפת', line: 'המספר שלה אדום: היא גדולה ממך. היא לא רודפת, רק מסיירת. אל תיכנס בה, ואל תעמוד בדרך של הראש שלה!' },
@@ -107,7 +108,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
     let W = makeWorld(L);
     let Wd = 0, Hd = 0, U = 1, dpr = 1, cam = null, paused = false, cardOpen = false, alive = true, raf = 0, acc = 0, last = now();
     let joy = null, keyDir = null, lastQ = null, over = null, finale = null, intro = null, shake = { t: 0, a: 0 }, moved = false;
-    let P = [], floaters = [], banners = [], sucks = [], rings = [], hitMarks = [], popLvl = 0, greenAt = 0, hurtAt = -1e9, heartAt = -1e9;
+    let P = [], floaters = [], banners = [], sucks = [], rings = [], hitMarks = [], popLvl = 0, greenAt = 0, hurtAt = -1e9, heartAt = -1e9, startAt = 0;
     const shown = [], keys = {};
 
     function layout() {
@@ -175,8 +176,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
     }
     function restart() {   // "שוב" resets everything to the level's data (§4.11 יג)
       W = makeWorld(L); joy = null; keyDir = null; lastQ = null; over = null; finale = null; acc = 0; moved = false;
-      P = []; floaters = []; banners = []; sucks = []; rings = []; hitMarks = []; popLvl = 0; greenAt = 0; hurtAt = -1e9; heartAt = -1e9;
-      layout(); intro = { t0: now() };
+      P = []; floaters = []; banners = []; sucks = []; rings = []; hitMarks = []; popLvl = 0; greenAt = 0; hurtAt = -1e9; heartAt = -1e9; startAt = 0;
+      layout(); intro = { t0: now() }; startAt = now();
     }
 
     // ── input: the floating joystick (left 60%), the "רוח" button, the keys
@@ -268,12 +269,16 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       const ghost = o.me && W.ghost > 0, flash = o.danger ? 0.5 + 0.5 * Math.sin(t / 70) : 0;
       const cloth = o.me ? ME_CLOTH : clothOf(c);
       g.save(); if (ghost) g.globalAlpha = 0.45 + 0.1 * Math.sin(t / 90);
+      if (o.me) for (let i = c.len - 1; i >= 0; i--) {   // the gold outline and glow under every camel of yours (colour alone is not enough)
+        const nx = i > 0 ? c.bx[i - 1] : c.bx[i] + Math.cos(c.ang), ny = i > 0 ? c.by[i - 1] : c.by[i] + Math.sin(c.ang);
+        drawGlow(g, c.bx[i], c.by[i], i > 0 ? Math.atan2(ny - c.by[i], nx - c.bx[i]) : c.ang, t);
+      }
       for (let i = c.len - 1; i >= 0; i--) {
         const x = c.bx[i], y = c.by[i];
         const nx = i > 0 ? c.bx[i - 1] : x + Math.cos(c.ang), ny = i > 0 ? c.by[i - 1] : y + Math.sin(c.ang);
         const a = i > 0 ? Math.atan2(ny - y, nx - x) : c.ang;
         if (i > 0) { g.strokeStyle = 'rgba(90,60,30,0.55)'; g.lineWidth = 0.05; g.beginPath(); g.moveTo(x + Math.cos(a) * 0.45, y + Math.sin(a) * 0.45); g.lineTo(nx - Math.cos(a) * 0.5, ny - Math.sin(a) * 0.5); g.stroke(); }
-        drawCamel(g, x, y, a, { lead: i === 0, cloth, big: c.kind === 'boss', step: (c.D * 1.3 + i * 0.37) % 1, flash: flash * (o.me ? 1 : 0) });
+        drawCamel(g, x, y, a, { lead: i === 0, cloth, me: !!o.me, big: c.kind === 'boss', step: (c.D * 1.3 + i * 0.37) % 1, flash: flash * (o.me ? 1 : 0) });
       }
       g.restore();
     }
@@ -318,6 +323,16 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       }
       const mp = toScreen(W.me.x, W.me.y);
       drawTag(g, mp.x, mp.y - 0.95 * cam.s - 6, my, '#2F6FB5', { size: TAG_PX + 2, pop: popLvl ? Math.max(0, 1 - (t - popLvl) / 350) : 0 });
+      // "אתה": a pointer over your head for the first 3 s of the level and after every lost heart
+      const since = Math.min(startAt ? t - startAt : 1e9, t - hurtAt);
+      if (since >= 0 && since < YOU_MS && !over) {
+        const a = since > YOU_MS - 400 ? (YOU_MS - since) / 400 : 1, bob = Math.sin(t / 160) * 4, py = mp.y - 0.95 * cam.s - 6 - TAG_PX - 22 + bob;
+        g.save(); g.globalAlpha = a;
+        chip(mp.x - 26, py - 15, 52, 26, '#FFD24A', 13); g.strokeStyle = '#5A2A00'; g.lineWidth = 2; g.beginPath(); g.roundRect(mp.x - 26, py - 15, 52, 26, 13); g.stroke();
+        g.fillStyle = '#FFD24A'; g.beginPath(); g.moveTo(mp.x - 8, py + 10); g.lineTo(mp.x + 8, py + 10); g.lineTo(mp.x, py + 20); g.closePath(); g.fill(); g.stroke();
+        text('אתה', mp.x, py - 1, 16, '#3A1E00', 900, 'center', FONT, 'rtl');
+        g.restore();
+      }
     }
 
     function drawHud(t) {
@@ -479,7 +494,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
     };
     const list = featuresOf(L).filter((k) => !seen.includes('shayara:' + k));
     raf = requestAnimationFrame(frame);
-    showCards(list, () => { intro = { t0: now() }; sfx('start'); });
+    showCards(list, () => { intro = { t0: now() }; startAt = now(); sfx('start'); });
   });
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

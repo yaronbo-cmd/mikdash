@@ -325,10 +325,13 @@ test('(11) CAL: 0 < G < P ≤ F_max in every level (P > F_safe when there are fo
     const c = M.courseOf(L), cal = L.cal;
     assert.ok(cal, `level ${L.n} has a CAL row`);
     assert.ok(L.G > 0 && L.G < L.P && L.P <= c.F_max, `level ${L.n}: G ${L.G} P ${L.P} F ${c.F_max}`);
-    if (c.forks) assert.ok(L.P > c.F_safe, `level ${L.n}: perfect needs the challenging path (P ${L.P}, F_safe ${c.F_safe})`);
+    // the forks (§3.14 1, as decided): of the bot's runs that reach P, at least 80% took a challenging path (or the level is flagged)
+    if (c.forks) assert.ok(cal.hardShare >= 0.8 || /challenging/.test(cal.flag || ''), `level ${L.n}: hardShare ${cal.hardShare}`);
+    if (cal.a != null) assert.ok(cal.a >= cal.a0 * 0.9 - 1e-9 && cal.a <= cal.a0, 'a lowered by 10% at most');
+    if (cal.vmax0 != null && cal.a != null) assert.ok(cal.vmax >= cal.vmax0 * 0.9 - 0.05, 'vmax lowered by 10% at most');
     assert.equal(c.chunks.length, cal.count, `level ${L.n}: chunk count`);
     assert.equal(c.F_max, cal.F, `level ${L.n}: F_max`);
-    assert.ok(L.vmax <= BASE[L.n - 1].vmax && L.gap >= BASE[L.n - 1].gap, 'the calibration only slows down / spreads out');
+    assert.ok(L.vmax <= BASE[L.n - 1].vmax && L.gap >= BASE[L.n - 1].gap && L.a <= BASE[L.n - 1].a, 'the calibration only slows down / spreads out');
   }
   assert.equal(ENDLESS_TARGETS.length, 5);
   assert.ok(ENDLESS_TARGETS.every((x, i) => x % 50 === 0 && (i === 0 || x > ENDLESS_TARGETS[i - 1])));

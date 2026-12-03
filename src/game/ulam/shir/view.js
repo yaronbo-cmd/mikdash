@@ -587,9 +587,11 @@ export function playShir(o) {
       for (let i = stars.length - 1; i >= 0; i--) {
         const s = stars[i], k = (T - s.t0) / 650; if (k >= 1) { stars.splice(i, 1); continue; }
         const tx = bx + 12 + (bw - 24) * (s.k / 3), ty = by + 33, fx0 = Wd / 2, fy0 = Hd * 0.55;
-        const e = 1 - Math.pow(1 - k, 3), x = fx0 + (tx - fx0) * e, y = fy0 + (ty - fy0) * e - Math.sin(k * Math.PI) * 40;
-        star(g, x, y, 12 + 6 * Math.sin(k * Math.PI), '#FFE27A');
+        // (it flies in from below and lands on its mark: no lift above the bar, small on arrival, so it never covers "בית N מתוך 3")
+        const e = 1 - Math.pow(1 - k, 3), x = fx0 + (tx - fx0) * e + Math.sin(k * Math.PI) * 30, y = fy0 + (ty - fy0) * e;
+        star(g, x, y, 9 + 7 * Math.sin(k * Math.PI), '#FFE27A');
       }
+      if (stars.length) { g.font = `900 15px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.fillStyle = '#FFE9B0'; g.fillText(head, Wd / 2, by + 14); }   // (the label stays on top)
       if (muted && phase === 'play') { g.font = `700 12px ${FONT}`; g.fillStyle = 'rgba(255,240,210,0.8)'; g.fillText('בלי צליל: עקבו אחרי האור', Wd / 2, Lo.yHit + Lo.padH * 0.5); }
     }
     function drawBar(x, y, w, p, marks, got = 3) {

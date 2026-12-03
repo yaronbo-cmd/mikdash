@@ -26,3 +26,13 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
   }
   await wait(3000); await shot('after'); log('after', JSON.stringify(await st()).slice(0, 300));
 };
+// (after the stage: the ring kept — run with KEEP=1)
+const base = module.exports;
+module.exports = async (o) => {
+  await base(o);
+  if (!process.env.KEEP) return;
+  const { pg, shot, log, wait } = o;
+  await wait(12000);
+  log('kept', await pg.evaluate(() => { const W = globalThis.__H145_W3; return JSON.stringify({ G: !!(W && W.G && W.G.parent), keeper: !!(W && W.keeper), groups: W ? Object.keys(W.groups).filter((k) => W.groups[k].length).join(',') : '', site: window.__T.game.h109 && window.__T.game.h109.site }); }));
+  await shot('kept');
+};

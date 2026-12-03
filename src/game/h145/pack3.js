@@ -11,7 +11,7 @@ import { GVUL_ACT } from './act-gvul.js';
 import { OT_ACT } from './act-ot.js';
 import { MAALOT_ACT } from './act-maalot.js';
 import { HISH_ACT } from './act-hish.js';
-import { initWorld3, syncWorld3, frameWorld3, holesSync, W3 } from './world3.js';
+import { initWorld3, syncWorld3, frameWorld3, holesSync, keepRing3, W3 } from './world3.js';
 import { B3 } from './ring.js';
 
 let syncT = 0;
@@ -64,6 +64,10 @@ export function makePack3() {
       for (const id of ['har', 'wall']) { try { const i = S0.siteInfo(id); if (i && i.status !== 'done') S0.setStage(id, 'done', 1, { instant: true }); } catch (e) { /* */ } }
       if (X) { try { initWorld3(X); holesSync(X); syncWorld3(X, M.st); } catch (e) { console.warn('[h145] sync', e && e.message); } }
     },
+    /** the stage's end: the ring stays as he built it (the director's frame stops after this; the keeper holds the old soreg's cut) */
+    finale(X, M) { try { M.st.ended = 1; keepRing3(X, M.st); } catch (e) { console.warn('[h145] finale', e && e.message); } },
+    /** a finished stage 03 after a reload, or under a later stage's page: the ring drawn from the save (G.h145), the old soreg cut */
+    rest(X, M) { keepRing3(X, M.st); },
     unitEnd(m, M) {
       if (m.kind === 'close') return { title: 'הטבעת נסגרה', sub: 'הסורג שלם סביב העזרות', bonus: 'הטבעת נסגרה' };
       if (m.kind === 'pair' && m.pair === 5) return { title: 'שתים עשרה המעלות', sub: 'רום מעלה חצי אמה ושלחה חצי אמה', bonus: 'המעלות' };

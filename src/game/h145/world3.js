@@ -252,7 +252,7 @@ export function holesSync(X) {
 
 export function initWorld3(X) {
   if (W3.G && W3.X === X) return;
-  W3.X = X; mats3(X);
+  W3.X = X; mats3(X); globalThis.__H145_W3 = W3;   // (tests)
   const T = X.THREE; W3.G = new T.Group(); W3.G.name = 'h145-world';
   try { X.props.root.add(W3.G); } catch (e) { X.scene.add(W3.G); }
   goldBuild(X);
@@ -271,6 +271,15 @@ export function hide3(id, on) {
   if (on) W3.hidden.add(id); else W3.hidden.delete(id);
   if (id.startsWith('t:')) { const P = W3.pillars[id.slice(2)]; if (P) P.G.visible = !on; return; }
   for (const h of W3.groups[id] || []) h.g.visible = !on;
+}
+/** the finished ring kept in the world after the stage (and after a reload: pack3 rest): the director's frame no longer runs, and the
+ *  game sets the old 'sorag' site anew when it completes the stage (its materials lose the cut) — so a light keeper puts the cut back
+ *  every 2.5 s (siteOpen is a no-op on materials already cut; siteHoles only sets uniforms) */
+export function keepRing3(X, st) {
+  initWorld3(X); syncWorld3(X, st);
+  if (W3.keeper) return;
+  W3.keeper = setInterval(() => { try { W3.opened = false; holesSync(X); if (W3.G && !W3.G.parent) { try { X.scene.add(W3.G); } catch (e) { /* */ } } } catch (e) { /* */ } }, 2500);
+  W3.opened = false; holesSync(X);
 }
 export function rebuild3(X, st, id) { if (id && id.startsWith('t:')) { pillarsBuild(X, st); return; } if (id) placeBuild(X, st, id); }
 let hT = 0;

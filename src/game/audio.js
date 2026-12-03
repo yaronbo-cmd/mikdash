@@ -440,6 +440,25 @@ export function createAudio({ storage, root = null, settings = null } = {}) {
       tone(t, { f: 110, f2: 55, peak: 0.28, a: 0.004, dec: 0.3 });
     },
     // ── /hook19 ──
+    // ── h152 ── (build 152, stage 01's fix round, rule-67 ו3: every minigame its own voice, success and failure apart; and the names the
+    // four acts already played that the kit never had — they were silent: chip, stone, scrape, dig, rain)
+    chip(t) { noiseHit(t, { type: 'highpass', f: 3200, peak: 0.22, dec: 0.03 }); tone(t, { f: 1900, f2: 900, peak: 0.06, dec: 0.08 }); noiseHit(t + 0.05, { f: 2400, q: 2, peak: 0.08, dec: 0.04 }); },
+    stone(t) { KIT.thud(t, { mass: 0.9 }); noiseHit(t + 0.02, { f: 260, q: 1.2, peak: 0.18, dec: 0.2 }); },
+    scrape(t) { noiseHit(t, { f: 700, f2: 1400, q: 2, peak: 0.16, a: 0.04, dec: 0.35 }); tone(t, { type: 'sawtooth', f: 90, f2: 70, peak: 0.05, a: 0.03, dec: 0.3, lp: 500 }); },
+    dig(t) { for (const k of [0, 0.22]) { noiseHit(t + k, { type: 'lowpass', f: 700, f2: 300, peak: 0.25, a: 0.01, dec: 0.18 }); tone(t + k, { f: 140, f2: 80, peak: 0.12, dec: 0.1 }); } },
+    rain(t) { noiseHit(t, { type: 'highpass', f: 2500, peak: 0.08, a: 0.6, dec: 3.5 }); noiseHit(t, { f: 900, q: 0.6, peak: 0.05, a: 0.8, dec: 3.2 }); for (let i = 0; i < 10; i++) KIT.drip(t + 0.3 + i * 0.31); },
+    // each minigame: Ok = a small win in its own material, Bad = a fault in its own material
+    bkiaOk(t) { bell(t, 784, 0.1, 0.7); tone(t, { f: 2600, f2: 2400, peak: 0.05, dec: 0.12 }); noiseHit(t, { type: 'highpass', f: 2800, peak: 0.1, dec: 0.04 }); },                       // the rock rings
+    bkiaBad(t) { noiseHit(t, { f: 500, q: 1, peak: 0.35, dec: 0.22 }); tone(t, { f: 98, f2: 52, peak: 0.3, dec: 0.25 }); noiseHit(t + 0.08, { type: 'highpass', f: 2000, peak: 0.08, dec: 0.08 }); },   // a dull crunch
+    hovOk(t) { tone(t, { type: 'triangle', f: 196, f2: 220, peak: 0.14, dec: 0.25 }); tone(t + 0.12, { type: 'triangle', f: 294, peak: 0.1, dec: 0.3 }); noiseHit(t, { f: 1500, q: 3, peak: 0.05, dec: 0.1 }); },   // wood knocks, up
+    hovBad(t) { KIT.creak(t, { tension: 1 }); noiseHit(t + 0.1, { type: 'lowpass', f: 400, peak: 0.3, dec: 0.4 }); tone(t + 0.1, { f: 70, f2: 40, peak: 0.3, dec: 0.4 }); },        // the rope groans, the load slumps
+    chomaOk(t) { tone(t, { f: 55, f2: 45, peak: 0.45, dec: 0.35 }); bell(t + 0.05, 523, 0.09, 0.9); bell(t + 0.15, 659, 0.07, 0.9); },                                           // a giant stone settles: a deep set and a ring
+    chomaBad(t) { noiseHit(t, { f: 300, f2: 120, q: 1, peak: 0.35, a: 0.02, dec: 0.5 }); tone(t, { f: 62, f2: 40, peak: 0.35, dec: 0.5 }); },                                    // a course groans
+    chomaLock(t) { tone(t, { f: 65, f2: 48, peak: 0.5, dec: 0.25 }); noiseHit(t, { type: 'highpass', f: 3000, peak: 0.12, dec: 0.03 }); bell(t + 0.04, 1047, 0.12, 0.8); },     // a joint locks: a clunk and a bright ring
+    miluyOk(t) { noiseHit(t, { type: 'lowpass', f: 500, peak: 0.25, dec: 0.25 }); tone(t, { f: 110, f2: 90, peak: 0.25, dec: 0.2 }); pluck(t + 0.08, 392, 0.08, 0.3); },          // packed earth, firm
+    miluyBad(t) { noiseHit(t, { type: 'lowpass', f: 380, f2: 150, peak: 0.3, a: 0.05, dec: 0.6 }); tone(t, { f: 80, f2: 42, peak: 0.25, a: 0.05, dec: 0.6 }); },                    // soft ground gives way
+    hoof(t) { tone(t, { f: 120, f2: 70, peak: 0.25, dec: 0.08 }); noiseHit(t, { type: 'lowpass', f: 600, peak: 0.15, dec: 0.08 }); },
+    // ── /h152 ──
   };
 
   function play(name, o = {}) {

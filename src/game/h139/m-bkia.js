@@ -34,7 +34,7 @@ const fold = (d) => { let a = Math.abs(d) % 180; if (a > 90) a = 180 - a; return
 
 /** a rock to split. region: 'sw' | 'e' | 'n'; lv 1..3. The rock's frame: u along the grain's mean direction (dp on the screen,
  *  centred on the rock), its grain a gentle curve v = bend·sin(πu/span) around it. */
-export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
+export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220, bridge = false } = {}) {
   const R = rng(seed * 7919 + lv * 31 + region.length);
   const grain = (R() < 0.5 ? -1 : 1) * (6 + R() * 14);           // the grain's direction on the screen, degrees
   const bend = (R() < 0.5 ? -1 : 1) * (18 + R() * 16);            // how far the grain curves off its mean line, dp
@@ -44,7 +44,7 @@ export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
     ang: 0, locked: false, compassFinal: false, deviation: null,
     wedges: [], toolDown: false, weakBlows: 0,
     fire: null, heatT: 0, weak: null, water: null,
-    split: null, events: [], pts: 0, max: 0, dmg: { light: 0, medium: 0, severe: 0 }, done: false,
+    split: null, almost: null, events: [], pts: 0, max: 0, dmg: { light: 0, medium: 0, severe: 0 }, done: false,
   };
   M.max = BKIA.pts.compass + (nW ? nW * BKIA.pts.wedge + BKIA.pts.all : 0) + (lv >= 2 ? BKIA.pts.online : 0) + BKIA.pts.clean;
   const ev = (e) => { M.events.push(e); return e; };
@@ -67,14 +67,14 @@ export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
   // ── wedges ──
   M.slots = () => Array.from({ length: nW }, (_, i) => (nW === 1 ? 0 : -0.7 + (1.4 * i) / (nW - 1)) * span);   // u of each channel slot
   M.place = (slot) => {
-    if (!M.locked || slot < 0 || slot >= nW || M.wedges.some((w) => w.slot === slot) || M.split) return null;
+    if (!M.locked || slot < 0 || slot >= nW || M.wedges.some((w) => w.slot === slot) || M.split || M.almost) return null;
     finalCompass(); M.toolDown = true;
     const w = { slot, taps: 0, depth: 0, chipped: false }; M.wedges.push(w);
     return ev({ k: 'place', slot });
   };
   M.inRange = (w) => !w.chipped && w.depth >= BKIA.inRange[0] - 1e-9 && w.depth <= BKIA.inRange[1] + 1e-9;
   M.tap = (slot) => {
-    const w = M.wedges.find((x) => x.slot === slot); if (!w || w.chipped || M.split) return null;
+    const w = M.wedges.find((x) => x.slot === slot); if (!w || w.chipped || M.split || M.almost) return null;
     w.taps++; w.depth = +(w.taps * BKIA.tapDepth).toFixed(2);
     if (w.taps >= 4) { w.chipped = true; hurt('light', 'chip'); return ev({ k: 'chip', slot }); }
     return ev({ k: 'tap', slot, depth: w.depth, inRange: M.inRange(w) });
@@ -86,7 +86,7 @@ export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
     const c = BKIA.bandCentre - BKIA.perWedge * M.nIn(), w = (BKIA.bandW[lv] - (region === 'n' ? BKIA.northLess : 0)) / BKIA.slider;
     return { centre: c, lo: c - w / 2, hi: c + w / 2, w };
   };
-  M.blowable = () => lv === 1 && M.allPlaced() && !M.split;
+  M.blowable = () => lv === 1 && M.allPlaced() && !M.split && !M.almost;
   /** the blow, released at p (0..1 of the 160 dp slider) */
   M.blow = (p) => {
     if (!M.blowable()) return null; const B = M.band();
@@ -101,15 +101,23 @@ export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
     if (M.allPlaced() && M.nIn() === nW) ev({ k: 'score', why: 'allWedges', pts: gain(BKIA.pts.all), grade: 'good' });
   }
   function splitAs(kind, how) {
-    if (M.split) return null;
+    if (M.split || M.almost) return null;
     if (kind === 'deviated' && how !== 'compass') hurt('medium', 'deviated');
     if (kind === 'crater') hurt('medium', 'crater');
     if (kind === 'fork') hurt('medium', 'fork');
     if (kind === 'aside') hurt('light', 'aside');
+    // build 152 (rule-67 ב3, the view asks for it with bridge: true): the crack runs and stops short — one last point of resistance stays,
+    // and one blow on it parts the rock. The faults are known at once; the clean 40 comes with the parting.
+    if (bridge && kind !== 'crater' && kind !== 'fork') { M.almost = { kind, how, deviation: M.dev() }; return ev({ k: 'almost', kind }); }
+    return parted(kind, how);
+  }
+  function parted(kind, how) {
     if (kind === 'clean') ev({ k: 'score', why: 'clean', pts: gain(BKIA.pts.clean), grade: 'gold' });
-    M.split = { kind, how, deviation: M.dev() }; M.done = true;
+    M.split = { kind, how, deviation: M.dev() }; M.almost = null; M.done = true;
     return ev({ k: 'split', kind });
   }
+  /** build 152: the blow on the last point of resistance (no timer, no aim beyond touching it: the view finds the touch) */
+  M.strike = () => (M.almost && !M.split ? parted(M.almost.kind, M.almost.how) : null);
 
   // ── fire, bellows, water (levels B and C) ──
   /** the grain's curve at u (dp from the rock's middle, along its mean direction): its offset v */
@@ -118,7 +126,7 @@ export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
   M.toLine = (u, v) => { const a = ((M.ang - grain) * Math.PI) / 180; return Math.abs(-u * Math.sin(a) + v * Math.cos(a)); };
   M.fires = (() => { const best = Math.floor(R() * 3); return [-0.55, 0, 0.55].map((t, i) => ({ i, u: t * span, near: i === best })); })();
   M.light = (i) => {
-    if (lv === 1 || M.fire || !M.locked || !M.fires[i]) return null;
+    if (lv === 1 || M.fire || !M.locked || !M.fires[i] || M.almost) return null;
     finalCompass(); M.toolDown = true;
     if (lv === 3 && !(M.allPlaced() && M.nIn() === nW)) { M.fire = { i, fork: true }; scoreWedges(); return splitAs('fork', 'order'); }
     M.fire = { i }; M.heatT = 0; return ev({ k: 'fire', i });
@@ -151,7 +159,7 @@ export function makeBkia({ lv = 1, region = 'sw', seed = 1, span = 220 } = {}) {
   M.weakOnLine = () => { const p = M.weakAt(); return !!p && M.toLine(p.u, p.v) <= BKIA.onLine; };
   /** the water released at distance d (dp on the screen) from the weak point */
   M.pour = (d) => {
-    if (!M.weak || M.water || M.split) return null;
+    if (!M.weak || M.water || M.split || M.almost) return null;
     const on = M.weakOnLine(); M.water = { d, on };
     if (lv === 3 && M.nW) scoreWedges();
     if (on) ev({ k: 'score', why: 'online', pts: gain(BKIA.pts.online), grade: 'good' });

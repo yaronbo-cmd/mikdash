@@ -67,6 +67,16 @@ export const HOVALA_ACT = {
         A.rollers = [0, 1, 2, 3, 4, 5].map(() => { const r = A.cyl(0.3, 3.0, A.mat('#A07A4A'), A.G, 10); r.rotation.z = Math.PI / 2; r.visible = false; return r; });
         // the rope: a thin rod from the post to the stone (stretched each frame)
         A.ropes = [0, 1].map(() => { const r = A.cyl(0.06, 1, A.mat('#C9A86A'), A.G, 6); r.visible = false; return r; });
+        // build 152 (rule-67 ג3): the rope as 10 links on a curve — slack it sags and sways, taut it is straight and thick (the old rods
+        // stay, hidden: A.ropes)
+        A.links = [0, 1].map(() => Array.from({ length: 10 }, () => { const r = A.cyl(0.07, 1, A.mat('#C9A86A'), A.G, 6); r.visible = false; return r; }));
+        // build 152 (ו2): in the east the road runs along the Kidron's lip — a dark drop beside it, on the valley's side
+        if (M.region === 'e') {
+          const lip = [], dn = []; road.forEach((p) => { const sx = -Math.sin(p.h), sz = Math.cos(p.h), sg = sx >= 0 ? 1 : -1; for (const k of [3.0, 8.0]) { const x = p.x + sx * k * sg, z = p.z + sz * k * sg; lip.push(x, A.ground(p.x, p.z) + (k > 4 ? -6 : 0.1), z); } });
+          road.forEach((p, i) => { if (i) { const b = i * 2; dn.push(b - 2, b, b - 1, b - 1, b, b + 1); } });
+          const g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(lip, 3)); g2.setIndex(dn); g2.computeVertexNormals();
+          A.G.add(new T.Mesh(g2, A.mat('#4A3E30', { side: T.DoubleSide })));
+        }
         // the south's cart (crosses at the road's 30th amah)
         if (M.region === 's') { A.cart = new T.Group(); A.G.add(A.cart); A.box(2.6, 1.2, 1.8, A.mat('#7A5530'), 0, 1.1, 0, A.cart); for (const w of [-1, 1]) { const wh = A.cyl(0.6, 0.25, A.mat('#4A3420'), A.cart, 12); wh.rotation.x = Math.PI / 2; wh.position.set(w * 0.9, 0.6, 1); const wh2 = A.cyl(0.6, 0.25, A.mat('#4A3420'), A.cart, 12); wh2.rotation.x = Math.PI / 2; wh2.position.set(w * 0.9, 0.6, -1); } }
         place(A);
@@ -117,11 +127,16 @@ export const HOVALA_ACT = {
           if (e.k === 'thump') { A.snd('thud'); A.hint = 'האבן נעצרה בחבטה על 3 גלילים: הגליל נשחק. הניחו את הגליל מלפנים'; }
           if (e.k === 'break') A.hint = 'הגליל נשבר. הקישו על ערימת הרזרבה';
           if (e.k === 'tear') A.hint = 'החבל נקרע: האבן גלשה עד העמוד הבא. בולמים מוקדם ובעדינות';
-          if (e.k === 'slip') A.hint = e.why === 'cart' ? 'עגלה בצומת! עוצרים ונותנים לה לעבור' : 'מהר מדי: האבן גלשה מהדרך. ממשיכים מכאן, לאט';
+          if (e.k === 'slip' && e.why === 'drift') A.hint = 'האבן סטתה עד השפה וגלשה. בעיקול בולמים לפני שהיא סוטה';
+          else if (e.k === 'slip') A.hint = e.why === 'cart' ? 'עגלה בצומת! עוצרים ונותנים לה לעבור' : 'מהר מדי: האבן גלשה מהדרך. ממשיכים מכאן, לאט';
           if (e.k === 'moving') A.hint = e.inMotion ? 'העוגן עובר בתנועה' : 'העוגן עובר';
-          if (e.k === 'lost') A.hint = 'האבן נפלה לתהום';
+          if (e.k === 'lost') A.hint = 'האבן נפלה לקדרון';
+          if (e.k === 'drift') { A.hint = 'האבן סוטה אל השפה! בולמים עד הפס הירוק'; A.snd('scrape'); A.buzz(25); }
+          if (e.k === 'saved') { const q = stoneScr(A); A.pop(q.x, q.y - 50, 'הצלתם את האבן!', '#9EF08A'); A.hint = 'האבן חזרה למרכז הדרך'; }
         }
         void was;
+        // build 152 (ג3): a taut rope creaks — the louder the closer to tearing
+        if (M.tension > 85 && !M.locked) { S.creakT = (S.creakT || 0) - dt; if (S.creakT <= 0) { S.creakT = 0.7; try { X.play('creak', { tension: Math.min(1, (M.tension - 60) / 50) }); } catch (er) { /* */ } } }
         // the stop by the mark, at the road's end
         if (M.canFinish() && (S.lockClean || M.s >= M.P.L + 7.9) && !M.pending() && !M.broken && !A.has('brake')) { S.stopT += dt; if (S.stopT > 0.6) { M.finish(); A.drain(M, () => A.at()); } } else S.stopT = 0;
         if ((M.done || M.lost) && !A.finished) { const r = M.result(); if (M.phase === 'done' && !M.lost) A.snd('settle'); A.finish(r, { lost: !!M.lost, dest: A.region }); }
@@ -151,6 +166,8 @@ export const HOVALA_ACT = {
         const hp = !M.P.rollers ? [] : M.rollers.map((r) => r.hp); if (hp.length) A.text(hp.map((h) => (h >= 3 ? '●' : h === 2 ? '◐' : '○')).join(' '), Rc.x - 90, sy - 30, { px: 16, c: '#F2E2B8' });
         // the left: the balance (C)
         if (M.P.pairs && M.phase === 'run') A.hslider(Lc.x - 80, Lc.y + 40, S.bal, { target: M.balTarget(), label: M.balOff > HOV.bal.warn ? 'האבן נוטה!' : 'איזון החבלים' });
+        // build 152 (ג6): the drift — a red mark at the edge the stone is heading for
+        if (M.side > 0.4) { const p = at(road, M.s + 2), sg = S.sideSign || 1, x = p.x - Math.sin(p.h) * 2.8 * sg, z = p.z + Math.cos(p.h) * 2.8 * sg, q = A.scr(x, A.ground(x, z) + 0.3, z), k = Math.min(1, M.side / HOV.drift.edge); A.disc(q.x, q.y, 16 + 10 * k, `rgba(230,70,50,${0.25 + 0.4 * k})`, '#FF5A4A', 3 + 2 * Math.sin(A.t * 12)); A.text(M.region === 'e' ? 'הקדרון!' : 'השפה!', q.x, q.y - 30, { px: 14, c: '#FFB0A0' }); }
         // the distance to the mark
         const left = Math.max(0, M.P.L - M.s); A.text(left > 0.5 ? `עוד ${left.toFixed(0)} אמות` : 'כאן עוצרים', A.W / 2, 150, { px: 15 });
       },
@@ -164,17 +181,31 @@ export const HOVALA_ACT = {
     function markScr(A) { const p = at(road, M.markAhead() + 0.8); return A.scr(p.x, A.ground(p.x, p.z) + 0.4, p.z); }
     function place(A) {
       const p = at(road, M.s), y = A.ground(p.x, p.z), ahead = at(road, M.s + 1.5), yb = A.ground(ahead.x, ahead.z);
-      A.stone.position.set(p.x, y + 0.35, p.z); A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
+      // build 152 (ג6, ו2): the drift to the road's outer edge (or the Kidron's side in the east)
+      if (M.side < 0.05) { const bd = M.bendAt(M.s); S.sideSign = bd ? Math.sign(bd) : (-Math.sin(p.h) >= 0 ? 1 : -1); }
+      const off = M.side * (S.sideSign || 1), nX = -Math.sin(p.h), nZ = Math.cos(p.h);
+      A.stone.position.set(p.x + nX * off, y + 0.35, p.z + nZ * off); A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
       A.stone.rotateX(-Math.atan2(yb - y, 1.5) * 0.8);
       if (M.balOff > HOV.bal.warn && M.P.pairs) A.stone.rotateZ(0.08 * Math.sin(M.t * 9));
-      if (M.zone() === 'warn') A.stone.position.y += 0.03 * Math.sin(M.t * 40);
+      if (M.zone() === 'warn' || M.zone() === 'over') { A.stone.position.y += 0.09 * Math.abs(Math.sin(M.t * 22)); S.dustT = (S.dustT || 0) + 1 / 60; if (S.dustT > 0.35) { S.dustT = 0; try { X.dust(A.stone.position.x, y + 0.2, A.stone.position.z, 4, 1.4); } catch (e) { /* */ } } }   // (build 152, ג3: the stone bounces, dust)
+      if (M.side > 0.3) A.stone.rotateZ(0.06 * Math.min(1, M.side / 2) * (S.sideSign || 1));
       // the rollers under the stone, and the ones out behind
       const n = M.rollers.length; A.rollers.forEach((r, i) => { r.visible = false; });
       for (let i = 0; i < n; i++) { const s = M.s - 1.5 + (3 / Math.max(1, 3)) * i, q = at(road, s); const r = A.rollers[i]; r.visible = true; r.position.set(q.x, A.ground(q.x, q.z) + 0.3, q.z); r.rotation.set(0, -q.h, Math.PI / 2); const h = M.rollers[i].hp; r.material = A.mat(h >= 3 ? '#A07A4A' : h === 2 ? '#8A5A3A' : '#B03A2A'); }
       for (let j = 0; j < M.back.length && n + j < A.rollers.length; j++) { const q = at(road, M.s - 3.2 - j * 0.8), r = A.rollers[n + j]; r.visible = true; r.position.set(q.x, A.ground(q.x, q.z) + 0.3, q.z); r.rotation.set(0, -q.h, Math.PI / 2); }
       // the ropes: post → stone
       const posts = M.ropeOn ? A.posts.filter((q) => q.s === M.P.posts[M.post]) : [];
-      A.ropes.forEach((r, i) => { const P = posts[i]; if (!P) { r.visible = false; return; } r.visible = true; const a = { x: P.x, y: P.y, z: P.z }, b = { x: p.x, y: y + 1.4, z: p.z }; const L = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) || 1; r.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); r.scale.set(1 + Math.min(1.5, M.tension / 80), L, 1 + Math.min(1.5, M.tension / 80)); r.lookAt(b.x, b.y, b.z); r.rotateX(Math.PI / 2); r.material = A.mat(M.tension > 100 ? '#D04A30' : M.tension > 85 ? '#E0A040' : '#C9A86A'); });
+      A.ropes.forEach((r) => { r.visible = false; });
+      A.links.forEach((L, i) => {
+        const P = posts[i]; if (!P) { L.forEach((r) => { r.visible = false; }); return; }
+        const a = { x: P.x, y: P.y, z: P.z }, b = { x: A.stone.position.x, y: y + 1.4, z: A.stone.position.z };
+        const share = M.P.pairs ? (i === 0 ? M.balance : 1 - M.balance) * 2 : 1, load = M.tension * share;   // (ג5: each rope its own weight)
+        const slack = Math.max(0, 1 - load / 70), sag = slack * 1.3 + (M.locked ? 0.05 : 0), sway = slack * 0.25 * Math.sin(M.t * 5 + i);
+        const col = load > 100 ? '#D04A30' : load > 85 ? '#E0A040' : M.P.pairs ? (i === 0 ? '#C9A86A' : '#A8C0D8') : '#C9A86A', th = 0.8 + Math.min(1.6, load / 70);
+        const pt = (k) => ({ x: a.x + (b.x - a.x) * k + sway * Math.sin(Math.PI * k), y: a.y + (b.y - a.y) * k - sag * 4 * k * (1 - k), z: a.z + (b.z - a.z) * k });
+        L.forEach((r, j) => { const q0 = pt(j / L.length), q1 = pt((j + 1) / L.length), Ls = Math.hypot(q1.x - q0.x, q1.y - q0.y, q1.z - q0.z) || 0.01; r.visible = true; r.position.set((q0.x + q1.x) / 2, (q0.y + q1.y) / 2, (q0.z + q1.z) / 2); r.scale.set(th, Ls, th); r.lookAt(q1.x, q1.y, q1.z); r.rotateX(Math.PI / 2); r.material = A.mat(col); });
+      });
+      if (false) A.ropes.forEach((r, i) => { const P = posts[i]; if (!P) { r.visible = false; return; } r.visible = true; const a = { x: P.x, y: P.y, z: P.z }, b = { x: p.x, y: y + 1.4, z: p.z }; const L = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) || 1; r.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); r.scale.set(1 + Math.min(1.5, M.tension / 80), L, 1 + Math.min(1.5, M.tension / 80)); r.lookAt(b.x, b.y, b.z); r.rotateX(Math.PI / 2); r.material = A.mat(M.tension > 100 ? '#D04A30' : M.tension > 85 ? '#E0A040' : '#C9A86A'); });
       if (A.cart) { const q = at(road, HOV.cart.at), sx = -Math.sin(q.h), sz = Math.cos(q.h); const x = q.x + sx * S.cartX, z = q.z + sz * S.cartX; A.cart.position.set(x, A.ground(x, z), z); A.cart.rotation.y = -q.h; A.cart.visible = Math.abs(S.cartX) < 8.5; }
     }
     return act3d(m, X, def);

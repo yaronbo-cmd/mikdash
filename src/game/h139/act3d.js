@@ -22,12 +22,14 @@ export function shownGround(X, x, z) {
 export const DP = { slider: 160, target: 64, snap: 48, lift: 72, gap: 12 };
 const LBL = {
   chip: 'שבב', deviated: 'הסדק סטה', crater: 'מכתש', fork: 'הסדק התפצל', aside: 'הסדק פנה הצידה',
-  tear: 'החבל נקרע', fast: 'האבן גלשה מהדרך', cart: 'האבן גלשה בצומת', ropeEnd: 'סוף החבל: שריטה', roller: 'גליל נשבר', turn: 'האבן הסתובבה', overturn: 'האבן התהפכה', lost: 'האבן נפלה לתהום',
+  tear: 'החבל נקרע', fast: 'האבן גלשה מהדרך', drift: 'האבן סטתה אל שפת הדרך', cart: 'האבן גלשה בצומת', ropeEnd: 'סוף החבל: שריטה', roller: 'גליל נשבר', turn: 'האבן הסתובבה', overturn: 'האבן התהפכה', lost: 'האבן נפלה לתהום',
   scratch: 'שריטה', slip: 'הנדבך גלש', overflow: 'העופרת גלשה',
   crack: 'החומה נסדקה', wallCrack: 'המים בכו לרגל החומה: החומה נסדקה',
 };
+/** build 152 (rule-67 ו3): each minigame's own voice — [a win, a fault] (audio.js h152) */
+export const VOICE = { bkia: ['bkiaOk', 'bkiaBad'], hovala: ['hovOk', 'hovBad'], choma: ['chomaOk', 'chomaBad'], miluy: ['miluyOk', 'miluyBad'] };
 export const labelOf = (why) => LBL[why] || why || '';
-const FLAW = { chip: 'bkia.chip', deviated: 'bkia.deviated', crater: 'bkia.crater', fork: 'bkia.fork', aside: 'bkia.aside', tear: 'hovala.tear', fast: 'hovala.slip', cart: 'hovala.slip', ropeEnd: 'hovala.scratch', roller: 'hovala.roller', turn: 'hovala.turn', overturn: 'hovala.overturn', lost: 'hovala.lost', scratch: 'choma.scratch', slip: 'choma.slip', overflow: 'choma.lead', crack: 'miluy.crack', wallCrack: 'miluy.crack' };
+const FLAW = { chip: 'bkia.chip', deviated: 'bkia.deviated', crater: 'bkia.crater', fork: 'bkia.fork', aside: 'bkia.aside', tear: 'hovala.tear', fast: 'hovala.slip', drift: 'hovala.slip', cart: 'hovala.slip', ropeEnd: 'hovala.scratch', roller: 'hovala.roller', turn: 'hovala.turn', overturn: 'hovala.overturn', lost: 'hovala.lost', scratch: 'choma.scratch', slip: 'choma.slip', overflow: 'choma.lead', crack: 'miluy.crack', wallCrack: 'miluy.crack' };
 
 /** an act of the director (h109/director.js) for one minigame. def: {
  *   cam(A) → { eye, aim }            the fixed angle (or A.follow each frame),
@@ -73,7 +75,7 @@ export function act3d(m, X, def) {
     const out = model.events.slice(A.ev); A.ev = model.events.length;
     for (const e of out) {
       const at = (atOf && atOf(e)) || A.at();
-      if (e.k === 'score') { try { X.hit(at, GR[e.grade] || 'ok', { text: '', craft: 'בונים', lift: 1.2 }); } catch (er) { /* */ } if (e.grade === 'gold') { try { X.quick(at, 'מדויק!'); } catch (er) { /* */ } } }
+      if (e.k === 'score') { try { X.hit(at, GR[e.grade] || 'ok', { text: '', craft: 'בונים', lift: 1.2 }); } catch (er) { /* */ } if (e.grade === 'gold') { try { X.quick(at, 'מדויק!'); } catch (er) { /* */ } } if (e.grade === 'gold' || e.grade === 'good') A.snd(VOICE[A.k] ? VOICE[A.k][0] : 'good'); }
       else if (e.k === 'damage') A.damage(e.level, e.why, at);
     }
     return out;
@@ -83,7 +85,8 @@ export function act3d(m, X, def) {
     try { if (Mo && Mo.flaw) Mo.flaw(FLAW[why] || why, { at }); } catch (e) { /* */ }
     if (level === 'medium') { try { X.loss(20, at, label); } catch (e) { /* */ } }
     else if (level === 'severe') { try { X.loss(40, at, label); } catch (e) { /* */ } }
-    else { try { X.word(at, label); } catch (e) { /* */ } try { X.play('crack'); } catch (e) { /* */ } }
+    else { try { X.word(at, label); } catch (e) { /* */ } }
+    A.snd(VOICE[A.k] ? VOICE[A.k][1] : 'crack');   // (build 152, rule-67 ו3: each minigame's own voice for a fault)
     try { X.shake(0.18, level === 'light' ? 0.15 : 0.35); } catch (e) { /* */ }
   };
   A.at = () => { try { const p = def.at && def.at(A); if (p) return p; } catch (e) { /* */ } const s = A.stand || { x: 0, z: 0 }; return { x: s.x, y: A.ground(s.x, s.z) + 2, z: s.z }; };

@@ -28,7 +28,7 @@ export const BKIA_ACT = {
   prepare() {},
   make: (m, X) => {
     let M = null, frame = null;
-    const S = { split: null, splitT: 0, wind: null, heatPts: [], tray: [], drag: null, ring: 0, blow: 0, water: null, crackA: 0 };
+    const S = { almost: null, split: null, splitT: 0, wind: null, heatPts: [], tray: [], drag: null, ring: 0, blow: 0, water: null, crackA: 0 };
     const def = {
       build(A) {
         const R = rockSpot(A.station || 'sw:rock'), y0 = A.ground(R.x, R.z);
@@ -48,14 +48,16 @@ export const BKIA_ACT = {
         const e1 = A.scr(R.x + sx * R.r, A.top, R.z + sz * R.r), e2 = A.scr(R.x - sx * R.r, A.top, R.z - sz * R.r);
         const span = Math.max(80, Math.min(260, Math.abs(e1.x - e2.x) * 0.36));
         frame = { c, span };
-        M = makeBkia({ lv: A.lv, region: A.region === 'n' ? 'n' : A.region, seed: ((X.M.st.plays[m.id] | 0) + 1) * 17 + A.lv, span });
+        M = makeBkia({ lv: A.lv, region: A.region === 'n' ? 'n' : A.region, seed: ((X.M.st.plays[m.id] | 0) + 1) * 17 + A.lv, span, bridge: true });
         A.model = M; M.setAngle(M.grain + (M.grain > 0 ? -38 : 38));   // (the line starts well off the grain: finding it is the work)
         S.tray = Array.from({ length: M.nW }, (_, i) => i);
-        A.bot = { ring: () => A.left(), right: () => A.right(), slot: (i) => slotScr(i), tray: (i) => trayAt(A, i), fire: (i) => toScr(M.fires[i].u, M.grainV(M.fires[i].u)), weak: () => { const w = M.weakAt(); return w ? toScr(w.u, w.v) : null; }, c: () => frame.c };
+        A.bot = { bridge: () => (S.almost ? bridgeScr() : null), ring: () => A.left(), right: () => A.right(), slot: (i) => slotScr(i), tray: (i) => trayAt(A, i), fire: (i) => toScr(M.fires[i].u, M.grainV(M.fires[i].u)), weak: () => { const w = M.weakAt(); return w ? toScr(w.u, w.v) : null; }, c: () => frame.c };
         A.hint = 'סובבו את טבעת המצפן עד שהקו הזהוב יושב על העורק, ועזבו כדי לנעול';
       },
       claim(f, A) {
         if (!M || M.split) return null;
+        // build 152 (ב3): the last point of resistance — anywhere near it, one blow
+        if (M.almost) { if (S.almost && S.almost.t > 0.5 && A.dist(f, bridgeScr()) <= 48) return 'strike'; return null; }
         const Lc = A.left(), Rc = A.right();
         // the left corner: the ring (before the first tool), the bellows (B, C after the first tool)
         if (A.dist(f, Lc) <= 96) {
@@ -80,6 +82,7 @@ export const BKIA_ACT = {
         else if (f.role === 'wedge' || f.role === 'water') { S.drag.x = f.x; S.drag.y = f.y; }
       },
       up(f, A) {
+        if (f.role === 'strike') { const e = M.strike(); if (e) { A.snd('hammer'); A.buzz(35); try { X.shake(0.35, 0.45); } catch (er) { /* */ } } return; }
         if (f.role === 'ring') { const e = M.release(); A.snd('tap'); A.buzz(12); if (e) A.hint = e.grade === 'perfect' ? 'הקו על העורק. עכשיו הכלי הראשון' : e.grade === 'good' ? 'קרוב. אפשר לתקן, או להמשיך' : 'הקו רחוק מהעורק: הסדק יסטה. סובבו שוב'; if (M.lv >= 2 && e) A.hint += M.lv === 3 ? '. שני טריזים, ואז אש' : '. הקישו על נקודת מדורה'; else if (e) A.hint += '. גררו טריז אל הקו'; }
         else if (f.role === 'wedge') {
           const p = { x: f.x, y: f.y - DP.lift }; let best = -1, bd = DP.snap;
@@ -118,7 +121,11 @@ export const BKIA_ACT = {
         if (!before && M.weak) { A.snd('crack'); A.hint = M.lv === 3 ? 'הנקודה החלשה על הקו שבין הטריזים. נפחו כדי להזיז אותה, ואז מים' : 'הנקודה החלשה! נפחו במפוח כדי להביא אותה אל הקו הזהוב, ואז שפכו מים'; }
         const bl = A.has('blow'); S.blow = bl ? Math.max(0, Math.min(1, (bl.y - bl.y0) / DP.slider)) : 0;
         const out = A.drain(M, () => A.at());
-        for (const e of out) if (e.k === 'split' && !S.split) { S.split = e.kind; S.splitT = 0; splitNow(A, e.kind); }
+        for (const e of out) {
+          if (e.k === 'split' && !S.split) { S.split = e.kind; S.splitT = 0; S.almost = null; splitNow(A, e.kind); }
+          if (e.k === 'almost' && !S.almost) { S.almost = { t: 0, kind: e.kind, u: bridgeU() }; A.snd('crack'); A.buzz(20); try { X.shake(0.15, 0.6); } catch (er) { /* */ } A.hint = 'הסדק רץ ונעצר! נקודה אחת עוד מחזיקה את הסלע. הכו בה'; }
+        }
+        if (S.almost) S.almost.t += dt;
         if (S.split) { S.splitT += dt; animSplit(A, S.splitT); if (S.splitT > 1.6 && !A.finished) A.finish(M.result(), {}); }
         if (S.water) S.water.t += dt;
       },
@@ -137,6 +144,12 @@ export const BKIA_ACT = {
         }
         // the wedges' channel slots on the line
         if (M.nW && M.locked && !S.split) M.slots().forEach((u, slot) => { if (M.wedges.some((w) => w.slot === slot)) return; const p = slotScr(slot); A.disc(p.x, p.y, 13, 'rgba(40,28,12,.45)', 'rgba(255,230,150,.9)', 2); });
+        // build 152 (ב2): every blow leaves its mark on the rock — in range a gold hairline crack along the line, shallow a ring of dust, a
+        // chip a red crack off to the side
+        if (!S.split) for (const w of M.wedges) { if (!w.taps) continue; const p = slotScr(w.slot), ux = Math.cos(M.ang * D2R), uy = Math.sin(M.ang * D2R);
+          if (w.chipped) { g.save(); g.beginPath(); g.moveTo(p.x, p.y); for (let i = 1; i <= 4; i++) g.lineTo(p.x - uy * i * 9 + (i % 2 ? ux * 5 : -ux * 5), p.y + ux * i * 9 + (i % 2 ? uy * 5 : -uy * 5)); g.strokeStyle = '#E2584A'; g.lineWidth = 3; g.stroke(); g.restore(); }
+          else if (M.inRange(w)) { const L = 12 + w.depth * 36; A.seg({ x: p.x - ux * L, y: p.y - uy * L }, { x: p.x + ux * L, y: p.y + uy * L }, 'rgba(255,224,122,.95)', 2.5); }
+          else { A.disc(p.x, p.y, 16 + w.depth * 10, null, 'rgba(230,220,200,.55)', 2); } }
         // the placed wedges' depth
         for (const w of M.wedges) { const p = slotScr(w.slot), k = Math.min(1.2, w.depth); A.rr(p.x + 22, p.y - 20, 8, 40, 3, 'rgba(30,20,10,.6)'); A.rr(p.x + 22, p.y + 20 - 40 * Math.min(1, k / 1.2), 8, 40 * Math.min(1, k / 1.2), 3, w.chipped ? '#E2584A' : M.inRange(w) ? '#FFD24A' : '#EEE'); }
         // fire spots, the heat, the weak point
@@ -169,6 +182,15 @@ export const BKIA_ACT = {
         S.tray.forEach((id, i) => { if (S.drag && S.drag.kind === 'wedge' && S.drag.i === i) return; const p = trayAt(A, i); wedgeIcon(A, p.x, p.y); });
         if (S.drag) { const p = { x: S.drag.x, y: S.drag.y - DP.lift }; A.disc(p.x, p.y + DP.lift * 0.75, 10, 'rgba(0,0,0,.25)'); if (S.drag.kind === 'wedge') wedgeIcon(A, p.x, p.y); else A.text('💧', p.x, p.y, { px: 34, stroke: false }); }
         if (S.water && S.water.t < 1) { g.save(); g.globalAlpha = 1 - S.water.t; A.disc(S.water.x, S.water.y, 20 + 60 * S.water.t, null, 'rgba(160,210,255,.9)', 4); g.restore(); }
+        // build 152 (ב3): the crack ran from both ends and stopped short of one point; it glows — one blow there
+        if (S.almost && !S.split) {
+          const b = a + (S.almost.kind === 'deviated' ? (M.almost.deviation || 15) * D2R * 0.6 : 0), ux = Math.cos(b), uy = Math.sin(b), run = Math.min(1, S.almost.t / 0.5), Bu = S.almost.u, gap = 22;
+          const pt = (u) => ({ x: C.x + ux * u, y: C.y + uy * u });
+          g.save(); g.lineWidth = 4; g.strokeStyle = S.almost.kind === 'clean' ? '#FFE07A' : '#2A1A0A';
+          for (const [u0, u1] of [[-Lh, Bu - gap], [Lh, Bu + gap]]) { if ((u1 - u0) * (u0 < 0 ? 1 : -1) <= 0) continue; const ue = u0 + (u1 - u0) * run; g.beginPath(); for (let i = 0; i <= 10; i++) { const u = u0 + (ue - u0) * (i / 10), j = S.almost.kind === 'clean' ? 0 : Math.sin(i * 2.3 + u0) * 5, q = pt(u); if (i) g.lineTo(q.x - uy * j, q.y + ux * j); else g.moveTo(q.x - uy * j, q.y + ux * j); } g.stroke(); }
+          g.restore();
+          if (run >= 1) { const q = bridgeScr(), k = 0.5 + 0.5 * Math.sin(A.t * 7); A.disc(q.x, q.y, 26 + 6 * k, 'rgba(255,150,40,.35)', `rgba(255,190,80,${0.7 + 0.3 * k})`, 4); A.disc(q.x, q.y, 9, '#FFE07A'); if (!A.has('strike')) A.hand(q.x + 26, q.y + 6); }
+        }
         if (S.split && S.splitT < 1.4) { const kind = S.split; const b = a + (kind === 'deviated' ? (M.split.deviation || 15) * D2R * 0.6 : 0); g.save(); g.beginPath(); for (let i = -8; i <= 8; i++) { const t = i / 8, j = kind === 'clean' ? 0 : Math.sin(i * 2.3) * 6; const x = C.x + Math.cos(b) * Lh * t - Math.sin(b) * j, y = C.y + Math.sin(b) * Lh * t + Math.cos(b) * j; if (i === -8) g.moveTo(x, y); else g.lineTo(x, y); } g.strokeStyle = kind === 'clean' ? '#FFE07A' : '#2A1A0A'; g.lineWidth = 4; g.stroke(); g.restore(); }
       },
       at(A) { const R = A.rock; return R ? { x: R.x, y: (A.top || 0) + 1, z: R.z } : null; },
@@ -176,6 +198,16 @@ export const BKIA_ACT = {
     };
     const toScr = (u, v) => { const gd = M.grain * D2R, c = frame.c; return { x: c.x + u * Math.cos(gd) - v * Math.sin(gd), y: c.y + u * Math.sin(gd) + v * Math.cos(gd) }; };
     const slotScr = (slot) => { const u = M.slots()[slot], a = M.ang * D2R, c = frame.c; return { x: c.x + u * Math.cos(a), y: c.y + u * Math.sin(a) }; };
+    /** build 152 (ב3): where the last point of resistance stands, along the line (dp from the middle): the place the crack reaches last —
+     *  the farthest from the wedges (A), across from the weak point (B, C) */
+    function bridgeU() {
+      const Lm = frame.span * 0.95;
+      if (M.weak) { const u = M.weak.u; return Math.max(-Lm, Math.min(Lm, (u >= 0 ? -1 : 1) * frame.span * 0.85)); }
+      const us = M.wedges.map((w) => M.slots()[w.slot]).sort((x, y) => x - y); if (!us.length) return 0;
+      const cand = [-Lm, Lm]; for (let i = 0; i + 1 < us.length; i++) cand.push((us[i] + us[i + 1]) / 2);
+      let best = 0, bd = -1; for (const u of cand) { const d = Math.min(...us.map((x) => Math.abs(x - u))); if (d > bd + 1e-6) { bd = d; best = u; } } return best;
+    }
+    function bridgeScr() { const C = frame.c, a = M.ang * D2R + (S.almost && S.almost.kind === 'deviated' ? ((M.almost && M.almost.deviation) || 15) * D2R * 0.6 : 0), u = S.almost ? S.almost.u : 0; return { x: C.x + Math.cos(a) * u, y: C.y + Math.sin(a) * u }; }
     const trayAt = (A, i) => ({ x: A.W - 24 - 160 - 60 - i * 72, y: A.H - 52 });
     const wedgeWorld = (A, slot) => { const p = slotScr(slot); return A.onPlane(p.x, p.y, { x: 0, y: A.top, z: 0 }) || { x: A.rock.x, y: A.top, z: A.rock.z }; };
     function wedgeIcon(A, x, y) { const g = A.g; g.save(); g.beginPath(); g.moveTo(x - 10, y - 22); g.lineTo(x + 10, y - 22); g.lineTo(x + 3, y + 22); g.lineTo(x - 3, y + 22); g.closePath(); const gr = g.createLinearGradient(x - 10, 0, x + 10, 0); gr.addColorStop(0, '#6A4A22'); gr.addColorStop(0.5, '#C8A060'); gr.addColorStop(1, '#5A3A18'); g.fillStyle = gr; g.fill(); g.lineWidth = 2; g.strokeStyle = '#2A1A08'; g.stroke(); g.restore(); A.disc(x, y, 30, null, 'rgba(255,235,190,.35)', 2); }

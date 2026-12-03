@@ -109,6 +109,12 @@ export const CHOMA_ACT = {
         if (M.lead) M.leadStep(dt);
         const out = A.drain(M, (e) => (e.at != null ? stoneWorld(A, M.face, M.course, e.at) : null));
         for (const e of out) {
+          // build 152 (rule-67 ד3): a bound joint LOCKS — a gold ring, a clunk and a ring, a buzz
+          if (e.k === 'score' && e.why === 'bound') { S.locks = S.locks || []; S.locks.push({ face: M.face, c: M.course, at: e.at, t: 0 }); A.snd('chomaLock'); A.buzz(18); const q = stoneScr(A, M.face, M.course, e.at); A.pop(q.x, q.y - 44, 'ננעל!', '#FFE07A'); }
+          // build 152 (ד7): a closed row turns into wall — a gold wave runs along it and the camera leans in for a moment
+          if (e.k === 'row') { S.sweep = { face: e.face, c: e.course, t: 0, clean: e.clean }; try { const c = camOf(A), k = 0.38, eye = c.eye.map((v, i) => v + (c.aim[i] - v) * k); X.shot(eye, c.aim, 0.5); setTimeout(() => { try { if (!A.finished) { const c2 = camOf(A); X.shot(c2.eye, c2.aim, 0.7); } } catch (er) { /* */ } }, 1300); } catch (er) { /* */ } }
+          // build 152 (ד6): the lead that stopped in its band sets — a silver flash and a seal
+          if (e.k === 'leadDone') { const P = M.leadPts.find((q) => q.done && !q.set); if (P) { P.set = true; S.leadSet = { at: P.at, c: M.course, t: 0 }; } A.snd('seal'); A.buzz(12); }
           if (e.k === 'open') S.flash = { face: M.face, c: M.course, at: e.at, t: 2.2 };
           if (e.k === 'open') A.hint = 'תפר פתוח: מתחתיו תפר קרוב. בשורה הבאה מסיטים את התפר';
           if (e.k === 'slip') A.hint = 'שלושה תפרים פתוחים זה מעל זה: הנדבך גלש. מניחים אותו מחדש';
@@ -119,6 +125,9 @@ export const CHOMA_ACT = {
           if (e.k === 'overflow') A.hint = 'העופרת גלשה: שריטה';
         }
         if (S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
+        for (const L of S.locks || []) L.t += dt; if (S.locks) S.locks = S.locks.filter((L) => L.t < 1.0);
+        if (S.sweep) { S.sweep.t += dt; if (S.sweep.t > 1.4) S.sweep = null; }
+        if (S.leadSet) { S.leadSet.t += dt; if (S.leadSet.t > 0.9) S.leadSet = null; }
         sync(A);
         if (M.done && !A.finished) { A.finish(M.result(), { courses: M.plan.courses }); }
       },
@@ -133,6 +142,14 @@ export const CHOMA_ACT = {
         if (S.flash) { const fl = S.flash, k = 0.5 + 0.5 * Math.sin(A.t * 14), a = stoneScr(A, fl.face, fl.c, fl.at, 0.5), b = stoneScr(A, fl.face, fl.c, fl.at, -1.5), m = stoneScr(A, fl.face, fl.c, fl.at, -0.5);
           A.seg(a, b, `rgba(255,70,50,${0.55 + 0.45 * k})`, 7); const g2 = g; g2.save(); g2.beginPath(); g2.arc(m.x, m.y, 20 + 8 * k, 0, Math.PI * 2); g2.lineWidth = 4; g2.strokeStyle = `rgba(255,70,50,${0.6 + 0.4 * k})`; g2.stroke(); g2.restore();
           A.text('תפר מעל תפר', m.x, m.y - 40, { px: 15, c: '#FFB0A0' }); }
+        // build 152: the locks' gold rings (ד3), the row's gold wave (ד7), the lead setting (ד6), the corner stone's place (ד5)
+        for (const L of S.locks || []) { const m = stoneScr(A, L.face, L.c, L.at), k = L.t / 1.0; g.save(); g.globalAlpha = 1 - k; g.beginPath(); g.arc(m.x, m.y, 14 + 40 * k, 0, Math.PI * 2); g.lineWidth = 6 * (1 - k) + 2; g.strokeStyle = '#FFD24A'; g.stroke(); g.restore(); A.text('🔒', m.x, m.y, { px: 18, stroke: false }); }
+        if (S.sweep) { const sw = S.sweep, F0 = FC[sw.face] ? sw.face : M.face, len = M.plan.face[F0].len[sw.c] || M.len(), from = M.plan.face[F0].from ? M.plan.face[F0].from[sw.c] : 0, k = Math.min(1, sw.t / 0.9), u = from + len * k;
+          const a = stoneScr(A, F0, sw.c, from, 0.5), b = stoneScr(A, F0, sw.c, u, 0.5), a2 = stoneScr(A, F0, sw.c, from, -0.5), b2 = stoneScr(A, F0, sw.c, u, -0.5);
+          g.save(); g.globalAlpha = sw.t < 0.9 ? 0.55 : Math.max(0, 0.55 * (1 - (sw.t - 0.9) / 0.5)); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineTo(b2.x, b2.y); g.lineTo(a2.x, a2.y); g.closePath(); g.fillStyle = sw.clean ? '#FFD24A' : '#E8D8B0'; g.fill(); g.restore();
+          if (sw.t > 0.5) { const m = stoneScr(A, F0, sw.c, from + len / 2, 0.9); A.text(sw.clean ? 'הנדבך נעשה חומה!' : 'הנדבך נסגר', m.x, m.y - 10, { px: 20, c: sw.clean ? '#FFE07A' : '#FFF6E0' }); } }
+        if (S.leadSet) { const q = leadScr(A, { at: S.leadSet.at }), k = S.leadSet.t / 0.9; A.disc(q.x, q.y, 20 + 24 * k, `rgba(220,225,235,${0.6 * (1 - k)})`, `rgba(255,255,255,${1 - k})`, 3); A.text('ננעל', q.x, q.y - 36, { px: 14, c: '#E8ECF4' }); }
+        if (M.plan.faces.length > 1 && !M.lead && !M.done) { const fr = M.from(), cu = M.cursor(); if (cu <= fr + 0.01) { const q = stoneScr(A, M.face, M.course, fr === 0 ? 0.0 : fr, 0); A.disc(q.x, q.y, 14, 'rgba(255,214,90,.25)', '#FFD24A', 2); A.text(fr === 0 ? 'אבן הפינה: נכנסת לשני הפנים' : 'כאן הפינה של הפן השני', q.x, q.y - 34, { px: 13, c: '#FFE9A0' }); } }
         // what is left of the row, in units (a long stone is 3, a short one 2): the choice of the next stone is a choice of the next joint
         if (!M.lead && !M.done) { const u0 = M.cursor(), u1 = M.from() + M.len(), left = Math.round((u1 - u0) * 10) / 10; if (left > 0) { const a = stoneScr(A, M.face, M.course, u0, 0.72), b = stoneScr(A, M.face, M.course, u1, 0.72), a2 = stoneScr(A, M.face, M.course, u0, 0.55), b2 = stoneScr(A, M.face, M.course, u1, 0.55); A.seg(a, b, 'rgba(255,233,160,.9)', 2); A.seg(a, a2, 'rgba(255,233,160,.9)', 2); A.seg(b, b2, 'rgba(255,233,160,.9)', 2); A.text(`נשארו ${left}`, (a.x + b.x) / 2, (a.y + b.y) / 2 + 16, { px: 15, c: '#FFE9A0' }); } }
         // the cursor (the next stone's start) and, while one hangs, its shadow on the row

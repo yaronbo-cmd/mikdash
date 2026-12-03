@@ -1,0 +1,137 @@
+// ── u148 ── tools/p148-regel-calibrate.mjs — the calibration of "עולה הרגל" (spec gal-3 §3.9).
+//   node tools/p148-regel-calibrate.mjs [--write] [--seeds 200] [--levels 1-24] [--jobs 4] [--days 30] [--no-endless]
+// Every level is played by the bot (regel/bot.js, with its noise) with bot seeds 1…S (S = 200) on the level's fixed course.
+//  1. "ok": when the arrival rate is under the group's bar (groups 1–2: 85%; 3–4: 75%; 5–6: 65%), vmax goes down by 0.5, up
+//     to 3 times, and then gap goes up by 1, up to 3 times (each change rebuilds the course). Still under: reported for a fix by
+//     hand ("manual"), with the last values kept.
+//  2. G = the largest f whose rate of "arrived with at least f fruits" is ≥ 50% (when the arrival rate is under 60%: ≥ the
+//     arrival rate minus 10 points).
+//  3. P = the f > G whose rate is inside the group's band (1: 35–65; 2: 30–55; 3: 25–45; 4: 15–35; 5: 10–25; 6: 5–15) and closest
+//     to its middle; when none, the closest one that is not under 3% (reported). P ≤ F_total.
+//  4. endless: T0 = the median of the bot's metres over 30 day seeds, rounded to 50; the targets [1, 1.6, 2.2, 2.8, 3.6]·T0, each
+//     rounded to 50.
+//  5. the noiseless bot must finish every (calibrated) level without a stumble and with F_total (reported when not).
+// The results go into the CAL block of src/game/ulam/regel/levels.js (--write), with the rates.
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, '..');
+const LEVELS_FILE = path.join(ROOT, 'src/game/ulam/regel/levels.js');
+
+export const BAR = [0.85, 0.85, 0.75, 0.75, 0.65, 0.65];                       // by group 1…6
+export const BAND = [[0.35, 0.65], [0.30, 0.55], [0.25, 0.45], [0.15, 0.35], [0.10, 0.25], [0.05, 0.15]];
+export const groupOf = (n) => Math.min(6, Math.ceil(n / 4));
+export const round50 = (x) => Math.max(50, Math.round(x / 50) * 50);
+
+/** G and P from the runs ([{ win, fruits }]) and F_total (§3.9 2–3) → { G, P, ok, wG, wP, note } */
+export function pickGP(runs, F, n) {
+  const N = runs.length, ok = runs.filter((r) => r.win).length / N;
+  const w = (f) => runs.filter((r) => r.win && r.fruits >= f).length / N;
+  const need = ok < 0.6 ? ok - 0.10 : 0.5;
+  let G = 0;
+  for (let f = F; f >= 1; f--) if (w(f) >= need - 1e-12) { G = f; break; }
+  if (G < 1) G = 1;
+  if (G >= F) G = F - 1;
+  const [lo, hi] = BAND[groupOf(n) - 1], mid = (lo + hi) / 2;
+  let P = -1, bestD = Infinity, note = '';
+  for (let f = G + 1; f <= F; f++) { const r = w(f); if (r >= lo - 1e-12 && r <= hi + 1e-12 && Math.abs(r - mid) < bestD) { bestD = Math.abs(r - mid); P = f; } }
+  if (P < 0) {
+    note = 'P outside the band';
+    for (let f = G + 1; f <= F; f++) { const r = w(f); if (r < 0.03 - 1e-12) continue; const dd = r < lo ? lo - r : r > hi ? r - hi : 0; if (dd < bestD) { bestD = dd; P = f; } }
+    if (P < 0) { P = G + 1; note = 'P under 3%'; }
+  }
+  return { G, P, ok, wG: w(G), wP: w(P), note };
+}
+
+// ── the worker: play one level row with a list of bot seeds
+if (!isMainThread) {
+  const { playBot } = await import('../src/game/ulam/regel/bot.js');
+  const { endlessDef } = await import('../src/game/ulam/regel/model.js');
+  parentPort.on('message', (job) => {
+    const out = [];
+    if (job.endless) {
+      for (const day of job.days) { const { R } = playBot(endlessDef(day), { seed: day % 997 + 1, maxSteps: 60 * 60 * 12 }); out.push({ day, metres: Math.floor(R.d) }); }
+    } else if (job.clean) {
+      const { R } = playBot(job.row, { noise: false });
+      out.push({ win: R.over === 'win', fruits: R.fruits, stumbles: R.stumbles, F: R.course.F_total });
+    } else {
+      for (const s of job.seeds) { const { R } = playBot(job.row, { seed: s }); out.push({ win: R.over === 'win', fruits: R.fruits, kind: R.failKind }); }
+    }
+    parentPort.postMessage({ id: job.id, out });
+  });
+}
+
+// ── the main thread
+if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+  const S = +opt('--seeds', 200), JOBS = +opt('--jobs', 4), DAYS = +opt('--days', 30);
+  const [a, b] = String(opt('--levels', '1-24')).split('-').map(Number);
+  const { BASE } = await import('../src/game/ulam/regel/levels.js');
+  const { courseOf } = await import('../src/game/ulam/regel/model.js');
+  const workers = Array.from({ length: JOBS }, () => new Worker(fileURLToPath(import.meta.url)));
+  let jid = 0; const waiting = new Map();
+  for (const w of workers) w.on('message', (m) => { const r = waiting.get(m.id); waiting.delete(m.id); r(m.out); });
+  const run = (w, job) => new Promise((res) => { const id = ++jid; waiting.set(id, res); w.postMessage({ ...job, id }); });
+  async function playAll(row) {
+    const seeds = Array.from({ length: S }, (_, i) => i + 1), parts = workers.map(() => []);
+    seeds.forEach((s, i) => parts[i % JOBS].push(s));
+    const res = await Promise.all(workers.map((w, i) => run(w, { row, seeds: parts[i] })));
+    return res.flat();
+  }
+  const rowOf = (n, vmax, gap) => { const B = BASE[n - 1]; return { n, len: B.len, v0: B.v0, vmax, a: B.a, u: B.u, chunks: B.chunks, gap, seed: B.seed, double: !!B.double, G: 0, P: 0 }; };
+  const levels = [];
+  const t0 = Date.now();
+  for (let n = a; n <= (b || a); n++) {
+    const B = BASE[n - 1], bar = BAR[groupOf(n) - 1];
+    let vmax = B.vmax, gap = B.gap, runs, ok, tries = [];
+    for (let step = 0; ; step++) {
+      runs = await playAll(rowOf(n, vmax, gap));
+      ok = runs.filter((r) => r.win).length / runs.length;
+      tries.push(`${vmax}/${gap}:${Math.round(ok * 100)}%`);
+      if (ok >= bar - 1e-12 || step >= 6) break;
+      if (step < 3) vmax = Math.round((vmax - 0.5) * 10) / 10; else gap += 1;
+    }
+    const row = rowOf(n, vmax, gap), course = courseOf(row), F = course.F_total;
+    const gp = pickGP(runs, F, n);
+    const clean = (await run(workers[0], { clean: true, row: { ...row, G: gp.G, P: gp.P } }))[0];
+    const fails = {}; for (const r of runs) if (!r.win) fails[r.kind] = (fails[r.kind] || 0) + 1;
+    const flags = [];
+    if (ok < bar - 1e-12) flags.push('manual: ok under the bar');
+    if (gp.note) flags.push(gp.note);
+    if (!clean.win || clean.stumbles || clean.fruits !== F) flags.push(`noiseless bot: ${clean.win ? 'won' : 'lost'}, ${clean.fruits}/${F}, ${clean.stumbles} stumbles`);
+    const rec = { n, vmax, gap, count: course.chunks.length, F, G: gp.G, P: gp.P, ok: +ok.toFixed(3), wG: +gp.wG.toFixed(3), wP: +gp.wP.toFixed(3), bar, band: BAND[groupOf(n) - 1] };
+    if (vmax !== B.vmax) rec.vmax0 = B.vmax;
+    if (gap !== B.gap) rec.gap0 = B.gap;
+    if (flags.length) rec.flag = flags.join('; ');
+    levels.push(rec);
+    console.log(`${String(n).padStart(2)}  ok ${(ok * 100).toFixed(1)}% (bar ${bar * 100})  F ${F}  G ${gp.G} (${(gp.wG * 100).toFixed(1)}%)  P ${gp.P} (${(gp.wP * 100).toFixed(1)}%, band ${BAND[groupOf(n) - 1].map((x) => x * 100).join('–')})  chunks ${course.chunks.length}  [${tries.join(' ')}]  fails ${JSON.stringify(fails)}${rec.flag ? '  ⚠ ' + rec.flag : ''}  ${((Date.now() - t0) / 1000) | 0}s`);
+  }
+  let endless = null;
+  if (!args.includes('--no-endless')) {
+    const days = Array.from({ length: DAYS }, (_, i) => 20261201 + i), parts = workers.map(() => []);
+    days.forEach((d, i) => parts[i % JOBS].push(d));
+    const res = (await Promise.all(workers.map((w, i) => run(w, { endless: true, days: parts[i] })))).flat();
+    const m = res.map((r) => r.metres).sort((x, y) => x - y), med = m.length % 2 ? m[m.length >> 1] : (m[m.length / 2 - 1] + m[m.length / 2]) / 2;
+    const T0 = round50(med);
+    endless = { T0, targets: [1, 1.6, 2.2, 2.8, 3.6].map((k) => round50(k * T0)), median: med, min: m[0], max: m[m.length - 1], runs: m.length };
+    console.log('endless', JSON.stringify(endless));
+  }
+  for (const w of workers) w.terminate();
+  if (args.includes('--write')) {
+    let prev = null;
+    try { const mod = await import('../src/game/ulam/regel/levels.js?' + Date.now()); prev = mod.CAL; } catch (e) { /* */ }
+    const all = (prev && prev.levels ? prev.levels.filter((r) => !levels.some((x) => x.n === r.n)) : []).concat(levels).sort((x, y) => x.n - y.n);
+    const cal = { seeds: S, levels: all, endless: endless || (prev && prev.endless) || null };
+    const body = 'export const CAL = {\n  seeds: ' + cal.seeds + ',\n  levels: [\n' + cal.levels.map((r) => '    ' + JSON.stringify(r).replace(/"(\w+)":/g, '$1: ').replace(/,(?=\S)/g, ', ')).join(',\n') + ',\n  ],\n  endless: ' + (cal.endless ? JSON.stringify(cal.endless).replace(/"(\w+)":/g, '$1: ').replace(/,(?=\S)/g, ', ') : 'null') + ',\n};\n';
+    const src = fs.readFileSync(LEVELS_FILE, 'utf8');
+    const A = '// ── CAL (written by tools/p148-regel-calibrate.mjs --write) ──\n', Z = '// ── /CAL ──';
+    const i = src.indexOf(A), j = src.indexOf(Z);
+    if (i < 0 || j < 0) throw new Error('no CAL block');
+    fs.writeFileSync(LEVELS_FILE, src.slice(0, i + A.length) + body + src.slice(j));
+    console.log('written', LEVELS_FILE);
+  }
+}

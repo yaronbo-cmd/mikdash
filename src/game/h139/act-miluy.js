@@ -163,7 +163,7 @@ export const MILUY_ACT = {
           });
           if (M.ready() && !S.roll) A.button(dumpBtn(A).x, dumpBtn(A).y, 42, '🪣', { label: 'החזיקו לשפיכה', fill: A.has('dump') ? 'rgba(160,110,40,.8)' : 'rgba(30,20,10,.6)' });
           if (S.roll) { const p = rollerScr(A); if (!A.has('roll')) A.hand(p.x, p.y);
-            { const C = M.cols[S.roll.c], gname = M.grade(C.layer), need = gname === 'thick' ? 2 : 1; A.text(`מעבר ${Math.min(need, C.passes + 1)} מתוך ${need}`, p.x, p.y - 36, { px: 15, c: need > 1 ? '#FFD080' : '#FFF6E0' }); }   // (build 152, Gemini: how many passes are left) if (M.lv >= 2) A.vslider(Rc.x, Rc.y - 80, A.has('push') ? S.push : 0, { icon: '💪', label: 'דחיפה' }); }
+            { const C = M.cols[S.roll.c], gname = M.grade(C.layer), need = gname === 'thick' ? 2 : 1; A.text(`מעבר ${Math.min(need, C.passes + 1)} מתוך ${need}`, p.x, p.y - 36, { px: 15, c: need > 1 ? '#FFD080' : '#FFF6E0' }); }   /* (build 152, Gemini: how many passes are left) */ if (M.lv >= 2) A.vslider(Rc.x, Rc.y - 80, A.has('push') ? S.push : 0, { icon: '💪', label: 'דחיפה' }); }
           if (M.lv === 2) { const L = A.left(), lim = MIL.lean[M.region] || MIL.lean.s, k = Math.min(1, M.lean / lim[1]); A.disc(L.x, L.y, 60, 'rgba(30,20,10,.5)', 'rgba(255,235,190,.7)', 2); const ang = -Math.PI / 2 + (k - 0.0) * 1.2 + (M.leanLevel !== 'ok' ? Math.sin(A.t * 30) * 0.06 : 0); A.seg(L, { x: L.x + Math.cos(ang) * 50, y: L.y + Math.sin(ang) * 50 }, M.leanLevel === 'crack' ? '#E2584A' : M.leanLevel === 'warn' ? '#FFB040' : '#9EF08A', 5); A.text('נטיית החומה', L.x, L.y + 76, { px: 13 }); }
           if (S.cut) drawCut(A, g);
           // build 152 (Gemini): the oxen's path ahead of them, cell by cell — every cell they will step on, the ones done ticked

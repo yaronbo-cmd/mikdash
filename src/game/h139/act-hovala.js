@@ -112,11 +112,11 @@ export const HOVALA_ACT = {
         if (f.role === 'post') { const e = M.movePost(); if (e) { A.snd('rope'); A.buzz(10); } return; }
         if (f.role === 'roller') { if (!M.locked) { A.hint = 'קודם עוצרים: עוזבים את הבלם כשהאבן עומדת, והחבל ננעל'; return; } const e = M.placeRoller(); if (e) { A.snd('wood'); A.buzz(10); A.hint = 'הגליל לפני האבן. נגיעה בבלם משחררת'; } return; }
         if (f.role === 'reserve') { const e = M.replace(); if (e) { A.snd('wood'); A.hint = 'גליל חדש מתחת לאבן. ממשיכים'; } return; }
-        if (f.role === 'brake') { S.brake = 0; M.release(); }
+        if (f.role === 'brake') { S.brake = 0; S.brakeHold = false; M.release(); }
       },
       frame(dt, A) {
         if (!M) return;
-        if (A.has('brake')) M.setBrake(Math.max(S.brake, 0.0001)); else if (M.brake > 0) M.release();
+        if (A.has('brake') && !S.brakeHold && !(S.fall && !S.fall.east)) M.setBrake(Math.max(S.brake, 0.0001)); else if (M.brake > 0 && !A.has('brake')) M.release();   // build 152 round 3 (ChatGPT): after a slip the held brake is ignored until the finger lifts — a new touch, once the haul back is over
         const was = { locked: M.locked, back: M.back.length, post: M.post };
         M.step(dt);
         const out = A.drain(M, () => A.at());
@@ -131,7 +131,7 @@ export const HOVALA_ACT = {
           else if (e.k === 'slip') A.hint = e.why === 'cart' ? 'עגלה בצומת! עוצרים ונותנים לה לעבור' : 'מהר מדי: האבן גלשה מהדרך. ממשיכים מכאן, לאט';
           if (e.k === 'moving') A.hint = e.inMotion ? 'העוגן עובר בתנועה' : 'העוגן עובר';
           if (e.k === 'lost') A.hint = 'האבן נפלה לקדרון';
-          if (e.k === 'fall') { S.fall = { t: 0, east: e.east, sign: S.sideSign || 1 }; A.snd(e.east ? 'hovBad' : 'scrape'); A.buzz(40); try { X.shake(0.3, 0.6); } catch (er) { /* */ } }
+          if (e.k === 'fall') { S.brakeHold = A.has('brake'); S.fall = { t: 0, east: e.east, sign: S.sideSign || 1 }; A.snd(e.east ? 'hovBad' : 'scrape'); A.buzz(40); try { X.shake(0.3, 0.6); } catch (er) { /* */ } }
           if (e.k === 'drift') { A.hint = 'האבן סוטה אל השפה! בולמים עד הפס הירוק'; A.snd('scrape'); A.buzz(25); }
           if (e.k === 'saved') { const q = stoneScr(A); A.pop(q.x, q.y - 50, 'הצלתם את האבן!', '#9EF08A'); A.hint = 'האבן חזרה למרכז הדרך'; }
         }

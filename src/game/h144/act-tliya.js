@@ -65,9 +65,9 @@ export const TLIYA_ACT = {
         const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = lp(A), f0 = LF();
         if (part === 'soot') {
           if (near(f, cupPt(A), 24)) { M.check(); A.snd('scrape'); V.rockT = 0.3; return 'tap'; }
-          for (const s of [0, 1]) if (near(f, { x: P.x + (s ? 1 : -1) * (P.R - 14), y: P.y }, 26)) { M.rock(s); A.snd('stone'); V.rockT = 0.6; V.rockS = s; return 'tap'; }
+          for (const s of [0, 1]) if (near(f, { x: P.x + (s ? 1 : -1) * (P.R - 12), y: P.y }, 16)) { M.rock(s); A.snd('stone'); V.rockT = 0.6; V.rockS = s; return 'tap'; }
           const dx = f.x - P.x, dy = f.y - P.y, r = Math.hypot(dx, dy);
-          if (r < P.R - 22 && r > 26) { const s = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8; if (f0.black) { M.rub(s); A.snd('grind'); A.buzz(10); try { const Pv = pivotOf(gk, M.leaf); X.dust(Pv.x, FLOOR + 0.2, Pv.z, 5, 1.5); } catch (er) { /* */ } } else A.hint = 'קודם "בדיקה": הפיח יראה איפה לשפשף'; return 'tap'; }
+          if (r < P.R - 30 && r > 26) { const s = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8; if (f0.black) { M.rub(s); A.snd('grind'); A.buzz(10); try { const Pv = pivotOf(gk, M.leaf); X.dust(Pv.x, FLOOR + 0.2, Pv.z, 5, 1.5); } catch (er) { /* */ } } else A.hint = 'קודם "בדיקה": הפיח יראה איפה לשפשף'; return 'tap'; }
           return null;
         }
         if (part === 'stone') { if (near(f, stoneWedgePt(A), 34)) { M.lockStone(); A.snd('wedge'); return 'tap'; } if (isLeft(f, A)) { f.data = { s0: f0.stone }; return 'slide'; } return null; }
@@ -237,7 +237,7 @@ export const TLIYA_ACT = {
         g.beginPath(); g.arc(0, 0, 18, 0, Math.PI * 2); g.fillStyle = '#9A8A68'; g.fill();
         if (V.rockT > 0) { g.rotate(Math.sin(A.t * 30) * 0.03); }
       });
-      for (const s of [0, 1]) { const p = { x: P.x + (s ? 1 : -1) * (P.R - 14), y: P.y }; A.disc(p.x, p.y, 12, f0.rock && f0.rock[s] ? (f0.rock[s] === 'still' ? 'rgba(120,200,120,.5)' : 'rgba(220,120,60,.5)') : null, '#FFD24A', 2); }
+      for (const s of [0, 1]) { const p = { x: P.x + (s ? 1 : -1) * (P.R - 12), y: P.y }; A.disc(p.x, p.y, 12, f0.rock && f0.rock[s] ? (f0.rock[s] === 'still' ? 'rgba(120,200,120,.5)' : 'rgba(220,120,60,.5)') : null, '#FFD24A', 2); }
     }
     function drawCollar(A, P) {
       loupe(A, P.x, P.y, P.R, (g) => {

@@ -16,8 +16,8 @@ module.exports = async ({ pg, st, shot, log, wait, errs }) => {
     const P = await A('A.bot.loupe()');
     if (s.part === 'soot') {
       if (!s.black) { await tap(await A('A.bot.left()')); continue; }
-      if (!s.black.every(Boolean)) { const k = s.black.findIndex(Boolean); const a = (k * Math.PI) / 4; await tap({ x: P.x + Math.cos(a) * P.R * 0.55, y: P.y + Math.sin(a) * P.R * 0.55 }); continue; }
-      await tap({ x: P.x - (P.R - 14), y: P.y }); await tap({ x: P.x + (P.R - 14), y: P.y }); continue;
+      if (!s.black.every(Boolean)) { const k = s.black.findIndex(Boolean); const a = (k * Math.PI) / 4; await tap({ x: P.x + Math.cos(a) * P.R * 0.45, y: P.y + Math.sin(a) * P.R * 0.45 }); continue; }
+      await tap({ x: P.x - (P.R - 12), y: P.y }); await tap({ x: P.x + (P.R - 12), y: P.y }); continue;
     }
     if (s.part === 'stone') { const a = { x: W * 0.48, y: H * 0.6 }; await path([a, { x: a.x - 2 * s.stone, y: a.y }], 10); const off = await A('M.cur().stone'); log('stone', off); if (Math.abs(off) <= 4) await tap(await A('A.bot.right()')); continue; }
     if (s.part === 'lift') { const R = await A('A.bot.right()'); await path([{ x: R.x, y: H * 0.35 }, { x: R.x, y: H * 0.35 + 100 }]); continue; }

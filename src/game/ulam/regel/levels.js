@@ -42,6 +42,13 @@ for (let i = 0; i < BASE0.length; i++) {
   // the table's order (the "shorter chunk" rule walks it)
   r.chunks = ALL_IDS.filter((id) => r.chunks.includes(id));
 }
+// §3.14: the fork in every level from 6 (its card is at 6; at least 2 in a level), the combos from 10 (their card is at 10)
+for (let i = 0; i < BASE0.length; i++) {
+  const r = BASE0[i], n = i + 1, add = [];
+  if (n >= 6) { add.push('FK'); r.fkMin = 2; }
+  if (n >= 10) add.push('CB1', 'CB2');
+  r.chunks = ALL_IDS.filter((id) => r.chunks.includes(id) || add.includes(id));
+}
 export const BASE = BASE0;
 
 // ── CAL (written by tools/p148-regel-calibrate.mjs --write) ──
@@ -58,13 +65,13 @@ export function levelRow(i, cal = calOf(i + 1)) {
   const b = BASE[i];
   const vmax = cal && cal.vmax != null ? cal.vmax : b.vmax, gap = cal && cal.gap != null ? cal.gap : b.gap;
   const G = cal ? cal.G : 1, P = cal ? cal.P : 2;
-  return Object.freeze({ n: i + 1, name: b.name, len: b.len, v0: b.v0, vmax, a: b.a, u: b.u, chunks: b.chunks, gap, seed: b.seed, double: !!b.double, G, P, cal: cal || null });
+  return Object.freeze({ n: i + 1, name: b.name, len: b.len, v0: b.v0, vmax, a: b.a, u: b.u, chunks: b.chunks, gap, seed: b.seed, double: !!b.double, fkMin: b.fkMin || 0, G, P, cal: cal || null });
 }
 export const LEVELS = BASE.map((_, i) => levelRow(i));
 
 /** the "חדש" cards (§3.2): what a level brings for the first time, by its chunks */
 export const FEATURES = [
-  ['roll', ['R1', 'R3']], ['ramp', ['C1', 'CR']], ['mover', ['M1']], ['sheep', ['SH']], ['shoes', ['PS']], ['magnet', ['PM']], ['shield', ['PG']], ['jr', ['JR']],
+  ['roll', ['R1', 'R3']], ['ramp', ['C1', 'CR']], ['fork', ['FK']], ['mover', ['M1']], ['combo', ['CB1', 'CB2']], ['sheep', ['SH']], ['shoes', ['PS']], ['magnet', ['PM']], ['shield', ['PG']], ['jr', ['JR']],
 ];
 export const featuresOf = (L) => FEATURES.filter(([, ids]) => ids.some((id) => L.chunks.includes(id))).map(([k]) => k);
 

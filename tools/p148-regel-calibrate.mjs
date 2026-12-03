@@ -7,10 +7,11 @@
 //  2. G = the largest f whose rate of "arrived with at least f fruits" is ≥ 50% (when the arrival rate is under 60%: ≥ the
 //     arrival rate minus 10 points).
 //  3. P = the f > G whose rate is inside the group's band (1: 35–65; 2: 30–55; 3: 25–45; 4: 15–35; 5: 10–25; 6: 5–15) and closest
-//     to its middle; when none, the closest one that is not under 3% (reported). P ≤ F_total.
+//     to its middle; when none, the closest one that is not under 3% (reported). P ≤ what the noiseless bot carries (≤ F_max),
+//     and with forks (§3.14 1) P > F_safe: perfect needs the challenging path at least once.
 //  4. endless: T0 = the median of the bot's metres over 30 day seeds, rounded to 50; the targets [1, 1.6, 2.2, 2.8, 3.6]·T0, each
 //     rounded to 50.
-//  5. the noiseless bot must finish every (calibrated) level without a stumble and with F_total (reported when not).
+//  5. the noiseless bot must finish every (calibrated) level perfect, without a stumble, on every fork's challenging path.
 // The results go into the CAL block of src/game/ulam/regel/levels.js (--write), with the rates.
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
@@ -27,21 +28,21 @@ export const groupOf = (n) => Math.min(6, Math.ceil(n / 4));
 export const round50 = (x) => Math.max(50, Math.round(x / 50) * 50);
 
 /** G and P from the runs ([{ win, fruits }]) and F_total (§3.9 2–3) → { G, P, ok, wG, wP, note } */
-export function pickGP(runs, F, n) {
+export function pickGP(runs, F, n, Pmin = 1, Pmax = F) {
   const N = runs.length, ok = runs.filter((r) => r.win).length / N;
   const w = (f) => runs.filter((r) => r.win && r.fruits >= f).length / N;
   const need = ok < 0.6 ? ok - 0.10 : 0.5;
   let G = 0;
   for (let f = F; f >= 1; f--) if (w(f) >= need - 1e-12) { G = f; break; }
   if (G < 1) G = 1;
-  if (G >= F) G = F - 1;
-  const [lo, hi] = BAND[groupOf(n) - 1], mid = (lo + hi) / 2;
+  if (G >= Pmax) G = Pmax - 1;
+  const [lo, hi] = BAND[groupOf(n) - 1], mid = (lo + hi) / 2, p0 = Math.max(G + 1, Pmin);
   let P = -1, bestD = Infinity, note = '';
-  for (let f = G + 1; f <= F; f++) { const r = w(f); if (r >= lo - 1e-12 && r <= hi + 1e-12 && Math.abs(r - mid) < bestD) { bestD = Math.abs(r - mid); P = f; } }
+  for (let f = p0; f <= Pmax; f++) { const r = w(f); if (r >= lo - 1e-12 && r <= hi + 1e-12 && Math.abs(r - mid) < bestD) { bestD = Math.abs(r - mid); P = f; } }
   if (P < 0) {
     note = 'P outside the band';
-    for (let f = G + 1; f <= F; f++) { const r = w(f); if (r < 0.03 - 1e-12) continue; const dd = r < lo ? lo - r : r > hi ? r - hi : 0; if (dd < bestD) { bestD = dd; P = f; } }
-    if (P < 0) { P = G + 1; note = 'P under 3%'; }
+    for (let f = p0; f <= Pmax; f++) { const r = w(f); if (r < 0.03 - 1e-12) continue; const dd = r < lo ? lo - r : r > hi ? r - hi : 0; if (dd < bestD) { bestD = dd; P = f; } }
+    if (P < 0) { P = p0; note = 'P under 3%'; }
   }
   return { G, P, ok, wG: w(G), wP: w(P), note };
 }
@@ -56,7 +57,8 @@ if (!isMainThread) {
       for (const day of job.days) { const { R } = playBot(endlessDef(day), { seed: day % 997 + 1, maxSteps: 60 * 60 * 12 }); out.push({ day, metres: Math.floor(R.d) }); }
     } else if (job.clean) {
       const { R } = playBot(job.row, { noise: false });
-      out.push({ win: R.over === 'win', fruits: R.fruits, stumbles: R.stumbles, F: R.course.F_total });
+      const forks = R.course.chunks.map((c, g) => (c.id === 'FK' ? (R.rowDone[g] && R.course.fruits.some((f, i) => f.g === g && f.sub === 2 && R.got[i]) ? 1 : 0) : -1)).filter((x) => x >= 0);
+      out.push({ win: R.over === 'win', fruits: R.fruits, stumbles: R.stumbles, F: R.course.F_max, hard: forks.filter((x) => x).length, forks: forks.length });
     } else {
       for (const s of job.seeds) { const { R } = playBot(job.row, { seed: s }); out.push({ win: R.over === 'win', fruits: R.fruits, kind: R.failKind }); }
     }
@@ -82,7 +84,7 @@ if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURL
     const res = await Promise.all(workers.map((w, i) => run(w, { row, seeds: parts[i] })));
     return res.flat();
   }
-  const rowOf = (n, vmax, gap) => { const B = BASE[n - 1]; return { n, len: B.len, v0: B.v0, vmax, a: B.a, u: B.u, chunks: B.chunks, gap, seed: B.seed, double: !!B.double, G: 0, P: 0 }; };
+  const rowOf = (n, vmax, gap) => { const B = BASE[n - 1]; return { n, len: B.len, v0: B.v0, vmax, a: B.a, u: B.u, chunks: B.chunks, gap, seed: B.seed, double: !!B.double, fkMin: B.fkMin || 0, G: 0, P: 0 }; };
   const levels = [];
   const t0 = Date.now();
   for (let n = a; n <= (b || a); n++) {
@@ -95,15 +97,16 @@ if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURL
       if (ok >= bar - 1e-12 || step >= 6) break;
       if (step < 3) vmax = Math.round((vmax - 0.5) * 10) / 10; else gap += 1;
     }
-    const row = rowOf(n, vmax, gap), course = courseOf(row), F = course.F_total;
-    const gp = pickGP(runs, F, n);
-    const clean = (await run(workers[0], { clean: true, row: { ...row, G: gp.G, P: gp.P } }))[0];
+    const row = rowOf(n, vmax, gap), course = courseOf(row), F = course.F_max;
+    const clean = (await run(workers[0], { clean: true, row }))[0];
+    const Pmin = course.forks ? course.F_safe + 1 : 1, Pmax = Math.min(F, clean.win ? clean.fruits : F);
+    const gp = pickGP(runs, F, n, Pmin, Pmax);
     const fails = {}; for (const r of runs) if (!r.win) fails[r.kind] = (fails[r.kind] || 0) + 1;
     const flags = [];
     if (ok < bar - 1e-12) flags.push('manual: ok under the bar');
     if (gp.note) flags.push(gp.note);
-    if (!clean.win || clean.stumbles || clean.fruits !== F) flags.push(`noiseless bot: ${clean.win ? 'won' : 'lost'}, ${clean.fruits}/${F}, ${clean.stumbles} stumbles`);
-    const rec = { n, vmax, gap, count: course.chunks.length, F, G: gp.G, P: gp.P, ok: +ok.toFixed(3), wG: +gp.wG.toFixed(3), wP: +gp.wP.toFixed(3), bar, band: BAND[groupOf(n) - 1] };
+    if (!clean.win || clean.stumbles || clean.fruits < gp.P || clean.hard < clean.forks) flags.push(`noiseless bot: ${clean.win ? 'won' : 'lost'}, ${clean.fruits}/${F}, ${clean.stumbles} stumbles, forks ${clean.hard}/${clean.forks}`);
+    const rec = { n, vmax, gap, count: course.chunks.length, F, Fsafe: course.F_safe, forks: course.forks, clean: clean.fruits, G: gp.G, P: gp.P, ok: +ok.toFixed(3), wG: +gp.wG.toFixed(3), wP: +gp.wP.toFixed(3), bar, band: BAND[groupOf(n) - 1] };
     if (vmax !== B.vmax) rec.vmax0 = B.vmax;
     if (gap !== B.gap) rec.gap0 = B.gap;
     if (flags.length) rec.flag = flags.join('; ');

@@ -7,7 +7,7 @@
  * (3) a fall when nothing holds the feet; (4) collisions; (5) fruits and items; (6) the end (d ≥ len).
  * Units: metres and seconds. z = along the road (d = the runner's centre), X = across (lanes −2, 0, +2), Y = up (the feet).
  * The runner is a box 0.7 wide, 0.6 deep, 1.6 high (0.8 rolling). Every count of an item is in metres of d (§3.4). */
-import { buildCourse, makeBuilder, laneX, vAt, ROOF, MOVER_LEN, SHEEP } from './chunks.js';
+import { buildCourse, makeBuilder, laneX, vAt, ROOF, MOVER_LEN, SHEEP, fruitTotals } from './chunks.js';
 
 export const DT = 1 / 60;
 export const RUN_W = 0.7, RUN_D = 0.6, RUN_H = 1.6, ROLL_H = 0.8;
@@ -28,7 +28,7 @@ export const endlessDef = (seed, o = {}) => ({ endless: true, n: 'endless', len:
 const COURSES = new Map();
 /** the course of a fixed level (built once, shared read-only by every run of that row) */
 export function courseOf(def) {
-  const key = JSON.stringify([def.len, def.chunks, def.gap, def.seed, def.v0, def.vmax, def.a, def.u, !!def.double]);
+  const key = JSON.stringify([def.len, def.chunks, def.gap, def.seed, def.v0, def.vmax, def.a, def.u, !!def.double, def.fkMin || 0]);
   let c = COURSES.get(key);
   if (!c) { c = buildCourse(def); COURSES.set(key, c); }
   return c;
@@ -38,7 +38,7 @@ export function courseOf(def) {
 export function makeRun(def) {
   const endless = !!def.endless || !Number.isFinite(def.len);
   let course, builder = null;
-  if (endless) { builder = makeBuilder(def); course = { len: Infinity, chunks: [], obs: [], fruits: [], items: [], marks: [], F_total: 0 }; }
+  if (endless) { builder = makeBuilder(def); course = { len: Infinity, chunks: [], obs: [], fruits: [], items: [], marks: [], F_total: 0, F_max: 0, F_safe: 0, forks: 0 }; }
   else course = def.course || courseOf(def);   // (def.course: a hand-made course, tests only)
   const R = {
     def, endless, course, bst: builder ? builder.st : null,
@@ -46,7 +46,7 @@ export function makeRun(def) {
     Y: 0, vy: 0, air: false, roll: 0, rollNext: false, early: false, coyote: 0,
     fruits: 0, got: new Uint8Array(course.fruits.length), igot: new Uint8Array(course.items.length),
     fl: new Uint8Array(course.obs.length), tt: new Float64Array(course.obs.length).fill(-1),
-    rowGot: {}, shield: false, shoesTo: -1, magnetTo: -1, shoesAt: -1, magnetAt: -1,
+    rowGot: {}, rowDone: {}, streak: 0, mult: 1, pts: 0, pc: 0, shield: false, shoesTo: -1, magnetTo: -1, shoesAt: -1, magnetAt: -1,
     stumbleUntil: -1, stumbles: 0, slow: 0, cleanFrom: 0, cleanBest: 0, lost: 0,
     po: 0, pf: 0, pi: 0, over: null, failKind: null, log: [], actions: 0,
   };
@@ -56,20 +56,20 @@ export function makeRun(def) {
 /** the endless course: chunks up to 120 m ahead (§3.12 ח). The builder's state is R.bst only. */
 export function grow(R) {
   if (!R.endless) return;
-  const b = makeBuilder(R.def); b.st.c = R.bst.c; b.st.i = R.bst.i; b.st.prev = R.bst.prev; b.st.lastItem = R.bst.lastItem;
+  const b = makeBuilder(R.def); b.st.c = R.bst.c; b.st.i = R.bst.i; b.st.prev = R.bst.prev; b.st.lastItem = R.bst.lastItem; b.st.fk = R.bst.fk || 0; b.st.lastMag = R.bst.lastMag ?? -1e9;
   let added = false;
   while (b.st.c < R.d + 120) {
     const ch = b.next(); if (!ch) break;
     const C = R.course, g = C.chunks.length;
-    C.chunks.push({ id: ch.id, c: ch.c, k: ch.k, end: ch.end });
+    C.chunks.push({ id: ch.id, c: ch.c, k: ch.k, end: ch.end, nf: ch.fruits.length });
     for (const o of ch.obs) C.obs.push({ ...o, ch: g, id: C.obs.length });
     for (const f of ch.fruits) C.fruits.push({ ...f, g, id: C.fruits.length });
     for (const it of ch.items) C.items.push({ ...it, ch: g, id: C.items.length });
     for (const m of ch.marks) C.marks.push({ ...m, ch: g });
-    C.F_total = C.fruits.length;
     added = true;
   }
   R.bst = { ...b.st };
+  if (added) Object.assign(R.course, fruitTotals(R.course.fruits, R.course.chunks));
   if (added) {
     const C = R.course, grow2 = (a, n, fill) => { if (a.length >= n) return a; const b2 = new a.constructor(n + 64); if (fill != null) b2.fill(fill); b2.set(a); return b2; };
     R.got = grow2(R.got, C.fruits.length); R.igot = grow2(R.igot, C.items.length); R.fl = grow2(R.fl, C.obs.length); R.tt = grow2(R.tt, C.obs.length, -1);
@@ -257,6 +257,9 @@ function stumble(R, ev, o) {
   R.fruits -= lose; R.lost += lose; R.stumbles++;
   R.cleanBest = Math.max(R.cleanBest, R.d - R.cleanFrom); R.cleanFrom = R.d;
   R.stumbleUntil = R.d + STUMBLE_M; R.slow = SLOW_STEPS;
+  R.pts -= 10 * lose;
+  if (R.mult > 1) ev.push({ k: 'mult', m: 1, was: R.mult });
+  R.streak = 0; R.mult = 1;   // §3.14 3: a stumble resets the multiplier (the points already won stay)
   if (changing(R) && !R.back) { R.lane = R.from; R.back = true; R.buf = null; }
   ev.push({ k: 'stumble', id: o.id, t: o.t, lose, until: R.stumbleUntil });
 }
@@ -276,11 +279,24 @@ function collect(R, ev) {
     if (R.got[i]) continue;
     const pulled = mag && f.z - d <= MAGNET_Z + EPS && f.z >= d - 1;
     if (!pulled && !hitBall(R, f.X, f.Y, f.z, FRUIT_R)) continue;
-    R.got[i] = 1; R.fruits++;
-    const g = f.g, n = (R.rowGot[g] = (R.rowGot[g] || 0) + 1);
+    const val = f.val || 1;
+    R.got[i] = 1; R.fruits += val; R.pts += 10 * val * R.mult;
+    const key = f.sub ? f.g + ':' + f.sub : f.g, n = (R.rowGot[key] = (R.rowGot[key] || 0) + 1);
     const tot = f.gs;
-    ev.push({ k: 'fruit', id: i, n, row: g, last: n === tot, magnet: pulled });
-    if (n === tot && tot >= 3) ev.push({ k: 'row', row: g, n });
+    ev.push({ k: 'fruit', id: i, n, row: f.g, last: n === tot, magnet: pulled, val, jar: !!f.jar });
+    if (n === tot) {
+      // a row: every fruit of the chunk (in a fork, of the chosen path); 3 rows in a row = ×2, 6 = ×3 (§3.14 3)
+      R.rowDone[f.g] = 1; R.streak++;
+      const m = R.streak >= 6 ? 3 : R.streak >= 3 ? 2 : 1;
+      if (tot >= 3) ev.push({ k: 'row', row: f.g, n, streak: R.streak });
+      if (m !== R.mult) { R.mult = m; ev.push({ k: 'mult', m }); }
+    }
+  }
+  // a chunk with fruits passed without a whole row breaks the streak
+  const CH = C.chunks;
+  while (R.pc < CH.length && CH[R.pc].end < d - 1) {
+    const g = R.pc++;
+    if (CH[g].nf > 0 && !R.rowDone[g] && R.streak > 0) { if (R.mult > 1) ev.push({ k: 'mult', m: 1, was: R.mult }); R.streak = 0; R.mult = 1; }
   }
   while (R.pi < C.items.length && C.items[R.pi].z < d - 3) R.pi++;
   for (let i = R.pi; i < C.items.length; i++) {
@@ -297,13 +313,13 @@ function collect(R, ev) {
 /** a deep copy for the bot's look-ahead (the fixed course is shared read-only; an endless course is copied) */
 export function cloneRun(R) {
   const C = R.endless ? { ...R.course, chunks: R.course.chunks.slice(), obs: R.course.obs.slice(), fruits: R.course.fruits.slice(), items: R.course.items.slice(), marks: R.course.marks.slice() } : R.course;
-  return { ...R, course: C, bst: R.bst ? { ...R.bst } : null, got: R.got.slice(), igot: R.igot.slice(), fl: R.fl.slice(), tt: R.tt.slice(), rowGot: { ...R.rowGot }, log: R.log.slice() };
+  return { ...R, course: C, bst: R.bst ? { ...R.bst } : null, got: R.got.slice(), igot: R.igot.slice(), fl: R.fl.slice(), tt: R.tt.slice(), rowGot: { ...R.rowGot }, rowDone: { ...R.rowDone }, log: R.log.slice() };
 }
 const r6 = (x) => (Number.isFinite(x) ? Math.round(x * 1e6) / 1e6 : String(x));
 /** the state's hash (numbers rounded to 1e-6, §0.3) */
 export function hashRun(R) {
   const parts = [R.step, r6(R.simT), r6(R.d), r6(R.X), R.lane, R.from, R.back ? 1 : 0, R.buf || '-', r6(R.Y), r6(R.vy), R.air ? 1 : 0, r6(R.roll), R.rollNext ? 1 : 0, R.early ? 1 : 0, r6(R.coyote),
-    R.fruits, R.shield ? 1 : 0, r6(R.shoesTo), r6(R.magnetTo), r6(R.stumbleUntil), R.stumbles, R.slow, r6(R.cleanBest), R.over || '-', R.failKind || '-',
+    R.fruits, R.streak, R.mult, R.pts, R.shield ? 1 : 0, r6(R.shoesTo), r6(R.magnetTo), r6(R.stumbleUntil), R.stumbles, R.slow, r6(R.cleanBest), R.over || '-', R.failKind || '-',
     Array.from(R.got.subarray(0, R.course.fruits.length)).join(''), Array.from(R.fl.subarray(0, R.course.obs.length)).join('')];
   const s = parts.join('|');
   let h = 0x811C9DC5;
@@ -335,11 +351,12 @@ export function gradeOf(R, target) {
 /** the inner score for the personal best (§3.3): fruits × 10 + the longest stretch without a stumble; endless: the metres */
 export function scoreOf(R) {
   if (R.endless) return Math.floor(R.d);
+  // fruits × 10 (× the row multiplier when they were picked, §3.14 3; a lost fruit takes its plain 10) + the longest clean stretch
   const clean = Math.max(R.cleanBest, R.d - R.cleanFrom);
-  return R.fruits * 10 + Math.floor(clean);
+  return Math.max(0, R.pts) + Math.floor(clean);
 }
 export function statsOf(R) {
-  return { fruits: R.fruits, F_total: R.course.F_total, G: R.def.G, P: R.def.P, metres: Math.floor(R.d), len: Number.isFinite(R.course.len) ? R.course.len : null,
+  return { fruits: R.fruits, F_total: R.course.F_total, F_max: R.course.F_max, mult: R.mult, streak: R.streak, pts: R.pts, G: R.def.G, P: R.def.P, metres: Math.floor(R.d), len: Number.isFinite(R.course.len) ? R.course.len : null,
     stumbles: R.stumbles, lost: R.lost, steps: R.step, inputs: R.log.filter((e) => e.act).length, fail: R.failKind, chunks: R.course.chunks.length };
 }
 

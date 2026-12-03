@@ -60,6 +60,14 @@ function scorePlans(R, horizon, look = false) {
       const e = evalPlan(R, [...a2].map((a) => [a, off]), horizon);
       if (e.safe && 1000 + 10 * e.fruits - 1 > sc[0].score) { sc[0] = { ...e, n: 0, score: 1000 + 10 * e.fruits - 1 }; }
     }
+    // … and a single action now is worth the best of it and one more action 0.2–0.6 s later (a combo: jump, then move, §3.14 2)
+    for (let i = 1; i <= 4; i++) {
+      if (!sc[i].safe) continue;
+      for (let off = 2 * EVERY; off <= 6 * EVERY; off += EVERY) for (const a2 of 'UDLR') {
+        const e = evalPlan(R, [...PLANS[i], [a2, off]], horizon);
+        if (e.safe && 1000 + 10 * e.fruits - sc[i].n - 1 > sc[i].score) sc[i] = { ...e, n: sc[i].n, score: 1000 + 10 * e.fruits - sc[i].n - 1 };
+      }
+    }
   }
   sc.forEach((e, i) => {
     if (e.safe || e.mishap < 2 * EVERY) return;

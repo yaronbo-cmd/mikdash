@@ -7,7 +7,7 @@ import * as M from '../src/game/ulam/shayara/model.js';
 import { LEVELS, TABLE, CAL, featuresOf, goalsOf, NAMES } from '../src/game/ulam/shayara/levels.js';
 import { makeBot, playOut, PROFILES } from '../src/game/ulam/shayara/bot.js';
 import { SHAYARA } from '../src/game/ulam/shayara/index.js';
-import { cameraOf, arrowsOf, BOOST_PX, JOY_SIDE } from '../src/game/ulam/shayara/view.js';
+import { cameraOf, arrowsOf, focusOf, BOOST_PX, JOY_SIDE } from '../src/game/ulam/shayara/view.js';
 
 const hyp = Math.hypot;
 const run = (W, n, f) => { const ev = []; for (let i = 0; i < n && !W.over; i++) { if (f) f(W, i); ev.push(...M.stepWorld(W)); } return ev; };
@@ -393,4 +393,15 @@ test('(r1) the camera never shows outside the arena; the wind button ≥ 88 px; 
   const W = M.makeWorld(lab({ start: [3, 9, 0], bots: [{ lvl: 1, kind: 'P', path: [[12, 9], [12, 12], [15, 12], [15, 9]] }, { lvl: 1, kind: 'P', path: [[3, 14], [6, 14], [6, 16], [3, 16]] }] })); setLvl(W, 3);
   const prey = arrowsOf(W).filter((a) => a.small);
   assert.equal(prey.length, 2); assert.equal(prey[0].c.id, 'b1');
+});
+
+// ── review round 2: one caravan to join and one danger, highlighted
+test('(r2) focus: the nearest caravan you can join and the nearest bigger one within its sight, one of each', () => {
+  const W = M.makeWorld(lab({ start: [3, 9, 0], see: 5, bots: [
+    { lvl: 1, kind: 'P', path: [[12, 9], [12, 12], [15, 12], [15, 9]] }, { lvl: 1, kind: 'P', path: [[7, 3], [9, 3], [9, 5], [7, 5]] },
+    { lvl: 6, kind: 'P', path: [[6, 12], [9, 12], [9, 15], [6, 15]] }, { lvl: 7, kind: 'P', path: [[24, 3], [27, 3], [27, 6], [24, 6]] }] }));
+  setLvl(W, 3);
+  const f = focusOf(W);
+  assert.equal(f.prey.id, 'b1'); assert.equal(f.danger.id, 'b2');
+  W.ghost = 3; assert.equal(focusOf(W).danger, null);   // a ghost has nothing to fear
 });

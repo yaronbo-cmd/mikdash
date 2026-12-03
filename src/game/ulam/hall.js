@@ -181,11 +181,14 @@ function card(H, id, k) {
     if (!played) tags.push('<span class="u-tag new">חדש</span>');
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
-    c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
+    const bk = id === 'sefer' && H.sefer ? H.sefer() : null;   // ── u153 ── the book has no crowns: its fill and waiting cards (gal-4 §4.8)
+    if (bk) c.appendChild(el('div', 'u-crank', `<span>הספר מלא ב־<b>${bk.pct}%</b>${bk.pending ? ` · ${bk.pending} מחכים להצבה` : ''}</span>`));
+    else c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
     const la = played ? lastAchOf(u, id) : null;   // ── u143 review 1 (H2) ──
     if (la) c.appendChild(el('div', 'u-clast', `<span>${esc(la.lab)}</span>${la.stars ? `<em>${'★'.repeat(la.stars)}<i>${'★'.repeat(3 - la.stars)}</i></em>` : `<b>${esc(la.text.replace(/^שיא: /, ''))}</b>`}`, { 'aria-label': la.text }));
     if (tags.length) c.appendChild(el('div', 'u-tags', tags.join('')));
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) c.appendChild(el('span', 'u-dot'));
+    if (bk && bk.pending > 0) c.appendChild(el('span', 'u-dot'));   // ── u153 ── a card waiting to be placed, or a wild card
   } else if (soon) {
     if (id === 'daily') { c.classList.add('daily'); art.innerHTML = dailyTeaser(); }   // ── u142 review round 1 ── (was: "בקרוב" alone)
     else c.appendChild(el('div', 'u-soon', 'בקרוב'));

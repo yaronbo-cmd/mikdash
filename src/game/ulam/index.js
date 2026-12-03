@@ -32,6 +32,10 @@ const safeMod = (f) => { try { return okMod(f()); } catch (e) { return null; } }
 REG.daily = safeMod(() => DY.DAILY);
 REG.kela = null; REG.migdal = null;
 REG.shir = null; REG.regel = null; REG.shayara = null; REG.arba = null; REG.maalot = null; REG.sefer = null;   // ── u153 ── wave 4   // ── u148 ── wave 3 (spec gal-3 §1.2), the same dynamic import
+let SF = null;   // ── u153 ── the sefer module's helpers (pendingCount, addWild, sweep), once loaded
+/** ── u153 ── gal-4 §4: every card whose achievement is reached → "waiting" (after a result, on opening the hall) */
+function seferSweep(u) { try { return SF ? SF.sweep(u, bniyaReport(G())) : []; } catch (e) { console.warn('[ulam] sefer sweep', e && e.message); return []; } }
+const seferPending = (u) => { try { return SF ? SF.pendingCount(u) : 0; } catch (e) { return 0; } };
 const loadW2 = (id, name, imp) => { try { return imp().then((m) => { REG[id] = safeMod(() => m[name] || (m.default && m.default.id === id ? m.default : null) || Object.values(m).find((x) => x && typeof x === 'object' && x.id === id)); }, (e) => { console.warn('[ulam] ' + id + ' not loaded', e && e.message); }); } catch (e) { return Promise.resolve(); } };
 export const regReady = Promise.all([
   loadW2('kela', 'KELA', () => import('./kela/index.js')),
@@ -41,7 +45,7 @@ export const regReady = Promise.all([
   loadW2('shayara', 'SHAYARA', () => import('./shayara/index.js')),
   loadW2('arba', 'ARBA', () => import('./arba/index.js')),   // ── u153 ── gal-4 §1.2
   loadW2('maalot', 'MAALOT', () => import('./maalot/index.js')),
-  loadW2('sefer', 'SEFER', () => import('./sefer/index.js')),
+  loadW2('sefer', 'SEFER', () => import('./sefer/index.js').then((m) => { SF = m; return m; })),
 ]).catch(() => {});
 /** ── u148 ── §1.2: the games whose inner best score index.js keeps in u.scores (fixed levels only) */
 export const SCORE_GAMES = Object.freeze(['kela', 'migdal', 'shir', 'regel', 'shayara', 'arba', 'maalot']);   // ── u153 ──
@@ -57,7 +61,7 @@ function toast(text, ms = 2600) { if (!root) return; const t = el('div', 'u-toas
 
 /** the handle the screens get */
 const H = {
-  u: ulam, reg: REG, sfx, haptic, get direct() { return direct; }, get root() { return root; },
+  sefer: () => (SF ? { pct: SF.bookInfo(ulam()).pct, pending: seferPending(ulam()) } : null), u: ulam, reg: REG, sfx, haptic, get direct() { return direct; }, get root() { return root; },
   name: () => { try { const g = G(); return (g && typeof g.name === 'string' && g.name.trim()) || 'הכהן שלי'; } catch (e) { return 'הכהן שלי'; } },
   title: () => { try { return titleOf(ulam()); } catch (e) { return ''; } },
   purse: () => B.purse(), purseBar: (elx) => B.purseBar(elx),
@@ -91,6 +95,7 @@ function claim(at) {
   const u = ulam(), p = M.claimRoad(u, at); if (!p) return null;
   if (p.kind === 'points') B.addPoints(p.n, 'ulam:road');
   if (p.kind === 'item') B.grant(u, { id: p.item, kind: 'item', he: p.he, from: 'road' });
+  if (p.kind === 'item' && /^ulam-card-\d+$/.test(p.item) && SF) { try { SF.addWild(u, 1); } catch (e) { /* */ } }   // ── u153 ── gal-4 §4.4: the road's "קלף אוסף" = a wild card in the book
   B.persist(); if (hallTop) hallTop.update();
   return p;
 }
@@ -113,6 +118,7 @@ export async function openHall(opts = {}) {
     const got = M.bniyaSync(u, bniyaReport(G()));
     if (got.c > 0 || got.picks > 0) { B.persist(); refreshHall(); hallTop.el.style.display = ''; await bniyaCeremony(H, got); }
   } catch (e) { console.warn('[ulam] building crowns', e && e.message); }
+  regReady.then(() => { if (root && seferSweep(u).length) { B.persist(); refreshHall(); } });   // ── u153 ── cards earned before the book existed
   if (opts.game) { await regReady; if (REG[opts.game] && root) openGame(opts.game, null, opts.level, opts.step); }   // ── u143 ── (the wave-2 modules may still be loading)
 }
 function onResize() { if (root) fitScale(root); }
@@ -160,6 +166,7 @@ export async function play(id, level, extra = {}) {
     args.reg = REG; args.step = extra && extra.step; args.direct = direct === 'daily'; args.open = (g) => M.isOpen(u0, g);
     args.today = M.dayKey(now());   // ── u143 review 1 (D2) ── (an archive day's step says "ארכיון" over the game)
   }
+  if (id === 'sefer') { args.ulam = u0; args.bniya = bniyaReport(G()); args.save = () => B.persist(); args.state = undefined; }   // ── u153 ── the book works on G.ulam.sefer in place
   if (lv === 'endless') { const s = M.endlessSeed(u0, id, now()); args.seed = s.seed; args.rank = M.rankOf(u0.crowns[id]); args.target = M.endlessTarget(u0, id); args.free = s.free; }
   else args.rank = M.rankOf(u0.crowns[id]);
   if (id === 'chafira') {
@@ -185,6 +192,9 @@ export async function play(id, level, extra = {}) {
     if (r.state && typeof r.state === 'object') M.keepSite(u, lv, r.state);
     for (const f of (r.stats && r.stats.exposed) || []) if (!u.finds.includes(f)) u.finds.push(f);
   }
+  // ── u153 ── the book: its state is G.ulam.sefer, changed in place (kept on a quit too); a challenge settles the page (r.level)
+  let slv = lv;
+  if (id === 'sefer' && r.level != null && String(r.level) !== 'book') slv = String(r.level);
   const noResult = r.quit || r.done === false || r.grade == null;
   if (noResult) {
     B.persist(); running = false;
@@ -195,10 +205,12 @@ export async function play(id, level, extra = {}) {
   }
   // the payment: computed and saved, with the runId in the ledger, BEFORE the chain plays (§2.3)
   const before = snap(u, id);
-  const rc = M.settle(u, { game: id, level: lv, grade: r.grade, runId: r.runId || runId, score: r.score, kind: lv === 'endless' ? 'endless' : mod.kind, done: r.done, now: now() });
+  const rc = M.settle(u, { game: id, level: slv, grade: r.grade, runId: r.runId || runId, score: r.score, kind: lv === 'endless' ? 'endless' : mod.kind, done: r.done, now: now() });
   if (rc.pts > 0) B.addPoints(rc.pts, 'ulam:' + id);
   const prizes = [];
   for (const p of (rc.crown && rc.crown.prizes) || []) { const he = `${p.he} של ${M.GAME_HE[id]}`; B.grant(u, { id: p.id, kind: p.kind, he, from: id }); prizes.push({ he }); }
+  const newCards = id === 'sefer' ? [] : seferSweep(u);   // ── u153 ── a best or a rank may have earned a card in the book
+  if (newCards.length) prizes.push({ he: newCards.length === 1 ? 'קלף חדש בספר המקדש' : `${newCards.length} קלפים חדשים בספר המקדש` });
   B.persist();
   const after = snap(u, id);
   const rn = M.roadNext(u), best = lv === 'endless' ? `השיא שלך: ${(u.endless[id] && u.endless[id].record) | 0}` : `התוצאה הטובה שלך כאן: ${M.GRADE_HE[(u.best[id] || {})[lv]] || '—'}`;
@@ -256,7 +268,7 @@ export function mountUlam(o = {}) {
   B.bindHost({ game: o.game || (() => null) });
   if (mounted) { fromHash(); return; }
   mounted = true; css();
-  B.homeSlot(() => openHall(), () => (M.redDot(ulam(), now(), { daily: !!REG.daily }) ? 1 : 0));
+  B.homeSlot(() => openHall(), () => ((M.redDot(ulam(), now(), { daily: !!REG.daily }) || seferPending(ulam()) > 0) ? 1 : 0));
   // the temporary "משחקים" button in the world view (until the base's home screen is on the branch)
   const b = btn('u-worldbtn', `${DICE(36)}<span>משחקים</span><i class="u-wdot" hidden></i>`, () => openHall(), { sfx, id: 'games', label: 'משחקים' });
   const wrap = el('div', 'u142w'); wrap.appendChild(b); document.body.appendChild(wrap);
@@ -273,7 +285,7 @@ export function mountUlam(o = {}) {
   const tick = () => {
     const hide = !!root || running || B.busy();
     wrap.hidden = hide;
-    if (!hide) { try { b.querySelector('.u-wdot').hidden = !M.redDot(ulam(), now(), { daily: !!REG.daily }); } catch (e) { /* */ } }
+    if (!hide) { try { b.querySelector('.u-wdot').hidden = !(M.redDot(ulam(), now(), { daily: !!REG.daily }) || seferPending(ulam()) > 0); } catch (e) { /* */ } }
   };
   setInterval(tick, 600); tick();
   addEventListener('hashchange', fromHash);

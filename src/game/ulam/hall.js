@@ -226,7 +226,7 @@ export function hallScreen(H) {
   if (target) {
     const tc = cards[ORDER.indexOf(target)];
     if (tc) {
-      tc.classList.add('u-goal');
+      tc.classList.add('u-disc');   // (a marker only: '.u-goal' is the game screen's goal line)
       let tries = 0;
       const go = () => {
         if (!s.isConnected || row.clientWidth === 0) { if (tries++ < 40) setTimeout(go, 50); return; }

@@ -87,3 +87,11 @@ test('review gal3 r2: "איפה אני" — בית המטבחיים is an area (
   assert.equal(EI.missOf(M, [-38, -20]), 6);
   for (const L of EI.LOCS) if (L !== M) assert.ok(EI.zoneDist(M.zone, [L.x, L.z]) >= EI.NEAR, `${L.id} is ${EI.zoneDist(M.zone, [L.x, L.z])} from the area`);
 });
+
+test('review gal3 r3: every Yom Kippur item stands on a Yom Kippur source, and no group-11 item from those sources is left out', () => {
+  const YKSRC = /יומא|עבודת יום הכפורים|במדבר כט, ז/;
+  for (const id of RK.YK_ITEMS) { const it = D.item(id); assert.match(it.source || it.src, YKSRC, id); }
+  const all = CONTENT.items.filter((i) => i.group === 11 && YKSRC.test(i.source || i.src || ''));
+  const missing = all.filter((it) => !RK.YK_ITEMS.includes(it.id)).map((it) => it.id);
+  assert.deepEqual(missing, [], 'Yom Kippur items left out of the test: ' + missing.join(', '));
+});

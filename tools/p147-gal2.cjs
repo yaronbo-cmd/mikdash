@@ -58,7 +58,7 @@ module.exports = async ({ pg, shot, log, wait }) => {
     // level 3+ ("פירוק והרכבה", no cubes in the tray): one more rod, split it, take the extra cubes away
     if (left > 0 && !tray.includes(1)) {
       await pg.click('[data-u="midot-add-10"]'); await wait(80);
-      await pg.locator('.md-blk.md-rd').last().click(); await wait(120);
+      await pg.locator('.md-blk.md-rd').last().click(); await wait(400);
       if (!globalThis.__splitShot) { globalThis.__splitShot = 1; log('still', await shot('midot-split')); }
       for (let k = 0; k < 10 - left; k++) { await pg.locator('.md-blk.md-cb').last().click(); await wait(40); }
     }

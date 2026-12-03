@@ -166,7 +166,7 @@ function ach(body, m, o, call) {
   const n = (m.rank | 0) + 1, nx = RK.RANKS[n];
   const c = nx ? RK.cond(m, n) : null;
   const shield = el('div', 'mx-shield');
-  shield.innerHTML = `${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 96)}<b>${m.rank ? esc(RK.RANKS[m.rank].he) : 'עוד אין דרגה'}</b><small>${m.rank ? 'דרגה ' + m.rank + ' · ' + esc(RK.RANKS[m.rank].src) : ''}</small>
+  shield.innerHTML = `<em class="mx-cap">הדרגה שלך</em>${rankBadge(Math.min(4, Math.max(0, (m.rank | 0) - 1)), 96)}<b>${m.rank ? esc(RK.RANKS[m.rank].he) : 'עוד אין דרגה'}</b><small>${m.rank ? 'דרגה ' + m.rank + ' · ' + esc(RK.RANKS[m.rank].src) : ''}</small>
     ${nx ? `<div class="mx-next"><span>הדרגה הבאה: <b>${esc(nx.he)}</b></span><div class="mx-bar">${c.part ? `<u class="mx-bp" style="width:${Math.min(100, (100 * c.part) / Math.max(1, c.need))}%"></u>` : ''}<i style="width:${Math.min(100, (100 * c.have) / Math.max(1, c.need))}%"></i></div><span>${esc(c.text)} (${c.have}/${c.need}${c.part ? ` · בקיא במשחק אחד: ${c.part}` : ''})</span>${c.part ? '<small class="mx-barl">פס מלא = ״בקיא״ מלא (שני משחקים) · פס מפוספס = ״בקיא במשחק אחד״</small>' : ''}<span>פותחת: ${esc(nx.opens)}</span></div>` : ''}
     <p class="mx-note">${esc(RK.NOTE)}</p>`;
   if (call) shield.appendChild(btn('mx-go', call.blocked ? 'הממונה ממתין לך מחר' : 'לך לממונה בלשכת הגזית', () => { if (!call.blocked) o.memune(call.n); }, { sfx: o.sfx, id: 'memune' }));
@@ -183,7 +183,7 @@ function ach(body, m, o, call) {
   const showRank = (k) => {
     const r = RK.RANKS[k], got = (m.rank | 0) >= k;
     lad.querySelectorAll('.mx-rk').forEach((b) => { const on = b.dataset.u === 'rank-' + k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    info.innerHTML = `<b>דרגה ${k}: ${esc(r.he)}</b> (${esc(r.src)}) · ${got ? 'הושגה ✓' : esc(RK.cond(m, k).text)} · פותחת: ${esc(r.opens)}`;
+    info.innerHTML = `<em class="mx-cap">הדרגה הנבחרת</em> <b>דרגה ${k}: ${esc(r.he)}</b> (${esc(r.src)}) · ${got ? 'הושגה ✓' : esc(RK.cond(m, k).text)} · פותחת: ${esc(r.opens)}`;
   };
   for (let k = 1; k < RK.RANKS.length; k++) {
     const r = RK.RANKS[k], got = (m.rank | 0) >= k;
@@ -251,7 +251,7 @@ export const HUB_CSS = `
 .mx-ladder{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:4px}
 .mx-rk{min-height:44px;border:0;border-radius:10px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffff14;color:#E9D8B4;font:inherit}
 .mx-rk i{font-style:normal;font-weight:900;font-size:13px}.mx-rk span{font-size:9.5px;font-weight:800;line-height:1.1;text-align:center}
-.mx-rk.got{background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);color:#3A2304}.mx-rk.next{outline:2px dashed #FFD45A}.mx-rk.sel{outline:3px solid #fff;outline-offset:1px;transform:translateY(-2px)}
+.mx-rk.got{background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);color:#3A2304}.mx-rk.next{outline:2px dashed #FFD45A}.mx-cap{font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.3px;color:#B07A10;background:#FFE9A8;border-radius:8px;padding:1px 7px}.mx-rk.sel{outline:3px solid #fff;outline-offset:1px;transform:translateY(-2px)}
 .mx-lnote{font-size:12px;line-height:1.35;margin:0 0 6px;color:#FFE9A8;min-height:0}.mx-meters{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 .mx-meter{display:flex;align-items:center;gap:5px;border-radius:12px;background:#ffffff14;padding:3px 7px;font-size:12px;font-weight:800;min-height:38px}.mx-meter span{flex:1;line-height:1.15}.mx-meter div{display:flex;gap:2px}
 .mx-meter.gold{background:#FFD45A40;outline:2px solid #FFD45A}

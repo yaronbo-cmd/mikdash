@@ -77,8 +77,12 @@ export function run(root, o = {}) {
   }
   function add(v) { if (busy || val + v > 999) return; B[v === 100 ? 'h' : v === 10 ? 't' : 'o']++; val += v; haptic(6); redraw(true); }
   /** a tap on a block in the tower: a cube goes away; a rod splits into 10 cubes, a plate into 10 rods (nothing is lost by mistake) */
+  let splitAt = 0;
   function cut(v) {
     if (busy) return;
+    // Gemini r2: a quick second tap right after a split (a finger's double tap) must not also take a cube away
+    if (v === 1 && Date.now() - splitAt < 350) return;
+    if (v !== 1) splitAt = Date.now();
     if (v === 100 && B.h) { B.h--; B.t += 10; S.msg('הלוח התפרק ל-10 מוטות', 'info'); }
     else if (v === 10 && B.t) { B.t--; B.o += 10; S.msg('המוט התפרק ל-10 קוביות', 'info'); }
     else if (v === 1 && B.o) { B.o--; val--; }

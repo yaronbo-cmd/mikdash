@@ -162,7 +162,7 @@ test('(10) the share text: the date, the stars, a line a step (✓ and tries, or
   const G = G0(); G.name = 'יואב'; G.ulam.crowns.daily = 99;
   assert.ok(!txt.includes('יואב')); assert.ok(!/\d{3,}/.test(txt.replace('1.12.2026', '')));
   // the symbols of §4.4
-  assert.deepEqual({ ...T.ICON }, { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', shir: '♫', regel: '➚', shayara: '∿' });   // (build 148: + the three, gal-3 §1.4)
+  assert.deepEqual({ ...T.ICON }, { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', shir: '♫', regel: '➚', shayara: '∿', arba: '◫', maalot: '⌂' });   // (build 148: + the three, gal-3 §1.4)   // ── u153 ── + arba '◫' (gal-4 §11.1.1), maalot '⌂'; sefer not in the challenge
   // the counts that never drop: days with ★★★ this week (Sunday…Saturday) and this month
   const best = { d20261201: 'perfect', d20261205: 'perfect', d20261206: 'perfect', d20261207: 'good', d20261130: 'perfect' };
   assert.deepEqual(D.countDays(best, 20261207), { week: 1, month: 3 });   // 7.12.2026 is a Monday: the week from Sunday 6.12

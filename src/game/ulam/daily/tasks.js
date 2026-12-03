@@ -87,13 +87,13 @@ export const POOL = Object.freeze({
   // ── u153 ── the wave-4 games (gal-4 §1.4), after the bands check of tools/p153-daily-check.mjs
   arba: [
     [t(2, 'ok'), t(4, 'ok'), t(6, 'ok'), t(8, 'ok'), t(10, 'ok')],
-    [t(14, 'good'), t(18, 'good'), t(22, 'good'), t(16, 'ok'), t(20, 'ok')],
-    [t(28, 'perfect'), t(34, 'perfect'), t(40, 'perfect'), t(32, 'good'), t(38, 'good')],
+    [t(27, 'good'), t(31, 'good'), t(39, 'good'), t(59, 'ok'), t(25, 'ok')],
+    [t(54, 'perfect'), t(56, 'perfect'), t(58, 'perfect'), t(1, 'good'), t(5, 'good')],
   ],
   maalot: [
-    [t(1, 'ok'), t(2, 'ok'), t(3, 'ok'), t(4, 'ok'), t(5, 'ok')],
-    [t(7, 'good'), t(9, 'good'), t(10, 'ok'), t(12, 'ok'), t(8, 'ok')],
-    [t(16, 'perfect'), t(19, 'perfect'), t(21, 'good'), t(24, 'good'), t(27, 'good')],
+    [t(22, 'ok'), t(2, 'ok'), t(19, 'ok'), t(4, 'ok'), t(5, 'ok')],
+    [t(7, 'good'), t(9, 'good'), t(10, 'ok'), t(3, 'ok'), t(13, 'ok')],
+    [t(26, 'perfect'), t(29, 'perfect'), t(28, 'good'), t(23, 'perfect'), t(18, 'perfect')],
   ],
 });
 /** the replacements made by the bands check (game, tier, index: from → to, and why) — filled by the check's report */
@@ -147,6 +147,25 @@ export const REPLACED = Object.freeze([
   { game: 'shayara', tier: 2, index: 1, from: [11, 'good'], to: [12, 'good'], rate: [0.03, 0.18] },
   { game: 'shayara', tier: 2, index: 2, from: [14, 'good'], to: [20, 'good'], rate: [0.03, 0.07] },
   { game: 'shayara', tier: 2, index: 4, from: [17, 'ok'], to: [11, 'ok'], rate: [0.77, 0.07] },
+  { game: 'arba', tier: 1, index: 0, from: [14, 'good'], to: [27, 'good'], rate: [0.99, 0.57] },
+  { game: 'arba', tier: 1, index: 1, from: [18, 'good'], to: [31, 'good'], rate: [1.00, 0.57] },
+  { game: 'arba', tier: 1, index: 2, from: [22, 'good'], to: [39, 'good'], rate: [1.00, 0.57] },
+  { game: 'arba', tier: 1, index: 3, from: [16, 'ok'], to: [59, 'ok'], rate: [1.00, 0.57] },
+  { game: 'arba', tier: 1, index: 4, from: [20, 'ok'], to: [25, 'ok'], rate: [1.00, 0.43] },
+  { game: 'arba', tier: 2, index: 0, from: [28, 'perfect'], to: [54, 'perfect'], rate: [0.58, 0.21] },
+  { game: 'arba', tier: 2, index: 1, from: [34, 'perfect'], to: [56, 'perfect'], rate: [0.82, 0.21] },
+  { game: 'arba', tier: 2, index: 2, from: [40, 'perfect'], to: [58, 'perfect'], rate: [0.75, 0.24] },
+  { game: 'arba', tier: 2, index: 3, from: [32, 'good'], to: [1, 'good'], rate: [1.00, 0.29] },
+  { game: 'arba', tier: 2, index: 4, from: [38, 'good'], to: [5, 'good'], rate: [0.69, 0.29] },
+  { game: 'maalot', tier: 0, index: 0, from: [1, 'ok'], to: [22, 'ok'], rate: [0.59, 0.90] },
+  { game: 'maalot', tier: 0, index: 2, from: [3, 'ok'], to: [19, 'ok'], rate: [0.52, 0.77] },
+  { game: 'maalot', tier: 1, index: 3, from: [12, 'ok'], to: [3, 'ok'], rate: [0.82, 0.52] },
+  { game: 'maalot', tier: 1, index: 4, from: [8, 'ok'], to: [13, 'ok'], rate: [0.81, 0.47] },
+  { game: 'maalot', tier: 2, index: 0, from: [16, 'perfect'], to: [26, 'perfect'], rate: [0.58, 0.20] },
+  { game: 'maalot', tier: 2, index: 1, from: [19, 'perfect'], to: [29, 'perfect'], rate: [0.75, 0.20] },
+  { game: 'maalot', tier: 2, index: 2, from: [21, 'good'], to: [28, 'good'], rate: [0.46, 0.30] },
+  { game: 'maalot', tier: 2, index: 3, from: [24, 'good'], to: [23, 'perfect'], rate: [0.45, 0.29] },
+  { game: 'maalot', tier: 2, index: 4, from: [27, 'good'], to: [18, 'perfect'], rate: [0.67, 0.34] },
 ]);
 
 /* ── dates ── */

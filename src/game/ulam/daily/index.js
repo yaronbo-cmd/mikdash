@@ -19,7 +19,7 @@ import { dailyCard, dailyScreen, stepIntro, stepResult, noteDailyProgress } from
 
 export const GRADES = ['fail', 'ok', 'good', 'perfect'];
 export const gi = (g) => Math.max(0, GRADES.indexOf(g));
-export const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' };   // ── u148 ──
+export const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים', arba: 'ארבע בנדבך', maalot: 'מרוץ המעלות' };   // ── u148 ──   // ── u153 ── + arba, maalot (gal-4 §1.4)
 /** ── u143 review 2 ── the step's line is shown this long BEFORE the inner game (so it never covers the game's start card) */
 const INTRO_HOLD = 1500;
 export const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
@@ -85,6 +85,7 @@ function archiveWeekStart(today) {
 export function levelLabel(game, level) {
   const s = String(level);
   if (game === 'chafira') return `אתר ${s.replace(/^s/, '')}`;
+  if (game === 'arba') return `תחנה ${s}`;   // ── u153 ── arba's levels are stations (its own titles: "תחנה N: …")
   const m = /^otzar:(\w+):(\d+)$/.exec(s);
   if (m) return `${m[1] === 'forest' ? 'יער' : m[1] === 'gold' ? 'מכרה' : 'מחצבה'} ${m[2]}`;
   return `שלב ${s}`;

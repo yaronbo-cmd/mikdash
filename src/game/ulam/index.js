@@ -166,6 +166,7 @@ export async function play(id, level, extra = {}) {
     args.reg = REG; args.step = extra && extra.step; args.direct = direct === 'daily'; args.open = (g) => M.isOpen(u0, g);
     args.today = M.dayKey(now());   // ── u143 review 1 (D2) ── (an archive day's step says "ארכיון" over the game)
   }
+  if (id === 'arba' && u0.arba && typeof u0.arba === 'object' && !Array.isArray(u0.arba)) args.state = u0.arba;   // ── u153 ── gal-4 §5: G.ulam.arba (next station, free puzzles, duel)
   if (id === 'sefer') { args.ulam = u0; args.bniya = bniyaReport(G()); args.save = () => B.persist(); args.state = undefined; }   // ── u153 ── the book works on G.ulam.sefer in place
   if (lv === 'endless') { const s = M.endlessSeed(u0, id, now()); args.seed = s.seed; args.rank = M.rankOf(u0.crowns[id]); args.target = M.endlessTarget(u0, id); args.free = s.free; }
   else args.rank = M.rankOf(u0.crowns[id]);
@@ -192,6 +193,7 @@ export async function play(id, level, extra = {}) {
     if (r.state && typeof r.state === 'object') M.keepSite(u, lv, r.state);
     for (const f of (r.stats && r.stats.exposed) || []) if (!u.finds.includes(f)) u.finds.push(f);
   }
+  if (id === 'arba' && r.state && typeof r.state === 'object' && !Array.isArray(r.state)) { try { u.arba = { st: Math.max(1, Math.min(61, Math.floor(+r.state.st || 1))), puzzles: { ...(r.state.puzzles || {}) }, duel: { ...(r.state.duel || {}) } }; } catch (e) { /* */ } }   // ── u153 ── §5 (also on a quit: the free puzzles and the duel return no result)
   // ── u153 ── the book: its state is G.ulam.sefer, changed in place (kept on a quit too); a challenge settles the page (r.level)
   let slv = lv;
   if (id === 'sefer' && r.level != null && String(r.level) !== 'book') slv = String(r.level);

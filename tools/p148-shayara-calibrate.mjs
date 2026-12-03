@@ -14,6 +14,8 @@
 //   any level still over its band after that (review round 3: 3, 8, 11, 19, 20, where the points cluster at "all there is"):
 //         "perfect" also asks for a hunt chain of `pch` (2 = "ציד כפול", 3 = "ציד משולש", 4), the nearest to the band that a measured
 //         run makes; then, on a level with hunters, h +0.025 (up to 0.95) while ok stays over its bar and perfect over the band.
+//   the points target keeps a margin (PXP_MARGIN, levels.js): the recorded perfect run (pseed) ends ≥ pxp + PXP_MARGIN, and the
+//         no-noise run too (or, where only a skilled run reaches the target, ≥ PXP_MARGIN short of it, so it ends "good"), every bot playing for pxp + PXP_MARGIN. --from-cal keeps CAL's h and R_see and redoes only those two.
 //   A move is taken only while the bot with no noise still wins the level with 3 hearts and with 2 (§4.11 יא).
 // --write replaces the CAL block of src/game/ulam/shayara/levels.js. Everything is deterministic (bot seeds 1…N).
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
@@ -24,18 +26,19 @@ const LEVELS_URL = new URL('../src/game/ulam/shayara/levels.js', import.meta.url
 const BOT_URL = new URL('../src/game/ulam/shayara/bot.js', import.meta.url);
 
 if (!isMainThread) {
-  const { TABLE } = await import(LEVELS_URL.href);
+  const { TABLE, PXP_MARGIN } = await import(LEVELS_URL.href);
   const { playOut } = await import(BOT_URL.href);
   parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed, lives, pxp, pch, hold }) => {
     const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee, pxp: pxp || 0, pch: pch || 0 };
-    const r = playOut(L, profile, seed, { ...(lives ? { lives } : {}), ...(hold || pxp ? { holdXp: hold || pxp } : {}) });
+    const r = playOut(L, profile, seed, { ...(lives ? { lives } : {}), ...(hold || pxp ? { holdXp: hold || pxp + PXP_MARGIN } : {}) });
     parentPort.postMessage({ id, grade: r.grade, xp: r.W.xp, lives: r.W.lives });
   });
 } else {
   const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
   const SEEDS = +arg('seeds', 200), FROM = +arg('from', 1), TO = +arg('to', 24), NW = +arg('workers', Math.max(1, cpus().length));
+  const FROM_CAL = process.argv.includes('--from-cal');   // keep CAL's h and R_see (no moves), redo the points target and the hunt chain
   const WRITE = process.argv.includes('--write'), SAVE = arg('save', null);   // --save rows.json: keep the rows of a chunk (merged by level)
-  const { TABLE } = await import(LEVELS_URL.href);
+  const { TABLE, CAL, PXP_MARGIN: MARGIN } = await import(LEVELS_URL.href);
 
   const OK_BAR = (n) => (n <= 8 ? 0.85 : n <= 16 ? 0.75 : 0.65);
   const OK_PROF = (n) => (n <= 8 ? 'begin' : 'mid');
@@ -62,7 +65,7 @@ if (!isMainThread) {
         const rs = await Promise.all(Array.from({ length: SEEDS }, (_, k) => play({ n, h, see, bossSee, profile, pxp, pch, seed: k + 1 }))), gs = rs.map((r) => r.grade);
         const win = gs.filter((g) => g === 'ok' || g === 'good' || g === 'perfect').length / SEEDS;
         const perfect = gs.filter((g) => g === 'perfect').length / SEEDS;
-        const k = gs.indexOf('perfect');
+        const k = rs.findIndex((r) => r.grade === 'perfect' && r.xp >= (pxp ? pxp + MARGIN : 0));   // a recorded run that clears the points with the margin
         return { win, perfect, xp3: rs.filter((r) => r.grade === 'perfect').map((r) => r.xp), pseed: k >= 0 ? k + 1 : 0 };
       })());
     }
@@ -78,13 +81,16 @@ if (!isMainThread) {
     const [a, b] = await Promise.all([play({ n, ...s, profile: 'exact', seed: 1 }), play({ n, ...s, profile: 'exact', seed: 1, lives: 2 })]);
     return a.grade === 'perfect' && b.grade === 'good';
   }
+  // the no-noise run is never within the margin of the points target: it clears it by PXP_MARGIN, or (a level whose target only a
+  // skilled run reaches, e.g. 22) ends at least PXP_MARGIN short, and the recorded run (pseed, ≥ pxp + PXP_MARGIN) is the perfect one
+  const clear = (xp, p) => !p || xp >= p + MARGIN || xp <= p - MARGIN;
   async function calibrate(n) {
     const T = TABLE[n - 1], bar = OK_BAR(n), [lo, hi] = BAND(n), hunters = n >= 9;
-    const s = { h: hunters ? (T.h ?? 0.8) : null, see: T.see, bossSee: 6 };
+    const c0 = FROM_CAL && CAL[n - 1], s = c0 ? { h: c0.h, see: c0.see, bossSee: c0.bossSee } : { h: hunters ? (T.h ?? 0.8) : null, see: T.see, bossSee: 6 };
     const log = [];
     let m = await measure(n, s);
     log.push(`${s.h ?? '-'}/${s.see}: ok ${m.okRate.toFixed(3)} perfect ${m.perfRate.toFixed(3)}`);
-    if (n > 4) {
+    if (n > 4 && !c0) {
       for (let k = 0; k < MOVES; k++) {
         let next = null;
         if (m.okRate < bar) {
@@ -106,11 +112,11 @@ if (!isMainThread) {
     // when joining it brings pxp, while there is anything else to take). The lowest pxp whose perfect rate is inside the band with
     // ok still over its bar is taken (a search between the least XP of a win, 4·B, and all there is); the no-noise bot must still
     // win with 3 hearts and with 2, and one measured run must make "perfect" (pseed).
-    let pxp = 0;
+    let pxp = 0, low = null;   // low: the reachable target with the lowest perfect rate (a base for the hunt chain when none landed)
     if (m.perfRate > hi) {
       // reachable: the no-noise bot still wins with 3 hearts and with 2, and some measured run of the perfect profile made it
       // (its seed is kept in CAL as pseed, and the unit test plays it again)
-      const reach = async (p, m2) => { if (!m2.pseed) return false; const [a, b] = await Promise.all([play({ n, ...s, pxp: p, profile: 'exact', seed: 1 }), play({ n, ...s, pxp: p, profile: 'exact', seed: 1, lives: 2 })]); return a.lives >= 3 && (a.grade === 'perfect' || a.grade === 'good') && b.grade === 'good'; };
+      const reach = async (p, m2) => { if (!m2.pseed) return false; const [a, b] = await Promise.all([play({ n, ...s, pxp: p, profile: 'exact', seed: 1 }), play({ n, ...s, pxp: p, profile: 'exact', seed: 1, lives: 2 })]); return a.lives >= 3 && clear(a.xp, p) && (a.grade === 'perfect' || a.grade === 'good') && b.grade === 'good'; };
       const T = TABLE[n - 1], B = T.boss.lvl;
       let pl = 4 * B, ph = 4 * B + T.food.length + T.bots.reduce((a, b) => a + b.lvl, 0), best = null;
       for (let k = 0; k < 8 && pl <= ph; k++) {
@@ -119,6 +125,7 @@ if (!isMainThread) {
         log.push(`pxp ${p}: ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}${can ? '' : ' (not reachable)'}`);
         if (can) {   // the nearest to the band wins (over it counts too, when nothing lands inside: some levels jump)
           const score = (m2.perfRate >= lo ? 0 : lo - m2.perfRate) + (m2.perfRate <= hi ? 0 : m2.perfRate - hi) + (m2.okRate >= bar ? 0 : 2 * (bar - m2.okRate));
+          if (!low || m2.perfRate < low.m.perfRate) low = { p, m: m2 };
           if (score < m.perfRate - hi && (!best || score < best.score || (score === best.score && p < best.p))) best = { p, m: m2, score };
         }
         if (can && m2.perfRate > hi) pl = p + 1;
@@ -129,17 +136,17 @@ if (!isMainThread) {
     // review round 3: still over the band (the points cluster at "all there is") → a hunt chain too, then h on a level with hunters
     let pch = 0;
     if (m.perfRate > hi) {
-      const reach = async (q, m2) => { if (!m2.pseed) return false; const [a, b] = await Promise.all([play({ n, ...s, ...q, profile: 'exact', seed: 1 }), play({ n, ...s, ...q, profile: 'exact', seed: 1, lives: 2 })]); return a.lives >= 3 && (a.grade === 'perfect' || a.grade === 'good') && b.grade === 'good'; };
+      const reach = async (q, m2) => { if (!m2.pseed) return false; const [a, b] = await Promise.all([play({ n, ...s, ...q, profile: 'exact', seed: 1 }), play({ n, ...s, ...q, profile: 'exact', seed: 1, lives: 2 })]); return a.lives >= 3 && clear(a.xp, q.pxp) && (a.grade === 'perfect' || a.grade === 'good') && b.grade === 'good'; };
       let best = null;
       for (const c of [2, 3, 4]) {
-        const q = { pxp, pch: c }, m2 = await measure(n, { ...s, ...q }), can = await reach(q, m2);
+        const q = { pxp: pxp || (low ? low.p : 0), pch: c }, m2 = await measure(n, { ...s, ...q }), can = await reach(q, m2);
         log.push(`pch ${c}: ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}${can ? '' : ' (not reachable)'}`);
         if (!can) break;
         const score = (m2.perfRate >= lo ? 0 : lo - m2.perfRate) + (m2.perfRate <= hi ? 0 : m2.perfRate - hi);
-        if (score < m.perfRate - hi && (!best || score < best.score)) best = { c, m: m2, score };
+        if (score < m.perfRate - hi && (!best || score < best.score)) best = { c, p: q.pxp, m: m2, score };
         if (m2.perfRate < lo) break;
       }
-      if (best) { pch = best.c; m = best.m; }
+      if (best) { pch = best.c; pxp = best.p; m = best.m; }
       for (let k = 0; k < 4 && hunters && m.perfRate > hi && s.h < H_MAX - 1e-9; k++) {
         const next = { ...s, h: r3(Math.min(H_MAX, s.h + H_STEP)) }, q = { pxp, pch };
         if (!(await solvable(n, next))) break;

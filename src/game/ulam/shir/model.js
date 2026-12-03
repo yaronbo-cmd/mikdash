@@ -147,7 +147,8 @@ export function makeJudge(chart) {
     holds.delete(p);
     const n = N[h.i];
     const full = !cut && t >= h.end - CUT - EPS;
-    const beats = full ? n.holdBeats : Math.max(0, Math.min(n.holdBeats, Math.floor((Math.max(0, Math.min(t, h.end) - n.t) + EPS) / h.b)));
+    const whole = Math.floor(n.holdBeats + EPS);   // (§2.12.ז.8: whole beats held, up to the tile's length)
+    const beats = full ? whole : Math.max(0, Math.min(whole, Math.floor((Math.max(0, Math.min(t, h.end) - n.t) + EPS) / h.b)));
     S.holdPts += beats; if (!chart.endless) S.score += beats;
     if (!full) S.cuts++;
     ev({ k: 'hold', i: h.i, beats, cut: !full, t });

@@ -146,7 +146,7 @@ export function playShir(o) {
     }
 
     // ── feedback
-    function banner(text, op = {}) { banners.push({ text, t0: now() + (op.delay || 0), dur: op.dur || 1400, size: op.size || 30, y: op.y != null ? op.y : 0.42, col: op.col || GOLD }); }
+    function banner(text, op = {}) { banners.push({ text, t0: now() + (op.delay || 0), dur: op.dur || 1400, size: op.size || 30, y: op.y != null ? op.y : 0.33, col: op.col || GOLD }); }
     const laneCx = (l) => Lo.x[l] + Lo.w / 2;
     function burst(x, y, nP, cols, op = {}) {
       for (let k = 0; k < (REDUCED ? Math.min(5, nP) : nP); k++) {
@@ -159,7 +159,7 @@ export function playShir(o) {
         const nn = chart.notes[e.i], x = laneCx(nn.lane);
         if (A && clock === 'audio') A.note(nn.midi);
         burst(x, Lo.yHit, e.q === 'c' ? 16 : 10, GOLD, { v: e.q === 'c' ? 4 : 3, size: 3 });
-        padLit[nn.lane] = now(); words.push({ text: Q_HE[e.q], lane: nn.lane, t0: now(), q: e.q });
+        padLit[nn.lane] = now(); for (let k = words.length - 1; k >= 0; k--) if (words[k].lane === nn.lane) words.splice(k, 1); words.push({ text: Q_HE[e.q], lane: nn.lane, t0: now(), q: e.q });
         combo = e.combo; comboPop = now();
         if (combo > 0 && combo % 25 === 0) { banner(`רצף ${combo}!`, { size: 34, dur: 1200 }); haptic(25); sfx('combo'); }
         haptic(e.q === 'c' ? 8 : 5);
@@ -410,7 +410,7 @@ export function playShir(o) {
       for (let i = words.length - 1; i >= 0; i--) {
         const w = words[i], k = (T - w.t0) / 650; if (k >= 1) { words.splice(i, 1); continue; }
         g.save(); g.globalAlpha = 1 - k * k; g.font = `900 ${w.q === 'c' ? 19 : 16}px ${FONT}`; g.textAlign = 'center'; g.direction = 'rtl';
-        g.lineWidth = 3.5; g.strokeStyle = 'rgba(30,14,4,.85)'; const y = Lo.yHit - 34 - k * 22, x = laneCx(w.lane);
+        g.lineWidth = 3.5; g.strokeStyle = 'rgba(30,14,4,.85)'; const y = Lo.yHit - 56 - k * 22, x = laneCx(w.lane);
         g.strokeText(w.text, x, y); g.fillStyle = w.q === 'x' ? '#FF8A7A' : w.q === 'c' ? '#FFF3A8' : w.q === 'n' ? '#FFD45A' : '#E8C9A0'; g.fillText(w.text, x, y); g.restore();
       }
       // particles
@@ -612,6 +612,44 @@ export function playShir(o) {
     raf = requestAnimationFrame(frame);
     if (cards.length) nextCard(); else intro();
   });
+}
+
+/* ───────────────────────── the listening page (§2.12.ב: "#shir-listen") ─────────────────────────
+ * Every song in its three verses with the whole melody played (as if every tile were hit in time), for the owner's ear check.
+ * A song that does not please is replaced in songs.js (data only). listenPage({ root, songs, cals, onClose }) → { destroy } */
+export function listenPage({ root, songs, cals = [], onClose = () => {} }) {
+  const wrap = document.createElement('div'); wrap.className = 'sh-wrap'; wrap.style.overflow = 'auto'; wrap.style.touchAction = 'pan-y';
+  const style = document.createElement('style'); style.textContent = CSS + `
+.sh-ls{max-width:760px;margin:0 auto;padding:12px 16px 40px}.sh-ls h1{font:900 24px ${SERIF};margin:6px 0 4px;color:#FFE9A8}
+.sh-ls p{font:500 13px/1.4 ${FONT};color:#E8D8B8;margin:0 0 10px}.sh-li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,214,120,.18)}
+.sh-li b{flex:1;font:800 15px ${FONT}}.sh-li small{color:#C9B48A;font:500 12px ${FONT}}
+.sh-li button,.sh-ls .sh-close{min-width:48px;min-height:44px;border-radius:12px;border:0;font:900 15px ${FONT};cursor:pointer;background:linear-gradient(#FFF3A0,#F2A81D);color:#3A2200}
+.sh-li button.on{background:linear-gradient(#9AD7FF,#1F5DA6);color:#fff}`;
+  wrap.appendChild(style);
+  const box = document.createElement('div'); box.className = 'sh-ls';
+  box.innerHTML = `<button type="button" class="sh-close" data-x="1">✕ סגירה</button><h1>שיר הלויים · דף האזנה</h1><p>כל שיר בשלושת הבתים, עם המנגינה המלאה. המנגינות מקוריות ונכתבו למשחק (המחשה). שיר שלא מוצא חן מוחלף בקובץ הנתונים בלבד.</p>`;
+  songs.forEach((S, i) => {
+    const row = document.createElement('div'); row.className = 'sh-li';
+    row.innerHTML = `<b>${S.id}. ${esc(S.name)} <small>· ${S.bpm} פעמות לדקה · ${S.bars} תיבות</small></b>${[1, 2, 3].map((k) => `<button type="button" data-s="${i}" data-k="${k}">בית ${k}</button>`).join('')}<button type="button" data-s="${i}" data-k="0">הכול</button>`;
+    box.appendChild(row);
+  });
+  wrap.appendChild(box); root.appendChild(wrap);
+  let A = null, on = null;
+  const stop = () => { if (A) A.stopAll(); if (on) on.classList.remove('on'); on = null; };
+  wrap.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.getAttribute('data-x')) { destroy(); onClose(); return; }
+    const was = on === b; stop(); if (was) return;
+    if (!A) { A = makeAudio({}); if (!A) return; while (A.step() > 0) { /* render the bank now (≈ 50 ms) */ } }
+    if (A.ctx.state !== 'running') A.ctx.resume().catch(() => {});
+    const i = +b.getAttribute('data-s'), k = +b.getAttribute('data-k'), S = songs[i], ch = buildChart(S, cals[i] || { s: 0.15, L: 3 });
+    const from = k ? ch.verses[k - 1].start : 0, to = k ? ch.verses[k - 1].end : ch.end, at = A.ctx.currentTime + 0.25 - from;
+    for (const ev of accompEvents(ch, from, to)) A.acc(ev, ev.t + at);
+    for (const nn of ch.notes) if (nn.t >= from && nn.t < to) A.note(nn.midi, nn.t + at, 0.9);
+    on = b; b.classList.add('on');
+  });
+  function destroy() { stop(); if (A) A.close(); A = null; try { root.removeChild(wrap); } catch (e) { /* gone */ } }
+  return { destroy };
 }
 
 /* ───────────────────────── the art (canvas, no images) ───────────────────────── */

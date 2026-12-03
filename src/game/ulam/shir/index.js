@@ -6,12 +6,13 @@
  * ok (verse 1), good (verse 2, faster), perfect (verse 3, the fastest); it never touches points, crowns or the save.
  * run never throws; quit = no result; root is left empty when it resolves. r.score = the inner score (the personal best, §2.3; in the
  * endless night the tiles hit). r.stats.seen = the "חדש" cards shown (§5); r.stats.prefs = { shirOffset, shirCal } when the child
- * calibrated (index.js keeps them, also on a quit, §1.2). Muted: base.js muted() when the hall's base has it (§2.12), or ctx.muted. */
+ * calibrated (index.js keeps them, also on a quit, §1.2). Muted: base.js muted() when the hall's base has it (§2.12), or ctx.muted.
+ * SHIR.listen({ root, onClose }) = the listening page of §2.12.ב (for the link #shir-listen; the hall wires the link). */
 import * as B from '../base.js';
 import { LEVELS, ENDLESS_OPEN, ENDLESS_TARGETS, calOf, titleOf, goalsOf, cardsFor, endlessBars, endlessGrade, endlessTarget } from './levels.js';
 import { SONGS } from './songs.js';
 import { buildChart, buildEndless, makeJudge } from './model.js';
-import { playShir, paintBackdrop, drawInstrument, lin, rr, PADS } from './view.js';
+import { playShir, listenPage, paintBackdrop, drawInstrument, lin, rr, PADS } from './view.js';
 import { lanesFor } from './model.js';
 
 const GRADE_OK = new Set(['ok', 'good', 'perfect']);
@@ -83,6 +84,8 @@ export const SHIR = {
       return { ...base, stats: { error: String((e && e.message) || e) } };
     }
   },
+  /** the listening page (§2.12.ב, the link #shir-listen, wired by the hall): every song in its three verses, the melody whole */
+  listen({ root, onClose } = {}) { try { return root ? listenPage({ root, songs: SONGS, cals: LEVELS.map(calOf), onClose }) : null; } catch (e) { return null; } },
   /** for tests and tools */
   _chart: (n, cal) => buildChart(LEVELS[n - 1].song, cal || calOf(LEVELS[n - 1])),
   _endless: (seed, nSeg = 24) => buildEndless(seed, nSeg, SONGS),

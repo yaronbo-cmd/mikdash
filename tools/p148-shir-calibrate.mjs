@@ -26,6 +26,9 @@ export const BAR = (g) => (g <= 2 ? 0.85 : g <= 4 ? 0.75 : 0.65);
 export const BAND = [null, [0.35, 0.65], [0.30, 0.55], [0.25, 0.45], [0.15, 0.35], [0.10, 0.25], [0.05, 0.15]];
 export const OK_BOT = (g) => (g <= 2 ? 'beginner' : 'medium');
 export const PERF_BOT = (g) => (g <= 4 ? 'medium' : 'skilled');
+/** review round 2: the levels made harder in their chart keep at most the verse speed-up s they had (the difficulty comes from the
+ *  splits and the hands, never from a faster scroll) */
+export const SCAP = { 1: 0.1, 5: 0.1, 6: 0.1, 17: 0.25, 18: 0.2, 19: 0.175, 21: 0.175 };
 const GI = { fail: 0, ok: 1, good: 2, perfect: 3 };
 
 /** the rates of one setting: [≥ ok, ≥ good, perfect] over `seeds` bot seeds */
@@ -47,6 +50,7 @@ export function calibrateLevel(n, seeds = 200) {
   let best = null;
   const tried = [];
   for (const s of S_LIST) {
+    if (s > (SCAP[n] ?? 1) + 1e-9) continue;
     const p = rates(song, { L, s, dbpm }, PERF_BOT(g), seeds)[2]; tried.push([s, p]);
     const key = [dist(p), Math.abs(p - mid)];
     if (!best || key[0] < best.key[0] - 1e-12 || (Math.abs(key[0] - best.key[0]) < 1e-12 && key[1] < best.key[1] - 1e-12)) best = { s, p, key };
@@ -56,6 +60,7 @@ export function calibrateLevel(n, seeds = 200) {
     for (const L2 of [L - 1, L + 1]) {
       if (L2 < 2 || L2 > 5 || okRate(L2) < bar) continue;
       for (const s2 of S_LIST) {
+        if (s2 > (SCAP[n] ?? 1) + 1e-9) continue;
         const p = rates(song, { L: L2, s: s2, dbpm }, PERF_BOT(g), seeds)[2]; tried.push([s2, p, L2]);
         const key = [dist(p), Math.abs(p - mid)];
         if (key[0] < best.key[0] - 1e-12 || (Math.abs(key[0] - best.key[0]) < 1e-12 && key[1] < best.key[1] - 1e-12)) best = { s: s2, p, key, L: L2 };

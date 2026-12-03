@@ -159,13 +159,14 @@ test('(4) v3 (§2.13.2): verse 3 is the frozen full list; 10%–25% of the quart
     const share = seconds.length / S.notes.length;
     assert.ok(share >= 0.10 && share <= 0.25, `song ${S.id}: ${(share * 100).toFixed(1)}% split`);
     for (const y of seconds) {
-      const x = S.notes.find((z) => z[0] === y[0] - 2);            // the first eighth: the quarter itself, same time, lane and pitch
-      assert.ok(x, `song ${S.id}: a second eighth with no first`);
-      assert.equal(S.notes.filter((z) => z[0] === x[0]).length, 1); assert.ok(!x[3] && !x[4], `song ${S.id}: a plain quarter`);
-      const nx = S.notes.find((z) => z[0] > x[0]);
-      assert.equal(nx[0] - x[0], 4, `song ${S.id}: not a quarter`); assert.equal(y[3], 0);
-      const d = y[2] - x[2];
-      assert.ok(d === 0 || (Math.abs(d) <= 2 && Math.sign(d) === Math.sign(nx[2] - x[2])), `song ${S.id}: the passing tone ${x[2]}→${y[2]}→${nx[2]}`);
+      // the first eighth: the quarter itself, same time, lane and pitch (a plain quarter, or in 17–21 one note of a double, review r2)
+      const xs = S.notes.filter((z) => z[0] === y[0] - 2);
+      assert.ok(xs.length >= 1 && xs.length <= 2, `song ${S.id}: a second eighth with no first`);
+      if (xs.length === 2) assert.ok([17, 18, 19, 21].includes(S.id) && xs.every((z) => z[4] === 'd'), `song ${S.id}: only a double's note may split`);
+      const nx = S.notes.find((z) => z[0] > xs[0][0]);
+      assert.equal(nx[0] - xs[0][0], 4, `song ${S.id}: not a quarter`); assert.equal(y[3], 0);
+      const ok = xs.some((x) => !x[3] && (x[4] || '') !== 't' && (y[2] === x[2] || (Math.abs(y[2] - x[2]) <= 2 && Math.sign(y[2] - x[2]) === Math.sign(nx[2] - x[2]))));
+      assert.ok(ok, `song ${S.id}: the passing tone ${xs.map((x) => x[2])}→${y[2]}→${nx[2]}`);
     }
   }
 });

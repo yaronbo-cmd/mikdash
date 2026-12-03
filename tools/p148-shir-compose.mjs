@@ -30,13 +30,15 @@ const ROOT = { ionian: 62, dorian: 62, aeolian: 64, phrygian: 64, freygish: 62 }
 /** review round 1 (build 148): the levels whose "perfect" was too easy get a harder verse 3 — splits up to the 25% cap; in 17–23 the
  *  second eighth in the same hand first (a busier hand), in 1–6 in the other hand (a hand switch) */
 export const HARD3 = new Set([1, 2, 5, 6, 17, 18, 19, 20, 21, 23]);
+/** review round 2: in 17, 18, 19 and 21 the splits are placed in the busiest hand first; 1, 5 and 6 switch hands far more (alt 0.9) */
+export const BUSY3 = new Set([17, 18, 19, 21]);
 export const T = [
-  [1, 'בוקר בעזרה', 'ionian', 84, 8, 1.8, null, { lanes: 'pitch' }],
+  [1, 'בוקר בעזרה', 'ionian', 84, 8, 1.8, null, { lanes: 'pitch', alt: 0.9 }],
   [2, 'הנבל', 'dorian', 86, 12, 1.8, null, { alt: 0.9 }],
   [3, 'הכינור', 'aeolian', 88, 12, 1.75, null, { wide: true, jump: 0.5 }],
   [4, 'חמש עשרה מעלות', 'ionian', 92, 16, 1.7, 'משנה מדות ב, ה', { scale: true }],
-  [5, 'החליל הארוך', 'dorian', 84, 16, 1.7, null, { hold: 0.9 }],
-  [6, 'שיר של יום ראשון · תהלים כד', 'aeolian', 90, 16, 1.65, 'משנה תמיד ז, ד', { hold: 0.5, eighth: 0.4 }],
+  [5, 'החליל הארוך', 'dorian', 84, 16, 1.7, null, { hold: 0.9, alt: 0.9 }],
+  [6, 'שיר של יום ראשון · תהלים כד', 'aeolian', 90, 16, 1.65, 'משנה תמיד ז, ד', { hold: 0.5, eighth: 0.4, alt: 0.9 }],
   [7, 'ניסוך היין', 'phrygian', 92, 16, 1.65, null, { hold: 0.15, eighth: 0.7, alt: 0.9 }],
   [8, 'השער העליון', 'ionian', 96, 16, 1.6, null, { hold: 0.1, eighth: 1, run: true }],
   [9, 'שתי ידיים', 'dorian', 90, 16, 1.6, null, { dbl: 0.5, hold: 0.2 }],
@@ -47,11 +49,11 @@ export const T = [
   [14, 'גלי הנבל', 'dorian', 108, 20, 1.45, null, { trill: 0.8, trillAlt: true, eighth: 0.8 }],
   [15, 'שיר של יום שלישי · תהלים פב', 'freygish', 110, 20, 1.4, 'משנה תמיד ז, ד', { trill: 0.4, dbl: 0.35, eighth: 0.5 }],
   [16, 'הלויים במעלות', 'aeolian', 114, 20, 1.4, 'משנה מדות ב, ה', { jump: 0.9, wide: true, eighth: 0.5 }],
-  [17, 'החזק ונגן', 'ionian', 104, 20, 1.35, null, { pedal: 0.7, eighth: 0.7 }],
-  [18, 'שיר של יום רביעי · תהלים צד', 'phrygian', 112, 20, 1.35, 'משנה תמיד ז, ד', { six: 0.5, eighth: 0.6, pedal: 0.15 }],
+  [17, 'החזק ונגן', 'ionian', 104, 20, 1.35, null, { pedal: 0.7, eighth: 0.7, same: 0.7 }],
+  [18, 'שיר של יום רביעי · תהלים צד', 'phrygian', 112, 20, 1.35, 'משנה תמיד ז, ד', { six: 0.5, eighth: 0.6, pedal: 0.15, same: 0.9 }],
   [19, 'תוף ומחול', 'dorian', 116, 20, 1.3, null, { maqsum: true, sync: 0.6, dbl: 0.2, pedal: 0.2 }],
   [20, 'הבית הגדול', 'freygish', 120, 24, 1.3, null, { all: true }],
-  [21, 'שיר של יום חמישי · תהלים פא', 'aeolian', 116, 24, 1.25, 'משנה תמיד ז, ד', { all: true, chalil: true }],
+  [21, 'שיר של יום חמישי · תהלים פא', 'aeolian', 116, 24, 1.25, 'משנה תמיד ז, ד', { all: true, chalil: true, same: 0.7 }],
   [22, 'שמחת בית השואבה', 'ionian', 122, 24, 1.2, 'בבלי סוכה נג, א', { all: true, chalil: true, trill: 0.5 }],
   [23, 'שיר של יום שישי · תהלים צג', 'phrygian', 126, 24, 1.15, 'משנה תמיד ז, ד', { all: true, chalil: true, eighth: 1, dense: true }],
   [24, 'שיר של שבת · תהלים צב', 'freygish', 120, 32, 1.1, 'משנה תמיד ז, ד', { all: true, chalil: true }],
@@ -208,6 +210,7 @@ export function compose(row, seed) {
       const ped = placed.find((x) => x.pedal && sec(x.s16) <= sec(t.s16) && sec(t.s16) < sec(x.s16 + x.hold16) + 0.2);
       let hs;
       if (ped) hs = 1 - hand(ped.lane);
+      else if (k.same && prev && gap >= 2 && gap < 4 && R() < k.same) hs = hand(prev.lane);   // (review round 2: a run of eighths in one hand)
       else if (prev && (gap < 4 || (k.alt && R() < k.alt))) hs = 1 - hand(prev.lane);
       else if (k.jump && prev && R() < k.jump) hs = 1 - hand(prev.lane);
       else hs = hand(q);
@@ -230,16 +233,29 @@ export function compose(row, seed) {
     const stepped = [], rest = [];
     for (let i = 0; i < N - 1; i++) {
       const x = notes[i], nx = notes.find((y) => y[0] > x[0]);
-      if (!nx || nx[0] - x[0] !== 4 || x[3] || x[4] || !solo(i)) continue;
+      const dblOk = BUSY3.has(n) && x[4] === 'd';   // (17–21: one note of a double may split too — one hand runs on while the other holds its note)
+      if (!nx || nx[0] - x[0] !== 4 || x[3] || (x[4] && !dblOk) || (!solo(i) && !dblOk)) continue;
       (nx[2] !== x[2] ? stepped : rest).push(i);
     }
     const spread = (arr) => { const st = Math.max(1, Math.floor(arr.length / Math.max(1, want))), a = []; for (let c = 0; c < arr.length; c += st) a.push(arr[c]); for (const i of arr) if (!a.includes(i)) a.push(i); return a; };
-    for (const i of [...spread(stepped), ...spread(rest)]) {
+    // BUSY3 (review round 2): the splits go where the quarter's hand is already busiest (its tiles within ±5 sixteenths), so verse 3
+    // asks for fast runs in one hand while the other keeps its part
+    const busy = (i) => notes.filter((y) => Math.abs(y[0] - notes[i][0]) <= 5 && hand(y[1]) === hand(notes[i][1])).length;
+    const order = BUSY3.has(n) ? [...stepped, ...rest].sort((a, b) => busy(b) - busy(a) || a - b) : [...spread(stepped), ...spread(rest)];
+    for (const i of order) {
       if (var3.length >= want) break;
+      if (var3.some((v) => notes[v[0]][0] === notes[i][0])) continue;   // (one split at a time)
       const x = notes[i], nx = notes.find((y) => y[0] > x[0]);
       let m2 = nx[2] === x[2] ? x[2] : degMidi(mode, root, degOf(mode, root, x[2]) + (nx[2] > x[2] ? 1 : -1));
       if (Math.abs(m2 - x[2]) > 2 || Math.sign(m2 - x[2]) !== Math.sign(nx[2] - x[2]) && m2 !== x[2]) m2 = x[2];
-      for (const l2 of (HARD3.has(n) && n >= 17 ? [x[1] ^ 1, x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0] : [x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0, x[1] ^ 1])) {
+      let lanes = HARD3.has(n) && n >= 17 ? [x[1] ^ 1, x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0] : [x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0, x[1] ^ 1];
+      if (BUSY3.has(n)) {   // the second eighth into the hand that is busier around it (in verse 3 as it stands so far)
+        const v = expandV3(notes, var3), cnt = [0, 0];
+        for (const y of v) if (Math.abs(y[0] - (x[0] + 2)) <= 5) cnt[hand(y[1])]++;
+        const hb = cnt[1] > cnt[0] ? 1 : cnt[0] > cnt[1] ? 0 : hand(x[1]);
+        lanes = [0, 1, 2, 3].filter((l) => l !== x[1]).sort((p, q) => (hand(q) === hb) - (hand(p) === hb) || Math.abs(p - x[1]) - Math.abs(q - x[1]));
+      }
+      for (const l2 of lanes) {
         const trial = { ...base(), v3: expandV3(notes, [...var3, [i, l2, m2]]) };
         if (!fairness(buildChart(trial, { s: 0.25 })).length) { var3.push([i, l2, m2]); break; }
       }

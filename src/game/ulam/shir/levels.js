@@ -10,12 +10,12 @@ import { groupOf, Q_HE } from './model.js';
 // rates: [רגיל, טוב, מושלם] in % of 200 bot runs, b beginner · m medium · s skilled (§2.12.ד); "רגיל" is measured on the beginner in
 // groups 1–2 and on the medium bot in 3–6, "מושלם" on the medium in 1–4 and on the skilled in 5–6. flag = out of the spec's targets.
 export const CAL = [
-  { n: 1, L: 2, s: 0.1, dbpm: 0, rates: { b: [94, 81, 66], m: [97, 85, 69], s: [99, 95, 91] }, flag: "מושלם 69% מחוץ ל־35–65%" },
+  { n: 1, L: 2, s: 0.1, dbpm: 0, rates: { b: [94, 81, 66], m: [92, 70, 48], s: [99, 95, 91] } },
   { n: 2, L: 3, s: 0.1, dbpm: 0, rates: { b: [98, 92, 82], m: [94, 81, 62], s: [100, 99, 97] } },
   { n: 3, L: 2, s: 0.25, dbpm: 0, rates: { b: [91, 75, 54], m: [87, 64, 36], s: [98, 91, 84] } },
   { n: 4, L: 2, s: 0.1, dbpm: 0, rates: { b: [87, 66, 46], m: [92, 72, 51], s: [96, 86, 77] } },
-  { n: 5, L: 3, s: 0.1, dbpm: 0, rates: { b: [93, 83, 62], m: [98, 87, 61], s: [100, 97, 89] }, flag: "מושלם 61% מחוץ ל־30–55%" },
-  { n: 6, L: 3, s: 0.1, dbpm: 0, rates: { b: [94, 86, 71], m: [97, 84, 56], s: [100, 99, 93] }, flag: "מושלם 56% מחוץ ל־30–55%" },
+  { n: 5, L: 3, s: 0.1, dbpm: 0, rates: { b: [93, 83, 62], m: [90, 62, 30], s: [100, 97, 89] } },
+  { n: 6, L: 3, s: 0.1, dbpm: 0, rates: { b: [94, 86, 71], m: [94, 72, 40], s: [100, 99, 93] } },
   { n: 7, L: 4, s: 0.1, dbpm: 0, rates: { b: [98, 87, 70], m: [98, 73, 46], s: [100, 99, 98] } },
   { n: 8, L: 3, s: 0.25, dbpm: 0, rates: { b: [89, 77, 56], m: [96, 77, 43], s: [100, 95, 91] } },
   { n: 9, L: 4, s: 0.125, dbpm: 0, rates: { b: [91, 62, 31], m: [91, 58, 26], s: [100, 99, 94] } },
@@ -26,18 +26,18 @@ export const CAL = [
   { n: 14, L: 3, s: 0.15, dbpm: 0, rates: { b: [83, 56, 28], m: [87, 51, 17], s: [98, 94, 88] } },
   { n: 15, L: 4, s: 0.1, dbpm: 0, rates: { b: [95, 72, 40], m: [95, 66, 28], s: [100, 98, 93] } },
   { n: 16, L: 4, s: 0.125, dbpm: 0, rates: { b: [90, 70, 43], m: [89, 61, 18], s: [100, 98, 93] } },
-  { n: 17, L: 3, s: 0.25, dbpm: 0, rates: { b: [70, 31, 0], m: [66, 25, 1], s: [99, 92, 50] }, flag: "מושלם 50% מחוץ ל־10–25%" },
-  { n: 18, L: 3, s: 0.2, dbpm: 0, rates: { b: [76, 37, 1], m: [75, 32, 2], s: [99, 90, 47] }, flag: "מושלם 47% מחוץ ל־10–25%" },
-  { n: 19, L: 3, s: 0.175, dbpm: 0, rates: { b: [76, 41, 0], m: [78, 41, 2], s: [100, 89, 44] }, flag: "מושלם 44% מחוץ ל־10–25%" },
+  { n: 17, L: 3, s: 0.175, dbpm: 0, rates: { b: [67, 6, 0], m: [74, 20, 0], s: [98, 79, 19] } },
+  { n: 18, L: 3, s: 0.2, dbpm: 0, rates: { b: [73, 15, 0], m: [84, 31, 1], s: [98, 80, 19] } },
+  { n: 19, L: 3, s: 0.175, dbpm: 0, rates: { b: [76, 41, 0], m: [79, 41, 1], s: [99, 90, 25] } },
   { n: 20, L: 4, s: 0.25, dbpm: 0, rates: { b: [73, 30, 0], m: [82, 32, 0], s: [100, 98, 13] } },
-  { n: 21, L: 3, s: 0.175, dbpm: 0, rates: { b: [73, 11, 0], m: [66, 14, 1], s: [99, 83, 23] }, flag: "מושלם 23% מחוץ ל־5–15%" },
+  { n: 21, L: 3, s: 0.1, dbpm: 0, rates: { b: [68, 1, 0], m: [78, 7, 0], s: [98, 61, 11] } },
   { n: 22, L: 3, s: 0.25, dbpm: 0, rates: { b: [65, 2, 0], m: [67, 3, 0], s: [97, 66, 13] } },
   { n: 23, L: 4, s: 0.25, dbpm: 0, rates: { b: [58, 2, 0], m: [72, 9, 0], s: [100, 80, 6] } },
   { n: 24, L: 5, s: 0.25, dbpm: 0, rates: { b: [54, 3, 0], m: [80, 5, 0], s: [100, 79, 11] } },
 ];
-// the endless night (§2.9.4): the medium bot's median over 200 runs on 30 day seeds = 235 → T0 240 (min 45, max 620).
+// the endless night (§2.9.4): the medium bot's median over 200 runs on 30 day seeds = 163 → T0 160 (min 40, max 691).
 // Copied by hand into the hall's model.js as ENDLESS_TARGETS.shir (spec §1.3).
-export const ENDLESS_TARGETS = [240, 380, 530, 670, 860];
+export const ENDLESS_TARGETS = [160, 260, 350, 450, 580];
 // ── /CAL ──
 
 export const ENDLESS_OPEN = 6;   // (the endless night opens after "רגיל" in level 6)

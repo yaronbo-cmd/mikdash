@@ -34,6 +34,7 @@ export function voices12(X) {
     src.connect(bp); bp.connect(g); g.connect(c.__bhOut || c.destination); src.start(t); src.stop(t + dur + 0.05);
   };
   let hs = null;
+  const hush0 = V.hush;   // ── h151 ── (the hush below called itself: V.hush is this one after the assign — a stack overflow at every act's end) ── /h151 ──
   return Object.assign(V, {
     splash(k = 1) { noise(0.35, 1800, 0.9, 0.06 * k); noise(0.2, 3400, 1.2, 0.03 * k, 0.04); },                 // water on stone
     gold() { noise(0.3, 2200, 1, 0.07); tone(880, 990, 0.25, 0.05, 'sine', 0.02); tone(1320, 1480, 0.3, 0.035, 'sine', 0.1); },   // the hands lit
@@ -52,7 +53,7 @@ export function voices12(X) {
     meet() { tone(660, 520, 0.6, 0.05); tone(825, 650, 0.6, 0.04, 'sine', 0.05); noise(0.5, 1500, 0.8, 0.04); },
     /** a running hiss (0 … 1): the streams while they run */
     hiss(k) { const c = ok(); if (!c) return; try { if (!hs) { if (!NB) noise(0.01, 1000, 1, 0.0001); const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(); src.buffer = NB; src.loop = true; bp.type = 'bandpass'; bp.frequency.value = 1600; bp.Q.value = 0.5; g.gain.value = 0.0001; src.connect(bp); bp.connect(g); g.connect(c.__bhOut || c.destination); src.start(); hs = { g }; } hs.g.gain.setTargetAtTime(0.0001 + 0.03 * Math.max(0, Math.min(1, k)), c.currentTime, 0.08); } catch (e) { /* */ } },
-    hush() { V.hush(); try { if (hs) hs.g.gain.value = 0.0001; } catch (e) { /* */ } },
+    hush() { try { if (hush0) hush0.call(V); } catch (e) { /* */ } try { if (hs) hs.g.gain.value = 0.0001; } catch (e) { /* */ } },
   });
 }
 /** the ground point under a screen point at height y (null off the plane) */

@@ -2,6 +2,7 @@ module.exports = async ({ pg, st, log, wait, unmodal, errs, shot }) => {
   const walk = async (n = 60) => { for (let i = 0; i < n; i++) { await unmodal(); const s = await st(); if (s && s.phase === 'walk' && s.started) return s; await wait(1000); } return await st(); };
   await walk();
   for (let i = 0; i < 3; i++) { const q = await st(); if (q && q.phase === 'act') { await pg.evaluate(() => window.__T.game.h109._end({ stars: 3, q: 1 })); await walk(); } }
+  if (process.env.OLD) log('seedOld', JSON.stringify(await pg.evaluate(() => globalThis.__H151.seedOld())));
   const L = (process.env.STAGES || '1,2,3,4,5').split(',').map(Number);
   for (const n of L) {
     const ok = await pg.evaluate((n) => globalThis.__H151.visit(n), n);

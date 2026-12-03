@@ -97,7 +97,7 @@ import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ──
 import { makePack144 } from './h144/pack4.js';   // ── h144 ── (build 144: the NEW stage 04 "שערי העזרה", the same director) ── /h144 ──
 import { PLAN as PLAN144 } from './h144/plan4.js';   // ── h144 ── ── /h144 ──
 import { makePack04 } from './h113/pack.js';   // ── h113 ── (build 113: stage 04 "שערי העזרה" in the old world, the same director) ── /h113 ──   // ── h112 ── (build 112: stage 03 "הסורג והחיל" in the old world, the same director) ── /h112 ──
-import { seedNew } from './h151/seed.js';
+import { seedNew, seedOld } from './h151/seed.js';
 import { openOlam } from './h151/olam-ui.js';   // ── h151 ── ── /h151 ──
 import { BASE } from './base141/api.js';   // ── h151 ── (the home's slot 'olam') ── /h151 ──   // ── h151 ── (build 151: one world — the new stages 01–04 built by the crews for a later stage's page) ── /h151 ──
 import { makePack02N } from './h146/pack2.js';   // ── h146 ── (build 146: the NEW stage 02 "חומת העזרה", spec docs/specs/shlav-02-he.md v5; ?h146=0 plays the old one) ── /h146 ──
@@ -3377,7 +3377,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { const L = seedNew(G, n); if (L.length) persist(); } catch (e) { console.warn('[h151] seed', e && e.message); }
     restNew();
   }
-  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G, visit: (n) => olamVisit(n), back: () => olamBack(), stages: () => olamStages(), open: () => olamOpen(), done: (n) => ({ 1: h9Done, 2: h11Done, 3: h12Done, 4: h13Done, 5: h20Done })[n](), dir: () => H9 }; } catch (e) { /* (the probes' hands) */ }
+  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G, visit: (n) => olamVisit(n), seedOld: () => seedOld(G, [['h130', (x) => makePack130({}).create(x)], ['h128', (x) => makePack06().create(x)], ['h129', (x) => makePack07({}).create(x)]]), back: () => olamBack(), stages: () => olamStages(), open: () => olamOpen(), done: (n) => ({ 1: h9Done, 2: h11Done, 3: h12Done, 4: h13Done, 5: h20Done })[n](), dir: () => H9 }; } catch (e) { /* (the probes' hands) */ }
   // ── /h151 ──
   // ── b141 ── the shared base (build 141), made once for the new line's stages 0–1 ── /b141 ──
   let B141 = null;

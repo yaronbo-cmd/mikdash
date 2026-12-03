@@ -652,7 +652,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   function repKinds() { const ks = []; for (const m of PLAN) if (!ks.includes(m.k) && PLAN.filter((q) => q.k === m.k).length >= 2) ks.push(m.k); return ks; }
   function repRec(k) {
     const g = G(); const T = g.ramot || (g.ramot = {}); const key = PK.key + ':' + k;
-    if (!T[key]) { let lv = 1; try { const st = (REP.real && REP.real.st) || {}; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || 1; } catch (e) { /* */ } T[key] = { lv: Math.max(1, Math.min(3, lv | 0 || 1)), s3: 0, n: 0 }; }
+    if (!T[key]) { let lv = 1; try { const st = (REP.real && REP.real.st) || {}; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || (REP.real && REP.real.lvOf ? REP.real.lvOf(k) : 0) || 1; } catch (e) { /* */ } T[key] = { lv: Math.max(1, Math.min(3, lv | 0 || 1)), s3: 0, n: 0 }; }
     return T[key];
   }
   function repPlan(k) { const lv = repRec(k).lv; const L = PLAN.filter((m) => m.k === k); return L.find((m) => (m.lv | 0) === lv) || L[L.length - 1] || null; }

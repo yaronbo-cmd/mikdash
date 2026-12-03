@@ -62,3 +62,14 @@ export function seedNew(G, upTo) {
   for (const [n, f] of want) if (n < upTo) { try { const before = JSON.stringify(G['h' + ({ 1: 139, 2: 146, 3: 145, 4: 144 })[n]] || null); const ok = f(G); if (ok || before !== JSON.stringify(G['h' + ({ 1: 139, 2: 146, 3: 145, 4: 144 })[n]] || null)) L.push([n, !!ok]); } catch (e) { L.push([n, false, e && e.message]); } }
   return L;
 }
+/** (probes) stages 05–07 finished by their own models, as a real save would have them — for the return-visit robots on a stage page */
+export function seedOld(G, list) {
+  const out = [];
+  for (const [key, create] of list) {
+    if (G[key]) { out.push([key, 'kept']); continue; }
+    const M = create(null); if (M.st && 'intro' in M.st) M.st.intro = 1;
+    for (let i = 0; i < 800 && !M.finished(); i++) { const L = M.open ? M.open() : []; const m0 = (M.mission && M.mission()) || L[0] || (M.next && M.next()); if (!m0) break; if (M.pick) M.pick(m0.id); M.done({ stars: 3, q: 1, pts: 40, out: {} }); }
+    if (M.st) M.st.cur = null; G[key] = M.st; out.push([key, M.finished()]);
+  }
+  return out;
+}

@@ -65,12 +65,12 @@ export const POOL = Object.freeze({
   // ── u148 ── the wave-3 games (gal-3 §1.4), after the bands check of tools/p148-daily-check.mjs
   shir: [
     [t(2, 'ok'), t(4, 'ok'), t(6, 'ok'), t(3, 'ok'), t(8, 'ok')],
-    [t(11, 'good'), t(9, 'good'), t(17, 'ok'), t(19, 'good'), t(21, 'ok')],
+    [t(11, 'good'), t(9, 'good'), t(22, 'ok'), t(19, 'good'), t(14, 'good')],
     [t(10, 'perfect'), t(23, 'good'), t(20, 'good'), t(13, 'perfect'), t(16, 'perfect')],
   ],
   regel: [
     [t(1, 'ok'), t(3, 'ok'), t(5, 'ok'), t(2, 'ok'), t(7, 'ok')],
-    [t(19, 'good'), t(21, 'good'), t(24, 'ok'), t(22, 'good'), t(23, 'ok')],
+    [t(19, 'good'), t(21, 'good'), t(20, 'good'), t(22, 'good'), t(23, 'ok')],
     [t(9, 'perfect'), t(16, 'perfect'), t(17, 'perfect'), t(12, 'perfect'), t(18, 'perfect')],
   ],
   shayara: [
@@ -143,6 +143,9 @@ export const REPLACED = Object.freeze([
   { game: 'shayara', tier: 2, index: 2, from: [20, 'good'], to: [23, 'perfect'], rate: [0.37, 0.20] },
   { game: 'shayara', tier: 2, index: 3, from: [9, 'perfect'], to: [14, 'perfect'], rate: [0.38, 0.23] },
   { game: 'shayara', tier: 2, index: 4, from: [10, 'perfect'], to: [20, 'perfect'], rate: [0.42, 0.13] },
+  { game: 'shir', tier: 1, index: 2, from: [17, 'ok'], to: [22, 'ok'], rate: [0.74, 0.67] },
+  { game: 'shir', tier: 1, index: 4, from: [21, 'ok'], to: [14, 'good'], rate: [0.78, 0.51] },
+  { game: 'regel', tier: 1, index: 2, from: [24, 'ok'], to: [20, 'good'], rate: [0.71, 0.50] },
 ]);
 
 /* ── dates ── */

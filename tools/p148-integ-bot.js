@@ -143,5 +143,11 @@ window.__SYB = {
   },
   stop() { if (syLoop) syLoop.stop = true; },
   /** ── r2 stills ── what the play screen rings this frame: the green prey ring (and its beam: far, > 9) and the red danger ring */
-  focus() { const h = hostOf('__shayara'); if (!h) return null; const W = h.__shayara.W, f = focusOf(W); const d = f.prey ? Math.hypot(f.prey.x - W.me.x, f.prey.y - W.me.y) : 0; return { prey: !!f.prey && f.prey.id !== (W.chain && W.chain.mark), danger: !!f.danger, beam: d > 9, d: Math.round(d * 10) / 10 }; },
+  focus() {
+    const h = hostOf('__shayara'); if (!h) return null; const z = h.__shayara, W = z.W, f = focusOf(W), lay = z.layout(), Wd = lay.Wd, Hd = lay.Hd;
+    const on = (c, m) => { if (!c) return false; const p = z.toScreen(c.x, c.y); return p.x > Wd * m && p.x < Wd * (1 - m) && p.y > Hd * (m + 0.1) && p.y < Hd * (1 - m); };
+    const prey = !!f.prey && f.prey.id !== (W.chain && W.chain.mark), d = f.prey ? Math.hypot(f.prey.x - W.me.x, f.prey.y - W.me.y) : 0;
+    let edge = false; if (f.prey) { const p = z.toScreen(f.prey.x, f.prey.y); edge = p.x < Wd * 0.12 || p.x > Wd * 0.88 || p.y < Hd * 0.15 || p.y > Hd * 0.85; }
+    return { prey, danger: !!f.danger, beam: prey && (edge || d > 9), preyOn: prey && on(f.prey, 0.03), dangerOn: on(f.danger, 0.08), d: Math.round(d * 10) / 10 };
+  },
 };

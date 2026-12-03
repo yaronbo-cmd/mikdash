@@ -23,8 +23,9 @@ module.exports = async (o) => {
   let best = null;
   for (let i = 0; i < 900; i++) {
     const f = await pg.evaluate(() => window.__SYB.focus());
-    if (f && f.prey && f.danger && f.beam) { best = f; await shot(`stills-shayara${N}-green-beam-and-red-ring`); break; }
-    if (f && f.prey && f.danger && !best) { best = f; await shot(`stills-shayara${N}-green-and-red-ring`); }
+    // both rings in the frame (the red one well inside it); the beam too when it can be had
+    if (f && f.prey && f.danger && f.dangerOn && f.beam) { best = f; await shot(`stills-shayara${N}-green-beam-and-red-ring`); break; }
+    if (f && f.prey && f.danger && f.dangerOn && f.preyOn && !best) { best = f; await shot(`stills-shayara${N}-green-and-red-ring`); }
     const s = await pg.evaluate(() => window.__SYB.st());
     if (!s || s.over || s.wover) break;
     await wait(120);

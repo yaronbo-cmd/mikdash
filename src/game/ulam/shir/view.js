@@ -150,6 +150,8 @@ export function playShir(o) {
     // ── feedback
     function banner(text, op = {}) { banners.push({ text, t0: now() + (op.delay || 0), dur: op.dur || 1400, size: op.size || 30, y: op.y != null ? op.y : 0.33, col: op.col || GOLD }); }
     const laneCx = (l) => Lo.x[l] + Lo.w / 2;
+    const midW = () => Lo.x[2] - Lo.x[1] - Lo.w;                          // the width of the middle stand, between lanes 1 and 2
+    const topBand = () => 4 + 52 + 10 + 18;                               // under the board (52 px) and its strings (§2.2)
     function burst(x, y, nP, cols, op = {}) {
       for (let k = 0; k < (REDUCED ? Math.min(5, nP) : nP); k++) {
         const a = op.dir != null ? op.dir + (Math.random() - 0.5) * (op.spread || 2) : Math.random() * TAU, v = (op.v || 3) * (0.4 + Math.random());
@@ -159,7 +161,7 @@ export function playShir(o) {
     function onEvent(e) {
       if (e.k === 'hit') {
         const nn = chart.notes[e.i], x = laneCx(nn.lane);
-        if (A && clock === 'audio') A.note(nn.midi);
+        if (A && clock === 'audio') A.note(nn.midi, undefined, 1, nn.lane);   // (each lane its own instrument)
         burst(x, Lo.yHit, e.q === 'c' ? 16 : 10, GOLD, { v: e.q === 'c' ? 4 : 3, size: 3 });
         padLit[nn.lane] = now(); for (let k = words.length - 1; k >= 0; k--) if (words[k].lane === nn.lane) words.splice(k, 1); words.push({ text: Q_HE[e.q], lane: nn.lane, t0: now(), q: e.q });
         combo = e.combo; comboPop = now();
@@ -445,11 +447,15 @@ export function playShir(o) {
       // banners
       for (let i = banners.length - 1; i >= 0; i--) {
         const b = banners[i], k = (T - b.t0) / b.dur; if (k < 0) continue; if (k >= 1) { banners.splice(i, 1); continue; }
-        const sc = k < 0.15 ? 0.6 + (k / 0.15) * 0.45 : k < 0.25 ? 1.05 - ((k - 0.15) / 0.1) * 0.05 : 1;
-        g.save(); g.globalAlpha = k > 0.8 ? (1 - k) / 0.2 : 1; g.translate(Wd / 2, Hd * b.y); g.scale(sc, sc);
-        g.font = `900 ${b.size}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-        g.lineWidth = 6; g.strokeStyle = '#2A1404'; g.strokeText(b.text, 0, 0);
-        g.fillStyle = lin(g, 0, -b.size / 2, 0, b.size / 2, [[0, b.col[0]], [0.5, b.col[1]], [1, b.col[2]]]); g.fillText(b.text, 0, 0); g.restore();
+        // during play a banner is small and lives in the top band of the middle stand, between the lanes (never over a lane)
+        const inPlay = phase === 'play', size = inPlay ? Math.min(b.size, 18) : b.size;
+        let sc = k < 0.15 ? 0.6 + (k / 0.15) * 0.45 : k < 0.25 ? 1.05 - ((k - 0.15) / 0.1) * 0.05 : 1;
+        g.save(); g.font = `900 ${size}px ${SERIF}`;
+        if (inPlay) sc *= Math.min(1, (midW() - 12) / Math.max(1, g.measureText(b.text).width + 8));
+        g.globalAlpha = k > 0.8 ? (1 - k) / 0.2 : 1; g.translate(Wd / 2, inPlay ? topBand() + 26 : Hd * b.y); g.scale(sc, sc);
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+        g.lineWidth = inPlay ? 4 : 6; g.strokeStyle = '#2A1404'; g.strokeText(b.text, 0, 0);
+        g.fillStyle = lin(g, 0, -size / 2, 0, size / 2, [[0, b.col[0]], [0.5, b.col[1]], [1, b.col[2]]]); g.fillText(b.text, 0, 0); g.restore();
       }
       if (finale) drawFinale(T);
       if (phase === 'calib' && cal) drawCalib();
@@ -567,13 +573,15 @@ export function playShir(o) {
         }
       }
       // the streak, big, over the stand
-      // the streak: ONE label; every 25 it pops for 0.9 s as "רצף N!" (bigger, gold), then goes back to "רצף N"
+      // the streak: ONE small label in the top band, under the strings, between the lanes. A hit gives it a small pop; every 25 it
+      // flashes gold with a glow for 0.9 s ("רצף N!"). Nothing of it ever reaches a lane.
       if (combo >= 3 && phase === 'play') {
         const k = Math.max(0, 1 - (T - comboPop) / 160), mk = T - mileT < 900 ? Math.max(0, 1 - (T - mileT) / 900) : 0, txt = mk > 0 ? `רצף ${combo}!` : `רצף ${combo}`;
-        const sc = 1 + 0.12 * k + 0.3 * mk;
-        g.save(); g.translate(Wd / 2, Hd * 0.5); g.scale(sc, sc); g.globalAlpha = mk > 0 ? 1 : 0.85;
-        g.font = `900 ${Math.max(24, Math.min(36, Hd * 0.09))}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-        g.lineWidth = 6; g.strokeStyle = 'rgba(30,14,4,0.8)'; g.strokeText(txt, 0, 0); g.fillStyle = mk > 0 ? '#FFD23A' : '#FFE9A8'; g.fillText(txt, 0, 0); g.restore();
+        g.save(); g.font = `900 17px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+        const fit = Math.min(1, (midW() - 12) / Math.max(1, g.measureText(txt).width * 1.2 + 8)), sc = fit * (1 + 0.08 * k + 0.2 * mk);
+        g.translate(Wd / 2, topBand()); g.scale(sc, sc); g.globalAlpha = mk > 0 ? 1 : 0.9;
+        if (mk > 0) { g.shadowColor = '#FFC83A'; g.shadowBlur = 14 * mk; }
+        g.lineWidth = 4; g.strokeStyle = 'rgba(30,14,4,0.85)'; g.strokeText(txt, 0, 0); g.fillStyle = mk > 0 ? '#FFD23A' : '#FFE9A8'; g.fillText(txt, 0, 0); g.restore();
       }
       // the stars flying to the board
       for (let i = stars.length - 1; i >= 0; i--) {
@@ -671,7 +679,7 @@ export function listenPage({ root, songs, cals = [], onClose = () => {} }) {
     const i = +b.getAttribute('data-s'), k = +b.getAttribute('data-k'), S = songs[i], ch = buildChart(S, cals[i] || { s: 0.15, L: 3 });
     const from = k ? ch.verses[k - 1].start : 0, to = k ? ch.verses[k - 1].end : ch.end, at = A.ctx.currentTime + 0.25 - from;
     for (const ev of accompEvents(ch, from, to)) A.acc(ev, ev.t + at);
-    for (const nn of ch.notes) if (nn.t >= from && nn.t < to) A.note(nn.midi, nn.t + at, 0.9);
+    for (const nn of ch.notes) if (nn.t >= from && nn.t < to) A.note(nn.midi, nn.t + at, 0.9, nn.lane);
     on = b; b.classList.add('on');
   });
   function destroy() { stop(); if (A) A.close(); A = null; try { root.removeChild(wrap); } catch (e) { /* gone */ } }

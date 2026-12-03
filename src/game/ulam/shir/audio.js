@@ -1,12 +1,14 @@
 /* ── u148 ── shir/audio.js — the sound of "שיר הלויים" (spec gal-3 §2.5, §2.6, §2.12.ג). No audio file: every sound is synthesized.
- *   bankJobs(seed)            → ~30 jobs, each renders one sound (plain Float32Arrays at 22,050 Hz; pure, runs in Node): the kinnor
- *                               (Karplus–Strong, every 3 semitones, repitched), the nevel, the tof (dum, tak, ghost), the clap, the
- *                               tziltzal, the chalil and the snapped string. The view renders one a frame (§2.12.ז.11).
+ *   bankJobs(seed)            → ~55 jobs, each renders one sound (plain Float32Arrays at 22,050 Hz; pure, runs in Node): the four
+ *                               melody voices (review round 2: each lane taps its own instrument — kinor bowed, nevel plucked an
+ *                               octave down, chalil breathy, tziltzal a short metallic bell an octave up; voiceOf(lane, midi)), the
+ *                               low nevel of the accompaniment, the tof (dum, tak, ghost), the clap, the cymbal and the snapped
+ *                               string. The view renders one a frame (§2.12.ז.11).
  *   renderAll(seed)           → every sound at once (the test: < 250 ms in Node, §6.1.11)
  *   accompEvents(chart, a, b) → the accompaniment between song times a and b (pure): verse 1 the nevel on the chord's root every half
  *                               bar and the tof; verse 2 + a second nevel in eighths and claps on 2 and 4; verse 3 the same (the
  *                               melody's variation is in the tiles); the tziltzal once at the start (Arakhin 2:5); the chalil in
- *                               songs 21–24 (Arakhin 2:3). The kinnor plays the melody only when the child taps.
+ *                               songs 21–24 (Arakhin 2:3). The melody sounds only when the child taps, in the lane's voice.
  *   makeAudio(o)              → the live engine on its own AudioContext ({ latencyHint:'interactive' }, made in the tap on "נגן",
  *                               closed on the way out): prepare(), note(), play(), stopAll(), suspend(), resume(), close()
  *   mixOffline(chart, a, b, bank) → the same output chain in plain arrays (the peak test of §2.13.9)
@@ -84,21 +86,49 @@ function cymbal(r, sr) {   // the tziltzal (0.9 s here)
   }
   return norm(out);
 }
-// ── u148 ── ours: a clap (two noise bursts through a band), the chalil (a breathy reed: odd partials, vibrato, breath noise) and a
-// string let go (a falling pluck with a buzz)
+// ── u148 ── ours: a clap (two noise bursts through a band) and a string let go (a falling pluck with a buzz)
 function clap(r, sr) {
   const n = Math.floor(sr * 0.25), out = new Float32Array(n), R = reson(sr, 1400, 900);
   for (let i = 0; i < n; i++) { const t = i / sr, e = Math.exp(-t / 0.012) + 0.7 * Math.exp(-Math.max(0, t - 0.011) / 0.012) * (t > 0.011) + 0.5 * Math.exp(-Math.max(0, t - 0.022) / 0.05) * (t > 0.022); out[i] = rstep(R, r() * 2 - 1) * e; }
   return norm(out);
 }
-function chalil(r, sr, midi) {
-  const n = Math.floor(sr * 0.9), out = new Float32Array(n), f = mtof(midi);
+// ── review round 2: the four melody voices, one for each lane's instrument, told apart by ear even on a phone speaker:
+//   kinor   bowed: a saw-like tone (harmonics 1/k), 45 ms swell, vibrato, a held sustain           — the written register
+//   nevel   plucked: Karplus–Strong with a long ring (t60 4.5 s, 1.2 s kept)                     — an octave down
+//   chalil  breathy: a near-sine, slow 110 ms attack, strong breath noise                        — the written register
+//   tziltzal metallic: bell partials (1, 2.76, 5.40, 8.93) and a bright click, short (0.35 s)     — an octave up
+function bowed(r, sr, midi) {
+  const n = Math.floor(sr * 0.9), out = new Float32Array(n), f = mtof(midi), K = Math.max(1, Math.min(10, Math.floor(5000 / f)));
   let ph = 0, lp = 0;
   for (let i = 0; i < n; i++) {
-    const t = i / sr, env = Math.min(1, t / 0.06) * (t > 0.75 ? Math.max(0, (0.9 - t) / 0.15) : 1);
-    ph += (2 * Math.PI * f * (1 + 0.004 * Math.sin(2 * Math.PI * 5.2 * t) * Math.min(1, t / 0.3))) / sr;
-    lp += ((r() * 2 - 1) - lp) * 0.3;
-    out[i] = env * (Math.sin(ph) + 0.22 * Math.sin(2 * ph) + 0.09 * Math.sin(3 * ph) + 0.035 * Math.sin(4 * ph) + lp * 0.12);
+    const t = i / sr, env = Math.min(1, t / 0.045) * (t > 0.7 ? Math.max(0, (0.9 - t) / 0.2) : 1) * (0.92 + 0.08 * Math.sin(2 * Math.PI * 3 * t));
+    ph += (2 * Math.PI * f * (1 + 0.006 * Math.sin(2 * Math.PI * 5.6 * t) * Math.min(1, t / 0.15))) / sr;
+    let v = 0; for (let k = 1; k <= K; k++) v += Math.sin(k * ph) / k;
+    lp += ((r() * 2 - 1) - lp) * 0.5;
+    out[i] = env * (v + lp * 0.04 * Math.exp(-t / 0.05));
+  }
+  return norm(out);
+}
+function breath(r, sr, midi) {
+  const n = Math.floor(sr * 0.9), out = new Float32Array(n), f = mtof(midi);
+  let ph = 0, lp = 0, bp = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, env = Math.min(1, t / 0.11) * (t > 0.72 ? Math.max(0, (0.9 - t) / 0.18) : 1);
+    ph += (2 * Math.PI * f * (1 + 0.005 * Math.sin(2 * Math.PI * 4.8 * t) * Math.min(1, t / 0.3))) / sr;
+    lp += ((r() * 2 - 1) - lp) * 0.35; bp += (lp - bp) * 0.2;
+    out[i] = env * (Math.sin(ph) + 0.08 * Math.sin(2 * ph) + (lp - bp) * 0.55 * (0.6 + 0.4 * Math.sin(ph)));
+  }
+  return norm(out);
+}
+function bell(r, sr, midi) {
+  const n = Math.floor(sr * 0.35), out = new Float32Array(n), f = mtof(midi), P = [[1, 1, 0.16], [2.76, 0.6, 0.08], [5.4, 0.42, 0.05], [8.93, 0.3, 0.03]];
+  const ph = P.map(() => r() * 6.283);
+  let hp = 0, last = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, nz = r() * 2 - 1; hp = 0.7 * (hp + nz - last); last = nz;
+    let v = hp * 0.5 * Math.exp(-t / 0.006);
+    for (let k = 0; k < P.length; k++) if (f * P[k][0] < sr / 2.2) v += P[k][1] * Math.sin(ph[k] + 2 * Math.PI * f * P[k][0] * t) * Math.exp(-t / P[k][2]);
+    out[i] = v * (1 - Math.exp(-t / 0.0007));
   }
   return norm(out);
 }
@@ -108,10 +138,16 @@ function snap(r, sr) {
   return norm(k);
 }
 
-export const KIN = [], NEV = [], CHAL = [];
+export const KIN = [], NEV = [], CHAL = [], NVL = [], ZIL = [];
 for (let m = 55; m <= 91; m += 3) KIN.push(m);
 for (let m = 34; m <= 62; m += 4) NEV.push(m);
-for (let m = 62; m <= 86; m += 6) CHAL.push(m);
+for (let m = 55; m <= 91; m += 4) CHAL.push(m);
+for (let m = 43; m <= 79; m += 4) NVL.push(m);
+for (let m = 67; m <= 103; m += 6) ZIL.push(m);
+/** the voice of each lane (0 kinor, 1 nevel, 2 chalil, 3 tziltzal): its bank, the samples' key and its octave */
+export const VOICES = [{ bank: KIN, key: 'kin', tr: 0 }, { bank: NVL, key: 'nvl', tr: -12 }, { bank: CHAL, key: 'chal', tr: 0 }, { bank: ZIL, key: 'zil', tr: 12 }];
+/** a melody note in a lane's voice → { key, rate } */
+export function voiceOf(lane, midi) { const V = VOICES[lane] || VOICES[0], q = nearest(V.bank, midi + V.tr); return { key: V.key + '.' + q.m, rate: q.rate }; }
 /** the jobs: one sound each (the order: the click of the calibration first) */
 export function bankJobs(seed = 0x5148) {
   const r = rng(seed);
@@ -119,9 +155,11 @@ export function bankJobs(seed = 0x5148) {
     ['tof.T', () => drum(r, SR, 'T')], ['tof.D', () => drum(r, SR, 'D')], ['tof.g', () => drum(r, SR, 'g')], ['clap', () => clap(r, SR)],
     ['cym', () => cymbal(r, SR)], ['snap', () => snap(r, SR)],
   ];
-  for (const m of KIN) J.push(['kin.' + m, () => ks(r, SR, m, 0.9, 0.55, 0.23, 1.3).a]);
+  for (const m of KIN) J.push(['kin.' + m, () => bowed(r, SR, m)]);
   for (const m of NEV) J.push(['nev.' + m, () => ks(r, SR, m, 0.9, 0.3, 0.18, 2.2).a]);
-  for (const m of CHAL) J.push(['chal.' + m, () => chalil(r, SR, m)]);
+  for (const m of CHAL) J.push(['chal.' + m, () => breath(r, SR, m)]);
+  for (const m of NVL) J.push(['nvl.' + m, () => ks(r, SR, m, 1.2, 0.3, 0.2, 4.5).a]);
+  for (const m of ZIL) J.push(['zil.' + m, () => bell(r, SR, m)]);
   return J;
 }
 export function renderAll(seed) { const out = {}; for (const [k, f] of bankJobs(seed)) out[k] = f(); return out; }
@@ -185,7 +223,7 @@ export function mixOffline(chart, a, b, bank, o = {}) {
   }
   for (const t of chart.notes) {
     if (t.t < a || t.t >= b) continue;
-    const q = nearest(KIN, t.midi); add(bank['kin.' + q.m], t.t, 1, VOL.mel, q.rate);
+    const q = voiceOf(t.lane, t.midi); add(bank[q.key], t.t, 1, VOL.mel, q.rate);
     if (o.fx !== false) add(bank.snap, t.t, 0.6, VOL.fx);
   }
   const thr = Math.pow(10, LIMIT.threshold / 20), ga = Math.exp(-1 / (LIMIT.attack * SR)), gr = Math.exp(-1 / (LIMIT.release * SR));
@@ -241,7 +279,7 @@ export function makeAudio(o = {}) {
       return rec;
     },
     /** a melody note now (the tap), its own pitch, never quantized */
-    note(midi, when = ctx.currentTime, v = 1) { const n = nearest(KIN, midi); return A.play('kin.' + n.m, when, { rate: n.rate, v, bus: 'mel' }); },
+    note(midi, when = ctx.currentTime, v = 1, lane = 0) { const q = voiceOf(lane, midi); return A.play(q.key, when, { rate: q.rate, v, bus: 'mel' }); },
     /** an accompaniment event at an audio time */
     acc(e, when) {
       if (e.k === 'nev') { const n = nearest(NEV, e.midi); return A.play('nev.' + n.m, when, { rate: n.rate, v: e.v, bus: 'nev' }); }

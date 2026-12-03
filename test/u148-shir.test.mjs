@@ -6,7 +6,7 @@ import * as M from '../src/game/ulam/shir/model.js';
 import { SONGS } from '../src/game/ulam/shir/songs.js';
 import { LEVELS, CAL, ENDLESS_TARGETS, calOf, cardsFor, endlessGrade, endlessBars } from '../src/game/ulam/shir/levels.js';
 import { botTaps, playLevel, PROFILES, missP } from '../src/game/ulam/shir/bot.js';
-import { renderAll, bankJobs, accompEvents, mixOffline, clipCurve, LIMIT } from '../src/game/ulam/shir/audio.js';
+import { renderAll, bankJobs, accompEvents, mixOffline, clipCurve, LIMIT, voiceOf, SR } from '../src/game/ulam/shir/audio.js';
 import { SHIR } from '../src/game/ulam/shir/index.js';
 
 const { W1, W2, W3, WE, TREMOR } = M;
@@ -304,11 +304,11 @@ test('(10) CAL: L in [2, 5], s from the list, the rates kept for the three profi
 });
 
 // ── (11) the sounds
-test('(11) the sounds are made in Node in under 250 ms (about 30 of 0.9 s at 22,050 Hz), and the accompaniment grows with the verses', () => {
+test('(11) the sounds are made in Node in under 250 ms (about 55 of ≤ 1.2 s at 22,050 Hz), and the accompaniment grows with the verses', () => {
   renderAll(1);   // (warm the JIT once)
   const t0 = performance.now(), all = renderAll(0x5148), ms = performance.now() - t0;
   const n = Object.keys(all).length;
-  assert.ok(n >= 25 && n <= 36, `${n} sounds`); assert.equal(bankJobs().length, n);
+  assert.ok(n >= 40 && n <= 64, `${n} sounds`); assert.equal(bankJobs().length, n);
   assert.ok(ms < 250, `${ms.toFixed(0)} ms`);
   for (const a of Object.values(all)) assert.ok(a.length > 1000 && a.every((x) => Number.isFinite(x) && Math.abs(x) <= 1.0001));
   const ch = M.buildChart(SONGS[20], calOf(LEVELS[20])), v = ch.verses;
@@ -358,6 +358,23 @@ test('§2.13.9: 8 dense bars with every layer through the output chain (limiter,
     assert.ok(peak(out) <= 0.89 + 1e-6, `song ${id}: peak ${peak(out)}`);
     assert.ok(out.every(Number.isFinite) && pre.every(Number.isFinite));
   }
+});
+test('review r2: the four lanes sound four different instruments (attack, length, register): kinor bowed, nevel plucked low, chalil breathy, tziltzal short and high', () => {
+  const bank = renderAll(0x5148), W = 220;
+  const feat = (l) => {
+    const q = voiceOf(l, 67), x = bank[q.key], env = [];
+    for (let i = 0; i + W <= x.length; i += W) { let s = 0; for (let j = 0; j < W; j++) s += x[i + j] * x[i + j]; env.push(Math.sqrt(s / W)); }
+    const pk = Math.max(...env), ip = env.indexOf(pk);
+    let dec = env.length; for (let i = ip; i < env.length; i++) if (env[i] < 0.2 * pk) { dec = i; break; }
+    return { key: q.key, attack: (env.findIndex((e) => e >= 0.5 * pk) * W) / SR, decay: (dec * W) / SR, len: x.length / SR };
+  };
+  const [kin, nvl, chal, zil] = [0, 1, 2, 3].map(feat);
+  assert.deepEqual([kin.key, nvl.key, chal.key, zil.key].map((k) => k.split('.')[0]), ['kin', 'nvl', 'chal', 'zil']);
+  assert.equal(+nvl.key.split('.')[1], 55); assert.equal(+zil.key.split('.')[1], 79);      // the nevel an octave down, the tziltzal up
+  assert.ok(kin.attack >= 0.01 && chal.attack >= 2 * kin.attack, `swells ${kin.attack} ${chal.attack}`);
+  assert.ok(nvl.attack < 0.01 && zil.attack < 0.01, 'the plucked and the struck start at once');
+  assert.ok(kin.decay > 0.6 && chal.decay > 0.6, 'the bowed and the blown are held');
+  assert.ok(zil.len <= 0.4 && zil.decay < 0.3 && nvl.decay > 1.5 * zil.decay && nvl.len >= 1.0, `nevel ${nvl.decay}/${nvl.len}, tziltzal ${zil.decay}/${zil.len}`);
 });
 test('§2.13.4: the bot\'s miss chance stacks its additions and stays in 0…1', () => {
   assert.deepEqual(PROFILES.beginner.sigma, [0.045, 0.035]);

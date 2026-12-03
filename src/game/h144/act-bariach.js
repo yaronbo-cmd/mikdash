@@ -51,7 +51,7 @@ export const BARIACH_ACT = {
         if (p === 'soot') { if (!M.plate && near(f, housePt(A), 48)) { M.plateIn(); A.snd('stone'); return 'tap'; } if (M.plate && near(f, housePt(A), 48)) { M.pressPlate(); A.snd('thud'); return 'tap'; } return null; }
         if (p === 'key' || (p === 'trial' && !A.has('key'))) {
           // (a hole touched in the trial takes that peg out again: back to the key's board; the tray only while the board is open)
-          for (let i = 0; i < M.n; i++) if (near(f, holePt(A, i), 26)) { if (p === 'key' && i === hole && M.pegs[i] != null && !M.set[i]) { M.setPeg(i); A.snd('wedge'); const nx = M.set.findIndex((s, k) => !s && M.pegs[k] == null); if (nx >= 0) hole = nx; return 'tap'; } hole = i; if (p === 'trial') M.place(i, M.pegs[i]); A.snd('tap'); return 'tap'; }
+          for (let i = 0; i < M.n; i++) if (near(f, holePt(A, i), 30)) { if (p === 'key' && i === hole && M.pegs[i] != null && !M.set[i]) { M.setPeg(i); A.snd('wedge'); const nx = M.set.findIndex((s, k) => !s && M.pegs[k] == null); if (nx >= 0) hole = nx; return 'tap'; } hole = i; if (p === 'trial') M.place(i, M.pegs[i]); A.snd('tap'); return 'tap'; }
           if (p === 'key') for (const L of LENS) if (near(f, lenPt(A, L), 16)) { M.place(hole, L); A.snd('wood'); return 'tap'; }
           if (p === 'trial') {
             if (A.lv === 3 && near(f, housePt(A), 48)) { M.wtry(); A.snd('tap'); return 'tap'; }
@@ -83,6 +83,7 @@ export const BARIACH_ACT = {
       },
       frame(dt, A) {
         if (!M) return;
+        if (flagT > 0) flagT -= dt;
         for (const e of A.drain(M)) onEvent(e, A);
         // the leaves: shut, a finger open where ajar; opened at the end
         const op = M.part === 'open' ? M.seq : M.done && A.lv !== 3 ? 5 : 0;
@@ -136,8 +137,12 @@ export const BARIACH_ACT = {
       return rightBtn(A);
     }
     const seqPt = (A, w) => { const i = Object.keys(SQ_LBL).indexOf(w), n = 6; return { x: A.W / 2 + (i - (n - 1) / 2) * Math.min(96, A.W / 7), y: A.H - 70 }; };
+    let flag = null, flagT = 0;
     function onEvent(e, A) {
       const k = e.k;
+      if (k === 'keyLong' && e.which) { flag = e.which; flagT = 2.5; try { X.shake(0.1, 0.15); } catch (er) { /* */ } }
+      if (k === 'stillLocked' && e.short) { flag = e.short; flagT = 2.5; }
+      if (k === 'clicks' && e.out) { A.buzz(30); try { X.hit(A.at(), 'good', { text: '' }); } catch (er) { /* */ } }
       if (k === 'boxSet') { if (e.pts < 20) A.hint = 'הפתח לא נראה כולו: הנגר יעבור בחיכוך'; }
       else if (k === 'onBracket') A.snd('wood');
       else if (k === 'stammer') { A.snd('thud'); A.hint = 'הנגר נעצר: הכנף פתוחה כאצבע. לוחצים על שפתה'; }
@@ -178,11 +183,12 @@ export const BARIACH_ACT = {
       const R = rightBtn(A);
       loupe(A, P.x, P.y, P.R, (g) => {
         g.fillStyle = '#CDBE98'; g.fillRect(-P.R, -P.R, 2 * P.R, 2 * P.R);
-        const n = M.n, w = 30, x0 = -(n - 1) * w / 2, u = 9;   // (9 dp per finger)
+        const n = M.n, w = 32, x0 = -(n - 1) * w / 2, u = 9;   // (9 dp per finger)
+        const bad = flagT > 0 ? flag : null;   // (round 1: which peg was wrong, seen on the peg itself: long red over the line, short red under it)
         for (let i = 0; i < n; i++) {
           const x = x0 + i * w;
-          if (M.marks || A.lv === 3) { g.fillStyle = '#1E1A16'; g.fillRect(x - 10, 50 - M.sh[i] * u, 20, 3); }   // the soot line of each shoulder
-          const L = M.pegs[i]; if (L != null) { g.fillStyle = M.set[i] ? '#8A5A2E' : '#C8955A'; g.fillRect(x - 5, 50 - L * u - (M.key.lift || 0) * u, 10, L * u); }
+          if (M.marks || A.lv === 3) { g.fillStyle = '#1E1A16'; g.fillRect(x - 13, 50 - M.sh[i] * u - 1, 26, 5); }   // the soot line of each shoulder
+          const L = M.pegs[i]; if (L != null) { const wrong = bad && bad[i]; g.fillStyle = wrong ? '#D8452A' : M.set[i] ? '#8A5A2E' : '#C8955A'; g.fillRect(x - 6, 50 - L * u - (M.key.lift || 0) * u, 12, L * u); if (M.part === 'trial' || wrong) { const top = 50 - L * u - (M.key.lift || 0) * u; g.fillStyle = wrong ? '#FF8A6A' : '#D9B25A'; g.fillRect(x - 6, top - 16, 12, 14); } }   // (the brass pin riding on the peg)
           if (i === hole) { g.strokeStyle = '#FFD24A'; g.lineWidth = 2; g.strokeRect(x - 12, -P.R + 4, 24, 2 * P.R - 8); }
         }
         g.fillStyle = '#7C5230'; g.fillRect(-P.R, 50 - (M.key.lift || 0) * u, 2 * P.R, 10);   // the key's board

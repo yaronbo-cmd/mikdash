@@ -113,7 +113,7 @@ export const KANAF_ACT = {
       frame(dt, A) {
         if (!M) return;
         if (A.lv === 3) return frameFloor(dt, A);
-        if (testT > 0) { testT -= dt; lift = Math.sin(Math.min(1, (1.3 - testT) / 1.3) * Math.PI) * 0.05; }
+        if (testT > 0) { testT -= dt; lift = Math.sin(Math.min(1, (1.3 - testT) / 1.3) * Math.PI) * 0.12; }   // (round 1: the lift is the moment: the leaf tips up on the lever, seen)
         for (const e of A.drain(M)) onEvent(e, A);
         // the leaves: what is in is wood, the plank in work moves with the hands, the rest is the gold blueprint
         for (let i = 0; i < 2; i++) {
@@ -165,20 +165,22 @@ export const KANAF_ACT = {
     };
     let A0 = null;
     const b0 = def.build; def.build = (A) => { A0 = A; b0(A); };
+    /** (round 1 of the review: the loupe hid the gate) a smaller loupe, on the side away from the part being worked */
+    function lpK(A, at) { const P = loupeAt(A, at && at.x > A.W / 2 ? -1 : 1); return { x: P.x, y: P.y, R: Math.round(P.R * 0.82) }; }
     function trayPt(A, t) { const L = leftBtn(A); return { x: L.x - 40 + TRAY.indexOf(t) * 52, y: L.y + 10 }; }
     function drawTray(A) { for (const t of TRAY) { const p = trayPt(A, t); A.disc(p.x, p.y, 24, 'rgba(30,20,10,.6)', 'rgba(255,235,190,.7)', 2); A.disc(p.x, p.y, t * 1.3, '#8A5A2E', '#3A2410', 2); } }
     function onEvent(e, A) {
       const k = e.k;
       if (k === 'tenon') { A.snd('tap'); A.buzz(10); }
-      else if (k === 'seated') { A.snd('wood'); A.buzz(25); try { const p = A.at(); X.dust(p.x, p.y, p.z, 6, 2); } catch (er) { /* */ } A.hint = 'לאורך התפר, בתנועה אחת'; }
+      else if (k === 'seated') { A.snd('wood'); A.buzz(35); try { const p = A.at(); X.dust(p.x, p.y, p.z, 8, 2); X.hit(p, 'good', { text: '' }); X.shake(0.08, 0.15); } catch (er) { /* */ } A.hint = 'לאורך התפר, בתנועה אחת'; }
       else if (k === 'blocked') { A.snd('thud'); A.hint = e.high ? 'השגמים פוגעים מעל השקעים: מורידים מעט ודוחפים שוב' : 'השגמים פוגעים מתחת לשקעים: מרימים מעט ודוחפים שוב'; }
       else if (k === 'stuck') { A.snd('thud'); A.hint = 'השגם עבה: דחיפה קצרה, משיכה קטנה, ושוב'; }
       else if (k === 'pulse') A.snd('tap');
       else if (k === 'convexEnd') { A.snd('grind'); A.hint = 'הקצה השני נפתח: דוחפים באמצע הלוח'; }
       else if (k === 'joined') { A.snd('wood'); try { const p = A.at(); X.sparks(p.x, p.y, p.z, 8); } catch (er) { /* */ } }
-      else if (k === 'pegIn') { A.snd('wedge'); A.buzz(20); }
+      else if (k === 'pegIn') { A.snd('wedge'); A.buzz(30); try { const p = A.at(); X.sparks(p.x, p.y, p.z, 10); X.shake(0.1, 0.12); } catch (er) { /* */ } }
       else if (k === 'pegBreak') { A.snd('crack'); A.hint = 'היתד נשבר: שולפים את הגדם בצבת'; }
-      else if (k === 'tight') { A.snd('settle'); A.say('הכנף עולה כגוף אחד', 2000); }
+      else if (k === 'tight') { A.snd('settle'); A.buzz(40); testT = 1.3; try { const p = A.at(); X.hit(p, 'gold', { text: '' }); X.dust(p.x, FLOOR + 0.3, p.z, 10, 3); X.shake(0.12, 0.25); } catch (er) { /* */ } A.say('הכנף עולה כגוף אחד', 2000); }
       else if (k === 'loose') { A.snd('grind'); creak = m.lv === 2 ? e.which[0] : -1; testT = 1.3; }
       else if (k === 'plankCrack') { A.snd('crack'); A.hint = 'עבה מדי: הלוח נסדק. לוח חלופי נכנס; בוחרים יתד אחר'; }
       else if (k === 'nextLeaf') { A.say('הכנף הראשונה עומדת. עכשיו השנייה', 2200); }
@@ -194,7 +196,7 @@ export const KANAF_ACT = {
     function drawJoint(A) {
       const J = M.join(); if (!J) return;
       const L = Q.leaves[M.leaf], pts = seamPts(A, M.leaf, M.j), mid = S(A, onLeaf(A.T, L, seamX(m.lv, M.j) + 1.2, 10.15, 0)), sg = Math.sign(mid.x - pts[1].x) || 1;
-      const P = loupeAt(A, 0), err = J.y + J.h;
+      const P = lpK(A, pts[1]), err = J.y + J.h;
       loupe(A, P.x, P.y, P.R, (g) => {
         g.fillStyle = '#FFF2C0'; g.fillRect(-P.R, -P.R, 2 * P.R, 2 * P.R);   // (the light behind the boards)
         board(g, sg > 0 ? -P.R : 0, -P.R, P.R, 2 * P.R, '#A06A34');
@@ -207,7 +209,7 @@ export const KANAF_ACT = {
       }, { from: pts[1] });
     }
     function drawPeg(A, P) {
-      const p = M.peg(), L = loupeAt(A, 0), b = M.cur().batten; if (!p) return;
+      const p = M.peg(), L = lpK(A, battenPts(A, M.leaf)[1]), b = M.cur().batten; if (!p) return;
       A.disc(P[b.i].x, P[b.i].y, 16 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3);
       loupe(A, L.x, L.y, L.R, (g) => {
         board(g, -L.R, -L.R, 2 * L.R, 2 * L.R, '#8C5A2C');   // the batten

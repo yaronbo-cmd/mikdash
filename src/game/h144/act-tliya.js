@@ -67,7 +67,7 @@ export const TLIYA_ACT = {
           if (near(f, cupPt(A), 24)) { M.check(); A.snd('scrape'); V.rockT = 0.3; return 'tap'; }
           for (const s of [0, 1]) if (near(f, { x: P.x + (s ? 1 : -1) * (P.R - 14), y: P.y }, 26)) { M.rock(s); A.snd('stone'); V.rockT = 0.6; V.rockS = s; return 'tap'; }
           const dx = f.x - P.x, dy = f.y - P.y, r = Math.hypot(dx, dy);
-          if (r < P.R - 22 && r > 26) { const s = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8; if (f0.black) { M.rub(s); A.snd('grind'); A.buzz(10); } else A.hint = 'קודם "בדיקה": הפיח יראה איפה לשפשף'; return 'tap'; }
+          if (r < P.R - 22 && r > 26) { const s = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8; if (f0.black) { M.rub(s); A.snd('grind'); A.buzz(10); try { const Pv = pivotOf(gk, M.leaf); X.dust(Pv.x, FLOOR + 0.2, Pv.z, 5, 1.5); } catch (er) { /* */ } } else A.hint = 'קודם "בדיקה": הפיח יראה איפה לשפשף'; return 'tap'; }
           return null;
         }
         if (part === 'stone') { if (near(f, stoneWedgePt(A), 34)) { M.lockStone(); A.snd('wedge'); return 'tap'; } if (isLeft(f, A)) { f.data = { s0: f0.stone }; return 'slide'; } return null; }
@@ -263,9 +263,14 @@ export const TLIYA_ACT = {
         g.fillStyle = '#7A6A50'; g.fillRect(-P.R, -P.R, 2 * P.R, 2 * P.R);
         g.beginPath(); g.arc(0, 0, P.R * 0.48, 0, Math.PI * 2); g.fillStyle = '#9A6B2F'; g.fill();
         // the axis' head inside the collar: where the tilt carried it (the material: the gap round it)
-        const L = S0.L, k = 6, hx = L[0] * k * (M.leaf ? -1 : 1), hy = -L[1] * k;
-        g.beginPath(); g.arc(0, 0, P.R * 0.34, 0, Math.PI * 2); g.fillStyle = '#1A140C'; g.fill();
-        g.beginPath(); g.arc(hx, hy, P.R * 0.28, 0, Math.PI * 2); g.fillStyle = '#5C3B1E'; g.fill();
+        // (round 1 of the review: the head's offset must be read at a glance: a wide gap, an arrow from the middle, and a green
+        //  ring when the tilt is under the standing friction: "the leaf stands" is the dead zone the child aims for)
+        const L = S0.L, mm = Math.hypot(L[0], L[1]), k = Math.min(P.R * 0.045, (P.R * 0.2) / Math.max(1, mm)), hx = L[0] * k * (M.leaf ? -1 : 1), hy = -L[1] * k, ok = S0.stands();
+        g.beginPath(); g.arc(0, 0, P.R * 0.42, 0, Math.PI * 2); g.fillStyle = '#1A140C'; g.fill();
+        g.beginPath(); g.arc(0, 0, P.R * 0.42 * (2 / 6), 0, Math.PI * 2); g.strokeStyle = ok ? 'rgba(120,220,120,.9)' : 'rgba(120,220,120,.35)'; g.lineWidth = 2; g.setLineDash([4, 4]); g.stroke(); g.setLineDash([]);
+        g.beginPath(); g.arc(hx, hy, P.R * 0.22, 0, Math.PI * 2); g.fillStyle = '#5C3B1E'; g.fill();
+        if (!ok) { g.strokeStyle = '#FF9A3A'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(hx * 1.6, hy * 1.6); g.stroke(); }
+        else { g.strokeStyle = 'rgba(120,220,120,.95)'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, P.R * 0.46, 0, Math.PI * 2); g.stroke(); }
         for (let w = 0; w < 3; w++) { const a = (WEDGE_DEG[w] * Math.PI) / 180; g.save(); g.translate(Math.cos(a) * P.R * 0.62 * (M.leaf ? -1 : 1), -Math.sin(a) * P.R * 0.62); g.rotate(-a); g.fillStyle = w === wSel ? '#E8B060' : '#8A5A2E'; g.fillRect(-10, -8, 20, 16); g.restore(); }
       });
       const e = edgeScr(A, M.leaf); A.disc(e.x, e.y, 22 + 2 * Math.sin(A.t * 4), null, 'rgba(255,235,190,.7)', 2);

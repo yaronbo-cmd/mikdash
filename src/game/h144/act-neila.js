@@ -18,6 +18,7 @@ export const NEILA_ACT = {
   prepare() {},
   make: (m, X) => {
     const seq = ['ring', 'take', ...ORDER.flatMap((g) => STEPS.map((s) => g + ':' + s)), 'back', 'down'];
+    let quietNow = true, ringWant = 0;
     let i = 0, pts = 0, max = 0, gk = null, Q = null, slabY = 0, ringK = 0, A0 = null;
     const st = X.M.st;
     const cur = () => seq[i] || null;
@@ -27,7 +28,7 @@ export const NEILA_ACT = {
       gk = g; Q = gateInAct(A, g, { ghost: false });
       for (const L of Q.leaves) { L.setTheta(1.45); if (L.house) L.house.visible = true; if (L.loop) L.loop.visible = true; for (const r of L.pegs) for (const p of r) p.visible = true; if (L.wicket) L.wicket.visible = g === 'moked'; }
       const F = frameOf(g); Q.beam = A.box(13, 0.55, 0.55, mats(A.T).cedarD, F.c - 12.8, FLOOR + 0.3, F.zb + F.k * 0.3);
-      const c = gateCam(g, { d: 24, up: 9, ty: FLOOR + 6 }); X.shot(c.eye, c.aim, 1.1);
+      const c = gateCam(g, { d: 24, up: 9, ty: FLOOR + 6 }); X.shot(c.eye, c.aim, 0.7);   // (round 1: the gates follow one another quickly)
     }
     let gy0 = FLOOR;
     /** the slab seen from the court's side of it, from above (the wall of the chel side is behind the camera otherwise) */
@@ -45,16 +46,17 @@ export const NEILA_ACT = {
       cam() { return slabCam(); },
       ready(A) { A.bot = { step: () => btn(A) }; A.hint = LBL.ring; },
       claim(f, A) { if (A.finished || !cur()) return null; return near(f, btn(A), 60) ? (kind() === 'ring' ? 'ring' : 'step') : null; },
-      move(f) { if (f.role === 'ring') ringK = Math.max(ringK, Math.min(1, (f.y0 - f.y) / 160)); },
+      move(f) { if (f.role === 'ring') { const want = Math.min(1, (f.y0 - f.y) / 160); ringWant = Math.max(ringWant, want); ringK = Math.max(ringK, ringK + (want - ringK) * 0.18); } },   // (the slab is heavy: it follows the thumb late)
       up(f, A) {
-        if (f.role === 'ring') { if (ringK < 0.98) return; }
+        if (f.role === 'ring') { if (ringWant < 0.98) { ringWant = 0; return; } ringWant = 0; }
         step(A);
       },
       frame(dt, A) {
+        if (kind() === 'ring' && ringWant > ringK) ringK += (ringWant - ringK) * Math.min(1, dt * 3);
         if (A.slab) A.slab.position.y = slabY + (kind() === 'ring' ? ringK * 0.8 : i > 0 && i < seq.length - 1 ? 0.8 : 0);
         if (Q) {
           const c = cur() || '', s = c.split(':')[1], n = c.startsWith(gk + ':') ? STEPS.indexOf(s) : (ORDER.indexOf(gk) < ORDER.indexOf((c.split(':')[0]) || '') || !c.includes(':') ? 5 : 0);
-          Q.leaves.forEach((L, j) => { const shut = n > j; const tgt = shut ? 0 : 1.45; L.th0 = (L.th0 == null ? 1.45 : L.th0) + (tgt - (L.th0 == null ? 1.45 : L.th0)) * Math.min(1, dt * 2.2); L.setTheta(L.th0); });
+          Q.leaves.forEach((L, j) => { const shut = n > j; const tgt = shut ? 0 : 1.45; L.th0 = (L.th0 == null ? 1.45 : L.th0) + (tgt - (L.th0 == null ? 1.45 : L.th0)) * Math.min(1, dt * (quietNow ? 4.5 : 1.4)); L.setTheta(L.th0); });
           const F = frameOf(gk); if (n >= 4) Q.beam.position.set(F.c, FLOOR + 3, F.zb);
         }
         A.hint = cur() ? LBL[kind()] : '';
@@ -81,7 +83,7 @@ export const NEILA_ACT = {
         if (g !== gk) goGate(A, g);
         if (k === 'leafA' || k === 'leafB') {
           const hang = (st.gates[g].hang || [])[k === 'leafA' ? 0 : 1] || { L: [0, 0] }, quiet = mag(hang.L || [0, 0]) < 2;
-          A.snd(quiet ? 'wood' : 'grind'); if (k === 'leafB') { const q2 = mag(((st.gates[g].hang || [])[0] || { L: [0, 0] }).L || [0, 0]) < 2; const n = quiet && q2 ? 40 : 20; pts += n; try { X.hit(A.at(), n >= 40 ? 'gold' : 'good', { text: '' }); } catch (e) { /* */ } }
+          A.snd(quiet ? 'settle' : 'grind'); quietNow = quiet; if (quiet) { try { X.hit(A.at(), 'gold', { text: '' }); } catch (e) { /* */ } } else { try { X.shake(0.08, 0.2); } catch (e) { /* */ } } if (k === 'leafB') { const q2 = mag(((st.gates[g].hang || [])[0] || { L: [0, 0] }).L || [0, 0]) < 2; const n = quiet && q2 ? 40 : 20; pts += n; try { X.hit(A.at(), n >= 40 ? 'gold' : 'good', { text: '' }); } catch (e) { /* */ } }
         } else if (k === 'keyUp') { for (let j = 0; j < 3; j++) setTimeout(() => A.snd('tap'), 150 * j); }
         else if (k === 'boltIn') A.snd('wood');
         else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); if (g === ORDER[ORDER.length - 1]) { const c2 = slabCam(); X.shot(c2.eye, c2.aim, 1.2); } }
@@ -91,7 +93,8 @@ export const NEILA_ACT = {
       i++; ringK = 0;
       if (i >= seq.length) {
         try { const E = X.pack && X.pack.time; if (E && E.setTime) E.setTime('night'); } catch (e) { /* */ }
-        A.say('ששת השערים נעולים. פתח ניקנור עוד מחכה לדלתותיו', 3200);
+        A.say('ששת השערים נעולים. פתח ניקנור עוד מחכה לדלתותיו', 3600); A.snd('tier'); A.buzz(60);
+        try { const p = A.slab.position; X.sparks(p.x, p.y + 1, p.z, 24); X.hit({ x: p.x, y: p.y, z: p.z }, 'gold', { text: 'נעול' }); } catch (e) { /* */ }
         const share = max ? pts / max : 1;
         A.finish({ stars: 3, share, pts, perfect: share >= 0.999, dmg: { light: 0, medium: 0, severe: 0 } }, {});
       }

@@ -33,14 +33,14 @@ const BASE0 = [
   { name: 'שער ירושלים', len: 1000, v0: 13, vmax: 18, a: 0.6, u: 6, chunks: 'all', gap: 9, seed: 8421 },
   { name: 'השוק', len: 1000, v0: 13, vmax: 18.5, a: 0.6, u: 6, chunks: T('ZZ JR M1 SH CR'), gap: 9, seed: 8422 },
   { name: 'המעלות להר הבית', len: 1100, v0: 13.5, vmax: 19, a: 0.6, u: 6, chunks: 'all', gap: 9, seed: 8423 },
-  { name: 'התהלוכה', len: 1200, v0: 14, vmax: 20, a: 0.6, u: 6, chunks: 'all', gap: 8, seed: 8424, double: true },
+  { name: 'התהלוכה', len: 1200, v0: 14, vmax: 20, a: 0.6, u: 6, chunks: 'all', drop: ['ZZ'], gap: 8, seed: 8424, double: true }, // r2: ZZ out (bot ok 50% -> band)
 ];
 for (let i = 0; i < BASE0.length; i++) {
   const r = BASE0[i];
   if (r.chunks === 'prev') r.chunks = PREV(i + 1);
   else if (r.chunks === 'all') r.chunks = ALL_IDS.slice();
   // the table's order (the "shorter chunk" rule walks it)
-  r.chunks = ALL_IDS.filter((id) => r.chunks.includes(id));
+  r.chunks = ALL_IDS.filter((id) => r.chunks.includes(id) && !(r.drop || []).includes(id));
 }
 // §3.14: the fork in every level from 6 (its card is at 6; at least 2 in a level), the combos from 10 (their card is at 10)
 for (let i = 0; i < BASE0.length; i++) {
@@ -78,7 +78,7 @@ export const CAL = {
     {n: 21, vmax: 18, gap: 9, count: 26, F: 162, Fsafe: 142, forks: 2, clean: 162, G: 110, P: 123, hardShare: 1, ok: 0.765, wG: 0.52, wP: 0.1, bar: 0.65, band: [0.05, 0.15]},
     {n: 22, vmax: 17, gap: 10, count: 19, F: 152, Fsafe: 112, forks: 4, clean: 152, G: 74, P: 94, hardShare: 1, ok: 0.65, wG: 0.505, wP: 0.1, bar: 0.65, band: [0.05, 0.15], vmax0: 18.5, gap0: 9},
     {n: 23, vmax: 17.5, gap: 12, count: 28, F: 151, Fsafe: 131, forks: 2, clean: 151, G: 113, P: 127, hardShare: 1, ok: 0.665, wG: 0.515, wP: 0.1, bar: 0.65, band: [0.05, 0.15], vmax0: 19, gap0: 9},
-    {n: 24, vmax: 18.5, gap: 8, count: 31, F: 175, Fsafe: 145, forks: 3, clean: 175, G: 112, P: 130, hardShare: 1, ok: 0.5, wG: 0.4, wP: 0.1, bar: 0.65, band: [0.05, 0.15], vmax0: 20, flag: "manual: ok under the bar"},
+    {n: 24, vmax: 19.5, gap: 8, count: 31, F: 172, Fsafe: 142, forks: 3, clean: 172, G: 114, P: 128, hardShare: 1, ok: 0.715, wG: 0.5, wP: 0.095, bar: 0.65, band: [0.05, 0.15], vmax0: 20},
   ],
   endless: {T0: 1400, targets: [1400, 2250, 3100, 3900, 5050], median: 1393, min: 75, max: 4107, runs: 30},
 };

@@ -27,7 +27,7 @@ export const PROFILES = {
   exact: { delay: 0, bias: 0, distract: 0 },
 };
 export const DECIDE = 6, REPEL_R = 5, REPEL_K = 3, WALL_R = 1.5, DISTRACT_EVERY = 60, DISTRACT_STEPS = 30, HUNTER_NEAR = 3;
-export const STUCK_STEPS = 900, ASIDE_STEPS = 600, SAFE_R = 2.0, SIM_R = 11, SIM_STEPS = 72, SAFE_GAP = 0.5, LATE = 0.008, HEAD_PAD = 1.0, DELAY_PAD = 0.035, ZONE = 2.5, KEEP_COS = 0.2, PATH_HEAD = 2.2, PATH_BODY = 1.4;
+export const STUCK_STEPS = 600, ASIDE_STEPS = 600, BRAVE_STEPS = 600, SAFE_R = 2.0, SIM_R = 11, SIM_STEPS = 72, SAFE_GAP = 0.5, LATE = 0.008, HEAD_PAD = 1.0, DELAY_PAD = 0.035, ZONE = 2.5, KEEP_COS = 0.2, PATH_HEAD = 2.2, PATH_BODY = 1.4;
 const hyp = Math.hypot;
 export const RUN_MAX = 8;
 /** inside a loop (grown by m) — a bigger caravan going round it closes it like a fence */
@@ -57,7 +57,7 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
   const P = typeof profile === 'string' ? PROFILES[profile] : profile;
   const R = rng(seed >>> 0);
   const hist = [];          // per step: the others as they were (x, y, D, level, on, state)
-  let distractUntil = -1, lastA = null, lastQ = null, lastXp = -1, xpStep = 0, tKey = null, aside = new Map();
+  let distractUntil = -1, braveUntil = -1, stuckN = 0, lastA = null, lastQ = null, lastXp = -1, xpStep = 0, tKey = null, aside = new Map();
   const only = o.only || null;   // the capture check: aim at this caravan only
   const pad = HEAD_PAD + P.delay * DELAY_PAD;   // a slower eye keeps a wider berth from a bigger head
 
@@ -77,7 +77,7 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
     for (const q of seen) { const parts = partsOf(q.c, q.s); if (q.s.lvl > my) big.push({ ...q, parts }); else if (q.s.lvl < my) small.push({ ...q, parts }); }
     const hunters = big.filter((q) => q.c.hunt && q.s.st !== 'rest');
     const near = (x, y, r) => big.some((q) => q.parts.some(([px, py]) => hyp(px - x, py - y) < r) || (q.c.path && q.c.path.length > 2 && inLoop(q.c.path, x, y, 1))) ||
-      hunters.some((q) => hyp(q.s.x - x, q.s.y - y) < q.c.see + 1);   // a hunter's reach (not while it rests) is no place for a bundle
+      (W.step >= braveUntil && hunters.some((q) => hyp(q.s.x - x, q.s.y - y) < q.c.see + 1));   // a hunter's reach (not while it rests) is no place for a bundle
     // 1. the target
     let best = null, bv = -1;
     const bigPts = [];
@@ -161,14 +161,14 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
         }
         const hunting = q.s.st === 'hunt' || q.s.st === 'alert';
         // a hunter that does not rest: its reach is a wall too (once it sees you, a long caravan can hardly get away)
-        const zone = q.c.hunt && !hunting && q.s.st !== 'rest' ? q.c.see + 0.3 : 0;
+        const zone = q.c.hunt && !hunting && q.s.st !== 'rest' && W.step >= braveUntil ? q.c.see + 0.3 : 0;
         th.push({ parts: q.parts, hxs, hys, hunting, zone, hsp: q.c.h * VSTEP });
       }
       if (th.length) {
         bodyOf(W, me);
         const sp = VSTEP * (W.boostD > 0 ? BOOST_K : 1), [aw, ah] = W.arena;
         const gapOf = (a) => {
-          let x = me.x, y = me.y, h = me.ang, m = Infinity; const px = [me.x], py = [me.y];
+          let x = me.x, y = me.y, h = me.ang, m = Infinity, z = Infinity; const px = [me.x], py = [me.y];
           for (const t of th) if (t.hunting) { t.cx = t.hxs[0]; t.cy = t.hys[0]; }
           for (let st = 1; st <= SIM_STEPS; st++) {
             const d = wrap(a - h); h += Math.abs(d) <= TURN ? d : Math.sign(d) * TURN;
@@ -184,7 +184,7 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
             for (const t of th) {
               const hx = t.hunting ? t.cx : t.hxs[st], hy = t.hunting ? t.cy : t.hys[st];
               m = Math.min(m, hyp(hx - x, hy - y) - 0.9 - pad + late);
-              if (t.zone) m = Math.min(m, hyp(hx - x, hy - y) - t.zone + late);
+              if (t.zone) z = Math.min(z, hyp(hx - x, hy - y) - t.zone + late);
               for (let i = 1; i < t.parts.length; i++) m = Math.min(m, hyp(t.parts[i][0] - x, t.parts[i][1] - y) - 0.87 + late);
               for (let i = 2; i < me.len; i++) {   // my camel i, where it will be: on the played path, or still on the trail
                 const b = i / sp; let bx, by;
@@ -194,16 +194,19 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
               }
             }
           }
+          gapOf.zone = z;
           return m;
         };
-        if (gapOf(ang) < SAFE_GAP) {
-          let bestA = ang, bs = -Infinity, bestC = ang, bc = -Infinity;
+        // a hunter's reach is a soft wall: a heading that stays out of every reach is better; a body or a head is a hard one
+        const score = (a, c) => (c >= SAFE_GAP ? 10 : c) + (gapOf.zone >= 0 ? 3 : Math.max(-3, gapOf.zone)) + Math.cos(a - ang) + (lastA != null ? 0.35 * Math.cos(a - lastA) : 0);
+        const c0 = gapOf(ang);
+        if (c0 < SAFE_GAP || gapOf.zone < 0) {
+          let bestA = ang, bs = score(ang, c0);
           for (let k = 1; k < 24; k++) {
-            const a = ang + ((k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 12, c = gapOf(a);
-            if (c >= SAFE_GAP) { const sc = Math.cos(a - ang) + (lastA != null ? 0.35 * Math.cos(a - lastA) : 0); if (sc > bs) { bs = sc; bestA = a; } }
-            if (c + 0.2 * Math.cos(a - ang) > bc) { bc = c + 0.2 * Math.cos(a - ang); bestC = a; }
+            const a = ang + ((k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 12, sc = score(a, gapOf(a));
+            if (sc > bs) { bs = sc; bestA = a; }
           }
-          ang = bs > -Infinity ? bestA : bestC;
+          ang = bestA;
           lastA = ang;
         } else lastA = null;
       }
@@ -222,7 +225,8 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
       hist.push(W.bots.map((c) => ({ x: c.x, y: c.y, D: c.D, lvl: c.lvl, len: c.len, on: c.on, st: c.st })));
       if (hist.length > P.delay + 2) hist.shift();
       if (W.xp !== lastXp) { lastXp = W.xp; xpStep = W.step; }
-      if (W.step - xpStep > STUCK_STEPS && tKey) { aside.set(tKey, W.step + ASIDE_STEPS); xpStep = W.step; tKey = null; }
+      // stuck 15 s with no XP: put that target aside for 10 s; the second time, be brave 10 s (go into a hunter's reach for a bundle)
+      if (W.step - xpStep > STUCK_STEPS) { if (tKey) aside.set(tKey, W.step + ASIDE_STEPS); if (++stuckN % 2 === 0) braveUntil = W.step + BRAVE_STEPS; xpStep = W.step; tKey = null; }
       if (W.step % DISTRACT_EVERY === 0 && P.distract > 0 && R() < P.distract) distractUntil = W.step + DISTRACT_STEPS;
       if (W.step % DECIDE !== 0) return [];
       return decide(W);

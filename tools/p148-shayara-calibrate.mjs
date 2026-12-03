@@ -1,0 +1,112 @@
+// ── p148 ── tools/p148-shayara-calibrate.mjs — the calibration of "שיירת הגמלים" (spec gal-3 §4.8, §4.11 יא).
+//   node tools/p148-shayara-calibrate.mjs [--seeds 200] [--from 1] [--to 24] [--workers N] [--write]
+// The result is fixed (hearts), so the LEVEL is calibrated, not the bars:
+//   ok bar (win rate):  levels 1–8 85% on the beginner bot; 9–16 75% and 17–24 65% on the intermediate bot.
+//   perfect band:       groups 1–4 (levels 1–16) on the intermediate bot, groups 5–6 on the skilled bot:
+//                       [35–65] [30–55] [25–45] [15–35] [10–25] [5–15] %.
+//   9–24: below the ok bar → h −0.025 (not under 0.70), then R_see −1 (not under 5); perfect over the band → h +0.025 (up to
+//         0.95) only while ok stays over its bar; under the band → h −0.025. Six moves at most; ok wins over perfect (reported).
+//   5–8:  no hunters, so only R_see moves (the range a small caravan starts to flee at; the boss does not hunt before 9).
+//   1–4:  measured and reported only.
+// --write replaces the CAL block of src/game/ulam/shayara/levels.js. Everything is deterministic (bot seeds 1…N).
+import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { cpus } from 'node:os';
+
+const LEVELS_URL = new URL('../src/game/ulam/shayara/levels.js', import.meta.url);
+const BOT_URL = new URL('../src/game/ulam/shayara/bot.js', import.meta.url);
+
+if (!isMainThread) {
+  const { TABLE } = await import(LEVELS_URL.href);
+  const { playOut } = await import(BOT_URL.href);
+  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed }) => {
+    const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee };
+    const r = playOut(L, profile, seed);
+    parentPort.postMessage({ id, grade: r.grade });
+  });
+} else {
+  const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+  const SEEDS = +arg('seeds', 200), FROM = +arg('from', 1), TO = +arg('to', 24), NW = +arg('workers', Math.max(1, cpus().length));
+  const WRITE = process.argv.includes('--write');
+  const { TABLE } = await import(LEVELS_URL.href);
+
+  const OK_BAR = (n) => (n <= 8 ? 0.85 : n <= 16 ? 0.75 : 0.65);
+  const OK_PROF = (n) => (n <= 8 ? 'begin' : 'mid');
+  const BANDS = [[0.35, 0.65], [0.30, 0.55], [0.25, 0.45], [0.15, 0.35], [0.10, 0.25], [0.05, 0.15]];
+  const BAND = (n) => BANDS[Math.ceil(n / 4) - 1];
+  const PERF_PROF = (n) => (n <= 16 ? 'mid' : 'pro');
+  const H_MIN = 0.70, H_MAX = 0.95, H_STEP = 0.025, SEE_MIN = 5, MOVES = 6;
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+
+  // a pool of workers; a job = one play-out
+  const workers = Array.from({ length: NW }, () => new Worker(new URL(import.meta.url)));
+  const waiting = new Map(); let nextId = 0; const queue = []; const idle = [...workers];
+  for (const w of workers) w.on('message', ({ id, grade }) => { const f = waiting.get(id); waiting.delete(id); f(grade); idle.push(w); pump(); });
+  function pump() { while (idle.length && queue.length) { const w = idle.pop(), job = queue.shift(); w.postMessage(job); } }
+  const play = (job) => new Promise((res) => { const id = nextId++; waiting.set(id, res); queue.push({ ...job, id }); pump(); });
+
+  const cache = new Map();
+  /** the rates of one setting on one profile: { win, perfect } over SEEDS seeds */
+  async function rates(n, h, see, bossSee, profile) {
+    const key = [n, h, see, bossSee, profile].join('|');
+    if (!cache.has(key)) {
+      cache.set(key, (async () => {
+        const gs = await Promise.all(Array.from({ length: SEEDS }, (_, k) => play({ n, h, see, bossSee, profile, seed: k + 1 })));
+        const win = gs.filter((g) => g === 'ok' || g === 'good' || g === 'perfect').length / SEEDS;
+        const perfect = gs.filter((g) => g === 'perfect').length / SEEDS;
+        return { win, perfect };
+      })());
+    }
+    return cache.get(key);
+  }
+  async function measure(n, s) {
+    const [a, b] = await Promise.all([rates(n, s.h, s.see, s.bossSee, OK_PROF(n)), rates(n, s.h, s.see, s.bossSee, PERF_PROF(n))]);
+    return { okRate: a.win, perfRate: b.perfect };
+  }
+
+  async function calibrate(n) {
+    const T = TABLE[n - 1], bar = OK_BAR(n), [lo, hi] = BAND(n), hunters = n >= 9;
+    const s = { h: hunters ? (T.h ?? 0.8) : null, see: T.see, bossSee: 6 };
+    const log = [];
+    let m = await measure(n, s);
+    log.push(`${s.h ?? '-'}/${s.see}: ok ${m.okRate.toFixed(3)} perfect ${m.perfRate.toFixed(3)}`);
+    if (n > 4) {
+      for (let k = 0; k < MOVES; k++) {
+        let next = null;
+        if (m.okRate < bar) {
+          if (hunters && s.h > H_MIN + 1e-9) next = { ...s, h: r3(s.h - H_STEP) };
+          else if (s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
+        } else if (hunters && m.perfRate > hi && s.h < H_MAX - 1e-9) next = { ...s, h: r3(s.h + H_STEP) };
+        else if (hunters && m.perfRate < lo && s.h > H_MIN + 1e-9) next = { ...s, h: r3(s.h - H_STEP) };
+        else if (!hunters && m.perfRate < lo && s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
+        if (!next) break;
+        const m2 = await measure(n, next);
+        log.push(`${next.h ?? '-'}/${next.see}: ok ${m2.okRate.toFixed(3)} perfect ${m2.perfRate.toFixed(3)}`);
+        // raising h must keep ok over its bar (ok wins over perfect)
+        if (next.h > (s.h ?? 0) && m2.okRate < bar) break;
+        Object.assign(s, next); m = m2;
+      }
+    }
+    const ok = m.okRate >= bar, band = m.perfRate >= lo && m.perfRate <= hi;
+    const row = { n, h: s.h, see: s.see, bossSee: s.bossSee, rates: { okProf: OK_PROF(n), ok: r3(m.okRate), perfProf: PERF_PROF(n), perfect: r3(m.perfRate), seeds: SEEDS }, ok, band };
+    console.log(`level ${String(n).padStart(2)}  ok ${(m.okRate * 100).toFixed(1).padStart(5)}% (bar ${bar * 100}%, ${OK_PROF(n)})${ok ? '' : ' BELOW'}  perfect ${(m.perfRate * 100).toFixed(1).padStart(5)}% (band ${lo * 100}–${hi * 100}%, ${PERF_PROF(n)})${band ? '' : ' OUT'}  h ${s.h ?? '-'} see ${s.see}   [${log.join(' → ')}]`);
+    return row;
+  }
+
+  const t0 = Date.now();
+  const rows = [];
+  for (let n = FROM; n <= TO; n++) rows.push(await calibrate(n));
+  for (const w of workers) w.terminate();
+  console.log(`${rows.length} levels, ${SEEDS} seeds, ${((Date.now() - t0) / 1000).toFixed(0)} s; below the ok bar: ${rows.filter((r) => !r.ok).map((r) => r.n).join(', ') || 'none'}; out of the perfect band: ${rows.filter((r) => !r.band).map((r) => r.n).join(', ') || 'none'}`);
+  if (WRITE) {
+    if (FROM !== 1 || TO !== 24) { console.error('--write needs all 24 levels'); process.exit(1); }
+    const src = readFileSync(LEVELS_URL, 'utf8');
+    const A = '// ── CAL (written by tools/p148-shayara-calibrate.mjs --write) ──', B = '// ── /CAL ──';
+    const i = src.indexOf(A), j = src.indexOf(B);
+    if (i < 0 || j < i) { console.error('no CAL block in levels.js'); process.exit(1); }
+    const body = rows.map((r) => `  ${JSON.stringify(r).replace(/"(\w+)":/g, '$1: ').replace(/,(?=\w+: )/g, ', ')},`).join('\n');
+    const block = `${A}\n// ${SEEDS} seeds a setting; ok = the ok bar is met, band = the perfect rate is inside its band (false = reported, §4.8)\nexport const CAL = [\n${body}\n];\n`;
+    writeFileSync(LEVELS_URL, src.slice(0, i) + block + src.slice(j));
+    console.log('CAL written');
+  }
+}

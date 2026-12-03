@@ -2010,7 +2010,7 @@ function camp() {
   for (let n = 1; n <= 10; n++) {
     const col = n <= 5 ? 'w' : 'e', k = n <= 5 ? n : n - 5, x = colX[col], z = plotZ(k), side = col === 'w' ? 1 : -1;   // (side: the street's side of the plot, +x for the west column)
     plots[n] = { n, col, x, z, x0: x - P / 2, x1: x + P / 2, z0: z - P / 2, z1: z + P / 2,
-      stand: { x: CX - side * 1, z }, table: { x: CX + side * 1, z: z + 8 }, face: side };
+      stand: { x: CX - side * 1, z }, table: { x: CX - side * 1, z: z + 8 }, face: side };
   }
   const C = {
     src: 'קדמוניות טו, יא, ב (אומנים ועגלות; המחנה עצמו המחשה)',

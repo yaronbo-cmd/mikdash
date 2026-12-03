@@ -13,7 +13,7 @@ import * as C from './catalog.js';
 import { CSS } from './css.js';
 import { ICO, pic } from './icons.js';
 import { createStage } from './look3d.js';
-import { slots as apiSlots, fire } from './api.js';
+import { slots as apiSlots, fire, extraRows } from './api.js';   // ── m149 ── (extraRows) ── /m149 ──
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => String(Math.max(0, Math.floor(+n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -407,6 +407,7 @@ export function createUI(H, B) {
     sumOpen = true; document.body.classList.add('b41-hidehome');
     try {
       sync();
+      fire('summary', o);   // ── m149 ── (the camp credits the stars before the lines) ── /m149 ──
       const purse0 = B.purse(), d0 = purse0.dinars;
       const rec = B.record(o.game || '?', { pts: o.pts | 0, stars: o.stars | 0, lv: o.lv });
       const sr = o.noWork ? {} : B.result({ id: o.id || o.game, k: o.game, lv: o.lv, stars: o.stars, lost: o.lost, loss: o.loss, perfect: o.perfect });
@@ -436,7 +437,7 @@ export function createUI(H, B) {
       // a new level is an event of its own, not a line among the rewards
       if (o.lvUp && o.lv) { const bn = document.createElement('div'); bn.className = 'b41-lvup b41-t'; bn.innerHTML = `⬆ עלית לרמה ${LV[o.lv]}!<small>${esc(o.title || '')}: עכשיו קשה יותר באמת</small>`; el.querySelector('.res').appendChild(bn); snd('fanfare', { level: 3 }); buzz([20, 40, 20]); fireworks(bn, 18); await w(1300); bn.classList.add('out'); setTimeout(() => bn.remove(), 400); }
       // the lines: the game's own, then the base's
-      const lines = [...(o.rows || [])];
+      const lines = [...(o.rows || []), ...extraRows(o)];   // ── m149 ── (extraRows: the camp's "+2 גזית למחנה") ── /m149 ──
       if (o.lv) lines.push({ label: o.lvUp ? `עלית לרמה ${LV[o.lv]}!` : o.lv >= 3 ? 'רמה ג, הגבוהה' : `לרמה ${LV[(o.lv | 0) + 1]}: משחקונים של ★★★`, value: o.lvUp ? '⬆' : o.lv >= 3 ? '✓' : `${o.wins | 0}/3`, gold: !!o.lvUp });
       if (!rec.first && !rec.best) lines.push({ label: 'השיא שלך', value: fmt(rec.prev) });
       if (dGain > 0) lines.push({ label: allow ? `דינרים (וקצבת מתלמד ${allow})` : 'דינרים', value: `+${dGain}`, gold: true });

@@ -1,4 +1,4 @@
-# ChatGPT · סבב 2 (Think, 3.12 ~14:35 UTC; קרא את acfaff8)
+# ChatGPT · סבב 2 (Think, 3.12; קרא את acfaff8)
 
 | סעיף | סבב 1 | סבב 2 |
 |---|---|---|

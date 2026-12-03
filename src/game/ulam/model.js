@@ -69,7 +69,7 @@ export const ROAD = Object.freeze([
  *  (tools/p148-shir-calibrate.mjs, tools/p148-regel-calibrate.mjs; their CAL blocks), copied here by hand. */
 export const ENDLESS_TARGETS = Object.freeze({
   gazit: Object.freeze([15, 25, 35, 45, 60]),
-  shir: Object.freeze([240, 380, 530, 670, 860]),
+  shir: Object.freeze([160, 260, 350, 450, 580]),
   regel: Object.freeze([1400, 2250, 3100, 3900, 5050]),
 });
 /** the old name: gazit's table */

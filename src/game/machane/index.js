@@ -677,12 +677,19 @@ export function mountMachane(host) {
     clearArchColors(); archGap = sd.gap; const fr = M.archFrame(archGap); archB.w = fr.w; archB.cells.clear(); archB.items.clear();
     for (const [i, j] of sd.stones) archB.cells.set(`${i},${j},0`, { s: 'wedge', r: 0, m: 'gazit' });
     archB.rev++; archOrder = sd.stones.slice(); st.archFr = fr; buildArchFrame(fr, true); standing = true; redraw();
+    // each span carries its own thing (review round 3, Gemini): 3 amot a gate, 4 an aqueduct with running water, 5 a bridge
+    const A = W.arch, top = Math.max(...sd.stones.map(([, j]) => j)) + 1;
+    if (archGap === 4) { W.box(fr.w + 2, 0.25, 1, W.std('#D8CFB6'), fr.w / 2, top + 0.12, 0.5, A); W.box(fr.w + 2, 0.18, 0.6, W.std('#3FA7E0'), fr.w / 2, top + 0.33, 0.5, A); W.box(fr.w + 2, 0.45, 0.2, W.std('#D8CFB6'), fr.w / 2, top + 0.45, 0.1, A); W.box(fr.w + 2, 0.45, 0.2, W.std('#D8CFB6'), fr.w / 2, top + 0.45, 0.9, A); }
+    else if (archGap === 5) { W.box(fr.w + 4, 0.3, 1.8, W.std('#B89A70'), fr.w / 2, top + 0.15, 0.5, A); for (let i = -1; i <= fr.w + 1; i += 2) for (const z of [-0.3, 1.3]) W.box(0.25, 0.7, 0.25, W.std('#8A6A48'), i, top + 0.65, z, A); }
+    else { W.box(fr.w, 0.35, 1.1, W.std('#D8CFB6'), fr.w / 2, top + 0.17, 0.5, A); }
   }
   function openArch() {
     if (!M.keshetOpen(done()) && !S.test) { toast('אתגר הקשת נפתח אחרי שלב 12', '🔒'); return; }
     standing = false; archGap = 3; resetArch(); setMode('keshet');
   }
-  function resetArch() {
+  let archPrev = null;   // the stones cleared by ↺, so ↶ אבן on an empty frame brings them all back (review round 3)
+  function resetArch(keep) {
+    if (keep && archOrder.length) archPrev = { gap: archGap, stones: archOrder.slice() }; else if (!keep) archPrev = null;
     const fr = M.archFrame(archGap); archB.w = fr.w; archB.cells.clear(); archB.items.clear(); archB.rev++; archOrder = [];
     st.archFr = fr; buildArchFrame(fr); redraw();
   }
@@ -707,7 +714,9 @@ export function mountMachane(host) {
     const isKey = M.keyCells(fr).some(([i, j]) => i === x && j === y);
     if (isKey && archB.count() < 4) return 'key';
     // the keystone is the LAST stone (review round 3): once it is in, nothing more goes on; ↶ אבן takes it off to fix the others
-    if (archOrder.some(([i, j]) => M.keyCells(fr).some(([a, b]) => a === i && b === j))) return 'keyset';
+    // (an even span has two key cells: one of them is the keystone, so the lock is when both are in, or one is in and the arch reaches)
+    const kc = M.keyCells(fr), kin = kc.filter(([a, b]) => archOrder.some(([i, j]) => a === i && b === j)).length;
+    if (kin && (kin >= kc.length || M.archCheck(fr, archOrder).reached)) return 'keyset';
     if (archB.count() >= 9) return 'full';
     return '';
   }
@@ -767,7 +776,7 @@ export function mountMachane(host) {
       const pts = gaps[archGap] ? 0 : 40; gaps[archGap] = archOrder.length; S.keshet.paid = true; S.keshet.stand = { gap: archGap, stones: archOrder.slice() }; persist();
       if (pts) { try { BASE.addPoints(pts, 'machane:keshet'); } catch (e) { /* */ } }
       const n = Object.keys(gaps).length;
-      await party(root, { title: 'הקשת ננעלה!', sub: `קשת של ${archGap} אמות מ־${archOrder.length} אבנים${n < 3 ? ` · עוד ${3 - n} מרחקים לנסות` : ' · שלושת המרחקים!'}`, pts });
+      await party(root, { title: 'הקשת ננעלה!', sub: `קשת של ${archGap} אמות מ־${archOrder.length} אבנים · ${({ 3: 'שער של אבן', 4: 'נושאת אמת מים', 5: 'נושאת גשר' })[archGap]} ליד שער המחנה${n < 3 ? ` · עוד ${3 - n} מרחקים לנסות` : ' · שלושת המרחקים!'}`, pts });
       refreshHud();
     } finally { locking = false; }
   }
@@ -852,11 +861,11 @@ export function mountMachane(host) {
     }
     if (m === 'keshet') {
       const r1 = el('div', 'm-row2');
-      for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות${S.keshet.gaps && S.keshet.gaps[g] ? ' ✓' : ''}`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
+      for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות ${({ 3: '🚪', 4: '💧', 5: '🌉' })[g]}${S.keshet.gaps && S.keshet.gaps[g] ? ' ✓' : ''}`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
       R.appendChild(r1);
       const r2 = el('div', 'm-row2');
-      r2.appendChild(btn(archOrder.length ? '' : 'm-dim', '↶ אבן', 'להוריד את האבן האחרונה', () => { const l = archOrder.pop(); if (!l) return; archB.remove(l[0], l[1], 0, { noUndo: true }); clearArchColors(); redraw(); archLive(); sfx('pop'); refreshHud(); }));
-      r2.appendChild(btn('', '↺ מההתחלה', 'מההתחלה', () => { resetArch(); refreshHud(); }));
+      r2.appendChild(btn(archOrder.length || (archPrev && archPrev.gap === archGap) ? '' : 'm-dim', '↶ אבן', 'להוריד את האבן האחרונה', () => { if (!archOrder.length && archPrev && archPrev.gap === archGap) { for (const [i, j] of archPrev.stones) { archB.cells.set(`${i},${j},0`, { s: 'wedge', r: 0, m: 'gazit' }); archOrder.push([i, j]); } archPrev = null; archB.rev++; redraw(); archLive(); sfx('page'); toast('הקשת חזרה', '↶'); refreshHud(); return; } const l = archOrder.pop(); if (!l) return; archB.remove(l[0], l[1], 0, { noUndo: true }); clearArchColors(); redraw(); archLive(); sfx('pop'); refreshHud(); }));
+      r2.appendChild(btn(archOrder.length ? '' : 'm-dim', '↺ מההתחלה', 'מההתחלה', () => { if (!archOrder.length) return; const n = archOrder.length; resetArch(true); sfx('whoosh'); toast(`${n} האבנים ירדו · ↶ אבן מחזיר את כולן`, '↺'); refreshHud(); }));
       r2.appendChild(btn('y', '⚖ בדוק עומס', 'בדוק עומס', () => archCheckNow()));
       R.appendChild(r2);
     }
@@ -1039,6 +1048,7 @@ export function mountMachane(host) {
     archPut: (i, j) => archPlace({ x: i, y: j, z: 0 }), archCheck: () => archCheckNow(),
     modelPut: (x, y, z) => { const r = model.place(x, y, z, 'full', 0, 'gazit'); saveModel(); return r; }, modelCheck: () => modelChallenge(),
     credit: (k, lv, stars) => { const c = M.creditStars(S, k, lv, stars); persist(); return c; },
+    standNow: () => showStand(),   // test only: the standing arch, seen from the arch's own camera
     dbg: () => ({ row: S.row, drag: drag && { kind: drag.kind, moved: drag.moved, start: !!drag.start }, ptrs: ptrs.size, sel: st.sel, pick: st.pick }),
     cart: (o) => cartArrives({ auto: true, ...(o || {}) }), openCrates: () => st.crates && st.crates.open(), tap: (x, y) => tap(x, y), aim: (x, y) => { const g = aimGhost(x, y); return g && { x: g.x, y: g.y, z: g.z, ok: g.ok, why: g.why, hit: g.P && g.P.hit, ground: g.P && g.P.ground, out: g.P && g.P.out }; }, cam: (o) => Object.assign(st.cam, o || {}), board: () => plot, world: () => W, M, ground: (x, z) => host.ground(x, z),
   };

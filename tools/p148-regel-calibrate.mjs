@@ -53,11 +53,14 @@ export function pickGP(runs, F, n, Pmin = 1, Pmax = F, forks = 0) {
     for (let f = p0; f <= Pmax; f++) { const r = w(f); if (r < 0.03 - 1e-12) continue; const dd = r < lo ? lo - r : r > hi ? r - hi : 0; if (dd < bestD) { bestD = dd; P = f; } }
     if (P < 0) { P = p0; note = 'P under 3%'; }
   }
+  // review r1: perfect is at least max(4, 8% of F) above good; G goes down when it must (flagged when it cannot)
+  const gapGP = Math.max(4, Math.ceil(0.08 * F - 1e-9));
+  if (P - G < gapGP) { G = P - gapGP; if (G < 1) { G = Math.max(1, G); note = (note ? note + '; ' : '') + `P − G under ${gapGP}`; } }
   let hs = forks ? hardShare(runs, P) : null;
   if (forks && hs < HARD_SHARE - 1e-12) {
     let f2 = -1;
     for (let f = P + 1; f <= Pmax; f++) { const r = w(f); if (r < lo - 1e-12) break; if (r <= hi + 1e-12 && hardShare(runs, f) >= HARD_SHARE - 1e-12) { f2 = f; break; } }
-    if (f2 > 0) P = f2; else note = (note ? note + '; ' : '') + `perfect without the challenging path: ${Math.round(hs * 100)}% of the runs at P took it`;
+    if (f2 > 0) { P = f2; if (P - G < gapGP) G = Math.max(1, P - gapGP); } else note = (note ? note + '; ' : '') + `perfect without the challenging path: ${Math.round(hs * 100)}% of the runs at P took it`;
     hs = hardShare(runs, P);
   }
   return { G, P, ok, wG: w(G), wP: w(P), note, hardShare: hs };

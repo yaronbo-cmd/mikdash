@@ -221,13 +221,13 @@ test('(6) up a ramp onto the roof, off its end in a fall, and down; a jump from 
 });
 
 // ── (7) dive, early jump, roll cancel
-test('(7) down in the air dives (vy −15) and rolls on landing; an early up (≤ 0.15 s) jumps on landing; up cancels a roll', () => {
+test('(7) down in the air dives (vy −15) and rolls on landing; an up in the air jumps on the landing step; up cancels a roll', () => {
   const R = lab(); M.act(R, 'U'); steps(R, 18); M.act(R, 'D');
   assert.equal(R.vy, M.VY_DOWN);
   const ev = until(R, (r, e) => e.some((x) => x.k === 'land'), 60);
   assert.ok(R.step < 36, 'landed before a full jump'); assert.ok(ev.some((x) => x.k === 'roll')); assert.ok(R.roll > 0);
   const early = (dt) => { const Q = lab(); M.act(Q, 'U'); steps(Q, Math.round((0.6 - dt) * 60)); M.act(Q, 'U'); const e = until(Q, (r, x) => x.some((y) => y.k === 'land'), 60); return e.some((y) => y.k === 'jump'); };
-  assert.ok(early(0.1)); assert.ok(early(0.15)); assert.ok(!early(0.25));
+  assert.ok(early(0.1)); assert.ok(early(0.15)); assert.ok(early(0.25), 'review r1: an up in the air is never lost'); assert.ok(early(0.5));
   const P = lab(); M.act(P, 'D'); steps(P, 10); assert.ok(P.roll > 0); M.act(P, 'U'); assert.equal(P.roll, 0); assert.ok(P.air);
 });
 

@@ -8,7 +8,7 @@
  *   · the hill's store (build 150's, by op id) shows its stones in the base's top bar (build 150's chip) and in the crews screen.
  *   Links: #stage=N#crews154 (the screen) · #msg154 (a messenger now, tests) · window.__N154 = { W, ui }
  * Not here (wave 3): the orders scroll, suppliers, wax-sealed contracts, the shipments map and the supply clocks. */
-import { createWave2, TASKS, WORKER_DINARS, SHIFT_MIN, SHIFT_MAX, quarryYield } from './model.js';
+import { createWave2, TASKS, WORKER_DINARS, SHIFT_MIN, SHIFT_MAX, quarryYield, NEED, STORE_CAP, LATER_STARS } from './model.js';
 import { createNihul } from '../nihul150/model.js';
 import { createGang, createBeat } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
@@ -49,6 +49,14 @@ body.h109-act .n154-pill{display:none}
 .n154-now{background:linear-gradient(#C99B5E,#8E6436);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:10px 14px;margin-bottom:10px;font-weight:800}
 .n154-now b{font-size:18px;display:block}
 .n154-st{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.n154-st>div{background:rgba(6,12,36,.45);border:2.5px solid var(--ink);border-radius:14px;padding:4px 10px;font-weight:800;font-size:13px}
+.n154-need{position:fixed;left:12px;bottom:140px;z-index:42;direction:rtl;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:16px;border:3px solid #1B1340;box-shadow:0 4px 0 #1B1340;background:linear-gradient(#FFE9B0,#F2C25A);color:#2A1A06;font:800 13.5px Heebo,system-ui;cursor:pointer;max-width:min(380px,72vw)}
+.n154-need small{display:block;font-weight:700;font-size:11.5px;opacity:.85}.n154-need i{font-style:normal;font-size:22px}
+body.h109-act .n154-need,body.h109-act .n154-bub{display:none}
+.n154-bub{position:fixed;right:14px;bottom:150px;z-index:43;direction:rtl;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:22px 22px 6px 22px;border:3px solid #1B1340;box-shadow:0 4px 0 #1B1340;background:#FFF8E6;color:#1B1340;font:900 15px Heebo,system-ui;cursor:pointer;animation:n154bob 1.1s ease-in-out infinite;max-width:min(320px,60vw)}
+.n154-bub i{font-style:normal;font-size:26px}.n154-bub small{display:block;font-weight:700;font-size:11.5px;opacity:.75}
+@keyframes n154bob{50%{transform:translateY(-5px)}}
+.n154-chain{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:800 13px Heebo,system-ui;margin:4px 0 8px}.n154-chain span{background:rgba(6,12,36,.45);border:2px solid var(--ink);border-radius:10px;padding:2px 8px}.n154-chain span.on{background:#FFB21C;color:var(--ink)}
+.n154-after{text-align:center;font:900 15px Heebo,system-ui;margin:2px 0 8px}
 .n154-hist{font-weight:700;font-size:12.5px;opacity:.9;line-height:1.7;margin-top:8px}
 `;
 
@@ -78,6 +86,7 @@ function start(g) {
     yard: () => { const s = G() && G().h139; return s ? s.blocks | 0 : 0; }, takeYard: (k) => { const s = G() && G().h139; if (s) s.blocks = Math.max(0, (s.blocks | 0) - k); } });
   if (!document.getElementById('n154-css')) { const s = document.createElement('style'); s.id = 'n154-css'; s.textContent = CSS; document.head.appendChild(s); }
   const stones = () => { try { return ((globalThis.__N150 && globalThis.__N150.model) || N150).store.free('even'); } catch (e) { return 0; } };
+  const stat = () => { try { return W.status(); } catch (e) { return { free: stones(), held: 0, way: 0, cap: STORE_CAP, room: 0 }; } };
   const phase = () => { try { const d = D(); return d && d.phase ? d.phase() : 'off'; } catch (e) { return 'off'; } };
 
   /* ───────── the crew in the world (seen at work while the shift is on: never standing) ───────── */
@@ -122,7 +131,8 @@ function start(g) {
       body.innerHTML = `<div class="b41-note" style="padding:14px;font-size:15px">👷 צוותי המשמרת נפתחים <b>אחרי שלב 2, חומת העזרה</b>. עד אז בונים בידיים, וכל אבן שבוקעים היא שלכם.</div>`;
       return;
     }
-    const st = `<div class="n154-st"><div>🪨 במחסן ההר: <b>${stones()}</b></div><div>🪙 בכיס: <b>${p.dinars}</b></div><div>🤝 עזרה שנתת: <b>${W.n.help}</b> דינרים</div></div>`;
+    const t0 = stat();
+    const st = `<div class="n154-st"><div>🪨 במחסן ההר: <b>${t0.free}</b> מתוך ${t0.cap}</div>${t0.held ? `<div>🔒 שמורות לעבודה: <b>${t0.held}</b></div>` : ''}${t0.way ? `<div>⏳ בדרך: <b>${t0.way}</b></div>` : ''}<div>🪙 בכיס: <b>${p.dinars}</b></div><div>🤝 עזרה שנתת: <b>${W.n.help}</b> דינרים</div></div>`;
     if (sh) {
       const T = TASKS[sh.task];
       body.innerHTML = st + `<div class="n154-now"><b>👷 ${W.n.looks.sign || ''} ${sh.size} פועלים ${esc(T.verb)}</b>הם עובדים לצידך עד שתסיים את העבודה הבאה שלך, ואז ${sh.units} אבנים נכנסות למחסן והם הולכים הביתה. אין שעון: המשמרת מחכה לך.</div>
@@ -131,10 +141,14 @@ function start(g) {
       return;
     }
     const cost = W.shiftCost(pick.size), can = W.canTask(pick.task), rich = p.dinars >= cost;
+    const yardN = (() => { const s2 = G() && G().h139; return s2 ? s2.blocks | 0 : 0; })();
+    const brings = Math.min(pick.task === 'hovala' ? Math.min(pick.size, yardN) : pick.size, t0.room), lost = (pick.task === 'hovala' ? Math.min(pick.size, yardN) : pick.size) - brings;
+    const chain = `<div class="n154-chain"><span class="${pick.task === 'chatziva' ? 'on' : ''}">⛏ חציבה</span>›<span class="${pick.task === 'hovala' ? 'on' : ''}">🏞 חצר המחצבה (${yardN})</span>›<span class="on">🛷 הובלה</span>›<span class="on">🏛 מחסן ההר</span></div>`;
+    const after = `<div class="n154-after">יש לך ${t0.free} 🪨 · המשמרת תוסיף ${brings} · אחריה יהיו ${t0.free + t0.way + brings}${lost > 0 ? ` <small style="color:#FFA23A">(המחסן מתמלא: ${lost} לא ייכנסו)</small>` : ''}</div>`;
     body.innerHTML = st + `<div class="b41-note" style="padding:8px 12px">משמרת = פועלים זמניים שעובדים לצידך <b>עבודה אחת</b>. הם <b>חוצבים ומובילים</b>, אף פעם לא מניחים אבן ולא בונים במקומך. משלמים פעם אחת מהדינרים שלך, וזה נרשם כ<b>עזרה</b>.</div>
-      <div class="n154-tk">${Object.entries(TASKS).map(([k, T]) => { const c = W.canTask(k); return `<button class="b41-btn${pick.task === k ? ' on' : ''}${c.ok ? '' : ' off'}" data-a="task" data-k="${k}"><b>${k === 'chatziva' ? '⛏' : '🪨'} ${esc(T.n)}</b><small>${esc(c.ok ? T.why : c.why)}</small></button>`; }).join('')}</div>
+      ${plan()}${chain}<div class="n154-tk">${Object.entries(TASKS).map(([k, T]) => { const c = W.canTask(k); return `<button class="b41-btn${pick.task === k ? ' on' : ''}${c.ok ? '' : ' off'}" data-a="task" data-k="${k}"><b>${k === 'chatziva' ? '⛏' : '🪨'} ${esc(T.n)}</b><small>${esc(c.ok ? T.why : c.why)}</small></button>`; }).join('')}</div>
       <div class="n154-sz">${[2, 3, 4, 5].map((n) => `<button class="b41-btn${pick.size === n ? ' on' : ''}" data-a="size" data-k="${n}">${n}<small>${n * WORKER_DINARS} 🪙</small></button>`).join('')}</div>
-      <div class="n154-men">${'👷'.repeat(pick.size)}</div>
+      <div class="n154-men">${'👷'.repeat(pick.size)}</div>${can.ok ? after : ''}
       <div class="n154-go"><button class="b41-btn ${rich && can.ok && !rest() ? 'y' : 'w'}" data-a="fund">${rest() ? 'שבת: ההר שובת' : !can.ok ? esc(can.why) : rich ? `ממן משמרת · ${cost} 🪙` : `חסרים ${cost - p.dinars} דינרים`}</button></div>
       <div class="b41-note" style="margin-top:8px;font-size:12.5px">אין לכם דינרים? בונים הכול בידיים: כל עבודה מביאה נקודות, וכל 1,000 נקודות הן דינר.</div>${hist()}`;
     map.task = (k) => { pick.task = k; K.snd('tap', { level: 1 }); drawCrews(s, body, map); };
@@ -148,6 +162,20 @@ function start(g) {
       drawCrews(s, body, map);
     };
   }
+  /** the works ahead in this stage and their stone (ChatGPT round 1: "תכנון קדימה") */
+  function plan() {
+    try {
+      const d = D(); if (!d || !d.openList || !d.pack) return '';
+      const pk = d.pack.key, L = d.openList().slice(0, 4); if (!L.length) return '';
+      const tk = /#need154=([a-z]+)/.exec((typeof location !== 'undefined' && location.hash) || '');
+      const t = stat(); let left = t.free + t.way, any = false;
+      const rows = L.map((q) => { const n = NEED[pk + ':' + q.k] || (tk && tk[1] === q.k ? 1 : 0); if (n) any = true; const ok = !n || left >= n; if (n && ok) left -= n; return `<span style="opacity:${ok ? 1 : .65}">${esc(TITLE[pk + ':' + q.k] || NAMES[q.k] || 'עבודה')} ${n ? `🪨${n}${ok ? ' ✓' : ' ✗'}` : '· בלי אבן'}</span>`; });
+      if (!any) return '';
+      const short = rows.some((x) => x.includes('✗'));
+      return `<div class="n154-st" style="flex-direction:column"><div><b>📋 העבודות הקרובות בשלב:</b> ${rows.join(' · ')}<br><small>${short ? '⛏ כדאי לחצוב או לממן משמרת לפני שמגיעים אליהן' : '✓ יש מספיק אבן לכל העבודות הקרובות (כולל מה שבדרך)'}</small></div></div>`;
+    } catch (e) { return ''; }
+  }
+  const NAMES = { maalot: 'המעלות', ot: 'האות', steps: 'המעלות', gazit: 'הגזית', vault: 'הקשתות' };
   const hist = () => (W.n.hist.length ? `<div class="n154-hist">${W.n.hist.slice(0, 5).map((h) => '· ' + esc(h.txt)).join('<br>')}</div>` : '');
   U.ext.addScreen('crews', 'צוותי משמרת', drawCrews);
   BASE.homeSlot('crews154', { label: 'צוותים', icon: '<span style="font-size:30px;line-height:1">👷</span>', side: 'right', badge: () => (W.n.shift ? 1 : 0), onTap: () => U.screen('crews') });
@@ -168,7 +196,7 @@ function start(g) {
     gg.setRole(m, 'walk'); const p = m.a; gg.walkTo(m, p.x + (p.x > 0 ? 1 : -1) * 24, p.z + 18, 3.4).then(() => gg.remove(m));
   }
   function showCard(E) {
-    closeCard();
+    closeCard(); try { bub.style.display = 'none'; need.style.display = 'none'; } catch (e) { /* */ }
     card = document.createElement('div'); card.className = 'n154-msg';
     card.innerHTML = `<div><div class="hd">📜 ${esc(E.from)} <b>${KIND_N[E.kind] || ''}</b></div><h3>${esc(E.t)}</h3><div class="src">${esc(E.src)}</div>
       <div class="row">${E.a.map((A, i) => `<button data-i="${i}">${esc(A.n)}</button>`).join('')}<button class="no" data-i="-1">לא עכשיו</button></div></div>`;
@@ -176,22 +204,65 @@ function start(g) {
     card.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-i]'); if (!b) return;
       const i = +b.dataset.i;
-      if (i < 0) { W.dismiss(); K.snd('tap', { level: 1 }); closeCard(); messengerOut(); persist(); return; }
+      if (i < 0) { K.snd('tap', { level: 1 }); closeCard(); bubSync(); return; }   // (not now: he waits beside the road with his bubble until two more works pass)
       const r = W.answer(i); closeCard(); messengerOut(); persist();
       if (!r.ok) return;
       K.snd('coin', { level: 2 });
       const now = r.got.filter((x) => x.k === 'store').reduce((a, x) => a + x.n, 0), later = r.got.filter((x) => x.k === 'later').reduce((a, x) => a + x.n, 0), look = r.got.find((x) => x.k === 'look');
-      toast(now ? `+${now} 🪨 למחסן ההר` : later ? `${later} 🪨 יגיעו אחרי העבודה הבאה` : look ? (look.kind === 'sash' ? '✨ פועלי ההר יחגרו את החגורה במשמרת הבאה' : `✨ ${look.v} הסימן של צוות ההר`) : '✓');
+      toast(now ? `+${now} 🪨 למחסן ההר` : later ? `${later} 🪨 אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)}` : look ? (look.kind === 'sash' ? '✨ פועלי ההר יחגרו את החגורה במשמרת הבאה' : `✨ ${look.v} הסימן של צוות ההר`) : '✓');
       try { U.barsUpdate(); } catch (e) { /* */ }
     });
   }
   function closeCard() { if (card) { card.remove(); card = null; } }
+  /* rule-67 round 1 (Gemini + ChatGPT): the messenger never throws a card at me. He walks up and waits with a speech bubble; the card
+   * opens only when I tap him. Look events too: a bubble I may ignore (he goes after two works, no fine). */
+  const bub = document.createElement('div'); bub.className = 'n154-bub'; bub.style.display = 'none'; document.body.appendChild(bub);
+  bub.addEventListener('click', () => { const E = W.current(); if (!E) { bub.style.display = 'none'; return; } K.snd('tap', { level: 1 }); bub.style.display = 'none'; showCard(E); });
+  function bubSync() {
+    const E = W.current(), show = !!E && !card && !gateEl && phase() === 'walk' && !U.isHomeOpen();
+    if (!show) { bub.style.display = 'none'; return; }
+    if (!msgMan) messengerIn();
+    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '📜'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] || ''} · נגע לשמוע</small></span>`;
+    bub.style.display = '';
+  }
   function tryMessenger(force) {
     if (card || gateEl) return;
     if (phase() !== 'walk' || U.isHomeOpen() || U.summaryOpen) return;
     const E = force ? (W.current() || W.arrive('walk')) : W.arrive('walk'); if (!E) return;
     persist(); messengerIn(); K.snd('pop', { level: 1 });
-    setTimeout(() => { if (phase() === 'walk' && !U.isHomeOpen()) showCard(E); }, 2600);
+    setTimeout(() => { bubSync(); if (force && W.current()) showCard(W.current()); }, 2600);   // (force: the tests' straight card)
+  }
+
+  /* ───────── the stone need, BEFORE the block (rule-67 round 1): walking toward a stone work whose stones are not there → a hint ───────── */
+  const need = document.createElement('div'); need.className = 'n154-need'; need.style.display = 'none'; document.body.appendChild(need);
+  let needK = null;
+  need.addEventListener('click', () => { if (!needK) return; K.snd('tap', { level: 1 }); goQuarry(needK); });
+  function needNow() {
+    try {
+      const d = D(); if (!d || !W.open().crews || phase() !== 'walk' || U.isHomeOpen()) return null;
+      const pk = d.pack && d.pack.key; if (!pk) return null;
+      const st = d.state && d.state(); const id = st && st.mission; const L = d.openList ? d.openList() : [];
+      const m = (id && L.find((q) => q.id === id)) || null; if (!m) return null;
+      const tk = /#need154=([a-z]+)/.exec((typeof location !== 'undefined' && location.hash) || '');   // (tests: that kind takes 1 stone)
+      const n = NEED[pk + ':' + m.k] || (tk && tk[1] === m.k ? 1 : 0); if (!n) return null;
+      const t = stat(); return t.free >= n ? null : { k: m.k, pack: pk, need: n, have: t.free, way: t.way };
+    } catch (e) { return null; }
+  }
+  function needSync() {
+    const q = needNow(); needK = q ? q.k : null;
+    if (!q || card || gateEl) { need.style.display = 'none'; return; }
+    need.innerHTML = `<i>🪨</i><span>${esc(TITLE[q.pack + ':' + q.k] || 'העבודה הקרובה')} צריכה ${q.need} · במחסן ${q.have}${q.way ? ` · בדרך ${q.way}` : ''}<small>⛏ נגע כדי לחצוב בידיים (חינם) ולחזור לכאן</small></span>`;
+    need.style.display = '';
+  }
+  /* the quarry by hand, and BACK TO THE SAME WORK (Gemini): remember the work's kind, and after the visit go straight to it */
+  let backTo = null;
+  function goQuarry(k) {
+    backTo = k || null;
+    setTimeout(() => { try { if (!globalThis.__H151.visit(1, ['bkia'])) { backTo = null; toast('המחצבה תיפתח בעוד רגע', '#FFA23A'); } } catch (e2) { backTo = null; console.warn('[n154] quarry', e2 && e2.message); } }, 200);
+  }
+  function backSync() {
+    if (!backTo || phase() !== 'walk' || U.isHomeOpen()) return;
+    try { const d = D(); if (!d || !d.pack || d.pack.key === 'h139') return; const k = backTo; backTo = null; setTimeout(() => { try { d.goKind(k); } catch (e) { /* */ } }, 600); } catch (e) { backTo = null; }
   }
 
   /* ───────── the stone gate (§3.3–3.5): a stone work whose stone is not in the store → why, and the two ways to get it ───────── */
@@ -209,36 +280,36 @@ function start(g) {
       <ul><li class="no first"><b>✗</b>${esc(TITLE[d.pack + ':' + d.k] || 'העבודה')} צריכה ${d.need} ${d.need > 1 ? 'אבנים' : 'אבן'} · במחסן: ${d.have}<small>כל אבן שמונחת כאן נחצבה ונישאה. משהו צריך להביא אותה.</small></li>
       ${way ? `<li class="info"><b>⏳</b>בדרך: ${way} אבנים <small>מגיעות כשתסיים את העבודה הבאה</small></li>` : ''}</ul>
       <div class="lbl">איך מביאים אבן:</div>
-      <div class="row" style="flex-wrap:wrap"><button class="y" data-g="q">⛏ לחצוב בידיים · חינם<br><small style="font-size:12px">משחקון אחד במחצבה: ${quarryYield(1)}–${quarryYield(3)} אבנים לפי הכוכבים</small></button>
+      <div class="row" style="flex-wrap:wrap"><button class="y" data-g="q">⛏ לחצוב בידיים · חינם<br><small style="font-size:12px">משחקון אחד במחצבה: ${quarryYield(0)}–${quarryYield(3)} אבנים, ואז ישר חזרה לעבודה הזאת</small></button>
       ${W.open().crews && !sh ? `<button class="w" data-g="c">👷 לממן משמרת<br><small style="font-size:12px">${p.dinars >= 4 ? `יש לך ${p.dinars} 🪙` : 'צריך לפחות 4 🪙'}</small></button>` : ''}</div>
       <div class="more">אפשר גם לבחור עבודה אחרת בשלב: היא לא צריכה אבן.</div><div class="row"><button class="w" data-g="x">סגור</button></div></div>`;
     document.body.appendChild(gateEl); K.snd('creak', { level: 1 });
     gateEl.addEventListener('click', (e) => {
       const b = e.target.closest('[data-g]'); if (!b && e.target !== gateEl) return;
       const k = b ? b.dataset.g : 'x'; gateEl.remove(); gateEl = null;
-      if (k === 'q') { K.snd('tap', { level: 1 }); setTimeout(() => { try { if (!globalThis.__H151.visit(1, ['bkia'])) toast('המחצבה תיפתח בעוד רגע', '#FFA23A'); } catch (e2) { console.warn('[n154] quarry', e2 && e2.message); } }, 200); }
+      if (k === 'q') { K.snd('tap', { level: 1 }); goQuarry(d.k); }
       else if (k === 'c') { K.snd('tap', { level: 1 }); try { B.openHome && B.openHome(); } catch (e2) { /* */ } setTimeout(() => U.screen('crews'), 300); }
     });
   }
   g.on('h109act', () => { if (gateEl) { gateEl.remove(); gateEl = null; } closeCard(); });
   g.on('h109gate', (d) => { try { gateCard(d || {}); } catch (e) { console.warn('[n154] gate', e && e.message); } });
-  U.ext.addChip(() => { try { if (!W.open().crews) return ''; return `<div class="b41-res n150-m" title="אבנים במחסן ההר"><span class="e">🪨</span><span>${stones()}</span></div>`; } catch (e) { return ''; } });
+  U.ext.addChip(() => { try { if (!W.open().crews) return ''; const t = stat(); return `<div class="b41-res n150-m" title="במחסן ההר ${t.free} מתוך ${t.cap} · שמורות לעבודה ${t.held} · בדרך ${t.way}"><span class="e">🪨</span><span>${t.free}${t.held ? `<small style="opacity:.8"> 🔒${t.held}</small>` : ''}${t.way ? `<small style="color:#FFE266"> ⏳+${t.way}</small>` : ''}</span></div>`; } catch (e) { return ''; } });
 
   /* ───────── a finished work: the shift ends, "later" lands, a messenger may come ───────── */
   g.on('h109end', (d) => {
     try {
       const r = W.workEnd(d || {});
-      if (r.landed.length) { const n = r.landed.reduce((a, x) => a + x.n, 0); setTimeout(() => toast(`+${n} 🪨 נכנסו למחסן ההר`), 3800); }
+      if (r.landed.length) { const n = r.landed.reduce((a, x) => a + x.n, 0), full = r.landed.some((x) => x.full), low = r.landed.some((x) => x.low); setTimeout(() => toast(n ? `+${n} 🪨 נכנסו למחסן ההר${full ? ' · המחסן מלא' : ''}${low ? ' · בלי ★★ הגיע פחות' : ''}` : '🪨 המחסן מלא', n ? null : '#FFA23A'), 3800); }
       if (r.gone) closeCard();
       persist(); crewSync(); pillSync();
     } catch (e) { console.warn('[n154] end', e && e.message); }
   });
-  setInterval(() => { try { if (W.opening()) persist(); crewSync(); pillSync(); if (!card && !gateEl) { const c = W.current(); if (c && phase() === 'walk' && !U.isHomeOpen()) { messengerIn(); showCard(c); } else tryMessenger(false); } else if (phase() !== 'walk') closeCard(); } catch (e) { /* */ } }, 1500);
+  setInterval(() => { try { if (W.opening()) persist(); crewSync(); pillSync(); needSync(); backSync(); if (!card && !gateEl) { if (!W.current()) tryMessenger(false); bubSync(); } else if (phase() !== 'walk') closeCard(); if (!W.current() && msgMan) messengerOut(); } catch (e) { /* */ } }, 1500);
 
   setTimeout(() => {
     const h = (typeof location !== 'undefined' && location.hash) || '';
     if (/#crews154/.test(h)) U.screen('crews');
     if (/#msg154/.test(h)) { W.n.works = Math.max(1, W.n.works); W.n.lastWork = -1; tryMessenger(true); }
   }, 2600);
-  try { globalThis.__N154 = { W, crewSync, tryMessenger, showCard, stones, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
+  try { globalThis.__N154 = { W, crewSync, tryMessenger, showCard, stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
 }

@@ -1,7 +1,7 @@
 // build 154 — management wave 2 (src/game/nihul154/model.js): shifts, the messenger and the events. Run: node --test test/b154-model.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createWave2, EVENTS, WORKER_DINARS, STAY } from '../src/game/nihul154/model.js';
+import { createWave2, EVENTS, WORKER_DINARS, STAY, STORE_CAP } from '../src/game/nihul154/model.js';
 import { createNihul } from '../src/game/nihul150/model.js';
 import { freshBase, createBaseModel } from '../src/game/base141/model.js';
 
@@ -34,8 +34,7 @@ test('a shift: paid once from my dinars by op id, help counted, units land in th
   assert.equal(W.fund('op2', 2, 'chatziva').busy, true, 'one shift at a time');
   assert.equal(W.n.help, 6);
   assert.equal(N150.store.free('even'), 0, 'nothing before the work');
-  W.workEnd({ stars: 0 }); assert.equal(N150.store.free('even'), 0, 'a lost work does not move the shift');
-  const e = W.workEnd({ stars: 2 }); assert.equal(e.landed[0].n, 3);
+  const e = W.workEnd({ stars: 0, lost: true }); assert.equal(e.landed[0].n, 3, 'any minigame I come back from ends the shift (won or lost)');
   assert.equal(N150.store.free('even'), 3); assert.equal(W.n.shift, null, 'the crew goes home: no idle figures');
 });
 
@@ -70,7 +69,7 @@ test('answers are real and once: store now, later after the next work; a missed 
   const e = W.arrive('walk'); assert.equal(e.id, 'olim');
   const a = W.answer(1); assert.ok(a.ok); assert.equal(a.got[0].k, 'later');
   assert.equal(N150.store.free('even'), 0);
-  W.workEnd({ stars: 1 }); assert.equal(N150.store.free('even'), 4);
+  W.workEnd({ stars: 2 }); assert.equal(N150.store.free('even'), 4, 'two stars: the full amount');
   W.arrive('walk');   // shayara is skipped (empty yard) → look
   assert.equal(W.current().kind, 'look');
   W.workEnd({ stars: 1 }); W.workEnd({ stars: 1 });
@@ -97,4 +96,17 @@ test('the quarry by hand gives stones by the quality of the work (free: 0 dinars
   W.workEnd({ stars: 1, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(N150.store.free('even'), s0 + 6);
   W.workEnd({ stars: 3, rep: true, pack: 'h139', k: 'choma' }); assert.equal(N150.store.free('even'), s0 + 6, 'only the quarry');
   assert.equal(B.purse().dinars, 0);
+});
+
+test('rule 67 round 1: waiting is a bet on my own hands (full with ★★, less without); the store has a cap and loses nothing; status shows free/held/on the way', () => {
+  const { W, N150 } = setup({ built: 4 });
+  W.workEnd({ stars: 3 }); W.arrive('walk'); W.answer(1);
+  assert.equal(W.status().way, 4);
+  const r = W.workEnd({ stars: 1 }); assert.equal(r.landed[0].n, 2, 'one star: the "now" amount'); assert.equal(r.landed[0].low, true);
+  N150.store.add('fill', 'even', STORE_CAP - N150.store.free('even'));
+  assert.equal(W.room(), 0);
+  const q = W.workEnd({ stars: 3, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(q.landed[0].n, 0); assert.equal(q.landed[0].full, true);
+  assert.equal(N150.store.free('even'), STORE_CAP, 'nothing lost');
+  const z = setup({ built: 3 }); z.W.opening(); const s0 = z.N150.store.free('even');
+  z.W.workEnd({ stars: 0, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(z.N150.store.free('even'), s0 + 2, 'a played quarry visit never gives under 2');
 });

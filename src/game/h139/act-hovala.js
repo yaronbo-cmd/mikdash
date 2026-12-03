@@ -141,7 +141,10 @@ export const HOVALA_ACT = {
         // the stop by the mark, at the road's end
         if (M.canFinish() && (S.lockClean || M.s >= M.P.L + 7.9) && !M.pending() && !M.broken && !A.has('brake')) { S.stopT += dt; if (S.stopT > 0.6) { M.finish(); A.drain(M, () => A.at()); } } else S.stopT = 0;
         if ((M.done || M.lost) && !A.finished && !(S.fall && S.fall.east && S.fall.t < 2.0)) { const r = M.result(); if (M.phase === 'done' && !M.lost) A.snd('settle'); A.finish(r, { lost: !!M.lost, dest: A.region }); }
-        if (S.fall) { S.fall.t += dt; if (S.fall.east && S.fall.t > 1.0 && !S.fall.dust) { S.fall.dust = true; try { X.dust(A.stone.position.x, A.stone.position.y, A.stone.position.z, 30, 6); } catch (er) { /* */ } } }
+        if (S.fall) { S.fall.t += dt; if (S.fall.east && S.fall.t > 1.0 && !S.fall.dust) { S.fall.dust = true; try { X.dust(A.stone.position.x, A.stone.position.y, A.stone.position.z, 30, 6); } catch (er) { /* */ } } 
+          // build 152 round 2 (ChatGPT): off the road (not east) the stone is HAULED back to the road's middle — scraping, the rope creaking, dust puffs
+          if (S.fall && !S.fall.east && S.fall.t > 2.2) { if (!S.fall.haul) { S.fall.haul = true; S.fall.puff = 0; A.snd('scrape'); A.hint = 'גוררים את האבן בחזרה אל הדרך'; try { X.play('creak', { tension: 0.8 }); } catch (er) { /* */ } }
+            S.fall.puff -= dt; if (S.fall.puff <= 0) { S.fall.puff = 0.4; try { X.dust(A.stone.position.x, A.stone.position.y, A.stone.position.z, 8, 2); } catch (er) { /* */ } } } }
         if (A.cart) { const c = M.cartIn(); const ph = (M.t % HOV.cart.every) / HOV.cart.cross; S.cartX = c ? -7 + 14 * ph : -9; }
         place(A);
         const v = view(A); try { X.track(v.eye, v.aim, 2.2); } catch (e) { /* */ }
@@ -190,7 +193,7 @@ export const HOVALA_ACT = {
       let off = M.side * (S.sideSign || 1), drop = 0; const nX = -Math.sin(p.h), nZ = Math.cos(p.h);
       // build 152 (ChatGPT): the slide off the edge is SEEN — over the lip and down (the east: down into the Kidron, gone); elsewhere it
       // lies off the road a moment and is hauled back on (the play goes on from there)
-      if (S.fall) { const k = Math.min(1, S.fall.t / 1.4); off = S.fall.sign * (HOV.drift.edge + k * (S.fall.east ? 7 : 2.4)); drop = S.fall.east ? k * k * 14 : Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 0.6; if (!S.fall.east && S.fall.t > 2.2) S.fall = null; }
+      if (S.fall) { const k = Math.min(1, S.fall.t / 1.4); off = S.fall.sign * (HOV.drift.edge + k * (S.fall.east ? 7 : 2.4)); drop = S.fall.east ? k * k * 14 : Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 0.6; if (!S.fall.east && S.fall.t > 2.2) { const kb = Math.min(1, (S.fall.t - 2.2) / 1.8), back = 1 - kb * kb * (3 - 2 * kb); off *= back; drop *= back; if (kb >= 1) { S.fall = null; A.hint = 'האבן חזרה לדרך. נגיעה בבלם משחררת: לאט בעיקול'; } } }
       A.stone.visible = !(S.fall && S.fall.east && S.fall.t > 1.6);
       { const sx = p.x + nX * off, sz = p.z + nZ * off, yo = S.fall && S.fall.east ? y : Math.max(y, A.ground(sx, sz)); A.stone.position.set(sx, yo + 0.35 - drop, sz); }   // (off the road: on the ground that is there — the hill beside it rose over the road's level) A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
       A.stone.rotateX(-Math.atan2(yb - y, 1.5) * 0.8);

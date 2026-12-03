@@ -58,6 +58,16 @@ export const CSS = `
 .n150-mats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .n150-mats>div{display:flex;align-items:center;gap:6px;background:rgba(6,12,36,.45);border:2.5px solid var(--ink);border-radius:14px;padding:4px 10px;font-weight:800;font-size:13px}
 .n150-mats>div.off{opacity:.5}.n150-mats .e{font-size:20px}
+.n150-kc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.n150-kcard{display:flex;flex-direction:column;gap:6px;background:linear-gradient(#3C69D0,#2A4FA8);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:10px 12px;font-weight:800}
+.n150-kcard>b{font-size:15px}.n150-kcard small{font-size:12.5px;opacity:.95}.n150-kcard small.lk{color:#FFCF33}
+.n150-kcard .pb{position:relative;display:block;height:20px;border-radius:10px;background:#0E1E4A;border:2px solid var(--ink);overflow:hidden}
+.n150-kcard .pb i{position:absolute;inset:0 0 0 auto;background:linear-gradient(270deg,#7EE07A,#2FA544);border-radius:8px}
+.n150-kcard .pb em{position:relative;display:block;text-align:center;font:900 12px/16px Heebo,system-ui;font-style:normal;text-shadow:0 1px 0 var(--ink)}
+.n150-kcard .b41-btn{min-height:42px;font:900 15px Heebo,system-ui;border-radius:12px;align-self:stretch;justify-content:center;display:flex}
+.n150-kcard.done{background:linear-gradient(#3E9A52,#2A7A3C)}.n150-kcard.shut{opacity:.55}
+.n150-alt{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:min(320px,100%);margin:8px auto 4px}
+.n150-alt i{height:14px;border-radius:3px;background:rgba(255,255,255,.14);border:1.5px solid rgba(0,0,0,.35)}.n150-alt i.on{background:linear-gradient(#E8DCC0,#B9A47C)}
 .n150-open{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(6,10,30,.72)}
 .n150-open .box{font-size:96px;line-height:1;height:118px;width:130px;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
 .n150-open .hint{min-height:44px;display:grid;place-items:center}
@@ -116,7 +126,7 @@ export function createScreens(o) {
       const members = [{ n: me(), role: 'מייסד', doing: (() => { const nw = (P().open || [])[0]; return nw ? 'עכשיו: ' + (titleOf(nw.k)) : 'בונה את ההר'; })(), av: '🧑', me: true, val: w ? w.n : 0 }];
       if (D) members.push(...DEMO_FRIENDS);
       body.innerHTML = `<div class="n150-club"><span class="n150-badge">⛰️</span><div><h3 class="b41-t">${esc(hill())}${D ? '<span class="n150-demo">הדגמה</span>' : ''}</h3><small>${D ? 'הר משותף · 6 מתוך 10' : 'הר אישי · נשמר תמיד, גם בלי רשת'}</small><small>${esc(P().stageName || '')}</small></div>
-        <div class="n150-stats"><div><b>${w ? w.n : 0}</b>השבוע</div><div><b>${c.hands + c.supply}</b>נבנה בסך הכול</div><div><b>${members.length}/10</b>חברים</div></div></div>
+        <div class="n150-stats"><div><b>${w ? w.n : 0}</b>השבוע</div><div><b>${c.hands + c.supply}</b>נבנה בסך הכול</div>${D ? `<div><b>${members.length}/10</b>חברים</div>` : ''}</div></div>
         ${goalHtml()}${tabs(D ? [['members', 'חברים'], ['give', 'תרומות'], ['class', 'הכיתה']] : [['members', 'חברים'], ['give', 'התרומות שלי']], tab)}<div class="n150-tb"></div>`;
       const tb = body.querySelector('.n150-tb');
       if (tab === 'members') {
@@ -131,7 +141,7 @@ export function createScreens(o) {
           { av: '🏵️', n: 'חותמי מופת', sub: '5 עבודות מושלמות ברצף', val: c.seals },
         ];
         if (D) rows.splice(0, 0, ...DEMO_FRIENDS.slice(0, 2).map((f) => ({ av: f.av, n: f.n, sub: 'ידיים ' + f.val + ' · אות תודה מ־' + DEMO_FRIENDS[2].n, val: f.val })));
-        tb.innerHTML = table(rows) + (c.heritage ? `<div class="b41-note" style="margin-top:10px">מורשת ההר: מה שנבנה לפני שהטבלה נפתחה נשמר כמו שהוא, עם חותם הוותק. התרומות נספרות מכאן והלאה.</div>` : '');
+        tb.innerHTML = `<div class="n150-club" style="margin-bottom:8px"><span class="n150-badge">🧱</span><div><h3 class="b41-t">נתתם להר ${c.hands + c.supply}</h3><small>כל אבן שהנחתם נשארת בהר לתמיד, וכשתבנו עם חברים היא תעלה איתכם.</small></div></div>` + table(rows) + (c.heritage ? `<div class="b41-note" style="margin-top:10px">מורשת ההר: מה שנבנה לפני שהטבלה נפתחה נשמר כמו שהוא, עם חותם הוותק. התרומות נספרות מכאן והלאה.</div>` : '');
       } else {
         tb.innerHTML = `<div class="b41-note"><b>הכיתה נפתחת בקוד כיתתי ממבוגר</b> (מורה או הורה).<br>כל ילד מצטרף לצוות שיש בו מקום, ואף ילד לא נשאר בלי צוות. בכיתה יש לוח התקדמות, פרויקט כיתתי וביקורי צפייה. בשלב הראשון הכיתה לא מתחרה.</div>`
           + table(['הפרויקט הכיתתי: שער אחד לכל הכיתה', 'לוח הצוותים של הכיתה', 'ביקור צפייה בהר של צוות אחר'].map((t) => ({ av: '🔒', n: t, ghost: true })));
@@ -171,7 +181,7 @@ export function createScreens(o) {
         rb.innerHTML = `<div class="b41-note">דירוג הכיתה נפתח בקוד כיתתי ממבוגר. בשלב הראשון הכיתה לא מתחרה: היא בונה יחד, ורואים מי עזר ("אלוף הסיתות", "העוזר של היום"), בלי "אחרון".</div>`;
       } else if (tab === 'nat') {
         rb.innerHTML = `<div class="n150-goal" style="background:linear-gradient(#C0762A,#7A4410)"><h4 class="b41-t">כל הילדים בונים יחד את המזבח</h4><p>פרויקט אחד לכל הארץ. בינתיים בצפייה בלבד: ההשתתפות נפתחת עם השרת, ואז כל אבן אמיתית שתבנו תיספר בו.</p>
-          <div class="b41-bar" style="width:100%;height:16px"><i style="width:0%"></i></div><p style="margin:8px 0 0">האבנים שלך שמחכות לפרויקט: <b>${c.hands + c.supply}</b></p></div>`
+          <div class="n150-alt">${Array.from({ length: 30 }, (_, i) => `<i class="${i < Math.min(30, c.hands + c.supply) ? 'on' : ''}"></i>`).join('')}</div><p style="margin:4px 0 0;text-align:center">המזבח שלך: <b>${c.hands + c.supply}</b> אבנים מוכנות להניח עם כל הילדים${c.hands + c.supply >= 30 ? ' — המזבח שלך מלא!' : ''}</p></div>`
           + table([{ av: '🏛️', n: 'היכל התהילה של 100 ההרים', sub: 'נפתח עם הפרויקט הארצי', ghost: true }, { av: '🏅', n: 'תג שותף למזבח', sub: 'לכל מי שהניח אבן בפרויקט', ghost: true }]);
       } else {
         const rec = (K.B.b && K.B.b.rec) || {}, open = P().openK || [];
@@ -191,11 +201,9 @@ export function createScreens(o) {
     if (!rows.length) { body.innerHTML = `<div class="b41-note">כתב הכמויות נפתח בשלב 0. גשו ללוח הכמויות בחצר ההכנות.</div>`; return; }
     const z = (v, cls = '') => `<td class="${v ? cls : 'zero'}">${v}</td>`;
     body.innerHTML = `<div class="n150-mats">${mats.filter((m) => m.on).map((m) => `<div><span class="e">${m.ico}</span>${esc(m.n)}: <b>${m.free}</b> במחסן${m.alloc ? ` · ${m.alloc} ליד החומות` : ''}${m.way ? ' · 1 בדרך' : ''}</div>`).join('')}${mats.some((m) => !m.on) ? `<div class="off">${mats.filter((m) => !m.on).map((m) => m.ico).join(' ')} יגיעו בהמשך</div>` : ''}</div>
-      <table class="n150-kt"><thead><tr><th style="text-align:right">מה בונים</th><th>צריך</th><th>יש לנו</th><th>נבנה</th><th></th></tr></thead><tbody>
-      ${rows.map((r) => { const done = r.built >= r.need, act = !r.open ? '' : done ? '✓' : actFor(r), have = (r.free | 0) + (r.alloc | 0) + (r.way | 0);
-        const sub = done ? 'הושלם' : !r.open ? 'נפתח בהמשך' : [r.lack ? `חסרים ${r.lack}` : '', r.alloc ? `${r.alloc} ליד האתר` : '', r.way ? `${r.way} בדרך` : ''].filter(Boolean).join(' · ');
-        return `<tr class="${done ? 'done' : !r.open ? 'shut' : ''}"><td>${esc(r.n)}${sub ? `<small style="display:block;font-size:11.5px;opacity:.85;${r.lack && !done ? 'color:#FFCF33' : ''}">${esc(sub)}</small>` : ''}</td>${z(r.need)}${z(have)}${z(r.built)}<td>${act}</td></tr>`; }).join('')}
-      </tbody></table><div class="b41-note" style="margin-top:8px">"יש לנו" = אבנים במחסן, ליד האתר ובדרך. כפתור אחד בכל שורה מוביל לעבודה שמקדמת אותה.</div>`;
+      <div class="n150-kc">${rows.map((r) => { const done = r.built >= r.need, act = !r.open ? '' : done ? '' : actFor(r), pct = r.need ? Math.round(Math.min(1, r.built / r.need) * 100) : 0;
+        const sub = done ? '✓ הושלם' : !r.open ? '🔒 נפתח בהמשך' : r.lack ? `חסרים ${r.lack}${r.way ? ` · ${r.way} בדרך` : ''}` : r.way ? `${r.way} בדרך` : 'הכול מוכן לבנייה';
+        return `<div class="n150-kcard${done ? ' done' : !r.open ? ' shut' : ''}"><b>${esc(r.n)}</b><span class="pb"><i style="width:${pct}%"></i><em>${r.built} מתוך ${r.need}</em></span><small class="${r.lack && !done && r.open ? 'lk' : ''}">${esc(sub)}</small>${act}</div>`; }).join('')}</div>`;
     map.take = (k) => { const [id, kk] = String(k).split('|'); goFix({ k: kk, prefer: id.split(':')[0] }); };
     map.why = (k) => { K.H.persist(); try { ext.kit.home() && (document.querySelector('.b41-homeL') ? null : null); } catch (e) { /* */ } why(k); };
   }
@@ -254,7 +262,7 @@ export function createScreens(o) {
   function explainMats(kind, parent) {
     const ms = N.mats(site(), busy());
     const d = document.createElement('div'); d.className = 'b41-dlg';
-    d.innerHTML = `<div><h3 class="b41-t">חומרי ההר</h3><div class="b41-why" style="text-align:right">${ms.filter((m) => m.on).map((m) => `<span>${m.ico} <b>${esc(m.n)}</b>: ${m.on ? `${m.free} במחסן${m.alloc ? `, ${m.alloc} ליד החומות` : ''}` : 'עוד לא'} · ${esc(m.why)}</span>`).join('')}${ms.some((m) => !m.on) ? `<span>${ms.filter((m) => !m.on).map((m) => m.ico).join(' ')} <b>${ms.filter((m) => !m.on).map((m) => m.n).join(', ')}</b> יגיעו בשלבים הבאים.</span>` : ''}<span>🧺 חומרי הבנייה שייכים להר ולא לכיס: ילד עם 0 דינר בונה הכול.</span></div><div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
+    d.innerHTML = `<div><h3 class="b41-t">${ms.filter((m) => m.on).map((m) => `${m.ico} ${esc(m.n)}: ${m.free} במחסן`).join(' · ')}</h3><div class="b41-why" style="text-align:right">${ms.filter((m) => m.on).map((m) => `<span>${esc(m.why)}.</span>`).join('')}${ms.some((m) => !m.on) ? `<span>${ms.filter((m) => !m.on).map((m) => m.ico).join(' ')} ${ms.filter((m) => !m.on).map((m) => m.n).join(', ')} יגיעו בהמשך.</span>` : ''}</div><div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
     parent.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-a="ok"]')) d.remove(); });
   }
 

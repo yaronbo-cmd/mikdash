@@ -25,6 +25,8 @@ const CSS = `
 .n150-chip:active{transform:translate(-50%,-100%) scale(.94)}
 .n150-chip i{font-style:normal;font-size:16px;width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.55)}
 .n150-chip.ready{animation:n150bob 1.6s ease-in-out infinite}
+.n150-chip.lead{font-size:15px;padding:5px 14px 5px 8px;z-index:2}.n150-chip.lead i{width:26px;height:26px;font-size:19px}
+.n150-chip:not(.lead):not(.edge){font-size:12px}
 @keyframes n150bob{50%{margin-top:-4px}}
 .n150-chip small{font-weight:700;opacity:.8;font-size:11.5px}
 .n150-chip .ar{font-size:12px;opacity:.85}.n150-chip.edge{transform:translateY(-50%) scale(.92)}.n150-chip.edge small{display:none}
@@ -57,7 +59,7 @@ export function createFlags(o = {}) {
   const X = () => { try { return o.X ? o.X() : null; } catch (e) { return null; } };
   const snd = (n, x) => { try { o.sfx && o.sfx(n, x); } catch (e) { /* */ } };
   const less = () => { try { return !!(o.less && o.less()); } catch (e) { return false; } };
-  let G = null, built = null, layer = null, why = null, raf = 0, t = 0, list = [], lastKey = '', mats = null;
+  let lead = null, G = null, built = null, layer = null, why = null, raf = 0, t = 0, list = [], lastKey = '', mats = null;
   const objs = new Map();   // id → { g, cloth, base, seal, ring, tex, state }
 
   function css() { if (document.getElementById('n150-css')) return; const s = document.createElement('style'); s.id = 'n150-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -142,15 +144,19 @@ export function createFlags(o = {}) {
     for (const O of objs.values()) if (O.pop > 0) { O.pop = Math.max(0, O.pop - dt * 1.4); const k = 1 + 0.45 * Math.sin(O.pop * Math.PI * 3) * O.pop; O.g.scale.setScalar(k); if (!O.pop) O.g.scale.setScalar(1); }
     chips(X0, ph);
   }
-  let snap = null, domAt = 0, dom = null;
+  let snap = null, domAt = 0, dom = null; const told = new Map();
   function domino(sn) {
-    const woke = list.filter((f) => sn.has(f.id) && sn.get(f.id) !== f.state && (f.state === 'ready' || f.state === 'seal')).slice(0, 3);
+    const now = performance.now();   // (a site is told once: the same news within 8 s is not repeated)
+    const woke = list.filter((f) => sn.has(f.id) && sn.get(f.id) !== f.state && (f.state === 'ready' || f.state === 'seal') && !(told.get(f.id + f.state) > now - 8000));
+    for (const f of woke) told.set(f.id + f.state, now);
+    // (round 2: never a long show — three lines at most; the rest of one kind fold into one line)
+    if (woke.length > 3) { const rest = woke.splice(2); const sd = rest.filter((f) => f.state === 'seal').length; woke.push({ id: rest[0].id, state: sd ? 'seal' : 'ready', name: `ועוד ${rest.length} אתרים`, many: 1 }); }
     if (!woke.length) return;
     css(); if (!dom || !dom.parentNode) { dom = document.createElement('div'); dom.className = 'n150-dom'; document.body.appendChild(dom); }
     woke.forEach((f, i) => setTimeout(() => {
-      const S = STATES[f.state] || STATES.free, O = objs.get(f.id); if (O) O.pop = 1;
+      const S = STATES[f.state] || STATES.free, O = f.many ? null : objs.get(f.id); if (O) O.pop = 1;
       const d = document.createElement('div'); d.style.background = S.c; d.style.color = S.ink;
-      d.innerHTML = `<i>${S.ico}</i>${esc(f.name)}: ${f.state === 'seal' ? 'הושלם!' : 'אפשר לעבוד!'}`;
+      d.innerHTML = `<i>${S.ico}</i>${esc(f.name)}${f.many ? '' : `: ${f.state === 'seal' ? 'הושלם!' : 'אפשר לעבוד!'}`}`;
       dom.appendChild(d); setTimeout(() => d.remove(), 3300);
       snd(f.state === 'seal' ? 'seal' : 'starPop', { level: 2 });
     }, i * 650));
@@ -190,11 +196,13 @@ export function createFlags(o = {}) {
     vis.sort((a, b) => a.d - b.d);
     // (round 1: ONE edge chip — the most important next site: a ready one before a lacking one, the nearer first)
     { let best = null; for (const q of vis) if (q.edge && (!best || (q.f.state === 'ready') > (best.f.state === 'ready'))) best = q; for (let i = vis.length - 1; i >= 0; i--) if (vis[i].edge && vis[i] !== best) vis.splice(i, 1); }
-    vis.length = Math.min(vis.length, ov ? 10 : 4);
-    const key = vis.map((q) => q.f.id + q.f.state + q.edge).join('|');
+    { let on = 0; for (let i = 0; i < vis.length; i++) if (!vis[i].edge && ++on > (ov ? 10 : 3)) vis.splice(i--, 1); }
+    // (round 2: one leads — the nearest ready one, else the nearest lacking one; it stands bigger, the others a step back)
+    lead = ov ? null : (vis.find((q) => !q.edge && q.f.state === 'ready') || vis.find((q) => !q.edge && q.f.state === 'lack') || null);
+    const key = vis.map((q) => q.f.id + q.f.state + q.edge + (q === lead ? 'L' : '')).join('|');
     if (key !== lastKey) {
       lastKey = key;
-      layer.innerHTML = vis.map((q) => { const S = STATES[q.f.state] || STATES.free; const arrow = q.edge ? `<b class="ar">${q.edge < 0 ? '◀' : '▶'}</b>` : ''; return `<button class="n150-chip ${q.f.state}${q.edge ? ' edge' : ''}" data-f="${esc(q.f.id)}" style="background:${S.c};color:${S.ink}" aria-label="${esc(q.f.name)}: ${esc(S.n)}">${q.edge > 0 ? '' : arrow}<i>${S.ico}</i><span>${esc(q.f.name)}</span>${q.edge && q.f.fix && SHORT[q.f.fix.k] ? `<span class="act">${esc(SHORT[q.f.fix.k])}</span>` : `<small>· ${esc(S.n)}</small>`}${q.edge > 0 ? arrow : ''}</button>`; }).join('');
+      layer.innerHTML = vis.map((q) => { const S = STATES[q.f.state] || STATES.free; const arrow = q.edge ? `<b class="ar">${q.edge < 0 ? '◀' : '▶'}</b>` : ''; return `<button class="n150-chip ${q.f.state}${q.edge ? ' edge' : ''}${q === lead ? ' lead' : ''}" data-f="${esc(q.f.id)}" style="background:${S.c};color:${S.ink}" aria-label="${esc(q.f.name)}: ${esc(S.n)}">${q.edge > 0 ? '' : arrow}<i>${S.ico}</i><span>${esc(q.f.name)}</span>${q.edge && q.f.fix && SHORT[q.f.fix.k] ? `<span class="act">${esc(SHORT[q.f.fix.k])}</span>` : `<small>· ${esc(S.n)}</small>`}${q.edge > 0 ? arrow : ''}</button>`; }).join('');
     }
     const els = layer.children;
     // (on the frame: over its flag; at the edge: hugging the side it points to, in the middle band — clear of the top bar, the stick and
@@ -204,7 +212,9 @@ export function createFlags(o = {}) {
       const q = vis[i], e = els[i];
       if (!q.edge) { e.style.left = `${Math.round(Math.max(90, Math.min(W - 90, q.sx)))}px`; e.style.right = ''; e.style.top = `${Math.round(Math.max(48, Math.min(H - 40, q.sy)))}px`; }
       else { const n = q.edge < 0 ? eL++ : eR++, lo = 104, hi = H - 180; let y = Math.round(Math.max(lo, Math.min(hi, q.sy)) + n * 40); if (y > hi) y = Math.max(lo, hi - n * 40); e.style.top = `${y}px`; if (q.edge < 0) { e.style.left = '8px'; e.style.right = ''; } else { e.style.right = '8px'; e.style.left = ''; } }
-      e.style.opacity = q.edge ? 0.94 : q.d > 130 && !ov ? 0.8 : 1;
+      e.style.opacity = q.edge ? 0.94 : ov || q === lead ? 1 : 0.78;
+      // (an on-frame chip never sits on the edge chip's strip: it keeps clear of the sides by the edge chip's width)
+      if (!q.edge && (eL || eR || vis.some((z) => z.edge))) { const x = parseFloat(e.style.left), m = 150; if (x < m) e.style.left = `${m}px`; if (x > W - m) e.style.left = `${W - m}px`; }
     }
   }
   /* ───────── "למה זה תקוע?" ───────── */

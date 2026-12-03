@@ -126,12 +126,6 @@ export function supportAt(R, X, d, Y) {
   });
   return S;
 }
-/** how long until the feet land (for the early jump), with what holds them now */
-function timeToLand(R) {
-  const S = supportAt(R, R.X, R.d, R.Y), h = R.Y - S;
-  if (h <= 0) return 0;
-  return (R.vy + Math.sqrt(R.vy * R.vy + 2 * GRAV * h)) / GRAV;
-}
 
 // ── the inputs
 /** an input now: logged, then done (or kept in the one-action buffer, §3.4 and §3.12 ה, י) */
@@ -159,7 +153,9 @@ function doAct(R, a, ev) {
     R.from = R.lane; R.lane = nl; R.back = false; ev.push({ k: 'lane', dir: a });
   } else if (a === 'U') {
     if (!R.air || R.coyote > 0) jump(R, ev);
-    else if (timeToLand(R) <= EARLY_T + EPS) R.early = true;
+    // review r1 (no lost input): an "up" in the air is kept and fires on the landing step, however early it came (it was
+    // §3.4's 0.15 s window); a "down" after it replaces it (a dive), as the one-action buffer does
+    else R.early = true;
   } else if (a === 'D') {
     if (R.air) { R.vy = VY_DOWN; R.rollNext = true; R.early = false; ev.push({ k: 'dive' }); }
     else { R.roll = ROLL_T; ev.push({ k: 'roll' }); }   // (a down while rolling starts the roll again: our decision, as in the original)
@@ -296,6 +292,8 @@ function collect(R, ev) {
   const CH = C.chunks;
   while (R.pc < CH.length && CH[R.pc].end < d - 1) {
     const g = R.pc++;
+    // review r1: a planned combo passed whole without a stumble → "combo!" (the view pops it)
+    if ((CH[g].id === 'CB1' || CH[g].id === 'CB2') && R.cleanFrom <= CH[g].c && !R.over) ev.push({ k: 'combo', id: CH[g].id, ch: g });
     if (CH[g].nf > 0 && !R.rowDone[g] && R.streak > 0) { if (R.mult > 1) ev.push({ k: 'mult', m: 1, was: R.mult }); R.streak = 0; R.mult = 1; }
   }
   while (R.pi < C.items.length && C.items[R.pi].z < d - 3) R.pi++;

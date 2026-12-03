@@ -20,7 +20,8 @@ const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(p
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const fmtN = (n) => String(Math.max(0, Math.floor(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const TAU = Math.PI * 2;
-const GATE_AT = 8;            // the gate stands 8 m past the line (seen whole when the run ends)
+const SIGN_M = 45, SIGN_MIN = 28 / 1.1;   // review r1: the markers from 45 m, their disc ≥ 28 px
+const GATE_AT = 8;           // the gate stands 8 m past the line (seen whole when the run ends)
 export const CARDS = {
   roll: { name: 'גלגול', line: 'ענף או גגון נמוך? החליקו למטה ותתגלגלו מתחתיו.' },
   ramp: { name: 'רמפה וגג', line: 'רוצו על הרמפה ועלו לגג העגלה. בסוף הגג קפצו לעגלה הבאה!' },
@@ -151,6 +152,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
         if (ev.jar) { sfx('find'); haptic(25); floater('+כד!', p.x, p.y - 20, { size: 24, col: '#FFE27A', dur: 1100 }); puff(p.x, p.y, 18, ['#FFE27A', '#FFF6C8', '#E8A317'], { kind: 'spark', v: 2.8, size: 3, g: 0.02, life: 800 }); }
         if (ev.last) puff(p.x, p.y, 10, ['#FFE27A', '#FFF6C8', '#FFFFFF'], { kind: 'spark', v: 2.2, size: 2.6, g: 0.02, life: 600 });
       } else if (k === 'row') { sfx('chime'); haptic(20); const p = runnerScreen(); floater('+שורה!', p.x, p.y - p.s * 1.3, { size: 22, col: '#FFE27A', dur: 1000 }); }
+      else if (k === 'combo') { sfx('combo', { semi: 9 }); haptic(25); const p = runnerScreen(); banner('צירוף!', { size: 30, dur: 900, y: Hd * 0.32 }); puff(p.x, p.y - p.s, 14, ['#FFE27A', '#FFFFFF', '#8FD0FF'], { kind: 'spark', v: 2.4, size: 3, g: 0.02, life: 650 }); }
       else if (k === 'mult') {
         // §3.14 3: the row streak's multiplier (the inner score only): a rising sound; ×3 flashes the screen's edge in gold
         multT = vt;
@@ -369,8 +371,9 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
     function drawSign(o) {
       // the preview (§3.2, §3.12 יב): levels 1–8 a sign over what stands in your lane within 35 m; level 9 the movers, 11 the
       // sheep (with an arrow the way it crosses), 13 a "jump" arrow over the gold strip
+      // (review r1: from 45 m, at least 28 px, a white icon on a coloured disc with a dark ring, pulsing in the last 15 m)
       const n = def.n, ex = M.drawNow(R, o), dz = ex.z0 - R.d;
-      if (dz < 0 || dz > 35 || (R.fl[o.id] & 4)) return;
+      if (dz < 0 || dz > SIGN_M || (R.fl[o.id] & 4)) return;
       let kind = null;
       if (typeof n === 'number' && n <= 8 && o.lane === R.lane && (o.t === 'low' || o.t === 'high' || o.t === 'cart')) kind = o.t === 'low' ? 'up' : o.t === 'high' ? 'down' : 'x';
       if (n === 9 && o.t === 'mover') kind = 'x';
@@ -378,14 +381,19 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       if (!kind) return;
       const top = o.t === 'high' ? 2.6 : o.t === 'sheep' ? 0.9 : o.t === 'low' ? 0.9 : 2.0;
       const p = proj(ex.x, top + 0.75, Math.max(ex.z0, zCam() + 1)); if (!p) return;
-      signAt(p.x, p.y, Math.max(16, Math.min(34, p.s * 0.75)), kind, o.dir);
+      signAt(p.x, p.y, signR(p.s), kind, o.dir, dz);
     }
-    function signAt(x, y, r, kind, dir) {
-      const bob = Math.sin(vt / 180) * r * 0.08;
-      g.save(); g.translate(x, y + bob);
-      g.fillStyle = kind === 'x' ? 'rgba(200,40,30,0.92)' : 'rgba(255,248,225,0.95)'; g.strokeStyle = 'rgba(60,30,8,0.85)'; g.lineWidth = Math.max(1.5, r * 0.08);
-      g.beginPath(); g.arc(0, 0, r * 0.55, 0, TAU); g.fill(); g.stroke();
-      g.strokeStyle = kind === 'x' ? '#FFFFFF' : '#3A2304'; g.fillStyle = g.strokeStyle; g.lineWidth = Math.max(2, r * 0.12); g.lineCap = 'round';
+    /** the marker's size: its disc is ≥ 28 px across at 640×360 (r·1.1 ≥ 28), growing as the obstacle nears */
+    const signR = (s) => Math.max(SIGN_MIN * U, Math.min(46 * U, s * 0.9));
+    function signAt(x, y, r, kind, dir, dz = 99) {
+      const near = dz < 15 && !REDUCED, pulse = near ? 1 + 0.16 * (0.5 + 0.5 * Math.sin(vt / 95)) : 1, bob = near ? 0 : Math.sin(vt / 180) * r * 0.08;
+      g.save(); g.translate(x, y + bob); g.scale(pulse, pulse);
+      const disc = { x: '#D2281E', up: '#1F6FD0', down: '#1E9A4A', jump: '#E08A10', sheep: '#E07A10' }[kind] || '#1F6FD0';
+      if (near) { g.shadowColor = disc; g.shadowBlur = 12; }
+      g.fillStyle = disc; g.strokeStyle = '#1A0E02'; g.lineWidth = Math.max(2.5, r * 0.1);
+      g.beginPath(); g.arc(0, 0, r * 0.55, 0, TAU); g.fill(); g.shadowBlur = 0; g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = Math.max(1.2, r * 0.04); g.beginPath(); g.arc(0, 0, r * 0.47, 0, TAU); g.stroke();
+      g.strokeStyle = '#FFFFFF'; g.fillStyle = '#FFFFFF'; g.lineWidth = Math.max(2.5, r * 0.13); g.lineCap = 'round';
       const a = r * 0.28;
       if (kind === 'x') { g.beginPath(); g.moveTo(-a, -a); g.lineTo(a, a); g.moveTo(a, -a); g.lineTo(-a, a); g.stroke(); }
       else if (kind === 'up' || kind === 'down' || kind === 'jump') { const s2 = kind === 'down' ? 1 : -1; g.beginPath(); g.moveTo(0, -s2 * a); g.lineTo(0, s2 * a); g.stroke(); g.beginPath(); g.moveTo(0, s2 * a * 1.25); g.lineTo(-a * 0.7, s2 * a * 0.3); g.lineTo(a * 0.7, s2 * a * 0.3); g.closePath(); g.fill(); }
@@ -442,7 +450,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       // the signs over the obstacles (after them, so never hidden)
       if (!finale) {
         M.nearObs(R, (o) => drawSign(o));
-        if (def.n === 13) for (const m of C.marks) { if (m.t !== 'gold') continue; const dz = m.z0 - R.d; if (dz > 0 && dz < 35) { const p = proj(laneX(m.lanes[0]), 1.2, (m.z0 + m.z1) / 2); if (p) signAt(p.x, p.y, Math.max(16, Math.min(34, p.s * 0.75)), 'jump'); } }
+        if (def.n === 13) for (const m of C.marks) { if (m.t !== 'gold') continue; const dz = m.z0 - R.d; if (dz > 0 && dz < SIGN_M) { const p = proj(laneX(m.lanes[0]), 1.2, (m.z0 + m.z1) / 2); if (p) signAt(p.x, p.y, signR(p.s), 'jump', 1, dz); } }
       }
     }
     /** the fork's sign (§3.14 1): two boards on a beam over the road at the fork's start, read from 40 m and more —
@@ -476,7 +484,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
      *  a board for each side: the safe one on the safe lane's side of the screen */
     function drawForkHint(VW, B) {
       const C = R.course; let m = null;
-      for (const x of C.marks) if (x.t === 'fork' && x.at - R.d > 0 && x.at - R.d <= 50) { m = x; break; }
+      for (const x of C.marks) if (x.t === 'fork' && x.at + 4 - R.d > 0 && x.at - R.d <= 50) { m = x; break; }
       if (!m || finale) return;
       const y = B.y + B.h + 6 + (R.d < R.stumbleUntil ? 28 : 0), w = 104, h = 34, gap = 8, cx = B.x + B.w / 2;
       const safeLeft = m.safe === 0;

@@ -72,6 +72,13 @@ test('(2e) the hearts: the third heart lost is the end — fail, grade "fail", t
   assert.equal(W.over, 'fail'); assert.equal(W.lives, 0); assert.equal(M.gradeOf(W), 'fail'); assert.equal(M.scoreOf(W), W.xp);
   assert.deepEqual([3, 2, 1].map((lives) => M.gradeOf({ over: 'win', lives })), ['perfect', 'good', 'ok']);
   assert.equal(M.scoreOf({ lives: 2, xp: 17 }), 2017);
+  // levels 1–8 (review round 1): 3 hearts short of the level's points is "good"; with them, "perfect"
+  const L4 = LEVELS[3];
+  assert.ok(L4.pxp > 0);
+  assert.equal(M.gradeOf({ over: 'win', lives: 3, xp: L4.pxp - 1, L: L4 }), 'good');
+  assert.equal(M.gradeOf({ over: 'win', lives: 3, xp: L4.pxp, L: L4 }), 'perfect');
+  assert.ok(goalsOf(L4).perfect.includes(String(L4.pxp)));
+  for (const L of LEVELS) if (L.n >= 9) assert.equal(L.pxp, 0);
 });
 test('(2f) one touch event a step at most, the caravans in file order (§4.11 ח, טו.3); no touch with my own body (ט)', () => {
   const W = M.makeWorld(lab({ bots: [lineBot(4), { lvl: 5, kind: 'P', path: [[10, 9.2], [22, 9.2]] }] }));
@@ -280,7 +287,7 @@ test('(6) the wall and the rocks: a head driven into them slides along, no damag
 test('(7) the bot with no noise wins every level with 3 hearts, and also when it starts with 2', () => {
   const bad = [];
   for (const L of LEVELS) {
-    const a = playOut(L, 'exact', 1);
+    const a = playOut(L, 'exact', 1, { holdXp: L.pxp });   // (1–8: it gathers the points "perfect" asks for first)
     if (a.grade !== 'perfect') bad.push(`level ${L.n}: ${a.grade} (${a.W.lives} hearts, ${(a.steps / 60).toFixed(0)} s)`);
     const b = playOut(L, 'exact', 1, { lives: 2 });
     if (b.grade !== 'good') bad.push(`level ${L.n} with 2: ${b.grade}`);
@@ -357,7 +364,7 @@ test('the contract: id, title, kind, levels(ctx) with locks and goals, run never
   const ls = SHAYARA.levels({ best: { 1: 'ok', 2: 'fail' } });
   assert.equal(ls.length, 24);
   assert.deepEqual(ls.slice(0, 4).map((l) => l.locked), [false, false, true, true]);
-  assert.deepEqual(ls[0].goals, goalsOf()); assert.equal(ls[20].news.includes('E'), true);
+  assert.deepEqual(ls[0].goals, goalsOf(LEVELS[0])); assert.equal(ls[20].news.includes('E'), true);
   assert.ok(SHAYARA.levels({}).every((l, i) => l.locked === i > 0));
   for (const ctx of [{}, { root: null, level: 1 }, { root: {}, level: 99 }, { root: { replaceChildren() {} }, level: 3 }]) {
     const r = await SHAYARA.run(ctx);

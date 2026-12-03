@@ -40,14 +40,14 @@ export const TABLE = [
 // ── CAL (written by tools/p148-shayara-calibrate.mjs --write) ──
 // 60 seeds a setting; ok = the ok bar is met, band = the perfect rate is inside its band (false = reported, §4.8)
 export const CAL = [
-  {n: 1, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.96, seeds: 100}, ok: true, band: false},
-  {n: 2, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.93, seeds: 100}, ok: true, band: false},
-  {n: 3, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 0.98, perfProf: "mid", perfect: 0.89, seeds: 100}, ok: true, band: false},
-  {n: 4, h: null, see: 5, bossSee: 6, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.89, seeds: 100}, ok: true, band: false},
-  {n: 5, h: null, see: 6, bossSee: 6, rates: {okProf: "begin", ok: 0.93, perfProf: "mid", perfect: 0.66, seeds: 100}, ok: true, band: false},
-  {n: 6, h: null, see: 7, bossSee: 6, rates: {okProf: "begin", ok: 0.85, perfProf: "mid", perfect: 0.54, seeds: 100}, ok: true, band: true},
-  {n: 7, h: null, see: 9, bossSee: 6, rates: {okProf: "begin", ok: 0.91, perfProf: "mid", perfect: 0.76, seeds: 100}, ok: true, band: false},
-  {n: 8, h: null, see: 9, bossSee: 6, rates: {okProf: "begin", ok: 0.91, perfProf: "mid", perfect: 0.79, seeds: 100}, ok: true, band: false},
+  {n: 1, h: null, see: 5, bossSee: 6, pxp: 21, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.6, seeds: 60}, ok: true, band: true},
+  {n: 2, h: null, see: 5, bossSee: 6, pxp: 25, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.517, seeds: 60}, ok: true, band: true},
+  {n: 3, h: null, see: 5, bossSee: 6, pxp: 30, rates: {okProf: "begin", ok: 0.983, perfProf: "mid", perfect: 0.483, seeds: 60}, ok: true, band: true},
+  {n: 4, h: null, see: 5, bossSee: 6, pxp: 35, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.533, seeds: 60}, ok: true, band: true},
+  {n: 5, h: null, see: 6, bossSee: 6, pxp: 37, rates: {okProf: "begin", ok: 0.933, perfProf: "mid", perfect: 0.3, seeds: 60}, ok: true, band: true},
+  {n: 6, h: null, see: 6, bossSee: 6, pxp: 41, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.417, seeds: 60}, ok: true, band: true},
+  {n: 7, h: null, see: 6, bossSee: 6, pxp: 45, rates: {okProf: "begin", ok: 0.917, perfProf: "mid", perfect: 0.267, seeds: 60}, ok: true, band: false},
+  {n: 8, h: null, see: 6, bossSee: 6, pxp: 49, rates: {okProf: "begin", ok: 0.95, perfProf: "mid", perfect: 0.05, seeds: 60}, ok: true, band: false},
   {n: 9, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.833, perfProf: "mid", perfect: 0.383, seeds: 60}, ok: true, band: true},
   {n: 10, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.783, perfProf: "mid", perfect: 0.417, seeds: 60}, ok: true, band: true},
   {n: 11, h: 0.85, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.967, perfProf: "mid", perfect: 0.7, seeds: 60}, ok: true, band: false},
@@ -79,12 +79,13 @@ export function featuresOf(L) {
 }
 
 export const GOALS = { ok: 'לצרף את השיירה הגדולה', good: 'בלי לאבד יותר מלב אחד', perfect: 'בלי לאבד לב' };
-export const goalsOf = () => ({ ...GOALS });
+/** the goals of a level; "perfect" in levels 1–8 also asks for `pxp` points (XP) at the end (review round 1: no heart lost was too easy) */
+export const goalsOf = (L) => ({ ...GOALS, ...(L && L.pxp ? { perfect: `${GOALS.perfect}, ועם ${L.pxp} נקודות לפחות` } : {}) });
 export const goalLine = (L) => `לגדול לרמה ${L.boss.lvl + 1} ולצרף את השיירה הגדולה (${L.boss.lvl})`;
 
 export const LEVELS = TABLE.map((t, k) => {
   const c = CAL[k] || {};
-  const row = { ...t, name: NAMES[k], h: c.h ?? t.h ?? 0.8, see: c.see ?? t.see, bossSee: c.bossSee ?? 6 };
+  const row = { ...t, name: NAMES[k], h: c.h ?? t.h ?? 0.8, see: c.see ?? t.see, bossSee: c.bossSee ?? 6, pxp: c.pxp ?? 0 };
   if (c.rates) row.rates = c.rates;
   return Object.freeze(row);
 });

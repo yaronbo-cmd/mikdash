@@ -8,7 +8,9 @@
 //         0.95) only while ok stays over its bar; under the band → h −0.025. Six moves at most; ok wins over perfect (reported).
 //   5–8:  no hunters, so only R_see moves (the range a small caravan starts to flee at; the boss does not hunt before 9):
 //         −1 (not under 5) below the ok bar or under the band, +1 (up to 9) over the band while ok stays over its bar.
-//   1–4:  measured and reported only.
+//   1–4:  measured and reported only (R_see stays).
+//   1–8:  "perfect" also asks for `pxp` points at the end (review round 1), set so the perfect rate lands in its band while the
+//         no-noise bot still makes it; see the comment in calibrate().
 //   A move is taken only while the bot with no noise still wins the level with 3 hearts and with 2 (§4.11 יא).
 // --write replaces the CAL block of src/game/ulam/shayara/levels.js. Everything is deterministic (bot seeds 1…N).
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
@@ -21,10 +23,10 @@ const BOT_URL = new URL('../src/game/ulam/shayara/bot.js', import.meta.url);
 if (!isMainThread) {
   const { TABLE } = await import(LEVELS_URL.href);
   const { playOut } = await import(BOT_URL.href);
-  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed, lives }) => {
-    const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee };
-    const r = playOut(L, profile, seed, lives ? { lives } : {});
-    parentPort.postMessage({ id, grade: r.grade });
+  parentPort.on('message', ({ id, n, h, see, bossSee, profile, seed, lives, pxp }) => {
+    const L = { ...TABLE[n - 1], h: h ?? TABLE[n - 1].h ?? 0.8, see, bossSee, pxp: pxp || 0 };
+    const r = playOut(L, profile, seed, { ...(lives ? { lives } : {}), ...(pxp ? { holdXp: pxp } : {}) });
+    parentPort.postMessage({ id, grade: r.grade, xp: r.W.xp, lives: r.W.lives });
   });
 } else {
   const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
@@ -43,7 +45,7 @@ if (!isMainThread) {
   // a pool of workers; a job = one play-out
   const workers = Array.from({ length: NW }, () => new Worker(new URL(import.meta.url)));
   const waiting = new Map(); let nextId = 0; const queue = []; const idle = [...workers];
-  for (const w of workers) w.on('message', ({ id, grade }) => { const f = waiting.get(id); waiting.delete(id); f(grade); idle.push(w); pump(); });
+  for (const w of workers) w.on('message', ({ id, grade, xp, lives }) => { const f = waiting.get(id); waiting.delete(id); f({ grade, xp, lives }); idle.push(w); pump(); });
   function pump() { while (idle.length && queue.length) { const w = idle.pop(), job = queue.shift(); w.postMessage(job); } }
   const play = (job) => new Promise((res) => { const id = nextId++; waiting.set(id, res); queue.push({ ...job, id }); pump(); });
 
@@ -53,23 +55,23 @@ if (!isMainThread) {
     const key = [n, h, see, bossSee, profile].join('|');
     if (!cache.has(key)) {
       cache.set(key, (async () => {
-        const gs = await Promise.all(Array.from({ length: SEEDS }, (_, k) => play({ n, h, see, bossSee, profile, seed: k + 1 })));
+        const rs = await Promise.all(Array.from({ length: SEEDS }, (_, k) => play({ n, h, see, bossSee, profile, seed: k + 1 }))), gs = rs.map((r) => r.grade);
         const win = gs.filter((g) => g === 'ok' || g === 'good' || g === 'perfect').length / SEEDS;
         const perfect = gs.filter((g) => g === 'perfect').length / SEEDS;
-        return { win, perfect };
+        return { win, perfect, xp3: rs.filter((r) => r.grade === 'perfect').map((r) => r.xp) };
       })());
     }
     return cache.get(key);
   }
   async function measure(n, s) {
     const [a, b] = await Promise.all([rates(n, s.h, s.see, s.bossSee, OK_PROF(n)), rates(n, s.h, s.see, s.bossSee, PERF_PROF(n))]);
-    return { okRate: a.win, perfRate: b.perfect };
+    return { okRate: a.win, perfRate: b.perfect, xp3: b.xp3 };
   }
 
   /** a move must keep the level solvable (§4.11 יא): the bot with no noise wins with 3 hearts, and with 2 */
   async function solvable(n, s) {
     const [a, b] = await Promise.all([play({ n, ...s, profile: 'exact', seed: 1 }), play({ n, ...s, profile: 'exact', seed: 1, lives: 2 })]);
-    return a === 'perfect' && b === 'good';
+    return a.grade === 'perfect' && b.grade === 'good';
   }
   async function calibrate(n) {
     const T = TABLE[n - 1], bar = OK_BAR(n), [lo, hi] = BAND(n), hunters = n >= 9;
@@ -85,8 +87,6 @@ if (!isMainThread) {
           else if (s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
         } else if (hunters && m.perfRate > hi && s.h < H_MAX - 1e-9) next = { ...s, h: r3(Math.min(H_MAX, s.h + H_STEP)) };
         else if (hunters && m.perfRate < lo && s.h > H_MIN + 1e-9) next = { ...s, h: r3(Math.max(H_MIN, s.h - H_STEP)) };
-        else if (!hunters && m.perfRate < lo && s.see > SEE_MIN) next = { ...s, see: s.see - 1 };
-        else if (!hunters && m.perfRate > hi && s.see < SEE_MAX) next = { ...s, see: s.see + 1 };
         if (!next) break;
         if (!(await solvable(n, next))) { log.push(`${next.h ?? '-'}/${next.see}: not solvable`); break; }
         const m2 = await measure(n, next);
@@ -96,8 +96,22 @@ if (!isMainThread) {
         Object.assign(s, next); m = m2;
       }
     }
+    // 1–8 (review round 1): "perfect" also asks for `pxp` points; the highest the no-noise bot reaches with 3 hearts caps it (so
+    // perfect stays reachable), and the lowest that brings the perfect rate under the band's top is taken (one less if that drops
+    // it under the band's bottom)
+    let pxp = 0;
+    if (!hunters && m.perfRate > hi) {
+      const rate = (p) => m.xp3.filter((x) => x >= p).length / SEEDS;
+      for (pxp = 0; rate(pxp) > hi; pxp++);
+      if (rate(pxp) < lo && pxp > 0 && Math.abs(rate(pxp - 1) - hi) < Math.abs(rate(pxp) - lo)) pxp--;
+      // the no-noise bot, told to gather pxp points before the boss, must still make "perfect" (and "good" from 2 hearts)
+      const reach = async (p) => { const [a, b] = await Promise.all([play({ n, ...s, pxp: p, profile: 'exact', seed: 1 }), play({ n, ...s, pxp: p, profile: 'exact', seed: 1, lives: 2 })]); return a.lives >= 3 && a.grade && a.xp >= p && b.lives === 2 && b.grade === 'good'; };
+      while (pxp > 0 && !(await reach(pxp))) pxp--;
+      log.push(`pxp ${pxp}: perfect ${rate(pxp).toFixed(3)}`);
+      m = { ...m, perfRate: rate(pxp) };
+    }
     const ok = m.okRate >= bar, band = m.perfRate >= lo && m.perfRate <= hi;
-    const row = { n, h: s.h, see: s.see, bossSee: s.bossSee, rates: { okProf: OK_PROF(n), ok: r3(m.okRate), perfProf: PERF_PROF(n), perfect: r3(m.perfRate), seeds: SEEDS }, ok, band };
+    const row = { n, h: s.h, see: s.see, bossSee: s.bossSee, ...(pxp ? { pxp } : {}), rates: { okProf: OK_PROF(n), ok: r3(m.okRate), perfProf: PERF_PROF(n), perfect: r3(m.perfRate), seeds: SEEDS }, ok, band };
     console.log(`level ${String(n).padStart(2)}  ok ${(m.okRate * 100).toFixed(1).padStart(5)}% (bar ${bar * 100}%, ${OK_PROF(n)})${ok ? '' : ' BELOW'}  perfect ${(m.perfRate * 100).toFixed(1).padStart(5)}% (band ${Math.round(lo * 100)}–${Math.round(hi * 100)}%, ${PERF_PROF(n)})${band ? '' : ' OUT'}  h ${s.h ?? '-'} see ${s.see}   [${log.join(' → ')}]`);
     return row;
   }

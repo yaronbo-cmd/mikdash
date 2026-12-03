@@ -358,6 +358,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         g.save(); if (lost) { g.translate(hx, hy); g.scale(1 + lost * 0.5, 1 + lost * 0.5); g.translate(-hx, -hy); }
         drawHeart(g, hx, hy, HEART, full || lost > 0.5, lost > 0 ? 1 : 0); g.restore();
       }
+      // the points "perfect" asks for (levels 1–8), beside the hearts
+      if (L.pxp) { const got = W.xp >= L.pxp; text(`${got ? '✓ ' : ''}נקודות ${Math.min(W.xp, L.pxp)}/${L.pxp}`, VW / 2 - 104, b.y + b.h + 18, 14, got ? '#B8FF9A' : '#FFF6E0', 800, 'center', FONT, 'rtl', 4); }
       // the jugs on the button
       if (hasJugs) { boostBtn.querySelector('b').textContent = `${W.jugs}/${JUGS_MAX}`; boostBtn.classList.toggle('off', W.jugs === 0 && W.boostD <= 0); boostBtn.classList.toggle('on', W.boostD > 0); }
       // the mini-map
@@ -436,7 +438,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
           chip((Wd - ww) / 2, cy - hh / 2, ww, hh, 'rgba(20,12,4,0.7)', 18);
           g.font = `900 26px ${SERIF}`; const f1 = Math.min(26, (26 * (ww - 30)) / Math.max(1, g.measureText(title).width));
           text(title, Wd / 2, cy - 14, f1, '#FFE27A', 900, 'center', SERIF, 'rtl', 5);
-          const gl = goalLine(L); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
+          const gl = goalLine(L) + (L.pxp ? ` · מושלם: ${L.pxp} נקודות בלי לאבד לב` : ''); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
           text(gl, Wd / 2, cy + 22, Math.max(10.5, f3), '#FFF3D6', 800, 'center');
           g.restore();
         }
@@ -447,7 +449,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         if (win && !REDUCED) { g.save(); g.globalAlpha = (finale.grade === 'perfect' ? 0.32 : 0.2) * q; g.translate(Wd / 2, Hd * 0.42); g.rotate(t / 2400); for (let k = 0; k < 16; k++) { g.rotate(TAU / 16); g.fillStyle = '#FFE7A0'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.max(Wd, Hd), -46); g.lineTo(Math.max(Wd, Hd), 46); g.closePath(); g.fill(); } g.restore(); }
         const sz = Math.min(Wd * 0.07, Hd * 0.12) * (0.7 + 0.3 * ease(q));
         const msg = win ? 'השיירה הגדולה הצטרפה!' : 'הלבבות נגמרו';
-        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
+        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: W.lives >= 3 ? `טוב! למושלם: ${L.pxp} נקודות (היו ${W.xp})` : 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
         g.save(); g.globalAlpha = q; g.font = `900 ${sz}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         g.lineWidth = sz * 0.15; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(msg, Wd / 2, Hd * 0.4);
         g.fillStyle = win ? lin(g, 0, Hd * 0.4 - sz / 2, 0, Hd * 0.4 + sz / 2, GOLD) : '#F2E8DA'; g.fillText(msg, Wd / 2, Hd * 0.4);

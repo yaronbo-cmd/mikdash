@@ -396,7 +396,8 @@ export function replay(L, inputs, n, o) {
   return W;
 }
 
-export const gradeOf = (W) => (W.over === 'win' ? (W.lives >= 3 ? 'perfect' : W.lives === 2 ? 'good' : 'ok') : W.over === 'fail' ? 'fail' : null);
+/** the grade: ok = a win; good = 2 hearts (or 3 short of the level's `pxp` points); perfect = 3 hearts and at least `pxp` XP */
+export const gradeOf = (W) => (W.over === 'win' ? (W.lives >= 3 ? ((W.xp || 0) >= ((W.L && W.L.pxp) || 0) ? 'perfect' : 'good') : W.lives === 2 ? 'good' : 'ok') : W.over === 'fail' ? 'fail' : null);
 export const scoreOf = (W) => 1000 * Math.max(0, W.lives) + W.xp;
 
 /** a hash of the whole state, numbers rounded to 1e-6 (§0.3) */

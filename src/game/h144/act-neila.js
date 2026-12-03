@@ -59,7 +59,7 @@ export const NEILA_ACT = {
         }
         A.hint = cur() ? LBL[kind()] : '';
       },
-      draw(g, A) { if (!cur()) return; const p = btn(A), k = kind(); A.disc(p.x, p.y, 26 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.hand(p.x, p.y); A.text((k === 'ring' ? '⬆ ' : RIGHTS[k] ? '' : '🔑 ') + LBL[k], p.x, p.y - 40, { px: 14 }); if (k === 'ring' && A.has('ring')) A.seg(p, A.has('ring'), 'rgba(255,235,190,.6)', 4); },
+      draw(g, A) { if (!cur()) return; const p = btn(A), k = kind(); A.disc(p.x, p.y, 26 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.hand(p.x, p.y); A.text(k === 'ring' ? '⬆' : RIGHTS[k] ? '✋' : '🔑', p.x, p.y - 40, { px: 20, stroke: false }); if (k === 'ring' && A.has('ring')) A.seg(p, A.has('ring'), 'rgba(255,235,190,.6)', 4); },
       at() { return Q ? { x: frameOf(gk).c, y: FLOOR + 6, z: frameOf(gk).f } : { x: W4.slab[0], y: FLOOR + 2, z: W4.slab[1] }; },
       dbg() { return { step: cur(), i, n: seq.length, pts }; },
     };

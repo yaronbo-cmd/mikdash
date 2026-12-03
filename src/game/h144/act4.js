@@ -62,7 +62,8 @@ export function loupe(A, cx, cy, R, fn, o = {}) {
   if (o.from) A.seg({ x: cx, y: cy + R }, o.from, 'rgba(255,235,190,.35)', 2, [4, 6]);
 }
 /** the loupe's place: the upper middle of the screen, clear of the two corners and of the line at the top */
-export const loupeAt = (A, side = 0) => ({ x: A.W / 2 + side * Math.min(170, A.W * 0.22), y: Math.max(150, A.H * 0.4), R: Math.min(92, A.H * 0.24) });
+// (under the hint's bar: the loupe's top just below it)
+export const loupeAt = (A, side = 0) => ({ x: A.W / 2 + side * Math.min(170, A.W * 0.22), y: Math.max(190, A.H * 0.52), R: Math.min(86, A.H * 0.22) });
 /** a wood board in the loupe (x, y, w, h), with its grain */
 export function board(g, x, y, w, h, c = '#B07A40') {
   g.fillStyle = c; g.fillRect(x, y, w, h);

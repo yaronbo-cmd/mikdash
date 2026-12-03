@@ -97,7 +97,7 @@ export const BARIACH_ACT = {
       },
       draw(g, A) {
         if (!M || M.done) return;
-        const p = M.part, R = rightBtn(A), Lb = leftBtn(A), P = loupeAt(A, 0);
+        const p = M.part, R = rightBtn(A), Lb = leftBtn(A), P = lpB(A);
         if (p === 'box') { drawSight(A, P); const h = housePt(A); A.disc(h.x, h.y, 24 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('🔨', h.x, h.y - 36, { px: 20, stroke: false }); }
         if (p === 'head') { const h = S(A, V.beam.position); A.disc(h.x - 40, h.y, 18 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('⬆', Lb.x, Lb.y, { px: 36, stroke: false }); if (M.box.rub) { const q = housePt(A); A.disc(q.x, q.y, 20, 'rgba(30,20,10,.6)', 'rgba(255,235,190,.8)', 2); A.text('↺', q.x, q.y, { px: 18, stroke: false }); } }
         if (p === 'slide') { const b = beamPt(A); A.text('➡', b.x + 40, b.y - 26, { px: 30, stroke: false }); for (const i of [0, 1]) if (M.ajar[i] && M.bolt.stuck === i) { const e = edgePt(A, i); A.disc(e.x, e.y, 26 + 3 * Math.sin(A.t * 6), null, '#FFD24A', 3); A.hand(e.x, e.y); } }
@@ -114,9 +114,11 @@ export const BARIACH_ACT = {
     let A0 = null; const b0 = def.build; def.build = (A) => { A0 = A; b0(A); };
     const edgePt = (A, i) => S(A, onLeaf(A.T, Q.leaves[i], 4.6, 6, 0));
     const lenPt = (A, L) => { const Lb = leftBtn(A); return { x: Lb.x - 50 + LENS.indexOf(L) * 34, y: Lb.y + 20 }; };
-    const holePt = (A, i) => { const P = loupeAt(A, 0); return { x: P.x - 30 + i * 30 - (M.n - 1) * 15 + 30, y: P.y + P.R + 30 }; };
+    const holePt = (A, i) => { const P = lpB(A); return { x: P.x - 30 + i * 30 - (M.n - 1) * 15 + 30, y: P.y + P.R + 30 }; };
     /** THE PARTS THE HANDS TOUCH (spec §0: "נוגעים בחלק שרואים"): the pin house on the west leaf (its pegs, the soft plate,
      *  the key's hole), the beam (pulled, pushed in and out), the leaves' edges, the marble slab and its chain */
+    /** the loupe on the side away from the pin house (the house is what the hand touches) */
+    const lpB = (A) => (Q ? loupeAt(A, housePt(A).x > A.W / 2 ? -1 : 1) : loupeAt(A, 0));
     const housePt = (A) => { const L = Q.leaves[0]; if (L.house) { const v = new A.T.Vector3(); L.house.getWorldPosition(v); return S(A, v); } return S(A, onLeaf(A.T, L, 3.5, 3, 0)); };
     const beamPt = (A) => S(A, V.beam.position);
     const slabPt = (A) => S(A, V.slab.position);
@@ -152,16 +154,16 @@ export const BARIACH_ACT = {
     }
     function hintOf(A) {
       const p = M.part;
-      if (p === 'box') A.hint = 'שמאל: מזיזים את בית הפינים עד שרואים את פי הכיס כולו · ואז נוגעים בבית: יתדות';
-      else if (p === 'head') A.hint = 'שמאל: מרימים את ראש הנגר על המוביל';
-      else if (p === 'slide' && M.bolt.stuck == null) A.hint = 'ימין: מחליקים את הנגר מזרחה';
-      else if (p === 'soot') A.hint = M.plate ? 'נוגעים שוב בבית: לוחצים על הלוח' : 'נוגעים בבית הפינים: הלוח הרך ברצפת החריץ';
-      else if (p === 'key') A.hint = 'נוגעים בחור, ובוחרים יתד מול הקו השחור · נגיעה שנייה בחור: קובעים';
-      else if (p === 'trial') A.hint = A.lv === 3 ? 'נוגעים בבית הסגור: מנסים את המפתח' : 'שמאל: המפתח פנימה ולמעלה · נוגעים בנגר: מושכים';
+      if (p === 'box') A.hint = 'פי הכיס כולו, ואז יתדות';
+      else if (p === 'head') A.hint = 'ראש הנגר על המוביל';
+      else if (p === 'slide' && M.bolt.stuck == null) A.hint = 'מחליקים את הנגר מזרחה';
+      else if (p === 'soot') A.hint = M.plate ? 'לוחצים על הלוח' : 'הלוח הרך לבית הפינים';
+      else if (p === 'key') A.hint = 'יתד מול הקו השחור';
+      else if (p === 'trial') A.hint = A.lv === 3 ? 'מנסים את המפתח' : 'מפתח למעלה, ומושכים';
       else if (p === 'tlock') A.hint = 'נעילת ניסיון: ' + TL_LBL[M.tlockStep()];
       else if (p === 'open') A.hint = 'השער נפתח: ' + OP_LBL[M.openStep()];
-      else if (p === 'slab') A.hint = 'שמאל: הטבלה מעל מקומה · נוגעים בה: מורידים';
-      else if (p === 'hang') A.hint = 'תולים את המפתחות על השלשלת';
+      else if (p === 'slab') A.hint = 'הטבלה מעל מקומה, ומורידים';
+      else if (p === 'hang') A.hint = 'המפתחות על השלשלת';
       else if (p === 'seq') A.hint = 'הסדר: הטבלה, המפתח, הפשפש, ובחזרה';
     }
     function drawSight(A, P) {

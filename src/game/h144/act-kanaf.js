@@ -61,7 +61,7 @@ export const KANAF_ACT = {
       cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
         A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => actPt(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
-        A.hint = A.lv === 3 ? 'קורה ראשונה: שמאל מכוון את קצה הקורה אל הגומה שבאבן, ימין דוחף פנימה' : 'שמאל: גובה הלוח מול השקעים · ימין: דוחפים אותו אל החלק העומד';
+        A.hint = A.lv === 3 ? 'הקורה אל הגומה שבאבן' : 'הלוח מול השקעים, ודוחפים';
       },
       claim(f, A) {
         if (!M || M.done) return null;
@@ -170,7 +170,7 @@ export const KANAF_ACT = {
     function onEvent(e, A) {
       const k = e.k;
       if (k === 'tenon') { A.snd('tap'); A.buzz(10); }
-      else if (k === 'seated') { A.snd('wood'); A.buzz(25); try { const p = A.at(); X.dust(p.x, p.y, p.z, 6, 2); } catch (er) { /* */ } A.hint = 'ימין: לאורך התפר, על שלושת היתדות, בתנועה אחת'; }
+      else if (k === 'seated') { A.snd('wood'); A.buzz(25); try { const p = A.at(); X.dust(p.x, p.y, p.z, 6, 2); } catch (er) { /* */ } A.hint = 'לאורך התפר, בתנועה אחת'; }
       else if (k === 'blocked') { A.snd('thud'); A.hint = e.high ? 'השגמים פוגעים מעל השקעים: מורידים מעט ודוחפים שוב' : 'השגמים פוגעים מתחת לשקעים: מרימים מעט ודוחפים שוב'; }
       else if (k === 'stuck') { A.snd('thud'); A.hint = 'השגם עבה: דחיפה קצרה, משיכה קטנה, ושוב'; }
       else if (k === 'pulse') A.snd('tap');
@@ -184,11 +184,11 @@ export const KANAF_ACT = {
       else if (k === 'nextLeaf') { A.say('הכנף הראשונה עומדת. עכשיו השנייה', 2200); }
     }
     function hintOf(A) {
-      if (M.part === 'test') A.hint = 'ימין: לוחצים על מנוף הרגל, והכנף מתרוממת';
-      else if (M.part === 'batten' && m.lv === 1) A.hint = 'ימין: לאורך הבריח, על שלוש היתדות';
-      else if (M.part === 'batten') { const p = M.peg(); if (M.cur().batten.stump) A.hint = 'ימין: הצבת שולפת את הגדם'; else if (p && p.kind === 'off') A.hint = 'שמאל: מזיזים את הבריח עד שסהר קטן של עץ חוסם את החור · ימין: מכים'; else if (p) A.hint = 'שמאל: יתד מהמגש, מעט רחב מהעין · ימין: מכים'; }
-      else if (M.part === 'fix' && m.lv === 2) { const L = M.cur(); A.hint = L.fixing == null ? 'שמאל: נוגעים ביתד שחורק' : !L.fixOut ? 'ימין: שולפים אותו' : 'שמאל: יתד עבה ממנו'; }
-      else if (M.part === 'fix') A.hint = 'פס אור בתפר: עוברים עליו שוב, על שלוש היתדות';
+      if (M.part === 'test') A.hint = 'לוחצים על מנוף הרגל';
+      else if (M.part === 'batten' && m.lv === 1) A.hint = 'לאורך הבריח, על היתדות';
+      else if (M.part === 'batten') { const p = M.peg(); if (M.cur().batten.stump) A.hint = 'שולפים את הגדם'; else if (p && p.kind === 'off') A.hint = 'סהר עץ קטן בחור, ומכים'; else if (p) A.hint = 'יתד מעט רחב מהעין'; }
+      else if (M.part === 'fix' && m.lv === 2) { const L = M.cur(); A.hint = L.fixing == null ? 'נוגעים ביתד שחורק' : !L.fixOut ? 'שולפים אותו' : 'יתד עבה ממנו'; }
+      else if (M.part === 'fix') A.hint = 'פס אור: עוברים שוב';
     }
     /** the close look at the joint: the fixed part's three mortises, the new plank's three tenons, the light between them */
     function drawJoint(A) {
@@ -272,7 +272,7 @@ export const KANAF_ACT = {
       for (const e of A.drain(M)) {
         if (e.k === 'blocked') { A.snd('thud'); A.hint = e.high ? 'גבוה מדי: מורידים מעט' : 'נמוך מדי: מרימים מעט'; }
         else if (e.k === 'beamIn' || e.k === 'boardDone') { A.snd('wood'); A.buzz(20); }
-        else if (e.k === 'boardIn') { A.snd('wood'); A.hint = 'ימין: לאורך הקרש, על שלוש היתדות'; }
+        else if (e.k === 'boardIn') { A.snd('wood'); A.hint = 'לאורך הקרש, על היתדות'; }
         else if (e.k === 'walk') { A.say('הרצפה מונחת. עכשיו הולכים עליה ומקשיבים', 2600); Fl.kohen.visible = true; }
         else if (e.k === 'floorFix') { A.snd('settle'); A.say(e.kind === 'peg' ? 'יתד עבה: הקרש שקט' : 'טריז מתחת לקורה: הרצפה שקטה', 2000); }
         else if (e.k === 'floorMiss') A.snd('tap');
@@ -292,7 +292,7 @@ export const KANAF_ACT = {
         if ((jump || sink) && ((A.t * 2) | 0) !== V.cr) { V.cr = (A.t * 2) | 0; A.snd('grind'); A.buzz(12); }
       }
       if (M.done && !A.sent) { A.sent = true; A.say('השומר עלה ועבר: הרצפה מחזיקה', 2600); A.snd('tier'); A.finish(M.result(), M.out()); }
-      A.hint = M.part === 'beam' ? 'שמאל: קצה הקורה מול הגומה באבן · ימין: דוחפים פנימה' : M.part === 'board' ? (M.board() && M.board().in ? 'ימין: לאורך הקרש, על שלוש היתדות' : 'שמאל: גובה הקרש · ימין: דוחפים למקום') : M.part === 'walk' ? 'שמאל: הולכים על הרצפה · ימין: נוגעים במקום שזז · השומר עולה בכפתור' : '';
+      A.hint = M.part === 'beam' ? 'הקורה אל הגומה שבאבן' : M.part === 'board' ? (M.board() && M.board().in ? 'לאורך הקרש, על היתדות' : 'הקרש בגובה, ודוחפים') : M.part === 'walk' ? 'נוגעים במקום שזז' : '';
     }
     function drawFloor(g, A) {
       const R = actPt(A), Fd = M.floor;

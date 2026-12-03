@@ -63,7 +63,7 @@ export const CAL = [
   {n: 21, h: 0.7, see: 5, bossSee: 6, pxp: 160, pseed: 6, rates: {okProf: "mid", ok: 0.7, perfProf: "pro", perfect: 0.133, seeds: 60}, ok: true, band: true},
   {n: 22, h: 0.85, see: 5, bossSee: 6, pxp: 126, pseed: 4, rates: {okProf: "mid", ok: 0.717, perfProf: "pro", perfect: 0.133, seeds: 60}, ok: true, band: true},
   {n: 23, h: 0.825, see: 5, bossSee: 6, pxp: 163, pseed: 1, rates: {okProf: "mid", ok: 0.667, perfProf: "pro", perfect: 0.117, seeds: 60}, ok: true, band: true},
-  {n: 24, h: 0.7, see: 5, bossSee: 6, rates: {okProf: "mid", ok: 0.65, perfProf: "pro", perfect: 0.233, seeds: 60}, ok: true, band: false},
+  {n: 24, h: 0.7, see: 5, bossSee: 6, pxp: 144, pseed: 6, rates: {okProf: "mid", ok: 0.65, perfProf: "pro", perfect: 0.15, seeds: 60}, ok: true, band: true},
 ];
 // ── /CAL ──
 

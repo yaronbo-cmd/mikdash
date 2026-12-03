@@ -151,7 +151,7 @@ export function playShir(o) {
     function banner(text, op = {}) { banners.push({ text, t0: now() + (op.delay || 0), dur: op.dur || 1400, size: op.size || 30, y: op.y != null ? op.y : 0.33, col: op.col || GOLD }); }
     const laneCx = (l) => Lo.x[l] + Lo.w / 2;
     const midW = () => Lo.x[2] - Lo.x[1] - Lo.w;                          // the width of the middle stand, between lanes 1 and 2
-    const topBand = () => 4 + 52 + 10 + 18;                               // under the board (52 px) and its strings (§2.2)
+    const topBand = () => 4 + 52 + 10 + 26;                               // under the board (52 px) and its strings (§2.2)
     function burst(x, y, nP, cols, op = {}) {
       for (let k = 0; k < (REDUCED ? Math.min(5, nP) : nP); k++) {
         const a = op.dir != null ? op.dir + (Math.random() - 0.5) * (op.spread || 2) : Math.random() * TAU, v = (op.v || 3) * (0.4 + Math.random());
@@ -452,7 +452,7 @@ export function playShir(o) {
         let sc = k < 0.15 ? 0.6 + (k / 0.15) * 0.45 : k < 0.25 ? 1.05 - ((k - 0.15) / 0.1) * 0.05 : 1;
         g.save(); g.font = `900 ${size}px ${SERIF}`;
         if (inPlay) sc *= Math.min(1, (midW() - 12) / Math.max(1, g.measureText(b.text).width + 8));
-        g.globalAlpha = k > 0.8 ? (1 - k) / 0.2 : 1; g.translate(Wd / 2, inPlay ? topBand() + 26 : Hd * b.y); g.scale(sc, sc);
+        g.globalAlpha = k > 0.8 ? (1 - k) / 0.2 : 1; g.translate(Wd / 2, inPlay ? topBand() + 28 : Hd * b.y); g.scale(sc, sc);
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         g.lineWidth = inPlay ? 4 : 6; g.strokeStyle = '#2A1404'; g.strokeText(b.text, 0, 0);
         g.fillStyle = lin(g, 0, -size / 2, 0, size / 2, [[0, b.col[0]], [0.5, b.col[1]], [1, b.col[2]]]); g.fillText(b.text, 0, 0); g.restore();

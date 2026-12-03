@@ -162,8 +162,11 @@ export function createJuice18(o = {}) {
   /** "<המקצוע> — רמה N!": the stamp, the banner, the flourish, the craftsman's hand charged (contract 1) */
   function levelUp(sh) {
     stats.ups++; call(o.persist);
+    // ── h114 ── (ירון 9.11: "הסתת רמה 4" popped mid-act with nothing to say why): inside a stage minigame the level-up waits for the
+    // act's end and says what earned it; the "יד של אומן" button is not there, so it is not announced ── /h114 ──
+    if (typeof document !== 'undefined' && document.body && document.body.classList.contains('h109-act')) { st.ups = st.ups || {}; st.ups[sh.craft] = { name: sh.name, level: Math.max(sh.level, (st.ups[sh.craft] && st.ups[sh.craft].level) || 0) }; call(o.emit, 'craftLevel', { craft: sh.craft, level: sh.level }); return; }
     call(ui.stamp, `${sh.name} — רמה ${sh.level}!`, { ms: 1300 });
-    call(ui.banner, 'יד של אומן מוכנה!', { ms: 2200 });
+    if (!(typeof document !== 'undefined' && document.querySelector('.gm.h109-own'))) call(ui.banner, 'יד של אומן מוכנה!', { ms: 2200 });
     OPT.level = sh.level; play('levelUp', 'fanfare', OPT); call(o.haptic, [20, 40, 30]);
     const T = call(o.twin); if (T && T.event) for (let i = 0; i < 3; i++) call(T.event, 'jobDone', { q: 1 });   // (twin.js: each q ≥ .9 charges a third of the hand)
     call(o.emit, 'craftLevel', { craft: sh.craft, level: sh.level });
@@ -182,10 +185,12 @@ export function createJuice18(o = {}) {
     const at = d.at, P = !!d.perfect, soft = d.grade === 'soft' || (!P && d.quality != null && d.quality < 0.7), text = d.text != null ? String(d.text) : '+1';
     const S = call(o.stages);
     // 1 · the world: dust (sparks on the gold) — the stages' pooled bursts
-    if (at && S) { call(S.dustBurst, at.x, at.y, at.z, P ? 12 : soft ? 4 : 7, 2.4, 2, 1.2); if (P) call(S.sparkBurst, at.x, at.y + 0.6, at.z, 18, 4, 6); }
+    // ── h134 ── (d.dust: the burst's scale — stage 11's close-ups over a horn an amah wide, where 2.4-amah puffs filled the screen; d.lift: the word's height over `at`) ── /h134 ──
+    const dsc = d.dust != null ? +d.dust : 1;
+    if (at && S && dsc > 0) { call(S.dustBurst, at.x, at.y, at.z, P ? 12 : soft ? 4 : 7, 2.4 * dsc, 2 * dsc, 1.2); if (P) call(S.sparkBurst, at.x, at.y + 0.6 * dsc, at.z, 18, 4 * dsc, 6 * dsc); }
     // 2 · the screen point
     let x = W() / 2, y = H() * 0.45;
-    if (scr(at, 1.6)) { x = pt.x; y = pt.y - 24; }
+    if (scr(at, d.lift != null ? +d.lift : 1.6)) { x = pt.x; y = pt.y - 24; }
     x = Math.max(40, Math.min(W() - 40, x)); y = Math.max(70, Math.min(H() - 60, y));
     // 3 · the impact flash (1-f attack, 6-f fade; gold and bigger on the perfect) + the perfect's gold vignette
     const f = st.f[st.fi++ % FLASH]; f.ab ^= 1; sv(f.el, '--x', x); sv(f.el, '--y', y + 18); cls(f.el, P ? 'jx-f g' : 'jx-f', f.ab); f.t1 = t0 + 320;
@@ -313,6 +318,16 @@ export function createJuice18(o = {}) {
   mount();   // (the layer and the touch's clock from the start: the first touch is timed too)
   return {
     hit, result, big, fly, xp: XP,
+    // ── h114 ── the level-ups held during a minigame, said at its end with the reason (→ true when one was shown) ── /h114 ──
+    flushUps(why, o2) {
+      const L = Object.values(st.ups || {}); st.ups = {}; if (!L.length) return false;
+      const u = L[L.length - 1];
+      // ── h132 ── (review P5: { strip } — the level said in the one top line, the view left clear; no stamp over the screen) ── /h132 ──
+      if (o2 && o2.strip) call(ui.banner, `${u.name} — רמה ${u.level}!`, { ms: 2600 });
+      else { call(ui.stamp, `${u.name} — רמה ${u.level}!`, { ms: 1500 }); call(ui.banner, why || 'עלית רמה בזכות העבודה המדויקת', { ms: 2600 }); }
+      OPT.level = u.level; play('levelUp', 'fanfare', OPT); call(o.haptic, [20, 40, 30]);
+      return true;
+    },
     /** the game's bus (index.js sends these only under two thumbs): a course closed at his stage, a stage done */
     event(type, d = {}) { if (type === 'course') big('course', d); else if (type === 'stageDone') big('stage', d); },
     /** tests: the timings and the counts */

@@ -9,6 +9,7 @@
  * Per-frame work (frame()) only moves a handful of pooled elements; nothing is created per frame.
  * ──────────────────────────────────────────────────────────────────────────── */
 import { CSS } from './ui.css.js';
+import { MILESTONE } from './score.js';   // ── b141 ── ── /b141 ──
 import { PROJ, PH, PH_N, FIELD_N, FIELD_OF, SOURCES, UPGRADES, EVENTS, keyOf, keyWords, SEG } from './content.js';
 import { PAY } from './content.js';   // ── econ14 ── ── /econ14 ──
 import * as SHOP from './shop.js';   // ── econ14 ── אוצר המלאכה ── /econ14 ──
@@ -27,6 +28,7 @@ import * as AR from './hooks/around.js';
 import * as ARU from './hooks/around-ui.js';
 import * as RDU from './hooks/riddle-ui.js';
 import * as RDL from './hooks/riddle.js';
+import { presentHref, PRESENT_HINT } from './present.js';   // ── present132 ── ── /present132 ──
 // ── /hook20 ──
 
 /* ───────── helpers ───────── */
@@ -263,7 +265,6 @@ export function createUI({ root, ctx }) {
       case 'demoExit': if (act.exitDemo) act.exitDemo(); else act.toggleDemo(); break;   // ── flow8 ── the demo's exit chip
       case 'whole': closeSheet(); act.enterWhole(); break;
       case 'avodah': closeSheet(); act.enterAvodah(); break;
-      case 'yard44': closeSheet(); if (act.openYard) act.openYard(); break;   // ── fable32 (build 44) ── חצר האומנים ── /fable32 ──
       case 'scenes': closeSheet(); if (window.__openScenes) window.__openScenes(d.k || 'tour'); break;   // ── scenes ──
       case 'newGame': if (!confirmNew) { confirmNew = true; renderSheet(); } else { confirmNew = false; closeSheet(); act.newGame(); } break;
       case 'newNo': confirmNew = false; renderSheet(); break;
@@ -591,7 +592,7 @@ export function createUI({ root, ctx }) {
   let scView = null, scDash = '', scNext = 0;
   function scPaint() {
     if (!E.sc || !scView) return;
-    const v = ctShown('score', performance.now()), f = scView.unseen ? 1 : (((v % 10000) + 10000) % 10000) / 10000, t = fmtN(v);
+    const v = ctShown('score', performance.now()), f = scView.unseen ? 1 : (((v % MILESTONE) + MILESTONE) % MILESTONE) / MILESTONE, t = fmtN(v);
     if (E.scN.textContent !== t) E.scN.textContent = t;
     const d = `${(f * 100).toFixed(1)} 100`; if (d !== scDash) { scDash = d; E.scFg.setAttribute('stroke-dasharray', d); }
     E.sc.classList.toggle('glow', f >= 0.9);
@@ -611,6 +612,8 @@ export function createUI({ root, ctx }) {
     setTimeout(() => {
       const e = doc.createElement('div'); e.className = 'gm-sg'; e.setAttribute('aria-hidden', 'true');
       e.innerHTML = `<b>+${fmtN(n)}</b>${label ? `<span>${esc(label)}</span>` : ''}`;
+      const live = rootEl.querySelectorAll('.gm-sg').length;   // notes still showing: this one goes below them, never on top
+      if (live) e.style.marginTop = (live * 30) + 'px';
       rootEl.appendChild(e); requestAnimationFrame(() => e.classList.add('on'));
       setTimeout(() => bump('score', n), 480);   // the number ticks up as the note lifts
       setTimeout(() => e.remove(), 1700);
@@ -656,7 +659,7 @@ export function createUI({ root, ctx }) {
   }
   /** the treasure's sheet: the score, the way to the next coin, the title ladder, the 15 faces (what is had, what is still to come) */
   function treasureHTML(G) {
-    const g = ctx.score ? ctx.score() : { total: 0, coins: 0, unseen: 0, next: 10000, left: 10000, frac: 0, title: null, nextTitle: null };
+    const g = ctx.score ? ctx.score() : { total: 0, coins: 0, unseen: 0, next: MILESTONE, left: MILESTONE, frac: 0, title: null, nextTitle: null };
     const have = Math.max(0, g.coins - g.unseen), list = (G.dinars || []).slice(0, have), by = {};
     for (const d of list) by[d.stage || '?'] = (by[d.stage || '?'] || 0) + 1;
     const lad = [[1, 'פועל'], [3, 'אומן'], [6, 'אומן בכיר'], [10, 'ראש אומנים'], [15, 'בונה הבית']];
@@ -701,7 +704,7 @@ export function createUI({ root, ctx }) {
      by one (FUN7 P0 1). A burst keeps its last five. */
   const TOAST_GAP = 1500, tq = [];
   let tCur = null, tPump = 0;
-  const toastHeld = () => !!rootEl && (rootEl.classList.contains('gm-cinema') || !!doc.querySelector('.fx-mg, div.m3, .gm-mo, div.g10') || !!(ctx.act.strikeRun && ctx.act.strikeRun() && !(tq[0] && tq[0].pause)));   // ── flow8 ── (DESIGN8B R6) none during a strike run — ── director13 ── (a toast that IS the pause — a course end's beat — is not held by the run: PRODUCER13 m1, "no toast נדבך 1 מתוך 6 on screen")
+  const toastHeld = () => !!rootEl && ((doc.body && doc.body.classList.contains('h109-act')) /* ── h114 ── (no toast over a stage minigame) ── /h114 ── */ || rootEl.classList.contains('gm-cinema') || !!doc.querySelector('.fx-mg, div.m3, .gm-mo, div.g10') || !!(ctx.act.strikeRun && ctx.act.strikeRun() && !(tq[0] && tq[0].pause)));   // ── flow8 ── (DESIGN8B R6) none during a strike run — ── director13 ── (a toast that IS the pause — a course end's beat — is not held by the run: PRODUCER13 m1, "no toast נדבך 1 מתוך 6 on screen")
   function toast(o = {}) {
     if (!rootEl) return;
     tq.push(o);
@@ -1100,10 +1103,15 @@ export function createUI({ root, ctx }) {
     h += sg('popups', 'חלונות מידע', [['show', 'מופיעים'], ['book', 'רק בספר']], s.popups === 'book' ? 'book' : 'show');   // ── land17 ── (§0.5)
     h += tg('demo', T.demoMode, T.demoNote, !!G.demo);
     // ── hooks ── the label follows the building (a preview → the altar complete → Chanukat HaBayit; hooks/avodah.js)
-    const avL = ctx.act && ctx.act.canAvodah ? ((ctx.hooks && ctx.hooks() && ctx.hooks().avodahMenu) ? ctx.hooks().avodahMenu() : { t: 'העבודה בבית · שלב ב׳', sub: 'התמיד, הקטורת והנרות — לפי השעון האמיתי' }) : null;
-    if (ctx.act && ctx.act.canYard) h += `<button class="gm-btn gm-btn-block" data-a="yard44" style="width:100%;margin:6px 0 4px">${ICON.star} חצר האומנים<small style="display:block;font-weight:500;font-size:12px;opacity:.85">תרגול כל עבודה, בכל רמה שנפתחה — בלי לבנות</small></button>`;   // ── fable32 (build 44) ── ── /fable32 ──
-    if (avL) h += `<button class="gm-btn gm-btn-gold gm-btn-block" data-a="avodah" style="width:100%;margin:6px 0 10px">${ICON.star} ${esc(avL.t)}<small style="display:block;font-weight:500;font-size:12px;opacity:.85">${esc(avL.sub)}</small></button>`;
-    if (ctx.act && ctx.act.canAvodah) h += `<button class="gm-btn gm-btn-block" data-a="scenes" data-k="tour" style="width:100%;margin:0 0 10px">${ICON.star} סיור בבית המקדש<small style="display:block;font-weight:500;font-size:12px;opacity:.85">ההיכל, הכיור, לשכת הטלאים · איפה הארון? · יום הכיפורים</small></button>`;   // ── scenes ──
+    // ── present132 ── (LINE=new) the same two entries, in their places and look, as links to the presentation version (game/present.js)
+    const PU = ctx.act && !ctx.act.canAvodah && ctx.act.presentUrl ? ctx.act.presentUrl : null;
+    const ent = (cls, data, kind, inner) => (PU ? `<a class="${cls}" href="${esc(presentHref(kind, PU))}" target="_blank" rel="noopener" data-present="${kind}" style="width:100%;box-sizing:border-box;text-decoration:none;color:inherit;margin:${kind === 'tour' ? '0 0 10px' : '6px 0 10px'}">${inner}</a>`
+      : `<button class="${cls}" ${data} style="width:100%;margin:${kind === 'tour' ? '0 0 10px' : '6px 0 10px'}">${inner}</button>`);
+    const hint = PU ? ' · ' + PRESENT_HINT : '';
+    // ── /present132 ──
+    const avL = ctx.act && (ctx.act.canAvodah || PU) ? ((ctx.hooks && ctx.hooks() && ctx.hooks().avodahMenu) ? ctx.hooks().avodahMenu() : { t: 'העבודה בבית · שלב ב׳', sub: 'התמיד, הקטורת והנרות — לפי השעון האמיתי' }) : null;
+    if (avL) h += ent('gm-btn gm-btn-gold gm-btn-block', 'data-a="avodah"', 'preview', `${ICON.star} ${esc(avL.t)}<small style="display:block;font-weight:500;font-size:12px;opacity:.85">${esc(avL.sub + hint)}</small>`);   // ── present132 ── ent()
+    if (ctx.act && (ctx.act.canAvodah || PU)) h += ent('gm-btn gm-btn-block', 'data-a="scenes" data-k="tour"', 'tour', `${ICON.star} סיור בבית המקדש<small style="display:block;font-weight:500;font-size:12px;opacity:.85">ההיכל, הכיור, לשכת הטלאים · איפה הארון? · יום הכיפורים${esc(hint)}</small>`);   // ── scenes ──   // ── present132 ── ent()
     h += `<div class="gm-btn-row"><button class="gm-btn" data-a="whole">${ICON.star} ${T.wholeView}</button><button class="gm-btn" data-a="sheet" data-k="book">${ICON.book} ${T.book}</button></div>`;
     // ── fable20 ── (the owner, 8.10 08:17: "תוציא אותם החוצה") the profile and the near circle as rows of their own, in portrait's menu too
     h += `<div class="gm-btn-row"><button class="gm-btn" data-a="sheet" data-k="profile">${ICON.priest} הכהן שלי</button><button class="gm-btn" data-a="sheet" data-k="circle">${ICON.crew} המשמר שלי</button><button class="gm-btn" data-a="sheet" data-k="daily">${ICON.vine} ${T.daily}</button></div>`;

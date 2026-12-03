@@ -1,0 +1,79 @@
+// build 154 — management wave 2 (src/game/nihul154/model.js): shifts, the messenger and the events. Run: node --test test/b154-model.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createWave2, EVENTS, WORKER_DINARS, STAY } from '../src/game/nihul154/model.js';
+import { createNihul } from '../src/game/nihul150/model.js';
+import { freshBase, createBaseModel } from '../src/game/base141/model.js';
+
+function setup({ built = 2, dinars = 30, yard = 0, restOn = false } = {}) {
+  const G = { b141: freshBase() };
+  G.b141.grants = dinars;
+  let t = Date.parse('2026-12-03T10:00:00Z'), rest = restOn, Y = yard;
+  const N150 = createNihul({ G: () => G, site: () => null, now: () => t, rest: () => rest });
+  const B = createBaseModel({ G: () => G, now: () => t, rest: () => rest, score: () => 0 });
+  const W = createWave2({ G: () => G, n150: () => N150, now: () => t, rest: () => rest, built: (n) => n <= built,
+    purse: { spend: (op, k) => B.spend(op, k) }, yard: () => Y, takeYard: (k) => { Y -= k; } });
+  return { G, N150, B, W, at: (x) => { t = x; }, rest: (v) => { rest = v; }, yard: () => Y };
+}
+
+test('opens by stage: nothing before stage 2; crews + one messenger after 2; field decisions + a second messenger after 4', () => {
+  assert.deepEqual(setup({ built: 1 }).W.open(), { crews: false, messenger: false, opp: false, look: false, field: false, messengers: 0 });
+  const two = setup({ built: 2 }).W.open(); assert.ok(two.crews && two.messenger && !two.field); assert.equal(two.messengers, 1);
+  const four = setup({ built: 4 }).W.open(); assert.ok(four.field); assert.equal(four.messengers, 2);
+  assert.equal(setup({ built: 1 }).W.fund('a', 3, 'chatziva').shut, true);
+});
+
+test('a shift: paid once from my dinars by op id, help counted, units land in the store only after my next FINISHED work', () => {
+  const { W, N150, B } = setup({ dinars: 30 });
+  const d0 = B.purse().dinars;
+  const r = W.fund('op1', 3, 'chatziva');
+  assert.ok(r.ok); assert.equal(r.cost, 3 * WORKER_DINARS);
+  assert.equal(B.purse().dinars, d0 - 3 * WORKER_DINARS);
+  assert.ok(W.fund('op1', 3, 'chatziva').again, 'a double tap pays once');
+  assert.equal(B.purse().dinars, d0 - 3 * WORKER_DINARS);
+  assert.equal(W.fund('op2', 2, 'chatziva').busy, true, 'one shift at a time');
+  assert.equal(W.n.help, 6);
+  assert.equal(N150.store.free('even'), 0, 'nothing before the work');
+  W.workEnd({ stars: 0 }); assert.equal(N150.store.free('even'), 0, 'a lost work does not move the shift');
+  const e = W.workEnd({ stars: 2 }); assert.equal(e.landed[0].n, 3);
+  assert.equal(N150.store.free('even'), 3); assert.equal(W.n.shift, null, 'the crew goes home: no idle figures');
+});
+
+test('a shift: sizes clamp to 2–5, no dinars → no shift (and no debt), Shabbat closed, haulage needs stones in the yard', () => {
+  const poor = setup({ dinars: 3 });
+  const r = poor.W.fund('x', 5, 'chatziva'); assert.equal(r.ok, false); assert.ok(r.lack > 0); assert.equal(poor.B.purse().dinars, 3);
+  const s = setup(); assert.equal(s.W.fund('a', 9, 'chatziva').shift.size, 5);
+  const sh = setup({ restOn: true }); assert.equal(sh.W.fund('a', 2, 'chatziva').ok, false);
+  const h = setup({ yard: 0 }); assert.equal(h.W.fund('a', 3, 'hovala').ok, false);
+  const h2 = setup({ yard: 2 }); const q = h2.W.fund('a', 4, 'hovala'); assert.ok(q.ok); assert.equal(q.shift.units, 2, 'haul only what is there');
+  h2.W.workEnd({ stars: 1 }); assert.equal(h2.yard(), 0); assert.equal(h2.N150.store.free('even'), 2);
+});
+
+test('the messenger: never inside a minigame, not before a first work, at most one event between works, two a day, fixed rotation', () => {
+  const { W, at } = setup({ built: 2 });
+  assert.equal(W.arrive('walk'), null, 'not before a first work');
+  W.workEnd({ stars: 3 });
+  assert.equal(W.arrive('act'), null, 'never inside a minigame');
+  const e1 = W.arrive('walk'); assert.ok(e1); assert.equal(e1.id, EVENTS[0].id);
+  assert.equal(W.arrive('walk'), null, 'one at a time');
+  W.dismiss(); assert.equal(W.arrive('walk'), null, 'not again before another work');
+  W.workEnd({ stars: 3 });
+  const e2 = W.arrive('walk'); assert.ok(e2); assert.notEqual(e2.id, e1.id);
+  assert.notEqual(e2.kind, 'field', 'no field decisions before stage 4'); W.dismiss();
+  W.workEnd({ stars: 3 }); assert.equal(W.arrive('walk'), null, 'two a day with one messenger');
+  at(Date.parse('2026-12-04T10:00:00Z')); assert.ok(W.arrive('walk'), 'a new day');
+});
+
+test('answers are real and once: store now, later after the next work; a missed opportunity goes after STAY works with no fine', () => {
+  const { W, N150 } = setup({ built: 4 });
+  W.workEnd({ stars: 3 });
+  const e = W.arrive('walk'); assert.equal(e.id, 'olim');
+  const a = W.answer(1); assert.ok(a.ok); assert.equal(a.got[0].k, 'later');
+  assert.equal(N150.store.free('even'), 0);
+  W.workEnd({ stars: 1 }); assert.equal(N150.store.free('even'), 4);
+  W.arrive('walk');   // shayara is skipped (empty yard) → look
+  assert.equal(W.current().kind, 'look');
+  W.workEnd({ stars: 1 }); W.workEnd({ stars: 1 });
+  assert.equal(W.current(), null, `gone after ${STAY} works`);
+  assert.equal(N150.store.free('even'), 4, 'no fine');
+});

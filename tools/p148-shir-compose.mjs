@@ -27,6 +27,9 @@ const MOVES = [1, -1, 1, -1, -1, 2, -2, 1, -1, 0];   // (music.js's contour cell
 const ROOT = { ionian: 62, dorian: 62, aeolian: 64, phrygian: 64, freygish: 62 };
 
 // §2.8 the table: n, name, mode, bpm, bars, ta, ref, knobs
+/** review round 1 (build 148): the levels whose "perfect" was too easy get a harder verse 3 — splits up to the 25% cap; in 17–23 the
+ *  second eighth in the same hand first (a busier hand), in 1–6 in the other hand (a hand switch) */
+export const HARD3 = new Set([1, 2, 5, 6, 17, 18, 19, 20, 21, 23]);
 export const T = [
   [1, 'בוקר בעזרה', 'ionian', 84, 8, 1.8, null, { lanes: 'pitch' }],
   [2, 'הנבל', 'dorian', 86, 12, 1.8, null, { alt: 0.9 }],
@@ -222,7 +225,7 @@ export function compose(row, seed) {
   // expanded, as the full note list of verse 3 (song.v3).
   const var3 = [];
   {
-    const N = notes.length, cap = Math.floor(N * 0.25), want = Math.max(Math.ceil(N * 0.10), Math.min(cap, Math.round(N * 0.18)));
+    const N = notes.length, cap = Math.floor(N * 0.25), want = HARD3.has(n) ? cap : Math.max(Math.ceil(N * 0.10), Math.min(cap, Math.round(N * 0.18)));
     const solo = (i) => !notes.some((x, j) => j !== i && x[0] === notes[i][0]);
     const stepped = [], rest = [];
     for (let i = 0; i < N - 1; i++) {
@@ -236,7 +239,7 @@ export function compose(row, seed) {
       const x = notes[i], nx = notes.find((y) => y[0] > x[0]);
       let m2 = nx[2] === x[2] ? x[2] : degMidi(mode, root, degOf(mode, root, x[2]) + (nx[2] > x[2] ? 1 : -1));
       if (Math.abs(m2 - x[2]) > 2 || Math.sign(m2 - x[2]) !== Math.sign(nx[2] - x[2]) && m2 !== x[2]) m2 = x[2];
-      for (const l2 of [x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0, x[1] ^ 1]) {
+      for (const l2 of (HARD3.has(n) && n >= 17 ? [x[1] ^ 1, x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0] : [x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0, x[1] ^ 1])) {
         const trial = { ...base(), v3: expandV3(notes, [...var3, [i, l2, m2]]) };
         if (!fairness(buildChart(trial, { s: 0.25 })).length) { var3.push([i, l2, m2]); break; }
       }

@@ -9,7 +9,7 @@ import { W4, hideGate } from './world4.js';
 import { mag } from './m-swing.js';
 
 const STEPS = ['leafA', 'leafB', 'keyUp', 'boltIn', 'keyOut'];
-const LBL = { ring: 'מגביהים את הטבלה בטבעת', take: 'נוטלים את המפתחות', leafA: 'דוחפים את הכנף המערבית', leafB: 'דוחפים את המזרחית', keyUp: 'המפתח של השער: פנימה ולמעלה', boltIn: 'הנגר מחליק פנימה', keyOut: 'המפתח החוצה', back: 'המפתחות לשלשלת', down: 'הטבלה למקומה' };
+const LBL = { ring: 'מגביהים את הטבלה בטבעת', take: 'נוטלים את המפתחות', leafA: 'דוחפים את הכנף המערבית', leafB: 'דוחפים את המזרחית', keyUp: 'המפתח למעלה, ומחליקים אל הנגר', boltIn: 'הנגר מחליק פנימה', keyOut: 'המפתח החוצה', back: 'המפתחות לשלשלת', down: 'הטבלה למקומה' };
 const RIGHTS = { ring: 1, leafA: 1, leafB: 1, boltIn: 1, down: 1 };
 export const NEILA_ACT = {
   icon: '🗝', title: 'הגיע זמן הנעילה',
@@ -46,8 +46,13 @@ export const NEILA_ACT = {
       cam() { return slabCam(); },
       ready(A) { A.bot = { step: () => btn(A) }; A.hint = LBL.ring; },
       claim(f, A) { if (A.finished || !cur()) return null; return near(f, btn(A), 60) ? (kind() === 'ring' ? 'ring' : 'step') : null; },
-      move(f) { if (f.role === 'ring') { const want = Math.min(1, (f.y0 - f.y) / 160); ringWant = Math.max(ringWant, want); ringK = Math.max(ringK, ringK + (want - ringK) * 0.18); } },   // (the slab is heavy: it follows the thumb late)
+      move(f, A) {
+        // (round 2: the key and the bolt in one motion. Past half the key's lift the key finishes by itself, and the same thumb glides on to the beam)
+        if (f.role === 'step' && kind() === 'keyUp' && f.y0 - f.y > 28) { step(A); f.role = 'glide'; return; }
+        if (f.role === 'glide' && kind() === 'boltIn' && near(f, btn(A), 70)) { step(A); f.role = 'done'; return; }
+        if (f.role === 'ring') { const want = Math.min(1, (f.y0 - f.y) / 160); ringWant = Math.max(ringWant, want); ringK = Math.max(ringK, ringK + (want - ringK) * 0.18); } },   // (the slab is heavy: it follows the thumb late)
       up(f, A) {
+        if (f.role === 'glide' || f.role === 'done') return;
         if (f.role === 'ring') { if (ringWant < 0.98) { ringWant = 0; return; } ringWant = 0; }
         step(A);
       },

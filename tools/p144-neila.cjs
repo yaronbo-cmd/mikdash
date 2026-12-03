@@ -13,6 +13,7 @@ module.exports = async ({ pg, st, shot, log, wait }) => {
     if (process.env.SHOTS && d.step !== globalThis.__shotP) { globalThis.__shotP = d.step; await wait(900); await shot(String(d.step).replace(/\W/g, '_')); } log('step', d.step, d.i, '/', d.n);
     const p = await A('A.bot.step()');
     if (d.step === 'ring') { await pg.mouse.move(p.x, p.y); await pg.mouse.down(); for (let k = 1; k <= 12; k++) { await pg.mouse.move(p.x, p.y - 15 * k); await wait(40); } await pg.mouse.up(); await wait(400); continue; }
+    if (/keyUp/.test(d.step) && !globalThis.__glided) { globalThis.__glided = 1; await pg.mouse.move(p.x, p.y); await pg.mouse.down(); for (let k = 1; k <= 4; k++) { await pg.mouse.move(p.x, p.y - 10 * k); await wait(40); } await wait(200); const b = await A('A.bot.step()'); for (let k = 1; k <= 8; k++) { await pg.mouse.move(p.x + (b.x - p.x) * k / 8, p.y - 40 + (b.y - p.y + 40) * k / 8); await wait(40); } await pg.mouse.up(); await wait(500); log('glide', JSON.stringify(await dbg())); continue; }
     await tap(p); if (/keyOut/.test(d.step)) await wait(1300);
   }
   log('end', JSON.stringify(await dbg())); await shot('end'); await wait(3500); log('state', JSON.stringify(await st()).slice(0, 300));

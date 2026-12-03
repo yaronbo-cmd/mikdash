@@ -31,6 +31,8 @@ export const KANAF_ACT = {
     /** the seam's three peg points (top, middle, foot) on the screen, of leaf i, joint j */
     const seamPts = (A, i, j) => { const L = Q.leaves[i]; return [17.3, 10.15, 3].map((y) => S(A, onLeaf(A.T, L, seamX(m.lv, j), y, 0))); };
     /** the push's direction on the screen: from the new plank toward the part that stands */
+    /** (round 2) the seam pull sticks to the seam: a thumb up to 70 dp off the line counts at its nearest point on it, so a small wobble never breaks the one motion */
+    const snapSeam = (f, P) => { let best = null, bd = 1e9; for (let k = 0; k < P.length - 1; k++) { const a = P[k], b = P[k + 1], vx = b.x - a.x, vy = b.y - a.y, L2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((f.x - a.x) * vx + (f.y - a.y) * vy) / L2)), q = { x: a.x + vx * t, y: a.y + vy * t }, d = Math.hypot(f.x - q.x, f.y - q.y); if (d < bd) { bd = d; best = q; } } return bd <= 70 && best ? { x: best.x, y: best.y, data: f.data } : f; };
     const pushVec = (A) => { const pts = seamPts(A, M.leaf, M.j), mid = S(A, onLeaf(A.T, Q.leaves[M.leaf], seamX(m.lv, M.j) + 1.2, 10.15, 0)); const dx = pts[1].x - mid.x, dy = pts[1].y - mid.y, n = Math.hypot(dx, dy) || 1; return { x: dx / n, y: dy / n }; };
     /** THE PART THE RIGHT HAND TOUCHES (spec §0: "נוגעים בחלק שרואים"): the peg on the batten, the foot lever at the leaf's free
      *  corner, the beam's end, the board, the guard's stair — never a button in a corner */
@@ -95,7 +97,7 @@ export const KANAF_ACT = {
         else if (f.role === 'push') {
           const dp = Math.max(0, way(f, pushVec(A)));
           if (dp < f.data.last - 1) M.pushBack(dp); M.pushTo(dp); f.data.last = dp;
-        } else if (f.role === 'sweep' || f.role === 'resweep') { const before = f.data.order.length; sweepMove(f, seamPts(A, M.leaf, f.role === 'resweep' ? f.data.i : M.j)); if (f.data.order.length > before) { A.snd('tap'); A.buzz(8); } }
+        } else if (f.role === 'sweep' || f.role === 'resweep') { const before = f.data.order.length; sweepMove(snapSeam(f, seamPts(A, M.leaf, f.role === 'resweep' ? f.data.i : M.j)), seamPts(A, M.leaf, f.role === 'resweep' ? f.data.i : M.j), 46); if (f.data.order.length > before) { A.snd('tap'); A.buzz(8); } }
         else if (f.role === 'bsweep') { const before = f.data.order.length; sweepMove(f, battenPts(A, M.leaf)); if (f.data.order.length > before) { A.snd('tap'); A.buzz(8); } }
         else if (f.role === 'offset') { M.offset(f.data.o0 + (f.x - f.x0) / KN.mmDp); }
       },

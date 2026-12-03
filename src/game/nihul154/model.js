@@ -32,6 +32,9 @@ export const STORE_CAP = 12;
 /** a "later" answer pays its full amount only if my next work earns at least this many stars; otherwise it pays the "now" amount
  *  (rule-67 round 1: waiting must cost something real — here it is a bet on my own hands, never on luck) */
 export const LATER_STARS = 2;
+/** the day's first shift costs half (rule-67 round 2: Gemini wanted cheaper crews, ChatGPT wanted dinars to stay "convenience, not progress" —
+ *  so the price stays 2 a worker, and one shift a day is half: a daily habit that is never lost by being away) */
+export const FIRST_SHIFT_HALF = true;
 
 /** the shift's tasks (§3.7 "משימת הכנה, ייצור או הובלה מכתב הכמויות"): what the workers are seen doing, and what they leave in the store */
 export const TASKS = Object.freeze({
@@ -42,21 +45,21 @@ export const TASKS = Object.freeze({
 /** the events (fixed rotation). Each answer: { n, eff: [{ k: 'store', mat, n } | { k: 'yard', n } | { k: 'later', mat, n } | { k: 'look', id }], src } */
 export const EVENTS = Object.freeze([
   { id: 'olim', kind: 'opp', from: 'שליח מן השער', t: 'עולי רגל מן הגליל רוצים לתת נדבה לבניין', src: 'המחשה, ברוח נדבת המשכן (שמות לה,כא: "וַיָּבֹאוּ כָּל אִישׁ אֲשֶׁר נְשָׂאוֹ לִבּוֹ")',
-    a: [{ n: 'שיביאו 2 אבנים עכשיו', eff: [{ k: 'store', mat: 'even', n: 2 }] }, { n: 'שיחכו לעבודה הבאה: 4 אבנים אם תקבל ★★, אחרת 2', eff: [{ k: 'later', mat: 'even', n: 4, low: 2 }] }] },
+    a: [{ n: 'שיביאו 2 אבנים עכשיו', eff: [{ k: 'store', mat: 'even', n: 2 }] }, { n: 'שיחכו לעבודה הבאה: 4 אבנים אם תקבל ★★ ומעלה, אחרת 2', eff: [{ k: 'later', mat: 'even', n: 4, low: 2 }] }] },
   { id: 'shayara', kind: 'opp', from: 'שליח מן הדרך', t: 'שיירה ריקה חוזרת מן העיר ומציעה לשאת אבנים מן המחצבה', src: 'המחשה: הובלה בעגלות (מלכים א ה,כט–לא: נושאי הסבל)',
     a: [{ n: 'שתישא 3 אבנים מהחצר', eff: [{ k: 'yard', n: 3 }] }, { n: 'שתעזור לחוצבים: אבן אחת עכשיו', eff: [{ k: 'store', mat: 'even', n: 1 }] }] },
   { id: 'nagan', kind: 'look', from: 'שליח מבית השיר', t: 'הלויים מציעים צבע לחגורות של פועלי ההר', src: 'המחשה (מראה בלבד, בלי יתרון): תכלת וארגמן, צבעי המשכן (שמות כו,א)',
     a: [{ n: 'חגורות תכלת', eff: [{ k: 'look', id: 'sash:#2F5FA8' }] }, { n: 'חגורות ארגמן', eff: [{ k: 'look', id: 'sash:#8A2A6A' }] }] },
   { id: 'chotzvim', kind: 'opp', from: 'שליח מן המחצבה', t: 'חוצבים מבית לחם סיימו מוקדם ושואלים אם להמשיך', src: 'המחשה: חציבה במחצבות סביב ירושלים',
-    a: [{ n: 'שיחצבו אבן אחת עכשיו', eff: [{ k: 'store', mat: 'even', n: 1 }] }, { n: 'שיחצבו 3 אם העבודה הבאה תקבל ★★, אחרת 1', eff: [{ k: 'later', mat: 'even', n: 3, low: 1 }] }] },
+    a: [{ n: 'שיחצבו אבן אחת עכשיו', eff: [{ k: 'store', mat: 'even', n: 1 }] }, { n: 'שיחצבו 3 אם העבודה הבאה תקבל ★★ ומעלה, אחרת 1', eff: [{ k: 'later', mat: 'even', n: 3, low: 1 }] }] },
   { id: 'sadak', kind: 'field', from: 'הממונה', t: 'באבן גדולה בחצר המחצבה נמצא סדק. מה עושים?', src: 'משנה מידות ג,ד: אבן שנפגמה פסולה למזבח; המחשה לאבני הבניין',
-    a: [{ n: 'לבקוע אותה לשתי אבנים קטנות', eff: [{ k: 'store', mat: 'even', n: 2 }] }, { n: 'לבדוק אחרי העבודה הבאה: 3 אם ★★, אחרת 1', eff: [{ k: 'later', mat: 'even', n: 3, low: 1 }] }] },
+    a: [{ n: 'לבקוע אותה לשתי אבנים קטנות', eff: [{ k: 'store', mat: 'even', n: 2 }] }, { n: 'לבדוק אחרי העבודה הבאה: 3 אם ★★ ומעלה, אחרת 1', eff: [{ k: 'later', mat: 'even', n: 3, low: 1 }] }] },
   { id: 'siman', kind: 'look', from: 'שליח מן העיר', t: 'בעלי המלאכה מבקשים סימן לצוות של ההר', src: 'המחשה (מראה בלבד): ענפי זית ותמר, מפירות הארץ (דברים ח,ח)',
     a: [{ n: 'ענף זית', eff: [{ k: 'look', id: 'sign:🫒' }] }, { n: 'ענף תמר', eff: [{ k: 'look', id: 'sign:🌴' }] }] },
 ]);
 
 export function freshN154() {
-  return { v: 1, held: null, start: 0, quarried: 0, shift: null, shifts: 0, ev: null, evI: 0, day: { k: '', n: 0 }, later: [], looks: {}, help: 0, hist: [], works: 0, done: {}, doneN: [] };
+  return { v: 1, held: null, start: 0, yard: 0, halfDay: '', quarried: 0, shift: null, shifts: 0, ev: null, evI: 0, day: { k: '', n: 0 }, later: [], looks: {}, help: 0, hist: [], works: 0, done: {}, doneN: [] };
 }
 export function ensureN154(G) {
   if (!G) return null;
@@ -74,17 +77,25 @@ export function createWave2(o = {}) {
   const built = (k) => { try { return !!(o.built && o.built(k)); } catch (e) { return false; } };
   const N = () => ensureN154(gG());
   const S = () => { try { return o.n150 ? o.n150() : null; } catch (e) { return null; } };
-  const yard = () => { try { return o.yard ? o.yard() | 0 : 0; } catch (e) { return 0; } };   // (stones waiting at the quarry's yard, if any)
+  /* the quarry's YARD (rule-67 round 2, ChatGPT: "a chain with no source"): what stage 1 left there (o.yard) + what did not fit in the
+   * full store (n.yard: a shift's, a "later"'s or my own quarrying's overflow). Haulage and the caravan carry from it. Nothing is lost. */
+  const yardOld = () => { try { return o.yard ? o.yard() | 0 : 0; } catch (e) { return 0; } };
+  const yard = () => yardOld() + ((N() && N().yard) | 0);
+  const takeYard = (k) => { const n = N(); const a = Math.min(k, n.yard | 0); n.yard = (n.yard | 0) - a; if (k - a > 0 && o.takeYard) { try { o.takeYard(k - a); } catch (e) { /* */ } } };
   /** the store's room under the cap; add() puts in only what fits (§3.5 op id) → how many came in */
   const room = () => { const s = S(); if (!s || !s.store) return 0; let held = 0; try { const h = s.n && s.n.store.even.held; for (const v of Object.values(h || {})) held += +v || 0; } catch (e) { /* */ } return Math.max(0, STORE_CAP - s.store.free('even') - held); };
   const add = (op, mat, k) => { const s = S(); if (!s || !s.store || !(k > 0)) return 0; const q = Math.min(k | 0, room()); if (q > 0) s.store.add(op, mat, q); return q; };
+  /** into the store what fits, the rest waits in the quarry's yard → { n: in the store, y: in the yard } */
+  const land = (op, mat, k) => { const q = add(op, mat, k), y = Math.max(0, (k | 0) - q); if (y > 0) { const n = N(); n.yard = (n.yard | 0) + y; } return { n: q, y }; };
   const mark = (n, op) => { n.done[op] = 1; n.doneN.push(op); while (n.doneN.length > 300) delete n.done[n.doneN.shift()]; };
 
   /** §13: what is open now */
   function open() { const two = built(2), four = built(4); return { crews: two, messenger: two, opp: two, look: two, field: four, messengers: four ? 2 : two ? 1 : 0 }; }
 
   /* ───────── the shift (§3.7) ───────── */
-  function shiftCost(size) { return Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, size | 0)) * WORKER_DINARS; }
+  const halfToday = () => { const n = N(); return FIRST_SHIFT_HALF && !!n && n.halfDay !== dayOf(now()); };
+  function shiftCost(size) { const c = Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, size | 0)) * WORKER_DINARS; return halfToday() ? Math.ceil(c / 2) : c; }
+  function fullCost(size) { return Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, size | 0)) * WORKER_DINARS; }
   function canTask(k) { const T = TASKS[k]; if (!T) return { ok: false }; if (T.needs === 'yard' && yard() < 1) return { ok: false, why: 'אין אבנים בחצר המחצבה: קודם חוצבים' }; return { ok: true }; }
   /** fund a shift: op = a unique id (a double tap pays once) → { ok, cost } | { ok:false, why|lack|closed|busy|shut } */
   function fund(op, size, task) {
@@ -99,18 +110,18 @@ export function createWave2(o = {}) {
     const cost = shiftCost(size), p = o.purse;
     const r = p && p.spend ? p.spend('s154:' + op, cost) : { ok: false };
     if (!r.ok) return { ok: false, lack: r.lack, closed: r.closed, why: r.lack ? `חסרים ${r.lack} דינרים` : 'לא שולם' };
-    mark(n, op);
+    mark(n, op); if (halfToday()) n.halfDay = dayOf(now());
     n.shift = { op, size, task, cost, t: now(), units: Math.min(size * T.per, T.needs === 'yard' ? yard() : 99) };   // (what overflows the cap is told at landing)
     n.shifts++; n.help += cost;
     n.hist.unshift({ t: now(), txt: `מימנת משמרת של ${size} פועלים: ${T.n}` }); if (n.hist.length > 30) n.hist.length = 30;
     return { ok: true, cost, shift: n.shift };
   }
   /** the wave opened: the yard's leftover stones once (op id) */
-  function opening() { const n = N(), s = S(); if (!n || n.start || !open().crews || !s || !s.store) return 0; add('start154', 'even', START_STONES); n.start = 1; return START_STONES; }
+  function opening() { const n = N(), s = S(); if (!n || n.start || !open().crews || !s || !s.store) return 0; land('start154', 'even', START_STONES); n.start = 1; return START_STONES; }
   /** what the child sees on the top bar and the cards: in the store (free), reserved for the work now, on the way (a shift + "later") */
   function status() { const n = N(), s = S(); let held = 0; try { const h = s && s.n && s.n.store.even.held; for (const v of Object.values(h || {})) held += +v || 0; } catch (e) { /* */ }
     const sh = n && n.shift, way = (sh && TASKS[sh.task].mat === 'even' ? sh.units : 0) + (n ? n.later.reduce((a, x) => a + x.n, 0) : 0);
-    return { free: s && s.store ? s.store.free('even') : 0, held, way, cap: STORE_CAP, room: room() }; }
+    return { free: s && s.store ? s.store.free('even') : 0, held, way, cap: STORE_CAP, room: room(), yard: yard(), half: halfToday() }; }
   /** the director asks before a building work begins (§3.5: reserved by op id; released if not finished; consumed once) */
   function gate(m, key, test = 0) {
     const n = N(), s = S(); if (!n || !m || !s || !s.store) return null;
@@ -131,21 +142,26 @@ export function createWave2(o = {}) {
     const out = { landed: [], gone: null, used: 0 };
     const s = S();
     if (n.held && s && s.store) { if (res.stars > 0 && !res.lost && !res.rep) { const c = s.store.consume(n.held.op, n.held.mat); out.used = c.k || 0; } else s.store.release(n.held.op, n.held.mat); n.held = null; }
-    if (res.rep && res.pack === QUARRY_PACK && res.k === QUARRY_KIND && open().crews && s && s.store) { const k = add(`q154:${now()}:${n.works}`, 'even', quarryYield(res.stars)); n.quarried += k; out.landed.push({ from: 'quarry', mat: 'even', n: k, full: k < quarryYield(res.stars) }); n.hist.unshift({ t: now(), txt: `חצבת בידיים: ${k} אבנים למחסן` }); }
-    /* rule-67 round 1: a shift ends when I come back from ANY minigame (won or lost): no endless shift, and still no clock */
+    /* rule-67 round 2: everything that lands now lands TOGETHER, in a fixed order (what I paid for first: the shift; then a messenger's
+     * "later"; then my own quarrying), into the store while it has room and the rest into the quarry's yard: nothing is lost */
+    /* a shift ends when I come back from ANY minigame (won or lost): no endless shift, and still no clock */
     if (n.shift) {
       const sh = n.shift, T = TASKS[sh.task];
-      const k = add('s154land:' + sh.op, T.mat, sh.units);
-      if (T.needs === 'yard' && o.takeYard) { try { o.takeYard(k); } catch (e) { /* */ } }
-      out.landed.push({ from: 'shift', mat: T.mat, n: k, size: sh.size, task: sh.task, full: k < sh.units });
-      n.hist.unshift({ t: now(), txt: k < sh.units ? `המשמרת סיימה: ${k} אבנים נכנסו (המחסן מלא)` : `המשמרת סיימה: ${k} אבנים נכנסו למחסן` });
+      if (T.needs === 'yard') takeYard(sh.units);
+      const L = land('s154land:' + sh.op, T.mat, sh.units);
+      out.landed.push({ from: 'shift', mat: T.mat, n: L.n, y: L.y, size: sh.size, task: sh.task, full: L.y > 0 });
+      n.hist.unshift({ t: now(), txt: `המשמרת סיימה: ${L.n} אבנים נכנסו למחסן${L.y ? `, ${L.y} מחכות בחצר` : ''}` });
       n.shift = null;
     }
-    if (!(res.stars > 0)) { if (n.hist.length > 30) n.hist.length = 30; return out; }   // (only a real finished work moves the day on)
-    n.works++;
-    const keep = [];
-    for (const L of n.later) { if (n.works >= L.at) { const full = (res.stars | 0) >= LATER_STARS || L.low == null; const k = add('s154later:' + L.op, L.mat, full ? L.n : L.low); out.landed.push({ from: 'later', mat: L.mat, n: k, why: L.why, low: !full }); } else keep.push(L); }
-    n.later = keep;
+    const fresh = res.stars > 0 && !res.rep;   // (only a NEW work moves the day on: a replay never answers a "later", never brings a messenger)
+    if (fresh) {
+      n.works++;
+      const keep = [];
+      for (const L of n.later) { if (n.works >= L.at) { const full = (res.stars | 0) >= LATER_STARS || L.low == null; const q = land('s154later:' + L.op, L.mat, full ? L.n : L.low); out.landed.push({ from: 'later', mat: L.mat, n: q.n, y: q.y, why: L.why, low: !full, full: q.y > 0 }); } else keep.push(L); }
+      n.later = keep;
+    }
+    if (res.rep && res.pack === QUARRY_PACK && res.k === QUARRY_KIND && open().crews && s && s.store) { const q = land(`q154:${now()}:${n.works}:${n.quarried}`, 'even', quarryYield(res.stars)); n.quarried += q.n + q.y; out.landed.push({ from: 'quarry', mat: 'even', n: q.n, y: q.y, full: q.y > 0 }); n.hist.unshift({ t: now(), txt: `חצבת בידיים: ${q.n} אבנים למחסן${q.y ? `, ${q.y} בחצר` : ''}` }); }
+    if (!fresh) { if (n.hist.length > 30) n.hist.length = 30; return out; }
     if (n.ev && !n.ev.answered && n.works >= n.ev.until) { out.gone = n.ev; n.ev = null; }   // (§3.10: a missed opportunity goes, no fine)
     if (n.hist.length > 30) n.hist.length = 30;
     return out;
@@ -183,8 +199,8 @@ export function createWave2(o = {}) {
     const op = `e154:${n.ev.t}:${E.id}`; if (n.done[op]) return { ok: true, again: true };
     const s = S(), got = [];
     for (const x of A.eff) {
-      if (x.k === 'store' && s && s.store) { const k = add(op + ':s', x.mat, x.n); got.push({ k: 'store', mat: x.mat, n: k }); }
-      else if (x.k === 'yard') { let k = Math.min(x.n, yard(), room()); if (k > 0) { if (o.takeYard) o.takeYard(k); k = add(op + ':y', 'even', k); } got.push({ k: 'store', mat: 'even', n: k }); }
+      if (x.k === 'store' && s && s.store) { const q = land(op + ':s', x.mat, x.n); got.push({ k: 'store', mat: x.mat, n: q.n, y: q.y }); }
+      else if (x.k === 'yard') { let k = Math.min(x.n, yard(), room()); if (k > 0) { takeYard(k); k = add(op + ':y', 'even', k); } got.push({ k: 'store', mat: 'even', n: k }); }
       else if (x.k === 'later') { n.later.push({ op, mat: x.mat, n: x.n, low: x.low, at: n.works + 1, why: E.t }); got.push({ k: 'later', mat: x.mat, n: x.n, low: x.low }); }
       else if (x.k === 'look') { const [kk, v] = String(x.id).split(':'); n.looks[kk] = v; got.push({ k: 'look', id: x.id, kind: kk, v }); }
     }
@@ -195,5 +211,5 @@ export function createWave2(o = {}) {
   /** "later" / not now: he goes on his way (no fine) */
   function dismiss() { const n = N(); if (!n || !n.ev) return false; n.ev = null; return true; }
 
-  return { get n() { return N(); }, open, opening, status, room, gate, NEED, TASKS, shiftCost, canTask, fund, workEnd, due, arrive, current, answer, dismiss };
+  return { get n() { return N(); }, open, opening, status, room, yard, fullCost, gate, NEED, TASKS, shiftCost, canTask, fund, workEnd, due, arrive, current, answer, dismiss };
 }

@@ -34,7 +34,7 @@ body.h109-act .n154-pill{display:none}
 .n154-msg button{flex:1 1 180px;font:900 15.5px Heebo,system-ui;border:3px solid #1B1340;border-radius:14px;box-shadow:0 4px 0 #1B1340;min-height:52px;padding:4px 12px;cursor:pointer;color:#1B1340;background:linear-gradient(#FFE266,#FFB21C);transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
 .n154-msg button:active{transform:translateY(2px) scale(.95)}
 .n154-msg button.no{flex:0 0 auto;background:linear-gradient(#fff,#E6DCC6);font-size:13.5px;min-height:40px;align-self:center}
-.n154-got{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:87;pointer-events:none;font:900 30px Heebo,system-ui;color:#FFE266;text-shadow:0 3px 0 #1B1340,0 0 18px rgba(0,0,0,.4);direction:rtl;animation:n154got 1.9s ease-out forwards;white-space:nowrap}
+.n154-got{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:87;pointer-events:none;font:900 clamp(18px,3.4vw,30px) Heebo,system-ui;color:#FFE266;text-shadow:0 3px 0 #1B1340,0 0 18px rgba(0,0,0,.4);direction:rtl;animation:n154got 1.9s ease-out forwards;white-space:nowrap}
 @keyframes n154got{0%{transform:translate(-50%,30px) scale(.5);opacity:0}15%{transform:translate(-50%,0) scale(1.15);opacity:1}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-40px);opacity:0}}
 .n154-tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
 .n154-tk button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:right;padding:10px 12px!important;min-height:86px;border-radius:16px!important}
@@ -132,7 +132,7 @@ function start(g) {
       return;
     }
     const t0 = stat();
-    const st = `<div class="n154-st"><div>🪨 במחסן ההר: <b>${t0.free}</b> מתוך ${t0.cap}</div>${t0.held ? `<div>🔒 שמורות לעבודה: <b>${t0.held}</b></div>` : ''}${t0.way ? `<div>⏳ בדרך: <b>${t0.way}</b></div>` : ''}<div>🪙 בכיס: <b>${p.dinars}</b></div><div>🤝 עזרה שנתת: <b>${W.n.help}</b> דינרים</div></div>`;
+    const st = `<div class="n154-st"><div>🪨 במחסן ההר: <b>${t0.free}</b> מתוך ${t0.cap}</div>${t0.held ? `<div>🔒 שמורות לעבודה: <b>${t0.held}</b></div>` : ''}${t0.way ? `<div>⏳ בדרך: <b>${t0.way}</b></div>` : ''}${t0.yard ? `<div>🏞 בחצר המחצבה: <b>${t0.yard}</b></div>` : ''}${t0.room < 1 ? `<div style="color:#FFE266">המחסן מלא: אפשר לבנות, ומה שייחצב עכשיו יחכה בחצר</div>` : ''}<div>🪙 בכיס: <b>${p.dinars}</b></div><div>🤝 עזרה שנתת: <b>${W.n.help}</b> דינרים</div></div>`;
     if (sh) {
       const T = TASKS[sh.task];
       body.innerHTML = st + `<div class="n154-now"><b>👷 ${W.n.looks.sign || ''} ${sh.size} פועלים ${esc(T.verb)}</b>הם עובדים לצידך עד שתסיים את העבודה הבאה שלך, ואז ${sh.units} אבנים נכנסות למחסן והם הולכים הביתה. אין שעון: המשמרת מחכה לך.</div>
@@ -141,13 +141,13 @@ function start(g) {
       return;
     }
     const cost = W.shiftCost(pick.size), can = W.canTask(pick.task), rich = p.dinars >= cost;
-    const yardN = (() => { const s2 = G() && G().h139; return s2 ? s2.blocks | 0 : 0; })();
-    const brings = Math.min(pick.task === 'hovala' ? Math.min(pick.size, yardN) : pick.size, t0.room), lost = (pick.task === 'hovala' ? Math.min(pick.size, yardN) : pick.size) - brings;
+    const yardN = W.yard();
+    const units = pick.task === 'hovala' ? Math.min(pick.size, yardN) : pick.size, brings = Math.min(units, t0.room), lost = units - brings;
     const chain = `<div class="n154-chain"><span class="${pick.task === 'chatziva' ? 'on' : ''}">⛏ חציבה</span>›<span class="${pick.task === 'hovala' ? 'on' : ''}">🏞 חצר המחצבה (${yardN})</span>›<span class="on">🛷 הובלה</span>›<span class="on">🏛 מחסן ההר</span></div>`;
-    const after = `<div class="n154-after">יש לך ${t0.free} 🪨 · המשמרת תוסיף ${brings} · אחריה יהיו ${t0.free + t0.way + brings}${lost > 0 ? ` <small style="color:#FFA23A">(המחסן מתמלא: ${lost} לא ייכנסו)</small>` : ''}</div>`;
+    const after = `<div class="n154-after">יש לך ${t0.free} 🪨 · המשמרת תוסיף ${brings} · אחריה יהיו ${t0.free + t0.way + brings}${lost > 0 ? ` <small style="color:#FFA23A">(המחסן מתמלא: ${lost} יחכו בחצר המחצבה, לא הולכים לאיבוד)</small>` : ''}</div>${lost > 0 && t0.room >= SHIFT_MIN && pick.task === 'chatziva' ? `<div class="n154-go" style="margin-bottom:6px"><button class="b41-btn w" data-a="size" data-k="${t0.room}">👷 יש מקום ל־${t0.room}: צוות של ${t0.room} · ${W.shiftCost(t0.room)} 🪙</button></div>` : ''}${t0.half ? `<div class="n154-after" style="color:#FFE266">☀ המשמרת הראשונה היום בחצי מחיר</div>` : ''}`;
     body.innerHTML = st + `<div class="b41-note" style="padding:8px 12px">משמרת = פועלים זמניים שעובדים לצידך <b>עבודה אחת</b>. הם <b>חוצבים ומובילים</b>, אף פעם לא מניחים אבן ולא בונים במקומך. משלמים פעם אחת מהדינרים שלך, וזה נרשם כ<b>עזרה</b>.</div>
       ${plan()}${chain}<div class="n154-tk">${Object.entries(TASKS).map(([k, T]) => { const c = W.canTask(k); return `<button class="b41-btn${pick.task === k ? ' on' : ''}${c.ok ? '' : ' off'}" data-a="task" data-k="${k}"><b>${k === 'chatziva' ? '⛏' : '🪨'} ${esc(T.n)}</b><small>${esc(c.ok ? T.why : c.why)}</small></button>`; }).join('')}</div>
-      <div class="n154-sz">${[2, 3, 4, 5].map((n) => `<button class="b41-btn${pick.size === n ? ' on' : ''}" data-a="size" data-k="${n}">${n}<small>${n * WORKER_DINARS} 🪙</small></button>`).join('')}</div>
+      <div class="n154-sz">${[2, 3, 4, 5].map((n) => `<button class="b41-btn${pick.size === n ? ' on' : ''}" data-a="size" data-k="${n}">${n}<small>${W.shiftCost(n)} 🪙</small></button>`).join('')}</div>
       <div class="n154-men">${'👷'.repeat(pick.size)}</div>${can.ok ? after : ''}
       <div class="n154-go"><button class="b41-btn ${rich && can.ok && !rest() ? 'y' : 'w'}" data-a="fund">${rest() ? 'שבת: ההר שובת' : !can.ok ? esc(can.why) : rich ? `ממן משמרת · ${cost} 🪙` : `חסרים ${cost - p.dinars} דינרים`}</button></div>
       <div class="b41-note" style="margin-top:8px;font-size:12.5px">אין לכם דינרים? בונים הכול בידיים: כל עבודה מביאה נקודות, וכל 1,000 נקודות הן דינר.</div>${hist()}`;
@@ -209,7 +209,8 @@ function start(g) {
       if (!r.ok) return;
       K.snd('coin', { level: 2 });
       const now = r.got.filter((x) => x.k === 'store').reduce((a, x) => a + x.n, 0), later = r.got.filter((x) => x.k === 'later').reduce((a, x) => a + x.n, 0), look = r.got.find((x) => x.k === 'look');
-      toast(now ? `+${now} 🪨 למחסן ההר` : later ? `${later} 🪨 אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)}` : look ? (look.kind === 'sash' ? '✨ פועלי ההר יחגרו את החגורה במשמרת הבאה' : `✨ ${look.v} הסימן של צוות ההר`) : '✓');
+      const yy = r.got.reduce((a, x) => a + (x.y | 0), 0);
+      toast(now || yy ? `+${now} 🪨 למחסן ההר${yy ? ` · ${yy} בחצר` : ''}` : later ? `${later} 🪨 אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)} ומעלה` : look ? (look.kind === 'sash' ? '✨ פועלי ההר יחגרו את החגורה במשמרת הבאה' : `✨ ${look.v} הסימן של צוות ההר`) : '✓');
       try { U.barsUpdate(); } catch (e) { /* */ }
     });
   }
@@ -260,9 +261,17 @@ function start(g) {
     backTo = k || null;
     setTimeout(() => { try { if (!globalThis.__H151.visit(1, ['bkia'])) { backTo = null; toast('המחצבה תיפתח בעוד רגע', '#FFA23A'); } } catch (e2) { backTo = null; console.warn('[n154] quarry', e2 && e2.message); } }, 200);
   }
-  function backSync() {
-    if (!backTo || phase() !== 'walk' || U.isHomeOpen()) return;
-    try { const d = D(); if (!d || !d.pack || d.pack.key === 'h139') return; const k = backTo; backTo = null; setTimeout(() => { try { d.goKind(k); } catch (e) { /* */ } }, 600); } catch (e) { backTo = null; }
+  let backSeen = 0, backTry = 0, backN = 0;
+  function backSync() {   // (robust: wait until the stage's director has settled after the visit, then ask; retry a few times, never forever)
+    if (!backTo) { backSeen = 0; backN = 0; return; }
+    if (phase() !== 'walk' || U.isHomeOpen() || card || gateEl) return;
+    try {
+      const d = D(); if (!d || !d.pack || d.pack.key === 'h139' || !d.goKind) { backSeen = 0; return; }
+      const t = performance.now(); if (!backSeen) { backSeen = t; return; }
+      if (t - backSeen < 2500 || t - backTry < 6000) return;
+      if (backN >= 4) { backTo = null; return; }
+      backTry = t; backN++; d.goKind(backTo);
+    } catch (e) { backTo = null; }
   }
 
   /* ───────── the stone gate (§3.3–3.5): a stone work whose stone is not in the store → why, and the two ways to get it ───────── */
@@ -281,7 +290,7 @@ function start(g) {
       ${way ? `<li class="info"><b>⏳</b>בדרך: ${way} אבנים <small>מגיעות כשתסיים את העבודה הבאה</small></li>` : ''}</ul>
       <div class="lbl">איך מביאים אבן:</div>
       <div class="row" style="flex-wrap:wrap"><button class="y" data-g="q">⛏ לחצוב בידיים · חינם<br><small style="font-size:12px">משחקון אחד במחצבה: ${quarryYield(0)}–${quarryYield(3)} אבנים, ואז ישר חזרה לעבודה הזאת</small></button>
-      ${W.open().crews && !sh ? `<button class="w" data-g="c">👷 לממן משמרת<br><small style="font-size:12px">${p.dinars >= 4 ? `יש לך ${p.dinars} 🪙` : 'צריך לפחות 4 🪙'}</small></button>` : ''}</div>
+      ${W.open().crews && !sh ? `<button class="w" data-g="c">👷 לממן משמרת<br><small style="font-size:12px">${p.dinars >= W.shiftCost(2) ? `יש לך ${p.dinars} 🪙` : `צריך לפחות ${W.shiftCost(2)} 🪙`}</small></button>` : ''}</div>
       <div class="more">אפשר גם לבחור עבודה אחרת בשלב: היא לא צריכה אבן.</div><div class="row"><button class="w" data-g="x">סגור</button></div></div>`;
     document.body.appendChild(gateEl); K.snd('creak', { level: 1 });
     gateEl.addEventListener('click', (e) => {
@@ -291,7 +300,7 @@ function start(g) {
       else if (k === 'c') { K.snd('tap', { level: 1 }); try { B.openHome && B.openHome(); } catch (e2) { /* */ } setTimeout(() => U.screen('crews'), 300); }
     });
   }
-  g.on('h109act', () => { if (gateEl) { gateEl.remove(); gateEl = null; } closeCard(); });
+  g.on('h109act', () => { if (gateEl) { gateEl.remove(); gateEl = null; } closeCard(); try { const d = D(); if (backTo && d && d.pack && d.pack.key !== 'h139') backTo = null; } catch (e) { /* */ } });
   g.on('h109gate', (d) => { try { gateCard(d || {}); } catch (e) { console.warn('[n154] gate', e && e.message); } });
   U.ext.addChip(() => { try { if (!W.open().crews) return ''; const t = stat(); return `<div class="b41-res n150-m" title="במחסן ההר ${t.free} מתוך ${t.cap} · שמורות לעבודה ${t.held} · בדרך ${t.way}"><span class="e">🪨</span><span>${t.free}${t.held ? `<small style="opacity:.8"> 🔒${t.held}</small>` : ''}${t.way ? `<small style="color:#FFE266"> ⏳+${t.way}</small>` : ''}</span></div>`; } catch (e) { return ''; } });
 
@@ -299,7 +308,13 @@ function start(g) {
   g.on('h109end', (d) => {
     try {
       const r = W.workEnd(d || {});
-      if (r.landed.length) { const n = r.landed.reduce((a, x) => a + x.n, 0), full = r.landed.some((x) => x.full), low = r.landed.some((x) => x.low); setTimeout(() => toast(n ? `+${n} 🪨 נכנסו למחסן ההר${full ? ' · המחסן מלא' : ''}${low ? ' · בלי ★★ הגיע פחות' : ''}` : '🪨 המחסן מלא', n ? null : '#FFA23A'), 3800); }
+      if (r.landed.length) {   // (one message, each source named: "+4 מהמחצבה ביד · +3 מהמשמרת (הפועלים הלכו הביתה)" — Gemini round 2)
+        const FROM = { quarry: 'מהמחצבה ביד', shift: 'מהמשמרת', later: 'מהשליח' };
+        const n = r.landed.reduce((a, x) => a + x.n, 0), full = r.landed.some((x) => x.full), low = r.landed.some((x) => x.low);
+        const y = r.landed.reduce((a, x) => a + (x.y | 0), 0);
+        const parts = r.landed.map((x) => `+${x.n + (x.y | 0)} ${FROM[x.from] || ''}${x.from === 'shift' ? ' (הפועלים הלכו הביתה)' : ''}${x.low ? ' (פחות מ־★★)' : ''}`).join(' · ');
+        setTimeout(() => toast(`🪨 ${parts}${y ? ` · ${n} במחסן, ${y} מחכות בחצר` : ''}`, null), 3800);
+      }
       if (r.gone) closeCard();
       persist(); crewSync(); pillSync();
     } catch (e) { console.warn('[n154] end', e && e.message); }

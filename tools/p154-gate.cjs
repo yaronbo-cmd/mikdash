@@ -22,6 +22,7 @@ module.exports = async ({ pg, shot, log, wait, errs, unmodal }) => {
   await wait(3000);
   log('back at', await H(() => window.__T.game.h109.site), 'stones', await H(() => window.__N154.stones()), 'quarried', await H(() => window.__N154.W.n.quarried));
   await shot('back-with-stones');
+  log('status', JSON.stringify(await H(() => window.__N154.W.status())), 'n150 same?', await H(() => !!globalThis.__N150 && globalThis.__N150.model === window.__N154.n150()), 'gate direct', JSON.stringify(await H(() => window.__N154_GATE({ id: 'gvul1', k: 'gvul' }, { key: 'h145' }))));
   log('backTo after return', await H(() => window.__N154.backTo()), 'chip', await H(() => { const c = [...document.querySelectorAll('.n150-m')].pop(); return c ? c.innerText.replace(/\s+/g, ' ') : 'none'; }));
   if (stoneK) {
     for (let i = 0; i < 8; i++) { const a = await H(() => !!window.__T.game.h109.act() || window.__T.game.h109.phase()); log('auto back', a); if (a === true) break; await wait(1500); }

@@ -27,12 +27,13 @@ test('a shift: paid once from my dinars by op id, help counted, units land in th
   const { W, N150, B } = setup({ dinars: 30 });
   const d0 = B.purse().dinars;
   const r = W.fund('op1', 3, 'chatziva');
-  assert.ok(r.ok); assert.equal(r.cost, 3 * WORKER_DINARS);
-  assert.equal(B.purse().dinars, d0 - 3 * WORKER_DINARS);
+  assert.ok(r.ok); assert.equal(r.cost, Math.ceil(3 * WORKER_DINARS / 2), "the day's first shift is half");
+  assert.equal(B.purse().dinars, d0 - r.cost);
   assert.ok(W.fund('op1', 3, 'chatziva').again, 'a double tap pays once');
-  assert.equal(B.purse().dinars, d0 - 3 * WORKER_DINARS);
+  assert.equal(B.purse().dinars, d0 - r.cost);
+  assert.equal(W.shiftCost(3), 3 * WORKER_DINARS, 'the next shift today: full price');
   assert.equal(W.fund('op2', 2, 'chatziva').busy, true, 'one shift at a time');
-  assert.equal(W.n.help, 6);
+  assert.equal(W.n.help, r.cost);
   assert.equal(N150.store.free('even'), 0, 'nothing before the work');
   const e = W.workEnd({ stars: 0, lost: true }); assert.equal(e.landed[0].n, 3, 'any minigame I come back from ends the shift (won or lost)');
   assert.equal(N150.store.free('even'), 3); assert.equal(W.n.shift, null, 'the crew goes home: no idle figures');
@@ -105,8 +106,20 @@ test('rule 67 round 1: waiting is a bet on my own hands (full with ★★, less 
   const r = W.workEnd({ stars: 1 }); assert.equal(r.landed[0].n, 2, 'one star: the "now" amount'); assert.equal(r.landed[0].low, true);
   N150.store.add('fill', 'even', STORE_CAP - N150.store.free('even'));
   assert.equal(W.room(), 0);
-  const q = W.workEnd({ stars: 3, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(q.landed[0].n, 0); assert.equal(q.landed[0].full, true);
-  assert.equal(N150.store.free('even'), STORE_CAP, 'nothing lost');
+  const q = W.workEnd({ stars: 3, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(q.landed[0].n, 0); assert.equal(q.landed[0].y, 4, 'the overflow waits in the yard');
+  assert.equal(N150.store.free('even'), STORE_CAP); assert.equal(W.yard(), 4, 'nothing lost');
+  N150.store.add('use', 'even', 0);
   const z = setup({ built: 3 }); z.W.opening(); const s0 = z.N150.store.free('even');
   z.W.workEnd({ stars: 0, rep: true, pack: 'h139', k: 'bkia' }); assert.equal(z.N150.store.free('even'), s0 + 2, 'a played quarry visit never gives under 2');
+});
+
+test('rule 67 round 2: a paid shift never loses a stone (the overflow waits in the yard, haulage brings it); a replay never answers a "later"', () => {
+  const { W, N150 } = setup({ built: 4, dinars: 30 });
+  N150.store.add('fill', 'even', STORE_CAP - 2);
+  W.fund('a', 5, 'chatziva'); const e = W.workEnd({ stars: 2 });
+  assert.equal(e.landed[0].n, 2); assert.equal(e.landed[0].y, 3); assert.equal(W.yard(), 3);
+  assert.equal(W.canTask('hovala').ok, true, 'the yard now has a source');
+  W.arrive('walk'); W.answer(1);   // olim: "later"
+  const rp = W.workEnd({ stars: 3, rep: true, pack: 'h145', k: 'maalot' }); assert.equal(rp.landed.length, 0, 'a replay is not the next work');
+  assert.equal(W.n.later.length, 1);
 });

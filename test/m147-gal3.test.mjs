@@ -95,3 +95,12 @@ test('review gal3 r3: every Yom Kippur item stands on a Yom Kippur source, and n
   const missing = all.filter((it) => !RK.YK_ITEMS.includes(it.id)).map((it) => it.id);
   assert.deepEqual(missing, [], 'Yom Kippur items left out of the test: ' + missing.join(', '));
 });
+
+test('review gal3 r3: the Yom Kippur test has no book — memune passes noHints, the gates draw no 📖 and book() itself refuses', async () => {
+  const fs = await import('node:fs');
+  const mm = fs.readFileSync(new URL('../src/game/midrash/memune.js', import.meta.url), 'utf8');
+  const sh = fs.readFileSync(new URL('../src/game/midrash/games/shearim.js', import.meta.url), 'utf8');
+  assert.match(mm, /noHints: n === 10/);
+  assert.match(sh, /if \(!o\.noHints\) card\.appendChild\(btn\('mz-book'/);
+  assert.match(sh, /async function book\(q, card\) \{\n\s+if \(o\.noHints\) return;/);
+});

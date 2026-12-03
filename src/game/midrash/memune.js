@@ -90,7 +90,7 @@ export async function run(root, o) {
       if (!units.length) continue;
       scene.innerHTML = '';
       const heartsNow = n === 10 ? ` · ${'❤️'.repeat(Math.max(0, draw.length - RK.passOf(10, draw.length) + 1 - (total - right)))}` : '';
-      const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, title: n === 10 ? 'מבחן יום הכיפורים' : 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}${n === 10 ? ` · שאלה ${total + 1} מתוך ${draw.length}` : ''}${heartsNow}` });
+      const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, noHints: n === 10, title: n === 10 ? 'מבחן יום הכיפורים' : 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}${n === 10 ? ` · שאלה ${total + 1} מתוך ${draw.length}` : ''}${heartsNow}` });
       if (!out) { scene.remove(); return null; }
       right += out.results.filter((r) => r.ok).length; total += out.results.length;
       if (n === 10 && draw.length - RK.passOf(10, draw.length) - (total - right) < 0) {

@@ -43,7 +43,7 @@ export function run(root, o = {}) {
 
   function draw() {
     const qs = T[ti]; pick = new Map(); tries = 0;
-    S.q(`חידת ${qs.length === 3 ? 'שלשות' : 'זוגות'}: הובילו כל אחד לשער שלו<small>${qs.length === 3 ? 'שלשה' : 'זוג'} ${ti + 1} מתוך ${T.length} · ${qs.length === 3 ? 'השלושה נבדקים' : 'השניים נבדקים'} יחד ושער לא אומר ״נכון״ לבד · ההגשה הראשונה קובעת את הניקוד, אחריה מתקנים כדי ללמוד · 📖 = הספר</small>`);
+    S.q(`חידת ${qs.length === 3 ? 'שלשות' : 'זוגות'}: הובילו כל אחד לשער שלו<small>${qs.length === 3 ? 'שלשה' : 'זוג'} ${ti + 1} מתוך ${T.length} · ${qs.length === 3 ? 'השלושה נבדקים' : 'השניים נבדקים'} יחד ושער לא אומר ״נכון״ לבד · ההגשה הראשונה קובעת את הניקוד, אחריה מתקנים כדי ללמוד ${o.noHints ? ' · במבחן אין ספר' : ' · 📖 = הספר'}</small>`);
     S.msg('');
     const m = S.main; m.innerHTML = '';
     const row = el('div', 'mz-row'); row.style.setProperty('--n', qs.length);
@@ -58,7 +58,8 @@ export function run(root, o = {}) {
     const c = el('div', 'mz-col'); c.dataset.q = q.id;
     const card = el('div', 'mz-card');
     card.innerHTML = `<i class="mz-tok" style="--tc:${TOKEN[it.group] || '#8A6A40'}"></i><span>${esc(q.q)}</span>`;
-    card.appendChild(btn('mz-book', '📖', () => book(q, card), { sfx, label: 'הספר', id: `shearim-book-${q.id}` }));
+    // review gal3 r3 (ChatGPT): a test with no hints (the Yom Kippur test) has no book at all
+    if (!o.noHints) card.appendChild(btn('mz-book', '📖', () => book(q, card), { sfx, label: 'הספר', id: `shearim-book-${q.id}` }));
     const gs = el('div', 'mz-gates');
     G.get(q.id).forEach((g, k) => {
       const b = btn('mz-gate', `<span>${esc(g.t)}</span>`, () => choose(q, k, gs), { sfx, id: `shearim-${q.id}-${k}` });
@@ -78,6 +79,7 @@ export function run(root, o = {}) {
     haptic(8);
   }
   async function book(q, card) {
+    if (o.noHints) return;   // the book is closed in a test with no hints, not only hidden
     const it = D.item(q.item) || {};
     if (!hint.has(q.id) && !first.has(q.id)) {
       const ok = await ask(`לפתוח את הספר על ״${esc(q.q)}״?<small>אפשר ללמוד ממנו בכל רגע. פריט שפתחו לו את הספר לא נספר בציון של הסיבוב, אבל הוא נכנס לחזרה ונלמד.</small>`);

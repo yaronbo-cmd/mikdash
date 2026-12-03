@@ -113,8 +113,10 @@ export function playBot(def, o = {}) {
       // (our addition, reported) a child aims at the middle of the window, not at its first edge: a move that would not survive
       // its own timing error (±4 steps around the usual delay) waits for the next decision while waiting is still safe; when
       // waiting is no longer safe, the safe move that survives the most of those errors is taken
+      // (our addition, reported) a child does not dive out of a jump for a fruit: in the air, "down" only when waiting is not safe
+      if (noise && pick !== 0 && base.air && sc[0].safe && PLANS[pick].some(([a]) => a === 'D')) pick = 0;
+      const rob = (i) => ROBUST.filter((e) => evalPlan(R, PLANS[i].map(([a, off]) => [a, off + NOMINAL + e]), HORIZON + NOMINAL).safe).length;
       if (noise && pick !== 0 && base !== R) {
-        const rob = (i) => ROBUST.filter((e) => evalPlan(R, PLANS[i].map(([a, off]) => [a, off + NOMINAL + e]), HORIZON + NOMINAL).safe).length;
         if (sc[0].safe) { if (rob(pick) < ROBUST.length) pick = 0; }
         else if (sc[pick].safe) {
           let best = -1, bi = pick;
@@ -122,7 +124,8 @@ export function playBot(def, o = {}) {
           pick = bi;
         }
       }
-      if (noise && pick === b && s2 >= 0 && rnd() < P_SECOND) pick = s2;
+      // the second-best plan (p 0.10) is taken only when it too survives the timing error (our addition, reported)
+      if (noise && pick === b && s2 >= 0 && rnd() < P_SECOND && (s2 === 0 || base === R || rob(s2) === ROBUST.length)) pick = s2;
       const plan = PLANS[pick];
       if (plan.length) {
         let delay = 0;

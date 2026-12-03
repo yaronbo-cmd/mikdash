@@ -3,7 +3,7 @@
 // Every level is played by the bot (regel/bot.js, with its noise) with bot seeds 1…S (S = 200) on the level's fixed course.
 //  1. "ok": when the arrival rate is under the group's bar (groups 1–2: 85%; 3–4: 75%; 5–6: 65%), vmax goes down by 0.5, up
 //     to 3 times, and then gap goes up by 1, up to 3 times (each change rebuilds the course). Still under: reported for a fix by
-//     hand ("manual"), with the last values kept.
+//     hand ("manual"), with the best of the tried rows kept.
 //  2. G = the largest f whose rate of "arrived with at least f fruits" is ≥ 50% (when the arrival rate is under 60%: ≥ the
 //     arrival rate minus 10 points).
 //  3. P = the f > G whose rate is inside the group's band (1: 35–65; 2: 30–55; 3: 25–45; 4: 15–35; 5: 10–25; 6: 5–15) and closest
@@ -89,12 +89,15 @@ if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURL
   const t0 = Date.now();
   for (let n = a; n <= (b || a); n++) {
     const B = BASE[n - 1], bar = BAR[groupOf(n) - 1];
-    let vmax = B.vmax, gap = B.gap, runs, ok, tries = [];
+    let vmax = B.vmax, gap = B.gap, runs, ok, tries = [], best = null;
     for (let step = 0; ; step++) {
       runs = await playAll(rowOf(n, vmax, gap));
       ok = runs.filter((r) => r.win).length / runs.length;
       tries.push(`${vmax}/${gap}:${Math.round(ok * 100)}%`);
-      if (ok >= bar - 1e-12 || step >= 6) break;
+      if (!best || ok > best.ok) best = { vmax, gap, runs, ok };
+      if (ok >= bar - 1e-12) break;
+      // still under after the 6 changes: the best of the tried rows is kept (reported for a fix by hand)
+      if (step >= 6) { ({ vmax, gap, runs, ok } = best); break; }
       if (step < 3) vmax = Math.round((vmax - 0.5) * 10) / 10; else gap += 1;
     }
     const row = rowOf(n, vmax, gap), course = courseOf(row), F = course.F_max;
@@ -111,7 +114,7 @@ if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURL
     if (gap !== B.gap) rec.gap0 = B.gap;
     if (flags.length) rec.flag = flags.join('; ');
     levels.push(rec);
-    console.log(`${String(n).padStart(2)}  ok ${(ok * 100).toFixed(1)}% (bar ${bar * 100})  F ${F}  G ${gp.G} (${(gp.wG * 100).toFixed(1)}%)  P ${gp.P} (${(gp.wP * 100).toFixed(1)}%, band ${BAND[groupOf(n) - 1].map((x) => x * 100).join('–')})  chunks ${course.chunks.length}  [${tries.join(' ')}]  fails ${JSON.stringify(fails)}${rec.flag ? '  ⚠ ' + rec.flag : ''}  ${((Date.now() - t0) / 1000) | 0}s`);
+    console.log(`${String(n).padStart(2)}  ok ${(ok * 100).toFixed(1)}% (bar ${bar * 100})  F ${F}  G ${gp.G} (${(gp.wG * 100).toFixed(1)}%)  P ${gp.P} (${(gp.wP * 100).toFixed(1)}%, band ${BAND[groupOf(n) - 1].map((x) => Math.round(x * 100)).join('–')})  chunks ${course.chunks.length}  [${tries.join(' ')}]  fails ${JSON.stringify(fails)}${rec.flag ? '  ⚠ ' + rec.flag : ''}  ${((Date.now() - t0) / 1000) | 0}s`);
   }
   let endless = null;
   if (!args.includes('--no-endless')) {

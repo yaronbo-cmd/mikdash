@@ -26,7 +26,7 @@ module.exports = async (o) => {
       await wait(game === 'regel' ? 12000 : 7000); await shot(`${p}-4-mid-play`);
       await wait(game === 'regel' ? 12000 : 7000); await shot(`${p}-5-mid-play`);
       for (let i = 0; i < 1600 && !(await overOf(game)); i++) { if (await pg.$('.b41-sumL .btns button, .u142 .u-cele')) break; await wait(150); }
-      await wait(900); await shot(`${p}-6-game-end`);
+      await wait(2400); await shot(`${p}-6-game-end`);   // (── r2 ── the panel settled, not mid-fade)
       await L.leaveFail(pg, wait);
       const end = await L.waitEnd(pg, wait, shot, `${p}-7`);
       const g = (await pg.evaluate(() => window.__ULAM_LAST)).result.grade;

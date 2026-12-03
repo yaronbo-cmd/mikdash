@@ -107,7 +107,10 @@ window.__SYB = {
       requestAnimationFrame(tick);
       const h = hostOf('__shayara'); if (!h) return;
       const z = h.__shayara, W = z.W;
-      if (W !== L.W) { L.W = W; L.bot = makeBot(o.naive ? 'begin' : 'exact', o.seed || 1); L.lastBlock = -1; }
+      if (W !== L.W) { L.W = W; const hold = !o.naive && z.L && z.L.pxp && keep === 3 && !o.noHold;
+        // ── r2 ── a perfect that wants the level's points: the noiseless bot holds out for them, as the calibration's check plays it
+        L.bot = makeBot(o.naive ? 'begin' : 'exact', o.seed || 1, hold ? { holdXp: z.L.pxp } : {});
+        L.lastBlock = -1; }
       if (z.over || z.cardOpen || z.paused || W.over) return;
       const me = W.me, my = mine(W);
       const nearestBig = () => { let best = null, bd = 1e9; for (const c of W.bots) { if (c.on === false || c.lvl <= my) continue; const d = Math.hypot(c.x - me.x, c.y - me.y); if (d < bd) { bd = d; best = c; } } return best; };

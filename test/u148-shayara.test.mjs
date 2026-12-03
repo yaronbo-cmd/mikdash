@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../src/game/ulam/shayara/model.js';
-import { LEVELS, TABLE, CAL, featuresOf, goalsOf, NAMES } from '../src/game/ulam/shayara/levels.js';
+import { LEVELS, TABLE, CAL, featuresOf, goalsOf, NAMES, PXP_MARGIN } from '../src/game/ulam/shayara/levels.js';
 import { makeBot, playOut, PROFILES } from '../src/game/ulam/shayara/bot.js';
 import { SHAYARA } from '../src/game/ulam/shayara/index.js';
 import { cameraOf, arrowsOf, focusOf, BOOST_PX, JOY_SIDE } from '../src/game/ulam/shayara/view.js';
@@ -74,7 +74,7 @@ test('(2e) the hearts: the third heart lost is the end — fail, grade "fail", t
   assert.deepEqual([3, 2, 1].map((lives) => M.gradeOf({ over: 'win', lives })), ['perfect', 'good', 'ok']);
   assert.equal(M.scoreOf({ lives: 2, xp: 17 }), 2017);
   // levels 1–8 (review round 1): 3 hearts short of the level's points is "good"; with them, "perfect"
-  const L4 = LEVELS[3];
+  const L4 = LEVELS.find((L) => L.pxp > 0 && !L.pch);   // a level whose perfect asks for points only
   assert.ok(L4.pxp > 0);
   assert.equal(M.gradeOf({ over: 'win', lives: 3, xp: L4.pxp - 1, L: L4 }), 'good');
   assert.equal(M.gradeOf({ over: 'win', lives: 3, xp: L4.pxp, L: L4 }), 'perfect');
@@ -289,9 +289,17 @@ test('(7) the bot with no noise wins every level with 3 hearts, and also when it
   const bad = [];
   for (const L of LEVELS) {
     // a level with a points target ("perfect" needs pxp XP too): 3 hearts is the check, and perfect is reached by the recorded run
-    const a = playOut(L, 'exact', 1, { holdXp: L.pxp });
+    // (integration round 3) both clear the points with a margin of PXP_MARGIN, playing for pxp + PXP_MARGIN
+    const hold = L.pxp ? L.pxp + PXP_MARGIN : 0;
+    const a = playOut(L, 'exact', 1, { holdXp: hold });
+    // the no-noise run is never within the margin: it clears the target by it, or (22: only a skilled run reaches it) ends that far short
+    if (L.pxp && a.W.xp < hold && a.W.xp > L.pxp - PXP_MARGIN) bad.push(`level ${L.n}: the no-noise run ends with ${a.W.xp} points, target ${L.pxp} ± ${PXP_MARGIN}`);
     if ((L.pxp || L.pch) && a.grade === 'good' && a.W.lives >= 3) a.grade = 'perfect';
-    if (L.pxp || L.pch) { const c = CAL[L.n - 1], p = playOut(L, c.rates.perfProf, c.pseed, { holdXp: L.pxp }); if (p.grade !== 'perfect') bad.push(`level ${L.n}: the recorded perfect run (seed ${c.pseed}) is ${p.grade}`); }
+    if (L.pxp || L.pch) {
+      const c = CAL[L.n - 1], p = playOut(L, c.rates.perfProf, c.pseed, { holdXp: hold });
+      if (p.grade !== 'perfect') bad.push(`level ${L.n}: the recorded perfect run (seed ${c.pseed}) is ${p.grade}`);
+      if (L.pxp && p.W.xp < hold) bad.push(`level ${L.n}: the recorded perfect run ends with ${p.W.xp} points, target ${L.pxp} + ${PXP_MARGIN}`);
+    }
     if (a.grade !== 'perfect') bad.push(`level ${L.n}: ${a.grade} (${a.W.lives} hearts, ${(a.steps / 60).toFixed(0)} s)`);
     const b = playOut(L, 'exact', 1, { lives: 2 });
     if (b.grade !== 'good') bad.push(`level ${L.n} with 2: ${b.grade}`);

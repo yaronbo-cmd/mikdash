@@ -40,17 +40,17 @@ export const TABLE = [
 // ── CAL (written by tools/p148-shayara-calibrate.mjs --write) ──
 // 60 seeds a setting; ok = the ok bar is met, band = the perfect rate is inside its band (false = reported, §4.8)
 export const CAL = [
-  {n: 1, h: null, see: 5, bossSee: 6, pxp: 25, pseed: 3, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.6, seeds: 60}, ok: true, band: true},
-  {n: 2, h: null, see: 5, bossSee: 6, pxp: 32, pseed: 1, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.45, seeds: 60}, ok: true, band: true},
-  {n: 3, h: null, see: 5, bossSee: 6, pxp: 38, pch: 3, pseed: 6, rates: {okProf: "begin", ok: 0.983, perfProf: "mid", perfect: 0.417, seeds: 60}, ok: true, band: true},
-  {n: 4, h: null, see: 5, bossSee: 6, pxp: 42, pseed: 1, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.517, seeds: 60}, ok: true, band: true},
-  {n: 5, h: null, see: 6, bossSee: 6, pxp: 54, pseed: 1, rates: {okProf: "begin", ok: 0.933, perfProf: "mid", perfect: 0.55, seeds: 60}, ok: true, band: true},
+  {n: 1, h: null, see: 5, bossSee: 6, pch: 3, pseed: 4, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.367, seeds: 60}, ok: true, band: true},
+  {n: 2, h: null, see: 5, bossSee: 6, pxp: 30, pch: 4, pseed: 2, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.483, seeds: 60}, ok: true, band: true},
+  {n: 3, h: null, see: 5, bossSee: 6, pxp: 36, pch: 3, pseed: 6, rates: {okProf: "begin", ok: 0.983, perfProf: "mid", perfect: 0.433, seeds: 60}, ok: true, band: true},
+  {n: 4, h: null, see: 5, bossSee: 6, pch: 4, pseed: 3, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.65, seeds: 60}, ok: true, band: true},
+  {n: 5, h: null, see: 6, bossSee: 6, pxp: 52, pch: 3, pseed: 1, rates: {okProf: "begin", ok: 0.933, perfProf: "mid", perfect: 0.433, seeds: 60}, ok: true, band: true},
   {n: 6, h: null, see: 6, bossSee: 6, pxp: 55, pseed: 1, rates: {okProf: "begin", ok: 1, perfProf: "mid", perfect: 0.55, seeds: 60}, ok: true, band: true},
-  {n: 7, h: null, see: 6, bossSee: 6, pxp: 65, pseed: 2, rates: {okProf: "begin", ok: 0.917, perfProf: "mid", perfect: 0.483, seeds: 60}, ok: true, band: true},
-  {n: 8, h: null, see: 6, bossSee: 6, pxp: 84, pch: 3, pseed: 1, rates: {okProf: "begin", ok: 0.95, perfProf: "mid", perfect: 0.5, seeds: 60}, ok: true, band: true},
+  {n: 7, h: null, see: 6, bossSee: 6, pxp: 57, pch: 3, pseed: 2, rates: {okProf: "begin", ok: 0.917, perfProf: "mid", perfect: 0.317, seeds: 60}, ok: true, band: true},
+  {n: 8, h: null, see: 6, bossSee: 6, pxp: 66, pch: 4, pseed: 1, rates: {okProf: "begin", ok: 0.95, perfProf: "mid", perfect: 0.45, seeds: 60}, ok: true, band: true},
   {n: 9, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.833, perfProf: "mid", perfect: 0.383, seeds: 60}, ok: true, band: true},
   {n: 10, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.783, perfProf: "mid", perfect: 0.417, seeds: 60}, ok: true, band: true},
-  {n: 11, h: 0.875, see: 6, bossSee: 6, pxp: 79, pch: 2, pseed: 1, rates: {okProf: "mid", ok: 0.883, perfProf: "mid", perfect: 0.433, seeds: 60}, ok: true, band: true},
+  {n: 11, h: 0.875, see: 6, bossSee: 6, pxp: 71, pch: 2, pseed: 1, rates: {okProf: "mid", ok: 0.883, perfProf: "mid", perfect: 0.45, seeds: 60}, ok: true, band: true},
   {n: 12, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.817, perfProf: "mid", perfect: 0.35, seeds: 60}, ok: true, band: true},
   {n: 13, h: 0.775, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.833, perfProf: "mid", perfect: 0.317, seeds: 60}, ok: true, band: true},
   {n: 14, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.767, perfProf: "mid", perfect: 0.233, seeds: 60}, ok: true, band: true},
@@ -58,12 +58,12 @@ export const CAL = [
   {n: 16, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.817, perfProf: "mid", perfect: 0.317, seeds: 60}, ok: true, band: true},
   {n: 17, h: 0.7, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.8, perfProf: "pro", perfect: 0.25, seeds: 60}, ok: true, band: true},
   {n: 18, h: 0.725, see: 6, bossSee: 6, rates: {okProf: "mid", ok: 0.717, perfProf: "pro", perfect: 0.233, seeds: 60}, ok: true, band: true},
-  {n: 19, h: 0.95, see: 6, bossSee: 6, pxp: 124, pseed: 3, rates: {okProf: "mid", ok: 0.733, perfProf: "pro", perfect: 0.25, seeds: 60}, ok: true, band: true},
-  {n: 20, h: 0.95, see: 6, bossSee: 6, pxp: 145, pch: 4, pseed: 1, rates: {okProf: "mid", ok: 0.733, perfProf: "pro", perfect: 0.217, seeds: 60}, ok: true, band: true},
-  {n: 21, h: 0.7, see: 5, bossSee: 6, pxp: 160, pseed: 6, rates: {okProf: "mid", ok: 0.7, perfProf: "pro", perfect: 0.133, seeds: 60}, ok: true, band: true},
-  {n: 22, h: 0.85, see: 5, bossSee: 6, pxp: 126, pseed: 4, rates: {okProf: "mid", ok: 0.717, perfProf: "pro", perfect: 0.133, seeds: 60}, ok: true, band: true},
+  {n: 19, h: 0.95, see: 6, bossSee: 6, pch: 3, pseed: 17, rates: {okProf: "mid", ok: 0.733, perfProf: "pro", perfect: 0.2, seeds: 60}, ok: true, band: true},
+  {n: 20, h: 0.95, see: 6, bossSee: 6, pch: 4, pseed: 1, rates: {okProf: "mid", ok: 0.733, perfProf: "pro", perfect: 0.217, seeds: 60}, ok: true, band: true},
+  {n: 21, h: 0.7, see: 5, bossSee: 6, pxp: 133, pch: 3, pseed: 20, rates: {okProf: "mid", ok: 0.7, perfProf: "pro", perfect: 0.067, seeds: 60}, ok: true, band: true},
+  {n: 22, h: 0.85, see: 5, bossSee: 6, pxp: 126, pseed: 6, rates: {okProf: "mid", ok: 0.717, perfProf: "pro", perfect: 0.133, seeds: 60}, ok: true, band: true},
   {n: 23, h: 0.825, see: 5, bossSee: 6, pxp: 163, pseed: 1, rates: {okProf: "mid", ok: 0.667, perfProf: "pro", perfect: 0.117, seeds: 60}, ok: true, band: true},
-  {n: 24, h: 0.7, see: 5, bossSee: 6, pxp: 144, pseed: 6, rates: {okProf: "mid", ok: 0.65, perfProf: "pro", perfect: 0.15, seeds: 60}, ok: true, band: true},
+  {n: 24, h: 0.7, see: 5, bossSee: 6, pxp: 144, pseed: 7, rates: {okProf: "mid", ok: 0.65, perfProf: "pro", perfect: 0.15, seeds: 60}, ok: true, band: true},
 ];
 // ── /CAL ──
 
@@ -79,6 +79,10 @@ export function featuresOf(L) {
 }
 
 export const GOALS = { ok: 'לצרף את השיירה הגדולה', good: 'בלי לאבד יותר מלב אחד', perfect: 'בלי לאבד לב' };
+/** the noiseless run and the recorded perfect run must clear a level's points target by this much (integration round 3: a run that
+ *  ends on exactly the target can end one short in the real page); every bot plays for pxp + PXP_MARGIN. Where only a skilled run
+ *  reaches the target (22), the noiseless run ends at least PXP_MARGIN short (good) and the recorded run (CAL pseed) is the perfect one */
+export const PXP_MARGIN = 2;
 /** the hunt a level's "perfect" may ask for (review round 3): 2 = "ציד כפול", 3 = "ציד משולש" (the banners the child sees), 4 */
 export const huntName = (k) => ({ 2: 'ציד כפול', 3: 'ציד משולש', 4: 'ציד של 4 ברצף' }[k] || `ציד של ${k} ברצף`);
 /** the goals of a level; "perfect" may also ask for `pxp` points (XP) at the end (review round 1: no heart lost was too easy) and

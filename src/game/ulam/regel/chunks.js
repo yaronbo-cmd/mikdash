@@ -14,7 +14,7 @@ export const laneX = (i) => (i - 1) * 2;
 export const SHRINK = 0.15;
 export const DRAW_W = 1.8, SHEEP_W = 1.6;
 export const RAMP_LEN = 4, ROOF = 2.0, MOVER_LEN = 12;
-export const SHEEP = { z: 14, depth: 1.4, trig: 30, v: 2.5, run: 5.5, h: 0.9 };
+export const SHEEP = { z: 14, depth: 1.4, trig: 30, v: 2.5, run: 6.5, h: 0.9 };
 export const OPEN = 30, END_EMPTY = 40, ITEM_EVERY = 300;
 
 /** the table of §3.5, in its order (the order the "shorter chunk" rule walks) */
@@ -120,7 +120,7 @@ export function placeChunk(id, k, k1, k2, c, ctx = {}) {
     case 'PS':
       for (const l of [0, 1, 2]) items.push(item('shoes', l, c + 2));
       obs.push(cart(k, c + 16, c + 36), cart(k1, c + 16, c + 36));
-      for (let i = 0; i < 10; i++) F(k, 18 + 2 * i, 2.8);
+      for (let i = 0; i < 10; i++) F(k, 17 + 1.8 * i, 2.8);   // §3.13 ג: 17 … 33.2
       // the gold strip: where a jump with the shoes lands on the roof (0.216·v … 0.617·v before the front, §3.5)
       marks.push({ t: 'gold', lanes: [k, k1], z0: c + 16 - 0.617 * v, z1: c + 16 - 0.216 * v });
       break;
@@ -172,15 +172,25 @@ export function makeBuilder(def) {
     // every chunk draws from its own stream (seed, chunk number): the whole builder state is the cursor and the counter
     const R = rng((Math.imul((def.seed | 0) ^ 0x5BD1E995, 1) + Math.imul(s.i + 1, 0x9E3779B1)) >>> 0);
     let pick = null;
-    for (let tries = 0; tries <= 20 && !pick; tries++) {
-      const id0 = tries < 20 ? allowed[Math.floor(R() * allowed.length)] : 'F';
+    // §3.13 א: a draw that breaks a fairness rule is drawn again, up to 20 times; then the shortest allowed chunk that keeps
+    // the rules (a tie → the table's order); if none, the building ends and the rest of the road is empty
+    for (let tries = 0; tries < 20 && !pick; tries++) {
+      const id0 = allowed[Math.floor(R() * allowed.length)];
       const k = Math.floor(R() * 3), sb = R() < 0.5 ? 1 : 0;
       let id = id0;
       if (!fits(id)) {
         id = order.find((x) => CHUNK[x].len < CHUNK[id0].len && fits(x) && fair(x, s)) || null;
         if (!id) { s.done = true; return null; }
-      } else if (tries < 20 && !fair(id, s)) continue;
+      } else if (!fair(id, s)) continue;
       pick = { id, lanes: lanesOf(id, k, sb) };
+    }
+    if (!pick) {
+      const ok = order.filter((x) => fits(x) && fair(x, s));
+      if (ok.length) {
+        const id = ok.reduce((a, b) => (CHUNK[b].len < CHUNK[a].len ? b : a));
+        const k = Math.floor(R() * 3), sb = R() < 0.5 ? 1 : 0;
+        pick = { id, lanes: lanesOf(id, k, sb) };
+      }
     }
     if (!pick) { s.done = true; return null; }
     const v = vAt(def, s.c);

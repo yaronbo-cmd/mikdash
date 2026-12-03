@@ -18,7 +18,7 @@ export const STUMBLE_M = 80, STUMBLE_LOSS = 5, SLOW_STEPS = 24, SLOW_K = 0.5;
 export const ITEM_M = 150, MAGNET_Z = 6;
 export const FRUIT_R = 0.35, FRUIT_PAD = 0.2, ITEM_R = 0.45;
 export const X_MIN_OV = 0.25;
-export const RAMP_STEP = 0.5;                        // how far below the feet a ramp still catches them (it rises 0.5 m a metre)
+export const RAMP_STEP = 0.5;                        // (kept for the record: since §3.13 ו a ramp lifts the feet at any height)
 export const CAM_BACK = 4.5, CAM_Y = 2.2, VIEW = 60, FADE = 52;
 const EPS = 1e-9;
 
@@ -115,8 +115,9 @@ export function supportAt(R, X, d, Y) {
     if (Math.abs(X - o.X) >= 0.85) return;
     if (o.t === 'ramp') {
       if (r1 <= o.z0 || r0 >= o.z1) return;
+      // §3.13 ו: a ramp is a surface only; a runner that enters it (even from the side) stands at its height at that z
       const h = Math.max(0, Math.min(ROOF, ((r1 - o.z0) / (o.z1 - o.z0)) * ROOF));
-      if (h <= Y + RAMP_STEP) S = Math.max(S, h);
+      S = Math.max(S, h);
       return;
     }
     const z0 = o.t === 'mover' ? moverFrontNow(R, o) : o.z0, z1 = o.t === 'mover' ? z0 + MOVER_LEN : o.z1;
@@ -195,6 +196,7 @@ export function stepRun(R) {
   // (2) surfaces, (3) a fall
   if (R.air) {
     const S = supportAt(R, R.X, R.d, Y0);
+    if (R.vy > 0 && R.Y < S) R.Y = S;   // rising inside a ramp: it lifts the feet (§3.13 ו)
     if (R.vy <= 0 && R.Y <= S + EPS) {
       R.Y = S; R.vy = 0; R.air = false; R.coyote = 0;
       ev.push({ k: 'land', roof: S >= ROOF - 1e-6, y: S });
@@ -220,9 +222,11 @@ export function stepRun(R) {
 }
 
 function collide(R, ev) {
+  // §3.13 ה: gather every new collision of this step, then resolve ONE event (the shield takes it all; else a front crash
+  // beats a stumble; else a single stumble); every obstacle that took part becomes used
   const h = heightOf(R), x0 = R.X, z0 = R.d - RUN_D / 2, z1 = R.d + RUN_D / 2, y0 = R.Y, y1 = R.Y + h;
+  const hits = [];
   near(R, (o) => {
-    if (R.over) return false;
     const b = boxNow(R, o);
     if (!b) { R.fl[o.id] &= 4; return; }
     const zov = Math.min(z1, b.z1) - Math.max(z0, b.z0) > EPS;
@@ -232,14 +236,17 @@ function collide(R, ev) {
     const f = R.fl[o.id], wasZ = f & 1, wasAll = f & 2, used = f & 4;
     R.fl[o.id] = (zov ? 1 : 0) | (all ? 2 : 0) | used;
     if (!all || wasAll || used) return;
-    const front = !wasZ;
-    R.fl[o.id] |= 4;
-    if (R.shield) { R.shield = false; ev.push({ k: 'shield', id: o.id, front, t: o.t }); return; }
-    if (front) { fail(R, ev, 'front', o); return false; }
-    // from the side: a stumble (§3.4, §3.12 ה)
-    if (R.d < R.stumbleUntil) { fail(R, ev, 'second', o); return false; }
-    stumble(R, ev, o);
+    hits.push({ o, front: !wasZ });
   });
+  if (!hits.length) return;
+  for (const x of hits) R.fl[x.o.id] |= 4;
+  const ids = hits.map((x) => x.o.id), fr = hits.find((x) => x.front), o = (fr || hits[0]).o;
+  if (R.shield) { R.shield = false; ev.push({ k: 'shield', id: o.id, ids, front: !!fr, t: o.t }); return; }
+  if (fr) { fail(R, ev, 'front', o); return; }
+  // from the side: a stumble (§3.4, §3.12 ה)
+  if (R.d < R.stumbleUntil) { fail(R, ev, 'second', o); return; }
+  stumble(R, ev, o);
+  ev[ev.length - 1].ids = ids;
 }
 function fail(R, ev, kind, o) {
   R.over = 'fail'; R.failKind = kind; R.cleanBest = Math.max(R.cleanBest, R.d - R.cleanFrom);

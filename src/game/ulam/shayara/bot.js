@@ -59,6 +59,7 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
   const hist = [];          // per step: the others as they were (x, y, D, level, on, state)
   let distractUntil = -1, braveUntil = -1, stuckN = 0, lastA = null, lastQ = null, lastXp = -1, xpStep = 0, tKey = null, aside = new Map();
   const only = o.only || null;   // the capture check: aim at this caravan only
+  const hold = o.holdXp || 0;    // go for the boss only with this much XP (while anything else is left to take)
   const pad = HEAD_PAD + P.delay * DELAY_PAD;   // a slower eye keeps a wider berth from a bigger head
 
   function seenBots(W) {
@@ -95,6 +96,7 @@ export function makeBot(profile = 'mid', seed = 1, o = {}) {
     }
     for (const q of small) {
       if (only != null && q.c.id !== only) continue;
+      if (q.c.kind === 'boss' && W.xp < hold) continue;   // still short of the points it wants ("perfect" in 1–8)
       let pd = Infinity, px = 0, py = 0;
       for (const [x, y] of q.parts) { const d = hyp(x - me.x, y - me.y); if (d < pd) { pd = d; px = x; py = y; } }
       consider(q.c.id, px, py, q.c.kind === 'boss' ? BOSS_VALUE : q.s.lvl);

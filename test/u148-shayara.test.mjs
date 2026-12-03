@@ -7,6 +7,7 @@ import * as M from '../src/game/ulam/shayara/model.js';
 import { LEVELS, TABLE, CAL, featuresOf, goalsOf, NAMES } from '../src/game/ulam/shayara/levels.js';
 import { makeBot, playOut, PROFILES } from '../src/game/ulam/shayara/bot.js';
 import { SHAYARA } from '../src/game/ulam/shayara/index.js';
+import { cameraOf, arrowsOf, BOOST_PX, JOY_SIDE } from '../src/game/ulam/shayara/view.js';
 
 const hyp = Math.hypot;
 const run = (W, n, f) => { const ev = []; for (let i = 0; i < n && !W.over; i++) { if (f) f(W, i); ev.push(...M.stepWorld(W)); } return ev; };
@@ -72,6 +73,13 @@ test('(2e) the hearts: the third heart lost is the end — fail, grade "fail", t
   assert.equal(W.over, 'fail'); assert.equal(W.lives, 0); assert.equal(M.gradeOf(W), 'fail'); assert.equal(M.scoreOf(W), W.xp);
   assert.deepEqual([3, 2, 1].map((lives) => M.gradeOf({ over: 'win', lives })), ['perfect', 'good', 'ok']);
   assert.equal(M.scoreOf({ lives: 2, xp: 17 }), 2017);
+  // levels 1–8 (review round 1): 3 hearts short of the level's points is "good"; with them, "perfect"
+  const L4 = LEVELS[3];
+  assert.ok(L4.pxp > 0);
+  assert.equal(M.gradeOf({ over: 'win', lives: 3, xp: L4.pxp - 1, L: L4 }), 'good');
+  assert.equal(M.gradeOf({ over: 'win', lives: 3, xp: L4.pxp, L: L4 }), 'perfect');
+  assert.ok(goalsOf(L4).perfect.includes(String(L4.pxp)));
+  for (const L of LEVELS) if (L.n >= 9) assert.equal(L.pxp, 0);
 });
 test('(2f) one touch event a step at most, the caravans in file order (§4.11 ח, טו.3); no touch with my own body (ט)', () => {
   const W = M.makeWorld(lab({ bots: [lineBot(4), { lvl: 5, kind: 'P', path: [[10, 9.2], [22, 9.2]] }] }));
@@ -238,6 +246,27 @@ test('(5+) the level rows: 24 levels, fields and units (§4.7, טו.1), the grou
   }
 });
 
+
+// ── review round 1: a hunter never traps a child
+test('(r1) a hunter: "!" for 0.8 s, a chase of at most 4 s, 3 s back to its route, no chase when you are cornered', () => {
+  assert.equal(M.ALERT_STEPS, 48); assert.equal(M.CHASE_STEPS, 240); assert.equal(M.COOL_STEPS, 180);
+  // I go round in a small circle; the hunter sees me, warns, chases, gives up and cools down
+  const W = M.makeWorld(lab({ start: [6, 9, 0], h: 0.95, see: 7, bots: [{ lvl: 9, kind: 'H', path: [[12, 9], [12, 12], [15, 12], [15, 9]] }] }));
+  const c = W.bots[0]; const log = [];
+  for (let i = 0; i < 1500 && !W.over; i++) { steer(W, Math.PI + i * 0.004); const st = c.st; M.stepWorld(W); if (c.st !== st) log.push([W.step, c.st]); }
+  const a = log.find(([, s]) => s === 'alert'), h = log.find(([k, s]) => s === 'hunt' && k > a[0]);
+  assert.ok(a && h, JSON.stringify(log)); assert.equal(h[0] - a[0], M.ALERT_STEPS);
+  const end = log.find(([k, s]) => k > h[0] && s !== 'hunt');
+  assert.ok(end && end[0] - h[0] <= M.CHASE_STEPS);
+  if (end[1] === 'rest') { const next = log.find(([k, s]) => k > end[0] && s === 'alert'); assert.ok(!next || next[0] - end[0] >= M.COOL_STEPS); }
+  // cornered: every way out within 90° of straight away from it is shut within 4 → it does not start
+  const V = M.makeWorld(lab({ start: [0.6, 0.6, Math.PI * 1.25], see: 7, bots: [{ lvl: 9, kind: 'H', path: [[4.5, 4.5], [8, 4.5], [8, 8], [4.5, 8]] }] }));
+  assert.equal(M.canEscape(V, V.bots[0]), false);
+  for (let i = 0; i < 30; i++) { steer(V, Math.PI * 1.25); M.stepWorld(V); assert.notEqual(V.bots[0].st, 'alert'); }
+  const O = M.makeWorld(lab({ start: [3, 9, 0], bots: [{ lvl: 9, kind: 'H', path: [[8, 9], [8, 12], [11, 12], [11, 9]] }] }));
+  assert.equal(M.canEscape(O, O.bots[0]), true);
+});
+
 // ── (6) the wall
 test('(6) the wall and the rocks: a head driven into them slides along, no damage, never out of the arena', () => {
   const W = M.makeWorld(lab({ start: [5, 3, -Math.PI / 2], rocks: [[20, 2.5, 1]] }));
@@ -259,7 +288,7 @@ test('(6) the wall and the rocks: a head driven into them slides along, no damag
 test('(7) the bot with no noise wins every level with 3 hearts, and also when it starts with 2', () => {
   const bad = [];
   for (const L of LEVELS) {
-    const a = playOut(L, 'exact', 1);
+    const a = playOut(L, 'exact', 1, { holdXp: L.pxp });   // (1–8: it gathers the points "perfect" asks for first)
     if (a.grade !== 'perfect') bad.push(`level ${L.n}: ${a.grade} (${a.W.lives} hearts, ${(a.steps / 60).toFixed(0)} s)`);
     const b = playOut(L, 'exact', 1, { lives: 2 });
     if (b.grade !== 'good') bad.push(`level ${L.n} with 2: ${b.grade}`);
@@ -336,7 +365,7 @@ test('the contract: id, title, kind, levels(ctx) with locks and goals, run never
   const ls = SHAYARA.levels({ best: { 1: 'ok', 2: 'fail' } });
   assert.equal(ls.length, 24);
   assert.deepEqual(ls.slice(0, 4).map((l) => l.locked), [false, false, true, true]);
-  assert.deepEqual(ls[0].goals, goalsOf()); assert.equal(ls[20].news.includes('E'), true);
+  assert.deepEqual(ls[0].goals, goalsOf(LEVELS[0])); assert.equal(ls[20].news.includes('E'), true);
   assert.ok(SHAYARA.levels({}).every((l, i) => l.locked === i > 0));
   for (const ctx of [{}, { root: null, level: 1 }, { root: {}, level: 99 }, { root: { replaceChildren() {} }, level: 3 }]) {
     const r = await SHAYARA.run(ctx);
@@ -344,4 +373,21 @@ test('the contract: id, title, kind, levels(ctx) with locks and goals, run never
   }
   assert.equal(typeof SHAYARA.card({}).destroy, 'function'); // no DOM: a no-op card
   assert.ok(Object.keys(PROFILES).join() === 'begin,mid,pro,exact');
+});
+
+// ── review round 1: the screen
+test('(r1) the camera never shows outside the arena; the wind button ≥ 88 px; the ring in the left 55%; green arrows for prey', () => {
+  for (const [Wd, Hd] of [[640, 360], [844, 390]]) for (const L of [LEVELS[0], LEVELS[23]]) {
+    const W = M.makeWorld(L);
+    for (const [x, y, a] of [[0.5, 0.5, Math.PI], [L.arena[0] - 0.5, L.arena[1] - 0.5, 0], [L.arena[0] / 2, 0.5, -Math.PI / 2]]) {
+      W.me.x = x; W.me.y = y; W.me.ang = a;
+      const c = cameraOf(W, Wd, Hd), hw = Wd / c.s / 2, hh = Hd / c.s / 2;
+      assert.ok(c.cx - hw >= -1e-9 && c.cx + hw <= L.arena[0] + 1e-9, `x at ${Wd}`);
+      assert.ok(c.cy - hh >= -1e-9 && c.cy + hh <= L.arena[1] + 1e-9, `y at ${Wd}`);
+    }
+  }
+  assert.ok(BOOST_PX >= 88); assert.equal(JOY_SIDE, 0.55);
+  const W = M.makeWorld(lab({ start: [3, 9, 0], bots: [{ lvl: 1, kind: 'P', path: [[12, 9], [12, 12], [15, 12], [15, 9]] }, { lvl: 1, kind: 'P', path: [[3, 14], [6, 14], [6, 16], [3, 16]] }] })); setLvl(W, 3);
+  const prey = arrowsOf(W).filter((a) => a.small);
+  assert.equal(prey.length, 2); assert.equal(prey[0].c.id, 'b1');
 });

@@ -113,6 +113,13 @@ function drawPalm(g, x, y, s, t) {
 
 /** one camel from above, facing `ang`, centred at (x, y), about 0.9 units long. o: { cloth, lead (rider), load, step (0…1 gait),
  *  alpha, flash (red tint 0…1), big (the boss) } */
+/** a camel; o.me draws your saddle cloth's pattern; drawGlow puts the gold outline and glow under a caravan of yours */
+export function drawGlow(g, x, y, ang, t = 0) {
+  g.save(); g.translate(x, y); g.rotate(ang);
+  g.fillStyle = `rgba(255,214,90,${0.22 + 0.08 * Math.sin(t / 260)})`; g.beginPath(); g.ellipse(0.06, 0, 0.78, 0.5, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#FFD24A'; g.lineWidth = 0.09; g.beginPath(); g.ellipse(0.04, 0, 0.6, 0.34, 0, 0, TAU); g.stroke();
+  g.restore();
+}
 export function drawCamel(g, x, y, ang, o = {}) {
   const sc = o.big ? 1.12 : 1, cloth = o.cloth || '#C8553D', step = o.step || 0;
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(sc, sc);
@@ -137,6 +144,12 @@ export function drawCamel(g, x, y, ang, o = {}) {
   if (o.load !== false && !o.lead) {
     g.fillStyle = cloth; g.beginPath(); g.ellipse(-0.04, 0, 0.2, 0.21, 0, 0, TAU); g.fill();
     g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 0.025; g.beginPath(); g.ellipse(-0.04, 0, 0.15, 0.16, 0, 0, TAU); g.stroke();
+    if (o.me) {   // your saddle cloth: gold stripes across and a gold diamond (a pattern, not only a colour)
+      g.save(); g.beginPath(); g.ellipse(-0.04, 0, 0.2, 0.21, 0, 0, TAU); g.clip();
+      g.fillStyle = '#FFD24A'; for (const sx of [-0.16, -0.04, 0.08]) g.fillRect(sx - 0.022, -0.22, 0.044, 0.44);
+      g.restore();
+      g.fillStyle = '#FFF1B0'; g.strokeStyle = '#8A5A08'; g.lineWidth = 0.015; g.beginPath(); g.moveTo(-0.04, -0.09); g.lineTo(0.03, 0); g.lineTo(-0.04, 0.09); g.lineTo(-0.11, 0); g.closePath(); g.fill(); g.stroke();
+    }
     g.fillStyle = '#F2C230'; g.beginPath(); g.arc(-0.06, -0.16, 0.07, 0, TAU); g.arc(-0.06, 0.16, 0.07, 0, TAU); g.fill();
     g.strokeStyle = '#8A5A08'; g.lineWidth = 0.02; g.stroke();
   } else {
@@ -145,7 +158,7 @@ export function drawCamel(g, x, y, ang, o = {}) {
   if (o.lead) {   // the rider: a round cloak and a head cloth in the caravan's colour
     g.fillStyle = cloth; g.beginPath(); g.ellipse(-0.02, 0, 0.15, 0.17, 0, 0, TAU); g.fill();
     g.fillStyle = '#FFF6E0'; g.beginPath(); g.arc(0.0, 0, 0.09, 0, TAU); g.fill();
-    g.strokeStyle = cloth; g.lineWidth = 0.03; g.beginPath(); g.arc(0.0, 0, 0.09, 0, TAU); g.stroke();
+    g.strokeStyle = o.me ? '#FFD24A' : cloth; g.lineWidth = o.me ? 0.045 : 0.03; g.beginPath(); g.arc(0.0, 0, 0.09, 0, TAU); g.stroke();
     if (o.big) { g.fillStyle = '#F2C230'; g.beginPath(); for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + (k * TAU) / 5; g.lineTo(Math.cos(a) * 0.08, Math.sin(a) * 0.08); g.lineTo(Math.cos(a + TAU / 10) * 0.035, Math.sin(a + TAU / 10) * 0.035); } g.fill(); }
   }
   if (o.flash) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(230,40,30,${0.55 * o.flash})`; g.fillRect(-0.6, -0.4, 1.2, 0.8); }

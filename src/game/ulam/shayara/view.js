@@ -6,20 +6,21 @@
  * bigger caravan that comes within 5 of you with its head off screen), banners and floaters. DOM: the pause button (48×48, top
  * left) and its menu (המשך · התחל מחדש · יציאה), the "רוח" button (76 px, bottom right, with the jugs), the "new" cards.
  *   playShayara({ root, L, title, sfx, haptic, seen }) → Promise<{ outcome: 'win'|'fail'|'quit', W, shown }>
- * Touch (one control only, §4.11 ג): a press in the left 60% of the screen (off a button) puts a floating joystick base (radius
+ * Touch (one control only, §4.11 ג): a press in the left 55% of the screen (off a button) puts a floating joystick base (radius
  * 56 px) under the finger; the direction is base → finger, a dead zone of 10 px keeps the last one; the base follows a finger
  * that leaves it; on release the caravan goes straight on. Keys (a desk): arrows / WASD steer, space is "רוח".
  * The world runs on fixed steps of 1/60 s (0–4 a frame; a slow device slows the game, §0.3); paused, it stands still.
  * root.__shayara exposes the world and the layout to a test robot (read-only use). */
 import { makeWorld, input, stepWorld, gradeOf, mine, bodyOf, levelOf, lenOf, quantDir, R_HEAD, JUGS_MAX, DT } from './model.js';
-import { paintSand, drawRock, drawBundle, drawJug, drawOasis, drawCamel, drawTag, drawHeart, CLOTH, ME_CLOTH, BOSS_CLOTH, TAG, lin, rad, GOLD, FONT, SERIF } from './art.js';
+import { paintSand, drawRock, drawBundle, drawJug, drawOasis, drawCamel, drawGlow, drawTag, drawHeart, CLOTH, ME_CLOTH, BOSS_CLOTH, TAG, lin, rad, GOLD, FONT, SERIF } from './art.js';
 import { goalLine, featuresOf } from './levels.js';
 
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const TAU = Math.PI * 2, hyp = Math.hypot;
-export const JOY_R = 56, DEAD = 10, BOOST_PX = 76, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
+export const YOU_MS = 3000;
+export const JOY_R = 56, DEAD = 10, BOOST_PX = 88, JOY_SIDE = 0.55, SMALL_ARROWS = 2, SMALL_NEAR = 16, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
 export const CARDS = {
   P: { name: 'שיירה גדולה שלא רודפת', line: 'המספר שלה אדום: היא גדולה ממך. היא לא רודפת, רק מסיירת. אל תיכנס בה, ואל תעמוד בדרך של הראש שלה!' },
   boost: { name: 'נאדות ו״רוח״', line: 'אספו נאד מים ולחצו על ״רוח״: השיירה רצה מהר יותר לזמן קצר. אפשר לשאת עד 3 נאדות.' },
@@ -66,9 +67,15 @@ const CSS = `
 /** the colour of a caravan's tag for a child at level `my` (§4.2: green = it can join you, red = bigger, grey = equal) */
 export const tagColour = (lvl, my) => (lvl < my ? TAG.green : lvl > my ? TAG.red : TAG.grey);
 /** the camera (§4.2, §4.11 יג): centre = head + 3·dir, visible width Wv, scale by the width only */
-export function cameraOf(W, Wd) {
+export function cameraOf(W, Wd, Hd) {
   const me = W.me, Wv = Math.min(26, 20 + 0.5 * Math.max(0, me.len - 4));
-  return { cx: me.x + Math.cos(me.ang) * 3, cy: me.y + Math.sin(me.ang) * 3, Wv, s: Wd / Wv };
+  return clampCam(W, { cx: me.x + Math.cos(me.ang) * 3, cy: me.y + Math.sin(me.ang) * 3, Wv, s: Wd / Wv }, Wd, Hd);
+}
+/** review round 1: the view never shows the outside of the arena by a wall (an arena smaller than the view is centred) */
+export function clampCam(W, cam, Wd, Hd) {
+  const [aw, ah] = W.arena, hw = Wd / cam.s / 2, hh = (Hd || Wd) / cam.s / 2;
+  const cl = (v, h, a) => (2 * h >= a ? a / 2 : Math.max(h, Math.min(a - h, v)));
+  return { ...cam, cx: cl(cam.cx, hw, aw), cy: cl(cam.cy, hh, ah) };
 }
 /** the caravans with an edge arrow (§4.2, §4.11 ו): the boss always; every bigger caravan whose any part is within 5 of any part
  *  of mine; every hunter on its way ("!" or chase). → [{ c, boss }] (the caller drops the ones whose head is on screen) */
@@ -85,6 +92,11 @@ export function arrowsOf(W) {
     }
     if (near) out.push({ c, boss: false });
   }
+  // review round 1: green arrows for the nearest smaller caravans (prey) within SMALL_NEAR, nearest first (the caller draws the
+  // first SMALL_ARROWS of them whose head is off screen)
+  const prey = W.bots.filter((c) => c.on && c.kind !== 'boss' && c.lvl < my && hyp(c.x - me.x, c.y - me.y) < SMALL_NEAR)
+    .sort((a, b) => hyp(a.x - me.x, a.y - me.y) - hyp(b.x - me.x, b.y - me.y));
+  for (const c of prey) out.push({ c, boss: false, small: true });
   return out;
 }
 
@@ -107,7 +119,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
     let W = makeWorld(L);
     let Wd = 0, Hd = 0, U = 1, dpr = 1, cam = null, paused = false, cardOpen = false, alive = true, raf = 0, acc = 0, last = now();
     let joy = null, keyDir = null, lastQ = null, over = null, finale = null, intro = null, shake = { t: 0, a: 0 }, moved = false;
-    let P = [], floaters = [], banners = [], sucks = [], rings = [], hitMarks = [], popLvl = 0, greenAt = 0, hurtAt = -1e9, heartAt = -1e9;
+    let P = [], floaters = [], banners = [], sucks = [], rings = [], hitMarks = [], popLvl = 0, greenAt = 0, hurtAt = -1e9, heartAt = -1e9, startAt = 0;
     const shown = [], keys = {};
 
     function layout() {
@@ -175,25 +187,27 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
     }
     function restart() {   // "שוב" resets everything to the level's data (§4.11 יג)
       W = makeWorld(L); joy = null; keyDir = null; lastQ = null; over = null; finale = null; acc = 0; moved = false;
-      P = []; floaters = []; banners = []; sucks = []; rings = []; hitMarks = []; popLvl = 0; greenAt = 0; hurtAt = -1e9; heartAt = -1e9;
-      layout(); intro = { t0: now() };
+      P = []; floaters = []; banners = []; sucks = []; rings = []; hitMarks = []; popLvl = 0; greenAt = 0; hurtAt = -1e9; heartAt = -1e9; startAt = 0;
+      layout(); intro = { t0: now() }; startAt = now();
     }
 
-    // ── input: the floating joystick (left 60%), the "רוח" button, the keys
+    // ── input: the floating joystick (left 55%), the "רוח" button, the keys
     const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     function onDown(e) {
       if (e.target && e.target.closest && e.target.closest('button')) return;
       if (paused || cardOpen || !alive) return;
       if (over) { if (finale && now() > finale.t0 + 700) finishEarly(); return; }
       const p = pt(e);
-      if (p.x > Wd * 0.6 || joy) return;
+      if (p.x > Wd * JOY_SIDE || joy) return;
       e.preventDefault();
-      joy = { id: e.pointerId, bx: p.x, by: p.y, fx: p.x, fy: p.y };
+      // the ring appears where the thumb lands, kept clear of the goal board, the hearts and the screen's edges
+      const top = (board().y + BOARD_H + 40) * U + JOY_R, bx = Math.max(JOY_R + 4, p.x), by = Math.min(Hd - JOY_R - 4, Math.max(top, p.y));
+      joy = { id: e.pointerId, bx, by, fx: bx, fy: by, ox: bx - p.x, oy: by - p.y };   // (a moved ring keeps the thumb's offset)
       try { wrap.setPointerCapture(e.pointerId); } catch (er) { /* synthetic */ }
     }
     function onMove(e) {
       if (!joy || e.pointerId !== joy.id) return;
-      const p = pt(e); joy.fx = p.x; joy.fy = p.y;
+      const p0 = pt(e), p = { x: p0.x + joy.ox, y: p0.y + joy.oy }; joy.fx = p.x; joy.fy = p.y;
       const dx = p.x - joy.bx, dy = p.y - joy.by, d = hyp(dx, dy);
       if (d > JOY_R) { joy.bx = p.x - (dx / d) * JOY_R; joy.by = p.y - (dy / d) * JOY_R; }   // the base follows the finger
       e.preventDefault();
@@ -268,12 +282,16 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       const ghost = o.me && W.ghost > 0, flash = o.danger ? 0.5 + 0.5 * Math.sin(t / 70) : 0;
       const cloth = o.me ? ME_CLOTH : clothOf(c);
       g.save(); if (ghost) g.globalAlpha = 0.45 + 0.1 * Math.sin(t / 90);
+      if (o.me) for (let i = c.len - 1; i >= 0; i--) {   // the gold outline and glow under every camel of yours (colour alone is not enough)
+        const nx = i > 0 ? c.bx[i - 1] : c.bx[i] + Math.cos(c.ang), ny = i > 0 ? c.by[i - 1] : c.by[i] + Math.sin(c.ang);
+        drawGlow(g, c.bx[i], c.by[i], i > 0 ? Math.atan2(ny - c.by[i], nx - c.bx[i]) : c.ang, t);
+      }
       for (let i = c.len - 1; i >= 0; i--) {
         const x = c.bx[i], y = c.by[i];
         const nx = i > 0 ? c.bx[i - 1] : x + Math.cos(c.ang), ny = i > 0 ? c.by[i - 1] : y + Math.sin(c.ang);
         const a = i > 0 ? Math.atan2(ny - y, nx - x) : c.ang;
         if (i > 0) { g.strokeStyle = 'rgba(90,60,30,0.55)'; g.lineWidth = 0.05; g.beginPath(); g.moveTo(x + Math.cos(a) * 0.45, y + Math.sin(a) * 0.45); g.lineTo(nx - Math.cos(a) * 0.5, ny - Math.sin(a) * 0.5); g.stroke(); }
-        drawCamel(g, x, y, a, { lead: i === 0, cloth, big: c.kind === 'boss', step: (c.D * 1.3 + i * 0.37) % 1, flash: flash * (o.me ? 1 : 0) });
+        drawCamel(g, x, y, a, { lead: i === 0, cloth, me: !!o.me, big: c.kind === 'boss', step: (c.D * 1.3 + i * 0.37) % 1, flash: flash * (o.me ? 1 : 0) });
       }
       g.restore();
     }
@@ -318,6 +336,16 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       }
       const mp = toScreen(W.me.x, W.me.y);
       drawTag(g, mp.x, mp.y - 0.95 * cam.s - 6, my, '#2F6FB5', { size: TAG_PX + 2, pop: popLvl ? Math.max(0, 1 - (t - popLvl) / 350) : 0 });
+      // "אתה": a pointer over your head for the first 3 s of the level and after every lost heart
+      const since = Math.min(startAt ? t - startAt : 1e9, t - hurtAt);
+      if (since >= 0 && since < YOU_MS && !over) {
+        const a = since > YOU_MS - 400 ? (YOU_MS - since) / 400 : 1, bob = Math.sin(t / 160) * 4, py = mp.y - 0.95 * cam.s - 6 - TAG_PX - 22 + bob;
+        g.save(); g.globalAlpha = a;
+        chip(mp.x - 26, py - 15, 52, 26, '#FFD24A', 13); g.strokeStyle = '#5A2A00'; g.lineWidth = 2; g.beginPath(); g.roundRect(mp.x - 26, py - 15, 52, 26, 13); g.stroke();
+        g.fillStyle = '#FFD24A'; g.beginPath(); g.moveTo(mp.x - 8, py + 10); g.lineTo(mp.x + 8, py + 10); g.lineTo(mp.x, py + 20); g.closePath(); g.fill(); g.stroke();
+        text('אתה', mp.x, py - 1, 16, '#3A1E00', 900, 'center', FONT, 'rtl');
+        g.restore();
+      }
     }
 
     function drawHud(t) {
@@ -343,6 +371,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         g.save(); if (lost) { g.translate(hx, hy); g.scale(1 + lost * 0.5, 1 + lost * 0.5); g.translate(-hx, -hy); }
         drawHeart(g, hx, hy, HEART, full || lost > 0.5, lost > 0 ? 1 : 0); g.restore();
       }
+      // the points "perfect" asks for (levels 1–8), beside the hearts
+      if (L.pxp) { const got = W.xp >= L.pxp; text(`${got ? '✓ ' : ''}נקודות ${Math.min(W.xp, L.pxp)}/${L.pxp}`, VW / 2 - 104, b.y + b.h + 18, 14, got ? '#B8FF9A' : '#FFF6E0', 800, 'center', FONT, 'rtl', 4); }
       // the jugs on the button
       if (hasJugs) { boostBtn.querySelector('b').textContent = `${W.jugs}/${JUGS_MAX}`; boostBtn.classList.toggle('off', W.jugs === 0 && W.boostD <= 0); boostBtn.classList.toggle('on', W.boostD > 0); }
       // the mini-map
@@ -355,31 +385,34 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       for (const c of W.bots) {
         if (!c.on) continue;
         if (c.kind === 'boss') { drawMiniCrown(mx + c.x * ms, my0 + c.y * ms, W.green); continue; }
-        g.fillStyle = tagColour(c.lvl, my); g.beginPath(); g.arc(mx + c.x * ms, my0 + c.y * ms, 2.6, 0, TAU); g.fill();
+        g.fillStyle = tagColour(c.lvl, my); g.strokeStyle = 'rgba(40,20,4,0.7)'; g.lineWidth = 0.8; g.beginPath(); g.arc(mx + c.x * ms, my0 + c.y * ms, 3.2, 0, TAU); g.fill(); g.stroke();
       }
-      g.fillStyle = '#FFFFFF'; g.strokeStyle = '#1B3E6E'; g.lineWidth = 1; g.beginPath(); g.arc(mx + W.me.x * ms, my0 + W.me.y * ms, 3, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = '#FFD24A'; g.strokeStyle = '#3A1E00'; g.lineWidth = 1.4; g.beginPath(); g.arc(mx + W.me.x * ms, my0 + W.me.y * ms, 4.2, 0, TAU); g.fill(); g.stroke();   // you: a gold dot
       // the view's frame on the map
       g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 0.8; g.strokeRect(mx + (cam.cx - Wd / 2 / cam.s) * ms, my0 + (cam.cy - Hd / 2 / cam.s) * ms, (Wd / cam.s) * ms, (Hd / cam.s) * ms);
       g.restore();
       // edge arrows (CSS px, not scaled by U for their position)
-      for (const { c, boss } of arrowsOf(W)) {
+      let nSmall = 0;
+      for (const { c, boss, small } of arrowsOf(W)) {
         const p = toScreen(c.x, c.y);
         if (p.x > 0 && p.y > 0 && p.x < Wd && p.y < Hd) continue;
+        if (small && nSmall++ >= SMALL_ARROWS) continue;
         const a = Math.atan2(p.y - Hd / 2, p.x - Wd / 2), m2 = 30 * U;
         const kx = (Wd / 2 - m2) / Math.max(1e-6, Math.abs(Math.cos(a))), ky = (Hd / 2 - m2) / Math.max(1e-6, Math.abs(Math.sin(a))), k = Math.min(kx, ky);
         let ax = Wd / 2 + Math.cos(a) * k, ay = Hd / 2 + Math.sin(a) * k;
         ay = Math.max((b.y + b.h + 44) * U, ay);   // never over the goal board and the hearts
-        const col = boss ? (W.green ? '#FFD24A' : '#D8342A') : '#D8342A';
+        const col = boss ? (W.green ? '#FFD24A' : '#D8342A') : small ? '#3FAE3A' : '#D8342A';
         g.save(); g.translate(ax, ay); g.rotate(a);
         g.fillStyle = col; g.strokeStyle = '#FFFFFF'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(24 * U, 0); g.lineTo(8 * U, -11 * U); g.lineTo(8 * U, 11 * U); g.closePath(); g.fill(); g.stroke();
         g.restore();
-        drawTag(g, ax, ay, c.lvl, boss && W.green ? TAG.gold : TAG.red, { size: 24 * U, crown: boss });
+        drawTag(g, ax, ay, c.lvl, boss && W.green ? TAG.gold : small ? TAG.green : TAG.red, { size: 24 * U, crown: boss });
       }
       // the joystick
       if (joy) {
-        g.save(); g.globalAlpha = 0.85;
-        g.fillStyle = 'rgba(40,24,8,0.25)'; g.strokeStyle = 'rgba(255,246,224,0.8)'; g.lineWidth = 3; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.fill(); g.stroke();
-        g.fillStyle = rad(g, joy.fx - 6, joy.fy - 6, 2, 30, [[0, '#FFFFFF'], [1, '#E2A93A']]); g.beginPath(); g.arc(joy.fx, joy.fy, 26, 0, TAU); g.fill();
+        g.save();   // a faint ring and a soft knob: it shows where the thumb is without hiding the sand
+        g.fillStyle = 'rgba(40,24,8,0.08)'; g.strokeStyle = 'rgba(255,246,224,0.38)'; g.lineWidth = 2; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.fill(); g.stroke();
+        const kx = joy.bx + Math.max(-JOY_R, Math.min(JOY_R, joy.fx - joy.bx)), ky = joy.by + Math.max(-JOY_R, Math.min(JOY_R, joy.fy - joy.by));
+        g.globalAlpha = 0.5; g.fillStyle = rad(g, kx - 6, ky - 6, 2, 26, [[0, '#FFFFFF'], [1, '#E2A93A']]); g.beginPath(); g.arc(kx, ky, 20, 0, TAU); g.fill();
         g.restore();
       } else if (!moved && !over && !intro) {   // the first hint: where the thumb goes
         const hx = Wd * 0.22, hy = Hd * 0.68, w2 = Math.sin(t / 300) * 14;
@@ -421,7 +454,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
           chip((Wd - ww) / 2, cy - hh / 2, ww, hh, 'rgba(20,12,4,0.7)', 18);
           g.font = `900 26px ${SERIF}`; const f1 = Math.min(26, (26 * (ww - 30)) / Math.max(1, g.measureText(title).width));
           text(title, Wd / 2, cy - 14, f1, '#FFE27A', 900, 'center', SERIF, 'rtl', 5);
-          const gl = goalLine(L); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
+          const gl = goalLine(L) + (L.pxp ? ` · מושלם: ${L.pxp} נקודות בלי לאבד לב` : ''); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
           text(gl, Wd / 2, cy + 22, Math.max(10.5, f3), '#FFF3D6', 800, 'center');
           g.restore();
         }
@@ -432,7 +465,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         if (win && !REDUCED) { g.save(); g.globalAlpha = (finale.grade === 'perfect' ? 0.32 : 0.2) * q; g.translate(Wd / 2, Hd * 0.42); g.rotate(t / 2400); for (let k = 0; k < 16; k++) { g.rotate(TAU / 16); g.fillStyle = '#FFE7A0'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.max(Wd, Hd), -46); g.lineTo(Math.max(Wd, Hd), 46); g.closePath(); g.fill(); } g.restore(); }
         const sz = Math.min(Wd * 0.07, Hd * 0.12) * (0.7 + 0.3 * ease(q));
         const msg = win ? 'השיירה הגדולה הצטרפה!' : 'הלבבות נגמרו';
-        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
+        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: W.lives >= 3 ? `טוב! למושלם: ${L.pxp} נקודות (היו ${W.xp})` : 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
         g.save(); g.globalAlpha = q; g.font = `900 ${sz}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         g.lineWidth = sz * 0.15; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(msg, Wd / 2, Hd * 0.4);
         g.fillStyle = win ? lin(g, 0, Hd * 0.4 - sz / 2, 0, Hd * 0.4 + sz / 2, GOLD) : '#F2E8DA'; g.fillText(msg, Wd / 2, Hd * 0.4);
@@ -456,8 +489,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         while (acc >= DT && n < 4) { acc -= DT; n++; steer(); for (const ev of stepWorld(W)) onEvent(ev); if (W.over) break; }
         if (n >= 4) acc = 0;
       }
-      const c = cameraOf(W, Wd);
-      if (!cam) cam = c; else { const k = 0.12; cam = { cx: cam.cx + (c.cx - cam.cx) * k, cy: cam.cy + (c.cy - cam.cy) * k, Wv: cam.Wv + (c.Wv - cam.Wv) * 0.05, s: 0 }; cam.s = Wd / cam.Wv; }
+      const c = cameraOf(W, Wd, Hd);
+      if (!cam) cam = c; else { const k = 0.12; cam = { cx: cam.cx + (c.cx - cam.cx) * k, cy: cam.cy + (c.cy - cam.cy) * k, Wv: cam.Wv + (c.Wv - cam.Wv) * 0.05, s: 0 }; cam.s = Wd / cam.Wv; cam = clampCam(W, cam, Wd, Hd); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const sa = shake.a * Math.max(0, 1 - (t - shake.t) / 300);
       g.save(); if (sa > 0.05 && !REDUCED) g.translate((Math.random() - 0.5) * sa, (Math.random() - 0.5) * sa);
@@ -479,7 +512,7 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
     };
     const list = featuresOf(L).filter((k) => !seen.includes('shayara:' + k));
     raf = requestAnimationFrame(frame);
-    showCards(list, () => { intro = { t0: now() }; sfx('start'); });
+    showCards(list, () => { intro = { t0: now() }; startAt = now(); sfx('start'); });
   });
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

@@ -15,6 +15,7 @@ import { choose, PLANS, EVERY, HORIZON, NOMINAL, RHO } from '../src/game/ulam/re
 import { cloneRun, stepRun } from '../src/game/ulam/regel/model.js';
 import { makeBot } from '../src/game/ulam/shayara/bot.js';
 import { mine, dirAng } from '../src/game/ulam/shayara/model.js';
+import { focusOf } from '../src/game/ulam/shayara/view.js';
 import { rng } from '../src/game/ulam/gazit/model.js';
 
 const hostOf = (k) => { for (const run of document.querySelectorAll('.u142-run')) { if (run[k]) return run; const d = [...run.querySelectorAll('div')].find((x) => x[k]); if (d) return d; } return null; };
@@ -132,4 +133,6 @@ window.__SYB = {
     return true;
   },
   stop() { if (syLoop) syLoop.stop = true; },
+  /** ── r2 stills ── what the play screen rings this frame: the green prey ring (and its beam: far, > 9) and the red danger ring */
+  focus() { const h = hostOf('__shayara'); if (!h) return null; const W = h.__shayara.W, f = focusOf(W); const d = f.prey ? Math.hypot(f.prey.x - W.me.x, f.prey.y - W.me.y) : 0; return { prey: !!f.prey && f.prey.id !== (W.chain && W.chain.mark), danger: !!f.danger, beam: d > 9, d: Math.round(d * 10) / 10 }; },
 };

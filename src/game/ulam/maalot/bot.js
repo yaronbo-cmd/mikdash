@@ -10,10 +10,12 @@ import { rng } from '../gazit/model.js';
 import { makeWorld, stepWorld, input, quantDir, gradeOf, CAP_STEPS, DT } from './model.js';
 import { brain } from './rivals.js';
 
+// the three levels differ ONLY in the collecting threshold (§3.8); the hand's noise is the same for all three
+const HAND = { sig: 0.22, hes: 0.3, hesMax: 24, pick2: 0.15, badRoute: 0.1, thrJit: 1 };
 export const PROFILES = {
-  weak: { thr: 6, sig: 0.35, hes: 0.5, hesMax: 40, pick2: 0.3, badRoute: 0.25, thrJit: 1 },
-  mid: { thr: 10, sig: 0.25, hes: 0.35, hesMax: 30, pick2: 0.2, badRoute: 0.15, thrJit: 2 },
-  good: { thr: 14, sig: 0.12, hes: 0.15, hesMax: 15, pick2: 0.08, badRoute: 0.05, thrJit: 1 },
+  weak: { thr: 6, ...HAND },
+  mid: { thr: 10, ...HAND },
+  good: { thr: 14, ...HAND },
   exact: { thr: 14, sig: 0, hes: 0, hesMax: 0, pick2: 0, badRoute: 0, thrJit: 0 },
 };
 

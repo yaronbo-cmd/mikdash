@@ -17,6 +17,13 @@ export const PROFILES = {
 };
 const STRAY = 0.006, EARLY_UP = 0.04, UP_LATE = 0.05;
 
+/** the chance that the child misses tile n (prev the tile before it, r the same hand's tiles within ±0.5 s, P the profile); the
+ *  additions stack (a double right after a change of hand gets both) and the result is clamped to 0…1 (§2.13.4) */
+export function missP(n, prev, r, P) {
+  const dbl = (n.flags || '').includes('d'), alt = !!prev && hand(prev.lane) !== hand(n.lane);
+  const p = 0.003 + 0.02 * Math.pow(Math.max(0, r - 3), 1.5) + (dbl ? 0.010 : 0) + (alt && n.t - prev.t < 0.200 ? 0.008 : 0) + (n.ta < 1.0 ? 0.010 : 0);
+  return Math.max(0, Math.min(1, p * P.pMul + (alt ? P.pAlt : 0) + (dbl ? P.pDbl : 0) + (r >= 5 ? P.pR5 : 0)));
+}
 /** the taps of one run → [{ t, lane, up?, p }] (sorted by time) */
 export function botTaps(chart, o = {}) {
   const noise = o.noise !== false, P = PROFILES[o.profile || 'medium'], R = rng((o.seed >>> 0) || 1);
@@ -34,10 +41,7 @@ export function botTaps(chart, o = {}) {
     if (noise) {
       let prev = null;
       for (let j = i - 1; j >= 0; j--) if (N[j].t < n.t - 1e-9) { prev = N[j]; break; }
-      const dbl = n.flags.includes('d'), alt = prev && hand(prev.lane) !== h;
-      let p = 0.003 + 0.02 * Math.pow(Math.max(0, r - 3), 1.5) + (dbl ? 0.010 : 0) + (alt && n.t - prev.t < 0.200 ? 0.008 : 0) + (n.ta < 1.0 ? 0.010 : 0);
-      p = p * P.pMul + (alt ? P.pAlt : 0) + (dbl ? P.pDbl : 0) + (r >= 5 ? P.pR5 : 0);
-      const miss = R() < p;
+      const miss = R() < missP(n, prev, r, P);
       if (miss) continue;
       const k = v1 && !chart.endless ? Math.min(1, Math.max(0, n.t / v1.end)) : 1;
       const sigma = P.sigma[0] + (P.sigma[1] - P.sigma[0]) * k + 0.006 * Math.max(0, r - 2);

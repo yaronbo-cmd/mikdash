@@ -9,7 +9,9 @@
  *                               songs 21–24 (Arakhin 2:3). The kinnor plays the melody only when the child taps.
  *   makeAudio(o)              → the live engine on its own AudioContext ({ latencyHint:'interactive' }, made in the tap on "נגן",
  *                               closed on the way out): prepare(), note(), play(), stopAll(), suspend(), resume(), close()
- * The levels (fixed, §2.12.ג): melody 0.50, nevel 0.30, drums and claps 0.22, feedback 0.15, master 0.8, then a limiter.
+ *   mixOffline(chart, a, b, bank) → the same output chain in plain arrays (the peak test of §2.13.9)
+ * The levels (fixed, §2.12.ג): melody 0.50, nevel 0.30, drums and claps 0.22, feedback 0.15. The buses go through a hard limiter
+ * (§2.13.6: compressor −6 dB, knee 0, ratio 20, release 0.1, attack 0.001 per §2.13.9), the master gain 0.8, a hard clip at ±0.89.
  * ks(), drum(), cymbal(), mtof and the modes are copied from src/game/music.js (the source is untouched). */
 import { rng } from '../gazit/model.js';
 
@@ -151,18 +153,68 @@ export function accompEvents(chart, a, b) {
   return out.sort((x, y) => x.t - y.t);
 }
 
+/** the output stage (§2.13.6, §2.13.9): DynamicsCompressor −6 dB, knee 0, ratio 20, attack 0.001, release 0.1, then the master gain,
+ *  then a WaveShaper hard clip at ±0.89 (−1 dBFS) */
+export const LIMIT = { threshold: -6, knee: 0, ratio: 20, attack: 0.001, release: 0.1, ceiling: 0.89 };
+/** the WaveShaper's curve: x in −1…1 → x clipped to ±0.89 (inputs past ±1 take the ends, ±0.89) */
+export function clipCurve(n = 2049) {
+  const c = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; c[i] = Math.max(-LIMIT.ceiling, Math.min(LIMIT.ceiling, x)); }
+  return c;
+}
+/** the same mix in plain arrays (Node, no Web Audio; the test of §2.13.9): the song between a and b with every layer — the
+ *  accompaniment, the kinnor on every tile (on time), a feedback sound on every tile — each with its envelope and bus gain, then
+ *  the limiter (a peak follower with the attack/release, knee 0, ratio 20 above −6 dB), the master gain, the hard clip.
+ *  → { out, pre (before the clip), sum (the buses) } */
+export function mixOffline(chart, a, b, bank, o = {}) {
+  const n = Math.ceil((b - a) * SR) + 1, sum = new Float32Array(n);
+  const add = (smp, t, v, g, rate = 1, d) => {
+    if (!smp) return;
+    const len = smp.length / rate / SR, dur = d != null ? Math.min(d, len) : len, i0 = Math.round((t - a) * SR), m = Math.floor(dur * SR);
+    for (let j = 0; j < m; j++) {
+      const i = i0 + j; if (i < 0) continue; if (i >= n) break;
+      const x = j * rate, k = Math.floor(x), fr = x - k, s = (smp[k] || 0) * (1 - fr) + (smp[k + 1] || 0) * fr, tt = j / SR;
+      sum[i] += s * v * g * Math.min(1, tt / 0.005) * Math.min(1, Math.max(0, (dur - tt) / 0.08));
+    }
+  };
+  for (const e of accompEvents(chart, a, b)) {
+    if (e.k === 'nev') { const q = nearest(NEV, e.midi); add(bank['nev.' + q.m], e.t, e.v, VOL.nev, q.rate); }
+    else if (e.k === 'tof') add(bank['tof.' + e.d], e.t, e.v, VOL.drum);
+    else if (e.k === 'clap' || e.k === 'cym') add(bank[e.k], e.t, e.v, VOL.drum);
+    else if (e.k === 'chal') { const q = nearest(CHAL, e.midi); add(bank['chal.' + q.m], e.t, e.v, VOL.nev, q.rate, e.d); }
+  }
+  for (const t of chart.notes) {
+    if (t.t < a || t.t >= b) continue;
+    const q = nearest(KIN, t.midi); add(bank['kin.' + q.m], t.t, 1, VOL.mel, q.rate);
+    if (o.fx !== false) add(bank.snap, t.t, 0.6, VOL.fx);
+  }
+  const thr = Math.pow(10, LIMIT.threshold / 20), ga = Math.exp(-1 / (LIMIT.attack * SR)), gr = Math.exp(-1 / (LIMIT.release * SR));
+  const pre = new Float32Array(n), out = new Float32Array(n);
+  let env = 0;
+  for (let i = 0; i < n; i++) {
+    const x = Math.abs(sum[i]); env = x > env ? ga * env + (1 - ga) * x : gr * env + (1 - gr) * x;
+    const gain = env > thr ? Math.pow(env / thr, 1 / LIMIT.ratio - 1) : 1;
+    pre[i] = sum[i] * gain * VOL.master;
+    out[i] = Math.max(-LIMIT.ceiling, Math.min(LIMIT.ceiling, pre[i]));
+  }
+  return { out, pre, sum };
+}
+
 /** the live engine. o: { muted } → null when there is no Web Audio (the game still runs on the page's clock) */
 export function makeAudio(o = {}) {
   const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!AC) return null;
   let ctx;
   try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } }
-  const master = ctx.createGain(); master.gain.value = o.muted ? 0 : VOL.master;
+  // §2.13.6, §2.13.9: the buses → a hard limiter (a compressor, ratio 20, knee 0) → the master gain 0.8 → a hard clip at ±0.89
   const lim = ctx.createDynamicsCompressor();
-  lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.2;
-  master.connect(lim); lim.connect(ctx.destination);
+  lim.threshold.value = LIMIT.threshold; lim.knee.value = LIMIT.knee; lim.ratio.value = LIMIT.ratio; lim.attack.value = LIMIT.attack; lim.release.value = LIMIT.release;
+  const master = ctx.createGain(); master.gain.value = o.muted ? 0 : VOL.master;
+  let out = master;
+  try { const ws = ctx.createWaveShaper(); ws.curve = clipCurve(); ws.oversample = 'none'; master.connect(ws); out = ws; } catch (e) { /* no shaper: the limiter alone */ }
+  lim.connect(master); out.connect(ctx.destination);
   const bus = {};
-  for (const k of ['mel', 'nev', 'drum', 'fx']) { bus[k] = ctx.createGain(); bus[k].gain.value = VOL[k]; bus[k].connect(master); }
+  for (const k of ['mel', 'nev', 'drum', 'fx']) { bus[k] = ctx.createGain(); bus[k].gain.value = VOL[k]; bus[k].connect(lim); }
   const buf = {}, live = new Set();
   let jobs = null, ours = false;
   const A = {

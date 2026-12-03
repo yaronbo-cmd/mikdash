@@ -151,7 +151,7 @@ export function mountMachane(host) {
     S.kohen = [st.kohen.x, st.kohen.z, 0, st.kohen.yaw]; persist();
     st.cam.over = true;
     const back = st.saved; await flyCam({ p: back.p.clone(), t: back.t.clone() }, 2200);
-    st.on = false;
+    st.on = false; st.cam.cur = null; st.cam.lastT = null;
     controls.target.copy(back.t); camera.position.copy(back.p); controls.enabled = back.en !== false;
     camera.near = back.near; camera.updateProjectionMatrix();
     document.body.classList.remove('mch-on');
@@ -175,7 +175,7 @@ export function mountMachane(host) {
     return { t, p: t.clone().add(V(Math.cos(c.yaw) * cp * d, Math.sin(c.pitch) * d, Math.sin(c.yaw) * cp * d)) };
   }
   function flyCam(to, ms) {
-    return new Promise((res) => { st.cam.fly = { s: performance.now(), ms, p0: camera.position.clone(), t0: (st.cam.lastT || controls.target).clone(), p1: to.p, t1: to.t, res }; });
+    return new Promise((res) => { st.cam.fly = { s: performance.now(), ms, p0: (st.on && st.cam.cur ? st.cam.cur : camera.position).clone(), t0: (st.cam.lastT || controls.target).clone(), p1: to.p, t1: to.t, res }; });
   }
   const curT = new T.Vector3();
   // the camera as it is RENDERED: the game's follow camera (twin.js) writes the shared camera after the frame is drawn, so the rays and
@@ -213,7 +213,7 @@ export function mountMachane(host) {
   let last = 0, tick = 0;
   function frame() {
     requestAnimationFrame(frame);
-    const now = performance.now(), dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    const now = performance.now(), dt = Math.min(0.12, (now - (last || now)) / 1000); last = now;   // (a slow phone's frame still moves the cart and the kohen at their real pace)
     if (!W) { if (isOpen() || TEST) tryWorld(); return; }
     W.update(dt);
     if (plotRev !== plot.rev) redraw();
@@ -477,7 +477,7 @@ export function mountMachane(host) {
     const bay = V(CAMP.unload.x, W.streetY(CAMP.unload.x, CAMP.unload.z), CAMP.unload.z);
     await flyCam({ t: bay.clone().add(V(0, 1, 0)), p: bay.clone().add(V(-14, 9, -12)) }, 1200);
     sfx('cart', { level: 2 });
-    st.cam.fly = { s: performance.now(), ms: 1e9, p0: camera.position.clone(), t0: bay.clone(), p1: camera.position.clone(), t1: bay.clone(), res: null };
+    const hold = viewCam.position.clone(); st.cam.fly = { s: performance.now(), ms: 1e9, p0: hold, t0: bay.clone(), p1: hold.clone(), t1: bay.clone(), res: null };   // (the pose as rendered: the shared camera holds the follow camera's between frames)
     await W.cartVisit(mats);
     const got = M.unload(S); persist();
     for (const { mat, n } of got) { flyMat(mat); toast(`+${n} ${M.MATS[mat].he}`, '📦'); sfx('coinsIn', { level: 1 }); await new Promise((r) => setTimeout(r, 380)); }
@@ -749,7 +749,7 @@ export function mountMachane(host) {
 
   const api = {
     enter: (o) => enter({ force: true, ...(o || {}) }), exit, setMode, openModel, openArch,
-    state: () => ({ k3: K && K.state ? K.state() : null, on: st.on, mode: st.mode, tier: tier(), open: isOpen(), inv: { ...S.inv }, cart: { ...S.cart }, blocks: plot.count(), items: plot.items.size, decos: plot.decos.size, rooms: st.rooms.map((r) => ({ recipe: r.recipe, n: r.cells.length, y: r.y })), signs: st.signs.map((s) => s.text), recipes: S.recipes.slice(), kohen: { ...st.kohen, walkTo: null }, cam: { dist: st.cam.dist, over: st.cam.over, fly: !!st.cam.fly }, tut: S.tut, arrivals: S.arrivals, keshet: { ...S.keshet, stones: archOrder.length }, dagam: { ...S.dagam }, models: S.models.map((m) => (m ? m.blocks.length : 0)) }),
+    state: () => ({ k3: K && K.state ? K.state() : null, cartBusy: !!(W && W.cartBusy), camAt: camera.position.toArray().map(Math.round), viewAt: viewCam.position.toArray().map(Math.round), on: st.on, mode: st.mode, tier: tier(), open: isOpen(), inv: { ...S.inv }, cart: { ...S.cart }, blocks: plot.count(), items: plot.items.size, decos: plot.decos.size, rooms: st.rooms.map((r) => ({ recipe: r.recipe, n: r.cells.length, y: r.y })), signs: st.signs.map((s) => s.text), recipes: S.recipes.slice(), kohen: { ...st.kohen, walkTo: null }, cam: { dist: st.cam.dist, over: st.cam.over, fly: !!st.cam.fly }, tut: S.tut, arrivals: S.arrivals, keshet: { ...S.keshet, stones: archOrder.length }, dagam: { ...S.dagam }, models: S.models.map((m) => (m ? m.blocks.length : 0)) }),
     // robots: place / remove in board cells, pick a material / shape / item, check the arch / the model
     place: (x, y, z, shape = 'full', mat = 'even') => { const r = plot.place(x, y, z, shape, 0, mat); if (r.ok) persist(); return r; },
     item: (x, y, z, t) => { const r = plot.placeItem(x, y, z, t, 0); if (r.ok) persist(); return r; },

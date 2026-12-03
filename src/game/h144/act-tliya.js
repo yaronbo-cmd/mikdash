@@ -54,29 +54,28 @@ export const TLIYA_ACT = {
       },
       cam(A) { return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
-        A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = loupeAt(A, 0); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => rightBtn(A), left: () => leftBtn(A), loupe: () => loupeAt(A, 0), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w) };
+        A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = loupeAt(A, 0); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => actPt(A), left: () => leftPt(A), again: () => againPt(A), loupe: () => loupeAt(A, 0), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w) };
         A.hint = A.lv === 3 ? 'הפשפש: נוגעים בחור שבכנף, והוא נעמד בו' : 'אבן הציר: "בדיקה" בשמאל משחירה איפה שהשבלונה נוגעת';
       },
       claim(f, A) {
         if (!M || M.done) return null;
         const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = loupeAt(A, 0), f0 = LF();
         if (part === 'soot') {
-          if (near(f, Lb, 56)) { M.check(); A.snd('scrape'); return 'tap'; }
+          if (near(f, cupPt(A), 24)) { M.check(); A.snd('scrape'); V.rockT = 0.3; return 'tap'; }
           for (const s of [0, 1]) if (near(f, { x: P.x + (s ? 1 : -1) * (P.R - 14), y: P.y }, 26)) { M.rock(s); A.snd('stone'); V.rockT = 0.6; V.rockS = s; return 'tap'; }
           const dx = f.x - P.x, dy = f.y - P.y, r = Math.hypot(dx, dy);
-          if (r < P.R - 22 && r > 18) { const s = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8; if (f0.black) { M.rub(s); A.snd('grind'); A.buzz(10); } else A.hint = 'קודם "בדיקה": הפיח יראה איפה לשפשף'; return 'tap'; }
+          if (r < P.R - 22 && r > 26) { const s = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8; if (f0.black) { M.rub(s); A.snd('grind'); A.buzz(10); } else A.hint = 'קודם "בדיקה": הפיח יראה איפה לשפשף'; return 'tap'; }
           return null;
         }
-        if (part === 'stone') { if (near(f, R, 56)) { M.lockStone(); A.snd('wedge'); return 'tap'; } if (isLeft(f, A)) { f.data = { s0: f0.stone }; return 'slide'; } return null; }
+        if (part === 'stone') { if (near(f, stoneWedgePt(A), 34)) { M.lockStone(); A.snd('wedge'); return 'tap'; } if (isLeft(f, A)) { f.data = { s0: f0.stone }; return 'slide'; } return null; }
         if (part === 'lift') return isLeft(f, A) ? null : 'lift';
         if (part === 'trestle') { for (let i = 0; i < 2; i++) { const p = trestlePt(A, i); if (near(f, p, 44) && V.trestles[M.leaf][i].visible) { V.trestles[M.leaf][i].visible = false; M.trestle(); A.snd('wood'); return 'tap'; } } return null; }
         if (part === 'peg') { if (near(f, S(A, V.peg.position), 44)) { M.pegOut(); A.snd('rope'); return 'tap'; } return null; }
         if (part === 'lower') { if (isLeft(f, A)) return null; f.data = { base: lowBase }; return 'lower'; }
         if (part === 'collar') {
           if (!f0.collar) {
-            if (near(f, Lb, 56)) { collarHalf = true; A.snd('stone'); return 'tap'; }
-            if (near(f, R, 56) && collarHalf) { M.collar(); A.snd('wedge'); return 'tap'; }
-            if (near(f, { x: Lb.x, y: Lb.y - 110 }, 30)) { M.again(); lowBase = 0; A.snd('rope'); return 'tap'; }
+            if (near(f, againPt(A), 24)) { M.again(); lowBase = 0; A.snd('rope'); return 'tap'; }
+            if (near(f, collarPt(A), 44)) { if (!collarHalf) { collarHalf = true; A.snd('stone'); } else { M.collar(); A.snd('wedge'); } return 'tap'; }
             return null;
           }
           if (near(f, latchPt(A), 48)) { M.latch(); A.snd('wood'); return 'tap'; }
@@ -92,7 +91,7 @@ export const TLIYA_ACT = {
         if (part === 'wicket') {
           const W = M.wicket, wp = S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0));
           if (!W.stood) { if (near(f, wp, 60)) { M.wStand(); A.snd('wood'); return 'tap'; } return null; }
-          if (!W.up) { if (near(f, R, 56)) { M.wLift(); A.snd('wood'); return 'tap'; } return null; }
+          if (!W.up) { if (near(f, wickPt(A), 50)) { M.wLift(); A.snd('wood'); return 'tap'; } return null; }
           for (const i of [0, 1]) if (near(f, { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }, 26)) { M.wPin(i); A.snd('tap'); return 'tap'; }
           return null;
         }
@@ -139,13 +138,13 @@ export const TLIYA_ACT = {
       draw(g, A) {
         if (!M || M.done) return;
         const part = M.part, R = rightBtn(A), Lb = leftBtn(A), P = loupeAt(A, 0), f0 = LF();
-        if (part === 'soot') { drawCup(A, P); A.button(Lb.x, Lb.y, 40, '◐', { label: 'בדיקה' }); }
-        if (part === 'stone') { drawStone(A, P); A.button(R.x, R.y, 40, '🔨', { label: 'טריז' }); }
+        if (part === 'soot') { drawCup(A, P); const c = cupPt(A); A.disc(c.x, c.y, 22 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('בדיקה', c.x, c.y + P.R - 6, { px: 13 }); }
+        if (part === 'stone') { drawStone(A, P); const w = stoneWedgePt(A); A.disc(w.x, w.y, 26 + 2 * Math.sin(A.t * 5), 'rgba(110,70,30,.85)', '#FFD24A', 3); A.text('◤', w.x, w.y, { px: 22, stroke: false }); }
         if (part === 'lift' || part === 'lower') { const p = S(A, V.lever.position); A.disc(p.x, p.y, 18 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); const h = A.has(part === 'lift' ? 'lift' : 'lower'); if (h) A.seg(p, h, 'rgba(255,235,190,.6)', 4); else A.text(part === 'lift' ? '⬇' : '⬆', R.x, R.y, { px: 40, stroke: false }); }
         if (part === 'trestle') for (let i = 0; i < 2; i++) if (V.trestles[M.leaf][i].visible) { const p = trestlePt(A, i); A.disc(p.x, p.y, 20 + 3 * Math.sin(A.t * 5 + i), null, '#FFD24A', 3); }
         if (part === 'peg') { const p = S(A, V.peg.position); A.disc(p.x, p.y, 20 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.hand(p.x, p.y); }
         if (part === 'collar') {
-          if (!f0.collar) { A.button(Lb.x, Lb.y, 40, '◖', { label: 'חצי החבק' }); A.button(R.x, R.y, 40, '🔨', { label: 'סוגרים', fill: collarHalf ? 'rgba(30,20,10,.6)' : 'rgba(30,20,10,.25)' }); A.button(Lb.x, Lb.y - 110, 22, '↺', { label: 'שוב' }); }
+          if (!f0.collar) { const c = collarPt(A), g0 = againPt(A); A.disc(c.x, c.y, 24 + 3 * Math.sin(A.t * 5), collarHalf ? 'rgba(120,90,40,.7)' : null, '#FFD24A', 3); A.text(collarHalf ? '🔨' : '◖', c.x, c.y, { px: 22, stroke: false }); A.hand(c.x, c.y); A.disc(g0.x, g0.y, 15, 'rgba(30,20,10,.6)', 'rgba(255,235,190,.8)', 2); A.text('↺', g0.x, g0.y, { px: 16, stroke: false }); }
           else { const p = latchPt(A); A.disc(p.x, p.y, 22 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.hand(p.x, p.y); }
         }
         if (part === 'swing' || part === 'wtune' || part === 'wtest') drawSwing(A, P);
@@ -157,6 +156,22 @@ export const TLIYA_ACT = {
     };
     let A0 = null; const b0 = def.build; def.build = (A) => { A0 = A; b0(A); };
     const trestlePt = (A, i) => S(A, V.trestles[M.leaf][i].position);
+    /** THE PARTS THE HANDS TOUCH (spec §0: "נוגעים בחלק שרואים"): the template's pivot in the cup (the check), the wedge by
+     *  the stone, the collar on the axis' head, the wicket itself — no button in a corner */
+    const cupPt = (A) => { const P = loupeAt(A, 0); return { x: P.x, y: P.y }; };
+    const stoneWedgePt = (A) => { const P = loupeAt(A, 0); return { x: P.x + P.R * 0.6, y: P.y + P.R * 0.62 }; };
+    const collarPt = (A) => { const P = pivotOf(gk, M.leaf); return S(A, { x: P.x, y: FLOOR + LEAF_H + 0.4, z: P.z }); };
+    const againPt = (A) => { const c = collarPt(A); return { x: c.x, y: c.y - 64 }; };
+    const wickPt = (A) => (V.wick && V.wick.visible ? S(A, V.wick.position) : S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)));
+    function actPt(A) {
+      const p = M.part;
+      if (p === 'stone') return stoneWedgePt(A);
+      if (p === 'collar') return LF().collar ? latchPt(A) : collarPt(A);
+      if (p === 'wtune' || p === 'wicket') return wickPt(A);
+      if (p === 'peg') return S(A, V.peg.position);
+      return rightBtn(A);   // (a gesture on the right half: the lever's pull, the push's pull-back, the hammer)
+    }
+    function leftPt(A) { const p = M.part; if (p === 'soot') return cupPt(A); if (p === 'collar') return collarPt(A); return leftBtn(A); }
     const latchPt = (A) => S(A, { x: F.c + (M.leaf ? 5.6 : -5.6), y: FLOOR + 11, z: F.inn(1.2) });
     const wedgePt = (A, w) => { const P = loupeAt(A, 0), a = (WEDGE_DEG[w] * Math.PI) / 180; return { x: P.x + Math.cos(a) * P.R * 0.62 * (M.leaf ? -1 : 1), y: P.y - Math.sin(a) * P.R * 0.62 }; };
     const bandPt = (A, leaf, w) => { const L = leftBtn(A); return { x: L.x - 36 + w * 36 + (leaf ? 0 : 0), y: L.y - 70 + leaf * 58 }; };
@@ -167,7 +182,7 @@ export const TLIYA_ACT = {
     }
     function claimSwing(f, A) {
       const P = loupeAt(A, 0), R = rightBtn(A);
-      if (M.part === 'wtune' && near(f, R, 56) && !A.has('hammer')) { M.wTuned(); A.snd('wood'); return 'tap'; }
+      if (M.part === 'wtune' && near(f, wickPt(A), 44) && !A.has('hammer')) { M.wTuned(); A.snd('wood'); return 'tap'; }
       for (let w = 0; w < 3; w++) if (near(f, wedgePt(A, w), 26)) { wSel = w; A.snd('tap'); return 'tap'; }
       if (near(f, edgeScr(A, M.leaf), 70)) { const th = thetaAt(A, f); if (th != null) M.hold(th); return 'hold'; }
       if (isLeft(f, A)) return null;
@@ -193,18 +208,18 @@ export const TLIYA_ACT = {
     }
     function hintOf(A) {
       const f0 = LF(), p = M.part;
-      if (p === 'soot') A.hint = f0.black ? (f0.black.every(Boolean) ? 'כולו שחור: לוחצים על השפה בצד אחד, ואז בשני' : 'נוגעים במקום השחור: משפשפים אותו') : '"בדיקה" בשמאל: איפה השבלונה נוגעת';
-      else if (p === 'stone') A.hint = 'שמאל: מחליקים את האבן עד שצל הכיפה באמצע הגומה · ימין: הטריז';
+      if (p === 'soot') A.hint = f0.black ? (f0.black.every(Boolean) ? 'כולו שחור: לוחצים על השפה בצד אחד, ואז בשני' : 'נוגעים במקום השחור: משפשפים אותו') : 'נוגעים בציר השבלונה ("בדיקה"): הפיח יראה איפה היא נוגעת';
+      else if (p === 'stone') A.hint = 'שמאל: מחליקים את האבן עד שצל הכיפה באמצע הגומה · ואז נוגעים בטריז שלידה';
       else if (p === 'lift') A.hint = 'ימין: מושכים את קצה המנוף למטה, עד שהוא נתפס';
       else if (p === 'trestle') A.hint = 'ימין: מוציאים את שתי החמורים';
       else if (p === 'peg') A.hint = 'מוציאים את היתד שמחזיק את המנוף';
       else if (p === 'lower') A.hint = 'ימין: מעלים לאט, והכנף יורדת בדיוק כמו האגודל';
-      else if (p === 'collar') A.hint = f0.collar ? 'נוגעים בתפס המסגרת: הכנף משתחררת' : 'שמאל: חצי החבק · ימין: סוגרים';
+      else if (p === 'collar') A.hint = f0.collar ? 'נוגעים בתפס המסגרת: הכנף משתחררת' : 'נוגעים בראש הציר: חצי החבק, ונגיעה שנייה סוגרת';
       else if (p === 'swing' && M.sw() && M.sw().th < 0.05) A.hint = 'הכנף סגורה: שמאל פותח אותה בשפתה, ואז דוחפים';
       else if (p === 'swing') { const S0 = M.sw(); A.hint = S0 && S0.stands() ? 'הכנף עומדת. ימין: מושכים לאחור ומשחררים, אל המעצור' : 'שמאל: מחזיקים את הכנף ועוזבים · טריז: בוחרים, וימין מושך פטיש'; }
       else if (p === 'band') A.hint = 'הטריזים של שתי הכנפיים משמאל · ימין: פטיש · נגיעה בפס: גמרנו';
-      else if (p === 'wicket') { const W = M.wicket; A.hint = !W.stood ? 'נוגעים בחור: הפשפש נעמד בו' : !W.up ? 'ימין: מרימים אותו על שני הפינים' : 'פס האור סביב הפשפש: נוגעים בפין שבצד הרחב'; }
-      else if (p === 'wtune') A.hint = 'טריז אחד בחבק, ואז "בדיקה"';
+      else if (p === 'wicket') { const W = M.wicket; A.hint = !W.stood ? 'נוגעים בחור: הפשפש נעמד בו' : !W.up ? 'נוגעים בפשפש: מרימים אותו על שני הפינים' : 'פס האור סביב הפשפש: נוגעים בפין שבצד הרחב'; }
+      else if (p === 'wtune') A.hint = 'טריז אחד בחבק, ואז נוגעים בפשפש לבדיקה';
       else if (p === 'wtest') A.hint = 'הפשפש פתוח: דחיפה אחת אל המעצור';
     }
     function drawCup(A, P) {
@@ -243,7 +258,7 @@ export const TLIYA_ACT = {
       const e = edgeScr(A, M.leaf); A.disc(e.x, e.y, 22 + 2 * Math.sin(A.t * 4), null, 'rgba(255,235,190,.7)', 2);
       const h = A.has('push'); if (h) { A.seg({ x: h.x0, y: h.y0 }, h, 'rgba(255,235,190,.8)', 5); A.disc(h.x0, h.y0, 10, '#FFD24A'); }
       const hm = A.has('hammer'); if (hm) A.text('🔨', hm.x, hm.y - DP.lift * 0.5, { px: 34, stroke: false });
-      if (M.part === 'wtune') A.button(R.x, R.y, 40, '✓', { label: 'בדיקה' });
+      if (M.part === 'wtune') { const w = wickPt(A); A.disc(w.x, w.y, 24 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('✓', w.x, w.y - 34, { px: 18 }); }
     }
     function drawBand(A, P) {
       const d = M.bandNow();
@@ -259,7 +274,7 @@ export const TLIYA_ACT = {
     function drawWicket(A, P) {
       const W = M.wicket, R = rightBtn(A);
       if (!W.stood) { const p = S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)); A.disc(p.x, p.y, 26 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.hand(p.x, p.y); return; }
-      if (!W.up) { A.button(R.x, R.y, 40, '⬆', { label: 'על הפינים' }); return; }
+      if (!W.up) { const w = wickPt(A); A.disc(w.x, w.y, 26 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('⬆', w.x, w.y - 36, { px: 20 }); A.hand(w.x, w.y); return; }
       const L = M.wLine();
       loupe(A, P.x, P.y, P.R, (g) => {
         g.fillStyle = '#A8743E'; g.fillRect(-P.R, -P.R, 2 * P.R, 2 * P.R);

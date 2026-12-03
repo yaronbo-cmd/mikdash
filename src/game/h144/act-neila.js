@@ -3,7 +3,7 @@
  * after the other — one push for each leaf (the pushes he tuned himself: a well tuned gate shuts quietly, another with a creak; no
  * penalty), THAT gate's key in and up (the clicks), the beam slides in, the key out (the pins drop). Then the keys back on the chain,
  * the slab down. The first real locking: till now the gates stood open. */
-import { act4, gateInAct, gateCam, standAt, leftBtn, rightBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
+import { act4, gateInAct, gateCam, standAt, onLeaf, near, S, FLOOR, frameOf, mats } from './act4.js';
 import { ORDER, GATE } from './plan4.js';
 import { W4, hideGate } from './world4.js';
 import { mag } from './m-swing.js';
@@ -56,11 +56,21 @@ export const NEILA_ACT = {
         }
         A.hint = cur() ? LBL[kind()] : '';
       },
-      draw(g, A) { if (!cur()) return; const p = btn(A), k = kind(); A.button(p.x, p.y, 40, k === 'ring' ? '⬆' : RIGHTS[k] ? '✋' : '🔑', { label: LBL[k] }); if (k === 'ring' && A.has('ring')) A.seg(p, A.has('ring'), 'rgba(255,235,190,.6)', 4); },
+      draw(g, A) { if (!cur()) return; const p = btn(A), k = kind(); A.disc(p.x, p.y, 26 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.hand(p.x, p.y); A.text((k === 'ring' ? '⬆ ' : RIGHTS[k] ? '' : '🔑 ') + LBL[k], p.x, p.y - 40, { px: 14 }); if (k === 'ring' && A.has('ring')) A.seg(p, A.has('ring'), 'rgba(255,235,190,.6)', 4); },
       at() { return Q ? { x: frameOf(gk).c, y: FLOOR + 6, z: frameOf(gk).f } : { x: W4.slab[0], y: FLOOR + 2, z: W4.slab[1] }; },
       dbg() { return { step: cur(), i, n: seq.length, pts }; },
     };
-    const btn = (A) => (RIGHTS[kind()] ? rightBtn(A) : leftBtn(A));
+    /** THE PART THE HAND TOUCHES (spec §0): the slab's ring, the keys, each leaf's edge, the pin house (the key), the beam, the chain */
+    function btn(A) {
+      const k = kind();
+      if (k === 'ring' || k === 'down') return S(A, A.slab.position);
+      if (k === 'take' || k === 'back') { const q = S(A, A.slab.position); return { x: q.x, y: q.y - 60 }; }
+      if (!Q) return S(A, A.slab.position);
+      if (k === 'leafA' || k === 'leafB') return S(A, onLeaf(A.T, Q.leaves[k === 'leafA' ? 0 : 1], 4.6, 6, 0));
+      if (k === 'boltIn') return S(A, Q.beam.position);
+      const L = Q.leaves[0]; if (L.house) { const v = new A.T.Vector3(); L.house.getWorldPosition(v); return S(A, v); }
+      return S(A, onLeaf(A.T, L, 3.5, 3, 0));
+    }
     function step(A) {
       const c = cur(); if (!c) return; const k = kind();
       if (c.includes(':')) {
@@ -71,9 +81,9 @@ export const NEILA_ACT = {
           A.snd(quiet ? 'wood' : 'grind'); if (k === 'leafB') { const q2 = mag(((st.gates[g].hang || [])[0] || { L: [0, 0] }).L || [0, 0]) < 2; const n = quiet && q2 ? 40 : 20; pts += n; try { X.hit(A.at(), n >= 40 ? 'gold' : 'good', { text: '' }); } catch (e) { /* */ } }
         } else if (k === 'keyUp') { for (let j = 0; j < 3; j++) setTimeout(() => A.snd('tap'), 150 * j); }
         else if (k === 'boltIn') A.snd('wood');
-        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); }
+        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); if (g === ORDER[ORDER.length - 1]) { const c2 = { eye: [W4.slab[0] + 4, FLOOR + 9, W4.slab[1] - 10], aim: [W4.slab[0], FLOOR, W4.slab[1]] }; X.shot(c2.eye, c2.aim, 1.2); } }
       } else if (k === 'take') { A.keys.visible = false; A.snd('rope'); if (Q === null) goGate(A, ORDER[0]); }
-      else if (k === 'back') { A.snd('rope'); const c2 = { eye: [W4.slab[0] + 4, FLOOR + 9, W4.slab[1] - 10], aim: [W4.slab[0], FLOOR, W4.slab[1]] }; X.shot(c2.eye, c2.aim, 1.2); }
+      else if (k === 'back') { A.snd('rope'); A.keys.visible = true; }
       else if (k === 'down') { A.snd('stone'); pts += 40; }
       i++; ringK = 0;
       if (i >= seq.length) {

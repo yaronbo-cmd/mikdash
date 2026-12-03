@@ -32,6 +32,15 @@ export const KANAF_ACT = {
     const seamPts = (A, i, j) => { const L = Q.leaves[i]; return [17.3, 10.15, 3].map((y) => S(A, onLeaf(A.T, L, seamX(m.lv, j), y, 0))); };
     /** the push's direction on the screen: from the new plank toward the part that stands */
     const pushVec = (A) => { const pts = seamPts(A, M.leaf, M.j), mid = S(A, onLeaf(A.T, Q.leaves[M.leaf], seamX(m.lv, M.j) + 1.2, 10.15, 0)); const dx = pts[1].x - mid.x, dy = pts[1].y - mid.y, n = Math.hypot(dx, dy) || 1; return { x: dx / n, y: dy / n }; };
+    /** THE PART THE RIGHT HAND TOUCHES (spec §0: "נוגעים בחלק שרואים"): the peg on the batten, the foot lever at the leaf's free
+     *  corner, the beam's end, the board, the guard's stair — never a button in a corner */
+    function actPt(A) {
+      if (A.lv === 3) { const Fd = M.floor; if (M.part === 'beam') return beamEnd(A, Fd.b); if (M.part === 'board') return boardPts(A, Fd.b)[1]; return S(A, { x: Fn.c + 6.6, y: FY + 1.2, z: -67.9 }); }
+      const L = M.cur(), P = battenPts(A, M.leaf);
+      if (M.part === 'batten') return P[L.batten.i] || P[0];
+      if (M.part === 'fix' && L.fixing != null) return P[L.fixing];
+      return S(A, onLeaf(A.T, Q.leaves[M.leaf], 4.4, 0.5, Q.leaves[M.leaf].k * 0.9));
+    }
     const battenPts = (A, i) => { const L = Q.leaves[i]; return PEG_U.map((u) => S(A, onLeaf(A.T, L, u, BAT_Y[1], L.k * 0.5))); };
     const def = {
       build(A) {
@@ -45,18 +54,19 @@ export const KANAF_ACT = {
         for (const s of [-1, 1]) A.box(0.5, 22, 0.5, Ms.cedarL, F.c + s * 5.6, FLOOR + 11, F.inn(1.2));
         A.box(12, 0.5, 0.5, Ms.cedarL, F.c, FLOOR + 22, F.inn(1.2));
         for (const x of [-3.8, -1.2, 1.2, 3.8]) A.box(0.9, 0.5, 1.6, Ms.cedarL, F.c + x, FLOOR + 0.25, F.zp);
+        A.lever = A.box(2.2, 0.25, 0.35, Ms.cedarD, 0, FLOOR + 0.3, 0);
         A.light = A.box(0.08, LEAF_H, 0.5, Ms.light, 0, FLOOR + LEAF_H / 2, F.zp); A.light.visible = false;
         A.stand = { x: F.c, z: F.inn(9) };
       },
       cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, { d: 40, up: 12 }); },
       ready(A) {
-        A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => rightBtn(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
+        A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => actPt(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
         A.hint = A.lv === 3 ? 'קורה ראשונה: שמאל מכוון את קצה הקורה אל הגומה שבאבן, ימין דוחף פנימה' : 'שמאל: גובה הלוח מול השקעים · ימין: דוחפים אותו אל החלק העומד';
       },
       claim(f, A) {
         if (!M || M.done) return null;
         if (A.lv === 3) return claimFloor(f, A);
-        const part = M.part, R = rightBtn(A);
+        const part = M.part, R = actPt(A);
         if (part === 'join') { if (isLeft(f, A)) { f.data = { y0: M.join().y }; return 'height'; } const pts = seamPts(A, M.leaf, M.j), top = pts[0].y - (pts[2].y - pts[0].y) * 0.3, foot = pts[2].y + (pts[2].y - pts[0].y) * 0.15; M.pushStart(Math.max(0, Math.min(1, (f.y - top) / Math.max(1, foot - top)))); f.data = { last: 0 }; return 'push'; }
         if (part === 'sweep') { sweepStart(f); return 'sweep'; }
         if (part === 'batten') {
@@ -124,6 +134,7 @@ export const KANAF_ACT = {
           for (const b of L.battens) b.visible = bOn; for (const b of Gh.battens) b.visible = !bOn;
           L.pegs.forEach((row, r) => row.forEach((p, k) => { const pg = Lf.batten.pegs ? Lf.batten.pegs[k] : null; p.visible = bOn && (m.lv === 1 ? true : r === 1 ? !!(pg && pg.grade) : true); p.position.x = L.dir * PEG_U[k] + (i === M.leaf && r === 1 && k === creak && testT > 0 ? Math.sin(A.t * 60) * 0.05 : 0); }));
         }
+        { const p = onLeaf(A.T, Q.leaves[M.leaf], 4.4, 0.3, Q.leaves[M.leaf].k * 0.9); A.lever.position.set(p.x, p.y, p.z); A.lever.visible = M.part === 'test' || M.part === 'fix'; }
         // a line of light where a joint stays open (level A's test)
         const Lf = M.cur(); A.light.visible = false;
         if (Lf && (M.part === 'fix' || testT > 0) && m.lv === 1 && Lf.loose.length) { const p = onLeaf(A.T, Q.leaves[M.leaf], seamX(1, Lf.loose[0]), LEAF_H / 2, 0); A.light.position.set(p.x, p.y, p.z); A.light.visible = true; }
@@ -133,7 +144,7 @@ export const KANAF_ACT = {
       draw(g, A) {
         if (!M || M.done) return;
         if (A.lv === 3) return drawFloor(g, A);
-        const R = rightBtn(A), part = M.part;
+        const R = actPt(A), part = M.part;
         if (part === 'join') drawJoint(A);
         if (part === 'sweep' || (part === 'fix' && m.lv === 1)) { const P = seamPts(A, M.leaf, part === 'fix' ? M.cur().loose[0] : M.j); P.forEach((p, i) => A.disc(p.x, p.y, 14 + 3 * Math.sin(A.t * 5 + i), null, '#FFD24A', 3)); A.hand(P[M.join() && M.join().ch === 'convex' ? 1 : 0].x, P[M.join() && M.join().ch === 'convex' ? 1 : 0].y); }
         if (part === 'batten') {
@@ -141,11 +152,11 @@ export const KANAF_ACT = {
           if (m.lv === 1) { P.forEach((p, i) => A.disc(p.x, p.y, 14 + 3 * Math.sin(A.t * 5 + i), null, '#FFD24A', 3)); A.hand(P[0].x, P[0].y); }
           else drawPeg(A, P);
         }
-        if (part === 'test' || (part === 'fix' && m.lv === 2 && M.cur().fixing == null)) A.button(R.x, R.y, 40, '🦶', { label: 'מנוף הרגל' });
+        if (part === 'test' || (part === 'fix' && m.lv === 2 && M.cur().fixing == null)) A.button(R.x, R.y, 28, '🦶', { label: 'מנוף הרגל' });
         if (part === 'fix' && m.lv === 2) {
           const L = M.cur(), P = battenPts(A, M.leaf);
           if (L.fixing == null) P.forEach((p) => A.disc(p.x, p.y, 16, null, 'rgba(255,235,190,.7)', 2));
-          else if (!L.fixOut) A.button(R.x, R.y, 40, '🗜', { label: 'שולפים' });
+          else if (!L.fixOut) A.button(R.x, R.y, 28, '🗜', { label: 'שולפים' });
           else drawTray(A);
         }
       },
@@ -210,9 +221,9 @@ export const KANAF_ACT = {
           if (p.t) { g.beginPath(); g.arc(0, 0, p.t * 2.6, 0, Math.PI * 2); g.fillStyle = 'rgba(110,70,30,.55)'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#E0B070'; g.stroke(); }
         }
       }, { from: P[b.i] });
-      const R = rightBtn(A);
-      if (b.stump) A.button(R.x, R.y, 40, '🗜', { label: 'שולפים' });
-      else { A.button(R.x, R.y, 40, '🔨', { label: 'מכים' }); if (p.kind === 'eye') drawTray(A); }
+      const R = actPt(A);
+      if (b.stump) A.button(R.x, R.y, 28, '🗜', { label: 'שולפים' });
+      else { A.button(R.x, R.y, 28, '🔨', { label: 'מכים' }); if (p.kind === 'eye') drawTray(A); }
     }
 
     /* ── level C: the upper storey's floor ── */
@@ -230,12 +241,12 @@ export const KANAF_ACT = {
     const beamEnd = (A, i) => S(A, { x: beamX(i), y: FY - 0.3, z: -67.5 });
     const boardPts = (A, b) => [-4, 0, 4].map((dx) => S(A, { x: Fn.c + dx, y: FY + 0.3, z: boardZ(b) }));
     function claimFloor(f, A) {
-      const F = M.floor, R = rightBtn(A);
+      const F = M.floor, R = actPt(A);
       if (M.part === 'beam' || M.part === 'board') {
         const it = M.part === 'beam' ? M.beam() : M.board();
         if (M.part === 'board' && it.in) { sweepStart(f); return 'bpeg'; }
+        if (near(f, R, 44)) return 'fin';
         if (isLeft(f, A)) { f.data = { y0: it.y }; return 'fy'; }
-        if (near(f, R, 60)) return 'fin';
         return null;
       }
       if (M.part === 'walk') {
@@ -284,7 +295,7 @@ export const KANAF_ACT = {
       A.hint = M.part === 'beam' ? 'שמאל: קצה הקורה מול הגומה באבן · ימין: דוחפים פנימה' : M.part === 'board' ? (M.board() && M.board().in ? 'ימין: לאורך הקרש, על שלוש היתדות' : 'שמאל: גובה הקרש · ימין: דוחפים למקום') : M.part === 'walk' ? 'שמאל: הולכים על הרצפה · ימין: נוגעים במקום שזז · השומר עולה בכפתור' : '';
     }
     function drawFloor(g, A) {
-      const R = rightBtn(A), Fd = M.floor;
+      const R = actPt(A), Fd = M.floor;
       if (M.part === 'beam' || M.part === 'board') {
         const it = M.part === 'beam' ? M.beam() : M.board(), e = M.part === 'beam' ? it.y + it.e0 : it.y + it.h;
         if (!(M.part === 'board' && it.in)) {
@@ -294,10 +305,10 @@ export const KANAF_ACT = {
             if (M.part === 'beam') { gg.fillStyle = '#CDBE98'; gg.fillRect(-P.R, -P.R, P.R + 4, 2 * P.R); gg.fillStyle = '#2A1A0C'; gg.fillRect(-26, -20, 30, 40); board(gg, 4, -18 - e * 2, P.R, 36, '#8A5A2C'); }
             else { board(gg, -P.R, -10, P.R - 2, 20, '#B07A40'); board(gg, 2, -10 - e * 2, P.R, 20, '#C08A4E'); }
           }, { from: at });
-          A.button(R.x, R.y, 40, '➡', { label: 'דוחפים' });
+          A.button(R.x, R.y, 28, '➡', { label: 'דוחפים' });
         } else boardPts(A, Fd.b).forEach((p, i) => A.disc(p.x, p.y, 13 + 3 * Math.sin(A.t * 5 + i), null, '#FFD24A', 3));
       }
-      if (M.part === 'walk') A.button(R.x, R.y, 40, '🛡', { label: 'השומר עולה' });
+      if (M.part === 'walk') A.button(R.x, R.y, 28, '🛡', { label: 'השומר עולה' });
     }
     return act4(m, X, def);
   },

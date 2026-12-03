@@ -21,12 +21,26 @@ module.exports = async ({ pg, shot, log, wait, errs }) => {
   log('still', await shot('mapa-6-2')); await home();
   await ev(() => { globalThis.__MIDRASH.play('shemot', 1, { group: 8 }); }); await wait(900); log('still', await shot('shemot-8-1')); await home();
   await ev(() => { globalThis.__MIDRASH.play('seder', 2, { group: 8 }); }); await wait(900); log('still', await shot('seder-8-2')); await home();
+  // round 2: groups 10 and 12 level 2 play (map tasks on verified items; the night watch chain)
+  await ev(() => { globalThis.__MIDRASH.play('mapa', 2, { group: 10 }); }); await wait(900); log('still', await shot('mapa-10-2')); await home();
+  await ev(() => { globalThis.__MIDRASH.play('mapa', 2, { group: 12 }); }); await wait(900); log('still', await shot('mapa-12-2')); await home();
+  await ev(() => { globalThis.__MIDRASH.play('seder', 2, { group: 12 }); }); await wait(900); log('still', await shot('seder-12-2')); await home();
 
   // ── "קרבן" full: the card with the blood blank
   await ev(() => { globalThis.__MIDRASH.combo('tik', { seed: 5 }); }); await pg.waitForSelector('.mt-scr'); await wait(500);
   log('still', await shot('korban-card'));
   const ch = await ev(() => globalThis.__M147_TIK.cards.findIndex((c) => c.a === 'חטאת'));
   log('chatat at', ch);
+  // round 2 (ChatGPT): the proof of a solved "קרבן" card, on the חטאת card
+  const fillK = async () => {
+    const right = await ev(() => { const X = globalThis.__M147_TIK, c = X.cards[X.i]; return X.T.card(c.a).filter((b) => !c.given.has(b.slot)).map((b) => [b.slot, b.right]); });
+    for (const [slot, w] of right) { await pg.click(`.mt-slot[data-slot="${slot}"]`).catch(() => {}); await wait(60); await pg.evaluate((t) => [...document.querySelectorAll('.mt-w')].find((b) => b.textContent === t)?.click(), w); await wait(60); }
+  };
+  for (let n = 0; n < 6 && ch >= 0; n++) {
+    await fillK(); await pg.click('.mt-go'); await wait(1200);
+    if (n === ch) { log('still', await shot('korban-proof')); break; }
+    await pg.click('.mt-pgo').catch(() => {}); await wait(300); await pg.click('.mt-next').catch(() => {}); await wait(400);
+  }
   await home();
 
   // ── "עבודת המקדש": card 1 right (by the rules), card 2 one word wrong
@@ -50,7 +64,7 @@ module.exports = async ({ pg, shot, log, wait, errs }) => {
   for (const [v, k] of [['table', 'ry'], ['altar', 'b1'], ['menorah', 'titus']]) {
     await ev((x) => { globalThis.__MIDRASH.tsofe(x); }, v); await pg.waitForSelector('.mv-scr'); await wait(1200);
     await pg.click('[data-u="m-shitot"]'); await wait(1500); log('still', await shot(`shitot-${v}-a`));
-    await pg.click(`[data-u="sh-${k}"]`); await wait(1500); log('still', await shot(`shitot-${v}-b`));
+    await pg.click(`[data-u="sh-${k}"]`); await wait(700); log('still', await shot(`shitot-${v}-b`));
     await pg.click('.mv-x'); await wait(400); await home();
   }
 
@@ -68,12 +82,19 @@ module.exports = async ({ pg, shot, log, wait, errs }) => {
   log('still', await shot('eifo-2'));
   await ev((L) => globalThis.__M147W_EIFO.guess(L.x > -50 ? L.x - 80 : L.x + 80, L.z), L1); await ev(() => globalThis.__M147W_EIFO.go()); await wait(700); log('still', await shot('eifo-far'));
   await home();
+  await ev(() => { globalThis.__MIDRASH.eifo({ mode: 'frozen', seed: 2 }); }); await pg.waitForSelector('.me-wrap'); await wait(1500);
+  log('still', await shot('eifo-frozen'));
+  await home();
   await ev(() => { globalThis.__MIDRASH.eifo({ mode: 'move', seed: 9 }); }); await pg.waitForSelector('.me-wrap'); await wait(1500);
   await pg.click('[data-u="me-f"]'); await pg.click('[data-u="me-f"]'); await wait(400); log('still', await shot('eifo-move'));
   await home();
 
   // ── the ladder 1–10
   await ev(() => { localStorage.setItem('m147w-tab', 'ach'); globalThis.__MIDRASH.open(); }); await pg.waitForSelector('.mx'); await wait(500);
+  await pg.click('.mx-tab[data-tab="ach"]').catch(() => {}); await wait(400);
   await pg.click('[data-u="rank-10"]').catch(() => {}); await wait(300); log('still', await shot('ladder-10'));
+  // round 2: the Yom Kippur test's hearts (rank 10, the memune's report)
+  await ev(() => { const m = globalThis.__MIDRASH.state(); m.rank = 9; }); await home();
+  await ev(() => { globalThis.__MIDRASH.open(); globalThis.__MIDRASH.memune && globalThis.__MIDRASH.memune(10); }); await wait(1500); log('still', await shot('memune-yk'));
   log('errors', JSON.stringify(errs.slice(0, 12)));
 };

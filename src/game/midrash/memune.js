@@ -34,7 +34,7 @@ export const MEMUNE_CSS = `
 .mm-stage{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:8px}
 .mm-fig{display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:12px;color:#5A3E22}
 .mm-bub{position:relative;align-self:center;max-width:46%;background:#FFF9EC;border-radius:18px;padding:10px 14px;box-shadow:0 6px 18px #0004;font-size:15px;line-height:1.45;margin-bottom:60px}
-.mm-bub b{display:block;font-size:16px}.mm-bub p{margin:6px 0 0;font-size:13.5px}.mm-chips{margin-top:6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mm-chip{font-style:normal;background:#5ABF6A30;border:1px solid #5ABF6A;border-radius:10px;padding:1px 8px;font-weight:800}
+.mm-bub b{display:block;font-size:16px}.mm-hearts{font-size:20px;letter-spacing:2px}.mm-bub p{margin:6px 0 0;font-size:13.5px}.mm-chips{margin-top:6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mm-chip{font-style:normal;background:#5ABF6A30;border:1px solid #5ABF6A;border-radius:10px;padding:1px 8px;font-weight:800}
 .mm-stamp{display:inline-block;margin:8px 0 2px;padding:4px 14px;border:3px solid #B5301F;color:#B5301F;border-radius:10px;font-weight:900;font-size:18px;transform:rotate(-6deg)}.mm-bub ul{margin:6px 0 0;padding:0 16px 0 0;font-size:13px}
 .mm-acts{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;padding:0 0 12px}
 .mm-btn{min-height:52px;padding:0 24px;border-radius:26px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 4px 0 #8A5208}
@@ -57,6 +57,8 @@ export async function run(root, o) {
   const c = RK.cond(m, n);
   const call = RK.calling(m) || {};
   const prep = !!call.prep;
+  /** the Yom Kippur hearts: one heart for each mistake the 90% allows, and one more (the last mistake ends it) */
+  const hearts = (all, lost = 0) => { const k = all - RK.passOf(10, all) + 1; return `<span class="mm-hearts">${'❤️'.repeat(Math.max(0, k - lost))}${'🤍'.repeat(Math.min(k, lost))}</span>`; };
   const lv = n <= 3 ? 1 : n <= 5 ? 2 : n <= 8 ? 3 : 4;
   const done = R.test && m.tests && m.tests['rank' + n] && m.tests['rank' + n].passed != null;
   const chips = D.WAVE.filter((g) => D.isGood(m, g, lv)).map((g) => `<i class="mm-chip">${esc(D.GROUP_HE[g])}</i>`).join('');
@@ -64,7 +66,7 @@ export async function run(root, o) {
   const head = prep ? 'כל הקבוצות הפתוחות ״בקיא״. אפשר כבר לעבור את המבחן.' : n === 2 ? 'שמעתי עליך. בוא, דווח לי.' : 'הגעת. דווח לי מה למדת.';
   const nextLine = prep
     ? `המבחן נרשם לך. את דרגת <b style="display:inline">${esc(R.he)}</b> תקבל כשכל 12 הקבוצות ייפתחו ותהיה בקיא בהן, בלי מבחן שני.`
-    : R.test && !done ? (n === 10 ? `מבחן יום הכיפורים: ${RK.ykDraw().length} שאלות על עבודת היום, בלי רמזים. עוברים ב-90%.` : 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.') : '';
+    : R.test && !done ? (n === 10 ? `מבחן יום הכיפורים: ${RK.ykDraw().length} שאלות על עבודת היום, בלי רמזים. עוברים ב-90%: ${hearts(RK.ykDraw().length)}, ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length) ? `מותרות ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length)} טעויות` : 'בלי טעות אחת'}.` : 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.') : '';
   const a = await say(`<b>${head}</b><div class="mm-chips">רמה ${lv} ״בקיא״: ${chips}</div>${nextLine ? `<p>${nextLine}</p>` : ''}`,
     [[R.test && !done ? 'אני מוכן למבחן' : 'קבל את הדרגה', 'go'], ['לא עכשיו', 'no', 1]]);
   if (a !== 'go') { scene.remove(); return null; }
@@ -78,7 +80,15 @@ export async function run(root, o) {
       const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, title: 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}` });
       if (!out) { scene.remove(); return null; }
       right += out.results.filter((r) => r.ok).length; total += out.results.length;
+      // review gal3 r1 (Gemini, Zelda's hearts): the Yom Kippur test shows the hearts left between its parts, and ends at once when
+      // they are gone, never only at the end ("you failed on 88%")
+      if (n === 10) {
+        const all = draw.length, left = all - RK.passOf(10, all) - (total - right);
+        if (left < 0) break;
+        if (total < all) await say(`<b>${hearts(all, total - right)}</b>${right} מתוך ${total} נכון עד עכשיו. ממשיכים.`, [['המשך', 'go']]);
+      }
     }
+    if (n === 10) total = draw.length;   // a test cut short counts what was not asked as not right
     // the test is 12 on paper; a game may count more cards (a chain): scale to 12 without rounding up. Rank 10 (Yom Kippur): 90% of what was asked
     const yk = n === 10, of12 = yk ? right : total ? Math.floor((right * 12) / total) : 0, of = yk ? total : 12, need = RK.passOf(n, total);
     const pass = RK.testDone(m, n, yk ? (right >= need ? RK.PASS : 0) : of12);

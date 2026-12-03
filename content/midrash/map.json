@@ -26,6 +26,7 @@
     {"id": "altar:N", "he": "צפון המזבח", "r": [-54, -28, 32, 8.5]},
     {"id": "altar:S", "he": "דרום המזבח", "r": [-54, 12.5, 32, 32]},
     {"id": "altar:E", "he": "מזרח המזבח", "r": [-22, -19.5, 9, 32]},
+    {"id": "bein", "he": "בין האולם ולמזבח", "r": [-76, -11, 22, 22], "src": "מידות ג, ו"},
     {"id": "kevesh", "he": "הכבש", "r": [-42, 12.5, 8, 32], "src": "מידות ג, ג"},
     {"id": "kiyor", "he": "הכיור", "r": [-70, 14, 10, 10], "illus": 1, "src": "מידות ג, ו"},
     {"id": "moked", "he": "בית המוקד", "r": [-180, -96, 40, 28], "src": "מידות א, ו–ח"},
@@ -69,6 +70,14 @@
     {"q": "q-av-2-02-1", "view": "azara", "ref": "altar", "opts": ["mitbachayim", "altar", "kevesh"]},
     {"q": "q-av-2-03-1", "view": "azara", "ref": "altar", "opts": ["lishka:madichim", "gazit", "lishka:etz"]},
     {"q": "q-av-2-04-2", "view": "altar", "ref": "altar", "opts": ["altar:NW", "altar:SE", "altar:NE"]},
-    {"q": "q-mn-2-01-1", "view": "altar", "ref": "altar", "opts": ["altar:SW", "altar:NE", "altar:NW"]}
+    {"q": "q-mn-2-01-1", "view": "altar", "ref": "altar", "opts": ["altar:SW", "altar:NE", "altar:NW"]},
+    {"q": "q-kt-2-01-2", "view": "altar", "ref": "altar", "opts": ["altar:SW", "altar:NE", "altar:NW"]},
+    {"q": "q-kt-2-07-2", "view": "azara", "show": 1, "opts": ["bein", "nashim", "gazit"]},
+    {"q": "q-kt-2-02-2", "view": "azara", "show": 1, "opts": ["heichal", "moked", "gazit"]},
+    {"q": "q-kt-2-04-2", "view": "azara", "show": 1, "opts": ["zahav", "altar", "kiyor"]},
+    {"q": "q-kh-2-01-1", "view": "azara", "opts": ["moked", "gate:water", "nikanor"]},
+    {"q": "q-kh-2-02-3", "view": "azara", "opts": ["moked", "gazit", "nikanor"]},
+    {"q": "q-kh-2-02-4", "view": "azara", "opts": ["moked", "gazit", "gate:water"]},
+    {"q": "q-kh-2-10-2", "view": "azara", "opts": ["gazit", "moked", "lishka:etz"]}
   ]
 }

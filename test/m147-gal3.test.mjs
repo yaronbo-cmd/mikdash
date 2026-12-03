@@ -67,3 +67,10 @@ test('איפה אני: every place inside the plan, distinct, and a round of 5 d
 test('the Yom Kippur draw is only Yom Kippur, only playable games', () => {
   for (const x of RK.ykDraw()) { assert.ok(['shemot', 'midot', 'seder'].includes(x.game)); const it = D.item(x.u.item); assert.match(it.he + ' ' + (it.more || ''), RK.YK); }
 });
+
+test('review gal3 r1: "איפה אני" — no two places within 2 × NEAR (the right circles never overlap)', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../src/game/midrash/games/eifo.js', import.meta.url), 'utf8');
+  const L = [...src.matchAll(/\{ id: '(\w+)'[^\n]*? x: (-?\d+), z: (-?\d+)/g)].map((m) => [m[1], +m[2], +m[3]]);
+  assert.equal(L.length, 9);
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) assert.ok(Math.hypot(L[i][1] - L[j][1], L[i][2] - L[j][2]) >= 24, `${L[i][0]} ~ ${L[j][0]}`);
+});

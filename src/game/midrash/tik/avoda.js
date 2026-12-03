@@ -5,7 +5,7 @@
  * Like tik/makom.js: each clue is a property several services share; only the scene's clues together leave one (the tests check:
  * one candidate per scene, more than one for every single clue, and every clue of a scene is TRUE for its answer, never "unknown").
  * ──────────────────────────────────────────────────────────────────────────── */
-const TD = 'תרומת הדשן', SC = 'שחיטת התמיד', ZR = 'זריקת הדם', KT = 'הקטרת הקטורת', EV = 'העלאת האיברים', BK = 'ברכת כהנים', SR = 'שיר הלויים', SM = 'שמירת הלילה';
+const TD = 'תרומת הדשן', SC = 'שחיטת התמיד', ZR = 'זריקת הדם', KT = 'הקטרת הקטורת', EV = 'העלאת האיברים', BK = 'ברכת כהנים', SR = 'השיר', SM = 'שמירת הלילה';
 export const K = {
   [TD]: { who: 'pais', where: 'alt', sign: 'first', src: 'רמב״ם תמידין ומוספין ד, ה; משנה יומא ב, ב (tm-1-02, tm-2-01)' },
   [SC]: { who: 'pais', where: 'north', sign: 'door', src: 'משנה יומא ב, ג; משנה מדות ג, ה; משנה תמיד ג, ז (tm-2-01, av-2-01, tm-2-05)' },
@@ -27,13 +27,16 @@ const f = (yes, no) => Object.fromEntries([...yes.map((k) => [k, true]), ...no.m
 export const FACT = {
   pais: f([TD, SC, ZR, KT, EV], [BK, SR, SM]),        // tm-2-01: the four lots of the morning (1 deshen; 2 who slaughters, who throws…; 3 ketoret; 4 limbs) — and no other
   notPais: f([BK, SR, SM], [TD, SC, ZR, KT, EV]),     // the same list, read the other way
-  kohanim: f([TD, SC, ZR, KT, EV, BK, SM], [SR]),     // tm-2-01 ("13 כהנים"), tm-1-05, kh-3-09 (3 places of kohanim); tm-1-06 (the levites sing)
+  kohanim: f([TD, SC, ZR, KT, EV, BK, SM], []),       // tm-2-01 ("13 כהנים"), tm-1-05, kh-3-09 (3 places of kohanim); the song: unknown (review gal3 r1: kohanim blow
+                                                      // the trumpets at each chapter, tm-2-09 more; Tamid 7:3) — never "no kohanim"
   levites: f([SR, SM], [TD, SC, ZR, KT, EV, BK]),     // tm-1-06, kh-3-09 (21 places of levites); the lots and the blessing are the kohanim's
+  onlyKh: f([TD, SC, ZR, KT, EV, BK], [SR, SM]),      // the same, read the other way (tm-2-01 the lots, tm-1-05 the blessing)
   begadim: f([TD, SC, ZR, KT, EV], []),               // bk-1-01: a kohen serves in four garments (the lots are services of kohanim)
   heichal: f([KT], [TD, SC, ZR, EV, BK, SM]),         // kt-1-02; tm-1-02, av-2-01, av-1-01, tm-2-01 (on the outer altar), tm-1-05 (steps of the ulam), kh-2-01
   outside: f([TD, SC, ZR, EV, BK, SM], [KT]),         // the same, read the other way
   gechalim: f([TD, KT], [SC, ZR, BK, SR]),            // tm-2-07 (the torem heaps the coals), kt-2-04; slaughter, blood, blessing and song have no coals in their items
-  tamid: f([SC, ZR, EV], [TD, KT, BK, SR, SM]),       // tm-2-03/04 (the lamb), av-1-01 (its blood), tm-2-01 (its limbs); the others are not the lamb itself
+  tamid: f([SC, ZR, EV], [TD, KT, BK, SM]),           // tm-2-03/04 (the lamb), av-1-01 (its blood), tm-2-01 (its limbs); the others are not the lamb itself;
+                                                      // the song is sung on the offering (tm-1-06): unknown
   dam: f([SC, ZR], [TD, KT, EV, BK, SR, SM]),         // av-1-01: the four works of the blood (slaughter … throwing); av-1-05: the limbs come after the blood
   noDam: f([TD, KT, EV, BK, SR, SM], [SC, ZR]),       // the same, read the other way
   afterSh: f([ZR, EV], [SC]),                         // av-1-01 (throwing after slaughter), av-1-05 (limbs after the throwing)
@@ -42,6 +45,7 @@ export const FACT = {
   afterKt: f([EV, BK, SR], [TD, KT]),                 // tm-2-09; tm-1-02
   signal: f([SC, KT, SR], []),                        // tm-2-05 (the great gate), kt-2-06 ("הקטר"), tm-2-08 (the magrefa)
   twice: f([SC, KT], [SM]),                           // tm-1-01 (two lambs a day), kt-1-01 (incense morning and evening); kh-1-08 (all night)
+  night: f([SM], [SC, ZR, KT, BK, SR]),               // kh-1-08 (all night); tm-1-01, kt-1-01, tm-1-05, tm-1-06 (by day); the deshen (at dawn) and the limbs (they burn all night) unknown
   day: f([TD, SC, KT, BK, SR], [SM]),                 // tm-1-02, tm-1-01, kt-1-01, tm-1-05 (after the limbs of the tamid), tm-1-06 (song at the time of the offering); kh-1-08
 };
 /** the clues: [prop, true, text, source, item] — the item is the verified content item the clue stands on */
@@ -49,6 +53,7 @@ export const CLUE = {
   pais: ['p:pais', true, 'מחלקים אותה בפיס, בבוקר', 'משנה יומא ב, ב–ד', 'tm-2-01'],
   notPais: ['p:notPais', true, 'לא מחלקים אותה בפיס', 'משנה יומא ב, ב–ד', 'tm-2-01'],
   kohanim: ['p:kohanim', true, 'יש בה כהנים', 'משנה יומא ב, ג; משנה תמיד ז, ב', 'tm-1-05'],
+  onlyKh: ['p:onlyKh', true, 'רק כהנים עושים אותה', 'משנה יומא ב, ב–ד; משנה תמיד ז, ב', 'tm-1-05'],
   levites: ['p:levites', true, 'יש בה לויים', 'רמב״ם כלי המקדש ג, ב–ג; רמב״ם בית הבחירה ח, ד', 'kh-3-09'],
   begadim: ['p:begadim', true, 'הכהן עושה אותה בבגדי כהונה', 'משנה יומא ז, ה', 'bk-1-01'],
   heichal: ['p:heichal', true, 'עושים אותה בתוך ההיכל', 'רמב״ם תמידין ומוספין ג, א', 'kt-1-02'],
@@ -64,17 +69,18 @@ export const CLUE = {
   signal: ['p:signal', true, 'מתחילים בה רק אחרי סימן', 'משנה תמיד ג, ז; ה, ו; ו, ג', 'tm-2-08'],
   twice: ['p:twice', true, 'עושים אותה פעמיים ביום', 'רמב״ם תמידין ומוספין א, א; ג, א', 'kt-1-01'],
   day: ['p:day', true, 'עושים אותה ביום', 'רמב״ם תמידין ומוספין א, א; ד, ה', 'tm-1-01'],
+  night: ['p:night', true, 'עושים אותה בלילה', 'רמב״ם בית הבחירה ח, א–ב', 'kh-1-08'],
 };
 /** the scenes: two per service where the sources allow, 3–4 clues each, every one leads to one service */
 export const SCENES = [
   { a: TD, c: ['pais', 'gechalim', 'beforeKt'] }, { a: TD, c: ['begadim', 'gechalim', 'beforeKt', 'day'] },
   { a: SC, c: ['tamid', 'beforeZr', 'pais'] }, { a: SC, c: ['dam', 'signal', 'beforeZr'] },
   { a: ZR, c: ['dam', 'afterSh', 'pais'] }, { a: ZR, c: ['tamid', 'afterSh', 'dam'] },
-  { a: KT, c: ['heichal', 'pais', 'gechalim'] }, { a: KT, c: ['heichal', 'kohanim', 'twice'] },
+  { a: KT, c: ['heichal', 'pais', 'gechalim'] }, { a: KT, c: ['heichal', 'onlyKh', 'twice'] },
   { a: EV, c: ['tamid', 'noDam', 'pais'] }, { a: EV, c: ['afterKt', 'pais', 'noDam'] },
-  { a: BK, c: ['afterKt', 'notPais', 'kohanim', 'day'] },
+  { a: BK, c: ['afterKt', 'notPais', 'onlyKh'] },
   { a: SR, c: ['levites', 'signal', 'day'] }, { a: SR, c: ['levites', 'afterKt', 'day'] },
-  { a: SM, c: ['levites', 'kohanim', 'notPais'] },
+  { a: SM, c: ['levites', 'night', 'notPais'] }, { a: SM, c: ['kohanim', 'levites', 'night'] },
 ];
 export const ALL = NAMES;
 export function fits(k, id) {

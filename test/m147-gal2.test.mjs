@@ -73,10 +73,12 @@ test('combined tests open by content at any rank; "קרבן" early on 5 and 7, "
   assert.equal(D.comboState(m, 'combo-korban').open, false); assert.deepEqual(D.comboState(m, 'combo-korban').miss, [6]);
   M.level(m, 6, 2).st = 'baki';
   const k = D.comboState(m, 'combo-korban'); assert.equal(k.open, true); assert.equal(k.practice, false);
-  // wave 3: "עבודת המקדש" opens early on 9 and 3 (10 and 12 have no playable level 2 yet), as practice
+  // wave 3 round 2: groups 10 and 12 have a playable level 2 now (map tasks), so "עבודת המקדש" waits for 3, 10, 12 and is never practice
   assert.equal(D.comboState(m, 'combo-avoda').open, false); assert.ok(D.comboState(m, 'combo-avoda').miss.includes(3));
   M.level(m, 3, 2).st = 'baki';
-  const a = D.comboState(m, 'combo-avoda'); assert.equal(a.open, true); assert.equal(a.practice, true); assert.deepEqual(a.waitAll, [10, 12]);
+  assert.equal(D.comboState(m, 'combo-avoda').open, false); assert.deepEqual(D.comboState(m, 'combo-avoda').miss, [10, 12]);
+  for (const g of [10, 12]) M.level(m, g, 2).st = 'baki';
+  const a = D.comboState(m, 'combo-avoda'); assert.equal(a.open, true); assert.equal(a.practice, false);
 });
 test('ranks 6–8: level-3 mastery plus the combined test; never skipped', () => {
   const m = fresh(); m.rank = 5;
@@ -104,10 +106,10 @@ test('review r1: the round sizes agree between the content tool and the game', a
 
 test('review r1 (wave 3): an early test is practice and does not count for a rank — now "עבודת המקדש" for rank 9', () => {
   assert.equal(D.comboState({ levels: {} }, 'combo-korban').practice, false);
-  const st = D.comboState({ levels: {} }, 'combo-avoda');
-  assert.equal(st.practice, true);
+  // round 2: every group has a playable level 2, so no combined test is practice; an old practice pass still never counts
+  assert.equal(D.comboState({ levels: {} }, 'combo-avoda').practice, false);
   const m = { rank: 8, tests: { 'combo-avoda': { pPassed: 3, pBest: 6 } }, levels: {} };
-  assert.match(RK.cond(m, 9).text, /לא נספר/); assert.equal(RK.cond(m, 9).ok, false);
+  assert.equal(RK.cond(m, 9).ok, false);
 });
 
 test('review r1: בנה במידות level 3 is "פירוק והרכבה" (no cubes in the tray)', () => {

@@ -13,20 +13,22 @@ import { el, btn, esc, sleep } from '../../ulam/kit.js';
 import { shell, proof } from './common.js';
 import { planSVG } from './mapa.js';
 
-/** the places: x, z (amot), the first look (yaw, 0 = north, π/2 = east), and the source of the place */
+/** the places: x, z (amot), the first look (yaw, 0 = north, π/2 = east), and the source of the place. Review gal3 r1 (Gemini): every first
+ *  look holds two anchors at least (altar / ramp / heichal / a gate), so the frozen picture can be solved, never a blank wall */
 export const LOCS = [
-  { id: 'bein', he: 'בין האולם ולמזבח', x: -60, z: 4, yaw: Math.PI / 2, src: 'משנה מדות ג, ו' },
-  { id: 'kevesh', he: 'על הכבש, באמצעו', x: -38, z: 30, yaw: Math.PI, y: 4.5, src: 'משנה מדות ג, ג' },
+  { id: 'bein', he: 'בין האולם ולמזבח', x: -66, z: -6, yaw: 0.35, src: 'משנה מדות ג, ו' },
+  { id: 'kevesh', he: 'על הכבש, באמצעו', x: -38, z: 30, yaw: -0.6, y: 4.5, src: 'משנה מדות ג, ג' },
   { id: 'mitbach', he: 'בית המטבחיים, בצפון המזבח', x: -38, z: -41, yaw: Math.PI, src: 'משנה מדות ג, ה', illus: 1 },
-  { id: 'kiyor', he: 'ליד הכיור', x: -60, z: 24, yaw: 0.4, src: 'משנה מדות ג, ו', illus: 1 },
+  { id: 'kiyor', he: 'ליד הכיור', x: -64, z: 28, yaw: 0.4, src: 'משנה מדות ג, ו', illus: 1 },
   { id: 'nikanor', he: 'בשער ניקנור', x: 3, z: 0, yaw: -Math.PI / 2, src: 'משנה מדות א, ד; ב, ו' },
   { id: 'nashim', he: 'באמצע עזרת הנשים', x: 73, z: 0, yaw: -Math.PI / 2, src: 'משנה מדות ב, ה' },
   { id: 'darom', he: 'בדרום העזרה, ליד שער המים', x: -38, z: 58, yaw: 0, src: 'משנה מדות א, ד' },
-  { id: 'tzafon', he: 'בצפון העזרה, מול ההיכל', x: -110, z: -55, yaw: Math.PI, src: 'משנה מדות ה, א' },
+  { id: 'tzafon', he: 'בצפון העזרה, מול ההיכל', x: -66, z: -58, yaw: Math.PI, src: 'משנה מדות ה, א' },
   { id: 'kohanim', he: 'בעזרת הכהנים, ממזרח למזבח', x: -14, z: -30, yaw: -Math.PI / 2, src: 'משנה מדות ב, ו' },
 ];
 export const MODES = { move: { he: 'מותר לזוז', move: 1, look: 1 }, look: { he: 'רק לסובב', move: 0, look: 1 }, frozen: { he: 'תמונה קפואה', move: 0, look: 0 } };
-/** right = the pin within this many amot of the truth (the azara is 187 × 135; a lishka is ~30) */
+/** review gal3 r1 (ChatGPT): no two places closer than 2 × NEAR, so two right circles never overlap (a test checks)
+ *  right = the pin within this many amot of the truth (the azara is 187 × 135; a lishka is ~30) */
 export const NEAR = 12;
 export const ROUND = 5;
 const rng = (seed) => { let s = (seed >>> 0) || 1; return () => { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }; };
@@ -91,7 +93,9 @@ export function run(root, o = {}) {
   scene.add(new THREE.HemisphereLight(0xfff4e0, 0x8a7350, 1.4));
   const sun = new THREE.DirectionalLight(0xfff0d0, 2.2); sun.position.set(60, 120, 80); scene.add(sun);
   scene.add(build(THREE));
-  for (const [t, x, y, z] of [['שער ניקנור', 1, 17, 0], ['ההיכל', -75, 46, 0], ['בית המוקד', -160, 17, -68], ['לשכת הגזית', -81, 15, 61], ['לשכת המלח', -113, 13, -69], ['לשכת המדיחים', -81, 13, -69], ['לשכת העץ', -127, 13, 61], ['שער המים', -40, 13, 69]]) scene.add(sign(THREE, t, x, y, z));
+  // review gal3 r1 (Gemini; GeoGuessr's no-labels rule): the names on the buildings are read only when you may walk; looking around or
+  // a frozen picture = the place is found by its shapes and the big anchors (altar, ramp, heichal), what levels 1–3 taught
+  if (MODE.move) for (const [t, x, y, z] of [['שער ניקנור', 1, 17, 0], ['ההיכל', -75, 46, 0], ['בית המוקד', -160, 17, -68], ['לשכת הגזית', -81, 15, 61], ['לשכת המלח', -113, 13, -69], ['לשכת המדיחים', -81, 13, -69], ['לשכת העץ', -127, 13, 61], ['שער המים', -40, 13, 69]]) scene.add(sign(THREE, t, x, y, z));
   const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 900);
   let yaw = 0, pitch = 0, px = 0, pz = 0, py = 1.6, sx = 0, sz = 0;
   const resize = () => { const r = view.getBoundingClientRect(); renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false); camera.aspect = Math.max(1, r.width) / Math.max(1, r.height); camera.updateProjectionMatrix(); };
@@ -117,10 +121,10 @@ export function run(root, o = {}) {
   const done = new Promise((r) => { resolve = r; });
   const end = (v) => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* */ } S.destroy(); resolve(v); };
   S.left.then(() => end(null));
-  try { globalThis.__M147W_EIFO = { locs, get li() { return li; }, guess: (x, z) => { pin = [x, z]; drawPin(); acts.querySelector('.me-go').classList.remove('off'); }, go: () => guess() }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_EIFO = { locs, allLocs: LOCS, get li() { return li; }, guess: (x, z) => { pin = [x, z]; drawPin(); acts.querySelector('.me-go').classList.remove('off'); }, go: () => guess(), view: (L) => { px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + 1.6; yaw = L.yaw; pitch = L.pitch || 0; } }; } catch (e) { /* robots */ }
   function load() {
     const L = locs[li]; locked = false; pin = null;
-    px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + 1.6; yaw = L.yaw; pitch = 0;
+    px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + 1.6; yaw = L.yaw; pitch = L.pitch || 0;
     plan(); drawPin();
     S.q(`איפה אתה עומד? ${MODE.look ? 'הסתכל סביב (גרור), ' : 'הסתכל היטב, '}וגע במפה במקום שלך<small>מקום ${li + 1} מתוך ${locs.length} · צפון למעלה, מזרח מימין · קרוב עד ${NEAR} אמה = נכון</small>`);
     S.prog(locs.map((l, i) => (results[i] ? (results[i].ok ? 'k' : 'p') : i === li ? 'now' : '')));

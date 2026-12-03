@@ -5,14 +5,14 @@
  * the tests check that exactly one korban fits every clue of every scene (unique()).
  * ──────────────────────────────────────────────────────────────────────────── */
 export const K = {
-  'חטאת': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '4k', line: 'up', karet: true, yoledet: true, fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט; ה, ז–ט' },
-  'אשם': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '24', yoledet: false, fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
-  'שלמים': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '24', line: 'down', yoledet: false, fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
-  'תודה': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', dam: '24', yoledet: false, bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
-  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', dam: '1', yoledet: false, toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
-  'מעשר': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '1', yoledet: false, src: 'משנה זבחים ה, ח' },
-  'פסח': { sh: 'km', toKohen: false, eat: 'mn', until: 'll', dam: '1', yoledet: false, src: 'משנה זבחים ה, ח' },
-  'עולה': { sh: 'tz', eat: 'no', dam: '24', line: 'down', yoledet: true, onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
+  'חטאת': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '4k', line: 'up', karet: true, fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט; ה, ז–ט' },
+  'אשם': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
+  'שלמים': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '24', line: 'down', fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
+  'תודה': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
+  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', dam: '1', toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
+  'מעשר': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '1', src: 'משנה זבחים ה, ח' },
+  'פסח': { sh: 'km', toKohen: false, eat: 'mn', until: 'll', dam: '1', src: 'משנה זבחים ה, ח' },
+  'עולה': { sh: 'tz', eat: 'no', dam: '24', line: 'down', onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
 };
 export const NAMES = Object.keys(K);
 /** the words of the card's blanks (value → Hebrew) */
@@ -43,7 +43,6 @@ export const CLUE = {
   // wave 3: group 6 (עבודת הקרבן) and the "when is a חטאת brought" items of group 5
   up: ['line', 'up', 'דמו ניתן מעל חוט הסיקרא', 'משנה מדות ג, א; רמב״ם מעשה הקרבנות ה, ו–ז (av-3-05)'],
   karet: ['karet', true, 'מביאים אותו על עבירה בשוגג שיש בה כרת', 'רמב״ם מעשה הקרבנות א, ו (sk-3-11)'],
-  yoledet: ['yoledet', true, 'יולדת מביאה אותו', 'רמב״ם מעשה הקרבנות א, ו (sk-2-05: ״יולדת וזב מביאים חטאת ועולה״)'],
 };
 /** the scenes: two per answer */
 export const SCENES = [
@@ -51,7 +50,9 @@ export const SCENES = [
   { a: 'תודה', c: ['bread', 'uYl', 'eKa'] }, { a: 'תודה', c: ['shKm', 'uYl', 'murem'] },
   { a: 'אשם', c: ['shTz', 'rams', 'eKz'] }, { a: 'אשם', c: ['d24', 'eKz', 'uYl', 'rams'] },
   { a: 'חטאת', c: ['shTz', 'fem', 'eKz'] }, { a: 'חטאת', c: ['fem', 'uYl', 'eKz'] },
-  { a: 'חטאת', c: ['yoledet', 'up', 'eKz'] }, { a: 'חטאת', c: ['karet', 'yoledet', 'eKz'] },
+  // review gal3 r1 (ChatGPT): no "יולדת" clue: her חטאת is a bird (Lev. 12:6–8), its blood below the line (Zevachim 6:4); this test is
+  // the animal korbanot of Zevachim 5, where the outer חטאת's blood is above the line (av-3-05)
+  { a: 'חטאת', c: ['up', 'fem', 'eKz'] }, { a: 'חטאת', c: ['karet', 'shTz', 'up', 'fem'] },
   { a: 'בכור', c: ['toKohen', 'd1', 'u2y'] }, { a: 'בכור', c: ['toKohen', 'shKm', 'u2y'] },
   { a: 'מעשר', c: ['eKa', 'd1', 'u2y'] }, { a: 'מעשר', c: ['d1', 'eKa', 'shKm'] },
 ];
@@ -95,14 +96,14 @@ export function makeRound(seed) {
 }
 /** wave 2: what the card engine (tik/index.js) needs to draw this test; "מקום ועבודה" (tik/makom.js) gives its own */
 export const SPEC = {
-  title: 'תיק קרבן', lead: 'מה ידוע על הקרבן שבתיק?', who: 'הקרבן',
+  title: 'תיק קרבן', lead: 'מה ידוע על קרבן הבהמה שבתיק?', who: 'הקרבן',
   // wave 3: group 6 joins — the card asks how the blood is given (Zevachim 5), a sixth blank
   slots: ['name', 'sh', 'dam', 'eat', 'where', 'until'],
   slotHe: { name: 'הקרבן', sh: 'מקום השחיטה', dam: 'מתן הדם', eat: 'למי', where: 'איפה', until: 'עד מתי' },
   /** the card's sentence; s(slot) draws a blank */
   sentence: (s) => `${s('name')} נשחט ${s('sh')}, דמו ניתן ${s('dam')}, ונאכל ${s('eat')} ${s('where')}, ${s('until')}.`,
   given: ['sh', 'eat', 'until', 'dam'],
-  kindOf: { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', line: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat', toKohen: 'eat', karet: 'x', yoledet: 'x' },
+  kindOf: { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', line: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat', toKohen: 'eat', karet: 'x' },
   proofNames: () => NAMES.filter((k) => k !== 'פסח'),
   srcOf: (a) => K[a].src,
 };

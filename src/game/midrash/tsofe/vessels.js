@@ -34,8 +34,8 @@ const ALTAR = {
   // wave 3, rank 9: the altar of the first house and of the second (kl-3-12, Middot 3:1, as רבי יוסי): the exiles added 4 amot on the
   // south and on the west, "כמין גמא" — so the first altar is the same corner in the north-east, 28 on 28 (the model is scaled from it)
   shitot: [
-    { id: 'b2', he: 'בית שני: 32 על 32', who: 'בני הגולה הוסיפו 4 אמות מדרום וממערב, ״כמין גמא״ (לדעת רבי יוסי)', src: 'משנה מדות ג, א', item: 'kl-3-12' },
-    { id: 'b1', he: 'בית ראשון: 28 על 28', who: 'לדעת רבי יוסי, לפני התוספת של בני הגולה', src: 'משנה מדות ג, א', item: 'kl-3-12', fit: { s: [28 / 32, 1, 28 / 32], t: [2, 0, -2] } },
+    { id: 'b2', he: 'בית שני: 32 על 32', who: 'בני הגולה הוסיפו 4 אמות מדרום וממערב, ״כמין גמא״ (לדעת רבי יוסי)', src: 'משנה מדות ג, א (נוסח הדפוס המקובל: ״מן הדרום ... מן המערב״)', item: 'kl-3-12', diff: 'רצועה של 4 אמות בדרום ובמערב' },
+    { id: 'b1', he: 'בית ראשון: 28 על 28', who: 'לדעת רבי יוסי, לפני התוספת של בני הגולה', src: 'משנה מדות ג, א', item: 'kl-3-12', diff: 'בלי 4 האמות שבדרום ובמערב', fit: { s: [28 / 32, 1, 28 / 32], t: [2, 0, -2] } },
   ],
 };
 // המנורה: גובה 18 טפחים (kl-3-05) = 3 אמות; כאן יחידה = טפח / 6 → 18 טפחים = 3. שבעה נרות (kl-1-05), גביעים כפתורים ופרחים (kl-3-06),
@@ -56,8 +56,8 @@ const MEN = (() => {
     // Sefaria export, 3.12.2026); the round arms are a FIND only (the relief on the Arch of Titus) — shown as a find, never as the
     // binding shape, and the base of that relief is never shown (house rule in content/vessels.json)
     shitot: [
-      { id: 'rashi', he: 'קנים ישרים באלכסון', who: 'רש״י: ״לכאן ולכאן באלכסון, נמשכים ועולין עד כנגד גבהה של מנורה שהוא קנה האמצעי״', src: 'רש״י שמות כה, לב' },
-      { id: 'titus', he: 'קנים מעוגלים', who: 'ממצא: התבליט בקשת טיטוס ברומא. ממצא בלבד, לא צורה מחייבת', src: 'ממצא ארכיאולוגי (לא מקור הלכתי)', find: 1, parts: {
+      { id: 'rashi', he: 'קנים ישרים באלכסון', who: 'רש״י: ״לכאן ולכאן באלכסון, נמשכים ועולין עד כנגד גבהה של מנורה שהוא קנה האמצעי״', src: 'רש״י שמות כה, לב', diff: 'צורת הקנים: קווים ישרים' },
+      { id: 'titus', he: 'קנים מעוגלים', who: 'ממצא: התבליט בקשת טיטוס ברומא. ממצא בלבד, לא צורה מחייבת', src: 'ממצא ארכיאולוגי (לא מקור הלכתי)', find: 1, diff: 'צורת הקנים: חצאי עיגול', parts: {
         kanim: (T, M) => grp(T, ...arms.map((w) => { const o = new T.Mesh(new T.TorusGeometry(w, 0.045, 8, 28, Math.PI), M.gold); o.rotation.z = Math.PI; o.position.set(0, H, 0); return o; })) } },
     ],
   };
@@ -91,8 +91,8 @@ const TABLE = {
   ],
   // wave 3, rank 9 (spec §4 "מחלוקות"): two shapes, each with its source; we show, we do not decide (kl-4-06)
   shitot: [
-    { id: 'rm', he: '12 על 6 טפחים', who: 'רבי מאיר, וכך פסק הרמב״ם', src: 'משנה מנחות יא, ה; רמב״ם בית הבחירה ג, יב', item: 'kl-4-06' },
-    { id: 'ry', he: '10 על 5 טפחים', who: 'רבי יהודה', src: 'משנה מנחות יא, ה', item: 'kl-4-06', parts: {
+    { id: 'rm', he: '12 על 6 טפחים', who: 'רבי מאיר, וכך פסק הרמב״ם', src: 'משנה מנחות יא, ה; רמב״ם בית הבחירה ג, יב', item: 'kl-4-06', diff: 'ארוך ורחב יותר: 12 על 6' },
+    { id: 'ry', he: '10 על 5 טפחים', who: 'רבי יהודה', src: 'משנה מנחות יא, ה', item: 'kl-4-06', diff: 'קצר וצר יותר: 10 על 5', parts: {
       tavla: (T, M) => box(T, M.gold, 10 / 6, 0.1, 5 / 6, 0, 0.9, 0),
       raglaim: (T, M) => grp(T, ...[[-0.75, -0.34], [0.75, -0.34], [-0.75, 0.34], [0.75, 0.34]].map(([x, z]) => box(T, M.gold, 0.1, 0.9, 0.1, x, 0, z))) } },
   ],

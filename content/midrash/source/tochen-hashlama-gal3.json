@@ -1,0 +1,147 @@
+{
+ "about": "build 147 gal 3: map questions (makom) on items that are already verified (groups 10, 12, level 2), so מפת העזרה can play those levels. Each answer is a place on the map; every question quotes its own source. Checked by ChatGPT and Gemini in rule-67 round 2.",
+ "groups": {},
+ "items": [],
+ "questions": [
+  {
+   "id": "q-kt-2-01-2",
+   "item": "kt-2-01",
+   "type": "makom",
+   "q": "מאיפה לוקחים גחלים לקטורת?",
+   "a": [
+    "מהקרן המערבית דרומית",
+    "מהקרן הצפונית מזרחית",
+    "מהקרן הצפונית מערבית"
+   ],
+   "ok": 0,
+   "ex": "״ומערכה שניה של קטרת היו נותנין מן הקרן מערבית דרומית, משוך כלפי צפון ארבע אמות״.",
+   "source": "משנה תמיד ב, ה",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״מן הקרן מערבית דרומית, משוך כלפי צפון ארבע אמות״",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  },
+  {
+   "id": "q-kt-2-07-2",
+   "item": "kt-2-07",
+   "type": "makom",
+   "q": "מאיזה מקום בעזרה יוצאים כולם בשעת הקטורת?",
+   "a": [
+    "בין האולם ולמזבח",
+    "עזרת הנשים",
+    "לשכת הגזית"
+   ],
+   "ok": 0,
+   "ex": "״פורשין כל העם מן ההיכל ומבין האולם ולמזבח״.",
+   "source": "רמב״ם תמידין ומוספין ג, ג; משנה כלים א, ט",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״פורשין כל העם מן ההיכל ומבין האולם ולמזבח״",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  },
+  {
+   "id": "q-kt-2-02-2",
+   "item": "kt-2-02",
+   "type": "makom",
+   "q": "לאן נכנסים שלושת הכהנים של הקטורת?",
+   "a": [
+    "ההיכל",
+    "בית המוקד",
+    "לשכת הגזית"
+   ],
+   "ok": 0,
+   "ex": "שלושה כהנים בעבודת הקטורת בהיכל: המדשן, בעל המחתה ובעל הכף.",
+   "source": "משנה תמיד ו, א–ג",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״מי שזכה בדשון המזבח הפנימי נכנס״ (משנה תמיד ו, א)",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  },
+  {
+   "id": "q-kt-2-04-2",
+   "item": "kt-2-04",
+   "type": "makom",
+   "q": "על איזה מזבח צוברים את הגחלים לקטורת?",
+   "a": [
+    "מזבח הזהב",
+    "המזבח החיצון",
+    "הכיור"
+   ],
+   "ok": 0,
+   "ex": "״צבר את הגחלים על גבי המזבח ורדדן״, על מזבח הזהב שבהיכל.",
+   "source": "משנה תמיד ו, ב–ג",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״צבר את הגחלים על גבי המזבח ורדדן״",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  },
+  {
+   "id": "q-kh-2-02-3",
+   "item": "kh-2-02",
+   "type": "makom",
+   "q": "איפה ישנים זקני בית אב, ומפתחות העזרה בידם?",
+   "a": [
+    "בית המוקד",
+    "לשכת הגזית",
+    "שער ניקנור"
+   ],
+   "ok": 0,
+   "ex": "״וזקני בית אב ישנים שם, ומפתחות העזרה בידם״.",
+   "source": "משנה מדות א, ח",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״וזקני בית אב ישנים שם, ומפתחות העזרה בידם״",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  },
+  {
+   "id": "q-kh-2-02-4",
+   "item": "kh-2-02",
+   "type": "makom",
+   "q": "איפה ישנים פרחי הכהונה, איש כסתו בארץ?",
+   "a": [
+    "בית המוקד",
+    "לשכת הגזית",
+    "שער המים"
+   ],
+   "ok": 0,
+   "ex": "״ופרחי כהנה, איש כסתו בארץ״, בבית המוקד.",
+   "source": "משנה מדות א, ח",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״ופרחי כהנה, איש כסתו בארץ״",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  },
+  {
+   "id": "q-kh-2-10-2",
+   "item": "kh-2-10",
+   "type": "makom",
+   "q": "איפה בודקים את ייחוס הכהנים?",
+   "a": [
+    "לשכת הגזית",
+    "בית המוקד",
+    "לשכת העץ"
+   ],
+   "ok": 0,
+   "ex": "״בלשכת הגזית היתה סנהדרי גדולה של ישראל יושבת ודנה את הכהנה״.",
+   "source": "משנה מדות ה, ד",
+   "status": "verified",
+   "evidence_scope": {
+    "proves": "״ודנה את הכהנה״",
+    "not_proves": ""
+   },
+   "added": "build 147 gal3, rule-67 round 2 (map questions on verified items, checked by the tools)"
+  }
+ ]
+}

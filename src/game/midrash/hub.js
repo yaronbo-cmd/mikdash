@@ -191,7 +191,12 @@ function ach(body, m, o, call) {
   const showRank = (k) => {
     const r = RK.RANKS[k], got = (m.rank | 0) >= k;
     lad.querySelectorAll('.mx-rk').forEach((b) => { const on = b.dataset.u === 'rank-' + k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    info.innerHTML = `<em class="mx-cap">הדרגה הנבחרת</em> <b>דרגה ${k}: ${esc(r.he)}</b> (${esc(r.src)}) · ${got ? 'הושגה ✓' : esc(RK.cond(m, k).text)} · פותחת: ${esc(r.opens)}`;
+    info.innerHTML = `<em class="mx-cap">הדרגה הנבחרת</em> <b>דרגה ${k}: ${esc(r.he)}</b> (${esc(r.src)}) · ${got ? 'הושגה ✓' : esc(RK.cond(m, k).text)} · פותחת: ${esc(r.opens)}`
+    // review gal3 r1 (Gemini, Brawl Stars' reward preview): from rank 8 the gold garments glow beside rank 10, with its three locks
+    if (k === 10 && ((m.rank | 0) >= 8 || globalThis.__M147_ALL === true)) {
+      const c = RK.cond(m, 10), lock = (ok, t) => `<span class="mx-lk${ok ? ' ok' : ''}">${ok ? '✓' : '🔒'} ${esc(t)}</span>`;
+      info.innerHTML += `<div class="mx-prize"><i class="mx-garb"></i><div><b>בגדי זהב</b>${lock((m.rank | 0) >= 9, 'סגן הכהנים')}${lock(c.have >= 8 && !/חובה/.test(c.text), `שולט ב-8 קבוצות (${c.have}/8, כולל ${RK.R10_MUST.map((g) => D.GROUP_HE[g]).join(', ')})`)}${lock(got, 'מבחן יום הכיפורים')}</div></div>`;
+    }
   };
   for (let k = 1; k < RK.RANKS.length; k++) {
     const r = RK.RANKS[k], got = (m.rank | 0) >= k;
@@ -207,6 +212,7 @@ export const HUB_CSS = `
 .mx-top{display:flex;align-items:center;gap:12px;padding:6px 14px}.mx-top h2{margin:0;font-size:21px;font-weight:900}
 .mx-a.mx-eifo{height:auto;min-height:92px;grid-column:1/-1;gap:4px}.mx-eifo>span{white-space:normal}.mx-emodes{display:flex;gap:4px}.mx-em{flex:1;min-height:44px;border-radius:12px;border:0;background:#2F6FB5;color:#fff;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mx-em small{font-size:10.5px;opacity:.85}
 .mx-full{color:#FFD45A;font-size:13px}
+.mx-prize{display:flex;gap:10px;align-items:center;margin-top:6px;padding:6px 8px;border-radius:12px;background:linear-gradient(90deg,#FFD45A33,#ffffff10);box-shadow:0 0 14px #FFD45A55}.mx-prize b{display:block;color:#FFD45A}.mx-garb{flex:none;width:34px;height:44px;border-radius:8px 8px 4px 4px;background:linear-gradient(#FFF0A8,#F2C230 50%,#B8860B);box-shadow:0 0 12px #FFD45A;animation:mxGlow 1.6s ease-in-out infinite alternate}@keyframes mxGlow{to{box-shadow:0 0 22px #FFE680}}.mx-lk{display:block;font-size:12px}.mx-lk.ok{color:#9BE08A}
 .mx-rank{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:16px;padding:2px 10px 2px 4px;font-weight:800;font-size:14px}
 .mx-purse{margin-inline-start:auto;min-width:120px}
 .mx-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}.mx-x.dark{background:#5A3E2230;color:#5A3E22;margin-inline-start:auto}

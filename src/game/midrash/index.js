@@ -134,7 +134,7 @@ function confirmLocked() { return false; }
 export async function combo(game, extra = {}) {
   const R = layer(); R.innerHTML = '';
   const t = D.COMBOS.find((x) => x.game === game) || D.COMBOS[0];
-  const out = await TIK.run(R, { seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e), rules: game === 'tik2' ? MAKOM : game === 'tik3' ? AVODA : undefined, practice: D.comboState(state(), t.id).practice ? `תרגול מוקדם · חסר עוד: ${D.comboState(state(), t.id).waitAll.map((g) => D.GROUP_HE[g]).join(', ')} · לא נספר לדרגה` : '' });
+  const out = await TIK.run(R, { seed: extra.seed, sfx, haptic, purseBar: (e) => B.purseBar(e), rules: game === 'tik2' ? MAKOM : game === 'tik3' ? AVODA : undefined, practice: D.comboState(state(), t.id).practice ? `תרגול מוקדם · חסר עוד: ${D.comboState(state(), t.id).waitAll.map((g) => D.GROUP_HE[g]).join(', ')} · לא נספר לדרגה` : '', advanced: D.comboState(state(), t.id).practice ? (id) => { const it = D.item(id); return !!it && D.comboState(state(), t.id).waitAll.includes(it.group); } : null });
   if (!out) return open();
   const right = out.cards.filter((c) => c.firstOk).length, of = out.cards.length;
   const m = state();

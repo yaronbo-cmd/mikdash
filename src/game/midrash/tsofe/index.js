@@ -31,7 +31,7 @@ export const TSOFE_CSS = `
 .mv-row{display:flex;gap:6px;margin-top:8px}.mv-go{flex:1;min-height:44px;border-radius:22px;border:0;font:inherit;font-weight:900;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mv-go.sec{background:#E9DDBF;box-shadow:0 3px 0 #B89A60}
 .mv-shrow{display:flex;gap:6px;margin-top:8px}.mv-sh{flex:1;min-height:48px;border-radius:14px;border:2px solid #C9A86A;background:#FFF;font:inherit;font-size:14px;color:#3E2A16}.mv-sh.on{background:#2F6FB5;border-color:#2F6FB5;color:#fff}
-.mv-shw{margin-top:8px;background:#F3E6C8;border-radius:10px;padding:6px 8px;font-size:14px}.mv-shw.find{background:#FFE6DA;border:2px dashed #C8501E}.mv-shw small{margin-top:3px}
+.mv-diff{margin-top:3px;font-weight:900;color:#C25E00}.mv-shw{margin-top:8px;background:#F3E6C8;border-radius:10px;padding:6px 8px;font-size:14px}.mv-shw.find{background:#FFE6DA;border:2px dashed #C8501E}.mv-shw small{margin-top:3px}
 .mv-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#2E2014cc;color:#FFF4D8;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
 `;
 
@@ -86,24 +86,36 @@ export function run(root, o = {}) {
   }
   /** wave 3: show shape k of the vessel's shitot (parts it replaces are rebuilt; a "fit" scales the whole vessel from a corner) */
   let sh = 0;
+  // review gal3 r1 (Gemini; the Discovery Tour's highlight): when the opinion changes, the shape that was there stays a moment as an
+  // orange ghost, so the eye sees what changed (the 4-amah strip, the shorter table, the arms), with a line that names it
+  const ghost = (obj) => {
+    const mat = new THREE.MeshBasicMaterial({ color: 0xff8a00, transparent: true, opacity: 0.38, depthWrite: false });
+    obj.traverse((o) => { if (o.isMesh) o.material = mat; });
+    return { obj, mat };
+  };
+  let ghosts = [], ghostT = 0;
   function shita(k) {
-    sh = k; const S = V.shitot[k];
+    const prev = sh; sh = k; const S = V.shitot[k];
+    for (const G of ghosts) G.obj.parent && G.obj.parent.remove(G.obj);
+    ghosts = []; clearTimeout(ghostT);
     for (const P of parts) {
-      P.g.remove(P.obj);
+      if (prev !== k && mode === 'shitot' && P.obj) { const G = ghost(P.obj); ghosts.push(G); P.obj = null; }
+      else if (P.obj) P.g.remove(P.obj);
       const mk = (S.parts && S.parts[P.p.id]) || P.p.make, obj = mk(THREE, M);
       if (S.fit) { const w = new THREE.Group(); w.scale.set(...S.fit.s); w.position.set(...S.fit.t); w.add(obj); P.obj = w; P.at = P.p.at.map((x, i) => x * S.fit.s[i] + S.fit.t[i]); } else { P.obj = obj; P.at = null; }
       P.g.add(P.obj);
     }
+    if (ghosts.length) ghostT = setTimeout(() => { for (const G of ghosts) { G.obj.parent && G.obj.parent.remove(G.obj); G.mat.dispose(); } ghosts = []; }, 2200);
     card.hidden = false;
     card.innerHTML = `<h4>שיטות: ${esc(V.he)}</h4><div class="mv-note">שתי צורות, ולכל אחת המקור שלה. לא מכריעים, מציגים.</div>`;
     const row = el('div', 'mv-shrow');
     V.shitot.forEach((x, i) => row.appendChild(btn('mv-sh' + (i === k ? ' on' : ''), `<b>${esc(x.he)}</b>`, () => { shita(i); sfx('ui'); }, { sfx, id: 'sh-' + x.id })));
     card.appendChild(row);
-    card.insertAdjacentHTML('beforeend', `<div class="mv-shw${S.find ? ' find' : ''}"><b>${S.find ? 'ממצא' : 'שיטה'}: ${esc(S.he)}</b><div>${esc(S.who)}</div><small>${esc(S.src)}</small></div>`);
+    card.insertAdjacentHTML('beforeend', `<div class="mv-shw${S.find ? ' find' : ''}"><b>${S.find ? 'ממצא' : 'שיטה'}: ${esc(S.he)}</b><div>${esc(S.who)}</div>${ghosts.length && S.diff ? `<div class="mv-diff">מה השתנה (בכתום: הצורה הקודמת): ${esc(S.diff)}</div>` : ''}<small>${esc(S.src)}</small></div>`);
     hint.textContent = S.find ? 'ממצא, לא צורה מחייבת · גרור לסיבוב' : 'גרור לסיבוב · גע בשיטה השנייה כדי להשוות';
   }
   function setMode(m) {
-    if (mode === 'shitot' && m !== 'shitot' && sh) shita(0);
+    if (mode === 'shitot' && m !== 'shitot' && sh) { mode = m; shita(0); }
     mode = m; card.hidden = true;
     if (m === 'shitot') { for (const P of parts) { P.offWant = 0; P.placed = true; P.lab.hidden = true; P.dot.hidden = true; } want.dist = home.dist; tWant.set(...V.look); drawTop(); shita(sh); return; }
     for (const P of parts) { const moves = P.p.ex.some((x) => x !== 0); P.offWant = m === 'apart' && moves ? 1 : 0; P.placed = m !== 'apart' || !moves; P.lab.hidden = m !== 'apart' || !moves; P.dot.hidden = m === 'apart'; }

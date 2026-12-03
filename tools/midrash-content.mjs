@@ -33,7 +33,7 @@ export const MIN = { items: 8, questions: 8, unit: 4 };
 export const ROUND = { shemot: 10, mapa: 10, seder: 1, shearim: 9, midot: 10 };      // §10; a game counts for a level with ≥ unit playable things
 
 export function load(dir = SRC) {
-  const files = fs.readdirSync(dir).filter((f) => /^tochen-(sevev-\d+|menachot-avoda)\.json$/.test(f)).sort();
+  const files = fs.readdirSync(dir).filter((f) => /^tochen-(sevev-\d+|menachot-avoda|hashlama-gal3)\.json$/.test(f)).sort();
   const groups = {}, items = [], questions = [];
   for (const f of files) {
     const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));

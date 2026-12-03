@@ -50,8 +50,11 @@ export function run(root, o = {}) {
     scr.querySelector('.mt-top').appendChild(btn('mb-x', '✕', () => finish(true), { label: 'יציאה' }));
     const cl = scr.querySelector('.mt-clues');
     for (const id of c.c) {
-      const [p, , t, src] = T.CLUE[id], kd = KIND_OF[p] || 'x';
-      const b = el('button', 'mt-clue k-' + kd, `${ico(kd)}<span>${esc(t)}</span>`, { type: 'button' });
+      const [p, , t, src, item] = T.CLUE[id], kd = KIND_OF[p] || 'x';
+      // review gal3 r1 (Gemini): in an early practice, a clue that stands on a group the child has not learned yet says so, and its
+      // source is open from the start (Duolingo's "new word" tag), so a child who did not know it is never tricked
+      const adv = !!(item && o.advanced && o.advanced(item));
+      const b = el('button', 'mt-clue k-' + kd + (adv ? ' adv src' : ''), `${ico(kd)}<span>${esc(t)}${adv ? '<em class="mt-adv">חומר מתקדם</em>' : ''}</span>${adv ? `<small>${esc(src)}</small>` : ''}`, { type: 'button' });
       b.addEventListener('click', () => { b.classList.toggle('src'); b.querySelector('small') ? b.querySelector('small').remove() : b.insertAdjacentHTML('beforeend', `<small>${esc(src)}</small>`); sfx('ui'); });
       cl.appendChild(b);
     }
@@ -148,6 +151,7 @@ export const TIK_CSS = `
 .mt-psrc{margin:0 0 8px;font-size:12px;color:#7A5A30}.mt-pst{position:absolute;top:8px;inset-inline-end:12px;font-size:20px;font-weight:900;color:#2E8A3A;border:4px solid #2E8A3A;border-radius:8px;padding:0 10px;transform:rotate(-10deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
 .mt-pgo{min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mt-clue small{display:block;font-weight:600;font-size:11px;color:#7A5A30;margin-top:3px}
+.mt-adv{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:9px;background:#5B3FA0;color:#fff;font-style:normal;font-size:11px;font-weight:900;vertical-align:middle}
 .mt-card{display:flex;flex-direction:column;gap:8px;min-height:0}
 .mt-paper{background:linear-gradient(#FFFDF4,#F4EAD0);border-radius:12px;padding:14px;box-shadow:0 4px 0 #C9B48A,0 8px 18px #0003}
 .mt-sent{font-size:18px;font-weight:700;line-height:2.4}

@@ -110,7 +110,7 @@ export function run(root, o = {}) {
         left = left.filter((k) => T.fits(k, id) !== false);
         return `<li><b>${esc(t)}</b> <small>(${esc(src)})</small>${out.length ? `<span class="no">הראיה שוללת: ${esc(out.join(', '))}</span>` : '<span class="no">לא שוללת עוד</span>'}<span class="yes">נשאר אפשרי: ${esc(left.join(', '))}</span></li>`;
       });
-      const box = el('div', 'mt-proof', `<div class="mt-pcard"><div class="mt-pst">פוענח</div><h3>${esc(c.a)}${c.firstOk ? ' · בניסיון ראשון!' : ''}</h3><ul>${why.join('')}</ul><p class="mt-psrc">הכרטיס המלא: ${esc(SP.srcOf(c.a))}</p></div>`);
+      const box = el('div', 'mt-proof', `<div class="mt-pcard"><div class="mt-pst">פוענח</div><h3>${esc(c.a)}${c.firstOk ? ' · בניסיון ראשון!' : ''}</h3><ul>${why.join('')}</ul>${SP.more && SP.more[c.a] ? `<p class="mt-pmore"><b>עוד על ${esc(c.a)}:</b> ${esc(SP.more[c.a])}</p>` : ''}<p class="mt-psrc">הכרטיס המלא: ${esc(SP.srcOf(c.a))}</p></div>`);
       scr.appendChild(box);
       await new Promise((r) => box.querySelector('.mt-pcard').appendChild(btn('mt-pgo', 'המשך', () => { box.remove(); r(); }, { sfx })));
       drawCard(); scr.querySelector('.mt-prog').innerHTML = cards.map((x, j) => `<i class="${x.solved ? (x.firstOk ? 'ok' : 'late') : j === i ? 'now' : ''}"></i>`).join('');
@@ -151,7 +151,7 @@ export const TIK_CSS = `
 .mt-psrc{margin:0 0 8px;font-size:12px;color:#7A5A30}.mt-pst{position:absolute;top:8px;inset-inline-end:12px;font-size:20px;font-weight:900;color:#2E8A3A;border:4px solid #2E8A3A;border-radius:8px;padding:0 10px;transform:rotate(-10deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
 .mt-pgo{min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mt-clue small{display:block;font-weight:600;font-size:11px;color:#7A5A30;margin-top:3px}
-.mt-adv{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:9px;background:#5B3FA0;color:#fff;font-style:normal;font-size:11px;font-weight:900;vertical-align:middle}
+.mt-pmore{margin:6px 0 0;font-size:13px;color:#2E2014;background:#FFF3C8;border-radius:8px;padding:5px 8px}.mt-adv{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:9px;background:#5B3FA0;color:#fff;font-style:normal;font-size:11px;font-weight:900;vertical-align:middle}
 .mt-card{display:flex;flex-direction:column;gap:8px;min-height:0}
 .mt-paper{background:linear-gradient(#FFFDF4,#F4EAD0);border-radius:12px;padding:14px;box-shadow:0 4px 0 #C9B48A,0 8px 18px #0003}
 .mt-sent{font-size:18px;font-weight:700;line-height:2.4}

@@ -32,7 +32,9 @@ test('קרבן (wave 3): group 6 joins — the card asks how the blood is given,
   assert.ok(TK.SPEC.slots.includes('dam'));
   assert.equal(TK.card('חטאת').find((b) => b.slot === 'dam').right, 'בארבע מתנות על ארבע הקרנות');
   assert.equal(TK.card('עולה').find((b) => b.slot === 'dam').right, 'בשתי מתנות שהן ארבע');
-  assert.ok(TK.SCENES.some((s) => s.a === 'חטאת' && s.c.includes('karet')), 'a חטאת scene says when it is brought');
+  // review gal3 r2: "שוגג שיש בו כרת" and "above the line" belong to the חטאת alone, so they are taught after the case, not as clues
+  assert.match(TK.SPEC.more['חטאת'], /כרת/); assert.match(TK.SPEC.more['חטאת'], /מעל חוט הסיקרא/);
+  assert.ok(!TK.SCENES.some((s) => s.c.includes('karet') || s.c.includes('up')));
 });
 test('groups 3, 6 and 8 are in the pool, every level open', () => {
   for (const g of [3, 6, 8]) for (let l = 1; l <= 4; l++) assert.ok(CONTENT.levels[`${g}-${l}`].open, `${g}-${l}`);

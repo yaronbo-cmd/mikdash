@@ -1,6 +1,6 @@
 // phase "endless" (build 148, spec gal-3 §6.2): the endless modes of shir ("לילה של שירה", 23.12.2026) and regel (24.12.2026), each
 // four runs the same day: רגיל, טוב, מושלם (each pays the delta over the day's dayPaid), then מושלם again (pays nothing: the dayPaid
-// rule of wave 1 §2.1). The target of a new child (rank ארד) is ENDLESS_TARGETS[game][0]: shir 240 tiles, regel 850 m; the bars are
+// rule of wave 1 §2.1). The target of a new child (rank ארד) is ENDLESS_TARGETS[game][0]: shir 240 tiles, regel 1400 m (build 148 r1); the bars are
 // 60% / 100% / 130%. shir: the bot hits the first N tiles, then stops (the strings break); regel: the bot runs to M metres, then
 // stops acting (the first obstacle ends the run).
 const G = require('./p148-integ-games.cjs'), L = require('./p148-integ-lib.cjs');
@@ -9,7 +9,7 @@ module.exports = async (o) => {
   await G.hooks(o);
   const plan = {
     shir: { day: L.dayAt(2026, 12, 23), runs: [['ok', { notes: 160 }], ['good', { notes: 250 }], ['perfect', { notes: 322 }], ['perfect', { notes: 330 }]] },
-    regel: { day: L.dayAt(2026, 12, 24), runs: [['ok', { metres: 600, fast: 5 }], ['good', { metres: 900, fast: 5 }], ['perfect', { metres: 1180, fast: 5 }], ['perfect', { metres: 1220, fast: 5 }]] },
+    regel: { day: L.dayAt(2026, 12, 24), runs: [['ok', { metres: 1000, fast: 5 }], ['good', { metres: 1480, fast: 5 }], ['perfect', { metres: 1950, fast: 5 }], ['perfect', { metres: 2010, fast: 5 }]] },
   };
   for (const game of ['shir', 'regel']) {
     const P = plan[game];

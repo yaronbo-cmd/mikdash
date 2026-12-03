@@ -8,7 +8,8 @@
 // the same rhythm; the last A = the first, closing on the tonic from a neighbour). Then the tiles: doubles, holds, fast pairs,
 // pedal holds and sixteenths by the group (§2.8), the lane of every tile by §2.6 (a note less than a beat after the one before goes
 // to the other hand; else the lane by the pitch's quarter of the song's range), checked against the fairness rules at the tempo of
-// verse 3 with s = 0.25 (the fastest the calibration may pick), then var3 (§2.12.א: up to 25% of the quarters split into two eighths).
+// verse 3 with s = 0.25 (the fastest the calibration may pick), then verse 3's written variation (§2.13.2: 10%–25% of the quarters split into two eighths, stored as the full list v3), and
+// at the end the endless difficulty K of each 8-bar window (§2.13.3).
 // A draft that fails a check (musical §2.12.ב, fairness §2.6, density §2.8, the pattern's signature against the level before §2.12.ה)
 // is drawn again with the next seed. Every song keeps the seed it was drawn with and edited:false (nothing was fixed by hand).
 import fs from 'fs';
@@ -216,33 +217,45 @@ export function compose(row, seed) {
     t.lane = lane; placed.push(t); if (!t.harm) prev = t;
   }
   const notes = placed.map((t) => { const a = [t.s16, t.lane, t.midi, t.hold16]; if (t.flags) a.push(t.flags); return a; });
-  // var3: up to 25% of the notes, quarters that split into two eighths (the same pitch, or a step toward the next note)
+  // var3 (§2.12.א, §2.13.2): 10%–25% of the notes, quarters REPLACED by two eighths — the first at the same time and pitch, the
+  // second half a beat later at the same pitch or a passing tone at most 2 semitones toward the next note. The result is stored
+  // expanded, as the full note list of verse 3 (song.v3).
   const var3 = [];
   {
-    const cap = Math.floor(notes.length * 0.25), want = Math.min(cap, Math.round(notes.length * 0.18));
+    const N = notes.length, cap = Math.floor(N * 0.25), want = Math.max(Math.ceil(N * 0.10), Math.min(cap, Math.round(N * 0.18)));
     const solo = (i) => !notes.some((x, j) => j !== i && x[0] === notes[i][0]);
-    const cand = [];
-    for (let i = 0; i < notes.length - 1; i++) {
+    const stepped = [], rest = [];
+    for (let i = 0; i < N - 1; i++) {
       const x = notes[i], nx = notes.find((y) => y[0] > x[0]);
       if (!nx || nx[0] - x[0] !== 4 || x[3] || x[4] || !solo(i)) continue;
-      cand.push(i);
+      (nx[2] !== x[2] ? stepped : rest).push(i);
     }
-    const step = Math.max(1, Math.floor(cand.length / Math.max(1, want)));
-    for (let c = 0; c < cand.length && var3.length < want; c += step) {
-      const i = cand[c], x = notes[i], nx = notes.find((y) => y[0] > x[0]);
-      const m2 = nx[2] === x[2] ? x[2] : degMidi(mode, root, degOf(mode, root, x[2]) + (nx[2] > x[2] ? 1 : -1));
+    const spread = (arr) => { const st = Math.max(1, Math.floor(arr.length / Math.max(1, want))), a = []; for (let c = 0; c < arr.length; c += st) a.push(arr[c]); for (const i of arr) if (!a.includes(i)) a.push(i); return a; };
+    for (const i of [...spread(stepped), ...spread(rest)]) {
+      if (var3.length >= want) break;
+      const x = notes[i], nx = notes.find((y) => y[0] > x[0]);
+      let m2 = nx[2] === x[2] ? x[2] : degMidi(mode, root, degOf(mode, root, x[2]) + (nx[2] > x[2] ? 1 : -1));
+      if (Math.abs(m2 - x[2]) > 2 || Math.sign(m2 - x[2]) !== Math.sign(nx[2] - x[2]) && m2 !== x[2]) m2 = x[2];
       for (const l2 of [x[1] < 2 ? 2 : 1, x[1] < 2 ? 3 : 0, x[1] ^ 1]) {
-        const trial = { ...base(), var3: [...var3, [i, l2, m2]] };
+        const trial = { ...base(), v3: expandV3(notes, [...var3, [i, l2, m2]]) };
         if (!fairness(buildChart(trial, { s: 0.25 })).length) { var3.push([i, l2, m2]); break; }
       }
     }
+    var3.sort((a, b) => a[0] - b[0]);
   }
   function base() { return { id: n, bpm, bars, ta, mode, root, notes, chords: compact(chords) }; }
   const song = {
-    id: n, name, ...(ref ? { ref } : {}), mode, root, bpm, bars, ta, notes, chords: compact(chords), var3,
+    id: n, name, ...(ref ? { ref } : {}), mode, root, bpm, bars, ta, notes, chords: compact(chords), var3, v3: expandV3(notes, var3),
     drum: k.maqsum ? 'maqsum' : g <= 2 ? 'calm' : 'beat', ...(k.chalil ? { chalil: true } : {}), seed, edited: false,
   };
   return song;
+}
+/** verse 3 in full: every note of verse 1, and for each split [i, lane2, midi2] its second eighth (s16 + 2, flag 'v'); the first
+ *  eighth is note i itself (same time, lane and pitch, no hold). */
+export function expandV3(notes, var3) {
+  const out = notes.map((x) => x.slice());
+  for (const [i, l2, m2] of var3) out.push([notes[i][0] + 2, l2, m2, 0, 'v']);
+  return out.sort((a, b) => a[0] - b[0]);   // (stable: a second eighth never shares a time, the next note is a quarter later)
 }
 function degOf(mode, root, midi) { for (let d = -7; d <= 14; d++) if (degMidi(mode, root, d) === midi) return d; return 0; }
 const compact = (ch) => ch.filter((c, i) => i === 0 || c[1] !== ch[i - 1][1]);
@@ -254,7 +267,8 @@ export function checks(song, prevSig) {
   const thin = dn.avg < avgCap * 0.7;
   const groupOk = (g === 1 ? !song.notes.some((x) => x[3] || x[4]) : true) && (g >= 2 ? song.notes.some((x) => x[3]) : true) && (g >= 3 ? song.notes.some((x) => (x[4] || '').includes('d')) : true) && (g >= 4 ? song.notes.some((x) => (x[4] || '').includes('t')) : true);
   const sigOk = !prevSig || differs(sig, prevSig);
-  return { ok: mus.ok && !fair.length && !tooDense && !thin && holdsInside(song) && groupOk && sigOk, mus, fair: fair.length, dn, sig, tooDense, thin, groupOk, sigOk };
+  const split = (song.v3 || []).filter((x) => x[4] === 'v').length / song.notes.length, v3ok = split >= 0.10 - 1e-9 && split <= 0.25 + 1e-9;
+  return { ok: mus.ok && !fair.length && !tooDense && !thin && holdsInside(song) && groupOk && sigOk && v3ok, mus, fair: fair.length, dn, sig, tooDense, thin, groupOk, sigOk, v3ok, split };
 }
 
 export function composeAll(log = console.log) {
@@ -272,8 +286,23 @@ export function composeAll(log = console.log) {
     if (s.id >= 9) { let best = null; for (let w = 1; w + 7 <= s.bars; w++) { const d = density(s, s.bpm, w * 16, (w + 8) * 16).avg; if (!best || d > best[1] + 1e-9) best = [w, +d.toFixed(3)]; } s.dense = best; }
     out.push(s); prevSig = c.sig;
     const f = (x) => x.toFixed(2);
-    log(`${String(s.id).padStart(2)} ${s.name.padEnd(28)} seed ${s.seed} (${tries} drafts) tiles ${s.notes.length} var3 ${s.var3.length}  dens ${f(c.dn.avg)}/${c.dn.max}  motif×${c.mus.motif} steps ${(c.mus.steps * 100).toFixed(0)}% range ${c.mus.range}  sig j ${f(c.sig.jump)} a ${f(c.sig.alt)} h ${f(c.sig.hold)} d ${f(c.sig.dbl)}${s.dense ? `  dense bar ${s.dense[0]} ${s.dense[1]}` : ''}`);
+    log(`${String(s.id).padStart(2)} ${s.name.padEnd(28)} seed ${s.seed} (${tries} drafts) tiles ${s.notes.length} split ${s.var3.length} (${(c.split * 100).toFixed(0)}%)  dens ${f(c.dn.avg)}/${c.dn.max}  motif×${c.mus.motif} steps ${(c.mus.steps * 100).toFixed(0)}% range ${c.mus.range}  sig j ${f(c.sig.jump)} a ${f(c.sig.alt)} h ${f(c.sig.hold)} d ${f(c.sig.dbl)}${s.dense ? `  dense bar ${s.dense[0]} ${s.dense[1]}` : ''}`);
   }
+  // §2.13.3: the endless difficulty K of every 8-bar window it may play (first 8 bars of songs 1–20 → k1; the dense window of 9–24 →
+  // dense[2]). K = 0.4·dens/dmax + 0.15·(jumps + hand switches + holds + doubles), dmax the densest of all these windows.
+  const win = (S, w) => ({ ...S, bars: 8, notes: S.notes.filter((x) => x[0] >= w * 16 && x[0] < (w + 8) * 16).map((x) => { const y = x.slice(); y[0] -= (w - 1) * 16; if (x[0] + (x[3] || 0) >= (w + 8) * 16) y[3] = 0; return y; }) });
+  const sigs = [];
+  for (const S of out) {
+    if (S.id <= 20) sigs.push([S, 'k1', signature(win(S, 1))]);
+    if (S.dense) sigs.push([S, 'dense', signature(win(S, S.dense[0]))]);
+  }
+  const dmax = Math.max(...sigs.map((x) => x[2].dens));
+  for (const [S, key, g] of sigs) {
+    const K = +(0.4 * (g.dens / dmax) + 0.15 * (g.jump + g.alt + g.hold + g.dbl)).toFixed(4);
+    if (key === 'k1') S.k1 = K; else S.dense = [S.dense[0], S.dense[1], K];
+  }
+  log(`K (dmax ${dmax.toFixed(3)}): first 8 bars ${out.filter((S) => S.k1 != null).map((S) => `${S.id}:${S.k1.toFixed(3)}`).join(' ')}`);
+  log(`K dense windows ${out.filter((S) => S.dense).map((S) => `${S.id}:${S.dense[2].toFixed(3)}`).join(' ')}`);
   return out;
 }
 
@@ -281,17 +310,19 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const songs = composeAll();
   if (process.argv.includes('--write') && songs.length === 24) {
     const rows = songs.map((s) => {
-      const { notes, var3, chords, ...head } = s;
-      return `  { ${Object.entries(head).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ')},\n    chords: ${JSON.stringify(chords)},\n    var3: ${JSON.stringify(var3)},\n    notes: ${JSON.stringify(notes)} },`;
+      const { notes, var3, v3, chords, ...head } = s;
+      return `  { ${Object.entries(head).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ')},\n    chords: ${JSON.stringify(chords)},\n    notes: ${JSON.stringify(notes)},\n    v3: ${JSON.stringify(v3)} },`;
     });
     const src = `/* ── u148 ── shir/songs.js — the 24 original songs of "שיר הלויים" as frozen note data (spec gal-3 §2.6, §2.7). No audio file, no
  * recording, no one else's tune: every melody was drafted for this game by tools/p148-shir-compose.mjs (a seeded walk in the game's
  * modes, the form A A' B A) and is kept here as data; the game never composes. edited:false = the draft as the tool made it.
- * A song: { id, name, ref?, mode, root (MIDI), bpm, bars, ta (s), drum, chalil?, seed, edited, dense?, chords:[[bar, degree]],
- *   var3:[[i, lane2, midi2]] (verse 3: note i splits into two eighths, the second in lane2 at midi2, §2.12.א),
- *   notes:[[s16, lane, midi, hold16, flags?]] } — s16 in sixteenths from the verse's start (bar 0 is the accompaniment bar), lane 0–3
- * left to right, hold16 in sixteenths (0 = a single tile), flags 'd' a double, 't' a fast pair in one hand.
- * dense (songs 9–24) = [the first bar, tiles a second] of the song's densest 8-bar window (the endless night from segment 20, §2.12.ו).
+ * A song: { id, name, ref?, mode, root (MIDI), bpm, bars, ta (s), drum, chalil?, seed, edited, k1?, dense?, chords:[[bar, degree]],
+ *   notes:[[s16, lane, midi, hold16, flags?]], v3:[…same rows…] } — s16 in sixteenths from the verse's start (bar 0 is the
+ * accompaniment bar), lane 0–3 left to right, hold16 in sixteenths (0 = a single tile), flags 'd' a double, 't' a fast pair in one
+ * hand, 'v' the second eighth of a split quarter. notes = verses 1–2; v3 = the full note list of verse 3 after the written
+ * variation (§2.13.2: 10%–25% of the quarters replaced by two eighths, the second at the same pitch or a passing tone ≤ 2 semitones).
+ * k1 (songs 1–20) = the endless difficulty K of the first 8 bars; dense (songs 9–24) = [the first bar, tiles a second, K] of the
+ * song's densest 8-bar window (§2.13.3: K = 0.4·density/max + 0.15·(jumps + hand switches + holds + doubles)).
  * Names: a "song of the day" is shown by its day and psalm number only (§0: no word of the psalm). Regenerate: node tools/p148-shir-compose.mjs --write */
 export const SONGS = [
 ${rows.join('\n')}

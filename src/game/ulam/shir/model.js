@@ -26,19 +26,16 @@ export const groupOf = (n) => Math.max(1, Math.min(6, Math.ceil(n / 4)));
 export const GROUP_DENSITY = [null, [1.4, 2.0], [2.0, 3.0], [2.5, 3.6], [3.0, 4.5], [3.4, 5.0], [3.8, 5.6]];
 /** §2.6 the fairness gaps (seconds, at the tempo of the verse) */
 export const FAIR = { lane: 0.180, hand: 0.130, trill: 0.110, holdAfter: 0.150, trillDouble: 0.200, firstS16: 16 };
-export const ENDLESS = { bars: 8, f0: 1, df: 0.04, fMax: 1.8, taMin: 0.85, L: 3, fromSongs: 20, denseFrom: 9 };
+export const ENDLESS = { bars: 8, f0: 1, df: 0.04, fMax: 1.8, taMin: 0.85, L: 3, fromSongs: 20, denseFrom: 9, quadDrop: 0.05 };
 
 const r6 = (x) => Math.round(x * 1e6) / 1e6;
 
 /* ───────────────────────── the chart ───────────────────────── */
-/** the notes of a verse: the song's notes, and in verse 3 its written variation (§2.12.א: var3 = [[i, lane2, midi2]] — note i, a
- *  quarter, splits into two eighths: the first keeps the note, the second is (lane2, midi2) an eighth later) */
+/** the notes of a verse: verses 1–2 play song.notes; verse 3 plays song.v3, the full note list after the written variation (§2.13.2:
+ *  10%–25% of the quarters replaced by two eighths, the second flagged 'v'). src = the row's index in its list. */
 export function verseNotes(song, k) {
-  const out = song.notes.map((n, i) => ({ s16: n[0], lane: n[1], midi: n[2], hold16: n[3] || 0, flags: n[4] || '', src: i }));
-  if (k !== 3 || !song.var3 || !song.var3.length) return out;
-  for (const [i, lane2, midi2] of song.var3) out.push({ s16: song.notes[i][0] + 2, lane: lane2, midi: midi2, hold16: 0, flags: 'v', src: i });
-  out.sort((a, b) => a.s16 - b.s16 || a.lane - b.lane);
-  return out;
+  const rows = k === 3 && song.v3 && song.v3.length ? song.v3 : song.notes;
+  return rows.map((n, i) => ({ s16: n[0], lane: n[1], midi: n[2], hold16: n[3] || 0, flags: n[4] || '', src: i }));
 }
 /** §2.7: a run = the song three times without a stop. Verse k plays at bpm·(1 + (k−1)s); bar 0 of every verse is the accompaniment
  *  bar (the first verse's opening bar and the bar between verses); the melody is in bars 1…bars. */
@@ -65,19 +62,34 @@ export function chordAt(song, bar) {
   return d;
 }
 
-/* ───────────────────────── the endless night (§2.8, §2.12.ו) ───────────────────────── */
-/** the order of the segments: 0–19 the songs 1–20 shuffled by the day's seed (Fisher–Yates on mulberry32); from 20 on the densest
- *  8-bar windows of songs 9–24 (stored in songs.js, song.dense = [bar, tiles a second]) by rising density, then the three densest
- *  again and again */
+/* ───────────────────────── the endless night (§2.8, §2.12.ו, §2.13.3) ───────────────────────── */
+/** the order of the segments (§2.13.3, §2.13.8): 0–19 the first 8 bars of songs 1–20 by rising K (song.k1), the day's seed
+ *  shuffling only inside each run of 4 (Fisher–Yates on mulberry32; a draw dropping K by more than 0.05 is redrawn); from 20 on the densest 8-bar windows of songs 9–24 (song.dense =
+ *  [bar, tiles a second, K]) by rising K, starting at the first whose K ≥ K of segment 19, then the 3 hardest in rising K, again and
+ *  again (none ≥ K(19): straight to that cycle). */
 export function endlessOrder(seed, n, songs) {
-  const R = rng(seed >>> 0), ids = [];
+  const R = rng(seed >>> 0), K1 = (id) => (songs[id - 1] && songs[id - 1].k1) || 0, ids = [];
   for (let i = 1; i <= ENDLESS.fromSongs; i++) ids.push(i);
-  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-  const dense = songs.filter((x) => x.id >= ENDLESS.denseFrom && x.dense).slice().sort((a, b) => a.dense[1] - b.dense[1] || a.id - b.id);
+  ids.sort((a, b) => K1(a) - K1(b) || a - b);
+  for (let q = 0; q < ids.length; q += 4) {
+    const sorted = ids.slice(q, q + 4);
+    for (let tries = 0; ; tries++) {
+      const p = sorted.slice();
+      for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+      // a shuffle whose K drops by more than ENDLESS.quadDrop from one segment to the next is drawn again (after 32, the sorted run)
+      const ok = p.every((id, i) => i === 0 || K1(p[i - 1]) - K1(id) <= ENDLESS.quadDrop + 1e-12);
+      if (ok || tries >= 32) { ids.splice(q, p.length, ...(ok ? p : sorted)); break; }
+    }
+  }
+  const dense = songs.filter((x) => x.id >= ENDLESS.denseFrom && x.dense).slice().sort((a, b) => a.dense[2] - b.dense[2] || a.id - b.id);
+  const k19 = K1(ids[ids.length - 1]);
+  let from = dense.findIndex((d) => d.dense[2] >= k19 - 1e-12);
+  if (from < 0) from = dense.length;
+  const run = dense.slice(from), cyc = dense.slice(-3);
   const out = [];
   for (let i = 0; i < n; i++) {
-    if (i < ids.length) out.push({ song: ids[i], from: 1 });
-    else { const j = i - ids.length, d = j < dense.length ? dense[j] : dense[dense.length - 3 + ((j - dense.length) % 3)]; out.push({ song: d.id, from: d.dense[0] }); }
+    if (i < ids.length) out.push({ song: ids[i], from: 1, K: K1(ids[i]) });
+    else { const j = i - ids.length, d = j < run.length ? run[j] : cyc[(j - run.length) % cyc.length]; out.push({ song: d.id, from: d.dense[0], K: d.dense[2] }); }
   }
   return out;
 }
@@ -267,14 +279,16 @@ export function lanesFor(W, H, safeL = 0, safeR = 0) {
   const pad = Math.max(72, 0.22 * H), yHit = H - pad;
   return { W, H, w, gap, x, pad, yHit, yTop: 48, padH: pad - 8, mid: [x[1] + w, x[2]] };
 }
-/** a touch → a lane (§2.12.ז.4): the lane whose centre is nearest (a tie: the lower number); more than 40 px from that lane's edge
- *  (or above y 48) is no tap at all (−1) */
+/** a touch → a lane (§2.13.1): a touch inside a lane's rectangle always counts; outside, it counts when its horizontal distance to
+ *  the nearest rectangle is ≤ 40 px. The lane is the one whose centre is nearest (a tie: the lower number). Above y 48: no tap (−1). */
 export function laneAt(Lo, x, y) {
   if (y < Lo.yTop) return -1;
-  let best = -1, bd = Infinity;
+  let edge = Infinity;
+  for (let i = 0; i < 4; i++) edge = Math.min(edge, x < Lo.x[i] ? Lo.x[i] - x : x > Lo.x[i] + Lo.w ? x - Lo.x[i] - Lo.w : 0);
+  if (edge > 40) return -1;
+  let best = 0, bd = Infinity;
   for (let i = 0; i < 4; i++) { const d = Math.abs(x - (Lo.x[i] + Lo.w / 2)); if (d < bd - 1e-9) { bd = d; best = i; } }
-  const edge = x < Lo.x[best] ? Lo.x[best] - x : x > Lo.x[best] + Lo.w ? x - Lo.x[best] - Lo.w : 0;
-  return edge > 40 ? -1 : best;
+  return best;
 }
 
 /* ───────────────────────── the calibration (§2.5) ───────────────────────── */
@@ -296,9 +310,9 @@ export function calibrate(beats, taps) {
   return { ok: true, D, ms: Math.round(D * 1000), spread };
 }
 export function median(a) { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
-/** the correction D (seconds): the calibration's when there is one, else the output latency (§2.5: one correction, never both) */
+/** the correction D (seconds): the calibration's when there is one (kept in −50…350 ms, the range it is accepted in, §2.13.7), else the output latency (§2.5: one correction, never both) */
 export function delayOf(prefs, ctx) {
-  if (prefs && prefs.shirCal && Number.isFinite(+prefs.shirOffset)) return +prefs.shirOffset / 1000;
+  if (prefs && prefs.shirCal && Number.isFinite(+prefs.shirOffset)) return Math.max(-50, Math.min(350, Math.round(+prefs.shirOffset))) / 1000;
   const o = ctx && ctx.outputLatency, b = ctx && ctx.baseLatency;
   return o > 0 ? o : b > 0 ? b : 0;
 }

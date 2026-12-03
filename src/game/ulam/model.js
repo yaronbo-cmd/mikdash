@@ -26,13 +26,14 @@ export const ATARA_AT = 1000;
 /** the four games of build 142, in the hall's fixed order, and the crowns that open each (the road's table) */
 // ── u143 ── wave 2 (docs/specs/mischakei-beinayim-gal-2-he.md §1.3): additions only — kela, migdal and daily join every table;
 // GAMES is also the order of the hall's cards (אתגר היום first)
-export const GAMES = Object.freeze(['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira']);
-export const GAME_HE = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום' });
-export const OPEN_AT = Object.freeze({ otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0 });
+// ── u148 ── wave 3 (docs/specs/mischakei-beinayim-gal-3-he.md §1.3): shir, regel, shayara join every table, in the order of opening
+export const GAMES = Object.freeze(['daily', 'otzar', 'kela', 'gazit', 'chevel', 'shir', 'migdal', 'regel', 'shayara', 'chafira']);
+export const GAME_HE = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' });
+export const OPEN_AT = Object.freeze({ otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0, shir: 400, regel: 500, shayara: 600 });
 /** the games that give a pick on a perfect (the "three other games" of §2.2; ── u143 ── + kela, migdal, daily) */
-export const PICK_GAMES = Object.freeze(['otzar', 'gazit', 'chevel', 'kela', 'migdal', 'daily']);
+export const PICK_GAMES = Object.freeze(['otzar', 'gazit', 'chevel', 'kela', 'migdal', 'daily', 'shir', 'regel', 'shayara']);
 /** each game's fixed prizes (§2.2): at 250 its pin, 500 its card's frame, 750 its colour for the work garment, 1,000 its title */
-export const GAME_TITLE = Object.freeze({ gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד' });
+export const GAME_TITLE = Object.freeze({ gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד', shir: 'משורר על הדוכן', regel: 'רץ כצבי', shayara: 'ראש השיירה' });
 export const GAME_PRIZES = Object.freeze([
   { at: 250, kind: 'pin', he: 'סיכה' }, { at: 500, kind: 'frame', he: 'מסגרת לכרטיס' },
   { at: 750, kind: 'color', he: 'צבע לבגד העבודה' }, { at: 1000, kind: 'title', he: 'תואר' },
@@ -45,9 +46,9 @@ export const ROAD = Object.freeze([
   { at: 100, kind: 'game', game: 'chevel', he: 'נפתח: חבל המידה' },
   { at: 200, kind: 'game', game: 'chafira', he: 'נפתח: החפירה' },
   { at: 300, kind: 'points', n: 500, he: '500 נקודות', also: 'migdal', alsoHe: 'נפתח: מגדל הנדבכים' },   // ── u143 ── the same prize, an extra label (§1.1)
-  { at: 400, kind: 'pick', n: 1, he: 'מכוש' },
-  { at: 500, kind: 'item', item: 'ulam-card-1', he: 'קלף אוסף' },
-  { at: 600, kind: 'points', n: 500, he: '500 נקודות' },
+  { at: 400, kind: 'pick', n: 1, he: 'מכוש', also: 'shir', alsoHe: 'נפתח: שיר הלויים' },   // ── u148 ── §1.1
+  { at: 500, kind: 'item', item: 'ulam-card-1', he: 'קלף אוסף', also: 'regel', alsoHe: 'נפתח: עולה הרגל' },
+  { at: 600, kind: 'points', n: 500, he: '500 נקודות', also: 'shayara', alsoHe: 'נפתח: שיירת הגמלים' },
   { at: 700, kind: 'pick', n: 1, he: 'מכוש' },
   { at: 800, kind: 'item', item: 'ulam-symbol-1', he: 'סמל' },
   { at: 900, kind: 'points', n: 500, he: '500 נקודות' },
@@ -64,7 +65,15 @@ export const ROAD = Object.freeze([
   { at: 2000, kind: 'item', item: 'ulam-symbol-3', he: 'סמל' },
 ].map((r) => Object.freeze(r)));
 /** the endless mode's daily target by rank (§4.2) */
-export const ENDLESS_TARGET = Object.freeze([15, 25, 35, 45, 60]);
+/** ── u148 ── §1.3: one table per endless game (by rank). shir (notes) and regel (metres) are from the calibration
+ *  (tools/p148-shir-calibrate.mjs, tools/p148-regel-calibrate.mjs; their CAL blocks), copied here by hand. */
+export const ENDLESS_TARGETS = Object.freeze({
+  gazit: Object.freeze([15, 25, 35, 45, 60]),
+  shir: Object.freeze([240, 380, 530, 670, 860]),
+  regel: Object.freeze([850, 1350, 1850, 2400, 3050]),
+});
+/** the old name: gazit's table */
+export const ENDLESS_TARGET = ENDLESS_TARGETS.gazit;
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const nat = (v) => (Number.isFinite(+v) && +v > 0 ? Math.floor(+v) : 0);
@@ -84,6 +93,7 @@ export function fresh() {
     day: 0, paidToday: 0, streak: 0, crowns: {}, atara: {}, best: {}, paid: {}, endless: {}, road: { claimed: [] },
     picks: 0, picksDay: 0, owed: [], sites: {}, finds: [], ledger: [], bniya: { c: 0, picks: 0 },
     daily: { tries: {} }, scores: {}, seen: [],   // ── u143 ── §5
+    prefs: { shirOffset: 0, shirCal: false, regelButtons: false },   // ── u148 ── §5
   };
 }
 /** G.ulam made or mended (an old save has none: it opens as a fresh hall) → the ulam object */
@@ -94,7 +104,7 @@ export function norm(G) {
   for (const k of Object.keys(f)) {
     if (Array.isArray(f[k])) { if (!Array.isArray(u[k])) u[k] = []; }
     else if (isObj(f[k])) { if (!isObj(u[k])) u[k] = f[k]; }
-    else u[k] = nat(u[k]);
+    else if (k !== 'prefs') u[k] = nat(u[k]);
   }
   if (!Array.isArray(u.road.claimed)) u.road.claimed = [];
   u.paidToday = Math.min(DAY_MAX, u.paidToday); u.picksDay = Math.min(PICKS_DAY_MAX, u.picksDay);
@@ -104,7 +114,30 @@ export function norm(G) {
   if (!isObj(u.daily.tries)) u.daily.tries = {};
   u.seen = u.seen.filter((x) => typeof x === 'string');
   pruneDaily(u);
+  normPrefs(u);
   return u;
+}
+
+/* ── u148 ── §5: prefs — shirOffset an integer in −50…350 ms (§2.13 item 7), the two flags true/false; unknown keys dropped */
+export const SHIR_OFFSET_MIN = -50, SHIR_OFFSET_MAX = 350;
+export function clampShirOffset(v) {
+  const n = Math.round(+v);
+  return Number.isFinite(n) ? Math.max(SHIR_OFFSET_MIN, Math.min(SHIR_OFFSET_MAX, n)) : 0;
+}
+export function normPrefs(u) {
+  const p = isObj(u.prefs) ? u.prefs : {};
+  u.prefs = { shirOffset: clampShirOffset(p.shirOffset), shirCal: p.shirCal === true, regelButtons: p.regelButtons === true };
+  return u.prefs;
+}
+/** copy a run's r.stats.prefs into u.prefs: only the known keys, in range (index.js; also on a quit) → true when something changed */
+export function takePrefs(u, sp) {
+  if (!isObj(sp)) return false;
+  normPrefs(u);
+  const before = JSON.stringify(u.prefs);
+  if ('shirOffset' in sp && Number.isFinite(+sp.shirOffset)) u.prefs.shirOffset = clampShirOffset(sp.shirOffset);
+  if ('shirCal' in sp) u.prefs.shirCal = sp.shirCal === true;
+  if ('regelButtons' in sp) u.prefs.regelButtons = sp.regelButtons === true;
+  return JSON.stringify(u.prefs) !== before;
 }
 
 /* ── u143 ── אתגר היום (spec gal-2 §1.3, §4.3, §5) ── */
@@ -270,7 +303,7 @@ export function endlessSeed(u, game, now, rnd = Math.random) {
   if (paidPerfect || u.paidToday >= DAY_MAX) return { seed: 1 + Math.floor(rnd() * 2147483646), free: true };
   return { seed: daySeed(now), free: false };
 }
-export const endlessTarget = (u, game) => ENDLESS_TARGET[rankOf(u.crowns[game])];
+export const endlessTarget = (u, game) => (ENDLESS_TARGETS[game] || ENDLESS_TARGETS.gazit)[rankOf(u.crowns[game])];
 /** the red dot (§1.1): only on something available — a road prize not collected, a game just opened (its road prize), or gazit's
  *  daily target not yet reached (dayPaid below "טוב") */
 export function redDot(u, now, o = {}) {

@@ -15,7 +15,7 @@ let n = 0;
 test('(1) every day i = 0…400: three different games from G6 with OFF = [0, 2, 3], each step a task of its cell', () => {
   for (let i = 0; i <= 400; i++) {
     const key = T.addDays(T.EPOCH, i); assert.equal(T.dayIndex(key), i);
-    const st = T.tasksOf(key);
+    const st = T.tasks6(key);   // (build 148: the six-game formula holds for the archive before SWITCH3 — tasks6; tasksOf switches)
     assert.equal(new Set(st.map((s) => s.game)).size, 3, 'day ' + i);
     st.forEach((s, k) => {
       assert.equal(s.game, T.G6[(i + T.OFF[k]) % 6]);
@@ -25,12 +25,12 @@ test('(1) every day i = 0…400: three different games from G6 with OFF = [0, 2,
   }
   assert.equal(T.dayIndex(20261201), 0); assert.equal(T.dayIndex(20270101), 31); assert.equal(T.dayIndex(20270301), 90);
   // every game passes through every tier; six different game triples in six days (ג4)
-  const triples = new Set(); for (let i = 0; i < 6; i++) triples.add(T.tasksOf(T.addDays(T.EPOCH, i)).map((s) => s.game).join(','));
+  const triples = new Set(); for (let i = 0; i < 6; i++) triples.add(T.tasks6(T.addDays(T.EPOCH, i)).map((s) => s.game).join(','));
   assert.equal(triples.size, 6);
 });
 
 test('ג3: POOL — five different tasks in every cell; every 30-day window i…i+29 (i = 0…400): no task repeats in its 90, no two days alike', () => {
-  for (const g of T.G6) {
+  for (const g of T.G6) {   // (build 148: the six-game formula, tasks6)
     assert.equal(T.POOL[g].length, 3);
     for (let s = 0; s < 3; s++) {
       assert.equal(T.POOL[g][s].length, 5, `${g} ${s}`);
@@ -38,7 +38,7 @@ test('ג3: POOL — five different tasks in every cell; every 30-day window i…
       for (const [, q] of T.POOL[g][s]) assert.ok(['ok', 'good', 'perfect'].includes(q));
     }
   }
-  const days = []; for (let i = 0; i <= 430; i++) days.push(T.tasksOf(T.addDays(T.EPOCH, i)));
+  const days = []; for (let i = 0; i <= 430; i++) days.push(T.tasks6(T.addDays(T.EPOCH, i)));
   for (let i = 0; i <= 400; i++) {
     const seen = new Set(), trip = new Set();
     for (let d = i; d < i + 30; d++) {
@@ -162,21 +162,21 @@ test('(10) the share text: the date, the stars, a line a step (✓ and tries, or
   const G = G0(); G.name = 'יואב'; G.ulam.crowns.daily = 99;
   assert.ok(!txt.includes('יואב')); assert.ok(!/\d{3,}/.test(txt.replace('1.12.2026', '')));
   // the symbols of §4.4
-  assert.deepEqual({ ...T.ICON }, { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆' });
+  assert.deepEqual({ ...T.ICON }, { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', shir: '♫', regel: '➚', shayara: '∿' });   // (build 148: + the three, gal-3 §1.4)
   // the counts that never drop: days with ★★★ this week (Sunday…Saturday) and this month
   const best = { d20261201: 'perfect', d20261205: 'perfect', d20261206: 'perfect', d20261207: 'good', d20261130: 'perfect' };
   assert.deepEqual(D.countDays(best, 20261207), { week: 1, month: 3 });   // 7.12.2026 is a Monday: the week from Sunday 6.12
 });
 
 test('a game missing from the registry: its step becomes gazit\'s task of the same tier and index (§4.2)', () => {
-  const key = 20261203;   // i = 2: kela, migdal, otzar
+  const key = 20261202;   // i = 1 (before SWITCH3): chevel, chafira, migdal — build 148: was 20261203 (i = 2), now the first nine-game day
   const reg = { gazit: { run() {}, levels() {} }, chevel: { run() {}, levels() {} }, chafira: { run() {}, levels() {} }, otzar: { run() {}, levels() {} } };
   const st = D.stepsOf(key, reg);
   const full = T.tasksOf(key);
-  assert.deepEqual(full.map((s) => s.game), ['kela', 'migdal', 'otzar']);
-  assert.equal(st[0].game, 'gazit'); assert.equal(st[0].swapped, true); assert.deepEqual([st[0].level, st[0].need], [...T.POOL.gazit[0][0]]);
-  assert.equal(st[1].game, 'gazit'); assert.deepEqual([st[1].level, st[1].need], [...T.POOL.gazit[1][0]]);
-  assert.equal(st[2].game, 'otzar'); assert.equal(st[2].swapped, false);
+  assert.deepEqual(full.map((s) => s.game), ['chevel', 'chafira', 'migdal']);
+  assert.equal(st[0].game, 'chevel'); assert.equal(st[0].swapped, false);
+  assert.equal(st[1].game, 'chafira'); assert.equal(st[1].swapped, false);
+  assert.equal(st[2].game, 'gazit'); assert.equal(st[2].swapped, true); assert.deepEqual([st[2].level, st[2].need], [...T.POOL.gazit[2][0]]);
   assert.equal(D.keyOfLevel('d20261203'), 20261203); assert.equal(D.keyOfLevel('20261203'), null);
   assert.equal(D.levelLabel('chafira', 's3'), 'אתר 3'); assert.equal(D.levelLabel('otzar', 'otzar:forest:2'), 'יער 2'); assert.equal(D.levelLabel('gazit', 6), 'שלב 6');
 });

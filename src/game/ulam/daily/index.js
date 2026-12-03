@@ -14,12 +14,12 @@
  *        a step failed → 'fail'; a quit → quit:true (and tries unchanged). tries[step] + 1 on every run that is not a quit.
  * The games never know it is a challenge (only chafira: daily:true, §4.6). This module never touches points, crowns or the save.
  * ──────────────────────────────────────────────────────────────────────────── */
-import { tasksOf, archiveKeys, inArchive, dateHe, EPOCH } from './tasks.js';
+import { tasksOf, archiveKeys, inArchive, dateHe, EPOCH, ICON } from './tasks.js';
 import { dailyCard, dailyScreen, stepIntro, stepResult, noteDailyProgress } from './view.js';
 
 export const GRADES = ['fail', 'ok', 'good', 'perfect'];
 export const gi = (g) => Math.max(0, GRADES.indexOf(g));
-export const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים' };
+export const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' };   // ── u148 ──
 /** ── u143 review 2 ── the step's line is shown this long BEFORE the inner game (so it never covers the game's start card) */
 const INTRO_HOLD = 1500;
 export const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
@@ -61,7 +61,6 @@ export function outcome(st0, step, inner, need) {
 }
 /** the share text (copied from Wordle): the date, the stars, one line a step (✓ and its tries, or "·") — nothing else */
 export function shareText(key, steps, done, tries) {
-  const ICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆' };
   const lines = [`אתגר היום · ${dateHe(key, true)}`, '★'.repeat(done) + '☆'.repeat(3 - done)];
   steps.forEach((s, i) => lines.push(`${i + 1} ${ICON[s.game] || '·'} ${GAME_HE[s.game] || s.game} ${i < done ? `✓ ${tries[i] | 0}` : '·'}`));
   return lines.join('\n');
@@ -142,13 +141,14 @@ export const DAILY = {
       let r = null;
       try { await banner.ready; } catch (e) { /* */ }
       try {
-        r = await mod.run({ root: inner, level: T.level, seed: key, sfx, haptic, runId: `${runId}:${step}`, rank: o.rank, daily: true, seen: o.seen });
+        r = await mod.run({ root: inner, level: T.level, seed: key, sfx, haptic, runId: `${runId}:${step}`, rank: o.rank, daily: true, seen: o.seen, prefs: o.prefs ? { ...o.prefs } : undefined, muted: o.muted });   // ── u148 ── (+ prefs, muted: shir's calibration in the challenge too, gal-3 §1.4)
       } catch (e) { r = null; }
       try { banner.destroy(); } catch (e) { /* */ }
       try { inner.remove(); } catch (e) { /* */ }
       const out = outcome(st, step, r, T.need);
-      if (out.quit) return { ...base, stats: { step, game: T.game } };
-      const stats = { step, game: T.game, inner: r.grade, innerDone: r.done !== false, need: T.need, seen: r.stats && r.stats.seen };
+      const prefs = r && r.stats && r.stats.prefs ? { ...r.stats.prefs } : undefined;   // ── u148 ── handed up (index.js keeps them, also on a quit)
+      if (out.quit) return { ...base, stats: { step, game: T.game, prefs } };
+      const stats = { step, game: T.game, inner: r.grade, innerDone: r.done !== false, need: T.need, seen: r.stats && r.stats.seen, prefs };
       if (out.state.done > st.done) noteDailyProgress(key, st.done);   // ── u143 review 1 (D3) ── the daily screen plays the moment
       await stepResult(root, { key, archive, ok: out.ok, step, before: st.done, done: out.state.done, task: T, title: GAME_HE[T.game] || T.game, label: levelLabel(T.game, T.level), need: NEED_HE[T.need], innerGrade: r.grade, innerDone: r.done !== false, sfx, haptic });
       return { grade: out.grade, done: true, quit: false, level, runId, score: Math.max(0, +r.score || 0), stats, state: out.state };

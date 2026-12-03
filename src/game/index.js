@@ -97,6 +97,7 @@ import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ──
 import { makePack144 } from './h144/pack4.js';   // ── h144 ── (build 144: the NEW stage 04 "שערי העזרה", the same director) ── /h144 ──
 import { PLAN as PLAN144 } from './h144/plan4.js';   // ── h144 ── ── /h144 ──
 import { makePack04 } from './h113/pack.js';   // ── h113 ── (build 113: stage 04 "שערי העזרה" in the old world, the same director) ── /h113 ──   // ── h112 ── (build 112: stage 03 "הסורג והחיל" in the old world, the same director) ── /h112 ──
+import { seedNew } from './h151/seed.js';   // ── h151 ── (build 151: one world — the new stages 01–04 built by the crews for a later stage's page) ── /h151 ──
 import { makePack02N } from './h146/pack2.js';   // ── h146 ── (build 146: the NEW stage 02 "חומת העזרה", spec docs/specs/shlav-02-he.md v5; ?h146=0 plays the old one) ── /h146 ──
 import { PLAN as PLAN146 } from './h146/site2.js';
 import { makePack02 } from './h111/pack.js';   // ── h111 ── (build 111: stage 02 "חומת העזרה" in the old world, played by the same director) ── /h111 ──   // ── h109 ── (build 109: stage 01 "שיטוח ההר" played in the old world, spec docs/specs/shlav-01-olam-yashan-he.md) ── /h109 ──
@@ -691,19 +692,20 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     emit('start', { isNew, demo: G.demo });
     if (H109_ON) noPad();   // ── h128 ── (the old right pad never shows in the director's game) ── /h128 ──
     if (isNew || G.ftue < 99) runFtue();
-    else if (H109_ON && S.isDone(G, 'har') && !S.isDone(G, 'wall')) setTimeout(() => { if (!h11Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);
-    else if (H109_ON && S.isDone(G, 'wall') && !S.isDone(G, 'sorag')) setTimeout(() => { if (!h12Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);
-    else if (H109_ON && S.isDone(G, 'gates') && !S.isDone(G, 'nashim')) setTimeout(() => { if (!h20Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h120 ── (stage 05 is the director's) ── /h120 ──
-    else if (H109_ON && S.isDone(G, 'nashim') && !S.isDone(G, 'nikanor')) setTimeout(() => { h20Rest(); if (!h28Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h128 ── (stage 06 is the director's; stage 05's court drawn as he built it first) ── /h128 ──
-    else if (H109_ON && S.isDone(G, 'nikanor') && !S.isDone(G, 'lishka')) setTimeout(() => { h20Rest(); h28Rest(); if (!h29Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h129 ── (stage 07 is the director's; stages 05 and 06 drawn as he built them first) ── /h129 ──
-    else if (H109_ON && S.isDone(G, 'lishka') && !S.isDone(G, 'yesod')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); if (!h31Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h131 ── (stage 08 is the director's; stages 05–07 drawn as he built them first) ── /h131 ──
-    else if (H109_ON && S.isDone(G, 'yesod') && !S.isDone(G, 'sovev')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); if (!h32Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);
-    else if (H109_ON && S.isDone(G, 'sovev') && !S.isDone(G, 'guf')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); if (!h33Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h133 ── (stage 10 is the director's; stages 05–09 drawn as he built them first) ── /h133 ──   // ── h132 ── (stage 09 is the director's; stages 05–08 drawn as he built them first) ── /h132 ──
-    else if (H109_ON && S.isDone(G, 'guf') && !S.isDone(G, 'karnot')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); if (!h34Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h134 ── (stage 11 is the director's; stages 05–10 drawn as he built them first) ── /h134 ──
-    else if (H109_ON && S.isDone(G, 'karnot') && !S.isDone(G, 'kiyor')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); if (!h35Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h135 ── (stage 12 is the director's; stages 05–11 drawn as he built them first) ── /h135 ──
-    else if (H109_ON && S.isDone(G, 'kiyor') && !S.isDone(G, 'ulam')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); if (!h36Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h136 ── (stage 13 is the director's; stages 05–12 drawn as he built them first) ── /h136 ──
-    else if (H109_ON && S.isDone(G, 'heichal') && !S.isDone(G, 'kodesh')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); h36Rest(); h37Rest(); if (!h38Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h138 ── (stage 15 is the director's; stages 05–14 drawn as he built them first) ── /h138 ──
-    else if (H109_ON && S.isDone(G, 'ulam') && !S.isDone(G, 'heichal')) setTimeout(() => { h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); h36Rest(); if (!h37Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h137 ── (stage 14 is the director's; stages 05–13 drawn as he built them first) ── /h137 ──
+    else if (H109_ON && S.isDone(G, 'har') && !S.isDone(G, 'wall')) setTimeout(() => { restNew(); if (!h11Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);
+    else if (H109_ON && S.isDone(G, 'wall') && !S.isDone(G, 'sorag')) setTimeout(() => { restNew(); if (!h12Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);
+    else if (H109_ON && S.isDone(G, 'sorag') && !S.isDone(G, 'gates')) setTimeout(() => { restNew(); if (!h13Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h151 ── (stage 04 is the director's: a reload in its middle went nowhere) ── /h151 ──
+    else if (H109_ON && S.isDone(G, 'gates') && !S.isDone(G, 'nashim')) setTimeout(() => { restNew(); if (!h20Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h120 ── (stage 05 is the director's) ── /h120 ──
+    else if (H109_ON && S.isDone(G, 'nashim') && !S.isDone(G, 'nikanor')) setTimeout(() => { restNew(); h20Rest(); if (!h28Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h128 ── (stage 06 is the director's; stage 05's court drawn as he built it first) ── /h128 ──
+    else if (H109_ON && S.isDone(G, 'nikanor') && !S.isDone(G, 'lishka')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); if (!h29Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h129 ── (stage 07 is the director's; stages 05 and 06 drawn as he built them first) ── /h129 ──
+    else if (H109_ON && S.isDone(G, 'lishka') && !S.isDone(G, 'yesod')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); if (!h31Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h131 ── (stage 08 is the director's; stages 05–07 drawn as he built them first) ── /h131 ──
+    else if (H109_ON && S.isDone(G, 'yesod') && !S.isDone(G, 'sovev')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); if (!h32Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);
+    else if (H109_ON && S.isDone(G, 'sovev') && !S.isDone(G, 'guf')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); if (!h33Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h133 ── (stage 10 is the director's; stages 05–09 drawn as he built them first) ── /h133 ──   // ── h132 ── (stage 09 is the director's; stages 05–08 drawn as he built them first) ── /h132 ──
+    else if (H109_ON && S.isDone(G, 'guf') && !S.isDone(G, 'karnot')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); if (!h34Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h134 ── (stage 11 is the director's; stages 05–10 drawn as he built them first) ── /h134 ──
+    else if (H109_ON && S.isDone(G, 'karnot') && !S.isDone(G, 'kiyor')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); if (!h35Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h135 ── (stage 12 is the director's; stages 05–11 drawn as he built them first) ── /h135 ──
+    else if (H109_ON && S.isDone(G, 'kiyor') && !S.isDone(G, 'ulam')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); if (!h36Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h136 ── (stage 13 is the director's; stages 05–12 drawn as he built them first) ── /h136 ──
+    else if (H109_ON && S.isDone(G, 'heichal') && !S.isDone(G, 'kodesh')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); h36Rest(); h37Rest(); if (!h38Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h138 ── (stage 15 is the director's; stages 05–14 drawn as he built them first) ── /h138 ──
+    else if (H109_ON && S.isDone(G, 'ulam') && !S.isDone(G, 'heichal')) setTimeout(() => { restNew(); h20Rest(); h28Rest(); h29Rest(); h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); h36Rest(); if (!h37Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h137 ── (stage 14 is the director's; stages 05–13 drawn as he built them first) ── /h137 ──
     else if (H109_ON && S.isDone(G, 'sorag') && !S.isDone(G, 'gates')) setTimeout(() => { if (!h13Begin()) welcomeBack(before, rep, daily, { landed, synced: true }); }, 300);   // ── h113 ── (stage 04 is the director's) ── /h113 ──   // ── h112 ── (stage 03 is the director's) ── /h112 ──   // ── h111 ── (stage 02 is the director's) ── /h111 ──
     else welcomeBack(before, rep, daily, { landed, synced: true });
     if (H109_ON && S.isDone(G, 'nashim')) setTimeout(() => h20Rest(), 900);   // ── h120 ── (the gallery as he built it, after a reload) ── /h120 ──
@@ -3292,12 +3294,49 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (H9) return H9;
     const S0 = world && (world.stages || world);
     if (!JU && ui.root) juiceMake();
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack00() : undefined,
       ...(h139Use() ? { summary: (info) => base141().summary(info), home: () => base141().openHome() } : {}) });   // ── b141 ── ── /b141 ──
     if (h139Use()) base141();   // ── b141 ── ── /b141 ──   // ── h139 ── (the new stage 01) ── /h139 ──   // ── h140 ── (stage 0 in front of it: h140/pack0.js wraps makePack01) ── /h140 ──
     return H9;
   }
+  // ── h151 ── build 151 (one world, spec olam-patuach-ramot §10): on the new line every stage's director gets the shared base's summary
+  // and home (build 141), not only stages 0, 1, 2 and 4; a director that names its own keeps them ── /h151 ──
+  function dirNew(o) {
+    if (h139Use() && !o.summary) { o = { ...o, summary: (info) => base141().summary(info), home: () => base141().openHome() }; try { base141(); } catch (e) { /* */ } }
+    return createH109Director(o);
+  }
+  // ── h151 ── the new stages 01–04 drawn as he built them, after a reload (their packs' rest(X, M): the save read, no UI, no film), as the
+  // stages from 05 on always were (h20Rest …). A rest director only draws; the stage that plays takes the page after it. Each one is drawn
+  // only when its own save is finished (the director's rest checks M.finished()) ── /h151 ──
+  function restOne(site, make) {
+    if (H9 && H9.owns && H9.owns()) return false;   // (a director plays: not now)
+    try { if (H9 && H9.site !== site && H9.dispose) H9.dispose(); } catch (e) { /* */ }
+    if (H9 && H9.site !== site) H9 = null;
+    try { const d = make(); return !!(d && d.rest && d.rest()); } catch (e) { console.warn('[h151] rest', site, e && e.message); return false; }
+  }
+  function h9Rest() { if (!h139Use() || !S.isDone(G, 'har') || !G.h139) return false; return restOne('har', () => h9Make()); }
+  function h11Rest() { if (!h146Use() || !S.isDone(G, 'wall') || !G.h146) return false; return restOne('wall', () => h11Make()); }
+  function h12Rest() { if (H145_OFF || !S.isDone(G, 'sorag') || !G.h145) return false; return restOne('sorag', () => h12Make()); }
+  function h13Rest() { if (!h139Use() || H144_OFF || !S.isDone(G, 'gates') || !G.h144) return false; return restOne('gates', () => h13Make()); }
+  /** every finished new stage 01–04 drawn; then no director is left holding the page (the playing stage's Begin makes its own) */
+  function restNew() {
+    if (!H109_ON || !h139Use()) return 0;
+    let n = 0;
+    for (const f of [h9Rest, h11Rest, h12Rest, h13Rest]) { if (f()) n++; }
+    try { if (H9 && !(H9.owns && H9.owns()) && H9.dispose) H9.dispose(); } catch (e) { /* */ }
+    if (H9 && !(H9.owns && H9.owns())) H9 = null;
+    try { globalThis.__H151_REST = n; } catch (e) { /* */ }
+    return n;
+  }
+  /** a later stage's own page: the new stages 01–04 before it built by the crews (h151/seed.js) and drawn (one world) */
+  function seedPage(n) {
+    if (!H109_ON || !h139Use()) return;
+    try { const L = seedNew(G, n); if (L.length) persist(); } catch (e) { console.warn('[h151] seed', e && e.message); }
+    restNew();
+  }
+  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G }; } catch (e) { /* (the probes' hands) */ }
+  // ── /h151 ──
   // ── b141 ── the shared base (build 141), made once for the new line's stages 0–1 ── /b141 ──
   let B141 = null;
   function base141() {
@@ -3328,13 +3367,13 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (H9 && H9.site === 'wall') return H9;
     if (h146Use()) {   // ── h146 ── the new stage 02 ── /h146 ──
       const pack = makePack02N({ setTime: (k) => W.setTimeOfDay(k), rain: (on) => W.rain(on), restoreTime: () => { tod = null; syncTime(); } });
-      H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+      H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
         bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h11Done(), pack,
         ...(h139Use() ? { summary: (info) => base141().summary(info), home: () => base141().openHome() } : {}) });
       return H9;
     }
     const pack = makePack02({ setTime: (k) => W.setTimeOfDay(k), rain: (on) => W.rain(on), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h11Done(), pack });
     return H9;
   }
@@ -3362,6 +3401,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     h9Quiet = true;
     if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
     G.ftue = 99;
+    seedPage(2);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     try { W.setStage('har', 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
     h11Begin();
@@ -3374,7 +3414,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'sorag' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'sorag') return H9;
     const pack = H145_OFF || H12_ONLY ? makePack03() : makePack3();   // ── h145 ── (the new stage 03; h112's stays behind ?h145=0) ── /h145 ──
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h12Done(), pack });
     // ── h145 ── (the sighting eye looks at a mast 333 amot away: the world controls' idle turn after 16 s would swing it; off while the
     // new stage 03 is the director's) ── /h145 ──
@@ -3406,6 +3446,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
     if (!S.isDone(G, 'wall')) S.completeStage(G, 'wall');
     G.ftue = 99;
+    seedPage(3);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     try { W.setStage('har', 'done', 1, { instant: true }); W.setStage('wall', 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
     h12Begin();
@@ -3417,6 +3458,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
     if (!S.isDone(G, 'wall')) S.completeStage(G, 'wall');
     G.ftue = 99;
+    seedPage(3);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     try { W.setStage('har', 'done', 1, { instant: true }); W.setStage('wall', 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
     if (!S.beginDirected(G, 'sorag')) { console.warn('[h145] the soreg could not begin'); }
@@ -3424,7 +3466,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const S0 = world && (world.stages || world);
     if (!JU && ui.root) juiceMake();
     try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ }
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => (H145_PROTO ? null : h12Done()), pack: H145_PROTO ? makePack145() : makePack3() });
     H9.start();
     // (the sighting eye looks at a mast 333 amot away: main.js's idle turn after 16 s without a touch — OrbitControls' autoRotate,
@@ -3441,7 +3483,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (H9 && H9.site === 'gates') return H9;
     const new4 = h139Use() && !H144_OFF;   // ── h144 ── (the new line plays the new stage 4; its summary and home are the shared base's) ── /h144 ──
     const pack = new4 ? makePack144({ setTime: (k) => W.setTimeOfDay(k), rain: (on) => W.rain && W.rain(on), restoreTime: () => { tod = null; syncTime(); } }) : makePack04();
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h13Done(), pack,
       ...(new4 ? { summary: (info) => base141().summary(info), home: () => base141().openHome() } : {}) });
     if (new4) base141();
@@ -3473,6 +3515,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!S.isDone(G, 'wall')) S.completeStage(G, 'wall');
     if (!S.isDone(G, 'sorag')) S.completeStage(G, 'sorag');
     G.ftue = 99;
+    seedPage(4);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     try { for (const id of ['har', 'wall', 'sorag']) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
     h13Begin();
@@ -3488,7 +3531,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     // from the beginning; later stages' progress is never touched) ── /h130 ──
     try { migrate05(G, S.isDone(G, 'nashim')); } catch (e) { console.warn('[h130] old save', e && e.message); }
     const pack = makePack130({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h20Done(), pack });
     return H9;
   }
@@ -3523,6 +3566,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
     for (const id of ['wall', 'sorag', 'gates']) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     try { for (const id of ['har', 'wall', 'sorag', 'gates']) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
     h20Begin();
@@ -3537,7 +3581,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'nikanor' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'nikanor') return H9;
     const pack = makePack06();
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h28Done(), pack });
     return H9;
   }
@@ -3570,6 +3614,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
     for (const id of ['wall', 'sorag', 'gates', 'nashim']) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, ['har', 'wall', 'sorag', 'gates', 'nashim']);   // (their stage bonus counted as paid: the builders' account must not pay it on the next load)
     try { for (const id of ['har', 'wall', 'sorag', 'gates', 'nashim']) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
@@ -3585,7 +3630,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'lishka' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'lishka') return H9;
     const pack = makePack07({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });   // ── h129 ── (the night: the world's clock) ── /h129 ──
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h29Done(), pack });
     return H9;
   }
@@ -3623,6 +3668,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
     for (const id of ['wall', 'sorag', 'gates', 'nashim', 'nikanor']) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor']);   // (their stage bonus counted as paid)
     try { for (const id of ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor']) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
@@ -3637,7 +3683,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'yesod' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'yesod') return H9;
     const pack = makePack08({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h31Done(), pack });
     return H9;
   }
@@ -3700,6 +3746,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);   // (their stage bonus counted as paid)
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
@@ -3714,7 +3761,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'sovev' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'sovev') return H9;
     const pack = makePack09({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h32Done(), pack });
     return H9;
   }
@@ -3777,6 +3824,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);   // (their stage bonus counted as paid)
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
@@ -3792,7 +3840,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'guf' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'guf') return H9;
     const pack = makePack10({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h33Done(), pack });
     return H9;
   }
@@ -3851,6 +3899,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
@@ -3866,7 +3915,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'karnot' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'karnot') return H9;
     const pack = makePack11({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h34Done(), pack });
     return H9;
   }
@@ -3926,6 +3975,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     ui.refresh();
@@ -3941,7 +3991,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'kiyor' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'kiyor') return H9;
     const pack = makePack12({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h35Done(), pack });
     return H9;
   }
@@ -4002,6 +4052,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     if (H135_LAYLA && !H9_ONLY) {
@@ -4022,7 +4073,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'ulam' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'ulam') return H9;
     const pack = makePack13({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h36Done(), pack });
     return H9;
   }
@@ -4083,6 +4134,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     if (H136_SHACHAR && !H9_ONLY) {
@@ -4103,7 +4155,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'heichal' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'heichal') return H9;
     const pack = makePack14({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); } });
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h37Done(), pack });
     return H9;
   }
@@ -4164,6 +4216,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     if (H137_HAVRAKA && !H9_ONLY) {
@@ -4184,7 +4237,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && H9.site !== 'kodesh' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'kodesh') return H9;
     const pack = makePack15({ setTime: (k) => W.setTimeOfDay(k), restoreTime: () => { tod = null; syncTime(); }, score: () => { try { return SCR.get().total | 0; } catch (e) { return 0; } }, G: () => G });   // ── h138 ── (score, G: the finale's counter and its rare ring) ── /h138 ──
-    H9 = createH109Director({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h38Done(), pack });
     return H9;
   }
@@ -4232,6 +4285,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal'];
     for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
     G.ftue = 99;
+    seedPage(5);   // ── h151 ── (the new stages before it, the crews', drawn as built) ── /h151 ──
     pageBuilt(G, before);
     try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
     if (!G.h137) {

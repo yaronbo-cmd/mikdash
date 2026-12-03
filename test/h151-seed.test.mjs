@@ -42,9 +42,16 @@ test('seed01: the planning done but the Mount part-built is continued, not skipp
   const G = {}; seedNew(G, 2); const full = G.h139;
   const M = createH140(null); M.st.intro = 1; M.st.s0.intro = 1;
   for (let i = 0; i < 40 && !M.S0.ready(); i++) { const m = M.next(); if (!m) break; M.pick(m.id); M.done({ stars: 3, out: {} }); }
-  M.st.s0.ended = 1; const G2 = { h139: JSON.parse(JSON.stringify(M.st)) };
+  M.st.s0.ended = 1; M.st.s0.mountSeen = 1;
+  // one real Mount work of his own before the page (rule 67 r3, ChatGPT)
+  const DOC = new Set(['seker', 'gram', 'kamut', 'ishur']);
+  const w = (M.open ? M.open().filter(Boolean) : []).find((m) => !DOC.has(m.k)) || M.next();
+  assert.ok(w && !DOC.has(w.k), 'a Mount work is open after the planning'); M.pick(w.id); M.done({ stars: 1, pts: 5, q: 0.3, out: w.k === 'choma' ? { courses: 3 } : {} });
+  const mine = JSON.parse(JSON.stringify(M.st)); const G2 = { h139: JSON.parse(JSON.stringify(mine)) };
   assert.ok(!createH140(G2.h139).finished());
   seedNew(G2, 2); assert.ok(createH140(G2.h139).finished(), 'the Mount is finished by the crews'); assert.ok(full);
+  assert.ok(createH140(G2.h139).isDone ? createH140(G2.h139).isDone(w.id) : G2.h139.done.includes(w.id), 'his own work stays done');
+  assert.equal(G2.h139.done.indexOf(w.id), mine.done.indexOf(w.id), 'in its own place: the crews built after him'); assert.ok((G2.h139.plays[w.id] | 0) >= (mine.plays[w.id] | 0), 'his play counted');
 });
 test('lvnotes: every three-level minigame of stages 01–08 has "what is new" for each level (rule 67 r2)', async () => {
   const { LV_NOTES } = await import('../src/game/h151/lvnotes.js');

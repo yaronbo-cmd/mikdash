@@ -3,7 +3,7 @@ module.exports = async (o) => {
   const { pg, st, shot, log, wait } = o;
   await L.enter(o); const R = await L.dims(pg); const S = { down: false }; let n = 0, last = -1, t0 = Date.now();
   await wait(1200); await shot('start');
-  while (Date.now() - t0 < 160000) {
+  while (Date.now() - t0 < 300000) {
     const s = await st(), a = s && s.act; if (!a || a.finished || s.phase !== 'act') { log('out', s && s.phase); break; }
     if (a.phase === 'find' && a.find && a.find.a && !a.find.hit) { const A0 = a.find.a, B0 = a.find.b; await pg.mouse.move(A0.x, A0.y); await pg.mouse.down(); await pg.mouse.move(B0.x, B0.y, { steps: 24 }); await pg.mouse.up(); await shot('find'); await wait(600); continue; }
     if (a.phase === 'check' && a.hp && a.found === false) { await wait(1200); await pg.mouse.click(a.hp.x, a.hp.y); await shot('found'); await wait(600); continue; }

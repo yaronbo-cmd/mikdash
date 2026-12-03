@@ -68,6 +68,7 @@ export function workFlag(ids, src) {
   if (h && /^\w+$/.test(h) && ids.includes(h)) return { id: h, asked: null };
   return { id: null, asked: null };
 }
+import { lvNote } from '../h151/lvnotes.js';   // ── h151 ── (rule 67 r2: what is new at this level, from each stage's spec) ── /h151 ──
 export function createH109Director(o) {
   const PK = o.pack || PACK01, ACTS = PK.ACTS, PLAN = PK.PLAN;   // ── h111 ── ── /h111 ──
   const S0 = o.stages, view = o.view, ui = o.ui;
@@ -747,7 +748,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const sp = standOf(mission);
     props().marker(sp ? mkAt(sp) : null);
     const A = ACTS[mission.k];
-    line((VIS.on || REP.on) ? ((A && ((A.walkLine && A.walkLine(mission, X)) || A.title)) || '') + lvTag(mission) : A && A.walkLine ? A.walkLine(mission, X) : 'לכו אל היתד האדומה', 0); fwLine = null;   // ── h132 ── (VIS.on: the station's name and its level) ── /h132 ──
+    { const nt = REP.on ? lvNote(PK.key, mission.k, mission.lv) : ''; line(nt ? `${(A && A.title) || ''} · רמה ${'אבג'[(mission.lv | 0) - 1] || ''} · מה חדש: ${nt}` : (VIS.on || REP.on) ? ((A && ((A.walkLine && A.walkLine(mission, X)) || A.title)) || '') + lvTag(mission) : A && A.walkLine ? A.walkLine(mission, X) : 'לכו אל היתד האדומה', 0); } fwLine = null;   // ── h151 ── (a return visit: the level's new challenge first) ── /h151 ──   // ── h132 ── (VIS.on: the station's name and its level) ── /h132 ──
     if (A && A.prepare) call(A.prepare, mission, X);
     emit('h109mission', { id: mission.id, k: mission.k });
     log('open', mission.id);
@@ -1044,7 +1045,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (S0.crowd) S0.crowd.setEnabled(true); } catch (e) { /* */ }   // ── h118 ── ── /h118 ── ── b131 ── (after the film) ── /b131 ──
     if (res.film && typeof res.film.after === 'function') { try { res.film.after(); } catch (e) { console.warn('[h109] film after', e && e.message); } }
     if (KOH.off) X.kohen(true);   // ── h129 ── ── /h129 ──   // ── h129 ── (closing round: what an act left standing for its film — the court seated, the Levite in the door — goes when the film ends) ── /h129 ──
-    if (repUp) { try { if (J && J.big) J.big('course', REP.champNow ? { title: 'חותם שלמות!', sub: `${PK.name || ''} · כל המשחקונים ברמה ג` } : { title: `עלית לרמה ${'אבג'[repRec(m.k).lv - 1]}!`, sub: (ACTS[m.k] && ACTS[m.k].title) || '' }); } catch (e) { /* */ } REP.champNow = false; }   // ── h151 ── ── /h151 ──
+    if (repUp) { try { if (J && J.big) J.big(REP.champNow ? 'stage' : 'course', REP.champNow ? { title: '🏅 חותם שלמות!', sub: `${PK.name || ''} · כל המשחקונים ברמה ג` } : { title: `עלית לרמה ${'אבג'[repRec(m.k).lv - 1]}!`, sub: (ACTS[m.k] && ACTS[m.k].title) || '' }); } catch (e) { /* */ } REP.champNow = false; }   // ── h151 ── ── /h151 ──
     try { if (J && J.flushUps) J.flushUps('עלית רמה בזכות העבודה המדויקת במשחקון', PK.upStrip ? { strip: true } : undefined); }   /* ── h132 ── (P5: a pack may ask for the strip) ── /h132 ── */ catch (e) { /* */ }   // ── h114 ── ── /h114 ──
     document.body.classList.remove('h109-act');
     try { if (view.closeCam) view.closeCam(false, 'h109'); } catch (e) { /* */ }

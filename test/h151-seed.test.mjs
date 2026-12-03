@@ -46,3 +46,12 @@ test('seed01: the planning done but the Mount part-built is continued, not skipp
   assert.ok(!createH140(G2.h139).finished());
   seedNew(G2, 2); assert.ok(createH140(G2.h139).finished(), 'the Mount is finished by the crews'); assert.ok(full);
 });
+test('lvnotes: every three-level minigame of stages 01–08 has "what is new" for each level (rule 67 r2)', async () => {
+  const { LV_NOTES } = await import('../src/game/h151/lvnotes.js');
+  const L = [['h139', '../src/game/h139/site.js'], ['h146', '../src/game/h146/site2.js'], ['h144', '../src/game/h144/plan4.js'], ['h130', '../src/game/h130/model.js'], ['h128', '../src/game/h128/model.js'], ['h129', '../src/game/h129/model.js'], ['h131', '../src/game/h131/model.js']];
+  for (const [key, f] of L) {
+    const m = await import(f); const P = m.PLAN || m.PLAN4 || Object.values(m).find((v) => Array.isArray(v) && v[0] && v[0].k);
+    for (const k of new Set(P.map((x) => x.k))) if (new Set(P.filter((x) => x.k === k).map((x) => x.lv)).size === 3) { const n = LV_NOTES[key + ':' + k]; assert.ok(n && n.length === 3 && n.every(Boolean), key + ':' + k); }
+  }
+  assert.ok(LV_NOTES['h145:gvul'] && LV_NOTES['h145:ot']);
+});

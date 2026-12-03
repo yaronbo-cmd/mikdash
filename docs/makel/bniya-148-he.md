@@ -19,7 +19,7 @@
 ## קישורים
 `https://yaronbo-cmd.github.io/mikdash/v/148/#stage=1#ulam` (האולם עם הבסיס), `#ulam`, `#shir`, `#regel`, `#shayara`, ועם ספרה: `#shir7`, `#regel3`, `#shayara2`; `#shir-listen` (דף ההאזנה של 24 השירים); `#daily`. קישור ישיר פותח תמיד, גם משחק נעול. אין קישור ישיר לאינסופי.
 דף הגרסה: `npm ci && LINE=new FILM=1 node build.mjs && cp dist/temple3d.html index.html`, דחיפה ל־`build-148`, והפעלת ה־workflow על main: `gh api -X POST repos/yaronbo-cmd/mikdash/actions/workflows/pages.yml/dispatches -f ref=main`.
-**הפרסום (3.12.2026):** `build-148` נדחף, ה־workflow (`pages.yml`) הופעל ידנית: ריצה 47132564582 הצליחה (ואחרי מיזוג השיירה: 47156533011, אחרי ריצה שנכשלה בתקלה זמנית של GitHub בהעלאת ה־artifact), והלוג שלה מראה `v/148/index.html` באתר שהורכב. את `https://yaronbo-cmd.github.io/mikdash/v/148/` עצמו לא יכולתי לפתוח מהסביבה הזאת (ה־proxy חוסם את github.io, 403) — לבדוק בדפדפן.
+**הפרסום (3.12.2026):** `build-148` נדחף, ה־workflow (`pages.yml`) הופעל ידנית: ריצה 47132564582 הצליחה (ואחרי מיזוג השיירה: 47156533011, אחרי ריצה שנכשלה בתקלה זמנית של GitHub בהעלאת ה־artifact), ואחרי סבב 1: 47177380375; הלוג מראה `v/148/index.html` באתר שהורכב. את `https://yaronbo-cmd.github.io/mikdash/v/148/` עצמו לא יכולתי לפתוח מהסביבה הזאת (ה־proxy חוסם את github.io, 403) — לבדוק בדפדפן.
 **גודל הדף:** 12,426,867 בתים (11.85MiB; gzip 6.19MiB; אחרי מיזוג השיירה) עם הסרט (FILM=1). בנייה 143 באותה בנייה: 12,127,460 → +299,407 בתים (+293KiB, כ־2.5%). מעל תקציב 5MiB כמו קודם.
 
 ## בדיקות

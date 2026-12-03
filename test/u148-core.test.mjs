@@ -89,15 +89,15 @@ test('ENDLESS_TARGETS and endlessTarget(u, game): gazit unchanged; shir and rege
   assert.deepEqual([...M.ENDLESS_TARGETS.gazit], [15, 25, 35, 45, 60]);
   assert.deepEqual([...M.ENDLESS_TARGET], [15, 25, 35, 45, 60]);   // the old name = gazit's
   assert.deepEqual([...M.ENDLESS_TARGETS.shir], [240, 380, 530, 670, 860]);
-  assert.deepEqual([...M.ENDLESS_TARGETS.regel], [850, 1350, 1850, 2400, 3050]);
+  assert.deepEqual([...M.ENDLESS_TARGETS.regel], [1400, 2250, 3100, 3900, 5050]);
   // the copies agree with the games' own tables (written by their calibration)
   const S = await import('../src/game/ulam/shir/levels.js'), R = await import('../src/game/ulam/regel/levels.js');
   assert.deepEqual([...M.ENDLESS_TARGETS.shir], [...S.ENDLESS_TARGETS]);
   assert.deepEqual([...M.ENDLESS_TARGETS.regel], [...R.ENDLESS_TARGETS]);
   const u = G0().ulam;
-  assert.equal(M.endlessTarget(u, 'gazit'), 15); assert.equal(M.endlessTarget(u, 'shir'), 240); assert.equal(M.endlessTarget(u, 'regel'), 850);
+  assert.equal(M.endlessTarget(u, 'gazit'), 15); assert.equal(M.endlessTarget(u, 'shir'), 240); assert.equal(M.endlessTarget(u, 'regel'), 1400);
   u.crowns.shir = 450; assert.equal(M.endlessTarget(u, 'shir'), 530);   // gold
-  u.crowns.regel = 900; assert.equal(M.endlessTarget(u, 'regel'), 3050);   // master
+  u.crowns.regel = 900; assert.equal(M.endlessTarget(u, 'regel'), 5050);   // master
   u.crowns.gazit = 250; assert.equal(M.endlessTarget(u, 'gazit'), 25);
   assert.equal(M.endlessTarget(u, 'nothing'), 15);   // default: gazit's
   // the endless dayPaid rule holds for the new games (settle is unchanged): ok, good, perfect pay; a fourth run does not
@@ -168,7 +168,7 @@ test('the endless rows of shir and regel carry goals and unit (the hall words th
   const ctx = HALL.levelsCtx(u, 'shir'); assert.equal(ctx.target, 240); assert.equal(ctx.rank, 0);
   const es = SHIR.levels(ctx).find((r) => r.id === 'endless'); assert.equal(es.unit, 'תווים'); assert.equal(es.target, 240); assert.ok(es.goals.ok && es.goals.good && es.goals.perfect);
   u.crowns.regel = 250;
-  const er = REGEL.levels(HALL.levelsCtx(u, 'regel')).find((r) => r.id === 'endless'); assert.equal(er.unit, 'מטרים'); assert.equal(er.target, 1350);
+  const er = REGEL.levels(HALL.levelsCtx(u, 'regel')).find((r) => r.id === 'endless'); assert.equal(er.unit, 'מטרים'); assert.equal(er.target, 2250);
   const hall = src('src/game/ulam/hall.js');
   assert.match(hall, /if \(endless && !\(L\.unit && L\.goals && L\.goals\.ok\)\)/);
   // the red dot: unchanged (gazit's endless and the challenge only)

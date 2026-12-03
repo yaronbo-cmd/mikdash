@@ -70,7 +70,7 @@ export const ROAD = Object.freeze([
 export const ENDLESS_TARGETS = Object.freeze({
   gazit: Object.freeze([15, 25, 35, 45, 60]),
   shir: Object.freeze([240, 380, 530, 670, 860]),
-  regel: Object.freeze([850, 1350, 1850, 2400, 3050]),
+  regel: Object.freeze([1400, 2250, 3100, 3900, 5050]),
 });
 /** the old name: gazit's table */
 export const ENDLESS_TARGET = ENDLESS_TARGETS.gazit;

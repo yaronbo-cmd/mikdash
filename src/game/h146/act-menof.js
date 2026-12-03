@@ -1,0 +1,162 @@
+/* ── build 146 ── h146/act-menof.js — minigame 1 "מורידים את הענק" in the world (spec v5 §3.1; the rules: m-menof.js), and the crane kit
+ * the other acts lower their stones with (the lintel, the ascent stones, the corner stones, the closing stone, the rain's re-seat).
+ *  · WHAT IS SEEN: the camera close to the hanging stone, at the seat's height, looking along the wall's line: the seat with its gold mark,
+ *    the joints, the stone's shadow on the seat — the only height gauge. The crane's frame over the wall, the kohen in its treadwheel.
+ *  · LEFT (bottom-left, the guide handle): drag sideways from where the finger lands: within 64 dp the hook follows (1 dp = 0.5 cm),
+ *    beyond it the arm drives on; let go and the hook stays.  RIGHT (bottom-right, the winch rope): drag down = lower (faster the
+ *    further), up = raise; let go = the pawl falls, the stone hangs.
+ *  · every end of the swing flashes the shadow's rim gold for 300 ms; a beat in the window sparks on the handle (gold / white).
+ *  · a stone seated: a small shake, dust, the heavy sound, a short gold wave along its joint, and its third of the stretch turns to stone
+ *    (world2.js); the rope rises by itself with its empty loops, the gold mark moves a third up, the camera with it. */
+import { makeMenof, MENOF } from './m-menof.js';
+import { act3d, DP } from '../h139/act3d.js';
+import { makeCrane, VS } from './crane3d.js';
+import { mainFrame, keyStones, TH } from './geom2.js';
+import { setLive, wave } from './world2.js';
+import { TITLES, placeName, GIANT } from './site2.js';
+import { hebrew } from './kit2.js';
+
+/** the crane kit: stones [{ along, y, L, h, D, out }] on frame F lowered one by one with the pendulum model. o: { lv, from, gap, gapAt,
+ *  swing, firstB (the arrow), onSeat(i, rec), onDone(), neighbours: [{ along, y, L, h }] (drawn), heapAlong, cam: (i) → { eye, aim } } */
+export function craneKit(A, F, stones, o = {}) {
+  const X = A.X, T = A.T, before = new Set(A.G.children);
+  const M = makeMenof({ lv: o.lv || 1, n: stones.length, from: o.from, gap: o.gap, gapAt: o.gapAt, swing: o.swing, firstB: o.firstB, T: o.T });
+  const K = { M, i: -1, stone: null, shadow: null, mark: null, crane: null, flash: 0, spark: null, ev: 0, done: false, landT: 0 };
+  const mat = A.mat('#F3E2BC', { flatShading: true, emissive: '#3A2A10', emissiveIntensity: 0.12 }), boss = A.mat('#CBBE9F', { flatShading: true });
+  K.crane = makeCrane(A, F, { along: stones[0].along, top: o.top || 52 });
+  // the hanging stone (with its two bosses and the rope's loops on them)
+  function stoneMesh(s) { const g = new T.Group(); const b = A.box(s.L, s.h, s.D || TH, mat, 0, 0, 0, g); void b; if (s.bosses !== false) for (const side of [-1, 1]) A.box(1.3, 0.9, 0.7, boss, 0, s.h / 2 - 0.45, side * ((s.D || TH) / 2 + 0.35), g); A.G.add(g); g.rotation.y = F.yaw; return g; }
+  K.shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#1A120A', transparent: true, opacity: 0.4, depthWrite: false })); K.shadow.rotation.x = -Math.PI / 2; A.G.add(K.shadow);
+  K.rim = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0, depthWrite: false })); K.rim.rotation.x = -Math.PI / 2; A.G.add(K.rim);
+  K.mark = new T.Group(); A.G.add(K.mark);
+  const gold = A.mat('#FFD24A', { emissive: '#B07A00', emissiveIntensity: 0.7 });
+  for (const s of o.neighbours || []) { const n = A.box(s.L, s.h, s.D || TH, A.mat('#E2D6BA', { flatShading: true })); const p = F.at(s.along, 0, s.y + s.h / 2); n.position.set(p.x, p.y, p.z); n.rotation.y = F.yaw; }
+  const heapAlong = (s) => s.along + MENOF.heap * VS;
+  function begin(i) {
+    K.i = i; const s = stones[i]; if (K.stone) A.G.remove(K.stone); K.stone = stoneMesh(s);
+    // the gold mark on the seat: a frame the stone's size (its edges ±1 cm: the 40's band)
+    while (K.mark.children.length) K.mark.remove(K.mark.children[0]);
+    const tol = MENOF.dev.gold * VS;
+    for (const e of [-1, 1]) { const b = A.box(0.08 + tol, 0.05, (s.D || TH) + 0.2, gold, 0, 0, 0, K.mark); const p = F.at(s.along + e * s.L / 2, 0, s.y + 0.03); b.position.set(p.x, p.y, p.z); b.rotation.y = F.yaw; }
+    { const b = A.box(s.L, 0.04, 0.1, gold, 0, 0, 0, K.mark); const p = F.at(s.along, -(s.D || TH) / 2 - 0.05, s.y + 0.03); b.position.set(p.x, p.y, p.z); b.rotation.y = F.yaw; }
+    if (o.cam) { const c = o.cam(i); try { X.shot(c.eye, c.aim, 0.9); } catch (e) { /* */ } }
+  }
+  K.alongNow = () => { const s = stones[K.i]; if (M.phase === 'fetch') return heapAlong(s) + (M.hook - MENOF.heap) * VS * 0 + (M.hook - MENOF.heap) * VS; return s.along + M.x * VS; };
+  K.place = () => {
+    const s = stones[K.i]; if (!s) return;
+    const fetch = M.phase === 'fetch';
+    let along = fetch ? heapAlong(s) : s.along + M.x * VS, y = fetch ? A.ground(F.at(heapAlong(s), -3).x, F.at(heapAlong(s), -3).z) : s.y + M.h;
+    if (M.phase === 'carry' && K.liftT < 1) { K.liftT = Math.min(1, (K.liftT || 0) + 0.02); const y0 = A.ground(F.at(heapAlong(s), -3).x, F.at(heapAlong(s), -3).z); y = y0 + (y - y0) * K.liftT; }
+    const out = fetch ? -3 : 0, p = F.at(along, out, y + s.h / 2);
+    K.stone.position.set(p.x, p.y, p.z);
+    const hookAlong = s.along + (fetch ? (M.hook - MENOF.heap) * VS + MENOF.heap * VS : M.hook * VS);
+    K.crane.set(hookAlong, y + s.h, out);
+    // the swing's tilt (the rope from the hook to the stone), small
+    K.stone.rotation.set(0, F.yaw, 0);
+    // the shadow on the seat: sharper and darker as it comes down (the only height gauge)
+    const sp = F.at(along, 0, s.y + 0.06), hgt = Math.max(0, M.h);
+    K.shadow.position.set(sp.x, sp.y, sp.z); K.shadow.rotation.z = -F.yaw; K.shadow.scale.set(s.L + hgt * 0.5, (s.D || TH) + hgt * 0.5, 1);
+    K.shadow.material.opacity = fetch ? 0 : Math.max(0.12, 0.62 - hgt * 0.1);
+    K.rim.position.set(sp.x, sp.y + 0.01, sp.z); K.rim.rotation.z = -F.yaw; K.rim.scale.set(s.L + hgt * 0.5 + 0.5, (s.D || TH) + hgt * 0.5 + 0.5, 1); K.rim.material.opacity = K.flash > 0 ? 0.55 * (K.flash / 0.3) : 0;
+  };
+  K.claim = (f) => { if (K.done) return null; return f.x < A.W * 0.5 ? 'handle' : 'rope'; };
+  K.move = (f) => { if (f.role === 'handle') M.handle(f.x - f.x0); if (f.role === 'rope') M.rope(f.y - f.y0); };
+  K.up = (f) => { if (f.role === 'handle') M.handle(null); if (f.role === 'rope') { M.rope(null); A.snd('ui'); } };
+  K.frame = (dt) => {
+    if (K.done) return;
+    const was = M.h; M.step(dt); K.crane.spin(M.h - was); K.flash = Math.max(0, K.flash - dt);
+    if (M.i !== K.i && !M.done) begin(M.i);
+    for (; K.ev < M.events.length; K.ev++) {
+      const e = M.events[K.ev];
+      if (e.k === 'end') K.flash = 0.3;
+      if (e.k === 'beat') { K.spark = { t: 0, gold: e.grade === 'gold' }; A.snd(e.grade === 'gold' ? 'chime' : 'ui'); A.buzz(e.grade === 'gold' ? 18 : 8); }
+      if (e.k === 'lift') { K.liftT = 0; A.snd('rope'); A.hint = 'האבן התרוממה. הביאו אותה אל המושב, ובקצה התנודה: פעימה'; }
+      if (e.k === 'land') {
+        const s = stones[e.i], p = F.at(s.along, 0, s.y);
+        try { X.dust(p.x, p.y + 0.3, p.z, 14, 4); } catch (er) { /* */ } try { X.shake(0.14, 0.25); } catch (er) { /* */ } A.snd('thud'); A.buzz(30);
+        wave(X, F, s.along, s.y + 0.1, s.L + 1.5);
+        if (o.onSeat) o.onSeat(e.i, e);
+      }
+      if (e.k === 'brake') { /* the pawl's click: the rope's up() */ }
+    }
+    if (M.done && !K.done) { K.done = true; if (K.stone) K.stone.visible = false; K.shadow.visible = K.rim.visible = false; if (o.onDone) o.onDone(); return; }
+    if (M.phase === 'rise') { if (K.stone) K.stone.visible = false; K.shadow.material.opacity = 0; K.crane.set(stones[K.i].along + M.hook * VS, stones[K.i].y + 4 + (1.5 - M.rising) * 2); return; }
+    if (K.stone) K.stone.visible = true;
+    K.place();
+  };
+  K.draw = () => {
+    const L = A.left(), R = A.right(), dx = M.dx;
+    // the guide handle: its track (160 dp), the position zone (±64) and the drive zones beyond
+    A.rr(L.x - 92, L.y - 16, 184, 32, 14, 'rgba(30,20,10,.55)', 'rgba(255,235,190,.5)', 2);
+    A.rr(L.x - 64, L.y - 5, 128, 10, 5, 'rgba(255,246,224,.25)');
+    for (const e of [-1, 1]) A.rr(L.x + e * 72 - 8, L.y - 5, 16, 10, 5, 'rgba(255,190,90,.45)');
+    const kx = L.x + Math.max(-80, Math.min(80, dx));
+    A.disc(kx, L.y, 20, '#FFF0C8', 'rgba(60,40,10,.8)', 3); A.text('⇆', kx, L.y + 1, { px: 18, stroke: false, c: '#5A3A10' });
+    A.text('ידית ההכוונה', L.x, L.y + 34, { px: 13 });
+    if (K.spark) { K.spark.t += 1 / 60; const k = K.spark.t; for (let j = 0; j < 10; j++) { const a = j / 10 * 6.283, r = 10 + k * 70; A.disc(kx + Math.cos(a) * r, L.y + Math.sin(a) * r, 4 * (1 - k), K.spark.gold ? '#FFD24A' : '#FFFFFF'); } if (k > 0.6) K.spark = null; }
+    // level B's first visit: the arrow the model computes (direction and size of the next beat)
+    if (o.firstB && M.lv >= 2 && M.phase === 'carry') { const id = M.ideal() / MENOF.cmPerDp; if (Math.abs(id) > 4) { const a = { x: kx, y: L.y - 34 }, b = { x: kx + Math.max(-80, Math.min(80, id)), y: L.y - 34 }; A.seg(a, b, 'rgba(255,233,160,.8)', 4); A.text(id > 0 ? '▶' : '◀', b.x, b.y, { px: 16, stroke: false, c: '#FFE9A0' }); } }
+    // the winch rope: pull down from where the finger lands
+    const rf = A.has('rope'), k = rf ? Math.max(-1, Math.min(1, (rf.y - rf.y0) / DP.slider)) : 0;
+    A.rr(R.x - 20, R.y - 110, 40, 220, 14, 'rgba(30,20,10,.55)', 'rgba(255,235,190,.5)', 2);
+    A.seg({ x: R.x, y: R.y - 104 }, { x: R.x, y: R.y + 104 }, '#C9A86A', 5);
+    A.disc(R.x, R.y + k * 90, 17, '#FFF0C8', 'rgba(60,40,10,.8)', 3);
+    A.text('⬇', R.x, R.y + 92, { px: 14, stroke: false }); A.text('⬆', R.x, R.y - 92, { px: 14, stroke: false });
+    A.text('חבל הכננת', R.x, R.y + 124, { px: 13 });
+    if (!rf && M.phase !== 'rise') A.text('🔒', R.x + 30, R.y, { px: 15, stroke: false });
+  };
+  /** the kit's things out of the act's group (the next stone's kit builds its own) */
+  K.dispose = () => { for (const c of [...A.G.children]) if (!before.has(c)) A.G.remove(c); };
+  begin(0);
+  return K;
+}
+
+/** the crane's camera (§3.1): at the seat's height, back along the wall's line and a little into the court; the seat low in the frame,
+ *  the hanging stone over it, both clear of the top bar */
+export function menofCam(F, s, dir = 1, back = 17) { const hi = back > 17, e = F.at(s.along - back * dir, -11, s.y + (hi ? 3 : 2.6)), t = F.at(s.along + dir, 0, s.y + (hi ? 3.4 : 2.7)); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
+/** level A: along the wall; B: wider, the heap in the frame; C: from the court nearly square to the wall — the neighbours on the course
+ *  stood between a camera along the line and the stone, and the gap between two stones is read from the front */
+function camFor(lv, F, s) {
+  if (lv >= 3) { const e = F.at(s.along - 8, -26, s.y + 5.5), t = F.at(s.along + 2, 0, s.y + 2.6); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
+  return lv >= 2 ? menofCam(F, { along: s.along + 5, y: s.y }, 1, 26) : menofCam(F, s);
+}
+export const MENOF_ACT = {
+  icon: '🏗', title: TITLES.menof,
+  walkLine: (m) => `${TITLES.menof} · ${placeName(m.place)}`,
+  stand(m) { const F = mainFrame(m.place); if (!F) return null; const p = F.at(-10, -12); return { x: p.x, z: p.z, face: [F.c.x, F.c.z] }; },
+  prepare() {},
+  make(m, X) {
+    let K = null, F = null; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
+    const st = X.M.st, firstB = lv === 2 && !(st.atB && st.atB.menof) && !st.arrowSeen;
+    const def = {
+      build(A) {
+        hebrew(A); F = mainFrame(place); A.stand = F.at(0, -6);
+        const KS = keyStones(place);
+        const neighbours = [];
+        if (lv === 3) { const a = KS[0], b = KS[1]; neighbours.push({ along: a.along - a.L - 0.08, y: a.y, L: a.L, h: a.h }); neighbours.push({ along: b.along - b.L - MENOF.gap * VS, y: b.y, L: b.L, h: b.h }, { along: b.along + b.L + MENOF.gap * VS, y: b.y, L: b.L, h: b.h }); }
+        setLive({ place, n: 0, bosses: true });
+        K = craneKit(A, F, KS.map((k) => ({ ...k })), { lv, from: lv >= 2 ? 'heap' : 'over', firstB, neighbours,
+          cam: (i) => camFor(lv, F, KS[i]),   /* (from the heap: the heap, the hook and the seat in one wider frame) */
+          onSeat: (i) => { setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
+          onDone: () => { A.finish({ ...K.M.result(), perfect: K.M.result().stars >= 3 }, { stones: K.M.stones }); } });
+        A.model = K.M; K.crane.kohen(X);
+      },
+      cam() { return camFor(lv, F, keyStones(place)[0]); },
+      ready(A) {
+        A.hint = lv === 1 ? 'ימין: מושכים את החבל למטה, לאט ליד המושב. שמאל: מכוונים מעל סימן הזהב' : lv === 2 ? 'שמאל: מסיעים את הזרוע אל הערימה. בקצה התנודה מזיזים חצי ממנה: פעימה, ועוד פעימה' : 'אבן של 5 טון: קו נסיגה, ואחר כך הרווח הצר. נכנסים בלי תנודה ויורדים ישר';
+        if (firstB) st.arrowSeen = 1;
+        A.bot = { left: () => A.left(), right: () => A.right(), M: () => K.M };
+        void giant;
+      },
+      claim(f) { return K ? K.claim(f) : null; },
+      move(f) { if (K) K.move(f); },
+      up(f) { if (K) K.up(f); },
+      frame(dt, A) { if (!K) return; K.frame(dt); A.drain(K.M, () => A.at()); },
+      draw(g, A) { if (K) K.draw(); A.text(`אבן ${Math.min(K ? K.M.i + 1 : 1, K ? K.M.n : 3)} מתוך ${K ? K.M.n : 3} · ${placeName(place)}`, A.W / 2, 150, { px: 15 }); },
+      at(A) { const s = keyStones(place)[K ? Math.min(K.M.i, K.M.n - 1) : 0]; return F ? F.at(s.along, 0, s.y + 2) : null; },
+      dbg() { return K ? { i: K.M.i, phase: K.M.phase, h: +K.M.h.toFixed(2), x: +K.M.x.toFixed(1), hook: +K.M.hook.toFixed(1), swing: +K.M.swing().toFixed(1), pts: K.M.pts, stones: K.M.stones } : {}; },
+      dispose() { setLive(null); },
+    };
+    return act3d(m, X, def);
+  },
+};

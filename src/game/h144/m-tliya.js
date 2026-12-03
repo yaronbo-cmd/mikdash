@@ -134,7 +134,9 @@ export function makeTliya(o = {}) {
   M.hold = (th) => { const S = M.sw(); if (S && (M.part === 'swing' || M.part === 'wtest')) S.hold(th); };
   M.release = () => { const S = M.sw(); if (S) S.release(); };
   M.push = (dp) => { const f = Lf(), S = f.swing; if (!S || (M.part !== 'swing' && M.part !== 'wtest')) return null;
-    if (S.th < 0.05) return ev({ k: 'atStop' });   // (a leaf already at its stop: open it by its edge first, then push) f.pushes++; S.pushBy(dp); f.pending = true; return ev({ k: 'push', dp }); };
+    // (a leaf already at its stop: open it by its edge first, then push)
+    if (S.th < 0.05) return ev({ k: 'atStop' });
+    f.pushes++; S.pushBy(dp); f.pending = true; return ev({ k: 'push', dp }); };
   M.step = (dt) => {
     const f = Lf(), S = f.swing; if (!S) return;
     const n0 = S.events.length; S.step(dt);

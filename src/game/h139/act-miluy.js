@@ -219,7 +219,7 @@ export const MILUY_ACT = {
     function reachT(c, j) { const n = M.nCol, bb = (j - 1) * CELL, b = c % 2 ? -bb : bb, frac = (b + 1.5 * CELL) / (3 * CELL); return 3 * (c + frac) / n; }
     /** build 152 (rule-67 ה2): the section after the roller — this visit's layers of the column, the newest settling; firm or soft at a glance */
     function drawCut(A, g) {
-      const cut = S.cut, H = S.hist[cut.c] || [], x0 = 18, y0 = 150, w = 124, hh = 104, n = Math.max(4, H.length + 1), lh = (hh - 26) / n;
+      const cut = S.cut, H = S.hist[cut.c] || [], x0 = 18, y0 = 150, w = 156, hh = 96, n = Math.max(4, H.length + 1), lh = (hh - 26) / n;
       A.rr(x0 - 8, y0 - 26, w + 16, hh + 52, 12, 'rgba(25,16,6,.72)'); A.text(`חתך בטור ${cut.c + 1}`, x0 + w / 2, y0 - 12, { px: 13 });
       A.rr(x0, y0 + hh - 22, w, 22, 3, '#6E5A40'); A.text('המילוי שמתחת', x0 + w / 2, y0 + hh - 11, { px: 11, stroke: false, c: '#EADBC0' });
       const COL = { good: '#8A6A3E', thin: '#A88A5E', thick: '#7A5C38', pocket: '#8A6A3E', little: '#A88A5E' };

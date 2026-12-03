@@ -171,7 +171,7 @@ export const HOVALA_ACT = {
         // build 152 (ג6): the drift — a red mark at the edge the stone is heading for
         // build 152 (Gemini): in the east the Kidron's side is always marked along the road ahead, before anything drifts
         if (M.region === 'e' && M.phase === 'run') for (const ds of [4, 10]) { const p = at(road, M.s + ds), sg = -Math.sin(p.h) >= 0 ? 1 : -1, x = p.x - Math.sin(p.h) * 3.1 * sg, z = p.z + Math.cos(p.h) * 3.1 * sg, q = A.scr(x, A.ground(x, z) + 0.2, z); A.text(ds === 4 ? 'שפת הקדרון' : '▼', q.x, q.y, { px: 13, c: '#FFC8B0' }); }
-        if (M.side > 0.15) { const p = at(road, M.s + 2), sg = S.sideSign || 1, x = p.x - Math.sin(p.h) * 2.8 * sg, z = p.z + Math.cos(p.h) * 2.8 * sg, q = A.scr(x, A.ground(x, z) + 0.3, z), k = Math.min(1, M.side / HOV.drift.edge); A.disc(q.x, q.y, 16 + 10 * k, `rgba(230,70,50,${0.25 + 0.4 * k})`, '#FF5A4A', 3 + 2 * Math.sin(A.t * 12)); A.text(M.region === 'e' ? 'הקדרון!' : 'השפה!', q.x, q.y - 30, { px: 14, c: '#FFB0A0' }); }
+        if (M.side > 0.15) { const p = at(road, M.s + 5), sg = S.sideSign || 1, x = p.x - Math.sin(p.h) * 3.6 * sg, z = p.z + Math.cos(p.h) * 3.6 * sg, q = A.scr(x, A.ground(x, z) + 0.3, z), k = Math.min(1, M.side / HOV.drift.edge); A.disc(q.x, q.y, 16 + 10 * k, `rgba(230,70,50,${0.25 + 0.4 * k})`, '#FF5A4A', 3 + 2 * Math.sin(A.t * 12)); A.text(M.region === 'e' ? 'הקדרון!' : 'השפה!', q.x, q.y - 30, { px: 14, c: '#FFB0A0' }); }
         // the distance to the mark
         const left = Math.max(0, M.P.L - M.s); A.text(left > 0.5 ? `עוד ${left.toFixed(0)} אמות` : 'כאן עוצרים', A.W / 2, 150, { px: 15 });
       },
@@ -192,7 +192,7 @@ export const HOVALA_ACT = {
       // lies off the road a moment and is hauled back on (the play goes on from there)
       if (S.fall) { const k = Math.min(1, S.fall.t / 1.4); off = S.fall.sign * (HOV.drift.edge + k * (S.fall.east ? 7 : 2.4)); drop = S.fall.east ? k * k * 14 : Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 0.6; if (!S.fall.east && S.fall.t > 2.2) S.fall = null; }
       A.stone.visible = !(S.fall && S.fall.east && S.fall.t > 1.6);
-      A.stone.position.set(p.x + nX * off, y + 0.35 - drop, p.z + nZ * off); A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
+      { const sx = p.x + nX * off, sz = p.z + nZ * off, yo = S.fall && S.fall.east ? y : Math.max(y, A.ground(sx, sz)); A.stone.position.set(sx, yo + 0.35 - drop, sz); }   // (off the road: on the ground that is there — the hill beside it rose over the road's level) A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
       A.stone.rotateX(-Math.atan2(yb - y, 1.5) * 0.8);
       if (M.balOff > HOV.bal.warn && M.P.pairs) A.stone.rotateZ(0.08 * Math.sin(M.t * 9));
       if (M.zone() === 'warn' || M.zone() === 'over') { A.stone.position.y += 0.09 * Math.abs(Math.sin(M.t * 22)); S.dustT = (S.dustT || 0) + 1 / 60; if (S.dustT > 0.35) { S.dustT = 0; try { X.dust(A.stone.position.x, y + 0.2, A.stone.position.z, 4, 1.4); } catch (e) { /* */ } } }   // (build 152, ג3: the stone bounces, dust)

@@ -4,6 +4,7 @@ import * as M from '../src/game/midrash/model.js';
 import * as RK from '../src/game/midrash/ranks.js';
 import { rightGap } from '../src/game/midrash/games/seder.js';
 import { boards } from '../src/game/midrash/games/shemot.js';
+import * as D from '../src/game/midrash/data.js';
 
 const fresh = () => M.norm({});
 test('rank 2 calls after level 1 baki in two groups (one game counts); rise needs the condition', () => {
@@ -16,7 +17,7 @@ test('rank 2 calls after level 1 baki in two groups (one game counts); rise need
 });
 test('rank 3 = the spec: full baki in all 12 + the test; wave 1 gives the test early and keeps it, the rank waits', () => {
   const m = fresh(); m.rank = 2; m.days = 5;
-  for (const g of [1, 2, 9, 10, 12]) Object.assign(M.level(m, g, 1), { st: 'baki', one: 1 });
+  for (const g of D.WAVE) Object.assign(M.level(m, g, 1), { st: 'baki', one: 1 });
   const c = RK.calling(m);
   assert.equal(c.n, 3); assert.equal(c.prep, true, 'an early test, not the rank');
   assert.equal(RK.cond(m, 3).ok, false); assert.equal(RK.cond(m, 3).need, 12);
@@ -24,11 +25,11 @@ test('rank 3 = the spec: full baki in all 12 + the test; wave 1 gives the test e
   assert.equal(RK.calling(m).blocked, true);
   m.days = 6; assert.equal(RK.calling(m).blocked, false);
   assert.equal(RK.testDone(m, 3, 10), true);
-  assert.equal(RK.rise(m, 3), 0, 'no permanent rank on 5 of 12 groups');
+  assert.equal(RK.rise(m, 3), 0, 'no permanent rank on part of the 12 groups');
   assert.equal(RK.calling(m), null, 'the test is kept, no second call');
   for (let g = 1; g <= 12; g++) Object.assign(M.level(m, g, 1), { st: 'baki', one: 0 });
-  // (wave 1 has only 5 groups in D.WAVE: the full condition is unreachable in this wave, as the bar says)
-  assert.equal(RK.cond(m, 3).have <= 5, true);
+  // (waves 1–2 have 9 groups in D.WAVE: the full condition is unreachable until wave 3, as the bar says)
+  assert.equal(RK.cond(m, 3).have <= D.WAVE.length, true);
 });
 test('one-game baki is marked and a good round in a second game completes it', () => {
   const m = fresh();
@@ -41,7 +42,7 @@ test('one-game baki is marked and a good round in a second game completes it', (
 test('the passage test draws 12, at least one from each group of the condition', () => {
   const d = RK.testDraw(fresh(), 3, () => 0.3);
   assert.equal(d.length, 12);
-  for (const g of [1, 2, 9, 10, 12]) assert.ok(d.some((x) => x.g === g), 'group ' + g);
+  for (const g of D.WAVE) assert.ok(d.some((x) => x.g === g), 'group ' + g);
 });
 test('Timeline: the right gap of a card among the placed ones', () => {
   assert.equal(rightGap([2, 5], 0), 0); assert.equal(rightGap([2, 5], 3), 1); assert.equal(rightGap([2, 5], 7), 2);

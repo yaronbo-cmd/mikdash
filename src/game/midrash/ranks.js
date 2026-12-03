@@ -1,4 +1,4 @@
-/* ── m147 גל 1 ── midrash/ranks.js — דרגות הכהונה 1–5 (spec §6, wave 1). Pure: the conditions, the passage test's draw, the rank-up.
+/* ── m147 גל 1–2 ── midrash/ranks.js — דרגות הכהונה 1–8 (spec §6; wave 1: 1–5, wave 2: 6–8). Pure: the conditions, the passage test's draw, the rank-up.
  * Structure of Pokémon Legends: Arceus: when the condition holds, "הממונה קורא לך"; the child goes to the memune in לשכת הגזית
  * (מידות ה, ד), reports (sees the mastery), passes the passage test where the rank has one, and receives the rank in a ceremony.
  * WAVE 1 (after review round 1): the conditions stay the spec's ("בכל 12" = 12). Only 5 groups are open, so ranks 3–5 wait for the
@@ -13,7 +13,11 @@ export const RANKS = [
   { n: 2, he: 'פרח כהונה', src: 'תמיד א, א', opens: '״אתגר מעורב״: חזרה על מה שטעית בו' },
   { n: 3, he: 'כהן', src: 'רמב״ם כלי המקדש ד, יט', opens: 'טקס הבדיקה בלשכת הגזית ולבישת לבנים (מידות ה, ד)', test: 1, garb: 'midrash-garb-lavan' },
   { n: 4, he: 'ראש בית אב', src: 'רמב״ם כלי המקדש ד, יא', opens: '״הרכבה עיוורת״ בצופה' },
-  { n: 5, he: 'ראש משמר', src: 'רמב״ם כלי המקדש ד, ג', opens: 'בודק המומים, רמה 3' },
+  { n: 5, he: 'ראש משמר', src: 'רמב״ם כלי המקדש ד, ג', opens: 'בודק המומים, רמות 3–4' },
+  // wave 2 (spec §6): ranks 6–8; the combined tests they ask for open by content at any rank (§7), so a child can pass them early
+  { n: 6, he: 'גזבר', src: 'משנה שקלים ה, ב', opens: 'מבחנים משולבים ברמה 3 (זירות עם פרטי מידות ומספרים)', combo: 'combo-korban' },
+  { n: 7, he: 'אמרכל', src: 'משנה שקלים ה, ב', opens: '״מפתחות״: ערכים מתקדמים', combo: 'combo-makom' },
+  { n: 8, he: 'קתיקול', src: 'רמב״ם כלי המקדש ד, יז', opens: '״איפה אני״ (מפת העזרה, רמה 4)' },
 ];
 export const NOTE = 'דרגות ידע במשחק. התארים מהמקורות; במקדש ניתנו לפי ייחוס ומינוי, לא לפי מבחן.';
 
@@ -37,6 +41,13 @@ export function cond(m, n) {
   }
   if (n === 4) { const o = openAt(2).length, have = fullAt(m, 2).length; return { ok: have >= 4, have, need: 4, text: `רמה 2 ״בקיא״ מלא בארבע קבוצות${o < 4 ? ` · עכשיו פתוחות ${o}, הרביעית מגיעה בגל הבא` : ''}` }; }
   if (n === 5) { const o = openAt(2).length, have = fullAt(m, 2).length; return { ok: have >= 12, have, need: 12, text: `רמה 2 ״בקיא״ מלא בכל 12 הקבוצות${wait(o)}` }; }
+  const combo = (id) => !!(m.tests && m.tests[id] && m.tests[id].passed != null);
+  const he = (id) => (D.COMBOS.find((t) => t.id === id) || {}).he;
+  if (n === 6 || n === 7) {
+    const need = n === 6 ? 3 : 6, have = fullAt(m, 3).length, id = RANKS[n].combo, done = combo(id);
+    return { ok: have >= need && done, have: Math.min(have, need) + (done ? 1 : 0), need: need + 1, text: `רמה 3 ״בקיא״ מלא ב-${need} קבוצות (${Math.min(have, need)}/${need}) ומבחן משולב ״${he(id)}״ (${done ? 'עבר ✓' : 'עוד לא'})` };
+  }
+  if (n === 8) { const o = openAt(3).length, have = D.WAVE.filter((g) => M.level(m, g, 3).st === 'shalet').length; return { ok: have >= 12, have, need: 12, text: `רמה 3 ״שולט״ בכל 12 הקבוצות${wait(o)}` }; }
   return { ok: false, have: 0, need: 1, text: 'בגל הבא' };
 }
 const passed = (m, n) => !!(m.tests && m.tests['rank' + n] && m.tests['rank' + n].passed != null);

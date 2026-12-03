@@ -85,3 +85,15 @@ export function makeRound(seed) {
   for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
   return out.map((s, i) => ({ ...s, id: `tik-${s.a}-${SCENES.indexOf(s)}`, n: i }));
 }
+/** wave 2: what the card engine (tik/index.js) needs to draw this test; "מקום ועבודה" (tik/makom.js) gives its own */
+export const SPEC = {
+  title: 'תיק קרבן', lead: 'מה ידוע על הקרבן שבתיק?', who: 'הקרבן',
+  slots: ['name', 'sh', 'eat', 'where', 'until'],
+  slotHe: { name: 'הקרבן', sh: 'מקום השחיטה', eat: 'למי', where: 'איפה', until: 'עד מתי' },
+  /** the card's sentence; s(slot) draws a blank */
+  sentence: (s) => `${s('name')} נשחט ${s('sh')}, ונאכל ${s('eat')} ${s('where')}, ${s('until')}.`,
+  given: ['sh', 'eat', 'until'],
+  kindOf: { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat', toKohen: 'eat' },
+  proofNames: () => NAMES.filter((k) => k !== 'פסח'),
+  srcOf: (a) => K[a].src,
+};

@@ -1,31 +1,47 @@
 # בית המדרש — דוח תוכן (נוצר אוטומטית)
 
-קבצים: tochen-sevev-1.json, tochen-sevev-2.json, tochen-sevev-3.json. קבוצות הגל: 1, 2, 9, 10, 12.
+קבצים: tochen-sevev-1.json, tochen-sevev-2.json, tochen-sevev-3.json. קבוצות הגל: 1, 2, 4, 5, 7, 9, 10, 11, 12.
 
-במאגר הפעיל: 202 פריטים, 229 שאלות, 6 שרשראות, 19 משימות מפה. שגיאות: 0. אזהרות: 25.
+במאגר הפעיל: 376 פריטים, 460 שאלות, 10 שרשראות, 19 משימות מפה. שגיאות: 0. אזהרות: 81.
 
-| קבוצה-רמה | פריטים | שאלות | שמות | מפה | סדר | נפתחת | משחקים |
-|---|---|---|---|---|---|---|---|
-| 1-1 | 10 | 13 | 6 | 2 | 0 | כן | shemot |
-| 1-2 | 11 | 13 | 0 | 6 | 13 | כן | mapa, seder |
-| 1-3 | 13 | 16 | 0 | 0 | 0 | לא | — |
-| 1-4 | 9 | 11 | 0 | 3 | 0 | לא | — |
-| 2-1 | 9 | 9 | 7 | 0 | 0 | כן | shemot |
-| 2-2 | 9 | 11 | 0 | 4 | 5 | כן | mapa, seder |
-| 2-3 | 11 | 11 | 0 | 0 | 0 | לא | — |
-| 2-4 | 11 | 13 | 0 | 0 | 0 | לא | — |
-| 9-1 | 10 | 11 | 4 | 0 | 0 | כן | shemot |
-| 9-2 | 10 | 11 | 0 | 2 | 9 | כן | seder |
-| 9-3 | 11 | 14 | 0 | 0 | 0 | לא | — |
-| 9-4 | 9 | 11 | 0 | 0 | 0 | לא | — |
-| 10-1 | 9 | 9 | 5 | 1 | 0 | כן | shemot |
-| 10-2 | 10 | 10 | 0 | 0 | 0 | לא | — |
-| 10-3 | 9 | 10 | 0 | 0 | 0 | לא | — |
-| 10-4 | 11 | 12 | 1 | 0 | 0 | לא | — |
-| 12-1 | 9 | 10 | 7 | 0 | 0 | כן | shemot |
-| 12-2 | 10 | 11 | 0 | 1 | 0 | לא | — |
-| 12-3 | 11 | 12 | 3 | 0 | 0 | לא | — |
-| 12-4 | 10 | 11 | 0 | 0 | 7 | לא | seder |
+| קבוצה-רמה | פריטים | שאלות | שמות | מפה | סדר | שערים | מידות | נפתחת | משחקים |
+|---|---|---|---|---|---|---|---|---|---|
+| 1-1 | 10 | 13 | 6 | 2 | 0 | 2 | 0 | כן | shemot |
+| 1-2 | 11 | 13 | 0 | 6 | 13 | 0 | 0 | כן | mapa, seder |
+| 1-3 | 13 | 16 | 0 | 0 | 0 | 0 | 13 | כן | midot |
+| 1-4 | 9 | 11 | 0 | 3 | 0 | 8 | 0 | כן | shearim |
+| 2-1 | 9 | 9 | 7 | 0 | 0 | 1 | 1 | כן | shemot |
+| 2-2 | 9 | 11 | 0 | 4 | 5 | 0 | 0 | כן | mapa, seder |
+| 2-3 | 11 | 11 | 0 | 0 | 0 | 0 | 6 | כן | midot |
+| 2-4 | 11 | 13 | 0 | 0 | 0 | 10 | 1 | כן | shearim |
+| 4-1 | 10 | 12 | 3 | 0 | 0 | 8 | 1 | כן | shearim |
+| 4-2 | 9 | 14 | 8 | 0 | 0 | 4 | 0 | כן | shemot, shearim |
+| 4-3 | 12 | 19 | 4 | 0 | 0 | 3 | 7 | כן | shemot, midot |
+| 4-4 | 11 | 13 | 0 | 0 | 0 | 12 | 1 | כן | shearim |
+| 5-1 | 10 | 12 | 5 | 0 | 0 | 7 | 0 | כן | shemot, shearim |
+| 5-2 | 10 | 12 | 6 | 0 | 0 | 6 | 0 | כן | shemot, shearim |
+| 5-3 | 10 | 14 | 1 | 0 | 9 | 4 | 3 | כן | seder, shearim |
+| 5-4 | 12 | 16 | 1 | 0 | 0 | 12 | 1 | כן | shearim |
+| 7-1 | 11 | 14 | 0 | 0 | 0 | 6 | 0 | כן | shearim |
+| 7-2 | 10 | 11 | 0 | 0 | 0 | 4 | 0 | כן | shearim |
+| 7-3 | 10 | 13 | 2 | 0 | 5 | 5 | 0 | כן | seder, shearim |
+| 7-4 | 12 | 14 | 0 | 0 | 0 | 10 | 1 | כן | shearim |
+| 9-1 | 10 | 11 | 4 | 0 | 0 | 2 | 1 | כן | shemot |
+| 9-2 | 10 | 11 | 0 | 2 | 9 | 0 | 0 | כן | seder |
+| 9-3 | 11 | 14 | 0 | 0 | 0 | 0 | 10 | כן | midot |
+| 9-4 | 9 | 11 | 0 | 0 | 0 | 9 | 1 | כן | shearim |
+| 10-1 | 9 | 9 | 5 | 1 | 0 | 2 | 0 | כן | shemot |
+| 10-2 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | לא | — |
+| 10-3 | 9 | 10 | 0 | 0 | 0 | 0 | 7 | לא | midot |
+| 10-4 | 11 | 12 | 1 | 0 | 0 | 10 | 0 | לא | shearim |
+| 11-1 | 11 | 15 | 2 | 0 | 0 | 0 | 7 | כן | midot |
+| 11-2 | 13 | 19 | 6 | 0 | 0 | 4 | 1 | כן | shemot, shearim |
+| 11-3 | 11 | 15 | 1 | 0 | 4 | 2 | 9 | כן | seder, midot |
+| 11-4 | 12 | 18 | 4 | 0 | 0 | 8 | 3 | כן | shemot, shearim |
+| 12-1 | 9 | 10 | 7 | 0 | 0 | 1 | 1 | כן | shemot |
+| 12-2 | 10 | 11 | 0 | 1 | 0 | 0 | 0 | לא | — |
+| 12-3 | 11 | 12 | 3 | 0 | 0 | 0 | 8 | לא | midot |
+| 12-4 | 10 | 11 | 0 | 0 | 7 | 9 | 0 | לא | seder, shearim |
 
 ## אזהרות
 - q-mk-1-06-1: makom without a map task (not in מפת העזרה yet)
@@ -53,3 +69,59 @@
 - q-kh-2-06-1: makom without a map task (not in מפת העזרה yet)
 - q-kh-2-08-1: makom without a map task (not in מפת העזרה yet)
 - q-kh-2-10-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-1-01-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-1-02-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-1-03-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-1-04-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-1-11-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-2-04-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-2-05-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-2-06-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-2-07-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-2-07-2: makom without a map task (not in מפת העזרה yet)
+- q-mq-3-04-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-3-06-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-3-06-2: makom without a map task (not in מפת העזרה yet)
+- q-mq-4-12-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-3-08-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-4-04-1: makom without a map task (not in מפת העזרה yet)
+- q-mq-4-08-1: makom without a map task (not in מפת העזרה yet)
+- q-md-2-01-1: makom without a map task (not in מפת העזרה yet)
+- q-md-2-03-1: makom without a map task (not in מפת העזרה yet)
+- q-md-2-03-2: makom without a map task (not in מפת העזרה yet)
+- q-md-2-07-1: makom without a map task (not in מפת העזרה yet)
+- q-md-2-07-2: makom without a map task (not in מפת העזרה yet)
+- q-md-2-08-1: makom without a map task (not in מפת העזרה yet)
+- q-md-2-09-1: makom without a map task (not in מפת העזרה yet)
+- q-md-4-04-1: makom without a map task (not in מפת העזרה yet)
+- q-mk-1-02-1: midot without one number ("500 על 500 אמה") → not in בנה במידות yet
+- q-mk-3-01-1: midot without one number ("135 על 135 אמה") → not in בנה במידות yet
+- q-mk-3-06-1: midot without one number ("שתיים וחצי אמות") → not in בנה במידות yet
+- q-kl-3-01-1: midot without one number ("32 על 32 אמה") → not in בנה במידות yet
+- q-kl-3-02-1: midot without one number ("24 על 24 אמה") → not in בנה במידות yet
+- q-kl-3-07-1: midot without one number ("אמה על אמה") → not in בנה במידות yet
+- q-kl-3-10-1: midot without one number ("חצי לוג") → not in בנה במידות yet
+- q-tm-3-03-1: midot without one number ("בשמונה וחצי") → not in בנה במידות yet
+- q-tm-3-10-1: midot without one number ("92") → not in בנה במידות yet
+- q-tm-4-01-2: midot without one number ("צלוחית מים") → not in בנה במידות yet
+- q-tm-3-11-1: midot without one number ("בשש וחצי") → not in בנה במידות yet
+- q-kt-3-02-2: midot without one number ("לכהן הגדול ביום הכיפורים") → not in בנה במידות yet
+- q-kt-3-12-1: midot without one number ("רובע הקב") → not in בנה במידות yet
+- q-kh-3-07-1: midot without one number ("איל") → not in בנה במידות yet
+- q-bh-2-01-2: midot without one number ("כרשינה") → not in בנה במידות yet
+- q-bh-2-05-2: midot without one number ("בעלת מום") → not in בנה במידות yet
+- q-bh-3-04-1: midot without one number ("שנתיים") → not in בנה במידות yet
+- q-bh-3-05-1: midot without one number ("לא כבש ולא איל") → not in בנה במידות yet
+- q-bh-3-06-1: midot without one number ("פסול") → not in בנה במידות yet
+- q-bh-3-08-1: midot without one number ("כשר") → not in בנה במידות yet
+- q-bh-3-08-2: midot without one number ("בעל מום") → not in בנה במידות yet
+- q-sk-4-12-1: midot without one number ("מעה כסף") → not in בנה במידות yet
+- q-sk-4-13-1: midot without one number ("פר ושעיר") → not in בנה במידות yet
+- q-mq-1-05-1: midot without one number ("שני ימים ולילה אחד") → not in בנה במידות yet
+- q-mq-1-06-1: midot without one number ("עד חצות הלילה") → not in בנה במידות yet
+- q-mq-1-08-2: midot without one number ("עד חצות") → not in בנה במידות yet
+- q-mq-2-02-1: midot without one number ("יום ולילה, עד חצות") → not in בנה במידות yet
+- q-md-1-03-1: midot without one number ("ראש חודש") → not in בנה במידות yet
+- q-md-1-12-1: midot without one number ("בעשירי לחודש השביעי") → not in בנה במידות yet
+- q-md-3-03-1: midot without one number ("אחת למעלה ושבע למטה") → not in בנה במידות yet
+- q-md-4-05-1: midot without one number ("אמה") → not in בנה במידות yet

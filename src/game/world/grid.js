@@ -117,6 +117,7 @@ function makeBook() {
   stages.s13 = s13(stages.s12);   // ── h136 ── (build 136: stage 13's section, derived from places.js ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL) ── /h136 ──   // ── h135 ── (build 135: stage 12's section, derived from places.js KIYOR, KIYOR_MECHANISM, GAZIT) ── /h135 ──
   stages.s14 = s14(stages.s13, stages.s05);   // ── h137 ── (build 137: stage 14's section, derived from places.js HEICHAL, KODESH, UPPER_OPENINGS and stage 05's wood chamber) ── /h137 ──
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
+  stages.camp = camp();   // ── m149 ── (build 149: "מחנה הבונים", spec docs/specs/machane-habonim-he.md §5 — BOOK.camp at כב־צ9) ── /m149 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -1996,5 +1997,45 @@ function s15(S14) {
 }
 // ── /h138 ──
 // ── /h137 ──
+
+// ── m149 ── "מחנה הבונים" (spec docs/specs/machane-habonim-he.md §2.1, §5): the builders' camp at כב־צ9, north of the 500-amah square,
+// west of the Mount, over the quarry road. Ten plots 28 × 28 in two columns of five along north–south, a 4-amah path between and
+// round them; the main street is the middle path (x −264 … −260). Plot 1 (the west column's southern, nearest the gate) is always the
+// player's own until there is a server. The ground's height is NEVER stored here: the camp reads it from the world at run time. המחשה.
+function camp() {
+  const P = 28, W = 4, X0 = -296, X1 = -228, Z0 = -476, Z1 = -312, CX = -262, CZ = -394;
+  const colX = { w: X0 + W + P / 2, e: X1 - W - P / 2 };   // −278, −246
+  const plotZ = (k) => Z1 - W - P / 2 - (k - 1) * (P + W);   // k 1 … 5 from the south: −330, −362, −394, −426, −458
+  const plots = {};
+  for (let n = 1; n <= 10; n++) {
+    const col = n <= 5 ? 'w' : 'e', k = n <= 5 ? n : n - 5, x = colX[col], z = plotZ(k), side = col === 'w' ? 1 : -1;   // (side: the street's side of the plot, +x for the west column)
+    plots[n] = { n, col, x, z, x0: x - P / 2, x1: x + P / 2, z0: z - P / 2, z1: z + P / 2,
+      stand: { x: CX - side * 1, z }, table: { x: CX + side * 1, z: z + 8 }, face: side };
+  }
+  const C = {
+    src: 'קדמוניות טו, יא, ב (אומנים ועגלות; המחנה עצמו המחשה)',
+    centre: { x: CX, z: CZ }, box: { x0: X0, x1: X1, z0: Z0, z1: Z1 }, plot: P, path: W,
+    street: { x0: CX - 2, x1: CX + 2, z0: Z0, z1: Z1 },
+    gate: { x: CX, z: -314 },
+    unload: { x: CX, z: -307, x0: -266, x1: -258, z0: -310, z1: -304 },
+    road: { from: { x: CX, z: -314 }, to: { x: -120, z: -300 } },   // (to: BOOK.s01's road:n, the quarry road)
+    plots,
+    tiers: { a: { area: 12, h: 6 }, b: { area: 20, h: 8 }, c: { area: 28, h: 10 } },
+  };
+  const E = [];
+  const e = (id, kind, x, z, label, more) => E.push(ent(id, kind, x, z, label, ILL, more));
+  e('camp', 'camp', CX, CZ, 'מרכז מחנה הבונים: שני טורי המגרשים; דרומה ההר והמקדש');
+  e('camp:gate', 'gate', C.gate.x, C.gate.z, 'הכניסה מדרום, תחילת הרחוב הראשי');
+  e('camp:street', 'street', CX, (Z0 + Z1) / 2, 'הרחוב הראשי, x −264 עד −260, לכל האורך', { extra: { box: [CX - 2, Z0, CX + 2, Z1] } });
+  for (const p of Object.values(plots)) {
+    e(`camp:plot:${p.n}`, 'plot', p.x, p.z, `מגרש ${p.n} (${p.col === 'w' ? 'הטור המערבי' : 'הטור המזרחי'}), 28×28`, { extra: { box: [p.x0, p.z0, p.x1, p.z1] } });
+    e(`camp:plot:${p.n}:stand`, 'stand', p.stand.x, p.stand.z, `עמדת הכהן מול מגרש ${p.n}`);
+    e(`camp:plot:${p.n}:table`, 'table', p.table.x, p.table.z, `שולחן הדגמים של מגרש ${p.n}, ברחוב, צמוד לגבול המגרש`);
+  }
+  e('camp:unload', 'bay', C.unload.x, C.unload.z, 'מפרץ הפריקה של העגלה, מחוץ למחנה מדרום לכניסה (8×6)', { extra: { box: [C.unload.x0, C.unload.z0, C.unload.x1, C.unload.z1] } });
+  e('camp:road', 'road', (C.road.from.x + C.road.to.x) / 2, (C.road.from.z + C.road.to.z) / 2, 'חיבור לדרך המחצבה: מהכניסה אל road:n');
+  return { ...C, entries: E };
+}
+// ── /m149 ──
 
 export const BOOK = makeBook();

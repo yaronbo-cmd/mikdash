@@ -95,6 +95,7 @@ export const CSS = `
 .mch .m-sheet.m-photo img{flex:1;min-height:0;object-fit:contain;background:#2A1E10}
 .mch .m-sheet.m-photo a.b{text-decoration:none}
 body.mch-on>*:not(canvas):not(.mch):not(script):not(style):not(.mch-keep){visibility:hidden!important}
+body.mch-on>canvas:not(.mch-keep){visibility:hidden!important}
 body.mch-on>*:not(canvas):not(.mch):not(script):not(style):not(.mch-keep) *{visibility:hidden!important}
 @media (max-height:420px){.mch .m-slot{width:50px;height:58px}.mch .m-slot .m-sw{width:28px;height:24px}.mch .m-right{bottom:94px}.mch .m-joy{width:116px;height:116px}.mch .m-joy i{left:33px;top:33px}}
 `;

@@ -320,7 +320,7 @@ export function createCampWorld(o) {
       if (!A.from) {
         cart.updateMatrixWorld(true); A.from = []; A.to = [];
         const n = crates.children.length, y0 = streetY(U.x, U.z);
-        crates.children.slice().forEach((c, i) => { const w = new T.Vector3(); c.getWorldPosition(w); A.from.push(w); A.to.push(new T.Vector3(U.x0 + 1 + (U.x1 - U.x0 - 2) * (n > 1 ? i / (n - 1) : 0.5), y0 + 0.36, U.z - 2.2)); loose.add(c); c.position.copy(w); });
+        crates.children.slice().forEach((c, i) => { const w = new T.Vector3(); c.getWorldPosition(w); A.from.push(w); A.to.push(new T.Vector3(U.x0 + 1 + (U.x1 - U.x0 - 2) * (n > 1 ? i / (n - 1) : 0.5), y0 + 0.36, U.z + 2.6)); loose.add(c); c.position.copy(w); });
       }
       const L = loose.children;
       L.forEach((c, i) => { const u = Math.min(1, Math.max(0, (A.t - i * 0.18) / 0.5)); c.position.lerpVectors(A.from[i], A.to[i], u); c.position.y += Math.sin(Math.PI * u) * 1.6; c.rotation.y = u * 0.6 * (i % 2 ? 1 : -1); });

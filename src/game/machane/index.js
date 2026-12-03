@@ -123,7 +123,7 @@ export function mountMachane(host) {
     st.saved = { p: camera.position.clone(), t: controls.target.clone(), near: camera.near, en: controls.enabled };
     controls.enabled = false; controls.autoRotate = false;
     camera.near = 0.3; camera.updateProjectionMatrix();
-    document.body.classList.add('mch-on');
+    document.body.classList.add('mch-on'); try { host.renderer.domElement.classList.add('mch-keep'); } catch (e) { /* */ }
     buildRoot(); showStand();
     // the tier may have grown since the last visit (§7: the rope falls, the new earth spreads in gold dust)
     const tr = tier(), TT = M.TIERS[tr];
@@ -554,7 +554,7 @@ export function mountMachane(host) {
     const mats = Object.entries(S.cart).filter(([, n]) => n > 0).map(([m]) => m);
     st.cam.fly = null;
     const bay = V(CAMP.unload.x, W.streetY(CAMP.unload.x, CAMP.unload.z), CAMP.unload.z);
-    await flyCam({ t: bay.clone().add(V(0, 1, 0)), p: bay.clone().add(V(-14, 9, -12)) }, 1200);
+    await flyCam({ t: bay.clone().add(V(0, 1, 0)), p: bay.clone().add(V(-4, 8, 13)) }, 1200);   // (from the road's side, south of the bay: the gate stands behind the crates, never in front)
     sfx('cart', { level: 2 });
     const hold = viewCam.position.clone(); st.cam.fly = { s: performance.now(), ms: 1e9, p0: hold, t0: bay.clone(), p1: hold.clone(), t1: bay.clone(), res: null };   // (the pose as rendered: the shared camera holds the follow camera's between frames)
     const spots = await W.cartVisit(mats);
@@ -571,9 +571,12 @@ export function mountMachane(host) {
           W.openCrate(i); flyMat(mat); burst(parseFloat(b.style.left), parseFloat(b.style.top), '✨', 6); toast(`+${n} ${M.MATS[mat].he}`, '📦'); sfx('coinsIn', { level: 1 }); buzz([10, 20]);
           if (--left <= 0) setTimeout(finish, 650);
         });
-        b.style.left = ((q.x + 1) / 2 * innerWidth).toFixed(0) + 'px'; b.style.top = ((1 - q.y) / 2 * innerHeight).toFixed(0) + 'px';
+        b.dataset.x = (q.x + 1) / 2 * innerWidth; b.dataset.y = Math.max(190, Math.min(innerHeight - 90, (1 - q.y) / 2 * innerHeight));
         root.appendChild(b); btns.push(b);
       });
+      // the buttons never on top of each other: at least 84 px apart along the bay, centred where the crates are
+      const sx = btns.map((b) => +b.dataset.x).sort((a, b) => a - b), mid = (sx[0] + sx[sx.length - 1]) / 2, span = Math.max(sx[sx.length - 1] - sx[0], 84 * (btns.length - 1));
+      btns.slice().sort((a, b) => a.dataset.x - b.dataset.x).forEach((b, i) => { const x = btns.length > 1 ? mid - span / 2 + span * i / (btns.length - 1) : mid; b.style.left = Math.max(50, Math.min(innerWidth - 50, x)).toFixed(0) + 'px'; b.style.top = (+b.dataset.y).toFixed(0) + 'px'; });
       if (got.length > 1) toast('העגלה הגיעה! נגיעה בארגזים פותחת אותם', '📦');
       st.crates = { open: () => btns.slice().forEach((b, i) => setTimeout(() => b.click(), i * 120)), finish };
       if (o.auto) st.crates.open();

@@ -13,14 +13,14 @@
  * root.__shayara exposes the world and the layout to a test robot (read-only use). */
 import { makeWorld, input, stepWorld, gradeOf, mine, bodyOf, levelOf, lenOf, quantDir, R_HEAD, JUGS_MAX, DT } from './model.js';
 import { paintSand, drawRock, drawBundle, drawJug, drawOasis, drawCamel, drawGlow, drawTag, drawHeart, CLOTH, ME_CLOTH, BOSS_CLOTH, TAG, lin, rad, GOLD, FONT, SERIF } from './art.js';
-import { goalLine, featuresOf } from './levels.js';
+import { goalLine, featuresOf, perfectLine, huntName } from './levels.js';
 
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const TAU = Math.PI * 2, hyp = Math.hypot;
 export const YOU_MS = 3000;
-export const JOY_R = 56, DEAD = 10, BOOST_PX = 88, JOY_SIDE = 0.55, SMALL_ARROWS = 2, SMALL_NEAR = 16, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
+export const JOY_R = 56, DEAD = 10, BOOST_PX = 88, JOY_SIDE = 0.55, SMALL_ARROWS = 0, SMALL_NEAR = 16, MAP_W = 112, MAP_H = 68, BOARD_W = 300, BOARD_H = 56, HEART = 28, TAG_PX = 28;
 export const CARDS = {
   P: { name: 'שיירה גדולה שלא רודפת', line: 'המספר שלה אדום: היא גדולה ממך. היא לא רודפת, רק מסיירת. אל תיכנס בה, ואל תעמוד בדרך של הראש שלה!' },
   boost: { name: 'נאדות ו״רוח״', line: 'אספו נאד מים ולחצו על ״רוח״: השיירה רצה מהר יותר לזמן קצר. אפשר לשאת עד 3 נאדות.' },
@@ -76,6 +76,25 @@ export function clampCam(W, cam, Wd, Hd) {
   const [aw, ah] = W.arena, hw = Wd / cam.s / 2, hh = (Hd || Wd) / cam.s / 2;
   const cl = (v, h, a) => (2 * h >= a ? a / 2 : Math.max(h, Math.min(a - h, v)));
   return { ...cam, cx: cl(cam.cx, hw, aw), cy: cl(cam.cy, hh, ah) };
+}
+/** review round 2 (a caravan to manage, not only to dodge): the one nearest caravan you can join (the boss too once you are
+ *  bigger) and the one nearest danger (a bigger caravan with a part within its R_see of your head; a hunter on its way first).
+ *  → { prey, danger } (caravans or null) */
+export function focusOf(W) {
+  const my = mine(W), me = W.me;
+  let prey = null, pd = Infinity, danger = null, dd = Infinity;
+  for (const c of W.bots) {
+    if (!c.on) continue;
+    const d = hyp(c.x - me.x, c.y - me.y);
+    if (c.lvl < my && d < pd) { pd = d; prey = c; }
+    if (c.lvl > my && W.ghost <= 0) {
+      bodyOf(W, c); let m = Infinity;
+      for (let i = 0; i < c.len; i++) m = Math.min(m, hyp(c.bx[i] - me.x, c.by[i] - me.y));
+      const k = m - (c.st === 'hunt' || c.st === 'alert' ? 100 : 0);
+      if (m < (c.see || 5) && k < dd) { dd = k; danger = c; }
+    }
+  }
+  return { prey, danger };
 }
 /** the caravans with an edge arrow (§4.2, §4.11 ו): the boss always; every bigger caravan whose any part is within 5 of any part
  *  of mine; every hunter on its way ("!" or chase). → [{ c, boss }] (the caller drops the ones whose head is on screen) */
@@ -317,6 +336,22 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         const i = Math.max(1, Math.min(me.len - 1, q.to)), tx = me.bx[i], ty = me.by[i], e = ease(f);
         g.save(); g.globalAlpha = 1 - f * 0.7; drawCamel(g, q.x + (tx - q.x) * e, q.y + (ty - q.y) * e - Math.sin(f * Math.PI) * 0.8, q.ang, { cloth: q.cloth, big: q.big }); g.restore();
       }
+      // the nearest caravan to join (a soft green pulse) and the nearest danger (a red pulse): one of each, no more
+      const fo = focusOf(W), pulse = 0.5 + 0.5 * Math.sin(t / 180);
+      if (fo.danger) { const c = fo.danger; g.save(); g.strokeStyle = `rgba(226,52,40,${0.55 + 0.35 * pulse})`; g.lineWidth = 0.13; g.beginPath(); g.arc(c.x, c.y, 0.95 + 0.25 * pulse, 0, TAU); g.stroke(); g.restore(); }
+      if (fo.prey && fo.prey.id !== W.chain.mark) {
+        const c = fo.prey; g.save(); g.strokeStyle = `rgba(90,220,90,${0.45 + 0.35 * pulse})`; g.lineWidth = 0.11; g.beginPath(); g.arc(c.x, c.y, 0.85 + 0.2 * pulse, 0, TAU); g.stroke();
+        // a small beam from your head toward it when it is far or near the screen's edge
+        const p = toScreen(c.x, c.y), edge = p.x < Wd * 0.12 || p.x > Wd * 0.88 || p.y < Hd * 0.15 || p.y > Hd * 0.85, d = hyp(c.x - W.me.x, c.y - W.me.y);
+        if (edge || d > 9) {
+          const a = Math.atan2(c.y - W.me.y, c.x - W.me.x), r0 = 1.3, r1 = 2.3;
+          g.translate(W.me.x, W.me.y); g.rotate(a);
+          g.fillStyle = lin(g, r0, 0, r1, 0, [[0, 'rgba(90,220,90,0)'], [1, `rgba(90,220,90,${0.55 + 0.3 * pulse})`]]);
+          g.beginPath(); g.moveTo(r0, -0.12); g.lineTo(r1, -0.12); g.lineTo(r1, 0.12); g.lineTo(r0, 0.12); g.closePath(); g.fill();
+          g.fillStyle = `rgba(90,220,90,${0.7 + 0.3 * pulse})`; g.beginPath(); g.moveTo(r1 + 0.45, 0); g.lineTo(r1, -0.3); g.lineTo(r1, 0.3); g.closePath(); g.fill();
+        }
+        g.restore();
+      }
       // the hunt chain's gold ring (§4.11 ב)
       if (W.chain.mark) { const c = W.bots.find((b) => b.id === W.chain.mark); if (c && c.on) { g.save(); g.strokeStyle = '#FFD24A'; g.lineWidth = 0.12; g.setLineDash([0.3, 0.2]); g.lineDashOffset = -t / 200; g.beginPath(); g.arc(c.x, c.y, 1.0 + 0.1 * Math.sin(t / 150), 0, TAU); g.stroke(); g.restore(); } }
       // the gold ring of a level up, and the circle where a hit was (§4.4 הוגנות)
@@ -373,6 +408,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
       }
       // the points "perfect" asks for (levels 1–8), beside the hearts
       if (L.pxp) { const got = W.xp >= L.pxp; text(`${got ? '✓ ' : ''}נקודות ${Math.min(W.xp, L.pxp)}/${L.pxp}`, VW / 2 - 104, b.y + b.h + 18, 14, got ? '#B8FF9A' : '#FFF6E0', 800, 'center', FONT, 'rtl', 4); }
+      // the hunt chain "perfect" asks for (review round 3), on the hearts' other side
+      if (L.pch) { const got = W.maxChain >= L.pch; text(`${got ? '✓ ' : ''}${huntName(L.pch)}`, VW / 2 + 104, b.y + b.h + 18, 14, got ? '#B8FF9A' : '#FFF6E0', 800, 'center', FONT, 'rtl', 4); }
       // the jugs on the button
       if (hasJugs) { boostBtn.querySelector('b').textContent = `${W.jugs}/${JUGS_MAX}`; boostBtn.classList.toggle('off', W.jugs === 0 && W.boostD <= 0); boostBtn.classList.toggle('on', W.boostD > 0); }
       // the mini-map
@@ -454,18 +491,25 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
           chip((Wd - ww) / 2, cy - hh / 2, ww, hh, 'rgba(20,12,4,0.7)', 18);
           g.font = `900 26px ${SERIF}`; const f1 = Math.min(26, (26 * (ww - 30)) / Math.max(1, g.measureText(title).width));
           text(title, Wd / 2, cy - 14, f1, '#FFE27A', 900, 'center', SERIF, 'rtl', 5);
-          const gl = goalLine(L) + (L.pxp ? ` · מושלם: ${L.pxp} נקודות בלי לאבד לב` : ''); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
+          const gl = goalLine(L) + (perfectLine(L) ? ` · ${perfectLine(L)}` : ''); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
           text(gl, Wd / 2, cy + 22, Math.max(10.5, f3), '#FFF3D6', 800, 'center');
           g.restore();
         }
       }
       if (finale && t >= finale.t0) {
         const q = Math.min(1, (t - finale.t0) / 420), win = finale.kind === 'win';
-        g.save(); g.globalAlpha = q * (win ? 0.4 : 0.55); g.fillStyle = win ? '#3A1E00' : '#140C04'; g.fillRect(0, 0, Wd, Hd); g.restore();
+        g.save(); g.globalAlpha = q * (win ? 0.62 : 0.66); g.fillStyle = win ? '#1E1000' : '#140C04'; g.fillRect(0, 0, Wd, Hd); g.restore();
         if (win && !REDUCED) { g.save(); g.globalAlpha = (finale.grade === 'perfect' ? 0.32 : 0.2) * q; g.translate(Wd / 2, Hd * 0.42); g.rotate(t / 2400); for (let k = 0; k < 16; k++) { g.rotate(TAU / 16); g.fillStyle = '#FFE7A0'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.max(Wd, Hd), -46); g.lineTo(Math.max(Wd, Hd), 46); g.closePath(); g.fill(); } g.restore(); }
         const sz = Math.min(Wd * 0.07, Hd * 0.12) * (0.7 + 0.3 * ease(q));
+        {   // review round 2: a panel of its own behind the message, so it stands apart from the world behind it
+          const pw = Math.min(Wd - 24, Math.max(sz * 9.5, 360)), ph = sz * (win ? 3.2 : 2.4), px = (Wd - pw) / 2, py = Hd * 0.4 - sz * 0.95;
+          g.save(); g.globalAlpha = q; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 24;
+          g.fillStyle = lin(g, 0, py, 0, py + ph, [[0, 'rgba(58,32,8,0.94)'], [1, 'rgba(28,14,2,0.96)']]); g.beginPath(); g.roundRect(px, py, pw, ph, 22); g.fill();
+          g.shadowBlur = 0; g.strokeStyle = win ? '#FFD24A' : 'rgba(242,232,218,0.6)'; g.lineWidth = 3; g.stroke();
+          g.restore();
+        }
         const msg = win ? 'השיירה הגדולה הצטרפה!' : 'הלבבות נגמרו';
-        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: W.lives >= 3 ? `טוב! למושלם: ${L.pxp} נקודות (היו ${W.xp})` : 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
+        const sub = win ? `${{ perfect: 'מושלם! בלי לאבד לב', good: W.lives >= 3 ? `טוב! למושלם: ${[L.pxp && W.xp < L.pxp ? `${L.pxp} נקודות (היו ${W.xp})` : '', L.pch && W.maxChain < L.pch ? huntName(L.pch) : ''].filter(Boolean).join(' ו') || 'עוד קצת'}` : 'טוב! איבדת לב אחד', ok: 'רגיל: צירפת את השיירה הגדולה' }[finale.grade] || ''}` : 'נסו שוב: זה בחינם';
         g.save(); g.globalAlpha = q; g.font = `900 ${sz}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         g.lineWidth = sz * 0.15; g.strokeStyle = '#2A1404'; g.lineJoin = 'round'; g.strokeText(msg, Wd / 2, Hd * 0.4);
         g.fillStyle = win ? lin(g, 0, Hd * 0.4 - sz / 2, 0, Hd * 0.4 + sz / 2, GOLD) : '#F2E8DA'; g.fillText(msg, Wd / 2, Hd * 0.4);

@@ -62,6 +62,15 @@ for (const k of ['s00', 's01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 
   L.push('');
 }
 // ── /h139 ──
+// ── b150 ── the management layer's things on the Mount (build 150, docs/specs/nihul-habniya-v2-he.md v8 §3.2, §11)
+{
+  const T = BOOK.nihul;
+  L.push('### ניהול הבנייה — הדגלים, המחסן ואזור הפריקה (בנייה 150)', '', 'דגל ליד כל אתר עבודה של שלב 01 (5 מצבים; חותם השלמה במקומו כשהאתר הושלם). הטבלאות הן מסכים, ולכן אין להן כתובת.', '');
+  L.push('| מזהה | סוג | תיאור | x | z | תא | מקור |', '|---|---|---|---|---|---|---|');
+  for (const e of T.entries) L.push(`| \`${e.id}\` | ${e.kind === 'flag' ? 'דגל' : e.kind === 'unload' ? 'אזור פריקה' : KIND[e.kind] || e.kind} | ${e.label} | ${n(e.x)} | ${n(e.z)} | ${e.cell} | ${e.src} |`);
+  L.push('');
+}
+// ── /b150 ──
 // ── h128 ── the sea sheet of stage 06 (outside the Mount's grid: its own cells of 30 km)
 {
   const SEA = BOOK.s06.sea;

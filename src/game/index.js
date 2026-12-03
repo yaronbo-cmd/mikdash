@@ -97,7 +97,9 @@ import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ──
 import { makePack144 } from './h144/pack4.js';   // ── h144 ── (build 144: the NEW stage 04 "שערי העזרה", the same director) ── /h144 ──
 import { PLAN as PLAN144 } from './h144/plan4.js';   // ── h144 ── ── /h144 ──
 import { makePack04 } from './h113/pack.js';   // ── h113 ── (build 113: stage 04 "שערי העזרה" in the old world, the same director) ── /h113 ──   // ── h112 ── (build 112: stage 03 "הסורג והחיל" in the old world, the same director) ── /h112 ──
-import { seedNew } from './h151/seed.js';   // ── h151 ── (build 151: one world — the new stages 01–04 built by the crews for a later stage's page) ── /h151 ──
+import { seedNew } from './h151/seed.js';
+import { openOlam } from './h151/olam-ui.js';   // ── h151 ── ── /h151 ──
+import { BASE } from './base141/api.js';   // ── h151 ── (the home's slot 'olam') ── /h151 ──   // ── h151 ── (build 151: one world — the new stages 01–04 built by the crews for a later stage's page) ── /h151 ──
 import { makePack02N } from './h146/pack2.js';   // ── h146 ── (build 146: the NEW stage 02 "חומת העזרה", spec docs/specs/shlav-02-he.md v5; ?h146=0 plays the old one) ── /h146 ──
 import { PLAN as PLAN146 } from './h146/site2.js';
 import { makePack02 } from './h111/pack.js';   // ── h111 ── (build 111: stage 02 "חומת העזרה" in the old world, played by the same director) ── /h111 ──   // ── h109 ── (build 109: stage 01 "שיטוח ההר" played in the old world, spec docs/specs/shlav-01-olam-yashan-he.md) ── /h109 ──
@@ -3329,13 +3331,53 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { globalThis.__H151_REST = n; } catch (e) { /* */ }
     return n;
   }
+  // ── h151 ── the one world's stages (spec olam-patuach-ramot §3, §4): a built stage is visited again from the home ("ההר שלי"): its
+  // director opens its minigames at their next levels (director replays()); "חזרה לכאן" gives the page back to the stage being built ── /h151 ──
+  const OLAM = [
+    [1, 'har', 'אתר הר הבית', () => h9Make()], [2, 'wall', 'חומת העזרה', () => h11Make()], [3, 'sorag', 'הסורג והחיל', () => h12Make()],
+    [4, 'gates', 'שערי העזרה', () => h13Make()], [5, 'nashim', 'עזרת הנשים', () => h20Make()], [6, 'nikanor', 'שער ניקנור והמעלות', () => h28Make()],
+    [7, 'lishka', 'הלשכות', () => h29Make()], [8, 'yesod', 'יסוד המזבח', () => h31Make()], [9, 'sovev', 'הסובב וחוט הסיקרא', () => h32Make()],
+    [10, 'guf', 'גוף המזבח והכבש', () => h33Make()], [11, 'karnot', 'הקרנות', () => h34Make()], [12, 'kiyor', 'הכיור', () => h35Make()],
+    [13, 'ulam', 'האולם', () => h36Make()], [14, 'heichal', 'ההיכל', () => h37Make()], [15, 'kodesh', 'קודש הקדשים', () => h38Make()],
+  ];
+  let OLAM_VISIT = 0;
+  const KEY_OF = { har: 'h139', wall: 'h146', sorag: 'h145', gates: 'h144', nashim: 'h130', nikanor: 'h128', lishka: 'h129', yesod: 'h131', sovev: 'h132', guf: 'h133', karnot: 'h134', kiyor: 'h135', ulam: 'h136', heichal: 'h137', kodesh: 'h138' };
+  function olamStages() {
+    let nowSeen = false;
+    return OLAM.map(([n, site, name]) => {
+      const built = S.isDone(G, site); let state = built ? 'built' : 'locked';
+      if (!built && !nowSeen) { state = 'now'; nowSeen = true; }
+      const lv = {}; try { const T = G.ramot || {}; for (const [k, v] of Object.entries(T)) if (k.startsWith(KEY_OF[site] + ':')) lv[k.split(':')[1]] = v.lv; } catch (e) { /* */ }
+      return { n, site, name: n === 1 && !(G.h139 && G.h139.s0 && G.h139.s0.ended) && !built ? 'התכנון ואתר הר הבית' : name, state, levels: lv, canVisit: built && !!G[KEY_OF[site]], visiting: OLAM_VISIT === n };
+    });
+  }
+  function olamVisit(n) {
+    const e = OLAM.find((q) => q[0] === n); if (!e || !S.isDone(G, e[1])) return false;
+    if (H9 && H9.acting && H9.acting()) return false;
+    try { if (H9 && H9.dispose) H9.dispose(); } catch (e2) { /* */ }
+    H9 = null;
+    let ok = false; try { const d = e[3](); ok = !!(d && d.replays && d.replays()); } catch (e2) { console.warn('[h151] visit', n, e2 && e2.message); }
+    if (!ok) { olamBack(); return false; }
+    OLAM_VISIT = n; persist(); ui.refresh();
+    try { if (H9 && H9.goTo) setTimeout(() => H9.goTo(), 500); } catch (e2) { /* */ }
+    return true;
+  }
+  function olamBack() {
+    try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ }
+    H9 = null; OLAM_VISIT = 0;
+    if (!S.isDone(G, 'har')) { try { h9Make().start(); } catch (e) { /* */ } ui.refresh(); return true; }
+    for (const f of [h11Begin, h12Begin, h13Begin, h20Begin, h28Begin, h29Begin, h31Begin, h32Begin, h33Begin, h34Begin, h35Begin, h36Begin, h37Begin, h38Begin]) { try { if (f()) { ui.refresh(); return true; } } catch (e) { console.warn('[h151] back', e && e.message); } }
+    ui.refresh(); return false;   // (every stage built: the world is his to walk)
+  }
+  function olamOpen() { openOlam({ stages: olamStages, visit: (n) => olamVisit(n), back: () => olamBack() }); }
+  try { if (h139Use()) BASE.homeSlot('olam', { label: 'ההר שלי', icon: '⛰', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } olamOpen(); } }); } catch (e) { /* */ }
   /** a later stage's own page: the new stages 01–04 before it built by the crews (h151/seed.js) and drawn (one world) */
   function seedPage(n) {
     if (!H109_ON || !h139Use()) return;
     try { const L = seedNew(G, n); if (L.length) persist(); } catch (e) { console.warn('[h151] seed', e && e.message); }
     restNew();
   }
-  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G }; } catch (e) { /* (the probes' hands) */ }
+  try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G, visit: (n) => olamVisit(n), back: () => olamBack(), stages: () => olamStages(), open: () => olamOpen(), done: (n) => ({ 1: h9Done, 2: h11Done, 3: h12Done, 4: h13Done, 5: h20Done })[n](), dir: () => H9 }; } catch (e) { /* (the probes' hands) */ }
   // ── /h151 ──
   // ── b141 ── the shared base (build 141), made once for the new line's stages 0–1 ── /b141 ──
   let B141 = null;

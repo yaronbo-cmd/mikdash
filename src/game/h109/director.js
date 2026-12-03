@@ -636,15 +636,58 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // ── h114 ── rule 54 (ירון 9.11: "שאני אבחר לאן ללכת ומה לעשות מתי שבא לי"): a pack whose model has open() lets him choose. Every open
   // work has its stake on the hill; he walks to one (9 amot) and it is his, the crews set it up, the magnet brings him to its stand
   // and the act begins. Walking away from it (14 amot) gives it back. The compass and the markers point to the nearest ones. ── /h114 ──
-  const FREE = () => !!(M && M.open);
+  const FREE = () => REP.on || !!(M && M.open);   // ── h151 ── (the return visits are free) ── /h151 ──
   let OPEN = [], fwT = 0, fwLine = null, byWalk = false;
   // ── h132 ── (ירון's rule, build 132: return visits IN THE WORLD — a pack that says visits (stage 09 only) keeps its stations open after
   // the stage's end card: each offers its own next level (M.open() after round 1), the work plays from its own pre-state and the world
   // is the built one again after it. VIS.on: the visits are open (the stage's close is not run again)) ── /h132 ──
   const VIS = { on: false };
-  const lvTag = (m) => (VIS.on && PK.visits && m && m.lv ? ` · רמה ${m.lv}` : '');
+  // ── h151 ── build 151 (one world; ירון 3.12, the card: "קודם רמה, אחר כך המשך"): RETURN VISITS FOR EVERY STAGE. A finished stage opens
+  // again in the world (replays()): each of its minigames once, at its own saved level (B, C), from a pre-state of its own — a scratch
+  // model of the stage driven to that work as its link page drives it — while the world stays the built one (the real model draws it).
+  // Nothing new is built (the spec's kind 1); the points are the act's and the stars' as always; the level rises after three three-star
+  // visits in a row (as jobs.js); the levels are saved in G.ramot['<pack key>:<kind>'] = { lv, s3, n } (spec §9). Stage 09's own visits
+  // (PK.visits) stay its own. ── /h151 ──
+  const REP = { on: false, real: null, sc: {}, by: {}, kinds: [] };
+  function repKinds() { const ks = []; for (const m of PLAN) if (!ks.includes(m.k) && PLAN.filter((q) => q.k === m.k).length >= 2) ks.push(m.k); return ks; }
+  function repRec(k) {
+    const g = G(); const T = g.ramot || (g.ramot = {}); const key = PK.key + ':' + k;
+    if (!T[key]) { let lv = 1; try { const st = (REP.real && REP.real.st) || {}; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || 1; } catch (e) { /* */ } T[key] = { lv: Math.max(1, Math.min(3, lv | 0 || 1)), s3: 0, n: 0 }; }
+    return T[key];
+  }
+  function repPlan(k) { const lv = repRec(k).lv; const L = PLAN.filter((m) => m.k === k); return L.find((m) => (m.lv | 0) === lv) || L[L.length - 1] || null; }
+  function repScratch(m0) {
+    if (REP.sc[m0.id]) return REP.sc[m0.id];
+    const sc = PK.create(null);
+    try { if (sc.st && 'intro' in sc.st) sc.st.intro = 1; } catch (e) { /* */ }
+    try { if (sc.autoTo) sc.autoTo((q) => q.id === m0.id); else for (let i = 0; i < 400 && sc.mission && sc.mission() && sc.mission().id !== m0.id; i++) sc.done({ stars: 2 }); } catch (e) { console.warn('[h151] scratch', m0.id, e && e.message); }
+    try { if (PK.workSeed) PK.workSeed(sc, m0.id); } catch (e) { /* */ }
+    try { const cur = sc.mission && sc.mission(); if (!cur || (cur.id !== m0.id && String(cur.id).split('@')[0] !== m0.id)) sc.pick && sc.pick(m0.id); } catch (e) { /* */ }
+    REP.sc[m0.id] = sc; return sc;
+  }
+  function repOpen() {
+    const L = [];
+    for (const k of REP.kinds) {
+      const m0 = repPlan(k); if (!m0 || !ACTS[k]) continue;
+      const sc = repScratch(m0); let mm = null; try { mm = sc.mission ? sc.mission() : null; } catch (e) { mm = null; }
+      if (!mm) continue;
+      mm = { ...mm, lv: repRec(k).lv }; const prev = M; let sp = null; M = sc; try { sp = standOf(mm); } catch (e) { sp = null; } finally { M = prev; }
+      if (sp) { REP.by[mm.id] = sc; L.push({ m: mm, sp }); }
+    }
+    return L;
+  }
+  function repEnd(m, stars) {
+    const R = repRec(m.k); R.n++; let up = false;
+    if (stars >= 3) { R.s3++; if (R.s3 >= 3 && R.lv < 3) { R.lv++; R.s3 = 0; up = true; } } else R.s3 = 0;
+    REP.sc = {}; REP.by = {}; M = REP.real; mission = null;
+    save(); log('replay end', m.id, 'stars', stars, 'lv', R.lv, up ? 'UP' : '');
+    return up;
+  }
+  // ── /h151 ──
+  const lvTag = (m) => (((VIS.on && PK.visits) || REP.on) && m && m.lv ? ` · רמה ${'אבג'[(m.lv | 0) - 1] || m.lv}` : '');   // ── h151 ── (the return visits too) ── /h151 ──
   const mkAt = (sp) => ({ x: sp.mx != null ? sp.mx : sp.x, z: sp.mz != null ? sp.mz : sp.z });
   function openList() {
+    if (REP.on) { OPEN = repOpen(); props().markers(OPEN.map((q) => mkAt(q.sp))); return; }   // ── h151 ── ── /h151 ──
     OPEN = M.open().map((m) => { if (m.free && ACTS.__ensure) { try { ACTS.__ensure(m, X); } catch (e) { /* */ } } return { m, sp: standOf(m) }; }).filter((q) => q.sp);
     // ── h116 ── the stakes: every plan work, and the six free works nearest him (the free ones are many: rock cells, quarters) ── /h116 ──
     const h = heroAt(), fr = OPEN.filter((q) => q.m.free);
@@ -660,6 +703,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     return best ? { ...best, d: bd } : null;
   }
   function pickNow(m, walked) {
+    if (REP.on) { const sc = REP.by[m.id]; if (!sc) return false; M = sc; mission = m; byWalk = !!walked; tPhase = 0.5; showOne(); return true; }   // ── h151 ── (the scratch model is the act's) ── /h151 ──
     M.pick(m.id); mission = M.mission(); if (!mission) return false;
     byWalk = !!walked; tPhase = 0.5;
     showOne();
@@ -670,20 +714,20 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     fwT -= dt;
     if (fwT <= 0) {
       fwT = 0.4; const A = q && ACTS[q.m.k];
-      const t = q && q.d < 40 && A && A.walkLine ? (VIS.on ? (A.walkLine(q.m, X) || A.title || '') + lvTag(q.m) : A.walkLine(q.m, X)) : OPEN.length > 1 ? 'בחרו עבודה ולכו אל יתד' : '';   // ── h132 ── (VIS.on: the station's name and its level) ── /h132 ──
+      const t = q && q.d < 40 && A && A.walkLine ? ((VIS.on || REP.on) ? (A.walkLine(q.m, X) || A.title || '') + lvTag(q.m) : A.walkLine(q.m, X)) : OPEN.length > 1 ? 'בחרו עבודה ולכו אל יתד' : '';   // ── h132 ── (VIS.on: the station's name and its level) ── /h132 ──
       if (t !== fwLine) { fwLine = t; line(t, 0); }
     }
     // ── h116 ── (a free work is picked only at its very stake: walking past the hill's free rocks must not start one) ── /h116 ──
     // ── h132 ── (the visits: he stands at the station he just finished — no work starts under his feet until he has walked a few amot) ── /h132 ──
-    if (VIS.on && VIS.from) { const h = heroAt(); if (h && Number.isFinite(h.x) && Math.hypot(h.x - VIS.from.x, h.z - VIS.from.z) > 4) VIS.from = null; else return; }
-    if (VIS.on && VIS.lastK) { if (q && q.m.k === VIS.lastK && q.d < 9.5) return; VIS.lastK = null; }   // ── h132 ── (walking away from the station he just finished: its next level is not started under him) ── /h132 ──
+    if ((VIS.on || REP.on) && VIS.from) { const h = heroAt(); if (h && Number.isFinite(h.x) && Math.hypot(h.x - VIS.from.x, h.z - VIS.from.z) > 4) VIS.from = null; else return; }
+    if ((VIS.on || REP.on) && VIS.lastK) { if (q && q.m.k === VIS.lastK && q.d < 9.5) return; VIS.lastK = null; }   // ── h132 ── (walking away from the station he just finished: its next level is not started under him) ── /h132 ──
     if (q && q.d < (q.m.free ? 3.5 : 9) && tPhase > 0.4) pickNow(q.m, true);
   }
   function showOne() {
     const sp = standOf(mission);
     props().marker(sp ? mkAt(sp) : null);
     const A = ACTS[mission.k];
-    line(VIS.on ? ((A && ((A.walkLine && A.walkLine(mission, X)) || A.title)) || '') + lvTag(mission) : A && A.walkLine ? A.walkLine(mission, X) : 'לכו אל היתד האדומה', 0); fwLine = null;   // ── h132 ── (VIS.on: the station's name and its level) ── /h132 ──
+    line((VIS.on || REP.on) ? ((A && ((A.walkLine && A.walkLine(mission, X)) || A.title)) || '') + lvTag(mission) : A && A.walkLine ? A.walkLine(mission, X) : 'לכו אל היתד האדומה', 0); fwLine = null;   // ── h132 ── (VIS.on: the station's name and its level) ── /h132 ──
     if (A && A.prepare) call(A.prepare, mission, X);
     emit('h109mission', { id: mission.id, k: mission.k });
     log('open', mission.id);
@@ -692,9 +736,9 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // ── /h114 ──
   function openMission() {
     if (FREE()) {   // ── h114 ── ── /h114 ──
-      if (M.finished() && !VIS.on) { mission = null; finishStage(); return; }   // ── h132 ── (!VIS.on: the visits go on in the world) ── /h132 ──
+      if (M.finished() && !VIS.on && !REP.on) { mission = null; finishStage(); return; }   // ── h132 ── (!VIS.on: the visits go on in the world) ── /h132 ──
       // ── h120 ── a free stage's own films (stage 05's opening): PK.before(null, X, M) while no work is picked (packs that say freeFilms)
-      if (PK.freeFilms && PK.before && !ONLY && !M.mission()) {
+      if (PK.freeFilms && PK.before && !ONLY && !REP.on && !M.mission()) {
         let p = null; try { p = PK.before(null, X, M); } catch (e) { p = null; }
         if (p && typeof p.then === 'function') { phase = 'film'; tPhase = 0; act = null; props().marker(null); line(''); p.catch(() => {}).then(() => { if (phase === 'act' && act) return; /* ── h129 ── (closing round: as h128's below — an act begun while the free stage's opening film ran (the probes' skip to vaultN) is not dropped by the film's end: dropped, its centering, stone and masons stayed in the arch's picture under a second one) ── /h129 ── */ CAM.on = false; phase = 'walk'; save(); openMission(); }); return; }
       }
@@ -932,7 +976,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (act.close && view.closeCam) view.closeCam(true, 'h109'); } catch (e) { /* */ }
     const g = document.querySelector('.gm'); if (g) g.classList.add('h109-own');
     try { figGate().begin(); } catch (e) { /* */ }   // ── h128 ── (the figures there before the act are the world's) ── /h128 ──
-    try { SUM.pts0 = SCo && SCo.get ? SCo.get().total : 0; SUM.lv0 = M.levelOf ? M.levelOf(mission) : 1; } catch (e) { /* */ }   // ── b141 ── (the summary's points: this act's own) ── /b141 ──
+    try { SUM.pts0 = SCo && SCo.get ? SCo.get().total : 0; SUM.lv0 = REP.on ? repRec(mission.k).lv : M.levelOf ? M.levelOf(mission) : 1; } catch (e) { /* */ }   // ── b141 ── (the summary's points: this act's own) ── /b141 ──
     call(act.begin);
     emit('h109act', { id: mission.id, on: true });
     log('act', mission.id, 'lv', M.levelOf(mission));
@@ -964,10 +1008,11 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     // ── b131 ── (the onlookers come back when the film ends, not before it: the scribe's table stood in the pit's after-film) ── /b131 ──
     phase = 'film'; tPhase = 0; act = null; ending = false;
     M.done({ ...res, stars, loss: lossNow });   // ── h125 ── (the points the act's damage cost — the score's −N — in its result too) ── /h125 ──
-    syncMount(false);
+    const repUp = REP.on ? repEnd(m, stars) : false;   // ── h151 ── (the visit's level; the real model draws the world again) ── /h151 ──
+    syncMount(REP.on);
     // a sector closed: its grade on the hill and the pull-back (spec ש7: the hill came down there)
     // ── h111 ── (a pack says what closes a unit: stage 01 a sector, stage 02 a stretch of the wall) ── /h111 ──
-    const U = PK.unitEnd ? (() => { try { return PK.unitEnd(m, M); } catch (e) { return null; } })() : (m.k === 'pave' && !m.free && M.sectorGrade(m.s) ? { title: `גזרה ${m.s + 1} מתוך 9`, sub: M.sectorGrade(m.s), bonus: `גזרה ${m.s + 1} · ${M.sectorGrade(m.s)}` } : null);
+    const U = REP.on ? null : PK.unitEnd ? (() => { try { return PK.unitEnd(m, M); } catch (e) { return null; } })() : (m.k === 'pave' && !m.free && M.sectorGrade(m.s) ? { title: `גזרה ${m.s + 1} מתוך 9`, sub: M.sectorGrade(m.s), bonus: `גזרה ${m.s + 1} · ${M.sectorGrade(m.s)}` } : null);
     const sec = U ? U.sub : null;
     if (U) { bonus(U.pts != null ? U.pts : 250 /* ── h146 ── (a pack may name its unit's bonus: stage 02's side, 100) ── /h146 ── */, 'course', U.bonus || U.title); try { if (J) J.big('course', { title: U.title, sub: U.sub }); } catch (e) { /* */ } }
     // ── h129 ── (a pack may compose the pull-back itself: a work inside a building — the instruments chambers under the Israel court,
@@ -978,6 +1023,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (S0.crowd) S0.crowd.setEnabled(true); } catch (e) { /* */ }   // ── h118 ── ── /h118 ── ── b131 ── (after the film) ── /b131 ──
     if (res.film && typeof res.film.after === 'function') { try { res.film.after(); } catch (e) { console.warn('[h109] film after', e && e.message); } }
     if (KOH.off) X.kohen(true);   // ── h129 ── ── /h129 ──   // ── h129 ── (closing round: what an act left standing for its film — the court seated, the Levite in the door — goes when the film ends) ── /h129 ──
+    if (repUp) { try { if (J && J.big) J.big('course', { title: `עלית לרמה ${'אבג'[repRec(m.k).lv - 1]}!`, sub: (ACTS[m.k] && ACTS[m.k].title) || '' }); } catch (e) { /* */ } }   // ── h151 ── ── /h151 ──
     try { if (J && J.flushUps) J.flushUps('עלית רמה בזכות העבודה המדויקת במשחקון', PK.upStrip ? { strip: true } : undefined); }   /* ── h132 ── (P5: a pack may ask for the strip) ── /h132 ── */ catch (e) { /* */ }   // ── h114 ── ── /h114 ──
     document.body.classList.remove('h109-act');
     try { if (view.closeCam) view.closeCam(false, 'h109'); } catch (e) { /* */ }
@@ -990,7 +1036,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
       if (!M.mission()) { console.info('[h109] only page: all levels done, reload'); line('המשחקון נגמר · מתחילים שוב'); setTimeout(() => { try { localStorage.removeItem(saveKey('bh_beta2'))  /* ── b131 ── ── /b131 ── */; } catch (e) { /* */ } location.reload(); }, 2500); return; }
       syncMount(true);
     }
-    if (VIS.on) { const h = heroAt(); VIS.from = h && Number.isFinite(h.x) ? { x: h.x, z: h.z } : null; VIS.lastK = m && m.k; }   // ── h132 ── (lastK: the station he just finished is not picked again until he has walked out of its circle) ── /h132 ──
+    if (VIS.on || REP.on) { const h = heroAt(); VIS.from = h && Number.isFinite(h.x) ? { x: h.x, z: h.z } : null; VIS.lastK = m && m.k; }   // ── h132 ── (lastK: the station he just finished is not picked again until he has walked out of its circle) ── /h132 ──
     openMission();
     if (ONLY) setTimeout(() => goTo(), 400);
     else if (sumChoice === 'again') setTimeout(() => goKind(m.k), 250);   // ── b141 ── ── /b141 ──
@@ -1000,7 +1046,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // ── b141 ── the summary's facts (the base draws it: base141/ui.js) · go to a kind of work (נסה שוב, the home's missions) ── /b141 ──
   const SUM = { pts0: 0, lv0: 1 };
   function sumInfo(m, res, stars, perfect) {
-    let lv = 1, wins = 0; try { const st = M.st || {}, k = m.k; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || 1; wins = (st.wins && st.wins[k]) | 0; if (st.s0 && st.s0.three && st.s0.three[k]) wins = Math.min(3, st.s0.three[k][lv] | 0); } catch (e) { /* */ }
+    let lv = 1, wins = 0; if (REP.on) { const R = repRec(m.k); const A = ACTS[m.k], tot = SCo && SCo.get ? SCo.get().total : 0; return { id: m.id, game: m.k, title: (A && A.title) || m.k, stars, perfect, lost: !!res.lost, loss: lossNow | 0, pts: Math.max(0, tot - SUM.pts0), lv: R.lv, lvUp: R.lv > (SUM.lv0 | 0), wins: R.s3 }; }   // ── h151 ── ── /h151 ──
+    try { const st = M.st || {}, k = m.k; lv = (st.lv && st.lv[k]) || (st.s0 && st.s0.lv && st.s0.lv[k]) || 1; wins = (st.wins && st.wins[k]) | 0; if (st.s0 && st.s0.three && st.s0.three[k]) wins = Math.min(3, st.s0.three[k][lv] | 0); } catch (e) { /* */ }
     const A = ACTS[m.k], tot = SCo && SCo.get ? SCo.get().total : 0;
     return { id: m.id, game: m.k, title: (A && A.title) || m.k, stars, perfect, lost: !!res.lost, loss: lossNow | 0, pts: Math.max(0, tot - SUM.pts0), lv, lvUp: lv > (SUM.lv0 | 0), wins };
   }
@@ -1043,6 +1090,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     return F + (1 - F) * cum / info.stones;
   }
   function syncMount(instant) {
+    if (REP.on && REP.real && M !== REP.real) return;   // ── h151 ── (during a return visit the world stays the built one) ── /h151 ──
     let p = Math.max(0.03, M.progress() * 0.97);
     if (!PK.sync) p = harWhole(p, !!M.wallsDone && !M.wallsDone());
     if (Math.abs(p - progShown) < 0.004 && !instant) return;
@@ -1143,14 +1191,14 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     openMission();
     if (ONLY) setTimeout(() => goTo(), 400);   // (straight to it)
   }
-  return {
+  const api = {   // ── h151 ── (named: replays() calls visits()) ── /h151 ──
     owns, acting: () => owns() && (phase === 'act' || phase === 'film' || phase === 'end' || !!FLY), start, frame, marks, goal, goTo,
     get M() { return M; }, only: ONLY, work: WORK, site: PK.id, get pack() { return PK; },
     state: () => ({ at: act && act.at ? call(act.at) : null, look: { u: +LOOK.u.toFixed(3), yaw: +LOOK.yaw.toFixed(3), play: zone5(LOOK.u, LOOK.yaw) === 'play', away: lookAway() }, wl: { on: WL.on, u: +WL.u.toFixed(3), yaw: +WL.yaw.toFixed(3), lift: +WL.lift.toFixed(3), dy: +WL.dy.toFixed(2) }, fov: +camera.fov.toFixed(1), started, phase, mission: mission ? mission.id : FREE() && phase === 'walk' ? ((nearestOpen() || {}).m || {}).id || null : null, open: FREE() && !mission ? OPEN.map((q) => q.m.id) : null, i: M ? M.st.i : -1, n: PLAN.length, progress: M ? +M.progress().toFixed(3) : 0, act: act ? { t: +act.t.toFixed(2), ...(act.dbg ? act.dbg() : {}) } : null, cam: CAM.on, streak: streakShown, best: M ? M.st.best : 0 }),   // ── h120 ── (zone5) ── /h120 ──
     act: () => act,
     goKind, openList: () => { const L = OPEN.map((q) => ({ id: q.m.id, k: q.m.k, lv: q.m.lv | 0 || 1 })); if (mission && !L.some((q) => q.id === mission.id)) L.unshift({ id: mission.id, k: mission.k, lv: mission.lv | 0 || 1 }); return L; }, phase: () => phase,   // ── b141 ── ── /b141 ──
     // ── h114 ── the top pill: the stage's works done of all (the old world's pill said "מדידה" all through stage 01) ── /h114 ──
-    pill: () => { if (!FREE() || !started) return ''; const [n, of] = PK.count ? PK.count(M) : [M.st.done.length, PLAN.length]; return `<span class="gm-k">המטרה</span><span><b>${PK.name || 'שיטוח ההר'}</b> <span class="gm-sub">· ${n} מתוך ${of} עבודות</span></span>`; },   // ── h120 ── (PK.count: the pack's own n of m) ── /h120 ──
+    pill: () => { if (!FREE() || !started) return ''; if (REP.on) return `<span class="gm-k">חוזרים</span><span><b>${PK.name || ''}</b> <span class="gm-sub">· הרמה הבאה בכל משחקון</span></span>`;   /* ── h151 ── ── /h151 ── */ const [n, of] = PK.count ? PK.count(M) : [M.st.done.length, PLAN.length]; return `<span class="gm-k">המטרה</span><span><b>${PK.name || 'שיטוח ההר'}</b> <span class="gm-sub">· ${n} מתוך ${of} עבודות</span></span>`; },   // ── h120 ── (PK.count: the pack's own n of m) ── /h120 ──
     X,
     // ── h120 ── a finished stage drawn as he built it after a reload (the pack's rest(X, M)): the save read, no UI, no film, no crews ── /h120 ──
     rest: () => { if (started || !PK.rest) return false; const g = G(); if (!g || !g[PK.key]) return false; const m = PK.create(g[PK.key]); if (!m.finished || !m.finished()) return false; M = m; try { PK.rest(X, M); } catch (e) { console.warn('[h109] rest', e && e.message); return false; } return true; },
@@ -1188,7 +1236,30 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
       return true;
     },
     visiting: () => VIS.on,
+    // ── h151 ── a finished stage opened again for return visits (any pack; stage 09's own visits first) ── /h151 ──
+    replays: () => {
+      if (PK.visits) return api.visits();
+      const g = G(); if (!g || !g[PK.key]) return false;
+      const real = PK.create(g[PK.key]); if (!real.finished || !real.finished()) return false;
+      if (REP.on && started) return true;
+      M = real; REP.on = true; REP.real = real; REP.sc = {}; REP.by = {}; REP.kinds = repKinds();
+      closing = true; started = true; phase = 'walk'; tPhase = 0; act = null; mission = null;
+      { const h = heroAt(); VIS.from = h && Number.isFinite(h.x) ? { x: h.x, z: h.z } : null; }
+      uiMount(); chipSync(false);
+      try { if (S0.pinsOff) S0.pinsOff(true); } catch (e) { /* */ }
+      { const gm = document.querySelector('.gm'); if (gm) gm.classList.add('h109-own'); }
+      props();
+      try { if (ACTS.__init) call(ACTS.__init, X); } catch (e) { /* */ }
+      try { if (PK.rest) PK.rest(X, M); } catch (e) { /* */ }
+      syncMount(true);
+      openMission();
+      log('replays', OPEN.map((q) => q.m.id).join(','));
+      return true;
+    },
+    replaying: () => REP.on,
+    replayLevels: () => { const o = {}; try { REP.real = REP.real || PK.create(G()[PK.key]); for (const k of repKinds()) o[k] = repRec(k).lv; } catch (e) { /* */ } return o; },
     _goId: (id) => { if (mission || phase !== 'walk') return false; const q = OPEN.find((x) => x.m.id === id); return !!q && !!pickNow(q.m, false) && goTo(); },
     _skipTo: (id) => { if (!M) return false; if (M.autoTo) { if (/^waste/.test(id)) M.st.waste = Math.max(M.st.waste | 0, 6); M.autoTo((m) => m.id === id); } else while (M.mission() && M.mission().id !== id) M.done({ stars: 2 }); if (act) { call(act.end, {}); act = null; } phase = 'walk'; syncMount(true); openMission(); return true; },
   };
+  return api;
 }

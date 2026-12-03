@@ -67,7 +67,10 @@ test('איפה אני: every place inside the plan, distinct, and a round of 5 d
   assert.equal(EI.distOf({ x: 0, z: 0 }, [3, 4]), 5);
 });
 test('the Yom Kippur draw is only Yom Kippur, only playable games', () => {
-  for (const x of RK.ykDraw()) { assert.ok(['shemot', 'midot', 'seder'].includes(x.game)); const it = D.item(x.u.item); assert.match(it.he + ' ' + (it.more || ''), RK.YK); }
+  // review gal3 r2: an explicit list of the Yom Kippur items (the lots, the red thread, the reading never say "כיפור"), all five games
+  const d2 = RK.ykDraw(); assert.ok(d2.length >= 20, 'all the Yom Kippur questions: ' + d2.length);
+  for (const id of ['md-2-04', 'md-2-05', 'md-3-13']) assert.ok(d2.some((x) => (x.u.item || x.u.Q.item) === id), id);
+  for (const x of d2) { const it = D.item(x.u.item || x.u.Q.item); assert.equal(it.group, 11); assert.ok(RK.YK_ITEMS.includes(it.id) || RK.YK.test(it.he + ' ' + (it.more || '')), it.id); }
 });
 
 test('review gal3 r1: "איפה אני" — no two places within 2 × NEAR (the right circles never overlap)', async () => {
@@ -75,4 +78,12 @@ test('review gal3 r1: "איפה אני" — no two places within 2 × NEAR (the 
   const L = [...src.matchAll(/\{ id: '(\w+)'[^\n]*? x: (-?\d+), z: (-?\d+)/g)].map((m) => [m[1], +m[2], +m[3]]);
   assert.equal(L.length, 9);
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) assert.ok(Math.hypot(L[i][1] - L[j][1], L[i][2] - L[j][2]) >= 24, `${L[i][0]} ~ ${L[j][0]}`);
+});
+
+test('review gal3 r2: "איפה אני" — בית המטבחיים is an area (the map spot), right anywhere inside it, and no other place is right near it', () => {
+  const M = EI.LOCS.find((L) => L.id === 'mitbach');
+  assert.deepEqual(M.zone, [-62, -56, 48, 30]);
+  assert.equal(EI.isRight(M, [-60, -28]), true); assert.equal(EI.isRight(M, [-16, -54]), true); assert.equal(EI.isRight(M, [-38, -20]), false);
+  assert.equal(EI.missOf(M, [-38, -20]), 6);
+  for (const L of EI.LOCS) if (L !== M) assert.ok(EI.zoneDist(M.zone, [L.x, L.z]) >= EI.NEAR, `${L.id} is ${EI.zoneDist(M.zone, [L.x, L.z])} from the area`);
 });

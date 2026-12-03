@@ -76,7 +76,6 @@
     {"q": "q-kt-2-07-2", "view": "azara", "show": 1, "opts": ["bein", "nashim", "gazit"]},
     {"q": "q-kt-2-02-2", "view": "azara", "show": 1, "opts": ["heichal", "moked", "gazit"]},
     {"q": "q-kt-2-04-2", "view": "azara", "show": 1, "opts": ["zahav", "altar", "kiyor"]},
-    {"q": "q-kh-2-01-1", "view": "azara", "opts": ["moked", "gate:water", "nikanor"]},
     {"q": "q-kh-2-02-3", "view": "azara", "opts": ["moked", "gazit", "nikanor"]},
     {"q": "q-kh-2-02-4", "view": "azara", "opts": ["moked", "gazit", "gate:water"]},
     {"q": "q-kh-2-10-2", "view": "azara", "opts": ["gazit", "moked", "lishka:etz"]}

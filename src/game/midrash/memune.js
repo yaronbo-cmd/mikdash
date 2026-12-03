@@ -75,7 +75,17 @@ export async function run(root, o) {
     let right = 0, total = 0;
     // review gal3 r1 (Gemini, Zelda's hearts) + r2 (ChatGPT: "at once", not at the end of a part): the Yom Kippur test asks one
     // question at a time, the hearts left are in its header, and it ends the moment the last heart is gone
-    const steps = n === 10 ? draw.map((x) => [x.game, [x.u]]) : ['shemot', 'mapa', 'seder', 'midot'].map((g) => [g, draw.filter((x) => x.game === g).map((x) => x.u)]);
+    // (השערים is played in triples that are submitted together, Obra Dinn: its cards go three at a time, never one alone)
+    const ykSteps = () => {
+      const out = [], sh = draw.filter((x) => x.game === 'shearim').map((x) => x.u);
+      for (const x of draw) if (x.game !== 'shearim') out.push([x.game, [x.u]]);
+      const sizes = []; for (let k = sh.length; k > 0;) { const t = k === 4 ? 2 : Math.min(3, k); sizes.push(t); k -= t; }
+      let at = 0; const shSteps = sizes.map((t) => { const u = sh.slice(at, at + t); at += t; return ['shearim', u]; });
+      // the triples go in the middle of the test, after the first names
+      out.splice(Math.min(3, out.length), 0, ...shSteps);
+      return out;
+    };
+    const steps = n === 10 ? ykSteps() : ['shemot', 'mapa', 'seder', 'midot'].map((g) => [g, draw.filter((x) => x.game === g).map((x) => x.u)]);
     for (const [game, units] of steps) {
       if (!units.length) continue;
       scene.innerHTML = '';

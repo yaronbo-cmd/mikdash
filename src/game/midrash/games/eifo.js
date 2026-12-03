@@ -18,13 +18,13 @@ import { planSVG } from './mapa.js';
 export const LOCS = [
   { id: 'bein', he: 'בין האולם ולמזבח', x: -66, z: -6, yaw: 0.35, src: 'משנה מדות ג, ו' },
   { id: 'kevesh', he: 'על הכבש, באמצעו', x: -38, z: 30, yaw: -0.6, y: 4.5, src: 'משנה מדות ג, ג' },
-  { id: 'mitbach', he: 'בית המטבחיים, בצפון המזבח', x: -38, z: -41, yaw: Math.PI, src: 'משנה מדות ג, ה', illus: 1 },
+  { id: 'mitbach', he: 'בית המטבחיים, בצפון המזבח', x: -38, z: -41, zone: [-62, -56, 48, 30], yaw: Math.PI, src: 'משנה מדות ג, ה' },
   { id: 'kiyor', he: 'ליד הכיור', x: -64, z: 28, yaw: 0.4, src: 'משנה מדות ג, ו', illus: 1 },
   { id: 'nikanor', he: 'בשער ניקנור', x: 3, z: 0, yaw: -Math.PI / 2, src: 'משנה מדות א, ד; ב, ו' },
   { id: 'nashim', he: 'באמצע עזרת הנשים', x: 73, z: 0, yaw: -Math.PI / 2, src: 'משנה מדות ב, ה' },
   { id: 'darom', he: 'בדרום העזרה, ליד שער המים', x: -38, z: 58, yaw: 0, src: 'משנה מדות א, ד' },
-  { id: 'tzafon', he: 'בצפון העזרה, מול ההיכל', x: -66, z: -58, yaw: Math.PI, src: 'משנה מדות ה, א' },
-  { id: 'kohanim', he: 'בעזרת הכהנים, ממזרח למזבח', x: -14, z: -30, yaw: -Math.PI / 2, src: 'משנה מדות ב, ו' },
+  { id: 'tzafon', he: 'בצפון העזרה, מול ההיכל', x: -80, z: -58, yaw: 2.5, src: 'משנה מדות ה, א' },
+  { id: 'kohanim', he: 'בעזרת הכהנים, ממזרח למזבח', x: 0, z: -40, yaw: -Math.PI / 2, src: 'משנה מדות ב, ו' },
 ];
 export const MODES = { move: { he: 'מותר לזוז', move: 1, look: 1 }, look: { he: 'רק לסובב', move: 0, look: 1 }, frozen: { he: 'תמונה קפואה', move: 0, look: 0 } };
 /** review gal3 r1 (ChatGPT): no two places closer than 2 × NEAR, so two right circles never overlap (a test checks)
@@ -34,6 +34,11 @@ export const ROUND = 5;
 const rng = (seed) => { let s = (seed >>> 0) || 1; return () => { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }; };
 export function pickRound(seed) { const r = rng(seed * 31 + 5), a = [...LOCS]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, ROUND); }
 export const distOf = (l, p) => Math.round(Math.hypot(p[0] - l.x, p[1] - l.z));
+/** review gal3 r2 (ChatGPT): a place the source gives as an AREA (בית המטבחיים = the spot mitbachayim of the map) is right anywhere
+ *  inside that area, not within NEAR of an arbitrary point; d = how far the pin is from the area (0 inside) */
+export const zoneDist = (r, p) => Math.round(Math.hypot(Math.max(r[0] - p[0], 0, p[0] - (r[0] + r[2])), Math.max(r[1] - p[1], 0, p[1] - (r[1] + r[3]))));
+export const missOf = (l, p) => (l.zone ? zoneDist(l.zone, p) : distOf(l, p));
+export const isRight = (l, p) => (l.zone ? zoneDist(l.zone, p) === 0 : distOf(l, p) <= NEAR);
 
 /** the azara in low poly: floor, walls with their gates, the altar with its ramp and horns, the heichal, the kiyor, the lishkot */
 function build(T) {
@@ -126,7 +131,7 @@ export function run(root, o = {}) {
     const L = locs[li]; locked = false; pin = null;
     px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + 1.6; yaw = L.yaw; pitch = L.pitch || 0;
     plan(); drawPin();
-    S.q(`איפה אתה עומד? ${MODE.look ? 'הסתכל סביב (גרור), ' : 'הסתכל היטב, '}וגע במפה במקום שלך<small>מקום ${li + 1} מתוך ${locs.length} · צפון למעלה, מזרח מימין · קרוב עד ${NEAR} אמה = נכון</small>`);
+    S.q(`איפה אתה עומד? ${MODE.look ? 'הסתכל סביב (גרור), ' : 'הסתכל היטב, '}וגע במפה במקום שלך<small>מקום ${li + 1} מתוך ${locs.length} · צפון למעלה, מזרח מימין · ${locs[li].zone ? 'מקום שהוא שטח: סימון בתוך השטח = נכון' : `קרוב עד ${NEAR} אמה = נכון`}</small>`);
     S.prog(locs.map((l, i) => (results[i] ? (results[i].ok ? 'k' : 'p') : i === li ? 'now' : '')));
     tip.textContent = MODE.look ? 'גרור כדי להסתכל סביב' : 'תמונה קפואה: אי אפשר להסתובב';
     acts.innerHTML = ''; acts.appendChild(btn('me-go off', 'זה המקום שלי', () => { if (pin) guess(); }, { sfx, id: 'me-go' }));
@@ -135,16 +140,16 @@ export function run(root, o = {}) {
   async function guess() {
     if (!pin || locked) return;
     locked = true;
-    const L = locs[li], d = distOf(L, pin), ok = d <= NEAR;
+    const L = locs[li], d = missOf(L, pin), ok = isRight(L, pin);
     results.push({ id: 'eifo-' + L.id, ok, d });
-    svg.querySelector('.me-fx').innerHTML = `<path d="M${pin[0]} ${pin[1]} L${L.x} ${L.z}" stroke="#C8321E" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${pin[0]}" cy="${pin[1]}" r="4" fill="#C8321E" stroke="#fff" stroke-width="1.5"/><circle class="me-true" cx="${L.x}" cy="${L.z}" r="${NEAR}" fill="#FFD45A55" stroke="#E08A10" stroke-width="2"/><circle cx="${L.x}" cy="${L.z}" r="3.5" fill="#E08A10"/><text x="${L.x}" y="${L.z - NEAR - 3}" text-anchor="middle" font-size="9" class="mm-lab">${esc(L.he)}</text>`;
+    svg.querySelector('.me-fx').innerHTML = `<path d="M${pin[0]} ${pin[1]} L${L.x} ${L.z}" stroke="#C8321E" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${pin[0]}" cy="${pin[1]}" r="4" fill="#C8321E" stroke="#fff" stroke-width="1.5"/>${L.zone ? `<rect class="me-true" x="${L.zone[0]}" y="${L.zone[1]}" width="${L.zone[2]}" height="${L.zone[3]}" rx="3" fill="#FFD45A55" stroke="#E08A10" stroke-width="2"/>` : `<circle class="me-true" cx="${L.x}" cy="${L.z}" r="${NEAR}" fill="#FFD45A55" stroke="#E08A10" stroke-width="2"/><circle cx="${L.x}" cy="${L.z}" r="3.5" fill="#E08A10"/>`}<text x="${L.x}" y="${(L.zone ? L.zone[1] : L.z - NEAR) - 3}" text-anchor="middle" font-size="9" class="mm-lab">${esc(L.he)}</text>`;
     if (ok) { sfx('win3'); haptic(30); S.burst(svg); } else { sfx('no'); haptic(15); }
-    S.msg(`${ok ? 'נכון!' : 'לא כאן.'} עמדת ${esc(L.he)}. הסימון שלך ${d} אמה משם.${L.illus ? ' (המקור קובע את הצד, לא את הנקודה: המקום במפה הוא המחשה.)' : ''} <small>${esc(L.src)}</small>`, ok ? 'ok' : 'no');
+    S.msg(`${ok ? 'נכון!' : 'לא כאן.'} עמדת ${esc(L.he)}. ${d ? `הסימון שלך ${d} אמה משם.` : 'הסימון שלך בתוך השטח.'}${L.zone && !ok ? ' (כל השטח המסומן נחשב נכון.)' : ''}${L.illus ? ' (המקור קובע את הצד, לא את הנקודה: המקום במפה הוא המחשה.)' : ''} <small>${esc(L.src)}</small>`, ok ? 'ok' : 'no');
     acts.innerHTML = ''; acts.appendChild(btn('me-go', li + 1 < locs.length ? 'למקום הבא' : 'סיום', () => next(), { sfx, id: 'me-next' }));
   }
   async function next() {
     if (li + 1 < locs.length) { li++; load(); return; }
-    await proof(S.scr, { head: 'איפה עמדת', rows: locs.map((L, i) => ({ ok: results[i].ok, title: L.he, text: `הסימון שלך: ${results[i].d} אמה משם`, source: L.src })), go: 'המשך', sfx });
+    await proof(S.scr, { head: 'איפה עמדת', rows: locs.map((L, i) => ({ ok: results[i].ok, title: L.he, text: results[i].d ? `הסימון שלך: ${results[i].d} אמה משם` : 'הסימון שלך במקום', source: L.src })), go: 'המשך', sfx });
     end({ results });
   }
   load();

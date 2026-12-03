@@ -96,12 +96,14 @@ export function testDraw(m, n, rnd = Math.random) {
 }
 export const PASS = 10;
 /** wave 3, rank 10 (spec §6): "מבחן יום הכיפורים": every verified question about Yom Kippur that a game can play (group 11, all
- *  levels: שמות, בנה במידות, and the chains), no hints; pass = 90% */
+ *  levels, every game), no hints; pass = 90%. Review gal3 r2 (ChatGPT): by an explicit list of the Yom Kippur items, not by a word
+ *  search (the lots, the red thread, the reading of the Torah never say "כיפור"); the word search stays as a net for new items */
 export const YK = /כיפור|הכפורים|הכיפורים/;
+export const YK_ITEMS = ['md-1-12', 'md-2-01', 'md-2-02', 'md-2-03', 'md-2-04', 'md-2-05', 'md-2-06', 'md-2-12', 'md-2-13', 'md-2-14', 'md-3-01', 'md-3-02', 'md-3-03', 'md-3-04', 'md-3-12', 'md-3-13', 'md-4-02', 'md-4-03', 'md-4-04', 'md-4-05', 'md-4-06', 'md-4-07', 'md-4-14'];
 export function ykDraw() {
-  const ids = new Set(D.C.items.filter((i) => i.group === 11 && YK.test(i.he + ' ' + (i.more || ''))).map((i) => i.id));
+  const ids = new Set([...YK_ITEMS, ...D.C.items.filter((i) => i.group === 11 && YK.test(i.he + ' ' + (i.more || ''))).map((i) => i.id)]);
   const out = [];
-  for (let l = 1; l <= 4; l++) for (const game of ['shemot', 'midot', 'seder']) for (const u of D.unitsOf(game, 11, l)) if (ids.has(u.item)) out.push({ game, u, g: 11, l });
+  for (let l = 1; l <= 4; l++) for (const game of ['shemot', 'mapa', 'seder', 'shearim', 'midot']) for (const u of D.unitsOf(game, 11, l)) if (ids.has(u.item || (u.Q && u.Q.item))) out.push({ game, u, g: 11, l });
   return out;
 }
 /** the pass mark of a rank's test, out of the number actually asked */

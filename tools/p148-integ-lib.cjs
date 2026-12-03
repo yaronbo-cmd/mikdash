@@ -52,8 +52,9 @@ const dayAt = (y, m, d, h = 12) => new Date(y, m - 1, d, h, 0).getTime();
 /** start the page bot of a game once its run is on screen: shir | regel | shayara with the bot's options */
 async function startBot(pg, wait, game, opts) {
   const fn = { shir: '__SHB', regel: '__RGB', shayara: '__SYB' }[game];
-  for (let i = 0; i < 120; i++) {
-    const up = await pg.evaluate((f) => !!window[f].st(), fn);
+  // ── r2 ── wait until a NEW run is live (not the last one's root lingering after "again"): its state is there and not over
+  for (let i = 0; i < 160; i++) {
+    const up = await pg.evaluate((f) => { const s = window[f].st(); if (!s) return false; return f === '__SHB' ? true : !(s.over || s.wover); }, fn);
     if (up) break;
     await wait(150);
   }
@@ -64,6 +65,15 @@ async function startBot(pg, wait, game, opts) {
     await pg.mouse.click(b.x, b.y); await wait(350);
   }
   await pg.evaluate(([f, o]) => window[f].start(o), [fn, opts]);
+  // ── r2 ── regel: the bot has attached when the run moves past its start; else start it again (up to 3 times)
+  if (game === 'regel') {
+    for (let k = 0; k < 3; k++) {
+      let moved = false;
+      for (let i = 0; i < 40 && !moved; i++) { await wait(150); moved = await pg.evaluate(() => { const s = window.__RGB.st(), n = window.__RGB.info(); return !!(s && (s.over || (s.step > 20 && s.state === 'run' && n && n.acts >= 0))); }); }
+      if (moved) break;
+      await pg.evaluate(([f, o]) => window[f].start(o), [fn, opts]);
+    }
+  }
 }
 /** the game's own fail screen (regel: "שוב" / "יציאה"; shir: "שוב" / "לאולם"): leave to the hall's chain */
 async function leaveFail(pg, wait) {

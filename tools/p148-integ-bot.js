@@ -16,9 +16,14 @@ import { cloneRun, stepRun } from '../src/game/ulam/regel/model.js';
 import { makeBot } from '../src/game/ulam/shayara/bot.js';
 import { mine, dirAng } from '../src/game/ulam/shayara/model.js';
 import { focusOf } from '../src/game/ulam/shayara/view.js';
+import { PXP_MARGIN } from '../src/game/ulam/shayara/levels.js';
 import { rng } from '../src/game/ulam/gazit/model.js';
 
-const hostOf = (k) => { for (const run of document.querySelectorAll('.u142-run')) { if (run[k]) return run; const d = [...run.querySelectorAll('div')].find((x) => x[k]); if (d) return d; } return null; };
+// ── r2 ── every host of a game's hook on the page; the live one (its run not over) is preferred, the newest first: right after "again"
+// the old run's root may linger a moment beside the new one, and the bot must drive the new run
+const hostsOf = (k) => { const out = []; for (const run of document.querySelectorAll('.u142-run')) { if (run[k]) out.push(run); for (const d of run.querySelectorAll('div')) if (d[k]) out.push(d); } return out; };
+const overOf = (z) => !!(z && ((z.R && z.R.over) || z.over || (z.W && z.W.over)));
+const hostOf = (k) => { const hs = hostsOf(k); for (let i = hs.length - 1; i >= 0; i--) if (!overOf(hs[i][k])) return hs[i]; return hs[0] || null; };
 
 /* ── shir ── */
 let shLoop = null;
@@ -108,8 +113,9 @@ window.__SYB = {
       const h = hostOf('__shayara'); if (!h) return;
       const z = h.__shayara, W = z.W;
       if (W !== L.W) { L.W = W; const hold = !o.naive && z.L && z.L.pxp && keep === 3 && !o.noHold;
-        // ── r2 ── a perfect that wants the level's points: the noiseless bot holds out for them, as the calibration's check plays it
-        L.bot = makeBot(o.naive ? 'begin' : 'exact', o.seed || 1, hold ? { holdXp: z.L.pxp } : {});
+        // ── r2 ── a perfect that wants the level's points: the noiseless bot holds out for them, as the calibration's check plays it.
+        // (level 22 is the known exception: the noiseless run ends PXP_MARGIN short, "good"; only CAL's recorded pseed run is perfect)
+        L.bot = makeBot(o.naive ? 'begin' : 'exact', o.seed || 1, hold ? { holdXp: z.L.pxp + PXP_MARGIN } : {});   // (the target + its margin, shayara/levels.js)
         L.lastBlock = -1; }
       if (z.over || z.cardOpen || z.paused || W.over) return;
       const me = W.me, my = mine(W);

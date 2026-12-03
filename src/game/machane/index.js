@@ -368,6 +368,15 @@ export function mountMachane(host) {
     if (D.kind === 'removed' || D.kind === 'erase') { if (D.erased > 1) { curBoard()[0].groupUndo(D.erased); refreshHud(); toast(`פורקו ${D.erased} · ↶ מחזיר הכול`, '🧹'); } return; }
     if (!D.moved) { hud.cost.style.display = 'none'; tap(D.x, D.y); }   // (review round 2: one rule at the release — not removed yet = it places; no gap at all)   // (review: a touch up to 0.5 s places; the removal comes at 0.55 s — no dead gap between them)
   }
+  /** the system took the touch away (app switch, lost capture): clear it, never place and never remove (review round 3) */
+  function onCancel(e) {
+    ptrs.delete(e.pointerId);
+    if (pinch && ptrs.size < 2) pinch = null;
+    if (!drag || drag.id !== e.pointerId) return;
+    const D = drag; drag = null; cancelHold(); hud.cost.style.display = 'none';
+    if (D.kind === 'row') W.showGhosts([]);
+    if ((D.kind === 'removed' || D.kind === 'erase') && D.erased > 1) { curBoard()[0].groupUndo(D.erased); refreshHud(); }
+  }
   function startHold(x, y) {
     cancelHold(); const ring = hud.ring; const t0 = performance.now();
     holdT = setInterval(() => {
@@ -697,12 +706,14 @@ export function mountMachane(host) {
     if (archB.get(x, 0 + y, 0)) return 'occupied';
     const isKey = M.keyCells(fr).some(([i, j]) => i === x && j === y);
     if (isKey && archB.count() < 4) return 'key';
+    // the keystone is the LAST stone (review round 3): once it is in, nothing more goes on; ↶ אבן takes it off to fix the others
+    if (archOrder.some(([i, j]) => M.keyCells(fr).some(([a, b]) => a === i && b === j))) return 'keyset';
     if (archB.count() >= 9) return 'full';
     return '';
   }
   function archPlace(g) {
     const why = archWhy(g.x, g.y, g.z);
-    if (why) { toast(why === 'key' ? 'אבן הראשה היא האחרונה שמניחים' : why === 'full' ? 'קשת היא 5 עד 9 אבנים' : 'כאן אי אפשר', '⛔'); sfx('m3bad'); return; }
+    if (why) { toast(why === 'key' ? 'אבן הראשה היא האחרונה שמניחים' : why === 'keyset' ? 'אבן הראשה כבר בפנים, והיא האחרונה. ↶ אבן מוריד אותה כדי לתקן' : why === 'full' ? 'קשת היא 5 עד 9 אבנים' : 'כאן אי אפשר', '⛔'); sfx('m3bad'); return; }
     archB.cells.set(`${g.x},${g.y},0`, { s: 'wedge', r: 0, m: 'gazit' }); archB.rev++; archOrder.push([g.x, g.y]);
     sfx('thud', { level: 1 }); buzz(10); redraw(); clearArchColors();
     archLive();
@@ -714,6 +725,7 @@ export function mountMachane(host) {
     paintArch(r, stones);
     const keyLast = M.keyCells(fr).some(([i, j]) => i === stones[stones.length - 1][0] && j === stones[stones.length - 1][1]);
     if (r.locked && keyLast) archLock();
+    else if (keyLast) { sfx('creak'); toast('אבן הראשה בפנים, אבל לא כל האבנים ירוקות. ↶ אבן מוריד אותה, תקנו ונסו שוב', '🟨'); }
     else if (r.reached) {
       sfx('xpTick', { n: Math.min(9, r.colors.filter((c) => c === 'green').length) });
       if (!st.archReached) { st.archReached = true; sfx('chime', { level: 1 }); toast(r.keyIn ? 'הקשת מגיעה מעמוד לעמוד! עכשיו כל האבנים ירוקות' : 'הקשת מגיעה מעמוד לעמוד! חסרה רק אבן הראשה', '🌉'); }
@@ -765,7 +777,7 @@ export function mountMachane(host) {
     root = el('div', 'mch'); root.dir = 'rtl'; document.body.appendChild(root);
     stageEl = el('div', 'm-stage'); root.appendChild(stageEl);
     stageEl.addEventListener('pointerdown', onDown); stageEl.addEventListener('pointermove', onMove);
-    stageEl.addEventListener('pointerup', onUp); stageEl.addEventListener('pointercancel', onUp);
+    stageEl.addEventListener('pointerup', onUp); stageEl.addEventListener('pointercancel', onCancel);
     stageEl.addEventListener('wheel', onWheel, { passive: false });
     hud = {};
     hud.ring = el('div', 'm-ring'); root.appendChild(hud.ring);
@@ -915,9 +927,11 @@ export function mountMachane(host) {
     if (w > A || d > A) { toast(`הדגם (${w}×${d}) גדול מהמגרש (${A}×${A}). המגרש יגדל עם השלבים`, '📐'); return; }
     const k = st.kohen, kx = Math.floor(k.x - P1.x0), kz = Math.floor(k.z - P1.z0);
     const ox = Math.max(lo, Math.min(lo + A - w, kx + 2)), oz = Math.max(lo, Math.min(lo + A - d, kz - Math.floor(d / 2)));
-    st.plan = { rid: 0, walls: cells.filter(([, y]) => y < plot.h).map(([x, y, z]) => [x - x0 + ox, y, z - z0 + oz]), items: [], model: true };
+    const fit = cells.filter(([, y]) => y < plot.h), cut = cells.length - fit.length;
+    st.plan = { rid: 0, walls: fit.map(([x, y, z]) => [x - x0 + ox, y, z - z0 + oz]), items: [], model: true, cut };
     if (st.mode !== 'build') setMode('build');
-    planDraw(); sfx('page'); refreshHud(); toast('הדגם שלך על המגרש! בונים על השרטוט הכחול', '📐');
+    // a model taller than the plot's height is said out loud, never shown as if it were whole (review round 3)
+    planDraw(); sfx('page'); refreshHud(); toast(cut ? `הדגם על המגרש, בלי ${cut} האבנים העליונות: המגרש עדיין נמוך (${plot.h} שורות). הוא יגבה עם השלבים` : 'הדגם שלך על המגרש! בונים על השרטוט הכחול', '📐');
   }
   function planDraw() {
     if (!st.plan) { W.showPlan([]); return; }

@@ -20,8 +20,8 @@ import { goalLines } from './otzar.js';
 // ── u148 ── wave 3 (spec gal-3 §1.1): אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · שיר הלויים · מגדל הנדבכים ·
 // עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("10 באולם · 6 בבניות הבאות")
 export const ORDER = M.GAMES.slice();
-export const FUTURE = ['ספר האוסף', 'Wordle של המקדש', 'מרוץ המעלות', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
-const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'] };   // ── u148 ──
+export const FUTURE = ['Wordle של המקדש', 'שותפים', 'אתגרי צוות'];   // ── u153 ── gal-4 §1.1: 13 built, 3 soon
+const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'], arba: ['#EDE3CF', '#6E5A36'], maalot: ['#FFE1C2', '#A2552A'], sefer: ['#F3E6C4', '#6A4A1E'] };   // ── u148 ──
 
 /** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
 export function backdrop(host) {
@@ -120,7 +120,7 @@ export function topRow(H) {
 }
 
 /* ── u143 review 1 (H3) ── the games' small icons (the challenge's set) and the next game the crown road opens */
-const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿' };   // ── u148 ── (the share icons, §1.4)
+const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿', arba: '◫', maalot: '⌂', sefer: '❡' };   // ── u148 ── (the share icons, §1.4)
 export function nextGameOf(u, reg) {
   const t = M.roadTotal(u);
   let best = null;

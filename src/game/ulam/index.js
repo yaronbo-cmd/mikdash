@@ -31,7 +31,7 @@ export const REG = { otzar: OTZAR, gazit: okMod(GZ.GAZIT), chevel: okMod(CV.CHEV
 const safeMod = (f) => { try { return okMod(f()); } catch (e) { return null; } };
 REG.daily = safeMod(() => DY.DAILY);
 REG.kela = null; REG.migdal = null;
-REG.shir = null; REG.regel = null; REG.shayara = null;   // ── u148 ── wave 3 (spec gal-3 §1.2), the same dynamic import
+REG.shir = null; REG.regel = null; REG.shayara = null; REG.arba = null; REG.maalot = null; REG.sefer = null;   // ── u153 ── wave 4   // ── u148 ── wave 3 (spec gal-3 §1.2), the same dynamic import
 const loadW2 = (id, name, imp) => { try { return imp().then((m) => { REG[id] = safeMod(() => m[name] || (m.default && m.default.id === id ? m.default : null) || Object.values(m).find((x) => x && typeof x === 'object' && x.id === id)); }, (e) => { console.warn('[ulam] ' + id + ' not loaded', e && e.message); }); } catch (e) { return Promise.resolve(); } };
 export const regReady = Promise.all([
   loadW2('kela', 'KELA', () => import('./kela/index.js')),
@@ -39,9 +39,12 @@ export const regReady = Promise.all([
   loadW2('shir', 'SHIR', () => import('./shir/index.js')),
   loadW2('regel', 'REGEL', () => import('./regel/index.js')),
   loadW2('shayara', 'SHAYARA', () => import('./shayara/index.js')),
+  loadW2('arba', 'ARBA', () => import('./arba/index.js')),   // ── u153 ── gal-4 §1.2
+  loadW2('maalot', 'MAALOT', () => import('./maalot/index.js')),
+  loadW2('sefer', 'SEFER', () => import('./sefer/index.js')),
 ]).catch(() => {});
 /** ── u148 ── §1.2: the games whose inner best score index.js keeps in u.scores (fixed levels only) */
-export const SCORE_GAMES = Object.freeze(['kela', 'migdal', 'shir', 'regel', 'shayara']);
+export const SCORE_GAMES = Object.freeze(['kela', 'migdal', 'shir', 'regel', 'shayara', 'arba', 'maalot']);   // ── u153 ──
 const needsPickFn = typeof CF.needsPick === 'function' ? CF.needsPick : (st) => !st || st.status !== 'active' || !(st.entryStrikes > 0);
 // ── u143 ── the test clock (§1.2): window.__U143_NOW when it is a number (robots only), else the real time
 const now = () => (typeof globalThis.__U143_NOW === 'number' ? globalThis.__U143_NOW : Date.now());
@@ -216,7 +219,7 @@ export async function play(id, level, extra = {}) {
   return r;
 }
 
-export const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shir|regel|shayara)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u148 ── + shir, regel, shayara
+export const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shir|regel|shayara|arba|maalot|sefer)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u148 ── + shir, regel, shayara
 export const LISTEN = /(?:^|#)shir-listen$/;   // ── u148 ── the listening page (spec gal-3 §2.12.ב)
 let listenEl = null;
 async function openListen() {

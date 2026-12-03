@@ -73,19 +73,19 @@ export async function run(root, o) {
   if (R.test && !done) {
     const draw = RK.testDraw(m, n);
     let right = 0, total = 0;
-    for (const game of ['shemot', 'mapa', 'seder', 'midot']) {
-      const units = draw.filter((x) => x.game === game).map((x) => x.u);
+    // review gal3 r1 (Gemini, Zelda's hearts) + r2 (ChatGPT: "at once", not at the end of a part): the Yom Kippur test asks one
+    // question at a time, the hearts left are in its header, and it ends the moment the last heart is gone
+    const steps = n === 10 ? draw.map((x) => [x.game, [x.u]]) : ['shemot', 'mapa', 'seder', 'midot'].map((g) => [g, draw.filter((x) => x.game === g).map((x) => x.u)]);
+    for (const [game, units] of steps) {
       if (!units.length) continue;
       scene.innerHTML = '';
-      const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, title: 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}` });
+      const heartsNow = n === 10 ? ` · ${'❤️'.repeat(Math.max(0, draw.length - RK.passOf(10, draw.length) + 1 - (total - right)))}` : '';
+      const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, title: n === 10 ? 'מבחן יום הכיפורים' : 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}${n === 10 ? ` · שאלה ${total + 1} מתוך ${draw.length}` : ''}${heartsNow}` });
       if (!out) { scene.remove(); return null; }
       right += out.results.filter((r) => r.ok).length; total += out.results.length;
-      // review gal3 r1 (Gemini, Zelda's hearts): the Yom Kippur test shows the hearts left between its parts, and ends at once when
-      // they are gone, never only at the end ("you failed on 88%")
-      if (n === 10) {
-        const all = draw.length, left = all - RK.passOf(10, all) - (total - right);
-        if (left < 0) break;
-        if (total < all) await say(`<b>${hearts(all, total - right)}</b>${right} מתוך ${total} נכון עד עכשיו. ממשיכים.`, [['המשך', 'go']]);
+      if (n === 10 && draw.length - RK.passOf(10, draw.length) - (total - right) < 0) {
+        await say(`<b>${hearts(draw.length, total - right)}</b>נגמרו הלבבות.`, [['המשך', 'go']]);
+        break;
       }
     }
     if (n === 10) total = draw.length;   // a test cut short counts what was not asked as not right

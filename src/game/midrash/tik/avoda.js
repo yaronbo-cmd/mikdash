@@ -30,7 +30,8 @@ export const FACT = {
   kohanim: f([TD, SC, ZR, KT, EV, BK, SM], []),       // tm-2-01 ("13 כהנים"), tm-1-05, kh-3-09 (3 places of kohanim); the song: unknown (review gal3 r1: kohanim blow
                                                       // the trumpets at each chapter, tm-2-09 more; Tamid 7:3) — never "no kohanim"
   levites: f([SR, SM], [TD, SC, ZR, KT, EV, BK]),     // tm-1-06, kh-3-09 (21 places of levites); the lots and the blessing are the kohanim's
-  onlyKh: f([TD, SC, ZR, KT, EV, BK], [SR, SM]),      // the same, read the other way (tm-2-01 the lots, tm-1-05 the blessing)
+  onlyKh: f([TD, ZR, KT, EV, BK], [SR, SM]),          // the same, read the other way (tm-2-01 the lots, tm-1-05 the blessing); slaughter: unknown —
+                                                      // review gal3 r2 (ChatGPT): שחיטה כשרה בזרים (Zevachim 3:1), the lot gave it to a kohen only in the tamid
   begadim: f([TD, SC, ZR, KT, EV], []),               // bk-1-01: a kohen serves in four garments (the lots are services of kohanim)
   heichal: f([KT], [TD, SC, ZR, EV, BK, SM]),         // kt-1-02; tm-1-02, av-2-01, av-1-01, tm-2-01 (on the outer altar), tm-1-05 (steps of the ulam), kh-2-01
   outside: f([TD, SC, ZR, EV, BK, SM], [KT]),         // the same, read the other way

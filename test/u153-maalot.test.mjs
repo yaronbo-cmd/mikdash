@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import * as M from '../src/game/ulam/maalot/model.js';
 import { LEVELS, TABLE, featuresOf, goalsOf } from '../src/game/ulam/maalot/levels.js';
 import { playOut, makeBot, PROFILES } from '../src/game/ulam/maalot/bot.js';
-import { astar, gridOf, TYPES } from '../src/game/ulam/maalot/rivals.js';
+import { astar, gridOf, TYPES, profOf } from '../src/game/ulam/maalot/rivals.js';
+import { cameraOf, CAM_UP, JOY_A, INTRO_MS } from '../src/game/ulam/maalot/view.js';
 import { MAALOT } from '../src/game/ulam/maalot/index.js';
 
 const UP = -Math.PI / 2, DOWN = Math.PI / 2;
@@ -326,7 +327,16 @@ test('the 30 levels: chapters, rivals, floors, the real stairs, enough links, a 
     assert.ok(L.spd.every((v) => v >= 0.8 - 1e-9 && v <= 1 + 1e-9), `level ${L.n}: speeds 0.80–1.00`);
     assert.equal(L.fl[0].h, 20, 'the plaza 30×20');
     if (ch === 1) { assert.equal(L.fl.length, L.n === 1 ? 1 : L.n <= 3 ? 2 : 3); assert.ok(L.riv.every((r) => r === 'A')); assert.ok(L.fl.every((f) => f.links.every((x) => x[0] === 's'))); }
-    else assert.equal(L.fl.length, 3);
+    else assert.ok(L.fl.length === 3 || L.fl.length === 4, `level ${L.n}: three floors, or four where a crossing skips one (rule-67 round 1)`);
+    // the regular flights (rule-67 round 1): 15–18 steps (never 11–14, where only the higher threshold climbs in one go); planks ≤ 10
+    for (let k = 0; k < W.F - 1; k++) for (const ln of W.links) if (ln.k === k) {
+      if (ln.kind === 'stair') assert.ok(ln.n >= 15 && ln.n <= 18, `level ${L.n}: a stair of ${ln.n}`);
+      if (ln.kind === 'plank') assert.ok(ln.n <= 10, `level ${L.n}: a plank bridge of ${ln.n}`);
+    }
+    // the great stairs: longer to draw (10 units), the landing 6 deep; the real number of steps kept
+    const lastF = W.floors[W.F - 1]; assert.equal(lastF.gap, 10); assert.equal(W.land.h, 6);
+    // the rivals' calibrated thresholds (6–20), the type kept
+    assert.equal(L.rp.length, L.riv.length); for (const r of L.rp) if (r.thr != null) assert.ok(r.thr >= 6 && r.thr <= 20, `level ${L.n}: a threshold ${r.thr}`);
     if (ch === 4 || ch === 5) assert.deepEqual([...L.riv].sort(), ['A', 'G', 'S']);
     if (ch === 3) assert.ok(L.riv.length >= 2 && L.riv.length <= 3);
     if (ch === 2) assert.equal(L.riv.length, 2);
@@ -381,4 +391,36 @@ test('the bot plays through the child\'s input only (the record replays the run)
   for (let i = 0; i < 1200 && !W.over; i++) { bot.tick(); M.stepWorld(W); }
   const R = M.replay(LEVELS[1], W.inputs, W.step);
   assert.equal(M.hashState(R), M.hashState(W));
+});
+
+// ── rule-67 round 1: the rivals per level, the great stairs and the landing, the screen's numbers
+test('the rivals per level: a calibrated threshold over the type, the type\'s behaviour kept (A nearest, S shortcuts, G takes back)', () => {
+  assert.deepEqual(profOf({ rp: [{ thr: 20 }] }, 0, 'A'), { ...TYPES.A, thr: 20 });
+  assert.deepEqual(profOf({}, 0, 'S'), TYPES.S);
+  assert.equal(profOf({ rp: [{}, { thr: 6 }] }, 1, 'G').thr, 6);
+  // the world's rival thinks with the level's threshold: an A told 6 goes after 6 stones
+  const L = { ...LEVELS[3], rp: [{ thr: 6 }, { thr: 20 }] }, W = M.makeWorld(L);
+  for (let i = 0; i < 900 && W.ps[1].ai.st !== 'go' && W.ps[1].ai.st !== 'climb'; i++) M.stepWorld(W);
+  assert.equal(W.ps[1].prof.thr, 6); assert.equal(W.ps[1].prof.nearest, true);
+  assert.ok(W.ps[1].stack >= 6 && W.ps[1].stack <= 8, `went with ${W.ps[1].stack}`);
+  assert.equal(W.ps[2].prof.thr, 20);
+  for (const Lv of LEVELS) for (const [i, kind] of Lv.riv.entries()) assert.equal(profOf(Lv, i, kind).sym, TYPES[kind].sym);
+});
+test('the landing: 6 deep over the great stairs (10 long, the real number of steps); on it nothing is left to climb; the gate at its far edge', () => {
+  const W = M.makeWorld(LEVELS[1]), me = W.me, real = W.links.find((l) => l.kind === 'real');
+  assert.equal(real.n, 15); assert.equal(real.yTop, 6); assert.equal(real.yBot - real.yTop, 10);
+  place(me, real.x, 5.5); assert.equal(M.remainingSteps(W, me), 0); assert.ok(M.walkable(W, me.x, me.y));
+  place(W.ps[1], real.x + 3, W.floors[0].bot - 2);
+  const ev = run(W, 40, (W, i) => { if (i === 0) go(W, UP); });
+  assert.ok(ev.some((e) => e.k === 'win')); assert.ok(me.y <= M.LAND + 1e-9);
+});
+test('the screen: the priest a little above the middle, a floor\'s edge never in a bottom corner; the joystick at most 30%; the banner 2 s', () => {
+  const W = M.makeWorld(LEVELS[6]), me = W.me;
+  for (const [x, y] of [[me.x, me.y], [1, W.floors[0].bot - 1], [29, W.floors[1].top + 3]]) {
+    place(me, x, y);
+    const c = cameraOf(W, 640, 360), sx = 320 + (me.x - c.cx) * c.s, sy = 180 + (me.y - c.cy) * c.s;
+    assert.ok(sx > 110 && sx < 530, `x ${sx.toFixed(0)}: away from the side edges`);
+    if (y < W.floors[0].bot - 6) assert.ok(sy < 180, `y ${sy.toFixed(0)}: above the middle`);
+  }
+  assert.ok(CAM_UP > 0); assert.ok(JOY_A <= 0.3); assert.ok(INTRO_MS <= 2000);
 });

@@ -47,17 +47,17 @@ export function layoutOf(L) {
   const F = L.fl.length, P = 1 + L.riv.length, real = realOf(L.n);
   const floors = new Array(F);
   const laneW = 2, laneGap = 2.3, lanes = P;
-  const landW = (lanes - 1) * laneGap + laneW + 4;
-  let y = LAND;
+  const landW = (lanes - 1) * laneGap + laneW + 4, landD = Math.max(LAND, L.land || LAND);
+  let y = landD;
   for (let k = F - 1; k >= 0; k--) {
-    const f = L.fl[k];
-    const top = y + GAP, bot = top + f.h;
-    floors[k] = { k, top, bot, h: f.h, src: f, walls: (f.walls || []).map(([x, yy, w, h]) => ({ x, y: top + yy, w, h })), fast: (f.fast || []).map(([x, yy, w, h]) => ({ x, y: top + yy, w, h })) };
+    const f = L.fl[k], gap = k === F - 1 ? Math.max(GAP, L.rgap || GAP) : GAP;
+    const top = y + gap, bot = top + f.h;
+    floors[k] = { k, top, bot, h: f.h, gap, src: f, walls: (f.walls || []).map(([x, yy, w, h]) => ({ x, y: top + yy, w, h })), fast: (f.fast || []).map(([x, yy, w, h]) => ({ x, y: top + yy, w, h })) };
     y = bot;
   }
   const links = [];
   for (let k = 0; k < F; k++) {
-    const fl = floors[k], last = k === F - 1, yBot = fl.top, yTop = fl.top - GAP;
+    const fl = floors[k], last = k === F - 1, yBot = fl.top, yTop = fl.top - fl.gap;
     const ss = (L.fl[k].links || []).filter((l) => l[0] === 's').map((l) => l[2]);
     const reg = ss.length ? Math.max(...ss) : 10;
     fl.reg = last ? real.n : reg;
@@ -73,10 +73,10 @@ export function layoutOf(L) {
         else if (kind === 'g') links.push({ kind: 'gate', k, x, w: 2, n: GATE_N });
       }
     }
-    for (const ln of links) if (ln.k === k) { ln.yBot = yBot; ln.yTop = yTop; ln.len = GAP / ln.n; }
+    for (const ln of links) if (ln.k === k) { ln.yBot = yBot; ln.yTop = yTop; ln.len = fl.gap / ln.n; }
   }
   links.forEach((ln, i) => { ln.id = i; });
-  return { F, P, floors, links, land: { x: WID / 2 - landW / 2, y: 0, w: landW, h: LAND }, H: floors[0].bot, real };
+  return { F, P, floors, links, land: { x: WID / 2 - landW / 2, y: 0, w: landW, h: landD }, H: floors[0].bot, real };
 }
 export const stepsLike = (ln) => ln.kind === 'stair' || ln.kind === 'plank' || ln.kind === 'real';
 
@@ -157,8 +157,8 @@ export function input(W, a) {
 /* ── where a priest is ── */
 /** the floor index of a point (or of the floor a link starts from, on a link); −1 on the landing */
 export function floorAt(W, y) {
-  if (y < LAND) return W.F;   // the landing (above the last floor)
-  for (const fl of W.floors) if (y >= fl.top - GAP && y <= fl.bot) return fl.k;
+  if (y < W.land.h) return W.F;   // the landing (above the last floor)
+  for (const fl of W.floors) if (y >= fl.top - fl.gap && y <= fl.bot) return fl.k;
   return 0;
 }
 export function onFloor(W, p) { const fl = W.floors.find((f) => p.y >= f.top && p.y <= f.bot); return fl ? fl.k : -1; }
@@ -417,7 +417,7 @@ export function remainingSteps(W, p) {
   if (p.ride) { const ln = W.links[p.ride.link]; k = ln.k; here = Math.ceil(linkSteps(W, ln) * (1 - p.ride.t / p.ride.T)); }
   else {
     const ln = linkAt(W, p.x, p.y);
-    if (ln && p.y < ln.yBot) { k = ln.k; here = stepsLike(ln) ? ln.n - 1 - stepIdx(ln, p.y) : Math.ceil(ln.n * (p.y - ln.yTop) / GAP); }
+    if (ln && p.y < ln.yBot) { k = ln.k; here = stepsLike(ln) ? ln.n - 1 - stepIdx(ln, p.y) : Math.ceil(ln.n * (p.y - ln.yTop) / (ln.yBot - ln.yTop)); }
     else { k = onFloor(W, p); if (k < 0) k = Math.max(0, floorAt(W, p.y)); if (k >= W.F) return 0; here = minOf(k); }
   }
   let sum = here;

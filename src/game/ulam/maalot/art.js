@@ -94,7 +94,16 @@ export function drawStair(g, ln, t, o = {}) {
     const yb = ln.yBot - i * ln.len, yt = yb - ln.len, own = ln.own ? ln.own[i] : -1;
     const L = own >= 0 ? LOOK[own] : null;
     const shade = 0.82 + 0.18 * (i / ln.n);   // higher steps catch more light
-    if (plank) {
+    // o.cost(i): the step costs the child a stone (empty, or a rival's step it may take) → ghosted, a dashed outline (rule-67
+    // round 1: what you passed or own is solid and bright, what you still pay for is not)
+    const cost = o.cost ? o.cost(i) : false;
+    if (cost && !plank) {
+      g.fillStyle = L ? L.fill : real ? 'rgba(236,222,186,0.22)' : 'rgba(210,192,150,0.2)';
+      if (L) g.globalAlpha = 0.45;
+      g.fillRect(x0, yt, ln.w, ln.len); g.globalAlpha = 1;
+      g.strokeStyle = L ? L.edge : 'rgba(255,240,205,0.75)'; g.lineWidth = Math.min(0.06, ln.len * 0.12); g.setLineDash([0.18, 0.12]);
+      g.strokeRect(x0 + 0.05, yt + 0.04, ln.w - 0.1, ln.len - 0.08); g.setLineDash([]);
+    } else if (plank) {
       g.fillStyle = L ? L.fill : 'rgba(180,140,90,0.25)'; g.fillRect(x0 + 0.1, yt + 0.06, ln.w - 0.2, ln.len - 0.12);
       g.strokeStyle = L ? L.edge : 'rgba(120,90,50,0.6)'; g.lineWidth = 0.06; g.setLineDash(L ? [] : [0.15, 0.12]); g.strokeRect(x0 + 0.1, yt + 0.06, ln.w - 0.2, ln.len - 0.12); g.setLineDash([]);
     } else {
@@ -103,6 +112,16 @@ export function drawStair(g, ln, t, o = {}) {
       // the riser: a darker band at the foot of every step (it reads as a step from the 3/4 view)
       g.fillStyle = L ? L.edge : 'rgba(110,88,52,0.55)'; g.fillRect(x0, yb - Math.min(0.12, ln.len * 0.28), ln.w, Math.min(0.12, ln.len * 0.28));
       if (L && L.shape) { g.globalAlpha = 0.5; drawStone(g, ln.x, (yt + yb) / 2 - 0.02, own, Math.min(0.3, ln.len * 0.55)); g.globalAlpha = 1; }
+      // free for the child (its own or passed): a bright lip on the top edge
+      if (o.cost && L) { g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(x0, yt, ln.w, Math.min(0.07, ln.len * 0.18)); }
+    }
+    // o.next: the first step the child pays for here: a pulsing gold outline, and a small stone of its own (square, white-blue)
+    // beside the flight at that step (beside, so the stack's number over the priest never hides it)
+    if (o.next === i) {
+      const pz = 0.5 + 0.5 * Math.sin(t / 160);
+      g.strokeStyle = `rgba(255,214,80,${0.6 + 0.4 * pz})`; g.lineWidth = Math.min(0.09, ln.len * 0.16); g.strokeRect(x0 + 0.04, yt + 0.03, ln.w - 0.08, ln.len - 0.06);
+      const side = ln.x >= 15 ? x0 + ln.w + 0.42 : x0 - 0.42;   // the outer side
+      drawStone(g, side, (yt + yb) / 2, 0, 0.3 * (1 + 0.1 * pz));
     }
     const f = o.flash ? o.flash(i) : 0;
     if (f > 0) { g.fillStyle = `rgba(255,255,255,${0.75 * f})`; g.fillRect(x0, yt, ln.w, ln.len); }

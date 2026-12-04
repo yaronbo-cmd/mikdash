@@ -91,8 +91,8 @@ export const POOL = Object.freeze({
     [t(54, 'perfect'), t(56, 'perfect'), t(58, 'perfect'), t(1, 'good'), t(5, 'good')],
   ],
   maalot: [
-    [t(22, 'ok'), t(2, 'ok'), t(19, 'ok'), t(4, 'ok'), t(5, 'ok')],
-    [t(7, 'good'), t(9, 'good'), t(10, 'ok'), t(3, 'ok'), t(13, 'ok')],
+    [t(6, 'ok'), t(2, 'ok'), t(12, 'ok'), t(4, 'ok'), t(5, 'ok')],
+    [t(8, 'good'), t(9, 'good'), t(10, 'ok'), t(27, 'ok'), t(13, 'ok')],
     [t(26, 'perfect'), t(29, 'perfect'), t(28, 'good'), t(23, 'perfect'), t(18, 'perfect')],
   ],
 });
@@ -166,6 +166,10 @@ export const REPLACED = Object.freeze([
   { game: 'maalot', tier: 2, index: 2, from: [21, 'good'], to: [28, 'good'], rate: [0.46, 0.30] },
   { game: 'maalot', tier: 2, index: 3, from: [24, 'good'], to: [23, 'perfect'], rate: [0.45, 0.29] },
   { game: 'maalot', tier: 2, index: 4, from: [27, 'good'], to: [18, 'perfect'], rate: [0.67, 0.34] },
+  { game: 'maalot', tier: 0, index: 0, from: [22, 'ok'], to: [6, 'ok'], rate: [0.34, 0.77] },
+  { game: 'maalot', tier: 0, index: 2, from: [19, 'ok'], to: [12, 'ok'], rate: [0.47, 0.74] },
+  { game: 'maalot', tier: 1, index: 0, from: [7, 'good'], to: [8, 'good'], rate: [0.81, 0.52] },
+  { game: 'maalot', tier: 1, index: 3, from: [3, 'ok'], to: [27, 'ok'], rate: [0.71, 0.48] },
 ]);
 
 /* ── dates ── */

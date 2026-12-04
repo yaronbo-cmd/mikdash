@@ -3,6 +3,7 @@
  *   S  הקצר  (an arrow)  collects 10 and always tries a shortcut first (the gate, the plank bridge, the hanging box), paying stones
  *   G  השומר (a shield)  collects 8 and builds; a step of his that was taken he takes back when he climbs past it (once a step;
  *                        the toll itself is in model.js)
+ * The numbers above are the types' own; a level may set each rival's threshold (levels.js CAL → L.rp, profOf), never its kind.
  * Each is a state machine `collect → go → climb → down` with its goal chosen by distance and its way found by A* on a 0.5-unit grid
  * of the floor (8 neighbours, no corner cutting, ties: f, then h, then the order the cells were opened). Line of sight cuts the
  * path short (a straight walk where nothing is in the way). The player's bot (bot.js) runs the same machine with its own
@@ -10,19 +11,25 @@
  *   think(W, p)               a rival's wanted direction this step (radians) or null (stand)
  *   brain(W, p, m, prof)      the machine itself, with its memory m
  *   linkCost(W, p, ln, prof) · needOf(W, p, ln) · astar(grid, …) · gridOf(W, k) */
-import { stepRule, stepIdx, stepsLike, onFloor, V, GAP, WID, R_WALK, CAP, BOX_COST, GATE_COST, LADDER_T, BOX_T, blockedFloor } from './model.js';
+import { stepRule, stepIdx, stepsLike, onFloor, V, WID, R_WALK, CAP, BOX_COST, GATE_COST, LADDER_T, BOX_T, blockedFloor } from './model.js';
 
 export const TYPES = {
   A: { thr: 14, gate: false, box: false, short: 1, literal: true, nearest: true, he: 'האוסף', sym: 'basket' },
   S: { thr: 10, gate: true, box: true, short: 0.55, literal: true, he: 'הקצר', sym: 'arrow' },
   G: { thr: 8, gate: false, box: false, short: 1, literal: true, nearest: true, he: 'השומר', sym: 'shield' },
 };
+/** rival i's profile in level L: its type, with the level's calibrated overrides (L.rp[i]: thr …) laid over it */
+export function profOf(L, i, kind) {
+  const o = (L && L.rp && L.rp[i]) || {};
+  return { ...(TYPES[kind] || TYPES.A), ...o };
+}
 export const T_STONE = 1.2;     // seconds a stone is worth when a route is priced
 const CELL = 0.5, hyp = Math.hypot;
 
 export function think(W, p) {
   if (p.kind === 'X') return p.dir;   // a puppet (tests and tools steer it by hand)
-  return brain(W, p, p.ai, TYPES[p.kind] || TYPES.A);
+  if (!p.prof) p.prof = profOf(W.L, p.id - 1, p.kind);
+  return brain(W, p, p.ai, p.prof);
 }
 
 /* ── the floor grid (a cache on the world; it never changes during a level) ── */
@@ -136,7 +143,7 @@ export function linkCost(W, p, ln, prof, m) {
   let t = hyp(p.x - e.x, p.y - e.y) / v + Math.max(0, need - (ln.kind === 'box' || ln.kind === 'gate' ? p.stack : 0)) * T_STONE;
   if (ln.kind === 'ladder') t += LADDER_T / 60 + (ln.occ >= 0 ? 1.5 : 0);
   else if (ln.kind === 'box') t += BOX_T / 60;
-  else t += GAP / v;
+  else t += (ln.yBot - ln.yTop) / v;
   if (ln.kind === 'gate' || ln.kind === 'plank' || ln.kind === 'box') t *= prof.short;
   // the others heading for it or on it (a crowd on a stair is a fight)
   for (const q of W.ps) if (q !== p && !q.fin && q.ai && q.ai.link === ln.id && q.ai.k === ln.k) t += 0.8;

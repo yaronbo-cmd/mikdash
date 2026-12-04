@@ -11,7 +11,7 @@
  * centre follows a finger that leaves the ring; release = stop. Keys (a desk): arrows / WASD.
  * The world runs on fixed steps of 1/60 s (0–4 a frame, §0.3); paused, it stands still.
  * root.__maalot exposes the world and lets a test robot steer and step it. */
-import { makeWorld, input, stepWorld, gradeOf, quantDir, remainingSteps, onFloor, linkAt, stepsLike, DT, WID, GAP, LAND, CAP, HALO } from './model.js';
+import { makeWorld, input, stepWorld, gradeOf, quantDir, remainingSteps, onFloor, linkAt, stepsLike, stepRule, stepIdx, DT, WID, LAND, CAP, HALO } from './model.js';
 import { LOOK, SYM, FONT, SERIF, GOLD, lin, rad, drawStone, drawFloor, drawGap, drawWall, drawFast, drawQuarry, drawStair, drawLadder, drawBox, drawGateLink, drawTopGate, drawCartPath, drawCart, drawPriest, drawSymbol, drawCount } from './art.js';
 import { goalLine, featuresOf } from './levels.js';
 import { TYPES } from './rivals.js';
@@ -20,7 +20,7 @@ const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const TAU = Math.PI * 2, hyp = Math.hypot;
-export const JOY_R = 60, DEAD = 10, BOARD_W = 300, BOARD_H = 50, PAUSE = 48;
+export const JOY_R = 60, JOY_A = 0.3, DEAD = 10, BOARD_W = 300, BOARD_H = 50, PAUSE = 48, INTRO_MS = 2000;
 export const CARDS = {
   stairs: { name: 'מעלה = אבן', line: 'אספו רק אבנים בצבע ובצורה שלכם (ריבועים לבנים־תכלת). כל מעלה חדשה עולה אבן אחת. נגמרו האבנים? רדו לאסוף עוד.', note: 'בסוף כל שלב: המעלות האמיתיות של המקדש (משנה מידות). הקומות והרחבות: המחשה.' },
   ladder: { name: 'סולם', line: 'עולה קומה בלי אבנים, אבל רק אחד בכל פעם. אם מישהו עליו, מחכים רגע. תמיד יש גם גרם מעלות.', note: 'המחשה' },
@@ -60,12 +60,16 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ml-card{animation:none}}
 `;
 
-/** the camera (§3.2): the child's priest plus a lead in the walking direction, a little up (the stairs are above) */
+/** the camera (§3.2): the child's priest plus a lead in the walking direction. The priest stands a little ABOVE the middle of the
+ *  screen (CAM_UP units; rule-67 round 1: the thumbs are in the bottom corners of a landscape phone), the lead shows the stairs
+ *  when walking up; `lead.x` also carries the push away from the thumb (view: the side the joystick is on). The floor may slide
+ *  3.5 units past the screen's side (and 3 below the plaza) so the priest at a floor's edge is never under a thumb. */
+export const CAM_UP = 0.9;
 export function cameraOf(W, Wd, Hd, lead = { x: 0, y: 0 }) {
   const s = Math.min(Wd / 20, Hd / 11), Wv = Wd / s, Hv = Hd / s, me = W.me;
-  let cx = me.x + lead.x, cy = me.y - 1.6 + lead.y;
-  cx = Wv >= WID + 2 ? WID / 2 : Math.max(Wv / 2 - 1, Math.min(WID + 1 - Wv / 2, cx));
-  cy = Math.max(-3 + Hv / 2, Math.min(W.H + 1.5 - Hv / 2, cy));
+  let cx = me.x + lead.x, cy = me.y + CAM_UP + lead.y;
+  cx = Wv >= WID + 2 ? WID / 2 : Math.max(Wv / 2 - 3.5, Math.min(WID + 3.5 - Wv / 2, cx));
+  cy = Math.max(-3 + Hv / 2, Math.min(W.H + 3 - Hv / 2, cy));
   return { cx, cy, s, Wv, Hv };
 }
 /** the rivals whose priest is off screen → [{ p, x, y, a }] edge arrows (CSS px), with their stone count */
@@ -111,6 +115,12 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       pauseBtn.style.cssText = `left:${8 * U}px;top:${8 * U}px;width:${PAUSE * U}px;height:${PAUSE * U}px;font-size:${17 * U}px;line-height:${PAUSE * U}px`;
     }
     const board = () => ({ x: (Wd / U - BOARD_W) / 2, y: 6, w: BOARD_W, h: BOARD_H });
+    /** the level banner's goal line (CSS px): one line just under the race board, 18 px high */
+    const introRect = () => { const w = Math.min(Wd - 24, 420 * U); return { x: (Wd - w) / 2, y: (BOARD_H + 8) * U, w, h: 18 * U }; };
+    /** the banner's opacity: 2 s in all (a quick fade in and out), 0.25 s out after the first touch or move */
+    const introAlpha = (t) => { if (!intro) return 0; const q = (t - intro.t0) / INTRO_MS, qo = intro.out ? (t - intro.out) / 250 : 0; if (q >= 1 || qo >= 1) return 0; return Math.max(0, (q < 0.08 ? q / 0.08 : q > 0.8 ? (1 - q) / 0.2 : 1) * (1 - qo)); };
+    /** the banner fades at once (0.25 s) at the first touch or move */
+    const dropIntro = () => { if (intro && !intro.out) intro.out = now(); };
     const toScreen = (x, y) => ({ x: Wd / 2 + (x - cam.cx) * cam.s, y: Hd / 2 + (y - cam.cy) * cam.s });
 
     // ── a short phrase on a plucked string, no words (§3.6: the gate opens with a flash and a short instrument sound)
@@ -195,6 +205,7 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       if (paused || cardOpen || !alive) return;
       if (over) { if (finale && now() > finale.t0 + 700) finishEarly(); return; }
       if (joy) return;
+      dropIntro();
       const p = pt(e); e.preventDefault();
       joy = { id: e.pointerId, bx: p.x, by: p.y, fx: p.x, fy: p.y };
       try { wrap.setPointerCapture(e.pointerId); } catch (er) { /* synthetic */ }
@@ -236,7 +247,7 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       else if (keyDir != null) a = keyDir;
       if (a == null) { if (!stopped) { input(W, { stop: true }); stopped = true; lastQ = null; } return; }
       const q = quantDir(a);
-      if (q !== lastQ || stopped) { lastQ = q; stopped = false; input(W, { dir: q }); moved = true; }
+      if (q !== lastQ || stopped) { lastQ = q; stopped = false; input(W, { dir: q }); moved = true; dropIntro(); }
     }
 
     // ── the "new" cards
@@ -265,7 +276,7 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       g.save(); g.translate(Wd / 2, Hd / 2); g.scale(s, s); g.translate(-cam.cx, -cam.cy);
       // the court far below, the gaps, the floors (top to bottom), the landing
       g.fillStyle = '#2A2014'; g.fillRect(cam.cx - Wd / s, y0, (2 * Wd) / s, y1 - y0);
-      for (const fl of W.floors) drawGap(g, 0, fl.top - GAP, WID, GAP);
+      for (const fl of W.floors) drawGap(g, 0, fl.top - fl.gap, WID, fl.gap);
       drawTopGate(g, W.land, t, over === 'win' ? 1 : 0);
       for (let k = W.F - 1; k >= 0; k--) {
         const fl = W.floors[k];
@@ -275,10 +286,22 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       }
       for (const q of W.quarries) drawQuarry(g, q.x, q.y, 1.7);
       for (const c of W.carts) drawCartPath(g, c.pts);
-      // the links
+      // the links (hereLink: the flight the child is on, or the nearest stair-like flight up from its floor)
+      const hereLink = (() => {
+        const me = W.me, on = linkAt(W, me.x, me.y); if (on && stepsLike(on) && me.y < on.yBot + 0.6) return on.id;
+        const k = onFloor(W, me); if (k < 0) return -1;
+        let best = -1, bd = 1e9; for (const l of W.links) if (l.k === k && stepsLike(l)) { const d = hyp(l.x - me.x, l.yBot - me.y); if (d < bd) { bd = d; best = l.id; } }
+        return bd < 8 ? best : -1;
+      })();
       for (const ln of W.links) {
         if (ln.yBot + 1 < y0 || ln.yTop - 2 > y1) continue;
-        if (stepsLike(ln)) drawStair(g, ln, t, { flash: (i) => { let f = 0; for (const fx of flashes) if (fx.link === ln.id && fx.i === i) f = Math.max(f, 1 - (t - fx.t0) / 500); return f; } });
+        if (stepsLike(ln)) {
+          // which steps cost the child a stone (ghosted), and the next one to pay on the flight it is on or nearest to (a stone icon)
+          const cost = (i) => { const r = stepRule(W, W.me, ln, i).r; return r === 'pay' || r === 'steal'; };
+          let next = -1;
+          if (ln.id === hereLink) { for (let i = Math.max(0, stepIdx(ln, W.me.y) + 1); i < ln.n; i++) { const r = stepRule(W, W.me, ln, i).r; if (r === 'lock') break; if (r === 'pay' || r === 'steal') { next = i; break; } } }
+          drawStair(g, ln, t, { cost, next, flash: (i) => { let f = 0; for (const fx of flashes) if (fx.link === ln.id && fx.i === i) f = Math.max(f, 1 - (t - fx.t0) / 500); return f; } });
+        }
         else if (ln.kind === 'ladder') drawLadder(g, ln, ln.occ >= 0);
         else if (ln.kind === 'box') { const rp = ln.occ >= 0 ? W.ps[ln.occ].ride : null; drawBox(g, ln, rp ? rp.t / rp.T : 0, ln.occ >= 0); }
         else if (ln.kind === 'gate') drawGateLink(g, ln, ln.gate, t, gateFlash[ln.id] ? Math.max(0, 1 - (t - gateFlash[ln.id]) / 700) : 0);
@@ -289,7 +312,7 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       const lane = W.links.find((l) => l.kind === 'real');
       if (lane) {
         g.save(); g.font = `800 0.55px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-        const cx = WID / 2, yy = lane.yTop - 0.25;
+        const cx = WID / 2, yy = lane.yBot + 0.55;   // at the foot of the great stairs (over them it hid under the race board)
         const cap = `${W.real.n} ${W.real.name} · ${W.real.src} · המיקום: המחשה`;
         g.fillStyle = 'rgba(40,24,8,0.6)'; const w = g.measureText(cap).width + 0.8; g.fillRect(cx - w / 2, yy - 0.42, w, 0.84);
         g.fillStyle = '#FFF3D0'; g.fillText(cap, cx, yy); g.restore();
@@ -309,7 +332,8 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
         if (p.fin) continue;
         const sp = toScreen(p.x, p.y), top = sp.y - (0.95 + Math.min(CAP, p.stack) * 0.15) * cam.s;
         if (sp.x < -40 || sp.x > Wd + 40 || sp.y < -60 || sp.y > Hd + 60) continue;
-        if (p.id === 0) drawCount(g, sp.x, top - 14, p.stack, 20 * Math.max(1, U * 0.9), Math.max(0, 1 - (t - popN) / 220));
+        // the child's number rides the top of the stack, but never higher than just under the race board (readable while walking)
+        if (p.id === 0) drawCount(g, sp.x, Math.max((BOARD_H + 6 + 16) * U, Math.min(sp.y - 1.4 * cam.s, top - 14)), p.stack, 20 * Math.max(1, U * 0.9), Math.max(0, 1 - (t - popN) / 220));
         else drawSymbol(g, sp.x, top - 14, SYM[p.kind], 24, p.col);
       }
     }
@@ -321,8 +345,10 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       const k = Math.max(0, Math.min(W.F - 1, onFloor(W, me) >= 0 ? onFloor(W, me) : (linkAt(W, me.x, me.y) || { k: me.topF }).k));
       const rem = remainingSteps(W, me);
       const line = `קומה ${k + 1} מתוך ${W.F}  ·  עוד ${rem} מעלות לשער`;
+      const ia = introAlpha(t);   // during the level's banner the board's line is the level's name (in gold)
       g.font = `900 15px ${FONT}`; const fs = Math.min(15, (15 * (b.w - 20)) / Math.max(1, g.measureText(line).width));
-      text(line, b.x + b.w / 2, b.y + 15, fs, '#FFF6E0', 900);
+      if (ia < 1) { g.save(); g.globalAlpha = 1 - ia; text(line, b.x + b.w / 2, b.y + 15, fs, '#FFF6E0', 900); g.restore(); }
+      if (ia > 0) { g.save(); g.globalAlpha = ia; g.font = `900 16px ${SERIF}`; const f1 = Math.min(16, (16 * (b.w - 20)) / Math.max(1, g.measureText(title).width)); text(title, b.x + b.w / 2, b.y + 15, f1, '#FFE27A', 900, 'center', SERIF); g.restore(); }
       // the race bar: every priest by its progress (right = start, left = the gate: RTL)
       const bx = b.x + 18, bw = b.w - 46, by = b.y + 34;
       chip(bx, by - 4, bw, 8, 'rgba(255,255,255,0.18)', 4);
@@ -343,9 +369,11 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       }
       // the joystick: only while touching, a ring at 30% (§10.2.6)
       if (joy) {
-        g.save(); g.globalAlpha = 0.3;
-        g.strokeStyle = '#FFFFFF'; g.lineWidth = 4; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.stroke();
-        g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(joy.fx, joy.fy, 22, 0, TAU); g.fill();
+        // at most 30% (§10.2.6), and fainter still (15%) when the ring comes near the child's priest or its stack
+        const sp = toScreen(W.me.x, W.me.y), near = hyp(joy.bx - sp.x, joy.by - (sp.y - cam.s)) < JOY_R + 1.6 * cam.s;
+        g.save(); g.globalAlpha = near ? 0.15 : JOY_A;
+        g.strokeStyle = '#FFFFFF'; g.lineWidth = 3; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.stroke();
+        g.globalAlpha = near ? 0.12 : JOY_A * 0.75; g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(joy.fx, joy.fy, 20, 0, TAU); g.fill();
         g.restore();
       } else if (!moved && !over && !intro && !cardOpen) {
         const hx = Wd * 0.5, hy = Hd * 0.72, w2 = Math.sin(t / 300) * 16;
@@ -377,18 +405,15 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       for (const id in gateFlash) { const q = (t - gateFlash[id]) / 500; if (q < 1 && !REDUCED) { g.save(); g.globalAlpha = 0.35 * (1 - q); g.fillStyle = '#FFF4C0'; g.fillRect(0, 0, Wd, Hd); g.restore(); } }
       if (t - stuckAt < 1200) { const q = (t - stuckAt) / 1200, sp = toScreen(W.me.x, W.me.y); text('!', sp.x + 22, sp.y - 1.4 * cam.s, 30 * (1 + 0.2 * Math.sin(t / 60)) * (1 - q * 0.3), '#FF5A3A', 900, 'center', FONT, 'ltr', 5); }
       if (intro) {
-        const q = (t - intro.t0) / 3000; if (q > 1) intro = null;
+        // the level's banner (rule-67 round 1): no box over the track any more. The level's name takes the race board's own line
+        // (drawHud), and the goal is one thin outlined line just under the board. Both are gone within 2 s, or at once (0.25 s)
+        // at the first touch or move.
+        const r = introRect(), a = introAlpha(t);
+        if (t - intro.t0 >= INTRO_MS || (intro.out && t - intro.out >= 250)) intro = null;
         else {
-          const a = q < 0.1 ? q / 0.1 : q > 0.85 ? (1 - q) / 0.15 : 1;
           g.save(); g.globalAlpha = a;
-          const cy = Hd * 0.5, hh = 104, ww = Math.min(Wd - 40, 600);
-          chip((Wd - ww) / 2, cy - hh / 2, ww, hh, 'rgba(20,12,4,0.74)', 18);
-          g.font = `900 26px ${SERIF}`; const f1 = Math.min(26, (26 * (ww - 30)) / Math.max(1, g.measureText(title).width));
-          text(title, Wd / 2, cy - 26, f1, '#FFE27A', 900, 'center', SERIF, 'rtl', 5);
-          const gl = goalLine(L); g.font = `800 15px ${FONT}`; const f3 = Math.min(15, (15 * (ww - 30)) / Math.max(1, g.measureText(gl).width));
-          text(gl, Wd / 2, cy + 6, Math.max(10.5, f3), '#FFF3D6', 800, 'center');
-          const src = `${W.real.src} · הקומות והמכשולים: המחשה`; g.font = `700 13px ${FONT}`; const f4 = Math.min(13, (13 * (ww - 30)) / Math.max(1, g.measureText(src).width));
-          text(src, Wd / 2, cy + 32, Math.max(10, f4), '#E8D6B0', 700, 'center');
+          const gl = goalLine(L); g.font = `800 13px ${FONT}`; const f3 = Math.min(13, (13 * (r.w - 10)) / Math.max(1, g.measureText(gl).width));
+          text(gl, Wd / 2, r.y + r.h / 2, Math.max(9.5, f3) * U, '#FFF3D6', 800, 'center', FONT, 'rtl', 3.5);
           g.restore();
         }
       }
@@ -425,7 +450,9 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
         if (n >= 4) acc = 0;
       }
       walkT += dt;
-      const me = W.me, tl = me.dir != null ? { x: Math.cos(me.dir) * 2.2, y: Math.sin(me.dir) * 1.6 } : { x: 0, y: 0 };
+      // the lead: ahead of the walk, and away from the thumb (a joystick on the left half pushes the priest right of the middle)
+      const me = W.me, away = joy ? (joy.bx < Wd / 2 ? -1.6 : 1.6) : 0;
+      const tl = me.dir != null ? { x: Math.cos(me.dir) * 2.2 + away, y: Math.sin(me.dir) * 1.6 } : { x: away, y: 0 };
       lead = { x: lead.x + (tl.x - lead.x) * 0.04, y: lead.y + (tl.y - lead.y) * 0.04 };
       const c = cameraOf(W, Wd, Hd, lead);
       if (!cam) cam = c; else { const k = 0.14; cam = { ...c, cx: cam.cx + (c.cx - cam.cx) * k, cy: cam.cy + (c.cy - cam.cy) * k }; }
@@ -445,7 +472,8 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       toScreen: (x, y) => (cam ? toScreen(x, y) : null),
       get over() { return over; }, get cardOpen() { return cardOpen; }, get paused() { return paused; },
       /** a robot steers (angle in radians, quantized as the joystick is), stops, or steps the world n steps at once */
-      steer(a) { if (!over) { const q = quantDir(a); lastQ = q; stopped = false; input(W, { dir: q }); moved = true; } },
+      steer(a) { if (!over) { const q = quantDir(a); lastQ = q; stopped = false; input(W, { dir: q }); moved = true; dropIntro(); } },
+      get intro() { return intro ? { ...intro, rect: introRect() } : null; },
       stop() { if (!over) { input(W, { stop: true }); stopped = true; lastQ = null; } },
       input(a) { return over ? false : input(W, a); },
       step(n = 1) { if (!over && !cardOpen) advance(n); return W.step; },

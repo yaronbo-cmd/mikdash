@@ -22,7 +22,7 @@ import { fxLayer } from '../kit.js';
 const now = () => (globalThis.performance ? performance.now() : Date.now());
 const REDUCED = (() => { try { return !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-export const LONG_MS = 350, THINK_MS = 500, BTN = 56;
+export const LONG_MS = 350, THINK_MS = 500, BTN = 56, TAG_MS = 1700;
 const ME = 0, HIM = 1;
 /** a score "a : b" kept left-to-right inside Hebrew text (canvas and DOM) */
 const LTR = (x) => `\u2066${x}\u2069`;
@@ -107,6 +107,7 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
     let Wd = 0, Hd = 0, dpr = 1, G = null, alive = true, raf = 0, paused = false;
     let phase = 'cards', card = null;   // card: { kind, buttons:{ key: fn } } — the open card, for the robot
     let b = RL.emptyBoard(), turn = ME, pop = false, plies = 0, myMoves = [0, 0], fp = ME;
+    let startTag = null;   // ── u153 r1 ── { text, sub, col, t0 }: who opens this game
     let anim = null, dust = [], banner = null, winGlow = null, loseGlow = null, shake = null, hintMark = null, popArmed = false;
     let drag = null, ghost = -1, waitHuman = null, think = null, hintsLeft = 3, hintUsed = 0;
     let game = null;   // the current game: { kind:'match'|'puzzle'|'duel', starter, target, grade, pref, ... }
@@ -163,6 +164,11 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
       game = { kind: 'match', starter, target: targetOf(S, starter), grade: S.grade, pref: S.pref, help: S.n <= 10 };
       pop = !!S.pop; resetBoard(RL.emptyBoard(), starter === 'child' ? ME : HIM);
       fp = turn;
+      // ── u153 r1 ── (Gemini) when the builder opens, a clear tag "הבנאי מתחיל" before his first stone; in a boss series, when the
+      // sides switch back to the child, "הפתיחה שלך"
+      if (starter === 'builder') { startTag = { text: 'הבנאי מתחיל', sub: 'הוא מניח את האבן הראשונה', col: '#FFD9A0', t0: now() }; sfx('card'); }
+      else if (S.boss && k > 0) startTag = { text: 'הפתיחה שלך', sub: 'את האבן הראשונה מניחים אתם', col: '#BFEFFF', t0: now() };
+      else startTag = null;
       loop(++gid);
     }
     function startDuelGame() {
@@ -194,7 +200,10 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
         if (!legal.length || (pop && plies >= MAX_PLY_POP)) return endGame(null);
         let m;
         if (human(turn)) { phase = 'human'; syncButtons(); m = await new Promise((res) => { waitHuman = res; }); waitHuman = null; if (stale() || m == null) return; }
-        else m = await builderTurn(my);
+        else {
+          if (plies === 0 && startTag && game.kind === 'match') { await wait(REDUCED ? 500 : TAG_MS - 300); if (stale()) return; }   // the tag first, then his stone
+          m = await builderTurn(my);
+        }
         if (stale() || m == null || m < 0) return;
         const res = await doMove(m, turn);
         if (stale()) return;
@@ -528,7 +537,28 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
       drawBoard(t);
       g.restore();
       drawLeft(t);
+      drawStartTag(t);
       drawBanner(t);
+    }
+    /** ── u153 r1 ── the "who opens" tag: a big pill over the board for TAG_MS (it grows in, holds, fades) */
+    function drawStartTag(t) {
+      if (!startTag || !G) return;
+      const k = (t - startTag.t0) / (REDUCED ? 900 : TAG_MS);
+      if (k >= 1 || plies > 1) { startTag = null; return; }
+      const a = k < 0.12 ? k / 0.12 : k > 0.8 ? (1 - k) / 0.2 : 1, sc = REDUCED ? 1 : 0.85 + 0.15 * ease(k * 6);
+      const cx = G.bx + G.bw / 2, cy = G.by + G.bh * 0.42;
+      g.save(); g.globalAlpha = Math.max(0, a); g.translate(cx, cy); g.scale(sc, sc);
+      g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const fs = Math.max(22, Math.round(G.cell * 0.56)), fs2 = Math.max(13, Math.round(G.cell * 0.3));
+      g.font = `900 ${fs}px ${SERIF}`; const w1 = g.measureText(startTag.text).width; g.font = `700 ${fs2}px ${FONT}`; const w2 = g.measureText(startTag.sub).width;
+      const w = Math.min(G.bw - 8, Math.max(w1, w2) + 44), h = fs + fs2 + 26;
+      g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 18;
+      const gr = g.createLinearGradient(0, -h / 2, 0, h / 2); gr.addColorStop(0, 'rgba(70,44,20,.96)'); gr.addColorStop(1, 'rgba(36,22,10,.96)');
+      g.fillStyle = gr; rrect(g, -w / 2, -h / 2, w, h, h / 2.4); g.fill(); g.shadowBlur = 0;
+      g.strokeStyle = startTag.col; g.lineWidth = 3; rrect(g, -w / 2, -h / 2, w, h, h / 2.4); g.stroke();
+      g.font = `900 ${fs}px ${SERIF}`; g.fillStyle = startTag.col; g.fillText(startTag.text, 0, -fs2 / 2 - 2);
+      g.font = `700 ${fs2}px ${FONT}`; g.fillStyle = 'rgba(255,241,208,.9)'; g.fillText(startTag.sub, 0, fs / 2 + 4);
+      g.restore();
     }
     function drawBoard(t) {
       const { bx, by, bw, bh, cell, top } = G;
@@ -552,9 +582,19 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
         if (v < 0) continue;
         const inW = winGlow && winGlow.cells.some(([wr, wc]) => wr === r && wc === c);
         const inL = loseGlow && loseGlow.cells.some(([wr, wc]) => wr === r && wc === c);
-        const sh = shimmerOn && r === 5 && v === turn ? (t / 1600 + c * 0.13) : null;
+        const sh = shimmerOn && r === 5 && v === turn && RL.canPop(b, c, turn) ? (t / 1100 + c * 0.13) : null;
         drawStone(g, x + 4, y + 4, cell - 8, cell - 8, v, { glow: inW && (REDUCED || Math.sin(t / 160) > -0.3), shimmer: sh });
         if (inL) { g.strokeStyle = 'rgba(255,200,140,.85)'; g.lineWidth = 3; rrect(g, x + 2, y + 2, cell - 4, cell - 4, cell * 0.16); g.stroke(); }
+      }
+      // ── u153 r1 ── under each stone you may pop, a small breathing cyan chevron: "it comes out downwards"
+      if (shimmerOn && !anim) {
+        const yb = by + bh + 2, room = Math.min(14, Math.max(6, Hd - yb - 2));
+        for (let c = 0; c < 7; c++) {
+          if (!RL.canPop(b, c, turn)) continue;
+          const a = 0.75 + 0.25 * Math.sin(t / 180 + c * 0.6), cx = bx + c * cell + cell / 2, hw = Math.min(10, cell * 0.2);
+          g.save(); g.strokeStyle = `rgba(140,232,255,${a})`; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(110,225,255,.9)'; g.shadowBlur = 8;
+          g.beginPath(); g.moveTo(cx - hw, yb + 1); g.lineTo(cx, yb + room * 0.8); g.lineTo(cx + hw, yb + 1); g.stroke(); g.restore();
+        }
       }
       // the animated column
       if (anim) {
@@ -611,11 +651,24 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
         g.fillStyle = `rgba(226,206,160,${0.7 * (1 - k)})`; g.beginPath(); g.arc(d.x + d.vx * k * 40, d.y + d.vy * k * 26, d.s * (1 + k), 0, Math.PI * 2); g.fill();
       }
     }
+    function linesOf(words, maxW) {
+      const out = []; let line = '';
+      for (const w of words) { const t2 = line ? line + ' ' + w : w; if (g.measureText(t2).width > maxW && line) { out.push(line); line = w; } else line = t2; }
+      if (line) out.push(line);
+      return out;
+    }
+    /** ── u153 r1 ── balanced lines: the same number of lines as the greedy wrap, but as even as possible (no lone last word) */
     function wrapText(txt, x, y, maxW, lh) {
-      const words = String(txt).split(' '); let line = '', yy = y;
-      for (const w of words) { const t2 = line ? line + ' ' + w : w; if (g.measureText(t2).width > maxW && line) { g.fillText(line, x, yy); line = w; yy += lh; } else line = t2; }
-      if (line) g.fillText(line, x, yy);
-      return yy + lh;
+      const words = String(txt).split(' ');
+      let lines = linesOf(words, maxW);
+      if (lines.length > 1) {
+        let lo = maxW * 0.4, hi = maxW;
+        for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (linesOf(words, mid).length <= lines.length) hi = mid; else lo = mid; }
+        lines = linesOf(words, hi);
+      }
+      let yy = y;
+      for (const l of lines) { g.fillText(l, x, yy); yy += lh; }
+      return yy;
     }
     function drawLeft(t) {
       const L = G.left, cx = L / 2;
@@ -635,7 +688,7 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
         g.fillStyle = 'rgba(255,241,208,.8)'; g.fillText(`מהלכים: ${myMoves[ME]}`, cx, y + 28);
         y += 48;
         if (S.boss) { g.fillStyle = GOLD; g.font = `900 16px ${FONT}`; g.fillText(`הסדרה ${LTR(`${series.filter((x) => x.won).length} : ${series.filter((x) => x.lost).length}`)}`, cx, y); y += 22; g.font = `700 13px ${FONT}`; }
-        g.fillStyle = 'rgba(255,241,208,.75)'; g.fillText(game.starter === 'child' ? 'אתם פותחים' : 'הבנאי פותח', cx, y); y += 18;
+        g.fillStyle = 'rgba(255,241,208,.75)'; g.fillText(game.starter === 'child' ? 'הפתיחה שלך' : 'הבנאי פותח', cx, y); y += 18;
       } else if (game && game.kind === 'puzzle') {
         g.fillStyle = '#FFF1D0';
         y = wrapText(puzzleLine(puzzle), cx, y + 4, L - 16, 17);
@@ -650,7 +703,7 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
           y += 32;
         }
       }
-      if (game && game.kind !== 'duel' && phase === 'human') { g.fillStyle = '#BFEFFF'; g.font = `800 13px ${FONT}`; g.fillText(popArmed ? 'בחרו אבן שלכם למטה' : 'תורכם', cx, y + 2); }
+      if (game && game.kind !== 'duel' && phase === 'human') { g.fillStyle = '#BFEFFF'; g.font = `800 13px ${FONT}`; g.fillText(popArmed ? 'עכשיו: אבן שלך למטה' : 'התור שלך', cx, y + 2); }
       if (think) { g.fillStyle = 'rgba(255,241,208,.85)'; g.font = `700 13px ${FONT}`; g.fillText('הבנאי חושב…', cx, y + 2); }
       g.restore();
     }

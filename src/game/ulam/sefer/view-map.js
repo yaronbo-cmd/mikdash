@@ -17,14 +17,46 @@ export function mapWidget(stage, ctx) {
     const W = Math.max(60, r.width - 8), H = Math.max(60, r.height - 8);
     if (W / H > k) { bh = H; bw = H * k; } else { bw = W; bh = W / k; }
     box.style.width = Math.round(bw) + 'px'; box.style.height = Math.round(bh) + 'px';
-    for (const c of circles) { const [x, y] = pos(c.spot); c.b.style.left = x + 'px'; c.b.style.top = y + 'px'; }
+    placeCircles();
   };
+  /** ── u153 r1 ── (Gemini: the gates map spaced for a finger at 640×360) every circle whole inside the map, and centres at least
+   * GAP px apart: a circle that would touch another is pushed away along the line between them (a few px; it still sits on its place) */
+  const R = 24, GAP = 58;
+  function placeCircles() {
+    const P = circles.map((c) => pos(c.spot));
+    const clamp = (p) => { p[0] = Math.max(R + 2, Math.min(bw - R - 2, p[0])); p[1] = Math.max(R + 2, Math.min(bh - R - 2, p[1])); };
+    P.forEach(clamp);
+    for (let it = 0; it < 24; it++) {
+      let moved = false;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        let dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1], d = Math.hypot(dx, dy);
+        if (d >= GAP) continue;
+        if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+        const push = (GAP - d) / 2 + 0.5, ux = dx / d, uy = dy / d;
+        P[i][0] -= ux * push; P[i][1] -= uy * push; P[j][0] += ux * push; P[j][1] += uy * push;
+        clamp(P[i]); clamp(P[j]); moved = true;
+      }
+      if (!moved) break;
+    }
+    circles.forEach((c, i) => { c.b.style.left = Math.round(P[i][0]) + 'px'; c.b.style.top = Math.round(P[i][1]) + 'px'; });
+  }
+  let fresh = null;   // ── u153 r1 ── the place just coloured: it blooms for a moment (§4.5 "comes alive")
   const pos = (spotId) => { const [u, v] = centre(spotOf(page, spotId)); return rotated ? [(1 - v) * bw, u * bh] : [u * bw, v * bh]; };
   const labels = () => { const hide = ctx.hidden ? ctx.hidden() : null; return new Map(cardsOf(page).filter((c) => ctx.S.got[c.id] === 'placed' && !(hide && hide.has(c.id))).map((c) => [c.map.spot, c.map.tag || c.label.replace(/^שער(י)? /, '')])); };
   const lc = liveCanvas(box, (g, w, h, t) => {
     const hide = ctx.hidden ? ctx.hidden() : null;
     const placed = new Set(cardsOf(page).filter((c) => ctx.S.got[c.id] === 'placed' && !(hide && hide.has(c.id))).map((c) => c.map.spot));
     drawSketch(g, page, w, h, placed, { t, gold: ctx.gold(), rotated, labels: labels() });
+    if (fresh) {
+      const e = performance.now() - fresh.at;
+      if (e > 1500) fresh = null;
+      else {
+        const [x, y] = pos(fresh.spot), k = e / 1500, r = 14 + 46 * Math.min(1, e / 500);
+        const gr = g.createRadialGradient(x, y, 2, x, y, r);
+        gr.addColorStop(0, `rgba(255,244,190,${0.85 * (1 - k)})`); gr.addColorStop(0.55, `rgba(255,210,90,${0.45 * (1 - k)})`); gr.addColorStop(1, 'rgba(255,210,90,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      }
+    }
   }, { w: () => bw, h: () => bh });
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => layout()) : null; if (ro) ro.observe(board); else addEventListener('resize', layout);
   // a tap on a placed place (no question on): its card's back
@@ -38,7 +70,7 @@ export function mapWidget(stage, ctx) {
 
   function cardRow(id, on, form) {
     const c = CARD[id], row = el('div', 'sf-cardrow' + (on ? ' on' : ''));
-    row.appendChild(picCanvas(c.pic, 46, form === 'shape' ? { sil: true } : {}));
+    row.appendChild(picCanvas(c.pic, (innerHeight || 400) < 400 ? 40 : 46, form === 'shape' ? { sil: true } : {}));
     row.appendChild(el('div', '', `<b>${esc(c.name)}</b>${c.illus ? ' <span class="sf-illus">מיקום משוער: המחשה</span>' : ''}`));
     return row;
   }
@@ -68,6 +100,10 @@ export function mapWidget(stage, ctx) {
     if (!q || dead || c.done) return;
     const want = q.targets[ai];
     if (c.card === want) {
+      // ── u153 r1 ── the reward: the card flies from the panel onto its place and snaps, the place blooms
+      const r0 = c.b.getBoundingClientRect(), fe = panel.querySelector('.sf-cardrow.on canvas'), from = fe ? fe.getBoundingClientRect() : null;
+      if (ctx.fx) ctx.fx(want, r0.left + r0.width / 2, r0.top + r0.height / 2, from);
+      fresh = { spot: c.spot, at: performance.now() };
       c.done = true; c.b.classList.add('off'); ctx.sfx('chime'); ctx.haptic(18);
       ctx.right(want); ai++;
       if (ai >= q.targets.length) { const qq = q; q = null; setTimeout(() => { clearCircles(); if (!dead && qq) ctx.next(); }, 380); }

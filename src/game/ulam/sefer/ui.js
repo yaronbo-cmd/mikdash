@@ -57,6 +57,25 @@ export function fireworks(host, ms = 1800, gold = true) {
     setTimeout(() => { lc.stop(); layer.remove(); res(); }, REDUCED ? 200 : ms);
   });
 }
+/** ── u153 r1 ── (ChatGPT 8.8: a clear reward when a card is placed) the card's picture flies from `o.from` (a DOMRect) to the client
+ * point (x, y) and snaps there: a gold ring, a ring of sparks (fixed angles, no random numbers), "✓ name" rising; o.sfx('starPop')
+ * on the snap. Everything is DOM over `host` (the book's box) and removes itself. */
+export function placeFx(host, x, y, o = {}) {
+  if (!host || !host.getBoundingClientRect) return;
+  const hr = host.getBoundingClientRect(), X = x - hr.left, Y = y - hr.top;
+  const put = (e, ms) => { host.appendChild(e); setTimeout(() => e.remove(), ms); return e; };
+  const snap = () => {
+    try { o.sfx && o.sfx('starPop'); } catch (e) { /* */ }
+    const ring = el('div', 'sf-snapring'); ring.style.left = X + 'px'; ring.style.top = Y + 'px'; put(ring, 800);
+    if (!REDUCED) for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, d = 34 + (i % 3) * 10, sp = el('i', 'sf-spark'); sp.style.cssText = `left:${X}px;top:${Y}px;--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d)}px;animation-delay:${(i % 2) * 40}ms`; put(sp, 800); }
+    if (o.label) { const g = el('div', 'sf-gotlab', `✓ ${esc(o.label)}`); g.style.left = Math.max(70, Math.min(hr.width - 70, X)) + 'px'; g.style.top = (Y - 40 < 70 ? Y + 42 : Y - 40) + 'px'; put(g, 1300); }
+  };
+  if (!o.from || !o.pic || REDUCED) { snap(); return; }
+  const f = o.from, fx0 = f.left + f.width / 2 - hr.left, fy0 = f.top + f.height / 2 - hr.top, pic = picCanvas(o.pic, 46);
+  const fly = el('div', 'sf-fly'); fly.appendChild(pic); fly.style.left = fx0 + 'px'; fly.style.top = fy0 + 'px'; put(fly, 520);
+  requestAnimationFrame(() => requestAnimationFrame(() => { fly.style.transform = `translate(calc(-50% + ${Math.round(X - fx0)}px),calc(-50% + ${Math.round(Y - fy0)}px)) scale(.75)`; }));
+  setTimeout(snap, 380);
+}
 export const wait = (ms) => new Promise((r) => setTimeout(r, REDUCED ? Math.min(ms, 60) : ms));
 
 let cssDone = false;
@@ -78,7 +97,7 @@ export function seferCss() {
 .sf-head{position:absolute;top:0;left:0;right:0;height:48px;display:flex;align-items:center;gap:8px;padding:2px 8px;color:#FFF1D0;background:linear-gradient(180deg,rgba(20,12,36,.95),rgba(20,12,36,.7));z-index:5}
 .sf-head h1{font:900 19px ${SERIF};margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .sf-head .sf-sp{flex:1}
-.sf-head .sf-num{font-weight:800;font-size:14px;white-space:nowrap;color:#FFE7A0}
+.sf-head .sf-num{font-weight:800;font-size:14px;white-space:nowrap;color:#FFE7A0;direction:ltr;unicode-bidi:isolate}
 .sf-line{position:absolute;top:48px;left:0;right:0;height:24px;line-height:24px;font-size:12px;text-align:center;color:#E8DCF8;background:rgba(255,255,255,.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .sf-body{position:absolute;top:72px;left:0;right:0;bottom:0;overflow:auto;padding:8px 12px 12px}
 .sf-toc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -155,7 +174,58 @@ export function seferCss() {
 .sf-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .sf-mist{font-weight:900;color:#FFE7A0;white-space:nowrap}
 .sf-tray{display:flex;gap:6px;flex-wrap:wrap}
-@media (max-height:400px){.sf-tile{min-height:96px;padding:3px 3px;gap:1px}.sf-tile b{font-size:12px;line-height:1.1}.sf-tile small{font-size:10px}.sf-body{padding:6px 10px 8px}.sf-panel{font-size:12px}.sf-slotc{min-height:100px}}
+@media (max-height:400px){.sf-tile{min-height:96px;padding:3px 3px;gap:1px}.sf-tile b{font-size:12px;line-height:1.1}.sf-tile small{font-size:10px}.sf-body{padding:6px 10px 8px}.sf-slotc{min-height:100px}}
+/* ── u153 r1 ── (ChatGPT 8.8) the explanation panel, the sheets and the challenge readable without effort at 640×360 */
+.sf-head h1{font-size:20px}.sf-head .sf-num,.sf-mist{font-size:16px}
+.sf-panel{font-size:15px;line-height:1.38;gap:7px}
+.sf-panel .sf-form{font-size:13px;padding:2px 10px}
+.sf-panel .sf-cardrow b{font-size:19px}
+.sf-panel .sf-hint{font-weight:700;color:#2E2216}
+.sf-src{font-size:12.5px}
+.sf-illus{font-size:11.5px}
+.sf-sheet h2{font-size:22px}
+.sf-sheet p{font-size:16px;line-height:1.45;margin:0 0 8px}
+.sf-back .sf-facts{font-size:16px}
+.sf-lockline{font-size:13px}
+.sf-slotc{font-size:12px}.sf-slotc b{font-size:14px}
+.sf-slot .sf-duty{font-size:15px}.sf-slot.full .sf-name{font-size:13.5px}
+.sf-chip{font-size:17px}
+.sf-case .sf-plate{font-size:13.5px}.sf-case .sf-tag{font-size:11.5px}
+.sf-cere p{font-size:16px}
+.sf-line{font-size:13px}
+/* ── u153 r1 ── the snap of a placed card (placeFx), the live glow of a fresh slot / case */
+.sf-fly{position:absolute;z-index:45;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);transition:transform .36s cubic-bezier(.5,0,.6,1.3);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(255,220,110,.9))}
+.sf-fly canvas{display:block}
+.sf-snapring{position:absolute;z-index:44;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:4px solid #FFE27A;box-shadow:0 0 16px 4px rgba(255,214,90,.9),inset 0 0 10px rgba(255,240,170,.9);pointer-events:none;animation:sf-ring .75s ease-out forwards}
+@keyframes sf-ring{from{transform:scale(.6);opacity:1}to{transform:scale(4.4);opacity:0}}
+.sf-spark{position:absolute;z-index:44;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFF3B0;box-shadow:0 0 8px 2px rgba(255,214,90,.95);pointer-events:none;animation:sf-sparkfly .7s ease-out forwards}
+@keyframes sf-sparkfly{from{transform:translate(0,0) scale(1.2);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.sf-gotlab{position:absolute;z-index:46;transform:translate(-50%,-50%);padding:3px 12px;border-radius:12px;background:linear-gradient(180deg,#FFF6D0,#F2C24A);color:#3A2304;font:900 16px ${SERIF};white-space:nowrap;box-shadow:0 3px 0 #8A5A10,0 0 14px rgba(255,214,90,.8);pointer-events:none;animation:sf-gotup 1.25s ease-out forwards}
+@keyframes sf-gotup{0%{transform:translate(-50%,-30%) scale(.6);opacity:0}15%{transform:translate(-50%,-50%) scale(1.08);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
+.sf-snapslot{animation:sf-snapbox .6s cubic-bezier(.3,1.6,.5,1)}
+.sf-snapslot>div:first-child{animation:sf-alive 1.8s ease-out}
+@keyframes sf-snapbox{0%{transform:scale(.86)}55%{transform:scale(1.07);box-shadow:0 0 0 4px rgba(255,226,122,.9),0 0 22px rgba(255,214,90,.9)}100%{transform:none}}
+@keyframes sf-alive{0%,40%{opacity:.85}100%{opacity:.22}}
+/* ── u153 r1 ── (ChatGPT, Gemini) the transition card before the page challenge: what happens now, in one line and three steps */
+.sf-sheet.sf-intro{max-width:min(96vw,640px);text-align:center;padding:12px 18px 14px}
+.sf-intro h2{font-size:26px;margin:0 0 2px;color:#5A3E8A}
+.sf-intro .sf-pg{font:800 15px ${SERIF};color:#7A5A30;margin-bottom:6px}
+.sf-intro .sf-lead{font-size:17px;font-weight:800;margin:0 0 8px}
+.sf-steps{display:flex;gap:8px;justify-content:center;align-items:stretch;margin:0 0 10px}
+.sf-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 6px 8px;border-radius:12px;background:rgba(255,255,255,.55);border:2px solid #E2C690;font-size:15px;font-weight:800;line-height:1.25;animation:sf-in .35s both}
+.sf-step:nth-child(2){animation-delay:.12s}.sf-step:nth-child(3){animation-delay:.24s}
+.sf-step .sf-sicon{height:40px;display:flex;align-items:center;justify-content:center;gap:2px;font-size:24px;color:#C98A12;position:relative}
+.sf-step .sf-sicon canvas{animation:sf-cardout 1.6s ease-in-out infinite}
+.sf-step .sf-sicon canvas:nth-child(2){animation-delay:.15s}.sf-step .sf-sicon canvas:nth-child(3){animation-delay:.3s}
+.sf-step.back .sf-sicon canvas{animation-name:sf-cardin}
+@keyframes sf-cardout{0%,20%{transform:none;opacity:1}70%,100%{transform:translateY(-14px) rotate(-12deg);opacity:0}}
+@keyframes sf-cardin{0%,20%{transform:translateY(-14px);opacity:0}70%,100%{transform:none;opacity:1}}
+.sf-step .sf-sstars{font-size:20px;letter-spacing:2px;color:#E8A317;text-shadow:0 1px 0 #8A5A08}
+.sf-step small{font-size:13px;font-weight:700;color:#6A5A40}
+.sf-intro .sf-go{min-width:180px;min-height:54px;font-size:22px;animation:sf-pulse 1.4s infinite}
+.sf-cere .sf-next{font-size:17px;font-weight:800;color:#FFF1D0;max-width:560px;margin:0}
+@media (max-height:400px){.sf-cere{gap:6px}.sf-cere .sf-art{height:38vh}}
+@media (max-height:400px){.sf-intro h2{font-size:23px}.sf-intro .sf-lead{font-size:16px;margin-bottom:6px}.sf-step{padding:4px 5px 6px;font-size:14px}.sf-step .sf-sicon{height:34px}.sf-intro .sf-go{min-height:48px}}
 @media (max-width:700px){.sf-album{grid-template-columns:repeat(5,minmax(0,1fr))}.sf-tile b{font-size:12px}}
 `;
   document.head.appendChild(st);

@@ -7,7 +7,7 @@ import { CARD, CARDS, PAGES, LIVE_PAGES, cardsOf, pageOf, achText } from './card
 import { challengePlan, mapQuestion, displayQuestion, officialQuestion, placeForm, gradeOf } from './pages.js';
 import { place, pageInfo, bookInfo, waiting, missing, grantWild, finishChallenge, runsOf } from './model.js';
 import { drawSketch, drawMannequin, drawWork, drawPic, WEAR_ORDER } from './art.js';
-import { el, esc, button, shake, liveCanvas, picCanvas, fireworks, wait, seferCss } from './ui.js';
+import { el, esc, button, shake, liveCanvas, picCanvas, fireworks, wait, seferCss, placeFx } from './ui.js';
 import { mapWidget } from './view-map.js';
 import { displayWidget } from './view-display.js';
 import { officialsWidget } from './view-officials.js';
@@ -16,6 +16,8 @@ const WIDGET = { map: mapWidget, display: displayWidget, officials: officialsWid
 export const FIXED_LINE = 'כאן אוספים את המקדש. את הבגדים של הכהן שלך תמצא ב\'אוסף\' שבמסך הבית';
 const GRADE_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
 const STARS = { ok: 1, good: 2, perfect: 3 };
+/** ── u153 r1 ── what happens in the page challenge, in one line (the transition card and the end of the ceremony) */
+export const challengeLine = (total) => `כל ${total} הקלפים יוצאים מהעמוד. מחזירים את כולם, אחד אחרי השני, לפי הסדר. כל טעות נספרת.`;
 
 export function playSefer(o) {
   return new Promise((resolve) => {
@@ -45,6 +47,9 @@ export function playSefer(o) {
       for (const b of left) h.appendChild(b);
       return h;
     }
+
+    /** ── u153 r1 ── a card placed right: it flies in and snaps (ui.js placeFx) */
+    function fx(id, x, y, from) { try { const c = CARD[id]; placeFx(box, x, y, { pic: c && c.pic, label: c && (c.label || c.name), from, sfx }); } catch (e) { /* the reward never breaks the page */ } }
 
     /* ── the contents ── */
     function toc() {
@@ -89,7 +94,7 @@ export function playSefer(o) {
       widget = WIDGET[p.type](stage, {
         page: n, S, sfx, haptic, gold: () => !!S.gold[n], viewer3d: o.viewer3d || null,
         right: (id) => { if (place(S, id)) save(); const num = box.querySelector('.sf-head .sf-num'); if (num) { const i = pageInfo(S, n); num.textContent = `${i.placed} / ${i.total}`; } },
-        wrong: () => {}, next: () => nextPlacement(n), showBack: (id) => showBack(id),
+        wrong: () => {}, next: () => nextPlacement(n), showBack: (id) => showBack(id), fx,
         idleText: () => { const i = pageInfo(S, n); return i.complete ? 'העמוד שלם! אפשר לשחק את "אתגר העמוד" שוב ושוב.' : `חסרים כאן ${i.total - i.got} קלפים. בכפתור "קלפים" כתוב איך משיגים כל אחד.`; },
       });
       nextPlacement(n);
@@ -188,8 +193,9 @@ export function playSefer(o) {
         if (was) return; was = true; S.seen[n] = true; save(); haptic(40); sfx('perfect');
         await fireworks(e, 1600, true);
         if (done || !over || over.el !== e) return;
-        act.replaceChildren();
-        e.appendChild(el('h2', '', 'אתגר העמוד נפתח!'));
+        act.replaceChildren(); if (n !== 4) say.remove();
+        e.insertBefore(el('h2', '', 'אתגר העמוד נפתח!'), act);
+        e.insertBefore(el('p', 'sf-next', esc(challengeLine(cardsOf(n).length))), act);
         act.append(button('', 'לאתגר', () => startChallenge(n), { id: 'cere-go', sfx }), button('sf-ghost', 'המשך', () => { closeOver(); openPage(n); }, { id: 'cere-done', sfx }));
       }
     }
@@ -210,13 +216,21 @@ export function playSefer(o) {
         right: (id) => { hidden.delete(id); cnt.textContent = `${total - hidden.size} / ${total}`; },
         wrong: () => { ch.mistakes++; mist.textContent = `טעויות: ${ch.mistakes}`; },
         next: () => { ch.idx++; if (ch.idx < plan.length) widget.ask(plan[ch.idx], true); else end(); },
-        showBack: () => {}, idleText: () => 'כל הקלפים יצאו מהעמוד. החזר אותם אחד אחד: בלי טעות = מושלם, עד 2 טעויות = טוב.',
+        fx, showBack: () => {}, idleText: () => 'כל הקלפים יצאו מהעמוד. החזר אותם אחד אחד: בלי טעות = מושלם, עד 2 טעויות = טוב.',
       });
       widget.idle();
-      const ov = overlay('', () => finish({ outcome: 'quit' }));
-      ov.sheet.appendChild(el('h2', '', `אתגר העמוד: ${esc(p.he)}`));
-      ov.sheet.appendChild(el('p', '', `כל ${total} הקלפים יוצאים מהעמוד, ומחזירים אותם ברצף, בסדר קבוע. <b>בלי טעות = מושלם</b> · עד 2 טעויות = טוב · אחרת רגיל. אין שעון.`));
-      ov.sheet.appendChild(button('', 'התחל', () => { closeOver(); ch.started = true; sfx('start'); widget.ask(plan[0], true); }, { id: 'start', sfx }));
+      // ── u153 r1 ── (ChatGPT, Gemini) the transition card: what happens now, in one line and three pictured steps, so a child
+      // understands alone that the collecting is over and the challenge begins
+      const ov = overlay('sf-intro', () => finish({ outcome: 'quit' }));
+      const pics = cardsOf(n).slice(0, 3).map((c) => c.pic);
+      const mini = () => pics.map((k) => picCanvas(k, 30));
+      ov.sheet.append(el('h2', '', 'אתגר העמוד'), el('div', 'sf-pg', esc(p.he)), el('p', 'sf-lead', esc(challengeLine(total))));
+      const steps = el('div', 'sf-steps');
+      const s1 = el('div', 'sf-step'), i1 = el('div', 'sf-sicon'); i1.append(...mini()); s1.append(i1, el('span', '', 'הקלפים יוצאים מהעמוד'));
+      const s2 = el('div', 'sf-step back'), i2 = el('div', 'sf-sicon'); i2.append(...mini()); s2.append(i2, el('span', '', `מחזירים את כל ${total}, לפי הסדר`));
+      const s3 = el('div', 'sf-step'); s3.append(el('div', 'sf-sicon', '<span class="sf-sstars">★★★</span>'), el('span', '', 'בלי טעות = מושלם'), el('small', '', 'עד 2 טעויות = טוב · אין שעון'));
+      steps.append(s1, s2, s3); ov.sheet.appendChild(steps);
+      ov.sheet.appendChild(button('sf-go', 'התחל', () => { closeOver(); ch.started = true; sfx('start'); widget.ask(plan[0], true); }, { id: 'start', sfx }));
       async function end() {
         const grade = gradeOf(ch.mistakes); finishChallenge(S, n, grade); save();
         const r = { outcome: 'challenge', page: n, grade, mistakes: ch.mistakes };

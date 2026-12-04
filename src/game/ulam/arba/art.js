@@ -44,10 +44,14 @@ export function drawStone(g, x, y, w, hh, i, o = {}) {
   if (s.boss === 'square') { g.fillRect(x + w * 0.36, y + hh * 0.36, w * 0.28, hh * 0.28); g.strokeStyle = s.edge; g.lineWidth = Math.max(1, w * 0.03); g.strokeRect(x + w * 0.36, y + hh * 0.36, w * 0.28, hh * 0.28); }
   else { g.beginPath(); g.arc(x + w / 2, y + hh / 2, w * 0.16, 0, Math.PI * 2); g.fill(); g.strokeStyle = s.edge; g.lineWidth = Math.max(1, w * 0.03); g.stroke(); }
   if (o.shimmer != null) {   // a stone you can pop: a soft light runs over it (Gemini, §2.4)
+    // ── u153 r1 ── (Gemini, the PopOut bosses 47 / 59) clearly visible: a breathing cyan halo around the stone and a brighter sweep
+    const pulse = 0.5 + 0.5 * Math.sin(o.shimmer * Math.PI * 2 * 1.4);
+    g.save(); g.shadowColor = `rgba(110,225,255,${0.55 + 0.45 * pulse})`; g.shadowBlur = Math.max(8, w * (0.22 + 0.25 * pulse));
+    g.strokeStyle = `rgba(150,235,255,${0.55 + 0.45 * pulse})`; g.lineWidth = Math.max(3, w * 0.08); rrect(g, x - 2, y - 2, w + 4, hh + 4, rr + 2); g.stroke(); g.restore();
     const t = o.shimmer % 1, sx = x - w + t * w * 3;
     g.save(); rrect(g, x, y, w, hh, rr); g.clip();
     const sg = g.createLinearGradient(sx, y, sx + w * 0.6, y + hh);
-    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,.55)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,.75)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = sg; g.fillRect(x, y, w, hh); g.restore();
     g.strokeStyle = 'rgba(120,220,255,.85)'; g.lineWidth = Math.max(2, w * 0.05); rrect(g, x - 1, y - 1, w + 2, hh + 2, rr); g.stroke();
   }

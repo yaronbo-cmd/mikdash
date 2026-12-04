@@ -68,18 +68,49 @@ export function displayWidget(stage, ctx) {
     if (ctx.viewer3d && typeof ctx.viewer3d.mountGarment === 'function') {
       try { v3 = ctx.viewer3d.mountGarment(tbox, { card: id, spot: CARD[id].display.spot, gold: ctx.gold(), onSpot: () => touch(sp0.x, sp0.y, 1e3, 1e3, true), onMiss: () => touch(0.5, 0.5, 1e3, 1e3, false, true) }); } catch (e) { v3 = null; }
     }
+    let found = null;   // ── u153 r1 ── (Gemini) the detail found: a magnifying lens grows over it, a gold ring pulses, "נמצא!"
     const lc = v3 ? { stop() { try { v3.destroy && v3.destroy(); } catch (e) { /* */ } } } : liveCanvas(tbox, (g, w, h, t) => {
       const sp = CARD[id].display.spot, show = !strict && misses >= 2 && sp.angles.includes(angle) ? { x: sp.x, y: sp.y } : null;
       drawMannequin(g, w, h, angle, ALL, { t, gold: ctx.gold(), sparkle: show });
       g.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < ANGLES; i++) { g.beginPath(); g.arc(w / 2 + (i - 3.5) * 9, 8, i === angle ? 3.2 : 2, 0, Math.PI * 2); g.fill(); }
+      if (found) lens(g, w, h, t, sp);
     });
+    function lens(g, w, h, t, sp) {
+      const e = performance.now() - found.at, k = Math.min(1, e / 320), ez = 1 - Math.pow(1 - k, 3);
+      const cx = Math.max(w * 0.2, Math.min(w * 0.8, sp.x * w)), cy = Math.max(h * 0.18, Math.min(h * 0.82, sp.y * h)), R = Math.min(w, h) * 0.3 * ez, Z = 2.2;
+      g.save(); g.fillStyle = `rgba(20,12,36,${0.45 * ez})`; g.fillRect(0, 0, w, h); g.restore();   // the rest dims
+      if (R > 2) {
+        g.save(); g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.clip();
+        g.fillStyle = '#FFF8E6'; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+        g.translate(cx, cy); g.scale(Z, Z); g.translate(-sp.x * w, -sp.y * h);
+        drawMannequin(g, w, h, angle, ALL, { t, gold: ctx.gold(), sparkle: { x: sp.x, y: sp.y } });
+        g.restore();
+        g.save(); g.strokeStyle = '#FFE27A'; g.lineWidth = 5; g.shadowColor = 'rgba(255,214,90,.95)'; g.shadowBlur = 18; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke(); g.restore();
+        const q2 = (e % 600) / 600; g.save(); g.strokeStyle = `rgba(255,226,122,${0.8 * (1 - q2)})`; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R * (1 + 0.35 * q2), 0, Math.PI * 2); g.stroke(); g.restore();
+      }
+      if (e > 200) {
+        g.save(); g.font = `900 ${Math.max(18, Math.round(h * 0.075))}px "Frank Ruhl Libre","Heebo",serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+        const ty = cy - R - 18 > 16 ? cy - R - 18 : cy + R + 20;
+        g.lineWidth = 5; g.strokeStyle = 'rgba(40,20,4,.85)'; g.strokeText('נמצא!', cx, ty); g.fillStyle = '#FFE27A'; g.fillText('נמצא!', cx, ty); g.restore();
+      }
+    }
     function rotate(d) { angle = (((angle + d) % ANGLES) + ANGLES) % ANGLES; ctx.sfx('swoosh'); }
     function touch(x, y, w, h, hit3, miss3) {   // x, y in 0–1 of the picture
       if (!q || dead) return;
       if (hit3 || (!miss3 && spotHit(id, angle, x, y, w, h))) {
         ctx.sfx('chime'); ctx.haptic(20); const done = id; const qq = q; q = null;
-        ctx.right(done); closeViewer(); paintCases(); renderPanel();
-        setTimeout(() => { if (!dead && qq) ctx.next(); }, 420);
+        ctx.right(done);
+        // ── u153 r1 ── the zoom on the found detail (0.95 s), then the card flies into its case, which lights and snaps
+        found = { at: performance.now() };
+        const hold = v3 ? 0 : 950;
+        setTimeout(() => {
+          if (dead) return;
+          const fr = tbox.getBoundingClientRect();
+          closeViewer(); paintCases(); renderPanel();
+          const ce = caseEls.get(done);
+          if (ce) { ce.classList.add('sf-snapslot'); const r = ce.getBoundingClientRect(); if (ctx.fx) ctx.fx(done, r.left + r.width / 2, r.top + r.height / 2, fr.width ? fr : null); }
+          setTimeout(() => { if (!dead && qq) ctx.next(); }, 520);
+        }, hold);
         return;
       }
       if (!miss3 && (x < 0.2 || x > 0.8)) return;   // the background of the case: not an answer

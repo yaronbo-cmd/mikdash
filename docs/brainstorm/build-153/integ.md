@@ -1,6 +1,6 @@
 # בנייה 153: רובוט השילוב (tools/p153-integ.cjs)
 
-נוצר אוטומטית ע״י `node tools/p153-integ.cjs` (2026-12-03) על `dist/temple3d.html` (`LINE=new FILM=1 node build.mjs`), Playwright chromium, deviceScaleFactor 1, שמירה חדשה לכל גודל. צילומים: `docs/brainstorm/build-153/screens/`.
+נוצר אוטומטית ע״י `node tools/p153-integ.cjs` (2026-12-04) על `dist/temple3d.html` (`LINE=new FILM=1 node build.mjs`), Playwright chromium, deviceScaleFactor 1, שמירה חדשה לכל גודל. צילומים: `docs/brainstorm/build-153/screens/`.
 
 ## 640x360: 25/25 עוברים
 

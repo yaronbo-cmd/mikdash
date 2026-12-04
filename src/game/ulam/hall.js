@@ -178,7 +178,7 @@ function card(H, id, k) {
   } else if (open) {
     const r = M.cardRank(u, id), tags = [];
     const played = u.best[id] && Object.keys(u.best[id]).length;
-    if (!played) tags.push('<span class="u-tag new">חדש</span>');
+    if (!played) { tags.push('<span class="u-tag new">חדש</span>'); c.classList.add('fresh'); }   // ── u153 r1 ── a new game glows (ChatGPT 8.8: open / locked / new at a glance)
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
     const bk = id === 'sefer' && H.sefer ? H.sefer() : null;   // ── u153 ── the book has no crowns: its fill and waiting cards (gal-4 §4.8)
@@ -194,7 +194,7 @@ function card(H, id, k) {
     else c.appendChild(el('div', 'u-soon', 'בקרוב'));
   } else {
     const need = M.OPEN_AT[id], have = M.roadTotal(u);
-    c.appendChild(el('div', 'u-lock', `${LOCK(34)}<b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small><bdi dir="ltr">${fmt(have)} / ${fmt(need)}</bdi></small>`));   // (── u142 integ ── bdi: in RTL "100 / 200" read as "200 / 100")
+    c.appendChild(el('div', 'u-lock', `<i class="u-lockb">${LOCK(30)}</i><b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small><bdi dir="ltr">${fmt(have)} / ${fmt(need)}</bdi></small>`));   // (── u142 integ ── bdi: in RTL "100 / 200" read as "200 / 100")
   }
   c.addEventListener('click', () => {
     if (open) { H.sfx('card'); H.openGame(id, c); return; }
@@ -234,7 +234,12 @@ export function catalogScreen(H) {
   const u = H.u();
   for (const id of ORDER) {   // ── u143 ── the built games, in the hall's order (── u148 ── 10)
     const mod = H.reg[id], open = !!mod && (M.isOpen(u, id) || H.direct === id);
-    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : id === 'sefer' && H.sefer && H.sefer() ? `הספר ${H.sefer().pct}%` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
+    // ── u153 r1 ── (ChatGPT 8.8) the names and the lock line readable at 640×360 (≥ 15 / 12 CSS px), and the three states at a glance:
+    // open = the game's colours and its sign, new = a bright "חדש" ribbon and a glow, locked = a dark grey tile with a lock badge
+    const fresh = open && id !== 'daily' && !(u.best[id] && Object.keys(u.best[id]).length);
+    const day = id === 'daily' ? M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())) : 0;
+    const sub = open ? esc(id === 'daily' ? `${'★'.repeat(day)}${'☆'.repeat(3 - day)} היום` : id === 'sefer' && H.sefer && H.sefer() ? `הספר ${H.sefer().pct}%` : M.cardRank(u, id).text) : mod ? `ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב';
+    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}${fresh ? ' fresh' : ''}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"><i class="u-tic">${GICON[id] || '·'}</i>${open || !mod ? '' : `<em class="u-tlock">${LOCK(18)}</em>`}</span>${fresh ? '<span class="u-tnew">חדש!</span>' : ''}<b>${esc(M.GAME_HE[id])}</b><small>${sub}</small>`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
   FUTURE.forEach((n, i) => grid.appendChild(el('div', 'u-tile soon', `<span class="u-tart"></span><b>${esc(n)}</b><small>בקרוב</small>`, { style: `animation-delay:${(i + ORDER.length) * 30}ms` })));
@@ -599,6 +604,33 @@ export function hallCss() {
 .u142 .u-roadbar small{font-size:max(13px,calc(12px*var(--k)))}.u142 .u-roadbar small b{font-size:max(13px,calc(13px*var(--k)))}
 .u142 .u-roadbar small.u-rnext{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .u142 .u-rgic{display:inline-grid;place-items:center;width:max(18px,calc(20px*var(--k)));height:max(18px,calc(20px*var(--k)));border-radius:6px;font-style:normal;font-weight:900;font-size:max(12px,calc(13px*var(--k)));color:#2A1A08;background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.5);flex:none}
+/* ── u153 r1 ── (ChatGPT 8.8, hall) the catalog: bigger names (≥ 15 CSS px at 640×360) and lock lines (≥ 12), the game's sign on its
+   colours; open / new / locked told apart by the tile itself, not by a small text */
+.u142 .u-catgrid{gap:calc(8px*var(--k)) max(5px,calc(8px*var(--k)));padding:0 max(10px,calc(16px*var(--k))) calc(10px*var(--k))}
+.u142 .u-tile{position:relative;justify-content:flex-start;gap:max(3px,calc(4px*var(--k)));padding:max(5px,calc(6px*var(--k))) 3px max(6px,calc(7px*var(--k)));min-height:calc(132px*var(--k))}
+.u142 .u-tile .u-tart{display:grid;place-items:center;position:relative;width:100%;flex:1 1 auto;min-height:max(40px,calc(52px*var(--k)));border-radius:max(8px,calc(10px*var(--k)));background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.25)}
+.u142 .u-tile .u-tic{font-style:normal;font-weight:900;font-size:max(24px,calc(30px*var(--k)));line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 8px rgba(0,0,0,.25)}
+.u142 .u-tile b{font:900 max(15px,calc(17px*var(--k)))/1.1 "Frank Ruhl Libre","Heebo",serif;text-shadow:0 1px 2px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.u142 .u-tile small{font-size:max(12px,calc(13px*var(--k)));font-weight:800;opacity:1;line-height:1.15;justify-content:center;flex-wrap:wrap;color:#FFF1C8}
+.u142 .u-tile.open{border:2px solid #FFE58A;background:linear-gradient(180deg,#7A5424,#2A1A08);box-shadow:0 4px 0 #3A2408,0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.5)}
+.u142 .u-tile.locked{background:linear-gradient(180deg,#2E2838,#17121E);border:2px solid rgba(150,140,170,.35);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.u142 .u-tile.locked .u-tart{filter:grayscale(1) brightness(.42) contrast(1.1)}
+.u142 .u-tile.locked b{color:#B9B0C8}.u142 .u-tile.locked small{color:#D8D0E6}
+.u142 .u-tlock{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:max(30px,calc(36px*var(--k)));height:max(30px,calc(36px*var(--k)));border-radius:50%;background:radial-gradient(circle at 40% 35%,#5A5068,#1E1828);border:2px solid #D8D0E6;box-shadow:0 2px 6px rgba(0,0,0,.7);filter:none}
+.u142 .u-tile.locked .u-tart .u-tic{opacity:.5}
+.u142 .u-tile.soon .u-tart{background:repeating-linear-gradient(135deg,#2A2238 0 8px,#231C30 8px 16px)}
+.u142 .u-tile.soon b{color:#C9BFDA}.u142 .u-tile.soon small{color:#A89EBC}
+.u142 .u-tile.fresh{border-color:#B8FF8A;animation:u-cardin .3s both,u-freshglow 1.6s ease-in-out .3s infinite}
+@keyframes u-freshglow{0%,100%{box-shadow:0 4px 0 #3A2408,0 0 0 0 rgba(160,255,110,.0),0 0 10px rgba(160,255,110,.55)}50%{box-shadow:0 4px 0 #3A2408,0 0 0 3px rgba(160,255,110,.55),0 0 22px rgba(160,255,110,.9)}}
+.u142 .u-cat .u-shead small{font-size:max(12px,calc(13px*var(--k)));opacity:.95}
+.u142 .u-tnew{position:absolute;top:-7px;left:-5px;z-index:2;padding:1px 8px;border-radius:9px;background:linear-gradient(180deg,#C8FF9A,#3AA02A);color:#fff;font-weight:900;font-size:max(12px,calc(13px*var(--k)));text-shadow:0 1px 1px rgba(0,60,0,.6);box-shadow:0 2px 5px rgba(0,0,0,.5),0 0 10px rgba(160,255,110,.8);transform:rotate(-8deg)}
+@media (max-height:380px){.u142 .u-tile{min-height:calc(128px*var(--k))}}
+/* ── u153 r1 ── the hall's cards: a new game glows and its ribbon is big; a locked card's lock in a round badge */
+.u142 .u-card.fresh{border-color:#C8FF9A;animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both,u-freshcard 1.8s ease-in-out .4s infinite}
+@keyframes u-freshcard{0%,100%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 8px rgba(160,255,110,.45),inset 0 2px 0 rgba(255,255,255,.6)}50%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 0 3px rgba(160,255,110,.6),0 0 26px rgba(160,255,110,.85),inset 0 2px 0 rgba(255,255,255,.6)}}
+.u142 .u-card.fresh .u-tag.new{font-size:max(15px,calc(17px*var(--k)));padding:3px 14px;background:linear-gradient(180deg,#D8FFB0,#4CC23A 55%,#2A8A1E);box-shadow:0 3px 6px rgba(0,0,0,.45),0 0 14px rgba(170,255,120,.9);animation:u-beat 1.6s ease-in-out infinite}
+.u142 .u-lockb{display:grid;place-items:center;width:max(44px,calc(54px*var(--k)));height:max(44px,calc(54px*var(--k)));border-radius:50%;background:radial-gradient(circle at 40% 35%,#5A5068,#1E1828);border:3px solid #E6DEF2;box-shadow:0 3px 8px rgba(0,0,0,.7)}
+.u142 .u-lock>b{font-size:max(14px,calc(15px*var(--k)))}
 `;
   document.head.appendChild(s);
 }

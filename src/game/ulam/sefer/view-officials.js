@@ -39,8 +39,12 @@ export function officialsWidget(stage, ctx) {
     if (q && q.form === 'match') { const s = slotEls.get(id); s.classList.add('hot'); setTimeout(() => s.classList.remove('hot'), 400); }
   }
   function right(id) {
+    // ── u153 r1 ── the reward: the name flies onto its duty and snaps; the official starts "working" brightly, then settles
+    const fe = panel.querySelector('.sf-chip') || panel.querySelector('canvas'), from = fe ? fe.getBoundingClientRect() : null;
     ctx.sfx('chime'); ctx.haptic(18); const qq = q; q = null; sel = false;
     ctx.right(id); paintSlots(); renderPanel();
+    const s0 = slotEls.get(id);
+    if (s0) { s0.classList.add('sf-snapslot'); const r = s0.getBoundingClientRect(); if (ctx.fx) ctx.fx(id, r.left + r.width / 2, r.top + r.height / 2, from); }
     setTimeout(() => { if (!dead && qq) ctx.next(); }, 380);
   }
   function wrong(id, e) { ctx.sfx('no'); ctx.haptic(28); shake(e); ctx.wrong(id); }

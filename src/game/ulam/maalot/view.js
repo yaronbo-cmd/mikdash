@@ -375,7 +375,7 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
         g.strokeStyle = '#FFFFFF'; g.lineWidth = 3; g.beginPath(); g.arc(joy.bx, joy.by, JOY_R, 0, TAU); g.stroke();
         g.globalAlpha = near ? 0.12 : JOY_A * 0.75; g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(joy.fx, joy.fy, 20, 0, TAU); g.fill();
         g.restore();
-      } else if (!moved && !over && !intro && !cardOpen) {
+      } else if (!moved && !over && !cardOpen) {   // ── rule-67 round 2 (Gemini): the drag hint shows from the very start, with the goal line
         const hx = Wd * 0.5, hy = Hd * 0.72, w2 = Math.sin(t / 300) * 16;
         g.save(); g.globalAlpha = 0.55; g.strokeStyle = '#FFFFFF'; g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); g.arc(hx, hy, JOY_R * 0.8, 0, TAU); g.stroke(); g.setLineDash([]);
         g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(hx + w2, hy - Math.abs(w2) * 0.5, 18, 0, TAU); g.fill(); g.restore();

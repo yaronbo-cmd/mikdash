@@ -101,8 +101,8 @@ export function drawStair(g, ln, t, o = {}) {
       g.fillStyle = L ? L.fill : real ? 'rgba(236,222,186,0.22)' : 'rgba(210,192,150,0.2)';
       if (L) g.globalAlpha = 0.45;
       g.fillRect(x0, yt, ln.w, ln.len); g.globalAlpha = 1;
-      g.strokeStyle = L ? L.edge : 'rgba(255,240,205,0.75)'; g.lineWidth = Math.min(0.06, ln.len * 0.12); g.setLineDash([0.18, 0.12]);
-      g.strokeRect(x0 + 0.05, yt + 0.04, ln.w - 0.1, ln.len - 0.08); g.setLineDash([]);
+      g.strokeStyle = L ? L.edge : 'rgba(255,240,205,0.4)'; if (L) g.globalAlpha = 0.5; g.lineWidth = Math.min(0.035, ln.len * 0.08); g.setLineDash([0.1, 0.16]);   // ── rule-67 round 2 (Gemini): a softer outline, so only the next step to pay stands out
+      g.strokeRect(x0 + 0.05, yt + 0.04, ln.w - 0.1, ln.len - 0.08); g.setLineDash([]); g.globalAlpha = 1;
     } else if (plank) {
       g.fillStyle = L ? L.fill : 'rgba(180,140,90,0.25)'; g.fillRect(x0 + 0.1, yt + 0.06, ln.w - 0.2, ln.len - 0.12);
       g.strokeStyle = L ? L.edge : 'rgba(120,90,50,0.6)'; g.lineWidth = 0.06; g.setLineDash(L ? [] : [0.15, 0.12]); g.strokeRect(x0 + 0.1, yt + 0.06, ln.w - 0.2, ln.len - 0.12); g.setLineDash([]);

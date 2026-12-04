@@ -87,7 +87,8 @@ export const PXP_MARGIN = 2;
 export const huntName = (k) => ({ 2: 'ציד כפול', 3: 'ציד משולש', 4: 'ציד של 4 ברצף' }[k] || `ציד של ${k} ברצף`);
 /** the goals of a level; "perfect" may also ask for `pxp` points (XP) at the end (review round 1: no heart lost was too easy) and
  *  for a hunt chain of `pch` (review round 3: where the points cluster at "all there is") */
-export const goalsOf = (L) => ({ ...GOALS, ...(L && (L.pxp || L.pch) ? { perfect: GOALS.perfect + (L.pxp ? `, ועם ${L.pxp} נקודות לפחות` : '') + (L.pch ? `, ועם ${huntName(L.pch)}` : '') } : {}) });
+//  (build 148 r4: in two short lines, "בלי לאבד לב" / "36 נקודות · ציד משולש"; `big`: the hall sets the perfect line larger)
+export const goalsOf = (L) => ({ ...GOALS, big: true, ...(L && (L.pxp || L.pch) ? { perfect: `${GOALS.perfect}\n${[L.pxp ? `${L.pxp} נקודות` : '', L.pch ? huntName(L.pch) : ''].filter(Boolean).join(' · ')}` } : {}) });
 /** the short line of the level's intro card: "מושלם: 38 נקודות · ציד כפול · בלי לאבד לב" ('' when perfect is just no heart lost) */
 export const perfectLine = (L) => (L.pxp || L.pch ? `מושלם: ${[L.pxp ? `${L.pxp} נקודות` : '', L.pch ? huntName(L.pch) : '', 'בלי לאבד לב'].filter(Boolean).join(' · ')}` : '');
 export const goalLine = (L) => `לגדול לרמה ${L.boss.lvl + 1} ולצרף את השיירה הגדולה (${L.boss.lvl})`;

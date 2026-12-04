@@ -522,6 +522,8 @@ export function hallCss() {
 .u142 .u-node .u-nst{position:absolute;bottom:-14px;font-size:calc(13px*var(--k))}.u142 .u-node .u-nst em{color:rgba(0,0,0,.35)}
 .u142 .u-node .u-nst em.on{color:#FFD45A;text-shadow:0 0 2px #7A4A06,0 0 4px #7A4A06}
 .u142 .u-gl.got{padding-left:30px}
+/* ── u148 r4 ── a module's perfect goal with big (shayara): at least 16 CSS px, one condition group a line */
+.u142 .u-gl.two b{font-size:max(15px,calc(15px*var(--k)))}.u142 .u-gl.two span{white-space:pre-line;font-size:max(16px,calc(16px*var(--k)));font-weight:700;line-height:1.25}
 /* the crown road */
 .u142 .u-track{flex:1;overflow-x:auto;overflow-y:hidden;position:relative;min-height:0;scrollbar-width:thin}
 .u142 .u-tinner{position:relative;height:100%;min-height:calc(220px*var(--k))}

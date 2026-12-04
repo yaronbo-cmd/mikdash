@@ -15,7 +15,7 @@ module.exports = async (o) => {
   if (await pg.$('.u-cere')) { await click('.u-cere [data-u=collect]', 'collect'); await wait(800); }
   await shot(`stills-shayara${N}-level-card`);
   const side = await pg.evaluate(() => { const e = document.querySelector('.u142 .u-side'); return e ? e.textContent.replace(/\s+/g, ' ') : ''; });
-  ok(`stills: shayara ${N}'s card names its perfect: "${want}"`, side.includes(want), side.slice(0, 160));
+  ok(`stills: shayara ${N}'s card names its perfect: "${want}"`, side.includes(want.replace(/\s+/g, ' ')), side.slice(0, 160));   // (r4: the perfect goal is two lines)
   await click('.u142 .u-side [data-u=play]', 'play'); await wait(1300);
   await shot(`stills-shayara${N}-new-card-or-intro`);
   await L.startBot(pg, wait, 'shayara', { keep: 3 });

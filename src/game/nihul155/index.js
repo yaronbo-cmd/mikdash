@@ -179,7 +179,8 @@ function start(g) {
     const free = MAX_CLOCKS - t.clocks, fc = forecast(), first = fc.find((r) => r.left > 0), dry = first && t.free < first.need && !t.way;
     return `${dry ? `<button class="n155-btn" data-s="rafts" style="min-height:64px;font-size:18px">🌊 השט רפסודה עכשיו · חינם<br><small style="font-size:12px">${esc(first.n)} צריכה ${first.need} קורות ואין במחסן: ${raftYield(1)}–${raftYield(3)} קורות לפי הכוכבים</small></button>` : ''}${fundBox()}
       <div class="n155-mat"><div>🌲 ארז במחסן<b>${t.free}${t.held ? ` <small style="font-size:12px">🔒${t.held}</small>` : ''}</b><small>מתוך ${t.cap}</small></div><div>⏳ בדרך<b>${t.way}</b><small>${t.unload ? `באזור הפריקה: ${t.unload}` : `${free} מקומות פנויים לחוזה`}</small></div></div>
-      ${fc.length ? `<div class="n155-ship"><b>📋 כמה ארז צריך</b>${fc.map((r) => `<small>${r.left ? '' : '✓ '}${esc(r.n)} (שלב ${r.stage}): ${r.left ? `עוד ${r.left} ${r.left === 1 ? 'עבודה' : 'עבודות'} · ${r.left * r.need} 🌲` : 'נבנה'}</small>`).join('')}<small style="font-weight:900">יש ${t.free} · בדרך ${t.way}${t.unload ? ` · בפריקה ${t.unload}` : ''} · צריך עוד ${fc.reduce((a, r) => a + r.left * r.need, 0)} עד סוף הבנייה</small></div>` : ''}
+      ${fc.length ? `<div class="n155-ship"><b>📋 כמה ארז צריך</b>${fc.map((r) => `<small>${r.left ? '' : '✓ '}${esc(r.n)} (שלב ${r.stage}): ${r.left ? `עוד ${r.left} ${r.left === 1 ? 'עבודה' : 'עבודות'} · ${r.left * r.need} 🌲` : 'נבנה'}</small>`).join('')}${(() => { const tot = fc.reduce((a, r) => a + r.left * r.need, 0), has = t.free + t.held + t.way + (t.unload | 0), miss = Math.max(0, tot - has);
+        return `<div class="n155-terms" style="margin-top:6px"><span>${tot}<small>צריך עד סוף הבנייה</small></span><span>${has}<small>יש (במחסן${t.way ? ' + בדרך' : ''}${t.unload ? ' + בפריקה' : ''})</small></span><span style="color:${miss ? '#FFB347' : '#7CE38B'}">${miss}<small>${miss ? 'חסר עוד' : 'מכוסה ✓'}</small></span></div>`; })()}</div>` : ''}
       ${ships || '<div class="n155-note">אין משלוח בדרך. נגע בכותרת "מגילת ההזמנות" כדי לפתוח את ספריית ההתקשרויות ולחתום על חוזה.</div>'}
       <div class="n155-row"><button class="n155-btn" data-s="lib">📚 ספריית ההתקשרויות</button><button class="n155-btn w" data-s="map">🗺 מפת המשלוחים</button></div>
       <div class="n155-row"><button class="n155-btn w" data-s="rafts">🌊 להשיט רפסודה בידיים · חינם<br><small style="font-size:11.5px">${raftYield(1)}–${raftYield(3)} קורות לפי הכוכבים</small></button></div>
@@ -188,7 +189,12 @@ function start(g) {
   function vLib() {
     const t = W3.status();
     const a = offerOf('tzidon', 'raft').O, b = offerOf('tzor', 'big').O;
-    const cmp = `<div class="n155-ship"><b>⚖ מה כדאי? ${b.n} קורות בשתי דרכים</b><div class="n155-cmp"><span><b>⚡ 2 רפסודות קטנות</b>${a.n * 2} 🌲 · ${a.min} דקות · <b>${a.price * 2} 🏺</b><small>מהר, ויקר יותר: ${(a.price / a.n).toFixed(1)} לקורה</small></span><span><b>🐢 רפסודה גדולה אחת</b>${b.n} 🌲 · ${b.min} דקות · <b>${b.price} 🏺</b><small>לאט, וזול יותר: ${(b.price / b.n).toFixed(1)} לקורה</small></span></div></div>`;
+    const fc = forecast(), first = fc.find((r) => r.left > 0), short = first ? Math.max(0, first.need - t.free - t.way) : 0, slots = MAX_CLOCKS - t.clocks;
+    const tip = short > 0 && short <= a.n ? `ל${esc(first.n)} חסרות ${short}: רפסודה קטנה אחת מספיקה, ${a.min} דקות ב־${a.price} 🏺.`
+      : short > a.n ? `ל${esc(first.n)} חסרות ${short}: שתי קטנות מהר, או גדולה בזול.` : 'אין חוסר לעבודה הקרובה: אפשר לחסוך ולהזמין גדולה לעבודות הבאות.';
+    const can2 = slots >= 2 && t.fund >= a.price * 2, can1 = slots >= 1 && t.fund >= b.price;
+    const cmp = `<div class="n155-ship"><b>💡 ${tip}</b><small>${slots < 2 ? `שתי קטנות צריכות 2 משלוחים פנויים, ויש ${slots}.` : t.fund < a.price * 2 ? `שתי קטנות עולות ${a.price * 2} 🏺, ובקופה ${t.fund}.${can1 ? ' הגדולה זמינה עכשיו.' : ''}` : can2 ? 'אפשר כל אחת מהדרכים עכשיו.' : ''}</small></div>
+      <div class="n155-ship"><b>⚖ מה כדאי? ${b.n} קורות בשתי דרכים</b><div class="n155-cmp"><span><b>⚡ 2 רפסודות קטנות</b>${a.n * 2} 🌲 · ${a.min} דקות · <b>${a.price * 2} 🏺</b><small>מהר, ויקר יותר: ${(a.price / a.n).toFixed(1)} לקורה</small></span><span><b>🐢 רפסודה גדולה אחת</b>${b.n} 🌲 · ${b.min} דקות · <b>${b.price} 🏺</b><small>לאט, וזול יותר: ${(b.price / b.n).toFixed(1)} לקורה</small></span></div></div>`;
     return `${fundBox()}${cmp}<div class="n155-note">כל ספק כותב לך מכתב. קוראים, ואם מסכימים, לוחצים ומחזיקים על חותם השעווה.</div>
       ${SUPPLIERS.map((S) => { if (S.lock) return `<div class="n155-sup lk"><i>${S.ico}</i><span><b>${esc(S.n)}</b><small>🔒 ${esc(S.lock)}</small></span></div>`;
         return S.offers.map((O) => `<button class="n155-sup" data-s="letter" data-k="${S.id}:${O.id}"><i>${S.ico}</i><span><b>${esc(S.n)}</b><small>${esc(O.name)}: ${O.n} 🌲 · ${O.min} דקות · ${O.price} 🏺${t.fund < O.price ? ' (חסר בקופה)' : ''}</small></span></button>`).join(''); }).join('')}
@@ -208,7 +214,7 @@ function start(g) {
     const mats = `<div class="n155-mat"><div>🪨 אבן<b>${s2.free}${s2.held ? ` <small style="font-size:12px">🔒${s2.held}</small>` : ''}</b><small>${s2.way ? `בדרך ${s2.way} · ` : ''}בחצר המחצבה ${s2.yard | 0}</small></div>
       <div class="${W3.open().erez ? '' : 'lk'}">🌲 ארז<b>${W3.open().erez ? t.free : '🔒'}</b><small>${W3.open().erez ? `${t.way ? `בדרך ${t.way} · ` : ''}באזור הפריקה ${t.unload}` : 'נפתח אחרי שלב 4'}</small></div>
       <div class="lk">⚪ סיד<b>🔒</b><small>נפתח בתחנה שצריכה סיד</small></div><div class="lk">🪢 חבל<b>🔒</b><small>נפתח עם המנופים</small></div></div>`;
-    const merch = W3.open().merchant ? `<div class="n155-ship"><b>🧔 הסוחר</b><small>קונה רק עודף: אבנים שהעבודות הקרובות לא צריכות (שומרים ${keep} לעבודות). המחיר, ${SELL_STONE} מעה לאבן, נכנס לקופת הלשכה ולא לכיס.</small>
+    const merch = W3.open().merchant ? `<div class="n155-ship"><b>🧔 הסוחר</b><small>קונה רק עודף: אבנים שהעבודות לא צריכות. שומרים ${keep}: ${keepNow()} לעבודות של השלב הזה, ${keepAhead()} לעבודות האבן של השלבים הבאים${keepNow() + keepAhead() < KEEP_MIN ? `, ולפחות ${KEEP_MIN} תמיד` : ''}. המחיר, ${SELL_STONE} מעה לאבן, נכנס לקופת הלשכה ולא לכיס.</small>
       <div class="n155-row" style="margin-top:6px"><button class="n155-btn ${sur ? '' : 'off'}" data-s="sell" data-k="1">למכור אבן אחת</button><button class="n155-btn w ${sur > 1 ? '' : 'off'}" data-s="sell" data-k="${sur}">למכור את כל העודף (${sur})</button></div></div>` : '<div class="n155-note">🧔 הסוחר מגיע אחרי שלב 4.</div>';
     return `${W3.open().scroll ? fundBox() : ''}${mats}${merch}`;
   }
@@ -228,7 +234,13 @@ function start(g) {
       return { n: TITLE_E[F.key], stage: F.stage, need, left }; });
   }
   /** the stone the next works of this stage still need (the merchant never buys it) */
-  function keepStone() { return Math.max(KEEP_MIN, keepNow()); }
+  function keepStone() { return Math.max(KEEP_MIN, keepNow() + keepAhead()); }
+  /* rule-67 round 2: the merchant also keeps the stone of the stone works still ahead in later stages (3 levels each) */
+  const STONE_AHEAD = [{ key: 'h128', stage: 6, k: 'steps' }, { key: 'h129', stage: 7, k: 'gazit' }, { key: 'h129', stage: 7, k: 'vault' }];
+  function keepAhead() {
+    let pk = null; try { const d = D(); pk = d && d.pack && d.pack.key; } catch (e) { pk = null; }
+    return STONE_AHEAD.reduce((a, F) => a + (F.key === pk || builtN(F.stage) ? 0 : 3 * (W2.NEED[F.key + ':' + F.k] || 0)), 0);
+  }
   const KEEP_MIN = 4;   // (the merchant never takes the last 4: the next stages' stone works — stage 6, 7 — need them)
   function keepNow() {
     try { const d = D(); if (!d || !d.openList || !d.pack) return 0; const pk = d.pack.key; let k = 0; for (const q of d.openList().slice(0, 6)) k += (W2.NEED[pk + ':' + q.k] || 0); return k; } catch (e) { return 0; }
@@ -345,6 +357,7 @@ function start(g) {
       <div class="lbl">איך מביאים ארז:</div>
       <div class="row" style="flex-wrap:wrap"><button class="y" data-g="r">🌊 להשיט רפסודה בידיים · חינם<br><small style="font-size:12px">משחקון אחד: ${raftYield(1)}–${raftYield(3)} קורות, ואז ישר חזרה לעבודה הזאת</small></button>
       <button class="w" data-g="c">📜 לחתום על חוזה<br><small style="font-size:12px">בקופת הלשכה ${t.fund} 🏺 · מגיע בשעון אמיתי</small></button></div>
+      ${(() => { const sur = W3.open().merchant ? W3.surplus(keepStone()) : 0; return sur ? `<div class="more">🧔 יש לך ${sur} אבנים עודפות: הסוחר במחסן קונה אותן, מעה לאבן, לקופת הלשכה. כך חציבה הופכת לחוזה.</div>` : ''; })()}
       <div class="more">אפשר גם לבחור עבודה אחרת בשלב: לא כל עבודה צריכה ארז.</div><div class="row"><button class="w" data-g="x">סגור</button></div></div>`;
     document.body.appendChild(gateEl); snd('creak'); busyOn('gate');
     gateEl.addEventListener('click', (e) => {

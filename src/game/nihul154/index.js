@@ -301,7 +301,7 @@ function start(g) {
     });
   }
   g.on('h109act', () => { if (gateEl) { gateEl.remove(); gateEl = null; } closeCard(); try { const d = D(); if (backTo && d && d.pack && d.pack.key !== 'h139') backTo = null; } catch (e) { /* */ } });
-  g.on('h109gate', (d) => { try { gateCard(d || {}); } catch (e) { console.warn('[n154] gate', e && e.message); } });
+  g.on('h109gate', (d) => { try { if (d && d.mat && d.mat !== 'even') return; /* ── b155 ── (cedar: build 155's own card) ── /b155 ── */ gateCard(d || {}); } catch (e) { console.warn('[n154] gate', e && e.message); } });
   U.ext.addChip(() => { try { if (!W.open().crews) return ''; const t = stat(); return `<div class="b41-res n150-m" title="במחסן ההר ${t.free} מתוך ${t.cap} · שמורות לעבודה ${t.held} · בדרך ${t.way}"><span class="e">🪨</span><span>${t.free}${t.held ? `<small style="opacity:.8"> 🔒${t.held}</small>` : ''}${t.way ? `<small style="color:#FFE266"> ⏳+${t.way}</small>` : ''}</span></div>`; } catch (e) { return ''; } });
 
   /* ───────── a finished work: the shift ends, "later" lands, a messenger may come ───────── */
@@ -326,5 +326,5 @@ function start(g) {
     if (/#crews154/.test(h)) U.screen('crews');
     if (/#msg154/.test(h)) { W.n.works = Math.max(1, W.n.works); W.n.lastWork = -1; tryMessenger(true); }
   }, 2600);
-  try { globalThis.__N154 = { W, crewSync, tryMessenger, showCard, stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
+  try { globalThis.__N154 = { W, crewSync, tryMessenger, showCard, /* ── b155 ── (wave 3 reads them) ── /b155 ── */ stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
 }

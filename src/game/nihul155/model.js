@@ -17,8 +17,11 @@ const MIN = 60000;
 
 /** the cedar works and their beams (only where the work lays wood: the gallery's beams over its columns, build 130 gallery.js; the
  *  Ulam's cedar poles, Middot 3:8 "וכלונסות של ארז היו קבועין מכותל האולם לכותל ההיכל כדי שלא יבעט") */
-export const NEED_E = Object.freeze({ 'h130:gallery': 2, 'h136:kelonsa': 2 });
-export const TITLE_E = Object.freeze({ 'h130:gallery': 'הגזוזטרא', 'h136:kelonsa': 'כלונסות הארז' });
+export const NEED_E = Object.freeze({ 'h130:gallery': 2, 'h136:kelonsa': 2, 'h137:hakzaa': 3 });
+export const TITLE_E = Object.freeze({ 'h130:gallery': 'הגזוזטרא', 'h136:kelonsa': 'כלונסות הארז', 'h137:hakzaa': 'קרשי התקרה של ההיכל' });
+/** rule-67 round 1 (ChatGPT): the whole demand, so the child sees why contracts matter — each cedar work has 3 levels = 3 works.
+ *  Stage 14's ceiling boards: cedar as המחשה in the spirit of Ezra 3:7 (the Second Temple's cedar); the gallery and the poles as above */
+export const FORECAST = Object.freeze([{ key: 'h130:gallery', stage: 5, works: 3 }, { key: 'h136:kelonsa', stage: 13, works: 3 }, { key: 'h137:hakzaa', stage: 14, works: 3 }]);
 export const START_CEDAR = 4;       // (the first raft that already waits at Jaffa when the scroll opens: המחשה)
 export const START_FUND = 8;        // (the hill's fund when the wave opens: המחשה)
 export const CEDAR_CAP = 10;        // (the store holds this many beams; more waits in the unloading area)
@@ -33,7 +36,8 @@ export const raftYield = (stars) => Math.max(2, 1 + Math.min(3, stars | 0));
 export const SUPPLIERS = Object.freeze([
   { id: 'tzidon', n: 'סוחרי הארזים של צידון', mat: 'erez', ico: '🌲', city: 'tzidon', seal: '#8A2A2A',
     src: 'עזרא ג, ז: "וּמַאֲכָל וּמִשְׁתֶּה וָשֶׁמֶן לַצִּדֹנִים וְלַצֹּרִים לְהָבִיא עֲצֵי אֲרָזִים מִן־הַלְּבָנוֹן אֶל־יָם יָפוֹא"',
-    offers: [{ id: 'raft', n: 4, min: 15, price: 6, name: 'רפסודה קטנה' }],
+    offers: [{ id: 'raft', n: 4, min: 10, price: 6, name: 'רפסודה קטנה' }],   // (rule-67 round 1: 10 min — inside a child's session)
+    short: (O) => ['שלום לבוני הבית. כרתנו בשבילכם ארזים בלבנון, בלי תולעת ובלי סדק.', 'נשיט אותם עד ים יפו, ומשם הסבלים יעלו אל ההר.'],
     letter: (O) => [
       'שלום לבוני הבית אשר בירושלים.',
       'שמענו שאתם מקימים את הגזוזטרא, ושהקורות צריכות להיות ארוכות וישרות.',
@@ -45,7 +49,8 @@ export const SUPPLIERS = Object.freeze([
     ] },
   { id: 'tzor', n: 'ספני צור', mat: 'erez', ico: '⛵', city: 'tzor', seal: '#2F3F8A',
     src: 'עזרא ג, ז (הצורים שהביאו את הארזים אל ים יפו); הספינות והדרך: המחשה',
-    offers: [{ id: 'big', n: 8, min: 45, price: 10, name: 'רפסודה גדולה' }],
+    offers: [{ id: 'big', n: 8, min: 30, price: 8, name: 'רפסודה גדולה' }],   // (rule-67 round 1, Gemini: the big one cheaper a beam — 1 vs 1.5 — so speed costs money and waiting saves it)
+    short: (O) => ['מצור, עיר הספנים: רפסודה גדולה, כפליים קורות.', 'היא שטה לאט, וכל קורה בה זולה יותר.'],
     letter: (O) => [
       'מצור, עיר הספנים, אל בוני הבית.',
       `יש לנו רפסודה גדולה: **${O.n} קורות ארז** עבות, שהובאו מן הלבנון בעגלות.`,
@@ -71,6 +76,10 @@ export const PLACES = Object.freeze({
 });
 /** the way a raft travels (a polyline in the map's box) and where it is at a fraction of its clock */
 export const ROUTE = Object.freeze([[70, 8], [52, 12], [44, 24], [36, 40], [28, 56], [22, 70], [36, 76], [52, 80]]);
+/** the four stations of a raft's way (rule-67 round 1: the clock becomes events in the world): by the fraction of its clock */
+export const JAFFA_F = 0.7256;   // (where Jaffa is on ROUTE, by length: the sea ends there, the road begins)
+export const LEGS = Object.freeze([{ at: 0, n: 'יצאה מן הלבנון', ico: '🌲' }, { at: 0.12, n: 'בלב ים, לאורך החוף', ico: '🌊' }, { at: JAFFA_F, n: 'הגיעה לים יפו ונפרקה', ico: '⚓' }, { at: JAFFA_F + 0.04, n: 'הסבלים עולים לירושלים', ico: '🛤' }]);
+export const legOf = (f) => { let i = 0; for (let k = 0; k < LEGS.length; k++) if (f >= LEGS[k].at) i = k; return i; };
 export function routeAt(f) {
   f = Math.max(0, Math.min(1, +f || 0));
   const L = []; let tot = 0; for (let i = 1; i < ROUTE.length; i++) { const d = Math.hypot(ROUTE[i][0] - ROUTE[i - 1][0], ROUTE[i][1] - ROUTE[i - 1][1]); L.push(d); tot += d; }

@@ -12,7 +12,7 @@
  *   · the store window: every material, and the MERCHANT for surplus stone (its price goes to the hill's fund).
  *   Links: #stage=N#w155-open (tests: open the wave without playing stages 1–4) · #orders155 · #lib155 · #map155 · #store155
  *   window.__N155 = { W3, ... } */
-import { createWave3, SUPPLIERS, PLACES, ROUTE, routeAt, NEED_E, TITLE_E, CEDAR_CAP, MAX_CLOCKS, raftYield, offerOf, SELL_STONE } from './model.js';
+import { createWave3, SUPPLIERS, PLACES, ROUTE, routeAt, NEED_E, TITLE_E, CEDAR_CAP, MAX_CLOCKS, raftYield, offerOf, SELL_STONE, FORECAST, LEGS, legOf, JAFFA_F } from './model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
 import { BASE } from '../base141/api.js';
@@ -30,6 +30,7 @@ const CSS = `
 .n155-dock button.lk{filter:grayscale(.85) brightness(.8);opacity:.75}
 .n155-dock button.lk::after{content:'🔒';position:absolute;top:-8px;left:-8px;font-size:15px}
 .n155-dock button .dot{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:#FF4B3A;color:#fff;border:2px solid #1B1340;font:900 11.5px Heebo,system-ui;display:grid;place-items:center;padding:0 4px}
+.n155-dock button .way{position:absolute;top:-9px;right:-9px;font-size:15px;filter:drop-shadow(0 1px 0 #1B1340)}
 .n155-dock button.pulse{animation:n155pulse 1.2s ease-in-out 3}
 @keyframes n155pulse{50%{transform:scale(1.14) rotate(-4deg)}}
 body.h109-act .n155-dock,body.b41-open .n155-dock,body.n155-busy .n155-dock{display:none}
@@ -39,7 +40,7 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-side .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid rgba(27,19,64,.25)}
 .n155-side .hd h2{margin:0;font:900 21px 'Frank Ruhl Libre',Heebo,serif;flex:1;cursor:default}
 .n155-side .hd h2.tap{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:5px}
-.n155-side .x{width:44px;height:44px;border-radius:12px;border:3px solid #1B1340;background:#fff;font:900 20px Heebo;box-shadow:0 3px 0 #1B1340;cursor:pointer}
+.n155-side .x{position:static;flex:none;width:44px;height:44px;border-radius:12px;border:3px solid #1B1340;background:#fff;font:900 20px Heebo;box-shadow:0 3px 0 #1B1340;cursor:pointer}
 .n155-side .bd{flex:1;overflow:auto;padding:10px 12px 18px;display:flex;flex-direction:column;gap:10px}
 .n155-scrim{position:fixed;inset:0;z-index:83;background:rgba(6,10,30,.25)}
 .n155-fund{display:flex;align-items:center;gap:10px;background:#1B1340;color:#FFE266;border-radius:14px;padding:8px 12px;font:900 17px Heebo}
@@ -56,6 +57,8 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-sup{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.55);border:3px solid #1B1340;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #1B1340;cursor:pointer;text-align:right;font:inherit;color:inherit;width:100%}
 .n155-sup>i{font-style:normal;font-size:34px}.n155-sup b{font-size:16px;display:block}.n155-sup small{font-weight:700;font-size:12px;opacity:.85;display:block}
 .n155-sup.lk{filter:grayscale(.9);opacity:.6;cursor:default}
+.n155-cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.n155-cmp>span{background:#FBF1D6;border:2px solid #1B1340;border-radius:10px;padding:6px 8px;font-weight:800;font-size:13px;line-height:1.5}.n155-cmp>span>b:first-child{display:block;font-size:14px}
+.n155-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.n155-terms>span{background:#1B1340;color:#FFE266;border-radius:12px;padding:6px;text-align:center;font:900 20px Heebo}.n155-terms small{display:block;color:#fff;font:700 11.5px Heebo}
 .n155-note{font-weight:700;font-size:12.5px;opacity:.85}
 .n155-letter{background:#FBF1D6;border:2px solid #A07A3A;border-radius:6px;padding:14px 16px;font:500 16px/1.65 'Frank Ruhl Libre',serif;color:#2A1A06;box-shadow:inset 0 0 30px rgba(160,122,58,.35)}
 .n155-letter b{color:#7A1A10;font-weight:900}.n155-letter .src{font:700 11.5px Heebo;opacity:.7;margin-top:8px}
@@ -74,6 +77,8 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-map .fact{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,90%);background:#FBF1D6;border:3px solid #1B1340;border-radius:14px;padding:8px 12px;box-shadow:0 4px 0 #1B1340;font:700 14px/1.5 Heebo;color:#2A1A06;animation:n155up .25s cubic-bezier(.3,1.5,.5,1)}
 .n155-map .fact b{font:900 17px 'Frank Ruhl Libre',serif;display:block}.n155-map .fact small{opacity:.7;font-size:11.5px}
 .n155-map .pl{cursor:pointer}
+.n155-map .legs{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;direction:rtl}.n155-map .legs span{background:#FBF1D6;border:2px solid #1B1340;border-radius:10px;padding:2px 8px;font:800 12.5px Heebo;opacity:.5}.n155-map .legs span.on{opacity:1;background:#FFE266;transform:scale(1.06)}.n155-map .legs span.done{opacity:.85}
+.n155-map .legs b{font:900 13px Heebo;color:#fff;text-shadow:0 1px 0 #1B1340}
 @keyframes n155up{from{transform:translate(-50%,40px);opacity:0}}
 .n155-mat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .n155-mat>div{background:rgba(255,255,255,.55);border:3px solid #1B1340;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #1B1340;font-weight:800;font-size:13px}
@@ -118,18 +123,19 @@ function start(g) {
   /* ───────── the four icons (§3.1) ───────── */
   const dock = document.createElement('div'); dock.className = 'n155-dock'; document.body.appendChild(dock);
   const ICONS = [
-    { k: 'orders', ico: '📜', n: 'הזמנות', on: () => W3.open().scroll, lock: 'מגילת ההזמנות נפתחת עם התחנה הראשונה שצריכה ארז: אחרי שלב 4', dot: () => W3.status().clocks },
-    { k: 'crews', ico: '👷', n: 'צוותים', on: () => W2.open().crews, lock: 'צוותי המשמרת נפתחים אחרי שלב 2', dot: () => (W2.n.shift ? 1 : 0) },
+    { k: 'orders', ico: '📜', n: 'הזמנות', on: () => W3.open().scroll, lock: 'מגילת ההזמנות נפתחת עם התחנה הראשונה שצריכה ארז: אחרי שלב 4', dot: () => unseen, way: () => W3.status().clocks },   // (rule-67 round 1: red = something waits for ME; a raft on its way is only a small ⏳)
+    { k: 'crews', ico: '👷', n: 'צוותים', on: () => W2.open().crews, lock: 'צוותי המשמרת נפתחים אחרי שלב 2', dot: () => 0, way: () => (W2.n.shift ? 1 : 0) },
     { k: 'store', ico: '🏛', n: 'מחסן', on: () => true, lock: '', dot: () => 0 },
     { k: 'msg', ico: '📯', n: 'שליחים', on: () => W2.open().messenger, lock: 'השליח הראשון מגיע אחרי שלב 2', dot: () => (W2.current() ? 1 : 0) },
   ];
-  let dockKey = '';
+  let dockKey = '', unseen = 0;   // (shipments landed that I have not looked at yet)
   function dockSync() {
     const show = phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen && !busy;
     dock.style.display = show ? '' : 'none'; document.body.classList.toggle('n155-dockon', show); if (!show) return;   // (the director's walk line rises over the icons)
-    const key = ICONS.map((I) => `${I.on() ? 1 : 0}${(() => { try { return I.dot() | 0; } catch (e) { return 0; } })()}`).join('|');
+    const wy = (I) => { try { return I.way ? I.way() | 0 : 0; } catch (e) { return 0; } };
+    const key = ICONS.map((I) => `${I.on() ? 1 : 0}${(() => { try { return I.dot() | 0; } catch (e) { return 0; } })()}${wy(I)}`).join('|');
     if (key === dockKey) return; dockKey = key;
-    dock.innerHTML = ICONS.map((I) => { const on = I.on(), d = on ? (() => { try { return I.dot() | 0; } catch (e) { return 0; } })() : 0; return `<button data-k="${I.k}" class="${on ? '' : 'lk'}" aria-label="${I.n}"><i>${I.ico}</i>${I.n}${d ? `<span class="dot">${d}</span>` : ''}</button>`; }).join('');
+    dock.innerHTML = ICONS.map((I) => { const on = I.on(), d = on ? (() => { try { return I.dot() | 0; } catch (e) { return 0; } })() : 0; const w = on && !d ? wy(I) : 0; return `<button data-k="${I.k}" class="${on ? '' : 'lk'}" aria-label="${I.n}"><i>${I.ico}</i>${I.n}${d ? `<span class="dot">${d}</span>` : w ? '<span class="way">⏳</span>' : ''}</button>`; }).join('');
   }
   dock.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-k]'); if (!b) return;
@@ -154,7 +160,7 @@ function start(g) {
     }
     view = { kind, arg }; draw();
     clearInterval(tickIv); tickIv = setInterval(() => { if (view && (view.kind === 'orders')) draw(true); }, 1000);
-    if (kind === 'orders') { W3.n.seen = W3.n.signed; }
+    if (kind === 'orders') { W3.n.seen = W3.n.signed; unseen = 0; dockKey = ''; }
   }
   const TITLES = { orders: '📜 מגילת ההזמנות', lib: '📚 ספריית ההתקשרויות', letter: '✉ חוזה אספקה', store: '🏛 מחסן ההר', msg: '📯 השליחים' };
   function draw(soft) {
@@ -170,9 +176,10 @@ function start(g) {
     const ships = t.ships.map((sh) => { const X = offerOf(sh.sid, sh.oid), pct = Math.round(sh.f * 100), leg = routeAt(sh.f).leg;
       return `<div class="n155-ship"><b>${X.S.ico} ${esc(X.O.name)} · ${sh.n} קורות ארז</b><small>מ${esc(X.S.n)} · ${sh.resting ? '⚓ שבת: הרפסודה עוגנת ונחה' : leg === 'sea' ? '🌊 בים, לאורך החוף' : '🛤 בדרך מיפו אל ההר'}</small>
         <div class="n155-bar"><i style="width:${pct}%"></i><span>${sh.resting ? 'עוגנת' : `עוד ${mmss(sh.left)}`}</span></div><small>אין דרך לזרז. בינתיים בונים בידיים.</small></div>`; }).join('');
-    const free = MAX_CLOCKS - t.clocks;
-    return `${fundBox()}
+    const free = MAX_CLOCKS - t.clocks, fc = forecast(), first = fc.find((r) => r.left > 0), dry = first && t.free < first.need && !t.way;
+    return `${dry ? `<button class="n155-btn" data-s="rafts" style="min-height:64px;font-size:18px">🌊 השט רפסודה עכשיו · חינם<br><small style="font-size:12px">${esc(first.n)} צריכה ${first.need} קורות ואין במחסן: ${raftYield(1)}–${raftYield(3)} קורות לפי הכוכבים</small></button>` : ''}${fundBox()}
       <div class="n155-mat"><div>🌲 ארז במחסן<b>${t.free}${t.held ? ` <small style="font-size:12px">🔒${t.held}</small>` : ''}</b><small>מתוך ${t.cap}</small></div><div>⏳ בדרך<b>${t.way}</b><small>${t.unload ? `באזור הפריקה: ${t.unload}` : `${free} מקומות פנויים לחוזה`}</small></div></div>
+      ${fc.length ? `<div class="n155-ship"><b>📋 כמה ארז צריך</b>${fc.map((r) => `<small>${r.left ? '' : '✓ '}${esc(r.n)} (שלב ${r.stage}): ${r.left ? `עוד ${r.left} ${r.left === 1 ? 'עבודה' : 'עבודות'} · ${r.left * r.need} 🌲` : 'נבנה'}</small>`).join('')}<small style="font-weight:900">יש ${t.free} · בדרך ${t.way}${t.unload ? ` · בפריקה ${t.unload}` : ''} · צריך עוד ${fc.reduce((a, r) => a + r.left * r.need, 0)} עד סוף הבנייה</small></div>` : ''}
       ${ships || '<div class="n155-note">אין משלוח בדרך. נגע בכותרת "מגילת ההזמנות" כדי לפתוח את ספריית ההתקשרויות ולחתום על חוזה.</div>'}
       <div class="n155-row"><button class="n155-btn" data-s="lib">📚 ספריית ההתקשרויות</button><button class="n155-btn w" data-s="map">🗺 מפת המשלוחים</button></div>
       <div class="n155-row"><button class="n155-btn w" data-s="rafts">🌊 להשיט רפסודה בידיים · חינם<br><small style="font-size:11.5px">${raftYield(1)}–${raftYield(3)} קורות לפי הכוכבים</small></button></div>
@@ -180,7 +187,9 @@ function start(g) {
   }
   function vLib() {
     const t = W3.status();
-    return `${fundBox()}<div class="n155-note">כל ספק כותב לך מכתב. קוראים, ואם מסכימים, לוחצים ומחזיקים על חותם השעווה.</div>
+    const a = offerOf('tzidon', 'raft').O, b = offerOf('tzor', 'big').O;
+    const cmp = `<div class="n155-ship"><b>⚖ מה כדאי? ${b.n} קורות בשתי דרכים</b><div class="n155-cmp"><span><b>⚡ 2 רפסודות קטנות</b>${a.n * 2} 🌲 · ${a.min} דקות · <b>${a.price * 2} 🏺</b><small>מהר, ויקר יותר: ${(a.price / a.n).toFixed(1)} לקורה</small></span><span><b>🐢 רפסודה גדולה אחת</b>${b.n} 🌲 · ${b.min} דקות · <b>${b.price} 🏺</b><small>לאט, וזול יותר: ${(b.price / b.n).toFixed(1)} לקורה</small></span></div></div>`;
+    return `${fundBox()}${cmp}<div class="n155-note">כל ספק כותב לך מכתב. קוראים, ואם מסכימים, לוחצים ומחזיקים על חותם השעווה.</div>
       ${SUPPLIERS.map((S) => { if (S.lock) return `<div class="n155-sup lk"><i>${S.ico}</i><span><b>${esc(S.n)}</b><small>🔒 ${esc(S.lock)}</small></span></div>`;
         return S.offers.map((O) => `<button class="n155-sup" data-s="letter" data-k="${S.id}:${O.id}"><i>${S.ico}</i><span><b>${esc(S.n)}</b><small>${esc(O.name)}: ${O.n} 🌲 · ${O.min} דקות · ${O.price} 🏺${t.fund < O.price ? ' (חסר בקופה)' : ''}</small></span></button>`).join(''); }).join('')}
       <div class="n155-note">${t.clocks >= MAX_CLOCKS ? `כבר ${MAX_CLOCKS} משלוחים בדרך: חוזה חדש אחרי שאחד יגיע.` : `אפשר עוד ${MAX_CLOCKS - t.clocks} ${MAX_CLOCKS - t.clocks === 1 ? 'משלוח' : 'משלוחים'} בבת אחת.`}</div>`;
@@ -189,7 +198,9 @@ function start(g) {
     const [sid, oid] = String(arg || '').split(':'); const X = offerOf(sid, oid); if (!X) return '';
     const t = W3.status(), can = t.fund >= X.O.price && t.clocks < MAX_CLOCKS && !t.rest;
     const why = t.rest ? 'שבת: לא חותמים היום' : t.clocks >= MAX_CLOCKS ? `כבר ${MAX_CLOCKS} משלוחים בדרך` : t.fund < X.O.price ? `בקופת הלשכה ${t.fund} מעות, והחוזה ${X.O.price}. כל עבודה שגומרים מוסיפה לקופה, וגם הסוחר במחסן.` : '';
-    return `<div class="n155-letter">${X.S.letter(X.O).map((l) => `<div>${bold(l)}</div>`).join('')}<div class="src">${esc(X.S.src)}</div></div>
+    const full = !!(view && view.full);
+    return `<div class="n155-terms"><span>${X.O.n} 🌲<small>קורות ארז</small></span><span>${X.O.min}′<small>דקות בדרך</small></span><span>${X.O.price} 🏺<small>מקופת הלשכה</small></span></div>
+      <div class="n155-letter">${(full ? X.S.letter(X.O) : X.S.short(X.O)).map((l) => `<div>${bold(l)}</div>`).join('')}${full ? '' : `<div style="margin-top:4px"><button class="n155-btn w" data-s="full" style="min-height:36px;font-size:13px">📜 קרא את המכתב המלא</button></div>`}<div class="src">נוסח משחקי בהשראת ${esc(X.S.src)}</div></div>
       <div class="n155-sealw">${can ? `<button class="n155-seal" data-seal="${sid}:${oid}" style="--sc:${X.S.seal};--sc2:${X.S.seal}cc"><svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="58"/></svg>חתום</button><div class="n155-note">לחץ והחזק על החותם</div>` : `<div class="n155-note" style="font-size:14px;text-align:center">${esc(why)}</div>`}</div>`;
   }
   function vStore() {
@@ -207,6 +218,15 @@ function start(g) {
     return `${cur}<div class="n155-mat"><div>📯 שליחים<b>${op.messengers}</b><small>${op.messengers < 2 ? 'השליח השני מגיע אחרי שלב 4' : 'שני שליחים פעילים'}</small></div><div>⚠️ החלטות שטח<b>${op.field ? '✓' : '🔒'}</b><small>${op.field ? 'פתוחות' : 'נפתחות אחרי שלב 4'}</small></div></div>
       ${W2.n.hist.length ? `<div class="n155-note">${W2.n.hist.slice(0, 6).map((h) => '· ' + esc(h.txt)).join('<br>')}</div>` : ''}`;
   }
+  /** the cedar demand (rule-67 round 1): every cedar work, how many are left, by stage */
+  function forecast() {
+    let d = null; try { d = D(); } catch (e) { d = null; }
+    const pk = d && d.pack && d.pack.key, L = (() => { try { return d && d.openList ? d.openList() : []; } catch (e) { return []; } })();
+    return FORECAST.map((F) => { const [key, k] = F.key.split(':'); const need = NEED_E[F.key];
+      let left = F.works; if (builtN(F.stage)) left = 0;
+      else if (pk === key) { const P = (d.pack && d.pack.PLAN) || [], open = L.filter((q) => q.k === k); if (open.length) { const lv = Math.min(...open.map((q) => q.lv | 0 || 1)); left = Math.max(open.length, P.filter((m) => m.k === k && (m.lv | 0 || 1) >= lv).length || open.length); } }   // (the open level and every level above it)
+      return { n: TITLE_E[F.key], stage: F.stage, need, left }; });
+  }
   /** the stone the next works of this stage still need (the merchant never buys it) */
   function keepStone() { return Math.max(KEEP_MIN, keepNow()); }
   const KEEP_MIN = 4;   // (the merchant never takes the last 4: the next stages' stone works — stage 6, 7 — need them)
@@ -221,6 +241,7 @@ function start(g) {
     if (k === 'lib') { snd('swoosh'); side('lib'); return; }
     if (k === 'letter') { snd('swoosh'); side('letter', b.dataset.k); return; }
     if (k === 'map') { snd('swoosh'); openMap(); return; }
+    if (k === 'full') { snd('swoosh'); if (view) { view.full = true; draw(); } return; }
     if (k === 'rafts') { closeSide(); goRafts(null); return; }
     if (k === 'hear') { const E = W2.current(); closeSide(); if (E) setTimeout(() => { try { N154.showCard(E); } catch (e2) { /* */ } }, 300); return; }
     if (k === 'sell') { const n = +b.dataset.k || 0; if (n < 1) { snd('creak'); return; } const r = W3.sell('sell' + Date.now().toString(36), n, keepStone()); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; } persist(); snd('coin', 2); buzz(25); toast(`🧔 +${r.p} 🏺 לקופת הלשכה`); barsUpdate(); draw(); }
@@ -248,17 +269,25 @@ function start(g) {
     const sea = `M0,0 L${coast.map((p) => p.join(',')).join(' L')} L0,100 Z`;
     const mount = (x, y, s = 1) => `<path d="M${x - 4 * s},${y + 3 * s} L${x},${y - 3 * s} L${x + 4 * s},${y + 3 * s} Z" fill="#9C7A4A" stroke="#5A4020" stroke-width=".4"/><path d="M${x - 1.2 * s},${y - 1 * s} L${x},${y - 3 * s} L${x + 1.2 * s},${y - 1 * s} Z" fill="#F4ECD8"/>`;
     const tree = (x, y) => `<path d="M${x},${y - 2.4} L${x - 1.6},${y + 1} L${x + 1.6},${y + 1} Z" fill="#2E6A3A"/><rect x="${x - .25}" y="${y + 1}" width=".5" height=".9" fill="#5A3A1A"/>`;
-    const rt = ROUTE.map((p) => p.join(',')).join(' ');
     mapEl.innerHTML = `<div><svg viewBox="0 -10 125 112" preserveAspectRatio="xMidYMid meet" style="direction:ltr"><defs><pattern id="n155w" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0,1 Q1,0 2,1 T4,1" fill="none" stroke="#6FA2B5" stroke-width=".25"/></pattern></defs>
       <rect y="-10" width="125" height="112" fill="#E9D7A8"/><g transform="translate(12,0)"><path d="${sea}" fill="#A9CFD8"/><path d="${sea}" fill="url(#n155w)"/><polyline points="${coast.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#6A5030" stroke-width=".6"/>
       ${mount(66, 10)}${mount(74, 14, 1.2)}${mount(62, 18, .9)}${tree(70, 20)}${tree(76, 22)}${tree(66, 24)}${mount(66, 70, .7)}${mount(72, 74, .8)}
       <text x="6" y="50" font-size="3.6" fill="#2E5A6A" font-family="Frank Ruhl Libre,serif" font-weight="900">הים הגדול</text>
-      <polyline points="${rt}" fill="none" stroke="#7A1A10" stroke-width=".7" stroke-dasharray="1.6 1.2"/>
+      <polyline points="${ROUTE.slice(0, 6).map((p) => p.join(',')).join(' ')}" fill="none" stroke="#1F5F8A" stroke-width=".8" stroke-dasharray="1.6 1.2"/>
+      <polyline points="${ROUTE.slice(5).map((p) => p.join(',')).join(' ')}" fill="none" stroke="#7A1A10" stroke-width="1"/>
+      <text x="${PLACES.yafo.x - 4}" y="${PLACES.yafo.y + 6}" font-size="4">⚓</text>
+      <line x1="${PLACES.beitkerem.x}" y1="${PLACES.beitkerem.y}" x2="${PLACES.yerushalayim.x}" y2="${PLACES.yerushalayim.y}" stroke="#6A6A6A" stroke-width=".7" stroke-dasharray=".8 .8"/>
+      <text x="${PLACES.beitkerem.x - 18}" y="${PLACES.beitkerem.y + 5}" font-size="2.6" fill="#555" font-family="Heebo" font-weight="800">אבני המזבח, לא ארז</text>
+      <text x="30" y="47" font-size="2.6" fill="#1F5F8A" font-family="Heebo" font-weight="800" transform="rotate(-62 30 47)">בים: רפסודות</text>
+      <text x="35" y="73.5" font-size="2.6" fill="#7A1A10" font-family="Heebo" font-weight="800">ביבשה: סבלים</text>
       ${Object.entries(PLACES).map(([k, P]) => `<g class="pl" data-p="${k}"><circle cx="${P.x}" cy="${P.y}" r="${k === 'yerushalayim' ? 2.6 : 1.7}" fill="${k === 'yerushalayim' ? '#FFCF33' : '#7A1A10'}" stroke="#1B1340" stroke-width=".5"/><circle cx="${P.x}" cy="${P.y}" r="5" fill="transparent"/><text x="${P.x + 3}" y="${P.y + 1.2}" font-size="${k === 'yerushalayim' ? 4.2 : 3.4}" font-weight="900" fill="#2A1A06" font-family="Frank Ruhl Libre,serif" text-anchor="start">${esc(P.n)}</text></g>`).join('')}
-      <g class="ships"></g></g></svg><span class="tt">🗺 מפת המשלוחים</span><button class="x" aria-label="סגור">✕</button></div>`;
+      <g class="ships"></g></g></svg><span class="tt">🗺 מפת המשלוחים</span><div class="legs"></div><button class="x" aria-label="סגור">✕</button></div>`;
     document.body.appendChild(mapEl); busyOn('map');
     const g = mapEl.querySelector('.ships');
-    const put = () => { const t = W3.status(); g.innerHTML = t.ships.map((sh) => { const p = routeAt(sh.f); return `<g transform="translate(${p.x},${p.y})"><rect x="-2.6" y="-1" width="5.2" height="2" rx=".5" fill="#A8743E" stroke="#3A2208" stroke-width=".4"/><line x1="-1.6" y1="-1" x2="-1.6" y2="1" stroke="#3A2208" stroke-width=".3"/><line x1="0" y1="-1" x2="0" y2="1" stroke="#3A2208" stroke-width=".3"/><line x1="1.6" y1="-1" x2="1.6" y2="1" stroke="#3A2208" stroke-width=".3"/><text y="-2.4" font-size="2.8" font-weight="900" text-anchor="middle" fill="#1B1340" font-family="Heebo">${sh.resting ? '⚓' : mmss(sh.left)}</text></g>`; }).join('') || `<text x="40" y="94" font-size="3.4" fill="#5A4020" font-family="Heebo" font-weight="800">אין רפסודה בדרך · חותמים במגילת ההזמנות</text>`; };
+    const legsEl = mapEl.querySelector('.legs');
+    const put = () => { const t = W3.status(); const s0 = t.ships[0], li = s0 ? legOf(s0.f) : -1;
+      legsEl.innerHTML = s0 ? `<b>${esc(offerOf(s0.sid, s0.oid).O.name)}:</b>${LEGS.map((L, i) => `<span class="${i === li ? 'on' : i < li ? 'done' : ''}">${i < li ? '✓' : L.ico} ${esc(L.n)}</span>`).join('')}` : (t.unload ? `<span class="on">📦 באזור הפריקה בירושלים: ${t.unload}</span>` : '');
+      g.innerHTML = t.ships.map((sh) => { const p = routeAt(sh.f); if (sh.f >= JAFFA_F) return `<g transform="translate(${p.x},${p.y})"><text font-size="4.4" text-anchor="middle" y="1.4">🚶</text><text x="2.2" font-size="3" y="1">🪵</text><text y="-3" font-size="2.8" font-weight="900" text-anchor="middle" fill="#1B1340" font-family="Heebo">${sh.resting ? '⚓' : mmss(sh.left)}</text></g>`; return `<g transform="translate(${p.x},${p.y})"><rect x="-2.6" y="-1" width="5.2" height="2" rx=".5" fill="#A8743E" stroke="#3A2208" stroke-width=".4"/><line x1="-1.6" y1="-1" x2="-1.6" y2="1" stroke="#3A2208" stroke-width=".3"/><line x1="0" y1="-1" x2="0" y2="1" stroke="#3A2208" stroke-width=".3"/><line x1="1.6" y1="-1" x2="1.6" y2="1" stroke="#3A2208" stroke-width=".3"/><text y="-2.4" font-size="2.8" font-weight="900" text-anchor="middle" fill="#1B1340" font-family="Heebo">${sh.resting ? '⚓' : mmss(sh.left)}</text></g>`; }).join('') || `<text x="40" y="94" font-size="3.4" fill="#5A4020" font-family="Heebo" font-weight="800">אין רפסודה בדרך · חותמים במגילת ההזמנות</text>`; };
     put(); clearInterval(mapIv); mapIv = setInterval(() => { if (!mapEl) { clearInterval(mapIv); return; } put(); }, 1000);
     mapEl.addEventListener('click', (e) => {
       if (e.target.closest('.x') || e.target === mapEl) { snd('tap'); closeMap(); return; }
@@ -279,12 +308,15 @@ function start(g) {
   async function goRafts(k) {
     const run = globalThis.__BH_PARTS && globalThis.__BH_PARTS.minigames && globalThis.__BH_PARTS.minigames.runMinigame;
     if (!run) { toast('הרפסודות ייפתחו בעוד רגע', '#FFA23A'); return; }
-    for (let i = 0; i < 16 && (busy || phase() !== 'walk'); i++) await new Promise((r) => setTimeout(r, 400));   // (after the gate the camera flies back first: wait for the walk, never start over a film or an act)
-    if (busy || phase() !== 'walk') { toast('הרפסודה תחכה לך: נסה שוב בעוד רגע', '#FFE9B0'); return; }
+    rafting = true;   // (standing at the cedar work's stake the director asks again and again: no new card while I go to the rafts)
+    const busyNow = () => [...BUSY].some((x) => x !== 'gate');
+    for (let i = 0; i < 16 && (busyNow() || phase() !== 'walk'); i++) await new Promise((r) => setTimeout(r, 400));   // (after the gate the camera flies back first: wait for the walk, never start over a film or an act)
+    if (gateEl) { gateEl.remove(); gateEl = null; busyOff('gate'); }
+    if (busyNow() || phase() !== 'walk') { rafting = false; toast('הרפסודה תחכה לך: נסה שוב בעוד רגע', '#FFE9B0'); return; }
     backTo = k || null; busyOn('rafts'); snd('swoosh', 2);
     let r = null;
     try { r = await run('rafts', { root: document.body, level: W3.n.raftLv | 0, seed: 1550 + (W3.n.rafts | 0) * 37, kicker: 'רפסודות הארזים · מן הלבנון אל ים יפו', onEvent: () => {} }); } catch (e) { r = null; }
-    busyOff('rafts');
+    busyOff('rafts'); rafting = false;
     if (!r || r.skipped) { backTo = null; return; }
     const stars = r.stars || (r.quality >= 0.9 ? 3 : r.quality >= 0.7 ? 2 : 1);
     const got = W3.raftsDone(stars, 'r155:' + Date.now().toString(36));
@@ -300,12 +332,12 @@ function start(g) {
     try { const tk = /#need155=([a-z]+)/.exec((typeof location !== 'undefined' && location.hash) || ''); const r = W3.gate(m, pk && pk.key, tk && m && m.k === tk[1] ? 2 : 0); if (r) { if (r.ok) persist(); return r; } } catch (e) { /* */ }
     return gate154 ? gate154(m, pk) : null;
   };
-  let gateEl = null, gateT = 0;
+  let gateEl = null, gateT = 0, rafting = false;
   function gateCard(d) {
-    if (gateEl || performance.now() - gateT < 4000) return; gateT = performance.now();
+    if (rafting || gateEl || performance.now() - gateT < 4000) return; gateT = performance.now();
     const t = W3.status(); if (t.free >= (d.need | 0)) return;
     const title = TITLE_E[d.key + ':' + d.k] || 'העבודה';
-    gateEl = document.createElement('div'); gateEl.className = 'n150-why';
+    gateEl = document.createElement('div'); gateEl.className = 'n150-why n155-gate';
     gateEl.innerHTML = `<div><h3>🌲 חסר ארז במחסן ההר</h3>
       <ul><li class="no first"><b>✗</b>${esc(title)} צריכה ${d.need} קורות ארז · במחסן: ${d.have}<small>הקורות באות מן הלבנון, ומשהו צריך להביא אותן.</small></li>
       ${t.way ? `<li class="info"><b>⏳</b>בדרך: ${t.way} קורות <small>${t.ships[0] ? (t.ships[0].resting ? 'עוגנת בשבת' : `הראשונה בעוד ${mmss(t.ships[0].left)}`) : ''}</small></li>` : ''}
@@ -318,7 +350,7 @@ function start(g) {
     gateEl.addEventListener('click', (e) => {
       const b = e.target.closest('[data-g]'); if (!b && e.target !== gateEl) return;
       const k = b ? b.dataset.g : 'x'; gateEl.remove(); gateEl = null; busyOff('gate');
-      if (k === 'r') { snd('tap'); setTimeout(() => goRafts(d.k), 200); }
+      if (k === 'r') { snd('tap'); rafting = true; setTimeout(() => goRafts(d.k), 200); }
       else if (k === 'c') { snd('tap'); side('lib'); }
     });
   }
@@ -367,9 +399,9 @@ function start(g) {
     const L = W3.tick(); if (L.length) { persist(); barsUpdate(); }
     for (const x of L) if (!x.drain) queue.push(x);
     if (!queue.length || phase() !== 'walk' || U.isHomeOpen() || busy) return;
-    const x = queue.shift(), X = offerOf(x.sh.sid, x.sh.oid);
-    carriers(x.n + (x.y | 0)); snd('coin', 2); buzz(30); pulse('orders');
-    toast(`🌲 הגיעה ${X ? X.O.name : 'רפסודה'} מ${X ? X.S.n.replace(/^(סוחרי הארזים של |ספני )/, '') : ''}: +${x.n} קורות${x.y ? ` · ${x.y} באזור הפריקה` : ''}`);
+    const x = queue.shift();
+    carriers(x.n + (x.y | 0)); snd('coin', 2); buzz(30); unseen++; dockKey = ''; pulse('orders');
+    toast(`🌲 ארזים הגיעו מן הלבנון! הסבלים פרקו ${x.n + (x.y | 0)} קורות${x.y ? ` (${x.y} באזור הפריקה)` : ''}`);
   }
 
   /* ───────── the top bar: cedar and the fund ───────── */
@@ -387,5 +419,5 @@ function start(g) {
     if (/#map155/.test(h)) openMap();
     if (/#store155/.test(h)) side('store');
   }, 3200);
-  try { globalThis.__N155 = { W3, side, closeSide, openMap, closeMap, goRafts, gateCard, dockSync, arrivals, need: () => need.style.display !== 'none', dock: () => dock.style.display !== 'none' }; } catch (e) { /* */ }
+  try { globalThis.__N155 = { W3, side, closeSide, openMap, closeMap, goRafts, gateCard, dockSync, arrivals, dbg: () => ({ busy, B: [...BUSY], ph: phase(), home: U.isHomeOpen(), sum: !!U.summaryOpen, gate: !!gateEl }), need: () => need.style.display !== 'none', dock: () => dock.style.display !== 'none' }; } catch (e) { /* */ }
 }

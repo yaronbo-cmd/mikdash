@@ -49,16 +49,16 @@ test('a contract: paid from the fund once by op id (never from the purse), a rea
   W.opening();
   const r = W.sign('c1', 'tzidon', 'raft'); assert.ok(r.ok); assert.equal(W.n.fund, START_FUND - 6);
   assert.ok(W.sign('c1', 'tzidon', 'raft').again, 'a double press signs once'); assert.equal(W.n.fund, START_FUND - 6);
-  assert.equal(W.sign('c2', 'tzor', 'big').lack, 8, 'not enough in the fund: not signed');
+  assert.equal(W.sign('c2', 'tzor', 'big').lack, 6, 'not enough in the fund: not signed');
   W.n.fund += 20;
   assert.ok(W.sign('c2', 'tzor', 'big').ok);
   assert.equal(W.sign('c3', 'tzidon', 'raft').full, true, `at most ${MAX_CLOCKS} clocks`);
   assert.equal(W.sign('c4', 'sid', 'x').ok, false, 'a locked supplier');
-  adv(14 * MIN); assert.equal(W.tick().length, 0, 'not yet');
+  adv(9 * MIN); assert.equal(W.tick().length, 0, 'not yet');
   assert.ok(W.status().ships[0].left > 0);
   adv(1 * MIN); const L = W.tick(); assert.equal(L[0].n, 4); assert.equal(N150.store.free('erez'), START_CEDAR + 4);
   assert.equal(W.tick().length, 0, 'lands once');
-  adv(30 * MIN); const L2 = W.tick();
+  adv(20 * MIN); const L2 = W.tick();
   const tot = L2.reduce((a, x) => a + (x.drain ? 0 : x.n + x.y), 0); assert.equal(tot, 8);
   assert.equal(N150.store.free('erez'), CEDAR_CAP, 'the store fills to its cap'); assert.equal(W.n.unload, START_CEDAR + 12 - CEDAR_CAP, 'the rest waits in the unloading area');
 });
@@ -76,7 +76,7 @@ test('the clocks stop on Shabbat', () => {
   const fri = Date.parse('2026-12-11T23:50:00Z');
   assert.equal(workMs(fri, fri + 20 * MIN, sat), 10 * MIN, 'only the Friday minutes count');
   const { W, at } = setup({ restFn: sat });
-  at(Date.parse('2026-12-11T23:55:00Z')); W.opening();
+  at(Date.parse('2026-12-11T23:57:00Z')); W.opening();
   assert.ok(W.sign('c1', 'tzidon', 'raft').ok);
   at(Date.parse('2026-12-12T20:00:00Z')); assert.equal(W.tick().length, 0, 'Shabbat: the raft rests');
   assert.equal(W.sign('c2', 'tzidon', 'raft').closed, true, 'no signing on Shabbat');
@@ -104,5 +104,5 @@ test('the merchant: only surplus stone, the price goes to the hill fund (never t
 test('the map route and the suppliers', () => {
   assert.deepEqual([routeAt(0).x, routeAt(0).y], [70, 8]); assert.deepEqual([routeAt(1).x, routeAt(1).y], [52, 80]);
   assert.equal(routeAt(0.2).leg, 'sea');
-  for (const S of SUPPLIERS) if (!S.lock) for (const O of S.offers) { const L = S.letter(O); assert.ok(L.length >= 5 && L.length <= 8, 'a letter of 5–8 sentences'); assert.ok(L.some((x) => /\*\*/.test(x)), 'terms in bold'); }
+  for (const S of SUPPLIERS) if (!S.lock) for (const O of S.offers) { assert.ok(S.short(O).length <= 3, 'a short letter first'); const L = S.letter(O); assert.ok(L.length >= 5 && L.length <= 8, 'a letter of 5–8 sentences'); assert.ok(L.some((x) => /\*\*/.test(x)), 'terms in bold'); }
 });

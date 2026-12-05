@@ -20,9 +20,13 @@ module.exports = async ({ pg, st, shot, log, wait, errs, unmodal }) => {
   await pg.evaluate(() => window.__T.game.h109.goKind('gallery')); await wait(7000);
   await shot('gate-or-hint');
   log('phase', await pg.evaluate(() => window.__T.game.h109.phase()), 'need', await pg.evaluate(() => window.__N155.need()), 'card', await pg.evaluate(() => { const h = document.querySelector('.n150-why h3'); return h ? h.textContent : null; }));
-  if (!(await pg.evaluate(() => !!document.querySelector('.n150-why [data-g="r"]')))) { await pg.evaluate(() => window.__T.game.h109.goKind('gallery')); await wait(6000); await shot('gate-2'); }
+  if (!(await pg.evaluate(() => !!document.querySelector('.n155-gate [data-g="r"]')))) { await pg.evaluate(() => window.__T.game.h109.goKind('gallery')); await wait(6000); await shot('gate-2'); }
   log('card2', await pg.evaluate(() => { const h = document.querySelector('.n150-why h3'); return h ? h.textContent : null; }));
-  await pg.evaluate(() => { const b = document.querySelector('.n150-why [data-g="r"]'); b && b.click(); }); await wait(1500); await shot('rafts');
+  // (the rafts' autopilot in a test harness waits for its cap: the probe plays it as a ★★★ run instead — the sheet itself is checked in tools/p155-rafts.cjs)
+  await pg.evaluate(() => { const real = window.__BH_PARTS.minigames.runMinigame; window.__BH_PARTS.minigames.runMinigame = (k, c) => (k === 'rafts' ? new Promise((r) => { real(k, { ...c, demo: true }); setTimeout(() => { document.querySelectorAll('.fx-mg').forEach((e) => e.remove()); r({ ok: true, quality: 0.95, stars: 3, tier: 3 }); }, 2500); }) : real(k, c)); });
+  log('dbg before', JSON.stringify(await pg.evaluate(() => window.__N155.dbg())), 'whys', await pg.evaluate(() => [...document.querySelectorAll('.n150-why')].map((e) => e.className + ':' + (e.querySelector('h3') || {}).textContent).join(' | ')));
+  await pg.evaluate(() => { const b = document.querySelector('.n155-gate [data-g="r"]'); b && b.click(); });
+  for (let i = 0; i < 6; i++) { await wait(700); log('dbg', JSON.stringify(await pg.evaluate(() => window.__N155.dbg()))); } await wait(1500); await shot('rafts');
   for (let i = 0; i < 25; i++) { const b = await pg.evaluate(() => document.body.classList.contains('n155-busy')); if (!b) break; await wait(1000); }
   await wait(1500); await shot('after-rafts');
   log('cedar', await pg.evaluate(() => window.__N155.W3.status().free), 'rafts', await pg.evaluate(() => window.__N155.W3.n.rafts));

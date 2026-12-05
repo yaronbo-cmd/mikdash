@@ -17,7 +17,7 @@
 - **הסוחר** (במחסן): קונה אבן עודפת בלבד, מעה לאבן, לקופת הלשכה. שומר אבן לעבודות השלב + עבודות האבן של שלבים 6–7, לפחות 4.
 
 ## איפה
-- ענף `claude/project-thread-4mw3mv` (= build-154 + גל 3). **build-155 עוד לא נדחף**: פרסום /v/155 מחכה ללחיצה של ירון.
+- ענף `claude/project-thread-4mw3mv` (= build-154 + גל 3). build-155 נדחף ופורסם 5.12 22:57 UTC באישור ירון: https://yaronbo-cmd.github.io/mikdash/v/155/#stage=5
 - קוד: `src/game/nihul155/model.js` (טהור, `G.n155`), `src/game/nihul155/index.js` (מסכים, עוטף `__N154_GATE`), `src/main.js` (`mountWave3`). `nihul154/index.js`: שער האבן מתעלם מ־`mat` שאינו אבן.
 - קישורי בדיקה: `#w155-open`, `#norest155` (לבדיקות בשבת), `#need155=<kind>`, `#orders155`, `#lib155`, `#letter155`, `#map155`, `#store155`.
 

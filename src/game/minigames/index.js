@@ -240,6 +240,10 @@ Object.assign(GAMES, { draw, pipes });
 // ── crafta19 ── the survey under two thumbs (FUN19 §3: the Mount's measure; a world craft, no sheet) ── /crafta19 ──
 import { survey } from './survey.js';
 Object.assign(GAMES, { survey });
+// ── b156 ── (build 156, management wave 4) the Jaffa moment and the rope-walk: sheet games of the hill's supply ── /b156 ──
+import { yafo } from '../nihul156/yafo-game.js';
+import { shzira } from '../nihul156/rope-game.js';
+Object.assign(GAMES, { yafo, shzira });
 import { work, workModel, WORK_N } from './work.js';   // ── fable20 ── (the general work in the world; not a deck's game) ── /fable20 ──
 export { drawMark };
 try { const P = globalThis.__BH_PARTS; if (P && P.minigames) Object.assign(P.minigames, { runFrame, drawMark }); } catch (e) { /* no global */ }

@@ -9,7 +9,7 @@
  *   · 📋 ADDITIONS TO THE BILL: a window with every material's bill (original · additions · has · lacks), the versions, and a proposal.
  *   Links: #stage=N#w156-open (tests: waves 3–4 open, lime and rope too) · #norest155 · #boq156 · #yafo156 · #sea156 · #rope156 · #lime156
  *   · #need156=<kind>:<mat>  window.__N156 = { W4, ... } */
-import { createWave4, NEED_OF, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KILN_MAX, ropeYield, yafoBonus, REASONS, ADD_MAX, MAT_N, MAT_ICO, OPEN_AT, LATER_STARS } from './model.js';
+import { createWave4, NEED_OF, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KILN_MAX, ropeYield, yafoBonus, REASONS, ADD_MAX, MAT_N, MAT_ICO, OPEN_AT, LATER_STARS, outcome, ASHORE_WORKS } from './model.js';
 import { JAFFA_F, offerOf } from '../nihul155/model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
@@ -34,6 +34,8 @@ body.h109-act .n156-chip,body.b41-open .n156-chip,body.n155-busy .n156-chip{disp
 .n156-tog small{display:block;font-weight:700;font-size:11.5px;opacity:.8}
 .n156-yafo{background:linear-gradient(#D8EEFF,#9CCBF0);border:3px solid #1B1340;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #1B1340}
 .n156-yafo b{font-size:15.5px}.n156-yafo small{display:block;font-weight:700;font-size:12px;opacity:.85}
+.n156-miss{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}.n156-miss span{display:flex;flex-direction:column;align-items:center;background:#FFE3D6;border:3px solid #B0200E;border-radius:14px;padding:6px 14px;box-shadow:0 3px 0 #1B1340;font:900 22px Heebo;color:#1B1340;min-width:78px}.n156-miss span b{font-size:30px;line-height:1;color:#B0200E}.n156-miss span small{font:800 12.5px Heebo}.n156-miss.ok span{background:#DDF3D2;border-color:#2A6A1A}.n156-miss.ok span b{font-size:18px;color:#2A6A1A}
+.n156-det summary{cursor:pointer;list-style:none}.n156-det summary::after{content:' ▾'}.n156-oc{display:block;font:700 11.5px Heebo;opacity:.85;margin-top:2px}.n156-fast{display:inline-block;background:#1B1340;color:#FFE266;border-radius:8px;padding:1px 7px;font:900 11.5px Heebo}
 .n156-tbl{width:100%;border-collapse:separate;border-spacing:0 4px;font:800 13px Heebo}
 .n156-tbl th{font:800 11px Heebo;opacity:.75;text-align:center}.n156-tbl td{background:rgba(255,255,255,.6);padding:6px 4px;text-align:center;border-top:2px solid #1B1340;border-bottom:2px solid #1B1340}
 .n156-tbl td:first-child{border-right:2px solid #1B1340;border-radius:0 10px 10px 0;text-align:right;padding-right:8px}.n156-tbl td:last-child{border-left:2px solid #1B1340;border-radius:10px 0 0 10px}
@@ -99,7 +101,7 @@ function start(g) {
     title: (k) => TITLES[k] || '',
     backTo: (k) => ({ boq: 'orders', add: 'boq', local: 'lib', kiln: 'store' }[k] || null),
     add: (mat) => W4.addTotal(mat),
-    dot: (k) => (k === 'orders' ? W4.atJaffa(JAFFA_F).length : k === 'msg' ? (W4.current() ? 1 : 0) : 0),
+    dot: (k) => (k === 'orders' ? 0 /* round 1: Jaffa is a bonus, never a red dot: the chip is enough */ : k === 'msg' ? (W4.current() ? 1 : 0) : 0),
     view(kind, arg, body) {
       if (kind === 'orders') return yafoCard() + body + recRows() + localRows() + `<div class="n155-row"><button class="n155-btn w" data-s="boq156">📋 כתב הכמויות של החומרים · גרסה ${W4.version()}</button></div>`;
       if (kind === 'letter') return body + recToggle(arg);
@@ -146,7 +148,7 @@ function start(g) {
   function yafoCard() {
     const L = W4.atJaffa(JAFFA_F); if (!L.length) return '';
     const sh = L[0], X = offerOf(sh.sid, sh.oid), lv = W4.n.yafoLv | 0;
-    return `<div class="n156-yafo"><b>⚓ ${esc(X ? X.O.name : 'הרפסודה')} ביפו! הסבלים עולים לירושלים</b><small>בשוק של יפו יש עוד קורות. בדוק אותן: נגע בכל קורה מתולעת. בדיקה טובה = עד ${lv >= 1 ? 2 : 1} קורות טובות נוספות עולות עם הרפסודה (★★ אחת, ★★★ ${lv >= 1 ? 'שתיים' : 'אחת'}). לא חובה: הרפסודה מגיעה בכל מקרה. עוד ${mmss(sh.left)}</small>
+    return `<div class="n156-yafo"><b>⚓ ${esc(X ? X.O.name : 'הרפסודה')} ביפו! הסבלים עולים לירושלים</b><small>בשוק של יפו יש עוד קורות. בדוק אותן: נגע בכל קורה מתולעת.<br>בלי טעות = ★★★ · טעות אחת = ★★ · יותר = ★<br>הבונוס: ★ כלום · ★★ +1 🌲 · ★★★ +${lv >= 1 ? 2 : 1} 🌲${lv >= 1 ? '' : ' (+2 מהרמה השנייה)'}<br>לא חובה: הרפסודה מגיעה בכל מקרה. עוד ${mmss(sh.left)}</small>
       <div class="n155-row" style="margin-top:6px"><button class="n155-btn" data-s="yafo156" data-k="${esc(sh.op)}">🔍 לבדוק את הקורות</button></div></div>`;
   }
   const WAIT = { covered: '✓ נח: יש מספיק ארז לכל הבנייה', fund: '⏸ מחכה לקופת הלשכה', full: '⏸ מחכה למקום פנוי למשלוח', rest: '⚓ שבת', other: '⏸ מחכה' };
@@ -154,9 +156,10 @@ function start(g) {
     const R = Object.entries(W4.n.rec), A = Object.keys(W4.n.recArm).filter((k) => !W4.n.rec[k]);
     if (!R.length && !A.length) return '';
     return `<div class="n155-ship"><b>🔁 חוזים חוזרים</b>${R.map(([k, r]) => { const [sid, oid] = k.split(':'); const X = offerOf(sid, oid); const way = W3.n.ships.some((x) => !x.in && x.sid === sid && x.oid === oid);
-      return `<small>${X ? `${X.S.ico} ${esc(X.S.n)} · ${esc(X.O.name)}` : k}: ${way ? '⏳ בדרך' : WAIT[r.wait] || '…'} · חודש ${r.n} פעמים <button class="n155-btn w" style="min-height:30px;font-size:12px;padding:0 8px" data-s="recoff" data-k="${k}">לעצור</button></small>`; }).join('')}
+      const P = W4.recNext(k); const nx = P ? (P.wait ? `הבא: ⏸ ${P.why}` : `הבא: ${P.n} 🌲 · ${P.price} 🏺 · ${P.min} דק׳${P.last ? ' · האחרון, מותאם למה שחסר' : ''}${way ? ' · כשהרפסודה הזאת תגיע' : ''}`) : '';
+      return `<small>${X ? `${X.S.ico} ${esc(X.S.n)} · ${esc(X.O.name)}` : k}: ${way ? '⏳ בדרך' : WAIT[r.wait] || '…'} · חודש ${r.n} פעמים<br><b style="font-size:12.5px">${esc(nx)}</b> <button class="n155-btn w" style="min-height:30px;font-size:12px;padding:0 8px" data-s="recoff" data-k="${k}">לעצור</button></small>`; }).join('')}
       ${A.map((k) => { const [sid, oid] = k.split(':'); const X = offerOf(sid, oid); return `<small>${X ? esc(X.S.n) : k}: יתחיל בחוזה הבא שתחתום <button class="n155-btn w" style="min-height:30px;font-size:12px;padding:0 8px" data-s="recoff" data-k="${k}">לבטל</button></small>`; }).join('')}
-      <small>חוזה חוזר אף פעם לא מזרז שעון. הוא נחתם מחדש רק כשהרפסודה הקודמת הגיעה, רק כשעוד חסר ארז, ורק כשיש בקופה.</small></div>`;
+      <small>חוזה חוזר אף פעם לא מזרז שעון. הוא נחתם מחדש רק כשהרפסודה הקודמת הגיעה, רק כשעוד חסר ארז, ורק כשיש בקופה. החידוש האחרון קטן יותר: בדיוק כמה שחסר, והמחיר בהתאם.</small></div>`;
   }
   function localRows() {
     const L = W4.n.local, k = W4.n.kiln; if (!L.length && !k) return '';
@@ -189,15 +192,18 @@ function start(g) {
     const op = W4.open(), rows = MATS.map((m) => { const open = m === 'even' || m === 'erez' || op[m], x = open ? needOf(m) : null; const lack = x ? Math.max(0, x.need - x.has) : 0;
       return `<tr class="${open ? '' : 'lk'}"><td>${MAT_ICO[m]} ${MAT_N[m]}</td><td>${x ? x.base : '🔒'}</td><td>${x && x.add ? `+${x.add}` : '—'}</td><td>${x ? x.has : ''}</td><td class="${lack ? 'lack' : 'ok'}">${x ? (lack ? lack : '✓') : ''}</td><td>${open ? `<button class="n155-btn w" style="min-height:34px;font-size:12px;padding:0 8px" data-s="add156" data-k="${m}">＋</button>` : ''}</td></tr>`; }).join('');
     const H = W4.n.adds.slice().reverse();
-    return `<div class="n155-note">הכמויות שקבעת בשלב 0 והעבודות שעוד לפניך. <b>המקורי נשמר לעולם</b>; תוספת נכנסת כגרסה חדשה.</div>
+    /* round 1 fix: what is MISSING comes first and big; the history is folded */
+    const miss = MATS.filter((m) => m === 'even' || m === 'erez' || op[m]).map((m) => { const x = needOf(m); return { m, k: Math.max(0, x.need - x.has) }; }).filter((q) => q.k > 0);
+    const top = miss.length ? `<div class="n156-miss">${miss.map((q) => `<span>${MAT_ICO[q.m]}<b>${q.k}</b><small>חסר ${MAT_N[q.m]}</small></span>`).join('')}</div>` : `<div class="n156-miss ok"><span>✓<b>הכול מכוסה</b><small>יש מספיק לכל הבנייה</small></span></div>`;
+    return `${top}<div class="n155-note">הכמויות שקבעת בשלב 0 והעבודות שעוד לפניך. <b>המקורי נשמר לעולם</b>; תוספת נכנסת כגרסה חדשה. ＋ = להוסיף (עד ${ADD_MAX} לכל חומר).</div>
       <table class="n156-tbl"><tr><th></th><th>מקורי</th><th>תוספות</th><th>יש</th><th>חסר</th><th></th></tr>${rows}</table>
-      <div class="n155-ship"><b>📜 הגרסאות</b><div class="n156-ver">גרסה 1: המקורית${H.map((a) => `<br>${a.on ? '' : '<s>'}+${a.n} ${MAT_ICO[a.mat]} ${esc((REASONS.find((r) => r.id === a.why) || {}).n || '')} · קולות ${a.votes}${a.on ? '' : '</s> (הוסרה)'}${a.on ? ` <button class="n155-btn w" style="min-height:28px;font-size:11.5px;padding:0 8px" data-s="addoff" data-k="${a.id}">להסיר</button>` : ''}`).join('')}<br><b>עכשיו: גרסה ${W4.version()}</b></div></div>
+      <details class="n155-ship n156-det"><summary><b>📜 הגרסאות (${W4.version()})</b></summary><div class="n156-ver">גרסה 1: המקורית${H.map((a) => `<br>${a.on ? '' : '<s>'}+${a.n} ${MAT_ICO[a.mat]} ${esc((REASONS.find((r) => r.id === a.why) || {}).n || '')} · קולות ${a.votes}${a.on ? '' : '</s> (הוסרה)'}${a.on ? ` <button class="n155-btn w" style="min-height:28px;font-size:11.5px;padding:0 8px" data-s="addoff" data-k="${a.id}">להסיר</button>` : ''}`).join('')}<br><b>עכשיו: גרסה ${W4.version()}</b></div></details>
       <div class="n155-note">בהר אישי הקול שלך הוא כל הרוב (1/1). בהר משותף תוספת תצטרך רוב של החברים הרשומים, וזה יגיע עם השרת.</div>`;
   }
   function vAdd(mat) {
     mat = MATS.includes(mat) ? mat : 'erez'; if (addForm.mat !== mat) addForm = { mat, n: 1, why: '' };
     const R = REASONS.filter((r) => r.mats.includes(mat)), left = ADD_MAX - W4.addTotal(mat);
-    return `<div class="n155-ship"><b>${MAT_ICO[mat]} כמה ${MAT_N[mat]} להוסיף?</b><div class="n156-step"><button data-s="addn" data-k="-1">−</button><b>${addForm.n}</b><button data-s="addn" data-k="1">+</button></div><small style="text-align:center">אפשר להוסיף עוד ${left} בסך הכול</small></div>
+    return `<div class="n155-ship"><b>${MAT_ICO[mat]} כמה ${MAT_N[mat]} להוסיף?</b><div class="n156-step"><button data-s="addn" data-k="-1">−</button><b>${addForm.n}</b><button data-s="addn" data-k="1">+</button></div><small style="text-align:center">אפשר להוסיף עוד ${left} ${MAT_N[mat]} (עד ${ADD_MAX} לכל חומר)</small></div>
       <div class="n155-ship"><b>למה?</b><div class="n156-chips">${R.map((r) => `<button class="${addForm.why === r.id ? 'on' : ''}" data-s="addwhy" data-k="${r.id}">${esc(r.n)}</button>`).join('')}</div></div>
       <div class="n155-row"><button class="n155-btn ${addForm.why && left >= addForm.n ? '' : 'off'}" data-s="addok">✓ לאשר תוספת (1/1)</button></div>
       <div class="n155-note">התוספת משנה את "צריך" בכתב הכמויות: החוזים החוזרים והסוחר יתחשבו בה.</div>`;
@@ -249,7 +255,7 @@ function start(g) {
   async function goRope(k) {
     const r = await sheet('shzira', W4.n.ropeLv, 'שוזרים חבל משלושה גדילים'); if (!r) { backTo = null; return; }
     const got = W4.ropeDone(r.stars, 'rp156:' + Date.now().toString(36)); persist(); bars(); buzz(40); snd('coin', 2);
-    toast(`🪢 +${got.n + (got.y | 0)} חבלים ${got.y ? `(${got.y} בחצר)` : 'למחסן ההר'}`);
+    toast(k ? `🪢 +${got.n + (got.y | 0)} חבלים במחסן. חוזרים לעבודה…` : `🪢 +${got.n + (got.y | 0)} חבלים ${got.y ? `(${got.y} בחצר)` : 'למחסן ההר'}`);
     if (k) setTimeout(() => { try { const d = D(); if (d && d.goKind) d.goKind(k); } catch (e) { /* */ } }, 2600);
   }
   let kilnNext = false, quarriedAt = 0;
@@ -281,15 +287,16 @@ function start(g) {
     const title = TITLE_M[d.key + ':' + d.k] || 'העבודה', L = localOf(mat), busy = W4.n.local.some((x) => x.mat === mat), fund = W3.status().fund;
     const sur = Math.max(0, (() => { try { return N154.stat().free; } catch (e) { return 0; } })() - keepStone());
     gateEl = document.createElement('div'); gateEl.className = 'n150-why n156-gate';
+    /* round 1 fix: the FASTEST way right now is first, gold and marked ⚡; the others are white */
     const ways = mat === 'chevel'
-      ? `<button class="y" data-g="rope">🪢 לשזור חבל בידיים · חינם<br><small style="font-size:12px">משחקון אחד: ${ropeYield(1)}–${ropeYield(3)} חבלים, ואז ישר חזרה לעבודה הזאת</small></button>`
-      : `${sur ? `<button class="y" data-g="burn">🔥 לשרוף ${Math.min(KILN_MAX, sur)} אבנים עודפות בכבשן · חינם<br><small style="font-size:12px">${Math.min(KILN_MAX, sur) * KILN_PER} סלי סיד אחרי העבודה הבאה: בינתיים עבודה אחרת</small></button>` : ''}
-         <button class="${sur ? 'w' : 'y'}" data-g="quarry">⛏ לחצוב אבן לכבשן · חינם<br><small style="font-size:12px">ביקור אחד במחצבה: כל אבן = ${KILN_PER} סלי סיד, ואז חזרה לכאן</small></button>`;
+      ? `<button class="y" data-g="rope"><span class="n156-fast">⚡ הכי מהיר עכשיו</span><br>🪢 לשזור חבל בידיים · חינם<br><small style="font-size:12px">משחקון אחד: ${ropeYield(1)}–${ropeYield(3)} חבלים מיד, ואז ישר חזרה לעבודה הזאת</small></button>`
+      : `<button class="y" data-g="quarry"><span class="n156-fast">⚡ הכי מהיר עכשיו</span><br>⛏ לחצוב אבן לכבשן · חינם<br><small style="font-size:12px">ביקור אחד במחצבה: כל אבן = ${KILN_PER} סלי סיד מיד, ואז חזרה לכאן</small></button>
+         ${sur ? `<button class="w" data-g="burn">🔥 לשרוף ${Math.min(KILN_MAX, sur)} אבנים עודפות בכבשן · חינם<br><small style="font-size:12px">${Math.min(KILN_MAX, sur) * KILN_PER} סלי סיד, מגיע אחרי הפעולה הבאה שתשלים: גם ביקור במחצבה</small></button>` : ''}`;
     gateEl.innerHTML = `<div><h3>${MAT_ICO[mat]} חסר ${MAT_N[mat]} במחסן ההר</h3>
       <ul><li class="no first"><b>✗</b>${esc(title)} צריכה ${d.need} ${MAT_N[mat]} · במחסן: ${d.have}<small>${mat === 'sid' ? 'הסיד נשרף מאבן גיר בכבשן.' : 'החבלים נשזרים משלושה גדילים.'}</small></li>
-      ${t.way ? `<li class="info"><b>⏳</b>בדרך: ${t.way} <small>אחרי העבודה הבאה</small></li>` : ''}${t.yard ? `<li class="info"><b>📦</b>בחצר: ${t.yard}<small>נכנסים כשמתפנה מקום</small></li>` : ''}</ul>
+      <li class="info"><b>📦</b>יש לך עכשיו: ${t.free} במחסן${t.yard ? ` + ${t.yard} בחצר` : ''}${t.way ? ` + ${t.way} בדרך` : ''}<small>${t.way ? 'מה שבדרך מגיע אחרי הפעולה הבאה שתשלים: גם ביקור במחצבה. ' : ''}${t.yard ? 'מה שבחצר נכנס כשמתפנה מקום במחסן.' : ''}</small></li></ul>
       <div class="lbl">איך משיגים ${MAT_N[mat]}:</div>
-      <div class="row" style="flex-wrap:wrap">${ways}${busy ? '' : `<button class="w" data-g="order">📜 להזמין מ${esc(L.n)}<br><small style="font-size:12px">${L.k} ${MAT_N[mat]} · ${L.price} 🏺 (בקופה ${fund}) · אחרי העבודה הבאה</small></button>`}</div>
+      <div class="row" style="flex-wrap:wrap">${ways}${busy ? '' : `<button class="w" data-g="order">📜 להזמין מ${esc(L.n)}<br><small style="font-size:12px">${L.k} ${MAT_N[mat]} · ${L.price} 🏺 (בקופה ${fund}) · מגיע אחרי הפעולה הבאה שתשלים</small></button>`}</div>
       <div class="more">אפשר גם לבחור עבודה אחרת בשלב: לא כל עבודה צריכה ${MAT_N[mat]}.</div><div class="row"><button class="w" data-g="x">סגור</button></div></div>`;
     document.body.appendChild(gateEl); snd('creak'); document.body.classList.add('n155-busy');
     gateEl.addEventListener('click', (e) => {
@@ -332,11 +339,11 @@ function start(g) {
       if (kilnNext && res.pack === 'h139') {   // (the quarry's stones went straight into the kiln: build 154 landed them first)
         kilnNext = false; const got = Math.max(0, (W2.n.quarried | 0) - quarriedAt), k = Math.min(KILN_MAX, Math.max(got, 0));
         if (k > 0 && W4.open().sid) { const s = N154.n150(); const r = s.store.reserve('kq156:' + Date.now(), 'even', Math.min(k, s.store.free('even'))); if (r.ok) { s.store.consume('kq156:' + Date.now(), 'even'); }
-          const q = W4.land('kq156:' + Date.now(), 'sid', k * KILN_PER); W4.n.limeBurnt += k * KILN_PER; setTimeout(() => toast(`🔥 ${k} אבנים נשרפו בכבשן: +${q.n + (q.y | 0)} ⚪ סיד`), 3400); }
+          const q = W4.land('kq156:' + Date.now(), 'sid', k * KILN_PER); W4.n.limeBurnt += k * KILN_PER; setTimeout(() => toast(`🔥 ${k} אבנים נשרפו בכבשן: +${q.n + (q.y | 0)} ⚪ סיד במחסן${backTo ? '. חוזרים לעבודה…' : ''}`), 3400); }
       }
       const r = W4.workEnd(res);
       const land = r.landed.filter((x) => x.from !== 'later' || x.n); if (land.length) setTimeout(() => toast(land.map((x) => `+${x.n + (x.y | 0)} ${MAT_ICO[x.mat]}`).join(' · ') + ' למחסן ההר'), 4800);
-      if (r.ashore) setTimeout(() => toast(`🌊 ${r.ashore} קורה נפלטה לחוף יפו: תגיע ברפסודה הבאה`, '#FFE9B0'), 6000);
+      if (r.ashore) setTimeout(() => toast(`🌊 ${r.ashore} קורה נפלטה לחוף יפו: תגיע בטוח ברפסודה הבאה, או בסבלים אחרי ${ASHORE_WORKS} עבודות`, '#FFE9B0'), 6000);
       persist(); bars();
     } catch (e) { console.warn('[n156] end', e && e.message); }
   });
@@ -364,7 +371,7 @@ function start(g) {
     card = document.createElement('div'); card.className = 'n154-msg';
     const sh = E.ev && E.ev.ship ? W3.status().ships.find((x) => x.op === E.ev.ship) : null;
     card.innerHTML = `<div><div class="hd">⚓ ${esc(E.from)} <b>${KIND_N[E.kind] || ''}</b></div><h3>${esc(E.t)}</h3>${sh ? `<div class="src">הרפסודה: עוד ${mmss(sh.left)} עד ההר</div>` : ''}<div class="src">${esc(E.src)}</div>
-      <div class="row">${E.a.map((A, i) => { const why = W4.reqWhy(A, { surplus: surplus() }); return `<button data-i="${i}" ${why ? 'class="off" style="opacity:.5"' : ''}>${esc(A.n)}${why ? `<br><small style="font-size:11px">${esc(why)}</small>` : ''}</button>`; }).join('')}<button class="no" data-i="-1">לא עכשיו</button></div></div>`;
+      <div class="row">${E.a.map((A, i) => { const why = W4.reqWhy(A, { surplus: surplus() }); const oc = outcome(A); return `<button data-i="${i}" ${why ? 'class="off" style="opacity:.5"' : ''}>${esc(A.n)}${oc ? `<br><small class="n156-oc">${esc(oc)}</small>` : ''}${why ? `<br><small style="font-size:11px">${esc(why)}</small>` : ''}</button>`; }).join('')}<button class="no" data-i="-1">לא עכשיו<br><small class="n156-oc">${E.kind === 'opp' && !(E.ev && E.ev.back) ? 'ההצעה תחזור פעם אחת בסבב הבא' : 'בלי קנס'}</small></button></div></div>`;
     document.body.appendChild(card);
     card.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-i]'); if (!b) return;
@@ -372,8 +379,8 @@ function start(g) {
       if (i < 0) { snd('tap'); closeCard(); bubSync(); return; }
       const r = W4.answer(i, { surplus: surplus() }); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; }
       closeCard(); manOut(); persist(); snd('coin', 2); bars();
-      const L = r.got.filter((x) => x.k === 'land'), later = r.got.find((x) => x.k === 'later'), dl = r.got.find((x) => x.k === 'delay'), bet = r.got.find((x) => x.k === 'bet'), look = r.got.find((x) => x.k === 'look');
-      toast(L.length ? L.map((x) => `+${x.n + (x.y | 0)} ${MAT_ICO[x.mat]}`).join(' · ') + ' למחסן ההר' : later ? `${later.n} ${MAT_ICO[later.mat]} אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)} ומעלה` : dl ? `⚓ הרפסודה עוגנת: +${dl.min} דקות, הכול בטוח` : bet ? `🌊 ממשיכים! עבודה של ★★ ומעלה שומרת על כל הקורות` : look ? '✨ הדגל החדש יתנופף על הרפסודות' : '✓');
+      const L = r.got.filter((x) => x.k === 'land'), later = r.got.find((x) => x.k === 'later'), sp = r.got.find((x) => x.k === 'split'), dl = r.got.find((x) => x.k === 'delay'), bet = r.got.find((x) => x.k === 'bet'), look = r.got.find((x) => x.k === 'look');
+      toast(L.length ? L.map((x) => `+${x.n + (x.y | 0)} ${MAT_ICO[x.mat]}`).join(' · ') + ' למחסן ההר' : sp ? `⚓ הרפסודה ממשיכה בזמן · ${sp.n} 🌲 רטובות מגיעות אחרי העבודה הבאה` : later ? `${later.n} ${MAT_ICO[later.mat]} אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)} ומעלה` : dl ? `⚓ הרפסודה עוגנת: +${dl.min} דקות, הכול בטוח` : bet ? `🌊 ממשיכים! עבודה של ★★ ומעלה שומרת על כל הקורות` : look ? '✨ הדגל החדש יתנופף על הרפסודות' : '✓');
     });
   }
   function closeCard() { if (card) { card.remove(); card = null; } }
@@ -398,7 +405,7 @@ function start(g) {
   U.ext.addChip(() => { try { return ['sid', 'chevel'].map((m) => { if (!W4.open()[m]) return ''; const t = W4.status(m); return `<div class="b41-res n150-m" title="${MAT_N[m]} במחסן ההר ${t.free} מתוך ${t.cap}"><span class="e">${MAT_ICO[m]}</span><span>${t.free}${t.held ? `<small style="opacity:.8"> 🔒${t.held}</small>` : ''}${t.way ? `<small style="color:#FFE266"> ⏳+${t.way}</small>` : ''}</span></div>`; }).join(''); } catch (e) { return ''; } });
 
   /* ───────── the loop ───────── */
-  let landedSeen = null;
+  let landedSeen = null, loopErr = 0;
   setInterval(() => {
     try {
       const o = W4.opening(); if (o.length) { persist(); bars(); for (const m of o) toast(`${MAT_ICO[m]} נפתח ה${MAT_N[m]}! ${m === 'sid' ? 'כבשני הסיד' : 'שוזרי החבלים'} שלחו את הראשונים`); }
@@ -410,7 +417,7 @@ function start(g) {
       chipSync(); backSync();
       if (!card && !gateEl) { if (!W4.current()) tryMessenger(false); bubSync(); } else if (phase() !== 'walk') closeCard();
       if (!W4.current() && man) manOut();
-    } catch (e) { /* */ }
+    } catch (e) { if (!loopErr) { loopErr = 1; console.warn('[n156] loop', e && e.message); } }
   }, 1000);
 
   setTimeout(() => {

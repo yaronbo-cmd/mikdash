@@ -16,6 +16,7 @@
  *     merchant's keep).
  *   Every number here is המחשה, to calibrate on children (§15).
  *   const W4 = createWave4({ G, W3, n150: () => N150, now, restAt, built: (n) => bool, need: (mat) => { need, has } }) */
+import { offerOf as offerOf155, MAX_CLOCKS } from '../nihul155/model.js';
 const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
 const MIN = 60000;
 
@@ -73,24 +74,40 @@ export const SEA_EVENTS = Object.freeze([
   { id: 'tzidon2', kind: 'opp', from: 'שליח מנמל יפו', t: 'ספינה מצידון הגיעה ליפו עם 2 קורות ארז עודפות', src: 'המחשה, ברוח עזרא ג, ז (הצידונים והצורים ים יפו)', needs: 'erez',
     a: [{ n: 'לקנות ב־2 מעות מקופת הלשכה', req: 'fund2', eff: [{ k: 'fund', n: 2 }, { k: 'land', mat: 'erez', n: 2 }] }, { n: 'בחליפין: 2 אבנים עודפות', req: 'surplus2', eff: [{ k: 'stone', n: 2 }, { k: 'land', mat: 'erez', n: 2 }] }] },
   { id: 'storm', kind: 'field', from: 'שליח מן החוף', t: 'סערה בים! הרפסודה מתקרבת לנמל דור. מה עושים?', src: 'המחשה: דור, נמל בדרך מצור ליפו', needs: 'sea',
-    a: [{ n: 'לעגון בדור ולחכות שהסערה תעבור (+3 דקות)', eff: [{ k: 'delay', min: 3 }] }, { n: 'להמשיך בזהירות: אם העבודה הבאה תקבל ★★ ומעלה, הכול מגיע; אחרת קורה אחת נפלטת לחוף ותבוא ברפסודה הבאה', eff: [{ k: 'bet', mat: 'erez', n: 1 }] }] },
+    a: [{ n: 'לעגון בדור ולחכות שהסערה תעבור (+3 דקות)', eff: [{ k: 'delay', min: 3 }] }, { n: 'להמשיך בזהירות: אם העבודה הבאה תקבל ★★ ומעלה, הכול מגיע; אחרת קורה אחת נפלטת לחוף, ותבוא בטוח: ברפסודה הבאה, או בסבלים אחרי 2 עבודות', eff: [{ k: 'bet', mat: 'erez', n: 1 }] }] },
   { id: 'flag', kind: 'look', from: 'שליח מן הספנים', t: 'הספנים שואלים איזה דגל להניף על הרפסודות שלך', src: 'המחשה (מראה בלבד, בלי יתרון): תכלת וארגמן, צבעי המשכן (שמות כו, א)',
     a: [{ n: 'דגל תכלת', eff: [{ k: 'look', id: 'flag:#2F5FA8' }] }, { n: 'דגל ארגמן', eff: [{ k: 'look', id: 'flag:#8A2A6A' }] }] },
   { id: 'sabalim', kind: 'opp', from: 'שליח מסבלי יפו', t: 'סבלי יפו גמרו מוקדם ושואלים אם לשאת עוד קורה', src: 'המחשה: נושאי הסבל (מלכים א ה, כט)', needs: 'erez',
     a: [{ n: 'שיביאו קורה אחת עכשיו', eff: [{ k: 'land', mat: 'erez', n: 1 }] }, { n: 'שיחכו לעבודה הבאה: 3 קורות אם תקבל ★★ ומעלה, אחרת 1', eff: [{ k: 'later', mat: 'erez', n: 3, low: 1 }] }] },
   { id: 'namal', kind: 'field', from: 'שליח מנמל יפו', t: 'הנמל ביפו עמוס, והרפסודה שלך בתור. מה עושים?', src: 'המחשה: יפו, הנמל של הארזים (עזרא ג, ז)', needs: 'sea',
-    a: [{ n: 'לחכות בתור (+2 דקות), הכול בטוח', eff: [{ k: 'delay', min: 2 }] }, { n: 'לפרוק בחוף הפתוח: עם ★★ ומעלה בעבודה הבאה הכול מגיע; אחרת קורה אחת נשארת בחוף ותבוא ברפסודה הבאה', eff: [{ k: 'bet', mat: 'erez', n: 1 }] }] },
+    a: [{ n: 'לחכות בתור (+2 דקות), הכול בטוח', eff: [{ k: 'delay', min: 2 }] }, { n: 'לפרוק בחוף הפתוח: הרפסודה לא מחכה, ו־2 קורות רטובות מתייבשות בחוף ומגיעות בטוח אחרי העבודה הבאה שלך', eff: [{ k: 'split', mat: 'erez', n: 2 }] }] },
   { id: 'chavalim', kind: 'opp', from: 'שליח מן הספנים', t: 'ספני צור משאירים חבלי עיגון ישנים וחזקים', src: 'המחשה: חבלי העיגון של הספינה (כמו במשחקון דלתות ניקנור)', needs: 'chevel',
     a: [{ n: 'לקחת 2 חבלים עכשיו', eff: [{ k: 'land', mat: 'chevel', n: 2 }] }, { n: 'שיבדקו אותם קודם: 3 אם העבודה הבאה תקבל ★★ ומעלה, אחרת 1', eff: [{ k: 'later', mat: 'chevel', n: 3, low: 1 }] }] },
   { id: 'kivshan', kind: 'opp', from: 'שליח מן העמק', t: 'בעל כבשן בעמק גמר לשרוף, ונשאר לו סיד', src: 'המחשה: כבשני הסיד סביב ירושלים', needs: 'sid',
     a: [{ n: 'לקחת 2 סלי סיד עכשיו', eff: [{ k: 'land', mat: 'sid', n: 2 }] }, { n: 'שיחכה שיתקרר: 3 אם העבודה הבאה תקבל ★★ ומעלה, אחרת 1', eff: [{ k: 'later', mat: 'sid', n: 3, low: 1 }] }] },
 ]);
+/** round 1 fix: every answer shows what it brings and what it costs, in one plain line */
+export function outcome(A) {
+  const g = [], c = [];
+  for (const x of (A && A.eff) || []) {
+    if (x.k === 'land') g.push(`${MAT_ICO[x.mat]}+${x.n} עכשיו`);
+    else if (x.k === 'later') g.push(`${MAT_ICO[x.mat]}+${x.n} אחרי העבודה הבאה עם ★★ (אחרת +${x.low})`);
+    else if (x.k === 'split') g.push(`הרפסודה בזמן · ${MAT_ICO[x.mat]}${x.n} מהן אחרי העבודה הבאה (בטוח)`);
+    else if (x.k === 'bet') g.push(`עם ★★ הכול בזמן · אחרת ${MAT_ICO[x.mat]}${x.n} מגיעה מאוחר יותר (לא הולכת לאיבוד)`);
+    else if (x.k === 'delay') c.push(`הרפסודה +${x.min} דקות · שום קורה לא בסיכון`);
+    else if (x.k === 'fund') c.push(`−${x.n} מעות מהקופה`);
+    else if (x.k === 'stone') c.push(`−${x.n} 🪨 עודפות`);
+    else if (x.k === 'look') g.push('מראה בלבד, בלי יתרון');
+  }
+  return [g.length ? 'תקבל: ' + g.join(' · ') : '', c.length ? (g.length ? 'מחיר: ' : '') + c.join(' · ') : ''].filter(Boolean).join(' | ');
+}
+export const ASHORE_WORKS = 2;   // (beams washed ashore: with the next raft, or by the porters after this many works — whichever first)
 export const SEA_DAY = 2;      // (the sea messenger's events a day)
 export const SEA_STAY = 2;     // (an unanswered event goes after this many finished works, no fine)
 export const LATER_STARS = 2;
 
 export function freshN156() {
-  return { v: 1, open: {}, held: null, local: [], kiln: null, rec: {}, recArm: {}, recLog: [], yafo: {}, yafoLv: 0, yafoN: 0, ashore: 0, ropeLv: 0, ropes: 0, limeBurnt: 0,
+  return { v: 1, open: {}, held: null, local: [], kiln: null, rec: {}, recArm: {}, recLog: [], yafo: {}, yafoLv: 0, yafoN: 0, ashore: 0, ashoreAt: 0, ropeLv: 0, ropes: 0, limeBurnt: 0,
     adds: [], addN: 0, ev: null, evI: 0, day: { k: '', n: 0 }, later: [], bets: [], looks: {}, works: 0, lastWork: -1, hist: [], done: {}, doneN: [] };
 }
 export function ensureN156(G) {
@@ -237,10 +254,26 @@ export function createWave4(o = {}) {
       const r = w3.sign(`rec156:${k}:${R.n}:${now()}`, sid, oid);
       if (!r.ok) { R.wait = r.full ? 'full' : r.lack ? 'fund' : 'other'; continue; }
       r.sh.rec = 1; r.sh.recSeen = 1; R.n++; R.wait = '';
+      /* round 1 fix: the LAST renewal is fitted to what the bill still lacks; the price by the beams (rounded up), the rest back to the fund */
+      if (r.sh.n > miss) { const p0 = r.sh.price | 0, p1 = Math.max(1, Math.ceil(p0 * miss / r.sh.n)), back = Math.max(0, p0 - p1);
+        r.sh.n = miss; r.sh.price = p1; r.sh.fit = 1; if (back) { w3.n.fund += back; w3.n.fundOut -= back; } r.back = back; }
       n.recLog.unshift({ t: now(), k }); if (n.recLog.length > 20) n.recLog.length = 20;
       log(n, `החוזה החוזר חודש: ${r.sh.n} קורות יוצאות לדרך`); out.push(r.sh);
     }
     return out;
+  }
+
+  /** round 1 fix: the next renewal, ahead of time → { n, price, min, wait, why } (wait '' = it will renew when the raft lands) */
+  function recNext(k) {
+    const n = N(), w3 = W3(); if (!n || !w3) return null;
+    const [sid, oid] = String(k).split(':'); const X = offerOf155(sid, oid); if (!X) return null;
+    const nd = needOf('erez'), miss = Math.max(0, nd.need - nd.has);
+    let q = X.O.n, price = X.O.price; if (miss > 0 && miss < q) { price = Math.max(1, Math.ceil(price * miss / q)); q = miss; }
+    const busy = w3.n.ships.some((x) => !x.in && x.sid === sid && x.oid === oid);
+    let wait = '';
+    if (!miss) wait = 'covered'; else if (w3.n.fund < price) wait = 'fund'; else if (!busy && w3.n.ships.filter((x) => !x.in).length >= MAX_CLOCKS) wait = 'full';
+    const why = { covered: 'כתב הכמויות מכוסה: לא יחודש', fund: `חסרות ${price - w3.n.fund} מעות בקופה`, full: 'כל השעונים תפוסים: מחכה שרפסודה תגיע', rest: 'שבת: יחודש במוצאי שבת' }[wait] || '';
+    return { n: q, price, min: X.O.min, wait, why, busy, last: miss > 0 && miss <= X.O.n };
   }
 
   /* ───────── a finished work ───────── */
@@ -261,13 +294,14 @@ export function createWave4(o = {}) {
     for (const L of n.later) { if (n.works >= L.at) { const full = (res.stars | 0) >= LATER_STARS; const q = land('lt156:' + L.op, L.mat, full ? L.n : L.low); out.landed.push({ from: 'later', mat: L.mat, n: q.n, y: q.y, low: !full }); } else keep.push(L); }
     n.later = keep;
     const bk = [];
-    for (const B of n.bets) { if (n.works >= B.at) { if ((res.stars | 0) < LATER_STARS) { n.ashore += B.n; out.ashore += B.n; log(n, `קורה נפלטה לחוף יפו: תגיע ברפסודה הבאה`); } } else bk.push(B); }
+    for (const B of n.bets) { if (n.works >= B.at) { if ((res.stars | 0) < LATER_STARS) { n.ashore += B.n; out.ashore += B.n; if (!n.ashoreAt) n.ashoreAt = n.works + ASHORE_WORKS; log(n, `קורה נפלטה לחוף יפו: תגיע ברפסודה הבאה, או בסבלים אחרי ${ASHORE_WORKS} עבודות`); } } else bk.push(B); }
     n.bets = bk;
-    if (n.ev && !n.ev.answered && n.works >= n.ev.until) { out.gone = n.ev; n.ev = null; }
+    if (n.ashore > 0 && n.ashoreAt && n.works >= n.ashoreAt) { const k = n.ashore, q = land('ashp156:' + n.works, 'erez', k); n.ashore = 0; n.ashoreAt = 0; out.landed.push({ from: 'ashore', mat: 'erez', n: q.n, y: q.y }); log(n, `הסבלים הביאו מחוף יפו ${k} קורות`); }
+    if (n.ev && !n.ev.answered && n.works >= n.ev.until) { out.gone = n.ev; comeBack(n); n.ev = null; }
     return out;
   }
   /** a raft landed (build 155's tick): beams that washed ashore at Jaffa come with it */
-  function onLanded() { const n = N(); if (!n || !(n.ashore > 0)) return 0; const k = n.ashore; n.ashore = 0; land('ash156:' + now(), 'erez', k); log(n, `${k} קורות שנפלטו לחוף יפו הגיעו עם הרפסודה`); return k; }
+  function onLanded() { const n = N(); if (!n || !(n.ashore > 0)) return 0; const k = n.ashore; n.ashore = 0; n.ashoreAt = 0; land('ash156:' + now(), 'erez', k); log(n, `${k} קורות שנפלטו לחוף יפו הגיעו עם הרפסודה`); return k; }
 
   /* ───────── the sea messenger ───────── */
   /** may he come now? w2busy = build 154's messenger has a card (one messenger at a time, and never two field decisions together) */
@@ -290,7 +324,8 @@ export function createWave4(o = {}) {
     const d = due(phase, ctx); if (!d) return null;
     const n = N();
     n.evI = (n.evI + d.skip + 1) % SEA_EVENTS.length; n.day.n++; n.lastWork = n.works;
-    n.ev = { id: d.E.id, t: now(), until: n.works + SEA_STAY, answered: false, ship: (ctx && ctx.seaShip) || null };
+    const back = n.backId === d.E.id; n.backId = null;
+    n.ev = { id: d.E.id, t: now(), until: n.works + SEA_STAY, answered: false, ship: (ctx && ctx.seaShip) || null, back };
     return { ...d.E, ev: n.ev };
   }
   function current() { const n = N(); if (!n || !n.ev) return null; const E = SEA_EVENTS.find((e) => e.id === n.ev.id); return E ? { ...E, ev: n.ev } : null; }
@@ -312,6 +347,8 @@ export function createWave4(o = {}) {
       else if (x.k === 'land') { const q = land(op + ':' + x.mat, x.mat, x.n); got.push({ k: 'land', mat: x.mat, n: q.n, y: q.y }); }
       else if (x.k === 'later') { n.later.push({ op, mat: x.mat, n: x.n, low: x.low, at: n.works + 1 }); got.push({ k: 'later', mat: x.mat, n: x.n, low: x.low }); }
       else if (x.k === 'delay' && w3) { const sh = w3.n.ships.find((q) => q.op === n.ev.ship && !q.in) || w3.n.ships.find((q) => !q.in); if (sh) { sh.t += x.min * MIN; sh.waited = (sh.waited | 0) + x.min; } got.push({ k: 'delay', min: x.min }); }
+      else if (x.k === 'split' && w3) { const sh = w3.n.ships.find((q) => q.op === n.ev.ship && !q.in) || w3.n.ships.find((q) => !q.in); const k = sh ? Math.min(x.n, Math.max(0, sh.n - 1)) : 0;
+        if (sh && k) { sh.n -= k; n.later.push({ op: op + ':split', mat: x.mat, n: k, low: k, at: n.works + 1 }); } got.push({ k: 'split', n: k }); }
       else if (x.k === 'bet') { n.bets.push({ op, mat: x.mat, n: x.n, at: n.works + 1 }); got.push({ k: 'bet', n: x.n }); }
       else if (x.k === 'look') { const [kk, v] = String(x.id).split(':'); n.looks[kk] = v; got.push({ k: 'look', kind: kk, v }); }
     }
@@ -319,7 +356,9 @@ export function createWave4(o = {}) {
     log(n, `${E.from}: ${A.n}`);
     return { ok: true, got, E, A };
   }
-  function dismiss() { const n = N(); if (!n || !n.ev) return false; n.ev = null; return true; }
+  /** round 1 fix: an offer I never answered comes back once, as the next in the rotation (no fine) */
+  function comeBack(n) { const E = SEA_EVENTS.findIndex((e) => e.id === n.ev.id); if (E >= 0 && !n.ev.back) { n.evI = E; n.backId = n.ev.id; } }
+  function dismiss() { const n = N(); if (!n || !n.ev) return false; comeBack(n); n.ev = null; return true; }
 
   /* ───────── additions to the bill (§3.6) ───────── */
   function addTotal(mat) { const n = N(); return n ? n.adds.filter((a) => a.on && a.mat === mat).reduce((s, a) => s + a.n, 0) : 0; }
@@ -341,6 +380,6 @@ export function createWave4(o = {}) {
   /** the bill's version: 1 = the original; every approved change adds one */
   function version() { const n = N(); return 1 + (n ? n.adds.length + n.adds.filter((a) => !a.on).length : 0); }
 
-  return { get n() { return N(); }, open, opening, status, free, room, land, drain, gate, order, burn, ropeDone, atJaffa, yafoDone, arm, recTick, workEnd, onLanded,
+  return { get n() { return N(); }, open, opening, status, free, room, land, drain, gate, order, burn, ropeDone, atJaffa, yafoDone, arm, recTick, recNext, workEnd, onLanded,
     due, arrive, current, reqWhy, answer, dismiss, addTotal, propose, withdraw, version, wayOf };
 }

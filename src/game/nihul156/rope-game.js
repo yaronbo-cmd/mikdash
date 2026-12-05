@@ -34,6 +34,12 @@ function model({ level = 0 } = {}) {
       if (this.hold) return;
       const [lo, hi] = this.band();
       if (this.rate > 0.04) {
+        /* round 1 fix (rule 67): a different feel for too tight and too loose — on entering the zone (not every frame) */
+        const z = this.rate > hi ? 'hi' : this.rate < lo ? 'lo' : 'ok'; this.zT = (this.zT || 0) + dt;
+        if (z !== this.zone) { if (this.zone && this.zT > 0.5) { if (z === 'hi') this.fx.push({ sfx: 'creak', haptic: [45, 25, 45], pop: { t: '🔴 מתוח מדי!', x: 0.5, y: 0.24, kind: 'bad' } });
+          else if (z === 'lo') this.fx.push({ sfx: 'tap', haptic: [8], pop: { t: '🔵 רפוי מדי!', x: 0.5, y: 0.24, kind: 'bad' } });
+          else this.fx.push({ sfx: 'pop', haptic: [6], pop: { t: '✓ בדיוק', x: 0.5, y: 0.24, kind: 'good' } }); }
+          this.zone = z; this.zT = 0; }
         this.tot += dt; const ok = this.rate >= lo && this.rate <= hi; if (ok) this.inB += dt;
         this.twist += this.rate * dt * 6;
         this.len = clamp(this.len + grow * dt * (ok ? 1.25 : this.rate > hi ? 0.5 : 0.7), 0, need);
@@ -71,8 +77,10 @@ function draw(g, M, W, H) {
   // the strands: three helices from the hooks to the walker's top
   const [lo, hi] = M.band(), ok = M.rate >= lo && M.rate <= hi, slack = M.rate < lo ? (lo - M.rate) * 60 : 0;
   const cols = ['#C9A063', '#B48A4E', '#D8B678'];
+  const zc = M.rate > hi ? 'rgba(220,40,30,' : M.rate < lo && M.rate > 0.04 ? 'rgba(40,110,220,' : null;   // (round 1: red = tight, blue = loose)
+  if (zc) { const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, zc + '0)'); vg.addColorStop(1, zc + (0.28 + 0.1 * Math.sin(M.t * 10)) + ')'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
   for (let s = 0; s < 3; s++) {
-    g.strokeStyle = cols[s]; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath();
+    g.strokeStyle = M.rate > hi ? ['#D2553A', '#B8442E', '#E0705A'][s] : cols[s]; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath();
     const x0 = cx - cr * 0.2, x1 = wx + 12;
     for (let k = 0; k <= 60; k++) { const u = k / 60, x = x0 + (x1 - x0) * u, ph = M.twist * 2 + s * 2.094 + u * (8 + M.twist * 0.6);
       const sag = Math.sin(u * Math.PI) * (6 + slack); const y = cy + Math.sin(ph) * (5 - M.kinks * 0) + sag + (M.kinkT > 0.3 ? Math.sin(u * 40 + M.t * 30) * 3 : 0); if (k) g.lineTo(x, y); else g.moveTo(x, y); }
@@ -91,8 +99,8 @@ function draw(g, M, W, H) {
   g.fillStyle = 'rgba(28,20,10,.65)'; g.fillRect(gx - 4, gy - 4, gw + 8, gh + 8);
   g.fillStyle = '#5E7FA8'; g.fillRect(gx, gy, gw * (lo / 1.6), gh); g.fillStyle = '#FFD66E'; g.fillRect(gx + gw * (lo / 1.6), gy, gw * ((hi - lo) / 1.6), gh); g.fillStyle = '#D9604A'; g.fillRect(gx + gw * (hi / 1.6), gy, gw * (1 - hi / 1.6), gh);
   const mx = gx + gw * clamp(M.rate / 1.6); g.fillStyle = '#fff'; g.fillRect(mx - 3, gy - 6, 6, gh + 12); g.strokeStyle = '#1B1340'; g.strokeRect(mx - 3, gy - 6, 6, gh + 12);
-  g.fillStyle = '#2A1A06'; g.font = `800 ${Math.round(H * 0.032)}px Heebo, system-ui`; g.textAlign = 'center'; g.direction = 'rtl';
-  g.fillText(ok ? 'בדיוק! שמור על הקצב' : M.rate > hi ? 'לאט יותר' : 'מהר יותר', gx + gw / 2, gy + gh + H * 0.05);
+  g.fillStyle = ok ? '#2A6A1A' : M.rate > hi ? '#B0200E' : '#1A4FA8'; g.font = `900 ${Math.round(H * 0.04)}px Heebo, system-ui`; g.textAlign = 'center'; g.direction = 'rtl';
+  g.fillText(ok ? '✓ בדיוק! שמור על הקצב' : M.rate > hi ? '🔴 מתוח מדי: לאט יותר' : '🔵 רפוי: מהר יותר', gx + gw / 2, gy + gh + H * 0.055);
   // the length bar
   g.fillStyle = 'rgba(28,20,10,.65)'; g.fillRect(W * 0.08, H * 0.9, W * 0.84, H * 0.035); g.fillStyle = '#7BD36A'; g.fillRect(W * 0.08, H * 0.9, W * 0.84 * M.len, H * 0.035);
   g.fillStyle = '#FFF6DA'; g.font = `800 ${Math.round(H * 0.026)}px Heebo`; g.fillText(`אורך החבל ${Math.round(M.len * 100)}%${M.kinks ? ` · סלסולים ${M.kinks}` : ''}`, W * 0.5, H * 0.926);

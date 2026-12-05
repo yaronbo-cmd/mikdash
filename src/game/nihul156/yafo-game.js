@@ -4,7 +4,9 @@
  * oval with rings) is no worm: keep it. The old rule of the wood: "שכל עץ שנמצא בו תולעת פסול" (Middot 2:5, of the altar's wood); for
  * the building beams the inspection is המחשה in its spirit.
  * Levels (0–2): L1 6 beams, slow, big holes · L2 8, faster, smaller holes, a knot · L3 10, faster, one tiny hole, knots, two at once.
- * q = .85 right calls + .15 a clean run. The autopilot taps the wormy beam mid-ramp. Deterministic by ctx.rng. */
+ * Round 1 fix (rule 67): the stars are said plainly: no mistake = ★★★, one mistake = ★★, more = ★ (q mapped to the frame's floor).
+ * L3: the upper ramp rolls slower than the lower one (two speeds = split attention). Holes have a light halo + a worm, never overlap.
+ * (old: q = .85 right calls + .15 a clean run.) The autopilot taps the wormy beam mid-ramp. Deterministic by ctx.rng. */
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const FACT = { he: 'בלשכת דיר העצים בדקו כהנים כל עץ: "שכל עץ שנמצא בו תולעת פסול מעל גבי המזבח" (משנה מידות ב, ה). הקורות לבניין הובאו "מִן־הַלְּבָנוֹן אֶל־יָם יָפוֹא" (עזרא ג, ז).', src: 'משנה מידות ב, ה; עזרא ג, ז' };
 const ROW = [0.6, 0.4];   // the ramp's rows (screen y of each beam's middle)
@@ -18,7 +20,8 @@ function model({ level = 0, rng = Math.random } = {}) {
     const worm = (i === 1 || i === count - 2 || (rng() < 0.34 && i > 2)) && wormN < Math.ceil(count * 0.45);
     if (worm) wormN++;
     const holes = []; const hn = worm ? [4, 3, 1][L] + (rng() < 0.5 ? 1 : 0) : 0;
-    for (let k = 0; k < hn; k++) holes.push({ u: 0.12 + rng() * 0.76, v: 0.2 + rng() * 0.6, r: [0.15, 0.105, 0.08][L] * (0.8 + rng() * 0.4) });
+    for (let k = 0, tries = 0; k < hn && tries < 40; tries++) { const h = { u: 0.12 + rng() * 0.66, v: 0.25 + rng() * 0.5, r: [0.15, 0.105, 0.08][L] * (0.85 + rng() * 0.3) };
+      if (holes.some((q) => Math.hypot((q.u - h.u) * 2, q.v - h.v) < 0.34)) continue; holes.push(h); k++; }   // (round 1: spaced, never a blob)
     const knots = []; const kn = L >= 1 && !worm ? (rng() < 0.6 ? 1 : 0) + (L === 2 && rng() < 0.5 ? 1 : 0) : L === 2 && worm && rng() < 0.4 ? 1 : 0;
     for (let k = 0; k < kn; k++) knots.push({ u: 0.15 + rng() * 0.7, v: 0.3 + rng() * 0.4 });
     const row = L === 2 && i % 3 === 2 ? 1 : 0;
@@ -46,7 +49,7 @@ function model({ level = 0, rng = Math.random } = {}) {
       for (const b of beams) {
         if (b.gone) continue;
         if (b.rej) { b.out += dt * 1.8; if (b.out > 1) b.gone = true; continue; }
-        b.x += speed * dt; live++;
+        b.x += speed * (L === 2 && b.row === 1 ? 0.72 : 1) * dt; live++;
         if (b.x > 1.02) {
           b.gone = true; b.call = 'pass';
           if (!b.worm) { this.right++; this.streak++; this.best = Math.max(this.best, this.streak); this.fx.push({ sfx: 'pop', pop: { t: 'קורה טובה ✓', x: 0.88, y: ROW[b.row] - 0.14, kind: 'good' } }); }
@@ -62,7 +65,9 @@ function model({ level = 0, rng = Math.random } = {}) {
     auto() { const b = this.next(); return b && b.x > 0.3 ? { x: b.x + 0.15, y: ROW[b.row], p: 'tap' } : null; },
     result() {
       const tot = Math.max(1, beams.length);
-      const quality = clamp((0.85 * this.right) / tot + 0.15 * (this.wrong ? 0 : 1)) * (this.crew ? 0.4 : 1);
+      /* round 1: ✗0 = ★★★ · ✗1 = ★★ · ✗2+ = ★ (the frame's floor: q ≥ .9 ★★★, ≥ .7 ★★) */
+      const base = this.wrong === 0 ? 0.92 + 0.08 * (this.right / tot) : this.wrong === 1 ? 0.8 : Math.max(0.3, 0.62 - 0.08 * (this.wrong - 2));
+      const quality = clamp(base) * (this.crew ? 0.4 : 1);
       return { quality, perfect: !this.wrong && this.right === tot, score: Math.round(quality * 300), right: this.right, wrong: this.wrong, beams: tot, worms: wormN };
     },
   };
@@ -95,7 +100,10 @@ function draw(g, M, W, H) {
     g.strokeStyle = 'rgba(60,30,10,.35)'; g.lineWidth = 1.2; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(bx + bh * 0.4, by + (bh * k) / 5); for (let x = bx + bh * 0.4; x < bx + bw - bh * 0.4; x += 14) g.lineTo(x, by + (bh * k) / 5 + Math.sin(x * 0.05 + k + b.i) * 1.5); g.stroke(); }
     g.fillStyle = '#C98A5A'; g.beginPath(); g.ellipse(bx + bw - bh * 0.3, cy, bh * 0.28, bh * 0.48, 0, 0, 6.2832); g.fill(); g.strokeStyle = '#8A5A30'; g.beginPath(); g.ellipse(bx + bw - bh * 0.3, cy, bh * 0.14, bh * 0.25, 0, 0, 6.2832); g.stroke();
     for (const k of b.knots) { const kx = bx + bw * k.u, ky = by + bh * k.v; g.fillStyle = '#6E3E1C'; g.beginPath(); g.ellipse(kx, ky, bh * 0.16, bh * 0.1, 0, 0, 6.2832); g.fill(); g.strokeStyle = 'rgba(110,62,28,.7)'; g.beginPath(); g.ellipse(kx, ky, bh * 0.26, bh * 0.17, 0, 0, 6.2832); g.stroke(); }
-    for (const h of b.holes) { const hx = bx + bw * h.u, hy = by + bh * h.v, r = Math.max(1.6, bh * h.r); g.fillStyle = '#1A0E05'; g.beginPath(); g.arc(hx, hy, r, 0, 6.2832); g.fill(); g.fillStyle = 'rgba(230,200,150,.6)'; g.beginPath(); g.arc(hx + r * 0.9, hy + r * 0.6, r * 0.45, 0, 6.2832); g.fill(); }
+    for (const h of b.holes) { const hx = bx + bw * h.u, hy = by + bh * h.v, r = Math.max(3, bh * h.r);   // (round 1: a pale halo of chewed wood + a dark rim + a worm)
+      g.fillStyle = 'rgba(245,225,180,.85)'; g.beginPath(); g.arc(hx, hy, r * 1.6, 0, 6.2832); g.fill();
+      g.fillStyle = '#120802'; g.beginPath(); g.arc(hx, hy, r, 0, 6.2832); g.fill(); g.strokeStyle = '#000'; g.lineWidth = Math.max(1.5, r * 0.25); g.stroke();
+      g.strokeStyle = '#F2EAD0'; g.lineWidth = Math.max(1.5, r * 0.32); g.lineCap = 'round'; g.beginPath(); const w = Math.sin(M.t * 6 + h.u * 9) * r * 0.25; g.moveTo(hx - r * 0.35, hy + w); g.quadraticCurveTo(hx, hy - r * 0.45 - w, hx + r * 0.4, hy); g.stroke(); g.lineCap = 'butt'; }
     g.restore();
   }
   g.fillStyle = 'rgba(28,20,10,.65)'; g.fillRect(W * 0.3, 6, W * 0.4, H * 0.06); g.fillStyle = '#FFF6DA'; g.font = `900 ${Math.round(H * 0.035)}px Heebo`; g.textAlign = 'center';
@@ -105,5 +113,5 @@ function draw(g, M, W, H) {
 export const yafo = {
   kind: 'yafo', topic: 'cedar', n: 'בדיקת הקורות ביפו', kicker: 'נמל יפו · הסבלים מחכים', step: 'craft', secs: [20, 40], fact: FACT, guide: 6, model, draw,
   hint: 'נגע בקורה עם חורי תולעת: היא נפסלת. קורה טובה (גם עם קשר בעץ) תן לה לעבור לסבלים',
-  howto: 'נגע בקורה המתולעת לפני שהיא מגיעה לסבלים. קשר כהה עם טבעות הוא לא תולעת',
+  howto: 'נגע בקורה עם חורים ותולעת לבנה לפני שהיא מגיעה לסבלים. קשר כהה עם טבעות הוא לא תולעת. בלי טעות = ★★★ · טעות אחת = ★★ · יותר = ★',
 };

@@ -283,7 +283,7 @@ function start(g) {
   let gateEl = null, gateT = 0;
   function gateCard(d) {
     if (playing || gateEl || performance.now() - gateT < 4000) return; gateT = performance.now();
-    const mat = d.mat, t = W4.status(mat); if (t.free >= (d.need | 0)) return;
+    const mat = d.mat, t = W4.status(mat); if (t.free + t.yard >= (d.need | 0)) return;
     const title = TITLE_M[d.key + ':' + d.k] || 'העבודה', L = localOf(mat), busy = W4.n.local.some((x) => x.mat === mat), fund = W3.status().fund;
     const sur = Math.max(0, (() => { try { return N154.stat().free; } catch (e) { return 0; } })() - keepStone());
     gateEl = document.createElement('div'); gateEl.className = 'n150-why n156-gate';
@@ -294,7 +294,7 @@ function start(g) {
          ${sur ? `<button class="w" data-g="burn">🔥 לשרוף ${Math.min(KILN_MAX, sur)} אבנים עודפות בכבשן · חינם<br><small style="font-size:12px">${Math.min(KILN_MAX, sur) * KILN_PER} סלי סיד, מגיע אחרי הפעולה הבאה שתשלים: גם ביקור במחצבה</small></button>` : ''}`;
     gateEl.innerHTML = `<div><h3>${MAT_ICO[mat]} חסר ${MAT_N[mat]} במחסן ההר</h3>
       <ul><li class="no first"><b>✗</b>${esc(title)} צריכה ${d.need} ${MAT_N[mat]} · במחסן: ${d.have}<small>${mat === 'sid' ? 'הסיד נשרף מאבן גיר בכבשן.' : 'החבלים נשזרים משלושה גדילים.'}</small></li>
-      <li class="info"><b>📦</b>יש לך עכשיו: ${t.free} במחסן${t.yard ? ` + ${t.yard} בחצר` : ''}${t.way ? ` + ${t.way} בדרך` : ''}<small>${t.way ? 'מה שבדרך מגיע אחרי הפעולה הבאה שתשלים: גם ביקור במחצבה. ' : ''}${t.yard ? 'מה שבחצר נכנס כשמתפנה מקום במחסן.' : ''}</small></li></ul>
+      <li class="info"><b>📦</b>במחסן ${t.free} · בחצר ${t.yard} · בדרך ${t.way}<small>מחסן וחצר משמשים לעבודה מיד. ${t.way ? 'מה שבדרך מגיע אחרי הפעולה הבאה שתשלים: גם ביקור במחצבה.' : ''}</small></li></ul>
       <div class="lbl">איך משיגים ${MAT_N[mat]}:</div>
       <div class="row" style="flex-wrap:wrap">${ways}${busy ? '' : `<button class="w" data-g="order">📜 להזמין מ${esc(L.n)}<br><small style="font-size:12px">${L.k} ${MAT_N[mat]} · ${L.price} 🏺 (בקופה ${fund}) · מגיע אחרי הפעולה הבאה שתשלים</small></button>`}</div>
       <div class="more">אפשר גם לבחור עבודה אחרת בשלב: לא כל עבודה צריכה ${MAT_N[mat]}.</div><div class="row"><button class="w" data-g="x">סגור</button></div></div>`;
@@ -324,7 +324,7 @@ function start(g) {
     try {
       const d = D(), pk = d && d.pack && d.pack.key, st = d && d.state && d.state(), id = st && st.mission, L = d && d.openList ? d.openList() : [];
       const m = (id && L.find((q) => q.id === id)) || null;
-      if (m) for (const mat of ['sid', 'chevel']) { const n = NEED_OF[mat][pk + ':' + m.k]; if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free >= n) continue;
+      if (m) for (const mat of ['sid', 'chevel']) { const n = NEED_OF[mat][pk + ':' + m.k]; if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free + t.yard >= n) continue;   /* round 2: the yard counts for work */
         chip.className = 'n156-chip m'; const kk = m.k; chipAct = mat === 'chevel' ? () => goRope(kk) : () => goQuarryKiln(kk);
         chip.innerHTML = `<i>${MAT_ICO[mat]}</i><span>${esc(TITLE_M[pk + ':' + m.k] || 'העבודה הקרובה')} צריכה ${n} ${MAT_N[mat]} · במחסן ${t.free}${t.way ? ` · בדרך ${t.way}` : ''}<small>${mat === 'chevel' ? '🪢 נגע כדי לשזור חבל בידיים (חינם) ולחזור לכאן' : '⛏ נגע כדי לחצוב אבן לכבשן (חינם) ולחזור לכאן'}</small></span>`;
         chip.style.display = ''; return; }

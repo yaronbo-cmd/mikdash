@@ -171,6 +171,10 @@ export function createWave4(o = {}) {
     if (n.held && n.held.id === m.id && s.n && s.n.store[n.held.mat].held[n.held.op]) return { ok: true, again: true };
     if (n.held) { s.store.release(n.held.op, n.held.mat); n.held = null; }
     const op = `g156:${key}:${m.id}:${now()}`;
+    /* round 2 fix (rule 67): the yard is MINE and usable for work even when the store is full — what the work lacks comes in from the
+     * yard now, over the cap for this work only (what is on its way is not usable until it lands) */
+    const yd = (n.yard && n.yard[mat]) | 0, lack0 = Math.max(0, need - free(mat));
+    if (lack0 > 0 && yd > 0) { const k = Math.min(lack0, yd); s.store.add(`yw156:${mat}:${now()}`, mat, k); n.yard[mat] = yd - k; }
     const r = s.store.reserve(op, mat, need);
     if (!r.ok) return { ok: false, mat, need, have: free(mat), lack: r.lack || need, key, k: m.k };
     n.held = { op, mat, n: need, id: m.id, key };

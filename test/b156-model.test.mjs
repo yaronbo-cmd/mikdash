@@ -142,3 +142,13 @@ test('round 1: an unanswered offer comes back once; the port event is certain (2
   W4.n.bets.push({ op: 'y', mat: 'erez', n: 1, at: W4.n.works + 1 }); W4.workEnd({ stars: 1 }); assert.equal(W4.n.ashore, 1);
   const e1 = N150.store.free('erez'); W4.workEnd({ stars: 2 }); W4.workEnd({ stars: 2 }); assert.equal(W4.n.ashore, 0); assert.equal(N150.store.free('erez'), e1 + 1);
 });
+
+test('round 2: the yard is usable for work even when the store is full; on its way is not', () => {
+  const { W4, N150 } = setup(); W4.opening();
+  const k = N150.store.free('sid'); const r0 = N150.store.reserve('eat', 'sid', k); assert.ok(r0.ok); N150.store.consume('eat', 'sid');
+  W4.n.yard = { sid: 2 };
+  const g = W4.gate({ k: 'malben', id: 'm1' }, 'h133'); assert.ok(g.ok, 'the yard covers the work'); assert.equal(W4.n.yard.sid, 0);
+  W4.workEnd({ stars: 2 });
+  W4.n.local.push({ op: 'w', id: 'sid', mat: 'sid', k: 3, price: 3, t: 0 });
+  const x = W4.gate({ k: 'malben', id: 'm2' }, 'h133'); assert.equal(x.ok, false, 'on its way is not usable yet');
+});

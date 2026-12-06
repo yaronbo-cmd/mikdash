@@ -15,7 +15,7 @@ import { DESHEN_ACT } from './act-deshen.js';
 import { MAARACHA_ACT } from './act-maaracha.js';
 import { OLAH_ACT } from './act-olah.js';
 import { initWorld, frameWorld, sync as syncWorld } from './world157.js';
-import { SB, FL, TOP } from './kit157.js';
+import { SB, FL, TOP, quiet } from './kit157.js';
 
 export const ENV = { test: false, lv: null, start: null, setTime: null, restoreTime: null };
 const NT = { t: 0, off: false };   // (the night re-asserted every 2 s while the shift plays; off in the finale's dawn)
@@ -151,6 +151,7 @@ export function makePack157(env = {}) {
     async finale(X, M) {
       const s = M.shift(); const res = (s && s.res) || {};
       try { syncWorld(X, M); } catch (e) { /* */ }
+      quiet(true, null, 0.35);   // the world's old altar fire + smoke were a white glare over the child's pyre
       const F = SB.finale;
       X.shot([SB.maaracha.x + 18, TOP + 10, SB.maaracha.z + 6], [SB.maaracha.x, TOP + 1, SB.maaracha.z], 1.2);
       X.line('האש עוברת בגזרים לפי המרווחים שבניתם', 0);
@@ -174,7 +175,7 @@ export function makePack157(env = {}) {
       const peek = !sum ? '' : sum.opened.includes('roles') ? 'נפתח: לוח התפקידים — השומר, התורם' : sum.opened.includes('memune') ? 'נפתח: תפקיד הממונה — כל התחנות במשמרת אחת' : sum.opened.length ? 'נפתחה רמה חדשה: ' + sum.opened.filter((q) => q.includes(':')).map((q) => TITLES[q.split(':')[0]] + ' ' + 'אבג'[(q.split(':')[1] | 0) - 1]).join(', ') : (M.st.learned | 0) < 2 ? 'מחר: משמרת הלימוד השנייה — התורם' : 'מחר: רוח מערבית על המזבח';
       X.line(peek, 3600);
       await beat(X, 2600);
-      try { ENV.restoreTime && ENV.restoreTime(); } catch (e) { /* */ } NT.off = false;
+      try { ENV.restoreTime && ENV.restoreTime(); } catch (e) { /* */ } NT.off = false; quiet(false);
       void FL; void STATIONS;
     },
     rest() {},

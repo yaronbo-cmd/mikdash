@@ -31,7 +31,7 @@ export function lambsFor(n) {
   return L[(n - 1) % L.length].map((q) => ({ ...q }));
 }
 /** the rings in the north (x, z) and the altar's north line (z ≤ NORTH_Z is north) — the act uses the address book's rings */
-export const RINGS = Object.freeze({ x: -40, z: -24, NORTH_Z: -17 });
+export const RINGS = Object.freeze({ x: -41, z: -33.5, NORTH_Z: -17 });   // (BOOK.sB.olah.rings)
 const angDist = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 export function makeOlah(o = {}) {

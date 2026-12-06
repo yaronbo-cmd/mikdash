@@ -130,7 +130,7 @@ test('olah card, the first ever: the ear demo, then a whole lamb; the whole card
   O.thumb('L', true, 10); O.thumb('R', true, 10); for (let i = 0; i < 20; i++) O.step(0.05);
   assert.equal(O.phase, 'north');
   assert.equal(O.lead(-40, 10), 'stop');
-  assert.equal(O.lead(-40, -22), 'north');
+  assert.equal(O.lead(-40, -25), 'north');
   assert.equal(O.mezrak(RINGS.x, RINGS.z + 0.3), 'ok');
   assert.equal(O.phase, 'blood'); O.bloodDone();
   for (let i = 0; i < OLAH.PARTS; i++) { O.scatter(i, 0.6); O.scatter(i, 0.6); }

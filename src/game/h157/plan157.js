@@ -105,7 +105,7 @@ export function createH157(save, env = {}) {
         delete s.mid[k];
         if (k === 'siyur' && out.leaf) s.link.leaf = 1;
         if (k === 'deshen') s.link.ember = out.clean ? 2 : out.ok ? 1 : 0;
-        if (k === 'maaracha') { s.link.air = out.air || 0; s.link.spots = out.spots || null; }
+        if (k === 'maaracha') { s.link.air = out.air || 0; s.link.spots = out.spots || null; s.link.pyre = out.pyre || null; }
         if (s.seq[s.i] === k) s.i++;
       }
       st.last = { id: m.id, k, stars, up };
@@ -125,6 +125,8 @@ export function createH157(save, env = {}) {
       st.lastShift = sum; st.shift = null; st.cur = null;
       return sum;
     },
+    streak(n) { if (n > (st.streak | 0)) st.streak = n; return st.streak | 0; },
+    flaw() { return 0; },
     autoTo(want) {   // (a work's own page: the shift that holds it, at that level)
       const off = PLAN.find((m) => want(m)); if (!off) return null;
       st.link = 1; st.intro = 1;

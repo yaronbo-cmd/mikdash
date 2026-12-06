@@ -1,0 +1,137 @@
+/* ── build 157 ── h157/act-kiyor.js — station 4 "קידוש ידיים ורגליים" in the world (rules: m-kiyor.js; detail round 2 §ג).
+ * Zevachim 19b / Tamid 1:4: "מניח ידו הימנית על גבי רגלו הימנית, וידו השמאלית על גבי רגלו השמאלית, ומקדש".
+ *  · WHAT IS SEEN: the kiyor the child built in stage 12 (first use: the gold flash "הכיור שבנית"), lit by the torch on its stand; the
+ *    camera fixed, a little high so the thumbs never hide the feet. Two hands (drawn 72 dp above each thumb) and the two feet's gold rings.
+ *  · BOTH THUMBS: each thumb drags its hand onto its foot (left = left); within 48 dp it LOCKS (click + short buzz) and stays locked.
+ *    Both locked and both thumbs down → the kohen bends by himself, the water runs 1.2 s; lifting a thumb mid-wash = a splash (light).
+ *  · LEVEL B: first the mukhni (Yoma 37a: the wheel that raises the kiyor from the well): the right thumb turns the wheel, each 45° a
+ *    tick; too fast = the water sloshes over (light damage); the left thumb holds the brake, or it sinks back slowly.
+ *  · LEVEL C: first the spigot: the water's level is read on the kiyor itself (the 12 spigots round it), the child taps the highest one
+ *    under the water (a full stream); a lower one runs strong but the next kohen will lack (20); a dry one gives nothing. */
+import { makeKiyor, KIY, SPIGOTS } from './m-kiyor.js';
+import { act3d, DP } from '../h139/act3d.js';
+import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, LIFT } from './kit157.js';
+import { TITLES } from './plan157.js';
+
+export const KIYOR_ACT = {
+  icon: '💧', title: TITLES.kiyor,
+  walkLine: () => `${TITLES.kiyor} · לכו אל הכיור`,
+  stand() { const s = SB.kiyor.stand; return { x: s.x, z: s.z, face: [SB.kiyor.x, SB.kiyor.z] }; },
+  prepare() {},
+  make(m, X) {
+    const lv = m.lv | 0 || 1;
+    const K = makeKiyor({ lv, n: visitN(X, m) });
+    { const d = midGet({ X }, 'kiyor'); if (d) K.restore(d); }
+    let kohen = null, torch = null, stream = null, bowl = null, ev = 0, wheelA = 0, crankF = null;
+    const hand = { L: null, R: null };
+    const feet = (A) => { const s = SB.kiyor.stand; const y = FL + 0.2; const l = A.scr(s.x - 0.2, y, s.z - 0.6), r = A.scr(s.x - 0.2, y, s.z + 0.6); return l.x < r.x ? { L: l, R: r } : { L: r, R: l }; };
+    const def = {
+      build(A) {
+        A.model = K;
+        const s = SB.kiyor.stand;
+        kohen = kohenMesh(A); kohen.position.set(s.x, FL, s.z); kohen.rotation.y = Math.atan2(SB.kiyor.x - s.x, SB.kiyor.z - s.z);
+        torch = torchMesh(A, { i: 80, dist: 20 }); torch.position.set(s.x + 2, FL, s.z - 2.5);
+        stream = new A.T.Mesh(new A.T.CylinderGeometry(0.12, 0.18, 3, 8), new A.T.MeshStandardMaterial({ color: '#9CD2F0', transparent: true, opacity: 0, emissive: '#2A5A7A', emissiveIntensity: 0.6 }));
+        stream.position.set(SB.kiyor.x + 2.2, FL + 2, SB.kiyor.z); A.G.add(stream);
+        bowl = A.cyl(2.2, 0.6, A.mat('#B8873A', { metalness: 0.6, roughness: 0.4 })); bowl.position.set(SB.kiyor.x, FL + (lv === 2 ? -3 : 3.2), SB.kiyor.z); bowl.visible = lv === 2;
+        A.stand = { x: s.x, z: s.z };
+        // "בנית את זה": the first use of the kiyor he built
+        try { const st = X.M.st; if (!st.firstUse.kiyor) { st.firstUse.kiyor = 1; setTimeout(() => { try { X.perfect('הכיור שבנית', { x: SB.kiyor.x, y: FL + 4, z: SB.kiyor.z }); } catch (e) { /* */ } }, 1200); } } catch (e) { /* */ }
+      },
+      cam() { return { eye: SB.kiyor.cam.eye, aim: SB.kiyor.cam.aim }; },
+      ready(A) {
+        A.hint = K.phase === 'lift' ? 'ימין: מסובבים את גלגל המוכני, לאט. שמאל: מחזיקים את הבלם' : K.phase === 'spigot' ? 'הסתכלו על גובה המים בכיור, והקישו על הדד הגבוה ביותר שמתחת למים' : 'שני האגודלים: כל יד אל הרגל שלה. כשהן ננעלות, מחזיקים';
+        try { X.polarUp(true); } catch (e) { /* */ }
+      },
+      claim(f, A) {
+        if (K.done) return null;
+        if (K.phase === 'lift') { if (f.x > A.W / 2) { crankF = f; f.data = { a: Math.atan2(f.y - wheelC(A).y, f.x - wheelC(A).x) }; return 'crank'; } K.hold(true); return 'brake'; }
+        if (K.phase === 'spigot') { const i = spigotAt(f, A); if (i >= 0) { const r = K.chooseSpigot(i); A.snd(r === 'dry' ? 'ui' : 'splash'); if (r === 'dry') A.pop(f.x, f.y - 30, 'הדד יבש: המים נמוכים ממנו', '#DDE6FF'); } return null; }
+        const side = f.x < A.W / 2 ? 'L' : 'R';
+        if (A.has('hand' + side)) return null;
+        hand[side] = { x: f.x, y: f.y - LIFT };
+        K.thumb(side, true);
+        return 'hand' + side;
+      },
+      move(f, A) {
+        if (f.role === 'crank') { const c = wheelC(A), a = Math.atan2(f.y - c.y, f.x - c.x); let da = a - f.data.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; f.data.a = a; f.data.da = (f.data.da || 0) + da; return; }
+        if (f.role === 'handL' || f.role === 'handR') {
+          const side = f.role.slice(-1), H = K.hands[side];
+          if (H.locked) return;
+          hand[side] = { x: f.x, y: f.y - LIFT };
+          const ft = feet(A)[side], d = Math.hypot(hand[side].x - ft.x, hand[side].y - ft.y);
+          if (d <= KIY.LOCK) { K.place(side, d); hand[side] = { x: ft.x, y: ft.y }; A.snd('tap'); A.buzz(12); }
+        }
+      },
+      up(f, A) {
+        if (f.role === 'brake') K.hold(false);
+        if (f.role === 'crank') crankF = null;
+        if (f.role === 'handL' || f.role === 'handR') {
+          const side = f.role.slice(-1), H = K.hands[side];
+          if (!H.locked) { const ft = feet(A)[side], d = Math.hypot(f.x - ft.x, f.y - LIFT - ft.y); K.place(side, d); if (!K.hands[side].locked) { hand[side] = null; A.pop(f.x, f.y - 90, 'היד לא על הרגל: עוד פעם', '#DDE6FF'); } }
+          K.thumb(side, false);
+        }
+      },
+      frame(dt, A) {
+        if (crankF && crankF.data) { K.crank(crankF.data.da || 0, dt); wheelA += crankF.data.da || 0; crankF.data.da = 0; } else K.crank(0, dt);
+        K.step(dt);
+        if (bowl) { bowl.visible = K.lv === 2; bowl.position.y = FL - 3 + 6.2 * K.h; }
+        const washing = K.phase === 'wash';
+        stream.material.opacity = washing ? 0.75 : 0;
+        kohen.rotation.x = 0; kohen.children[0].rotation.x = -0.5 * K.bend; kohen.position.y = FL - 0.3 * K.bend;
+        flick(torch, A.t);
+        for (; ev < K.events.length; ev++) {
+          const e = K.events[ev];
+          if (e.k === 'tick') { A.snd('mukhni'); A.buzz(6); }
+          if (e.k === 'spill') { A.snd('splash'); try { X.dust(SB.kiyor.x, FL + 1, SB.kiyor.z, 10, 2); } catch (er) { /* */ } }
+          if (e.k === 'up') { A.hint = 'הכיור למעלה. עכשיו כל יד אל הרגל שלה'; A.snd('chime'); midSave(A, 'kiyor', K.snapshot()); }
+          if (e.k === 'spigot') { A.hint = e.r === 'full' ? 'זרם מלא, והמים נשארים לבאים אחריכם. עכשיו הידיים' : 'זרם חזק, אבל הבא אחריכם יחסר. עכשיו הידיים'; midSave(A, 'kiyor', K.snapshot()); }
+          if (e.k === 'lock') A.pop(feet(A)[e.side].x, feet(A)[e.side].y - 30, 'ננעל ✓', '#FFE9A0');
+          if (e.k === 'bend') A.hint = 'מחזיקים… הכהן מתכופף';
+          if (e.k === 'wash') { A.snd('splash'); A.hint = 'המים זורמים. לא להרים אגודל'; }
+          if (e.k === 'splash') A.pop(A.W / 2, A.H / 2, 'התיז! מחזירים את היד ורוחצים שוב', '#DDE6FF');
+          if (e.k === 'washed' && e.gold) { try { X.sparks(SB.kiyor.stand.x, FL + 1, SB.kiyor.stand.z, 16); } catch (er) { /* */ } }
+          if (e.k === 'done') { const r = K.result(); finishAct(A, r, r.out, 'ידיים ורגליים קדושות'); }
+        }
+        A.drain(K, () => A.at());
+      },
+      draw(g, A) {
+        const F = feet(A);
+        if (K.phase === 'hands' || K.phase === 'bend' || K.phase === 'wash' || K.phase === 'rewash') {
+          for (const s of ['L', 'R']) {
+            const locked = K.hands[s].locked;
+            A.disc(F[s].x, F[s].y, KIY.LOCK, locked ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.12)', locked ? '#FFD24A' : 'rgba(255,233,160,.8)', 3);
+            A.text(s === 'L' ? 'רגל שמאל' : 'רגל ימין', F[s].x, F[s].y + KIY.LOCK + 14, { px: 13 });
+            const h = hand[s]; if (h) A.text(s === 'L' ? '🤚' : '✋', h.x, h.y, { px: 40, stroke: false });
+            else if (!locked) { const c = s === 'L' ? A.left() : A.right(); A.text(s === 'L' ? '🤚' : '✋', c.x, c.y, { px: 40, stroke: false }); A.hand(c.x, c.y); }
+          }
+          if (K.phase === 'wash') { const need = K.stream === 'strong' ? KIY.WASH : KIY.WASH_WEAK; A.rr(A.W / 2 - 80, 180, 160 * Math.min(1, K.wash / need), 8, 4, '#9CD2F0'); }
+        }
+        if (K.phase === 'lift') {
+          const c = wheelC(A); A.disc(c.x, c.y, 56, 'rgba(30,20,10,.55)', '#C9A86A', 6);
+          for (let i = 0; i < 8; i++) { const a = wheelA + i * Math.PI / 4; A.seg({ x: c.x, y: c.y }, { x: c.x + Math.cos(a) * 56, y: c.y + Math.sin(a) * 56 }, '#C9A86A', 4); }
+          A.text('גלגל המוכני ↻', c.x, c.y + 78, { px: 13 });
+          const L = A.left(); A.button(L.x, L.y, 40, '✋', { label: 'בלם', fill: A.has('brake') ? 'rgba(192,138,26,.8)' : undefined });
+          if (K.slosh > 0.5) A.text('המים מתנדנדים… לאט!', A.W / 2, 190, { px: 16, c: '#FFD0A0' });
+        }
+        if (K.phase === 'spigot') drawSpigots(A);
+      },
+      at() { return { x: SB.kiyor.x, y: FL + 3, z: SB.kiyor.z }; },
+      dbg() { return { phase: K.phase, h: +K.h.toFixed(2), locked: [K.hands.L.locked, K.hands.R.locked], pts: K.pts, done: K.done, water: K.water, best: K.bestSpigot() }; },
+    };
+    const wheelC = (A) => ({ x: A.W - 130, y: A.H - 150 });
+    // the kiyor's 12 spigots round its rim, drawn as the kiyor seen from the side (its own water inside it: no floating gauge)
+    function spigotXY(A, i) { const cx = A.W * 0.5, top = 200, h = A.H - 330; const side = i % 2 ? 1 : -1; return { x: cx + side * 70, y: top + (1 - SPIGOTS[i]) * h }; }
+    function spigotAt(f, A) { for (let i = 0; i < SPIGOTS.length; i++) { const p = spigotXY(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 30) return i; } return -1; }
+    function drawSpigots(A) {
+      const cx = A.W * 0.5, top = 200, h = A.H - 330;
+      A.rr(cx - 60, top - 10, 120, h + 20, 18, 'rgba(184,135,58,.85)', '#FFE9A0', 3);
+      const wy = top + (1 - K.water) * h; A.rr(cx - 54, wy, 108, top + h - wy + 6, 10, 'rgba(110,170,220,.75)');
+      for (let i = 0; i < SPIGOTS.length; i++) { const p = spigotXY(A, i); A.disc(p.x, p.y, 14, '#8A5A1A', '#FFE9A0', 2); A.text('◉', p.x, p.y, { px: 12, stroke: false, c: '#FFE9A0' }); }
+    }
+    const act = act3d(m, X, def);
+    act.bot = () => ({ K, feet: () => null });
+    return act;
+  },
+};
+void DP;

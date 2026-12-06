@@ -120,7 +120,7 @@ export function makeMaaracha(o = {}) {
     const share = M.max ? M.pts / M.max : 1;
     const stars = share >= 0.8 && M.pasul <= (lv === 1 ? 0 : 1) ? 3 : share >= 0.5 ? 2 : 1;
     const air = M.air();
-    return { stars, share, pts: M.pts, perfect: M.max > 0 && M.pts >= M.max && !M.pasul && !M.slid, dmg: { light: 0, medium: 0 }, out: { air: air.share, spots: M.spots(), logs: [...M.layers[0], ...M.layers[1]].length } };
+    return { stars, share, pts: M.pts, perfect: M.max > 0 && M.pts >= M.max && !M.pasul && !M.slid, dmg: { light: 0, medium: 0 }, out: { air: air.share, spots: M.spots(), logs: [...M.layers[0], ...M.layers[1]].length, pyre: M.layers.map((L) => L.map((q) => ({ x: q.x, w: q.w }))) } };
   };
   // the save point: after every settled log
   M.snapshot = () => ({ layers: M.layers.map((L) => L.map((q) => ({ ...q }))), pile: M.pile.map((q) => ({ ...q })), pts: M.pts, best: { ...M.best }, pasul: M.pasul, slid: M.slid, windDone: M.windDone });

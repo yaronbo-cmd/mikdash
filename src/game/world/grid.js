@@ -119,6 +119,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -2150,5 +2151,40 @@ function s15(S14) {
 }
 // ── /h138 ──
 // ── /h137 ──
+
+// ── b157 ── Phase B, wave 1 (build 157): the shift's places at night. From the stages' known places (rule 65: every place here before
+// code): בית המוקד and its wicket (s04 w4), the kiyor (places.js KIYOR, −63.5, 20), the altar (centre −38, −3.5, top 25; its corners
+// x −51.5 … −24.5, z −17 … 10), the kevesh (x −46 … −30, z 42.5 → 10.5), the slaughter rings north of the altar (temple.js: x −47 … −29,
+// z −29.5 … −49.5), Nikanor's gate (x ≈ 3). Floors: the Azarah 16.
+function sB() {
+  const FL = 16, TOP = 25;
+  return {
+    src: 'תמיד א, א–ד; ב, א–ד; ד, ג; זבחים ה, ד; מידות א, ט',
+    floor: FL, top: TOP,
+    moked: { x: -160, z: -70.5, wicket: { x: -157.5, z: -67.5 }, cam: { eye: [-148, 26, -52], aim: [-158, 18, -68] } },
+    // the patrol (§3.1): out of the wicket, east along the north side, round the altar, the kiyor, the kevesh, to Nikanor and the
+    // chavitin's chamber; the places on the way (within the torch's reach of the route)
+    route: [[-158, -60], [-110, -58], [-62, -36], [-42, -28], [-62, -20], [-62, 10], [-50, 40], [-38, 44], [-10, 30], [-2, 4], [5, 12]],
+    routeW: [[-158, -60], [-150, -50], [-120, 40], [-80, 52], [-50, 48], [-30, 46], [-10, 30]],
+    meet: { x: -10, z: 30 },
+    places: {
+      kelim: { x: -100, z: -64 }, shulchan2: { x: -70, z: -46 }, tables: { x: -56, z: -38 }, rings: { x: -44, z: -32 }, rings2: { x: -47, z: -40 },
+      pillar: { x: -58, z: -27, group: 'W' }, kiyor: { x: -63.5, z: 20 }, kiyorB: { x: -67, z: 24, group: 'W' }, kevesh: { x: -38, z: 38 },
+      keveshE: { x: -28, z: 40 }, nikanor: { x: 2, z: 0 }, chavitin: { x: 5, z: 12 },
+    },
+    kiyor: { x: -63.5, z: 20, stand: { x: -57, z: 20 }, cam: { eye: [-50, 24, 26], aim: [-63.5, 18.5, 20] } },
+    altar: { x: -38, z: -3.5, x0: -51.5, x1: -24.5, z0: -17, z1: 10 },
+    deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 25, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
+    maaracha: { x: -29.5, z: -3.5, stand: { x: -38, z: 12 }, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
+    olah: {
+      gate: { x: 2, z: 0, stand: { x: -6, z: 0 }, cam: { eye: [-14, 20, 4], aim: [-3, 17.5, 0] } },
+      rings: { x: -41, z: -33.5, north: -17, cam: { eye: [-30, 26, -16], aim: [-41, 16, -33.5] } },
+      salt: { x: -38, z: 34, cam: { eye: [-24, 27, 40], aim: [-38, 19.5, 34] } },
+      pyre: { x: -29.5, z: -3.5, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
+    },
+    finale: { eye: [40, 70, 90], aim: [-60, 20, 0] },
+  };
+}
+// ── /b157 ──
 
 export const BOOK = makeBook();

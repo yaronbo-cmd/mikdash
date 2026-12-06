@@ -105,7 +105,7 @@ export function createH157(save, env = {}) {
         delete s.mid[k];
         if (k === 'siyur' && out.leaf) s.link.leaf = 1;
         if (k === 'deshen') s.link.ember = out.clean ? 2 : out.ok ? 1 : 0;
-        if (k === 'maaracha') s.link.air = out.air || 0;
+        if (k === 'maaracha') { s.link.air = out.air || 0; s.link.spots = out.spots || null; }
         if (s.seq[s.i] === k) s.i++;
       }
       st.last = { id: m.id, k, stars, up };

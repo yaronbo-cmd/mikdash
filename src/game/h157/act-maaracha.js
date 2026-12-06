@@ -9,7 +9,7 @@
  *    gap. THE END: the helper lights it — the fire runs along the logs by their gaps. */
 import { makeMaaracha, MAR, WOODS } from './m-maaracha.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { SB, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT } from './kit157.js';
+import { SB, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const P = SB.maaracha;
@@ -38,6 +38,7 @@ export const MAARACHA_ACT = {
         fire = new A.T.PointLight('#FF8A3A', 0, 30, 1.6); fire.position.set(P.x, TOP + 3, P.z); A.G.add(fire);
         for (const L of [0, 1]) for (const q of M.layers[L]) addLog(A, q, L);
         A.stand = { x: P.x, z: P.z };
+        quiet(true, { x0: -60, x1: -10, z0: -25, z1: 30 }, 0);
       },
       cam() { return { eye: P.cam.eye, aim: P.cam.aim }; },
       ready(A) { A.hint = lv === 1 ? 'ימין: גוררים גזר מן הערימה אל קווי הזהב. קודם השכבה התחתונה, אחר כך הגשרים' : lv === 2 ? 'בחרו רק עצים כשרים. שמאל מסובב את הגזר. רווח — לא צפוף ולא רחב' : 'רוח מערבית הלילה: סגרו את המרווח שבצד המערב'; },
@@ -91,6 +92,7 @@ export const MAARACHA_ACT = {
         const [n0, n1] = M.need(); A.text(n0 > 0 ? `שכבה תחתונה: עוד ${n0}` : n1 > 0 ? `גשרים: עוד ${n1}` : 'המערכה סודרה', A.W / 2, 150, { px: 15 });
       },
       at() { return { x: P.x, y: TOP + 2, z: P.z }; },
+      dispose() { quiet(false); },
       dbg() { return { l0: M.layers[0].map((q) => +q.x.toFixed(2)), l1: M.layers[1].map((q) => +q.x.toFixed(2)), pile: M.pile.map((q) => q.w), air: M.air().share, pts: M.pts, done: M.done, pasul: M.pasul }; },
     };
     function addLog(A, q, L) {

@@ -12,7 +12,7 @@
 import { makeOlah, MUMIM, OLAH, RINGS } from './m-olah.js';
 import { MAR } from './m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
-import { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, cardN, midSave, midGet, finishAct, LIFT } from './kit157.js';
+import { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, cardN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const O = SB.olah, U = 0.55, P = SB.maaracha;
@@ -26,17 +26,18 @@ export const OLAH_ACT = {
     const C = makeOlah({ n: cardN(X), link });
     { const d = midGet({ X }, 'olah'); if (d) C.restore(d); }
     let owner = null, lamb = null, lamb2 = null, torch = null, screen = null, parts = [], ev = 0, drag = null, tor = null, phaseCam = '', blood = 0, demoT = 0, leaving = 0;
-    const lambAt = { x: O.gate.x - 3, z: O.gate.z + 1.2 };
+    const lambAt = { x: O.gate.x, z: O.gate.z + 1.2 };
     const def = {
       build(A) {
         A.model = C;
         owner = kohenMesh(A, { robe: '#8A6A4A' }); owner.position.set(lambAt.x + 1.5, FL, lambAt.z + 1.6); owner.rotation.y = -Math.PI / 2;
         lamb = lambMesh(A); lamb.position.set(lambAt.x, FL, lambAt.z); lamb.rotation.y = Math.PI;
         lamb2 = lambMesh(A); lamb2.position.set(lambAt.x + 3, FL, lambAt.z + 4); lamb2.visible = false;
-        torch = torchMesh(A, { i: 90, dist: 14 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1);
+        torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); screen.visible = false;
         for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#EDE6D6')); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; parts.push(b); }
         A.stand = { x: O.gate.stand.x, z: O.gate.stand.z };
+        quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);
         shapeLamb();
       },
       cam() { return { eye: O.gate.cam.eye, aim: O.gate.cam.aim }; },
@@ -115,6 +116,7 @@ export const OLAH_ACT = {
         if (C.phase === 'pyre') { for (const sp of C.spots) { const s = A.scr(P.x, TOP + 0.8, P.z + (sp.x - MAR.BED / 2) * U); A.text(sp.heat >= 0.9 ? '🔥' : sp.heat >= 0.5 ? '🕯' : '💨', s.x, s.y - 10 * sp.heat, { px: 18 + 14 * sp.heat, stroke: false }); } dragIcon(A, '⬜'); A.text(`חלקים על האש: ${C.placed.length} מתוך ${OLAH.PARTS}`, A.W / 2, 176, { px: 14 }); }
       },
       at() { return C.phase === 'pyre' || C.phase === 'end' ? { x: P.x, y: TOP + 2, z: P.z } : C.phase === 'salt' ? { x: O.salt.x, y: FL + 5, z: O.salt.z } : C.phase === 'north' || C.phase === 'mezrak' || C.phase === 'blood' ? { x: RINGS.x, y: FL + 2, z: RINGS.z } : { x: lambAt.x, y: FL + 2.5, z: lambAt.z }; },
+      dispose() { quiet(false); },
       dbg() { return { phase: C.phase, lamb: C.lamb, mum: C.cur() && C.cur().mum, yaw: +C.yaw.toFixed(2), seen: C.seen, pts: C.pts, max: C.max, stops: C.stops, salt: C.salt, placed: C.placed.length, done: C.done }; },
     };
     function btns(A) { return { tamim: { x: A.W / 2 - 70, y: A.H - 70 }, mum: { x: A.W / 2 + 70, y: A.H - 70 } }; }

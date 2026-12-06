@@ -2161,23 +2161,25 @@ function sB() {
   return {
     src: 'תמיד א, א–ד; ב, א–ד; ד, ג; זבחים ה, ד; מידות א, ט',
     floor: FL, top: TOP,
-    moked: { x: -160, z: -70.5, wicket: { x: -157.5, z: -67.5 }, cam: { eye: [-148, 26, -52], aim: [-158, 18, -68] } },
-    // the patrol (§3.1): out of the wicket, east along the north side, round the altar, the kiyor, the kevesh, to Nikanor and the
-    // chavitin's chamber; the places on the way (within the torch's reach of the route)
-    route: [[-158, -60], [-110, -58], [-62, -36], [-42, -28], [-62, -20], [-62, 10], [-50, 40], [-38, 44], [-10, 30], [-2, 4], [5, 12]],
-    routeW: [[-158, -60], [-150, -50], [-120, 40], [-80, 52], [-50, 48], [-30, 46], [-10, 30]],
-    meet: { x: -10, z: 30 },
+    // (the opening from outside the north wall: the moked's own hall is inside the solid rows of the north chambers in this world)
+    moked: { x: -160, z: -70.5, wicket: { x: -157.5, z: -67.5 }, cam: { eye: [-148, 32, -116], aim: [-157, 18, -74] } },
+    // the patrol (§3.1): from the north passage into the court, east along the north side, round the rings and the altar's east, the
+    // kevesh and the kiyor, to Nikanor and the chavitin's chamber. All on the court's floor (x ≥ −56 in this world: west of it the
+    // Ulam's block and the chambers stand solid); the places within the torch's reach of the route
+    route: [[-40, -72], [-8, -70], [-4, -48], [-28, -38], [-40, -26], [-20, -22], [-16, 0], [-16, 14], [-24, 46], [-48, 50], [-52, 34], [-48, 24], [-50, 46], [-24, 50], [-10, 30], [-6, 4], [-8, 16]],
+    routeW: [[-40, -72], [-8, -72], [-4, -48], [-6, 0], [-8, 16]],
+    meet: { x: -8, z: 16 },
     places: {
-      kelim: { x: -100, z: -64 }, shulchan2: { x: -70, z: -46 }, tables: { x: -56, z: -38 }, rings: { x: -44, z: -32 }, rings2: { x: -47, z: -40 },
-      pillar: { x: -58, z: -27, group: 'W' }, kiyor: { x: -63.5, z: 20 }, kiyorB: { x: -67, z: 24, group: 'W' }, kevesh: { x: -38, z: 38 },
-      keveshE: { x: -28, z: 40 }, nikanor: { x: 2, z: 0 }, chavitin: { x: 5, z: 12 },
+      kelim: { x: -24, z: -76, group: 'W' }, shulchan2: { x: -30, z: -46, group: 'W' }, tables: { x: -36, z: -44 }, rings: { x: -40, z: -33.5 }, rings2: { x: -42, z: -44 },
+      pillar: { x: -34, z: -24 }, kiyor: { x: -56, z: 22 }, kiyorB: { x: -54, z: 28 }, kevesh: { x: -38, z: 44 },
+      keveshE: { x: -26, z: 40 }, nikanor: { x: -6, z: 0, group: 'W' }, chavitin: { x: -8, z: 16, group: 'W' },
     },
-    kiyor: { x: -63.5, z: 20, stand: { x: -57, z: 20 }, cam: { eye: [-50, 24, 26], aim: [-63.5, 18.5, 20] } },
+    kiyor: { x: -63.5, z: 20, stand: { x: -57, z: 20 }, cam: { eye: [-41, 24, 31], aim: [-61, 19.5, 20] } },
     altar: { x: -38, z: -3.5, x0: -51.5, x1: -24.5, z0: -17, z1: 10 },
     deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 25, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
     maaracha: { x: -29.5, z: -3.5, stand: { x: -38, z: 12 }, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
     olah: {
-      gate: { x: 2, z: 0, stand: { x: -6, z: 0 }, cam: { eye: [-14, 20, 4], aim: [-3, 17.5, 0] } },
+      gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)
       rings: { x: -41, z: -33.5, north: -17, cam: { eye: [-30, 26, -16], aim: [-41, 16, -33.5] } },
       salt: { x: -38, z: 34, cam: { eye: [-24, 27, 40], aim: [-38, 19.5, 34] } },
       pyre: { x: -29.5, z: -3.5, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },

@@ -10,7 +10,7 @@
  *  · THE PLACE: RIGHT drags the pan (drawn 72 dp above the thumb) to the floor east of the kevesh and lets go (level A: a stone marks it). */
 import { makeDeshen, DSH } from './m-deshen.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { SB, FL, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT } from './kit157.js';
+import { SB, FL, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const H = SB.deshen.heap, PL = SB.deshen.place;
@@ -32,9 +32,10 @@ export const DESHEN_ACT = {
         for (let c = 0; c < DSH.COLS; c++) { const b = A.box(0.8, 0.5, 0.8, A.mat('#202020'), H.x, TOP + 0.25, colZ(c)); const ash = A.box(0.78, 0.2, 0.78, A.mat('#D8D2C8', { emissive: '#3A3530', emissiveIntensity: 0.4 }), H.x, TOP + 0.1, colZ(c)); cols.push({ b, ash }); }
         // level A's hint: the white stripe in a crack over the window
         const [a, b] = D.window(); const st = A.box(0.08, 0.04, (b - a + 1) * 0.9, A.mat('#FFFFFF', { emissive: '#FFFFFF', emissiveIntensity: 0.6 }), H.x - 0.45, TOP + 0.52, (colZ(a) + colZ(b)) / 2); st.visible = lv === 1; A.stripe = st;
-        kohen = kohenMesh(A); kohen.position.set(H.x + 4, TOP, H.z); kohen.rotation.y = -Math.PI / 2;
+        kohen = kohenMesh(A); kohen.position.set(H.x + 1, TOP, H.z + 6.5); kohen.rotation.y = Math.PI;   // (beside the heap, never between the camera and it)
         mark = A.box(1.2, 0.3, 1.2, A.mat('#BFB6A4'), PL.x, FL + 0.15, PL.z); mark.visible = lv === 1;
         A.stand = { x: H.x, z: H.z };
+        quiet(true, { x0: -60, x1: -10, z0: -25, z1: 50 }, 0.15);
         syncCols();
       },
       cam() { return { eye: SB.deshen.cam.eye, aim: SB.deshen.cam.aim }; },
@@ -110,7 +111,7 @@ export const DESHEN_ACT = {
       },
       at() { return D.phase === 'down' || D.phase === 'place' || D.phase === 'end' ? { x: PL.x, y: FL + 2, z: PL.z } : { x: H.x, y: TOP + 2, z: H.z }; },
       dbg() { return { phase: D.phase, win: D.window(), swipes: D.swipes, tilt: D.tilt, step: +D.step.toFixed(2), panTilt: +D.panTilt.toFixed(2), fallen: D.fallen, pts: D.pts, done: D.done }; },
-      dispose() { fallenMeshes = []; },
+      dispose() { fallenMeshes = []; quiet(false); },
     };
     function hintScoop() { return 'שמאל: מטים את המחתה. ימין: הקישו על האפר הלבן'; }
     function syncCols() {

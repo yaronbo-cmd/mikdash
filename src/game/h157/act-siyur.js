@@ -10,7 +10,7 @@
  *  · THE END (A, B): at the route's end the button "סיימנו: שלום, הכל שלום". */
 import { makeSiyur, SIY, PLACE_NAME } from './m-siyur.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, tag } from './kit157.js';
+import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, tag, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const THINGS = { ring: '#C0C6CF', clink: '#9C8A5A', smoke: '#8A8A8A', drip: '#4E9A3A', wood: '#A87A4A', creak: '#6B5A3A', glint: '#DCE6F0' };
@@ -29,8 +29,8 @@ export const SIYUR_ACT = {
     const def = {
       build(A) {
         A.model = M;
-        kE = kohenMesh(A); tE = torchMesh(A, { i: 70, dist: 18 });
-        if (lv === 3) { kW = kohenMesh(A); tW = torchMesh(A, { i: 70, dist: 18 }); }
+        kE = kohenMesh(A); tE = torchMesh(A, { i: 14, dist: 12 });
+        if (lv === 3) { kW = kohenMesh(A); tW = torchMesh(A, { i: 14, dist: 12 }); }
         // the torch's pool of light where the right thumb aims (a soft disc on the floor)
         light = new A.T.Mesh(new A.T.CircleGeometry(SIY.NEAR, 24), new A.T.MeshBasicMaterial({ color: '#FFD79A', transparent: true, opacity: 0, depthWrite: false })); light.rotation.x = -Math.PI / 2; A.G.add(light);
         for (const p of M.places) {
@@ -43,8 +43,9 @@ export const SIYUR_ACT = {
         }
         second = kohenMesh(A, { robe: '#E8E2D2' }); second.visible = false;
         A.stand = { x: SB.route[0][0], z: SB.route[0][1] };
+        quiet(true, { x0: -175, x1: 10, z0: -80, z1: 80 }, 0.6);
       },
-      cam() { const k = M.kohen(); return { eye: [k.x - 6, FL + 14, k.z - 14], aim: [k.x, FL + 1, k.z] }; },
+      cam() { const k = M.kohen(); return { eye: [k.x - 9, FL + 12, k.z + 9], aim: [k.x + 3, FL + 1, k.z] }; },
       ready(A) {
         A.hint = lv === 3 ? 'שמאל: הקבוצה המזרחית הולכת. ימין: הקבוצה המערבית. להגיע יחד למקום המפגש' : 'שמאל: גררו למעלה = הולכים. ימין: האבוקה מאירה. עוצרים את האור על כל מקום עד הניצוץ';
         try { X.line(M.finds.length ? `${TITLES.siyur}: משהו אחד לא שלום הלילה. מצאו אותו באור` : TITLES.siyur, 0); } catch (e) { /* */ }
@@ -77,7 +78,7 @@ export const SIYUR_ACT = {
         M.step(dt);
         // the figures
         const k = M.kohen(); kE.position.set(k.x, y0(A, k.x, k.z), k.z); kE.rotation.y = k.yaw;
-        tE.position.set(k.x + 0.5, kE.position.y + 1.2, k.z + 0.3); flick(tE, A.t);
+        tE.position.set(k.x + Math.cos(k.yaw) * 1.1, kE.position.y + 1.2, k.z - Math.sin(k.yaw) * 1.1); flick(tE, A.t);
         if (kW) { const w = M.kohenW(); kW.position.set(w.x, y0(A, w.x, w.z), w.z); kW.rotation.y = w.yaw; tW.position.set(w.x + 0.5, kW.position.y + 1.2, w.z + 0.3); flick(tW, A.t + 1); }
         // the light's pool
         if (M.aim) { light.position.set(M.aim.x, y0(A, M.aim.x, M.aim.z) + 0.07, M.aim.z); light.material.opacity = 0.22 + 0.05 * Math.sin(A.t * 9); } else light.material.opacity = 0;
@@ -87,9 +88,10 @@ export const SIYUR_ACT = {
         // the second kohen mends a finding in front of the child (3 s), then goes
         if (mend) { mend.t -= dt; second.visible = mend.t > 0; second.position.set(mend.x - 1.2, y0(A, mend.x, mend.z), mend.z - 1); if (mend.t <= 0) mend = null; }
         // the camera follows the kohen (at C: between the two groups)
+        // (behind him along the route, and to the court's middle side: the walls of the chambers never stand between)
         let cx = k.x, cz = k.z; if (kW) { const w = M.kohenW(); cx = (k.x + w.x) / 2; cz = (k.z + w.z) / 2; }
-        const far = kW ? 1.9 : 1;
-        try { X.track([cx - 6 * far, FL + 14 * far, cz - 14 * far], [cx, FL + 1, cz], 2.2); } catch (e) { /* */ }
+        const far = kW ? 1.9 : 1, dx = Math.sin(k.yaw), dz = Math.cos(k.yaw), side = cz < 0 ? 1 : -1;
+        try { X.track([cx - dx * 11 * far, FL + 8 * far, cz - dz * 11 * far + side * 3 * far], [cx + dx * 5, FL + 2.6, cz + dz * 5], 2.2); } catch (e) { /* */ }
         // the model's events
         for (; ev < M.events.length; ev++) {
           const e = M.events[ev];
@@ -115,6 +117,7 @@ export const SIYUR_ACT = {
         const nC = M.places.filter((p) => p.checked).length; A.text(`נבדקו ${nC} מתוך ${M.places.length} מקומות · נמצאו ${M.finds.filter((f) => f.found).length} מתוך ${M.finds.length}`, A.W / 2, 150, { px: 15 });
       },
       at() { const k = M.kohen(); return { x: k.x, y: FL + 3, z: k.z }; },
+      dispose() { quiet(false); },
       dbg() { return { s: +M.s.toFixed(1), len: +M.R.len.toFixed(1), checked: M.places.filter((p) => p.checked).length, of: M.places.length, found: M.finds.filter((f) => f.found).length, finds: M.finds.map((f) => ({ at: f.at, x: f.x, z: f.z, s: +f.s.toFixed(1), vis: f.vis })), pts: M.pts, done: M.done }; },
     };
     function aim(f, A) { const p = A.onPlane(f.x, f.y - 20, { x: 0, y: FL, z: 0 }); if (p) M.aimAt(p.x, p.z); }

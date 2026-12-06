@@ -323,6 +323,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── /h132 ──
   let { G, isNew } = S.load(store, keyOf(), now());
   let started = false, whole = false, dayOpen = '', tod = null;
+  let b157Hold = false;   // ── b157 ── (the shift holds its own time of day) ── /b157 ──
   let opening = false;                     // ── build7 ── the opening vision is on screen (the world shows the finished House)
   let H9 = null;   // ── h109 ── the director of stage 01 (h109/director.js): made at the Mount's start, owns the Mount while it is built ── /h109 ──
   let h9Quiet = false;   // ── h109 ── (stage 01 finished by its director: the old end-chain cards stay away)
@@ -947,6 +948,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     // options.fixedTime: a time-of-day key the host pinned (tests, screenshots); the world is not changed then
     let k = typeof opt.fixedTime === 'string' ? opt.fixedTime : h >= 5 && h < 9 ? 'dawn' : h >= 9 && h < 16 ? 'noon' : h >= 16 && h < 19 ? 'dusk' : 'night';
     if (k === 'night' && (G.ftue < 99 || (G.demo && typeof opt.fixedTime !== 'string'))) k = 'dusk';   // the first minutes, and the investor demo on the real clock, stay readable (dusk light, no rain); the real night comes after (a host-pinned time is kept)
+    if (b157Hold) return;   // ── b157 ── (the shift's night: the Temple's own hour, not the clock's) ── /b157 ──
     if (endHold) return;   // ── h129 ── (the stage's last picture keeps its morning under the frontier card) ── /h129 ──
     if (k === tod || whole || opening) return;   // (build7: the opening keeps its golden hour until its swap)
     tod = k;
@@ -4362,7 +4364,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     if (!JU && ui.root) juiceMake();
     try { if (H9 && H9.site !== 'mishmar' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'mishmar') return H9;
-    const pack = makePack157({ test: B157_TEST, start: B157_START, setTime: (k) => { try { W.setTimeOfDay(k); tod = k; } catch (e) { /* */ } }, restoreTime: () => { tod = null; syncTime(); } });
+    const pack = makePack157({ test: B157_TEST, start: B157_START, setTime: (k) => { try { b157Hold = true; W.setTimeOfDay(k); tod = k; } catch (e) { /* */ } }, restoreTime: () => { b157Hold = false; tod = null; syncTime(); } });
     H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => b157Done(), pack });
     return H9;

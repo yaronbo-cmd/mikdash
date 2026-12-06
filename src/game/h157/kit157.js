@@ -60,3 +60,10 @@ export function finishAct(A, r, out, word) {
 export function tag(A, p, y, s, c) { const q = A.scr(p.x, y, p.z); if (q.on === false) return; A.text(s, q.x, q.y, { px: 14, c: c || '#FFE9A0' }); }
 /** the fixed hand rule (§ח): a dragged thing drawn 72 dp above the finger */
 export const LIFT = 72;
+/** the world quiet for an act (rule: no idle figures; the altar's smoke column was a white wall over the altar's top at night): the
+ *  people in the act's rect out, the altar's smoke out and its old fire low (the child's own pyre burns instead); back at the act's end */
+export function quiet(on, rect, fire = 0.25) {
+  let L = null; try { L = globalThis.__T && globalThis.__T.life; } catch (e) { L = null; }
+  if (!L) return;
+  try { if (on) { if (L.setSmokeLevel) L.setSmokeLevel(0); if (L.setFireLevel) L.setFireLevel(fire); if (rect && L.clearField) L.clearField(rect); } else { if (L.setSmokeLevel) L.setSmokeLevel(1); if (L.setFireLevel) L.setFireLevel(1); if (L.clearField) L.clearField(null); } } catch (e) { /* */ }
+}

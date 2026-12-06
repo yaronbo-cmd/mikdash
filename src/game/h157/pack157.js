@@ -18,14 +18,15 @@ import { initWorld, frameWorld, sync as syncWorld } from './world157.js';
 import { SB, FL, TOP } from './kit157.js';
 
 export const ENV = { test: false, lv: null, start: null, setTime: null, restoreTime: null };
+const NT = { t: 0, off: false };   // (the night re-asserted every 2 s while the shift plays; off in the finale's dawn)
 export const ACTS = {
   siyur: SIYUR_ACT, kiyor: KIYOR_ACT, deshen: DESHEN_ACT, maaracha: MAARACHA_ACT, olah: OLAH_ACT,
   __init(X) { initWorld(X); },
-  __frame(dt, X) { frameWorld(dt, X); },
+  __frame(dt, X) { frameWorld(dt, X); NT.t -= dt; if (NT.t <= 0 && !NT.off) { NT.t = 2; night(); } },
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime('night'); } catch (e) { /* */ } };
+const night = () => { try { ENV.setTime && ENV.setTime('nightd'); } catch (e) { /* */ } };   // (main.js polish23: the Temple day's dark night — the moon a pale edge, the fire and the torches the lights)
 const near = (X, on) => { try { if (X.view && X.view.closeCam) X.view.closeCam(!!on, 'h157-film'); } catch (e) { /* */ } };
 function tapOr(X, ms) {
   return new Promise((res) => {
@@ -94,6 +95,7 @@ async function opening(X, M) {
     st.choice.role = role;
   }
   M.begin(role, 'regular', new Date().toISOString().slice(0, 10));
+  try { const r0 = SB.route[0], r1 = SB.route[1]; X.hero.setPos(r0[0] - 3, r0[1], Math.atan2(r1[0] - r0[0], r1[1] - r0[1])); } catch (e) { /* */ }
   await card(`<div style="font-size:15px;opacity:.85">המשמרת של היום</div>${roleLine(role)}<div style="margin-top:8px;font-size:14px;opacity:.85">${M.shift().helper.length ? 'עוזר ההר עושה את: ' + M.shift().helper.map((k) => TITLES[k]).join(', ') : 'כל העבודות שלכם'}</div>`, [{ label: 'יוצאים לעבודה', v: 1, gold: true }]);
   X.save();
 }
@@ -156,7 +158,7 @@ export function makePack157(env = {}) {
       X.shot(F.eye, F.aim, 3.2);
       X.line('"שלום, הכל שלום"', 0); try { X.play('bell'); } catch (e) { /* */ }
       await beat(X, 2600);
-      try { ENV.setTime && ENV.setTime('dawn'); } catch (e) { /* */ }
+      NT.off = true; try { ENV.setTime && ENV.setTime('dawn'); } catch (e) { /* */ }
       X.line('עלה ברקאי: השמיים מאירים במזרח', 0);
       await beat(X, 1800);
       // the fireworks: gold and tekhelet over the Temple, a buzz on each
@@ -172,7 +174,7 @@ export function makePack157(env = {}) {
       const peek = !sum ? '' : sum.opened.includes('roles') ? 'נפתח: לוח התפקידים — השומר, התורם' : sum.opened.includes('memune') ? 'נפתח: תפקיד הממונה — כל התחנות במשמרת אחת' : sum.opened.length ? 'נפתחה רמה חדשה: ' + sum.opened.filter((q) => q.includes(':')).map((q) => TITLES[q.split(':')[0]] + ' ' + 'אבג'[(q.split(':')[1] | 0) - 1]).join(', ') : (M.st.learned | 0) < 2 ? 'מחר: משמרת הלימוד השנייה — התורם' : 'מחר: רוח מערבית על המזבח';
       X.line(peek, 3600);
       await beat(X, 2600);
-      try { ENV.restoreTime && ENV.restoreTime(); } catch (e) { /* */ }
+      try { ENV.restoreTime && ENV.restoreTime(); } catch (e) { /* */ } NT.off = false;
       void FL; void STATIONS;
     },
     rest() {},

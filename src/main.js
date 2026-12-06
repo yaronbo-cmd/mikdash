@@ -49,6 +49,7 @@ import { mountMidrash } from './game/midrash/index.js';   // ── m147 ── 
 import { mountUlam } from './game/ulam/index.js';   // ── u142 ── (build 142) "אולם המשחקים": the hall's button, its #ulam / #otzar / #gazit / #chevel / #chafira links, the base's home slot ── /u142 ──
 import { mountNihul } from './game/nihul150/index.js';
 import { mountWave2 } from './game/nihul154/index.js';
+import { mountWave4 } from './game/nihul156/index.js';   // ── b156 ── (build 156) management wave 4: the Jaffa moment, recurring contracts, lime and rope, the sea messenger, additions to the bill ── /b156 ──
 import { mountWave3 } from './game/nihul155/index.js';   // ── b155 ── (build 155) management wave 3: the four icons, the orders scroll, suppliers, wax-sealed contracts, the shipments map, supply clocks, the merchant ── /b155 ──   // ── b154 ── (build 154) management wave 2: shift crews, the messenger, events ── /b154 ──   // ── b150 ── (build 150) the management layer: flags on the Mount, הצוות, דירוגים, כתב הכמויות, the weekly goal ── /b150 ──
 setFacts(FACTS);
 try { bootFact(document.getElementById('load')); } catch (e) { /* no loader (a test page) */ }
@@ -1014,6 +1015,7 @@ function startGame() {
   try { mountMidrash({ game: () => game }); } catch (e) { console.warn('[midrash] mount', e); }   // ── m147 ── ── /m147 ──
   try { mountNihul({ game: () => game }); } catch (e) { console.warn('[n150] mount', e); }
   try { mountWave2({ game: () => game }); } catch (e) { console.warn('[n154] mount', e); }
+  try { mountWave4({ game: () => game }); } catch (e) { console.warn('[n156] mount', e); }   // ── b156 ── ── /b156 ──
   try { mountWave3({ game: () => game }); } catch (e) { console.warn('[n155] mount', e); }   // ── b155 ── ── /b155 ──   // ── b154 ── ── /b154 ──   // ── b150 ── ── /b150 ──
 }
 

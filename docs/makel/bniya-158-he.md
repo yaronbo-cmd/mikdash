@@ -19,6 +19,6 @@
 - הקישור `#b158=maaracha22` נקרא כמערכה של גל 1: בביטוי maaracha2 לפני maaracha.
 
 ## פתוח
-- כלל 67: תדריך docs/brainstorm/build-158/01-brief-bikoret-he.md (+ /mnt/project-files/mikdash/brainstorm/build-158/), לשלוח לג'ימיני וג'יפיטי בכרום של ירון, לתקן חלקים מתחת ל־9.
+- כלל 67 עבר 7.12 ~08:10 UTC: Gemini 9.0–9.3, ChatGPT 9.1–9.4 (docs/brainstorm/build-158/02–04). נשאר: לחיצה של ירון על כרטיס הפרסום.
 - ענף העבודה claude/project-thread-2tnfug, PR טיוטה. build-158 נדחף רק אחרי לחיצה של ירון על כרטיס פרסום (דחיפת build-* מפרסמת).
 - מספר הבנייה הפנוי הבא: 159.

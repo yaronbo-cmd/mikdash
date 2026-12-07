@@ -94,7 +94,7 @@ export const MALBISH_ACT = stationAct({
     if (S.drag) A.text(S.drag.item ? `${GARB_NAME[S.drag.item]} ${SIZES[S.drag.s]}` : '🧺 בגד בלוי', S.drag.x, S.drag.y, { px: 18 });
   },
 });
-function tiles(A) { const w = 70, h = 44, out = []; GARB.forEach((item, i) => SIZES.forEach((_, s) => out.push({ item, s, x: A.W / 2 - 2 * (w + 8) * 1.5 + (i * 3 + s) * (w + 4) - 40, y: A.H - 80, w, h }))); return out; }
+function tiles(A) { const w = 66, h = 42, out = [], x0 = A.W - 4 * (w + 6) - 16, y0 = A.H - 3 * (h + 6) - 14; GARB.forEach((item, i) => SIZES.forEach((_, s) => out.push({ item, s, x: x0 + (3 - i) * (w + 6), y: y0 + s * (h + 6), w, h }))); return out; }   // (the probe: one row of 12 ran off the screen) a 4 × 3 grid at the right: a column per garment, a row per size
 const tileAt = (A, f) => tiles(A).find((t) => inRect(f, t)) || null;
 
 /* ───────── בית אבטינס ───────── */

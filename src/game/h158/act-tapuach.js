@@ -1,0 +1,116 @@
+/* ── build 158 ── h158/act-tapuach.js — station 6 "האפר לתפוח" on the altar's top (rules: m-tapuach.js).
+ *  · PART 1: the black remains (cube-shapes, ash-covered) lie on the top; the strip of the SIDES is drawn as cells on the west edge.
+ *    RIGHT drags a remain (drawn 72 dp up, its shadow cells where it would land: gold = fits, red = not); LEFT taps the turn button
+ *    (90°). "לסובב" sends the remain the long way (fewer points).
+ *  · PART 2: the ash as a field of columns that rise and fall; a SWIPE (one or two fingers) pushes a wave along it; a long stroke moves
+ *    much, a short one little (level B: a long stroke onto a side at its angle slides down — From Dust). The two pyres' places glow
+ *    as gold stones and must stay clean. The cone settles, glowing powder rises from its head. Level C: "נוי למזבח" — the camera pulls
+ *    back over the whole court when the tall cone stands. */
+import { makeTapuach, TAP, SPOTS } from './m-tapuach.js';
+import { act3d } from '../h139/act3d.js';
+import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
+import { TITLES } from './plan158.js';
+
+const P = S2.tapuach, C = P.cell;
+export const TAPUACH_ACT = {
+  icon: '⛰', title: TITLES.tapuach,
+  walkLine: () => `${TITLES.tapuach} · עולים לראש המזבח: שרידי אמש והאפר`,
+  stand() { return { x: -38, z: 14, face: [P.x, P.z] }; },
+  prepare() {},
+  make(m, X) {
+    const lv = m.lv | 0 || 1;
+    const D = makeTapuach({ lv, n: visitOf(X, 'tapuach') });
+    { const d = midGet({ X }, 'tapuach'); if (d) D.restore(d); }
+    const G = D.G, half = (G - 1) / 2;
+    let ev = 0, cols = [], pieces = [], sideCells = [], hold = null, drag = null, sel = 0, pulled = false, glow = 0;
+    const cellXZ = (x, y) => ({ x: P.x + (x - half) * C, z: P.z + (y - half) * C });
+    const sideXZ = (x, y) => ({ x: P.sides.x + (y - (D.SH - 1) / 2) * 1.2, z: P.sides.z + (x - (D.SW - 1) / 2) * 1.2 });
+    const def = {
+      build(A) {
+        A.model = D;
+        for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const p = cellXZ(x, y), b = A.box(C * 0.96, 1, C * 0.96, A.mat('#CFC8BC', { flatShading: true }), p.x, TOP, p.z); cols.push(b); }
+        { const l = new A.T.PointLight('#FFC890', 70, 28, 1.6); l.position.set(P.x, TOP + 8, P.z); A.G.add(l); }   // the great pyre's light on the ash field
+        for (const [x, y] of SPOTS) { const p = cellXZ(x, y); A.box(C * 0.9, 0.08, C * 0.9, A.mat('#E9C46A', { emissive: '#C08A1A', emissiveIntensity: 0.5 }), p.x, TOP + 0.04, p.z); }
+        for (let y = 0; y < D.SH; y++) for (let x = 0; x < D.SW; x++) { const p = sideXZ(x, y), b = A.box(1.1, 0.06, 1.1, A.mat('#6E655A', { transparent: true, opacity: 0.8 }), p.x, TOP + 0.03, p.z); sideCells.push(b); }
+        D.pieces.forEach((pc, i) => { const g = new A.T.Group(); A.G.add(g); pieces.push(g); shapePiece(A, i); g.position.set(P.x + 3 + (i % 2) * 2.4, TOP + 0.3, P.z - 3 + i * 2.2); });
+        A.stand = { x: P.x, z: P.z };
+        syncCols();
+        quiet(true, { x0: -60, x1: -15, z0: -25, z1: 30 }, 0.15);
+      },
+      cam() { return P.cam; },
+      ready(A) { A.hint = D.phase === 'pack' ? 'ימין: גררו כל שריד אל צדי המזבח (המשבצות). שמאל: סובבו. מה שלא נכנס — לסובב' : hintCone(); },
+      claim(f, A) {
+        if (D.done) return null;
+        if (D.phase === 'pack') {
+          const b = btns(A);
+          if (Math.hypot(f.x - b.turn.x, f.y - b.turn.y) < 44) { if (D.turn(sel) != null) { shapePiece(A, sel); A.snd('ui'); } return null; }
+          if (Math.hypot(f.x - b.sovev.x, f.y - b.sovev.y) < 44) { const r = D.sovev(sel); if (r) { pieces[sel].visible = false; A.snd('thud'); nextSel(); } return null; }
+          const i = pieceAt(A, f.x, f.y); if (i < 0) return null; sel = i; hold = i; drag = { x: f.x, y: f.y - LIFT }; return 'piece';
+        }
+        if (D.phase === 'cone') { f.data = { pts: [[f.x, f.y]] }; return 'swipe'; }
+        return null;
+      },
+      move(f, A) { if (f.role === 'piece') drag = { x: f.x, y: f.y - LIFT }; if (f.role === 'swipe') f.data.pts.push([f.x, f.y]); },
+      up(f, A) {
+        if (f.role === 'piece') {
+          const at = drop(A); drag = null; const i = hold; hold = null; if (!at) return;
+          const r = D.put(i, at.ax, at.ay);
+          if (r === 'bounce') { A.pop(f.x, f.y - 90, 'לא נכנס כך: סובבו או נסו מקום אחר', '#DDE6FF'); A.buzz(20); }
+          else { placePiece(i); A.snd('thud'); A.buzz(12); try { const q = sideXZ(at.ax, at.ay); X.dust(q.x, TOP + 0.4, q.z, 8, 1); } catch (e) { /* */ } nextSel(); }
+        }
+        if (f.role === 'swipe') {
+          const pts = f.data.pts; const a = pts[0], b = pts[pts.length - 1];
+          const pa = A.onPlane(a[0], a[1], { x: 0, y: TOP + 0.5, z: 0 }), pb = A.onPlane(b[0], b[1], { x: 0, y: TOP + 0.5, z: 0 }); if (!pa || !pb) return;
+          const dx = pb.x - pa.x, dz = pb.z - pa.z, L = Math.hypot(dx, dz); if (L < C * 0.6) return;
+          const dir = Math.abs(dx) > Math.abs(dz) ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
+          const path = []; for (const [sx, sy] of pts) { const p = A.onPlane(sx, sy, { x: 0, y: TOP + 0.5, z: 0 }); if (!p) continue; const cx = Math.round((p.x - P.x) / C + half), cy = Math.round((p.z - P.z) / C + half); path.push([cx, cy]); if (dir[0]) { path.push([cx, cy - 1], [cx, cy + 1]); } else { path.push([cx - 1, cy], [cx + 1, cy]); } }
+          const k = Math.max(0.25, Math.min(0.8, L / (C * 6)));
+          const r = D.swipe(path, dir[0], dir[1], k);
+          A.snd(r === 'avalanche' ? 'crack' : 'whoosh'); A.buzz(r === 'avalanche' ? 26 : 8);
+          if (r === 'avalanche') A.pop(A.W / 2, 220, 'הצד היה תלול: האפר החליק. דחיפות קצרות ליד הראש', '#FFC0A0');
+          syncCols(); midSave(A, 'tapuach', D.snapshot());
+        }
+      },
+      frame(dt, A) {
+        glow = Math.max(0, glow - dt);
+        for (; ev < D.events.length; ev++) {
+          const e = D.events[ev];
+          if (e.k === 'packDone') { A.hint = hintCone(); for (const b of sideCells) b.material = A.mat('#3A332C'); midSave(A, 'tapuach', D.snapshot()); }
+          if (e.k === 'spill') { try { const q = cellXZ(Math.max(0, Math.min(G - 1, e.x | 0)), Math.max(0, Math.min(G - 1, e.y | 0))); X.dust(q.x, TOP + 0.3, q.z, 6, 1.4); } catch (er) { /* */ } }
+          if (e.k === 'dirty') A.pop(A.W / 2, 250, 'אפר נגע במקום המערכה: הדפו אותו משם', '#FFC0A0');
+          if (e.k === 'cone') { glow = 3; A.snd('chime'); try { X.sparks(P.x, TOP + e.h * 0.6 + 1, P.z, 30); } catch (er) { /* */ } if (lv === 3 && !pulled) { pulled = true; try { X.shot([10, 70, 60], [P.x, TOP, P.z], 2.2); } catch (er) { /* */ } } }
+          if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, lv === 3 ? 'נוי למזבח' : 'התפוח עומד'), lv === 3 ? 2400 : 900); }
+        }
+        if (glow > 0) for (let i = 0; i < 2; i++) { try { X.dust(P.x, TOP + D.centre() * 0.6 + 0.6, P.z, 1, 0.6); } catch (e) { /* */ } }
+        A.drain(D, () => A.at());
+      },
+      draw(g, A) {
+        if (D.phase === 'pack') {
+          const b = btns(A);
+          A.button(b.turn.x, b.turn.y, 40, '⟳', { label: 'סיבוב' }); A.button(b.sovev.x, b.sovev.y, 36, '↷', { label: 'לסובב' });
+          if (drag && hold != null) { const at = drop(A); const pc = D.pieces[hold]; const cells = D.cellsOf(pc); const ok = at && D.canPut(hold, at.ax, at.ay); if (at) for (const [x, y] of cells) { const p = sideXZ(x + at.ax, y + at.ay); const q = A.scr(p.x, TOP + 0.1, p.z); A.disc(q.x, q.y, 12, ok ? 'rgba(255,210,90,.7)' : 'rgba(230,70,50,.6)'); } A.text('⬛', drag.x, drag.y, { px: 30, stroke: false }); }
+          const q = pieces[sel] && A.scr(pieces[sel].position.x, TOP + 1.2, pieces[sel].position.z); if (q && !drag) A.disc(q.x, q.y, 30, null, '#FFD24A', 3);
+          A.text(`בצדדים: ${D.pieces.filter((p) => p.at).length} · לסובב: ${D.pieces.filter((p) => p.sovev).length}`, A.W / 2, 150, { px: 15 });
+        }
+        if (D.phase === 'cone') {
+          const f = A.has('swipe'); if (f && f.data.pts.length > 1) { const a = f.data.pts[0], b = f.data.pts[f.data.pts.length - 1]; A.seg({ x: a[0], y: a[1] }, { x: b[0], y: b[1] }, 'rgba(230,225,215,.75)', 10); }
+          A.text(lv === 3 ? 'תפוח גבוה ויפה — נוי למזבח' : 'ערמו את האפר לחרוט באמצע. מקומות המערכות נשארים נקיים', A.W / 2, 150, { px: 15 });
+        }
+      },
+      at() { return { x: P.x, y: TOP + 2, z: P.z }; },
+      dbg() { return { phase: D.phase, pts: D.pts, centre: +D.centre().toFixed(2), share: +D.coneShare().toFixed(2), dirty: D.isDirty(), done: D.done }; },
+      dispose() { quiet(false); },
+    };
+    function hintCone() { return lv >= 2 ? 'החליקו מן השוליים פנימה: גל אפר. ליד הראש — דחיפות קצרות, אחרת הוא מחליק' : 'החליקו מן השוליים אל האמצע: כל החלקה דוחפת גל אפר'; }
+    function btns(A) { const L = A.left(); return { turn: { x: L.x, y: L.y - 30 }, sovev: { x: L.x + 100, y: L.y + 20 } }; }
+    function shapePiece(A, i) { const g = pieces[i]; while (g.children.length) g.remove(g.children[0]); for (const [x, y] of D.cellsOf(D.pieces[i])) { const b = new A.T.Mesh(new A.T.BoxGeometry(1.0, 0.55, 1.0), A.mat('#262220', { flatShading: true })); b.position.set(y * 1.2, 0, x * 1.2); b.castShadow = true; g.add(b); const a = new A.T.Mesh(new A.T.BoxGeometry(1.02, 0.1, 1.02), A.mat('#9C948A')); a.position.set(y * 1.2, 0.3, x * 1.2); g.add(a); } }
+    function placePiece(i) { const pc = D.pieces[i], g = pieces[i]; const p = sideXZ(pc.at[0], pc.at[1]); g.position.set(p.x, TOP + 0.3, p.z); }
+    function nextSel() { const j = D.pieces.findIndex((p) => !p.at && !p.sovev); if (j >= 0) sel = j; }
+    function pieceAt(A, x, y) { let best = -1, bd = 60; pieces.forEach((g, i) => { const pc = D.pieces[i]; if (pc.at || pc.sovev) return; const q = A.scr(g.position.x, TOP + 0.5, g.position.z), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = i; } }); return best; }
+    function drop(A) { if (!drag) return null; const p = A.onPlane(drag.x, drag.y, { x: 0, y: TOP, z: 0 }); if (!p) return null; const ax = Math.round((p.z - P.sides.z) / 1.2 + (D.SW - 1) / 2), ay = Math.round((p.x - P.sides.x) / 1.2 + (D.SH - 1) / 2); if (ax < -1 || ax > D.SW || ay < -1 || ay > D.SH) return null; return { ax, ay }; }
+    function syncCols() { for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const h = D.at(x, y), b = cols[y * G + x]; b.visible = h > 0.03; b.scale.y = Math.max(0.05, h * 0.6); b.position.y = TOP + b.scale.y / 2; } }
+    const act = act3d(m, X, def);
+    act.bot = () => ({ D, sync: syncCols });
+    return act;
+  },
+};

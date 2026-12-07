@@ -164,8 +164,8 @@ test('shayara: without a wait the caravans meet in the narrow pass; a wait sign 
   const S = makeShayara({ lv: 1, n: 0 }), map = S.map, pz = map.plaza[0];
   const path = (from, via) => { const out = [from]; let c = from.slice(); const step = (t) => { while (c[0] !== t[0] || c[1] !== t[1]) { if (c[0] !== t[0]) c = [c[0] + Math.sign(t[0] - c[0]), c[1]]; else c = [c[0], c[1] + Math.sign(t[1] - c[1])]; out.push(c); } }; for (const t of via) step(t); return out; };
   const [a, b] = map.villages;
-  for (const c of path(a.at, [pz, [7, 4], map.gate]).slice(1)) S.draw(a.id, c);
-  for (const c of path(b.at, [[b.at[0], 4], map.gate]).slice(1)) S.draw(b.id, c);
+  for (const c of path(a.at, [pz, [6, 3], [7, 3], map.gate]).slice(1)) S.draw(a.id, c);
+  for (const c of path(b.at, [[b.at[0], 3], map.gate]).slice(1)) S.draw(b.id, c);
   assert.equal(S.go(), 'stuck'); assert.equal(S.phase, 'plan');
   S.wait(a.id, pz); assert.equal(S.go(), 'done'); assert.ok(S.result().out.roads.length > 10);
 });

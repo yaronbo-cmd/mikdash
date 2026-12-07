@@ -12,7 +12,7 @@
  *  · LEVEL C: every cake halved; two trays of twelve (morning / evening) — the child sees at once what is missing (ChatGPT r1).
  * SCORE: the dough 40/20/10; the division 40 (≤ 5 %) / 20 (≤ 12 %) / 10; each row 40 / 20 (cracked); each flip 40 (gold) / 20 / 10;
  * level C the trays 40. */
-export const CH = { OIL: [0.42, 0.62], WATER: [0.4, 0.6], STIR: 1, FAST: 900, GOLD: [0.85, 1.12], OK: [0.7, 1.3], STOP: 1.45, CENTRE: 1, RIM: 0.55, ROLL: 1 };
+export const CH = { OIL: [0.42, 0.62], WATER: [0.4, 0.6], STIR: 1, FAST: 900, GOLD: [0.85, 1.12], OK: [0.7, 1.3], STOP: 1.45, HOLD: 1.0, CENTRE: 1, RIM: 0.55, ROLL: 1 };
 export function makeChavitin(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const rows = lv === 1 ? 1 : 2;
@@ -78,7 +78,7 @@ export function makeChavitin(o = {}) {
       if (c.out) continue;
       const crowd = M.centreCount() > 3 && c.spot === 'centre' ? 0.75 : 1;   // (a crowded centre cools: three is its room)
       c.c += dt * 0.12 * (c.spot === 'centre' ? CH.CENTRE : CH.RIM) * crowd;
-      if (c.c >= CH.STOP) { c.c = CH.STOP; flipOrLift(c, true); }
+      if (c.c >= CH.HOLD) c.c = CH.HOLD;   // (rule 67 r1, ChatGPT: no burning while waiting) a cake that reached gold stays gold and waits
     }
   };
   function flipOrLift(c, late) {

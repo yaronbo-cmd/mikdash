@@ -17,7 +17,7 @@ import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
 import { makeNituach, JOINTS } from './m-nituach.js';
 import { makeHaalaa, HA } from './m-haalaa.js';
-import { makeNisuch, SIGNS } from './m-nisuch.js';
+import { makeNisuch, SIGNS, NS } from './m-nisuch.js';
 import { stationAct, S3, S2, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
 
 const C3 = S3.chavitin, DA = S3.dam, NI = S3.nituach, HL = S3.haalaa, NS3 = S3.nisuch;
@@ -68,12 +68,11 @@ export const CHAVITIN_ACT = stationAct({
     dough(e, A) { A.snd(e.shine ? 'starPop' : 'thud'); },
     crack(e, A) { A.snd('crack'); A.buzz(20); A.pop(A.W / 2, 220, 'מהר מדי: השורה נסדקה', '#FFC0A0'); },
     flip(e, A, D, S, X) { if (e.g >= 40) try { X.sparks(C3.pan.x, FL + 1.6, C3.pan.z, 8); } catch (er) { /* */ } },
-    lifted(e, A) { A.pop(A.W / 2, 220, 'נשרפה מעט: הממונה הרים אותה', '#FFC0A0'); },
     gold(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(C3.pan.x, FL + 2, C3.pan.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['row', 'pan'],
   hint(D) {
-    return { oil: 'שמאל: החזיקו את הכד ושפכו שמן. ימין: עגולים בקערה עד שהבצק חלק', water: 'עכשיו מים חמים: לא שלולית ולא סדקים', cut: 'גררו קו: חוצים את העיסה לשניים', comb: 'גררו לרוחב: המסרק מחלק כל חצי לשש', shape: 'שפשפו לאורך השורה: לאט, שלא ייסדק', fry: 'גררו חלה בין המרכז החם לשוליים. הקישו להפוך כשהיא זהובה', split: 'כל הקשה חוצה חלה: חצי לבוקר (ימין), חצי לערב (שמאל)' }[D.phase] || '';
+    return { oil: 'שמאל: החזיקו את הכד ושפכו שמן. ימין: עגולים בקערה עד שהבצק חלק', water: 'עכשיו מים חמים: לא שלולית ולא סדקים', cut: 'גררו קו: חוצים את העיסה לשניים', comb: 'גררו לרוחב: המסרק מחלק כל חצי לשש', shape: 'שפשפו לאורך השורה: לאט, שלא ייסדק', fry: 'גררו חלה בין המרכז החם לשוליים. הקישו להפוך כשהיא זהובה (זהובה מחכה לכם, לא נשרפת)', split: 'כל הקשה חוצה חלה: חצי לבוקר (ימין), חצי לערב (שמאל)' }[D.phase] || '';
   },
   draw(A, D) {
     const cx = A.W / 2, cy = A.H / 2 + 30;
@@ -125,7 +124,7 @@ export const DAM_ACT = stationAct({
   },
   claim(f, A, D, S) {
     if (D.phase === 'akeda') { D.foldLeg(f.x < A.W / 2 ? 0 : 1, true); A.snd('thud'); return 'leg'; }
-    if (D.phase === 'kabbala') return 'cup';
+    if (D.phase === 'kabbala') return f.x < A.W / 2 ? 'cup' : null;   // (rule 67 r1, ChatGPT: LEFT places and balances, RIGHT does)
     if (D.phase === 'holacha') { if (f.x < A.W / 2) return 'level'; const careful = A.t - (S.lastStep || 0) > 0.45; S.lastStep = A.t; D.walk(careful); A.snd('thud'); return null; }
     if (D.phase === 'zerika') { stroke(f, A, D); return 'stroke'; }
     if (D.phase === 'rest') return 'pour';
@@ -144,20 +143,20 @@ export const DAM_ACT = stationAct({
     caught(e, A) { A.pop(A.W / 2, 200, 'הממונה תפס את היד: מתחת לחוט!', '#FFC0A0'); },
     pasul(e, A) { A.buzz(60); A.snd('crack'); A.pop(A.W / 2, 200, 'מעל החוט: פסול. מביאים כבש אחר', '#FF8A6A'); },
     again(e, A) { A.pop(A.W / 2, 200, 'המזרק מלא שוב. מתחילים את הזריקה'); },
-    gift(e, A, D, S, X) { A.snd(e.both ? 'starPop' : 'ui'); if (e.both) try { const c = DA[e.corner]; X.sparks(c.x, DA.line - 1.5, c.z, 14); } catch (er) { /* */ } },
+    gift(e, A, D, S, X) { if (e.both && e.g >= 40) S.goldT = A.t; A.snd(e.both ? 'starPop' : 'ui'); if (e.both) try { const c = DA[e.corner]; X.sparks(c.x, DA.line - 1.5, c.z, 14); } catch (er) { /* */ } },
     splash(e, A) { A.pop(A.W / 2, 220, 'חזק מדי: ניתז', '#FFC0A0'); },
     goldLine(e, A, D, S, X) { try { X.play('fanfare'); } catch (er) { /* */ } },
   },
   snapAt: ['nextCorner', 'arrived'],
-  hint(D) { return { akeda: 'שני האגודלים: כפתו את שתי הרגליים (עקדה)', screen: 'מאחורי מסך הפשתן…', kabbala: 'ימין: הזיזו את הכלי מתחת לזרם', holacha: 'ימין: צעד (לאט = זהיר). שמאל: יישרו את הכלי', zerika: 'משיכה אחת סביב הקרן: על שתי הדפנות, מתחת לחוט האדום', pasul: 'פסול…', rest: 'הטו לאט: השיריים על יסוד דרום' }[D.phase] || ''; },
-  draw(A, D) {
+  hint(D) { return { akeda: 'שני האגודלים: כפתו את שתי הרגליים (עקדה)', screen: 'מאחורי מסך הפשתן…', kabbala: 'שמאל: הזיזו את המזרק מתחת לזרם', holacha: 'ימין: צעד (לאט = זהיר). שמאל: יישרו את הכלי', zerika: 'משיכה אחת סביב הקרן: על שתי הדפנות, מתחת לחוט האדום', pasul: 'פסול…', rest: 'הטו לאט: השיריים על יסוד דרום' }[D.phase] || ''; },
+  draw(A, D, S) {
     const cx = A.W / 2;
     if (D.phase === 'akeda') { const L = A.left(), R = A.right(); A.button(L.x, L.y, 46, '🦵', { label: D.fold[0] ? 'כפותה' : 'החזיקו', line: D.fold[0] ? '#9FD08A' : '#FFD24A' }); A.button(R.x, R.y, 46, '🦵', { label: D.fold[1] ? 'כפותה' : 'החזיקו', line: D.fold[1] ? '#9FD08A' : '#FFD24A' }); }
-    if (D.phase === 'kabbala') { const sx = cx + D.streamX * 260, cxp = cx + D.cupX * 260, y = A.H / 2; A.seg({ x: sx, y: y - 160 }, { x: sx, y: y + 40 }, '#B0202A', 6); A.rr(cxp - 30, y + 40, 60, 70, 12, 'rgba(216,184,74,.9)', '#FFF6E0', 3); A.rr(cxp - 26, y + 106 - 62 * D.fill, 52, 62 * D.fill, 8, '#8A1A20'); A.text('🫴', cxp, y + 140, { px: 30, stroke: false }); }
+    if (D.phase === 'kabbala') { const sx = cx + D.streamX * 260, cxp = cx + D.cupX * 260, y = A.H / 2; A.seg({ x: sx, y: y - 160 }, { x: sx, y: y + 40 }, '#B0202A', 6); A.rr(cxp - 30, y + 40, 60, 70, 12, 'rgba(216,184,74,.9)', '#FFF6E0', 3); A.rr(cxp - 26, y + 106 - 62 * D.fill, 52, 62 * D.fill, 8, '#8A1A20'); A.text('🫴', cxp, y + 140, { px: 30, stroke: false }); if (!A.has('cup')) A.hand(A.left().x, A.left().y); }
     if (D.phase === 'holacha') { const L = A.left(), R = A.right(); A.button(R.x, R.y, 46, '👣', { label: `${D.step}/${DM.STEPS}` }); A.disc(L.x, L.y, 50, 'rgba(30,20,10,.4)', Math.abs(D.tilt) > DM.TIP * 0.7 ? '#FF8A4A' : '#FFE9A0', 3); A.disc(L.x + D.tilt * 80, L.y, 12, '#B0202A'); A.text('⇆ יישור', L.x, L.y - 64, { px: 14 }); }
     if (D.phase === 'zerika' || D.phase === 'pasul') {
       const c = cornerOf(D), y0 = A.scr(c.x, FL + 2, c.z).y, l = A.scr(c.x, DA.line, c.z), wake = D.woke ? 4 * Math.sin(A.t * 40) : 0;
-      A.seg({ x: l.x - 220, y: l.y + wake }, { x: l.x + 220, y: l.y - wake }, D.woke ? '#FF3A2A' : '#C0302A', D.woke ? 7 : 5);
+      const gold = S.goldT && A.t - S.goldT < 1.2; A.seg({ x: l.x - 220, y: l.y + wake }, { x: l.x + 220, y: l.y - wake }, gold ? '#FFD24A' : D.woke ? '#FF3A2A' : '#C0302A', D.woke || gold ? 7 : 5);
       A.text('חוט הסיקרא', l.x + 160, l.y - 18, { px: 13 });
       A.seg({ x: l.x, y: y0 }, { x: l.x, y: l.y - 140 }, 'rgba(255,235,190,.35)', 2, [6, 6]);
       if (D.record.length) for (const r of D.record) A.text(r.both ? '✓' : '·', l.x, y0 + 20, { px: 18, c: '#CFF0C0' });
@@ -322,6 +321,8 @@ export const NISUCH_ACT = stationAct({
     answered(e, A) { A.snd(e.s === 'T' ? 'bell' : e.s === 'R' ? 'xpTick' : 'pop'); },
     wrong(e, A) { A.pop(A.W / 2, 220, 'לא כך: הממונה מראה שוב', '#FFC0A0'); },
     tekia(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(-30, FL + 6, 0, 18); } catch (er) { /* */ } },
+    breath(e, A) { A.snd('xpTick'); },
+    rest(e, A) { A.snd('bell'); A.buzz(10); },
     nod(e, A) { A.pop(A.W / 2, 220, e.on === 'breath' ? 'זו נשימה: הגל עוד באוויר' : 'באמצע המשפט: החצוצרות שותקות', '#DDE6FF'); },
     fever(e, A, D, S, X) { A.pop(A.W / 2, 180, 'כל העזרה איתך!', '#FFD24A'); try { X.play('starPop'); } catch (er) { /* */ } },
     ninth(e, A, D, S, X) { try { const c = NS3.cam.high; X.shot(c.eye, c.aim, 1.6); X.sparks(0, FL + 8, 0, 60); } catch (er) { /* */ } },
@@ -337,14 +338,25 @@ export const NISUCH_ACT = stationAct({
       if (D.phase === 'answer' && D.bowed) A.text('🙇', cx + 200, 210, { px: 34, stroke: false });
     }
     if (D.phase === 'song') {
-      const s = D.segs[D.seg], base = A.H - 150, w = Math.min(560, A.W - 80), x0 = cx - w / 2;
-      A.seg({ x: x0, y: base }, { x: x0 + w, y: base }, '#C9A43A', 3); A.text('קו הדוכן', x0 + w + 4, base, { px: 12, align: 'left' });
-      let y = base - 80; if (D.state === 'sing') { const u = s ? Math.min(1, D.t / s.dur) : 0; y = base - 80 + (s && s.kind === 'end' ? 80 * Math.max(0, u - 0.6) / 0.4 : 0) - 14 * Math.sin(A.t * 5); }
-      else if (D.state === 'rest') y = base;
-      else y = base - 80 + 4 * Math.sin(A.t * 9);
-      const pts = []; for (let i = 0; i <= 40; i++) { const xx = x0 + w * i / 40; pts.push({ x: xx, y: y + 10 * Math.sin(i * 0.7 + A.t * 4) * (D.state === 'rest' ? 0.1 : 1) }); }
-      for (let i = 1; i < pts.length; i++) A.seg(pts[i - 1], pts[i], D.fever ? '#FFD24A' : '#DDE6FF', 4);
-      A.text(`פרק ${D.pi + 1} מתוך ${D.plan.perakim.length}`, cx, 160, { px: 15 });
+      // (rule 67 r1, Gemini: the perek's whole line seen ahead, so the drop is never a surprise; ChatGPT: at C the line paler, the ear
+      // leads) the melody of the perek drawn across the screen: each phrase a hill; a BREATH = a shelf that stays up in the air; the
+      // END = the line comes down to the duchan's line and rests. A bright dot rides the line with the singing.
+      const base = A.H - 150, w = Math.min(600, A.W - 80), x0 = A.W / 2 + w / 2, up = 80, pale = D.lv === 3 ? 0.45 : 1;
+      const segs = D.segs, tot = segs.reduce((q, g) => q + g.dur + (g.kind === 'breath' ? NS.BREATH : 0), 0) || 1;
+      let el = 0; for (let i = 0; i < D.seg; i++) el += segs[i].dur + (segs[i].kind === 'breath' ? NS.BREATH : 0);
+      const cur = segs[D.seg]; el += D.state === 'sing' ? D.t : (cur ? cur.dur : 0) + (D.state === 'breath' ? D.t : 0);
+      const pts = []; let t0 = 0;
+      for (const g of segs) {
+        for (let i = 0; i <= 16; i++) { const u = i / 16, tt = t0 + g.dur * u; const y = g.kind === 'end' && u > 0.6 ? base - up * (1 - (u - 0.6) / 0.4) : base - up - 18 * Math.sin(u * Math.PI * 2); pts.push({ x: x0 - w * tt / tot, y, tt }); }
+        t0 += g.dur;
+        if (g.kind === 'breath') { pts.push({ x: x0 - w * t0 / tot, y: base - up, tt: t0, shelf: 1 }); t0 += NS.BREATH; pts.push({ x: x0 - w * t0 / tot, y: base - up, tt: t0, shelf: 1 }); }
+      }
+      A.seg({ x: x0 - w, y: base }, { x: x0, y: base }, '#C9A43A', 3); A.text('קו הדוכן', x0 - w - 8, base, { px: 12, align: 'right' });
+      for (let i = 1; i < pts.length; i++) { const done = pts[i].tt <= el; A.seg(pts[i - 1], pts[i], pts[i].shelf ? `rgba(160,200,255,${0.9 * pale})` : done ? (D.fever ? '#FFD24A' : `rgba(221,230,255,${pale})`) : `rgba(221,230,255,${0.3 * pale})`, pts[i].shelf ? 6 : 4); }
+      let q = pts[0]; for (const p of pts) if (p.tt <= el) q = p;
+      A.disc(q.x, q.y, 9 + (D.state === 'rest' ? 4 * Math.sin(A.t * 6) : 0), D.state === 'rest' ? '#FFD24A' : '#FFFFFF', '#C9A43A', 2);
+      A.text(`פרק ${D.pi + 1} מתוך ${D.plan.perakim.length}`, A.W / 2, 160, { px: 15 });
+      if (D.state === 'rest') A.text('נח על הקו: תקיעה!', q.x, base + 26, { px: 15, c: '#FFE9A0' });
     }
   },
 });

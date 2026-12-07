@@ -109,7 +109,10 @@ export function makeAsham(o = {}) {
   M.okAge = () => M.ram.age === 2;
   M.okValue = () => M.ram.silver >= AS.SELA;
   M.tilt = () => Math.max(-1, Math.min(1, (M.ram.silver - AS.SELA) * 2));   // >0: the silver pan is lower
-  M.lens = (spot) => { if (spot === 'horn' || spot === 'teeth') { M.emit({ k: 'magnify', spot, age: M.ram.age }); return M.ram.age; } if (spot === 'tongue') return M.tilt(); return null; };
+  /** (rule 67 r1, ChatGPT: horns are no sure sign of age; the permanent incisors are) a one-year has 2 broad permanent incisors, a
+   *  two-year 4 [an illustration of the check; the law: Zevachim 5:5]; level C's 'almost' = the next pair just showing, still milk */
+  M.teeth = () => (M.ram.age === 2 ? 4 : 2);
+  M.lens = (spot) => { if (spot === 'horn' || spot === 'teeth') { M.emit({ k: 'magnify', spot, age: M.ram.age, teeth: M.teeth() }); return M.ram.age; } if (spot === 'tongue') return M.tilt(); return null; };
   function verdict(kind, right) {
     if (!right) { M.wrongs++; M.said[kind] = 'wrong'; M.emit({ k: 'wrongSay', kind }); return 'wrong'; }
     if (M.said[kind] !== 'wrong') M.add(40, kind); else M.add(20, kind);

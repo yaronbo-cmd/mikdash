@@ -88,15 +88,15 @@ export const ASHAM_ACT = stationAct({
     if (f.role === 'meat') { const r = D.meatTo(f.x < A.W / 2 ? 'owner' : 'kohanim'); if (r === 'wrong') A.pop(A.W / 2, 220, 'אשם נאכל לזכרי כהונה, בעזרה', '#FFC0A0'); }
   },
   on: { swap(e, A) { A.pop(A.W / 2, 200, 'הבעלים מביא איל אחר'); }, magnify(e, A) { A.snd('ui'); } },
-  hint(D) { return { age: 'ראיה 1, הגיל: גררו את העדשה על הקרניים והשיניים, והשוו לציורים', value: 'ראיה 2, השווי: הסתכלו על לשון המאזניים', place: 'גררו את הבעלים והאיל למקום השחיטה', blood: 'שתי מתנות שהן ארבע: משיכה בקרן מזרחית־צפונית (ימין) ובמערבית־דרומית (שמאל), למטה', eat: 'מי אוכל? גררו את הבשר: לבעלים (שמאל) או לכהנים בעזרה (ימין)' }[D.phase] || ''; },
+  hint(D) { return { age: 'ראיה 1, הגיל: גררו את העדשה אל הפה וספרו את השיניים הקדמיות הרחבות (הקרן רק קישוט)', value: 'ראיה 2, השווי: הסתכלו על לשון המאזניים', place: 'גררו את הבעלים והאיל למקום השחיטה', blood: 'שתי מתנות שהן ארבע: משיכה בקרן מזרחית־צפונית (ימין) ובמערבית־דרומית (שמאל), למטה', eat: 'מי אוכל? גררו את הבשר: לבעלים (שמאל) או לכהנים בעזרה (ימין)' }[D.phase] || ''; },
   draw(A, D, S) {
     const cx = A.W / 2;
     if (D.phase === 'age') {
       panel(A, 30, 160, 230, 150, 'ספר החוקים');
-      A.text('בן שנה', 90, 200, { px: 13 }); A.text('🐑', 90, 240, { px: 34, stroke: false }); A.text('קרן קצרה', 90, 280, { px: 11 });
-      A.text('בן שתיים', 200, 200, { px: 13 }); A.text('🐏', 200, 240, { px: 34, stroke: false }); A.text('קרן מתעקלת', 200, 280, { px: 11 });
+      A.text('בן שנה', 90, 200, { px: 13 }); teethRow(A, 90, 240, 2, 0.7); A.text('2 שיניים רחבות', 90, 280, { px: 11 });
+      A.text('בן שתיים', 200, 200, { px: 13 }); teethRow(A, 200, 240, 4, 0.7); A.text('4 שיניים רחבות', 200, 280, { px: 11 });
       const f = A.has('lens'), lx = f ? f.x : cx, ly = f ? f.y - LIFT : A.H / 2;
-      A.disc(lx, ly, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.seg({ x: lx - 20, y: ly + 10 }, { x: lx - 20 + 40 * D.ram.horn, y: ly - 20 * D.ram.horn }, '#6A4A2A', 7); A.text('🦷'.repeat(D.ram.age === 2 ? 2 : 1), lx + 18, ly + 22, { px: 14, stroke: false });
+      A.disc(lx, ly, 56, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.rr(lx - 46, ly - 26, 92, 14, 6, '#B05A5A', null, 0); teethRow(A, lx, ly + 2, D.teeth ? D.teeth() : (D.ram.age === 2 ? 4 : 2), 1, D.lv >= 3); A.text('השיניים הקדמיות', lx, ly + 40, { px: 10 });
       S.b1 = bigBtn(A, A.W - 200, A.H - 110, '🐏', 'איל'); S.b2 = bigBtn(A, A.W - 90, A.H - 110, '🐑', 'כבש');
     }
     if (D.phase === 'value') {
@@ -157,6 +157,14 @@ export const KINIM_ACT = stationAct({
 function wall(A) { const top = 170, base = A.H - 80; return { top, base, line: base - (base - top) * 0.45 }; }
 function birdPos(A, D, i) { const n = D.birds.length; if (D.phase === 'sortOwners' || D.phase === 'name') return { x: A.W / 2 - (n - 1) * 60 + i * 120, y: A.H / 2 }; return { x: A.W / 2 - (n - 1) * 40 + i * 80, y: 150 + (A.H > 500 ? 40 : 0) }; }
 function birdAt(A, D, f) { for (let i = 0; i < D.birds.length; i++) { const b = D.birds[i]; if (b.gone) continue; const p = birdPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) return b; } return null; }
+// incisors: n big permanent teeth in the middle; milk = small pale pair on each side (level 3: harder to count)
+function teethRow(A, x, y, n, k, milk) {
+  const w = 12 * k, h = 22 * k, gap = 2 * k, tot = n * w + (n - 1) * gap;
+  for (let i = 0; i < n; i++) A.rr(x - tot / 2 + i * (w + gap), y - h / 2, w, h, 3 * k, '#F4EEDC', '#6A5A3A', 1.5);
+  const sw = 7 * k, sh = 13 * k, pairs = milk ? 2 : 1;
+  for (let j = 0; j < pairs; j++) for (const sd of [-1, 1]) { const ox = sd < 0 ? x - tot / 2 - gap - (j + 1) * (sw + gap) : x + tot / 2 + gap + j * (sw + gap); A.rr(ox, y - h / 2, sw, sh, 2 * k, '#E6E0D0', '#9A8A6A', 1); }
+}
+
 function drawBird(A, D, b, x, y, lens) {
   A.text(D.kind === 'tor' ? '🐦' : '🕊', x, y, { px: 40, stroke: false });
   if (b.named === 'chatat' || b.role === 'chatat') A.seg({ x: x - 16, y: y + 22 }, { x: x + 16, y: y + 22 }, '#B0202A', 5);

@@ -8,21 +8,21 @@
  * no clock). Loaded donkeys are slow uphill (an uphill cell takes two beats). A GOOD SOLUTION: both arrive with no stop. A 40 SOLUTION:
  * also by the shortest roads. THE ROADS STAY on the map: the next visit a third village joins the existing network, then a second narrow
  * pass. DELIVERY: the wood is stacked in the wood chamber → tomorrow's pyre is good (link.etzim). */
-export const SY = Object.freeze({ W: 12, H: 8, LEN: 3 });
+export const SY = Object.freeze({ W: 10, H: 6, LEN: 3 });   // (rule 67 r1, ChatGPT: 12 × 8 was too small for a finger: 10 × 6, big cells)
 const key = (c) => c[0] + ',' + c[1];
 /** the map by level: rocks, uphill cells, narrow passes, the plaza(s), the villages and the gate */
 export function mapFor(lv, n) {
   const rocks = new Set(), up = new Set();
-  for (let y = 0; y < SY.H; y++) if (y !== 4) rocks.add(key([8, y]));            // the ridge: one gap at (8,4) = the narrow pass
-  for (let y = 0; y < SY.H; y++) if (lv === 3 && y !== 2 && y !== 6) rocks.add(key([4, y]));  // level C: a second ridge
-  ['9,4', '10,4', '9,3', '10,5'].forEach((k) => up.add(k));                       // the climb to the gate
-  ['6,1', '6,2', '2,5', '3,5'].forEach((k) => up.add(k));
-  const narrow = [[8, 4]]; if (lv === 3) narrow.push([4, 6]);
-  const plaza = [[7, 3]]; if (lv === 3) plaza.push([3, 6]);
-  const V = [{ id: 'a', name: 'ענתות', at: [0, 1] }, { id: 'b', name: 'בית לחם', at: [0, 6] }, { id: 'c', name: 'מצפה', at: [5, 0] }];
+  for (let y = 0; y < SY.H; y++) if (y !== 3) rocks.add(key([7, y]));            // the ridge: one gap at (7,3) = the narrow pass
+  if (lv === 3) for (let y = 0; y < SY.H; y++) if (y !== 1 && y !== 5) rocks.add(key([3, y]));  // level C: a second ridge
+  ['8,3', '8,2', '8,4'].forEach((k) => up.add(k));                                // the climb to the gate
+  ['5,1', '2,4'].forEach((k) => up.add(k));
+  const narrow = [[7, 3]]; if (lv === 3) narrow.push([3, 5]);
+  const plaza = [[6, 2]]; if (lv === 3) plaza.push([2, 5]);
+  const V = [{ id: 'a', name: 'ענתות', at: [0, 0] }, { id: 'b', name: 'בית לחם', at: [0, 5] }, { id: 'c', name: 'מצפה', at: [5, 0] }];
   const villages = lv === 1 ? V.slice(0, 2) : V;
   const order = n % 2 ? villages.slice().reverse() : villages;
-  return { rocks, up, narrow, plaza, villages: order, gate: [11, 4] };
+  return { rocks, up, narrow, plaza, villages: order, gate: [9, 3] };
 }
 export const isNb = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1;
 /** BFS shortest path length (cells, start and end included) */

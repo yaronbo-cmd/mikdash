@@ -159,7 +159,7 @@ export function makeAvtinas(o = {}) {
   M.tick = (dt) => {
     if (M.phase !== 'grind') return null;
     M.t += dt;
-    if (M.t - M.lastCall >= AV.CALL && M.t < AV.T - 1) { M.lastCall = M.t; M.calls++; M.answered = false; M.emit({ k: 'call', t: M.t }); }
+    if (M.answered && M.t - M.lastCall >= AV.CALL && M.t < AV.T - 1) { M.lastCall = M.t; M.calls++; M.answered = false; M.emit({ k: 'call', t: M.t }); }   // (rule 67 r1, ChatGPT: the call waits for the answer, no hidden window)
     if (M.t >= AV.T) return finish();
     return M.top();
   };
@@ -168,7 +168,7 @@ export function makeAvtinas(o = {}) {
     if (M.phase !== 'grind') return null;
     const m = M.top(), right = SAM[m].move === move;
     let k = w * (right ? 1 : 0.15);
-    if (move === 'pound' && !M.answered && M.t - M.lastCall <= AV.WIN) { M.answered = true; M.echoes++; k *= 2; M.emit({ k: 'echo' }); }
+    if (move === 'pound' && !M.answered) { M.answered = true; M.echoes++; k *= 2; M.emit({ k: 'echo' }); }
     M.fine[m] = Math.min(1.2, M.fine[m] + k * M.rate[m] * 0.4);
     if (!right) M.emit({ k: 'slide', m, move });
     return M.fine[m];

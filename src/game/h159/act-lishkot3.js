@@ -45,7 +45,7 @@ export const CHOTAMOT_ACT = stationAct({
         A.rr(r.x, r.y, r.w, r.h, 12, 'rgba(240,236,224,.15)', p.graded[r.v] ? (p.graded[r.v] >= 40 ? '#9FD08A' : '#FFD24A') : '#FFE9A0', 3);
         A.rr(r.x + 4, y(fill), r.w - 8, r.y + r.h - y(fill) - 4, 8, V.c);
         for (let q = 1; q <= V.top; q++) A.seg({ x: r.x, y: y(q) }, { x: r.x + 10, y: y(q) }, 'rgba(255,255,255,.5)', 2);
-        A.seg({ x: r.x - 8, y: y(tgt) }, { x: r.x + r.w + 8, y: y(tgt) }, `rgba(255,240,160,${0.65 + 0.35 * Math.sin(A.t * 5)})`, 4);
+        A.seg({ x: r.x - 8, y: y(tgt) }, { x: r.x + r.w + 8, y: y(tgt) }, S.v === r.v ? '#FFF0A0' : 'rgba(255,240,160,.8)', S.v === r.v ? 7 : 4);   // (rule 67 r1, ChatGPT: a steady line, bold on the touched vessel)
         A.text(V.name, r.x + r.w / 2, r.y + r.h + 18, { px: 14 }); if (S.v === r.v) A.text('🫗', r.x + r.w / 2, r.y - 26, { px: 28, stroke: false }); });
     }
     if (D.phase === 'table') {
@@ -81,20 +81,51 @@ export const MALBISH_ACT = stationAct({
   move(f, A, D, S) { if (S.drag) { S.drag.x = f.x; S.drag.y = f.y - LIFT; } },
   up(f, A, D, S) {
     const d = S.drag; S.drag = null; if (!d) return;
-    if (f.role === 'garb') { const k = A.scr(MB.x, FL + 2, MB.z); if (Math.hypot(d.x - k.x, d.y - k.y) > 120) return; const r = D.dress(d.item, d.s); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'order') A.pop(A.W / 2, 220, `קודם: ${GARB_NAME[GARB[D.cur().on.length]]}`, '#FFC0A0'); if (r === 'big') A.pop(A.W / 2, 220, 'גדול מדי: נגרר', '#FFC0A0'); if (r === 'small') A.pop(A.W / 2, 220, 'קטן מדי: לא מגיע', '#FFC0A0'); }
+    if (f.role === 'garb') { const F = figBox(A); if (!(d.x > F.x - 60 && d.x < F.x + 60 + F.w && d.y > F.y - 40 && d.y < F.y + F.h + 40)) return; const r = D.dress(d.item, d.s); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'order') A.pop(A.W / 2, 220, `קודם: ${GARB_NAME[GARB[D.cur().on.length]]}`, '#FFC0A0'); if (r === 'big') A.pop(A.W / 2, 220, 'גדול מדי: נגרר', '#FFC0A0'); if (r === 'small') A.pop(A.W / 2, 220, 'קטן מדי: לא מגיע', '#FFC0A0'); }
     if (f.role === 'worn') { const to = d.x > A.W / 2 ? 'wicks' : 'bin'; const r = D.worn(d.worn, to); A.snd(r === 'wrong' ? 'thud' : 'pop'); if (r === 'wrong') A.pop(A.W / 2, 220, 'מבלאי בגדי כהונה עושים פתילות', '#FFC0A0'); }
   },
   on: { ready(e, A, D, S, X) { A.snd('starPop'); try { X.sparks(MB.x, FL + 2.5, MB.z, 14); } catch (er) { /* */ } } },
-  hint(D) { return D.phase === 'dress' ? 'גררו בגד במידה הנכונה אל הכהן, לפי הסדר: מכנסיים, כתונת, אבנט, מגבעת' : D.phase === 'wicks' ? 'הבגד הבלוי: לסל הפתילות (ימין) או לפח (שמאל)?' : ''; },
+  hint(D) { return D.phase === 'dress' ? 'גררו אל הכהן את הבגד שמתאים לקווים המנוקדים, לפי הסדר: מכנסיים, כתונת, אבנט, מגבעת' : D.phase === 'wicks' ? 'הבגד הבלוי: לסל הפתילות (ימין) או לפח (שמאל)?' : ''; },
   draw(A, D, S) {
     const k = D.cur();
-    if (k) { const p = A.scr(MB.x + 1.4, FL, MB.z); A.text(`גובה: ${['נמוך', 'בינוני', 'גבוה'][k.h]} · היקף: ${['צר', 'בינוני', 'רחב'][k.g]}`, A.W / 2, 160, { px: 15 }); A.text(`כהן ${D.ki + 1} מתוך ${D.kohanim.length}`, A.W / 2, 184, { px: 13 }); A.text('📏', p.x + 20, p.y - 40, { px: 24, stroke: false }); k.on.forEach((g, i) => A.text('✓ ' + GARB_NAME[g], 90, 220 + i * 22, { px: 13, c: '#CFF0C0' })); }
-    if (D.phase === 'dress') tiles(A).forEach((t) => { if (S.drag && S.drag.item === t.item && S.drag.s === t.s) return; A.rr(t.x, t.y, t.w, t.h, 10, 'rgba(240,236,224,.9)', '#8A6A3A', 2); A.text(GARB_NAME[t.item], t.x + t.w / 2, t.y + 14, { px: 11, stroke: false, c: '#3A2A10' }); A.text(SIZES[t.s], t.x + t.w / 2, t.y + 32, { px: 16, stroke: false, c: '#3A2A10' }); });
+    if (k) { A.text(`כהן ${D.ki + 1} מתוך ${D.kohanim.length}`, 145, 160, { px: 13 }); figure(A, k, D.phase === 'dress' ? GARB[k.on.length] : null); }   // (rule 67 r1) no size text: the kohen's silhouette with dotted guides, the garments as shapes
+    if (D.phase === 'dress') tiles(A).forEach((t) => { if (S.drag && S.drag.item === t.item && S.drag.s === t.s) return; A.rr(t.x, t.y, t.w, t.h, 10, 'rgba(240,236,224,.9)', '#8A6A3A', 2); garbShape(A, t.item, t.s, t.x + t.w / 2, t.y + t.h / 2, 0.48); });
     if (D.phase === 'wicks') { panel(A, 40, A.H - 170, 200, 110, '🗑 לפח'); panel(A, A.W - 240, A.H - 170, 200, 110, '🪔 סל הפתילות'); }
-    if (S.drag) A.text(S.drag.item ? `${GARB_NAME[S.drag.item]} ${SIZES[S.drag.s]}` : '🧺 בגד בלוי', S.drag.x, S.drag.y, { px: 18 });
+    if (S.drag) { if (S.drag.item) garbShape(A, S.drag.item, S.drag.s, S.drag.x, S.drag.y, 1); else A.text('🧺 בגד בלוי', S.drag.x, S.drag.y, { px: 18 }); }
   },
 });
-function tiles(A) { const w = 66, h = 42, out = [], x0 = A.W - 4 * (w + 6) - 16, y0 = A.H - 3 * (h + 6) - 14; GARB.forEach((item, i) => SIZES.forEach((_, s) => out.push({ item, s, x: x0 + (3 - i) * (w + 6), y: y0 + s * (h + 6), w, h }))); return out; }   // (the probe: one row of 12 ran off the screen) a 4 × 3 grid at the right: a column per garment, a row per size
+// the kohen's 2D silhouette, left of centre: height h and girth g (0..2) scale it; dotted guides show where the NEXT garment must reach
+function figBox(A) { return { x: 60, y: 175, w: 170, h: Math.max(150, Math.min(320, A.H - 215)) }; }
+const figDims = (F, k) => { const sc = 0.78 + 0.11 * k.h, bw = F.h * (0.17 + 0.05 * k.g); return { cx: F.x + F.w / 2, top: F.y + F.h * (1 - sc), bot: F.y + F.h, bw, H: F.h * sc }; };
+function dotted(A, a, b, c) { const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 9)); for (let i = 0; i < n; i += 2) A.seg({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }, { x: a.x + (b.x - a.x) * (i + 1) / n, y: a.y + (b.y - a.y) * (i + 1) / n }, c, 3); }
+function figure(A, k, next) {
+  const F = figBox(A), d = figDims(F, k), C = 'rgba(30,24,20,.75)';
+  A.rr(F.x - 8, F.y - 8, F.w + 16, F.h + 16, 12, 'rgba(240,236,224,.12)', '#E9C46A', 2);
+  A.disc(d.cx, d.top + d.H * 0.08, d.H * 0.075, C); A.rr(d.cx - d.bw / 2, d.top + d.H * 0.17, d.bw, d.H * 0.45, 10, C); A.rr(d.cx - d.bw / 2 + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, C); A.rr(d.cx + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, C);
+  for (let q = 0; q <= 4; q++) A.seg({ x: F.x + F.w + 2, y: F.bot - F.h * q / 4 }, { x: F.x + F.w + 10, y: F.bot - F.h * q / 4 }, '#C9A43A', 2);
+  for (const g of k.on) garbOn(A, g, d, k);
+  if (next) { const G = '#FFD24A'; const ex = garbExt(next, d, next === 'avnet' ? k.g : next === 'migbaat' ? 1 : k.h, k);
+    dotted(A, { x: ex.x0, y: ex.y0 }, { x: ex.x1, y: ex.y0 }, G); dotted(A, { x: ex.x0, y: ex.y1 }, { x: ex.x1, y: ex.y1 }, G); dotted(A, { x: ex.x0, y: ex.y0 }, { x: ex.x0, y: ex.y1 }, G); dotted(A, { x: ex.x1, y: ex.y0 }, { x: ex.x1, y: ex.y1 }, G); }
+}
+// where a garment of size s sits on figure d (the right size matches the guides exactly; smaller is short, bigger drags)
+function garbExt(item, d, s, k) {
+  const fit = (want) => 1 + 0.16 * (s - want), H = d.H, cx = d.cx;
+  if (item === 'michnasayim') { const h = H * 0.3 * fit(k.h); return { x0: cx - d.bw / 2 - 2, x1: cx + d.bw / 2 + 2, y0: d.top + H * 0.55, y1: d.top + H * 0.55 + h }; }
+  if (item === 'ketonet') { const h = H * 0.72 * fit(k.h); return { x0: cx - d.bw / 2 - 6, x1: cx + d.bw / 2 + 6, y0: d.top + H * 0.17, y1: d.top + H * 0.17 + h }; }
+  if (item === 'avnet') { const w = (d.bw + 12) * fit(k.g); return { x0: cx - w / 2, x1: cx + w / 2, y0: d.top + H * 0.4, y1: d.top + H * 0.46 }; }
+  const w = H * 0.17 * fit(1); return { x0: cx - w / 2, x1: cx + w / 2, y0: d.top - H * 0.04, y1: d.top + H * 0.08 };
+}
+const GC = { michnasayim: '#F4EEDC', ketonet: '#FBF7EA', avnet: '#7A5AA8', migbaat: '#FFFDF2' };
+function garbOn(A, item, d, k) { const e = garbExt(item, d, item === 'avnet' ? k.g : item === 'migbaat' ? 1 : k.h, k); A.rr(e.x0, e.y0, e.x1 - e.x0, e.y1 - e.y0, item === 'migbaat' ? 10 : 6, GC[item], '#6A5A3A'); }
+function garbShape(A, item, s, x, y, sc) {   // a garment as a shape: its length or width grows with the size
+  const L = (1 + 0.28 * s) * sc, c = GC[item], o = '#6A5A3A';
+  if (item === 'michnasayim') { A.rr(x - 22 * sc, y - 22 * L, 20 * sc, 44 * L, 5, c, o); A.rr(x + 2 * sc, y - 22 * L, 20 * sc, 44 * L, 5, c, o); }
+  else if (item === 'ketonet') { A.rr(x - 18 * sc, y - 34 * L, 36 * sc, 68 * L, 8, c, o); A.rr(x - 34 * sc, y - 34 * L, 16 * sc, 26 * sc, 5, c, o); A.rr(x + 18 * sc, y - 34 * L, 16 * sc, 26 * sc, 5, c, o); }
+  else if (item === 'avnet') A.rr(x - 32 * L, y - 6 * sc, 64 * L, 12 * sc, 5, c, o);
+  else { A.disc(x, y, 18 * L, c, o, 2); A.rr(x - 20 * L, y + 4 * sc, 40 * L, 8 * sc, 4, c, o); }
+}
+
+function tiles(A) { const w = 66, h = 62, out = [], x0 = A.W - 4 * (w + 6) - 16, y0 = A.H - 3 * (h + 6) - 14; GARB.forEach((item, i) => SIZES.forEach((_, s) => out.push({ item, s, x: x0 + (3 - i) * (w + 6), y: y0 + s * (h + 6), w, h }))); return out; }   // (the probe: one row of 12 ran off the screen) a 4 × 3 grid at the right: a column per garment, a row per size
 const tileAt = (A, f) => tiles(A).find((t) => inRect(f, t)) || null;
 
 /* ───────── בית אבטינס ───────── */
@@ -122,7 +153,8 @@ export const AVTINAS_ACT = stationAct({
     A.disc(c.x, c.y, 150, 'rgba(90,90,96,.92)', '#C9C9D0', 6);
     for (const q of D.pool) { const f = Math.min(1, D.fine[q]), n = Math.round(14 * (1 - f)) + 3; for (let i = 0; i < n; i++) { const a = i * 2.4 + q.length, r = (q === 'crystal' ? 120 : q === 'resin' ? 135 : 60) - (q === m ? 0 : 20) - i * (q === 'bark' ? 3 : 1); A.disc(c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 7 : 5) * (1 - f * 0.6), SAMC[q], q === m ? '#FFF' : null, 1); } }
     D.pool.forEach((q, i) => { const x = A.W / 2 - (D.pool.length - 1) * 80 + i * 160, f = Math.min(1, D.fine[q]); A.text(SAM[q].name, x, A.H - 70, { px: 14, c: q === m ? '#FFD24A' : '#FFF6E0' }); A.rr(x - 50, A.H - 54, 100, 10, 5, 'rgba(255,255,255,.15)'); A.rr(x - 50, A.H - 54, 100 * f, 10, 5, f >= 0.95 ? '#9FD08A' : '#FFD24A'); });
-    if (D.phase === 'grind' && D.t - D.lastCall < AV.WIN + 0.3 && D.calls) A.text(D.answered ? '"היטב הדק"' : '"הדק היטב…"', c.x, c.y - 180, { px: 22, c: '#FFE9A0' });
+    if (D.phase === 'grind' && D.calls && !D.answered) A.text('"הדק היטב…" — הלמו!', c.x, c.y - 180, { px: 22, c: '#FFE9A0' });   // (rule 67 r1) the call stays until answered
+    else if (D.phase === 'grind' && D.calls && D.t - D.lastCall < 2) A.text('"היטב הדק"', c.x, c.y - 180, { px: 18, c: '#CFF0C0' });
     A.rr(A.W - 80, 170, 40, 120, 10, 'rgba(240,236,224,.15)', '#FFE9A0', 2); A.rr(A.W - 76, 170 + 116 * (1 - Math.min(12, S.jar) / 12), 32, 116 * Math.min(12, S.jar) / 12, 8, '#C8962A'); A.text('המלאי', A.W - 60, 304, { px: 12 });
     A.rr(A.W / 2 - 100, 150, 200, 8, 4, 'rgba(255,255,255,.15)'); A.rr(A.W / 2 - 100, 150, 200 * Math.min(1, D.t / AV.T), 8, 4, '#C8962A');
   },
@@ -142,12 +174,19 @@ export const SHAYARA_ACT = stationAct({
     if (S.play || D.done) return null;
     if (hitBtn(f, S.goB)) { const r = D.go(); if (r === 'notReady') A.pop(A.W / 2, 220, 'כל שיירה צריכה דרך עד שער ההר'); else S.play = { R: D.last, t: 0 }; return null; }
     for (const v of D.villages) if (hitBtn(f, S['v' + v.id])) { S.sel = v.id; A.snd('ui'); return null; }
-    const c = cellOf(A, f); if (!c) return null;
+    const G = mapG(A), pz = D.map.plaza.find((p) => { const q = cellC(G, p); return Math.hypot(f.x - q.x, f.y - q.y) < Math.max(40, G.s * 0.75); });   // (rule 67 r1) a 64dp+ target round the plaza
+    const c = pz ? pz.slice() : cellOf(A, f); if (!c) return null;
     const P = D.paths[S.sel], last = P[P.length - 1];
-    if (D.map.plaza.some((p) => p[0] === c[0] && p[1] === c[1]) && P.some((q) => q[0] === c[0] && q[1] === c[1]) && !(last[0] === c[0] && last[1] === c[1])) { D.wait(S.sel, c); A.snd('ui'); return null; }
+    if (pz && P.some((q) => q[0] === c[0] && q[1] === c[1]) && !(last[0] === c[0] && last[1] === c[1])) { D.wait(S.sel, c); A.snd('ui'); return null; }
     f.data = { last: last.slice() }; return 'draw';
   },
-  move(f, A, D, S) { const c = cellOf(A, f); if (!c) return; const r = D.draw(S.sel, c); if (r === 'ok' || r === 'gate' || r === 'back') A.snd('xpTick'); },
+  move(f, A, D, S) {   // (rule 67 r1) snap to cell centres and fill the cells a fast finger skipped, one orthogonal step at a time
+    const c = cellOf(A, f); if (!c) return;
+    for (let g = 0; g < 20; g++) { const P = D.paths[S.sel], L = P[P.length - 1]; if (L[0] === c[0] && L[1] === c[1]) break;
+      const dx = c[0] - L[0], dy = c[1] - L[1], nx = Math.abs(dx) >= Math.abs(dy) ? [L[0] + Math.sign(dx), L[1]] : [L[0], L[1] + Math.sign(dy)];
+      const back = P.length > 1 && P[P.length - 2][0] === c[0] && P[P.length - 2][1] === c[1];
+      const r = D.draw(S.sel, back ? c : nx); if (r === 'ok' || r === 'gate' || r === 'back') A.snd('xpTick'); else break; }
+  },
   on: { stuck(e, A) { A.buzz(40); A.snd('crack'); setTimeout(() => A.pop(A.W / 2, 200, 'נפגשו במעבר הצר: החמורים נוערים. חזרו לתכנון', '#FFC0A0'), 1500); }, arrived(e, A) { A.snd('fanfare'); } },
   hint(D, S) { return D.phase === 'plan' ? 'בחרו שיירה וציירו את דרכה עד שער ההר. במעבר הצר רק אחת בכל פעם: "חכה כאן" ברחבה' : ''; },
   draw(A, D, S) {
@@ -174,6 +213,6 @@ export const SHAYARA_ACT = stationAct({
     S.goB = bigBtn(A, R.x, R.y, '▶', 'צאו', D.ready() && !S.play);
   },
 });
-function mapG(A) { const s = Math.min((A.W - 300) / SY.W, (A.H - 230) / SY.H); return { s, x: A.W / 2 - (s * SY.W) / 2, y: 160 }; }
+function mapG(A) { const s = Math.min((A.W - 300) / SY.W, (A.H - 190) / SY.H); return { s, x: A.W / 2 - (s * SY.W) / 2, y: 145 }; }
 const cellC = (G, c) => ({ x: G.x + c[0] * G.s + G.s / 2, y: G.y + c[1] * G.s + G.s / 2 });
 function cellOf(A, f) { const G = mapG(A), x = Math.floor((f.x - G.x) / G.s), y = Math.floor((f.y - G.y) / G.s); return x >= 0 && y >= 0 && x < SY.W && y < SY.H ? [x, y] : null; }

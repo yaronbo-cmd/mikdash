@@ -2252,9 +2252,10 @@ function sB3() {
     // the cards of rank 3: the corners of the bird offerings (SW under the line, SE over it), the scale's table at Nikanor (BOOK.sB2.card)
     card3: { swLow: { x: -51.5, z: 10, y: 18.5 }, seHigh: { x: -24.5, z: 10, y: 23 }, scale: { x: -16, z: 14 }, north: { x: -38, z: -40 }, cam: { birds: { eye: [-38, 30, 36], aim: [-38, 20, 10] }, scale: { eye: [-6, 22, 24], aim: [-16, 17, 14] }, north: { eye: [-20, 34, -16], aim: [-38, 16, -40] } }, src: 'זבחים ה, ה; ו, ב–ה; מנחות ז; קינים א' },
     // the chambers of rank 3 (their work at the door in the court, [מח]): the seals, the dresser, Beit Avtinas
-    chotamot: { x: -70, z: 62, cam: { eye: [-58, 27, 74], aim: [-70, 17, 62] }, src: 'שקלים ה, א; ה, ג–ד' },
-    malbish: { x: -70, z: 44, cam: { eye: [-57, 26, 56], aim: [-70, 17.5, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
-    avtinas: { x: -38, z: 71, y: 50, door: { x: -38, z: 62 }, cam: { eye: [-28, 27, 74], aim: [-38, 17, 63] }, src: 'שקלים ה, א; יומא א, ה; כריתות ו, א–ב' },
+    chotamot: { x: -70, z: 62, cam: { eye: [-57, 26, 49], aim: [-70, 17, 62] },   // (the probe: the eye stood outside the court's wall)
+      src: 'שקלים ה, א; ה, ג–ד' },
+    malbish: { x: -70, z: 44, cam: { eye: [-56, 26, 32], aim: [-70, 17.5, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
+    avtinas: { x: -38, z: 71, y: 50, door: { x: -38, z: 62 }, cam: { eye: [-29, 26, 48], aim: [-38, 17, 62] }, src: 'שקלים ה, א; יומא א, ה; כריתות ו, א–ב' },
     // layer 3, the wood caravan: the map round Jerusalem (the camera high over the Mount); the map's grid on the screen
     shayara: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, src: 'תענית ד, ה' },
     // the rank-up ceremony "ותיק": the sudar handed at the SW corner, then the camera over the five new stations

@@ -76,9 +76,10 @@ window.__P159STEP = function (a) {
     if (id === 'avtinas') { for (let i = 0; i < 6; i++) D.stroke({ resin: 'scrape', bark: 'pound', crystal: 'circle' }[D.top()]); return 'ok'; }
     if (id === 'shayara') {
       if (D.phase !== 'plan') return 'ok';
-      const M = D.map, pz = M.plaza[0];
-      const line = (from, via) => { const out = []; let c = from.slice(); for (const t of via) while (c[0] !== t[0] || c[1] !== t[1]) { if (c[0] !== t[0] && !D.map.rocks.has((c[0] + Math.sign(t[0] - c[0])) + ',' + c[1])) c = [c[0] + Math.sign(t[0] - c[0]), c[1]]; else c = [c[0], c[1] + Math.sign(t[1] - c[1])]; out.push(c); } return out; };
-      D.villages.forEach((v, i) => { D.clear(v.id); const via = i === 0 ? [[v.at[0], 4], [7, 4], M.gate] : [[6, pz[1]], pz, [7, 4], M.gate]; for (const c of line(v.at, via)) D.draw(v.id, c); if (i > 0) D.wait(v.id, pz); });
+      const M = D.map, pz = M.plaza[0], K = (c) => c[0] + ',' + c[1];
+      const bfs = (a, b, ban) => { const prev = new Map([[K(a), null]]), q = [a]; while (q.length) { const c = q.shift(); if (K(c) === K(b)) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [c[0] + dx, c[1] + dy]; if (!D.free(n) || prev.has(K(n)) || (ban && ban.has(K(n)))) continue; prev.set(K(n), c); q.push(n); } } const p = []; let c = b; while (c) { p.unshift(c); c = prev.get(K(c)); } return p; };
+      const near = new Set([K([pz[0], pz[1] + 1]), K([pz[0], pz[1] - 1]), K([pz[0] + 1, pz[1]])].filter((k) => k !== K(M.narrow[0])));
+      D.villages.forEach((v, i) => { D.clear(v.id); const P = i === 0 ? bfs(v.at, M.gate, new Set([K(pz)])) : bfs(v.at, pz, near).concat(bfs(pz, M.gate).slice(1)); for (const c of P.slice(1)) D.draw(v.id, c); if (i > 0) D.wait(v.id, pz); });
       const r = D.go(); return r === 'done' ? 'ok' : 'end';
     }
   } catch (e) { return 'err ' + e.message; }

@@ -7,3 +7,9 @@
 **כלל 67:** תדריך docs/brainstorm/build-157/01-brief-bikoret-he.md מוכן; לא נשלח עדיין כי Chrome במחשב bo-nuc לא מחובר (6.12 ~22:40 UTC). לשלוח ל־Gemini ול־ChatGPT, לאסוף ל־02/03, לתקן כל חלק מתחת ל־9.
 **אחרי שעובר:** כרטיס פרסום → build-157 + PR טיוטה + מנוי.
 **גל 2 (דרגה 2):** תדריך סבב 1 docs/brainstorm/shlav-b-gal-2/01-brief-sevev-1-he.md (פיס, תפוח, מערכה שנייה, ברקאי+טלה, אברים לכבש, שלמים, מנחה, לשכות עצים/טלאים/כלים). ממתין לשליחה לכלים. בנייה 158.
+
+## עדכון 7.12.2026
+- **כלל 67 עבר:** Gemini 9.0–9.3 (3 סבבים), ChatGPT 9.1–9.4 (2 סבבים). docs/brainstorm/build-157/02–06.
+- **פורסם** 7.12 06:33 UTC אחרי הקשה של ירון: https://yaronbo-cmd.github.io/mikdash/v/157/#shift157 (ובדיקה: #test157). PR טיוטה #43 (בסיס: ענף 156).
+- הפרסום הראשון נכשל בשגיאת GitHub (artifact metadata); הרצה חוזרת באותו run נכשלה ("Multiple artifacts"), הפעלה חדשה של pages.yml על main הצליחה.
+- **הבא:** הערות ירון מהטלפון (ChatGPT ביקש לבדוק את הכיור בטלפון אמיתי). גל 2 = בנייה 158 בשרשור cmsg_013bkBjE1oB1i8ctMNyjhf6kXoMjMjjSmYEw8dUtnQ7C5V.

@@ -44,7 +44,9 @@ export function simulate(map, paths, waits) {
   const narrowK = new Set(map.narrow.map(key));
   const C = map.villages.map((v) => ({ id: v.id, path: paths[v.id], i: 0, hold: 0, inNarrow: 0, done: false, t: 0 }));
   const busy = new Map();   // narrow key -> caravan id while inside (LEN beats)
+  const log = [];          // the caravans' cell index at each beat (the act plays it back)
   for (let t = 1; t < 200; t++) {
+    log.push(C.map((c) => c.i));
     for (const c of C) {
       if (c.done) continue;
       if (c.inNarrow) { c.inNarrow--; if (!c.inNarrow) busy.delete(key(c.path[c.i])); else continue; }
@@ -59,15 +61,15 @@ export function simulate(map, paths, waits) {
       }
       const nk = key(nxt);
       if (narrowK.has(nk)) {
-        if (busy.has(nk)) return { ok: false, stuck: { cell: nxt, t, ids: [busy.get(nk), c.id] } };
+        if (busy.has(nk)) { log.push(C.map((q) => q.i)); return { ok: false, stuck: { cell: nxt, t, ids: [busy.get(nk), c.id] }, log }; }
         busy.set(nk, c.id); c.i++; c.inNarrow = SY.LEN; continue;
       }
       c.i++; if (map.up.has(nk)) c.hold = 1;
       if (c.i === c.path.length - 1) { c.done = true; c.t = t; }
     }
-    if (C.every((c) => c.done)) return { ok: true, stuck: null, arrive: Object.fromEntries(C.map((c) => [c.id, c.t])) };
+    if (C.every((c) => c.done)) { log.push(C.map((c) => c.i)); return { ok: true, stuck: null, arrive: Object.fromEntries(C.map((c) => [c.id, c.t])), log }; }
   }
-  return { ok: false, stuck: null };
+  return { ok: false, stuck: null, log };
 }
 export function makeShayara(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0, map = mapFor(lv, n);

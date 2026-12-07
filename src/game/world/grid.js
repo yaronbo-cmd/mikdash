@@ -2239,7 +2239,7 @@ function sB3() {
     dam: {
       ring: { x: -47, z: -33.5 }, ne: { x: -24.5, z: -17 }, sw: { x: -51.5, z: 10 }, se: { x: -24.5, z: 10 }, nw: { x: -51.5, z: -17 },
       yesodS: { x: -38, z: 12.5 }, holes: { x: -53.5, z: 12 }, line: LINE,
-      cam: { ring: { eye: [-34, 26, -22], aim: [-47, 17, -33.5] }, ne: { eye: [-10, 23, -30], aim: [-24.5, 19.5, -17] }, sw: { eye: [-66, 23, 24], aim: [-51.5, 19.5, 10] }, se: { eye: [-10, 25, 24], aim: [-24.5, 22.5, 10] }, yesod: { eye: [-40, 22, 30], aim: [-45, 16.5, 12.5] } },
+      cam: { ring: { eye: [-40, 22, -27], aim: [-47, 16.8, -33.5] }, ne: { eye: [0, 26, -40], aim: [-24.5, 20, -17] }, sw: { eye: [-76, 26, 33], aim: [-51.5, 20, 10] }, se: { eye: [-2, 28, 33], aim: [-24.5, 22.5, 10] }, yesod: { eye: [-68, 24, 28], aim: [-53.5, 17, 12] } },
       src: 'תמיד ד, א; זבחים ה, ד; מידות ג, א–ב',
     },
     // station 14: the marble tables (x −50 … −26, z −56), the hooks and dwarf pillars (z −60), the rinsing chamber's door

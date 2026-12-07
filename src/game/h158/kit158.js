@@ -55,3 +55,20 @@ export function quiet(on, rect, fire) {
   quiet157(on, rect, fire);
   try { const L = globalThis.__T && globalThis.__T.life; if (L && L.setWalkers) L.setWalkers(!on); } catch (e) { /* */ }
 }
+
+/** ── b158 ── (rule 67 round 1, Gemini: the comparison in ONE frame, as a before/after slider) the two lambs' same detail side by side
+ *  in one split lens: this lamb on the left half, its neighbour on the right, a gold divider between; a red slash on a blemish. And
+ *  the focus ring on the lamb's body where the torch looks (the 3D spot), so the eye knows what the lens shows. */
+export function pairLens(A, x, y, icon, mum, label, mum2, focus) {
+  if (focus) { const k = 0.5 + 0.5 * Math.sin(A.t * 8); A.disc(focus.x, focus.y, 14 + 4 * k, null, '#FFD24A', 3); }
+  const W = 230, H = 112, x0 = Math.max(10, Math.min(A.W - W - 10, x - W / 2)), y0 = Math.max(160, y - H - 70);
+  A.rr(x0, y0, W, H, 18, 'rgba(240,232,212,.96)', '#FFD24A', 4);
+  A.seg({ x: x0 + W / 2, y: y0 + 6 }, { x: x0 + W / 2, y: y0 + H - 6 }, '#C9A43A', 3);
+  for (const [i, m] of [[0, mum], [1, mum2]]) {
+    const cx = x0 + W / 4 + i * W / 2, cy = y0 + 48;
+    A.text(icon, cx, cy, { px: 40, stroke: false });
+    if (m) A.seg({ x: cx - 22, y: cy + 20 }, { x: cx + 22, y: cy - 20 }, '#E03A2A', 5);
+    A.text(i ? 'השכן' : 'זה', cx, y0 + H - 16, { px: 13, c: '#3A2A10', stroke: false });
+  }
+  if (label) A.text(label, x0 + W / 2, y0 - 14, { px: 14, c: '#FFE9A0' });
+}

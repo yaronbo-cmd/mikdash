@@ -10,7 +10,7 @@
  *  · THE THREE BLASTS at the upper gate: RIGHT taps on the memune's sign; three rings of sound spread over the city. */
 import { makeBarkai, BK, BMUM } from './m-barkai.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { S2, FL, lambMesh, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, lens } from './kit158.js';
+import { S2, FL, lambMesh, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, lens , pairLens } from './kit158.js';
 import { TITLES } from './plan158.js';
 
 const B = S2.barkai, TL = S2.taleh, SH = S2.shaar;
@@ -111,7 +111,7 @@ export const BARKAI_ACT = {
         }
         if (D.phase === 'lamb') {
           for (let i = 0; i < lambs.length; i++) { const p = pickBtn(A, i); if (!p) continue; if (D.lambs[i].pre) A.text('נבדק בלשכה: מום', p.x, p.y, { px: 13, c: '#DDE6FF' }); else A.button(p.x, p.y, 30, '✓', { label: 'תמים', px: 20, line: i === cur ? '#FFD24A' : undefined }); }
-          if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const r = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const r2 = D.lambs[nb] && !D.lambs[nb].pre ? D.lens(nb, s, sideOf(nb)) : null; lens(A, tor.x, tor.y, ICON[s], !!r.mum, r.mum ? BMUM[r.mum].name : '', false); const sx = tor.x < A.W / 2 ? tor.x + 120 : tor.x - 120; A.disc(sx, tor.y - 90, 40, 'rgba(240,236,220,.9)', r2 && r2.mum ? '#E03A2A' : '#9FD08A', 3); A.text(ICON[s], sx, tor.y - 92, { px: 30, stroke: false }); A.text(r2 && r2.mum ? 'הטלה השכן: מום' : 'הטלה השכן: כך נראה שלם', sx, tor.y - 140, { px: 12, c: '#CFF0C0' }); } }
+          if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const r = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const r2 = D.lambs[nb] && !D.lambs[nb].pre ? D.lens(nb, s, sideOf(nb)) : null; { const w = worldSpot(cur, s), fq = A.scr(w.x, w.y, w.z); pairLens(A, tor.x, tor.y, ICON[s], !!r.mum, r.mum ? BMUM[r.mum].name : 'השוו: זה מול השכן', !!(r2 && r2.mum), fq); } } }
           A.text(lv === 3 ? 'יש מום שרואים רק מצד אחד: סובבו (שמאל)' : 'מי מהם תמים? השוו פרט מול פרט', A.W / 2, 150, { px: 15 });
         }
         if (D.phase === 'cup') { const r = ringAt(A); A.disc(r.x, r.y, 48, D.cupIn ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.1)', '#FFD24A', 3); A.text('🏆', cupAt ? cupAt.x : r.x - 90, cupAt ? cupAt.y : r.y + 60, { px: 34, stroke: false }); A.rr(A.W / 2 - 80, 170, 160, 10, 5, 'rgba(30,20,10,.5)'); A.rr(A.W / 2 - 80, 170, 160 * Math.min(1, D.hold / BK.HOLD), 10, 5, '#FFD24A'); A.text('הטלה שותה רק כשהכוס יציבה', A.W / 2, 150, { px: 15 }); }

@@ -10,7 +10,7 @@
 import { makeEtzim, makeTlaim, makeKelim, LK, TMUM, VESSELS } from './m-lishkot.js';
 import { WOODS } from '../h157/m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, lambMesh, kohenMesh, visitOf, finishAct, quiet, LIFT, logMesh, lens } from './kit158.js';
+import { S2, lambMesh, kohenMesh, visitOf, finishAct, quiet, LIFT, logMesh, lens , pairLens } from './kit158.js';
 import { TITLES } from './plan158.js';
 
 const ET = S2.etzim, TA = S2.tlaim, KE = S2.kelim;
@@ -24,7 +24,7 @@ export const ETZIM_ACT = {
   make(m, X) {
     const lv = m.lv | 0 || 1, FL = floorOf(ET);
     const D = makeEtzim({ lv, n: visitOf(X, 'etzim') });
-    let ev = 0, meshes = {}, drag = null, held = null, lensOn = null, cracks = [];
+    let ev = 0, meshes = {}, drag = null, held = null, lensOn = null, cracks = []; const crackAt = {};
     const rowXZ = (r, i) => ({ x: ET.x - 4 + i * 1.4, z: ET.z - 3 + r * 2.4 });
     const bench = { x: ET.x + 4, z: ET.z + 1 }, side = { x: ET.x + 5, z: ET.z - 4 };
     const def = {
@@ -52,6 +52,7 @@ export const ETZIM_ACT = {
       frame(dt, A) {
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];
+          if (e.k === 'crack') crackAt[e.r] = D.logs.filter((q) => q.at).length;
           if (e.k === 'crack') A.pop(A.W / 2, 220, e.why === 'worm' ? 'תולעת! השורה נחתכה — הוציאו אותו לצד' : 'זית וגפן לא למערכה — לצד', '#FFC0A0');
           if (e.k === 'gold') { const c = rowXZ(e.r, 1); try { X.sparks(c.x, FL + 1, c.z, 20); X.play('chime'); } catch (er) { /* */ } }
           if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'עצים למחר'), 900); }
@@ -60,6 +61,9 @@ export const ETZIM_ACT = {
       },
       draw(g, A) {
         for (let r = 0; r < LK.ROWS; r++) { const c = A.scr(ET.x - 2.6, FL + 0.2, ET.z - 3 + r * 2.4); A.text(D.gold.includes(r) ? '✦ שורה זהובה' : D.rowCracked(r) ? '⚡ חתוכה' : `שורה ${r + 1}`, c.x - 90, c.y, { px: 13, c: D.gold.includes(r) ? '#FFD24A' : D.rowCracked(r) ? '#FF8A6A' : '#FFF6E0' }); }
+        // (rule 67 round 1, Gemini: the crack spreads a little with every other log handled while the wormy one is still in it —
+        //  quiet urgency without a timer, as Bridge Constructor's spreading crack)
+        for (let r = 0; r < LK.ROWS; r++) if (D.rowCracked(r)) { const n = D.logs.filter((q) => q.at).length - (crackAt[r] || 0), u = Math.min(1, 0.3 + 0.17 * n), ra = rowXZ(r, -0.5), rb = rowXZ(r, 2.5), a = A.scr(ra.x, FL + 0.9, ra.z), b = A.scr(rb.x, FL + 0.9, rb.z); let px = a.x, py = a.y; for (let i = 1; i <= 8; i++) { const t = (i / 8) * u, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + (i % 2 ? -6 : 6); A.seg({ x: px, y: py }, { x, y }, '#FF6A3A', 3 + u * 2); px = x; py = y; } }
         const s = A.scr(side.x, FL + 0.2, side.z); A.text('פסול', s.x, s.y + 20, { px: 13, c: '#FFC0A0' });
         if (lensOn && held) { const q = D.logs.find((x) => x.id === held); lens(A, lensOn.x, lensOn.y, q.w === 'zayit' ? '🫒' : q.w === 'gefen' ? '🍇' : '🪵', q.worm || !WOODS[q.w].kosher, q.worm ? 'חור של תולעת' : `${WOODS[q.w].name}: ${WOODS[q.w].look}`, true); }
         if (drag) A.text('🪵', drag.x, drag.y, { px: 34, stroke: false });
@@ -110,7 +114,7 @@ export const TLAIM_ACT = {
       },
       draw(g, A) {
         for (let i = 0; i < lambs.length; i++) { const b = btnXY(A, i), q = D.flock[i]; if (q.marked) { A.text(q.marked === 'tamim' ? '✓ תמים — לדיר' : '✗ מום', b.t.x + 35, b.t.y, { px: 14, c: q.marked === 'tamim' ? '#CFF0C0' : '#FFC0A0' }); continue; } A.button(b.t.x, b.t.y, 26, '✓', { px: 18, line: i === cur ? '#FFD24A' : undefined }); A.button(b.m.x, b.m.y, 26, '✗', { px: 18 }); }
-        if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const mum = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const m2 = D.lens(nb, s, sideOf(nb)); lens(A, tor.x, tor.y, ICON[s], !!mum, mum ? TMUM[mum] : '', false); const sx = tor.x < A.W / 2 ? tor.x + 120 : tor.x - 120; A.disc(sx, tor.y - 90, 40, 'rgba(240,236,220,.9)', m2 ? '#E03A2A' : '#9FD08A', 3); A.text(ICON[s], sx, tor.y - 92, { px: 30, stroke: false }); A.text(m2 ? 'השכן: מום' : 'השכן: כך נראה שלם', sx, tor.y - 140, { px: 12, c: '#CFF0C0' }); } }
+        if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const mum = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const m2 = D.lens(nb, s, sideOf(nb)); { const w = worldSpot(cur, s), fq = A.scr(w.x, w.y, w.z); pairLens(A, tor.x, tor.y, ICON[s], !!mum, mum ? TMUM[mum] : 'השוו: זה מול השכן', !!m2, fq); } } }
         A.text(`סומנו ${D.flock.filter((q) => q.marked).length} מתוך 3`, A.W / 2, 150, { px: 15 });
       },
       at() { return { x: TA.x, y: FL + 2, z: TA.z }; },
@@ -135,6 +139,7 @@ export const KELIM_ACT = {
   stand() { return { x: KE.x + 4, z: KE.z + 5, face: [KE.x, KE.z] }; },
   prepare() {},
   make(m, X) {
+    let blockCue = null;
     const lv = m.lv | 0 || 1, FL = floorOf(KE);
     const D = makeKelim({ lv, n: visitOf(X, 'kelim') });
     let ev = 0, drag = null, held = null;
@@ -149,7 +154,7 @@ export const KELIM_ACT = {
         const s = slotAt(A, f.x, f.y);
         if (D.phase === 'arrange') { if (!s) return null; const q = D.list.find((x) => !x.slot); if (q && D.free(s)) { D.place(q.id, s); A.snd('thud'); A.buzz(6); } return null; }
         if (!s) return null;
-        if (D.slots[s] && D.blocked(s)) { A.pop(f.x, f.y - 70, 'חסום: הזיזו קודם את הכלי שלפניו', '#DDE6FF'); return null; }
+        if (D.slots[s] && D.blocked(s)) { A.pop(f.x, f.y - 70, 'חסום: הזיזו הצידה את הכלי שלפניו', '#DDE6FF'); blockCue = { s: 'f' + s.slice(1), t: A.t }; A.snd('ui'); A.buzz(12); return null; }   // (rule 67 round 1, both tools: the blocker pulses, an arrow shows it slides aside)
         if (D.slots[s]) { held = s; drag = { x: f.x, y: f.y - LIFT }; return 'v'; }
         return null;
       },
@@ -166,6 +171,8 @@ export const KELIM_ACT = {
         if (D.phase === 'arrange') { const q = D.list.find((x) => !x.slot); if (q) { const R = A.right(); A.text(VESSELS[q.v].icon, R.x, R.y, { px: 40, stroke: false }); A.text(VESSELS[q.v].name, R.x, R.y + 36, { px: 14 }); } A.text(`סודרו ${D.list.filter((x) => x.slot).length} מתוך ${D.list.length}`, A.W / 2, 150, { px: 15 }); }
         if (D.phase === 'fetch' && !D.done) { const a = D.asks[D.ai]; A.rr(A.W / 2 - 120, 170, 240, 56, 18, 'rgba(30,20,10,.75)', '#FFD24A', 2); A.text(`הממונה: ${VESSELS[a].icon} ${VESSELS[a].name}`, A.W / 2, 198, { px: 20, c: '#FFE9A0' }); A.text(`בקשה ${D.ai + 1} מתוך 3`, A.W / 2, 150, { px: 14 }); }
         if (drag && held) { const id = D.slots[held]; if (id) A.text(VESSELS[D.list.find((x) => x.id === id).v].icon, drag.x, drag.y, { px: 30, stroke: false }); }
+        if (blockCue && A.t - blockCue.t < 2.6 && D.slots[blockCue.s]) { const p = slotXZ(blockCue.s), q = A.scr(p.x, FL + 1.2, p.z), k = 0.5 + 0.5 * Math.sin((A.t - blockCue.t) * 10); A.disc(q.x, q.y, 26 + 8 * k, 'rgba(255,210,90,.22)', '#FFD24A', 4); const dx = 40 + 14 * k; A.text('⬅', q.x - dx, q.y, { px: 26, c: '#FFE9A0' }); A.text('➡', q.x + dx, q.y, { px: 26, c: '#FFE9A0' }); A.text('גררו הצידה', q.x, q.y + 42, { px: 14, c: '#FFE9A0' }); }
+        if (drag && held) for (const s of allSlots()) if (D.free(s)) { const p = slotXZ(s), q = A.scr(p.x, FL + 1.2, p.z); A.disc(q.x, q.y, 14, 'rgba(160,230,140,.25)', '#9FD08A', 2); }
       },
       at() { return { x: KE.x, y: FL + 2, z: KE.z }; },
       dbg() { return { phase: D.phase, placed: D.list.filter((x) => x.slot).length, ai: D.ai, pts: D.pts, done: D.done }; },

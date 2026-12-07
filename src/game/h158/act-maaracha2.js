@@ -21,6 +21,7 @@ export const MAARACHA2_ACT = {
   stand() { return { x: -38, z: 14, face: [P.x, P.z] }; },
   prepare() {},
   make(m, X) {
+    const tone = { t: 0 };
     const lv = m.lv | 0 || 1;
     const D = makeMaaracha2({ lv, n: visitOf(X, 'maaracha2') });
     { const d = midGet({ X }, 'maaracha2'); if (d) D.restore(d); }
@@ -75,6 +76,8 @@ export const MAARACHA2_ACT = {
         if (D.phase === 'light') {
           let t = 0; for (const f of A.F.values()) if (f.role === 'lean') t = Math.max(-1, Math.min(1, (f.x - f.x0) / DP.slider));
           D.lean(t, dt);
+          // (rule 67 round 1, Gemini: a rising pitch as the lean comes to the gap's way, a click when the flame catches it)
+          if (D.wait) { const way = D.gapWay(D.at), near = way === 0 ? 1 - Math.min(1, Math.abs(t) / 0.6) : Math.max(0, Math.min(1, (t * way) / 0.35)); tone.t -= dt; if (tone.t <= 0 && near > 0.05) { tone.t = 0.16 - near * 0.08; try { X.play('xpTick', { n: Math.round(near * 7) }); } catch (er) { /* */ } A.buzz(Math.round(2 + near * 6)); } }
           const a = D.laid[Math.min(D.at, D.laid.length - 1)], b = D.at + 1 < D.laid.length ? D.laid[D.at + 1] : null;
           const pa = slotXZ(a.slot), pb = b ? slotXZ(b.slot) : { x: GR.x, z: GR.z };
           const u = D.prog; flame.visible = true; flame.position.set(pa.x + (pb.x - pa.x) * u * (D.wait ? 0 : 1), TOP + 0.8, pa.z + (pb.z - pa.z) * u * (D.wait ? 0 : 1));
@@ -86,7 +89,7 @@ export const MAARACHA2_ACT = {
           if (e.k === 'laid' && logs[e.id]) { put(e.id, e.slot); syncFill(); }   // (idempotent with the drag's own put: a laid log always stands in its slot)
           if (e.k === 'exact') { A.hint = 'בדיוק חמש! עכשיו שני גזרים על המערכה הגדולה, "להרבות האש"'.replace('חמש', D.target === 3 ? 'שלוש' : D.target === 8 ? 'שמונה' : 'חמש'); midSave(A, 'maaracha2', D.snapshot()); }
           if (e.k === 'lightStart') { A.hint = hintLight(); }
-          if (e.k === 'jump') { A.snd('light'); A.buzz(8); const l = D.laid[e.gap]; if (l) { const g = logs[l.id]; g.material = A.mat('#C85A2A', { emissive: '#FF4A00', emissiveIntensity: 0.7 }); } }
+          if (e.k === 'jump') { A.snd('light'); A.snd('chime'); A.buzz(8); const l = D.laid[e.gap]; if (l) { const g = logs[l.id]; g.material = A.mat('#C85A2A', { emissive: '#FF4A00', emissiveIntensity: 0.7 }); } }
           if (e.k === 'both') { big.visible = true; flame.scale.set(2, 2.4, 2); try { X.sparks(P.x, TOP + 2, P.z, 30); X.sparks(GR.x, TOP + 3, GR.z, 30); X.play('fanfare'); X.line('הקול הראשון של היום מן ההר: שתי הלהבות עולות', 2600); } catch (er) { /* */ } coal = 2; }
           if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'שתי האשים בוערות'), 1800); }
         }

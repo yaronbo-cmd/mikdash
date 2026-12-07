@@ -97,7 +97,7 @@ export function makeShelamim(o = {}) {
     const p = M.parts.find((q) => q.id === id); if (!p || p.bowl) return null;
     if (p.to !== bowl) { M.sortStops++; emit({ k: 'sortStop', id, want: p.to, got: bowl }); return 'stop'; }
     p.bowl = bowl; emit({ k: 'sorted', id, bowl });
-    if (M.parts.every((q) => q.bowl)) { add(M.sortStops === 0 ? 40 : M.sortStops === 1 ? 20 : 10, 'sort'); emit({ k: 'bowls' }); go('wave'); }
+    if (M.parts.every((q) => q.bowl)) { add(M.sortStops <= 1 ? 40 : M.sortStops === 2 ? 20 : 10, 'sort'); /* (rule 67 round 1, Gemini: the first wrong bowl only bounces back) */ emit({ k: 'bowls' }); go('wave'); }
     return 'ok';
   };
   // 6. the waving: a motion of both thumbs together

@@ -65,6 +65,9 @@ export const EVARIM_ACT = {
         D.time(dt);
         if (D.phase === 'walk') {
           let hold = 0; for (const f of A.F.values()) if (f.role === 'hold') { const want = f.data.c0 + (f.x - f.x0) / (DP.slider * 0.6); hold = Math.max(-2, Math.min(2, (D.cog - want) * 3)); }
+          // (rule 67 round 1, ChatGPT: "a gentle magnetic pull to the centre when the dot is near it") while the left thumb holds
+          let held = false; for (const f of A.F.values()) if (f.role === 'hold') held = true;
+          if (held && Math.abs(D.cog) < 0.45 && Math.abs(D.cog) > 0.02) hold += Math.sign(D.cog) * 0.5;
           D.hold(hold, dt);
           const z = walkZ(D.pos); kohen.position.set(E.x0 + 4, z > E.zFoot ? FL : yAt(z), z); kohen.rotation.y = Math.PI; kohen.rotation.z = D.wobble ? 0.18 * Math.sin(A.t * 9) : D.cog * 0.12; { const k = kohen.position; try { X.track([k.x + 13, k.y + 9, k.z + 13], [k.x - 1, k.y + 2, k.z - 7], 2.2); } catch (er) { /* */ } }
           part.visible = true;
@@ -93,7 +96,7 @@ export const EVARIM_ACT = {
           const L = LOADS[D.loadK()], b = stepBtn(A), beat = (A.t % L.beat) / L.beat;
           A.button(b.x, b.y, 46 + 8 * (1 - beat), '👣', { label: L.name });
           const c = A.left(), k = A.scr(kohen.position.x, kohen.position.y + 3.6, kohen.position.z);
-          A.disc(k.x, k.y, 34, 'rgba(30,20,10,.35)', D.wobble ? '#FF8A4A' : '#FFE9A0', 3); A.disc(k.x + Math.max(-1.4, Math.min(1.4, D.cog)) * 34, k.y, 9, D.wobble ? '#FF8A4A' : '#FFD24A');
+          A.disc(k.x, k.y, 50, 'rgba(30,20,10,.35)', D.wobble ? '#FF8A4A' : '#FFE9A0', 3); A.disc(k.x, k.y, 18, 'rgba(255,210,90,.18)', '#FFD24A', 2); A.disc(k.x + Math.max(-1.6, Math.min(1.6, D.cog / 1.25)) * 50, k.y, 11, D.wobble ? '#FF8A4A' : '#FFD24A');
           A.text('⇆ כובד', c.x, c.y, { px: 16 });
           A.text(`${L.name} · ${D.li + 1} מתוך ${D.list.length}`, A.W / 2, 150, { px: 15 });
         }

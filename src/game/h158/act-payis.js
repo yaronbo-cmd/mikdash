@@ -21,7 +21,7 @@ export const PAYIS_ACT = {
     const lv = m.lv | 0 || 1;
     const D = makePayis({ lv, n: visitOf(X, 'payis') });
     { const d = midGet({ X }, 'payis'); if (d) D.restore(d); }
-    let unroof = () => {}, ev = 0, men = [], memune = null, slide = null, count = null, lit = -1, stepOut = 0, outMan = null;
+    let hb = -9, unroof = () => {}, ev = 0, men = [], memune = null, slide = null, count = null, lit = -1, stepOut = 0, outMan = null;
     const posOf = (i, N) => { const a = (i / N) * Math.PI * 2 - Math.PI / 2, r = P.r * (N > 16 ? 1.25 : N > 8 ? 1.05 : 0.85); return { x: P.x + Math.cos(a) * r, z: P.z + Math.sin(a) * r }; };
     const def = {
       build(A) {
@@ -50,12 +50,12 @@ export const PAYIS_ACT = {
       frame(dt, A) {
         // the count runs by itself: fast clicks, slowing near the end (Wheel of Fortune)
         if (count) {
-          count.t += dt; const N = D.ring.length, gap = count.left > 12 ? 0.06 : count.left > 4 ? 0.14 : 0.28;
+          count.t += dt; const N = D.ring.length, last = D.lot >= 1, gap = count.left > 12 ? 0.06 : count.left > 4 ? 0.14 : last ? 0.46 : 0.28;   // (rule 67 round 1, Gemini: the second lot slower at its end, a heartbeat on each of the last fingers)
           while (count.t >= gap && count.left > 0) {
-            count.t -= gap; const f = D.ring[count.i].f; count.sum += f; count.left -= f; lit = count.i; A.snd('xpTick'); A.buzz(4);
+            count.t -= gap; const f = D.ring[count.i].f; count.sum += f; count.left -= f; lit = count.i; A.snd('xpTick'); A.buzz(last && count.left <= 4 ? 18 : 4); if (last && count.left <= 4) { A.snd('thud'); hb = A.t; }
             if (count.left > 0) count.i = (count.i + 1) % N;
           }
-          if (count.left <= 0 && count.t > 0.5) { count = null; D.counted_(); }
+          if (count.left <= 0 && count.t > (last ? 0.9 : 0.5)) { count = null; D.counted_(); }
         }
         if (stepOut > 0 && outMan) { stepOut -= dt; const v = outMan.position.clone().sub(memune.position).setY(0).normalize(); outMan.position.addScaledVector(v, dt * 1.4); }
         for (; ev < D.events.length; ev++) {
@@ -76,6 +76,7 @@ export const PAYIS_ACT = {
         A.drain(D, () => A.at());
       },
       draw(g, A) {
+        if (A.t - hb < 0.3 && lit >= 0 && men[lit]) { const p = men[lit].position, q = A.scr(p.x, FL + 3, p.z), k = 1 - (A.t - hb) / 0.3; A.disc(q.x, q.y, 22 + 30 * (1 - k), null, `rgba(255,210,90,${k.toFixed(2)})`, 4); }
         const N = D.ring.length, live = slide != null ? slide : 0;
         A.text(`הממונה אמר: ${D.Know()}${D.lots > 1 ? ` · פיס ${D.lot + 1} מתוך ${D.lots}` : ''}`, A.W / 2, 150, { px: 17, c: '#FFE9A0' });
         // the fingers over each head, lit when counted; a running number on the floor stone

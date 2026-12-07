@@ -14,7 +14,7 @@
  *    does not cover, too much heaps (from level A "too much" counts).
  *  · SCORE per load: the walk 40 (no slide, no stop) / 20 (one) / 10; the place 40 (≤ 0.75 amah) / 20 (≤ 2) / 10; the salt 40 (even) /
  *    20 / 10. Level C: the kevesh's salt 40. */
-export const EV = { SEGS: 3, STEPS: 4, LO: 0.7, HI: 1.5, HEAP: 1.9, CELLS: 6, BOX: 1.0, STRAIGHT: 0.3 };
+export const EV = { SEGS: 3, STEPS: 4, LO: 0.7, HI: 1.5, HEAP: 1.9, CELLS: 6, BOX: 1.0, STRAIGHT: 0.3, WOB: 1.25 };   // (rule 67 round 1, ChatGPT: a wider stability ring, WOB 1 → 1.25)
 export const LOADS = Object.freeze({
   rosh: { name: 'הראש והרגל', beat: 0.75, sway: 0.18, bias: 0.22 },
   dofen: { name: 'הדפנות', beat: 0.55, sway: 0.34, bias: 0 },
@@ -45,7 +45,7 @@ export function makeEvarim(o = {}) {
     if (M.onStone()) return;
     const L = M.load(); M.swayT += dt;
     M.cog += (L.bias * 0.35 + L.sway * Math.sin(M.swayT * 2.2 + M.li)) * dt;
-    if (Math.abs(M.cog) > 1) { M.wobble = true; M.stops++; emit({ k: 'wobble', side: Math.sign(M.cog) }); }
+    if (Math.abs(M.cog) > EV.WOB) { M.wobble = true; M.stops++; emit({ k: 'wobble', side: Math.sign(M.cog) }); }
   };
   /** the left thumb's hold on the load: d = how far it pulls (−1..1 per second-ish); while wobbling, a drag back to the middle */
   M.hold = (d, dt) => {

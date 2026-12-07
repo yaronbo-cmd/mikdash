@@ -22,6 +22,7 @@ export const SHELAMIM_ACT = {
   stand() { return { x: GATE.x - 5, z: GATE.z, face: [GATE.x, GATE.z] }; },
   prepare() {},
   make(m, X) {
+    let bounce = null; const WHY = { altar: '🔥 זה למזבח', kohen: '🧑 זה לכהנים', owner: '🏠 זה לבעלים' };
     let courtLight = null;
     const lv = m.lv | 0 || 1;
     const C = makeShelamim({ lv, n: visitOf(X, 'shelamim') });
@@ -100,7 +101,13 @@ export const SHELAMIM_ACT = {
           if (e.k === 'say') { X.line(`בעל הקרבן: "${e.say}"`, 0); }
           if (e.k === 'block') A.pop(A.W / 2, 240, 'חסמתם את הדרך של כהן: הוא עוצר ומחכה', '#FFC0A0');
           if (e.k === 'led') { owner.position.set(e.x + 1, FL, e.z + 1); beast.position.set(e.x, FL, e.z); try { X.dust(e.x, FL + 0.5, e.z, 6, 1); } catch (er) { /* */ } }
-          if (e.k === 'sortStop') X.line(`הממונה: ${C.parts.find((q) => q.id === e.id).name} — ${BOWLS[e.want]}`, 2400);
+          if (e.k === 'sortStop') {
+            /* (rule 67 round 1, Gemini: a wrong bowl first throws the part back to the thumb with a short reason; the memune stops
+               and shows the line only at the second wrong one, as Good Pizza, Great Pizza's instant rejection) */
+            const b = bowls[e.got], q = b && A.scr(b.position.x, FL + 2, b.position.z), R = A.right();
+            if (C.sortStops <= 1 && q) { bounce = { x0: q.x, y0: q.y, x1: R.x, y1: R.y, t: A.t, name: C.parts.find((p) => p.id === e.id).name }; A.pop(q.x, q.y - 50, `↩ ${WHY[e.want]}`, '#FFE9A0'); A.snd('ui'); A.buzz(14); }
+            else X.line(`הממונה: ${C.parts.find((q) => q.id === e.id).name} — ${BOWLS[e.want]}`, 2400);
+          }
           if (e.k === 'bowls') { for (const b of Object.values(bowls)) try { X.sparks(b.position.x, FL + 2, b.position.z, 14); } catch (er) { /* */ } A.snd('chime'); }
           if (e.k === 'burnt') { try { X.sparks(PY.x, TOP + 1.6, PY.z, 22); X.dust(PY.x, TOP + 2, PY.z, 10, 2); } catch (er) { /* */ } }
           if (e.k === 'owner-leaves') { leaving = 3; X.line('בעל הקרבן יוצא עם הבשר: בירושלים אוכלים שני ימים ולילה אחד', 2800); setTimeout(() => { const r = C.result(); finishAct(A, r, r.out, 'שלמים לרצון'); }, 2000); }
@@ -120,6 +127,7 @@ export const SHELAMIM_ACT = {
           if (C.court.northBusy) { const s = A.scr(CD.board.x, FL + 3.4, CD.board.z); A.text('היום: הצפון תפוס בעולות ראייה', s.x, s.y, { px: 14, c: '#FFE9A0' }); }
           if (drag) A.text('🧍', drag.x, drag.y, { px: 36, stroke: false });
         }
+        if (bounce && A.t - bounce.t < 0.45) { const u = (A.t - bounce.t) / 0.45, e2 = 1 - (1 - u) * (1 - u), h = Math.sin(u * Math.PI) * 60; A.text(bounce.name, bounce.x0 + (bounce.x1 - bounce.x0) * e2, bounce.y0 + (bounce.y1 - bounce.y0) * e2 - h, { px: 18, c: '#FFE9A0' }); }
         if (C.phase === 'sort') { for (const [k, b] of Object.entries(bowls)) { const s = A.scr(b.position.x, FL + 2.2, b.position.z); A.text(BOWLS[k], s.x, s.y, { px: 14 }); } for (const p of C.parts) { if (p.bowl) continue; const w = parts[p.id], s = A.scr(w.position.x, FL + 1.6, w.position.z); A.text(p.name, s.x, s.y, { px: 12, c: '#FFF6E0' }); } if (drag && held) A.text(C.parts.find((q) => q.id === held).name, drag.x, drag.y, { px: 16, c: '#FFE9A0' }); }
         if (C.phase === 'wave') { const need = C.waveNeed[C.wave.length]; const ar = { fwd: '➡', back: '⬅', up: '⬆', down: '⬇' }[need]; A.text(`שני האגודלים יחד: ${ar}`, A.W / 2, A.H / 2 + 40, { px: 26, c: '#FFE9A0' }); A.text('מוליך ומביא, מעלה ומוריד', A.W / 2, A.H / 2 + 80, { px: 15 }); A.text(`${C.wave.length} מתוך 4`, A.W / 2, 180, { px: 15 }); }
         if (C.phase === 'burn') { const s = A.scr(PY.x, TOP + 0.6, PY.z); A.disc(s.x, s.y, 34, 'rgba(255,140,60,.18)', '#FFB050', 3); if (drag) A.text('⬜', drag.x, drag.y, { px: 34, stroke: false }); else { const R = A.right(); A.text('⬜', R.x, R.y, { px: 34, stroke: false }); A.hand(R.x, R.y); } }

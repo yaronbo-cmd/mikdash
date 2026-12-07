@@ -14,7 +14,7 @@ import { KIYOR_ACT } from './act-kiyor.js';
 import { DESHEN_ACT } from './act-deshen.js';
 import { MAARACHA_ACT } from './act-maaracha.js';
 import { OLAH_ACT } from './act-olah.js';
-import { initWorld, frameWorld, sync as syncWorld } from './world157.js';
+import { initWorld, frameWorld, sync as syncWorld, helperLive, helperKohen } from './world157.js';
 import { SB, FL, TOP, quiet } from './kit157.js';
 
 export const ENV = { test: false, lv: null, start: null, setTime: null, restoreTime: null };
@@ -72,6 +72,7 @@ function wicket(X, first) {
   });
 }
 const roleLine = (role) => { const R = ROLES[role]; return `<b style="font-size:22px;color:#FFE9A0">${R.name}</b><div style="margin-top:8px;font-size:16px">${R.seq.map((k) => `${ICONS[k]} ${TITLES[k]}`).join(' · ')}</div>`; };
+void roleLine;
 /** the opening of a shift in בית המוקד; then the role (two learning shifts first; then the board) and the shift begins */
 async function opening(X, M) {
   const st = M.st, first = !st.intro;
@@ -80,8 +81,17 @@ async function opening(X, M) {
   const c = SB.moked.cam; X.shot(c.eye, c.aim, first ? 2.4 : 1.2);
   X.line(first ? 'בית המוקד, לפני עלות השחר. הכהנים ישנים סביב האש (תמיד א, א)' : 'בית המוקד. משמרת חדשה', 0);
   if (first) await tapOr(X, 3200);
+  // rule 67 r1 (ChatGPT): the moment is SEEN — the memune knocks at the wicket (a wooden knock, twice, his arm swinging), and when the
+  // child opens it the kohanim who woke come out by it into the night; then they walk off to their work (no idle figures)
+  const T = X.THREE, gO = new T.Group(); gO.name = 'h157-open'; initWorld(X).add(gO);
+  const w = SB.moked.wicket, mem = helperKohen(T); mem.position.set(w.x + 1.6, FL, w.z - 1.6); gO.add(mem);
+  let knock = true; (async () => { for (let i = 0; knock && i < 40; i++) { mem.rotation.z = 0.15; try { X.play('thud'); } catch (e) { /* */ } await beat(X, 220); mem.rotation.z = 0; try { if (i % 2 === 0) X.play('thud'); } catch (e) { /* */ } await beat(X, i % 2 ? 1400 : 260); } })();
   X.line('הממונה דופק: "מי שטבל יבוא". הקישו על הפשפש ופתחו אותו', 0);
   await Promise.race([wicket(X, first), sleep(60000)]);
+  knock = false; X.line('הכהנים שהתעוררו יוצאים לעבודה', 0);
+  const out = [0, 1, 2].map(() => { const k = helperKohen(T); k.position.set(w.x, FL, w.z); k.visible = false; gO.add(k); return k; });
+  for (let i = 0; i <= 24; i++) { out.forEach((k, j) => { const u = Math.max(0, Math.min(1, (i - j * 5) / 14)); k.visible = u > 0; k.position.set(w.x + 2 + 7 * u, FL, w.z - 1 - 6 * u + j * 2); k.rotation.y = -0.6; }); await beat(X, 70); }
+  try { initWorld(X).remove(gO); } catch (e) { /* */ }
   X.line(''); near(X, false);
   st.intro = 1;
   let role = null;
@@ -96,7 +106,8 @@ async function opening(X, M) {
   }
   M.begin(role, 'regular', new Date().toISOString().slice(0, 10));
   try { const r0 = SB.route[0], r1 = SB.route[1]; X.hero.setPos(r0[0] - 3, r0[1], Math.atan2(r1[0] - r0[0], r1[1] - r0[1])); } catch (e) { /* */ }
-  await card(`<div style="font-size:15px;opacity:.85">המשמרת של היום</div>${roleLine(role)}<div style="margin-top:8px;font-size:14px;opacity:.85">${M.shift().helper.length ? 'עוזר ההר עושה את: ' + M.shift().helper.map((k) => TITLES[k]).join(', ') : 'כל העבודות שלכם'}</div>`, [{ label: 'יוצאים לעבודה', v: 1, gold: true }]);
+  // (rule 67 r1, ChatGPT: less reading — the role's name and its icons; the helper's part as icons only)
+  { const s0 = M.shift(), R = ROLES[role]; await card(`<b style="font-size:22px;color:#FFE9A0">${R.name}</b><div style="margin-top:8px;font-size:30px;letter-spacing:6px">${s0.seq.map((k) => ICONS[k]).join(' ')}</div>${s0.helper.length ? `<div style="margin-top:6px;font-size:14px;opacity:.8">עוזר ההר: ${s0.helper.map((k) => ICONS[k]).join(' ')}</div>` : ''}`, [{ label: 'יוצאים לעבודה', v: 1, gold: true }]); }
   X.save();
 }
 /** the test mode (§13.1 item 0): every station at every level, or a whole shift as the memune */
@@ -112,12 +123,9 @@ async function testPick(X, M) {
 /** עוזר ההר's stations before the next one: ≤ 3 s each, the child sees what waits for him (§1.1) */
 async function helperClips(X, M, list) {
   for (const h of list) {
-    const c = h === 'deshen' ? SB.deshen.cam : SB.maaracha.cam;
-    X.shot(c.eye, c.aim, 0.8);
     X.line(`עוזר ההר: ${TITLES[h]}`, 0);
+    try { await helperLive(X, M, h, (ms) => beat(X, ms)); } catch (e) { await beat(X, 2600); }
     M.helped(h); syncWorld(X, M);
-    try { X.dust(SB.maaracha.x, TOP + 0.5, SB.maaracha.z, 8, 1.5); } catch (e) { /* */ }
-    await beat(X, 2600);
   }
   X.line('');
 }
@@ -134,6 +142,13 @@ export function makePack157(env = {}) {
       return M;
     },
     count: (M) => M.count(),
+    /** rule 67 r1 (ChatGPT): inside a shift no full summary between stations — a strip with the stars, and on to the next */
+    noSum(m, M, res, stars) {
+      const s = M.shift && M.shift(); if (!s || M.finished()) return false;
+      const nk = M.nowK();
+      try { X0 && X0.line(`${ICONS[m.k] || ''} ${'★'.repeat(stars | 0)}${'☆'.repeat(3 - (stars | 0))} · הלאה: ${TITLES[nk] || ''}`, 2600); } catch (e) { /* */ }
+      return true;
+    },
     freeFilms: true,
     workLinks: false,
     endTitle: 'המשמרת הושלמה!',
@@ -153,21 +168,19 @@ export function makePack157(env = {}) {
       try { syncWorld(X, M); } catch (e) { /* */ }
       quiet(true, null, 0.35);   // the world's old altar fire + smoke were a white glare over the child's pyre
       const F = SB.finale;
-      X.shot([SB.maaracha.x + 18, TOP + 10, SB.maaracha.z + 6], [SB.maaracha.x, TOP + 1, SB.maaracha.z], 1.2);
-      X.line('האש עוברת בגזרים לפי המרווחים שבניתם', 0);
-      await beat(X, 2200);
-      X.shot(F.eye, F.aim, 3.2);
+      // rule 67 r1 (Gemini: three clean beats, Journey / GRIS): 1 the fire and the bell as the camera pulls back over the Temple;
+      // 2 the dawn breaks with the gold bursts all together; 3 the stars of every station
+      X.shot(F.eye, F.aim, 3.4);
       X.line('"שלום, הכל שלום"', 0); try { X.play('bell'); } catch (e) { /* */ }
-      await beat(X, 2600);
+      await beat(X, 3400);
       NT.off = true; try { ENV.setTime && ENV.setTime('dawn'); } catch (e) { /* */ }
       X.line('עלה ברקאי: השמיים מאירים במזרח', 0);
-      await beat(X, 1800);
-      // the fireworks: gold and tekhelet over the Temple, a buzz on each
-      for (let i = 0; i < 7; i++) {
-        const x = -150 + i * 30, z = (i % 2 ? -1 : 1) * 30, y = 70 + (i % 3) * 10;
-        try { X.sparks(x, y, z, 40); X.sparks(x, y + 2, z, 20); X.play(i % 2 ? 'starPop' : 'pop'); X.haptic && X.haptic(25); } catch (e) { /* */ }
-        await beat(X, 380);
+      for (let w = 0; w < 2; w++) {
+        for (let i = 0; i < 4; i++) { const x = -150 + (i + w * 0.5) * 40, z = (i % 2 ? -1 : 1) * 30, y = 70 + ((i + w) % 3) * 10; try { X.sparks(x, y, z, 40); X.sparks(x, y + 2, z, 20); } catch (e) { /* */ } }
+        try { X.play(w ? 'starPop' : 'pop'); X.haptic && X.haptic(30); } catch (e) { /* */ }
+        await beat(X, 700);
       }
+      await beat(X, 600);
       const all = s ? s.seq.map((k) => res[k] ? res[k].stars | 0 : 0) : [];
       const stars = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length) : 3;
       try { await X.perfectScreen(s ? s.seq.map((k) => `${ICONS[k]} ${'★'.repeat((res[k] && res[k].stars) | 0)}`).join('  ') : '', stars >= 3 ? 'משמרת מושלמת!' : 'המשמרת הושלמה'); } catch (e) { /* */ }

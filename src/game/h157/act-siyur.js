@@ -5,7 +5,8 @@
  *  · LEFT (anywhere on the left half): drag up = walk forward along the route, down = back (the farther, the faster).
  *  · RIGHT (anywhere on the right half): the torch's light where the finger is (within the kohen's reach). A short tap = a report
  *    there ("לא שלום"): the second kohen comes and mends it in front of the child. The torch button (bottom right) = a pulse of light:
- *    a finding near it trembles and sounds from its side (stereo by its screen side).
+ *    a finding near it trembles and sounds from its side (stereo by its screen side) and is REVEALED for 1.6 s in a gold glow even
+ *    outside the torch's light (rule 67 r1, ChatGPT: Luigi's Mansion). The light near a finding: a tick that climbs as it comes closer.
  *  · LEVEL C: the two groups — left drives the east group, right the west one; both reach the meeting place together.
  *  · THE END (A, B): at the route's end the button "סיימנו: שלום, הכל שלום". */
 import { makeSiyur, SIY, PLACE_NAME } from './m-siyur.js';
@@ -24,7 +25,7 @@ export const SIYUR_ACT = {
     const M = makeSiyur({ lv, n: visitN(X, m), route: SB.route, routeW: SB.routeW, places: SB.places, short });
     M.restore(midGet({ X }, 'siyur'));
     let kE = null, kW = null, tE = null, tW = null, light = null, second = null, mend = null, ev = 0, endBtn = false;
-    const things = new Map(), rings = new Map(), trem = new Map(), checkedT = new Map();
+    const things = new Map(), rings = new Map(), trem = new Map(), checkedT = new Map(), reveal = new Map(); let hotT = 0;
     const y0 = (A, x, z) => { const g = A.ground(x, z); return Number.isFinite(g) ? Math.max(g, FL - 0.2) : FL; };
     const def = {
       build(A) {
@@ -83,7 +84,13 @@ export const SIYUR_ACT = {
         // the light's pool
         if (M.aim) { light.position.set(M.aim.x, y0(A, M.aim.x, M.aim.z) + 0.07, M.aim.z); light.material.opacity = 0.22 + 0.05 * Math.sin(A.t * 9); } else light.material.opacity = 0;
         // a finding is seen only in light (or near the kohen) and from its side
-        for (const f of M.finds) { const th = things.get(f.i); if (!th) continue; const lit = (M.aim && Math.hypot(f.x - M.aim.x, f.z - M.aim.z) < SIY.PULSE + 1) || Math.hypot(f.x - k.x, f.z - k.z) < SIY.NEAR + 3; th.visible = !f.found && M.visible(f) && !!lit; const tr = trem.get(f.i); if (tr != null && th.visible) { th.rotation.z = Math.sin(A.t * 40) * 0.25 * Math.max(0, tr); trem.set(f.i, tr - dt); } else th.rotation.z = f.hint === 'clink' ? Math.sin(A.t * 3) * 0.15 : 0; }
+        for (const f of M.finds) { const th = things.get(f.i); if (!th) continue; const lit = (M.aim && Math.hypot(f.x - M.aim.x, f.z - M.aim.z) < SIY.PULSE + 1) || Math.hypot(f.x - k.x, f.z - k.z) < SIY.NEAR + 3; const rv = reveal.get(f.i) || 0; if (rv > 0) reveal.set(f.i, rv - dt); th.visible = !f.found && M.visible(f) && (!!lit || rv > 0); if (th.material && th.material.emissive) { th.material.emissive.set(rv > 0 ? '#FFC040' : '#222'); th.material.emissiveIntensity = rv > 0 ? 0.9 : 0.2; } const tr = trem.get(f.i); if (tr != null && th.visible) { th.rotation.z = Math.sin(A.t * 40) * 0.25 * Math.max(0, tr); trem.set(f.i, tr - dt); } else th.rotation.z = f.hint === 'clink' ? Math.sin(A.t * 3) * 0.15 : 0; }
+        // rule 67 r1 (Gemini: Monument Valley / Little Nightmares): the closer the light comes to a thing not in its place, the faster and
+        // higher a soft tick climbs, and a light buzz when it is right under the light — the hunt is heard, not only seen
+        if (M.aim && !M.done) {
+          let d = 99; for (const f of M.finds) if (!f.found && M.visible(f)) d = Math.min(d, Math.hypot(f.x - M.aim.x, f.z - M.aim.z));
+          if (d < 7) { hotT -= dt; if (hotT <= 0) { hotT = 0.12 + d * 0.07; try { X.play('xpTick', { n: Math.max(1, Math.min(8, Math.round(8 - d))) }); } catch (e) { /* */ } if (d < 2) A.buzz(4); } }
+        }
         for (const p of M.places) { const r = rings.get(p.id); if (!r) continue; r.material.opacity = p.checked ? 0.85 : 0.25 + 0.5 * Math.min(1, p.rest / SIY.REST); r.material.color.set(p.checked ? '#FFFFFF' : '#E9DCC0'); }
         // the second kohen mends a finding in front of the child (3 s), then goes
         if (mend) { mend.t -= dt; second.visible = mend.t > 0; second.position.set(mend.x - 1.2, y0(A, mend.x, mend.z), mend.z - 1); if (mend.t <= 0) mend = null; }
@@ -96,7 +103,7 @@ export const SIYUR_ACT = {
         for (; ev < M.events.length; ev++) {
           const e = M.events[ev];
           if (e.k === 'checked') { checkedT.set(e.id, A.t); A.snd('tap'); try { X.sparks(e.x, FL + 1.2, e.z, 6); } catch (er) { /* */ } midSave(A, 'siyur', M.snapshot()); }
-          if (e.k === 'tremble') { trem.set(e.i, 1.2); const q = A.scr(e.x, FL + 1, e.z); A.pop(q.x, q.y - 20, q.x < A.W / 2 ? '◀ ♪' : '♪ ▶', '#FFE9A0'); }
+          if (e.k === 'tremble') { trem.set(e.i, 1.2); reveal.set(e.i, 1.6); const q = A.scr(e.x, FL + 1, e.z); A.pop(q.x, q.y - 20, q.x < A.W / 2 ? '◀ ♪' : '♪ ▶', '#FFE9A0'); }
           if (e.k === 'found') { mend = { x: e.x, z: e.z, t: 3 }; const q = A.scr(e.x, FL + 2, e.z); A.pop(q.x, q.y, 'לא שלום! ' + e.what, '#FFD24A'); setTimeout(() => { try { X.line('הכהן השני: ' + (e.fix || 'תוקן'), 2500); } catch (er) { /* */ } }, 600); A.buzz(18); midSave(A, 'siyur', M.snapshot()); }
           if (e.k === 'wrong') { A.snd('ui'); }
           if (e.k === 'atEnd') { endBtn = true; A.hint = 'סוף המסלול. אפשר לחזור ולבדוק שוב, או לסיים'; }

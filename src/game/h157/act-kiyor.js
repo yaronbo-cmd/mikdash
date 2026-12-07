@@ -22,7 +22,7 @@ export const KIYOR_ACT = {
     const lv = m.lv | 0 || 1;
     const K = makeKiyor({ lv, n: visitN(X, m) });
     { const d = midGet({ X }, 'kiyor'); if (d) K.restore(d); }
-    let kohen = null, torch = null, stream = null, bowl = null, ev = 0, wheelA = 0, crankF = null;
+    let kohen = null, torch = null, stream = null, bowl = null, ev = 0, wheelA = 0, crankF = null, tickN = 0, washT = 0, readyT = 0;
     const hand = { L: null, R: null };
     const feet = (A) => { const s = SB.kiyor.stand; const y = FL + 0.2; const l = A.scr(s.x - 0.2, y, s.z - 1.0), r = A.scr(s.x - 0.2, y, s.z + 1.0); return l.x < r.x ? { L: l, R: r } : { L: r, R: l }; };
     const def = {
@@ -79,17 +79,19 @@ export const KIYOR_ACT = {
         K.step(dt);
         if (bowl) { bowl.visible = K.lv === 2; bowl.position.y = FL - 3 + 6.2 * K.h; }
         const washing = K.phase === 'wash';
+        if (washing) { washT -= dt; if (washT <= 0) { washT = 0.18; const need = K.stream === 'strong' ? KIY.WASH : KIY.WASH_WEAK; try { X.play('xpTick', { n: 1 + Math.min(7, Math.floor(8 * K.wash / need)) }); } catch (er) { /* */ } } }
+        if (readyT > 0) readyT -= dt;
         stream.material.opacity = washing ? 0.75 : 0;
         kohen.rotation.x = 0; kohen.children[0].rotation.x = -0.5 * K.bend; kohen.position.y = FL - 0.3 * K.bend;
         flick(torch, A.t); if (A.t2) flick(A.t2, A.t + 0.7);
         for (; ev < K.events.length; ev++) {
           const e = K.events[ev];
-          if (e.k === 'tick') { A.snd('mukhni'); A.buzz(6); }
+          if (e.k === 'tick') { A.snd('mukhni'); A.buzz(6); try { X.play('xpTick', { n: (tickN++ % 8) + 1 }); } catch (er) { /* */ } }   // rule 67 r1 (Gemini: Cooking Mama / Overcooked): each tick a step up the ladder
           if (e.k === 'spill') { A.snd('splash'); try { X.dust(SB.kiyor.x, FL + 1, SB.kiyor.z, 10, 2); } catch (er) { /* */ } }
           if (e.k === 'up') { A.hint = 'הכיור למעלה. עכשיו כל יד אל הרגל שלה'; A.snd('chime'); midSave(A, 'kiyor', K.snapshot()); }
           if (e.k === 'spigot') { A.hint = e.r === 'full' ? 'זרם מלא, והמים נשארים לבאים אחריכם. עכשיו הידיים' : 'זרם חזק, אבל הבא אחריכם יחסר. עכשיו הידיים'; midSave(A, 'kiyor', K.snapshot()); }
-          if (e.k === 'lock') A.pop(feet(A)[e.side].x, feet(A)[e.side].y - 30, 'ננעל ✓', '#FFE9A0');
-          if (e.k === 'bend') A.hint = 'מחזיקים… הכהן מתכופף';
+          if (e.k === 'lock') { A.pop(feet(A)[e.side].x, feet(A)[e.side].y - 30, 'ננעל ✓', '#FFE9A0'); try { X.play('xpTick', { n: (K.hands.L.locked && K.hands.R.locked) ? 5 : 2 }); } catch (er) { /* */ } }
+          if (e.k === 'bend') { A.hint = 'שתי הידיים במקום. מחזיקים… הכהן מתכופף'; readyT = 0.9; try { X.play('chime'); } catch (er) { /* */ } A.buzz(10); }   // rule 67 r1 (ChatGPT): a clear moment of 'ready' before the bend
           if (e.k === 'wash') { A.snd('splash'); A.hint = 'המים זורמים. לא להרים אגודל'; }
           if (e.k === 'splash') A.pop(A.W / 2, A.H / 2, 'התיז! מחזירים את היד ורוחצים שוב', '#DDE6FF');
           if (e.k === 'washed' && e.gold) { try { X.sparks(SB.kiyor.stand.x, FL + 1, SB.kiyor.stand.z, 16); } catch (er) { /* */ } }
@@ -102,6 +104,7 @@ export const KIYOR_ACT = {
         if (K.phase === 'hands' || K.phase === 'bend' || K.phase === 'wash' || K.phase === 'rewash') {
           for (const s of ['L', 'R']) {
             const locked = K.hands[s].locked;
+            if (readyT > 0 && locked) A.disc(F[s].x, F[s].y, KIY.LOCK * (1.2 + 0.5 * (0.9 - readyT)), 'rgba(255,210,90,0)', `rgba(255,220,120,${(readyT / 0.9).toFixed(2)})`, 4);
             A.disc(F[s].x, F[s].y, KIY.LOCK, locked ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.12)', locked ? '#FFD24A' : 'rgba(255,233,160,.8)', 3);
             A.text(s === 'L' ? 'רגל שמאל' : 'רגל ימין', F[s].x, F[s].y + KIY.LOCK + 14, { px: 13 });
             const h = hand[s]; if (h) A.text(s === 'L' ? '🤚' : '✋', h.x, h.y, { px: 40, stroke: false });

@@ -35,7 +35,7 @@ export const OLAH_ACT = {
         lamb2 = lambMesh(A); lamb2.position.set(lambAt.x + 3, FL, lambAt.z + 4); lamb2.visible = false;
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); screen.visible = false;
-        for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#EDE6D6')); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; parts.push(b); }
+        for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#B8A390', { emissive: '#FFFFFF', emissiveIntensity: 0 })); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; parts.push(b); }
         A.stand = { x: O.gate.stand.x, z: O.gate.stand.z };
         quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);
         shapeLamb();
@@ -80,6 +80,8 @@ export const OLAH_ACT = {
         if (demoT > 0) { demoT -= dt; if (demoT <= 0) lamb2.visible = false; }
         if (C.phase === 'inspect') { lamb.rotation.y = Math.PI + C.yaw; if (tor) { const uv = uvOf(A, tor); C.shine(uv.u, uv.v, dt); torch.position.set(lambAt.x - 1.2, FL + 0.2, lambAt.z - 0.6); } }
         if (C.phase === 'semicha') C.step(dt);
+        // rule 67 r1 (ChatGPT): the salt is SEEN on each part — its colour goes white as the salt covers it, a full one glitters once
+        if (C.phase === 'salt') for (let i = 0; i < OLAH.PARTS; i++) { const mt = parts[i].material, u = Math.min(1, C.salt[i]); mt.color.setRGB(0.72 + 0.28 * u, 0.64 + 0.36 * u, 0.56 + 0.44 * u); mt.emissiveIntensity = u >= 1 ? 0.25 + 0.15 * Math.sin(A.t * 8 + i) : 0; if (u >= 1 && !parts[i].userData.gl) { parts[i].userData.gl = 1; try { X.sparks(parts[i].position.x, parts[i].position.y + 0.4, parts[i].position.z, 10); X.play('xpTick', { n: 3 + i }); } catch (e) { /* */ } } }
         if (C.phase === 'blood') { blood -= dt; screen.visible = blood > 0; if (blood <= 0) C.bloodDone(); }
         if (leaving > 0) { leaving -= dt; owner.position.x += dt * 4; }
         camFor(A);
@@ -106,7 +108,12 @@ export const OLAH_ACT = {
           if (tor) {
             const near = C.seen && magnifyNear(A);
             A.disc(tor.x, tor.y, 46, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3);
-            if (near) { A.disc(tor.x, tor.y - 90, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(lensIcon(), tor.x, tor.y - 92, { px: 40, stroke: false }); A.text(MUMIM[C.cur().mum].name, tor.x, tor.y - 150, { px: 14, c: '#FFE9A0' }); }
+            if (near) {
+              A.disc(tor.x, tor.y - 90, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(lensIcon(), tor.x, tor.y - 92, { px: 40, stroke: false }); A.text(MUMIM[C.cur().mum].name, tor.x, tor.y - 150, { px: 14, c: '#FFE9A0' });
+              A.seg({ x: tor.x + 14, y: tor.y - 112 }, { x: tor.x + 30, y: tor.y - 96 }, '#E03A2A', 5);   // the flaw marked on the lens
+              // rule 67 r1 (Gemini: Papers, Please): the whole one beside it, so the eye compares and does not guess
+              const sx = tor.x < A.W / 2 ? tor.x + 120 : tor.x - 120; A.disc(sx, tor.y - 90, 40, 'rgba(240,236,220,.9)', '#9FD08A', 3); A.text(lensIcon(), sx, tor.y - 92, { px: 30, stroke: false }); A.text('כך נראה שלם', sx, tor.y - 140, { px: 13, c: '#CFF0C0' });
+            }
           }
         }
         if (C.phase === 'semicha') { const H = headScr(A); for (const [s, dx] of [['L', -40], ['R', 40]]) A.disc(H.x + dx, H.y, OLAH.LOCK, C.lock[s] ? 'rgba(255,210,90,.4)' : 'rgba(255,233,160,.12)', '#FFD24A', 3); A.text('שני האגודלים על ראש הכבש, יחד', H.x, H.y + 70, { px: 14 }); }

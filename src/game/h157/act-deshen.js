@@ -5,7 +5,7 @@
  *    puff of vapour). Level A: a thin white stripe in a crack hints where the window lies.
  *  · RIGHT: a SWIPE across the heap from where the thumb lands ("הילך והילך": two swipes, one each way). A third one mixes it again.
  *  · LEFT: the pan's tilt (drag up / down from the touch); RIGHT: a tap on a column pushes the pan in there and lifts.
- *  · THE WAY DOWN THE KEVESH (8 steps): RIGHT drag up = the pace; LEFT drag sideways = tilt the pan back against its swing. The grains
+ *  · THE WAY DOWN THE KEVESH (8 steps): the feet walk by themselves at a steady pace (rule 67 r1); EITHER thumb drags sideways = tilt the pan back against its swing. The grains
  *    roll to the rim when it tips (seen, never a gauge); past it a coal falls on the kevesh and stays there.
  *  · THE PLACE: RIGHT drags the pan (drawn 72 dp above the thumb) to the floor east of the kevesh and lets go (level A: a stone marks it). */
 import { makeDeshen, DSH } from './m-deshen.js';
@@ -39,12 +39,12 @@ export const DESHEN_ACT = {
         syncCols();
       },
       cam() { return { eye: SB.deshen.cam.eye, aim: SB.deshen.cam.aim }; },
-      ready(A) { A.hint = D.phase === 'clear' ? 'ימין: מטאטאים את הגחלים הילך והילך. שתי תנועות, אחת לכל צד' : D.phase === 'down' ? 'יורדים בכבש: ימין = הקצב, שמאל = מטים את המחתה נגד הנדנוד' : hintScoop(); },
+      ready(A) { A.hint = D.phase === 'clear' ? 'ימין: מטאטאים את הגחלים הילך והילך. שתי תנועות, אחת לכל צד' : D.phase === 'down' ? 'יורדים בכבש: הרגליים צועדות לבד. גררו לצדדים ויישרו את המחתה נגד הנדנוד' : hintScoop(); },
       claim(f, A) {
         if (D.done) return null;
         if (D.phase === 'clear') return f.x > A.W * 0.3 ? 'swipe' : null;
         if (D.phase === 'scoop') { if (f.x < A.W * 0.35) { f.data = { t0: D.tilt }; return 'tilt'; } return 'scoop'; }
-        if (D.phase === 'down') return f.x < A.W / 2 ? 'counter' : 'pace';
+        if (D.phase === 'down') return 'counter';   // rule 67 r1 (Gemini: A Short Hike): the feet walk by themselves, the child only levels the pan
         if (D.phase === 'place') { drag = { x: f.x, y: f.y - LIFT }; return 'pan'; }
         return null;
       },
@@ -66,8 +66,8 @@ export const DESHEN_ACT = {
       },
       frame(dt, A) {
         if (D.phase === 'down') {
-          let pace = 0, counter = 0;
-          for (const f of A.F.values()) { if (f.role === 'pace') pace = Math.max(0, Math.min(1, -(f.y - f.y0) / DP.slider)); if (f.role === 'counter') counter = Math.max(-1, Math.min(1, (f.x - f.x0) / DP.slider)); }
+          const pace = 0.5; let counter = 0;
+          for (const f of A.F.values()) { if (f.role === 'counter') counter = Math.max(-1, Math.min(1, (f.x - f.x0) / DP.slider)); }
           D.walk(pace, counter, dt);
           const u = D.step / DSH.STEPS; kohen.position.set(-38, TOP - (TOP - FL) * u, 10.5 + 32 * u); kohen.rotation.y = 0;
           if (!camDown) { camDown = true; try { X.shot(SB.deshen.down.eye, SB.deshen.down.aim, 1.0); } catch (e) { /* */ } }
@@ -101,11 +101,12 @@ export const DESHEN_ACT = {
           // the pan itself (its tilt) and the grains on it: rolling to the rim when it tips
           const c = { x: A.W / 2, y: A.H - 120 }, a = D.panTilt * 0.6;
           const g2 = A.g; g2.save(); g2.translate(c.x, c.y); g2.rotate(a);
-          A.rr(-90, -10, 180, 20, 10, '#C9CED6', '#FFFFFF', 2);
-          for (let i = 0; i < 9; i++) { const off = Math.max(-80, Math.min(80, (i - 4) * 14 + D.panTilt * 70)); A.disc(off, -14, 6, '#D8D2C8'); }
+          const hot = Math.abs(D.panTilt) > DSH.WARN;
+          A.rr(-120, -13, 240, 26, 13, '#C9CED6', hot ? '#FF8A4A' : '#FFFFFF', hot ? 4 : 2);
+          for (let i = 0; i < 9; i++) { const off = Math.max(-108, Math.min(108, (i - 4) * 18 + D.panTilt * 95)); A.disc(off, -18, 8, Math.abs(off) > 96 ? '#FF9A50' : '#D8D2C8'); }
           g2.restore();
           A.text(`מדרגה ${Math.min(DSH.STEPS, Math.floor(D.step) + 1)} מתוך ${DSH.STEPS}`, A.W / 2, 150, { px: 15 });
-          const R = A.right(), L = A.left(); A.text('⬆ קצב', R.x, R.y, { px: 16 }); A.text('⇆ הטיה', L.x, L.y, { px: 16 });
+          const R = A.right(), L = A.left(); A.text('⇆ יישור', R.x, R.y, { px: 16 }); A.text('⇆ יישור', L.x, L.y, { px: 16 });
         }
         if (D.phase === 'place') { if (drag) A.text('🥄', drag.x, drag.y, { px: 40, stroke: false }); else { const R = A.right(); A.text('🥄', R.x, R.y, { px: 40, stroke: false }); A.hand(R.x, R.y); } }
       },

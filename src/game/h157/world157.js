@@ -40,3 +40,51 @@ export function sync(X, M) {
 }
 export function frameWorld(dt) { const g = W7.g; if (!g) return; const f = g.getObjectByName('h157-flame'); if (f) { const t = performance.now() / 1000; f.scale.set(1, 1 + 0.15 * Math.sin(t * 11) + 0.08 * Math.sin(t * 23), 1); } void dt; }
 export function clearWorld() { if (W7.g) { while (W7.g.children.length) W7.g.remove(W7.g.children[0]); W7.key = ''; } }
+/* ── rule 67 r1 (Gemini 7.6, ChatGPT 8.4): the mountain's helper is SEEN doing the work, in fast motion, in the world — not a caption.
+ *  deshen: a kohen with the pan walks from the heap over the altar's top, down the kevesh to the place east of it, and the ash heap
+ *  grows there under him; maaracha: the logs land one by one on the altar's east, the lower row then the bridges, and the flame rises. */
+export function helperKohen(T) {
+  const g = new T.Group(), robe = mat(T, '#F4F1E8', { emissive: '#3A3A44', emissiveIntensity: 0.3 });
+  const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 2.1, 8), robe); body.position.y = 1.05; g.add(body);
+  const head = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), mat(T, '#D9A877')); head.position.y = 2.45; g.add(head);
+  const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
+  const light = new T.PointLight('#FFB35C', 30, 14, 1.6); light.position.y = 2.6; g.add(light);
+  return g;
+}
+const lerpPath = (pts, u) => { const n = pts.length - 1, f = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(f), t = f - i, a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+export async function helperLive(X, M, h, wait) {
+  const g0 = initWorld(X), T = X.THREE, g = new T.Group(); g.name = 'h157-helper'; g0.add(g);
+  const k = helperKohen(T); g.add(k);
+  const SECS = 2.6, N = 26;
+  try {
+    if (h === 'deshen') {
+      const D = SB.deshen, path = [[D.heap.x, TOP, D.heap.z], [D.heap.x - 2, TOP, 10], [D.heap.x - 2, FL, 40], [D.place.x, FL, D.place.z]];
+      const pan = new T.Mesh(new T.BoxGeometry(0.7, 0.12, 0.5), mat(T, '#B88A4A', { metalness: 0.6, emissive: '#FF6A20', emissiveIntensity: 0.25 })); pan.position.set(0.7, 1.4, 0); k.add(pan);
+      const ash = new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); ash.position.set(D.place.x, FL + 0.25, D.place.z); ash.scale.setScalar(0.01); g.add(ash);
+      X.shot(D.down.eye, D.down.aim, 0.6);
+      for (let i = 0; i <= N; i++) {
+        const u = i / N, p = lerpPath(path, Math.min(1, u * 1.15)); k.position.set(p[0], p[1], p[2]);
+        const q = lerpPath(path, Math.min(1, u * 1.15 + 0.03)); k.rotation.y = Math.atan2(q[0] - p[0], q[2] - p[2]) - Math.PI / 2;
+        if (u > 0.85) { const s = Math.min(1, (u - 0.85) / 0.15); ash.scale.setScalar(Math.max(0.01, s)); if (i % 2 === 0) { try { X.dust(D.place.x, FL + 0.5, D.place.z, 4, 0.8); } catch (e) { /* */ } } }
+        await wait(SECS * 1000 / N);
+      }
+      try { X.play('thud'); } catch (e) { /* */ }
+    } else {
+      const P = SB.maaracha, logs = [];
+      X.shot(P.cam.eye, P.cam.aim, 0.6);
+      k.position.set(P.x + 3, TOP, P.z + 3); k.rotation.y = Math.PI;
+      const lay = [...[0.5, 2.1, 3.7, 5.3, 6.9].map((x) => [0, x]), ...[2.1, 3.7, 5.3].map((x) => [1, x])];
+      for (let i = 0; i < lay.length; i++) {
+        const [L, x] = lay[i];
+        const m = new T.Mesh(new T.CylinderGeometry(0.24, 0.24, MAR.LEN * U, 7), mat(T, L ? '#6B4A2E' : '#9A9690', { emissive: '#FF4A00', emissiveIntensity: 0.05 }));
+        if (L === 0) { m.rotation.z = Math.PI / 2; m.position.set(P.x, TOP + 0.26, P.z + (x - MAR.BED / 2) * U); } else { m.rotation.x = Math.PI / 2; m.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.74, P.z); }
+        g.add(m); logs.push(m); k.position.z = P.z + (x - MAR.BED / 2) * U + 1.4;
+        try { X.play('thud'); X.dust(m.position.x, m.position.y, m.position.z, 4, 0.6); } catch (e) { /* */ }
+        await wait(SECS * 1000 / (lay.length + 2));
+      }
+      for (const m of logs) m.material.emissiveIntensity = 0.35;
+      try { X.play('light'); X.sparks(P.x, TOP + 1.5, P.z, 24); } catch (e) { /* */ }
+      await wait(SECS * 1000 / (lay.length + 2) * 2);
+    }
+  } finally { g0.remove(g); }
+}

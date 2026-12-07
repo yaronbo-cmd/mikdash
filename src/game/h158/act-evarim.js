@@ -38,7 +38,8 @@ export const EVARIM_ACT = {
         A.stand = { x: E.start.x, z: E.start.z };
         quiet(true, { x0: -60, x1: -15, z0: 5, z1: 60 }, 0.3);
       },
-      cam() { return E.cam; },
+      // (the probe: the fixed view had the kohen on the screen's edge) the camera behind him and to the east, following him up
+      cam() { const k = kohen ? kohen.position : { x: E.x0 + 4, y: FL, z: E.zFoot + 6 }; return { eye: [k.x + 13, k.y + 9, k.z + 13], aim: [k.x - 1, k.y + 2, k.z - 7] }; },
       ready(A) { hint(A); },
       claim(f, A) {
         if (D.done) return null;
@@ -65,7 +66,7 @@ export const EVARIM_ACT = {
         if (D.phase === 'walk') {
           let hold = 0; for (const f of A.F.values()) if (f.role === 'hold') { const want = f.data.c0 + (f.x - f.x0) / (DP.slider * 0.6); hold = Math.max(-2, Math.min(2, (D.cog - want) * 3)); }
           D.hold(hold, dt);
-          const z = walkZ(D.pos); kohen.position.set(E.x0 + 4, z > E.zFoot ? FL : yAt(z), z); kohen.rotation.y = Math.PI; kohen.rotation.z = D.wobble ? 0.18 * Math.sin(A.t * 9) : D.cog * 0.12;
+          const z = walkZ(D.pos); kohen.position.set(E.x0 + 4, z > E.zFoot ? FL : yAt(z), z); kohen.rotation.y = Math.PI; kohen.rotation.z = D.wobble ? 0.18 * Math.sin(A.t * 9) : D.cog * 0.12; { const k = kohen.position; try { X.track([k.x + 13, k.y + 9, k.z + 13], [k.x - 1, k.y + 2, k.z - 7], 2.2); } catch (er) { /* */ } }
           part.visible = true;
         }
         for (const d of rain) { d.position.y -= dt * 30; if (d.position.y < FL) d.position.y = FL + 16; }

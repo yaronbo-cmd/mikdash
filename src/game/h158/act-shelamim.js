@@ -22,6 +22,7 @@ export const SHELAMIM_ACT = {
   stand() { return { x: GATE.x - 5, z: GATE.z, face: [GATE.x, GATE.z] }; },
   prepare() {},
   make(m, X) {
+    let courtLight = null;
     const lv = m.lv | 0 || 1;
     const C = makeShelamim({ lv, n: visitOf(X, 'shelamim') });
     { const d = midGet({ X }, 'shelamim'); if (d) C.restore(d); }
@@ -30,6 +31,8 @@ export const SHELAMIM_ACT = {
     const def = {
       build(A) {
         A.model = C;
+        // the court seen from high at night: a moon-and-torches light over it while the owner is led (the probe: a black court)
+        courtLight = new A.T.PointLight('#E8DCC8', 0, 110, 1.4); courtLight.position.set(-28, FL + 34, 2); A.G.add(courtLight);
         owner = kohenMesh(A, { robe: '#7A8A5A' }); owner.position.set(at0.x + 1.5, FL, at0.z + 1.6); owner.rotation.y = -Math.PI / 2;
         beast = lambMesh(A); beast.position.set(at0.x, FL, at0.z); beast.rotation.y = Math.PI; if (!C.sheep) beast.scale.set(1.25, 1.2, 1.15);
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(at0.x - 1.6, FL, at0.z - 1);
@@ -82,6 +85,7 @@ export const SHELAMIM_ACT = {
         flick(torch, A.t);
         if (C.phase === 'semicha') C.step(dt);
         if (C.phase === 'blood') { blood -= dt; screen.visible = blood > 0; if (blood <= 0) C.bloodDone(); }
+        if (courtLight) courtLight.intensity = C.phase === 'place' ? 900 : 0;
         if (C.phase === 'place') { walkers.forEach((k, i) => { const w = C.court.ways[i], u = ((A.t * 0.08 + i * 0.37) % 2), v = u > 1 ? 2 - u : u; k.visible = true; k.position.set(w[0][0] + (w[1][0] - w[0][0]) * v, FL, w[0][1] + (w[1][1] - w[0][1]) * v); k.rotation.y = Math.atan2(w[1][0] - w[0][0], w[1][1] - w[0][1]) + (u > 1 ? Math.PI : 0); }); for (const b of busy) b.visible = true; }
         else walkers.forEach((k) => { k.visible = false; });
         if (leaving > 0) { leaving -= dt; owner.position.x += dt * 4; }
@@ -105,8 +109,8 @@ export const SHELAMIM_ACT = {
       },
       draw(g, A) {
         const step = ['inspect', 'semicha', 'place', 'blood', 'sort', 'wave', 'burn', 'end'].indexOf(C.phase) + 1;
-        A.rr(A.W / 2 - 110, 54, 220, 34, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text('שלמים: בכל העזרה', A.W / 2, 71, { px: 17, c: '#FFE9A0' });
-        A.text(`שלב ${Math.min(7, step)} מתוך 7`, A.W / 2, 150, { px: 14 });
+        // (the card's name rides on the step line: the top strip belongs to the game's own bar)
+        A.rr(A.W / 2 - 150, 134, 300, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text(`שלמים: בכל העזרה · שלב ${Math.min(7, step)} מתוך 7`, A.W / 2, 150, { px: 15, c: '#FFE9A0' });
         if (C.phase === 'inspect') { const b = btns(A); A.button(b.tamim.x, b.tamim.y, 40, '✓', { label: 'תמים' }); A.button(b.mum.x, b.mum.y, 40, '✗', { label: 'בעל מום' }); if (tor) { A.disc(tor.x, tor.y, 46, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); if (earNear(A, tor)) lens(A, tor.x, tor.y, '👂', !!C.mum, C.mum ? 'נפגמה אזנו מן הסחוס' : '', true); } }
         if (C.phase === 'semicha') { const H = A.scr(beast.position.x - 1.05, FL + 1.4, beast.position.z); for (const [s, dx] of [['L', -40], ['R', 40]]) A.disc(H.x + dx, H.y, SH.LOCK, C.lock[s] ? 'rgba(255,210,90,.4)' : 'rgba(255,233,160,.12)', '#FFD24A', 3); }
         if (C.phase === 'place') {

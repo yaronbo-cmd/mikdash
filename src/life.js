@@ -387,6 +387,9 @@ export function buildLife(scene, tex) {
       st.forEach(([x, y, z, rot], i) => { const inR = r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0); q.setFromAxisAngle(up, rot); p.set(x, y, z); M.compose(p, q, inR ? z0 : one); people.setMatrixAt(i, M); if (inR) n++; });
       people.instanceMatrix.needsUpdate = true; return n;
     },
+    // ── b158 ── the walkers (the priests going up and down the kevesh, the court's passers) out while an act holds the kevesh or the
+    // altar's top (rule: no figures in the child's way), back after ── /b158 ──
+    setWalkers(on) { walkers.visible = !!on; },
     addUpdater(fn) { if (typeof fn === 'function' && !updaters.includes(fn)) updaters.push(fn); },
     setCamera(c) { animals.setCamera(c); fireK.cam = c; setCam(c); },   // ── fable27 ── ── /fable27 ── ── light28 ── (setCam) ── /light28 ──
     setFireLevel(k) { LV.fire = Math.max(0, Math.min(3, Number(k) || 0)); flames[0].points.visible = S.fire && LV.fire > 0.01; },

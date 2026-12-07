@@ -2217,7 +2217,7 @@ function sB2() {
     // the lambs' chamber of Beit HaMoked (Middot 1:6) at its door, the vessels' chamber by the north passage
     etzim: { x: 118, z: -44, floor: 6, cam: { eye: [128, 20, -30], aim: [116, 7, -44] }, src: 'מידות ב, ה; תענית ד, ה' },
     tlaim: { x: -24, z: -58, cam: { eye: [-14, 22, -46], aim: [-25, 17, -58] }, src: 'מידות א, ו; תמיד ג, ג' },
-    kelim: { x: -24, z: -74, cam: { eye: [-12, 25, -60], aim: [-25, 16.5, -74] }, src: 'תמיד ג, ד' },
+    kelim: { x: -10, z: -63, cam: { eye: [2, 25, -50], aim: [-11, 16.5, -63] }, src: 'תמיד ג, ד' },
     // the rank-up ceremony: the wood chamber's door bolt, then the camera over the five new stations
     rankUp: { door: { x: 112, z: -44, y: 6 }, tour: [[-81, 16, 70], [-38, 25, -3.5], [-49.5, 25, 6.5], [-95, 95, -20], [-38, 19, 34]] },
   };

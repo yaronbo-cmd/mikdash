@@ -8,7 +8,7 @@
  *    before the second prediction. */
 import { makePayis } from './m-payis.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, FL, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, roofOff, torchMesh } from './kit158.js';
+import { S2, FL, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, gazitOpen, torchMesh } from './kit158.js';
 import { TITLES } from './plan158.js';
 
 const P = S2.payis, SIGNS = ['🥄', '🔪', '🧹'];
@@ -29,7 +29,7 @@ export const PAYIS_ACT = {
         memune = kohenMesh(A, { robe: '#E9E2CF' }); memune.position.set(P.x, FL, P.z);
         layout(A);
         A.stand = { x: P.x, z: P.z };
-        quiet(true, { x0: -100, x1: -62, z0: 58, z1: 82 }); unroof = roofOff(['lishka:gzroof', 'wall:gzt']);
+        quiet(true, { x0: -100, x1: -62, z0: 58, z1: 82 }); unroof = gazitOpen();
         // the room before dawn: four torches on its stones and the lamp over the memune (the circle must read on a phone)
         for (const [dx, dz] of [[-7, -6], [7, -6], [-7, 7], [7, 7]]) { const t = torchMesh(A, { i: 22, dist: 14 }); t.position.set(P.x + dx, FL, P.z + dz); }
         { const l = new A.T.PointLight('#FFD9A0', 45, 24, 1.6); l.position.set(P.x, FL + 9, P.z); A.G.add(l); }

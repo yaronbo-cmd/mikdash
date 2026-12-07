@@ -41,6 +41,7 @@ export const BARKAI_ACT = {
         if (lv === 3) for (let i = 0; i < 4; i++) { const c = new T.Mesh(new T.SphereGeometry(90, 10, 6), new T.MeshBasicMaterial({ color: '#3A3A4A', transparent: true, opacity: 0.85 })); c.scale.set(1.6, 0.35, 1); A.G.add(c); clouds.push(c); }
         D.lambs.forEach((q, i) => { const l = lambMesh(A); l.position.set(TL.x - 4 + i * 4 + (q.pre ? 3 : 0), FL, TL.z + (q.pre ? 4 : 0)); l.rotation.y = -Math.PI / 2; lambs.push(l); });
         memune = kohenMesh(A); memune.position.set(SH.x - 3, FL, SH.z + 3); memune.visible = false;
+        { const l = new A.T.PointLight('#FFD9A0', 45, 18, 1.6); l.position.set(TL.x, FL + 6, TL.z + 2); A.G.add(l); }   // (the probe: the three lambs were shadows; the chamber's lamp over them)
         A.stand = { x: TL.x, z: TL.z };
         quiet(true, { x0: -40, x1: 0, z0: -70, z1: 10 });
         try { fov0 = X.camera.fov; } catch (e) { fov0 = null; }

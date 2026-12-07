@@ -36,7 +36,10 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime('nightd'); } catch (e) { /* */ } };
+const night = () => { try { ENV.setTime && ENV.setTime(LISH.on ? 'noon' : 'nightd'); } catch (e) { /* */ } };
+// a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
+const LISH = { on: false };
+const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k); } catch (e) { LISH.on = false; } };
 const near = (X, on) => { try { if (X.view && X.view.closeCam) X.view.closeCam(!!on, 'h158-film'); } catch (e) { /* */ } };
 function tapOr(X, ms) {
   return new Promise((res) => {
@@ -132,7 +135,7 @@ async function opening(X, M) {
     if (st.req) B.push({ label: `📜 ${TITLES[st.req]}`, v: 'lishka:' + st.req, bubble: true });
     const head = `<div style="font-size:20px;font-weight:800">לוח התפקידים בבית המוקד</div><div style="margin-top:4px;font-size:14px;opacity:.9">${rk >= 2 ? 'דרגה: מיומן ⭐⭐' : 'דרגה: מתחיל ⭐'} · כוכבים ${st.stars | 0}</div>${st.req ? `<div style="margin-top:6px;font-size:14px;color:#CFF0C0">📜 בקשה מהלשכה: ${REQ[st.req]}</div>` : ''}`;
     role = await card(head, B);
-    if (String(role).startsWith('lishka:')) { M.begin(role, 'lishka', new Date().toISOString().slice(0, 10)); X.save(); return; }
+    if (String(role).startsWith('lishka:')) { M.begin(role, 'lishka', new Date().toISOString().slice(0, 10)); X.save(); LISH.on = true; night(); return; }
     st.choice.role = role;
     if (rk >= 2 && role !== 'memune') {
       const R = ROLES[role], seq = (R.seq2 || R.seq).filter((k) => DAWN.includes(k));
@@ -156,7 +159,7 @@ async function testPick(X, M) {
   const v = await card('<div style="font-size:20px;font-weight:800">מצב בדיקה — גל 2</div><div style="font-size:14px;opacity:.85">כל התחנות, הכרטיסים והלשכות בכל הרמות</div>', b);
   if (v === 'all') M.begin('memune', 'regular', '');
   else if (v === 'rite') { await rite(X); M.begin('memune', 'regular', ''); }
-  else { const [k, lv] = v.split(':'); M.autoTo((m) => m.k === k && m.lv === (lv | 0)); }
+  else { const [k, lv] = v.split(':'); LISH.on = LISHKOT.includes(k); night(); M.autoTo((m) => m.k === k && m.lv === (lv | 0)); }
   X.save();
 }
 async function helperClips(X, M, list) {
@@ -196,7 +199,7 @@ export function makePack158(env = {}) {
     create(save) {
       const M = createH158(save, { test: !!ENV.test, lv: ENV.lv, from157: ENV.from157 });
       if (M.finished()) M.close();
-      if (ENV.start && !P._started) { P._started = 1; const { k, lv } = ENV.start; M.st.intro = 1; M.st.learned = Math.max(2, M.st.learned | 0); M.autoTo((m) => m.k === k && m.lv === (lv || 1)); }
+      if (ENV.start && !P._started) { P._started = 1; const { k, lv } = ENV.start; LISH.on = LISHKOT.includes(k); night(); M.st.intro = 1; M.st.learned = Math.max(2, M.st.learned | 0); M.autoTo((m) => m.k === k && m.lv === (lv || 1)); }
       return M;
     },
     count: (M) => M.count(),
@@ -211,7 +214,7 @@ export function makePack158(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; night(); try { syncWorld(X, M); sync8(X, M); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);
@@ -229,7 +232,7 @@ export function makePack158(env = {}) {
         X.line(k === 'etzim' ? 'העצים הבדוקים מחכים ליד הכבש: מחר במערכה בלי זית וגפן' : k === 'tlaim' ? 'הטלה הבדוק בדיר: מחר בתחנת ברקאי — טלה אחד פחות לבדוק' : 'הכלים בעמדות: מחר כל תחנה מוצאת את הכלי שלה', 0);
         await beat(X, 2600);
         try { await X.perfectScreen(`${ICONS[k]} ${'★'.repeat(r.stars | 0)}`, 'נמסר!'); } catch (e) { /* */ }
-        M.close(); X.line(''); return;
+        M.close(); LISH.on = false; X.line(''); return;
       }
       quiet(true, null, 0.35);
       const F = SB.finale;

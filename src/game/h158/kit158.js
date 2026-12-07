@@ -2,7 +2,8 @@
  * the visit number of any kind, a log mesh by its wood and thickness, a wrapped part, the lens with its "כך נראה שלם" twin, a drag
  * icon over the thumb, and a small world-anchored ring. No randomness. */
 import { BOOK } from '../world/grid.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, midSave, midGet, finishAct, LIFT, quiet, tag } from '../h157/kit157.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, midSave, midGet, finishAct, LIFT, tag } from '../h157/kit157.js';
+import { quiet as quiet157 } from '../h157/kit157.js';
 export const S2 = BOOK.sB2;
 export const visitOf = (X, k) => { try { const p = X.M.st.plays || {}; return (p[k + '1'] | 0) + (p[k + '2'] | 0) + (p[k + '3'] | 0); } catch (e) { return 0; } };
 export const BARK = { teena: '#A7A39C', egoz: '#6B4A2E', shemen: '#8A6A3A', zayit: '#8F9A88', gefen: '#5A3E2A' };
@@ -35,4 +36,22 @@ export function roofOff(names) {
   const off = [];
   for (const n of names) { const o = sc.getObjectByName(n); if (o && o.visible) { o.visible = false; off.push(o); } }
   return () => { for (const o of off) o.visible = true; };
+}
+
+/** ── b158 ── the Gazit open for the lot as stage 07 opens it (stages.subSet): the north wall's whole model out, its cut model (with
+ *  the room's half in the court) in, the room's roof and top course off; returns the restore (each set back as it was) */
+export function gazitOpen() {
+  const T = globalThis.__T, S0 = T && T.stages, sc = T && T.scene;
+  const want = { 'wall:whole': false, 'wall:cut': true, 'lishka:gzroof': false, 'wall:gzt': false };
+  if (!S0 || !S0.subSet || !sc) return roofOff(['lishka:gzroof', 'wall:gzt']);
+  const prev = {};
+  for (const k of Object.keys(want)) { const o = sc.getObjectByName(k); prev[k] = o ? o.visible : null; S0.subSet(k, want[k]); }
+  return () => { for (const k of Object.keys(want)) if (prev[k] !== null) S0.subSet(k, prev[k]); };
+}
+
+/** ── b158 ── the world quiet for a wave-2 act: wave 1's quiet (the crowd out of the rect, the altar's smoke out) and the walkers too
+ *  (the priests walking the kevesh stood in the child's way on it) */
+export function quiet(on, rect, fire) {
+  quiet157(on, rect, fire);
+  try { const L = globalThis.__T && globalThis.__T.life; if (L && L.setWalkers) L.setWalkers(!on); } catch (e) { /* */ }
 }

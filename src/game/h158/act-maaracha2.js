@@ -83,6 +83,7 @@ export const MAARACHA2_ACT = {
         if (coal > 0) { coal -= dt; fill.scale.y = 1.6; fill.position.y = TOP + 1; fill.material.emissiveIntensity = 0.6 + 0.4 * Math.sin(A.t * 9); }
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];
+          if (e.k === 'laid' && logs[e.id]) { put(e.id, e.slot); syncFill(); }   // (idempotent with the drag's own put: a laid log always stands in its slot)
           if (e.k === 'exact') { A.hint = 'בדיוק חמש! עכשיו שני גזרים על המערכה הגדולה, "להרבות האש"'.replace('חמש', D.target === 3 ? 'שלוש' : D.target === 8 ? 'שמונה' : 'חמש'); midSave(A, 'maaracha2', D.snapshot()); }
           if (e.k === 'lightStart') { A.hint = hintLight(); }
           if (e.k === 'jump') { A.snd('light'); A.buzz(8); const l = D.laid[e.gap]; if (l) { const g = logs[l.id]; g.material = A.mat('#C85A2A', { emissive: '#FF4A00', emissiveIntensity: 0.7 }); } }

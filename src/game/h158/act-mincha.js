@@ -31,7 +31,8 @@ export const MINCHA_ACT = {
         const deep = { machavat: 0.25, marcheshet: 0.9, solet: 0.6, challot: 0.35, rekikim: 0.25 }[C.kind];
         vessel = new T.Mesh(new T.CylinderGeometry(1.4, 1.2, deep, 20, 1, true), A.mat(C.kind === 'solet' ? '#C9A43A' : '#3A3A3A', { side: T.DoubleSide, metalness: 0.5 })); vessel.position.set(TB.x, FL + 1 + deep / 2, TB.z); A.G.add(vessel);
         flour = new T.Mesh(new T.CylinderGeometry(1.3, 1.2, 0.2, 20), A.mat(C.kind === 'challot' || C.kind === 'rekikim' ? '#D9B37A' : '#F2EBD8')); flour.position.set(TB.x, FL + 1 + deep - 0.12, TB.z); A.G.add(flour);
-        owner = kohenMesh(A, { robe: '#5A6A8A' }); owner.position.set(TB.x + 3, FL, TB.z + 2.5); owner.rotation.y = -Math.PI / 2;
+        owner = kohenMesh(A, { robe: '#5A6A8A' }); owner.position.set(TB.x - 2.4, FL, TB.z - 2.6); owner.rotation.y = Math.PI / 4;   // (behind the table, facing the camera: in front of it he stood in the lens's way)
+        { const l = new T.PointLight('#FFE2B0', 40, 16, 1.6); l.position.set(TB.x, FL + 6, TB.z + 1); A.G.add(l); }
         for (let i = 0; i < 3; i++) { const k = kohenMesh(A); k.position.set(TB.x - 10 + i * 2, FL, TB.z + 8); k.visible = false; kohanim.push(k); }
         tray = A.box(2, 0.15, 1.2, A.mat('#C9A43A', { metalness: 0.5 }), TB.x + 2.5, FL + 1.05, TB.z - 1.5); tray.visible = false;
         A.stand = { x: TB.x, z: TB.z };
@@ -83,9 +84,9 @@ export const MINCHA_ACT = {
         A.drain(C, () => A.at());
       },
       draw(g, A) {
-        A.rr(A.W / 2 - 110, 54, 220, 34, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text('אין דם — קמיצה', A.W / 2, 71, { px: 17, c: '#FFE9A0' });
+        if (C.phase === 'which' || C.phase === 'pour') { A.rr(A.W / 2 - 110, 134, 220, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text('מנחה: אין דם — קמיצה', A.W / 2, 150, { px: 15, c: '#FFE9A0' }); }
         if (C.phase === 'which') {
-          const v = A.scr(TB.x, FL + 1.6, TB.z); A.disc(v.x, v.y - 120, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(C.kind === 'marcheshet' ? '🍲' : C.kind === 'machavat' ? '🍳' : C.kind === 'solet' ? '🥣' : '🫓', v.x, v.y - 122, { px: 40, stroke: false }); A.text(`${V.vessel} · ${V.look}`, v.x, v.y - 186, { px: 14, c: '#FFE9A0' });
+          const v = { x: A.W - 130, y: 330 }; A.disc(v.x, v.y - 120, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(C.kind === 'marcheshet' ? '🍲' : C.kind === 'machavat' ? '🍳' : C.kind === 'solet' ? '🥣' : '🫓', v.x, v.y - 122, { px: 40, stroke: false }); A.text(`${V.vessel} · ${V.look}`, v.x, v.y - 186, { px: 14, c: '#FFE9A0' });
           MKEYS.forEach((k, i) => { const b = whichXY(A, i); A.rr(b.x - 62, b.y - 22, 124, 44, 14, 'rgba(30,20,10,.7)', '#FFE9A0', 2); A.text(MINCHOT[k].name, b.x, b.y, { px: 13 }); });
         }
         if (C.phase === 'oil') { for (const it of ['oil', 'levona']) { if ((it === 'oil' && C.oil) || (it === 'levona' && C.levona)) continue; const p = jugXY(A, it); A.text(it === 'oil' ? '🫒' : '⚪', p.x, p.y, { px: 34, stroke: false }); A.text(it === 'oil' ? 'שמן' : 'לבונה', p.x, p.y + 30, { px: 13 }); } const v = A.scr(TB.x, FL + 1.4, TB.z); A.disc(v.x + 60, v.y, 22, null, 'rgba(255,210,90,.8)', 3); if (drag && held) A.text(held === 'oil' ? '🫒' : '⚪', drag.x, drag.y, { px: 34, stroke: false }); }

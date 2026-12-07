@@ -119,6 +119,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB3 = sB3();   // ── b159 ── (build 159: Phase B wave 3 = rank 3 — stations 3, 13, 14, 22, 23, the cards, three chambers, the wood caravan's map; table docs/specs/sefer-ktovot-he.md) ── /b159 ──
   stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
   stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
@@ -2223,5 +2224,44 @@ function sB2() {
   };
 }
 // ── /b158 ──
+
+// ── b159 ── build 159: Phase B wave 3 = rank 3 "ותיק" (docs/specs/shlav-b-he.md v4.4 §3.3, §3.13, §3.14, §3.22, §3.23, §4.2, §6.1, §6.2;
+// the wave's detail docs/brainstorm/shlav-b-gal-3/). The places are the spec's own (§3.x נ.צ rows); the altar's body x −54 … −22,
+// z −19.5 … 12.5 (BOOK.s08), its corners on the body 2.5 in, the line (חוט הסיקרא) at y 21, the sovev's ledge at y 21 too.
+function sB3() {
+  const FL = 16, TOP = 25, LINE = 21;
+  return {
+    src: 'תמיד ד, א–ג; ה, ב; ז, ג–ד; זבחים ה, ד–ה; ו, ב–ה; מנחות ז; ט; שקלים ה, א–ד; כריתות ו; תענית ד, ה; רמב"ם מעשה הקרבנות ב, ד; יג, ב–ד',
+    floor: FL, top: TOP, line: LINE,
+    // station 3: the chamber of the chavitin makers by Nikanor's gate, south of it (Middot 1:4 [ב]) — its bench in the court [מח]
+    chavitin: { x: -6, z: 12, pan: { x: -4, z: 14 }, cam: { eye: [6, 27, 26], aim: [-6, 17, 12] }, src: 'תמיד א, ג; מנחות יא, ג; רמב"ם מעשה הקרבנות יג, ב–ד' },
+    // station 13: the dawn's ring north of the altar, the NE corner (the gift under the line), the SW corner, the south yesod and its holes
+    dam: {
+      ring: { x: -47, z: -33.5 }, ne: { x: -24.5, z: -17 }, sw: { x: -51.5, z: 10 }, se: { x: -24.5, z: 10 }, nw: { x: -51.5, z: -17 },
+      yesodS: { x: -38, z: 12.5 }, holes: { x: -53.5, z: 12 }, line: LINE,
+      cam: { ring: { eye: [-40, 22, -27], aim: [-47, 16.8, -33.5] }, ne: { eye: [0, 26, -40], aim: [-24.5, 20, -17] }, sw: { eye: [-76, 26, 33], aim: [-51.5, 20, 10] }, se: { eye: [-2, 28, 33], aim: [-24.5, 22.5, 10] }, yesod: { eye: [-68, 24, 28], aim: [-53.5, 17, 12] } },
+      src: 'תמיד ד, א; זבחים ה, ד; מידות ג, א–ב',
+    },
+    // station 14: the marble tables (x −50 … −26, z −56), the hooks and dwarf pillars (z −60), the rinsing chamber's door
+    nituach: { x: -38, z: -56, x0: -50, x1: -26, hooks: -60, rinse: { x: -61.5, z: -62 }, cam: { eye: [-38, 30, -40], aim: [-38, 16.5, -57] }, src: 'תמיד ד, ב–ג' },
+    // station 22: the parts on the kevesh's west (BOOK.sB2.evarim) up to the great pyre on the top
+    haalaa: { pyre: { x: -29.5, z: -3.5 }, kevesh: { x: -42.5, z: 30 }, cam: { eye: [-14, 40, 12], aim: [-30, 25, -3.5] }, src: 'תמיד ה, ב; ז, ג' },
+    // station 23: the SW corner's cups (the wine), the table of the fats (the two trumpets), the Levites' duchan by the Ulam's steps
+    nisuch: { cups: { x: -49.1, z: 9.3, y: TOP }, chalavim: { x: -56, z: 8 }, duchan: { x: -8.5, z0: -25, z1: 25 }, people: { x: 8, z: 0 },
+      cam: { pour: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, song: { eye: [-40, 34, 42], aim: [-30, 17, 0] }, high: { eye: [40, 90, 70], aim: [-30, 16, 0] } }, src: 'תמיד ז, ג–ד; סוכה ה, ה' },
+    // the cards of rank 3: the corners of the bird offerings (SW under the line, SE over it), the scale's table at Nikanor (BOOK.sB2.card)
+    card3: { swLow: { x: -51.5, z: 10, y: 18.5 }, seHigh: { x: -24.5, z: 10, y: 23 }, scale: { x: -16, z: 14 }, north: { x: -38, z: -40 }, cam: { birds: { eye: [-38, 30, 36], aim: [-38, 20, 10] }, scale: { eye: [-6, 22, 24], aim: [-16, 17, 14] }, north: { eye: [-20, 34, -16], aim: [-38, 16, -40] } }, src: 'זבחים ה, ה; ו, ב–ה; מנחות ז; קינים א' },
+    // the chambers of rank 3 (their work at the door in the court, [מח]): the seals, the dresser, Beit Avtinas
+    chotamot: { x: -70, z: 62, cam: { eye: [-57, 26, 49], aim: [-70, 17, 62] },   // (the probe: the eye stood outside the court's wall)
+      src: 'שקלים ה, א; ה, ג–ד' },
+    malbish: { x: -70, z: 44, cam: { eye: [-56, 26, 32], aim: [-70, 17.5, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
+    avtinas: { x: -38, z: 71, y: 50, door: { x: -38, z: 62 }, cam: { eye: [-29, 26, 48], aim: [-38, 17, 62] }, src: 'שקלים ה, א; יומא א, ה; כריתות ו, א–ב' },
+    // layer 3, the wood caravan: the map round Jerusalem (the camera high over the Mount); the map's grid on the screen
+    shayara: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, src: 'תענית ד, ה' },
+    // the rank-up ceremony "ותיק": the sudar handed at the SW corner, then the camera over the five new stations
+    rankUp: { corner: { x: -51.5, z: 10, y: TOP }, tour: [[-6, 16, 12], [-24.5, 21, -17], [-38, 16, -56], [-29.5, 25, -3.5], [-49.1, 25, 9.3]] },
+  };
+}
+// ── /b159 ──
 
 export const BOOK = makeBook();

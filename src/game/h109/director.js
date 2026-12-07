@@ -1058,7 +1058,10 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { if (view.closeCam) view.closeCam(false, 'h109'); } catch (e) { /* */ }
     // ── b141 ── (build 141, nihul v8 §10: the summary after every minigame, after the full-screen perfect and the film; its three buttons) ── /b141 ──
     let sumChoice = null;
-    if (o.summary && !globalThis.__B141_NOSUM) { try { sumChoice = await o.summary(sumInfo(m, res, stars, perfect)); } catch (e) { console.warn('[h109] summary', e && e.message); } }
+    // ── b157 ── (rule 67 r1, ChatGPT: inside a shift no full summary between stations — a small strip, and on to the next; the full one at the shift's end) ── /b157 ──
+    const noSum = PK && PK.noSum ? (() => { try { return PK.noSum(m, M, res, stars); } catch (e) { return false; } })() : false;
+    if (noSum) sumChoice = 'next';
+    else if (o.summary && !globalThis.__B141_NOSUM) { try { sumChoice = await o.summary(sumInfo(m, res, stars, perfect)); } catch (e) { console.warn('[h109] summary', e && e.message); } }
     phase = 'walk';
     if (ONLY) {
       onlyNext();

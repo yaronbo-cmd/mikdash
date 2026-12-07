@@ -119,6 +119,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -2150,5 +2151,42 @@ function s15(S14) {
 }
 // ── /h138 ──
 // ── /h137 ──
+
+// ── b157 ── Phase B, wave 1 (build 157): the shift's places at night. From the stages' known places (rule 65: every place here before
+// code): בית המוקד and its wicket (s04 w4), the kiyor (places.js KIYOR, −63.5, 20), the altar (centre −38, −3.5, top 25; its corners
+// x −51.5 … −24.5, z −17 … 10), the kevesh (x −46 … −30, z 42.5 → 10.5), the slaughter rings north of the altar (temple.js: x −47 … −29,
+// z −29.5 … −49.5), Nikanor's gate (x ≈ 3). Floors: the Azarah 16.
+function sB() {
+  const FL = 16, TOP = 25;
+  return {
+    src: 'תמיד א, א–ד; ב, א–ד; ד, ג; זבחים ה, ד; מידות א, ט',
+    floor: FL, top: TOP,
+    // (the opening from outside the north wall: the moked's own hall is inside the solid rows of the north chambers in this world)
+    moked: { x: -160, z: -70.5, wicket: { x: -157.5, z: -67.5 }, cam: { eye: [-148, 32, -116], aim: [-157, 18, -74] } },
+    // the patrol (§3.1): from the north passage into the court, east along the north side, round the rings and the altar's east, the
+    // kevesh and the kiyor, to Nikanor and the chavitin's chamber. All on the court's floor (x ≥ −56 in this world: west of it the
+    // Ulam's block and the chambers stand solid); the places within the torch's reach of the route
+    route: [[-40, -72], [-8, -70], [-4, -48], [-28, -38], [-40, -26], [-20, -22], [-16, 0], [-16, 14], [-24, 46], [-48, 50], [-52, 34], [-48, 24], [-50, 46], [-24, 50], [-10, 30], [-6, 4], [-8, 16]],
+    routeW: [[-40, -72], [-8, -72], [-4, -48], [-6, 0], [-8, 16]],
+    meet: { x: -8, z: 16 },
+    places: {
+      kelim: { x: -24, z: -76, group: 'W' }, shulchan2: { x: -30, z: -46, group: 'W' }, tables: { x: -36, z: -44 }, rings: { x: -40, z: -33.5 }, rings2: { x: -42, z: -44 },
+      pillar: { x: -34, z: -24 }, kiyor: { x: -56, z: 22 }, kiyorB: { x: -54, z: 28 }, kevesh: { x: -38, z: 44 },
+      keveshE: { x: -26, z: 40 }, nikanor: { x: -6, z: 0, group: 'W' }, chavitin: { x: -8, z: 16, group: 'W' },
+    },
+    kiyor: { x: -63.5, z: 20, stand: { x: -57, z: 20 }, cam: { eye: [-41, 24, 31], aim: [-61, 19.5, 20] } },
+    altar: { x: -38, z: -3.5, x0: -51.5, x1: -24.5, z0: -17, z1: 10 },
+    deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 25, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
+    maaracha: { x: -29.5, z: -3.5, stand: { x: -38, z: 12 }, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
+    olah: {
+      gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)
+      rings: { x: -41, z: -33.5, north: -17, cam: { eye: [-30, 26, -16], aim: [-41, 16, -33.5] } },
+      salt: { x: -38, z: 34, cam: { eye: [-24, 27, 40], aim: [-38, 19.5, 34] } },
+      pyre: { x: -29.5, z: -3.5, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
+    },
+    finale: { eye: [40, 70, 90], aim: [-60, 20, 0] },
+  };
+}
+// ── /b157 ──
 
 export const BOOK = makeBook();

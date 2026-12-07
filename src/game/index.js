@@ -87,6 +87,7 @@ import { PLAN as PLAN13, KINDS as KINDS13, STAGE_FLOW as FLOW13, NEXT_STAGE as N
 import { makePack14, migrate14 } from './h137/pack.js';   // ── h137 ── (build 137: stage 14 "ההיכל", the same director) ── /h137 ──
 import { PLAN as PLAN14, KINDS as KINDS14, STAGE_FLOW as FLOW14, NEXT_STAGE as NEXT14S } from './h137/model.js';   // ── h137 ── ── /h137 ──
 import { makePack15, migrate15 } from './h138/pack.js';
+import { makePack157 } from './h157/pack157.js';   // ── b157 ── (build 157: Phase B wave 1 — one shift in the Temple at night, docs/specs/shlav-b-he.md §13.2) ── /b157 ──
 import { makePack01 } from './h139/pack.js';   // ── h139 ── (build 139: the NEW stage 01 "אתר הר הבית", the same director) ── /h139 ──
 import { PLAN as PLAN01N } from './h139/site.js';
 import { makePack00 } from './h140/pack0.js';   // ── h140 ── (build 140: stage 0 "התכנון" in front of the new stage 01, the same director) ── /h140 ──
@@ -308,10 +309,21 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const H138_ON = H138_FULL || H138_ONLY || H138_KEEP;
   if (H138_FULL && !H9_ONLY && !H138_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /h138 ──
+  // ── b157 ── Phase B wave 1 (build 157): the shift's own page (#shift157: a fresh game with stages 01–15 done, the crews'; the shift
+  // opens in בית המוקד), the test mode (#test157: every station at every level, §13.1 item 0) and a station's own page (#b157=deshen2);
+  // __B157_KEEP keeps the save ── /b157 ──
+  const B157_QS = (() => { try { return String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''); } catch (e) { return ''; } })();
+  const B157_TEST = /[?&#]test157\b/.test(B157_QS);
+  const B157_START = (() => { const f = /[?&#]b157=(siyur|kiyor|deshen|maaracha|olah)([123])?\b/.exec(B157_QS); return f ? { k: f[1], lv: (f[2] | 0) || 1 } : null; })();
+  const B157_ON = !!globalThis.__B157_FULL || B157_TEST || !!B157_START || /[?&#]shift157\b/.test(B157_QS);
+  const B157_KEEP = (() => { try { return !!globalThis.__B157_KEEP; } catch (e) { return false; } })();
+  if (B157_ON && !B157_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
+  // ── /b157 ──
   if (H132_FULL && !H9_ONLY && !H132_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /h132 ──
   let { G, isNew } = S.load(store, keyOf(), now());
   let started = false, whole = false, dayOpen = '', tod = null;
+  let b157Hold = false;   // ── b157 ── (the shift holds its own time of day) ── /b157 ──
   let opening = false;                     // ── build7 ── the opening vision is on screen (the world shows the finished House)
   let H9 = null;   // ── h109 ── the director of stage 01 (h109/director.js): made at the Mount's start, owns the Mount while it is built ── /h109 ──
   let h9Quiet = false;   // ── h109 ── (stage 01 finished by its director: the old end-chain cards stay away)
@@ -936,6 +948,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     // options.fixedTime: a time-of-day key the host pinned (tests, screenshots); the world is not changed then
     let k = typeof opt.fixedTime === 'string' ? opt.fixedTime : h >= 5 && h < 9 ? 'dawn' : h >= 9 && h < 16 ? 'noon' : h >= 16 && h < 19 ? 'dusk' : 'night';
     if (k === 'night' && (G.ftue < 99 || (G.demo && typeof opt.fixedTime !== 'string'))) k = 'dusk';   // the first minutes, and the investor demo on the real clock, stay readable (dusk light, no rain); the real night comes after (a host-pinned time is kept)
+    if (b157Hold) return;   // ── b157 ── (the shift's night: the Temple's own hour, not the clock's) ── /b157 ──
     if (endHold) return;   // ── h129 ── (the stage's last picture keeps its morning under the frontier card) ── /h129 ──
     if (k === tod || whole || opening) return;   // (build7: the opening keeps its golden hour until its swap)
     tod = k;
@@ -2786,6 +2799,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
       emit('ftue', 0);
       if (landed) await openTitle;          // (the title and the plan came at the opening's swap, over the bare Mount)
       else {
+        if (H109_ON && B157_ON) { b157Only(); return; }   // ── b157 ── (the shift's page: stages 01–15 done) ── /b157 ──
         if (H109_ON && H138_ON) { h38Only(); return; }   // ── h138 ── (a stage-15 page: stages 01–14 done) ── /h138 ──
         if (H109_ON && H137_ON) { h37Only(); return; }   // ── h137 ── (a stage-14 page: stages 01–13 done) ── /h137 ──
         if (H109_ON && H136_ON) { h36Only(); return; }   // ── h136 ── (a stage-13 page: stages 01–12 done) ── /h136 ──
@@ -3372,6 +3386,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     ui.refresh(); return false;   // (every stage built: the world is his to walk)
   }
   function olamOpen() { openOlam({ stages: olamStages, visit: (n) => olamVisit(n), back: () => olamBack() }); }
+  try { if (h139Use()) BASE.homeSlot('mishmar', { label: 'משמרת במקדש', icon: '🔥', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } if (S.isDone(G, 'kodesh') || B157_ON) b157Begin(); else { try { ui.toast && ui.toast('המשמרת במקדש נפתחת כשהבית נבנה כולו'); } catch (e) { /* */ } } } }); } catch (e) { /* */ }   // ── b157 ── ── /b157 ──
   try { if (h139Use()) BASE.homeSlot('olam', { label: 'ההר שלי', icon: '⛰', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } olamOpen(); } }); } catch (e) { /* */ }
   /** a later stage's own page: the new stages 01–04 before it built by the crews (h151/seed.js) and drawn (one world) */
   function seedPage(n) {
@@ -4342,6 +4357,52 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     h38Begin();
   }
   // ── /h138 ──
+  // ── b157 ── build 157: Phase B wave 1 — ONE SHIFT in the finished Temple at night, the same director with the shift's pack
+  // (h157/pack157.js). Not a stage of S: the director's site is 'mishmar', its save G.h157; a shift ended starts the next one ── /b157 ──
+  function b157Make() {
+    const S0 = world && (world.stages || world);
+    if (!JU && ui.root) juiceMake();
+    try { if (H9 && H9.site !== 'mishmar' && H9.dispose) H9.dispose(); } catch (e) { /* */ }
+    if (H9 && H9.site === 'mishmar') return H9;
+    const pack = makePack157({ test: B157_TEST, start: B157_START, setTime: (k) => { try { b157Hold = true; W.setTimeOfDay(k); tod = k; } catch (e) { /* */ } }, restoreTime: () => { b157Hold = false; tod = null; syncTime(); } });
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => b157Done(), pack });
+    return H9;
+  }
+  function b157Begin() {
+    if (!H109_ON) return false;
+    if (H9 && H9.acting && H9.acting()) return false;
+    if (G.ftue < 99) G.ftue = 99;
+    persist(); W.heroShow(true); ui.refresh();
+    try { b157Make().start(); } catch (e) { globalThis.__B157_ERR = String(e && e.stack); throw e; }
+    return true;
+  }
+  function b157Done() {
+    persist();
+    setTimeout(() => { try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null; b157Begin(); }, 400);   // (the next shift: its opening in בית המוקד)
+  }
+  /** the shift's page: stages 01–15 stand done (quietly, the crews'), the shift's director opens on it */
+  function b157Only() {
+    h9Quiet = true;
+    if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
+    const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal', 'kodesh'];
+    for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
+    G.ftue = 99;
+    seedPage(5);
+    pageBuilt(G, before);
+    try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
+    if (!G.h137) {
+      const M = { v: 1, cur: null, done: [...FLOW14], res: {}, plays: {}, best: 0, intro: 1, crews: 1, finale: 1, champion: 0, flaws: [], bestOf: {}, works: {}, walls: 3, look: 3, planks: [], gilt: {}, corners: [], seam: null };
+      for (const id of FLOW14) M.res[id] = { stars: 2, q: 0.7, pts: 20, flags: { crews: 1 } };
+      G.h137 = M;
+    }
+    ui.refresh();
+    try { h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); h36Rest(); h37Rest(); h38Rest(); } catch (e) { console.warn('[b157] rest', e && e.message); }   // (stages 08–15, the crews')
+    try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null;
+    b157Begin();
+  }
+  try { globalThis.__B157 = { begin: () => b157Begin(), dir: () => H9, G: () => G }; } catch (e) { /* (the probes) */ }
+  // ── /b157 ──
   function juiceMake() {
     JU = createJuice18({
       ui, sfx, haptic, view, stages: () => world && (world.stages || world), G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), twin: () => TW, score: () => SCR /* ── hook19 ── */,

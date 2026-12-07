@@ -92,7 +92,7 @@ export const ASHAM_ACT = stationAct({
   draw(A, D, S) {
     const cx = A.W / 2;
     if (D.phase === 'age') {
-      panel(A, 30, 160, 230, 150, 'ספר החוקים');
+      panel(A, 30, 160, 230, 150, 'ספר החוקים · המחשה');
       A.text('בן שנה', 90, 200, { px: 13 }); teethRow(A, 90, 240, 2, 0.7); A.text('2 שיניים רחבות', 90, 280, { px: 11 });
       A.text('בן שתיים', 200, 200, { px: 13 }); teethRow(A, 200, 240, 4, 0.7); A.text('4 שיניים רחבות', 200, 280, { px: 11 });
       const f = A.has('lens'), lx = f ? f.x : cx, ly = f ? f.y - LIFT : A.H / 2;

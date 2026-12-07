@@ -24,7 +24,7 @@ export const MAARACHA_ACT = {
   prepare() {},
   make(m, X) {
     const lv = m.lv | 0 || 1;
-    const M = makeMaaracha({ lv, n: visitN(X, m) });
+    const M = makeMaaracha({ lv, n: visitN(X, m), goodWood: (() => { try { const L = X.M.link ? X.M.link() : null; return !!(L && L.etzim); } catch (e) { return false; } })() });   // ── b158 ── (the wood from לשכת העצים) ── /b158 ──
     { const d = midGet({ X }, 'maaracha'); if (d) M.restore(d); }
     const logs = new Map(); let ember = null, held = null, drag = null, ev = 0, airT = 0, airGaps = [], fire = null, lit = 0, wind = 0;
     const pileXY = (A, i) => ({ x: A.W - 70 - (i % 3) * 70, y: 190 + Math.floor(i / 3) * 62 });

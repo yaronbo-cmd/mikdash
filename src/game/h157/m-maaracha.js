@@ -29,10 +29,10 @@ export const WOODS = Object.freeze({
 /** level A's gold template: layer 0 centres and layer 1 centres (gap 0.6 thickness = right) */
 export const TEMPLATE = Object.freeze([[0.5, 2.1, 3.7, 5.3, 6.9], [2.1, 3.7, 5.3]]);
 /** the pile by level and visit (fixed, no luck) */
-export function pileFor(lv, n = 0) {
+export function pileFor(lv, n = 0, o = {}) {
   const k = ['teena', 'egoz', 'shemen'];
   const base = Array.from({ length: MAR.N0 + MAR.N1 + 1 }, (_, i) => k[(i + n) % 3]);
-  if (lv === 1) return base.map((w, i) => ({ id: 'g' + i, w }));
+  if (lv === 1 || (o && o.good)) return base.map((w, i) => ({ id: 'g' + i, w }));   // ── b158 ── (o.good: the wood checked in לשכת העצים the day before: no olive or vine in the heap) ── /b158 ──
   const bad = n % 2 ? ['gefen', 'zayit', 'zayit'] : ['zayit', 'gefen', 'gefen'];
   const out = base.slice(); bad.forEach((w, j) => out.splice(2 + j * 3, 0, w));
   return out.map((w, i) => ({ id: 'g' + i, w }));
@@ -44,7 +44,7 @@ export function makeMaaracha(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const M = {
     lv, n, events: [], pts: 0, done: false, pasul: 0, slid: 0, wind: lv === 3 ? 'west' : null,
-    pile: pileFor(lv, n), layers: [[], []], best: {}, held: null, rot: 0,
+    pile: pileFor(lv, n, { good: o.goodWood }), layers: [[], []], best: {}, held: null, rot: 0,
     template: lv === 1 ? TEMPLATE : null, templateAlpha: lv === 1 ? Math.max(0, 1 - 0.34 * n) : 0,
     max: o.scoreless ? 0 : 40 * (MAR.N0 + MAR.N1) + (lv === 3 ? 40 : 0), windDone: false,
   };

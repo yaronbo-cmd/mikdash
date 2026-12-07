@@ -1,0 +1,180 @@
+/* ── build 158 ── h158/act-lishkot.js — the three chambers of rank 2 (rules: m-lishkot.js), each a short visit with its own delivery.
+ *  · לשכת העצים (at its door in the women's court's NE corner): the caravan's logs come one at a time to the bench; RIGHT holds = the
+ *    lens (a worm hole shows), drags it to one of three ROWS of the store, or to the side ("פסול"). A row full of one kosher kind lights
+ *    gold; a wormy log cuts its row with a visible crack until it is taken out. The gold rows go to station 7 tomorrow.
+ *  · לשכת הטלאים: three lambs; RIGHT = the torch and the lens (the same detail on the lamb beside it), LEFT turns the lamb in front;
+ *    "✓ תמים" / "✗ מום" under each. The whole ones go to the pen for tomorrow's station 9.
+ *  · לשכת הכלים: STAGE 1 — the vessels come one by one; tap a stand (front row / back row) to set it where you choose. STAGE 2 — the
+ *    memune asks a silhouette; tap the stand that holds it; a back stand behind a full front one is blocked: drag the front one away
+ *    first. The vessels then wait at the stations. */
+import { makeEtzim, makeTlaim, makeKelim, LK, TMUM, VESSELS } from './m-lishkot.js';
+import { WOODS } from '../h157/m-maaracha.js';
+import { act3d } from '../h139/act3d.js';
+import { S2, lambMesh, kohenMesh, visitOf, finishAct, quiet, LIFT, logMesh, lens } from './kit158.js';
+import { TITLES } from './plan158.js';
+
+const ET = S2.etzim, TA = S2.tlaim, KE = S2.kelim;
+const floorOf = (o) => (o.floor != null ? o.floor : 16);
+
+export const ETZIM_ACT = {
+  icon: '🪓', title: TITLES.etzim,
+  walkLine: () => `${TITLES.etzim} · שיירת העצים הגיעה`,
+  stand() { return { x: ET.x + 4, z: ET.z + 6, face: [ET.x, ET.z] }; },
+  prepare() {},
+  make(m, X) {
+    const lv = m.lv | 0 || 1, FL = floorOf(ET);
+    const D = makeEtzim({ lv, n: visitOf(X, 'etzim') });
+    let ev = 0, meshes = {}, drag = null, held = null, lensOn = null, cracks = [];
+    const rowXZ = (r, i) => ({ x: ET.x - 4 + i * 1.4, z: ET.z - 3 + r * 2.4 });
+    const bench = { x: ET.x + 4, z: ET.z + 1 }, side = { x: ET.x + 5, z: ET.z - 4 };
+    const def = {
+      build(A) {
+        A.model = D;
+        for (let r = 0; r < LK.ROWS; r++) A.box(4.4, 0.1, 1.8, A.mat('#5A4A3A', { transparent: true, opacity: 0.8 }), ET.x - 2.6, FL + 0.05, ET.z - 3 + r * 2.4);
+        A.box(2.4, 0.1, 2.4, A.mat('#7A3A2A', { transparent: true, opacity: 0.7 }), side.x, FL + 0.05, side.z);
+        D.logs.forEach((q) => { const g = logMesh(A, q.w, 2, 1.2); g.visible = false; meshes[q.id] = g; });
+        A.stand = { x: ET.x, z: ET.z };
+        show();
+        quiet(true, { x0: ET.x - 20, x1: ET.x + 20, z0: ET.z - 20, z1: ET.z + 20 });
+      },
+      cam() { return ET.cam; },
+      ready(A) { A.hint = 'החזיקו עץ: עדשה. תולעת = פסול לצד. גררו לשורה: שורה מלאה ממין אחד נדלקת בזהב'; X.line(`זמן עצי הכהנים: ${D.family} (תענית ד, ה)`, 3000); },
+      claim(f, A) { if (D.done) return null; const q = D.next(); const id = logAt(A, f.x, f.y); if (!id) return null; held = id; lensOn = { x: f.x, y: f.y }; drag = null; void q; return 'log'; },
+      move(f, A) { if (f.role === 'log' && Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - LIFT }; } },
+      up(f, A) {
+        if (f.role !== 'log') return; const id = held; held = null; lensOn = null; const at = drag; drag = null; if (!at) return;
+        const p = A.onPlane(at.x, at.y, { x: 0, y: FL, z: 0 }); if (!p) return;
+        if (Math.hypot(p.x - side.x, p.z - side.z) < 2.2) { D.toSide(id); A.snd('thud'); show(); return; }
+        const r = Math.round((p.z - (ET.z - 3)) / 2.4); if (r < 0 || r >= LK.ROWS || p.x > ET.x + 1) return;
+        const res = D.toRow(id, r); if (res === 'full') A.pop(f.x, f.y - 80, 'השורה מלאה', '#DDE6FF'); else { A.snd(res === 'crack' ? 'crack' : 'thud'); A.buzz(res === 'crack' ? 24 : 8); }
+        show();
+      },
+      frame(dt, A) {
+        for (; ev < D.events.length; ev++) {
+          const e = D.events[ev];
+          if (e.k === 'crack') A.pop(A.W / 2, 220, e.why === 'worm' ? 'תולעת! השורה נחתכה — הוציאו אותו לצד' : 'זית וגפן לא למערכה — לצד', '#FFC0A0');
+          if (e.k === 'gold') { const c = rowXZ(e.r, 1); try { X.sparks(c.x, FL + 1, c.z, 20); X.play('chime'); } catch (er) { /* */ } }
+          if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'עצים למחר'), 900); }
+        }
+        A.drain(D, () => A.at());
+      },
+      draw(g, A) {
+        for (let r = 0; r < LK.ROWS; r++) { const c = A.scr(ET.x - 2.6, FL + 0.2, ET.z - 3 + r * 2.4); A.text(D.gold.includes(r) ? '✦ שורה זהובה' : D.rowCracked(r) ? '⚡ חתוכה' : `שורה ${r + 1}`, c.x - 90, c.y, { px: 13, c: D.gold.includes(r) ? '#FFD24A' : D.rowCracked(r) ? '#FF8A6A' : '#FFF6E0' }); }
+        const s = A.scr(side.x, FL + 0.2, side.z); A.text('פסול', s.x, s.y + 20, { px: 13, c: '#FFC0A0' });
+        if (lensOn && held) { const q = D.logs.find((x) => x.id === held); lens(A, lensOn.x, lensOn.y, q.w === 'zayit' ? '🫒' : q.w === 'gefen' ? '🍇' : '🪵', q.worm || !WOODS[q.w].kosher, q.worm ? 'חור של תולעת' : `${WOODS[q.w].name}: ${WOODS[q.w].look}`, true); }
+        if (drag) A.text('🪵', drag.x, drag.y, { px: 34, stroke: false });
+        A.text(`${D.family} · נשארו ${D.logs.filter((q) => !q.at).length}`, A.W / 2, 150, { px: 15 });
+      },
+      at() { return { x: ET.x, y: FL + 2, z: ET.z }; },
+      dbg() { return { gold: D.gold, cracks: D.cracks, left: D.logs.filter((q) => !q.at).length, pts: D.pts, done: D.done }; },
+      dispose() { quiet(false); },
+    };
+    function show() {
+      const nx = D.next();
+      for (const q of D.logs) { const g = meshes[q.id]; if (q.at && q.at.startsWith('row')) { const r = +q.at.slice(3), i = D.rows[r].indexOf(q); const p = rowXZ(r, i); g.visible = true; g.position.set(p.x, FL + 0.3, p.z); g.rotation.set(0, Math.PI / 2, Math.PI / 2); } else if (q.at === 'side') { g.visible = true; g.position.set(side.x + (D.side.indexOf(q) % 3) * 0.3 - 0.3, FL + 0.3 + Math.floor(D.side.indexOf(q) / 3) * 0.3, side.z); } else if (q === nx) { g.visible = true; g.position.set(bench.x, FL + 0.9, bench.z); g.rotation.set(0, 0, Math.PI / 2); } else g.visible = false; }
+      void cracks;
+    }
+    function logAt(A, x, y) { let best = null, bd = 60; for (const q of D.logs) { if (q.at === 'side') continue; const g = meshes[q.id]; if (!g.visible) continue; const s = A.scr(g.position.x, g.position.y, g.position.z), d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = q.id; } } return best; }
+    const act = act3d(m, X, def);
+    act.bot = () => ({ D });
+    return act;
+  },
+};
+
+const SPOTL = { ozen: [0.98, 1.6, 0.36], ein: [1.25, 1.42, 0.22], safa: [1.45, 1.22, 0], regel: [0.6, 0.12, 0.35] };
+const ICON = { ozen: '👂', ein: '👁', safa: '👄', regel: '🦶' };
+export const TLAIM_ACT = {
+  icon: '🐏', title: TITLES.tlaim,
+  walkLine: () => `${TITLES.tlaim} · הטלה של מחר: ארבעה ימים קודם שחיטה`,
+  stand() { return { x: TA.x + 4, z: TA.z + 4, face: [TA.x, TA.z] }; },
+  prepare() {},
+  make(m, X) {
+    const lv = m.lv | 0 || 1, FL = floorOf(TA);
+    const D = makeTlaim({ lv, n: visitOf(X, 'tlaim') });
+    let ev = 0, lambs = [], cur = 0, tor = null;
+    const def = {
+      build(A) { A.model = D; D.flock.forEach((q, i) => { const l = lambMesh(A); l.position.set(TA.x - 4 + i * 4, FL, TA.z); l.rotation.y = -Math.PI / 2; if (q.mum === 'ozen') l.userData.ears[0].scale.set(1, 1, 0.55); lambs.push(l); }); A.stand = { x: TA.x, z: TA.z }; quiet(true, { x0: TA.x - 15, x1: TA.x + 15, z0: TA.z - 15, z1: TA.z + 15 }); },
+      cam() { return TA.cam; },
+      ready(A) { A.hint = lv >= 2 ? 'ימין: אבוקה ועדשה. שמאל: לסובב — יש מום שרואים רק מצד אחד. סמנו כל טלה' : 'ימין: אבוקה ועדשה, והשוו לטלה השכן. סמנו כל טלה: תמים או מום'; },
+      claim(f, A) {
+        if (D.done) return null;
+        for (let i = 0; i < lambs.length; i++) { const b = btnXY(A, i); if (D.flock[i].marked) continue; if (Math.hypot(f.x - b.t.x, f.y - b.t.y) < 34) { mark(A, i, 'tamim'); return null; } if (Math.hypot(f.x - b.m.x, f.y - b.m.y) < 34) { mark(A, i, 'mum'); return null; } }
+        if (f.x < A.W * 0.25) { f.data = { y0: lambs[cur].rotation.y }; return 'turn'; }
+        const i = lambAt(A, f.x, f.y); if (i >= 0) cur = i; tor = { x: f.x, y: f.y }; return 'torch';
+      },
+      move(f, A) { if (f.role === 'turn') lambs[cur].rotation.y = f.data.y0 + (f.x - f.x0) / 70; if (f.role === 'torch') tor = { x: f.x, y: f.y }; },
+      up(f) { if (f.role === 'torch') tor = null; },
+      frame(dt, A) {
+        for (; ev < D.events.length; ev++) { const e = D.events[ev]; if (e.k === 'magnify') { A.snd('find'); A.buzz(12); } if (e.k === 'wrongMark') A.pop(A.W / 2, 220, e.mum ? 'הממונה: יש בו מום — ' + TMUM[e.mum] : 'בדקו שוב: אין בו מום', '#FFC0A0'); if (e.k === 'marked') { const l = lambs[e.i]; try { X.sparks(l.position.x, FL + 2, l.position.z, e.say === 'tamim' ? 14 : 4); } catch (er) { /* */ } } if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'טלה בדוק בדיר'), 900); } }
+        A.drain(D, () => A.at());
+      },
+      draw(g, A) {
+        for (let i = 0; i < lambs.length; i++) { const b = btnXY(A, i), q = D.flock[i]; if (q.marked) { A.text(q.marked === 'tamim' ? '✓ תמים — לדיר' : '✗ מום', b.t.x + 35, b.t.y, { px: 14, c: q.marked === 'tamim' ? '#CFF0C0' : '#FFC0A0' }); continue; } A.button(b.t.x, b.t.y, 26, '✓', { px: 18, line: i === cur ? '#FFD24A' : undefined }); A.button(b.m.x, b.m.y, 26, '✗', { px: 18 }); }
+        if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const mum = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const m2 = D.lens(nb, s, sideOf(nb)); lens(A, tor.x, tor.y, ICON[s], !!mum, mum ? TMUM[mum] : '', false); const sx = tor.x < A.W / 2 ? tor.x + 120 : tor.x - 120; A.disc(sx, tor.y - 90, 40, 'rgba(240,236,220,.9)', m2 ? '#E03A2A' : '#9FD08A', 3); A.text(ICON[s], sx, tor.y - 92, { px: 30, stroke: false }); A.text(m2 ? 'השכן: מום' : 'השכן: כך נראה שלם', sx, tor.y - 140, { px: 12, c: '#CFF0C0' }); } }
+        A.text(`סומנו ${D.flock.filter((q) => q.marked).length} מתוך 3`, A.W / 2, 150, { px: 15 });
+      },
+      at() { return { x: TA.x, y: FL + 2, z: TA.z }; },
+      dbg() { return { marks: D.flock.map((q) => q.marked || null), wrong: D.wrong, pts: D.pts, done: D.done }; },
+      dispose() { quiet(false); },
+    };
+    function mark(A, i, say) { const r = D.mark(i, say); A.snd(r === 'right' ? 'chime' : 'ui'); }
+    function btnXY(A, i) { const l = lambs[i], s = A.scr(l.position.x, FL - 0.3, l.position.z); return { t: { x: s.x - 32, y: s.y + 30 }, m: { x: s.x + 32, y: s.y + 30 } }; }
+    function lambAt(A, x, y) { let best = -1, bd = 90; lambs.forEach((l, i) => { const s = A.scr(l.position.x, FL + 1, l.position.z), d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = i; } }); return best; }
+    function worldSpot(i, s) { const l = lambs[i], [lx, ly, lz] = SPOTL[s], a = l.rotation.y; const c = Math.cos(a), si = Math.sin(a); return { x: l.position.x + lx * c + lz * si, y: FL + ly, z: l.position.z - lx * si + lz * c }; }
+    function spotAt(A, i, p) { let best = null, bd = 40; for (const s of Object.keys(SPOTL)) { const w = worldSpot(i, s), q = A.scr(w.x, w.y, w.z), d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = s; } } return best; }
+    function sideOf(i) { const a = lambs[i].rotation.y + Math.PI / 2; return a > 0.6 ? 1 : a < -0.6 ? -1 : 0; }
+    const act = act3d(m, X, def);
+    act.bot = () => ({ D });
+    return act;
+  },
+};
+
+export const KELIM_ACT = {
+  icon: '🏺', title: TITLES.kelim,
+  walkLine: () => `${TITLES.kelim} · "והוציאו משם תשעים ושלשה כלי כסף וכלי זהב"`,
+  stand() { return { x: KE.x + 4, z: KE.z + 5, face: [KE.x, KE.z] }; },
+  prepare() {},
+  make(m, X) {
+    const lv = m.lv | 0 || 1, FL = floorOf(KE);
+    const D = makeKelim({ lv, n: visitOf(X, 'kelim') });
+    let ev = 0, drag = null, held = null;
+    const slotXZ = (s) => ({ x: KE.x - (D.cols - 1) * 0.8 + (+s.slice(1)) * 1.6, z: KE.z + (s[0] === 'f' ? 1.4 : -1.4) });
+    const allSlots = () => { const o = []; for (let c = 0; c < D.cols; c++) o.push('f' + c, 'b' + c); return o; };
+    const def = {
+      build(A) { A.model = D; for (const s of allSlots()) { const p = slotXZ(s); A.box(1.3, s[0] === 'f' ? 0.9 : 1.4, 1.1, A.mat(s[0] === 'f' ? '#6B5A44' : '#54463A'), p.x, FL + (s[0] === 'f' ? 0.45 : 0.7), p.z); } A.stand = { x: KE.x, z: KE.z }; quiet(true, { x0: KE.x - 15, x1: KE.x + 15, z0: KE.z - 12, z1: KE.z + 12 }); },
+      cam() { return KE.cam; },
+      ready(A) { A.hint = 'שלב 1: הקישו על עמדה כדי להניח שם את הכלי. אתם בוחרים איפה — אבל מה שמקדימה חוסם את מה שמאחור'; },
+      claim(f, A) {
+        if (D.done) return null;
+        const s = slotAt(A, f.x, f.y);
+        if (D.phase === 'arrange') { if (!s) return null; const q = D.list.find((x) => !x.slot); if (q && D.free(s)) { D.place(q.id, s); A.snd('thud'); A.buzz(6); } return null; }
+        if (!s) return null;
+        if (D.slots[s] && D.blocked(s)) { A.pop(f.x, f.y - 70, 'חסום: הזיזו קודם את הכלי שלפניו', '#DDE6FF'); return null; }
+        if (D.slots[s]) { held = s; drag = { x: f.x, y: f.y - LIFT }; return 'v'; }
+        return null;
+      },
+      move(f) { if (f.role === 'v') drag = { x: f.x, y: f.y - LIFT }; },
+      up(f, A) {
+        if (f.role !== 'v') return; const at = drag; drag = null; const s0 = held; held = null; if (!at) return;
+        const moved = Math.hypot(f.x - f.x0, f.y - f.y0) > 30;
+        if (!moved) { const r = D.take(s0); if (r === 'wrong') A.pop(f.x, f.y - 70, 'לא זה הכלי שהממונה ביקש', '#DDE6FF'); else if (r) { A.snd('chime'); A.buzz(10); } return; }
+        const s = slotAt(A, at.x, at.y); if (s && D.free(s)) { D.place(D.slots[s0], s); A.snd('thud'); }
+      },
+      frame(dt, A) { for (; ev < D.events.length; ev++) { const e = D.events[ev]; if (e.k === 'fetchStart') { A.hint = 'שלב 2: הממונה מבקש כלי. הקישו על העמדה שבה הוא נמצא'; A.snd('bell'); } if (e.k === 'fetched') { try { X.sparks(KE.x, FL + 2, KE.z, 10); } catch (er) { /* */ } } if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'הכלים בעמדות'), 900); } } A.drain(D, () => A.at()); },
+      draw(g, A) {
+        for (const s of allSlots()) { const id = D.slots[s]; const p = slotXZ(s), q = A.scr(p.x, FL + (s[0] === 'f' ? 1.2 : 1.7), p.z); if (id) { const v = D.list.find((x) => x.id === id).v; A.text(VESSELS[v].icon, q.x, q.y, { px: 26, stroke: false, c: D.blocked(s) && D.phase === 'fetch' ? '#999' : '#FFF' }); } else A.disc(q.x, q.y, 8, 'rgba(255,255,255,.15)'); }
+        if (D.phase === 'arrange') { const q = D.list.find((x) => !x.slot); if (q) { const R = A.right(); A.text(VESSELS[q.v].icon, R.x, R.y, { px: 40, stroke: false }); A.text(VESSELS[q.v].name, R.x, R.y + 36, { px: 14 }); } A.text(`סודרו ${D.list.filter((x) => x.slot).length} מתוך ${D.list.length}`, A.W / 2, 150, { px: 15 }); }
+        if (D.phase === 'fetch' && !D.done) { const a = D.asks[D.ai]; A.rr(A.W / 2 - 120, 170, 240, 56, 18, 'rgba(30,20,10,.75)', '#FFD24A', 2); A.text(`הממונה: ${VESSELS[a].icon} ${VESSELS[a].name}`, A.W / 2, 198, { px: 20, c: '#FFE9A0' }); A.text(`בקשה ${D.ai + 1} מתוך 3`, A.W / 2, 150, { px: 14 }); }
+        if (drag && held) { const id = D.slots[held]; if (id) A.text(VESSELS[D.list.find((x) => x.id === id).v].icon, drag.x, drag.y, { px: 30, stroke: false }); }
+      },
+      at() { return { x: KE.x, y: FL + 2, z: KE.z }; },
+      dbg() { return { phase: D.phase, placed: D.list.filter((x) => x.slot).length, ai: D.ai, pts: D.pts, done: D.done }; },
+      dispose() { quiet(false); },
+    };
+    function slotAt(A, x, y) { let best = null, bd = 40; for (const s of allSlots()) { const p = slotXZ(s), q = A.scr(p.x, FL + (s[0] === 'f' ? 1.2 : 1.7), p.z), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = s; } } return best; }
+    void kohenMesh;
+    const act = act3d(m, X, def);
+    act.bot = () => ({ D });
+    return act;
+  },
+};

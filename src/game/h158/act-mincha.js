@@ -1,0 +1,128 @@
+/* ── build 158 ── h158/act-mincha.js — the work card "מנחת נדבה" (rules and the card written out: m-mincha.js).
+ *  1. WHICH: the owner sets his vessel on the table (level A the card names it). Five buttons with their names; the lens over the vessel
+ *     shows its depth and the dough.
+ *  2. OIL AND FRANKINCENSE: drag the oil jug over the flour; drag the frankincense to ONE SIDE of it (a gold half-ring shows the side).
+ *  3. THE KEMITZA: RIGHT drags the hand down into the flour; in the lens the spoon with three thin lines (חסר / קומץ / יתר), the flour
+ *     rising, the middle line gold when on it; a rising tone and a buzz growing near the full, one click on it. Release. Over = the excess
+ *     falls from the sides and a SWIPE across the spoon levels it; under = a hollow, again.
+ *  4. GATHER the frankincense: five grains dragged onto the kometz; then drag it to the pyre: a straight white smoke, "ריח ניחוח".
+ *  5. THE REMAINDER: drag the tray to the kohanim in the court. */
+import { makeMincha, MINCHOT, MKEYS, MN } from './m-mincha.js';
+import { act3d } from '../h139/act3d.js';
+import { S2, SB, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
+import { TITLES } from './plan158.js';
+
+const TB = S2.card.table, PY = SB.maaracha;
+export const MINCHA_ACT = {
+  icon: '🌾', title: TITLES.mincha,
+  walkLine: () => `${TITLES.mincha} · אין דם — קמיצה`,
+  stand() { return { x: TB.x - 4, z: TB.z + 4, face: [TB.x, TB.z] }; },
+  prepare() {},
+  make(m, X) {
+    const lv = m.lv | 0 || 1;
+    const C = makeMincha({ lv, n: visitOf(X, 'mincha') });
+    { const d = midGet({ X }, 'mincha'); if (d) C.restore(d); }
+    let ev = 0, vessel = null, flour = null, drag = null, held = null, phaseCam = '', smoke = 0, kohanim = [], owner = null, lastTone = -1, tray = null, grainsLeft = MN.GRAINS;
+    const V = C.V;
+    const def = {
+      build(A) {
+        A.model = C; const T = A.T;
+        A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
+        const deep = { machavat: 0.25, marcheshet: 0.9, solet: 0.6, challot: 0.35, rekikim: 0.25 }[C.kind];
+        vessel = new T.Mesh(new T.CylinderGeometry(1.4, 1.2, deep, 20, 1, true), A.mat(C.kind === 'solet' ? '#C9A43A' : '#3A3A3A', { side: T.DoubleSide, metalness: 0.5 })); vessel.position.set(TB.x, FL + 1 + deep / 2, TB.z); A.G.add(vessel);
+        flour = new T.Mesh(new T.CylinderGeometry(1.3, 1.2, 0.2, 20), A.mat(C.kind === 'challot' || C.kind === 'rekikim' ? '#D9B37A' : '#F2EBD8')); flour.position.set(TB.x, FL + 1 + deep - 0.12, TB.z); A.G.add(flour);
+        owner = kohenMesh(A, { robe: '#5A6A8A' }); owner.position.set(TB.x + 3, FL, TB.z + 2.5); owner.rotation.y = -Math.PI / 2;
+        for (let i = 0; i < 3; i++) { const k = kohenMesh(A); k.position.set(TB.x - 10 + i * 2, FL, TB.z + 8); k.visible = false; kohanim.push(k); }
+        tray = A.box(2, 0.15, 1.2, A.mat('#C9A43A', { metalness: 0.5 }), TB.x + 2.5, FL + 1.05, TB.z - 1.5); tray.visible = false;
+        A.stand = { x: TB.x, z: TB.z };
+        quiet(true, { x0: -40, x1: 0, z0: 0, z1: 40 }, 0.2);
+      },
+      cam() { return TB.cam; },
+      ready(A) { onPhase(A, C.phase); if (lv === 1) X.line(`הכרטיס: ${V.name}`, 2600); },
+      claim(f, A) {
+        if (C.done) return null;
+        if (C.phase === 'which') { const i = whichAt(A, f.x, f.y); if (i >= 0) { const r = C.which(MKEYS[i]); A.snd(r === 'ok' ? 'chime' : 'ui'); } return null; }
+        if (C.phase === 'oil') { const it = jugAt(A, f.x, f.y); if (!it) return null; held = it; drag = { x: f.x, y: f.y - LIFT }; return 'jug'; }
+        if (C.phase === 'kemitza') { f.data = { y0: f.y }; return 'hand'; }
+        if (C.phase === 'wipe') { f.data = { x0: f.x }; return 'wipe'; }
+        if (C.phase === 'gather' || C.phase === 'burn' || C.phase === 'rest') { drag = { x: f.x, y: f.y - LIFT }; return 'drag'; }
+        return null;
+      },
+      move(f, A) {
+        if (f.role === 'jug' || f.role === 'drag') drag = { x: f.x, y: f.y - LIFT };
+        if (f.role === 'hand') {
+          const d = C.dig(Math.max(0, f.y - f.data.y0));
+          const step = Math.floor(d * 20); if (step !== lastTone) { lastTone = step; try { X.play('xpTick', { n: Math.min(12, step) }); } catch (e) { /* */ } A.buzz(Math.max(2, Math.round(10 - Math.abs(d - MN.MID) * 30))); }
+        }
+      },
+      up(f, A) {
+        if (f.role === 'jug') { const at = drag; drag = null; const it = held; held = null; if (!at) return; const v = A.scr(TB.x, FL + 1.4, TB.z); const d = Math.hypot(at.x - v.x, at.y - v.y); if (d > 110) return; const side = it === 'levona' ? (d > 40 ? 'side' : 'mid') : 'mid'; const r = C.pour(it, side); A.snd('pop'); if (r === 'mid') A.pop(at.x, at.y - 40, 'הלבונה בצד אחד — כדי ללקט אותה אחר כך', '#DDE6FF'); }
+        if (f.role === 'hand') { const r = C.release(); lastTone = -1; if (r === 'kometz') { A.snd('chime'); A.buzz(18); } if (r === 'less') A.pop(A.W / 2, 220, 'חסר: נשאר חלל בכף. עוד פעם', '#DDE6FF'); if (r === 'more') A.pop(A.W / 2, 220, 'יתר: הסולת נושרת מהצדדים. החליקו מעל הכף למחוק', '#DDE6FF'); }
+        if (f.role === 'wipe') { if (Math.abs(f.x - f.data.x0) > 60) { C.wipe(); A.snd('whoosh'); } }
+        if (f.role === 'drag') {
+          const at = drag; drag = null; if (!at) return;
+          if (C.phase === 'gather') { const L = lensXY(A); if (Math.hypot(at.x - L.x, at.y - L.y) < 80) { C.gather(); grainsLeft--; A.snd('xpTick'); } }
+          else if (C.phase === 'burn') { const p = A.onPlane(at.x, at.y, { x: 0, y: TOP, z: 0 }); C.burn(!!p && Math.hypot(p.x - PY.x, p.z - PY.z) < 5); }
+          else if (C.phase === 'rest') { const k = kohanim[1], s = A.scr(k.position.x, FL + 1.5, k.position.z); C.rest(Math.hypot(at.x - s.x, at.y - s.y) < 90); }
+        }
+      },
+      frame(dt, A) {
+        smoke = Math.max(0, smoke - dt);
+        if (smoke > 0) { try { X.dust(PY.x, TOP + 2 + (3 - smoke) * 2, PY.z, 1, 0.3); } catch (e) { /* */ } }
+        camFor(A);
+        for (; ev < C.events.length; ev++) {
+          const e = C.events[ev];
+          if (e.k === 'phase') onPhase(A, e.phase);
+          if (e.k === 'whichStop') X.line(`הממונה: ${V.vessel} — ${V.look}. ראו בעדשה`, 2600);
+          if (e.k === 'oil') { flour.material.color.set('#EAD9A0'); }
+          if (e.k === 'full') A.snd('chime');
+          if (e.k === 'burnt') { smoke = 3; try { X.sparks(PY.x, TOP + 1.6, PY.z, 20); X.line('ריח ניחוח', 2400); } catch (er) { /* */ } }
+          if (e.k === 'eaten') { try { X.sparks(kohanim[1].position.x, FL + 2, kohanim[1].position.z, 12); } catch (er) { /* */ } }
+          if (e.k === 'owner-leaves') { setTimeout(() => { const r = C.result(); finishAct(A, r, r.out, 'ריח ניחוח'); }, 1600); }
+        }
+        A.drain(C, () => A.at());
+      },
+      draw(g, A) {
+        A.rr(A.W / 2 - 110, 54, 220, 34, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text('אין דם — קמיצה', A.W / 2, 71, { px: 17, c: '#FFE9A0' });
+        if (C.phase === 'which') {
+          const v = A.scr(TB.x, FL + 1.6, TB.z); A.disc(v.x, v.y - 120, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(C.kind === 'marcheshet' ? '🍲' : C.kind === 'machavat' ? '🍳' : C.kind === 'solet' ? '🥣' : '🫓', v.x, v.y - 122, { px: 40, stroke: false }); A.text(`${V.vessel} · ${V.look}`, v.x, v.y - 186, { px: 14, c: '#FFE9A0' });
+          MKEYS.forEach((k, i) => { const b = whichXY(A, i); A.rr(b.x - 62, b.y - 22, 124, 44, 14, 'rgba(30,20,10,.7)', '#FFE9A0', 2); A.text(MINCHOT[k].name, b.x, b.y, { px: 13 }); });
+        }
+        if (C.phase === 'oil') { for (const it of ['oil', 'levona']) { if ((it === 'oil' && C.oil) || (it === 'levona' && C.levona)) continue; const p = jugXY(A, it); A.text(it === 'oil' ? '🫒' : '⚪', p.x, p.y, { px: 34, stroke: false }); A.text(it === 'oil' ? 'שמן' : 'לבונה', p.x, p.y + 30, { px: 13 }); } const v = A.scr(TB.x, FL + 1.4, TB.z); A.disc(v.x + 60, v.y, 22, null, 'rgba(255,210,90,.8)', 3); if (drag && held) A.text(held === 'oil' ? '🫒' : '⚪', drag.x, drag.y, { px: 34, stroke: false }); }
+        if (C.phase === 'kemitza' || C.phase === 'wipe') {
+          const L = lensXY(A), d = C.depth, R = 70;
+          A.disc(L.x, L.y, R + 10, 'rgba(240,226,200,.95)', '#FFD24A', 4);
+          // the spoon: three thin lines (חסר / קומץ / יתר) and the flour rising in it
+          const top = L.y + 40, h = 90, lineY = (u) => top - u * h * 1.6;
+          A.rr(L.x - 40, lineY(1) , 80, top - lineY(1), 20, 'rgba(120,100,70,.25)', '#8A6A3A', 2);
+          const fillY = lineY(Math.min(1, d)); A.rr(L.x - 38, fillY, 76, top - fillY, 18, C.zone() === 'more' ? '#FFF2CC' : '#F2EBD8');
+          for (const [u, lbl] of [[MN.MID - MN.BAND, 'חסר'], [MN.MID, 'קומץ'], [MN.MID + MN.BAND, 'יתר']]) { const on = lbl === 'קומץ' && C.zone() === 'kometz'; A.seg({ x: L.x - 46, y: lineY(u) }, { x: L.x + 46, y: lineY(u) }, on ? '#FFD24A' : 'rgba(80,60,30,.8)', on ? 4 : 2); A.text(lbl, L.x + 66, lineY(u), { px: 12, c: on ? '#FFE9A0' : '#FFF6E0' }); }
+          if (C.phase === 'wipe') { A.text('⇆ החליקו מעל הכף: מוחקים', L.x, L.y + 110, { px: 16, c: '#FFE9A0' }); for (let i = 0; i < 4; i++) A.disc(L.x + (i % 2 ? 48 : -48), lineY(1) + 10 + i * 12 + (A.t * 40 % 30), 4, '#FFF2CC'); }
+          const R2 = A.right(); A.text('✋', R2.x, R2.y + d * 120 - 60, { px: 40, stroke: false }); if (C.phase === 'kemitza' && d === 0) A.hand(R2.x, R2.y - 60);
+          A.text(V.vessel + (lv >= 2 ? ' · העומק לפי הכלי' : ''), A.W / 2, 150, { px: 15 });
+        }
+        if (C.phase === 'gather') { const L = lensXY(A); A.disc(L.x, L.y, 60, 'rgba(240,236,220,.9)', '#FFD24A', 3); A.text(`קומץ · לבונה ${C.grains} מתוך ${MN.GRAINS}`, L.x, L.y + 80, { px: 14 }); for (let i = 0; i < grainsLeft; i++) { const p = { x: A.W - 120 - (i % 3) * 34, y: A.H - 160 + Math.floor(i / 3) * 34 }; A.text('⚪', p.x, p.y, { px: 22, stroke: false }); } if (drag) A.text('⚪', drag.x, drag.y, { px: 26, stroke: false }); }
+        if (C.phase === 'burn') { const s = A.scr(PY.x, TOP + 0.6, PY.z); A.disc(s.x, s.y, 34, 'rgba(255,140,60,.18)', '#FFB050', 3); if (drag) A.text('🥄', drag.x, drag.y, { px: 34, stroke: false }); else { const R = A.right(); A.text('🥄', R.x, R.y, { px: 34, stroke: false }); A.hand(R.x, R.y); } }
+        if (C.phase === 'rest') { const k = kohanim[1], s = A.scr(k.position.x, FL + 1.5, k.position.z); A.disc(s.x, s.y, 40, 'rgba(160,230,140,.2)', '#9FD08A', 3); A.text('השיריים לכהנים', s.x, s.y + 54, { px: 13 }); if (drag) A.text('🍽', drag.x, drag.y, { px: 34, stroke: false }); else { const R = A.right(); A.text('🍽', R.x, R.y, { px: 34, stroke: false }); A.hand(R.x, R.y); } }
+      },
+      at() { return C.phase === 'burn' ? { x: PY.x, y: TOP + 2, z: PY.z } : { x: TB.x, y: FL + 2, z: TB.z }; },
+      dbg() { return { phase: C.phase, kind: C.kind, depth: +C.depth.toFixed(2), zone: C.zone(), grains: C.grains, pts: C.pts, done: C.done }; },
+      dispose() { quiet(false); },
+    };
+    function onPhase(A, ph) {
+      A.hint = ph === 'which' ? 'איזו מנחה הביא? הסתכלו על הכלי ובחרו' : ph === 'oil' ? 'גררו את השמן אל הסולת, ואת הלבונה לצד אחד' : ph === 'kemitza' ? 'ימין: גררו את היד מטה אל הסולת. העומק = הכמות. עצרו על הקו האמצעי' : ph === 'wipe' ? 'מחיקה: החליקו את האגודל מעל הכף' : ph === 'gather' ? 'לקטו את הלבונה אל הקומץ: גררו כל גרגר' : ph === 'burn' ? 'הקומץ אל המערכה' : ph === 'rest' ? 'השיריים לכהנים: גררו את המגש' : '';
+      if (ph === 'gather' || ph === 'burn' || ph === 'rest') midSave(A, 'mincha', C.snapshot());
+      if (ph === 'rest') { for (const k of kohanim) k.visible = true; tray.visible = true; }
+    }
+    function camFor(A) { const ph = C.phase === 'burn' ? 'pyre' : 'table'; if (ph === phaseCam) return; phaseCam = ph; const c = ph === 'pyre' ? PY.cam : TB.cam; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } void A; }
+    function whichXY(A, i) { return { x: A.W / 2 + (i - 2) * 134, y: A.H - 60 }; }
+    function whichAt(A, x, y) { for (let i = 0; i < MKEYS.length; i++) { const b = whichXY(A, i); if (Math.abs(x - b.x) < 64 && Math.abs(y - b.y) < 28) return i; } return -1; }
+    function jugXY(A, it) { const R = A.right(); return it === 'oil' ? { x: R.x, y: R.y - 20 } : { x: R.x - 110, y: R.y - 20 }; }
+    function jugAt(A, x, y) { for (const it of ['oil', 'levona']) { if ((it === 'oil' && C.oil) || (it === 'levona' && C.levona)) continue; const p = jugXY(A, it); if (Math.hypot(x - p.x, y - p.y) < 48) return it; } return null; }
+    function lensXY(A) { return { x: A.W / 2, y: A.H / 2 - 10 }; }
+    void owner;
+    const act = act3d(m, X, def);
+    act.bot = () => ({ C });
+    return act;
+  },
+};

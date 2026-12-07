@@ -119,6 +119,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
   stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
@@ -2188,5 +2189,39 @@ function sB() {
   };
 }
 // ── /b157 ──
+
+// ── b158 ── Phase B wave 2 (build 158): every new place of rank 2 in the book before its code (rule 65). The court's floor 16, the altar's
+// top 25 (as sB). The chambers' work happens at their doors in the court where their own rooms are inside the solid rows (המחשה) ──
+function sB2() {
+  const FL = 16, TOP = 25;
+  return {
+    src: 'תמיד ב, א–ה; ג, א–ד; ד, ג; יומא ב, א; זבחים ה, ז; מנחות ה; מידות ב, ה; ה, ד',
+    floor: FL, top: TOP,
+    // station 2: the lot in the Gazit's holy half (stage 07's room, its roof off for the play view from above the north wall)
+    payis: { x: -81, z: 70, r: 4.2, cam: { eye: [-81, 47, 59], aim: [-81, 16, 71] }, src: 'יומא ב, א; כה, א; מידות ה, ד' },
+    // station 6: the altar's top — the ash field round the תפוח, the sides strip on the west edge, the sovev's ledge
+    tapuach: { x: -38, z: -3.5, cell: 1.5, sides: { x: -49.5, z: -3.5 }, sovev: { x: -53, z: 8 }, cam: { eye: [-20, 41, 9], aim: [-39, 25, -3.5] }, src: 'תמיד ב, א–ב' },
+    // station 8: the second pyre (SW corner of the top, 4 amot north of the corner), the se'ah by it, the heap of logs
+    maaracha2: { x: -49.5, z: 6.5, seah: { x: -45.5, z: 8.5 }, heap: { x: -44, z: 3 }, great: { x: -29.5, z: -3.5 }, cam: { eye: [-34, 37, 24], aim: [-47, 25, 4.5] }, src: 'תמיד ב, ה' },
+    // station 9: barkai on the Heichal's roof, looking east; Hebron SSE of east (yaw +28°), the moon in the west, the shepherds' fire;
+    // the lamb in the court before the chamber's door, the gold cup, the upper gate for the three blasts
+    barkai: { eye: [-95, 98, -20], far: 900, hebron: { x: 760, z: 400, y: 30 }, fire: { x: 330, z: 640, y: 60 }, moon: { x: -800, z: -60, y: 260 } },
+    taleh: { x: -24, z: -58, cam: { eye: [-14, 22, -46], aim: [-25, 17, -58] } },
+    shaar: { x: -8, z: 0, cam: { eye: [-30, 40, 30], aim: [-8, 18, 0] } },
+    // station 15: the kevesh (x −46…−30, from z 42.5 at the floor up to 10.5 at the top); the parts' places on its west half, from
+    // half the kevesh down (z 26.5 … 42.5); the three stability stones on the way
+    evarim: { x0: -46, x1: -30, zTop: 10.5, zFoot: 42.5, west: -42.5, start: { x: -38, z: 50 }, stones: [46, 40, 34, 28], cam: { eye: [-14, 30, 48], aim: [-40, 19, 34] }, src: 'תמיד ד, ג; עירובין י, יד' },
+    // the cards: Nikanor's gate (the olah's), the court's places for the shelamim, the bowls' table, the pyre; the mincha's table
+    card: { gate: { x: -12, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
+    // the chambers (rank 2): their doors in the court (המחשה) — the wood chamber in the women's court's NE corner (Middot 2:5),
+    // the lambs' chamber of Beit HaMoked (Middot 1:6) at its door, the vessels' chamber by the north passage
+    etzim: { x: 118, z: -44, floor: 6, cam: { eye: [128, 20, -30], aim: [116, 7, -44] }, src: 'מידות ב, ה; תענית ד, ה' },
+    tlaim: { x: -24, z: -58, cam: { eye: [-14, 22, -46], aim: [-25, 17, -58] }, src: 'מידות א, ו; תמיד ג, ג' },
+    kelim: { x: -24, z: -74, cam: { eye: [-12, 25, -60], aim: [-25, 16.5, -74] }, src: 'תמיד ג, ד' },
+    // the rank-up ceremony: the wood chamber's door bolt, then the camera over the five new stations
+    rankUp: { door: { x: 112, z: -44, y: 6 }, tour: [[-81, 16, 70], [-38, 25, -3.5], [-49.5, 25, 6.5], [-95, 95, -20], [-38, 19, 34]] },
+  };
+}
+// ── /b158 ──
 
 export const BOOK = makeBook();

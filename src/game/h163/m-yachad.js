@@ -233,7 +233,8 @@ export function makeChelki(o = {}) {
     if (M.phase !== 'clues' || M.crossed.includes(i)) return null;
     if (i === M.a) { M.errs++; M.light = (M.light | 0) + 1; M.emit({ k: 'wrong', i }); return 'wrong'; }   // (the new one bounces back)
     M.crossed.push(i); M.emit({ k: 'cross', i });
-    if (M.crossed.length >= M.N - 1) { M.phase = 'lot'; M.add(by(M.errs, 1), 'cross'); M.emit({ k: 'one', i: M.a }); }
+    // (rule 67 r2, ChatGPT: one left = he is known for sure — no lot is cast where there is nobody to choose between)
+    if (M.crossed.length >= M.N - 1) { M.add(by(M.errs, 1), 'cross'); M.emit({ k: 'one', i: M.a }); M.add(M.shrugs <= 2 ? 40 : 20, 'asks'); M.emit({ k: 'won', i: M.a }); M.finish(); }
     return 'ok';
   };
   M.lot = () => { if (M.phase !== 'lot') return null; M.add(M.shrugs <= 2 ? 40 : 20, 'asks'); M.emit({ k: 'won', i: M.a }); M.finish(); return 'won'; };

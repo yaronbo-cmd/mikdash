@@ -191,7 +191,7 @@ const chPos = (A, D) => circle(A, D.N, A.W / 2, A.H / 2 + 62, Math.min(A.W / 2 -
 const cardR = (A, side) => ({ x: side ? A.W - 214 : 14, y: 150, w: 200, h: 46 });
 const askBtns = (A) => ['saw', 'order', 'sign'].map((q, i) => ({ q, x: 64, y: A.H - 58 - i * 86, r: 26 }));
 export const CHELKI_ACT = stationAct({
-  k: 'chelki', walk: 'לשכת הגזית · חדשים לקטורת, בשניים',
+  k: 'chelki', walk: 'לשכת הגזית · חדשים לקטורת, בשניים', endMs: 2600,
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => makeChelki({ lv, n, friend: friendOn(X) }),
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
@@ -208,7 +208,7 @@ export const CHELKI_ACT = stationAct({
   },
   on: {
     one(e, A, D, S, X) { A.snd('chime'); try { X.sparks(GZ.x, FL + 2.5, GZ.z, 16); } catch (er) { /* */ } },
-    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); A.pop(A.W / 2, 164, `נשאר אחד — הפייס מאשר: מקום ${e.i + 1} חדש לקטורת!`); },
+    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); A.pop(A.W / 2, 164, `נשאר אחד — מקום ${e.i + 1} חדש לקטורת!`); },
   },
   hint(D, S, A) { if (D.phase === 'lot') return 'נשאר אחד — הפייס יאשר אותו'; return D.friend ? 'כל אחד מחזיק 📜 שלו וקורא לשני · הקישו על מי שכבר הקטיר' : 'החזיקו 📜 · שאלו את העוזר · הקישו על מי שכבר הקטיר'; },
   draw(A, D, S, X) {

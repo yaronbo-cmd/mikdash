@@ -76,7 +76,7 @@ test('chelki: neither side alone can finish; asking + crossing out leaves the ne
   const D = makeChelki({ lv: 2, n: 2 });
   for (const c of D.theirs.slice()) D.ask(c.t === 'machta' ? 'saw' : c.t);
   for (let i = 0; i < D.N; i++) if (i !== D.a) D.cross(i);
-  assert.equal(D.phase, 'lot'); D.lot(); assert.ok(D.done); assert.equal(D.result().stars, 3);
+  assert.ok(D.done, 'one left = known, no lot'); assert.equal(D.result().stars, 3); assert.ok(D.events.some((e) => e.k === 'won' && e.i === D.a));
   const E = makeChelki({ lv: 1, n: 0 }); assert.equal(E.cross(E.a), 'wrong');
 });
 

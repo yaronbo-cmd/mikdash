@@ -20,7 +20,13 @@ import { goalLines } from './otzar.js';
 // החפירה (= model GAMES); the catalog: these 7 built + 9 "בקרוב"
 export const ORDER = ['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira'];
 export const FUTURE = ['ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
-const TINT = { otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'] };
+// ── u164 ── the second tab "חיי המקדש": its cards, in this order (the first tab's ORDER is untouched)
+export const HAYEI_ORDER = ['shearim', 'shomrim'];
+/** the hall's open tab ('ulam' | 'hayei'), kept across the hall's rebuilds (a run, the back button) */
+let hallTab = 'ulam';
+export const setHallTab = (t) => { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; };
+export const hallTabOf = () => hallTab;
+const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'] };
 
 /** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
 export function backdrop(host) {
@@ -117,7 +123,7 @@ export function topRow(H) {
 }
 
 /* ── u143 review 1 (H3) ── the games' small icons (the challenge's set) and the next game the crown road opens */
-const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★' };
+const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shearim: '⛩', shomrim: '✦' };
 export function nextGameOf(u, reg) {
   const t = M.roadTotal(u);
   let best = null;
@@ -209,21 +215,39 @@ function spring(e) {
 export function hallScreen(H) {
   const s = el('div', 'u-hall u-screen u-in-r');
   const top = topRow(H); s.appendChild(top.el);
+  // ── u164 ── two tabs at the top of the card row: "אולם המשחקים" (the cards as before) and "חיי המקדש" (the two new games)
+  const tabs = el('div', 'u-tabs', null, { role: 'tablist' });
+  const mkTab = (id, label) => {
+    const b = btn(`u-tab${hallTab === id ? ' on' : ''}`, `<span>${label}</span>`, () => { if (hallTab === id) return; hallTab = id; fill(); }, { sfx: H.sfx, id: 'tab-' + id, label });
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', hallTab === id ? 'true' : 'false'); b.dataset.tab = id;
+    return b;
+  };
+  const tU = mkTab('ulam', 'אולם המשחקים'), tH = mkTab('hayei', 'חיי המקדש');
+  tabs.append(tU, tH); s.appendChild(tabs);
   const row = el('div', 'u-cards'); s.appendChild(row);
-  const cards = ORDER.map((id, k) => card(H, id, k)); row.append(...cards);
+  let cards = [];
+  const hint = el('div', 'u-hint');
+  function fill() {
+    for (const c of cards) c._destroy(); row.innerHTML = '';
+    cards = (hallTab === 'hayei' ? HAYEI_ORDER : ORDER).map((id, k) => card(H, id, k)); row.append(...cards);
+    row.classList.toggle('hayei', hallTab === 'hayei'); row.scrollLeft = 0;
+    for (const [b, id] of [[tU, 'ulam'], [tH, 'hayei']]) { b.classList.toggle('on', hallTab === id); b.setAttribute('aria-selected', hallTab === id ? 'true' : 'false'); }
+    hint.innerHTML = hallTab === 'hayei' ? 'מושכים חבלים ומסלולים — ומתכננים את ההר' : (H.hint ? esc(H.hint) : '');
+  }
+  fill();
   const bottom = el('div', 'u-bottom');
   const all = btn('u-stone u-all', `<span class="u-grid4"><i></i><i></i><i></i><i></i></span>כל המשחקים`, () => H.openCatalog(), { sfx: H.sfx, id: 'all' });
-  bottom.append(el('div', 'u-hint', H.hint ? esc(H.hint) : ''), all);
+  bottom.append(hint, all);
   s.appendChild(bottom);
   // the row starts at the right edge (RTL) and scrolls by a touch drag or the wheel
   row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { row.scrollLeft -= e.deltaY; e.preventDefault(); } }, { passive: false });
-  return { el: s, top, update: () => top.update(), destroy() { for (const c of cards) c._destroy(); s.remove(); } };
+  return { el: s, top, update: () => top.update(), destroy() { for (const c of cards) c._destroy(); s.remove(); }, tab: (t) => { if (t !== hallTab) { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; fill(); } } };
 }
 
 /** the catalog of 16 tiles → { el, destroy } */
 export function catalogScreen(H) {
   const s = el('div', 'u-cat u-screen u-in-r');
-  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות`));   // ── u143 ── "7 באולם · 9 בבניות הבאות"
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות` + ` · ${HAYEI_ORDER.length} בחיי המקדש`));   // ── u143 ── "7 באולם · 9 בבניות הבאות"
   const grid = el('div', 'u-catgrid');
   const u = H.u();
   for (const id of ORDER) {   // ── u143 ── the 7 built, in the hall's order
@@ -231,6 +255,12 @@ export function catalogScreen(H) {
     const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
+  for (const id of HAYEI_ORDER) {   // ── u164 ── the "חיי המקדש" games, open from the start
+    const mod = H.reg[id]; if (!mod) continue;
+    const t = btn(`u-tile g-${id} open hayei`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b><small>${esc(M.cardRank(u, id).text)}</small>`, () => { hallTab = 'hayei'; H.openGame(id, t); }, { sfx: H.sfx, id: 'tile-' + id });
+    grid.appendChild(t);
+  }
+  if (HAYEI_ORDER.some((id) => H.reg[id])) grid.style.gridTemplateColumns = 'repeat(9,1fr)';
   FUTURE.forEach((n, i) => grid.appendChild(el('div', 'u-tile soon', `<span class="u-tart"></span><b>${esc(n)}</b><small>בקרוב</small>`, { style: `animation-delay:${(i + ORDER.length) * 30}ms` })));
   s.append(head, grid);
   return { el: s, destroy() { s.remove(); } };
@@ -380,6 +410,14 @@ export function hallCss() {
 .u142 .u-back{display:grid;place-items:center;width:calc(48px*var(--k));height:calc(48px*var(--k));flex:none;font-size:calc(24px*var(--k));font-weight:900;color:#FFE58A}
 .u142 .u-cards{position:relative;z-index:4;flex:1;display:flex;gap:calc(14px*var(--k));overflow-x:auto;overflow-y:hidden;padding:calc(10px*var(--k)) 16px calc(6px*var(--k));scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch;min-height:0}
 .u142 .u-cards::-webkit-scrollbar{display:none}
+/* ── u164 ── the two tabs over the card row (a 64 px touch strip around each pill) */
+.u142 .u-tabs{position:relative;z-index:5;display:flex;justify-content:center;gap:calc(10px*var(--k));padding:calc(6px*var(--k)) 16px 0}
+.u142 .u-tab{position:relative;min-width:calc(150px*var(--k));height:calc(36px*var(--k));min-height:34px;padding:0 calc(18px*var(--k));border-radius:999px;font:900 calc(15px*var(--k))/1 "Heebo",sans-serif;
+  color:#FFF1D0;background:rgba(30,16,40,.55);border:2px solid rgba(255,226,160,.45);box-shadow:0 3px 0 rgba(0,0,0,.35);transition:background .15s,transform .12s}
+.u142 .u-tab::after{content:"";position:absolute;left:-4px;right:-4px;top:-14px;bottom:-14px}
+.u142 .u-tab.on{background:linear-gradient(180deg,#FFF1A8,#FFC83A 55%,#D88A10);color:#3A2304;border-color:#FFF6DE;box-shadow:0 3px 0 #8A5208,0 0 14px rgba(255,200,80,.5)}
+.u142 .u-cards.hayei{justify-content:flex-start}
+.u142 .u-tile.open.hayei{border-color:#C8C0FF;background:linear-gradient(180deg,#3A3A7A,#16163A)}
 .u142 .u-card{position:relative;flex:0 0 calc((100vw - 32px - 28px*var(--k)) / 3.15);max-height:100%;scroll-snap-align:start;border-radius:calc(18px*var(--k));padding:calc(8px*var(--k));display:flex;flex-direction:column;gap:calc(4px*var(--k));cursor:pointer;
   background:linear-gradient(180deg,var(--t1),var(--t2));border:3px solid rgba(255,240,200,.85);box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6);animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both;transition:transform .12s}
 @keyframes u-cardin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}

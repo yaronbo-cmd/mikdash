@@ -216,6 +216,7 @@ export const PACH_ACT = stationAct({
       S.take = S.sel != null && D.jugs[S.sel].lens ? bigBtn(A, A.right().x, A.right().y, '🏺', 'זה הפך') : null; return;
     }
     if (D.phase === 'menorah') {
+      A.rr(0, 0, A.W, A.H, 0, `rgba(10,8,5,${0.8 - 0.06 * D.lit.length})`);   /* the Heichal dark, the gold menorah gone (the Hasmoneans found none): the seven iron spits' light alone */
       for (let i = 0; i < 7; i++) { const p = lampAt(A, i); A.seg({ x: p.x, y: p.y + 10 }, { x: p.x, y: A.H - 130 }, '#4A4A50', 6); A.seg({ x: p.x, y: p.y + 20 }, { x: p.x, y: A.H - 140 }, 'rgba(140,100,60,.6)', 3); A.disc(p.x, p.y + 6, 14, '#5A5A60', '#9A9AA0', 2); if (D.lamps[i] > 0) A.disc(p.x, p.y + 6, 10 * clamp(D.lamps[i], 0, 1), '#D9C060'); if (D.lit.includes(i)) flame(A, p.x, p.y, 0.5, { ph: i }); }
       A.text('🏺', A.W * 0.85, A.H - 80, { px: 46 }); const f = A.has('oil'); if (f) { A.seg({ x: A.W * 0.85, y: A.H - 100 }, f, 'rgba(217,192,96,.8)', 4); A.text('🏺', f.x, f.y, { px: 30 }); } return;
     }

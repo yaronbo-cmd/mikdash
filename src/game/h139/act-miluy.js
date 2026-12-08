@@ -30,7 +30,7 @@ export const MILUY_ACT = {
   prepare() {},
   make: (m, X) => {
     let M = null, F = null, yTop = 0, bot = [];
-    const S = { roll: null, push: 0, oxenT: -1, sank: [], cells: [], wagon: null, sel: -1, depthK: 0, drag: null, rainT: -1, key: '' };
+    const S = { hist: [[], [], []], cut: null, reached: {}, roll: null, push: 0, oxenT: -1, sank: [], cells: [], wagon: null, sel: -1, depthK: 0, drag: null, rainT: -1, key: '' };
     const W = (a, b, y) => ({ x: F.o.x + F.a.x * a + F.b.x * b, y, z: F.o.z + F.a.z * a + F.b.z * b });
     const def = {
       build(A) {
@@ -72,7 +72,7 @@ export const MILUY_ACT = {
           if (M.phase === 'path') { const s = chanScr(A, 0); if (A.dist(f, s) <= 40) { S.drag = { x: f.x, y: f.y }; return 'path'; } return null; }
           if (M.phase === 'dig') {
             if (A.dist(f, cloudBtn(A)) <= 36) return 'cloud';
-            for (let i = 0; i < MIL.seg; i++) { const p = chanMid(A, i); if (A.dist(f, p) <= 30) { f.data = { i }; return 'segment'; } }
+            { let bi = -1, bd = 30; for (let i = 0; i < MIL.seg; i++) { const d = A.dist(f, chanMid(A, i)); if (d <= bd) { bd = d; bi = i; } } if (bi >= 0) { f.data = { i: bi }; return 'segment'; } }   // (build 152: the NEAREST segment — on a phone they stand ~25 dp apart, and the first within reach was often the one before)
             if (S.sel >= 0 && Math.abs(f.x - Rc.x) <= 56 && f.y >= Rc.y - 130) return 'depth';
             if (A.dist(f, chanScr(A, MIL.seg)) <= 36) return 'repath';
           }
@@ -118,7 +118,7 @@ export const MILUY_ACT = {
           if (S.roll.from != null && Math.sign(S.roll.b) === -S.roll.from && Math.abs(S.roll.b) >= lim) {
             const e = M.pass(S.roll.c); S.roll.from = Math.sign(S.roll.b); A.snd('grind');
             try { const p = W(S.roll.c * COLW + COLW / 2, S.roll.b, topY(S.roll.c)); X.dust(p.x, p.y, p.z, 8, 2.5); } catch (er) { /* */ }
-            if (e && e.k === 'pressed') { S.roll = null; A.hint = e.g === 'good' ? 'שכבה טובה, מהודקת!' : e.g === 'thin' ? 'שכבה דקה: הודקה, בלי נקודות' : e.g === 'thick' ? 'שכבה עבה: שני מעברים' : e.g === 'pocket' ? 'עבה מדי: נשאר כיס רך מתחת' : A.hint; }
+            if (e && e.k === 'pressed') { S.hist[e.c] = S.hist[e.c] || []; S.hist[e.c].push(e.g); S.cut = { c: e.c, g: e.g, t: 0 }; if (e.g === 'pocket') A.snd('miluyBad'); else if (e.g !== 'good') A.snd('thud'); S.roll = null; A.hint = e.g === 'good' ? 'שכבה טובה, מהודקת!' : e.g === 'thin' ? 'שכבה דקה: הודקה, בלי נקודות' : e.g === 'thick' ? 'שכבה עבה: שני מעברים' : e.g === 'pocket' ? 'עבה מדי: נשאר כיס רך מתחת' : A.hint; }
             else if (e && e.k === 'passMore') A.hint = 'שכבה עבה: עוד מעבר אחד';
             else if (e && e.k === 'tooLittle') { S.roll = null; A.hint = 'אין מספיק עפר: שולחים עוד עגלה לאותו טור'; }
           }
@@ -128,11 +128,18 @@ export const MILUY_ACT = {
           if (e.k === 'arrived') { A.snd('cart'); A.hint = 'העגלה כאן: החזיקו את כפתור השפיכה'; }
           if (e.k === 'full') { M.hold(false); A.hint = e.safe ? 'הקו הבטוח! מעליו המילוי ידחוף את החומה' : 'הטור מלא'; }
           if (e.k === 'leanWarn') A.hint = 'החומה נוטה: ההפרש בין הטורים גדול. מאזנים';
-          if (e.k === 'sank') { S.oxenT = 0; S.sank = e.cells; A.hint = 'השוורים שקעו! ממלאים, מהדקים, ובודקים שוב את אותו תא'; }
-          if (e.k === 'oxenOk') { S.oxenT = 0; S.sank = []; A.hint = 'השוורים עברו בלי לשקוע: העמק יציב'; }
+          if (e.k === 'sank') { S.oxenRun = (S.oxenRun | 0) + 1; S.oxenT = 0; S.sank = e.cells; A.hint = 'השוורים שקעו! ממלאים, מהדקים, ובודקים שוב את אותו תא'; }
+          if (e.k === 'oxenOk') { S.oxenRun = (S.oxenRun | 0) + 1; S.oxenT = 0; S.sank = []; A.hint = 'השוורים עברו בלי לשקוע: העמק יציב'; }
           if (e.k === 'rain') { S.rainT = 0; }
         }
         if (S.oxenT >= 0) S.oxenT += dt;
+        if (S.cut) { S.cut.t += dt; if (S.cut.t > 3.2) S.cut = null; }
+        // build 152 (rule-67 ה3): the oxen reach each cell in turn — a soft cell gives way under the hoof right then (dust, a thump, a buzz)
+        if (S.oxenT >= 0 && S.oxenT < 3) for (let c = 0; c < M.nCol; c++) for (let j = 0; j < 3; j++) {
+          const key = c + ':' + j; if (S.reached[key] != null && S.reached[key] === S.oxenRun) continue;
+          if (S.oxenT >= reachT(c, j)) { S.reached[key] = S.oxenRun; const soft = S.sank.some(([a, b]) => a === c && b === j), p = W(c * COLW + COLW / 2, (j - 1) * CELL, topY(c));
+            A.snd(soft ? 'miluyBad' : 'hoof'); if (soft) { A.buzz(30); try { X.dust(p.x, p.y + 0.3, p.z, 16, 3); X.shake(0.25, 0.35); } catch (er) { /* */ } const q = A.scr(p); A.pop(q.x, q.y - 30, 'שקע!', '#FF9A7A'); } }
+        }
         if (S.rainT >= 0) S.rainT += dt;
         syncCells(A);
         const over = (M.lv === 3 && M.rain && M.rain.over) || (M.lv < 3 && M.done && S.oxenT > 3);
@@ -159,9 +166,13 @@ export const MILUY_ACT = {
             }
           });
           if (M.ready() && !S.roll) A.button(dumpBtn(A).x, dumpBtn(A).y, 42, '🪣', { label: 'החזיקו לשפיכה', fill: A.has('dump') ? 'rgba(160,110,40,.8)' : 'rgba(30,20,10,.6)' });
-          if (S.roll) { const p = rollerScr(A); if (!A.has('roll')) A.hand(p.x, p.y); if (M.lv >= 2) A.vslider(Rc.x, Rc.y - 80, A.has('push') ? S.push : 0, { icon: '💪', label: 'דחיפה' }); }
+          if (S.roll) { const p = rollerScr(A); if (!A.has('roll')) A.hand(p.x, p.y);
+            { const C = M.cols[S.roll.c], gname = M.grade(C.layer), need = gname === 'thick' ? 2 : 1; A.text(`מעבר ${Math.min(need, C.passes + 1)} מתוך ${need}`, p.x, p.y - 36, { px: 15, c: need > 1 ? '#FFD080' : '#FFF6E0' }); }   /* (build 152, Gemini: how many passes are left) */ if (M.lv >= 2) A.vslider(Rc.x, Rc.y - 80, A.has('push') ? S.push : 0, { icon: '💪', label: 'דחיפה' }); }
           if (M.lv === 2) { const L = A.left(), lim = MIL.lean[M.region] || MIL.lean.s, k = Math.min(1, M.lean / lim[1]); A.disc(L.x, L.y, 60, 'rgba(30,20,10,.5)', 'rgba(255,235,190,.7)', 2); const ang = -Math.PI / 2 + (k - 0.0) * 1.2 + (M.leanLevel !== 'ok' ? Math.sin(A.t * 30) * 0.06 : 0); A.seg(L, { x: L.x + Math.cos(ang) * 50, y: L.y + Math.sin(ang) * 50 }, M.leanLevel === 'crack' ? '#E2584A' : M.leanLevel === 'warn' ? '#FFB040' : '#9EF08A', 5); A.text('נטיית החומה', L.x, L.y + 76, { px: 13 }); }
-          if (S.oxenT >= 0 && S.oxenT < 3) for (const [c, j] of S.sank) { const p = A.scr(W(c * COLW + COLW / 2, (j - 1) * CELL, topY(c))); A.disc(p.x, p.y, 16 + 6 * Math.sin(A.t * 8), 'rgba(120,60,20,.5)', '#FF7A5A', 3); }
+          if (S.cut) drawCut(A, g);
+          // build 152 (Gemini): the oxen's path ahead of them, cell by cell — every cell they will step on, the ones done ticked
+          if (S.oxenT >= 0 && S.oxenT < 3) for (let c = 0; c < M.nCol; c++) for (let j = 0; j < 3; j++) { const q = A.scr(W(c * COLW + COLW / 2, (j - 1) * CELL, topY(c))), done = S.oxenT >= reachT(c, j); if (!done) A.disc(q.x, q.y, 7, 'rgba(255,246,224,.55)', 'rgba(60,40,10,.6)', 2); }
+          if (S.oxenT >= 0 && S.oxenT < 3) for (const [c, j] of S.sank) if (S.oxenT >= reachT(c, j)) { const p = A.scr(W(c * COLW + COLW / 2, (j - 1) * CELL, topY(c))); A.disc(p.x, p.y, 16 + 6 * Math.sin(A.t * 8), 'rgba(120,60,20,.5)', '#FF7A5A', 3); }
         } else {
           // the channel: the start, the three outlets; the section along it; the cloud
           const s0 = chanScr(A, 0); A.disc(s0.x, s0.y, 16, '#E8CF8A', '#5A3A10', 3);
@@ -171,13 +182,14 @@ export const MILUY_ACT = {
             const shape = M.shape();
             for (let i = 0; i < MIL.seg; i++) { const a = chanScr(A, i), b = chanScr(A, i + 1), sh = shape[i]; A.seg(a, b, M.depths[i] == null ? 'rgba(255,255,255,.5)' : sh === 'down' ? '#7AC8FF' : '#E2584A', i === S.sel ? 9 : 6); const p = chanMid(A, i); A.text(M.depths[i] == null ? '·' : sh === 'down' ? '↘' : sh === 'flat' ? '→' : '↗', p.x, p.y - 18, { px: 18 }); }
             // the section along the channel (a panel at the top): the depth at each segment's end
-            const px = A.W / 2 - 170, py = 140, w = 340, h = 90; A.rr(px - 10, py - 10, w + 20, h + 26, 12, 'rgba(25,16,6,.66)');
+            const px = 16, py = 150, w = 220, h = 70;   /* build 152: the section's panel to the left — in the middle it covered the channel itself on a phone */ A.rr(px - 10, py - 10, w + 20, h + 26, 12, 'rgba(25,16,6,.66)');
             const yOf = (d) => py + (d / MIL.dMax) * h; let prev = { x: px, y: yOf(MIL.d0) };
             for (let i = 0; i < MIL.seg; i++) { const d = M.depths[i]; const q = { x: px + ((i + 1) / MIL.seg) * w, y: yOf(d == null ? (i ? (M.depths[i - 1] || MIL.d0) : MIL.d0) : d) }; A.seg(prev, q, d == null ? 'rgba(255,255,255,.4)' : shape[i] === 'down' ? '#7AC8FF' : '#E2584A', 4); if (i === S.sel) A.disc(q.x, q.y, 7, '#FFD24A'); prev = q; }
             if (M.region === 'e' && M.exit.rock) for (const k of [3, 6]) { const x = px + (k / MIL.seg) * w; A.rr(x - 6, yOf(MIL.rock[k]), 12, py + h - yOf(MIL.rock[k]) + 4, 2, 'rgba(150,140,120,.9)'); }
             A.text('חתך לאורך התעלה', px + w / 2, py + h + 10, { px: 12 });
             if (M.phase === 'dig') { const c = cloudBtn(A); A.button(c.x, c.y, 32, '☁', { label: 'גשם', px: 28, fill: M.dug() ? 'rgba(60,80,110,.8)' : 'rgba(30,20,10,.4)' }); if (S.sel >= 0) A.vslider(Rc.x, Rc.y - 80, A.has('depth') ? S.depthK : 0, { icon: '⛏', label: `עומק מקטע ${S.sel + 1}`, knob: S.rockT > 0 ? '#E2584A' : undefined }); }
           }
+          if (S.rainT >= 0) drawWater(A, g);
           if (S.rainT >= 0 && S.rainT < MIL.rainSecs) { g.save(); g.strokeStyle = 'rgba(170,200,255,.6)'; g.lineWidth = 2; for (let i = 0; i < 80; i++) { const x = (i * 97 + S.rainT * 400) % A.W, y = (i * 53 + S.rainT * 700) % A.H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y + 16); g.stroke(); } g.restore(); }
         }
       },
@@ -193,7 +205,8 @@ export const MILUY_ACT = {
     const topY = (c) => bot[c] + Math.max(...M.cols[c].cells.map((x) => x.h));
     function syncCells(A) {
       M.cols.forEach((C, c) => C.cells.forEach((cell, j) => {
-        const E = S.cells[c][j], pressed = Math.max(0.02, cell.h - C.layer), loose = C.layer;
+        const waiting = S.oxenT >= 0 && S.oxenT < 3 && S.oxenT < reachT(c, j) && S.sank.some(([a, b]) => a === c && b === j);   // (build 152, ה3: it sinks when the ox steps on it)
+        const E = S.cells[c][j], pressed = Math.max(0.02, cell.h - C.layer + (waiting ? MIL.sink : 0)), loose = C.layer;
         const sx = Math.abs(F.a.x) * (COLW - 0.1) + Math.abs(F.b.x) * (CELL - 0.1), sz = Math.abs(F.a.z) * (COLW - 0.1) + Math.abs(F.b.z) * (CELL - 0.1);
         const p = W(c * COLW + COLW / 2, (j - 1) * CELL, 0);
         E.b.scale.set(sx, pressed, sz); E.b.position.set(p.x, bot[c] + pressed / 2, p.z);
@@ -205,6 +218,37 @@ export const MILUY_ACT = {
       if (S.roll) { const p = W(S.roll.c * COLW + COLW / 2, S.roll.b, topY(S.roll.c) + 0.9); A.roller.visible = true; A.roller.position.set(p.x, p.y, p.z); A.roller.rotation.set(0, 0, 0); if (Math.abs(F.a.x) > 0.5) A.roller.rotation.z = Math.PI / 2; else A.roller.rotation.x = Math.PI / 2; }
       else A.roller.visible = false;
       if (S.oxenT >= 0 && S.oxenT < 3) { const k = S.oxenT / 3, c = Math.min(M.nCol - 1, Math.floor(k * M.nCol)), b = ((k * M.nCol) % 1) * 3 * CELL - 1.5 * CELL; const p = W(c * COLW + COLW / 2, (c % 2 ? -b : b), topY(c) + 0.6); A.oxen.visible = true; A.oxen.position.set(p.x, p.y, p.z); } else A.oxen.visible = false;
+    }
+    /** build 152 (ה3): when the oxen's zigzag reaches cell (c, j): the same path syncCells walks them on */
+    function reachT(c, j) { const n = M.nCol, bb = (j - 1) * CELL, b = c % 2 ? -bb : bb, frac = (b + 1.5 * CELL) / (3 * CELL); return 3 * (c + frac) / n; }
+    /** build 152 (rule-67 ה2): the section after the roller — this visit's layers of the column, the newest settling; firm or soft at a glance */
+    function drawCut(A, g) {
+      const cut = S.cut, H = S.hist[cut.c] || [], x0 = 18, y0 = 150, w = 156, hh = 96, n = Math.max(4, H.length + 1), lh = (hh - 26) / n;
+      A.rr(x0 - 8, y0 - 26, w + 16, hh + 52, 12, 'rgba(25,16,6,.72)'); A.text(`חתך בטור ${cut.c + 1}`, x0 + w / 2, y0 - 12, { px: 13 });
+      A.rr(x0, y0 + hh - 22, w, 22, 3, '#6E5A40'); A.text('המילוי שמתחת', x0 + w / 2, y0 + hh - 11, { px: 11, stroke: false, c: '#EADBC0' });
+      const COL = { good: '#8A6A3E', thin: '#A88A5E', thick: '#7A5C38', pocket: '#8A6A3E', little: '#A88A5E' };
+      H.forEach((gname, i) => {
+        const last = i === H.length - 1, settle = last ? Math.max(0, 1 - cut.t / 0.6) : 0, y = y0 + hh - 22 - (i + 1) * lh - settle * lh * 0.5;
+        A.rr(x0, y, w, lh - 2 + settle * lh * 0.5, 3, COL[gname] || '#8A6A3E', last ? '#FFE9A0' : null, 2);
+        if (gname === 'pocket') { const k = last ? 0.6 + 0.4 * Math.sin(A.t * 8) : 0.6; g.save(); g.globalAlpha = k; A.disc(x0 + w * 0.55, y + lh * 0.75, lh * 0.45, '#C8AE84', '#FF7A5A', 2); g.restore(); }
+        if (last) A.text(gname === 'good' ? '✓' : gname === 'pocket' ? '✗' : '·', x0 + w - 14, y + lh / 2, { px: 16, c: gname === 'good' ? '#9EF08A' : gname === 'pocket' ? '#FF8A6A' : '#FFF6E0' });
+      });
+      const msg = { good: 'מהודק ויציב', thin: 'דק: יציב, בלי נקודות', thick: 'עבה: הודק בשני מעברים', pocket: 'כיס רך! ישקע תחת השוורים', little: 'דק' }[cut.g] || '';
+      A.text(msg, x0 + w / 2, y0 + hh + 14, { px: 13, c: cut.g === 'pocket' ? '#FFB0A0' : cut.g === 'good' ? '#C8F5B8' : '#FFF6E0' });
+    }
+    /** build 152 (rule-67 ה5): the rain's water runs down the channel segment after segment; a flat or rising one stops it and a puddle
+     *  grows there; at the outlet it falls into the pit, spreads in the fill's middle, or beats on the wall's foot */
+    function drawWater(A, g) {
+      const R = M.rain; if (!R) return; const t = S.rainT, stop = R.bad.length ? R.bad[0] : MIL.seg, head = Math.min(stop, t * 1.7);
+      for (let i = 0; i < Math.ceil(head); i++) { const a = chanScr(A, i), b0 = chanScr(A, i + 1), k = Math.min(1, head - i), b = { x: a.x + (b0.x - a.x) * k, y: a.y + (b0.y - a.y) * k }; A.seg(a, b, 'rgba(90,170,255,.95)', 5); for (let d = 0; d < 3; d++) { const f = ((t * 2.2 + d / 3) % 1) * k; A.disc(a.x + (b0.x - a.x) * f, a.y + (b0.y - a.y) * f, 3, '#DFF0FF'); } }
+      if (head >= stop - 1e-6 && t * 1.7 > stop) {
+        const over = t * 1.7 - stop;
+        if (stop < MIL.seg) { const q = chanMid(A, stop), r = Math.min(30, 8 + over * 10); A.disc(q.x, q.y, r, 'rgba(90,150,220,.55)', '#7AC8FF', 2); A.text('שלולית', q.x, q.y - r - 12, { px: 13, c: '#CDE8FF' }); }
+        else { const q = chanScr(A, MIL.seg), r = 10 + Math.min(1, over) * 26;
+          if (R.result === 'good') { A.disc(q.x, q.y, r, 'rgba(90,170,255,.35)', '#7AC8FF', 3); if (over > 0.4) A.text('המים יורדים לבור', q.x, q.y - 40, { px: 14, c: '#CDE8FF' }); }
+          else if (R.result === 'wall') { const k = 0.5 + 0.5 * Math.sin(A.t * 12); A.disc(q.x, q.y, r, `rgba(230,70,50,${0.3 + 0.3 * k})`, '#FF5A4A', 4); if (over > 0.4) A.text('המים מכים ברגל החומה', q.x, q.y - 40, { px: 14, c: '#FFB0A0' }); }
+          else { A.disc(q.x, q.y, r * 1.6, 'rgba(90,150,220,.45)', '#7AC8FF', 2); if (over > 0.4) A.text('המים נאספים באמצע המילוי', q.x, q.y - 50, { px: 14, c: '#CDE8FF' }); } }
+      }
     }
     const pointScr = (A, c) => A.scr(W(c * COLW + COLW / 2, -CELL * 1.5 + 1, yTop + 1.2));
     const rollerScr = (A) => A.scr(W(S.roll.c * COLW + COLW / 2, S.roll.b, topY(S.roll.c) + 0.9));

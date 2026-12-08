@@ -48,8 +48,8 @@ export function stationOf0(doc, lv, region) {
 }
 
 /** the one model: stage 01's site (h139/site.js) and stage 0's documents (plan0.js) */
-export function createH140(save) {
-  const M1 = createH139(save);
+export function createH140(save, mk = createH139) {   // ── ichud ── (build 166: mk = the stage-01 model under stage 0 — h139's, or build 165's v7 createSite165)
+  const M1 = mk(save);
   const st = M1.st;
   const old = !st.s0 && (st.intro || (st.done && st.done.length));   // (a save from build 139: its stage 01 goes on, stage 0 behind it)
   st.s0 = normS0(st.s0);
@@ -247,8 +247,8 @@ function unfold(X, M) {
   });
 }
 
-export function makePack00(env = {}) {
-  const P1 = makePack01(env);
+export function makePack00(env = {}, base = makePack01) {   // ── ichud ── (build 166: base = the stage-01 pack stage 0 stands in front of — build 165's v7 in the one version)
+  const P1 = base(env);
   const P = {
     ...P1,
     id: 'har', key: 'h139', icon: '📜',
@@ -260,7 +260,7 @@ export function makePack00(env = {}) {
       __sh: P1.ACTS.__sh,
       __frame(dt, X) { P1.ACTS.__frame(dt, X); frameWorld0(dt, X); try { if (SH1.g) SH1.g.visible = !(M0 && M0.st && M0.st.s0 && !M0.st.s0.ended) || !!globalThis.__H140_SHOW1; } catch (e) { /* */ } },   // (stage 01's blueprint and stations are not on the Mount before the plan is drawn: they appear with the ending's third pull)
     },
-    create: (save) => { M0 = createH140(save); return M0; },
+    create: (save) => { M0 = createH140(save, P1.create); return M0; },   // ── ichud ── (P1.create: h139's model or v7's)
     count: (M) => M.count(),
     sync(M, S0, instant, X) {
       M0 = M; if (X) X0 = X;

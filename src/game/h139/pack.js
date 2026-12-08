@@ -163,7 +163,14 @@ export function makePack01(env = {}) {
     },
     pullView(m, M) {
       const r = M.st.last && M.st.last.region; const R = r && BOOK.s01.site.regions[r]; if (!R) return null;
-      if (M.regionDone(r) && (M.st.units || []).includes(r)) return [[R.x * 0.5, 160, R.z * 0.5 - 40], [R.x, -30, R.z]];
+      if (M.regionDone(r) && (M.st.units || []).includes(r)) {
+        // build 152 (rule-67 ו5): a region done opens the next one — the camera goes on to it, and says what waits there
+        try { const st = M.st; st.shownR = st.shownR || []; const nr = ON_REGIONS.find((q) => q !== r && M.regionOpen(q) && !M.regionDone(q) && !st.shownR.includes(q)), Q = nr && BOOK.s01.site.regions[nr];
+          if (Q) { st.shownR.push(nr); const b = M.board(nr), need = [b.rock ? 'סלע לבקוע' : '', 'חומה לבנות', 'עמק למלא'].filter(Boolean).join(', ');
+            setTimeout(() => { try { X0 && X0.line(`נפתח אזור ${RN(nr)}: ${need}`, 3800); } catch (e) { /* */ } }, 2300);
+            return { shots: [[[R.x * 0.5, 160, R.z * 0.5 - 40], [R.x, -30, R.z], 2.2], [[Q.x * 0.6, 120, Q.z * 0.6 + 60], [Q.x, -30, Q.z], 3.0]] }; } } catch (e) { /* */ }
+        return [[R.x * 0.5, 160, R.z * 0.5 - 40], [R.x, -30, R.z]];
+      }
       // after a wall visit: the fill behind it, where the safe line climbs (world3d.js) — the wall is seen opening the fill's way
       try { if (m && m.k === 'choma' && NEED[r] && NEED[r].fillCols.length && !M.fillDone(r)) { const S = sectionOf(r), n = NEED[r].fillCols.length, cx = S.o.x + S.a.x * n * COLW / 2, cz = S.o.z + S.a.z * n * COLW / 2, y = shownGround(X0 || { ground: () => -46 }, cx, cz); return [[cx + S.b.x * 40, y + 24, cz + S.b.z * 40], [cx, y + 2, cz]]; } } catch (e) { /* */ }
       return null;

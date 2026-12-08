@@ -32,6 +32,7 @@ export const HOV = {
     3: { L: 120, deg: 16, acc: 0.8, posts: [0, 40, 80], pairs: true, rollers: 10, load: 50, bends: [[18, 38, -20], [62, 84, 26], [96, 112, -14]] },
   },
   dec: 1.5, slow: 0.5, good: 1.5, warn: 2.2, slipSecs: 0.5, tear: 100, tearSecs: 0.8, rope: 45, seg: 12, stopV: 0.1,
+  drift: { from: 1.5, rate: 0.9, back: 0.8, danger: 1.0, safe: 0.3, edge: 2.2, east: 0.6, perDeg: 1 / 20, save: 10, brakeBack: 1.8 },   // build 152 (ג6, ו2): המחשה
   runOn: 1, hp: 3, reserve: 2, blink: 10, moveSecs: 0.5, bal: { ok: 10, warn: 15, turn: 30, secs: 1 },
   stop: [3, 6], pts: { roller: 10, move: 20, seg: 20, stop: 40, stopGood: 20, chain: 50 }, dmg: { light: 0, medium: 20, severe: 40 },
   cart: { at: 30, every: 14, cross: 4, half: 3 },   // the south: a cart crosses at the road's 30th amah every 14 s for 4 s (המחשה)
@@ -43,7 +44,7 @@ export function makeHovala({ lv = 1, region = 'sw', dest = null } = {}) {
     lv, region, P, dest, phase: 'rope',      // 'rope' (attach before leaving) → 'run' → 'done'
     s: 0, v: 0, brake: 0, locked: true, post: 0, ropeOn: false, moving: null, balance: 0.5,
     rollers: [0, 1, 2, 3].map(() => ({ hp: HOV.hp })), back: [], reserve: HOV.reserve, nextOut: HOV.seg, runOn: 0, stuck: false,
-    over: 0, tension: 0, tense: 0, balOff: 0, balSecs: 0, broken: false,
+    side: 0, danger: false, saves: 0, over: 0, tension: 0, tense: 0, balOff: 0, balSecs: 0, broken: false,
     seg: { from: 0, warn: false, good: 0 }, placed: 0, events: [], pts: 0, max: 0, dmg: { light: 0, medium: 0, severe: 0 }, done: false, lost: false, t: 0,
   };
   // the possible: every roller place, every segment, the moves (B: 2), the stop
@@ -116,6 +117,14 @@ export function makeHovala({ lv = 1, region = 'sw', dest = null } = {}) {
     if (z === 'warn' || z === 'over') M.seg.warn = true;
     if (z === 'good') M.seg.good += ds;
     if (z === 'over') { M.over += dt; if (M.over >= HOV.slipSecs) return void slip('fast'); } else M.over = 0;
+    // build 152 (rule-67 ג6 + ו2): too fast in a bend, the stone starts to drift to the bend's outer edge (in the east the road leans
+    // toward the Kidron, so even on the straight). Braking back into the good band brings it back: a save. At the edge it slips (the
+    // east: it falls to the Kidron — the spec's severe loss).
+    { const D = HOV.drift, lean = Math.abs(M.bendAt(M.s)) * D.perDeg + (region === 'e' ? D.east : 0);
+      if (M.v > D.from && lean > 0) M.side += D.rate * (M.v - D.from) * lean * dt; else M.side = Math.max(0, M.side - D.back * (1 + D.brakeBack * M.brake) * dt);   // build 152 round 2 (Gemini): a firm brake steadies the stone fast
+      if (!M.danger && M.side >= D.danger) { M.danger = true; ev({ k: 'drift' }); }
+      if (M.danger && M.side <= D.safe) { M.danger = false; M.saves++; M.pts += D.save; ev({ k: 'score', why: 'save', pts: D.save, grade: 'good' }); ev({ k: 'saved' }); }
+      if (M.side >= D.edge) { M.side = 0; M.danger = false; ev({ k: 'fall', east: region === 'e' }); return void slip('drift'); } }   // (fall: the view shows the slide off the road — ChatGPT, rule 67 round 1)
     // the south's cart in the crossing
     if (region === 's' && Math.abs(M.s - HOV.cart.at) < HOV.cart.half && M.cartIn() && M.v > HOV.stopV) return void slip('cart');
     // C: the balance between the two ropes
@@ -149,7 +158,7 @@ export function makeHovala({ lv = 1, region = 'sw', dest = null } = {}) {
     M.done = true; M.phase = 'done'; return ev({ k: 'arrive', d });
   };
   M.result = () => {
-    const share = M.max ? M.pts / M.max : 0, big = M.dmg.medium + M.dmg.severe;
+    const share = M.max ? Math.min(1, M.pts / M.max) : 0, big = M.dmg.medium + M.dmg.severe;
     const stars = M.lost ? 1 : !big && share >= 0.8 ? 3 : share >= 0.5 ? 2 : 1;
     return { stars, share, pts: M.pts, max: M.max, dmg: { ...M.dmg }, perfect: stars === 3 && !M.dmg.light && share >= 0.95, lost: M.lost, dest: M.dest };
   };

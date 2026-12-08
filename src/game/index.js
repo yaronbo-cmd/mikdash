@@ -100,6 +100,7 @@ import { PLAN as PLAN01N } from './h139/site.js';
 import { makePack00 } from './h140/pack0.js';   // ── h140 ── (build 140: stage 0 "התכנון" in front of the new stage 01, the same director) ── /h140 ──
 import { PLAN0 } from './h140/plan0.js';
 import { createBase141 } from './base141/index.js';   // ── b141 ── (build 141: the shared base without a server — the menu screens, the purse, the collection, the summary) ── /b141 ──   // ── h140 ── ── /h140 ──   // ── h139 ── ── /h139 ──   // ── h138 ── (build 138: stage 15 "קודש הקדשים", the same director) ── /h138 ──
+import { makePack165 } from './h165/pack165.js';   // ── h165 ── (build 165: the new stage 1 v7 on the same director; ?h165=0 = build 152's stage) ── /h165 ──
 import { PLAN as PLAN15, KINDS as KINDS15, STAGE_FLOW as FLOW15 } from './h138/model.js';   // ── h138 ── ── /h138 ──
 import { NEXT_STAGE as NEXT09S } from './h132/model.js';   // ── h132 ── (build 132: stage 09 "הסובב וחוט הסיקרא", the same director) ── /h132 ──   // ── h131 ── (build 131: stage 08 "יסוד המזבח", the same director) ── /h131 ──
 import { makePack144 } from './h144/pack4.js';   // ── h144 ── (build 144: the NEW stage 04 "שערי העזרה", the same director) ── /h144 ──
@@ -194,6 +195,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── /h140 ──
   const H139_ONLY = !!(H9_ONLY && [...PLAN01N, ...PLAN0].some((m) => m.k === H9_ONLY));   // ── h140 ── (+ stage 0's) ── /h140 ──
   const h139Use = () => !H139_OFF && (H139_ONLY || H139_FULL || H140_FULL || !(G && G.h109 && !G.h139 && Array.isArray(G.h109.done) && G.h109.done.length > 0));
+  const H165_OFF = /[?&#]h165=0\b/.test(H139_QS);   // ── h165 ── build 165: ?h165=0 plays build 152's stage 1 (h139's pack) ── /h165 ──
   // ── /h139 ──
   const H11_ONLY = ['stakes', 'bond', 'plumb', 'lever', 'gates', 'closing'].includes(H9_ONLY);
   // ── h146 ── the NEW stage 02 (build 146) plays in stage 02's place: ?h146=0 / #h146=0 plays the old one (h111); its works' pages
@@ -3405,7 +3407,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     const S0 = world && (world.stages || world);
     if (!JU && ui.root) juiceMake();
     H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
-      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack00() : undefined,
+      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => h9Done(), pack: h139Use() ? makePack00({}, H165_OFF ? makePack01 : makePack165) : undefined,   // ── ichud ── (stage 0 in front of build 165's v7 stage 1; ?h165=0 = build 152's) ──
       ...(h139Use() ? { summary: (info) => base141().summary(info), home: () => base141().openHome() } : {}) });   // ── b141 ── ── /b141 ──
     if (h139Use()) base141();   // ── b141 ── ── /b141 ──   // ── h139 ── (the new stage 01) ── /h139 ──   // ── h140 ── (stage 0 in front of it: h140/pack0.js wraps makePack01) ── /h140 ──
     return H9;

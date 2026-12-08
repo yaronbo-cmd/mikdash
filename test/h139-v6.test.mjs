@@ -8,7 +8,8 @@ import { makeMiluy, MIL, channelShape, limitAt, exitsOf } from '../src/game/h139
 import { BOOK } from '../src/game/world/grid.js';
 
 test('BOOK.s01.site: the 16 stations of §5, inside the Mount, every minigame in its regions', () => {
-  const S = BOOK.s01.site; assert.equal(S.entries.length, 16);
+  const S = BOOK.s01.site, V7 = (e) => /:(steps|wagons|pile|crane|pit|weep|fork)$/.test(e.id);   // build 165 (spec v7 §8) added 15 stations; the 16 of v6 §5 stay
+  assert.equal(S.entries.filter((e) => !V7(e)).length, 16); assert.equal(S.entries.filter(V7).length, 15);
   for (const e of S.entries) { assert.ok(e.x >= -300 && e.x <= 277 && e.z >= -480 && e.z <= 400, e.id); assert.ok(e.label && e.src, e.id); }
   const by = (k) => S.entries.filter((e) => e.kind === k).map((e) => e.id).sort();
   assert.deepEqual(by('bkia'), ['e:rock', 'n:rock', 'sw:rock']); assert.deepEqual(by('choma'), ['e:wall', 's:wall', 'sw:wall']); assert.deepEqual(by('miluy'), ['e:fill', 's:fill', 'sw:fill']);

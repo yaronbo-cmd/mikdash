@@ -1047,7 +1047,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     // ── h129 ── (a pack may compose the pull-back itself: a work inside a building — the instruments chambers under the Israel court,
     // Beit HaMoked's hall — is seen from where it shows, not from 46 amot up and back through the stone) ── /h129 ──
     const PV = PK.pullView ? (() => { try { return PK.pullView(m, M); } catch (e) { return null; } })() : null;
-    await pullBack(at, res.film && res.film.secs > 0 ? res.film.secs : sec ? 3.2 : 1.8, (res.film && (res.film.shots || res.film.eye) ? res.film : null) || (PV && PV[0] && PV[1] ? { eye: PV[0], aim: PV[1], add: 0.6, ease: 0.01 } : null));   // ── h129 ── (G13: an act may name its film's composed view, res.film { eye, aim, secs } or { shots }; else the pack's pullView) ── /h129 ──
+    await pullBack(at, res.film && res.film.secs > 0 ? res.film.secs : sec ? 3.2 : 1.8, (res.film && (res.film.shots || res.film.eye) ? res.film : null) || (PV && Array.isArray(PV.shots) ? PV : null) /* ── b152 ── (a pack's pullView may cut shots too: stage 01's region done, then the region it opened) ── /b152 ── */ || (PV && PV[0] && PV[1] ? { eye: PV[0], aim: PV[1], add: 0.6, ease: 0.01 } : null));   // ── h129 ── (G13: an act may name its film's composed view, res.film { eye, aim, secs } or { shots }; else the pack's pullView) ── /h129 ──
     if (filmBack) { try { filmBack(); } catch (e) { /* */ } }   // ── h129 ── ── /h129 ──
     try { if (S0.crowd) S0.crowd.setEnabled(true); } catch (e) { /* */ }   // ── h118 ── ── /h118 ── ── b131 ── (after the film) ── /b131 ──
     if (res.film && typeof res.film.after === 'function') { try { res.film.after(); } catch (e) { console.warn('[h109] film after', e && e.message); } }

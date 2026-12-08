@@ -720,6 +720,23 @@ const S01_SITE = {
     ['e:fill', 'miluy', 'e', 245, 100, 'המילוי שלוחץ על החומה מעל התהום'],
     ['sw:corner', 'corner', 'sw', -300, 400, 'פינת בית התקיעה. נשארת במקומה; האבן "לבית התקיעה" עוברת לשלב של ראש הפינה'],
     ['giant', 'giant', 'w', -300, 0, 'החומה המערבית. האבן המערבית, 13.55 מ\', 250–300 טון (המחשה לגבי המקום)'],
+    // ── h165 ── build 165 (spec v7 §8, rule 65: the book before the code; המחשה, checked against the ground the world shows) ──
+    ['n:quarry:steps', 'quarry', 'n', 60, -470, 'מדרגות המחצבה: 6 מדרגות של 10 אמות צפונה מהחזית (z −440 עד −500); בקיעה = מדרגה'],
+    ['n:quarry:wagons', 'quarry', 'n', 48, -432, 'המזחלת הטעונה מחכה ל"צאו!" של הילד'],
+    ['sw:pile', 'pile', 'sw', -285, 335, 'מיטת הערימה: יעד החנייה של ההובלה'],
+    ['s:pile', 'pile', 's', 0, 385, 'מיטת הערימה בדרום'],
+    ['e:pile', 'pile', 'e', 262, 100, 'מיטת הערימה במזרח'],
+    ['sw:crane', 'crane', 'sw', -292, 340, 'בסיס המנוף של החומה'],
+    ['s:crane', 'crane', 's', 0, 392, 'בסיס המנוף בדרום'],
+    ['e:crane', 'crane', 'e', 270, 100, 'בסיס המנוף במזרח'],
+    ['sw:pit', 'pit', 'sw', -245, 350, 'בור הפינוי של המילוי'],
+    ['s:pit', 'pit', 's', 12, 366, 'בור הפינוי בדרום'],
+    ['e:pit', 'pit', 'e', 240, 106, 'בור הפינוי במזרח'],
+    ['sw:weep', 'weep', 'sw', -296, 345, 'פתח הניקוז ברגל החומה'],
+    ['s:weep', 'weep', 's', 0, 396, 'פתח הניקוז בדרום'],
+    ['e:weep', 'weep', 'e', 273, 104, 'פתח הניקוז במזרח'],
+    ['road:steep:fork', 'hovala', 'sw', -270, 250, 'המזלג: קצר = ישר ותלול; ארוך = עיקוף מזרחה, שני קטעי עפר כבוש'],
+    // ── /h165 ──
   ],
   // the quarry road (המחשה): from the quarry down the west side to the deep valley; the south branch off it; the east branch
   road: {
@@ -728,6 +745,9 @@ const S01_SITE = {
     east: [[60, -440], [180, -300], [240, -100], [245, 100]],
   },
   proto: { regions: ['sw', 's'], wagons: 2 },
+  // ── h165 ── the road's sections (spec v7 §8: road:n:seg0…5, road:bend:seg0…9 + post0…2, road:steep:seg0…11, road:e:seg0…9): 10 amot
+  // each along the road line from its station (h139 act-hovala roadOf); a section conquered stays paved (the save: G.h165.v7.roads) ── /h165 ──
+  v7: { seg: 10, segs: { 'road:n': 6, 'road:bend': 10, 'road:steep': 12, 'road:e': 10 }, posts: { 'road:bend': [0, 40, 80] }, steps: { n: 6, d: 10, x: 60, z0: -440 } },
 };
 function s01site() {
   const src = (id) => (id === 'giant' ? 'האבן המערבית: 13.55 מ\', 250–300 טון' : id === 'sw:corner' ? 'מלחמות ד, ט, יב' : ILL);

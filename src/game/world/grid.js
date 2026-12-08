@@ -120,6 +120,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB6 = sB6();   // ── b162 ── (build 162: Phase B wave 6 = the calendar — Shabbat, Rosh Chodesh, the regalim, Chanukah; table docs/specs/sefer-ktovot-he.md) ── /b162 ──
   stages.sB5 = sB5();   // ── b161 ── (build 161: Phase B wave 5 = rank 5 "מצטיין המשמרת", the peak — stations 16, 19, 20, 21, 24, the four cards, two chambers, the roads and the flock; table docs/specs/sefer-ktovot-he.md) ── /b161 ──
   stages.sB4 = sB4();   // ── b160 ── (build 160: Phase B wave 4 = rank 4 "מומחה", the Heichal — stations 10, 11, 12, 17, 18, the cards, three chambers, the water map; table docs/specs/sefer-ktovot-he.md) ── /b160 ──
   stages.sB3 = sB3();   // ── b159 ── (build 159: Phase B wave 3 = rank 3 — stations 3, 13, 14, 22, 23, the cards, three chambers, the wood caravan's map; table docs/specs/sefer-ktovot-he.md) ── /b159 ──
@@ -2339,5 +2340,48 @@ function sB4() {
   };
 }
 // ── /b160 ──
+
+// ── b162 ── build 162: Phase B wave 6 = the calendar (docs/specs/shlav-b-he.md v4.4 §2, §5.1–5.3; the wave's detail
+// docs/brainstorm/shlav-b-gal-6/, tools 9.0–9.5). Every place is either one the world already has (the table in the Heichal, the
+// Ulam's tables, the SW cups, the altar's corners, the kevesh, the slaughter rings, the SW corner of the Mount with its trumpeter's
+// place from stage 01, the oil chamber of the women's court from stage 05) or a new one checked against the built world (build 151):
+// the day's board in בית המוקד by the wicket, the rows of the Pesach kitot north of the altar, the bull's 24 at the kevesh's foot, the
+// Water Gate on the court's south side, and layer 3's map points (the Shiloach, the Omer field, the beacons' five hills) [מח].
+function sB6() {
+  const FL = 16, TOP = 25, HF = 22, SH = B160_SHULCHAN;
+  return {
+    src: 'מנחות יא, ז; סוכה ד, ט; ה, ה–ח; פסחים ה, ה–י; מנחות ו, ז; י, א–ד; ראש השנה ב, ב–ד; יומא ב, ז; חגיגה א, א–ו; זבחים ה, ו–ז; י, ב; שבת כא, ב; מנחות כח, ב; מידות א, ו',
+    floor: FL, top: TOP, hfloor: HF,
+    // the day's board: a wooden board on the wall of בית המוקד, by the wicket (the child passes it before the shift) [מח]
+    luach: { x: -158.5, z: -64.5, y: FL, cam: { eye: [-151, FL + 4.5, -58], aim: [-158.5, FL + 2.2, -64.5] } },
+    // Shabbat: the table in the Heichal (north side), the two tables in the Ulam (marble for the new, gold for the old: Menachot 11:7)
+    panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
+      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
+    // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
+    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, src: 'סוכה ה, ז–ח' },
+    // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
+    musafs: { laneA: { x: -42, z: -33.5 }, laneB: { x: -38, z: 30 }, ne: { x: -24.5, z: -17 }, top: { x: -38, z: -3.5 }, duchan: { x: -8.5, z: 0 },
+      cam: { eye: [-6, 44, 40], aim: [-38, 20, 0] }, src: 'במדבר כח, ט–י; ראש השנה לא, א' },
+    // erev Shabbat: the six blasts from the top of the Mount's SW corner (the trumpeter's place of stage 01) over the city
+    tekiot: { x: -298.4, z: 398.4, y: 38.2, cam: { eye: [-262, 84, 362], aim: [-470, 0, 560] }, over: { eye: [-330, 70, 430], aim: [-240, 20, 330] }, src: 'סוכה ה, ה; שבת לה, ב; מלחמות ד, ט, יב' },
+    // Rosh Chodesh: the 24 carriers stand by the parts at the kevesh's foot, then go up as one line
+    par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
+    // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court
+    kitot: { rows: [{ x: -44, z0: -30, z1: -20 }, { x: -32, z0: -30, z1: -20 }], yesod: { x: -38, z: -19.5 }, gate: { x: 3, z: 0 },
+      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, src: 'פסחים ה, ה–י' },
+    // Sukkot: the Water Gate (the court's south side), the cups on the SW corner (the world's own, stage 09)
+    sefalim: { gate: { x: B160_GATES.mayim.x, z: B160_GATES.mayim.z }, cups: { x: -49.1, z: 9.3, y: TOP }, cam: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, walk: { eye: [-40, 40, 110], aim: [-50, 16, 60] }, src: 'סוכה ד, ט' },
+    // Chanukah: the oil chamber of the women's court (stage 05's), the menorah, the defiled stones' chamber in בית המוקד (NE room: Middot 1:6)
+    pach: { lishka: { x: 22, z: 30 }, menorah: { x: B160_MENORAH.x, z: B160_MENORAH.z }, geniza: { x: -148, z: -63 }, altar: { x: -38, z: -3.5 },
+      cam: { lishka: { eye: [34, 28, 10], aim: [22, 14, 32] }, menorah: { eye: [B160_MENORAH.x + 3.2, HF + 4.4, B160_MENORAH.z - 2.6], aim: [B160_MENORAH.x, HF + 2.6, B160_MENORAH.z] }, altar: { eye: [-14, 40, 28], aim: [-38, 20, -3.5] } },
+      src: 'שבת כא, ב; מנחות כח, ב; מידות א, ו; מקבים א ד' },
+    // the regel queue at Nikanor's gate and the family's table in the court of Israel [מח]
+    regel: { gate: { x: -6, z: 0 }, table: { x: 30, z: 20 }, cam: { eye: [18, 26, 26], aim: [-4, 17, 4] }, src: 'חגיגה א, א–ו' },
+    // layer 3, the map round Jerusalem (as the caravan's): the Shiloach, the Omer field, the beacons' hills [מח: map points]
+    map: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, shiloach: { x: 120, z: 900 }, omer: { x: 1400, z: 300 },
+      hills: [['הר המשחה', 700, 0], ['סרטבא', 5200, -9000], ['גרופינא', 9800, -15000], ['חוורן', 16000, -20000], ['בית בלתין', 23000, -27000]], src: 'ראש השנה ב, ד; מנחות י, ב' },
+  };
+}
+// ── /b162 ──
 
 export const BOOK = makeBook();

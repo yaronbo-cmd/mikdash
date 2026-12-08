@@ -13,7 +13,7 @@
  *    each leaf's speed and merge to one clean tone when the speeds match [מח: the meeting is the illustration of the voice heard in
  *    Jericho]. SCORE: 40 a pin in one try (20 after a stick); 40 the bar; 40 the gate (C: 40 together, 20 two small sounds; a slam 20). */
 import { base, clamp } from './m-common.js';
-export const SH = Object.freeze({ PINS: [0.34, 0.6, 0.86], TOL: 0.045, NEAR: 0.22, FREE: 0.08, FR: 0.55, SLAM: 0.95, MEET: 0.25, K: 1.6 });
+export const SH = Object.freeze({ PINS: [0.34, 0.6, 0.86], TOL: 0.045, NEAR: 0.22, FREE: 0.08, FR: 0.55, SLAM: 0.95, MEET: 0.35, K: 1.6 });
 export function makeShaar(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const pins = lv === 1 ? [] : SH.PINS.map((p, i) => clamp(p + ((n + i) % 3 - 1) * 0.03, 0.15, 0.95));

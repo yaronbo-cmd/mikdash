@@ -9,7 +9,7 @@
  *    rim); the order SE → NE → NW → SW, a wrong horn = it shakes, no gift. THE REST on the south yesod. THE EATING: inside the court.
  * ── יולדת: Leviticus 12:6–8 ✓ (a lamb for an olah and a young pigeon or a dove for a chatat; if her means are short, two birds, one an
  *    olah and one a chatat); Zevachim 10:4 ✓ (the bird's chatat before its olah); Sotah 1:5 ✓ (the women after birth at Nikanor's gate).
- *    IDENTIFY: the basket is a rich one (lamb + bird) or a poor one (two birds). C: a MIXED basket (a lamb and two birds) is returned.
+ *    IDENTIFY: the basket is a rich one (lamb + bird) or a poor one (two tor or two yona). C: a MIXED pair (a tor and a yona) is returned.
  *    ORDER: the chatat first. THE BIRDS (the kinim rule of wave 3): the chatat's blood BELOW the red line, the olah's ABOVE. HOME. */
 import { base } from './m-common.js';
 export const CT = Object.freeze({ HORNS: ['se', 'ne', 'nw', 'sw'], LINE: 1 });
@@ -47,14 +47,14 @@ export function makeChatat(o = {}) {
 }
 export const YL = Object.freeze({ LINE: 1 });
 /** the baskets: rich = lamb + a bird; poor = two birds; mixed (C) = a lamb and two birds (returned) */
-export function basketsFor(lv, n) { const b = n % 2 ? ['poor', 'rich'] : ['rich', 'poor']; if (lv >= 2) b.push(n % 2 ? 'rich' : 'poor'); if (lv === 3) b.splice(1, 0, 'mixed'); return b; }
+export function basketsFor(lv, n) { const b = n % 2 ? ['poor', 'rich'] : ['rich', 'poor']; if (lv === 1) return b.slice(0, 1); if (lv === 3) b.splice(1, 0, 'mixed'); return b; }
 export function makeYoledet(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const baskets = basketsFor(lv, n);
   const M = base(o, { phase: 'id', baskets, bi: 0, errs: 0, order: null, birds: [], home: 0 });
   M.max = o.scoreless ? 0 : baskets.filter((b) => b !== 'mixed').length * 40 + (lv === 3 ? 40 : 0);
   M.basket = () => M.baskets[M.bi];
-  M.items = () => ({ rich: ['lamb', 'tor'], poor: ['tor', 'yona'], mixed: ['lamb', 'tor', 'yona'] }[M.basket()] || []);
+  M.items = () => { const k = (M.bi + n) % 2 ? 'yona' : 'tor'; return { rich: ['lamb', k], poor: [k, k], mixed: ['tor', 'yona'] }[M.basket()] || []; };   // (Lev. 12:8 "שתי תרים או שני בני יונה": a mixed pair is returned)
   /** identify: 'rich' | 'poor' | 'return' */
   M.say = (what) => {
     if (M.phase !== 'id') return null;

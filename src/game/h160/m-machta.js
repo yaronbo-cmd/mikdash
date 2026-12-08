@@ -1,7 +1,8 @@
 /* ── build 160 ── h160/m-machta.js — station 17 "המחתה" (spec §3.17; wave 4 nusach 1 §ד; tools 9.2/9.2). Pure.
  * Tamid 5:5 ✓: "נטל המחתה של כסף ועלה לראש המזבח ופנה את הגחלים אילך ואילך וחתה, ירד ועירן לתוך של זהב. נתפזר ממנו כקב גחלים היה
  * מכבדן לאמה, ובשבת היה כופה עליהן פסכתר". Yoma 4:4 ✓: of silver it held four kav, of gold three.
- *  · TAKE: the left thumb pushes the outer coals aside, the right scoops the inner ones (the deep, glowing ones: 4 scoops).
+ *  · TAKE (rule 67 r1: short): two motions push the outer coals aside ("הילך והילך"), then ONE scoop of the inner, glowing ones fills
+ *    the silver pan (four kav).
  *  · POUR (the heart): at the kevesh's foot the silver pan tips over the gold one; RIGHT drags up = the tilt (the stream), LEFT moves the
  *    gold pan under the stream (it drifts: a coal's stream runs off the lip as the tilt grows). Four kav over three: ONE kav always
  *    scatters (the source) — the skill is where it scatters: a tidy spill (near the amah's side) or wide over the kevesh.
@@ -9,7 +10,7 @@
  *  · LEVEL C = SHABBAT: no sweeping; the psachter (a big vessel) is laid over the scatter in ONE placement: all covered = gold.
  * SCORE: take 40 (inner coals), pour 40 (the stream kept on the pan), sweep 40 (≤ par pushes) / psachter 40. */
 import { base, clamp } from './m-common.js';
-export const MC = Object.freeze({ SCOOPS: 4, SILVER: 4, GOLD: 3, RATE: 0.9, DRIFT: 0.22, CATCH: [0.32, 0.22, 0.16], GW: 7, GH: 5, AMAH: 6, COVER: 1.45 });
+export const MC = Object.freeze({ SCOOPS: 1, SILVER: 4, GOLD: 3, RATE: 0.9, DRIFT: 0.22, CATCH: [0.32, 0.22, 0.16], GW: 7, GH: 5, AMAH: 6, COVER: 1.45 });
 export function makeMachta(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const M = base(o, { phase: 'take', scoops: 0, outer: 0, silver: 0, gold: 0, scatter: [], lost: 0, aim: 0, drift: 0, t: 0, coals: [], grooves: [], pushes: 0, cover: null });
@@ -18,7 +19,7 @@ export function makeMachta(o = {}) {
   M.pushAside = () => { if (M.phase !== 'take') return null; M.outer = Math.min(2, M.outer + 1); M.emit({ k: 'aside', n: M.outer }); return M.outer; };
   M.scoop = () => {
     if (M.phase !== 'take') return null;
-    const inner = M.outer >= (lv === 1 ? 1 : 2); M.scoops++; M.silver += 1; if (!inner) M.feat = M.feat && false;
+    const inner = M.outer >= (lv === 1 ? 1 : 2); M.scoops++; M.silver = MC.SILVER; if (!inner) M.feat = M.feat && false;
     M.emit({ k: 'scoop', inner, n: M.scoops });
     if (!inner) M.dull = (M.dull | 0) + 1;
     if (M.scoops >= MC.SCOOPS) { M.add(M.dull ? (M.dull >= 2 ? 10 : 20) : 40, 'take'); M.phase = 'pour'; M.emit({ k: 'pour' }); }

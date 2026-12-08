@@ -10,7 +10,7 @@
  *    wet patch above it). Open a shaft: water seen = the fault is further down; dry = before. Find it in ≤ par openings (binary search),
  *    then fix it: SWEEP the blockage, SEAL the leak. */
 import { base } from './m-common.js';
-export const SC = Object.freeze({ W: 10, H: 6, PITS: [2, 3, 3] });
+export const SC = Object.freeze({ W: 10, H: 6, PITS: [1, 3, 3] });
 /** the field: 's' soil, 'f' soft, 'r' rock, 'v' a vein's end (on the rock's edge, diggable), 'd' the road (C) */
 export function fieldFor(lv, n) {
   const F = Array.from({ length: SC.W * SC.H }, (_, i) => ((i * 7 + n) % 9 === 0 ? 'f' : 's'));
@@ -24,7 +24,9 @@ export function fieldFor(lv, n) {
 export function makeShichin(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const field = fieldFor(lv, n);
-  const M = base(o, { phase: 'dig', field, dug: [], pits: [], rains: 0, full: [] });
+  const M = base(o, { phase: 'dig', field, dug: [], pits: [], rains: 0, full: [], read: false });
+  /** the lens: a tap on a rock shows its שרברובין and where they end [מח] */
+  M.readRock = (x, y) => { if (M.phase !== 'dig' || M.cell(x, y) !== 'r') return null; if (!M.read) { M.read = true; M.emit({ k: 'veins' }); } return 'ok'; };
   M.max = o.scoreless ? 0 : 80 + (lv >= 2 ? 40 : 0);
   M.nPits = SC.PITS[lv - 1];
   const I = (x, y) => y * SC.W + x;
@@ -53,14 +55,14 @@ export function makeShichin(o = {}) {
   M.out = () => ({ channels: M.dug.slice() });
   return M;
 }
-export const AM = Object.freeze({ SHAFTS: [3, 7, 7] });
+export const AM = Object.freeze({ SHAFTS: [4, 8, 8] });
 export function makeAma(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const S = AM.SHAFTS[lv - 1];
   const fault = ((n * 3 + 2) % S) + 0.5;   // (between shaft ⌊f⌋ and the next)
   const kind = lv === 3 && n % 2 === 1 ? 'leak' : 'block';
   const M = base(o, { phase: 'find', shafts: S, fault, kind, opened: {}, opens: 0, guessErr: 0, fixErr: 0 });
-  M.par = Math.ceil(Math.log2(S + 1));
+  M.par = Math.ceil(Math.log2(S));   // (4 shafts: 2 openings; 8: 3, as the brief)
   M.max = o.scoreless ? 0 : 80;
   /** open shaft i (0..S−1): water flows there when it is BEFORE the fault (upstream) */
   M.open = (i) => { if (M.phase !== 'find' || i < 0 || i >= S || M.opened[i] != null) return null; M.opens++; const flow = i < M.fault; M.opened[i] = flow ? 'flow' : 'dry'; M.emit({ k: 'shaft', i, flow }); return M.opened[i]; };

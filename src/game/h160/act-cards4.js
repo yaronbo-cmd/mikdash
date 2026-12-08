@@ -30,18 +30,18 @@ export const CHATAT_ACT = stationAct({
     return null;
   },
   up(f, A, D) {
-    if (f.role === 'stroke') { if (f.y - f.y0 < 30) { A.pop(A.W / 2, 164, 'מחטא ויורד: גררו למטה לאורך הקרן'); return; } const r = D.touch(f.data.h, 'stroke'); if (r === 'wrong') { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'לא הקרן הזו: מתחילים בדרומית מזרחית ומקיפים', '#FFC0A0'); } if (r === 'wait') A.pop(A.W / 2, 164, 'קודם טבלו את האצבע במזרק'); }
+    if (f.role === 'stroke') { if (f.y - f.y0 < 30) { if (D.step !== 'stroke') return; A.pop(A.W / 2, 164, 'מחטא ויורד: גררו למטה לאורך הקרן'); return; } const r = D.touch(f.data.h, 'stroke'); if (r === 'wrong') { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'לא הקרן הזו: מתחילים בדרומית מזרחית ומקיפים', '#FFC0A0'); } if (r === 'wait') A.pop(A.W / 2, 164, 'קודם טבלו את האצבע במזרק'); }
     if (f.role === 'wipe') { if (Math.abs(f.x - f.x0) < 30) { A.pop(A.W / 2, 164, 'קנחו: גררו לאורך שפת המזרק'); return; } D.touch(null, 'wipe'); A.snd('ui'); }
   },
   on: {
-    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn]; try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); } catch (er) { /* */ } },
+    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn], dx = Math.sign(c.x + 38), dz = Math.sign(c.z + 3.5); try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); X.shot([c.x + dx * 12, K4.sovev + 9, c.z + dz * 12], [c.x, K4.sovev + 1, c.z], 0.9); } catch (er) { /* */ } },   // (the camera goes round the altar with the gifts)
     returned(e, A) { A.pop(A.W / 2, 164, 'זכר הוחזר. חטאת יחיד: נקבה'); }, wrongAnimal(e, A) { A.pop(A.W / 2, 164, 'זה זכר: חטאת יחיד היא נקבה', '#FFC0A0'); },
     goodOne(e, A) { A.pop(A.W / 2, 164, 'זו נקבה: היא כשרה', '#FFC0A0'); }, notNorth(e, A) { A.pop(A.W / 2, 164, 'שחיטתה בצפון', '#FFC0A0'); },
     notSouth(e, A) { A.pop(A.W / 2, 164, 'השיריים על יסוד דרומי', '#FFC0A0'); }, ate(e, A, D, S, X) { A.snd('fanfare'); },
     outside(e, A) { A.pop(A.W / 2, 164, 'נאכלת לפנים מן הקלעים, לזכרי כהונה', '#FFC0A0'); },
   },
   snapAt: ['wipe', 'rest'],
-  hint(D) { if (D.phase === 'horns') return `קרן ${HORN_NAME[D.horn()]}: ${{ dip: 'טבלו (הקישו על המזרק)', stroke: 'מחטא ויורד: גררו למטה על הקרן', wipe: 'קנחו את האצבע בשפת המזרק' }[D.step]}`; return { check: 'מה הביאו? חטאת יחיד: נקבה', north: 'איפה שוחטים?', rest: 'השיריים: לאיזה יסוד?', eat: 'איפה נאכלת?' }[D.phase] || ''; },
+  hint(D) { if (D.phase === 'horns') { const w = { dip: 'טבלו (הקישו על המזרק)', stroke: 'מחטא ויורד: גררו למטה על הקרן', wipe: 'קנחו את האצבע בשפת המזרק' }[D.step]; return D.lv === 1 || (D.lv === 2 && !D.gifts.length) ? `קרן ${HORN_NAME[D.horn()]}: ${w}` : `הקרן הבאה: ${w}`; } return { check: 'מה הביאו? חטאת יחיד: נקבה', north: 'איפה שוחטים?', rest: 'השיריים: לאיזה יסוד?', eat: 'איפה נאכלת?' }[D.phase] || ''; },
   draw(A, D, S) {
     const L = A.left(), R = A.right(); S.bt = [];
     const two = (a, b) => { S.bt = [{ ...bigBtn(A, R.x, R.y, a[0], a[1]), go: a[2] }, { ...bigBtn(A, L.x, L.y, b[0], b[1]), go: b[2] }]; };
@@ -50,7 +50,7 @@ export const CHATAT_ACT = stationAct({
     if (D.phase === 'horns' || D.phase === 'rest' || D.phase === 'eat') {
       const H = horns(A); A.rr(H.cx - H.r, H.cy - H.r, 2 * H.r, 2 * H.r, 14, 'rgba(180,170,150,.5)', '#E9C46A', 3);
       A.text('צפון', H.cx, H.cy - H.r - 30, { px: 13 }); A.text('מזרח ⟶', H.cx + H.r + 40, H.cy, { px: 13 });
-      for (const h of CT.HORNS) { const p = H[h], cur = D.phase === 'horns' && D.horn() === h && D.step === 'stroke', did = D.gifts.includes(h); A.disc(p.x, p.y, 34, did ? 'rgba(160,20,30,.85)' : 'rgba(230,220,200,.9)', cur ? '#FFD24A' : '#8A6A3A', cur ? 5 : 3); A.text(String(CT.HORNS.indexOf(h) + 1), p.x, p.y, { px: 16, c: did ? '#FFF' : '#3A2A10', stroke: false }); if (cur) A.seg({ x: p.x + 44, y: p.y - 30 }, { x: p.x + 44, y: p.y + 30 + 8 * Math.sin(A.t * 6) }, '#FFD24A', 4, [6, 6]); }
+      for (const h of CT.HORNS) { const p = H[h], did = D.gifts.includes(h), cur = D.phase === 'horns' && D.horn() === h && D.step === 'stroke' && (D.lv === 1 || (D.lv === 2 && !D.gifts.length));   // (rule 67 r1: A full guidance, B only the first horn, C none: the habit is the test) A.disc(p.x, p.y, 34, did ? 'rgba(160,20,30,.85)' : 'rgba(230,220,200,.9)', cur ? '#FFD24A' : '#8A6A3A', cur ? 5 : 3); if (D.lv === 1 || did) A.text(did ? '✓' : String(CT.HORNS.indexOf(h) + 1), p.x, p.y, { px: 16, c: did ? '#FFF' : '#3A2A10', stroke: false }); if (cur) A.seg({ x: p.x + 44, y: p.y - 30 }, { x: p.x + 44, y: p.y + 30 + 8 * Math.sin(A.t * 6) }, '#FFD24A', 4, [6, 6]); }
       const m = MIZ(A); A.disc(m.x, m.y, m.r, 'rgba(201,162,58,.9)', D.phase === 'horns' && D.step !== 'stroke' ? '#FFD24A' : '#8A6A3A', 4); A.disc(m.x, m.y, m.r - 12, '#7A1020'); A.text(D.step === 'wipe' ? 'קנחו ⟷' : 'מזרק', m.x, m.y + m.r + 16, { px: 13 });
       const f = A.has('stroke'); if (f) A.disc(f.x, f.y, 10, '#A01020');
     }

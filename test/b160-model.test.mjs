@@ -96,10 +96,12 @@ test('יולדת: rich / poor by the basket, C a mixed one returned; the chatat 
   const P = makeYoledet({ lv: 1, n: 1 }); P.say('poor'); P.first('chatat'); assert.equal(P.blood(1.5), 'wrong', 'the chatat is below the line');
 });
 
-test('לחם הפנים: walls unequal cost; B the swap in its window; the rada cracks when the thumbs differ', () => {
+test('לחם הפנים: walls unequal cost; B the hot side evened by a swap (any time); waiting never burns; the rada cracks when the thumbs differ', () => {
   const M = makeLechem({ lv: 2 }); M.raise(0, 0.8); M.raise(1, 0.6); M.setMold();
-  for (let i = 0; i < 300 && M.phase === 'oven'; i++) { M.time(0.02); if (M.bake > 0.5) M.swap(); }
-  assert.equal(M.rada(1, 0.4), 'next'); assert.equal(M.cracks, 1);
+  assert.equal(M.takeOut(), 'raw', 'not before they have colour');
+  for (let i = 0; i < 40; i++) M.time(0.05); M.swap(); for (let i = 0; i < 40; i++) M.time(0.05);
+  assert.ok(M.gold(0) && M.gold(1), 'the swap evened them'); M.takeOut(); assert.equal(M.rada(1, 0.4), 'next'); assert.equal(M.cracks, 1);
+  M.raise(0, 0.8); M.raise(1, 0.8); M.setMold(); for (let i = 0; i < 2000; i++) M.time(0.05); assert.ok(M.b[0] <= 1.6, 'no burning'); M.takeOut(); assert.ok(M.events.some((e) => e.k === 'baked' && !e.ok));
 });
 
 test('בן אחיה: the sign after the swirl; the shelf stays to the next visit (sorted jugs are skipped)', () => {
@@ -115,7 +117,7 @@ test('הנעילה: 7 gates at B–C; the wrong key jams; C the round ends at ב
 });
 
 test('השיחין + אמת המים: rain fills connected pits and vein-end pits; the amah by halving within par', () => {
-  const M = makeShichin({ lv: 2, n: 0 }); const col = [...Array(10).keys()].find((x) => [...Array(6).keys()].every((y) => 'sf'.includes(M.cell(x, y))));
+  const M = makeShichin({ lv: 2, n: 0 }); M.readRock(...(() => { const i = M.field.indexOf('r'); return [i % 10, Math.floor(i / 10)]; })()); assert.ok(M.read); const col = [...Array(10).keys()].find((x) => [...Array(6).keys()].every((y) => 'sf'.includes(M.cell(x, y))));
   for (let y = 0; y < 5; y++) M.dig(col, y); M.pit(col, 5); for (let i = 0; i < 60; i++) if (M.field[i] === 'v') M.pit(i % 10, Math.floor(i / 10));
   M.rain(); assert.ok(M.done); assert.equal(M.pts, M.max);
   assert.equal(makeShichin({ lv: 3 }).dig(...(() => { const S = makeShichin({ lv: 3 }); const i = S.field.indexOf('d'); return [i % 10, Math.floor(i / 10)]; })()), 'no', 'no digging on the road');

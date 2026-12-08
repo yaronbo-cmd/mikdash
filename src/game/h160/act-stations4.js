@@ -38,6 +38,7 @@ export const SHAAR_ACT = stationAct({
   },
   frame(dt, A, D, S, X) {
     D.time(dt);
+    for (let i = 0; i < 2; i++) { const v = D.leaves[i].v; S['cr' + i] = (S['cr' + i] || 0) - dt; if (v > 0.05 && S['cr' + i] <= 0) { A.snd('creak'); S['cr' + i] = Math.max(0.18, 0.9 - v * 0.6); } }   // (each hinge creaks faster as its leaf runs: two creaks in one beat = one voice)
     S.piv.forEach((g, i) => { g.rotation.y = (i ? -1 : 1) * D.leaves[i].a * 1.35; });
     for (let i = 0; i < 2; i++) { const f = A.has('leaf' + i); if (f) D.push(i, clamp((f.y0 - f.y) / 160, 0, 1), dt); }
     if (D.phase === 'key' && D.lv > 1 && A.has('arm')) {
@@ -92,12 +93,11 @@ export const SHAAR_ACT = stationAct({
     }
     if (D.phase === 'bar') { const w = 360, x = A.W / 2 - w / 2, y = A.H / 2; A.rr(x, y - 18, w, 36, 18, 'rgba(60,40,20,.85)', '#E9C46A', 3); A.rr(x + 4, y - 14, (w - 8) * D.bar, 28, 14, '#C9A23A'); A.text('⟵ הנגר ⟶', A.W / 2, y + 40, { px: 16 }); }
     if (D.phase === 'gate') {
-      [R, L].forEach((p, i) => { const f = A.has('leaf' + i), s = f ? clamp((f.y0 - f.y) / 160, 0, 1) : 0, Lf = D.leaves[i];
-        A.button(p.x, p.y, 46, Lf.at != null ? '✓' : '🚪', { label: Lf.at != null ? 'בקיר' : D.resting(i) ? 'דחפו שוב' : 'דחפו', line: f ? '#FFD24A' : null });
-        A.rr(p.x - 60, p.y - 110, 120, 14, 7, 'rgba(255,255,255,.15)'); A.rr(p.x - 60, p.y - 110, 120 * Lf.a, 14, 7, Lf.at != null ? '#9FD08A' : '#C9A23A');
-        if (f) A.rr(p.x + 56, p.y - 60 * s, 10, 60 * s, 5, s > 0.8 ? '#FF6A3A' : '#FFD24A');
-        if (D.lv === 3) A.text('♪'.repeat(1 + Math.min(4, Math.round(Lf.v * 4))), p.x, p.y - 132, { px: 16, c: Math.abs(D.leaves[0].v - D.leaves[1].v) < 0.12 ? '#CFF0C0' : '#FFE9A0' });
-      });
+      // the gate seen from above, as it moves (rule 67 r1: no meters; the leaves' own swing, the hinges' creak and the meeting at the wall)
+      const cx = A.W / 2, cy = A.H - 120, half = 110;
+      A.seg({ x: cx - half - 40, y: cy }, { x: cx - half, y: cy }, '#8A7A60', 10); A.seg({ x: cx + half, y: cy }, { x: cx + half + 40, y: cy }, '#8A7A60', 10);
+      [0, 1].forEach((i) => { const sd = i ? -1 : 1, hx = cx + sd * half, ang = D.leaves[i].a * Math.PI / 2, ex = hx - sd * half * Math.cos(ang), ey = cy - half * Math.sin(ang); A.seg({ x: hx, y: cy }, { x: ex, y: ey }, D.leaves[i].at != null ? '#FFE27A' : '#C9A23A', 9); });
+      [R, L].forEach((p, i) => { const f = A.has('leaf' + i), Lf = D.leaves[i]; A.button(p.x, p.y, 46, Lf.at != null ? '✓' : '🚪', { label: Lf.at != null ? 'בקיר' : D.resting(i) ? 'דחפו שוב' : 'דחפו', line: f ? '#FFD24A' : null }); });
     }
   },
 });
@@ -143,8 +143,9 @@ export const ZAHAV_ACT = stationAct({
     A.rr(o.x - 8, o.y - 8, o.c * N + 16, o.c * N + 16, 10, '#5A4A20', '#E9C46A', 3);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const i = y * N + x, a = clamp(D.ash[i] * 3, 0, 1), s = surfaceOf(x, y, D.lv);   // (a thin layer already greys the gold: the clean gold is earned)
-      A.rr(o.x + x * o.c + 1, o.y + y * o.c + 1, o.c - 2, o.c - 2, 4, `rgb(${(212 - 110 * a) | 0},${(170 - 85 * a) | 0},${(60 + 20 * a) | 0})`, s === 'keren' ? 'rgba(255,240,180,.5)' : null, 2);
-      if (D.tough[i] > 1 && a > 0.2) A.text('·', o.x + x * o.c + o.c / 2, o.y + y * o.c + o.c / 2, { px: 14, c: '#3A3020' });
+      A.rr(o.x + x * o.c, o.y + y * o.c, o.c + 0.6, o.c + 0.6, 0, `rgb(${(232 - 130 * a) | 0},${(186 - 100 * a) | 0},${(70 + 10 * a) | 0})`, null);   // (rule 67 r1: one surface, no grid lines)
+      if (D.tough[i] > 1 && a > 0.2) A.disc(o.x + x * o.c + o.c / 2, o.y + y * o.c + o.c / 2, o.c * 0.3, 'rgba(70,60,50,.45)');
+      if (s === 'keren' && x % 2 === 0 && y % 2 === 0) A.rr(o.x + x * o.c + 3, o.y + y * o.c + 3, o.c * 2 - 6, o.c * 2 - 6, o.c * 0.6, null, 'rgba(255,240,180,.35)', 2);
     }
     for (const i of D.lastSpots()) A.disc(o.x + (i % N + 0.5) * o.c, o.y + (Math.floor(i / N) + 0.5) * o.c, o.c * 0.28 + 2 * Math.sin(A.t * 8), null, '#FFF6C0', 2);
     for (const i of D.grits) A.text('◆', o.x + (i % N + 0.5) * o.c, o.y + (Math.floor(i / N) + 0.5) * o.c, { px: 16, c: '#1A1410' });
@@ -172,7 +173,7 @@ export const NEROT_ACT = stationAct({
   frame(dt, A, D, S) {
     const f = A.has('pass'); if (!f) return;
     const i = lampAt(A, f); if (i !== S.cur) { if (S.cur >= 0) { const r = D.leave(S.cur); if (r === 'ok') A.snd('chime'); if (r === 'over') A.snd('thud'); } S.cur = i; }
-    if (i >= 0) { const r = D.over(i, dt); if (r === 'ring') { A.snd('starPop'); A.buzz(12); } }
+    if (i >= 0) { const r = D.over(i, dt, Math.abs(f.x - lampX(A, i)) / 40); if (r === 'ring') { A.snd('starPop'); A.buzz(12); } }
   },
   claim(f, A, D, S) {
     if (D.phase === 'plan') { for (const b of S.mk || []) if (hitBtn(f, b)) { if (S.sel >= 0) { const r = D.mark(S.sel, b.m); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') A.pop(A.W / 2, 164, b.m === 'altar' ? 'הנר הזה דולק' : markOf(D.lamps, S.sel) === 'altar' ? 'הנר כבה: מדליקים אותו ממזבח העולה' : 'לא זה', '#FFC0A0'); S.sel = -1; } return null; } const i = lampAt(A, f); if (i >= 0 && D.marks[i] == null) { S.sel = i; A.snd('ui'); } return null; }
@@ -184,10 +185,11 @@ export const NEROT_ACT = stationAct({
     spill(e, A) { A.pop(A.W / 2, 164, 'נשפך על הזהב', '#FFC0A0'); A.buzz(30); },
     golden(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(NE.x, NE.top + 0.3, NE.z, 30); } catch (er) { /* */ } A.pop(A.W / 2, 164, 'מזיגת זהב: חמשה בלי להרים!', '#FFE9A0'); },
     ketoret(e, A) { A.pop(A.W / 2, 164, 'אחרי הקטורת: שני הנרות האחרים. השמן קר, הוא זורם לאט'); },
+    crooked(e, A) { A.pop(A.W / 2, 164, 'הפתילה עקומה: עברו במרכז', '#FFC0A0'); },
     passDone(e, A, D, S, X) { try { X.sparks(NE.x, NE.top, NE.z, 10); } catch (er) { /* */ } },
   },
   snapAt: ['passDone'],
-  hint(D, S) { if (D.phase === 'plan') return S.sel >= 0 ? 'מה עושים בנר הזה?' : 'הקישו על כל נר וקבעו: עכשיו, אחרי הקטורת, או ממזבח העולה'; const p = D.pass(); return { clean: 'גררו אצבע אחת לאורך חמשת הנרות: השהו על כל נר עד שהוא מצלצל', wick: 'עכשיו הפתילות: שוב מעבר אחד', oil: 'השמן: עזבו כל נר כשהוא בקו' }[p] || ''; },
+  hint(D, S) { if (D.phase === 'plan') return S.sel >= 0 ? 'מה עושים בנר הזה?' : 'הקישו על כל נר וקבעו: עכשיו, אחרי הקטורת, או ממזבח העולה'; const p = D.pass(); return { clean: 'גררו אצבע אחת לאורך חמשת הנרות: השהו על כל נר עד שהוא מצלצל', wick: 'הפתילות: מעבר אחד דרך מרכז כל נר (סטייה = פתילה עקומה)', oil: 'השמן: עזבו כל נר כשהוא בקו' }[p] || ''; },
   draw(A, D, S) {
     const y = LY(A);
     A.seg({ x: lampX(A, 6) - 30, y: y + 50 }, { x: lampX(A, 0) + 30, y: y + 50 }, '#C9A23A', 8);
@@ -195,14 +197,14 @@ export const NEROT_ACT = stationAct({
       const L = D.lamps[i], x = lampX(A, i), act = D.phase === 'plan' ? true : D.phase === 'late' ? D.late.includes(i) : NR.FIVE.includes(i);
       A.rr(x - 26, y - 10, 52, 60, 14, act ? 'rgba(201,162,58,.95)' : 'rgba(201,162,58,.45)', S.sel === i ? '#FFF' : '#8A6A2A', 3);
       if (!L.clean && act && D.phase !== 'plan') A.disc(x, y + 6, 12, '#4A4038');
-      if (L.wick) A.seg({ x, y: y + 10 }, { x, y: y - 10 }, '#FFF6E0', 4);
+      if (L.wick) A.seg({ x, y: y + 10 }, { x: x + (L.crooked ? 9 : 0), y: y - 10 }, '#FFF6E0', 4);
       const oy = y + 44 - 50 * Math.min(1.3, L.oil) / 1.3; A.rr(x - 20, oy, 40, y + 46 - oy, 6, L.oilDone ? '#E9C46A' : '#C8A43A');
       if (D.phase === 'oil' || D.phase === 'late') { const ly = y + 44 - 50 * NR.LINE / 1.3; A.seg({ x: x - 24, y: ly }, { x: x + 24, y: ly }, 'rgba(255,255,255,.8)', 2); }
       if ((L.lit && (D.phase === 'plan' || !act)) || L.oilDone) A.text('🔥', x, y - 30 + 2 * Math.sin(A.t * 9 + i), { px: 22, stroke: false });
-      if (D.marks[i]) A.text({ now: 'עכשיו', later: 'אחר כך', altar: 'מהמזבח' }[D.marks[i]], x, y + 78, { px: 12 });
+      if (D.marks[i]) A.text({ now: 'להטיב', later: 'להניח', altar: 'להדליק' }[D.marks[i]], x, y + 78, { px: 12 });
       if (i === 1) A.text('מערבי', x, y + 96, { px: 11, c: '#CFE0FF' });
     }
-    if (D.phase === 'plan') S.mk = [['now', '✋', 'עכשיו'], ['later', '⏳', 'אחרי הקטורת'], ['altar', '🔥', 'ממזבח העולה']].map(([m, ic, lb], j) => ({ ...bigBtn(A, A.W / 2 + (j - 1) * 130, A.H - 70, ic, lb, S.sel >= 0, 36), m }));
+    if (D.phase === 'plan') S.mk = [['now', '✋', 'להטיב עכשיו'], ['later', '⏳', 'להניח, אחרי הקטורת'], ['altar', '🔥', 'להדליק ממזבח העולה']].map(([m, ic, lb], j) => ({ ...bigBtn(A, A.W / 2 + (j - 1) * 130, A.H - 70, ic, lb, S.sel >= 0, 36), m }));
   },
 });
 
@@ -234,10 +236,10 @@ export const MACHTA_ACT = stationAct({
   },
   on: { pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
   snapAt: ['sweep'],
-  hint(D) { return { take: 'שמאל: הזיזו את הגחלים החיצוניות. ימין: חתו מהפנימיות (4)', pour: 'ימין: גררו למעלה = הטיה. שמאל: הזיזו את מחתת הזהב מתחת לזרם', sweep: 'החליקו כל גחלת לאמה (משמאל). גחלת בחריץ: הקישו קודם', psachter: 'גררו את הפסכתר מעל כל הגחלים ושחררו פעם אחת' }[D.phase] || ''; },
+  hint(D) { return { take: 'שמאל: הילך והילך, מזיזים את החיצוניות. ימין: חותים פעם אחת מהגחלים הפנימיות, הזוהרות', pour: 'ימין: גררו למעלה = הטיה. שמאל: הזיזו את מחתת הזהב מתחת לזרם', sweep: 'החליקו כל גחלת לאמה (משמאל). גחלת בחריץ: הקישו קודם', psachter: 'גררו את הפסכתר מעל כל הגחלים ושחררו פעם אחת' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = A.right(), L = A.left();
-    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', `חותים ${D.scoops}/4`, D.outer >= (D.lv === 1 ? 1 : 2)); return; }
+    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); return; }
     if (D.phase === 'pour') {
       const cx = A.W / 2, cy = A.H / 2 - 20, f = A.has('tilt'), t = f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, sx = cx + D.drift * 140, gx = cx + D.aim * 140;
       A.rr(cx - 80, cy - 90, 160, 28, 12, '#C8CCD2', '#8A8E94', 3); A.text(`כסף ${D.silver.toFixed(1)} קב`, cx, cy - 76, { px: 13, c: '#222', stroke: false });
@@ -259,8 +261,14 @@ export const MACHTA_ACT = stationAct({
 // (the sweep grid is drawn mirrored — x grows to the LEFT, toward the amah — so a swipe left pushes a coal toward it)
 
 /* ───────── 18 המגרפה ───────── */
-const STONE = { whole: ['#D8D0C0', 'שלמה'], wet: ['#8FB0C8', 'רטובה'], salt: ['#F4F4EE', 'מלח'], crack: ['#9A8C78', 'סדוקה'] };
+const STONE = { whole: ['#D8D0C0'], wet: ['#7E98AC'], salt: ['#F2F0E6'], crack: ['#B8AC98'] };
 const mgOrg = (A) => { const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
+/** the stone's own look (rule 67 r1, Gemini: no names): wet = a sky streak, salt = white crystals, cracked = a dark crack, whole = smooth */
+function stoneLook(A, s, p, c) {
+  if (s === 'wet') { A.seg({ x: p.x - c * 0.3, y: p.y - c * 0.2 }, { x: p.x + c * 0.15, y: p.y - c * 0.32 }, 'rgba(220,240,255,.85)', 4); A.seg({ x: p.x - c * 0.1, y: p.y + c * 0.12 }, { x: p.x + c * 0.28, y: p.y }, 'rgba(220,240,255,.5)', 3); }
+  if (s === 'salt') for (let k = 0; k < 7; k++) A.disc(p.x + Math.cos(k * 2.4) * c * 0.3, p.y + Math.sin(k * 1.7) * c * 0.3, 2.5, '#FFFFFF', 'rgba(160,150,130,.6)', 1);
+  if (s === 'crack') { A.seg({ x: p.x - c * 0.38, y: p.y - c * 0.1 }, { x: p.x - c * 0.05, y: p.y + c * 0.08 }, '#3A3020', 3); A.seg({ x: p.x - c * 0.05, y: p.y + c * 0.08 }, { x: p.x + c * 0.36, y: p.y - c * 0.16 }, '#3A3020', 3); }
+}
 const mgXY = (A, i) => { const o = mgOrg(A); return { x: o.x + (i % MG.COLS + 0.5) * o.c, y: o.y + (MG.ROWS - 1 - Math.floor(i / MG.COLS) + 0.5) * o.c }; };
 export const MAGREFA_ACT = stationAct({
   k: 'magrefa', walk: 'המגרפה · בין האולם ולמזבח',
@@ -279,14 +287,14 @@ export const MAGREFA_ACT = stationAct({
   claim(f, A, D) { if (D.phase !== 'throw') return null; const R = A.right(); if (Math.hypot(f.x - R.x, f.y - R.y) > 140) return null; return 'pull'; },
   up(f, A, D, S) { if (f.role !== 'pull') return; const dx = f.x - f.x0, dy = f.y - f.y0, p = clamp(dy / 240, 0, 1); if (p < 0.08) return; D.throw(p, clamp(dx / 160, -1, 1)); S.show = { t: 0 }; A.snd('pop'); },
   on: {},
-  hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה אחורה (למטה) ושחררו: זריקה אחת בין האולם ולמזבח' : D.lv === 2 ? 'זריקה אחת: נחתו על האבן המוארת. כל אבן מחליקה אחרת' : 'זריקה אחת: עצרו בדיוק על האבן שליד האולם. רטובה מחליקה, מלח עוצר, סדוקה תופסת') : ''; },
+  hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה אחורה (למטה) ושחררו: זריקה אחת בין האולם ולמזבח' : D.lv === 2 ? 'זריקה אחת: נחתו על האבן המוארת. כל אבן מחליקה אחרת' : 'זריקה אחת: עצרו בדיוק על האבן המוארת שליד האולם. קראו את האבנים: ברק = מחליקה, גבישים לבנים = עוצרת, סדק = תופסת') : ''; },
   draw(A, D, S) {
     const o = mgOrg(A);
     A.text('האולם', A.W / 2, o.y - 18, { px: 14 }); A.text('המזבח', A.W / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
-    D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); if (D.lv > 1) A.text(STONE[s][1], p.x, p.y + o.c / 2 - 10, { px: 10, c: '#2A2010', stroke: false }); });
+    D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); stoneLook(A, s, p, o.c); });
     if (D.phase === 'throw') {
       const R = A.right(), f = A.has('pull');
-      if (f) { const p = clamp((f.y - f.y0) / 240, 0, 1), L = D.landOf(p, clamp((f.x - f.x0) / 160, -1, 1)); const q = mgXY(A, L.r * MG.COLS + L.c); A.disc(q.x, q.y, 12 + 4 * Math.sin(A.t * 10), null, 'rgba(255,255,255,.7)', 2); A.seg(R, f, '#FFD24A', 4); }
+      if (f) { const p = clamp((f.y - f.y0) / 240, 0, 1), L = D.landOf(p, clamp((f.x - f.x0) / 160, -1, 1)); const q = mgXY(A, L.r * MG.COLS + L.c); A.rr(q.x - o.c * 1.4, q.y - o.c * 0.9, o.c * 2.8, o.c * 1.8, o.c * 0.9, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.35)', 2); A.seg(R, f, '#FFD24A', 4); }   // (rule 67 r1: a wide zone, not the spot)
       A.button(R.x, R.y, 44, '⛏', { label: 'משכו ושחררו', line: f ? '#FFD24A' : null });
     } else if (S.show) {
       const t = S.show.t, path = D.path; let pos;

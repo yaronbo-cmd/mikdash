@@ -30,7 +30,7 @@ window.__P160STEP = function (a) {
       return 'ok';
     }
     if (id === 'machta') {
-      if (D.phase === 'take') { D.pushAside(); D.pushAside(); D.scoop(); D.scoop(); D.scoop(); D.scoop(); return 'ok'; }
+      if (D.phase === 'take') { D.pushAside(); D.pushAside(); D.scoop(); return 'ok'; }
       if (D.phase === 'pour') { for (let i = 0; i < 60 && D.phase === 'pour'; i++) { D.setAim(D.drift); D.pour(0.8, 0.05); } return 'ok'; }
       if (D.phase === 'sweep') { D.coals.forEach((c, i) => { if (!c.in) { D.tap(i); D.push(i, 1, 0); } }); return 'ok'; }
       if (D.phase === 'psachter') { const c = D.centre(); D.psachter(c.x, c.y); return 'ok'; }
@@ -54,7 +54,7 @@ window.__P160STEP = function (a) {
     }
     if (id === 'lechem') {
       if (D.phase === 'mold') { D.raise(0, 0.8); D.raise(1, 0.8); D.hornUp(0, 0.8); D.hornUp(1, 0.8); D.setMold(); return 'ok'; }
-      if (D.phase === 'oven') { for (let i = 0; i < 300 && D.phase === 'oven'; i++) { D.time(0.02); if (D.bake > 0.5) D.swap(); } return 'ok'; }
+      if (D.phase === 'oven') { for (let i = 0; i < 40; i++) D.time(0.05); if (D.lv > 1 && !D.swaps) { D.swap(); return 'ok'; } D.takeOut(); return 'ok'; }
       if (D.phase === 'rada') { D.rada(1, 1); return 'ok'; }
       return 'ok';
     }

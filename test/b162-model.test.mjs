@@ -170,3 +170,15 @@ test('יג pach: clues in the material, seven iron lamps, whole stones by touch'
   const A = makePach({ lv: 1, again: true }); assert.equal(A.phase, 'menorah');
   const F = makePach({ lv: 1 }); F.phase = 'stones'; assert.equal(F.feel(2, F.stones[2].flaw), true); assert.equal(F.lay(2), 'flawed');
 });
+
+import { createH162, YOMI } from '../src/game/h162/plan162.js';
+test('plan162: the day adds to the shift; Shabbat and RC replace the card; requests; the altar by shifts played', () => {
+  const mk = (yom, now) => createH162(null, { yom, now: () => now || Date.parse('2026-11-03T10:00:00Z') });
+  const C = mk('chol'); C.st.learned = 2; C.st.rank = 5; const s0 = C.begin('shomer', 'regular', 'd1'); assert.ok(!s0.seq.some((k) => YOMI.includes(k))); assert.ok(s0.card);
+  const E = mk('erev'); E.st.learned = 2; const s1 = E.begin('shomer', 'regular', 'd1'); assert.equal(s1.seq[s1.seq.length - 1], 'tekiot'); assert.ok(s1.seq.includes(s1.card));
+  const SH = mk('shabbat'); SH.st.learned = 2; const s2 = SH.begin('shomer', 'regular', 'd1'); assert.deepEqual(s2.seq.slice(-3), ['panim', 'musafs', 'chaluka']); assert.equal(s2.card, null);
+  const R = mk('rc'); R.st.learned = 2; const s3 = R.begin('shomer', 'regular', 'd1'); assert.equal(s3.seq[s3.seq.length - 1], 'musafrc'); assert.equal(R.yreq(), 'masuot');
+  const L = mk('shabbat'); const s4 = L.begin('learn1', 'regular', 'd1'); assert.ok(!s4.seq.includes('panim'));   // (learning shifts stay as they were)
+  const H = mk('chanukah', Date.parse('2026-12-08T10:00:00Z')); H.autoTo((m) => m.k === 'pach' && m.lv === 1); assert.equal(H.feed162().course, 0); H.done({ stars: 3, out: {} }); assert.equal(H.feed162().course, 1); assert.equal(H.feed162().again, true);
+  const Q = mk('rc'); Q.autoTo((m) => m.k === 'masuot' && m.lv === 2); assert.equal(Q.shift().kind, 'lishka'); Q.st.yreq = 'masuot:d1'; Q.done({ stars: 3, out: {} }); assert.equal(Q.yreq(), null);
+});

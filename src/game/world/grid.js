@@ -2364,7 +2364,7 @@ function sB6() {
     musafs: { laneA: { x: -42, z: -33.5 }, laneB: { x: -38, z: 30 }, ne: { x: -24.5, z: -17 }, top: { x: -38, z: -3.5 }, duchan: { x: -8.5, z: 0 },
       cam: { eye: [-6, 44, 40], aim: [-38, 20, 0] }, src: 'במדבר כח, ט–י; ראש השנה לא, א' },
     // erev Shabbat: the six blasts from the top of the Mount's SW corner (the trumpeter's place of stage 01) over the city
-    tekiot: { x: -298.4, z: 398.4, y: 38.2, cam: { eye: [-372, 120, 470], aim: [-150, 0, 250] }, over: { eye: [-330, 70, 430], aim: [-240, 20, 330] }, src: 'סוכה ה, ה; שבת לה, ב; מלחמות ד, ט, יב' },
+    tekiot: { x: -298.4, z: 398.4, y: 38.2, cam: { eye: [-262, 84, 362], aim: [-470, 0, 560] }, over: { eye: [-330, 70, 430], aim: [-240, 20, 330] }, src: 'סוכה ה, ה; שבת לה, ב; מלחמות ד, ט, יב' },
     // Rosh Chodesh: the 24 carriers stand by the parts at the kevesh's foot, then go up as one line
     par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
     // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court

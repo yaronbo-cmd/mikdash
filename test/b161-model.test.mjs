@@ -104,7 +104,7 @@ test('cards: נזיר, מצורע, בכור ומעשר, צירופים — the l
     assert.equal(M.pts, M.max, `metzora ${lv}/${n}`);
     const B = makeBechor({ lv, n }); while (!B.done) { const h = B.now(); if (h === 'mum') { B.say('out'); continue; } B.say(h); B.moveTo('w'); B.give(); B.eatBy(h === 'bechor' ? 'kohen' : 'owner'); }
     assert.equal(B.pts, B.max, `bechor ${lv}/${n}`);
-    for (const k of [0, 1, 2]) { const T = makeTzeruf({ lv, n: k }); T.items.forEach((x, j) => T.sort(j, x.as || 'back')); for (const s of T.C.order) T.next(s); for (const s of T.C.order) T.act(s === 'chatat' ? 'up' : 'down'); assert.equal(T.pts, T.max, `tzeruf ${lv}/${k}`); }
+    for (const k of [0, 1, 2]) { const T = makeTzeruf({ lv, n: k }); T.items.forEach((x, j) => T.sort(j, x.as || 'back')); for (const s of T.C.order) T.next(s); assert.equal(T.pts, T.max, `tzeruf ${lv}/${k}`); }
   }
   const M = makeMetzora({ lv: 2, n: 0 }); M.say('rich'); M.wave(); M.wave(); assert.equal(M.touch('ear', 'L'), 'wrong', 'his right is on the child\'s left');
   const B = makeBechor({ lv: 2, n: 0 }); B.say('bechor'); assert.equal(B.give(), 'wrong', 'no yesod under the SE horn');
@@ -122,5 +122,10 @@ test('chambers and layer 3: the curtain, the crier, the roads, the flock — car
   }
   const P = makeParochet({ lv: 2 }); P.pull(0.2, 5); assert.equal(P.tear, 1);
   const K = makeKaroz({ lv: 2, n: 1 }); K.call('kohanim'); assert.ok(!K.fever, 'a call with one missing moves only part');
-  const Z = makeTzon({ lv: 2, n: 1 }); let t = 0; while (!Z.done && t < 400) { Z.step(0.05, 0.9, 0); t += 0.05; } assert.ok(Z.done && Z.pts < Z.max, 'a rushed flock loses lambs and jams the bridge');
+  const Z = makeTzon({ lv: 2, n: 1 }); let t = 0; while (!Z.done && t < 400) { Z.step(0.05, 0.9, 0); t += 0.05; } assert.ok(Z.done && Z.pts < Z.max, 'a rushed flock scatters and jams the bridge'); assert.equal(Z.out().lambs, Z.N, 'rule 67 r1: no lamb is lost — the dog brings it back');
+});
+
+test('rule 67 r1: a wrong wave undoes only itself (nazir); metzora a dip for each sprinkle (Negaim 14:10)', () => {
+  const Z = makeNazir({ lv: 1, n: 0 }); Z.phase = 'wave'; Z.wave('out'); Z.wave('in'); assert.equal(Z.wave('down'), 'wrong'); assert.equal(Z.waves.length, 2, 'the two good swipes stay');
+  const M = makeMetzora({ lv: 1, n: 0 }); M.phase = 'sprinkle'; M.dip(); assert.equal(M.sprinkle('west'), 'ok'); assert.equal(M.sprinkle('west'), 'wrong', 'dip again before the next');
 });

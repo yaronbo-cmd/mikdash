@@ -3,7 +3,7 @@
  * Tamid 7:2 ✓ ("באו ועמדו על מעלות האולם. עמדו הראשונים לדרום אחיהם הכהנים, וחמשה כלים היו בידם: הטני בידו של אחד, והכוז בידו של
  *    אחד, והמחתה בידו של אחד, והבזך בידו של אחד, וכף וכסויה בידו של אחד. וברכו את העם ברכה אחת"). FIVE vessels in five hands (the spoon
  *    and its cover are one). The blessing was said aloud; the silence here is ours [מח] (the rule: the Name is never shown).
- *  · THE VESSELS: each to the hand of the priest who worked with it today (drag; it locks to the right hand with a click); A three, marked
+ *  · THE VESSELS [מח: the game's link between stations, not a source; rule 67 r1 ChatGPT, marked so in the hint]: each to the hand of the priest who worked with it today (drag; it locks to the right hand with a click); A three, marked
  *    with their work's sign (ash on the tani, oil on the kuz, a coal in the machta); B five, marked; C five, by their SHAPE only.
  *  · THE STANDING: from the people's eyes. B one priest hides his brother (only a shoulder shows): a short drag aside; C two.
  *  · THE BLESSING: both thumbs up, held — no score. */

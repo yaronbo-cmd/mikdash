@@ -45,7 +45,7 @@ export const PAROCHET_ACT = stationAct({
     A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);
     for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
     if (D.phase === 'pull') { const len = D.pulled / D.target(); A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); }
-    if (D.phase === 'twist') { A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } A.text(`${n}/24`, cx, cy + 190, { px: 14 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
+    if (D.phase === 'twist') { A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
     if (D.phase === 'weave') {
       const rows = D.rows, cs = Math.min(36, (cw - 40) / rows[0].length);
       rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
@@ -71,7 +71,7 @@ export const KAROZ_ACT = stationAct({
     for (const b of B) { if (D.missing[b.g] != null && Math.hypot(f.x - (b.x + b.w + 6), f.y - (b.y + b.h + 20)) < 30) { D.fetch(b.g); A.snd('pop'); return null; } }
     const b = B.find((q) => f.x >= q.x && f.x <= q.x + q.w && f.y >= q.y && f.y <= q.y + q.h); if (!b) return null; f.data = { g: b.g, h: 0 }; return 'call';
   },
-  on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'הכל במקום בתמונה אחת. קולו נשמע לשלוש פרסאות'); } },
+  on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'שלוש קריאות — וכל העזרה מסתדרת!'); } },
   hint(D) { return `החזיקו על: ${G_NM[D.now()] || ''}${D.lv >= 2 ? ' · חסר מישהו? הקישו עליו' : ''}`; },
   draw(A, D, S) {
     kzBox(A, D).forEach((b) => {
@@ -121,7 +121,7 @@ export const TZON_ACT = stationAct({
   cam: () => MP.cam,
   frame(dt, A, D, S) { const r = A.has('push'), l = A.has('dog'); S.push = r ? clamp((r.x0 - r.x) / 160, 0, 1) : 0; S.dog = l ? (l.y < l.y0 - 30 ? 1 : l.y > l.y0 + 30 ? -1 : 0) : 0; const q = D.step(dt, S.push, S.dog); if (q === 'jam') A.buzz(30); },
   claim(f, A) { return f.x > A.W / 2 ? 'push' : 'dog'; },
-  on: { bolt(e, A) { A.snd('thud'); A.buzz(40); pop(A, 'מהר מדי: טלה ברח אל הסלעים ונפצע. בעל מום — לא לקרבן', 1); }, grain(e, A) { pop(A, 'הטלאים אוכלים מן השדה: הכלב — לצד הזה', 1); }, jam(e, A) { pop(A, 'על הגשר בשניים: העדר צריך להיות צפוף', 1); }, caravan(e, A) { A.snd('bell'); pop(A, 'השיירה שלכם חוצה את הצומת: חכו'); }, passed(e, A) { pop(A, 'השיירה עברה'); }, gate(e, A, D, S, X) { A.snd('fanfare'); pop(A, `${e.n} טלאים בשער הצאן`); } },
+  on: { bolt(e, A) { A.snd('thud'); A.buzz(40); pop(A, 'מהר מדי: העדר התפזר. הכלב מחזיר את הטלה', 1); }, grain(e, A) { pop(A, 'הטלאים אוכלים מן השדה: הכלב — לצד הזה', 1); }, jam(e, A) { pop(A, 'על הגשר בשניים: העדר צריך להיות צפוף', 1); }, caravan(e, A) { A.snd('bell'); pop(A, 'השיירה שלכם חוצה את הצומת: חכו'); }, passed(e, A) { pop(A, 'השיירה עברה'); }, gate(e, A, D, S, X) { A.snd('fanfare'); pop(A, `${e.n} טלאים בשער הצאן`); } },
   hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה: שמאל למעלה — הכלב לצד הזה' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין גורר שמאלה: דוחפים. לאט = כולם יחד'; },
   draw(A, D, S) {
     const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;

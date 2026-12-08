@@ -49,7 +49,7 @@ export function itemsOf(kind, date) {
 /** the next appointment from the date: the first day within 60 whose kind differs and is not chol/erev */
 export function nextOf(date) {
   const t0 = T(date), k0 = kindOf(t0);
-  for (let i = 1; i <= 60; i++) { const t = t0 + i * DAY, k = kindOf(t); if (k !== 'chol' && k !== 'erev' && k !== 'shabbat' && k !== k0) { const I = dayInfo(new Date(t)); return { kind: k, days: i, he: k === 'rc' ? `ראש חודש ${I.hebrew.monthHe}` : DAYS[k].he }; } }
+  for (let i = 1; i <= 60; i++) { const t = t0 + i * DAY, k = kindOf(t); if (k !== 'chol' && k !== 'erev' && k !== 'shabbat' && k !== k0) { const I = dayInfo(new Date(t + (dayInfo(new Date(t)).hebrew.day === 30 ? DAY : 0))); return { kind: k, days: i, he: k === 'rc' ? `ראש חודש ${I.hebrew.monthHe}` : DAYS[k].he }; } }
   return null;
 }
 /** the board's two lines: "היום: …" and, small, the Hebrew date and the next appointment */

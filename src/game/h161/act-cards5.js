@@ -1,0 +1,185 @@
+/* ── build 161 ── h161/act-cards5.js — the four cards of rank 5 in the world (rules and sources: m-cards5.js). The law big on top.
+ *  · נזיר (the Nazirites' chamber, BOOK.sB5.card5.nezirim): drag the three animals and the basket onto their shelves (C: two lambs →
+ *    one back); three confirm touches; THE SHAVE on the head seen from above: one long pass across, then three passes following the
+ *    curve (right, left, back); drag the hair UNDER THE CAULDRON; the waving: four swipes (out, in, up, down).
+ *  · מצורע (Nikanor's gate): rich / poor by what he brought; two wavings; THE LENS: the leper FACES the child — his right ear, thumb and
+ *    toe are on the child's LEFT; dip and sprinkle seven times toward the Holy of Holies (swipe up = west); the oil on the same three;
+ *    the rest on his head.
+ *  · בכור ומעשר: what is it (a red stripe = maaser; an Israelite handing the rope = bechor; C a blemish = out, to the priest); walk to a
+ *    wall with a yesod (the SE corner has none) and give ONE gift low; who eats.
+ *  · צירופים: drag each thing to its shelf (or back to him), tap the shelves in the source's order, one key touch each. */
+import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
+import { stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
+
+const K5 = S5.card5;
+const pop = (A, s, bad) => A.pop(A.W / 2, 164, s, bad ? '#FFC0A0' : undefined);
+/** a row of drop targets across the bottom half; returns [{x, y, w, h, v}] */
+const shelves = (A, list) => { const w = Math.min(150, (A.W - 80) / list.length - 12); return list.map((v, i) => ({ x: A.W / 2 + (i - (list.length - 1) / 2) * (w + 12) - w / 2, y: A.H - 190, w, h: 70, v })); };
+const inR = (f, r) => f.x >= r.x && f.x <= r.x + r.w && f.y >= r.y && f.y <= r.y + r.h;
+const trayPos = (A, n) => Array.from({ length: n }, (_, i) => ({ x: A.W / 2 + (i - (n - 1) / 2) * 92, y: 150 }));
+function drawShelves(A, R, names, fill) { R.forEach((r) => { A.rr(r.x, r.y, r.w, r.h, 14, 'rgba(240,232,212,.92)', '#8A6A3A', 3); A.text(names[r.v] || r.v, r.x + r.w / 2, r.y + 16, { px: 14, c: '#3A2A10', stroke: false }); if (fill && fill[r.v]) A.text(fill[r.v], r.x + r.w / 2, r.y + 46, { px: 22, stroke: false }); }); }
+const swipeDir = (f) => { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 40) return null; return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'out' : 'in') : (dy < 0 ? 'up' : 'down'); };
+
+/* ───────── נזיר ───────── */
+const NZ_IC = { kivsa: '🐑♀', keves: '🐑', ayil: '🐏', sal: '🧺', 'ayil*': '🐏' };
+const NZ_NM = { chatat: 'חטאת', olah: 'עולה', shelamim: 'שלמים', sal: 'סל המצות', back: '↩ לבעלים' };
+export const NAZIR_ACT = stationAct({
+  k: 'nazir', walk: 'כרטיס נזיר · בלשכת הנזירים',
+  stand: { x: K5.nezirim.pot.x + 2, z: K5.nezirim.pot.z + 2 }, quiet: { x0: 105, x1: 135, z0: 35, z1: 60 },
+  law: 'כבשה לחטאת, כבש לעולה, איל לשלמים — והשער תחת הדוד',
+  model: (lv, n) => makeNazir({ lv, n }),
+  place: () => ({ x: K5.nezirim.pot.x, y: FL + 1.5, z: K5.nezirim.pot.z }),
+  cam: () => K5.cam.nazir,
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(K5.nezirim.pot.x + 1.2, FL, K5.nezirim.pot.z + 1); S.pot = A.cyl(0.8, 0.9, A.mat('#5A4A3A'), A.G, 12); S.pot.position.set(K5.nezirim.pot.x, FL + 0.9, K5.nezirim.pot.z); S.fire = A.cyl(0.6, 0.3, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.7 }), A.G, 8); S.fire.position.set(K5.nezirim.pot.x, FL + 0.15, K5.nezirim.pot.z); },
+  frame(dt, A, D, S) { S.fire.scale.set(1, 1 + (S.flare || 0) * 2, 1); S.flare = Math.max(0, (S.flare || 0) - dt * 0.6); },
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'sort') { const T = trayPos(A, D.items.length); for (let j = 0; j < T.length; j++) if (!D.placed.includes(j) && Math.hypot(f.x - T[j].x, f.y - T[j].y) < 40) { f.data = { j }; return 'item'; } return null; }
+    if (D.phase === 'shave') { f.data = { pts: [{ x: f.x, y: f.y }] }; return 'razor'; }
+    if (D.phase === 'fire') { const h = head(A); if (Math.hypot(f.x - h.x, f.y - h.y) < h.r) return 'hair'; return null; }
+    if (D.phase === 'wave') return 'wave';
+    return null;
+  },
+  move(f) { if (f.role === 'razor') f.data.pts.push({ x: f.x, y: f.y }); },
+  up(f, A, D, S) {
+    if (f.role === 'item') { const R = shelves(A, ['chatat', 'olah', 'shelamim', 'sal', 'back']); const r = R.find((q) => inR(f, q)); if (!r) return; const q = D.sort(f.data.j, r.v); A.snd(q === 'ok' ? 'pop' : 'thud'); }
+    if (f.role === 'razor') { const z = zoneOf(A, D, f), s = straightOf(A, f.data.pts, z); if (!z) return; const r = D.pass(z, s); if (r === 'first') pop(A, 'קודם מעבר אחד ארוך על כל הראש', 1); if (r === 'tuft') { A.buzz(20); pop(A, 'נשארה ציצת שיער: עוד מעבר לאורך הקימור', 1); } if (r === 'ok') A.snd('ui'); }
+    if (f.role === 'hair') { const p = potScr(A); const r = D.hairTo(Math.hypot(f.x - p.x, f.y - p.y) < 70 ? 'fire' : 'azara'); A.snd(r === 'ok' ? 'chime' : 'thud'); }
+    if (f.role === 'wave') { const d = swipeDir(f); if (!d) return; const r = D.wave(d); A.snd(r === 'wrong' ? 'thud' : 'ui'); }
+  },
+  on: {
+    swap(e, A) { pop(A, 'שני כבשים ואין איל: כבש אחד חוזר, והבעלים מביא איל'); }, twoLambs(e, A) { pop(A, 'שני כבשים? חסר האיל לשלמים', 1); }, shelf(e, A) { pop(A, 'לא המדף הזה', 1); A.buzz(25); }, keep(e, A) { pop(A, 'זה שייך לקרבן', 1); },
+    stop(e, A) { pop(A, { chatat: 'החטאת: על הקרנות, למעלה', olah: 'העולה: למטה', shelamim: 'השלמים: בכל העזרה' }[e.what], 1); A.buzz(30); }, done1(e, A) { A.snd('chime'); },
+    clean(e, A) { A.buzz(8); }, flare(e, A, D, S, X) { S.flare = 1; A.snd('starPop'); try { X.sparks(K5.nezirim.pot.x, FL + 1, K5.nezirim.pot.z, 30); } catch (er) { /* */ } pop(A, 'השער תחת הדוד: האש מתלקחת'); }, notThere(e, A) { pop(A, 'את השער משלחים תחת הדוד', 1); },
+    again(e, A) { pop(A, 'מוליך ומביא, מעלה ומוריד — מן ההתחלה', 1); }, wine(e, A) { A.snd('fanfare'); pop(A, 'ואחר ישתה הנזיר יין'); },
+  },
+  snapAt: ['confirm', 'hair'],
+  hint(D) { return { sort: D.wrongSet() ? 'גררו כל אחד למדף שלו (משהו חסר ומשהו עודף?)' : 'גררו כל אחד למדף שלו', confirm: `אשרו נגיעה אחת: ${NZ_NM[D.confNow() && D.confNow()[0]] || ''} — היכן?`, shave: D.zones.long ? 'שלושה מעברים מדויקים לאורך קימור הראש: ימין, שמאל, אחור' : 'מעבר אחד ארוך על כל הראש', fire: 'אספו את השער בכף וגררו אותו תחת הדוד', wave: D.lv === 1 ? 'הניפו: ⟶ מוליך, ⟵ מביא, ⇡ מעלה, ⇣ מוריד' : 'התנופה: ארבע תנועות' }[D.phase] || ''; },
+  draw(A, D, S) {
+    S.bt = [];
+    if (D.phase === 'sort') { drawShelves(A, shelves(A, ['chatat', 'olah', 'shelamim', 'sal', 'back']), NZ_NM, Object.fromEntries(D.placed.map((j) => [D.items[j] === 'kivsa' ? 'chatat' : D.items[j] === 'keves' ? 'olah' : D.items[j] === 'sal' ? 'sal' : 'shelamim', NZ_IC[D.items[j]]]))); const f = A.has('item'); trayPos(A, D.items.length).forEach((p, j) => { if (D.placed.includes(j)) return; const q = f && f.data && f.data.j === j ? f : p; A.disc(q.x, q.y, 34, 'rgba(250,245,235,.95)', '#8A6A3A', 3); A.text(NZ_IC[D.items[j]], q.x, q.y, { px: 22, stroke: false }); }); }
+    if (D.phase === 'confirm') { const L = A.left(), R = A.right(); S.bt = [{ ...bigBtn(A, R.x, R.y, '⬆', 'למעלה, על הקרנות'), go: () => D.confirm('up') }, { ...bigBtn(A, L.x, L.y, '⬇', 'למטה'), go: () => D.confirm('down') }, { ...bigBtn(A, A.W / 2, A.H - 100, '🏛', 'בכל העזרה', true, 38), go: () => D.confirm('azara') }]; A.text(`${NZ_NM[D.confNow() && D.confNow()[0]] || ''}`, A.W / 2, 170, { px: 24 }); }
+    if (D.phase === 'shave' || D.phase === 'fire') {
+      const h = head(A); A.disc(h.x, h.y, h.r, 'rgba(232,200,160,.95)', '#8A6A3A', 3);
+      const Z = D.zones; const hair = (cx, cy, on) => { if (!on) for (let i = 0; i < 6; i++) A.disc(cx + Math.cos(i) * 14, cy + Math.sin(i * 2) * 10, 7, 'rgba(90,60,30,.9)'); };
+      hair(h.x, h.y - h.r * 0.4, Z.long); hair(h.x + h.r * 0.6, h.y, Z.right); hair(h.x - h.r * 0.6, h.y, Z.left); hair(h.x, h.y + h.r * 0.55, Z.back);
+      const f = A.has('razor'); if (f) for (let i = 1; i < f.data.pts.length; i++) A.seg(f.data.pts[i - 1], f.data.pts[i], 'rgba(255,255,255,.6)', 4);
+      if (D.phase === 'fire') { const p = potScr(A), g = A.has('hair'); A.disc(p.x, p.y, 60, 'rgba(90,70,50,.85)', '#FF8A30', 4); A.text('🔥 הדוד', p.x, p.y, { px: 16 }); A.text('🧶', g ? g.x : h.x, g ? g.y : h.y, { px: 30, stroke: false }); }
+    }
+    if (D.phase === 'wave') { A.text('🍖 🍞 🫓', A.W / 2, A.H / 2, { px: 34, stroke: false }); A.text(['⟶', '⟵', '⇡', '⇣'].slice(0, D.waves.length).join(' ') || '·', A.W / 2, A.H / 2 + 60, { px: 24 }); }
+  },
+});
+function head(A) { return { x: A.W / 2 - 60, y: A.H / 2 + 10, r: Math.min(110, A.H / 4) }; }
+function potScr(A) { return { x: A.W - 170, y: A.H / 2 + 40 }; }
+function zoneOf(A, D, f) {
+  const h = head(A), dx = f.x - f.x0;
+  if (!D.zones.long) return Math.abs(dx) > h.r * 1.2 ? 'long' : null;
+  const sx = f.x0 - h.x, sy = f.y0 - h.y;
+  if (sy > h.r * 0.25) return 'back';
+  return sx > 0 ? 'right' : 'left';
+}
+function straightOf(A, pts, z) {
+  const h = head(A); if (!z || pts.length < 3) return 0;
+  if (z === 'long') { const ys = pts.map((p) => p.y), m = ys.reduce((a, b) => a + b, 0) / ys.length; const d = ys.reduce((a, y) => a + Math.abs(y - m), 0) / ys.length; return Math.max(0, 1 - d / 40); }
+  const d = pts.reduce((a, p) => a + Math.abs(Math.hypot(p.x - h.x, p.y - h.y) - h.r * 0.75), 0) / pts.length;   // (following the curve: the head's own arc)
+  return Math.max(0, 1 - d / (h.r * 0.4));
+}
+
+/* ───────── מצורע ───────── */
+const LP = (A) => { const cx = A.W / 2, cy = A.H / 2 + 10, s = Math.min(1, (A.H - 200) / 360); return { cx, cy, s, ear: { L: { x: cx + 46 * s, y: cy - 130 * s }, R: { x: cx - 46 * s, y: cy - 130 * s } }, thumb: { L: { x: cx + 92 * s, y: cy + 20 * s }, R: { x: cx - 92 * s, y: cy + 20 * s } }, toe: { L: { x: cx + 30 * s, y: cy + 160 * s }, R: { x: cx - 30 * s, y: cy + 160 * s } }, head: { x: cx, y: cy - 150 * s } }; };   // (he FACES the child: his right is on the child's left)
+export const METZORA_ACT = stationAct({
+  k: 'metzora', walk: 'כרטיס מצורע · בשער ניקנור, היום השמיני',
+  stand: { x: K5.nikanor.x - 3, z: K5.nikanor.z + 3 }, quiet: { x0: -20, x1: 30, z0: -55, z1: 12 },
+  law: 'תנוך אוזן ימנית, בוהן יד ימנית, בוהן רגל ימנית',
+  model: (lv, n) => makeMetzora({ lv, n }),
+  place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
+  cam: () => K5.cam.gate,
+  build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; },
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'wave') return 'wave';
+    if (D.phase === 'blood' || D.phase === 'oil') { const P = LP(A); for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) if (Math.hypot(f.x - P[part][sd].x, f.y - P[part][sd].y) < 30) { const r = D.touch(part, sd); A.snd(r === 'ok' ? 'chime' : 'thud'); return null; } return null; }
+    if (D.phase === 'sprinkle') return 'drop';
+    if (D.phase === 'head') { const P = LP(A); if (Math.hypot(f.x - P.head.x, f.y - P.head.y) < 50) D.headOil(); return null; }
+    return null;
+  },
+  up(f, A, D) { if (f.role === 'wave') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 50) { D.wave(); A.snd('ui'); } } if (f.role === 'drop') { const d = swipeDir(f); if (!d) return; const r = D.sprinkle(d === 'up' ? 'west' : d); A.snd(r === 'ok' ? 'pop' : 'thud'); } },
+  on: { look(e, A) { pop(A, 'הסתכלו שוב במה שהביא', 1); A.buzz(25); }, lens(e, A) { pop(A, 'הוא עומד מולכם: ימינו — משמאלכם'); }, leftSide(e, A) { pop(A, 'זה צד שמאל שלו. הוא עומד מולכם', 1); A.buzz(40); }, order(e, A) { pop(A, 'אוזן, יד, רגל — לפי הסדר', 1); }, palm(e, A) { pop(A, 'השמן מן הלוג לכף השמאלית. טבלו והזו שבע פעמים כלפי קודש הקדשים'); }, dipFirst(e, A) { pop(A, 'קודם טבלו את האצבע בשמן', 1); }, west(e, A) { pop(A, 'כלפי קודש הקדשים: מערבה (למעלה)', 1); }, drop(e, A) { A.buzz(8); }, oilOn(e, A) { pop(A, 'עכשיו השמן — על אותן שלוש נקודות, על מקום הדם'); }, head(e, A) { pop(A, 'הנותר בכף — על ראשו'); }, pure(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(K5.nikanor.x, FL + 3, K5.nikanor.z, 24); } catch (er) { /* */ } pop(A, 'טהור: נכנס לעזרה'); } },
+  snapAt: ['lens', 'palm', 'oilOn'],
+  hint(D) { return { id: 'עשיר או עני? לפי מה שהביא', wave: 'האשם והלוג: הניפו (החליקו) פעמיים', blood: 'הדם: אוזן, בוהן יד, בוהן רגל — הימניות שלו', sprinkle: D.dipped ? 'הזו כלפי קודש הקדשים (החליקו למעלה)' : 'טבלו (הקישו על הכף)', oil: 'השמן: אוזן, יד, רגל — על מקום הדם', head: 'הקישו על ראשו' }[D.phase] || ''; },
+  draw(A, D, S) {
+    S.bt = [];
+    if (D.phase === 'id') { panel(A, A.W / 2 - 160, 130, 320, 90, 'הביא'); A.text(D.rich ? '🐑 🐑 🐑 · 🫙 לוג שמן' : '🐑 · 🕊 🕊 · 🫙 לוג שמן', A.W / 2, 180, { px: 22 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '💰', 'עשיר'), go: () => D.say('rich') }, { ...bigBtn(A, A.left().x, A.left().y, '🤲', 'עני'), go: () => D.say('poor') }]; }
+    if (D.phase === 'wave') A.text(`🐑 🫙  ⇡⇣  ${D.waves}/2`, A.W / 2, A.H / 2, { px: 28 });
+    if (['blood', 'sprinkle', 'oil', 'head'].includes(D.phase)) {
+      const P = LP(A), s = P.s;
+      A.disc(P.head.x, P.head.y, 40 * s, 'rgba(232,200,160,.95)', '#8A6A3A', 3); A.rr(P.cx - 60 * s, P.cy - 100 * s, 120 * s, 220 * s, 30 * s, 'rgba(240,236,224,.9)', '#B0A080', 2);
+      for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], done = sd === 'R' && (D.blood.includes(part) || D.oil.includes(part)); A.disc(q.x, q.y, 16, done ? (D.oil.includes(part) ? 'rgba(220,190,80,.95)' : 'rgba(160,20,30,.9)') : 'rgba(232,200,160,.9)', '#8A6A3A', 2); }
+      if (D.lv === 1 && (D.phase === 'blood' || D.phase === 'oil')) A.text('ימינו ⟵', P.cx - 120 * s, P.cy - 160 * s, { px: 13 });
+      if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', D.dipped ? 'טבול' : 'טבלו', !D.dipped), go: () => { if (D.dip() === 'ok') A.snd('pop'); } }]; A.text(`${'💧'.repeat(D.sprinkles)}${'·'.repeat(7 - D.sprinkles)}`, A.W / 2, 120, { px: 20 }); A.text('⇡ קודש הקדשים', A.W - 140, 150, { px: 14 }); }
+    }
+  },
+});
+
+/* ───────── בכור ומעשר ───────── */
+const BC_IC = { bechor: '🐂 + 🧑‍🌾', maaser: '🐑 ▬', mum: '🐂 ✚' };
+const SIDE_NM = { n: 'צפון', w: 'מערב', s: 'דרום', se: 'קרן דרומית מזרחית' };
+const altarBox = (A) => { const s = Math.min(220, A.H - 260); return { x: A.W / 2 - s / 2, y: 140, s }; };
+const sideAt = (A, f) => { const b = altarBox(A), cx = b.x + b.s / 2, cy = b.y + b.s / 2, dx = f.x - cx, dy = f.y - cy; if (Math.max(Math.abs(dx), Math.abs(dy)) < b.s / 2 - 10 || Math.max(Math.abs(dx), Math.abs(dy)) > b.s / 2 + 60) return null; if (dx > b.s / 3 && dy > b.s / 3) return 'se'; if (Math.abs(dy) > Math.abs(dx)) return dy < 0 ? 'n' : 's'; return dx < 0 ? 'w' : 'e'; };
+export const BECHOR_ACT = stationAct({
+  k: 'bechor', walk: 'כרטיס בכור ומעשר · ליד המזבח',
+  stand: { x: K5.yesodSE.x + 2, z: K5.yesodSE.z + 2 }, quiet: { x0: -60, x1: -15, z0: -25, z1: 18 },
+  law: 'מתן אחת, ובלבד שיתן כנגד היסוד',
+  model: (lv, n) => makeBechor({ lv, n }),
+  place: () => ({ x: -38, y: K5.sovev, z: -3.5 }),
+  cam: (A, D) => (D.phase === 'id' ? K5.cam.gate : K5.cam.yesod),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K5.yesodSE.x, FL, K5.yesodSE.z); S.a = lambMesh(A); S.a.position.set(K5.nikanor.x - 3, FL, 2); },
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'blood') { const s = sideAt(A, f); if (s && s !== 'e') { D.moveTo(s); A.snd('ui'); } }
+    return null;
+  },
+  on: { look(e, A) { pop(A, e.h === 'mum' ? 'יש בו מום: אינו קרב' : 'הסתכלו שוב: פס אדום = מעשר. ישראל מוסר חבל לכהן = בכור', 1); A.buzz(25); }, blemish(e, A) { A.snd('chime'); pop(A, 'בכור בעל מום: הולך עם הכהן, נאכל במומו'); }, wall(e, A) { pop(A, 'מתן אחת, למטה — כנגד היסוד'); }, noYesod(e, A) { A.buzz(40); pop(A, 'כאן, בקרן דרומית מזרחית, אין יסוד', 1); }, gift(e, A, D, S, X) { A.snd('chime'); try { X.sparks(K5.yesodW.x, FL + 1, K5.yesodW.z, 10); } catch (er) { /* */ } }, notHim(e, A) { pop(A, 'מי אוכל? בכור — לכהנים; מעשר — לבעלים', 1); }, feast(e, A) { A.snd('fanfare'); } },
+  hint(D) { return { id: 'מה הובא?', blood: D.at === 'se' ? 'אתם בקרן דרומית מזרחית. לכו אל קיר שיש תחתיו יסוד (הקישו על צד)' : `אתם ב${SIDE_NM[D.at] || ''}: מתן אחת למטה`, eat: 'מי אוכל?' }[D.phase] || ''; },
+  draw(A, D, S) {
+    const L = A.left(), R = A.right(); S.bt = [];
+    if (D.phase === 'id') { panel(A, A.W / 2 - 150, 140, 300, 90, `${D.hi + 1}/${D.herd.length}`); A.text(BC_IC[D.now()], A.W / 2, 194, { px: 28 }); S.bt = [{ ...bigBtn(A, R.x, R.y, '🐂', 'בכור'), go: () => D.say('bechor') }, { ...bigBtn(A, L.x, L.y, '🔟', 'מעשר'), go: () => D.say('maaser') }]; if (D.lv === 3) S.bt.push({ ...bigBtn(A, A.W / 2, A.H - 80, '↩', 'לכהן במומו', true, 36), go: () => D.say('out') }); }
+    if (D.phase === 'blood') {
+      const b = altarBox(A); A.rr(b.x, b.y, b.s, b.s, 10, 'rgba(180,170,150,.7)', '#E9C46A', 3);
+      A.rr(b.x - 14, b.y - 14, b.s + 28, b.s * 0.0 + 14, 4, 'rgba(120,100,80,.85)'); A.rr(b.x - 14, b.y - 14, 14, b.s + 28, 4, 'rgba(120,100,80,.85)'); A.rr(b.x - 14, b.y + b.s, b.s * 0.7, 14, 4, 'rgba(120,100,80,.85)');   // (the yesod: north, west, and the west part of the south; none at the SE)
+      A.text('יסוד', b.x - 30, b.y + b.s / 2, { px: 12 }); A.text('צפון', b.x + b.s / 2, b.y - 34, { px: 12 });
+      const at = { n: { x: b.x + b.s / 2, y: b.y - 40 }, w: { x: b.x - 44, y: b.y + b.s / 2 }, s: { x: b.x + b.s * 0.35, y: b.y + b.s + 40 }, se: { x: b.x + b.s + 30, y: b.y + b.s + 30 } }[D.at] || { x: 0, y: 0 };
+      A.text('🧍', at.x, at.y, { px: 30, stroke: false });
+      S.bt = [{ ...bigBtn(A, R.x, R.y, '🩸', 'מתן אחת'), go: () => { const r = D.give(); A.snd(r === 'ok' ? 'chime' : 'thud'); } }];
+    }
+    if (D.phase === 'eat') S.bt = [{ ...bigBtn(A, R.x, R.y, '👨‍🦲', 'הכהנים'), go: () => D.eatBy('kohen') }, { ...bigBtn(A, L.x, L.y, '👪', 'הבעלים'), go: () => D.eatBy('owner') }];
+  },
+});
+
+/* ───────── צירופים ───────── */
+const TZ_IC = { keves: '🐑', tor: '🕊', seira: '🐐', ayil: '🐏', log2: '🫙' };
+const TZ_NM = { asham: 'אשם', chatat: 'חטאת', olah: 'עולה', back: '↩ לבעלים' };
+export const TZERUF_ACT = stationAct({
+  k: 'tzeruf', walk: 'כרטיס צירופים · שולחן הסדר',
+  stand: { x: K5.nikanor.x - 3, z: K5.nikanor.z + 4 }, quiet: { x0: -20, x1: 10, z0: -12, z1: 12 },
+  law: 'חטאת קודמת לעולה',
+  model: (lv, n) => makeTzeruf({ lv, n }),
+  place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
+  cam: () => K5.cam.gate,
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'sort') { const T = trayPos(A, D.items.length); for (let j = 0; j < T.length; j++) if (!D.placed[j] && !D.back.includes(j) && Math.hypot(f.x - T[j].x, f.y - T[j].y) < 40) { f.data = { j }; return 'item'; } return null; }
+    if (D.phase === 'order') { const R = shelves(A, ['asham', 'chatat', 'olah'].filter((s) => D.shelves().includes(s))); const r = R.find((q) => inR(f, q)); if (r) { const q = D.next(r.v); A.snd(q === 'ok' ? 'pop' : 'thud'); } return null; }
+    return null;
+  },
+  up(f, A, D) { if (f.role !== 'item') return; const R = shelves(A, [...['asham', 'chatat', 'olah'].filter((s) => D.C.as.includes(s)), 'back']); const r = R.find((q) => inR(f, q)); if (!r) return; const q = D.sort(f.data.j, r.v); A.snd(q === 'ok' ? 'pop' : 'thud'); },
+  on: { keep(e, A) { pop(A, 'זה שייך לקרבנות שלו', 1); }, shelf(e, A) { pop(A, 'לא המדף הזה', 1); A.buzz(25); }, returned(e, A) { pop(A, 'זה לא מן הקרבנות: חוזר לבעלים'); }, before(e, A) { pop(A, `קודם: ${TZ_NM[e.want]}`, 1); A.buzz(30); }, act(e, A) { pop(A, 'עכשיו נגיעה אחת לכל קרבן, לפי הסדר'); }, stop(e, A) { pop(A, 'חטאת — למעלה; עולה ואשם — למטה', 1); }, did(e, A) { A.snd('chime'); }, reader(e, A) { A.snd('fanfare'); } },
+  hint(D) { return { sort: `${D.C.who}: גררו כל דבר למדף שלו${D.lv === 3 ? ' (ומה שאינו קרבן — לבעלים)' : ''}`, order: 'הקישו על המדפים לפי הסדר שבמקור', act: `${TZ_NM[D.actNow()] || ''}: היכן?` }[D.phase] || ''; },
+  draw(A, D, S) {
+    S.bt = []; A.text(`${D.C.who} · ${D.lv === 1 ? D.C.src : ''}`, A.W / 2, 104, { px: 15 });
+    if (D.phase === 'sort') { const R = shelves(A, [...['asham', 'chatat', 'olah'].filter((s) => D.C.as.includes(s)), 'back']); const fill = {}; for (const [j, s] of Object.entries(D.placed)) fill[s] = (fill[s] || '') + TZ_IC[D.items[j].it]; drawShelves(A, R, TZ_NM, fill); const f = A.has('item'); trayPos(A, D.items.length).forEach((p, j) => { if (D.placed[j] || D.back.includes(j)) return; const q = f && f.data && f.data.j === j ? f : p; A.disc(q.x, q.y, 34, 'rgba(250,245,235,.95)', '#8A6A3A', 3); A.text(TZ_IC[D.items[j].it], q.x, q.y, { px: 24, stroke: false }); }); }
+    if (D.phase === 'order') { const R = shelves(A, ['asham', 'chatat', 'olah'].filter((s) => D.shelves().includes(s))); drawShelves(A, R, TZ_NM); A.text(D.row.map((s) => TZ_NM[s]).join(' ← ') || '…', A.W / 2, 170, { px: 22 }); }
+    if (D.phase === 'act') { A.text(`${TZ_NM[D.actNow()] || ''}`, A.W / 2, 170, { px: 28 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '⬆', 'למעלה'), go: () => D.act('up') }, { ...bigBtn(A, A.left().x, A.left().y, '⬇', 'למטה'), go: () => D.act('down') }]; }
+  },
+});
+export { CASES };

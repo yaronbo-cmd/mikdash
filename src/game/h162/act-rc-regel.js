@@ -195,11 +195,12 @@ export const REGEL_ACT = stationAct({
     const torn = pv && (pv.chulin < 0 || pv.maaser < 0), hungry = pv ? pv.plates : null;
     /* the family at its table: each eater holds a plate; an empty one is held out, a full one is hugged and the eater sways happily */
     for (let e = 0; e < F.eaters; e++) {
-      const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 74 + Math.floor(e / 4) * 62, full = e < v.plates, old = e === F.eaters - 1, kid = e > 1 && !old;
+      const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 50 + Math.floor(e / 4) * 56, full = e < v.plates, old = e === F.eaters - 1, kid = e > 1 && !old;
       const willEmpty = hungry != null && e >= hungry;
-      person(A, x, y + 28, kid ? 0.55 : 0.7, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#C08A50'][e % 4], hat: false, age: old ? 'old' : null, arms: full ? 'down' : { x, y: y + (kid ? -2 : -6) }, bob: full, ph: e });
-      if (willEmpty) A.disc(x, y - 4, 22, 'rgba(255,230,140,.28)');
-      A.disc(x, y - 4, 12, full ? '#C8904A' : 'rgba(250,250,250,.9)', '#8A6A3A', 2); if (full) A.disc(x - 2, y - 7, 5, '#8A4A2A');
+      const py = full ? y + 24 : y + 18;   /* (the plate in front of the chest; an empty one held up and out) */
+      person(A, x, y + 42, kid ? 0.6 : 0.75, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#C08A50'][e % 4], hat: false, age: old ? 'old' : null, arms: { x, y: py + 2 }, bob: full, ph: e });
+      if (willEmpty) A.disc(x, py, 20, 'rgba(255,230,140,.3)');
+      A.disc(x, py, 11, full ? '#C8904A' : 'rgba(250,250,250,.95)', '#8A6A3A', 2); if (full) A.disc(x - 2, py - 3, 5, '#8A4A2A');
     }
     if (torn) A.disc(D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, 50, 'rgba(255,90,60,.25)');
     purse(A, D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, A.W / 2 + 46, 230, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });

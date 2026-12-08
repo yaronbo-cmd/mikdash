@@ -11,7 +11,7 @@
  *  · ה חלוקת הלחם: the gold table, the two groups north and south; take two loaves (tap the table), carry them (drag: fast or sharp =
  *    the top loaf slides; the other thumb on top steadies), let go in the hands of a group. Then the keys and the blessing. */
 import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
-import { phrase, chant, person, hands } from './voice162.js';
+import { phrase, chant, person, hands as reachOut } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
 import { PEREK_NAME } from './cal162.js';
 
@@ -144,7 +144,7 @@ export const MUSAFS_ACT = stationAct({
     if (D.phase === 'lanes') for (const i of [0, 1]) {
       const L = D.lanes[i], x = i ? A.W * 0.75 : A.W * 0.25, y = A.H / 2 + 40, s = D.soon(i);
       A.rr(x - 120, y - 90, 240, 180, 22, 'rgba(25,18,40,.45)', D.waiting(i) ? '#FFD24A' : 'rgba(255,240,200,.25)', D.waiting(i) ? 5 : 2);
-      const up = L.done ? 0 : clamp(1 - (L.at - D.t) / 4.8, 0, 1), vy = y + 10 - 70 * up;   /* r1: the lift begins half a phrase earlier, so the eye sees the peak coming without sound */
+      const up = L.done ? 0 : clamp(1 - (L.at - D.t) / 4.8, 0, 1), vy = y + 36 - 92 * up;   /* r1: the lift begins half a phrase earlier, so the eye sees the peak coming without sound */
       person(A, x, y + 80, 1.7, { arms: { x, y: vy + 14 }, ph: i });
       if (L.k === 'dam') bazich(A, x, vy, 18, { blood: true }); else A.text('🦴', x, vy, { px: 26 + 10 * up });
       A.text(L.done ? '✓' : L.auto ? 'עוזר ההר' : '', x, y + 50, { px: L.done ? 28 : 14, c: '#CFF0C0' });
@@ -205,7 +205,7 @@ export const CHALUKA_ACT = stationAct({
       A.disc(p.x, p.y, p.r, 'rgba(250,245,235,.15)', BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)], 6);
       { /* r1: the group's people stand behind their place; those still owed bread hold their hands out over it, the served step back */
         const out = g.side === 'north' ? 1 : -1, n = Math.min(4, g.want), belt = BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)];
-        for (let h = 0; h < n; h++) { const px = p.x + out * (p.r + 16 + (h % 2) * 18), py = p.y - p.r * 0.5 + h * (p.r * 0.45) + 26; const want = h < hands; person(A, px + (want ? 0 : out * 10), py, 0.8, { belt, arms: want ? { x: px - out * 26, y: py - 26 } : 'down', bob: !want, ph: h }); if (want) hands(A, p.x + out * (p.r - 22), py - 26 - h * 2, 0.7, { from: { x: px - out * 6, y: py - 26 }, open: 0.6 + 0.4 * Math.sin(A.t * 3 + h) * 0.5 }); }
+        for (let h = 0; h < n; h++) { const px = p.x + out * (p.r + 16 + (h % 2) * 18), py = p.y - p.r * 0.5 + h * (p.r * 0.45) + 26; const want = h < hands; person(A, px + (want ? 0 : out * 10), py, 0.8, { belt, arms: want ? { x: px - out * 26, y: py - 26 } : 'down', bob: !want, ph: h }); if (want) reachOut(A, p.x + out * (p.r - 22), py - 26 - h * 2, 0.7, { from: { x: px - out * 6, y: py - 26 }, open: 0.6 + 0.4 * Math.sin(A.t * 3 + h) * 0.5 }); }
       }
       for (let j = 0; j < g.got; j++) loaf(A, p.x - 24 + (j % 3) * 24, p.y - 14 + Math.floor(j / 3) * 13, 22, 10);
     });

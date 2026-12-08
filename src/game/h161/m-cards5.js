@@ -8,7 +8,8 @@
  * ── מצורע (Leviticus 14:10–20; Negaim 14:7–10 ✓): THE EIGHTH DAY at Nikanor's gate: identify rich (three lambs and a log) / poor (a
  *    lamb, two birds and a log); the asham and the log WAVED; THE THREE POINTS in the lens — the RIGHT ear's lobe, the RIGHT thumb, the
  *    RIGHT big toe OF THE LEPER, who stands FACING the child (his right is on the child's left: the trap); THE OIL: from the log into the
- *    priest's left palm, SEVEN sprinklings toward the Holy of Holies, a dip for each; oil on the three points over the blood; the rest
+ *    priest's left palm, SEVEN sprinklings toward the Holy of Holies, a dip for each (Negaim 14:10 ✓ "על כל הזיה טבילה" — checked on Sefaria
+ *    in rule 67 r1; in play the dip and the sprinkle are ONE stroke from the palm upward); oil on the three points over the blood; the rest
  *    on his head. The chatat and the olah: עוזר ההר.
  * ── בכור ומעשר (Zevachim 5:8 ✓ "הבכור והמעשר... מתן אחת, ובלבד שיתן כנגד היסוד... ונאכלין בכל העיר לכל אדם... ליום ולילה"; the
  *    bechor to the priests; Bechorot 9:7 ✓ the tenth marked in red; Middot 3:1 ✓ no yesod under the SE horn): IDENTIFY (a red stripe =
@@ -58,7 +59,7 @@ export function makeNazir(o = {}) {
   };
   M.hairTo = (where) => { if (M.phase !== 'fire') return null; if (where !== 'fire') { M.shaveErr++; M.emit({ k: 'notThere' }); return 'wrong'; } M.hair = true; M.add(by(M.shaveErr, 1), 'shave'); M.phase = 'wave'; M.emit({ k: 'flare' }); return 'ok'; };
   const WAVE = ['out', 'in', 'up', 'down'];
-  M.wave = (dir) => { if (M.phase !== 'wave') return null; if (dir !== WAVE[M.waves.length]) { M.waveErr++; M.waves = []; M.emit({ k: 'again' }); return 'wrong'; } M.waves.push(dir); M.emit({ k: 'wave', n: M.waves.length }); if (M.waves.length === 4) { M.add(by(M.waveErr, 1), 'wave'); M.emit({ k: 'wine' }); return M.finish(); } return 'ok'; };
+  M.wave = (dir) => { if (M.phase !== 'wave') return null; if (dir !== WAVE[M.waves.length]) { M.waveErr++; M.emit({ k: 'again' });   /* (rule 67 r1 ChatGPT: a wrong swipe undoes only itself) */ return 'wrong'; } M.waves.push(dir); M.emit({ k: 'wave', n: M.waves.length }); if (M.waves.length === 4) { M.add(by(M.waveErr, 1), 'wave'); M.emit({ k: 'wine' }); return M.finish(); } return 'ok'; };
   return M;
 }
 
@@ -137,7 +138,7 @@ export function makeTzeruf(o = {}) {
   const items = C.items.map((it, j) => ({ it, as: C.as[j] }));
   if (lv === 3) items.push({ it: key === 'nazirTamei' ? 'ayil' : 'log2', as: null });   // (C: one thing too many: back to him)
   const M = base(o, { phase: 'sort', key, C, items, placed: {}, back: [], sortErr: 0, row: [], orderErr: 0, acts: 0, actErr: 0 });
-  M.max = o.scoreless ? 0 : 120;
+  M.max = o.scoreless ? 0 : 80;   // (rule 67 r1, Gemini: the order itself locks the card — no second confirm touch per offering)
   M.sort = (j, shelf) => {
     if (M.phase !== 'sort' || M.placed[j] || M.back.includes(j)) return null;
     const x = M.items[j]; if (!x) return null;
@@ -152,7 +153,7 @@ export function makeTzeruf(o = {}) {
     if (M.phase !== 'order') return null;
     if (shelf !== C.order[M.row.length]) { M.orderErr++; M.emit({ k: 'before', want: C.order[M.row.length] }); return 'wrong'; }
     M.row.push(shelf); M.emit({ k: 'click', shelf });
-    if (M.row.length === C.order.length) { M.add(by(M.orderErr, 0), 'order'); M.phase = 'act'; M.emit({ k: 'act' }); }
+    if (M.row.length === C.order.length) { M.add(by(M.orderErr, 0), 'order'); M.emit({ k: 'reader' }); return M.finish(); }
     return 'ok';
   };
   const WHERE = { chatat: 'up', olah: 'down', asham: 'down' };

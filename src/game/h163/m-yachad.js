@@ -138,29 +138,35 @@ export function makeMadaf(o = {}) {
 }
 
 /* ───────── ה. כנפי השער הגדול ───────── */
-export const KN = Object.freeze({ K: 1.25, FR: 0.6, APART: 0.12, SLAM: 0.95, MEET: 0.35 });
+/** the leaf's feel: the thumb sets the leaf's speed (VMAX at full push, reached with LAG), a released leaf stops within ~FR; a gap over
+ *  APART creaks; faster than SLAM at the wall slams (round 2: the speed follows the thumb — no runaway acceleration) */
+export const KN = Object.freeze({ VMAX: 0.6, LAG: 3, FR: 1.6, APART: 0.16, SLAM: 0.5, MEET: 0.35, LEAD: 0.07 });
 export function makeKnafayim(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0, friend = !!o.friend, st = styleOf(o.style);
   // the weights: A both light; B the same; C the partner's leaf lighter, yours heavier (each leaf its own feel)
   const W = lv === 3 ? [0.8, 1.35] : [1, 1];
-  const M = base(o, { phase: 'gate', friend, a: [0, 0], v: [0, 0], at: [null, null], slam: [false, false], creaks: 0, apart: false, t: 0, pauseAt: lv >= 2 ? [0.35, 0.7].map((p, i) => clamp(p + ((n + i) % 3 - 1) * 0.06, 0.2, 0.85)) : [], paused: -1, ptime: 0 });
+  const M = base(o, { phase: 'gate', friend, a: [0, 0], v: [0, 0], at: [null, null], slam: [false, false], creaks: 0, apart: false, t: 0, pauseAt: lv >= 2 ? [0.35, 0.7].map((p, i) => clamp(p + ((n + i) % 3 - 1) * 0.06, 0.2, 0.85)) : [], paused: -1, warned: -1, ptime: 0, p: [0, 0] });
   M.max = 40 + 40;
-  M.push = (i, s, dt) => { if (M.phase !== 'gate' || M.at[i] != null) return null; M.v[i] += (clamp(s, 0, 1) * KN.K * dt) / W[i]; return M.v[i]; };
+  M.push = (i, s) => { if (M.phase !== 'gate' || M.at[i] != null) return null; M.p[i] = Math.max(M.p[i], clamp(s, 0, 1)); return M.p[i]; };
   /** the helper's own rhythm (side 1 when no friend): steady pushes, and at B–C two short rests where the leaf stops — match him */
   M.helper = (dt) => {
     if (friend || M.at[1] != null) return;
     const a = M.a[1];
+    const wi = M.pauseAt.findIndex((p, j) => j > M.warned && a >= p - KN.LEAD);
+    if (wi >= 0) { M.warned = wi; M.emit({ k: 'rest', i: wi }); }   // (he says it a moment before he stops)
     const pi = M.pauseAt.findIndex((p, j) => j > M.paused && a >= p);
-    if (pi >= 0) { M.paused = pi; M.ptime = 1.1 * (st.P / 2.6); M.emit({ k: 'rest', i: pi }); }
+    if (pi >= 0) { M.paused = pi; M.ptime = 1.1 * (st.P / 2.6); }
     if (M.ptime > 0) { M.ptime -= dt; return; }
-    M.push(1, st.push, dt);
+    M.push(1, st.push);
   };
   M.time = (dt) => {
     if (M.phase !== 'gate') return;
     M.t += dt; M.helper(dt);
     for (let i = 0; i < 2; i++) {
       if (M.at[i] != null) continue;
-      M.a[i] += M.v[i] * dt; M.v[i] = Math.max(0, M.v[i] - KN.FR * dt);
+      if (M.p[i] > 0) M.v[i] += ((M.p[i] * KN.VMAX) / W[i] - M.v[i]) * Math.min(1, dt * KN.LAG); else M.v[i] = Math.max(0, M.v[i] - KN.FR * dt);
+      M.p[i] = 0;
+      M.a[i] += M.v[i] * dt;
       if (M.a[i] >= 1) { M.a[i] = 1; M.at[i] = M.t; M.slam[i] = M.v[i] > KN.SLAM; if (M.slam[i]) M.light = (M.light | 0) + 1; M.emit({ k: 'wall', i, slam: M.slam[i] }); M.v[i] = 0; }
     }
     const moving = M.v[0] > 0.02 || M.v[1] > 0.02, gap = Math.abs(M.a[0] - M.a[1]);
@@ -182,7 +188,7 @@ export function makeKnafayim(o = {}) {
 /* ───────── ד. מידע חלקי: חדשים לקטורת בשניים ───────── */
 export const SIGNS = Object.freeze(['🔵', '🟢', '🟠']);
 export const TODAY = Object.freeze(['deshen', 'maaracha', 'dam', 'nerot']);
-export const TODAY_IC = Object.freeze({ deshen: '⚱', maaracha: '🔥', dam: '🏺', nerot: '🕎' });
+export const TODAY_IC = Object.freeze({ deshen: '🪣', maaracha: '🔥', dam: '🏺', nerot: '🕎' });
 /** the three fixed questions (§ד nusach 2): what did you see (a station today), which order (places), which sign */
 export const ASK = Object.freeze({ saw: { ic: '👁', name: 'מה ראית?' }, order: { ic: '⋯', name: 'מה הסדר?' }, sign: { ic: '🔖', name: 'איזה סימן?' } });
 /** a puzzle for visit n at level lv: N kohanim in a circle, exactly one never won the ketoret; every other one is ruled out by a clue;
@@ -227,7 +233,8 @@ export function makeChelki(o = {}) {
     if (M.phase !== 'clues' || M.crossed.includes(i)) return null;
     if (i === M.a) { M.errs++; M.light = (M.light | 0) + 1; M.emit({ k: 'wrong', i }); return 'wrong'; }   // (the new one bounces back)
     M.crossed.push(i); M.emit({ k: 'cross', i });
-    if (M.crossed.length >= M.N - 1) { M.phase = 'lot'; M.add(by(M.errs, 1), 'cross'); M.emit({ k: 'one', i: M.a }); }
+    // (rule 67 r2, ChatGPT: one left = he is known for sure — no lot is cast where there is nobody to choose between)
+    if (M.crossed.length >= M.N - 1) { M.add(by(M.errs, 1), 'cross'); M.emit({ k: 'one', i: M.a }); M.add(M.shrugs <= 2 ? 40 : 20, 'asks'); M.emit({ k: 'won', i: M.a }); M.finish(); }
     return 'ok';
   };
   M.lot = () => { if (M.phase !== 'lot') return null; M.add(M.shrugs <= 2 ? 40 : 20, 'asks'); M.emit({ k: 'won', i: M.a }); M.finish(); return 'won'; };

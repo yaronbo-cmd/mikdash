@@ -58,10 +58,10 @@ test('madaf friend: the friend\'s thumb is the hand; a bundle\'s item skips the 
 
 test('knafayim: pushing with the helper\'s rhythm = one voice; pushing alone fast = creaks and a slam', () => {
   const D = makeKnafayim({ lv: 1, n: 0, style: 'diyuk' });
-  for (let i = 0; i < 2000 && !D.done; i++) { if (D.a[0] < D.a[1] + 0.02) D.push(0, 0.55, 0.02); D.time(0.02); }
+  for (let i = 0; i < 2000 && !D.done; i++) { if (D.a[0] < D.a[1] + 0.02) D.push(0, 0.55); D.time(0.02); }
   assert.ok(D.done); assert.ok(D.out().smooth, 'creaks ' + D.creaks);
   const E = makeKnafayim({ lv: 1, n: 0 });
-  for (let i = 0; i < 2000 && !E.done; i++) { E.push(0, 1, 0.02); E.time(0.02); }
+  for (let i = 0; i < 2000 && !E.done; i++) { E.push(0, 1); E.time(0.02); }
   assert.ok(E.done); assert.ok(E.creaks > 0); assert.ok(E.result().pts < D.result().pts);
 });
 
@@ -76,7 +76,7 @@ test('chelki: neither side alone can finish; asking + crossing out leaves the ne
   const D = makeChelki({ lv: 2, n: 2 });
   for (const c of D.theirs.slice()) D.ask(c.t === 'machta' ? 'saw' : c.t);
   for (let i = 0; i < D.N; i++) if (i !== D.a) D.cross(i);
-  assert.equal(D.phase, 'lot'); D.lot(); assert.ok(D.done); assert.equal(D.result().stars, 3);
+  assert.ok(D.done, 'one left = known, no lot'); assert.equal(D.result().stars, 3); assert.ok(D.events.some((e) => e.k === 'won' && e.i === D.a));
   const E = makeChelki({ lv: 1, n: 0 }); assert.equal(E.cross(E.a), 'wrong');
 });
 

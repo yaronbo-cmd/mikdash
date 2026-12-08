@@ -148,7 +148,7 @@ async function opening(X, M) {
   try { const r0 = SB.route[0], r1 = SB.route[1]; X.hero.setPos(r0[0] - 3, r0[1], Math.atan2(r1[0] - r0[0], r1[1] - r0[1])); } catch (e) { /* */ }
   { const s0 = M.shift(), R = ROLES[role] || { name: '' }, L = s0.link || {};
     const from = [L.etzim ? '🪵 עצים בדוקים' : '', L.tlaim ? '🐏 טלה בדוק' : '', L.kelim ? '🏺 הכלים בעמדות' : '', L.nesachim ? '🔖 הנסכים מוכנים' : '', L.begged ? '👘 בגד חדש' : '', L.caravan ? '🫏 עצי השיירה' : '', L.lechem ? '🍞 לחם הפנים על השולחן' : '', L.healed ? '🍷 יין טוב לכהנים' : '', L.locked ? '🔐 השערים ננעלו' : '', L.wells ? '⛲ הבורות מלאים' : '', L.flow ? '💧 האמה זורמת' : '', L.mended ? '🧵 הפרוכת תוקנה' : '', L.called ? '📢 הכרוז קרא' : '', L.roadsOk ? '🛣 הדרכים מתוקנות' : '', L.flock ? '🐑 טלאים בשער הצאן' : ''].filter(Boolean);
-    await card(`<b style="font-size:22px;color:#FFE9A0">${R.name}${s0.kind === 'short' ? ' · קצרה' : ''}</b><div style="margin-top:8px;font-size:30px;letter-spacing:6px">${s0.seq.map((k) => ICONS[k]).join(' ')}</div>${s0.helper.length ? `<div style="margin-top:6px;font-size:14px;opacity:.8">עוזר ההר: ${s0.helper.map((k) => ICONS[k]).join(' ')}</div>` : ''}${from.length ? `<div style="margin-top:6px;font-size:14px;color:#CFF0C0">מהלשכות אתמול: ${from.join(' · ')}</div>` : ''}`, [{ label: 'יוצאים לעבודה', v: 1, gold: true }]); }
+    await card(`<b style="font-size:22px;color:#FFE9A0">${R.name}${s0.kind === 'short' ? ' · קצרה' : ''}</b><div style="margin-top:8px;font-size:30px;letter-spacing:6px">${s0.seq.map((k) => (ICONS[k] || (ENV.icons && ENV.icons[k]) || '')).join(' ')}</div>${s0.helper.length ? `<div style="margin-top:6px;font-size:14px;opacity:.8">עוזר ההר: ${s0.helper.map((k) => (ICONS[k] || (ENV.icons && ENV.icons[k]) || '')).join(' ')}</div>` : ''}${from.length ? `<div style="margin-top:6px;font-size:14px;color:#CFF0C0">מהלשכות אתמול: ${from.join(' · ')}</div>` : ''}`, [{ label: 'יוצאים לעבודה', v: 1, gold: true }]); }   // ── b163 ── (wave 7 wraps this pack: its together station's icon via ENV.icons) ── /b163 ──
   X.save();
 }
 const ROLE_IC = { shomer: '🔥', torem: '⚱', molich: '☝', makriv: '🏺', segan: '🎺', madshen: '🕎', machtah: '📣', ketoret: '💨', erev: '🌇' };
@@ -403,7 +403,7 @@ export function makePack161(env = {}) {
       await beat(X, 600);
       const all = s ? s.seq.map((k) => (res[k] ? res[k].stars | 0 : 0)) : [];
       const stars = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length) : 3;
-      try { await X.perfectScreen(s ? s.seq.map((k) => `${ICONS[k]} ${'★'.repeat((res[k] && res[k].stars) | 0)}`).join('  ') : '', stars >= 3 ? 'משמרת מושלמת!' : 'המשמרת הושלמה'); } catch (e) { /* */ }
+      try { await X.perfectScreen(s ? s.seq.map((k) => `${(ICONS[k] || (ENV.icons && ENV.icons[k]) || '')} ${'★'.repeat((res[k] && res[k].stars) | 0)}`).join('  ') : '', stars >= 3 ? 'משמרת מושלמת!' : 'המשמרת הושלמה'); } catch (e) { /* */ }   // ── b163 ── (wave 7 wraps this pack: its together station's icon via ENV.icons) ── /b163 ──
       const sum = M.close();
       if (sum && sum.rankUp) { NT.off = false; night(); if (sum.rank >= 5) await rite161(X); else if (sum.rank >= 4) await rite(X); else if (sum.rank >= 3) await rite159(X); else await rite158(X); }
       const st = M.st;

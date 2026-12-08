@@ -27,14 +27,14 @@ function stationAct(spec) { const a = act161(spec); a.icon = ICONS[spec.k]; a.ti
 const partnerName = (X) => (friendOn(X) ? (yOf(X).friend && yOf(X).friend.nick) || 'החבר' : 'עוזר ההר');
 
 /* ───────── the meeting lane (shared by the shelf and the keys) ───────── */
-const lane = (A) => ({ x: A.W / 2, top: 150, bot: A.H - 70 });
+const lane = (A) => ({ x: A.W / 2, top: 186, bot: A.H - 66 });   // (below the hint bar ~113 and the pops ~164)
 const sOf = (A, y) => { const L = lane(A); return clamp((y - L.top) / (L.bot - L.top), 0, 1); };
 const yAt = (A, s) => { const L = lane(A); return L.top + s * (L.bot - L.top); };
 /** draw the lane: the partner's hand on the left of it, the child's thing on the right; a gold ring fills while they are together */
 function drawLane(A, D, ic, who, over) {
   const L = lane(A), H = D.hand, mine = D.mine;
   A.seg({ x: L.x, y: L.top }, { x: L.x, y: L.bot }, 'rgba(255,210,90,.45)', 3, [8, 8]);
-  A.text(who, L.x - 90, L.top - 22, { px: 14, c: '#CFF0C0' }); A.text('אתם', L.x + 90, L.top - 22, { px: 14, c: '#FFE9A0' });
+  A.text(who, L.x - 90, L.bot + 18, { px: 14, c: '#CFF0C0' }); A.text('אתם', L.x + 90, L.bot + 18, { px: 14, c: '#FFE9A0' });
   if (H) {
     const y = yAt(A, H.s), x = L.x - 40 - 120 * (1 - (H.out == null ? 1 : H.out));
     A.disc(x, y, 34, H.open ? 'rgba(160,230,140,.35)' : 'rgba(255,255,255,.08)', H.open ? '#9FD08A' : 'rgba(255,255,255,.3)', H.open ? 5 : 2);
@@ -98,15 +98,16 @@ export const MADAF_ACT = stationAct({
   frame(dt, A, D, S) {
     if (S.back) { S.back.t -= dt; if (S.back.t <= 0) { D.back(S.back.id); A.snd('ui'); S.back = null; } }
     if (D.phase === 'hand0') laneFrame(A, D);
+    if (D.hand) S.lastHand = D.hand.s; if (D.mine != null) S.lastMine = D.mine;
     D.time(dt);
-    S.overShown = D.over;
+    if (S.snap) { S.snap.t -= dt; if (S.snap.t <= 0) S.snap = null; }
   },
   on: {
     ready(e, A, D, S, X) { A.snd('chime'); A.pop(A.W / 2, 164, D.lv === 1 ? `על ה${SHELF[D.kind].name.replace('מדף ', 'מדף ')}: ${partnerName(X)} בא לקחת` : `עכשיו יד ליד: הושיטו ל${partnerName(X)}`); },
     given(e, A, D) { A.snd('chime'); A.pop(A.W / 2, 164, `הגיע בצרור של ${(D.given.from || {}).nick || 'חבר'} ${(D.given.from || {}).sym || ''}: עכשיו אתם מוסרים הלאה`); },
     spill(e, A) { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'גלש! מלא עד השפה ולא מעבר', '#FFC0A0'); },
     taken(e, A, D, S, X) { A.snd('pop'); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.3, p.z, 8); } catch (er) { /* */ } },
-    catch(e, A, D, S, X) { A.snd('starPop'); A.buzz([15, 20]); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.6, p.z, 14); } catch (er) { /* */ } A.pop(A.W / 2, 164, D.lv === 3 ? (e.side === 'take' ? 'קיבלתם מהקודם' : 'מסרתם לבא אחריכם') : 'יד ליד!'); },
+    catch(e, A, D, S, X) { S.snap = { t: 0.45, a: S.lastMine == null ? 0.5 : S.lastMine, b: S.lastHand == null ? 0.5 : S.lastHand }; A.snd('starPop'); A.buzz([15, 20]); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.6, p.z, 14); } catch (er) { /* */ } A.pop(A.W / 2, 164, D.lv === 3 ? (e.side === 'take' ? 'קיבלתם מהקודם' : 'מסרתם לבא אחריכם') : 'יד ליד!'); },
     miss(e, A, D, S, X) { A.snd('ui'); A.pop(A.W / 2, 164, `ה${friendOn(X) ? 'יד' : 'עוזר'} חוזרת ומושטת שוב — היכן שהיא`, '#FFE0B0'); },
     handed(e, A, D, S, X) { A.snd('fanfare'); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.8, p.z, 26); } catch (er) { /* */ } A.pop(A.W / 2, 164, `${SHELF[D.kind].give} עברו: ${SHELF[D.kind].from} → ${SHELF[D.kind].to}`); },
   },
@@ -119,10 +120,9 @@ export const MADAF_ACT = stationAct({
   },
   draw(A, D, S) {
     const ic = KIND_IC[D.kind];
-    A.text(`${ic} ${SHELF[D.kind].name}`, A.W / 2, 112, { px: 17, c: '#FFE9A0' });
     if (D.phase === 'prep' && D.prepKind === 'pick') {
       for (let i = 0; i < 6; i++) { const r = pileRect(A, i), L = D.pile[i]; A.rr(r.x, r.y, r.w, r.h, 14, L.on ? 'rgba(255,210,90,.3)' : L.aside ? 'rgba(60,40,30,.4)' : 'rgba(40,28,16,.8)', L.on ? '#FFD24A' : '#C9A43A', 3); A.text('🪵', r.x + r.w / 2, r.y + 34, { px: 32, stroke: false }); if (L.q !== 'good' && (D.lv < 3 || L.on || L.aside)) A.text(LOG_IC[L.q], r.x + r.w - 16, r.y + 16, { px: D.lv === 1 ? 20 : 14, stroke: false }); if (L.q !== 'good' && D.lv === 3 && !L.on && !L.aside) A.seg({ x: r.x + 14, y: r.y + 60 }, { x: r.x + 26, y: r.y + 66 }, L.q === 'worm' ? '#4A3A1A' : L.q === 'wet' ? '#7AA0C8' : '#6A3A5A', 3); }
-      const good = D.shelf.filter((i) => D.pile[i].q === 'good').length; A.text(`על המדף: ${'🪵'.repeat(good)}${'◯'.repeat(Math.max(0, 3 - good))}`, A.W / 2, A.H - 172, { px: 18 });
+      const good = D.shelf.filter((i) => D.pile[i].q === 'good').length; A.text(`${SHELF[D.kind].name}: ${'🪵'.repeat(good)}${'◯'.repeat(Math.max(0, 3 - good))}`, A.W / 2, A.H - 172, { px: 18 });
     }
     if (D.phase === 'prep' && D.prepKind === 'order') {
       const tray = trayOf(D.n); for (let i = 0; i < 6; i++) { const r = partRect(A, i, 6), p = tray[i], used = D.placed.includes(p); A.rr(r.x, r.y, r.w, r.h, 14, used ? 'rgba(60,50,40,.35)' : 'rgba(240,232,212,.92)', '#C9A43A', 3); if (!used) A.text(PART_NAME[p], r.x + r.w / 2, r.y + r.h / 2, { px: 13, c: '#3A2A10', stroke: false }); }
@@ -137,7 +137,8 @@ export const MADAF_ACT = stationAct({
       S.pour = bigBtn(A, A.right().x, A.right().y, D.kind === 'mizrak' ? '🏺' : '🔥', D.filling ? 'משחררים…' : 'החזיקו', !D.filling);
     }
     if (D.phase === 'shelf') { A.text(`${ic.repeat(Math.max(0, (D.prepKind === 'pick' ? 3 : D.prepKind === 'order' ? 2 : 1) - D.taken))}`, A.W / 2, A.H / 2, { px: 44, stroke: false }); }
-    if (D.phase === 'hand0') { drawLane(A, D, ic, D.friend ? 'החבר' : 'עוזר ההר', D.over); A.text(`${D.j}/${D.meets}`, A.W / 2, A.H - 36, { px: 16, c: '#FFE9A0' }); if (D.lv === 3) A.text(D.chainSide() === 'take' ? '⟵ מקבלים מהקודם' : 'מוסרים לבא אחריכם ⟶', A.W / 2, 132, { px: 14, c: '#CFF0C0' }); }
+    if (S.snap) { const u = 1 - S.snap.t / 0.45, L = lane(A), k = Math.min(1, u * 2.2); const x = L.x + 40 - 120 * k, y = yAt(A, S.snap.a + (S.snap.b - S.snap.a) * k); A.disc(L.x - 80, yAt(A, S.snap.b), 40 + 14 * u, 'rgba(160,230,140,.35)', '#9FD08A', 5); A.text('🤲', L.x - 80, yAt(A, S.snap.b), { px: 36, stroke: false }); A.text(ic, x, y, { px: 34 - 6 * k, stroke: false }); }
+    if (D.phase === 'hand0') { drawLane(A, D, ic, D.friend ? 'החבר' : 'עוזר ההר', D.over); A.text(`${ic} ${D.j}/${D.meets}`, A.W / 2, A.H - 30, { px: 16, c: '#FFE9A0' }); if (D.lv === 3) A.text(D.chainSide() === 'take' ? '⟵ מקבלים מהקודם' : 'מוסרים לבא אחריכם ⟶', A.W / 2 + 150, A.H - 30, { px: 13, c: '#CFF0C0' }); }
   },
   dbg: (D) => ({ kind: D.kind, j: D.j, meets: D.meets, level: D.level }),
 });
@@ -152,7 +153,7 @@ export const KNAFAYIM_ACT = stationAct({
   cam: () => SR.cam.gate,
   claim(f, A, D, S, X) { if (D.phase !== 'gate') return null; f.data = { y0: f.y }; if (f.x >= A.W / 2) return 'pushR'; if (friendOn(X)) return 'pushL'; return null; },
   frame(dt, A, D) {
-    const push = (role, i) => { const f = A.has(role); if (f) D.push(i, clamp((f.data.y0 - f.y) / 140, 0, 1), dt); };
+    const push = (role, i) => { const f = A.has(role); if (f) D.push(i, clamp((f.data.y0 - f.y) / 140, 0, 1)); };
     push('pushR', 0); if (D.friend) push('pushL', 1);
     D.time(dt);
   },
@@ -165,11 +166,11 @@ export const KNAFAYIM_ACT = stationAct({
   },
   hint(D) { return D.phase === 'gate' ? (D.friend ? 'כל אחד דוחף כנף: אגודל למעלה. יחד, באותו קצב' : 'דחפו את הכנף שלכם: אגודל למעלה — בקצב של עוזר ההר') : ''; },
   draw(A, D) {
-    const cx = A.W / 2, cy = A.H / 2 + 50, L = Math.min(180, A.W / 5);
+    const cx = A.W / 2, cy = A.H / 2 + 70, L = Math.min(170, A.W / 5, A.H / 2 - 100);
     A.rr(cx - L - 30, cy - 14, 2 * L + 60, 28, 10, 'rgba(60,40,20,.6)', '#C9A43A', 2);
     const leaf = (i) => { const sgn = i === 0 ? 1 : -1, a = D.a[i] * Math.PI / 2, hx = cx + sgn * L, ex = hx - sgn * L * Math.cos(a), ey = cy - L * Math.sin(a); A.seg({ x: hx, y: cy }, { x: ex, y: ey }, D.slam[i] ? '#E07A5A' : '#E9C46A', 16); A.disc(hx, cy, 10, '#6B4A2E', '#FFD24A', 2); };
     leaf(0); leaf(1);
-    if (D.apart) A.text('〰 חורק', cx, cy - L - 30, { px: 20, c: '#FFC0A0' });
+    if (D.apart) A.text('〰 חורק', cx, cy + 66, { px: 20, c: '#FFC0A0' });
     A.text('אתם', cx + L, cy + 40, { px: 14, c: '#FFE9A0' }); A.text(D.friend ? 'החבר' : 'עוזר ההר', cx - L, cy + 40, { px: 14, c: '#CFF0C0' });
     const R = A.has('pushR'); if (!R) { const r = A.right(); A.text('⬆', r.x, r.y - 50, { px: 30 }); A.hand(r.x, r.y); }
     if (D.friend && !A.has('pushL')) { const l = A.left(); A.text('⬆', l.x, l.y - 50, { px: 30 }); A.hand(l.x, l.y); }
@@ -186,11 +187,11 @@ function clueTxt(c) {
   if (c.t === 'machta') return `מקום ${c.v + 1} החזיק היום מחתה`;
   return '';
 }
-const chPos = (A, D) => circle(A, D.N, A.W / 2, A.H / 2 + 40, Math.min(A.W / 2 - 230, 230), Math.min(A.H / 2 - 110, 140));
-const cardR = (A, side) => ({ x: side ? A.W - 214 : 14, y: 104, w: 200, h: 46 });
-const askBtns = (A) => ['saw', 'order', 'sign'].map((q, i) => ({ q, x: 70, y: A.H - 70 - i * 74, r: 30 }));
+const chPos = (A, D) => circle(A, D.N, A.W / 2, A.H / 2 + 62, Math.min(A.W / 2 - 230, 260), Math.max(70, Math.min(A.H / 2 - 130, 140)));
+const cardR = (A, side) => ({ x: side ? A.W - 214 : 14, y: 150, w: 200, h: 46 });
+const askBtns = (A) => ['saw', 'order', 'sign'].map((q, i) => ({ q, x: 64, y: A.H - 58 - i * 86, r: 26 }));
 export const CHELKI_ACT = stationAct({
-  k: 'chelki', walk: 'לשכת הגזית · חדשים לקטורת, בשניים',
+  k: 'chelki', walk: 'לשכת הגזית · חדשים לקטורת, בשניים', endMs: 2600,
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => makeChelki({ lv, n, friend: friendOn(X) }),
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
@@ -207,9 +208,9 @@ export const CHELKI_ACT = stationAct({
   },
   on: {
     one(e, A, D, S, X) { A.snd('chime'); try { X.sparks(GZ.x, FL + 2.5, GZ.z, 16); } catch (er) { /* */ } },
-    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); A.pop(A.W / 2, 164, `מקום ${e.i + 1} זכה בקטורת — חדש!`); },
+    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); A.pop(A.W / 2, 164, `נשאר אחד — מקום ${e.i + 1} חדש לקטורת!`); },
   },
-  hint(D, S, A) { if (D.phase === 'lot') return 'נשאר אחד: הפילו את הפייס'; return D.friend ? 'החזיקו כל אחד את הפינה שלו: קראו זה לזה, והוציאו מי שכבר הקטיר' : 'החזיקו את הפינה לקרוא · שאלו את עוזר ההר · הקישו על מי שכבר הקטיר'; },
+  hint(D, S, A) { if (D.phase === 'lot') return 'נשאר אחד — הפייס יאשר אותו'; return D.friend ? 'כל אחד מחזיק 📜 שלו וקורא לשני · הקישו על מי שכבר הקטיר' : 'החזיקו 📜 · שאלו את העוזר · הקישו על מי שכבר הקטיר'; },
   draw(A, D, S, X) {
     const P = chPos(A, D);
     for (let i = 0; i < D.N; i++) { const k = D.K[i], q = P[i], out = D.crossed.includes(i); A.disc(q.x, q.y, 30, out ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', '#C9A43A', out ? 2 : 4); if (!out) { A.text(SIGNS[k.sign], q.x - 10, q.y - 6, { px: 16, stroke: false }); A.text(TODAY_IC[k.today], q.x + 10, q.y + 8, { px: 16, stroke: false }); } A.text(String(i + 1), q.x, q.y + 42, { px: 13, c: out ? 'rgba(255,240,210,.4)' : '#FFF6E0' }); }
@@ -217,7 +218,7 @@ export const CHELKI_ACT = stationAct({
     card(1, [...D.mine, ...D.got], !!A.has('cardR'), 'הדף שלכם');
     if (D.friend) card(0, D.theirs, !!A.has('cardL'), 'הדף של החבר');
     if (D.phase === 'clues') for (const b of askBtns(A)) { A.button(b.x, b.y, b.r, ASK[b.q].ic, { label: ASK[b.q].name, px: 22 }); }
-    if (D.phase === 'lot') S.lotB = bigBtn(A, A.right().x, A.right().y, '🎲', 'הפייס');
+    if (D.phase === 'lot') S.lotB = bigBtn(A, A.right().x, A.right().y, '🎲', 'הפייס מאשר');
   },
   dbg: (D) => ({ a: D.a, crossed: D.crossed.length, N: D.N }),
 });
@@ -233,7 +234,7 @@ export const MAFTEACH_ACT = stationAct({
   model: (lv, n, X) => { const Y = yOf(X); return makeMafteach({ lv, n, friend: friendOn(X), syms: symsOf(Y.lastSyms || {}) }); },
   place: () => ({ x: TV.x, y: FL + 0.5, z: TV.z }),
   cam: () => TV.cam,
-  build(A, D, S) { S.slab = A.box(1.2, 0.18, 1.2, A.mat('#E8E2D4', { flatShading: true }), TV.x, FL + 0.09, TV.z); },
+  build(A, D, S) { let g = FL; try { const q = A.ground(TV.x, TV.z); if (q > 0) g = q; } catch (e) { /* */ } S.gy = g; S.slab = A.box(1.2, 0.18, 1.2, A.mat('#E8E2D4', { flatShading: true }), TV.x, g + 0.09, TV.z); const r = A.cyl(0.18, 0.06, A.mat('#8A6A3A', { metalness: 0.4 }), S.slab); r.position.y = 0.12; },
   claim(f, A, D, S, X) {
     if (D.phase === 'lift') { if (f.x >= A.W / 2) return 'hR'; return 'hL'; }
     if (D.phase === 'order') { const T = trayOrder(D.rings, D.n); for (let i = 0; i < T.length; i++) { const p = trayXY(A, i, T.length); if (!D.slots.includes(T[i]) && Math.hypot(f.x - p.x, f.y - p.y) < 44) { f.data = { r: T[i] }; return 'ring'; } } return null; }
@@ -249,7 +250,7 @@ export const MAFTEACH_ACT = stationAct({
     if (f.role !== 'ring') return;
     for (let i = 0; i < D.rings.length; i++) { const p = slotXY(A, i, D.rings.length); if (Math.hypot(f.x - p.x, f.y - p.y) < 50) { const r = D.put(f.data.r, i); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') { A.buzz(30); A.pop(A.W / 2, 164, 'לא בסדר היום: מה קודם במקדש?', '#FFC0A0'); } return; } }
   },
-  frame(dt, A, D, S) { if (D.phase === 'lift') D.holdLift(!!(A.has('hL') && A.has('hR')), dt); if (S.slab) S.slab.position.y = FL + 0.09 + D.lift * 0.8; },
+  frame(dt, A, D, S) { if (D.phase === 'lift') D.holdLift(!!(A.has('hL') && A.has('hR')), dt); if (S.slab) S.slab.position.y = (S.gy || FL) + 0.09 + D.lift * 0.8; },
   on: {
     sink(e, A) { A.snd('thud'); A.pop(A.W / 2, 164, 'הטבלה שוקעת: שני האגודלים יחד', '#FFE0B0'); },
     chain(e, A, D, S, X) { A.snd('chime'); try { X.sparks(TV.x, FL + 1, TV.z, 14); } catch (er) { /* */ } },
@@ -282,7 +283,7 @@ export const MAFTECHOT_ACT = stationAct({
   model: (lv, n, X) => { const Y = yOf(X); const plates = (Y.keysIn && Y.keysIn.plates) || Y.plates || []; return makeMaftechot({ lv, n, friend: friendOn(X), style: Y.style, plates }); },
   place: () => ({ x: (CH.out.x + CH.in.x) / 2, y: FL + 2, z: 0 }),
   cam: () => CH.cam,
-  build(A, D, S) { S.out = kohenMesh(A, { robe: '#6A5A8A' }); S.out.position.set(CH.out.x, FL, CH.out.z); S.out.rotation.y = Math.PI; S.in = kohenMesh(A); S.in.position.set(CH.in.x, FL, CH.in.z); },
+  build(A, D, S) { const gy = (x, z) => { try { const g = A.ground(x, z); return g > 0 ? g : FL; } catch (e) { return FL; } }; S.out = kohenMesh(A, { robe: '#6A5A8A' }); S.out.position.set(CH.out.x, gy(CH.out.x, CH.out.z), CH.out.z); S.out.rotation.y = Math.PI; S.in = kohenMesh(A); S.in.position.set(CH.in.x, gy(CH.in.x, CH.in.z), CH.in.z); },
   claim(f, A, D, S, X) {
     if (D.phase === 'catch' || D.phase === 'chain') return laneClaim(f, A, X);
     if (D.phase === 'plaque') { for (const b of S.pl || []) if (hitBtn(f, b)) { D.plaque(b.s); A.snd('pop'); return null; } return null; }
@@ -299,7 +300,7 @@ export const MAFTECHOT_ACT = stationAct({
   },
   hint(D) { return { catch: 'גררו את האגודל מול היד של ראש המשמרת היוצאת', plaque: 'בחרו לוחית ותלו על הטבעת', bless: 'ברכת המשמרת היוצאת לנכנסת', chain: 'תלו את הטבעת על הוו: החזיקו מולו רגע' }[D.phase] || ''; },
   draw(A, D, S, X) {
-    const sh = D.shown(); A.text(`🗝 ${sh.list.join(' ')}${sh.more ? ' ועוד' : ''}`, A.W / 2, 112, { px: 18 });
+    const sh = D.shown(); A.text(`🗝 ${sh.list.join(' ')}${sh.more ? ' ועוד' : ''}`, A.W - 150, A.H - 30, { px: 16 });
     if (D.phase === 'catch') drawLane(A, D, '🫴', 'המשמרת היוצאת', D.over);
     if (D.phase === 'chain') { const L = lane(A), y = yAt(A, D.hookAt == null ? 0.5 : D.hookAt); A.seg({ x: L.x - 40, y: L.top - 30 }, { x: L.x - 40, y }, '#C9A43A', 4); A.text('🪝', L.x - 40, y, { px: 30, stroke: false }); const m = D.mine; if (m != null) A.text('🗝', L.x + 40, yAt(A, m), { px: 34, stroke: false }); else { const R = A.right(); A.text('🗝', R.x, R.y - 40, { px: 34, stroke: false }); A.hand(R.x, R.y); } }
     if (D.phase === 'plaque') { S.pl = plaqueChoices(yOf(X)).map((s, i) => ({ s, x: A.W / 2 + (i - 1.5) * 96, y: A.H / 2 + 40, r: 38 })); for (const b of S.pl) A.button(b.x, b.y, b.r, b.s, { px: 30 }); }

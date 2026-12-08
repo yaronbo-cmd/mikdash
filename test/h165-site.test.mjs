@@ -43,3 +43,14 @@ test('h165 site: a page asks for a configuration (&cfg=1…4); the fill\'s stain
   M.autoTo((m) => m.id === 'miluy2'); M.done({ stars: 2, out: { cols: [4, 3], press: [2, 6] } });
   assert.deepEqual(M.pressFor('sw'), [2, 6]);
 });
+
+test('h165 site: a stone that falls to the Kidron keeps its record; the free retry hauls the same stone (rule 67, round 2)', () => {
+  const M = createSite165(null, { cfg: null });
+  run(M, 'bkia', { stars: 3, out: { stone: { len: 2, q: 'jag' } } });
+  const s = M.nextLoad(); assert.ok(s);
+  run(M, 'hovala', { stars: 1, out: { lost: true, scratches: 0 } });
+  assert.equal(s.at, 'quarry'); assert.equal(s.falls, 1); assert.equal(M.nextLoad().id, s.id);
+  const where = M.stationOf('hovala'); assert.ok(where);
+  run(M, 'hovala', { stars: 3, out: { scratches: 0, conquered: [], road: 'road:n', dest: where.region } });
+  assert.equal(s.at, 'pile:' + where.region); assert.equal(s.q, 'jag');
+});

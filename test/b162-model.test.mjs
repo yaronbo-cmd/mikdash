@@ -107,7 +107,7 @@ test('ח regel: purse vs plates, the owner leans, the tenufah under his hands, t
   }
   const P = makeRegel({ lv: 1 }); P.place(0, 'chagiga'); P.place(1, 'olah'); P.place(2, 'simcha'); assert.equal(P.send(), 'purse');
   const G = makeRegel({ lv: 1 }); G.place(1, 'olah'); G.place(2, 'chagiga'); assert.equal(G.send(), 'emptyPlate');
-  const C3 = makeRegel({ lv: 3 }); ['olah', 'chagiga'].forEach((w, j) => C3.place(j, w)); C3.payFrom(0, 'maaser'); assert.equal(C3.send(), 'maaser');
+  const C3 = makeRegel({ lv: 3 }); ['chagiga', 'olah'].forEach((w, j) => C3.place(j, w)); C3.payFrom(1, 'maaser'); assert.equal(C3.send(), 'maaser');
 });
 
 test('ט regluach: Shabbat slides, shelamim cover two days, the order in a slot', () => {

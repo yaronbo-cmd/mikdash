@@ -86,7 +86,16 @@ export const LAYLA_ACT = {
   make(m, X) {
     const st = X.M.st, place = m.place, F = mainFrame(place), KS = keyStones(place);
     const due = st.ev.due || { i: KS.length - 1, dev: 2 }, i = Math.max(0, Math.min(KS.length - 1, due.i | 0)), S = KS[i];
-    let K = null, phase = 'night', t = 0, rec = null; const dref = { ev: 0 };
+    let K = null, phase = 'night', t = 0, rec = null, A0 = null; const dref = { ev: 0 };
+    const find = { at: 0.7, k: 0, seen: 0, hit: false, done: null, glow: 0 };
+    const joint = (A) => { const out = -((S.D || TH) / 2) - 0.05, a = A.scr(F.at(S.along - S.L / 2, out, S.y + 0.05)), b = A.scr(F.at(S.along + S.L / 2, out, S.y + 0.05)); return { a, b }; };
+    const onJoint = (A, f) => { const { a, b } = joint(A), dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1, k = Math.max(0, Math.min(1, ((f.x - a.x) * dx + (f.y - a.y) * dy) / L2)), px = a.x + dx * k, py = a.y + dy * k; return { k, d: Math.hypot(f.x - px, f.y - py) }; };
+    const findMove = (A, f) => {
+      if (phase !== 'find' || find.hit) return; const q = onJoint(A, f); if (q.d > 60) return;
+      find.k = q.k; find.seen = Math.max(find.seen, q.k);
+      if (Math.abs(q.k - find.at) < 0.08) { find.hit = true; find.glow = 1; A.snd('chime'); A.buzz(20); A.pop(A.W / 2, A.H * 0.42, 'כאן המישק פתוח!');
+        try { const p = F.at(S.along - S.L / 2 + S.L * find.at, -1, S.y); X.sparks(p.x, p.y, p.z, 10); } catch (e) { /* */ } setTimeout(() => { if (find.done) find.done(); }, 900); }
+    };
     const finish = (A, stars, fixed) => {
       const out = fixed ? { fix: { i, dev: rec.dev } } : {};
       A.finish({ stars, share: stars / 3, pts: 0, perfect: false, dmg: {} }, out);
@@ -107,9 +116,13 @@ export const LAYLA_ACT = {
           await new Promise((r) => setTimeout(r, globalThis.__H146_FAST ? 300 : 2800));
           call('restoreTime'); A.say('');
           if (due.dry) { A.hint = 'כל המישקים סגורים: החומה מתייבשת אחידה'; try { X.bonus(40, 'h146-dry', 'יבש'); } catch (e) { /* */ } setTimeout(() => finish(A, 3, false), 1600); phase = 'dry'; return; }
-          phase = 'crane'; A.hint = 'פס רטיבות במישק הפתוח ביותר: מרימים את האבן ומושיבים אותה מחדש, בלי טיט';
+          // rule-67 fix: first the child FINDS the open place — a finger along the wet bed joint; the widest spot lights gold, and only
+          // then the stone rises a hand-breadth by itself and is seated again by a short level-A crane (no fetch from the heap)
+          phase = 'find'; A.hint = 'העבירו אצבע לאורך המישק הרטוב: איפה הוא פתוח?'; find.at = due.dev && due.dev < 0 ? 0.28 : 0.72;
+          await new Promise((r) => { find.done = r; });
+          phase = 'crane'; A.hint = 'מרימים את האבן ומושיבים אותה מחדש, בלי טיט';
           setLive({ place, n: KS.length, bosses: true, lift: i });
-          K = craneKit(A, F, [{ ...S }], { lv: Math.min(2, st.lv.menof || 1), from: 'over', T: [MENOF.T[Math.min(2, i)]], swing: 12,
+          K = craneKit(A, F, [{ ...S }], { lv: 1, from: 'over', T: [MENOF.T[Math.min(2, i)]], swing: 8,
             cam: () => menofCam(F, S),
             onDone: () => {
               rec = K.M.stones[0] || { dev: 9 }; const k0 = K; K = null; k0.dispose(); setLive({ place, n: KS.length, bosses: true });
@@ -122,13 +135,24 @@ export const LAYLA_ACT = {
           K.crane.kohen(X);
         })();
       },
-      claim(f) { return K ? K.claim(f) : null; },
-      move(f) { if (K) K.move(f); },
+      claim(f, A) { if (phase === 'find') { findMove(A, f); return 'find'; } return K ? K.claim(f) : null; },
+      move(f, A) { if (phase === 'find') return findMove(A, f); if (K) K.move(f); },
       up(f) { if (K) K.up(f); },
-      frame(dt, A) { t += dt; if (K) { const k0 = K; k0.frame(dt); drainDamage(A, k0.M, dref); } },
-      draw(g, A) { if (K) K.draw(); A.text(`${TITLES.layla} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); },
+      frame(dt, A) { t += dt; A0 = A; find.glow = Math.max(0, find.glow - dt * 0.4); if (K) { const k0 = K; k0.frame(dt); drainDamage(A, k0.M, dref); } },
+      draw(g, A) {
+        if (K) K.draw();
+        if (phase === 'find' || find.glow > 0) {   // the wet band along the bed joint, darker where it is open; the finger's trace; the gold spot
+          const { a, b } = joint(A), P = (k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+          A.seg(a, b, 'rgba(40,60,90,.55)', 9);
+          if (find.seen > 0) A.seg(a, P(find.seen), 'rgba(255,246,224,.35)', 5);
+          const w = P(find.at); A.disc(w.x, w.y, 9, 'rgba(30,45,75,.6)');
+          if (find.hit) A.disc(w.x, w.y, 16 + 10 * find.glow, null, 'rgba(255,210,74,' + Math.max(0.2, find.glow).toFixed(2) + ')', 4);
+          else if (phase === 'find') { const h = P(0.5 + 0.45 * Math.sin(t * 1.6)); A.text('☝', h.x, h.y + 34, { px: 22, stroke: false }); }
+        }
+        A.text(`${TITLES.layla} · ${placeName(place)}`, A.W / 2, 150, { px: 14 });
+      },
       at() { return F.at(S.along, 0, S.y + 1); },
-      dbg() { return { phase, i, dev: due.dev, crane: K ? { phase: K.M.phase, h: +K.M.h.toFixed(2) } : null }; },
+      dbg(A) { const j = phase === 'find' && A ? joint(A) : null; return { phase, i, dev: due.dev, find: { at: find.at, hit: find.hit, a: j && j.a, b: j && j.b }, crane: K ? { phase: K.M.phase, h: +K.M.h.toFixed(2) } : null }; },
       dispose() { setLive(null); call('restoreTime'); call('rain', false); },
     };
     return act3d(m, X, def);
@@ -165,7 +189,7 @@ export const MEMUNE_ACT = {
     const due = st.ev.due || { i: -1 }, straight = !(due.i >= 0 && due.h > 0);
     const spots = bossSpots(place, kind), sp = straight ? spots[0] : spots[due.i] || spots[0];
     const side = sp.face === 'in' ? -1 : 1, KS = keyStones(place), ks = KS[sp.stone] || KS[0];
-    let man = null, edge = null, Bk = null, Z = null, phase = 'walk', t = 0, rock = 1;
+    let man = null, edge = null, Bk = null, Z = null, phase = 'walk', t = 0, rock = 1, found = false, asked = false, foundT = 0;
     const def = {
       build(A) {
         hebrew(A); A.stand = F.at(0, side * 11);
@@ -184,7 +208,10 @@ export const MEMUNE_ACT = {
       },
       cam() { const e = F.at(ks.along - 9, side * 24, sp.p.y + 3.5), t = F.at(ks.along, side * 2, sp.p.y + 0.6); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; },
       ready(A) { A.hint = 'ממונה הבנייה בא עם סרגל ואנך: הוא בודק רק עבודה גמורה'; phase = 'walk'; },
-      claim(f) { if (Bk) { const r = Bk.claim(f); if (r && Bk.down) Bk.down(f); return r; } return null; },
+      claim(f, A) {
+        if (phase === 'check' && !straight && !found && t > 0.5) { const q = A.scr(sp.p); if (Math.hypot(f.x - q.x, f.y - q.y) < 80) { found = true; foundT = t; A.snd('chime'); A.buzz(16); A.pop(q.x, q.y - 40, 'מצאתי!'); } else A.snd('ui'); return 'look'; }
+        if (Bk) { const r = Bk.claim(f); if (r && Bk.down) Bk.down(f); return r; } return null;
+      },
       move(f) { if (Bk) Bk.move(f); },
       up(f) { if (Bk) Bk.up(f); },
       frame(dt, A) {
@@ -195,7 +222,8 @@ export const MEMUNE_ACT = {
         }
         if (phase === 'check') {
           edge.rotation.z = straight ? 0 : Math.sin(t * 7) * 0.05 * rock;
-          if (t > 1.6) {
+          if (!straight && t > 1.0 && !found && !asked) { asked = true; A.hint = 'על מה הסרגל מתנדנד? הקישו שם'; }
+          if (t > 1.6 && (straight || found || t > 7)) {   // (rule-67 fix: the child finds the hump first — a tap on the rocking point; 7 s and it goes on)
             if (straight) { phase = 'nod'; t = 0; A.hint = 'הממונה מהנהן: החומה ישרה'; try { X.bonus(40, 'h146-straight', 'ישר'); } catch (e) { /* */ } A.snd('chime'); }
             else { phase = 'fix'; Z = makeFix(sp.face, sp.stone); A.model = Z; A.ev = 0; Bk = bossKit(A, Z, [{ ...sp, type: 'hump' }], { noLoops: true, onDone: () => { phase = 'recheck'; t = 0; rock = 0; } }); Bk.start(); A.hint = 'הסרגל מתנדנד על גבנון: שתי מכות עדינות ושטוחות'; }
           }
@@ -204,9 +232,13 @@ export const MEMUNE_ACT = {
         if (phase === 'fix' && Bk) { Bk.frame(dt); A.drain(Z, () => A.at()); edge.rotation.z = Math.sin(t * 7) * 0.05; }
         if (phase === 'recheck') { edge.rotation.z = 0; if (t > 1.2 && t - dt <= 1.2) { try { X.bonus(20, 'h146-fix', 'תיקון'); } catch (e) { /* */ } A.hint = 'הסרגל שוכב ישר. הממונה בודק שוב, ומהנהן'; A.snd('chime'); } man.rotation.x = Math.sin(t * 6) * 0.1; if (t > 2.4) { phase = 'end'; A.finish({ stars: Z && Z.dmg.light ? 2 : 3, share: 1, pts: 0, perfect: false, dmg: {} }, { fix: { i: due.i } }); } }
       },
-      draw(g, A) { if (Bk && phase === 'fix') Bk.draw(); A.text(`${TITLES.memune} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); },
+      draw(g, A) {
+        if (Bk && phase === 'fix') Bk.draw();
+        if (phase === 'check' && !straight && t > 0.5) { const q = A.scr(sp.p), k = 0.5 + 0.5 * Math.sin(t * 7); if (q.on !== false) A.disc(q.x, q.y, found ? 26 : 14 + 8 * k, null, found ? '#FFD24A' : 'rgba(255,233,160,' + (0.35 + 0.5 * k).toFixed(2) + ')', found ? 5 : 3); }
+        A.text(`${TITLES.memune} · ${placeName(place)}`, A.W / 2, 150, { px: 14 });
+      },
       at() { return { x: sp.p.x, y: sp.p.y, z: sp.p.z }; },
-      dbg() { return { cur: Z && !Z.done ? 0 : -1, stage: Z ? Z.stage() : null, adv: Z ? Z.advice() : null, steep: Z ? Z.steep() : null, bdone: Z && Z.done ? 1 : 0, turning: 0, untie: 0, phase, straight, i: due.i, fix: Z ? Z.B[0].at : null }; },
+      dbg(A) { return { hp: A && sp ? A.scr(sp.p) : null, found, cur: Z && !Z.done ? 0 : -1, stage: Z ? Z.stage() : null, adv: Z ? Z.advice() : null, steep: Z ? Z.steep() : null, bdone: Z && Z.done ? 1 : 0, turning: 0, untie: 0, phase, straight, i: due.i, fix: Z ? Z.B[0].at : null }; },
       dispose() { setLive(null); },
     };
     void syncWorld;

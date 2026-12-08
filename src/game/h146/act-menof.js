@@ -69,7 +69,7 @@ export function craneKit(A, F, stones, o = {}) {
     for (; K.ev < M.events.length; K.ev++) {
       const e = M.events[K.ev];
       if (e.k === 'end') K.flash = 0.3;
-      if (e.k === 'beat') { K.spark = { t: 0, gold: e.grade === 'gold' }; A.snd(e.grade === 'gold' ? 'chime' : 'ui'); A.buzz(e.grade === 'gold' ? 18 : 8); }
+      if (e.k === 'beat') { K.spark = { t: 0, gold: e.grade === 'gold' }; K.ghost = { t: 0, gold: e.grade === 'gold', sw: M.swing() }; A.snd(e.grade === 'gold' ? 'chime' : 'ui'); A.buzz(e.grade === 'gold' ? 18 : 8); }
       if (e.k === 'lift') { K.liftT = 0; A.snd('rope'); A.hint = 'האבן התרוממה. הביאו אותה אל המושב, ובקצה התנודה: פעימה'; }
       if (e.k === 'land') {
         const s = stones[e.i], p = F.at(s.along, 0, s.y);
@@ -78,6 +78,10 @@ export function craneKit(A, F, stones, o = {}) {
         if (o.onSeat) o.onSeat(e.i, e);
       }
       if (e.k === 'brake') { /* the pawl's click: the rope's up() */ }
+      if (e.k === 'damage' && e.why === 'rub') {   // rule-67 fix: the rub shows its side — sparks and dust at the corner that touched
+        const s = stones[e.i], side = M.x >= 0 ? 1 : -1, p = F.at(s.along + side * (s.L / 2), 0, s.y + M.h + 0.4);
+        try { X.sparks(p.x, p.y, p.z, 14); X.dust(p.x, p.y, p.z, 10, 3); X.shake(0.1, 0.2); } catch (er) { /* */ } A.snd('grind');
+      }
     }
     if (M.done && !K.done) { K.done = true; if (K.stone) K.stone.visible = false; K.shadow.visible = K.rim.visible = false; if (o.onDone) o.onDone(); return; }
     if (M.phase === 'rise') { if (K.stone) K.stone.visible = false; K.shadow.material.opacity = 0; K.crane.set(stones[K.i].along + M.hook * VS, stones[K.i].y + 4 + (1.5 - M.rising) * 2); return; }
@@ -90,8 +94,18 @@ export function craneKit(A, F, stones, o = {}) {
     A.rr(L.x - 92, L.y - 16, 184, 32, 14, 'rgba(30,20,10,.55)', 'rgba(255,235,190,.5)', 2);
     A.rr(L.x - 64, L.y - 5, 128, 10, 5, 'rgba(255,246,224,.25)');
     for (const e of [-1, 1]) A.rr(L.x + e * 72 - 8, L.y - 5, 16, 10, 5, 'rgba(255,190,90,.45)');
-    const kx = L.x + Math.max(-80, Math.min(80, dx));
-    A.disc(kx, L.y, 20, '#FFF0C8', 'rgba(60,40,10,.8)', 3); A.text('⇆', kx, L.y + 1, { px: 18, stroke: false, c: '#5A3A10' });
+    const kx = L.x + Math.max(-80, Math.min(80, dx)), drive = Math.abs(dx) > MENOF.posDp;
+    // rule-67 fix: the step between aiming and driving is felt — the knob turns amber, a short buzz on crossing, the arm's arrow shows
+    if (drive !== !!K.driving) { K.driving = drive; if (drive) A.buzz(12); }
+    A.disc(kx, L.y, drive ? 23 : 20, drive ? '#FFB347' : '#FFF0C8', 'rgba(60,40,10,.8)', 3); A.text(drive ? (dx > 0 ? '⇒' : '⇐') : '⇆', kx, L.y + 1, { px: 18, stroke: false, c: '#5A3A10' });
+    if (drive && !K.driveSeen) K.driveSeen = A.t; if (drive && A.t - K.driveSeen < 2.5) A.text('הזרוע נוסעת', L.x, L.y - 30, { px: 12, c: '#FFD08A' });   // (round 2: the word only the first time)
+    // rule-67 fix (copied from crane simulators): a beat shows at once what it did to the swing — a ghost of the shadow's rim at the
+    // swing before the beat shrinks onto the swing after it
+    if (K.ghost && K.shadow.visible) { K.ghost.t += 1 / 60; const g = K.ghost, sp = A.scr(K.shadow.position), p1 = A.scr(K.shadow.position.x + VS * g.sw, K.shadow.position.y, K.shadow.position.z);
+      const r0 = Math.max(14, Math.hypot(p1.x - sp.x, p1.y - sp.y) + 14), r1 = Math.max(10, r0 * Math.min(1, M.swing() / Math.max(1, g.sw)));
+      const k = Math.min(1, g.t / 0.5), c = g.gold ? '255,210,74' : '255,255,255';
+      if (sp.on !== false) { A.disc(sp.x, sp.y, r0, null, 'rgba(' + c + ',' + (0.6 * (1 - g.t / 0.7)).toFixed(2) + ')', 2); A.disc(sp.x, sp.y, r0 + (r1 - r0) * k, null, 'rgba(' + c + ',' + Math.max(0.15, 1 - g.t / 0.7).toFixed(2) + ')', 4); }   // (round 2: the swing before, thin, and the swing after, thick, side by side)
+      if (g.t > 0.7) K.ghost = null; }
     A.text('ידית ההכוונה', L.x, L.y + 34, { px: 13 });
     if (K.spark) { K.spark.t += 1 / 60; const k = K.spark.t; for (let j = 0; j < 10; j++) { const a = j / 10 * 6.283, r = 10 + k * 70; A.disc(kx + Math.cos(a) * r, L.y + Math.sin(a) * r, 4 * (1 - k), K.spark.gold ? '#FFD24A' : '#FFFFFF'); } if (k > 0.6) K.spark = null; }
     // level B's first visit: the arrow the model computes (direction and size of the next beat)

@@ -10,9 +10,9 @@
  *    Letting go = the brake (the pawl falls): the stone hangs.
  *  · TWO BEATS (the crane operator's trick, Schlamminger et al., AJP 2022): at an end of the swing move the hook toward the stone by about
  *    half the swing — the swing halves; at the next end again, the other way — it closes. A beat is graded by its time to the nearest end:
- *    within 0.25 s excellent (gold spark), within 0.4 good (white spark), else nothing (no failure). Every end flashes the shadow's rim.
+ *    within 0.4 s excellent (gold spark; 0.25 before the rule-67 review), within 0.65 good (white spark), else nothing (no failure). Every end flashes the shadow's rim.
  *  · A STONE (§3.1 "ניקוד לאבן"), at the touch: 40 = off its mark ≤ 1 cm, touching ≤ 0.15 a/s, and from level B every beat excellent
- *    (and at least one: waiting gives at most 20); 20 = ≤ 3 cm and ≤ 0.4 a/s, or good beats, or waiting; 10 = laid with no damage.
+ *    (and at least TWO — the two-beat trick, rule-67 review 3.12; waiting gives at most 20); 20 = ≤ 3 cm and ≤ 0.4 a/s, or good beats, or waiting; 10 = laid with no damage.
  *    DAMAGE (medium): a touch faster than 0.4 a/s cracks a corner; level C: a swing wider than the gap (2 cm a side) in the last half amah
  *    rubs the neighbour (its corner breaks). The stone stays, at most 10.
  *  · LEVELS: A three stones of 2 t, each already hanging over its seat, a swing of 10–15 cm that almost stops by itself, no beats;
@@ -21,7 +21,7 @@
  *    course set back 3–5 cm (its mark set back), the second into the gap between two, 2 cm a side — in with no swing, straight down. */
 export const MENOF = {
   T: [2.3, 2.0, 1.7], damp: { 1: 0.15, 2: 0.08, 3: 0.04 }, cmPerDp: 0.5, posDp: 64, maxDp: 80, armV: 48, smooth: 0.08,
-  down: { dead: 24, full: 160, v: 1.2 }, up: { v: 0.3 }, win: { gold: 0.25, good: 0.4 }, soft: 0.15, hard: 0.4, dev: { gold: 1, good: 3 },
+  down: { dead: 24, full: 160, v: 1.2 }, up: { v: 0.3 }, win: { gold: 0.4, good: 0.65 }, soft: 0.15, hard: 0.4, dev: { gold: 1, good: 3 },
   heap: 192, start: { 1: 3.2, 2: 4.2, 3: 4.6 }, lift: 0.9, beatCm: 4, gap: 2, setback: 4, rub: 0.5, swingA: [12, 15, 10], kick: 14,
 };
 const sgn = (v) => (v < 0 ? -1 : 1);
@@ -108,7 +108,7 @@ export function makeMenof(o = {}) {
     const i = M.i, dev = Math.abs(M.x - M.markX()), b = M.beatsNow.filter((q) => q !== 'none');
     let pts = 10, why = null;
     const needBeats = lv >= 2;
-    const allGold = b.length > 0 && b.every((q) => q === 'gold');
+    const allGold = b.length >= (lv >= 2 ? 2 : 1) && b.every((q) => q === 'gold');   // (rule-67 fix: from B the two-beat trick itself — two gold beats)
     if (dev <= MENOF.dev.gold && speed <= MENOF.soft && (!needBeats || allGold)) pts = 40;
     else if ((dev <= MENOF.dev.good && speed <= MENOF.hard) || (needBeats && b.length && speed <= MENOF.hard) || (needBeats && !b.length && speed <= MENOF.hard && dev <= 6)) pts = 20;
     if (speed > MENOF.hard + 1e-9) { M.dmg.medium++; why = 'fastLand'; emit({ k: 'damage', level: 'medium', why, i }); }

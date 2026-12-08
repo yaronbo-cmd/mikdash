@@ -12,6 +12,9 @@
 - **דפים:** #shift164, #test164, #b164=<kind><lv>, #rank164, #yom164=<kind>, #chai164. **משבצת "משמרת במקדש" בבית מנגנת עכשיו את גל 8** (על־קבוצה של גל 6).
 - **רובוט:** tools/p164-act.cjs + INIT tools/p164-steps.js: `INIT="$(cat tools/p164-steps.js)" node tools/probe138.cjs dist/temple3d.html OUT '#b164=kupot3' tools/p164-act.cjs`. כל 10 × 3 רמות + ימים מיוחדים מגיעים לסוף, 0 שגיאות.
 
+## כלל 67
+עבר בסבב 2: Gemini 9.0–9.3, ChatGPT 9.0–9.6, שניהם "כן" (docs/brainstorm/build-164/04).
+
 ## פתוח
 - לבדוק בטלפון: קריאות הטקסטים בכל שלב, הכפתורים בפינות.
 - ממשחקי האולם: מושלם לא נותן בחירה; פרסים חסרים.

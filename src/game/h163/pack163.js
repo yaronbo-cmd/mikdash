@@ -36,7 +36,7 @@ export function makePack163(env = {}) {
     noSum(m, M, res, stars) {
       const s = M.shift && M.shift(); if (!s || M.finished()) return false;
       const nk = M.nowK();
-      const who = s.way === 'friend' && s.owner ? (s.owner[nk] ? ` · תור ${M.Y.friend.sym} ${M.Y.friend.nick}` : ' · התור שלכם') : '';
+      const F = `${M.Y.friend.sym} ${M.Y.friend.nick}`, who = s.way === 'friend' && s.owner ? (s.owner[nk] ? ` · ${F} ביד ימין, אתם ביד שמאל` : ` · אתם ביד ימין, ${F} ביד שמאל`) : '';   // (no kid waits: the other one is the second hand)
       try { X0 && X0.line(`${ICONS[m.k] || ''} ${'★'.repeat(stars | 0)}${'☆'.repeat(3 - (stars | 0))} · הלאה: ${TITLES[nk] || ''}${who}`, 2600); } catch (e) { /* */ }
       return true;
     },

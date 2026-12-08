@@ -103,8 +103,8 @@ export const SHAAR_ACT = stationAct({
 });
 
 /* ───────── 11 מזבח הזהב ───────── */
-const ZCELL = (A) => Math.min(44, (A.H - 230) / ZH.N);
-const zOrg = (A) => { const c = ZCELL(A); return { x: A.W / 2 - c * ZH.N / 2, y: 120, c }; };
+const ZCELL = (A) => Math.min(44, (A.H - 250) / ZH.N);
+const zOrg = (A) => { const c = ZCELL(A); return { x: A.W / 2 - c * ZH.N / 2, y: 150, c }; };
 const zCellAt = (A, f) => { const o = zOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return x >= 0 && y >= 0 && x < ZH.N && y < ZH.N ? { x, y } : null; };
 export const ZAHAV_ACT = stationAct({
   k: 'zahav', walk: 'מזבח הזהב · בהיכל, עם הטני',
@@ -142,7 +142,7 @@ export const ZAHAV_ACT = stationAct({
     const o = zOrg(A), N = ZH.N, w = D.wind();
     A.rr(o.x - 8, o.y - 8, o.c * N + 16, o.c * N + 16, 10, '#5A4A20', '#E9C46A', 3);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      const i = y * N + x, a = clamp(D.ash[i], 0, 1.2), s = surfaceOf(x, y, D.lv);
+      const i = y * N + x, a = clamp(D.ash[i] * 3, 0, 1), s = surfaceOf(x, y, D.lv);   // (a thin layer already greys the gold: the clean gold is earned)
       A.rr(o.x + x * o.c + 1, o.y + y * o.c + 1, o.c - 2, o.c - 2, 4, `rgb(${(212 - 110 * a) | 0},${(170 - 85 * a) | 0},${(60 + 20 * a) | 0})`, s === 'keren' ? 'rgba(255,240,180,.5)' : null, 2);
       if (D.tough[i] > 1 && a > 0.2) A.text('·', o.x + x * o.c + o.c / 2, o.y + y * o.c + o.c / 2, { px: 14, c: '#3A3020' });
     }
@@ -153,7 +153,7 @@ export const ZAHAV_ACT = stationAct({
     A.rr(o.x + N * o.c + 14, o.y + 2 * o.c, 30, (N - 4) * o.c, 12, 'rgba(201,162,58,.5)', '#FFD24A', 3); A.text('טני', o.x + N * o.c + 29, o.y + 2 * o.c - 12, { px: 13 });
     A.rr(o.x + N * o.c + 18, o.y + (N - 2) * o.c - 4 - (N - 4) * o.c * Math.min(1, D.tani / (ZH.CAP * 2)), 22, (N - 4) * o.c * Math.min(1, D.tani / (ZH.CAP * 2)), 8, '#7A7068');
     S.wd = bigBtn(A, L.x, L.y, D.wide ? '▭' : '│', D.wide ? 'רחב' : 'צר', false, 38);
-    if (D.lv === 3) { S.shN = bigBtn(A, L.x, L.y - 110, '⬆', 'צפון', w === 'n' && D.shield !== 'n', 30); S.shS = bigBtn(A, L.x + 80, L.y - 50, '⬇', 'דרום', w === 's' && D.shield !== 's', 30); if (w) A.text(w === 'n' ? '🌬 ⬇' : '🌬 ⬆', A.W / 2, o.y - 26 + (w === 'n' ? 0 : o.c * N + 52), { px: 18 }); }
+    if (D.lv === 3) { S.shN = bigBtn(A, L.x, L.y - 110, '⬆', 'צפון', w === 'n' && D.shield !== 'n', 30); S.shS = bigBtn(A, L.x + 80, L.y - 50, '⬇', 'דרום', w === 's' && D.shield !== 's', 30); if (w) A.text(w === 'n' ? '🌬 ⬇' : '🌬 ⬆', o.x - 40, o.y + (w === 'n' ? o.c : o.c * (N - 1)), { px: 20 }); }
     A.text('קרנות ' + (D.rang.includes('keren') ? '✓' : '') + '  שוליים ' + (D.rang.includes('pina') ? '✓' : '') + '  אמצע ' + (D.rang.includes('open') ? '✓' : ''), A.W / 2, A.H - 30, { px: 14 });
   },
 });

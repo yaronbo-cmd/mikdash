@@ -6,7 +6,8 @@
  *    ערב שבת = the six blasts, last (the Friday shift ends with them) · Shabbat ("השבת שהייתה במקדש") = the bread, the musaf and the
  *    division — INSTEAD of the private card · ראש חודש = the great musaf, a PUBLIC card instead of the private one; in the evening a
  *    request on the board: the masuot (layer 3) · ערב פסח = the three kitot · ליל ט"ז = the omer · חול המועד = the regel queue (and
- *    Sukkot's two cups), and a request: the family's regel strip · חנוכה = the jug, riding along with any day of its eight.
+ *    Sukkot's two cups), and a request: the family's regel strip · חנוכה = the jug (and on RC, which replaces the card, the jug rides
+ *    along; a Friday keeps its blasts and Shabbat its three — nothing is lost, the altar grows by shifts played).
  *  · Learning shifts get no day items (the first two shifts stay what they are).
  *  · CHANUKAH'S ALTAR grows by shifts PLAYED in Chanukah, not by days (condition 2): st.altar = { y: Hebrew year, n: courses laid }.
  *  · No reward for coming in, no streak, nothing lost by a missed day. */

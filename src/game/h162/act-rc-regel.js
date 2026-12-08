@@ -124,7 +124,7 @@ export const MASUOT_ACT = stationAct({
     if (L.via) { hill(A, A.W * 0.5 + g * 0.6, A.H * 0.3, A.W * 0.5, A.H * 0.3, 'rgba(14,20,40,.99)'); S.via = { x: A.W * 0.22 + g * 0.6, y: A.H * 0.4, r: 36 }; hill(A, S.via.x, S.via.y - 26, 110, 52, D.via ? 'rgba(120,90,40,.95)' : 'rgba(40,52,86,.98)', '#E9C46A'); } else S.via = null;   // (a ridge between: a middle hill to go through)
     if (D.lit.includes(L.to)) flame(A, nx, ny, 0.6);
     D.lit.forEach((h, i) => A.disc(A.W * 0.08 + i * 16, 40, 5, '#FFB040'));
-    A.text(HILLS[L.to], nx, ny - 60, { px: 14, c: 'rgba(255,240,210,.7)' });
+    A.text(HILLS[L.to], nx, ny + 34, { px: 14, c: 'rgba(255,240,210,.7)' });
     // this peak: three places to stand, and the pole
     A.rr(A.W * 0.2, top - 10, A.W * 0.6, 50, 25, 'rgba(50,40,30,.95)');
     for (const s of ['west', 'mid', 'east']) A.disc(A.W * SPOT_X[s], top, 14, D.spot === s ? '#E9C46A' : 'rgba(255,240,200,.25)');

@@ -6,7 +6,7 @@
  *    proposal "Friday ends with the six blasts; motzash and Sunday = the Shabbat that was in the Temple"; until ירון decides, the day
  *    kind is ONE parameter (`yom`), so the closing rule plugs in at one place.
  *  · A day adds ONE station or ONE public card to the shift (build condition 1); Shabbat's own shift has its three (the bread, the musaf,
- *    the division); Chanukah's jug rides along with any other day of its eight. Nothing is lost by a day missed: no streak, no reward for
+ *    the division); on RC (whose public card replaces the private one) the jug of Chanukah or a Friday's blasts ride along. Nothing is lost by a day missed: no streak, no reward for
  *    coming in, Shabbat comes every week. */
 import { dayInfo } from '../../calendar.js';
 
@@ -34,16 +34,18 @@ export function kindOf(date) {
   if (h === 'pesach' && I.holiday.day >= 3 && I.holiday.day <= 6) return 'cholpesach';
   if (I.weekday === 6 || I.weekday === 0) return 'shabbat';                          // (Shabbat itself, and motzash/Sunday: the Shabbat that was)
   if (I.isRoshChodesh) return 'rc';
+  if (I.weekday === 5) return 'erev';                                                // (a Friday ends with the six blasts, Chanukah or not)
   if (h === 'chanukah') return 'chanukah';
-  if (I.weekday === 5) return 'erev';
   return 'chol';
 }
 /** the Chanukah jug rides along with the day's own change during the eight days (condition 15) */
 export const chanukahOn = (date) => { const I = dayInfo(new Date(T(date))); return !!(I.holiday && I.holiday.id === 'chanukah'); };
-/** the day's items for the shift: its own, plus the jug in Chanukah */
+/** the day's items for the shift (condition 1: the regular shift grows by at most one station or ONE public card). RC's great musaf
+ *  replaces the private card, so on RC the day may add one more: the blasts on a Friday, else the jug in Chanukah. Shabbat (three,
+ *  instead of the card) and a plain Friday take nothing more — the altar grows by shifts played, so a day without the jug loses nothing. */
 export function itemsOf(kind, date) {
   const it = (DAYS[kind] || DAYS.chol).items.slice();
-  if (date != null && kind !== 'chanukah' && chanukahOn(date) && !it.includes('pach')) it.push('pach');
+  if (kind === 'rc' && date != null) { const I = dayInfo(new Date(T(date))); if (I.weekday === 5) it.push('tekiot'); else if (chanukahOn(date)) it.push('pach'); }
   return it;
 }
 /** the next appointment from the date: the first day within 60 whose kind differs and is not chol/erev */
@@ -55,7 +57,7 @@ export function nextOf(date) {
 /** the board's two lines: "היום: …" and, small, the Hebrew date and the next appointment */
 export function boardOf(date, kind) {
   const I = dayInfo(new Date(T(date))), k = kind || kindOf(date), D = DAYS[k] || DAYS.chol, n = nextOf(date);
-  const extra = k !== 'chanukah' && chanukahOn(date) ? ' · חנוכה: הפך' : '';
+  const it = itemsOf(k, date), extra = k !== 'chanukah' && it.includes('pach') ? ' · חנוכה: הפך' : k === 'rc' && it.includes('tekiot') ? ' · ושש תקיעות' : '';
   return { kind: k, big: `היום: ${D.he}. ${D.line}${extra}`, small: `${I.hebrew.dayHe} ב${I.hebrew.monthHe}${n ? ` · עוד ${n.days === 1 ? 'יום אחד' : n.days + ' ימים'}: ${n.he}` : ''}`, chanukah: chanukahOn(date) };
 }
 /** Shabbat's song: the musaf's part of Ha'azinu this week (Rosh Hashana 31a: הזי"ו ל"ך, one part a Shabbat, in turn) */

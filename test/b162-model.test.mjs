@@ -12,12 +12,13 @@ const stars = (M) => M.result().stars;
 test('calendar: the day kinds by the real Jerusalem calendar', () => {
   assert.equal(kindOf(new Date('2026-12-08T10:00:00Z')), 'chanukah');           // 28 Kislev 5787
   assert.equal(kindOf(new Date('2026-12-12T10:00:00Z')), 'shabbat');
-  assert.equal(kindOf(new Date('2026-12-11T10:00:00Z')), 'rc');                  // 1 Tevet (a Friday in Chanukah: RC first, the jug rides along)
-  assert.deepEqual(itemsOf('rc', new Date('2026-12-11T10:00:00Z')), ['musafrc', 'pach']);
+  assert.equal(kindOf(new Date('2026-12-11T10:00:00Z')), 'rc');                  // 1 Tevet (a Friday in Chanukah: RC first, then the blasts)
+  assert.deepEqual(itemsOf('rc', new Date('2026-12-11T10:00:00Z')), ['musafrc', 'tekiot']);
   assert.equal(kindOf(new Date('2027-01-08T10:00:00Z')), 'erev');                // 29 Tevet, a plain Friday
   assert.equal(kindOf(new Date('2027-02-08T10:00:00Z')), 'rc');                  // 1 Adar I 5787 (Monday)
   assert.match(boardOf(new Date('2026-12-08T10:00:00Z')).small, /ראש חודש טבת/);
-  assert.deepEqual(itemsOf('shabbat', new Date('2026-12-12T10:00:00Z')), ['panim', 'musafs', 'chaluka', 'pach']);
+  assert.deepEqual(itemsOf('shabbat', new Date('2026-12-12T10:00:00Z')), ['panim', 'musafs', 'chaluka']);   // (Shabbat Chanukah: three, no more)
+  assert.deepEqual(itemsOf('rc', new Date('2026-12-10T10:00:00Z')), ['musafrc', 'pach']);   // (30 Kislev, Thursday in Chanukah)
   for (const k of Object.keys(DAYS)) assert.ok(DAYS[k].he && DAYS[k].line);
 });
 

@@ -165,7 +165,7 @@ export const CHALUKA_ACT = stationAct({
   model: (lv, n) => makeChaluka({ lv, n }),
   place: () => ({ x: CHL.table.x, y: HF + 1.5, z: CHL.table.z }),
   cam: () => CHL.cam,
-  build(A, D, S) { S.g = [CHL.north, CHL.south].map((p, i) => { const k = kohenMesh(A, { robe: i ? '#E9E2D0' : '#F6F2E6' }); k.position.set(p.x, HF, p.z); return k; }); S.pos = null; S.v = 0; S.dir = null; S.turn = 0; },
+  build(A, D, S) { S.pos = null; S.v = 0; S.dir = null; S.turn = 0; },   // (the two groups are drawn round the table: no figure in front of the camera)
   claim(f, A, D, S) {
     if (D.phase === 'keys') { if (hitBtn(f, S.key)) { D.keys(); A.snd('fanfare'); } return null; }
     const T = { x: A.W / 2 - 110, y: A.H / 2 - 20, w: 220, h: 110 };

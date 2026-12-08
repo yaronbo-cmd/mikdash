@@ -62,6 +62,9 @@ export const CSS = `
 .b41-go{position:absolute;right:14px;bottom:12px;display:flex;align-items:stretch;gap:8px}
 .b41-next{display:flex;flex-direction:column;justify-content:center;min-width:170px;padding:4px 12px!important;border-radius:14px;background:linear-gradient(#2A4FB8,#183482)!important;text-align:right}
 .b41-next small{font-size:11px;font-weight:800;color:#BFD6FF}.b41-next b{font-size:15px}
+.b41-next{position:relative;border:3px solid var(--gold,#FFC93C)!important}.b41-arw{position:absolute;left:-11px;top:50%;margin-top:-10px;font-style:normal;font-size:16px;line-height:20px;color:#FFC93C;text-shadow:0 1px 0 #000}
+.b41-tile[data-new]{animation:b41newg 1.1s ease-in-out 5;box-shadow:0 0 18px 5px #FFE066}.b41-tile[data-new]::after{content:'חדש!';position:absolute;top:-8px;right:-6px;background:#46C35A;color:#fff;font-size:11px;font-weight:900;padding:1px 6px;border-radius:9px;border:2px solid #10351A}
+@keyframes b41newg{50%{transform:scale(1.1);box-shadow:0 0 26px 9px #FFE066}}
 .b41-work{min-width:190px;height:76px;font:900 30px Heebo,system-ui;border-radius:20px}
 .b41-work::before{content:'';position:absolute;inset:-14px;border-radius:30px;background:radial-gradient(closest-side,rgba(255,226,102,.55),rgba(255,226,102,0));z-index:-1;pointer-events:none}
 .b41-work.pulse{animation:b41pulse 1.6s ease-in-out infinite}

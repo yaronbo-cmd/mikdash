@@ -131,16 +131,22 @@ export function createUI(H, B) {
     const shown = (k) => opened(k) || OPEN_AFTER[k] === NEXTL;   // (mishmar: the trial shift after the kiyor)
     const opened = (k) => !(k in OPEN_AFTER) || MAXD >= OPEN_AFTER[k] || !!globalThis.__ICHUD_ALL;
     const lockTile = (k, ico, n) => `<button class="b41-btn b41-tile lock" data-a="later" data-k="${OPEN_AFTER[k]}">${ico}<span class="b41-t">${n}</span>${ICO.lockS}</button>`;
+    // round 3 (Gemini: the change between stages must not feel like a bug): a button that has just opened glows with a "חדש!" ribbon
+    // the first time the home shows it, and is remembered as seen in the one save (b141.seenOpen)
+    const seenO = B.b.seenOpen || (B.b.seenOpen = []);
+    const freshK = Object.keys(OPEN_AFTER).filter((k) => OPEN_AFTER[k] > 0 && MAXD >= OPEN_AFTER[k] && !seenO.includes(k) && !globalThis.__ICHUD_ALL);
+    if (freshK.length) { seenO.push(...freshK); try { H.persist(); } catch (e) {} }
+    const markNew = (html) => freshK.reduce((h, k) => h.replace(['shop', 'osef', 'missions'].includes(k) ? `data-a="${k}"` : `data-k="${k}"`, (m) => `${m} data-new="1"`), html);
     // ── /ichud ──
     const tile = (a, ico, n, dot, lock) => `<button class="b41-btn b41-tile${lock ? ' lock' : ''}" data-a="${a}">${ico}<span class="b41-t">${n}</span>${dot ? `<span class="b41-dot">${dot}</span>` : ''}${lock ? ICO.lockS : ''}</button>`;
     const extra = (side) => sl.filter(([, o]) => (o.side || 'left') === side).filter(([k]) => shown(k)).map(([k, o]) => !opened(k) ? lockTile(k, o.icon || ICO.osef, esc(o.label || k)) : tile('slot', o.icon || ICO.osef, esc(o.label || k), (() => { try { const n = o.badge ? o.badge() : 0; return typeof n === 'number' && n > 9 ? '9+' : n; } catch (e) { return 0; } })(), false).replace('data-a="slot"', `data-a="slot" data-k="${esc(k)}"`)).join('');
     const L = C.LOOKS.find((x) => x.id === B.b.look) || C.LOOKS[0];
-    return `<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
+    return markNew(`<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
       <div class="b41-top">${profileCard()}<div class="b41-pb"></div><button class="b41-btn w b41-menu" data-a="menu" aria-label="תפריט">${ICO.menu}${B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length ? '<span class="b41-dot" style="min-width:16px;height:16px;top:-7px;left:-7px"></span>' : ''}</button></div>
       <div class="b41-col l${3 + sl.filter(([, o]) => (o.side || 'left') === 'left').length > 4 ? ' many' : ''}">${opened('shop') ? tile('shop', ICO.shop, 'שוק') : shown('shop') ? lockTile('shop', ICO.shop, 'שוק') : ''}${opened('osef') ? tile('osef', ICO.osef, 'אוסף', dotOsef) : shown('osef') ? lockTile('osef', ICO.osef, 'אוסף') : ''}${opened('missions') ? tile('missions', ICO.missions, 'משימות', dotMis) : shown('missions') ? lockTile('missions', ICO.missions, 'משימות') : ''}${extra('left')}</div>
       <div class="b41-col r s2${1 + sl.filter(([, o]) => o.side === 'right').length > 4 ? ' many' : ''}">${tile('team', ICO.team, 'הצוות', (() => { try { return EXT.teamDot ? EXT.teamDot() : 0; } catch (e) { return 0; } })(), !EXT.screens.has('team'))}${extra('right')}</div>${EXT.home.map((f) => { try { return f() || ''; } catch (e) { return ''; } }).join('')}
       <div class="b41-name"><b class="b41-t">${esc(L.n)}</b><small class="b41-t">${esc(p.stageName || '')}</small></div>
-      <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small></button>` : p.stageName ? `<button class="b41-btn b41-next" data-a="work"><small>היעד הבא</small><b class="b41-t">${esc(p.stageName)}</b><small>ממשיכים מאיפה שעצרת</small></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`;
+      <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small><i class="b41-arw">◀</i></button>` : p.stageName ? `<button class="b41-btn b41-next" data-a="work"><small>היעד הבא</small><b class="b41-t">${esc(p.stageName)}</b><small>ממשיכים מאיפה שעצרת</small><i class="b41-arw">◀</i></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`);
   }
   function openHome(o = {}) {
     if (home) { refreshHome(); return; }

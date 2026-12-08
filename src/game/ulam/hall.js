@@ -16,17 +16,17 @@ import { el, btn, esc, fmt, sleep, fxLayer, center, rankBadge, CROWN, LOCK, PICK
 import * as M from './model.js';
 import { goalLines } from './otzar.js';
 
-// ── u143 ── wave 2 (spec gal-2 §1.1): the fixed order אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · מגדל הנדבכים ·
-// החפירה (= model GAMES); the catalog: these 7 built + 9 "בקרוב"
-export const ORDER = ['daily', 'otzar', 'kela', 'gazit', 'chevel', 'migdal', 'chafira'];
-export const FUTURE = ['ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
+// ── u143 ── wave 2 (spec gal-2 §1.1): the fixed order = model GAMES
+// ── u148 ── wave 3 (spec gal-3 §1.1): אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · שיר הלויים · מגדל הנדבכים ·
+// עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("10 באולם · 6 בבניות הבאות")
+export const ORDER = M.GAMES.slice();
+export const FUTURE = ['ספר האוסף', 'Wordle של המקדש', 'מרוץ המעלות', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
 // ── u164 ── the second tab "חיי המקדש": its cards, in this order (the first tab's ORDER is untouched)
 export const HAYEI_ORDER = ['shearim', 'shomrim'];
 /** the hall's open tab ('ulam' | 'hayei'), kept across the hall's rebuilds (a run, the back button) */
 let hallTab = 'ulam';
 export const setHallTab = (t) => { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; };
-export const hallTabOf = () => hallTab;
-const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'] };
+const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'] };   // ── u148 ──   // ── ichud ── (148 + 164)
 
 /** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
 export function backdrop(host) {
@@ -63,9 +63,11 @@ export function prizeIcon(item) {
 export function prizeTo(item) {
   if (!item) return '';
   if (item.kind === 'game') return `לפתיחת ${M.GAME_HE[item.game] || 'משחק חדש'}`;
-  if (item.kind === 'points') return `ל־${fmt(item.n)} נקודות${item.also ? ` ולפתיחת ${M.GAME_HE[item.also]}` : ''}`;   // ── u143 ── (300: also opens migdal)
-  if (item.kind === 'pick') return 'למכוש';
-  return /symbol/.test(item.item || '') ? 'לסמל' : 'לקלף אוסף';
+  // ── u148 ── §1.1: "ולפתיחת <game>" for every kind of prize that also opens a game (300 migdal, 400 shir, 500 regel, 600 shayara)
+  const also = item.also && M.GAME_HE[item.also] ? ` ולפתיחת ${M.GAME_HE[item.also]}` : '';
+  if (item.kind === 'points') return `ל־${fmt(item.n)} נקודות${also}`;   // ── u143 ── (300: also opens migdal)
+  if (item.kind === 'pick') return `למכוש${also}`;
+  return (/symbol/.test(item.item || '') ? 'לסמל' : 'לקלף אוסף') + also;
 }
 
 /** ── u142 review round 1 ── "אתגר היום": an event teaser (its own drawing, three example tasks from the hall's games, "opens in the next
@@ -111,7 +113,7 @@ export function topRow(H) {
     // ── u143 review 1 (H3) ── the strip names concretely what opens next: the next game still locked, with its small icon
     // ("עוד 10 כתרים: מגדל הנדבכים"); when every game is open, the next prize as before
     const ng = nextGameOf(u, H.reg);
-    const line = ng ? `<i class="u-rgic" style="--t1:${TINT[ng.id][0]};--t2:${TINT[ng.id][1]}">${GICON[ng.id] || '·'}</i>עוד <b>${fmt(ng.left)}</b> כתרים: <b>${esc(M.GAME_HE[ng.id])}</b>`
+    const line = ng ? `<i class="u-rgic" style="--t1:${(TINT[ng.id] || TINT.daily)[0]};--t2:${(TINT[ng.id] || TINT.daily)[1]}">${GICON[ng.id] || '·'}</i>עוד <b>${fmt(ng.left)}</b> כתרים: <b>${esc(M.GAME_HE[ng.id])}</b>`
       : rn.item ? `עוד <b>${fmt(left)}</b> כתרים ${esc(prizeTo(rn.item))}` : 'כל דרך הכתרים הושלמה!';
     road.innerHTML = `<span class="u-rcrown">${CROWN(26)}<b class="u-rn">${fmt(rn.total)}</b></span><span class="u-rtrack"><span class="u-rbar u-rbar2"><i style="width:${Math.max(rn.frac > 0 ? 4 : 0, Math.round(rn.frac * 100))}%"></i><em>${rn.item ? `${fmt(rn.total - rn.prev)}/100` : ''}</em></span><span class="u-rprize k-${rn.item ? rn.item.kind : 'done'}">${prizeIcon(rn.item)}</span></span><small class="${ng ? 'u-rnext' : ''}">${line}</small>${dot ? '<span class="u-dot"></span>' : ''}`;
     if (!mount) { const p = H.purse(); purse.innerHTML = `<div class="u-pline"><span class="u-coin">◉</span><b>${fmt(p.points)}</b><span class="u-coin d">◎</span><b>${fmt(p.dinars)}</b></div>`; }
@@ -123,7 +125,7 @@ export function topRow(H) {
 }
 
 /* ── u143 review 1 (H3) ── the games' small icons (the challenge's set) and the next game the crown road opens */
-const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shearim: '⛩', shomrim: '✦' };
+const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿', shearim: '⛩', shomrim: '✦' };   // ── u148 ── (the share icons, §1.4)   // ── u164 ── ── ichud ──
 export function nextGameOf(u, reg) {
   const t = M.roadTotal(u);
   let best = null;
@@ -181,7 +183,7 @@ function card(H, id, k) {
   } else if (open) {
     const r = M.cardRank(u, id), tags = [];
     const played = u.best[id] && Object.keys(u.best[id]).length;
-    if (!played) tags.push('<span class="u-tag new">חדש</span>');
+    if (!played) { tags.push('<span class="u-tag new">חדש</span>'); if (id !== 'daily') { c.classList.add('u-fresh'); c.appendChild(el('span', 'u-ribbon', 'חדש!')); } }   // ── u148 review 1 ── a gold glowing frame and a ribbon
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
     c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
@@ -241,18 +243,47 @@ export function hallScreen(H) {
   s.appendChild(bottom);
   // the row starts at the right edge (RTL) and scrolls by a touch drag or the wheel
   row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { row.scrollLeft -= e.deltaY; e.preventDefault(); } }, { passive: false });
-  return { el: s, top, update: () => top.update(), destroy() { for (const c of cards) c._destroy(); s.remove(); }, tab: (t) => { if (t !== hallTab) { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; fill(); } } };
+  // ── u148 review 1 ── discovery: the row scrolls to the card a child should see first — a new (open, never played) wave-3 game, else any
+  // new game, else the next game the crown road opens — when it is not already in full view
+  const target = hallTab === 'hayei' ? null : discoverOf(H.u(), H.reg, (id) => H.direct === id);
+  if (target) {
+    const tc = cards[ORDER.indexOf(target)];
+    if (tc) {
+      tc.classList.add('u-disc');   // (a marker only: '.u-goal' is the game screen's goal line)
+      let tries = 0;
+      const go = () => {
+        if (!s.isConnected || row.clientWidth === 0) { if (tries++ < 40) setTimeout(go, 50); return; }
+        const r = row.getBoundingClientRect(), c = tc.getBoundingClientRect();
+        if (c.left >= r.left + 8 && c.right <= r.right - 8) return;
+        row.style.scrollSnapType = 'none';
+        row.scrollLeft += (c.left + c.width / 2) - (r.left + r.width / 2);
+        setTimeout(() => { row.style.scrollSnapType = ''; }, 80);
+      };
+      requestAnimationFrame(go);
+    }
+  }
+  return { el: s, top, update: () => top.update(), destroy() { for (const c of cards) c._destroy(); s.remove(); }, tab: (t) => { if (t !== hallTab) { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; fill(); } } };   // ── ichud ── (148 discovery + 164 tabs)
+}
+
+/** ── u148 review 1 ── the card the hall's row shows first: a new wave-3 game (open, not played), else any new game, else the next to unlock */
+export const WAVE3 = Object.freeze(['shir', 'regel', 'shayara']);
+export function discoverOf(u, reg, direct = () => false) {
+  const fresh = (id) => id !== 'daily' && reg && reg[id] && (M.isOpen(u, id) || direct(id)) && !(u.best && u.best[id] && Object.keys(u.best[id]).length);
+  const w = ORDER.find((id) => WAVE3.includes(id) && fresh(id));
+  if (w) return w;
+  const any = ORDER.find(fresh); if (any) return any;
+  const ng = nextGameOf(u, reg); return ng ? ng.id : null;
 }
 
 /** the catalog of 16 tiles → { el, destroy } */
 export function catalogScreen(H) {
   const s = el('div', 'u-cat u-screen u-in-r');
-  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות` + ` · ${HAYEI_ORDER.length} בחיי המקדש`));   // ── u143 ── "7 באולם · 9 בבניות הבאות"
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine() + ` · ${HAYEI_ORDER.length} בחיי המקדש`));   // ── u148 ── "10 באולם · 6 בבניות הבאות"
   const grid = el('div', 'u-catgrid');
   const u = H.u();
-  for (const id of ORDER) {   // ── u143 ── the 7 built, in the hall's order
+  for (const id of ORDER) {   // ── u143 ── the built games, in the hall's order (── u148 ── 10)
     const mod = H.reg[id], open = !!mod && (M.isOpen(u, id) || H.direct === id);
-    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
+    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
   for (const id of HAYEI_ORDER) {   // ── u164 ── the "חיי המקדש" games, open from the start
@@ -305,7 +336,8 @@ export function gameScreen(H, id, opts = {}) {
       side.innerHTML = '';
       const key = String(L.id), endless = key === 'endless';
       let goals = L.goals || {};
-      if (endless) { const t = M.endlessTarget(u, id); goals = { ok: `לנקות ${Math.ceil(t * 0.6)} נדבכים במשחק אחד`, good: `יעד היום: לנקות ${t} נדבכים במשחק אחד`, perfect: `לנקות ${Math.ceil(t * 1.3)} נדבכים במשחק אחד` }; }
+      // ── u148 ── §1.1: a module that gives its endless row `goals` and `unit` (shir 'תווים', regel 'מטרים') words it; else gazit's
+      if (endless && !(L.unit && L.goals && L.goals.ok)) { const t = M.endlessTarget(u, id); goals = { ok: `לנקות ${Math.ceil(t * 0.6)} נדבכים במשחק אחד`, good: `יעד היום: לנקות ${t} נדבכים במשחק אחד`, perfect: `לנקות ${Math.ceil(t * 1.3)} נדבכים במשחק אחד` }; }
       side.appendChild(el('div', 'u-sidet', `${esc(L.title || '')}${endless ? ` <span class="u-tag goal">יעד היום: ${M.endlessTarget(u, id)}</span>` : ''}`));
       if (endless) { const e = u.endless[id]; side.appendChild(el('div', 'u-rec', `השיא שלך: <b>${fmt(e ? e.record : 0)}</b>`)); }
       side.appendChild(goalLines(goals, endless ? (u.endless[id] && u.endless[id].dayPaid) : (u.best[id] || {})[key]));
@@ -324,7 +356,9 @@ export function gameScreen(H, id, opts = {}) {
   return { el: s, destroy() { try { if (sub && sub.destroy) sub.destroy(); } catch (e) { /* */ } s.remove(); } };
 }
 /** what a game's levels() is given: every G.ulam field, plus ulam and best (each coder's contract note) */
-export const levelsCtx = (u, id) => ({ ...u, ulam: u, best: u.best[id] || {} });
+export const levelsCtx = (u, id) => ({ ...u, ulam: u, best: u.best[id] || {}, rank: M.rankOf(u.crowns[id]), target: M.endlessTarget(u, id) });   // ── u148 ── (+ rank, target: the endless rows of shir / regel)
+/** ── u148 ── the catalog's heading from the lengths: "10 באולם · 6 בבניות הבאות" */
+export const catalogLine = () => `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות`;
 
 /** the crown road (Trophy Road): every 100 to 2,000 → { el, destroy } */
 export function roadScreen(H) {
@@ -430,6 +464,12 @@ export function hallCss() {
 .u142 .u-tags{position:absolute;top:calc(14px*var(--k));right:calc(14px*var(--k));display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .u142 .u-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:9px;font-size:calc(12px*var(--k));font-weight:900;box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-3deg)}
 .u142 .u-tag.new{background:linear-gradient(180deg,#9AF07A,#3AA02A);color:#fff}.u142 .u-tag.goal{background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304}
+/* ── u148 review 1 ── a new (just opened, never played) card: a gold glowing frame and a "חדש!" ribbon across its corner */
+.u142 .u-card.u-fresh{border-color:#FFE27A;box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 0 0 2px #FFC83A,0 0 calc(22px*var(--k)) rgba(255,205,70,.85),inset 0 2px 0 rgba(255,255,255,.6);animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both,u-freshglow 1.8s ease-in-out .4s infinite}
+@keyframes u-freshglow{0%,100%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 0 0 2px #FFC83A,0 0 calc(14px*var(--k)) rgba(255,205,70,.6),inset 0 2px 0 rgba(255,255,255,.6)}50%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 0 0 3px #FFE27A,0 0 calc(30px*var(--k)) rgba(255,215,90,1),inset 0 2px 0 rgba(255,255,255,.6)}}
+.u142 .u-card .u-ribbon{position:absolute;top:calc(10px*var(--k));left:calc(-8px*var(--k));z-index:5;padding:2px calc(14px*var(--k)) 2px calc(12px*var(--k));border-radius:4px 10px 10px 4px;background:linear-gradient(180deg,#FFF3A0,#F2A81D 60%,#C77A0A);color:#3A2304;font:900 max(14px,calc(15px*var(--k)))/1.2 "Heebo",sans-serif;box-shadow:0 2px 0 #7A4A06,0 3px 8px rgba(0,0,0,.45);transform:rotate(-8deg);pointer-events:none}
+.u142 .u-card.u-fresh .u-tag.new{display:none}
+@media (prefers-reduced-motion:reduce){.u142 .u-card.u-fresh{animation:u-cardin .36s both}}
 .u142 .u-tag.pick{background:linear-gradient(180deg,#FFFFFF,#C9CED6);color:#2A2F38}.u142 .u-tag.hard{background:#5A4A3A;color:#fff}
 /* ── u142 integ ── a locked card: the game's OWN card, drawn, in a dark desaturated silhouette (its tint kept, dimmed), the lock over it
    (was a flat black box: brightness .32 + contrast 1.5 crushed the art to black) */
@@ -519,6 +559,8 @@ export function hallCss() {
 .u142 .u-node .u-nst{position:absolute;bottom:-14px;font-size:calc(13px*var(--k))}.u142 .u-node .u-nst em{color:rgba(0,0,0,.35)}
 .u142 .u-node .u-nst em.on{color:#FFD45A;text-shadow:0 0 2px #7A4A06,0 0 4px #7A4A06}
 .u142 .u-gl.got{padding-left:30px}
+/* ── u148 r4 ── a module's perfect goal with big (shayara): at least 16 CSS px, one condition group a line */
+.u142 .u-gl.two b{font-size:max(15px,calc(15px*var(--k)))}.u142 .u-gl.two span{white-space:pre-line;font-size:max(16px,calc(16px*var(--k)));font-weight:700;line-height:1.25}
 /* the crown road */
 .u142 .u-track{flex:1;overflow-x:auto;overflow-y:hidden;position:relative;min-height:0;scrollbar-width:thin}
 .u142 .u-tinner{position:relative;height:100%;min-height:calc(220px*var(--k))}

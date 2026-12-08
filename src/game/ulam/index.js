@@ -6,6 +6,7 @@
  *    · the base's home slot 'games' (base.js homeSlot) — the button moves there when the base's home screen is on the branch
  *    · the links #ulam · #otzar · #gazit · #chevel · #chafira, with a digit for a level (#gazit3, #otzar3 = the quarry's level 3);
  *      ── u164 ── + #shearim · #shomrim (the "חיי המקדש" tab; #shearim2 = its level 2);
+ *      ── u148 ── + #shir · #regel · #shayara (#shir7), and #shir-listen (the listening page of shir, spec gal-3 §2.12.ב);
  *      a direct link always opens the game, even when it is locked (for testing)
  *   window.__ULAM = { open, state, play, close } (tests and robots)
  * The games come from src/game/ulam/<game>/index.js (named exports GAZIT, CHEVEL, CHAFIRA); a missing file or export = "בקרוב".
@@ -35,11 +36,17 @@ const safeMod = (f) => { try { return okMod(f()); } catch (e) { return null; } }
 REG.daily = safeMod(() => DY.DAILY);
 REG.shearim = safeMod(() => SR.SHEARIM); REG.shomrim = safeMod(() => SM.SHOMRIM);   // ── u164 ──
 REG.kela = null; REG.migdal = null;
+REG.shir = null; REG.regel = null; REG.shayara = null;   // ── u148 ── wave 3 (spec gal-3 §1.2), the same dynamic import
 const loadW2 = (id, name, imp) => { try { return imp().then((m) => { REG[id] = safeMod(() => m[name] || (m.default && m.default.id === id ? m.default : null) || Object.values(m).find((x) => x && typeof x === 'object' && x.id === id)); }, (e) => { console.warn('[ulam] ' + id + ' not loaded', e && e.message); }); } catch (e) { return Promise.resolve(); } };
 export const regReady = Promise.all([
   loadW2('kela', 'KELA', () => import('./kela/index.js')),
   loadW2('migdal', 'MIGDAL', () => import('./migdal/index.js')),
+  loadW2('shir', 'SHIR', () => import('./shir/index.js')),
+  loadW2('regel', 'REGEL', () => import('./regel/index.js')),
+  loadW2('shayara', 'SHAYARA', () => import('./shayara/index.js')),
 ]).catch(() => {});
+/** ── u148 ── §1.2: the games whose inner best score index.js keeps in u.scores (fixed levels only) */
+export const SCORE_GAMES = Object.freeze(['kela', 'migdal', 'shir', 'regel', 'shayara']);
 const needsPickFn = typeof CF.needsPick === 'function' ? CF.needsPick : (st) => !st || st.status !== 'active' || !(st.entryStrikes > 0);
 // ── u143 ── the test clock (§1.2): window.__U143_NOW when it is a number (robots only), else the real time
 const now = () => (typeof globalThis.__U143_NOW === 'number' ? globalThis.__U143_NOW : Date.now());
@@ -149,9 +156,12 @@ export async function play(id, level, extra = {}) {
   const lv = String(level), u0 = ulam();
   const runId = `${id}:${lv}:${now().toString(36)}:${Math.random().toString(36).slice(2, 8)}`;
   const args = { level, sfx, haptic, runId, state: undefined, seen: u0.seen.slice() };   // ── u143 ── (seen: the "חדש" cards shown already, §5)
+  args.prefs = { ...M.normPrefs(u0) };   // ── u148 ── §1.2: the audio calibration and the buttons mode
+  try { if (typeof B.muted === 'function') args.muted = !!B.muted(); } catch (e) { /* */ }
   if (id === 'daily') {   // ── u143 ── §1.2: the challenge's state and the registry (it runs the other games by their own contract)
     args.state = { done: M.gi((u0.best.daily || {})[lv]), tries: (u0.daily.tries[lv] || [0, 0, 0]).slice() };
     args.reg = REG; args.step = extra && extra.step; args.direct = direct === 'daily'; args.open = (g) => M.isOpen(u0, g);
+    args.crowns = M.roadTotal(u0);   // ── u148 review 1 ── (a tasting step's result: "עוד N כתרים לפתיחת <game>")
     args.today = M.dayKey(now());   // ── u143 review 1 (D2) ── (an archive day's step says "ארכיון" over the game)
   }
   if (lv === 'endless') { const s = M.endlessSeed(u0, id, now()); args.seed = s.seed; args.rank = M.rankOf(u0.crowns[id]); args.target = M.endlessTarget(u0, id); args.free = s.free; }
@@ -174,7 +184,8 @@ export async function play(id, level, extra = {}) {
   const u = ulam();
   // ── u143 ── §5: the "חדש" cards a game showed (r.stats.seen), the inner best score of kela / migdal, the challenge's tries
   try { for (const x of (r.stats && Array.isArray(r.stats.seen) ? r.stats.seen : [])) if (typeof x === 'string' && !u.seen.includes(x)) u.seen.push(x); } catch (e) { /* */ }
-  if ((id === 'kela' || id === 'migdal') && !r.quit && r.grade != null && +r.score > 0) { if (!u.scores[id] || typeof u.scores[id] !== 'object') u.scores[id] = {}; u.scores[id][lv] = Math.max(+u.scores[id][lv] || 0, Math.floor(+r.score)); }
+  try { if (r.stats && r.stats.prefs) M.takePrefs(u, r.stats.prefs); } catch (e) { /* */ }   // ── u148 ── §1.2 (also on a quit)
+  if (SCORE_GAMES.includes(id) && lv !== 'endless' && !r.quit && r.grade != null && +r.score > 0) { if (!u.scores[id] || typeof u.scores[id] !== 'object') u.scores[id] = {}; u.scores[id][lv] = Math.max(+u.scores[id][lv] || 0, Math.floor(+r.score)); }
   if ((id === 'shearim' || id === 'shomrim') && !r.quit && r.grade != null) {   // ── u164 ── their bests (no points, no crowns: settle does those)
     if (!u.scores[id] || typeof u.scores[id] !== 'object') u.scores[id] = {};
     const sc = u.scores[id];
@@ -220,8 +231,27 @@ export async function play(id, level, extra = {}) {
   return r;
 }
 
-const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shearim|shomrim)(\d*)$/;   // ── u164 ── + shearim, shomrim   // ── u143 ── + kela, migdal, daily   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
+export const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shir|regel|shayara|shearim|shomrim)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u148 ── + shir, regel, shayara   // ── u164 ── + shearim, shomrim   // ── ichud ──
+export const LISTEN = /(?:^|#)shir-listen$/;   // ── u148 ── the listening page (spec gal-3 §2.12.ב)
+let listenEl = null;
+async function openListen() {
+  if (listenEl) return;
+  await regReady;
+  if (!REG.shir || typeof REG.shir.listen !== 'function' || listenEl) return;
+  css();
+  listenEl = el('div', 'u142-run', null, { dir: 'rtl', lang: 'he', 'data-shir-listen': '1' }); listenEl.style.cssText = 'position:fixed;inset:0;z-index:9500;direction:rtl;background:#120C24';
+  document.body.appendChild(listenEl);
+  B.hold(true);
+  const close = () => {
+    if (!listenEl) return;
+    try { listenEl.remove(); } catch (e) { /* */ } listenEl = null; B.hold(false);
+    if (LISTEN.test(location.hash)) { try { const rest = location.hash.replace(LISTEN, ''); history.replaceState(null, '', location.pathname + location.search + (rest && rest !== '#' ? rest : '')); } catch (e) { /* */ } }
+  };
+  const h = REG.shir.listen({ root: listenEl, onClose: close });
+  if (!h) close();
+}   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
 function fromHash() {
+  if (LISTEN.test(location.hash || '')) { if (!running) { if (root) closeHall(); openListen(); } return true; }   // ── u148 ──
   const m = HASH.exec(location.hash || ''); if (!m) return false;
   if (running) return false;   // (a run is on: the link waits; the game owns the screen)
   const g = m[1] === 'ulam' ? null : m[1], n = m[2] ? +m[2] : null;

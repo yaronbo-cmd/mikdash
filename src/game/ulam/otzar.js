@@ -226,7 +226,8 @@ export function goalLines(G, best) {
   const box = el('div', 'u-goals');
   for (const [k, cls] of [['ok', 'silver'], ['good', 'gold'], ['perfect', 'perf']]) {
     const got = gi(best) >= gi(k);
-    box.appendChild(el('div', `u-gl ${cls}${got ? ' got' : ''}`, `<b>${GRADE_HE[k]}${k === 'perfect' ? '!' : ''}</b><span>${esc(G[k] || '')}</span>${got ? '<i>✓</i>' : ''}`));
+    // ── u148 r4 ── a module's goals with `big` (shayara) set the perfect line larger, line by line ('\n': "בלי לאבד לב" / "36 נקודות · ציד משולש")
+    box.appendChild(el('div', `u-gl ${cls}${got ? ' got' : ''}${G.big && k === 'perfect' ? ' two' : ''}`, `<b>${GRADE_HE[k]}${k === 'perfect' ? '!' : ''}</b><span>${esc(G[k] || '')}</span>${got ? '<i>✓</i>' : ''}`));
   }
   return box;
 }

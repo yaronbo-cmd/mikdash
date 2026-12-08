@@ -9,14 +9,24 @@
  * A game missing from the registry (a fault) → the gazit task of the same tier and the same index (§4.2).
  * POOL is the final table: the spec's table with the replacements of tools/p143-daily-check.mjs (bands: easy ≥ 70%, medium 35–70%,
  * hard 5–35% for the game's own calibration bot) — every replacement is listed in REPLACED below.
+ * ── u148 ── nine games (docs/specs/mischakei-beinayim-gal-3-he.md §1.4): the archive never changes after the fact —
+ *   a date before SWITCH3 (i < iS) keeps the formula above, untouched (tasks6);
+ *   from SWITCH3 on (j = i − iS): step s is from G9[(j + OFF9[s]) mod 9], OFF9 = [0, 2, 5], the task POOL[g][s][floor(j/9) mod 5] (tasks9).
+ *   The differences 2, 3, 5 are not 0 mod 9 (three different games a day); a (game, tier) comes every 9 days, at most 4 times in 30
+ *   days with four different pool indices; every game's 15 tasks differ; {0, 2, 5} is not shift-symmetric mod 9 (9 different
+ *   triples). The cycle: 45 days. The new games' tasks: the spec's table after tools/p148-daily-check.mjs (REPLACED).
  * ──────────────────────────────────────────────────────────────────────────── */
 export const EPOCH = 20261201;
+/** ── u148 ── the day the nine-game formula starts: the dayKey of build 148's publish day */
+export const SWITCH3 = 20261203;
+export const G9 = Object.freeze(['gazit', 'shir', 'chevel', 'kela', 'regel', 'chafira', 'migdal', 'shayara', 'otzar']);
+export const OFF9 = Object.freeze([0, 2, 5]);
 export const G6 = Object.freeze(['gazit', 'chevel', 'kela', 'chafira', 'migdal', 'otzar']);
 export const OFF = Object.freeze([0, 2, 3]);
 export const TIERS = Object.freeze(['קל', 'בינוני', 'קשה']);
 export const ARCHIVE_DAYS = 30;
 /** the share symbols (§4.4) */
-export const ICON = Object.freeze({ gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆' });
+export const ICON = Object.freeze({ gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', shir: '♫', regel: '➚', shayara: '∿' });   // ── u148 ── + shir, regel, shayara
 
 const t = (level, need) => Object.freeze([level, need]);
 const q = (n) => `otzar:quarry:${n}`, f = (n) => `otzar:forest:${n}`;
@@ -52,6 +62,22 @@ export const POOL = Object.freeze({
     [t(q(6), 'good'), t(q(8), 'good'), t(f(2), 'good'), t(q(10), 'good'), t(f(3), 'good')],
     [t(q(9), 'perfect'), t(q(12), 'perfect'), t(f(5), 'perfect'), t(q(14), 'perfect'), t(f(6), 'perfect')],
   ],
+  // ── u148 ── the wave-3 games (gal-3 §1.4), after the bands check of tools/p148-daily-check.mjs
+  shir: [
+    [t(2, 'ok'), t(4, 'ok'), t(6, 'ok'), t(3, 'ok'), t(8, 'ok')],
+    [t(11, 'good'), t(9, 'good'), t(22, 'ok'), t(19, 'good'), t(14, 'good')],
+    [t(10, 'perfect'), t(23, 'good'), t(20, 'good'), t(13, 'perfect'), t(16, 'perfect')],
+  ],
+  regel: [
+    [t(1, 'ok'), t(3, 'ok'), t(5, 'ok'), t(2, 'ok'), t(7, 'ok')],
+    [t(19, 'good'), t(21, 'good'), t(20, 'good'), t(22, 'good'), t(23, 'ok')],
+    [t(9, 'perfect'), t(16, 'perfect'), t(17, 'perfect'), t(12, 'perfect'), t(18, 'perfect')],
+  ],
+  shayara: [
+    [t(1, 'ok'), t(2, 'ok'), t(4, 'ok'), t(3, 'ok'), t(6, 'ok')],
+    [t(17, 'good'), t(2, 'perfect'), t(23, 'ok'), t(4, 'perfect'), t(24, 'ok')],
+    [t(22, 'perfect'), t(21, 'perfect'), t(23, 'perfect'), t(14, 'perfect'), t(20, 'perfect')],
+  ],
 });
 /** the replacements made by the bands check (game, tier, index: from → to, and why) — filled by the check's report */
 export const REPLACED = Object.freeze([
@@ -86,6 +112,41 @@ export const REPLACED = Object.freeze([
   { game: 'kela', tier: 1, index: 2, from: [14, 'good'], to: [9, 'good'], rate: [0.93, 0.61] },
   { game: 'kela', tier: 1, index: 3, from: [20, 'good'], to: [14, 'perfect'], rate: [0.97, 0.53] },
   { game: 'migdal', tier: 2, index: 0, from: [29, 'perfect'], to: [23, 'perfect'], rate: [0.04, 0.21] },
+  { game: 'shir', tier: 1, index: 0, from: [5, 'good'], to: [11, 'good'], rate: [0.84, 0.61] },
+  { game: 'shir', tier: 1, index: 2, from: [12, 'ok'], to: [17, 'ok'], rate: [0.93, 0.65] },
+  { game: 'shir', tier: 1, index: 3, from: [7, 'good'], to: [19, 'good'], rate: [0.73, 0.40] },
+  { game: 'shir', tier: 1, index: 4, from: [14, 'ok'], to: [21, 'ok'], rate: [0.87, 0.66] },
+  { game: 'shir', tier: 2, index: 1, from: [16, 'good'], to: [23, 'good'], rate: [0.61, 0.09] },
+  { game: 'shir', tier: 2, index: 4, from: [22, 'ok'], to: [16, 'perfect'], rate: [0.67, 0.18] },
+  { game: 'regel', tier: 1, index: 2, from: [11, 'ok'], to: [24, 'ok'], rate: [0.95, 0.51] },
+  { game: 'regel', tier: 1, index: 4, from: [13, 'ok'], to: [23, 'ok'], rate: [0.76, 0.66] },
+  { game: 'regel', tier: 2, index: 1, from: [15, 'good'], to: [16, 'perfect'], rate: [0.54, 0.22] },
+  { game: 'regel', tier: 2, index: 2, from: [18, 'good'], to: [17, 'perfect'], rate: [0.51, 0.17] },
+  { game: 'regel', tier: 2, index: 4, from: [21, 'ok'], to: [18, 'perfect'], rate: [0.76, 0.17] },
+  { game: 'shayara', tier: 1, index: 0, from: [5, 'good'], to: [17, 'good'], rate: [0.85, 0.60] },
+  { game: 'shayara', tier: 1, index: 1, from: [7, 'good'], to: [5, 'perfect'], rate: [0.83, 0.62] },
+  { game: 'shayara', tier: 1, index: 3, from: [8, 'good'], to: [7, 'perfect'], rate: [0.95, 0.70] },
+  { game: 'shayara', tier: 2, index: 0, from: [6, 'perfect'], to: [13, 'perfect'], rate: [0.52, 0.12] },
+  { game: 'shayara', tier: 2, index: 1, from: [11, 'good'], to: [12, 'good'], rate: [0.03, 0.18] },
+  { game: 'shayara', tier: 2, index: 2, from: [14, 'good'], to: [20, 'good'], rate: [0.03, 0.07] },
+  { game: 'shayara', tier: 2, index: 4, from: [17, 'ok'], to: [11, 'ok'], rate: [0.77, 0.07] },
+  { game: 'shayara', tier: 1, index: 2, from: [10, 'ok'], to: [19, 'ok'], rate: [0.77, 0.57] },
+  { game: 'shayara', tier: 1, index: 4, from: [12, 'ok'], to: [24, 'ok'], rate: [0.78, 0.57] },
+  { game: 'shayara', tier: 2, index: 0, from: [13, 'perfect'], to: [22, 'perfect'], rate: [0.40, 0.20] },
+  { game: 'shayara', tier: 2, index: 1, from: [12, 'good'], to: [21, 'perfect'], rate: [0.53, 0.22] },
+  { game: 'shayara', tier: 2, index: 4, from: [11, 'ok'], to: [10, 'perfect'], rate: [0.93, 0.23] },
+  { game: 'regel', tier: 1, index: 0, from: [4, 'good'], to: [19, 'good'], rate: [0.87, 0.52] },
+  { game: 'regel', tier: 1, index: 1, from: [8, 'good'], to: [21, 'good'], rate: [0.83, 0.52] },
+  { game: 'regel', tier: 1, index: 3, from: [6, 'good'], to: [22, 'good'], rate: [0.80, 0.51] },
+  { game: 'shayara', tier: 1, index: 1, from: [5, 'perfect'], to: [2, 'perfect'], rate: [0.30, 0.52] },
+  { game: 'shayara', tier: 1, index: 3, from: [7, 'perfect'], to: [4, 'perfect'], rate: [0.27, 0.53] },
+  { game: 'shayara', tier: 2, index: 2, from: [20, 'good'], to: [23, 'perfect'], rate: [0.37, 0.20] },
+  { game: 'shayara', tier: 2, index: 3, from: [9, 'perfect'], to: [14, 'perfect'], rate: [0.38, 0.23] },
+  { game: 'shayara', tier: 2, index: 4, from: [10, 'perfect'], to: [20, 'perfect'], rate: [0.42, 0.13] },
+  { game: 'shir', tier: 1, index: 2, from: [17, 'ok'], to: [22, 'ok'], rate: [0.74, 0.67] },
+  { game: 'shir', tier: 1, index: 4, from: [21, 'ok'], to: [14, 'good'], rate: [0.78, 0.51] },
+  { game: 'regel', tier: 1, index: 2, from: [24, 'ok'], to: [20, 'good'], rate: [0.71, 0.50] },
+  { game: 'shayara', tier: 1, index: 2, from: [19, 'ok'], to: [23, 'ok'], rate: [0.73, 0.67] },
 ]);
 
 /* ── dates ── */
@@ -110,15 +171,35 @@ export const inArchive = (key, today) => +key <= +today && +key >= EPOCH && dayI
 
 /* ── the three steps ── */
 const mod = (a, n) => ((a % n) + n) % n;
-/** the game of step s on day i */
+/** the game of step s on day i (the six-game formula, dates before SWITCH3) */
 export const gameOf = (i, s) => G6[mod(i + OFF[s], 6)];
-/** the pool index on day i */
+/** the pool index on day i (the six-game formula) */
 export const poolIndex = (i) => mod(Math.floor(i / 6), 5);
+/** ── u148 ── the day number of SWITCH3, and the nine-game formula on j = i − iS */
+export const iS = dayIndex(SWITCH3);
+export const gameOf9 = (j, s) => G9[mod(j + OFF9[s], 9)];
+export const poolIndex9 = (j) => mod(Math.floor(j / 9), 5);
 /**
  * the three steps of a date → [{ step, tier, game, level, need, swapped }]
  *   has(game) → false for a game missing from the registry: its step becomes the gazit task of the same tier and index
+ * ── u148 ── before SWITCH3 the six-game formula (tasks6, exactly as in build 143), from it on the nine-game one (tasks9)
  */
 export function tasksOf(key, has = () => true) {
+  return dayIndex(key) < iS ? tasks6(key, has) : tasks9(key, has);
+}
+const stepOf = (s, game, k, has) => {
+  let swapped = false;
+  if (!has(game)) { game = 'gazit'; swapped = true; }
+  const [level, need] = POOL[game][s][k];
+  return { step: s, tier: TIERS[s], game, level, need, swapped };
+};
+/** the nine-game formula (gal-3 §1.4) for any date (j = i − iS; meaningful from SWITCH3 on) */
+export function tasks9(key, has = () => true) {
+  const j = dayIndex(key) - iS, k = poolIndex9(j);
+  return [0, 1, 2].map((s) => stepOf(s, gameOf9(j, s), k, has));
+}
+/** the six-game formula of build 143 (gal-2 §4.2) for any date — the archive before SWITCH3 */
+export function tasks6(key, has = () => true) {
   const i = dayIndex(key), k = poolIndex(i);
   return [0, 1, 2].map((s) => {
     let game = gameOf(i, s), swapped = false;

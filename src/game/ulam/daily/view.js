@@ -13,11 +13,11 @@ import { el, btn, esc, fxLayer, center, fitScale, LOCK, REDUCED } from '../kit.j
 import { dayKey, gi as mgi } from '../model.js';
 import { tasksOf, archiveKeys, addDays, dayIndex, dateHe, weekday, inArchive, ICON, EPOCH, ARCHIVE_DAYS } from './tasks.js';
 
-const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים' };
+const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' };   // ── u148 ──
 const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
 // ── u143 review 2 ── the hall card's rows on a narrow screen (640 wide): one word a game, so no row is cut with "…"
-const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל' };
-const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'] };
+const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל', shir: 'השיר', regel: 'הריצה', shayara: 'השיירה' };
+const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'] };
 const WD = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 const okMod = (m) => !!(m && typeof m.run === 'function' && typeof m.levels === 'function');
 const has = (reg) => (g) => !reg || okMod(reg[g]);
@@ -53,12 +53,18 @@ export function dailyCard(ctx = {}) {
   const host = ctx.el; if (!host) return { destroy() {} };
   const u = ctx.ulam || {}, key = todayOf(ctx), done = doneOf(u, key);
   const steps = tasksOf(key, has(ctx.reg));
-  const box = el('div', 'd-card', `<div class="d-chead">${DAILY_ART}<span class="d-cdate">${esc(dateHe(key))}</span></div>
-    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}">${gic(s.game)}<span><b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b> · ${esc(lvLabel(s.game, s.level))}</span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
+  // ── u148 review 1 ── "היום: 1/3 ✓" at the top; a tasting step (its game still locked for this child) wears a gold "טעימה: <game>"
+  const open = (g) => (typeof ctx.open === 'function' ? !!ctx.open(g) : true);
+  const box = el('div', 'd-card', `<div class="d-chead">${DAILY_ART}<span class="d-cdate">${esc(dateHe(key))}</span>${todayBadge(done)}</div>
+    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}${open(s.game) ? '' : ' is-taste'}">${gic(s.game)}<span>${open(s.game) ? `<b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b>` : `<em class="d-ctaste"><span class="d-cfull">טעימה: ${esc(GAME_HE[s.game])}</span><span class="d-cshort">טעימה: ${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</span></em>`}<i class="d-clv"> · ${esc(lvLabel(s.game, s.level))}</i></span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
     <div class="d-cfoot">${stars(done)}<small>${done >= 3 ? 'הושלם היום!' : `${done} מתוך 3`}</small></div>`);
   host.appendChild(box);
   return { destroy() { box.remove(); } };
 }
+
+/** ── u148 review 1 ── the day's progress, plain: "היום: 1/3 ✓" (✓ from the first step done; gold when all three) */
+export const todayText = (done) => `היום: ${done}/3${done >= 1 ? ' ✓' : ''}`;
+const todayBadge = (done) => `<span class="d-ctoday${done >= 3 ? ' full' : done >= 1 ? ' some' : ''}">${esc(todayText(done))}</span>`;
 
 /* ── u143 review 1 (D3) ── the progress moment: what the challenge screen last showed of each date (and, from a run, the "before"
  * of a step just done). Coming back to the screen with more steps done plays it once: ✓ stamps on the card, the star fills, the next
@@ -100,13 +106,14 @@ export function dailyScreen(ctx = {}) {
     const stH = moment ? st0.split('<em').map((x, j) => (j > moment.from && j <= moment.to ? x.replace(/^ class="on"/, ' class="on fill"') : x)).join('<em') : st0;
     col.appendChild(el('div', 'd-dtitle', arch
       ? `<span class="d-arch">ארכיון · ${esc(dateHe(sel))}</span>${stH}<small>${ago === 1 ? 'אתמול' : `לפני ${ago} ימים`}</small>`
-      : `<b>אתגר ${esc(dateHe(sel))}</b>${stH}<small>היום</small>`));
+      : `${todayBadge(done)}<b>אתגר ${esc(dateHe(sel))}</b>${stH}`));
     steps.forEach((s, i) => {
       const state = i < done ? 'done' : i === done ? 'next' : 'lock';
       const playable = state !== 'lock' || ctx.direct;
       const c = el('div', `d-step s-${state}${moment && i >= moment.from && i < moment.to ? ' just' : ''}${moment && i === moment.to && state === 'next' ? ' unlock' : ''}`, null, { 'data-step': String(i) });
       const taste = !isOpen(s.game);
-      c.innerHTML = `${gic(s.game, 'big')}<div class="d-sbody"><b class="d-sline"><span class="d-tier t${i}">${esc(s.tier)}</span> <span class="d-nw">${esc(GAME_HE[s.game])} ·</span> <span class="d-nw">${esc(lvLabel(s.game, s.level))}</span>${taste ? ' <em class="d-taste">טעימה</em>' : ''}</b><span class="d-need"><b>${esc(NEED_HE[s.need])}:</b> ${esc(needOf(s) || '')}</span><small>ניסיונות: ${tries[i]}</small></div>`;
+      c.innerHTML = `${gic(s.game, 'big')}<div class="d-sbody"><b class="d-sline"><span class="d-tier t${i}">${esc(s.tier)}</span> <span class="d-nw">${esc(GAME_HE[s.game])} ·</span> <span class="d-nw">${esc(lvLabel(s.game, s.level))}</span></b><span class="d-need"><b>${esc(NEED_HE[s.need])}:</b> ${esc(needOf(s) || '')}</span><small>ניסיונות: ${tries[i]}</small></div>`;
+      if (taste) { c.classList.add('taste'); c.appendChild(el('em', 'd-taste d-ttag', `טעימה: ${esc(GAME_HE[s.game])}`)); }   // ── u148 review 1 ── a corner tag, never cut by the clamped line
       const act = el('div', 'd-act');
       if (state === 'done') {
         act.appendChild(el('i', 'd-ok', '✓'));
@@ -222,6 +229,7 @@ export function stepResult(root, o) {
       <div class="d-rstars">${[0, 1, 2].map((i) => `<em class="${i < o.done ? 'on' : ''}${newStar && i === o.done - 1 ? ' pop' : ''}">★</em>`).join('')}</div>
       <p>${o.ok ? `הדרישה: <b>${esc(o.need)}</b> · נספר לאתגר היום` : !o.innerDone ? `נגמרו המכות לפני שהכול נחשף · צריך: <b>${esc(o.need)}</b>` : `צריך: <b>${esc(o.need)}</b>${inner ? ` · הגעת ל: <b>${esc(inner)}</b>` : ''}`}</p>
       ${o.ok ? (o.done < 3 && newStar ? `<small class="d-rnext">השלב הבא נפתח: שלב ${o.done + 1}</small>` : o.done >= 3 && newStar ? '<small class="d-rnext">שלושת השלבים! אתגר היום הושלם</small>' : '') : '<small class="d-rnext">ניסיון חוזר חינם, מתי שרוצים</small>'}
+      ${o.taste ? `<div class="d-rtaste"><span>${o.taste.left > 0 ? `עוד <b>${o.taste.left}</b> כתרים לפתיחת <b>${esc(o.taste.title)}</b>` : `<b>${esc(o.taste.title)}</b> נפתח!`}</span><span class="d-rtbar"><i style="width:${Math.round(100 * Math.min(1, o.taste.have / Math.max(1, o.taste.need)))}%"></i></span><small><bdi dir="ltr">${o.taste.have} / ${o.taste.need}</bdi></small></div>` : ''}
     </div>`);
     const box = ov.querySelector('.d-rbox');
     const go = btn('u-yellow d-rgo', 'המשך', () => { fx.destroy(); ov.remove(); res(); }, { sfx: o.sfx, id: 'daily-continue' });
@@ -289,7 +297,22 @@ export function dailyCss() {
 .u142 .d-nw{white-space:nowrap}
 .u142 .d-tier{display:inline-block;padding:0 7px;border-radius:7px;color:#fff;font-size:.86em;text-shadow:0 1px 1px rgba(0,0,0,.4)}
 .u142 .d-tier.t0{background:#3AA02A}.u142 .d-tier.t1{background:#E0861A}.u142 .d-tier.t2{background:#C2304A}
-.u142 .d-taste{font-style:normal;display:inline-block;padding:0 7px;border-radius:7px;background:linear-gradient(180deg,#B58AF0,#6A3EB0);color:#fff;font-size:.8em;transform:rotate(-3deg)}
+.u142 .d-taste{font-style:normal;display:inline-block;padding:0 7px;border-radius:7px;background:linear-gradient(180deg,#FFF3A0,#F2A81D 60%,#C77A0A);color:#3A2304;font-size:.8em;transform:rotate(-3deg);box-shadow:0 0 8px rgba(255,200,60,.8)}
+/* ── u148 review 1 ── the day's count at the top; the card's tasting row; the result's way to a tasted game */
+.u142 .d-ctoday{position:absolute;top:calc(2px*var(--k));left:calc(2px*var(--k));padding:1px 9px;border-radius:9px;background:rgba(20,10,40,.78);border:2px solid #E6D2FF;color:#fff;font-weight:900;font-size:max(14px,calc(14px*var(--k)));box-shadow:0 2px 4px rgba(0,0,0,.45)}
+.u142 .d-ctoday.some{border-color:#9AF07A}.u142 .d-ctoday.full{background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304;border-color:#FFF8D0}
+.u142 .d-dtitle .d-ctoday{position:static;font-size:max(16px,calc(19px*var(--k)));padding:2px 12px}
+.u142 .d-crows li.is-taste{box-shadow:0 0 0 2px #FFC83A,0 0 8px rgba(255,200,60,.7)}
+.u142 .d-crows li.is-taste.is-next{box-shadow:0 0 0 3px #FFC83A,0 0 12px rgba(255,200,60,.95)}
+.u142 .d-crows .d-clv{font-style:normal}
+@media (max-width:760px){.u142 .d-crows li.is-taste .d-clv{display:none}}
+.u142 .d-step .d-ttag{position:absolute;top:-9px;left:calc(12px*var(--k));z-index:3;font-size:max(13px,calc(14px*var(--k)));font-weight:900;padding:1px 9px}
+.u142 .d-ctaste{font-style:normal;font-weight:900;padding:0 5px;border-radius:6px;background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304}
+.u142 .d-rtaste{display:flex;flex-direction:column;align-items:center;gap:4px;margin:calc(4px*var(--k)) auto 0;padding:calc(6px*var(--k)) calc(12px*var(--k));border-radius:12px;background:rgba(255,200,60,.14);border:2px solid #FFC83A;width:min(100%,calc(380px*var(--k)));font-size:max(14px,calc(15px*var(--k)))}
+.u142 .d-rtaste b{color:#FFE58A}
+.u142 .d-rtbar{display:block;width:100%;height:max(10px,calc(12px*var(--k)));border-radius:8px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);overflow:hidden}
+.u142 .d-rtbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(180deg,#FFF3A0,#F2A81D)}
+.u142 .d-rtaste small{opacity:.9}
 .u142 .d-need{font-size:max(11px,calc(13px*var(--k)));line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.92}
 .u142 .d-need b{color:#8A4A06}
 .u142 .d-sbody small{font-size:max(10px,calc(12px*var(--k)));opacity:.75;font-weight:700}

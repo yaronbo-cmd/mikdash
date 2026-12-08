@@ -25,7 +25,7 @@ test('H2: a played game\'s card line — the furthest level with a result and it
   assert.equal(lastAchOf(u, 'gazit').text, 'שיא: 42');
 });
 test('H3: the road strip names the next game the crowns open (the nearest still locked, of the games in the registry)', () => {
-  const u = u0(), reg = Object.fromEntries(ORDER.map((g) => [g, {}]));
+  const u = u0(), reg = Object.fromEntries(ORDER.filter((g) => !['shir', 'regel', 'shayara'].includes(g)).map((g) => [g, {}]));   // (the wave-2 registry; wave 3: test/u148-core.test.mjs)
   assert.deepEqual(nextGameOf(u, reg), { id: 'chevel', at: 100, left: 100 });
   u.crowns.gazit = 290;
   assert.deepEqual(nextGameOf(u, reg), { id: 'migdal', at: 300, left: 10 });

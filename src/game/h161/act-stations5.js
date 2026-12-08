@@ -61,7 +61,7 @@ export const GAZIT_ACT = stationAct({
     limbs(e, A) { A.pop(A.W / 2, 164, 'והוא מעלה את האברים מן הכבש למזבח'); },
   },
   snapAt: ['new', 'won'],
-  hint(D) { return { read: 'הממונה: "חדשים לקטורת". קראו את הסימן הראשון', filter: 'החליקו פעם אחת על כל מי שהסימן מתאים לו', lot: `מונים ${D.num} מן הראשון (👑). הקישו היכן הספירה נעצרת`, fourth: `מונים ${D.num} מן הראש, כל המעגל` }[D.phase] || ''; },
+  hint(D) { return { read: 'הממונה: "חדשים לקטורת". קראו את הסימן', filter: 'החליקו על כל מי שהסימן מתאים לו', lot: `מונים ${D.num} מן 👑: היכן נעצרים?`, fourth: `כל המעגל: מונים ${D.num} מן 👑` }[D.phase] || ''; },
   draw(A, D, S) {
     const P = gzPos(A, D), r = gzR(D), head = D.phase === 'lot' ? D.left()[0] : D.phase === 'fourth' ? D.P[0] : null;
     A.disc(A.W / 2, A.H / 2 + 34, 40, 'rgba(120,110,90,.6)', '#E9C46A', 2); A.text('🎲', A.W / 2, A.H / 2 + 34, { px: 26 });
@@ -113,7 +113,7 @@ export const TZVIRA_ACT = stationAct({
     bow(e, A) { A.snd('chime'); },
   },
   snapAt: ['heap'],
-  hint(D) { if (D.phase === 'pour') return 'הקישו היכן הערמה נופלת מן המחתה'; return `גררו משבצת לשכנתה: שפת המחתה דוחפת גחלים מן העבה אל הדקה. גוש — הקישו לשבור.${D.lv === 3 ? ' הלוהטות — אל הפס האמצעי, שם עובר זרם הקטורת.' : ''} כשהכל נושם יחד: שני האגודלים למטה — השתחוו`; },
+  hint(D) { if (D.phase === 'pour') return 'הקישו היכן הערמה נופלת מן המחתה'; return `גררו מגחלת עבה אל דקה · גוש: הקישו${D.lv === 3 ? ' · הלוהטות לפס האמצעי' : ''} · נושם יחד? השתחוו`; },
   draw(A, D, S) {
     const o = tzOrg(A), m = D.mean() || 1, br = D.breath();
     A.rr(o.x - 14, o.y - 14, o.w + 28, o.w + 28, 18, D.lv >= 2 ? 'rgba(201,162,58,.9)' : 'rgba(150,140,120,.8)', '#FFE27A', 4);   // (the zer: the gold rim)
@@ -163,7 +163,7 @@ export const HAKTARA_ACT = stationAct({
     column(e, A, D, S, X) { A.snd(e.straight ? 'fanfare' : 'chime'); try { X.sparks(KE.x, KE.y + 3, KE.z, e.straight ? 30 : 12); } catch (er) { /* */ } if (e.straight) A.pop(A.W / 2, 164, 'עמוד אחד ישר עולה — ונכנס הענן'); },
   },
   endMs: (D) => (D.column ? 3200 : 1800),
-  hint(D) { return { spoon: 'ימין: גררו למעלה — הכף נוטה. שמאל: לצדדים — הרווח בין הידיים (צר = לא נשפך)', withdraw: 'הכהנים פורשים', wait: 'מחכים: לא מקטירים עד "הקטר"', pour: 'ימין למעלה: הזרם. שמאל למטה: הידיים חוזרות מן הצד הרחוק אליכם. זרם יציב = עמוד ישר' }[D.phase] || ''; },
+  hint(D) { return { spoon: 'ימין למעלה: הכף נוטה · שמאל לצד: הידיים קרובות', withdraw: 'הכהנים פורשים', wait: 'מחכים: לא מקטירים עד "הקטר"', pour: 'ימין למעלה: הזרם · שמאל למטה: מן הרחוק אליכם' }[D.phase] || ''; },
   draw(A, D, S) {
     const cx = A.W / 2, by = A.H - 150, w = Math.min(420, A.W - 300);
     if (S.burn > 0) A.rr(0, 0, A.W, A.H, 0, `rgba(255,60,20,${0.25 * S.burn})`);
@@ -175,7 +175,7 @@ export const HAKTARA_ACT = stationAct({
     }
     if (D.phase === 'wait' || D.phase === 'pour') {
       // the bed (from 19), far = top of the strip, near = the bottom; the hands over it
-      const line = (D.bed && D.bed.line) || [1, 1, 1, 1, 1, 1], top = 130, bot = by;
+      const line = (D.bed && D.bed.line) || [1, 1, 1, 1, 1, 1], top = 168, bot = by;
       line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
       const hy = top + (bot - top) * (1 - D.pos);
       for (const s of S.smoke.slice(-120)) { const y = top + (bot - top) * (1 - s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
@@ -190,7 +190,7 @@ const VIC = { tani: '🧺', kuz: '🏺', machta: '🍳', bazach: '🥣', kaf: '�
 const SIGN = { tani: '🌫', kuz: '💧', machta: '🔥', bazach: '✨', kaf: '💨' };
 const VNAME = { tani: 'הטני', kuz: 'הכוז', machta: 'המחתה', bazach: 'הבזך', kaf: 'הכף וכיסויה' };
 const bkRow = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * Math.min(130, (A.W - 120) / D.vs.length), y: A.H / 2 + 60 }));
-const bkTray = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * 96, y: 128 }));
+const bkTray = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * 96, y: 172 }));
 export const BIRKAT_ACT = stationAct({
   k: 'birkat', walk: 'ברכת כהנים · על מעלות האולם',
   stand: { x: BK.row[0].x + 1, z: BK.row[0].z - 2 }, quiet: { x0: -80, x1: -30, z0: -15, z1: 15 },
@@ -211,7 +211,7 @@ export const BIRKAT_ACT = stationAct({
   },
   on: { lock(e, A) { A.buzz(12); }, seen(e, A) { A.pop(A.W / 2, 164, 'עכשיו העם רואה את כולם'); }, bless(e, A) { A.pop(A.W / 2, 164, 'הכהנים נושאים את כפיהם. שני האגודלים למעלה, והחזיקו'); }, light(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(BK.row[2].x, HF + 4, 0, 40); } catch (er) { /* */ } } },
   endMs: 2600,
-  hint(D) { return { vessels: D.lv === 3 ? 'כל כלי — אל היד שעבדה בו היום (לפי צורתו)' : 'גררו כל כלי אל הכהן שעבד בו היום', stand: 'מעיני העם: מישהו מוסתר. גררו את המסתיר הצידה', bless: 'שני האגודלים למעלה, והחזיקו' }[D.phase] || ''; },
+  hint(D) { return { vessels: 'גררו כל כלי אל מי שעבד בו היום', stand: 'מישהו מוסתר: גררו את המסתיר הצידה', bless: 'שני האגודלים למעלה, והחזיקו' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = bkRow(A, D), T = bkTray(A, D);
     A.rr(40, A.H / 2 + 120, A.W - 80, 30, 8, 'rgba(200,190,170,.5)');   // (the steps)
@@ -229,7 +229,8 @@ export const BIRKAT_ACT = stationAct({
 });
 
 /* ───────── 24 המנורה בערב ───────── */
-const mnPos = (A) => { const cx = A.W / 2, by = A.H / 2 + 40, s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 110 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
+const mnBase = (A) => A.H - 60;
+const mnPos = (A) => { const cx = A.W / 2, by = mnBase(A), s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 180 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
 export const MENORAH_ACT = stationAct({
   k: 'menorah', walk: 'המנורה בערב · בין הערביים',
   stand: MR.stand, quiet: { x0: -130, x1: -110, z0: -2, z1: 12 }, fire: 0.1,
@@ -248,18 +249,18 @@ export const MENORAH_ACT = stationAct({
   claim(f, A, D, S) { if (!D.burning) { if (hitBtn(f, S.re)) { D.relight(); A.snd('pop'); } return null; } return f.x > A.W / 2 ? 'carry' : 'palm'; },
   on: { out(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק', '#FFC0A0'); }, lit(e, A, D, S, X) { A.snd('chime'); A.buzz(10); try { X.sparks(MR.x + (3 - e.i) * 0.32, MR.top + 0.15, MR.z, 6); } catch (er) { /* */ } }, western(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'הנר המערבי דולק מאש המזבח'); }, seven(e, A) { A.snd('fanfare'); } },
   endMs: 2600,
-  hint(D) { if (!D.burning) return 'הקישו: מדליקים שוב מן הנר האחרון'; if (D.phase === 'fetch') return 'הנר המערבי כבה: מביאים אש ממזבח העולה. ימין גורר את הלהבה בדרך, שמאל — כף היד בצד שהלהבה נוטה אליו'; const L = D.lamps[D.target()]; return `ימין: הובילו את הלהבה אל הנר. שמאל: כף היד מגינה בצד הנטייה.${L && L.soot && D.s >= 1 ? ' הפתילה מפויחת: החזיקו עליה' : ''}`; },
+  hint(D) { if (!D.burning) return 'הקישו: מדליקים שוב מן הנר האחרון'; if (D.phase === 'fetch') return 'הנר המערבי כבה: אש ממזבח העולה · שמאל: כף היד בצד הנטייה'; const L = D.lamps[D.target()]; return L && L.soot && D.s >= 1 ? 'פתילה מפויחת: החזיקו עליה' : 'ימין: הלהבה אל הנר · שמאל: כף היד בצד הנטייה'; },
   draw(A, D, S) {
-    const P = mnPos(A), cx = A.W / 2, base = A.H / 2 + 40;
+    const P = mnPos(A), cx = A.W / 2, base = mnBase(A) - 60;
     if (D.phase === 'fetch') {
-      const x0 = 120, x1 = A.W - 120, y = A.H / 2, half = (x1 - x0) / 2;
+      const x0 = 120, x1 = A.W - 120, y = A.H / 2 + 50, half = (x1 - x0) / 2;
       A.seg({ x: x0, y }, { x: x1, y }, 'rgba(200,190,170,.6)', 10);
       A.text('היכל', x0, y + 30, { px: 13 }); A.text('אולם', x0 + half * 0.35, y + 30, { px: 13 }); A.text('המזבח', x0 + half, y + 30, { px: 13 });
       A.rr(x0 + (x1 - x0) * 0.25, y - 60, (x1 - x0) * 0.5, 14, 6, 'rgba(160,150,130,.7)'); A.text('החומה שבניתם', cx, y - 74, { px: 12 });
       const fx = D.way <= 0.5 ? x0 + (x1 - x0) * D.way * 2 : x1 - (x1 - x0) * (D.way - 0.5) * 2;
       S.flame = { x: fx, y: y - 28 };
     } else {
-      A.seg({ x: cx, y: base + 70 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
+      A.seg({ x: cx, y: base + 60 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
       for (let i = 0; i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
       P.forEach((p, i) => { const L = D.lamps[i]; A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
       const from = D.k === 0 ? P[1] : P[ORDER[D.k - 1]], to = P[D.target()] || from;

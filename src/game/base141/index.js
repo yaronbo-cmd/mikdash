@@ -11,6 +11,8 @@ import * as C from './catalog.js';
 import { NEED, ON_REGIONS } from '../h139/site.js';
 import { BOOK } from '../world/grid.js';
 import { hebrewDate } from '../../calendar.js';
+// ── m149 ── the stages' ids in their order (state.js / stages.js): stage N = STAGE_IDS[N − 1] ── /m149 ──
+const STAGE_IDS = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal', 'kodesh'];
 
 export function createBase141(o = {}) {
   const G = () => (typeof o.G === 'function' ? o.G() : o.G);
@@ -61,6 +63,18 @@ export function createBase141(o = {}) {
     summary: (x) => U.summary(x),
     grantItem: (id, why) => { const ok = B.give(id, why || 'משחק'); if (ok) persist(); return ok; },
     openHome: () => U.openHome(), closeHome: () => U.closeHome(), isHomeOpen: () => U.isHomeOpen(), refreshHome: () => U.refreshHome(),
+    // ── m149 ── (the camp: records, stages done, a spend, the purse, a second kohen dressed)
+    records: () => { const r = (B.b && B.b.rec) || {}; return JSON.parse(JSON.stringify(r)); },
+    stagesDone: () => {
+      const g = G() || {}, out = [];
+      if (g.h139 && g.h139.s0 && g.h139.s0.ended) out.push(0);
+      STAGE_IDS.forEach((id, i) => { if (g.st && g.st[id] && g.st[id].done) out.push(i + 1); });
+      return out;
+    },
+    spend: (op, n) => { const r = B.spend(op, n | 0, 'dinar'); if (r && r.ok && !r.again) { persist(); U.barsUpdate('d'); } return r; },
+    purse: () => B.purse(),
+    dress: (api) => { try { if (api) applyToHero(api, B.lookNow()); } catch (e) { /* */ } },
+    // ── /m149 ──
   });
 
   let booted = false, heroDressed = null, t = 0;

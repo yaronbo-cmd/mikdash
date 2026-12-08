@@ -13,6 +13,15 @@
  *   BASE.openHome() · BASE.closeHome() · BASE.isHomeOpen()
  *   BASE.on('purse' | 'unlock' | 'home', fn)  → off()
  *   BASE.ready                        → true once the base runs
+ * ── m149 ── (build 149, "מחנה הבונים") the door grows, nothing before it changes:
+ *   BASE.records()                    → { game: { stars, lv, pts, plays } }   the best stars and the level of each minigame (the base's own record)
+ *   BASE.stagesDone()                 → [0, 1, …]   the stages whose end screen was seen (0 = התכנון)
+ *   BASE.summaryRows(fn)              → off()   fn(o) → [{ label, value, gold? }] added to every summary's lines (the camp's "+2 גזית למחנה")
+ *   BASE.on('summary', fn)            fn(o) when a summary opens, before its lines (the camp credits the stars there)
+ *   BASE.spend(op, dinars)            → { ok, again? }   one atomic spend from the purse, by a unique op id (the camp's decorations shelf)
+ *   BASE.purse()                      → { dinars, … }
+ *   BASE.dress(heroApi)               dresses another kohen (a createHero35 instance) in the look the child chose
+ *   ── /m149 ──
  * Rules every caller keeps (the specs): no luck, no timers that press, no real money; points only for real achievements. */
 const Q = [], SLOTS = new Map(), L = {};
 let H = null;
@@ -28,7 +37,18 @@ export const BASE = {
   closeHome: () => later((h) => h.closeHome()),
   isHomeOpen: () => !!(H && H.isHomeOpen()),
   on(t, fn) { (L[t] || (L[t] = new Set())).add(fn); return () => L[t].delete(fn); },
+  // ── m149 ──
+  records: () => { try { return H && H.records ? H.records() : {}; } catch (e) { return {}; } },
+  stagesDone: () => { try { return H && H.stagesDone ? H.stagesDone() : []; } catch (e) { return []; } },
+  summaryRows: (fn) => { ROWS.add(fn); return () => ROWS.delete(fn); },
+  spend: (op, n) => { try { return H && H.spend ? H.spend(op, n) : { ok: false }; } catch (e) { return { ok: false }; } },
+  purse: () => { try { return H && H.purse ? H.purse() : { dinars: 0 }; } catch (e) { return { dinars: 0 }; } },
+  dress: (heroApi) => later((h) => h.dress && h.dress(heroApi)),
+  // ── /m149 ──
 };
+const ROWS = new Set();   // ── m149 ──
+/** ── m149 ── the summary asks: the rows other games add (never throws) */
+export function extraRows(o) { const out = []; for (const fn of ROWS) { try { const r = fn(o); if (Array.isArray(r)) out.push(...r.filter(Boolean)); } catch (e) { /* the caller's */ } } return out; }
 /** the base's own side (index.js): attach the host, run the queue */
 export function attachBase(host) { H = host; while (Q.length) { const f = Q.shift(); try { f(H); } catch (e) { console.warn('[base141] queued', e && e.message); } } try { globalThis.__BASE141 = BASE; } catch (e) { /* */ } }
 export const slots = () => [...SLOTS.entries()];

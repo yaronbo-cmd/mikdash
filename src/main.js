@@ -51,6 +51,7 @@ import { mountNihul } from './game/nihul150/index.js';
 import { mountWave2 } from './game/nihul154/index.js';
 import { mountWave4 } from './game/nihul156/index.js';   // ── b156 ── (build 156) management wave 4: the Jaffa moment, recurring contracts, lime and rope, the sea messenger, additions to the bill ── /b156 ──
 import { mountWave3 } from './game/nihul155/index.js';   // ── b155 ── (build 155) management wave 3: the four icons, the orders scroll, suppliers, wax-sealed contracts, the shipments map, supply clocks, the merchant ── /b155 ──   // ── b154 ── (build 154) management wave 2: shift crews, the messenger, events ── /b154 ──   // ── b150 ── (build 150) the management layer: flags on the Mount, הצוות, דירוגים, כתב הכמויות, the weekly goal ── /b150 ──
+import { mountMachane } from './game/machane/index.js';   // ── m149 ── (build 149) "מחנה הבונים": the camp at כב־צ9 in the world, its home slot, its #machane links ── /m149 ──   // ── u142 ── (build 142) "אולם המשחקים": the hall's button, its #ulam / #otzar / #gazit / #chevel / #chafira links, the base's home slot ── /u142 ──
 setFacts(FACTS);
 try { bootFact(document.getElementById('load')); } catch (e) { /* no loader (a test page) */ }
 // ── /build8 ──
@@ -276,6 +277,7 @@ function setTime(k) {
 
 /* ───────── camera flights ───────── */
 let fly = null, lastInput = performance.now();
+let mchCam = null;   // ── m149 ── (the camp's camera hook: machane/index.js) ── /m149 ──
 let twinCam = false;   // ── twin17 ── the follow camera is on (src/game/twin.js writes the camera; the director's flights wait) ── /twin17 ──
 // generic flight to a camera position / target (used by the views and by stages.focus)
 function flyToPos(p1, c1, dur = 2300) {
@@ -810,6 +812,7 @@ async function boot() {
     if (!fly && !controls.autoRotate && now - lastInput > 16000 && !busy && !twinCam) controls.autoRotate = true;   // ── twin17 ── (!twinCam) ── /twin17 ──
     controls.update(dt);
     clampCam();
+    if (mchCam) { try { mchCam(dt); } catch (e) { /* the camp's */ } }   // ── m149 ── (the camp writes the camera while he is in it) ── /m149 ──
     let p0 = PROF.on ? PROF.t() : 0;   // ── shift30 ── (each part timed while the log runs) ── /shift30 ──
     if (view.guard) view.guard(dt);   // ── cam28 ── (Phase B: the camera never inside a solid — src/avodah/day/cam28.js) ── /cam28 ──
     if (PROF.on) { const t = PROF.t(); PROF.add('guard', t - p0); PROF.camAt(camera.position.x, camera.position.y, camera.position.z); p0 = t; }   // ── shift30 ── ── /shift30 ──
@@ -1017,6 +1020,7 @@ function startGame() {
   try { mountWave2({ game: () => game }); } catch (e) { console.warn('[n154] mount', e); }
   try { mountWave4({ game: () => game }); } catch (e) { console.warn('[n156] mount', e); }   // ── b156 ── ── /b156 ──
   try { mountWave3({ game: () => game }); } catch (e) { console.warn('[n155] mount', e); }   // ── b155 ── ── /b155 ──   // ── b154 ── ── /b154 ──   // ── b150 ── ── /b150 ──
+  try { mountMachane({ THREE, scene, camera, controls, renderer, game: () => game, ground: (x, z) => (stages && typeof stages.groundAt === 'function' ? stages.groundAt(x, z) : terrainH(x, z)), setCamHook: (f) => { mchCam = f; }, poke: () => { lastInput = performance.now(); controls.autoRotate = false; } }); } catch (e) { console.warn('[machane] mount', e); }   // ── m149 ── ── /m149 ──
 }
 
 /* ───────── Phase B, "העבודה בבית" (src/avodah; PROJECT.md §12) ─────────

@@ -2360,7 +2360,7 @@ function sB6() {
     panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
       cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
     // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
-    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-72, FL + 9, 0], aim: [-86, FL + 6, 0] }, src: 'סוכה ה, ז–ח' },
+    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, src: 'סוכה ה, ז–ח' },
     // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
     musafs: { laneA: { x: -42, z: -33.5 }, laneB: { x: -38, z: 30 }, ne: { x: -24.5, z: -17 }, top: { x: -38, z: -3.5 }, duchan: { x: -8.5, z: 0 },
       cam: { eye: [-6, 44, 40], aim: [-38, 20, 0] }, src: 'במדבר כח, ט–י; ראש השנה לא, א' },

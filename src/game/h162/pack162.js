@@ -36,7 +36,7 @@ const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
 const night = () => { try { ENV.setTime && ENV.setTime(LISH.night ? 'nightd' : LISH.on && !LISH.dark ? 'noon' : LISH.eve ? 'dusk' : 'nightd'); } catch (e) { /* */ } };   // (build 161: the evening's menorah at dusk)   // (the locking is night work)
 // a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
 const LISH = { on: false };
-const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k) || (YOMI.includes(k) && !['tekiot', 'kitot', 'omer'].includes(k));   /* 162: the day's work is day work */ LISH.dark = (k || (s && s.seq && s.seq[0])) === 'neilah'; LISH.eve = k === 'menorah' || k === 'tekiot' || !!(s && s.role === 'erev'); LISH.night = ['masuot', 'omer', 'kitot'].includes(k);   /* 162: the blasts at dusk; the masuot and the omer at night */ } catch (e) { LISH.on = false; } };
+const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k) || (YOMI.includes(k) && !['tekiot', 'kitot', 'omer'].includes(k));   /* 162: the day's work is day work */ LISH.dark = (k || (s && s.seq && s.seq[0])) === 'neilah'; LISH.eve = k === 'menorah' || k === 'tekiot' || k === 'kitot' || !!(s && s.role === 'erev'); LISH.night = ['masuot', 'omer'].includes(k);   /* 162: the blasts at dusk; the masuot and the omer at night */ } catch (e) { LISH.on = false; } };
 const near = (X, on) => { try { if (X.view && X.view.closeCam) X.view.closeCam(!!on, 'h162-film'); } catch (e) { /* */ } };
 function tapOr(X, ms) {
   return new Promise((res) => {
@@ -121,7 +121,7 @@ async function opening(X, M) {
   try { initWorld(X).remove(gO); } catch (e) { /* */ }
   X.line(''); near(X, false);
   st.intro = 1;
-  await dayBoard(X, M);   // 162: the day's board, two seconds
+  await dayBoard(X, M);   // 162: the day's board, a glance
   let role = null, kind = 'regular';
   if ((st.learned | 0) < 2) role = defaultRole(st);
   else if (ENV.test) role = 'memune';
@@ -172,7 +172,7 @@ async function dayBoard(X, M) {
   try {
     const bd = boardOf(M.date(), M.yomNow()); sync12(X, M, bd);
     const L = S6.luach; X.shot(L.cam.eye, L.cam.aim, 0.9);
-    X.line(`📅 ${bd.big}`, 0); await tapOr(X, 2000); X.line('');
+    X.line(`📅 ${bd.big}`, 4200); await beat(X, 1000);   /* rule 67 r1: no stop at the board — its line stays while the play goes on (the roles card, the walk) */
   } catch (e) { /* */ }
 }
 async function helperClips(X, M, list) {

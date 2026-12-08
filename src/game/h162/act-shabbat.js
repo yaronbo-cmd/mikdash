@@ -1,0 +1,210 @@
+/* ── build 162 ── h162/act-shabbat.js — Shabbat's four in the world (rules: m-shabbat.js). The wave's act skeleton (kit162 → kit160)
+ * with its own props, camera and two thumbs. Rule 67 of wave 4, kept: the material itself is the interface — no meters, no grids, no
+ * timing bars, no arrows.
+ *  · ד שש התקיעות: at the SW corner over the city. RIGHT thumb slides UP to build the blast, stays, comes down to end; the RING of
+ *    sound rides over the roofs (thin → thick → round → closes). LEFT drags sideways to aim (fields / market / houses). C: the flags and
+ *    the smoke lean with the wind before the blast. The teruah: nine short taps.
+ *  · ב לחם הפנים: the table from above. LEFT pulls the old bread south, RIGHT pushes the new one in after it; a gap = gold showing.
+ *    B: the tower leans with the two hands' difference and the reeds slide. C: grab a row wide (on the loaves), a bazich fine (on the cup).
+ *  · ג מוסף שבת: two lanes, left and right of the screen; each lane's kohen lifts his vessel as his phrase closes, the side buzzes once:
+ *    TAP that side. C: the four tiles of the day's order, then the two bazichin burn.
+ *  · ה חלוקת הלחם: the gold table, the two groups north and south; take two loaves (tap the table), carry them (drag: fast or sharp =
+ *    the top loaf slides; the other thumb on top steadies), let go in the hands of a group. Then the keys and the blessing. */
+import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
+import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
+import { PEREK_NAME } from './cal162.js';
+
+const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.hfloor;
+
+/* ───────── ד שש התקיעות ───────── */
+const ZONE = { fields: { x: 0.18, icon: '🌾', he: 'השדות' }, market: { x: 0.5, icon: '🏪', he: 'השוק' }, houses: { x: 0.82, icon: '🏠', he: 'הבתים' } };
+export const TEKIOT_ACT = stationAct({
+  k: 'tekiot', walk: 'בית התקיעה · פינת הר הבית',
+  stand: { x: TQ.x + 2, z: TQ.z - 2 }, quiet: false,
+  model: (lv, n) => makeTekiot({ lv, n }),
+  place: () => ({ x: TQ.x, y: TQ.y + 2, z: TQ.z }),
+  cam: () => TQ.cam,
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = 0.8; S.ring = []; S.done = []; },
+  claim(f, A, D, S) {
+    const b = D.blast(); if (!b) return null;
+    if (f.x < A.W * 0.45) { f.data = { a0: D.aim }; return 'aim'; }
+    if (b.k === 'teruah') { D.tap(A.t); A.snd('pop'); A.buzz(10); return null; }
+    S.tOn = 0; return 'blow';
+  },
+  move(f, A, D) { if (f.role === 'aim') D.setAim(f.data.a0 + (f.x - f.x0) / (A.W * 0.35)); },
+  frame(dt, A, D, S) { const f = A.has('blow'); if (f) { const s = clamp((f.y0 - f.y) / 170, 0, 1); D.blow(s, dt); if (Math.floor(A.t * 6) % 2 && D.ring > 0) A.buzz(4); } S.w = (S.w || 0) + dt; },
+  up(f, A, D) { if (f.role === 'blow') { const r = D.lift(); if (r === 'short') A.snd('thud'); } },
+  on: {
+    reach(e, A, D, S, X) { A.snd(e.cracked || e.torn ? 'crack' : 'fanfare'); S.done.push(e.to || 'all'); const z = ZONE[e.to]; A.pop(A.W / 2, 164, z ? ({ fields: 'העובדים בשדות פונים הביתה', market: 'התריסים בשוק נסגרים, חנות אחר חנות', houses: 'חלון אחרי חלון: נר דולק' })[e.to] : 'התקיעה עברה על פני כל העיר'); try { X.sparks(TQ.x, TQ.y + 3, TQ.z, 14); } catch (er) { /* */ } },
+    short(e, A) { A.pop(A.W / 2, 164, 'הטבעת נשברה מעל הגגות: עוד נשיפה, ארוכה', '#FFC0A0'); },
+    off(e, A) { A.pop(A.W / 2, 164, 'הקול הלך לצד אחר של העיר: כוונו שוב', '#FFC0A0'); },
+    fish(e, A) { A.snd('chime'); A.pop(A.W / 2, 164, 'כדי לצלות דג קטן... ריח דג צלוי עולה מן הבתים'); },
+    teruah(e, A) { A.snd(e.even ? 'starPop' : 'pop'); },
+  },
+  snapAt: ['reach'],
+  hint(D) { const b = D.blast(); if (!b) return ''; if (b.k === 'teruah') return 'תרועה: תשע הקשות קצרות, בקצב אחד'; return `${b.to ? `כוונו בשמאל אל ${ZONE[b.to].he}. ` : ''}ימין: החליקו למעלה לאט, החזיקו, והורידו לסיום`; },
+  draw(A, D, S) {
+    const b = D.blast(); const hy = A.H * 0.36;
+    if (D.wind) { for (let i = 0; i < 3; i++) { const x = A.W * (0.25 + i * 0.25); A.seg({ x, y: hy - 70 }, { x, y: hy - 30 }, '#5A3A1A', 3); A.rr(x + (D.wind > 0 ? 0 : -34), hy - 70, 34, 16, 3, i % 2 ? '#D02A2A' : '#3A7BD5'); A.disc(x + D.wind * 140, hy - 90 - i * 6, 8, 'rgba(200,200,200,.5)'); } }
+    for (const [k, z] of Object.entries(ZONE)) { const lit = S.done.includes(k) || S.done.includes('all'); A.text(z.icon, A.W * z.x, hy, { px: 30 }); if (lit && k === 'houses') for (let i = 0; i < 8; i++) A.disc(A.W * z.x - 50 + (i % 4) * 32, hy + 26 + Math.floor(i / 4) * 16, 4, '#FFD24A'); if (lit && k === 'market') A.rr(A.W * z.x - 40, hy + 22, 80, 8, 3, '#5A3A1A'); if (lit && k === 'fields') A.text('🚶🚶', A.W * z.x, hy + 30, { px: 16 }); }
+    // the ring of sound: from the horn (bottom right) toward where the left thumb aims; thin → thick → round
+    const ax = A.W * (0.5 + 0.5 * (D.aim + D.wind)), r = D.ring, hx = A.W * 0.72, hy2 = A.H - 120;
+    if (b && b.k === 'long' && (A.has('blow') || r > 0)) { const x = hx + (ax - hx) * r, y = hy2 + (hy + 40 - hy2) * r, cracked = D.peakEarly > 0.55; A.disc(x, y, 18 + 60 * r, null, cracked ? 'rgba(255,200,160,.8)' : 'rgba(255,240,200,.9)', 2 + 10 * r * (cracked ? 0.5 : 1)); if (cracked) A.seg({ x: x - 20, y: y - 30 }, { x: x + 8, y: y + 10 }, 'rgba(255,190,150,.9)', 2); }
+    A.text('📯', hx, hy2, { px: 40 });
+    A.disc(ax, hy + 52, 10, null, 'rgba(255,230,140,.7)', 3);
+    if (b && b.k === 'teruah') for (let i = 0; i < 9; i++) A.disc(A.W / 2 - 120 + i * 30, A.H - 60, 8, i < D.taps.length ? '#FFD24A' : 'rgba(255,240,200,.25)');
+  },
+});
+
+/* ───────── ב לחם הפנים ───────── */
+const tbl = (A) => { const w = Math.min(A.W - 160, 620), h = 150; return { x: A.W / 2 - w / 2, y: A.H / 2 - h / 2 + 10, w, h }; };
+export const PANIM_ACT = stationAct({
+  k: 'panim', walk: 'השולחן בהיכל · חילוף לחם הפנים',
+  stand: { x: PN.north.x + 1.5, z: PN.north.z - 1 }, quiet: { x0: -130, x1: -85, z0: -12, z1: 12 }, fire: 0.05,
+  model: (lv, n) => makePanim({ lv, n }),
+  place: () => ({ x: PN.table.x, y: PN.table.y + 0.6, z: PN.table.z }),
+  cam: () => PN.cam,
+  build(A, D, S) { S.a = kohenMesh(A); S.a.position.set(PN.north.x, HF, PN.north.z - 0.8); S.b = kohenMesh(A); S.b.position.set(PN.south.x, HF, PN.south.z + 0.8); S.b.rotation.y = Math.PI; S.p0 = 0; S.q0 = 0; },
+  claim(f, A, D, S) {
+    const T = tbl(A), it = D.item();
+    if (f.x < A.W / 2) { S.p0 = D.p; return 'pull'; }
+    if (it && it.grip) { const onCup = f.y > T.y + T.h + 4, want = it.grip === 'fine'; D.setGrip(onCup ? 'fine' : 'wide'); if (onCup !== want) { A.buzz(25); A.pop(A.W / 2, 164, want ? 'עכשיו בזיך: נגיעה קטנה ומדויקת בכוס' : 'עכשיו סדר: אגודל שטוח על הלחמים', '#FFC0A0'); } }
+    S.q0 = D.q; return 'push';
+  },
+  frame(dt, A, D, S) {
+    const l = A.has('pull'), r = A.has('push'), span = A.W * 0.42, it = D.item(); if (!it) return;
+    const fine = it.grip === 'fine';
+    const p = l ? clamp(S.p0 + (l.x0 - l.x) / span * (fine ? 1.4 : 1), 0, 1) : D.p, q = r ? clamp(S.q0 + (r.x0 - r.x) / span * (fine ? 1.4 : 1), 0, 1) : D.q;
+    if (l || r) D.move(p, q, dt);
+  },
+  on: {
+    shine(e, A) { A.snd('ui'); A.buzz(6); },
+    break(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'טפח שלם של זהב חשוף: הלחם החליק מעט אחורה. סוגרים', '#FFC0A0'); },
+    reeds(e, A) { A.snd('crack'); A.pop(A.W / 2, 164, 'המגדל נוטה, הקנים זזים: אותו קצב בשתי הידיים'); },
+    swapped(e, A, D, S, X) { A.snd('starPop'); A.buzz([15, 20]); try { X.sparks(PN.table.x, PN.table.y + 0.5, PN.table.z, 14); } catch (er) { /* */ } if (e.steam) A.pop(A.W / 2, 164, 'הלחם הישן יוצא חם ומהביל, כביום שסודר'); },
+    grip(e, A) { A.buzz(10); },
+  },
+  snapAt: ['swapped'],
+  hint(D) { const it = D.item(); if (!it) return ''; return D.lv === 1 ? 'שמאל מושך את הישן דרומה, ימין דוחף את החדש אחריו: שלא ייראה זהב' : D.lv === 2 ? 'שתי הידיים באותו קצב: המגדל זקוף, הקנים במקומם' : it.grip === 'fine' ? 'בזיך: נגיעה קטנה ומדויקת (ימין על הכוס)' : 'סדר: אגודל שטוח על הלחמים, גרירה איטית'; },
+  law: 'אלו מושכין ואלו מניחין, וטפחו של זה כנגד טפחו של זה (מנחות יא, ז)',
+  draw(A, D) {
+    const T = tbl(A), it = D.item(); if (!it) return;
+    A.rr(T.x, T.y, T.w, T.h, 18, '#C9A23A', '#FFE27A', 4);
+    const gap = D.gap(); if (gap > 0.005) A.rr(T.x + T.w * (1 - D.p), T.y + 10, T.w * gap, T.h - 20, 8, `rgba(255,236,140,${0.6 + 0.4 * Math.sin(A.t * 10)})`);
+    const lean = D.lean || 0, oldX = T.x + T.w / 2 - D.p * T.w, newX = T.x + T.w / 2 + T.w - D.q * T.w;   // (the old leaves south as the new comes in: the gap is the gold between them)
+    if (it.k === 'bazich') { bazich(A, oldX, T.y + T.h / 2, 22); bazich(A, newX, T.y + T.h / 2, 22); }
+    else {
+      const n = it.k === 'block' ? 1 : 6;
+      for (let i = 0; i < n; i++) { const dy = (i - (n - 1) / 2) * 16, sx = lean * i * 6; loaf(A, oldX + sx, T.y + T.h / 2 + dy, T.w * 0.95, n === 1 ? 90 : 18, { steam: true, fill: '#C8904A' }); loaf(A, newX - sx, T.y + T.h / 2 + dy, T.w * 0.95, n === 1 ? 90 : 18); if (n > 1 && i < n - 1) { A.seg({ x: oldX - T.w * 0.4 + sx, y: T.y + T.h / 2 + dy + 8 }, { x: oldX + T.w * 0.4 + sx, y: T.y + T.h / 2 + dy + 8 }, '#7A5A2A', 2); A.seg({ x: newX - T.w * 0.4 - sx, y: T.y + T.h / 2 + dy + 8 }, { x: newX + T.w * 0.4 - sx, y: T.y + T.h / 2 + dy + 8 }, '#7A5A2A', 2); } }
+    }
+    A.text('⇠ דרום', T.x - 40, T.y + T.h / 2, { px: 14 }); A.text('צפון ⇢', T.x + T.w + 44, T.y + T.h / 2, { px: 14 });
+    if (D.lv === 3) { A.rr(A.W / 2 - 60, T.y + T.h + 12, 120, 54, 16, 'rgba(40,30,20,.6)', it.grip === 'fine' ? '#FFD24A' : 'rgba(255,240,200,.3)', 3); bazich(A, A.W / 2, T.y + T.h + 38, 16); }
+    const l = A.has('pull'), r = A.has('push'); if (l) A.disc(l.x, l.y, 22, 'rgba(255,230,140,.35)'); if (r) A.disc(r.x, r.y, D.grip === 'fine' ? 12 : 30, 'rgba(255,230,140,.35)');
+  },
+});
+
+/* ───────── ג מוסף שבת והשיר ───────── */
+export const MUSAFS_ACT = stationAct({
+  k: 'musafs', walk: 'העזרה · מוסף שבת',
+  stand: { x: MS.ne.x, z: MS.ne.z }, quiet: { x0: -50, x1: -20, z0: -36, z1: 34 },
+  model: (lv, n, X) => makeMusafs({ lv, n, perek: feed162(X).perek }),
+  place: () => ({ x: MS.top.x, y: S6.top + 1, z: MS.top.z }),
+  cam: () => MS.cam,
+  build(A, D, S) { S.ka = kohenMesh(A); S.ka.position.set(MS.laneA.x, FL, MS.laneA.z); S.kb = kohenMesh(A); S.kb.position.set(MS.laneB.x, FL, MS.laneB.z); S.ph = -1; S.lv = [0, 0]; },
+  claim(f, A, D, S) {
+    if (D.phase === 'lanes') { const i = f.x < A.W / 2 ? 0 : 1; const r = D.tap(i); if (r === 'early') A.buzz(8); return null; }
+    if (D.phase === 'order') { const T = tiles(A); for (let i = 0; i < T.length; i++) if (inRect(f, T[i].r) && !D.order.includes(T[i].k)) { const r = D.put(T[i].k); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') A.buzz(30); return null; } }
+    if (D.phase === 'bazich' && hitBtn(f, S.bz)) { D.burn(); A.snd('chime'); }
+    return null;
+  },
+  frame(dt, A, D, S, X) {
+    if (D.phase !== 'lanes') return;
+    D.time(dt);
+    const ph = Math.floor(D.t / 3.2); if (ph !== S.ph) { S.ph = ph; A.snd('chime'); }
+    for (const i of [0, 1]) { const s = D.soon(i); if (s > 0.75 && S.lv[i] === 0 && !D.lanes[i].auto) { S.lv[i] = 1; A.buzz(i ? [6, 30, 6] : 12); } if (D.lanes[i].done) S.lv[i] = 2; }
+    if (S.kb) S.kb.position.z = MS.laneB.z - (MS.laneB.z - MS.top.z) * D.prog(1) * 0.6;
+    if (S.ka) S.ka.position.z = MS.laneA.z + (MS.top.z - MS.laneA.z) * D.prog(0) * 0.6;
+  },
+  on: {
+    peak(e, A) { A.snd('pop'); },
+    voice(e, A, D, S, X) { A.snd('starPop'); A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'קול נוסף מצטרף למקהלה'); try { X.sparks(MS.duchan.x, FL + 3, MS.duchan.z, 10); } catch (er) { /* */ } },
+    late(e, A) { A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'השיר ממשיך', '#FFE9C0'); },
+    helper(e, A) { A.pop(A.W * 0.75, 164, 'עוזר ההר מעלה את האברים'); },
+    order(e, A) { A.snd('ui'); },
+    bazichim(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'שני הבזיכים שהוצאתם מן השולחן: למערכה'); },
+    smoke(e, A, D, S, X) { try { X.sparks(MS.top.x, S6.top + 1, MS.top.z, 20); } catch (er) { /* */ } },
+  },
+  snapAt: ['voice', 'tile'],
+  hint(D) { return D.phase === 'lanes' ? (D.lv === 1 ? 'כשהכהן מרים את הכלי בסוף המשפט: הקישו בצד שלו' : 'שני נתיבים: מי מרים את הכלי? הקישו בצד שלו, על המשפט') : D.phase === 'order' ? 'סדר היום על הלוח: מה קודם למה?' : D.phase === 'bazich' ? 'הקטירו את שני הבזיכים' : ''; },
+  draw(A, D, S, X) {
+    const perek = PEREK_NAME[D.perek] || PEREK_NAME[0];
+    A.rr(A.W / 2 - 150, 46, 300, 36, 18, 'rgba(60,40,90,.8)', '#C9B6FF', 2); A.text(`🎶 שירת הלויים: ${perek}`, A.W / 2, 64, { px: 16 });
+    for (let v = 0; v < D.voices; v++) A.text('♪', A.W / 2 - (D.voices - 1) * 9 + v * 18, 96 + 4 * Math.sin(A.t * 5 + v), { px: 16, c: '#E0D4FF' });
+    if (D.phase === 'lanes') for (const i of [0, 1]) {
+      const L = D.lanes[i], x = i ? A.W * 0.75 : A.W * 0.25, y = A.H / 2 + 40, s = D.soon(i);
+      A.rr(x - 120, y - 90, 240, 180, 22, 'rgba(25,18,40,.45)', D.waiting(i) ? '#FFD24A' : 'rgba(255,240,200,.25)', D.waiting(i) ? 5 : 2);
+      A.text(L.k === 'dam' ? '🩸' : '🦴', x, y - 46 - 30 * s, { px: 34 + 10 * s });   // (the kohen lifts the vessel as the phrase closes)
+      A.text(L.done ? '✓' : L.auto ? 'עוזר ההר' : '', x, y + 50, { px: L.done ? 28 : 14, c: '#CFF0C0' });
+    }
+    if (D.phase === 'order') for (const T of tiles(A)) { const k = D.order.indexOf(T.k); A.rr(T.r.x, T.r.y, T.r.w, T.r.h, 14, k >= 0 ? 'rgba(80,120,60,.9)' : 'rgba(60,40,20,.9)', '#E9C46A', 3); A.text(T.he, T.r.x + T.r.w / 2, T.r.y + T.r.h / 2, { px: 16 }); if (k >= 0) A.text(String(k + 1), T.r.x + 14, T.r.y + 14, { px: 14 }); }
+    if (D.phase === 'bazich') { S.bz = bigBtn(A, A.right().x, A.right().y, '🔥', `בזיך ${D.burned + 1}`); bazich(A, A.W / 2 - 30, A.H / 2, 20, {}); bazich(A, A.W / 2 + 30, A.H / 2, 20, { empty: D.burned > 0 }); }
+  },
+});
+const TILE_HE = { tamid: 'תמיד של שחר', musaf: 'המוסף', bazichin: 'הבזיכים', erev: 'תמיד של בין הערביים' };
+const TILE_AT = { tamid: 2, musaf: 0, bazichin: 3, erev: 1 };   // (shuffled on the screen; the order is the child's)
+function tiles(A) { const w = 170, h = 64, x0 = A.W / 2 - (w * 4 + 30) / 2; return ORDER_DAY.map((k) => ({ k, he: TILE_HE[k], r: { x: x0 + TILE_AT[k] * (w + 10), y: A.H / 2 + 60, w, h } })); }
+
+/* ───────── ה חלוקת הלחם לפי הלוח ───────── */
+const SIT = { regular: 'שבת רגילה: הנכנס נוטל שש והיוצא נוטל שש', regel: 'שבת של רגל: כל המשמרות שוות בלחם הפנים', gap: 'יום אחד מפסיק: זמנו קבוע — עשר, המתעכב — שתיים' };
+const SIT_SHORT = { regular: '📅 שבת רגילה', regel: '📅 שבת בתוך הרגל', gap: '📅 יום טוב · יום אחד · שבת' };
+const BELTS = ['#3A7BD5', '#D02A2A', '#2E8A4A', '#8A2A8A'];
+const grpPos = (A, D, i) => { const g = D.groups[i], north = g.side === 'north', same = D.groups.filter((q) => q.side === g.side), j = same.indexOf(g); return { x: A.W / 2 + (j - (same.length - 1) / 2) * 230, y: north ? 150 : A.H - 110, r: 70 }; };
+export const CHALUKA_ACT = stationAct({
+  k: 'chaluka', walk: 'שולחן הזהב באולם · חלוקת הלחם',
+  stand: { x: CHL.table.x + 2, z: CHL.table.z }, quiet: { x0: -95, x1: -78, z0: -12, z1: 12 },
+  model: (lv, n) => makeChaluka({ lv, n }),
+  place: () => ({ x: CHL.table.x, y: HF + 1.5, z: CHL.table.z }),
+  cam: () => CHL.cam,
+  build(A, D, S) { S.g = [CHL.north, CHL.south].map((p, i) => { const k = kohenMesh(A, { robe: i ? '#E9E2D0' : '#F6F2E6' }); k.position.set(p.x, HF, p.z); return k; }); S.pos = null; S.v = 0; S.dir = null; S.turn = 0; },
+  claim(f, A, D, S) {
+    if (D.phase === 'keys') { if (hitBtn(f, S.key)) { D.keys(); A.snd('fanfare'); } return null; }
+    const T = { x: A.W / 2 - 110, y: A.H / 2 - 50, w: 220, h: 100 };
+    if (S.pos && D.hand) { if (Math.hypot(f.x - S.pos.x, f.y - S.pos.y) < 70) { S.last = { x: f.x, y: f.y, t: A.t }; return 'carry'; } return 'steady'; }
+    if (inRect(f, T) && !D.hand) { const n = D.pick(); if (n) { A.snd('pop'); S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t }; S.dir = null; return 'carry'; } }
+    return D.hand ? 'steady' : null;
+  },
+  move(f, A, D, S) {
+    if (f.role !== 'carry') return;
+    const dt = Math.max(1 / 120, A.t - S.last.t), dx = f.x - S.last.x, dy = f.y - S.last.y, d = Math.hypot(dx, dy);
+    if (d > 3) { const dir = Math.atan2(dy, dx); if (S.dir != null) { let a = Math.abs(dir - S.dir); if (a > Math.PI) a = 2 * Math.PI - a; S.turn = Math.max(S.turn, clamp((a - 0.6) / 1.4, 0, 1)); } S.dir = dir; }
+    S.v = d / dt / A.W; S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t };
+  },
+  frame(dt, A, D, S) { if (D.phase === 'carry' && D.hand && A.has('carry')) { const r = D.walk(S.v, S.turn, !!A.has('steady'), dt); if (r === 'slip') { S.pos = null; } S.turn = Math.max(0, S.turn - dt * 3); S.v *= 0.85; } },
+  up(f, A, D, S) {
+    if (f.role !== 'carry' || !D.hand) return;
+    for (let i = 0; i < D.groups.length; i++) { const p = grpPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (!D.hand) S.pos = null; return; } }
+  },
+  on: {
+    slip(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'החלה העליונה החליקה: לאט יותר, והאגודל השני מלמעלה', '#FFC0A0'); },
+    noHands(e, A) { A.buzz(15); A.pop(A.W / 2, 164, 'כאן אף אחד אינו מושיט ידיים', '#FFE9C0'); },
+    keys(e, A) { A.snd('chime'); },
+    blessing(e, A, D, S, X) { A.pop(A.W / 2, 164, '"מי ששיכן את שמו בבית הזה, הוא ישכין ביניכם אהבה ואחווה ושלום ורעות"'); try { X.sparks(CHL.table.x, HF + 2, CHL.table.z, 30); } catch (er) { /* */ } },
+  },
+  snapAt: ['given'],
+  hint(D) { return D.phase === 'carry' ? (D.hand ? 'שאו לאט אל הידיים המושטות. האגודל השני מייצב מלמעלה' : 'קראו את הלוח, והקישו על השולחן: שתי חלות') : D.phase === 'keys' ? 'מסרו את המפתחות למשמר הנכנס' : ''; },
+  draw(A, D, S) {
+    A.rr(A.W / 2 - 190, 46, 380, 40, 20, 'rgba(90,60,20,.88)', '#FFD24A', 3); A.text(SIT_SHORT[D.sit], A.W / 2, 66, { px: 18 });
+    if (D.lv === 1) A.text(SIT[D.sit], A.W / 2, 96, { px: 13, c: '#FFE9C0' });
+    A.rr(A.W / 2 - 110, A.H / 2 - 50, 220, 100, 18, '#C9A23A', '#FFE27A', 4);
+    for (let i = 0; i < D.table; i++) loaf(A, A.W / 2 - 80 + (i % 6) * 32, A.H / 2 - 20 + Math.floor(i / 6) * 40, 28, 30, { steam: true });
+    D.groups.forEach((g, i) => {
+      const p = grpPos(A, D, i), full = g.got >= g.want, hands = full ? 0 : Math.min(6, g.want - g.got);
+      A.disc(p.x, p.y, p.r, 'rgba(250,245,235,.15)', BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)], 6);
+      for (let h = 0; h < hands; h++) { const a = (h / Math.max(1, hands)) * Math.PI * 2; A.text('🤲', p.x + Math.cos(a) * (p.r - 18), p.y + Math.sin(a) * (p.r - 18), { px: 16 }); }
+      for (let j = 0; j < g.got; j++) loaf(A, p.x - 30 + (j % 5) * 15, p.y - 8 + Math.floor(j / 5) * 14, 22, 12);
+    });
+    if (D.hand && S.pos) { const w = D.wob || 0, sl = Math.sin(A.t * 9) * w * 12; for (let j = 0; j < D.hand; j++) loaf(A, S.pos.x + (j ? sl : 0), S.pos.y - j * 14, 56, 20, { steam: true }); }
+    if (D.phase === 'keys') S.key = bigBtn(A, A.right().x, A.right().y, '🗝', 'למשמר הנכנס');
+  },
+});
+export { AIMS };

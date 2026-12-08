@@ -1,0 +1,271 @@
+/* ── build 161 ── h161/act-stations5.js — the five new stations of rank 5 in the world (rules: m-gazit, m-ketoret, m-birkat,
+ * m-menorah). Each is the wave's act skeleton (kit161 → kit160) with its own props, camera and two thumbs. Rule 67 r1 of wave 4,
+ * kept: "the material itself is the interface" — no meters, no grids drawn as grids, no timing bars.
+ *  · 16 הגזית: the circle seen from above; the clue on the memune's tablet; ONE swipe over a group: the right ones step back with a
+ *    click, a wrong one stays. Then the lot (tap where the count stops; A shows the count) and the fourth lot round the whole circle.
+ *  · 19 צבירת הגחלים: the altar's top from above: TAP where the heap falls; DRAG from a cell to its neighbour (the pan's rim pushes
+ *    coal); TAP a lump to break it. The bed's own colour: thick = dark, thin = flicker, even = one orange breathing in one beat. Both
+ *    thumbs down together = he bows.
+ *  · 20 הקטרת הקטורת: B–C the spoon into the hands (RIGHT up = tilt, LEFT sideways = the gap between the hands); the priests withdraw,
+ *    SEEN; "הקטר"; then RIGHT up = the stream, LEFT down = the hands come back from the far side. The smoke is the measure.
+ *  · 21 ברכת כהנים: from the people's eyes: drag each vessel into the hand that worked with it today; drag a hidden one aside; both
+ *    thumbs up and held.
+ *  · 24 המנורה בערב: the flame is the figure: RIGHT carries it along the branch, LEFT is the palm round it (on the leaning side). */
+import { makeGazit } from './m-gazit.js';
+import { makeTzvira, makeHaktara, KT } from './m-ketoret.js';
+import { makeBirkat } from './m-birkat.js';
+import { makeMenorah, ORDER } from './m-menorah.js';
+import { stationAct, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
+import { TITLES } from './plan161.js';
+
+const GZ = S5.gazit, KE = S5.ketoret, BK = S5.birkat, MR = S5.menorah, HF = S5.hfloor;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const feed = (X) => { try { return X.M.feed(); } catch (e) { return { q: 1, bed: null, morning: null, today: [], zachu: [] }; } };
+
+/* ───────── 16 לשכת הגזית ───────── */
+const BELT_C = { 'תכלת': '#3A7BD5', 'ארגמן': '#8A2A8A', 'שני': '#D02A2A', 'לבן': '#F2EEE4' };
+const HAND = { zahav: '✨', deshen: '🌫', nerot: '💧', dam: '🩸', kiyor: '💦' };
+function clueText(q) {
+  if (!q) return '';
+  if (q.t === 'belt' || q.t === 'belt2') return `מי שחגור אבנט ${q.v} — כבר הקטיר`;
+  if (q.t === 'did') return `מי שעבד היום ב${(TITLES[q.v] || '').replace(/^.*?: /, '')} ${HAND[q.v] || ''} — כבר הקטיר`;
+  if (q.t === 'not') return `החדשים כולם מבית ${q.v}: כל השאר — הצידה`;
+  if (q.t === 'side') return 'מן הנותרים: הצד הצפוני כבר הקטיר';
+  if (q.t === 'mishmar') return 'שבת: המשמרת היוצאת אינה מפיסה לקטורת';
+  return '';
+}
+const gzPos = (A, D) => { const n = D.P.length, rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
+const gzR = (D) => (D.P.length > 12 ? 22 : 30);
+const gzAt = (A, D, f) => { const P = gzPos(A, D), r = gzR(D) + 6; for (let i = 0; i < P.length; i++) if (Math.hypot(f.x - P[i].x, f.y - P[i].y) < r) return i; return -1; };
+export const GAZIT_ACT = stationAct({
+  k: 'gazit', walk: 'לשכת הגזית · הפייס השלישי',
+  stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
+  model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
+  place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
+  cam: () => GZ.cam,
+  build(A, D, S) { S.ring = []; const n = Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * GZ.r, FL, GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
+  claim(f, A, D, S) {
+    if (D.phase === 'read') { if (hitBtn(f, S.go)) { D.skipRead(); A.snd('ui'); } return null; }
+    if (D.phase === 'filter') { S.swept = new Set(); const i0 = gzAt(A, D, f); if (i0 >= 0) { S.swept.add(i0); const r = D.touch(i0); if (r === 'out') A.snd('pop'); } return 'swipe'; }
+    const i = gzAt(A, D, f); if (i < 0) return null;
+    if (D.phase === 'lot') { const r = D.lot(i); A.snd(r === 'ok' ? 'starPop' : 'thud'); if (r === 'wrong') { A.buzz(40); A.pop(A.W / 2, 164, `סופרים שוב מן הראשון: ${D.num}`, '#FFC0A0'); } }
+    else if (D.phase === 'fourth') { const r = D.fourthLot(i); A.snd(r === 'wrong' ? 'thud' : 'starPop'); if (r === 'wrong') { A.buzz(40); A.pop(A.W / 2, 164, `סופרים שוב, כל המעגל: ${D.num}`, '#FFC0A0'); } }
+    return null;
+  },
+  move(f, A, D, S) { if (f.role !== 'swipe') return; const i = gzAt(A, D, f); if (i < 0 || S.swept.has(i)) return; S.swept.add(i); const r = D.touch(i); if (r === 'out') A.snd('pop'); if (r === 'stay') A.buzz(15); },
+  on: {
+    clue(e, A) { A.snd('ui'); },
+    new(e, A) { A.snd('chime'); A.pop(A.W / 2, 164, 'נשארו החדשים לקטורת. המונה אומר מספר: מונים מן הראשון'); },
+    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); try { X.sparks(GZ.x, FL + 2.5, GZ.z, 24); } catch (er) { /* */ } A.pop(A.W / 2, 164, `${e.name} זכה בקטורת!`); },
+    fourth(e, A) { A.pop(A.W / 2, 164, 'פייס רביעי: חדשים עם ישנים, כל המעגל'); },
+    limbs(e, A) { A.pop(A.W / 2, 164, 'והוא מעלה את האברים מן הכבש למזבח'); },
+  },
+  snapAt: ['new', 'won'],
+  hint(D) { return { read: 'הממונה: "חדשים לקטורת". קראו את הסימן הראשון', filter: 'החליקו פעם אחת על כל מי שהסימן מתאים לו', lot: `מונים ${D.num} מן הראשון (👑). הקישו היכן הספירה נעצרת`, fourth: `מונים ${D.num} מן הראש, כל המעגל` }[D.phase] || ''; },
+  draw(A, D, S) {
+    const P = gzPos(A, D), r = gzR(D), head = D.phase === 'lot' ? D.left()[0] : D.phase === 'fourth' ? D.P[0] : null;
+    A.disc(A.W / 2, A.H / 2 + 34, 40, 'rgba(120,110,90,.6)', '#E9C46A', 2); A.text('🎲', A.W / 2, A.H / 2 + 34, { px: 26 });
+    D.P.forEach((p, i) => {
+      const q = P[i], gone = p.out && D.phase !== 'fourth';
+      A.disc(q.x, q.y, r, gone ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', BELT_C[p.belt] || '#888', gone ? 2 : 6);
+      if (!gone) { A.text(p.house, q.x, q.y - 2, { px: r > 24 ? 18 : 13, stroke: false }); if (p.did) A.text(HAND[p.did] || '', q.x + r * 0.75, q.y - r * 0.75, { px: 14, stroke: false }); if (p.mishmar === 'out' && D.lv === 3) A.text('⇠', q.x - r * 0.8, q.y - r * 0.8, { px: 14, c: '#FFD24A' }); }
+      A.text(p.name, q.x, q.y + r + 11, { px: r > 24 ? 12 : 10, c: gone ? 'rgba(255,240,210,.4)' : '#FFF6E0' });
+      if (head && p === head) A.text('👑', q.x, q.y - r - 10, { px: 16 });
+    });
+    if (D.lv === 1 && (D.phase === 'lot' || D.phase === 'fourth')) { const L = D.phase === 'lot' ? D.left() : D.P; L.forEach((p, j) => { const q = P[p.i]; A.text(String(j + 1), q.x + r + 6, q.y + r - 4, { px: 12, c: '#FFE9A0' }); }); }
+    if (D.phase === 'read' || D.phase === 'filter') { const w = Math.min(A.W - 60, 560); A.rr(A.W / 2 - w / 2, 46, w, 40, 20, 'rgba(120,80,10,.88)', '#FFD24A', 3); A.text(`📜 ${clueText(D.clue())}`, A.W / 2, 66, { px: 17, c: '#FFF6E0' }); }   // (the clue sits where a card's law sits)
+    if (D.phase === 'read') S.go = bigBtn(A, A.right().x, A.right().y, '📜', 'קראתי');
+    if (D.phase === 'lot' || D.phase === 'fourth') { A.rr(A.W - 130, 96, 100, 56, 16, 'rgba(120,80,10,.9)', '#FFD24A', 3); A.text(String(D.num), A.W - 80, 124, { px: 30, c: '#FFF6E0' }); }
+    const f = A.has('swipe'); if (f) A.disc(f.x, f.y, 14, 'rgba(255,230,140,.5)');
+  },
+});
+
+/* ───────── 19 צבירת הגחלים ───────── */
+const tzOrg = (A) => { const c = Math.min(52, (A.H - 230) / KT.N), w = c * KT.N; return { x: A.W / 2 - w / 2, y: 128, c, w }; };
+const tzCell = (A, f) => { const o = tzOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; };
+export const TZVIRA_ACT = stationAct({
+  k: 'tzvira', walk: 'צבירת הגחלים · על מזבח הזהב',
+  stand: KE.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
+  model: (lv, n, X) => makeTzvira({ lv, n, q: feed(X).q }),
+  place: () => ({ x: KE.x, y: KE.y + 0.4, z: KE.z }),
+  cam: () => KE.cam,
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.bed = A.box(0.9, 0.04, 0.9, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.6 }), KE.x, KE.y + 0.06, KE.z); S.bed.visible = false; },
+  frame(dt, A, D, S) { if (D.phase === 'spread' && A.has('bowL') && A.has('bowR')) { S.bowT = (S.bowT || 0) + dt; if (S.bowT > 0.5) D.bow(); } else S.bowT = 0; S.bed.visible = D.phase !== 'pour'; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
+  claim(f, A, D, S) {
+    if (D.phase === 'spread') { if (hitBtn(f, S.bl)) return 'bowL'; if (hitBtn(f, S.br)) return 'bowR'; }
+    const c = tzCell(A, f);
+    if (D.phase === 'pour') { if (c.in) { D.pourAt(c.x, c.y); A.snd('thud'); } return null; }
+    if (D.phase !== 'spread') return null;
+    if (c.in) { const j = D.lumpAt(c.x, c.y); if (j >= 0) { const r = D.tapLump(j); A.snd(r === 'break' ? 'crack' : 'pop'); A.buzz(15); return null; } }
+    f.data = { c }; return 'rake';
+  },
+  move(f, A, D) {
+    if (f.role !== 'rake') return;
+    const c = tzCell(A, f), p = f.data.c; if (c.x === p.x && c.y === p.y) return;
+    const dx = Math.sign(c.x - p.x), dy = dx ? 0 : Math.sign(c.y - p.y);
+    if (p.x >= 0 && p.y >= 0 && p.x < KT.N && p.y < KT.N) { const r = D.rake(p.x, p.y, dx, dy); if (r === 'moved') A.snd('ui'); if (r === 'lump') A.buzz(20); }
+    f.data = { c: { x: p.x + dx, y: p.y + dy } };
+  },
+  on: {
+    heap(e, A, D, S, X) { try { X.sparks(KE.x, KE.y + 0.3, KE.z, 16); } catch (er) { /* */ } },
+    break(e, A, D, S, X) { try { X.sparks(KE.x, KE.y + 0.3, KE.z, 8); } catch (er) { /* */ } },
+    zer(e, A) { A.snd('crack'); A.pop(A.W / 2, 164, 'הגחלת נדחפה אל הזר: פיח על הזהב', '#FFC0A0'); },
+    bow(e, A) { A.snd('chime'); },
+  },
+  snapAt: ['heap'],
+  hint(D) { if (D.phase === 'pour') return 'הקישו היכן הערמה נופלת מן המחתה'; return `גררו משבצת לשכנתה: שפת המחתה דוחפת גחלים מן העבה אל הדקה. גוש — הקישו לשבור.${D.lv === 3 ? ' הלוהטות — אל הפס האמצעי, שם עובר זרם הקטורת.' : ''} כשהכל נושם יחד: שני האגודלים למטה — השתחוו`; },
+  draw(A, D, S) {
+    const o = tzOrg(A), m = D.mean() || 1, br = D.breath();
+    A.rr(o.x - 14, o.y - 14, o.w + 28, o.w + 28, 18, D.lv >= 2 ? 'rgba(201,162,58,.9)' : 'rgba(150,140,120,.8)', '#FFE27A', 4);   // (the zer: the gold rim)
+    if (D.zer) for (let i = 0; i < Math.min(8, D.zer); i++) A.disc(o.x + ((i * 53) % o.w), o.y - 7, 6, 'rgba(30,20,10,.8)');
+    for (let y = 0; y < KT.N; y++) for (let x = 0; x < KT.N; x++) {
+      const i = y * KT.N + x, h = D.h[i] / m;
+      A.rr(o.x + x * o.c + 1, o.y + y * o.c + 1, o.c - 2, o.c - 2, o.c / 3, D.phase === 'pour' ? 'rgba(70,60,50,.8)' : coalColor(h, D.heat[i], A.t, br));
+      if (D.lumpAt(x, y) >= 0) A.disc(o.x + (x + 0.5) * o.c, o.y + (y + 0.5) * o.c, o.c * 0.32, 'rgba(60,25,10,.95)', '#FF8A30', 2);
+    }
+    if (D.phase === 'spread') { S.bl = bigBtn(A, A.left().x, A.left().y, '🙇', 'השתחוו', D.breath() > 0.75, 40); S.br = bigBtn(A, A.right().x, A.right().y, '🙇', 'השתחוו', D.breath() > 0.75, 40); }
+  },
+});
+
+/* ───────── 20 הקטרת הקטורת ───────── */
+export const HAKTARA_ACT = stationAct({
+  k: 'haktara', walk: 'הקטרת הקטורת · בהיכל',
+  stand: KE.stand, quiet: { x0: -130, x1: -60, z0: -10, z1: 10 }, fire: 0.05,
+  model: (lv, n, X) => makeHaktara({ lv, n, bed: feed(X).bed }),
+  place: () => ({ x: KE.x, y: KE.y + 1, z: KE.z }),
+  cam: (A, D) => (D.phase === 'withdraw' ? KE.out : KE.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); return k; }); S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; },
+  frame(dt, A, D, S) {
+    if (D.phase === 'spoon') { const r = A.has('tilt'), l = A.has('gap'); S.tilt = r ? clamp((r.y0 - r.y) / 150, 0, 1) : 0; if (l) S.gap = clamp(S.gap0 + (l.x - l.x0) / 220, 0, 1); const q = D.spoon(S.tilt, S.gap, dt); if (q === 'scatter' && Math.random() < 0.2) A.buzz(6); }
+    if (D.phase === 'withdraw') { S.wt += dt; S.out.forEach((k, j) => { k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * (8 + j)); k.rotation.y = Math.PI / 2; }); if (S.wt > 2.4) D.withdrawn(); }
+    if (D.phase === 'wait') { S.wt += dt; const r = A.has('tilt'); if (r && (r.y0 - r.y) / 150 > 0.2) { if (!S.early) { S.early = 1; D.pour(1, dt); } } else S.early = 0; if (S.wt > 3.8) D.haktar(); }
+    if (D.phase === 'pour') {
+      const r = A.has('tilt'), l = A.has('pos');
+      if (l) D.setPos(clamp(1 - (l.y - l.y0) / 260, 0, 1));
+      S.tilt = r ? clamp((r.y0 - r.y) / 150, 0, 1) : 0;
+      if (S.tilt > 0.05) { const q = D.pour(S.tilt, dt); if (q === 'smoke' || q === 'cold') S.smoke.push({ p: D.pos, r: S.tilt, hot: q === 'smoke', t: A.t }); if (q === 'burn') { S.burn = 1; A.buzz(60); } }
+    }
+    S.burn = Math.max(0, (S.burn || 0) - dt);
+    if (S.smoke.length > 220) S.smoke.splice(0, S.smoke.length - 220);
+  },
+  claim(f, A, D, S) {
+    if (D.phase === 'spoon') { if (f.x > A.W / 2) return 'tilt'; S.gap0 = S.gap; return 'gap'; }
+    if (D.phase === 'wait' || D.phase === 'pour') return f.x > A.W / 2 ? 'tilt' : 'pos';
+    return null;
+  },
+  on: {
+    scatter(e, A) { A.pop(A.W / 2, 164, 'הידיים פתוחות מדי: הקטורת מתפזרת לבזך', '#FFC0A0'); },
+    hands(e, A) { A.snd('chime'); A.pop(A.W / 2, 164, 'הקטורת בחופניים'); },
+    alone(e, A) { A.pop(A.W / 2, 164, 'פרשו העם. רק אתם ליד המזבח. מחכים לממונה'); },
+    notYet(e, A) { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'לא מקטירים עד שהממונה אומר "הקטר"', '#FFC0A0'); },
+    haktar(e, A) { A.snd('bell'); A.pop(A.W / 2, 164, 'הממונה: "הקטר"'); },
+    burn(e, A) { A.snd('crack'); A.pop(A.W / 2, 164, 'הוי זהיר שמא תתחיל לפניך: מתחילים מן הצד הרחוק', '#FFC0A0'); },
+    column(e, A, D, S, X) { A.snd(e.straight ? 'fanfare' : 'chime'); try { X.sparks(KE.x, KE.y + 3, KE.z, e.straight ? 30 : 12); } catch (er) { /* */ } if (e.straight) A.pop(A.W / 2, 164, 'עמוד אחד ישר עולה — ונכנס הענן'); },
+  },
+  endMs: (D) => (D.column ? 3200 : 1800),
+  hint(D) { return { spoon: 'ימין: גררו למעלה — הכף נוטה. שמאל: לצדדים — הרווח בין הידיים (צר = לא נשפך)', withdraw: 'הכהנים פורשים', wait: 'מחכים: לא מקטירים עד "הקטר"', pour: 'ימין למעלה: הזרם. שמאל למטה: הידיים חוזרות מן הצד הרחוק אליכם. זרם יציב = עמוד ישר' }[D.phase] || ''; },
+  draw(A, D, S) {
+    const cx = A.W / 2, by = A.H - 150, w = Math.min(420, A.W - 300);
+    if (S.burn > 0) A.rr(0, 0, A.W, A.H, 0, `rgba(255,60,20,${0.25 * S.burn})`);
+    if (D.phase === 'spoon') {
+      const g = 40 + S.gap * 160; A.disc(cx - g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
+      A.disc(cx, by - 120, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text('🥄', cx, by - 120, { px: 26, stroke: false });
+      if (S.tilt > 0.05) A.seg({ x: cx, y: by - 92 }, { x: cx + (S.gap > KT.GAP ? 18 * Math.sin(A.t * 20) : 0), y: by - 30 }, '#B08040', 2 + 6 * S.tilt);
+      A.rr(cx - 26, by - 26 + 30 * (1 - D.inHands), 52, 10 + 30 * D.inHands, 10, 'rgba(176,128,64,.9)');
+    }
+    if (D.phase === 'wait' || D.phase === 'pour') {
+      // the bed (from 19), far = top of the strip, near = the bottom; the hands over it
+      const line = (D.bed && D.bed.line) || [1, 1, 1, 1, 1, 1], top = 130, bot = by;
+      line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
+      const hy = top + (bot - top) * (1 - D.pos);
+      for (const s of S.smoke.slice(-120)) { const y = top + (bot - top) * (1 - s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
+      A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
+      if (S.tilt > 0.05 && D.phase === 'pour') A.seg({ x: cx, y: hy + 20 }, { x: cx, y: hy + 50 }, '#B08040', 2 + 6 * S.tilt);
+    }
+  },
+});
+
+/* ───────── 21 ברכת כהנים ───────── */
+const VIC = { tani: '🧺', kuz: '🏺', machta: '🍳', bazach: '🥣', kaf: '🥄' };
+const SIGN = { tani: '🌫', kuz: '💧', machta: '🔥', bazach: '✨', kaf: '💨' };
+const VNAME = { tani: 'הטני', kuz: 'הכוז', machta: 'המחתה', bazach: 'הבזך', kaf: 'הכף וכיסויה' };
+const bkRow = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * Math.min(130, (A.W - 120) / D.vs.length), y: A.H / 2 + 60 }));
+const bkTray = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * 96, y: 128 }));
+export const BIRKAT_ACT = stationAct({
+  k: 'birkat', walk: 'ברכת כהנים · על מעלות האולם',
+  stand: { x: BK.row[0].x + 1, z: BK.row[0].z - 2 }, quiet: { x0: -80, x1: -30, z0: -15, z1: 15 },
+  model: (lv, n) => makeBirkat({ lv, n }),
+  place: () => ({ x: BK.row[2].x, y: HF + 2, z: 0 }),
+  cam: (A, D) => (D.phase === 'bless' ? BK.sun : BK.cam),
+  build(A, D, S) { S.k = BK.row.slice(0, D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; }); },
+  frame(dt, A, D, S) { if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
+  claim(f, A, D, S) {
+    if (D.phase === 'vessels') { const T = bkTray(A, D); for (let i = 0; i < D.vs.length; i++) if (D.given[D.vs[i]] == null && Math.hypot(f.x - T[i].x, f.y - T[i].y) < 40) { f.data = { v: D.vs[i] }; return 'vessel'; } return null; }
+    if (D.phase === 'stand') { const R = bkRow(A, D); for (let i = 0; i < R.length; i++) if (Math.hypot(f.x - R[i].x, f.y - R[i].y) < 54) { f.data = { p: i }; return 'aside'; } return null; }
+    if (D.phase === 'bless') return f.x < A.W / 2 ? 'upL' : 'upR';
+    return null;
+  },
+  up(f, A, D) {
+    if (f.role === 'vessel') { const R = bkRow(A, D); let p = -1; R.forEach((q, i) => { if (Math.hypot(f.x - q.x, f.y - q.y) < 60) p = i; }); if (p < 0) return; const r = D.give(f.data.v, p); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') A.pop(A.W / 2, 164, 'לא הוא עבד בכלי הזה היום', '#FFC0A0'); }
+    if (f.role === 'aside') { if (Math.abs(f.x - f.x0) < 30) return; const r = D.step(f.data.p); A.snd(r === 'ok' ? 'chime' : 'ui'); if (r === 'fine') A.pop(A.W / 2, 164, 'הוא לא מסתיר איש', '#FFC0A0'); }
+  },
+  on: { lock(e, A) { A.buzz(12); }, seen(e, A) { A.pop(A.W / 2, 164, 'עכשיו העם רואה את כולם'); }, bless(e, A) { A.pop(A.W / 2, 164, 'הכהנים נושאים את כפיהם. שני האגודלים למעלה, והחזיקו'); }, light(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(BK.row[2].x, HF + 4, 0, 40); } catch (er) { /* */ } } },
+  endMs: 2600,
+  hint(D) { return { vessels: D.lv === 3 ? 'כל כלי — אל היד שעבדה בו היום (לפי צורתו)' : 'גררו כל כלי אל הכהן שעבד בו היום', stand: 'מעיני העם: מישהו מוסתר. גררו את המסתיר הצידה', bless: 'שני האגודלים למעלה, והחזיקו' }[D.phase] || ''; },
+  draw(A, D, S) {
+    const R = bkRow(A, D), T = bkTray(A, D);
+    A.rr(40, A.H / 2 + 120, A.W - 80, 30, 8, 'rgba(200,190,170,.5)');   // (the steps)
+    R.forEach((q, i) => {
+      const hidden = D.hide.find((h) => h.who === i && !h.fixed) && D.phase !== 'vessels';
+      if (hidden) { A.rr(q.x + 26, q.y - 40, 16, 50, 8, 'rgba(240,236,224,.7)'); return; }
+      A.disc(q.x, q.y - 50, 22, '#E8C8A0', '#8A6A3A', 2); A.rr(q.x - 28, q.y - 28, 56, 90, 18, 'rgba(246,242,230,.95)', '#B0A080', 2);
+      const v = Object.keys(D.given).find((x) => D.given[x] === i); if (v) A.text(VIC[v], q.x, q.y + 10, { px: 28, stroke: false });
+      const mine = D.vs.find((x) => D.owner[x] === i); if (mine && D.phase === 'vessels') A.text(SIGN[mine], q.x + 30, q.y - 68, { px: 18, stroke: false });
+      if (D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
+    });
+    if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v; const p = drag ? f : q; A.disc(p.x, p.y, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text(VIC[v], p.x, p.y, { px: 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
+    if (D.phase === 'bless') { bigBtn(A, A.left().x, A.left().y, '🙌', 'למעלה', !A.has('upL')); bigBtn(A, A.right().x, A.right().y, '🙌', 'למעלה', !A.has('upR')); }
+  },
+});
+
+/* ───────── 24 המנורה בערב ───────── */
+const mnPos = (A) => { const cx = A.W / 2, by = A.H / 2 + 40, s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 110 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
+export const MENORAH_ACT = stationAct({
+  k: 'menorah', walk: 'המנורה בערב · בין הערביים',
+  stand: MR.stand, quiet: { x0: -130, x1: -110, z0: -2, z1: 12 }, fire: 0.1,
+  model: (lv, n, X) => makeMenorah({ lv, n, morning: feed(X).morning }),
+  place: () => ({ x: MR.x, y: MR.top, z: MR.z }),
+  cam: () => MR.cam,
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * 0.32, MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
+  frame(dt, A, D, S) {
+    const r = A.has('carry'), l = A.has('palm');
+    let v = 0;
+    if (r && !D.done) { const dx = r.x - (S.lx == null ? r.x : S.lx); S.lx = r.x; v = clamp(dx / (dt * 600 || 1), -1, 1); S.vx = v; const ds = Math.abs(dx) / (D.phase === 'fetch' ? 260 : 150); if (ds > 0) D.walk(ds); if (D.phase === 'light' && D.s >= 1) D.touch(dt); } else { S.lx = null; S.vx = 0; }
+    const palm = l ? clamp((l.x - l.x0) / 90, -1, 1) : 0; S.palm = palm;
+    if (D.burning && !D.done) D.step(dt, v, palm);
+    D.lamps.forEach((L, i) => { if (S.fl[i]) { S.fl[i].visible = !!L.lit; S.fl[i].scale.y = 1 + 0.2 * Math.sin(A.t * 12 + i); } });
+  },
+  claim(f, A, D, S) { if (!D.burning) { if (hitBtn(f, S.re)) { D.relight(); A.snd('pop'); } return null; } return f.x > A.W / 2 ? 'carry' : 'palm'; },
+  on: { out(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק', '#FFC0A0'); }, lit(e, A, D, S, X) { A.snd('chime'); A.buzz(10); try { X.sparks(MR.x + (3 - e.i) * 0.32, MR.top + 0.15, MR.z, 6); } catch (er) { /* */ } }, western(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'הנר המערבי דולק מאש המזבח'); }, seven(e, A) { A.snd('fanfare'); } },
+  endMs: 2600,
+  hint(D) { if (!D.burning) return 'הקישו: מדליקים שוב מן הנר האחרון'; if (D.phase === 'fetch') return 'הנר המערבי כבה: מביאים אש ממזבח העולה. ימין גורר את הלהבה בדרך, שמאל — כף היד בצד שהלהבה נוטה אליו'; const L = D.lamps[D.target()]; return `ימין: הובילו את הלהבה אל הנר. שמאל: כף היד מגינה בצד הנטייה.${L && L.soot && D.s >= 1 ? ' הפתילה מפויחת: החזיקו עליה' : ''}`; },
+  draw(A, D, S) {
+    const P = mnPos(A), cx = A.W / 2, base = A.H / 2 + 40;
+    if (D.phase === 'fetch') {
+      const x0 = 120, x1 = A.W - 120, y = A.H / 2, half = (x1 - x0) / 2;
+      A.seg({ x: x0, y }, { x: x1, y }, 'rgba(200,190,170,.6)', 10);
+      A.text('היכל', x0, y + 30, { px: 13 }); A.text('אולם', x0 + half * 0.35, y + 30, { px: 13 }); A.text('המזבח', x0 + half, y + 30, { px: 13 });
+      A.rr(x0 + (x1 - x0) * 0.25, y - 60, (x1 - x0) * 0.5, 14, 6, 'rgba(160,150,130,.7)'); A.text('החומה שבניתם', cx, y - 74, { px: 12 });
+      const fx = D.way <= 0.5 ? x0 + (x1 - x0) * D.way * 2 : x1 - (x1 - x0) * (D.way - 0.5) * 2;
+      S.flame = { x: fx, y: y - 28 };
+    } else {
+      A.seg({ x: cx, y: base + 70 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
+      for (let i = 0; i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
+      P.forEach((p, i) => { const L = D.lamps[i]; A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
+      const from = D.k === 0 ? P[1] : P[ORDER[D.k - 1]], to = P[D.target()] || from;
+      S.flame = { x: from.x + (to.x - from.x) * D.s, y: from.y - 26 + (to.y - from.y) * D.s };
+    }
+    if (D.burning && S.flame) { const f = S.flame, a = D.lean * 0.9; A.seg({ x: f.x, y: f.y + 12 }, { x: f.x + 26 * Math.sin(a), y: f.y - 24 * Math.cos(a) }, 'rgba(255,170,50,.95)', 12); A.disc(f.x, f.y + 6, 7, '#FFE9A0'); if (Math.abs(S.palm || 0) > 0.3) A.rr(f.x + (S.palm > 0 ? 18 : -34), f.y - 30, 16, 44, 8, 'rgba(230,190,150,.85)'); }
+    if (!D.burning) { if (S.flame) A.seg({ x: S.flame.x, y: S.flame.y }, { x: S.flame.x + 10 * Math.sin(A.t * 3), y: S.flame.y - 60 }, 'rgba(200,200,200,.5)', 3); S.re = bigBtn(A, A.right().x, A.right().y, '🔥', 'מדליקים שוב'); }
+  },
+});

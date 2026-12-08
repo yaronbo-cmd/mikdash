@@ -5,7 +5,8 @@
  *  · THE GEARS: the rope's wraps on the post, 0..3; a wrap takes 0.4 s to wind (one after another); the wraps stay when the finger lifts.
  *  · THE SPEED: the road in sections of 10 amot; on a section v(x) = clamp(v0 + (Δground + Δwraps) · x / 10, vmin, vmax), with
  *    vmin 0.2 with no wrap (the slope always carries it) and 0 with one or more. Δ per 10 amot: smooth rock +0.30, packed earth +0.15,
- *    gravel −0.05, rock steps 0, after the edge +0.50; wraps 1 / 2 / 3: −0.10 / −0.25 / −0.45. The start: 0.3.
+ *    gravel −0.05, rock steps 0, after the edge +0.50, the heap's soft bed (the last 8 amot) −0.60; wraps 1 / 2 / 3: −0.10 / −0.25 / −0.45. The start
+ *    (and a bay's restart): 0.55; the flow's lower bound counts once up to speed, never in the bed.
  *  · THE BANDS: 0.5–1.4 flow · 1.4–1.8 neutral (shake, no bonus, no damage) · over 1.8 for 0.8 s the stone runs off to the road's side
  *    (medium; it is hauled back and goes on; in the east the side is the Kidron: the stone is lost, severe). Rock steps entered over
  *    0.8: the stone jumps and is scratched (light). Back under 1.4 within the 0.8 s: "you saved the stone!" (10).
@@ -27,13 +28,13 @@
 import { cfgOf } from './cfg165.js';
 
 export const HV = {
-  sec: 10, v0: 0.3, vmax: 2.6, wrapSecs: 0.4,
-  ground: { s: 0.30, p: 0.15, g: -0.05, t: 0, e: 0.50 },
+  sec: 10, v0: 0.55, vmax: 2.6, wrapSecs: 0.4,
+  ground: { s: 0.30, p: 0.15, g: -0.05, t: 0, e: 0.50, b: -0.60 },
   wraps: [0, -0.10, -0.25, -0.45],
-  need: { s: 2, p: 1, g: 0, t: 2, e: 3 },
+  need: { s: 2, p: 1, g: 0, t: 2, e: 3, b: 0 },
   flow: [0.5, 1.4], run: 1.8, runSecs: 0.8, steps: 0.8, park: [0.3, 0.5], stopIn: 2, fibreV: 1.4, fibres: 3,
   gearAhead: 3, bay: 3, bayMid: 1, rope: 45, half: 1, steerLag: 0.5, push: 0.45, rockNear: 0.45,
-  turnSecs: [4, 8],
+  turnSecs: [4, 8], bed: 8,
   pts: { flow: 20, gear: 10, bay: 20, park: 40, parkGood: 20, rescue: 10 }, dmg: { light: 0, medium: 20, severe: 40 },
 };
 const GROUND_NAME = { s: 'סלע חלק', p: 'עפר כבוש', g: 'חצץ', t: 'מדרגות סלע', e: 'קצה מדרון' };
@@ -47,7 +48,7 @@ export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     s: 0, v: HV.v0, want: 0, wraps: 0, wrapT: 0, lock: false, fibres: 0, over: 0, overT: 0, overSaved: false,
     secMin: 9, secMax: 0, secStopped: false, conquered: [], flowing: 0, gear: null, gearDone: {}, y: 0, steer: 0, steerLag: 0,
     post: 0, ropeMoved: [true], bayStop: {}, ropeEndHit: false, beam: 0, turnT: 0, turnHurt: 0, forked: null, done: false, park: null,
-    lost: false, scratches: 0, runOff: 0, rescues: 0, inSteps: false };
+    lost: false, scratches: 0, runOff: 0, rescues: 0, inSteps: false, warm: false, startSec: 0, bayHold: false };
   for (let i = 1; i < posts.length; i++) M.ropeMoved.push(false);
   const ev = (e) => { M.events.push(e); return e; };
   const gain = (n) => { M.pts += n; return n; };
@@ -77,7 +78,7 @@ export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     }
   };
   /** a tap on the post: the full stop */
-  M.stop = () => { if (M.done) return; M.lock = true; M.secStopped = true; if (M.v > HV.fibreV) { M.fibres++; ev({ k: 'fibre', n: M.fibres }); if (M.fibres >= HV.fibres) { M.fibres = 0; hurt('light', 'rope'); } } };
+  M.stop = () => { if (M.done) return; M.lock = true; if (!M.inBay()) M.secStopped = true; else M.bayHold = true; if (M.v > HV.fibreV) { M.fibres++; ev({ k: 'fibre', n: M.fibres }); if (M.fibres >= HV.fibres) { M.fibres = 0; hurt('light', 'rope'); } } };
   /** level B: the left hand's steering −1..1 */
   M.steerTo = (u) => { M.steer = Math.max(-1, Math.min(1, u)); };
   /** level C: the beam's notch */
@@ -86,7 +87,7 @@ export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
   M.moveRope = () => {
     const k = M.post + 1; if (k >= posts.length || M.ropeMoved[k]) return false;
     const p = posts[k]; if (Math.abs(M.s - p) > HV.bay || M.v > 0.05) return false;
-    M.ropeMoved[k] = true; M.post = k; M.ropeEndHit = false;
+    M.ropeMoved[k] = true; M.post = k; M.ropeEndHit = false; M.lock = false; M.bayHold = false; M.warm = false; M.startSec = M.sec(); M.v = Math.max(M.v, HV.v0);
     if (Math.abs(M.s - p) <= HV.bayMid) ev({ k: 'score', why: 'bay', pts: gain(HV.pts.bay), grade: 'good' });
     ev({ k: 'rope', post: k }); return true;
   };
@@ -106,7 +107,7 @@ export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     if (M.done) return;
     // the wraps wind one by one
     if (M.wraps !== M.want) { M.wrapT += dt; if (M.wrapT >= HV.wrapSecs) { M.wrapT = 0; M.wraps += Math.sign(M.want - M.wraps); ev({ k: 'wrap', n: M.wraps }); } } else M.wrapT = 0;
-    const i = M.sec(), g = road[i];
+    const i = M.sec(), g = M.s >= M.L() - HV.bed ? 'b' : road[i];   // the last 8 amot: the heap's soft bed brakes
     // the speed: dv/dx = (Δground + Δwraps) / 10, so dv/dt = that × v; the floor 0.2 with no wrap
     if (M.lock) { const d = Math.max(0.6, (M.v * M.v) / (2 * HV.stopIn)); M.v = Math.max(0, M.v - d * dt); }
     else {
@@ -117,7 +118,11 @@ export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     // level B: the rope's end (45 amot past its post, the next post's rope not moved)
     if (lv === 2) { const k = M.post + 1; if (k < posts.length && !M.ropeMoved[k] && M.s >= posts[M.post] + HV.rope && !M.ropeEndHit) { M.ropeEndHit = true; M.v = 0; M.lock = true; hurt('light', 'ropeEnd'); } }
     const s0 = M.s; M.s += M.v * dt;
-    if (M.v > 0.05) { M.secMin = Math.min(M.secMin, M.v); M.secMax = Math.max(M.secMax, M.v); }
+    // the flow's lower bound counts once the stone is up to speed after a start (the road's start, a bay's restart: that section only),
+    // never while held in a bay, never in the bed's last 8 amot (the parking)
+    if (M.bayHold && !M.inBay()) M.bayHold = false;
+    if (M.sec() !== M.startSec || M.v >= HV.flow[0]) M.warm = true;
+    if (M.v > 0.05 && !M.bayHold) { if (M.warm && M.s < M.L() - HV.bed) M.secMin = Math.min(M.secMin, M.v); M.secMax = Math.max(M.secMax, M.v); }
     // rock steps entered fast
     const inSteps = M.groundAt(M.s) === 't';
     if (inSteps && !M.inSteps && M.v > HV.steps) { M.scratches++; hurt('light', 'jump'); }

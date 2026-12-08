@@ -54,28 +54,29 @@ export const HOVALA_CFG = {
 // ── ג חומה ── the row's length, the courses to lay, the course under the first (its joints: unit positions from the row's left
 // end; [] = the true foundation, everything bound), the pressure points of every course's base (level C: unit indices)
 export const CHOMA_CFG = {
+  // (the solver's count of whole-wall arrangements with every joint tied: 20+ · 9 · 3 · 3; test/h165-cfg.test.mjs)
   1: [
-    { len: 12, courses: 3, base: [] },
-    { len: 12, courses: 3, base: [3, 6, 9] },
-    { len: 12, courses: 3, base: [2, 4, 6, 8, 10] },
-    { len: 12, courses: 3, base: [3, 5, 7, 9] },
+    { len: 12, courses: 3, base: [] },                          // the true foundation: learn the swing and the lock
+    { len: 12, courses: 3, base: [3, 6, 9] },                   // the longs below: many ways, choose what to keep
+    { len: 12, courses: 3, base: [2, 5, 7, 9] },                // tight: 3 ways, the longs decide
+    { len: 12, courses: 3, base: [3, 5, 7, 10] },               // tight: 3 ways
   ],
   2: [
-    { faces: [8, 7], courses: 2, base: { A: [3, 6], B: [2, 5] } },
-    { faces: [8, 7], courses: 2, base: { A: [2, 5], B: [3, 5] } },
     { faces: [8, 7], courses: 2, base: { A: [], B: [] } },
-    { faces: [8, 7], courses: 2, base: { A: [2, 4, 6], B: [3, 6] } },
+    { faces: [8, 7], courses: 2, base: { A: [1, 4, 6], B: [2, 5] } },
+    { faces: [8, 7], courses: 2, base: { A: [1, 3, 6], B: [3, 5] } },
+    { faces: [8, 7], courses: 2, base: { A: [1, 3, 5], B: [2, 5] } },
   ],
   3: [
-    { len: 12, courses: 3, base: [3, 6, 9], press: [[4], [7], [2, 9]] },
-    { len: 12, courses: 3, base: [2, 5, 8, 10], press: [[6], [3, 9], [5]] },
-    { len: 12, courses: 3, base: [3, 5, 7, 9], press: [[1, 8], [5], [10]] },
-    { len: 12, courses: 3, base: [2, 4, 7, 10], press: [[5], [2, 8], [6]] },
+    { len: 12, courses: 3, base: [3, 6, 9], press: [[4], [6], [8]] },
+    { len: 12, courses: 3, base: [3, 5, 8, 10], press: [[1], [10], [6]] },
+    { len: 12, courses: 3, base: [2, 4, 7, 9], press: [[5], [1], [8]] },
+    { len: 12, courses: 3, base: [2, 4, 6, 9], press: [[7], [1], [10]] },
   ],
 };
 
-// ── ד מילוי ── the rock bed (cells of height per column group, from the wall), the line's start row, the burried rock (level C:
-// [x0, x1, y0, y1] cells), the pit (column), the inlet (level C: the runoff from the Mount's rock, column)
+// ── ד מילוי ── the rock bed (cells of height per column group, from the wall), the line's start row. Level C: the packed surface's
+// height per group, the buried rock ([x0, x1, y0, y1] cells), the pit (column, under a cap), the inlet (the Mount's runoff, column)
 export const MILUY_CFG = {
   1: [
     { bed: [3, 3, 4, 5, 6, 6, 5, 4, 4, 5, 6, 7], line0: 8 },
@@ -90,10 +91,10 @@ export const MILUY_CFG = {
     { bed: [5, 4, 4, 3, 3, 3, 4, 5, 5, 6, 7, 7], line0: 9 },
   ],
   3: [
-    { surf: 12, pit: 14, rock: [26, 30, 9, 11], inlet: 41 },
-    { surf: 12, pit: 22, rock: [30, 34, 10, 12], inlet: 41 },
-    { surf: 12, pit: 10, rock: [18, 22, 9, 12], inlet: 41 },
-    { surf: 12, pit: 28, rock: [34, 37, 10, 11], inlet: 41 },
+    { surf: [10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 13], pit: 14, rock: [26, 30, 6, 8], inlet: 41 },   // a plain slope: open the pit, the berm
+    { surf: [10, 10, 11, 11, 12, 12, 14, 14, 13, 13, 13, 13], pit: 12, rock: [24, 27, 12, 12], inlet: 41 }, // a hump with a rock in it: cut over it
+    { surf: [12, 12, 12, 11, 11, 11, 11, 12, 12, 13, 13, 13], pit: 30, rock: [33, 36, 10, 11], inlet: 41 }, // the pit near the inlet, a dip behind it
+    { surf: [11, 11, 12, 12, 12, 13, 12, 12, 12, 13, 13, 13], pit: 26, rock: [34, 37, 10, 12], inlet: 41 }, // a hump guards the wall; a cut to the pit
   ],
 };
 

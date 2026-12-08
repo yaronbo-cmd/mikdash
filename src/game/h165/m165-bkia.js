@@ -15,7 +15,7 @@
  *    its downhill neighbour (the face's slope); the lowest one's runoff is lost. A fifth shade = a flood (a chip).
  *  · LEVEL C, the giant block: 6–7 holes in mixed rock; the player sets iron or wood in each. Wood in a hard hole is crushed (light, set
  *    iron); iron in a soft hole crumbles the rim (light, jagged). Iron is driven first: water while any iron is under notch 2 = the crack
- *    forks (medium).
+ *    forks (medium). By a wood wedge lower than its iron neighbour the segment waits (no stage, no break aside) until the wood swells.
  *  Score: the line 20 · a segment closed 10 · a clean split 40. */
 import { cfgOf } from './cfg165.js';
 
@@ -75,8 +75,12 @@ export function makeBk({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     for (const s of M.segs) {
       if (s.closed || (s.i !== i && s.i + 1 !== i)) continue;
       const a = M.wedges[s.i], b = M.wedges[s.i + 1];
+      // level C: by a dry wood wedge the crack waits for the wood to swell (iron first, then water: the spec's order), no break aside
+      const wait = lv === 3 && a.kind !== b.kind && (a.kind === 'wood' ? a.d < b.d : b.d < a.d);
+      if (wait) continue;
       if (Math.abs(a.d - b.d) >= 2) { if (!s.broke) { s.broke = true; hurt('light', 'aside'); } continue; }
-      if (s.st < maxOf(s)) s.st++;
+      if (lv === 3 && a.kind !== b.kind) s.st = Math.max(s.st, maxOf(s));   // the waiting crack catches up as the wood swells
+      else if (s.st < maxOf(s)) s.st++;
       if (extra && s.st < s.need) s.st = Math.min(s.need, s.st + 1);
       close(s);
     }

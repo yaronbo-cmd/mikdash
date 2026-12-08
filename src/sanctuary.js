@@ -740,10 +740,13 @@ export function createSanctuary(ctx) {
   // (one mesh for both roofs: it opens when the camera is close to either chamber)
   const ROOF_AT = [[new THREE.Vector3((PL.BEIT_HAMOKED.x0 + PL.BEIT_HAMOKED.x1) / 2, 20, (PL.BEIT_HAMOKED.z0 + PL.BEIT_HAMOKED.z1) / 2), 150],
     [new THREE.Vector3((PL.BEIT_AVTINAS.x0 + PL.BEIT_AVTINAS.x1) / 2, PL.BEIT_AVTINAS.y0, (PL.BEIT_AVTINAS.z0 + PL.BEIT_AVTINAS.z1) / 2), 120]];
-  let roofMesh, wallMesh;
+  let roofMesh, wallMesh, domeMesh;   // ── h129 ── (domeMesh) ── /h129 ──
   function roofs(p) {
     if (roofMesh === undefined) { const g = scene.getObjectByName('stage-lishka'); if (!g) return; roofMesh = g.children.find((o) => o.name === 'roofCut') || null; }
     if (roofMesh) roofMesh.visible = !!(S.roofsShut || ROOF_AT.every(([c, d]) => p.distanceTo(c) > d));
+    // ── h129 ── (the dome is a set of its own in the stage now, temple.js 'lishka:dome': cut away with the roofs) ── /h129 ──
+    if (domeMesh === undefined) { const g = scene.getObjectByName('stage-lishka'), d = g && g.getObjectByName('lishka:dome'); domeMesh = d ? d.children.find((o) => o.name === 'roofCut') || null : null; }
+    if (domeMesh) domeMesh.visible = roofMesh ? roofMesh.visible : true;
     // the piece of the azara's north wall where Beit HaMoked stands: shown until Beit HaMoked is built (temple.js)
     if (wallMesh === undefined) { const g = scene.getObjectByName('stage-wall'); if (g) wallMesh = g.children.find((o) => o.name === 'wallMoked') || null; }
     if (wallMesh) wallMesh.visible = !done('lishka');
@@ -1247,7 +1250,8 @@ export function createSanctuary(ctx) {
     S.fovK = ap(S.fovK || 0, inR || inUlam(p) ? 1 : 0, 2.5);
     if (inR && controls && controls.autoRotate) controls.autoRotate = false;
     if ((inR || inUlam(p)) && !S.savedCtl) setControlsInside(true);
-    if (inR && !walk && !tween && controls) {
+    // ── build 138 ── (stage 15's box: the craftsman's eye is lowered into the Holy of Holies by the act itself — no clamp while it holds it) ── /build 138 ──
+    if (inR && !walk && !tween && controls && !globalThis.__H138_EYE) {
       const t = controls.target;
       if (!(inHeichalRoom(t) || inDoorway(t) || inUlam(t))) { setControlsInside(false); }
       else { p.x = clamp(p.x, S.room === 'kodesh' ? K.x0 + 0.5 : PL.AMAH_TRAKSIN.x1 + 0.4, H.x1 + 5.5); p.z = clamp(p.z, -9.5, 9.5); p.y = clamp(p.y, FLOOR + 0.8, WALL - 1); }

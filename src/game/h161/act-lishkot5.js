@@ -37,7 +37,7 @@ export const PAROCHET_ACT = stationAct({
   },
   on: { rip(e, A) { pop(A, 'מהר מדי: הקרע התרחב בחוט', 1); }, twist(e, A) { pop(A, 'החוט בחוץ. סובבו אותו: עשרים וארבעה חוטין נקשרים בחזרה'); }, kink(e, A) { pop(A, 'מספיק: החוט מתפתל', 1); }, needle(e, A) { pop(A, e.slack ? 'החוט רפוי מעט: יהיה גל קטן באריג' : 'החוט עבה ומלא. עכשיו אורגים: מעל, מתחת — כמו השורות שלידו', e.slack); }, jump(e, A) { A.buzz(25); A.snd('thud'); }, taut(e, A) { A.snd('ui'); }, row(e, A) { A.snd('chime'); }, whole(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(PC.x + 0.4, HF + 4, PC.z, 26); } catch (er) { /* */ } pop(A, 'הקרע נסגר. לא רואים איפה היה'); } },
   snapAt: ['twist', 'row'],
-  hint(D) { return { pull: 'גררו למטה, לאט: החוט הרופף יוצא מן הקרע', twist: 'סובבו במעגל: החוטים נקשרים והחוט מתעבה. ואז — "השחילו"', weave: D.lv === 1 ? 'מעל, מתחת, לסירוגין' : 'העתיקו את השורה שלידה: מעל / מתחת' }[D.phase] || ''; },
+  hint(D) { return { pull: 'גררו למטה, לאט: החוט הרופף יוצא מן הקרע', twist: 'סובבו במעגל: החוט מתעבה. ואז "השחילו"', weave: D.lv === 1 ? 'מעל, מתחת, לסירוגין' : 'העתיקו את השורה שלידה: מעל / מתחת' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
     // the curtain's piece: rows of the weave in four colours; the tear in the middle
@@ -72,7 +72,7 @@ export const KAROZ_ACT = stationAct({
     const b = B.find((q) => f.x >= q.x && f.x <= q.x + q.w && f.y >= q.y && f.y <= q.y + q.h); if (!b) return null; f.data = { g: b.g, h: 0 }; return 'call';
   },
   on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'הכל במקום בתמונה אחת. קולו נשמע לשלוש פרסאות'); } },
-  hint(D) { return `הקישו והחזיקו על הקבוצה: ${G_NM[D.now()] || ''}${D.lv >= 2 ? '. חסר מישהו? הקישו עליו קודם' : ''}`; },
+  hint(D) { return `החזיקו על: ${G_NM[D.now()] || ''}${D.lv >= 2 ? ' · חסר מישהו? הקישו עליו' : ''}`; },
   draw(A, D, S) {
     kzBox(A, D).forEach((b) => {
       const done = D.calls.indexOf(b.g) < D.ci, a = S.ans[b.g] == null ? 0 : S.ans[b.g], hold = A.has('call');
@@ -99,7 +99,7 @@ export const DRACHIM_ACT = stationAct({
     return null;
   },
   on: { busy(e, A) { pop(A, 'זו הדרך שעולי הרגל באמת הולכים בה'); }, quiet(e, A) { pop(A, 'בדרך הזו כמעט אין עולים', 1); }, grass(e, A) { A.snd('ui'); }, ring(e, A) { A.buzz(10); }, stones(e, A) { pop(A, 'ערימת אבנים: לא קבר. הסיד הלך לחינם', 1); }, noLime(e, A) { pop(A, 'נגמר הסיד', 1); }, pit(e, A) { pop(A, 'עכשיו הבור בדרך: שפכו חצץ והדקו בשני האגודלים'); }, thump(e, A) { A.buzz(12); }, smooth(e, A) { A.snd('fanfare'); pop(A, 'העגלה עוברת חלק'); }, bump(e, A) { pop(A, 'העגלה קופצת', 1); } },
-  hint(D) { return { choose: 'איזו דרך קודם? מספר העולים נראה במפה', graves: 'הקישו על התמונה: העשב זז. קבר שקוע — הקישו שוב: עיגול סיד', pit: 'ימין: שפכו חצץ. שמאל: הדקו. כשהטלאי ישר עם הדרך — העגלה' }[D.phase] || ''; },
+  hint(D) { return { choose: 'איזו דרך קודם? מספר העולים נראה במפה', graves: 'הקישו: העשב זז · קבר — הקישו שוב: סיד', pit: 'ימין: חצץ · שמאל: הדקו · ישר? העגלה' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = [];
     if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
@@ -122,7 +122,7 @@ export const TZON_ACT = stationAct({
   frame(dt, A, D, S) { const r = A.has('push'), l = A.has('dog'); S.push = r ? clamp((r.x0 - r.x) / 160, 0, 1) : 0; S.dog = l ? (l.y < l.y0 - 30 ? 1 : l.y > l.y0 + 30 ? -1 : 0) : 0; const q = D.step(dt, S.push, S.dog); if (q === 'jam') A.buzz(30); },
   claim(f, A) { return f.x > A.W / 2 ? 'push' : 'dog'; },
   on: { bolt(e, A) { A.snd('thud'); A.buzz(40); pop(A, 'מהר מדי: טלה ברח אל הסלעים ונפצע. בעל מום — לא לקרבן', 1); }, grain(e, A) { pop(A, 'הטלאים אוכלים מן השדה: הכלב — לצד הזה', 1); }, jam(e, A) { pop(A, 'על הגשר בשניים: העדר צריך להיות צפוף', 1); }, caravan(e, A) { A.snd('bell'); pop(A, 'השיירה שלכם חוצה את הצומת: חכו'); }, passed(e, A) { pop(A, 'השיירה עברה'); }, gate(e, A, D, S, X) { A.snd('fanfare'); pop(A, `${e.n} טלאים בשער הצאן`); } },
-  hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה מצד אחד: שמאל למעלה — הכלב שומר את הצד' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין: גררו שמאלה — דוחפים את העדר. לאט = כולם יחד'; },
+  hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה: שמאל למעלה — הכלב לצד הזה' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין גורר שמאלה: דוחפים. לאט = כולם יחד'; },
   draw(A, D, S) {
     const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
     A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);

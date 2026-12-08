@@ -127,11 +127,11 @@ export const ZAHAV_ACT = stationAct({
   move(f, A, D) { if (f.role !== 'sweep') return; const c = zCellAt(A, f); if (!c || (c.x === f.data.c.x && c.y === f.data.c.y)) return; const dt = Math.max(0.016, A.t - f.data.t), v = Math.hypot(c.x - f.data.c.x, c.y - f.data.c.y) / dt; f.data = { c, t: A.t }; D.pass(c.x, c.y, v); },
   up(f, A, D) { if (f.role === 'sweep') { const r = D.lift(); if (r === 'tani') A.snd('pop'); } },
   on: {
-    fly(e, A) { A.pop(A.W / 2, 100, 'מהר מדי: האפר עף לרצפה', '#FFC0A0'); A.buzz(15); },
-    wind(e, A) { A.pop(A.W / 2, 100, 'הרוח מהשער לקחה את האפר', '#FFC0A0'); },
-    scratch(e, A) { A.snd('crack'); A.buzz(40); A.pop(A.W / 2, 100, 'גרגר גס: שריטה בזהב', '#FFC0A0'); },
-    spill(e, A) { A.pop(A.W / 2, 100, 'הטני מלא מדי: נשפך', '#FFC0A0'); },
-    ding(e, A, D, S, X) { A.snd('starPop'); try { X.sparks(ZA.x, ZA.y + 0.4, ZA.z, 12); } catch (er) { /* */ } A.pop(A.W / 2, 100, { open: 'האמצע נקי', pina: 'השוליים נקיים', keren: 'הקרנות נקיות' }[e.s] || ''); },
+    fly(e, A) { A.pop(A.W / 2, 164, 'מהר מדי: האפר עף לרצפה', '#FFC0A0'); A.buzz(15); },
+    wind(e, A) { A.pop(A.W / 2, 164, 'הרוח מהשער לקחה את האפר', '#FFC0A0'); },
+    scratch(e, A) { A.snd('crack'); A.buzz(40); A.pop(A.W / 2, 164, 'גרגר גס: שריטה בזהב', '#FFC0A0'); },
+    spill(e, A) { A.pop(A.W / 2, 164, 'הטני מלא מדי: נשפך', '#FFC0A0'); },
+    ding(e, A, D, S, X) { A.snd('starPop'); try { X.sparks(ZA.x, ZA.y + 0.4, ZA.z, 12); } catch (er) { /* */ } A.pop(A.W / 2, 164, { open: 'האמצע נקי', pina: 'השוליים נקיים', keren: 'הקרנות נקיות' }[e.s] || ''); },
     sweep(e, A) { A.snd('chime'); },
   },
   snapAt: ['sweep', 'ding'],
@@ -175,15 +175,15 @@ export const NEROT_ACT = stationAct({
     if (i >= 0) { const r = D.over(i, dt); if (r === 'ring') { A.snd('starPop'); A.buzz(12); } }
   },
   claim(f, A, D, S) {
-    if (D.phase === 'plan') { for (const b of S.mk || []) if (hitBtn(f, b)) { if (S.sel >= 0) { const r = D.mark(S.sel, b.m); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') A.pop(A.W / 2, 140, b.m === 'altar' ? 'הנר הזה דולק' : markOf(D.lamps, S.sel) === 'altar' ? 'הנר כבה: מדליקים אותו ממזבח העולה' : 'לא זה', '#FFC0A0'); S.sel = -1; } return null; } const i = lampAt(A, f); if (i >= 0 && D.marks[i] == null) { S.sel = i; A.snd('ui'); } return null; }
+    if (D.phase === 'plan') { for (const b of S.mk || []) if (hitBtn(f, b)) { if (S.sel >= 0) { const r = D.mark(S.sel, b.m); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') A.pop(A.W / 2, 164, b.m === 'altar' ? 'הנר הזה דולק' : markOf(D.lamps, S.sel) === 'altar' ? 'הנר כבה: מדליקים אותו ממזבח העולה' : 'לא זה', '#FFC0A0'); S.sel = -1; } return null; } const i = lampAt(A, f); if (i >= 0 && D.marks[i] == null) { S.sel = i; A.snd('ui'); } return null; }
     S.cur = -1; return 'pass';
   },
   up(f, A, D, S) { if (f.role === 'pass') { D.lift(); S.cur = -1; } },
   on: {
-    pass(e, A) { A.pop(A.W / 2, 140, { clean: 'מעבר 1: מנקים', wick: 'מעבר 2: פתילה חדשה', oil: 'מעבר 3: שמן עד הקו' }[e.p] || ''); A.snd('chime'); },
-    spill(e, A) { A.pop(A.W / 2, 140, 'נשפך על הזהב', '#FFC0A0'); A.buzz(30); },
-    golden(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(NE.x, NE.top + 0.3, NE.z, 30); } catch (er) { /* */ } A.pop(A.W / 2, 120, 'מזיגת זהב: חמשה בלי להרים!', '#FFE9A0'); },
-    ketoret(e, A) { A.pop(A.W / 2, 140, 'אחרי הקטורת: שני הנרות האחרים. השמן קר, הוא זורם לאט'); },
+    pass(e, A) { A.pop(A.W / 2, 164, { clean: 'מעבר 1: מנקים', wick: 'מעבר 2: פתילה חדשה', oil: 'מעבר 3: שמן עד הקו' }[e.p] || ''); A.snd('chime'); },
+    spill(e, A) { A.pop(A.W / 2, 164, 'נשפך על הזהב', '#FFC0A0'); A.buzz(30); },
+    golden(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(NE.x, NE.top + 0.3, NE.z, 30); } catch (er) { /* */ } A.pop(A.W / 2, 164, 'מזיגת זהב: חמשה בלי להרים!', '#FFE9A0'); },
+    ketoret(e, A) { A.pop(A.W / 2, 164, 'אחרי הקטורת: שני הנרות האחרים. השמן קר, הוא זורם לאט'); },
     passDone(e, A, D, S, X) { try { X.sparks(NE.x, NE.top, NE.z, 10); } catch (er) { /* */ } },
   },
   snapAt: ['passDone'],
@@ -229,10 +229,10 @@ export const MACHTA_ACT = stationAct({
   },
   move(f, A, D) { if (f.role === 'aim') D.setAim((f.x - A.left().x) / 120); },
   up(f, A, D) {
-    if (f.role === 'coal') { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 16) { if (D.tap(f.data.i)) A.snd('pop'); return; } const r = Math.abs(dx) > Math.abs(dy) ? D.push(f.data.i, -Math.sign(dx), 0) : D.push(f.data.i, 0, Math.sign(dy)); if (r === 'stuck') A.pop(A.W / 2, 110, 'הגחלת תקועה בחריץ: הקישו עליה', '#FFC0A0'); }
+    if (f.role === 'coal') { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 16) { if (D.tap(f.data.i)) A.snd('pop'); return; } const r = Math.abs(dx) > Math.abs(dy) ? D.push(f.data.i, -Math.sign(dx), 0) : D.push(f.data.i, 0, Math.sign(dy)); if (r === 'stuck') A.pop(A.W / 2, 164, 'הגחלת תקועה בחריץ: הקישו עליה', '#FFC0A0'); }
     if (f.role === 'cover') { const o = mcOrg(A); D.psachter((A.W - f.x - o.x) / o.c - 0.5, (f.y - o.y) / o.c - 0.5); }
   },
-  on: { pour(e, A) { A.pop(A.W / 2, 140, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 110, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 110, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
+  on: { pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
   snapAt: ['sweep'],
   hint(D) { return { take: 'שמאל: הזיזו את הגחלים החיצוניות. ימין: חתו מהפנימיות (4)', pour: 'ימין: גררו למעלה = הטיה. שמאל: הזיזו את מחתת הזהב מתחת לזרם', sweep: 'החליקו כל גחלת לאמה (משמאל). גחלת בחריץ: הקישו קודם', psachter: 'גררו את הפסכתר מעל כל הגחלים ושחררו פעם אחת' }[D.phase] || ''; },
   draw(A, D, S) {

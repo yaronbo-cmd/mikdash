@@ -30,15 +30,15 @@ export const CHATAT_ACT = stationAct({
     return null;
   },
   up(f, A, D) {
-    if (f.role === 'stroke') { if (f.y - f.y0 < 30) { A.pop(A.W / 2, 140, 'מחטא ויורד: גררו למטה לאורך הקרן'); return; } const r = D.touch(f.data.h, 'stroke'); if (r === 'wrong') { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 140, 'לא הקרן הזו: מתחילים בדרומית מזרחית ומקיפים', '#FFC0A0'); } if (r === 'wait') A.pop(A.W / 2, 140, 'קודם טבלו את האצבע במזרק'); }
-    if (f.role === 'wipe') { if (Math.abs(f.x - f.x0) < 30) { A.pop(A.W / 2, 140, 'קנחו: גררו לאורך שפת המזרק'); return; } D.touch(null, 'wipe'); A.snd('ui'); }
+    if (f.role === 'stroke') { if (f.y - f.y0 < 30) { A.pop(A.W / 2, 164, 'מחטא ויורד: גררו למטה לאורך הקרן'); return; } const r = D.touch(f.data.h, 'stroke'); if (r === 'wrong') { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'לא הקרן הזו: מתחילים בדרומית מזרחית ומקיפים', '#FFC0A0'); } if (r === 'wait') A.pop(A.W / 2, 164, 'קודם טבלו את האצבע במזרק'); }
+    if (f.role === 'wipe') { if (Math.abs(f.x - f.x0) < 30) { A.pop(A.W / 2, 164, 'קנחו: גררו לאורך שפת המזרק'); return; } D.touch(null, 'wipe'); A.snd('ui'); }
   },
   on: {
     gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn]; try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); } catch (er) { /* */ } },
-    returned(e, A) { A.pop(A.W / 2, 140, 'זכר הוחזר. חטאת יחיד: נקבה'); }, wrongAnimal(e, A) { A.pop(A.W / 2, 140, 'זה זכר: חטאת יחיד היא נקבה', '#FFC0A0'); },
-    goodOne(e, A) { A.pop(A.W / 2, 140, 'זו נקבה: היא כשרה', '#FFC0A0'); }, notNorth(e, A) { A.pop(A.W / 2, 140, 'שחיטתה בצפון', '#FFC0A0'); },
-    notSouth(e, A) { A.pop(A.W / 2, 140, 'השיריים על יסוד דרומי', '#FFC0A0'); }, ate(e, A, D, S, X) { A.snd('fanfare'); },
-    outside(e, A) { A.pop(A.W / 2, 140, 'נאכלת לפנים מן הקלעים, לזכרי כהונה', '#FFC0A0'); },
+    returned(e, A) { A.pop(A.W / 2, 164, 'זכר הוחזר. חטאת יחיד: נקבה'); }, wrongAnimal(e, A) { A.pop(A.W / 2, 164, 'זה זכר: חטאת יחיד היא נקבה', '#FFC0A0'); },
+    goodOne(e, A) { A.pop(A.W / 2, 164, 'זו נקבה: היא כשרה', '#FFC0A0'); }, notNorth(e, A) { A.pop(A.W / 2, 164, 'שחיטתה בצפון', '#FFC0A0'); },
+    notSouth(e, A) { A.pop(A.W / 2, 164, 'השיריים על יסוד דרומי', '#FFC0A0'); }, ate(e, A, D, S, X) { A.snd('fanfare'); },
+    outside(e, A) { A.pop(A.W / 2, 164, 'נאכלת לפנים מן הקלעים, לזכרי כהונה', '#FFC0A0'); },
   },
   snapAt: ['wipe', 'rest'],
   hint(D) { if (D.phase === 'horns') return `קרן ${HORN_NAME[D.horn()]}: ${{ dip: 'טבלו (הקישו על המזרק)', stroke: 'מחטא ויורד: גררו למטה על הקרן', wipe: 'קנחו את האצבע בשפת המזרק' }[D.step]}`; return { check: 'מה הביאו? חטאת יחיד: נקבה', north: 'איפה שוחטים?', rest: 'השיריים: לאיזה יסוד?', eat: 'איפה נאכלת?' }[D.phase] || ''; },
@@ -74,8 +74,8 @@ export const YOLEDET_ACT = stationAct({
     if (D.phase === 'blood') return 'blood';
     return null;
   },
-  up(f, A, D) { if (f.role !== 'blood') return; const w = wall(A), h = 2 * (w.y + w.h - f.y) / w.h; if (f.y < w.y || f.y > w.y + w.h) return; const r = D.blood(h); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') { A.buzz(40); A.pop(A.W / 2, 140, D.birds.length ? 'העולה: מעל החוט' : 'החטאת: מתחת לחוט', '#FFC0A0'); } },
-  on: { wrong(e, A) { A.pop(A.W / 2, 140, e.b === 'mixed' ? 'סל מעורב: מחזירים לבעלים' : 'הסתכלו שוב בסל', '#FFC0A0'); A.buzz(30); }, returned(e, A) { A.pop(A.W / 2, 140, 'הסל המעורב הוחזר'); }, order(e, A) { if (!e.ok) A.pop(A.W / 2, 140, 'החטאת קודמת', '#FFC0A0'); }, pure(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(K4.nikanor.x, FL + 3, K4.nikanor.z, 20); } catch (er) { /* */ } A.pop(A.W / 2, 140, 'האם חוזרת לביתה טהורה'); }, next(e, A) { A.snd('ui'); }, lamb(e, A) { A.pop(A.W / 2, 170, 'והכבש עולה לעולה'); } },
+  up(f, A, D) { if (f.role !== 'blood') return; const w = wall(A), h = 2 * (w.y + w.h - f.y) / w.h; if (f.y < w.y || f.y > w.y + w.h) return; const r = D.blood(h); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') { A.buzz(40); A.pop(A.W / 2, 164, D.birds.length ? 'העולה: מעל החוט' : 'החטאת: מתחת לחוט', '#FFC0A0'); } },
+  on: { wrong(e, A) { A.pop(A.W / 2, 164, e.b === 'mixed' ? 'סל מעורב: מחזירים לבעלים' : 'הסתכלו שוב בסל', '#FFC0A0'); A.buzz(30); }, returned(e, A) { A.pop(A.W / 2, 164, 'הסל המעורב הוחזר'); }, order(e, A) { if (!e.ok) A.pop(A.W / 2, 164, 'החטאת קודמת', '#FFC0A0'); }, pure(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(K4.nikanor.x, FL + 3, K4.nikanor.z, 20); } catch (er) { /* */ } A.pop(A.W / 2, 164, 'האם חוזרת לביתה טהורה'); }, next(e, A) { A.snd('ui'); }, lamb(e, A) { A.pop(A.W / 2, 170, 'והכבש עולה לעולה'); } },
   hint(D) { return { id: D.lv === 3 ? 'מה בסל? עשירה, ענייה — או סל מעורב שמחזירים' : 'מה בסל? עשירה או ענייה', order: 'מה קודם?', blood: D.lv === 1 ? (D.birds.length ? 'דם העולה: גררו לקיר מעל החוט האדום' : 'דם החטאת: מתחת לחוט האדום') : (D.birds.length ? 'דם עולת העוף: איפה על הקיר?' : 'דם חטאת העוף: איפה על הקיר?'), home: 'הקישו: האם הולכת הביתה' }[D.phase] || ''; },
   draw(A, D, S) {
     const L = A.left(), R = A.right(); S.bt = [];

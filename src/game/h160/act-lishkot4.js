@@ -32,9 +32,9 @@ export const LECHEM_ACT = stationAct({
     return null;
   },
   up(f, A, D, S) {
-    if (f.role === 'rl' || f.role === 'rr') { const v = Math.max(0, f.x0 - f.x) / Math.max(0.05, A.t - f.data.t0) / 600; S.rv = S.rv || {}; S.rv[f.role] = v; if (S.rv.rl != null && S.rv.rr != null) { D.rada(S.rv.rl, S.rv.rr); S.rv = null; } else A.pop(A.W / 2, 140, 'שני האגודלים יחד!'); }
+    if (f.role === 'rl' || f.role === 'rr') { const v = Math.max(0, f.x0 - f.x) / Math.max(0.05, A.t - f.data.t0) / 600; S.rv = S.rv || {}; S.rv[f.role] = v; if (S.rv.rl != null && S.rv.rr != null) { D.rada(S.rv.rl, S.rv.rr); S.rv = null; } else A.pop(A.W / 2, 164, 'שני האגודלים יחד!'); }
   },
-  on: { mold(e, A) { A.snd(e.d <= LP.TOL ? 'chime' : 'thud'); }, low(e, A) { A.pop(A.W / 2, 140, 'הקירות נמוכים מדי', '#FFC0A0'); }, swap(e, A) { A.snd(e.ok ? 'chime' : 'thud'); }, baked(e, A) { A.pop(A.W / 2, 140, e.ok ? 'אפוי שווה' : 'צד אחד שחום מדי', e.ok ? '#FFE9A0' : '#FFC0A0'); }, crack(e, A) { A.snd('crack'); A.buzz(60); A.pop(A.W / 2, 140, 'האגודלים לא יחד: הלחם נסדק', '#FFC0A0'); }, whole(e, A) { A.snd('starPop'); }, table(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(LC.door.x, FL + 2, LC.door.z, 24); } catch (er) { /* */ } } },
+  on: { mold(e, A) { A.snd(e.d <= LP.TOL ? 'chime' : 'thud'); }, low(e, A) { A.pop(A.W / 2, 164, 'הקירות נמוכים מדי', '#FFC0A0'); }, swap(e, A) { A.snd(e.ok ? 'chime' : 'thud'); }, baked(e, A) { A.pop(A.W / 2, 164, e.ok ? 'אפוי שווה' : 'צד אחד שחום מדי', e.ok ? '#FFE9A0' : '#FFC0A0'); }, crack(e, A) { A.snd('crack'); A.buzz(60); A.pop(A.W / 2, 164, 'האגודלים לא יחד: הלחם נסדק', '#FFC0A0'); }, whole(e, A) { A.snd('starPop'); }, table(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(LC.door.x, FL + 2, LC.door.z, 24); } catch (er) { /* */ } } },
   hint(D) { return { mold: D.lv === 3 ? 'שני האגודלים מרימים את דפנות הטפוס (למטה) ואת הקרנות (למעלה), שווה. ואז "אפו"' : 'שני האגודלים מרימים את שתי הדפנות, שווה. ואז "אפו"', oven: D.lv === 1 ? 'שניים שניים בתנור…' : 'הצד החם! הקישו "הפכו" כשהפס בזהב', rada: 'רודים: שני האגודלים מחליקים שמאלה יחד, באותה מהירות' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
@@ -61,8 +61,8 @@ export const BENACHIYA_ACT = stationAct({
     return null;
   },
   move(f, A, D, S) { if (f.role === 'swirl' && S.last) { const d = Math.hypot(f.x - S.last.x, f.y - S.last.y); S.last = { x: f.x, y: f.y }; D.swirlBy(d / 900); } },
-  up(f, A, D, S) { if (f.role === 'cup') { const q = clamp((f.y0 - f.y) / 200, 0, 1); const r = D.serve(S.j, q); if (r === 'bad') A.pop(A.W / 2, 140, 'מהכד הזה לא מוזגים', '#FFC0A0'); else A.snd('pop'); } },
-  on: { sign(e, A) { A.snd('chime'); }, sorted(e, A) { A.snd(e.ok ? 'starPop' : 'thud'); if (!e.ok) A.pop(A.W / 2, 140, 'הסימן אמר אחרת', '#FFC0A0'); }, serve(e, A) { A.pop(A.W / 2, 140, 'הכהנים באים: מזגו מכד טוב, עד הקו'); }, cup(e, A) { if (!e.ok) A.pop(A.W / 2, 140, 'לא בקו', '#FFC0A0'); } },
+  up(f, A, D, S) { if (f.role === 'cup') { const q = clamp((f.y0 - f.y) / 200, 0, 1); const r = D.serve(S.j, q); if (r === 'bad') A.pop(A.W / 2, 164, 'מהכד הזה לא מוזגים', '#FFC0A0'); else A.snd('pop'); } },
+  on: { sign(e, A) { A.snd('chime'); }, sorted(e, A) { A.snd(e.ok ? 'starPop' : 'thud'); if (!e.ok) A.pop(A.W / 2, 164, 'הסימן אמר אחרת', '#FFC0A0'); }, serve(e, A) { A.pop(A.W / 2, 164, 'הכהנים באים: מזגו מכד טוב, עד הקו'); }, cup(e, A) { if (!e.ok) A.pop(A.W / 2, 164, 'לא בקו', '#FFC0A0'); } },
   hint(D) { if (D.phase === 'sort') return D.sample < 0.3 ? 'גררו למעלה: מוזגים מעט לכוס' : D.sign() ? 'מה אומר הסימן? טוב או מזיק — למדף' : 'סובבו את הכוס בעיגולים: השמרים יראו'; return 'גררו מכד טוב למעלה: הכוס מתמלאת עד הקו'; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2;
@@ -94,8 +94,8 @@ export const NEILAH_ACT = stationAct({
     if (D.phase === 'gates' && D.cur && D.step !== 'key') return 'swipe';
     return null;
   },
-  up(f, A, D) { if (f.role !== 'swipe') return; if (Math.abs(f.x - f.x0) < 60) { A.pop(A.W / 2, 140, D.step === 'close' ? 'החליקו: סוגרים את הדלתות' : 'גררו את הנגר לרוחב'); return; } if (D.step === 'close') D.close(); else D.bar(); },
-  on: { boom(e, A) { A.snd('thud'); A.buzz(40); }, bar(e, A) { A.snd('creak'); }, jam(e, A) { A.snd('thud'); A.buzz(60); A.pop(A.W / 2, 140, 'המפתח לא נכנס: צורה אחרת', '#FFC0A0'); }, locked(e, A, D, S, X) { A.snd('chime'); const g = NL.gates.find((q) => q.k === e.g); try { X.sparks(g.x, FL + 3, g.z, 10); } catch (er) { /* */ } }, chain(e, A) { A.pop(A.W / 2, 140, 'כל השערים נעולים. תלו את המפתחות בשלשלת'); }, hung(e, A) { A.snd('fanfare'); } },
+  up(f, A, D) { if (f.role !== 'swipe') return; if (Math.abs(f.x - f.x0) < 60) { A.pop(A.W / 2, 164, D.step === 'close' ? 'החליקו: סוגרים את הדלתות' : 'גררו את הנגר לרוחב'); return; } if (D.step === 'close') D.close(); else D.bar(); },
+  on: { boom(e, A) { A.snd('thud'); A.buzz(40); }, bar(e, A) { A.snd('creak'); }, jam(e, A) { A.snd('thud'); A.buzz(60); A.pop(A.W / 2, 164, 'המפתח לא נכנס: צורה אחרת', '#FFC0A0'); }, locked(e, A, D, S, X) { A.snd('chime'); const g = NL.gates.find((q) => q.k === e.g); try { X.sparks(g.x, FL + 3, g.z, 10); } catch (er) { /* */ } }, chain(e, A) { A.pop(A.W / 2, 164, 'כל השערים נעולים. תלו את המפתחות בשלשלת'); }, hung(e, A) { A.snd('fanfare'); } },
   hint(D) { if (D.phase === 'tablet') return 'הרימו את טבלת השיש: המפתחות תחתיה'; if (D.phase === 'chain') return 'הקישו: המפתחות חוזרים לשלשלת'; if (!D.cur) return D.lv === 3 ? 'הקישו על שער במפה. הסבב נגמר בבית המוקד' : 'הקישו על שער במפה'; return `${GATE_NAMES[D.cur]}: ${{ close: 'החליקו: סוגרים', bar: 'גררו את הנגר', key: 'בחרו את המפתח לפי הצורה' }[D.step]}`; },
   draw(A, D, S) {
     S.bt = [];
@@ -123,8 +123,8 @@ export const SHICHIN_ACT = stationAct({
     const c = scAt(A, f); if (!c) return null; f.data = { c, t: A.t, moved: false }; return 'dig';
   },
   move(f, A, D) { const c = scAt(A, f); if (!c || (c.x === f.data.c.x && c.y === f.data.c.y)) return; if (!f.data.moved) { f.data.moved = true; D.dig(f.data.c.x, f.data.c.y); } D.dig(c.x, c.y); f.data.c = c; },
-  up(f, A, D) { if (f.data.moved) return; const c = f.data.c; if (A.t - f.data.t > 0.4) { const r = D.pit(c.x, c.y); A.snd(r === 'ok' ? 'pop' : 'ui'); if (r === 'max') A.pop(A.W / 2, 110, `${D.nPits} בורות לכל היותר`); } else D.dig(c.x, c.y); },
-  on: { rock(e, A) { A.snd('thud'); }, road(e, A) { A.pop(A.W / 2, 110, 'דרך עולי הרגל: לא חופרים עליה', '#FFC0A0'); }, dig(e, A) { A.snd('ui'); }, rain(e, A, D) { A.snd('chime'); A.pop(A.W / 2, 110, `${e.full.length} מתוך ${D.nPits} מלאים${e.spring.length ? ' · מעיין מהשרברובין!' : ''}`); }, cistern(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); } },
+  up(f, A, D) { if (f.data.moved) return; const c = f.data.c; if (A.t - f.data.t > 0.4) { const r = D.pit(c.x, c.y); A.snd(r === 'ok' ? 'pop' : 'ui'); if (r === 'max') A.pop(A.W / 2, 164, `${D.nPits} בורות לכל היותר`); } else D.dig(c.x, c.y); },
+  on: { rock(e, A) { A.snd('thud'); }, road(e, A) { A.pop(A.W / 2, 164, 'דרך עולי הרגל: לא חופרים עליה', '#FFC0A0'); }, dig(e, A) { A.snd('ui'); }, rain(e, A, D) { A.snd('chime'); A.pop(A.W / 2, 164, `${e.full.length} מתוך ${D.nPits} מלאים${e.spring.length ? ' · מעיין מהשרברובין!' : ''}`); }, cistern(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); } },
   hint(D) { return `גררו לחפור תעלה מלמעלה (משם הגשם). לחיצה ארוכה = בור (${D.pits.length}/${D.nPits}). ${D.lv >= 2 ? 'השרברובין בסלע: בסוף הוורידים יש מעיין. ' : ''}ואז "גשם"`; },
   draw(A, D, S) {
     const o = scOrg(A), w = D.rains ? D.wet() : null;
@@ -152,10 +152,10 @@ export const AMA_ACT = stationAct({
   cam: () => MY.cam,
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
-    if (D.phase === 'find') { const y = A.H / 2; for (let i = 0; i < D.shafts; i++) if (Math.abs(f.x - shaftX(A, D, i)) < 30 && Math.abs(f.y - (y - 50)) < 50) { const r = D.open(i); if (r) A.snd(r === 'flow' ? 'chime' : 'thud'); return null; } for (let i = 0; i < D.shafts; i++) { const mx = i + 1 < D.shafts ? (shaftX(A, D, i) + shaftX(A, D, i + 1)) / 2 : shaftX(A, D, i) - 50; if (Math.abs(f.x - mx) < 26 && Math.abs(f.y - (y + 60)) < 30) { const r = D.mark(i); if (r === 'wrong') A.pop(A.W / 2, 140, 'לא כאן', '#FFC0A0'); return null; } } }
+    if (D.phase === 'find') { const y = A.H / 2; for (let i = 0; i < D.shafts; i++) if (Math.abs(f.x - shaftX(A, D, i)) < 30 && Math.abs(f.y - (y - 50)) < 50) { const r = D.open(i); if (r) A.snd(r === 'flow' ? 'chime' : 'thud'); return null; } for (let i = 0; i < D.shafts; i++) { const mx = i + 1 < D.shafts ? (shaftX(A, D, i) + shaftX(A, D, i + 1)) / 2 : shaftX(A, D, i) - 50; if (Math.abs(f.x - mx) < 26 && Math.abs(f.y - (y + 60)) < 30) { const r = D.mark(i); if (r === 'wrong') A.pop(A.W / 2, 164, 'לא כאן', '#FFC0A0'); return null; } } }
     return null;
   },
-  on: { found(e, A) { A.snd('starPop'); A.pop(A.W / 2, 140, 'נמצא! עכשיו מתקנים'); }, flows(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); }, stillBad(e, A) { A.pop(A.W / 2, 140, 'לא זה התיקון', '#FFC0A0'); } },
+  on: { found(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'נמצא! עכשיו מתקנים'); }, flows(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); }, stillBad(e, A) { A.pop(A.W / 2, 164, 'לא זה התיקון', '#FFC0A0'); } },
   hint(D) { return D.phase === 'find' ? `הקישו על פיר: מים = התקלה הלאה; יבש = לפני. כמה שפחות פתיחות (יעד ${D.par}). ואז הקישו על המקום ⬇ בין הפירים` : 'מה מתקנים?'; },
   draw(A, D, S) {
     S.bt = []; const y = A.H / 2;

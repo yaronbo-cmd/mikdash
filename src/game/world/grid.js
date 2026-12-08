@@ -2297,7 +2297,7 @@ function sB4() {
     lechem: { x: -148, z: -63, door: { x: -148, z: -56 }, cam: { eye: [-138, 26, -44], aim: [-148, 17, -57] }, src: 'מנחות יא, א–ד; צד, א; שקלים ה, א' },
     benachiya: { x: -55, z: -62, door: { x: -55, z: -56 }, cam: { eye: [-45, 25, -44], aim: [-55, 17, -57] }, src: 'שקלים ה, א; ירושלמי שקלים ה, א' },
     neilah: { moked: { x: -160, z: -70.5 }, gates: [['moked', G.moked], ['korban', G.korban], ['nitzotz', G.nitzotz], ['nikanor', G.nikanor], ['mayim', G.mayim], ['bechorot', G.bechorot], ['delek', G.delek]].map(([k, p]) => ({ k, x: p.x, z: p.z })),
-      cam: { night: { eye: [80, 180, 150], aim: [-60, 16, 0] } }, src: 'מידות א, ד; א, ט; שקלים ה, א' },
+      cam: { night: { eye: [60, 240, 200], aim: [-70, 16, -12] } }, src: 'מידות א, ד; א, ט; שקלים ה, א' },
     // layer 3: the water works on the map round Jerusalem (the camera high over the Mount, as the caravan's)
     mayim: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, src: 'שקלים ה, א; ירושלמי שקלים ה, א; יומא לא, א' },
     // the rank-up ceremony "מומחה": the two keys at the great gate, then the five new stations

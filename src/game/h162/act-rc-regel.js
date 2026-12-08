@@ -12,6 +12,7 @@
  *    laid table); let go to place. Tap a placed tile to take it back. */
 import { makeMusafRC, makeMasuot, HILLS } from './m-rc.js';
 import { makeRegel, makeRegLuach, BEAST, TILE } from './m-regel.js';
+import { person, hands } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill } from './kit162.js';
 
 const PR = S6.par, RG = S6.regel;
@@ -36,8 +37,8 @@ export const MUSAFRC_ACT = stationAct({
     if (D.phase === 'march' && f.x < A.W / 2) { D.step(A.t); A.snd('thud'); return null; }
     return null;
   },
-  up(f, A, D) {
-    if (f.role === 'carrier') { const R = partRects(A, D); for (let i = 0; i < R.length; i++) if (inRect(f, { x: R[i].x - 6, y: R[i].y - 30, w: R[i].w + 12, h: R[i].h + 60 })) { const r = D.assign(i); A.snd(r === 'extra' ? 'ui' : 'pop'); return; } }
+  up(f, A, D, S) {
+    if (f.role === 'carrier') { const R = partRects(A, D); for (let i = 0; i < R.length; i++) if (inRect(f, { x: R[i].x - 6, y: R[i].y - 30, w: R[i].w + 12, h: R[i].h + 60 })) { const r = D.assign(i); A.snd(r === 'extra' ? 'ui' : 'pop'); if (r !== 'extra') { S.arrive = S.arrive || {}; S.arrive[D.li + ':' + i] = { x: f.x, y: f.y, t: A.t }; } return; } }
     if (f.role === 'back' && f.y > A.H - 150) { D.unassign(f.data.from); A.snd('ui'); }
     if (f.role === 'horn') D.hornUp();
   },
@@ -58,16 +59,18 @@ export const MUSAFRC_ACT = stationAct({
     if (D.phase === 'goat') { A.text('🐐', A.W * 0.3, A.H / 2, { px: 70 }); A.text('🐂', A.W * 0.7, A.H / 2, { px: 70 }); A.text('שעיר לחטאת', A.W * 0.3, A.H / 2 + 60, { px: 15 }); A.text('הפר והאיל לעולה', A.W * 0.7, A.H / 2 + 60, { px: 15 }); return; }
     if (D.phase === 'assign') {
       const R = partRects(A, D), L = D.load();
-      L.parts.forEach((p, i) => { const r = R[i], lean = D.lean(D.li, i), sink = -lean * 26; A.rr(r.x, r.y + sink, r.w, r.h, 12, p.got === p.want ? 'rgba(200,150,120,.95)' : 'rgba(150,100,80,.9)', p.got === p.want ? '#FFE27A' : 'rgba(255,240,200,.3)', 3); A.text(p.he, r.x + r.w / 2, r.y + sink + 20, { px: 12 }); for (let c = 0; c < p.got; c++) A.text('🧑', r.x + 14 + (c % 3) * 24, r.y + sink + r.h + 14 + Math.floor(c / 3) * 18, { px: 16 }); });
-      for (let c = 0; c < Math.min(D.pool, 36); c++) A.text('🧑', 40 + (c % 18) * ((A.W - 80) / 18), A.H - 110 + Math.floor(c / 18) * 26, { px: 18 });
+      L.parts.forEach((p, i) => { const r = R[i], lean = D.lean(D.li, i), sink = -lean * 26; A.rr(r.x, r.y + sink, r.w, r.h, 12, p.got === p.want ? 'rgba(200,150,120,.95)' : 'rgba(150,100,80,.9)', p.got === p.want ? '#FFE27A' : 'rgba(255,240,200,.3)', 3); A.text(p.he, r.x + r.w / 2, r.y + sink + 20, { px: 12 });
+        /* r1: the kohanim walk to the part and lay their hands on it (no symbols dragged onto parts) */
+        for (let c = 0; c < p.got; c++) { let px = r.x + 12 + (c % 3) * ((r.w - 24) / 2), py = r.y + sink + r.h + 34 + Math.floor(c / 3) * 10; const a = c === p.got - 1 && S.arrive && S.arrive[D.li + ':' + i]; if (a && A.t - a.t < 0.45) { const u = (A.t - a.t) / 0.45; px = a.x + (px - a.x) * u; py = a.y + (py - a.y) * u; } person(A, px, py, 0.55, { arms: { x: px, y: r.y + sink + r.h - 4 }, bob: a && A.t - a.t < 0.45, ph: c }); } });
+      for (let c = 0; c < Math.min(D.pool, 36); c++) person(A, 40 + (c % 18) * ((A.W - 80) / 18), A.H - 84 + Math.floor(c / 18) * 28, 0.5, { ph: c });
       A.text(L.k === 'par' ? '🐂 הפר' : '🐏 האיל', A.W / 2, A.H / 2 - 80, { px: 20 });
-      const f = A.has('carrier'); if (f) A.text('🧑', f.x, f.y, { px: 30 });
+      const f = A.has('carrier'); if (f) person(A, f.x, f.y + 20, 0.9, { arms: 'out', bob: true });
       return;
     }
     // the row on the ramp: 24 (or 35) in white, rising with the steps; heavy loads sway when the step is uneven
     const n = D.out().carriers, rx = A.W * 0.2, ry = A.H - 120, ex = A.W * 0.8, ey = 150;
     A.seg({ x: rx - 30, y: ry + 30 }, { x: ex + 30, y: ey - 10 }, 'rgba(200,190,170,.7)', 26);
-    for (let i = 0; i < n; i++) { const u = clamp(S.climb * 0.5 + (i / n) * 0.5, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; A.text('🧑', rx + (ex - rx) * u + sw, ry + (ey - ry) * u - 10, { px: 16 }); }
+    for (let i = 0; i < n; i++) { const u = clamp(S.climb * 0.5 + (i / n) * 0.5, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; person(A, rx + (ex - rx) * u + sw, ry + (ey - ry) * u, 0.5, { arms: 'up', ph: i }); }   /* (each carries his part up the ramp) */
     if (D.phase === 'horn') bigBtn(A, A.right().x, A.right().y, '🎺', 'החזיקו', true);
     if (D.phase === 'march') bigBtn(A, A.left().x, A.left().y, '👣', 'צעד', true);
   },
@@ -185,7 +188,20 @@ export const REGEL_ACT = stationAct({
     const F = D.fam(), v = D.view(), Z = ZONES(A);
     A.rr(Z.altar.x, Z.altar.y, Z.altar.w, Z.altar.h, 20, 'rgba(120,60,30,.45)', '#FF9A40', 3); A.text('🔥 המזבח', Z.altar.x + Z.altar.w / 2, Z.altar.y + 24, { px: 18 });
     A.rr(Z.table.x, Z.table.y, Z.table.w, Z.table.h, 20, 'rgba(90,70,40,.45)', '#E9C46A', 3); A.text('🍽 השולחן בירושלים', Z.table.x + Z.table.w / 2, Z.table.y + 24, { px: 16 });
-    for (let e = 0; e < F.eaters; e++) { const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 70 + Math.floor(e / 4) * 34, full = e < v.plates; A.disc(x, y, 14, full ? '#C8904A' : 'rgba(250,250,250,.85)', '#8A6A3A', 2); A.text(e === F.eaters - 1 ? '👵' : '🙂', x, y - 22, { px: 14 }); }
+    /* r1: while an animal is held over a place, what it would do shows before "שלחו": the purse it would tear glows red, the plates it
+       would leave empty glow softly (the same look the family will have) */
+    const fb = A.has('beast'), held = fb && !fb.data.tap ? fb.data.j : null; let pv = null;
+    if (held != null) { const w = inRect(fb, Z.altar) ? 'olah' : inRect(fb, Z.table) ? (D.put.some((q, j) => q === 'chagiga' && j !== held) && D.put[held] !== 'chagiga' ? 'simcha' : 'chagiga') : null; if (w) { const was = D.put[held]; D.put[held] = w; pv = D.view(); D.put[held] = was; } }
+    const torn = pv && (pv.chulin < 0 || pv.maaser < 0), hungry = pv ? pv.plates : null;
+    /* the family at its table: each eater holds a plate; an empty one is held out, a full one is hugged and the eater sways happily */
+    for (let e = 0; e < F.eaters; e++) {
+      const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 74 + Math.floor(e / 4) * 62, full = e < v.plates, old = e === F.eaters - 1, kid = e > 1 && !old;
+      const willEmpty = hungry != null && e >= hungry;
+      person(A, x, y + 28, kid ? 0.55 : 0.7, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#C08A50'][e % 4], hat: false, age: old ? 'old' : null, arms: full ? 'down' : { x, y: y + (kid ? -2 : -6) }, bob: full, ph: e });
+      if (willEmpty) A.disc(x, y - 4, 22, 'rgba(255,230,140,.28)');
+      A.disc(x, y - 4, 12, full ? '#C8904A' : 'rgba(250,250,250,.9)', '#8A6A3A', 2); if (full) A.disc(x - 2, y - 7, 5, '#8A4A2A');
+    }
+    if (torn) A.disc(D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, 50, 'rgba(255,90,60,.25)');
     purse(A, D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, A.W / 2 + 46, 230, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });
     A.text(F.he, A.W / 2, 150, { px: 16 });
     F.beasts.forEach((b, j) => { const p = beastPos(A, D, j); const f = A.has('beast'); const drag = f && f.data.j === j && !f.data.tap; const q = drag ? f : p; A.text(b === 'par' ? '🐂' : '🐑', q.x, q.y, { px: b === 'par' ? 40 : 30 }); if (D.lv >= 3 && (D.put[j] === 'chagiga' || D.put[j] === 'simcha')) A.disc(q.x + 18, q.y + 16, 7, D.pay[j] === 'maaser' ? '#3AA05A' : '#8A5A24'); });
@@ -214,7 +230,7 @@ export const REGLUACH_ACT = stationAct({
     return null;
   },
   up(f, A, D) { if (f.role !== 'tile') return; for (let d = 0; d < D.days.length; d++) if (inRect(f, stone(A, D, d))) { const r = D.drop(f.data.id, d); A.snd(r === 'ok' || r === 'done' ? 'pop' : r === 'hungry' ? 'ui' : 'thud'); if (r === 'shabbat') A.buzz(20); return; } },
-  frame(dt, A, D) { const f = A.has('tile'); if (!f) return; for (let d = 0; d < D.days.length; d++) if (inRect(f, stone(A, D, d))) { const pv = D.preview(f.data.id, d); if (pv === 'open' && Math.floor(A.t * 4) % 4 === 0) A.buzz(3); } },
+  frame(dt, A, D, S) { const f = A.has('tile'); if (!f) return; for (let d = 0; d < D.days.length; d++) if (inRect(f, stone(A, D, d))) { const pv = D.preview(f.data.id, d); if (pv === 'open' && Math.floor(A.t * 4) % 4 === 0) A.buzz(3); if (pv === 'covered' && S.pv !== d) A.buzz([2, 40, 2]); S.pv = pv === 'covered' ? d : null; } },
   on: {
     slide(e, A) { A.pop(A.W / 2, 164, 'האבן חלקה וקרירה: לא בשבת. חוגג את כל הרגל', '#FFE9C0'); },
     order(e, A) { A.pop(A.W / 2, 164, 'באותו יום: חטאת, עולה, שלמים — מלמעלה למטה', '#FFC0A0'); },
@@ -227,10 +243,11 @@ export const REGLUACH_ACT = stationAct({
     const cov = D.covered(), f = A.has('tile');
     D.days.forEach((dk, d) => {
       const r = stone(A, D, d), over = f && inRect(f, r), pv = over ? D.preview(f.data.id, d) : null, sh = dk === 'shabbat';
-      const lift = pv === 'open' ? 8 : 0;
-      A.rr(r.x, r.y - lift, r.w, r.h, 16, sh ? 'rgba(170,190,215,.95)' : pv === 'open' ? 'rgba(240,200,110,.95)' : 'rgba(200,180,150,.92)', sh ? '#E6F0FF' : '#8A6A3A', pv === 'open' ? 5 : 3);
+      const lift = pv === 'open' ? 14 : pv === 'covered' ? -6 : 0;   /* r1: a free day rises warm and gold; a day that already has meat sinks, dim, its laid table big */
+      if (pv === 'open') A.rr(r.x - 6, r.y - lift - 6, r.w + 12, r.h + 12, 20, 'rgba(255,214,90,.3)');
+      A.rr(r.x, r.y - lift, r.w, r.h, 16, sh ? 'rgba(170,190,215,.95)' : pv === 'open' ? 'rgba(240,200,110,.98)' : pv === 'covered' ? 'rgba(120,100,82,.95)' : 'rgba(200,180,150,.92)', sh ? '#E6F0FF' : pv === 'covered' ? '#4A3A2A' : '#8A6A3A', pv === 'open' ? 6 : 3);
       A.text(DAY_HE[dk], r.x + r.w / 2, r.y - lift + 18, { px: 13 });
-      if (cov[d]) A.text('🍽', r.x + r.w / 2, r.y - lift + r.h - 22, { px: 22 });
+      if (cov[d]) A.text('🍽', r.x + r.w / 2, r.y - lift + r.h - (pv === 'covered' ? 46 : 22), { px: pv === 'covered' ? 46 : 22 });
       if (D.done) A.text('👨‍👩‍👧', r.x + r.w / 2, r.y - 26, { px: 20 });
       D.slot(d).forEach((t, k) => { A.rr(r.x + 8, r.y - lift + 34 + k * 40, r.w - 16, 34, 10, 'rgba(60,40,20,.92)', '#E9C46A', 2); A.text(`${TILE_IC[t.k]} ${TILE[t.k].he}`, r.x + r.w / 2, r.y - lift + 51 + k * 40, { px: 12 }); });
     });

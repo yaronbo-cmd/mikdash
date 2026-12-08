@@ -11,6 +11,7 @@
  *  · ה חלוקת הלחם: the gold table, the two groups north and south; take two loaves (tap the table), carry them (drag: fast or sharp =
  *    the top loaf slides; the other thumb on top steadies), let go in the hands of a group. Then the keys and the blessing. */
 import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
+import { phrase, chant, person, hands } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
 import { PEREK_NAME } from './cal162.js';
 
@@ -120,14 +121,14 @@ export const MUSAFS_ACT = stationAct({
   frame(dt, A, D, S, X) {
     if (D.phase !== 'lanes') return;
     D.time(dt);
-    const ph = Math.floor(D.t / 3.2); if (ph !== S.ph) { S.ph = ph; A.snd('chime'); }
+    const ph = Math.floor(D.t / 3.2); if (ph !== S.ph) { S.ph = ph; if (ph > 0) phrase(X, ph, D.voices); }   /* r1: the phrase closes with the song's own motif, not a chime */
     for (const i of [0, 1]) { const s = D.soon(i); if (s > 0.75 && S.lv[i] === 0 && !D.lanes[i].auto) { S.lv[i] = 1; A.buzz(i ? [6, 30, 6] : 12); } if (D.lanes[i].done) S.lv[i] = 2; }
     if (S.kb) S.kb.position.z = MS.laneB.z - (MS.laneB.z - MS.top.z) * D.prog(1) * 0.6;
     if (S.ka) S.ka.position.z = MS.laneA.z + (MS.top.z - MS.laneA.z) * D.prog(0) * 0.6;
   },
   on: {
     peak(e, A) { A.snd('pop'); },
-    voice(e, A, D, S, X) { A.snd('starPop'); A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'קול נוסף מצטרף למקהלה'); try { X.sparks(MS.duchan.x, FL + 3, MS.duchan.z, 10); } catch (er) { /* */ } },
+    voice(e, A, D, S, X) { chant(X, 4, D.voices); A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'קול נוסף מצטרף למקהלה'); try { X.sparks(MS.duchan.x, FL + 3, MS.duchan.z, 10); } catch (er) { /* */ } },
     late(e, A) { A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'השיר ממשיך', '#FFE9C0'); },
     helper(e, A) { A.pop(A.W * 0.75, 164, 'עוזר ההר מעלה את האברים'); },
     order(e, A) { A.snd('ui'); },
@@ -143,7 +144,9 @@ export const MUSAFS_ACT = stationAct({
     if (D.phase === 'lanes') for (const i of [0, 1]) {
       const L = D.lanes[i], x = i ? A.W * 0.75 : A.W * 0.25, y = A.H / 2 + 40, s = D.soon(i);
       A.rr(x - 120, y - 90, 240, 180, 22, 'rgba(25,18,40,.45)', D.waiting(i) ? '#FFD24A' : 'rgba(255,240,200,.25)', D.waiting(i) ? 5 : 2);
-      A.text(L.k === 'dam' ? '🩸' : '🦴', x, y - 46 - 30 * s, { px: 34 + 10 * s });   // (the kohen lifts the vessel as the phrase closes)
+      const up = L.done ? 0 : clamp(1 - (L.at - D.t) / 4.8, 0, 1), vy = y + 10 - 70 * up;   /* r1: the lift begins half a phrase earlier, so the eye sees the peak coming without sound */
+      person(A, x, y + 80, 1.7, { arms: { x, y: vy + 14 }, ph: i });
+      if (L.k === 'dam') bazich(A, x, vy, 18, { blood: true }); else A.text('🦴', x, vy, { px: 26 + 10 * up });
       A.text(L.done ? '✓' : L.auto ? 'עוזר ההר' : '', x, y + 50, { px: L.done ? 28 : 14, c: '#CFF0C0' });
     }
     if (D.phase === 'order') for (const T of tiles(A)) { const k = D.order.indexOf(T.k); A.rr(T.r.x, T.r.y, T.r.w, T.r.h, 14, k >= 0 ? 'rgba(80,120,60,.9)' : 'rgba(60,40,20,.9)', '#E9C46A', 3); A.text(T.he, T.r.x + T.r.w / 2, T.r.y + T.r.h / 2, { px: 16 }); if (k >= 0) A.text(String(k + 1), T.r.x + 14, T.r.y + 14, { px: 14 }); }
@@ -182,11 +185,11 @@ export const CHALUKA_ACT = stationAct({
   frame(dt, A, D, S) { if (D.phase === 'carry' && D.hand && A.has('carry')) { const r = D.walk(S.v, S.turn, !!A.has('steady'), dt); if (r === 'slip') { S.pos = null; } S.turn = Math.max(0, S.turn - dt * 3); S.v *= 0.85; } },
   up(f, A, D, S) {
     if (f.role !== 'carry' || !D.hand) return;
-    for (let i = 0; i < D.groups.length; i++) { const p = grpPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (!D.hand) S.pos = null; return; } }
+    for (let i = 0; i < D.groups.length; i++) { const p = grpPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (r === 'noHands') { S.back = { x: f.x, y: f.y, t: A.t }; S.pos = { x: A.W / 2, y: A.H / 2 - 44 }; } if (!D.hand) S.pos = null; return; } }
   },
   on: {
     slip(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'החלה העליונה החליקה: לאט יותר, והאגודל השני מלמעלה', '#FFC0A0'); },
-    noHands(e, A) { A.buzz(15); A.pop(A.W / 2, 164, 'כאן אף אחד אינו מושיט ידיים', '#FFE9C0'); },
+    noHands(e, A) { A.buzz(8); A.snd('ui'); },   /* r1: no words — the hands are down there, and the loaf clicks back to the table */
     keys(e, A) { A.snd('chime'); },
     blessing(e, A, D, S, X) { A.pop(A.W / 2, 164, '"מי ששיכן את שמו בבית הזה, הוא ישכין ביניכם אהבה ואחווה ושלום ורעות"'); try { X.sparks(CHL.table.x, HF + 2, CHL.table.z, 30); } catch (er) { /* */ } },
   },
@@ -200,10 +203,14 @@ export const CHALUKA_ACT = stationAct({
     D.groups.forEach((g, i) => {
       const p = grpPos(A, D, i), full = g.got >= g.want, hands = full ? 0 : Math.min(6, g.want - g.got);
       A.disc(p.x, p.y, p.r, 'rgba(250,245,235,.15)', BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)], 6);
-      for (let h = 0; h < hands; h++) { const a = (h / Math.max(1, hands)) * Math.PI * 2; A.text('🤲', p.x + Math.cos(a) * (p.r - 14), p.y + Math.sin(a) * (p.r - 14), { px: 15 }); }
+      { /* r1: the group's people stand behind their place; those still owed bread hold their hands out over it, the served step back */
+        const out = g.side === 'north' ? 1 : -1, n = Math.min(4, g.want), belt = BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)];
+        for (let h = 0; h < n; h++) { const px = p.x + out * (p.r + 16 + (h % 2) * 18), py = p.y - p.r * 0.5 + h * (p.r * 0.45) + 26; const want = h < hands; person(A, px + (want ? 0 : out * 10), py, 0.8, { belt, arms: want ? { x: px - out * 26, y: py - 26 } : 'down', bob: !want, ph: h }); if (want) hands(A, p.x + out * (p.r - 22), py - 26 - h * 2, 0.7, { from: { x: px - out * 6, y: py - 26 }, open: 0.6 + 0.4 * Math.sin(A.t * 3 + h) * 0.5 }); }
+      }
       for (let j = 0; j < g.got; j++) loaf(A, p.x - 24 + (j % 3) * 24, p.y - 14 + Math.floor(j / 3) * 13, 22, 10);
     });
-    if (D.hand && S.pos) { const w = D.wob || 0, sl = Math.sin(A.t * 9) * w * 12; for (let j = 0; j < D.hand; j++) loaf(A, S.pos.x + (j ? sl : 0), S.pos.y - j * 14, 56, 20, { steam: true }); }
+    if (D.hand && S.pos) { let P = S.pos; if (S.back && A.t - S.back.t < 0.32) { const u = (A.t - S.back.t) / 0.32, e = u * (2 - u); P = { x: S.back.x + (S.pos.x - S.back.x) * e, y: S.back.y + (S.pos.y - S.back.y) * e - 30 * Math.sin(u * Math.PI) }; }   /* r1: no hands there — the loaves glide back to the table's edge with a quiet click */
+      const w = D.wob || 0, sl = Math.sin(A.t * 9) * w * 12; for (let j = 0; j < D.hand; j++) loaf(A, P.x + (j ? sl : 0), P.y - j * 14, 56, 20, { steam: true }); }
     if (D.phase === 'keys') S.key = bigBtn(A, A.right().x, A.right().y, '🗝', 'למשמר הנכנס');
   },
 });

@@ -65,7 +65,7 @@ window.__P160STEP = function (a) {
     }
     if (id === 'neilah') {
       if (D.phase === 'tablet') { D.lift(); return 'ok'; }
-      if (D.phase === 'gates') { const g = D.gates.filter((q) => !D.done.includes(q) && (q !== 'moked' || D.done.length === D.gates.length - 1))[0]; D.pick(g); D.close(); D.bar(); D.key(D.keyOf(g)); return 'ok'; }
+      if (D.phase === 'gates') { const g = D.gates.filter((q) => !D.locked.includes(q) && (q !== 'moked' || D.locked.length === D.gates.length - 1))[0]; D.pick(g); D.close(); D.bar(); D.key(D.keyOf(g)); return 'ok'; }
       if (D.phase === 'chain') { D.hang(); return 'ok'; }
       return 'ok';
     }

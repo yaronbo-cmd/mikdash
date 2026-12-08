@@ -95,22 +95,22 @@ export function makeNeilah(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const all = ['moked', 'korban', 'nitzotz', 'nikanor', 'mayim', 'bechorot', 'delek'];
   const gates = lv === 1 ? ['nikanor', 'mayim', 'delek'] : all.slice();
-  const M = base(o, { phase: 'tablet', gates, done: [], cur: null, step: 'close', keyErr: 0, orderErr: 0, hung: false });
+  const M = base(o, { phase: 'tablet', gates, locked: [], cur: null, step: 'close', keyErr: 0, orderErr: 0, hung: false });
   M.max = o.scoreless ? 0 : 40 + 40 + (lv === 3 ? 40 : 0);
   M.keyOf = (g) => NL.KEYS[all.indexOf(g)];
   /** the teeth of a key (three heights 1..3): its silhouette, the same as the keyhole's of its gate */
   M.teeth = (sym) => { const k = NL.KEYS.indexOf(sym); return [1 + (k % 3), 1 + ((k * 2 + 1) % 3), 1 + ((k + 2 * Math.floor(k / 3)) % 3)]; };
   M.choices = (g) => { const k = all.indexOf(g); return [k, (k + 2 + n) % 7, (k + 4) % 7].map((i) => NL.KEYS[i]).sort(); };
   M.lift = () => { if (M.phase !== 'tablet') return null; M.phase = 'gates'; M.emit({ k: 'tablet' }); return 'ok'; };
-  M.pick = (g) => { if (M.phase !== 'gates' || !M.gates.includes(g) || M.done.includes(g)) return null; M.cur = g; M.step = 'close'; M.emit({ k: 'at', g }); return 'ok'; };
+  M.pick = (g) => { if (M.phase !== 'gates' || !M.gates.includes(g) || M.locked.includes(g)) return null; M.cur = g; M.step = 'close'; M.emit({ k: 'at', g }); return 'ok'; };
   M.close = () => { if (M.phase !== 'gates' || !M.cur || M.step !== 'close') return null; M.step = 'bar'; M.emit({ k: 'boom', g: M.cur }); return 'ok'; };
   M.bar = () => { if (M.phase !== 'gates' || !M.cur || M.step !== 'bar') return null; M.step = 'key'; M.emit({ k: 'bar', g: M.cur }); return 'ok'; };
   M.key = (sym) => {
     if (M.phase !== 'gates' || !M.cur || M.step !== 'key') return null;
     if (sym !== M.keyOf(M.cur)) { M.keyErr++; M.emit({ k: 'jam', g: M.cur }); return 'wrong'; }
-    if (lv === 3 && M.cur === 'moked' && M.done.length < M.gates.length - 1) M.orderErr++;
-    M.done.push(M.cur); M.emit({ k: 'locked', g: M.cur, n: M.done.length }); M.cur = null;
-    if (M.done.length >= M.gates.length) { M.add(M.keyErr === 0 ? 40 : M.keyErr <= 2 ? 20 : 10, 'keys'); if (lv === 3) M.add(M.orderErr ? 10 : 40, 'order'); M.phase = 'chain'; M.emit({ k: 'chain' }); }
+    if (lv === 3 && M.cur === 'moked' && M.locked.length < M.gates.length - 1) M.orderErr++;
+    M.locked.push(M.cur); M.emit({ k: 'locked', g: M.cur, n: M.locked.length }); M.cur = null;
+    if (M.locked.length >= M.gates.length) { M.add(M.keyErr === 0 ? 40 : M.keyErr <= 2 ? 20 : 10, 'keys'); if (lv === 3) M.add(M.orderErr ? 10 : 40, 'order'); M.phase = 'chain'; M.emit({ k: 'chain' }); }
     return 'ok';
   };
   M.hang = () => { if (M.phase !== 'chain') return null; M.hung = true; M.add(40, 'chain'); M.emit({ k: 'hung' }); return M.finish(); };

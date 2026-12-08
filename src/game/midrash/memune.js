@@ -34,7 +34,7 @@ export const MEMUNE_CSS = `
 .mm-stage{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:8px}
 .mm-fig{display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:12px;color:#5A3E22}
 .mm-bub{position:relative;align-self:center;max-width:46%;background:#FFF9EC;border-radius:18px;padding:10px 14px;box-shadow:0 6px 18px #0004;font-size:15px;line-height:1.45;margin-bottom:60px}
-.mm-bub b{display:block;font-size:16px}.mm-bub p{margin:6px 0 0;font-size:13.5px}.mm-chips{margin-top:6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mm-chip{font-style:normal;background:#5ABF6A30;border:1px solid #5ABF6A;border-radius:10px;padding:1px 8px;font-weight:800}
+.mm-bub b{display:block;font-size:16px}.mm-hearts{font-size:20px;letter-spacing:2px}.mm-bub p{margin:6px 0 0;font-size:13.5px}.mm-chips{margin-top:6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mm-chip{font-style:normal;background:#5ABF6A30;border:1px solid #5ABF6A;border-radius:10px;padding:1px 8px;font-weight:800}
 .mm-stamp{display:inline-block;margin:8px 0 2px;padding:4px 14px;border:3px solid #B5301F;color:#B5301F;border-radius:10px;font-weight:900;font-size:18px;transform:rotate(-6deg)}.mm-bub ul{margin:6px 0 0;padding:0 16px 0 0;font-size:13px}
 .mm-acts{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;padding:0 0 12px}
 .mm-btn{min-height:52px;padding:0 24px;border-radius:26px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 4px 0 #8A5208}
@@ -57,35 +57,55 @@ export async function run(root, o) {
   const c = RK.cond(m, n);
   const call = RK.calling(m) || {};
   const prep = !!call.prep;
-  const lv = n <= 3 ? 1 : 2;
+  /** the Yom Kippur hearts: one heart for each mistake the 90% allows, and one more (the last mistake ends it) */
+  const hearts = (all, lost = 0) => { const k = all - RK.passOf(10, all) + 1; return `<span class="mm-hearts">${'❤️'.repeat(Math.max(0, k - lost))}${'🤍'.repeat(Math.min(k, lost))}</span>`; };
+  const lv = n <= 3 ? 1 : n <= 5 ? 2 : n <= 8 ? 3 : 4;
   const done = R.test && m.tests && m.tests['rank' + n] && m.tests['rank' + n].passed != null;
   const chips = D.WAVE.filter((g) => D.isGood(m, g, lv)).map((g) => `<i class="mm-chip">${esc(D.GROUP_HE[g])}</i>`).join('');
   // round-1 review (Gemini): the report is short: one line of status, the groups as chips, one line of what comes next
   const head = prep ? 'כל הקבוצות הפתוחות ״בקיא״. אפשר כבר לעבור את המבחן.' : n === 2 ? 'שמעתי עליך. בוא, דווח לי.' : 'הגעת. דווח לי מה למדת.';
   const nextLine = prep
     ? `המבחן נרשם לך. את דרגת <b style="display:inline">${esc(R.he)}</b> תקבל כשכל 12 הקבוצות ייפתחו ותהיה בקיא בהן, בלי מבחן שני.`
-    : R.test && !done ? 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.' : '';
+    : R.test && !done ? (n === 10 ? `מבחן יום הכיפורים: ${RK.ykDraw().length} שאלות על עבודת היום, בלי רמזים. עוברים ב-90%: ${hearts(RK.ykDraw().length)}, ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length) ? `מותרות ${RK.ykDraw().length - RK.passOf(10, RK.ykDraw().length)} טעויות` : 'ביום הכיפורים אין מקום לטעות: לב אחד בלבד'}.` : 'מבחן מעבר: 12 שאלות מכל הקבוצות, בלי רמזים. עוברים ב-10.') : '';
   const a = await say(`<b>${head}</b><div class="mm-chips">רמה ${lv} ״בקיא״: ${chips}</div>${nextLine ? `<p>${nextLine}</p>` : ''}`,
     [[R.test && !done ? 'אני מוכן למבחן' : 'קבל את הדרגה', 'go'], ['לא עכשיו', 'no', 1]]);
   if (a !== 'go') { scene.remove(); return null; }
   if (R.test && !done) {
     const draw = RK.testDraw(m, n);
     let right = 0, total = 0;
-    for (const game of ['shemot', 'mapa', 'seder']) {
-      const units = draw.filter((x) => x.game === game).map((x) => x.u);
+    // review gal3 r1 (Gemini, Zelda's hearts) + r2 (ChatGPT: "at once", not at the end of a part): the Yom Kippur test asks one
+    // question at a time, the hearts left are in its header, and it ends the moment the last heart is gone
+    // (השערים is played in triples that are submitted together, Obra Dinn: its cards go three at a time, never one alone)
+    const ykSteps = () => {
+      const out = [], sh = draw.filter((x) => x.game === 'shearim').map((x) => x.u);
+      for (const x of draw) if (x.game !== 'shearim') out.push([x.game, [x.u]]);
+      const sizes = []; for (let k = sh.length; k > 0;) { const t = k === 4 ? 2 : Math.min(3, k); sizes.push(t); k -= t; }
+      let at = 0; const shSteps = sizes.map((t) => { const u = sh.slice(at, at + t); at += t; return ['shearim', u]; });
+      // the triples go in the middle of the test, after the first names
+      out.splice(Math.min(3, out.length), 0, ...shSteps);
+      return out;
+    };
+    const steps = n === 10 ? ykSteps() : ['shemot', 'mapa', 'seder', 'midot'].map((g) => [g, draw.filter((x) => x.game === g).map((x) => x.u)]);
+    for (const [game, units] of steps) {
       if (!units.length) continue;
       scene.innerHTML = '';
-      const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, title: 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}` });
+      const heartsNow = n === 10 ? ` · ${'❤️'.repeat(Math.max(0, draw.length - RK.passOf(10, draw.length) + 1 - (total - right)))}` : '';
+      const out = await o.games[game](scene, { units, sfx, haptic: o.haptic, purseBar: o.purseBar, noHints: n === 10, title: n === 10 ? 'מבחן יום הכיפורים' : 'מבחן מעבר', sub: `${RK.RANKS[n].he} · ${D.GAME_HE[game]}${n === 10 ? ` · שאלה ${total + 1} מתוך ${draw.length}` : ''}${heartsNow}` });
       if (!out) { scene.remove(); return null; }
       right += out.results.filter((r) => r.ok).length; total += out.results.length;
+      if (n === 10 && draw.length - RK.passOf(10, draw.length) - (total - right) < 0) {
+        await say(`<b>${hearts(draw.length, total - right)}</b>נגמרו הלבבות.`, [['המשך', 'go']]);
+        break;
+      }
     }
-    // the test is 12 on paper; a game may count more cards (a chain): scale to 12 without rounding up
-    const of12 = total ? Math.floor((right * 12) / total) : 0;
-    const pass = RK.testDone(m, n, of12);
+    if (n === 10) total = draw.length;   // a test cut short counts what was not asked as not right
+    // the test is 12 on paper; a game may count more cards (a chain): scale to 12 without rounding up. Rank 10 (Yom Kippur): 90% of what was asked
+    const yk = n === 10, of12 = yk ? right : total ? Math.floor((right * 12) / total) : 0, of = yk ? total : 12, need = RK.passOf(n, total);
+    const pass = RK.testDone(m, n, yk ? (right >= need ? RK.PASS : 0) : of12);
     o.persist();
     if (!pass) {
       sfx('no');
-      await say(`<b>עוד לא. ${of12} מתוך 12.</b>צריך 10. כל התרגול והסיבובים ממשיכים כרגיל, והמבחן מחכה לך ביום המשחק הבא.`, [['חזרה לבית המדרש', 'back']]);
+      await say(`<b>עוד לא. ${of12} מתוך ${of}.</b>צריך ${need}. כל התרגול והסיבובים ממשיכים כרגיל, והמבחן מחכה לך ביום המשחק הבא.`, [['חזרה לבית המדרש', 'back']]);
       scene.remove(); return 'fail';
     }
     if (prep) {
@@ -93,7 +113,7 @@ export async function run(root, o) {
       await say(`<b>${of12} מתוך 12. עברת את המבחן!</b><div class="mm-stamp">המבחן נרשם</div><p>הדרגה <b style="display:inline">${esc(R.he)}</b> מחכה לך: היא ניתנת כשכל 12 הקבוצות ״בקיא״ מלא. עוד ${12 - D.WAVE.filter((g) => D.levelInfo(g, 1).open).length} קבוצות מגיעות בגלים הבאים.</p>`, [['חזרה לבית המדרש', 'back']]);
       scene.remove(); return 'prep';
     }
-    await say(`<b>${of12} מתוך 12. עברת!</b>${n === 3 ? 'נמצאת כשר. לבש לבנים (מידות ה, ד: ״שנמצא כשר ותמים, לובש לבנים״).' : 'בוא לטקס.'}`, [['לטקס', 'go']]);
+    await say(`<b>${of12} מתוך ${of}. עברת!</b>${n === 3 ? 'נמצאת כשר. לבש לבנים (מידות ה, ד: ״שנמצא כשר ותמים, לובש לבנים״).' : 'בוא לטקס.'}`, [['לטקס', 'go']]);
   }
   const up = RK.rise(m, n);
   if (!up) { scene.remove(); return null; }
@@ -102,7 +122,7 @@ export async function run(root, o) {
   o.persist();
   // the ceremony: full screen, like "מושלם"
   const cer = el('div', 'mm-cer');
-  cer.innerHTML = `${rankBadge(Math.min(4, n - 1), 150)}<h2>${esc(R.he)}</h2><p>דרגה ${n} · מקור התואר: ${esc(R.src)}</p><p>נפתח: ${esc(R.opens)}</p>${R.garb ? '<p>באוסף: אות ״בגדי לבן״</p>' : ''}<small>${esc(RK.NOTE)}</small>`;
+  cer.innerHTML = `${rankBadge(Math.min(4, n - 1), 150, n >= 9 ? 1 : 0)}<h2>${esc(R.he)}</h2><p>דרגה ${n} · מקור התואר: ${esc(R.src)}</p><p>נפתח: ${esc(R.opens)}</p>${R.garb ? `<p>באוסף: אות ״${esc(RK.GARB_HE[R.garb] || '')}״</p>` : ''}<small>${esc(RK.NOTE)}</small>`;
   scene.appendChild(cer);
   let fx = null; try { fx = fxLayer(cer); fx.rays(true); } catch (e) { /* */ }
   sfx('perfect'); o.haptic && o.haptic(60);

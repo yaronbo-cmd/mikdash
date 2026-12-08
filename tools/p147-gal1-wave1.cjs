@@ -87,17 +87,12 @@ module.exports = async ({ pg, shot, log, wait }) => {
   await pg.click('[data-u="mm-done"]'); await wait(600);
   log('still', await shot('hub-after'));
   // ── rank 3 in wave 1: all five open groups "baki" → the memune gives the passage test early; it is recorded, the rank waits
-  await ev(() => { const m = globalThis.__MIDRASH.state(); for (const g of [1, 2, 9, 10, 12]) { const s = globalThis.__MIDRASH.model.level(m, g, 1); s.st = 'baki'; s.one = 1; } globalThis.__MIDRASH.open(); });
+  await ev(() => { const m = globalThis.__MIDRASH.state(); for (const g of globalThis.__MIDRASH.data.WAVE) { const s = globalThis.__MIDRASH.model.level(m, g, 1); s.st = 'baki'; s.one = 1; } globalThis.__MIDRASH.open(); });
   await wait(400); await pg.click('.mx-tab[data-tab="ach"]'); await wait(500); log('still', await shot('ach-prep'));
   await ev(() => { globalThis.__MIDRASH.memune(3); }); await pg.waitForSelector('.mm-scene'); await wait(500);
   log('still', await shot('memune-prep'));
   await pg.click('[data-u="mm-go"]'); await wait(800);
-  for (let guard = 0; guard < 8; guard++) {
-    if (!(await pg.$('.ms-board'))) break;
-    const nb = await ev(() => globalThis.__M147W_SHEMOT.boards.length);
-    for (let b = 0; b < nb; b++) { await pairs(false); await wait(b + 1 < nb ? 1700 : 1200); }
-    await wait(600);
-  }
+  log('auto', await require('./p147-auto.cjs')(pg, wait));
   await pg.waitForSelector('[data-u="mm-back"]', { timeout: 8000 }).catch(() => {}); await wait(400);
   log('still', await shot('memune-prep-done'));
   await pg.click('[data-u="mm-back"]').catch(() => {}); await wait(600);

@@ -29,10 +29,12 @@ export function run(root, o = {}) {
   function start() {
     const ch = chains[ci];
     const n = ch.steps.length;
-    const anchor = (Math.random() * n) | 0;
-    placed = [anchor]; placed0 = anchor; lastNew = -1;
-    first.set(cardId(ch, anchor), true); given.add(cardId(ch, anchor));   // the anchor is given (Timeline starts with one card face up)
-    deck = shuffle([...Array(n).keys()].filter((k) => k !== anchor));
+    // the anchor is given (Timeline starts with one card face up); review gal3 r1 (Gemini): a long chain (7+ steps) starts with
+    // three anchors, one in each third, so a phone row never needs the whole chain built from one card
+    const anchors = n >= 7 ? [0, 1, 2].map((t) => Math.floor((t * n) / 3) + ((Math.random() * Math.floor(n / 3)) | 0)) : [(Math.random() * n) | 0];
+    placed = [...new Set(anchors)].sort((a, b) => a - b); placed0 = new Set(placed); lastNew = -1;
+    for (const k of placed) { first.set(cardId(ch, k), true); given.add(cardId(ch, k)); }
+    deck = shuffle([...Array(n).keys()].filter((k) => !placed0.has(k)));
     S.q(`${esc(ch.title)}<small>שרשרת ${ci + 1} מתוך ${chains.length} · נגעו ברווח שבו הקלף שלמטה נכנס</small>`);
     S.msg('');
     draw(); prog();
@@ -48,7 +50,7 @@ export function run(root, o = {}) {
     for (let g = 0; g <= placed.length; g++) {
       const gap = btn('mq-gap' + (hot === g ? ' hot' : ''), '+', () => put(g), { sfx, label: 'רווח ' + (g + 1) });
       gap.dataset.gap = g; row.appendChild(gap);
-      if (g < placed.length) { const k = placed[g]; const c = el('div', 'mq-card' + (g === lastNew ? ' new' : '') + (k === placed0 ? ' anchor' : ''), esc(ch.steps[k])); c.dataset.k = k; row.appendChild(c); }
+      if (g < placed.length) { const k = placed[g]; const c = el('div', 'mq-card' + (g === lastNew ? ' new' : '') + (placed0.has(k) ? ' anchor' : ''), esc(ch.steps[k])); c.dataset.k = k; row.appendChild(c); }
     }
     w.appendChild(row);
     const dk = el('div', 'mq-deck');
@@ -56,11 +58,10 @@ export function run(root, o = {}) {
     w.appendChild(dk);
     m.appendChild(w);
   }
-  let lastNew = -1, placed0 = -1;
+  let lastNew = -1, placed0 = new Set();
   async function put(g) {
     if (busy || !deck.length) return;
     const ch = chains[ci], k = deck[0], id = cardId(ch, k), want = rightGap(placed, k);
-    if (placed0 < 0) placed0 = placed[0];
     if (g === want) {
       if (!first.has(id)) first.set(id, true);
       deck.shift(); placed.splice(g, 0, k); lastNew = g;
@@ -91,7 +92,7 @@ export function run(root, o = {}) {
       // review r1: not only the chain and the source: the sentence that sets the order and what the source proves
       rows: [{ ok: clean, title: `${ch.title}: ${ch.steps.join(' ← ')}`, text: it ? `${it.he}${it.proves ? ` · מה המקור מוכיח: ${it.proves}` : ''}` : '', source: ch.source }] });
     try { S.fx && S.fx.rays(false); } catch (e) { /* */ }
-    ci++; placed0 = -1; lastNew = -1; busy = false;
+    ci++; placed0 = new Set(); lastNew = -1; busy = false;
     if (ci < chains.length) return start();
     S.destroy();
     // the anchor of each chain was given, not decided: it is not scored

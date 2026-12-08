@@ -5,14 +5,14 @@
  * the tests check that exactly one korban fits every clue of every scene (unique()).
  * ──────────────────────────────────────────────────────────────────────────── */
 export const K = {
-  'חטאת': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט' },
-  'אשם': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
-  'שלמים': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '24', fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
-  'תודה': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
-  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', dam: '1', toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
-  'מעשר': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '1', src: 'משנה זבחים ה, ח' },
-  'פסח': { sh: 'km', toKohen: false, eat: 'mn', until: 'll', dam: '1', src: 'משנה זבחים ה, ח' },
-  'עולה': { sh: 'tz', eat: 'no', dam: '24', onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
+  'חטאת': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '4k', line: 'up', karet: true, fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט; ה, ז–ט' },
+  'אשם': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', line: 'down', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
+  'שלמים': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '24', line: 'down', fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
+  'תודה': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', line: 'down', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
+  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', line: 'down', dam: '1', toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
+  'מעשר': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', line: 'down', dam: '1', src: 'משנה זבחים ה, ח' },
+  'פסח': { sh: 'km', toKohen: false, eat: 'mn', until: 'll', line: 'down', dam: '1', src: 'משנה זבחים ה, ח' },
+  'עולה': { sh: 'tz', eat: 'no', until: 'none', dam: '24', line: 'down', fem: false, onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
 };
 export const NAMES = Object.keys(K);
 /** the words of the card's blanks (value → Hebrew) */
@@ -21,6 +21,8 @@ export const WORD = {
   eat: { kz: 'לזכרי כהונה', ka: 'לכל אדם', k: 'לכהנים', mn: 'למנוייו' },
   where: { az: 'בעזרה', ir: 'בכל העיר' },
   until: { yl: 'ליום ולילה, עד חצות', '2y': 'לשני ימים ולילה אחד', ll: 'בלילה, עד חצות' },
+  // wave 3 (group 6, עבודת הקרבן): how the blood is given — av-3-01, av-3-02 (Zevachim 5:3–7) and Zevachim 5:8 (one gift, at the base)
+  dam: { '4k': 'בארבע מתנות על ארבע הקרנות', '24': 'בשתי מתנות שהן ארבע', '1': 'במתנה אחת, כנגד היסוד' },
 };
 /** the clues a scene can show: [prop, value, text, source] */
 export const CLUE = {
@@ -38,6 +40,7 @@ export const CLUE = {
   toKohen: ['toKohen', true, 'הבעלים לא אוכלים ממנו: הבשר כולו לכהנים', 'רמב״ם בכורות א, א (״וכלן לכהנים״); משנה זבחים ה, ג–ה'],
   rams: ['onlyRams', true, 'בא רק מזכרי כבשים', 'רמב״ם מעשה הקרבנות א, י'],
   murem: ['murem', true, 'חלק ממנו (המורם) נאכל לכהנים, לנשיהם, לבניהם ולעבדיהם', 'משנה זבחים ה, ו–ז'],
+  // wave 3: group 6 (עבודת הקרבן) and the "when is a חטאת brought" items of group 5
 };
 /** the scenes: two per answer */
 export const SCENES = [
@@ -45,9 +48,15 @@ export const SCENES = [
   { a: 'תודה', c: ['bread', 'uYl', 'eKa'] }, { a: 'תודה', c: ['shKm', 'uYl', 'murem'] },
   { a: 'אשם', c: ['shTz', 'rams', 'eKz'] }, { a: 'אשם', c: ['d24', 'eKz', 'uYl', 'rams'] },
   { a: 'חטאת', c: ['shTz', 'fem', 'eKz'] }, { a: 'חטאת', c: ['fem', 'uYl', 'eKz'] },
+  // review gal3 r1–r2 (ChatGPT): no "יולדת" clue (her חטאת is a bird, blood below the line, Zevachim 6:4), and no "above the line" or
+  // "שוגג שיש בו כרת" clue either: among the animal korbanot each one belongs to the חטאת alone (Zevachim 8:9), so it would decide a
+  // scene by itself. The חטאת's blood is taught on its card ("בארבע מתנות על ארבע הקרנות").
   { a: 'בכור', c: ['toKohen', 'd1', 'u2y'] }, { a: 'בכור', c: ['toKohen', 'shKm', 'u2y'] },
   { a: 'מעשר', c: ['eKa', 'd1', 'u2y'] }, { a: 'מעשר', c: ['d1', 'eKa', 'shKm'] },
 ];
+/** review gal3 r2 (ChatGPT): every animal korban but the חטאת has its blood below the line (Zevachim 8:9), so the fact table says so
+ *  for all of them (no clue reads it now: "above the line" would decide alone). The עולה is never eaten (until 'none', Zevachim 5:4) and comes only from males when from animals (sk-1-04), so the
+ *  proof never leaves it "possible" after "בא גם מנקבה" or "נאכל ליום ולילה" */
 /** does korban k fit clue id? true / false / null (unknown: the facts we hold do not say) */
 export function fits(k, id) {
   const [p, v] = CLUE[id], x = K[k][p];
@@ -64,6 +73,7 @@ export function card(a) {
   return [
     { slot: 'name', right: a },
     { slot: 'sh', right: WORD.sh[k.sh] },
+    { slot: 'dam', right: WORD.dam[k.dam] },
     { slot: 'eat', right: WORD.eat[k.eat] },
     { slot: 'where', right: WORD.where[k.where] },
     { slot: 'until', right: WORD.until[k.until] },
@@ -71,7 +81,7 @@ export function card(a) {
 }
 /** the bank: every word of every slot (names without עולה, which is never eaten, and פסח, which this card does not hold) */
 export function bank() {
-  return [...NAMES.filter((n) => n !== 'עולה' && n !== 'פסח'), ...Object.values(WORD.sh), ...Object.values(WORD.eat).filter((w) => w !== 'למנוייו'), ...Object.values(WORD.where), ...Object.values(WORD.until).filter((w) => w !== 'בלילה, עד חצות')];
+  return [...NAMES.filter((n) => n !== 'עולה' && n !== 'פסח'), ...Object.values(WORD.sh), ...Object.values(WORD.eat).filter((w) => w !== 'למנוייו'), ...Object.values(WORD.where), ...Object.values(WORD.until).filter((w) => w !== 'בלילה, עד חצות'), ...Object.values(WORD.dam)];
 }
 /** a whole card → how many blanks are wrong (Golden Idol checks the card as one) */
 export function wrongCount(a, fill) { return card(a).filter((b) => fill[b.slot] !== b.right).length; }
@@ -85,3 +95,18 @@ export function makeRound(seed) {
   for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
   return out.map((s, i) => ({ ...s, id: `tik-${s.a}-${SCENES.indexOf(s)}`, n: i }));
 }
+/** wave 2: what the card engine (tik/index.js) needs to draw this test; "מקום ועבודה" (tik/makom.js) gives its own */
+export const SPEC = {
+  title: 'תיק קרבן', lead: 'מה ידוע על קרבן הבהמה שבתיק?', who: 'הקרבן',
+  // review gal3 r2: what the clues can't carry (each fact belongs to the חטאת alone) is taught after the case is cracked, from verified items
+  more: { 'חטאת': 'מביאים חטאת על עבירה בשוגג שיש בה כרת (רמב״ם מעשה הקרבנות א, ו). דמה ניתן מעל חוט הסיקרא, ודם העולה והשלמים מתחתיו (משנה מדות ג, א; רמב״ם מעשה הקרבנות ה, ו–ז).' },
+  // wave 3: group 6 joins — the card asks how the blood is given (Zevachim 5), a sixth blank
+  slots: ['name', 'sh', 'dam', 'eat', 'where', 'until'],
+  slotHe: { name: 'הקרבן', sh: 'מקום השחיטה', dam: 'מתן הדם', eat: 'למי', where: 'איפה', until: 'עד מתי' },
+  /** the card's sentence; s(slot) draws a blank */
+  sentence: (s) => `${s('name')} נשחט ${s('sh')}, דמו ניתן ${s('dam')}, ונאכל ${s('eat')} ${s('where')}, ${s('until')}.`,
+  given: ['sh', 'eat', 'until', 'dam'],
+  kindOf: { sh: 'sh', eat: 'eat', until: 'until', dam: 'dam', line: 'dam', bread: 'x', fem: 'x', onlyRams: 'x', murem: 'eat', toKohen: 'eat', karet: 'x' },
+  proofNames: () => NAMES.filter((k) => k !== 'פסח'),
+  srcOf: (a) => K[a].src,
+};

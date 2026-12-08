@@ -170,6 +170,10 @@ export function makeCh({ lv = 1, region = 'sw', cfg = 0, mine = null, extraPress
     if (M.k >= C.courses) { M.done = true; ev({ k: 'wallDone' }); return; }
     startCourse();
   }
+  /** the third landing that rose back: the stone is scratched (light) */
+  M.scratch = () => { hurt('light', 'scratch'); };
+  /** level B's finish at the corner: the lead poured into the iron clamp's slot, stopped at k (0..1.2): 0.9–1 = a silver shine */
+  M.lead = (k) => { if (M.leadDone) return null; M.leadDone = true; const ok = k >= 0.9 && k <= 1.0; if (ok) ev({ k: 'leadOk' }); else if (k > 1.0) hurt('light', 'overflow'); return ok; };
   /** the signature stone: the chisel round "my stone" (after its course closed) */
   M.sign = () => { if (M.signed || !M.mine || !M.wall.some((c) => c.stones.some((t) => t.mine))) return false; M.signed = true; ev({ k: 'signed', id: M.mine.id }); return true; };
   M.result = () => {

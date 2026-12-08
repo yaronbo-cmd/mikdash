@@ -1,0 +1,61 @@
+// build 165 — the fill act at 640×360. Levels A/B: the pour point TAPPED, the wagon TILTED by a right-hand drag up and stopped by a drag
+// down, the roller dragged across the whole width by touch; the raking between (the rake is the model's drag, as the left hand's
+// relative drag calls it). Level C: the flag by a left drag, the channel and the pit dug by the model's dig (as the right hand's drag
+// calls it), the berm tapped, the cloud tapped, "סיימנו" tapped. Then the oxen and the site's record.
+module.exports = async ({ pg, st, shot, log, wait }) => {
+  const A = () => pg.evaluate(() => { const a = window.__T.game.h109.act(); const P = a && a.probe && a.probe(); if (!P || !P.model || !P.bot || !P.landed) return null; const M = P.model; return { lv: M.lv, line: M.line, layer: M.layer, done: M.done, wagon: M.wagon && { load: M.wagon.load, pt: M.wagon.pt }, tops: Array.from({ length: 44 }, (_, x) => M.top(x) + 1), roll: P.bot.roller(), pts: [0, 1, 2].map((i) => P.bot.point(i)), kinds: ['rubble', 'earth'].map((k) => P.bot.kind(k)), P: P.bot.P(), rain: M.lastRain, cloud: P.bot.cloud(), doneB: P.bot.done() }; });
+  let s = null; for (let i = 0; i < 60; i++) { s = await A(); if (s) break; await wait(500); }
+  if (!s) { log('no act'); return; }
+  await shot('start');
+  const tap = async (p) => { await pg.mouse.click(p.x, p.y); await wait(100); };
+  const drag = async (pts) => { await pg.mouse.move(pts[0].x, pts[0].y); await pg.mouse.down(); for (const p of pts.slice(1)) await pg.mouse.move(p.x, p.y); await pg.mouse.up(); await wait(80); };
+  if (s.lv < 3) {
+    for (let layer = 0; layer < 3; layer++) {
+      for (let g = 0; g < 60; g++) {
+        s = await A(); if (s.done || s.layer > layer) break;
+        const t = s.tops, stripLow = s.lv === 2 && (t[0] < s.line + 1 || t[1] < s.line + 1 || t[2] < s.line);
+        const def = t.reduce((a, v) => a + Math.max(0, s.line - v), 0), sur = t.reduce((a, v) => a + Math.max(0, v - s.line), 0);
+        if (def > sur || stripLow || (g % 4 === 3 && t.some((v, x) => x >= (s.lv === 2 ? 2 : 0) && v < s.line))) {
+          let lo = 0; if (!stripLow) { let w = 1e9; for (let x = s.lv === 2 ? 2 : 0; x < 44; x++) if (t[x] < w) { w = t[x]; lo = x; } }
+          const pt = [7, 22, 37].map((p, i) => [Math.abs(p - lo), i]).sort((a, b) => a[0] - b[0])[0][1];
+          if (s.lv === 2) await tap(s.kinds[stripLow ? 0 : 1]);
+          await tap(s.pts[pt]);
+          await drag([{ x: 500, y: 250 }, { x: 500, y: 220 }, { x: 500, y: 190 }]);   // tilt up (0.5)
+          await wait(400);
+          await drag([{ x: 500, y: 200 }, { x: 500, y: 260 }, { x: 500, y: 330 }]);   // and down: stop
+        }
+        await pg.evaluate((lv) => { const M = window.__T.game.h109.act().probe().model; M.settle(120); const H = () => Array.from({ length: 44 }, (_, x) => M.top(x) + 1);
+          for (let it = 0; it < 80; it++) { const u = H(); let bx = -1, b = 0; for (let x = lv === 2 ? 2 : 0; x < 44; x++) { const c = M.at(x, u[x] - 1); if ((c === 2 || c === 5) && u[x] - M.line > b) { b = u[x] - M.line; bx = x; } } if (bx < 0) break; const rub = M.at(bx, u[bx] - 1) === 5; let tgt = -1, d = 99; for (let x = lv === 2 && !rub ? 2 : 0; x < 44; x++) if (u[x] < M.line && Math.abs(x - bx) < d) { d = Math.abs(x - bx); tgt = x; } if (tgt < 0 || !M.drag(bx, tgt)) break; } }, s.lv);
+        s = await A(); if (s.tops.every((h) => h >= s.line && h <= s.line + 1)) break;
+      }
+      // the roller: its button, then one drag across the whole width (it starts in the right zone)
+      s = await A(); await tap(s.roll);
+      const L = s.P.ox + 2, R = s.P.ox + s.P.w - 2;
+      await drag([{ x: 400, y: 200 }, { x: R, y: 200 }, { x: (L + R) / 2, y: 200 }, { x: L, y: 200 }]);
+      s = await A(); log('layer', layer, 'line', s.line, 'layer now', s.layer, 'done', s.done);
+      if (layer === 0) await shot('layer1');
+    }
+  } else {
+    const C = await pg.evaluate(() => window.__T.game.h109.act().probe().model.C);
+    // the flag: a left drag from its start (30) to the pit − 6
+    const cell = s.P.cell; await drag([{ x: 140, y: 200 }, { x: 140 + (C.pit - 6 - 30) * cell / 2, y: 200 }, { x: 140 + (C.pit - 6 - 30) * cell, y: 200 }]);
+    await pg.evaluate(() => { const M = window.__T.game.h109.act().probe().model; const C = M.C, W = 44; const top = (x) => M.top(x) + 1;
+      for (let x = C.pit - 1; x <= C.pit + 1; x++) for (let y = M.top(x); y > M.pitY[1]; y--) M.dig(x, y);
+      const rockTop = (x) => { let r = -1; for (let y = 0; y < 20; y++) if (M.at(x, y) === 1 && y >= 3) r = y; return r; };
+      let p = top(W - 1); const want = {}; for (let x = W - 1; x >= C.pit + 2; x--) { p = Math.min(p, top(x)); p = Math.max(p, rockTop(x) + 1); want[x] = p; }
+      for (let x = C.pit + 2; x <= C.pit + 7 && x < W; x++) if (want[x] - 1 > rockTop(x)) want[x] = Math.min(want[x], want[C.pit + 8] != null ? want[C.pit + 8] - 1 : want[x]);
+      for (let x = C.pit + 2; x < W; x++) for (let y = M.top(x); y >= want[x]; y--) M.dig(x, y);
+      let k = 0; while (top(C.pit - 6) - top(C.pit - 9) < 3 && k++ < 12) { const x = C.pit + 2 + (k % 3); if (!M.dig(x, M.top(x))) break; } });
+    s = await A(); const bm = await pg.evaluate(() => window.__T.game.h109.act().probe().bot.berm()); await tap(bm);
+    await shot('dug');
+    await tap(s.cloud);
+    for (let i = 0; i < 60; i++) { s = await A(); if (s.rain) break; await wait(500); }
+    log('rain', JSON.stringify(s.rain && { pit: s.rain.pit, foot: s.rain.foot, puddle: s.rain.puddle, stable: s.rain.stable }));
+    await shot('rain');
+    await tap(s.doneB);
+  }
+  await wait(1500); await shot('oxen');
+  for (let i = 0; i < 30; i++) { const q = await st(); if (!q.act) break; await wait(500); }
+  const site = await pg.evaluate(() => { const g = window.__T.game; const s7 = (g.G || g.state || {}).h165 || {}; return { v7: s7.v7 && { cfgWins: s7.v7.cfgWins, press: s7.v7.press }, sw: s7.regions && s7.regions.sw, res: s7.res }; });
+  log('site', JSON.stringify(site).slice(0, 700));
+};

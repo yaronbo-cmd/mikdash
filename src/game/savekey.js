@@ -5,7 +5,7 @@
  *   verSuffix(path) → '' | ':v<seg>'      saveKey(k, path?) → k (+ the suffix when k is one of the game's saves)
  * The saves: the game's (bh_beta2, the demo's bh_demo, a family slot's bh_save_<id>, the slots' list bh_slots and pointer bh_slot),
  * its settings (bh_settings) and the avodah phase's save (bh_avodah). ── /b131 ── */
-export const SAVE_KEYS = /^(bh_beta2|bh_demo|bh_save_[A-Za-z0-9_]*|bh_slots|bh_slot|bh_settings|bh_avodah)$/;
+export const SAVE_KEYS = /^(bh_beta2|bh_demo|bh_save_[A-Za-z0-9_]*|bh_slots|bh_slot|bh_settings|bh_avodah|mikdash\.machane\.v1)$/;   // ── ichud ── (+ the camp's save, build 149)
 export function verSuffix(path) {
   const m = /\/v\/([A-Za-z0-9_-]+)\//.exec(String(path || ''));
   return m ? ':v' + m[1] : '';

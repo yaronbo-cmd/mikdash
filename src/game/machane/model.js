@@ -10,6 +10,7 @@
  *   tiers and unlocks (§6) from the stages the base reports done · the save (one key, versioned, §9)
  * No luck, no timers, no penalty (§0, §7). Never a Divine Name.
  * ──────────────────────────────────────────────────────────────────────────── */
+import { saveKey } from '../savekey.js';   // ── ichud ── (build 166: the camp's save kept per version page, as the game's own save)
 
 export const VERSION = 1;
 export const SAVE_KEY = 'mikdash.machane.v1';
@@ -121,8 +122,8 @@ export function norm(s) {
   o.keshet.gaps = { ...((s.keshet && s.keshet.gaps) || {}) };
   return o;
 }
-export function load(store) { try { return norm(JSON.parse(store.getItem(SAVE_KEY) || 'null')); } catch (e) { return fresh(); } }
-export function save(store, s) { try { store.setItem(SAVE_KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }
+export function load(store) { try { return norm(JSON.parse(store.getItem(saveKey(SAVE_KEY)) || 'null')); } catch (e) { return fresh(); } }
+export function save(store, s) { try { store.setItem(saveKey(SAVE_KEY), JSON.stringify(s)); return true; } catch (e) { return false; } }
 
 /* ───────── the stars ledger (§4): only new stars pay, each level its own row ───────── */
 /** a result: game k, level lv, stars 0..3 → { mat, n } added to the cart (0 when no new star or no material) */

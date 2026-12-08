@@ -49,6 +49,9 @@ export const CSS = `
 .b41-menu{width:48px;height:48px;border-radius:14px}
 .b41-col{position:absolute;top:74px;bottom:96px;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .b41-col.l{left:12px}.b41-col.r{right:12px}
+/* ── ichud ── (build 166: one home for every part — a column with more than 4 buttons wraps inward into a second column of smaller tiles, never under the bottom row) */
+.b41-col.many{flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:flex-start}.b41-col.l.many{direction:ltr}.b41-col.r.many{direction:rtl}.b41-col.many>*{direction:rtl}
+.b41-col.many .b41-tile{width:86px;height:58px;font-size:12px}.b41-col.many .b41-tile .b41-ico{width:26px;height:26px}
 .b41-col.s2 .b41-tile{width:86px;height:58px;font-size:12px;opacity:.9;background:linear-gradient(#36549E,#22397A)!important}.b41-col.s2 .b41-tile .b41-ico{width:26px;height:26px}
 .b41-tile{width:100px;height:68px;flex-direction:column;gap:1px;font:900 13px/1.05 Heebo,system-ui;border-radius:16px;white-space:nowrap}
 .b41-tile .b41-ico{width:32px;height:32px}

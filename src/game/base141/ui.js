@@ -117,8 +117,8 @@ export function createUI(H, B) {
     const L = C.LOOKS.find((x) => x.id === B.b.look) || C.LOOKS[0];
     return `<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
       <div class="b41-top">${profileCard()}<div class="b41-pb"></div><button class="b41-btn w b41-menu" data-a="menu" aria-label="תפריט">${ICO.menu}${B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length ? '<span class="b41-dot" style="min-width:16px;height:16px;top:-7px;left:-7px"></span>' : ''}</button></div>
-      <div class="b41-col l">${tile('shop', ICO.shop, 'שוק')}${tile('osef', ICO.osef, 'אוסף', dotOsef)}${tile('missions', ICO.missions, 'משימות', dotMis)}${extra('left')}</div>
-      <div class="b41-col r s2">${tile('team', ICO.team, 'הצוות', (() => { try { return EXT.teamDot ? EXT.teamDot() : 0; } catch (e) { return 0; } })(), !EXT.screens.has('team'))}${extra('right')}</div>${EXT.home.map((f) => { try { return f() || ''; } catch (e) { return ''; } }).join('')}
+      <div class="b41-col l${3 + sl.filter(([, o]) => (o.side || 'left') === 'left').length > 4 ? ' many' : ''}">${tile('shop', ICO.shop, 'שוק')}${tile('osef', ICO.osef, 'אוסף', dotOsef)}${tile('missions', ICO.missions, 'משימות', dotMis)}${extra('left')}</div>
+      <div class="b41-col r s2${1 + sl.filter(([, o]) => o.side === 'right').length > 4 ? ' many' : ''}">${tile('team', ICO.team, 'הצוות', (() => { try { return EXT.teamDot ? EXT.teamDot() : 0; } catch (e) { return 0; } })(), !EXT.screens.has('team'))}${extra('right')}</div>${EXT.home.map((f) => { try { return f() || ''; } catch (e) { return ''; } }).join('')}
       <div class="b41-name"><b class="b41-t">${esc(L.n)}</b><small class="b41-t">${esc(p.stageName || '')}</small></div>
       <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`;
   }

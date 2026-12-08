@@ -30,7 +30,7 @@ test('discoverOf: a new wave-3 game first, else the first new game, else the nex
   playAll(u, ['chevel']);
   assert.equal(HALL.discoverOf(u, REG), 'arba');   // ── ichud ── (153's arba opens next at 700)
   // a missing module is never the target; a direct link counts as open
-  const u2 = G0().ulam; playAll(u2, ['otzar', 'kela', 'gazit']);
+  const u2 = G0().ulam; playAll(u2, ['otzar', 'kela', 'gazit', 'sefer']);   // ── ichud ──
   const reg2 = { ...REG }; delete reg2.chevel;
   assert.equal(HALL.discoverOf(u2, reg2), 'chafira');
   assert.equal(HALL.discoverOf(u2, REG, (id) => id === 'regel'), 'regel');

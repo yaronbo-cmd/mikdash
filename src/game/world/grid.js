@@ -120,6 +120,9 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB7 = sB7();   // ── b163 ── (build 163: Phase B wave 7 = together without a server — the four handoff shelves, the roles board, the marble slab and its chain, the flag pole, the week's locked chamber; table docs/specs/sefer-ktovot-he.md) ── /b163 ──
+  stages.sB6 = sB6();   // ── b162 ── (build 162: Phase B wave 6 = the calendar — Shabbat, Rosh Chodesh, the regalim, Chanukah; table docs/specs/sefer-ktovot-he.md) ── /b162 ──
+  stages.sB5 = sB5();   // ── b161 ── (build 161: Phase B wave 5 = rank 5 "מצטיין המשמרת", the peak — stations 16, 19, 20, 21, 24, the four cards, two chambers, the roads and the flock; table docs/specs/sefer-ktovot-he.md) ── /b161 ──
   stages.sB4 = sB4();   // ── b160 ── (build 160: Phase B wave 4 = rank 4 "מומחה", the Heichal — stations 10, 11, 12, 17, 18, the cards, three chambers, the water map; table docs/specs/sefer-ktovot-he.md) ── /b160 ──
   stages.sB3 = sB3();   // ── b159 ── (build 159: Phase B wave 3 = rank 3 — stations 3, 13, 14, 22, 23, the cards, three chambers, the wood caravan's map; table docs/specs/sefer-ktovot-he.md) ── /b159 ──
   stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
@@ -2271,6 +2274,39 @@ function sB3() {
 // (the great gate) x −98 … −92, z ±5, 20 high; the wicket and the cell north of it (Tamid 3:7: "בא לו לפשפש הצפוני... נכנס לתא ומן
 // התא להיכל"), places [מח] by the spec's rows. The menorah (−125, 7.5), its stone (−122.8, 7.5), the golden altar (−121, 0), the table
 // (−125, −7.5): places.js (illustrations). The machta's pour at the kevesh's foot and the amah south of the altar: the spec's rows.
+/* ── b161 ── BOOK.sB5 — Phase B wave 5 = rank 5 "מצטיין המשמרת" (docs/specs/shlav-b-he.md v4.4 §7, §13.1 item 5; the wave's detail
+ * docs/brainstorm/shlav-b-gal-5/). Every place is the spec's §7 table (the Gazit, the Heichal's vessels, the Ulam's steps, the women's
+ * court's chambers, the gate of Nikanor) or marked [מח] (an illustration of ours, checked against the built world of build 151). */
+function sB5() {
+  const FL = 16, HF = 22, GA = B160_GALTAR, MN = B160_MENORAH, ST = ULAM_STEPS;
+  return {
+    src: 'תמיד ה, א–ב; ו, ב–ג; ז, ב; ג, ט; נזיר ו, ז–ט; נגעים יד, ט–י; זבחים ה, ח; שקלים א, א; ה, א; ח, ה; יומא כ, ב; עא, ב',
+    floor: FL, hfloor: HF,
+    // station 16: the lots' circle in the Gazit (the payis of wave 2 stands at the same spot)
+    gazit: { x: -81, z: 70, r: 5.2, stand: { x: -81, z: 63.5 }, cam: { eye: [-81, 40, 58], aim: [-81, 16, 70.5] }, src: 'תמיד ה, א–ב; יומא כו, א' },
+    // stations 19 and 20: the golden altar (places.js GOLD_ALTAR); the priests withdraw to between the Ulam and the altar (Tamid 6:3)
+    ketoret: { x: GA.x, z: GA.z, y: HF + GA.h, stand: { x: GA.x + 2.2, z: GA.z - 1.4 }, cam: { eye: [GA.x + 2.6, HF + 3.8, GA.z - 1.6], aim: [GA.x, HF + GA.h, GA.z] },
+      out: { eye: [-60, 60, 34], aim: [-110, 40, 0] }, withdraw: { x: -70, z: 0 }, src: 'תמיד ו, ב–ג' },
+    // station 21: the Ulam's steps (x −76 at the top … −55 at the foot); the five stand south of their brothers; the people east of the steps
+    birkat: { steps: { x0: ST.x0, x1: ST.x1, z0: -12, z1: 12, top: HF, foot: FL }, row: [-6, -3, 0, 3, 6].map((z) => ({ x: -74.5, z })), people: { x: -40, z: 0 },
+      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
+    // station 24: the menorah in the evening (places.js MENORAH, MENORAH_STONE); the way out to the outer altar for level C
+    menorah: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: -122.8, z: MN.z }, stand: { x: -121.6, z: MN.z - 1.5 }, altar: { x: -38, z: -3.5, y: 25 }, door: { x: -95, z: 0 },
+      cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },
+    // the cards of rank 5: the Nazirites' chamber (SE of the women's court) and its cauldron, the lepers' chamber (NE) and Nikanor's gate,
+    // the altar's yesod (none under the SE horn, Middot 3:1)
+    card5: { nezirim: { x: 122, z: 48.5, pot: { x: 119, z: 46 } }, metzoraim: { x: 25, z: -48.5 }, nikanor: { x: -6, z: 0 }, yesodSE: { x: -24.5, z: 10 }, yesodW: { x: -51.5, z: -3.5 }, sovev: 23,
+      cam: { nazir: { eye: [132, 26, 60], aim: [120, 17, 47] }, gate: { eye: [8, 20, 8], aim: [-5, 18, 0] }, yesod: { eye: [-20, 19, 20], aim: [-38, 17, 6] } }, src: 'מידות ב, ה; ג, א; נזיר ו, ח; נגעים יד, ח–ט; זבחים ה, ח' },
+    // the chambers of rank 5: the curtain mended in place, at the Heichal's west end [מח: the spot]; the crier on the duchan's step
+    parochet: { x: -136.5, z: 0, y: HF, cam: { eye: [-131, HF + 4, 3], aim: [-137.5, HF + 4, 0] }, src: 'שקלים ה, א; ח, ה; יומא עא, ב' },
+    karoz: { at: { x: -10, z: 0, y: FL + 1.5 }, kohanim: { x: -38, z: 20 }, leviim: { x: -8.5, z: -18 }, israel: { x: -2, z: 14 },
+      cam: { eye: [26, 54, 46], aim: [-30, 16, 0] }, src: 'שקלים ה, א; יומא כ, ב; תמיד ג, ח' },
+    // layer 3: the roads and graves, the flock to the sheep gate (the map round Jerusalem, as the water works)
+    map: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, sheepGate: { x: 60, z: -150 }, src: 'שקלים א, א; מועד קטן א, ב; מעשר שני ה, א; נחמיה ג, א' },
+    // the rank-up ceremony "מצטיין המשמרת": the lot stops on him in the Gazit, then the five new stations
+    rankUp: { gazit: { x: -81, z: 70, y: FL }, tour: [[-81, FL + 2, 70], [GA.x, HF + 2, GA.z], [GA.x, HF + 3, GA.z], [-70, HF + 2, 0], [MN.x, HF + 3, MN.z]] },
+  };
+}
 function sB4() {
   const FL = 16, TOP = 25, HF = 22, H = HEICHAL, HD = HEICHAL_DOOR, MN = B160_MENORAH, ST = B160_STONE, GA = B160_GALTAR, SH = B160_SHULCHAN, G = B160_GATES;
   return {
@@ -2305,5 +2341,84 @@ function sB4() {
   };
 }
 // ── /b160 ──
+
+// ── b162 ── build 162: Phase B wave 6 = the calendar (docs/specs/shlav-b-he.md v4.4 §2, §5.1–5.3; the wave's detail
+// docs/brainstorm/shlav-b-gal-6/, tools 9.0–9.5). Every place is either one the world already has (the table in the Heichal, the
+// Ulam's tables, the SW cups, the altar's corners, the kevesh, the slaughter rings, the SW corner of the Mount with its trumpeter's
+// place from stage 01, the oil chamber of the women's court from stage 05) or a new one checked against the built world (build 151):
+// the day's board in בית המוקד by the wicket, the rows of the Pesach kitot north of the altar, the bull's 24 at the kevesh's foot, the
+// Water Gate on the court's south side, and layer 3's map points (the Shiloach, the Omer field, the beacons' five hills) [מח].
+function sB6() {
+  const FL = 16, TOP = 25, HF = 22, SH = B160_SHULCHAN;
+  return {
+    src: 'מנחות יא, ז; סוכה ד, ט; ה, ה–ח; פסחים ה, ה–י; מנחות ו, ז; י, א–ד; ראש השנה ב, ב–ד; יומא ב, ז; חגיגה א, א–ו; זבחים ה, ו–ז; י, ב; שבת כא, ב; מנחות כח, ב; מידות א, ו',
+    floor: FL, top: TOP, hfloor: HF,
+    // the day's board: a wooden board on the wall of בית המוקד, by the wicket (the child passes it before the shift) [מח]
+    luach: { x: -158.5, z: -64.5, y: FL, cam: { eye: [-151, FL + 4.5, -58], aim: [-158.5, FL + 2.2, -64.5] } },
+    // Shabbat: the table in the Heichal (north side), the two tables in the Ulam (marble for the new, gold for the old: Menachot 11:7)
+    panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
+      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
+    // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
+    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-72, FL + 9, 0], aim: [-86, FL + 6, 0] }, src: 'סוכה ה, ז–ח' },
+    // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
+    musafs: { laneA: { x: -42, z: -33.5 }, laneB: { x: -38, z: 30 }, ne: { x: -24.5, z: -17 }, top: { x: -38, z: -3.5 }, duchan: { x: -8.5, z: 0 },
+      cam: { eye: [-6, 44, 40], aim: [-38, 20, 0] }, src: 'במדבר כח, ט–י; ראש השנה לא, א' },
+    // erev Shabbat: the six blasts from the top of the Mount's SW corner (the trumpeter's place of stage 01) over the city
+    tekiot: { x: -298.4, z: 398.4, y: 38.2, cam: { eye: [-262, 84, 362], aim: [-470, 0, 560] }, over: { eye: [-330, 70, 430], aim: [-240, 20, 330] }, src: 'סוכה ה, ה; שבת לה, ב; מלחמות ד, ט, יב' },
+    // Rosh Chodesh: the 24 carriers stand by the parts at the kevesh's foot, then go up as one line
+    par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
+    // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court
+    kitot: { rows: [{ x: -44, z0: -30, z1: -20 }, { x: -32, z0: -30, z1: -20 }], yesod: { x: -38, z: -19.5 }, gate: { x: 3, z: 0 },
+      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, src: 'פסחים ה, ה–י' },
+    // Sukkot: the Water Gate (the court's south side), the cups on the SW corner (the world's own, stage 09)
+    sefalim: { gate: { x: B160_GATES.mayim.x, z: B160_GATES.mayim.z }, cups: { x: -49.1, z: 9.3, y: TOP }, cam: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, walk: { eye: [-40, 40, 110], aim: [-50, 16, 60] }, src: 'סוכה ד, ט' },
+    // Chanukah: the oil chamber of the women's court (stage 05's), the menorah, the defiled stones' chamber in בית המוקד (NE room: Middot 1:6)
+    pach: { lishka: { x: 22, z: 30 }, menorah: { x: B160_MENORAH.x, z: B160_MENORAH.z }, geniza: { x: -148, z: -63 }, altar: { x: -38, z: -3.5 },
+      cam: { lishka: { eye: [34, 28, 10], aim: [22, 14, 32] }, menorah: { eye: [B160_MENORAH.x + 3.2, HF + 4.4, B160_MENORAH.z - 2.6], aim: [B160_MENORAH.x, HF + 2.6, B160_MENORAH.z] }, altar: { eye: [-14, 40, 28], aim: [-38, 20, -3.5] } },
+      src: 'שבת כא, ב; מנחות כח, ב; מידות א, ו; מקבים א ד' },
+    // the regel queue at Nikanor's gate and the family's table in the court of Israel [מח]
+    regel: { gate: { x: -6, z: 0 }, table: { x: 30, z: 20 }, cam: { eye: [18, 26, 26], aim: [-4, 17, 4] }, src: 'חגיגה א, א–ו' },
+    // layer 3, the map round Jerusalem (as the caravan's): the Shiloach, the Omer field, the beacons' hills [מח: map points]
+    map: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, shiloach: { x: 120, z: 900 }, omer: { x: 1400, z: 300 },
+      hills: [['הר המשחה', 700, 0], ['סרטבא', 5200, -9000], ['גרופינא', 9800, -15000], ['חוורן', 16000, -20000], ['בית בלתין', 23000, -27000]], src: 'ראש השנה ב, ד; מנחות י, ב' },
+  };
+}
+// ── /b162 ──
+
+// ── b163 ── build 163: Phase B wave 7 = together (docs/specs/shlav-b-he.md v4.4 §9, §13.1 item 7; the wave's detail
+// docs/brainstorm/shlav-b-gal-7/, tools 9.0–9.7). Every new place checked against the built world (sB … sB6): the kevesh's top end
+// z 10.5 at the altar's top 25; the slaughter rings (−41, −33.5); the marble tables (−36, −44); the altar's west edge x −51.5 and the
+// Ulam's steps west of it; בית המוקד (−160, −70.5) with wave 6's board on its wall (−158.5, −64.5).
+function sB7() {
+  const FL = 16, TOP = 25;
+  return {
+    src: 'פסחים ה, ו; תמיד ד, ג; מידות א, ט; תוספתא שקלים ב, טו; ברכות יב, א; רמב"ם תמידין ומוספין ו, ג–ד',
+    floor: FL, top: TOP,
+    // the four handoff shelves [מח: the shelf; the passing itself is Pesachim 5:6 / Tamid 4:3]
+    madaf: {
+      etzim: { x: -35.5, z: 13, y: TOP, from: { x: -38, z: 44 }, to: { x: -29.5, z: -3.5 }, cam: { eye: [-20, 34, 30], aim: [-36, 24, 12] } },
+      mizrak: { x: -31, z: -26, y: FL, from: { x: -41, z: -33.5 }, to: { x: -24.5, z: -17 }, cam: { eye: [-16, 28, -40], aim: [-32, 17, -26] } },
+      evarim: { x: -33, z: -40, y: FL, from: { x: -36, z: -44 }, to: { x: -38, z: 34 }, cam: { eye: [-18, 28, -52], aim: [-34, 17, -40] } },
+      machta: { x: -53.5, z: 6, y: FL, from: { x: -49.5, z: 6.5 }, to: { x: -98, z: 0 }, cam: { eye: [-44, 26, 22], aim: [-54, 17, 5] } },
+    },
+    // the roles board on the wall of בית המוקד, beside wave 6's day board [מח]
+    tafkidim: { x: -161.5, z: -64.5, y: FL, cam: { eye: [-153, FL + 4.5, -58], aim: [-161.5, FL + 2.2, -64.5] } },
+    // the marble slab, a cubit square with its ring, and the chain of the court's keys under it (Middot 1:9) — in the moked's floor
+    tavla: { x: -163, z: -68.5, y: FL, cam: { eye: [-158, FL + 6, -63], aim: [-163, FL, -68.5] } },
+    // the band's flag on its pole by the wicket; the three hooks of the week's deeds [מח]
+    mot: { x: -155.5, z: -66, y: FL, h: 7, cam: { eye: [-146, FL + 6, -56], aim: [-155.5, FL + 4.5, -66] } },
+    // the week's locked chamber: one of the built chambers' doors in turn, by the week's number [מח]
+    neula: [
+      { name: 'לשכת הכלים', x: -10, z: -63, cam: { eye: [2, 25, -50], aim: [-11, 16.5, -63] } },
+      { name: 'לשכת הטלאים', x: -24, z: -58, cam: { eye: [-14, 22, -46], aim: [-25, 17, -58] } },
+      { name: 'לשכת בן אחיה', x: -55, z: -56, cam: { eye: [-45, 25, -44], aim: [-55, 17, -57] } },
+      { name: 'בית גרמו', x: -148, z: -56, cam: { eye: [-138, 26, -44], aim: [-148, 17, -57] } },
+    ],
+    // the mishmar change: the outgoing head hands the ring of keys to the incoming on the Ulam's floor (Berachot 12a; the keys
+    // Middot 1:9) [מח: the handing of the keys at the change]
+    chilufa: { out: { x: -84, z: 9 }, in: { x: -84, z: -9 }, cam: { eye: [-72, FL + 9, 0], aim: [-86, FL + 6, 0] } },
+  };
+}
+// ── /b163 ──
 
 export const BOOK = makeBook();

@@ -117,7 +117,7 @@ export const METZORA_ACT = stationAct({
       A.disc(P.head.x, P.head.y, 40 * s, 'rgba(232,200,160,.95)', '#8A6A3A', 3); A.rr(P.cx - 60 * s, P.cy - 100 * s, 120 * s, 220 * s, 30 * s, 'rgba(240,236,224,.9)', '#B0A080', 2);
       for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], done = sd === 'R' && (D.blood.includes(part) || D.oil.includes(part)); A.disc(q.x, q.y, 16, done ? (D.oil.includes(part) ? 'rgba(220,190,80,.95)' : 'rgba(160,20,30,.9)') : 'rgba(232,200,160,.9)', '#8A6A3A', 2); }
       if (D.lv === 1 && (D.phase === 'blood' || D.phase === 'oil')) A.text('ימינו ⟵', P.cx - 120 * s, P.cy - 160 * s, { px: 13 });
-      if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', 'מן הכף ⇡', true), go: () => {} }]; A.text(`${'💧'.repeat(D.sprinkles)}${'·'.repeat(7 - D.sprinkles)}`, A.W / 2, A.H - 30, { px: 20 }); A.text('⇡ קודש הקדשים', A.W - 110, 200, { px: 14 }); }
+      if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', 'מן הכף ⇡', true), go: () => {} }]; A.text(`${'💧'.repeat(D.sprinkles)}${'·'.repeat(7 - D.sprinkles)}`, A.W / 2, A.H - 30, { px: 20 }); A.text('⇡ קודש הקדשים', A.W - 110, 200, { px: 14 }); const fd = A.has('drop'), B0 = S.bt[0]; if (fd && B0 && Math.hypot(fd.x0 - B0.x, fd.y0 - B0.y) < 80) { A.seg({ x: B0.x, y: B0.y }, fd, 'rgba(230,200,90,.5)', 4); A.disc(fd.x, fd.y, 9, 'rgba(240,205,80,.95)', '#FFF3B0', 2); }   /* (rule 67 r2 ChatGPT: the finger visibly dipped in the palm's oil for each sprinkle) */ }
     }
   },
 });

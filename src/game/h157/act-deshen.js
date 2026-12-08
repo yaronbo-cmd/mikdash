@@ -66,7 +66,7 @@ export const DESHEN_ACT = {
       },
       frame(dt, A) {
         if (D.phase === 'down') {
-          const pace = 0.5; let counter = 0;
+          const pace = 0.4; let counter = 0;   // (rule 67 r2, Gemini: a steadier pan — a softer swing per step)
           for (const f of A.F.values()) { if (f.role === 'counter') counter = Math.max(-1, Math.min(1, (f.x - f.x0) / DP.slider)); }
           D.walk(pace, counter, dt);
           const u = D.step / DSH.STEPS; kohen.position.set(-38, TOP - (TOP - FL) * u, 10.5 + 32 * u); kohen.rotation.y = 0;
@@ -101,9 +101,9 @@ export const DESHEN_ACT = {
           // the pan itself (its tilt) and the grains on it: rolling to the rim when it tips
           const c = { x: A.W / 2, y: A.H - 120 }, a = D.panTilt * 0.6;
           const g2 = A.g; g2.save(); g2.translate(c.x, c.y); g2.rotate(a);
-          const hot = Math.abs(D.panTilt) > DSH.WARN;
+          const hot = Math.abs(D.panTilt) > 0.9;   // (rule 67 r2: the colour only as the last warning before a coal falls)
           A.rr(-120, -13, 240, 26, 13, '#C9CED6', hot ? '#FF8A4A' : '#FFFFFF', hot ? 4 : 2);
-          for (let i = 0; i < 9; i++) { const off = Math.max(-108, Math.min(108, (i - 4) * 18 + D.panTilt * 95)); A.disc(off, -18, 8, Math.abs(off) > 96 ? '#FF9A50' : '#D8D2C8'); }
+          for (let i = 0; i < 9; i++) { const off = Math.max(-108, Math.min(108, (i - 4) * 18 + D.panTilt * 95)); A.disc(off, -18, 8, hot && Math.abs(off) > 96 ? '#FF9A50' : '#D8D2C8'); }
           g2.restore();
           A.text(`מדרגה ${Math.min(DSH.STEPS, Math.floor(D.step) + 1)} מתוך ${DSH.STEPS}`, A.W / 2, 150, { px: 15 });
           const R = A.right(), L = A.left(); A.text('⇆ יישור', R.x, R.y, { px: 16 }); A.text('⇆ יישור', L.x, L.y, { px: 16 });

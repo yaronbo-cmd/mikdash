@@ -170,17 +170,18 @@ export function makePack157(env = {}) {
       const F = SB.finale;
       // rule 67 r1 (Gemini: three clean beats, Journey / GRIS): 1 the fire and the bell as the camera pulls back over the Temple;
       // 2 the dawn breaks with the gold bursts all together; 3 the stars of every station
-      X.shot(F.eye, F.aim, 3.4);
-      X.line('"שלום, הכל שלום"', 0); try { X.play('bell'); } catch (e) { /* */ }
-      await beat(X, 3400);
+      // rule 67 r2 (Gemini: Journey / Monument Valley — ONE calm moment, ~4 s, then straight to the stars): the camera pulls back over the
+      // Temple with the bell, and in the same breath the dawn breaks and the gold bursts rise; then the stars of every station
+      X.shot(F.eye, F.aim, 3.6);
+      X.line('"שלום, הכל שלום" · עלה ברקאי', 0); try { X.play('bell'); } catch (e) { /* */ }
+      await beat(X, 1200);
       NT.off = true; try { ENV.setTime && ENV.setTime('dawn'); } catch (e) { /* */ }
-      X.line('עלה ברקאי: השמיים מאירים במזרח', 0);
       for (let w = 0; w < 2; w++) {
         for (let i = 0; i < 4; i++) { const x = -150 + (i + w * 0.5) * 40, z = (i % 2 ? -1 : 1) * 30, y = 70 + ((i + w) % 3) * 10; try { X.sparks(x, y, z, 40); X.sparks(x, y + 2, z, 20); } catch (e) { /* */ } }
         try { X.play(w ? 'starPop' : 'pop'); X.haptic && X.haptic(30); } catch (e) { /* */ }
-        await beat(X, 700);
+        await beat(X, 900);
       }
-      await beat(X, 600);
+      await beat(X, 500);
       const all = s ? s.seq.map((k) => res[k] ? res[k].stars | 0 : 0) : [];
       const stars = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length) : 3;
       try { await X.perfectScreen(s ? s.seq.map((k) => `${ICONS[k]} ${'★'.repeat((res[k] && res[k].stars) | 0)}`).join('  ') : '', stars >= 3 ? 'משמרת מושלמת!' : 'המשמרת הושלמה'); } catch (e) { /* */ }

@@ -55,7 +55,7 @@ const lerpPath = (pts, u) => { const n = pts.length - 1, f = Math.min(n - 1e-6, 
 export async function helperLive(X, M, h, wait) {
   const g0 = initWorld(X), T = X.THREE, g = new T.Group(); g.name = 'h157-helper'; g0.add(g);
   const k = helperKohen(T); g.add(k);
-  const SECS = 2.6, N = 26;
+  const SECS = 1.4, N = 18;   // (rule 67 r2, Gemini: Pikmin / Cult of the Lamb — a quick clear result, ~1.4 s, not every log in its own beat)
   try {
     if (h === 'deshen') {
       const D = SB.deshen, path = [[D.heap.x, TOP, D.heap.z], [D.heap.x - 2, TOP, 10], [D.heap.x - 2, FL, 40], [D.place.x, FL, D.place.z]];
@@ -80,11 +80,11 @@ export async function helperLive(X, M, h, wait) {
         if (L === 0) { m.rotation.z = Math.PI / 2; m.position.set(P.x, TOP + 0.26, P.z + (x - MAR.BED / 2) * U); } else { m.rotation.x = Math.PI / 2; m.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.74, P.z); }
         g.add(m); logs.push(m); k.position.z = P.z + (x - MAR.BED / 2) * U + 1.4;
         try { X.play('thud'); X.dust(m.position.x, m.position.y, m.position.z, 4, 0.6); } catch (e) { /* */ }
-        await wait(SECS * 1000 / (lay.length + 2));
+        await wait(SECS * 1000 / (lay.length + 3));
       }
       for (const m of logs) m.material.emissiveIntensity = 0.35;
       try { X.play('light'); X.sparks(P.x, TOP + 1.5, P.z, 24); } catch (e) { /* */ }
-      await wait(SECS * 1000 / (lay.length + 2) * 2);
+      await wait(SECS * 1000 / (lay.length + 3) * 2);
     }
   } finally { g0.remove(g); }
 }

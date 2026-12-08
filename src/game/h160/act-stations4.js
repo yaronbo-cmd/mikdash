@@ -1,0 +1,308 @@
+/* ── build 160 ── h160/act-stations4.js — the five new stations of rank 4 in the world (rules: m-shaar, m-zahav, m-nerot, m-machta,
+ * m-magrefa). Each is kit160's skeleton with its own props, camera and two thumbs:
+ *  · 10 השער הגדול (the great gate, BOOK.sB4.shaar): A one straight key, one turn; B–C LEFT pushes the arm down (depth), RIGHT turns;
+ *    THREE CHANNELS each enough alone: the GOLD BAR in the keyhole (it fills with the depth, its mark glows on the pin), the BUZZ (denser,
+ *    then a stop), the TONE (rising, then a click). Then the bar: one long drag. Then the leaves: each thumb pushes its leaf (drag up =
+ *    strength); C the two must meet the wall together → ONE VOICE (the camera to Jericho).
+ *  · 11 מזבח הזהב: the scoop button (2–3 scoops into the tani), then the top as a grid: one finger sweeps, the ash gathers BEFORE it;
+ *    slow keeps it, fast flies to the floor; lift over the tani (east rim) = in; LEFT toggles wide / narrow (C: also which side the body
+ *    shields from the wind). Grit shows: tap it away first.
+ *  · 12 הנרות: B–C the plan (tap a lamp, then now / after the ketoret / from the outer altar); three continuous passes over the five
+ *    lamps — the finger stays on a lamp until it rings; the oil: leave a lamp at its line; C the two others after the ketoret.
+ *  · 17 המחתה: LEFT pushes the outer coals aside, RIGHT scoops (4); the pour: RIGHT drag up tilts, LEFT moves the gold pan under the
+ *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
+ *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
+ *    together. */
+import { makeShaar, SH } from './m-shaar.js';
+import { makeZahav, ZH, surfaceOf } from './m-zahav.js';
+import { makeNerot, NR, markOf } from './m-nerot.js';
+import { makeMachta, MC } from './m-machta.js';
+import { makeMagrefa, MG } from './m-magrefa.js';
+import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn, inRect } from './kit160.js';
+
+const SR = S4.shaar, ZA = S4.zahav, NE = S4.nerot, MA = S4.machta, MF = S4.magrefa, HF = S4.hfloor;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ───────── 10 השער הגדול ───────── */
+export const SHAAR_ACT = stationAct({
+  k: 'shaar', walk: 'השער הגדול · עם שני המפתחות מבית המוקד',
+  stand: SR.stand, quiet: { x0: -120, x1: -80, z0: -20, z1: 20 }, fire: 0.15,
+  model: (lv, n) => makeShaar({ lv, n }),
+  place: () => ({ x: SR.gate.x, y: HF + 4, z: 0 }),
+  cam: (A, D) => (D.phase === 'gate' || D.phase === 'end' ? SR.cam.gate : SR.cam.key),
+  build(A, D, S, X) {
+    const T = X.THREE, gold = A.mat('#C9A23A', { metalness: 0.5, roughness: 0.5 });
+    S.piv = [-1, 1].map((sd) => { const g = new T.Group(); g.position.set(SR.gate.x, HF, sd * SR.gate.w / 2); A.G.add(g); A.box(0.4, SR.gate.h, SR.gate.w / 2, gold, 0, SR.gate.h / 2, -sd * SR.gate.w / 4, g); return g; });
+    S.k = kohenMesh(A); S.k.position.set(SR.gate.x - 4, HF, -1.5); S.k.rotation.y = Math.PI / 2;
+    S.nb = 0; S.tone = 0;
+  },
+  frame(dt, A, D, S, X) {
+    D.time(dt);
+    for (let i = 0; i < 2; i++) { const v = D.leaves[i].v; S['cr' + i] = (S['cr' + i] || 0) - dt; if (v > 0.05 && S['cr' + i] <= 0) { A.snd('creak'); S['cr' + i] = Math.max(0.18, 0.9 - v * 0.6); } }   // (each hinge creaks faster as its leaf runs: two creaks in one beat = one voice)
+    S.piv.forEach((g, i) => { g.rotation.y = (i ? -1 : 1) * D.leaves[i].a * 1.35; });
+    for (let i = 0; i < 2; i++) { const f = A.has('leaf' + i); if (f) D.push(i, clamp((f.y0 - f.y) / 160, 0, 1), dt); }
+    if (D.phase === 'key' && D.lv > 1 && A.has('arm')) {
+      const nr = D.near(); S.nb -= dt; S.tone -= dt;
+      if (nr > 0 && S.nb <= 0) { if (!D.on()) A.buzz(8 + 12 * nr); S.nb = 0.45 - 0.37 * nr; }   // (the buzz: denser, then it stops ON the pin)
+      if (nr > 0 && S.tone <= 0) { A.snd(D.on() ? 'chime' : 'ui'); S.tone = D.on() ? 0.6 : 0.5 - 0.35 * nr; }   // (the tone: faster, a click on it)
+    }
+  },
+  claim(f, A, D, S) {
+    if (D.phase === 'key') { if (D.lv === 1) { if (hitBtn(f, S.turn)) { D.turnSimple(); A.snd('chime'); } return null; } if (hitBtn(f, S.turn)) { const r = D.turn(); A.snd(r === 'click' ? 'starPop' : 'thud'); if (r === 'stuck') { A.buzz(60); A.pop(A.W / 2, 220, 'המפתח נתקע: משכו מעט אחורה', '#FFC0A0'); } return null; } if (f.x < A.W / 2) { f.data = { d0: D.depth }; return 'arm'; } return null; }
+    if (D.phase === 'bar') { f.data = { x: f.x }; return 'bar'; }
+    if (D.phase === 'gate') return f.x < A.W / 2 ? 'leaf1' : 'leaf0';
+    return null;
+  },
+  move(f, A, D) {
+    if (f.role === 'arm') D.reach(f.data.d0 + (f.y - f.y0) / 260);
+    if (f.role === 'bar') { const d = Math.abs(f.x - f.data.x) / 420; f.data.x = f.x; const was = D.bar; D.slide(d); if (Math.floor(was * 6) !== Math.floor(D.bar * 6)) A.snd('ui'); }
+  },
+  on: {
+    click(e, A, D, S, X) { A.buzz(25); try { X.sparks(SR.gate.x, HF + 3.4, -0.6, 8); } catch (er) { /* */ } },
+    freed(e, A) { A.snd('pop'); },
+    gate(e, A) { A.snd('creak'); A.pop(A.W / 2, 200, 'הבריח הוסט. עכשיו הדלתות: כל אגודל דלת'); },
+    wall(e, A) { A.snd(e.slam ? 'crack' : 'thud'); if (e.slam) { A.buzz(80); A.pop(A.W / 2, 220, 'חזק מדי: הדלת נטרקה בקיר', '#FFC0A0'); } },
+    voice(e, A, D, S, X) {
+      A.snd('fanfare'); A.buzz([30, 40, 60]);
+      if (e.one) { try { X.shot(SR.cam.jericho.eye, SR.cam.jericho.aim, 1.4); X.line('קול אחד: מיריחו היו שומעין קול שער הגדול שנפתח (תמיד ג, ח)', 2600); } catch (er) { /* */ } }
+      else A.pop(A.W / 2, 200, D.lv === 3 ? 'שני קולות קטנים: הדלתות לא נפגשו יחד' : 'השער פתוח. השוחט שמע ושוחט');
+    },
+  },
+  endMs: (D) => (D.one ? 3600 : 1800),
+  snapAt: ['click', 'gate'],
+  hint(D) {
+    if (D.phase === 'key') return D.lv === 1 ? 'המפתח הפותח כיוון: הקישו "סובבו"' : `שמאל: גררו למטה, היד יורדת עד אמת השחי. פס הזהב, הרטט והצליל אומרים מתי אתם על הפין (${D.pin + 1} מתוך ${D.pins.length}). ימין: "סובבו"`;
+    if (D.phase === 'bar') return 'גררו ארוך לצד: הנגר זז';
+    if (D.phase === 'gate') return D.lv === 3 ? 'כל אגודל דוחף דלת (גרירה למעלה = כוח). שיגיעו לקיר יחד: קול אחד' : 'כל אגודל דוחף דלת: גרירה למעלה = כוח. לא חזק מדי';
+    return '';
+  },
+  draw(A, D, S) {
+    const R = A.right(), L = A.left();
+    if (D.phase === 'key') {
+      S.turn = bigBtn(A, R.x, R.y, '🗝', 'סובבו', D.lv === 1 || D.on() || !D.stuck);
+      if (D.lv > 1) {
+        const x = A.W / 2 - 30, y = 150, h = Math.min(300, A.H - 240), nr = D.near();
+        A.rr(x, y, 60, h, 24, 'rgba(10,8,4,.9)', '#8A6A3A', 3);   // (the keyhole, dark)
+        A.rr(x + 22, y + 10, 16, (h - 20) * D.depth, 8, `rgba(255,${180 + 60 * nr | 0},60,${0.35 + 0.65 * nr})`);   // (channel 1: the gold bar)
+        if (D.on()) A.disc(x + 30, y + 10 + (h - 20) * D.depth, 16, 'rgba(255,230,120,.9)', '#FFF6C0', 3);
+        if (D.lit && D.target() != null) A.seg({ x: x + 6, y: y + 10 + (h - 20) * D.target() }, { x: x + 54, y: y + 10 + (h - 20) * D.target() }, '#FFE9A0', 4);   // (the lit pin, first visit)
+        D.pins.forEach((p, i) => { if (i < D.pin) A.text('✓', x + 78, y + 10 + (h - 20) * p, { px: 18, c: '#9FD08A' }); });
+        A.text('אמת השחי', x + 30, y + h + 16, { px: 12 });
+        A.button(L.x, L.y, 44, '💪', { label: 'יד', line: A.has('arm') ? '#FFD24A' : null });
+      }
+    }
+    if (D.phase === 'bar') { const w = 360, x = A.W / 2 - w / 2, y = A.H / 2; A.rr(x, y - 18, w, 36, 18, 'rgba(60,40,20,.85)', '#E9C46A', 3); A.rr(x + 4, y - 14, (w - 8) * D.bar, 28, 14, '#C9A23A'); A.text('⟵ הנגר ⟶', A.W / 2, y + 40, { px: 16 }); }
+    if (D.phase === 'gate') {
+      // the gate seen from above, as it moves (rule 67 r1: no meters; the leaves' own swing, the hinges' creak and the meeting at the wall)
+      const cx = A.W / 2, cy = A.H - 120, half = 110;
+      A.seg({ x: cx - half - 40, y: cy }, { x: cx - half, y: cy }, '#8A7A60', 10); A.seg({ x: cx + half, y: cy }, { x: cx + half + 40, y: cy }, '#8A7A60', 10);
+      [0, 1].forEach((i) => { const sd = i ? -1 : 1, hx = cx + sd * half, ang = D.leaves[i].a * Math.PI / 2, ex = hx - sd * half * Math.cos(ang), ey = cy - half * Math.sin(ang); A.seg({ x: hx, y: cy }, { x: ex, y: ey }, D.leaves[i].at != null ? '#FFE27A' : '#C9A23A', 9); });
+      [R, L].forEach((p, i) => { const f = A.has('leaf' + i), Lf = D.leaves[i]; A.button(p.x, p.y, 46, Lf.at != null ? '✓' : '🚪', { label: Lf.at != null ? 'בקיר' : D.resting(i) ? 'דחפו שוב' : 'דחפו', line: f ? '#FFD24A' : null }); });
+    }
+  },
+});
+
+/* ───────── 11 מזבח הזהב ───────── */
+const ZCELL = (A) => Math.min(44, (A.H - 250) / ZH.N);
+const zOrg = (A) => { const c = ZCELL(A); return { x: A.W / 2 - c * ZH.N / 2, y: 150, c }; };
+const zCellAt = (A, f) => { const o = zOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return x >= 0 && y >= 0 && x < ZH.N && y < ZH.N ? { x, y } : null; };
+export const ZAHAV_ACT = stationAct({
+  k: 'zahav', walk: 'מזבח הזהב · בהיכל, עם הטני',
+  stand: ZA.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
+  model: (lv, n) => makeZahav({ lv, n }),
+  place: () => ({ x: ZA.x, y: ZA.y + 0.5, z: ZA.z }),
+  cam: () => ZA.cam,
+  build(A, D, S) { S.alt = A.box(1, 0.06, 1, A.mat('#8A8070'), ZA.x, ZA.y + 0.04, ZA.z); S.k = kohenMesh(A); S.k.position.set(ZA.stand.x, HF, ZA.stand.z); S.k.rotation.y = -2.3; S.tani = A.cyl(0.3, 0.3, A.mat('#C9A23A', { metalness: 0.5 })); S.tani.position.set(ZA.x + 0.8, ZA.y + 0.15, ZA.z); },
+  frame(dt, A, D, S) { D.time(dt); const q = D.left() / D.total0; S.alt.material.color.setRGB(0.54 + 0.4 * (1 - q), 0.5 + 0.3 * (1 - q), 0.44 - 0.2 * (1 - q)); },
+  claim(f, A, D, S) {
+    if (D.phase === 'scoop') { if (hitBtn(f, S.sc)) { D.scoop(); A.snd('thud'); } return null; }
+    if (D.phase !== 'sweep') return null;
+    if (hitBtn(f, S.wd)) { D.setWide(!D.wide); A.snd('ui'); return null; }
+    if (hitBtn(f, S.shN)) { D.setShield('n'); A.snd('ui'); return null; }
+    if (hitBtn(f, S.shS)) { D.setShield('s'); A.snd('ui'); return null; }
+    const c = zCellAt(A, f); if (!c) return null;
+    const i = c.y * ZH.N + c.x; if (D.grits.includes(i)) { D.tapGrit(i); A.snd('pop'); return null; }
+    f.data = { c, t: A.t }; D.pass(c.x, c.y, 0); return 'sweep';
+  },
+  move(f, A, D) { if (f.role !== 'sweep') return; const c = zCellAt(A, f); if (!c || (c.x === f.data.c.x && c.y === f.data.c.y)) return; const dt = Math.max(0.016, A.t - f.data.t), v = Math.hypot(c.x - f.data.c.x, c.y - f.data.c.y) / dt; f.data = { c, t: A.t }; D.pass(c.x, c.y, v); },
+  up(f, A, D) { if (f.role === 'sweep') { const r = D.lift(); if (r === 'tani') A.snd('pop'); } },
+  on: {
+    fly(e, A) { A.pop(A.W / 2, 164, 'מהר מדי: האפר עף לרצפה', '#FFC0A0'); A.buzz(15); },
+    wind(e, A) { A.pop(A.W / 2, 164, 'הרוח מהשער לקחה את האפר', '#FFC0A0'); },
+    scratch(e, A) { A.snd('crack'); A.buzz(40); A.pop(A.W / 2, 164, 'גרגר גס: שריטה בזהב', '#FFC0A0'); },
+    spill(e, A) { A.pop(A.W / 2, 164, 'הטני מלא מדי: נשפך', '#FFC0A0'); },
+    ding(e, A, D, S, X) { A.snd('starPop'); try { X.sparks(ZA.x, ZA.y + 0.4, ZA.z, 12); } catch (er) { /* */ } A.pop(A.W / 2, 164, { open: 'האמצע נקי', pina: 'השוליים נקיים', keren: 'הקרנות נקיות' }[e.s] || ''); },
+    sweep(e, A) { A.snd('chime'); },
+  },
+  snapAt: ['sweep', 'ding'],
+  hint(D) { if (D.phase === 'scoop') return 'הקישו "חופנים": האפר לטני'; const w = D.wind(); return `גררו לאט: האפר נאסף לפני האצבע. שחררו על הטני (מימין). ${D.lv >= 2 ? 'רחב חצי כוח בקרנות. ' : ''}${w ? `הרוח מ${w === 'n' ? 'צפון' : 'דרום'}: עמדו בצד הזה` : ''}`; },
+  draw(A, D, S) {
+    const R = A.right(), L = A.left();
+    if (D.phase === 'scoop') { S.sc = bigBtn(A, R.x, R.y, '🤲', `חופנים ${D.scoops + 1}`); return; }
+    const o = zOrg(A), N = ZH.N, w = D.wind();
+    A.rr(o.x - 8, o.y - 8, o.c * N + 16, o.c * N + 16, 10, '#5A4A20', '#E9C46A', 3);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x, a = clamp(D.ash[i] * 3, 0, 1), s = surfaceOf(x, y, D.lv);   // (a thin layer already greys the gold: the clean gold is earned)
+      A.rr(o.x + x * o.c, o.y + y * o.c, o.c + 0.6, o.c + 0.6, 0, `rgb(${(232 - 130 * a) | 0},${(186 - 100 * a) | 0},${(70 + 10 * a) | 0})`, null);   // (rule 67 r1: one surface, no grid lines)
+      if (D.tough[i] > 1 && a > 0.2) A.disc(o.x + x * o.c + o.c / 2, o.y + y * o.c + o.c / 2, o.c * 0.3, 'rgba(70,60,50,.45)');
+      if (s === 'keren' && x % 2 === 0 && y % 2 === 0) A.rr(o.x + x * o.c + 3, o.y + y * o.c + 3, o.c * 2 - 6, o.c * 2 - 6, o.c * 0.6, null, 'rgba(255,240,180,.35)', 2);
+    }
+    for (const i of D.lastSpots()) A.disc(o.x + (i % N + 0.5) * o.c, o.y + (Math.floor(i / N) + 0.5) * o.c, o.c * 0.28 + 2 * Math.sin(A.t * 8), null, '#FFF6C0', 2);
+    for (const i of D.grits) A.text('◆', o.x + (i % N + 0.5) * o.c, o.y + (Math.floor(i / N) + 0.5) * o.c, { px: 16, c: '#1A1410' });
+    for (const p of D.piles) A.disc(o.x + (p.i % N + 0.5) * o.c, o.y + (Math.floor(p.i / N) + 0.5) * o.c, 6 + 6 * Math.min(2, p.q), '#6A6058', null);
+    if (D.at != null && D.carry > 0) A.disc(o.x + (D.at % N + 0.5) * o.c, o.y + (Math.floor(D.at / N) + 0.5) * o.c - 4, 6 + 6 * Math.min(2, D.carry), '#7A7068', '#3A3020', 2);
+    A.rr(o.x + N * o.c + 14, o.y + 2 * o.c, 30, (N - 4) * o.c, 12, 'rgba(201,162,58,.5)', '#FFD24A', 3); A.text('טני', o.x + N * o.c + 29, o.y + 2 * o.c - 12, { px: 13 });
+    A.rr(o.x + N * o.c + 18, o.y + (N - 2) * o.c - 4 - (N - 4) * o.c * Math.min(1, D.tani / (ZH.CAP * 2)), 22, (N - 4) * o.c * Math.min(1, D.tani / (ZH.CAP * 2)), 8, '#7A7068');
+    S.wd = bigBtn(A, L.x, L.y, D.wide ? '▭' : '│', D.wide ? 'רחב' : 'צר', false, 38);
+    if (D.lv === 3) { S.shN = bigBtn(A, L.x, L.y - 110, '⬆', 'צפון', w === 'n' && D.shield !== 'n', 30); S.shS = bigBtn(A, L.x + 80, L.y - 50, '⬇', 'דרום', w === 's' && D.shield !== 's', 30); if (w) A.text(w === 'n' ? '🌬 ⬇' : '🌬 ⬆', o.x - 40, o.y + (w === 'n' ? o.c : o.c * (N - 1)), { px: 20 }); }
+    A.text('קרנות ' + (D.rang.includes('keren') ? '✓' : '') + '  שוליים ' + (D.rang.includes('pina') ? '✓' : '') + '  אמצע ' + (D.rang.includes('open') ? '✓' : ''), A.W / 2, A.H - 30, { px: 14 });
+  },
+});
+
+/* ───────── 12 הנרות ───────── */
+const lampX = (A, i) => A.W / 2 + (3 - i) * Math.min(96, (A.W - 120) / 7);   // (index 0 = the eastern lamp, on the right of the screen; RTL)
+const LY = (A) => A.H / 2 + 10;
+const lampAt = (A, f) => { for (let i = 0; i < 7; i++) if (Math.abs(f.x - lampX(A, i)) < 40 && Math.abs(f.y - LY(A)) < 70) return i; return -1; };
+export const NEROT_ACT = stationAct({
+  k: 'nerot', walk: 'הטבת הנרות · על האבן שלפני המנורה',
+  stand: NE.stand, quiet: { x0: -132, x1: -115, z0: 0, z1: 12 }, fire: 0.1,
+  model: (lv, n) => makeNerot({ lv, n }),
+  place: () => ({ x: NE.x, y: NE.top, z: NE.z }),
+  cam: () => NE.cam,
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - 0.6); S.k.rotation.y = Math.PI; S.cur = -1; },
+  frame(dt, A, D, S) {
+    const f = A.has('pass'); if (!f) return;
+    const i = lampAt(A, f); if (i !== S.cur) { if (S.cur >= 0) { const r = D.leave(S.cur); if (r === 'ok') A.snd('chime'); if (r === 'over') A.snd('thud'); } S.cur = i; }
+    if (i >= 0) { const r = D.over(i, dt, Math.abs(f.x - lampX(A, i)) / 40); if (r === 'ring') { A.snd('starPop'); A.buzz(12); } }
+  },
+  claim(f, A, D, S) {
+    if (D.phase === 'plan') { for (const b of S.mk || []) if (hitBtn(f, b)) { if (S.sel >= 0) { const r = D.mark(S.sel, b.m); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') A.pop(A.W / 2, 164, b.m === 'altar' ? 'הנר הזה דולק' : markOf(D.lamps, S.sel) === 'altar' ? 'הנר כבה: מדליקים אותו ממזבח העולה' : 'לא זה', '#FFC0A0'); S.sel = -1; } return null; } const i = lampAt(A, f); if (i >= 0 && D.marks[i] == null) { S.sel = i; A.snd('ui'); } return null; }
+    S.cur = -1; return 'pass';
+  },
+  up(f, A, D, S) { if (f.role === 'pass') { D.lift(); S.cur = -1; } },
+  on: {
+    pass(e, A) { A.pop(A.W / 2, 164, { clean: 'מעבר 1: מנקים', wick: 'מעבר 2: פתילה חדשה', oil: 'מעבר 3: שמן עד הקו' }[e.p] || ''); A.snd('chime'); },
+    spill(e, A) { A.pop(A.W / 2, 164, 'נשפך על הזהב', '#FFC0A0'); A.buzz(30); },
+    golden(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(NE.x, NE.top + 0.3, NE.z, 30); } catch (er) { /* */ } A.pop(A.W / 2, 164, 'מזיגת זהב: חמשה בלי להרים!', '#FFE9A0'); },
+    ketoret(e, A) { A.pop(A.W / 2, 164, 'אחרי הקטורת: שני הנרות האחרים. השמן קר, הוא זורם לאט'); },
+    crooked(e, A) { A.pop(A.W / 2, 164, 'הפתילה עקומה: עברו במרכז', '#FFC0A0'); },
+    passDone(e, A, D, S, X) { try { X.sparks(NE.x, NE.top, NE.z, 10); } catch (er) { /* */ } },
+  },
+  snapAt: ['passDone'],
+  hint(D, S) { if (D.phase === 'plan') return S.sel >= 0 ? 'מה עושים בנר הזה?' : 'הקישו על כל נר וקבעו: עכשיו, אחרי הקטורת, או ממזבח העולה'; const p = D.pass(); return { clean: 'גררו אצבע אחת לאורך חמשת הנרות: השהו על כל נר עד שהוא מצלצל', wick: 'הפתילות: מעבר אחד דרך מרכז כל נר (סטייה = פתילה עקומה)', oil: 'השמן: עזבו כל נר כשהוא בקו' }[p] || ''; },
+  draw(A, D, S) {
+    const y = LY(A);
+    A.seg({ x: lampX(A, 6) - 30, y: y + 50 }, { x: lampX(A, 0) + 30, y: y + 50 }, '#C9A23A', 8);
+    for (let i = 0; i < 7; i++) {
+      const L = D.lamps[i], x = lampX(A, i), act = D.phase === 'plan' ? true : D.phase === 'late' ? D.late.includes(i) : NR.FIVE.includes(i);
+      A.rr(x - 26, y - 10, 52, 60, 14, act ? 'rgba(201,162,58,.95)' : 'rgba(201,162,58,.45)', S.sel === i ? '#FFF' : '#8A6A2A', 3);
+      if (!L.clean && act && D.phase !== 'plan') A.disc(x, y + 6, 12, '#4A4038');
+      if (L.wick) A.seg({ x, y: y + 10 }, { x: x + (L.crooked ? 9 : 0), y: y - 10 }, '#FFF6E0', 4);
+      const oy = y + 44 - 50 * Math.min(1.3, L.oil) / 1.3; A.rr(x - 20, oy, 40, y + 46 - oy, 6, L.oilDone ? '#E9C46A' : '#C8A43A');
+      if (D.phase === 'oil' || D.phase === 'late') { const ly = y + 44 - 50 * NR.LINE / 1.3; A.seg({ x: x - 24, y: ly }, { x: x + 24, y: ly }, 'rgba(255,255,255,.8)', 2); }
+      if ((L.lit && (D.phase === 'plan' || !act)) || L.oilDone) A.text('🔥', x, y - 30 + 2 * Math.sin(A.t * 9 + i), { px: 22, stroke: false });
+      if (D.marks[i]) A.text({ now: 'להטיב', later: 'להניח', altar: 'להדליק' }[D.marks[i]], x, y + 78, { px: 12 });
+      if (i === 1) A.text('מערבי', x, y + 96, { px: 11, c: '#CFE0FF' });
+    }
+    if (D.phase === 'plan') S.mk = [['now', '✋', 'להטיב עכשיו'], ['later', '⏳', 'להניח, אחרי הקטורת'], ['altar', '🔥', 'להדליק ממזבח העולה']].map(([m, ic, lb], j) => ({ ...bigBtn(A, A.W / 2 + (j - 1) * 130, A.H - 70, ic, lb, S.sel >= 0, 36), m }));
+  },
+});
+
+/* ───────── 17 המחתה ───────── */
+const mcOrg = (A) => { const c = Math.min(60, (A.W - 200) / (MC.GW + 1)); return { x: A.W / 2 - c * (MC.GW + 1) / 2, y: 130, c }; };
+const coalAt = (A, D, f) => { const o = mcOrg(A); return D.coals.findIndex((q) => !q.in && Math.hypot(f.x - (A.W - (o.x + (q.x + 0.5) * o.c)), f.y - (o.y + (q.y + 0.5) * o.c)) < o.c * 0.5); };
+export const MACHTA_ACT = stationAct({
+  k: 'machta', walk: 'המחתה · מראש המזבח לרגלי הכבש',
+  stand: MA.stand, quiet: { x0: -60, x1: -30, z0: 0, z1: 25 },
+  model: (lv, n) => makeMachta({ lv, n }),
+  place: () => ({ x: MA.pour.x, y: FL + 1.5, z: MA.pour.z }),
+  cam: () => MA.cam,
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MA.pour.x + 1.4, FL, MA.pour.z + 1.2); S.k.rotation.y = -2.4; S.sil = A.cyl(0.45, 0.12, A.mat('#C8CCD2', { metalness: 0.6 })); S.sil.position.set(MA.pour.x, FL + 1.6, MA.pour.z); S.gold = A.cyl(0.4, 0.12, A.mat('#C9A23A', { metalness: 0.6 })); S.gold.position.set(MA.pour.x - 0.3, FL + 1.0, MA.pour.z); },
+  frame(dt, A, D, S) {
+    const f = A.has('tilt'); if (f) { const r = D.pour(clamp((f.y0 - f.y) / 180, 0, 1), dt); if (r === 'spill' && (S.sp = (S.sp || 0) - dt) <= 0) { A.buzz(10); S.sp = 0.2; } }
+    S.sil.rotation.z = f ? clamp((f.y0 - f.y) / 180, 0, 1) * 1.1 : 0; S.gold.position.z = MA.pour.z + D.aim * 0.6;
+  },
+  claim(f, A, D, S) {
+    if (D.phase === 'take') { if (hitBtn(f, S.as)) { D.pushAside(); A.snd('ui'); } else if (hitBtn(f, S.sc)) { const r = D.scoop(); A.snd(r === 'inner' ? 'pop' : 'thud'); if (r === 'outer') A.pop(A.W / 2, 160, 'גחלים כבויות מבחוץ: קודם הזיזו אותן', '#FFC0A0'); } return null; }
+    if (D.phase === 'pour') return f.x < A.W / 2 ? 'aim' : 'tilt';
+    if (D.phase === 'sweep') { const i = coalAt(A, D, f); if (i < 0) return null; f.data = { i }; return 'coal'; }
+    if (D.phase === 'psachter') return 'cover';
+    return null;
+  },
+  move(f, A, D) { if (f.role === 'aim') D.setAim((f.x - A.left().x) / 120); },
+  up(f, A, D) {
+    if (f.role === 'coal') { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 16) { if (D.tap(f.data.i)) A.snd('pop'); return; } const r = Math.abs(dx) > Math.abs(dy) ? D.push(f.data.i, -Math.sign(dx), 0) : D.push(f.data.i, 0, Math.sign(dy)); if (r === 'stuck') A.pop(A.W / 2, 164, 'הגחלת תקועה בחריץ: הקישו עליה', '#FFC0A0'); }
+    if (f.role === 'cover') { const o = mcOrg(A); D.psachter((A.W - f.x - o.x) / o.c - 0.5, (f.y - o.y) / o.c - 0.5); }
+  },
+  on: { pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
+  snapAt: ['sweep'],
+  hint(D) { return { take: 'שמאל: הילך והילך, מזיזים את החיצוניות. ימין: חותים פעם אחת מהגחלים הפנימיות, הזוהרות', pour: 'ימין: גררו למעלה = הטיה. שמאל: הזיזו את מחתת הזהב מתחת לזרם', sweep: 'החליקו כל גחלת לאמה (משמאל). גחלת בחריץ: הקישו קודם', psachter: 'גררו את הפסכתר מעל כל הגחלים ושחררו פעם אחת' }[D.phase] || ''; },
+  draw(A, D, S) {
+    const R = A.right(), L = A.left();
+    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); return; }
+    if (D.phase === 'pour') {
+      const cx = A.W / 2, cy = A.H / 2 - 20, f = A.has('tilt'), t = f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, sx = cx + D.drift * 140, gx = cx + D.aim * 140;
+      A.rr(cx - 80, cy - 90, 160, 28, 12, '#C8CCD2', '#8A8E94', 3); A.text(`כסף ${D.silver.toFixed(1)} קב`, cx, cy - 76, { px: 13, c: '#222', stroke: false });
+      if (t > 0.05 && D.silver > 0) for (let k = 0; k < 6; k++) A.disc(sx + Math.sin(A.t * 20 + k) * 4, cy - 50 + k * 16, 5, k % 2 ? '#FF7A2A' : '#FFB040');
+      A.rr(gx - 70, cy + 60, 140, 30, 12, '#C9A23A', '#FFE9A0', 3); A.text(`זהב ${D.gold.toFixed(1)}/3`, gx, cy + 75, { px: 13, c: '#3A2A10', stroke: false });
+      A.rr(gx - 140 * MC.CATCH[D.lv - 1], cy + 50, 280 * MC.CATCH[D.lv - 1], 6, 3, 'rgba(255,240,160,.6)');
+      A.button(L.x, L.y, 40, '↔', { label: 'זהב' }); A.button(R.x, R.y, 40, '⤴', { label: 'הטו' });
+      return;
+    }
+    const o = mcOrg(A);
+    for (let y = 0; y < MC.GH; y++) for (let x = 0; x <= MC.GW; x++) { const sx = A.W - (o.x + (x + 1) * o.c), amah = x >= MC.AMAH; A.rr(sx + 1, o.y + y * o.c + 1, o.c - 2, o.c - 2, 6, amah ? 'rgba(80,140,200,.7)' : 'rgba(200,190,170,.55)', null); }
+    A.text('האמה', A.W - (o.x + (MC.AMAH + 0.5) * o.c), o.y - 16, { px: 14, c: '#CFE6FF' });
+    for (const g of D.grooves) if (g.stuck) A.rr(A.W - (o.x + (g.x + 1) * o.c) + 6, o.y + (g.y + 0.5) * o.c - 4, o.c - 12, 8, 4, 'rgba(60,40,20,.8)');
+    D.coals.forEach((q) => { if (q.in) return; A.disc(A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.3, '#FF6A1A', '#FFD24A', 2); });
+    if (D.phase === 'psachter') { const f = A.has('cover'); const p = f || { x: A.W / 2, y: A.H - 90 }; A.disc(p.x, p.y, o.c * MC.COVER, 'rgba(150,150,160,.55)', '#E0E0E8', 3); A.text('פסכתר', p.x, p.y, { px: 14 }); }
+    if (D.phase === 'sweep') A.text(`דחיפות ${D.pushes} · יעד ${D.par}`, A.W / 2, A.H - 30, { px: 14 });
+  },
+});
+// (the sweep grid is drawn mirrored — x grows to the LEFT, toward the amah — so a swipe left pushes a coal toward it)
+
+/* ───────── 18 המגרפה ───────── */
+const STONE = { whole: ['#D8D0C0'], wet: ['#7E98AC'], salt: ['#F2F0E6'], crack: ['#B8AC98'] };
+const mgOrg = (A) => { const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
+/** the stone's own look (rule 67 r1, Gemini: no names): wet = a sky streak, salt = white crystals, cracked = a dark crack, whole = smooth */
+function stoneLook(A, s, p, c) {
+  if (s === 'wet') { A.seg({ x: p.x - c * 0.3, y: p.y - c * 0.2 }, { x: p.x + c * 0.15, y: p.y - c * 0.32 }, 'rgba(220,240,255,.85)', 4); A.seg({ x: p.x - c * 0.1, y: p.y + c * 0.12 }, { x: p.x + c * 0.28, y: p.y }, 'rgba(220,240,255,.5)', 3); }
+  if (s === 'salt') for (let k = 0; k < 7; k++) A.disc(p.x + Math.cos(k * 2.4) * c * 0.3, p.y + Math.sin(k * 1.7) * c * 0.3, 2.5, '#FFFFFF', 'rgba(160,150,130,.6)', 1);
+  if (s === 'crack') { A.seg({ x: p.x - c * 0.38, y: p.y - c * 0.1 }, { x: p.x - c * 0.05, y: p.y + c * 0.08 }, '#3A3020', 3); A.seg({ x: p.x - c * 0.05, y: p.y + c * 0.08 }, { x: p.x + c * 0.36, y: p.y - c * 0.16 }, '#3A3020', 3); }
+}
+const mgXY = (A, i) => { const o = mgOrg(A); return { x: o.x + (i % MG.COLS + 0.5) * o.c, y: o.y + (MG.ROWS - 1 - Math.floor(i / MG.COLS) + 0.5) * o.c }; };
+export const MAGREFA_ACT = stationAct({
+  k: 'magrefa', walk: 'המגרפה · בין האולם ולמזבח',
+  stand: MF.stand, quiet: { x0: -80, x1: -50, z0: -12, z1: 12 },
+  model: (lv, n) => makeMagrefa({ lv, n }),
+  place: () => ({ x: -66, y: FL + 1, z: 0 }),
+  cam: () => MF.cam,
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MF.from.x, FL, MF.from.z + 1); S.k.rotation.y = -Math.PI / 2; S.show = null; },
+  frame(dt, A, D, S, X) {
+    if (!S.show) return; S.show.t += dt; const t = S.show.t;
+    if (!S.show.b2 && t > 0.7) { S.show.b2 = 1; A.snd('ui'); A.buzz(10); }
+    if (!S.show.b3 && t > 1.4) { S.show.b3 = 1; A.snd('thud'); A.buzz(30); }
+    if (!S.show.v && t > 1.8) { S.show.v = 1; const loud = D.power; A.snd('fanfare'); A.buzz([40, 30, 60]); try { const h = MF.high, k = 0.45 + 0.55 * loud; X.shot([MF.from.x + (h.eye[0] - MF.from.x) * k, FL + (h.eye[1] - FL) * k, (h.eye[2]) * k], h.aim, 1.2); } catch (e) { /* */ } }
+    if (!S.show.end && t > 4.6) { S.show.end = 1; D.after(); }
+  },
+  claim(f, A, D) { if (D.phase !== 'throw') return null; const R = A.right(); if (Math.hypot(f.x - R.x, f.y - R.y) > 140) return null; return 'pull'; },
+  up(f, A, D, S) { if (f.role !== 'pull') return; const dx = f.x - f.x0, dy = f.y - f.y0, p = clamp(dy / 240, 0, 1); if (p < 0.08) return; D.throw(p, clamp(dx / 160, -1, 1)); S.show = { t: 0 }; A.snd('pop'); },
+  on: {},
+  hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה אחורה (למטה) ושחררו: זריקה אחת בין האולם ולמזבח' : D.lv === 2 ? 'זריקה אחת: נחתו על האבן המוארת. כל אבן מחליקה אחרת' : 'זריקה אחת: עצרו בדיוק על האבן המוארת שליד האולם. קראו את האבנים: ברק = מחליקה, גבישים לבנים = עוצרת, סדק = תופסת') : ''; },
+  draw(A, D, S) {
+    const o = mgOrg(A);
+    A.text('האולם', A.W / 2, o.y - 18, { px: 14 }); A.text('המזבח', A.W / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
+    D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); stoneLook(A, s, p, o.c); });
+    if (D.phase === 'throw') {
+      const R = A.right(), f = A.has('pull');
+      if (f) { const p = clamp((f.y - f.y0) / 240, 0, 1), L = D.landOf(p, clamp((f.x - f.x0) / 160, -1, 1)); const q = mgXY(A, L.r * MG.COLS + L.c); A.rr(q.x - o.c * 1.4, q.y - o.c * 0.9, o.c * 2.8, o.c * 1.8, o.c * 0.9, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.35)', 2); A.seg(R, f, '#FFD24A', 4); }   // (rule 67 r1: a wide zone, not the spot)
+      A.button(R.x, R.y, 44, '⛏', { label: 'משכו ושחררו', line: f ? '#FFD24A' : null });
+    } else if (S.show) {
+      const t = S.show.t, path = D.path; let pos;
+      if (t < 0.7) { const q = mgXY(A, D.land), u = t / 0.7; pos = { x: A.W / 2 + (q.x - A.W / 2) * u, y: A.H - 40 + (q.y - A.H + 40) * u - 120 * Math.sin(u * Math.PI) }; }
+      else { const u = clamp((t - 0.7) / 0.7, 0, 1) * (path.length - 1), a = Math.floor(u), b = Math.min(path.length - 1, a + 1), pa = mgXY(A, path[a]), pb = mgXY(A, path[b]); pos = { x: pa.x + (pb.x - pa.x) * (u - a), y: pa.y + (pb.y - pa.y) * (u - a) }; }
+      A.text('⛏', pos.x, pos.y, { px: 34, stroke: false });
+      if (t > 0.7) A.text('1 נחיתה', 80, 160, { px: 15 }); if (t > 1.0) A.text('2 החלקה', 80, 186, { px: 15 }); if (t > 1.4) A.text('3 עצירה', 80, 212, { px: 15 });
+      if (t > 1.8) { const y0 = A.H - 150; panel(A, A.W / 2 - 260, y0, 520, 116, 'קול המגרפה'); A.text('🏃 הכהנים רצים להשתחוות', A.W / 2, y0 + 44, { px: 16 }); A.text('🎵 הלויים נכנסים לדבר בשיר', A.W / 2, y0 + 68, { px: 16 }); A.text('🚪 ראש המעמד מעמיד את הטמאים בשער המזרח', A.W / 2, y0 + 92, { px: 16 }); }
+    }
+  },
+});

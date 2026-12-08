@@ -1,0 +1,89 @@
+/* ── build 160 ── h160/act-cards4.js — the two cards of rank 4 in the world (rules and sources: m-cards4.js). The law big on top.
+ *  · חטאת יחיד (the altar's sovev, BOOK.sB4.card4): C the animal at the gate — accept / return; the north; THE FOUR HORNS drawn round
+ *    the altar seen from above: per horn DIP (tap the mizrak), STROKE (drag DOWN the horn's edge), WIPE (drag along the mizrak's rim);
+ *    a wrong horn shakes. The rest: south / west yesod. The eating: in the court / at home.
+ *  · יולדת (by Nikanor): the basket's contents → rich / poor (C: a mixed one → return); which first; the birds' blood below / above the
+ *    red line; the mother goes home pure. */
+import { makeChatat, makeYoledet, CT } from './m-cards4.js';
+import { stationAct, S4, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit160.js';
+
+const K4 = S4.card4;
+const HORN_NAME = { se: 'דרומית מזרחית', ne: 'מזרחית צפונית', nw: 'צפונית מערבית', sw: 'מערבית דרומית' };
+/** the altar from above: the four horns' screen points (north up, east right) */
+function horns(A) { const cx = A.W / 2, cy = A.H / 2 + 10, r = Math.min(150, A.H / 2 - 90); return { se: { x: cx + r, y: cy + r }, ne: { x: cx + r, y: cy - r }, nw: { x: cx - r, y: cy - r }, sw: { x: cx - r, y: cy + r }, cx, cy, r }; }
+const MIZ = (A) => ({ x: A.W - 110, y: 150, r: 46 });
+
+/* ───────── חטאת יחיד ───────── */
+export const CHATAT_ACT = stationAct({
+  k: 'chatat', walk: 'כרטיס חטאת · על הסובב, ארבע קרנות',
+  stand: { x: K4.corners.se.x + 2, z: K4.corners.se.z + 3 }, quiet: { x0: -60, x1: -15, z0: -25, z1: 18 },
+  law: 'ארבע מתנות על ארבע קרנות',
+  model: (lv, n) => makeChatat({ lv, n }),
+  place: () => ({ x: -38, y: K4.sovev, z: -3.5 }),
+  cam: (A, D) => (D.phase === 'check' ? K4.cam.gate : K4.cam.sovev),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + 1.5, K4.sovev, K4.corners.se.z + 1.5); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); },
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase !== 'horns') return null;
+    const m = MIZ(A); if (Math.hypot(f.x - m.x, f.y - m.y) < m.r + 14) { if (D.step === 'dip') { D.touch(null, 'dip'); A.snd('pop'); return null; } if (D.step === 'wipe') return 'wipe'; return null; }
+    const H = horns(A); for (const h of CT.HORNS) if (Math.hypot(f.x - H[h].x, f.y - H[h].y) < 60) { f.data = { h }; return 'stroke'; }
+    return null;
+  },
+  up(f, A, D) {
+    if (f.role === 'stroke') { if (f.y - f.y0 < 30) { A.pop(A.W / 2, 140, 'מחטא ויורד: גררו למטה לאורך הקרן'); return; } const r = D.touch(f.data.h, 'stroke'); if (r === 'wrong') { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 140, 'לא הקרן הזו: מתחילים בדרומית מזרחית ומקיפים', '#FFC0A0'); } if (r === 'wait') A.pop(A.W / 2, 140, 'קודם טבלו את האצבע במזרק'); }
+    if (f.role === 'wipe') { if (Math.abs(f.x - f.x0) < 30) { A.pop(A.W / 2, 140, 'קנחו: גררו לאורך שפת המזרק'); return; } D.touch(null, 'wipe'); A.snd('ui'); }
+  },
+  on: {
+    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn]; try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); } catch (er) { /* */ } },
+    returned(e, A) { A.pop(A.W / 2, 140, 'זכר הוחזר. חטאת יחיד: נקבה'); }, wrongAnimal(e, A) { A.pop(A.W / 2, 140, 'זה זכר: חטאת יחיד היא נקבה', '#FFC0A0'); },
+    goodOne(e, A) { A.pop(A.W / 2, 140, 'זו נקבה: היא כשרה', '#FFC0A0'); }, notNorth(e, A) { A.pop(A.W / 2, 140, 'שחיטתה בצפון', '#FFC0A0'); },
+    notSouth(e, A) { A.pop(A.W / 2, 140, 'השיריים על יסוד דרומי', '#FFC0A0'); }, ate(e, A, D, S, X) { A.snd('fanfare'); },
+    outside(e, A) { A.pop(A.W / 2, 140, 'נאכלת לפנים מן הקלעים, לזכרי כהונה', '#FFC0A0'); },
+  },
+  snapAt: ['wipe', 'rest'],
+  hint(D) { if (D.phase === 'horns') return `קרן ${HORN_NAME[D.horn()]}: ${{ dip: 'טבלו (הקישו על המזרק)', stroke: 'מחטא ויורד: גררו למטה על הקרן', wipe: 'קנחו את האצבע בשפת המזרק' }[D.step]}`; return { check: 'מה הביאו? חטאת יחיד: נקבה', north: 'איפה שוחטים?', rest: 'השיריים: לאיזה יסוד?', eat: 'איפה נאכלת?' }[D.phase] || ''; },
+  draw(A, D, S) {
+    const L = A.left(), R = A.right(); S.bt = [];
+    const two = (a, b) => { S.bt = [{ ...bigBtn(A, R.x, R.y, a[0], a[1]), go: a[2] }, { ...bigBtn(A, L.x, L.y, b[0], b[1]), go: b[2] }]; };
+    if (D.phase === 'check') { panel(A, A.W / 2 - 150, 150, 300, 110, 'הובא'); A.text(D.animal.sex === 'male' ? '🐐 שעיר (זכר)' : D.animal.k === 'kisba' ? '🐑 כשבה (נקבה)' : '🐐 שעירה (נקבה)', A.W / 2, 210, { px: 22 }); two(['✔', 'מקבלים', () => D.check(true)], ['↩', 'מחזירים', () => D.check(false)]); }
+    if (D.phase === 'north') two(['⬆', 'צפון', () => D.north('north')], ['⬇', 'דרום', () => D.north('south')]);
+    if (D.phase === 'horns' || D.phase === 'rest' || D.phase === 'eat') {
+      const H = horns(A); A.rr(H.cx - H.r, H.cy - H.r, 2 * H.r, 2 * H.r, 14, 'rgba(180,170,150,.5)', '#E9C46A', 3);
+      A.text('צפון', H.cx, H.cy - H.r - 30, { px: 13 }); A.text('מזרח ⟶', H.cx + H.r + 40, H.cy, { px: 13 });
+      for (const h of CT.HORNS) { const p = H[h], cur = D.phase === 'horns' && D.horn() === h && D.step === 'stroke', did = D.gifts.includes(h); A.disc(p.x, p.y, 34, did ? 'rgba(160,20,30,.85)' : 'rgba(230,220,200,.9)', cur ? '#FFD24A' : '#8A6A3A', cur ? 5 : 3); A.text(String(CT.HORNS.indexOf(h) + 1), p.x, p.y, { px: 16, c: did ? '#FFF' : '#3A2A10', stroke: false }); if (cur) A.seg({ x: p.x + 44, y: p.y - 30 }, { x: p.x + 44, y: p.y + 30 + 8 * Math.sin(A.t * 6) }, '#FFD24A', 4, [6, 6]); }
+      const m = MIZ(A); A.disc(m.x, m.y, m.r, 'rgba(201,162,58,.9)', D.phase === 'horns' && D.step !== 'stroke' ? '#FFD24A' : '#8A6A3A', 4); A.disc(m.x, m.y, m.r - 12, '#7A1020'); A.text(D.step === 'wipe' ? 'קנחו ⟷' : 'מזרק', m.x, m.y + m.r + 16, { px: 13 });
+      const f = A.has('stroke'); if (f) A.disc(f.x, f.y, 10, '#A01020');
+    }
+    if (D.phase === 'rest') two(['⬇', 'יסוד דרומי', () => D.restAt('south')], ['⬅', 'יסוד מערבי', () => D.restAt('west')]);
+    if (D.phase === 'eat') two(['🏛', 'בעזרה', () => D.eatAt('azara')], ['🏠', 'בבית', () => D.eatAt('home')]);
+  },
+});
+
+/* ───────── יולדת ───────── */
+const ITEM = { lamb: '🐑 כבש', tor: '🕊 תור', yona: '🐦 בן יונה' };
+export const YOLEDET_ACT = stationAct({
+  k: 'yoledet', walk: 'כרטיס יולדת · בשער ניקנור',
+  stand: { x: K4.nikanor.x - 3, z: K4.nikanor.z + 4 }, quiet: { x0: -20, x1: 10, z0: -12, z1: 12 },
+  law: 'עשירה: כבש ועוף · ענייה: שני עופות',
+  model: (lv, n) => makeYoledet({ lv, n }),
+  place: () => ({ x: K4.nikanor.x, y: FL + 2, z: K4.nikanor.z }),
+  cam: () => K4.cam.gate,
+  build(A, D, S) { S.m = kohenMesh(A, { robe: '#6A5A8A' }); S.m.position.set(K4.nikanor.x + 2, FL, K4.nikanor.z + 1.5); },
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'blood') return 'blood';
+    return null;
+  },
+  up(f, A, D) { if (f.role !== 'blood') return; const w = wall(A), h = 2 * (w.y + w.h - f.y) / w.h; if (f.y < w.y || f.y > w.y + w.h) return; const r = D.blood(h); A.snd(r === 'ok' ? 'chime' : 'thud'); if (r === 'wrong') { A.buzz(40); A.pop(A.W / 2, 140, D.birds.length ? 'העולה: מעל החוט' : 'החטאת: מתחת לחוט', '#FFC0A0'); } },
+  on: { wrong(e, A) { A.pop(A.W / 2, 140, e.b === 'mixed' ? 'סל מעורב: מחזירים לבעלים' : 'הסתכלו שוב בסל', '#FFC0A0'); A.buzz(30); }, returned(e, A) { A.pop(A.W / 2, 140, 'הסל המעורב הוחזר'); }, order(e, A) { if (!e.ok) A.pop(A.W / 2, 140, 'החטאת קודמת', '#FFC0A0'); }, pure(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(K4.nikanor.x, FL + 3, K4.nikanor.z, 20); } catch (er) { /* */ } A.pop(A.W / 2, 140, 'האם חוזרת לביתה טהורה'); }, next(e, A) { A.snd('ui'); }, lamb(e, A) { A.pop(A.W / 2, 170, 'והכבש עולה לעולה'); } },
+  hint(D) { return { id: D.lv === 3 ? 'מה בסל? עשירה, ענייה — או סל מעורב שמחזירים' : 'מה בסל? עשירה או ענייה', order: 'מה קודם?', blood: D.birds.length ? 'דם העולה: גררו לקיר מעל החוט האדום' : 'דם החטאת: מתחת לחוט האדום', home: 'הקישו: האם הולכת הביתה' }[D.phase] || ''; },
+  draw(A, D, S) {
+    const L = A.left(), R = A.right(); S.bt = [];
+    panel(A, 30, 150, 220, 40 + 28 * D.items().length, `סל ${D.bi + 1}/${D.baskets.length}`); D.items().forEach((it, i) => A.text(ITEM[it], 140, 192 + i * 28, { px: 18 }));
+    if (D.phase === 'id') { S.bt = [{ ...bigBtn(A, R.x, R.y, '💰', 'עשירה'), go: () => D.say('rich') }, { ...bigBtn(A, L.x + 110, L.y, '🤲', 'ענייה'), go: () => D.say('poor') }]; if (D.lv === 3) S.bt.push({ ...bigBtn(A, A.W / 2, A.H - 80, '↩', 'מחזירים', true, 36), go: () => D.say('return') }); }
+    if (D.phase === 'order') S.bt = [{ ...bigBtn(A, R.x, R.y, '☝', 'החטאת'), go: () => D.first('chatat') }, { ...bigBtn(A, L.x + 110, L.y, '🔥', 'העולה'), go: () => D.first('olah') }];
+    if (D.phase === 'blood') { const w = wall(A); A.rr(w.x, w.y, w.w, w.h, 10, 'rgba(220,210,190,.9)', '#8A6A3A', 3); A.seg({ x: w.x, y: w.y + w.h / 2 }, { x: w.x + w.w, y: w.y + w.h / 2 }, '#D02020', 5); A.text('חוט הסיקרא', w.x + w.w + 50, w.y + w.h / 2, { px: 13 }); A.text(D.birds.length ? '🕊 עולה' : '🕊 חטאת', A.W / 2, w.y - 18, { px: 18 }); }
+    if (D.phase === 'home') S.bt = [{ ...bigBtn(A, R.x, R.y, '🏠', 'הביתה'), go: () => D.goHome() }];
+  },
+});
+function wall(A) { return { x: A.W / 2 - 120, y: 140, w: 240, h: Math.min(300, A.H - 260) }; }

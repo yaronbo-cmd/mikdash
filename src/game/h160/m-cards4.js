@@ -71,7 +71,7 @@ export function makeYoledet(o = {}) {
     const role = M.birds.length === 0 ? 'chatat' : 'olah', low = h < YL.LINE;
     if ((role === 'chatat') !== low) { M.errs++; M.emit({ k: 'line', role, ok: false }); return 'wrong'; }
     M.birds.push(role); M.emit({ k: 'line', role, ok: true });
-    if (M.birds.length >= 2 || (M.basket() === 'rich' && M.birds.length >= 1 && role === 'chatat' && false)) { M.phase = 'home'; M.emit({ k: 'home' }); }
+    if (M.birds.length >= (M.basket() === 'rich' ? 1 : 2)) { if (M.basket() === 'rich') M.emit({ k: 'lamb' }); M.phase = 'home'; M.emit({ k: 'home' }); }   // (rich: the bird's chatat, then the lamb goes up as her olah)
     return 'ok';
   };
   /** HOME: the mother goes home pure (from Nikanor's gate) */

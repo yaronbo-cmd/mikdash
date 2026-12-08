@@ -64,7 +64,7 @@ export const PANIM_ACT = stationAct({
   model: (lv, n) => makePanim({ lv, n }),
   place: () => ({ x: PN.table.x, y: PN.table.y + 0.6, z: PN.table.z }),
   cam: () => PN.cam,
-  build(A, D, S) { S.a = kohenMesh(A); S.a.position.set(PN.north.x, HF, PN.north.z - 0.8); S.b = kohenMesh(A); S.b.position.set(PN.south.x, HF, PN.south.z + 0.8); S.b.rotation.y = Math.PI; S.p0 = 0; S.q0 = 0; },
+  build(A, D, S) { S.p0 = 0; S.q0 = 0; },   // (the camera is over the table: the two kohanim are the child's two hands)
   claim(f, A, D, S) {
     const T = tbl(A), it = D.item();
     if (f.x < A.W / 2) { S.p0 = D.p; return 'pull'; }

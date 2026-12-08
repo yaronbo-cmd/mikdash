@@ -20,9 +20,49 @@
  *    slides along the willow = where you hold it (the point laid on the edge); lift the LEFT = let go, and the willow settles by itself
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
-import { stationAct, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
+import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
-const SHT = S8.shtei, BKR = S8.bikurim, TQ = S8.tokea, YKP = S8.yk, ARV = S8.arava;
+/* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
+let MC0 = null;
+function lawFit(A, s) {
+  const w = Math.min(A.W - 40, 560); let px = 18;
+  try { MC0 = MC0 || document.createElement('canvas').getContext('2d'); for (; px > 10; px--) { MC0.font = A.font(px, 800); if (MC0.measureText(s).width <= w - 30) break; } } catch (e) { /* */ }
+  A.rr(A.W / 2 - w / 2, 46, w, 40, 20, 'rgba(120,80,10,.85)', '#FFD24A', 3); A.text(s, A.W / 2, 66, { px, c: '#FFF6E0' });
+}
+/* and the camera follows the phase: act3d shoots spec.cam once, at the act's start (a phase's own angle — the loaves' waving east of
+ * the altar, the road, the city — was never reached) */
+const camKey = (c) => (c && c.eye && c.aim ? c.eye.join() + '|' + c.aim.join() : '');
+/* pops of one moment in turn: two or three events of the same frame (the basket full · the road · the king) popped at the same spot
+ * and their lines lay over each other, unreadable; a pop waits until the one at its spot has risen and faded */
+function popQueue(A) {
+  if (A.q8) return; A.q8 = [];
+  const p0 = A.pop, busy = (x, y) => A.pops.some((q) => q.t < 0.9 && Math.abs(q.x - x) < 80 && Math.abs(q.y - y) < 40);
+  A.pop = (x, y, s, c) => { if (busy(x, y) || A.q8.length) A.q8.push([x, y, s, c]); else p0(x, y, s, c); };
+  A.q8tick = () => { while (A.q8.length && !busy(A.q8[0][0], A.q8[0][1])) p0(...A.q8.shift()); if (A.q8.length > 4) A.q8.splice(0, A.q8.length - 4); };
+}
+const stationAct = (spec) => {
+  const L = spec.law, out = { ...spec };
+  const fr0 = spec.frame; out.frame = (dt, A, D, S, X) => { popQueue(A); A.q8tick(); if (fr0) fr0(dt, A, D, S, X); };
+  if (L) { out.law = null; out.draw = (A, D, S, X) => { lawFit(A, typeof L === 'function' ? L(D, S) : L); if (spec.draw) spec.draw(A, D, S, X); }; }
+  if (typeof spec.cam === 'function') {
+    out.frame0 = out.frame;
+    out.cam = (A, D, S) => { const c = spec.cam(A, D, S); S.camK = camKey(c); return c; };
+    out.frame = (dt, A, D, S, X) => {
+      out.frame0(dt, A, D, S, X);
+      let c = null; try { c = spec.cam(A, D, S); } catch (e) { /* */ }
+      const k = camKey(c); if (k && S.camK != null && k !== S.camK) { S.camK = k; try { X.shot(c.eye, c.aim, 1.2); } catch (e) { /* */ } }
+    };
+  }
+  return station0(out);
+};
+
+// (build 164, the probe: three of the book's angles stood in the stone — the loaves' oven on the Ulam's steps, buried in them (its floor
+// at 21, not 16); the waving's and Yom Kippur's eyes inside the Nikanor gate's walls (x > −4); the bikkurim's eye in the altar's ramp.
+// The act's own places, on the court's floor, instead)
+const SHT = { ...S8.shtei, tanur: { x: -46, z: -34, y: FL }, cam: { eye: [-34, FL + 7, -22], aim: [-46, FL + 1.5, -34] }, tcam: { eye: [-7, FL + 5, 17], aim: [-16, FL + 1.5, 6] } };
+const BKR = { ...S8.bikurim, cam: { eye: [-36, FL + 14, 50], aim: [-52, FL + 1, 20] } };   // (from the south-east: west of the altar stands the Ulam's crane)
+const YKP = { ...S8.yk, cam: { eye: [-8, FL + 12, 26], aim: [-70, FL + 10, 0] } };
+const TQ = S8.tokea, ARV = { ...S8.arava, cam: { eye: [-12, FL + 14, 34], aim: [-38, FL + 6, 0] } };   // (and the willows' eye: the book's stood by the Ulam's crane, its boom across half the screen)
 const spark = (X, p, n = 24) => { try { X.sparks(p.x, (p.y == null ? FL + 2 : p.y), p.z, n); } catch (e) { /* */ } };
 const DIRS = { out: 'מוליך', in: 'מביא', up: 'מעלה', down: 'מוריד' };
 
@@ -85,17 +125,17 @@ export const SHTEI_ACT = stationAct({
     waved(e, A) { A.buzz(12); },
   },
   snapAt: ['baked', 'twins', 'unlike'],
-  hint(D) { return { rise: 'שמאל: קרבו את העריבה לפי התנור או הרחיקו. תפח? ימין: ללוח', shape: 'שמאל: אורך, ימין: רוחב. כמו הלוח, ואז "הנחתי"', horns: 'משכו כל פינה החוצה: ארבע קרנות', bake: 'ימין: לתנור', tnufa: 'אגודל מתחת לכל לחם, תחת מרכז הכובד, והחליקו: מוליך, מביא, מעלה, מוריד' }[D.phase] || ''; },
+  hint(D) { return { rise: 'שמאל: קרבו את העריבה לפי התנור או הרחיקו. תפח? ימין: ללוח', shape: 'שמאל: אורך, ימין: רוחב. כמו הלוח, ואז "הנחתי"', horns: 'משכו כל פינה החוצה: ארבע קרנות', bake: 'ימין: לתנור', tnufa: 'אגודל תחת מרכז כובדו של כל לחם. החליקו: מוליך, מביא, מעלה, מוריד' }[D.phase] || ''; },
   law: (D) => (D.phase === 'tnufa' ? 'מניח שתי הלחם על גבי שני כבשים... מוליך ומביא, מעלה ומוריד (מנחות ה, ו)' : 'ארכן שבעה ורחבן ארבעה, וקרנותיהן ארבע אצבעות (מנחות יא, ד)'),
   draw(A, D, S) {
     const u = boardPx(A);
     if (D.phase === 'rise') {
-      const ox = OVEN_X(A), oy = A.H / 2; A.disc(ox - 40, oy, 90, '#3A1A0A', '#8A4A1A', 6); for (let i = 0; i < 5; i++) flame(A, ox - 70 + i * 16, oy + 30, 0.6, { ph: i });
+      const ox = OVEN_X(A), oy = A.H / 2; A.disc(ox - 20, oy, 90, '#3A1A0A', '#8A4A1A', 6); for (let i = 0; i < 5; i++) flame(A, ox - 70 + i * 16, oy + 30, 0.6, { ph: i });
       const tx = ox + 120 + S.dist * A.W * 0.45, ty = A.H / 2 + 60, hd = 30 + 70 * clamp(D.h, 0, 1.1);
       A.rr(tx - 90, ty, 180, 60, 18, '#7A5030', '#3A2010', 3);
-      A.rr(tx - 80, ty - hd + 10, 160, hd, 60, '#EED7A6', '#A07A40', 2);
+      A.rr(tx - 80, ty - hd + 10, 160, hd, Math.min(60, hd / 2), '#EED7A6', '#A07A40', 2);
       const nb = Math.floor(clamp(D.h, 0, 1.1) * 9); for (let i = 0; i < nb; i++) { const bx = tx - 60 + ((i * 37) % 120), by = ty - hd * 0.6 + ((i * 23) % Math.max(10, hd * 0.6)); A.disc(bx, by, 3 + (i % 3) + (D.fizzed ? 2 * Math.abs(Math.sin(A.t * 20 + i)) : 0), null, 'rgba(140,100,50,.7)', 1.5); }
-      if (D.li === 1 && D.loaves[0]) loaf(A, A.W - 140, 150, 140, 40);
+      if (D.li === 1 && D.loaves[0]) loaf(A, A.W - 125, 195, 130, 38);
       S.take = bigBtn(A, A.right().x, A.right().y, '🍞', 'ללוח'); return;
     }
     if (D.phase === 'tnufa') {
@@ -115,7 +155,7 @@ export const SHTEI_ACT = stationAct({
     if (D.phase !== 'bake') doughSheet(A, cx, cy, D.len, D.wid, u, D.phase === 'horns' ? D.horns : null);
     else loaf(A, cx, cy, D.len * u, D.wid * u * 0.6);
     const hf = A.has('horn'); if (hf) A.seg(hf.data.c, hf, '#E8CC94', 12);
-    if (D.loaves[0] && D.li === 1) { const L = D.loaves[0]; doughSheet(A, A.W - 120, 140, L.len, L.wid, u * 0.35, L.horns, { fill: '#D9A05B', line: '#7A4A18' }); }
+    if (D.loaves[0] && D.li === 1) { const L = D.loaves[0]; doughSheet(A, 130, A.H / 2 + 20, L.len, L.wid, u * 0.35, L.horns, { fill: '#D9A05B', line: '#7A4A18' }); }
     if (D.phase === 'shape') S.lay = bigBtn(A, A.W - 90, A.H / 2 - 40, '✋', 'הנחתי', true, 36);
     if (D.phase === 'bake') S.bake = bigBtn(A, A.right().x, A.right().y, '🔥', 'לתנור');
   },
@@ -124,6 +164,7 @@ export const SHTEI_ACT = stationAct({
 /* ───────── ד הביכורים ───────── */
 const ICON = { seorim: '🌾', chitim: '🌾', zeitim: '🫒', tmarim: '🌴', rimonim: '🔴', teenim: '🟣', anavim: '🍇' };
 const DEC_IC = { zayit: '🌿', perach: '🌸', kesher: '🎀', shibolet: '🌾' };
+const BY = (A) => A.H / 2 + 5;   // (the basket's middle: its rim clear of the hint bar)
 const matAt = (A, i) => ({ x: A.W / 2 + (i - 3) * Math.min(100, (A.W - 120) / 7), y: A.H - 90 });
 function basketPic(A, D, cx, cy, o = {}) {
   const gold = D.basket === 'zahav', w = 200, h = 150, tilt = o.tilt || 0;
@@ -132,7 +173,7 @@ function basketPic(A, D, cx, cy, o = {}) {
   const inner = (o.list || D.basketIn).filter((k) => k !== 'anavim');
   inner.forEach((k, i) => { const slide = o.shift && k === 'teenim' ? o.shift * 26 : 0; for (let j = 0; j < 5; j++) A.text(ICON[k], cx - 64 + j * 32 + slide + tilt * 20, cy + h / 2 - 18 - i * 20, { px: 20, stroke: false }); });
   if ((o.list || D.basketIn).includes('anavim')) for (let j = 0; j < 6; j++) A.text('🍇', cx - w / 2 - 6 + (j % 2) * (w + 12), cy - 40 + Math.floor(j / 2) * 40, { px: 24, stroke: false });
-  if (D.decor) A.text(DEC_IC[D.decor], cx, cy - h / 2 - 8, { px: 26, stroke: false });
+  if (D.decor) A.text(DEC_IC[D.decor], cx, cy - h / 2 + 6, { px: 26, stroke: false });
 }
 export const BIKURIM_ACT = stationAct({
   k: 'bikurim', walk: 'הר הבית · מביאי הביכורים',
@@ -143,8 +184,8 @@ export const BIKURIM_ACT = stationAct({
   build(A, D, S) { S.hand = 0; try { const k = kohenMesh(A); k.position.set(BKR.mizbe.x + 3, FL, BKR.mizbe.z + 2); } catch (e) { /* */ } },
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
-      if (Math.hypot(f.x - A.W * 0.3, f.y - A.H / 2 + 30) < 90) { D.choose('nitzarim'); A.snd('wood'); return null; }
-      if (Math.hypot(f.x - A.W * 0.7, f.y - A.H / 2 + 30) < 90) { D.choose('zahav'); A.snd('chime'); return null; }
+      if (Math.hypot(f.x - A.W * 0.3, f.y - BY(A)) < 90) { D.choose('nitzarim'); A.snd('wood'); return null; }
+      if (Math.hypot(f.x - A.W * 0.7, f.y - BY(A)) < 90) { D.choose('zahav'); A.snd('chime'); return null; }
       for (let i = 0; i < DECOR.length; i++) if (Math.hypot(f.x - (A.W / 2 + (i - 1.5) * 80), f.y - (A.H - 80)) < 34) { D.decorate(DECOR[i]); A.snd('pop'); return null; }
       if (hitBtn(f, S.go)) { D.ready(); A.snd('fanfare'); }
       return null;
@@ -187,8 +228,8 @@ export const BIKURIM_ACT = stationAct({
   draw(A, D, S) {
     if (D.phase === 'choose') {
       const b0 = { ...D, basket: 'nitzarim', basketIn: [], decor: null }, b1 = { ...D, basket: 'zahav', basketIn: [], decor: null };
-      basketPic(A, b0, A.W * 0.3, A.H / 2 - 30, { list: [] }); basketPic(A, b1, A.W * 0.7, A.H / 2 - 30, { list: [] });
-      if (D.basket) A.disc(A.W * (D.basket === 'zahav' ? 0.7 : 0.3), A.H / 2 - 30, 120, null, '#FFD24A', 4);
+      basketPic(A, b0, A.W * 0.3, BY(A), { list: [] }); basketPic(A, b1, A.W * 0.7, BY(A), { list: [] });
+      if (D.basket) A.rr(A.W * (D.basket === 'zahav' ? 0.7 : 0.3) - 114, BY(A) - 89, 228, 178, 36, null, '#FFD24A', 4);
       DECOR.forEach((d, i) => { const x = A.W / 2 + (i - 1.5) * 80, y = A.H - 80; A.disc(x, y, 30, 'rgba(40,30,20,.6)', D.decor === d ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(DEC_IC[d], x, y, { px: 28, stroke: false }); });
       S.go = D.basket ? bigBtn(A, A.right().x, A.right().y - 60, '🧺', 'יוצאים') : null; return;
     }
@@ -199,8 +240,8 @@ export const BIKURIM_ACT = stationAct({
       return;
     }
     if (D.events.some((e) => e.k === 'compare') && D.phase !== 'arrange') {   // as it left · as it arrived
-      if (D.lv >= 2) { basketPic(A, D, A.W * 0.22, A.H / 2 - 20, { list: MINIM }); basketPic(A, D, A.W * 0.5, A.H / 2 - 20, { list: MINIM, shift: D.shifted }); }
-    } else basketPic(A, D, A.W / 2, A.H / 2 - 30);
+      if (D.lv >= 2) { basketPic(A, D, A.W * 0.22, BY(A), { list: MINIM }); basketPic(A, D, A.W * 0.5, BY(A), { list: MINIM, shift: D.shifted }); }
+    } else basketPic(A, D, A.W / 2, BY(A));
     if (D.phase === 'arrange') { const free = D.mat.filter((k) => !D.basketIn.includes(k)); free.forEach((k, i) => { const p = matAt(A, i); A.disc(p.x, p.y, 34, 'rgba(120,90,50,.85)', '#E9C46A', 2); A.text(ICON[k], p.x, p.y - 4, { px: 30, stroke: false }); A.text(MIN_HE[k], p.x, p.y + 44, { px: 13 }); }); return; }
     if (D.phase === 'read') {
       S.listen = bigBtn(A, A.left().x, A.left().y, '👂', 'שוב', !D.heard);
@@ -251,7 +292,7 @@ export const TEKIOTRH_ACT = stationAct({
   },
   snapAt: ['setDone'],
   hint(D) { if (D.phase === 'listen') return 'הקשיבו לסדר אחד, פעם אחת'; return D.blast() === 'terua' ? 'תרועה: שלוש הקשות קצרות בימין' : D.lv === 1 ? 'החזיקו שני אגודלים יחד. שמאל מרים ראשון, ימין נשאר' : 'תקיעה: שני אגודלים יחד, שמאל ראשון, ימין כשלוש תרועות'; },
-  law: (D) => (D.taanit ? 'שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות (ראש השנה ג, ד)' : 'שופר מאריך וחצוצרות מקצרות, שמצות היום בשופר (ר"ה ג, ג). תקיעה, תרועה, תקיעה (ד, ט); השברים בספר המקדש'),
+  law: (D) => (D.taanit ? 'שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות (ראש השנה ג, ד)' : 'שופר מאריך וחצוצרות מקצרות, שמצות היום בשופר (ראש השנה ג, ג)'),
   draw(A, D, S) {
     const cy = A.H / 2 + 10, mid = D.mid, side = D.sides;
     let Lon = !!(D.L && D.L.t1 == null), Ron = !!(D.R && D.R.t1 == null) || (D.blast() === 'terua' && D.taps.some((y) => y.t1 == null));
@@ -309,25 +350,28 @@ export const YK_ACT = stationAct({
     if (D.phase === 'darkiyot') {
       A.rr(0, A.H * 0.45, A.W, A.H * 0.55, 0, 'rgba(176,140,90,.55)');
       D.hills.forEach((h, i) => { const x = h.x * A.W, y = A.H * 0.42; A.disc(x, y + 30, 40 * h.s, 'rgba(150,115,70,.9)'); if (i === D.prev) { const s = Math.sin(A.t * 5); A.seg({ x, y: y + 2 }, { x: x + 3 * s, y: y - 10 }, 'rgba(240,240,240,.9)', 2); } });   // (the cloth far away is tiny, and waves until you see it)
-      if (S.lens != null) { const h = D.hills[S.lens], x = h.x * A.W; A.disc(x, A.H * 0.25, 54, 'rgba(240,230,200,.25)', '#E9C46A', 3); A.text(S.lens === D.prev ? '🧍‍♂️🏳️' : '⛰', x, A.H * 0.25, { px: 32, stroke: false }); }
+      if (S.lens != null) { const h = D.hills[S.lens], x = h.x * A.W, y = A.H * 0.42 + 30; A.disc(x, y, 54, 'rgba(240,230,200,.25)', '#E9C46A', 3); A.text(S.lens === D.prev ? '🧍‍♂️🏳️' : '⛰', x, y, { px: 32, stroke: false }); }   // (the lens on the hill itself, under the hint bar)
       S.wave = bigBtn(A, A.right().x, A.right().y, '🏳️', 'הניפו', D.found); return;
     }
     if (D.phase === 'lashon') {
-      const k = 1 - S.dist, w = 80 + 160 * k, y = A.H * 0.4;
+      const k = 1 - S.dist, top = 146, w = ((A.H - 112 - top) / 1.6) * (0.45 + 0.55 * k), y = top + w * 0.9;   // (the door grows as you come near; its top stays under the hint bar, its foot above the places)
       A.rr(A.W / 2 - w / 2, y - w * 0.9, w, w * 1.6, 6, 'rgba(60,40,20,.8)', '#E9C46A', 3);
       const col = `rgb(${Math.round(170 + 85 * D.white)},${Math.round(20 + 235 * D.white)},${Math.round(30 + 225 * D.white)})`; A.seg({ x: A.W / 2, y: y - w * 0.9 }, { x: A.W / 2 + 2, y: y - w * 0.9 + 8 + 30 * k }, col, 2 + 6 * k);   // (the tongue, small far off)
       ['🔥', '🏛', '🚪'].forEach((ic, i) => { const x = A.W * 0.35 + i * A.W * 0.15; A.disc(x, A.H - 70, 30, 'rgba(40,30,20,.6)', D.spot === ['mizbe', 'ulam', 'shaar'][i] ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(ic, x, A.H - 70, { px: 26, stroke: false }); });
       return;
     }
     A.rr(0, 0, A.W, A.H, 0, 'rgba(8,10,24,.5)');
-    if (!D.place) { A.text('🧑‍🦯🔥', A.W * 0.35, A.H / 2, { px: 50, stroke: false }); A.text('👳🔥', A.W * 0.65, A.H / 2, { px: 50, stroke: false }); A.disc(A.W * 0.35, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); A.disc(A.W * 0.65, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); return; }
-    for (let i = 0; i < 14; i++) { const x = ((i * 90 - D.walk * 600) % (A.W + 90) + A.W + 90) % (A.W + 90) - 45; A.text('🏠', x, A.H * 0.3, { px: 30, stroke: false }); flame(A, x + 10, A.H * 0.3 - 20, 0.2 + 0.6 * D.walk, { ph: i }); }
+    if (!D.place) { A.text('🚶🔥', A.W * 0.35, A.H / 2, { px: 50, stroke: false }); A.text('👳🔥', A.W * 0.65, A.H / 2, { px: 50, stroke: false }); A.disc(A.W * 0.35, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); A.disc(A.W * 0.65, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); return; }
+    for (let i = 0; i < 14; i++) { const x = ((i * 90 - D.walk * 600) % (A.W + 90) + A.W + 90) % (A.W + 90) - 45; A.text('🏠', x, A.H * 0.4, { px: 30, stroke: false }); flame(A, x + 10, A.H * 0.4 - 20, 0.2 + 0.6 * D.walk, { ph: i }); }
     A.text(D.place === 'kg' ? '👳 🧒' : '🧒', A.W / 2, A.H * 0.6, { px: 46, stroke: false }); flame(A, A.W / 2 + 30, A.H * 0.6 - 30, 0.5);
   },
 });
 
 /* ───────── ז הערבות ───────── */
-const AM = (A) => Math.min(A.H / 14, A.W / 22);   // px per amah (the wall and the rod are the measure)
+// px per amah (the wall and the rod are the measure). (build 164, the probe: at H/14 the 12.6-amah willow and the 9-amah wall rose over the
+// hint bar and the law to the screen's top; now the tallest willow stands from the yesod up to under the hint bar)
+const YES = (A) => A.H - 50;
+const AM = (A) => Math.min((YES(A) - 150) / 12.6, A.W / 22);
 function willowPic(A, x0, y0, ang, len, u, o = {}) {   // a long rod with a leafy head; ang from the vertical toward the altar (left)
   const s = o.s == null ? len : o.s, ex = x0 - Math.sin(ang) * s * u, ey = y0 - Math.cos(ang) * s * u;
   A.seg({ x: x0, y: y0 }, { x: ex, y: ey }, '#6A8A3A', 5);
@@ -352,7 +396,7 @@ export const ARAVOT_ACT = stationAct({
     return null;
   },
   move(f, A, D, S) {
-    const u = AM(A), wall = A.W * 0.42, yes = A.H - 90;
+    const u = AM(A), wall = A.W * 0.42, yes = YES(A);
     if (f.role === 'base') S.b = clamp(f.data.b0 + (f.x - f.x0) / u, 0, 5);
     if (f.role === 'grip') { const ang = Math.atan2(S.b, AR.H), along = ((wall + S.b * u - f.x) * Math.sin(ang) + (yes - f.y) * Math.cos(ang)) / u; S.g = clamp(along / D.L, 0.3, 1); f.data.moved = true; }
   },
@@ -389,14 +433,14 @@ export const ARAVOT_ACT = stationAct({
   hint(D) { return { motza: 'בחרו ערבה ארוכה דיה, מול מוט המידה', gate: 'שמאל למעלה: הולכים. ימין למטה: מטים את הראש לפני השער', stand: 'ימין: היכן הבסיס על היסוד. שמאל: היכן אוחזים. הרימו את השמאל', settle: '', hakafa: 'שמאל למעלה: מקיפים עם ההמון', chibut: 'החליקו למטה: חובטים' }[D.phase] || ''; },
   law: (D) => (D.phase === 'hakafa' || D.phase === 'chibut' ? 'בכל יום מקיפין את המזבח פעם אחת, ואותו היום שבע פעמים (סוכה ד, ה)' : 'וזוקפין אותן בצדי המזבח, וראשיהן כפופין על גבי המזבח (סוכה ד, ה)'),
   draw(A, D, S) {
-    const u = AM(A), wall = A.W * 0.42, yes = A.H - 90, top = yes - AR.H * u;
+    const u = AM(A), wall = A.W * 0.42, yes = YES(A), top = yes - AR.H * u;
     if (D.phase === 'motza') {
       const rx = A.W * 0.16; A.seg({ x: rx, y: yes }, { x: rx, y: yes - 11 * u }, '#8A6A3A', 8); for (let k = 0; k <= 11; k++) A.seg({ x: rx - 8, y: yes - k * u }, { x: rx + 8, y: yes - k * u }, '#E9C46A', 2);   // (the measuring rod of stage A, notched)
       AR.MOTZA.forEach((L, i) => willowPic(A, A.W * 0.3 + i * A.W * 0.13, yes, 0, L, u));
-      A.text('🏞 מוצא', A.W - 90, 120, { px: 18 }); return;
+      A.text('🏞 מוצא', A.W - 90, 170, { px: 18 }); return;
     }
     if (D.phase === 'gate') {
-      const gx = A.W * (1.3 - D.p * 1.2); A.rr(gx - 10, 120, 20, yes - 120, 4, '#8A7A60'); A.rr(gx - 70, 110, 140, 24, 4, '#9A8A70', '#5A4A30', 2);   // (the gate and its lintel come toward you)
+      const gx = A.W * (1.3 - D.p * 1.2); A.rr(gx - 10, 170, 20, yes - 170, 4, '#8A7A60'); A.rr(gx - 70, 146, 140, 24, 4, '#9A8A70', '#5A4A30', 2);   // (the gate and its lintel come toward you)
       A.text('🧒', A.W * 0.3, yes - 20, { px: 46, stroke: false }); const t = A.has('tilt'), tl = t ? clamp((t.y - t.y0) / 140, 0, 1) : D.tilt;
       willowPic(A, A.W * 0.3 + 10, yes - 40, -(0.2 + tl * 1.1), D.L, u * 0.8); return;
     }

@@ -39,13 +39,24 @@ module.exports = async ({ pg, st, shot, log, wait }) => {
     const C = await pg.evaluate(() => window.__T.game.h109.act().probe().model.C);
     // the flag: a left drag from its start (30) to the pit − 6
     const cell = s.P.cell; await drag([{ x: 140, y: 200 }, { x: 140 + (C.pit - 6 - 30) * cell / 2, y: 200 }, { x: 140 + (C.pit - 6 - 30) * cell, y: 200 }]);
-    await pg.evaluate(() => { const M = window.__T.game.h109.act().probe().model; const C = M.C, W = 44; const top = (x) => M.top(x) + 1;
-      for (let x = C.pit - 1; x <= C.pit + 1; x++) for (let y = M.top(x); y > M.pitY[1]; y--) M.dig(x, y);
-      const rockTop = (x) => { let r = -1; for (let y = 0; y < 20; y++) if (M.at(x, y) === 1 && y >= 3) r = y; return r; };
-      let p = top(W - 1); const want = {}; for (let x = W - 1; x >= C.pit + 2; x--) { p = Math.min(p, top(x)); p = Math.max(p, rockTop(x) + 1); want[x] = p; }
-      for (let x = C.pit + 2; x <= C.pit + 7 && x < W; x++) if (want[x] - 1 > rockTop(x)) want[x] = Math.min(want[x], want[C.pit + 8] != null ? want[C.pit + 8] - 1 : want[x]);
-      for (let x = C.pit + 2; x < W; x++) for (let y = M.top(x); y >= want[x]; y--) M.dig(x, y);
-      let k = 0; while (top(C.pit - 6) - top(C.pit - 9) < 3 && k++ < 12) { const x = C.pit + 2 + (k % 3); if (!M.dig(x, M.top(x))) break; } });
+    // the digging by REAL right-hand drags (rule 67 round 2, ChatGPT): the lens starts where it is; one drag in the right zone moves it
+    // (relative, a cell = the panel's cell) straight to the next cell, which is dug. The plan is the same as the model robot's.
+    const G = () => pg.evaluate(() => { const P = window.__T.game.h109.act().probe(), M = P.model; return { cells: Array.from({ length: 44 }, (_, x) => Array.from({ length: 20 }, (_, y) => M.at(x, y))), tops: Array.from({ length: 44 }, (_, x) => M.top(x)), pitY: M.pitY, dig: P.bot.digAt ? P.bot.digAt() : null, c: P.bot.P().cell }; });
+    let g = await G(); let dug = 0, miss = 0;
+    const digAt = async (x, y) => {
+      const cur = g.dig, c = g.c, dx = (x - cur.x) * c, dy = -(y - cur.y) * c;
+      const sx = dx >= 0 ? 360 : 610, sy = dy >= 0 ? 150 : 250;
+      if (sx + dx < 0 || sx + dx > 640 || sy + dy < 0 || sy + dy > 360) { miss++; return false; }
+      await pg.mouse.move(sx, sy); await pg.mouse.down(); await pg.mouse.move(sx + dx, sy + dy); await pg.mouse.up(); await wait(40);
+      const ng = await G(); const ok = ng.cells[x][y] !== g.cells[x][y]; g = ng; if (ok) dug++; else miss++; return ok;
+    };
+    const top = (x) => g.tops[x] + 1, rockTop = (x) => { let r = -1; for (let y = 3; y < 20; y++) if (g.cells[x][y] === 1) r = y; return r; };
+    for (let x = C.pit - 1; x <= C.pit + 1; x++) for (let y = g.tops[x]; y > g.pitY[1]; y--) await digAt(x, y);
+    let p = top(43); const want = {}; for (let x = 43; x >= C.pit + 2; x--) { p = Math.min(p, top(x)); p = Math.max(p, rockTop(x) + 1); want[x] = p; }
+    for (let x = C.pit + 2; x <= C.pit + 7 && x < 44; x++) if (want[x] - 1 > rockTop(x)) want[x] = Math.min(want[x], want[C.pit + 8] != null ? want[C.pit + 8] - 1 : want[x]);
+    for (let x = C.pit + 2; x < 44; x++) for (let y = g.tops[x]; y >= want[x]; y--) await digAt(x, y);
+    let k = 0; while (top(C.pit - 6) - top(C.pit - 9) < 3 && k++ < 12) { const x = C.pit + 2 + (k % 3); if (!(await digAt(x, g.tops[x]))) break; }
+    log('dug by touch', dug, 'missed', miss);
     s = await A(); const bm = await pg.evaluate(() => window.__T.game.h109.act().probe().bot.berm()); await tap(bm);
     await shot('dug');
     await tap(s.cloud);

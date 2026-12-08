@@ -75,7 +75,7 @@ export function createSite165(save, o = {}) {
       s.at = 'pile:' + r; s.scratches += out.scratches | 0;
       if (out.road && Array.isArray(out.conquered)) { const have = new Set(V.roads[out.road] || []); for (const i of out.conquered) have.add(i); V.roads[out.road] = [...have].sort((a, b) => a - b); }
     } else if (m.k === 'hovala' && out.lost) {
-      const s = M.nextLoad(); if (s) s.at = 'lost';
+      const s = M.nextLoad(); if (s) s.falls = (s.falls | 0) + 1;   // rule 67 (ChatGPT): the fall is severe for the score, but the record stays at the quarry — the free retry hauls the same stone
     }
     if (m.k === 'choma' && R0 && st.regions[r] && st.regions[r].courses > R0.courses) {
       // the stone records laid: "my stone" leaves the heap for the wall, with its place

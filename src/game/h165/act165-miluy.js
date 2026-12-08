@@ -36,7 +36,7 @@ export const MILUY165_ACT = {
       ready(A) {
         A.hint = M.lv === 3 ? 'שמאל: הציבו את דגל הסוללה. ימין: חפרו תעלה מהנגר אל הבור. ואז הענן' : M.lv === 2 ? 'ליד החומה קודם שברים (רצועה של שני רגבים), ואז עפר. הקישו על נקודת שפיכה' : 'הקישו על נקודת שפיכה: עגלת השוורים באה. מלאו קודם את השקע';
         { const p = P(A); A.hintY = p.oy + p.h - 44 * p.sc; A.hintW = 440; }   // the hint over the bedrock, never over the line
-        A.bot = { point: (i) => pointAt(A, i), kind: (k) => kindAt(A, k), roller: () => rollerBtn(A), cell: (x, y) => cellScr(A, x, y), cloud: () => cloudAt(A), done: () => doneAt(A), berm: () => bermScr(A), P: () => P(A) };
+        A.bot = { point: (i) => pointAt(A, i), kind: (k) => kindAt(A, k), roller: () => rollerBtn(A), cell: (x, y) => cellScr(A, x, y), cloud: () => cloudAt(A), done: () => doneAt(A), berm: () => bermScr(A), P: () => P(A), digAt: () => S.dig };
       },
       claim(f, A) {
         if (!M || S.oxen) return null; S.idle = 0;
@@ -134,7 +134,7 @@ export const MILUY165_ACT = {
     };
     function finishVisit(A) { if (S.oxen) return; M.finish(); S.oxen = { t: 0 }; A.hint = M.oxen && M.oxen.sink.length ? 'השוורים חוצים... ושוקעים בכיס רך' : 'השוורים חוצים את המשטח'; A.snd('thud'); }
     /** the panel: 528 × 240 dp at (56, 72) on a 640 × 360 screen, scaled */
-    function P(A) { const sc = Math.min(A.W / 640, A.H / 360), cell = 11 * sc, w = W * cell, h = H * cell; return { sc, cell, w, h, ox: (A.W - w) / 2, oy: Math.max(118 * sc, (A.H - h) / 2 + 40 * sc) }; }   /* below the HUD's two rows: the pour points' band starts at 84 dp */
+    function P(A) { const sc = Math.min(A.W / 640, A.H / 360), cell = 12 * sc, w = W * cell, h = H * cell; return { sc, cell, w, h, ox: (A.W - w) / 2, oy: Math.max(106 * sc, (A.H - h) / 2 + 40 * sc) }; }   /* a clod = 12 dp (spec), the panel under the HUD's two rows; the pour points sit in its sky */
     const cellScr = (A, x, y) => { const p = P(A); return { x: p.ox + x * p.cell, y: p.oy + (H - 1 - y) * p.cell }; };
     const colAt = (A, sx) => { const p = P(A); return Math.max(0, Math.min(W - 1, Math.floor((sx - p.ox) / p.cell))); };
     const pointAt = (A, i) => { const p = P(A); return { x: p.ox + (ML.pour[i] + 0.5) * p.cell, y: p.oy + 18 * p.sc }; };   /* inside the panel's sky, clear of the HUD's goal pill */

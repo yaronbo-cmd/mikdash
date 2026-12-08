@@ -79,7 +79,7 @@ export const HOVALA165_ACT = {
       up(f, A) {
         if (f.role === 'go') { S.go = true; A.snd('rope'); A.buzz(15); A.hint = M.lv === 3 ? 'ימין: ↓ כריכה ↑ שחרור, ↔ מוט האיזון לפי הטיית הדרך' : M.lv === 2 ? 'ימין: כריכות. שמאל: היגוי. במפרץ הזהוב עוצרים ומעבירים את החבל' : 'ימין: גררו למטה לכריכה נוספת, למעלה לשחרור. קראו את הדרך'; return; }
         if (f.role === 'wraps') { const moved = Math.hypot(f.x - f.x0, f.y - f.y0); if (moved < 14 && A.t - f.data.t0 < 0.35) { M.stop(); A.snd('thud'); A.buzz(20); } return; }
-        if (f.role === 'ropeEnd') { if (S.bayDrag && S.bayDrag.y0 - f.y >= 60 && M.moveRope()) { A.snd('rope'); A.buzz(12); A.hint = 'החבל עבר לעמוד הבא. משחררים וממשיכים'; } S.bayDrag = null; }
+        if (f.role === 'ropeEnd') { if (S.bayDrag && f.y - S.bayDrag.y0 >= 60 && M.moveRope()) { A.snd('rope'); A.buzz(12); A.hint = 'החבל עבר לעמוד הבא. משחררים וממשיכים'; } S.bayDrag = null; }
       },
       frame(dt, A) {
         if (M && !S.go && !S.flown) {   // spec v7 §4: before the start, a 3-second flight along the road (any tap skips it)
@@ -127,7 +127,7 @@ export const HOVALA165_ACT = {
         if (M.want !== M.wraps) A.text(M.want > M.wraps ? '↓' : '↑', P.x + 40, P.y, { px: 22 });
         if (M.lock) A.text('✋', P.x, P.y - 78, { px: 24, stroke: false });
         // level B: the bay's rope end (gold) to drag up
-        if (M.lv === 2 && M.inBay()) { A.disc(P.x, P.y - 96, 20 + 3 * Math.sin(A.t * 6), 'rgba(255,210,80,.35)', '#FFD24A', 3); A.text('⇡', P.x, P.y - 96, { px: 22 }); if (M.v <= 0.05 && !A.has('ropeEnd')) A.hand(P.x + 24, P.y - 90); }
+        if (M.lv === 2 && M.inBay()) { A.disc(P.x, P.y - 96, 20 + 3 * Math.sin(A.t * 6), 'rgba(255,210,80,.35)', '#FFD24A', 3); A.text('⇣', P.x, P.y - 96, { px: 22 });   /* pull the rope's end DOWN onto the next post (one drag language: down = pull) */ if (M.v <= 0.05 && !A.has('ropeEnd')) A.hand(P.x + 24, P.y - 90); }
         // level C: the beam (3 detents) under the post
         if (M.lv === 3) { const bx = P.x, by = P.y + 84; A.rr(bx - 60, by - 6, 120, 12, 6, '#5A3A1A'); for (const d of [-1, 0, 1]) A.disc(bx + d * 48, by, 7, d === M.beam ? '#FFD24A' : 'rgba(255,235,190,.4)'); const t = M.tiltAt(M.s); A.text(t < 0 ? '⟋' : t > 0 ? '⟍' : '—', bx, by - 26, { px: 20 }); }
         // level B: the steering (left), level C: the fork's sign

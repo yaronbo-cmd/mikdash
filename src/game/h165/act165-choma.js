@@ -43,6 +43,7 @@ export const CHOMA165_ACT = {
       cam(A) { return camOf(A); },
       ready(A) {
         A.hint = 'הקישו על אבן בערימה. הארוכות מעטות: מה לשמור לנדבך הבא?';
+        A.hintY = A.H - 122; A.hintW = 440;   // the hint between the wall and the pile: over the wall it hid the hanging stone
         A.bot = { pile: (i) => pileAt(A, i), place: (u) => unitScr(A, M.row, M.k, u, 1), arm: () => ({ x: 140, y: 200 }), drop: () => ({ x: 500, y: 200 }), last: () => lastScr(A), turn: () => turnAt(A), caravan: () => caravanAt(A), mine: () => mineScr(A), S: () => S };
       },
       claim(f, A) {

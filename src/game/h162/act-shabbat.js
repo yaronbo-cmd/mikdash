@@ -158,7 +158,7 @@ function tiles(A) { const w = 170, h = 64, x0 = A.W / 2 - (w * 4 + 30) / 2; retu
 const SIT = { regular: 'שבת רגילה: הנכנס נוטל שש והיוצא נוטל שש', regel: 'שבת של רגל: כל המשמרות שוות בלחם הפנים', gap: 'יום אחד מפסיק: זמנו קבוע — עשר, המתעכב — שתיים' };
 const SIT_SHORT = { regular: '📅 שבת רגילה', regel: '📅 שבת בתוך הרגל', gap: '📅 יום טוב · יום אחד · שבת' };
 const BELTS = ['#3A7BD5', '#D02A2A', '#2E8A4A', '#8A2A8A'];
-const grpPos = (A, D, i) => { const g = D.groups[i], north = g.side === 'north', same = D.groups.filter((q) => q.side === g.side), j = same.indexOf(g); return { x: A.W / 2 + (j - (same.length - 1) / 2) * 230, y: north ? 150 : A.H - 110, r: 70 }; };
+const grpPos = (A, D, i) => { const g = D.groups[i], north = g.side === 'north', same = D.groups.filter((q) => q.side === g.side), j = same.indexOf(g), r = same.length > 1 ? 58 : 74; return { x: north ? A.W - 40 - r - 30 : 40 + r + 30, y: A.H / 2 + 30 + (j - (same.length - 1) / 2) * (2 * r + 16), r }; };   // (north = right, as at the table of the Panim; south = left)
 export const CHALUKA_ACT = stationAct({
   k: 'chaluka', walk: 'שולחן הזהב באולם · חלוקת הלחם',
   stand: { x: CHL.table.x + 2, z: CHL.table.z }, quiet: { x0: -95, x1: -78, z0: -12, z1: 12 },
@@ -168,7 +168,7 @@ export const CHALUKA_ACT = stationAct({
   build(A, D, S) { S.g = [CHL.north, CHL.south].map((p, i) => { const k = kohenMesh(A, { robe: i ? '#E9E2D0' : '#F6F2E6' }); k.position.set(p.x, HF, p.z); return k; }); S.pos = null; S.v = 0; S.dir = null; S.turn = 0; },
   claim(f, A, D, S) {
     if (D.phase === 'keys') { if (hitBtn(f, S.key)) { D.keys(); A.snd('fanfare'); } return null; }
-    const T = { x: A.W / 2 - 110, y: A.H / 2 - 50, w: 220, h: 100 };
+    const T = { x: A.W / 2 - 110, y: A.H / 2 - 20, w: 220, h: 110 };
     if (S.pos && D.hand) { if (Math.hypot(f.x - S.pos.x, f.y - S.pos.y) < 70) { S.last = { x: f.x, y: f.y, t: A.t }; return 'carry'; } return 'steady'; }
     if (inRect(f, T) && !D.hand) { const n = D.pick(); if (n) { A.snd('pop'); S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t }; S.dir = null; return 'carry'; } }
     return D.hand ? 'steady' : null;
@@ -195,13 +195,13 @@ export const CHALUKA_ACT = stationAct({
   draw(A, D, S) {
     A.rr(A.W / 2 - 190, 46, 380, 40, 20, 'rgba(90,60,20,.88)', '#FFD24A', 3); A.text(SIT_SHORT[D.sit], A.W / 2, 66, { px: 18 });
     if (D.lv === 1) A.text(SIT[D.sit], A.W / 2, 96, { px: 13, c: '#FFE9C0' });
-    A.rr(A.W / 2 - 110, A.H / 2 - 50, 220, 100, 18, '#C9A23A', '#FFE27A', 4);
-    for (let i = 0; i < D.table; i++) loaf(A, A.W / 2 - 80 + (i % 6) * 32, A.H / 2 - 20 + Math.floor(i / 6) * 40, 28, 30, { steam: true });
+    A.rr(A.W / 2 - 110, A.H / 2 - 20, 220, 110, 18, '#C9A23A', '#FFE27A', 4);
+    for (let i = 0; i < D.table; i++) loaf(A, A.W / 2 - 75 + (i % 4) * 50, A.H / 2 + 5 + Math.floor(i / 4) * 30, 42, 16, { steam: i < 2 });
     D.groups.forEach((g, i) => {
       const p = grpPos(A, D, i), full = g.got >= g.want, hands = full ? 0 : Math.min(6, g.want - g.got);
       A.disc(p.x, p.y, p.r, 'rgba(250,245,235,.15)', BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)], 6);
-      for (let h = 0; h < hands; h++) { const a = (h / Math.max(1, hands)) * Math.PI * 2; A.text('🤲', p.x + Math.cos(a) * (p.r - 18), p.y + Math.sin(a) * (p.r - 18), { px: 16 }); }
-      for (let j = 0; j < g.got; j++) loaf(A, p.x - 30 + (j % 5) * 15, p.y - 8 + Math.floor(j / 5) * 14, 22, 12);
+      for (let h = 0; h < hands; h++) { const a = (h / Math.max(1, hands)) * Math.PI * 2; A.text('🤲', p.x + Math.cos(a) * (p.r - 14), p.y + Math.sin(a) * (p.r - 14), { px: 15 }); }
+      for (let j = 0; j < g.got; j++) loaf(A, p.x - 24 + (j % 3) * 24, p.y - 14 + Math.floor(j / 3) * 13, 22, 10);
     });
     if (D.hand && S.pos) { const w = D.wob || 0, sl = Math.sin(A.t * 9) * w * 12; for (let j = 0; j < D.hand; j++) loaf(A, S.pos.x + (j ? sl : 0), S.pos.y - j * 14, 56, 20, { steam: true }); }
     if (D.phase === 'keys') S.key = bigBtn(A, A.right().x, A.right().y, '🗝', 'למשמר הנכנס');

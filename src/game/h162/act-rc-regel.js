@@ -12,7 +12,7 @@
  *    laid table); let go to place. Tap a placed tile to take it back. */
 import { makeMusafRC, makeMasuot, HILLS } from './m-rc.js';
 import { makeRegel, makeRegLuach, BEAST, TILE } from './m-regel.js';
-import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich } from './kit162.js';
+import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill } from './kit162.js';
 
 const PR = S6.par, RG = S6.regel;
 
@@ -67,7 +67,7 @@ export const MUSAFRC_ACT = stationAct({
     // the row on the ramp: 24 (or 35) in white, rising with the steps; heavy loads sway when the step is uneven
     const n = D.out().carriers, rx = A.W * 0.2, ry = A.H - 120, ex = A.W * 0.8, ey = 150;
     A.seg({ x: rx - 30, y: ry + 30 }, { x: ex + 30, y: ey - 10 }, 'rgba(200,190,170,.7)', 26);
-    for (let i = 0; i < n; i++) { const u = clamp(S.climb + (i / n - 0.5) * 0.25, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; A.text('🧑', rx + (ex - rx) * u + sw, ry + (ey - ry) * u - 10, { px: 16 }); }
+    for (let i = 0; i < n; i++) { const u = clamp(S.climb * 0.5 + (i / n) * 0.5, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; A.text('🧑', rx + (ex - rx) * u + sw, ry + (ey - ry) * u - 10, { px: 16 }); }
     if (D.phase === 'horn') bigBtn(A, A.right().x, A.right().y, '🎺', 'החזיקו', true);
     if (D.phase === 'march') bigBtn(A, A.left().x, A.left().y, '👣', 'צעד', true);
   },
@@ -116,12 +116,13 @@ export const MASUOT_ACT = stationAct({
     const L = D.link(); if (!L) return;
     const top = A.H * 0.62, g = S.gaze * 120;
     // the far ridge line, the next peak, the fog / the shoulder / the middle hill (the material: what hides what)
-    A.seg({ x: 0, y: A.H * 0.42 }, { x: A.W, y: A.H * 0.44 }, 'rgba(40,50,80,.9)', 30);
-    const nx = A.W * 0.5 + g, ny = A.H * 0.34;
-    A.disc(nx, ny + 20, 70, 'rgba(30,40,70,.95)');
-    if (L.fog) A.rr(0, A.H * 0.4, A.W, 40, 10, 'rgba(200,210,230,.35)');
-    if (L.spot) { const hideX = L.spot === 'east' ? 0.35 : 0.65; A.disc(A.W * hideX + g * 0.4, top - 70, 90, 'rgba(15,20,40,.95)'); }
-    if (L.via) { A.disc(A.W * 0.5 + g * 0.6, A.H * 0.47, 60, 'rgba(15,22,45,.98)'); S.via = { x: A.W * 0.2 + g * 0.6, y: A.H * 0.47 - 40, r: 36 }; A.disc(S.via.x, S.via.y, 34, D.via ? 'rgba(255,200,100,.35)' : 'rgba(40,50,80,.8)', '#E9C46A', 2); A.text('⛰', S.via.x, S.via.y, { px: 26 }); } else S.via = null;
+    hill(A, A.W * 0.15 + g * 0.3, A.H * 0.36, A.W * 0.6, A.H * 0.2, 'rgba(28,36,64,.95)'); hill(A, A.W * 0.85 + g * 0.3, A.H * 0.38, A.W * 0.6, A.H * 0.18, 'rgba(28,36,64,.95)');
+    const nx = A.W * 0.5 + g, ny = A.H * 0.26;
+    hill(A, nx, ny, A.W * 0.42, A.H * 0.3, 'rgba(36,46,80,.98)', 'rgba(120,140,190,.5)');
+    if (L.fog) for (let i = 0; i < 4; i++) A.rr(-40 + i * A.W / 3 + 20 * Math.sin(A.t * 0.4 + i), A.H * 0.4 + (i % 2) * 8, A.W / 2.4, 34, 17, 'rgba(210,218,235,.32)');
+    if (L.spot) { const hx = L.spot === 'east' ? 0.28 : 0.72; hill(A, A.W * hx + g * 0.6, A.H * 0.3, A.W * 0.34, A.H * 0.34, 'rgba(14,18,36,.99)'); }   // (a shoulder of this hill hides one side)
+    if (L.via) { hill(A, A.W * 0.5 + g * 0.6, A.H * 0.3, A.W * 0.5, A.H * 0.3, 'rgba(14,20,40,.99)'); S.via = { x: A.W * 0.22 + g * 0.6, y: A.H * 0.4, r: 36 }; hill(A, S.via.x, S.via.y - 26, 110, 52, D.via ? 'rgba(120,90,40,.95)' : 'rgba(40,52,86,.98)', '#E9C46A'); } else S.via = null;   // (a ridge between: a middle hill to go through)
+    if (D.lit.includes(L.to)) flame(A, nx, ny, 0.6);
     D.lit.forEach((h, i) => A.disc(A.W * 0.08 + i * 16, 40, 5, '#FFB040'));
     A.text(HILLS[L.to], nx, ny - 60, { px: 14, c: 'rgba(255,240,210,.7)' });
     // this peak: three places to stand, and the pole
@@ -185,8 +186,8 @@ export const REGEL_ACT = stationAct({
     A.rr(Z.altar.x, Z.altar.y, Z.altar.w, Z.altar.h, 20, 'rgba(120,60,30,.45)', '#FF9A40', 3); A.text('🔥 המזבח', Z.altar.x + Z.altar.w / 2, Z.altar.y + 24, { px: 18 });
     A.rr(Z.table.x, Z.table.y, Z.table.w, Z.table.h, 20, 'rgba(90,70,40,.45)', '#E9C46A', 3); A.text('🍽 השולחן בירושלים', Z.table.x + Z.table.w / 2, Z.table.y + 24, { px: 16 });
     for (let e = 0; e < F.eaters; e++) { const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 70 + Math.floor(e / 4) * 34, full = e < v.plates; A.disc(x, y, 14, full ? '#C8904A' : 'rgba(250,250,250,.85)', '#8A6A3A', 2); A.text(e === F.eaters - 1 ? '👵' : '🙂', x, y - 22, { px: 14 }); }
-    purse(A, A.W / 2, 160, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, A.W / 2 + 90, 160, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });
-    A.text(F.he, A.W / 2, 110, { px: 16 });
+    purse(A, D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, A.W / 2 + 46, 230, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });
+    A.text(F.he, A.W / 2, 150, { px: 16 });
     F.beasts.forEach((b, j) => { const p = beastPos(A, D, j); const f = A.has('beast'); const drag = f && f.data.j === j && !f.data.tap; const q = drag ? f : p; A.text(b === 'par' ? '🐂' : '🐑', q.x, q.y, { px: b === 'par' ? 40 : 30 }); if (D.lv >= 3 && (D.put[j] === 'chagiga' || D.put[j] === 'simcha')) A.disc(q.x + 18, q.y + 16, 7, D.pay[j] === 'maaser' ? '#3AA05A' : '#8A5A24'); });
     if (D.phase === 'choose') S.send = bigBtn(A, A.right().x, A.right().y - 20, '🚪', 'שלחו');
     if (D.phase === 'kohen' && v.tables) { const n = D.kohen.length; A.text('🤲', A.W / 2 + [0, -40, 0, 0, 0][n] , A.H / 2 - [0, 0, 0, 40, 0][n], { px: 60 }); A.text('✋✋', A.W / 2, A.H / 2 + 50, { px: 30 }); }

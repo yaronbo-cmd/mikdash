@@ -1,0 +1,137 @@
+/* ── build 161 ── h161/act-lishkot5.js — the two chambers and the two layer-3 works of rank 5 in the world (rules and sources:
+ * m-lishkot5.js). One continuous act each; the material itself is the interface.
+ *  · הפרוכות (the curtain, at the Heichal's west end): RIGHT drags the loose thread out of the tear (too fast: the tear widens a
+ *    thread); then a circle drag TWISTS it — the 24 threads, four colours six each, bind back and the thread thickens; the first pass
+ *    of the needle ends the twist; the weave: over / under, copying the rows beside it.
+ *  · הכרוז (on the duchan's step): tap-and-hold a group = the call; the priests run, the Levites climb, the men stand in rows; B one
+ *    missing in each group (tap him: he joins); C the incoming mishmar first, then the outgoing.
+ *  · תיקון הדרכים וציון הקברות (the map round Jerusalem): C first which road (the pilgrims' load is seen); tap the living picture — the
+ *    grass moves; a sunk grave → tap again: a lime ring; then the pit: pour, tamp with both thumbs, the cart rolls over.
+ *  · הצאן: the finger is the shepherd: RIGHT drag = the push, LEFT up / down = the dog holds that side; the bridge, the field, the
+ *    junction where the child's own caravan crosses. */
+import { makeParochet, makeKaroz, makeDrachim, makeTzon, GROUPS, PR } from './m-lishkot5.js';
+import { stationAct, S5, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit161.js';
+
+const PC = S5.parochet, KZ = S5.karoz, MP = S5.map, HF = S5.hfloor;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pop = (A, s, bad) => A.pop(A.W / 2, 164, s, bad ? '#FFC0A0' : undefined);
+const KINDS4 = ['#3A7BD5', '#8A2A8A', '#D02A2A', '#F2EEE4'];   // (תכלת, ארגמן, תולעת שני, שש)
+
+/* ───────── הפרוכות ───────── */
+export const PAROCHET_ACT = stationAct({
+  k: 'parochet', walk: 'לשכת הפרוכות · הפרוכת נקרעה',
+  stand: { x: PC.x + 4, z: PC.z + 2 }, quiet: { x0: -140, x1: -110, z0: -10, z1: 10 }, fire: 0.05,
+  model: (lv, n) => makeParochet({ lv, n }),
+  place: () => ({ x: PC.x, y: HF + 4, z: PC.z }),
+  cam: () => PC.cam,
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(PC.x + 3, HF, PC.z + 1.5); S.c = A.box(0.2, 8, 9, A.mat('#5A3A8A'), PC.x, HF + 4, PC.z); },
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'pull') { f.data = { y: f.y, t: A.t }; return 'pull'; }
+    if (D.phase === 'twist') { const c = { x: A.W / 2, y: A.H / 2 + 20 }; f.data = { c, a: Math.atan2(f.y - c.y, f.x - c.x) }; return 'twist'; }
+    return null;
+  },
+  move(f, A, D) {
+    if (f.role === 'pull') { const dy = f.y - f.data.y; if (dy <= 0) return; const dt = Math.max(0.016, A.t - f.data.t), d = dy / 320; f.data = { y: f.y, t: A.t }; const r = D.pull(d, d / dt); if (r === 'rip') { A.buzz(40); A.snd('crack'); } }
+    if (f.role === 'twist') { const a = Math.atan2(f.y - f.data.c.y, f.x - f.data.c.x); let da = a - f.data.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; f.data.a = a; if (da > 0) { const was = D.strands; D.twist(da / (2 * Math.PI)); if (D.strands !== was) A.buzz(4); } }
+  },
+  on: { rip(e, A) { pop(A, 'מהר מדי: הקרע התרחב בחוט', 1); }, twist(e, A) { pop(A, 'החוט בחוץ. סובבו אותו: עשרים וארבעה חוטין נקשרים בחזרה'); }, kink(e, A) { pop(A, 'מספיק: החוט מתפתל', 1); }, needle(e, A) { pop(A, e.slack ? 'החוט רפוי מעט: יהיה גל קטן באריג' : 'החוט עבה ומלא. עכשיו אורגים: מעל, מתחת — כמו השורות שלידו', e.slack); }, jump(e, A) { A.buzz(25); A.snd('thud'); }, taut(e, A) { A.snd('ui'); }, row(e, A) { A.snd('chime'); }, whole(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(PC.x + 0.4, HF + 4, PC.z, 26); } catch (er) { /* */ } pop(A, 'הקרע נסגר. לא רואים איפה היה'); } },
+  snapAt: ['twist', 'row'],
+  hint(D) { return { pull: 'גררו למטה, לאט: החוט הרופף יוצא מן הקרע', twist: 'סובבו במעגל: החוטים נקשרים והחוט מתעבה. ואז — "השחילו"', weave: D.lv === 1 ? 'מעל, מתחת, לסירוגין' : 'העתיקו את השורה שלידה: מעל / מתחת' }[D.phase] || ''; },
+  draw(A, D, S) {
+    S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
+    // the curtain's piece: rows of the weave in four colours; the tear in the middle
+    const cw = Math.min(460, A.W - 260), ch = Math.min(280, A.H - 220), x0 = cx - cw / 2, y0 = cy - ch / 2;
+    A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);
+    for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
+    if (D.phase === 'pull') { const len = D.pulled / D.target(); A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); }
+    if (D.phase === 'twist') { A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } A.text(`${n}/24`, cx, cy + 190, { px: 14 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
+    if (D.phase === 'weave') {
+      const rows = D.rows, cs = Math.min(36, (cw - 40) / rows[0].length);
+      rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
+      S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '⬆', 'מעל'), go: () => D.pass('o') }, { ...bigBtn(A, A.left().x, A.left().y, '⬇', 'מתחת'), go: () => D.pass('u') }];
+    }
+  },
+});
+
+/* ───────── הכרוז ───────── */
+const G_NM = { kohanim: 'כהנים לעבודתכם', leviim: 'לויים לדוכנכם', israel: 'ישראל למעמדכם', yotzim: 'המשמרת היוצאת' };
+const G_IC = { kohanim: '👨‍🦲', leviim: '🎶', israel: '🧔', yotzim: '🚶' };
+const kzBox = (A, D) => { const L = D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS, w = Math.min(190, (A.W - 80) / L.length - 14); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w + 14) - w / 2, y: A.H / 2 - 40, w, h: 150 })); };
+export const KAROZ_ACT = stationAct({
+  k: 'karoz', walk: 'הכרוז · על מעלת הדוכן',
+  stand: { x: KZ.at.x, z: KZ.at.z }, quiet: { x0: -45, x1: 5, z0: -25, z1: 25 },
+  model: (lv, n) => makeKaroz({ lv, n }),
+  place: () => ({ x: KZ.at.x, y: KZ.at.y + 2, z: KZ.at.z }),
+  cam: () => KZ.cam,
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#3A6A8A' }); S.k.position.set(KZ.at.x, FL, KZ.at.z); S.ans = {}; },
+  frame(dt, A, D, S) { const f = A.has('call'); if (f && f.data) { f.data.h += dt; if (f.data.h > 0.45 && !f.data.sent) { f.data.sent = 1; const r = D.call(f.data.g); A.snd(r === 'wrong' ? 'thud' : 'bell'); } } for (const g of Object.keys(S.ans)) S.ans[g] = Math.min(1, S.ans[g] + dt * 0.8); },
+  claim(f, A, D, S) {
+    const B = kzBox(A, D);
+    for (const b of B) { if (D.missing[b.g] != null && Math.hypot(f.x - (b.x + b.w + 6), f.y - (b.y + b.h + 20)) < 30) { D.fetch(b.g); A.snd('pop'); return null; } }
+    const b = B.find((q) => f.x >= q.x && f.x <= q.x + q.w && f.y >= q.y && f.y <= q.y + q.h); if (!b) return null; f.data = { g: b.g, h: 0 }; return 'call';
+  },
+  on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'הכל במקום בתמונה אחת. קולו נשמע לשלוש פרסאות'); } },
+  hint(D) { return `הקישו והחזיקו על הקבוצה: ${G_NM[D.now()] || ''}${D.lv >= 2 ? '. חסר מישהו? הקישו עליו קודם' : ''}`; },
+  draw(A, D, S) {
+    kzBox(A, D).forEach((b) => {
+      const done = D.calls.indexOf(b.g) < D.ci, a = S.ans[b.g] == null ? 0 : S.ans[b.g], hold = A.has('call');
+      A.rr(b.x, b.y, b.w, b.h, 16, done ? 'rgba(60,90,60,.75)' : 'rgba(40,30,60,.75)', hold && hold.data && hold.data.g === b.g ? '#FFD24A' : '#8A7A9A', 3);
+      A.text(G_NM[b.g], b.x + b.w / 2, b.y + 18, { px: 13 });
+      for (let i = 0; i < 6; i++) { let x = b.x + 22 + (i % 3) * (b.w - 44) / 2, y = b.y + 60 + Math.floor(i / 3) * 44; if (done && a > 0) { if (b.g === 'kohanim') x += (i % 2 ? 1 : -1) * 40 * a; if (b.g === 'leviim') y -= 30 * a; if (b.g === 'israel') { x = b.x + 22 + (i % 3) * (b.w - 44) / 2; y = b.y + 60 + Math.floor(i / 3) * 34; } if (b.g === 'yotzim') x += 60 * a; } A.text(G_IC[b.g], x, y, { px: 22, stroke: false }); }
+      if (D.missing[b.g] != null) A.text(G_IC[b.g], b.x + b.w + 6, b.y + b.h + 20 + 3 * Math.sin(A.t * 3), { px: 22, stroke: false });
+    });
+  },
+});
+
+/* ───────── תיקון הדרכים וציון הקברות ───────── */
+const drSpots = (A, D) => D.spots.map((s, i) => ({ x: A.W / 2 + (i - (D.spots.length - 1) / 2) * Math.min(150, (A.W - 120) / D.spots.length), y: A.H / 2 + (i % 2 ? 30 : -20) }));
+export const DRACHIM_ACT = stationAct({
+  k: 'drachim', walk: 'תיקון הדרכים · חמישה עשר באדר',
+  stand: { x: 40, z: 40 }, quiet: false,
+  model: (lv, n) => makeDrachim({ lv, n }),
+  place: () => ({ x: 0, y: FL, z: 0 }),
+  cam: () => MP.cam,
+  claim(f, A, D, S) {
+    for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
+    if (D.phase === 'choose') { [0, 1, 2].forEach((i) => { const y = 150 + i * 70; if (f.y > y - 26 && f.y < y + 26) { D.choose(i); A.snd('ui'); } }); return null; }
+    if (D.phase === 'graves') { const P = drSpots(A, D); P.forEach((p, i) => { if (Math.hypot(f.x - p.x, f.y - p.y) < 48) { const s = D.spots[i]; if (!s.seen) D.look(i); else if (!s.lime) { const r = D.mark(i); A.snd(r === 'ok' ? 'chime' : 'thud'); } } }); return null; }
+    return null;
+  },
+  on: { busy(e, A) { pop(A, 'זו הדרך שעולי הרגל באמת הולכים בה'); }, quiet(e, A) { pop(A, 'בדרך הזו כמעט אין עולים', 1); }, grass(e, A) { A.snd('ui'); }, ring(e, A) { A.buzz(10); }, stones(e, A) { pop(A, 'ערימת אבנים: לא קבר. הסיד הלך לחינם', 1); }, noLime(e, A) { pop(A, 'נגמר הסיד', 1); }, pit(e, A) { pop(A, 'עכשיו הבור בדרך: שפכו חצץ והדקו בשני האגודלים'); }, thump(e, A) { A.buzz(12); }, smooth(e, A) { A.snd('fanfare'); pop(A, 'העגלה עוברת חלק'); }, bump(e, A) { pop(A, 'העגלה קופצת', 1); } },
+  hint(D) { return { choose: 'איזו דרך קודם? מספר העולים נראה במפה', graves: 'הקישו על התמונה: העשב זז. קבר שקוע — הקישו שוב: עיגול סיד', pit: 'ימין: שפכו חצץ. שמאל: הדקו. כשהטלאי ישר עם הדרך — העגלה' }[D.phase] || ''; },
+  draw(A, D, S) {
+    S.bt = [];
+    if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
+    if (D.phase === 'graves') { A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? '⚱' : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
+    if (D.phase === 'pit') {
+      const y = A.H / 2; A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
+      if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');
+      S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪨', 'חצץ'), go: () => D.pour(0.12) }, { ...bigBtn(A, A.left().x, A.left().y, '👊', 'הדקו'), go: () => D.tamp() }, { ...bigBtn(A, A.W / 2, A.H - 80, '🛒', 'העגלה', Math.abs(D.level) < 0.08, 34), go: () => D.cart() }];
+    }
+  },
+});
+
+/* ───────── הצאן ───────── */
+export const TZON_ACT = stationAct({
+  k: 'tzon', walk: 'הצאן · מן השדה לשער הצאן',
+  stand: { x: MP.sheepGate.x, z: MP.sheepGate.z }, quiet: false,
+  model: (lv, n) => makeTzon({ lv, n }),
+  place: () => ({ x: MP.sheepGate.x, y: FL, z: MP.sheepGate.z }),
+  cam: () => MP.cam,
+  frame(dt, A, D, S) { const r = A.has('push'), l = A.has('dog'); S.push = r ? clamp((r.x0 - r.x) / 160, 0, 1) : 0; S.dog = l ? (l.y < l.y0 - 30 ? 1 : l.y > l.y0 + 30 ? -1 : 0) : 0; const q = D.step(dt, S.push, S.dog); if (q === 'jam') A.buzz(30); },
+  claim(f, A) { return f.x > A.W / 2 ? 'push' : 'dog'; },
+  on: { bolt(e, A) { A.snd('thud'); A.buzz(40); pop(A, 'מהר מדי: טלה ברח אל הסלעים ונפצע. בעל מום — לא לקרבן', 1); }, grain(e, A) { pop(A, 'הטלאים אוכלים מן השדה: הכלב — לצד הזה', 1); }, jam(e, A) { pop(A, 'על הגשר בשניים: העדר צריך להיות צפוף', 1); }, caravan(e, A) { A.snd('bell'); pop(A, 'השיירה שלכם חוצה את הצומת: חכו'); }, passed(e, A) { pop(A, 'השיירה עברה'); }, gate(e, A, D, S, X) { A.snd('fanfare'); pop(A, `${e.n} טלאים בשער הצאן`); } },
+  hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה מצד אחד: שמאל למעלה — הכלב שומר את הצד' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין: גררו שמאלה — דוחפים את העדר. לאט = כולם יחד'; },
+  draw(A, D, S) {
+    const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
+    A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
+    if (D.lv >= 2) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
+    if (D.lv === 3) { A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
+    A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
+    const cx = X(D.at), sp = 18 + 50 * D.spread;
+    for (let i = 0; i < D.left; i++) { const a = i * 2.4, r = sp * Math.sqrt((i + 1) / D.left); A.text('🐑', cx + 10 + r * Math.cos(a) * 0.8, y + r * Math.sin(a) * 0.6, { px: 16, stroke: false }); }
+    A.text('🧑‍🌾', cx + sp + 40, y, { px: 24, stroke: false }); A.text('🐕', cx, y + (S.dog === 1 ? -sp - 30 : S.dog === -1 ? sp + 30 : sp + 30), { px: 20, stroke: false });
+  },
+});
+export { PR };

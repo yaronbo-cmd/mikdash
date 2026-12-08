@@ -4,7 +4,7 @@ const path = require('path');
 module.exports = async (ctx) => {
   const { pg, log, wait } = ctx;
   const rec = async (tag) => { const v = await pg.evaluate(() => { const g = window.__T.game; const s7 = (g.G || g.state || {}).h165 || {}; return s7.v7 && { stones: s7.v7.stones, roads: s7.v7.roads, mark: s7.v7.mark }; }); log('RECORD', tag, JSON.stringify(v).slice(0, 900)); };
-  const steps = [['#bkia1', 'bkia.cjs'], ['#hovala1', 'hovala.cjs'], ['#choma1', 'choma.cjs'], ['#miluy1', 'miluy.cjs']];
+  const steps = [['#bkia1', 'bkia.cjs'], ['#bkia1', 'bkia.cjs'] /* the region's rock first, then the quarry: the split that makes the stone's record */, ['#hovala1', 'hovala.cjs'], ['#choma1', 'choma.cjs'], ['#miluy1', 'miluy.cjs']];
   for (let i = 0; i < steps.length; i++) {
     const [h, f] = steps[i];
     if (i) { const u = new URL(pg.url()); u.hash = h; await pg.goto(u.toString()); await pg.reload(); await pg.waitForFunction(() => window.__T && window.__T.booted && window.__T.game, null, { polling: 250, timeout: 200000 }); }

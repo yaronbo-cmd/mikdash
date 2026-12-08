@@ -39,3 +39,23 @@ export function sync165(X, M) {
   }
   try { (X.props && X.props.root ? X.props.root : X.scene).add(g); } catch (e) { /* */ }
 }
+
+/** "יומן הבנייה" (spec v7 §7; rule 67, Gemini): when a region closes, ~4 seconds of the region's build in fast motion seen from above —
+ *  every built piece near the region (h139's site group: the courses, the fill, the safe lines; and v7's heap stones) grows back from
+ *  nothing, lowest first, so the wall is seen rising course by course and the valley filling. Only scales the meshes that exist now;
+ *  if the world is rebuilt meanwhile the new meshes simply stand full. */
+export function journal165(X, r, secs = 4) {
+  const R = BOOK.s01.site.regions[r]; if (!R || !X) return false;
+  const groups = []; try { if (window.__H139_SH && window.__H139_SH.g) groups.push(window.__H139_SH.g); } catch (e) { /* */ } if (W7.g) groups.push(W7.g);
+  const T = X.THREE, v = new T.Vector3(), list = [];
+  for (const g of groups) g.traverse((o) => { if (!o.isMesh || o.name === 'h139-road' || o.name === 'h139-board') return; o.getWorldPosition(v); if (Math.hypot(v.x - R.x, v.z - R.z) > 95) return; list.push({ o, y: v.y, s: o.scale.y }); });
+  if (!list.length) return false;
+  list.sort((a, b) => a.y - b.y); const n = list.length;
+  list.forEach((q, i) => { q.d = (secs - 0.7) * (i / n); q.o.scale.y = 0.001; });
+  const t0 = performance.now();
+  const step = () => { const t = (performance.now() - t0) / 1000; let open = false;
+    for (const q of list) { const k = Math.max(0, Math.min(1, (t - q.d) / 0.5)); q.o.scale.y = Math.max(0.001, q.s * k * k * (3 - 2 * k)); if (k < 1) open = true; }
+    if (open && t < secs + 2) requestAnimationFrame(step); else for (const q of list) q.o.scale.y = q.s; };
+  requestAnimationFrame(step);
+  return true;
+}

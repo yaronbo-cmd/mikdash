@@ -48,7 +48,9 @@ export const CHOMA165_ACT = {
       claim(f, A) {
         if (!M) return null; S.idle = 0;
         if (S.lead) { if (f.x >= ZONE.R) { S.lead.ref = S.lead.k; return 'lead'; } return null; }
-        if (S.sign && !S.sign.done) { const c = mineScr(A); if (c && A.dist(f, c) <= 120) { S.sign.path = [{ x: f.x, y: f.y }]; return 'sign'; } return null; }
+        // the signature is an invitation, not a gate (rule 67, Gemini): near "my stone" a drag signs; play goes on meanwhile. Once the
+        // wall is done, any other tap ends the visit unsigned (the stone stays in the wall, without its frame)
+        if (S.sign && !S.sign.done) { const c = mineScr(A); if (c && !S.hook && A.dist(f, c) <= (M.done ? 120 : 70)) { S.sign.path = [{ x: f.x, y: f.y }]; return 'sign'; } if (M.done) { S.sign.done = true; S.sign.skipped = true; maybeEnd(A); return null; } }
         if (M.done) return null;
         if (S.caravan) { for (const [len, p] of [[3, caravanAt(A, -1)], [2, caravanAt(A, 1)]]) if (A.dist(f, p) <= 34) { f.data = { len }; return 'ask'; } S.caravan = false; return null; }
         if (A.dist(f, caravanAt(A)) <= 34) return 'caravan';
@@ -65,12 +67,12 @@ export const CHOMA165_ACT = {
         if (f.role === 'arm') { const U = unitPx(A); S.arm = Math.max(0, Math.min(rowLen(), S.ref.arm + (f.x - f.x0) / U)); }
         else if (f.role === 'drop') {
           if (!S.landed) { S.h = Math.max(0, S.ref.h - (f.y - f.y0) / 40); if (S.h <= 0.001) land(A, f); }
-          else if (!f.data.slid && Math.abs(f.x - S.landed.x0) >= 24) { f.data.slid = true; tighten(A, Math.sign(f.x - S.landed.x0)); }
+          else if (!f.data.slid) { const jag = S.hook && S.hook.q === 'jag', d = Math.abs(f.x - S.landed.x0); if (jag && d >= 24 && !f.data.grind) { f.data.grind = true; A.snd('scrape'); A.buzz(10); A.hint = 'אבן משוננת: היא נגררת על השכנה. המשיכו להחליק'; try { const q = A.at(); X.dust(q.x, q.y, q.z, 5, 1.5); } catch (er) { /* */ } } if (d >= (jag ? 48 : 24)) { f.data.slid = true; tighten(A, Math.sign(f.x - S.landed.x0)); } }   // a jagged stone needs the slide twice as long (spec v7 §5; rule 67, ChatGPT)
         } else if (f.role === 'sign') { S.sign.path.push({ x: f.x, y: f.y }); }
-        else if (f.role === 'lead') { S.lead.k = Math.max(0, Math.min(1.2, S.lead.ref + (f.y0 - f.y) / 150)); }
+        else if (f.role === 'lead') { S.lead.k = Math.max(0, Math.min(1.2, S.lead.ref + (f.y - f.y0) / 150)); }
       },
       up(f, A) {
-        if (f.role === 'pick') { S.hook = M.pile.find((t) => t.id === f.data.id); S.h = S.h0; S.th = 0.35; S.w = 0; A.snd('rope'); A.hint = 'שמאל: הזרוע לאורך החומה. ימין: גררו למטה להורדה, ובלי להרים המשיכו הצידה להידוק'; return; }
+        if (f.role === 'pick') { S.hook = M.pile.find((t) => t.id === f.data.id); S.h = S.h0; S.th = 0.35; S.w = 0; A.snd('rope'); A.hint = 'שמאל: הזרוע. ימין: למטה להורדה, ובלי להרים הצידה להידוק'; return; }
         if (f.role === 'drop' && S.landed && !f.data.slid) { A.hint = 'האבן נחתה. גררו הצידה (ימין) כדי להדק אותה אל שכנתה'; return; }
         if (f.role === 'undo') { if (M.undo()) { A.snd('tap'); A.hint = 'האבן חזרה לערימה'; } return; }
         if (f.role === 'caravan') { S.caravan = true; return; }
@@ -91,8 +93,8 @@ export const CHOMA165_ACT = {
           if (e.k === 'open') { S.cracks.push({ row: M.row, k: M.k, at: e.at, t: 0 }); A.snd('crack'); A.buzz(8); A.hint = 'תפר פתוח מעל תפר: סדק שיער ואבק. שלושה כאלה זה מעל זה, והנדבך גולש'; }
           if (e.k === 'calm') { A.snd('thud'); A.buzz(25); A.hint = 'הקושרת נכנסה: הבליטה נרגעה, האבק נפסק'; }
           if (e.k === 'goldWave') { try { X.perfect('נדבך שלם!', A.at()); } catch (er) { /* */ } }
-          if (e.k === 'courseDone') { S.cracks.forEach((c) => (c.old = true)); const c = camOf(A); try { X.shot(c.eye, c.aim, 0.8); } catch (er) { /* */ } if (!S.sign && M.mine && M.wall.some((cc) => cc.stones.some((t) => t.mine))) { S.sign = { done: false, path: [] }; A.hint = 'האבן שלכם בחומה! העבירו אזמל מסביב לה'; } }
-          if (e.k === 'wallDone') { if (M.lv === 2) { S.lead = { k: 0, ref: 0 }; A.hint = 'גימור: יוצקים עופרת לחריץ ההדק. ימין למעלה, ועוצרים כשהיא מבריקה'; } maybeEnd(A); }
+          if (e.k === 'courseDone') { S.cracks.forEach((c) => (c.old = true)); const c = camOf(A); try { X.shot(c.eye, c.aim, 0.8); } catch (er) { /* */ } if (!S.sign && M.mine && M.wall.some((cc) => cc.stones.some((t) => t.mine))) { S.sign = { done: false, path: [] }; A.hint = 'האבן שלכם בחומה! העבירו אזמל מסביב לה (אפשר גם אחר כך)'; } }
+          if (e.k === 'wallDone') { if (S.sign && !S.sign.done) A.hint = 'החומה עומדת! העבירו אזמל סביב האבן שלכם, או הקישו בכל מקום לסיום'; if (M.lv === 2) { S.lead = { k: 0, ref: 0 }; A.hint = 'גימור: יוצקים עופרת לחריץ ההדק. ימין: משכו למטה, ועוצרים כשהיא מבריקה'; } maybeEnd(A); }
         }
         for (const r of S.rings) r.t += dt; S.rings = S.rings.filter((r) => r.t < 0.8);
         syncMeshes(A);
@@ -122,6 +124,9 @@ export const CHOMA165_ACT = {
         M.pile.forEach((t, i) => { const p = pileAt(A, i), w = t.len * 18; A.rr(p.x - w / 2, p.y - 14, w, 28, 5, t.q === 'jag' ? '#BFAE8A' : '#E2D6BA', t.mine ? '#FFD24A' : '#3A2A14', t.mine ? 4 : 2); if (t.mine) A.text(t.mark || (X.M.st.v7 && X.M.st.v7.mark) || '★', p.x, p.y + 1, { px: 15, c: '#3A2A14', stroke: false }); });
         { const p = caravanAt(A); A.button(p.x, p.y, 28, '🛒', { px: 22 }); if (S.caravan) { A.button(caravanAt(A, -1).x, caravanAt(A, -1).y, 28, '▭▭▭', { px: 12 }); A.button(caravanAt(A, 1).x, caravanAt(A, 1).y, 28, '▭▭', { px: 12 }); } }
         if (M.lv === 2) { const p = turnAt(A); A.button(p.x, p.y, 32, '↻', { px: 28 }); }
+        // level C: while a tie stone hangs, a small top view shows its tail going 3 units back into the fill (rule 67, ChatGPT)
+        if (M.lv === 3 && S.hook && S.hook.len === 1) { const x0 = 18, y0 = 168, u = 14; A.rr(x0 - 6, y0 - 22, 132, 112, 10, 'rgba(24,18,12,.72)', 'rgba(255,235,190,.35)', 2); A.text('מלמעלה', x0 + 60, y0 - 10, { px: 12, stroke: false });
+          A.rr(x0, y0 + 2, 120, u * 4, 3, '#7A5A3A'); A.rr(x0, y0 + u * 4 + 2, 120, 12, 2, '#D9CBA8'); A.rr(x0 + 52, y0 + 2 + u, u, u * 3 + 12, 2, '#EADFC4', '#FFD24A', 2); A.text('מילוי', x0 + 22, y0 + 18, { px: 12, stroke: false }); A.text('קושרת', x0 + 60, y0 + u * 4 + 26, { px: 12, c: '#FFE07A', stroke: false }); }
         // the signature: the chisel's path round "my stone"
         if (S.sign && !S.sign.done) { const c = mineScr(A); if (c) { A.disc(c.x, c.y, 50 + 4 * Math.sin(A.t * 5), null, '#FFD24A', 3); if (S.sign.path.length > 1) for (let i = 1; i < S.sign.path.length; i++) A.seg(S.sign.path[i - 1], S.sign.path[i], 'rgba(255,240,200,.9)', 3); A.text('🔨', c.x + 60, c.y - 40, { px: 24, stroke: false }); } }
         // the lead: a wide slot, its level is the gauge (stop at the silver shine)
@@ -150,7 +155,8 @@ export const CHOMA165_ACT = {
       const t = S.hook, out = M.place(t.id, S.landed.s, dir, { swing: S.landed.swing });
       if (!out.ok) { A.hint = 'אין לאן להדק: הרימו ונסו מקום אחר'; S.landed = null; S.h = 1.2; return; }
       if (S.landed.swing) { const p = unitScr(A, M.row, M.k, out.s + t.len / 2, 1.2); A.pop(p.x, p.y - 20, 'הנחה בתנופה'); }
-      if (t.q === 'jag') A.hint = 'אבן משוננת: ההחלקה ארוכה (כפולה)';
+      if (t.q === 'jag') A.hint = 'האבן המשוננת ננעלה, אחרי החלקה כפולה';
+      if (M.lv === 3 && t.len === 1) { const p = unitScr(A, M.row, M.k, out.s + 0.5, 1.4); A.pop(p.x, p.y - 24, 'הזנב נכנס 3 אמות לתוך המילוי'); }
       S.hook = null; S.landed = null; S.fails = 0; S.th = 0; S.w = 0;
     }
     function syncMeshes(A) {

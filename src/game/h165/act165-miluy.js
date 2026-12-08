@@ -4,7 +4,7 @@
  * heap at 45°, loose earth light, packed dark and heavy, wet glossy; rubble angular; water a stream of 12 dp with its direction; the
  * stretched line between two stakes; the wall's face darkening where earth touches it.
  *  · LEVEL A/B: tap a pour point (top band): the ox wagon comes (level B: the rubble or the earth wagon, chosen top-right). RIGHT drag
- *    UP tilts it (the tilt = the rate; it stays when the finger lifts; down stops). LEFT drag: the rake pulls the top clods along. The
+ *    DOWN tilts it, pulling the tipping rope (the tilt = the rate; it stays when the finger lifts; up stops). LEFT drag: the rake pulls the top clods along. The
  *    roller (right corner): drag it across; a pass over the whole width with the layer full closes the layer, the line rises.
  *  · LEVEL C: RIGHT drag digs (a round lens over the finger shows the cell), the clod flies to the berm flag that the LEFT hand sets; a
  *    tap on the berm packs it. The cloud: 8 s of rain, 3 s to settle, then every drop counted once (the pit, the wall's foot, puddles).
@@ -57,7 +57,7 @@ export const MILUY165_ACT = {
       },
       move(f, A) {
         const c = P(A).cell;
-        if (f.role === 'tilt') M.tilt(S.ref.t + (f.y0 - f.y) / 120);
+        if (f.role === 'tilt') M.tilt(S.ref.t + (f.y - f.y0) / 120);   // down = pull the tipping rope (one direction game-wide, spec §12.2)
         else if (f.role === 'rake') { const to = Math.max(0, Math.min(W - 1, Math.round(S.ref.c + (f.x - f.x0) / c))); while (S.rake !== to) { const nx = S.rake + Math.sign(to - S.rake); M.drag(S.rake, nx); S.rake = nx; } }
         else if (f.role === 'roll') { const x = colAt(A, f.x); S.roll.a = Math.min(S.roll.a, x); S.roll.b = Math.max(S.roll.b, x); S.roll.x = x; }
         else if (f.role === 'flag') M.setFlag(S.ref.x + (f.x - f.x0) / c);
@@ -67,7 +67,7 @@ export const MILUY165_ACT = {
         }
       },
       up(f, A) {
-        if (f.role === 'point') { if (M.call(f.data.i, S.kind)) { A.snd('rope'); A.hint = 'ימין: גררו למעלה כדי להטות את העגלה. למטה עוצרים'; } return; }
+        if (f.role === 'point') { if (M.call(f.data.i, S.kind)) { A.snd('rope'); A.hint = 'ימין: משכו למטה את חבל ההטיה, והעגלה נוטה ושופכת. למעלה עוצרים'; } return; }
         if (f.role === 'kind') { S.kind = f.data.k; A.snd('tap'); return; }
         if (f.role === 'rollBtn') { S.rollMode = !S.rollMode; A.hint = S.rollMode ? 'גררו את המכבש (ימין) לרוחב כל השכבה, במעבר אחד' : ''; return; }
         if (f.role === 'roll') { const r = M.roll(S.roll.a, S.roll.b); S.roll = null; if (r) { A.snd(r.bump ? 'thud' : 'good'); A.buzz(r.bump ? 30 : 12); A.hint = r.bump ? 'גבשושית: המכבש קפץ. מיישרים במגרפה' : r.closed ? 'השכבה הודקה והתכהתה. החוט עלה' : r.full ? 'השכבה עוד לא מלאה עד החוט' : 'מעבר חלקי: המכבש צריך לעבור את כל הרוחב'; if (r.closed) S.rollMode = false; } return; }

@@ -172,7 +172,7 @@ export function act3d(m, X, def) {
     g.setTransform(A.dpr, 0, 0, A.dpr, 0, 0); g.clearRect(0, 0, A.W, A.H);
     if (!A.landed) return;
     try { def.draw && def.draw(g, A); } catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] draw', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
-    if (A.hint) { const w = Math.min(A.W - 40, A.hintW || 520), hy = A.hintY != null ? A.hintY : 96; A.rr(A.W / 2 - w / 2, hy, w, 38, 19, 'rgba(25,16,6,.66)'); A.text(A.hint, A.W / 2, hy + 19, { px: 16, stroke: false }); }   /* A.hintY / A.hintW: an act may move the hint off its play area (build 165) */
+    if (A.hint) { const w = Math.min(A.W - 40, A.hintW || 520), hy = A.hintY != null ? A.hintY : 96; A.rr(A.W / 2 - w / 2, hy, w, 38, 19, 'rgba(25,16,6,.66)'); let px = 16; try { const g = A.g; g.save(); g.font = A.font(16); const tw = g.measureText(A.hint).width; g.restore(); if (tw > w - 28) px = Math.max(11, Math.floor(16 * (w - 28) / tw)); } catch (e) { /* */ } A.text(A.hint, A.W / 2, hy + 19, { px, stroke: false }); }   /* a long hint shrinks to its bar (build 165) */   /* A.hintY / A.hintW: an act may move the hint off its play area (build 165) */
     popsDraw(Math.min(0.05, dt));
   }
   function end() {

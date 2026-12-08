@@ -109,7 +109,7 @@ export function makeCh({ lv = 1, region = 'sw', cfg = 0, mine = null, extraPress
     const before = jointsOf(row, M.placed[M.row]);
     M.placed[M.row].push(rec);
     const after = jointsOf(row, M.placed[M.row]);
-    rec.max += CH.pts.swing; M.max += CH.pts.swing;
+    // build 165 rule 67 (Gemini): the swing is a bonus ABOVE the ceiling, so a patient builder who waits for the sway still reaches 3 stars
     if (o.swing) { rec.got += gain(CH.pts.swing); ev({ k: 'score', why: 'swing', pts: CH.pts.swing, grade: 'good' }); }
     const below = M.below(row.face), found = foundation(row.face);
     for (const p of after.filter((p) => !before.includes(p))) {

@@ -46,7 +46,7 @@ test('h165 wall: every configuration has ≥ 2 geometric arrangements of tied jo
     const sols = solveCh(lv, c, { cap: 30 });
     assert.ok(sols.length >= 2, `choma ${lv}/${c}: ${sols.length}`);
     assert.equal(new Set(sols).size, sols.length);
-    for (const pick of [0, 1]) { const { res } = robotCh(lv, c, { pick }); assert.equal(res.stars, 3, `choma ${lv}/${c}/${pick}`); assert.equal(res.openJoints, 0); }
+    for (const pick of [0, 1]) for (const swing of [true, false]) { const { res } = robotCh(lv, c, { pick, swing }); assert.equal(res.stars, 3, `choma ${lv}/${c}/${pick}/${swing}`); assert.equal(res.openJoints, 0); }
   }
 });
 

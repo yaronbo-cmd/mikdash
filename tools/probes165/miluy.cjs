@@ -20,9 +20,9 @@ module.exports = async ({ pg, st, shot, log, wait }) => {
           const pt = [7, 22, 37].map((p, i) => [Math.abs(p - lo), i]).sort((a, b) => a[0] - b[0])[0][1];
           if (s.lv === 2) await tap(s.kinds[stripLow ? 0 : 1]);
           await tap(s.pts[pt]);
-          await drag([{ x: 500, y: 250 }, { x: 500, y: 220 }, { x: 500, y: 190 }]);   // tilt up (0.5)
+          await drag([{ x: 500, y: 190 }, { x: 500, y: 220 }, { x: 500, y: 250 }]);   // tilt: pull down (0.5)
           await wait(400);
-          await drag([{ x: 500, y: 200 }, { x: 500, y: 260 }, { x: 500, y: 330 }]);   // and down: stop
+          await drag([{ x: 500, y: 330 }, { x: 500, y: 260 }, { x: 500, y: 200 }]);   // and up: stop
         }
         await pg.evaluate((lv) => { const M = window.__T.game.h109.act().probe().model; M.settle(120); const H = () => Array.from({ length: 44 }, (_, x) => M.top(x) + 1);
           for (let it = 0; it < 80; it++) { const u = H(); let bx = -1, b = 0; for (let x = lv === 2 ? 2 : 0; x < 44; x++) { const c = M.at(x, u[x] - 1); if ((c === 2 || c === 5) && u[x] - M.line > b) { b = u[x] - M.line; bx = x; } } if (bx < 0) break; const rub = M.at(bx, u[bx] - 1) === 5; let tgt = -1, d = 99; for (let x = lv === 2 && !rub ? 2 : 0; x < 44; x++) if (u[x] < M.line && Math.abs(x - bx) < d) { d = Math.abs(x - bx); tgt = x; } if (tgt < 0 || !M.drag(bx, tgt)) break; } }, s.lv);

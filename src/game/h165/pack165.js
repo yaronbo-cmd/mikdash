@@ -9,7 +9,8 @@ import { BKIA165_ACT } from './act165-bkia.js';
 import { HOVALA165_ACT } from './act165-hovala.js';
 import { CHOMA165_ACT } from './act165-choma.js';
 import { MILUY165_ACT } from './act165-miluy.js';
-import { sync165 } from './world165.js';
+import { sync165, journal165 } from './world165.js';
+import { BOOK } from '../world/grid.js';
 
 export function makePack165(env = {}) {
   const P = makePack01(env);
@@ -19,6 +20,16 @@ export function makePack165(env = {}) {
   P.create = (save) => createSite165(save);
   P.sync = (M, S0, instant, X) => { sync0(M, S0, instant, X); try { sync165(X, M); } catch (e) { console.warn('[h165] world', e && e.message); } };
   P.rest = (X, M) => { rest0(X, M); try { sync165(X, M); } catch (e) { /* */ } };
+  // "יומן הבנייה": a region done → first 4.5 s over it while its build replays in fast motion, then build 152's shots (the region opened)
+  const pull0 = P.pullView; let Xl = null;
+  P.pullView = (m, M) => {
+    const v = pull0 ? pull0(m, M) : null;
+    if (v && Array.isArray(v.shots)) { const r = M.st.last && M.st.last.region, R = r && BOOK.s01.site.regions[r];
+      if (R && Xl) { try { if (journal165(Xl, r, 4)) v.shots = [[[R.x * 0.85, 150, R.z * 0.85 + 30], [R.x, -30, R.z], 4.5], ...v.shots]; } catch (e) { /* */ } } }
+    return v;
+  };
+  const sync1 = P.sync; P.sync = (M, S0, instant, X) => { if (X) Xl = X; sync1(M, S0, instant, X); };
+  try { window.__J165 = (r) => journal165(Xl, r, 4); } catch (e) { /* (the probes' hand) */ }
   P.v7 = true;
   return P;
 }

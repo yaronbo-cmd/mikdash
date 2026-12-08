@@ -102,11 +102,12 @@ export function createH163(save, env = {}) {
       const s = st.shift; if (!s) return null;
       const R = M._seqOf(roleB);
       const add = R.filter((k) => !s.seq.includes(k));
-      const card = s.card, body = s.seq.filter((k) => k !== card);
+      const card = s.card, body = s.seq.filter((k) => k !== card && !is7(k));
       for (const k of add) s.owner[k] = 1;
       const order = (k) => { const i = DAWN.indexOf(k); return i < 0 ? 99 : i; };
       s.seq = [...body, ...add].sort((a, b) => order(a) - order(b));
       if (card) s.seq.push(card);
+      s.seq = placeTogether(s.seq, s.role, card);   // (the together station stays right after its own station)
       s.helper = s.helper.filter((h) => !add.includes(h));
       s.roleB = roleB;
       // the two alternate (cond. 3): if one child would have two in a row, the other one's next station is offered first — no reorder
@@ -148,6 +149,7 @@ export function createH163(save, env = {}) {
       const out = res.out || {};
       if (out.feat && FEATS7[k] && !st.feats[k]) { st.feats[k] = 1; out.featNew = FEATS7[k]; }
       M.together(k, out);
+      if (k === 'madaf' && out.item) st.lastShelf = out.item;
       if (s) { s.res[k] = { stars, pts: res.pts | 0, lv, perfect: !!res.perfect, out: { yad: out.yad | 0, smooth: !!out.smooth, opened: !!out.opened } }; delete s.mid[k]; if (s.seq[s.i] === k) s.i++; }
       st.last = { id: m.id, k, stars, up, feat: out.featNew || null }; st.cur = null;
       return { up, feat: out.featNew || null };

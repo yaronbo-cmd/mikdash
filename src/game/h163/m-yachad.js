@@ -132,7 +132,8 @@ export function makeMadaf(o = {}) {
     if (M.j >= M.meets) { M.add(by(M.miss, 2), 'hand'); M.emit({ k: 'handed', n: M.j, yad: M.j }); M.finish(); }
     return first;
   };
-  M.out = () => ({ kind, q: M.quality(), yad: M.caught.length, miss: M.miss, prep: prepKind, shelf: prepKind === 'pick' ? M.shelf.slice() : prepKind === 'order' ? M.placed.slice() : [Math.round(M.level * 100) / 100] });
+  M.item = () => (prepKind === 'pick' ? { shelf: kind, logs: M.shelf.filter((i) => M.pile[i].q === 'good').slice(0, 3).map((i) => M.pile[i].q) } : prepKind === 'order' ? { shelf: kind, parts: PARTS.slice() } : { shelf: kind, level: Math.round(clamp(M.level, 0, 1.15) * 100) / 100 });
+  M.out = () => ({ item: M.item(), kind, q: M.quality(), yad: M.caught.length, miss: M.miss, prep: prepKind, shelf: prepKind === 'pick' ? M.shelf.filter((i) => M.pile[i].q === 'good').slice(0, 3) : prepKind === 'order' ? M.placed.slice() : [Math.round(M.level * 100) / 100] });
   return M;
 }
 

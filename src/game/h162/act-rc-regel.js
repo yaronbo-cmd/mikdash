@@ -197,7 +197,7 @@ export const REGEL_ACT = stationAct({
     for (let e = 0; e < F.eaters; e++) {
       const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 50 + Math.floor(e / 4) * 56, full = e < v.plates, old = e === F.eaters - 1, kid = e > 1 && !old;
       const willEmpty = hungry != null && e >= hungry;
-      const py = full ? y + 24 : y + 18;   /* (the plate in front of the chest; an empty one held up and out) */
+      const py = full ? y + 36 : y + 30;   /* (the plate in front of the chest; an empty one held up and out) */
       person(A, x, y + 42, kid ? 0.6 : 0.75, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#C08A50'][e % 4], hat: false, age: old ? 'old' : null, arms: { x, y: py + 2 }, bob: full, ph: e });
       if (willEmpty) A.disc(x, py, 20, 'rgba(255,230,140,.3)');
       A.disc(x, py, 11, full ? '#C8904A' : 'rgba(250,250,250,.95)', '#8A6A3A', 2); if (full) A.disc(x - 2, py - 3, 5, '#8A4A2A');

@@ -14,6 +14,14 @@ import { hebrewDate } from '../../calendar.js';
 // ── m149 ── the stages' ids in their order (state.js / stages.js): stage N = STAGE_IDS[N − 1] ── /m149 ──
 const STAGE_IDS = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal', 'kodesh'];
 
+// ── ichud ── (build 166: the one version — the home names the stage he is on, 0 to 15, then the shifts)
+const STAGE_HE = ['אתר הר הבית', 'חומת העזרה', 'הסורג והחיל', 'שערי העזרה', 'עזרת הנשים', 'שער ניקנור', 'הלשכות', 'יסוד המזבח', 'הסובב', 'גוף המזבח', 'הקרנות', 'הכיור', 'האולם', 'ההיכל', 'קודש הקדשים'];
+function stageNow(g, s0) {
+  if (!s0.ended) return 'שלב 0 · התכנון';
+  const i = STAGE_IDS.findIndex((id) => !(g.st && g.st[id] && g.st[id].done));
+  return i < 0 ? 'הבית בנוי · משמרת במקדש' : `שלב ${i + 1} · ${STAGE_HE[i]}`;
+}
+// ── /ichud ──
 export function createBase141(o = {}) {
   const G = () => (typeof o.G === 'function' ? o.G() : o.G);
   const persist = () => { try { o.persist && o.persist(); } catch (e) { /* */ } };
@@ -41,7 +49,7 @@ export function createBase141(o = {}) {
     try { open = D && D.openList ? D.openList() : []; } catch (e) { open = []; }
     const done = new Set((h.done || []));
     const newGames = C.GAMES.filter((x) => open.some((q) => q.k === x.k) && !(B.b && B.b.rec[x.k])).length;
-    return { lv, wins, s1: of ? have / of : 0, open, openK: [...new Set(open.map((q) => q.k))], kamut: h.s0 || h.regions ? kamut : [], newGames, done, s0done: !!s0.ended, stageName: s0.ended ? 'שלב 1 · אתר הר הבית' : 'שלב 0 · התכנון' };
+    return { lv, wins, s1: of ? have / of : 0, open, openK: [...new Set(open.map((q) => q.k))], kamut: h.s0 || h.regions ? kamut : [], newGames, done, s0done: !!s0.ended, stageName: stageNow(g, s0) };   // ── ichud ── (was stages 0–1 only)
   }
   const hebDate = () => { try { const d = hebrewDate(new Date()); return `${d.dayHe} ב${d.monthHe}`; } catch (e) { return ''; } };
   const roshChodesh = () => { try { const d = hebrewDate(new Date()); return d.day === 1 || d.day === 30; } catch (e) { return false; } };

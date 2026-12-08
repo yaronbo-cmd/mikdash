@@ -412,6 +412,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── /h132 ──
   let { G, isNew } = S.load(store, keyOf(), now());
   let started = false, whole = false, dayOpen = '', tod = null;
+  let b166Trial = false;   // ── ichud ── (build 166: the one trial shift after the kiyor) ──
   let b157Hold = false;   // ── b157 ── (the shift holds its own time of day) ── /b157 ──
   let opening = false;                     // ── build7 ── the opening vision is on screen (the world shows the finished House)
   let H9 = null;   // ── h109 ── the director of stage 01 (h109/director.js): made at the Mount's start, owns the Mount while it is built ── /h109 ──
@@ -3482,7 +3483,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     ui.refresh(); return false;   // (every stage built: the world is his to walk)
   }
   function olamOpen() { openOlam({ stages: olamStages, visit: (n) => olamVisit(n), back: () => olamBack() }); }
-  try { if (h139Use()) BASE.homeSlot('mishmar', { label: 'משמרת במקדש', icon: '🔥', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } if (B164_ON) b164Begin();   /* ── b164 ── ── /b164 ── */ else if (B163_ON) b163Begin();   /* ── b163 ── ── /b163 ── */ else if (B157_ON) b157Begin(); else if (B158_ON) b158Begin(); else if (B159_ON) b159Begin(); else if (B160_ON) b160Begin(); else if (B161_ON) b161Begin();   /* ── b161 ── ── /b161 ── */ else if (B162_ON) b162Begin();   /* ── b162 ── ── /b162 ── */ else if (S.isDone(G, 'kodesh')) b164Begin();   /* ── b164 ── (the home slot plays wave 8, wave 6's superset) ── /b164 ── */ else { try { ui.toast && ui.toast('המשמרת במקדש נפתחת כשהבית נבנה כולו'); } catch (e) { /* */ } } } }); } catch (e) { /* */ }   // ── b157 ── ── /b157 ──
+  try { if (h139Use()) BASE.homeSlot('mishmar', { label: 'משמרת במקדש', icon: '🔥', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } if (B164_ON) b164Begin();   /* ── b164 ── ── /b164 ── */ else if (B163_ON) b163Begin();   /* ── b163 ── ── /b163 ── */ else if (B157_ON) b157Begin(); else if (B158_ON) b158Begin(); else if (B159_ON) b159Begin(); else if (B160_ON) b160Begin(); else if (B161_ON) b161Begin();   /* ── b161 ── ── /b161 ── */ else if (B162_ON) b162Begin();   /* ── b162 ── ── /b162 ── */ else if (S.isDone(G, 'kodesh')) b164Begin();   /* ── b164 ── (the home slot plays wave 8, wave 6's superset) ── /b164 ── */ else if (S.isDone(G, 'kiyor') && !G.b166trial) { b166Trial = true; try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null; const ok = b157Begin(); if (!ok) { b166Trial = false; olamBack(); } try { globalThis.__B166_TRIAL = { ok }; } catch (e) { /* */ } }   /* ── ichud ── (build 166: one trial night shift once the kiyor stands, wave 1, then back home; the full shift after stage 15) */ else if (S.isDone(G, 'kiyor')) { try { ui.toast && ui.toast('משמרת הניסיון הייתה. המשמרות המלאות נפתחות כשהבית נבנה כולו'); } catch (e) { /* */ } } else { try { ui.toast && ui.toast('המשמרת במקדש נפתחת כשהבית נבנה כולו'); } catch (e) { /* */ } } } }); } catch (e) { /* */ }   // ── b157 ── ── /b157 ──
   try { if (h139Use()) BASE.homeSlot('olam', { label: 'ההר שלי', icon: '⛰', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } olamOpen(); } }); } catch (e) { /* */ }
   /** a later stage's own page: the new stages 01–04 before it built by the crews (h151/seed.js) and drawn (one world) */
   function seedPage(n) {
@@ -4474,6 +4475,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     return true;
   }
   function b157Done() {
+    if (b166Trial) { b166Trial = false; G.b166trial = 1; persist(); setTimeout(() => { try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null; olamBack(); }, 400); return; }   // ── ichud ── (the trial shift: one night, then home; "לעבודה!" goes back to the building)
     persist();
     setTimeout(() => { try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null; b157Begin(); }, 400);   // (the next shift: its opening in בית המוקד)
   }

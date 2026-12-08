@@ -13,7 +13,7 @@ import * as C from './catalog.js';
 import { CSS } from './css.js';
 import { ICO, pic } from './icons.js';
 import { createStage } from './look3d.js';
-import { slots as apiSlots, fire, extraRows } from './api.js';   // ── m149 ── (extraRows) ── /m149 ──
+import { slots as apiSlots, fire, extraRows, BASE as API } from './api.js';   // ── ichud ── (+ BASE: the stages done, for the staged home)   // ── m149 ── (extraRows) ── /m149 ──
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => String(Math.max(0, Math.floor(+n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -71,6 +71,15 @@ export function createUI(H, B) {
     const d = document.createElement('div'); d.className = 'b41-dlg'; d.innerHTML = `<div>${html}<div class="row"><button class="b41-btn y" data-a="ok">הבנתי</button></div></div>`;
     parent.appendChild(d); wire(d, { ok: () => d.remove() }); d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
   }
+  // ── ichud ── a locked home button: which stage opens it
+  const STAGE_HE166 = ['התכנון', 'אתר הר הבית', 'חומת העזרה', 'הסורג והחיל', 'שערי העזרה', 'עזרת הנשים', 'שער ניקנור', 'הלשכות', 'יסוד המזבח', 'הסובב', 'גוף המזבח', 'הקרנות', 'הכיור', 'האולם', 'ההיכל', 'קודש הקדשים'];
+  function lockSay(n) {
+    const par = (home && home.isConnected) ? home : document.body;
+    const d = document.createElement('div'); d.className = 'b41-dlg';
+    d.innerHTML = `<div><h3 class="b41-t">${ICO.lockS} עוד מעט</h3><div class="b41-why"><span>נפתח כשמסיימים את שלב ${n}: <b>${esc(STAGE_HE166[n] || '')}</b></span><span>הכפתור הצהוב "לעבודה!" מקדם אותך לשם</span></div><div class="row"><button class="b41-btn y" data-a="ok">לעבודה!</button></div></div>`;
+    par.appendChild(d); wire(d, { ok: () => d.remove() }); d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
+  }
+  // ── /ichud ──
   const barsUpdate = (bump) => { for (const r of bars) { if (!r.el.isConnected) { bars.delete(r); continue; } r.update(bump); } fire('purse', B.purse()); };
   /** count a number up in an element, with the coins' ticks */
   async function countUp(el, from, to, ms = 700, tick = 'xpTick') {
@@ -101,6 +110,7 @@ export function createUI(H, B) {
     const p = P(), open = p.open || [];
     if (!open.length) return null;
     const m = open[0], g = C.GAMES.find((x) => x.k === m.k);
+    if (!g && !m.title) return null;   // ── ichud ── (a later stage's work without a Hebrew name here: the home shows the stage instead, never an id)
     return { k: m.k, n: (g && g.n) || m.title || m.k, lv: m.lv | 0 || 1 };
   }
   function profileCard() {
@@ -112,15 +122,22 @@ export function createUI(H, B) {
   function homeHtml() {
     const nw = nextWork(), p = P(), dotOsef = C.ALL.filter((x) => B.isNew(x.id)).length, dotMis = (p.newGames || 0);
     const sl = apiSlots();
+    // ── ichud ── (build 166, rule-67 review of the one version: both tools — a new child sees "לעבודה!", "ההר שלי", the profile and the
+    // purse first; every other button opens with the building, shown meanwhile as a locked tile that names the stage that opens it)
+    const DONE = (() => { try { return API.stagesDone() || []; } catch (e) { return []; } })(), MAXD = DONE.length ? Math.max(...DONE) : -1;
+    const OPEN_AFTER = { shop: 1, osef: 1, missions: 2, games: 0, midrash: 3, crews154: 5, orders155: 5, mishmar: 12 };   // (mishmar: the trial shift after the kiyor)
+    const opened = (k) => !(k in OPEN_AFTER) || MAXD >= OPEN_AFTER[k] || !!globalThis.__ICHUD_ALL;
+    const lockTile = (k, ico, n) => `<button class="b41-btn b41-tile lock" data-a="later" data-k="${OPEN_AFTER[k]}">${ico}<span class="b41-t">${n}</span>${ICO.lockS}</button>`;
+    // ── /ichud ──
     const tile = (a, ico, n, dot, lock) => `<button class="b41-btn b41-tile${lock ? ' lock' : ''}" data-a="${a}">${ico}<span class="b41-t">${n}</span>${dot ? `<span class="b41-dot">${dot}</span>` : ''}${lock ? ICO.lockS : ''}</button>`;
-    const extra = (side) => sl.filter(([, o]) => (o.side || 'left') === side).map(([k, o]) => tile('slot', o.icon || ICO.osef, esc(o.label || k), (() => { try { const n = o.badge ? o.badge() : 0; return typeof n === 'number' && n > 9 ? '9+' : n; } catch (e) { return 0; } })(), false).replace('data-a="slot"', `data-a="slot" data-k="${esc(k)}"`)).join('');
+    const extra = (side) => sl.filter(([, o]) => (o.side || 'left') === side).map(([k, o]) => !opened(k) ? lockTile(k, o.icon || ICO.osef, esc(o.label || k)) : tile('slot', o.icon || ICO.osef, esc(o.label || k), (() => { try { const n = o.badge ? o.badge() : 0; return typeof n === 'number' && n > 9 ? '9+' : n; } catch (e) { return 0; } })(), false).replace('data-a="slot"', `data-a="slot" data-k="${esc(k)}"`)).join('');
     const L = C.LOOKS.find((x) => x.id === B.b.look) || C.LOOKS[0];
     return `<div class="b41-bg"></div><div class="b41-rays"></div><div class="b41-stage"><canvas></canvas></div>
       <div class="b41-top">${profileCard()}<div class="b41-pb"></div><button class="b41-btn w b41-menu" data-a="menu" aria-label="תפריט">${ICO.menu}${B.b.log.filter((x) => x.t > (B.b.lastIn || 0)).length ? '<span class="b41-dot" style="min-width:16px;height:16px;top:-7px;left:-7px"></span>' : ''}</button></div>
-      <div class="b41-col l${3 + sl.filter(([, o]) => (o.side || 'left') === 'left').length > 4 ? ' many' : ''}">${tile('shop', ICO.shop, 'שוק')}${tile('osef', ICO.osef, 'אוסף', dotOsef)}${tile('missions', ICO.missions, 'משימות', dotMis)}${extra('left')}</div>
+      <div class="b41-col l${3 + sl.filter(([, o]) => (o.side || 'left') === 'left').length > 4 ? ' many' : ''}">${opened('shop') ? tile('shop', ICO.shop, 'שוק') : lockTile('shop', ICO.shop, 'שוק')}${opened('osef') ? tile('osef', ICO.osef, 'אוסף', dotOsef) : lockTile('osef', ICO.osef, 'אוסף')}${opened('missions') ? tile('missions', ICO.missions, 'משימות', dotMis) : lockTile('missions', ICO.missions, 'משימות')}${extra('left')}</div>
       <div class="b41-col r s2${1 + sl.filter(([, o]) => o.side === 'right').length > 4 ? ' many' : ''}">${tile('team', ICO.team, 'הצוות', (() => { try { return EXT.teamDot ? EXT.teamDot() : 0; } catch (e) { return 0; } })(), !EXT.screens.has('team'))}${extra('right')}</div>${EXT.home.map((f) => { try { return f() || ''; } catch (e) { return ''; } }).join('')}
       <div class="b41-name"><b class="b41-t">${esc(L.n)}</b><small class="b41-t">${esc(p.stageName || '')}</small></div>
-      <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`;
+      <div class="b41-go">${nw ? `<button class="b41-btn b41-next" data-a="work" data-k="${nw.k}"><small>העבודה הבאה</small><b class="b41-t">${esc(nw.n)}</b><small>רמה ${LV[nw.lv]}</small></button>` : p.stageName ? `<button class="b41-btn b41-next" data-a="work"><small>היעד הבא</small><b class="b41-t">${esc(p.stageName)}</b><small>ממשיכים מאיפה שעצרת</small></button>` : ''}<button class="b41-btn y b41-work${nw ? ' pulse' : ''}" data-a="work">לעבודה!</button></div>`;
   }
   function openHome(o = {}) {
     if (home) { refreshHome(); return; }
@@ -138,6 +155,7 @@ export function createUI(H, B) {
       kamut: () => screen('kamut'), news: () => screen('news'), team: () => screen('team'),
       slot: (k) => { const s = apiSlots().find(([key]) => key === k); if (s && s[1].onTap) { try { s[1].onTap(); } catch (e) { console.warn('[b141] slot', e && e.message); } } },
       work: (k) => goWork(k),
+      later: (k, b) => { try { b.classList.remove('u-shake'); void b.offsetWidth; b.classList.add('u-shake'); } catch (e) { /* */ } snd('pop', { level: 1 }); buzz(10); lockSay(+k); },   // ── ichud ──
       x150: (k, b) => { const f = EXT.acts && EXT.acts[k]; if (f) { try { f(b); } catch (e) { console.warn('[b150] act', k, e && e.message); } } },   // ── b150 ── ── /b150 ──
     });
     if (B.b.choice === 'p50') setTimeout(() => choosePair(home), 400);

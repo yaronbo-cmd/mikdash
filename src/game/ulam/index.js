@@ -300,7 +300,8 @@ export function mountUlam(o = {}) {
 .u142w[hidden]{display:none}`;
   document.head.appendChild(st);
   const tick = () => {
-    const hide = !!root || running || B.busy();
+    const early = (() => { try { const d = globalThis.__BASE141 && globalThis.__BASE141.stagesDone(); return Array.isArray(d) && !d.length && !globalThis.__ICHUD_ALL; } catch (e) { return false; } })();   // ── ichud ── (build 166: the world's games button waits for stage 0's end, as the home's)
+    const hide = !!root || running || B.busy() || early;
     wrap.hidden = hide;
     if (!hide) { try { b.querySelector('.u-wdot').hidden = !(M.redDot(ulam(), now(), { daily: !!REG.daily }) || seferPending(ulam()) > 0); } catch (e) { /* */ } }
   };

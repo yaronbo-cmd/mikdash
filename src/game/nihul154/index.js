@@ -178,7 +178,7 @@ function start(g) {
   const NAMES = { maalot: 'המעלות', ot: 'האות', steps: 'המעלות', gazit: 'הגזית', vault: 'הקשתות' };
   const hist = () => (W.n.hist.length ? `<div class="n154-hist">${W.n.hist.slice(0, 5).map((h) => '· ' + esc(h.txt)).join('<br>')}</div>` : '');
   U.ext.addScreen('crews', 'צוותי משמרת', drawCrews);
-  BASE.homeSlot('crews154', { label: 'צוותים', icon: '<span style="font-size:30px;line-height:1">👷</span>', side: 'right', badge: () => (W.n.shift ? 1 : 0), onTap: () => U.screen('crews') });
+  BASE.homeSlot('crews154', { label: 'צוותי עבודה',   /* ── ichud ── (was 'צוותים', too close to 'הצוות') */  icon: '<span style="font-size:30px;line-height:1">👷</span>', side: 'right', badge: () => (W.n.shift ? 1 : 0), onTap: () => U.screen('crews') });
 
   /* ───────── the messenger (§3.10) ───────── */
   let card = null;

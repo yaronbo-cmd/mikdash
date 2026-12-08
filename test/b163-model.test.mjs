@@ -58,10 +58,10 @@ test('madaf friend: the friend\'s thumb is the hand; a bundle\'s item skips the 
 
 test('knafayim: pushing with the helper\'s rhythm = one voice; pushing alone fast = creaks and a slam', () => {
   const D = makeKnafayim({ lv: 1, n: 0, style: 'diyuk' });
-  for (let i = 0; i < 2000 && !D.done; i++) { if (D.a[0] < D.a[1] + 0.02) D.push(0, 0.55, 0.02); D.time(0.02); }
+  for (let i = 0; i < 2000 && !D.done; i++) { if (D.a[0] < D.a[1] + 0.02) D.push(0, 0.55); D.time(0.02); }
   assert.ok(D.done); assert.ok(D.out().smooth, 'creaks ' + D.creaks);
   const E = makeKnafayim({ lv: 1, n: 0 });
-  for (let i = 0; i < 2000 && !E.done; i++) { E.push(0, 1, 0.02); E.time(0.02); }
+  for (let i = 0; i < 2000 && !E.done; i++) { E.push(0, 1); E.time(0.02); }
   assert.ok(E.done); assert.ok(E.creaks > 0); assert.ok(E.result().pts < D.result().pts);
 });
 

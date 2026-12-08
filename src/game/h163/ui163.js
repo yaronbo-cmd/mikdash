@@ -10,7 +10,7 @@ const css = (b) => `min-width:112px;min-height:56px;border-radius:16px;border:2p
 /** a DOM card over the world; resolves with the button's value (an input, when asked for, comes back as { v, text }) */
 export function card(html, buttons, o = {}) {
   return new Promise((res) => {
-    const el = document.createElement('div'); el.className = 'h109-ui h161-card h163-card';
+    const el = document.createElement('div'); el.className = 'h109-ui h160-card h161-card h163-card';
     el.style.cssText = 'position:fixed;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;background:rgba(5,10,25,.55);direction:rtl;font-family:Heebo,system-ui,sans-serif';
     el.innerHTML = `<div style="background:linear-gradient(#2A2140,#17122A);border:2px solid #E9C46A;border-radius:22px;padding:14px 18px;max-width:min(94vw,660px);max-height:92vh;overflow:auto;color:#FFF6E0;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)">${html}${o.input ? `<div style="margin-top:10px"><input class="in" dir="ltr" autocomplete="off" spellcheck="false" placeholder="${o.input}" style="width:min(80vw,460px);min-height:48px;border-radius:12px;border:2px solid #E9C46A;background:#0E0A1A;color:#FFF;font:600 15px system-ui;padding:4px 10px"></div>` : ''}<div class="b" style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap"></div></div>`;
     const B = el.querySelector('.b'), I = el.querySelector('.in');
@@ -55,12 +55,11 @@ async function friendWho(Y) {
 }
 /** the friend's role (two on one phone): his role's stations join the shift */
 export async function friendRole(M, open, names) {
-  const s = M.st.shift; if (!s) return null;
-  const B = open.filter((r) => r !== s.role && r !== 'memune').map((r) => ({ label: `${names[r] || r}`, v: r }));
+  const B = open.filter((r) => r !== 'memune').map((r) => ({ label: `${names[r] || r}`, v: r }));
   if (!B.length) return null;
   B.push({ label: 'רק עוזר לי', v: '' });
   const r = await card(`<div style="font-size:19px;font-weight:800">${M.Y.friend.sym} ${M.Y.friend.nick}: איזה תפקיד?</div><div style="margin-top:4px;font-size:13px;opacity:.85">כל אחד בעל התחנות שלו; בתחנה של השני — אתם היד השנייה</div>`, B);
-  if (r) M.addRole(r);
+  M._roleB = r || null;   // (the friend chooses first; begin() merges his role into the shift)
   return r || null;
 }
 /** the parents' gate (one, for sending and receiving): an adult's sum */
@@ -105,13 +104,13 @@ export function bubbles(M, on) {
   if (!on) { if (BB) { BB.el.remove(); BB.flag && BB.flag.remove(); BB = null; } return; }
   if (BB) return;
   const el = document.createElement('div'); el.className = 'h109-ui h163-bub';
-  el.style.cssText = 'position:fixed;left:12px;top:64px;z-index:60;width:58px;height:58px;border-radius:50%;background:#2E5A3A;border:3px solid #9FD08A;display:flex;align-items:center;justify-content:center;font-size:28px;touch-action:none;user-select:none';
+  el.style.cssText = 'position:fixed;left:12px;top:108px;z-index:60;width:58px;height:58px;border-radius:50%;background:#2E5A3A;border:3px solid #9FD08A;display:flex;align-items:center;justify-content:center;font-size:28px;touch-action:none;user-select:none';
   el.textContent = '💬'; document.body.appendChild(el);
   BB = { el, last: 'ready', flag: null, opened: 0 };
   let t0 = 0, timer = 0;
   const show = (k, who) => {
     const b = BUB[k], p = document.createElement('div'); p.className = 'h109-ui';
-    p.style.cssText = `position:fixed;${who ? 'left:84px' : 'left:84px'};top:${who ? 132 : 66}px;z-index:61;background:${who ? '#2A3A5A' : '#3A2E5A'};border:2px solid #FFE9A0;border-radius:18px;padding:6px 14px;color:#FFF;font:800 18px Heebo,system-ui;direction:rtl;pointer-events:none`;
+    p.style.cssText = `position:fixed;${who ? 'left:84px' : 'left:84px'};top:${who ? 172 : 110}px;z-index:61;background:${who ? '#2A3A5A' : '#3A2E5A'};border:2px solid #FFE9A0;border-radius:18px;padding:6px 14px;color:#FFF;font:800 18px Heebo,system-ui;direction:rtl;pointer-events:none`;
     p.textContent = `${who ? who + ': ' : ''}${b.ic} ${b.w}`; document.body.appendChild(p);
     setTimeout(() => p.remove(), 1600);
   };
@@ -129,7 +128,7 @@ export function bubbles(M, on) {
   const wheel = () => {
     const w = document.createElement('div'); w.className = 'h109-ui';
     w.style.cssText = 'position:fixed;inset:0;z-index:62;background:rgba(5,10,25,.35)';
-    const ks = Object.keys(BUB), cx = 110, cy = 150, R = 92;
+    const ks = Object.keys(BUB), cx = 120, cy = 210, R = 88;
     ks.forEach((k, i) => { const a = -Math.PI / 2 + (i / ks.length) * Math.PI * 2, b = document.createElement('button');
       b.style.cssText = `position:fixed;left:${cx + R * Math.cos(a) - 36}px;top:${cy + R * Math.sin(a) - 36}px;width:72px;height:72px;border-radius:50%;border:2px solid #FFE9A0;background:#3A2E5A;color:#FFF;font:800 12px Heebo,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center`;
       b.innerHTML = `<span style="font-size:24px">${BUB[k].ic}</span>${BUB[k].w}`;

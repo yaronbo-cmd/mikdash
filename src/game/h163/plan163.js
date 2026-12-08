@@ -91,6 +91,7 @@ export function createH163(save, env = {}) {
       const s = M5.begin(role, kind, day);
       if (!s || s.kind === 'lishka') return s;
       s.way = Y.way; s.owner = {};
+      roleB = roleB || M._roleB || null; M._roleB = null;
       if (Y.way === 'friend' && roleB && roleB !== s.role) M.addRole(roleB);
       s.seq = placeTogether(s.seq, s.role, s.card);
       const T = TOGETHER[s.role] || TOGETHER.shomer; s.shelf = T.shelf || null;

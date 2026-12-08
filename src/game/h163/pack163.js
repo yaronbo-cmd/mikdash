@@ -22,7 +22,7 @@ function symsFrom(res = {}) {
 
 export function makePack163(env = {}) {
   Object.assign(ENV, env);
-  const P161 = makePack161({ test: false, lv: ENV.lv, setTime: ENV.setTime, restoreTime: ENV.restoreTime });
+  const P161 = makePack161({ test: false, lv: ENV.lv, setTime: ENV.setTime, restoreTime: ENV.restoreTime, icons: ICONS });
   let X0 = null;
   const P = Object.assign({}, P161, {
     id: 'mishmar', key: 'h163', name: 'משמרת במקדש', PLAN, icon: '🔥',
@@ -76,8 +76,9 @@ export function makePack163(env = {}) {
     if (ENV.code) { const c = ENV.code; ENV.code = null; try { await bundleIn(M, c); } catch (e) { /* */ } try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ } }
     const way = await wayPick(M);
     if (way === 'mafteach' || way === 'maftechot') { M.begin('lishka:' + way, 'lishka', day()); X.save && X.save(); return; }
+    if (way === 'friend') await friendRole(M, rolesOpen(M.st), NAMES);
     await P161.before(null, X, M);
-    if (way === 'friend' && M.shift() && M.shift().kind !== 'lishka') { await friendRole(M, rolesOpen(M.st), NAMES); X.save && X.save(); }
+    M._roleB = null;
     bubbles(M, true);
   }
   /** #test163: every together act at every level; a whole shift with a friend */

@@ -12,7 +12,8 @@
  *          entries [{ id, kind, x, z, y?, cell, label, src }] (cell = nameOf(cellOf(x, z)); src: the source, or "המחשה"), and the
  *          stage's own tables the code reads its places from (stage 05: h120/layout.js, routes.js and model.js read BOOK.s05)
  */
-import { KIYOR, KIYOR_MECHANISM, GAZIT, ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL, ULAM_TABLES, HEICHAL, KODESH, UPPER_OPENINGS, AMAH_TRAKSIN } from '../../places.js';   // ── h136 ── (+ stage 13's: the Ulam, the Heichal's door, the steps, the levels, the tables) ── /h136 ──   // ── h135 ── (stage 12's places are derived from the shared map) ── /h135 ──
+import { KIYOR, KIYOR_MECHANISM, GAZIT, ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL, ULAM_TABLES, HEICHAL, KODESH, UPPER_OPENINGS, AMAH_TRAKSIN } from '../../places.js';
+import { MENORAH as B160_MENORAH, MENORAH_STONE as B160_STONE, GOLD_ALTAR as B160_GALTAR, SHULCHAN as B160_SHULCHAN, GATES as B160_GATES } from '../../places.js';   // ── b160 ── (build 160: the Heichal's vessels and the court's gates for wave 4) ── /b160 ──   // ── h136 ── (+ stage 13's: the Ulam, the Heichal's door, the steps, the levels, the tables) ── /h136 ──   // ── h135 ── (stage 12's places are derived from the shared map) ── /h135 ──
 export const CELL = 25;
 export const EAST = 277;          // mount.js PLAT.X1: the east wall's face
 export const NORTH = -183.5;      // mount.js SQUARE.z0: the 500-amah square's north edge
@@ -119,6 +120,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB4 = sB4();   // ── b160 ── (build 160: Phase B wave 4 = rank 4 "מומחה", the Heichal — stations 10, 11, 12, 17, 18, the cards, three chambers, the water map; table docs/specs/sefer-ktovot-he.md) ── /b160 ──
   stages.sB3 = sB3();   // ── b159 ── (build 159: Phase B wave 3 = rank 3 — stations 3, 13, 14, 22, 23, the cards, three chambers, the wood caravan's map; table docs/specs/sefer-ktovot-he.md) ── /b159 ──
   stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
   stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
@@ -2263,5 +2265,45 @@ function sB3() {
   };
 }
 // ── /b159 ──
+
+// ── b160 ── build 160: Phase B wave 4 = rank 4 "מומחה", the Heichal (docs/specs/shlav-b-he.md v4.4 §3.10–3.12, §3.17–3.18, §4.2, §6.1,
+// §6.2; the wave's detail docs/brainstorm/shlav-b-gal-4/). The Heichal from places.js: inside x −138 … −98, z ±10, floor y 22; its door
+// (the great gate) x −98 … −92, z ±5, 20 high; the wicket and the cell north of it (Tamid 3:7: "בא לו לפשפש הצפוני... נכנס לתא ומן
+// התא להיכל"), places [מח] by the spec's rows. The menorah (−125, 7.5), its stone (−122.8, 7.5), the golden altar (−121, 0), the table
+// (−125, −7.5): places.js (illustrations). The machta's pour at the kevesh's foot and the amah south of the altar: the spec's rows.
+function sB4() {
+  const FL = 16, TOP = 25, HF = 22, H = HEICHAL, HD = HEICHAL_DOOR, MN = B160_MENORAH, ST = B160_STONE, GA = B160_GALTAR, SH = B160_SHULCHAN, G = B160_GATES;
+  return {
+    src: 'תמיד ג, ו–ט; ה, ה–ו; ו, א; מידות א, ד; א, ט; זבחים ה, ג; י, ד; צג, ב; מנחות יא, א–ד; צד, א; ויקרא יב; שקלים ה, א; ירושלמי שקלים ה, א; יומא לא, א',
+    floor: FL, top: TOP, hfloor: HF,
+    heichal: { x0: H.x0, x1: H.x1, z0: H.z0, z1: H.z1, y0: HF },
+    // station 10: the great gate (its leaves hinge at the inner face x −98, z ±5), the north wicket in the Ulam's face and the cell
+    shaar: { gate: { x: H.x1, z: 0, y: HF, w: HD.z1 - HD.z0, h: HD.y1 - HD.y0 }, wicket: { x: -93, z: -8 }, ta: { x: -95, z: -12 }, stand: { x: -104, z: -3 },
+      cam: { key: { eye: [-106, HF + 5, -6.5], aim: [-98.2, HF + 3.6, -1] }, gate: { eye: [-116, HF + 8, 0], aim: [-98, HF + 6, 0] }, jericho: { eye: [60, 140, 40], aim: [400, 0, 0] } },
+      src: 'תמיד ג, ו–ח' },
+    // station 11: the golden altar, a cubit square and two high (places.js GOLD_ALTAR)
+    zahav: { x: GA.x, z: GA.z, y: HF + GA.h, w: GA.w, stand: { x: GA.x + 2.2, z: GA.z + 1.6 }, cam: { eye: [GA.x + 2.4, HF + 4.2, GA.z + 1.6], aim: [GA.x, HF + GA.h, GA.z] }, src: 'תמיד ג, ט; ו, א' },
+    // station 12: the menorah and the stone of three steps before it (places.js MENORAH, MENORAH_STONE); the lamps run east–west (Rashi Shabbat 22b)
+    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
+    shulchan: { x: SH.x, z: SH.z },
+    // station 17: the second pyre on the altar's top, the pour at the kevesh's foot, the amah south of it
+    machta: { pyre: { x: -49.5, z: 6.5 }, pour: { x: -38, z: 14 }, amah: { x: -54.6, z: 12 }, stand: { x: -36, z: 17 }, cam: { eye: [-33, FL + 7, 21], aim: [-39, FL + 0.6, 13] }, src: 'תמיד ה, ה; יומא ד, ד' },
+    // station 18: the throw between the Ulam and the altar (x −76 … −55, z −10 … 10)
+    magrefa: { zone: { x0: -76, x1: -55, z0: -10, z1: 10 }, from: { x: -57, z: 0 }, stand: { x: -56, z: 2 }, cam: { eye: [-50, FL + 3.2, 3], aim: [-66, FL, 0] }, high: { eye: [60, 160, 120], aim: [-60, 16, 0] }, src: 'תמיד ה, ו' },
+    // the cards of rank 4: the sovev's four corners (Rambam Maaseh haKorbanot 5:10: from the SE round to the SW), the gate of Nikanor
+    card4: { corners: { se: { x: -24.5, z: 10 }, ne: { x: -24.5, z: -17 }, nw: { x: -51.5, z: -17 }, sw: { x: -51.5, z: 10 } }, sovev: 23, nikanor: { x: -6, z: 0 }, north: { x: -38, z: -40 },
+      cam: { sovev: { eye: [-14, 36, 28], aim: [-38, 23, -3.5] }, gate: { eye: [8, 22, 10], aim: [-4, 17, 0] } }, src: 'זבחים ה, ג; צג, ב; י, ד; סוטה א, ה' },
+    // the chambers of rank 4: the shewbread makers (בית גרמו), Ben Achiya's, and the locking (בית המוקד, the court's seven gates)
+    lechem: { x: -148, z: -63, door: { x: -148, z: -56 }, cam: { eye: [-138, 26, -44], aim: [-148, 17, -57] }, src: 'מנחות יא, א–ד; צד, א; שקלים ה, א' },
+    benachiya: { x: -55, z: -62, door: { x: -55, z: -56 }, cam: { eye: [-45, 25, -44], aim: [-55, 17, -57] }, src: 'שקלים ה, א; ירושלמי שקלים ה, א' },
+    neilah: { moked: { x: -160, z: -70.5 }, gates: [['moked', G.moked], ['korban', G.korban], ['nitzotz', G.nitzotz], ['nikanor', G.nikanor], ['mayim', G.mayim], ['bechorot', G.bechorot], ['delek', G.delek]].map(([k, p]) => ({ k, x: p.x, z: p.z })),
+      cam: { night: { eye: [80, 180, 150], aim: [-60, 16, 0] } }, src: 'מידות א, ד; א, ט; שקלים ה, א' },
+    // layer 3: the water works on the map round Jerusalem (the camera high over the Mount, as the caravan's)
+    mayim: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, src: 'שקלים ה, א; ירושלמי שקלים ה, א; יומא לא, א' },
+    // the rank-up ceremony "מומחה": the two keys at the great gate, then the five new stations
+    rankUp: { gate: { x: -92, z: 0, y: HF }, tour: [[-98, HF + 4, 0], [GA.x, HF + 2, GA.z], [MN.x, HF + 3, MN.z], [-38, FL, 14], [-66, FL, 0]] },
+  };
+}
+// ── /b160 ──
 
 export const BOOK = makeBook();

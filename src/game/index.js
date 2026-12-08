@@ -92,6 +92,7 @@ import { makePack160 } from './h160/pack160.js';   // ── b160 ── (build 
 import { makePack161 } from './h161/pack161.js';   // ── b161 ── (build 161: Phase B wave 5 = rank 5 "מצטיין המשמרת", the peak, docs/specs/shlav-b-he.md §13.1 item 5) ── /b161 ──
 import { makePack162 } from './h162/pack162.js';   // ── b162 ── (build 162: Phase B wave 6 = the calendar, docs/specs/shlav-b-he.md §13.1 item 6) ── /b162 ──
 import { makePack163 } from './h163/pack163.js';   // ── b163 ── (build 163: Phase B wave 7 = together without a server, docs/specs/shlav-b-he.md §9, §13.1 item 7) ── /b163 ──
+import { makePack164 } from './h164/pack164.js';   // ── b164 ── (build 164: Phase B wave 8 = the rest of the year, docs/specs/shlav-b-he.md §13.1 item 8) ── /b164 ──
 import { makePack159 } from './h159/pack159.js';   // ── b159 ── (build 159: Phase B wave 3 = rank 3 "ותיק", docs/specs/shlav-b-he.md §13.1 item 3) ── /b159 ──   // ── b158 ── (build 158: Phase B wave 2 = rank 2 "מיומן", docs/specs/shlav-b-he.md §13.1 item 2) ── /b158 ──
 import { makePack157 } from './h157/pack157.js';   // ── b157 ── (build 157: Phase B wave 1 — one shift in the Temple at night, docs/specs/shlav-b-he.md §13.2) ── /b157 ──
 import { makePack01 } from './h139/pack.js';   // ── h139 ── (build 139: the NEW stage 01 "אתר הר הבית", the same director) ── /h139 ──
@@ -391,6 +392,20 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const B163_KEEP = (() => { try { return !!globalThis.__B163_KEEP; } catch (e) { return false; } })();
   if (B163_PAGE && !B163_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /b163 ──
+  // ── b164 ── Phase B wave 8 (build 164, the last): #shift164 (a fresh game, stages 01–15 done; the day's board, then the shift),
+  // #test164 (every wave-8 minigame at every level), #b164=kupot2 (one at its level), #rank164 (rank 5 from the start),
+  // #yom164=<kind> (any day: shavuot bikurim rh taanit yk sukkot hoshana shmini pesachsheni karoz shulchani truma hakhel, and wave 6's),
+  // #chai164 (the closing flight "המקדש שלך חי" at the shift's end). __B164_KEEP keeps the save. The home slot 'mishmar' plays wave 8
+  // (a superset of wave 6; a wave-6 save G.h162 carries over once) ── /b164 ──
+  const B164_TEST = /[?&#]test164\b/.test(B157_QS);
+  const B164_START = (() => { const f = /[?&#]b164=(siyur|kiyor|deshen|maaracha2|maaracha|olah|payis|tapuach|barkai|evarim|shelamim|mincha|etzim|tlaim|kelim|chavitin|dam|nituach|haalaa|nisuch|todah|asham|kinim|chotamot|malbish|avtinas|shayara|shaar|zahav|nerot|machta|magrefa|chatat|yoledet|lechem|benachiya|neilah|shichin|ama|gazit|tzvira|haktara|birkat|menorah|nazir|metzora|bechor|tzeruf|parochet|karoz|drachim|tzon|tekiotrh|tekiot|panim|musafs|chaluka|musafrc|masuot|kitot|omer|regel|regluach|sefalim|pach|shtei|bikurim|yk|aravot|shoeva|parim|pesach2|kupot|hakhel)([123])?\b/.exec(B157_QS); return f ? { k: f[1], lv: (f[2] | 0) || 1 } : null; })();
+  const B164_RANK = /[?&#]rank164\b/.test(B157_QS);
+  const B164_YOM = (() => { const f = /[?&#]yom164=(chol|erevpesach|erev|shabbat|rc|omer|cholpesach|sukkot|chanukah|shavuot|bikurim|rh|taanit|yk|hoshana|shmini|pesachsheni|karoz|shulchani|truma|hakhel)\b/.exec(B157_QS); return f ? f[1] : null; })();
+  const B164_CHAI = /[?&#]chai164\b/.test(B157_QS);
+  const B164_ON = !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS);
+  const B164_KEEP = (() => { try { return !!globalThis.__B164_KEEP; } catch (e) { return false; } })();
+  if (B164_ON && !B164_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
+  // ── /b164 ──
   if (H132_FULL && !H9_ONLY && !H132_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /h132 ──
   let { G, isNew } = S.load(store, keyOf(), now());
@@ -2871,6 +2886,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
       emit('ftue', 0);
       if (landed) await openTitle;          // (the title and the plan came at the opening's swap, over the bare Mount)
       else {
+        if (H109_ON && B164_ON) { b164Only(); return; }   // ── b164 ── ── /b164 ──
         if (H109_ON && B163_PAGE) { b163Only(); return; }   // ── b163 ── ── /b163 ──
         if (H109_ON && B162_ON) { b162Only(); return; }   // ── b162 ── ── /b162 ──
         if (H109_ON && B161_ON) { b161Only(); return; }   // ── b161 ── ── /b161 ──
@@ -3464,7 +3480,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     ui.refresh(); return false;   // (every stage built: the world is his to walk)
   }
   function olamOpen() { openOlam({ stages: olamStages, visit: (n) => olamVisit(n), back: () => olamBack() }); }
-  try { if (h139Use()) BASE.homeSlot('mishmar', { label: 'משמרת במקדש', icon: '🔥', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } if (B163_ON) b163Begin();   /* ── b163 ── ── /b163 ── */ else if (B157_ON) b157Begin(); else if (B158_ON) b158Begin(); else if (B159_ON) b159Begin(); else if (B160_ON) b160Begin(); else if (B161_ON) b161Begin();   /* ── b161 ── ── /b161 ── */ else if (S.isDone(G, 'kodesh') || B162_ON) b162Begin();   /* ── b162 ── (the home slot plays wave 6) ── /b162 ── */ else { try { ui.toast && ui.toast('המשמרת במקדש נפתחת כשהבית נבנה כולו'); } catch (e) { /* */ } } } }); } catch (e) { /* */ }   // ── b157 ── ── /b157 ──
+  try { if (h139Use()) BASE.homeSlot('mishmar', { label: 'משמרת במקדש', icon: '🔥', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } if (B164_ON) b164Begin();   /* ── b164 ── ── /b164 ── */ else if (B163_ON) b163Begin();   /* ── b163 ── ── /b163 ── */ else if (B157_ON) b157Begin(); else if (B158_ON) b158Begin(); else if (B159_ON) b159Begin(); else if (B160_ON) b160Begin(); else if (B161_ON) b161Begin();   /* ── b161 ── ── /b161 ── */ else if (B162_ON) b162Begin();   /* ── b162 ── ── /b162 ── */ else if (S.isDone(G, 'kodesh')) b164Begin();   /* ── b164 ── (the home slot plays wave 8, wave 6's superset) ── /b164 ── */ else { try { ui.toast && ui.toast('המשמרת במקדש נפתחת כשהבית נבנה כולו'); } catch (e) { /* */ } } } }); } catch (e) { /* */ }   // ── b157 ── ── /b157 ──
   try { if (h139Use()) BASE.homeSlot('olam', { label: 'ההר שלי', icon: '⛰', side: 'left', badge: () => 0, onTap: () => { try { BASE.closeHome(); } catch (e) { /* */ } olamOpen(); } }); } catch (e) { /* */ }
   /** a later stage's own page: the new stages 01–04 before it built by the crews (h151/seed.js) and drawn (one world) */
   function seedPage(n) {
@@ -4716,6 +4732,53 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   }
   try { globalThis.__B162 = { begin: () => b162Begin(), dir: () => H9, G: () => G }; } catch (e) { /* (the probes) */ }
   // ── /b162 ──
+  // ── b164 ── build 164: Phase B wave 8 (the last) = the rest of the year — the same director with wave 8's pack (h164/pack164.js), its
+  // save G.h164 (a wave-6 save G.h162, or else wave 5's G.h161, carries over once); the day from #yom164 or the real calendar ── /b164 ──
+  function b164Make() {
+    const S0 = world && (world.stages || world);
+    if (!JU && ui.root) juiceMake();
+    try { if (H9 && (H9.site !== 'mishmar' || H9.__w !== 164) && H9.dispose) H9.dispose(); } catch (e) { /* */ }
+    if (H9 && H9.site === 'mishmar' && H9.__w === 164) return H9;
+    if (B164_RANK && !G.h164) { G.h164 = { v: 8, rank: 5, learned: 2, intro: 1, stars: 140 }; }
+    const pack = makePack164({ test: B164_TEST, start: B164_START, from161: G.h161 || null, from162: G.h162 || null, yom: B164_YOM, chai: B164_CHAI, setTime: (k) => { try { b157Hold = true; W.setTimeOfDay(k); tod = k; } catch (e) { /* */ } }, restoreTime: () => { b157Hold = false; tod = null; syncTime(); } });
+    H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
+      bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => b164Done(), pack });
+    try { H9.__w = 164; } catch (e) { /* */ }
+    return H9;
+  }
+  function b164Begin() {
+    if (!H109_ON) return false;
+    if (H9 && H9.acting && H9.acting()) return false;
+    if (G.ftue < 99) G.ftue = 99;
+    persist(); W.heroShow(true); ui.refresh();
+    try { b164Make().start(); } catch (e) { globalThis.__B164_ERR = String(e && e.stack); throw e; }
+    return true;
+  }
+  function b164Done() {
+    persist();
+    setTimeout(() => { try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null; b164Begin(); }, 400);
+  }
+  function b164Only() {
+    h9Quiet = true;
+    if (!S.isDone(G, 'har')) { S.completeStage(G, 'har'); G.bh = (G.bh || []).map(() => 0); }
+    const before = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal', 'kodesh'];
+    for (const id of before.slice(1)) if (!S.isDone(G, id)) S.completeStage(G, id);
+    G.ftue = 99;
+    seedPage(5);
+    pageBuilt(G, before);
+    try { for (const id of before) W.setStage(id, 'done', 1, { instant: true }); W.setBoulders(G.bh); } catch (e) { /* */ }
+    if (!G.h137) {
+      const M = { v: 1, cur: null, done: [...FLOW14], res: {}, plays: {}, best: 0, intro: 1, crews: 1, finale: 1, champion: 0, flaws: [], bestOf: {}, works: {}, walls: 3, look: 3, planks: [], gilt: {}, corners: [], seam: null };
+      for (const id of FLOW14) M.res[id] = { stars: 2, q: 0.7, pts: 20, flags: { crews: 1 } };
+      G.h137 = M;
+    }
+    ui.refresh();
+    try { h31Rest(); h32Rest(); h33Rest(); h34Rest(); h35Rest(); h36Rest(); h37Rest(); h38Rest(); } catch (e) { console.warn('[b164] rest', e && e.message); }
+    try { if (H9 && H9.dispose) H9.dispose(); } catch (e) { /* */ } H9 = null;
+    b164Begin();
+  }
+  try { globalThis.__B164 = { begin: () => b164Begin(), dir: () => H9, G: () => G }; } catch (e) { /* (the probes) */ }
+  // ── /b164 ──
   // ── b163 ── build 163: Phase B wave 7 = together without a server — the same director with wave 7's pack (h163/pack163.js) over
   // wave 5's shift; its save G.h163 (a wave-5 save G.h161 carries its rank, levels and learning over once) ── /b163 ──
   function b163Make() {

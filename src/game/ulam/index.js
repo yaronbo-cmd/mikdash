@@ -5,6 +5,7 @@
  *      kohen is not inside a work minigame (§1.1); its red dot only on something available (model.redDot)
  *    · the base's home slot 'games' (base.js homeSlot) — the button moves there when the base's home screen is on the branch
  *    · the links #ulam · #otzar · #gazit · #chevel · #chafira, with a digit for a level (#gazit3, #otzar3 = the quarry's level 3);
+ *      ── u164 ── + #shearim · #shomrim (the "חיי המקדש" tab; #shearim2 = its level 2);
  *      a direct link always opens the game, even when it is locked (for testing)
  *   window.__ULAM = { open, state, play, close } (tests and robots)
  * The games come from src/game/ulam/<game>/index.js (named exports GAZIT, CHEVEL, CHAFIRA); a missing file or export = "בקרוב".
@@ -16,11 +17,14 @@ import { OTZAR } from './otzar.js';
 // ── u143 ── the wave-2 games (spec gal-2 §1.2): daily (ours, imported here); kela and migdal by dynamic import (below), so a missing
 // file in a dev tree or a module that throws while it loads is a rejected promise — the hall still runs and the card says "בקרוב"
 import * as DY from './daily/index.js';
+// ── u164 ── the "חיי המקדש" tab: two network-planning games (static, like gazit / chevel)
+import * as SR from './shearim/index.js';
+import * as SM from './shomrim/index.js';
 import * as M from './model.js';
 import * as B from './base.js';
 import { bniyaReport } from './bniya.js';
 import { css, el, btn, fitScale, DICE, sleep } from './kit.js';
-import { hallCss, backdrop, hallScreen, catalogScreen, gameScreen, roadScreen, bniyaCeremony, levelsCtx } from './hall.js';
+import { hallCss, backdrop, hallScreen, catalogScreen, gameScreen, roadScreen, bniyaCeremony, levelsCtx, setHallTab, HAYEI_ORDER } from './hall.js';
 import { playChain } from './chain.js';
 
 const okMod = (m) => (m && typeof m.run === 'function' && typeof m.levels === 'function' && typeof m.card === 'function' ? m : null);
@@ -29,6 +33,7 @@ export const REG = { otzar: OTZAR, gazit: okMod(GZ.GAZIT), chevel: okMod(CV.CHEV
 // until (and unless) their module loads cleanly; `regReady` resolves when both tries are over (the links wait for it)
 const safeMod = (f) => { try { return okMod(f()); } catch (e) { return null; } };
 REG.daily = safeMod(() => DY.DAILY);
+REG.shearim = safeMod(() => SR.SHEARIM); REG.shomrim = safeMod(() => SM.SHOMRIM);   // ── u164 ──
 REG.kela = null; REG.migdal = null;
 const loadW2 = (id, name, imp) => { try { return imp().then((m) => { REG[id] = safeMod(() => m[name] || (m.default && m.default.id === id ? m.default : null) || Object.values(m).find((x) => x && typeof x === 'object' && x.id === id)); }, (e) => { console.warn('[ulam] ' + id + ' not loaded', e && e.message); }); } catch (e) { return Promise.resolve(); } };
 export const regReady = Promise.all([
@@ -59,7 +64,7 @@ const H = {
 /** the title under my kohen: the highest rank among the games, or a beginner's line */
 function titleOf(u) {
   let best = null;
-  for (const g of M.GAMES) { const r = M.cardRank(u, g); if (u.crowns[g] || u.atara[g]) if (!best || r.i > best.i || (u.atara[g] || 0) > 0) best = { ...r, g }; }
+  for (const g of M.ALL_GAMES || M.GAMES) { const r = M.cardRank(u, g); if (u.crowns[g] || u.atara[g]) if (!best || r.i > best.i || (u.atara[g] || 0) > 0) best = { ...r, g }; }
   return best ? `${best.he} ב${M.GAME_HE[best.g]}` : 'שחקן חדש באולם';
 }
 function push(scr) { const cur = stack[stack.length - 1]; if (cur) cur.el.style.display = 'none'; stack.push(scr); root.appendChild(scr.el); sfx('swoosh'); return scr; }
@@ -95,6 +100,7 @@ export async function openHall(opts = {}) {
   bg = backdrop(root);
   B.hold(true);
   direct = opts.direct || null;
+  if (opts.game && HAYEI_ORDER.includes(opts.game)) setHallTab('hayei');   // ── u164 ── (a link to a "חיי המקדש" game: back lands on its tab)
   const u = ulam();
   B.flushOwed(u);
   hallTop = push(hallScreen(H));
@@ -150,6 +156,8 @@ export async function play(id, level, extra = {}) {
   }
   if (lv === 'endless') { const s = M.endlessSeed(u0, id, now()); args.seed = s.seed; args.rank = M.rankOf(u0.crowns[id]); args.target = M.endlessTarget(u0, id); args.free = s.free; }
   else args.rank = M.rankOf(u0.crowns[id]);
+  // ── u164 ── the personal bests the two "חיי המקדש" games show (shearim: the most pilgrims in one day; shomrim: nights with no sleeper)
+  if (id === 'shearim' || id === 'shomrim') { const sc = u0.scores && u0.scores[id]; args.best = sc && typeof sc === 'object' ? { ...sc } : null; }
   if (id === 'chafira') {
     args.state = lv === 'practice' ? undefined : u0.sites[lv]; args.finds = u0.finds.slice();
     if (lv !== 'practice' && needsPickFn(args.state, lv)) { if (u0.picks <= 0) { running = false; toast('אין מכושים — אפשר לשחק "אימון"'); return null; } u0.picks--; B.persist(); }
@@ -167,6 +175,12 @@ export async function play(id, level, extra = {}) {
   // ── u143 ── §5: the "חדש" cards a game showed (r.stats.seen), the inner best score of kela / migdal, the challenge's tries
   try { for (const x of (r.stats && Array.isArray(r.stats.seen) ? r.stats.seen : [])) if (typeof x === 'string' && !u.seen.includes(x)) u.seen.push(x); } catch (e) { /* */ }
   if ((id === 'kela' || id === 'migdal') && !r.quit && r.grade != null && +r.score > 0) { if (!u.scores[id] || typeof u.scores[id] !== 'object') u.scores[id] = {}; u.scores[id][lv] = Math.max(+u.scores[id][lv] || 0, Math.floor(+r.score)); }
+  if ((id === 'shearim' || id === 'shomrim') && !r.quit && r.grade != null) {   // ── u164 ── their bests (no points, no crowns: settle does those)
+    if (!u.scores[id] || typeof u.scores[id] !== 'object') u.scores[id] = {};
+    const sc = u.scores[id];
+    if (id === 'shearim') { sc[lv] = Math.max(+sc[lv] || 0, Math.floor(+r.score || 0)); sc.day = Math.max(+sc.day || 0, Math.floor(+(r.stats && r.stats.bestDay) || 0)); }
+    else if (r.grade === 'perfect') sc.clean = (+sc.clean || 0) + 1;
+  }
   if (id === 'daily' && !r.quit && r.state && Array.isArray(r.state.tries)) { u.daily.tries[lv] = r.state.tries.slice(0, 3).map((x) => Math.max(0, x | 0)); M.pruneDaily(u); }
   if (id === 'chafira' && lv !== 'practice') {
     if (r.state && typeof r.state === 'object') M.keepSite(u, lv, r.state);
@@ -206,7 +220,7 @@ export async function play(id, level, extra = {}) {
   return r;
 }
 
-const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
+const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shearim|shomrim)(\d*)$/;   // ── u164 ── + shearim, shomrim   // ── u143 ── + kela, migdal, daily   // ── u142 integ ── alone (#gazit3) or after the base's scheme (#stage=1#gazit3)
 function fromHash() {
   const m = HASH.exec(location.hash || ''); if (!m) return false;
   if (running) return false;   // (a run is on: the link waits; the game owns the screen)
@@ -246,5 +260,5 @@ export function mountUlam(o = {}) {
   setInterval(tick, 600); tick();
   addEventListener('hashchange', fromHash);
   fromHash();
-  window.__ULAM = { open: openHall, close: closeHall, play, state: () => ulam(), reg: REG, model: M, ready: regReady };
+  window.__ULAM = { open: openHall, close: closeHall, play, state: () => ulam(), reg: REG, model: M, ready: regReady, tab: (t) => { setHallTab(t); if (hallTop && hallTop.tab) hallTop.tab(t); } };   // ── u164 ── + tab
 }

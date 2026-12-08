@@ -96,6 +96,7 @@ export const METZORA_ACT = stationAct({
   cam: () => K5.cam.gate,
   build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; },
   claim(f, A, D, S) {
+    if (D.phase === 'sprinkle') return 'drop';   // (the palm too: a stroke starts there)
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'wave') return 'wave';
     if (D.phase === 'blood' || D.phase === 'oil') { const P = LP(A); for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) if (Math.hypot(f.x - P[part][sd].x, f.y - P[part][sd].y) < 30) { const r = D.touch(part, sd); A.snd(r === 'ok' ? 'chime' : 'thud'); return null; } return null; }
@@ -103,10 +104,10 @@ export const METZORA_ACT = stationAct({
     if (D.phase === 'head') { const P = LP(A); if (Math.hypot(f.x - P.head.x, f.y - P.head.y) < 50) D.headOil(); return null; }
     return null;
   },
-  up(f, A, D) { if (f.role === 'wave') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 50) { D.wave(); A.snd('ui'); } } if (f.role === 'drop') { const d = swipeDir(f); if (!d) return; const r = D.sprinkle(d === 'up' ? 'west' : d); A.snd(r === 'ok' ? 'pop' : 'thud'); } },
-  on: { look(e, A) { pop(A, 'הסתכלו שוב במה שהביא', 1); A.buzz(25); }, lens(e, A) { pop(A, 'הוא עומד מולכם: ימינו — משמאלכם'); }, leftSide(e, A) { pop(A, 'זה צד שמאל שלו. הוא עומד מולכם', 1); A.buzz(40); }, order(e, A) { pop(A, 'אוזן, יד, רגל — לפי הסדר', 1); }, palm(e, A) { pop(A, 'השמן מן הלוג לכף השמאלית. טבלו והזו שבע פעמים כלפי קודש הקדשים'); }, dipFirst(e, A) { pop(A, 'קודם טבלו את האצבע בשמן', 1); }, west(e, A) { pop(A, 'כלפי קודש הקדשים: מערבה (למעלה)', 1); }, drop(e, A) { A.buzz(8); }, oilOn(e, A) { pop(A, 'עכשיו השמן — על אותן שלוש נקודות, על מקום הדם'); }, head(e, A) { pop(A, 'הנותר בכף — על ראשו'); }, pure(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(K5.nikanor.x, FL + 3, K5.nikanor.z, 24); } catch (er) { /* */ } pop(A, 'טהור: נכנס לעזרה'); } },
+  up(f, A, D, S) { if (f.role === 'wave') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 50) { D.wave(); A.snd('ui'); } } if (f.role === 'drop') { const d = swipeDir(f), B = (S.bt || [])[0], fromPalm = B && Math.hypot(f.x0 - B.x, f.y0 - B.y) < 80; if (fromPalm && !D.dipped) { D.dip(); A.snd('pop'); } if (!d) return;   /* (one stroke from the palm: the dip, then the sprinkle — a dip for each, Negaim 14:10) */ const r = D.sprinkle(d === 'up' ? 'west' : d); A.snd(r === 'ok' ? 'pop' : 'thud'); } },
+  on: { look(e, A) { pop(A, 'הסתכלו שוב במה שהביא', 1); A.buzz(25); }, lens(e, A) { pop(A, 'הוא עומד מולכם: ימינו — משמאלכם'); }, leftSide(e, A) { pop(A, 'זה צד שמאל שלו. הוא עומד מולכם', 1); A.buzz(40); }, order(e, A) { pop(A, 'אוזן, יד, רגל — לפי הסדר', 1); }, palm(e, A) { pop(A, 'השמן לכף השמאלית. מן הכף למעלה: טבילה לכל הזאה, שבע פעמים'); }, dipFirst(e, A) { pop(A, 'קודם טבלו את האצבע בשמן', 1); }, west(e, A) { pop(A, 'כלפי קודש הקדשים: מערבה (למעלה)', 1); }, drop(e, A) { A.buzz(8); }, oilOn(e, A) { pop(A, 'עכשיו השמן — על אותן שלוש נקודות, על מקום הדם'); }, head(e, A) { pop(A, 'הנותר בכף — על ראשו'); }, pure(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(K5.nikanor.x, FL + 3, K5.nikanor.z, 24); } catch (er) { /* */ } pop(A, 'טהור: נכנס לעזרה'); } },
   snapAt: ['lens', 'palm', 'oilOn'],
-  hint(D) { return { id: 'עשיר או עני? לפי מה שהביא', wave: 'האשם והלוג: הניפו (החליקו) פעמיים', blood: 'הדם: אוזן, בוהן יד, בוהן רגל — הימניות שלו', sprinkle: D.dipped ? 'הזו כלפי קודש הקדשים (החליקו למעלה)' : 'טבלו (הקישו על הכף)', oil: 'השמן: אוזן, יד, רגל — על מקום הדם', head: 'הקישו על ראשו' }[D.phase] || ''; },
+  hint(D) { return { id: 'עשיר או עני? לפי מה שהביא', wave: 'האשם והלוג: הניפו (החליקו) פעמיים', blood: 'הדם: אוזן, בוהן יד, בוהן רגל — הימניות שלו', sprinkle: 'מן הכף, החליקו למעלה: טבילה והזאה', oil: 'השמן: אוזן, יד, רגל — על מקום הדם', head: 'הקישו על ראשו' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = [];
     if (D.phase === 'id') { panel(A, A.W / 2 - 160, 130, 320, 90, 'הביא'); A.text(D.rich ? '🐑 🐑 🐑 · 🫙 לוג שמן' : '🐑 · 🕊 🕊 · 🫙 לוג שמן', A.W / 2, 180, { px: 22 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '💰', 'עשיר'), go: () => D.say('rich') }, { ...bigBtn(A, A.left().x, A.left().y, '🤲', 'עני'), go: () => D.say('poor') }]; }
@@ -116,7 +117,7 @@ export const METZORA_ACT = stationAct({
       A.disc(P.head.x, P.head.y, 40 * s, 'rgba(232,200,160,.95)', '#8A6A3A', 3); A.rr(P.cx - 60 * s, P.cy - 100 * s, 120 * s, 220 * s, 30 * s, 'rgba(240,236,224,.9)', '#B0A080', 2);
       for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], done = sd === 'R' && (D.blood.includes(part) || D.oil.includes(part)); A.disc(q.x, q.y, 16, done ? (D.oil.includes(part) ? 'rgba(220,190,80,.95)' : 'rgba(160,20,30,.9)') : 'rgba(232,200,160,.9)', '#8A6A3A', 2); }
       if (D.lv === 1 && (D.phase === 'blood' || D.phase === 'oil')) A.text('ימינו ⟵', P.cx - 120 * s, P.cy - 160 * s, { px: 13 });
-      if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', D.dipped ? 'טבול' : 'טבלו', !D.dipped), go: () => { if (D.dip() === 'ok') A.snd('pop'); } }]; A.text(`${'💧'.repeat(D.sprinkles)}${'·'.repeat(7 - D.sprinkles)}`, A.W / 2, 120, { px: 20 }); A.text('⇡ קודש הקדשים', A.W - 140, 150, { px: 14 }); }
+      if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', 'מן הכף ⇡', true), go: () => {} }]; A.text(`${'💧'.repeat(D.sprinkles)}${'·'.repeat(7 - D.sprinkles)}`, A.W / 2, A.H - 30, { px: 20 }); A.text('⇡ קודש הקדשים', A.W - 110, 200, { px: 14 }); }
     }
   },
 });
@@ -139,7 +140,7 @@ export const BECHOR_ACT = stationAct({
     if (D.phase === 'blood') { const s = sideAt(A, f); if (s && s !== 'e') { D.moveTo(s); A.snd('ui'); } }
     return null;
   },
-  on: { look(e, A) { pop(A, e.h === 'mum' ? 'יש בו מום: אינו קרב' : 'הסתכלו שוב: פס אדום = מעשר. ישראל מוסר חבל לכהן = בכור', 1); A.buzz(25); }, blemish(e, A) { A.snd('chime'); pop(A, 'בכור בעל מום: הולך עם הכהן, נאכל במומו'); }, wall(e, A) { pop(A, 'מתן אחת, למטה — כנגד היסוד'); }, noYesod(e, A) { A.buzz(40); pop(A, 'כאן, בקרן דרומית מזרחית, אין יסוד', 1); }, gift(e, A, D, S, X) { A.snd('chime'); try { X.sparks(K5.yesodW.x, FL + 1, K5.yesodW.z, 10); } catch (er) { /* */ } }, notHim(e, A) { pop(A, 'מי אוכל? בכור — לכהנים; מעשר — לבעלים', 1); }, feast(e, A) { A.snd('fanfare'); } },
+  on: { look(e, A) { pop(A, e.h === 'mum' ? 'יש בו מום: אינו קרב' : 'הסתכלו שוב: פס אדום = מעשר. ישראל מוסר חבל לכהן = בכור', 1); A.buzz(25); }, blemish(e, A) { A.snd('chime'); pop(A, 'בכור בעל מום: הולך עם הכהן, נאכל במומו'); }, wall(e, A) { pop(A, 'מתן אחת, למטה — כנגד היסוד'); }, noYesod(e, A, D, S) { A.buzz(40); A.snd('thud'); S.shake = A.t; }   /* (rule 67 r1: no words — the blood runs down the bare wall and the bare corner flashes) */, gift(e, A, D, S, X) { A.snd('chime'); try { X.sparks(K5.yesodW.x, FL + 1, K5.yesodW.z, 10); } catch (er) { /* */ } }, notHim(e, A) { pop(A, 'מי אוכל? בכור — לכהנים; מעשר — לבעלים', 1); }, feast(e, A) { A.snd('fanfare'); } },
   hint(D) { return { id: 'מה הובא?', blood: D.at === 'se' ? 'כאן אין יסוד: הקישו על צד אחר' : `ב${SIDE_NM[D.at] || ''}: מתן אחת למטה`, eat: 'מי אוכל?' }[D.phase] || ''; },
   draw(A, D, S) {
     const L = A.left(), R = A.right(); S.bt = [];
@@ -148,8 +149,9 @@ export const BECHOR_ACT = stationAct({
       const b = altarBox(A); A.rr(b.x, b.y, b.s, b.s, 10, 'rgba(180,170,150,.7)', '#E9C46A', 3);
       A.rr(b.x - 14, b.y - 14, b.s + 28, b.s * 0.0 + 14, 4, 'rgba(120,100,80,.85)'); A.rr(b.x - 14, b.y - 14, 14, b.s + 28, 4, 'rgba(120,100,80,.85)'); A.rr(b.x - 14, b.y + b.s, b.s * 0.7, 14, 4, 'rgba(120,100,80,.85)');   // (the yesod: north, west, and the west part of the south; none at the SE)
       A.text('יסוד', b.x - 30, b.y + b.s / 2, { px: 12 }); A.text('צפון', b.x + b.s / 2, b.y - 34, { px: 12 });
+      { const fl = S.shake != null && A.t - S.shake < 0.8; A.rr(b.x + b.s * 0.7, b.y + b.s, b.s * 0.3 + 14, 14, 4, fl ? 'rgba(200,40,40,.85)' : 'rgba(30,20,15,.85)'); A.rr(b.x + b.s, b.y + b.s * 0.6, 14, b.s * 0.4 + 14, 4, fl ? 'rgba(200,40,40,.85)' : 'rgba(30,20,15,.85)'); if (fl) A.seg({ x: b.x + b.s + 6, y: b.y + b.s * 0.75 }, { x: b.x + b.s + 6, y: b.y + b.s + 40 * (A.t - S.shake) }, '#A01020', 5); }   // (the SE corner: the wall goes down to the floor with no step under it)
       const at = { n: { x: b.x + b.s / 2, y: b.y - 40 }, w: { x: b.x - 44, y: b.y + b.s / 2 }, s: { x: b.x + b.s * 0.35, y: b.y + b.s + 40 }, se: { x: b.x + b.s + 30, y: b.y + b.s + 30 } }[D.at] || { x: 0, y: 0 };
-      A.text('🧍', at.x, at.y, { px: 30, stroke: false });
+      A.text('🧍', at.x + (S.shake != null && A.t - S.shake < 0.4 ? 6 * Math.sin(A.t * 60) : 0), at.y, { px: 30, stroke: false });
       S.bt = [{ ...bigBtn(A, R.x, R.y, '🩸', 'מתן אחת'), go: () => { const r = D.give(); A.snd(r === 'ok' ? 'chime' : 'thud'); } }];
     }
     if (D.phase === 'eat') S.bt = [{ ...bigBtn(A, R.x, R.y, '👨‍🦲', 'הכהנים'), go: () => D.eatBy('kohen') }, { ...bigBtn(A, L.x, L.y, '👪', 'הבעלים'), go: () => D.eatBy('owner') }];

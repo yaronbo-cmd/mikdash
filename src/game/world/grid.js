@@ -120,6 +120,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB8 = sB8();   // ── b164 ── (build 164: Phase B wave 8 = the year's remaining festivals, the shekel year, hakhel, the closing flight; table docs/specs/sefer-ktovot-he.md) ── /b164 ──
   stages.sB7 = sB7();   // ── b163 ── (build 163: Phase B wave 7 = together without a server — the four handoff shelves, the roles board, the marble slab and its chain, the flag pole, the week's locked chamber; table docs/specs/sefer-ktovot-he.md) ── /b163 ──
   stages.sB6 = sB6();   // ── b162 ── (build 162: Phase B wave 6 = the calendar — Shabbat, Rosh Chodesh, the regalim, Chanukah; table docs/specs/sefer-ktovot-he.md) ── /b162 ──
   stages.sB5 = sB5();   // ── b161 ── (build 161: Phase B wave 5 = rank 5 "מצטיין המשמרת", the peak — stations 16, 19, 20, 21, 24, the four cards, two chambers, the roads and the flock; table docs/specs/sefer-ktovot-he.md) ── /b161 ──
@@ -2420,5 +2421,42 @@ function sB7() {
   };
 }
 // ── /b163 ──
+
+// ── b164 ── build 164: Phase B wave 8 = the remaining festivals, the shekel year, hakhel, and the closing flight (docs/specs/shlav-b-he.md
+// v4.4 §5.3–5.4, §13.1 item 8; the wave's detail docs/brainstorm/shlav-b-gal-8/, tools 9.0–9.6). Checked against the built world
+// (sB … sB7, places.js): the court's axis z 0, east = +x (Nikanor x 3), south = +z (the south gates z 71, the Gazit z 58…82); the altar
+// x −51.5 … −24.5 centred −38, its top 25 and the yesod's step; the women's court east of Nikanor, its golden menorah (73.5, 24) of
+// stage 05; בית המוקד (−160, −70.5). The two hall games (שערי עולי הרגל, משמרות השומרים) draw their own top-down map: no places here.
+function sB8() {
+  const FL = 16, TOP = 25, YS = 17;
+  return {
+    src: 'מנחות ה, ו; יא, א–ד; ביכורים ג; רמב"ם ביכורים ג, ז; ראש השנה ג, ג–ד; ד, ט; יומא ו, ב–ח; ז, ד; סוכה ד, ה; ה, א–ו; נה, ב; פסחים ט, א–ג; רמב"ם שקלים ב, ד–ח; סוטה ז, ח; רמב"ם חגיגה ג, ד',
+    floor: FL, top: TOP,
+    // Shavuot: the two loaves kneaded and baked in the court's north side by the Ulam [מח: the spot]; the waving east of the altar (Menachot 5:6 "במזרח")
+    shtei: { tanur: { x: -70, z: -14, y: FL }, tnufa: { x: -16, z: 6 }, cam: { eye: [-60, FL + 7, -4], aim: [-70, FL + 1.5, -14] }, tcam: { eye: [-4, FL + 6, 14], aim: [-16, FL + 1.5, 6] } },
+    // bikkurim: the basket set down by the altar's SW corner (Rambam Bikkurim 3:12 "בצד המזבח") after the waving; the procession enters by Nikanor
+    bikurim: { mizbe: { x: -50, z: 12 }, gate: { x: 3, z: 0 }, road: { eye: [60, 34, 40], aim: [10, 16, 0] }, cam: { eye: [-36, 26, 26], aim: [-50, 17, 12] } },
+    // Rosh Hashana: the shofar between two trumpets, east of the altar facing the court [מח: the spot]
+    tokea: { x: -18, z: 0, y: FL, cam: { eye: [0, FL + 5, 10], aim: [-18, FL + 3, 0] } },
+    // Yom Kippur: the people's place in the court of Israel; the Heichal's door (the scarlet tongue, R. Yishmael); the stations' hills on the map [מח: map points]
+    yk: { am: { x: -6, z: 12 }, petach: { x: -96, z: 0 }, cam: { eye: [8, FL + 6, 26], aim: [-60, FL + 8, 0] },
+      darkiyot: [[300, -1200], [900, -3200], [1600, -5600], [2400, -8200]], map: { eye: [600, 1400, 1200], aim: [1200, 0, -4000] } },
+    // Sukkot: the willows stood at the altar's sides on the yesod, heads bent over the top; Motza on the map [מח: the map point]
+    arava: { x: -52.5, z: 0, y: YS, side: [[-52.5, -8], [-52.5, 8], [-23.5, -8], [-23.5, 8]], motza: { x: -4200, z: 600 }, cam: { eye: [-70, 30, 22], aim: [-50, 22, 0] } },
+    // simchat beit hashoeva: the golden menorah of the women's court (stage 05) and its four ladders; the 15 steps (stage 06) west of it
+    shoeva: { menorah: { x: 73.5, z: 24 }, steps: { x: 9, z: 0 }, cam: { eye: [96, 34, 48], aim: [73.5, 30, 24] }, city: { eye: [300, 160, 420], aim: [60, 20, 0] } },
+    // the bulls: the round table of the 24 mishmarot's tablets in the Gazit [מח: the table]
+    parim: { x: -81, z: 66, y: FL, cam: { eye: [-81, FL + 9, 74], aim: [-81, FL, 66] } },
+    // pesach sheni: the gate of the women's court (east), the one kat's row as wave 6's (sB6.kitot)
+    pesach2: { gate: { x: 45, z: 0 }, cam: { eye: [60, FL + 6, 10], aim: [45, FL + 2, 0] } },
+    // the shekel year: the chamber of the terumah on the court's north side [מח: which door], the money changers' tables (25 Adar) at the women's court
+    kupot: { lishka: { x: 10, z: -63 }, shulchani: { x: 40, z: -20 }, cam: { eye: [18, FL + 6, -52], aim: [10, FL + 1.5, -63] } },
+    // hakhel: the wooden bima in the middle of the women's court (Rambam Chagiga 3:4; the Mishna: "בעזרה")
+    hakhel: { bima: { x: 62, z: 0 }, cam: { eye: [86, 30, 26], aim: [62, 10, 0] } },
+    // the closing flight "המקדש שלך חי": over the Mount from the east, low over the House
+    chai: { path: [[600, 260, 500], [200, 120, 160], [-20, 70, 60], [-140, 90, -40]], aim: [-60, 20, 0] },
+  };
+}
+// ── /b164 ──
 
 export const BOOK = makeBook();

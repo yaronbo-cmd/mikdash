@@ -129,7 +129,7 @@ export function makeTzon(o = {}) {
     if (M.at >= 1) return M.gate();
     return 'walk';
   };
-  M.lose = (why) => { if (M.left <= 1) return; M.left--; M.bolts++; M.emit({ k: 'bolt', why }); };
+  M.lose = (why) => { M.bolts++; M.spread = 1; M.emit({ k: 'bolt', why }); };   // (rule 67 r1 ChatGPT: the flock scatters, the dog brings the lamb back — no blemish, no lamb lost)
   M.gate = () => {
     M.add(by(M.bolts, 1), 'flock');
     if (lv >= 2) M.add(by((M.fieldSlip | 0) + M.bridgeHit, 1), 'way');

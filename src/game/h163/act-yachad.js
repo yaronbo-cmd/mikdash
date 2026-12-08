@@ -98,15 +98,16 @@ export const MADAF_ACT = stationAct({
   frame(dt, A, D, S) {
     if (S.back) { S.back.t -= dt; if (S.back.t <= 0) { D.back(S.back.id); A.snd('ui'); S.back = null; } }
     if (D.phase === 'hand0') laneFrame(A, D);
+    if (D.hand) S.lastHand = D.hand.s; if (D.mine != null) S.lastMine = D.mine;
     D.time(dt);
-    S.overShown = D.over;
+    if (S.snap) { S.snap.t -= dt; if (S.snap.t <= 0) S.snap = null; }
   },
   on: {
     ready(e, A, D, S, X) { A.snd('chime'); A.pop(A.W / 2, 164, D.lv === 1 ? `על ה${SHELF[D.kind].name.replace('מדף ', 'מדף ')}: ${partnerName(X)} בא לקחת` : `עכשיו יד ליד: הושיטו ל${partnerName(X)}`); },
     given(e, A, D) { A.snd('chime'); A.pop(A.W / 2, 164, `הגיע בצרור של ${(D.given.from || {}).nick || 'חבר'} ${(D.given.from || {}).sym || ''}: עכשיו אתם מוסרים הלאה`); },
     spill(e, A) { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'גלש! מלא עד השפה ולא מעבר', '#FFC0A0'); },
     taken(e, A, D, S, X) { A.snd('pop'); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.3, p.z, 8); } catch (er) { /* */ } },
-    catch(e, A, D, S, X) { A.snd('starPop'); A.buzz([15, 20]); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.6, p.z, 14); } catch (er) { /* */ } A.pop(A.W / 2, 164, D.lv === 3 ? (e.side === 'take' ? 'קיבלתם מהקודם' : 'מסרתם לבא אחריכם') : 'יד ליד!'); },
+    catch(e, A, D, S, X) { S.snap = { t: 0.45, a: S.lastMine == null ? 0.5 : S.lastMine, b: S.lastHand == null ? 0.5 : S.lastHand }; A.snd('starPop'); A.buzz([15, 20]); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.6, p.z, 14); } catch (er) { /* */ } A.pop(A.W / 2, 164, D.lv === 3 ? (e.side === 'take' ? 'קיבלתם מהקודם' : 'מסרתם לבא אחריכם') : 'יד ליד!'); },
     miss(e, A, D, S, X) { A.snd('ui'); A.pop(A.W / 2, 164, `ה${friendOn(X) ? 'יד' : 'עוזר'} חוזרת ומושטת שוב — היכן שהיא`, '#FFE0B0'); },
     handed(e, A, D, S, X) { A.snd('fanfare'); try { const p = S7.madaf[D.kind]; X.sparks(p.x, p.y + 1.8, p.z, 26); } catch (er) { /* */ } A.pop(A.W / 2, 164, `${SHELF[D.kind].give} עברו: ${SHELF[D.kind].from} → ${SHELF[D.kind].to}`); },
   },
@@ -136,6 +137,7 @@ export const MADAF_ACT = stationAct({
       S.pour = bigBtn(A, A.right().x, A.right().y, D.kind === 'mizrak' ? '🏺' : '🔥', D.filling ? 'משחררים…' : 'החזיקו', !D.filling);
     }
     if (D.phase === 'shelf') { A.text(`${ic.repeat(Math.max(0, (D.prepKind === 'pick' ? 3 : D.prepKind === 'order' ? 2 : 1) - D.taken))}`, A.W / 2, A.H / 2, { px: 44, stroke: false }); }
+    if (S.snap) { const u = 1 - S.snap.t / 0.45, L = lane(A), k = Math.min(1, u * 2.2); const x = L.x + 40 - 120 * k, y = yAt(A, S.snap.a + (S.snap.b - S.snap.a) * k); A.disc(L.x - 80, yAt(A, S.snap.b), 40 + 14 * u, 'rgba(160,230,140,.35)', '#9FD08A', 5); A.text('🤲', L.x - 80, yAt(A, S.snap.b), { px: 36, stroke: false }); A.text(ic, x, y, { px: 34 - 6 * k, stroke: false }); }
     if (D.phase === 'hand0') { drawLane(A, D, ic, D.friend ? 'החבר' : 'עוזר ההר', D.over); A.text(`${ic} ${D.j}/${D.meets}`, A.W / 2, A.H - 30, { px: 16, c: '#FFE9A0' }); if (D.lv === 3) A.text(D.chainSide() === 'take' ? '⟵ מקבלים מהקודם' : 'מוסרים לבא אחריכם ⟶', A.W / 2 + 150, A.H - 30, { px: 13, c: '#CFF0C0' }); }
   },
   dbg: (D) => ({ kind: D.kind, j: D.j, meets: D.meets, level: D.level }),
@@ -206,9 +208,9 @@ export const CHELKI_ACT = stationAct({
   },
   on: {
     one(e, A, D, S, X) { A.snd('chime'); try { X.sparks(GZ.x, FL + 2.5, GZ.z, 16); } catch (er) { /* */ } },
-    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); A.pop(A.W / 2, 164, `מקום ${e.i + 1} זכה בקטורת — חדש!`); },
+    won(e, A, D, S, X) { A.snd('fanfare'); A.buzz([20, 30]); A.pop(A.W / 2, 164, `נשאר אחד — הפייס מאשר: מקום ${e.i + 1} חדש לקטורת!`); },
   },
-  hint(D, S, A) { if (D.phase === 'lot') return 'נשאר אחד: הפילו את הפייס'; return D.friend ? 'כל אחד מחזיק 📜 שלו וקורא לשני · הקישו על מי שכבר הקטיר' : 'החזיקו 📜 · שאלו את העוזר · הקישו על מי שכבר הקטיר'; },
+  hint(D, S, A) { if (D.phase === 'lot') return 'נשאר אחד — הפייס יאשר אותו'; return D.friend ? 'כל אחד מחזיק 📜 שלו וקורא לשני · הקישו על מי שכבר הקטיר' : 'החזיקו 📜 · שאלו את העוזר · הקישו על מי שכבר הקטיר'; },
   draw(A, D, S, X) {
     const P = chPos(A, D);
     for (let i = 0; i < D.N; i++) { const k = D.K[i], q = P[i], out = D.crossed.includes(i); A.disc(q.x, q.y, 30, out ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', '#C9A43A', out ? 2 : 4); if (!out) { A.text(SIGNS[k.sign], q.x - 10, q.y - 6, { px: 16, stroke: false }); A.text(TODAY_IC[k.today], q.x + 10, q.y + 8, { px: 16, stroke: false }); } A.text(String(i + 1), q.x, q.y + 42, { px: 13, c: out ? 'rgba(255,240,210,.4)' : '#FFF6E0' }); }
@@ -216,7 +218,7 @@ export const CHELKI_ACT = stationAct({
     card(1, [...D.mine, ...D.got], !!A.has('cardR'), 'הדף שלכם');
     if (D.friend) card(0, D.theirs, !!A.has('cardL'), 'הדף של החבר');
     if (D.phase === 'clues') for (const b of askBtns(A)) { A.button(b.x, b.y, b.r, ASK[b.q].ic, { label: ASK[b.q].name, px: 22 }); }
-    if (D.phase === 'lot') S.lotB = bigBtn(A, A.right().x, A.right().y, '🎲', 'הפייס');
+    if (D.phase === 'lot') S.lotB = bigBtn(A, A.right().x, A.right().y, '🎲', 'הפייס מאשר');
   },
   dbg: (D) => ({ a: D.a, crossed: D.crossed.length, N: D.N }),
 });

@@ -13,7 +13,9 @@ module.exports = async ({ pg, st, shot, log, wait }) => {
   log('plan', sol.key);
   const pos = (u) => pg.evaluate((u) => window.__T.game.h109.act().probe().bot.place(u), u);
   await shot('start');
+  const signIf = async () => { const q = await A(); if (!q || !q.sign || q.sign.done) return; const c = await pg.evaluate(() => window.__T.game.h109.act().probe().bot.mine()); if (!c) return; await pg.mouse.move(c.x + 40, c.y); await pg.mouse.down(); for (let a = 0; a <= 40; a++) { const t = a / 40 * Math.PI * 2.1; await pg.mouse.move(c.x + 40 * Math.cos(t), c.y + 30 * Math.sin(t)); } await pg.mouse.up(); await wait(300); log('signed', JSON.stringify((await A()).sign)); };
   for (const course of sol.seqs) for (let r = 0; r < course.length; r++) {
+    await signIf();
     s = await A(); if (s.row !== r) { const t = await pg.evaluate(() => window.__T.game.h109.act().probe().bot.turn()); await pg.mouse.click(t.x, t.y); await wait(200); }
     let x = s.rows[r].start;
     for (const l of course[r]) {
@@ -32,6 +34,7 @@ module.exports = async ({ pg, st, shot, log, wait }) => {
       x += l;
     }
   }
+  await signIf();
   await shot('laid');
   s = await A(); log('done', s && s.done, 'sign', JSON.stringify(s && s.sign && { done: s.sign.done }));
   if (s && s.sign && !s.sign.done) { const c = await pg.evaluate(() => { const P = window.__T.game.h109.act().probe(); const M = P.model; for (let k = 0; k < M.wall.length; k++) { const t = M.wall[k].stones.find((q) => q.mine); if (t) return true; } return false; }); log('mine in wall', c); const cs = await pg.evaluate(() => { const a = window.__T.game.h109.act().probe(); return a.bot; }); void cs; }

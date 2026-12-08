@@ -5,6 +5,7 @@ module.exports = async ({ pg, st, shot, log, wait }) => {
   let s = null; for (let i = 0; i < 40; i++) { s = await A(); if (s && s.landed) break; await wait(500); }
   if (!s) { log('no act'); return; }
   await shot('start');
+  await shot("fly"); await pg.mouse.click(320, 180); await wait(300);   // the first tap skips the road flight
   await pg.mouse.click(s.go.x, s.go.y); await wait(200);
   const K = { s: 0.30, p: 0.15, g: -0.05, t: 0, e: 0.5, b: -0.6 }, WR = [0, -0.1, -0.25, -0.45];
   let shots = 0;

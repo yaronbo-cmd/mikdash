@@ -35,6 +35,7 @@ export const MILUY165_ACT = {
       cam(A) { const c = { x: F.o.x + F.a.x * 11, z: F.o.z + F.a.z * 11 }, y = A.ground(c.x, c.z); return { eye: [c.x + F.b.x * 40, y + 18, c.z + F.b.z * 40], aim: [c.x, y + 2, c.z] }; },
       ready(A) {
         A.hint = M.lv === 3 ? 'שמאל: הציבו את דגל הסוללה. ימין: חפרו תעלה מהנגר אל הבור. ואז הענן' : M.lv === 2 ? 'ליד החומה קודם שברים (רצועה של שני רגבים), ואז עפר. הקישו על נקודת שפיכה' : 'הקישו על נקודת שפיכה: עגלת השוורים באה. מלאו קודם את השקע';
+        { const p = P(A); A.hintY = p.oy + p.h - 44 * p.sc; A.hintW = 440; }   // the hint over the bedrock, never over the line
         A.bot = { point: (i) => pointAt(A, i), kind: (k) => kindAt(A, k), roller: () => rollerBtn(A), cell: (x, y) => cellScr(A, x, y), cloud: () => cloudAt(A), done: () => doneAt(A), berm: () => bermScr(A), P: () => P(A) };
       },
       claim(f, A) {
@@ -133,13 +134,13 @@ export const MILUY165_ACT = {
     };
     function finishVisit(A) { if (S.oxen) return; M.finish(); S.oxen = { t: 0 }; A.hint = M.oxen && M.oxen.sink.length ? 'השוורים חוצים... ושוקעים בכיס רך' : 'השוורים חוצים את המשטח'; A.snd('thud'); }
     /** the panel: 528 × 240 dp at (56, 72) on a 640 × 360 screen, scaled */
-    function P(A) { const sc = Math.min(A.W / 640, A.H / 360), cell = 12 * sc, w = W * cell, h = H * cell; return { sc, cell, w, h, ox: (A.W - w) / 2, oy: Math.max(72 * sc, (A.H - h) / 2) }; }
+    function P(A) { const sc = Math.min(A.W / 640, A.H / 360), cell = 11 * sc, w = W * cell, h = H * cell; return { sc, cell, w, h, ox: (A.W - w) / 2, oy: Math.max(118 * sc, (A.H - h) / 2 + 40 * sc) }; }   /* below the HUD's two rows: the pour points' band starts at 84 dp */
     const cellScr = (A, x, y) => { const p = P(A); return { x: p.ox + x * p.cell, y: p.oy + (H - 1 - y) * p.cell }; };
     const colAt = (A, sx) => { const p = P(A); return Math.max(0, Math.min(W - 1, Math.floor((sx - p.ox) / p.cell))); };
-    const pointAt = (A, i) => { const p = P(A); return { x: p.ox + (ML.pour[i] + 0.5) * p.cell, y: p.oy - 34 * p.sc }; };
-    const kindAt = (A, k) => ({ x: A.W - 44 - (k === 'rubble' ? 60 : 0), y: 30 });
+    const pointAt = (A, i) => { const p = P(A); return { x: p.ox + (ML.pour[i] + 0.5) * p.cell, y: p.oy + 18 * p.sc }; };   /* inside the panel's sky, clear of the HUD's goal pill */
+    const kindAt = (A, k) => ({ x: 28, y: A.H / 2 + (k === 'rubble' ? -10 : 54) });   /* the left edge, clear of the HUD's menu button */
     const rollerBtn = (A) => ({ x: A.W - 44, y: A.H - 44 });
-    const cloudAt = (A) => { const p = P(A); return { x: p.ox + (M.C.inlet - 4) * p.cell, y: p.oy - 34 * p.sc }; };
+    const cloudAt = (A) => { const p = P(A); return { x: p.ox + (M.C.inlet - 4) * p.cell, y: p.oy + 18 * p.sc }; };
     const doneAt = (A) => ({ x: A.W - 44, y: A.H - 50 });
     const bermScr = (A) => { const q = cellScr(A, M.flag, M.top(M.flag)); const c = P(A).cell; return { x: q.x + c / 2, y: q.y + c }; };
     void ZONE;

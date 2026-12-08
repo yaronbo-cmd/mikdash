@@ -6,7 +6,7 @@
  * THE MATERIAL IS THE INTERFACE: the rope (slack in a bow / taut / shaking with dust off the post / about to tear), the wraps on the
  * post (each a ring of 14 dp), the stone's jolts and dust, the road's own look. No speed meter.
  *  · "צאו!": the sledge leaves only on the child's tap.
- *  · RIGHT (352–640, relative): drag DOWN = another wrap (44 dp a wrap), UP = fewer; the wraps stay when the finger lifts. A tap on the
+ *  · RIGHT (352–640, relative): drag DOWN = another wrap (40 dp a wrap, spec v7 §4), UP = fewer; the wraps stay when the finger lifts. A tap on the
  *    post = the full stop. Level C: the same drag sideways sets the beam's notch (−1 / 0 / 1: the two ropes' balance).
  *  · LEFT (0–288, relative): level B steers (sideways), level C chooses at the fork (sideways: right = the long gentle way).
  *  · level B, a gold bay by each post: stop in it, then drag the rope's end (by the post) UP to move it to the next post. */
@@ -59,6 +59,7 @@ export const HOVALA165_ACT = {
       },
       claim(f, A) {
         if (!M || M.done) return null;
+        if (!S.go && !S.flown) { S.flown = true; const v = view(A); try { X.shot(v.eye, v.aim, 0.6); } catch (er) { /* */ } return null; }   // a tap skips the flight
         if (!S.go) { if (A.dist(f, goAt(A)) <= 48) return 'go'; return null; }
         if (f.x >= ZONE.R) {
           if (M.lv === 2 && M.inBay() && M.v <= 0.05 && A.dist(f, postAt(A)) <= 56) { S.bayDrag = { y0: f.y }; return 'ropeEnd'; }
@@ -70,7 +71,7 @@ export const HOVALA165_ACT = {
       move(f, A) {
         if (f.role === 'wraps') {
           const dy = f.y - f.y0, dx = f.x - f.x0;
-          const n = Math.max(0, Math.min(3, S.ref.w + Math.round(dy / 44)));
+          const n = Math.max(0, Math.min(3, S.ref.w + Math.round(dy / 40)));
           if (n !== M.want) { M.ask(n); A.snd('rope'); A.buzz(8); }
           if (M.lv === 3) { const b = Math.max(-1, Math.min(1, S.ref.b + Math.round(dx / 60))); if (b !== M.beam) { M.beamTo(b); A.snd('tap'); A.buzz(6); } }
         } else if (f.role === 'steer') M.steerTo(Math.max(-1, Math.min(1, f.data.s0 + (f.x - f.x0) / 90)));
@@ -81,6 +82,11 @@ export const HOVALA165_ACT = {
         if (f.role === 'ropeEnd') { if (S.bayDrag && S.bayDrag.y0 - f.y >= 60 && M.moveRope()) { A.snd('rope'); A.buzz(12); A.hint = 'החבל עבר לעמוד הבא. משחררים וממשיכים'; } S.bayDrag = null; }
       },
       frame(dt, A) {
+        if (M && !S.go && !S.flown) {   // spec v7 §4: before the start, a 3-second flight along the road (any tap skips it)
+          S.fly = (S.fly || 0) + dt; const k = Math.min(1, S.fly / 3), p = at(road, k * M.L()), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h);
+          try { X.track([p.x - fx * 30 - fz * 18, y + 34, p.z - fz * 30 + fx * 18], [p.x + fx * 20, y, p.z + fz * 20], 3.2); } catch (er) { /* */ }
+          if (k >= 1) { S.flown = true; const v = view(A); try { X.shot(v.eye, v.aim, 0.8); } catch (er) { /* */ } }
+        }
         if (!M || !S.go) { place(A); return; }
         if (!M.done) M.step(dt);
         const out = A.drain(M, () => A.at());

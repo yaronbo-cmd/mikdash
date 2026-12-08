@@ -172,7 +172,7 @@ export function act3d(m, X, def) {
     g.setTransform(A.dpr, 0, 0, A.dpr, 0, 0); g.clearRect(0, 0, A.W, A.H);
     if (!A.landed) return;
     try { def.draw && def.draw(g, A); } catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] draw', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
-    if (A.hint) { const w = Math.min(A.W - 40, 520); A.rr(A.W / 2 - w / 2, 96, w, 38, 19, 'rgba(25,16,6,.66)'); A.text(A.hint, A.W / 2, 115, { px: 16, stroke: false }); }
+    if (A.hint) { const w = Math.min(A.W - 40, A.hintW || 520), hy = A.hintY != null ? A.hintY : 96; A.rr(A.W / 2 - w / 2, hy, w, 38, 19, 'rgba(25,16,6,.66)'); A.text(A.hint, A.W / 2, hy + 19, { px: 16, stroke: false }); }   /* A.hintY / A.hintW: an act may move the hint off its play area (build 165) */
     popsDraw(Math.min(0.05, dt));
   }
   function end() {

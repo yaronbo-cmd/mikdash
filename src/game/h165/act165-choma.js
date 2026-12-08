@@ -43,7 +43,7 @@ export const CHOMA165_ACT = {
       cam(A) { return camOf(A); },
       ready(A) {
         A.hint = 'הקישו על אבן בערימה. הארוכות מעטות: מה לשמור לנדבך הבא?';
-        A.bot = { pile: (i) => pileAt(A, i), place: (u) => unitScr(A, M.row, M.k, u, 1), arm: () => ({ x: 140, y: 200 }), drop: () => ({ x: 500, y: 200 }), last: () => lastScr(A), turn: () => turnAt(A), caravan: () => caravanAt(A), S: () => S };
+        A.bot = { pile: (i) => pileAt(A, i), place: (u) => unitScr(A, M.row, M.k, u, 1), arm: () => ({ x: 140, y: 200 }), drop: () => ({ x: 500, y: 200 }), last: () => lastScr(A), turn: () => turnAt(A), caravan: () => caravanAt(A), mine: () => mineScr(A), S: () => S };
       },
       claim(f, A) {
         if (!M) return null; S.idle = 0;

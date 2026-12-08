@@ -18,7 +18,7 @@ test('discoverOf: a new wave-3 game first, else the first new game, else the nex
   // a fresh child: otzar is new (open, never played) — the first new card in the row
   assert.equal(HALL.discoverOf(u, REG), 'otzar');
   // everything open played, 350 crowns: the next to unlock is shir
-  u.bniya.c = 350; playAll(u, ['otzar', 'kela', 'gazit', 'chevel', 'chafira', 'migdal']);
+  u.bniya.c = 350; playAll(u, ['otzar', 'kela', 'gazit', 'chevel', 'chafira', 'migdal', 'sefer']);   // ── ichud ── (153's sefer is open from the start)
   assert.equal(HALL.discoverOf(u, REG), 'shir');
   // shir just opened (never played) — it wins even while an older game is still unplayed
   u.bniya.c = 420; delete u.best.chevel;
@@ -28,7 +28,7 @@ test('discoverOf: a new wave-3 game first, else the first new game, else the nex
   playAll(u, ['regel', 'shayara']);
   assert.equal(HALL.discoverOf(u, REG), 'chevel');
   playAll(u, ['chevel']);
-  assert.equal(HALL.discoverOf(u, REG), null);
+  assert.equal(HALL.discoverOf(u, REG), 'arba');   // ── ichud ── (153's arba opens next at 700)
   // a missing module is never the target; a direct link counts as open
   const u2 = G0().ulam; playAll(u2, ['otzar', 'kela', 'gazit']);
   const reg2 = { ...REG }; delete reg2.chevel;

@@ -18,15 +18,16 @@ import { goalLines } from './otzar.js';
 
 // ── u143 ── wave 2 (spec gal-2 §1.1): the fixed order = model GAMES
 // ── u148 ── wave 3 (spec gal-3 §1.1): אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · שיר הלויים · מגדל הנדבכים ·
-// עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("10 באולם · 6 בבניות הבאות")
+// עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("13 באולם · 3 בבניות הבאות")
 export const ORDER = M.GAMES.slice();
-export const FUTURE = ['ספר האוסף', 'Wordle של המקדש', 'מרוץ המעלות', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'];
+export const FUTURE = ['Wordle של המקדש', 'שותפים', 'אתגרי צוות'];   // ── u153 ── gal-4 §1.1: 13 built, 3 soon
 // ── u164 ── the second tab "חיי המקדש": its cards, in this order (the first tab's ORDER is untouched)
 export const HAYEI_ORDER = ['shearim', 'shomrim'];
 /** the hall's open tab ('ulam' | 'hayei'), kept across the hall's rebuilds (a run, the back button) */
 let hallTab = 'ulam';
 export const setHallTab = (t) => { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; };
-const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'] };   // ── u148 ──   // ── ichud ── (148 + 164)
+export const hallTabOf = () => hallTab;
+const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'], arba: ['#EDE3CF', '#6E5A36'], maalot: ['#FFE1C2', '#A2552A'], sefer: ['#F3E6C4', '#6A4A1E'] };   // ── u148 ──   // ── ichud ──
 
 /** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
 export function backdrop(host) {
@@ -125,7 +126,7 @@ export function topRow(H) {
 }
 
 /* ── u143 review 1 (H3) ── the games' small icons (the challenge's set) and the next game the crown road opens */
-const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿', shearim: '⛩', shomrim: '✦' };   // ── u148 ── (the share icons, §1.4)   // ── u164 ── ── ichud ──
+const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿', arba: '◫', maalot: '⌂', sefer: '❡', shearim: '⛩', shomrim: '✦' };   // ── u148 ── (the share icons, §1.4)
 export function nextGameOf(u, reg) {
   const t = M.roadTotal(u);
   let best = null;
@@ -183,20 +184,23 @@ function card(H, id, k) {
   } else if (open) {
     const r = M.cardRank(u, id), tags = [];
     const played = u.best[id] && Object.keys(u.best[id]).length;
-    if (!played) { tags.push('<span class="u-tag new">חדש</span>'); if (id !== 'daily') { c.classList.add('u-fresh'); c.appendChild(el('span', 'u-ribbon', 'חדש!')); } }   // ── u148 review 1 ── a gold glowing frame and a ribbon
+    if (!played) { tags.push('<span class="u-tag new">חדש</span>'); c.classList.add('fresh'); if (id !== 'daily') { c.classList.add('u-fresh'); c.appendChild(el('span', 'u-ribbon', 'חדש!')); } }   // ── u148 review 1 ── ribbon   // ── u153 r1 ── glow   // ── ichud ──
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) tags.push('<span class="u-tag goal">יעד היום</span>');
     if (id === 'chafira') tags.push(`<span class="u-tag pick">${PICK(14)} מכושים: ${u.picks}</span>`);
-    c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
+    const bk = id === 'sefer' && H.sefer ? H.sefer() : null;   // ── u153 ── the book has no crowns: its fill and waiting cards (gal-4 §4.8)
+    if (bk) c.appendChild(el('div', 'u-crank', `<span>הספר: <b>${bk.pct}%</b>${bk.pending ? ` · ${bk.pending} מחכים` : ''}</span>`));
+    else c.appendChild(el('div', 'u-crank', `${rankBadge(r.i, 30, r.atara)}<span>${esc(r.he)} <b>${r.crowns}</b></span>${r.atara ? `<em class="u-atara">עטרה ×${r.atara}</em>` : ''}`));
     const la = played ? lastAchOf(u, id) : null;   // ── u143 review 1 (H2) ──
     if (la) c.appendChild(el('div', 'u-clast', `<span>${esc(la.lab)}</span>${la.stars ? `<em>${'★'.repeat(la.stars)}<i>${'★'.repeat(3 - la.stars)}</i></em>` : `<b>${esc(la.text.replace(/^שיא: /, ''))}</b>`}`, { 'aria-label': la.text }));
     if (tags.length) c.appendChild(el('div', 'u-tags', tags.join('')));
     if (id === 'gazit' && !(u.endless.gazit && M.gi(u.endless.gazit.dayPaid) >= 2)) c.appendChild(el('span', 'u-dot'));
+    if (bk && bk.pending > 0) c.appendChild(el('span', 'u-dot'));   // ── u153 ── a card waiting to be placed, or a wild card
   } else if (soon) {
     if (id === 'daily') { c.classList.add('daily'); art.innerHTML = dailyTeaser(); }   // ── u142 review round 1 ── (was: "בקרוב" alone)
     else c.appendChild(el('div', 'u-soon', 'בקרוב'));
   } else {
     const need = M.OPEN_AT[id], have = M.roadTotal(u);
-    c.appendChild(el('div', 'u-lock', `${LOCK(34)}<b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small><bdi dir="ltr">${fmt(have)} / ${fmt(need)}</bdi></small>`));   // (── u142 integ ── bdi: in RTL "100 / 200" read as "200 / 100")
+    c.appendChild(el('div', 'u-lock', `<i class="u-lockb">${LOCK(30)}</i><b>נפתח ב־${fmt(need)} כתרים</b><span class="u-rbar"><i style="width:${Math.round(100 * Math.min(1, have / need))}%"></i></span><small><bdi dir="ltr">${fmt(have)} / ${fmt(need)}</bdi></small>`));   // (── u142 integ ── bdi: in RTL "100 / 200" read as "200 / 100")
   }
   c.addEventListener('click', () => {
     if (open) { H.sfx('card'); H.openGame(id, c); return; }
@@ -278,12 +282,17 @@ export function discoverOf(u, reg, direct = () => false) {
 /** the catalog of 16 tiles → { el, destroy } */
 export function catalogScreen(H) {
   const s = el('div', 'u-cat u-screen u-in-r');
-  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine() + ` · ${HAYEI_ORDER.length} בחיי המקדש`));   // ── u148 ── "10 באולם · 6 בבניות הבאות"
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine() + ` · ${HAYEI_ORDER.length} בחיי המקדש`));   // ── ichud ──   // ── u148 ── "13 באולם · 3 בבניות הבאות"
   const grid = el('div', 'u-catgrid');
   const u = H.u();
   for (const id of ORDER) {   // ── u143 ── the built games, in the hall's order (── u148 ── 10)
     const mod = H.reg[id], open = !!mod && (M.isOpen(u, id) || H.direct === id);
-    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"></span><b>${esc(M.GAME_HE[id])}</b>${open ? `<small>${esc(id === 'daily' ? `${'★'.repeat(M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))}${'☆'.repeat(3 - M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())))} היום` : M.cardRank(u, id).text)}</small>` : `<small>${mod ? `${LOCK(14)} ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב'}</small>`}`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
+    // ── u153 r1 ── (ChatGPT 8.8) the names and the lock line readable at 640×360 (≥ 15 / 12 CSS px), and the three states at a glance:
+    // open = the game's colours and its sign, new = a bright "חדש" ribbon and a glow, locked = a dark grey tile with a lock badge
+    const fresh = open && id !== 'daily' && !(u.best[id] && Object.keys(u.best[id]).length);
+    const day = id === 'daily' ? M.dailyDone(u, M.dayKey(H.now ? H.now() : Date.now())) : 0;
+    const sub = open ? esc(id === 'daily' ? `${'★'.repeat(day)}${'☆'.repeat(3 - day)} היום` : id === 'sefer' && H.sefer && H.sefer() ? `הספר ${H.sefer().pct}%` : M.cardRank(u, id).text) : mod ? `ב־${M.OPEN_AT[id]} כתרים` : 'בקרוב';
+    const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}${fresh ? ' fresh' : ''}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"><i class="u-tic">${GICON[id] || '·'}</i>${open || !mod ? '' : `<em class="u-tlock">${LOCK(18)}</em>`}</span>${fresh ? '<span class="u-tnew">חדש!</span>' : ''}<b>${esc(M.GAME_HE[id])}</b><small>${sub}</small>`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
   for (const id of HAYEI_ORDER) {   // ── u164 ── the "חיי המקדש" games, open from the start
@@ -357,7 +366,7 @@ export function gameScreen(H, id, opts = {}) {
 }
 /** what a game's levels() is given: every G.ulam field, plus ulam and best (each coder's contract note) */
 export const levelsCtx = (u, id) => ({ ...u, ulam: u, best: u.best[id] || {}, rank: M.rankOf(u.crowns[id]), target: M.endlessTarget(u, id) });   // ── u148 ── (+ rank, target: the endless rows of shir / regel)
-/** ── u148 ── the catalog's heading from the lengths: "10 באולם · 6 בבניות הבאות" */
+/** ── u148 ── the catalog's heading from the lengths: "13 באולם · 3 בבניות הבאות" */
 export const catalogLine = () => `${ORDER.length} באולם · ${FUTURE.length} בבניות הבאות`;
 
 /** the crown road (Trophy Road): every 100 to 2,000 → { el, destroy } */
@@ -670,6 +679,33 @@ export function hallCss() {
 .u142 .u-roadbar small{font-size:max(13px,calc(12px*var(--k)))}.u142 .u-roadbar small b{font-size:max(13px,calc(13px*var(--k)))}
 .u142 .u-roadbar small.u-rnext{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .u142 .u-rgic{display:inline-grid;place-items:center;width:max(18px,calc(20px*var(--k)));height:max(18px,calc(20px*var(--k)));border-radius:6px;font-style:normal;font-weight:900;font-size:max(12px,calc(13px*var(--k)));color:#2A1A08;background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.5);flex:none}
+/* ── u153 r1 ── (ChatGPT 8.8, hall) the catalog: bigger names (≥ 15 CSS px at 640×360) and lock lines (≥ 12), the game's sign on its
+   colours; open / new / locked told apart by the tile itself, not by a small text */
+.u142 .u-catgrid{gap:calc(8px*var(--k)) max(5px,calc(8px*var(--k)));padding:0 max(10px,calc(16px*var(--k))) calc(10px*var(--k))}
+.u142 .u-tile{position:relative;justify-content:flex-start;gap:max(3px,calc(4px*var(--k)));padding:max(5px,calc(6px*var(--k))) 3px max(6px,calc(7px*var(--k)));min-height:calc(132px*var(--k))}
+.u142 .u-tile .u-tart{display:grid;place-items:center;position:relative;width:100%;flex:1 1 auto;min-height:max(40px,calc(52px*var(--k)));border-radius:max(8px,calc(10px*var(--k)));background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.25)}
+.u142 .u-tile .u-tic{font-style:normal;font-weight:900;font-size:max(24px,calc(30px*var(--k)));line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 8px rgba(0,0,0,.25)}
+.u142 .u-tile b{font:900 max(15px,calc(17px*var(--k)))/1.1 "Frank Ruhl Libre","Heebo",serif;text-shadow:0 1px 2px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.u142 .u-tile small{font-size:max(12px,calc(13px*var(--k)));font-weight:800;opacity:1;line-height:1.15;justify-content:center;flex-wrap:wrap;color:#FFF1C8}
+.u142 .u-tile.open{border:2px solid #FFE58A;background:linear-gradient(180deg,#7A5424,#2A1A08);box-shadow:0 4px 0 #3A2408,0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.5)}
+.u142 .u-tile.locked{background:linear-gradient(180deg,#2E2838,#17121E);border:2px solid rgba(150,140,170,.35);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.u142 .u-tile.locked .u-tart{filter:grayscale(1) brightness(.42) contrast(1.1)}
+.u142 .u-tile.locked b{color:#B9B0C8}.u142 .u-tile.locked small{color:#D8D0E6}
+.u142 .u-tlock{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:max(30px,calc(36px*var(--k)));height:max(30px,calc(36px*var(--k)));border-radius:50%;background:radial-gradient(circle at 40% 35%,#5A5068,#1E1828);border:2px solid #D8D0E6;box-shadow:0 2px 6px rgba(0,0,0,.7);filter:none}
+.u142 .u-tile.locked .u-tart .u-tic{opacity:.5}
+.u142 .u-tile.soon .u-tart{background:repeating-linear-gradient(135deg,#2A2238 0 8px,#231C30 8px 16px)}
+.u142 .u-tile.soon b{color:#C9BFDA}.u142 .u-tile.soon small{color:#A89EBC}
+.u142 .u-tile.fresh{border-color:#B8FF8A;animation:u-cardin .3s both,u-freshglow 1.6s ease-in-out .3s infinite}
+@keyframes u-freshglow{0%,100%{box-shadow:0 4px 0 #3A2408,0 0 0 0 rgba(160,255,110,.0),0 0 10px rgba(160,255,110,.55)}50%{box-shadow:0 4px 0 #3A2408,0 0 0 3px rgba(160,255,110,.55),0 0 22px rgba(160,255,110,.9)}}
+.u142 .u-cat .u-shead small{font-size:max(12px,calc(13px*var(--k)));opacity:.95}
+.u142 .u-tnew{position:absolute;top:-7px;left:-5px;z-index:2;padding:1px 8px;border-radius:9px;background:linear-gradient(180deg,#C8FF9A,#3AA02A);color:#fff;font-weight:900;font-size:max(12px,calc(13px*var(--k)));text-shadow:0 1px 1px rgba(0,60,0,.6);box-shadow:0 2px 5px rgba(0,0,0,.5),0 0 10px rgba(160,255,110,.8);transform:rotate(-8deg)}
+@media (max-height:380px){.u142 .u-tile{min-height:calc(128px*var(--k))}}
+/* ── u153 r1 ── the hall's cards: a new game glows and its ribbon is big; a locked card's lock in a round badge */
+.u142 .u-card.fresh{border-color:#C8FF9A;animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both,u-freshcard 1.8s ease-in-out .4s infinite}
+@keyframes u-freshcard{0%,100%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 8px rgba(160,255,110,.45),inset 0 2px 0 rgba(255,255,255,.6)}50%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 0 3px rgba(160,255,110,.6),0 0 26px rgba(160,255,110,.85),inset 0 2px 0 rgba(255,255,255,.6)}}
+.u142 .u-card.fresh .u-tag.new{font-size:max(15px,calc(17px*var(--k)));padding:3px 14px;background:linear-gradient(180deg,#D8FFB0,#4CC23A 55%,#2A8A1E);box-shadow:0 3px 6px rgba(0,0,0,.45),0 0 14px rgba(170,255,120,.9);animation:u-beat 1.6s ease-in-out infinite}
+.u142 .u-lockb{display:grid;place-items:center;width:max(44px,calc(54px*var(--k)));height:max(44px,calc(54px*var(--k)));border-radius:50%;background:radial-gradient(circle at 40% 35%,#5A5068,#1E1828);border:3px solid #E6DEF2;box-shadow:0 3px 8px rgba(0,0,0,.7)}
+.u142 .u-lock>b{font-size:max(14px,calc(15px*var(--k)))}
 `;
   document.head.appendChild(s);
 }

@@ -15,18 +15,24 @@
  *   The differences 2, 3, 5 are not 0 mod 9 (three different games a day); a (game, tier) comes every 9 days, at most 4 times in 30
  *   days with four different pool indices; every game's 15 tasks differ; {0, 2, 5} is not shift-symmetric mod 9 (9 different
  *   triples). The cycle: 45 days. The new games' tasks: the spec's table after tools/p148-daily-check.mjs (REPLACED).
+ * ── u153 ── eleven games (docs/specs/mischakei-beinayim-gal-4-he.md §1.4): a date before SWITCH4 keeps the nine-game formula (tasks9);
+ *   from SWITCH4 on (j = i − iS4): step s is from G11[(j + OFF[s]) mod 11], OFF = [0, 2, 5], the task POOL[g][s][floor(j/11) mod 5]
+ *   (tasks11). The cycle: 55 days. sefer is not in the daily challenge. arba levels = station numbers, maalot = level numbers.
  * ──────────────────────────────────────────────────────────────────────────── */
 export const EPOCH = 20261201;
 /** ── u148 ── the day the nine-game formula starts: the dayKey of build 148's publish day */
 export const SWITCH3 = 20261203;
 export const G9 = Object.freeze(['gazit', 'shir', 'chevel', 'kela', 'regel', 'chafira', 'migdal', 'shayara', 'otzar']);
 export const OFF9 = Object.freeze([0, 2, 5]);
+/** ── u153 ── the day the eleven-game formula starts: the day after build 153 is published (so today's three steps never change mid-day) */
+export const SWITCH4 = 20261204;
+export const G11 = Object.freeze(['gazit', 'arba', 'shir', 'chevel', 'maalot', 'kela', 'regel', 'chafira', 'migdal', 'shayara', 'otzar']);
 export const G6 = Object.freeze(['gazit', 'chevel', 'kela', 'chafira', 'migdal', 'otzar']);
 export const OFF = Object.freeze([0, 2, 3]);
 export const TIERS = Object.freeze(['קל', 'בינוני', 'קשה']);
 export const ARCHIVE_DAYS = 30;
 /** the share symbols (§4.4) */
-export const ICON = Object.freeze({ gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', shir: '♫', regel: '➚', shayara: '∿' });   // ── u148 ── + shir, regel, shayara
+export const ICON = Object.freeze({ gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', shir: '♫', regel: '➚', shayara: '∿', arba: '◫', maalot: '⌂' });   // ── u148 ── + shir, regel, shayara
 
 const t = (level, need) => Object.freeze([level, need]);
 const q = (n) => `otzar:quarry:${n}`, f = (n) => `otzar:forest:${n}`;
@@ -77,6 +83,17 @@ export const POOL = Object.freeze({
     [t(1, 'ok'), t(2, 'ok'), t(4, 'ok'), t(3, 'ok'), t(6, 'ok')],
     [t(17, 'good'), t(2, 'perfect'), t(23, 'ok'), t(4, 'perfect'), t(24, 'ok')],
     [t(22, 'perfect'), t(21, 'perfect'), t(23, 'perfect'), t(14, 'perfect'), t(20, 'perfect')],
+  ],
+  // ── u153 ── the wave-4 games (gal-4 §1.4), after the bands check of tools/p153-daily-check.mjs
+  arba: [
+    [t(2, 'ok'), t(4, 'ok'), t(6, 'ok'), t(8, 'ok'), t(10, 'ok')],
+    [t(27, 'good'), t(31, 'good'), t(39, 'good'), t(59, 'ok'), t(25, 'ok')],
+    [t(54, 'perfect'), t(56, 'perfect'), t(58, 'perfect'), t(1, 'good'), t(5, 'good')],
+  ],
+  maalot: [
+    [t(6, 'ok'), t(2, 'ok'), t(12, 'ok'), t(4, 'ok'), t(5, 'ok')],
+    [t(8, 'good'), t(9, 'good'), t(10, 'ok'), t(27, 'ok'), t(13, 'ok')],
+    [t(26, 'perfect'), t(29, 'perfect'), t(28, 'good'), t(23, 'perfect'), t(18, 'perfect')],
   ],
 });
 /** the replacements made by the bands check (game, tier, index: from → to, and why) — filled by the check's report */
@@ -147,6 +164,29 @@ export const REPLACED = Object.freeze([
   { game: 'shir', tier: 1, index: 4, from: [21, 'ok'], to: [14, 'good'], rate: [0.78, 0.51] },
   { game: 'regel', tier: 1, index: 2, from: [24, 'ok'], to: [20, 'good'], rate: [0.71, 0.50] },
   { game: 'shayara', tier: 1, index: 2, from: [19, 'ok'], to: [23, 'ok'], rate: [0.73, 0.67] },
+  { game: 'arba', tier: 1, index: 0, from: [14, 'good'], to: [27, 'good'], rate: [0.99, 0.57] },
+  { game: 'arba', tier: 1, index: 1, from: [18, 'good'], to: [31, 'good'], rate: [1.00, 0.57] },
+  { game: 'arba', tier: 1, index: 2, from: [22, 'good'], to: [39, 'good'], rate: [1.00, 0.57] },
+  { game: 'arba', tier: 1, index: 3, from: [16, 'ok'], to: [59, 'ok'], rate: [1.00, 0.57] },
+  { game: 'arba', tier: 1, index: 4, from: [20, 'ok'], to: [25, 'ok'], rate: [1.00, 0.43] },
+  { game: 'arba', tier: 2, index: 0, from: [28, 'perfect'], to: [54, 'perfect'], rate: [0.58, 0.21] },
+  { game: 'arba', tier: 2, index: 1, from: [34, 'perfect'], to: [56, 'perfect'], rate: [0.82, 0.21] },
+  { game: 'arba', tier: 2, index: 2, from: [40, 'perfect'], to: [58, 'perfect'], rate: [0.75, 0.24] },
+  { game: 'arba', tier: 2, index: 3, from: [32, 'good'], to: [1, 'good'], rate: [1.00, 0.29] },
+  { game: 'arba', tier: 2, index: 4, from: [38, 'good'], to: [5, 'good'], rate: [0.69, 0.29] },
+  { game: 'maalot', tier: 0, index: 0, from: [1, 'ok'], to: [22, 'ok'], rate: [0.59, 0.90] },
+  { game: 'maalot', tier: 0, index: 2, from: [3, 'ok'], to: [19, 'ok'], rate: [0.52, 0.77] },
+  { game: 'maalot', tier: 1, index: 3, from: [12, 'ok'], to: [3, 'ok'], rate: [0.82, 0.52] },
+  { game: 'maalot', tier: 1, index: 4, from: [8, 'ok'], to: [13, 'ok'], rate: [0.81, 0.47] },
+  { game: 'maalot', tier: 2, index: 0, from: [16, 'perfect'], to: [26, 'perfect'], rate: [0.58, 0.20] },
+  { game: 'maalot', tier: 2, index: 1, from: [19, 'perfect'], to: [29, 'perfect'], rate: [0.75, 0.20] },
+  { game: 'maalot', tier: 2, index: 2, from: [21, 'good'], to: [28, 'good'], rate: [0.46, 0.30] },
+  { game: 'maalot', tier: 2, index: 3, from: [24, 'good'], to: [23, 'perfect'], rate: [0.45, 0.29] },
+  { game: 'maalot', tier: 2, index: 4, from: [27, 'good'], to: [18, 'perfect'], rate: [0.67, 0.34] },
+  { game: 'maalot', tier: 0, index: 0, from: [22, 'ok'], to: [6, 'ok'], rate: [0.34, 0.77] },
+  { game: 'maalot', tier: 0, index: 2, from: [19, 'ok'], to: [12, 'ok'], rate: [0.47, 0.74] },
+  { game: 'maalot', tier: 1, index: 0, from: [7, 'good'], to: [8, 'good'], rate: [0.81, 0.52] },
+  { game: 'maalot', tier: 1, index: 3, from: [3, 'ok'], to: [27, 'ok'], rate: [0.71, 0.48] },
 ]);
 
 /* ── dates ── */
@@ -185,7 +225,17 @@ export const poolIndex9 = (j) => mod(Math.floor(j / 9), 5);
  * ── u148 ── before SWITCH3 the six-game formula (tasks6, exactly as in build 143), from it on the nine-game one (tasks9)
  */
 export function tasksOf(key, has = () => true) {
-  return dayIndex(key) < iS ? tasks6(key, has) : tasks9(key, has);
+  const i = dayIndex(key);
+  return i < iS ? tasks6(key, has) : i < iS4 ? tasks9(key, has) : tasks11(key, has);
+}
+/** ── u153 ── the day number of SWITCH4, and the eleven-game formula on j = i − iS4 */
+export const iS4 = dayIndex(SWITCH4);
+export const gameOf11 = (j, s) => G11[mod(j + OFF9[s], 11)];
+export const poolIndex11 = (j) => mod(Math.floor(j / 11), 5);
+/** the eleven-game formula (gal-4 §1.4) for any date (meaningful from SWITCH4 on) */
+export function tasks11(key, has = () => true) {
+  const j = dayIndex(key) - iS4, k = poolIndex11(j);
+  return [0, 1, 2].map((s) => stepOf(s, gameOf11(j, s), k, has));
 }
 const stepOf = (s, game, k, has) => {
   let swapped = false;

@@ -27,10 +27,10 @@ export const ATARA_AT = 1000;
 // ── u143 ── wave 2 (docs/specs/mischakei-beinayim-gal-2-he.md §1.3): additions only — kela, migdal and daily join every table;
 // GAMES is also the order of the hall's cards (אתגר היום first)
 // ── u148 ── wave 3 (docs/specs/mischakei-beinayim-gal-3-he.md §1.3): shir, regel, shayara join every table, in the order of opening
-export const GAMES = Object.freeze(['daily', 'otzar', 'kela', 'gazit', 'chevel', 'shir', 'migdal', 'regel', 'shayara', 'chafira']);
-export const GAME_HE = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים',
-  shearim: 'שערי עולי הרגל', shomrim: 'משמרות השומרים' });   // ── u164 ── + the "חיי המקדש" tab   // ── ichud ── (build 166: 148 + 164 together)
-export const OPEN_AT = Object.freeze({ otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0, shir: 400, regel: 500, shayara: 600 });
+export const GAMES = Object.freeze(['daily', 'otzar', 'kela', 'gazit', 'chevel', 'shir', 'migdal', 'regel', 'shayara', 'arba', 'maalot', 'chafira', 'sefer']);   // ── u153 ── gal-4 §1.1
+export const GAME_HE = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים', arba: 'ארבע בנדבך', maalot: 'מרוץ המעלות', sefer: 'ספר המקדש' ,
+  shearim: 'שערי עולי הרגל', shomrim: 'משמרות השומרים' });   // ── u164 ── ── ichud ──
+export const OPEN_AT = Object.freeze({ otzar: 0, gazit: 0, chevel: 100, chafira: 200, kela: 0, migdal: 300, daily: 0, shir: 400, regel: 500, shayara: 600, arba: 700, maalot: 800, sefer: 0 });
 /** ── u164 ── the hall's second tab "חיי המקדש": two network-planning games, open from the start, by the same scoring model (settle).
  *  Kept in their own tables so GAMES / OPEN_AT (the first tab, the hall's card order and its tests) stay as they were. */
 export const HAYEI = Object.freeze(['shearim', 'shomrim']);
@@ -38,10 +38,10 @@ export const HAYEI_OPEN_AT = Object.freeze({ shearim: 0, shomrim: 0 });
 /** every game of the hall, both tabs */
 export const ALL_GAMES = Object.freeze([...GAMES, ...HAYEI]);
 /** the games that give a pick on a perfect (the "three other games" of §2.2; ── u143 ── + kela, migdal, daily) */
-export const PICK_GAMES = Object.freeze(['otzar', 'gazit', 'chevel', 'kela', 'migdal', 'daily', 'shir', 'regel', 'shayara']);
+export const PICK_GAMES = Object.freeze(['otzar', 'gazit', 'chevel', 'kela', 'migdal', 'daily', 'shir', 'regel', 'shayara', 'arba', 'maalot']);
 /** each game's fixed prizes (§2.2): at 250 its pin, 500 its card's frame, 750 its colour for the work garment, 1,000 its title */
-export const GAME_TITLE = Object.freeze({ gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד', shir: 'משורר על הדוכן', regel: 'רץ כצבי', shayara: 'ראש השיירה',
-  shearim: 'מוביל העולים', shomrim: 'איש הר הבית' });   // ── u164 ──   // ── ichud ──
+export const GAME_TITLE = Object.freeze({ gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד', shir: 'משורר על הדוכן', regel: 'רץ כצבי', shayara: 'ראש השיירה', arba: 'בונה הנדבכים', maalot: 'עולה במעלות', sefer: 'סופר המקדש' ,
+  shearim: 'מוביל העולים', shomrim: 'איש הר הבית' });   // ── u164 ── ── ichud ──
 export const GAME_PRIZES = Object.freeze([
   { at: 250, kind: 'pin', he: 'סיכה' }, { at: 500, kind: 'frame', he: 'מסגרת לכרטיס' },
   { at: 750, kind: 'color', he: 'צבע לבגד העבודה' }, { at: 1000, kind: 'title', he: 'תואר' },
@@ -57,8 +57,8 @@ export const ROAD = Object.freeze([
   { at: 400, kind: 'pick', n: 1, he: 'מכוש', also: 'shir', alsoHe: 'נפתח: שיר הלויים' },   // ── u148 ── §1.1
   { at: 500, kind: 'item', item: 'ulam-card-1', he: 'קלף אוסף', also: 'regel', alsoHe: 'נפתח: עולה הרגל' },
   { at: 600, kind: 'points', n: 500, he: '500 נקודות', also: 'shayara', alsoHe: 'נפתח: שיירת הגמלים' },
-  { at: 700, kind: 'pick', n: 1, he: 'מכוש' },
-  { at: 800, kind: 'item', item: 'ulam-symbol-1', he: 'סמל' },
+  { at: 700, kind: 'pick', n: 1, he: 'מכוש' , also: 'arba', alsoHe: 'נפתח: ארבע בנדבך' },   // ── u153 ──
+  { at: 800, kind: 'item', item: 'ulam-symbol-1', he: 'סמל' , also: 'maalot', alsoHe: 'נפתח: מרוץ המעלות' },
   { at: 900, kind: 'points', n: 500, he: '500 נקודות' },
   { at: 1000, kind: 'pick', n: 1, he: 'מכוש' },
   { at: 1100, kind: 'item', item: 'ulam-card-2', he: 'קלף אוסף' },

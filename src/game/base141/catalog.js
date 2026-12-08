@@ -98,8 +98,8 @@ export const ALL0 = Object.freeze([...THINGS, ...BADGES]);                      
 /* ── the games hall's prizes (build 142, src/game/ulam): handed in through api.js grantItem; shown in the badges tab, under "אולם המשחקים";
  * NOT counted in the 31 things nor in the 19 badges (the collection level stays as approved). Ids as the hall's model makes them:
  * ulam-<pin|frame|color|title>-<game>, ulam-card-N, ulam-symbol-N. kind 'mark' = a keepsake: shown, not worn. ── */
-export const ULAM_GAMES = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' });   // (wave 2, build 143: kela, migdal, daily; wave 3, build 148: shir, regel, shayara)
-const ULAM_TITLE = { gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד', shir: 'משורר על הדוכן', regel: 'רץ כצבי', shayara: 'ראש השיירה' };
+export const ULAM_GAMES = Object.freeze({ otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', daily: 'אתגר היום', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים', arba: 'ארבע בנדבך', maalot: 'מרוץ המעלות', sefer: 'ספר המקדש' });   // (wave 2, build 143: kela, migdal, daily; wave 3, build 148: shir, regel, shayara; wave 4, build 153: arba, maalot, sefer)
+const ULAM_TITLE = { gazit: 'אמן הגזית', chevel: 'מודד ההר', chafira: 'חופר הממצאים', otzar: 'שר האוצר', kela: 'קולע אל השערה', migdal: 'בונה המגדל', daily: 'מתמיד', shir: 'משורר על הדוכן', regel: 'רץ כצבי', shayara: 'ראש השיירה', arba: 'בונה הנדבכים', maalot: 'עולה במעלות', sefer: 'סופר המקדש' };
 export const ULAM = Object.freeze([
   ...Object.entries(ULAM_GAMES).flatMap(([g, n]) => [
     Object.freeze({ id: `ulam-title-${g}`, kind: 'title', n: ULAM_TITLE[g], how: `אולם המשחקים: ${n}`, rarity: 'heseg', ulam: g }),

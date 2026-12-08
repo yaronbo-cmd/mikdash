@@ -329,7 +329,7 @@ export const YK_ACT = stationAct({
     near(e, A) { A.buzz(6); },
     rewach(e, A) { A.snd('settle'); A.pop(A.W / 2, 164, 'עומדים צפופים, ומשתחווים רווחים'); },
     bama(e, A) { A.pop(A.W / 2, 164, 'אתם על אחת הבמות שבדרך למדבר'); },
-    seen(e, A) { A.snd('chime'); A.buzz(15); },
+    seen(e, A) { A.snd('chime'); A.buzz([12, 40, 12]); },   // (rule 67 r1, Gemini: a soft double pulse when the eye lands on the waving station)
     relay(e, A) { A.snd('swoosh'); },
     midbar(e, A) { A.pop(A.W / 2, 164, 'ויודעין שהגיע שעיר למדבר'); },
     see(e, A) { A.buzz(10); },

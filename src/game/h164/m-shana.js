@@ -213,7 +213,7 @@ export function makeParim(o = {}) {
 /* ───────── י פסח שני ───────── */
 /** the travellers at the gate: what they say, what they carry, and the verdict (in / out / ask = the memune decides) */
 export const TRAVELLERS = Object.freeze({
-  far: { story: 'באתי מדרך רחוקה, מעבר למודיעים', thing: 'dust', v: 'in', src: 'פסחים ט, ב' },
+  far: { story: 'באתי מדרך רחוקה, מעבר למודיעים', thing: 'dust', v: 'in', src: 'פסחים ט, ב; צג, ב' },   // (the sign = where he stood at sunrise of the 14th, not the dust)
   tahor: { story: 'הייתי טמא מת בי"ד בניסן', thing: 'sprinkled', v: 'in', src: 'במדבר ט, י' },
   knot: { story: 'באתי מדרך רחוקה', thing: 'knot', v: 'out', src: 'פסחים ט, א' },
   anus: { story: 'הייתי כאן, בירושלים', thing: 'splint', v: 'in', src: 'פסחים ט, א' },

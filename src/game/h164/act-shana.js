@@ -233,7 +233,7 @@ export const PARIM_ACT = stationAct({
       for (let g = 0; g < D.grooves[i]; g++) A.seg({ x: p.x - 14 + g * 6, y: p.y + 6 }, { x: p.x - 14 + g * 6, y: p.y + 13 }, '#4A4030', 2);
       A.text(MISHMAROT[i], p.x, p.y - 5, { px: 9, c: '#3A3020', stroke: false });
       if (b) { const ks = [...Array(b.bull).fill('bull'), ...Array(b.ram).fill('ram'), ...Array(b.goat).fill('goat'), ...Array(b.lamb).fill('lamb')]; ks.forEach((k, j) => A.text(TOK[k], p.x + (cx - p.x) * 0.24 + j * 14 - (ks.length - 1) * 7, p.y + (cy - p.y) * 0.3, { px: k === 'bull' ? 22 : 16, stroke: false })); }
-      if (S.raise && S.raise.i === i && A.t - S.raise.t < 1.6) A.text('✋', p.x + 18, p.y - 20 - 6 * Math.sin(A.t * 10), { px: 22 });
+      if (S.raise && S.raise.i === i && A.t - S.raise.t < 2.4) { const w = 4 * Math.sin(A.t * 14); A.rr(p.x - 25 + w, p.y - 19, 50, 38, 8, null, 'rgba(255,200,120,' + (0.5 + 0.5 * Math.sin(A.t * 10)).toFixed(2) + ')', 3); A.text('✋', p.x + 18 + w, p.y - 20 - 6 * Math.sin(A.t * 10), { px: 22 }); }   // (rule 67 r1, Gemini: the tablet itself rocks and glows, inviting the lamb back)
     }
     if (D.mine != null) { const p = tabAt(A, D.mine); A.text('🚩', p.x + 20, p.y - 22, { px: 18 }); }
     if (D.phase === 'sow') { const left = D.plan.singles.slice(D.k); left.forEach((k, j) => A.text(TOK[k], cx - (left.length - 1) * 9 + j * 18, cy, { px: k === 'bull' ? 22 : 18, stroke: false })); const f = A.has('sow'); if (f) A.text('✋', f.x, f.y, { px: 30 }); }
@@ -243,8 +243,8 @@ export const PARIM_ACT = stationAct({
 });
 
 /* ───────── י פסח שני ───────── */
-const THING = { dust: '👡', sprinkled: '💧', knot: '🪢', splint: '🦯', third: '💧', mikveh: '🌊' };
-const LENS = { dust: 'נעליים בלויות, אבק דרכים', sprinkled: 'הוזה בשלישי ובשביעי', knot: 'על חגורתו: קשר החבורה של פסח ראשון', splint: 'רגל חבושה: נאנס', third: 'הוזה רק בשלישי: עדיין טמא', mikveh: 'טבל לפני ימים אחדים' };
+const THING = { dust: '📜', sprinkled: '💧', knot: '🪢', splint: '🦯', third: '💧', mikveh: '🌊' };
+const LENS = { dust: 'חותם שומר הדרך במודיעים: עבר שם בזריחה של י"ד [מח]. האבק — רק מן הדרך', sprinkled: 'הוזה בשלישי ובשביעי', knot: 'על חגורתו: תווית החבורה ועליה שמו — אכל עמם את הפסח הראשון [מח]', splint: 'רגל חבושה: נאנס', third: 'הוזה רק בשלישי: עדיין טמא', mikveh: 'טבל לפני ימים אחדים' };
 const SPOT = { tzli: '🍖', chametz: '🍞', matza: '🫓', hallel: '🎶', maror: '🥬', guests: '👥', lamp: '🪔' };
 const spotAt = (A, i) => ({ x: A.W * 0.56 + (i % 4) * A.W * 0.1, y: A.H / 2 - 5 + Math.floor(i / 4) * 80 });
 export const PESACH2_ACT = stationAct({
@@ -493,8 +493,9 @@ export const HAKHEL_ACT = stationAct({
     scroll(e, A) { A.pop(A.W / 2, 194, 'חזן הכנסת נוטל ספר תורה'); },
     twoHands(e, A) { A.buzz(15); A.pop(A.W / 2, 164, 'הספר שוקע: אגודל שני מתחתיו', '#FFE9C0'); },
     notYet(e, A) { A.pop(A.W / 2, 164, 'הוא משלב את ידיו: עוד לא תורו. הביטו בבגדים', '#FFE9C0'); },
-    handed(e, A) { A.buzz(15); A.pop(A.W / 2, 194, { rosh: 'לראש הכנסת', segan: 'לסגן', kg: 'לכהן הגדול', king: 'למלך' }[e.who]); },
-    stood(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'המלך אגריפס עמד וקיבל, וקרא עומד, ושיבחוהו חכמים'); },
+    handed(e, A, D, S, X) { S.hush = (S.hush | 0) + 1; A.snd(['ui', 'pop', 'chime', 'bell'][Math.min(3, S.hush - 1)]); sparks(X, HK.bima, FL + 3, 8 + 8 * S.hush); A.buzz(15);   // (rule 67 r1, Gemini: each hand-off, the crowd grows quieter and leans in)
+      A.pop(A.W / 2, 194, { rosh: 'לראש הכנסת', segan: 'לסגן', kg: 'לכהן הגדול', king: 'למלך' }[e.who]); },
+    stood(e, A) { A.snd('fanfare'); A.buzz([20, 40, 60]); A.pop(A.W / 2, 164, 'המלך אגריפס עמד וקיבל, וקרא עומד, ושיבחוהו חכמים'); },
     passage(e, A) { A.pop(A.W / 2, 194, e.text); },
     achinu(e, A) { A.buzz([30, 30, 60]); A.pop(A.W / 2, 224, 'זלגו עיניו דמעות. "אל תתירא, אחינו אתה!"'); },
     amen(e, A, D, S, X) { sparks(X, HK.bima, FL + 4, 40); },

@@ -104,9 +104,23 @@ export function nextOf(date) {
   return null;
 }
 const ITEM_HE = { parim: 'הפרים', aravot: 'הערבות', shoeva: 'שמחת בית השואבה' };
+/** when the day played is not the Temple's own day (the yom tov is closed): the board says it plainly (rule 67 r1, ChatGPT) */
+export function whenOf(date) {
+  const hd = I0(date).hebrew, m = hd.month, d = hd.day;
+  if (m === 'Sivan' && d === 5) return 'ערב שבועות: מחר במקדש — שתי הלחם';
+  if (m === 'Sivan' && d === 7) return 'אסרו חג: אתמול במקדש — שתי הלחם';
+  if (m === 'Elul' && d === 29) return 'ערב ראש השנה: מחר במקדש — התקיעות';
+  if (m === 'Elul' && d === 28) return 'התרומה השלישית במקדש: בראש חודש תשרי, שהוא ראש השנה. משחקים אותה לפני החג';
+  if (m === 'Tishrei' && d === 3) return 'אתמול במקדש — ראש השנה';
+  if (m === 'Tishrei' && d === 9) return 'ערב יום הכיפורים: מחר במקדש';
+  if (m === 'Tishrei' && d === 11) return 'אתמול במקדש — יום הכיפורים';
+  if (m === 'Tishrei' && d === 23) return 'אתמול במקדש — שמיני עצרת';
+  return '';
+}
 /** the board's two lines */
 export function boardOf(date, kind) {
   const I = I0(date), k = kind || kindOf(date), D = DAYS[k] || DAYS.chol, n = nextOf(date);
   const extra = (k === 'sukkot' ? ` · ${ITEM_HE[sukkotItem(sukkotDay(date) || 2 + (Math.floor(T(date) / DAY) % 5))]}` : '') + (k !== 'chanukah' && chanukahOn(date) ? ' · חנוכה: הפך' : '');
-  return { kind: k, big: `היום: ${D.he}. ${D.line}${extra}`, small: `${I.hebrew.dayHe} ב${I.hebrew.monthHe}${n ? ` · עוד ${n.days === 1 ? 'יום אחד' : n.days + ' ימים'}: ${n.he}` : ''}`, chanukah: chanukahOn(date) };
+  const w = whenOf(date);
+  return { kind: k, big: `היום: ${D.he}. ${D.line}${extra}`, small: `${w ? w + ' · ' : ''}${I.hebrew.dayHe} ב${I.hebrew.monthHe}${n ? ` · עוד ${n.days === 1 ? 'יום אחד' : n.days + ' ימים'}: ${n.he}` : ''}`, chanukah: chanukahOn(date) };
 }

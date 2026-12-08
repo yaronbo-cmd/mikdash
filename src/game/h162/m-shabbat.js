@@ -175,8 +175,8 @@ export function makeChaluka(o = {}) {
   /** put the loaves in group i's hands — a full group or the wrong side: nobody holds out hands */
   M.put = (i) => {
     if (M.phase !== 'carry' || !M.hand) return null; const g = M.groups[i]; if (!g) return null;
-    if (g.got + M.hand > g.want) { M.wrong++; M.emit({ k: 'noHands', i }); return 'noHands'; }
-    g.got += M.hand; M.emit({ k: 'given', i, n: M.hand, got: g.got }); M.hand = 0; M.wob = 0;
+    if (g.got >= g.want) { M.wrong++; M.emit({ k: 'noHands', i }); return 'noHands'; }
+    const n = Math.min(M.hand, g.want - g.got); g.got += n; M.hand -= n; M.emit({ k: 'given', i, n, got: g.got, left: M.hand }); if (!M.hand) M.wob = 0;   // (a group that needs one takes one; the other stays in hand)
     if (M.groups.every((q) => q.got >= q.want)) { M.add(M.wrong === 0 ? 40 : M.wrong <= 1 ? 20 : 10, 'division'); M.add(M.slips === 0 ? 40 : M.slips <= 1 ? 20 : 10, 'pile'); M.phase = 'keys'; M.emit({ k: 'keys' }); }
     return 'ok';
   };

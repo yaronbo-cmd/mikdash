@@ -120,6 +120,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB7 = sB7();   // ── b163 ── (build 163: Phase B wave 7 = together without a server — the four handoff shelves, the roles board, the marble slab and its chain, the flag pole, the week's locked chamber; table docs/specs/sefer-ktovot-he.md) ── /b163 ──
   stages.sB6 = sB6();   // ── b162 ── (build 162: Phase B wave 6 = the calendar — Shabbat, Rosh Chodesh, the regalim, Chanukah; table docs/specs/sefer-ktovot-he.md) ── /b162 ──
   stages.sB5 = sB5();   // ── b161 ── (build 161: Phase B wave 5 = rank 5 "מצטיין המשמרת", the peak — stations 16, 19, 20, 21, 24, the four cards, two chambers, the roads and the flock; table docs/specs/sefer-ktovot-he.md) ── /b161 ──
   stages.sB4 = sB4();   // ── b160 ── (build 160: Phase B wave 4 = rank 4 "מומחה", the Heichal — stations 10, 11, 12, 17, 18, the cards, three chambers, the water map; table docs/specs/sefer-ktovot-he.md) ── /b160 ──
@@ -2383,5 +2384,41 @@ function sB6() {
   };
 }
 // ── /b162 ──
+
+// ── b163 ── build 163: Phase B wave 7 = together (docs/specs/shlav-b-he.md v4.4 §9, §13.1 item 7; the wave's detail
+// docs/brainstorm/shlav-b-gal-7/, tools 9.0–9.7). Every new place checked against the built world (sB … sB6): the kevesh's top end
+// z 10.5 at the altar's top 25; the slaughter rings (−41, −33.5); the marble tables (−36, −44); the altar's west edge x −51.5 and the
+// Ulam's steps west of it; בית המוקד (−160, −70.5) with wave 6's board on its wall (−158.5, −64.5).
+function sB7() {
+  const FL = 16, TOP = 25;
+  return {
+    src: 'פסחים ה, ו; תמיד ד, ג; מידות א, ט; תוספתא שקלים ב, טו; ברכות יב, א; רמב"ם תמידין ומוספין ו, ג–ד',
+    floor: FL, top: TOP,
+    // the four handoff shelves [מח: the shelf; the passing itself is Pesachim 5:6 / Tamid 4:3]
+    madaf: {
+      etzim: { x: -35.5, z: 13, y: TOP, from: { x: -38, z: 44 }, to: { x: -29.5, z: -3.5 }, cam: { eye: [-20, 34, 30], aim: [-36, 24, 12] } },
+      mizrak: { x: -31, z: -26, y: FL, from: { x: -41, z: -33.5 }, to: { x: -24.5, z: -17 }, cam: { eye: [-16, 28, -40], aim: [-32, 17, -26] } },
+      evarim: { x: -33, z: -40, y: FL, from: { x: -36, z: -44 }, to: { x: -38, z: 34 }, cam: { eye: [-18, 28, -52], aim: [-34, 17, -40] } },
+      machta: { x: -53.5, z: 6, y: FL, from: { x: -49.5, z: 6.5 }, to: { x: -98, z: 0 }, cam: { eye: [-44, 26, 22], aim: [-54, 17, 5] } },
+    },
+    // the roles board on the wall of בית המוקד, beside wave 6's day board [מח]
+    tafkidim: { x: -161.5, z: -64.5, y: FL, cam: { eye: [-153, FL + 4.5, -58], aim: [-161.5, FL + 2.2, -64.5] } },
+    // the marble slab, a cubit square with its ring, and the chain of the court's keys under it (Middot 1:9) — in the moked's floor
+    tavla: { x: -163, z: -68.5, y: FL, cam: { eye: [-158, FL + 6, -63], aim: [-163, FL, -68.5] } },
+    // the band's flag on its pole by the wicket; the three hooks of the week's deeds [מח]
+    mot: { x: -155.5, z: -66, y: FL, h: 7, cam: { eye: [-146, FL + 6, -56], aim: [-155.5, FL + 4.5, -66] } },
+    // the week's locked chamber: one of the built chambers' doors in turn, by the week's number [מח]
+    neula: [
+      { name: 'לשכת הכלים', x: -10, z: -63, cam: { eye: [2, 25, -50], aim: [-11, 16.5, -63] } },
+      { name: 'לשכת הטלאים', x: -24, z: -58, cam: { eye: [-14, 22, -46], aim: [-25, 17, -58] } },
+      { name: 'לשכת בן אחיה', x: -55, z: -56, cam: { eye: [-45, 25, -44], aim: [-55, 17, -57] } },
+      { name: 'בית גרמו', x: -148, z: -56, cam: { eye: [-138, 26, -44], aim: [-148, 17, -57] } },
+    ],
+    // the mishmar change: the outgoing head hands the ring of keys to the incoming on the Ulam's floor (Berachot 12a; the keys
+    // Middot 1:9) [מח: the handing of the keys at the change]
+    chilufa: { out: { x: -84, z: 9 }, in: { x: -84, z: -9 }, cam: { eye: [-72, FL + 9, 0], aim: [-86, FL + 6, 0] } },
+  };
+}
+// ── /b163 ──
 
 export const BOOK = makeBook();

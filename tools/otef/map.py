@@ -44,12 +44,26 @@ data={'version':1,'units':{'xy':'אמה משחקית','z':'אמה; גובה הק
  'origins':{'O-N':{'groupsPerWindow':4},'O-W':{'groupsPerWindow':6},'O-S':{'groupsPerWindow':6},'O-SW':{'groupsPerWindow':4}},
  'gates':{'G-N':{'capacityPerStep':4},'G-S':{'capacityPerStep':6},'G-W':{'capacityPerStep':4}},
  'springs':{'S2':{'jarsPerStep':3},'W1':{'jarsPerStep':4}},
- 'speed':SPEED,'baseStepAmot':200,'aqueduct':{'from':'W1','to':'J-city','sourceZ':23,'targetZ':0,'totalDrop':23,'route':['W1','W2','W3','W4','G-S','J-city']},'lookouts':['W4','R5','Q3']}
-json.dump(data,open('../../docs/specs/otef-map-v1.json','w'),ensure_ascii=False,indent=1)
+ 'speed':SPEED,'baseStepAmot':200,'aqueduct':{'from':'W1','to':'J-city','sourceZ':23,'targetZ':0,'totalDrop':23,'route':['W1','W2','W3','W4','G-S','J-city'],'waterZ':[23,20,16,12,3,0],'minSlopePer10':0.1},'lookouts':['W4','R5','Q3']}
+import os
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','docs','specs','otef-map-v1.json')
+json.dump(data,open(OUT,'w'),ensure_ascii=False,indent=1)
 print(len(nodes),'nodes',len(edges),'edges',len(sites),'sites')
 for e in edges: print(e['id'],e['a'],e['b'],e['length'],e['dz'],e['width'],e['surface'])
 
 # בדיקת האמה: מפלס המוצא פחות מפלס היעד = totalDrop, והקרקע בתוואי מאפשרת ירידה רציפה עם גשר/מנהרה
 aq=data['aqueduct']; zz={n['id']:n['z'] for n in nodes}
 assert zz[aq['from']]-zz[aq['to']]==aq['totalDrop']==23
-print('aqueduct ground profile:',[(n,zz[n]) for n in aq['route']])
+# פרופיל האמה: מפלס המים בכל צומת בתוואי יורד תמיד, ובכל מקטע לפחות השיפוע המינימלי; סוג המבנה לפי מים פחות קרקע (כמו ג2)
+elen={frozenset((e['a'],e['b'])):e['length'] for e in edges}
+prof=[]
+for i,n in enumerate(aq['route']):
+    w=aq['waterZ'][i]; d=w-zz[n]
+    prof.append({'node':n,'ground':zz[n],'water':w,'structure':'bridge' if d>3 else ('tunnel' if d<-3 else 'channel')})
+    if i:
+        L=elen[frozenset((aq['route'][i-1],n))]; drop=aq['waterZ'][i-1]-w
+        assert drop>=aq['minSlopePer10']*L/10,(n,drop,L)
+assert aq['waterZ'][0]==aq['sourceZ'] and aq['waterZ'][-1]==aq['targetZ']
+data['aqueduct']['profile']=prof
+json.dump(data,open(OUT,'w'),ensure_ascii=False,indent=1)
+print('aqueduct profile:',[(p['node'],p['ground'],p['water'],p['structure']) for p in prof])

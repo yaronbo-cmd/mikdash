@@ -1,53 +1,34 @@
 # ז3 הלילה של המחסור: חיפוש מלא על צירופים ולוחות זמנים (3 יחידות לצעד, 4 צעדים), לכל וריאנט.
+# סדר העדכון כמו במודל: פרויקט שהושלם נותן את המים בסוף הצעד שבו הושלם; המרזב נותן בסוף צעד 3 (צעד הגשם), ורק אם הושלם עד אז וירד גשם.
 import itertools
 BASE={'bor':(4,8),'shoev':(3,6),'tzinor':(3,10),'marzev':(2,4)}
-def solve(name,opt=BASE,need=24,well=10,cap=30,rain=True):
-    best=None; names=list(opt)
-    for sub in itertools.chain.from_iterable(itertools.combinations(names,k) for k in range(0,5)):
-        units=sum(opt[n][0] for n in sub)
-        if units>12: continue
-        for order in itertools.permutations(sub):
-            seq=[n for n in order for _ in range(opt[n][0])]
-            water=well; done=set(); left={n:opt[n][0] for n in sub}
-            for t in range(1,5):
-                for u in seq[(t-1)*3:t*3]: left[u]-=1
-                for n in sub:
-                    if left[n]==0 and n not in done:
-                        done.add(n)
-                        if n=='marzev' and (t>3 or not rain): continue
-                        water=min(cap,water+opt[n][1])
-            if water>=need and (best is None or units<best[0]): best=(units,order)
-    print(f'{name}: אופטימום {best[0]} יחידות {best[1]} | ★★ ≤ {best[0]+1} | משחק ריק: {well} כדים מתוך {need} (נכשל)')
-    return best
-assert solve('ייחוס')[0]==5
-solve('לילה בלי גשם',rain=False)
-solve('חבר פתח צינור (הצינור 2 יחידות)',opt={**BASE,'tzinor':(2,10)})
-solve('באר חלשה (4 כדים)',well=4)
-# וריאנט "ענן בשמיים": אם ירד גשם מתגלה רק בתחילת צעד 2. אסטרטגיה = מה עושים בצעד 1, ואז המשך מיטבי לפי הגילוי.
-def best_after(first,rain):
-    # first: הקצאת 3 היחידות של צעד 1 (מילון). מחזיר את מינימום סך היחידות כדי להגיע ל־24.
+def water_after(opt,seq,well,rain):
+    # seq: רשימת יחידות לפי סדר (3 לצעד). מחזיר את המים בסוף צעד 4.
+    left={n:opt[n][0] for n in opt}; water=well; done=set()
+    for t in range(1,5):
+        for u in seq[(t-1)*3:t*3]: left[u]-=1
+        for n in opt:
+            if left[n]==0 and n not in done:
+                done.add(n)
+                if n!='marzev': water+=opt[n][1]
+        if t==3 and 'marzev' in done and rain: water+=opt['marzev'][1]
+    return water
+def solve(name,expect,opt=BASE,need=24,well=10,rain=True):
     best=None
-    for sub in itertools.chain.from_iterable(itertools.combinations(BASE,k) for k in range(0,5)):
-        if any(first.get(n,0)>0 and n not in sub for n in BASE if first.get(n,0)>0 and False): pass
-        for order in itertools.permutations(sub):
-            left={n:BASE[n][0]-first.get(n,0) for n in sub}
-            if any(v<0 for v in left.values()): continue
-            seq=[n for n in order for _ in range(left[n])]
-            if len(seq)>9: continue
-            water=10; done=set(); l2=dict(left)
-            for n in sub:
-                if l2[n]==0: done.add(n); water+= (BASE[n][1] if (n!='marzev' or rain) else 0)
-            for t in range(2,5):
-                for u in seq[(t-2)*3:(t-1)*3]: l2[u]-=1
-                for n in sub:
-                    if l2[n]==0 and n not in done:
-                        done.add(n)
-                        if n=='marzev' and (t>3 or not rain): continue
-                        water+=BASE[n][1]
-            if water>=24:
-                units=sum(first.values())+len(seq)
-                if best is None or units<best: best=units
+    for k in range(0,5):
+        for sub in itertools.combinations(opt,k):
+            units=sum(opt[n][0] for n in sub)
+            if units>12: continue
+            for order in itertools.permutations(sub):
+                seq=[n for n in order for _ in range(opt[n][0])]
+                if water_after(opt,seq,well,rain)>=need and (best is None or units<best[0]): best=(units,frozenset(sub))
+    empty=water_after(opt,[],well,rain)
+    print(f'{name}: אופטימום {best[0]} יחידות {sorted(best[1])} | ★★ ≤ {best[0]+1} | משחק ריק: {empty} כדים מתוך {need} (נכשל)')
+    assert best[0]==expect[0] and best[1]==frozenset(expect[1]) and empty<need
     return best
-firsts=[{'tzinor':3},{'marzev':2,'tzinor':1},{'marzev':2,'shoev':1},{'bor':3},{'shoev':3}]
-for f in firsts:
-    print('ענן בשמיים, צעד 1 =',f,'→ סך יחידות אם ירד גשם:',best_after(f,True),'| אם לא ירד:',best_after(f,False))
+S=[solve('ייחוס',(5,{'tzinor','marzev'})),
+   solve('לילה בלי גשם',(6,{'tzinor','shoev'}),rain=False),
+   solve('חבר פתח צינור (הצינור 2 יחידות)',(4,{'tzinor','marzev'}),opt={**BASE,'tzinor':(2,10)}),
+   solve('באר חלשה (4 כדים)',(8,{'tzinor','shoev','marzev'}),well=4)]
+assert len(set(S))==4, 'חתימת החלטה (יחידות, קבוצת הפרויקטים) שונה בכל וריאנט'
+print('OK z3 (וריאנט הענן נבדק ב־check_z3.py בחיפוש מלא)')

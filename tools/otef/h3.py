@@ -26,3 +26,7 @@ print('וריאנט שעות: כבשי גבול (יום 360):',border,'| המר�
 print('כבש שכבר עבר את שעתו בכל תור:',[l for l in LAMBS if not any(ok(l,h) for h in SLOTS)])
 naive=tuple(sorted(LAMBS)[:4])
 print('סדר "לפי הא־ב" (משחק בלי מחשבה):',naive,'כשר?',[ok(l,h) for l,h in zip(naive,SLOTS)])
+assert best==3 and len(sols)==4 and all(p[0]=='א' and p[1]=='ג' for p in sols)
+assert [l for l in LAMBS if not any(ok(l,h) for h in SLOTS)]==['ה']
+assert not all(ok(l,h) for l,h in zip(naive,SLOTS))
+print('OK h3')

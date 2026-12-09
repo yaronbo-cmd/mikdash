@@ -33,9 +33,12 @@ def solve(name,segs,stock,W=2):
             n=sum(km)+small_m+sum(kh)+small_h+beams+len(rock)
             if best is None or n<best[0]: best=(n,km,kh)
     print(f'{name}: מינימום פעולות = {best[0]} (2×2 לפי מקטע בוץ {best[1]}, 1×2 לפי מקטע בתים {best[2]}) | משחק ריק: 10 החלקות (נכשל)')
-    return best[0]
+    return best[0],(best[1],best[2])
 REF=[(4,'mud'),(3,'wadi'),(5,'houses'),(2,'rock'),(4,'mud'),(3,'houses')]
-assert solve('ייחוס',REF,{'h22':2,'h11':10,'beam':5,'f12':3,'f11':16})==27
-solve('מלאי קצר של 2×2 (אחת)',REF,{'h22':1,'h11':12,'beam':5,'f12':3,'f11':16})
-solve('ואדי כפול (5 קורות בדיוק)',[(4,'mud'),(3,'wadi'),(4,'houses'),(2,'wadi'),(2,'rock'),(3,'mud')],{'h22':2,'h11':8,'beam':5,'f12':3,'f11':8})
-solve('בוץ ארוך (2×2: שלוש, נכנסות שתיים+אחת)',[(5,'mud'),(3,'wadi'),(4,'houses'),(3,'mud'),(2,'rock')],{'h22':3,'h11':6,'beam':3,'f12':2,'f11':6})
+R=[solve('ייחוס',REF,{'h22':2,'h11':10,'beam':5,'f12':3,'f11':16})]
+R.append(solve('מלאי קצר של 2×2 (אחת)',REF,{'h22':1,'h11':12,'beam':5,'f12':3,'f11':16}))
+R.append(solve('ואדי כפול (5 קורות בדיוק)',[(4,'mud'),(3,'wadi'),(4,'houses'),(2,'wadi'),(2,'rock'),(3,'mud')],{'h22':2,'h11':8,'beam':5,'f12':3,'f11':8}))
+R.append(solve('בוץ ארוך (2×2: שלוש, נכנסות שתיים+אחת)',[(5,'mud'),(3,'wadi'),(4,'houses'),(3,'mud'),(2,'rock')],{'h22':3,'h11':6,'beam':3,'f12':2,'f11':6}))
+assert [r[0] for r in R]==[27,30,19,17]          # ★★★ = המינימום בכל וריאנט
+assert len({r[1] for r in R})==4, 'חתימת כל וריאנט (כמה גדולות בכל מקטע) שונה'
+print('OK d1')

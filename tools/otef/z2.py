@@ -16,6 +16,9 @@ def solve(name,shift=(1,0),sheets=((3,2),(2,3)),fixed_pole=None):
     return res,ok
 res,ok=solve('ייחוס (אחר הצהריים, הזזה 1,0)')
 assert len(res)==7 and len(ok)==3 and len([r for r in ok if r[4]==2])==1
-solve('שמש בצהריים (הזזה 0,0)',shift=(0,0))
-solve('שמש נמוכה מדרום־מערב (הזזה 1,−1)',shift=(1,-1))
-solve('עמוד קיים בנקודה (2,1)',fixed_pole=(2,1))
+r1,o1=solve('שמש בצהריים (הזזה 0,0)',shift=(0,0)); assert len(o1)==5 and [r[:2] for r in o1 if r[4]==2]==[((3,2),(0,1))]
+r2,o2=solve('קיץ לפנות ערב (השמש בצפון־מערב: הזזה 1,1)',shift=(1,1)); assert [r[:2] for r in o2 if r[4]==2]==[((3,2),(-1,0))]
+# חתימת החלטה = (יריעה, מיקום) של הפתרון היחיד ל־★★★; שונה בכל וריאנט
+sigs=[[r for r in ok if r[4]==2][0][:2],[r for r in o1 if r[4]==2][0][:2],[r for r in o2 if r[4]==2][0][:2]]
+assert len(set(sigs))==3
+print('OK z2',sigs)

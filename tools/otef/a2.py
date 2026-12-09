@@ -58,13 +58,30 @@ def empty_driver(x,v,lane,segs,rocks): return 1.0,0.0,1
 ROUTES={
  'ייחוס: הקיצור':([(60,0.12,'dirt'),(50,-0.15,'dirt')],[(75,{1}),(90,{1}),(100,{1})]),
  'ייחוס: דרך העפר':([(60,0.03,'dirt'),(20,0.02,'mud'),(60,0.05,'dirt'),(20,0.0,'mud'),(60,0.04,'dirt')],[]),
- 'וריאנט: קיצור תלול':([(50,0.18,'dirt'),(60,-0.18,'dirt')],[(60,{1}),(72,{0,1}),(85,{1,2}),(100,{1})]),
- 'וריאנט: בוץ אחרי גשם':([(40,0.02,'dirt'),(25,0.0,'mud'),(30,0.05,'dirt'),(25,0.03,'mud'),(30,0.0,'dirt'),(25,0.05,'mud'),(45,0.04,'dirt')],[]),
+ 'וריאנט: זיגזג בירידה':([(50,0.18,'dirt'),(60,-0.18,'dirt')],[(60,{1}),(72,{0,1}),(85,{1,2}),(100,{1})]),
+ 'וריאנט: בוץ בתחתית הירידה':([(40,0.02,'dirt'),(50,-0.12,'dirt'),(25,0.0,'mud'),(30,0.05,'dirt'),(40,-0.10,'dirt'),(25,0.03,'mud'),(45,0.04,'dirt')],[]),
  'וריאנט: דרך טרשים':([(70,0.08,'dirt'),(80,-0.12,'dirt'),(60,0.0,'dirt')],[(30,{0,1,2}),(95,{0,1,2}),(130,{0,1,2}),(170,{0,1})]),
 }
+def signature(segs,rocks):
+    ev=[]; a=0; prev=0
+    for L,sl,su in segs:
+        if su=='mud': ev.append((a,'Md' if prev<-0.05 else 'M'))
+        a+=L; prev=sl
+    lane=1
+    for p,lanes in rocks:
+        free=[l for l in (0,1,2) if l not in lanes]
+        if not free: ev.append((p,'R'))
+        elif lane in lanes: lane=min(free,key=lambda l:abs(l-lane)); ev.append((p,'L'))
+    return ' '.join(k for _,k in sorted(ev))
+SIG={}
 for name,(segs,rocks) in ROUTES.items():
     j,t=run(segs,rocks,ref_driver)
     je,te=run(segs,rocks,empty_driver)
     je2,_=run(segs,rocks,empty_driver,gear=2)
     print(f'{name}: נהג ייחוס טלטלות={len(j)} {j} | משחק ריק הילוך 1 טלטלות={len(je)} | הילוך 2 טלטלות={len(je2)}')
-    assert len(j)==0
+    assert len(j)==0 and len(je)>=2 and len(je2)>=2          # ★★★ בת־השגה; משחק ריק לא מקבל ★★ (יותר מתזוזה אחת)
+    SIG[name]=signature(segs,rocks)
+# חתימת החלטה = רצף ההחלטות שהדרך כופה: L = החלפת נתיב לפני אבן · R = האטה מול אבן בכל הנתיבים · M = האטה לפני בוץ · Md = האטה כבר בירידה שלפני הבוץ
+print(SIG)
+assert len(set(SIG.values()))==5, 'כל דרך וכל וריאנט כופים רצף החלטות אחר'
+print('OK a2')

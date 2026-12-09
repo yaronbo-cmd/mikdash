@@ -1029,6 +1029,53 @@
    "W4",
    "G-S",
    "J-city"
+  ],
+  "waterZ": [
+   23,
+   20,
+   16,
+   12,
+   3,
+   0
+  ],
+  "minSlopePer10": 0.1,
+  "profile": [
+   {
+    "node": "W1",
+    "ground": 23,
+    "water": 23,
+    "structure": "channel"
+   },
+   {
+    "node": "W2",
+    "ground": 19,
+    "water": 20,
+    "structure": "channel"
+   },
+   {
+    "node": "W3",
+    "ground": 8,
+    "water": 16,
+    "structure": "bridge"
+   },
+   {
+    "node": "W4",
+    "ground": 24,
+    "water": 12,
+    "structure": "tunnel"
+   },
+   {
+    "node": "G-S",
+    "ground": -2,
+    "water": 3,
+    "structure": "bridge"
+   },
+   {
+    "node": "J-city",
+    "ground": 0,
+    "water": 0,
+    "structure": "channel"
+   }
   ]
  },
  "lookouts": [

@@ -1,20 +1,21 @@
 # מפת עוטף ירושלים v1: צמתים, קשתות ואתרים. פלט: docs/specs/otef-map-v1.json + טבלה קצרה
 import json, math
-# id: (x, y, z, kind, region, terrain)   x,y באמות משחקיות (1 משבצת = 25), z באמות
+# id: (x, y, z, kind, region, terrain)   x,y באמות משחקיות (1 משבצת = 25); z = גובה הקרקע באמות יחסית לקרקע העזרה (J-city = 0, המחשה).
+# עין עיטם (W1) = +23 (יומא לא, א). שאר הגבהים המחשה: העולים עולים לירושלים, ורק אזור המים גבוה ממנה.
 N={
- 'G-N':(500,120,40,'gate','gates','rock'), 'G-S':(500,520,36,'gate','gates','rock'), 'G-W':(380,320,38,'gate','gates','rock'),
- 'J-city':(500,320,42,'junction','gates','paved'),
- 'O-N':(500,-600,10,'origin','sheep','pasture'), 'O-W':(-700,320,-20,'origin','caravans','dirt'),
- 'O-S':(450,1300,30,'origin','water','dirt'), 'O-SW':(-300,1100,5,'origin','roads','dirt'),
- 'S1':(500,-400,14,'junction','sheep','pasture'), 'S2':(350,-250,20,'spring','sheep','pasture'), 'S3':(650,-250,22,'junction','sheep','pasture'),
- 'S4':(500,-80,30,'site','sheep','pasture'), 'S5':(300,-60,26,'site','sheep','pasture'),
- 'C1':(-450,320,-8,'khan','caravans','dirt'), 'C2':(-200,250,2,'junction','caravans','dirt'), 'C3':(-200,420,0,'site','caravans','mud'),
- 'C4':(50,300,12,'site','caravans','dirt'), 'C5':(200,330,24,'woodChamber','caravans','paved'),
- 'R1':(-200,900,10,'junction','roads','dirt'), 'R2':(-50,750,14,'site','roads','mud'), 'R3':(100,650,18,'site','roads','wadi'),
- 'R4':(200,560,26,'site','roads','houses'), 'R5':(-100,600,12,'site','roads','rock'),
- 'W1':(450,1050,32,'spring','water','dirt'), 'W2':(450,850,28,'site','water','dirt'), 'W3':(520,700,20,'site','water','wadi'),
- 'W4':(480,600,30,'site','water','dirt'), 'W5':(650,760,24,'site','water','dirt'),
- 'Q1':(650,420,34,'site','gates','houses'), 'Q2':(380,450,34,'site','gates','houses'), 'Q3':(650,220,38,'site','gates','houses'),
+ 'G-N':(500,120,-2,'gate','gates','rock'), 'G-S':(500,520,-2,'gate','gates','rock'), 'G-W':(380,320,-4,'gate','gates','rock'),
+ 'J-city':(500,320,0,'junction','gates','paved'),
+ 'O-N':(500,-600,-32,'origin','sheep','pasture'), 'O-W':(-700,320,-62,'origin','caravans','dirt'),
+ 'O-S':(450,1300,6,'origin','water','dirt'), 'O-SW':(-300,1100,-37,'origin','roads','dirt'),
+ 'S1':(500,-400,-28,'junction','sheep','pasture'), 'S2':(350,-250,-22,'spring','sheep','pasture'), 'S3':(650,-250,-20,'junction','sheep','pasture'),
+ 'S4':(500,-80,-12,'site','sheep','pasture'), 'S5':(300,-60,-16,'site','sheep','pasture'),
+ 'C1':(-450,320,-50,'khan','caravans','dirt'), 'C2':(-200,250,-40,'junction','caravans','dirt'), 'C3':(-200,420,-42,'site','caravans','mud'),
+ 'C4':(50,300,-30,'site','caravans','dirt'), 'C5':(200,330,-18,'woodChamber','caravans','paved'),
+ 'R1':(-200,900,-32,'junction','roads','dirt'), 'R2':(-50,750,-28,'site','roads','mud'), 'R3':(100,650,-24,'site','roads','wadi'),
+ 'R4':(200,560,-16,'site','roads','houses'), 'R5':(-100,600,-30,'site','roads','rock'),
+ 'W1':(450,1050,23,'spring','water','dirt'), 'W2':(450,850,19,'site','water','dirt'), 'W3':(520,700,8,'site','water','wadi'),
+ 'W4':(480,600,24,'site','water','dirt'), 'W5':(650,760,12,'site','water','dirt'),
+ 'Q1':(650,420,-8,'site','gates','houses'), 'Q2':(380,450,-8,'site','gates','houses'), 'Q3':(650,220,-4,'site','gates','houses'),
 }
 # קשתות: (a,b,surface,width) ; surface: dirt (דרך עפר של המערכת, קיימת מההתחלה) / none (תוואי אפשרי בלבד, אין מעבר עד שנבנה)
 E=[
@@ -39,11 +40,16 @@ for n in nodes:
     al=ALLOWED[n['kind']]
     if al is None: al=SITE_BY_TERRAIN[n['terrain']]
     if al: sites.append({'id':'site-'+n['id'],'node':n['id'],'allowed':al,'footprint':'3x3','occupiedBy':None})
-data={'version':1,'units':{'xy':'אמה משחקית','z':'אמה, מעל מפלס עזרה = 0 בערך'},'nodes':nodes,'edges':edges,'sites':sites,
+data={'version':1,'units':{'xy':'אמה משחקית','z':'אמה; גובה הקרקע יחסית לקרקע העזרה (J-city = 0). W1 = +23 (יומא לא, א); השאר המחשה'},'nodes':nodes,'edges':edges,'sites':sites,
  'origins':{'O-N':{'groupsPerWindow':4},'O-W':{'groupsPerWindow':6},'O-S':{'groupsPerWindow':6},'O-SW':{'groupsPerWindow':4}},
  'gates':{'G-N':{'capacityPerStep':4},'G-S':{'capacityPerStep':6},'G-W':{'capacityPerStep':4}},
  'springs':{'S2':{'jarsPerStep':3},'W1':{'jarsPerStep':4}},
- 'speed':SPEED,'baseStepAmot':200,'aqueduct':{'from':'W1','to':'J-city','totalDrop':23}}
+ 'speed':SPEED,'baseStepAmot':200,'aqueduct':{'from':'W1','to':'J-city','sourceZ':23,'targetZ':0,'totalDrop':23,'route':['W1','W2','W3','W4','G-S','J-city']},'lookouts':['W4','R5','Q3']}
 json.dump(data,open('../../docs/specs/otef-map-v1.json','w'),ensure_ascii=False,indent=1)
 print(len(nodes),'nodes',len(edges),'edges',len(sites),'sites')
 for e in edges: print(e['id'],e['a'],e['b'],e['length'],e['dz'],e['width'],e['surface'])
+
+# בדיקת האמה: מפלס המוצא פחות מפלס היעד = totalDrop, והקרקע בתוואי מאפשרת ירידה רציפה עם גשר/מנהרה
+aq=data['aqueduct']; zz={n['id']:n['z'] for n in nodes}
+assert zz[aq['from']]-zz[aq['to']]==aq['totalDrop']==23
+print('aqueduct ground profile:',[(n,zz[n]) for n in aq['route']])

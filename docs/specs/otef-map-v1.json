@@ -2,14 +2,14 @@
  "version": 1,
  "units": {
   "xy": "אמה משחקית",
-  "z": "אמה, מעל מפלס עזרה = 0 בערך"
+  "z": "אמה; גובה הקרקע יחסית לקרקע העזרה (J-city = 0). W1 = +23 (יומא לא, א); השאר המחשה"
  },
  "nodes": [
   {
    "id": "G-N",
    "x": 500,
    "y": 120,
-   "z": 40,
+   "z": -2,
    "kind": "gate",
    "region": "gates",
    "terrain": "rock"
@@ -18,7 +18,7 @@
    "id": "G-S",
    "x": 500,
    "y": 520,
-   "z": 36,
+   "z": -2,
    "kind": "gate",
    "region": "gates",
    "terrain": "rock"
@@ -27,7 +27,7 @@
    "id": "G-W",
    "x": 380,
    "y": 320,
-   "z": 38,
+   "z": -4,
    "kind": "gate",
    "region": "gates",
    "terrain": "rock"
@@ -36,7 +36,7 @@
    "id": "J-city",
    "x": 500,
    "y": 320,
-   "z": 42,
+   "z": 0,
    "kind": "junction",
    "region": "gates",
    "terrain": "paved"
@@ -45,7 +45,7 @@
    "id": "O-N",
    "x": 500,
    "y": -600,
-   "z": 10,
+   "z": -32,
    "kind": "origin",
    "region": "sheep",
    "terrain": "pasture"
@@ -54,7 +54,7 @@
    "id": "O-W",
    "x": -700,
    "y": 320,
-   "z": -20,
+   "z": -62,
    "kind": "origin",
    "region": "caravans",
    "terrain": "dirt"
@@ -63,7 +63,7 @@
    "id": "O-S",
    "x": 450,
    "y": 1300,
-   "z": 30,
+   "z": 6,
    "kind": "origin",
    "region": "water",
    "terrain": "dirt"
@@ -72,7 +72,7 @@
    "id": "O-SW",
    "x": -300,
    "y": 1100,
-   "z": 5,
+   "z": -37,
    "kind": "origin",
    "region": "roads",
    "terrain": "dirt"
@@ -81,7 +81,7 @@
    "id": "S1",
    "x": 500,
    "y": -400,
-   "z": 14,
+   "z": -28,
    "kind": "junction",
    "region": "sheep",
    "terrain": "pasture"
@@ -90,7 +90,7 @@
    "id": "S2",
    "x": 350,
    "y": -250,
-   "z": 20,
+   "z": -22,
    "kind": "spring",
    "region": "sheep",
    "terrain": "pasture"
@@ -99,7 +99,7 @@
    "id": "S3",
    "x": 650,
    "y": -250,
-   "z": 22,
+   "z": -20,
    "kind": "junction",
    "region": "sheep",
    "terrain": "pasture"
@@ -108,7 +108,7 @@
    "id": "S4",
    "x": 500,
    "y": -80,
-   "z": 30,
+   "z": -12,
    "kind": "site",
    "region": "sheep",
    "terrain": "pasture"
@@ -117,7 +117,7 @@
    "id": "S5",
    "x": 300,
    "y": -60,
-   "z": 26,
+   "z": -16,
    "kind": "site",
    "region": "sheep",
    "terrain": "pasture"
@@ -126,7 +126,7 @@
    "id": "C1",
    "x": -450,
    "y": 320,
-   "z": -8,
+   "z": -50,
    "kind": "khan",
    "region": "caravans",
    "terrain": "dirt"
@@ -135,7 +135,7 @@
    "id": "C2",
    "x": -200,
    "y": 250,
-   "z": 2,
+   "z": -40,
    "kind": "junction",
    "region": "caravans",
    "terrain": "dirt"
@@ -144,7 +144,7 @@
    "id": "C3",
    "x": -200,
    "y": 420,
-   "z": 0,
+   "z": -42,
    "kind": "site",
    "region": "caravans",
    "terrain": "mud"
@@ -153,7 +153,7 @@
    "id": "C4",
    "x": 50,
    "y": 300,
-   "z": 12,
+   "z": -30,
    "kind": "site",
    "region": "caravans",
    "terrain": "dirt"
@@ -162,7 +162,7 @@
    "id": "C5",
    "x": 200,
    "y": 330,
-   "z": 24,
+   "z": -18,
    "kind": "woodChamber",
    "region": "caravans",
    "terrain": "paved"
@@ -171,7 +171,7 @@
    "id": "R1",
    "x": -200,
    "y": 900,
-   "z": 10,
+   "z": -32,
    "kind": "junction",
    "region": "roads",
    "terrain": "dirt"
@@ -180,7 +180,7 @@
    "id": "R2",
    "x": -50,
    "y": 750,
-   "z": 14,
+   "z": -28,
    "kind": "site",
    "region": "roads",
    "terrain": "mud"
@@ -189,7 +189,7 @@
    "id": "R3",
    "x": 100,
    "y": 650,
-   "z": 18,
+   "z": -24,
    "kind": "site",
    "region": "roads",
    "terrain": "wadi"
@@ -198,7 +198,7 @@
    "id": "R4",
    "x": 200,
    "y": 560,
-   "z": 26,
+   "z": -16,
    "kind": "site",
    "region": "roads",
    "terrain": "houses"
@@ -207,7 +207,7 @@
    "id": "R5",
    "x": -100,
    "y": 600,
-   "z": 12,
+   "z": -30,
    "kind": "site",
    "region": "roads",
    "terrain": "rock"
@@ -216,7 +216,7 @@
    "id": "W1",
    "x": 450,
    "y": 1050,
-   "z": 32,
+   "z": 23,
    "kind": "spring",
    "region": "water",
    "terrain": "dirt"
@@ -225,7 +225,7 @@
    "id": "W2",
    "x": 450,
    "y": 850,
-   "z": 28,
+   "z": 19,
    "kind": "site",
    "region": "water",
    "terrain": "dirt"
@@ -234,7 +234,7 @@
    "id": "W3",
    "x": 520,
    "y": 700,
-   "z": 20,
+   "z": 8,
    "kind": "site",
    "region": "water",
    "terrain": "wadi"
@@ -243,7 +243,7 @@
    "id": "W4",
    "x": 480,
    "y": 600,
-   "z": 30,
+   "z": 24,
    "kind": "site",
    "region": "water",
    "terrain": "dirt"
@@ -252,7 +252,7 @@
    "id": "W5",
    "x": 650,
    "y": 760,
-   "z": 24,
+   "z": 12,
    "kind": "site",
    "region": "water",
    "terrain": "dirt"
@@ -261,7 +261,7 @@
    "id": "Q1",
    "x": 650,
    "y": 420,
-   "z": 34,
+   "z": -8,
    "kind": "site",
    "region": "gates",
    "terrain": "houses"
@@ -270,7 +270,7 @@
    "id": "Q2",
    "x": 380,
    "y": 450,
-   "z": 34,
+   "z": -8,
    "kind": "site",
    "region": "gates",
    "terrain": "houses"
@@ -279,7 +279,7 @@
    "id": "Q3",
    "x": 650,
    "y": 220,
-   "z": 38,
+   "z": -4,
    "kind": "site",
    "region": "gates",
    "terrain": "houses"
@@ -544,7 +544,7 @@
    "a": "Q2",
    "b": "G-S",
    "length": 139,
-   "dz": 2,
+   "dz": 6,
    "width": 2,
    "capacity": 2,
    "surface": "none",
@@ -555,7 +555,7 @@
    "a": "R4",
    "b": "G-S",
    "length": 303,
-   "dz": 10,
+   "dz": 14,
    "width": 2,
    "capacity": 2,
    "surface": "dirt",
@@ -577,7 +577,7 @@
    "a": "O-S",
    "b": "W1",
    "length": 250,
-   "dz": 2,
+   "dz": 17,
    "width": 2,
    "capacity": 2,
    "surface": "dirt",
@@ -599,7 +599,7 @@
    "a": "W2",
    "b": "W3",
    "length": 166,
-   "dz": -8,
+   "dz": -11,
    "width": 1,
    "capacity": 1,
    "surface": "dirt",
@@ -610,7 +610,7 @@
    "a": "W3",
    "b": "W4",
    "length": 108,
-   "dz": 10,
+   "dz": 16,
    "width": 2,
    "capacity": 2,
    "surface": "dirt",
@@ -621,7 +621,7 @@
    "a": "W4",
    "b": "G-S",
    "length": 82,
-   "dz": 6,
+   "dz": -26,
    "width": 2,
    "capacity": 2,
    "surface": "dirt",
@@ -632,7 +632,7 @@
    "a": "W2",
    "b": "W5",
    "length": 219,
-   "dz": -4,
+   "dz": -7,
    "width": 2,
    "capacity": 2,
    "surface": "none",
@@ -643,7 +643,7 @@
    "a": "W5",
    "b": "Q1",
    "length": 340,
-   "dz": 10,
+   "dz": -20,
    "width": 2,
    "capacity": 2,
    "surface": "none",
@@ -654,7 +654,7 @@
    "a": "Q1",
    "b": "G-S",
    "length": 180,
-   "dz": 2,
+   "dz": 6,
    "width": 2,
    "capacity": 2,
    "surface": "none",
@@ -665,7 +665,7 @@
    "a": "W3",
    "b": "R3",
    "length": 423,
-   "dz": -2,
+   "dz": -32,
    "width": 1,
    "capacity": 1,
    "surface": "none",
@@ -687,7 +687,7 @@
    "a": "G-S",
    "b": "J-city",
    "length": 200,
-   "dz": 6,
+   "dz": 2,
    "width": 3,
    "capacity": 3,
    "surface": "dirt",
@@ -1019,6 +1019,21 @@
  "aqueduct": {
   "from": "W1",
   "to": "J-city",
-  "totalDrop": 23
- }
+  "sourceZ": 23,
+  "targetZ": 0,
+  "totalDrop": 23,
+  "route": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "G-S",
+   "J-city"
+  ]
+ },
+ "lookouts": [
+  "W4",
+  "R5",
+  "Q3"
+ ]
 }

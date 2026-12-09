@@ -1,0 +1,10 @@
+valid sequences 12190476
+pumped,lost (0, 2) ('toggle_channel', 'toggle_opening', 'toggle_opening', 'divert', 'none', 'divert', 'seal', 'divert', 'none', 'toggle_opening', 'toggle_opening', 'none')
+pumped,lost (0, 3) ('none', 'divert', 'toggle_channel', 'divert', 'none', 'divert', 'seal', 'divert', 'none', 'toggle_opening', 'toggle_opening', 'none')
+pumped,lost (1, 1) ('toggle_channel', 'toggle_opening', 'toggle_opening', 'divert', 'none', 'seal', 'none', 'divert', 'none', 'none', 'none', 'none')
+pumped,lost (1, 2) ('none', 'divert', 'toggle_channel', 'divert', 'none', 'seal', 'none', 'divert', 'none', 'toggle_opening', 'toggle_opening', 'none')
+pumped,lost (1, 3) ('none', 'none', 'toggle_channel', 'divert', 'none', 'divert', 'seal', 'divert', 'none', 'toggle_opening', 'toggle_opening', 'none')
+pumped,lost (2, 1) ('toggle_channel', 'none', 'none', 'divert', 'none', 'seal', 'none', 'divert', 'none', 'none', 'none', 'none')
+pumped,lost (2, 2) ('none', 'none', 'toggle_channel', 'divert', 'none', 'seal', 'none', 'divert', 'none', 'toggle_opening', 'toggle_opening', 'none')
+pumped,lost (2, 3) ('none', 'none', 'toggle_channel', 'none', 'none', 'divert', 'seal', 'divert', 'none', 'toggle_opening', 'toggle_opening', 'none')
+exit=0

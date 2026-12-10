@@ -26,12 +26,14 @@ export const HERO_MODEL_H = 4.1;
 export const KOHEN_MESH_H = 2.87;
 /** a man's height in amot (Eruvin 48a: "גופו שלש אמות", and the head) */
 export const ADAM = 3.5;
+/** the crowd's actor model (actors.js) in its own units: 3.6 amot at its ACTOR_S 1.1 (the audit, 01-bdika-he.md) */
+export const ACTOR_MODEL_H = 3.6 / 1.1;
 
 export const MODES = Object.freeze({
-  60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6 },
-  40: { id: '40', label: '4 אמות', hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
-  35: { id: '35', label: '3½ אמות', hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
-  '35k': { id: '35k', label: '3½ + מצלמה מהצד', hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1 },
+  60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6, partner: 1.6 },
+  40: { id: '40', label: '4 אמות', partner: 4.0 / ACTOR_MODEL_H, hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
+  35: { id: '35', label: '3½ אמות', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
+  '35k': { id: '35k', label: '3½ + מצלמה מהצד', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1 },
 });
 
 const qs = () => { try { return String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''); } catch (e) { return ''; } };

@@ -3,6 +3,7 @@
 // crane, workers, and the builder hero (הבנאי). The game logic drives it through createStages(ctx).
 // 1 unit = 1 amah; +x east, +z south, +y up. Hot loops reuse preallocated objects (no per-frame garbage).
 import * as THREE from 'three';
+import { SCALE } from './game/world/scale.js';   // ── gova167 ──
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, setBuilding, buildDepthMaterial, BUILD_TIME, revealUniforms, jointUniforms, XRAY, xrayCode } from './batch.js';   // ── twin18 ── (XRAY) ── /twin18 ──
 import { rng, makeNoise, smooth, lerp, clamp } from './util.js';
@@ -924,7 +925,7 @@ function tintMaterial() {
    Sources for the look: barefoot on the Temple Mount (Berakhot 9:5, "לא יכנס להר הבית ... במנעלו"); the Herodian ashlar's
    drafted margins and flat boss (the stones of the Western Wall, archaeology); the tools (mallet, hammer, chisel, pick,
    wedges, plumb line): illustration of Roman-period masonry. The tunic, head cloth and sash: illustration. */
-const HERO_S = 1.6;
+const HERO_S = SCALE.hero;   // ── gova167 ── (was 1.6: world/scale.js holds it; 1.6 with no `gova` in the address) ── /gova167 ──
 const HJ = {   // joints in model space (bind pose)
   hips: [0, 1.15, 0], waist: [0, 1.62, 0], neck: [0, 3.0, 0], shL: [0.5, 2.7, 0], elL: [0.5, 2.1, 0], wrL: [0.5, 1.55, 0],
   hipL: [0.2, 1.15, 0], knL: [0.2, 0.63, 0], anL: [0.2, 0.13, 0],

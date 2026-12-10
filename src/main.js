@@ -44,7 +44,8 @@ import { runWaterLook } from './game/h129/look.js';   // ── h129 ── (bui
 import FACTS from '../content/facts.json';
 import { setFacts, bootFact } from './game/facts.js';
 import { PRESENT_URL } from './game/present.js';   // ── present132 ── ── /present132 ──
-import { deepLinkOf } from './deeplink.js';   // ── deep132 ── (#hatzaga / #siyur: the presentation links) ── /deep132 ──
+import { deepLinkOf } from './deeplink.js';
+import { scaleSwitch, SCALE as G167 } from './game/world/scale.js';   // ── gova167 ── (the prototype's switch: only with `gova` in the address) ── /gova167 ──   // ── deep132 ── (#hatzaga / #siyur: the presentation links) ── /deep132 ──
 import { mountMidrash } from './game/midrash/index.js';   // ── m147 ── (build 147) בית המדרש: the home button, #midrash #bodek1–4 #tik ── /m147 ──
 import { mountUlam } from './game/ulam/index.js';   // ── u142 ── (build 142) "אולם המשחקים": the hall's button, its #ulam / #otzar / #gazit / #chevel / #chafira links, the base's home slot ── /u142 ──
 import { mountNihul } from './game/nihul150/index.js';
@@ -86,7 +87,7 @@ setCam28(camera);   // ── light28 ── (nearDim: the glows and the torches
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(-60, 20, 0);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.minDistance = 35; controls.maxDistance = 2400;
+controls.minDistance = 35 * Math.min(1, G167.cam); controls.maxDistance = 2400;   // ── gova167 ── (the orbit's floor on the distance scales with the kohen: the follow camera draws at 35 today, nearer in step for a smaller kohen) ── /gova167 ──
 controls.maxPolarAngle = 1.46;
 controls.screenSpacePanning = false;
 controls.autoRotateSpeed = 0.35;
@@ -968,6 +969,7 @@ const finale = createFinale({
 globalThis.__BH_FINALE = finale;
 // ── /world12 ──
 function startGame() {
+  try { scaleSwitch(); } catch (e) { /* ── gova167 ── */ }
   // ── deep132 ── '#hatzaga' → the Phase B preview, '#siyur' → the tour (src/deeplink.js), as the menu's entries open them; the
   // hash is used once (closing the tour or "back to building" calls startGame again: Phase A then, from the save)
   { const dl = deepLinkOf(location.hash);

@@ -3,6 +3,7 @@
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
 import { BOOK } from '../world/grid.js';
+import { SCALE as G167 } from '../world/scale.js';   // ── gova167 ──
 export const SB = BOOK.sB;
 export const FL = SB.floor, TOP = SB.top;
 const WHITE = '#F4F1E8', SKIN = '#D9A877', BELT = '#7A5AA8';
@@ -17,6 +18,7 @@ export function kohenMesh(A, o = {}) {
   const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
   for (const s of [-1, 1]) { const arm = new T.Mesh(new T.CylinderGeometry(0.12, 0.14, 1.1, 6), robe); arm.position.set(s * 0.55, 1.6, 0.1); arm.rotation.x = -0.5; g.add(arm); }
   g.traverse((q) => { q.castShadow = true; });
+  if (G167.kohen !== 1) { const k = G167.kohen, s0 = g.scale; const set = s0.setScalar.bind(s0); s0.setScalar = (v) => set(v * k); set(1); }   // ── gova167 ── (3½ amot; a caller's own setScalar keeps its ratio) ── /gova167 ──
   A.G.add(g);
   return g;
 }

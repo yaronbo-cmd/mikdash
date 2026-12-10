@@ -10,7 +10,7 @@
  *   35  the player's kohen, his partner and the shift's kohanim 3½ amot
  *   35k as 35 + the WALK camera set to the side (the kohen in a side third); the acts' own (director) cameras are not changed
  * The prototype's scope: the player's kohen, his partner and the shift's kohanim (kohenMesh). Not yet tied to the constant (step 2
- * of the spec): the crowd and crews (actors.js ACTOR_S, already ≈ 3.6), stage 13's climber, stage 14's walker, the ship's Nicanor,
+ * of the spec): the crowd and crews (actors.js ACTOR_S, ≈ 3.9), stage 13's climber, stage 14's walker, the ship's Nicanor,
  * the shift's animated hero (HERO35).
  * In 40/35/35k (spec §4): his head ×1.08 and hands ×1.15 (the tools in them with the hands: ≈ true size), and his stone at true
  * size (1, not his scale). The follow camera's distance and its floor come closer in the same ratio while it holds the view,
@@ -26,8 +26,9 @@ export const HERO_MODEL_H = 4.1;
 export const KOHEN_MESH_H = 2.87;
 /** a man's height in amot (Eruvin 48a: "גופו שלש אמות", and the head) */
 export const ADAM = 3.5;
-/** the crowd's actor model (actors.js) in its own units: 3.6 amot at its ACTOR_S 1.1 (the audit, 01-bdika-he.md) */
-export const ACTOR_MODEL_H = 3.6 / 1.1;
+/** the crowd's actor model (actors.js, a kohen to the mitznefet's top) in its own units, before ACTOR_S 1.1 (rule 67 round 2,
+ *  ChatGPT: 3.555; so the crowd stands ≈ 3.9 amot, a little over the audit's 3.6) */
+export const ACTOR_MODEL_H = 3.555;
 
 export const MODES = Object.freeze({
   60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6, partner: 1.6 },

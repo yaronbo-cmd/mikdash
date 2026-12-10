@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "level": "v3-1",
+ "units": "אמה; x מזרחה, z צפונה",
+ "nodes": {"X": [0, 0], "P1": [0, 16], "P2": [18, 16], "GATE": [18, 28], "D": [-8, 16]},
+ "edges": [["X", "P1"], ["P1", "P2"], ["P2", "GATE"], ["P1", "D"]],
+ "alleyWidth": 4,
+ "playerStart": {"edge": ["X", "P1"], "at": 3},
+ "groupStart": {"edge": ["X", "P1"], "at": 0},
+ "gate": "GATE",
+ "playerSpeed": 4, "groupSpeed": 3,
+ "followGap": 3, "stopGap": 10, "arriveGap": 3,
+ "shortest": 46, "threeStarWalk": 55,
+ "expected": {"pace": 43.0, "deadEnd": 59.0, "runAlone": 76.2, "tolerance": 0.5}
+}

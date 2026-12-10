@@ -1,0 +1,1086 @@
+{
+ "version": 1,
+ "units": {
+  "xy": "אמה משחקית",
+  "z": "אמה; גובה הקרקע יחסית לקרקע העזרה (J-city = 0). W1 = +23 (יומא לא, א); השאר המחשה"
+ },
+ "nodes": [
+  {
+   "id": "G-N",
+   "x": 500,
+   "y": 120,
+   "z": -2,
+   "kind": "gate",
+   "region": "gates",
+   "terrain": "rock"
+  },
+  {
+   "id": "G-S",
+   "x": 500,
+   "y": 520,
+   "z": -2,
+   "kind": "gate",
+   "region": "gates",
+   "terrain": "rock"
+  },
+  {
+   "id": "G-W",
+   "x": 380,
+   "y": 320,
+   "z": -4,
+   "kind": "gate",
+   "region": "gates",
+   "terrain": "rock"
+  },
+  {
+   "id": "J-city",
+   "x": 500,
+   "y": 320,
+   "z": 0,
+   "kind": "junction",
+   "region": "gates",
+   "terrain": "paved"
+  },
+  {
+   "id": "O-N",
+   "x": 500,
+   "y": -600,
+   "z": -32,
+   "kind": "origin",
+   "region": "sheep",
+   "terrain": "pasture"
+  },
+  {
+   "id": "O-W",
+   "x": -700,
+   "y": 320,
+   "z": -62,
+   "kind": "origin",
+   "region": "caravans",
+   "terrain": "dirt"
+  },
+  {
+   "id": "O-S",
+   "x": 450,
+   "y": 1300,
+   "z": 6,
+   "kind": "origin",
+   "region": "water",
+   "terrain": "dirt"
+  },
+  {
+   "id": "O-SW",
+   "x": -300,
+   "y": 1100,
+   "z": -37,
+   "kind": "origin",
+   "region": "roads",
+   "terrain": "dirt"
+  },
+  {
+   "id": "S1",
+   "x": 500,
+   "y": -400,
+   "z": -28,
+   "kind": "junction",
+   "region": "sheep",
+   "terrain": "pasture"
+  },
+  {
+   "id": "S2",
+   "x": 350,
+   "y": -250,
+   "z": -22,
+   "kind": "spring",
+   "region": "sheep",
+   "terrain": "pasture"
+  },
+  {
+   "id": "S3",
+   "x": 650,
+   "y": -250,
+   "z": -20,
+   "kind": "junction",
+   "region": "sheep",
+   "terrain": "pasture"
+  },
+  {
+   "id": "S4",
+   "x": 500,
+   "y": -80,
+   "z": -12,
+   "kind": "site",
+   "region": "sheep",
+   "terrain": "pasture"
+  },
+  {
+   "id": "S5",
+   "x": 300,
+   "y": -60,
+   "z": -16,
+   "kind": "site",
+   "region": "sheep",
+   "terrain": "pasture"
+  },
+  {
+   "id": "C1",
+   "x": -450,
+   "y": 320,
+   "z": -50,
+   "kind": "khan",
+   "region": "caravans",
+   "terrain": "dirt"
+  },
+  {
+   "id": "C2",
+   "x": -200,
+   "y": 250,
+   "z": -40,
+   "kind": "junction",
+   "region": "caravans",
+   "terrain": "dirt"
+  },
+  {
+   "id": "C3",
+   "x": -200,
+   "y": 420,
+   "z": -42,
+   "kind": "site",
+   "region": "caravans",
+   "terrain": "mud"
+  },
+  {
+   "id": "C4",
+   "x": 50,
+   "y": 300,
+   "z": -30,
+   "kind": "site",
+   "region": "caravans",
+   "terrain": "dirt"
+  },
+  {
+   "id": "C5",
+   "x": 200,
+   "y": 330,
+   "z": -18,
+   "kind": "woodChamber",
+   "region": "caravans",
+   "terrain": "paved"
+  },
+  {
+   "id": "R1",
+   "x": -200,
+   "y": 900,
+   "z": -32,
+   "kind": "junction",
+   "region": "roads",
+   "terrain": "dirt"
+  },
+  {
+   "id": "R2",
+   "x": -50,
+   "y": 750,
+   "z": -28,
+   "kind": "site",
+   "region": "roads",
+   "terrain": "mud"
+  },
+  {
+   "id": "R3",
+   "x": 100,
+   "y": 650,
+   "z": -24,
+   "kind": "site",
+   "region": "roads",
+   "terrain": "wadi"
+  },
+  {
+   "id": "R4",
+   "x": 200,
+   "y": 560,
+   "z": -16,
+   "kind": "site",
+   "region": "roads",
+   "terrain": "houses"
+  },
+  {
+   "id": "R5",
+   "x": -100,
+   "y": 600,
+   "z": -30,
+   "kind": "site",
+   "region": "roads",
+   "terrain": "rock"
+  },
+  {
+   "id": "W1",
+   "x": 450,
+   "y": 1050,
+   "z": 23,
+   "kind": "spring",
+   "region": "water",
+   "terrain": "dirt"
+  },
+  {
+   "id": "W2",
+   "x": 450,
+   "y": 850,
+   "z": 19,
+   "kind": "site",
+   "region": "water",
+   "terrain": "dirt"
+  },
+  {
+   "id": "W3",
+   "x": 520,
+   "y": 700,
+   "z": 8,
+   "kind": "site",
+   "region": "water",
+   "terrain": "wadi"
+  },
+  {
+   "id": "W4",
+   "x": 480,
+   "y": 600,
+   "z": 24,
+   "kind": "site",
+   "region": "water",
+   "terrain": "dirt"
+  },
+  {
+   "id": "W5",
+   "x": 650,
+   "y": 760,
+   "z": 12,
+   "kind": "site",
+   "region": "water",
+   "terrain": "dirt"
+  },
+  {
+   "id": "Q1",
+   "x": 650,
+   "y": 420,
+   "z": -8,
+   "kind": "site",
+   "region": "gates",
+   "terrain": "houses"
+  },
+  {
+   "id": "Q2",
+   "x": 380,
+   "y": 450,
+   "z": -8,
+   "kind": "site",
+   "region": "gates",
+   "terrain": "houses"
+  },
+  {
+   "id": "Q3",
+   "x": 650,
+   "y": 220,
+   "z": -4,
+   "kind": "site",
+   "region": "gates",
+   "terrain": "houses"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "a": "O-N",
+   "b": "S1",
+   "length": 200,
+   "dz": 4,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e02",
+   "a": "S1",
+   "b": "S2",
+   "length": 212,
+   "dz": 6,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e03",
+   "a": "S1",
+   "b": "S3",
+   "length": 212,
+   "dz": 8,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e04",
+   "a": "S2",
+   "b": "S5",
+   "length": 196,
+   "dz": 6,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e05",
+   "a": "S3",
+   "b": "S4",
+   "length": 227,
+   "dz": 8,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e06",
+   "a": "S5",
+   "b": "S4",
+   "length": 201,
+   "dz": 4,
+   "width": 1,
+   "capacity": 1,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e07",
+   "a": "S4",
+   "b": "G-N",
+   "length": 200,
+   "dz": 10,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e08",
+   "a": "S3",
+   "b": "Q3",
+   "length": 470,
+   "dz": 16,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e09",
+   "a": "Q3",
+   "b": "G-N",
+   "length": 180,
+   "dz": 2,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e10",
+   "a": "O-W",
+   "b": "C1",
+   "length": 250,
+   "dz": 12,
+   "width": 3,
+   "capacity": 3,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e11",
+   "a": "C1",
+   "b": "C2",
+   "length": 260,
+   "dz": 10,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e12",
+   "a": "C1",
+   "b": "C3",
+   "length": 269,
+   "dz": 8,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e13",
+   "a": "C2",
+   "b": "C4",
+   "length": 255,
+   "dz": 10,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e14",
+   "a": "C3",
+   "b": "C4",
+   "length": 277,
+   "dz": 12,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e15",
+   "a": "C4",
+   "b": "C5",
+   "length": 153,
+   "dz": 12,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e16",
+   "a": "C5",
+   "b": "G-W",
+   "length": 180,
+   "dz": 14,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e17",
+   "a": "O-SW",
+   "b": "R1",
+   "length": 224,
+   "dz": 5,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e18",
+   "a": "R1",
+   "b": "R2",
+   "length": 212,
+   "dz": 4,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e19",
+   "a": "R2",
+   "b": "R3",
+   "length": 180,
+   "dz": 4,
+   "width": 1,
+   "capacity": 1,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e20",
+   "a": "R3",
+   "b": "R4",
+   "length": 135,
+   "dz": 8,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e21",
+   "a": "R1",
+   "b": "R5",
+   "length": 316,
+   "dz": 2,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e22",
+   "a": "R5",
+   "b": "R3",
+   "length": 206,
+   "dz": 6,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e23",
+   "a": "R4",
+   "b": "Q2",
+   "length": 211,
+   "dz": 8,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e24",
+   "a": "Q2",
+   "b": "G-S",
+   "length": 139,
+   "dz": 6,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e25",
+   "a": "R4",
+   "b": "G-S",
+   "length": 303,
+   "dz": 14,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e26",
+   "a": "R5",
+   "b": "C3",
+   "length": 206,
+   "dz": -12,
+   "width": 1,
+   "capacity": 1,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e27",
+   "a": "O-S",
+   "b": "W1",
+   "length": 250,
+   "dz": 17,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e28",
+   "a": "W1",
+   "b": "W2",
+   "length": 200,
+   "dz": -4,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e29",
+   "a": "W2",
+   "b": "W3",
+   "length": 166,
+   "dz": -11,
+   "width": 1,
+   "capacity": 1,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e30",
+   "a": "W3",
+   "b": "W4",
+   "length": 108,
+   "dz": 16,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e31",
+   "a": "W4",
+   "b": "G-S",
+   "length": 82,
+   "dz": -26,
+   "width": 2,
+   "capacity": 2,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e32",
+   "a": "W2",
+   "b": "W5",
+   "length": 219,
+   "dz": -7,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e33",
+   "a": "W5",
+   "b": "Q1",
+   "length": 340,
+   "dz": -20,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e34",
+   "a": "Q1",
+   "b": "G-S",
+   "length": 180,
+   "dz": 6,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e35",
+   "a": "W3",
+   "b": "R3",
+   "length": 423,
+   "dz": -32,
+   "width": 1,
+   "capacity": 1,
+   "surface": "none",
+   "oneway": false
+  },
+  {
+   "id": "e36",
+   "a": "G-N",
+   "b": "J-city",
+   "length": 200,
+   "dz": 2,
+   "width": 3,
+   "capacity": 3,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e37",
+   "a": "G-S",
+   "b": "J-city",
+   "length": 200,
+   "dz": 2,
+   "width": 3,
+   "capacity": 3,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e38",
+   "a": "G-W",
+   "b": "J-city",
+   "length": 120,
+   "dz": 4,
+   "width": 3,
+   "capacity": 3,
+   "surface": "dirt",
+   "oneway": false
+  },
+  {
+   "id": "e39",
+   "a": "Q1",
+   "b": "J-city",
+   "length": 180,
+   "dz": 8,
+   "width": 2,
+   "capacity": 2,
+   "surface": "none",
+   "oneway": false
+  }
+ ],
+ "sites": [
+  {
+   "id": "site-J-city",
+   "node": "J-city",
+   "allowed": [
+    "cistern",
+    "trough"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-S1",
+   "node": "S1",
+   "allowed": [
+    "cistern",
+    "trough"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-S2",
+   "node": "S2",
+   "allowed": [
+    "cistern",
+    "trough",
+    "regulator"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-S3",
+   "node": "S3",
+   "allowed": [
+    "cistern",
+    "trough"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-S4",
+   "node": "S4",
+   "allowed": [
+    "pen",
+    "trough",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-S5",
+   "node": "S5",
+   "allowed": [
+    "pen",
+    "trough",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-C1",
+   "node": "C1",
+   "allowed": [
+    "court",
+    "awning",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-C2",
+   "node": "C2",
+   "allowed": [
+    "cistern",
+    "trough"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-C3",
+   "node": "C3",
+   "allowed": [
+    "cistern",
+    "mikveh"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-C4",
+   "node": "C4",
+   "allowed": [
+    "cistern",
+    "court",
+    "awning"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-C5",
+   "node": "C5",
+   "allowed": [
+    "awning"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-R1",
+   "node": "R1",
+   "allowed": [
+    "cistern",
+    "trough"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-R2",
+   "node": "R2",
+   "allowed": [
+    "cistern",
+    "mikveh"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-R3",
+   "node": "R3",
+   "allowed": [
+    "bridge",
+    "cistern",
+    "regulator"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-R4",
+   "node": "R4",
+   "allowed": [
+    "court",
+    "awning",
+    "mikveh",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-R5",
+   "node": "R5",
+   "allowed": [
+    "cistern",
+    "mikveh"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-W1",
+   "node": "W1",
+   "allowed": [
+    "cistern",
+    "trough",
+    "regulator"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-W2",
+   "node": "W2",
+   "allowed": [
+    "cistern",
+    "court",
+    "awning"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-W3",
+   "node": "W3",
+   "allowed": [
+    "bridge",
+    "cistern",
+    "regulator"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-W4",
+   "node": "W4",
+   "allowed": [
+    "cistern",
+    "court",
+    "awning"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-W5",
+   "node": "W5",
+   "allowed": [
+    "cistern",
+    "court",
+    "awning"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-Q1",
+   "node": "Q1",
+   "allowed": [
+    "court",
+    "awning",
+    "mikveh",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-Q2",
+   "node": "Q2",
+   "allowed": [
+    "court",
+    "awning",
+    "mikveh",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  },
+  {
+   "id": "site-Q3",
+   "node": "Q3",
+   "allowed": [
+    "court",
+    "awning",
+    "mikveh",
+    "cistern"
+   ],
+   "footprint": "3x3",
+   "occupiedBy": null
+  }
+ ],
+ "origins": {
+  "O-N": {
+   "groupsPerWindow": 4
+  },
+  "O-W": {
+   "groupsPerWindow": 6
+  },
+  "O-S": {
+   "groupsPerWindow": 6
+  },
+  "O-SW": {
+   "groupsPerWindow": 4
+  }
+ },
+ "gates": {
+  "G-N": {
+   "capacityPerStep": 4
+  },
+  "G-S": {
+   "capacityPerStep": 6
+  },
+  "G-W": {
+   "capacityPerStep": 4
+  }
+ },
+ "springs": {
+  "S2": {
+   "jarsPerStep": 3
+  },
+  "W1": {
+   "jarsPerStep": 4
+  }
+ },
+ "speed": {
+  "paved": 1.0,
+  "worn": 0.8,
+  "dirt": 0.6,
+  "mud": 0.3
+ },
+ "baseStepAmot": 200,
+ "aqueduct": {
+  "from": "W1",
+  "to": "J-city",
+  "sourceZ": 23,
+  "targetZ": 0,
+  "totalDrop": 23,
+  "route": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "G-S",
+   "J-city"
+  ],
+  "waterZ": [
+   23,
+   20,
+   16,
+   12,
+   3,
+   0
+  ],
+  "minSlopePer10": 0.1,
+  "profile": [
+   {
+    "node": "W1",
+    "ground": 23,
+    "water": 23,
+    "structure": "channel"
+   },
+   {
+    "node": "W2",
+    "ground": 19,
+    "water": 20,
+    "structure": "channel"
+   },
+   {
+    "node": "W3",
+    "ground": 8,
+    "water": 16,
+    "structure": "bridge"
+   },
+   {
+    "node": "W4",
+    "ground": 24,
+    "water": 12,
+    "structure": "tunnel"
+   },
+   {
+    "node": "G-S",
+    "ground": -2,
+    "water": 3,
+    "structure": "bridge"
+   },
+   {
+    "node": "J-city",
+    "ground": 0,
+    "water": 0,
+    "structure": "channel"
+   }
+  ]
+ },
+ "lookouts": [
+  "W4",
+  "R5",
+  "Q3"
+ ]
+}

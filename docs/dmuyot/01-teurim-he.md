@@ -72,7 +72,7 @@
 | טני | wide-mouthed basket-shaped golden vessel with a deep rounded body and a smooth solid surface | תמיד ג, ו: "דומה לתרקב גדול של זהב", קביים וחצי; כמין סל שפיו רחב (ברטנורא שם). קטן מהכף וצורתו שונה, שיהיה קל להבחין |
 | כוז | large golden pitcher with a handle | תמיד ג, ו: "דומה לקיתון גדול של זהב" |
 | צלוחית הזהב | small golden flask with a rounded body and a narrow neck | ניסוך המים: צלוחית של זהב, שלושה לוגים (סוכה ד, ט) |
-| ספל ניסוך | shallow silver bowl with one small hole at the bottom | שני ספלים של כסף, מנוקבים (סוכה ד, ט). דגם אחד, משוכפל בקוד |
+| ספל ניסוך | shallow silver bowl with one small hole at the bottom | שני ספלים של כסף, מנוקבים (סוכה ד, ט). דגם אחד, משוכפל בקוד; הנקב רחב בספל היין וצר בספל המים |
 | כד שמן | small clay oil jar with a seal | המחשה (נס פך השמן, שבת כא ע"ב) |
 | מלקחיים | golden tongs | שמות כה, לח |
 | פסכתר | large plain metal pot with two short side chains | תמיד ה, ה: כלי גדול מחזיק לתך, ושתי שרשרות היו בו. סוג המתכת: המחשה |

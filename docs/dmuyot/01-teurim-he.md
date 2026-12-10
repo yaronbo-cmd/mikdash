@@ -1,8 +1,8 @@
-# תיאורי הדגמים להפקה ב-Meshy Premium, גרסה 2.2 (10.12.2026)
+# תיאורי הדגמים להפקה ב-Meshy Premium, גרסה 2.3 (10.12.2026)
 
 אושר על ידי בעל המשחק 10.12.2026 17:37 UTC (רשימה ו-60 שקל חד־פעמי). רשימת האב: מסמך "רשימת הפקה לחודש Meshy". הסיעור: docs/brainstorm/dmuyot/. גרסה 2 = אחרי סבב הבדיקה של שלושת הכלים (docs/dmuyot/04-bikoret-totzaot-he.md).
 
-**סך הכול: 75 דגמים + 12 צביעות = 2,745 נקודות מתוך 3,000. רזרבה 255.**
+**סך הכול: 76 דגמים + 13 צביעות = 2,790 נקודות מתוך 3,000. רזרבה 210.**
 
 **אותן פנים בכל הלבושים:** תמונות המקור של 3, 5 ו-6 נעשות בעריכה של תמונת המקור של 1 (אותן פנים, בגד או זקן אחר), ולא בהגרלה חדשה. כך גם 4 מתוך 2, ו-8 מתוך 7.
 
@@ -36,7 +36,7 @@
 ## ג. שאר הדמויות
 | # | קובץ | תיאור | מקור והערות |
 |---|---|---|---|
-| 7 | kohen-gadol-zahav | dignified older man with grey beard, High Priest in golden garments: white linen tunic and knee-length breeches, woven sash in white blue purple and crimson at elbow height, long blue robe without sleeves reaching to the ankles, alternating small golden bells and small colored pomegranates along the hem, embroidered ephod in gold blue purple and crimson worn over the robe with two shoulder straps each holding a shoham stone in a gold setting and a woven band tied at the front, square breastplate on the chest with rows of separate colored square stones, wide white wrapped linen turban, smooth blank golden plate on the forehead tied with a blue cord, barefoot | שמונה בגדים (שמות כח; רמב"ם כלי המקדש ח, ב; ט). המעיל בלי בית יד (שם ט, ג). האפוד: כתפות וחשב (שמות כח, ו–יד). 12 האבנים והפעמונים: בודקים בעין. הציץ בלי כתב |
+| 7 | kohen-gadol-zahav | dignified older man with grey beard, High Priest in golden garments: white linen tunic and knee-length breeches, woven sash in white blue purple and crimson at elbow height, long sleeveless blue robe reaching to the ankles, alternating small golden bells and small colored pomegranates along the hem, embroidered ephod in gold blue purple and crimson worn over the robe with two shoulder straps each holding a shoham stone in a gold setting and a woven band tied at the front, square breastplate on the chest with rows of separate colored square stones, wide white wrapped linen turban, smooth blank golden plate on the forehead tied with a blue cord, barefoot | שמונה בגדים (שמות כח; רמב"ם כלי המקדש ח, ב; ט). המעיל בלי בית יד (שם ט, ג). האפוד: כתפות וחשב (שמות כח, ו–יד). 12 האבנים והפעמונים: בודקים בעין. הציץ בלי כתב |
 | 8 | kohen-gadol-lavan | same older man, four plain white linen garments: white tunic, white breeches, plain white sash at elbow height, wide white wrapped turban, barefoot | בגדי לבן ביום הכיפורים (יומא ג, ו; רמב"ם כלי המקדש ח, ג) |
 | 9 | kohen-memune | senior priest about 50, full dark beard with grey, calm face, ordinary priest in white linen: ankle-length white tunic, white breeches, woven sash in white blue purple and crimson at elbow height, white linen cap wound close to the head with a rounded crown, barefoot | הממונה (תמיד א, ב; ג, א) |
 | 10 | kohen-shura | priest about 30, short brown beard, ordinary priest in white linen: ankle-length white tunic, white breeches, woven sash in white blue purple and crimson at elbow height, white linen cap wound close to the head with a rounded crown, barefoot | שותף לעבודה, לא דמות עומדת |
@@ -56,26 +56,28 @@
 
 הערה: כלי ברזל מותרים בחציבה ובסיתות מחוץ להר; על אבני המזבח לא מניפים ברזל (מידות ג, ד).
 
-## ז. כלי שרת ביד (42–65)
+## ז. כלי שרת ביד (42–66)
 | כלי | תיאור | מקור |
 |---|---|---|
 | מזרק | golden basin with a wide rim and a rounded underside | תמיד ד, א; בלי שוליים, שלא יניחוהו ויקרש הדם (פסחים ה, ה) |
 | מחתת כסף | silver fire-pan shovel with a long handle | יומא ד, ד; תמיד ה, ה |
-| מחתת זהב | golden fire-pan shovel with a long handle | יומא ד, ד |
-| כף | large deep golden vessel shaped like a big grain measure with a wide open top | תמיד ה, ד: "דומה לתרקב גדול של זהב, מחזיק שלושת קבים". לא מצקת |
+| מחתת זהב | צביעה מחדש של מחתת הכסף (10 נקודות, לא דגם חדש) | יומא ד, ד |
+| מזלג | long bronze fork with three prongs | מזלגות המזבח (שמות כז, ג); להפיכת האיברים (תמיד ב, א: הצינורות) |
+| מפתח | large ancient bronze key | שני המפתחות של פתיחת ההיכל (תמיד ג, ו). דגם אחד, משוכפל בקוד; החומר: המחשה |
+| כף | deep golden bowl-shaped vessel with a wide opening and a smooth rim | תמיד ה, ד: "דומה לתרקב גדול של זהב, מחזיק שלושת קבים". לא מצקת |
 | בזך | small golden bowl with a fitted lid | תמיד ה, ד: "וכיסוי היה לו". יושב בתוך הכף, ההרכבה בקוד |
-| טני | large golden vessel shaped like a big grain measure, open top | תמיד ג, ו: "דומה לתרקב גדול של זהב" |
+| טני | broad golden grain-measure vessel with straight sides and an open top | תמיד ג, ו: "דומה לתרקב גדול של זהב", קביים וחצי. קטן מהכף וצורתו שונה, שיהיה קל להבחין |
 | כוז | large golden pitcher with a handle | תמיד ג, ו: "דומה לקיתון גדול של זהב" |
 | צלוחית הזהב | small golden flask with a rounded body and a narrow neck | ניסוך המים: צלוחית של זהב, שלושה לוגים (סוכה ד, ט) |
-| ספל ניסוך | shallow silver bowl with a small spout at the bottom | שני ספלים של כסף, מנוקבים (סוכה ד, ט). דגם אחד, משוכפל בקוד |
+| ספל ניסוך | shallow silver bowl with one small hole at the bottom | שני ספלים של כסף, מנוקבים (סוכה ד, ט). דגם אחד, משוכפל בקוד |
 | כד שמן | small clay oil jar with a seal | המחשה (נס פך השמן, שבת כא ע"ב) |
 | מלקחיים | golden tongs | שמות כה, לח |
-| פסכתר | very large plain metal vessel with two long chains | תמיד ה, ה: כלי גדול מחזיק לתך, ושתי שרשרות היו בו. סוג המתכת: המחשה |
+| פסכתר | large plain metal pot with two short side chains | תמיד ה, ה: כלי גדול מחזיק לתך, ושתי שרשרות היו בו. סוג המתכת: המחשה |
 | מגרפה | long-handled metal ash rake with a broad head | גריפת דשן המזבח (תמיד ב, א); הצורה והחומר: המחשה |
 | סכין | straight slaughter knife with plain handle | זבחים ג; צורה: המחשה |
 | קלפי | closed wooden lottery box with a plain lid | יומא ג, ט; הקלפי של עץ: יומא לט ע"א. הגורלות (של זהב, יומא ג, ט) בקוד, בלי כתב |
 | חצוצרת כסף | long straight silver trumpet | במדבר י, ב; תמיד ז, ג |
-| שופר | straight ibex horn with a gold-covered mouthpiece | ראש השנה ג, ג: "של יעל פשוט ופיו מצופה זהב" |
+| שופר | long nearly straight ibex horn with a gold-covered mouthpiece | ראש השנה ג, ג: "של יעל פשוט ופיו מצופה זהב" |
 | כינור | small ancient lyre | ערכין ב, ג; הצורה: המחשה |
 | נבל | ancient harp, larger than the lyre | ערכין ב, ג; הצורה: המחשה |
 | מצלתיים | one round bronze cymbal disc with a center handle | ערכין ב, ה; תמיד ז, ג. הדגם משוכפל בקוד לזוג |
@@ -84,7 +86,9 @@
 | לולב | one tall closed palm frond with short leafy twigs bound at its base | סוכה ג, ד. האתרוג בקוד |
 | סל ביכורים | woven basket of peeled willow twigs filled with stylized fruit | סל נצרים של ערבה קלופה (ביכורים ג, ח); הפירות משבעת המינים (ביכורים א, ג) |
 
-## ח. כלי מקדש גדולים ומתקנים (66–75)
+## ח. כלי מקדש גדולים ומתקנים (67–76)
+המנוף, העגלה ואלונקת המשא מורכבים מחלקים דקים: בודקים אותם ראשונים בעין.
+
 | כלי | תיאור | מקור לבדיקה |
 |---|---|---|
 | מנורה | tall golden seven-branched lampstand, six branches rising from a central shaft to one equal height, decorated with cups knobs and flowers, base with three legs | שמות כה, לא–מ; מנחות כח ע"ב (גובה 18 טפחים); שלוש רגליים: רמב"ם בית הבחירה ג, ב. צורת הקנים (ישרים או מעוגלים): לפי הדגם שכבר במשחק, לשמור המשכיות |

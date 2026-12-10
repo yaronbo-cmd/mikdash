@@ -16,10 +16,11 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 import { Vector3 } from 'three';
 import { createActors, ACTOR_S } from '../actors.js';
+import { SCALE as G167 } from '../game/world/scale.js';   // ── gova167 ──
 
 const CV = new Vector3();
 
-const SCALE = 1.6 / ACTOR_S;           // the builder's size (stages.js HERO_S 1.6)
+const SCALE = G167.partner / ACTOR_S;  // the builder's size   // ── gova167 ── (was 1.6 / ACTOR_S: today's 1.6 on the actor model; the lab's 40/35: 4 or 3½ amot tall on that model, which is not the hero's) ── /gova167 ──
 const HEAD = 3.5;                      // plate height over his feet, in the rig's units (× his size: 5.6 amot)
 const SWING = 0.5;                     // one blow (s): up 0.3, down 0.08, settle
 

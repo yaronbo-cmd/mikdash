@@ -114,7 +114,9 @@ const CSS_CA = `
 // ── /crafta19 ──
 const R = 60, DEAD = 8, SPEED = 11, PIPS = 3, PIP_MS = 330, PIP_WAIT = 300;   // ── crafta19 ── (PIP_WAIT 700 → 300: at the rhythm's ≈ 1 act a second the pips never run dry — a touch that does nothing is the bug; a mash still dries them) ── /crafta19 ──   // ── twin18 ── (PIP_WAIT 380 → 700: the pips really run dry under a quick thumb) ── /twin18 ──
 const CA19 = true;   // ── crafta19 ── FUN19 §2's rule under two thumbs (one switch for a bisect) ── /crafta19 ──
+import { SCALE as G167 } from './world/scale.js';   // ── gova167 ──
 const CAM = { az: 0.42, el: 0.995, d: 30, lead: 0.32 };   // (az from +x toward +z, el 57°, 30 amot: him ≈ 80 px at 390 tall)
+if (G167.cam < 1) CAM.d = 35 * G167.cam * 0.92;   // (35: the distance the follow camera is really drawn at today — OrbitControls' 35-amah floor holds its 30 there; ×0.92: measured by the robot, he stands on the screen as tall as today, his bigger head included)   // ── gova167 ── (the kohen smaller → the camera nearer in the same ratio: he keeps his size on the screen; 1 with no `gova`) ── /gova167 ──
 const isLand = () => typeof innerWidth === 'number' && innerWidth > innerHeight && innerWidth >= 640;
 const noTwin = () => { try { return /[?&]twin=0\b/.test(location.search || ''); } catch (e) { return false; } };
 
@@ -125,6 +127,7 @@ export function createTwin(o = {}) {
   const st = { on: false, force: null, camOn: false, stamped: false, hold: false, t: 0, chk: 0, prevMs: 0, az: CAM.az, camAz: CAM.az, camEl: CAM.el /* ── stages21 ── (the follow camera's elevation: raised when no bearing clears the built masses) ── /stages21 ── */ };   // ── nav19 ── (az: the stick's, read from the camera · camAz: the follow camera's bearing) ── /nav19 ──
   const camQ = { px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0 };   // ── nav19 ── (the camera read each frame: one object) ── /nav19 ──
   const T = { on: false };
+  if (G167.lab) globalThis.__TW167 = T;   // ── gova167 ── (the prototype's robot: the same camera hook the shift uses, T.camOver) ── /gova167 ──
   if (!doc || !doc.body) { T.update = () => {}; T.pips = () => PIPS; T.feedback = () => {}; T.event = () => {}; T.destroy = () => {}; T.onWork = () => () => {}; return T; }
   if (!doc.getElementById('tw-css')) { const s = doc.createElement('style'); s.id = 'tw-css'; s.textContent = CSS + CSS_NAV + CSS_CA + CSS_28; doc.head.appendChild(s); }   /* ── crafta19 ── (+ CSS_CA) ── /crafta19 ── */   // ── nav19 ── (+ CSS_NAV) ── /nav19 ──
   const root = () => o.root || (o.ui && o.ui.root) || doc.body;
@@ -227,7 +230,8 @@ export function createTwin(o = {}) {
     call('emit', 'twin', { on });
   }
   const camMode = () => { const s = call('settings'); return s && s.cam === 'director' ? 'director' : 'follow'; };
-  function setCam(on) { if (on === st.camOn) return; st.camOn = on; if (o.view && typeof o.view.twinCam === 'function') o.view.twinCam(on); if (on) st.cam0 = true; }
+  function setCam(on) { if (on === st.camOn) return; st.camOn = on; if (o.view && typeof o.view.twinCam === 'function') o.view.twinCam(on); if (on) st.cam0 = true;
+    if (G167.cam < 1) { try { if (o.view && typeof o.view.closeCam === 'function') o.view.closeCam(on, 'g167'); } catch (e) { /* */ } } }   // ── gova167 ── (the lab's smaller kohen: the orbit's 35-amah floor is let go only while the follow camera holds the view — the acts' cameras keep it) ── /gova167 ──
 
   /* ── the left thumb ── */
   const stick = { id: null, bx: 0, by: 0, dx: 0, dy: 0, on: false, t0: 0, walked: 0 };
@@ -691,6 +695,10 @@ export function createTwin(o = {}) {
       // high course from its foot — else the wall stands between the camera and him); eased the short way round, ~0.7 s
       { const want = OV.on ? null : call('camSide', d, cEl, cAz) /* ── shift29 ── */,   /* ── stages21 ── (the camera's distance and elevation: a bearing is asked for only if a built mass stands between it and him) ── /stages21 ── */ aw = typeof want === 'number' && Number.isFinite(want) ? want : cAz; let da = aw - st.camAz; da = Math.atan2(Math.sin(da), Math.cos(da)); st.camAz += da * (CO && CO.shift30 && !OV.on ? 1 : 1 - Math.exp(-dt * 3)); }   /* ── shift30 ── (the shift's follow camera eases its own bearing, round the clear side: taken as it is, no second lag) ── /shift30 ── */
       let px = bX + ce * Math.cos(st.camAz) * d, py = bY + se * d, pz = bZ + ce * Math.sin(st.camAz) * d, tx = bX, ty = bY, tz = bZ;
+      // ── gova167 ── (35k: the work camera over the shoulder: the look point slides to his side on the screen, so he stands in a side third
+      // and his hands and what he works on fill the middle; God of War 2018's shoulder offset. Not in the overview or a lift)
+      if (G167.shoulder && !OV.on && OV.k < 0.05 && LIFT.k < 0.05) { const sx = -Math.sin(st.camAz), sz = Math.cos(st.camAz), off = d * 0.2; tx += sx * off; tz += sz * off; px += sx * off; pz += sz * off; }
+      // ── /gova167 ──
       // ── /nav19 ──
       // ── /nav19 ──
       // ── places24 ── the place's view (CBC.vl), blended by CBC.vk (smooth): the follow camera's pose → the view's

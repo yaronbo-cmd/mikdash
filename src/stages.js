@@ -3,6 +3,7 @@
 // crane, workers, and the builder hero (הבנאי). The game logic drives it through createStages(ctx).
 // 1 unit = 1 amah; +x east, +z south, +y up. Hot loops reuse preallocated objects (no per-frame garbage).
 import * as THREE from 'three';
+import { SCALE } from './game/world/scale.js';   // ── gova167 ──
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, setBuilding, buildDepthMaterial, BUILD_TIME, revealUniforms, jointUniforms, XRAY, xrayCode } from './batch.js';   // ── twin18 ── (XRAY) ── /twin18 ──
 import { rng, makeNoise, smooth, lerp, clamp } from './util.js';
@@ -924,7 +925,7 @@ function tintMaterial() {
    Sources for the look: barefoot on the Temple Mount (Berakhot 9:5, "לא יכנס להר הבית ... במנעלו"); the Herodian ashlar's
    drafted margins and flat boss (the stones of the Western Wall, archaeology); the tools (mallet, hammer, chisel, pick,
    wedges, plumb line): illustration of Roman-period masonry. The tunic, head cloth and sash: illustration. */
-const HERO_S = 1.6;
+const HERO_S = SCALE.hero;   // ── gova167 ── (was 1.6: world/scale.js holds it; 1.6 with no `gova` in the address) ── /gova167 ──
 const HJ = {   // joints in model space (bind pose)
   hips: [0, 1.15, 0], waist: [0, 1.62, 0], neck: [0, 3.0, 0], shL: [0.5, 2.7, 0], elL: [0.5, 2.1, 0], wrL: [0.5, 1.55, 0],
   hipL: [0.2, 1.15, 0], knL: [0.2, 0.63, 0], anL: [0.2, 0.13, 0],
@@ -3085,12 +3086,13 @@ export function createStages(ctx) {
      split (the sledge on the quarry's wedges) · pick (a boulder, the quarry block, bedrock) · measure (the plumb line) ·
      pull (a rope) · carry (a whole stone lifted in both arms). No allocations per frame. */
   const HB = buildHero(), HN = HB.bones, HSt = HB.stone;
-  HB.wpRoot.scale.setScalar(HERO_S); HB.wpRoot.visible = true; scene.add(HB.wpRoot);
+  HB.wpRoot.scale.setScalar(SCALE.wp); HB.wpRoot.visible = true; scene.add(HB.wpRoot);   // ── gova167 ── (SCALE.wp: HERO_S today, the stone's true size in the lab's 40/35) ── /gova167 ──
   const hero = { mesh: HB.mesh, ring: HB.ring, b: HN, x: 150, y: 0, z: -96, yaw: -0.4, vis: false, path: null, seg: 0, speed: 11, walkAmt: 0, ph: 0,
     fade: 1, door: null, resolve: null, region: 'out', at: null, face: null, scale: HERO_S, breath: 0, tool: 'wood', mote: 0,
     stroke: null, queue: null, work: 0, idle: 0, lastHit: -9, contact: new THREE.Vector3(), hitHex: '#CFC3A8', held: 'mallet', chiselOn: 0,
     step: null, glance: 0, glanceT: 2.5, glanceK: 0, shift: 0 };
   hero.mesh.scale.setScalar(HERO_S); hero.ring.scale.setScalar(HERO_S * 3.2);
+  if (SCALE.headK !== 1) { const bn = HB.bones; bn.head.scale.setScalar(SCALE.headK); bn.handL.scale.setScalar(SCALE.handK); bn.handR.scale.setScalar(SCALE.handK); }   // ── gova167 ── (spec §4: the head ×1.08, the hands and what they hold ×1.15) ── /gova167 ──
   scene.add(hero.mesh, hero.ring);
   hero.mesh.visible = hero.ring.visible = false;
   // the nav chain between the regions: platform/hill → Chel → Ezrat Nashim → (Nikanor) → Azara

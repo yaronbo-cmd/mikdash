@@ -87,7 +87,7 @@ setCam28(camera);   // ── light28 ── (nearDim: the glows and the torches
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(-60, 20, 0);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.minDistance = 35 * Math.min(1, G167.cam); controls.maxDistance = 2400;   // ── gova167 ── (the orbit's floor on the distance scales with the kohen: the follow camera draws at 35 today, nearer in step for a smaller kohen) ── /gova167 ──
+controls.minDistance = 35; controls.maxDistance = 2400;
 controls.maxPolarAngle = 1.46;
 controls.screenSpacePanning = false;
 controls.autoRotateSpeed = 0.35;

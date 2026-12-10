@@ -116,7 +116,7 @@ const R = 60, DEAD = 8, SPEED = 11, PIPS = 3, PIP_MS = 330, PIP_WAIT = 300;   //
 const CA19 = true;   // ── crafta19 ── FUN19 §2's rule under two thumbs (one switch for a bisect) ── /crafta19 ──
 import { SCALE as G167 } from './world/scale.js';   // ── gova167 ──
 const CAM = { az: 0.42, el: 0.995, d: 30, lead: 0.32 };   // (az from +x toward +z, el 57°, 30 amot: him ≈ 80 px at 390 tall)
-CAM.d *= G167.cam;   // ── gova167 ── (the kohen smaller → the camera nearer in the same ratio: he keeps his size on the screen; 1 with no `gova`) ── /gova167 ──
+if (G167.cam < 1) CAM.d = 35 * G167.cam * 0.92;   // (35: the distance the follow camera is really drawn at today — OrbitControls' 35-amah floor holds its 30 there; ×0.92: measured by the robot, he stands on the screen as tall as today, his bigger head included)   // ── gova167 ── (the kohen smaller → the camera nearer in the same ratio: he keeps his size on the screen; 1 with no `gova`) ── /gova167 ──
 const isLand = () => typeof innerWidth === 'number' && innerWidth > innerHeight && innerWidth >= 640;
 const noTwin = () => { try { return /[?&]twin=0\b/.test(location.search || ''); } catch (e) { return false; } };
 
@@ -230,7 +230,8 @@ export function createTwin(o = {}) {
     call('emit', 'twin', { on });
   }
   const camMode = () => { const s = call('settings'); return s && s.cam === 'director' ? 'director' : 'follow'; };
-  function setCam(on) { if (on === st.camOn) return; st.camOn = on; if (o.view && typeof o.view.twinCam === 'function') o.view.twinCam(on); if (on) st.cam0 = true; }
+  function setCam(on) { if (on === st.camOn) return; st.camOn = on; if (o.view && typeof o.view.twinCam === 'function') o.view.twinCam(on); if (on) st.cam0 = true;
+    if (G167.cam < 1) { try { if (o.view && typeof o.view.closeCam === 'function') o.view.closeCam(on, 'g167'); } catch (e) { /* */ } } }   // ── gova167 ── (the lab's smaller kohen: the orbit's 35-amah floor is let go only while the follow camera holds the view — the acts' cameras keep it) ── /gova167 ──
 
   /* ── the left thumb ── */
   const stick = { id: null, bx: 0, by: 0, dx: 0, dy: 0, on: false, t0: 0, walked: 0 };

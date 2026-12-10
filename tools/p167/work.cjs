@@ -9,6 +9,6 @@ module.exports = async ({ pg, shot, log, wait, unmodal }) => {
   log('phase', await ph());
   const cshot = async (name) => { const d = await pg.evaluate(() => { const T = window.__T; T.frameNow(); return T.renderer.domElement.toDataURL('image/png'); }); require('fs').writeFileSync(require('path').join(process.env.OUTD, name + '-c.png'), Buffer.from(d.split(',')[1], 'base64')); };
   const info = () => pg.evaluate(() => { const T = window.__T, h = T.game.h109.X.hero.position, c = T.camera.position; return { d: +Math.hypot(c.x - h.x, c.y - h.y, c.z - h.z).toFixed(1), fov: T.camera.fov }; });
-  await wait(2500); log('act1', JSON.stringify(await info())); await cshot('act1'); await shot('act1');
-  await wait(4000); log('act2', JSON.stringify(await info())); await cshot('act2'); await shot('act2');
+  for (const [n, t] of [['act1', 1500], ['act2', 5000], ['act3', 8000]]) { await wait(t); log(n, JSON.stringify(await info())); await cshot(n); }
+  await shot('act-hud');
 };

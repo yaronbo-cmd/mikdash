@@ -3086,12 +3086,13 @@ export function createStages(ctx) {
      split (the sledge on the quarry's wedges) · pick (a boulder, the quarry block, bedrock) · measure (the plumb line) ·
      pull (a rope) · carry (a whole stone lifted in both arms). No allocations per frame. */
   const HB = buildHero(), HN = HB.bones, HSt = HB.stone;
-  HB.wpRoot.scale.setScalar(HERO_S); HB.wpRoot.visible = true; scene.add(HB.wpRoot);
+  HB.wpRoot.scale.setScalar(SCALE.wp); HB.wpRoot.visible = true; scene.add(HB.wpRoot);   // ── gova167 ── (SCALE.wp: HERO_S today, the stone's true size in the lab's 40/35) ── /gova167 ──
   const hero = { mesh: HB.mesh, ring: HB.ring, b: HN, x: 150, y: 0, z: -96, yaw: -0.4, vis: false, path: null, seg: 0, speed: 11, walkAmt: 0, ph: 0,
     fade: 1, door: null, resolve: null, region: 'out', at: null, face: null, scale: HERO_S, breath: 0, tool: 'wood', mote: 0,
     stroke: null, queue: null, work: 0, idle: 0, lastHit: -9, contact: new THREE.Vector3(), hitHex: '#CFC3A8', held: 'mallet', chiselOn: 0,
     step: null, glance: 0, glanceT: 2.5, glanceK: 0, shift: 0 };
   hero.mesh.scale.setScalar(HERO_S); hero.ring.scale.setScalar(HERO_S * 3.2);
+  if (SCALE.headK !== 1) { const bn = HB.bones; bn.head.scale.setScalar(SCALE.headK); bn.handL.scale.setScalar(SCALE.handK); bn.handR.scale.setScalar(SCALE.handK); }   // ── gova167 ── (spec §4: the head ×1.08, the hands and what they hold ×1.15) ── /gova167 ──
   scene.add(hero.mesh, hero.ring);
   hero.mesh.visible = hero.ring.visible = false;
   // the nav chain between the regions: platform/hill → Chel → Ezrat Nashim → (Nikanor) → Azara

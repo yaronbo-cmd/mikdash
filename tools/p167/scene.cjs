@@ -17,11 +17,11 @@ module.exports = async ({ pg, shot, log, wait, unmodal }) => {
   const place = async (name, x, z, yaw, refs) => {
     await pg.evaluate(([x, z, yaw]) => { setTimeout(() => window.__T.game.h109.X.hero.setPos(x, z, yaw), 0); return 1; }, [x, z, yaw]); await wait(5000);
     const m = await meas();
-    const pr = await pg.evaluate(([refs, hh]) => { const T = window.__T, cam = T.camera, V = T.Vector3, h = T.game.h109.X.hero, pos = h.position;
+    const pr = await pg.evaluate(([refs, hh]) => new Promise((res) => window.__T.afterFrame(() => res((() => { const T = window.__T, cam = T.camera, V = T.Vector3, h = T.game.h109.X.hero, pos = h.position;
       const p = (x, y, z) => { const v = new V(x, y, z).project(cam); return +((1 - v.y) / 2 * innerHeight).toFixed(1); };
       const c = cam.position; const out = { camD: +Math.hypot(c.x - pos.x, c.y - pos.y, c.z - pos.z).toFixed(1), kohen: +(p(pos.x, pos.y, pos.z) - p(pos.x, pos.y + hh, pos.z)).toFixed(1) };
       for (const r of refs) out[r.k] = +(p(r.x, r.y0, r.z) - p(r.x, r.y1, r.z)).toFixed(1);
-      return out; }, [refs, globalThis.__HH]);
+      return out; })()))), [refs, globalThis.__HH]);
     log(name, JSON.stringify(m), 'px', JSON.stringify(pr));
     await shot(name);
   };
@@ -29,11 +29,11 @@ module.exports = async ({ pg, shot, log, wait, unmodal }) => {
   const cshot = async (name) => { const d = await pg.evaluate(() => { const T = window.__T; T.frameNow(); return T.renderer.domElement.toDataURL('image/png'); }); require('fs').writeFileSync(require('path').join(process.env.OUTD, name + '-c.png'), Buffer.from(d.split(',')[1], 'base64')); };
   const reveal = async (name, refs, co, fov) => {
     await pg.evaluate(([co, fov]) => { globalThis.__TW167.camOver = co; const c = window.__T.camera; globalThis.__fov0 = c.fov; c.fov = fov; c.updateProjectionMatrix(); return 1; }, [co, fov]); await wait(3500);
-    const pr = await pg.evaluate(([refs, hh]) => { const T = window.__T, cam = T.camera, V = T.Vector3, h = T.game.h109.X.hero, pos = h.position;
+    const pr = await pg.evaluate(([refs, hh]) => new Promise((res) => window.__T.afterFrame(() => res((() => { const T = window.__T, cam = T.camera, V = T.Vector3, h = T.game.h109.X.hero, pos = h.position;
       const p = (x, y, z) => { const v = new V(x, y, z).project(cam); return +((1 - v.y) / 2 * innerHeight).toFixed(1); };
       const c = cam.position; const out = { camD: +Math.hypot(c.x - pos.x, c.y - pos.y, c.z - pos.z).toFixed(1), kohen: +(p(pos.x, pos.y, pos.z) - p(pos.x, pos.y + hh, pos.z)).toFixed(1) };
       for (const r of refs) out[r.k] = +(p(r.x, r.y0, r.z) - p(r.x, r.y1, r.z)).toFixed(1);
-      return out; }, [refs, globalThis.__HH]);
+      return out; })()))), [refs, globalThis.__HH]);
     log(name, 'px', JSON.stringify(pr), 'ratio', refs.map((r) => (pr[r.k] / pr.kohen).toFixed(2)).join(','));
     await cshot(name);
     await pg.evaluate(() => { globalThis.__TW167.camOver = null; const c = window.__T.camera; c.fov = globalThis.__fov0; c.updateProjectionMatrix(); return 1; }); await wait(2500);

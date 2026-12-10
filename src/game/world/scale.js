@@ -7,9 +7,14 @@
  * THE SWITCH (prototype): `?gova=` in the address.
  *   60  today: the player's kohen 1.6× (the default with no `gova` at all: the game is byte-for-byte what it was)
  *   40  the player's kohen 4 amot (×1.15 over life), the shift's kohanim 3½
- *   35  everyone 3½ amot
- *   35k everyone 3½ amot + the work camera over the shoulder (the kohen in the side third, the hands and the work in the middle)
- * The follow camera comes closer in the same ratio, so the kohen keeps his size on the screen and the house grows around him.
+ *   35  the player's kohen, his partner and the shift's kohanim 3½ amot
+ *   35k as 35 + the WALK camera set to the side (the kohen in a side third); the acts' own (director) cameras are not changed
+ * The prototype's scope: the player's kohen, his partner and the shift's kohanim (kohenMesh). Not yet tied to the constant (step 2
+ * of the spec): the crowd and crews (actors.js ACTOR_S, already ≈ 3.6), stage 13's climber, stage 14's walker, the ship's Nicanor,
+ * the shift's animated hero (HERO35).
+ * In 40/35/35k (spec §4): his head ×1.08 and hands ×1.15 (the tools in them with the hands: ≈ true size), and his stone at true
+ * size (1, not his scale). The follow camera's distance and its floor come closer in the same ratio while it holds the view,
+ * so the kohen keeps his size on the screen and the house grows around him; the acts' cameras keep today's floor.
  * With `gova` in the address a small switch shows on the screen, to flip between the four on the phone.
  *
  * Pure: no three.js, no DOM at import time. */
@@ -23,10 +28,10 @@ export const KOHEN_MESH_H = 2.87;
 export const ADAM = 3.5;
 
 export const MODES = Object.freeze({
-  60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false },
-  40: { id: '40', label: '4 אמות', hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false },
-  35: { id: '35', label: '3½ אמות', hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false },
-  '35k': { id: '35k', label: '3½ + כתף', hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true },
+  60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6 },
+  40: { id: '40', label: '4 אמות', hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
+  35: { id: '35', label: '3½ אמות', hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
+  '35k': { id: '35k', label: '3½ + מצלמה מהצד', hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1 },
 });
 
 const qs = () => { try { return String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''); } catch (e) { return ''; } };
@@ -41,18 +46,22 @@ export const SCALE = Object.freeze({
   cam: (MODES[ID] || MODES[60]).hero / 1.6,
 });
 
-/** the lab's switch: four buttons over the game (only with `gova` in the address); a tap reloads with the other mode */
+/** the lab's switch (only with `gova` in the address): one small pill with the mode now ("גובה: 3½ אמות"); a tap opens the four
+ *  modes under it, a tap on one reloads with it at the same place, a tap on the pill again closes them. Closed, it stays clear of
+ *  the acts' hint cards on the left (rule 67: four open buttons covered the quarry's hint) */
 export function scaleSwitch() {
   if (!SCALE.lab || typeof document === 'undefined' || document.getElementById('gova167')) return;
   const box = document.createElement('div'); box.id = 'gova167';
-  box.style.cssText = 'position:fixed;top:108px;left:8px;z-index:99999;display:flex;flex-direction:column;gap:4px;direction:rtl;font:600 12px system-ui,sans-serif;pointer-events:auto';
+  box.style.cssText = 'position:fixed;top:108px;left:8px;z-index:99999;display:flex;flex-direction:column;align-items:flex-start;gap:6px;direction:rtl;font:600 13px system-ui,sans-serif;pointer-events:auto';
+  const btn = (text, on) => { const b = document.createElement('button'); b.textContent = text; b.style.cssText = `min-height:40px;min-width:96px;padding:6px 12px;border-radius:20px;border:1px solid #C9A24A;background:${on ? '#C9A24A' : 'rgba(30,22,12,.78)'};color:${on ? '#2A2016' : '#F4E6C0'};font:inherit`; return b; };
+  const pill = btn('📏 ' + SCALE.label + ' ▾', true); box.appendChild(pill);
+  const list = document.createElement('div'); list.style.cssText = 'display:none;flex-direction:column;gap:6px'; box.appendChild(list);
   for (const k of ['60', '40', '35', '35k']) {
-    const b = document.createElement('button'), on = k === SCALE.id;
-    b.textContent = MODES[k].label;
-    b.style.cssText = `padding:5px 8px;border-radius:14px;border:1px solid #C9A24A;background:${on ? '#C9A24A' : 'rgba(30,22,12,.72)'};color:${on ? '#2A2016' : '#F4E6C0'}`;
-    b.onclick = (e) => { e.stopPropagation(); try { const u = new URL(location.href); u.searchParams.set('gova', k); u.hash = HASH0; location.replace(u.toString()); } catch (err) { /* */ } };
-    box.appendChild(b);
+    const b = btn(MODES[k].label, k === SCALE.id);
+    b.onclick = (e) => { e.stopPropagation(); if (k === SCALE.id) { list.style.display = 'none'; return; } try { const u = new URL(location.href); u.searchParams.set('gova', k); u.hash = HASH0; location.replace(u.toString()); } catch (err) { /* */ } };
+    list.appendChild(b);
   }
+  pill.onclick = (e) => { e.stopPropagation(); list.style.display = list.style.display === 'none' ? 'flex' : 'none'; };
+  for (const t of ['pointerdown', 'touchstart']) box.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   document.body.appendChild(box);
 }
-// ── /gova167 ──

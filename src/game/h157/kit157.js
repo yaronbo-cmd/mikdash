@@ -18,7 +18,7 @@ export function kohenMesh(A, o = {}) {
   const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
   for (const s of [-1, 1]) { const arm = new T.Mesh(new T.CylinderGeometry(0.12, 0.14, 1.1, 6), robe); arm.position.set(s * 0.55, 1.6, 0.1); arm.rotation.x = -0.5; g.add(arm); }
   g.traverse((q) => { q.castShadow = true; });
-  if (G167.kohen !== 1) { const k = G167.kohen, s0 = g.scale; const set = s0.setScalar.bind(s0); s0.setScalar = (v) => set(v * k); set(1); }   // ── gova167 ── (3½ amot; a caller's own setScalar keeps its ratio) ── /gova167 ──
+  if (G167.kohen !== 1) { const k = G167.kohen; for (const c of g.children) { c.position.multiplyScalar(k); c.scale.multiplyScalar(k); } }   // ── gova167 ── (3½ amot, baked into the parts: the group's own scale, and its children's order, stay the callers') ── /gova167 ──
   A.G.add(g);
   return g;
 }

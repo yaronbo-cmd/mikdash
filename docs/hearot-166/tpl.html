@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הערות על כל המשחקונים</title>
+<meta name="claude:search" content="רשימה אחת של כל המשחקונים של משחק בית המקדש, מהתכנון ועד המשמרות, אולם המשחקים, בית המדרש ומחנה הבונים. ליד כל משחקון כפתור שפותח אותו ותיבה לכתוב הערה ותיקון. בסוף שולחים את כל ההערות בהעתקה או בוואטסאפ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#17110a);--card:light-dark(#fffaf1,#221a10);--ink:light-dark(#2a1d0c,#f4ead8);--mute:light-dark(#6f5a3c,#bba886);--gold:light-dark(#9a6a12,#e2b04a);--band:#3a2610;--line:light-dark(#e3d4b8,#3b2d1b);--ok:light-dark(#2f7a3d,#6fcf7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+header{background:var(--band) linear-gradient(160deg,#5a3a14,#2a1a08);color:#f8ecd2;padding:28px 16px 22px}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+h1{font:900 clamp(32px,6vw,50px)/1.05 'Frank Ruhl Libre',serif;margin:0 0 10px;color:#f3c968}
+header p{margin:0 0 6px;max-width:62ch}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.who label{font-weight:700}
+input,textarea{font:16px/1.45 Assistant,Arial,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+header input{background:#fff8e8;color:#2a1d0c;border-color:#c9a45a;min-width:220px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-weight:700}
+.stat b{font:900 28px/1 'Frank Ruhl Libre',serif;color:#f3c968;margin-inline-end:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:960px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+nav a.has{border-color:var(--gold);color:var(--gold)}
+html{scroll-padding-top:64px}
+section{padding:22px 0 6px}
+h2{font:700 clamp(22px,3.4vw,28px)/1.15 'Frank Ruhl Libre',serif;margin:0 0 4px;color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 10px;font-size:15px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.row.noted{border-color:var(--gold);box-shadow:inset -4px 0 0 var(--gold)}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.nm{font-weight:700;font-size:18px;flex:1 1 220px}
+.go{display:flex;flex-wrap:wrap;gap:6px}
+.go a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--gold);color:light-dark(#fff,#1a1208);font-weight:700;text-decoration:none;font-size:15px}
+.go a:visited{opacity:.75}
+.go a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f3c968;outline-offset:2px}
+textarea{display:block;width:100%;margin-top:10px;min-height:46px;resize:vertical}
+.others{margin:8px 0 0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
+.others li{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px;white-space:pre-wrap}
+.others b{color:var(--ink)}
+.sv:empty,.others:empty{display:none}
+.sv{font-size:13px;color:var(--ok);min-height:1em;margin-top:4px}
+.bar{position:sticky;bottom:0;background:var(--band);color:#f8ecd2;padding:10px 0;z-index:6}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button,.wa{font:700 16px Assistant,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.p{background:#f3c968;color:#2a1d0c}.wa{background:#25a55a;color:#fff}
+button.s{background:transparent;color:#f8ecd2;border:1.5px solid #c9a45a}
+.dlg{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.dlg.on{display:flex}.dlg>div{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;max-width:640px;width:100%;max-height:85vh;display:flex;flex-direction:column;gap:10px}
+.dlg textarea{flex:1;min-height:40vh;font-size:15px}
+.tip{background:light-dark(#fff3d6,#2c2210);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0 0;font-size:15px}
+footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>הערות על כל המשחקונים</h1>
+<p>כל המשחק במקום אחד, לפי הסדר: התכנון, שלבי הבנייה 1 עד 15, שלב הניהול, המשמרות במקדש, אולם המשחקים, בית המדרש ומחנה הבונים.</p>
+<p>לוחצים על כפתור כדי לשחק במשחקון (הוא נפתח בלשונית חדשה), חוזרים לכאן וכותבים הערה בתיבה שמתחתיו. ההערות נשמרות לבד. בסוף לוחצים "לשלוח את ההערות".</p>
+<div class="who"><label for="who">השם שלך:</label><input id="who" autocomplete="name" placeholder="כדי שנדע ממי ההערה"></div>
+<div class="stat"><span><b id="cntN">0</b>הערות נכתבו</span><span><b id="cntR">0</b>משחקונים ומסכים</span></div>
+</div></header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main class="w">
+<div class="tip">טוב לדעת: את המשחק משחקים בטלפון כשהוא שוכב (לרוחב). כל כפתור פותח משחק טרי ישר במשחקון, בלי לשחק את כל מה שלפניו. גרסת המשחק: בנייה 166, הגרסה המאוחדת.</div>
+<section id="general"><h2>הערה כללית</h2><p class="sub">מה שלא שייך למשחקון אחד: תחושה כללית, מה הכי כיף, מה משעמם.</p>
+<div class="row" data-id="general"><textarea aria-label="הערה כללית" placeholder="כתבו כאן…"></textarea><div class="sv"></div><ul class="others"></ul></div></section>
+<div id="list"></div>
+<footer>הקישורים מובילים לגרסה https://yaronbo-cmd.github.io/mikdash/v/166/ . אם משהו לא נפתח, כתבו את זה בהערה של המשחקון.</footer>
+</main>
+<div class="bar"><div class="w"><span id="barT">עוד לא נכתבו הערות</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" id="send">לשלוח את ההערות</button></span></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+<h2 id="dlgT" style="margin:0">ההערות שלך</h2>
+<p class="sub" style="margin:0">מעתיקים ושולחים לירון בוואטסאפ או במייל. אפשר גם ללחוץ על הכפתור הירוק.</p>
+<textarea id="out" readonly></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" id="copy">להעתיק</button><a class="wa" id="wa" href="#" target="_blank" rel="noopener">לשלוח בוואטסאפ</a><button class="s" id="close" style="color:var(--ink);border-color:var(--line)">סגירה</button></div>
+<div class="sv" id="copied"></div>
+</div></div>
+<script>
+{
+const BASE='https://yaronbo-cmd.github.io/mikdash/v/166/';
+const DATA=__DATA__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='mikdash-hearot-166';
+let local={};try{local=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(K,JSON.stringify(local))}catch(e){}};
+const rowsById={general:{n:'הערה כללית',sec:''}};
+document.getElementById('nav').innerHTML='<a href="#general">כללי</a>'+DATA.map(s=>`<a href="#${s.id}" data-s="${s.id}">${esc(s.title.replace(/^שלב ב(, |: )?/,'שלב ב ').replace(/:.*$/,''))}</a>`).join('');
+document.getElementById('list').innerHTML=DATA.map(s=>`<section id="${s.id}"><h2>${esc(s.title)}</h2>${s.sub?`<p class="sub">${esc(s.sub)}</p>`:''}${s.rows.map(r=>{rowsById[r.id]={n:r.n,sec:s.title};return `<div class="row" data-id="${esc(r.id)}"><div class="top"><span class="nm">${esc(r.n)}</span><span class="go">${r.l.map(([t,h])=>`<a href="${BASE+h}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</span></div><textarea aria-label="הערה על ${esc(r.n)}" placeholder="הערה או תיקון…" rows="1"></textarea><div class="sv"></div><ul class="others"></ul></div>`}).join('')}</section>`).join('');
+document.getElementById('cntR').textContent=Object.keys(rowsById).length-1;
+const who=document.getElementById('who');who.value=local.__who||'';
+who.addEventListener('input',()=>{local.__who=who.value;saveLocal()});
+const grow=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,400)+'px'};
+const rowEl=id=>document.querySelector(`.row[data-id="${CSS.escape(id)}"]`);
+function refresh(){let n=0;for(const id in rowsById){const has=!!(local[id]&&local[id].trim());if(has)n++;const el=rowEl(id);if(el)el.classList.toggle('noted',has||el.querySelector('.others').children.length>0)}
+ document.getElementById('cntN').textContent=n;document.getElementById('barT').textContent=n?`כתבת ${n} הערות`:'עוד לא נכתבו הערות';
+ for(const a of document.querySelectorAll('nav a[data-s]')){const s=document.getElementById(a.dataset.s);a.classList.toggle('has',!!s.querySelector('.row.noted'))}}
+let db=null,uid=null;
+const timers={};
+for(const el of document.querySelectorAll('.row')){const id=el.dataset.id,t=el.querySelector('textarea');t.value=local[id]||'';grow(t);
+ t.addEventListener('input',()=>{local[id]=t.value;saveLocal();grow(t);refresh();el.querySelector('.sv').textContent='';clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id,el),1200)})}
+refresh();
+const docId=id=>id.replace(/[^a-zA-Z0-9_-]/g,'_')+'__'+String(uid).replace(/[^a-zA-Z0-9_-]/g,'_');
+async function push(id,el){const sv=el.querySelector('.sv');if(!db||!uid){sv.textContent='נשמר במכשיר הזה';return}
+ try{const text=(local[id]||'').trim();const ref=db.doc('notes/'+docId(id));
+  if(text)await ref.set({row:id,name:rowsById[id].n,sec:rowsById[id].sec,text,who:(who.value||'').slice(0,80),at:Date.now()});else await ref.delete();
+  sv.textContent='נשמר ✓'}catch(e){sv.textContent='נשמר במכשיר הזה'}}
+function showOthers(docs){const by={};for(const d of docs){const v=d.data();if(!v||!v.row||d.id.endsWith('__'+String(uid).replace(/[^a-zA-Z0-9_-]/g,'_')))continue;(by[v.row]=by[v.row]||[]).push(v)}
+ for(const el of document.querySelectorAll('.row')){const L=by[el.dataset.id]||[];el.querySelector('.others').innerHTML=L.map(v=>`<li><b>${esc(v.who||'מישהו')}:</b> ${esc(v.text)}</li>`).join('')}refresh()}
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;
+ uid=await u.id().catch(()=>null);if(!uid)return;db=d;
+ db.collection('notes').onSnapshot(s=>showOthers(s.docs),()=>{});
+ for(const id in rowsById)if(local[id]&&local[id].trim()){const el=rowEl(id);if(el)push(id,el)}}catch(e){}})();
+function text(){const lines=[`הערות על משחק בית המקדש (בנייה 166)`,`מאת: ${who.value||'(לא נכתב שם)'}`,''];let cur=null;
+ for(const id in rowsById){const v=(local[id]||'').trim();if(!v)continue;const r=rowsById[id];if(r.sec&&r.sec!==cur){cur=r.sec;lines.push('','== '+r.sec+' ==')}lines.push(`• ${r.n}: ${v}`)}return lines.join('\n')}
+const dlg=document.getElementById('dlg'),out=document.getElementById('out');
+document.getElementById('send').addEventListener('click',()=>{const t=text();out.value=t;document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(t.slice(0,6000));document.getElementById('copied').textContent='';dlg.classList.add('on')});
+document.getElementById('close').addEventListener('click',()=>dlg.classList.remove('on'));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+document.getElementById('copy').addEventListener('click',async()=>{const c=document.getElementById('copied');try{await navigator.clipboard.writeText(out.value);c.textContent='הועתק ✓ עכשיו מדביקים בוואטסאפ או במייל'}catch(e){out.select();c.textContent='סמנו את הטקסט והעתיקו ידנית'}});
+}
+</script>
+</body>
+</html>

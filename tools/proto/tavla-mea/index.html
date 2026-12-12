@@ -182,6 +182,7 @@ for(let i=0;i<100;i++){let n;do{n=A[Math.floor(rnd()*A.length)]+' '+B[Math.floor
  players.push({nick:n,hue:Math.floor(rnd()*360),skin:Math.floor(rnd()*4),hair:Math.floor(rnd()*5)})}
 players[ME_PLACE-1]={nick:'שקד הבונה',hue:140,skin:1,hair:0,me:true};
 let s=3140;players.forEach((p,i)=>{s-=i<3?Math.floor(18+rnd()*30):Math.floor(4+rnd()*22);p.score=s});
+players[0]={nick:'דרור',hue:45,skin:0,hair:1,score:10000}; // ביקש להיות ראשון בדוגמה
 const ME=players[ME_PLACE-1];const meStart=ME.score;
 // ---------- little drawings ----------
 const SK=['#FFE0BD','#F1C27D','#C68642','#8D5524'],HR=['#2B1B0E','#6B3E1E','#E8C26B','#B5482A','#111'];

@@ -39,3 +39,34 @@
 | mikdash-48-teni.glb | טני | כלי | 5.1MB |
 | mikdash-47-bazach.glb | בזך | כלי | 6.6MB |
 | mikdash-46-kaf.glb | כף | כלי | 6.2MB |
+| mikdash-24-makevet.glb | מקבת | כלי | 6.0MB |
+| mikdash-25-izmel.glb | איזמל | כלי | 5.6MB |
+| mikdash-26-makosh.glb | מכוש | כלי | 8.9MB |
+| mikdash-27-masor.glb | מסור | כלי | 7.9MB |
+| mikdash-29-kne-mida.glb | קנה מידה | כלי | 7.6MB |
+| mikdash-30-anach.glb | אנך | כלי | 6.0MB |
+| mikdash-31-chevel-mida.glb | חבל מידה | כלי | 10.3MB |
+| mikdash-32-manof-yad.glb | מנוף יד | כלי | 5.9MB |
+| mikdash-33-teriz.glb | טריז | כלי | 6.8MB |
+| mikdash-34-sal.glb | סל | כלי | 9.3MB |
+| mikdash-35-kad-mayim.glb | כד מים | כלי | 5.4MB |
+| mikdash-36-sulam.glb | סולם | כלי | 5.2MB |
+| mikdash-37-alunka.glb | אלונקה | כלי | 7.4MB |
+| mikdash-38-galgelet.glb | גלגלת | כלי | 8.0MB |
+| mikdash-39-kaf-tayachim.glb | כף טייחים | כלי | 5.5MB |
+| mikdash-40-et.glb | את | כלי | 7.4MB |
+| mikdash-41-megila.glb | מגילה | כלי | 6.1MB |
+| mikdash-42-mizrak.glb | מזרק | כלי | 7.0MB |
+| mikdash-43-machta.glb | מחתה | כלי | 5.9MB |
+| mikdash-44-mazleg.glb | מזלג | כלי | 6.1MB |
+| mikdash-45-mafteach.glb | מפתח | כלי | 10.7MB |
+| mikdash-67-menora.glb | מנורה | כלי | 9.3MB |
+| mikdash-68-shulchan.glb | שולחן | כלי | 8.4MB |
+| mikdash-69-mizbach-zahav.glb | מזבח הזהב | כלי | 9.0MB |
+| mikdash-70-kiyor.glb | כיור | כלי | 10.4MB |
+| mikdash-71-shulchan-shayish.glb | שולחן השיש | כלי | 8.8MB |
+| mikdash-72-duchan.glb | דוכן | כלי | 6.7MB |
+| mikdash-73-nol.glb | נול | כלי | 11.7MB |
+| mikdash-74-manof-gadol.glb | מנוף גדול | כלי | 11.0MB |
+| mikdash-75-agala.glb | עגלה | כלי | 12.5MB |
+| mikdash-76-shofar-nedava.glb | שופר נדבה | כלי | 9.3MB |

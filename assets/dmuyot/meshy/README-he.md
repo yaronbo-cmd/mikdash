@@ -75,4 +75,5 @@
 | mikdash-21-tor.glb | תור | כלי | 8.7MB |
 | mikdash-21b-ben-yona.glb | בן יונה | כלי | 7.9MB |
 | mikdash-22-shor-masa.glb | שור משא | כלי | 8.9MB |
-| mikdash-08-kohen-gadol-lavan-v3.glb | כהן גדול (בגדי לבן), 3 תנועות חדשות | 11 תנועות | 12.2MB |
+| mikdash-08-kohen-gadol-lavan-v3.glb | כהן גדול (בגדי לבן), 3 תנועות חדשות (הוחלף ב-v3b, נשמר כגיבוי) | 11 תנועות | 12.2MB |
+| mikdash-08-kohen-gadol-lavan-v3b.glb | כהן גדול (בגדי לבן), 12 תנועות כולל Idle; מחליף את v3 | 12 תנועות | 12.5MB |

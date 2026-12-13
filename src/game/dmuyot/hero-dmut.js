@@ -13,6 +13,7 @@
  * sizes both together — the ONE place stays where it was.
  *   attachHeroDmut({ HB, id }) → { ready, update(), on, setOn(bool), state(), setId(id) }
  * ── /m168 ── */
+import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { loadDmut, BONE } from './index.js';
@@ -40,6 +41,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     const model = SU.clone(g.scene); st.model = model; st.B = {};
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.B[n.name] = n; if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; } });
     st.k = OLD_H / g.h; holder.scale.setScalar(st.k); holder.add(model);
+    st.life = addLife(model, want, { look: false });   // ── m168c ── blink + breath (life.js); his head is his own
     // the rest: every bone's quaternion and position in the holder's frame (the model as it was bound)
     holder.updateMatrixWorld(true);
     const hq = holder.getWorldQuaternion(new THREE.Quaternion()).invert();
@@ -195,10 +197,11 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     const g = grip ? !!grip() : false;
     st.curl += ((g ? 1.15 : 0.35) - st.curl) * 0.25;
     for (const F of st.fingers) F.b.quaternion.copy(F.q0).multiply(_q.setFromAxisAngle(F.ax, st.curl * F.k * st.curlSign));
+    if (st.life) { const now = performance.now(), dt = st.lastT ? Math.min(0.1, (now - st.lastT) / 1000) : 0.016; st.lastT = now; st.life.post(dt, 'idle'); }
   }
   return {
     ready, update, setOn, get on() { return st.on && st.loaded; }, holder,
     setId(n) { if (n === st.id) return ready; st.id = n; st.loaded = false; return load(n); },
-    state: () => ({ id: st.id, on: st.on, loaded: st.loaded, err: st.err, k: +st.k.toFixed(2), miss: +st.reachMiss.toFixed(2), n: st.n, armLen: +(st.armLen || 0).toFixed(2), oldTris: st.oldTris, keptTris: st.keptTris, idx: geo.index ? geo.index.count / 3 : null }),
+    state: () => ({ id: st.id, on: st.on, loaded: st.loaded, err: st.err, k: +st.k.toFixed(2), miss: +st.reachMiss.toFixed(2), n: st.n, armLen: +(st.armLen || 0).toFixed(2), oldTris: st.oldTris, keptTris: st.keptTris, idx: geo.index ? geo.index.count / 3 : null, life: st.life ? st.life.state() : null }),
   };
 }

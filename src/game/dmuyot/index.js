@@ -11,6 +11,7 @@
  *
  * Off switch: `?dmut=0` in the address (or globalThis.__DMUT_OFF) keeps every old figure, byte for byte as build 166.
  * Never a Divine Name. ── /m168 ── */
+import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -184,6 +185,7 @@ export function createDmut(id, o = {}) {
     const model = SU.clone(g.scene); st.model = model; st.h = g.h; st.clips = g.clips;
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.bones[n.name] = n; });
     root.add(model); st.mixer = new THREE.AnimationMixer(model);
+    st.life = addLife(model, id, { look: o.look });   // ── m168c ── blink, breath, look (life.js)
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
     if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);
@@ -217,7 +219,9 @@ export function createDmut(id, o = {}) {
       }
     }
     if (st.once && st.t >= st.once.until) { const th = st.once.then; st.once = null; if (th) play(th); }
+    if (st.life) st.life.pre();
     st.mixer.update(dt);
+    if (st.life) st.life.post(dt, st.act);
   }
   const v = new THREE.Vector3();
   const at = (name) => { const b = st.bones[BONE[name] || name]; if (!b) return null; b.getWorldPosition(v); return { x: v.x, y: v.y, z: v.z }; };
@@ -230,7 +234,7 @@ export function createDmut(id, o = {}) {
     setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
     follow(fn) { st.follow = fn; return api; },
-    state: () => ({ id, loaded: st.loaded, err: st.err, act: st.act, sp: +st.sp.toFixed(2), h: +st.height.toFixed(2), vis: root.visible, pos: [+root.position.x.toFixed(1), +root.position.y.toFixed(1), +root.position.z.toFixed(1)] }),
+    state: () => ({ life: st.life ? st.life.state() : null, id, loaded: st.loaded, err: st.err, act: st.act, sp: +st.sp.toFixed(2), h: +st.height.toFixed(2), vis: root.visible, pos: [+root.position.x.toFixed(1), +root.position.y.toFixed(1), +root.position.z.toFixed(1)] }),
     destroy() { try { if (root.parent) root.parent.remove(root); if (st.mixer) st.mixer.stopAllAction(); } catch (e) { /* */ } },
   };
   return api;

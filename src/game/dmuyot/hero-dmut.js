@@ -78,7 +78,31 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     st.on = !!v;
     const show = st.on && st.loaded;
     holder.visible = show; if (U && U.uHideBody) U.uHideBody.value = show ? 1 : 0;
+    stripBody(show);
   }
+  // ── m168b ── ירון 13.12: the old body is REMOVED, not hidden: while the Meshy body is on, the old geometry's draw list
+  // keeps only the triangles of the lamp, tools, workpiece and coil (the body's vertices are never sent to the GPU);
+  // with ?dmut=0 or when Meshy is off the full list comes back (old code kept)
+  const geo = mesh.geometry, full = { index: geo.index, drawn: null };
+  function stripBody(on) {
+    if (!geo || !geo.attributes.skinIndex) return;
+    if (on) {
+      if (!full.drawn) {
+        const si = geo.attributes.skinIndex, src = full.index ? full.index.array : null, n = src ? src.length : geo.attributes.position.count;
+        const body = (v) => { const b = si.getX(v); return b < 15.5 || (b > 31.5 && b < 37.5); };
+        const keep = [];
+        for (let t = 0; t + 2 < n; t += 3) {
+          const a = src ? src[t] : t, b = src ? src[t + 1] : t + 1, c = src ? src[t + 2] : t + 2;
+          if (!body(a) && !body(b) && !body(c)) keep.push(a, b, c);
+        }
+        const N = geo.attributes.position.count;
+        full.drawn = new THREE.BufferAttribute(N > 65535 ? new Uint32Array(keep) : new Uint16Array(keep), 1);
+        st.oldTris = n / 3; st.keptTris = keep.length / 3;
+      }
+      if (geo.index !== full.drawn) geo.setIndex(full.drawn);
+    } else if (geo.index !== full.index) geo.setIndex(full.index);
+  }
+  // ── /m168b ──
   // ─── the pose ───
   const meshQ = new THREE.Quaternion(), meshQi = new THREE.Quaternion();
   const modelQ = (b, out) => b.getWorldQuaternion(out).premultiply(meshQi);                  // an old bone's turn in model space
@@ -175,6 +199,6 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
   return {
     ready, update, setOn, get on() { return st.on && st.loaded; }, holder,
     setId(n) { if (n === st.id) return ready; st.id = n; st.loaded = false; return load(n); },
-    state: () => ({ id: st.id, on: st.on, loaded: st.loaded, err: st.err, k: +st.k.toFixed(2), miss: +st.reachMiss.toFixed(2), n: st.n, armLen: +(st.armLen || 0).toFixed(2) }),
+    state: () => ({ id: st.id, on: st.on, loaded: st.loaded, err: st.err, k: +st.k.toFixed(2), miss: +st.reachMiss.toFixed(2), n: st.n, armLen: +(st.armLen || 0).toFixed(2), oldTris: st.oldTris, keptTris: st.keptTris, idx: geo.index ? geo.index.count / 3 : null }),
   };
 }

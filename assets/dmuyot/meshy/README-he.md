@@ -23,3 +23,5 @@
 | mikdash-16-ole-regel.glb | עולה רגל | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Heavy_Hammer_Swing, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (9) | 12.4MB |
 | mikdash-17-olat-regel.glb | עולת רגל | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Female_Bend_Over_Pick_Up_Inspect, Heavy_Hammer_Swing, Push_and_Walk_Forward, Victory_Cheer (9) | 11.1MB |
 | mikdash-08-kohen-gadol-lavan.glb | כהן גדול (בגדי לבן) | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Heavy_Hammer_Swing, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (9) | 11.7MB |
+| mikdash-23-patish.glb | פטיש | כלי | 5.7MB |
+| mikdash-60-kinor.glb | כינור | כלי | 8.6MB |

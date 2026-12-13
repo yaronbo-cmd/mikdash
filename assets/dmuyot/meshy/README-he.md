@@ -26,3 +26,16 @@
 | mikdash-23-patish.glb | פטיש | כלי | 5.7MB |
 | mikdash-60-kinor.glb | כינור | כלי | 8.6MB |
 | mikdash-28-garzen.glb | גרזן | כלי | 7.3MB |
+| mikdash-59-shofar.glb | שופר | כלי | 6.6MB |
+| mikdash-57-kalpi.glb | קלפי | כלי | 6.2MB |
+| mikdash-56-sakin.glb | סכין | כלי | 6.2MB |
+| mikdash-55-magrefa.glb | מגרפה | כלי | 5.4MB |
+| mikdash-54-pesachter.glb | פסכתר | כלי | 8.3MB |
+| mikdash-53-melkachayim.glb | מלקחיים | כלי | 7.2MB |
+| mikdash-52-kad-shemen.glb | כד שמן | כלי | 5.7MB |
+| mikdash-51-sefel.glb | ספל | כלי | 5.7MB |
+| mikdash-50-tzlochit.glb | צלוחית | כלי | 7.9MB |
+| mikdash-49-kuz.glb | כוז | כלי | 6.1MB |
+| mikdash-48-teni.glb | טני | כלי | 5.1MB |
+| mikdash-47-bazach.glb | בזך | כלי | 6.6MB |
+| mikdash-46-kaf.glb | כף | כלי | 6.2MB |

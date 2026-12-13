@@ -12,6 +12,8 @@ import { sawBench as crewsSawBench } from './crews.js';   // ── site14 ─�
 import * as TX from './tex.js';
 import { PROJ } from './game/content.js';   // ── site15 ── (a task's stones are the game's logical ones, PROJ C×P: the scenes map them to the world's)
 // ── h115 ── the address grid (game/world/grid.js): the hill's cells by id (column × row over the whole platform), the waste pits after
+import { attachHeroDmut } from './game/dmuyot/hero-dmut.js';   // ── m168 ── the Meshy body over the player's kohen
+import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
 const CG = (() => {
   const K = 24, R0 = -12, R1 = 23, NR = R1 - R0 + 1, PITS = G_BOOK.pits, NC = K * NR, N = NC + PITS.length;
@@ -925,6 +927,7 @@ function tintMaterial() {
    drafted margins and flat boss (the stones of the Western Wall, archaeology); the tools (mallet, hammer, chisel, pick,
    wedges, plumb line): illustration of Roman-period masonry. The tunic, head cloth and sash: illustration. */
 const HERO_S = 1.6;
+const HIDE_BODY = '(b < 15.5 || (b > 31.5 && b < 37.5))';   // ── m168 ── the old body's bones (dmuyot/hero-dmut.js BODY_BONES): 0–15 body, 32–37 beards, lids, avnet, belt ── /m168 ──
 const HJ = {   // joints in model space (bind pose)
   hips: [0, 1.15, 0], waist: [0, 1.62, 0], neck: [0, 3.0, 0], shL: [0.5, 2.7, 0], elL: [0.5, 2.1, 0], wrL: [0.5, 1.55, 0],
   hipL: [0.2, 1.15, 0], knL: [0.2, 0.63, 0], anL: [0.2, 0.13, 0],
@@ -1120,12 +1123,15 @@ function buildHero() {
   const geo = mergeGeometries(parts);
   geo.computeBoundingSphere();
   // lantern glass (aGlow 1), a view-dependent rim on the man (aGlow 0: readable at night, gold with a combo), none on the stone
-  const U = { uLamp: { value: new THREE.Color(0, 0, 0) }, uRim: { value: new THREE.Color(0, 0, 0) } };
+  const U = { uLamp: { value: new THREE.Color(0, 0, 0) }, uRim: { value: new THREE.Color(0, 0, 0) }, uHideBody: { value: 0 } };   // ── m168 ── (uHideBody: the Meshy body is drawn over him — dmuyot/hero-dmut.js) ── /m168 ──
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aGlow; varying float vGlow;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = aGlow;');
+    sh.uniforms.uHideBody = U.uHideBody;   // ── m168 ──
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aGlow; varying float vGlow; uniform float uHideBody;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = aGlow;')
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        if (uHideBody > 0.5) { float b = skinIndex.x; if ${HIDE_BODY} gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }`);   // ── m168 ── the old body drops out; tools, lantern, coil and workpiece stay
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uLamp; uniform vec3 uRim; varying float vGlow;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         { float fr = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
@@ -1175,13 +1181,14 @@ function buildHero() {
   const OU = { uOut: { value: 0.0052 } };
   const oMat = new THREE.MeshBasicMaterial({ color: '#2A1D14', side: THREE.BackSide });
   oMat.onBeforeCompile = (sh) => {
-    sh.uniforms.uOut = OU.uOut;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aGlow; uniform float uOut;')
+    sh.uniforms.uOut = OU.uOut; sh.uniforms.uHideBody = U.uHideBody;   // ── m168 ──
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aGlow; uniform float uOut; uniform float uHideBody;')
       .replace('#include <project_vertex>', `#include <project_vertex>
         { vec3 nv = normalize(normalMatrix * objectNormal); vec2 d = (projectionMatrix * vec4(nv, 0.0)).xy; float l = length(d);
           d = l > 1e-5 ? d / l : vec2(0.0); d.x *= projectionMatrix[0][0] / projectionMatrix[1][1];
           gl_Position.xy += d * uOut * clamp(18.0 / gl_Position.w, 0.55, 1.0) * gl_Position.w;
-          if (aGlow < -0.2) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); }`);
+          if (aGlow < -0.2) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+          if (uHideBody > 0.5) { float b = skinIndex.x; if ${HIDE_BODY} gl_Position = vec4(2.0, 2.0, 2.0, 1.0); } }`);   // ── m168 ──
   };
   oMat.customProgramCacheKey = () => 'hero-outline';
   const outline = new THREE.SkinnedMesh(geo, oMat);
@@ -3092,6 +3099,10 @@ export function createStages(ctx) {
     step: null, glance: 0, glanceT: 2.5, glanceK: 0, shift: 0 };
   hero.mesh.scale.setScalar(HERO_S); hero.ring.scale.setScalar(HERO_S * 3.2);
   scene.add(hero.mesh, hero.ring);
+  // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body
+  const HD = dmutOn() ? attachHeroDmut({ HB, id: 'naar-kehuna', grip: () => !!(hero.toolIn || hero.stroke) }) : null;
+  try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
+  // ── /m168 ──
   hero.mesh.visible = hero.ring.visible = false;
   // the nav chain between the regions: platform/hill → Chel → Ezrat Nashim → (Nikanor) → Azara
   const HUB = { out: [192, 0], chel: [155.5, 0], enE: [130, 0], enW: [25, 0], nik: [11.5, 0], azE: [-6, 0], az: [-15, 0] };
@@ -4236,6 +4247,7 @@ export function createStages(ctx) {
     const fv = Math.min(H.fade, H.edgeF === undefined ? 1 : H.edgeF);   // ── site14 ── (the edge's fade)
     const s = HERO_S * (fv < 1 ? Math.max(0.001, fv) : 1);
     H.mesh.scale.setScalar(s);
+    if (HD) { try { HD.update(); } catch (e) { if (!HD.err1) { HD.err1 = 1; console.warn('[m168] hero dmut', e && e.message); } } }   // ── m168 ──
     H.ring.position.set(H.x, H.y + 0.06, H.z);
     H.ring.material.opacity = 0.75 + 0.25 * Math.sin(time * 3.2);
     { const U = H.ring.userData, want = globalThis.__HERO_RING_OFF && U.texB ? U.texB : U.tex; if (want && H.ring.material.map !== want) { H.ring.material.map = want; H.ring.material.needsUpdate = true; } if (want === U.texB) H.ring.material.opacity = 1; }   // ── b131 ── ── /b131 ──

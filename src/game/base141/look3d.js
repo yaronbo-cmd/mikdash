@@ -188,6 +188,7 @@ let heroUndress = null;
 export function applyToHero(api, look) {
   try {
     if (!api || !api.root || !api.loaded) return false;
+    if (api.dmut) return false;   // ── m168 ── the Meshy kohen wears his own garments (the work outfit's props fit the KayKit bones only) ── /m168 ──
     const model = api.root.children.find((c) => c.isObject3D) || api.root;
     if (heroUndress) heroUndress();
     api.root.traverse((n) => { if (n.name === 'cap35' || n.name === 'sash35' || (n.isMesh && n.geometry && n.geometry.type === 'TorusGeometry' && n.parent && n.parent.name === 'head' && !n.userData.b141)) n.visible = false; });

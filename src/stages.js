@@ -3099,8 +3099,9 @@ export function createStages(ctx) {
     step: null, glance: 0, glanceT: 2.5, glanceK: 0, shift: 0 };
   hero.mesh.scale.setScalar(HERO_S); hero.ring.scale.setScalar(HERO_S * 3.2);
   scene.add(hero.mesh, hero.ring);
-  // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body
-  const HD = dmutOn() ? attachHeroDmut({ HB, id: 'naar-kehuna', grip: () => !!(hero.toolIn || hero.stroke) }) : null;
+  // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body.
+  // While building he wears the work clothes, not the priestly garments (osef-he.md §7, approved 30.11): the Meshy 'naar-avoda'
+  const HD = dmutOn() ? attachHeroDmut({ HB, id: 'naar-avoda', grip: () => !!(hero.toolIn || hero.stroke) }) : null;
   try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
   // ── /m168 ──
   hero.mesh.visible = hero.ring.visible = false;

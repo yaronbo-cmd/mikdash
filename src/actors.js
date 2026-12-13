@@ -21,6 +21,8 @@
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
 import * as THREE from 'three';
+import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
+import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { rigPart, rigMaterial, rigMesh, rigWrite, rigEnd, merge, sph, cyl, rod, box, tube, lathe, lambStatic } from './animals.js';
 
 const P = rigPart;
@@ -490,6 +492,8 @@ export function createActors(ctx) {
   const { scene, blobs } = ctx;
   let camera = ctx.camera || null;
   const ground = ctx.ground || (() => 0);
+  const CD = dmutOn() && ctx.dmut !== false ? createCrowdDmut({ scene, actorS: ACTOR_S }) : null;   // ── m168 ── (ctx.dmut false: this cast stays instanced)
+  if (CD) { try { (globalThis.__CROWD_DMUT = globalThis.__CROWD_DMUT || []).push(CD); } catch (e) { /* */ } }
   const meshes = {};
   const humanMat = rigMaterial('human', HUMAN_POSE);
   // ── site16 ── the caps: createActors({ max, maxItems }) — 96 / 160 as before; the crews' instance asks for more (the life layer)
@@ -694,6 +698,7 @@ export function createActors(ctx) {
       step(a, dt);
       if (!inView) continue;
       const K = a.K;
+      if (CD && CD.take(a)) { if (blobs) blobs.push(a.x, a.y, a.z, 1.5 * a.s * a.vis, 1.3 * a.s * a.vis, a.yaw); drawItem(a, i); continue; }   // ── m168 ── (his Meshy figure stands here; his held item still drawn) ── /m168 ──
       if (K.n >= K.max) continue;
       A[0] = a.ph; A[1] = a.wk; A[2] = a.bow + Math.sin(T * 1.75 + a.shade * 31) * 0.014 * (1 - a.wk); A[3] = a.kn + (a.young ? 2 : 0);   // (── people6 ── a breath)
       B[0] = a.arm[0]; B[1] = a.arm[1]; B[2] = a.arm[2]; B[3] = a.arm[3];
@@ -701,7 +706,23 @@ export function createActors(ctx) {
       const sc = a.s * (a.vis < 1 ? Math.max(0.001, a.vis) : 1);
       rigWrite(K.m, K.n++, a.x, a.y + Math.abs(Math.cos(a.ph)) * 0.06 * a.wk, a.z, a.yaw, sc, a.col, A, B, C, a.col2, a.lie || null);   // ── h129 ── (a.lie: laid down, h129/night.js) ── /h129 ──
       if (blobs) blobs.push(a.x, a.y, a.z, 1.5 * a.s * a.vis, 1.3 * a.s * a.vis, a.yaw);
-      // the held item
+      drawItem(a, i);
+    }
+    if (CD) { try { CD.frame(list, camera, dt); } catch (e) { if (!CD.err1) { CD.err1 = 1; console.warn('[m168] crowd dmut', e && e.message); } } }   // ── m168 ──
+    for (let i = 0; i < props.length && ni < MAXI - 1; i++) {
+      const p = props[i];
+      if (p.vis !== p.visT && instantVis) p.vis = p.visT;   // ── h120 ── ── /h120 ──
+      if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
+      if (p.vis <= 0.001) continue;
+      if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
+      IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
+      rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
+    }
+    for (const k in meshes) rigEnd(meshes[k].m, meshes[k].n);
+    rigEnd(items, ni);
+    // ── m168 ── (the held item and the lead rope, as before: moved into a function so a person drawn as a Meshy figure keeps them)
+    function drawItem(a, i) {
+      const sc = a.s * (a.vis < 1 ? Math.max(0.001, a.vis) : 1);
       if (a.item && ni < MAXI - 1) {
         const def = ITEM_DEF[a.item];
         if (a.hold === 'R' || a.hold === 'staff' || a.hold === 'rope') { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, V); }
@@ -722,17 +743,7 @@ export function createActors(ctx) {
         ni++;
       }
     }
-    for (let i = 0; i < props.length && ni < MAXI - 1; i++) {
-      const p = props[i];
-      if (p.vis !== p.visT && instantVis) p.vis = p.visT;   // ── h120 ── ── /h120 ──
-      if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
-      if (p.vis <= 0.001) continue;
-      if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
-      IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
-      rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
-    }
-    for (const k in meshes) rigEnd(meshes[k].m, meshes[k].n);
-    rigEnd(items, ni);
+    // ── /m168 ──
   }
   function prop(item, x, y, z, yaw = 0, o = {}) {
     if (!ITEM_DEF[item]) return null;

@@ -3,6 +3,7 @@
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
 import { BOOK } from '../world/grid.js';
+import { ambientDmut, dmutOn, GOVA } from '../dmuyot/index.js';   // ── m168 ── the kohanim and owners as Meshy figures
 export const SB = BOOK.sB;
 export const FL = SB.floor, TOP = SB.top;
 const WHITE = '#F4F1E8', SKIN = '#D9A877', BELT = '#7A5AA8';
@@ -10,6 +11,15 @@ const WHITE = '#F4F1E8', SKIN = '#D9A877', BELT = '#7A5AA8';
 /** a low-poly kohen (white robe, belt, turban); h ≈ 3 amot. Returns the group (feet at y 0) */
 export function kohenMesh(A, o = {}) {
   const T = A.T, g = new T.Group();
+  // ── m168 ── a Meshy person in the group: a kohen in white (a light robe), an owner (a coloured robe) a pilgrim. The old parts stay
+  // in the group, hidden (callers reach for children[3], the turban). His height: today's 2.87 (GOVA.kit; the proportions choice moves it)
+  if (dmutOn()) {
+    const c = new T.Color(o.robe || WHITE), lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, kohen = lum > 0.62;
+    const ids = kohen ? ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'] : ['ole-regel', 'olat-regel'];
+    const id = ids[(KN++) % ids.length];
+    try { ambientDmut(g, id, GOVA.kit); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
+  }
+  // ── /m168 ──
   const robe = A.mat(o.robe || WHITE, { flatShading: true, emissive: '#3A3A44', emissiveIntensity: 0.25 });
   const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 2.1, 8), robe); body.position.y = 1.05; g.add(body);
   const belt = new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.18, 8), A.mat(BELT, { flatShading: true })); belt.position.y = 1.45; g.add(belt);
@@ -17,9 +27,11 @@ export function kohenMesh(A, o = {}) {
   const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
   for (const s of [-1, 1]) { const arm = new T.Mesh(new T.CylinderGeometry(0.12, 0.14, 1.1, 6), robe); arm.position.set(s * 0.55, 1.6, 0.1); arm.rotation.x = -0.5; g.add(arm); }
   g.traverse((q) => { q.castShadow = true; });
+  if (g.userData.dmut) for (const q of g.children) if (q.isMesh) q.visible = false;   // ── m168 ── (the Meshy one stands in their place)
   A.G.add(g);
   return g;
 }
+let KN = 0;   // ── m168 ── (the figures in turn, so a row is not one face)
 /** a torch: a stick, a flame, and a warm point light that moves with it (the night's only light near the kohen) */
 export function torchMesh(A, o = {}) {
   const T = A.T, g = new T.Group();

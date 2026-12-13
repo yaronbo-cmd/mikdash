@@ -15,11 +15,13 @@ const num = (() => { const m = /[?&#]dmutH=([0-9.]+)/.exec(qs()); const v = m ? 
 export const ADAM = num || 3.9;
 export const GOVA = Object.freeze({
   adam: ADAM,
+  /** the shift's kits (h157 kohenMesh): today's 2.87 amot (world/scale.js KOHEN_MESH_H), kept until ירון chooses the height */
+  kit: num || 2.87,
   /** the role's factor over ADAM: the young (נער/נערה) a little shorter; the Kohen Gadol as the rest */
   role: Object.freeze({ naar: 0.94, naara: 0.9, isha: 0.95, gadol: 1, kohen: 1, levi: 1 }),
 });
-/** the Meshy figures are on unless `?dmut=0` (or globalThis.__DMUT_OFF, for tests) */
+/** the Meshy figures are on when the page carries them (dmuyot/files.js) and not `?dmut=0` (or globalThis.__DMUT_OFF) */
 export function dmutOn() {
-  try { if (globalThis.__DMUT_OFF) return false; } catch (e) { /* */ }
+  try { if (globalThis.__DMUT_OFF || !globalThis.__DMUT_FILES) return false; } catch (e) { return false; }   // (no files: the node tests, a page without main.js)
   return !/[?&#]dmut=0\b/.test(qs());
 }

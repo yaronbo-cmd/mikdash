@@ -16,45 +16,28 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { GOVA, dmutOn } from './gova.js';
-import F01 from '../../../assets/dmuyot/01-naar-avoda-v2.glb';
-import F02 from '../../../assets/dmuyot/02-naara-avoda.glb';
-import F03 from '../../../assets/dmuyot/03-naar-kehuna.glb';
-import F04 from '../../../assets/dmuyot/04-naara-chag.glb';
-import F05 from '../../../assets/dmuyot/05-naar-zakan-avoda.glb';
-import F06 from '../../../assets/dmuyot/06-naar-zakan-kehuna.glb';
-import F07 from '../../../assets/dmuyot/07-kohen-gadol-zahav.glb';
-import F08 from '../../../assets/dmuyot/08-kohen-gadol-lavan.glb';
-import F09 from '../../../assets/dmuyot/09-kohen-memune.glb';
-import F10 from '../../../assets/dmuyot/10-kohen-shura.glb';
-import F11 from '../../../assets/dmuyot/11-levi-meshorer.glb';
-import F12 from '../../../assets/dmuyot/12-levi-shoer.glb';
-import F13 from '../../../assets/dmuyot/13-uman-bniya.glb';
-import F14 from '../../../assets/dmuyot/14-menahel-avoda.glb';
-import F15 from '../../../assets/dmuyot/15-socher.glb';
-import F16 from '../../../assets/dmuyot/16-ole-regel.glb';
-import F17 from '../../../assets/dmuyot/17-olat-regel.glb';
 
 export { GOVA, dmutOn };
 
 /** the registry: the figures as Meshy made them (assets/dmuyot/meshy/README-he.md on branch claude/project-thread-dfaug1) */
 export const DMUT = Object.freeze({
-  'naar-avoda': { url: F01, he: 'נער בבגדי עבודה', role: 'avoda' },
-  'naara-avoda': { url: F02, he: 'נערה בבגדי עבודה', role: 'avoda', female: true },
-  'naar-kehuna': { url: F03, he: 'נער בבגדי כהונה', role: 'kohen' },
-  'naara-chag': { url: F04, he: 'נערה בבגדי חג', role: 'olah', female: true },
-  'naar-zakan-avoda': { url: F05, he: 'נער עם זקן, בגדי עבודה', role: 'avoda' },
-  'naar-zakan-kehuna': { url: F06, he: 'נער עם זקן, בגדי כהונה', role: 'kohen' },
-  'kohen-gadol-zahav': { url: F07, he: 'כהן גדול, בגדי זהב', role: 'gadol' },
-  'kohen-gadol-lavan': { url: F08, he: 'כהן גדול, בגדי לבן', role: 'gadol-lavan' },
-  'kohen-memune': { url: F09, he: 'כהן ממונה', role: 'memune' },
-  'kohen-shura': { url: F10, he: 'כהן מן השורה', role: 'kohen' },
-  'levi-meshorer': { url: F11, he: 'לוי משורר', role: 'levi' },
-  'levi-shoer': { url: F12, he: 'לוי שוער', role: 'levi' },
-  'uman-bniya': { url: F13, he: 'אומן בנייה', role: 'uman' },
-  'menahel-avoda': { url: F14, he: 'מנהל עבודה', role: 'menahel' },
-  socher: { url: F15, he: 'סוחר', role: 'socher' },
-  'ole-regel': { url: F16, he: 'עולה רגל', role: 'olah' },
-  'olat-regel': { url: F17, he: 'עולת רגל', role: 'olah', female: true },
+  'naar-avoda': { he: 'נער בבגדי עבודה', role: 'avoda' },
+  'naara-avoda': { he: 'נערה בבגדי עבודה', role: 'avoda', female: true },
+  'naar-kehuna': { he: 'נער בבגדי כהונה', role: 'kohen' },
+  'naara-chag': { he: 'נערה בבגדי חג', role: 'olah', female: true },
+  'naar-zakan-avoda': { he: 'נער עם זקן, בגדי עבודה', role: 'avoda' },
+  'naar-zakan-kehuna': { he: 'נער עם זקן, בגדי כהונה', role: 'kohen' },
+  'kohen-gadol-zahav': { he: 'כהן גדול, בגדי זהב', role: 'gadol' },
+  'kohen-gadol-lavan': { he: 'כהן גדול, בגדי לבן', role: 'gadol-lavan' },
+  'kohen-memune': { he: 'כהן ממונה', role: 'memune' },
+  'kohen-shura': { he: 'כהן מן השורה', role: 'kohen' },
+  'levi-meshorer': { he: 'לוי משורר', role: 'levi' },
+  'levi-shoer': { he: 'לוי שוער', role: 'levi' },
+  'uman-bniya': { he: 'אומן בנייה', role: 'uman' },
+  'menahel-avoda': { he: 'מנהל עבודה', role: 'menahel' },
+  socher: { he: 'סוחר', role: 'socher' },
+  'ole-regel': { he: 'עולה רגל', role: 'olah' },
+  'olat-regel': { he: 'עולת רגל', role: 'olah', female: true },
 });
 
 /** act → the clip's name (the first one the figure has). The v3 files (Meshy thread, 13.12) add Idle, Kneel_Both_Knees (כריעה,
@@ -95,12 +78,12 @@ function b64ToBuf(url) {
 }
 /** the figure's glTF, parsed once (never fetch a data: URL: the artifact frame's CSP refuses it — docs in mikdash-artifact-csp) */
 export function loadDmut(id) {
-  const R = DMUT[id]; if (!R) return Promise.reject(new Error('dmut: no figure ' + id));
+  const R = DMUT[id], url = globalThis.__DMUT_FILES && globalThis.__DMUT_FILES[id]; if (!R || !url) return Promise.reject(new Error('dmut: no figure ' + id));
   if (CACHE.has(id)) return CACHE.get(id);
   if (!LOADER) { LOADER = new GLTFLoader(); try { LOADER.setMeshoptDecoder(MeshoptDecoder); } catch (e) { /* */ } }
   const p = new Promise((res, rej) => {
     try {
-      LOADER.parse(b64ToBuf(R.url), '', (g) => {
+      LOADER.parse(b64ToBuf(url), '', (g) => {
         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
         g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; } } });
         const clips = {}; for (const c of g.animations) { pinRoot(c); clips[c.name] = c; }
@@ -225,4 +208,39 @@ export const ROLE_IDS = Object.freeze({
 });
 export function idFor(role, seed = 0) { const L = ROLE_IDS[role] || ROLE_IDS.kohen; return L[Math.abs(seed | 0) % L.length]; }
 
-if (typeof globalThis !== 'undefined') globalThis.__DMUT = { DMUT, ACTS, GOVA, loadDmut, createDmut, idFor, on: dmutOn };
+if (typeof globalThis !== 'undefined') globalThis.__DMUT = { DMUT, ACTS, GOVA, loadDmut, createDmut, idFor, on: dmutOn, ambient: () => ambientState() };
+
+/* ── m168 ── AMBIENT figures: a Meshy person standing in for a still or moved prop-figure (the shift's kits' kohenMesh, …). The
+ * caller only places and turns its group; one loop of our own (requestAnimationFrame) plays it: it walks while its group moves,
+ * stands (Idle) when it stops, and an act set on the group (g.userData.dmutAct = 'bow' | 'kneel' | 'hammer' | …) plays instead.
+ * A figure whose group has left the scene for 2 s is let go. */
+const AMB = new Set();
+let ambOn = false, ambT = 0;
+const _wp = new THREE.Vector3();
+function inScene(o) { let p = o; while (p) { if (p.isScene) return true; p = p.parent; } return false; }
+function ambLoop(t) {
+  const dt = ambT ? Math.min(0.1, (t - ambT) / 1000) : 0.016; ambT = t;
+  for (const E of AMB) {
+    const g = E.group, F = E.F;
+    if (!inScene(g)) { E.gone += dt; if (E.gone > 2 && E.seen) { AMB.delete(E); F.destroy(); } continue; }
+    E.seen = true; E.gone = 0;
+    if (!g.visible || !F.loaded) { F.update(0); continue; }
+    g.getWorldPosition(_wp);
+    const sp = Number.isFinite(E.px) && dt > 0 ? Math.hypot(_wp.x - E.px, _wp.z - E.pz) / dt : 0; E.px = _wp.x; E.pz = _wp.z;
+    E.sp += (Math.min(sp, 60) - E.sp) * Math.min(1, dt * 6);
+    const want = g.userData.dmutAct || (E.sp > 0.5 * (F.height / 3.5) ? 'walk' : 'idle');
+    F.play(want, want === 'walk' ? { speed: Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
+    F.update(dt);
+  }
+  if (AMB.size) requestAnimationFrame(ambLoop); else { ambOn = false; ambT = 0; }
+}
+/** a Meshy person inside `group` (feet at the group's origin, facing its +z), `height` in the group's units */
+export function ambientDmut(group, id, height) {
+  const F = createDmut(id, { height, visible: true });
+  group.add(F.root);
+  const E = { group, F, px: NaN, pz: NaN, sp: 0, gone: 0, seen: false };
+  AMB.add(E);
+  if (!ambOn && typeof requestAnimationFrame === 'function') { ambOn = true; requestAnimationFrame(ambLoop); }
+  return F;
+}
+export function ambientState() { return { n: AMB.size, loaded: [...AMB].filter((e) => e.F.loaded).length }; }

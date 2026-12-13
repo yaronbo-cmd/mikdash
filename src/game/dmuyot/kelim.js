@@ -67,6 +67,13 @@ export function kliMesh(id, o = {}) {
       if (o.metal) mt.color.setRGB(1.45, 1.22, 0.86);
       if (o.env) mt.envMap = o.env; mt.envMapIntensity = o.envI || (o.metal ? 1.7 : 1);
       mt.emissive = new THREE.Color(0, 0, 0);
+      if (o.clipY != null) {   // (cut everything above a world height: the Shulchan's corner spikes)
+        mt.onBeforeCompile = (sh) => {
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vKY;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvKY = (modelMatrix * vec4(transformed, 1.0)).y;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vKY;').replace('void main() {', 'void main() {\n if (vKY > ' + (+o.clipY).toFixed(3) + ') discard;');
+        };
+        mt.customProgramCacheKey = () => 'kli-clip-' + o.clipY;
+      }
       n.material = mt; K.mats.push(mt);
     });
     K.loaded = true; K.scale = [sx, sy, sz];

@@ -44,7 +44,7 @@ const H = PL.HEICHAL, K = PL.KODESH;
 const GOLD = '#EDC35A', GOLD_DEEP = '#E2B75A';
 
 /* vessel groups (one merged mesh; a group can be hidden or highlighted in the shader) */
-const G = { still: 0, menSE: 1, menRE: 2, menSN: 3, menRN: 4, stone: 5, shulchan: 6, bread: 7, bez: 8, altar: 9, coals: 10 };
+const G = { still: 0, menSE: 1, menRE: 2, menSN: 3, menRN: 4, stone: 5, shulchan: 6, bread: 7, bez: 8, altar: 9, coals: 10, shTable: 11 };   // (m168: shTable = the table itself, hidden under the Meshy table; the rods and supports stay)
 const NG = 12;
 
 /* ───────── small geometry helpers ───────── */
@@ -176,6 +176,7 @@ function shulchanGeos() {
     gold.push(lathe(leg, 10).translate(sx * (L / 2 - 0.08), 0, sz * (W / 2 - 0.08)));
     gold.push(new THREE.TorusGeometry(0.06, 0.012, 6, 14).translate(sx * (L / 2 - 0.08), fy + 0.08, sz * (W / 2 + 0.005)));
   }
+  const tableN = gold.length;   // (m168: the table itself ends here; the rods and the supports follow)
   // the two stacks: loaf = a U across the table (z), 5 tefachim along the table (x)
   const lw = 5 * TEF, gap = 2 * TEF, th = 0.055, horn = 7 / 24, pitch = horn + 0.05;
   const stacks = [-(gap / 2 + lw / 2), gap / 2 + lw / 2];
@@ -205,7 +206,7 @@ function shulchanGeos() {
     bez.push(new THREE.CylinderGeometry(0.012, 0.016, 0.16, 6).rotateZ(Math.PI / 2).translate(cx + 0.18, by + 0.05, 0));
     lev.push(new THREE.SphereGeometry(0.095, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.55, 1).translate(cx, by + 0.045, 0));
   }
-  return { gold, bread, bez, lev, height: y0 + 6 * pitch };
+  return { gold, bread, bez, lev, height: y0 + 6 * pitch, tableN };
 }
 
 // the cross-section of a loaf (a U with rounded corners) extruded along the table's length
@@ -542,7 +543,7 @@ export function createSanctuary(ctx) {
     for (let k = 0; k < 3; k++) VP.add(boxG(sx + 0.25 - 0.5 * k, FLOOR, sz - 0.6, sx + 0.75 - 0.5 * k, FLOOR + 0.3 * (k + 1), sz + 0.6), '#E9E1D0', 0, 0.42, G.stone);
   }
   const sh = shulchanGeos();
-  for (const g of sh.gold) VP.gold(place(g, PL.SHULCHAN.x, PL.SHULCHAN.z), G.shulchan, 0.24);
+  sh.gold.forEach((g, i) => VP.gold(place(g, PL.SHULCHAN.x, PL.SHULCHAN.z), i < sh.tableN ? G.shTable : G.shulchan, 0.24));   // (m168)
   const crust = ['#C98E52', '#BF8448', '#CF9660', '#C4894C', '#D29A62', '#BB8046'];
   sh.bread.forEach((g, i) => VP.add(place(g, PL.SHULCHAN.x, PL.SHULCHAN.z), crust[i % 6], 0, 0.8, G.bread));
   for (const g of sh.bez) VP.gold(place(g, PL.SHULCHAN.x, PL.SHULCHAN.z), G.bez, 0.22);
@@ -659,9 +660,9 @@ export function createSanctuary(ctx) {
     const at = (g, x, z) => { g.position.set(x, FLOOR, z); inner.add(g); return g; };
     const onReady = () => applyVessels();
     KL.men = at(kliMesh('menora', { h: TOP - 0.02, fit: [-0.951, 0.951], w: 2 * LAMP_DX[0], span: [-0.753, 0.753], metal: 1, onReady }), PL.MENORAH.x, PL.MENORAH.z);
-    // (the Shulchan stays the game's own: Meshy's table has no rods (קנים) between the loaves and no posts (סניפין) — the old one
-    //  has both, from the source; the swap is ready if a better model comes: ?kelim=shulchan)
-    if (/[?&]kelim=shulchan\b/.test(location.search)) KL.shulchan = at(kliMesh('shulchan', { h: 1.5, fit: [-0.853, 0.05], w: 2.04, d: 1.04, metal: 1, onReady }), PL.SHULCHAN.x, PL.SHULCHAN.z);
+    // rule 67 r1 (Gemini): the Meshy table body (legs, top, frame) with the game's own rods, supports, bread and bezichin on it;
+    // Meshy's corner spikes above the top are cut (clipY), the old supports stand for them
+    KL.shulchan = at(kliMesh('shulchan', { h: 1.5, fit: [-0.853, 0.05], w: 2.04, d: 1.04, metal: 1, clipY: FLOOR + 1.6, onReady }), PL.SHULCHAN.x, PL.SHULCHAN.z);
     KL.altar = at(kliMesh('mizbach-zahav', { h: 2, fit: [-0.951, 0.72], w: 1.08, d: 1.08, metal: 1, onReady }), PL.GOLD_ALTAR.x, PL.GOLD_ALTAR.z);
   }
   const klOn = (k) => !!(KL[k] && KL[k].userData.kli.loaded);
@@ -675,7 +676,7 @@ export function createSanctuary(ctx) {
     const vis = UV.uVis.value;
     for (const k of ['menSE', 'menRE', 'menSN', 'menRN']) vis[G[k]] = 0;
     if (!klOn('men')) vis[G['men' + (S.style === 'straight' ? 'S' : 'R') + (S.axis === 'ew' ? 'E' : 'N')]] = 1;
-    vis[G.shulchan] = klOn('shulchan') ? 0 : 1; vis[G.altar] = klOn('altar') ? 0 : 1;   // (m168)
+    vis[G.shTable] = klOn('shulchan') ? 0 : 1; vis[G.altar] = klOn('altar') ? 0 : 1;   // (m168)
     vis[G.bread] = S.bread === 'empty' ? 0 : 1;
     vis[G.bez] = S.bez ? 1 : 0;
     vis[G.coals] = S.coalsShow > 0.01 ? 1 : 0;
@@ -1147,7 +1148,7 @@ export function createSanctuary(ctx) {
     if (!S.hi) return;
     const P = byId[S.hi], c = P.box.getCenter(new THREE.Vector3()), sz = P.box.getSize(new THREE.Vector3());
     if (P.grp) {
-      const gs = P.grp === 'men' ? ['menSE', 'menRE', 'menSN', 'menRN'] : P.grp === 'shulchan' ? ['shulchan', 'bread', 'bez'] : P.grp === 'altar' ? ['altar', 'coals'] : [P.grp];
+      const gs = P.grp === 'men' ? ['menSE', 'menRE', 'menSN', 'menRN'] : P.grp === 'shulchan' ? ['shulchan', 'shTable', 'bread', 'bez'] : P.grp === 'altar' ? ['altar', 'coals'] : [P.grp];
       for (const k of gs) H_[G[k]] = 1;
       U.uRing.value.set(c.x, c.z, Math.max(sz.x, sz.z) * 0.55 + 0.3, 1);
     } else {

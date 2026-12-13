@@ -76,6 +76,25 @@ function b64ToBuf(url) {
   for (let k = 0; k < n; k++) u[k] = s.charCodeAt(k);
   return u.buffer;
 }
+/** rule 67 r1 (Gemini): a soft warm rim so a figure reads against a bright floor seen from above (the old figures had an outline);
+ *  shared by every clone of the figure, one shader variant */
+function rim(m) {
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0); totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.42; }`);
+  };
+  m.customProgramCacheKey = () => 'dmut-rim';
+}
+/** a soft round shadow under a figure's feet (one texture, one material for all) */
+let BLOB = null;
+export function blobShadow(r) {
+  if (!BLOB) {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31);
+    gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.6, 'rgba(0,0,0,0.28)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    BLOB = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * r, 2 * r).rotateX(-Math.PI / 2), BLOB); m.position.y = 0.04; m.renderOrder = 1; m.name = 'blob'; return m;
+}
 /** the figure's glTF, parsed once (never fetch a data: URL: the artifact frame's CSP refuses it — docs in mikdash-artifact-csp) */
 export function loadDmut(id) {
   const R = DMUT[id], url = globalThis.__DMUT_FILES && globalThis.__DMUT_FILES[id]; if (!R || !url) return Promise.reject(new Error('dmut: no figure ' + id));
@@ -85,7 +104,7 @@ export function loadDmut(id) {
     try {
       LOADER.parse(b64ToBuf(url), '', (g) => {
         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
-        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; } } });
+        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
         const clips = {}; for (const c of g.animations) { pinRoot(c); clips[c.name] = c; }
         if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
         res({ scene: g.scene, clips, h });
@@ -148,6 +167,7 @@ export function createDmut(id, o = {}) {
     const model = SU.clone(g.scene); st.model = model; st.h = g.h; st.clips = g.clips;
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.bones[n.name] = n; });
     root.add(model); st.mixer = new THREE.AnimationMixer(model);
+    if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
     api.setHeight(st.height);
     st.loaded = true; root.visible = o.visible !== false;
     play(o.act || 'idle');
@@ -189,7 +209,7 @@ export function createDmut(id, o = {}) {
     get mixer() { return st.mixer; },
     bone: (name) => st.bones[BONE[name] || name] || null, at, hand: (s) => at(s === 'L' ? 'handL' : 'handR'), head: () => at('head'),
     /** the figure's height in world units (amot); its model is 1.9 Meshy units tall */
-    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h / st.h); return api; },
+    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
     follow(fn) { st.follow = fn; return api; },
     state: () => ({ id, loaded: st.loaded, err: st.err, act: st.act, sp: +st.sp.toFixed(2), h: +st.height.toFixed(2), vis: root.visible, pos: [+root.position.x.toFixed(1), +root.position.y.toFixed(1), +root.position.z.toFixed(1)] }),

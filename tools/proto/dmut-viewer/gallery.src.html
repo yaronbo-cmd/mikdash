@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>דמויות וכלים מ-Meshy</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#e9dcc3;color:#2b2418}
+#wrap{display:flex;height:100%}
+#menu{width:230px;flex:none;overflow-y:auto;background:#f6efe0;border-left:1px solid #cdbb95;padding:8px;box-sizing:border-box}
+#menu .grp{font-weight:700;font-size:14px;margin:10px 4px 4px;color:#6b5a3a}
+#menu button{display:block;width:100%;text-align:right;margin:3px 0;font:inherit;font-size:14px;padding:7px 9px;border-radius:9px;border:0;background:#fff;box-shadow:0 1px 3px #0002;cursor:pointer}
+#menu button.on{background:#1f6f6b;color:#fff}
+#stage{flex:1;position:relative;min-width:0}
+#top{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
+#top h1{margin:0;font-size:16px;background:#fff9;padding:6px 10px;border-radius:10px}
+#views{display:flex;gap:6px;pointer-events:auto}
+#bar{position:absolute;bottom:8px;right:8px;left:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:inherit;font-size:15px;padding:8px 12px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 4px #0003;cursor:pointer}
+button.on{background:#1f6f6b;color:#fff}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;background:#e9dcc3cc}
+#mbtn{display:none}
+#note{font-size:12px;color:#6b5a3a;margin:12px 4px}
+@media (max-width:700px),(max-height:500px){#menu{position:fixed;top:0;bottom:0;right:0;z-index:5;transform:translateX(100%);transition:.2s}body.menuopen #menu{transform:none}#mbtn{display:inline-block}}
+</style></head><body>
+<div id="wrap"><div id="menu"></div>
+<div id="stage"><div id="top"><h1 id="title"></h1><div id="views"><button id="mbtn">☰ רשימה</button><button id="front">חזית</button><button id="back">גב</button></div></div>
+<div id="load">טוען…</div><div id="bar"></div></div></div>
+<script>
+window.LIST=[
+{g:'דמות השחקן',n:1,k:'01-naar-avoda-v2',he:'נער בבגדי עבודה'},
+{g:'דמות השחקן',n:2,k:'02-naara-avoda',he:'נערה בבגדי עבודה'},
+{g:'דמות השחקן',n:3,k:'03-naar-kehuna',he:'נער בבגדי כהונה'},
+{g:'דמות השחקן',n:4,k:'04-naara-chag',he:'נערה בבגדי חג'},
+{g:'פרצופים',n:5,k:'05-naar-zakan-avoda',he:'נער עם זקן, עבודה'},
+{g:'פרצופים',n:6,k:'06-naar-zakan-kehuna',he:'נער עם זקן, כהונה'},
+{g:'שאר הדמויות',n:7,k:'07-kohen-gadol-zahav',he:'כהן גדול, בגדי זהב'},
+{g:'שאר הדמויות',n:8,k:'08-kohen-gadol-lavan',he:'כהן גדול, בגדי לבן'},
+{g:'שאר הדמויות',n:9,k:'09-kohen-memune',he:'הממונה'},
+{g:'שאר הדמויות',n:10,k:'10-kohen-shura',he:'כהן שותף'},
+{g:'שאר הדמויות',n:11,k:'11-levi-meshorer',he:'לוי משורר'},
+{g:'שאר הדמויות',n:12,k:'12-levi-shoer',he:'לוי שוער'},
+{g:'שאר הדמויות',n:13,k:'13-uman-bniya',he:'אומן בנייה'},
+{g:'שאר הדמויות',n:14,k:'14-menahel-avoda',he:'מנהל עבודה'},
+{g:'שאר הדמויות',n:15,k:'15-socher',he:'סוחר'},
+{g:'שאר הדמויות',n:16,k:'16-ole-regel',he:'עולה רגל'},
+{g:'שאר הדמויות',n:17,k:'17-olat-regel',he:'עולת רגל'},
+{g:'כלים (עוד בדרך)',n:23,k:'23-patish',he:'פטיש סתתים'},
+{g:'כלים (עוד בדרך)',n:60,k:'60-kinor',he:'כינור'}
+];
+</script>
+<script>/*BUNDLE*/</script>
+</body></html>

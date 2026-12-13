@@ -41,11 +41,11 @@
 | mikdash-46-kaf.glb | כף | כלי | 6.2MB |
 | mikdash-24-makevet.glb | מקבת | כלי | 6.0MB |
 | mikdash-25-izmel.glb | איזמל | כלי | 5.6MB |
-| mikdash-26-makosh.glb | מכוש | כלי | 8.9MB |
+| mikdash-26-makosh.glb | מכוש (שגוי: יד אדם; הוחלף ב-26-makosh-v2) | כלי | 8.9MB |
 | mikdash-27-masor.glb | מסור | כלי | 7.9MB |
 | mikdash-29-kne-mida.glb | קנה מידה | כלי | 7.6MB |
 | mikdash-30-anach.glb | אנך | כלי | 6.0MB |
-| mikdash-31-chevel-mida.glb | חבל מידה | כלי | 10.3MB |
+| mikdash-31-chevel-mida.glb | חבל מידה (שגוי: יצור ספירלי; הוחלף ב-31-chevel-mida-v2) | כלי | 10.3MB |
 | mikdash-32-manof-yad.glb | מנוף יד | כלי | 5.9MB |
 | mikdash-33-teriz.glb | טריז | כלי | 6.8MB |
 | mikdash-34-sal.glb | סל | כלי | 9.3MB |
@@ -56,8 +56,8 @@
 | mikdash-39-kaf-tayachim.glb | כף טייחים | כלי | 5.5MB |
 | mikdash-40-et.glb | את | כלי | 7.4MB |
 | mikdash-41-megila.glb | מגילה | כלי | 6.1MB |
-| mikdash-42-mizrak.glb | מזרק | כלי | 7.0MB |
-| mikdash-43-machta.glb | מחתה | כלי | 5.9MB |
+| mikdash-42-mizrak.glb | מזרק (שגוי: בפועל את; הוחלף ב-42-mizrak-v2) | כלי | 7.0MB |
+| mikdash-43-machta.glb | מחתה (שגוי: בפועל מזרק הזהב, הועתק ל-42-mizrak-v2; הוחלף ב-43-machta-v2) | כלי | 5.9MB |
 | mikdash-44-mazleg.glb | מזלג | כלי | 6.1MB |
 | mikdash-45-mafteach.glb | מפתח | כלי | 10.7MB |
 | mikdash-67-menora.glb | מנורה | כלי | 9.3MB |
@@ -72,7 +72,7 @@
 | mikdash-76-shofar-nedava.glb | שופר נדבה | כלי | 9.3MB |
 | mikdash-18-keves.glb | כבש | כלי | 8.5MB |
 | mikdash-19-par.glb | פר | כלי | 8.1MB |
-| mikdash-21-tor.glb | תור | כלי | 8.7MB |
+| mikdash-21-tor.glb | תור (שגוי: בפועל עז; הוחלף ב-21-tor-v2) | כלי | 8.7MB |
 | mikdash-21b-ben-yona.glb | בן יונה | כלי | 7.9MB |
 | mikdash-22-shor-masa.glb | שור משא | כלי | 8.9MB |
 | mikdash-08-kohen-gadol-lavan-v3.glb | כהן גדול (בגדי לבן), 3 תנועות חדשות (הוחלף ב-v3b, נשמר כגיבוי) | 11 תנועות | 12.2MB |
@@ -93,3 +93,16 @@
 | mikdash-15-socher-v3.glb | סוחר, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.6MB |
 | mikdash-16-ole-regel-v3.glb | עולה רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.2MB |
 | mikdash-17-olat-regel-v3.glb | עולת רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 11.9MB |
+| mikdash-20-sair.glb | שעיר | כלי | 8.7MB |
+| mikdash-21-tor-v2.glb | תור (יונה), מחליף את 21-tor השגוי | כלי | 8.2MB |
+| mikdash-58-chatzotzra.glb | חצוצרה | כלי | 25.3MB |
+| mikdash-61-nevel.glb | נבל | כלי | 28.3MB |
+| mikdash-62-metziltayim.glb | מצלתיים | כלי | 22.7MB |
+| mikdash-63-chalil.glb | חליל | כלי | 30.0MB |
+| mikdash-64-avuka.glb | אבוקה | כלי | 22.4MB |
+| mikdash-65-lulav.glb | לולב | כלי | 24.5MB |
+| mikdash-66-sal-bikurim.glb | סל ביכורים | כלי | 32.0MB |
+| mikdash-26-makosh-v2.glb | מכוש, מחליף את 26 | כלי | 20.5MB |
+| mikdash-31-chevel-mida-v2.glb | חבל מידה, מחליף את 31 | כלי | 30.9MB |
+| mikdash-43-machta-v2.glb | מחתה, מחליף את 43 | כלי | 28.8MB |
+| mikdash-42-mizrak-v2.glb | מזרק (עותק של 43-machta הישן, שהוא בפועל המזרק) | כלי | 5.9MB |

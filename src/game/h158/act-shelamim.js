@@ -35,7 +35,7 @@ export const SHELAMIM_ACT = {
         // the court seen from high at night: a moon-and-torches light over it while the owner is led (the probe: a black court)
         courtLight = new A.T.PointLight('#E8DCC8', 0, 110, 1.4); courtLight.position.set(-28, FL + 34, 2); A.G.add(courtLight);
         owner = kohenMesh(A, { robe: '#7A8A5A' }); owner.position.set(at0.x + 1.5, FL, at0.z + 1.6); owner.rotation.y = -Math.PI / 2;
-        beast = lambMesh(A); beast.position.set(at0.x, FL, at0.z); beast.rotation.y = Math.PI; if (!C.sheep) beast.scale.set(1.25, 1.2, 1.15);
+        beast = lambMesh(A, { old: true }); beast.position.set(at0.x, FL, at0.z); beast.rotation.y = Math.PI; if (!C.sheep) beast.scale.set(1.25, 1.2, 1.15);
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(at0.x - 1.6, FL, at0.z - 1);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -30, FL + 1.5, -6); screen.visible = false;
         C.court.ways.forEach(() => { const k = kohenMesh(A); k.visible = false; walkers.push(k); });

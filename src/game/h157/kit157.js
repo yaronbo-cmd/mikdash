@@ -56,9 +56,11 @@ export function lambMesh(A, o = {}) {
   g.traverse((q) => { q.castShadow = true; });
   // ── m168 ── the Meshy lamb (faces +z → turned to the old one's +x head), the old one's size; the old meshes stay in the group,
   // hidden once it is parsed (the acts still move their ears and head: nothing shows)
-  if (kelimOn()) {
+  // The acts that check the lamb for a blemish (olah, lishkot, shelamim, barkai) mark it on the OLD lamb's ear and spots, so they
+  // ask for it: lambMesh(A, { old: true }). o.kind 'par' = the Meshy bull (the pilgrim's bull in act-rc-regel).
+  if (kelimOn() && !o.old) {
     const old = g.children.slice();
-    const k = kliMesh('keves', { h: 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
+    const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
     g.add(k);
   }
   A.G.add(g);

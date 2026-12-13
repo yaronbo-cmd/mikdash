@@ -39,7 +39,7 @@ export const BARKAI_ACT = {
         const md = dirOf(BK.MOON); moonM = new T.Mesh(new T.SphereGeometry(22, 16, 10), new T.MeshBasicMaterial({ color: '#F3F0DD' })); moonM.position.set(B.eye[0] + md.x * B.far, 140, B.eye[2] + md.z * B.far); moonM.visible = lv >= 2; A.G.add(moonM);
         const fd = dirOf(BK.FIRE); fireM = new T.Mesh(new T.SphereGeometry(5, 8, 6), new T.MeshBasicMaterial({ color: '#FF9A3A' })); fireM.position.set(B.eye[0] + fd.x * B.far * 0.6, 40, B.eye[2] + fd.z * B.far * 0.6); fireM.visible = lv >= 2; A.G.add(fireM);
         if (lv === 3) for (let i = 0; i < 4; i++) { const c = new T.Mesh(new T.SphereGeometry(90, 10, 6), new T.MeshBasicMaterial({ color: '#3A3A4A', transparent: true, opacity: 0.85 })); c.scale.set(1.6, 0.35, 1); A.G.add(c); clouds.push(c); }
-        D.lambs.forEach((q, i) => { const l = lambMesh(A); l.position.set(TL.x - 4 + i * 4 + (q.pre ? 3 : 0), FL, TL.z + (q.pre ? 4 : 0)); l.rotation.y = -Math.PI / 2; lambs.push(l); });
+        D.lambs.forEach((q, i) => { const l = lambMesh(A, { old: true }); l.position.set(TL.x - 4 + i * 4 + (q.pre ? 3 : 0), FL, TL.z + (q.pre ? 4 : 0)); l.rotation.y = -Math.PI / 2; lambs.push(l); });
         memune = kohenMesh(A); memune.position.set(SH.x - 3, FL, SH.z + 3); memune.visible = false;
         { const l = new A.T.PointLight('#FFD9A0', 45, 18, 1.6); l.position.set(TL.x, FL + 6, TL.z + 2); A.G.add(l); }   // (the probe: the three lambs were shadows; the chamber's lamp over them)
         A.stand = { x: TL.x, z: TL.z };

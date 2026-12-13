@@ -25,7 +25,7 @@ export const MUSAFRC_ACT = stationAct({
   model: (lv, n) => makeMusafRC({ lv, n }),
   place: () => ({ x: PR.foot.x, y: FL + 2, z: PR.foot.z }),
   cam: () => PR.cam,
-  build(A, D, S) { S.bull = lambMesh(A); S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; },
+  build(A, D, S) { S.bull = lambMesh(A, { kind: 'par' }); S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; },
   claim(f, A, D, S) {
     if (D.phase === 'goat') { const r = f.x < A.W / 2 ? D.first('seir') : D.first('par'); A.snd(r === 'ok' ? 'starPop' : 'thud'); if (r === 'wait') A.pop(A.W / 2, 164, 'החטאת קודמת לעולה: השעיר קודם', '#FFC0A0'); return null; }
     if (D.phase === 'assign') {

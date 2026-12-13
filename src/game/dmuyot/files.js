@@ -19,6 +19,16 @@ import F15 from '../../../assets/dmuyot/15-socher.glb';
 import F16 from '../../../assets/dmuyot/16-ole-regel.glb';
 import F17 from '../../../assets/dmuyot/17-olat-regel.glb';
 
+// ── the vessels and animals (dmuyot/kelim.js) ──
+import K0 from '../../../assets/kelim/67-menora.glb';
+import K1 from '../../../assets/kelim/68-shulchan.glb';
+import K2 from '../../../assets/kelim/69-mizbach-zahav.glb';
+import K3 from '../../../assets/kelim/70-kiyor.glb';
+import K4 from '../../../assets/kelim/18-keves.glb';
+import K5 from '../../../assets/kelim/19-par.glb';
+import K6 from '../../../assets/kelim/21b-ben-yona.glb';
+import K7 from '../../../assets/kelim/22-shor-masa.glb';
+
 globalThis.__DMUT_FILES = {
   'naar-avoda': F01,
   'naara-avoda': F02,
@@ -37,4 +47,15 @@ globalThis.__DMUT_FILES = {
   'socher': F15,
   'ole-regel': F16,
   'olat-regel': F17,
+};
+
+globalThis.__KELIM_FILES = {
+  '67-menora': K0,
+  '68-shulchan': K1,
+  '69-mizbach-zahav': K2,
+  '70-kiyor': K3,
+  '18-keves': K4,
+  '19-par': K5,
+  '21b-ben-yona': K6,
+  '22-shor-masa': K7,
 };

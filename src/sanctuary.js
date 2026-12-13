@@ -34,6 +34,7 @@ import * as PL from './places.js';
 import * as TX from './tex.js';
 import { HOUSE_IN, carve } from './temple.js';
 import { rng, clamp, lerp, smooth } from './util.js';
+import { kliMesh, kelimOn, setEnv as kliEnv, setHi as kliHi } from './game/dmuyot/kelim.js';   // ── m168 ──
 
 const TEF = 1 / 6;                    // a tefach, in amot
 const FLOOR = HOUSE_IN.floor;         // 22
@@ -405,7 +406,7 @@ export function createSanctuary(ctx) {
   const controls = ctx.controls || null;
   const stages = () => ctx.stages || null;
   const done = (id) => { const s = stages(); return !s || !s.isDone || s.isDone(id); };
-  const opts = Object.assign({ branchStyle: 'straight', menorahAxis: 'ew' }, ctx.options || {});
+  const opts = Object.assign({ branchStyle: kelimOn() ? 'round' : 'straight', menorahAxis: 'ew' }, ctx.options || {});   // (m168: ירון chose round branches 13.12)
   const root = new THREE.Group(); root.name = 'sanctuary'; scene.add(root);
   const inner = new THREE.Group(); inner.name = 'sanctuary-in'; root.add(inner);          // the Heichal (culled outside)
   const innerK = new THREE.Group(); innerK.name = 'sanctuary-kodesh'; root.add(innerK);   // the Kodesh HaKodashim
@@ -648,10 +649,33 @@ export function createSanctuary(ctx) {
   }
   let FP = flamePositions();
 
+  /* ── m168 ── the Meshy vessels (dmuyot/kelim.js): the Menorah (ירון 13.12: round branches, a hexagonal base, not the Rambam's
+   * drawing), the Shulchan and the golden altar, each fitted to the measures above — the menorah's outer cups onto the outer lamps
+   * (±LAMP_DX[0]) with their rims at TOP, so the flames, the lamp order and every anchor stay where they were; the table's top at
+   * HT 1.5 on 2 × 1 (the bread and the bezichin stay the game's own, on it); the altar's roof (under its horns) at 2, 1 × 1. The
+   * old merged vessels hide only once a model is parsed, and come back with ?kelim=0. Bands measured with tools/p168/hist.mjs. */
+  const KL = {};
+  if (kelimOn()) {
+    const at = (g, x, z) => { g.position.set(x, FLOOR, z); inner.add(g); return g; };
+    const onReady = () => applyVessels();
+    KL.men = at(kliMesh('menora', { h: TOP - 0.02, fit: [-0.951, 0.951], w: 2 * LAMP_DX[0], span: [-0.753, 0.753], metal: 1, onReady }), PL.MENORAH.x, PL.MENORAH.z);
+    // (the Shulchan stays the game's own: Meshy's table has no rods (קנים) between the loaves and no posts (סניפין) — the old one
+    //  has both, from the source; the swap is ready if a better model comes: ?kelim=shulchan)
+    if (/[?&]kelim=shulchan\b/.test(location.search)) KL.shulchan = at(kliMesh('shulchan', { h: 1.5, fit: [-0.853, 0.05], w: 2.04, d: 1.04, metal: 1, onReady }), PL.SHULCHAN.x, PL.SHULCHAN.z);
+    KL.altar = at(kliMesh('mizbach-zahav', { h: 2, fit: [-0.951, 0.72], w: 1.08, d: 1.08, metal: 1, onReady }), PL.GOLD_ALTAR.x, PL.GOLD_ALTAR.z);
+  }
+  const klOn = (k) => !!(KL[k] && KL[k].userData.kli.loaded);
+  function applyKelim() {
+    if (KL.men) KL.men.rotation.y = S.axis === 'ew' ? 0 : -Math.PI / 2;
+    const env = vesselMat.envMap, H_ = UV.uHi.value;
+    for (const [k, gk] of [['men', 'menRE'], ['shulchan', 'shulchan'], ['altar', 'altar']]) if (KL[k]) { kliEnv(KL[k], env); kliHi(KL[k], H_[G[gk]] || H_[G.menSE] * (k === 'men'), time); }
+  }
+  /* ── /m168 ── */
   function applyVessels() {
     const vis = UV.uVis.value;
     for (const k of ['menSE', 'menRE', 'menSN', 'menRN']) vis[G[k]] = 0;
-    vis[G['men' + (S.style === 'straight' ? 'S' : 'R') + (S.axis === 'ew' ? 'E' : 'N')]] = 1;
+    if (!klOn('men')) vis[G['men' + (S.style === 'straight' ? 'S' : 'R') + (S.axis === 'ew' ? 'E' : 'N')]] = 1;
+    vis[G.shulchan] = klOn('shulchan') ? 0 : 1; vis[G.altar] = klOn('altar') ? 0 : 1;   // (m168)
     vis[G.bread] = S.bread === 'empty' ? 0 : 1;
     vis[G.bez] = S.bez ? 1 : 0;
     vis[G.coals] = S.coalsShow > 0.01 ? 1 : 0;
@@ -1231,6 +1255,7 @@ export function createSanctuary(ctx) {
   const lastT = { key: '' };
   function update(dt = 0) {
     time += dt; U.uTime.value = time;
+    if (KL.men || KL.altar) applyKelim();   // (m168)
     // eased states
     const ap = (cur, tgt, rate) => { const d = tgt - cur; return Math.abs(d) < 1e-3 ? tgt : cur + d * Math.min(1, dt * rate); };
     for (let i = 0; i < 7; i++) S.lampShow[i] = ap(S.lampShow[i], S.lamps[i], 3.5);

@@ -4,6 +4,7 @@
  * No randomness. */
 import { BOOK } from '../world/grid.js';
 import { ambientDmut, dmutOn, GOVA } from '../dmuyot/index.js';   // ── m168 ── the kohanim and owners as Meshy figures
+import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168 ── the lamb as the Meshy lamb
 export const SB = BOOK.sB;
 export const FL = SB.floor, TOP = SB.top;
 const WHITE = '#F4F1E8', SKIN = '#D9A877', BELT = '#7A5AA8';
@@ -53,6 +54,13 @@ export function lambMesh(A, o = {}) {
   for (const [x, z] of [[0.6, 0.35], [0.6, -0.35], [-0.6, 0.35], [-0.6, -0.35]]) { const leg = new T.Mesh(new T.CylinderGeometry(0.09, 0.08, 0.7, 5), skin); leg.position.set(x, 0.35, z); g.add(leg); }
   g.userData = { ears, head };
   g.traverse((q) => { q.castShadow = true; });
+  // ── m168 ── the Meshy lamb (faces +z → turned to the old one's +x head), the old one's size; the old meshes stay in the group,
+  // hidden once it is parsed (the acts still move their ears and head: nothing shows)
+  if (kelimOn()) {
+    const old = g.children.slice();
+    const k = kliMesh('keves', { h: 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
+    g.add(k);
+  }
   A.G.add(g);
   return g;
 }

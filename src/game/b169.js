@@ -8,6 +8,6 @@ export function b169On(src) {
   } catch (e) { return true; }
 }
 /** stage 1: how many split blocks may wait at the quarry, and how many hauled stones a region's heap may hold, before the work that
- *  makes them waits (the spec's heap keeps up to 5 long stones: docs/specs/shlav-01-he.md §5 "המלאי") */
-export const B169_QUARRY = 5;
-export const B169_HEAP = 5;
+ *  makes them waits (3, not the spec's 5 long stones in a heap: rule 67, Gemini 13.12 — a stock of 5 loosens the chain's pace; 3 keeps the split, the haul and the wall close together) */
+export const B169_QUARRY = 3;
+export const B169_HEAP = 3;

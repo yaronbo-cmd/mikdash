@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const HE = { 'Walking':'הליכה','Running':'ריצה','Heavy Hammer Swing':'מכת פטיש','Male Bend Over Pick Up':'הרמה מהרצפה','Carry Heavy Object Walk':'נשיאת משא','Push and Walk Forward':'דחיפה','Pull Radish':'משיכה','Climb Stairs':'עלייה במדרגות','Victory Cheer':'שמחה' };
+const HE = { 'Walking':'הליכה','Running':'ריצה','Heavy Hammer Swing':'מכת פטיש','Male Bend Over Pick Up':'הרמה מהרצפה','Carry Heavy Object Walk':'נשיאת משא','Push and Walk Forward':'דחיפה','Pull Radish':'משיכה','Climb Stairs':'עלייה במדרגות','Victory Cheer':'שמחה','Back Carry Shoulder':'נשיאה על הגב','Rope Pull Standing':'משיכת חבל','Walk Up Stairs':'עלייה במדרגות' };
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);

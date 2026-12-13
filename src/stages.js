@@ -4025,6 +4025,8 @@ export function createStages(ctx) {
     mallet: { p: [-0.64, 0.25, -0.05], d: [0, -1, 0.12] }, chisel: { p: [0.62, 0.3, -0.05], d: [0, -1, 0.05] }, plumb: { p: [-0.62, 0.4, 0.0], d: null },
   };
   for (const k in HANG) { const q = HANG[k]; q.q = new THREE.Quaternion(); if (q.d) q.q.setFromUnitVectors(Z_, new THREE.Vector3(q.d[0], q.d[1], q.d[2]).normalize()); q.v = new THREE.Vector3(q.p[0], q.p[1], q.p[2]); }
+  // ── m168 ── (rule 67 r2) the Meshy body is slimmer than the old one: the belt and back hooks come in to it, or a hung tool floats beside him
+  if (globalThis.__HERO_DMUT) for (const k in HANG) { const v = HANG[k].v; v.x *= +(globalThis.__DMUT_HANGX || 0.66); if (v.z < -0.3) v.z *= +(globalThis.__DMUT_HANGZ || 0.78); }
   const TM = { sp: new THREE.Matrix4(), h: new THREE.Matrix4(), g: new THREE.Matrix4(), H: new THREE.Matrix4(), i: new THREE.Matrix4() };
   const TV = { a: new THREE.Vector3(), b: new THREE.Vector3(), s: new THREE.Vector3() }, TQ = { a: new THREE.Quaternion(), b: new THREE.Quaternion() };
   /** the tool bone `id` ('R' right hand · 'L' left) at blend k between the hand and its hook */

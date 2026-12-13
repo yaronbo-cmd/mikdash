@@ -70,3 +70,9 @@
 | mikdash-74-manof-gadol.glb | מנוף גדול | כלי | 11.0MB |
 | mikdash-75-agala.glb | עגלה | כלי | 12.5MB |
 | mikdash-76-shofar-nedava.glb | שופר נדבה | כלי | 9.3MB |
+| mikdash-18-keves.glb | כבש | כלי | 8.5MB |
+| mikdash-19-par.glb | פר | כלי | 8.1MB |
+| mikdash-21-tor.glb | תור | כלי | 8.7MB |
+| mikdash-21b-ben-yona.glb | בן יונה | כלי | 7.9MB |
+| mikdash-22-shor-masa.glb | שור משא | כלי | 8.9MB |
+| mikdash-08-kohen-gadol-lavan-v3.glb | כהן גדול (בגדי לבן), 3 תנועות חדשות | 11 תנועות | 12.2MB |

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const HE = { 'Walking':'הליכה','Running':'ריצה','Heavy Hammer Swing':'מכת פטיש','Male Bend Over Pick Up':'הרמה מהרצפה','Female Bend Over Pick Up Inspect':'הרמה מהרצפה','Push and Walk Forward':'דחיפה','Victory Cheer':'שמחה','Back Carry Shoulder':'נשיאה על הגב','Rope Pull Standing':'משיכת חבל','Walk Up Stairs':'עלייה במדרגות','Rope Pull Lean Back':'משיכת חבל','Kneel Both Knees':'כריעה','Full Prostration':'השתחוויה','Idle':'עמידה' };
 const LIST = window.LIST;
 try { window.createImageBitmap = undefined; } catch (e) {}
@@ -9,6 +10,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9dcc3);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.6;
 scene.add(new THREE.HemisphereLight(0xfff6e5, 0x8a7a60, 2.2));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0xd8c7a3 }));

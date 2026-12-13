@@ -81,7 +81,9 @@ function b64ToBuf(url) {
 function rim(m) {
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0); totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.42; }`);
+      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+        diffuseColor.rgb *= mix(1.0, 0.38, smoothstep(0.55, 0.95, fr));   /* r2: a dark edge, the outline's job without a hull */
+        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18; }`);
   };
   m.customProgramCacheKey = () => 'dmut-rim';
 }
@@ -94,6 +96,21 @@ export function blobShadow(r) {
     BLOB = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
   }
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * r, 2 * r).rotateX(-Math.PI / 2), BLOB); m.position.y = 0.04; m.renderOrder = 1; m.name = 'blob'; return m;
+}
+/** rule 67 r2 (Gemini): a thin dark-brown outline round a figure (an inverted hull: the same skinned mesh, back faces, pushed out
+ *  along the normals by a few hundredths of the model's height) — the old figures had one; it reads on the bright desert floor */
+let OUTM = null;
+export function addOutline(model, w = 0.012) {
+  if (!OUTM) {
+    OUTM = new THREE.MeshBasicMaterial({ color: 0x2a1a0e, side: THREE.BackSide });
+    OUTM.onBeforeCompile = (sh) => { sh.uniforms.uOW = { value: w }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uOW;').replace('#include <skinning_vertex>', '#include <skinning_vertex>\ntransformed += normalize(objectNormal) * uOW;'); };
+    OUTM.customProgramCacheKey = () => 'dmut-outline';
+  }
+  const list = []; model.traverse((n) => { if (n.isSkinnedMesh) list.push(n); });
+  for (const n of list) {
+    const o = new THREE.SkinnedMesh(n.geometry, OUTM); o.name = 'outline'; o.frustumCulled = false; o.castShadow = false;
+    o.bind(n.skeleton, n.bindMatrix); n.parent.add(o); o.position.copy(n.position); o.quaternion.copy(n.quaternion); o.scale.copy(n.scale);
+  }
 }
 /** the figure's glTF, parsed once (never fetch a data: URL: the artifact frame's CSP refuses it — docs in mikdash-artifact-csp) */
 export function loadDmut(id) {
@@ -168,6 +185,7 @@ export function createDmut(id, o = {}) {
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.bones[n.name] = n; });
     root.add(model); st.mixer = new THREE.AnimationMixer(model);
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
+    if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);
     st.loaded = true; root.visible = o.visible !== false;
     play(o.act || 'idle');

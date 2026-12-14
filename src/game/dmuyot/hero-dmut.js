@@ -16,7 +16,7 @@
 import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
-import { loadDmut, BONE } from './index.js';
+import { loadDmut, BONE, sunShadow } from './index.js';
 
 /** the Meshy body's height in the old model's units. The old model is 4.1 tall (world/scale.js HERO_MODEL_H) but its arms are
  *  long (1.15 + palm); a Meshy figure's arms are a quarter of its height, so at 4.1 the swing's top (the tool held high behind
@@ -41,6 +41,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     const model = SU.clone(g.scene); st.model = model; st.B = {};
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.B[n.name] = n; if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; } });
     st.k = OLD_H / g.h; holder.scale.setScalar(st.k); holder.add(model);
+    if (!st.sun) st.sun = sunShadow(holder, () => (holder.visible ? OLD_H * holder.parent.getWorldScale(_v).y : 0), 0.3, () => { const a = st.B[BONE.footL], b = st.B[BONE.footR]; if (!a || !b) return null; a.getWorldPosition(_v3); const y = _v3.y; b.getWorldPosition(_v3); return Math.min(y, _v3.y) - 0.12 * holder.parent.getWorldScale(_v).y; });   // ── m168e ── his own sun shadow
     st.life = addLife(model, want, { look: false });   // ── m168c ── blink + breath (life.js); his head is his own
     // the rest: every bone's quaternion and position in the holder's frame (the model as it was bound)
     holder.updateMatrixWorld(true);

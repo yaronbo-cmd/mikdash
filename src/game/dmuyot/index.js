@@ -109,6 +109,39 @@ export function blobShadow(r) {
   }
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * r, 2 * r).rotateX(-Math.PI / 2), BLOB); m.position.y = 0.04; m.renderOrder = 1; m.name = 'blob'; return m;
 }
+/* ── m168e ── THE SUN'S SHADOW (ירון 14.12 "נראה שאין צל לדמויות"): the world's shadow map is drawn once (renderer.shadowMap
+ * .autoUpdate false: the walls and columns), so a figure that moves casts nothing in it. Each figure gets a soft shadow of its own on
+ * the floor, cast away from the sun (the scene's directional light): long at dawn and dusk, short at noon, faint by the moon, none
+ * with the sun under the horizon. One texture, one material; its place is set just before it is drawn (onBeforeRender). */
+let SUNM = null, SUNL = null;
+const _sp = new THREE.Vector3(), _sd = new THREE.Vector3(), _st = new THREE.Vector3(), _sq = new THREE.Quaternion(), _ss = new THREE.Vector3(), _sy = new THREE.Vector3(0, 1, 0);
+function findSun(scene) { let best = null; scene.traverse((n) => { if (n.isDirectionalLight && (!best || (n.castShadow && !best.castShadow) || n.intensity > best.intensity)) best = n; }); return best; }
+export function sunShadow(anchor, heightFn, widthK = 0.32, feetFn = null) {
+  if (!SUNM) {   // a figure's shadow: darkest at the feet (the canvas top = the end at the feet), fading toward the head, soft sides
+    const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), im = x.createImageData(64, 128);
+    for (let j = 0; j < 128; j++) for (let i = 0; i < 64; i++) { const u = (i + 0.5) / 32 - 1, v = (j + 0.5) / 128, w = Math.max(0, 1 - Math.pow(Math.abs(u) / (0.95 - 0.35 * v), 2.2)), e = Math.min(1, j / 6) * Math.min(1, (128 - j) / 22);
+      im.data[(j * 64 + i) * 4 + 3] = Math.round(255 * w * e * (0.95 - 0.55 * v)); }
+    x.putImageData(im, 0, 0);
+    SUNM = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), color: 0x1a1410, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, opacity: 0.55 });
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), SUNM); m.name = 'sun-shadow'; m.renderOrder = 1;
+  m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; m.frustumCulled = false; m.castShadow = false;
+  m.onBeforeRender = (r, scene) => {
+    if (!SUNL || !SUNL.parent) SUNL = findSun(scene);
+    const H = heightFn(); anchor.getWorldPosition(_sp); if (feetFn) { const fy = feetFn(); if (fy != null) _sp.y = fy; }
+    if (!SUNL || !H) { m.matrixWorld.makeScale(0, 0, 0); return; }
+    SUNL.getWorldPosition(_sd); SUNL.target.getWorldPosition(_st); _sd.sub(_st).normalize();
+    const el = Math.asin(Math.max(-1, Math.min(1, _sd.y)));
+    if (el < 0.04) { m.matrixWorld.makeScale(0, 0, 0); return; }
+    const L = Math.min(2.4, 1 / Math.tan(el)) * H + widthK * H, ax = -_sd.x, az = -_sd.z, hl = Math.hypot(ax, az) || 1;
+    _sq.setFromAxisAngle(_sy, Math.atan2(ax / hl, az / hl));
+    _sp.x += ax / hl * (L / 2 - widthK * H * 0.25); _sp.z += az / hl * (L / 2 - widthK * H * 0.25); _sp.y += 0.03;
+    _ss.set(widthK * H, 1, L); m.matrixWorld.compose(_sp, _sq, _ss);
+    SUNM.opacity = Math.max(0.18, Math.min(0.72, 0.24 * SUNL.intensity));
+  };
+  anchor.add(m); return m;
+}
+
 /** rule 67 r2 (Gemini): a thin dark-brown outline round a figure (an inverted hull: the same skinned mesh, back faces, pushed out
  *  along the normals by a few hundredths of the model's height) — the old figures had one; it reads on the bright desert floor */
 let OUTM = null;
@@ -271,6 +304,7 @@ export function createDmut(id, o = {}) {
     }
     if (R.tint) model.traverse((n) => { if (n.isMesh && n.material && n.material.map) { if (o.vary === false) n.material = n.material.clone(); n.material.map = tintMap(id, R.tint, n.material.map); n.material.needsUpdate = true; } });   // ── m168e ──
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
+    if (o.sun !== false) st.sun = sunShadow(root, () => (root.visible ? st.height * (st.varyH || 1) * root.getWorldScale(_ss).y : 0), R.animal ? 0.55 : 0.3);   // ── m168e ──
     if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);
     st.loaded = true; root.visible = o.visible !== false;

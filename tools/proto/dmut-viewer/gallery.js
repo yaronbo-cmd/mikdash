@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-const HE = { 'Walking':'הליכה','Running':'ריצה','Heavy Hammer Swing':'מכת פטיש','Male Bend Over Pick Up':'הרמה מהרצפה','Female Bend Over Pick Up Inspect':'הרמה מהרצפה','Push and Walk Forward':'דחיפה','Victory Cheer':'שמחה','Back Carry Shoulder':'נשיאה על הגב','Rope Pull Standing':'משיכת חבל','Walk Up Stairs':'עלייה במדרגות','Rope Pull Lean Back':'משיכת חבל','Kneel Both Knees':'כריעה','Full Prostration':'השתחוויה','Idle':'עמידה' };
+const HE = { 'cattle idle':'עמידה','cattle idle01':'עמידה 2','cattle Fwalk':'הליכה','cattle Frun':'ריצה','cattle alert':'דריכות','fawn idle01':'רחרוח', 'Cow-Idle01':'עמידה','Cow-Idle02':'עמידה 2','Cow-Walk':'הליכה','Cow-Run':'ריצה','Cow-Alert':'דריכות','Fawn-Sniff with Head Down':'רחרוח','Cow Idle01':'עמידה','Cow Idle02':'עמידה 2','Cow Walk':'הליכה','Cow Run':'ריצה','Cow Alert':'דריכות','Fawn Sniff with Head Down':'רחרוח', 'Walking':'הליכה','Running':'ריצה','Heavy Hammer Swing':'מכת פטיש','Male Bend Over Pick Up':'הרמה מהרצפה','Female Bend Over Pick Up Inspect':'הרמה מהרצפה','Push and Walk Forward':'דחיפה','Victory Cheer':'שמחה','Back Carry Shoulder':'נשיאה על הגב','Rope Pull Standing':'משיכת חבל','Walk Up Stairs':'עלייה במדרגות','Rope Pull Lean Back':'משיכת חבל','Kneel Both Knees':'כריעה','Full Prostration':'השתחוויה','Idle':'עמידה' };
 const LIST = window.LIST;
 try { window.createImageBitmap = undefined; } catch (e) {}
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -35,7 +35,7 @@ function show(k){
       g.animations.forEach(c => { actions[c.name]=mixer.clipAction(c); const b=document.createElement('button'); b.textContent=HE[c.name.replace(/_/g,' ')]||c.name; b.onclick=()=>play(c.name,b); bar.appendChild(b); });
       spin = g.animations.length===0;
       setView(false);
-      const first = g.animations.find(c=>c.name==='Idle') || g.animations.find(c=>c.name==='Walking') || g.animations[0];
+      const first = g.animations.find(c=>c.name==='Idle') || g.animations.find(c=>c.name==='cattle_idle') || g.animations.find(c=>c.name==='Walking') || g.animations[0];
       if (first) play(first.name, bar.children[g.animations.indexOf(first)]);
       load.style.display='none';
     }, e => { load.textContent='שגיאה: '+e; });

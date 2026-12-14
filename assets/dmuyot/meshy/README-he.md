@@ -27,12 +27,12 @@
 | mikdash-60-kinor.glb | כינור (הוחלף ב-v3) | כלי | 8.6MB |
 | mikdash-28-garzen.glb | גרזן | כלי | 7.3MB |
 | mikdash-59-shofar.glb | שופר (הוחלף ב-v3) | כלי | 6.6MB |
-| mikdash-57-kalpi.glb | קלפי | כלי | 6.2MB |
-| mikdash-56-sakin.glb | סכין | כלי | 6.2MB |
-| mikdash-55-magrefa.glb | מגרפה | כלי | 5.4MB |
+| mikdash-57-kalpi.glb | קלפי (הוחלף, סגנון ריאליסטי 14.12) | כלי | 6.2MB |
+| mikdash-56-sakin.glb | סכין (הוחלף, סגנון ריאליסטי 14.12) | כלי | 6.2MB |
+| mikdash-55-magrefa.glb | מגרפה (הוחלף, סגנון ריאליסטי 14.12) | כלי | 5.4MB |
 | mikdash-54-pesachter.glb | פסכתר (הוחלף ב-v3) | כלי | 8.3MB |
 | mikdash-53-melkachayim.glb | מלקחיים (הוחלף ב-v3) | כלי | 7.2MB |
-| mikdash-52-kad-shemen.glb | כד שמן | כלי | 5.7MB |
+| mikdash-52-kad-shemen.glb | כד שמן (הוחלף, סגנון ריאליסטי 14.12) | כלי | 5.7MB |
 | mikdash-51-sefel.glb | ספל (הוחלף ב-v3) | כלי | 5.7MB |
 | mikdash-50-tzlochit.glb | צלוחית (הוחלף ב-v3) | כלי | 7.9MB |
 | mikdash-49-kuz.glb | כוז (הוחלף ב-v3) | כלי | 6.1MB |
@@ -59,17 +59,17 @@
 | mikdash-42-mizrak.glb | מזרק (שגוי: בפועל את; הוחלף ב-42-mizrak-v2) | כלי | 7.0MB |
 | mikdash-43-machta.glb | מחתה (שגוי: בפועל מזרק הזהב, הועתק ל-42-mizrak-v2; הוחלף ב-43-machta-v2) | כלי | 5.9MB |
 | mikdash-44-mazleg.glb | מזלג (הוחלף ב-v3) | כלי | 6.1MB |
-| mikdash-45-mafteach.glb | מפתח | כלי | 10.7MB |
+| mikdash-45-mafteach.glb | מפתח (הוחלף, סגנון ריאליסטי 14.12) | כלי | 10.7MB |
 | mikdash-67-menora.glb | מנורה (הוחלף ב-v3) | כלי | 9.3MB |
 | mikdash-68-shulchan.glb | שולחן (הוחלף ב-v3) | כלי | 8.4MB |
 | mikdash-69-mizbach-zahav.glb | מזבח הזהב (הוחלף ב-v3) | כלי | 9.0MB |
 | mikdash-70-kiyor.glb | כיור (הוחלף ב-v3) | כלי | 10.4MB |
 | mikdash-71-shulchan-shayish.glb | שולחן השיש (הוחלף ב-v3) | כלי | 8.8MB |
-| mikdash-72-duchan.glb | דוכן | כלי | 6.7MB |
-| mikdash-73-nol.glb | נול | כלי | 11.7MB |
+| mikdash-72-duchan.glb | דוכן (הוחלף, סגנון ריאליסטי 14.12) | כלי | 6.7MB |
+| mikdash-73-nol.glb | נול (הוחלף, סגנון ריאליסטי 14.12) | כלי | 11.7MB |
 | mikdash-74-manof-gadol.glb | מנוף גדול (הוחלף ב-v3) | כלי | 11.0MB |
 | mikdash-75-agala.glb | עגלה (הוחלף ב-v3) | כלי | 12.5MB |
-| mikdash-76-shofar-nedava.glb | שופר נדבה | כלי | 9.3MB |
+| mikdash-76-shofar-nedava.glb | שופר נדבה (הוחלף, סגנון ריאליסטי 14.12) | כלי | 9.3MB |
 | mikdash-18-keves.glb | כבש (הוחלף) | כלי | 8.5MB |
 | mikdash-19-par.glb | פר (הוחלף) | כלי | 8.1MB |
 | mikdash-21-tor.glb | תור (שגוי: בפועל עז; הוחלף ב-21-tor-v2) | כלי | 8.7MB |
@@ -98,10 +98,10 @@
 | mikdash-58-chatzotzra.glb | חצוצרה (הוחלף ב-v3) | כלי | 25.3MB |
 | mikdash-61-nevel.glb | נבל (הוחלף ב-v3) | כלי | 28.3MB |
 | mikdash-62-metziltayim.glb | מצלתיים (הוחלף ב-v3) | כלי | 22.7MB |
-| mikdash-63-chalil.glb | חליל | כלי | 30.0MB |
-| mikdash-64-avuka.glb | אבוקה | כלי | 22.4MB |
-| mikdash-65-lulav.glb | לולב | כלי | 24.5MB |
-| mikdash-66-sal-bikurim.glb | סל ביכורים | כלי | 32.0MB |
+| mikdash-63-chalil.glb | חליל (הוחלף, סגנון ריאליסטי 14.12) | כלי | 30.0MB |
+| mikdash-64-avuka.glb | אבוקה (הוחלף, סגנון ריאליסטי 14.12) | כלי | 22.4MB |
+| mikdash-65-lulav.glb | לולב (הוחלף, סגנון ריאליסטי 14.12) | כלי | 24.5MB |
+| mikdash-66-sal-bikurim.glb | סל ביכורים (הוחלף, סגנון ריאליסטי 14.12) | כלי | 32.0MB |
 | mikdash-26-makosh-v2.glb | מכוש, מחליף את 26 | כלי | 20.5MB |
 | mikdash-31-chevel-mida-v2.glb | חבל מידה, מחליף את 31 | כלי | 30.9MB |
 | mikdash-43-machta-v2.glb | מחתה, מחליף את 43 (הוחלף ב-v3) | כלי | 28.8MB |
@@ -119,8 +119,8 @@
 | mikdash-69-mizbach-zahav-v3.glb | מזבח הזהב, 10K פאות, טקסטורה 2048 | כלי | 11.3MB |
 | mikdash-70-kiyor-v3.glb | כיור, 10K פאות, טקסטורה 2048 | כלי | 16.1MB |
 | mikdash-71-shulchan-shayish-v3.glb | שולחן השיש, 10K פאות, טקסטורה 2048 | כלי | 11.0MB |
-| mikdash-74-manof-galgal-v3.glb | מנוף גלגל, 10K פאות, טקסטורה 2048 | כלי | 16.8MB |
-| mikdash-75-agala-v3.glb | עגלה (עם יצולים ועול), 10K פאות, טקסטורה 2048 | כלי | 15.0MB |
+| mikdash-74-manof-galgal-v3.glb | מנוף גלגל, 10K פאות, טקסטורה 2048 (הוחלף, סגנון ריאליסטי 14.12) | כלי | 16.8MB |
+| mikdash-75-agala-v3.glb | עגלה (עם יצולים ועול), 10K פאות, טקסטורה 2048 (הוחלף, סגנון ריאליסטי 14.12) | כלי | 15.0MB |
 | mikdash-77-chatzuvat-harama-v3.glb | חצובת הרמה (חדש), 10K פאות, טקסטורה 2048 | כלי | 16.3MB |
 | mikdash-78-kanenet-v3.glb | קננת (חדש), 10K פאות, טקסטורה 2048 | כלי | 17.2MB |
 | mikdash-79-mizchelet-avanim-v3.glb | מזחלת אבנים (חדש), 10K פאות, טקסטורה 2048 | כלי | 16.1MB |
@@ -138,10 +138,29 @@
 | mikdash-21-tor-v3.glb | תור, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
 | mikdash-21b-ben-yona-v3.glb | בן יונה, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
 | mikdash-42-mizrak-v3.glb | מזרק, טקסטורה 2048 | כלי | 8.5MB |
-| mikdash-44-mazleg-v3.glb | מזלג, טקסטורה 2048 | כלי | 8.0MB |
+| mikdash-44-mazleg-v3.glb | מזלג, טקסטורה 2048 (הוחלף, סגנון ריאליסטי 14.12) | כלי | 8.0MB |
 | mikdash-47-bazach-v3.glb | בזך, טקסטורה 2048 | כלי | 9.7MB |
 | mikdash-48-teni-v3.glb | טני, טקסטורה 2048 | כלי | 10.6MB |
 | mikdash-49-kuz-v3.glb | כוז, טקסטורה 2048 | כלי | 11.3MB |
 | mikdash-50-tzlochit-v3.glb | צלוחית, טקסטורה 2048 | כלי | 7.7MB |
 | mikdash-51-sefel-v3.glb | ספל, טקסטורה 2048 | כלי | 11.5MB |
 | mikdash-67-menora-v3.glb | מנורה (קנים מעוגלים, בסיס משושה), 30K פאות, טקסטורה 2048 | כלי | 18.6MB |
+| mikdash-44-mazleg-v4.glb | מזלג (שלושה ווים כפופים), ריאליסטי 30K, טקסטורה 2048 | כלי | 14.0MB |
+| mikdash-74-manof-galgal-v4.glb | מנוף גלגל, ריאליסטי 30K, טקסטורה 2048 | כלי | 17.4MB |
+| mikdash-75-agala-v4.glb | עגלה, ריאליסטי 30K, טקסטורה 2048 | כלי | 17.9MB |
+| mikdash-45-mafteach-v3.glb | מפתח, ריאליסטי 30K, טקסטורה 2048 | כלי | 16.8MB |
+| mikdash-52-kad-shemen-v3.glb | כד שמן, ריאליסטי 30K, טקסטורה 2048 | כלי | 13.3MB |
+| mikdash-55-magrefa-v3.glb | מגרפה, ריאליסטי 30K, טקסטורה 2048 | כלי | 14.0MB |
+| mikdash-56-sakin-v3.glb | סכין, ריאליסטי 30K, טקסטורה 2048 | כלי | 12.1MB |
+| mikdash-57-kalpi-v3.glb | קלפי, ריאליסטי 30K, טקסטורה 2048 | כלי | 14.5MB |
+| mikdash-63-chalil-v3.glb | חליל, ריאליסטי 30K, טקסטורה 2048 | כלי | 11.2MB |
+| mikdash-64-avuka-v3.glb | אבוקה, ריאליסטי 30K, טקסטורה 2048 | כלי | 16.9MB |
+| mikdash-65-lulav-v3.glb | לולב, ריאליסטי 30K, טקסטורה 2048 | כלי | 14.9MB |
+| mikdash-66-sal-bikurim-v3.glb | סל ביכורים, ריאליסטי 30K, טקסטורה 2048 | כלי | 20.2MB |
+| mikdash-72-duchan-v3.glb | דוכן, ריאליסטי 30K, טקסטורה 2048 | כלי | 13.9MB |
+| mikdash-73-nol-v3.glb | נול, ריאליסטי 30K, טקסטורה 2048 | כלי | 19.6MB |
+| mikdash-76-shofar-nedava-v3.glb | שופר נדבה, ריאליסטי 30K, טקסטורה 2048 | כלי | 15.4MB |
+| mikdash-80-lechem-hapanim-v1.glb | לחם הפנים (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.9MB |
+| mikdash-81-dfus-lechem-hapanim-v1.glb | דפוס לחם הפנים, זהב (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 11.8MB |
+| mikdash-82-tanur-v1.glb | תנור (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 18.5MB |
+| mikdash-19-par-v4-static.glb | פר שרירי, סטטי (בלי שלד עדיין), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.1MB |

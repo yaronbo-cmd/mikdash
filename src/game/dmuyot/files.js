@@ -21,8 +21,8 @@ import F17 from '../../../assets/dmuyot/17-olat-regel.glb';
 
 // ── the vessels and animals (dmuyot/kelim.js) ──
 import K0 from '../../../assets/kelim/67-menora.glb';
-import K1 from '../../../assets/kelim/68-shulchan.glb';
-import K2 from '../../../assets/kelim/69-mizbach-zahav.glb';
+import K1 from '../../../assets/kelim/68-shulchan-v3.glb';   // ── m168d ── v3 (legs, rings, the four posts; old 68-shulchan.glb kept)
+import K2 from '../../../assets/kelim/69-mizbach-zahav-v3.glb';   // ── m168d ── v3 (horns, crown, rings; old file kept)
 import K3 from '../../../assets/kelim/70-kiyor.glb';
 import K4 from '../../../assets/kelim/18-keves.glb';
 import K5 from '../../../assets/kelim/19-par.glb';

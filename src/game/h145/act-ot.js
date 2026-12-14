@@ -12,6 +12,7 @@
  *    line (the entrance pair), reads, and goes back. Five seconds.
  *  · THE NIGHT (§3.4) at a finished tablet: the rain spreads a dry stain into a longer streak — the rubbing stone, three rubs (a fix, 20);
  *    nothing to fix → "יבש" (40). */
+import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
 import { makeWord, along, BRUSH } from './m-ot.js';
 import { TABLETS, tabletAt, B3 } from './ring.js';
@@ -259,7 +260,7 @@ export const OT_ACT = {
     /* ═════════ 3. the border works: the foreigner (5 s) ═════════ */
     function figure(mat) {
       const g = new T.Group(); const body = new T.Mesh(new T.CylinderGeometry(0.28, 0.42, 1.7, 10), mat); body.position.y = 0.85; g.add(body);
-      const head = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), MT.skin); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); return g;
+      const head = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), MT.skin); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length]); return g;   // ── m168d ── a Meshy person
     }
     function nakhriRun() {
       plane.position.set(...W3P(0, 0.505, 1.0));
@@ -430,3 +431,5 @@ export const OT_ACT = {
     return act;
   },
 };
+const FIG_IDS = ['ole-regel', 'naar-zakan-avoda', 'olat-regel', 'uman-bniya'];   // ── m168d ──
+let FN = 0;

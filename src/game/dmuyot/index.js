@@ -285,6 +285,7 @@ function ambLoop(t) {
     F.play(want, want === 'walk' ? { speed: Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
     F.update(dt);
   }
+  rehide();   // ── m168d ──
   if (AMB.size) requestAnimationFrame(ambLoop); else { ambOn = false; ambT = 0; }
 }
 /** a Meshy person inside `group` (feet at the group's origin, facing its +z), `height` in the group's units */
@@ -297,3 +298,34 @@ export function ambientDmut(group, id, height) {
   return F;
 }
 export function ambientState() { return { n: AMB.size, loaded: [...AMB].filter((e) => e.F.loaded).length }; }
+
+/* ── m168d ── SWAP an old prop-figure (a group of cylinders and spheres built by an act) for a Meshy person, in place: the Meshy one
+ * stands where the old one stood (its feet at the old one's lowest point, its height the old one's height, unless given), turned to the
+ * old one's front ('+z' default, '+x', '-x', '-z'); every old mesh is hidden (and kept hidden: an act that re-shows a part is undone each
+ * frame), except `keep` — small things that tell something (a bracelet's colour), moved onto the Meshy hand when `hand` is given.
+ * The act may still move/turn the group: the figure walks when it moves, `group.userData.dmutAct` plays an act. ?dmut=0: nothing. */
+const FACE = { '+z': 0, '+x': Math.PI / 2, '-x': -Math.PI / 2, '-z': Math.PI };
+export function swapDmut(group, id, o = {}) {
+  if (!dmutOn() || !group || group.userData.dmut) return null;
+  const old = []; group.traverse((n) => { if (n.isMesh) old.push(n); });
+  group.updateWorldMatrix(true, true);
+  const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), box = new THREE.Box3(), v = new THREE.Vector3();
+  for (const m of old) { const p = m.geometry && m.geometry.attributes.position; if (!p) continue; m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox;
+    for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) box.expandByPoint(v.set(x, y, z).applyMatrix4(m.matrixWorld).applyMatrix4(inv)); }
+  const H = o.height || (box.isEmpty() ? GOVA.kit : Math.max(0.5, box.max.y - box.min.y));
+  let F;
+  try { F = ambientDmut(group, id, H); } catch (e) { return null; }
+  F.root.rotation.y = FACE[o.face || '+z'] || 0; F.root.position.y = o.y != null ? o.y : box.isEmpty() ? 0 : box.min.y;
+  const keep = new Set(o.keep || []);
+  const hide = old.filter((m) => !keep.has(m));
+  for (const m of hide) m.visible = false;
+  E_HIDE.set(F, hide);
+  if (o.hand) F.ready.then(() => { for (const [obj, side] of o.hand) { const b = F.bone(side === 'L' ? 'handL' : 'handR'); if (!b || !obj) continue; const s = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(s); const gs = new THREE.Vector3(); obj.getWorldScale(gs); b.add(obj); obj.position.set(0, 0.04 / Math.max(1e-3, s.y), 0); obj.rotation.set(Math.PI / 2, 0, 0); obj.scale.multiplyScalar(gs.y / Math.max(1e-3, s.y)); obj.visible = true; } });
+  // a dark place (a cell lit only by its openings): the old figure's robe glowed (emissive); the Meshy one gets its own colour as glow
+  if (o.glow) F.ready.then(() => F.model.traverse((n) => { if (n.isMesh && n.material && n.material.map) { n.material.emissiveMap = n.material.map; n.material.emissive = new THREE.Color(o.glow, o.glow, o.glow); n.material.needsUpdate = true; } }));
+  group.userData.dmut = id; group.userData.dmutF = F;
+  return F;
+}
+const E_HIDE = new Map();
+/** (called by the ambient loop) an act that shows a hidden old part again is undone */
+function rehide() { for (const [F, list] of E_HIDE) { if (!F.root.parent) { E_HIDE.delete(F); continue; } for (const m of list) if (m.visible) m.visible = false; } }

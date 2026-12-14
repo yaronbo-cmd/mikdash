@@ -96,6 +96,8 @@ export function kohenClimber(X) {
     }
   };
   g.userData.arms = { R: aR, L: aL };
+  // ── m168d ── NOT swapped yet: the player drags each hand up the chain, so the hands are the game; a Meshy kohen here needs his arms
+  // reaching those hands (the arm IK of hero-dmut.js) — next step
   return g;
 }
 /** a rope as a tube along a sagging curve (rebuilt only when it changes) */

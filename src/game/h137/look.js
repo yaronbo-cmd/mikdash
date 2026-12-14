@@ -1,3 +1,4 @@
+import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 /* ── build 137 ── h137/look.js — what the things of stage 14 look like (spec docs/specs/shlav-14-he.md v3, "המראה"): white stone in
  * section, dim light in the cells, the light strips of the openings passed; warm wood, black charcoal and curled chips in the yard;
  * the red bole, the leaf, the gold that goes from matte to deep and mirrors. The hands: right gold, left sky blue (as in stage 13).
@@ -67,6 +68,8 @@ export function kohenWalker(X) {
   for (const o of [body, head]) o.castShadow = true;
   g.userData.walk = (ph, sp) => { const a = Math.sin(ph) * 0.55 * Math.min(1, sp); lL.rotation.z = a; lR.rotation.z = -a; aR.rotation.z = a * 0.7; aL.rotation.z = -a * 0.7; };
   g.userData.arms = { R: aR, L: aL };
+  // ── m168d ── ירון 14.12: a Meshy kohen walks here; his bracelets (which hand is which) move onto the Meshy hands
+  swapDmut(g, 'naar-kehuna', { glow: 0.55, face: '+x', keep: [aR.children[1], aL.children[1]], hand: [[aR.children[1], 'R'], [aL.children[1], 'L']] });
   return g;
 }
 const TEX = {};

@@ -19,6 +19,7 @@
  *  · THE EVENTS (§3.4) at a place just built: the night (the weakest layer creaks in the wind; tap it) and the overseer (he looks along
  *    the line: straight, a nod; else the worst beam aimed again).
  * The world as built is h145/world3.js; while a place is worked here its standing pieces are hidden and the act draws its own. */
+import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
 import * as SR from './m-sorag.js';
 import { RUNS3, CORNERS, TARGETS, layPlace, layCorner, cornerAxes, meetStep, closingStep, runOf, OUT, SIDE_OF, B3, PLACES, CORNER_IDS, TABLET_IDS, tabletAt } from './ring.js';
@@ -593,7 +594,7 @@ export const GVUL_ACT = {
     }
     function figure() {
       const g = new T.Group(); const body = new T.Mesh(new T.CylinderGeometry(0.28, 0.42, 1.7, 10), MT.robe); body.position.y = 0.85; g.add(body);
-      const head = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), MT.skin); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); return g;
+      const head = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), MT.skin); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length]); return g;   // ── m168d ── a Meshy person
     }
 
     /* ═════════ the end of the act ═════════ */
@@ -729,3 +730,5 @@ export const GVUL_ACT = {
   },
 };
 void TABLET_IDS; void tabletAt; void runOf; void mastsOf;
+const FIG_IDS = ['ole-regel', 'naar-zakan-avoda', 'olat-regel', 'uman-bniya'];   // ── m168d ──
+let FN = 0;

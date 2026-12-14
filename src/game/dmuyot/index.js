@@ -186,11 +186,22 @@ export function createDmut(id, o = {}) {
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.bones[n.name] = n; });
     root.add(model); st.mixer = new THREE.AnimationMixer(model);
     st.life = addLife(model, id, { look: o.look });   // ── m168c ── blink, breath, look (life.js)
+    // ── m168d ── ירון 14.12 "גיוון": no two copies of a figure alike — a slightly different height (±5 %), a warmer or cooler,
+    // lighter or darker cast over the whole texture (±7 %), and each starts its loop at its own moment (not a row moving as one)
+    if (o.vary !== false) {
+      const r1 = Math.random(), r2 = Math.random(), r3 = Math.random();
+      st.varyH = 0.95 + 0.1 * r1;
+      const k = 0.93 + 0.14 * r2, warm = (r3 - 0.5) * 0.08;
+      const done = new Set();
+      model.traverse((n) => { if (!n.isMesh || !n.material || Array.isArray(n.material)) return;
+        if (!st.life) { if (!done.has(n.material)) { const m = n.material.clone(); done.add(m); n.material = m; } }
+        if (!n.material.userData.varied) { n.material.color.multiply(new THREE.Color(k * (1 + warm), k, k * (1 - warm))); n.material.userData.varied = true; } });
+    }
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
     if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);
     st.loaded = true; root.visible = o.visible !== false;
-    play(o.act || 'idle');
+    play(o.act || 'idle', { at: Math.random() });   // ── m168d ── (its own moment in the loop)
     return true;
   }).catch((e) => { st.err = String(e && (e.message || e)); return false; });
   function play(act, opt = {}) {
@@ -231,7 +242,7 @@ export function createDmut(id, o = {}) {
     get mixer() { return st.mixer; },
     bone: (name) => st.bones[BONE[name] || name] || null, at, hand: (s) => at(s === 'L' ? 'handL' : 'handR'), head: () => at('head'),
     /** the figure's height in world units (amot); its model is 1.9 Meshy units tall */
-    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
+    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h * (st.varyH || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
     follow(fn) { st.follow = fn; return api; },
     state: () => ({ life: st.life ? st.life.state() : null, id, loaded: st.loaded, err: st.err, act: st.act, sp: +st.sp.toFixed(2), h: +st.height.toFixed(2), vis: root.visible, pos: [+root.position.x.toFixed(1), +root.position.y.toFixed(1), +root.position.z.toFixed(1)] }),

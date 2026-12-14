@@ -1,6 +1,8 @@
 /* ── build 157 ── h157/world157.js — what the shift leaves in the world (§1.1 "links between the stations are physical"): the ash the
  * child set east of the kevesh, the pyre he built on the altar's east (the card's parts burn on it), the altar's fire, the moon's night.
  * Drawn from the shift's save (M.link(), M.shift().res) on every sync; a new shift starts clean. Not an act: its own group in the props. */
+import { ambientDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { dmutOn, GOVA } from '../dmuyot/gova.js';   // ── m168d ──
 import { SB, TOP, FL } from './kit157.js';
 import { MAR } from './m-maaracha.js';
 
@@ -49,8 +51,16 @@ export function helperKohen(T) {
   const head = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), mat(T, '#D9A877')); head.position.y = 2.45; g.add(head);
   const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
   const light = new T.PointLight('#FFB35C', 30, 14, 1.6); light.position.y = 2.6; g.add(light);
+  // ── m168d ── ירון 14.12: no old figure left — a Meshy kohen (each one another face, in turn) stands in the group; this helper
+  // faces +x (callers turn it by atan2(dx, dz) − π/2), so the Meshy one (facing +z) is turned a quarter; the old parts stay, hidden
+  if (dmutOn()) {
+    try { const F = ambientDmut(g, HELPER_IDS[(HN++) % HELPER_IDS.length], GOVA.kit); F.root.rotation.y = Math.PI / 2; g.userData.dmut = F.id; body.visible = head.visible = tur.visible = false; } catch (e) { /* the old figure */ }
+  }
+  // ── /m168d ──
   return g;
 }
+const HELPER_IDS = ['kohen-shura', 'naar-zakan-kehuna', 'naar-kehuna'];   // ── m168d ──
+let HN = 0;
 const lerpPath = (pts, u) => { const n = pts.length - 1, f = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(f), t = f - i, a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
 export async function helperLive(X, M, h, wait) {
   const g0 = initWorld(X), T = X.THREE, g = new T.Group(); g.name = 'h157-helper'; g0.add(g);

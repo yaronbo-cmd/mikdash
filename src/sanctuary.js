@@ -659,7 +659,7 @@ export function createSanctuary(ctx) {
   if (kelimOn()) {
     const at = (g, x, z) => { g.position.set(x, FLOOR, z); inner.add(g); return g; };
     const onReady = () => applyVessels();
-    KL.men = at(kliMesh('menora', { h: TOP - 0.02, fit: [-0.951, 0.951], w: 2 * LAMP_DX[0], span: [-0.753, 0.753], metal: 1, onReady }), PL.MENORAH.x, PL.MENORAH.z);
+    KL.men = at(kliMesh('menora', { h: TOP - 0.02, fit: [-0.951, 0.951], w: 2 * LAMP_DX[0], span: [-0.716, 0.716], metal: 1, onReady }), PL.MENORAH.x, PL.MENORAH.z);   // ── m168d ── v3: its outer cups' centres
     // rule 67 r1 (Gemini): the Meshy table body (legs, top, frame) with the game's own rods, supports, bread and bezichin on it;
     // Meshy's corner spikes above the top are cut (clipY), the old supports stand for them
     KL.shulchan = at(kliMesh('shulchan', { h: 1.5, fit: [-0.951, -0.2], w: 2.04, d: 1.04, metal: 1, onReady }), PL.SHULCHAN.x, PL.SHULCHAN.z);   // ── m168d ── v3: its table top at −0.2 of the model (legs below, the four posts above: Menachot 11:6)

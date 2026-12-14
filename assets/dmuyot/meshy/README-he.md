@@ -70,11 +70,11 @@
 | mikdash-74-manof-gadol.glb | מנוף גדול (הוחלף ב-v3) | כלי | 11.0MB |
 | mikdash-75-agala.glb | עגלה (הוחלף ב-v3) | כלי | 12.5MB |
 | mikdash-76-shofar-nedava.glb | שופר נדבה | כלי | 9.3MB |
-| mikdash-18-keves.glb | כבש | כלי | 8.5MB |
-| mikdash-19-par.glb | פר | כלי | 8.1MB |
+| mikdash-18-keves.glb | כבש (הוחלף) | כלי | 8.5MB |
+| mikdash-19-par.glb | פר (הוחלף) | כלי | 8.1MB |
 | mikdash-21-tor.glb | תור (שגוי: בפועל עז; הוחלף ב-21-tor-v2) | כלי | 8.7MB |
-| mikdash-21b-ben-yona.glb | בן יונה | כלי | 7.9MB |
-| mikdash-22-shor-masa.glb | שור משא | כלי | 8.9MB |
+| mikdash-21b-ben-yona.glb | בן יונה (הוחלף) | כלי | 7.9MB |
+| mikdash-22-shor-masa.glb | שור משא (הוחלף) | כלי | 8.9MB |
 | mikdash-08-kohen-gadol-lavan-v3.glb | כהן גדול (בגדי לבן), 3 תנועות חדשות (הוחלף ב-v3b, נשמר כגיבוי) | 11 תנועות | 12.2MB |
 | mikdash-08-kohen-gadol-lavan-v3b.glb | כהן גדול (בגדי לבן), 12 תנועות כולל Idle; מחליף את v3 | 12 תנועות | 12.5MB |
 | mikdash-01-naar-avoda-v3.glb | נער בבגדי עבודה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.9MB |
@@ -83,17 +83,17 @@
 | mikdash-04-naara-chag-v3.glb | נערה בבגדי חג, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 12.1MB |
 | mikdash-05-naar-zakan-avoda-v3.glb | נער עם זקן, בגדי עבודה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.6MB |
 | mikdash-06-naar-zakan-kehuna-v3.glb | נער עם זקן, בגדי כהונה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.5MB |
-| mikdash-07-kohen-gadol-zahav-v3.glb | כהן גדול (בגדי זהב), 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 16.7MB |
-| mikdash-09-kohen-memune-v3.glb | כהן ממונה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.5MB |
+| mikdash-07-kohen-gadol-zahav-v3.glb | כהן גדול (בגדי זהב), 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 16.7MB |
+| mikdash-09-kohen-memune-v3.glb | כהן ממונה, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.5MB |
 | mikdash-10-kohen-shura-v3.glb | כהן מן השורה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 15.4MB |
-| mikdash-11-levi-meshorer-v3.glb | לוי משורר, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.5MB |
-| mikdash-12-levi-shoer-v3.glb | לוי שוער, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 12.3MB |
-| mikdash-13-uman-bniya-v3.glb | אומן בנייה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.4MB |
-| mikdash-14-menahel-avoda-v3.glb | מנהל עבודה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.1MB |
-| mikdash-15-socher-v3.glb | סוחר, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.6MB |
+| mikdash-11-levi-meshorer-v3.glb | לוי משורר, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.5MB |
+| mikdash-12-levi-shoer-v3.glb | לוי שוער, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 12.3MB |
+| mikdash-13-uman-bniya-v3.glb | אומן בנייה, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.4MB |
+| mikdash-14-menahel-avoda-v3.glb | מנהל עבודה, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.1MB |
+| mikdash-15-socher-v3.glb | סוחר, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.6MB |
 | mikdash-16-ole-regel-v3.glb | עולה רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.2MB |
 | mikdash-17-olat-regel-v3.glb | עולת רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 11.9MB |
-| mikdash-20-sair.glb | שעיר | כלי | 8.7MB |
+| mikdash-20-sair.glb | שעיר (הוחלף) | כלי | 8.7MB |
 | mikdash-21-tor-v2.glb | תור (יונה), מחליף את 21-tor השגוי | כלי | 8.2MB |
 | mikdash-58-chatzotzra.glb | חצוצרה (הוחלף ב-v3) | כלי | 25.3MB |
 | mikdash-61-nevel.glb | נבל (הוחלף ב-v3) | כלי | 28.3MB |
@@ -124,3 +124,16 @@
 | mikdash-77-chatzuvat-harama-v3.glb | חצובת הרמה (חדש), 10K פאות, טקסטורה 2048 | כלי | 16.3MB |
 | mikdash-78-kanenet-v3.glb | קננת (חדש), 10K פאות, טקסטורה 2048 | כלי | 17.2MB |
 | mikdash-79-mizchelet-avanim-v3.glb | מזחלת אבנים (חדש), 10K פאות, טקסטורה 2048 | כלי | 16.1MB |
+| mikdash-07-kohen-gadol-zahav-v5.glb | כהן גדול (בגדי זהב), מדויק: חושן 12 אבנים, שרשרות, פתיל תכלת, מצנפת וציץ | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 20.3MB |
+| mikdash-09-kohen-memune-v4.glb | כהן ממונה, פנים חדשות | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 16.0MB |
+| mikdash-11-levi-meshorer-v4.glb | לוי משורר, פנים חדשות | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 16.3MB |
+| mikdash-12-levi-shoer-v4.glb | לוי שוער, כיפה לבנה | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 16.9MB |
+| mikdash-13-uman-bniya-v4.glb | אומן בנייה, פנים חדשות | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 18.4MB |
+| mikdash-14-menahel-avoda-v4.glb | מנהל עבודה, פנים חדשות | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 17.9MB |
+| mikdash-15-socher-v4.glb | סוחר, מצנפת בד | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 17.9MB |
+| mikdash-18-keves-v3.glb | איל, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 17.9MB |
+| mikdash-19-par-v3.glb | פר, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 13.0MB |
+| mikdash-20-sair-v3.glb | שעיר, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 18.6MB |
+| mikdash-22-shor-masa-v3.glb | שור משא, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 15.1MB |
+| mikdash-21-tor-v3.glb | תור, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
+| mikdash-21b-ben-yona-v3.glb | בן יונה, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |

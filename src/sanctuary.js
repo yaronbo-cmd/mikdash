@@ -162,7 +162,7 @@ function menorahGeos(style) {
  * bezichin of levona on the stacks (the Sages in Menachot 11:5; Abba Shaul: in the space between them). The supports
  * stand on the floor beside the table (illustration of how they held the rods). */
 function shulchanGeos() {
-  const gold = [], bread = [], bez = [], lev = [];
+  const gold = [], bread = [], bez = [], lev = [], loaves = [];   // (m168f: loaves = where each loaf lies, for the Meshy loaf)
   const L = 2, W = 1, HT = 1.5, top = 0.07;
   // top, crown ("זר זהב סביב"), frame a handbreadth ("מסגרת טפח"), four legs, four rings
   gold.push(boxG(-L / 2, HT - top, -W / 2, L / 2, HT, W / 2));
@@ -186,7 +186,7 @@ function shulchanGeos() {
     for (let k = 0; k < 6; k++) {
       const y = y0 + k * pitch, x0 = cx - lw / 2 + 0.01, x1 = cx + lw / 2 - 0.01;
       // a baked loaf, soft-edged, shaped like an open box across the table ("כמין תיבה פרוצה", Menachot 94b)
-      bread.push(loafGeo(W - 0.04, horn, th + 0.02, x1 - x0).translate(cx, y, 0));
+      bread.push(loafGeo(W - 0.04, horn, th + 0.02, x1 - x0).translate(cx, y, 0)); loaves.push({ cx, y, len: x1 - x0, w: W - 0.04, h: horn + th + 0.02 });
       // rods over this loaf (three; two over the fifth; none over the sixth)
       const n = k < 4 ? 3 : k === 4 ? 2 : 0;
       for (let r = 0; r < n; r++) {
@@ -207,7 +207,7 @@ function shulchanGeos() {
     bez.push(new THREE.CylinderGeometry(0.012, 0.016, 0.16, 6).rotateZ(Math.PI / 2).translate(cx + 0.18, by + 0.05, 0));
     lev.push(new THREE.SphereGeometry(0.095, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.55, 1).translate(cx, by + 0.045, 0));
   }
-  return { gold, bread, bez, lev, height: y0 + 6 * pitch, tableN };
+  return { gold, bread, bez, lev, loaves, height: y0 + 6 * pitch, tableN };
 }
 
 // the cross-section of a loaf (a U with rounded corners) extruded along the table's length
@@ -665,6 +665,9 @@ export function createSanctuary(ctx) {
     // rule 67 r1 (Gemini): the Meshy table body (legs, top, frame) with the game's own rods, supports, bread and bezichin on it;
     // Meshy's corner spikes above the top are cut (clipY), the old supports stand for them
     KL.shulchan = at(kliMesh('shulchan', { h: 1.5, fit: [-0.951, -0.2], w: 2.04, d: 1.04, metal: 1, onReady }), PL.SHULCHAN.x, PL.SHULCHAN.z);   // ── m168d ── v3: its table top at −0.2 of the model (legs below, the four posts above: Menachot 11:6)
+    // ── m168f ── the twelve loaves from the Meshy loaf (80-lechem-hapanim: the open box, its four horns — Menachot 94b; ירון 14.12),
+    // each in the place and size of the game's loaf (its walls across the table, z); the game's rods, supports and bezichin stay
+    KL.loaves = sh.loaves.map((L0) => { const g = at(kliMesh('lechem', { h: L0.h + 0.03, w: L0.w, d: L0.len, yaw: Math.PI / 2, rough: 0.9, onReady }), PL.SHULCHAN.x + L0.cx, PL.SHULCHAN.z); g.position.y += L0.y; return g; });
     KL.altar = at(kliMesh('mizbach-zahav', { h: 2, fit: [-0.951, 0.77], w: 1.08, d: 1.08, metal: 1, onReady }), PL.GOLD_ALTAR.x, PL.GOLD_ALTAR.z);   // ── m168d ── v3: top surface at 0.77 (horns above)
   }
   const klOn = (k) => !!(KL[k] && KL[k].userData.kli.loaded);
@@ -679,7 +682,9 @@ export function createSanctuary(ctx) {
     for (const k of ['menSE', 'menRE', 'menSN', 'menRN']) vis[G[k]] = 0;
     if (!klOn('men')) vis[G['men' + (S.style === 'straight' ? 'S' : 'R') + (S.axis === 'ew' ? 'E' : 'N')]] = 1;
     vis[G.shTable] = klOn('shulchan') ? 0 : 1; vis[G.altar] = klOn('altar') ? 0 : 1;   // (m168)
-    vis[G.bread] = S.bread === 'empty' ? 0 : 1;
+    const lv = KL.loaves && KL.loaves.every((g) => g.userData.kli.loaded);   // ── m168f ──
+    vis[G.bread] = S.bread === 'empty' || lv ? 0 : 1;
+    if (KL.loaves) for (const g of KL.loaves) g.visible = S.bread !== 'empty';
     vis[G.bez] = S.bez ? 1 : 0;
     vis[G.coals] = S.coalsShow > 0.01 ? 1 : 0;
     UV.uEm.value[G.coals] = 2.8 * S.coalsShow;

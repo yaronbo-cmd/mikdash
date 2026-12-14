@@ -17,6 +17,7 @@ import { dmutOn } from './gova.js';
 export const KELIM = Object.freeze({
   menora: '67-menora', shulchan: '68-shulchan', 'mizbach-zahav': '69-mizbach-zahav', kiyor: '70-kiyor',
   keves: '18-keves', par: '19-par', 'ben-yona': '21b-ben-yona', 'shor-masa': '22-shor-masa',
+  lechem: '80-lechem-hapanim',   // ── m168f ──
 });
 
 export function kelimOn() {

@@ -18,6 +18,12 @@ import F14 from '../../../assets/dmuyot/14-menahel-avoda-v4.glb';   // ── m1
 import F15 from '../../../assets/dmuyot/15-socher-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F16 from '../../../assets/dmuyot/16-ole-regel.glb';
 import F17 from '../../../assets/dmuyot/17-olat-regel.glb';
+// ── m168f ── five variety figures (14.12 evening, Meshy creation thread: realistic, head coverings, 12 clips each)
+import F83 from '../../../assets/dmuyot/83-ole-regel-kehe-v1.glb';
+import F84 from '../../../assets/dmuyot/84-ole-regel-zaken-v1.glb';
+import F85 from '../../../assets/dmuyot/85-isha-ola-regel-v1.glb';
+import F86 from '../../../assets/dmuyot/86-yeled-v1.glb';
+import F87 from '../../../assets/dmuyot/87-banai-chason-v1.glb';
 
 // ── the vessels and animals (dmuyot/kelim.js) ──
 import K0 from '../../../assets/kelim/67-menora-v3.glb';   // ── m168d ── v3 (30K faces at the source; rounded branches, hexagonal base — ירון's choice; old file kept)
@@ -28,9 +34,10 @@ import K4 from '../../../assets/kelim/18-keves.glb';
 import K5 from '../../../assets/kelim/19-par.glb';
 import K6 from '../../../assets/kelim/21b-ben-yona.glb';
 import K7 from '../../../assets/kelim/22-shor-masa.glb';
+import K80 from '../../../assets/kelim/80-lechem-hapanim-v1.glb';   // ── m168f ── the showbread loaf (Menachot 94b: an open box, four horns)
 
 import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
-import A19 from '../../../assets/dmuyot/chayot/19-par-v3.glb';
+import A19 from '../../../assets/dmuyot/chayot/19-par-v4.glb';   // ── m168f ── v4: the heavy, muscular bull (ירון: v3 "נראה יותר כמו סוס"; 19-par-v3.glb kept)
 import A20 from '../../../assets/dmuyot/chayot/20-sair-v3.glb';
 import A22 from '../../../assets/dmuyot/chayot/22-shor-masa-v3.glb';
 import A21 from '../../../assets/dmuyot/chayot/21-tor-v3.glb';   // ── m168e ── the turtledove and the rock pigeon (a Smart Rig, no clips: tziporim.js moves them)
@@ -54,6 +61,7 @@ globalThis.__DMUT_FILES = {
   'socher': F15,
   'ole-regel': F16,
   'olat-regel': F17,
+  'ole-regel-kehe': F83, 'ole-regel-zaken': F84, 'isha-ola-regel': F85, yeled: F86, 'banai-chason': F87,   // ── m168f ──
 };
 
 globalThis.__KELIM_FILES = {
@@ -65,4 +73,5 @@ globalThis.__KELIM_FILES = {
   '19-par': K5,
   '21b-ben-yona': K6,
   '22-shor-masa': K7,
+  '80-lechem-hapanim': K80,
 };

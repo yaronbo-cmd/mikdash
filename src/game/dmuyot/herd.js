@@ -13,7 +13,7 @@ const GOATS = ['sair', 'sair', 'sair-lavan', 'sair-chum', 'sair-menumar', 'sair'
 /** the old kind → the Meshy figure (its height = the old shape's height × its scale; h only when the old one has none) */
 const MAP = {
   lamb: { id: 'keves', h: 0.95 }, ram: { id: 'keves', h: 1.12 }, goat: { id: GOATS, h: 1.05 },
-  bull: { id: 'shor-masa', h: 1.75 }, calf: { id: 'shor-masa', h: 1.15 },
+  bull: { id: ['par', 'par', 'shor-masa'], h: 1.75 }, calf: { id: 'shor-masa', h: 1.15 },
   dove: { id: ['ben-yona', 'ben-yona', 'yona-lavan'], h: 0.42, bird: true }, turtledove: { id: 'tor', h: 0.38, bird: true },
 };
 export function herdOn() {

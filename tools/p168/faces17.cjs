@@ -1,7 +1,7 @@
 // p168 faces17: every Meshy figure made here (createDmut), its face close, eyes open (0) and shut (1)
 module.exports = async ({ pg, log, wait, unmodal }) => {
   for (let i = 0; i < 16; i++) { await unmodal(); await wait(500); }
-  const ids = await pg.evaluate(async () => { const D = globalThis.__DMUT, T = window.__T, ids = Object.keys(D.DMUT); globalThis.__F17 = [];
+  const ids = await pg.evaluate(async () => { const D = globalThis.__DMUT, T = window.__T, ids = Object.keys(D.DMUT).filter((k) => !D.DMUT[k].animal && (!globalThis.__ONLY || globalThis.__ONLY.includes(k))); globalThis.__F17 = [];
     const hp = new (T.camera.position.constructor)(); globalThis.__HERO_DMUT.holder.getWorldPosition(hp);
     ids.forEach((id, i) => { const F = D.createDmut(id, { scene: T.scene, height: 3.9 }); F.root.position.set(hp.x + 8 + i * 5, hp.y + 40, hp.z + 30); globalThis.__F17.push(F); });
     await Promise.all(globalThis.__F17.map((F) => F.ready)); return ids; });

@@ -9,8 +9,8 @@ import { createDmut, idFor, GOVA } from './index.js';
 
 export const CROWD = Object.freeze({ MAX: 10, NEAR: 90, POOL: 14 });
 const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha' };
-const WOMEN = ['olat-regel', 'naara-chag'];
-const MEN_OLAH = ['ole-regel'];
+const WOMEN = ['olat-regel', 'naara-chag', 'isha-ola-regel'];   // ── m168f ── + the new variety figures
+const MEN_OLAH = ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled'];
 
 export function createCrowdDmut({ scene, actorS = 1.1 }) {
   const pool = new Map();      // a → figure
@@ -21,7 +21,7 @@ export function createCrowdDmut({ scene, actorS = 1.1 }) {
     if (a.dmutId) return a.dmutId;
     const s = (a.dmutSeed = a.dmutSeed || seedN++);
     const r = ROLE[a.variant] || 'kohen';
-    a.dmutId = r === 'olah-isha' ? WOMEN[s % WOMEN.length] : r === 'olah' ? MEN_OLAH[0] : idFor(r, s);
+    a.dmutId = r === 'olah-isha' ? WOMEN[s % WOMEN.length] : r === 'olah' ? MEN_OLAH[s % MEN_OLAH.length] : idFor(r, s);
     return a.dmutId;
   };
   function get(a) {

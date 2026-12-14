@@ -49,6 +49,10 @@ export const DMUT = Object.freeze({
   socher: { he: 'סוחר', role: 'socher' },
   'ole-regel': { he: 'עולה רגל', role: 'olah' },
   'olat-regel': { he: 'עולת רגל', role: 'olah', female: true },
+  // ── m168f ── variety (ירון 14.12 "גיוון … נדרש"): darker skin and a curly black beard, an old man, a woman, a boy of ~10, a sturdy builder
+  'ole-regel-kehe': { he: 'עולה רגל, עור כהה', role: 'olah' }, 'ole-regel-zaken': { he: 'עולה רגל זקן', role: 'olah' },
+  'isha-ola-regel': { he: 'אישה עולת רגל', role: 'olah', female: true }, yeled: { he: 'ילד כבן עשר', role: 'olah', scale: 0.72 },
+  'banai-chason': { he: 'בנאי חסון', role: 'avoda' },
 });
 
 /** act → the clip's name (the first one the figure has). The v3 files (Meshy thread, 13.12) add Idle, Kneel_Both_Knees (כריעה,
@@ -349,7 +353,7 @@ export function createDmut(id, o = {}) {
     get mixer() { return st.mixer; },
     bone: (name) => st.bones[BONE[name] || name] || null, at, hand: (s) => at(s === 'L' ? 'handL' : 'handR'), head: () => at('head'),
     /** the figure's height in world units (amot); its model is 1.9 Meshy units tall */
-    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h * (st.varyH || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
+    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h * (st.varyH || 1) * ((DMUT[id] && DMUT[id].scale) || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
     follow(fn) { st.follow = fn; return api; },
     state: () => ({ life: st.life ? st.life.state() : null, id, loaded: st.loaded, err: st.err, act: st.act, sp: +st.sp.toFixed(2), h: +st.height.toFixed(2), vis: root.visible, pos: [+root.position.x.toFixed(1), +root.position.y.toFixed(1), +root.position.z.toFixed(1)] }),
@@ -363,8 +367,8 @@ export const ROLE_IDS = Object.freeze({
   kohen: ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'],
   gadol: ['kohen-gadol-zahav'], 'gadol-lavan': ['kohen-gadol-lavan'],
   memune: ['kohen-memune'], levi: ['levi-meshorer', 'levi-shoer'],
-  avoda: ['uman-bniya', 'naar-avoda', 'naar-zakan-avoda'], uman: ['uman-bniya'], menahel: ['menahel-avoda'],
-  olah: ['ole-regel', 'olat-regel', 'naara-chag'], socher: ['socher'],
+  avoda: ['uman-bniya', 'naar-avoda', 'naar-zakan-avoda', 'banai-chason'], uman: ['uman-bniya'], menahel: ['menahel-avoda'],
+  olah: ['ole-regel', 'olat-regel', 'naara-chag', 'ole-regel-kehe', 'ole-regel-zaken', 'isha-ola-regel', 'yeled'], socher: ['socher'],
 });
 export function idFor(role, seed = 0) { const L = ROLE_IDS[role] || ROLE_IDS.kohen; return L[Math.abs(seed | 0) % L.length]; }
 

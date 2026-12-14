@@ -11,7 +11,11 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const DIR = 'assets/dmuyot', OUT = process.argv[2] || '/tmp/eyes';
 fs.mkdirSync(OUT, { recursive: true });
 const res = {}, skins = {}, eyes3 = {};
-for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.glb')).sort()) {
+const ALL = fs.readdirSync(DIR).filter((x) => x.endsWith('.glb')).sort();
+const base = (x) => x.replace(/-v\d+\.glb$/, '.glb'), ver = (x) => +((x.match(/-v(\d+)\.glb$/) || [0, 0])[1]);
+// the game's file for each figure is its newest version (files.js imports it): the older ones are skipped
+const NEW = ALL.filter((x) => !ALL.some((y) => y !== x && base(y) === base(x) && ver(y) > ver(x)));
+for (const f of NEW) {
   const doc = await io.read(DIR + '/' + f); const root = doc.getRoot();
   const skin = root.listSkins()[0]; const joints = skin.listJoints();
   const headJ = joints.findIndex((j) => /Head$/.test(j.getName()) && !/Top/.test(j.getName()));
@@ -59,7 +63,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.glb')).sort()) {
   }
   let eyes = boxes.filter((e) => e.cnt >= 3 && e.cnt < 160 && e.dark >= 3 && e.skin > 0.3 && (e.x1 - e.x0) < 40 && (e.y1 - e.y0) < 30).sort((p, q) => q.dark * q.skin - p.dark * p.skin).slice(0, 2);
   if (false) eyes = boxes.filter((e) => e.cnt >= 2 && e.cnt < 300 && e.dark >= 1 && e.skin > 0.12 && (e.x1 - e.x0) < 50 && (e.y1 - e.y0) < 40).sort((p, q) => q.dark * q.skin - p.dark * p.skin).slice(0, 2);   // a looser second look
-  const id = f.replace(/^\d+[a-z]?-/, '').replace('.glb', '');
+  const id = f.replace(/^\d+[a-z]?-/, '').replace(/-v\d+\.glb$/, '').replace('.glb', '');
   // the skin round the eyes (median of the rings' warm pixels): the lid's colour
   const sk = [[], [], []];
   for (const e of eyes) for (let y = Math.max(0, e.y0 - 8); y <= Math.min(H - 1, e.y1 + 8); y++) for (let x = Math.max(0, e.x0 - 8); x <= Math.min(W - 1, e.x1 + 8); x++) {
@@ -88,6 +92,9 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.glb')).sort()) {
   // checked on the faces (tools/p168/faces17.cjs, BL=2 shows the ellipsoids): one figure's centre sits too far out
   const FIX = { 'naar-zakan-kehuna': { x: 0.084, rx: 0.05 } };
   if (FIX[id] && e3.length === 2) { e3[0][0] = -FIX[id].x; e3[1][0] = FIX[id].x; if (FIX[id].rx) e3[0][3] = e3[1][3] = FIX[id].rx; }
+  // the newer, more realistic faces (v4/v5): small eyes the colour test misses (checked with faces17 BL=2): no blink for now
+  const NOEYES = new Set(['kohen-gadol-zahav', 'kohen-memune', 'levi-meshorer', 'levi-shoer', 'uman-bniya', 'menahel-avoda', 'socher']);
+  if (NOEYES.has(id)) e3.length = 0;
   eyes3[id] = e3;
   res[id] = eyes.map((e) => { const px = Math.max(4, (e.x1 - e.x0) * 0.75), py = Math.max(4, (e.y1 - e.y0) * 0.75);
     return [+((e.x0 - px) / W).toFixed(4), +((e.y0 - py) / H).toFixed(4), +((e.x1 + 1 + px) / W).toFixed(4), +((e.y1 + 1 + py) / H).toFixed(4)]; });

@@ -7,15 +7,15 @@ import F03 from '../../../assets/dmuyot/03-naar-kehuna.glb';
 import F04 from '../../../assets/dmuyot/04-naara-chag.glb';
 import F05 from '../../../assets/dmuyot/05-naar-zakan-avoda.glb';
 import F06 from '../../../assets/dmuyot/06-naar-zakan-kehuna.glb';
-import F07 from '../../../assets/dmuyot/07-kohen-gadol-zahav.glb';
+import F07 from '../../../assets/dmuyot/07-kohen-gadol-zahav-v5.glb';   // ── m168d ── v5 (ירון's notes; the older file kept)
 import F08 from '../../../assets/dmuyot/08-kohen-gadol-lavan.glb';
-import F09 from '../../../assets/dmuyot/09-kohen-memune.glb';
+import F09 from '../../../assets/dmuyot/09-kohen-memune-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F10 from '../../../assets/dmuyot/10-kohen-shura.glb';
-import F11 from '../../../assets/dmuyot/11-levi-meshorer.glb';
-import F12 from '../../../assets/dmuyot/12-levi-shoer.glb';
-import F13 from '../../../assets/dmuyot/13-uman-bniya.glb';
-import F14 from '../../../assets/dmuyot/14-menahel-avoda.glb';
-import F15 from '../../../assets/dmuyot/15-socher.glb';
+import F11 from '../../../assets/dmuyot/11-levi-meshorer-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
+import F12 from '../../../assets/dmuyot/12-levi-shoer-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
+import F13 from '../../../assets/dmuyot/13-uman-bniya-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
+import F14 from '../../../assets/dmuyot/14-menahel-avoda-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
+import F15 from '../../../assets/dmuyot/15-socher-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F16 from '../../../assets/dmuyot/16-ole-regel.glb';
 import F17 from '../../../assets/dmuyot/17-olat-regel.glb';
 

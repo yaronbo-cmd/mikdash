@@ -123,7 +123,7 @@ export function loadDmut(id) {
       LOADER.parse(b64ToBuf(url), '', (g) => {
         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
         g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
-        const clips = {}; for (const c of g.animations) { pinRoot(c); clips[c.name] = c; }
+        const clips = {}; for (const c of g.animations) { pinRoot(c); if (c.name === 'Idle') calmIdle(c); clips[c.name] = c; }
         if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
         res({ scene: g.scene, clips, h });
       }, (e) => rej(e));
@@ -139,6 +139,24 @@ function pinRoot(c) {
   const t = c.tracks.find((k) => k.name === BONE.hips + '.position'); if (!t) return;
   const v = t.values, x0 = v[0], z0 = v[2];
   for (let i = 0; i < v.length; i += 3) { v[i] = x0; v[i + 2] = z0; }
+}
+/** ── m168d ── the library Idle looks round with the whole body (the hips turn up to 82°): a standing figure then faces sideways or
+ *  away (ירון saw the high priest's back). Each bone's turn about its own length is cut (all of the tilt is kept) */
+function calmIdle(c) {
+  // the hips keep 15 % of their turn, the spine, neck and head half of theirs (each bone's own y runs up along it: its twist is its turn)
+  for (const [bone, keep] of [[BONE.hips, 0.15], [BONE.spine, 0.5], [BONE.spine1, 0.5], [BONE.spine2, 0.5], [BONE.neck, 0.5], [BONE.head, 0.5]]) calmTrack(c, bone, keep);
+}
+function calmTrack(c, bone, keep) {
+  const t = c.tracks.find((k) => k.name === bone + '.quaternion'); if (!t) return;
+  const v = t.values, q = new THREE.Quaternion(), tw = new THREE.Quaternion(), sw = new THREE.Quaternion(), id = new THREE.Quaternion();
+  for (let i = 0; i < v.length; i += 4) {
+    q.set(v[i], v[i + 1], v[i + 2], v[i + 3]);
+    tw.set(0, q.y, 0, q.w).normalize();                    // the twist about y
+    sw.copy(q).multiply(tw.clone().invert());               // q = sw · tw  →  sw = q · tw⁻¹
+    tw.slerp(id, 1 - keep);
+    q.copy(sw).multiply(tw);
+    v[i] = q.x; v[i + 1] = q.y; v[i + 2] = q.z; v[i + 3] = q.w;
+  }
 }
 /** until the real Idle comes: the walk's frame where the feet pass each other (the legs closest), held, with a slow breath
  *  in the spine and a small sway — a 4-second loop */

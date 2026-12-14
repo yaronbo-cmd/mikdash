@@ -69,7 +69,7 @@
 | mikdash-73-nol.glb | נול (הוחלף, סגנון ריאליסטי 14.12) | כלי | 11.7MB |
 | mikdash-74-manof-gadol.glb | מנוף גדול (הוחלף ב-v3) | כלי | 11.0MB |
 | mikdash-75-agala.glb | עגלה (הוחלף ב-v3) | כלי | 12.5MB |
-| mikdash-76-shofar-nedava.glb | שופר נדבה (הוחלף, סגנון ריאליסטי 14.12) | כלי | 9.3MB |
+| mikdash-76-shofar-nedava.glb | שופר נדבה (בתוקף שוב: v3 נפסל 14.12) | כלי | 9.3MB |
 | mikdash-18-keves.glb | כבש (הוחלף) | כלי | 8.5MB |
 | mikdash-19-par.glb | פר (הוחלף) | כלי | 8.1MB |
 | mikdash-21-tor.glb | תור (שגוי: בפועל עז; הוחלף ב-21-tor-v2) | כלי | 8.7MB |
@@ -138,14 +138,14 @@
 | mikdash-21-tor-v3.glb | תור, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
 | mikdash-21b-ben-yona-v3.glb | בן יונה, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
 | mikdash-42-mizrak-v3.glb | מזרק, טקסטורה 2048 | כלי | 8.5MB |
-| mikdash-44-mazleg-v3.glb | מזלג, טקסטורה 2048 (הוחלף, סגנון ריאליסטי 14.12) | כלי | 8.0MB |
+| mikdash-44-mazleg-v3.glb | מזלג, טקסטורה 2048 (בתוקף שוב: v4 נפסל 14.12) | כלי | 8.0MB |
 | mikdash-47-bazach-v3.glb | בזך, טקסטורה 2048 | כלי | 9.7MB |
 | mikdash-48-teni-v3.glb | טני, טקסטורה 2048 | כלי | 10.6MB |
 | mikdash-49-kuz-v3.glb | כוז, טקסטורה 2048 | כלי | 11.3MB |
 | mikdash-50-tzlochit-v3.glb | צלוחית, טקסטורה 2048 | כלי | 7.7MB |
 | mikdash-51-sefel-v3.glb | ספל, טקסטורה 2048 | כלי | 11.5MB |
 | mikdash-67-menora-v3.glb | מנורה (קנים מעוגלים, בסיס משושה), 30K פאות, טקסטורה 2048 | כלי | 18.6MB |
-| mikdash-44-mazleg-v4.glb | מזלג (שלושה ווים כפופים), ריאליסטי 30K, טקסטורה 2048 | כלי | 14.0MB |
+| mikdash-44-mazleg-v4.glb | מזלג (שלושה ווים כפופים), ריאליסטי 30K, טקסטורה 2048 (נפסל בידי ירון 14.12: הוחלף חזרה ב-44-mazleg-v3) | כלי | 14.0MB |
 | mikdash-74-manof-galgal-v4.glb | מנוף גלגל, ריאליסטי 30K, טקסטורה 2048 | כלי | 17.4MB |
 | mikdash-75-agala-v4.glb | עגלה, ריאליסטי 30K, טקסטורה 2048 | כלי | 17.9MB |
 | mikdash-45-mafteach-v3.glb | מפתח, ריאליסטי 30K, טקסטורה 2048 | כלי | 16.8MB |
@@ -159,7 +159,7 @@
 | mikdash-66-sal-bikurim-v3.glb | סל ביכורים, ריאליסטי 30K, טקסטורה 2048 | כלי | 20.2MB |
 | mikdash-72-duchan-v3.glb | דוכן, ריאליסטי 30K, טקסטורה 2048 | כלי | 13.9MB |
 | mikdash-73-nol-v3.glb | נול, ריאליסטי 30K, טקסטורה 2048 | כלי | 19.6MB |
-| mikdash-76-shofar-nedava-v3.glb | שופר נדבה, ריאליסטי 30K, טקסטורה 2048 | כלי | 15.4MB |
+| mikdash-76-shofar-nedava-v3.glb | שופר נדבה, ריאליסטי 30K, טקסטורה 2048 (נפסל בידי ירון 14.12: הוחלף חזרה ב-76-shofar-nedava המקורי עד גרסה חדשה) | כלי | 15.4MB |
 | mikdash-80-lechem-hapanim-v1.glb | לחם הפנים (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.9MB |
 | mikdash-81-dfus-lechem-hapanim-v1.glb | דפוס לחם הפנים, זהב (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 11.8MB |
 | mikdash-82-tanur-v1.glb | תנור (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 18.5MB |
@@ -170,3 +170,5 @@
 | mikdash-85-isha-ola-regel-v1.glb | אישה עולת רגל (גיוון) | 12 תנועות | 18.4MB |
 | mikdash-86-yeled-v1.glb | ילד (גיוון) | 12 תנועות | 19.4MB |
 | mikdash-87-banai-chason-v1.glb | בנאי חסון (גיוון) | 12 תנועות | 20.8MB |
+
+דגמי קהילה חינמיים (CC0) בתיקייה kehila/, ראו kehila/README-he.md.

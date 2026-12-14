@@ -30,6 +30,9 @@ export const DMUT = Object.freeze({
   'naar-zakan-kehuna': { he: 'נער עם זקן, בגדי כהונה', role: 'kohen' },
   'kohen-gadol-zahav': { he: 'כהן גדול, בגדי זהב', role: 'gadol' },
   'kohen-gadol-lavan': { he: 'כהן גדול, בגדי לבן', role: 'gadol-lavan' },
+  // ── m168d ── the animals (v3: a four-legged rig, 6 clips; ירון 13.12: "החיות אינן נראות טבעיות", no motion): animal: true
+  keves: { he: 'כבש (איל)', role: 'animal', animal: true }, par: { he: 'פר', role: 'animal', animal: true },
+  sair: { he: 'שעיר', role: 'animal', animal: true }, 'shor-masa': { he: 'שור משא', role: 'animal', animal: true },
   'kohen-memune': { he: 'כהן ממונה', role: 'memune' },
   'kohen-shura': { he: 'כהן מן השורה', role: 'kohen' },
   'levi-meshorer': { he: 'לוי משורר', role: 'levi' },
@@ -46,9 +49,10 @@ export const DMUT = Object.freeze({
  *  Until a figure has them, `idle` is a still frame of the walk with breathing (see idleClip), and kneel/bow fall back to the pick-up.
  *  Full_Prostration moves the root forward: the hips' x/z are pinned for it (PIN_ROOT) */
 export const ACTS = Object.freeze({
-  idle: ['Idle'],
-  walk: ['Walking'],
-  run: ['Running'],
+  idle: ['Idle', 'cattle_idle'],
+  walk: ['Walking', 'cattle_Fwalk'],
+  run: ['Running', 'cattle_Frun'],
+  graze: ['fawn_idle01', 'cattle_idle01'], alert: ['cattle_alert'],   // ── m168d ── (the animals' clips)
   carry: ['Back_Carry_Shoulder'],
   pull: ['Rope_Pull_Lean_Back', 'Rope_Pull_Standing'],
   climb: ['Walk_Up_Stairs'],

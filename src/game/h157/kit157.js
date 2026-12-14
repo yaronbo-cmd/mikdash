@@ -58,7 +58,12 @@ export function lambMesh(A, o = {}) {
   // hidden once it is parsed (the acts still move their ears and head: nothing shows)
   // The acts that check the lamb for a blemish (olah, lishkot, shelamim, barkai) mark it on the OLD lamb's ear and spots, so they
   // ask for it: lambMesh(A, { old: true }). o.kind 'par' = the Meshy bull (the pilgrim's bull in act-rc-regel).
-  if (kelimOn() && !o.old) {
+  // ── m168d ── the v3 animals walk and stand by themselves (a rig and clips): the lamb / the bull as an ambient figure; the static
+  // kelim model stays as the fallback
+  if (kelimOn() && !o.old && globalThis.__DMUT_FILES && globalThis.__DMUT_FILES.keves && new URLSearchParams(location.search).get('chayot') !== '0') {
+    const old = g.children.slice(), kind = o.kind === 'par' ? 'par' : 'keves';
+    try { const F = ambientDmut(g, kind, kind === 'par' ? 1.5 : 1.72); F.root.rotation.y = Math.PI / 2; F.ready.then((ok) => { if (ok) for (const q of old) q.visible = false; }); g.userData.dmut = kind; } catch (e) { /* */ }
+  } else if (kelimOn() && !o.old) {
     const old = g.children.slice();
     const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
     g.add(k);

@@ -29,7 +29,12 @@ import K5 from '../../../assets/kelim/19-par.glb';
 import K6 from '../../../assets/kelim/21b-ben-yona.glb';
 import K7 from '../../../assets/kelim/22-shor-masa.glb';
 
+import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
+import A19 from '../../../assets/dmuyot/chayot/19-par-v3.glb';
+import A20 from '../../../assets/dmuyot/chayot/20-sair-v3.glb';
+import A22 from '../../../assets/dmuyot/chayot/22-shor-masa-v3.glb';
 globalThis.__DMUT_FILES = {
+  keves: A18, par: A19, sair: A20, 'shor-masa': A22,   // ── m168d ──
   'naar-avoda': F01,
   'naara-avoda': F02,
   'naar-kehuna': F03,

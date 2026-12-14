@@ -165,3 +165,8 @@
 | mikdash-82-tanur-v1.glb | תנור (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 18.5MB |
 | mikdash-19-par-v4-static.glb | פר שרירי, סטטי (מקור בלי שלד של v4), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.1MB |
 | mikdash-19-par-v4.glb | פר שרירי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01 (5) | 16.4MB |
+| mikdash-83-ole-regel-kehe-v1.glb | עולה רגל כהה עור (גיוון) | 12 תנועות | 19.8MB |
+| mikdash-84-ole-regel-zaken-v1.glb | עולה רגל זקן (גיוון) | 12 תנועות | 20.5MB |
+| mikdash-85-isha-ola-regel-v1.glb | אישה עולת רגל (גיוון) | 12 תנועות | 18.4MB |
+| mikdash-86-yeled-v1.glb | ילד (גיוון) | 12 תנועות | 19.4MB |
+| mikdash-87-banai-chason-v1.glb | בנאי חסון (גיוון) | 12 תנועות | 20.8MB |

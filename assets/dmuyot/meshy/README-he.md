@@ -33,11 +33,11 @@
 | mikdash-54-pesachter.glb | פסכתר (הוחלף ב-v3) | כלי | 8.3MB |
 | mikdash-53-melkachayim.glb | מלקחיים (הוחלף ב-v3) | כלי | 7.2MB |
 | mikdash-52-kad-shemen.glb | כד שמן | כלי | 5.7MB |
-| mikdash-51-sefel.glb | ספל | כלי | 5.7MB |
-| mikdash-50-tzlochit.glb | צלוחית | כלי | 7.9MB |
-| mikdash-49-kuz.glb | כוז | כלי | 6.1MB |
-| mikdash-48-teni.glb | טני | כלי | 5.1MB |
-| mikdash-47-bazach.glb | בזך | כלי | 6.6MB |
+| mikdash-51-sefel.glb | ספל (הוחלף ב-v3) | כלי | 5.7MB |
+| mikdash-50-tzlochit.glb | צלוחית (הוחלף ב-v3) | כלי | 7.9MB |
+| mikdash-49-kuz.glb | כוז (הוחלף ב-v3) | כלי | 6.1MB |
+| mikdash-48-teni.glb | טני (הוחלף ב-v3) | כלי | 5.1MB |
+| mikdash-47-bazach.glb | בזך (הוחלף ב-v3) | כלי | 6.6MB |
 | mikdash-46-kaf.glb | כף (הוחלף ב-v3) | כלי | 6.2MB |
 | mikdash-24-makevet.glb | מקבת | כלי | 6.0MB |
 | mikdash-25-izmel.glb | איזמל | כלי | 5.6MB |
@@ -58,9 +58,9 @@
 | mikdash-41-megila.glb | מגילה | כלי | 6.1MB |
 | mikdash-42-mizrak.glb | מזרק (שגוי: בפועל את; הוחלף ב-42-mizrak-v2) | כלי | 7.0MB |
 | mikdash-43-machta.glb | מחתה (שגוי: בפועל מזרק הזהב, הועתק ל-42-mizrak-v2; הוחלף ב-43-machta-v2) | כלי | 5.9MB |
-| mikdash-44-mazleg.glb | מזלג | כלי | 6.1MB |
+| mikdash-44-mazleg.glb | מזלג (הוחלף ב-v3) | כלי | 6.1MB |
 | mikdash-45-mafteach.glb | מפתח | כלי | 10.7MB |
-| mikdash-67-menora.glb | מנורה | כלי | 9.3MB |
+| mikdash-67-menora.glb | מנורה (הוחלף ב-v3) | כלי | 9.3MB |
 | mikdash-68-shulchan.glb | שולחן (הוחלף ב-v3) | כלי | 8.4MB |
 | mikdash-69-mizbach-zahav.glb | מזבח הזהב (הוחלף ב-v3) | כלי | 9.0MB |
 | mikdash-70-kiyor.glb | כיור (הוחלף ב-v3) | כלי | 10.4MB |
@@ -105,7 +105,7 @@
 | mikdash-26-makosh-v2.glb | מכוש, מחליף את 26 | כלי | 20.5MB |
 | mikdash-31-chevel-mida-v2.glb | חבל מידה, מחליף את 31 | כלי | 30.9MB |
 | mikdash-43-machta-v2.glb | מחתה, מחליף את 43 (הוחלף ב-v3) | כלי | 28.8MB |
-| mikdash-42-mizrak-v2.glb | מזרק (עותק של 43-machta הישן, שהוא בפועל המזרק) | כלי | 5.9MB |
+| mikdash-42-mizrak-v2.glb | מזרק (עותק של 43-machta הישן, שהוא בפועל המזרק) (הוחלף ב-v3) | כלי | 5.9MB |
 | mikdash-43-machta-v3.glb | מחתה, 10K פאות, טקסטורה 2048 | כלי | 14.1MB |
 | mikdash-46-kaf-v3.glb | כף, 10K פאות, טקסטורה 2048 | כלי | 10.8MB |
 | mikdash-53-melkachayim-v3.glb | מלקחיים, 10K פאות, טקסטורה 2048 | כלי | 8.9MB |
@@ -137,3 +137,11 @@
 | mikdash-22-shor-masa-v3.glb | שור משא, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 15.1MB |
 | mikdash-21-tor-v3.glb | תור, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
 | mikdash-21b-ben-yona-v3.glb | בן יונה, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
+| mikdash-42-mizrak-v3.glb | מזרק, טקסטורה 2048 | כלי | 8.5MB |
+| mikdash-44-mazleg-v3.glb | מזלג, טקסטורה 2048 | כלי | 8.0MB |
+| mikdash-47-bazach-v3.glb | בזך, טקסטורה 2048 | כלי | 9.7MB |
+| mikdash-48-teni-v3.glb | טני, טקסטורה 2048 | כלי | 10.6MB |
+| mikdash-49-kuz-v3.glb | כוז, טקסטורה 2048 | כלי | 11.3MB |
+| mikdash-50-tzlochit-v3.glb | צלוחית, טקסטורה 2048 | כלי | 7.7MB |
+| mikdash-51-sefel-v3.glb | ספל, טקסטורה 2048 | כלי | 11.5MB |
+| mikdash-67-menora-v3.glb | מנורה (קנים מעוגלים, בסיס משושה), 30K פאות, טקסטורה 2048 | כלי | 18.6MB |

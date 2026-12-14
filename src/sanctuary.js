@@ -667,7 +667,8 @@ export function createSanctuary(ctx) {
     KL.shulchan = at(kliMesh('shulchan', { h: 1.5, fit: [-0.951, -0.2], w: 2.04, d: 1.04, metal: 1, onReady }), PL.SHULCHAN.x, PL.SHULCHAN.z);   // ── m168d ── v3: its table top at −0.2 of the model (legs below, the four posts above: Menachot 11:6)
     // ── m168f ── the twelve loaves from the Meshy loaf (80-lechem-hapanim: the open box, its four horns — Menachot 94b; ירון 14.12),
     // each in the place and size of the game's loaf (its walls across the table, z); the game's rods, supports and bezichin stay
-    KL.loaves = sh.loaves.map((L0) => { const g = at(kliMesh('lechem', { h: L0.h + 0.03, w: L0.w, d: L0.len, yaw: Math.PI / 2, rough: 0.9, onReady }), PL.SHULCHAN.x + L0.cx, PL.SHULCHAN.z); g.position.y += L0.y; return g; });
+    // ירון 14.12 22:22: the loaf's shape is not right yet (each wall's top must fold in 90°): the game's own loaves until a new one comes
+    if (globalThis.__LECHEM_MESHY) KL.loaves = sh.loaves.map((L0) => { const g = at(kliMesh('lechem', { h: L0.h + 0.03, w: L0.w, d: L0.len, yaw: Math.PI / 2, rough: 0.9, onReady }), PL.SHULCHAN.x + L0.cx, PL.SHULCHAN.z); g.position.y += L0.y; return g; });
     KL.altar = at(kliMesh('mizbach-zahav', { h: 2, fit: [-0.951, 0.77], w: 1.08, d: 1.08, metal: 1, onReady }), PL.GOLD_ALTAR.x, PL.GOLD_ALTAR.z);   // ── m168d ── v3: top surface at 0.77 (horns above)
   }
   const klOn = (k) => !!(KL[k] && KL[k].userData.kli.loaded);

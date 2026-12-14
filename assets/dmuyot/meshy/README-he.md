@@ -24,21 +24,21 @@
 | mikdash-17-olat-regel.glb | עולת רגל (הוחלף ב-v3, נשמר כגיבוי) | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Female_Bend_Over_Pick_Up_Inspect, Heavy_Hammer_Swing, Push_and_Walk_Forward, Victory_Cheer (9) | 11.1MB |
 | mikdash-08-kohen-gadol-lavan.glb | כהן גדול (בגדי לבן) | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Heavy_Hammer_Swing, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (9) | 11.7MB |
 | mikdash-23-patish.glb | פטיש | כלי | 5.7MB |
-| mikdash-60-kinor.glb | כינור | כלי | 8.6MB |
+| mikdash-60-kinor.glb | כינור (הוחלף ב-v3) | כלי | 8.6MB |
 | mikdash-28-garzen.glb | גרזן | כלי | 7.3MB |
-| mikdash-59-shofar.glb | שופר | כלי | 6.6MB |
+| mikdash-59-shofar.glb | שופר (הוחלף ב-v3) | כלי | 6.6MB |
 | mikdash-57-kalpi.glb | קלפי | כלי | 6.2MB |
 | mikdash-56-sakin.glb | סכין | כלי | 6.2MB |
 | mikdash-55-magrefa.glb | מגרפה | כלי | 5.4MB |
-| mikdash-54-pesachter.glb | פסכתר | כלי | 8.3MB |
-| mikdash-53-melkachayim.glb | מלקחיים | כלי | 7.2MB |
+| mikdash-54-pesachter.glb | פסכתר (הוחלף ב-v3) | כלי | 8.3MB |
+| mikdash-53-melkachayim.glb | מלקחיים (הוחלף ב-v3) | כלי | 7.2MB |
 | mikdash-52-kad-shemen.glb | כד שמן | כלי | 5.7MB |
 | mikdash-51-sefel.glb | ספל | כלי | 5.7MB |
 | mikdash-50-tzlochit.glb | צלוחית | כלי | 7.9MB |
 | mikdash-49-kuz.glb | כוז | כלי | 6.1MB |
 | mikdash-48-teni.glb | טני | כלי | 5.1MB |
 | mikdash-47-bazach.glb | בזך | כלי | 6.6MB |
-| mikdash-46-kaf.glb | כף | כלי | 6.2MB |
+| mikdash-46-kaf.glb | כף (הוחלף ב-v3) | כלי | 6.2MB |
 | mikdash-24-makevet.glb | מקבת | כלי | 6.0MB |
 | mikdash-25-izmel.glb | איזמל | כלי | 5.6MB |
 | mikdash-26-makosh.glb | מכוש (שגוי: יד אדם; הוחלף ב-26-makosh-v2) | כלי | 8.9MB |
@@ -61,14 +61,14 @@
 | mikdash-44-mazleg.glb | מזלג | כלי | 6.1MB |
 | mikdash-45-mafteach.glb | מפתח | כלי | 10.7MB |
 | mikdash-67-menora.glb | מנורה | כלי | 9.3MB |
-| mikdash-68-shulchan.glb | שולחן | כלי | 8.4MB |
-| mikdash-69-mizbach-zahav.glb | מזבח הזהב | כלי | 9.0MB |
-| mikdash-70-kiyor.glb | כיור | כלי | 10.4MB |
-| mikdash-71-shulchan-shayish.glb | שולחן השיש | כלי | 8.8MB |
+| mikdash-68-shulchan.glb | שולחן (הוחלף ב-v3) | כלי | 8.4MB |
+| mikdash-69-mizbach-zahav.glb | מזבח הזהב (הוחלף ב-v3) | כלי | 9.0MB |
+| mikdash-70-kiyor.glb | כיור (הוחלף ב-v3) | כלי | 10.4MB |
+| mikdash-71-shulchan-shayish.glb | שולחן השיש (הוחלף ב-v3) | כלי | 8.8MB |
 | mikdash-72-duchan.glb | דוכן | כלי | 6.7MB |
 | mikdash-73-nol.glb | נול | כלי | 11.7MB |
-| mikdash-74-manof-gadol.glb | מנוף גדול | כלי | 11.0MB |
-| mikdash-75-agala.glb | עגלה | כלי | 12.5MB |
+| mikdash-74-manof-gadol.glb | מנוף גדול (הוחלף ב-v3) | כלי | 11.0MB |
+| mikdash-75-agala.glb | עגלה (הוחלף ב-v3) | כלי | 12.5MB |
 | mikdash-76-shofar-nedava.glb | שופר נדבה | כלי | 9.3MB |
 | mikdash-18-keves.glb | כבש | כלי | 8.5MB |
 | mikdash-19-par.glb | פר | כלי | 8.1MB |
@@ -95,14 +95,32 @@
 | mikdash-17-olat-regel-v3.glb | עולת רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 11.9MB |
 | mikdash-20-sair.glb | שעיר | כלי | 8.7MB |
 | mikdash-21-tor-v2.glb | תור (יונה), מחליף את 21-tor השגוי | כלי | 8.2MB |
-| mikdash-58-chatzotzra.glb | חצוצרה | כלי | 25.3MB |
-| mikdash-61-nevel.glb | נבל | כלי | 28.3MB |
-| mikdash-62-metziltayim.glb | מצלתיים | כלי | 22.7MB |
+| mikdash-58-chatzotzra.glb | חצוצרה (הוחלף ב-v3) | כלי | 25.3MB |
+| mikdash-61-nevel.glb | נבל (הוחלף ב-v3) | כלי | 28.3MB |
+| mikdash-62-metziltayim.glb | מצלתיים (הוחלף ב-v3) | כלי | 22.7MB |
 | mikdash-63-chalil.glb | חליל | כלי | 30.0MB |
 | mikdash-64-avuka.glb | אבוקה | כלי | 22.4MB |
 | mikdash-65-lulav.glb | לולב | כלי | 24.5MB |
 | mikdash-66-sal-bikurim.glb | סל ביכורים | כלי | 32.0MB |
 | mikdash-26-makosh-v2.glb | מכוש, מחליף את 26 | כלי | 20.5MB |
 | mikdash-31-chevel-mida-v2.glb | חבל מידה, מחליף את 31 | כלי | 30.9MB |
-| mikdash-43-machta-v2.glb | מחתה, מחליף את 43 | כלי | 28.8MB |
+| mikdash-43-machta-v2.glb | מחתה, מחליף את 43 (הוחלף ב-v3) | כלי | 28.8MB |
 | mikdash-42-mizrak-v2.glb | מזרק (עותק של 43-machta הישן, שהוא בפועל המזרק) | כלי | 5.9MB |
+| mikdash-43-machta-v3.glb | מחתה, 10K פאות, טקסטורה 2048 | כלי | 14.1MB |
+| mikdash-46-kaf-v3.glb | כף, 10K פאות, טקסטורה 2048 | כלי | 10.8MB |
+| mikdash-53-melkachayim-v3.glb | מלקחיים, 10K פאות, טקסטורה 2048 | כלי | 8.9MB |
+| mikdash-54-psachter-v3.glb | פסכתר, 10K פאות, טקסטורה 2048 | כלי | 12.5MB |
+| mikdash-58-chatzotzra-v3.glb | חצוצרה, 10K פאות, טקסטורה 2048 | כלי | 5.1MB |
+| mikdash-59-shofar-v3.glb | שופר, 10K פאות, טקסטורה 2048 | כלי | 11.8MB |
+| mikdash-60-kinor-v3.glb | כינור, 10K פאות, טקסטורה 2048 | כלי | 13.9MB |
+| mikdash-61-nevel-v3.glb | נבל, 10K פאות, טקסטורה 2048 | כלי | 16.3MB |
+| mikdash-62-metziltayim-v3.glb | מצלתיים, 10K פאות, טקסטורה 2048 | כלי | 11.6MB |
+| mikdash-68-shulchan-lechem-hapanim-v3.glb | שולחן לחם הפנים, 10K פאות, טקסטורה 2048 | כלי | 13.7MB |
+| mikdash-69-mizbach-zahav-v3.glb | מזבח הזהב, 10K פאות, טקסטורה 2048 | כלי | 11.3MB |
+| mikdash-70-kiyor-v3.glb | כיור, 10K פאות, טקסטורה 2048 | כלי | 16.1MB |
+| mikdash-71-shulchan-shayish-v3.glb | שולחן השיש, 10K פאות, טקסטורה 2048 | כלי | 11.0MB |
+| mikdash-74-manof-galgal-v3.glb | מנוף גלגל, 10K פאות, טקסטורה 2048 | כלי | 16.8MB |
+| mikdash-75-agala-v3.glb | עגלה (עם יצולים ועול), 10K פאות, טקסטורה 2048 | כלי | 15.0MB |
+| mikdash-77-chatzuvat-harama-v3.glb | חצובת הרמה (חדש), 10K פאות, טקסטורה 2048 | כלי | 16.3MB |
+| mikdash-78-kanenet-v3.glb | קננת (חדש), 10K פאות, טקסטורה 2048 | כלי | 17.2MB |
+| mikdash-79-mizchelet-avanim-v3.glb | מזחלת אבנים (חדש), 10K פאות, טקסטורה 2048 | כלי | 16.1MB |

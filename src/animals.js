@@ -6,6 +6,7 @@
 // The flock is the fat-tailed sheep of the land (white wool, tan face, the אליה — Tamid 4:3 names it among the limbs);
 // the goats are black (Song 4:1 "כעדר העזים"). Colours and breeds are an illustration choice.
 // 1 unit = 1 amah; +x east, +z south, +y up. Every model faces +z (yaw = atan2(dx, dz)). No per-frame allocations.
+import { herdHook } from './game/dmuyot/herd.js';   // ── m168e ── near the camera: the Meshy animals and birds
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -359,9 +360,11 @@ export function createAnimals(ctx) {
     const mesh = rigMesh(d.geo, mat, 160);
     mesh.name = 'animal-' + k;
     scene.add(mesh);
-    return (kinds[k] = { d, mesh, n: 0, max: 160 });
+    let h0 = 0; try { d.geo.computeBoundingBox(); h0 = d.geo.boundingBox.max.y - Math.min(0, d.geo.boundingBox.min.y); } catch (e) { /* */ }   // ── m168e ──
+    return (kinds[k] = { d, mesh, n: 0, max: 160, h0 });
   };
   const list = [];
+  let HERD = null; try { HERD = herdHook(scene); } catch (e) { HERD = null; }   // ── m168e ──
   let seedN = 1;
   const rnd = () => { seedN = (seedN * 16807) % 2147483647; return (seedN - 1) / 2147483646; };
 
@@ -382,7 +385,7 @@ export function createAnimals(ctx) {
     list.push(h);
     return h;
   }
-  function remove(h) { if (!h) return; h.alive = false; const i = list.indexOf(h); if (i >= 0) list.splice(i, 1); if (h.res) { const r = h.res; h.res = null; r(false); } }
+  function remove(h) { if (!h) return; if (HERD) HERD.drop(h); h.alive = false; const i = list.indexOf(h); if (i >= 0) list.splice(i, 1); if (h.res) { const r = h.res; h.res = null; r(false); } }
   // ── world api (s4) ── (World agent) as in actors.js: a walk keeps pace with the wall clock, and a wall-clock backstop
   // (1.6 × its duration + 2.5 s) finishes it and resolves, even when the loop is slow or paused
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -425,7 +428,7 @@ export function createAnimals(ctx) {
         h.vis += dir * dt / 0.4;
         if ((dir > 0 && h.vis >= h.visT) || (dir < 0 && h.vis <= h.visT)) { h.vis = h.visT; if (h.onHide && h.vis === 0) { const f = h.onHide; h.onHide = null; f(); } }
       }
-      if (h.vis <= 0.001) continue;
+      if (h.vis <= 0.001) { if (HERD && h.meshy) HERD.drop(h); continue; }
       // LOD: far or out of view → neither simulated nor drawn (except when scripted, so it keeps its path)
       let inView = true;
       if (camera) {
@@ -433,9 +436,10 @@ export function createAnimals(ctx) {
         if (dd > d.lod * d.lod) inView = false;
         else { sp.center.set(h.x, h.y + d.r * 0.4, h.z); sp.radius = d.r * h.s + 1; inView = fr.intersectsSphere(sp); }
       }
-      if (!inView && !h.path && !h.follow) continue;
+      if (!inView && !h.path && !h.follow) { if (HERD && h.meshy) HERD.drop(h); continue; }
       step(h, dt);
-      if (!inView) continue;
+      if (!inView) { if (HERD && h.meshy) HERD.drop(h); continue; }
+      if (HERD && camera) { const dx = h.x - cx, dy = h.y - cy, dz = h.z - cz; if (HERD.draw(h, dx * dx + dy * dy + dz * dz, dt)) continue; }   // ── m168e ──
       const K = h.K;
       if (K.n >= K.max) continue;
       const bob = d.bird ? h.hop : Math.abs(Math.sin(h.ph)) * 0.05 * h.wk * h.s;
@@ -526,7 +530,8 @@ export function createAnimals(ctx) {
 
   let enabled = true;
   return {
-    add, remove, walk, update(dt) { if (enabled) update(dt); else for (const k in kinds) rigEnd(kinds[k].mesh, 0); }, list, blobs,
+    add, remove, walk, update(dt) { if (enabled) update(dt); else { for (const k in kinds) rigEnd(kinds[k].mesh, 0); if (HERD) for (const h of list) if (h.meshy) HERD.drop(h); } }, list, blobs,
+    herd: () => (HERD ? HERD.state() : null),   // ── m168e ──
     setCamera(c) { camera = c; },
     setEnabled(v) { enabled = !!v; },
     kinds: ANIMAL_KINDS,

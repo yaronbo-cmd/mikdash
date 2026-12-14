@@ -148,6 +148,10 @@ function makeBook() {
     corner: { name: nameOf(0, 23), x: 277, z: 400 },
     courses: [{ name: nameOf(0, 22), z: 383 }, { name: nameOf(0, 21), z: 358 }],
     letters: { name: nameOf(22, 22), x: -281, z: 383 },
+    // ── m168e ── the white doves over the court (ירון 14.12: "כמה יונים לבנות שמתעופפות ברחבה, לא רק כקרבן"): the flock circles an
+    // ellipse round the court over the altar (−38, −3.5), kept east of the Ulam's face (x −81, places.js ULAM) by 10+ amot even at
+    // its widest (rx + 5 of drift + 8 inside the flock), 40–75 amot over the court's floor (16); no place on the ground
+    yonim: { name: (({ k, r }) => nameOf(k, r))(cellOf(-34, 0)), x: -34, z: 0, rx: 28, rz: 42, y0: 56, y1: 91 },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).
     // The rock it starts on (the cells round its way, k 17..19 r 4..6) stays standing until it is down. ── /h116 ──

@@ -61,8 +61,9 @@ export function lambMesh(A, o = {}) {
   // ── m168d ── the v3 animals walk and stand by themselves (a rig and clips): the lamb / the bull as an ambient figure; the static
   // kelim model stays as the fallback
   if (kelimOn() && !o.old && globalThis.__DMUT_FILES && globalThis.__DMUT_FILES.keves && new URLSearchParams(location.search).get('chayot') !== '0') {
-    const old = g.children.slice(), kind = o.kind === 'par' ? 'par' : 'keves';
-    try { const F = ambientDmut(g, kind, kind === 'par' ? 1.5 : 1.72); F.root.rotation.y = Math.PI / 2; F.ready.then((ok) => { if (ok) for (const q of old) q.visible = false; }); g.userData.dmut = kind; } catch (e) { /* */ }
+    // ── m168e ── ירון 14.12: "הפר צנום נראה יותר כמו סוס" → the bull is the heavy ox (22-shor-masa) until a new bull comes
+    const old = g.children.slice(), kind = o.kind === 'par' ? 'shor-masa' : 'keves';
+    try { const F = ambientDmut(g, kind, kind === 'shor-masa' ? 1.55 : 1.72); F.root.rotation.y = Math.PI / 2; F.ready.then((ok) => { if (ok) for (const q of old) q.visible = false; }); g.userData.dmut = kind; } catch (e) { /* */ }
   } else if (kelimOn() && !o.old) {
     const old = g.children.slice();
     const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });

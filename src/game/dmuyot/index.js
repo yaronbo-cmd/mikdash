@@ -31,8 +31,15 @@ export const DMUT = Object.freeze({
   'kohen-gadol-zahav': { he: 'כהן גדול, בגדי זהב', role: 'gadol' },
   'kohen-gadol-lavan': { he: 'כהן גדול, בגדי לבן', role: 'gadol-lavan' },
   // ── m168d ── the animals (v3: a four-legged rig, 6 clips; ירון 13.12: "החיות אינן נראות טבעיות", no motion): animal: true
-  keves: { he: 'כבש (איל)', role: 'animal', animal: true }, par: { he: 'פר', role: 'animal', animal: true },
+  // ── m168e ── ירון 14.12: the lamb's fawn_idle01 sniff folds its head into its body ("טו מאצ'") → never for the lamb (skip);
+  // the goat also white, brown and spotted: the same model, its texture recoloured in code (TINT); the two birds (no clips: tziporim.js)
+  keves: { he: 'כבש (איל)', role: 'animal', animal: true, skip: ['fawn_idle01'] }, par: { he: 'פר', role: 'animal', animal: true },
   sair: { he: 'שעיר', role: 'animal', animal: true }, 'shor-masa': { he: 'שור משא', role: 'animal', animal: true },
+  'sair-lavan': { he: 'שעיר לבן', role: 'animal', animal: true, file: 'sair', tint: 'lavan' },
+  'sair-chum': { he: 'שעיר חום', role: 'animal', animal: true, file: 'sair', tint: 'chum' },
+  'sair-menumar': { he: 'שעיר מנומר', role: 'animal', animal: true, file: 'sair', tint: 'menumar' },
+  tor: { he: 'תור', role: 'bird', animal: true, bird: true }, 'ben-yona': { he: 'בן יונה', role: 'bird', animal: true, bird: true },
+  'yona-lavan': { he: 'יונה לבנה', role: 'bird', animal: true, bird: true, file: 'ben-yona', tint: 'yonaLavan' },
   'kohen-memune': { he: 'כהן ממונה', role: 'memune' },
   'kohen-shura': { he: 'כהן מן השורה', role: 'kohen' },
   'levi-meshorer': { he: 'לוי משורר', role: 'levi' },
@@ -117,8 +124,49 @@ export function addOutline(model, w = 0.012) {
     o.bind(n.skeleton, n.bindMatrix); n.parent.add(o); o.position.copy(n.position); o.quaternion.copy(n.quaternion); o.scale.copy(n.scale);
   }
 }
+/* ── m168e ── TINT: a figure's texture recoloured once per variant (ירון 14.12: "השעיר שחור, זה טוב נצטרך גם אחד לבן ואחד חום ואחד עם
+ * כתמים. אם אנחנו יודעים לקודד את זה"). The goat's hair is the dark low-saturation part of its map (luminance under ~0.3); horns,
+ * hooves, the inner ears and the eyes are brighter or darker and keep their colour. The hair keeps its own light and shade (the
+ * strands), only its colour moves to the variant's. 'menumar' = large white patches over the black (a smooth noise in the map's
+ * space), as a piebald goat. 'yonaLavan' = a white dove from the grey rock pigeon (its feet, eyes and beak keep their colour). */
+const TINTS = {
+  lavan: { c: [0.93, 0.9, 0.83], lo: 0.6, hi: 0.4 }, chum: { c: [0.55, 0.34, 0.18], lo: 0.5, hi: 0.55 },
+  menumar: { c: [0.93, 0.9, 0.83], lo: 0.6, hi: 0.4, spots: true }, yonaLavan: { c: [0.97, 0.96, 0.93], lo: 0.72, hi: 0.28, sat: 0.22, top: 0.75 },
+};
+const TINTED = new Map();
+function hash2(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function vnoise(x, y) { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  return (hash2(ix, iy) * (1 - u) + hash2(ix + 1, iy) * u) * (1 - v) + (hash2(ix, iy + 1) * (1 - u) + hash2(ix + 1, iy + 1) * u) * v; }
+export function tintPixels(px, W, H, kind) {   // px: RGBA bytes (sRGB) → recoloured in place
+  const T = TINTS[kind]; if (!T) return px;
+  const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+    const L = 0.299 * r + 0.587 * g + 0.114 * b, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx > 0 ? (mx - mn) / mx : 0;
+    // how much this pixel is "hair": dark-to-mid, unsaturated; the darkest (pupils, mouth) and the bright (horn, hoof) stay
+    let w = (1 - sm(T.top || 0.3, (T.top || 0.3) + 0.12, L)) * sm(0.025, 0.06, L) * (1 - sm(T.sat || 0.35, (T.sat || 0.35) + 0.15, sat));
+    if (T.spots) { const n = vnoise(x / W * 7, y / H * 7) * 0.65 + vnoise(x / W * 19, y / H * 19) * 0.35; w *= sm(0.5, 0.56, n); }
+    if (w <= 0.001) continue;
+    const k = T.lo + T.hi * Math.min(1.4, L / (kind === 'yonaLavan' ? 0.5 : 0.22));
+    for (let c = 0; c < 3; c++) { const v = Math.min(1, T.c[c] * k); px[i + c] = Math.round((px[i + c] / 255 * (1 - w) + v * w) * 255); }
+  }
+  return px;
+}
+function tintMap(id, kind, map) {
+  const key = id + ':' + map.uuid; if (TINTED.has(key)) return TINTED.get(key);
+  let tex = map;
+  try {
+    const im = map.image, W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, W, H); tintPixels(d.data, W, H, kind); x.putImageData(d, 0, 0);
+    tex = map.clone(); tex.source = new THREE.Source(c); tex.needsUpdate = true;   // (a new source: a clone shares the original's, and setting .image would recolour every copy)
+  } catch (e) { /* the black one */ }
+  TINTED.set(key, tex); return tex;
+}
+
 /** the figure's glTF, parsed once (never fetch a data: URL: the artifact frame's CSP refuses it — docs in mikdash-artifact-csp) */
 export function loadDmut(id) {
+  const R0 = DMUT[id]; if (R0 && R0.file) id = R0.file;   // ── m168e ── (a variant loads its model's file once)
   const R = DMUT[id], url = globalThis.__DMUT_FILES && globalThis.__DMUT_FILES[id]; if (!R || !url) return Promise.reject(new Error('dmut: no figure ' + id));
   if (CACHE.has(id)) return CACHE.get(id);
   if (!LOADER) { LOADER = new GLTFLoader(); try { LOADER.setMeshoptDecoder(MeshoptDecoder); } catch (e) { /* */ } }
@@ -205,9 +253,11 @@ export function createDmut(id, o = {}) {
   if (o.scene) o.scene.add(root);
   const ready = loadDmut(id).then((g) => {
     const model = SU.clone(g.scene); st.model = model; st.h = g.h; st.clips = g.clips;
+    const R = DMUT[id] || {};
+    if (R.skip) { st.clips = {}; for (const k in g.clips) if (!R.skip.includes(k)) st.clips[k] = g.clips[k]; }   // ── m168e ──
     model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.bones[n.name] = n; });
     root.add(model); st.mixer = new THREE.AnimationMixer(model);
-    st.life = addLife(model, id, { look: o.look });   // ── m168c ── blink, breath, look (life.js)
+    st.life = o.life === false || R.bird ? null : addLife(model, id, { look: o.look });   // ── m168c ── blink, breath, look (life.js)
     // ── m168d ── ירון 14.12 "גיוון": no two copies of a figure alike — a slightly different height (±5 %), a warmer or cooler,
     // lighter or darker cast over the whole texture (±7 %), and each starts its loop at its own moment (not a row moving as one)
     if (o.vary !== false) {
@@ -219,6 +269,7 @@ export function createDmut(id, o = {}) {
         if (!st.life) { if (!done.has(n.material)) { const m = n.material.clone(); done.add(m); n.material = m; } }
         if (!n.material.userData.varied) { n.material.color.multiply(new THREE.Color(k * (1 + warm), k, k * (1 - warm))); n.material.userData.varied = true; } });
     }
+    if (R.tint) model.traverse((n) => { if (n.isMesh && n.material && n.material.map) { if (o.vary === false) n.material = n.material.clone(); n.material.map = tintMap(id, R.tint, n.material.map); n.material.needsUpdate = true; } });   // ── m168e ──
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
     if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);

@@ -35,6 +35,7 @@ import * as TX from './tex.js';
 import { HOUSE_IN, carve } from './temple.js';
 import { rng, clamp, lerp, smooth } from './util.js';
 import { kliMesh, kelimOn, setEnv as kliEnv, setHi as kliHi } from './game/dmuyot/kelim.js';   // ── m168 ──
+import { startYonim } from './game/dmuyot/yonim.js';   // ── m168e ── the white doves over the court
 
 const TEF = 1 / 6;                    // a tefach, in amot
 const FLOOR = HOUSE_IN.floor;         // 22
@@ -411,6 +412,7 @@ export function createSanctuary(ctx) {
   const root = new THREE.Group(); root.name = 'sanctuary'; scene.add(root);
   const inner = new THREE.Group(); inner.name = 'sanctuary-in'; root.add(inner);          // the Heichal (culled outside)
   const innerK = new THREE.Group(); innerK.name = 'sanctuary-kodesh'; root.add(innerK);   // the Kodesh HaKodashim
+  try { startYonim(root); } catch (e) { /* (no flock) */ }   // ── m168e ──
   let time = 0;
   const baseFov = camera.fov;
 

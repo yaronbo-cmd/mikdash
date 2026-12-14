@@ -132,7 +132,7 @@
 | mikdash-14-menahel-avoda-v4.glb | מנהל עבודה, פנים חדשות | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 17.9MB |
 | mikdash-15-socher-v4.glb | סוחר, מצנפת בד | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Kneel_Both_Knees, Full_Prostration, Rope_Pull_Lean_Back, Heavy_Hammer_Swing, Idle, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (12) | 17.9MB |
 | mikdash-18-keves-v3.glb | איל, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 17.9MB |
-| mikdash-19-par-v3.glb | פר, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 13.0MB |
+| mikdash-19-par-v3.glb | פר, מראה טבעי, שלד ארבע-רגלי (הוחלף ב-v4) | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 13.0MB |
 | mikdash-20-sair-v3.glb | שעיר, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 18.6MB |
 | mikdash-22-shor-masa-v3.glb | שור משא, מראה טבעי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01, fawn_idle01 (6) | 15.1MB |
 | mikdash-21-tor-v3.glb | תור, שלד בלי תנועות | שלד בלי תנועות | 14.1MB |
@@ -163,4 +163,5 @@
 | mikdash-80-lechem-hapanim-v1.glb | לחם הפנים (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.9MB |
 | mikdash-81-dfus-lechem-hapanim-v1.glb | דפוס לחם הפנים, זהב (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 11.8MB |
 | mikdash-82-tanur-v1.glb | תנור (חדש), ריאליסטי 30K, טקסטורה 2048 | כלי | 18.5MB |
-| mikdash-19-par-v4-static.glb | פר שרירי, סטטי (בלי שלד עדיין), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.1MB |
+| mikdash-19-par-v4-static.glb | פר שרירי, סטטי (מקור בלי שלד של v4), ריאליסטי 30K, טקסטורה 2048 | כלי | 15.1MB |
+| mikdash-19-par-v4.glb | פר שרירי, שלד ארבע-רגלי | cattle_Frun, cattle_Fwalk, cattle_alert, cattle_idle, cattle_idle01 (5) | 16.4MB |

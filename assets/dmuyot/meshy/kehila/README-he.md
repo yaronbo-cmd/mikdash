@@ -19,5 +19,8 @@
 | kehila-11-etz-zayit | עץ זית עתיק | (ללא שם) | https://www.meshy.ai/posts/01a24a3b-6b5f-73ed-80e3-6a9e7ff23fcb |
 | kehila-12-chamor | חמור | Donkey | https://www.meshy.ai/posts/01a1d5b9-67fd-71e2-ba24-355da48f3bf5 |
 | kehila-14-chamor-masa | חמור עם משא | Stone Age Mule | https://www.meshy.ai/posts/01a04f2c-b559-7762-976e-809a55561992 |
+| kehila-15-dekel-tamar | דקל תמר | Phoenix canariensis | https://www.meshy.ai/posts/01a09bcb-0d62-74e9-9bea-36114ae4aa37 |
+| kehila-17-sakei-tvua | שקי תבואה | Rustic Burlap Grain Sacks | https://www.meshy.ai/posts/01a20e5b-3438-7040-8284-da693ead93ef |
+| kehila-18-sak | שק יוטה | Burlap Sack | https://www.meshy.ai/posts/019f9174-093c-792a-8685-37d3ebd03577 |
 
 הערות: הדגמים נוצרו בידי משתמשים אחרים ולא נבדקו מול המקורות. בית המלאכה בסגנון יווני־רומי. לפני שימוש במשחק לבדוק שאין בדגם פרט שאינו מתאים.

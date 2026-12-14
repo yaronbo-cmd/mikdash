@@ -1,3 +1,4 @@
+import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 /* ── build 136 ── h136/look.js — what the things of stage 13 look like (spec docs/specs/shlav-13-he.md v4, "המראה"): white stone against
  * painted wood (the lintels "מצוירות ומכוירות", Bartenura: simple bands of colour, low-poly), cedar poles, gold chains and crowns, the
  * sky-blue and gold of the two hands. Low-poly and big.
@@ -96,8 +97,13 @@ export function kohenClimber(X) {
     }
   };
   g.userData.arms = { R: aR, L: aL };
-  // ── m168d ── NOT swapped yet: the player drags each hand up the chain, so the hands are the game; a Meshy kohen here needs his arms
-  // reaching those hands (the arm IK of hero-dmut.js) — next step
+  // ── m168d ── ירון 14.12: a Meshy kohen on the chains. The player drags each hand up the chain, so the hands are the game: the old
+  // hands and bracelets stay where the act puts them, and the Meshy arms reach them every frame (reachArms in dmuyot/index.js);
+  // his right side is the old one's (−z), so he faces −x; his legs climb (Walk_Up_Stairs)
+  g.userData.dmutAct = 'climb';
+  const _hR = new T.Vector3(), _hL = new T.Vector3(), _pole = new T.Vector3();
+  g.userData.dmutReach = () => { aR.userData.hd.getWorldPosition(_hR); aL.userData.hd.getWorldPosition(_hL); _pole.set(0, -1, 0); return { R: _hR, L: _hL, pole: _pole }; };
+  swapDmut(g, 'kohen-shura', { face: '-x', keep: [aR.userData.br, aL.userData.br, aR.userData.hd, aL.userData.hd] });
   return g;
 }
 /** a rope as a tube along a sagging curve (rebuilt only when it changes) */

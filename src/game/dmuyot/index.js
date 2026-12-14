@@ -284,6 +284,7 @@ function ambLoop(t) {
     const want = g.userData.dmutAct || (E.sp > 0.5 * (F.height / 3.5) ? 'walk' : 'idle');
     F.play(want, want === 'walk' ? { speed: Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
     F.update(dt);
+    if (g.userData.dmutReach) { try { const r = g.userData.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }   // ── m168d ──
   }
   rehide();   // ── m168d ──
   if (AMB.size) requestAnimationFrame(ambLoop); else { ambOn = false; ambT = 0; }
@@ -329,3 +330,35 @@ export function swapDmut(group, id, o = {}) {
 const E_HIDE = new Map();
 /** (called by the ambient loop) an act that shows a hidden old part again is undone */
 function rehide() { for (const [F, list] of E_HIDE) { if (!F.root.parent) { E_HIDE.delete(F); continue; } for (const m of list) if (m.visible) m.visible = false; } }
+
+/* ── m168d ── ARMS TO HANDS: a two-bone reach for an ambient figure whose old body's hands were the game (stage 13's chains: the player
+ * drags each hand up). group.userData.dmutReach() → { R: Vector3, L: Vector3 } (world) or null; after the clip, each arm is turned so
+ * its hand lands there (the elbow bends out and down). */
+const _rS = new THREE.Vector3(), _rE = new THREE.Vector3(), _rW = new THREE.Vector3(), _rT = new THREE.Vector3(), _rP = new THREE.Vector3(), _rq = new THREE.Quaternion(), _rq2 = new THREE.Quaternion(), _ra = new THREE.Vector3(), _rb = new THREE.Vector3();
+function aim(bone, from, to) {   // turn `bone` (world) so the direction from→(its child now) becomes from→to
+  bone.getWorldPosition(_rS);
+  _ra.copy(from).sub(_rS).normalize(); _rb.copy(to).sub(_rS).normalize();
+  if (_ra.lengthSq() < 1e-8 || _rb.lengthSq() < 1e-8) return;
+  _rq.setFromUnitVectors(_ra, _rb);
+  bone.getWorldQuaternion(_rq2); _rq2.premultiply(_rq);
+  bone.parent.getWorldQuaternion(_rq); bone.quaternion.copy(_rq.invert().multiply(_rq2));
+  bone.updateMatrixWorld(true);
+}
+export function reachArms(F, R, L, pole = new THREE.Vector3(0, -1, 0)) {
+  for (const [side, T] of [['R', R], ['L', L]]) {
+    if (!T) continue;
+    const up = F.bone(side === 'R' ? 'armR' : 'armL'), lo = F.bone(side === 'R' ? 'foreR' : 'foreL'), hd = F.bone(side === 'R' ? 'handR' : 'handL');
+    if (!up || !lo || !hd) continue;
+    up.updateMatrixWorld(true);
+    up.getWorldPosition(_rS); lo.getWorldPosition(_rE); hd.getWorldPosition(_rW);
+    const a = _rS.distanceTo(_rE), b = _rE.distanceTo(_rW);
+    _rT.copy(T).sub(_rS); let d = _rT.length(); d = Math.min(a + b - 1e-3, Math.max(Math.abs(a - b) + 1e-3, d)); _rT.setLength(d);
+    // the elbow: along the reach, pushed toward the pole
+    const x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x));
+    const dir = _rT.clone().normalize(), side2 = pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+    _rP.copy(_rS).addScaledVector(dir, x).addScaledVector(side2, h);
+    aim(up, _rE, _rP);
+    lo.getWorldPosition(_rE); hd.getWorldPosition(_rW);
+    aim(lo, _rW, _rT.add(_rS));
+  }
+}

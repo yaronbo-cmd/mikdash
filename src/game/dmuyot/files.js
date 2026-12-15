@@ -59,6 +59,8 @@ import O14 from '../../../assets/olam/k14-chamor-masa.glb';
 import O15 from '../../../assets/olam/k15-dekel-tamar.glb';
 import O17 from '../../../assets/olam/k17-sakei-tvua.glb';
 import O18 from '../../../assets/olam/k18-sak.glb';
+// ── m168g ── the big Meshy tools in the game so far: the stone sledge (stage 1's hauling); the rest are packed in assets/kelim, wired when their place is decided
+import B79 from '../../../assets/kelim/79-mizchelet-avanim-v3.glb';
 globalThis.__DMUT_FILES = {
   keves: A18, par: A19, sair: A20, 'shor-masa': A22, tor: A21, 'ben-yona': A21b,   // ── m168d ──
   'naar-avoda': F01,
@@ -92,4 +94,5 @@ globalThis.__KELIM_FILES = {
   '22-shor-masa': K7,
   '80-lechem-hapanim': K80,
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
+  '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools
 };

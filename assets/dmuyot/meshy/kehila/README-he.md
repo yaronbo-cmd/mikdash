@@ -22,5 +22,26 @@
 | kehila-15-dekel-tamar | דקל תמר | Phoenix canariensis | https://www.meshy.ai/posts/01a09bcb-0d62-74e9-9bea-36114ae4aa37 |
 | kehila-17-sakei-tvua | שקי תבואה | Rustic Burlap Grain Sacks | https://www.meshy.ai/posts/01a20e5b-3438-7040-8284-da693ead93ef |
 | kehila-18-sak | שק יוטה | Burlap Sack | https://www.meshy.ai/posts/019f9174-093c-792a-8685-37d3ebd03577 |
+| kehila-13-chamor-ritma | חמור רתום | Donkey | https://www.meshy.ai/posts/01a072ff-a4a8-7235-ad88-d364558d9971 |
+| kehila-19-beer-even | באר אבן עגולה | Circular Grey Stone Well | https://www.meshy.ai/posts/01a20d1e-4e80-72ce-8cfd-8cfafab85c4b |
+| kehila-20-bayit-even | בית אבן | Rustic Stone Cottage Facade | https://www.meshy.ai/posts/01a1f9df-62d4-778c-8dd2-b8b3346fed2b |
+| kehila-21-bayit-chatzer | בית אבן עם חצר | Rustic Stone Courtyard | https://www.meshy.ai/posts/01a1f9df-62af-7375-8b0f-a073013b30dc |
+| kehila-22-manof-galgal | מנוף גלגל דריכה | Medieval Wooden Construction Crane | https://www.meshy.ai/posts/01a20d9d-d545-7201-9942-eebfcccbb906 |
+| kehila-23-manof-galgal-b | מנוף גלגל דריכה גדול | Timber Counterweight Trebuchet | https://www.meshy.ai/posts/01a2344a-4eb8-7514-8ca7-c09dffb10c19 |
+| kehila-24-manof-zroa | מנוף זרוע על בסיס אבן (יש בו גלגל שיניים מברזל) | Medieval Wooden Crane | https://www.meshy.ai/posts/01a1ca40-17dc-7535-b182-7c39852870f7 |
+| kehila-25-misgeret-galgalot | מסגרת הרמה עם שתי גלגלות (חישוקי ברזל) | support avec corde | https://www.meshy.ai/posts/01a09d28-9ef4-73ef-919d-3d1804ed87c8 |
+| kehila-26-pigum-etz | פיגום עץ | Weathered Wooden scaffold | https://www.meshy.ai/posts/01a1ecd1-afbe-7530-bd4b-9224ec119840 |
+| kehila-27-migdal-pigum | מגדל פיגום עם סולמות | Timber Scaffold Tower | https://www.meshy.ai/posts/01a2225c-b432-72ec-b650-5d23d9d64b8e |
+| kehila-29-kanenet | כננת עץ (חישוקי ברזל) | Winch - Realistic Prop | https://www.meshy.ai/posts/01a0bb74-8fc5-7247-90bb-070c81470a95 |
+| kehila-30-kanenet-chevel | כננת סיבוב עם חבל | Capstan | https://www.meshy.ai/posts/01a1ca3e-2ab2-73f9-8a69-a7811e69957e |
+| kehila-31-aremat-avanim | ערמת אבנים | Pile of Ancient Stones and Rubble | https://www.meshy.ai/posts/01a16837-9450-70fd-a698-14cd83adaa20 |
+| kehila-32-galgelet | גלגלת עץ כפולה עם חבל | 滑轮组 | https://www.meshy.ai/posts/019cacb6-887d-74dc-9e71-a03ce6ea701a |
+| kehila-33-sulam | סולם עץ | Rustic Stylized Wooden Ladder | https://www.meshy.ai/posts/01a1f616-138f-74b1-98cf-52b60f5fdb59 |
+| kehila-34-sulam-kashur | סולם קשור בחבלים | (High Detailed, PBR) ancient ladder | https://www.meshy.ai/posts/019dc0dc-9ba4-70c0-b825-261c1523f203 |
+| kehila-35-agalat-yad | עגלת יד | Rustic Medieval Wooden Handcart | https://www.meshy.ai/posts/01a26d8a-9d06-7537-bbf2-b6c1fa0c3a26 |
+| kehila-36-machtzeva | מחצבה עם מנוף | Carrière | https://www.meshy.ai/posts/01a148da-9de4-748e-8c88-b89d99ba1989 |
 
 הערות: הדגמים נוצרו בידי משתמשים אחרים ולא נבדקו מול המקורות. בית המלאכה בסגנון יווני־רומי. לפני שימוש במשחק לבדוק שאין בדגם פרט שאינו מתאים.
+
+
+15.12: נוספו 18 פריטים (13, 19–27, 29–36), כולם CC0. מספר 28 לא קיים (פיגום מתכת, נפסל). בכמה כלי עבודה יש חישוקי ברזל או גלגל שיניים: לבדוק מול המקורות לפני שימוש.

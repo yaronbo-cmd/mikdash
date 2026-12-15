@@ -12,7 +12,8 @@ import { sawBench as crewsSawBench } from './crews.js';   // ── site14 ─�
 import * as TX from './tex.js';
 import { PROJ } from './game/content.js';   // ── site15 ── (a task's stones are the game's logical ones, PROJ C×P: the scenes map them to the world's)
 // ── h115 ── the address grid (game/world/grid.js): the hill's cells by id (column × row over the whole platform), the waste pits after
-import { attachHeroDmut } from './game/dmuyot/hero-dmut.js';   // ── m168 ── the Meshy body over the player's kohen
+import { attachHeroDmut } from './game/dmuyot/hero-dmut.js';
+import { giborA, giborB } from './game/dmuyot/gibor.js';   // ── m168h ── the hero: the boy 86 (ירון 15.12), ?gibor= for the others / the old teen   // ── m168 ── the Meshy body over the player's kohen
 import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
 const CG = (() => {
@@ -3101,7 +3102,7 @@ export function createStages(ctx) {
   scene.add(hero.mesh, hero.ring);
   // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body.
   // While building he wears the work clothes, not the priestly garments (osef-he.md §7, approved 30.11): the Meshy 'naar-avoda'
-  const HD = dmutOn() ? attachHeroDmut({ HB, id: 'naar-avoda', grip: () => !!(hero.toolIn || hero.stroke) }) : null;
+  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke) }) : null;
   try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
   // ── /m168 ──
   hero.mesh.visible = hero.ring.visible = false;
@@ -4250,6 +4251,9 @@ export function createStages(ctx) {
     const fv = Math.min(H.fade, H.edgeF === undefined ? 1 : H.edgeF);   // ── site14 ── (the edge's fade)
     const s = HERO_S * (fv < 1 ? Math.max(0.001, fv) : 1);
     H.mesh.scale.setScalar(s);
+    // ── m168h ── ירון 15.12: in the service (the 'mishmar' shift) the hero is the young kohen of his/her skin — also a girl — and on
+    // leaving it he/she is the chosen child again; no re-choosing (docs/specs/shlav-b-giborim-he.md). Checked once a second.
+    if (HD && (hero.giborT = (hero.giborT || 0) + 1) % 60 === 0) { try { const g = globalThis.__T && globalThis.__T.game, want = g && g.h109 && g.h109.site === 'mishmar' ? giborB() : giborA(); if (HD.state().id !== want) HD.setId(want); } catch (e) { /* */ } }
     if (HD) { try { HD.update(); } catch (e) { if (!HD.err1) { HD.err1 = 1; console.warn('[m168] hero dmut', e && e.message); } } }   // ── m168 ──
     H.ring.position.set(H.x, H.y + 0.06, H.z);
     H.ring.material.opacity = 0.75 + 0.25 * Math.sin(time * 3.2);

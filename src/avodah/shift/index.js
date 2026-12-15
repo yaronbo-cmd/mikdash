@@ -21,6 +21,7 @@ import * as M3 from '../../match3/index.js';
 import { openScore } from './score35.js';   // ── fable32 (build 14) ── the one score ── /fable32 ──
 import { createHero35 } from './hero35.js';   // ── fable32 (build 15) ── the real kohen ── /fable32 ──
 import { onTick } from './draw.js';
+import { giborB } from '../../game/dmuyot/gibor.js';   // ── m168h ── the young kohen by the hero's skin, also for a girl (shlav-b-giborim-he.md)
 const WORLD = { pilgrims: createPilgrims, stations: createStations, STATIONS, camera: createShiftCam, walk: createWalk, gate: GATE_SPOT, kit: null /* (draw.js: the day's shared kit) */ };
 if (typeof location !== 'undefined' && /[?&]shiftstub=1\b/.test(location.search || '')) { WORLD.pilgrims = WORLD.stations = WORLD.camera = WORLD.walk = WORLD.gate = null; }   // (tests: the engine alone on the stubs)
 // ── /shift29-world ──
@@ -48,7 +49,7 @@ export function mountShift(o = {}) {
   let H35 = null, offH35 = null;
   function hero35() {
     if (H35 || globalThis.__SH_NOHERO35 || !(o.rig && o.rig.scene)) return H35;
-    try { H35 = createHero35({ scene: o.rig.scene, S: S() }); offH35 = onTick((ms, dt) => { try { H35.update(dt); } catch (e) { /* */ } }); } catch (e) { console.warn('[shift] hero35', e && e.message); H35 = null; }
+    try { H35 = createHero35({ id: giborB(), noScale: true, vary: false, scene: o.rig.scene, S: S() }); offH35 = onTick((ms, dt) => { try { H35.update(dt); } catch (e) { /* */ } }); } catch (e) { console.warn('[shift] hero35', e && e.message); H35 = null; }
     return H35;
   }
   // ── /fable32 ──

@@ -6,11 +6,13 @@
  *   const C = createCrowdDmut({ scene }) → C.take(a) (bool: draw the Meshy one) · C.frame(list, cam, dt) · C.state()
  * ── /m168 ── */
 import { createDmut, idFor, GOVA } from './index.js';
+import { giborA } from './gibor.js';   // ── m168h ──
 
 export const CROWD = Object.freeze({ MAX: 10, NEAR: 90, POOL: 14 });
 const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha' };
-const WOMEN = ['olat-regel', 'naara-chag', 'isha-ola-regel'];   // ── m168f ── + the new variety figures
-const MEN_OLAH = ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled'];
+const NOT_ME = (L) => L.filter((x) => x !== giborA());   // ── m168h ── the heroes not chosen walk as children in the crowd; never the player's own
+const WOMEN = NOT_ME(['olat-regel', 'naara-chag', 'isha-ola-regel', 'yalda-a', 'yalda-b']);   // ── m168f ── + the new variety figures
+const MEN_OLAH = NOT_ME(['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled', 'yeled-kehe']);
 
 export function createCrowdDmut({ scene, actorS = 1.1 }) {
   const pool = new Map();      // a → figure

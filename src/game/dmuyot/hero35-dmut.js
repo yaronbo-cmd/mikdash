@@ -15,7 +15,7 @@ export const K2A = Object.freeze({
 
 export function createHero35Dmut(o = {}) {
   const S = o.S || null, hp = { x: 0, y: 16, z: 0, yaw: 0, vis: true };
-  const F = createDmut(o.id || 'naar-kehuna', { scene: o.scene, height: o.height || GOVA.adam });
+  const F = createDmut(o.id || 'naar-kehuna', { scene: o.scene, height: o.height || GOVA.adam, noScale: o.noScale, vary: o.vary });   // ── m168h ── noScale/vary for the player
   const st = { cur: '', acting: null, t: 0, n: 0, hidOld: false };
   F.follow(() => {
     try { if (S && S.heroXYZ) S.heroXYZ(hp); } catch (e) { /* */ }

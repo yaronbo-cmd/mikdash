@@ -23,3 +23,11 @@
 - 21-tor הוא עז ולא תור (לבקש מחדש מ־Meshy); 26-makosh יצא עם ידיים.
 - כבש Meshy עם סימוני מום; כלים קטנים (מחתה, מזרק וכו') לא מחוברים עדיין.
 - הגובה (3.5/3.9 אמה) עדיין לא נבחר ע"י ירון; ברירת מחדל 3.9.
+
+## 15.12 ערב — הגיבורים (m168h)
+- דמות השחקן בבנייה = הילד 86 (`yeled`); src/game/dmuyot/gibor.js: giborA() / giborB(); בחירה זמנית ‎?gibor=yeled|yeled-kehe|yalda-a|yalda-b‎ או localStorage 'mikdash.gibor'; הנער הישן: ‎?gibor=naar-avoda‎.
+- במשמרת (h109.site === 'mishmar') הגוף מתחלף אוטומטית לכהן הצעיר לפי צבע העור (91 בהיר / 92 כהה), גם לילדה, וחוזר ביציאה (stages.js, בדיקה פעם בשנייה). המשמרת הישנה (avodah/shift) והמחנה: createHero35 עם id, noScale, vary:false.
+- הגיבורים שלא נבחרו = ילדים בקהל (ROLE_IDS olah, crowd-dmut), לעולם לא פני השחקן (idFor מסנן).
+- כף 46-v4 ושופר 59-v4 ארוזים ב-assets/kelim, לא מוטמעים (אין להם עדיין מקום כמודל Meshy במשחק).
+- פתוח: מסך בחירת 4 הגיבורים באוסף (base141/catalog) = אפיון + אישור ירון לפני קוד.
+- צילום: /mnt/project-files/mikdash/dmuyot/giborim-bamischak-168.jpg; רובוט tools/p168/gibor.cjs.

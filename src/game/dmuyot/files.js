@@ -24,6 +24,12 @@ import F84 from '../../../assets/dmuyot/84-ole-regel-zaken-v1.glb';
 import F85 from '../../../assets/dmuyot/85-isha-ola-regel-v1.glb';
 import F86 from '../../../assets/dmuyot/86-yeled-v1.glb';
 import F87 from '../../../assets/dmuyot/87-banai-chason-v1.glb';
+// ── m168h ── the heroes (ירון 15.12): a dark-skinned boy, two girls, and the hero at twenty in priestly garments, light and dark
+import F88 from '../../../assets/dmuyot/88-yeled-kehe-v1.glb';
+import F89 from '../../../assets/dmuyot/89-yalda-a-v1.glb';
+import F90 from '../../../assets/dmuyot/90-yalda-b-v1.glb';
+import F91 from '../../../assets/dmuyot/91-kohen-tzair-bahir-v1.glb';
+import F92 from '../../../assets/dmuyot/92-kohen-tzair-kehe-v1.glb';
 
 // ── the vessels and animals (dmuyot/kelim.js) ──
 import K0 from '../../../assets/kelim/67-menora-v3.glb';   // ── m168d ── v3 (30K faces at the source; rounded branches, hexagonal base — ירון's choice; old file kept)
@@ -84,6 +90,7 @@ globalThis.__DMUT_FILES = {
   'ole-regel': F16,
   'olat-regel': F17,
   'ole-regel-kehe': F83, 'ole-regel-zaken': F84, 'isha-ola-regel': F85, yeled: F86, 'banai-chason': F87,   // ── m168f ──
+  'yeled-kehe': F88, 'yalda-a': F89, 'yalda-b': F90, 'kohen-tzair-bahir': F91, 'kohen-tzair-kehe': F92,   // ── m168h ──
 };
 
 globalThis.__KELIM_FILES = {

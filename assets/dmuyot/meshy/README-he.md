@@ -23,9 +23,9 @@
 | mikdash-16-ole-regel.glb | עולה רגל (הוחלף ב-v3, נשמר כגיבוי) | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Heavy_Hammer_Swing, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (9) | 12.4MB |
 | mikdash-17-olat-regel.glb | עולת רגל (הוחלף ב-v3, נשמר כגיבוי) | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Female_Bend_Over_Pick_Up_Inspect, Heavy_Hammer_Swing, Push_and_Walk_Forward, Victory_Cheer (9) | 11.1MB |
 | mikdash-08-kohen-gadol-lavan.glb | כהן גדול (בגדי לבן) | Running, Walking, Back_Carry_Shoulder, Rope_Pull_Standing, Walk_Up_Stairs, Heavy_Hammer_Swing, Male_Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer (9) | 11.7MB |
-| mikdash-23-patish.glb | פטיש | כלי | 5.7MB |
+| mikdash-23-patish.glb | פטיש (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 5.7MB |
 | mikdash-60-kinor.glb | כינור (הוחלף ב-v3) | כלי | 8.6MB |
-| mikdash-28-garzen.glb | גרזן | כלי | 7.3MB |
+| mikdash-28-garzen.glb | גרזן (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.3MB |
 | mikdash-59-shofar.glb | שופר (הוחלף ב-v3) | כלי | 6.6MB |
 | mikdash-57-kalpi.glb | קלפי (הוחלף, סגנון ריאליסטי 14.12) | כלי | 6.2MB |
 | mikdash-56-sakin.glb | סכין (הוחלף, סגנון ריאליסטי 14.12) | כלי | 6.2MB |
@@ -39,23 +39,23 @@
 | mikdash-48-teni.glb | טני (הוחלף ב-v3) | כלי | 5.1MB |
 | mikdash-47-bazach.glb | בזך (הוחלף ב-v3) | כלי | 6.6MB |
 | mikdash-46-kaf.glb | כף (הוחלף ב-v3) | כלי | 6.2MB |
-| mikdash-24-makevet.glb | מקבת | כלי | 6.0MB |
-| mikdash-25-izmel.glb | איזמל | כלי | 5.6MB |
-| mikdash-26-makosh.glb | מכוש (שגוי: יד אדם; הוחלף ב-26-makosh-v2) | כלי | 8.9MB |
-| mikdash-27-masor.glb | מסור | כלי | 7.9MB |
-| mikdash-29-kne-mida.glb | קנה מידה | כלי | 7.6MB |
-| mikdash-30-anach.glb | אנך | כלי | 6.0MB |
-| mikdash-31-chevel-mida.glb | חבל מידה (שגוי: יצור ספירלי; הוחלף ב-31-chevel-mida-v2) | כלי | 10.3MB |
-| mikdash-32-manof-yad.glb | מנוף יד | כלי | 5.9MB |
-| mikdash-33-teriz.glb | טריז | כלי | 6.8MB |
+| mikdash-24-makevet.glb | מקבת (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 6.0MB |
+| mikdash-25-izmel.glb | איזמל (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 5.6MB |
+| mikdash-26-makosh.glb | מכוש (שגוי: יד אדם; הוחלף ב-26-makosh-v2) (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 8.9MB |
+| mikdash-27-masor.glb | מסור (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.9MB |
+| mikdash-29-kne-mida.glb | קנה מידה (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.6MB |
+| mikdash-30-anach.glb | אנך (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 6.0MB |
+| mikdash-31-chevel-mida.glb | חבל מידה (שגוי: יצור ספירלי; הוחלף ב-31-chevel-mida-v2) (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 10.3MB |
+| mikdash-32-manof-yad.glb | מנוף יד (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 5.9MB |
+| mikdash-33-teriz.glb | טריז (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 6.8MB |
 | mikdash-34-sal.glb | סל | כלי | 9.3MB |
 | mikdash-35-kad-mayim.glb | כד מים | כלי | 5.4MB |
 | mikdash-36-sulam.glb | סולם | כלי | 5.2MB |
-| mikdash-37-alunka.glb | אלונקה | כלי | 7.4MB |
+| mikdash-37-alunka.glb | אלונקה (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.4MB |
 | mikdash-38-galgelet.glb | גלגלת | כלי | 8.0MB |
-| mikdash-39-kaf-tayachim.glb | כף טייחים | כלי | 5.5MB |
-| mikdash-40-et.glb | את | כלי | 7.4MB |
-| mikdash-41-megila.glb | מגילה | כלי | 6.1MB |
+| mikdash-39-kaf-tayachim.glb | כף טייחים (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 5.5MB |
+| mikdash-40-et.glb | את (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.4MB |
+| mikdash-41-megila.glb | מגילה (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 6.1MB |
 | mikdash-42-mizrak.glb | מזרק (שגוי: בפועל את; הוחלף ב-42-mizrak-v2) | כלי | 7.0MB |
 | mikdash-43-machta.glb | מחתה (שגוי: בפועל מזרק הזהב, הועתק ל-42-mizrak-v2; הוחלף ב-43-machta-v2) | כלי | 5.9MB |
 | mikdash-44-mazleg.glb | מזלג (הוחלף ב-v3) | כלי | 6.1MB |
@@ -102,8 +102,8 @@
 | mikdash-64-avuka.glb | אבוקה (הוחלף, סגנון ריאליסטי 14.12) | כלי | 22.4MB |
 | mikdash-65-lulav.glb | לולב (הוחלף, סגנון ריאליסטי 14.12) | כלי | 24.5MB |
 | mikdash-66-sal-bikurim.glb | סל ביכורים (הוחלף, סגנון ריאליסטי 14.12) | כלי | 32.0MB |
-| mikdash-26-makosh-v2.glb | מכוש, מחליף את 26 | כלי | 20.5MB |
-| mikdash-31-chevel-mida-v2.glb | חבל מידה, מחליף את 31 | כלי | 30.9MB |
+| mikdash-26-makosh-v2.glb | מכוש, מחליף את 26 (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 20.5MB |
+| mikdash-31-chevel-mida-v2.glb | חבל מידה, מחליף את 31 (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 30.9MB |
 | mikdash-43-machta-v2.glb | מחתה, מחליף את 43 (הוחלף ב-v3) | כלי | 28.8MB |
 | mikdash-42-mizrak-v2.glb | מזרק (עותק של 43-machta הישן, שהוא בפועל המזרק) (הוחלף ב-v3) | כלי | 5.9MB |
 | mikdash-43-machta-v3.glb | מחתה, 10K פאות, טקסטורה 2048 | כלי | 14.1MB |
@@ -179,3 +179,19 @@
 | mikdash-90-yalda-b-v1.glb | ילדה ב (גיוון) | 12 תנועות | 17.9MB |
 | mikdash-91-kohen-tzair-bahir-v1.glb | כהן צעיר בהיר (גיוון) | 12 תנועות | 18.1MB |
 | mikdash-92-kohen-tzair-kehe-v1.glb | כהן צעיר כהה (גיוון) | 12 תנועות | 18.9MB |
+| mikdash-23-patish-v4.glb | פטיש, ריאליסטי 30K, טקסטורה 2048 | כלי | 15.5MB |
+| mikdash-24-makevet-v4.glb | מקבת, ריאליסטי 30K, טקסטורה 2048 | כלי | 14.4MB |
+| mikdash-25-izmel-v4.glb | איזמל, ריאליסטי 30K, טקסטורה 2048 | כלי | 14.0MB |
+| mikdash-26-makosh-v4.glb | מכוש, ריאליסטי 30K, טקסטורה 2048 | כלי | 13.4MB |
+| mikdash-27-masor-v4.glb | מסור, ריאליסטי 30K, טקסטורה 2048 | כלי | 16.3MB |
+| mikdash-28-garzen-v4.glb | גרזן, ריאליסטי 30K, טקסטורה 2048 | כלי | 14.4MB |
+| mikdash-29-kne-mida-v4.glb | קנה מידה, ריאליסטי 30K, טקסטורה 2048 | כלי | 5.8MB |
+| mikdash-30-anach-v4.glb | אנך, ריאליסטי 30K, טקסטורה 2048 | כלי | 17.5MB |
+| mikdash-31-chevel-mida-v4.glb | חבל מידה, ריאליסטי 30K, טקסטורה 2048 | כלי | 17.5MB |
+| mikdash-32-manof-yad-v4.glb | מנוף יד, ריאליסטי 30K, טקסטורה 2048 | כלי | 9.2MB |
+| mikdash-33-teriz-v4.glb | טריז, ריאליסטי 30K, טקסטורה 2048 | כלי | 16.6MB |
+| mikdash-37-alunka-v4.glb | אלונקה, ריאליסטי 30K, טקסטורה 2048 | כלי | 16.1MB |
+| mikdash-39-kaf-tayachim-v4.glb | כף טייחים, ריאליסטי 30K, טקסטורה 2048 | כלי | 15.8MB |
+| mikdash-40-et-v4.glb | את, ריאליסטי 30K, טקסטורה 2048 | כלי | 10.8MB |
+| mikdash-41-megila-v4.glb | מגילה, ריאליסטי 30K, טקסטורה 2048 | כלי | 13.0MB |
+| mikdash-93-oniyat-nikanor-v1.glb | אוניית ניקנור, ספינת סוחר רומית (שלב 06, חדש) | כלי | 17.7MB |

@@ -107,11 +107,11 @@
 | mikdash-43-machta-v2.glb | מחתה, מחליף את 43 (הוחלף ב-v3) | כלי | 28.8MB |
 | mikdash-42-mizrak-v2.glb | מזרק (עותק של 43-machta הישן, שהוא בפועל המזרק) (הוחלף ב-v3) | כלי | 5.9MB |
 | mikdash-43-machta-v3.glb | מחתה, 10K פאות, טקסטורה 2048 | כלי | 14.1MB |
-| mikdash-46-kaf-v3.glb | כף, 10K פאות, טקסטורה 2048 | כלי | 10.8MB |
+| mikdash-46-kaf-v3.glb | כף, 10K פאות, טקסטורה 2048 (הוחלף ב-v4) | כלי | 10.8MB |
 | mikdash-53-melkachayim-v3.glb | מלקחיים, 10K פאות, טקסטורה 2048 | כלי | 8.9MB |
 | mikdash-54-psachter-v3.glb | פסכתר, 10K פאות, טקסטורה 2048 | כלי | 12.5MB |
 | mikdash-58-chatzotzra-v3.glb | חצוצרה, 10K פאות, טקסטורה 2048 | כלי | 5.1MB |
-| mikdash-59-shofar-v3.glb | שופר, 10K פאות, טקסטורה 2048 | כלי | 11.8MB |
+| mikdash-59-shofar-v3.glb | שופר, 10K פאות, טקסטורה 2048 (הוחלף ב-v4) | כלי | 11.8MB |
 | mikdash-60-kinor-v3.glb | כינור, 10K פאות, טקסטורה 2048 | כלי | 13.9MB |
 | mikdash-61-nevel-v3.glb | נבל, 10K פאות, טקסטורה 2048 | כלי | 16.3MB |
 | mikdash-62-metziltayim-v3.glb | מצלתיים, 10K פאות, טקסטורה 2048 | כלי | 11.6MB |
@@ -172,3 +172,10 @@
 | mikdash-87-banai-chason-v1.glb | בנאי חסון (גיוון) | 12 תנועות | 20.8MB |
 
 דגמי קהילה חינמיים (CC0) בתיקייה kehila/, ראו kehila/README-he.md.
+| mikdash-46-kaf-v4.glb | כף (מחליף את v3) | כלי | 14.8MB |
+| mikdash-59-shofar-v4.glb | שופר (מחליף את v3) | כלי | 10.7MB |
+| mikdash-88-yeled-kehe-v1.glb | ילד כהה עור (גיוון) | 12 תנועות | 19.6MB |
+| mikdash-89-yalda-a-v1.glb | ילדה א (גיוון) | 12 תנועות | 19.4MB |
+| mikdash-90-yalda-b-v1.glb | ילדה ב (גיוון) | 12 תנועות | 17.9MB |
+| mikdash-91-kohen-tzair-bahir-v1.glb | כהן צעיר בהיר (גיוון) | 12 תנועות | 18.1MB |
+| mikdash-92-kohen-tzair-kehe-v1.glb | כהן צעיר כהה (גיוון) | 12 תנועות | 18.9MB |

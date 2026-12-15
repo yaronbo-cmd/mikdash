@@ -13,7 +13,7 @@
 // prints a size table. ── /m168 ──
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { prune, dedup, resample, quantize, meshopt, simplify, weld, textureCompress } from '@gltf-transform/functions';
+import { prune, dedup, resample, quantize, meshopt, simplify, weld, textureCompress, compactPrimitive } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import { readdirSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
@@ -27,7 +27,7 @@ await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
 mkdirSync(OUT, { recursive: true });
 const rows = [];
-for (const f of readdirSync(SRC).filter((n) => /^mikdash-\d+.*\.glb$/.test(n)).sort()) {
+for (const f of readdirSync(SRC).filter((n) => /^mikdash-k?\d+.*\.glb$/.test(n)).sort()) {
   if (ONLY && !ONLY.test(f)) continue;
   const doc = await io.read(join(SRC, f)); const root = doc.getRoot();
   const isFigure = root.listSkins().length > 0;
@@ -61,10 +61,25 @@ for (const f of readdirSync(SRC).filter((n) => /^mikdash-\d+.*\.glb$/.test(n)).s
       smp.setInput(cache.get(inp)); smp.setOutput(doc.createAccessor().setType(out.getType()).setArray(dst).setBuffer(out.getBuffer()));
     }
   }
+  // SLOPPY=1 (world props from the Meshy community: their meshes are cut into many UV islands, so the ordinary simplifier cannot
+  // collapse across the seams and leaves them almost whole): meshopt's attribute simplifier in Permissive mode (collapses across the
+  // seams, the UV and normal kept as weighted attributes), on a welded copy of the primitive, to RATIO of its triangles
+  if (process.env.SLOPPY) for (const m of root.listMeshes()) for (const prim of m.listPrimitives()) {
+    const pa = prim.getAttribute('POSITION'), ia = prim.getIndices(), ua = prim.getAttribute('TEXCOORD_0'), na = prim.getAttribute('NORMAL');
+    if (!pa || !ia || prim.getMode() !== 4) continue;
+    const n = pa.getCount(), pos = new Float32Array(n * 3), att = new Float32Array(n * 5), e = [0, 0, 0];
+    for (let i = 0; i < n; i++) { pa.getElement(i, e); pos.set(e, i * 3);
+      if (ua) { ua.getElement(i, e); att[i * 5] = e[0]; att[i * 5 + 1] = e[1]; } if (na) { na.getElement(i, e); att[i * 5 + 2] = e[0]; att[i * 5 + 3] = e[1]; att[i * 5 + 4] = e[2]; } }
+    const idx = Uint32Array.from(ia.getArray());
+    const target = Math.min(idx.length, Math.max(300, Math.floor(idx.length * RATIO / 3) * 3));
+    const [out] = MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, att, 5, [3, 3, 0.3, 0.3, 0.3], null, target, +(process.env.ERR || 0.02), ['Permissive']);
+    prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(n > 65535 ? new Uint32Array(out) : new Uint16Array(out)).setBuffer(ia.getBuffer()));
+    compactPrimitive(prim);
+  }
   await doc.transform(
     prune(), dedup(),
     weld(),
-    simplify({ simplifier: MeshoptSimplifier, ratio: RATIO, error: 0.002, lockBorder: true }),
+    simplify({ simplifier: MeshoptSimplifier, ratio: RATIO, error: +(process.env.ERR || 0.002), lockBorder: !process.env.ERR }),
     ...(TOL > 0 ? [resample({ tolerance: TOL })] : []),
     textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [TEX, TEX], quality: 82 }),
     prune(),

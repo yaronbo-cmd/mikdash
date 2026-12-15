@@ -42,6 +42,23 @@ import A20 from '../../../assets/dmuyot/chayot/20-sair-v3.glb';
 import A22 from '../../../assets/dmuyot/chayot/22-shor-masa-v3.glb';
 import A21 from '../../../assets/dmuyot/chayot/21-tor-v3.glb';   // ── m168e ── the turtledove and the rock pigeon (a Smart Rig, no clips: tziporim.js moves them)
 import A21b from '../../../assets/dmuyot/chayot/21b-ben-yona-v3.glb';
+// ── m168g ── the world's props from the Meshy community (free, CC0; dmuyot/olam.js, places BOOK.olam)
+import O01 from '../../../assets/olam/k01-duchan-dagim.glb';
+import O02 from '../../../assets/olam/k02-duchan-kadim.glb';
+import O03 from '../../../assets/olam/k03-beit-melacha.glb';
+import O04 from '../../../assets/olam/k04-agalat-shvarim-katzir.glb';
+import O05 from '../../../assets/olam/k05-agalat-shvarim-etzim.glb';
+import O06 from '../../../assets/olam/k06-kad-cheres-atik.glb';
+import O07 from '../../../assets/olam/k07-klei-cheres.glb';
+import O08 from '../../../assets/olam/k08-kad-mechuse.glb';
+import O09 from '../../../assets/olam/k09-sal-netzarim.glb';
+import O10 from '../../../assets/olam/k10-sal-gavoha.glb';
+import O11 from '../../../assets/olam/k11-etz-zayit.glb';
+import O12 from '../../../assets/olam/k12-chamor.glb';
+import O14 from '../../../assets/olam/k14-chamor-masa.glb';
+import O15 from '../../../assets/olam/k15-dekel-tamar.glb';
+import O17 from '../../../assets/olam/k17-sakei-tvua.glb';
+import O18 from '../../../assets/olam/k18-sak.glb';
 globalThis.__DMUT_FILES = {
   keves: A18, par: A19, sair: A20, 'shor-masa': A22, tor: A21, 'ben-yona': A21b,   // ── m168d ──
   'naar-avoda': F01,
@@ -74,4 +91,5 @@ globalThis.__KELIM_FILES = {
   '21b-ben-yona': K6,
   '22-shor-masa': K7,
   '80-lechem-hapanim': K80,
+  'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
 };

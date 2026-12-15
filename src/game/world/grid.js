@@ -152,6 +152,29 @@ function makeBook() {
     // ellipse round the court over the altar (−38, −3.5), kept east of the Ulam's face (x −81, places.js ULAM) by 10+ amot even at
     // its widest (rx + 5 of drift + 8 inside the flock), 40–75 amot over the court's floor (16); no place on the ground
     yonim: { name: (({ k, r }) => nameOf(k, r))(cellOf(-34, 0)), x: -34, z: 0, rx: 28, rz: 42, y0: 56, y1: 91 },
+    // ── m168g ── the world's props from the Meshy community (free, CC0; ירון 15.12 "כן מאשר הכול", the placement doc
+    // https://claude.ai/artifact/4eELZdEb5XQMEHX6bNN143). Each: [file, x, z, height in amot, yaw]. המחשה; the ground's height is read
+    // from the world at run time. shuk = the market west of the pens (places.js PENS x 20…150, z −570…−505; the Sheep Gate, Nehemiah
+    // 3:1, 3:32), a lane along x at z −520; camp = the builders' camp's store, just north of the camp
+    // (BOOK.camp z −476) off the platform (mount.js: x −300…277, z −480…400); derech = olives on the Kidron slope east of the platform;
+    // kidron = date palms on the valley floor. Heights follow the site's ground as it is SHOWN (stages.groundAt: the hill's cut and fill)
+    olam: {
+      name: (({ k, r }) => nameOf(k, r))(cellOf(-14, -520)),
+      shuk: [
+        ['k01-duchan-dagim', -30, -529, 5.5, 0], ['k02-duchan-kadim', -13, -529, 5.5, 0.15], ['k17-sakei-tvua', -1, -527.5, 1.4, 0.6],
+        ['k06-kad-cheres-atik', -6.5, -524, 1.6, 0.4], ['k09-sal-netzarim', -23.5, -524, 0.8, 1.2], ['k07-klei-cheres', -20, -512, 1.3, Math.PI],
+        ['k08-kad-mechuse', -35, -512.5, 1.6, 2.1], ['k06-kad-cheres-atik', -33, -511, 1.5, 0.9], ['k12-chamor', 5, -514, 2.7, -1.2],
+        ['k14-chamor-masa', 9, -523, 2.9, -1.9], ['k04-agalat-shvarim-katzir', -50, -519, 3.6, -Math.PI / 2], ['k18-sak', 2, -511.5, 1.3, 0.3],
+      ],
+      camp: [
+        ['k03-beit-melacha', -276, -494, 8, Math.PI], ['k10-sal-gavoha', -268, -490.5, 1.6, 0.5], ['k10-sal-gavoha', -266.5, -492.5, 1.5, 2.2],
+        ['k18-sak', -264.5, -489.5, 1.3, 1.1], ['k18-sak', -263, -490.8, 1.25, 2.4], ['k08-kad-mechuse', -270, -488.5, 1.6, 0.2],
+        ['k07-klei-cheres', -284, -489, 1.2, 1.4], ['k05-agalat-shvarim-etzim', -248, -492, 3.6, Math.PI / 2],
+      ],
+      derech: [[290, -250], [300, -200], [288, -150], [305, -90], [292, 140], [300, 200], [310, 260], [288, 320]].map(([x, z], i) => ['k11-etz-zayit', x, z, 12 + (i % 3) * 2, i * 1.7]),
+      kidron: [[335, -40], [345, 20], [332, 80], [350, -110], [355, 60]].map(([x, z], i) => ['k15-dekel-tamar', x, z, 20 + (i % 2) * 4, i * 2.3]),
+      near: 200,   // (amot: beyond it a prop is not drawn)
+    },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).
     // The rock it starts on (the cells round its way, k 17..19 r 4..6) stays standing until it is down. ── /h116 ──

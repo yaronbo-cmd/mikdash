@@ -36,6 +36,7 @@ import { HOUSE_IN, carve } from './temple.js';
 import { rng, clamp, lerp, smooth } from './util.js';
 import { kliMesh, kelimOn, setEnv as kliEnv, setHi as kliHi } from './game/dmuyot/kelim.js';   // ── m168 ──
 import { startYonim } from './game/dmuyot/yonim.js';   // ── m168e ── the white doves over the court
+import { startOlam } from './game/dmuyot/olam.js';   // ── m168g ── the community props (market, camp, road, Kidron)
 
 const TEF = 1 / 6;                    // a tefach, in amot
 const FLOOR = HOUSE_IN.floor;         // 22
@@ -413,6 +414,7 @@ export function createSanctuary(ctx) {
   const inner = new THREE.Group(); inner.name = 'sanctuary-in'; root.add(inner);          // the Heichal (culled outside)
   const innerK = new THREE.Group(); innerK.name = 'sanctuary-kodesh'; root.add(innerK);   // the Kodesh HaKodashim
   try { startYonim(root); } catch (e) { /* (no flock) */ }   // ── m168e ──
+  try { startOlam(scene, (x, z) => { const s = stages(); return s && typeof s.groundAt === 'function' ? s.groundAt(x, z) : null; }); } catch (e) { /* (no props) */ }   // ── m168g ──
   let time = 0;
   const baseFov = camera.fov;
 

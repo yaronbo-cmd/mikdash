@@ -40,8 +40,19 @@
 | kehila-34-sulam-kashur | סולם קשור בחבלים | (High Detailed, PBR) ancient ladder | https://www.meshy.ai/posts/019dc0dc-9ba4-70c0-b825-261c1523f203 |
 | kehila-35-agalat-yad | עגלת יד | Rustic Medieval Wooden Handcart | https://www.meshy.ai/posts/01a26d8a-9d06-7537-bbf2-b6c1fa0c3a26 |
 | kehila-36-machtzeva | מחצבה עם מנוף | Carrière | https://www.meshy.ai/posts/01a148da-9de4-748e-8c88-b89d99ba1989 |
+| kehila-37-rechayim-gdolot | ריחיים גדולות עם קורה | Rustic Grain Mill | https://www.meshy.ai/posts/01a0da75-0554-71d2-aa02-7fe7b2ad4d54 |
+| kehila-38-rechayim-yad | ריחיים של יד | Stone Grain Mill | https://www.meshy.ai/posts/01a14fcd-9e6e-7453-95ee-4255e62c931b |
+| kehila-39-ohel-pasim | אוהל פסים | Striped Desert Pavilion | https://www.meshy.ai/posts/01a17315-3eaa-76f6-a7aa-36a10b5bc2e2 |
+| kehila-41-ohel-shachor | אוהל יריעות כהה | (ללא שם) | https://www.meshy.ai/posts/01a275ae-ea16-7425-8d93-7bb4b764196c |
+| kehila-42-ner-cheres | נר חרס | Studded Ancient Terracotta Oil Lamp | https://www.meshy.ai/posts/01a21bde-17d4-7626-8974-303cd96a1469 |
+| kehila-43-ner-cheres-yadit | נר חרס עם ידית | Hanging Terracotta Oil Lamp | https://www.meshy.ai/posts/019e2e2b-dd0e-7964-9a33-32e51c5e50af |
+| kehila-44-kir-even | קיר אבן גזית | Modular ancient stone wall | https://www.meshy.ai/posts/01a20e66-f460-753b-a788-3f27d478aa0f |
+| kehila-45-geder-even | גדר אבן | Stone Wall | https://www.meshy.ai/posts/01a1ca41-10fe-706a-a3bd-c1c6d242a6f9 |
+| kehila-46-geder-even-b | גדר אבני שדה | Rustic Stacked Stone Wall | https://www.meshy.ai/posts/01a1f9da-d008-706e-b964-79d4f9a66de6 |
 
 הערות: הדגמים נוצרו בידי משתמשים אחרים ולא נבדקו מול המקורות. בית המלאכה בסגנון יווני־רומי. לפני שימוש במשחק לבדוק שאין בדגם פרט שאינו מתאים.
 
 
 15.12: נוספו 18 פריטים (13, 19–27, 29–36), כולם CC0. מספר 28 לא קיים (פיגום מתכת, נפסל). בכמה כלי עבודה יש חישוקי ברזל או גלגל שיניים: לבדוק מול המקורות לפני שימוש.
+
+15.12 (סבב שני): נוספו 37–39, 41–46. מספר 40 (אוהל מחנה, https://www.meshy.ai/posts/019aee71-446c-7022-a41b-7e0d97bc06e3) נשאר רק ב-masters: יצא קרוע וכבד מדי.

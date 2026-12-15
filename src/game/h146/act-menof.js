@@ -15,6 +15,7 @@ import { mainFrame, keyStones, TH } from './geom2.js';
 import { setLive, wave } from './world2.js';
 import { TITLES, placeName, GIANT } from './site2.js';
 import { hebrew } from './kit2.js';
+import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168g ── the real site equipment beside the crane
 
 /** the crane kit: stones [{ along, y, L, h, D, out }] on frame F lowered one by one with the pendulum model. o: { lv, from, gap, gapAt,
  *  swing, firstB (the arrow), onSeat(i, rec), onDone(), neighbours: [{ along, y, L, h }] (drawn), heapAlong, cam: (i) → { eye, aim } } */
@@ -24,6 +25,16 @@ export function craneKit(A, F, stones, o = {}) {
   const K = { M, i: -1, stone: null, shadow: null, mark: null, crane: null, flash: 0, spark: null, ev: 0, done: false, landT: 0 };
   const mat = A.mat('#F3E2BC', { flatShading: true, emissive: '#3A2A10', emissiveIntensity: 0.12 }), boss = A.mat('#CBBE9F', { flatShading: true });
   K.crane = makeCrane(A, F, { along: stones[0].along, top: o.top || 52 });
+  // ── m168g ── (ירון 15.12, card: "ציוד אמיתי לצד המשחקון") the Meshy site equipment stands on the Mount outside the wall being built, at the left of the act camera's view, clear of the seat and the stone (measured on #menof1: the crane ≈ 85 amot off), beside the game's crane, whose
+  // frame, trolley and treadwheel stay the mechanic: the treadwheel crane 74 working a second stretch, the lifting tripod 77 and the
+  // capstan 78 by the stone heap. They are in the act's own group, so they leave with the act (rule 69). ?kelim=0 = none.
+  if (kelimOn()) try {
+    const a0 = stones[0].along;
+    for (const [id, along, out, h, yaw] of [['74-manof-galgal-v4', a0 + 38, 61, 22, 0.5], ['77-chatzuvat-harama-v3', a0 + 25, 35, 11, 0.3], ['78-kanenet-v3', a0 + 29, 33, 3.2, 1.1]]) {
+      const p = F.at(along, out, 0), g = kliMesh(id, { h, yaw: F.yaw + yaw }); g.position.set(p.x, A.ground(p.x, p.z), p.z); A.G.add(g);
+    }
+  } catch (e) { /* (no equipment) */ }
+  // ── /m168g ──
   // the hanging stone (with its two bosses and the rope's loops on them)
   function stoneMesh(s) { const g = new T.Group(); const b = A.box(s.L, s.h, s.D || TH, mat, 0, 0, 0, g); void b; if (s.bosses !== false) for (const side of [-1, 1]) A.box(1.3, 0.9, 0.7, boss, 0, s.h / 2 - 0.45, side * ((s.D || TH) / 2 + 0.35), g); A.G.add(g); g.rotation.y = F.yaw; return g; }
   K.shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#1A120A', transparent: true, opacity: 0.4, depthWrite: false })); K.shadow.rotation.x = -Math.PI / 2; A.G.add(K.shadow);

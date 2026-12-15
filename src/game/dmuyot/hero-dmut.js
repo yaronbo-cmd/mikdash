@@ -33,7 +33,7 @@ const _S = new THREE.Vector3(), _E = new THREE.Vector3(), _T = new THREE.Vector3
 
 export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
   const mesh = HB.mesh, OB = HB.bones;
-  const st = { on: true, loaded: false, err: null, id, model: null, holder: null, B: {}, rest: {}, k: 1, reachMiss: 0, ankleY: 0.1, legX: 0.2, hipsY: 2, n: 0, fingers: [], curl: 0.35, curlSign: +(globalThis.__DMUT_CURL || -1) };
+  const st = { on: true, loaded: false, err: null, id, model: null, holder: null, B: {}, rest: {}, k: 1, reachMiss: 0, ankleY: 0.1, legX: 0.2, hipsY: 2, n: 0, fingers: [], curl: 0.35, curlSign: +(globalThis.__DMUT_CURL || -1), more: new Set() };
   const holder = new THREE.Group(); holder.name = 'hero-dmut'; holder.visible = false; mesh.add(holder); st.holder = holder;
   const U = HB.U; if (U && !U.uHideBody) U.uHideBody = { value: 0 };
   const load = (want) => loadDmut(want).then((g) => {
@@ -92,7 +92,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     if (on) {
       if (!full.drawn) {
         const si = geo.attributes.skinIndex, src = full.index ? full.index.array : null, n = src ? src.length : geo.attributes.position.count;
-        const body = (v) => { const b = si.getX(v); return b < 15.5 || (b > 31.5 && b < 37.5); };
+        const body = (v) => { const b = si.getX(v); return b < 15.5 || (b > 31.5 && b < 37.5) || st.more.has(Math.round(b)); };   // ── m168j ── + the tools that came in as Meshy models (hero-klei.js)
         const keep = [];
         for (let t = 0; t + 2 < n; t += 3) {
           const a = src ? src[t] : t, b = src ? src[t + 1] : t + 1, c = src ? src[t + 2] : t + 2;
@@ -202,6 +202,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
   }
   return {
     ready, update, setOn, get on() { return st.on && st.loaded; }, holder,
+    stripMore(list) { for (const b of list) st.more.add(b); full.drawn = null; stripBody(st.on && st.loaded); },   // ── m168j ──
     setId(n) { if (n === st.id) return ready; st.id = n; st.loaded = false; return load(n); },
     state: () => ({ id: st.id, on: st.on, loaded: st.loaded, err: st.err, k: +st.k.toFixed(2), miss: +st.reachMiss.toFixed(2), n: st.n, armLen: +(st.armLen || 0).toFixed(2), oldTris: st.oldTris, keptTris: st.keptTris, idx: geo.index ? geo.index.count / 3 : null, life: st.life ? st.life.state() : null }),
   };

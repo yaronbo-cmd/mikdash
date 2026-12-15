@@ -40,6 +40,12 @@ import K4 from '../../../assets/kelim/18-keves.glb';
 import K5 from '../../../assets/kelim/19-par.glb';
 import K6 from '../../../assets/kelim/21b-ben-yona.glb';
 import K7 from '../../../assets/kelim/22-shor-masa.glb';
+// ── m168j ── the realistic hand tools of the hero (hero-klei.js; ירון approved the images 15.12 21:59 UTC)
+import T23 from '../../../assets/kelim/23-patish-v4.glb';
+import T24 from '../../../assets/kelim/24-makevet-v4.glb';
+import T25 from '../../../assets/kelim/25-izmel-v4.glb';
+import T26 from '../../../assets/kelim/26-makosh-v4.glb';
+import T30 from '../../../assets/kelim/30-anach-v4.glb';
 import K80 from '../../../assets/kelim/80-lechem-hapanim-v1.glb';   // ── m168f ── the showbread loaf (Menachot 94b: an open box, four horns)
 
 import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
@@ -103,6 +109,7 @@ globalThis.__KELIM_FILES = {
   '21b-ben-yona': K6,
   '22-shor-masa': K7,
   '80-lechem-hapanim': K80,
+  '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30,   // ── m168j ──
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
   '74-manof-galgal-v4': B74, '77-chatzuvat-harama-v3': B77, '78-kanenet-v3': B78, '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools
 };

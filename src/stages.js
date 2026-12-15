@@ -13,7 +13,8 @@ import * as TX from './tex.js';
 import { PROJ } from './game/content.js';   // ── site15 ── (a task's stones are the game's logical ones, PROJ C×P: the scenes map them to the world's)
 // ── h115 ── the address grid (game/world/grid.js): the hill's cells by id (column × row over the whole platform), the waste pits after
 import { attachHeroDmut } from './game/dmuyot/hero-dmut.js';
-import { giborA, giborB } from './game/dmuyot/gibor.js';   // ── m168h ── the hero: the boy 86 (ירון 15.12), ?gibor= for the others / the old teen   // ── m168 ── the Meshy body over the player's kohen
+import { giborA, giborB } from './game/dmuyot/gibor.js';
+import { attachHeroKlei } from './game/dmuyot/hero-klei.js';   // ── m168j ── the realistic work tools on the old tool bones   // ── m168h ── the hero: the boy 86 (ירון 15.12), ?gibor= for the others / the old teen   // ── m168 ── the Meshy body over the player's kohen
 import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
 const CG = (() => {
@@ -3104,6 +3105,7 @@ export function createStages(ctx) {
   // While building he wears the work clothes, not the priestly garments (osef-he.md §7, approved 30.11): the Meshy 'naar-avoda'
   const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke) }) : null;
   try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
+  try { if (HD) globalThis.__HERO_KLEI = attachHeroKlei({ HB, HD }); } catch (e) { /* */ }   // ── m168j ── (?klei=0: the old code tools)
   // ── /m168 ──
   hero.mesh.visible = hero.ring.visible = false;
   // the nav chain between the regions: platform/hill → Chel → Ezrat Nashim → (Nikanor) → Azara
@@ -4051,6 +4053,7 @@ export function createStages(ctx) {
   }
   // ── /tools21 ──
   function toolsUpdate(S, dt) {
+    if (globalThis.__HERO_TOOL) { hero.held = globalThis.__HERO_TOOL; hero.toolIn = true; }   // ── m168j ── (robot: tools/p168/klei.cjs shows one tool in his hand)
     // ── site12 ── (N59) between strokes at the altar being built, never an iron tool in his hand: the wooden mallet
     if (!S && IRON_TOOLS[hero.held] && atAltar()) hero.held = 'mallet';
     const want = S ? S.tool : hero.held;

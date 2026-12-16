@@ -10,8 +10,8 @@
 export const BCAL = {
   counts: [5, 7, 9],                 // buckets per level: accuracy / streak / adapting
   fillT: [1.6, 1.3, 1.1],            // s from empty to the line (80%), per level (opening values)
-  line: 0.8, ready: 0.55, low: 0.75, high: 0.85,
-  ext: 0.5, open: [0.9, 0.7, 0.55], ret: 0.4,
+  line: 0.8, ready: 0.55, low: 0.75, high: 0.90, top: 0.95,   // ⚑ review round 1 (both tools): 75–90 = 40, 90–95 = 20, over 95/spilled = 10 (was 75–85 / over 85)
+  ext: 0.5, open: [1.0, 0.85, 0.70], ret: 0.4,                 // ⚑ review round 1: the open hand 1.0 / 0.85 / 0.70 s (was 0.9 / 0.7 / 0.55)
   slosh: 1.6,                        // px/ms at a swipe's end
   swipe: 36,                         // px: 3 × the touch slop (§4)
   change: 0.3, tell: 0.6,
@@ -19,7 +19,8 @@ export const BCAL = {
 };
 const DOWN = { 40: 20, 20: 10, 10: 10 };
 export function gradeOf(fill, spilled, cal = BCAL) {
-  if (spilled || fill >= cal.high) return cal.pts.over;
+  if (spilled || fill >= cal.top) return cal.pts.over;
+  if (fill >= cal.high) return cal.pts.low;
   if (fill >= cal.low) return cal.pts.full;
   if (fill >= cal.ready) return cal.pts.low;
   return 0;

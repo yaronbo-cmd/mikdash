@@ -60,7 +60,8 @@ export function pointAt(R, s) {
 }
 
 /** the line's rules (§9, §15.1): how far ahead it is lit, where it must stop, which lineSeg a length is */
-export const LINE = { ahead: 10, aheadNorth: 30, lightEvery: 30, lights: 13, openPass: PS.open };
+export const LINE = { ahead: 10, aheadNorth: 30, lightEvery: 22,   // ⚑ review round 1 (Gemini): a light each 22 amot along the north side (was 30)
+   lights: 13, openPass: PS.open };
 export function capOf(R, st, torch) {
   if (!st.jump1) return R.at[4];
   if (!st.jump2) return R.at[7];

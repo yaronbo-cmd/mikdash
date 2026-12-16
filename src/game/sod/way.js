@@ -117,7 +117,9 @@ export function createWay(ctx) {
     segs.forEach((sg, i) => { if (!sg) return; const S = surf[i]; const nrm = S.kind === 'floor' ? [0, 1, 0] : [0, 0, -1]; grp.add(strip(sg.a, sg.b, n === 1 && S.kind === 'face' ? 0.7 : n === 2 ? 0.6 : 0.32, nrm, jM[n])); });
     const J = SOD.jumps[n], A = anchorsOf(n), eye = new THREE.Vector3(...eyeOf(J)), mids = segs.filter(Boolean).map((q) => new THREE.Vector3((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, (q.a[2] + q.b[2]) / 2));
     const aim = mids.reduce((p, q) => p.add(q), new THREE.Vector3()).multiplyScalar(1 / mids.length);
-    jumps[n] = { grp, eye, aim, segs, stand: J.stand, target: { x: A.far[0], z: A.far[2] }, heading: jumpHeading(J), pts: J.pts };
+    // ⚑ review round 1 (both tools: every piece ≥ 24 px): jump 2's pieces are 30+ amot from the eye, the parapet's a 1-amah stub —
+    // as the look nears the angle the lens closes in (Viewfinder's way), to 0.52 of the view at the lock: parapet 12 → 25 px at 915×412
+    jumps[n] = { grp, eye, aim, segs, stand: J.stand, target: { x: A.far[0], z: A.far[2] }, heading: jumpHeading(J), pts: J.pts, zoom: n === 2 ? 0.48 : 0 };
   }
   // help dust over a jump's stand (§9: after 45 s without progress within 20 amot)
   const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g2 = c.getContext('2d'); const r = g2.createRadialGradient(16, 16, 1, 16, 16, 15); r.addColorStop(0, '#fff'); r.addColorStop(0.5, '#ffe7a0aa'); r.addColorStop(1, '#fff0'); g2.fillStyle = r; g2.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
@@ -142,7 +144,7 @@ export function createWay(ctx) {
     const cap = capOf(R, st, W.torch);
     const want = st.arcDone ? R.len : Math.min(cap, Math.max(W.s + aheadOf(R, W.s), R.at[1] + 2));
     W.lit = Math.max(W.lit, Math.min(want, W.lit + dt * 24));
-    if (st.arcDone) W.lit = R.len;
+    if (st.arcDone && W.climb >= 0 && glowM.opacity > 0) W.lit = R.len;
     line.geometry.setDrawRange(0, idxAt(R, W.lit) * 6);
     const seg = segOf(R, W.lit); if (seg > (st.lineSeg || 0)) { st.lineSeg = seg; save(); }
     // the 13 lights relight on the long north side, one each 30 amot, in the Mishnah's order, each with its note
@@ -207,8 +209,9 @@ export function createWay(ctx) {
   function arcUp(f) { if (arc.drag === f.id) { arc.drag = null; save(); } }
   function arcDone() {
     st.arcProgress = 1; st.arcDone = true; arc.on = false; arc.drag = null; save();
-    snd.resonance(); buzz(CAL.long); ctx.setMode('normal');
-    glowM.opacity = 0.55; W.lit = R.len; W.climb = 0;
+    ctx.setMode('normal'); W.climb = 0;
+    // ⚑ review round 1 (ChatGPT): not all in one frame: the arch completes, then the resonance, the buzz, then the whole line lights
+    setTimeout(() => snd.resonance(), 250); setTimeout(() => buzz(CAL.long), 450); setTimeout(() => { glowM.opacity = 0.55; W.lit = R.len; }, 750);
   }
 
   /* ── the second peak (§10): at the passage's head the camera turns, the whole way as one line, the flash, all the music ── */
@@ -241,16 +244,20 @@ export function createWay(ctx) {
   zEl.innerHTML = '<div class="s-zbar"><i></i></div><b data-k="0">ימי הבית השני</b><b data-k="1">קיץ 1981</b><b data-k="2">היום</b><span class="s-zk"></span>';
   ui.root.appendChild(zEl);
   const zKnob = zEl.querySelector('.s-zk');
-  const style = document.createElement('style'); style.textContent = `#sod-ui .s-zman{position:absolute;left:27%;right:27%;top:40px;height:74px;display:none;pointer-events:none}
+  const style = document.createElement('style'); style.textContent = `#sod-ui .s-zman{position:absolute;right:4%;width:38%;bottom:3%;height:74px;display:none;pointer-events:none}
 #sod-ui .s-zman.on{display:block}
 #sod-ui .s-zbar{position:absolute;left:0;right:0;top:46px;height:6px;border-radius:3px;background:#ffffff55}
 #sod-ui .s-zman b{position:absolute;top:8px;transform:translateX(50%);font-size:clamp(13px,3.2vh,17px);text-shadow:0 1px 6px #000;white-space:nowrap;opacity:.75}
 #sod-ui .s-zman b.on{opacity:1;color:#ffe39a}
-#sod-ui .s-zman b[data-k="0"]{right:0}#sod-ui .s-zman b[data-k="1"]{right:50%}#sod-ui .s-zman b[data-k="2"]{right:100%}
+#sod-ui .s-zman b[data-k="0"]{right:0;transform:none}#sod-ui .s-zman b[data-k="1"]{right:50%}#sod-ui .s-zman b[data-k="2"]{right:100%;transform:translateX(100%)}
 #sod-ui .s-zk{position:absolute;top:31px;width:36px;height:36px;margin-right:-18px;border-radius:18px;background:#ffd76a;box-shadow:0 2px 10px #000a}`;
   ui.root.appendChild(style);
   const Z = { on: false, pos: 0, drag: null, stop: 0 };
   function zX(k) { const r = zEl.getBoundingClientRect(); return r.right - (r.width * k) / 2; }
+  /** ⚑ review round 1 (ChatGPT): a change of period takes 0.7 s (a soft dim in and out, the camera and the gate's outline still) */
+  const veil = document.createElement('div'); veil.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s'; ui.root.appendChild(veil);
+  let veilT = 0;
+  function setStationSoft(k) { if (k === W.station) return; clearTimeout(veilT); veil.style.opacity = 0.55; veilT = setTimeout(() => { setStation(k); veil.style.opacity = 0; }, 350); W.station = k; zEl.querySelectorAll('b').forEach((b) => b.classList.toggle('on', +b.dataset.k === k)); }
   function setStation(k) {
     W.station = k; if (Z.drag == null) Z.pos = k; PZ.looks.open.visible = k === 0; PZ.looks.y1981.visible = k === 1; PZ.looks.today.visible = k === 2;
     zEl.querySelectorAll('b').forEach((b) => b.classList.toggle('on', +b.dataset.k === k));
@@ -262,8 +269,8 @@ export function createWay(ctx) {
     const r = zEl.getBoundingClientRect(); if (f.y < r.top - 20 || f.y > r.bottom + 20 || f.x < r.left - 30 || f.x > r.right + 30) return false;
     Z.drag = f.id; zMove(f); return true;
   }
-  function zMove(f) { if (Z.drag !== f.id) return; const r = zEl.getBoundingClientRect(); Z.pos = Math.max(0, Math.min(2, ((r.right - f.x) / r.width) * 2)); const k = Math.round(Z.pos); if (k !== W.station) { setStation(k); buzz(CAL.tick); snd.note(k * 3); } }
-  function zUp(f) { if (Z.drag !== f.id) return; Z.drag = null; Z.pos = Math.round(Z.pos); setStation(Z.pos); }
+  function zMove(f) { if (Z.drag !== f.id) return; const r = zEl.getBoundingClientRect(); Z.pos = Math.max(0, Math.min(2, ((r.right - f.x) / r.width) * 2)); const k = Math.round(Z.pos); if (k !== W.station) { setStationSoft(k); buzz(CAL.tick); snd.note(k * 3); } }
+  function zUp(f) { if (Z.drag !== f.id) return; Z.drag = null; Z.pos = Math.round(Z.pos); }
   function tapDoor81(px, py) {
     if (!Z.on || W.station !== 1) return false;
     const v = PZ.door81.position.clone().project(camera), sx = (v.x + 1) / 2 * ctx.W(), sy = (1 - v.y) / 2 * ctx.H();
@@ -284,13 +291,13 @@ export function createWay(ctx) {
     camOut = null;
     if (W.snapJ) {
       const S = W.snapJ, J = jumps[S.n]; S.t += dt; const k = ease(S.t / CAL.snapT);
-      camOut = { eye: S.from.clone().lerp(J.eye, k), aim: S.aimFrom.clone().lerp(J.aim, k), hold: true };
+      camOut = { eye: S.from.clone().lerp(J.eye, k), aim: S.aimFrom.clone().lerp(J.aim, k), hold: true, zoom: J.zoom };
       if (S.t >= CAL.snapT && !S.locked) { S.locked = true; lockJump(S.n); }
       if (S.t >= CAL.snapT + 1.4) W.snapJ = null;
     } else if (W.a > 0.01) {
       // as the look nears the angle the camera's eye nears the jump's eye (the pieces close in)
       const n = st.jump1 ? 2 : 1, J = jumps[n];
-      camOut = { blend: W.a, eye: J.eye, aim: null };
+      camOut = { blend: W.a, eye: J.eye, aim: null, zoom: J.zoom * W.a };
     }
     // the passage: dark under the roof, the torch carried
     const dk = darkK();

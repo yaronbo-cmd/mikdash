@@ -115,7 +115,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
   if (!repeat && (st.ch81 || 0) < 1) { st.ch81 = 1; save(); }
   const discT = new Array(6).fill(0); let waterFound = false, waterT = 0;
   let chain = null, obst = null, swipeF = null, rip = 0, bucketsDone = section >= 3, levelNow = Math.min(3, (st.bucketLevel || 0) + 1), carried = [];
-  const listen = { quietT: 0, seqT: -1, touchT: 0, flashed: false, raised: 0, done: false };
+  const listen = { quietT: 0, seqT: -1, touchT: 0, flashed: false, raised: 0, done: false, grace: 0 };
   if (section === 2) { kid.s = 19.4; waterFound = true; }
   if (section === 3) { kid.s = O.wallStart ? 50 : 33; }
   lanS = section === 3 ? Math.min(K.lanternStop, kid.s + K.lanternAhead) : section === 2 ? 19.6 : K.lanternWait;
@@ -160,7 +160,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
 
   /* ── the action: the knock on the end wall ── */
   function action() { if (mode === 'walk' && section === 3 && kid.s >= K.knockS) knockWall(); }
-  function knockWall() { snd.thud(); buzz(CAL.click); hero.play && hero.play('pickup', { speed: 1.8, restart: true, then: 'idle' }); mode = 'listen'; listen.quietT = 0; listen.seqT = -1; setTimeout(() => say('עצור לרגע. הקשב.'), 500); }
+  function knockWall() { snd.thud(); buzz(CAL.click); hero.play && hero.play('pickup', { speed: 1.8, restart: true, then: 'idle' }); mode = 'listen'; listen.quietT = 0; listen.seqT = -1; listen.grace = 0.4; setTimeout(() => say('עצור לרגע. הקשב.'), 500); }
 
   /* ── the buckets (§11 "קטע 2") ── */
   function startBuckets(level) {
@@ -217,6 +217,8 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
 
   /* ── the end: the listening, the narrator, the fade ── */
   function listenStep(dt) {
+    // ⚑ review round 1 (Gemini): 0.4 s after the knock a thumb still on the glass does not count
+    if (listen.grace > 0) { listen.grace -= dt; P.clear(); }
     const touching = P.size > 0;
     listen.touchT += dt;
     if (!listen.flashed && listen.touchT >= K.flashAfter && listen.seqT < 0) { listen.flashed = true; sayEl.classList.remove('blink'); void sayEl.offsetWidth; sayEl.classList.add('blink'); }
@@ -224,7 +226,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
       if (touching && listen.seqT < 3 * K.layer + K.silence) { listen.seqT = -1; listen.quietT = 0; snd.hush(); return; }
       const t0 = listen.seqT; listen.seqT += dt; const t1 = listen.seqT;
       const at = (t) => t0 < t && t1 >= t;
-      if (at(0.001)) snd.echo(0); if (at(K.layer)) snd.echo(1); if (at(2 * K.layer)) snd.echo(2);
+      if (at(0.001)) { snd.echo(0); ripple(0); } if (at(K.layer)) { snd.echo(1); ripple(1); } if (at(2 * K.layer)) { snd.echo(2); ripple(2); }
       if (at(3 * K.layer + K.silence)) { snd.drop(0.22); }
       if (t1 > 3 * K.layer + K.silence + 0.4) { listen.raised = Math.min(1, listen.raised + dt / 1.2); aim.pitch = -6 + 30 * ease(listen.raised); aim.yaw = 0; say(null); }
       if (at(3 * K.layer + K.silence + 2.2)) say('המקום שומר על סודו.');
@@ -235,6 +237,8 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
     if (touching) { listen.quietT = 0; return; }
     listen.quietT += dt; if (listen.quietT >= K.quiet) { listen.seqT = 0; }
   }
+  /** a soft sound ring on the screen for each echo layer (⚑ review round 1, Gemini: the child sees the quiet working; no counter) */
+  function ripple(k) { const r = document.createElement('div'); r.style.cssText = `position:absolute;left:50%;top:48%;width:40px;height:40px;margin:-20px;border-radius:50%;border:2px solid #f3dfb4;opacity:${0.55 - k * 0.12};transition:transform 1.3s ease-out,opacity 1.3s ease-out;pointer-events:none`; ui.appendChild(r); requestAnimationFrame(() => requestAnimationFrame(() => { r.style.transform = `scale(${9 + k * 3})`; r.style.opacity = 0; })); setTimeout(() => r.remove(), 1400); }
   let finished = false;
   function finish(skipped) {
     if (finished) return; finished = true; mode = 'end'; fadeEl.style.opacity = 1;

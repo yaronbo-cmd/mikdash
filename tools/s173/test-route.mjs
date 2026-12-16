@@ -31,7 +31,7 @@ for (const j of [1, 2]) {
 const s1 = R.jumpSegs(1); ok(Math.max(s1[0].a[2], s1[0].b[2]) < -91.5, 'jump 1 floor piece outside the soreg');
 ok(s1[1].a[0] > 0 && s1[1].b[0] < 150, 'jump 1 wall piece on the wall');
 // the buckets
-ok(gradeOf(0.5, false) === 0 && gradeOf(0.6, false) === 20 && gradeOf(0.8, false) === 40 && gradeOf(0.9, false) === 10 && gradeOf(0.8, true) === 10, 'grades');
+ok(gradeOf(0.5, false) === 0 && gradeOf(0.6, false) === 20 && gradeOf(0.8, false) === 40 && gradeOf(0.92, false) === 20 && gradeOf(0.96, false) === 10 && gradeOf(0.88, false) === 40 && gradeOf(0.8, true) === 10, 'grades');
 { const C = createChain(1, { rnd: () => 0.1 }); let t = 0; while (C.fill < 0.8 && t < 5) { C.step(0.02, true); t += 0.02; }
   ok(near(t, 1.6, 0.05), 'level 1 fills to the line in 1.6 s'); C.step(0.02, false);
   while (C.hand.phase !== 'open') C.step(0.02, false);

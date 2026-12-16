@@ -258,7 +258,7 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
 </style>
 <div class="s-thumb l"></div><div class="s-thumb r"></div><div class="s-dim"></div><div class="s-flash"></div><div class="s-joy"><i></i></div>
 <div class="s-big"></div><div class="s-pts"></div><div class="s-quote"></div>
-<button class="s-x" aria-label="יציאה">✕</button><div class="s-tag">אב-טיפוס אפור · סוד הארון · ${STAGE2 ? 'חלקים 1 עד 6' : 'חלקים 1 עד 3'}</div>
+<button class="s-x" aria-label="יציאה">✕</button><button class="s-x s-menu" aria-label="תפריט בדיקה" style="left:62px;font-size:18px">☰</button><div class="s-tag">אב-טיפוס אפור · סוד הארון · ${STAGE2 ? 'חלקים 1 עד 6' : 'חלקים 1 עד 3'}</div>
 ${O.debug ? '<div class="s-dbg"></div>' : ''}
 <div class="s-rot">סובבו את הטלפון לרוחב</div>`;
   const $ = (s) => ui.querySelector(s);
@@ -267,6 +267,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   const buzz = (p) => { if (!p || !hapticsOn()) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* */ } };
   function tryFull() { try { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen && matchMedia('(pointer:coarse)').matches) d.requestFullscreen().then(() => { try { screen.orientation.lock('landscape'); } catch (e) { /* */ } }).catch(() => {}); } catch (e) { /* the artifact frame: not allowed */ } }
   $('.s-x').addEventListener('click', () => exit());
+  $('.s-menu').addEventListener('click', (e) => { e.stopPropagation(); startCard(); });   // (the prototype's test menu: the start card with the jump buttons)
 
   /* the test card (only in the prototype: the game has no such card — the secret has no sign, no task, no counter, §5) */
   let card = null;
@@ -283,7 +284,8 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     showCard(`<h2>סוד הארון · אב-טיפוס אפור (${STAGE2 ? 'חלקים 1 עד 6' : 'חלקים 1 עד 3'})</h2>
 <p>כרטיס בדיקה בלבד: במשחק אין סימן, אין משימה ואין מונה. בודקים כאן אם אפשר <b>לראות</b>, אם ההשתחוויה מרגישה טוב${STAGE2 ? ', אם קו הזהב מושך ללכת אחריו, ואם פרק קיץ 1981 מרגש' : ''}.</p>
 <p>אגודל שמאל: הליכה. אגודל ימין: גרירה = מצלמה; נגיעה קצרה = פעולה (הקשה, לפיד, פתח).</p>
-<div class="s-sol">${SOL}${STAGE2 ? '<br><br>' + SOL2 : ''}</div>`, [['התחלה', () => { hideCard(); snd.init(); tryFull(); if (afterStart) { const f = afterStart; afterStart = null; f(); } }], ['פתרון לבודק', (b) => { card.querySelector('.s-sol').classList.toggle('on'); }, 's']]);
+<div class="s-sol">${SOL}${STAGE2 ? '<br><br>' + SOL2 : ''}</div>`, [['התחלה', () => { hideCard(); snd.init(); tryFull(); if (afterStart) { const f = afterStart; afterStart = null; f(); } }], ['פתרון לבודק', (b) => { card.querySelector('.s-sol').classList.toggle('on'); }, 's'],
+      ...(STAGE2 ? [['קפיצה: מהמרצפת', () => restart('#sod=slab'), 's'], ['קפיצה: קו הזהב', () => restart('#sod=line'), 's'], ['קפיצה: הקפיצה הראשונה', () => restart('#sod=jump1'), 's'], ['קפיצה: המעבר', () => restart('#sod=pass'), 's'], ['קפיצה: השער ופס הזמן', () => restart('#sod=zman'), 's'], ['קפיצה: קיץ 1981', () => restart('#sod=1981'), 's']] : [])]);
   }
   let afterStart = null;
   function endCard() {
@@ -575,7 +577,9 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       const f = camFwd(), r = { x: -f.z, z: f.x };
       let mx = f.x * -jy + r.x * jx, mz = f.z * -jy + r.z * jx;
       if (botJoy) { mx = botJoy.fx; mz = botJoy.fz; }
-      const m = Math.min(1, Math.hypot(mx, mz)), SPD = 7;
+      const m = Math.min(1, Math.hypot(mx, mz)), PSq = BOOK.sod.pass;
+      // ⚑ review round 1 (both tools: the walk door → gate ≤ 90 s): on the open Mount after the bow the child runs 8.5 (was 7); the route itself stays BOOK's
+      const onWay = way && st.bowed && !(kid.x > ch.x0 && kid.x < ch.x1 && kid.z > ch.z0 && kid.z < ch.z1) && !(kid.z > PSq.wallN && kid.z < PSq.wallS && kid.x <= PSq.x1), SPD = onWay ? 8.5 : 7;
       kid.vx = mx * SPD; kid.vz = mz * SPD;
       if (m > 0.05) kid.h = turnTo(kid.h, headingOf(mx, mz), dt * 9);
       move(dt);
@@ -601,7 +605,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     // the camera: behind the child; while seeing (and &focus≠0) the lens narrows a little and the look leans toward the slab
     if (co && co.hold) {
       if (co.ease) { camera.position.lerp(co.eye, Math.min(1, dt * co.ease)); camLook.lerp(co.aim, Math.min(1, dt * co.ease)); } else { camera.position.copy(co.eye); camLook.copy(co.aim); }
-      camera.fov += (cam.fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
+      camera.fov += (cam.fov * (1 - (co.zoom || 0)) - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
     } else if (mode !== 'cine') {
       const foc = O.focus ? cam.a : 0;
       const ty = kidY() + cam.lookY, Rk = cam.R;
@@ -615,7 +619,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       camera.position.lerp(eye, Math.min(1, dt * 10));
       const aim = new THREE.Vector3(kid.x, ty, kid.z).lerp(new THREE.Vector3(SOD.slab.x, FLOOR, SOD.slab.z), 0.35 * foc);
       camLook.lerp(aim, Math.min(1, dt * 10));
-      camera.fov += (cam.fov * (1 - 0.12 * foc) - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
+      camera.fov += (cam.fov * (1 - 0.12 * foc) * (1 - (co && co.zoom || 0)) - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
     } else if (cine && !cine.done) cineStep(dt);
     camera.lookAt(camLook);
 

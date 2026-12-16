@@ -22,7 +22,7 @@ import { ACTS } from './acts.js';
 import { finale01 } from './acts3.js';   // ── h115 ── ── /h115 ──
 import { lookZone, WHEEL_STEP, pinchU, lookYawOf, lookClampOf, lookEndOf, actLens } from './look.js';   // ── h117 ── ── /h117 ──
 import { makeLook, LOOK_OPEN_K } from '../world/look.js';
-import { actOn as k69On, actOff as k69Off, K69 } from '../world/kelim69.js';   // ── b171 ── (rule 69: the minigame layer of the work tools) ── /b171 ──   // ── h125 ── (one look module for every stage) ── /h125 ──
+import { actOn as k69On, actOff as k69Off, K69, releaseFx as k69Fx } from '../world/kelim69.js';   // ── b171 ── (rule 69: the minigame layer of the work tools) ── /b171 ──   // ── h125 ── (one look module for every stage) ── /h125 ──
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -1065,7 +1065,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (noSum) sumChoice = 'next';
     else if (o.summary && !globalThis.__B141_NOSUM) { try { sumChoice = await o.summary(sumInfo(m, res, stars, perfect)); } catch (e) { console.warn('[h109] summary', e && e.message); } }
     phase = 'walk';
-    try { k69Off(PK.key); } catch (e) { /* */ }   // ── b171 ── (rule 69: the summary closed — the tools of a visit come down behind it) ── /b171 ──
+    try { k69Fx(PK.key, camera.position, S0.dustBurst, M); k69Off(PK.key); } catch (e) { /* */ }   // ── b171 ── (rule 69: the summary closed — the tools of a visit come down behind it; a big far one with one light puff) ── /b171 ──
     if (ONLY) {
       onlyNext();
       if (!M.mission()) { console.info('[h109] only page: all levels done, reload'); line('המשחקון נגמר · מתחילים שוב'); setTimeout(() => { try { localStorage.removeItem(saveKey('bh_beta2'))  /* ── b131 ── ── /b131 ── */; } catch (e) { /* */ } location.reload(); }, 2500); return; }

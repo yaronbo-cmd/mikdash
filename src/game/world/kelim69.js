@@ -26,12 +26,12 @@ const ORDER9 = ['site', 'formLying', 'formUp', 'filled', 'bare', 'lined'];
 const blk9 = (M) => { try { return M && M.block ? M.block() : 'site'; } catch (e) { return 'site'; } };
 export const KELIM = {
   // stage 13 · the Ulam: the gantry on the steps' top that lays the five lintels (h136/world.js crane(); the act maltra reads its hook)
-  's13.crane': { stage: 13, pack: 'h136', kinds: ['maltra'], cond: 'A', book: ['s13', 'maltra:crane'], label: 'המנוף שעל המעלות' },
+  's13.crane': { stage: 13, pack: 'h136', kinds: ['maltra'], cond: 'A', book: ['s13', 'maltra:crane'], label: 'המנוף שעל המעלות', big: true },
   // stage 09 · the sovev: the strip's timber on the pile (h132/world.js pileWood: sills, braces, belts, the wedge)
   's09.pile': { stage: 9, pack: 'h132', kinds: ['strip'], cond: 'A', book: ['s09', 'strip:pile'], label: 'ערימת העץ של הפירוק' },
   // stage 09: the four form walls — they hold the fill until the strip ('B': the block before 'bare'); after it they lie where they
   // fell (h132/walls3d.js lieAfter) and hold nothing
-  's09.walls': { stage: 9, pack: 'h132', kinds: ['strip'], cond: 'B', book: ['s09', 'form:wall:N'], label: 'ארבעת לוחות התבנית',
+  's09.walls': { stage: 9, pack: 'h132', kinds: ['strip'], cond: 'B', book: ['s09', 'form:wall:N'], label: 'ארבעת לוחות התבנית', big: true,
     holds: (M) => ORDER9.indexOf(blk9(M)) < ORDER9.indexOf('bare') },
   // stage 10 · the altar: the heap of the fit stones by the kevesh's foot (h133/world.js stockHeap; its floor in floorAt)
   's10.stock': { stage: 10, pack: 'h133', kinds: ['nail', 'kevesh'], cond: 'A', book: ['s10', 'stock'], label: 'ערימת האבנים ליד רגל הכבש' },
@@ -107,6 +107,26 @@ export function listen(pack, fn) { (LIS[pack] || (LIS[pack] = [])).push(fn); }
 function tell(pack) { K69.ver++; for (const f of LIS[pack] || []) { try { f(); } catch (e) { console.warn('[k69] listen', pack, e && e.message); } } }
 /** the director: an act of this pack begins (before the act is made: its tools stand when it looks for them) */
 export function actOn(pack, kind) { if (!pack || K69.run[pack] === kind) return; K69.run[pack] = kind || '?'; tell(pack); }
+/** the removal's look (the owner, spec question 2: "with dust, light"): when the act's layer goes, a BIG tool (big: true) that stood for
+ *  that act and is released now, its place 20 amot or more from the camera, gets ONE small light dust puff where it stood (the stages'
+ *  pooled dustBurst; at most 3 at once). Nearer or small tools are simply gone behind the summary. No fade: the tools' materials are
+ *  shared (a fade would need cloning them) — the removal is instant. cam: { x, y, z }; dust(x, y, z, n, size, spread, up) */
+const FX = { t: [] };
+export function releaseFx(pack, cam, dust, M) {
+  if (!K69.on || !pack || !cam || typeof dust !== 'function') return 0;
+  const k = K69.run[pack]; if (!k) return 0;
+  const now = (globalThis.performance && performance.now()) || Date.now(); FX.t = FX.t.filter((t) => now - t < 1600);
+  let n = 0;
+  for (const [id, it] of Object.entries(KELIM)) {
+    if (!it.big || it.pack !== pack || (it.kinds && it.kinds.length && !it.kinds.includes(k))) continue;
+    if (it.cond === 'B') { try { if (!it.holds || it.holds(M)) continue; } catch (e) { continue; } }   // (still holding: it stays)
+    const e = bookOf(id); if (!e || FX.t.length >= 3) continue;
+    const y = Number.isFinite(+e.y) ? +e.y : cam.y - 6;
+    if (Math.hypot(e.x - cam.x, y - cam.y, e.z - cam.z) < 20) continue;
+    try { dust(e.x, y, e.z, 6, 2.2, 2, 1.2); FX.t.push(now); n++; } catch (ee) { /* */ }
+  }
+  return n;
+}
 /** the director: the act's summary closed, or the act ended any other way (a skip, a leave): the world computed from the save again */
 export function actOff(pack) { if (!pack || !K69.run[pack]) return; delete K69.run[pack]; tell(pack); }
-try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff }; } catch (e) { /* (the probes' eyes) */ }
+try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX }; } catch (e) { /* (the probes' eyes) */ }

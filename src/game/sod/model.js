@@ -129,7 +129,7 @@ export function lightTimes(repeat = false, cal = CAL) {
 /** the save (spec §15.1: the key `sod` of the player's save; in the prototype its own key, no game points) */
 export function freshSod() {
   return { slabKnocks: 0, bowed: false, lineSeg: 0, lineLights: 0, jump1: false, jump2: false, arcProgress: 0, arcDone: false, ch81: 0, ch81Paid: false,
-    disc: [false, false, false, false, false, false], bucketLevel: 0, bucketBest: [0, 0, 0], whispers: 0, goldSeal: false, match: [false, false, false], nightLevel: 0, nightDone: false, visited: false };
+    disc: [false, false, false, false, false, false], bucketLevel: 0, bucketBest: [0, 0, 0], whispers: 0, goldSeal: false, match: [false, false, false], nightLevel: 0, nightDone: false, visited: false, wayPaid: false };
 }
 /** the bow's reward: once only (§14.3: every score of the secret is given once); bowed → lineSeg 1 (§15.1) */
 export function bowDone(st, cal = CAL) {

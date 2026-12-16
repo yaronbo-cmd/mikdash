@@ -20,11 +20,12 @@
 // Items: machta mizrak kaf bazach teni kuz flask limb salt log lamb oil trumpet bread torch cage kinor nevel cymbals
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
+import { SCALE } from './game/world/scale.js';   // ── gova167 ──
 import * as THREE from 'three';
 import { rigPart, rigMaterial, rigMesh, rigWrite, rigEnd, merge, sph, cyl, rod, box, tube, lathe, lambStatic } from './animals.js';
 
 const P = rigPart;
-export const ACTOR_S = 1.1;          // a touch over life size, for a phone screen
+export const ACTOR_S = SCALE.actor;  // ── gova167 ── (was 1.1, a touch over life size for a phone screen, ≈ 3.9 amot; now 3½ amot, world/scale.js; ?gova=60 keeps 1.1) ── /gova167 ──
 /* ───────────────────────── the human rig ─────────────────────────
    bones 0 robe below the waist · 1 torso · 2 head · 3 left arm · 4 right arm · 5 left foot · 6 right foot
    iA = (walk phase, walk amount, bow, kneel) · iB = (left arm raise, left arm spread, right raise, right spread)

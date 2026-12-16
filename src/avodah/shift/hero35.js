@@ -8,12 +8,13 @@
  *   const K = createHero35({ THREE, scene, S, url, scale }) → K.update(dt) · K.play(name, { once, speed, fade }) · K.stop() ·
  *   K.bone(name) (a THREE.Object3D) · K.handR() / K.handL() / K.head() (world positions) · K.ready (Promise) · K.destroy() · K.state()
  * Never a Divine Name. ── /fable32 ── */
+import { SCALE as G167 } from '../../game/world/scale.js';   // ── gova167 ──
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import KOHEN_URL from '../../../assets/kohen.glb';
 
-export const HERO35 = Object.freeze({ scale: 1.6, yawOff: 0, walkAt: 1.2, runAt: 16, fade: 0.18, walkClip: 'Walking_A', runClip: 'Running_A', idleClip: 'Idle', walkRate: 0.9, runRate: 1.0,
+export const HERO35 = Object.freeze({ scale: G167.hero35 /* ── gova167 ── (was 1.6) ── /gova167 ── */, yawOff: 0, walkAt: 1.2, runAt: 16, fade: 0.18, walkClip: 'Walking_A', runClip: 'Running_A', idleClip: 'Idle', walkRate: 0.9, runRate: 1.0,
   cap: { r: 0.5, h: 0.42, y: 0.98, hex: '#F7F3E8' }, sash: { y: 0.12, r: 0.46, h: 0.34 }, stripes: ['#F1ECE0', '#2A4A9C', '#6B2E8F', '#B1263A'] });
 
 export function createHero35(o = {}) {

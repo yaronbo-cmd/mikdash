@@ -36,7 +36,7 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
   return {
     group: grp, mesh, nx, nz, dx, dz,
     /** redraw around (cx, cz): the grid snaps to its own step so the water does not swim under the eye */
-    update(W, cx, cz, { hint = 0 } = {}) {
+    update(W, cx, cz, { hint = 0, flash = false } = {}) {
       const x0 = Math.round((cx - ((nx - 1) * dx) / 2) / dx) * dx, z0 = Math.round((cz - behind) / dz) * dz;
       const gold = goldOf(W), shore = W.C.shoreZ, t = W.t;
       for (let j = 0; j < nz; j++) {
@@ -52,13 +52,17 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
           if (steep > 0.25) tmp.lerp(WALL, Math.min(0.55, (steep - 0.25) * 0.9));
           // the crest's white lip: only on the crest itself (u from −2 to +1.5 amot), stronger on the steep wave
           for (const w of W.waves) { const u = z - w.zc; if (u > -2.2 && u < 1.6) { const f = Math.min(0.95, (1 - Math.abs(u + 0.3) / 2) * (w.A / 4) * waveLife(w, t)); if (f > 0) { tmp.lerp(FOAM, f); gl = Math.max(gl, 0.3 * f); } } }
-          if (hz > 0.15) tmp.lerp(LIT, Math.min(0.3, hz * 0.4));   // the back, toward the camera, lighter and greener
+          if (hz > 0.15) tmp.lerp(LIT, Math.min(0.3, hz * 0.4));
+          // flow lines (rule 67 r1, Gemini): foam streaks on each wave's back, moving with it — speed and direction read at a glance
+          for (const w of W.waves) { const u = z - w.zc; if (u < -1 && u > -2.2 * w.Lb && Math.sin(u * 0.9 + Math.sin(x * 0.11) * 2) > 0.93) tmp.lerp(FOAM, 0.4 * waveLife(w, t) * Math.min(1, w.A / 4)); }   // the back, toward the camera, lighter and greener
           // the gold strip (§10.1): bright foam on the very face range that can still be entered
           // (a shimmering strip of gold foam with white streaks across it — it must never read as sand)
           for (const g of gold) if (z >= g.z0 && z <= g.z1) {
             const life = Math.min(1, g.w.A * 0.45), streak = Math.sin(x * 0.9 + t * 3) * Math.sin((z - g.w.zc) * 1.7) > 0.55;
-            const pulse = 0.8 + 0.2 * Math.sin(t * 8);
-            tmp.lerp(streak ? FOAM : hint >= 2 ? GOLD2 : GOLD, (hint >= 2 ? 0.95 : 0.85) * pulse * life); gl = Math.max(gl, (hint >= 2 ? 0.75 : 0.45) * pulse * life);
+            // brighter while it is under the raftlet (the moment to pull); the hint's second wave makes it blink
+            const under = W.z >= g.z0 && W.z <= g.z1, near = under && Math.abs(x - W.x) < 9;
+            const pulse = flash ? (Math.sin(t * 16) > 0 ? 1 : 0.45) : under ? 1 : 0.8 + 0.2 * Math.sin(t * 8);
+            tmp.lerp(streak ? FOAM : hint >= 2 ? GOLD2 : GOLD, (hint >= 2 ? 0.95 : 0.85) * pulse * life); gl = Math.max(gl, (under ? (near ? 1.1 : 0.85) : hint >= 2 ? 0.75 : 0.45) * pulse * life);
             if (z - g.z0 < 0.8 || g.z1 - z < 0.8) tmp.lerp(FOAM, 0.8 * life);   // its two edges in white foam
           }
           // a little life in the flat sea (colour only: the height stays the model's)

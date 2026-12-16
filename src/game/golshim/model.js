@@ -182,7 +182,7 @@ function spawnWave(W) {
 export function step(W, dt, inp = {}) {
   if (dt > 0.05) { const n = Math.ceil(dt / 0.05); for (let i = 0; i < n; i++) step(W, dt / n, i === 0 ? inp : { ...inp, rDown: false }); return W; }
   W.t += dt;
-  if (W.phase === 'open') { if (W.t >= W.C.openT || inp.skip) { W.phase = 'play'; W.t0 = W.t; W.z = W.C.startZ; W.gapUntil = W.t + 1.2; fx(W, { sfx: 'push' }); } else { W.z = W.C.raftZ + (W.C.startZ - W.C.raftZ) * clamp(W.t / W.C.openT, 0, 1); } return W; }
+  if (W.phase === 'open') { if (W.t >= W.C.openT || inp.skip) { W.phase = 'play'; W.t0 = W.t; W.z = W.C.startZ; W.gapUntil = W.t + 0.3;   /* (rule 67 r1, Gemini: the first wave comes at once) */ fx(W, { sfx: 'push' }); } else { W.z = W.C.raftZ + (W.C.startZ - W.C.raftZ) * clamp(W.t / W.C.openT, 0, 1); } return W; }
   if (W.phase === 'end') return W;
   const C = W.C;
   if (inp.l || inp.r || inp.rDown) W.st.inputs++;
@@ -280,7 +280,7 @@ export function step(W, dt, inp = {}) {
     g.done = true; const d = Math.abs(W.x - g.x), half = CAL.gateW / 2;
     if (d > half + 0.4) { W.power = Math.max(0, W.power - 1); fx(W, { pop: 'פספוס', kind: 'miss', sfx: 'miss' }); continue; }
     const pts = d > half - CAL.buoyTouch ? 10 : d <= CAL.gateW / 6 ? 40 : 20, gr = pts === 40 ? 'perfect' : pts === 20 ? 'excellent' : 'good';
-    g.pts = addPts(W, pts, 'שער', gr); W.st.gatesHit++; bumpMult(W, gr);
+    g.base = pts; g.pts = addPts(W, pts, 'שער', gr); W.st.gatesHit++; bumpMult(W, gr);
     W.power = Math.min(5, W.power + 1); fx(W, { sfx: 'bell', haptic: pts === 40 ? [30, 40, 30] : 25, power: W.power });
     if (W.power >= 5) { W.power = 0; W.full.until = W.t + CAL.fullPowerT; fx(W, { pop: 'כוח מלא!', kind: 'full', sfx: 'full', haptic: [10, 20, 10, 20, 10] }); }
   }
@@ -303,9 +303,9 @@ function tryEnter(W, w) {
   const s = clamp((W.z - w.zc) / (2 * w.Lf), 0, 1);
   const gs = [gradePos(s, w.band), gradeAng(deg(W.th)), gradeSpd(W.vEff, w.c)];
   const pts = entryPoints(gs, W.alt);
-  const rec = { t: W.t - W.t0, wave: w.id, s: +s.toFixed(3), th: +deg(W.th).toFixed(1), v: +W.vEff.toFixed(2), c: w.c, gs, pts };
+  const rec = { t: W.t - W.t0, wave: w.id, s: +s.toFixed(3), th: +deg(W.th).toFixed(1), v: +W.vEff.toFixed(2), c: w.c, gs, pts, tip: tipOf(gs, s, w, W) };
   W.st.entries.push(rec);
-  if (!pts) { fx(W, { pop: 'הגל עבר', kind: 'pass', sfx: 'pass', grades: gs }); return false; }
+  if (!pts) { fx(W, { pop: 'הגל עבר', kind: 'pass', sfx: 'pass', grades: gs, tip: rec.tip }); return false; }
   if (W.st.firstEnterT == null) W.st.firstEnterT = W.t - W.t0;
   if (pts === 40) W.st.best40++;
   const grade = pts === 40 ? 'perfect' : pts === 20 ? 'excellent' : 'good';
@@ -317,8 +317,17 @@ function tryEnter(W, w) {
   W.airK = REWARD.spd[gs[2]];
   w.state = 'ride'; w.caught = true; w.rideUntil = W.t + w.ride; W.ride = w;
   W.hints = false;   // one successful entry: the hint does not come back (§6.5)
-  fx(W, { sfx: 'catch', haptic: pts === 40 ? [30, 40, 30] : 30, grades: gs, catch: grade });
+  fx(W, { sfx: 'catch', haptic: pts === 40 ? [30, 40, 30] : 30, grades: gs, catch: grade, tip: rec.tip });
   return true;
+}
+/** ONE short tip on the weakest of the three (rule 67 r1: three chips at every entry were too much to read) */
+export function tipOf(gs, s, w, W) {
+  const r = gs.map((g) => (g === 'fail' ? 3 : g === 'good' ? 2 : g === 'excellent' ? 1 : 0)), m = Math.max(...r);
+  if (m === 0) return '';
+  const i = r.indexOf(m);
+  if (i === 0) return s > w.band[1] ? 'מוקדם מדי: חכו שהזהב יגיע מתחתיכם' : 'מאוחר מדי: משכו כשהזהב מתחתיכם';
+  if (i === 1) return 'ישר יותר אל החוף';
+  return W.vEff < w.c ? 'לאט מדי לגל הזה' : 'מהר מדי לגל הזה';
 }
 function endRide(W, why) { W.ride = null; W.floor = 0; fx(W, { rideEnd: why }); }
 

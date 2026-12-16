@@ -119,6 +119,19 @@ function plainFigure(h, color = '#d9b48a') {
   g.add(body, head, legs); return { root: g, update() {}, play() {}, loaded: true, bone: () => null, setHeight() {} };
 }
 
+/* ───────── the next round's one challenge ───────── */
+const CH = [
+  { id: 'enter', he: 'משכו למטה כשרצועת הזהב מתחת לרפסודה', lack: (W, S) => S.entries === 0, ok: (W, S) => S.entries > 0 },
+  { id: 'p40', he: 'תפסו גל אחד במושלם', lack: (W, S) => S.best40 === 0, ok: (W, S) => S.best40 > 0 },
+  { id: 'jump', he: 'קפצו מראש הגל: נגיעה בצד ימין כשאתם למעלה', lack: (W) => W.st.jumps === 0, ok: (W) => W.st.jumps > 0 },
+  { id: 'land', he: 'נחיתה מושלמת: החרטום מקביל למים', lack: (W) => !W.st.landings.some((l) => l.high && l.res === 'perfect'), ok: (W) => W.st.landings.some((l) => l.high && l.res === 'perfect') },
+  { id: 'gates', he: 'עברו את שלושת השערים באמצע, בין המצופים המוזהבים', lack: (W) => W.gates.filter((g) => g.base === 40).length < W.gates.length, ok: (W) => W.gates.every((g) => g.base === 40) },
+  { id: 'steep', he: 'תפסו את הגל התלול במושלם', lack: (W) => !W.st.entries.some((e) => e.wave === 'talul' && e.pts === 40), ok: (W) => W.st.entries.some((e) => e.wave === 'talul' && e.pts === 40) },
+  { id: 'x5', he: 'הגיעו ל-×5 בלי ליפול', lack: () => true, ok: (W) => W.mult >= 5 && W.st.falls === 0 },
+];
+function challengeOf(W, S) { return CH.find((c) => c.lack(W, S)) || CH[CH.length - 1]; }
+function challengeMet(id, W, S) { const c = CH.find((x) => x.id === id); return !!(c && c.ok(W, S)); }
+
 /* ───────── the page ───────── */
 export function startGolshim({ renderer = null, canvas = null, root = document.body, onExit = null, hash = location.hash } = {}) {
   const O = optsOf(hash);
@@ -235,9 +248,10 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .card button{font:inherit;border:0;border-radius:16px;padding:12px 30px;margin:4px;font-size:24px;font-weight:900;cursor:pointer;pointer-events:auto}
 #golshim-ui .card .again{background:#2b8a3e;color:#fff;box-shadow:0 4px 0 #1b5e28;font-size:28px;padding:14px 44px}
 #golshim-ui .card .back{background:#0001;color:#3b2a14;font-size:18px}
+#golshim-ui .card .chal{font-size:17px;margin:0 0 8px;color:#5a3a10}#golshim-ui .card .chal b{color:#a3540c}
 #golshim-ui .card .tst{font-size:13px;color:#7a6a50;margin-top:4px}#golshim-ui .card .tst button{font-size:13px;padding:4px 10px;margin:2px;border-radius:10px;background:#0001;color:#3b2a14;font-weight:700}#golshim-ui .card .tst button.on{background:#2b8a3e;color:#fff}
 #golshim-ui .card .fine{font-size:12px;color:#7a6a50;margin-top:6px}
-@media (max-height:460px){#golshim-ui .card{padding:8px 18px 10px}#golshim-ui .card h2{font-size:22px}#golshim-ui .card .stars{font-size:26px}#golshim-ui .card .big{font-size:32px}#golshim-ui .card .rows{margin:4px 0 6px;font-size:13px}#golshim-ui .card .rows b{font-size:18px}#golshim-ui .card .again{font-size:22px;padding:9px 36px}#golshim-ui .card .back{font-size:15px;padding:6px 18px}#golshim-ui .pop .t{font-size:32px}#golshim-ui .pop.perfect .t{font-size:40px}}
+@media (max-height:460px){#golshim-ui .card{padding:6px 18px 8px;max-height:98vh;overflow:auto}#golshim-ui .card .stars{display:none}#golshim-ui .card .chal{font-size:14px;margin:0 0 4px}#golshim-ui .card .imp{min-height:0;font-size:13px}#golshim-ui .card .fine{margin-top:2px}#golshim-ui .card h2{font-size:22px}#golshim-ui .card .stars{font-size:26px}#golshim-ui .card .big{font-size:32px}#golshim-ui .card .rows{margin:4px 0 6px;font-size:13px}#golshim-ui .card .rows b{font-size:18px}#golshim-ui .card .again{font-size:22px;padding:9px 36px}#golshim-ui .card .back{font-size:15px;padding:6px 18px}#golshim-ui .pop .t{font-size:32px}#golshim-ui .pop.perfect .t{font-size:40px}}
 #golshim-ui .fps{position:absolute;left:8px;bottom:6px;font-size:13px;background:#0006;padding:2px 6px;border-radius:6px;direction:ltr}
 #golshim-ui .rot{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b2a3c;font-size:26px;font-weight:800;text-align:center;padding:30px}
 @media (orientation:portrait){#golshim-ui .rot{display:flex}}
@@ -295,10 +309,11 @@ ${O.fps ? '<div class="fps"></div>' : ''}
 
   /* ───────── pops, haptics ───────── */
   let popUntil = 0;
-  function showPop(text, pts, kind, grades) {
+  // one word, the points, and at most ONE tip on the weakest measure (rule 67 r1: three chips at every entry were too much)
+  function showPop(text, pts, kind, tip) {
     popT.textContent = text; popP.textContent = pts ? `+${pts}` : '';
-    popG.innerHTML = grades ? ['מקום', 'זווית', 'מהירות'].map((n, i) => `<span class="${grades[i]}">${n}: ${GRADE_HE[grades[i]]}</span>`).join('') : '';
-    pop.className = 'pop on ' + (kind || ''); popUntil = performance.now() + (grades ? 1400 : 900);
+    popG.innerHTML = tip ? `<span>${tip}</span>` : '';
+    pop.className = 'pop on ' + (kind || ''); popUntil = performance.now() + (tip ? 1500 : 900);
   }
   const buzz = (p) => { if (!p || !hapticsOn()) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* */ } };
   function doFlash() { flash.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => flash.classList.remove('on'))); }
@@ -349,7 +364,8 @@ ${O.fps ? '<div class="fps"></div>' : ''}
   /* ───────── draw the world from the model ───────── */
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'); let fallSink = 0, heroAct = '';
   function draw(dt) {
-    sea.update(W, W.x, W.z, { hint: W.hints ? (hudOf(W).next ? hudOf(W).next.hint : 0) : 0 });
+    const nx = hudOf(W).next;
+    sea.update(W, W.x, W.z, { hint: W.hints && nx ? nx.hint : 0, flash: W.hints && nx && nx.hint === 1 && nx.open });
     // the raftlet: on the water (pitch from the model, roll from the water across it), or in the air
     const falling = W.t < W.fallUntil;
     const hl = seaH(W, W.x - Math.cos(W.th) * 1.2, W.z + Math.sin(W.th) * 1.2), hr = seaH(W, W.x + Math.cos(W.th) * 1.2, W.z - Math.sin(W.th) * 1.2);
@@ -399,10 +415,11 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     for (const e of W.fx) {
       if (e.sfx) sound.play(e.sfx);
       if (e.haptic) buzz(e.haptic);
-      if (e.catch) { spray(W.x, W.y + 0.3, W.z, e.catch === 'perfect' ? 60 : 30, 6, 7); if (e.catch === 'perfect') { doFlash(); } }
+      if (e.catch) { spray(W.x, W.y + 0.3, W.z, e.catch === 'perfect' ? 80 : 40, 7, 8); fov += e.catch === 'perfect' ? 9 : 5; if (e.catch === 'perfect') { doFlash(); } }   // (the surge: a kick of the view, rule 67 r1)
       if (e.pop) {
-        const text = e.catch === 'perfect' || (e.pop === 'תפסת!' && e.grade === 'perfect') ? 'תפסת! מושלם!' : e.pop === 'נחיתה' ? `נחיתה ${GRADE_HE[e.grade]}` : e.pop === 'שער' ? `שער ${GRADE_HE[e.grade]}` : e.pop;
-        showPop(text, e.pts, e.kind || e.grade, e.pop === 'תפסת!' || e.pop === 'הגל עבר' ? e.grades : null);
+        const text = e.pop === 'תפסת!' ? (e.grade === 'perfect' ? 'תפסת! מושלם!' : 'תפסת!') : e.pop === 'נחיתה' ? `נחיתה ${GRADE_HE[e.grade]}` : e.pop === 'שער' ? `שער ${GRADE_HE[e.grade]}` : e.pop;
+        const tip = e.pop === 'הגל עבר' ? (W.fx.find((f) => f.tip != null) || {}).tip : e.pop === 'תפסת!' ? (W.fx.find((f) => f.catch) || {}).tip : null;
+        showPop(text, e.pts, e.kind || e.grade, tip);
       }
       if (e.land) { spray(W.x, W.y + 0.2, W.z, e.land === 'perfect' ? 70 : 35, 7, e.land === 'perfect' ? 8 : 5); if (e.land === 'perfect' && e.high) doFlash(); }
       if (e.fall) spray(W.x, W.y + 0.4, W.z, 90, 9, 9);
@@ -435,12 +452,16 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     if (!O.bot) { save.proto.best = Math.max(prevBest, S.score); if (S.entries > 0) { save.hintDone = true; save.noEntryRounds = 0; } else save.noEntryRounds = (save.noEntryRounds || 0) + 1; }
     putSave(save);
     const isBest = S.score > prevBest && runs.length > 1;
+    // one challenge for the next round, chosen by what this round lacked (rule 67 r1: both tools); a met challenge is cheered
+    const ch = challengeOf(W, S), met = save.challenge && challengeMet(save.challenge, W, S);
+    save.challenge = ch.id; putSave(save);
     const imp = first != null && runs.length > 1 ? (S.score > first ? `שיפור מהניסיון הראשון: +${(S.score - first).toLocaleString('he-IL')}` : '') : '';
     card.innerHTML = `<h2>${isBest ? 'שיא חדש! ' : ''}הגעת לחוף יפו!</h2>
 <div class="stars">★<s>★★</s></div>
 <div class="big">${S.score.toLocaleString('he-IL')}</div>
 <div class="rows"><div><b>${S.entries}</b>גלים שתפסת</div><div><b>${S.best40}</b>כניסות מושלמות</div><div><b>${S.landings}</b>נחיתות</div><div><b>${S.gates}/${S.gatesAll}</b>שערים</div></div>
-<div class="imp">${imp}</div>
+<div class="imp">${met ? 'האתגר הושלם! 🎉 ' : ''}${imp}</div>
+<div class="chal">האתגר לסיבוב הבא: <b>${ch.he}</b></div>
 <button class="again">עוד פעם 🌊</button><br><button class="back">חזרה</button>
 <div class="tst">לבדיקה: <button class="inv${O.invertY ? ' on' : ''}">אגודל שמאל הפוך</button> מטען: ${[0, 1, 2, 3].map((n) => `<button class="bul${O.cargo === n ? ' on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
 <div class="fine">ניסיון ${runs.length} · שיא ${Math.max(prevBest, S.score).toLocaleString('he-IL')} · ${fps} תמונות לשנייה${O.invertY ? ' · אגודל הפוך' : ''}${S.cargo ? ` · ${S.cargo} בולים` : ''}</div>`;

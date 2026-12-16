@@ -1,0 +1,103 @@
+// build 171 — rule 69 "the work tools come down at the end of each task": the registry world/kelim69.js (spec docs/specs/klal-69-kelim-yordim-he.md)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { KELIM, K69, shown, sig, bookOf, actOn, actOff, listen, holdDeep } from '../src/game/world/kelim69.js';
+
+const SRC = readFileSync(new URL('../src/game/world/kelim69.js', import.meta.url), 'utf8');
+const reset = () => { K69.on = true; for (const k of Object.keys(K69.run)) delete K69.run[k]; };
+
+test('the list: no id written twice in the source, every row well formed', () => {
+  const body = SRC.slice(SRC.indexOf('export const KELIM = {'), SRC.indexOf('/** the address book'));
+  const ids = [...body.matchAll(/^\s*'([a-z0-9]+\.[a-z0-9]+)':\s*\{/gm)].map((m) => m[1]);
+  assert.equal(ids.length, Object.keys(KELIM).length, 'rows in the source = rows in KELIM');
+  assert.equal(new Set(ids).size, ids.length, 'duplicate id: ' + ids.filter((x, i) => ids.indexOf(x) !== i));
+  assert.ok(ids.length >= 23, 'the 23 tools of the inventory: ' + ids.length);
+  for (const [id, it] of Object.entries(KELIM)) {
+    assert.ok(['A', 'B', 'C'].includes(it.cond), id + ' cond');
+    assert.ok(typeof it.pack === 'string' && it.pack, id + ' pack');
+    assert.ok(Array.isArray(it.kinds), id + ' kinds');
+    assert.ok(Number.isInteger(it.stage) && it.stage >= 0 && it.stage <= 15, id + ' stage');
+    assert.ok(id.startsWith('s' + String(it.stage).padStart(2, '0') + '.'), id + ' id names its stage');
+    if (it.cond === 'A') assert.ok(it.kinds.length > 0, id + ': a condition-A tool needs the act it stands for');
+  }
+});
+
+test('every row has its entry in the address book (rule 65), with a place', () => {
+  for (const id of Object.keys(KELIM)) {
+    const e = bookOf(id);
+    assert.ok(e, id + ' → BOOK.' + KELIM[id].book.join(' / '));
+    assert.ok(Number.isFinite(+e.x) && Number.isFinite(+e.z), id + ' x/z');
+  }
+});
+
+test('condition A: shown only while an act of its own kind runs in its pack', () => {
+  reset();
+  assert.equal(shown('s13.crane', {}), false);
+  actOn('h136', 'maltra'); assert.equal(shown('s13.crane', {}), true);
+  actOff('h136'); assert.equal(shown('s13.crane', {}), false);
+  actOn('h137', 'other'); assert.equal(shown('s14.yard', {}), false, 'another act of the same pack does not raise it');
+  actOn('h136', 'maltra'); assert.equal(shown('s14.yard', {}), false, 'an act of another pack does not raise it');
+  actOff('h137'); actOff('h136');
+  actOn('h131', 'pour'); assert.equal(shown('s08.pile', {}), true); assert.equal(shown('s08.cradle', {}), false); actOff('h131');
+  reset();
+});
+
+test('condition B: by the save (holds(M)); without holds its world file decides (true); its act raises it too', () => {
+  reset();
+  const M = (b) => ({ block: () => b });
+  for (const b of ['site', 'formLying', 'formUp', 'filled']) assert.equal(shown('s09.walls', M(b)), true, b);
+  for (const b of ['bare', 'lined']) assert.equal(shown('s09.walls', M(b)), false, b);
+  assert.equal(shown('s09.walls', { block: () => { throw new Error('x'); } }), true, 'a model that throws: as site (holds)');
+  actOn('h132', 'strip'); assert.equal(shown('s09.walls', M('lined')), true, 'its own act'); actOff('h132');
+  actOn('h132', 'form'); assert.equal(shown('s09.walls', M('lined')), false, 'not its act'); actOff('h132');
+  for (const id of Object.keys(KELIM)) if (KELIM[id].cond === 'B' && !KELIM[id].holds) assert.equal(shown(id, {}), true, id);
+  reset();
+});
+
+test('condition C and an id not in the list: always shown', () => {
+  reset();
+  const keep = KELIM['s13.crane'].cond;
+  try { KELIM['s13.crane'].cond = 'C'; assert.equal(shown('s13.crane', {}), true); } finally { KELIM['s13.crane'].cond = keep; }
+  assert.equal(shown('no.such', {}), true);
+});
+
+test('the kill switch: K69.on false = build 168 (every tool shown, sig k0); the URL flag ?k69=0 turns it off at load', async () => {
+  reset();
+  K69.on = false;
+  try {
+    for (const id of Object.keys(KELIM)) assert.equal(shown(id, { block: () => 'lined' }), true, id);
+    assert.equal(sig('h136'), 'k0');
+  } finally { K69.on = true; }
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  try {
+    Object.defineProperty(globalThis, 'location', { value: { search: '?stage=13&k69=0' }, configurable: true, writable: true });
+    const m = await import('../src/game/world/kelim69.js?flag0');
+    assert.equal(m.K69.on, false); assert.equal(m.shown('s13.crane', {}), true);
+    Object.defineProperty(globalThis, 'location', { value: { search: '?stage=13&k69=1' }, configurable: true, writable: true });
+    const m1 = await import('../src/game/world/kelim69.js?flag1');
+    assert.equal(m1.K69.on, true); assert.equal(m1.shown('s13.crane', {}), false);
+  } finally { if (had) Object.defineProperty(globalThis, 'location', had); else delete globalThis.location; }
+});
+
+test('the minigame layer: actOn/actOff tell the pack once, change sig, never twice for the same kind', () => {
+  reset();
+  let n = 0; listen('t171', () => { n++; });
+  assert.equal(sig('t171'), 'k-');
+  actOn('t171', 'x'); assert.equal(n, 1); assert.equal(sig('t171'), 'kx');
+  actOn('t171', 'x'); assert.equal(n, 1, 'same kind again: no rebuild');
+  actOn('t171', 'y'); assert.equal(n, 2);
+  actOff('t171'); assert.equal(n, 3); assert.equal(sig('t171'), 'k-');
+  actOff('t171'); assert.equal(n, 3, 'off twice: no rebuild');
+  actOn('', 'x'); actOn(null, 'x'); assert.equal(Object.keys(K69.run).length, 0);
+  reset();
+});
+
+test('holdDeep: hides the group and every mesh, gives back only what it hid', () => {
+  const mk = (vis) => ({ isMesh: true, visible: vis, castShadow: true, userData: {} });
+  const a = mk(true), b = mk(false), g = { visible: true, userData: {}, kids: [a, b], traverse(f) { f(this); this.kids.forEach(f); } };
+  holdDeep(g, false);
+  assert.equal(g.visible, false); assert.equal(a.visible, false); assert.equal(a.castShadow, false); assert.equal(b.visible, false);
+  holdDeep(g, true);
+  assert.equal(g.visible, true); assert.equal(a.visible, true); assert.equal(a.castShadow, true); assert.equal(b.visible, false, 'hidden for its own reason stays hidden');
+});

@@ -101,6 +101,23 @@ export function sig(pack) { return K69.on ? 'k' + (K69.run[pack] || '-') : 'k0';
 /** a tool hidden in place (built once, not redrawn): the group AND each of its meshes (the game's sight rays — stages.js gwSeen,
  *  avodah/works/common.js seen — ask only the hit mesh's own visible flag); called on a change of the layer, never per frame */
 export function showDeep(o, on) { if (!o) return; o.visible = !!on; try { o.traverse((q) => { if (q !== o && q.isMesh) { if (q.userData.k69cast === undefined) q.userData.k69cast = q.castShadow; q.visible = !!on; q.castShadow = !!on && q.userData.k69cast; } }); } catch (e) { /* */ } }
+/** ── b171 fix ── a tool hidden deep that OTHER code shows again at group level (stage 09's form walls: form.js / strip.js / world.js set
+ *  grp.visible): on false the group and every mesh under it hidden (each mesh's own flag and shadow kept in userData, so a mesh hidden
+ *  for its own reason stays hidden on the way back); on true only what this hid comes back. The sight rays (stages.js gwSeen,
+ *  avodah/works/common.js seen) then never meet a released tool. A group already in the asked state is not walked again (k69deep;
+ *  whoever rebuilds its children clears it). Called on a change of the layer or of the stage's state, never per frame. */
+export function holdDeep(o, on) {
+  if (!o) return; on = !!on;
+  if (o.visible === on && o.userData.k69deep === on) return;
+  o.visible = on; o.userData.k69deep = on;
+  try {
+    o.traverse((q) => {
+      if (q === o || !q.isMesh) return;
+      if (!on) { if (!q.userData.k69hid) { q.userData.k69hid = 1; q.userData.k69vis = q.visible; q.userData.k69sh = q.castShadow; } q.visible = false; q.castShadow = false; }
+      else if (q.userData.k69hid) { q.userData.k69hid = 0; q.visible = q.userData.k69vis !== false; q.castShadow = !!q.userData.k69sh; }
+    });
+  } catch (e) { /* */ }
+}
 const LIS = {};
 /** a world file's rebuild (called on a change of the minigame layer, never per frame) */
 export function listen(pack, fn) { (LIS[pack] || (LIS[pack] = [])).push(fn); }
@@ -108,10 +125,59 @@ function tell(pack) { K69.ver++; for (const f of LIS[pack] || []) { try { f(); }
 /** the director: an act of this pack begins (before the act is made: its tools stand when it looks for them) */
 export function actOn(pack, kind) { if (!pack || K69.run[pack] === kind) return; K69.run[pack] = kind || '?'; tell(pack); }
 /** the removal's look (the owner, spec question 2: "with dust, light"): when the act's layer goes, a BIG tool (big: true) that stood for
- *  that act and is released now, its place 20 amot or more from the camera, gets ONE small light dust puff where it stood (the stages'
- *  pooled dustBurst; at most 3 at once). Nearer or small tools are simply gone behind the summary. No fade: the tools' materials are
- *  shared (a fade would need cloning them) — the removal is instant. cam: { x, y, z }; dust(x, y, z, n, size, spread, up) */
-const FX = { t: [] };
+ *  that act and is released now, its NEAREST point (the bounding box of what its world file placed with place(); the address book's
+ *  point when none is placed) 20 amot or more from the camera, gets ONE small light dust puff where it stood (the stages' pooled
+ *  dustBurst; at most 3 at once) and a 0.5 s fade: a stand-in copy of it with its OWN cloned materials (the tool's materials are
+ *  shared and never touched), no sight ray (raycast off), no shadow, removed and its cloned materials disposed after the fade.
+ *  Nearer or small tools are simply gone behind the summary. cam: { x, y, z }; dust(x, y, z, n, size, spread, up) */
+const FX = { t: [], fades: 0 };
+const OBJ = {};
+/** a world file says where a tool is drawn now (its groups; T = THREE): only for the distance and the fade; [] when not drawn */
+export function place(id, objs, T) { OBJ[id] = { objs: (objs || []).filter(Boolean), T }; }
+function nearOf(id, cam) {
+  const P = OBJ[id]; if (!P || !P.T || !P.objs.length) return null;
+  try {
+    let best = Infinity; const b = new P.T.Box3(), v = new P.T.Vector3(cam.x, cam.y, cam.z);
+    for (const o of P.objs) { if (!o.parent || !o.visible) continue; o.updateWorldMatrix(true, true); b.setFromObject(o); if (b.isEmpty()) continue; best = Math.min(best, b.distanceToPoint(v)); }
+    return Number.isFinite(best) ? best : null;
+  } catch (e) { return null; }
+}
+const DUR = 0.5;
+function fadeCopy(id) {
+  const P = OBJ[id]; if (!P || !P.T || !P.objs.length) return 0;
+  let n = 0;
+  for (const o of P.objs) {
+    try {
+      if (!o.parent || !o.visible) continue;
+      let root = o; while (root.parent) root = root.parent; if (!root.isScene) continue;
+      o.updateWorldMatrix(true, true);
+      const c = o.clone(true); c.name = 'k69-fade'; c.matrixAutoUpdate = false; c.matrix.copy(o.matrixWorld); c.matrixWorldNeedsUpdate = true;
+      const mats = new Map(), list = [], geos = new Set();
+      c.traverse((q) => {
+        if (!q.isMesh) return;
+        q.raycast = () => {}; q.castShadow = false; q.receiveShadow = false;
+        const sw = (m) => { if (!m) return m; let k = mats.get(m); if (!k) { k = m.clone(); k.transparent = true; k.depthWrite = false; k.userData = { op: m.opacity == null ? 1 : m.opacity }; mats.set(m, k); list.push(k); } return k; };
+        q.material = Array.isArray(q.material) ? q.material.map(sw) : sw(q.material);
+        if (q.geometry) geos.add(q.geometry);
+      });
+      // (a geometry its world file disposes while the copy still shows it would be uploaded again: it is disposed again after the fade)
+      const gone = new Set(), on = (ev) => gone.add(ev.target); for (const g of geos) g.addEventListener('dispose', on);
+      root.add(c); FX.fades++; n++;
+      const t0 = (globalThis.performance && performance.now()) || Date.now();
+      const step = () => {
+        const u = Math.min(1, (((globalThis.performance && performance.now()) || Date.now()) - t0) / 1000 / DUR);
+        for (const m of list) m.opacity = m.userData.op * (1 - u);
+        if (u < 1 && c.parent) { (globalThis.requestAnimationFrame || ((f) => setTimeout(f, 16)))(step); return; }
+        if (c.parent) c.parent.remove(c);
+        for (const m of list) m.dispose();
+        for (const g of geos) { g.removeEventListener('dispose', on); if (gone.has(g)) g.dispose(); }
+        FX.fades--;
+      };
+      step();
+    } catch (e) { /* */ }
+  }
+  return n;
+}
 export function releaseFx(pack, cam, dust, M) {
   if (!K69.on || !pack || !cam || typeof dust !== 'function') return 0;
   const k = K69.run[pack]; if (!k) return 0;
@@ -120,13 +186,16 @@ export function releaseFx(pack, cam, dust, M) {
   for (const [id, it] of Object.entries(KELIM)) {
     if (!it.big || it.pack !== pack || (it.kinds && it.kinds.length && !it.kinds.includes(k))) continue;
     if (it.cond === 'B') { try { if (!it.holds || it.holds(M)) continue; } catch (e) { continue; } }   // (still holding: it stays)
-    const e = bookOf(id); if (!e || FX.t.length >= 3) continue;
+    const e = bookOf(id); if (!e) continue;
     const y = Number.isFinite(+e.y) ? +e.y : cam.y - 6;
-    if (Math.hypot(e.x - cam.x, y - cam.y, e.z - cam.z) < 20) continue;
+    const d = nearOf(id, cam); FX.last = { id, d, book: Math.hypot(e.x - cam.x, y - cam.y, e.z - cam.z) };
+    if ((d == null ? FX.last.book : d) < 20) continue;
+    fadeCopy(id);
+    if (FX.t.length >= 3) continue;
     try { dust(e.x, y, e.z, 6, 2.2, 2, 1.2); FX.t.push(now); n++; } catch (ee) { /* */ }
   }
   return n;
 }
 /** the director: the act's summary closed, or the act ended any other way (a skip, a leave): the world computed from the save again */
 export function actOff(pack) { if (!pack || !K69.run[pack]) return; delete K69.run[pack]; tell(pack); }
-try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX }; } catch (e) { /* (the probes' eyes) */ }
+try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX, holdDeep, place, OBJ }; } catch (e) { /* (the probes' eyes) */ }

@@ -19,7 +19,7 @@
  */
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
-import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen, holdDeep, place as k69Place } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S9 = BOOK.s09, B = S9.block, T = S9.T, Y0 = S9.base, Y1 = S9.top, H = S9.H, F = S9.floor;
 export const SH9 = { X: null, g: null, key: '', walls: null, t: 0, clear: null };
@@ -101,6 +101,7 @@ function build(X) {
   const drawn = new Tt.Group(); drawn.name = 'h132-drawn'; g.add(drawn);
   SH9.g = g; SH9.drawn = drawn;
   SH9.walls = {}; for (const k of ['N', 'S', 'E', 'W']) SH9.walls[k] = wallBuild(X, k, g);
+  try { k69Place('s09.walls', ['N', 'S', 'E', 'W'].map((k) => SH9.walls[k].grp), X.THREE); } catch (e) { /* */ }   // ── b171 fix ── (rule 69's distance and fade) ── /b171 ──
 }
 const ORDER = ['site', 'formLying', 'formUp', 'filled', 'bare', 'lined'];
 const at = (s, s0) => ORDER.indexOf(s) >= ORDER.indexOf(s0);
@@ -112,12 +113,13 @@ function sync(X, M) {
   const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean, k69Sig('h132')].join('|');   /* ── b171 ── (k69Sig: the tools' layer) ── /b171 ── */ if (key === SH9.key) return; SH9.key = key;
   const D = SH9.drawn, Mt = mats(X), Tt = X.THREE;
   while (D.children.length) D.remove(D.children[0]);
-  for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); }
+  for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); SH9.walls[k].grp.userData.k69deep = undefined; }   /* ── b171 fix ── (its marks rebuilt: a deep hide walks it again) ── */
   const flaws = st.flaws || [], has = (f) => flaws.filter((x) => x.f === f);
   // the walls: lying (formLying; after the strip, where they fell), standing (formUp, filled); none on the site
   const wallsOn = blk !== 'site';
   if (!owns('walls')) for (const k of ['N', 'S', 'E', 'W']) {
     SH9.walls[k].grp.visible = wallsOn;
+    if (wallsOn) holdDeep(SH9.walls[k].grp, true);   // ── b171 fix ── (what rule 69 hid deep comes back with the group) ── /b171 ──
     wallSet(k, blk === 'formUp' || blk === 'filled' ? 90 : 0);
   }
   // (after the strip the walls lie where they fell: walls3d.js lieAfter, which owns them from 'bare' on)

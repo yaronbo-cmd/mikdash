@@ -15,6 +15,7 @@ import { BOOK } from '../world/grid.js';
 import { LOSS, WORDS } from './model.js';
 import { PARTS, fresh, load, save, tap, pull, slide, done, result, deps } from './strip-model.js';
 import { SH9, wallSet, siteClear } from './world.js';
+import { holdDeep } from '../world/kelim69.js';   // ── b171 fix ── ── /b171 ──
 import { hold, homeWalls, dress, wallHead, wallHinge, lieAfter, stackAt } from './walls3d.js';
 import { smats, blockBody, scar, braceMesh, braceEnds, beltMesh, beltEnds, wedgeMesh, bulgeOn, NORM } from './strip3d.js';
 import { createVoices } from '../h129/sound129.js';
@@ -383,7 +384,7 @@ export const STRIP_ACT = {
       begin() {
         hold('strip', true); homeWalls(); dress(X); smats(X);
         try { X.kohen(false); } catch (e) { /* */ }
-        for (const k of ['N', 'S', 'E', 'W']) { const W = SH9.walls && SH9.walls[k]; if (!W) continue; W.grp.visible = true; W.grp.userData.rz0 = W.grp.rotation.z; wallSet(k, S.left['wall:' + k] ? 90 : 0); if (!S.left['wall:' + k]) A.fallK['wall:' + k] = { t: 9, k, landed: 1 }; }
+        for (const k of ['N', 'S', 'E', 'W']) { const W = SH9.walls && SH9.walls[k]; if (!W) continue; W.grp.visible = true; holdDeep(W.grp, true); W.grp.userData.rz0 = W.grp.rotation.z; wallSet(k, S.left['wall:' + k] ? 90 : 0); if (!S.left['wall:' + k]) A.fallK['wall:' + k] = { t: 9, k, landed: 1 }; }
         if (S.slid && SH9.walls) SH9.walls.S.grp.position.x = B[0] - 1;
         for (const p of Object.keys(parts)) if (!S.left[p]) parts[p].visible = false;
         castMen(); FG.attach(); X.line('', 0);

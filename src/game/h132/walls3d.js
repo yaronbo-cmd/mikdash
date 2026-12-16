@@ -12,7 +12,7 @@
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { SH9, wallSet, mats } from './world.js';
-import { shown as k69Shown } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
+import { shown as k69Shown, holdDeep } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S9 = BOOK.s09, B = S9.block, T = S9.T, Y0 = S9.base, H = S9.H, F = S9.floor, W9 = S9.wall;
 /** each wall's hinge in the world as world.js has it (its foot's line), its run, its outward normal [x, z] */
@@ -92,7 +92,7 @@ export function stackAt(k) {
 export function lieAfter() {
   if (!SH9.walls) return;
   for (const k of ['N', 'S', 'E', 'W']) {
-    const W = SH9.walls[k]; if (!W) continue; W.grp.visible = wallsUp(); W.grp.position.set(HG[k].p[0], Y0, HG[k].p[1]);
+    const W = SH9.walls[k]; if (!W) continue; holdDeep(W.grp, wallsUp()); /* ── b171 fix ── (deep: the sight rays read the mesh's own flag) ── */ W.grp.position.set(HG[k].p[0], Y0, HG[k].p[1]);
     if (k === 'W') W.grp.rotation.set(0, 0, FELL_W); else wallSet(k, 0);
   }
 }

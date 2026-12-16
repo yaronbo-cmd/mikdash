@@ -16,7 +16,7 @@
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
-import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen, place as k69Place } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S13 = BOOK.s13, F = S13.floor, FL = S13.hallFloor, FR = S13.front, HW = S13.heichalWall, MA = S13.maltra, KS = S13.kelonsa, CH = S13.chains;
 export const SH13 = { X: null, g: null, dyn: null, key: '', own: {}, M: null, refs: null, H: 22, HT: 70, hang: null, pole: null, lean: null, climb: null, scaf: null, bands: null, wave: 0 };
@@ -186,7 +186,7 @@ function crane(X, Mt, D) {
   const pul = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.3, 12), Mt.y13woodD); pul.rotation.x = Math.PI / 2; pul.position.set(C.armTo + 0.2, top + 0.2, 0); g.add(pul);
   for (const dz of [-17, 17]) { const b = new T.Mesh(X.props.geo.box, Mt.y13wood); b.scale.set(3, 0.4, 0.8); b.position.set(C.x + 1, y0 + 0.2, dz); g.add(b); }
   D.add(g);
-  return { top, x: C.armTo + 0.2 };
+  return { top, x: C.armTo + 0.2, g };   // ── b171 fix ── (g: rule 69's distance and fade) ── /b171 ──
 }
 function champion(X, Mt, D, on) {
   if (!on) return; const T = X.THREE, [x, z] = S13.champion;
@@ -211,6 +211,7 @@ function sync(X, M) {
   const C = chainsAndCrowns(X, Mt, D, M, H);
   roof(X, Mt, D, H);
   const cr = own.crane || !k69Shown('s13.crane', M) ? null : crane(X, Mt, D);   // ── b171 ── (rule 69: the crane stands only while the lintels' act runs; the act's hook falls back to the same point) ── /b171 ──
+  try { k69Place('s13.crane', cr ? [cr.g] : [], X.THREE); } catch (e) { /* */ }   // ── b171 fix ── ── /b171 ──
   champion(X, Mt, D, !!st.champion);
   SH13.refs = { L, P, C, crane: cr };
 }

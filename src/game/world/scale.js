@@ -4,18 +4,16 @@
  * The buildings and vessels are already drawn to the sources (1 unit = 1 amah). The people were not one size: the player's
  * kohen 1.6× life (≈ 6 amot), the crews 3.6, the shift's kohanim 2.9. A man is ≈ 3½ amot ("גופו שלש אמות" and the head).
  *
- * THE SWITCH (prototype): `?gova=` in the address.
- *   60  today: the player's kohen 1.6× (the default with no `gova` at all: the game is byte-for-byte what it was)
- *   40  the player's kohen 4 amot (×1.15 over life), the shift's kohanim 3½
- *   35  the player's kohen, his partner and the shift's kohanim 3½ amot
- *   35k as 35 + the WALK camera set to the side (the kohen in a side third); the acts' own (director) cameras are not changed
- * The prototype's scope: the player's kohen, his partner and the shift's kohanim (kohenMesh). Not yet tied to the constant (step 2
- * of the spec): the crowd and crews (actors.js ACTOR_S, ≈ 3.9), stage 13's climber, stage 14's walker, the ship's Nicanor,
- * the shift's animated hero (HERO35).
- * In 40/35/35k (spec §4): his head ×1.08 and hands ×1.15 (the tools in them with the hands: ≈ true size), and his stone at true
- * size (1, not his scale). The follow camera's distance and its floor come closer in the same ratio while it holds the view,
- * so the kohen keeps his size on the screen and the house grows around him; the acts' cameras keep today's floor.
- * With `gova` in the address a small switch shows on the screen, to flip between the four on the phone.
+ * THE GAME'S MODE (ירון 16.12.2026: "3.5 עם גרסת גיבוי של 4"): 3½ amot, with no `gova` in the address.
+ *   35  (default) the player's kohen, his partner, the shift's kohanim, the crowd and crews, the glTF kohen: 3½ amot; his head ×1.08
+ *       and hands ×1.15 (the tools in them ≈ true size); his stone and banker at true size
+ *   40  the backup: the player's kohen (and partner, glTF kohen) 4 amot, everyone else 3½
+ *   60  the old game: the player's kohen 1.6× (≈ 6½ amot), crowd 1.1 (≈ 3.9), shift kohanim 2.9: byte-for-byte what it was
+ *   35k as 35 + the WALK camera set to the side (the prototype's experiment)
+ * With `gova` in the address a small switch shows on the screen. The follow camera comes nearer in the hero's ratio (and lets go of
+ * the orbit's 35-amah floor only while it holds the view), so the kohen keeps his size on the screen and the house grows around him.
+ * Left as they are, by design (the acts draw them at their own close cameras): stage 13's climber (h136), stage 14's walker (h137,
+ * the cells' corridors are sized to him), the ship's Nicanor (h128 HOLD_S, larger to read at the act's lift).
  *
  * Pure: no three.js, no DOM at import time. */
 
@@ -29,24 +27,28 @@ export const ADAM = 3.5;
 /** the crowd's actor model (actors.js, a kohen to the mitznefet's top) in its own units, before ACTOR_S 1.1 (rule 67 round 2,
  *  ChatGPT: 3.555; so the crowd stands ≈ 3.9 amot, a little over the audit's 3.6) */
 export const ACTOR_MODEL_H = 3.555;
+/** the glTF kohen (avodah/shift/hero35.js; the camp, the old shift) was set at 1.6 to stand in for the world's hero at 1.6: it
+ *  shrinks in the hero's own ratio (its model's own height not yet measured by the robot) */
 
 export const MODES = Object.freeze({
-  60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6, partner: 1.6 },
-  40: { id: '40', label: '4 אמות', partner: 4.0 / ACTOR_MODEL_H, hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
-  35: { id: '35', label: '3½ אמות', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1 },
-  '35k': { id: '35k', label: '3½ + מצלמה מהצד', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1 },
+  60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6, partner: 1.6, actor: 1.1, hero35: 1.6 },
+  40: { id: '40', label: '4 אמות', partner: 4.0 / ACTOR_MODEL_H, hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: 4.0 / HERO_MODEL_H },
+  35: { id: '35', label: '3½ אמות', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: ADAM / HERO_MODEL_H },
+  '35k': { id: '35k', label: '3½ + מצלמה מהצד', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: ADAM / HERO_MODEL_H },
 });
 
 const qs = () => { try { return String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''); } catch (e) { return ''; } };
 const pick = () => { const m = /[?&#]gova=(60|40|35k|35)\b/.exec(qs()); return m ? m[1] : null; };
 
 const ID = pick();
+/** the game's own mode (ירון 16.12.2026: "3.5 עם גרסת גיבוי של 4"): 3½ amot; `?gova=40` the backup, `?gova=60` the old 1.6 */
+export const DEFAULT_MODE = '35';
 const HASH0 = (() => { try { return location.hash || ''; } catch (e) { return ''; } })();   // (main.js clears a deep link's hash after boot: the switch keeps it)
 /** the mode now: { id, label, hero (HERO_S), kohen (kohenMesh's scale), shoulder, cam (the follow camera's distance ×), lab } */
 export const SCALE = Object.freeze({
-  ...(MODES[ID] || MODES[60]),
+  ...(MODES[ID || DEFAULT_MODE]),
   lab: ID != null,
-  cam: (MODES[ID] || MODES[60]).hero / 1.6,
+  cam: MODES[ID || DEFAULT_MODE].hero / 1.6,
 });
 
 /** the lab's switch (only with `gova` in the address): one small pill with the mode now ("גובה: 3½ אמות"); a tap opens the four

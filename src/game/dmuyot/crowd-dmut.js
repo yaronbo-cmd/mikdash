@@ -5,7 +5,7 @@
  * chosen from his role by a seed fixed when he is first seen.
  *   const C = createCrowdDmut({ scene }) → C.take(a) (bool: draw the Meshy one) · C.frame(list, cam, dt) · C.state()
  * ── /m168 ── */
-import { createDmut, idFor, GOVA } from './index.js';
+import { createDmut, idFor, GOVA, reachArms } from './index.js';
 import { giborA } from './gibor.js';   // ── m168h ──
 
 export const CROWD = Object.freeze({ MAX: 10, NEAR: 90, POOL: 14 });
@@ -62,11 +62,13 @@ export function createCrowdDmut({ scene, actorS = 1.1 }) {
       for (const a of want) {
         const F = get(a);
         F.setHeight(GOVA.adam * (a.s / actorS) * (a.young ? 0.96 : 1));
-        const act = actOf(a);
+        const act = a.dmutAct || actOf(a);   // ── m168m ── (a cast may name each person's act: the sailors at sea)
         const p = { x: a.x, y: a.y, z: a.z, yaw: a.yaw, vis: true, act: act === 'walk' || act === 'idle' ? null : act };
         F.follow(() => p);
         if (F.loaded) nShown++;
         F.update(dt);
+        // ── m168m ── a person whose hands are the scene (a line, a bucket, the tiller): the Meshy arms reach where his old hands are
+        if (a.dmutReach && F.loaded) { try { const r = a.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }
       }
     },
     state: () => ({ shown: nShown, pool: pool.size, free: free.length, want: want.size }),

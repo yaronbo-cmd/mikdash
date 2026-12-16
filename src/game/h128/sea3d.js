@@ -721,6 +721,18 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   // the seventh sailor: the helmsman at the cross tiller, both hands on the bar, facing forward
   const helm = actors.add('worker', DECK.helm[0], DECK.helm[1], { y: 0, yaw: Math.PI / 2, scale: 1.02, col: '#7B5A3E' });
   helm.job = 'helm'; helm.pit = 1.15;
+  /* ── m168m ── (ירון 16.12, "שניהם": our Meshy figures on deck now, dedicated Meshy sailors later) each person gets a Meshy figure
+   * of his own (crowd-dmut draws the near ones): Nicanor the merchant (15), the crew from the builders and pilgrims (87, 83, 13, 84),
+   * the helmsman 87. The hands stay the scene's: the Meshy arms reach where the old rig's hands are (the line, the bucket, the bar). */
+  {
+    nic.dmutId = 'socher';
+    const IDS = ['banai-chason', 'ole-regel-kehe', 'uman-bniya', 'ole-regel-zaken', 'ole-regel-kehe', 'banai-chason'];
+    const ACT = { lash: 'pull', haul: 'pull', steer: 'idle', bail: 'idle' };
+    const hands = (a) => () => { const R = new THREE.Vector3(), L = new THREE.Vector3(); actors.handWorld(a, -1, R); actors.handWorld(a, 1, L); deck.localToWorld(R); deck.localToWorld(L); return { R, L }; };
+    crew.forEach((a, i) => { a.dmutId = IDS[i % IDS.length]; a.dmutAct = ACT[a.job] || 'idle'; a.dmutReach = hands(a); });
+    helm.dmutId = 'uman-bniya'; helm.dmutAct = 'idle'; helm.dmutReach = hands(helm);
+    actors.setCamera(camera);
+  }
   // the bailers' buckets (one instanced mesh) and the water they throw (points), the lines in the working hands (one line mesh)
   const bucketG = keep(mergeGeometries([
     new THREE.LatheGeometry([[0.001, -0.45], [0.2, -0.45], [0.25, -0.05], [0.23, -0.04], [0.18, -0.42], [0.001, -0.42]].map(([a, b]) => new THREE.Vector2(a, b)), 9),

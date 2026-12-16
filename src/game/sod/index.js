@@ -519,7 +519,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   function enter81(link) {
     if (ch81) return;
     paused = true; cancelAnimationFrame(raf); for (const f of P.values()) if (f.role === 'joy') joyEl.style.display = 'none'; P.clear();
-    UI2.quote(null); UI2.big(null);
+    UI2.quote(null); UI2.big(null); if (way) way.closeZman();
     ch81 = start81({ renderer, root: ui, st, snd, buzz, save: () => putSave(st), hero, O: { ...O, wallStart: link === 'wall' }, makeWorker,
       onDone: (r) => { ch81 = null; globalThis.__S81 = null; paused = false; last = performance.now(); raf = requestAnimationFrame(frame); way.today(() => finalCard(r)); } });
     globalThis.__S81 = ch81;

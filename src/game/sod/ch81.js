@@ -83,11 +83,11 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
 #sod-ui .s-81 .fade{position:absolute;inset:0;background:#000;opacity:1;transition:opacity 1.5s}
 #sod-ui .s-81 .tint{position:absolute;inset:0;background:#6b4a1a;mix-blend-mode:soft-light;opacity:.5}
 #sod-ui .s-81 .pop{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:clamp(18px,4.5vh,28px);font-weight:800;color:#ffe39a;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .4s}
-#sod-ui .s-81 .bk{position:absolute;left:50%;bottom:4%;width:130px;height:150px;margin-left:-65px;display:none}
+#sod-ui .s-81 .bk{position:absolute;right:9%;bottom:4%;width:130px;height:150px;display:none}
 #sod-ui .s-81 .bk.on{display:block}
 #sod-ui .s-81 .hand{position:absolute;left:9%;bottom:30%;width:120px;height:90px;display:none;transition:transform .12s}
 #sod-ui .s-81 .hand.on{display:block}
-#sod-ui .s-81 .streak{position:absolute;left:50%;bottom:calc(4% + 156px);transform:translateX(-50%);font-weight:800;text-shadow:0 1px 6px #000;opacity:.9}
+#sod-ui .s-81 .streak{position:absolute;right:calc(9% + 65px);bottom:calc(4% + 156px);transform:translateX(50%);font-weight:800;text-shadow:0 1px 6px #000;opacity:.9}
 #sod-ui .s-81 .obst{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:56px;border:3px dashed #ffe7a6;display:none;pointer-events:none}
 #sod-ui .s-81 .obst.on{display:block}
 #sod-ui .s-81 .skip{position:absolute;top:10px;left:64px;padding:10px 16px;border-radius:22px;border:0;background:#0007;color:#fff;font-size:15px;pointer-events:auto;display:none;min-height:44px}
@@ -317,7 +317,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
     if (mode === 'listen') listenStep(dt);
     // the camera: stable behind the child (follows the walk; no free camera); in the chain a fixed side look over the water
     let eye, look;
-    if (mode === 'buckets') { eye = new THREE.Vector3(kid.s - 4.6, 2.9, 1.55); look = new THREE.Vector3(kid.s - 0.6, 0.9, -0.5); }
+    if (mode === 'buckets') { eye = new THREE.Vector3(kid.s + 2.4, 2.7, 1.0); look = new THREE.Vector3(kid.s - 2.6, 1.0, -0.5); }   // (from over the water, down the chain: the child in front, no worker between)
     else { const f = fwd(); eye = new THREE.Vector3(kid.s, kid.y + 2.5, kid.z).addScaledVector(f, -3.8); eye.z = Math.max(-1.6, Math.min(1.6, eye.z)); look = new THREE.Vector3(kid.s, kid.y + 1.3, kid.z).addScaledVector(f, 4); }
     if (!camPos) { camPos = eye.clone(); camLook.copy(look); }
     camPos.lerp(eye, Math.min(1, dt * 5)); camLook.lerp(look, Math.min(1, dt * 5)); camera.position.copy(camPos); camera.lookAt(camLook);

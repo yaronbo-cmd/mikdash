@@ -8,13 +8,13 @@
 import { createDmut, idFor, GOVA, reachArms } from './index.js';
 import { giborA } from './gibor.js';   // ── m168h ──
 
-export const CROWD = Object.freeze({ MAX: 10, NEAR: 90, POOL: 14 });
+export const CROWD = Object.freeze({ MAX: 18, NEAR: 170, POOL: 24 });   // ── m168o ── (no old body behind them any more: more and farther)
 const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha' };
 const NOT_ME = (L) => L.filter((x) => x !== giborA());   // ── m168h ── the heroes not chosen walk as children in the crowd; never the player's own
 const WOMEN = NOT_ME(['olat-regel', 'naara-chag', 'isha-ola-regel', 'yalda-a', 'yalda-b']);   // ── m168f ── + the new variety figures
 const MEN_OLAH = NOT_ME(['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled', 'yeled-kehe']);
 
-export function createCrowdDmut({ scene, actorS = 1.1 }) {
+export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
   const pool = new Map();      // a → figure
   const free = [];             // figures not in use, by id: { id → [figures] }
   const want = new Set();
@@ -50,13 +50,14 @@ export function createCrowdDmut({ scene, actorS = 1.1 }) {
     /** at the end of actors.update: the nearest in view get figures for the next frame; the figures follow their people */
     frame(list, cam, dt) {
       const near = [];
-      if (cam) for (const a of list) {
+      for (const a of list) {
         if (!a.alive || a.vis < 0.5 || a.gateOff) continue;
+        if (!cam) { near.push([near.length, a]); continue; }   // ── m168o ── (a cast with no camera, the exile's small scene: its people in order)
         const dx = a.x - cam.position.x, dy = a.y - cam.position.y, dz = a.z - cam.position.z, d2 = dx * dx + dy * dy + dz * dz;
         if (d2 < CROWD.NEAR * CROWD.NEAR) near.push([d2, a]);
       }
       near.sort((p, q) => p[0] - q[0]);
-      want.clear(); for (let i = 0; i < near.length && i < CROWD.MAX; i++) want.add(near[i][1]);
+      want.clear(); for (let i = 0; i < near.length && i < max; i++) want.add(near[i][1]);
       for (const a of [...pool.keys()]) if (!want.has(a)) release(a);
       nShown = 0;
       for (const a of want) {

@@ -1,39 +1,12 @@
 // People, priests, Levites, doves, fire and the column of smoke. Also the shared animal herd (animals.js) and blob
 // shadows, and the hook through which the service layer (avodah3d.js) is advanced every frame (addUpdater).
 import * as THREE from 'three';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng } from './util.js';
 import { MENOROT } from './temple.js';
 import { createAnimals, Blobs } from './animals.js';
+import { createActors } from './actors.js';   // ── m168o ── (the day's crowd: Meshy figures only)
 import { setCam } from './light28.js';   // ── light28 ── ── /light28 ──
 
-
-// one crowd figure (robe, sleeves and hands, sash, face with a beard, head covering) as a single indexed geometry;
-// aPart: 0 robe (instance colour) · 1 skin (shade) · 2 head covering (iHead) · 3 sash (priests: the avnet's colours) · 4 fixed
-function figureGeo() {
-  const parts = [];
-  const add = (g, hex, part, fn) => {
-    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal') g.deleteAttribute(a);
-    if (!g.index) g = mergeVertices(g);
-    const n = g.attributes.position.count, P = g.attributes.position.array, col = new Float32Array(n * 3), c = new THREE.Color();
-    for (let i = 0; i < n; i++) { c.set(hex); if (fn) fn(P[i * 3 + 1], c); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    g.setAttribute('aPart', new THREE.BufferAttribute(new Float32Array(n).fill(part), 1));
-    parts.push(g);
-  };
-  const v2 = ([a, b]) => new THREE.Vector2(a, b);
-  add(new THREE.LatheGeometry([[0.001, 0.12], [0.5, 0.13], [0.44, 0.85], [0.38, 1.55], [0.43, 2.3], [0.22, 2.64], [0.001, 2.69]].map(v2), 7), '#ffffff', 0);
-  for (const s of [1, -1]) {
-    const g = new THREE.CylinderGeometry(0.09, 0.12, 0.85, 4, 1, true); g.translate(0, -0.42, 0); g.rotateZ(s * 0.09); g.translate(0.44 * s, 2.52, 0.02);
-    add(g, '#ffffff', 0);
-  }
-  add(new THREE.CylinderGeometry(0.42, 0.415, 0.15, 7, 3, true).translate(0, 2.02, 0), '#ffffff', 3,
-    (y, c) => { const k = Math.floor((y - 1.945) / 0.05); c.set(['#2C5CA6', '#7A2D6C', '#B8222C'][Math.max(0, Math.min(2, k))]); });
-  add(new THREE.SphereGeometry(0.27, 6, 4).scale(0.95, 1.04, 1).translate(0, 2.95, 0.02), '#C99466', 1);
-  add(new THREE.SphereGeometry(0.23, 5, 2, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5).scale(1, 1.1, 0.9).translate(0, 2.92, 0.07), '#33241A', 4);
-  add(new THREE.SphereGeometry(0.3, 6, 3, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 1.12, 1).translate(0, 2.97, -0.01), '#ffffff', 2);
-  const g = mergeGeometries(parts); g.computeBoundingSphere(); return g;
-}
 
 function particleMat(tex, color, additive) {
   return new THREE.ShaderMaterial({
@@ -122,47 +95,21 @@ export function buildLife(scene, tex) {
   st.sort((a, b) => (b[5] ? 1 : 0) - (a[5] ? 1 : 0));
   const FEW = st.filter((a) => a[5]).length;
 
-  const fg = figureGeo(), pm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
-  // prostration (world.avodah.bow): people in the courts kneel and bow their heads to the floor — in the shader,
-  // from one uniform and a per-instance flag (aCourt), so the whole crowd bows without touching a matrix
-  const uBow = { value: 0 };
-  pm.onBeforeCompile = (sh) => {
-    sh.uniforms.uBow = uBow;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aPart; attribute float aCourt; attribute vec3 iHead; attribute vec2 iMisc; uniform float uBow;')
-      .replace('#include <color_vertex>', `vColor = vec4(1.0);
-        vec3 cc = color.rgb;
-        #ifdef USE_INSTANCING_COLOR
-          if (aPart < 0.5) cc *= instanceColor.rgb;
-          else if (aPart > 2.5 && aPart < 3.5 && iMisc.y < 0.5) cc = instanceColor.rgb * 0.62;
-        #endif
-        if (aPart > 0.5 && aPart < 1.5) cc *= iMisc.x;
-        if (aPart > 1.5 && aPart < 2.5) cc = iHead;
-        vColor.rgb = cc;`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        { float k = uBow * aCourt;
-          if (k > 0.0) {
-            float y = transformed.y;
-            if (y < 1.4) transformed.y = y * (1.0 - 0.45 * k);
-            else { float a = 1.25 * k, c = cos(a), s = sin(a); float dy = y - 1.4; transformed.y = 1.4 * (1.0 - 0.45 * k) + dy * c; transformed.z += dy * s; }
-          } }`);
-  };
-  pm.customProgramCacheKey = () => 'crowd';
-  const HAIR = ['#2A1E16', '#3B2A1E', '#1E1712'].map((c) => new THREE.Color(c)), PRIEST_CAP = new THREE.Color('#F4F1E8'), LEVI_CAP = new THREE.Color('#E4D8BF');
-  const capFor = (c) => (c === WHITE ? PRIEST_CAP : c === LEVI ? LEVI_CAP : r() < 0.5 ? HAIR[Math.floor(r() * HAIR.length)] : CLOTH[Math.floor(r() * CLOTH.length)]);
-  // one InstancedMesh per crowd: robe colour, head covering, skin shade, priest flag and the court flag per instance
-  const crowdMesh = (list) => {
-    const g = fg.clone(), n = list.length, court = new Float32Array(n), head = new Float32Array(n * 3), misc = new Float32Array(n * 2);
-    list.forEach((e, i) => { court[i] = e.court ? 1 : 0; const h = capFor(e.c); head.set([h.r, h.g, h.b], i * 3); misc[i * 2] = 0.8 + r() * 0.35; misc[i * 2 + 1] = e.c === WHITE ? 1 : 0; });
-    g.setAttribute('aCourt', new THREE.InstancedBufferAttribute(court, 1)); g.setAttribute('iHead', new THREE.InstancedBufferAttribute(head, 3)); g.setAttribute('iMisc', new THREE.InstancedBufferAttribute(misc, 2));
-    const m = new THREE.InstancedMesh(g, pm, n); m.frustumCulled = false; m.receiveShadow = true; scene.add(m);
-    list.forEach((e, i) => m.setColorAt(i, e.c));
-    return m;
-  };
-  // (in the courts: the Chel, Ezrat Nashim and the azara, but not the Levites singing on the steps)
+  // ── m168o ── (ירון 16.12: "סריקת דמויות גלילים ותעיף אותן לחלוטין מהקוד"): the old instanced cylinder crowd (its geometry, its
+  // bowing shader) is deleted. The day's crowd is an actors.js cast: every person is drawn as a Meshy figure when near the camera
+  // (dmuyot/crowd-dmut.js, the nearest DAY_MAX), the rest are not drawn. The places, the phases and the bow stay as they were.
+  const DAY_MAX = 24;
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);   // (the doves')
+  // (in the courts: the Chel, Ezrat Nashim and the azara, but not the Levites singing on the steps: they bow with the prostration)
   const inCourts = (x, y, z, c) => y >= 5.9 && x > -205 && x < 160 && Math.abs(z) < 86 && c !== LEVI;
-  const people = crowdMesh(st.map(([x, y, z, rot, c]) => ({ court: inCourts(x, y, z, c), c })));
-  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
-  st.forEach(([x, y, z, rot], i) => { q.setFromAxisAngle(up, rot); p.set(x, y, z); M.compose(p, q, one); people.setMatrixAt(i, M); });
+  // (the floor as the world draws it, cached on a 2-amah grid: the courts stand higher than the old crowd's fixed heights)
+  const gC = new Map();
+  const floorAt = (x, z, y0) => { const k = Math.round(x / 2) * 100000 + Math.round(z / 2); let y = gC.get(k); if (y === undefined) { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : null; } catch (e) { y = null; } if (y !== null) gC.set(k, y); } return y === null || y === undefined ? y0 : Math.max(y, y0); };
+  setInterval(() => gC.clear(), 30000);
+  const cast = createActors({ scene, ground: (x, z) => floorAt(x, z, 0), max: 8, maxItems: 8, dmutMax: DAY_MAX, tag: 'life' });
+  const kindOf = (c, i) => (c === WHITE ? 'kohen' : c === LEVI ? 'levite' : i % 3 === 1 ? 'woman' : 'pilgrim');
+  const people = st.map(([x, y, z, rot, c], i) => { const a = cast.add(kindOf(c, i), x, z, { ground: (X, Z) => floorAt(X, Z, y), yaw: rot, col: c === WHITE || c === LEVI ? undefined : '#' + c.getHexString() }); a.court = inCourts(x, y, z, c); a.visT = a.vis = 0; return a; });
+  const showN = (list, n) => list.forEach((a, i) => { a.visT = i < n && !a.cleared ? 1 : 0; });
 
   /* ── walkers ── */
   const zones = [
@@ -180,7 +127,8 @@ export function buildLife(scene, tex) {
   W.forEach((w, i) => { w.few = !w.kev && w.zi <= 3 && i % 5 === 1; });
   W.sort((a, b) => (b.few ? 1 : 0) - (a.few ? 1 : 0));
   const WFEW = W.filter((w) => w.few).length;
-  const walkers = crowdMesh(W.map((w) => ({ court: w.y >= 5.9 || w.kev, c: w.c })));
+  const walkers = W.map((w, i) => { const a = cast.add(w.c === WHITE ? 'kohen' : kindOf(w.c, i), w.x, w.z, { ground: (X, Z) => floorAt(X, Z, w.y), col: w.c === WHITE ? undefined : '#' + w.c.getHexString() }); a.visT = a.vis = 0; a.wk = 1; return a; });
+  let walkersOn = true;
 
   /* ── the herd (animals.js): lambs brought for offerings wait with their shepherds on the Mount, north of the Chel ── */
   const blobs = new Blobs(scene, 512);
@@ -293,26 +241,23 @@ export function buildLife(scene, tex) {
   // ── /fable27 ──
   function update(dt) {
     T += dt; fireNear();   // ── fable27 ── ── /fable27 ──
-    // walkers
-    const nW = walkers.count;
-    for (let i = 0; i < nW; i++) {
-      const w = W[i];
+    // walkers (their figures walk: wk stays up, the yaw follows the way)
+    for (let i = 0; i < W.length; i++) {
+      const w = W[i], a = walkers[i]; if (a.visT === 0 && a.vis === 0) continue;
       if (w.kev) {
         w.z += w.dir * w.sp * dt;
         if (w.z < 12) { w.z = 12; w.dir = 1; } if (w.z > 44) { w.z = 44; w.dir = -1; }
-        const y = w.z > 42.5 ? 16 : 16 + (42.5 - w.z) / 32 * 9;
-        q.setFromAxisAngle(up, w.dir > 0 ? 0 : Math.PI);
-        p.set(w.x, y + Math.abs(Math.sin(T * 6 + w.ph)) * 0.12, w.z);
+        a.x = w.x; a.z = w.z; a.y = a.fixedY = w.z > 42.5 ? 16 : 16 + (42.5 - w.z) / 32 * 9; a.yaw = w.dir > 0 ? 0 : Math.PI;
       } else {
         const Z = zones[w.zi], dx = w.tx - w.x, dz = w.tz - w.z, d = Math.hypot(dx, dz);
         if (d < 1) { [w.tx, w.tz] = rect(Z.x0, Z.x1, Z.z0, Z.z1); }
         else { w.x += dx / d * w.sp * dt; w.z += dz / d * w.sp * dt; }
-        q.setFromAxisAngle(up, Math.atan2(dx, dz));
-        p.set(w.x, w.y + Math.abs(Math.sin(T * 6 + w.ph)) * 0.12, w.z);
+        a.x = w.x; a.z = w.z; a.yaw = Math.atan2(dx, dz);
       }
-      M.compose(p, q, one); walkers.setMatrixAt(i, M);
+      a.wk = 1;
     }
-    walkers.instanceMatrix.needsUpdate = true;
+    { const bw = LV.bow > 0.5; if (bw !== cast.bowing) { cast.bowing = bw; for (const a of people) if (a.court) cast.pose(a, bw ? 'bow' : 'stand'); } }
+    cast.update(dt);
     // doves
     D.forEach((d, i) => {
       d.a += d.w * dt;
@@ -332,7 +277,6 @@ export function buildLife(scene, tex) {
     for (let i = 0; i < updaters.length; i++) updaters[i](dt);
     blobs.end();
     // prostration eases in and out
-    uBow.value += (LV.bow - uBow.value) * Math.min(1, dt * 3);
   }
   const updaters = [];
   // levels for world.avodah.fire / smoke (1 = as it burns every day) and the crowd's prostration
@@ -345,8 +289,8 @@ export function buildLife(scene, tex) {
   const S = { phase: 'complete', fire: true, pilgrims: true, night: false, menK: 1 };   // ── polish23 ── (menK)
   function apply() {
     const full = S.phase === 'complete';
-    people.count = full ? st.length : S.pilgrims ? FEW : 0;
-    walkers.count = full ? W.length : S.pilgrims ? WFEW : 0;
+    showN(people, full ? st.length : S.pilgrims ? FEW : 0);
+    showN(walkers, !walkersOn ? 0 : full ? W.length : S.pilgrims ? WFEW : 0);
     animals.setEnabled(full);
     smoke.points.visible = S.fire && LV.smoke > 0.01; flames[0].points.visible = S.fire && LV.fire > 0.01; flames[1].points.visible = S.fire;
     // (the light stays in the scene with zero intensity: toggling visibility would change the light count and recompile every material)
@@ -383,15 +327,15 @@ export function buildLife(scene, tex) {
     // ── flow31 ── the shift's open field (WAVE31 FLOW31 (1)): the day's crowd steps out of a rect of the court while a shift runs (scale 0),
     // and back (rect null) — the field east of the altar holds only the shift's own people; the camera behind the kohen never stands in a head ── /flow31 ──
     clearField(r) {
-      const z0 = new THREE.Vector3(0, 0, 0); let n = 0;
-      st.forEach(([x, y, z, rot], i) => { const inR = r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0); q.setFromAxisAngle(up, rot); p.set(x, y, z); M.compose(p, q, inR ? z0 : one); people.setMatrixAt(i, M); if (inR) n++; });
-      people.instanceMatrix.needsUpdate = true; return n;
+      let n = 0;
+      st.forEach(([x, y, z], i) => { const inR = !!(r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0)); people[i].cleared = inR; if (inR) n++; });
+      apply(); return n;
     },
     // ── b158 ── the walkers (the priests going up and down the kevesh, the court's passers) out while an act holds the kevesh or the
     // altar's top (rule: no figures in the child's way), back after ── /b158 ──
-    setWalkers(on) { walkers.visible = !!on; },
+    setWalkers(on) { walkersOn = !!on; apply(); },
     addUpdater(fn) { if (typeof fn === 'function' && !updaters.includes(fn)) updaters.push(fn); },
-    setCamera(c) { animals.setCamera(c); fireK.cam = c; setCam(c); },   // ── fable27 ── ── /fable27 ── ── light28 ── (setCam) ── /light28 ──
+    setCamera(c) { animals.setCamera(c); cast.setCamera(c); fireK.cam = c; setCam(c); },   // ── fable27 ── ── /fable27 ── ── light28 ── (setCam) ── /light28 ──
     setFireLevel(k) { LV.fire = Math.max(0, Math.min(3, Number(k) || 0)); flames[0].points.visible = S.fire && LV.fire > 0.01; },
     setSmokeLevel(k) { LV.smoke = Math.max(0, Math.min(3, Number(k) || 0)); smoke.points.visible = S.fire && LV.smoke > 0.01; },
     setBow(k) { LV.bow = Math.max(0, Math.min(1, Number(k) || 0)); },

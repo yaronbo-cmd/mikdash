@@ -5434,6 +5434,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   { const goal0 = act.goal, kb0 = act.kingsBest; act.goal = () => { if (H109_ON && frontier(G, S)) { frontCard(); return false; } return goal0(); }; act.kingsBest = (a) => (H109_ON && frontier(G, S) ? null : kb0(a)); }
   // ── /h128 ──
   act.jobPill = (a) => {
+    if (B172_ON && H9 && H9.site === 'mishmar') { try { const ph = H9.pill && H9.pill(); if (ph) return ph; } catch (e) { /* */ } return ''; }   // ── b172 ── (rule 67 r1: in the shift the pill does not name the next building stage) ── /b172 ──
     if (H109_ON && frontier(G, S)) { const [k, b] = frontLine(G, S, stageById).split(' · '); return `<span class="gm-k">${esc(k)}</span><span><b>${esc(b || '')}</b></span>`; }   // ── h128 ── (the frontier: the old game does not take the next stage over) ── /h128 ──
     try { if (h9Own() && H9.pill) { const ph = H9.pill(); if (ph) return ph; } } catch (e) { /* */ }   // ── h114 ── (the stage's own count, not the old survey's "מדידה") ── /h114 ──
     if (SC) return `<span class="gm-k">${esc(JB.jobName('strike', SC.id))}</span><b class="gm-sc-n">${isoNum(Math.min(SC.n, SC.of))} מתוך ${isoNum(SC.of)}</b><span><span class="gm-sub">${twinOn() ? "הקישו על 'עבודה' כשהטבעת נסגרת על הזהב" /* ── crafta19 ── (the button's name under two thumbs) ── /crafta19 ── */ : 'הקש על הכהן כשהטבעת נוגעת בזהב'}</span></span>`;

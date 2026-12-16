@@ -25,22 +25,23 @@ function group(X) {
 }
 /** a sprite with an emoji/text drawn on a canvas (the hand print, the diary's check) */
 function label(T, text, o = {}) {
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d');
+  const CW = o.wide ? 640 : 256; const cv = document.createElement('canvas'); cv.width = CW; cv.height = 128; const g = cv.getContext('2d');
   g.font = `${o.px || 84}px system-ui, "Noto Color Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (o.plate) { g.fillStyle = 'rgba(20,14,6,.72)'; g.beginPath(); g.roundRect ? g.roundRect(8, 14, CW - 16, 100, 46) : g.rect(8, 14, CW - 16, 100); g.fill(); g.lineWidth = 6; g.strokeStyle = o.plate; g.stroke(); }
   if (o.ring) { g.beginPath(); g.arc(128, 64, 56, 0, Math.PI * 2); g.lineWidth = 8; g.strokeStyle = o.ring; g.stroke(); }
-  g.fillStyle = o.c || '#FFF6E0'; g.fillText(text, 128, 66);
+  g.fillStyle = o.c || '#FFF6E0'; g.fillText(text, CW / 2, 66);
   const tex = new T.CanvasTexture(cv); const s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  s.scale.set(o.w || 3.2, (o.w || 3.2) / 2, 1); s.renderOrder = 30; return s;
+  s.scale.set(o.w || 3.2, (o.w || 3.2) / (CW / 128), 1); s.renderOrder = 30; return s;
 }
 /** one light path along the book's points (on the ground, a ribbon of short glowing tiles) */
 function path(X, pts, color, y0) {
   const T = X.THREE, g = new T.Group(); g.name = 'h172-path';
   const tiles = [];
   for (let i = 0; i < pts.length - 1; i++) {
-    const [ax, az] = pts[i], [bx, bz] = pts[i + 1], L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 1.6));
+    const [ax, az] = pts[i], [bx, bz] = pts[i + 1], L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 1.45));
     for (let j = 0; j < n; j++) {
       const u = (j + 0.5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u;
-      const m = new T.Mesh(new T.BoxGeometry(1.1, 0.06, 0.9), new T.MeshBasicMaterial({ color, transparent: true, opacity: 0.75, depthWrite: false }));
+      const m = new T.Mesh(new T.BoxGeometry(1.7, 0.07, 1.15), new T.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, depthWrite: false }));
       m.position.set(x, gy(X, x, z, y0) + 0.08, z); m.rotation.y = Math.atan2(bx - ax, bz - az); g.add(m); tiles.push(m);
     }
   }
@@ -67,12 +68,15 @@ export function sync172(X, M) {
     const col = mine === side ? '#F6F2E6' : '#FFD24A';
     const p = path(X, Q.path, col, Q.y); p.userData.side = side; g.add(p); W172.paths.push(p);
     // the preparer and his vessel
-    const v = (VESSEL[k] || VESSEL.zahav)(T); const vy = gy(X, Q.x, Q.z, Q.y); v.position.set(Q.x, vy, Q.z); v.name = 'h172-vessel'; g.add(v);
+    const v = (VESSEL[k] || VESSEL.zahav)(T); const vy = gy(X, Q.x, Q.z, Q.y); v.position.set(Q.x, vy, Q.z); v.name = 'h172-vessel'; v.userData.side = side; g.add(v);
     const kh = helperKohen(T); const off = side === 'A' ? 1.3 : -1.3; kh.position.set(Q.x + off, vy, Q.z + 0.9); kh.rotation.y = Math.atan2(-off, -0.9) - Math.PI / 2; kh.name = 'h172-prep'; kh.userData.side = side; kh.userData.base = vy; g.add(kh); W172.kohen[side] = kh;
     // a warm light where the vessel waits (the dawn is still dark: the work must be seen from the fork); fork 1's B also at the open gate
     { const L = new T.PointLight('#FFC27A', Q.y > 20 ? 12 : 40, 16, 1.6); L.position.set(Q.x, vy + 4, Q.z); g.add(L); if (Q.door) { const D = new T.PointLight('#FFD08A', 60, 30, 1.4); D.position.set(Q.door.x - 4, (Q.y || 22) + 6, Q.door.z); g.add(D); } }
     // the hand print (hidden until near) and the diary's check (a side done before by his own hands)
-    const hand = label(T, '✋', { ring: mine === side ? '#F6F2E6' : '#FFD24A' }); hand.position.set(Q.x, vy + 3.4, Q.z); hand.visible = false; hand.userData.side = side; g.add(hand); W172.marks.push(hand);
+    // rule 67 r1: at the START of each path a fixed sign — the work's icon and short name — before any hand print
+    { const p1 = Q.path[1] || Q.path[0], p0 = Q.path[0], ux = p1[0] - p0[0], uz = p1[1] - p0[1], L = Math.hypot(ux, uz) || 1, sx = p0[0] + ux / L * 4.2, sz = p0[1] + uz / L * 4.2;
+      const sg = label(T, `${(f.icon || {})[side] || ''} ${side === 'A' ? f.nameA : f.nameB}`, { wide: 1, px: 54, w: 7.5, plate: mine === side ? '#F6F2E6' : '#FFD24A' }); sg.position.set(sx, gy(X, sx, sz, Q.y) + 2.6, sz); sg.name = 'h172-sign'; g.add(sg); }
+    const hand = label(T, side === 'A' ? '✋━' : '✋┅', { ring: mine === side ? '#F6F2E6' : '#FFD24A', px: 70 });   // (the haptic's rhythm drawn beside the hand: one long / short ones) hand.position.set(Q.x, vy + 3.4, Q.z); hand.visible = false; hand.userData.side = side; g.add(hand); W172.marks.push(hand);
     const done = st.yoman && st.yoman[f.id] && st.yoman[f.id][side];
     if (done) { const c = label(T, '✓', { c: '#9FD08A', px: 70, w: 1.6 }); c.position.set(Q.x + 1.2, vy + 4.4, Q.z); g.add(c); }
   }
@@ -112,10 +116,11 @@ export function took172(X, fid, side, memune) {
   const S = P['shadow' + other];
   const k = sh || helperKohen(T);
   if (!sh) g.add(k);
+  { const key = FORKS.find((q) => q.id === fid)[other][0]; const mk = VESSEL[key === 'kaf' ? 'zahav' : key] || VESSEL.zahav; const v = mk(T); v.scale.setScalar(0.8); v.position.set(0.55, -0.15, 0); v.name = 'h172-carry'; k.add(v); }   // (rule 67 r1: he carries his vessel — the work is seen, not only sparks)
   k.name = 'h172-shadow';
   const y0 = gy(X, S.from.x, S.from.z, P[other].y);
   k.position.set(S.from.x, y0, S.from.z);
-  W172.shadow = { k, S, fid, side: other, t: 0, dur: 14, y: P[other].y, beat: 0 };
+  W172.shadow = { k, S, fid, side: other, t: 0, dur: 14, y: P[other].y, beat: 0, lean: 0 };
   W172.key = '';
 }
 function shadowFrame(dt, X) {
@@ -126,14 +131,15 @@ function shadowFrame(dt, X) {
     if (L.t > 3.5) g.remove(c);
   }
   const Wt = W172.wait;   // (the memune's other side: its kohen goes on preparing until the child comes to that work)
-  if (Wt) { Wt.k.position.y = gy(X, Wt.k.position.x, Wt.k.position.z, Wt.P.y) + 0.06 * Math.abs(Math.sin(W172.t * 3)); let h = null; try { h = X.heroAt(); } catch (e) { h = null; } if (h && Math.hypot(h.x - Wt.P.x, h.z - Wt.P.z) < 5 && X.M && X.M.nowK && X.M.nowK() === Wt.key) { Wt.k.name = 'h172-leave'; Wt.k.userData.leave = { t: 0, dx: 0.9, dz: -1.4 }; W172.wait = null; } }
+  if (Wt) { Wt.k.position.y = gy(X, Wt.k.position.x, Wt.k.position.z, Wt.P.y) + 0.04 * Math.abs(Math.sin(W172.t * 3)); Wt.k.rotation.z = -0.3 * Math.max(0, Math.sin(W172.t * 1.7)); /* (rule 67 r1: he checks and arranges the vessel, bending to it again and again) */ let h = null; try { h = X.heroAt(); } catch (e) { h = null; } if (h && Math.hypot(h.x - Wt.P.x, h.z - Wt.P.z) < 5 && X.M && X.M.nowK && X.M.nowK() === Wt.key) { Wt.k.name = 'h172-leave'; Wt.k.userData.leave = { t: 0, dx: 0.9, dz: -1.4 }; W172.wait = null; } }
   const H = W172.shadow; if (!H) return;
   H.t += dt; const u = Math.min(1, H.t / H.dur), k = H.k, S = H.S;
   const x = S.from.x + (S.to.x - S.from.x) * Math.min(1, u * 1.6), z = S.from.z + (S.to.z - S.from.z) * Math.min(1, u * 1.6);
   k.position.set(x, gy(X, x, z, H.y) + (u * 1.6 < 1 ? 0.05 * Math.abs(Math.sin(H.t * 9)) : 0), z);
   k.rotation.y = Math.atan2(S.to.x - S.from.x, S.to.z - S.from.z) - Math.PI / 2;
   H.beat -= dt;
-  if (u * 1.6 >= 1 && H.beat <= 0 && u < 0.95) { H.beat = 1.3; try { X.sparks(S.to.x, gy(X, S.to.x, S.to.z, H.y) + 1.3, S.to.z, 6); X.play('pop', { vol: 0.25 }); } catch (e) { /* */ } }
+  if (u * 1.6 >= 1 && H.beat <= 0 && u < 0.95) { H.beat = 1.3; H.lean = 1; try { X.sparks(S.to.x, gy(X, S.to.x, S.to.z, H.y) + 0.9, S.to.z, 3); X.play('pop', { vol: 0.25 }); } catch (e) { /* */ } }
+  H.lean = Math.max(0, H.lean - dt * 1.6); k.rotation.z = -0.42 * Math.sin(Math.PI * H.lean);   // (the work itself: he bends over the vessel on each beat, and rises)
   if (u >= 1) { g.remove(k); W172.shadow = null; }
 }
 export function clear172() { if (W172.g) { for (const c of W172.g.children.slice()) W172.g.remove(c); } W172.key = ''; W172.shadow = null; W172.wait = null; W172.paths = []; W172.marks = []; W172.kohen = {}; }

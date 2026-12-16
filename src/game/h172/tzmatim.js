@@ -19,10 +19,10 @@
 
 export const FORKS = Object.freeze([
   Object.freeze({ id: 'ptiha', n: 1, rank: 4, name: 'שעת הפתיחה', A: Object.freeze(['dam']), B: Object.freeze(['zahav']),
-    nameA: 'השחיטה והדם', nameB: 'דישון מזבח הזהב', hap: { A: [55], B: [10, 40, 10, 40, 10] },
+    nameA: 'השחיטה (ואחריה הדם)', nameB: 'דישון מזבח הזהב', icon: { A: '🐑', B: '🏛️' }, hap: { A: [55], B: [10, 40, 10, 40, 10] },
     src: 'רמב"ם תמידין ו, ג: "והמדשן את המזבח מדשנו בשעה שהשוחט שוחט את התמיד"' }),
   Object.freeze({ id: 'ketoret', n: 2, rank: 5, name: 'לפני הקטורת', A: Object.freeze(['kaf', 'haktara']), B: Object.freeze(['machta', 'tzvira']),
-    nameA: 'הכף והבזך', nameB: 'המחתה', hap: { A: [18, 30, 18], B: [8, 24, 8, 24, 8, 24, 8] },
+    nameA: 'הכף והבזך', nameB: 'המחתה', icon: { A: '🥄', B: '🔥' }, hap: { A: [18, 30, 18], B: [8, 24, 8, 24, 8, 24, 8] },
     src: 'תמיד ה, ד–ה; ו, ב–ג' }),
 ]);
 export const FORK_KEYS = Object.freeze(['kaf']);   // the one new step: the kaf taken in hand (fork 2's side A, before the burning)
@@ -96,9 +96,11 @@ export function diaryMark(st, fid, side) {
   return d;
 }
 /** the diary's line for a fork: ✋ on a side done by hand, ○ on one not yet */
-export function diaryLine(st, f) {
-  const d = (st.yoman && st.yoman[f.id]) || { A: 0, B: 0 };
-  return `${f.name}: ${d.A ? '✋' : '○'} ${f.nameA} · ${d.B ? '✋' : '○'} ${f.nameB}`;
+export function diaryLine(st, f, s) {
+  // rule 67 r1: both sides shown — today's side "✋", a side done in an earlier shift "✓", a side never done "○ טרם ביצעת"
+  const d = (st.yoman && st.yoman[f.id]) || { A: 0, B: 0 }, today = s && s.diary && s.diary[f.id] ? (isMemune(s) ? 'AB' : s.diary[f.id]) : null;
+  const one = (side) => { const n = side === 'A' ? f.nameA : f.nameB; if (today === side || (today === 'AB')) return `✋ ${n}`; if (d[side]) return `✓ ${n}`; return `○ ${n} (טרם ביצעת)`; };
+  return `${f.name}: ${one('A')} · ${one('B')}`;
 }
 /** the stations of fork sides the shift shows to the child (for the summary/diary) */
 export const forkOf = (k) => FORKS.find((f) => sides(f).includes(k)) || null;

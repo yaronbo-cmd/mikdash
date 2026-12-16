@@ -58,7 +58,7 @@ export function wrapPack172(P, env = {}) {
       LF.used = true;
       const P0 = placeOf(f.id), b0 = act.begin, u0 = act.update;
       let hold = 0, own = null;
-      act.begin = () => { const sh = X.shot; X.shot = (e, a, d) => { own = [e, a, d]; }; try { b0(); } finally { X.shot = sh; } hold = 1.4; X.shot(P0.cam.eye, P0.cam.aim, 0.45); };
+      act.begin = () => { const sh = X.shot; X.shot = (e, a, d) => { own = [e, a, d]; }; try { b0(); } finally { X.shot = sh; } hold = 2.2;   /* rule 67 r1: 1.4 → 2.2 s */ X.shot(P0.cam.eye, P0.cam.aim, 0.45); };
       act.update = (dt) => { if (hold > 0) { hold -= dt; if (hold <= 0 && own) X.shot(own[0], own[1], 0.7); return; } return u0(dt); };
       return act;
     } };
@@ -95,8 +95,8 @@ export function wrapPack172(P, env = {}) {
       const s = M.shift();
       const did = s && s.diary ? FORKS.filter((f) => s.diary[f.id]) : [];
       if (did.length) {
-        X.line('📖 יומן המשמרת · ' + did.map((f) => diaryLine(M.st, f)).join('  ·  '), 0);
-        await beat(X, 3200);
+        X.line('📖 יומן המשמרת · ' + did.map((f) => diaryLine(M.st, f, s)).join('  ·  '), 0);
+        await beat(X, 4200);
         X.line('');
       }
       try { clear172(); } catch (e) { /* */ }

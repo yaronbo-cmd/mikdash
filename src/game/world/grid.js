@@ -120,6 +120,7 @@ function makeBook() {
   stages.s00 = s00();   // ── h140 ── (build 140: stage 0 "התכנון", spec docs/specs/shlav-00-he.md v5 §6, §14.10, §15.2–15.3, §15.8.4) ── /h140 ──
   stages.s03n = s03n();   // ── h145 ── (build 145: the new stage 03 "הסורג והחיל", spec docs/specs/shlav-03-he.md nusach 15 §5; s03 above stays for h112) ── /h145 ──
   stages.nihul = nihul150();   // ── b150 ── (build 150: the management layer's things in the world — docs/specs/nihul-habniya-v2-he.md v8 §3, §11) ── /b150 ──
+  stages.sB172 = sB172();   // ── b172 ── (build 172: the forks inside a Phase B shift — spec docs/specs/shlav-b-he.md v4.5.1 §1.1א, §7, §13.2א; table docs/specs/sefer-ktovot-he.md) ── /b172 ──
   stages.sB8 = sB8();   // ── b164 ── (build 164: Phase B wave 8 = the year's remaining festivals, the shekel year, hakhel, the closing flight; table docs/specs/sefer-ktovot-he.md) ── /b164 ──
   stages.sB7 = sB7();   // ── b163 ── (build 163: Phase B wave 7 = together without a server — the four handoff shelves, the roles board, the marble slab and its chain, the flag pole, the week's locked chamber; table docs/specs/sefer-ktovot-he.md) ── /b163 ──
   stages.sB6 = sB6();   // ── b162 ── (build 162: Phase B wave 6 = the calendar — Shabbat, Rosh Chodesh, the regalim, Chanukah; table docs/specs/sefer-ktovot-he.md) ── /b162 ──
@@ -2550,4 +2551,36 @@ function camp() {
 }
 // ── /m149 ──
 
+/* ── b172 ── BOOK.sB172 — the forks inside a Phase B shift (docs/specs/shlav-b-he.md v4.5.1 §1.1א, §7, §13.2א; rule 65). Each fork has
+ * its standing point (where the child is when the two light paths open), its two sides (the place each path leads to, where the hand
+ * print shows on the vessel) and the wide camera that holds both sides in one picture. Checked against the built world (build 168):
+ * the Ulam's steps run x −76 … −55 (places.js ULAM_STEPS), so the standing points stand at their foot, on the court's floor.
+ *  · fork 1 "שעת הפתיחה" (Rambam Temidin 6:2–3 ✓): the slaughter at the dawn's ring (BOOK.sB3.dam.ring) ∥ the golden altar's dishun
+ *    (BOOK.sB4.zahav), seen through the great gate standing open (station 10 just before). Path B passes the gate's middle (−95, 0).
+ *  · fork 2 "לפני הקטורת" (Tamid 5:4–5 ✓, 6:2–3 ✓): the kaf and the bazach ∥ the silver machta on the altar (BOOK.sB4.machta). The kaf's
+ *    place is not in the Mishna [מח]: a marble table on the way from the Gazit to the Ulam's steps, where the winner of the lots comes out. */
+function sB172() {
+  const FL = 16, HF = 22, GA = B160_GALTAR;
+  return {
+    src: 'רמב"ם תמידין ו, ב–ג; תמיד ה, ד–ה; ו, א–ג',
+    floor: FL, hfloor: HF,
+    ptiha: {
+      stand: { x: -54.5, z: -17 },   // [מח למיקום] the spec's (−72, −18) is on the Ulam's steps (x −76 … −55); moved off them, north-west of the altar, between the ring and the gate
+      A: { x: -47, z: -33.5, y: FL, at: 'sB3.dam.ring', vessel: 'סכין', path: [[-54.5, -17], [-53, -23], [-49, -28.5], [-45, -30]] },
+      B: { x: GA.x + 2.2, z: GA.z + 1.6, y: HF, at: 'sB4.zahav', vessel: 'טני', door: { x: -95, z: 0 }, path: [[-54.5, -17], [-62, -12], [-76, -6], [-95, 0], [-118.8, 1.6]] },
+      cam: { eye: [-18, 52, -60], aim: [-80, 19, -12] },   // (from the north-east, high: the ring in front, the open gate lit behind it — the two works on one line)
+      shadowA: { from: { x: -47, z: -30 }, to: { x: -27, z: -18 } },   // the helper at the ring, then the NE corner (Tamid 4:1)
+      shadowB: { from: { x: -95, z: 0 }, to: { x: -118.8, z: 1.6 } },   // the helper into the Heichal to the golden altar (Tamid 3:9)
+    },
+    ketoret: {
+      stand: { x: -44, z: 50 },   // [מח למיקום] the spec's (−60, 30) is the kiyor's wheel side; moved south, by the kevesh's foot (x −46 … −30, z 10.5 … 42.5)
+      A: { x: -60, z: 54, y: FL, at: 'kaf', vessel: 'כף', path: [[-44, 50], [-50, 52], [-58, 53.6]] },   // (off the Ulam's steps, z > 50)
+      B: { x: -36, z: 17, y: FL, at: 'sB4.machta', vessel: 'מחתה', path: [[-44, 50], [-39, 45], [-37.5, 40], [-36, 18]] },
+      cam: { eye: [-12, 42, 26], aim: [-48, 16, 40] },
+      shadowA: { from: { x: -60, z: 54 }, to: { x: -60, z: 6 } },    // the helper takes the kaf and goes up to the Ulam's steps (Tamid 6:1)
+      shadowB: { from: { x: -38, z: 14 }, to: { x: -49.5, z: 6.5 } },   // the helper with the silver machta to the second pyre and back to the pour
+    },
+  };
+}
+// ── /b172 ──
 export const BOOK = makeBook();

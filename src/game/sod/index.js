@@ -228,7 +228,8 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
 #sod-ui .s-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff8d8ee,#ffd56a88 45%,#0000 80%);opacity:0;transition:opacity 1.1s;pointer-events:none}
 #sod-ui .s-flash.on{opacity:1;transition:none}
 #sod-ui .s-thumb{position:absolute;bottom:9%;width:74px;height:74px;margin-left:-37px;border-radius:50%;border:2px solid #ffe7a6;background:radial-gradient(circle,#ffe7a633,#ffe7a600 70%);opacity:0;transition:opacity .5s,background .2s;pointer-events:none}
-#sod-ui .s-thumb.l{left:16%}#sod-ui .s-thumb.r{left:84%}#sod-ui .s-thumb.on{background:radial-gradient(circle,#ffe7a6aa,#ffe7a622 70%)}
+#sod-ui .s-thumb.l{left:16%}#sod-ui .s-thumb.r{left:84%}#sod-ui .s-thumb.pulse{animation:sodPulse .2s ease-out}@keyframes sodPulse{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+#sod-ui .s-thumb.on{background:radial-gradient(circle,#ffe7a6aa,#ffe7a622 70%)}
 #sod-ui .s-dim{position:absolute;inset:0;background:#0b0805;opacity:0;pointer-events:none}
 #sod-ui .s-big{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(30px,7vh,54px);font-weight:800;color:#ffe39a;text-shadow:0 3px 18px #000c;opacity:0;transition:opacity .5s}
 #sod-ui .s-pts{position:absolute;left:0;right:0;top:calc(30% + 9vh);text-align:center;font-size:clamp(22px,5vh,36px);font-weight:800;color:#fff;text-shadow:0 2px 10px #000c;opacity:0;transition:opacity .5s}
@@ -348,7 +349,8 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       mode = 'bow'; kid.vx = kid.vz = 0; joyEl.style.display = 'none';
       for (const id of bow.ids) { const f = P.get(id); if (f) { f.role = 'bow'; f.bowed = true; } }
       kid.h = headingOf(SOD.slab.x - kid.x, SOD.slab.z - kid.z) || kid.h;
-      heroAct('bow', { speed: bowClipSpeed(), restart: true, fade: 0.25 });
+      heroAct('bow', { speed: bowClipSpeed(), restart: true, fade: 0.18 });
+      for (const el of [thumbL, thumbR]) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }   // a soft 0.2 s beat joins the touch to the kneel
     } else if (ev === 'cancel') {
       mode = 'normal'; heroAct('idle', { fade: 0.4 }); bowP = 0;
     } else if (ev === 'done') {
@@ -381,7 +383,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     // the peak: the full-screen flash, the long buzz, 40 points, the title, then the one line (first time only)
     if (c.kind === 'first') {
       if (!c.flashed && c.t >= lastLight + 0.3) { c.flashed = 1; flashEl.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => flashEl.classList.remove('on'))); buzz(CAL.long); snd.peak(); bigEl.textContent = peakRes.title; ptsEl.textContent = '+' + peakRes.pts; bigEl.style.opacity = 1; ptsEl.style.opacity = 1; }
-      if (!c.quoted && c.t >= lastLight + 2.6) { c.quoted = 1; bigEl.style.opacity = 0; ptsEl.style.opacity = 0; quoteEl.innerHTML = QUOTE; quoteEl.style.opacity = 1; }
+      if (!c.quoted && c.t >= lastLight + 2.9) { c.quoted = 1; bigEl.style.opacity = 0; ptsEl.style.opacity = 0; quoteEl.innerHTML = QUOTE; quoteEl.style.opacity = 1; }
       if (c.quoted && c.t >= backAt - 0.3) quoteEl.style.opacity = 0;
     }
   }
@@ -507,7 +509,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     const ddt = dt * dustK;
     helpStep(dt);
     // the two thumb marks (⚑ build 173 round 2): shown only by the known slab, no fill, no counter
-    const showT = mode === 'normal' && canBow(st, kid) && !st.bowed;
+    const showT = (mode === 'normal' && canBow(st, kid) && !st.bowed) || (mode === 'bow' && bowP < 0.25 && !st.bowed);
     thumbL.style.opacity = thumbR.style.opacity = showT ? (0.55 + 0.25 * Math.sin(now / 420)).toFixed(2) : '0';
     { let l = false, r2 = false; for (const fq of P.values()) { const z = zoneOf(fq.x, fq.y, W(), H()); if (z === 'L') l = true; if (z === 'R') r2 = true; } thumbL.classList.toggle('on', showT && l); thumbR.classList.toggle('on', showT && r2); }
     if (dustFreeze > 0) dustFreeze -= dt;

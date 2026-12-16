@@ -13,6 +13,7 @@ import { h120Ladder } from '../../temple.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
 import { woodWorld, woodFrame, woodRest } from './wood3d.js';
 import { lightWorld, lightSync, lightFrame, SL } from './light3d.js';
+import { shown as k69Shown, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S5 = BOOK.s05, GB = S5.gal;
 /** the gallery's sizes (illustration, as build 120's layout): the plinth, the monolith, the beam, the joists, the floor, the railing */
@@ -215,7 +216,8 @@ function galSync(X) {
     SH130.galKey[side] = k;
   }
   // the broken raised column's halves by the gate's stone pile (gal.column): they stay
-  const nb = X.M && X.M.st ? (X.M.st.marks || []).filter((q) => q.f === 'gal.column').length : 0, bk = String(nb);
+  // ── b171 ── (rule 69, the owner's question 3: the halves are a fragment of the work — they lie there only while the gallery's act runs) ── /b171 ──
+  const nb = X.M && X.M.st && k69Shown('s05.broke', X.M) ? (X.M.st.marks || []).filter((q) => q.f === 'gal.column').length : 0, bk = String(nb);
   if (bk !== SH130.brokeKey) {
     SH130.brokeKey = bk; if (SH130.broke) drop(X, SH130.broke); SH130.broke = [];
     const T = X.THREE, M = mats(X), [bx, bz] = S5.brokeAt;
@@ -297,3 +299,4 @@ export function tag(cls) {
   return { el, set(t) { el.textContent = t || ''; el.classList.toggle('off', !t); }, remove() { el.remove(); } };
 }
 export { clamp, lerp, ease, GAL };
+k69Listen('h130', () => { if (SH130.X) { SH130.brokeKey = null; galSync(SH130.X); } });   // ── b171 ── ── /b171 ──

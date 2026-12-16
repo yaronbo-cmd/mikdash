@@ -38,6 +38,45 @@ export const KELIM = {
   // stage 11 · the horns: the goldsmith's corner in the women's court (h134/world.js workshop): bench and awning, the test stand, the
   // basin, the spare cups' shelf. The shelf of the REJECTED cups (rule 55, each kept) is NOT here: an open question to the owner.
   's11.tzoref': { stage: 11, pack: 'h134', kinds: ['chotem'], cond: 'A', book: ['s11', 'tzoref'], label: 'פינת הצורף: השולחן, הסוכך, המעמד, האגן, מדף הרזרבה' },
+  // ── b171 wave 2: the other stages. A row with cond 'B' and no holds(M) = a tool its world file ALREADY draws from the save (build 168's
+  //    code, unchanged): it is in the list so the list is the one list; shown() answers true for it and the world file decides ──
+  // stage 00 · the planning (pack0's key is 'h139'): the survey's stakes with their pennants on the Mount (h140/world0.js mountMarks)
+  's00.stakes': { stage: 0, pack: 'h139', kinds: ['seker'], cond: 'A', book: ['s00', 'sw:survey'], label: 'יתדות הסקר עם הדגלונים' },
+  // stage 01 · the sledge with the block waiting at the quarry: it holds the block (a record) — drawn only while one waits (h165/world165.js)
+  's01.sled': { stage: 1, pack: 'h165', kinds: ['hovala'], cond: 'B', book: ['nihul', 'flag:n:quarry'], label: 'המזחלת עם הגוש שמחכה במחצבה' },
+  // stage 02 · the narrow scaffold on both sides of a key stone: from the crane's lift until the bosses are dressed (h146/world2.js: crane.done && !ziz.done)
+  's02.scaffold': { stage: 2, pack: 'h146', kinds: ['zizim'], cond: 'B', book: ['s02', 'crane:N'], label: 'הפיגום הצר משני צדי החומה' },
+  // stage 03 · the target masts and the closing pole: until the stage's end (h145/world3.js mastsBuild: st.masts[k] && !st.ended)
+  's03.masts': { stage: 3, pack: 'h145', kinds: [], cond: 'B', book: ['s03n', 'pole:closing'], label: 'תרני הכיוון ומוט הסגירה' },
+  // stage 04 · a gate's temporary frame and its two trestles: until its leaves are hung (h144/world4.js: Q.frame.visible = built && !hung)
+  's04.frame': { stage: 4, pack: 'h144', kinds: ['tliya'], cond: 'B', book: ['s04', 'frame:nitzotz'], label: 'המסגרת הזמנית ושני החמורים' },
+  // stage 05 · the broken raised column's halves by the gate's stone pile (a fragment, the owner's question 3; h130/world.js galSync)
+  's05.broke': { stage: 5, pack: 'h130', kinds: ['gallery'], cond: 'A', book: ['s05', 'broke'], label: 'חצאי העמוד השבור ליד השער' },
+  // stage 06 · the work ramp, its timbers (the broken one too), the sledge with the leaf, the capstan: they hold the leaf until the
+  // capstan's work hangs the doors (h128/world.js stateOf: ramp = !cap)
+  's06.ramp': { stage: 6, pack: 'h128', kinds: ['capstan'], cond: 'B', book: ['s06', 'ramp:foot'], label: 'רמפת העץ, הקורות, המזחלת עם הכנף, הכננת' },
+  // stage 07 · the timber centering of the two small arches and the great vault's rings: until the arch is freed (h129/world.js rebuild)
+  's07.centering': { stage: 7, pack: 'h129', kinds: ['vault'], cond: 'B', book: ['s07', 'vault:N'], label: 'טפסנות הקשתות והכיפה' },
+  // stage 07: the fallen arch stone broken on the floor by the wall (a fragment, question 3); its replacement of another shade stays
+  's07.fallen': { stage: 7, pack: 'h129', kinds: ['vault'], cond: 'A', book: ['s07', 'vault:N'], label: 'האבן שנפלה ליד הקיר' },
+  // stage 08 · the witness's four stakes at the altar's corners (h131/world.js siteBuild; hidden in place)
+  's08.stakes': { stage: 8, pack: 'h131', kinds: ['frame'], cond: 'A', book: ['s08', 'stake:NW'], label: 'ארבע יתדות העד' },
+  // stage 08: the pit's stones' pile by the altar (h131-pile) until the pour takes them (h131/world.js siteSync)
+  's08.pile': { stage: 8, pack: 'h131', kinds: ['pit', 'pour'], cond: 'A', book: ['s08', 'pile'], label: 'ערימת אבני הבור' },
+  // stage 08: the wooden cradle at the pit in Beit Kerem (the pit lane's own, pit3d.js; hidden in place). The rejects' heap stays.
+  's08.cradle': { stage: 8, pack: 'h131', kinds: ['pit'], cond: 'A', book: ['s08', 'stand:pit'], label: 'עריסת העץ בבור' },
+  // stage 08: the frame and the two timbers hold the mix until the finale pulls them (h131/world.js siteSync: until 'finale')
+  's08.frame': { stage: 8, pack: 'h131', kinds: ['frame', 'pour', 'finale'], cond: 'B', book: ['s08', 'frame:N'], label: 'המסגרת ושתי הקורות' },
+  // stage 10 · the crews' scaffolds and the three fill heaps: until the upper body is built (h133/world.js: builtOf malben)
+  's10.crews': { stage: 10, pack: 'h133', kinds: [], cond: 'B', book: ['s10', 'frame:crew:N'], label: 'פיגומי הצוותים וערימות המילוי' },
+  // stage 11 · a horn's wooden frame, its core, the pebbles' baskets, the salt: by the horn's own state (h134/world.js hornGroup)
+  's11.forms': { stage: 11, pack: 'h134', kinds: [], cond: 'B', book: ['s11', 'horn:SE:stand'], label: 'מסגרות העץ, הליבות, סלי החלוקים, גוש המלח' },
+  // stage 12 · the knobs' rack and the thin rods to the plugs (the spigots' act reads its knobs: SH12.refs.knobs); Phase B's kiyor
+  // station (h157/act-kiyor.js) draws its own and reads none of them (checked build 171)
+  's12.rack': { stage: 12, pack: 'h135', kinds: ['dadim'], cond: 'A', book: ['s12', 'kiyor:rack'], label: 'מתלה הידיות והמוטות הדקים' },
+  's12.basket': { stage: 12, pack: 'h135', kinds: ['dadim'], cond: 'A', book: ['s12', 'kiyor:basket'], label: 'סל הדדים' },
+  // stage 14 · the carpenters' yard: the bench, the boards' pile, the chips' heap (the owner: all three come down; the act owns it while it runs)
+  's14.yard': { stage: 14, pack: 'h137', kinds: ['hakzaa'], cond: 'A', book: ['s14', 'hakzaa:yard'], label: 'חצר הנגרים: השולחן, ערימת הקרשים, ערימת השבבים' },
 };
 
 /** the address book's entry of a tool (or null): every tool has a fixed place */
@@ -52,13 +91,16 @@ export function shown(id, M) {
   const it = KELIM[id]; if (!it) return true;   // (a thing not in the list is never taken down)
   const k = K69.run[it.pack];
   if (k && (!it.kinds || !it.kinds.length || it.kinds.includes(k))) return true;   // (the minigame layer: its own act is running)
-  if (it.cond === 'B') { try { return !!(it.holds && it.holds(M)); } catch (e) { return true; } }
+  if (it.cond === 'B') { if (!it.holds) return true; try { return !!it.holds(M); } catch (e) { return true; } }   // (no holds: its world file draws it from the save itself)
   if (it.cond === 'C') return true;   // (no such tool today; the house's end is not read here)
   return false;   // 'A': not while no act of its own runs
 }
 /** a short signature for a world file's state key (the key changes when a tool's layer changes) */
 export function sig(pack) { return K69.on ? 'k' + (K69.run[pack] || '-') : 'k0'; }
 
+/** a tool hidden in place (built once, not redrawn): the group AND each of its meshes (the game's sight rays — stages.js gwSeen,
+ *  avodah/works/common.js seen — ask only the hit mesh's own visible flag); called on a change of the layer, never per frame */
+export function showDeep(o, on) { if (!o) return; o.visible = !!on; try { o.traverse((q) => { if (q !== o && q.isMesh) { if (q.userData.k69cast === undefined) q.userData.k69cast = q.castShadow; q.visible = !!on; q.castShadow = !!on && q.userData.k69cast; } }); } catch (e) { /* */ } }
 const LIS = {};
 /** a world file's rebuild (called on a change of the minigame layer, never per frame) */
 export function listen(pack, fn) { (LIS[pack] || (LIS[pack] = [])).push(fn); }

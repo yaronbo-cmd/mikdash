@@ -246,7 +246,7 @@ export function siteStakesAway(root, away, geo) {
     // (and stage 08's pile of the pit's stones, h131-pile: no role in stage 09, it lay east of the block on the men's way)
     if (!(c.isMesh && c.geometry === geo) && c.name !== 'h131-pile') continue; n++;
     if (away) { if (c.visible) { c.visible = false; c.userData.h132away = true; } }
-    else if (c.userData.h132away) { c.visible = true; c.userData.h132away = false; }
+    else if (c.userData.h132away) { c.visible = !c.userData.k69off; c.userData.h132away = false; }   // ── b171 ── (!k69off: rule 69's layer kept) ── /b171 ──
   }
   return n;
 }

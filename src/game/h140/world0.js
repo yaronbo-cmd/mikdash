@@ -12,6 +12,7 @@
  *  · the act's own things stand where the world's are while it runs (the world's ones at its station hidden then). */
 import { BOOK } from '../world/grid.js';
 import { shownGround } from '../h139/act3d.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const E0 = (id) => BOOK.s00.entries.find((e) => e.id === id);
 export const W0 = { X: null, g: null, key: '', mats: null, house: null, pulse: 0, glow: [] };
@@ -139,7 +140,8 @@ function mountMarks(X, D, s0, B) {
   for (const r of BOOK.s00.regions) {
     const done = Object.keys(s0.sheets || {}).some((k) => k.startsWith('seker:' + r + ':'));
     const busy = B && B.k === 'seker' && B.region === r;
-    if (done && !busy) for (const id of ['p1', 'p2', 'p3', 'p4']) { const p = pointOf(r, id), y = gnd(X, p.x, p.z); cyl(X, D, Mt.wood, 0.18, 0.12, 4.2, p.x, y + 2.1, p.z, 6); const f = box(X, D, Mt.flag, 1.8, 1.1, 0.05, p.x + 0.9, y + 3.6, p.z); f.castShadow = false; }
+    if (done && !busy && k69Shown('s00.stakes', null)) for (const id of ['p1', 'p2', 'p3', 'p4'])   // ── b171 ── (rule 69: the survey's stakes stand only while a survey act runs) ── /b171 ──
+      { const p = pointOf(r, id), y = gnd(X, p.x, p.z); cyl(X, D, Mt.wood, 0.18, 0.12, 4.2, p.x, y + 2.1, p.z, 6); const f = box(X, D, Mt.flag, 1.8, 1.1, 0.05, p.x + 0.9, y + 3.6, p.z); f.castShadow = false; }
     const K = s0.knots && s0.knots[r];
     if (K && !busy) K.forEach((n, i) => { if (!n) return; const p = pointOf(r, 'd' + (i + 1)), y = gnd(X, p.x, p.z), h = n * 0.9; const m = box(X, D, Mt.ghost, 12, h, 12, p.x, y + h / 2, p.z, 'h140-ghost'); m.castShadow = false; });
     const L = s0.lines && s0.lines[r];
@@ -153,7 +155,7 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
 
 export function sync0(X, M) {
   if (!W0.g || !M || !M.st) return;
-  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
+  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B, k69Sig('h139')]);   // ── b171 ── (k69Sig: the tools' layer; stage 0's pack keeps the key 'h139') ── /b171 ──
   if (key === W0.key) return; W0.key = key;
   const D = W0.g; clear(D);
   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
@@ -180,3 +182,4 @@ export function initWorld0(X) {
 let jT = 0;
 export function frameWorld0(dt, X) { if (!W0.X) return; jT -= dt; if (jT <= 0) { jT = 0.5; sync0(X, X.M); } W0.pulse += dt; }
 export function restWorld0(X, M) { W0.X = X; mats(X); if (!W0.g || !W0.g.parent) { const g = new X.THREE.Group(); g.name = 'h140-world'; X.props.root.add(g); W0.g = g; } W0.key = ''; sync0(X, M); }
+k69Listen('h139', () => { if (W0.X && W0.g) { W0.key = ''; sync0(W0.X, W0.X.M); } });   // ── b171 ── ── /b171 ──

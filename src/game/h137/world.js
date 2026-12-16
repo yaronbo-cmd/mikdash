@@ -18,6 +18,7 @@
 import { BOOK } from '../world/grid.js';
 import { box } from './look.js';
 import { mats14 } from './look.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S14 = BOOK.s14, F = S14.floor, FL = S14.hallFloor, H = S14.heichal, KD = S14.kodesh, TA = S14.taim, W = TA.wing, YD = S14.yard, ZB = S14.zahav, TK = S14.tikra, RF = S14.roof;
 const WEST = [-165, -159], NS = [10, 15];
@@ -94,6 +95,7 @@ function gold(X, Mt, D, M) {
 }
 function yard(X, Mt, D, M) {
   if (SH14.own.yard || !(M.built('hakzaa') || M.st.crews)) return;
+  if (!k69Shown('s14.yard', M)) return;   // ── b171 ── (rule 69, the owner's decision: the bench, the boards' pile and the chips' heap all come down at the end of the visit (cond. A); the header's "it stays" is build 137's) ── /b171 ──
   const B = YD.bench, FY = YD.floor, top = FY + B.h;
   for (const s of [-1, 1]) box(X, Mt.y14woodD, B.x + s * 1.1 - 0.2, FY, B.z - 0.6, B.x + s * 1.1 + 0.2, top, B.z + 0.6, D);
   const n = Math.min(12, Math.max(3, (M.st.planks || []).length));
@@ -107,7 +109,7 @@ function champion(X, Mt, D, on) {
 function sync(X, M) {
   if (!SH14.g || !M) return;
   const st = M.st, Hk = Math.round(SH14.H * 2) / 2;
-  const key = JSON.stringify([st.done, st.crews, st.flaws.length, (st.planks || []).length, Object.keys(SH14.own), st.champion, st.walls, Hk, SH14.shine > 0.5]);
+  const key = JSON.stringify([st.done, st.crews, st.flaws.length, (st.planks || []).length, Object.keys(SH14.own), st.champion, st.walls, Hk, SH14.shine > 0.5, k69Sig('h137')]);   // ── b171 ── ── /b171 ──
   if (key === SH14.key) return;
   SH14.key = key;
   const D = SH14.g, Mt = mats14(X); clear(D);
@@ -161,3 +163,4 @@ export function restWorld(X, M) {
 }
 export function finalWorld(X) { if (!SH14.X) return; if (X.M && X.M.st.finale) SH14.shine = 1; SH14.key = ''; sync(X, X.M); }
 export { sync };
+k69Listen('h137', () => { if (SH14.X) { SH14.key = ''; sync(SH14.X, SH14.X.M); } });   // ── b171 ── ── /b171 ──

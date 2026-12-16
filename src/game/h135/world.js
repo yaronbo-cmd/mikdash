@@ -23,6 +23,7 @@ import { wallsAt11 } from '../h134/world.js';
 import { mats12, kiyorGeo, spigotMesh, wheelMesh, slabMesh } from './look.js';
 import { mounts } from './dadim-model.js';
 import { createWater } from '../h129/water.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S12 = BOOK.s12, F = S12.floor, K = S12.kiyor, MK = S12.mukhni, P = S12.pit;
 export const CAV = -7.5, MASK = -5;
@@ -232,7 +233,7 @@ const lvShown = (M) => Math.max(1, Math.min(3, (M.levelsDone && M.levelsDone('da
 function sync(X, M) {
   if (!SH12.g || !M) return;
   const st = M.st, own = SH12.own;
-  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
+  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk, k69Sig('h135')]);   // ── b171 ── (k69Sig: the tools' layer) ── /b171 ──
   if (key === SH12.key) return; SH12.key = key;
   const D = SH12.g, Mt = mats12(X); clear(D);
   if (!SH12.W) SH12.W = createWater(X.THREE);
@@ -242,9 +243,11 @@ function sync(X, M) {
   inCut(kg.userData.water, 2);
   if (!own.spigots) spigots(X, Mt, kg, st, own.spigotsSkip);
   const R = mukhni(X, Mt, D); R.kiyor = kg;
-  R.knobs = own.rack ? [] : rack(X, Mt, D);
+  // ── b171 ── (rule 69: the knobs' rack with its rods and the spigots' basket stand only while the spigots' act runs; BLOCKS reads SH12.k69rack) ── /b171 ──
+  SH12.k69rack = k69Shown('s12.rack', M); SH12.k69basket = k69Shown('s12.basket', M);
+  R.knobs = own.rack || !SH12.k69rack ? [] : rack(X, Mt, D);
   R.stations = own.stations ? [] : stations(X, Mt, D, lvShown(M));
-  if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
+  if (!own.basket && SH12.k69basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
   field(X, Mt, D, st);
   basin(X, Mt, D, st);
   champion(X, Mt, D, !!st.champion);
@@ -277,7 +280,8 @@ function pose() {
 const inB = (b, x, z, m = 0) => x > b[0] - m && x < b[2] + m && z > b[1] - m && z < b[3] + m;
 const BLOCKS = () => {
   const [x0, z0, x1, z1] = P.box, t = P.rimT, r = S12.rack;
-  return [[x0 - t, z0 - t, x1 + t, z1 + t], [r.at[0] - 0.3, r.at[1] - r.r - 0.2, r.at[0] + 0.3, r.at[1] + r.r + 0.2], S12.basin.box, [S12.champion[0] - 0.6, S12.champion[1] - 0.6, S12.champion[0] + 0.6, S12.champion[1] + 0.6],
+  const rk = SH12.k69rack !== false ? [[r.at[0] - 0.3, r.at[1] - r.r - 0.2, r.at[0] + 0.3, r.at[1] + r.r + 0.2]] : [];   // ── b171 ── (a rack taken down is no wall) ── /b171 ──
+  return [[x0 - t, z0 - t, x1 + t, z1 + t], ...rk, S12.basin.box, [S12.champion[0] - 0.6, S12.champion[1] - 0.6, S12.champion[0] + 0.6, S12.champion[1] + 0.6],
     ...MK.posts.map((pz) => [MK.x - 0.3, pz - 0.3, MK.x + 0.3, pz + 0.3]), [MK.brake.pivot[0] - 0.15, MK.brake.z - 0.15, MK.brake.pivot[0] + 0.15, MK.brake.z + 0.15]];
 };
 /** the floor on the platform and up its stairs (stages.floorHook); elsewhere the floor laid before */
@@ -333,3 +337,4 @@ export function frameWorld(dt, X, loop) {
 export function restWorld(X, M) { mats12(X); SH12.X = X; SH12.M = M; modelHide(X); floorSet(X); wallsSet(X); if (!SH12.g) build(X); if (M && M.st && M.st.sunk) SH12.d = K.travel; SH12.key = ''; sync(X, M); try { if (!SH12.tick) { SH12.tick = true; const go = () => { try { frameWorld(1 / 60, SH12.X, true); } catch (e) { /* */ } if (SH12.restLoop) requestAnimationFrame(go); }; SH12.restLoop = true; requestAnimationFrame(go); } } catch (e) { /* */ } }
 export function finalWorld(X) { if (!SH12.X) return; SH12.key = ''; sync(X, X.M); }
 export { pose };
+k69Listen('h135', () => { if (SH12.X) { SH12.key = ''; sync(SH12.X, SH12.X.M); } });   // ── b171 ── ── /b171 ──

@@ -12,6 +12,7 @@ import { BOOK } from '../world/grid.js';
 import { SH8, mats, pitXYZ } from './world.js';
 import { halfOf, sideDir, SIDES } from './pit-model.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { shown as k69Shown, showDeep as k69Deep } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const P = BOOK.s08.pit, H = P.hole;
 /** the pit's numbers for the drawing: the floor's height, the rim's radius, the lever's length and thickness, the cradle's size */
@@ -164,7 +165,7 @@ function own(X) {
     const M = mats(X), c = W3(P.cradle[0], 0, P.cradle[1]);
     for (const m of S.g.children) if (m.isMesh && (m.material === M.y8wood || m.material === M.y8woodD) && Math.hypot(m.position.x - c.x, m.position.z - c.z) < 2.6) m.visible = false;
   }
-  if (!ST.cradle) ST.cradle = cradleMesh(X, S.g);
+  if (!ST.cradle) { ST.cradle = cradleMesh(X, S.g); try { k69Deep(ST.cradle, k69Shown('s08.cradle', X.M)); } catch (e) { /* */ } }   // ── b171 ── (rule 69: the cradle stands only while the pit's act runs) ── /b171 ──
 }
 export const pitCradle = () => ST.cradle;
 export const PIT3D = {

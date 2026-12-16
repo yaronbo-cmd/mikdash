@@ -146,7 +146,7 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
       tmpC.copy(base).multiplyScalar(q.odd ? 1 + SOD.slab.bright : J.b); inst.setColorAt(k, tmpC);
     }
     inst.instanceMatrix.needsUpdate = true; if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-    M.grout.color.copy(GROUT0).lerp(GROUT1, a);
+    M.grout.color.copy(GROUT0).lerp(GROUT1, 0.85 * a);
   }
   layFloor(0);
   // the women's court's floor outside the door (one plain stretch)
@@ -227,6 +227,8 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
 #sod-ui .s-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:23px;background:#fff8}
 #sod-ui .s-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff8d8ee,#ffd56a88 45%,#0000 80%);opacity:0;transition:opacity 1.1s;pointer-events:none}
 #sod-ui .s-flash.on{opacity:1;transition:none}
+#sod-ui .s-thumb{position:absolute;bottom:9%;width:74px;height:74px;margin-left:-37px;border-radius:50%;border:2px solid #ffe7a6;background:radial-gradient(circle,#ffe7a633,#ffe7a600 70%);opacity:0;transition:opacity .5s,background .2s;pointer-events:none}
+#sod-ui .s-thumb.l{left:16%}#sod-ui .s-thumb.r{left:84%}#sod-ui .s-thumb.on{background:radial-gradient(circle,#ffe7a6aa,#ffe7a622 70%)}
 #sod-ui .s-dim{position:absolute;inset:0;background:#0b0805;opacity:0;pointer-events:none}
 #sod-ui .s-big{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(30px,7vh,54px);font-weight:800;color:#ffe39a;text-shadow:0 3px 18px #000c;opacity:0;transition:opacity .5s}
 #sod-ui .s-pts{position:absolute;left:0;right:0;top:calc(30% + 9vh);text-align:center;font-size:clamp(22px,5vh,36px);font-weight:800;color:#fff;text-shadow:0 2px 10px #000c;opacity:0;transition:opacity .5s}
@@ -243,13 +245,13 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
 #sod-ui .s-rot{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#123;font-size:22px;pointer-events:auto;text-align:center;padding:20px}
 @media (orientation:portrait){#sod-ui .s-rot{display:flex}}
 </style>
-<div class="s-dim"></div><div class="s-flash"></div><div class="s-joy"><i></i></div>
+<div class="s-thumb l"></div><div class="s-thumb r"></div><div class="s-dim"></div><div class="s-flash"></div><div class="s-joy"><i></i></div>
 <div class="s-big"></div><div class="s-pts"></div><div class="s-quote"></div>
 <button class="s-x" aria-label="יציאה">✕</button><div class="s-tag">אב-טיפוס אפור · סוד הארון · חלקים 1 עד 3</div>
 ${O.debug ? '<div class="s-dbg"></div>' : ''}
 <div class="s-rot">סובבו את הטלפון לרוחב</div>`;
   const $ = (s) => ui.querySelector(s);
-  const joyEl = $('.s-joy'), joyKnob = $('.s-joy i'), flashEl = $('.s-flash'), dimEl = $('.s-dim'), bigEl = $('.s-big'), ptsEl = $('.s-pts'), quoteEl = $('.s-quote'), dbgEl = $('.s-dbg');
+  const joyEl = $('.s-joy'), joyKnob = $('.s-joy i'), flashEl = $('.s-flash'), dimEl = $('.s-dim'), bigEl = $('.s-big'), ptsEl = $('.s-pts'), quoteEl = $('.s-quote'), dbgEl = $('.s-dbg'), thumbL = $('.s-thumb.l'), thumbR = $('.s-thumb.r');
   const snd = createSound();
   const buzz = (p) => { if (!p || !hapticsOn()) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* */ } };
   function tryFull() { try { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen && matchMedia('(pointer:coarse)').matches) d.requestFullscreen().then(() => { try { screen.orientation.lock('landscape'); } catch (e) { /* */ } }).catch(() => {}); } catch (e) { /* the artifact frame: not allowed */ } }
@@ -317,7 +319,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
 
   /* ───────── part 2: the knock ───────── */
   const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(FLOOR + TT)), hit = new THREE.Vector3();
-  let glowT = 0, knockAnim = 0;
+  let glowT = 0, knockAnim = 0, glowPale = false;
   function tapAt(px, py) {
     ndc.set((px / W()) * 2 - 1, -(py / H()) * 2 + 1); raycaster.setFromCamera(ndc, camera);
     if (!raycaster.ray.intersectPlane(floorPlane, hit)) return;
@@ -330,7 +332,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     kid.h = headingOf(tile.x - kid.x, tile.z - kid.z); kid.vx = kid.vz = 0;
     heroAct('pickup', { speed: 1.9, restart: true, then: 'idle' }); knockAnim = 0.55;
     if (r.ev === 'plain') { snd.tak(); buzz(CAL.tick); }
-    else { snd.deep(); buzz(CAL.click); seamPuff(26); if (r.known) { glowT = CAL.glowT; setTimeout(() => snd.glow(), 350); } putSave(st); }
+    else { snd.deep(); buzz(CAL.click); seamPuff(r.known ? 26 : 34); if (r.known) { glowT = CAL.glowT; glowPale = false; goldM.color.set('#f0c040'); setTimeout(() => snd.glow(), 350); } else if (!isKnown(st)) { glowT = 0.45; glowPale = true; goldM.color.set('#fff3d6'); } putSave(st); }
     return r;
   }
 
@@ -375,7 +377,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     camera.updateProjectionMatrix();
     // the lights, one by one, faster and faster; a rising note for each; from each a thin gold line to the slab
     while (c.lit < 13 && c.t >= lightStart + c.times[c.lit]) { const L = lights[c.lit]; L.t = 0; snd.note(c.lit); buzz(CAL.tick); c.lit++; }
-    for (const L of lights) if (L.t >= 0) { L.t += dt; const k = Math.min(1, L.t / 0.25); L.s.material.opacity = k; L.s.scale.setScalar(22 + 26 * Math.max(0, 1 - L.t / 0.35)); L.line.material.opacity = 0.75 * k; }
+    for (const L of lights) if (L.t >= 0) { L.t += dt; const k = Math.min(1, L.t / 0.25); L.s.material.opacity = k; L.s.scale.setScalar(22 + 34 * Math.max(0, 1 - L.t / 0.25)); L.line.material.opacity = 0.75 * k; }
     // the peak: the full-screen flash, the long buzz, 40 points, the title, then the one line (first time only)
     if (c.kind === 'first') {
       if (!c.flashed && c.t >= lastLight + 0.3) { c.flashed = 1; flashEl.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => flashEl.classList.remove('on'))); buzz(CAL.long); snd.peak(); bigEl.textContent = peakRes.title; ptsEl.textContent = '+' + peakRes.pts; bigEl.style.opacity = 1; ptsEl.style.opacity = 1; }
@@ -422,7 +424,23 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
 
   /* ───────── the frame ───────── */
   const camLook = new THREE.Vector3();
-  let see = seeOf(kid.x, kid.z, 0, -1), last = performance.now(), raf = 0, fpsN = 0, fpsT = 0, fps = 0, dustFreeze = 0;
+  let see = seeOf(kid.x, kid.z, 0, -1), last = performance.now(), raf = 0, fpsN = 0, fpsT = 0, fps = 0, dustFreeze = 0, dustK = 1;
+  /* the help dust of part 1 (§5: "אבק העזר", not a whisper, the gold seal stays): after 45 s in the chamber, within 20 amot of the
+   * stand, not yet seen and the slab not known: a few gold motes rise over the stand's circle (as §9 does for the jumps) */
+  const NH = 40, hp = new Float32Array(NH * 3), hl = new Float32Array(NH); for (let i = 0; i < NH; i++) hp[i * 3 + 1] = -999;
+  const hgeo = new THREE.BufferGeometry(); hgeo.setAttribute('position', new THREE.BufferAttribute(hp, 3).setUsage(THREE.DynamicDrawUsage));
+  const helpDust = new THREE.Points(hgeo, new THREE.PointsMaterial({ color: '#ffd76a', size: 0.26, map: dotTex, transparent: true, opacity: 0.9, depthWrite: false })); helpDust.frustumCulled = false; scene.add(helpDust);
+  let helpT = 0;
+  function helpStep(dt) {
+    const near = Math.hypot(kid.x - SOD.stand.x, kid.z - SOD.stand.z) <= 20, done = cam.seen || isKnown(st) || st.bowed;
+    if (done) helpT = 0; else if (near && mode === 'normal') helpT += dt;
+    const on = !done && helpT >= (O.hint ? 2 : 45);
+    for (let i = 0; i < NH; i++) {
+      if (on && hl[i] <= 0 && Math.random() < dt * 4) { const a = Math.random() * Math.PI * 2, r = Math.random() * SOD.stand.r; hl[i] = 2 + Math.random(); hp[i * 3] = SOD.stand.x + Math.cos(a) * r; hp[i * 3 + 1] = FLOOR + 0.1; hp[i * 3 + 2] = SOD.stand.z + Math.sin(a) * r; }
+      if (hl[i] > 0) { hl[i] -= dt; hp[i * 3 + 1] += 0.7 * dt; if (hl[i] <= 0) hp[i * 3 + 1] = -999; }
+    }
+    hgeo.attributes.position.needsUpdate = true;
+  }
   {
     const v0 = chamberView(); camera.position.copy(v0.eye); camLook.copy(v0.aim);
   }
@@ -472,9 +490,9 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       const eye = from.clone().addScaledVector(dir, Math.max(1.2, best - 0.35));
       if (mode === 'bow') eye.lerp(new THREE.Vector3(kid.x - f.x * 5.5, ty + 6.5, kid.z - f.z * 5.5), ease(bowP));
       camera.position.lerp(eye, Math.min(1, dt * 10));
-      const aim = new THREE.Vector3(kid.x, ty, kid.z).lerp(new THREE.Vector3(SOD.slab.x, FLOOR, SOD.slab.z), 0.62 * foc);
+      const aim = new THREE.Vector3(kid.x, ty, kid.z).lerp(new THREE.Vector3(SOD.slab.x, FLOOR, SOD.slab.z), 0.35 * foc);
       camLook.lerp(aim, Math.min(1, dt * 10));
-      camera.fov += (cam.fov * (1 - 0.45 * foc) - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
+      camera.fov += (cam.fov * (1 - 0.12 * foc) - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
     } else cineStep(dt);
     camera.lookAt(camLook);
 
@@ -483,14 +501,23 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     snd.level(1 - 0.75 * dimK); dimEl.style.opacity = (0.45 * dimK).toFixed(3); renderer.toneMappingExposure = EXPO * (1 - 0.25 * dimK);
 
     // the dust in the light: drifting; it stops for a moment when the seams align
+    // warm/cold (inside the stand only, before the 15° window): the dust in the ray slows as the look nears the slab
+    const warm = mode === 'normal' && see.inside && !cam.seen ? Math.max(0, Math.min(1, (35 - see.dev) / 20)) : 0;
+    dustK += ((1 - 0.65 * warm) - dustK) * Math.min(1, dt * 3);
+    const ddt = dt * dustK;
+    helpStep(dt);
+    // the two thumb marks (⚑ build 173 round 2): shown only by the known slab, no fill, no counter
+    const showT = mode === 'normal' && canBow(st, kid) && !st.bowed;
+    thumbL.style.opacity = thumbR.style.opacity = showT ? (0.55 + 0.25 * Math.sin(now / 420)).toFixed(2) : '0';
+    { let l = false, r2 = false; for (const fq of P.values()) { const z = zoneOf(fq.x, fq.y, W(), H()); if (z === 'L') l = true; if (z === 'R') r2 = true; } thumbL.classList.toggle('on', showT && l); thumbR.classList.toggle('on', showT && r2); }
     if (dustFreeze > 0) dustFreeze -= dt;
-    else { for (let i = 0; i < ND; i++) { dp[i * 3] += dv[i * 3] * dt; dp[i * 3 + 1] += dv[i * 3 + 1] * dt; dp[i * 3 + 2] += dv[i * 3 + 2] * dt;
+    else { for (let i = 0; i < ND; i++) { dp[i * 3] += dv[i * 3] * ddt; dp[i * 3 + 1] += dv[i * 3 + 1] * ddt; dp[i * 3 + 2] += dv[i * 3 + 2] * ddt;
       if (dp[i * 3 + 1] > FLOOR + 8 || dp[i * 3 + 1] < FLOOR + 0.3) dv[i * 3 + 1] *= -1; if (dp[i * 3] < D0 || dp[i * 3] > D1) dv[i * 3] *= -1; if (dp[i * 3 + 2] > DZ - 0.5 || dp[i * 3 + 2] < DZ - 14) dv[i * 3 + 2] *= -1; }
       dgeo.attributes.position.needsUpdate = true; }
     for (let i = 0; i < NS; i++) if (sl[i] > 0) { sl[i] -= dt; sp[i * 3] += sv[i * 3] * dt; sp[i * 3 + 1] += sv[i * 3 + 1] * dt; sp[i * 3 + 2] += sv[i * 3 + 2] * dt; sv[i * 3 + 1] *= 0.985; if (sl[i] <= 0) sp[i * 3 + 1] = -999; }
     sgeo.attributes.position.needsUpdate = true;
     // the seams' gold for a second when the slab becomes known
-    if (glowT > 0) { glowT -= dt; goldM.opacity = Math.min(1, glowT * 3, (CAL.glowT - glowT) * 8) * 0.9; } else goldM.opacity = 0;
+    if (glowT > 0) { glowT -= dt; if (glowPale) { goldM.opacity = 0.45 * Math.min(1, glowT * 5, (0.45 - glowT) * 12); seamG.scale.setScalar(1); } else { goldM.opacity = Math.min(1, glowT * 3, (CAL.glowT - glowT) * 8) * 0.9; const u = 1 - glowT / CAL.glowT; seamG.scale.setScalar(1 + 0.14 * Math.sin(Math.PI * Math.min(1, u * 2.5))); } } else { goldM.opacity = 0; seamG.scale.setScalar(1); }
     // after the peak: the lights fade back; the gold line grows to the door; gold dust floats east
     if (mode !== 'cine') for (const L of lights) if (L.fade) { L.s.material.opacity = Math.max(0, L.s.material.opacity - dt * 0.6); L.line.material.opacity = Math.max(0, L.line.material.opacity - dt * 0.5); }
     if (routeGrow >= 0) { routeGrow = Math.min(1, routeGrow + dt / 1.4); routeTube.geometry.setDrawRange(0, Math.floor(routeTube.geometry.index.count * routeGrow / 3) * 3); routeTube.material.opacity = 0.85; }

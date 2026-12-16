@@ -22,6 +22,7 @@ import { setOf, solutionPose, orient } from './sets.js';
 import { CORNERS, isPegum } from './model.js';
 import { DIRS } from './chilutz-model.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S11 = BOOK.s11, Y = S11.top, HH = S11.hornH, TZ = S11.tz;
 export const SH11 = { X: null, g: null, key: '', own: {}, floorPrev: null, M: null, wallsPrev: null };
@@ -113,8 +114,9 @@ function cupsOn(X, Mt, D) {
   const C = S11.cups;
   for (const k of ['water', 'wine']) { const m = cupMesh(X, C.r); m.position.set(C[k][0], Y, C[k][1]); m.name = 'h134-cup-' + k; D.add(m); }
 }
-function workshop(X, Mt, D, st) {
+function workshop(X, Mt, D, st, tools = true) {
   const T = X.THREE, y = TZ.y, [b0, b1, b2, b3] = TZ.benchBox;
+  if (!tools) { shelves(X, Mt, D, st, ['shelf']); return; }   // ── b171 ── ── /b171 ──
   box(X, Mt.y11woodD, b0, y + 0.85, b1, b2, y + 0.95, b3, D).name = 'h134-bench';
   for (const [x, z] of [[b0 + 0.1, b1 + 0.1], [b2 - 0.1, b1 + 0.1], [b0 + 0.1, b3 - 0.1], [b2 - 0.1, b3 - 0.1]]) box(X, Mt.y11woodD, x - 0.06, y, z - 0.06, x + 0.06, y + 0.85, z + 0.06, D);
   // the awning (a cloth on four poles) over the bench and the stand
@@ -125,13 +127,18 @@ function workshop(X, Mt, D, st) {
   for (const dx of [-0.75, 0.75]) box(X, Mt.y11woodD, sx + dx - 0.06, y, sz - 0.06, sx + dx + 0.06, top, sz + 0.06, D);
   box(X, Mt.y11wood, sx - 0.8, top - 0.06, sz - 0.12, sx + 0.8, top, sz + 0.12, D).name = 'h134-stand';
   const [q0, q1, q2, q3] = TZ.basinBox; box(X, Mt.y10rough || Mt.y11white, q0, y, q1, q2, top - TZ.basinDrop - 0.25, q3, D).name = 'h134-basin';
+  shelves(X, Mt, D, st, ['shelf', 'spare']);
+  void T;
+}
+// ── b171 ── (the shelves drawn by their own function, unchanged: rule 69 keeps the rejected cups' shelf when the corner comes down) ── /b171 ──
+function shelves(X, Mt, D, st, which) {
+  const y = TZ.y;
   // the two shelves: the rejected cups (each kept, rule 55) and the spare cups
-  for (const [k, n] of [['shelf', st.cups.shelf | 0], ['spare', st.cups.spare | 0]]) {
+  for (const [k, n] of [['shelf', st.cups.shelf | 0], ['spare', st.cups.spare | 0]].filter(([k]) => which.includes(k))) {
     const [x, z] = TZ[k]; box(X, Mt.y11woodD, x - 0.8, y + 1.0, z - 0.25, x + 0.8, y + 1.06, z + 0.25, D).name = 'h134-' + k;
     for (const dx of [-0.75, 0.75]) box(X, Mt.y11woodD, x + dx - 0.05, y, z - 0.05, x + dx + 0.05, y + 1.0, z + 0.05, D);
     for (let i = 0; i < Math.min(8, n); i++) { const m = cupMesh(X, 0.09, k === 'shelf' ? Mt.y11silverDim : Mt.y11silver); m.position.set(x - 0.66 + i * 0.19, y + 1.06, z); m.name = 'h134-' + k + '-cup'; D.add(m); }
   }
-  void T;
 }
 function champion(X, Mt, D, won) {
   const [x, z] = S11.champion, F = S11.floor; box(X, Mt.y11white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h134-seal';
@@ -141,12 +148,13 @@ function clear(G) { while (G.children.length) { const c = G.children[0]; G.remov
 function sync(X, M) {
   if (!SH11.g || !M) return;
   const st = M.st, own = SH11.own;
-  const key = JSON.stringify([st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
+  const key = JSON.stringify([st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0, k69Sig('h134')]);   // ── b171 ── ── /b171 ──
   if (key === SH11.key) return; SH11.key = key;
   const D = SH11.g, Mt = mats11(X); clear(D);
   for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(hornGroup(X, c, st)); }
   if (st.cups.on && !own.cups) cupsOn(X, Mt, D);
-  if (!own.workshop) workshop(X, Mt, D, st);
+  SH11.k69tz = k69Shown('s11.tzoref', M);   // ── b171 ── (rule 69: the goldsmith's corner stands only while the noses' act runs — but the shelf of the rejected cups stays (rule 55, an open question)) ── /b171 ──
+  if (!own.workshop) workshop(X, Mt, D, st, SH11.k69tz);
   champion(X, Mt, D, !!st.champion);
 }
 
@@ -155,8 +163,9 @@ const inB = (b, x, z, m = 0) => x > b[0] - m && x < b[2] + m && z > b[1] - m && 
 const BLOCKS = () => {
   const out = CORNERS.map((c) => S11.horns[c].box);
   const C = S11.cups; out.push([C.water[0] - 0.15, C.water[1] - 0.15, C.wine[0] + 0.15, C.wine[1] + 0.15]);
-  out.push(TZ.benchBox.slice()); const [sx, sz] = TZ.stand; out.push([sx - 0.85, sz - 0.3, sx + 0.85, sz + 0.3]);
-  for (const k of ['shelf', 'spare']) { const [x, z] = TZ[k]; out.push([x - 0.85, z - 0.3, x + 0.85, z + 0.3]); }
+  const tz = SH11.k69tz !== false;   // ── b171 ── (rule 69: the corner taken down is no wall; the rejected cups' shelf stays one) ── /b171 ──
+  if (tz) { out.push(TZ.benchBox.slice()); const [sx, sz] = TZ.stand; out.push([sx - 0.85, sz - 0.3, sx + 0.85, sz + 0.3]); }
+  for (const k of ['shelf', 'spare']) { if (k === 'spare' && !tz) continue; const [x, z] = TZ[k]; out.push([x - 0.85, z - 0.3, x + 0.85, z + 0.3]); }
   return out;
 };
 /** the horns, the cups, the bench, the stand and the shelves are walls (he walks round them); stage 10's walls first */
@@ -190,4 +199,5 @@ export function frameWorld(dt, X) {
 }
 export function restWorld(X, M) { mats11(X); SH11.X = X; SH11.M = M; modelHide(X); floorSet(X); wallsSet(X); if (!SH11.g) build(X); SH11.key = ''; sync(X, M); }
 export function finalWorld(X) { if (!SH11.X) return; SH11.key = ''; sync(X, X.M); }
+k69Listen('h134', () => { if (SH11.X) { SH11.key = ''; sync(SH11.X, SH11.X.M); } });   // ── b171 ── ── /b171 ──
 export { orient, solutionPose };

@@ -19,6 +19,7 @@
  */
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S9 = BOOK.s09, B = S9.block, T = S9.T, Y0 = S9.base, Y1 = S9.top, H = S9.H, F = S9.floor;
 export const SH9 = { X: null, g: null, key: '', walls: null, t: 0, clear: null };
@@ -108,7 +109,7 @@ function sync(X, M) {
   const st = M.st, blk = M.block ? M.block() : 'site', cur = st.cur || '';
   if (SH9.clear && SH9.clear !== cur) SH9.clear = null;
   const clean = !!SH9.clear;   // (the strip done, its film still in the pre-state: the site drawn clean)
-  const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean].join('|'); if (key === SH9.key) return; SH9.key = key;
+  const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean, k69Sig('h132')].join('|');   /* ── b171 ── (k69Sig: the tools' layer) ── /b171 ── */ if (key === SH9.key) return; SH9.key = key;
   const D = SH9.drawn, Mt = mats(X), Tt = X.THREE;
   while (D.children.length) D.remove(D.children[0]);
   for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); }
@@ -172,7 +173,7 @@ function sync(X, M) {
   }
   // the strip's timber on the pile (bare and later, and the strip's closing film): the two sills at the bottom, the four braces on them,
   // the four belts across, the wedge on top — nothing of the form left round the block (lane A lays the four walls in their stack beside it)
-  if (at(blk, 'bare') || clean) pileWood(X, Mt, D);
+  if ((at(blk, 'bare') || clean) && k69Shown('s09.pile', M)) pileWood(X, Mt, D);   // ── b171 ── (rule 69: the timber pile stands only while the strip's act runs) ── /b171 ──
   // the red line, six tefachim under the top, round the four faces (with its flaws' marks where the act kept them)
   if (at(blk, 'lined') && !owns('line')) {
     const y = S9.lineY, h = 0.07, e = 0.04;
@@ -283,3 +284,4 @@ export function restWorld(X, M) {
   lane('rest', X, M); frameAwayNow(X);
 }
 export function finalWorld(X) { if (!SH9.X) return; SH9.key = ''; sync(X, X.M); }
+k69Listen('h132', () => { if (SH9.X) { SH9.key = ''; sync(SH9.X, SH9.X.M); lane('sync', SH9.X, SH9.X.M); } });   // ── b171 ── (an act of the stage begins or ends: the world rebuilt once) ── /b171 ──

@@ -25,6 +25,7 @@ import { box } from '../h131/world.js';
 import { mats as mats9 } from '../h132/world.js';
 import { pitXYZ } from '../h131/world.js';
 import { KINDS } from './model.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S10 = BOOK.s10, S8 = BOOK.s08, F = S10.floor, Y0 = S10.base, Y1 = S10.top, U = S10.upper, R = S10.ramp, MID = S10.mid;
 export const SH10 = { X: null, g: null, key: '', t: 0, own: {}, floorPrev: null, M: null, champT: -1 };
@@ -90,7 +91,7 @@ const X0geo = () => (SH10.X && SH10.X.props && SH10.X.props.geo ? SH10.X.props.g
 function sync(X, M) {
   if (!SH10.g || !M) return;
   const st = M.st, own = SH10.own;
-  const key = [st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
+  const key = [st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || ''), k69Sig('h133')].join('|');   /* ── b171 ── (k69Sig: the tools' layer) ── /b171 ── */
   if (key === SH10.key) return; SH10.key = key;
   const D = SH10.drawn, Mt = mats10(X); clear(D);
   const stock = builtOf(M, 'nail'), upper = builtOf(M, 'malben'), ramp = builtOf(M, 'kevesh'), head = builtOf(M, 'nima');
@@ -117,7 +118,8 @@ function sync(X, M) {
   if (head) smallRamps(X, Mt, D);
   for (const s of flawsOf(st, 'nima.scratch')) scratchAt(X, Mt, D, s.where || 'a');
   // ── the heaps by the kevesh's foot: the stones checked fit (stock), the shards
-  if (stock && !own.stock) stockHeap(X, Mt, D, st);
+  SH10.k69stock = k69Shown('s10.stock', M);   // ── b171 ── (rule 69: the heap stands only while its acts run; floorAt reads this, never the list per frame) ── /b171 ──
+  if (stock && !own.stock && SH10.k69stock) stockHeap(X, Mt, D, st);
   const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked) shardsHeap(X, Mt, D, cracked);
   // ── the climb's things: the salt basket by the foot (until the climb), the wood on the fire's place after it
   if (!st.finale) saltBasket(X, Mt, D);
@@ -223,7 +225,7 @@ export function floorAt(x, z) {
       for (const k of ['N', 'S', 'E', 'W']) { const [cx, cz] = S10.crew[k], wide = k === 'N' || k === 'S'; if (Math.abs(x - cx) < (wide ? 2.2 : 1.2) && Math.abs(z - cz) < (wide ? 1.2 : 2.2)) return F + 3; }
       for (const [cx, cz] of S10.mat) if (Math.hypot(x - cx, z - cz) < 1.4) return F + 1.3;
     }
-    if (Math.hypot(x - S10.stock[0], z - S10.stock[1]) < 1.6 && builtOf(M, 'nail')) return F + 1.3;
+    if (Math.hypot(x - S10.stock[0], z - S10.stock[1]) < 1.6 && builtOf(M, 'nail') && SH10.k69stock !== false) return F + 1.3;   // ── b171 ── (a heap taken down is no step) ── /b171 ──
     if (head) { const K = S10.ks; if (x > K.x0 && x < K.x1 && z > K.z0 && z < K.z1) return S10.ksY(z); for (const L of S10.ky.lanes) if (x > L.x0 && x < L.x1 && z > L.z0 && z < L.z1) return F + 1.2; }
   }
   const f = SH10.floorPrev; return f ? f(x, z) : null;
@@ -267,4 +269,5 @@ export function restWorld(X, M) {
   SH10.key = ''; sync(X, M); lane('rest', X, M);
 }
 export function finalWorld(X) { if (!SH10.X) return; SH10.key = ''; sync(X, X.M); }
+k69Listen('h133', () => { if (SH10.X) { SH10.key = ''; sync(SH10.X, SH10.X.M); } });   // ── b171 ── ── /b171 ──
 export const KINDS10 = KINDS;

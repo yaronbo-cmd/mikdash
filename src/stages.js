@@ -16,6 +16,7 @@ import { attachHeroDmut } from './game/dmuyot/hero-dmut.js';
 import { giborA, giborB } from './game/dmuyot/gibor.js';
 import { attachHeroKlei } from './game/dmuyot/hero-klei.js';   // ── m168j ── the realistic work tools on the old tool bones   // ── m168h ── the hero: the boy 86 (ירון 15.12), ?gibor= for the others / the old teen   // ── m168 ── the Meshy body over the player's kohen
 import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
+import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168o ── (the site's workers: Meshy figures)
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
 const CG = (() => {
   const K = 24, R0 = -12, R1 = 23, NR = R1 - R0 + 1, PITS = G_BOOK.pits, NC = K * NR, N = NC + PITS.length;
@@ -866,53 +867,7 @@ const GHOST_GOLD = new THREE.Color(2.0, 1.25, 0.3);   // the vision (showPlan): 
 const GHOST_SOFT = new THREE.Color(1.15, 0.95, 0.62);  // the chapter showcase: a paler gold, over the wide shot (the owner, 28.9)
 
 /* ───────────────────────── workers (instanced) ───────────────────────── */
-function workerGeos() {
-  const lathe = new THREE.LatheGeometry([[0.001, 1.02], [0.56, 1.05], [0.47, 1.5], [0.42, 1.78], [0.47, 2.3], [0.44, 2.66], [0.3, 2.9], [0.13, 3.0], [0.001, 3.02]].map(([a, b]) => new THREE.Vector2(a, b)), 9);
-  const body = mergeGeometries([
-    part(lathe, '#ffffff', { tint: 1 }),
-    part(new THREE.CylinderGeometry(0.455, 0.46, 0.16, 9).translate(0, 1.76, 0), '#6E5638', { tint: 0 }),
-    part(new THREE.CylinderGeometry(0.12, 0.14, 0.3, 7).translate(0, 3.02, 0), '#C99466', { tint: 0 }),
-    part(new THREE.SphereGeometry(0.29, 9, 7).translate(0, 3.3, 0.02), '#C99466', { tint: 0 }),
-    part(new THREE.SphereGeometry(0.31, 9, 5, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 0.85, 1).translate(0, 3.33, -0.01), '#E4DAC4', { tint: 0 }),
-    part(rod([0.44, 2.72, 0], [0.56, 2.15, 0.05], 0.12, 0.11), '#ffffff', { tint: 1 }),
-    part(rod([0.56, 2.15, 0.05], [0.6, 1.62, 0.16], 0.1, 0.09), '#C99466', { tint: 0 }),
-  ]);
-  // right arm (pivot at the shoulder, hanging along −y) with a stone-dresser's hammer pointing forward
-  const arm = mergeGeometries([
-    part(rod([0, 0, 0], [0, -0.58, 0.02], 0.12, 0.11), '#ffffff', { tint: 1 }),
-    part(rod([0, -0.58, 0.02], [0, -1.1, 0.1], 0.1, 0.09), '#C99466', { tint: 0 }),
-    part(rod([0, -1.12, 0.06], [0, -1.18, 0.8], 0.045), '#7A5A3A', { tint: 0 }),
-    part(boxAt(0.2, 0.2, 0.46, 0, -1.19, 0.86).rotateY(0), '#6A6560', { tint: 0 }),
-  ]);
-  // ── site13 ── (N76 c: "at the altar the crew swing dark-headed hammers"; the brief: "at the altar, by hands") the same arm with
-  // a bare hand: the carriers, the men at the machines, and every worker at the altar (whole stones, no iron: מדות ג, ד)
-  const arm2 = mergeGeometries([
-    part(rod([0, 0, 0], [0, -0.58, 0.02], 0.12, 0.11), '#ffffff', { tint: 1 }),
-    part(rod([0, -0.58, 0.02], [0, -1.1, 0.1], 0.1, 0.09), '#C99466', { tint: 0 }),
-    part(new THREE.SphereGeometry(0.11, 6, 5).translate(0, -1.14, 0.12), '#C99466', { tint: 0 }),
-  ]);
-  const leg = mergeGeometries([
-    part(rod([0, 0, 0], [0, -1.02, 0], 0.13, 0.11), '#C99466', { tint: 0 }),
-    part(boxAt(0.2, 0.1, 0.38, 0, -1.03, 0.07), '#4A3726', { tint: 0 }),
-  ]);
-  return { body, arm, arm2, leg };
-}
-function tintMaterial() {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
-  m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aTint;')
-      .replace('#include <color_vertex>', `vColor = vec4(1.0);
-      #ifdef USE_COLOR
-        vColor.rgb *= color;
-      #endif
-      #ifdef USE_INSTANCING_COLOR
-        vColor.rgb *= mix(vec3(1.0), instanceColor.rgb, aTint);
-      #endif`);
-  };
-  m.customProgramCacheKey = () => 'tint';
-  return m;
-}
+// ── m168o ── (workerGeos: the old cylinder worker, deleted)
 
 // ── hero (PEOPLE) ── the hero's model (buildHero)
 /* ───────────────────────── the hero (skinned, ONE draw call) ─────────────────────────
@@ -2691,15 +2646,18 @@ export function createStages(ctx) {
   }
 
   /* ── workers ── */
-  const WG = workerGeos(), wMat = tintMaterial();
+  // ── m168o ── (ירון 16.12: "הצוותים עדיין דמויות ישנות גלילים... להעיף לגמרי מהקוד"): the old instanced cylinder workers (body, arms,
+  // legs) are deleted. Each worker below is a Meshy figure (the nearest WCD_MAX, dmuyot/crowd-dmut.js) doing his role's act; the stone
+  // a carrier brings stays a stone on his shoulder.
   const NW = 72;   // ── site13 ── (was 44: + the men at the crews' machines, MK below)
-  const wBody = new THREE.InstancedMesh(WG.body, wMat, NW), wArm = new THREE.InstancedMesh(WG.arm, wMat, NW), wLeg = new THREE.InstancedMesh(WG.leg, wMat, NW * 2);
+  const WCD_MAX = 14, WCD = createCrowdDmut({ scene, max: WCD_MAX });
   const wStone = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, 0.55, 0.62), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9 }), NW);
-  const wArm2 = new THREE.InstancedMesh(WG.arm2, wMat, NW);   // ── site13 ── (bare hands: see workerGeos)
-  for (const m of [wBody, wArm, wLeg, wStone, wArm2]) { m.count = 0; m.frustumCulled = false; m.receiveShadow = true; scene.add(m); }
+  wStone.count = 0; wStone.frustumCulled = false; wStone.receiveShadow = true; scene.add(wStone);
+  const WIDS = ['banai-chason', 'uman-bniya', 'ole-regel-kehe', 'menahel-avoda', 'ole-regel-zaken'];
+  const WPX = [];   // the figures' people: { x, y, z, yaw, act } per worker
   const WPAL = ['#DCD0B6', '#C7B28C', '#A88F6A', '#8E7A5C', '#BBA78A', '#E6DECD', '#9C8C73', '#7F6B4F'].map((h) => new THREE.Color(h));
   const W = [];
-  for (let i = 0; i < NW; i++) { const c = WPAL[i % WPAL.length]; wBody.setColorAt(i, c); wArm.setColorAt(i, c); wArm2.setColorAt(i, c); W.push({ role: 'idle', st: null, x: 0, y: 0, z: 0, yaw: 0, ph: R() * 6.28, sp: 2.6 + R() * 0.9, ax: 0, az: 0, bx: 0, bz: 0, t: 0, dir: 1, wait: 0, carry: false, run: null, o: 0 }); }
+  for (let i = 0; i < NW; i++) { WPX.push({ alive: true, vis: 1, x: 0, y: 0, z: 0, yaw: 0, s: 1.1, wk: 0, variant: 'worker', dmutId: WIDS[i % WIDS.length], dmutAct: null, gateOff: false }); W.push({ role: 'idle', st: null, x: 0, y: 0, z: 0, yaw: 0, ph: R() * 6.28, sp: 2.6 + R() * 0.9, ax: 0, az: 0, bx: 0, bz: 0, t: 0, dir: 1, wait: 0, carry: false, run: null, o: 0 }); }
   let nWork = 0, workDirty = true;
   const H128W = { hide: null };   // ── h128 ── the figures gate: the stage's own workers out of an act's picture, fn(x, y, z) → hidden (h128/figgate.js) ── /h128 ──
   const H120W = { hide: null };   // ── h120 ── the stage's own workers kept out of an act's view cone: hide(x, y, z) → true (h120/world.js viewCone) ── /h120 ──
@@ -2765,8 +2723,6 @@ export function createStages(ctx) {
     // the kodesh moment: two men at the windlass on the roof
     if (bx.on) for (let k = 0; k < 2 && n < NW; k++) { const w = W[n++]; w.st = null; w.role = 'winch'; w.run = null; w.ph = k * 3.14; w.x = BXX + (k ? 4.5 : -4.5); w.z = BXZ - 1.5; w.yaw = 0; }
     nWork = n;
-    wBody.count = wArm.count = n; wLeg.count = n * 2;
-    wBody.instanceColor.needsUpdate = true; wArm.instanceColor.needsUpdate = true;
   }
   // ── site8 ── the Mount's gangs (DESIGN8B R5: "crews at the NEXT target, not only the current"): two men breaking the far side
   // of the builder's own rock, two at each of the three standing rocks nearest him, two carriers taking the rubble of each
@@ -2869,26 +2825,17 @@ export function createStages(ctx) {
       // ── /site20 ──
       we.set(lean, w.yaw, 0, 'YXZ'); wq.setFromEuler(we); wv.set(w.x + ox, w.y + bob, w.z + oz);   // ── site20 ── (+ox, +oz) ── /site20 ──
       const h120h = !!(H120W.hide && H120W.hide(w.x + ox, w.y, w.z + oz)) || !!(H120W.noScaff && w.run) || !!(H128W.hide && H128W.hide(w.x + ox, w.y, w.z + oz)) /* ── h128 ── ── /h128 ── */; if (h120h) wv.y -= 999;   // ── h120 ── a man in an act's view cone is not drawn ── /h120 ──
-      wmBody.compose(wv, wq, ONE); wBody.setMatrixAt(i, wmBody);
-      wmT.makeTranslation(-0.44, 2.72, 0); wmR.makeRotationX(arm); tmpM.multiplyMatrices(wmBody, wmT).multiply(wmR);
-      // ── site13 ── a hammer only for a mason or a digger away from the altar; bare hands for the rest (N76 c)
-      if ((w.role === 'mason' || w.role === 'dig') && !(st && FIELD.has(st.id))) { wArm.setMatrixAt(na, tmpM); wArm.setColorAt(na, WPAL[i % WPAL.length]); na++; }
-      else { wArm2.setMatrixAt(nb, tmpM); wArm2.setColorAt(nb, WPAL[i % WPAL.length]); nb++; }
-      we.set(0, w.yaw, 0); wq.setFromEuler(we); wv.set(w.x + ox, w.y + bob, w.z + oz); if (h120h) wv.y -= 999; tmpM2.compose(wv, wq, ONE);   // ── site20 ── (+ox, +oz) ── /site20 ──   // ── h120 ── (if h120h) ── /h120 ──
-      for (let s = 0; s < 2; s++) {
-        wmT.makeTranslation(s ? -0.2 : 0.2, 1.05, 0); wmR.makeRotationX(s ? -legA : legA);
-        tmpM.multiplyMatrices(tmpM2, wmT).multiply(wmR); wLeg.setMatrixAt(i * 2 + s, tmpM);
-      }
+      wmBody.compose(wv, wq, ONE);
+      { const P = WPX[i]; P.x = w.x + ox; P.y = w.y; P.z = w.z + oz; P.yaw = w.yaw; P.gateOff = h120h; P.wk = legA !== 0 || w.role === 'carry' && !(w.wait > 0) ? 1 : 0;
+        P.dmutAct = w.role === 'carry' ? (stone ? 'carry' : null) : w.role === 'mason' ? (st && FIELD.has(st.id) ? 'pickup' : 'hammer') : w.role === 'dig' ? 'hammer' : w.role === 'winch' ? 'pull' : w.role === 'tread' ? null : w.role.charCodeAt(0) === 109 && w.role.charCodeAt(1) === 107 ? 'pull' : null; }
       if (stone) {
         wmT.makeTranslation(-0.3, 3.16, 0.05); wmR.makeRotationZ(0.12);
         tmpM.multiplyMatrices(wmBody, wmT).multiply(wmR); wStone.setMatrixAt(ns, tmpM);
         wStone.setColorAt(ns, tmpC0.set(STONE[st.def.stone] || STONE.ash)); ns++;
       }
     }
-    wStone.count = ns;
-    wArm.count = na; wArm2.count = nb;   // ── site13 ──
-    for (const m of [wBody, wArm, wLeg, wStone, wArm2]) m.instanceMatrix.needsUpdate = true;
-    for (const m of [wArm, wArm2]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    wStone.count = ns; wStone.instanceMatrix.needsUpdate = true;
+    try { WCD.frame(WPX.slice(0, nWork), globalThis.__T && globalThis.__T.camera, dt); } catch (e) { /* */ }   // ── m168o ──
     if (wStone.instanceColor) wStone.instanceColor.needsUpdate = true;
   }
 

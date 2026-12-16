@@ -234,7 +234,7 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .rh.on{animation:gsrh .7s ease-out}
 @keyframes gsrh{0%{opacity:.35}100%{opacity:0}}
 #golshim-ui .skip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:16px;background:#0006;padding:6px 14px;border-radius:14px}
-#golshim-ui .end{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b2a3c99;pointer-events:auto}
+#golshim-ui .end{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,#123f58e6,#0b2a3cf5);pointer-events:auto;z-index:5}
 #golshim-ui .end.on{display:flex}
 #golshim-ui .card{background:linear-gradient(#fff8e6,#f0dfb8);color:#3b2a14;border-radius:22px;padding:16px 26px 18px;min-width:min(560px,86vw);box-shadow:0 10px 40px #0008;text-align:center}
 #golshim-ui .card h2{margin:0 0 4px;font-size:30px;font-weight:900}
@@ -249,6 +249,7 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .card .again{background:#2b8a3e;color:#fff;box-shadow:0 4px 0 #1b5e28;font-size:28px;padding:14px 44px}
 #golshim-ui .card .back{background:#0001;color:#3b2a14;font-size:18px}
 #golshim-ui .card .chal{font-size:17px;margin:0 0 8px;color:#5a3a10}#golshim-ui .card .chal b{color:#a3540c}
+#golshim-ui .card .tstd{position:absolute;left:10px;bottom:8px;font-size:12px;color:#9a8a70;text-align:left}#golshim-ui .card .tstd summary{cursor:pointer;list-style:none}#golshim-ui .card{position:relative}#golshim-ui .card .tstd[open]{position:static;text-align:center}
 #golshim-ui .card .tst{font-size:13px;color:#7a6a50;margin-top:4px}#golshim-ui .card .tst button{font-size:13px;padding:4px 10px;margin:2px;border-radius:10px;background:#0001;color:#3b2a14;font-weight:700}#golshim-ui .card .tst button.on{background:#2b8a3e;color:#fff}
 #golshim-ui .card .fine{font-size:12px;color:#7a6a50;margin-top:6px}
 @media (max-height:460px){#golshim-ui .card{padding:6px 18px 8px;max-height:98vh;overflow:auto}#golshim-ui .card .stars{display:none}#golshim-ui .card .chal{font-size:14px;margin:0 0 4px}#golshim-ui .card .imp{min-height:0;font-size:13px}#golshim-ui .card .fine{margin-top:2px}#golshim-ui .card h2{font-size:22px}#golshim-ui .card .stars{font-size:26px}#golshim-ui .card .big{font-size:32px}#golshim-ui .card .rows{margin:4px 0 6px;font-size:13px}#golshim-ui .card .rows b{font-size:18px}#golshim-ui .card .again{font-size:22px;padding:9px 36px}#golshim-ui .card .back{font-size:15px;padding:6px 18px}#golshim-ui .pop .t{font-size:32px}#golshim-ui .pop.perfect .t{font-size:40px}}
@@ -323,7 +324,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
   function newRound() {
     W = createWorld({ cargo: O.cargo, invertY: O.invertY, alt: O.alt, hints: !save.hintDone || (save.noEntryRounds || 0) >= 2 });
     bot = O.bot ? makeBot(O.bot, O.seed + runNo) : null;
-    runNo++; endShown = false; hintShownFor = -1; frames = []; endEl.classList.remove('on');
+    runNo++; endShown = false; hintShownFor = -1; frames = []; endEl.classList.remove('on'); $('.x').style.display = '';
     for (let i = 0; i < 3; i++) raft.getObjectByName('cargo').children[i].visible = i < W.cargo;
     cg.innerHTML = '<em></em>'.repeat(W.cargo);
     skipEl.style.display = ''; pop.className = 'pop';
@@ -362,7 +363,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
   }
 
   /* ───────── draw the world from the model ───────── */
-  const eul = new THREE.Euler(0, 0, 0, 'YXZ'); let fallSink = 0, heroAct = '';
+  const eul = new THREE.Euler(0, 0, 0, 'YXZ'); let fallSink = 0, heroAct = '', surge = 0;
   function draw(dt) {
     const nx = hudOf(W).next;
     sea.update(W, W.x, W.z, { hint: W.hints && nx ? nx.hint : 0, flash: W.hints && nx && nx.hint === 1 && nx.open });
@@ -371,8 +372,10 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     const hl = seaH(W, W.x - Math.cos(W.th) * 1.2, W.z + Math.sin(W.th) * 1.2), hr = seaH(W, W.x + Math.cos(W.th) * 1.2, W.z - Math.sin(W.th) * 1.2);
     const roll = Math.atan2(hl - hr, 2.4);
     fallSink += ((falling ? 1 : 0) - fallSink) * Math.min(1, dt * 6);
-    raft.position.set(W.x, W.y + 0.05 - fallSink * 0.6, W.z);
-    eul.set(-rad(W.pitch), W.th, roll + (falling ? Math.sin(W.t * 9) * 0.3 * fallSink : 0)); raft.quaternion.setFromEuler(eul);
+    // the catch's surge (rule 67 r2: a perfect one must be felt, not only read): the raftlet bounds up and its nose lifts, more for a perfect
+    surge = Math.max(0, surge - dt * 2.2); const lift = Math.sin(Math.min(1, 1 - surge) * Math.PI) * surge * 0.9;
+    raft.position.set(W.x, W.y + 0.05 - fallSink * 0.6 + lift, W.z);
+    eul.set(-rad(W.pitch) - lift * 0.25, W.th, roll + (falling ? Math.sin(W.t * 9) * 0.3 * fallSink : 0)); raft.quaternion.setFromEuler(eul);
     // the hero: rides; in the fall he is in the water up to the chest, then climbs back
     hero.root.visible = true; hero.root.position.y = 0.42 - fallSink * 1.6;
     const want = W.phase === 'end' ? 'cheer' : falling ? 'idle' : 'idle';
@@ -415,7 +418,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     for (const e of W.fx) {
       if (e.sfx) sound.play(e.sfx);
       if (e.haptic) buzz(e.haptic);
-      if (e.catch) { spray(W.x, W.y + 0.3, W.z, e.catch === 'perfect' ? 80 : 40, 7, 8); fov += e.catch === 'perfect' ? 9 : 5; if (e.catch === 'perfect') { doFlash(); } }   // (the surge: a kick of the view, rule 67 r1)
+      if (e.catch) { spray(W.x, W.y + 0.3, W.z, e.catch === 'perfect' ? 80 : 40, 7, 8); fov += e.catch === 'perfect' ? 11 : 4; surge = e.catch === 'perfect' ? 1 : 0.45; if (e.catch === 'perfect') { doFlash(); } }   // (the surge: a kick of the view, rule 67 r1)
       if (e.pop) {
         const text = e.pop === 'תפסת!' ? (e.grade === 'perfect' ? 'תפסת! מושלם!' : 'תפסת!') : e.pop === 'נחיתה' ? `נחיתה ${GRADE_HE[e.grade]}` : e.pop === 'שער' ? `שער ${GRADE_HE[e.grade]}` : e.pop;
         const tip = e.pop === 'הגל עבר' ? (W.fx.find((f) => f.tip != null) || {}).tip : e.pop === 'תפסת!' ? (W.fx.find((f) => f.catch) || {}).tip : null;
@@ -463,9 +466,9 @@ ${O.fps ? '<div class="fps"></div>' : ''}
 <div class="imp">${met ? 'האתגר הושלם! 🎉 ' : ''}${imp}</div>
 <div class="chal">האתגר לסיבוב הבא: <b>${ch.he}</b></div>
 <button class="again">עוד פעם 🌊</button><br><button class="back">חזרה</button>
-<div class="tst">לבדיקה: <button class="inv${O.invertY ? ' on' : ''}">אגודל שמאל הפוך</button> מטען: ${[0, 1, 2, 3].map((n) => `<button class="bul${O.cargo === n ? ' on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
-<div class="fine">ניסיון ${runs.length} · שיא ${Math.max(prevBest, S.score).toLocaleString('he-IL')} · ${fps} תמונות לשנייה${O.invertY ? ' · אגודל הפוך' : ''}${S.cargo ? ` · ${S.cargo} בולים` : ''}</div>`;
-    endEl.classList.add('on');
+<details class="tstd"><summary>בדיקות</summary><div class="tst"><button class="inv${O.invertY ? ' on' : ''}">אגודל שמאל הפוך</button> מטען: ${[0, 1, 2, 3].map((n) => `<button class="bul${O.cargo === n ? ' on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+<div class="fine">ניסיון ${runs.length} · שיא ${Math.max(prevBest, S.score).toLocaleString('he-IL')} · ${fps} תמונות לשנייה${O.invertY ? ' · אגודל הפוך' : ''}${S.cargo ? ` · ${S.cargo} בולים` : ''}</div></details>`;
+    endEl.classList.add('on'); $('.x').style.display = 'none';
     if (isBest || S.best40 >= 2) { doFlash(); sound.play('best'); }
     card.querySelector('.again').addEventListener('click', () => { sound.init(); newRound(); });
     // prototype tests 6 and 7 on the phone (an artifact link cannot carry &hafuch / &bulim): the next round takes them

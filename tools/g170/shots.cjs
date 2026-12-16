@@ -9,7 +9,7 @@ const [page0 = 'dist/golshim.html', out = '/tmp/g170', botK = 'normal', w = '800
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1 });
   const logs = []; p.on('console', (m) => logs.push(m.type() + ': ' + m.text())); p.on('pageerror', (e) => logs.push('ERR ' + e.message));
-  await p.goto('file://' + path.resolve(page0) + `#golshim=proto&bot=${botK}&fps${extra}`);
+  await p.goto('file://' + path.resolve(page0) + `#golshim=proto&bot=${botK}${process.env.NOFPS ? "" : "&fps"}${extra}`);
   await p.waitForFunction(() => globalThis.__G170 && globalThis.__G170.W, null, { timeout: 60000 });
   const shot = async (n) => { await p.screenshot({ path: `${out}/${n}.png` }); console.log('shot', n); };
   const got = {}; const t0 = Date.now();

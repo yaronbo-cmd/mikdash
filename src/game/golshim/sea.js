@@ -63,7 +63,7 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
             const under = W.z >= g.z0 && W.z <= g.z1, near = under && Math.abs(x - W.x) < 9;
             const pulse = flash ? (Math.sin(t * 16) > 0 ? 1 : 0.45) : under ? 1 : 0.8 + 0.2 * Math.sin(t * 8);
             tmp.lerp(streak ? FOAM : hint >= 2 ? GOLD2 : GOLD, (hint >= 2 ? 0.95 : 0.85) * pulse * life); gl = Math.max(gl, (under ? (near ? 1.5 : 1.0) : hint >= 2 ? 0.75 : 0.45) * pulse * life); if (near) tmp.lerp(GOLD2, 0.35);
-            if (z - g.z0 < 0.8 || g.z1 - z < 0.8) tmp.lerp(FOAM, 0.8 * life);   // its two edges in white foam
+            if (z - g.z0 < 1.3 || g.z1 - z < 1.3) { tmp.lerp(FOAM, 0.9 * life); gl = Math.max(gl, (under ? 1.2 : 0.6) * life); }   // wider, glowing white edges (rule 67 r3)   // its two edges in white foam
           }
           // a little life in the flat sea (colour only: the height stays the model's)
           const ripple = 0.5 + 0.5 * Math.sin(x * 0.37 + z * 0.21 + t * 1.3) * Math.sin(z * 0.53 - t * 0.9);

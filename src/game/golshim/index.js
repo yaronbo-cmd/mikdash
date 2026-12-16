@@ -211,9 +211,10 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .cg em{width:22px;height:14px;border-radius:4px;background:#7a4a24;border:1px solid #d9b37a}
 #golshim-ui .pop{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);opacity:0;text-align:center;font-weight:900;text-shadow:0 3px 10px #000a;transition:transform .18s ease-out,opacity .18s;pointer-events:none;white-space:nowrap}
 #golshim-ui .pop.on{transform:translate(-50%,-50%) scale(1);opacity:1}
-#golshim-ui .pop .t{font-size:40px}
+#golshim-ui .pop .t{font-size:40px;-webkit-text-stroke:1.5px #3a2400;paint-order:stroke fill;text-shadow:0 0 3px #000,0 3px 10px #000c}
+#golshim-ui .pop .p{-webkit-text-stroke:1px #3a2400;paint-order:stroke fill}
 #golshim-ui .pop .p{font-size:26px;color:#ffe08a}
-#golshim-ui .pop.perfect .t{color:#ffe08a;font-size:52px}
+#golshim-ui .pop.perfect .t{color:#ffd24a;font-size:52px;-webkit-text-stroke:2px #4a2c00}
 #golshim-ui .pop.excellent .t{color:#c9f2ff}
 #golshim-ui .pop.fall .t,#golshim-ui .pop.belly .t{color:#ffd0c0}
 #golshim-ui .gr{display:flex;gap:8px;justify-content:center;margin-top:6px;font-size:16px}
@@ -424,7 +425,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
         const tip = e.pop === 'הגל עבר' ? (W.fx.find((f) => f.tip != null) || {}).tip : e.pop === 'תפסת!' ? (W.fx.find((f) => f.catch) || {}).tip : null;
         showPop(text, e.pts, e.kind || e.grade, tip);
       }
-      if (e.land) { spray(W.x, W.y + 0.2, W.z, e.land === 'perfect' ? 70 : 35, 7, e.land === 'perfect' ? 8 : 5); if (e.land === 'perfect' && e.high) doFlash(); }
+      if (e.land) { const pf = e.land === 'perfect'; spray(W.x, W.y + 0.2, W.z, pf ? 110 : 35, pf ? 10 : 7, pf ? 9 : 5); if (pf && e.high) { doFlash(); fov += 8; surge = 0.8; } }   // rule 67 r3 (Gemini): a clean landing must feel clearly better than a plain one
       if (e.fall) spray(W.x, W.y + 0.4, W.z, 90, 9, 9);
       if (e.hint === 'jump') rh.classList.remove('on'), void rh.offsetWidth, rh.classList.add('on');
       if (e.end) endAt = performance.now() + 1500;
@@ -458,7 +459,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     // one challenge for the next round, chosen by what this round lacked (rule 67 r1: both tools); a met challenge is cheered
     const ch = challengeOf(W, S), met = save.challenge && challengeMet(save.challenge, W, S);
     save.challenge = ch.id; putSave(save);
-    const imp = first != null && runs.length > 1 ? (S.score > first ? `שיפור מהניסיון הראשון: +${(S.score - first).toLocaleString('he-IL')}` : '') : '';
+    const imp = first != null && runs.length > 1 ? (S.score > first ? `שיפור מהניסיון הראשון: +${(S.score - first).toLocaleString('he-IL')}` : '') : runs.length <= 1 ? 'זה הניסיון הראשון שלכם: בסיבוב הבא נראה כמה השתפרתם' : '';
     card.innerHTML = `<h2>${isBest ? 'שיא חדש! ' : ''}הגעת לחוף יפו!</h2>
 <div class="stars">★<s>★★</s></div>
 <div class="big">${S.score.toLocaleString('he-IL')}</div>

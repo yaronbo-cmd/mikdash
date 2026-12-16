@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { seaH, goldOf } from './model.js';
 const waveLife = (w, t) => Math.min(1, Math.max(0, t - w.born)) * (w.dieAt != null ? Math.max(0, 1 - (t - w.dieAt)) : 1);
 
-const DEEP = new THREE.Color('#174f73'), MID = new THREE.Color('#2a7aa3'), LIT = new THREE.Color('#57c0cf'), FOAM = new THREE.Color('#f7fdff'), GOLD = new THREE.Color('#ffb21a'), GOLD2 = new THREE.Color('#fff09a'), SAND = new THREE.Color('#d9c08b'), WALL = new THREE.Color('#0c3550');
+const DEEP = new THREE.Color('#174f73'), MID = new THREE.Color('#2a7aa3'), LIT = new THREE.Color('#57c0cf'), FOAM = new THREE.Color('#f7fdff'), GOLD = new THREE.Color('#ffb21a'), GOLD2 = new THREE.Color('#fff09a'), SAND = new THREE.Color('#d9c08b'), WALL = new THREE.Color('#0c3550'), EDGE = new THREE.Color('#d0601a');
 
 export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } = {}) {
   const N = nx * nz, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), glow = new Float32Array(N), idx = [];
@@ -59,15 +59,17 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
           for (const w of W.waves) { const u = z - w.zc; if (u < -1 && u > -2.2 * w.Lb && Math.sin(u * 0.9 / str + Math.sin(x * 0.11) * 2) > 0.93) tmp.lerp(FOAM, 0.4 * waveLife(w, t) * Math.min(1, w.A / 4)); }   // the back, toward the camera, lighter and greener
           // the gold strip (§10.1): bright foam on the very face range that can still be entered
           // (a shimmering strip of gold foam with white streaks across it — it must never read as sand)
+          let inGold = false;
           for (const g of gold) if (z >= g.z0 && z <= g.z1) {
+            inGold = true;
             const life = Math.min(1, g.w.A * 0.45), streak = Math.sin(x * 0.9 + t * 3) * Math.sin((z - g.w.zc) * 1.7) > 0.55;
             // brighter while it is under the raftlet (the moment to pull); the hint's second wave makes it blink
             const under = W.z >= g.z0 && W.z <= g.z1, near = under && Math.abs(x - W.x) < 9;
             const pulse = flash ? (Math.sin(t * 16) > 0 ? 1 : 0.45) : under ? 1 : 0.8 + 0.2 * Math.sin(t * 8);
             tmp.lerp(streak ? FOAM : hint >= 2 ? GOLD2 : GOLD, (hint >= 2 ? 0.95 : 0.85) * pulse * life); gl = Math.max(gl, (under ? (near ? 1.5 : 1.0) : hint >= 2 ? 0.75 : 0.45) * pulse * life); if (near) tmp.lerp(GOLD2, 0.35);
-            if (z - g.z0 < 1.3 || g.z1 - z < 1.3) { tmp.lerp(FOAM, 0.9 * life); gl = Math.max(gl, (under ? 1.2 : 0.6) * life); }   // wider, glowing white edges (rule 67 r3)   // its two edges in white foam
+            if (z - g.z0 < 0.7 || g.z1 - z < 0.7) { tmp.lerp(EDGE, 0.85 * life); gl = Math.max(gl, 0.5 * life); } else if (z - g.z0 < 1.6 || g.z1 - z < 1.6) { tmp.lerp(FOAM, 0.85 * life); gl = Math.max(gl, (under ? 1.2 : 0.6) * life); }   // a deep-orange rim, then white (rule 67 speed r1: contrast)
           }
-          if (kStr > 0 && Math.sin(x * 0.9 + rz) > 0.86 && Math.sin(sz + x * 0.17) > 0.35) tmp.lerp(FOAM, 0.28 * kStr);
+          if (kStr > 0 && !inGold && Math.sin(x * 0.9 + rz) > 0.86 && Math.sin(sz + x * 0.17) > 0.35) tmp.lerp(FOAM, 0.28 * kStr);
           // a little life in the flat sea (colour only: the height stays the model's)
           const ripple = 0.5 + 0.5 * Math.sin(x * 0.37 + z * 0.21 + t * 1.3) * Math.sin(z * 0.53 - t * 0.9);
           tmp.lerp(DEEP, 0.12 * ripple);

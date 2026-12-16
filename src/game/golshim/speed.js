@@ -72,9 +72,10 @@ export function createSpeed({ scene, ui, bigRaft, figure, sound, spray, shoreZ, 
     const wing = (sx) => { const w = new THREE.Mesh(sx < 0 ? WG.l : WG.r, M.gull); g.add(w); return w; };
     const wl = wing(-1), wr = wing(1);
     root.add(g);
-    gulls.push({ g, wl, wr, x: 0, y: 7, z: 0, ph: Math.random() * 6, rel: 1, set: false });
+    gulls.push({ g, wl, wr, i, x: 0, y: 7, z: 0, ph: Math.random() * 6, rel: 1, set: false, out: false });
   }
-  function placeGull(gl, z) { gl.z = z; gl.x = laneX + (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 8); gl.y = 6 + Math.random() * 3; gl.set = true; gl.rel = 1; }
+  function placeGull(gl, z) { gl.z = z; gl.x = laneX + (Math.random() < 0.5 ? -1 : 1) * (gl.i < 2 ? 6 + Math.random() * 4 : 20 + Math.random() * 8);   // rule 67 r1 (ChatGPT): two near, the rest at the edges
+  gl.y = 6 + Math.random() * 3; gl.set = true; gl.rel = 1; }
 
   /* ── far: fishing boats at anchor and Jaffa's rocks (outside the course) ── */
   // static: merged into one mesh per material (4 draw calls in all)
@@ -133,7 +134,7 @@ export function createSpeed({ scene, ui, bigRaft, figure, sound, spray, shoreZ, 
     kick = Math.max(0, kick - dt * 2);
 
     // near: the floats — on the water, in a grid fixed in the world (they stay; the raftlet passes them)
-    const nPer = tier >= 2 ? 10 : 20, back = tier >= 2 ? 16 : 40;
+    const nPer = tier >= 2 ? 12 : 20, back = tier >= 2 ? 16 : 40;
     const base = Math.floor((W.z - back) / GAP) * GAP;
     let n = 0;
     for (const side of [-1, 1]) {
@@ -150,15 +151,17 @@ export function createSpeed({ scene, ui, bigRaft, figure, sound, spray, shoreZ, 
       }
     }
     if (DBG().includes('nofl')) n = 0;
-    floats.count = ropes.count = n; floats.instanceMatrix.needsUpdate = ropes.instanceMatrix.needsUpdate = true;
+    floats.count = n; ropes.count = 0;   // rule 67 r1 (Gemini): no rope line — it crossed the view to the wave; the floats alone are the dashed line floats.instanceMatrix.needsUpdate = ropes.instanceMatrix.needsUpdate = true;
 
     // middle: the convoy, slower than the raftlet once it rides; passing one is felt (spray at its side, a whoosh, a wave)
     const nConv = DBG().includes('noconv') ? 0 : tier >= 2 ? 2 : 4;
     convoy.forEach((c, i) => {
-      const on = i < nConv && W.phase !== 'end';
-      c.g.visible = on; if (!on) return;
+      if (W.phase === 'end') { c.g.visible = false; return; }
       if (W.phase === 'play') c.z += VR * dt;
-      if (c.z < W.z - 45) placeConvoy(c, W.z + 150 + Math.random() * 60);
+      // an extra raft leaves (lower tier) only when it is behind and out of sight; it comes back far ahead in the haze
+      if (c.z < W.z - 45) { c.out = i >= nConv; placeConvoy(c, W.z + 150 + Math.random() * 60); }
+      if (c.out == null) c.out = i >= nConv;
+      c.g.visible = !c.out; if (c.out) return;
       if (c.z > W.C.shoreZ - 60) { c.g.visible = false; return; }   // none into the harbour mouth
       // the convoy keeps its distance: a raft never comes within 21 amot (outside the float line) of the raftlet's side (it would hide the gold strip)
       { const dx = c.x - W.x, need = 21; if (Math.abs(dx) < need && Math.abs(c.z - W.z) < 40) c.x += Math.sign(dx || c.side) * Math.min(need - Math.abs(dx), mps(3) * dt * 2); }
@@ -180,11 +183,12 @@ export function createSpeed({ scene, ui, bigRaft, figure, sound, spray, shoreZ, 
     // gulls: alongside at 9 m/s; they drop behind when the raftlet is faster
     const gOn = tier === 0 && W.phase !== 'end' && !DBG().includes('nogull');
     gulls.forEach((gl, i) => {
-      gl.g.visible = gOn; if (!gOn) return;
+      if (W.phase === 'end') { gl.g.visible = false; return; }
       gl.z += VG * dt;
       const rel = gl.z - W.z;
-      if (rel < -55) placeGull(gl, W.z + 60 + Math.random() * 30);
-      else if (rel > 95) placeGull(gl, W.z - 25 - Math.random() * 10);
+      // a gull is taken away (lower tier) or brought back only where it would be placed anew, out of sight: no popping (ChatGPT r1)
+      if (rel < -55 || rel > 95) { gl.out = !gOn; if (rel < -55) placeGull(gl, W.z + 60 + Math.random() * 30); else placeGull(gl, W.z - 25 - Math.random() * 10); }
+      gl.g.visible = !gl.out; if (gl.out) return;
       if (gl.rel > 0 && rel <= 0 && Math.random() < 0.5 && W.phase === 'play') sound.play('gull');
       gl.rel = gl.z - W.z;
       gl.ph += dt * 7;

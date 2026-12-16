@@ -129,6 +129,7 @@ function makeBook() {
   stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
   stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
   stages.camp = camp();   // ── m149 ── (build 149: "מחנה הבונים", spec docs/specs/machane-habonim-he.md §5 — BOOK.camp at כב־צ9) ── /m149 ──
+  stages.sod = sod(stages.s04, stages.s05);   // ── s173 ── (build 173: סוד גניזת הארון, docs/specs/sod-haaron-he.md v1.3.1 §3) ── /s173 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
   return deepFreeze({
@@ -2549,5 +2550,62 @@ function camp() {
   return { ...C, entries: E };
 }
 // ── /m149 ──
+
+// ── s173 ── build 173: "סוד גניזת הארון" (docs/specs/sod-haaron-he.md v1.3.1 §3; approved by ירון 16.12.2026). Rule 65: every new place
+// here before any code. The seven gates of the 13 lights are READ from stage 04's entries and Nikanor from s04 (never retyped). Checked
+// against the built world by tools/s173/gate.mjs (the pre-code gate of §3.3; its report in docs/makel/bniya-173-he.md). Units: amot,
+// x east, z south, y up; the Mount's floor y 0, the women's court's (and the wood chamber's) floor y 6 (BOOK.s05.court.floor).
+function sod(s04, s05) {
+  const G = (id) => { const e = s04.entries.find((q) => q.id === id); return { x: e.x, z: e.z }; };
+  const wood = s05.chambers.find((c) => c.id === 'wood');
+  const C = {
+    src: 'משנה שקלים ו, א–ג; יומא נג, ב–נד, א; מידות ב, ה (המקומות בתוך הלשכה ומסלול הקו: המחשה)',
+    floor: s05.court.floor,
+    chamber: { x0: wood.x0, x1: wood.x1, z0: wood.z0, z1: wood.z1, door: wood.door, doorZ: wood.doorZ },
+    // part 1–3: the odd slab (2×2, the far NW corner of the chamber), the stand by the door (radius 2.5), the candle (night level)
+    slab: { x: 107, z: -63.5, size: 2, bright: 0.06, seamShift: 0.125 },   // (3 fingers = 3/24 amah)
+    stand: { x: 121, z: -33, r: 2.5 },
+    candle: { x: 124, z: -31 },
+    // the 13 lights, in the Mishnah's order (Shekalim 6:3): south W→E, north W→E, east, west; 30 amot over the floor; no names shown
+    lightY: 30,
+    lights: [
+      { id: 'gate:delek', ...G('gate:delek'), side: 'S' }, { id: 'gate:bechorot', ...G('gate:bechorot'), side: 'S' },
+      { id: 'sod:light7', x: -78, z: 78, side: 'S' }, { id: 'gate:mayim', ...G('gate:mayim'), side: 'S' },
+      { id: 'gate:moked', ...G('gate:moked'), side: 'N' }, { id: 'sod:light8', x: -128, z: -78, side: 'N' },
+      { id: 'gate:korban', ...G('gate:korban'), side: 'N' }, { id: 'gate:nitzotz', ...G('gate:nitzotz'), side: 'N' },
+      { id: 'sod:light9', x: 3, z: -9, side: 'E' }, { id: 'nikanor', x: 3, z: 0, side: 'E' }, { id: 'sod:light10', x: 3, z: 9, side: 'E' },
+      { id: 'sod:light11', x: -190, z: -25, side: 'W' }, { id: 'sod:light12', x: -190, z: 25, side: 'W' },
+    ],
+    // part 4: the gold line's route (lineSeg 1 … 9), only where a child can walk: out east, round the soreg from the north, west
+    line: [
+      { id: 'sod:line0', x: 121, z: -28 }, { id: 'sod:line1', x: 144, z: 0 }, { id: 'sod:line2', x: 165, z: 0 },
+      { id: 'sod:jump1', x: 176, z: -104 }, { id: 'sod:line4', x: -100, z: -97 }, { id: 'sod:line5', x: -217, z: -97 },
+      { id: 'sod:jump2', x: -262, z: -40 }, { id: 'sod:mouth', x: -283, z: -20 }, { id: 'gate:west', x: -300, z: -20 },
+    ],
+    // the two perspective jumps: eye = the stand at the camera's height, two anchors [x, y over the stand's floor, z] (§9)
+    jumps: {
+      1: { stand: { x: 176, z: -104, r: 2.5 }, near: [168, 0, -100], far: [130, 12, -73.5], floorX: [160, 172], wallY: [2, 38], wallZ: -73.5, pts: 10 },
+      2: { stand: { x: -262, z: -40, r: 2.5 }, near: [-270, 0, -32.4], far: [-288, -1.5, -18], floorX: [-272, -268], pts: 20 },
+    },
+    // the passage down to the west gate (architectural illustration): 12 steps west from the mouth, rise 0.5, tread 1.25, a 2-amah
+    // landing; width 4 round z −20 (walls z −22, −18), arch 8 over the sill (y −6); open to the sky its first 5 amot; a parapet
+    // (height 1, thick 0.5) round the mouth on three sides
+    pass: { x0: -300, x1: -283, zc: -20, w: 4, steps: 12, rise: 0.5, tread: 1.25, landing: 2, sill: -6, arch: 8, open: 5,
+      wallN: -22, wallS: -18, parapet: { h: 1, t: 0.5, N: -22.5, S: -17.5, E: -282.5 } },
+  };
+  const E = [];
+  const e = (id, kind, x, z, label, src = ILL, more) => E.push(ent(id, kind, x, z, label, src, more));
+  e('sod:slab', 'slab', C.slab.x, C.slab.z, 'המרצפת המשונה מחברותיה (2×2), בפינה הצפונית מערבית של לשכת העצים', 'שקלים ו, ב; המיקום בלשכה: המחשה', { y: C.floor });
+  e('sod:stand', 'stand', C.stand.x, C.stand.z, 'נקודת העמידה ליד הדלת (רדיוס 2.5); מכאן מביטים אל המרצפת', ILL, { y: C.floor });
+  e('sod:candle', 'candle', C.candle.x, C.candle.z, 'הנר שליד הדלת (כניסה ל"המתליע בלילה")', ILL, { y: C.floor });
+  for (const L of C.lights) if (/^sod:/.test(L.id)) e(L.id, 'light', L.x, L.z, 'נקודת אור סמלית (צד ' + { S: 'דרום', N: 'צפון', E: 'מזרח', W: 'מערב' }[L.side] + '), 30 אמות מעל הרצפה', 'שקלים ו, ג; המיקום: המחשה', { y: C.lightY });
+  const LBL = ['מחוץ לדלת הלשכה, בעזרת הנשים', 'השער המזרחי של עזרת הנשים', 'פתח הסורג במזרח', 'נקודת העמידה של קפיצה 1', 'אמצע הצד הצפוני, מחוץ לסורג', 'הפינה הצפונית מערבית שמחוץ לסורג', 'נקודת העמידה של קפיצה 2', 'פי המעבר ברצפת ההר', '"השער המערבי", בכותל המערבי של ההר'];
+  C.line.forEach((p, i) => e(p.id, i === 8 ? 'gate' : 'line', p.x, p.z, `קו הזהב ${i + 1}: ${LBL[i]}`));
+  e('sod:passWallS', 'wall', -291.5, C.pass.wallS, 'הקיר הפנימי הדרומי של המעבר (z −18)');
+  e('sod:passWallN', 'wall', -291.5, C.pass.wallN, 'הקיר הפנימי הצפוני של המעבר (z −22)');
+  e('sod:parapetN', 'wall', -285, C.pass.parapet.N, 'הצלע הצפונית של המעקה סביב פי המעבר (גובה 1)');
+  return { ...C, entries: E };
+}
+// ── /s173 ──
 
 export const BOOK = makeBook();

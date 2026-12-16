@@ -76,7 +76,7 @@
 | mikdash-21b-ben-yona.glb | בן יונה (הוחלף) | כלי | 7.9MB |
 | mikdash-22-shor-masa.glb | שור משא (הוחלף) | כלי | 8.9MB |
 | mikdash-08-kohen-gadol-lavan-v3.glb | כהן גדול (בגדי לבן), 3 תנועות חדשות (הוחלף ב-v3b, נשמר כגיבוי) | 11 תנועות | 12.2MB |
-| mikdash-08-kohen-gadol-lavan-v3b.glb | כהן גדול (בגדי לבן), 12 תנועות כולל Idle; מחליף את v3 | 12 תנועות | 12.5MB |
+| mikdash-08-kohen-gadol-lavan-v3b.glb | כהן גדול (בגדי לבן), 12 תנועות כולל Idle; מחליף את v3 (הוחלף ב-v4, 16.12) | 12 תנועות | 12.5MB |
 | mikdash-01-naar-avoda-v3.glb | נער בבגדי עבודה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.9MB |
 | mikdash-02-naara-avoda-v3.glb | נערה בבגדי עבודה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 10.6MB |
 | mikdash-03-naar-kehuna-v3.glb | נער בבגדי כהונה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 15.7MB |
@@ -85,14 +85,14 @@
 | mikdash-06-naar-zakan-kehuna-v3.glb | נער עם זקן, בגדי כהונה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.5MB |
 | mikdash-07-kohen-gadol-zahav-v3.glb | כהן גדול (בגדי זהב), 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 16.7MB |
 | mikdash-09-kohen-memune-v3.glb | כהן ממונה, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.5MB |
-| mikdash-10-kohen-shura-v3.glb | כהן מן השורה, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 15.4MB |
+| mikdash-10-kohen-shura-v3.glb | כהן מן השורה, 12 תנועות (גרסה סופית) (הוחלף ב-v4, 16.12) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 15.4MB |
 | mikdash-11-levi-meshorer-v3.glb | לוי משורר, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.5MB |
 | mikdash-12-levi-shoer-v3.glb | לוי שוער, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 12.3MB |
 | mikdash-13-uman-bniya-v3.glb | אומן בנייה, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.4MB |
 | mikdash-14-menahel-avoda-v3.glb | מנהל עבודה, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 14.1MB |
 | mikdash-15-socher-v3.glb | סוחר, 12 תנועות (גרסה סופית) (הוחלף) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.6MB |
-| mikdash-16-ole-regel-v3.glb | עולה רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.2MB |
-| mikdash-17-olat-regel-v3.glb | עולת רגל, 12 תנועות (גרסה סופית) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 11.9MB |
+| mikdash-16-ole-regel-v3.glb | עולה רגל, 12 תנועות (גרסה סופית) (הוחלף ב-v4, 16.12) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 13.2MB |
+| mikdash-17-olat-regel-v3.glb | עולת רגל, 12 תנועות (גרסה סופית) (הוחלף ב-v4, 16.12) | Running, Walking, Back_Carry_Shoulder, Walk_Up_Stairs, Heavy_Hammer_Swing, Bend_Over_Pick_Up, Push_and_Walk_Forward, Victory_Cheer, Rope_Pull_Lean_Back, Kneel_Both_Knees, Full_Prostration, Idle | 11.9MB |
 | mikdash-20-sair.glb | שעיר (הוחלף) | כלי | 8.7MB |
 | mikdash-21-tor-v2.glb | תור (יונה), מחליף את 21-tor השגוי | כלי | 8.2MB |
 | mikdash-58-chatzotzra.glb | חצוצרה (הוחלף ב-v3) | כלי | 25.3MB |
@@ -195,3 +195,10 @@
 | mikdash-40-et-v4.glb | את, ריאליסטי 30K, טקסטורה 2048 | כלי | 10.8MB |
 | mikdash-41-megila-v4.glb | מגילה, ריאליסטי 30K, טקסטורה 2048 | כלי | 13.0MB |
 | mikdash-93-oniyat-nikanor-v1.glb | אוניית ניקנור, ספינת סוחר רומית (שלב 06, חדש) | כלי | 17.7MB |
+| mikdash-08-kohen-gadol-lavan-v4.glb | כהן גדול (בגדי לבן), ריאליסטי-חמוד 30K | 12 תנועות | 17.4MB |
+| mikdash-10-kohen-shura-v4.glb | כהן מן השורה, ריאליסטי-חמוד 30K | 12 תנועות | 16.8MB |
+| mikdash-16-ole-regel-v4.glb | עולה רגל, ריאליסטי-חמוד 30K | 12 תנועות | 18.9MB |
+| mikdash-17-olat-regel-v4.glb | עולת רגל, ריאליסטי-חמוד 30K | 12 תנועות | 19.2MB |
+| mikdash-94-delet-nikanor-v1.glb | דלת ניקנור, כנף נחושת אחת (חדש) | כלי | 15.3MB |
+| mikdash-95-etz-teena-v1.glb | עץ תאנה, 100K (חדש) | כלי | 30.7MB |
+| mikdash-96-etz-rimon-v1.glb | עץ רימון, כ-91K (חדש) | כלי | 22.8MB |

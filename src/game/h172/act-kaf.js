@@ -34,6 +34,7 @@ export const KAF_ACT = (() => {
       const wob = D.phase === 'take' ? Math.sin(Date.now() / 90) * 5 * (1 - up) : 0;   // (the bazach settles into the kaf as it rises)
       A.disc(x + wob, y - 6 - up * 40, 24, '#F0E6C8', '#C9A23A', 2);             // the bazach, heaped
       A.disc(x + wob, y - 14 - up * 40, 12, '#E8DCC0');
+      if (D.phase !== 'take') { const g = A.g; g.save(); g.beginPath(); g.arc(x, y - 40, 54, 0, Math.PI * 2); g.lineWidth = 7; g.strokeStyle = '#9FE08A'; g.stroke(); g.restore(); }   // (rule 67 r2: the ring full and green once lifted)
       if (D.flash > 0) { const g = A.g; g.save(); g.globalAlpha = D.flash / 0.45; g.beginPath(); g.arc(x, y - 40, 90, 0, Math.PI * 2); g.fillStyle = '#FFFBE0'; g.fill(); g.restore(); }   // (a soft flash as it is lifted)
       if (D.phase === 'take') { A.text('✋', x + 36, y + 30, { px: 34, stroke: false }); const g = A.g; g.save(); g.beginPath(); g.arc(x, y - up * 40, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * up); g.lineWidth = 6; g.strokeStyle = '#FFF6A0'; g.stroke(); g.restore(); }
     },

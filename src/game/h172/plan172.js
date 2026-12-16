@@ -5,7 +5,7 @@
  *  · pick(): picking a side's work at the fork resolves the fork (tzmatim.resolveFork) before the work begins.
  *  · 'kaf' (fork 2's side A): a short take-in-hand of the kaf and the bazach (Tamid 5:4); not a station with stars — when done it
  *    leaves the shift's list, so the shift's stars and its summary are the stations' only (no side gives more: spec §1.1א). */
-import { FORKS, KAF, forkNow, forkFirsts, sideOf, resolveFork, diaryMark, isMemune } from './tzmatim.js';
+import { FORKS, KAF, forkNow, forkFirsts, sideOf, resolveFork, diaryMark, isMemune, roleSide } from './tzmatim.js';
 
 const ORDER = ['siyur', 'payis', 'kiyor', 'deshen', 'tapuach', 'maaracha', 'maaracha2', 'barkai', 'chavitin', 'shaar', 'dam', 'zahav', 'nerot', 'nituach', 'evarim', 'gazit', 'kaf', 'machta', 'tzvira', 'haktara', 'magrefa', 'haalaa', 'birkat', 'nisuch', 'menorah'];
 const ordOf = (k) => { const i = ORDER.indexOf(k); return i < 0 ? 99 : i; };
@@ -64,6 +64,13 @@ export function wrapModel172(M, openAt) {
     const s = st.shift; if (!s) return [];
     const at = ordOf('kaf');
     return s.helper.filter((h) => ordOf(h) < at && !s.helped.includes(h));
+  };
+  /** rule 67 r2: the top pill's count leaves the kaf out (a moment, not a work: it left the list when done, the count jumped 5 → 4) */
+  //  and at an open fork it already counts the role's own side (as if taken), so the count does not jump when that side is taken
+  M.count = () => {
+    let s = st.shift; if (!s) return [0, 0];
+    const f = fork(); if (f) { try { const c = JSON.parse(JSON.stringify(s)); resolveFork(c, f, roleSide(s, f) || 'A'); s = c; } catch (e) { /* */ } }
+    return [s.i, s.seq.filter((k) => k !== 'kaf').length];
   };
   /** the diary for the summary and the roles board */
   M.diary = () => FORKS.map((f) => ({ id: f.id, name: f.name, nameA: f.nameA, nameB: f.nameB, open: (st.rank | 0) >= f.rank, d: (st.yoman && st.yoman[f.id]) || { A: 0, B: 0 } }));

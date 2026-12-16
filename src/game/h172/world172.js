@@ -120,7 +120,7 @@ export function took172(X, fid, side, memune) {
   k.name = 'h172-shadow';
   const y0 = gy(X, S.from.x, S.from.z, P[other].y);
   k.position.set(S.from.x, y0, S.from.z);
-  W172.shadow = { k, S, fid, side: other, t: 0, dur: 14, y: P[other].y, beat: 0, lean: 0 };
+  W172.shadow = { k, S, fid, side: other, t: -1.3, dur: 14, y: P[other].y, beat: 0, lean: 1 };   // (rule 67 r2: a first whole work cycle in the wide picture — he bends, takes up his vessel and rises — then walks)
   W172.key = '';
 }
 function shadowFrame(dt, X) {
@@ -131,9 +131,10 @@ function shadowFrame(dt, X) {
     if (L.t > 3.5) g.remove(c);
   }
   const Wt = W172.wait;   // (the memune's other side: its kohen goes on preparing until the child comes to that work)
-  if (Wt) { Wt.k.position.y = gy(X, Wt.k.position.x, Wt.k.position.z, Wt.P.y) + 0.04 * Math.abs(Math.sin(W172.t * 3)); Wt.k.rotation.z = -0.3 * Math.max(0, Math.sin(W172.t * 1.7)); /* (rule 67 r1: he checks and arranges the vessel, bending to it again and again) */ let h = null; try { h = X.heroAt(); } catch (e) { h = null; } if (h && Math.hypot(h.x - Wt.P.x, h.z - Wt.P.z) < 5 && X.M && X.M.nowK && X.M.nowK() === Wt.key) { Wt.k.name = 'h172-leave'; Wt.k.userData.leave = { t: 0, dx: 0.9, dz: -1.4 }; W172.wait = null; } }
+  if (Wt) { Wt.k.position.y = gy(X, Wt.k.position.x, Wt.k.position.z, Wt.P.y) + 0.04 * Math.abs(Math.sin(W172.t * 3)); { const ph = W172.t % 3.2; Wt.k.rotation.z = ph < 1.2 ? -0.3 * Math.sin(Math.PI * ph / 1.2) : 0; }   /* rule 67 r2: a slow bend (1.2 s), then a 2 s pause */ /* (rule 67 r1: he checks and arranges the vessel, bending to it again and again) */ let h = null; try { h = X.heroAt(); } catch (e) { h = null; } if (h && Math.hypot(h.x - Wt.P.x, h.z - Wt.P.z) < 5 && X.M && X.M.nowK && X.M.nowK() === Wt.key) { Wt.k.name = 'h172-leave'; Wt.k.userData.leave = { t: 0, dx: 0.9, dz: -1.4 }; W172.wait = null; } }
   const H = W172.shadow; if (!H) return;
-  H.t += dt; const u = Math.min(1, H.t / H.dur), k = H.k, S = H.S;
+  H.t += dt; if (H.t < 0) { H.lean = Math.max(0, H.lean - dt / 1.3); H.k.rotation.z = -0.5 * Math.sin(Math.PI * H.lean); return; }
+  const u = Math.min(1, H.t / H.dur), k = H.k, S = H.S;
   const x = S.from.x + (S.to.x - S.from.x) * Math.min(1, u * 1.6), z = S.from.z + (S.to.z - S.from.z) * Math.min(1, u * 1.6);
   k.position.set(x, gy(X, x, z, H.y) + (u * 1.6 < 1 ? 0.05 * Math.abs(Math.sin(H.t * 9)) : 0), z);
   k.rotation.y = Math.atan2(S.to.x - S.from.x, S.to.z - S.from.z) - Math.PI / 2;

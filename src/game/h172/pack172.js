@@ -96,7 +96,7 @@ export function wrapPack172(P, env = {}) {
       const did = s && s.diary ? FORKS.filter((f) => s.diary[f.id]) : [];
       if (did.length) {
         X.line('📖 יומן המשמרת · ' + did.map((f) => diaryLine(M.st, f, s)).join('  ·  '), 0);
-        await beat(X, 4200);
+        await beat(X, 5500);   /* rule 67 r2: 4.2 → 5.5 s */
         X.line('');
       }
       try { clear172(); } catch (e) { /* */ }

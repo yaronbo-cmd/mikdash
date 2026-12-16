@@ -86,3 +86,17 @@ test('no clip of the helper before the fork shows a side', () => {
   assert.equal(M.nowK(), 'zahav');
   assert.deepEqual(M.helperBefore('zahav'), []);
 });
+test('rule 67 r2: the top count leaves the kaf out — it does not jump when the kaf is taken', () => {
+  const M = at(mk(5), 'ketoret', 'ketoret');
+  const of0 = M.count()[1];
+  play(M, 'kaf');
+  const [n, of] = M.count();
+  assert.equal(of, of0);
+  assert.ok(n <= of);
+});
+test('rule 67 r1: the diary line shows both sides, the one never done as "טרם ביצעת"', async () => {
+  const { diaryLine } = await import('../src/game/h172/tzmatim.js');
+  const M = at(mk(4), 'ptiha', 'madshen'); play(M, 'dam');
+  const line = diaryLine(M.st, FORKS[0], M.shift());
+  assert.match(line, /✋ השחיטה/); assert.match(line, /○ דישון מזבח הזהב \(טרם ביצעת\)/);
+});

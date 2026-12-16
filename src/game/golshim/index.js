@@ -10,7 +10,7 @@
  * The page touches nothing of the game but its own save key `mikdash.golshim.v1` (the prototype gives no game points; the levels
  * will, through base141/api.js). Rule 69: nothing stays in the world — the sheet is outside the Mount. ── /g170 ── */
 import * as THREE from 'three';
-import { createWorld, step, hudOf, summaryOf, seaH, slopeAlong, faceS, rad, deg, CAL, PROTO, GRADE_HE } from './model.js';
+import { createWorld, step, hudOf, summaryOf, seaH, slopeAlong, faceS, rad, deg, CAL, PROTO, GRADE_HE, GRADE_HE_F } from './model.js';
 import { createSea } from './sea.js';
 import { createSound } from './sound.js';
 import { makeBot } from './bot.js';
@@ -200,7 +200,7 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui{position:fixed;inset:0;z-index:50;font-family:Heebo,'Segoe UI',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
 #golshim-ui .sc{position:absolute;top:10px;right:16px;text-align:right;text-shadow:0 2px 6px #0008}
 #golshim-ui .sc b{display:block;font-size:38px;font-weight:900;line-height:1}
-#golshim-ui .sc i{font-style:normal;font-size:20px;font-weight:800;color:#ffe08a}
+#golshim-ui .sc i{font-style:normal;font-size:18px;font-weight:900;color:#3a2400;background:#ffd24a;border-radius:10px;padding:0 8px;display:inline-block;margin-top:3px;text-shadow:none}
 #golshim-ui .pw{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;direction:ltr}
 #golshim-ui .pw span{width:26px;height:22px;clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%);background:#ffffff40}
 #golshim-ui .pw span.on{background:#ffd34a;box-shadow:0 0 10px #ffd34a}
@@ -211,8 +211,8 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .cg em{width:22px;height:14px;border-radius:4px;background:#7a4a24;border:1px solid #d9b37a}
 #golshim-ui .pop{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);opacity:0;text-align:center;font-weight:900;text-shadow:0 3px 10px #000a;transition:transform .18s ease-out,opacity .18s;pointer-events:none;white-space:nowrap}
 #golshim-ui .pop.on{transform:translate(-50%,-50%) scale(1);opacity:1}
-#golshim-ui .pop .t{font-size:40px;-webkit-text-stroke:1.5px #3a2400;paint-order:stroke fill;text-shadow:0 0 3px #000,0 3px 10px #000c}
-#golshim-ui .pop .p{-webkit-text-stroke:1px #3a2400;paint-order:stroke fill}
+#golshim-ui .pop .t{font-size:40px;-webkit-text-stroke:2.5px #3a2400;paint-order:stroke fill;text-shadow:0 0 3px #000,0 3px 10px #000c}
+#golshim-ui .pop .p{-webkit-text-stroke:2.5px #3a2400;paint-order:stroke fill;font-weight:900}
 #golshim-ui .pop .p{font-size:26px;color:#ffe08a}
 #golshim-ui .pop.perfect .t{color:#ffd24a;font-size:52px;-webkit-text-stroke:2px #4a2c00}
 #golshim-ui .pop.excellent .t{color:#c9f2ff}
@@ -243,7 +243,8 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .card .stars s{color:#0002;text-decoration:none}
 #golshim-ui .card .big{font-size:44px;font-weight:900;margin:2px 0}
 #golshim-ui .card .rows{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 12px;font-size:15px}
-#golshim-ui .card .rows div{background:#fff9;border-radius:10px;padding:6px 4px}
+#golshim-ui .card .rows div{background:#fff9;border-radius:10px;padding:6px 4px;font-weight:700}
+#golshim-ui .card,#golshim-ui .card *{font-family:inherit}
 #golshim-ui .card .rows b{display:block;font-size:22px}
 #golshim-ui .card .imp{font-size:16px;font-weight:700;color:#2d6a2d;min-height:20px}
 #golshim-ui .card button{font:inherit;border:0;border-radius:16px;padding:12px 30px;margin:4px;font-size:24px;font-weight:900;cursor:pointer;pointer-events:auto}
@@ -421,7 +422,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
       if (e.haptic) buzz(e.haptic);
       if (e.catch) { spray(W.x, W.y + 0.3, W.z, e.catch === 'perfect' ? 80 : 40, 7, 8); fov += e.catch === 'perfect' ? 11 : 4; surge = e.catch === 'perfect' ? 1 : 0.45; if (e.catch === 'perfect') { doFlash(); } }   // (the surge: a kick of the view, rule 67 r1)
       if (e.pop) {
-        const text = e.pop === 'תפסת!' ? (e.grade === 'perfect' ? 'תפסת! מושלם!' : 'תפסת!') : e.pop === 'נחיתה' ? `נחיתה ${GRADE_HE[e.grade]}` : e.pop === 'שער' ? `שער ${GRADE_HE[e.grade]}` : e.pop;
+        const text = e.pop === 'תפסת!' ? (e.grade === 'perfect' ? 'תפסת! מושלם!' : 'תפסת!') : e.pop === 'נחיתה' ? `נחיתה ${GRADE_HE_F[e.grade]}` : e.pop === 'שער' ? `שער ${GRADE_HE[e.grade]}` : e.pop;
         const tip = e.pop === 'הגל עבר' ? (W.fx.find((f) => f.tip != null) || {}).tip : e.pop === 'תפסת!' ? (W.fx.find((f) => f.catch) || {}).tip : null;
         showPop(text, e.pts, e.kind || e.grade, tip);
       }
@@ -441,7 +442,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     arrow.classList.toggle('on', n.hint === 1 && n.open);
   }
   function hud() {
-    scB.textContent = W.score.toLocaleString('he-IL'); scI.textContent = '×' + W.mult;
+    scB.textContent = W.score.toLocaleString('he-IL'); scI.textContent = 'פי ' + W.mult;
     pw.classList.toggle('full', W.t < W.full.until);
     if (popUntil && performance.now() > popUntil) { pop.classList.remove('on'); popUntil = 0; }
     skipEl.style.display = W.phase === 'open' ? '' : 'none';

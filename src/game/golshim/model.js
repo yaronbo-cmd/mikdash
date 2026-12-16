@@ -105,6 +105,7 @@ export function relR(w, v, th) { return clamp(w.c - v * Math.cos(th), (AMAH * 2 
 /* ───────── grades ───────── */
 const GR = ['perfect', 'excellent', 'good'];
 export const GRADE_HE = { perfect: 'מושלם', excellent: 'מצוין', good: 'טוב', fail: 'עבר' };
+export const GRADE_HE_F = { perfect: 'מושלמת', excellent: 'מצוינת', good: 'טובה', fail: 'עברה' };   // feminine (נחיתה)
 export function gradePos(s, band) {
   const [a, b] = band, wdt = b - a, d = s < a ? a - s : s > b ? s - b : 0;
   return d === 0 ? 'perfect' : d <= wdt / 2 + 1e-9 ? 'excellent' : d <= wdt + 1e-9 ? 'good' : 'fail';

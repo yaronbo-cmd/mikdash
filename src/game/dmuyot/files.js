@@ -77,6 +77,15 @@ import O14 from '../../../assets/olam/k14-chamor-masa.glb';
 import O15 from '../../../assets/olam/k15-dekel-tamar.glb';
 import O17 from '../../../assets/olam/k17-sakei-tvua.glb';
 import O18 from '../../../assets/olam/k18-sak.glb';
+// ── m168n ── the village, the well, the mills, the harnessed donkey, the tents (BOOK.olam.kfar)
+import O13 from '../../../assets/olam/k13-chamor-ritma.glb';
+import O19 from '../../../assets/olam/k19-beer-even.glb';
+import O20 from '../../../assets/olam/k20-bayit-even.glb';
+import O21 from '../../../assets/olam/k21-bayit-chatzer.glb';
+import O37 from '../../../assets/olam/k37-rechayim-gdolot.glb';
+import O38 from '../../../assets/olam/k38-rechayim-yad.glb';
+import O39 from '../../../assets/olam/k39-ohel-pasim.glb';
+import O41 from '../../../assets/olam/k41-ohel-shachor.glb';
 // ── m168g ── the big Meshy tools in the game so far: the stone sledge (stage 1's hauling); the crane 74, tripod 77 and capstan 78 beside stage 2's crane; the rest are packed in assets/kelim, wired when their place is decided
 import B74 from '../../../assets/kelim/74-manof-galgal-v4.glb';
 import B77 from '../../../assets/kelim/77-chatzuvat-harama-v3.glb';
@@ -119,5 +128,6 @@ globalThis.__KELIM_FILES = {
   'k95-etz-teena': O95, 'k96-etz-rimon': O96,   // ── m168k ──
   '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30,   // ── m168j ──
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
+  'k13-chamor-ritma': O13, 'k19-beer-even': O19, 'k20-bayit-even': O20, 'k21-bayit-chatzer': O21, 'k37-rechayim-gdolot': O37, 'k38-rechayim-yad': O38, 'k39-ohel-pasim': O39, 'k41-ohel-shachor': O41,   // ── m168n ──
   '74-manof-galgal-v4': B74, '77-chatzuvat-harama-v3': B77, '78-kanenet-v3': B78, '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools
 };

@@ -37,3 +37,11 @@
 - sea3d.js: הספינה נאפית למסגרת BOOK.s06.sea (floatGeo: קבצים מקוונטזים); משוטי ההגה ותא הירכתיים של הקובץ נחתכים בשיידר; המפרש "מתקפל" בסערה בפס חיתוך (uFurlY). נשארו: הגאים, ידית ההגה, טבעות האחיזה על הסיפון (המכניקה), hullAt (קצף).
 - world.js leafSlab: כל כנף (סיפון, שער, מזחלת, עגלת עכו) טוענת את 94; השקע והמלח נשארו.
 - נבדק במשחק: דף המראה של הים, מחזה הסגירה ומחזה הכננת; שגיאות זהות לגרסה הישנה (12, 14). תמונה: /mnt/project-files/mikdash/dmuyot/oniya-dlatot-nikanor-168.jpg.
+
+## m168n — עיר שוקקת (16.12.2026, ירון: "גו... לא לחכות לי לאישור")
+- src/game/olam/hamon.js (מופע actors משלו, 71 אנשים, ?hamon=0 = כמו קודם), מקומות ב־BOOK.hamon (grid.js), 8 פריטי קהילה ב־assets/olam (BOOK.olam.kfar).
+- שלב 1 (חבילה 165) בלי צוותים משלו → BOOK.hamon.s1: צוותי מחשב בתחנות עם אבנים (InstancedMesh אחד); מוסתרים 45 אמה מהמשחקון הפעיל; לא בזמן התכנון (שלב 0).
+- שלבים אחרים: setCrews(site, 3) כשאין שם צוות (לא kodesh, לא mishmar). index.js syncCrews: לא שולח 0 לאתר בלי צוות שכור.
+- טיימרים לפי זמן קיר (performance.now) — ב־swiftshader ‏dt מוגבל ל־0.05 ופרים איטיים.
+- בדיקה: tools/p168/probe-real.cjs עם INIT="window.__H140_SKIP0=true"; צילומי מעבדה /tmp/sea/hamon.cjs (AREAS). סיכום הכלים: docs/brainstorm/ir-shokeket/03-sikum-kelim-he.md.
+- הבא: תגובות לשחקן (מבט/פינוי דרך), קול.

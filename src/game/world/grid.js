@@ -177,7 +177,44 @@ function makeBook() {
       // (Deut 8:8), height 7–9 amot; never on the platform
       peirot: [['k95-etz-teena', 296, -30, 8.5, 0.4], ['k96-etz-rimon', 284, 30, 7, 1.9], ['k95-etz-teena', 303, 100, 9, 3.1], ['k96-etz-rimon', 297, 170, 6.5, 0.8],
         ['k95-etz-teena', 286, 230, 8, 2.2], ['k96-etz-rimon', 302, -120, 7, 4.0], ['k96-etz-rimon', 312, -170, 6.5, 5.1], ['k95-etz-teena', 296, 290, 8.5, 1.3]],
+      // ── m168n ── (ירון 16.12 "עיר שוקקת", round 2b of the placement doc): the market's well and big mill, a small village of two
+      // stone houses north of the lane with a hand mill in the court, the harnessed donkey by the cart; two pilgrims' tents on the
+      // Kidron slope. המחשה
+      kfar: [['k19-beer-even', -42, -514, 1.6, 0.3], ['k37-rechayim-gdolot', 7, -532, 3.6, 1.1], ['k20-bayit-even', -32, -561, 8.5, Math.PI],
+        ['k21-bayit-chatzer', -4, -564, 9, Math.PI], ['k38-rechayim-yad', -16, -553, 1.1, 0.6], ['k13-chamor-ritma', -55, -525, 2.7, 1.4],
+        ['k39-ohel-pasim', 320, -210, 5, 0.5], ['k41-ohel-shachor', 338, -190, 3.8, 2.0]],
       near: 200,   // (amot: beyond it a prop is not drawn)
+    },
+    // ── m168n ── "עיר שוקקת" (ירון 16.12; brainstorm docs/brainstorm/ir-shokeket): people living their day round the props, each doing a
+    // real thing (rule: no idle figures). Each spot [x, z, yaw]; each path a list of [x, z] (the ground is read from the world).
+    //   shuk.sell: the sellers behind the stalls (k01 fish, k02 pottery) and at the sacks; shuk.buy: the buyers' lap from the village
+    //   lane along the stalls to the well and back; shuk.well: the women drawing water; shuk.mill: grinding at the big mill and at the
+    //   hand mill; shuk.porter: porters with sacks and jars between the cart and the stalls; road: from the market down to the Sheep
+    //   Gate side of the Mount (north) and along the Kidron road (east, by the olives); city: the stepped street from Siloam up to
+    //   the Chuldah plaza (city.js PLAN.STEPPED + OPHEL), pilgrims and townsfolk both ways. המחשה (the market's place: Neh 3:1, 3:32)
+    hamon: {
+      name: (({ k, r }) => nameOf(k, r))(cellOf(-20, -525)),
+      sell: [[-30, -526.5, 0], [-13, -526.5, 0.15], [-1, -524.5, Math.PI * 0.9]],
+      buy: [[-60, -519], [-40, -520], [-30, -522.5], [-20, -521], [-13, -522.5], [-2, -521], [12, -519], [20, -515]],
+      well: [[-40.6, -514.6, -1.2], [-43.2, -512.8, 2.3]],
+      mill: [[7, -529.6, Math.PI], [-16, -551.5, Math.PI]],
+      porter: [[-48, -517], [-38, -518], [-24, -523], [-6, -522], [-1, -525]],
+      village: [[-32, -556], [-24, -540], [-18, -522], [-4, -540], [-4, -558]],
+      north: [[20, -515], [60, -498], [110, -470], [170, -440], [230, -420], [262, -380]],
+      kidron: [[300, -260], [296, -200], [292, -120], [300, -40], [296, 40], [302, 120], [298, 200], [306, 280]],
+      tents: [[326, -206, 0.5], [333, -194, 2.6]],
+      near: 260, max: 34,
+      // ── m168n ── stage 1's crews (ירון 16.12: "צוותים מקבילים של המחשב… שהשחקן לא ירגיש שהוא בונה לבד"): the computer's own crews at
+      // the v7 stations the child is not working now (the stations' places above, stations[]); [anchor x, z, [[x, z, yaw, act]…], carry
+      // lap or null]. act: hammer (cutting/dressing), dig, pull (a rope); a lap = a carrier both ways. Hidden while the child's own
+      // minigame is within 45 amot (his act has its own crew), and gone when stage 1 ends.
+      s1: [
+        [60, -470, [[52, -468, Math.PI, 'hammer'], [60, -473, Math.PI, 'hammer'], [68, -468, Math.PI, 'hammer'], [74, -462, -Math.PI / 2, 'dig']], [[60, -464], [55, -450], [48, -436]]],
+        [-120, -300, [[-116, -296, 2.4, 'pull'], [-112, -292, 2.4, 'pull']], [[-60, -380], [-90, -340], [-120, -300], [-170, -220]]],
+        [0, 392, [[-8, 393, 0, 'hammer'], [8, 393, 0, 'hammer'], [3, 398, Math.PI, 'pull']], [[0, 380], [-4, 386], [-6, 390]]],
+        [245, 100, [[240, 106, -1.2, 'dig'], [250, 108, -2, 'dig']], [[262, 100], [254, 102], [246, 98]]],
+        [-292, 340, [[-298, 336, 0.9, 'hammer'], [-288, 333, 1.3, 'hammer']], [[-285, 330], [-292, 334], [-296, 338]]],
+      ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).

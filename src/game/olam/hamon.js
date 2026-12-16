@@ -1,0 +1,186 @@
+/* ── m168n (build 168) ── game/olam/hamon.js — "עיר שוקקת" (ירון 16.12: "שיהיה תחושת עושר אנושי שיהיה עיר מגניבה ושוקקת";
+ * short brainstorm docs/brainstorm/ir-shokeket: ChatGPT, Gemini and Perplexity all put the market's trade, the caravans and the
+ * builders' crews first, and "every figure holds a thing or goes from A to B"). The people round the world's props, each doing
+ * a real thing (no idle figures):
+ *   · the market (BOOK.hamon): sellers behind the fish and pottery stalls and the grain sacks, offering and weighing; buyers
+ *     walking the lane with a basket or a jar, stopping at a stall; women drawing water at the well; grinding at the big mill
+ *     and at the village's hand mill; porters carrying sacks and jars between the cart and the stalls; villagers going between
+ *     the houses and the lane.
+ *   · the roads: from the market east past the pens toward the Mount's north, and along the Kidron road by the olives.
+ *   · the city: the stepped street from Siloam up to the Chuldah plaza (city.js PLAN.STEPPED + OPHEL), pilgrims and townsfolk
+ *     both ways, most of them in small groups (a family, two friends).
+ *   · the builders' world while it is being built (life.phase 'build'): a supply train of ox carts always on its way (crews.js
+ *     caravan 'wagons', restarted when it is back) — the player is never the only one building.
+ * One actors.js instance (one draw call per dress kind in view + one for the items); the near ones are Meshy figures by
+ * crowd-dmut (each person keeps the face chosen here: a.dmutId). Nobody by night but the well at dusk; groups on a lap fade in
+ * at its start and out at its end. The ground under a path is read once from the world (the market's floor, the street's
+ * steps) and kept. ?hamon=0 = the world as before. ── /m168n ── */
+import * as THREE from 'three';
+import { BOOK } from '../world/grid.js';
+import { PLAN } from '../../city.js';
+import { terrainH } from '../../world.js';
+
+export function hamonOn() { try { return new URLSearchParams(location.search).get('hamon') !== '0'; } catch (e) { return true; } }
+
+const PIL = ['#8C5A3C', '#3F5F8C', '#7A3E3E', '#C9A66B', '#556B3A', '#E0D7C5', '#6B4E7A', '#B55A3A', '#D8C9A8', '#9E7B4F'];
+const SELLERS = ['socher', 'ole-regel-zaken', 'menahel-avoda'];
+const PORTERS = ['banai-chason', 'ole-regel-kehe', 'uman-bniya'];
+const CREW_IDS = ['banai-chason', 'uman-bniya', 'ole-regel-kehe', 'menahel-avoda', 'ole-regel-zaken', 'banai-chason', 'uman-bniya'];   // ── m168n ── (stage 1's crews: the builders' faces)
+
+export function createHamon({ scene, camera: cam0, life, crews, createActors }) {
+  let camera = cam0;
+  if (!hamonOn() || !BOOK.hamon || !createActors) return null;
+  const H = BOOK.hamon;
+  // the ground under a point, as the world draws it (the market's floor, the street's steps), cached on a 2-amah grid
+  const gcache = new Map();
+  const ground = (x, z) => {
+    const k = Math.round(x / 2) * 100000 + Math.round(z / 2);
+    let y = gcache.get(k);
+    if (y === undefined) {
+      try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : terrainH(x, z); } catch (e) { y = terrainH(x, z); }
+      gcache.set(k, y);
+    }
+    return y;
+  };
+  setInterval(() => gcache.clear(), 20000);   // (the stages cut and fill the hill as they open: read it again now and then)
+  const actors = createActors({ scene, camera, ground, max: 48, maxItems: 40 });
+  let seed = 3131;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const people = [], acts = [];
+  const person = (kind, x, z, o = {}) => {
+    const a = actors.add(kind, x, z, { yaw: o.yaw || 0, item: o.item, col: o.col || (kind === 'pilgrim' || kind === 'woman' ? pick(PIL) : undefined), col2: o.col2, scale: o.scale, fadeIn: true });
+    if (o.id) a.dmutId = o.id;
+    people.push(a); return a;
+  };
+  // a lap along a path, both ways or one way, fading at the ends; `pre` starts the first lap partway, already in view
+  const lap = (a, pts, speed, o = {}) => {
+    a.hamonLap = true;
+    const L = { st: 'wait', t: o.delay || 0, back: false };
+    acts.push({ a, update(dt) {
+      if (L.st === 'wait') {
+        L.t -= dt; if (L.t > 0 || a.s1off) return;
+        let P = o.both && L.back ? pts.slice().reverse() : pts;
+        if (o.pre !== undefined) { const i = Math.max(1, Math.min(P.length - 1, Math.round(o.pre * (P.length - 1)))); P = P.slice(i - 1); o.pre = undefined; a.vis = 1; }
+        a.x = P[0][0]; a.z = P[0][1]; a.yaw = Math.atan2(P[1][0] - P[0][0], P[1][1] - P[0][1]); a.visT = 1; L.st = 'walk';
+        actors.walk(a, P.slice(1), speed * (0.9 + rnd() * 0.2)).then(() => {
+          if (!a.alive) return;
+          if (o.stopAt) { L.st = 'stop'; L.t = 2 + rnd() * 3; actors.pose(a, 'offer'); return; }
+          L.st = 'out'; a.visT = 0; L.t = 0.8;
+        });
+      } else if (L.st === 'stop') { L.t -= dt; if (L.t <= 0) { actors.pose(a, 'stand'); L.st = 'out'; a.visT = 0; L.t = 0.8; } }
+      else if (L.st === 'out') { L.t -= dt; if (L.t <= 0) { L.back = !L.back; L.st = 'wait'; L.t = (o.gap || 3) * (0.5 + rnd()); } }
+    } });
+  };
+  // a figure at work in one place: a cycle of poses (the seller offering and weighing, the woman drawing, the miller grinding)
+  const work = (a, cycle, every = 2.4) => {
+    let t = rnd() * every, i = 0;
+    acts.push({ a, update(dt) { t -= dt; if (t > 0) return; t = every * (0.7 + rnd() * 0.6); i = (i + 1) % cycle.length; const c = cycle[i]; if (c.look !== undefined) a.yaw = c.look; actors.pose(a, c.pose || 'stand'); } });
+  };
+
+  /* ── the market ── */
+  H.sell.forEach(([x, z, yaw], i) => { const a = person('pilgrim', x, z, { yaw, id: SELLERS[i % SELLERS.length], item: i === 2 ? 'bowl' : null }); a.dmutAct = 'idle'; work(a, [{ pose: 'offer' }, { pose: 'talk', look: yaw + 0.5 }, { pose: 'stand', look: yaw }, { pose: 'point' }, { pose: 'offer', look: yaw - 0.4 }]); });
+  H.well.forEach(([x, z, yaw], i) => { const a = person('woman', x, z, { yaw, item: 'jar' }); a.dmutAct = i === 0 ? 'pull' : 'idle'; work(a, [{ pose: 'lift' }, { pose: 'carry' }, { pose: 'bow' }], 2.0); });
+  H.mill.forEach(([x, z, yaw], i) => { const a = person(i === 0 ? 'worker' : 'woman', x, z, { yaw, id: i === 0 ? 'banai-chason' : undefined }); a.dmutAct = i === 0 ? 'push' : 'kneel'; work(a, i === 0 ? [{ pose: 'carry' }, { pose: 'lean' }] : [{ pose: 'sit' }, { pose: 'kneel' }], 1.3); });
+  for (let k = 0; k < 6; k++) { const a = person(k % 3 === 2 ? 'woman' : 'pilgrim', H.buy[0][0], H.buy[0][1], { item: pick(['bowl', 'jar', 'bread', null]) }); a.visT = 0; a.vis = 0; lap(a, H.buy, 2.1, { both: true, delay: k * 2.4, pre: k / 6, stopAt: k % 2 === 0, gap: 4 }); }
+  for (let k = 0; k < 3; k++) { const a = person('worker', H.porter[0][0], H.porter[0][1], { id: PORTERS[k], item: k === 1 ? 'jar' : 'log' }); a.visT = 0; a.vis = 0; a.dmutAct = 'carry'; lap(a, H.porter, 1.8, { both: true, delay: k * 3.5, pre: k / 3, gap: 2.5 }); }
+  for (let k = 0; k < 3; k++) { const a = person(k === 1 ? 'woman' : 'pilgrim', H.village[0][0], H.village[0][1], { item: k === 2 ? 'bowl' : null, scale: k === 0 ? 0.78 : undefined }); a.visT = 0; a.vis = 0; if (k === 0) a.young = true; lap(a, H.village, k === 0 ? 3.2 : 2.0, { both: true, delay: k * 4, pre: k / 3, gap: 5 }); }
+  /* ── the roads ── */
+  for (let k = 0; k < 6; k++) { const a = person(k % 2 ? 'woman' : 'pilgrim', H.north[0][0], H.north[0][1], { item: pick(['bowl', 'jar', null]) }); a.visT = 0; a.vis = 0; lap(a, H.north, 2.3, { both: true, delay: k * 5, pre: k / 6, gap: 4 }); }
+  for (let k = 0; k < 8; k++) { const a = person(k % 4 === 3 ? 'worker' : k % 3 === 1 ? 'woman' : 'pilgrim', H.kidron[0][0], H.kidron[0][1], { item: pick(['bowl', 'jar', null]), id: k % 4 === 3 ? 'ole-regel-kehe' : undefined }); a.visT = 0; a.vis = 0; lap(a, H.kidron, 2.2, { both: true, delay: k * 4, pre: k / 8, gap: 4 }); }
+  H.tents.forEach(([x, z, yaw], i) => { const a = person(i ? 'woman' : 'pilgrim', x, z, { yaw, item: i ? 'bread' : 'jar' }); work(a, [{ pose: 'sit' }, { pose: 'offer' }, { pose: 'talk' }], 3); });
+  /* ── the city: the stepped street up from Siloam to the Chuldah plaza, in small groups ── */
+  const street = [...(PLAN.STEPPED || [])].reverse().concat(PLAN.OPHEL || []);
+  if (street.length > 2) for (let g = 0; g < 9; g++) {
+    const n = 1 + (g % 3), delay = g * 6;
+    for (let k = 0; k < n; k++) {
+      const off = (k - (n - 1) / 2) * 1.4, P = street.map(([x, z]) => [x + off, z + off * 0.3]);
+      const a = person(k === n - 1 && g % 2 ? 'woman' : 'pilgrim', P[0][0], P[0][1], { item: k === 0 ? pick(['bowl', 'jar', null]) : null, scale: g === 1 && k === 1 ? 0.78 : undefined });
+      if (g === 1 && k === 1) a.young = true;
+      a.visT = 0; a.vis = 0; lap(a, P, 2.4, { both: true, delay, pre: g / 9, gap: -3 });
+    }
+  }
+
+  /* ── the builders' world: a supply train always on its way while the Temple is being built ── */
+  let trainT = 0, trainOn = false;
+  const train = (dt) => {
+    if (!crews || typeof crews.caravan !== 'function') return;
+    const now = performance.now(); if (now < trainT) return; trainT = now + 5000;
+    const build = life && life.phase === 'build';
+    const st = crews.stats && crews.stats.trains && crews.stats.trains.wagons ? crews.stats.trains.wagons.status : 'none';
+    if (!build) { if (trainOn && st !== 'none') crews.caravan('wagons', 'none'); trainOn = false; return; }
+    if (st === 'none' || st === 'collected') { trainOn = true; crews.caravan('wagons', { status: 'out', left: 240000, total: 240000, site: 'har' }); }
+    else if (trainOn && st === 'back') { trainT = now + 40000; crews.caravan('wagons', 'collected'); }   // (it unloads at the yard, then goes again)
+  };
+
+  /* ── stage 1's crews (BOOK.hamon.s1): stage 1 (build 165's v7 behind stage 0) has no crews of its own (its pack names none, unlike
+     stages 2+), so the child cleared the Mount alone. ירון 16.12: "צוותים מקבילים של המחשב… שהשחקן לא ירגיש שהוא בונה לבד" → the
+     computer's crews work the other stations beside him: cutters on the quarry's steps, a team pulling a sled down the road, masons
+     on the walls, diggers at the fill; a carrier between heap and work. Never inside his own minigame (hidden within 45 amot of it),
+     only while stage 1 is the director's (not during stage 0's survey), gone after. ── */
+  // the work in their hands: a rough block before each mason, a heap before each digger, a block on a sled behind the rope team
+  // (one instanced mesh, 24 at most; scale 0 = off)
+  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 24);
+  STONE.count = 0; STONE.castShadow = STONE.receiveShadow = true; STONE.frustumCulled = false; scene.add(STONE);
+  const sM = new THREE.Matrix4(), sQ = new THREE.Quaternion(), sP = new THREE.Vector3(), sS = new THREE.Vector3(), sUp = new THREE.Vector3(0, 1, 0);
+  const stoneSet = (i, on) => { const t = STONE.userData[i]; if (!t) return; sQ.setFromAxisAngle(sUp, t.yaw); sP.set(t.x, ground(t.x, t.z) + t.h / 2 - 0.05, t.z); sS.set(on ? t.w : 1e-4, on ? t.h : 1e-4, on ? t.d : 1e-4); sM.compose(sP, sQ, sS); STONE.setMatrixAt(i, sM); STONE.instanceMatrix.needsUpdate = true; };
+  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 24) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
+  const S1 = (H.s1 || []).map(([ax, az, men, carry], g) => {
+    const G = { ax, az, on: false, men: [], stones: [], tick: 0 };
+    men.forEach(([x, z, yaw, act], i) => {
+      const f = act === 'pull' ? -4.2 : 1.5, sx = x + Math.sin(yaw) * f, sz = z + Math.cos(yaw) * f;
+      if (act === 'hammer') G.stones.push(stoneAdd(sx, sz, yaw + 0.2 * i, 1.9, 0.95, 1.2));
+      else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4));
+      else if (act === 'pull' && i === 0) G.stones.push(stoneAdd(x + Math.sin(yaw) * -5, z + Math.cos(yaw) * -5 + 2, yaw, 2.2, 1.2, 1.6));
+      const a = person('worker', x, z, { yaw, id: CREW_IDS[(g * 3 + i) % CREW_IDS.length], item: act === 'pull' ? 'rope' : act === 'dig' ? 'bowl' : null });
+      a.dmutAct = act === 'dig' ? 'push' : act; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
+      work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
+    });
+    if (carry) { const a = person('worker', carry[0][0], carry[0][1], { id: CREW_IDS[(g + 5) % CREW_IDS.length], item: g % 2 ? 'log' : 'bowl' }); a.dmutAct = 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; G.men.push(a); G.lapA = a; G.lapPts = carry; }
+    return G;
+  });
+  let s1T = 0;
+  const s1Sync = () => {
+    const now = performance.now(); if (now < s1T) return; s1T = now + 700;   // (wall time: a slow frame's capped dt must not stretch the wait)
+    let want = false, act = false, tx = 0, tz = 0;
+    try {
+      const H9 = globalThis.__T && __T.game && __T.game.h109;
+      if (H9 && H9.owns && H9.owns() && H9.site === 'har') { const pk = H9.pack; want = !(pk && (pk.name === 'התכנון' || pk.crews)); act = !!(H9.acting && H9.acting()); }
+      // the later stages whose director pack names no crews of its own (02–04 rebuilt, the chambers, the altar, the laver, the Ulam,
+      // the Heichal): three of the computer's crews at the stage's own site (crews.js SITES: its stands, pile and crane, built for
+      // that stage), as the packs of the wall, the soreg, the gates and the women's court do. Not in the Holy of Holies (its
+      // builders came down in boxes, Middot 4:5: no crew stands there), not in the Phase B shift. A hired crew wins.
+      else if (H9 && H9.owns && H9.owns() && crews && crews.setCrews && !/^(har|kodesh|mishmar)$/.test(H9.site)) {
+        const pk = H9.pack, s = crews.stats && crews.stats.sites && crews.stats.sites[H9.site];
+        if (!(pk && Array.isArray(pk.crews)) && (!s || !s.crews)) crews.setCrews(H9.site, 3, [0, 1, 2]);
+      }
+      const c = globalThis.__T && __T.controls; if (c) { tx = c.target.x; tz = c.target.z; }
+    } catch (e) { /* */ }
+    for (const G of S1) {
+      if (G.on && !(++G.tick % 8)) for (const i of G.stones) stoneSet(i, true);   // (the ground read again: the world's floor comes in late)
+      const on = want && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 45);
+      if (on === G.on) continue;
+      G.on = on;
+      for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;
+      for (const i of G.stones) stoneSet(i, on);
+      if (on && G.lapA && !G.lapA.hamonLap) lap(G.lapA, G.lapPts, 1.7, { both: true, gap: 2 });
+      if (G.lapA) G.lapA.s1off = !on;
+    }
+  };
+
+  let night = false;
+  const near2 = (H.near || 260) ** 2;
+  function update(dt) {
+    const n = !!(life && life.night);
+    if (n !== night) { night = n; for (const a of people) if (night) a.visT = 0; else if (!a.hamonLap && !a.s1) a.visT = 1; }
+    train(dt); s1Sync();
+    if (night) { actors.update(dt); return; }
+    // only the people near enough to matter are moved (the far city is quiet to the CPU): within `near` of the camera
+    const c = camera.position;
+    for (const A of acts) { const a = A.a, dx = a.x - c.x, dz = a.z - c.z; if (dx * dx + dz * dz < near2 * 4) A.update(dt); }
+    actors.update(dt);
+  }
+  const api = { update, setCamera(c) { camera = c || cam0; actors.setCamera(camera); }, get stats() { return { people: people.length, shown: people.filter((a) => a.vis > 0.5).length, night }; }, _actors: actors, _stone: STONE };
+  globalThis.__HAMON = api;
+  return api;
+}

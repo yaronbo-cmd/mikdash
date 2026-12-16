@@ -2822,6 +2822,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
       const b = S.statusOf(G, s.id) === 'building' && !(H109_ON && !PACKED.includes(s.id)), a = b ? ids(s.id) : []   /* ── b131 ── (a stage no pack has built yet has no crew in the director's world: after the yesod the old crews went up the altar body's scaffold, on the white yesod under the end card) ── /b131 ── */, j = b && a.length ? S.jobOf(G, s.id) : null;
       const waiting = !!j && !j.crew && j.kind !== 'boulders', v = a.join(',') + (waiting ? 'w' : ''), k = 's:' + s.id;
       const gone = !a.length && H109_ON && frontier(G, S) && S.isDone(G, s.id);   /* ── b131 ── (the last stage the director built is done: its old crews fade where they stand — they cheered on the white yesod under the end card, then walked across it) ── /b131 ── */
+      if (H109_ON && !a.length && !gone && !S.isDone(G, s.id)) continue;   // ── m168n ── (ירון 16.12 "עיר שוקקת": no hired crew there yet — the director's own crews of the stage (PK.crews, 3 at work from the first second) stay; before, this sent 0 and emptied the site)
       if (force || crewSent[k] !== v) { crewSent[k] = v; W.heroSit(s.id, a.length, a, waiting ? { waiting: true } : gone ? { vanish: true } : null); }   // ── build6 ── crews at a site that waits for you sit and wait (PEOPLE)
     }
     const q = S.isDone(G, 'har') && !S.allDone(G) ? ids('quarry') : [], qv = q.join(',');

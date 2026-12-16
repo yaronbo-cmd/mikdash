@@ -21,7 +21,7 @@ export function startOlam(root, groundFn = null) {
   const O = BOOK.olam; if (!O) return null;
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const all = [...O.shuk, ...O.camp, ...O.derech, ...O.kidron, ...(O.peirot || [])];   // ── m168k ── + figs, pomegranates
+  const all = [...O.shuk, ...O.camp, ...O.derech, ...O.kidron, ...(O.peirot || []), ...(O.kfar || [])];   // ── m168n ── + the village and the market's well and mill   // ── m168k ── + figs, pomegranates
   const ready = [];
   for (const [file, x, z, h, yaw] of all) {
     const k = 1 + (rnd() - 0.5) * 0.12;

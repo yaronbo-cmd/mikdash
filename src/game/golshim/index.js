@@ -124,6 +124,7 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
   const O = optsOf(hash);
   if (O.facePush != null) CAL.facePush = O.facePush;
   const save = loadSave();
+  if (!O.invertY && save.thumbDir === 'hafuch' && !O.bot) O.invertY = true;
   const ownRenderer = !renderer;
   if (!renderer) {
     canvas = canvas || Object.assign(document.createElement('canvas'), { id: 'golshim-c' });
@@ -234,6 +235,7 @@ export function startGolshim({ renderer = null, canvas = null, root = document.b
 #golshim-ui .card button{font:inherit;border:0;border-radius:16px;padding:12px 30px;margin:4px;font-size:24px;font-weight:900;cursor:pointer;pointer-events:auto}
 #golshim-ui .card .again{background:#2b8a3e;color:#fff;box-shadow:0 4px 0 #1b5e28;font-size:28px;padding:14px 44px}
 #golshim-ui .card .back{background:#0001;color:#3b2a14;font-size:18px}
+#golshim-ui .card .tst{font-size:13px;color:#7a6a50;margin-top:4px}#golshim-ui .card .tst button{font-size:13px;padding:4px 10px;margin:2px;border-radius:10px;background:#0001;color:#3b2a14;font-weight:700}#golshim-ui .card .tst button.on{background:#2b8a3e;color:#fff}
 #golshim-ui .card .fine{font-size:12px;color:#7a6a50;margin-top:6px}
 @media (max-height:460px){#golshim-ui .card{padding:8px 18px 10px}#golshim-ui .card h2{font-size:22px}#golshim-ui .card .stars{font-size:26px}#golshim-ui .card .big{font-size:32px}#golshim-ui .card .rows{margin:4px 0 6px;font-size:13px}#golshim-ui .card .rows b{font-size:18px}#golshim-ui .card .again{font-size:22px;padding:9px 36px}#golshim-ui .card .back{font-size:15px;padding:6px 18px}#golshim-ui .pop .t{font-size:32px}#golshim-ui .pop.perfect .t{font-size:40px}}
 #golshim-ui .fps{position:absolute;left:8px;bottom:6px;font-size:13px;background:#0006;padding:2px 6px;border-radius:6px;direction:ltr}
@@ -440,10 +442,14 @@ ${O.fps ? '<div class="fps"></div>' : ''}
 <div class="rows"><div><b>${S.entries}</b>גלים שתפסת</div><div><b>${S.best40}</b>כניסות מושלמות</div><div><b>${S.landings}</b>נחיתות</div><div><b>${S.gates}/${S.gatesAll}</b>שערים</div></div>
 <div class="imp">${imp}</div>
 <button class="again">עוד פעם 🌊</button><br><button class="back">חזרה</button>
+<div class="tst">לבדיקה: <button class="inv${O.invertY ? ' on' : ''}">אגודל שמאל הפוך</button> מטען: ${[0, 1, 2, 3].map((n) => `<button class="bul${O.cargo === n ? ' on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
 <div class="fine">ניסיון ${runs.length} · שיא ${Math.max(prevBest, S.score).toLocaleString('he-IL')} · ${fps} תמונות לשנייה${O.invertY ? ' · אגודל הפוך' : ''}${S.cargo ? ` · ${S.cargo} בולים` : ''}</div>`;
     endEl.classList.add('on');
     if (isBest || S.best40 >= 2) { doFlash(); sound.play('best'); }
     card.querySelector('.again').addEventListener('click', () => { sound.init(); newRound(); });
+    // prototype tests 6 and 7 on the phone (an artifact link cannot carry &hafuch / &bulim): the next round takes them
+    card.querySelector('.inv').addEventListener('click', (e) => { O.invertY = !O.invertY; e.target.classList.toggle('on', O.invertY); save.thumbDir = O.invertY ? 'hafuch' : 'ragil'; putSave(save); });
+    card.querySelectorAll('.bul').forEach((bt) => bt.addEventListener('click', () => { O.cargo = +bt.dataset.n; card.querySelectorAll('.bul').forEach((x) => x.classList.toggle('on', x === bt)); }));
     card.querySelector('.back').addEventListener('click', () => exit());
   }
 

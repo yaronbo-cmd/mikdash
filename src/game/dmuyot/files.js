@@ -49,6 +49,9 @@ import T30 from '../../../assets/kelim/30-anach-v4.glb';
 // ── m168k ── fig and pomegranate trees (BOOK.olam.peirot)
 import O95 from '../../../assets/olam/k95-etz-teena.glb';
 import O96 from '../../../assets/olam/k96-etz-rimon.glb';
+// ── m168l ── Nicanor's ship and his door leaf (stage 06's sea: h128/sea3d.js)
+import S93 from '../../../assets/kelim/93-oniyat-nikanor-v1.glb';
+import S94 from '../../../assets/kelim/94-delet-nikanor-v1.glb';
 import K80 from '../../../assets/kelim/80-lechem-hapanim-v1.glb';   // ── m168f ── the showbread loaf (Menachot 94b: an open box, four horns)
 
 import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
@@ -112,6 +115,7 @@ globalThis.__KELIM_FILES = {
   '21b-ben-yona': K6,
   '22-shor-masa': K7,
   '80-lechem-hapanim': K80,
+  '93-oniyat-nikanor-v1': S93, '94-delet-nikanor-v1': S94,   // ── m168l ──
   'k95-etz-teena': O95, 'k96-etz-rimon': O96,   // ── m168k ──
   '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30,   // ── m168j ──
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──

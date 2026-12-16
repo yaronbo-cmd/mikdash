@@ -47,6 +47,7 @@ const OUT = '/home/user/scratch/k69/play/';
       if (await H(() => !!document.querySelector('.b41-sumL button[data-a="next"]'))) { ok = true; break; }
       // (real mouse taps, as a player: the lock of a new item until it opens, then 'later' when it offers to wear it)
       let t = null;
+      const sk = await H(() => { const k = document.querySelector('.b41-cer [data-a="skip"]') || document.querySelector('[data-a="pick"]'); if (k) { k.click(); return k.dataset.a; } return 0; }); if (sk) { t = sk; log('summary', sk); await wait(800); continue; }
       for (const sel of ['.b41-cer [data-a="later"]', '.b41-cer .pk', '.b41-sumL [data-a="p0"]']) {
         const el = await pg.$(sel); if (el && await el.isVisible()) { try { await el.click({ timeout: 4000, force: true }); t = 'tap ' + sel; } catch (e) { t = 'tap failed ' + sel; } break; }
       }
@@ -55,7 +56,7 @@ const OUT = '/home/user/scratch/k69/play/';
     }
     log('SUMMARY', ok, await probe());
     if (process.env.SHOT) await pg.screenshot({ path: OUT + `sum-${STAGE}-${KIND}.jpg`, type: 'jpeg', quality: 80 });
-    try { await pg.click('.b41-sumL button[data-a="next"]', { timeout: 8000, force: true }); log('clicked next'); } catch (e) { log('next click failed', e.message.slice(0, 80)); }
+    log('next', await H(() => { const k = document.querySelector('.b41-sumL button[data-a="next"]'); if (k) { k.click(); return 'clicked'; } return 'no button'; }));
     for (let i = 0; i < 3; i++) { await wait(700); log('CLOSED+' + i, await probe()); }
     for (let i = 0; i < 20; i++) { if ((await phase()) === 'walk' && !(await H(() => !!document.querySelector('.b41-sumL')))) break; await wait(1000); }
     await wait(2000); log('AFTER', await probe());

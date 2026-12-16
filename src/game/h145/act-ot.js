@@ -259,8 +259,8 @@ export const OT_ACT = {
 
     /* ═════════ 3. the border works: the foreigner (5 s) ═════════ */
     function figure(mat) {
-      const g = new T.Group(); const body = new T.Mesh(new T.CylinderGeometry(0.28, 0.42, 1.7, 10), mat); body.position.y = 0.85; g.add(body);
-      const head = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), MT.skin); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length]); return g;   // ── m168d ── a Meshy person
+      const g = new T.Group(); const body = new T.Object3D(); body.position.y = 0.85; g.add(body);   // ── m168o ── (old cylinder body deleted: only the pivots the act moves; the Meshy person below)
+      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: 2.2, y: 0 }); return g;   // ── m168d ── a Meshy person
     }
     function nakhriRun() {
       plane.position.set(...W3P(0, 0.505, 1.0));

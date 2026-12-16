@@ -182,16 +182,13 @@ export function createPourView(X, lv, sim, o = {}) {
   }
 
   /* ── the sample's low-poly figures (whole, a tool in hand) ── */
-  const skinCol = col(0xc58b5e);
-  function makeFigure(robeHex, clothHex, sashHex) {
-    const robeC = col(robeHex), clothC = col(clothHex), sashC = col(sashHex), g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    const part = (mg, parent, x, y) => { const m = new THREE.Mesh(mg.build(), figMat); m.castShadow = true; const p = new THREE.Group(); p.position.set(x, y, 0); p.add(m); parent.add(p); return p; };
-    const legM = () => new Merger().add(new THREE.CylinderGeometry(0.12, 0.11, 1.3, 6), skinCol, [0, -0.65, 0]).add(new THREE.BoxGeometry(0.22, 0.12, 0.38), clothC, [0, -1.3, 0.08]);
-    const legL = part(legM(), body, -0.2, 1.38), legR = part(legM(), body, 0.2, 1.38);
-    part(new Merger().add(new THREE.CylinderGeometry(0.42, 0.66, 1.65, 8), robeC, [0, 1.32, 0]).add(new THREE.CylinderGeometry(0.44, 0.44, 0.62, 8), robeC, [0, 2.35, 0]).add(new THREE.CylinderGeometry(0.47, 0.5, 0.16, 8), sashC, [0, 1.98, 0]).add(new THREE.CylinderGeometry(0.12, 0.14, 0.2, 6), skinCol, [0, 2.72, 0]).add(new THREE.IcosahedronGeometry(0.3, 1), skinCol, [0, 2.98, 0]).add(new THREE.SphereGeometry(0.33, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), clothC, [0, 3.0, -0.03], [-0.25, 0, 0]).add(new THREE.BoxGeometry(0.5, 0.5, 0.08), clothC, [0, 2.72, -0.28], [0.2, 0, 0]), body, 0, 0);
-    const armM = () => new Merger().add(new THREE.CylinderGeometry(0.1, 0.085, 1.05, 6), skinCol, [0, -0.52, 0]).add(new THREE.CylinderGeometry(0.15, 0.13, 0.55, 6), robeC, [0, -0.25, 0]).add(new THREE.IcosahedronGeometry(0.11, 0), skinCol, [0, -1.08, 0]);
-    const armL = part(armM(), body, -0.52, 2.55), armR = part(armM(), body, 0.52, 2.55);
-    swapDmut(g, POUR_IDS[(PN++) % POUR_IDS.length], { face: '+z' });   // ── m168d ── ירון 14.12: Meshy workers at the pour
+  // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder figures are deleted; a Meshy worker (3 amot) stands in the group,
+  // the limbs below are only the pivots the act turns (a tool hangs on the right arm's)
+  function makeFigure() {
+    const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+    const pivot = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p); return p; };
+    const legL = pivot(-0.2, 1.38), legR = pivot(0.2, 1.38), armL = pivot(-0.52, 2.55), armR = pivot(0.52, 2.55);
+    swapDmut(g, POUR_IDS[(PN++) % POUR_IDS.length], { face: '+z', height: 3.0, y: 0 });
     return { g, body, legL, legR, armL, armR, walk: 0 };
   }
   function poseWalk(f, phase, amt) { const s = Math.sin(phase) * 0.55 * amt; f.legL.rotation.x = s; f.legR.rotation.x = -s; f.body.position.y = Math.abs(Math.cos(phase)) * 0.06 * amt; }

@@ -21,14 +21,9 @@ export function kohenMesh(A, o = {}) {
     try { ambientDmut(g, id, GOVA.kit); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
   }
   // ── /m168 ──
-  const robe = A.mat(o.robe || WHITE, { flatShading: true, emissive: '#3A3A44', emissiveIntensity: 0.25 });
-  const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 2.1, 8), robe); body.position.y = 1.05; g.add(body);
-  const belt = new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.18, 8), A.mat(BELT, { flatShading: true })); belt.position.y = 1.45; g.add(belt);
-  const head = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), A.mat(SKIN, { flatShading: true })); head.position.y = 2.45; g.add(head);
-  const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
-  for (const s of [-1, 1]) { const arm = new T.Mesh(new T.CylinderGeometry(0.12, 0.14, 1.1, 6), robe); arm.position.set(s * 0.55, 1.6, 0.1); arm.rotation.x = -0.5; g.add(arm); }
-  g.traverse((q) => { q.castShadow = true; });
-  if (g.userData.dmut) for (const q of g.children) if (q.isMesh) q.visible = false;   // ── m168 ── (the Meshy one stands in their place)
+  // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder parts are deleted; empty places keep the children's order (callers
+  // reach for children[3], the turban's place)
+  for (const y of [1.05, 1.45, 2.45, 2.72]) { const p = new T.Object3D(); p.position.y = y; g.add(p); }
   A.G.add(g);
   return g;
 }

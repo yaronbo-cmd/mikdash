@@ -46,16 +46,11 @@ export function clearWorld() { if (W7.g) { while (W7.g.children.length) W7.g.rem
  *  deshen: a kohen with the pan walks from the heap over the altar's top, down the kevesh to the place east of it, and the ash heap
  *  grows there under him; maaracha: the logs land one by one on the altar's east, the lower row then the bridges, and the flame rises. */
 export function helperKohen(T) {
-  const g = new T.Group(), robe = mat(T, '#F4F1E8', { emissive: '#3A3A44', emissiveIntensity: 0.3 });
-  const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 2.1, 8), robe); body.position.y = 1.05; g.add(body);
-  const head = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), mat(T, '#D9A877')); head.position.y = 2.45; g.add(head);
-  const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
+  // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder body is deleted; a Meshy kohen (each one another face, in turn)
+  // stands in the group; this helper faces +x (callers turn it by atan2(dx, dz) − π/2), so the Meshy one (facing +z) is turned a quarter
+  const g = new T.Group();
   const light = new T.PointLight('#FFB35C', 30, 14, 1.6); light.position.y = 2.6; g.add(light);
-  // ── m168d ── ירון 14.12: no old figure left — a Meshy kohen (each one another face, in turn) stands in the group; this helper
-  // faces +x (callers turn it by atan2(dx, dz) − π/2), so the Meshy one (facing +z) is turned a quarter; the old parts stay, hidden
-  if (dmutOn()) {
-    try { const F = ambientDmut(g, HELPER_IDS[(HN++) % HELPER_IDS.length], GOVA.kit); F.root.rotation.y = Math.PI / 2; g.userData.dmut = F.id; body.visible = head.visible = tur.visible = false; } catch (e) { /* the old figure */ }
-  }
+  try { const F = ambientDmut(g, HELPER_IDS[(HN++) % HELPER_IDS.length], GOVA.kit); F.root.rotation.y = Math.PI / 2; g.userData.dmut = F.id; } catch (e) { /* */ }
   // ── /m168d ──
   return g;
 }

@@ -28,13 +28,16 @@ export const ADAM = 3.5;
  *  ChatGPT: 3.555; so the crowd stands ≈ 3.9 amot, a little over the audit's 3.6) */
 export const ACTOR_MODEL_H = 3.555;
 /** the glTF kohen (avodah/shift/hero35.js; the camp, the old shift) was set at 1.6 to stand in for the world's hero at 1.6: it
- *  shrinks in the hero's own ratio (its model's own height not yet measured by the robot) */
+ *  stands to its own true size. Its height, measured from assets/kohen.glb itself (rule 67 step 2, Gemini: "measure it"): the
+ *  skinned mesh at rest 0 to 2.203 (meshopt decoded, joints × inverse bind), and our cap (מצנפת) on the head bone (bone at
+ *  1.241, cap centre +0.98, half-height 0.21) tops it at ≈ 2.43. So at the old 1.6 it already stood ≈ 3.9 amot, not 6. */
+export const KOHEN_GLB_H = 2.43;
 
 export const MODES = Object.freeze({
   60: { id: '60', label: '6 אמות (היום)', hero: 1.6, kohen: 1, shoulder: false, headK: 1, handK: 1, wp: 1.6, partner: 1.6, actor: 1.1, hero35: 1.6 },
-  40: { id: '40', label: '4 אמות', partner: 4.0 / ACTOR_MODEL_H, hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: 4.0 / HERO_MODEL_H },
-  35: { id: '35', label: '3½ אמות', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: ADAM / HERO_MODEL_H },
-  '35k': { id: '35k', label: '3½ + מצלמה מהצד', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: ADAM / HERO_MODEL_H },
+  40: { id: '40', label: '4 אמות', partner: 4.0 / ACTOR_MODEL_H, hero: 4.0 / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: 4.0 / KOHEN_GLB_H },
+  35: { id: '35', label: '3½ אמות', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: false, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: ADAM / KOHEN_GLB_H },
+  '35k': { id: '35k', label: '3½ + מצלמה מהצד', partner: ADAM / ACTOR_MODEL_H, hero: ADAM / HERO_MODEL_H, kohen: ADAM / KOHEN_MESH_H, shoulder: true, headK: 1.08, handK: 1.15, wp: 1, actor: ADAM / ACTOR_MODEL_H, hero35: ADAM / KOHEN_GLB_H },
 });
 
 const qs = () => { try { return String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''); } catch (e) { return ''; } };

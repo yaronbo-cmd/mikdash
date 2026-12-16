@@ -33,6 +33,15 @@ export const KELIM = {
   // fell (h132/walls3d.js lieAfter) and hold nothing
   's09.walls': { stage: 9, pack: 'h132', kinds: ['strip'], cond: 'B', book: ['s09', 'form:wall:N'], label: 'ארבעת לוחות התבנית', big: true,
     holds: (M) => ORDER9.indexOf(blk9(M)) < ORDER9.indexOf('bare') },
+  // ── b171 run 4: the owner's decision on question 6 — the per-level souvenirs GO (condition A: a station's things stand only while its
+  //    own act runs; no act reads them: h132/world.js and h133/world.js draw them from the save's done list, nothing else touches them) ──
+  's09.keep.form': { stage: 9, pack: 'h132', kinds: ['form'], cond: 'A', book: ['s09', 'keep:form'], label: 'ערמות הטריזים לפי רמות' },
+  's09.keep.fill': { stage: 9, pack: 'h132', kinds: ['fill'], cond: 'A', book: ['s09', 'keep:fill'], label: 'סלי האבנים לפי רמות' },
+  's09.keep.strip': { stage: 9, pack: 'h132', kinds: ['strip'], cond: 'A', book: ['s09', 'keep:strip'], label: 'שכבות קורות החגורה לפי רמות' },
+  's09.keep.sikra': { stage: 9, pack: 'h132', kinds: ['sikra'], cond: 'A', book: ['s09', 'keep:sikra'], label: 'המחצלת וקערות הסיקרא לפי רמות' },
+  's10.keep.malben': { stage: 10, pack: 'h133', kinds: ['malben'], cond: 'A', book: ['s10', 'keep:w2'], label: 'החבלים המגולגלים לפי רמות (עבודה 2)' },
+  's10.keep.kevesh': { stage: 10, pack: 'h133', kinds: ['kevesh'], cond: 'A', book: ['s10', 'keep:w3'], label: 'הגלילים לפי רמות (עבודה 3)' },
+  's10.keep.nima': { stage: 10, pack: 'h133', kinds: ['nima'], cond: 'A', book: ['s10', 'keep:w4'], label: 'היתדות עם הנוצה לפי רמות (עבודה 4)' },
   // stage 10 · the altar: the heap of the fit stones by the kevesh's foot (h133/world.js stockHeap; its floor in floorAt)
   's10.stock': { stage: 10, pack: 'h133', kinds: ['nail', 'kevesh'], cond: 'A', book: ['s10', 'stock'], label: 'ערימת האבנים ליד רגל הכבש' },
   // stage 11 · the horns: the goldsmith's corner in the women's court (h134/world.js workshop): bench and awning, the test stand, the

@@ -9,10 +9,10 @@ const reset = () => { K69.on = true; for (const k of Object.keys(K69.run)) delet
 
 test('the list: no id written twice in the source, every row well formed', () => {
   const body = SRC.slice(SRC.indexOf('export const KELIM = {'), SRC.indexOf('/** the address book'));
-  const ids = [...body.matchAll(/^\s*'([a-z0-9]+\.[a-z0-9]+)':\s*\{/gm)].map((m) => m[1]);
+  const ids = [...body.matchAll(/^\s*'([a-z0-9]+(?:\.[a-z0-9]+)+)':\s*\{/gm)].map((m) => m[1]);
   assert.equal(ids.length, Object.keys(KELIM).length, 'rows in the source = rows in KELIM');
   assert.equal(new Set(ids).size, ids.length, 'duplicate id: ' + ids.filter((x, i) => ids.indexOf(x) !== i));
-  assert.ok(ids.length >= 23, 'the 23 tools of the inventory: ' + ids.length);
+  assert.ok(ids.length >= 30, 'the 30 rows of the inventory (23 + the 7 souvenir rows of stages 9 and 10, question 6): ' + ids.length);
   for (const [id, it] of Object.entries(KELIM)) {
     assert.ok(['A', 'B', 'C'].includes(it.cond), id + ' cond');
     assert.ok(typeof it.pack === 'string' && it.pack, id + ' pack');
@@ -100,4 +100,18 @@ test('holdDeep: hides the group and every mesh, gives back only what it hid', ()
   assert.equal(g.visible, false); assert.equal(a.visible, false); assert.equal(a.castShadow, false); assert.equal(b.visible, false);
   holdDeep(g, true);
   assert.equal(g.visible, true); assert.equal(a.visible, true); assert.equal(a.castShadow, true); assert.equal(b.visible, false, 'hidden for its own reason stays hidden');
+});
+
+test('question 6: the per-level souvenirs of stages 9 and 10 are condition A, each standing only for its own act', () => {
+  reset();
+  const rows = { 's09.keep.form': ['h132', 'form'], 's09.keep.fill': ['h132', 'fill'], 's09.keep.strip': ['h132', 'strip'], 's09.keep.sikra': ['h132', 'sikra'],
+    's10.keep.malben': ['h133', 'malben'], 's10.keep.kevesh': ['h133', 'kevesh'], 's10.keep.nima': ['h133', 'nima'] };
+  for (const [id, [pack, kind]] of Object.entries(rows)) {
+    const it = KELIM[id]; assert.ok(it, id); assert.equal(it.cond, 'A', id); assert.equal(it.pack, pack, id); assert.deepEqual(it.kinds, [kind], id);
+    assert.equal(shown(id, {}), false, id + ': no act → down');
+    actOn(pack, kind); assert.equal(shown(id, {}), true, id + ': its own act → up');
+    actOff(pack); actOn(pack, 'other'); assert.equal(shown(id, {}), false, id + ': another act of the stage → down'); actOff(pack);
+    K69.on = false; assert.equal(shown(id, {}), true, id + ': ?k69=0 → as build 168'); K69.on = true;
+  }
+  reset();
 });

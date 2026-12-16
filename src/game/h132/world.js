@@ -182,13 +182,17 @@ function sync(X, M) {
     box(X, Mt.y9red, B[0] - e, y - h, B[1] - e, B[2] + e, y + h, B[1], D); box(X, Mt.y9red, B[0] - e, y - h, B[3], B[2] + e, y + h, B[3] + e, D);
     box(X, Mt.y9red, B[0] - e, y - h, B[1], B[0], y + h, B[3], D); box(X, Mt.y9red, B[2], y - h, B[1], B[2] + e, y + h, B[3], D);
   }
-  keeps(X, Mt, D, st.done || []);
+  keeps(X, Mt, D, st.done || [], M);   // ── b171 ── (M: rule 69, the owner's question 6 — the per-level souvenirs come down) ── /b171 ──
 }
 /** (review R8) what stays at each station: one more of the work's own things for each of its levels in the save's done list (form1..3 →
  *  stacks of wedges, fill → baskets of stones, strip → layers of belts, sikra → bowls with the red in them); nothing written, no sign */
 export function keepCount(done, k) { return [1, 2, 3].filter((lv) => done.includes(k + lv)).length; }
-function keeps(X, Mt, D, done) {
+const keepCountAll = keepCount;   // ── b171 ── ── /b171 ──
+function keeps(X, Mt, D, done, M) {
   const Tt = X.THREE, K = S9.keep, y = F;
+  // ── b171 ── (rule 69, the owner's decision on question 6: the souvenirs of the finished levels GO — condition A: a station's things
+  //    stand only while its own act runs; ?k69=0 = build 168's world, every one drawn. The save's done list is only read) ── /b171 ──
+  const keepCount = (dn, k) => (k69Shown('s09.keep.' + k, M) ? keepCountAll(dn, k) : 0);
   if (!SH9.kgeo) {
     const wedge = new Tt.CylinderGeometry(0.42, 0.42, 1.3, 3); wedge.rotateZ(Math.PI / 2);   // (a three-sided log: a wedge lying)
     const basket = new Tt.CylinderGeometry(0.62, 0.46, 0.75, 10); basket.translate(0, 0.375, 0);

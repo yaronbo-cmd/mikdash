@@ -12,6 +12,7 @@ const OUT = '/home/user/scratch/k69/play/';
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
   const pg = await ctx.newPage(); const errs = [];
+  if (process.env.CLOCK) await pg.clock.install({ time: new Date(process.env.CLOCK) });   // (the game follows the real hour: a daytime visit)
   pg.on('pageerror', (e) => errs.push(String(e).slice(0, 300)));
   const T0 = Date.now(); const log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0)}s]`, ...a);
   const wait = (ms) => pg.waitForTimeout(ms); const H = (f, a) => pg.evaluate(f, a);
@@ -31,9 +32,10 @@ const OUT = '/home/user/scratch/k69/play/';
   for (let i = 0; i < 120; i++) { if ((await phase()) === 'walk') break; await wait(2000); }
   log('WALK', await probe());
   const enter = async () => {
-    const id = await H((k) => { const q = __T.game.h109.openList().find((x) => x.k === k); return q && q.id; }, KIND);
+    let id = await H((k) => { const q = __T.game.h109.openList().find((x) => x.k === k); return q && q.id; }, KIND);
     log('open', await H(() => JSON.stringify(__T.game.h109.openList())), '→', id);
-    if (!id) return false;
+    if (!id && !process.env.FORCE) return false;
+    if (!id) { id = KIND + '1'; log('forced id', id); }
     await H((id) => __T.game.h109._goId(id), id); await wait(1500); await H(() => __T.game.h109._tp());
     for (let i = 0; i < 60; i++) { if ((await phase()) === 'act') break; await wait(1500); if (i % 5 === 4) await H(() => __T.game.h109._tp()); }
     await wait(3000); log('ACT', await probe()); return true;
@@ -60,6 +62,9 @@ const OUT = '/home/user/scratch/k69/play/';
     for (let i = 0; i < 3; i++) { await wait(700); log('CLOSED+' + i, await probe()); }
     for (let i = 0; i < 20; i++) { if ((await phase()) === 'walk' && !(await H(() => !!document.querySelector('.b41-sumL')))) break; await wait(1000); }
     await wait(2000); log('AFTER', await probe());
+    for (let i = 0; i < 4; i++) { const c = await H(() => { const b = [...document.querySelectorAll('button')].find((e) => e.offsetParent && e.innerText.trim() === 'המשך'); if (b) { b.click(); return 1; } return 0; }); if (!c) break; await wait(2500); }
+    await wait(2500);
+    try { await pg.screenshot({ path: OUT + `after-${STAGE}-${KIND}-${K0 ? 'k0' : 'k1'}.jpg`, type: 'jpeg', quality: 85, timeout: 60000 }); } catch (e) { log('shot failed'); }
   };
   if (await enter()) {
     if (MODE === 'exit') {

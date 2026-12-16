@@ -8,16 +8,16 @@ import F04 from '../../../assets/dmuyot/04-naara-chag.glb';
 import F05 from '../../../assets/dmuyot/05-naar-zakan-avoda.glb';
 import F06 from '../../../assets/dmuyot/06-naar-zakan-kehuna.glb';
 import F07 from '../../../assets/dmuyot/07-kohen-gadol-zahav-v5.glb';   // ── m168d ── v5 (ירון's notes; the older file kept)
-import F08 from '../../../assets/dmuyot/08-kohen-gadol-lavan.glb';
+import F08 from '../../../assets/dmuyot/08-kohen-gadol-lavan-v4.glb';   // ── m168k ── v4 realistic-cute (ירון 16.12 05:44 "1-7 מאושר"; old file kept)
 import F09 from '../../../assets/dmuyot/09-kohen-memune-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
-import F10 from '../../../assets/dmuyot/10-kohen-shura.glb';
+import F10 from '../../../assets/dmuyot/10-kohen-shura-v4.glb';   // ── m168k ──
 import F11 from '../../../assets/dmuyot/11-levi-meshorer-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F12 from '../../../assets/dmuyot/12-levi-shoer-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F13 from '../../../assets/dmuyot/13-uman-bniya-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F14 from '../../../assets/dmuyot/14-menahel-avoda-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
 import F15 from '../../../assets/dmuyot/15-socher-v4.glb';   // ── m168d ── v4 (ירון's notes; the older file kept)
-import F16 from '../../../assets/dmuyot/16-ole-regel.glb';
-import F17 from '../../../assets/dmuyot/17-olat-regel.glb';
+import F16 from '../../../assets/dmuyot/16-ole-regel-v4.glb';   // ── m168k ──
+import F17 from '../../../assets/dmuyot/17-olat-regel-v4.glb';   // ── m168k ──
 // ── m168f ── five variety figures (14.12 evening, Meshy creation thread: realistic, head coverings, 12 clips each)
 import F83 from '../../../assets/dmuyot/83-ole-regel-kehe-v1.glb';
 import F84 from '../../../assets/dmuyot/84-ole-regel-zaken-v1.glb';
@@ -46,6 +46,9 @@ import T24 from '../../../assets/kelim/24-makevet-v4.glb';
 import T25 from '../../../assets/kelim/25-izmel-v4.glb';
 import T26 from '../../../assets/kelim/26-makosh-v4.glb';
 import T30 from '../../../assets/kelim/30-anach-v4.glb';
+// ── m168k ── fig and pomegranate trees (BOOK.olam.peirot)
+import O95 from '../../../assets/olam/k95-etz-teena.glb';
+import O96 from '../../../assets/olam/k96-etz-rimon.glb';
 import K80 from '../../../assets/kelim/80-lechem-hapanim-v1.glb';   // ── m168f ── the showbread loaf (Menachot 94b: an open box, four horns)
 
 import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
@@ -109,6 +112,7 @@ globalThis.__KELIM_FILES = {
   '21b-ben-yona': K6,
   '22-shor-masa': K7,
   '80-lechem-hapanim': K80,
+  'k95-etz-teena': O95, 'k96-etz-rimon': O96,   // ── m168k ──
   '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30,   // ── m168j ──
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
   '74-manof-galgal-v4': B74, '77-chatzuvat-harama-v3': B77, '78-kanenet-v3': B78, '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools

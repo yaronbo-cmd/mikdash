@@ -173,6 +173,10 @@ function makeBook() {
       ],
       derech: [[290, -250], [300, -200], [288, -150], [305, -90], [292, 140], [300, 200], [310, 260], [288, 320]].map(([x, z], i) => ['k11-etz-zayit', x, z, 12 + (i % 3) * 2, i * 1.7]),
       kidron: [[335, -40], [345, 20], [332, 80], [350, -110], [355, 60]].map(([x, z], i) => ['k15-dekel-tamar', x, z, 20 + (i % 2) * 4, i * 2.3]),
+      // ── m168k ── fig and pomegranate trees (Meshy 95, 96; 16.12) among the olives on the Kidron slope: the fruit of the Land
+      // (Deut 8:8), height 7–9 amot; never on the platform
+      peirot: [['k95-etz-teena', 296, -30, 8.5, 0.4], ['k96-etz-rimon', 284, 30, 7, 1.9], ['k95-etz-teena', 303, 100, 9, 3.1], ['k96-etz-rimon', 297, 170, 6.5, 0.8],
+        ['k95-etz-teena', 286, 230, 8, 2.2], ['k96-etz-rimon', 302, -120, 7, 4.0], ['k96-etz-rimon', 312, -170, 6.5, 5.1], ['k95-etz-teena', 296, 290, 8.5, 1.3]],
       near: 200,   // (amot: beyond it a prop is not drawn)
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down

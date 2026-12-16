@@ -93,7 +93,7 @@ for (const f of NEW) {
   const FIX = { 'naar-zakan-kehuna': { x: 0.084, rx: 0.05 } };
   if (FIX[id] && e3.length === 2) { e3[0][0] = -FIX[id].x; e3[1][0] = FIX[id].x; if (FIX[id].rx) e3[0][3] = e3[1][3] = FIX[id].rx; }
   // the newer, more realistic faces (v4/v5): small eyes the colour test misses (checked with faces17 BL=2): no blink for now
-  const NOEYES = new Set(['kohen-gadol-zahav', 'kohen-memune', 'levi-meshorer', 'levi-shoer', 'uman-bniya', 'menahel-avoda', 'socher']);
+  const NOEYES = new Set(['kohen-gadol-zahav', 'kohen-memune', 'levi-meshorer', 'levi-shoer', 'uman-bniya', 'menahel-avoda', 'socher', 'kohen-gadol-lavan', 'kohen-shura', 'ole-regel', 'olat-regel']);   // ── m168k ── (ירון 15.12: blink for the heroes only)
   if (NOEYES.has(id)) e3.length = 0;
   eyes3[id] = e3;
   res[id] = eyes.map((e) => { const px = Math.max(4, (e.x1 - e.x0) * 0.75), py = Math.max(4, (e.y1 - e.y0) * 0.75);

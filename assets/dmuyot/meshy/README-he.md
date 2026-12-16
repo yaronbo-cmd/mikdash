@@ -48,11 +48,11 @@
 | mikdash-31-chevel-mida.glb | חבל מידה (שגוי: יצור ספירלי; הוחלף ב-31-chevel-mida-v2) (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 10.3MB |
 | mikdash-32-manof-yad.glb | מנוף יד (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 5.9MB |
 | mikdash-33-teriz.glb | טריז (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 6.8MB |
-| mikdash-34-sal.glb | סל | כלי | 9.3MB |
-| mikdash-35-kad-mayim.glb | כד מים | כלי | 5.4MB |
-| mikdash-36-sulam.glb | סולם | כלי | 5.2MB |
+| mikdash-34-sal.glb | סל (הוחלף ב-v4 מהקהילה, 16.12) | כלי | 9.3MB |
+| mikdash-35-kad-mayim.glb | כד מים (הוחלף ב-v4 מהקהילה, 16.12) | כלי | 5.4MB |
+| mikdash-36-sulam.glb | סולם (הוחלף ב-v4 מהקהילה, 16.12) | כלי | 5.2MB |
 | mikdash-37-alunka.glb | אלונקה (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.4MB |
-| mikdash-38-galgelet.glb | גלגלת | כלי | 8.0MB |
+| mikdash-38-galgelet.glb | גלגלת (הוחלף ב-v4 מהקהילה, 16.12) | כלי | 8.0MB |
 | mikdash-39-kaf-tayachim.glb | כף טייחים (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 5.5MB |
 | mikdash-40-et.glb | את (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 7.4MB |
 | mikdash-41-megila.glb | מגילה (הוחלף ב-v4, ריאליסטי 15.12) | כלי | 6.1MB |
@@ -202,3 +202,7 @@
 | mikdash-94-delet-nikanor-v1.glb | דלת ניקנור, כנף נחושת אחת (חדש) | כלי | 15.3MB |
 | mikdash-95-etz-teena-v1.glb | עץ תאנה, 100K (חדש) | כלי | 30.7MB |
 | mikdash-96-etz-rimon-v1.glb | עץ רימון, כ-91K (חדש) | כלי | 22.8MB |
+| mikdash-34-sal-v4.glb | סל (עותק של kehila-09, CC0) | כלי | 3.5MB |
+| mikdash-35-kad-mayim-v4.glb | כד מים (עותק של kehila-06, CC0) | כלי | 2.3MB |
+| mikdash-36-sulam-v4.glb | סולם (עותק של kehila-34, CC0) | כלי | 2.8MB |
+| mikdash-38-galgelet-v4.glb | גלגלת (עותק של kehila-32, CC0) | כלי | 2.6MB |

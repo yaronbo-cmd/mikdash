@@ -58,7 +58,7 @@ export function wrapPack172(P, env = {}) {
       LF.used = true;
       const P0 = placeOf(f.id), b0 = act.begin, u0 = act.update;
       let hold = 0, own = null;
-      act.begin = () => { const sh = X.shot; X.shot = (e, a, d) => { own = [e, a, d]; }; try { b0(); } finally { X.shot = sh; } hold = 2.2;   /* rule 67 r1: 1.4 → 2.2 s */ X.shot(P0.cam.eye, P0.cam.aim, 0.45); };
+      act.begin = () => { const sh = X.shot; X.shot = (e, a, d) => { own = [e, a, d]; }; try { b0(); } finally { X.shot = sh; } hold = 2.5;   /* rule 67 r1: 1.4 → 2.2 s; r3: +0.3 s at the end, the shadow at his work before the cut */ X.shot(P0.cam.eye, P0.cam.aim, 0.45); };
       act.update = (dt) => { if (hold > 0) { hold -= dt; if (hold <= 0 && own) X.shot(own[0], own[1], 0.7); return; } return u0(dt); };
       return act;
     } };

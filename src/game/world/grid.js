@@ -2563,7 +2563,11 @@ function sod(s04, s05) {
     floor: s05.court.floor,
     chamber: { x0: wood.x0, x1: wood.x1, z0: wood.z0, z1: wood.z1, door: wood.door, doorZ: wood.doorZ },
     // part 1–3: the odd slab (2×2, the far NW corner of the chamber), the stand by the door (radius 2.5), the candle (night level)
-    slab: { x: 107, z: -63.5, size: 2, bright: 0.06, seamShift: 0.125 },   // (3 fingers = 3/24 amah)
+    // (build 173's gate, §3.3: the spec's (107, −63.5) lies 1.2 amot from station 2's rejects' pile (h130/wood3d.js pileSpot('out'):
+    //  logs 4–6 long across x 109 … 115, z −57.5 … −62.3, up to 3 rows) and the pile stands across the stand→slab sightline once it
+    //  holds level 3's logs; moved along z only, 8 amot south (the rule allows 10): the sightline is clear for any pile, the slab
+    //  still in the chamber's north-west quarter, far from the door. Report: docs/makel/bniya-173-gate-he.md)
+    slab: { x: 107, z: -55.5, size: 2, bright: 0.06, seamShift: 0.125, specZ: -63.5 },   // (3 fingers = 3/24 amah)
     stand: { x: 121, z: -33, r: 2.5 },
     candle: { x: 124, z: -31 },
     // the 13 lights, in the Mishnah's order (Shekalim 6:3): south W→E, north W→E, east, west; 30 amot over the floor; no names shown
@@ -2595,7 +2599,7 @@ function sod(s04, s05) {
   };
   const E = [];
   const e = (id, kind, x, z, label, src = ILL, more) => E.push(ent(id, kind, x, z, label, src, more));
-  e('sod:slab', 'slab', C.slab.x, C.slab.z, 'המרצפת המשונה מחברותיה (2×2), בפינה הצפונית מערבית של לשכת העצים', 'שקלים ו, ב; המיקום בלשכה: המחשה', { y: C.floor });
+  e('sod:slab', 'slab', C.slab.x, C.slab.z, 'המרצפת המשונה מחברותיה (2×2), ברבע הצפוני מערבי של לשכת העצים (הוזזה 8 אמות דרומה בשער שלפני הקוד)', 'שקלים ו, ב; המיקום בלשכה: המחשה', { y: C.floor });
   e('sod:stand', 'stand', C.stand.x, C.stand.z, 'נקודת העמידה ליד הדלת (רדיוס 2.5); מכאן מביטים אל המרצפת', ILL, { y: C.floor });
   e('sod:candle', 'candle', C.candle.x, C.candle.z, 'הנר שליד הדלת (כניסה ל"המתליע בלילה")', ILL, { y: C.floor });
   for (const L of C.lights) if (/^sod:/.test(L.id)) e(L.id, 'light', L.x, L.z, 'נקודת אור סמלית (צד ' + { S: 'דרום', N: 'צפון', E: 'מזרח', W: 'מערב' }[L.side] + '), 30 אמות מעל הרצפה', 'שקלים ו, ג; המיקום: המחשה', { y: C.lightY });

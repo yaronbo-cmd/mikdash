@@ -12,8 +12,9 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { BOOK } from '../../src/game/world/grid.js';
 import { PLAT } from '../../src/mount.js';
+import { WD, AX, pileSpot } from '../../src/game/h130/wood3d.js';
 
-const S = BOOK.sod, out = [], bad = [];
+const S0 = BOOK.sod, S = process.env.SOD_SPEC ? { ...S0, slab: { ...S0.slab, z: S0.slab.specZ, specZ: null } } : S0, out = [], bad = [];   // (SOD_SPEC=1: the spec's own slab place, for the record)
 const n = (v) => (Number.isInteger(v) ? String(v) : (+v).toFixed(2));
 // every address of the book outside sod: entries, then any {x, z} or [x, z] the section keeps (labelled by its path)
 const pts = [];
@@ -98,13 +99,34 @@ for (const p of newPts.slice(0, 3)) {
 const sq = [S.slab.x - 1, S.slab.z - 1, S.slab.x + 1, S.slab.z + 1], sw = walls.find((w) => w.r[0] < sq[2] && w.r[2] > sq[0] && w.r[1] < sq[3] && w.r[3] > sq[1]);
 out.push('', `ריבוע המרצפת (x ${sq[0]} עד ${sq[2]}, z ${sq[1]} עד ${sq[3]}): ${sw ? '**נוגע בקיר ' + sw.id + '**' : 'רחוק מהקירות'}.`, '');
 if (sw) bad.push('sod:slab:wall');
+// the sightline from the stand to the slab (§6) past station 2's things as the game draws them (h130/wood3d.js): the two trestles,
+// and the two piles FULL (a child who finished the station's three levels: 9 logs each, 4–6 long; the worst case)
+{
+  const W5 = BOOK.s05.wood, logs = [];
+  const LOGS9 = [[4, 0.35], [3.8, 0.33], [4.1, 0.35], [4.2, 0.36], [4, 0.34], [4, 0.36], [6, 0.5], [6, 0.5], [6.1, 0.51]], rmax = 0.52;
+  for (const side of ['out', 'clean']) LOGS9.forEach(([L, r], n) => { const p = pileSpot(side, n, rmax), ax = side === 'clean' ? [0, 1] : [Math.cos(p.yaw), -Math.sin(p.yaw)];
+    logs.push({ id: 'pile:' + side + ':' + n, a: [p.x - ax[0] * L / 2, p.z - ax[1] * L / 2], b: [p.x + ax[0] * L / 2, p.z + ax[1] * L / 2], r, top: p.y + r }); });
+  for (const sgn of [-1, 1]) { const c = [W5.trestles[0] + AX.U[0] * WD.SPAN * sgn, W5.trestles[1] + AX.U[1] * WD.SPAN * sgn]; logs.push({ id: 'trestle' + (sgn < 0 ? 'A' : 'B'), a: c, b: c, r: WD.TW / 2, top: WD.TH }); }
+  const segD = (p, q) => { const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], L2 = dx * dx + dz * dz; const t = L2 ? Math.max(0, Math.min(1, ((p[0] - q.a[0]) * dx + (p[1] - q.a[1]) * dz) / L2)) : 0; return Math.hypot(p[0] - q.a[0] - t * dx, p[1] - q.a[1] - t * dz); };
+  const sl = S.slab, sd = S.stand, Ls = Math.hypot(sl.x - sd.x, sl.z - sd.z);
+  out.push('## 5. קו הראייה מנקודת העמידה אל המרצפת (פרק 6)', '', `נבדק מול החמורים ומול שתי הערמות של תחנה 2 **מלאות** (ילד שסיים את שלוש הרמות: 9 בולים בכל ערמה, כפי ש־\`pileSpot\` מציירת אותן). הקו: מ־(${sd.x}, ${sd.z}) אל (${sl.x}, ${sl.z}), ${Ls.toFixed(1)} אמות. בעין בגובה 5 אמות מעל הרצפה.`, '');
+  let block = null, nearest = null;
+  for (let s2 = 0; s2 <= Ls - 1; s2 += 0.1) { const x = sd.x + ((sl.x - sd.x) * s2) / Ls, z = sd.z + ((sl.z - sd.z) * s2) / Ls, eyeH = 5 * (1 - s2 / Ls);
+    for (const q of logs) { const d = segD([x, z], q) - q.r; if (!nearest || d < nearest.d) nearest = { d, q, s2 }; if (d < 0.15 && q.top >= eyeH - 0.05) block = block || { q, x, z }; } }
+  // the slab's square against the piles
+  let touch = null; for (const q of logs) { const d = Math.max(0, segD([sl.x, sl.z], q) - q.r - 1); if (!touch || d < touch.d) touch = { d, q }; }
+  out.push(`- הכי קרוב לקו: \`${nearest.q.id}\`, ${Math.max(0, nearest.d).toFixed(2)} אמות ממנו.`, `- חסימה: ${block ? '**כן**, ' + block.q.id : 'אין'}.`, `- הרווח בין ריבוע המרצפת לבול הקרוב: ${touch.d.toFixed(2)} אמות (\`${touch.q.id}\`).`, '');
+  if (sl.specZ != null && sl.specZ !== sl.z) out.push(`**הזזה:** באפיון המרצפת ב־(${sl.x}, ${sl.specZ}). שם היא 1.2 אמות מערמת הפסולים, והערמה המלאה עומדת על קו הראייה. לפי כלל השער (הזזה לאורך z בלבד, עד 10 אמות) היא הוזזה ל־z ${sl.z} (${Math.abs(sl.z - sl.specZ)} אמות דרומה). x לא השתנה.`, '');
+  if (block || touch.d < 0.5) bad.push('sod:slab:sightline');
+}
 // the passage's box
 const P = S.pass, box = [P.x0, P.parapet.N, P.parapet.E, P.parapet.S], inBox = others.filter((o) => inR(o.x, o.z, box, 1));
 out.push('## 4. המעבר המערבי', '', `תיבת המעבר עם המעקה: x ${box[0]} עד ${box[2]}, z ${box[1]} עד ${box[3]} (ועוד אמה סביב). כתובות קיימות בתוכה: ${inBox.length ? inBox.map((o) => '`' + o.id + '`').join(', ') : 'אין'}.`, '');
 out.push(`המדרגות: ${P.steps} × שלח ${P.tread} = ${P.steps * P.tread} אמות, ועוד רחבה של ${P.landing}: מ־x ${P.x1} עד ${P.x1 - P.steps * P.tread - P.landing} (שפת הרחבה ${PLAT.X0}). ירידה ${P.steps * P.rise} אמות: הסף ב־y ${P.sill}.`, '');
 if (inBox.length) bad.push('pass:box');
 if (Math.abs(P.x1 - P.steps * P.tread - P.landing - PLAT.X0) > 1e-6) bad.push('pass:length');
-out.push('## תוצאה', '', bad.length ? '**נמצאו התנגשויות:** ' + bad.join(', ') : 'אין התנגשות. אף כתובת לא זזה.', '');
+const moved = S.slab.specZ != null && S.slab.specZ !== S.slab.z;
+out.push('## תוצאה', '', bad.length ? '**נמצאו התנגשויות:** ' + bad.join(', ') : moved ? `אין התנגשות. כתובת אחת זזה: \`sod:slab\` (z ${S.slab.specZ} → ${S.slab.z}, פרק 5). כל השאר במקומן.` : 'אין התנגשות. אף כתובת לא זזה.', '');
 const file = fileURLToPath(new URL('../../docs/makel/bniya-173-gate-he.md', import.meta.url));
 writeFileSync(file, out.join('\n'));
 console.log(out.join('\n'));

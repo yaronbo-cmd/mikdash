@@ -20,6 +20,9 @@ import { HEICHAL, ULAM, KODESH, LEVEL } from '../../places.js';
 import { PLAT } from '../../mount.js';
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { giborA } from '../dmuyot/gibor.js';
+import { groundAt, pointAt, lightsOf, segOf } from './route.js';
+import { createWay, KID_GATE } from './way.js';
+import { start81 } from './ch81.js';
 
 const SAVE_KEY = 'mikdash.sod.v1';
 const D2R = Math.PI / 180;
@@ -36,9 +39,9 @@ const GREY = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true 
 const M = { mount: GREY('#a29d93'), court: GREY('#b9b3a7'), wall: GREY('#c9c3b6'), wallDark: GREY('#aba597'), house: GREY('#d6d1c6'), soreg: GREY('#8f897d'),
   wood: GREY('#8a7b66'), woodEnd: GREY('#b8a688'), grout: new THREE.MeshBasicMaterial({ color: '#5c5448' }) };
 function box(x0, y0, z0, x1, y1, z1, mat) { const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return m; }
-function greyWorld(scene, colliders) {
+function greyWorld(scene, colliders, withPlat = true) {
   const g = new THREE.Group(); g.name = 'sod:grey'; scene.add(g);
-  g.add(box(PLAT.X0, -2, PLAT.Z0, PLAT.X1, 0, PLAT.Z1, M.mount));
+  if (withPlat) g.add(box(PLAT.X0, -2, PLAT.Z0, PLAT.X1, 0, PLAT.Z1, M.mount));   // (stage 2: way.js lays the platform with the passage's hole)
   // the women's court (floor 6) and its walls and chambers at their built tops (BOOK.s05.walls, gal.wallTops)
   const S5 = BOOK.s05, C5 = S5.court, tops = S5.gal.wallTops, P = S5.gal.passage;
   g.add(box(C5.x0, 0, C5.z0, C5.x1, C5.floor, C5.z1, M.court));
@@ -50,7 +53,7 @@ function greyWorld(scene, colliders) {
   // the courts' outer wall (BOOK.s02.side, 6 thick) west of the women's court, the court of Israel and the priests' (floor 16)
   const SD = BOOK.s02.side, T = 3;
   g.add(box(SD.W.c + T, 0, SD.N.c + T, 6, LEVEL.azara, SD.S.c - T, M.court));
-  for (const [x0, z0, x1, z1] of [[SD.W.c - T, SD.N.c - T, 0, SD.N.c + T], [SD.W.c - T, SD.S.c - T, 0, SD.S.c + T], [SD.W.c - T, SD.N.c - T, SD.W.c + T, SD.S.c + T]]) g.add(box(x0, 0, z0, x1, 40, z1, M.wall));
+  for (const [x0, z0, x1, z1] of [[SD.W.c - T, SD.N.c - T, 0, SD.N.c + T], [SD.W.c - T, SD.S.c - T, 0, SD.S.c + T], [SD.W.c - T, SD.N.c - T, SD.W.c + T, SD.S.c + T]]) { g.add(box(x0, 0, z0, x1, 40, z1, M.wall)); colliders.push({ r: [x0, z0, x1, z1], top: 40 }); }
   // the house (places.js: the Ulam 100 wide, the Heichal and the Kodesh HaKodashim, their upper storeys), grey blocks
   g.add(box(ULAM.x0 - 4, LEVEL.heichal, -50, ULAM.x1 + 5, 122, 50, M.house));
   g.add(box(KODESH.x0 - 17, LEVEL.heichal, -35, HEICHAL.x1, 122, 35, M.house));
@@ -58,6 +61,8 @@ function greyWorld(scene, colliders) {
   const L3 = BOOK.s03n.line, GAP = BOOK.s03n.gap, H = 1.67, t = 0.3;
   g.add(box(L3.x0, 0, L3.z0 - t, L3.x1, H, L3.z0 + t, M.soreg), box(L3.x0, 0, L3.z1 - t, L3.x1, H, L3.z1 + t, M.soreg), box(L3.x0 - t, 0, L3.z0, L3.x0 + t, H, L3.z1, M.soreg));
   g.add(box(L3.x1 - t, 0, L3.z0, L3.x1 + t, H, GAP[0], M.soreg), box(L3.x1 - t, 0, GAP[1], L3.x1 + t, H, L3.z1, M.soreg));
+  // (stage 2: the soreg stops the walk; its only way through is the east gap)
+  for (const r of [[L3.x0, L3.z0 - t, L3.x1, L3.z0 + t], [L3.x0, L3.z1 - t, L3.x1, L3.z1 + t], [L3.x0 - t, L3.z0, L3.x0 + t, L3.z1], [L3.x1 - t, L3.z0, L3.x1 + t, GAP[0]], [L3.x1 - t, GAP[1], L3.x1 + t, L3.z1]]) colliders.push({ r, top: H, low: true });
   return g;
 }
 
@@ -96,6 +101,7 @@ function plainFigure(h) {
 /* ───────── the page ───────── */
 export function startSod({ renderer = null, canvas = null, root = document.body, onExit = null, hash = location.hash } = {}) {
   const O = optsOf(hash), L0 = linkState(hash), st = L0.st;
+  const STAGE2 = L0.mode !== 'nopass' && !/[#&]nopass\b/.test(hash);   // stage 2 (parts 4–6) on; &nopass = the stage-1 page as it was
   const run = { lastTap: null };
   if (!renderer) {
     canvas = canvas || Object.assign(document.createElement('canvas'), { id: 'sod-c' });
@@ -117,7 +123,7 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
   const sun = new THREE.DirectionalLight('#fff0d8', 1.4); sun.position.set(60, 70, 140); scene.add(sun);
   const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.2, 3000);
   const colliders = [], solids = [];
-  greyWorld(scene, colliders);
+  greyWorld(scene, colliders, !STAGE2);
   stationThings(scene, solids);
 
   /* the chamber's floor: the slabs (instanced), each a little off its place (an old floor). As the child's look nears the exact
@@ -208,13 +214,17 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
   if (!useDmut) scene.add(hero.root);
   hero.root.visible = true;
   const kid = { x: L0.kid.x, z: L0.kid.z, h: L0.kid.h, vx: 0, vz: 0, act: null };
-  const kidY = () => (kid.x > ch.x0 && kid.x < ch.x1 && kid.z > ch.z0 && kid.z < ch.z1 ? FLOOR + TT : FLOOR);
+  const groundK = () => (kid.x > ch.x0 && kid.x < ch.x1 && kid.z > ch.z0 && kid.z < ch.z1 ? FLOOR + TT : STAGE2 ? groundAt(kid.x, kid.z) : FLOOR);
+  kid.y = groundK();
+  const kidY = () => kid.y;   // (smoothed each frame: the passage's steps)
   const heroAct = (a, opt) => { try { hero.play(a, opt || {}); } catch (e) { /* */ } kid.act = a; };
 
   /* the camera: behind the child, the right thumb's drag turns it (yaw) and lifts it (pitch); never through a wall */
   const cam = { h: L0.kid.h, ph: 0.36, R: 8.5, fov: 55, snap: null, seen: false, aTarget: 0, a: 0, lookY: 2.2, cine: null };
   const ray = new THREE.Ray(), b3 = new THREE.Box3(), hitP = new THREE.Vector3();
-  const BOXES = colliders.map((c) => new THREE.Box3(new THREE.Vector3(Math.min(c.r[0], c.r[2]), 0, Math.min(c.r[1], c.r[3])), new THREE.Vector3(Math.max(c.r[0], c.r[2]), c.top, Math.max(c.r[1], c.r[3]))));
+  const BOXES = [];
+  const boxesFrom = () => { BOXES.length = 0; for (const c of colliders) if (!c.low) BOXES.push(new THREE.Box3(new THREE.Vector3(Math.min(c.r[0], c.r[2]), c.y0 != null ? c.y0 : 0, Math.min(c.r[1], c.r[3])), new THREE.Vector3(Math.max(c.r[0], c.r[2]), c.top, Math.max(c.r[1], c.r[3])))); };
+  boxesFrom();
   function camFwd() { return { x: Math.sin(cam.h), z: -Math.cos(cam.h) }; }
 
   /* ───────── the screen (Hebrew, RTL) ───────── */
@@ -248,7 +258,7 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
 </style>
 <div class="s-thumb l"></div><div class="s-thumb r"></div><div class="s-dim"></div><div class="s-flash"></div><div class="s-joy"><i></i></div>
 <div class="s-big"></div><div class="s-pts"></div><div class="s-quote"></div>
-<button class="s-x" aria-label="יציאה">✕</button><div class="s-tag">אב-טיפוס אפור · סוד הארון · חלקים 1 עד 3</div>
+<button class="s-x" aria-label="יציאה">✕</button><div class="s-tag">אב-טיפוס אפור · סוד הארון · ${STAGE2 ? 'חלקים 1 עד 6' : 'חלקים 1 עד 3'}</div>
 ${O.debug ? '<div class="s-dbg"></div>' : ''}
 <div class="s-rot">סובבו את הטלפון לרוחב</div>`;
   const $ = (s) => ui.querySelector(s);
@@ -268,12 +278,14 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   }
   const hideCard = () => { if (card) { card.remove(); card = null; } };
   const SOL = 'לבודק בלבד: המרצפת המשונה נמצאת ברבע הצפוני מערבי של הלשכה, הרחוק מהדלת, ממש לפני ערמת הבולים הפסולים. עמדו ממש בפנים, ליד הדלת, וסובבו את המצלמה אל המקום ההוא: התפרים מתיישרים, והמצלמה ננעלת. הקישו עליה פעמיים (נגיעת אגודל ימין כשאתם עד 3 אמות ממנה). אחר כך עמדו עליה והחזיקו שני אגודלים בתחתית המסך, שמאל וימין, שנייה וחצי.';
+  const SOL2 = 'אחרי ההשתחוויה: קו הזהב יוצא מהלשכה, דרך שער עזרת נשים, החוצה מזרחה, ומסביב לסורג מצפון. בשתי פינות הקו נשבר לרסיסים: עמדו בעיגול שהקו מוביל אליו וסובבו את המצלמה עד שהרסיסים מתחברים לקו אחד (בראשונה: הרצפה והחומה הצפונית; בשנייה: הרצפה, המעקה וקיר המעבר). אחרי הקפיצה השנייה יורדים במדרגות המעבר; בחושך, נגיעה בלפיד שעל הקיר. על הרחבה שליד השער: גוררים אגודל לאורך קשת השער מקצה לקצה. עולים חזרה, ואחרי השיא: פס הזמן מול השער. בקיץ 1981 נוגעים בפתח המואר.';
   function startCard() {
-    showCard(`<h2>סוד הארון · אב-טיפוס אפור (חלקים 1 עד 3)</h2>
-<p>כרטיס בדיקה בלבד: במשחק אין סימן, אין משימה ואין מונה. בודקים כאן אם אפשר <b>לראות</b> את המרצפת המשונה בטלפון, ואם ההשתחוויה מרגישה טוב.</p>
-<p>אגודל שמאל: הליכה. אגודל ימין: גרירה = מצלמה; נגיעה קצרה על מרצפת קרובה = הקשה.</p>
-<div class="s-sol">${SOL}</div>`, [['התחלה', () => { hideCard(); snd.init(); tryFull(); }], ['פתרון לבודק', (b) => { card.querySelector('.s-sol').classList.toggle('on'); }, 's']]);
+    showCard(`<h2>סוד הארון · אב-טיפוס אפור (${STAGE2 ? 'חלקים 1 עד 6' : 'חלקים 1 עד 3'})</h2>
+<p>כרטיס בדיקה בלבד: במשחק אין סימן, אין משימה ואין מונה. בודקים כאן אם אפשר <b>לראות</b>, אם ההשתחוויה מרגישה טוב${STAGE2 ? ', אם קו הזהב מושך ללכת אחריו, ואם פרק קיץ 1981 מרגש' : ''}.</p>
+<p>אגודל שמאל: הליכה. אגודל ימין: גרירה = מצלמה; נגיעה קצרה = פעולה (הקשה, לפיד, פתח).</p>
+<div class="s-sol">${SOL}${STAGE2 ? '<br><br>' + SOL2 : ''}</div>`, [['התחלה', () => { hideCard(); snd.init(); tryFull(); if (afterStart) { const f = afterStart; afterStart = null; f(); } }], ['פתרון לבודק', (b) => { card.querySelector('.s-sol').classList.toggle('on'); }, 's']]);
   }
+  let afterStart = null;
   function endCard() {
     showCard(`<h2>סוף אב-הטיפוס: חלקים 1 עד 3</h2><p>מכאן ממשיך קו הזהב (חלק 4), בבנייה הבאה. השמירה של אב-הטיפוס: הקשות ${st.slabKnocks}, השתחווה ${st.bowed ? 'כן' : 'לא'}, נקודת הקו ${st.lineSeg}.</p>`,
       [['שוב מההתחלה', () => restart('#sod=slab')], ['ישר להשתחוויה', () => restart('#sod=bow'), 's'], ['ביקור חוזר (3 שניות)', () => restart('#sod=bow&chozer'), 's'], ['להמשיך להסתובב', () => hideCard(), 's']]);
@@ -284,30 +296,38 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   const P = new Map();   // pointerId → { id, x, y, x0, y0, t0, moved, role: 'joy' | 'cam' | 'bow' | 'none' }
   const keys = new Set();
   const bow = createBow();
-  let mode = 'normal';   // 'normal' | 'bow' | 'cine'
+  let mode = 'normal';   // 'normal' | 'bow' | 'cine' | 'arc' | 'zman' (stage 2: the arch drag, the timeline: the left thumb still walks)
+  const WALK = new Set(['normal', 'arc', 'zman']);
+  let paused = false, way = null, ch81 = null;
   const W = () => innerWidth, H = () => innerHeight;
   function onDown(e) {
-    if (e.target !== canvas) return;
+    if (paused || e.target !== canvas) return;
     try { e.preventDefault(); canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); } catch (er) { /* */ }
     snd.init();
     const f = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0, role: 'none', mouse: e.pointerType === 'mouse' };
-    if (mode === 'normal') f.role = f.mouse ? 'cam' : e.clientX < W() / 2 ? 'joy' : 'cam';
+    if (way && WALK.has(mode) && way.down(f)) f.role = 'way';
+    else if (WALK.has(mode)) f.role = f.mouse ? 'cam' : e.clientX < W() / 2 ? 'joy' : 'cam';
     P.set(e.pointerId, f);
     if (f.role === 'joy') { joyEl.style.display = 'block'; joyEl.style.left = f.x0 + 'px'; joyEl.style.top = f.y0 + 'px'; joyKnob.style.transform = ''; }
   }
   function onMove(e) {
+    if (paused) return;
     const f = P.get(e.pointerId); if (!f) return;
     const dx = e.clientX - f.x, dy = e.clientY - f.y;
     f.x = e.clientX; f.y = e.clientY; f.moved = Math.max(f.moved, Math.hypot(f.x - f.x0, f.y - f.y0));
-    if (mode !== 'normal' || bow.owns(f.id)) return;
+    if (f.role === 'way') { way.move(f); return; }
+    if (!WALK.has(mode) || bow.owns(f.id)) return;
     if (f.role === 'cam' && f.moved > CAL.slop) camDrag(dx, dy);
     if (f.role === 'joy') { const v = joyVec(f); joyKnob.style.transform = `translate(${v.x * 32}px,${v.y * 32}px)`; }
   }
   function onUp(e) {
+    if (paused) return;
     const f = P.get(e.pointerId); if (!f) return; P.delete(e.pointerId);
     if (f.role === 'joy') joyEl.style.display = 'none';
+    if (f.role === 'way') { way.up(f); return; }
     // a touch without a drag (≤ the slop, ≤ 250 ms) on the world = an action (a knock); a cancelled pointer is a lift and nothing else
-    if (e.type === 'pointerup' && mode === 'normal' && f.role === 'cam' && f.moved <= CAL.slop && performance.now() - f.t0 <= CAL.tapMs && !f.bowed) tapAt(f.x, f.y);
+    // (stage 2: a tap on the torch or on 1981's lit opening works on either half: they sit mid-screen; a knock stays the right thumb's)
+    if (e.type === 'pointerup' && WALK.has(mode) && (f.role === 'cam' || f.role === 'joy') && f.moved <= CAL.slop && performance.now() - f.t0 <= CAL.tapMs && !f.bowed) { if (way && way.tap(f.x, f.y)) return; if (mode === 'normal' && f.role === 'cam') tapAt(f.x, f.y); }
   }
   for (const t of ['pointerdown']) canvas.addEventListener(t, onDown);
   for (const t of ['pointermove']) addEventListener(t, onMove);
@@ -391,6 +411,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     cine.done = true; mode = 'normal'; bow.reset(); bowP = 0; heroAct('idle', { fade: 0.6 });
     for (const L of lights) { L.fade = 1; }
     // the gold line to the door, and the dust east (§5)
+    if (way) return;   // stage 2: the gold line itself carries on (way.js), no test card
     goldOn = true; routeGrow = 0;
     setTimeout(() => { if (!O.bot) endCard(); }, 4200);
   }
@@ -423,6 +444,43 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     }
   }
   let botJoy = null;
+  /* stage 2's robot (&bot=way): follows the line as a child would, solves each jump by turning the camera, takes the torch, drags the
+   * arch, climbs, waits the peak, turns the timeline to 1981 and walks in; then plays the 1981 chapter (&bot=81 starts there) */
+  const B2 = { t: 0, phase: 'walk', t0: performance.now(), marks: {}, arcI: 0, c81: 0 };
+  function mark(k) { if (!B2.marks[k]) { B2.marks[k] = +((performance.now() - B2.t0) / 1000).toFixed(1); BOT.log.push(k + '@' + B2.marks[k]); } }
+  function botWay(dt) {
+    B2.t += dt; botJoy = null; if (!way || BOT.log.includes('card')) return;
+    const R = way.R, Wq = way.W, PS = BOOK.sod.pass;
+    const go = (x, z, sp = 1) => { const dx = x - kid.x, dz = z - kid.z, d = Math.hypot(dx, dz); if (d < 0.3) return true; const v = Math.min(1, d / 1.2) * sp; botJoy = { fx: dx / d * v, fz: dz / d * v }; return false; };
+    const turnCam = (h, ph) => { let d = h - cam.h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camDrag(Math.max(-4, Math.min(4, -d / 0.0055)), Math.max(-3, Math.min(3, (ph - cam.ph) / 0.004))); };
+    if (ch81) return bot81(dt);
+    if (mode === 'cine') return;
+    if (mode === 'zman' && B2.marks['81'] != null) return;   // (back from 1981: the robot only watches the end)
+    if (mode === 'zman') { mark('zman'); if (way.W.station !== 1) { if (B2.t > 2.5) { way.setStation(1); B2.t = 0; } return; } if (B2.t > 2.0) { const d = way.door81Screen(); way.tap(d.x, d.y); } return; }
+    if (mode === 'arc') { mark('arc'); const S = way.arcScreen(); if (!B2.drag) { B2.drag = { id: 'barc', x: S[0].x, y: S[0].y }; way.down(B2.drag); B2.arcI = 0; return; }
+      B2.arcI = Math.min(64, B2.arcI + 1); B2.drag.x = S[B2.arcI].x; B2.drag.y = S[B2.arcI].y; way.move(B2.drag); if (B2.arcI >= 64) { way.up(B2.drag); B2.drag = null; } return; }
+    if (mode !== 'normal') return;
+    if (st.arcDone) { mark('climb'); go(PS.x1 + 3, PS.zc); return; }
+    for (const n of [1, 2]) { const J = way.jumps[n]; if (st['jump' + n] || !J.grp.visible) continue; const sAt = n === 1 ? R.at[4] : R.at[7];
+      if (Wq.s > sAt - 3 || Math.hypot(kid.x - J.stand.x, kid.z - J.stand.z) < 12) { mark('jump' + n + '-arrive'); if (go(J.stand.x, J.stand.z)) { turnCam(J.heading, 0.36); } return; } }
+    if (Wq.s > R.at[8] - 1 && !Wq.torch) { mark('pass'); const T = way.PZ.torchAt; if (Math.hypot(kid.x - T.x, kid.z - T.z) > 2.5) { go(T.x + 0.5, T.z + 1.2); return; } way.takeTorch(); mark('torch'); return; }
+    if (Wq.torch) { go(PS.x0 + 0.8, PS.zc, 0.6); return; }
+    const tgt = pointAt(R, Math.min(Wq.lit - 0.5, Wq.s + 4)); go(tgt.x, tgt.z); turnCam(Math.atan2(tgt.x - kid.x, -(tgt.z - kid.z)), 0.36);
+  }
+  function bot81(dt) {
+    const c = ch81, s8 = c.state(); B2.c81 += dt; if (!B2.marks['81']) mark('81');
+    if (s8.mode === 'walk') {
+      c.botWalk = 1; const k = c.kid, a = c.aim;
+      // aim at the nearest discovery ahead (as a finger would), else straight ahead
+      const D = [[5, 2, -2], [11, 2.5, 2], [17, 5, 0], [21.5, -0.25, 0], [38, 4.4, 0], [46, 5, 0], [57, 2.2, 0]].find((d, i) => d[0] > k.s - 1 && d[0] < k.s + 6 && !(i < 3 ? s8.found[i] : i === 3 ? s8.water : s8.found[i - 1]));
+      if (D) { const yaw = -Math.atan2(D[2] - k.z, D[0] - k.s) * 0, want = Math.atan2(D[2] - k.z, D[0] - k.s) * 180 / Math.PI, pit = Math.atan2(D[1] - 1.35, Math.max(0.5, D[0] - k.s)) * 180 / Math.PI; a.yaw += (want - a.yaw) * Math.min(1, dt * 5); a.pitch += (pit - a.pitch) * Math.min(1, dt * 5); }
+      if (k.s >= 54) { c.botWalk = 0; mark('wall'); c.knock(); }
+    } else if (s8.mode === 'buckets') {
+      c.botWalk = null; mark('buckets'); const ch = c.chain; if (!ch) { if (s8.obst) c.tapObst(); return; }
+      c.botFill = ch.fill < 0.8 && !ch.waiting; if (ch.fill >= 0.78 && ch.hand.phase === 'open' && ch.telling <= 0) c.swipe(0.5);
+      if (s8.obst) c.tapObst();
+    } else c.botWalk = null;
+  }
 
   /* ───────── the frame ───────── */
   const camLook = new THREE.Vector3();
@@ -446,15 +504,71 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   {
     const v0 = chamberView(); camera.position.copy(v0.eye); camLook.copy(v0.aim);
   }
+
+  /* ───────── stage 2: parts 4–6 (way.js in the Mount, ch81.js the 1981 chapter) ───────── */
+  let popT = 0;
+  const UI2 = {
+    root: ui,
+    big(title, pts) { if (title == null) { bigEl.style.opacity = 0; ptsEl.style.opacity = 0; return; } bigEl.textContent = title; ptsEl.textContent = pts ? '+' + pts : ''; bigEl.style.opacity = 1; ptsEl.style.opacity = pts ? 1 : 0; },
+    quote(text) { if (text == null) { quoteEl.style.opacity = 0; return; } quoteEl.innerHTML = text; quoteEl.style.opacity = 1; },
+    flash() { flashEl.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => flashEl.classList.remove('on'))); },
+    pop(text) { ptsEl.textContent = text; ptsEl.style.opacity = 1; popT = 1.3; },
+  };
+  const MAKERS = ['banai-chason', 'naar-avoda', 'naar-zakan-avoda'];
+  const makeWorker = useDmut ? (i) => { try { return createDmut(MAKERS[i % 3], { height: GOVA.adam, sun: false, blob: true }); } catch (e) { return null; } } : null;
+  function enter81(link) {
+    if (ch81) return;
+    paused = true; cancelAnimationFrame(raf); for (const f of P.values()) if (f.role === 'joy') joyEl.style.display = 'none'; P.clear();
+    UI2.quote(null); UI2.big(null);
+    ch81 = start81({ renderer, root: ui, st, snd, buzz, save: () => putSave(st), hero, O: { ...O, wallStart: link === 'wall' }, makeWorker,
+      onDone: (r) => { ch81 = null; globalThis.__S81 = null; paused = false; last = performance.now(); raf = requestAnimationFrame(frame); way.today(() => finalCard(r)); } });
+    globalThis.__S81 = ch81;
+    if (O.bot === 'way' || O.bot === '81') { let lt = performance.now(); const tick = (n) => { if (!ch81) return; const d = Math.min(0.05, (n - lt) / 1000); lt = n; bot81(d); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  }
+  /** the end (§11, §14): the collection card; "ביקרתי" is the player's own tick; 40 points once for the chapter (no fireworks) */
+  function finalCard(r) {
+    if (O.bot) { BOT.log.push('card'); }
+    const first = !st.ch81Paid; if (first) { st.ch81Paid = true; putSave(st); }
+    showCard(`<h2>הולך בעקבות הפנס${first ? ' · +40' : ''}</h2>
+<p style="margin:0 0 4px"><b>כרטיס לאוסף: הפתח במנהרות הכותל</b></p><p style="margin:0 0 6px;opacity:.85">אזור שער וורן · זיהוי משוער</p>
+<p>כאן חיפשו. הארון לא נמצא. המסורת שבמשנה, מקום הגניזה, ודעות החכמים מחכים בבית המדרש.</p>
+<label style="display:flex;gap:8px;align-items:center;font-size:16px;pointer-events:auto"><input type="checkbox" class="s-vis" ${st.visited ? 'checked' : ''} style="width:24px;height:24px"> ביקרתי</label>
+<p style="font-size:13px;opacity:.7">(כרטיס בדיקה של אב-הטיפוס: במשחק הכרטיס נכנס לאוסף. ${r && r.skipped ? 'הפרק דולג.' : ''})</p>`,
+      [['סגירה', () => hideCard()], ['שוב מההתחלה', () => restart('#sod=slab'), 's'], ['ישר לשער', () => restart('#sod=zman'), 's']]);
+    const cb = card.querySelector('.s-vis'); cb.addEventListener('change', () => { st.visited = cb.checked; putSave(st); });
+  }
+  if (STAGE2) {
+    way = createWay({ scene, camera, get camLook() { return camLook; }, kid, cam, st, snd, buzz, save: () => putSave(st), lights, hemi, sun, ui: UI2, colliders, W, H,
+      getMode: () => mode, setMode: (m) => { mode = m; if (m !== 'normal') { kid.vx = kid.vz = 0; } }, heroAct, hero, O, camFwd, enter81: () => enter81() });
+    { const PS = BOOK.sod.pass, top = PS.sill + PS.arch + 0.4; colliders.push({ r: [PS.x0, PS.wallN - 1, way.PZ.roofX, PS.wallS + 1], top: top + 0.6, y0: top - 0.01, camOnly: true }); }
+    boxesFrom();
+    linkStage2(L0.mode);
+  }
+  /** the stage-2 test links (§15.2 extended): line · jump1 · jump2 · pass · arc · zman · 1981 · buckets · wall */
+  function linkStage2(m) {
+    const R = way.R, know = () => { st.slabKnocks = CAL.knocksToKnow; st.bowed = true; if (st.lineSeg < 1) st.lineSeg = 1; };
+    const putAt = (sAt, back = 0) => { const p = pointAt(R, sAt), q = pointAt(R, sAt + 1.5); kid.x = p.x; kid.z = p.z; kid.h = Math.atan2(q.x - p.x, -(q.z - p.z)); cam.h = kid.h; kid.y = groundK();
+      way.W.s = way.W.lit = sAt; st.lineSeg = Math.max(st.lineSeg, segOf(R, sAt)); const nl = lightsOf(R, sAt); st.lineLights = nl; for (let k = 0; k < nl; k++) { lights[k].s.material.opacity = 0.95; lights[k].s.scale.setScalar(34); } };
+    if (m === 'line') { know(); putAt(0.6); }
+    else if (m === 'jump1') { know(); putAt(R.at[4] - 14); }
+    else if (m === 'jump2') { know(); st.jump1 = true; putAt(R.at[7] - 16); }
+    else if (m === 'pass') { know(); st.jump1 = st.jump2 = true; putAt(R.at[8] - 4); }
+    else if (m === 'arc') { know(); st.jump1 = st.jump2 = true; putAt(R.at[9] - 1.6); way.takeTorch(); }
+    else if (m === 'zman') { know(); st.jump1 = st.jump2 = true; st.arcDone = true; st.arcProgress = 1; st.wayPaid = true; putAt(R.at[9] - 1.6); way.W.lit = R.len; kid.x = KID_GATE.x; kid.z = KID_GATE.z; kid.h = cam.h = -Math.PI / 2; }
+    else if (m === '1981' || m === 'buckets' || m === 'wall') { know(); st.jump1 = st.jump2 = true; st.arcDone = true; st.arcProgress = 1; st.wayPaid = true; putAt(R.at[9] - 1.6); way.W.lit = R.len;
+      st.ch81 = m === 'buckets' ? 2 : m === 'wall' ? 3 : 0; if (m === 'wall') st.bucketLevel = 3; if (O.bot) setTimeout(() => enter81(m), 300); else afterStart = () => enter81(m); }
+  }
   function frame(now) {
+    if (paused) return;
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     fpsN++; fpsT += dt; if (fpsT >= 1) { fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
     const t = now / 1000;
-    if (O.bot) botStep(dt);
+    if (O.bot === 'way' || O.bot === '81') botWay(dt); else if (O.bot) botStep(dt);
+    if (paused) return;   // (the robot or a tap went into 1981 this frame)
     if (mode !== 'cine') bowStep(t);
     // walking (normal mode only): the left thumb's joystick, relative to the camera's look
-    if (mode === 'normal' && knockAnim <= 0) {
+    if (WALK.has(mode) && knockAnim <= 0) {
       let jx = 0, jy = 0;
       for (const f of P.values()) if (f.role === 'joy') { const v = joyVec(f); jx = v.x; jy = v.y; }
       if (keys.has('a')) jx -= 1; if (keys.has('d')) jx += 1; if (keys.has('w')) jy -= 1; if (keys.has('s')) jy += 1;
@@ -467,9 +581,10 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       move(dt);
     } else { kid.vx = kid.vz = 0; }
     if (knockAnim > 0) knockAnim -= dt;
+    { const g = groundK(); kid.y += (g - kid.y) * Math.min(1, dt * 14); if (Math.abs(g - kid.y) > 3) kid.y = g; }
     hero.root.position.set(kid.x, kidY(), kid.z); hero.root.rotation.y = Math.PI - kid.h;
     if (hero.update) hero.update(dt);
-    if (mode === 'normal' && knockAnim <= 0) { const sp = Math.hypot(kid.vx, kid.vz); const want = sp > 5 ? 'run' : sp > 0.4 ? 'walk' : 'idle'; if (kid.act !== want && !(kid.act === 'pickup' && sp < 0.4)) heroAct(want, { speed: want === 'walk' ? Math.max(0.7, sp / 3.2) : 1 }); }
+    if (WALK.has(mode) && knockAnim <= 0) { const sp = Math.hypot(kid.vx, kid.vz); const want = sp > 5 ? 'run' : sp > 0.4 ? 'walk' : 'idle'; if (kid.act !== want && !(kid.act === 'pickup' && sp < 0.4)) heroAct(want, { speed: want === 'walk' ? Math.max(0.7, sp / 3.2) : 1 }); }
 
     // part 1: the see rule (§6) — the camera's look, the stand, the slab
     const f = camFwd();
@@ -481,8 +596,13 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     }
     cam.a += ((mode === 'normal' ? see.a : 0) - cam.a) * Math.min(1, dt * 6);
     layFloor(cam.a);
+    // stage 2 (way.js): the line, the jumps, the passage, the arch, the second peak, the timeline; it may hold the camera
+    const co = way ? way.update(dt, now) : null;
     // the camera: behind the child; while seeing (and &focus≠0) the lens narrows a little and the look leans toward the slab
-    if (mode !== 'cine') {
+    if (co && co.hold) {
+      if (co.ease) { camera.position.lerp(co.eye, Math.min(1, dt * co.ease)); camLook.lerp(co.aim, Math.min(1, dt * co.ease)); } else { camera.position.copy(co.eye); camLook.copy(co.aim); }
+      camera.fov += (cam.fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
+    } else if (mode !== 'cine') {
       const foc = O.focus ? cam.a : 0;
       const ty = kidY() + cam.lookY, Rk = cam.R;
       const want = new THREE.Vector3(kid.x - f.x * Rk * Math.cos(cam.ph), ty + Rk * Math.sin(cam.ph), kid.z - f.z * Rk * Math.cos(cam.ph));
@@ -491,11 +611,12 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       let best = dl; for (const B of BOXES) { if (ray.intersectBox(B, hitP)) { const d = hitP.distanceTo(from); if (d < best) best = d; } }
       const eye = from.clone().addScaledVector(dir, Math.max(1.2, best - 0.35));
       if (mode === 'bow') eye.lerp(new THREE.Vector3(kid.x - f.x * 5.5, ty + 6.5, kid.z - f.z * 5.5), ease(bowP));
+      if (co && co.blend) eye.lerp(co.eye, 0.6 * co.blend);
       camera.position.lerp(eye, Math.min(1, dt * 10));
       const aim = new THREE.Vector3(kid.x, ty, kid.z).lerp(new THREE.Vector3(SOD.slab.x, FLOOR, SOD.slab.z), 0.35 * foc);
       camLook.lerp(aim, Math.min(1, dt * 10));
       camera.fov += (cam.fov * (1 - 0.12 * foc) - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix();
-    } else cineStep(dt);
+    } else if (cine && !cine.done) cineStep(dt);
     camera.lookAt(camLook);
 
     // the bow: the world's sounds fade, the light dims (no loading ring)
@@ -527,6 +648,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
       if (gl[i] > 0) { gl[i] -= dt; gp[i * 3] += 1.4 * dt; gp[i * 3 + 1] += Math.sin(now / 400 + i) * 0.2 * dt; gp[i * 3 + 2] += 0.9 * dt; if (gl[i] <= 0) gp[i * 3 + 1] = -999; } }
       ggeo.attributes.position.needsUpdate = true; }
 
+    if (popT > 0) { popT -= dt; if (popT <= 0 && mode !== 'cine') ptsEl.style.opacity = 0; }
     if (dbgEl) dbgEl.textContent = `fps ${fps.toFixed(0)} · d ${see.d.toFixed(1)} · dev ${see.dev.toFixed(1)}° · a ${cam.a.toFixed(2)} · seen ${cam.seen ? 1 : 0} · knocks ${st.slabKnocks} · bow ${bow.phase} ${bowP.toFixed(2)} · ${mode}`;
     renderer.render(scene, camera);
   }
@@ -534,15 +656,17 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   /** the child's walk: a circle of 0.6 amah against the walls (BOOK.s05.walls) and the station's things */
   function move(dt) {
     let nx = kid.x + kid.vx * dt, nz = kid.z + kid.vz * dt; const r = 0.6;
-    for (const c of colliders) { const [x0, z0, x1, z1] = c.r, cx = Math.max(Math.min(x0, x1), Math.min(nx, Math.max(x0, x1))), cz = Math.max(Math.min(z0, z1), Math.min(nz, Math.max(z0, z1))), dx = nx - cx, dz = nz - cz, d = Math.hypot(dx, dz);
+    for (const c of colliders) { if (c.camOnly) continue; const [x0, z0, x1, z1] = c.r, cx = Math.max(Math.min(x0, x1), Math.min(nx, Math.max(x0, x1))), cz = Math.max(Math.min(z0, z1), Math.min(nz, Math.max(z0, z1))), dx = nx - cx, dz = nz - cz, d = Math.hypot(dx, dz);
       if (d < r) { if (d < 1e-6) { nx = kid.x; nz = kid.z; } else { nx = cx + (dx / d) * r; nz = cz + (dz / d) * r; } } }
     for (const s of solids) { const dx = nx - s.c[0], dz = nz - s.c[1], d = Math.hypot(dx, dz); if (d < s.r + r && d > 1e-6) { nx = s.c[0] + (dx / d) * (s.r + r); nz = s.c[1] + (dz / d) * (s.r + r); } }
-    kid.x = Math.max(96, Math.min(140.4, nx)); kid.z = Math.max(ch.z0 + 0.7, Math.min(-6, nz));
+    if (STAGE2) { kid.x = Math.max(-342, Math.min(PLAT.X1 - 1, nx)); kid.z = Math.max(PLAT.Z0 + 1, Math.min(PLAT.Z1 - 1, nz)); }
+    else { kid.x = Math.max(96, Math.min(140.4, nx)); kid.z = Math.max(ch.z0 + 0.7, Math.min(-6, nz)); }
   }
 
   const onResize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
   addEventListener('resize', onResize);
   function cleanup() {
+    if (ch81) { try { ch81.stop(); } catch (e) { /* */ } ch81 = null; } paused = true;
     cancelAnimationFrame(raf); removeEventListener('resize', onResize); removeEventListener('keydown', kd); removeEventListener('keyup', ku);
     canvas.removeEventListener('pointerdown', onDown); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     ui.remove();
@@ -553,7 +677,8 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   const api = {
     get st() { return st; }, get kid() { return kid; }, get see() { return see; }, get cam() { return cam; }, get mode() { return mode; }, get bow() { return bow; }, get cine() { return cine; },
     get fps() { return fps; }, bot: BOT, hero, scene, camera, renderer, restart, exit, doKnock, tileOf,
-    state: () => ({ mode, kid: { x: +kid.x.toFixed(2), z: +kid.z.toFixed(2) }, see: { d: +see.d.toFixed(2), dev: +see.dev.toFixed(2), a: +see.a.toFixed(2) }, seen: cam.seen, knocks: st.slabKnocks, bowed: st.bowed, lineSeg: st.lineSeg, bow: bow.phase, cine: cine ? { t: +cine.t.toFixed(2), lit: cine.lit, done: cine.done } : null, fps: +fps.toFixed(1), log: BOT.log.slice(), heroAct: hero.act, loaded: hero.loaded }),
+    state: () => ({ mode, kid: { x: +kid.x.toFixed(2), z: +kid.z.toFixed(2) }, see: { d: +see.d.toFixed(2), dev: +see.dev.toFixed(2), a: +see.a.toFixed(2) }, seen: cam.seen, knocks: st.slabKnocks, bowed: st.bowed, lineSeg: st.lineSeg, bow: bow.phase, cine: cine ? { t: +cine.t.toFixed(2), lit: cine.lit, done: cine.done } : null, fps: +fps.toFixed(1), log: BOT.log.slice(), heroAct: hero.act, loaded: hero.loaded, y: +kid.y.toFixed(2), way: way ? way.state() : null, c81: ch81 ? ch81.state() : null }),
+    get way() { return way; }, get ch81() { return ch81; }, enter81, camDrag, get P() { return P; },
   };
   globalThis.__S173 = api;
   return api;

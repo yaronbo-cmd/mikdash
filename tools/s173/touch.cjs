@@ -55,6 +55,45 @@ const W = 800, H = 360;
   const before = await p.evaluate(() => __S173.cam.h);
   await touch('touchStart', [[W * 0.7, H * 0.5, 7]]); for (let i = 1; i <= 8; i++) { await touch('touchMove', [[W * 0.7 + i * 10, H * 0.5, 7]]); await p.waitForTimeout(16); } await touch('touchEnd', []);
   const after = await p.evaluate(() => __S173.cam.h); ok('camera: a right drag turns the look', Math.abs(after - before) > 0.2, (after - before).toFixed(2));
+  // ── stage 2 (parts 4–6) ──
+  const load2 = async (h) => { await p.goto('about:blank'); await p.goto('file://' + path.resolve(page0) + h); await p.waitForFunction(() => globalThis.__S173 && __S173.state().loaded, null, { timeout: 60000 }); await p.evaluate(() => { const b = document.querySelector('#sod-ui .s-card button'); if (b) b.click(); }); await p.waitForTimeout(400); };
+  // 5. the arch: a real thumb drag from one end to the other; leaving the 48 px corridor keeps the progress
+  await load2('#sod=arc'); await p.waitForTimeout(2600);
+  let S = await p.evaluate(() => __S173.way.arcScreen().map((q) => [Math.round(q.x), Math.round(q.y)]));
+  ok('arch: mode arc on the landing with the torch', (await st()).mode === 'arc');
+  await touch('touchStart', [[S[0][0], S[0][1], 7]]);
+  for (let k = 1; k <= 30; k++) { await touch('touchMove', [[S[k][0], S[k][1], 7]]); await p.waitForTimeout(16); }
+  const a1 = (await st()).way.arc;
+  await touch('touchMove', [[S[30][0], S[30][1] + 120, 7]]); await p.waitForTimeout(60); await touch('touchEnd', []);
+  const a2 = (await st()).way.arc; ok('arch: half drag kept after leaving the corridor', a1 > 0.35 && Math.abs(a2 - a1) < 0.02, a1 + ' → ' + a2);
+  S = await p.evaluate(() => __S173.way.arcScreen().map((q) => [Math.round(q.x), Math.round(q.y)]));
+  await touch('touchStart', [[S[30][0], S[30][1], 8]]);
+  for (let k = 31; k <= 64; k++) { await touch('touchMove', [[S[k][0], S[k][1], 8]]); await p.waitForTimeout(16); }
+  await touch('touchEnd', []); await p.waitForTimeout(100);
+  ok('arch: picked up from the head and finished', (await st()).way.arcDone === true);
+  // 6. the timeline: a drag on the bar moves the stop; a tap on the lit opening at 1981 goes in
+  await load2('#sod=zman'); await p.waitForTimeout(2800);
+  const bar = await p.evaluate(() => { const r = document.querySelector('#sod-ui .s-zman').getBoundingClientRect(); return [r.left, r.right, r.top + 49]; });
+  await touch('touchStart', [[bar[1] - 4, bar[2], 9]]); for (let k = 1; k <= 12; k++) { await touch('touchMove', [[bar[1] - 4 - (k * (bar[1] - bar[0]) / 2) / 12, bar[2], 9]]); await p.waitForTimeout(16); } await touch('touchEnd', []);
+  await p.waitForTimeout(150); ok('timeline: drag to the middle → 1981', (await st()).way.station === 1);
+  const d81 = await p.evaluate(() => __S173.way.door81Screen()); await touch('touchStart', [[d81.x, d81.y, 10]]); await p.waitForTimeout(60); await touch('touchEnd', []);
+  await p.waitForTimeout(400); ok('timeline: a tap on the lit opening → 1981', !!(await st()).c81, JSON.stringify(d81));
+  // 7. 1981: the left thumb walks; the buckets: the right thumb holds the water, a left swipe hands over
+  await p.waitForTimeout(3200); const s0 = (await st()).c81.s;
+  await touch('touchStart', [[W * 0.2, H * 0.6, 11]]); await touch('touchMove', [[W * 0.2, H * 0.6 - 60, 11]]); await p.waitForTimeout(1200); await touch('touchEnd', []);
+  ok('1981: the left thumb walks in', (await st()).c81.s > s0 + 1.5, s0 + ' → ' + (await st()).c81.s);
+  await load2('#sod=buckets'); await p.waitForTimeout(2500);
+  ok('buckets: the chain is on', (await st()).c81 && (await st()).c81.mode === 'buckets');
+  let got = 0;
+  for (let n = 0; n < 2; n++) {
+    await touch('touchStart', [[W * 0.8, H * 0.5, 12]]);
+    await p.waitForTimeout(1540);   // (level 1 fills to the line in 1.6 s: a thumb that lets go just under it)
+    await touch('touchEnd', []);
+    for (let t = 0; t < 60; t++) { const c = (await st()).c81; if (c.hand === 'open') break; await p.waitForTimeout(40); }
+    await touch('touchStart', [[W * 0.35, H * 0.6, 13]]); await touch('touchMove', [[W * 0.35 - 25, H * 0.6, 13]]); await p.waitForTimeout(16); await touch('touchMove', [[W * 0.35 - 60, H * 0.6, 13]]); await touch('touchEnd', []);
+    await p.waitForTimeout(n ? 2000 : 400); got = (await st()).c81.grades.length;   // (a late hand-over waits for the next open hand)
+  }
+  ok('buckets: fill by holding, hand over by a left swipe (2 buckets)', got >= 2, JSON.stringify((await st()).c81.grades));
   ok('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close();
   process.exit(res.every((r) => r[1]) ? 0 : 1);

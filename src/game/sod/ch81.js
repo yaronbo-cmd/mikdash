@@ -285,7 +285,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
       DISC.forEach((D, i) => { if (st.disc[i] && !repeat) return; const c = new THREE.Vector3(D.s, D.y, D.z);
         const near = Math.hypot(kid.s - D.s, kid.z - D.z) <= K.discNear || (D.near && kid.s >= D.near);
         const v = c.clone().sub(hand), t = v.dot(bd), dist = t > 0 ? v.clone().sub(bd.clone().multiplyScalar(t)).length() : 99;
-        if (near && dist <= K.discR && (i < 3 || bucketsDone)) { discT[i] += dt; if (discT[i] >= K.discT && !api.found[i]) found(i); } else discT[i] = 0; });
+        if (near && dist <= K.discR && (i < 3 || bucketsDone) && tTitle > 2.8) { discT[i] += dt; if (discT[i] >= K.discT && !api.found[i]) found(i); } else discT[i] = 0; });
       if (!waterFound) { const c = new THREE.Vector3(WATER.s, water.position.y, WATER.z), v = c.clone().sub(hand), t = v.dot(bd), dist = t > 0 ? v.clone().sub(bd.clone().multiplyScalar(t)).length() : 99;
         if (kid.s >= K.pool[0] - 3 && dist <= 1.2) { waterT += dt; if (waterT >= K.discT) { waterFound = true; snd.glow(); buzz(CAL.click); setTimeout(() => startBuckets(levelNow), 700); } } else waterT = 0; }
     }

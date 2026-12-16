@@ -16,7 +16,8 @@ const MW = { stone: GREY('#b5ae9f'), stoneDark: GREY('#968f80'), step: GREY('#a9
 function box(x0, y0, z0, x1, y1, z1, mat) { const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return m; }
 const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 const ARCH = { x: PS.x0, yc: PS.sill + PS.arch - PS.w / 2, r: PS.w / 2, zc: PS.zc };   // the arch: jambs to y 0, a half circle to y 2
-export const GATE_VIEW = { eye: new THREE.Vector3(PS.x0 + 5.6, PS.sill + 3.3, PS.zc), aim: new THREE.Vector3(PS.x0, ARCH.yc + 0.2, PS.zc) };
+export const GATE_VIEW = { eye: new THREE.Vector3(PS.x0 + 10.5, PS.sill + 3.9, PS.zc - 0.6), aim: new THREE.Vector3(PS.x0, PS.sill + 4.0, PS.zc) };   // (the whole gate, sill to arch, and the child beside it)
+export const KID_GATE = { x: PS.x0 + 1.6, z: PS.zc + 1.15 };   // the child stands at the gate's south side: the gate stays seen
 
 /** the Mount's floor with the passage's hole, the passage, the west wall with its gate, the street outside (all "המחשה") */
 export function buildPassage(scene, colliders) {
@@ -104,13 +105,16 @@ export function createWay(ctx) {
   const goldM = new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide });
   const glowM = new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const line = ribbon(R, 0.3, goldM), glow = ribbon(R, 1.3, glowM); scene.add(line, glow);
+  // the second peak's wide light along the whole way (seen from the air: the thin line alone is lost at 400 amot)
+  const wideM = new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+  const wide = ribbon(R, 7, wideM); wide.geometry.setDrawRange(0, Infinity); wide.renderOrder = 4; scene.add(wide);
   const W = { s: 0, lit: 0, torch: false, a1: 0, a2: 0, snapJ: null, helpT: { 1: 0, 2: 0 }, climb: -1, peak: null, zman: null, station: 0, done81: false, ret: null };
   // the jumps' pieces, broken gold stripes until solved (§9)
   const jM = { 1: goldM.clone(), 2: goldM.clone() };
   const jumps = {};
   for (const n of [1, 2]) {
     const segs = jumpSegs(n), surf = surfacesOf(n), grp = new THREE.Group(); grp.visible = false; scene.add(grp);
-    segs.forEach((sg, i) => { if (!sg) return; const S = surf[i]; const nrm = S.kind === 'floor' ? [0, 1, 0] : [0, 0, -1]; grp.add(strip(sg.a, sg.b, n === 1 && S.kind === 'face' ? 0.7 : 0.32, nrm, jM[n])); });
+    segs.forEach((sg, i) => { if (!sg) return; const S = surf[i]; const nrm = S.kind === 'floor' ? [0, 1, 0] : [0, 0, -1]; grp.add(strip(sg.a, sg.b, n === 1 && S.kind === 'face' ? 0.7 : n === 2 ? 0.6 : 0.32, nrm, jM[n])); });
     const J = SOD.jumps[n], A = anchorsOf(n), eye = new THREE.Vector3(...eyeOf(J)), mids = segs.filter(Boolean).map((q) => new THREE.Vector3((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, (q.a[2] + q.b[2]) / 2));
     const aim = mids.reduce((p, q) => p.add(q), new THREE.Vector3()).multiplyScalar(1 / mids.length);
     jumps[n] = { grp, eye, aim, segs, stand: J.stand, target: { x: A.far[0], z: A.far[2] }, heading: jumpHeading(J), pts: J.pts };
@@ -220,13 +224,15 @@ export function createWay(ctx) {
     else { const k = ease((P.t - rise - hold) / 1.6); camera.position.lerpVectors(AERIAL2.eye, GATE_VIEW.eye, k); ctx.camLook.lerpVectors(AERIAL2.aim, GATE_VIEW.aim, k); camera.fov = 42 + (55 - 42) * k; if (k >= 1) { W.peak = null; endPeak2(); return; } }
     camera.updateProjectionMatrix();
     glowM.opacity = 0.55 + 0.25 * Math.sin(P.t * 3);
+    // the light runs along the way from the slab to the gate in 1.6 s, then stays and breathes; gone as the camera comes back
+    { const run = ease((P.t - rise + 0.2) / 1.6); wide.geometry.setDrawRange(0, Math.floor((R.pts.length - 1) * run) * 6); wideM.opacity = back ? 0.7 * (1 - ease((P.t - rise - hold) / 1.0)) : 0.55 + 0.15 * Math.sin(P.t * 2.4); }
     if (!P.flashed && P.t >= rise + 0.4) { P.flashed = true; ui.flash(); buzz(CAL.long); snd.peak(); snd.layers(); const first = !st.wayPaid; st.wayPaid = true; save(); ui.big('הולך בעקבות הקו', first ? 40 : 0); }
     if (!P.quoted && P.t >= rise + 3.4) { P.quoted = true; ui.big(null); ui.quote('כאן, אלפיים שנה אחר כך, חיפשו.'); }
     if (P.quoted && P.t >= rise + hold - 0.3) ui.quote(null);
   }
   function endPeak2() {
     // the timeline in front of the gate: the child on the landing, the same camera for the three times
-    kid.x = PS.x0 + 1.4; kid.z = PS.zc; kid.h = -Math.PI / 2; W.climb = -1;
+    kid.x = KID_GATE.x; kid.z = KID_GATE.z; kid.h = -Math.PI / 2; W.climb = -1; wideM.opacity = 0;
     openZman(0);
   }
 
@@ -235,7 +241,7 @@ export function createWay(ctx) {
   zEl.innerHTML = '<div class="s-zbar"><i></i></div><b data-k="0">ימי הבית השני</b><b data-k="1">קיץ 1981</b><b data-k="2">היום</b><span class="s-zk"></span>';
   ui.root.appendChild(zEl);
   const zKnob = zEl.querySelector('.s-zk');
-  const style = document.createElement('style'); style.textContent = `#sod-ui .s-zman{position:absolute;left:12%;right:12%;bottom:5%;height:74px;display:none;pointer-events:none}
+  const style = document.createElement('style'); style.textContent = `#sod-ui .s-zman{position:absolute;left:27%;right:27%;top:40px;height:74px;display:none;pointer-events:none}
 #sod-ui .s-zman.on{display:block}
 #sod-ui .s-zbar{position:absolute;left:0;right:0;top:46px;height:6px;border-radius:3px;background:#ffffff55}
 #sod-ui .s-zman b{position:absolute;top:8px;transform:translateX(50%);font-size:clamp(13px,3.2vh,17px);text-shadow:0 1px 6px #000;white-space:nowrap;opacity:.75}
@@ -246,7 +252,7 @@ export function createWay(ctx) {
   const Z = { on: false, pos: 0, drag: null, stop: 0 };
   function zX(k) { const r = zEl.getBoundingClientRect(); return r.right - (r.width * k) / 2; }
   function setStation(k) {
-    W.station = k; PZ.looks.open.visible = k === 0; PZ.looks.y1981.visible = k === 1; PZ.looks.today.visible = k === 2;
+    W.station = k; if (Z.drag == null) Z.pos = k; PZ.looks.open.visible = k === 0; PZ.looks.y1981.visible = k === 1; PZ.looks.today.visible = k === 2;
     zEl.querySelectorAll('b').forEach((b) => b.classList.toggle('on', +b.dataset.k === k));
   }
   function openZman(k) { Z.on = true; Z.pos = k; zEl.classList.add('on'); setStation(k); ctx.setMode('zman'); }
@@ -316,7 +322,7 @@ export function createWay(ctx) {
 
   /** back from 1981 (§11 "הסוף"): the today stop, the three lines, then the Second Temple stop and the normal control */
   function today(onCard) {
-    kid.x = PS.x0 + 1.4; kid.z = PS.zc; kid.h = -Math.PI / 2;
+    kid.x = KID_GATE.x; kid.z = KID_GATE.z; kid.h = -Math.PI / 2;
     openZman(2); Z.lockUntil = performance.now() + 7000;
     const seq = [[600, () => ui.quote('החפירה נעצרה. הפתח נאטם. הארון לא נמצא.')], [3800, () => ui.quote('והסוד נשאר סוד.')], [6600, () => ui.quote(null)],
       [7200, () => { Z.pos = 0; setStation(0); }], [8600, () => onCard && onCard()]];
@@ -329,7 +335,7 @@ export function createWay(ctx) {
     down(f) { return arcDown(f) || zDown(f); },
     move(f) { arcMove(f); zMove(f); },
     up(f) { arcUp(f); zUp(f); },
-    takeTorch, today, openZman, closeZman, startPeak2, arcDone, setStation,
+    takeTorch, today, openZman, closeZman, startPeak2, arcDone, setStation, arcScreen, door81Screen() { const v = PZ.door81.position.clone().project(camera); return { x: (v.x + 1) / 2 * ctx.W(), y: (1 - v.y) / 2 * ctx.H() }; },
     get dark() { return darkK(); },
     state: () => ({ s: +W.s.toFixed(1), lit: +W.lit.toFixed(1), seg: st.lineSeg, lights: st.lineLights, jump1: st.jump1, jump2: st.jump2, torch: W.torch, arc: +(st.arcProgress || 0).toFixed(2), arcDone: st.arcDone, zman: Z.on, station: W.station, peak: !!W.peak }),
   };

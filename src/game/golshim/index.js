@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { createWorld, step, hudOf, summaryOf, seaH, slopeAlong, faceS, rad, deg, CAL, PROTO, GRADE_HE, GRADE_HE_F } from './model.js';
 import { createSea } from './sea.js';
 import { createSound } from './sound.js';
+import { createSpeed } from './speed.js';
 import { makeBot } from './bot.js';
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { giborA } from '../dmuyot/gibor.js';
@@ -27,6 +28,8 @@ export function optsOf(hash = location.hash) {
     mode: q.get('golshim') || 'proto', invertY: q.has('hafuch'), cargo: Math.max(0, Math.min(3, n('bulim', 0) | 0)), fps: q.has('fps'),
     bot: q.get('bot') || null, seed: n('seed', 1), alt: q.has('alt'), facePush: q.get('dahifa') === '0' ? 0 : null, strip: q.get('pas') !== '0',
     pr: q.get('pr') ? +q.get('pr') : null,
+    // speed addendum: &mehirut=0 = the prototype as it was (old code kept); &tier=0..2 fixes the quality tier; &tnua=0 = reduced motion
+    speed: q.get('mehirut') !== '0', tier: q.get('tier') != null ? Math.max(0, Math.min(2, n('tier', 0) | 0)) : null, reduce: q.get('tnua') === '0' ? true : null,
   };
 }
 function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (s && s.v === 1) return s; } catch (e) { /* */ } return { v: 1, proto: { runs: [], best: 0 }, hintDone: false, thumbDir: null }; }
@@ -277,6 +280,15 @@ ${O.fps ? '<div class="fps"></div>' : ''}
   /* ───────── input: left half = movement, right half = action; the thumb's origin is where it touched ───────── */
   const touches = new Map(); let rDownQ = false, kb = { l: 0, r: 0, d: 0, u: 0, w: 0, s: 0 }, firstTouch = true, skipQ = false;
   const sound = createSound();
+  /* the sense of speed (spec golshim-mehirut-yerivim-he.md part A): floats, the convoy, gulls, the far shore, wind lines */
+  const convoyFig = (i, g) => {
+    const F = useDmut ? createDmut(crewIds[(i + 1) % crewIds.length], { height: GOVA.adam, act: 'push', sun: false }) : plainFigure(GOVA.adam, '#c49a6c');
+    g.add(F.root); F.root.position.set(i % 2 ? 2.6 : -2.6, 1.3, 6.6);
+    const d = new THREE.Vector3(0, -3.6, 4.6), L = d.length(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, L, 5), ROPE);
+    pole.rotation.x = Math.atan2(d.z, d.y); pole.position.set((i % 2 ? 2.6 : -2.6) * 0.92, 3.3 + d.y / 2, 7.4 + d.z / 2); g.add(pole);
+    if (F.play) F.play('push'); return F;
+  };
+  const speedFx = O.speed ? createSpeed({ scene, ui, bigRaft, figure: convoyFig, sound, spray, shoreZ: PROTO.shoreZ, tier: O.tier, ...(O.reduce ? { reduce: true } : {}) }) : null;
   const onDown = (e) => {
     if (e.target && e.target.closest && e.target.closest('button,.end')) return;
     e.preventDefault();
@@ -323,6 +335,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
 
   /* ───────── a round ───────── */
   let hintShownFor = -1, endShown = false, runNo = 0, frames = [], endAt = 0, landX = 0;
+  let speedRestart = true;
   function newRound() {
     W = createWorld({ cargo: O.cargo, invertY: O.invertY, alt: O.alt, hints: !save.hintDone || (save.noEntryRounds || 0) >= 2 });
     bot = O.bot ? makeBot(O.bot, O.seed + runNo) : null;
@@ -331,7 +344,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     cg.innerHTML = '<em></em>'.repeat(W.cargo);
     skipEl.style.display = ''; pop.className = 'pop';
     for (const c of crew) c.F.play && c.F.play(c.act, { restart: true });
-    camInit = true;
+    camInit = true; speedRestart = true;
   }
 
   /* ───────── the camera: three quarters, 9 amot behind, 30° to the side, 5 above (spec §4); fully automatic ───────── */
@@ -359,7 +372,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     const k = Math.min(1, dt * (W.phase === 'open' ? 2 : 5));
     camPos.lerp(want, k); camLook.lerp(look, Math.min(1, dt * 7));
     camera.position.copy(camPos); camera.lookAt(camLook);
-    const vf = 60 + 8 * Math.max(0, Math.min(1, (W.vEff - 6) / 9));
+    const vf = 60 + (speedFx && speedFx.reduce ? 0 : 8) * Math.max(0, Math.min(1, (W.vEff - 6) / 9));
     fov += (vf - fov) * Math.min(1, dt * 3); camera.fov = fov; camera.updateProjectionMatrix();
     sky.position.copy(camera.position);
   }
@@ -368,7 +381,8 @@ ${O.fps ? '<div class="fps"></div>' : ''}
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'); let fallSink = 0, heroAct = '', surge = 0;
   function draw(dt) {
     const nx = hudOf(W).next;
-    sea.update(W, W.x, W.z, { hint: W.hints && nx ? nx.hint : 0, flash: W.hints && nx && nx.hint === 1 && nx.open });
+    sea.update(W, W.x, W.z, { hint: W.hints && nx ? nx.hint : 0, flash: W.hints && nx && nx.hint === 1 && nx.open, speed: speedFx ? W.vEff : 6 });
+    if (speedFx) { speedFx.update(W, dt, { restart: speedRestart }); speedRestart = false; }
     // the raftlet: on the water (pitch from the model, roll from the water across it), or in the air
     const falling = W.t < W.fallUntil;
     const hl = seaH(W, W.x - Math.cos(W.th) * 1.2, W.z + Math.sin(W.th) * 1.2), hr = seaH(W, W.x + Math.cos(W.th) * 1.2, W.z - Math.sin(W.th) * 1.2);
@@ -390,7 +404,11 @@ ${O.fps ? '<div class="fps"></div>' : ''}
     rocks.forEach((m, i) => { const q = W.C.rocks[i]; m.position.y = 0.15 + W.sea; });
     big.position.y = seaH(W, 0, PROTO.raftZ - 9) * 0.6;
     // the wake: a little foam off the logs' tails when moving on the water
-    if (!W.air && !falling && W.phase === 'play' && Math.random() < 0.9) spray(W.x - Math.sin(W.th) * 3.6, W.y + 0.1, W.z - Math.cos(W.th) * 3.6, 2, 1.2, 1.6);
+    if (!W.air && !falling && W.phase === 'play' && Math.random() < 0.9) {
+      // the wake grows with speed: 2 amot at the base speed, 9 at full power (speed addendum §A2)
+      const wl = speedFx ? 2 + 7 * Math.max(0, Math.min(1, (W.vEff - 6) / 9)) : 0;
+      for (let k = 0; k < (speedFx ? 3 : 1); k++) { const d = 3.6 + Math.random() * wl; spray(W.x - Math.sin(W.th) * d, W.y + 0.1, W.z - Math.cos(W.th) * d, speedFx ? 1 : 2, 1.2, 1.6); }
+    }
     for (let i = 0; i < NP; i++) {
       if (pl[i] <= 0) continue; pl[i] -= dt;
       pv[i * 3 + 1] -= 14 * dt; pp[i * 3] += pv[i * 3] * dt; pp[i * 3 + 1] += pv[i * 3 + 1] * dt; pp[i * 3 + 2] += pv[i * 3 + 2] * dt;
@@ -418,6 +436,7 @@ ${O.fps ? '<div class="fps"></div>' : ''}
   /* ───────── the effects the model asked for ───────── */
   function doFx() {
     for (const e of W.fx) {
+      if (speedFx) speedFx.onFx(e, W);
       if (e.sfx) sound.play(e.sfx);
       if (e.haptic) buzz(e.haptic);
       if (e.catch) { spray(W.x, W.y + 0.3, W.z, e.catch === 'perfect' ? 80 : 40, 7, 8); fov += e.catch === 'perfect' ? 11 : 4; surge = e.catch === 'perfect' ? 1 : 0.45; if (e.catch === 'perfect') { doFlash(); } }   // (the surge: a kick of the view, rule 67 r1)

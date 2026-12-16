@@ -2,7 +2,7 @@
  * nears (it is also a hint), a different "splash" for each landing grade, a small bell per gate, the shore's drums (no shofar),
  * the whoosh of "תפסת!", a splash for a fall. Starts on the first touch (browsers' rule). ── /g170 ── */
 export function createSound() {
-  let ac = null, noise = null, rush = null, rushG = null, master = null, on = true;
+  let ac = null, noise = null, rush = null, rushG = null, master = null, on = true, windG = null;
   function init() {
     if (ac) return true;
     try {
@@ -18,6 +18,8 @@ export function createSound() {
       rush = ac.createBufferSource(); rush.buffer = noise; rush.loop = true;
       const rf = ac.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 900; rf.Q.value = 0.6;
       rushG = ac.createGain(); rushG.gain.value = 0; rush.connect(rf).connect(rushG).connect(master); rush.start();
+      // the wind of speed (speed addendum §A2): a high hiss that rises with the raftlet's speed
+      { const ws = ac.createBufferSource(); ws.buffer = noise; ws.loop = true; const wf = ac.createBiquadFilter(); wf.type = 'highpass'; wf.frequency.value = 2600; windG = ac.createGain(); windG.gain.value = 0; ws.connect(wf).connect(windG).connect(master); ws.start(); }
       return true;
     } catch (e) { ac = null; return false; }
   }
@@ -57,6 +59,8 @@ export function createSound() {
     streak: () => { tone({ f: 660, dur: 0.12, g: 0.1 }); tone({ f: 880, dur: 0.12, g: 0.1, at: 0.1 }); tone({ f: 1320, dur: 0.25, g: 0.12, at: 0.2 }); },
     full: () => { for (const [f, a] of [[523, 0], [659, 0.06], [784, 0.12], [1046, 0.18]]) tone({ f, dur: 0.6, g: 0.09, at: a, type: 'triangle' }); },
     push: () => burst({ dur: 0.6, f: 700, g: 0.2 }),
+    whoosh: () => burst({ dur: 0.7, type: 'bandpass', g: 0.3, q: 0.9, sweep: [1800, 500] }),
+    gull: () => { tone({ f: 1900, to: 1500, dur: 0.12, g: 0.05, type: 'triangle' }); tone({ f: 2100, to: 1600, dur: 0.14, g: 0.04, type: 'triangle', at: 0.16 }); },
     shore: () => { for (let i = 0; i < 8; i++) drum(i * 0.22, i % 4 === 3 ? 70 : 95, i % 4 === 3 ? 0.7 : 0.5); burst({ dur: 1.4, f: 500, g: 0.25 }); },
     best: () => { for (let i = 0; i < 12; i++) drum(i * 0.16, i % 2 ? 120 : 80, 0.6); for (const [f, a] of [[523, 0.2], [659, 0.4], [784, 0.6], [1046, 0.8]]) tone({ f, dur: 0.7, g: 0.1, at: a, type: 'triangle' }); },
   };
@@ -65,6 +69,8 @@ export function createSound() {
     play(k) { try { if (init() && ac.state === 'suspended') ac.resume(); const f = PLAY[k]; if (f) f(); } catch (e) { /* sound never breaks the game */ } },
     /** 0…1: how near the next wave is (the rush swells) */
     rush(k) { try { if (rushG) rushG.gain.setTargetAtTime(0.32 * Math.max(0, Math.min(1, k)), ac.currentTime, 0.15); } catch (e) { /* */ } },
+    /** 0…1: the wind of speed */
+    wind(k) { try { if (windG) windG.gain.setTargetAtTime(0.16 * Math.max(0, Math.min(1.3, k)), ac.currentTime, 0.2); } catch (e) { /* */ } },
     mute(m) { on = !m; if (master) master.gain.value = m ? 0 : 0.7; },
     stop() { try { if (ac) ac.close(); } catch (e) { /* */ } ac = null; },
   };

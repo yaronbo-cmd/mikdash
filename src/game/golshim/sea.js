@@ -36,11 +36,13 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
   return {
     group: grp, mesh, nx, nz, dx, dz,
     /** redraw around (cx, cz): the grid snaps to its own step so the water does not swim under the eye */
-    update(W, cx, cz, { hint = 0, flash = false } = {}) {
+    update(W, cx, cz, { hint = 0, flash = false, speed = 6 } = {}) {
+      // speed addendum §A2: over 8 m/s the foam streaks stretch along the run (colour only)
+      const str = 1 + Math.max(0, Math.min(1, (speed - 8) / 4)) * 1.6, kStr = Math.max(0, Math.min(1, (speed - 7) / 3));
       const x0 = Math.round((cx - ((nx - 1) * dx) / 2) / dx) * dx, z0 = Math.round((cz - behind) / dz) * dz;
       const gold = goldOf(W), shore = W.C.shoreZ, t = W.t;
       for (let j = 0; j < nz; j++) {
-        const z = z0 + j * dz;
+        const z = z0 + j * dz, rz = 3 * Math.sin(z * 0.045), sz = z * 0.3 / str + t * 0.4;   // per row: the speed streaks' z terms
         for (let i = 0; i < nx; i++) {
           const x = x0 + i * dx, k = (j * nx + i) * 3;
           const h = seaH(W, x, z, t);
@@ -54,7 +56,7 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
           for (const w of W.waves) { const u = z - w.zc; if (u > -2.2 && u < 1.6) { const f = Math.min(0.95, (1 - Math.abs(u + 0.3) / 2) * (w.A / 4) * waveLife(w, t)); if (f > 0) { tmp.lerp(FOAM, f); gl = Math.max(gl, 0.3 * f); } } }
           if (hz > 0.15) tmp.lerp(LIT, Math.min(0.3, hz * 0.4));
           // flow lines (rule 67 r1, Gemini): foam streaks on each wave's back, moving with it — speed and direction read at a glance
-          for (const w of W.waves) { const u = z - w.zc; if (u < -1 && u > -2.2 * w.Lb && Math.sin(u * 0.9 + Math.sin(x * 0.11) * 2) > 0.93) tmp.lerp(FOAM, 0.4 * waveLife(w, t) * Math.min(1, w.A / 4)); }   // the back, toward the camera, lighter and greener
+          for (const w of W.waves) { const u = z - w.zc; if (u < -1 && u > -2.2 * w.Lb && Math.sin(u * 0.9 / str + Math.sin(x * 0.11) * 2) > 0.93) tmp.lerp(FOAM, 0.4 * waveLife(w, t) * Math.min(1, w.A / 4)); }   // the back, toward the camera, lighter and greener
           // the gold strip (§10.1): bright foam on the very face range that can still be entered
           // (a shimmering strip of gold foam with white streaks across it — it must never read as sand)
           for (const g of gold) if (z >= g.z0 && z <= g.z1) {
@@ -65,6 +67,7 @@ export function createSea({ nx = 64, nz = 96, dx = 1.5, dz = 1.5, behind = 30 } 
             tmp.lerp(streak ? FOAM : hint >= 2 ? GOLD2 : GOLD, (hint >= 2 ? 0.95 : 0.85) * pulse * life); gl = Math.max(gl, (under ? (near ? 1.5 : 1.0) : hint >= 2 ? 0.75 : 0.45) * pulse * life); if (near) tmp.lerp(GOLD2, 0.35);
             if (z - g.z0 < 1.3 || g.z1 - z < 1.3) { tmp.lerp(FOAM, 0.9 * life); gl = Math.max(gl, (under ? 1.2 : 0.6) * life); }   // wider, glowing white edges (rule 67 r3)   // its two edges in white foam
           }
+          if (kStr > 0 && Math.sin(x * 0.9 + rz) > 0.86 && Math.sin(sz + x * 0.17) > 0.35) tmp.lerp(FOAM, 0.28 * kStr);
           // a little life in the flat sea (colour only: the height stays the model's)
           const ripple = 0.5 + 0.5 * Math.sin(x * 0.37 + z * 0.21 + t * 1.3) * Math.sin(z * 0.53 - t * 0.9);
           tmp.lerp(DEEP, 0.12 * ripple);

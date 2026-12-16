@@ -53,6 +53,7 @@ import { mountWave2 } from './game/nihul154/index.js';
 import { mountWave4 } from './game/nihul156/index.js';   // ── b156 ── (build 156) management wave 4: the Jaffa moment, recurring contracts, lime and rope, the sea messenger, additions to the bill ── /b156 ──
 import { mountWave3 } from './game/nihul155/index.js';   // ── b155 ── (build 155) management wave 3: the four icons, the orders scroll, suppliers, wax-sealed contracts, the shipments map, supply clocks, the merchant ── /b155 ──   // ── b154 ── (build 154) management wave 2: shift crews, the messenger, events ── /b154 ──   // ── b150 ── (build 150) the management layer: flags on the Mount, הצוות, דירוגים, כתב הכמויות, the weekly goal ── /b150 ──
 import { mountMachane } from './game/machane/index.js';   // ── m149 ── (build 149) "מחנה הבונים": the camp at כב־צ9 in the world, its home slot, its #machane links ── /m149 ──   // ── u142 ── (build 142) "אולם המשחקים": the hall's button, its #ulam / #otzar / #gazit / #chevel / #chafira links, the base's home slot ── /u142 ──
+import { golshimWanted, startGolshim } from './game/golshim/index.js';   // ── g170 ── (build 170) "גולשי הארזים" prototype: #golshim=proto opens the sea of Jaffa on its own (no Temple world built) ── /g170 ──
 setFacts(FACTS);
 try { bootFact(document.getElementById('load')); } catch (e) { /* no loader (a test page) */ }
 // ── /build8 ──
@@ -625,6 +626,9 @@ function perf(dt) {
 
 /* ───────── build ───────── */
 async function boot() {
+  // ── g170 ── (build 170) #golshim… = the Jaffa sea, alone: the Temple world is not built (a cheap phone gets the frame rate the
+  // sea needs); the game's own renderer and canvas; ✕ / "חזרה" reload the page without the hash (the game as before) ── /g170 ──
+  if (golshimWanted()) { const ld = $('load'); if (ld) ld.remove(); for (const el of [...document.body.children]) if (el !== canvas && el.tagName !== 'SCRIPT') el.style.display = 'none'; startGolshim({ renderer, canvas }); return; }
   prog(0.04, 'חוצבים אבנים…'); await tick();
   const { mats, T } = makeMats();
   // ── world6 ── materials up close: the marble courses read as stone, not glass; gold and bronze take more of the sky

@@ -1,0 +1,315 @@
+{
+  "row": "midrash:bodek1",
+  "reviewer": "A",
+  "itemType": "quiz",
+  "itemType_note_he": "משחק השוואת ראיות (Papers, Please) בבית המדרש: חידון־לימוד עם צופה תלת־ממדי. נבדק עם תוספות החידון (סעיף ד בפרוטוקול).",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/01-open.jpg | code:src/game/midrash/bodek/index.js:136-143 — הבדיקה נוגעת בנקודות על הבהמה (טוב), אבל ההכרעה כולה בכפתורי צד: סמן סתירה, כשר, לשוניות, הגש" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls — mb-spot 44×44, mb-tab 98×40, mb-ck 69×38, mb-nl 194×37 (חופפות), mb-x 40×40, gap 5-6px; code:src/game/midrash/bodek/index.js:285 סגור min-height 36" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg — גרירה סובבה את העז; code:src/game/midrash/bodek/view3d.js:73-77" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg זהה ל-01; measure:profiles.phone.controls.probes[0].change.distRatio=16.59 — הצביטה הזיזה את מצלמת העולם המוסתר מתחת למסך, לא את הבהמה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/midrash/bodek/view3d.js:79-80 (pointerup/pointercancel מנקים)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/01-open.jpg — כפתורי ההכרעה בפינה שמאלית תחתונה, הנקודות במרכז; 'הגש את השלשה' בפס העליון (index.js:185) רחוק מהאגודל. דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/06-hit.jpg — כרטיס הזכוכית מכסה שליש מהבמה, כפתור 'ספר הבדיקה' יושב על הקרניים; still:phone/01-open.jpg ראש העז חתוך בקצה העליון" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:117 — 'גע בנקודות שעל הבהמה כדי לבדוק אותה' (8 מילים, 12px, בפאנל הצד); index.js:139 הוראת הסימון 30 מילים" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js (אין יד, אין הדגמה; grep hint/tut/👆 ריק). רק הבהוב הנקודות css:273" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js — אין הדגמה בכלל לפעולת הליבה (לגעת בשני דברים סותרים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-hit.jpg — רשימת 'לבדוק' ממוספרת וכפתור 'כשר (עוד 1 בדיקות)' עוזרים, אבל לא נאמר שיש פה סתירה לחפש ואיך מסמנים; 'הגש את השלשה' מופיע בפס העליון בלי הסבר (index.js:185)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:153-160 — סימון שגוי = הודעת טקסט אדומה בלבד; שום סימן על הבהמה או על הפתק" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:199-204 — שלשה שגויה: לא נאמר איזו בהמה (בכוונה), וכל שלוש ההכרעות נמחקות" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:204 — חוזרים מיד לבהמה הראשונה של השלשה; אחרי שני ניסיונות 'הראה מה שגוי' (:202)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js — אין טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:155,191 — רק אובדן 'ניסיון ראשון', לא הורדת נקודות" },
+        { "test_he": "אין מצב תקוע ואין אובדן", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:54,233-236 + src/game/midrash/index.js:204 — ✕ יוצא מיד בלי אישור והסיבוב כולו אובד" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:pc/09-hit.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'סעיפים ומקורות' font=10; code:src/game/midrash/bodek/index.js:256 מונה הלשונית 11px, :267 מקור הסעיף 11px, :250 11px" },
+        { "test_he": "טקסט הוראה חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:291 (.mb-empty 12px — ההוראה היחידה), :294 כפתור כשר 12px, :281 רשימת הבדיקות 13px, :307 הוראת הסימון 13px" },
+        { "test_he": "ניגודיות", "result": "unknown", "evidence": "still:phone/01-open.jpg — כפתור 'כשר' כבוי: אפור #5A5040 על #C9C2B2 (בערך 4.4:1, גבולי); השאר כהה על בהיר" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:86,246 — נקודות ההתקדמות של השלשות בפס העליון: ירוק/אדום בלבד, בלי סימן" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:273 (פעימה 1.6 שניות), :309 הבזק אחד 0.9 שניות" },
+        { "test_he": "טקסט לא חתוך ודקדוק תקין", "result": "fail", "evidence": "still:phone/06-hit.jpg — 'כשר (עוד 1 בדיקות)'; code:src/game/midrash/bodek/index.js:140" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/06-hit.jpg — פתק, ספר וחותמת: מסגרת 'בודק' רצינית ולא ילדותית" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg — 'סמן סתירה', 'עולה', 'חטאת', 'שלמות הגוף', 'כשר/פסול' בלי המחשה; הזכוכית (loupe.js) ממחישה רק חלקי גוף — זה טוב" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:158 — לשון 'טעות סימון' יבשה אבל לא מפחידה" },
+        { "test_he": "מה שהילד רואה לא מטעה אותו", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 'כבש, נקבה' עם קרני איל ענקיות; ברמה 1 הפתק מציג שדות (קרבן, מין, גיל) שהרמה לא שופטת" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "גלגלת וצביטה לא מקרבות את הבהמה: מצלמת העולם שמתחת למסך בולעת אותן",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg; phone/03-pinch-zoom-out.jpg זהה ל-phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.distRatio=3.82, look.u 0→0.6; profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=16.59 — מצלמת העולם המוסתר זזה" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-395 (wheel על window, capture, stopImmediatePropagation) מול src/game/midrash/bodek/view3d.js:81 (הגלגלת של הבודק לא מגיעה)" }
+      ],
+      "child_impact_he": "הילד מנסה לקרב את הבהמה כדי לראות פרט, ושום דבר לא קורה. בלי לדעת, העולם מאחור עבר למבט על, ויחכה לו כך כשיצא.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "כשמסך של בית המדרש פתוח, הבמאי של העולם לא מאזין לגלגלת ולצביטה (או שהמסך מסומן כ-h109-ui ומשבית את המשחקון שמתחת).",
+      "retest_he": "גלגלת וצביטה על הבהמה: הבהמה מתקרבת ומתרחקת, ומצלמת העולם לא זזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הדגמה: הילד לא יודע מה זה 'סמן סתירה' ואיך עושים את זה",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg — אין יד, אין שורת הוראה על הבמה; ההוראה בפאנל הצד ב-12px" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:117 (הוראה של 8 מילים), :139 (הוראת סימון של 30 מילים), אין שום יד־רמז או הדגמה בקובץ" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה עז, פתק וכפתור אדום. הוא נוגע בנקודות, ואז נתקע: לא ברור שצריך למצוא שני דברים שלא מתאימים, לגעת בשניהם, ואחר כך להגיש שלשה. ארבעה שלבים בלי שאף אחד מראה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "null — midrash/ulam בונים הדרכה משלהם, לא את יד הבמאי (shared.md §5)",
+      "fix_he": "בהמה ראשונה מודרכת: יד שנוגעת בנקודה, ואז בשורה בפתק ובממצא הסותר, וחותמת. שורה אחת על הבמה: 'מצא מה לא מתאים'.",
+      "retest_he": "ילד שלא קרא כלום מחתים נכון את הבהמה הראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יעדי מגע קטנים מ-48px וצפופים",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: mb-spot 44×44, mb-tab 40 גובה, mb-ck 38, mb-nl 37 וחופפות זו לזו, mb-x 40×40; מרווחים 5-6px" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:285 (כפתור 'סגור' 36px), :310 (בטלפון mb-nl 34px)" }
+      ],
+      "child_impact_he": "אצבע של ילד פוגעת בשורה הלא נכונה בפתק בזמן סימון סתירה, וזה נספר כטעות.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "כל יעד 48px לפחות עם 8px מרווח; שורות הפתק בגובה 48.",
+      "retest_he": "מדידת ה-DOM ב-800×360 ו-640×360: אין small-target ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעות מתות: שורות הפתק והממצאים הם כפתורים שלא עושים כלום מחוץ למצב סימון",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:146-147 (tapTok חוזר בלי תגובה אם אין mark)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[2] target=button.mb-f, firstFeedback רק אחרי 12450ms (לא קשור)" }
+      ],
+      "child_impact_he": "הילד נוגע בממצא או בשורה בפתק כי זה נראה לחיץ, ושום דבר לא קורה. הוא חושב שהמשחק תקוע.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "נגיעה ראשונה בפריט נכנסת ישר למצב סימון ובוחרת אותו (בלי כפתור 'סמן סתירה' נפרד).",
+      "retest_he": "נגיעה בשורה בפתק: היא נבחרת ונראית מסומנת תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראת מצב הסימון היא חומת טקסט של 30 מילים ב-13px",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:139 (הטקסט), :307 (.mb-msg.top 13px, רוחב 28%)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא את זה. החלק החשוב ('זהירות...') נבלע.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "'גע בשני דברים שלא מתאימים' ויד שמראה. את האזהרה להעביר לאייקון.",
+      "retest_he": "ספירת מילים בהודעה: עד 5, גופן 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלשה שגויה מוחקת את כל שלוש ההכרעות, למרות שההודעה אומרת 'אפשר לשנות'",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:201-204 (for x of three: x.dec = null)" },
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md §3.6: 'כל ההכרעות נשארות וניתנות לשינוי'" }
+      ],
+      "child_impact_he": "ילד שצדק בשתיים מתוך שלוש מאבד את שלושתן ומחתים הכול מחדש בלי לדעת מה היה שגוי. זה מרגיש כמו עונש ולא כמו תיקון.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להשאיר את החותמות ולתת לשנות; לסמן בעדינות אילו בהמות עוד לא נבדקו מחדש.",
+      "retest_he": "הגשה שגויה: שלוש החותמות עדיין על הלשוניות וניתנות להחלפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בסימון נראית רק כטקסט אדום, ומצב הסימון נסגר לבד",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:153-160 (הודעה ארוכה, יציאה ממצב סימון אחרי 900ms), :306 (.mb-msg בתחתית, לא נעלמת לבד, מכסה לשוניות ורשימה)" }
+      ],
+      "child_impact_he": "הילד לא רואה על הבהמה או על הפתק מה לא היה נכון. ההודעה נשארת על המסך ומסתירה את הלשוניות, והוא צריך ללחוץ שוב 'סמן סתירה'.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "שני הפריטים רועדים ומתאפסים במקום, שורה קצרה 'אלה לא סותרים', ונשארים במצב סימון.",
+      "retest_he": "סימון זוג שגוי: הפריטים מסומנים בעולם, ההודעה נעלמת תוך 3 שניות, אפשר לסמן מיד שוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "✕ יוצא מיד בלי אישור ומאבד את כל הסיבוב",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:54, :233-236 (finish(true) → null); src/game/midrash/index.js:204 (if (!out) return open())" },
+        { "type": "still", "ref": "phone/01-open.jpg — ✕ בפינה, 40px" }
+      ],
+      "child_impact_he": "נגיעה בטעות ב-✕ אחרי 8 בהמות מוחקת הכול בלי שאלה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/midrash/index.js:204",
+      "fix_he": "חלון 'לצאת? ההתקדמות תישמר / תאבד', או שמירת מצב הסיבוב וחזרה אליו.",
+      "retest_he": "✕ באמצע: מופיעה שאלה; ביטול חוזר לאותה בהמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מלכודות שווא ברמה 1: 'כבש נקבה' עם קרני איל, ושדות בפתק שהרמה לא שופטת",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg, phone/06-hit.jpg — פתק 'כבש, נקבה' ובהמה עם קרניים מסולסלות גדולות" },
+        { "type": "code", "ref": "src/game/midrash/bodek/rules.js:51 (checksFor רמה 1: רק min ו-shalem), index.js:105 (הפתק מציג גם קרבן, זכר/נקבה וגיל)" },
+        { "type": "guess", "ref": "הקרניים באות מהמודל המוחלף של העדר (src/animals.js:431, meshy); בקוד הפרוצדורלי לכבש אין קרניים (animals.js:245)" }
+      ],
+      "child_impact_he": "ילד חכם רואה 'נקבה' ובהמה עם קרני איל, מסמן סתירה, ומקבל 'אין סתירה' ואיבוד ניסיון ראשון. הוא נענש על שהסתכל טוב.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/animals.js:431",
+      "fix_he": "מודל כבש בלי קרניים; ברמה 1 להציג בפתק רק את השדות שנבדקים (או לאפור את השאר).",
+      "retest_he": "צילום של כל סוג בהמה ברמה 1: המראה תואם את הפתק בכל מה שאינו הסתירה המכוונת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מדי: ההוראה היחידה ב-12px, תוויות ב-10-11px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts: 'סעיפים ומקורות' font=10 (small-font); 'המין', 'שלמות הגוף' 13 (small-essential-text)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:291 (.mb-empty 12px), :294 (כשר כבוי 12px), :256 (מונה לשונית 11px), :267 (מקור סעיף 11px), :254 (סובב 12px)" }
+      ],
+      "child_impact_he": "בטלפון של 6 אינץ' ההוראה 'גע בנקודות...' כמעט לא נקראת, ודווקא היא אומרת מה לעשות.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "הוראות ומידע חיוני 16px, משני 12px לפחות.",
+      "retest_he": "מדידת DOM ב-800×360: אין small-font ואין small-essential-text.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: סתירה, עולה, חטאת, שלמות הגוף, כשר/פסול",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/bodek/rules.js:11-14 (סעיפי רמה 1 בטקסט בלבד)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'חטאת' ולמה זה חשוב, ולא מבין שהמילה 'סתירה' היא הפעולה עצמה.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "אייקון קטן לכל קרבן ולכל מונח בפתק; 'סתירה' מוחלף ב'לא מתאים' עם הדגמה.",
+      "retest_he": "כל מונח בפתק ובספר של רמה 1 מופיע עם תמונה או הדגמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "דקדוק ו'רק צבע': 'עוד 1 בדיקות', נקודות שלשה בירוק/אדום בלבד",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:140, :86, :246" }
+      ],
+      "child_impact_he": "שגיאת לשון קטנה שילד שם לב אליה; ילד עיוור צבעים לא מבחין בין כשר לפסול בפס העליון.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "'עוד בדיקה אחת'; ✓ ו-✗ בתוך הנקודות.",
+      "retest_he": "צילום עם בדיקה אחת חסרה ועם שלשה מוכרעת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזכוכית מכסה את הבמה בטלפון ונמתחת לביצה במחשב",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg — הכרטיס מכסה שליש, 'ספר הבדיקה' על הקרניים" },
+        { "type": "still", "ref": "pc/09-hit.jpg — עדשה עגולה נמתחת לאליפסה גבוהה" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:282,284 (flex:1 עם aspect-ratio ו-max-width)" }
+      ],
+      "child_impact_he": "בטלפון חצי מהבהמה מוסתרת; במחשב זה נראה שבור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "עדשה בגודל קבוע; כפתור הספר בפינה שלא חופפת את הבהמה.",
+      "retest_he": "צילום ממצא ב-1600×900 וב-800×360: עדשה עגולה, הבהמה שלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיבוב הבהמה ונגיעה כפולה לחזרה לא מודגמים",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:98 ('↻ סובב: עוד N נקודות' ב-12px), view3d.js:79 (נגיעה כפולה = מבט ראשי, לא מוצג בשום מקום)" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg — פס 'סובב' זעיר בתחתית" }
+      ],
+      "child_impact_he": "ברמות עם הרבה נקודות הילד לא יודע שאפשר לסובב את הבהמה בגרירה, ומחפש נקודות שלא רואים.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה: יד שגוררת והבהמה מסתובבת חצי סיבוב.",
+      "retest_he": "צילום בפתיחת רמה עם נקודה מאחור: יד גרירה מופיעה ונעלמת אחרי הסיבוב הראשון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הבהמה התלת־ממדית מסתובבת מתחת לאצבע, עם נקודות ממוספרות שמהבהבות ורשימת 'לבדוק' שנדלקת בירוק. הזכוכית עם הציור של המום ברורה (phone/06-hit.jpg).",
+    "worst": "אין הדגמה: הילד לא מבין שצריך לגעת בשני דברים שלא מתאימים, וטעות בזה עולה לו ב'ניסיון ראשון'. בנוסף, שלשה שגויה מוחקת את כל ההכרעות, ומלכודות שווא (כבש נקבה עם קרני איל) מענישות ילד שהסתכל טוב.",
+    "prototype": "מסך DOM צפוף של פאנלים וכפתורים קטנים, שנראה כמו אפליקציה ולא כמו משחק; הזכוכית נמתחת לביצה במחשב; העולם רץ מוסתר מאחור ובולע את הגלגלת והצביטה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר את 'סמן סתירה' ומצליח עד הניסיון השלישי",
+      "נוחות האגודל: כפתורי ההכרעה בפינה שמאל־למטה מול 'הגש' בפס העליון",
+      "צביטה אמיתית על הבהמה בטלפון אנדרואיד",
+      "עוצמת הצלילים של חותמת ו'לא'",
+      "קצב הסיבוב וחלקות הבהמה במכשיר אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בהמה שהפתק קורא לה 'כבש, נקבה, בת 7 חודשים' מוצגת עם קרני איל מסולסלות גדולות. זה סותר את ההגדרה שבספר עצמו ועלול ללמד ילד שכבש נקבה נראית כמו איל.",
+      "rule_or_source": "rules.js:19 סעיף kevesh: '״כבש״ הוא בן השנה הראשונה. ״איל״ הוא זכר בשנתו השנייה.' (רמב״ם מעשה הקרבנות א, יד)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחק רציני ובנוי טוב כרעיון: בהמה תלת־ממדית, פתק וספר. אבל לילד בן 9 בטלפון אין הדגמה לפעולת הליבה, היעדים והטקסט קטנים, וכישלון מוחק עבודה נכונה ולא מראה בעולם מה היה שגוי. בנוסף, הגלגלת והצביטה לא מקרבות את הבהמה כי העולם המוסתר בולע אותן."
+}

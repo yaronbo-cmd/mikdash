@@ -1,0 +1,189 @@
+{
+  "row": "s13:maltra1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כוח המשיכה לפי עומק הגרירה, תזמון פעימות, תזמון השחרור) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:118-146 (מטוטלת, מומנט מכל חבל, חלון שחרור 0.65 ש׳)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/02-ready.jpg (שורת הוראה ארוכה, 14 מילים; יעד ירוק נראה) — דורש בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (מקבילות וחריגה, 40/20/10)", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:94-98" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:195-205 (המכונה מרימה ומנסים שוב באותו מקום)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js:27 (ARRIVE_T 2.2 + DROP_T 2.0 + COURSE_T 1.4 = 5.6 ש׳ בלי קלט לכל קורה, מול כ-3 ש׳ עבודה: measure:profiles.phone.eventLog פגיעה ראשונה ב-tGame 7005)" },
+        { "test_he": "אין חזרות מיותרות / מספיק עבודה ליחידה (כלל 28)", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js:46 (LEVEL_BEAMS 2/2/1 קורות)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputCount=0 (הבוט מזין את המודל ישירות); בקוד החבל מתיישר והטבעת מתמלאת באותו פריים: code:src/game/h136/maltra.js:159-165 — דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h136/maltra.js:77,189 (נעילה רק בסיום; בזמן הורדה/הרמה המכונה עובדת וזה חלק מהמכניקה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h136/maltra.js:121-122 (בום בגוון עץ, אבק, רעידה, +40); still:phone/07-play-end.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב' (כלל 64: המילה מושלם! על כל צעד מושלם)", "result": "fail", "evidence": "code:src/game/h136/maltra.js:122 award בלי X.quick; still:phone/07-play-end.jpg (רק +40, בלי המילה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/12-play-mid.jpg (אחרי הקורה האחרונה); measure:profiles.pc.play.events end 'perfect screen'" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:phone/09-burst-hit-1.jpg … phone/16-burst-hit-8.jpg (כדורי אור על הקורה הבאה לאורך 800ms זמן משחק ומעלה)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "pass", "evidence": "still:pc/05-left-drag-right-side.jpg; code:src/game/h136/look.js:51-66 (תיבה עם טקסטורת ציור, קצוות חדים, אותו דפוס על כל הפאות)" },
+        { "test_he": "אבן, עץ, חבל נבדלים", "result": "pass", "evidence": "still:pc/05-left-drag-right-side.jpg (קורה צבועה, קיר אבן, חבלים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h136/maltra.js:47-48 (תורן הדגל = תיבה, הבד = מישור); still:pc/05-left-drag-right-side.jpg (המנוף = ארבעה מוטות-תיבה בלי גלגלת או תוף)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-play-mid.jpg" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:phone/06-play-mid.jpg, pc/07-play-start.jpg (אין אף דמות בפריים; החבלים נגמרים באוויר בטבעות של הממשק: code:src/game/h136/maltra.js:156-157)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל: שני אגודלים ונדנוד צפון־דרום", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:40-46 (sway 0.6, אין מכונה שמרסנת)" },
+        { "test_he": "רמה 3 מוסיפה כלל: משבי רוח מוכרזים בדגל", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:150-156; maltra.js:173" },
+        { "test_he": "העזרה יורדת (צל יעד, ספים כפולים ויד רק ברמה 1)", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:42-46,95; maltra.js:136" },
+        { "test_he": "ההבדל בין הרמות נראה בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "אין קיר קושי, ונפח העבודה ברמה מספיק", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js:46,57 (רמה 3 = קורה אחת, והנחיתה הראשונה בכל רמה היא ניסיון חינם: לשיא אין כמעט סיכון)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע (תפיסת ידית / מתיחת חבל)", "result": "fail", "evidence": "code:src/game/h136/kit13.js:46 (V.taut מוגדר) — לא נקרא בשום מקום ב-src/game/h136/maltra.js" },
+        { "test_he": "צליל להצלחה (בום בגוון העץ של כל קורה)", "result": "pass", "evidence": "code:src/game/h136/kit13.js:43; maltra.js:121" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.perfect=['ui'] (צליל ממשק כללי, לא צליל של עץ)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h136/maltra.js:108,117 (knock+rim לשחרור מאוחר; בום + קראק של X.loss לנחיתה רעה — אבל אותו בום כמו בהצלחה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h136/maltra.js:133 (אקורד רק ברמה 3); measure:eventLog levelUp/star ב-end" },
+        { "test_he": "אין הצטברות, יש השתקה", "result": "pass", "evidence": "code:src/game/h136/kit13.js:26 (בודק muted); maltra-model.js:181 (knock מוגבל ל-0.35 ש׳)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בכל ביקור", "result": "pass", "evidence": "code:src/game/h136/model.js:5,62-63 (רמה לכל ביקור, עד 3)" },
+        { "test_he": "תוצאה שנשארת בעולם (הקורות והשריטות נשארות)", "result": "pass", "evidence": "code:src/game/h136/world.js:133-134; maltra.js:124; still:pc/13-play-after.jpg" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js:209-215 (כוכבים וניקוד בלבד; אין שיא נשמר ואין השוואה לביקור קודם)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h136/model.js:63 (אחרי רמה 3 חוזרים לאותה קורה אחת; סך הכול 5 קורות בכל המשחקון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין כוהן ואין דמויות: החבלים נגמרים באוויר בטבעות של הממשק",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" }, { "type": "code", "ref": "src/game/h136/maltra.js:156-157" } ],
+      "child_impact_he": "הילד מושך חבל שאף אחד לא מחזיק. אין אדם שעובד, אז אין תחושת משקל ביד וגם לא 'אני הכוהן'.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "להעמיד שני פועלים (או הכוהן ועוזר) למטה בפריים, כל אחד מחזיק חבל, ולהפעיל להם תנוחת משיכה לפי המתח. או להזיז את המצלמה כך שרואים אותם.",
+      "retest_he": "צילום אמצע משחק: רואים דמויות שמחזיקות את קצות החבלים ונוטות לאחור כשהחבל מתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' על נחיתה מושלמת (כלל 64)",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/maltra.js:122" }, { "type": "still", "ref": "phone/07-play-end.jpg" } ],
+      "child_impact_he": "נחיתה מושלמת ונחיתה טובה נראות כמעט אותו דבר: מספר עף ובום. הילד לא מקבל את רגע ה'וואו' על צעד מושלם.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850 (quick; שלבים 11–15 לא קוראים לו)",
+      "fix_he": "לקרוא ל-X.quick בכל נחיתת זהב (הבזק זהב על הקורה, צליל עולה, המילה, רטט), כמו בשלבים 5–10.",
+      "retest_he": "נחיתת זהב: ארבע התגובות תוך 100ms, ונחיתה 'טוב' בלי המילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נחיתה אחת נותנת שני '+40' ו-80 נקודות",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.play.events: שני hit perfect באותו tGame 18015; eventLog שני craft:perfect ב-tGame 7005" }, { "type": "still", "ref": "phone/07-play-end.jpg" }, { "type": "still", "ref": "phone/08-hit.jpg (ניקוד 80 אחרי קורה אחת)" } ],
+      "child_impact_he": "שני מספרים קופצים זה על זה; הניקוד לא תואם את מה שהילד עשה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לבדוק למה האירוע land מטופל פעמיים (ייתכן שהבוט של הרובוט מזין במקביל) ולוודא תגמול אחד לנחיתה.",
+      "retest_he": "נחיתה אחת ביד, ביומן: hit אחד בלבד, הניקוד עולה ב-40.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מתיחת חבל שקטה: צליל המתיחה קיים ולא מופעל",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/kit13.js:46" }, { "type": "code", "ref": "src/game/h136/maltra.js (אין קריאה ל-V.taut)" } ],
+      "child_impact_he": "הפעולה המרכזית, משיכת החבל, לא נשמעת. אין מגע עם החומר.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "לנגן V.taut כשחבל עובר מרפוי למתוח, ומתיחת חבל נמשכת בגובה לפי המתח.",
+      "retest_he": "גרירת ידית: צליל חבל ברגע שהחבל מתיישר; שחרור: צליל רפוי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מעט עבודה והרבה המתנה: 2/2/1 קורות, וכ-5.6 שניות של מכונה לכל קורה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/maltra-model.js:27,46" }, { "type": "measure", "ref": "profiles.phone.eventLog: נחיתה ראשונה ב-tGame 7005" } ],
+      "child_impact_he": "רמה 1 נגמרת בפחות מחצי דקה, רמה 3 היא קורה אחת. חלק גדול מהזמן הילד מסתכל על המכונה מביאה ומורידה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לקצר הבאה והורדה (או לאפשר עבודה כבר בזמן ההבאה), ולהוסיף קורות או ניסיונות לכל רמה; ברמה 3 לפחות שתי קורות או רצף משבים ארוך יותר.",
+      "retest_he": "יחס זמן עבודה לזמן המתנה מעל 2:1; כל רמה לפחות דקה של עבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "השגיאה העיקרית (סיבוב הקורה) כמעט לא נראית מהמצלמה הישירה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "still", "ref": "pc/07-play-start.jpg" }, { "type": "code", "ref": "src/game/h136/maltra.js:3 (מבט ישר מהמזרח, 10° למטה)" }, { "type": "guess", "ref": "סיבוב סביב הציר האנכי נראה מהחזית רק כשינוי עומק קטן" } ],
+      "child_impact_he": "ברמות 2 ו-3, בלי צל ירוק, הילד לא רואה אם קצה אחד קרוב לקיר יותר מהשני, ולכן לא יודע איזה חבל למשוך.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להרים את המצלמה כך שרואים את פס האור בין הקורה לקיר מלמעלה, או להוסיף רמז בעולם בקצוות (פס אור שמתעבה בקצה הרחוק).",
+      "retest_he": "צילום ברמה 2 עם סיבוב 3°: ברור איזה קצה רחוק בלי לקרוא מספרים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המנוף והדגל הם תיבות חשופות",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/maltra.js:47-48" }, { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" } ],
+      "child_impact_he": "המכונה שמחזיקה את הקורה היא מסגרת מוטות בלי גלגלת, תוף או חבל מלופף. נראה כמו שרטוט ולא כמו מנוף עץ.",
+      "systemic": true, "layer": "assets", "shared_code": "X.props.geo.box",
+      "fix_he": "מודל מנוף עץ עם גלגלת ותוף שמסתובב בזמן ההורדה; תורן עגול ודגל עם קפלים.",
+      "retest_he": "צילום 800×360: רואים גלגלת ותוף, והתוף זז בזמן ההורדה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 הנדנוד נרגע לבד והמכונה מרסנת את החבל השני",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/maltra-model.js:29,124-128" }, { "type": "measure", "ref": "profiles.pc.play.scriptLog leg 0: glow=true עם T=0.07 בלבד; leg 2: זהב עם par 0.157 (סף 0.3 כפול)" } ],
+      "child_impact_he": "ברמה הראשונה אפשר לחכות עד שהחבלים זוהרים ולתקן רק את הסיבוב; קל מאוד לקבל זהב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להשאיר את הסלחנות ברמה 1 אבל לקצר אותה לקורה אחת קלה ולהעלות את הקורה השנייה לקושי ביניים.",
+      "retest_he": "בוט 'מחכה בלבד' לא מקבל זהב בקורה השנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כדורי האור של ההצלחה מכסים את הקורה הבאה",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/09-burst-hit-1.jpg" }, { "type": "still", "ref": "phone/16-burst-hit-8.jpg" } ],
+      "child_impact_he": "הקורה הבאה מגיעה מאחורי ענן אור, והילד לא רואה את הזווית שלה בהתחלה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:55",
+      "fix_he": "לקצר את הענן לחצי שנייה או להזיז אותו לקורה שנחתה בלבד.",
+      "retest_he": "רצף פריימים: הקורה הבאה נקייה תוך 500ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, הכפתור הימני גם מושך חבל וגם מסובב מצלמה",
+      "dim": 5, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/maltra.js:89 (כפתור ימני = חבל ימין)" }, { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.turnDeg=32.6, lookAround=true" }, { "type": "still", "ref": "pc/04-right-drag.jpg" } ],
+      "child_impact_he": "ילד במחשב שמושך את החבל הימני רואה את המצלמה זזה מתחת ליד ומאבד את הקורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:172 (lookCandidate: כפתור 2 = מבט)",
+      "fix_he": "בזמן שהמשחקון תופס את הכפתור הימני, לבטל את מבט המצלמה; או לתת לכל ידית לחיצה שמאלית משלה.",
+      "retest_he": "גרירה ימנית על הידית הימנית: החבל נמתח והמצלמה לא זזה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: מטוטלת אמיתית עם שני חבלים, פעימות ותזמון שחרור משותף. יש כאן מיומנות אמיתית, וכל קורה מצלצלת בגוון עץ משלה עד אקורד.",
+    "worst": "מעט מאוד עבודה (5 קורות בכל המשחקון) עם הרבה זמן מכונה, ובלי 'מושלם!' על צעד מושלם. ברמה 1 הנדנוד נרגע לבד.",
+    "prototype": "אין אף דמות; החבלים נגמרים באוויר בטבעות של הממשק; המנוף והדגל תיבות; הקורה תיבה עם טקסטורה מצוירת.",
+    "needs_live": ["תחושת המשקל והאיחור של הקורה ביד", "האם ילד מבין את השחרור המשותף בתוך 0.65 שניות", "האם רואים את סיבוב הקורה ברמות 2 ו-3 בלי צל", "שיהוי התגובה לגרירה", "עוצמת הצלילים", "רמות 2 ו-3 לא צולמו", "התנגשות הכפתור הימני עם המצלמה במחשב", "האם ילד ירצה שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "הקורות מוצגות כעץ צבוע בפסים ובצבעים שונים לכל קורה; לא נמצא בקוד מקור לצביעה.", "rule_or_source": "כלל 37: 'כל טענה עם מקור'; מדות ג, ז (המלתראות של מילת)", "verified": false },
+    { "claim_he": "האיפיון שהקוד מצטט (docs/specs/shlav-13-he.md) חסר בריפו, אז אי אפשר לבדוק את פרטי המשבים והמנוף מול מקור.", "rule_or_source": "כלל 48: איפיון מאושר לפני בנייה; map.json notes", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה טובה ואמיתית: מטוטלת עם שני חבלים, פעימות ושחרור משותף, ורמות שמוסיפות כלל. אבל יש מעט מאוד עבודה והרבה המתנה למכונה, אין 'מושלם!' על נחיתה מושלמת, משיכת החבל שקטה, ואין אף דמות שמחזיקה את החבלים. לא מאושר."
+}

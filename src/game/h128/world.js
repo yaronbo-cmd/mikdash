@@ -10,6 +10,7 @@
 import { BOOK, ringOf } from '../world/grid.js';
 import { ringPlan, CAP, tailX, Q } from './model.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
+import { loadKli } from '../dmuyot/kelim.js';   // ── m168l ── the leaves are Meshy's door 94
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, revealUniforms, setBuilding } from '../../batch.js';
 
@@ -148,15 +149,18 @@ export function sledgeMesh(X, leaf = true) {
 /** a bronze leaf as a slab: width along local +z (0 … W), height along +y (0 … H), its thickness across x; bands and rivets (merged) */
 export function leafSlab(X, salt, dent, xs = 1) {
   const M = mats6(X), T = X.THREE, g = new T.Group(), W = GT.leafW, H = GT.leafH, t = GT.leafT;
-  const slab = new T.Mesh(X.props.geo.box, M.h6bronze); slab.scale.set(t, H, W); slab.position.set(0, H / 2, W / 2); slab.castShadow = true; slab.receiveShadow = true; g.add(slab);
-  const parts = [];
-  const bx = (y0, y1, z0, z1, d = 0.07) => { for (const s of [-1, 1]) { const q = new T.BoxGeometry(d, y1 - y0, z1 - z0); q.translate(s * (t / 2 + d / 2), (y0 + y1) / 2, (z0 + z1) / 2); parts.push(q); } };
-  for (const y of [0.4, H * 0.35, H * 0.68, H - 0.4]) bx(y - 0.22, y + 0.22, 0.05, W - 0.05);
-  bx(0.05, H - 0.05, 0.05, 0.35); bx(0.05, H - 0.05, W - 0.35, W - 0.05);
-  for (const y of [0.4, H * 0.35, H * 0.68, H - 0.4]) for (let k = 0; k < 6; k++) for (const s of [-1, 1]) { const q = new T.SphereGeometry(0.07, 6, 4); q.translate(s * (t / 2 + 0.1), y, 0.5 + k * (W - 1) / 5); parts.push(q); }
-  const bands = new T.Mesh(mergeGeometries(parts.map((p) => p.index ? p.toNonIndexed() : p), false), M.h6bronzeD); bands.castShadow = true; g.add(bands);
-  // the ring handle on the inner face (west)
-  { const r = new T.Mesh(new T.TorusGeometry(0.35, 0.06, 6, 16), M.h6bronzeD); r.rotation.y = Math.PI / 2; r.position.set(-xs * (t / 2 + 0.12), H * 0.3, W - 0.9); g.add(r); }
+  // ── m168l ── the leaf is Meshy's bronze door (94: upright in its file, width x, height y, its face +z), fitted to the leaf's measure:
+  // width → +z (0 … W), height → +y, its thickness across x, its face toward −x·xs (the inner face; the south leaf mirrored). The old
+  // slab, bands, rivets and ring handle are gone (ירון 16.12: "הישנים להעיף לגמרי מהקוד"); the dent and the salt (the play's marks) stay.
+  const hold = new T.Group(); hold.matrixAutoUpdate = false; g.add(hold);
+  loadKli('94-delet-nikanor-v1').then((src) => {
+    const m = src.clone(true); src.updateMatrixWorld(true);
+    const bb = new T.Box3().setFromObject(src), sz = bb.getSize(new T.Vector3()), c = bb.getCenter(new T.Vector3());
+    hold.matrix.makeTranslation(0, H / 2, W / 2).multiply(new T.Matrix4().makeBasis(new T.Vector3(0, 0, 1), new T.Vector3(0, 1, 0), new T.Vector3(-1, 0, 0)))
+      .multiply(new T.Matrix4().makeScale(W / sz.x, H / sz.y, (t / sz.z) * xs)).multiply(new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
+    m.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; n.material = n.material.clone(); n.material.side = T.DoubleSide; n.material.metalness = 0.7; n.material.roughness = 0.38; } });
+    hold.add(m);
+  }).catch((e) => { console.warn('[h128] leaf', e && e.message); });
   if (dent) for (const fs of [1, -1]) {   // (the dent where the leaves met too fast: a hollow by the meeting edge, seen from both sides — a dark pit, a bright bruised rim, two scores)
     const f = fs * xs, y = H * 0.42, z = W - 0.75, o = (t / 2 + 0.02) * f;
     const pit = new T.Mesh(new T.CircleGeometry(0.62, 20), M.h6dent); pit.rotation.y = f * Math.PI / 2; pit.scale.set(1, 1.3, 1); pit.position.set(o, y, z); g.add(pit);

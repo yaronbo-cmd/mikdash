@@ -15,6 +15,7 @@ import { CSS, el, btn, stockBar, recipeBook, itemsMenu, party, ask, SHAPE_ICO, e
 import { BASE } from '../base141/api.js';
 import { BOOK } from '../world/grid.js';
 import { createHero35 } from '../../avodah/shift/hero35.js';
+import { giborA } from '../dmuyot/gibor.js';   // ── m168h ──
 
 const CAMP = BOOK.camp, P1 = CAMP.plots[1];
 const LS = (() => { try { return globalThis.localStorage || null; } catch (e) { return null; } })();
@@ -90,7 +91,7 @@ export function mountMachane(host) {
   function kohen() {
     if (K) return K;
     const keep = globalThis.__HERO35;
-    K = createHero35({ THREE: T, scene: host.scene, S: { heroXYZ: (hp) => { hp.x = st.kohen.x; hp.y = st.kohen.y; hp.z = st.kohen.z; hp.yaw = st.kohen.yaw; hp.vis = st.on; } } });
+    K = createHero35({ id: giborA(), noScale: true, vary: false, THREE: T, scene: host.scene, S: { heroXYZ: (hp) => { hp.x = st.kohen.x; hp.y = st.kohen.y; hp.z = st.kohen.z; hp.yaw = st.kohen.yaw; hp.vis = st.on; } } });
     try { globalThis.__HERO35 = keep; } catch (e) { /* the world's own stays the one the base dresses */ }
     K.ready.then((ok) => {
       kReady = !!ok; if (!ok) return;

@@ -31,7 +31,7 @@ export const OLAH_ACT = {
       build(A) {
         A.model = C;
         owner = kohenMesh(A, { robe: '#8A6A4A' }); owner.position.set(lambAt.x + 1.5, FL, lambAt.z + 1.6); owner.rotation.y = -Math.PI / 2;
-        lamb = lambMesh(A); lamb.position.set(lambAt.x, FL, lambAt.z); lamb.rotation.y = Math.PI;
+        lamb = lambMesh(A, { old: true }); lamb.position.set(lambAt.x, FL, lambAt.z); lamb.rotation.y = Math.PI;
         lamb2 = lambMesh(A); lamb2.position.set(lambAt.x + 3, FL, lambAt.z + 4); lamb2.visible = false;
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); screen.visible = false;

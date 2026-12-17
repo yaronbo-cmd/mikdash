@@ -12,6 +12,7 @@
  * The save: G.h165 (the director keeps it under the pack's key); h139's fields plus { v7: { cfgN, cfgWins, stones, nStone, steps, roads,
  * press, marks } }. Nothing random. */
 import { createH139, freshH139, NEED, ON_REGIONS, PLAN, TITLES, ICONS, KINDS } from '../h139/site.js';
+import { b169On, B169_QUARRY, B169_HEAP } from '../b169.js';   // ── b169 ── ── /b169 ──
 
 export { NEED, ON_REGIONS, PLAN, TITLES, ICONS, KINDS };
 export const MARKS = Object.freeze(['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', '◇', '✶']);   // (the mason's mark the child picks once, of 12)
@@ -86,6 +87,34 @@ export function createSite165(save, o = {}) {
     if (m.k === 'miluy' && r && Array.isArray(out.press) && out.press.length) V.press[r] = [...new Set([...(V.press[r] || []), ...out.press])].slice(0, 3);
     return { ...(back || {}), up };
   };
+  // ── b169 ── build 169 (ירון 13.12: "בכל שלב כמה משחקונים פתוחים לבחירה"; the open-world spec §4: only a real engineering order
+  // waits). h139 let the chain run one stone at a time: the quarry split only while no block waited (blocks < 1) and a region was
+  // hauled to only while its heap was empty (pile < 1), so mostly one minigame stood open. The physical order stays — no haul before
+  // a block was split, no course before a stone reached the region, no fill above the wall's safe line, the first split at the quarry,
+  // the south's road after the south-west's rock — but the quarry may keep up to B169_QUARRY blocks waiting and a heap up to
+  // B169_HEAP stones, so the split, the haul, the wall and the fill stand open together. ?b169=0: h139's rule. ── /b169 ──
+  if (o.b169 !== false && b169On()) {
+    const R = (r) => st.regions[r];
+    const so0 = M.stationOf;
+    // stones still wanted by a region: its courses still to lay, less the stones already in its heap
+    const want = (r) => Math.max(0, NEED[r].courses - R(r).courses - R(r).pile);
+    M.stationOf = (k) => {
+      if (k !== 'bkia' && k !== 'hovala') return so0(k);
+      if (st.link) return so0(k);   // (a work's own page: as its link drives it)
+      const open = ON_REGIONS.filter((r) => M.regionOpen(r));
+      if (st.prefer && st.prefer.k === k && open.includes(st.prefer.r)) { open.splice(open.indexOf(st.prefer.r), 1); open.unshift(st.prefer.r); }
+      const need = open.reduce((a, r) => a + want(r), 0);
+      if (k === 'bkia') {
+        if (!st.quarried && st.blocks < 1 && need > 0) return { region: 'n', station: 'n:quarry' };   // (§6: the first split is the quarry's)
+        const r = open.find((q) => !M.rockDone(q)); if (r) return { region: r, station: r + ':rock' };
+        return need > st.blocks && st.blocks < B169_QUARRY ? { region: 'n', station: 'n:quarry' } : null;
+      }
+      if (st.blocks < 1) return null;
+      const lv = st.lv.hovala;
+      const r = open.find((q) => want(q) > 0 && R(q).pile < B169_HEAP);
+      return r ? { region: r, station: r === 'e' ? 'road:e' : lv === 1 ? 'road:n' : lv === 2 ? 'road:bend' : 'road:steep' } : null;
+    };
+  }
   // a work's own page: the site set up so it has where to work, and a stone record for the haul and the wall
   const auto0 = M.autoTo;
   M.autoTo = (want) => {

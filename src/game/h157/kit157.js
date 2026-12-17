@@ -3,6 +3,8 @@
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
 import { BOOK } from '../world/grid.js';
+import { ambientDmut, dmutOn, GOVA } from '../dmuyot/index.js';   // ── m168 ── the kohanim and owners as Meshy figures
+import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168 ── the lamb as the Meshy lamb
 export const SB = BOOK.sB;
 export const FL = SB.floor, TOP = SB.top;
 const WHITE = '#F4F1E8', SKIN = '#D9A877', BELT = '#7A5AA8';
@@ -10,16 +12,22 @@ const WHITE = '#F4F1E8', SKIN = '#D9A877', BELT = '#7A5AA8';
 /** a low-poly kohen (white robe, belt, turban); h ≈ 3 amot. Returns the group (feet at y 0) */
 export function kohenMesh(A, o = {}) {
   const T = A.T, g = new T.Group();
-  const robe = A.mat(o.robe || WHITE, { flatShading: true, emissive: '#3A3A44', emissiveIntensity: 0.25 });
-  const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 2.1, 8), robe); body.position.y = 1.05; g.add(body);
-  const belt = new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.18, 8), A.mat(BELT, { flatShading: true })); belt.position.y = 1.45; g.add(belt);
-  const head = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), A.mat(SKIN, { flatShading: true })); head.position.y = 2.45; g.add(head);
-  const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
-  for (const s of [-1, 1]) { const arm = new T.Mesh(new T.CylinderGeometry(0.12, 0.14, 1.1, 6), robe); arm.position.set(s * 0.55, 1.6, 0.1); arm.rotation.x = -0.5; g.add(arm); }
-  g.traverse((q) => { q.castShadow = true; });
+  // ── m168 ── a Meshy person in the group: a kohen in white (a light robe), an owner (a coloured robe) a pilgrim. The old parts stay
+  // in the group, hidden (callers reach for children[3], the turban). His height: today's 2.87 (GOVA.kit; the proportions choice moves it)
+  if (dmutOn()) {
+    const c = new T.Color(o.robe || WHITE), lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, kohen = lum > 0.62;
+    const ids = kohen ? ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'] : ['ole-regel', 'olat-regel'];
+    const id = ids[(KN++) % ids.length];
+    try { ambientDmut(g, id, GOVA.kit); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
+  }
+  // ── /m168 ──
+  // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder parts are deleted; empty places keep the children's order (callers
+  // reach for children[3], the turban's place)
+  for (const y of [1.05, 1.45, 2.45, 2.72]) { const p = new T.Object3D(); p.position.y = y; g.add(p); }
   A.G.add(g);
   return g;
 }
+let KN = 0;   // ── m168 ── (the figures in turn, so a row is not one face)
 /** a torch: a stick, a flame, and a warm point light that moves with it (the night's only light near the kohen) */
 export function torchMesh(A, o = {}) {
   const T = A.T, g = new T.Group();
@@ -41,6 +49,21 @@ export function lambMesh(A, o = {}) {
   for (const [x, z] of [[0.6, 0.35], [0.6, -0.35], [-0.6, 0.35], [-0.6, -0.35]]) { const leg = new T.Mesh(new T.CylinderGeometry(0.09, 0.08, 0.7, 5), skin); leg.position.set(x, 0.35, z); g.add(leg); }
   g.userData = { ears, head };
   g.traverse((q) => { q.castShadow = true; });
+  // ── m168 ── the Meshy lamb (faces +z → turned to the old one's +x head), the old one's size; the old meshes stay in the group,
+  // hidden once it is parsed (the acts still move their ears and head: nothing shows)
+  // The acts that check the lamb for a blemish (olah, lishkot, shelamim, barkai) mark it on the OLD lamb's ear and spots, so they
+  // ask for it: lambMesh(A, { old: true }). o.kind 'par' = the Meshy bull (the pilgrim's bull in act-rc-regel).
+  // ── m168d ── the v3 animals walk and stand by themselves (a rig and clips): the lamb / the bull as an ambient figure; the static
+  // kelim model stays as the fallback
+  if (kelimOn() && !o.old && globalThis.__DMUT_FILES && globalThis.__DMUT_FILES.keves && new URLSearchParams(location.search).get('chayot') !== '0') {
+    // ── m168e ── ירון 14.12: "הפר צנום נראה יותר כמו סוס" → the bull is the heavy ox (22-shor-masa) until a new bull comes
+    const old = g.children.slice(), kind = o.kind === 'par' ? 'par' : 'keves';   // ── m168f ── the new heavy bull (19-par-v4) is the bull again
+    try { const F = ambientDmut(g, kind, kind === 'par' ? 1.55 : 1.72); F.root.rotation.y = Math.PI / 2; F.ready.then((ok) => { if (ok) for (const q of old) q.visible = false; }); g.userData.dmut = kind; } catch (e) { /* */ }
+  } else if (kelimOn() && !o.old) {
+    const old = g.children.slice();
+    const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
+    g.add(k);
+  }
   A.G.add(g);
   return g;
 }

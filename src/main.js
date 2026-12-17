@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -37,6 +38,8 @@ games.bindHost({ game: () => game, pause: (on) => pauseWorld(on), world: () => (
 import { createSanctuary } from './sanctuary.js';   // ── sanctuary ──
 import { createCrews } from './crews.js';   // ── crews ──
 import { createCrowd } from './crowd.js';   // ── crowd ──
+import { createHamon } from './game/olam/hamon.js';   // ── m168n ──
+import { createActors as hamonActors } from './actors.js';   // ── m168n ──
 // ── build8 ── (FLOW8B, wave 8B) true facts in rotation: FACTS8B's content/facts.json (on a lone branch build.mjs stubs it as
 // []: the game's own verified texts stand in). The loading screen shows one the save has not seen: a new one on every open.
 import { runSeaLook } from './game/h128/look.js';   // ── h128 ── (build 128) the sea's look sample ── /h128 ──
@@ -743,6 +746,9 @@ async function boot() {
     life.addUpdater(crowd.update);
     stages.crowd = crowd; window.__T.crowd = crowd;
   }
+  // ── m168n ── "עיר שוקקת" (src/game/olam/hamon.js): the market's sellers, buyers, well and mills, the village, the roads, the stepped
+  // street, and a supply train always on its way while the Temple is built. Its own actors.js instance; ?hamon=0 = as before.
+  try { const hamon = createHamon({ scene, camera, life, crews: window.__T.crews, createActors: hamonActors }); if (hamon) { life.addUpdater(hamon.update); window.__T.hamon = hamon; } } catch (e) { console.warn('[m168n] hamon', e && e.message); }
   // ── end crowd ──
   // ── site13 ── (the owner, 30.9 11:12: "בעזרת נשים ומצורעים לא בטוח שראיתי את זה") the name of the Ezrat Nashim's corner chamber
   // rising now (stages.finishLabel), over it on the screen: its name, what it was for, the source (טיוטה). Not a button: a

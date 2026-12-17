@@ -14,6 +14,7 @@ import { makeHv, HV, groundName } from './m165-hovala.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { roadOf } from '../h139/act-hovala.js';
 import { BOOK } from '../world/grid.js';
+import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168g ── the Meshy stone sledge (79) in place of the box
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 const ZONE = { L: 288, R: 352 };
@@ -50,6 +51,14 @@ export const HOVALA165_ACT = {
         // the stone on its sledge
         const st = A.box(3.2, 1.6, 2.2, A.mat('#D9CBA8', { flatShading: true })); A.stoneMesh = st;
         A.sled = A.box(3.6, 0.3, 2.6, A.mat('#7A5A3A'));
+        // ── m168g ── the Meshy sledge (79: runners on rollers, Rambam-era hauling) round the old box, which stays until it is parsed
+        // and comes back with ?kelim=0. Its group sits where the box sat (0.3 over the ground), so the model is set 0.3 lower: its
+        // deck top at the stone's bottom (0.45), its length turned onto the road (the model lies along its own x, the road runs along the box's z)
+        if (kelimOn()) try {
+          const box = A.sled, G = new A.T.Group(); A.G.add(G); G.add(box); box.position.set(0, 0, 0); A.sled = G;
+          const k = kliMesh('79-mizchelet-avanim-v3', { w: 4.4, h: 0.85, d: 2.9, yaw: Math.PI / 2, onReady: () => { box.visible = false; } }); k.position.y = -0.3; G.add(k);
+        } catch (e) { /* (the box) */ }
+        // ── /m168g ──
         place(A);
       },
       cam(A) { return view(A); },

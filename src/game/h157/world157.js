@@ -1,6 +1,8 @@
 /* ── build 157 ── h157/world157.js — what the shift leaves in the world (§1.1 "links between the stations are physical"): the ash the
  * child set east of the kevesh, the pyre he built on the altar's east (the card's parts burn on it), the altar's fire, the moon's night.
  * Drawn from the shift's save (M.link(), M.shift().res) on every sync; a new shift starts clean. Not an act: its own group in the props. */
+import { ambientDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { dmutOn, GOVA } from '../dmuyot/gova.js';   // ── m168d ──
 import { SB, TOP, FL } from './kit157.js';
 import { MAR } from './m-maaracha.js';
 
@@ -44,13 +46,16 @@ export function clearWorld() { if (W7.g) { while (W7.g.children.length) W7.g.rem
  *  deshen: a kohen with the pan walks from the heap over the altar's top, down the kevesh to the place east of it, and the ash heap
  *  grows there under him; maaracha: the logs land one by one on the altar's east, the lower row then the bridges, and the flame rises. */
 export function helperKohen(T) {
-  const g = new T.Group(), robe = mat(T, '#F4F1E8', { emissive: '#3A3A44', emissiveIntensity: 0.3 });
-  const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 2.1, 8), robe); body.position.y = 1.05; g.add(body);
-  const head = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), mat(T, '#D9A877')); head.position.y = 2.45; g.add(head);
-  const tur = new T.Mesh(new T.CylinderGeometry(0.3, 0.33, 0.3, 8), robe); tur.position.y = 2.72; g.add(tur);
+  // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder body is deleted; a Meshy kohen (each one another face, in turn)
+  // stands in the group; this helper faces +x (callers turn it by atan2(dx, dz) − π/2), so the Meshy one (facing +z) is turned a quarter
+  const g = new T.Group();
   const light = new T.PointLight('#FFB35C', 30, 14, 1.6); light.position.y = 2.6; g.add(light);
+  try { const F = ambientDmut(g, HELPER_IDS[(HN++) % HELPER_IDS.length], GOVA.kit); F.root.rotation.y = Math.PI / 2; g.userData.dmut = F.id; } catch (e) { /* */ }
+  // ── /m168d ──
   return g;
 }
+const HELPER_IDS = ['kohen-shura', 'naar-zakan-kehuna', 'naar-kehuna'];   // ── m168d ──
+let HN = 0;
 const lerpPath = (pts, u) => { const n = pts.length - 1, f = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(f), t = f - i, a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
 export async function helperLive(X, M, h, wait) {
   const g0 = initWorld(X), T = X.THREE, g = new T.Group(); g.name = 'h157-helper'; g0.add(g);

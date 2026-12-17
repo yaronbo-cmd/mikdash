@@ -32,6 +32,7 @@
  * 1 unit = 1 amah; +x east, +z south, +y up.
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as THREE from 'three';
+import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
 import { createActors as defActors, ACTOR_S } from './actors.js';
 import { createAnimals as defAnimals, Blobs } from './animals.js';
 import { BOOK as G_BOOK } from './game/world/grid.js';   // ── h130 ── (stage 05's court crews: the book's) ── /h130 ──
@@ -142,11 +143,12 @@ export function createCrews(ctx = {}) {
 
   /* ── carts: bodies and wheels, instanced; per-instance culling by us ── */
   const MAXC = 18;   // ── site13 ── (was 12: + the site's own cart train, siteTrain below)
-  const cartMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
-  const cartGeo = cartGeometry(), wheelGeo = wheelGeometry();
-  const cartMesh = new THREE.InstancedMesh(cartGeo, cartMat, MAXC), wheelMesh = new THREE.InstancedMesh(wheelGeo, cartMat, MAXC * 2);
-  for (const m of [cartMesh, wheelMesh]) { m.count = 0; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); }
-  cartMesh.name = 'crews-carts'; wheelMesh.name = 'crews-wheels';
+  // ── m168o ── (ירון 16.12: "העגלות הישנות... להעיף מהקוד לחלוטין ולהחליף בחדשות"): the old box-and-disc carts are deleted; every
+  // cart is Meshy's ox cart 75 (assets/kelim), 8 amot pole to tailboard, its pole forward between the oxen. A pool of MAXC.
+  const CART_POOL = [];
+  for (let i = 0; i < MAXC; i++) { const g = kliMesh('75-agala-v4', { w: 8.2, h: 2.6, yaw: Math.PI / 2 }); g.visible = false; g.name = 'crews-cart'; scene.add(g); CART_POOL.push(g); }
+  let cartsShown = 0;
+  const cartsOff = () => { for (const g of CART_POOL) g.visible = false; cartsShown = 0; };
 
   /* ── dust: one Points object (hammer strikes, the quarry, the carts) ── */
   const dust = makeDust(160);
@@ -1102,7 +1104,7 @@ export function createCrews(ctx = {}) {
     const phaseOk = !life || life.phase === undefined || life.phase === 'build';
     const on = enabled && phaseOk;
     if (!on) {
-      if (shown) { shown = false; actors.setEnabled(false); animals.setEnabled(false); cartMesh.count = wheelMesh.count = 0; cartMesh.visible = wheelMesh.visible = false; dust.points.visible = false; }
+      if (shown) { shown = false; actors.setEnabled(false); animals.setEnabled(false); cartsOff(); dust.points.visible = false; }
       actors.update(dt); animals.update(dt);
       return;
     }
@@ -1507,29 +1509,22 @@ export function createCrews(ctx = {}) {
 
   /* ── the carts' instances (culled here) ── */
   function writeCarts() {
-    let n = 0, nw = 0;
+    let n = 0;
     for (const rid of cartKeys()) {
       const t = rid === shut.rid ? shut : rid === kc.rid ? kc : trains[rid];
       if (t.status === 'none' || t.leg === 'away' || (t === shut && !shut.on) || (t === kc && !kc.on)) continue;
       for (const c of t.carts) {
         if (c.vis < 0.02 || n >= MAXC) continue;
         const cy = ground(c.x, c.z);
-        sph.center.set(c.x, cy + 1.5, c.z); sph.radius = 5;
-        if (camera && (!fr.intersectsSphere(sph) || !near(c.x, c.z, 700))) continue;
-        const sc = c.vis < 1 ? Math.max(0.001, c.vis) : 1;
-        E.set(0, c.yaw, 0); Q.setFromEuler(E); V.set(c.x, cy, c.z); S3.set(sc, sc, sc);
-        M4.compose(V, Q, S3); M4.toArray(cartMesh.instanceMatrix.array, n * 16); n++;
-        for (let sd = 0; sd < 2; sd++) {
-          const side = sd ? -1 : 1;
-          E.set(c.wheel, c.yaw, 0, 'YXZ'); Q.setFromEuler(E);
-          V2.set(side * 1.32, 1.18, 0).applyAxisAngle(UPV, c.yaw); V.set(c.x + V2.x * sc, cy + V2.y * sc, c.z + V2.z * sc);
-          M4.compose(V, Q, S3); M4.toArray(wheelMesh.instanceMatrix.array, nw * 16); nw++;
-        }
+        sph.center.set(c.x, cy + 1.5, c.z); sph.radius = 6;
+        if (camera && !globalThis.__CREWS_ALLCARTS && (!fr.intersectsSphere(sph) || !near(c.x, c.z, 700))) continue;   // (the flag: lab shots)
+        const sc = c.vis < 1 ? Math.max(0.001, c.vis) : 1, g = CART_POOL[n++];
+        // (the model's middle is 1.9 amot ahead of the old cart's axle: the pole reaches the yoke between the oxen)
+        g.position.set(c.x + Math.sin(c.yaw) * 1.9, cy, c.z + Math.cos(c.yaw) * 1.9); g.rotation.set(0, c.yaw, 0); g.scale.setScalar(sc); g.visible = true;
       }
     }
-    cartMesh.count = n; wheelMesh.count = nw; cartMesh.visible = n > 0; wheelMesh.visible = nw > 0;
-    if (n) cartMesh.instanceMatrix.needsUpdate = true;
-    if (nw) wheelMesh.instanceMatrix.needsUpdate = true;
+    for (let i = n; i < cartsShown; i++) CART_POOL[i].visible = false;
+    cartsShown = n;
   }
   const UPV = new THREE.Vector3(0, 1, 0);
   const ckeys = [];
@@ -1697,7 +1692,7 @@ export function createCrews(ctx = {}) {
       let vis = 0; for (const w of people) if (w.a.vis > 0.5) vis++;
       const siteN = {}; for (const id in sites) siteN[id] = { crews: sites[id].n, people: sites[id].crews.reduce((k, c) => k + c.filter((w) => w.role !== 'off').length, 0), phase: sites[id].phase };
       const tr = {}; for (const rid in trains) tr[rid] = { status: trains[rid].status, leg: trains[rid].leg, s: Math.round(trains[rid].s), len: Math.round(trains[rid].len) };
-      return { people: people.length, visible: vis, sites: siteN, quarry: quarry.n, trainees: yard.list.length, trains: tr, carts: cartMesh.count, actorsDrawn: actors.drawn, animalsDrawn: animals.drawn, items: actors.items.count };
+      return { people: people.length, visible: vis, sites: siteN, quarry: quarry.n, trainees: yard.list.length, trains: tr, carts: cartsShown, actorsDrawn: actors.drawn, animalsDrawn: animals.drawn, items: actors.items.count };
     },
     _actors: actors, _animals: animals, _people: people, _sites: sites, _trains: trains, SITES,
     // ── site8 ── the Mount's rubble cart, for tests: { on, leg, x, z, vis, len }
@@ -1706,59 +1701,6 @@ export function createCrews(ctx = {}) {
     get mountCart() { const c = shut.carts[0]; return { on: shut.on, leg: shut.leg, x: Math.round(c.x), z: Math.round(c.z), vis: +c.vis.toFixed(2), len: Math.round(shut.len) }; },
   };
   return api;
-}
-
-/* ───────────────────────── geometry: the ox cart ─────────────────────────
-   A two-wheeled cart with a plank bed and low sides, the pole forward to the yoke over the oxen's necks.
-   Axle at the origin (y = wheel radius); +z forward. Vertex colours (wood). Wheels are a separate instanced mesh. */
-function colored(g, hex) {
-  g = g.index ? g.toNonIndexed() : g;
-  for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
-  const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
-  g.setAttribute('color', new THREE.BufferAttribute(a, 3));
-  return g;
-}
-function rodG(a, b, r) {
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length();
-  const g = new THREE.CylinderGeometry(r, r, L, 6, 1).translate(0, L / 2, 0);
-  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
-  return g.translate(A.x, A.y, A.z);
-}
-function merge(list) {
-  let n = 0; for (const g of list) n += g.attributes.position.count;
-  const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3);
-  let o = 0;
-  for (const g of list) { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); C.set(g.attributes.color.array, o * 3); o += g.attributes.position.count; }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3));
-  g.computeBoundingSphere();
-  return g;
-}
-function cartGeometry() {
-  const W = '#8E6B45', W2 = '#6F5234', W3 = '#A88258';
-  const parts = [
-    colored(new THREE.BoxGeometry(2.3, 0.22, 4.0).translate(0, 1.62, -0.2), W3),                 // the bed
-    colored(new THREE.BoxGeometry(0.12, 0.5, 4.0).translate(1.1, 1.95, -0.2), W),                // the sides
-    colored(new THREE.BoxGeometry(0.12, 0.5, 4.0).translate(-1.1, 1.95, -0.2), W),
-    colored(new THREE.BoxGeometry(2.3, 0.45, 0.12).translate(0, 1.93, -2.15), W),
-    colored(new THREE.BoxGeometry(0.34, 0.26, 0.5).translate(0, 1.4, 0), W2),                     // axle block
-    colored(rodG([-1.3, 1.18, 0], [1.3, 1.18, 0], 0.1), W2),                                     // the axle
-    colored(rodG([0, 1.5, 1.7], [0, 2.15, 6.1], 0.12), W2),                                       // the pole
-    colored(rodG([-1.9, 2.3, 5.6], [1.9, 2.3, 5.6], 0.11), W),                                   // the yoke over the necks
-    colored(rodG([-1.55, 2.3, 5.6], [-1.55, 1.85, 5.55], 0.05), W2), colored(rodG([1.55, 2.3, 5.6], [1.55, 1.85, 5.55], 0.05), W2),
-    colored(rodG([-0.85, 2.3, 5.6], [-0.85, 1.85, 5.55], 0.05), W2), colored(rodG([0.85, 2.3, 5.6], [0.85, 1.85, 5.55], 0.05), W2),
-  ];
-  return merge(parts);
-}
-function wheelGeometry() {
-  // a solid wheel of planks with a hub, rotating about x
-  const parts = [
-    colored(new THREE.CylinderGeometry(1.18, 1.18, 0.2, 14).rotateZ(Math.PI / 2), '#7C5C3B'),
-    colored(new THREE.CylinderGeometry(0.3, 0.3, 0.42, 8).rotateZ(Math.PI / 2), '#5A4029'),
-    colored(new THREE.BoxGeometry(0.24, 2.3, 0.14), '#6A4D31'),
-  ];
-  return merge(parts);
 }
 
 /* ───────────────────────── dust ───────────────────────── */

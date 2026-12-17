@@ -16,6 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BOOK } from '../world/grid.js';
 import { WAVES, SWELL, H128, seaAt, headDir, swellPos } from './model.js';
 import { createActors } from '../../actors.js';
+import { loadKli } from '../dmuyot/kelim.js';   // ── m168l ── Nicanor's ship (93) and door leaf (94) from Meshy
 
 const SEA = BOOK.s06.sea, HULL = SEA.hull, DECK = SEA.deck, MAST = SEA.mast, CAM = SEA.cam, LIGHT = SEA.light;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -397,7 +398,7 @@ const RAIN_VS = /* glsl */`
   }`;
 const RAIN_FS = /* glsl */`uniform float uK; varying float vA; void main() { gl_FragColor = vec4(0.78, 0.82, 0.82, 0.32 * vA * uK); }`;
 
-/* ─────────────── the ship (illustration): lofted hull, posts, wales, deck, rail, mast, yard, sail, steering oars ─────────────── */
+/* ─────────────── the ship's lines (the sea's wash, foam and wake read them; the ship itself is Meshy's 93, m168l) ─────────────── */
 function hullAt(x) {
   // the half-beam, the sheer (the gunwale's height) and the keel at station x
   const fore = x > HULL.wide, t = fore ? (x - HULL.wide) / (HULL.stem - HULL.wide) : (HULL.wide - x) / (HULL.wide - HULL.stern);
@@ -421,30 +422,16 @@ function woodTex(n, base, line, w, h, plank) {
     }
   });
 }
-function buildHull() {
-  const N = 40, M = 18, pos = [], col = [], uv = [], idx = [];
-  const cBelow = C('#2B2119'), cWet = C('#17120D'), cSide = C('#6A4A32'), cBand = C('#8A3F2A'), cTop = C('#4E3826'), tmp = new THREE.Color();
-  for (let i = 0; i <= N; i++) {
-    const x = mix(HULL.stern, HULL.stem, i / N), H = hullAt(x);
-    for (const s of [-1, 1]) for (let j = 0; j <= M; j++) {
-      const a = j / M, ph = a * Math.PI / 2;
-      const z = s * H.hb * Math.sin(ph) * (1 + 0.05 * a), y = H.keel + (H.sheer - H.keel) * (1 - Math.cos(ph));
-      pos.push(x, y, z); uv.push(x / 6, y / 3);
-      // the bottom, a dark wet band where she meets the water (SIT above her rest line, splashed higher), the sides, the painted strake, the cap
-      tmp.copy(y > H.sheer - 0.9 ? cTop : y > H.sheer - 1.7 ? cBand : cSide);
-      if (y < SIT + 1.3) tmp.lerp(cWet, clamp((SIT + 1.3 - y) / 0.5, 0, 1));
-      if (y < SIT - 0.6) tmp.lerp(cBelow, clamp((SIT - 0.6 - y) / 0.6, 0, 1));
-      col.push(tmp.r, tmp.g, tmp.b);
-    }
-  }
-  const row = 2 * (M + 1);
-  for (let i = 0; i < N; i++) for (let s = 0; s < 2; s++) for (let j = 0; j < M; j++) {
-    const a = i * row + s * (M + 1) + j, b = a + row;
-    if (s === 1) idx.push(a, b, a + 1, b, b + 1, a + 1); else idx.push(a, a + 1, b, b, a + 1, b + 1);
-  }
+/** ── m168l ── a packed (quantized) Meshy geometry as plain floats, so a matrix can be baked into it (an Int16 normalized position
+ *  clamps at ±1 when transformed in place) */
+function floatGeo(g0) {
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  for (const [k, a] of Object.entries(g0.attributes)) {
+    const n = a.count, w = a.itemSize, f = new Float32Array(n * w);
+    for (let i = 0; i < n; i++) for (let j = 0; j < w; j++) f[i * w + j] = a.getComponent(i, j);
+    g.setAttribute(k, new THREE.BufferAttribute(f, w));
+  }
+  if (g0.index) g.setIndex(g0.index.clone());
   return g;
 }
 function tubeOf(pts, r, seg = 24, rs = 6) { return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), seg, r, rs, false); }
@@ -487,6 +474,7 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   const camera = new THREE.PerspectiveCamera(50, 16 / 10, 0.5, SKY_R * 1.6);
   scene.fog = new THREE.Fog('#E9C9A2', 120, 1500);
   const ship = new THREE.Group(); ship.name = 'h128-ship'; scene.add(ship);
+  try { globalThis.__H128_SHIP = ship; } catch (e) { /* */ }   // ── m168l ── (robot: tools/p168 checks the Meshy ship and leaves are in)
   const deck = new THREE.Group(); deck.position.y = DECK_Y; ship.add(deck);   // the deck's frame: (x, z) of the book's deck table
   const own = [];   // geometries, materials and textures to dispose
   const keep = (o) => { own.push(o); return o; };
@@ -568,39 +556,36 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   let putDoor = put;
   const onDeck = (p) => [p[0], p[1] + DECK_Y, p[2]];
 
-  /* the hull and her fittings */
-  const hull = new THREE.Mesh(keep(buildHull()), hullM); hull.name = 'h128-hull'; ship.add(hull);
-  { const hs = hullAt(HULL.stern + 0.01), he = hullAt(HULL.stem - 0.01);
-    const stern = [[HULL.stern + 2, hs.keel, 0], [HULL.stern, hs.keel + 2, 0], [HULL.stern - 1.2, hs.sheer, 0], [HULL.stern - 2.2, hs.sheer + 1.8, 0], [HULL.stern - 2.4, hs.sheer + 3.0, 0], [HULL.stern - 1.7, hs.sheer + 3.4, 0], [HULL.stern - 1.3, hs.sheer + 2.9, 0]];
-    const stem = [[HULL.stem - 2, he.keel, 0], [HULL.stem, he.keel + 1.5, 0], [HULL.stem + 1.1, he.sheer, 0], [HULL.stem + 1.6, he.sheer + 1.6, 0]];
-    put(darkM, tubeOf(stern, 0.42, 20, 7)); put(darkM, tubeOf(stem, 0.4, 12, 7));
-    const kp = []; for (let i = 0; i <= 16; i++) { const x = mix(HULL.stern + 2, HULL.stem - 2, i / 16); kp.push([x, hullAt(x).keel - 0.2, 0]); }
-    put(darkM, tubeOf(kp, 0.3, 20, 5));
-    for (const s of [-1, 1]) for (const a of [0.78, 0.92]) {   // the wales: two heavy strakes along each side
-      const wp = []; for (let i = 0; i <= 20; i++) { const x = mix(HULL.stern + 1.5, HULL.stem - 1.2, i / 20), H = hullAt(x), ph = a * Math.PI / 2;
-        wp.push([x, H.keel + (H.sheer - H.keel) * (1 - Math.cos(ph)), s * (H.hb * Math.sin(ph) * (1 + 0.05 * a) + 0.12)]); }
-      put(darkM, tubeOf(wp, 0.2, 30, 5));
-    }
-  }
-  // the deck: planks along her length, inside the hull's line
-  { const sh = new THREE.Shape(), n = 30;
-    for (let i = 0; i <= n; i++) { const x = mix(HULL.stern + 0.6, HULL.stem - 0.6, i / n); const z = hullAt(x).hb * 0.98; i ? sh.lineTo(x, z) : sh.moveTo(x, z); }
-    for (let i = n; i >= 0; i--) { const x = mix(HULL.stern + 0.6, HULL.stem - 0.6, i / n); sh.lineTo(x, -hullAt(x).hb * 0.98); }
-    const dg = keep(new THREE.ShapeGeometry(sh, 2)); dg.rotateX(Math.PI / 2);
-    const U = dg.attributes.position, uvA = dg.attributes.uv; for (let i = 0; i < U.count; i++) uvA.setXY(i, U.getX(i) / 24, U.getZ(i) / 6);
-    const dm = new THREE.Mesh(dg, keep(new THREE.MeshLambertMaterial({ map: keep(woodTex(12, '#C9A577', 'rgba(60,38,18,0.6)', 512, 256, true)), side: THREE.DoubleSide }))); dm.position.y = DECK_Y; dm.name = 'h128-deck'; ship.add(dm);
-  }
-  // the rail: posts and a cap rail on the gunwale
-  for (const s of [-1, 1]) {
-    for (let x = HULL.stern + 3; x < HULL.stem - 2; x += 2.2) { const H = hullAt(x); put(woodM, at(new THREE.BoxGeometry(0.16, 1.0, 0.16), [x, H.sheer + 0.5, s * H.hb * 1.04])); }
-    const rp2 = []; for (let i = 0; i <= 20; i++) { const x = mix(HULL.stern + 3, HULL.stem - 2.2, i / 20), H = hullAt(x); rp2.push([x, H.sheer + 1.0, s * H.hb * 1.04]); }
-    put(woodM, tubeOf(rp2, 0.1, 30, 4));
-  }
-  // the mast and the yard
-  put(woodM, at(new THREE.CylinderGeometry(0.32, 0.55, MAST.h, 10), [MAST.at[0], DECK_Y + MAST.h / 2, MAST.at[1]]));
-  put(woodM, at(new THREE.CylinderGeometry(0.55, 0.75, 0.6, 10), [MAST.at[0], DECK_Y + 0.3, MAST.at[1]]));   // the mast's partner at the deck
+  /* ── m168l ── the ship and her rig are Meshy's merchant ship (93, Roman, plain sail, ירון 16.12: "A. הישנים להעיף לגמרי מהקוד" —
+   * the old lofted hull, posts, wales, deck planks, rail, mast, yard, sail and stays are gone). Fitted once: bow to +x, the mast on
+   * MAST.at, her inner deck at the book's DECK_Y, uniform scale (her beam ≈ 19, the doors' ±5.7 fit inside). The model's own pair of
+   * steering oars is cut away (the game's rudders turn with the helm), and in the storm her sail is furled up to the yard: the sail's
+   * light cloth below uFurlY is not drawn. hullAt (the lines the sea's wash and foam read) stays. */
   const yardY = DECK_Y + MAST.h - 2.5;
-  put(woodM, at(new THREE.CylinderGeometry(0.22, 0.3, MAST.yard, 8), [MAST.at[0] + 0.5, yardY, MAST.at[1]], [Math.PI / 2, 0, 0]));
+  const SHIP_FIT = { s: 36, ox: -7.9, oy: 15.8 };   // model x → −x·s + ox (bow forward), y → y·s + oy, z → −z·s (tools/p168/shipm.mjs)
+  const shipU = { uFurlY: { value: -99 } }; ship.userData.shipU = shipU;
+  const SAIL_Y = [8.5, 35];   // the sail's foot and head in the ship's frame (the fitted model)
+  loadKli('93-oniyat-nikanor-v1').then((src) => {
+    const F = new THREE.Matrix4().makeTranslation(SHIP_FIT.ox, SHIP_FIT.oy, 0).multiply(new THREE.Matrix4().makeScale(-SHIP_FIT.s, SHIP_FIT.s, -SHIP_FIT.s));
+    src.updateMatrixWorld(true);
+    src.traverse((n) => {
+      if (!n.isMesh) return;
+      const g = floatGeo(n.geometry).applyMatrix4(new THREE.Matrix4().multiplyMatrices(F, n.matrixWorld)); g.computeVertexNormals(); keep(g);
+      const mt = keep(new THREE.MeshLambertMaterial({ map: n.material.map || null, color: '#FFFFFF', side: THREE.DoubleSide, emissive: '#2A1E14', emissiveIntensity: 0.5 }));
+      mt.onBeforeCompile = (sh) => {
+        sh.uniforms.uFurlY = shipU.uFurlY;
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vShipP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShipP = position;');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vShipP; uniform float uFurlY;')
+          .replace('#include <map_fragment>', `#include <map_fragment>
+  if (vShipP.x < ${(HULL.stern + 6).toFixed(1)} && abs(vShipP.z) > 8.6 && vShipP.y < ${(DECK_Y + 6).toFixed(1)}) discard;   // her own steering oars
+  if (vShipP.x < -27.5 && vShipP.y > ${(DECK_Y + 1.6).toFixed(1)} && abs(vShipP.z) < 7.5) discard;   // her aft cabin: it stood in front of the play camera (BOOK.s06.sea.cam.play)
+  { float mx = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), mn = min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
+    if (vShipP.y < uFurlY && vShipP.y > ${(SAIL_Y[0] - 0.5).toFixed(1)} && abs(vShipP.x - ${MAST.at[0].toFixed(1)}) > 0.9 && mx > 0.2 && mx - mn < 0.3) discard; }   // the furled sail (its pale unsaturated cloth)`);
+      };
+      const m = new THREE.Mesh(g, mt); m.name = 'h128-ship-meshy'; m.castShadow = true; m.receiveShadow = true; ship.add(m);
+    });
+  }).catch((e) => { console.warn('[h128] ship', e && e.message); });
+  const setStays = (sailH) => { shipU.uFurlY.value = sailH >= MAST.h * 0.6 - 0.05 ? -99 : SAIL_Y[1] - (SAIL_Y[1] - SAIL_Y[0]) * (sailH / (MAST.h * 0.6)); };
   // the rudder's housings: a heavy timber through the bulwark on each quarter, the post's lashing round it (the turns the sailor keeps tight)
   const steerLash = [], HOUSE_Y = 2.0;   // the housing's height over the deck (the post passes it there)
   for (const [x, z] of DECK.steer) {
@@ -611,26 +596,6 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
     steerLash.push([x, HOUSE_Y + 0.6, z]);
   }
 
-  /* the sail: cream cloth, bellied by the wind, a few sewn seams; furled to a strip under the yard in the storm */
-  const sailW = MAST.yard - 2, sailG = keep(new THREE.PlaneGeometry(sailW, 1, 16, 12)); sailG.rotateY(Math.PI / 2);
-  { const P = sailG.attributes.position; for (let i = 0; i < P.count; i++) { const z = P.getZ(i), y = P.getY(i) - 0.5, u = z / (sailW / 2);
-      P.setXYZ(i, 2.6 * Math.sin(Math.PI * Math.pow(-y, 0.8)) * (1 - u * u * 0.75) + 0.6, y, z); } sailG.computeVertexNormals(); }
-  const sailTex = keep(canvasTex(256, 128, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#F1E6CB'); gr.addColorStop(1, '#E6D6B4'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(120,95,60,0.22)'; for (let i = 1; i < 6; i++) g.fillRect((i / 6) * w, 0, 1.2, h);   // the sewn cloths: a few thin seams
-    g.fillStyle = 'rgba(120,95,60,0.12)'; g.fillRect(0, 2, w, 2);                                         // the head's bolt rope
-  }, true, false));
-  const sail = new THREE.Mesh(sailG, keep(new THREE.MeshLambertMaterial({ map: sailTex, side: THREE.DoubleSide, emissive: '#6E5E40', emissiveIntensity: 0.55 })));   // (emissive: the light through the cloth)
-  sail.position.set(MAST.at[0] + 0.6, yardY - 0.2, MAST.at[1]); ship.add(sail);
-  const lineM = keep(new THREE.LineBasicMaterial({ color: '#4E3C2A' }));
-  const stays = keep(new THREE.BufferGeometry()); ship.add(new THREE.LineSegments(stays, lineM));
-  const setStays = (sailH) => {
-    const top = [MAST.at[0], DECK_Y + MAST.h, MAST.at[1]], hs = hullAt(HULL.stern + 4), he = hullAt(HULL.stem - 1), yz = sailW / 2, by = yardY - 0.2 - sailH;
-    const L = [...top, HULL.stem, he.sheer + 1, 0, ...top, HULL.stern + 4, hs.sheer + 1, 0];
-    for (const s of [-1, 1]) { const H = hullAt(MAST.at[0] - 2); L.push(...top, MAST.at[0] - 2, H.sheer, s * H.hb, MAST.at[0] + 0.6, by, s * yz, MAST.at[0] - 6, hullAt(MAST.at[0] - 6).sheer, s * hullAt(MAST.at[0] - 6).hb * 0.95); }
-    stays.setAttribute('position', new THREE.Float32BufferAttribute(L, 3)); stays.attributes.position.needsUpdate = true;
-  };
-
   /* the two bronze doors on their timbers, lashed with four ropes from rings in the deck to cleats */
   const D = DECK.doors, top = DUN + D.T;   // the leaf's face, over the deck
   const put0 = put;   // (the timbers under the doors stay with the ship when a door goes)
@@ -638,22 +603,8 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
     const [cx, cz] = D[side];
     const put = play ? (mat, g) => { const P = doorParts[side]; if (!P.has(mat)) P.set(mat, []); P.get(mat).push(g); return g; } : putDoor;   // eslint-disable-line no-shadow
     for (const dx of [-D.L * 0.38, 0, D.L * 0.38]) put0(woodM, at(new THREE.BoxGeometry(0.7, DUN, D.W + 0.6), onDeck([cx + dx, DUN / 2, cz])));   // the timbers under it
-    put(bronzeM, at(new THREE.BoxGeometry(D.L, D.T, D.W), onDeck([cx, DUN + D.T / 2, cz])));   // the leaf: its thickness shows at the edges
-    // a raised frame round the face, the three cross bands, each with a dark line where it meets the face
-    const fw = 0.42, fh = 0.12;
-    for (const [w, d, x, z] of [[D.L, fw, 0, D.W / 2 - fw / 2], [D.L, fw, 0, -D.W / 2 + fw / 2], [fw, D.W - 2 * fw, D.L / 2 - fw / 2, 0], [fw, D.W - 2 * fw, -D.L / 2 + fw / 2, 0]]) {
-      put(bronzeD, at(new THREE.BoxGeometry(w, fh, d), onDeck([cx + x, top + fh / 2, cz + z])));
-      put(grooveM, at(new THREE.BoxGeometry(w + (w > d ? 0 : 0.1), 0.02, d + (w > d ? 0.1 : 0)), onDeck([cx + x, top + 0.005, cz + z])));
-    }
-    for (const bx of [-D.L / 3, 0, D.L / 3]) {
-      put(bronzeD, at(new THREE.BoxGeometry(0.6, 0.15, D.W - 2 * fw), onDeck([cx + bx, top + 0.075, cz])));
-      put(grooveM, at(new THREE.BoxGeometry(0.75, 0.02, D.W - 2 * fw), onDeck([cx + bx, top + 0.005, cz])));
-    }
-    // the rivets: rows between the bands, catching the light
-    for (let i = 0; i < 12; i++) for (let j = 0; j < 3; j++) {
-      const x = cx - D.L / 2 + 1.3 + i * ((D.L - 2.6) / 11); if ([-D.L / 3, 0, D.L / 3].some((b) => Math.abs(cx + b - x) < 0.6)) continue;
-      put(bronzeD, at(new THREE.SphereGeometry(0.14, 6, 3, 0, TAU, 0, Math.PI / 2), onDeck([x, top, cz - D.W / 2 + 1.1 + j * ((D.W - 2.2) / 2)])));
-    }
+    // ── m168l ── the leaf itself is Meshy's bronze door (94), added below (the old box, frame, bands and rivets are gone); the two ring
+    // handles stay: they are the hold's (holdStep: both thumbs on the second door's rings, DECK.handles)
     // two thick ring handles on each leaf, each standing off its boss
     for (const [hx, hz] of DECK.handles[side]) {
       put(bronzeD, at(new THREE.CylinderGeometry(0.34, 0.42, 0.24, 12), onDeck([hx, top + 0.12, hz])));
@@ -681,6 +632,25 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
     const grp = new THREE.Group(); grp.name = 'h128-door-' + side; grp.position.set(D[side][0], DECK_Y + DUN, D[side][1]); ship.add(grp); doors[side] = grp;
     for (const [mat, list] of doorParts[side]) { const g = keep(mergeGeometries(list, false)); for (const x of list) x.dispose(); g.translate(-D[side][0], -(DECK_Y + DUN), -D[side][1]); const m = new THREE.Mesh(g, mat); grp.add(m); }
   }
+
+  // ── m168l ── the two leaves: Meshy's door 94 (upright in its file: width x, height y, the face +z) lying on its timbers, its length
+  // along x, its face up; the starboard one mirrored. In play each lies in its door's own group (the station moves it)
+  loadKli('94-delet-nikanor-v1').then((src) => {
+    src.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(src), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+    for (const side of ['port', 'stbd']) {
+      const R = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0));
+      const S = new THREE.Matrix4().makeScale(D.W / sz.x * (side === 'stbd' ? -1 : 1), D.L / sz.y, D.T / sz.z);
+      const base = play ? new THREE.Matrix4().makeTranslation(0, D.T / 2, 0) : new THREE.Matrix4().makeTranslation(D[side][0], DECK_Y + DUN + D.T / 2, D[side][1]);
+      const M = base.multiply(R).multiply(S).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
+      src.traverse((n) => {
+        if (!n.isMesh) return;
+        const g = keep(floatGeo(n.geometry).applyMatrix4(new THREE.Matrix4().multiplyMatrices(M, n.matrixWorld))); g.computeVertexNormals();
+        const mt = keep(new THREE.MeshStandardMaterial({ map: n.material.map || null, metalness: 0.75, roughness: 0.35, envMapIntensity: 1.4, side: THREE.DoubleSide }));
+        const m = new THREE.Mesh(g, mt); m.name = 'h128-leaf-' + side; m.castShadow = true;
+        (play ? doors[side] : ship).add(m);
+      });
+    }
+  }).catch((e) => { console.warn('[h128] door', e && e.message); });
 
   /* the rudder (illustration): two broad-bladed quarter rudders, each on its stout post through its housing, raked aft (the head leans
    * forward, the blade trails under the quarter); their tillers joined by a cross tiller the helmsman holds. Each rudder turns on its
@@ -751,6 +721,18 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   // the seventh sailor: the helmsman at the cross tiller, both hands on the bar, facing forward
   const helm = actors.add('worker', DECK.helm[0], DECK.helm[1], { y: 0, yaw: Math.PI / 2, scale: 1.02, col: '#7B5A3E' });
   helm.job = 'helm'; helm.pit = 1.15;
+  /* ── m168m ── (ירון 16.12, "שניהם": our Meshy figures on deck now, dedicated Meshy sailors later) each person gets a Meshy figure
+   * of his own (crowd-dmut draws the near ones): Nicanor the merchant (15), the crew from the builders and pilgrims (87, 83, 13, 84),
+   * the helmsman 87. The hands stay the scene's: the Meshy arms reach where the old rig's hands are (the line, the bucket, the bar). */
+  {
+    nic.dmutId = 'socher';
+    const IDS = ['banai-chason', 'ole-regel-kehe', 'uman-bniya', 'ole-regel-zaken', 'ole-regel-kehe', 'banai-chason'];
+    const ACT = { lash: 'pull', haul: 'pull', steer: 'idle', bail: 'idle' };
+    const hands = (a) => () => { const R = new THREE.Vector3(), L = new THREE.Vector3(); actors.handWorld(a, -1, R); actors.handWorld(a, 1, L); deck.localToWorld(R); deck.localToWorld(L); return { R, L }; };
+    crew.forEach((a, i) => { a.dmutId = IDS[i % IDS.length]; a.dmutAct = ACT[a.job] || 'idle'; a.dmutReach = hands(a); });
+    helm.dmutId = 'uman-bniya'; helm.dmutAct = 'idle'; helm.dmutReach = hands(helm);
+    actors.setCamera(camera);
+  }
   // the bailers' buckets (one instanced mesh) and the water they throw (points), the lines in the working hands (one line mesh)
   const bucketG = keep(mergeGeometries([
     new THREE.LatheGeometry([[0.001, -0.45], [0.2, -0.45], [0.25, -0.05], [0.23, -0.04], [0.18, -0.42], [0.001, -0.42]].map(([a, b]) => new THREE.Vector2(a, b)), 9),
@@ -965,7 +947,7 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
       const t0 = performance.now();
       st.t = t; st.shipX = st.shipXo != null ? st.shipXo : t * SAIL_V; seaU.uT.value = t; seaU.uShip.value.set(st.shipX, 0);
       swellsToShader(); pose(dt);
-      const sh = mix(MAST.h * 0.6, 1.4, st.furl); if (Math.abs(sh - st.sailH) > 0.05) { st.sailH = sh; sail.scale.y = sh; setStays(sh); }
+      const sh = mix(MAST.h * 0.6, 1.4, st.furl); if (Math.abs(sh - st.sailH) > 0.05) { st.sailH = sh; setStays(sh); }
       spray2.visible = st.k > 0.3;
       rain.visible = st.k > 0.35 && st.brk < 0.6; rainU.uK.value = clamp((st.k - 0.35) / 0.4, 0, 1) * (1 - st.brk);
       sun.position.copy(lightDir).multiplyScalar(200); sun.target.position.set(0, 0, 0);

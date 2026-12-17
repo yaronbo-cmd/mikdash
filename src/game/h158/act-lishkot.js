@@ -97,7 +97,7 @@ export const TLAIM_ACT = {
     const D = makeTlaim({ lv, n: visitOf(X, 'tlaim') });
     let ev = 0, lambs = [], cur = 0, tor = null;
     const def = {
-      build(A) { A.model = D; D.flock.forEach((q, i) => { const l = lambMesh(A); l.position.set(TA.x - 4 + i * 4, FL, TA.z); l.rotation.y = -Math.PI / 2; if (q.mum === 'ozen') l.userData.ears[0].scale.set(1, 1, 0.55); lambs.push(l); }); A.stand = { x: TA.x, z: TA.z }; quiet(true, { x0: TA.x - 15, x1: TA.x + 15, z0: TA.z - 15, z1: TA.z + 15 }); },
+      build(A) { A.model = D; D.flock.forEach((q, i) => { const l = lambMesh(A, { old: true }); l.position.set(TA.x - 4 + i * 4, FL, TA.z); l.rotation.y = -Math.PI / 2; if (q.mum === 'ozen') l.userData.ears[0].scale.set(1, 1, 0.55); lambs.push(l); }); A.stand = { x: TA.x, z: TA.z }; quiet(true, { x0: TA.x - 15, x1: TA.x + 15, z0: TA.z - 15, z1: TA.z + 15 }); },
       cam() { return TA.cam; },
       ready(A) { A.hint = lv >= 2 ? 'ימין: אבוקה ועדשה. שמאל: לסובב — יש מום שרואים רק מצד אחד. סמנו כל טלה' : 'ימין: אבוקה ועדשה, והשוו לטלה השכן. סמנו כל טלה: תמים או מום'; },
       claim(f, A) {

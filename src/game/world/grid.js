@@ -148,6 +148,74 @@ function makeBook() {
     corner: { name: nameOf(0, 23), x: 277, z: 400 },
     courses: [{ name: nameOf(0, 22), z: 383 }, { name: nameOf(0, 21), z: 358 }],
     letters: { name: nameOf(22, 22), x: -281, z: 383 },
+    // ── m168e ── the white doves over the court (ירון 14.12: "כמה יונים לבנות שמתעופפות ברחבה, לא רק כקרבן"): the flock circles an
+    // ellipse round the court over the altar (−38, −3.5), kept east of the Ulam's face (x −81, places.js ULAM) by 10+ amot even at
+    // its widest (rx + 5 of drift + 8 inside the flock), 40–75 amot over the court's floor (16); no place on the ground
+    yonim: { name: (({ k, r }) => nameOf(k, r))(cellOf(-34, 0)), x: -34, z: 0, rx: 28, rz: 42, y0: 56, y1: 91 },
+    // ── m168g ── the world's props from the Meshy community (free, CC0; ירון 15.12 "כן מאשר הכול", the placement doc
+    // https://claude.ai/artifact/4eELZdEb5XQMEHX6bNN143). Each: [file, x, z, height in amot, yaw]. המחשה; the ground's height is read
+    // from the world at run time. shuk = the market west of the pens (places.js PENS x 20…150, z −570…−505; the Sheep Gate, Nehemiah
+    // 3:1, 3:32), a lane along x at z −520; camp = the builders' camp's store, just north of the camp
+    // (BOOK.camp z −476) off the platform (mount.js: x −300…277, z −480…400); derech = olives on the Kidron slope east of the platform;
+    // kidron = date palms on the valley floor. Heights follow the site's ground as it is SHOWN (stages.groundAt: the hill's cut and fill)
+    olam: {
+      name: (({ k, r }) => nameOf(k, r))(cellOf(-14, -520)),
+      shuk: [
+        ['k01-duchan-dagim', -30, -529, 5.5, 0], ['k02-duchan-kadim', -13, -529, 5.5, 0.15], ['k17-sakei-tvua', -1, -527.5, 1.4, 0.6],
+        ['k06-kad-cheres-atik', -6.5, -524, 1.6, 0.4], ['k09-sal-netzarim', -23.5, -524, 0.8, 1.2], ['k07-klei-cheres', -20, -512, 1.3, Math.PI],
+        ['k08-kad-mechuse', -35, -512.5, 1.6, 2.1], ['k06-kad-cheres-atik', -33, -511, 1.5, 0.9], ['k12-chamor', 5, -514, 2.7, -1.2],
+        ['k14-chamor-masa', 9, -523, 2.9, -1.9], ['k04-agalat-shvarim-katzir', -50, -519, 3.6, -Math.PI / 2], ['k18-sak', 2, -511.5, 1.3, 0.3],
+      ],
+      camp: [
+        ['k03-beit-melacha', -276, -494, 8, Math.PI], ['k10-sal-gavoha', -268, -490.5, 1.6, 0.5], ['k10-sal-gavoha', -266.5, -492.5, 1.5, 2.2],
+        ['k18-sak', -264.5, -489.5, 1.3, 1.1], ['k18-sak', -263, -490.8, 1.25, 2.4], ['k08-kad-mechuse', -270, -488.5, 1.6, 0.2],
+        ['k07-klei-cheres', -284, -489, 1.2, 1.4], ['k05-agalat-shvarim-etzim', -248, -492, 3.6, Math.PI / 2],
+      ],
+      derech: [[290, -250], [300, -200], [288, -150], [305, -90], [292, 140], [300, 200], [310, 260], [288, 320]].map(([x, z], i) => ['k11-etz-zayit', x, z, 12 + (i % 3) * 2, i * 1.7]),
+      kidron: [[335, -40], [345, 20], [332, 80], [350, -110], [355, 60]].map(([x, z], i) => ['k15-dekel-tamar', x, z, 20 + (i % 2) * 4, i * 2.3]),
+      // ── m168k ── fig and pomegranate trees (Meshy 95, 96; 16.12) among the olives on the Kidron slope: the fruit of the Land
+      // (Deut 8:8), height 7–9 amot; never on the platform
+      peirot: [['k95-etz-teena', 296, -30, 8.5, 0.4], ['k96-etz-rimon', 284, 30, 7, 1.9], ['k95-etz-teena', 303, 100, 9, 3.1], ['k96-etz-rimon', 297, 170, 6.5, 0.8],
+        ['k95-etz-teena', 286, 230, 8, 2.2], ['k96-etz-rimon', 302, -120, 7, 4.0], ['k96-etz-rimon', 312, -170, 6.5, 5.1], ['k95-etz-teena', 296, 290, 8.5, 1.3]],
+      // ── m168n ── (ירון 16.12 "עיר שוקקת", round 2b of the placement doc): the market's well and big mill, a small village of two
+      // stone houses north of the lane with a hand mill in the court, the harnessed donkey by the cart; two pilgrims' tents on the
+      // Kidron slope. המחשה
+      kfar: [['k19-beer-even', -42, -514, 1.6, 0.3], ['k37-rechayim-gdolot', 7, -532, 3.6, 1.1], ['k20-bayit-even', -32, -561, 8.5, Math.PI],
+        ['k21-bayit-chatzer', -4, -564, 9, Math.PI], ['k38-rechayim-yad', -16, -553, 1.1, 0.6], ['k13-chamor-ritma', -55, -525, 2.7, 1.4],
+        ['k39-ohel-pasim', 320, -210, 5, 0.5], ['k41-ohel-shachor', 338, -190, 3.8, 2.0]],
+      near: 200,   // (amot: beyond it a prop is not drawn)
+    },
+    // ── m168n ── "עיר שוקקת" (ירון 16.12; brainstorm docs/brainstorm/ir-shokeket): people living their day round the props, each doing a
+    // real thing (rule: no idle figures). Each spot [x, z, yaw]; each path a list of [x, z] (the ground is read from the world).
+    //   shuk.sell: the sellers behind the stalls (k01 fish, k02 pottery) and at the sacks; shuk.buy: the buyers' lap from the village
+    //   lane along the stalls to the well and back; shuk.well: the women drawing water; shuk.mill: grinding at the big mill and at the
+    //   hand mill; shuk.porter: porters with sacks and jars between the cart and the stalls; road: from the market down to the Sheep
+    //   Gate side of the Mount (north) and along the Kidron road (east, by the olives); city: the stepped street from Siloam up to
+    //   the Chuldah plaza (city.js PLAN.STEPPED + OPHEL), pilgrims and townsfolk both ways. המחשה (the market's place: Neh 3:1, 3:32)
+    hamon: {
+      name: (({ k, r }) => nameOf(k, r))(cellOf(-20, -525)),
+      sell: [[-30, -526.5, 0], [-13, -526.5, 0.15], [-1, -524.5, Math.PI * 0.9]],
+      buy: [[-60, -519], [-40, -520], [-30, -522.5], [-20, -521], [-13, -522.5], [-2, -521], [12, -519], [20, -515]],
+      well: [[-40.6, -514.6, -1.2], [-43.2, -512.8, 2.3]],
+      mill: [[7, -529.6, Math.PI], [-16, -551.5, Math.PI]],
+      porter: [[-48, -517], [-38, -518], [-24, -523], [-6, -522], [-1, -525]],
+      village: [[-32, -556], [-24, -540], [-18, -522], [-4, -540], [-4, -558]],
+      north: [[20, -515], [60, -498], [110, -470], [170, -440], [230, -420], [262, -380]],
+      kidron: [[300, -260], [296, -200], [292, -120], [300, -40], [296, 40], [302, 120], [298, 200], [306, 280]],
+      tents: [[326, -206, 0.5], [333, -194, 2.6]],
+      near: 260, max: 34,
+      // ── m168n ── stage 1's crews (ירון 16.12: "צוותים מקבילים של המחשב… שהשחקן לא ירגיש שהוא בונה לבד"): the computer's own crews at
+      // the v7 stations the child is not working now (the stations' places above, stations[]); [anchor x, z, [[x, z, yaw, act]…], carry
+      // lap or null]. act: hammer (cutting/dressing), dig, pull (a rope); a lap = a carrier both ways. Hidden while the child's own
+      // minigame is within 45 amot (his act has its own crew), and gone when stage 1 ends.
+      s1: [
+        [60, -470, [[52, -468, Math.PI, 'hammer'], [60, -473, Math.PI, 'hammer'], [68, -468, Math.PI, 'hammer'], [74, -462, -Math.PI / 2, 'dig']], [[60, -464], [55, -450], [48, -436]]],
+        [-120, -300, [[-116, -296, 2.4, 'pull'], [-112, -292, 2.4, 'pull']], [[-60, -380], [-90, -340], [-120, -300], [-170, -220]]],
+        [0, 392, [[-8, 393, 0, 'hammer'], [8, 393, 0, 'hammer'], [3, 398, Math.PI, 'pull']], [[0, 380], [-4, 386], [-6, 390]]],
+        [245, 100, [[240, 106, -1.2, 'dig'], [250, 108, -2, 'dig']], [[262, 100], [254, 102], [246, 98]]],
+        [-292, 340, [[-298, 336, 0.9, 'hammer'], [-288, 333, 1.3, 'hammer']], [[-285, 330], [-292, 334], [-296, 338]]],
+      ],
+    },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).
     // The rock it starts on (the cells round its way, k 17..19 r 4..6) stays standing until it is down. ── /h116 ──

@@ -1,3 +1,4 @@
+import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 /* ── build 136 ── h136/look.js — what the things of stage 13 look like (spec docs/specs/shlav-13-he.md v4, "המראה"): white stone against
  * painted wood (the lintels "מצוירות ומכוירות", Bartenura: simple bands of colour, low-poly), cedar poles, gold chains and crowns, the
  * sky-blue and gold of the two hands. Low-poly and big.
@@ -79,15 +80,11 @@ export function crownMesh(X) {
 /** the kohen on the chains: white robe, a coloured sash, head, two arms from the shoulders to his hands (with the bracelets); local:
  *  his hands' heights are set by pose(hR, hL) relative to the group's origin (the shoulders' height = the lower hand − 0.3) */
 export function kohenClimber(X) {
+  // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder body is deleted; a Meshy kohen climbs, his bracelets on the hands the
+  // player drags (the hand points below are empty markers the Meshy arms reach)
   const T = X.THREE, M = mats13(X), g = new T.Group(); g.name = 'h136-climber';
-  const body = new T.Mesh(new T.CylinderGeometry(0.34, 0.5, 2.2, 10), M.y13robe); body.position.y = -1.3; g.add(body);
-  const sash = new T.Mesh(new T.CylinderGeometry(0.4, 0.42, 0.2, 10), M.y13belt); sash.position.y = -1.0; g.add(sash);
-  const head = new T.Mesh(new T.SphereGeometry(0.27, 12, 10), M.y13skin); head.position.y = 0.32; g.add(head);
-  const cap = new T.Mesh(new T.CylinderGeometry(0.26, 0.28, 0.22, 10), M.y13robe); cap.position.y = 0.55; g.add(cap);
-  const legs = []; for (const s of [-1, 1]) { const l = new T.Mesh(new T.CylinderGeometry(0.1, 0.09, 1.0, 6), M.y13skin); l.position.set(0, -2.8, s * 0.16); g.add(l); legs.push(l); }
-  const arm = (mat) => { const a = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(0.09, 0.08, 1, 6), M.y13robe); m.position.y = 0.5; a.add(m); const br = new T.Mesh(new T.TorusGeometry(0.11, 0.045, 6, 12), mat); br.rotation.x = Math.PI / 2; br.position.y = 0.92; a.add(br); const hd = new T.Mesh(new T.SphereGeometry(0.1, 8, 6), M.y13skin); hd.position.y = 1.02; a.add(hd); a.userData = { m, br, hd }; g.add(a); return a; };
+  const arm = (mat) => { const a = new T.Group(), m = new T.Object3D(); a.add(m); const br = new T.Mesh(new T.TorusGeometry(0.11, 0.045, 6, 12), mat); br.rotation.x = Math.PI / 2; br.position.y = 0.92; a.add(br); const hd = new T.Object3D(); hd.position.y = 1.02; a.add(hd); a.userData = { m, br, hd }; g.add(a); return a; };
   const aR = arm(M.y13handR), aL = arm(M.y13handL);
-  for (const o of [body, head]) o.castShadow = true;
   // pose: the shoulders at (0, 0, ±0.3); each arm reaches its hand at (0, hy, hz) relative
   g.userData.pose = (hR, zR, hL, zL) => {
     for (const [a, hy, hz, sz] of [[aR, hR, zR, -0.28], [aL, hL, zL, 0.28]]) {
@@ -96,6 +93,13 @@ export function kohenClimber(X) {
     }
   };
   g.userData.arms = { R: aR, L: aL };
+  // ── m168d ── ירון 14.12: a Meshy kohen on the chains. The player drags each hand up the chain, so the hands are the game: the old
+  // hands and bracelets stay where the act puts them, and the Meshy arms reach them every frame (reachArms in dmuyot/index.js);
+  // his right side is the old one's (−z), so he faces −x; his legs climb (Walk_Up_Stairs)
+  g.userData.dmutAct = 'climb';
+  const _hR = new T.Vector3(), _hL = new T.Vector3(), _pole = new T.Vector3();
+  g.userData.dmutReach = () => { aR.userData.hd.getWorldPosition(_hR); aL.userData.hd.getWorldPosition(_hL); _pole.set(0, -1, 0); return { R: _hR, L: _hL, pole: _pole }; };
+  swapDmut(g, 'kohen-shura', { face: '-x', height: 3.96, y: -3.3, keep: [aR.userData.br, aL.userData.br] });
   return g;
 }
 /** a rope as a tube along a sagging curve (rebuilt only when it changes) */

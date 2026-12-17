@@ -10,6 +10,8 @@
  *   planks: [{ i, scars }] (the boards he planed: the nesarim in the ceiling), gilt: { wall: [q…] } (the leaves as he laid them),
  *   corners: [door ids] (the broken corners, kept), seam: grade of the finale }
  * Units: amot, seconds. Nothing random (rule 56). Every place is the book's (BOOK.s14). */
+import { b169On } from '../b169.js';   // ── b169 ── ── /b169 ──
+const B169 = b169On();
 export const LEVELS = Object.freeze([1, 2, 3]);
 export const KINDS = Object.freeze(['taim', 'hakzaa', 'zahav']);
 export const PLAN = Object.freeze(KINDS.flatMap((k) => LEVELS.map((lv) => ({ k, id: k + lv, lv, work: k }))).map((m, i) => Object.freeze({ ...m, n: i })));
@@ -57,9 +59,13 @@ export function createH137(save) {
     finished() { return !!st.crews || STAGE_FLOW.every(d); },
     round() { return M.finished() ? 2 : 1; },
     /** the walls' state wanted by what is done: 0 the frame; 1 to 62 (work 1); 2 ceilings and roof (work 2); 3 the doors (with it) */
-    wallsWanted() { if (st.crews || M.finished()) return 3; if (M.built('hakzaa')) return 3; if (M.built('taim')) return 1; return 0; },
+    wallsWanted() { if (st.crews || M.finished()) return 3; if (M.built('hakzaa') && (!B169 || M.built('taim'))) return 3; if (M.built('taim')) return 1; return 0; },   // ── b169 ── (the boards planed first wait in the yard: the ceilings go up only on walls at 62) ── /b169 ──
     canDo(m) {
       if (!m) return false;
+      // ── b169 ── build 169 (ירון 13.12, the open-world spec §4: only a real engineering order waits): the ceiling's boards are planed
+      // in the carpenters' yard outside the Azarah (hakzaa.js), so work 2 opens with work 1; the gilding (work 3) still waits for both
+      // (it gilds the walls at their height and the doors hung after the ceilings). ?b169=0: the spec's chain 1 → 2 → 3. ── /b169 ──
+      if (!M.finished() && B169) { if (m.lv !== 1 || d(m.id)) return false; if (m.k === 'zahav') return (M.built('taim') && M.built('hakzaa')) || !!st.link; return true; }
       if (!M.finished()) { const i = KINDS.indexOf(m.k); if (m.lv !== 1 || d(m.id)) return false; return KINDS.slice(0, i).every((k) => M.built(k)) || !!st.link; }
       return m.lv === M.nextLevel(m.k);
     },

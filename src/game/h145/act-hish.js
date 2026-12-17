@@ -12,6 +12,7 @@ import { act3d } from '../h139/act3d.js';
 import { marksOf, OUT, B3 } from './ring.js';
 import { syncWorld3 } from './world3.js';
 import { lowEye, floorAt, ringBand } from './cam.js';
+import { swapDmut } from '../dmuyot/index.js';   // ── m168o ── (the kohen: Meshy)
 
 export const HISH_ACT = {
   icon: '🙇', title: 'שלוש עשרה ההשתחוויות',
@@ -27,12 +28,11 @@ export const HISH_ACT = {
     const gy = (x, z) => floorAt(X, x, z);
     function lens(f) { X.camera.fov = f; X.camera.updateProjectionMatrix(); }
     function kohen() {
-      const g = new T.Group(), robe = A0.mat('#F4F1E8'), skin = A0.mat('#C89B74'), sash = A0.mat('#7A2A6A');
-      const body = new T.Mesh(new T.CylinderGeometry(0.28, 0.42, 1.7, 12), robe); body.position.y = 0.85; g.add(body);
-      const belt = new T.Mesh(new T.CylinderGeometry(0.33, 0.33, 0.1, 12), sash); belt.position.y = 1.0; g.add(belt);
-      const head = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), skin); head.position.y = 1.95; g.add(head);
-      const hat = new T.Mesh(new T.CylinderGeometry(0.2, 0.21, 0.22, 12), robe); hat.position.y = 2.15; g.add(hat);
-      g.userData = { body, head, hat, belt }; A0.G.add(g); return g;
+      // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder kohen is deleted; a Meshy kohen bows (Full_Prostration / bow clip)
+      const g = new T.Group(), body = new T.Object3D(), head = new T.Object3D(), hat = new T.Object3D(), belt = new T.Object3D();
+      g.add(body, head, hat, belt); g.userData = { body, head, hat, belt }; A0.G.add(g);
+      swapDmut(g, 'naar-kehuna', { height: 2.3, y: 0, face: '+x' });
+      return g;
     }
     /** the kohen's pose: k 0 standing … 1 bowed to the floor */
     function bow(k) {
@@ -40,6 +40,7 @@ export const HISH_ACT = {
       u.body.scale.y = s; u.body.position.y = 0.85 * s; u.belt.position.y = 1.0 * s;
       const lean = Math.max(0, k - 0.5) * 2 * 1.0;
       u.head.position.set(lean * 0.55, 1.95 - (1 - s) * 1.7 - lean * 0.85, 0); u.hat.position.set(lean * 0.6, u.head.position.y + 0.2, 0);
+      K.userData.dmutAct = k > 0.25 ? 'bow' : null;   // ── m168o ── (the Meshy kohen bows)
     }
     function markGo(i) {
       const k = MK[i], o = OUT[k.side];

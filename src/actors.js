@@ -21,6 +21,8 @@
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
 import * as THREE from 'three';
+import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
+
 import { rigPart, rigMaterial, rigMesh, rigWrite, rigEnd, merge, sph, cyl, rod, box, tube, lathe, lambStatic } from './animals.js';
 
 const P = rigPart;
@@ -32,199 +34,15 @@ export const ACTOR_S = 1.1;          // a touch over life size, for a phone scre
 const HIP = [0, 1.5, 0], NECK = [0, 2.72, 0], SHL = [0.42, 2.5, 0], SHR = [-0.42, 2.5, 0], FTL = [0.16, 1.2, 0], FTR = [-0.16, 1.2, 0];
 const HANDL = [0.5, 1.6, 0.06], HANDR = [-0.5, 1.6, 0.06];
 const v3 = (a) => `vec3(${a.map((v) => v.toFixed(3)).join(',')})`;
-const HUMAN_POSE = `
-  void rigPose(out mat3 R, out vec3 T){
-    int b = int(aBone + 0.5);
-    float ph = iA.x, wk = iA.y, bw = iA.z, kn = iA.w, bl = 0.0;
-    if (kn > 1.5) { kn -= 2.0; bl = 1.0; }                 // ── people7 ── iA.w + 2 = a young face: no beard
-    R = mat3(1.0); T = vec3(0.0);
-    if (b == 0) {
-      float sq = 1.0 - kn * 0.52;
-      R = rY(sin(ph) * 0.05 * wk) * mat3(1.0, 0.0, 0.0, 0.0, sq, 0.0, 0.0, 0.0, 1.0);
-      T = vec3(0.0, 0.0, kn * 0.12);
-      // ── people6 ── (PEOPLE, wave 6) the hem moves: it swings with the stride and trails a little behind a walker, sways
-      // with the body's weight shifts when he stands, and ripples in soft folds round the hem (more toward the hem)
-      float hk = clamp((1.45 - position.y) / 1.3, 0.0, 1.0); hk *= hk;
-      float ang = atan(position.z, position.x);
-      T += vec3(sin(ph) * 0.07 * wk + iC.w * 2.2, 0.0, -0.06 * wk + cos(ph * 2.0) * 0.025 * wk) * hk;
-      T.xz += normalize(position.xz + vec2(1e-4)) * sin(ang * 7.0 + ph * 1.5) * 0.018 * hk * (0.4 + wk);
-      // ── end people6 ──
-      return;
-    }
-    if (b >= 5) {
-      float s = b == 5 ? 1.0 : -1.0;
-      about(rX(sin(ph) * 0.42 * wk * s), b == 5 ? ${v3(FTL)} : ${v3(FTR)}, R, T);
-      T += vec3(0.0, kn * 0.05, -kn * 0.45);
-      T.y += max(0.0, sin(ph) * s) * 0.09 * wk;           // ── people6 ── the foot lifts as it swings forward
-      return;
-    }
-    mat3 Ru; vec3 Tu;
-    about(rX(bw) * rZ(sin(ph) * 0.035 * wk + iC.w), ${v3(HIP)}, Ru, Tu);
-    Tu += vec3(0.0, -kn * 0.78, kn * 0.1);
-    if (b == 1) { R = Ru; T = Tu; return; }
-    mat3 Rl; vec3 Tl;
-    if (b == 2) about(rY(iC.x) * rX(iC.y), ${v3(NECK)}, Rl, Tl);
-    else if (b == 3) about(rZ(iB.y) * rX(-iB.x), ${v3(SHL)}, Rl, Tl);
-    else about(rZ(-iB.w) * rX(-iB.z), ${v3(SHR)}, Rl, Tl);
-    R = Ru * Rl; T = Ru * Tl + Tu;
-    // ── people7 ── the beard (aBone 2.25) folds away into the head on a young face
-    if (b == 2 && bl > 0.5 && fract(aBone) > 0.1) { T += R * vec3(0.0, 2.9, 0.0) * 0.99; R *= 0.01; }
-  }`;
-
 /* ───────────────────────── dress ───────────────────────── */
 const WHITE = '#F7F4EC', WHITE2 = '#ECE7DA', SKIN = '#D9A57C', EYE = '#1E1510', LIPS = '#B9786A';
 const TECHELET = '#2C5CA6', ARGAMAN = '#7A2D6C', SHANI = '#B8222C', GOLD = '#E3B64E';
 const skin = { tint: 3, rough: 0.7 };
 // (all source references in this file are drafting aids for the content agent to verify — PROJECT.md §2.1)
-function head(parts, { beard = true, hair = true, woman = false } = {}) {
-  parts.push(P(cyl(0.1, 0.1, 0.22, [0, 2.62, 0], 8), SKIN, 1, skin));
-  parts.push(P(sph(0.27, [0, 2.98, 0.02], [0.95, 1.04, 1], 14, 10), SKIN, 2, skin));
-  parts.push(P(sph(0.05, [0, 2.95, 0.29], [0.8, 1, 0.9], 6, 5), SKIN, 2, skin));
-  // ── people6 ── eyes with whites (they read on a phone), the pupils a touch in front
-  for (const s of [1, -1]) {
-    parts.push(P(sph(0.058, [0.098 * s, 3.02, 0.243], [1, 0.85, 0.45], 7, 5), '#F2EEE6', 2, { rough: 0.3 }));
-    parts.push(P(sph(0.034, [0.094 * s, 3.015, 0.262], [1, 1.2, 0.7], 6, 5), EYE, 2, { rough: 0.15 }));
-  }
-  parts.push(P(sph(0.06, [0.26, 2.98, 0], [0.5, 1, 0.8], 6, 4), SKIN, 2, skin), P(sph(0.06, [-0.26, 2.98, 0], [0.5, 1, 0.8], 6, 4), SKIN, 2, skin));
-  if (hair) parts.push(P(sph(0.272, [0, 3.0, -0.05], [1.0, 0.98, 0.98], 12, 8), '#FFFFFF', 2, { tint: 2, rough: 0.9 }));
-  if (beard) {
-    // a full rounded beard round the jaw, and a moustache
-    // (bone 2.25: the head's, marked as beard — a young face folds it away, HUMAN_POSE)
-    parts.push(P(new THREE.SphereGeometry(0.25, 12, 6, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55).scale(0.98, 1.2, 0.95).translate(0, 2.96, 0.05), '#FFFFFF', 2.25, { tint: 2, rough: 0.95 }));
-    parts.push(P(sph(0.1, [0, 2.9, 0.25], [1.4, 0.45, 0.6], 8, 4), '#FFFFFF', 2.25, { tint: 2, rough: 0.95 }));
-  } else if (woman) parts.push(P(sph(0.03, [0, 2.87, 0.26], [1.6, 0.6, 0.6], 6, 4), LIPS, 2));
-}
-function arms(parts, sleeve, { tint = 0, cuff = null } = {}) {
-  for (const [s, b] of [[1, 3], [-1, 4]]) {
-    parts.push(P(rod([0.42 * s, 2.54, 0], [0.49 * s, 1.72, 0.04], 0.125, 0.105, 8), sleeve, b, { tint, rough: 0.9 }));
-    parts.push(P(sph(0.13, [0.42 * s, 2.5, 0], [1, 0.9, 1], 8, 6), sleeve, b, { tint, rough: 0.9 }));
-    if (cuff) parts.push(P(cyl(0.11, 0.11, 0.05, [0.49 * s, 1.7, 0.04], 8), cuff, b));
-    parts.push(P(sph(0.105, [0.5 * s, 1.6, 0.06], [0.9, 1.1, 1], 8, 6), SKIN, b, skin));
-  }
-}
-function feet(parts, { sandals = false } = {}) {
-  for (const [s, b] of [[1, 5], [-1, 6]]) {
-    parts.push(P(sph(0.1, [0.16 * s, 0.07, 0.12], [0.9, 0.62, 1.6], 8, 5), SKIN, b, skin));
-    if (sandals) parts.push(P(box(0.2, 0.03, 0.36, [0.16 * s, 0.015, 0.12]), '#5A4029', b));
-  }
-}
-const SKIRT = [[0.001, 0.15], [0.5, 0.16], [0.49, 0.4], [0.45, 0.85], [0.41, 1.25], [0.38, 1.6], [0.001, 1.62]];
-const TORSO = [[0.001, 1.45], [0.38, 1.47], [0.37, 1.75], [0.4, 2.1], [0.43, 2.35], [0.38, 2.52], [0.2, 2.64], [0.1, 2.7], [0.001, 2.71]];
-const grow = (prof, d, y0 = 0) => prof.map(([r, y]) => [r > 0.01 ? r + d : r, y < y0 ? y0 : y]);
-function avnet(parts, colours) {
-  // the sash wound round the chest at elbow height, and its ends hanging in front (left)
-  let y = 1.98;
-  const bands = colours || [[WHITE2, 0.03], [TECHELET, 0.05], [WHITE2, 0.02], [ARGAMAN, 0.05], [WHITE2, 0.02], [SHANI, 0.05], [WHITE2, 0.03]];
-  for (const [c, h] of bands) { parts.push(P(cyl(0.405 + (y - 1.98) * 0.1, 0.41 + (y - 1.98) * 0.1, h, [0, y, 0], 16), c, 1, { rough: 0.8 })); y += h; }
-  const ends = colours ? [colours[1][0], colours[3][0], colours[5][0]] : [TECHELET, ARGAMAN, SHANI];
-  ends.forEach((c, k) => parts.push(P(box(0.05, 0.85, 0.025, [0.12 + k * 0.05, 1.62, 0.43], [-0.07, 0, 0]), c, 1, { rough: 0.8 })));
-}
-function migbaat(parts) {
-  parts.push(P(lathe([[0.24, 2.98], [0.3, 3.04], [0.325, 3.15], [0.315, 3.28], [0.265, 3.42], [0.16, 3.52], [0.001, 3.555]], 16), WHITE, 2, { rough: 0.85 }));
-  for (const [y, r] of [[3.1, 0.318], [3.22, 0.32], [3.34, 0.295]]) parts.push(P(new THREE.TorusGeometry(r, 0.022, 5, 18).rotateX(Math.PI / 2).translate(0, y, 0), WHITE2, 2, { rough: 0.85 }));
-}
-function mitznefet(parts, y0 = 3.08) {
-  parts.push(P(lathe([[0.25, y0], [0.33, y0 + 0.05], [0.36, y0 + 0.15], [0.345, y0 + 0.28], [0.29, y0 + 0.37], [0.15, y0 + 0.42], [0.001, y0 + 0.44]], 18), WHITE, 2, { rough: 0.85 }));
-  for (const [dy, r, t] of [[0.1, 0.35, 0.12], [0.2, 0.356, -0.1], [0.3, 0.325, 0.08]]) parts.push(P(new THREE.TorusGeometry(r, 0.026, 5, 20).rotateX(Math.PI / 2 + t).translate(0, y0 + dy, 0), WHITE2, 2, { rough: 0.85 }));
-}
-
-function kohenDress({ gadol = false, white = false } = {}) {
-  const parts = [];
-  parts.push(P(lathe(SKIRT, 16), WHITE, 0, { rough: 0.9 }));
-  if (!gadol || white) parts.push(P(lathe(TORSO, 16), WHITE, 1, { rough: 0.9 }));
-  head(parts);
-  arms(parts, WHITE);
-  feet(parts);
-  if (!gadol) { avnet(parts); migbaat(parts); return parts; }
-  if (white) { avnet(parts, [[WHITE2, 0.03], [WHITE, 0.05], [WHITE2, 0.02], [WHITE, 0.05], [WHITE2, 0.02], [WHITE, 0.05], [WHITE2, 0.03]]); mitznefet(parts, 3.0); return parts; }
-  // me'il of techelet over the ketonet (no sleeves: the ketonet's show)
-  parts.push(P(lathe(grow([[0.001, 0.33], [0.5, 0.34], [0.49, 0.5], [0.45, 0.85], [0.41, 1.25], [0.38, 1.6], [0.001, 1.62]], 0.03), 18), TECHELET, 0, { rough: 0.75 }));
-  parts.push(P(lathe(grow(TORSO, 0.015), 18), TECHELET, 1, { rough: 0.75 }));
-  parts.push(P(new THREE.TorusGeometry(0.165, 0.03, 5, 16).rotateX(Math.PI / 2).translate(0, 2.64, 0), '#24477F', 1));
-  // bells of gold and pomegranates at the hem, alternating, 72 bells (Zevachim 88b); the pomegranates between them
-  const pomC = [TECHELET, ARGAMAN, SHANI];
-  for (let k = 0; k < 144; k++) {
-    const a = k / 144 * Math.PI * 2, x = Math.sin(a) * 0.55, z = Math.cos(a) * 0.55;
-    if (k % 2) parts.push(P(sph(0.03, [x, 0.3, z], [1, 1.15, 1], 5, 4), GOLD, 0, { metal: 1, rough: 0.3 }));
-    else parts.push(P(sph(0.034, [x, 0.3, z], [1, 1.1, 1], 5, 4), pomC[(k / 2) % 3], 0, { rough: 0.7 }));
-  }
-  // the ephod behind: gold and the four threads, from the waist to the heels; its belt; the shoulder straps
-  const ephodFn = (x, y, z, c) => { const a = Math.atan2(x, z), k = ((Math.floor((a + Math.PI) * 9) % 6) + 6) % 6; c.set([GOLD, TECHELET, GOLD, ARGAMAN, GOLD, SHANI][k]); return k % 2 ? 0.1 : 0.85; };
-  parts.push(P(lathe([[0.575, 0.4], [0.53, 0.9], [0.49, 1.3], [0.455, 1.62]], 14, Math.PI * 0.62, Math.PI * 0.76), GOLD, 0, { rough: 0.45, fn: ephodFn }));
-  parts.push(P(cyl(0.44, 0.43, 0.14, [0, 1.5, 0], 18), GOLD, 1, { rough: 0.4, fn: (x, y, z, c) => { const k = Math.floor(y * 50) % 3; c.set([GOLD, TECHELET, SHANI][(k + 3) % 3]); return k === 0 ? 0.9 : 0.1; } }));
-  for (const s of [1, -1]) {
-    parts.push(P(tube([[s * 0.2, 1.62, -0.42], [s * 0.25, 2.3, -0.42], [s * 0.285, 2.6, -0.1], [s * 0.28, 2.58, 0.18], [s * 0.21, 2.4, 0.41]], 0.045, 0.045, 12, 5), GOLD, 1, { metal: 0.85, rough: 0.35 }));
-    parts.push(P(sph(0.075, [s * 0.285, 2.66, 0.02], [1, 0.55, 1.1], 8, 5), '#1F3A33', 1, { rough: 0.12, emit: 0.05 }));
-    parts.push(P(new THREE.TorusGeometry(0.08, 0.018, 4, 12).rotateX(Math.PI / 2).translate(s * 0.285, 2.655, 0.02), GOLD, 1, { metal: 1, rough: 0.3 }));
-  }
-  // the choshen: a gold-set square with twelve stones in four rows of three; gold chains up, techelet cords down
-  parts.push(P(box(0.46, 0.48, 0.04, [0, 2.2, 0.45], [-0.08, 0, 0]), GOLD, 1, { metal: 0.9, rough: 0.3 }));
-  const STONES = ['#B3261E', '#C9C24A', '#1E8A4E', '#3AA3A0', '#2B4FB8', '#E8E4DC', '#E07A2A', '#8C8C86', '#7B3FA0', '#D8B93A', '#16261F', '#4F8A3C'];
-  STONES.forEach((c, i) => {
-    const row = Math.floor(i / 3), col = i % 3;
-    parts.push(P(box(0.105, 0.085, 0.04, [(1 - col) * 0.135, 2.37 - row * 0.112, 0.48 - row * 0.009], [-0.08, 0, 0]), c, 1, { rough: 0.12, emit: 0.18 }));
-  });
-  for (const s of [1, -1]) {
-    parts.push(P(tube([[s * 0.2, 2.43, 0.47], [s * 0.26, 2.56, 0.3], [s * 0.285, 2.64, 0.09]], 0.014, 0.014, 6, 4), GOLD, 1, { metal: 1, rough: 0.3 }));
-    parts.push(P(tube([[s * 0.2, 1.97, 0.46], [s * 0.23, 1.8, 0.45], [s * 0.26, 1.6, 0.44]], 0.012, 0.012, 6, 4), TECHELET, 1));
-  }
-  mitznefet(parts, 3.17);
-  // the tzitz: a plain gold plate on the forehead, ear to ear, tied behind with techelet — no writing
-  parts.push(P(new THREE.CylinderGeometry(0.266, 0.266, 0.07, 18, 1, true, -1.15, 2.3).translate(0, 3.1, 0.02), GOLD, 2, { metal: 1, rough: 0.22, emit: 0.06 }));
-  parts.push(P(new THREE.CylinderGeometry(0.262, 0.262, 0.022, 14, 1, true, 1.15, Math.PI * 2 - 2.3).translate(0, 3.1, 0.0), TECHELET, 2));
-  return parts;
-}
-function leviteDress() {
-  const parts = [];
-  parts.push(P(lathe(SKIRT, 14), '#FFFFFF', 0, { tint: 1, rough: 0.95 }));
-  parts.push(P(lathe(TORSO, 14), '#FFFFFF', 1, { tint: 1, rough: 0.95 }));
-  parts.push(P(cyl(0.4, 0.4, 0.12, [0, 1.62, 0], 14), '#6A4A2C', 1, { rough: 0.9 }));
-  parts.push(P(box(0.07, 0.6, 0.02, [0.16, 1.32, 0.42], [-0.08, 0, 0]), '#6A4A2C', 1));
-  head(parts);
-  parts.push(P(new THREE.SphereGeometry(0.29, 14, 6, 0, Math.PI * 2, 0, Math.PI * 0.42).translate(0, 2.98, 0.0), '#E7DCC4', 2, { rough: 0.9 }));
-  parts.push(P(new THREE.TorusGeometry(0.265, 0.035, 5, 16).rotateX(Math.PI / 2).translate(0, 3.12, 0), '#8A6A44', 2));
-  arms(parts, '#FFFFFF', { tint: 1 });
-  feet(parts);
-  return parts;
-}
-function pilgrimDress({ woman = false } = {}) {
-  const parts = [];
-  const skirt = woman ? [[0.001, 0.12], [0.54, 0.13], [0.52, 0.4], [0.47, 0.85], [0.41, 1.25], [0.37, 1.6], [0.001, 1.62]] : [[0.001, 0.45], [0.47, 0.46], [0.45, 0.85], [0.41, 1.25], [0.38, 1.6], [0.001, 1.62]];
-  parts.push(P(lathe(skirt, 14), '#FFFFFF', 0, { tint: 1, rough: 0.95 }));
-  parts.push(P(lathe(TORSO, 14), '#FFFFFF', 1, { tint: 1, rough: 0.95 }));
-  if (!woman) {
-    // bare shins under a knee-length tunic; a rope belt
-    for (const s of [1, -1]) parts.push(P(rod([0.16 * s, 0.48, 0], [0.16 * s, 0.1, 0.04], 0.075, 0.065, 6), SKIN, s > 0 ? 5 : 6, skin));
-    parts.push(P(new THREE.TorusGeometry(0.39, 0.03, 5, 16).rotateX(Math.PI / 2).translate(0, 1.66, 0), '#8C6B45', 1));
-  }
-  // the mantle over shoulders and back, open in front; tzitzit at its corners (a blue thread among the white)
-  const open = woman ? 0.5 : 0.62;
-  parts.push(P(lathe([[0.001, 2.62], [0.24, 2.64], [0.45, 2.5], [0.48, 2.2], [0.47, 1.7], [0.49, 1.2], [0.52, woman ? 0.5 : 0.95]], 14, open, Math.PI * 2 - open * 2), '#FFFFFF', 1, { tint: 2, rough: 0.95 }));
-  for (const a of [open + 0.02, -open - 0.02]) {
-    const x = Math.sin(a) * 0.53, z = Math.cos(a) * 0.53, y = woman ? 0.5 : 0.95;
-    for (let k = 0; k < 4; k++) parts.push(P(cyl(0.012, 0.012, 0.28, [x + (k - 1.5) * 0.018, y - 0.28, z], 3), k === 1 ? TECHELET : '#F3EFE6', 1));
-  }
-  if (woman) {
-    head(parts, { beard: false, hair: false, woman: true });
-    // a veil over the head and shoulders
-    parts.push(P(new THREE.SphereGeometry(0.31, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.62).scale(1, 1.05, 1.02).translate(0, 2.99, -0.02), '#FFFFFF', 2, { tint: 2, rough: 0.95 }));
-    parts.push(P(lathe([[0.3, 2.99], [0.33, 2.8], [0.4, 2.6], [0.47, 2.45]], 14, 0.9, Math.PI * 2 - 1.8), '#FFFFFF', 1, { tint: 2, rough: 0.95 }));
-  } else {
-    head(parts, { hair: false });
-    parts.push(P(new THREE.SphereGeometry(0.295, 14, 7, 0, Math.PI * 2, 0, Math.PI * 0.5).scale(1, 0.95, 1).translate(0, 2.99, -0.01), '#E8DFCC', 2, { rough: 0.95 }));
-    parts.push(P(lathe([[0.29, 3.0], [0.3, 2.85], [0.33, 2.7]], 12, 1.2, Math.PI * 2 - 2.4), '#E8DFCC', 2, { rough: 0.95 }));
-    parts.push(P(new THREE.TorusGeometry(0.29, 0.03, 5, 16).rotateX(Math.PI / 2).translate(0, 3.05, 0), '#6B4E33', 2));
-  }
-  arms(parts, '#FFFFFF', { tint: 1 });
-  feet(parts);
-  // (beard colour for pilgrims: iCol2 is the mantle, so their beards take the fixed hair tint below)
-  for (const g of parts) { const t = g.attributes.aTint.array, c = g.attributes.color.array; for (let i = 0; i < t.length; i++) if (t[i] === 2 && Math.round(g.attributes.aBone.array[i]) === 2 && !woman) { t[i] = 0; c[i * 3] = 0.09; c[i * 3 + 1] = 0.06; c[i * 3 + 2] = 0.04; } }
-  return parts;
-}
-export const DRESS = {
-  kohen: () => kohenDress(), gadol: () => kohenDress({ gadol: true }), 'gadol-white': () => kohenDress({ gadol: true, white: true }),
-  levite: leviteDress, pilgrim: () => pilgrimDress(), woman: () => pilgrimDress({ woman: true }),
-};
+// ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד... את כולן"): the old cylinder bodies (the dress builders, their rig shader and
+// instanced meshes) are deleted. Every person is drawn as a Meshy figure (dmuyot/crowd-dmut.js); the rig below stays only as the
+// numbers of where a person's hands and items are. The variants are the roles the Meshy cast is chosen by.
+export const VARIANTS = Object.freeze(['kohen', 'gadol', 'gadol-white', 'levite', 'pilgrim', 'woman', 'worker']);
 
 /* ───────────────────────── items ─────────────────────────
    Authored in the body frame (+z forward) with the grip at the origin. Bone 1 = contents (shown when iA.z > 0.5),
@@ -397,34 +215,6 @@ const ITEM_DEF = {
       P(box(1.7, 0.18, 3.6, [0, 0, 0]), '#B8844A', 0, { metal: 0.85, rough: 0.35 }),
       ...[-1.2, 0, 1.2].map((z) => P(box(1.5, 0.06, 0.12, [0, 0.11, z]), '#8E6232', 0, { metal: 0.85, rough: 0.4 }))] },
   });
-  // the builders' dress: a knee-length work tunic (instance colour), bare shins and arms from the elbow, a cloth belt and
-  // a head cloth in the crew's colour (iCol2: the player sees which crew is which), barefoot on the Mount (Berakhot 9:5).
-  // Dress: illustration (the sources do not describe the builders' clothes).
-  const workerDress = () => {
-    const parts = [];
-    parts.push(P(lathe([[0.001, 0.62], [0.47, 0.63], [0.45, 0.9], [0.41, 1.25], [0.38, 1.6], [0.001, 1.62]], 12), '#FFFFFF', 0, { tint: 1, rough: 0.95 }));
-    parts.push(P(lathe(TORSO, 12), '#FFFFFF', 1, { tint: 1, rough: 0.95 }));
-    for (const s of [1, -1]) parts.push(P(rod([0.16 * s, 0.66, 0], [0.16 * s, 0.1, 0.04], 0.075, 0.065, 6), SKIN, s > 0 ? 5 : 6, skin));
-    parts.push(P(cyl(0.405, 0.4, 0.16, [0, 1.55, 0], 12), '#FFFFFF', 1, { tint: 2, rough: 0.9 }));
-    parts.push(P(box(0.08, 0.5, 0.025, [0.2, 1.3, 0.41], [-0.1, 0, 0]), '#FFFFFF', 1, { tint: 2, rough: 0.9 }));
-    const hp = []; head(hp);
-    // hair and beard: a fixed dark tint (iCol2 is the crew colour)
-    for (const g of hp) { const t = g.attributes.aTint.array, c = g.attributes.color.array; for (let i = 0; i < t.length; i++) if (t[i] === 2) { t[i] = 0; c[i * 3] = 0.1; c[i * 3 + 1] = 0.07; c[i * 3 + 2] = 0.045; } }
-    parts.push(...hp);
-    parts.push(P(new THREE.SphereGeometry(0.305, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.53).scale(1, 1.02, 1.04).translate(0, 2.98, -0.02), '#FFFFFF', 2, { tint: 2, rough: 0.95 }));
-    parts.push(P(new THREE.TorusGeometry(0.3, 0.03, 4, 14).rotateX(Math.PI / 2).translate(0, 3.02, -0.02), '#FFFFFF', 2, { tint: 2, rough: 0.95, fn: (x, y, z, c) => { c.multiplyScalar(0.8); } }));
-    parts.push(P(tube([[0.08, 2.98, -0.28], [0.1, 2.8, -0.33], [0.09, 2.6, -0.3]], 0.05, 0.035, 5, 4), '#FFFFFF', 2, { tint: 2, rough: 0.95 }));
-    // short sleeves (tunic colour), bare forearms
-    for (const [s, b] of [[1, 3], [-1, 4]]) {
-      parts.push(P(rod([0.42 * s, 2.54, 0], [0.46 * s, 2.12, 0.02], 0.13, 0.12, 7), '#FFFFFF', b, { tint: 1, rough: 0.95 }));
-      parts.push(P(sph(0.135, [0.42 * s, 2.5, 0], [1, 0.9, 1], 7, 5), '#FFFFFF', b, { tint: 1, rough: 0.95 }));
-      parts.push(P(rod([0.46 * s, 2.14, 0.02], [0.5 * s, 1.66, 0.06], 0.085, 0.075, 6), SKIN, b, skin));
-      parts.push(P(sph(0.105, [0.5 * s, 1.6, 0.06], [0.9, 1.1, 1], 7, 5), SKIN, b, skin));
-    }
-    feet(parts);
-    return parts;
-  };
-  DRESS.worker = workerDress;
 }
 // ── end crews items ──
 // ── crowd items ── (PEOPLE, wave 6: the plaza's life, src/crowd.js) · lulav — the lulav bound with its myrtle and willow in
@@ -490,15 +280,10 @@ export function createActors(ctx) {
   const { scene, blobs } = ctx;
   let camera = ctx.camera || null;
   const ground = ctx.ground || (() => 0);
-  const meshes = {};
-  const humanMat = rigMaterial('human', HUMAN_POSE);
+  const CD = createCrowdDmut({ scene, actorS: ACTOR_S, max: ctx.dmutMax });   // ── m168o ── (every person is a Meshy figure: there is no other body)
+  if (CD) { try { (globalThis.__CROWD_DMUT = globalThis.__CROWD_DMUT || []).push(CD); } catch (e) { /* */ } }
   // ── site16 ── the caps: createActors({ max, maxItems }) — 96 / 160 as before; the crews' instance asks for more (the life layer)
   const MAXK = ctx && ctx.max >= 8 ? ctx.max | 0 : 96, MAXI = ctx && ctx.maxItems >= 8 ? ctx.maxItems | 0 : 160;
-  const getMesh = (k) => {
-    if (meshes[k]) return meshes[k];
-    const m = rigMesh(merge(DRESS[k]()), humanMat, MAXK); m.name = 'actor-' + k; scene.add(m);   // ── site16 ── (MAXK: the crews' instance holds the life layer too)
-    return (meshes[k] = { m, n: 0, max: MAXK });
-  };
   // items: one geometry, one instance per held item
   const itemParts = [];
   ITEMS.forEach((id, i) => {
@@ -522,11 +307,10 @@ export function createActors(ctx) {
 
   /** variant: kohen | gadol | gadol-white | levite | pilgrim | woman; opts: { yaw, y, ground, item, col, col2 } */
   function add(variant, x, z, opts = {}) {
-    if (!DRESS[variant]) variant = 'kohen';
-    const K = getMesh(variant);
+    if (!VARIANTS.includes(variant)) variant = 'kohen';
     const isP = variant === 'pilgrim' || variant === 'woman';
     const a = {
-      variant, K, x, z, y: opts.y !== undefined ? opts.y : (opts.ground || ground)(x, z), yaw: opts.yaw || 0, s: ACTOR_S * (opts.scale || (0.92 + rnd() * 0.16)),
+      variant, x, z, y: opts.y !== undefined ? opts.y : (opts.ground || ground)(x, z), yaw: opts.yaw || 0, s: ACTOR_S * (opts.scale || (0.92 + rnd() * 0.16)),
       vis: opts.hidden ? 0 : (opts.fadeIn ? 0 : 1), visT: opts.hidden ? 0 : 1, ground: opts.ground || null, fixedY: opts.y,
       path: null, pi: 0, speed: opts.speed || 3.4, res: null, face: null, faceRes: null, moving: false,
       ph: rnd() * 6, wk: 0, bow: 0, bowT: 0, kn: 0, knT: 0, sway: 0,
@@ -672,10 +456,9 @@ export function createActors(ctx) {
   let NOGO = [];   // ── h117 ── [[x0, z0, x1, z1], …] ── /h117 ──
   function update(dt) {
     T += dt;
-    if (!enabled) { for (const k in meshes) rigEnd(meshes[k].m, 0); rigEnd(items, 0); return; }
+    if (!enabled) { rigEnd(items, 0); if (CD) CD.frame([], null, dt); return; }
     let cx = 0, cy = 0, cz = 0;
     if (camera) { camera.updateMatrixWorld(); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); cx = camera.position.x; cy = camera.position.y; cz = camera.position.z; }
-    for (const k in meshes) meshes[k].n = 0;
     let ni = 0;
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
@@ -693,15 +476,23 @@ export function createActors(ctx) {
       if (!inView && !a.path && !a.face && !a.gesture && !a.poseRes && !a.rope) continue;
       step(a, dt);
       if (!inView) continue;
-      const K = a.K;
-      if (K.n >= K.max) continue;
-      A[0] = a.ph; A[1] = a.wk; A[2] = a.bow + Math.sin(T * 1.75 + a.shade * 31) * 0.014 * (1 - a.wk); A[3] = a.kn + (a.young ? 2 : 0);   // (── people6 ── a breath)
-      B[0] = a.arm[0]; B[1] = a.arm[1]; B[2] = a.arm[2]; B[3] = a.arm[3];
-      C[0] = a.hy; C[1] = a.hp; C[2] = a.shade; C[3] = a.sway;
+      // ── m168o ── only a Meshy figure is drawn (no old body: a person not yet given one is not seen, nor his item)
+      if (CD && CD.take(a)) { if (blobs) blobs.push(a.x, a.y, a.z, 1.5 * a.s * a.vis, 1.3 * a.s * a.vis, a.yaw); drawItem(a, i); }
+    }
+    if (CD) { try { CD.frame(list, camera, dt); } catch (e) { if (!CD.err1) { CD.err1 = 1; console.warn('[m168] crowd dmut', e && e.message); } } }   // ── m168 ──
+    for (let i = 0; i < props.length && ni < MAXI - 1; i++) {
+      const p = props[i];
+      if (p.vis !== p.visT && instantVis) p.vis = p.visT;   // ── h120 ── ── /h120 ──
+      if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
+      if (p.vis <= 0.001) continue;
+      if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
+      IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
+      rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
+    }
+    rigEnd(items, ni);
+    // ── m168 ── (the held item and the lead rope, as before: moved into a function so a person drawn as a Meshy figure keeps them)
+    function drawItem(a, i) {
       const sc = a.s * (a.vis < 1 ? Math.max(0.001, a.vis) : 1);
-      rigWrite(K.m, K.n++, a.x, a.y + Math.abs(Math.cos(a.ph)) * 0.06 * a.wk, a.z, a.yaw, sc, a.col, A, B, C, a.col2, a.lie || null);   // ── h129 ── (a.lie: laid down, h129/night.js) ── /h129 ──
-      if (blobs) blobs.push(a.x, a.y, a.z, 1.5 * a.s * a.vis, 1.3 * a.s * a.vis, a.yaw);
-      // the held item
       if (a.item && ni < MAXI - 1) {
         const def = ITEM_DEF[a.item];
         if (a.hold === 'R' || a.hold === 'staff' || a.hold === 'rope') { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, V); }
@@ -722,17 +513,7 @@ export function createActors(ctx) {
         ni++;
       }
     }
-    for (let i = 0; i < props.length && ni < MAXI - 1; i++) {
-      const p = props[i];
-      if (p.vis !== p.visT && instantVis) p.vis = p.visT;   // ── h120 ── ── /h120 ──
-      if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
-      if (p.vis <= 0.001) continue;
-      if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
-      IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
-      rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
-    }
-    for (const k in meshes) rigEnd(meshes[k].m, meshes[k].n);
-    rigEnd(items, ni);
+    // ── /m168 ──
   }
   function prop(item, x, y, z, yaw = 0, o = {}) {
     if (!ITEM_DEF[item]) return null;
@@ -841,7 +622,7 @@ export function createActors(ctx) {
     setEnabled(v) { enabled = !!v; },
     setInstantVis(v) { instantVis = !!v; },   // ── h120 ── (stage 05: a fade never shrinks a figure) ── /h120 ──
     setCamera(c) { camera = c; },
-    get drawn() { let n = items.visible ? 1 : 0; for (const k in meshes) n += meshes[k].m.visible ? 1 : 0; return n; },
+    get drawn() { return items.visible ? 1 : 0; },
     handWorld(a, side, out) { armLocal(a, side, side > 0 ? HANDL : HANDR, side > 0 ? SHL : SHR, _e); toWorld(a, _e, out); return out; },
   };
   // ── h128 ── every figure layer (the crews', the crowd's, the service's, a partner's, a pack's own) in one registry, so the figures

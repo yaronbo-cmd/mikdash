@@ -22,7 +22,7 @@ import { ACTS } from './acts.js';
 import { finale01 } from './acts3.js';   // ── h115 ── ── /h115 ──
 import { lookZone, WHEEL_STEP, pinchU, lookYawOf, lookClampOf, lookEndOf, actLens } from './look.js';   // ── h117 ── ── /h117 ──
 import { makeLook, LOOK_OPEN_K } from '../world/look.js';
-import { actOn as k69On, actOff as k69Off, K69, releaseFx as k69Fx, holdBig as k69Hold, holdTick as k69Tick, holdDrop as k69Drop, fxTick as k69FxTick } from '../world/kelim69.js';   // ── b171 ── (rule 69: the minigame layer of the work tools) ── /b171 ──   // ── h125 ── (one look module for every stage) ── /h125 ──
+import { actOn as k69On, actOff as k69Off, K69, releaseFx as k69Fx, holdBig as k69Hold, holdTick as k69Tick, holdDrop as k69Drop, fxTick as k69FxTick, aimAt as k69Aim } from '../world/kelim69.js';   // ── b171 ── (rule 69: the minigame layer of the work tools) ── /b171 ──   // ── h125 ── (one look module for every stage) ── /h125 ──
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -1171,6 +1171,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   function frame(ms) {
     const dt = lastMs ? clamp((ms - lastMs) / 1000, 0, 0.25) : 0; lastMs = ms;
     for (let i = WAITS.length - 1; i >= 0; i--) { const w = WAITS[i]; w.t -= dt; if (w.t <= 0) { WAITS.splice(i, 1); w.r(); } }   // ── h111 ── X.wait: the films' beats in the world's own time ── /h111 ──
+    try { k69Aim(PK.key, started && phase === 'walk' && !act && mission ? mission.k : null); } catch (e) { /* */ }   // ── b171 run 9 ── (rule 69: a tool he must climb to begin its work stands while he is led to it) ── /b171 ──
     if (K69.run[PK.key] && (!started || phase === 'off' || (phase === 'walk' && !act && !ending))) { try { k69Off(PK.key); } catch (e) { /* */ } }   // ── b171 ── (rule 69: an act left any other way — a skip, a leave, a failed make — its tools come down too; one look-up, no scene walk) ── /b171 ──
     // ── b171 run 6 ── (rule 69: the held big tool — one record — fades once the walk view is back, in this frame's dt; a new act, the stage's
     //  end or leaving drop it at once; the stand-ins' fades move by the same dt) ── /b171 ──

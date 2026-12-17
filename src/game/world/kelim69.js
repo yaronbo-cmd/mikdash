@@ -19,7 +19,7 @@ import { BOOK } from './grid.js';
 
 const flagOff = (() => { try { const q = new URLSearchParams((globalThis.location && globalThis.location.search) || ''); return q.get('k69') === '0'; } catch (e) { return false; } })();
 /** the state of the rule: on (false with ?k69=0); run[pack] = the kind of the act running now in that pack (or absent) */
-export const K69 = { on: !flagOff, run: {}, ver: 0, hold: {} };   // ── b171 run 6 ── (hold[pack]: the pending release, see holdBig) ── /b171 ──
+export const K69 = { on: !flagOff, run: {}, ver: 0, hold: {}, aim: {} /* ── b171 run 9 ── (aim[pack]: the kind of the work the player is led to, see aimAt) ── /b171 ── */ };   // ── b171 run 6 ── (hold[pack]: the pending release, see holdBig) ── /b171 ──
 
 /* ───────── the list: one row per tool; book = [section, entry id] in the address book (rule 65) ───────── */
 const ORDER9 = ['site', 'formLying', 'formUp', 'filled', 'bare', 'lined'];
@@ -114,7 +114,7 @@ export const KELIM = {
   // and in the stage's finale (pack.js sinking): it stands until the stage is built AND its first night played (st.finale; a save the
   // crews built has no finale), then only for a return visit to the mukhni. Phase B's kiyor station (h157/act-kiyor.js) stands at
   // BOOK.sB kiyor.stand on the court's floor and turns a wheel drawn on the screen: it reads neither the platform nor its floor.
-  's12.platform': { stage: 12, pack: 'h135', kinds: ['mukhni'], cond: 'B', book: ['s12', 'mukhni:platform'], label: 'במת העץ והמדרגות ליד גלגל המוכני',
+  's12.platform': { stage: 12, pack: 'h135', kinds: ['mukhni'], cond: 'B', walk: true, book: ['s12', 'mukhni:platform'], label: 'במת העץ והמדרגות ליד גלגל המוכני',
     holds: (M) => !(M && typeof M.finished === 'function' && M.finished() && M.st && (M.st.finale || M.st.crews)) },
   // stage 00 · the fill's gold ghost (h140/world0.js mountMarks, 'h140-ghost'): the depth the survey measured at a region's depth points
   // (s0.knots). A plan's mark for the work of stage 01: it stands until that region is built (M.regionDone(r): rock, wall and fill, the
@@ -140,12 +140,13 @@ export function shown(id, M, part) {   // ── b171 run 8 ── (part: the ro
   const k = K69.run[it.pack];
   if (k && it.act !== false /* ── b171 run 8 ── ── /b171 ── */ && (!it.kinds || !it.kinds.length || it.kinds.includes(k))) return true;   // (the minigame layer: its own act is running)
   { const H = K69.hold[it.pack]; if (H && H.ids.includes(id)) return true; }   // ── b171 run 6 ── (a big far tool held after its act until the walk view is back: then it fades) ── /b171 ──
+  if (it.walk && K69.aim[it.pack] && it.kinds && it.kinds.includes(K69.aim[it.pack])) return true;   // ── b171 run 9 ── (a tool the player must climb to begin its work — the mukhni's platform — stands already while he is led to that work: the walk line says to climb it) ── /b171 ──
   if (it.cond === 'B') { if (!it.holds) return true; try { return !!it.holds(M, part); } catch (e) { return true; } }   // (no holds: its world file draws it from the save itself)
   if (it.cond === 'C') return true;   // (no such tool today; the house's end is not read here)
   return false;   // 'A': not while no act of its own runs
 }
 /** a short signature for a world file's state key (the key changes when a tool's layer changes) */
-export function sig(pack) { return K69.on ? 'k' + (K69.run[pack] || '-') + (K69.hold[pack] ? 'h' : '') /* ── b171 run 6 ── ── /b171 ── */ : 'k0'; }
+export function sig(pack) { return K69.on ? 'k' + (K69.run[pack] || '-') + (K69.aim[pack] ? 'a' + K69.aim[pack] : '') + (K69.hold[pack] ? 'h' : '') /* ── b171 run 6 ── ── /b171 ── */ : 'k0'; }
 
 /** a tool hidden in place (built once, not redrawn): the group AND each of its meshes (the game's sight rays — stages.js gwSeen,
  *  avodah/works/common.js seen — ask only the hit mesh's own visible flag); called on a change of the layer, never per frame */
@@ -170,6 +171,14 @@ export function holdDeep(o, on) {
 const LIS = {};
 /** a world file's rebuild (called on a change of the minigame layer, never per frame) */
 export function listen(pack, fn) { (LIS[pack] || (LIS[pack] = [])).push(fn); }
+/** ── b171 run 9 ── the director's frame: the kind of the work the player is led to now (or null); tells the pack only on a change, and
+ *  only when a row of that pack asks for it (walk: true) ── */
+export function aimAt(pack, kind) {
+  if (!pack) return false; const k = kind || null; if ((K69.aim[pack] || null) === k) return false;
+  if (k) K69.aim[pack] = k; else delete K69.aim[pack];
+  if (Object.values(KELIM).some((it) => it.pack === pack && it.walk)) tell(pack);
+  return true;
+}
 function tell(pack) { K69.ver++; for (const f of LIS[pack] || []) { try { f(); } catch (e) { console.warn('[k69] listen', pack, e && e.message); } } }
 /** the director: an act of this pack begins (before the act is made: its tools stand when it looks for them) */
 export function actOn(pack, kind) { if (!pack || K69.run[pack] === kind) return; K69.run[pack] = kind || '?'; tell(pack); }
@@ -325,4 +334,4 @@ export function fxTick(dt) {
 }
 /** the director: the act's summary closed, or the act ended any other way (a skip, a leave): the world computed from the save again */
 export function actOff(pack) { if (!pack || !K69.run[pack]) return; delete K69.run[pack]; tell(pack); }
-try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX, holdDeep, place, OBJ, holdBig, holdTick, holdDrop, fxTick, WAIT69 }; } catch (e) { /* (the probes' eyes) */ }
+try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX, holdDeep, place, OBJ, holdBig, holdTick, holdDrop, fxTick, WAIT69, aimAt }; } catch (e) { /* (the probes' eyes) */ }

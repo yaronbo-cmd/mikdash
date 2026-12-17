@@ -242,3 +242,13 @@ test('run 8: the leftovers — the stage-13 crane until the lintels, stage 5 lad
   assert.equal(shown('s10.keep.nail', {}), false); actOn('h133', 'nail'); assert.equal(shown('s10.keep.nail', {}), true); actOff('h133');
   reset();
 });
+
+test('b171 run 9: the mukhni platform stands while the player is led to the mukhni, after it came down', async () => {
+  const { shown, aimAt, K69, sig } = await import('../src/game/world/kelim69.js');
+  const M = { finished: () => true, st: { finale: 1 } };
+  assert.equal(shown('s12.platform', M), false, 'down after the night');
+  assert.equal(aimAt('h135', 'mukhni'), true); assert.equal(shown('s12.platform', M), true, 'led to the mukhni: it stands'); assert.ok(sig('h135').includes('amukhni'));
+  assert.equal(aimAt('h135', 'mukhni'), false, 'no change, no tell');
+  aimAt('h135', 'dadim'); assert.equal(shown('s12.platform', M), false, 'led elsewhere: down');
+  aimAt('h135', null); assert.equal(K69.aim.h135, undefined); assert.equal(shown('s12.platform', M), false);
+});

@@ -1,0 +1,233 @@
+{
+  "row": "s13:kelonsa1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירת הרצועה בכפתור שמאלי)", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הבוט שיחק דרך A.feed ולא באירועי עכבר אמיתיים); code:src/game/h136/kelonsa.js:131-147 (fingers מטפל בעכבר כאצבע)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; probes.wheel-back.backToStart.moved=0; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:338 (התפריט נחסם) אבל still:pc/04-right-drag.jpg — המצלמה נכנסת לקיר, מסך בז' מלא; measure:probes.right-drag.after.centerHit=4.06" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (Esc רק ביציאה ממבט-על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון", "result": "unknown", "evidence": "still:pc/02-ready.jpg (HUD סביר, תוויות סרגל עליון 10.5px: measure:profiles.pc.hud.smallText); גודל חלון אחר לא נבדק" },
+        { "test_he": "גרירה שמאלית בצד ימין לא עושה פעולה שגויה", "result": "pass", "evidence": "measure:probes.left-drag-right-side.change.moved=0, stateKept=true" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes.wheel-out.stateKept=true; profiles.phone.controls.probes.pinch-zoom-out.backWayShown='↩ חזרה לעבודה'; pinch-back.backToStart.moved=0" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/04-right-drag.jpg, still:pc/05-left-drag-right-side.jpg, still:pc/06-after-keys.jpg, still:phone/04-drag-right-half.jpg (בתוך קיר); still:pc/03-wheel-out.jpg (גוש מסתיר את הכלונס)" },
+        { "test_he": "החפץ הפעיל גדול מספיק (30% מהרוחב)", "result": "pass", "evidence": "still:pc/02-ready.jpg (הכלונס כ-60% מרוחב המסך)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/02-ready.jpg, still:pc/08-play-end.jpg (הכוהן עומד על הקצה המערבי ועל השקע העמוק); code:src/game/h136/kelonsa.js:115" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h136/kelonsa.js:229-230 (מעבר בין כלונסות רק בלי אצבע); ברמה 1 shot קבוע: kelonsa.js:104-108" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h136/kelonsa.js:175 (finish עם eye [-86.5,40,34]); still:phone/26-end-budget.jpg (הכלונס במקומו בעולם)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:12-14 (בכוונה לא גוף קשיח: הקירות עוצרים רק לאורך הכלונס, הנטייה חופשית)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/02-ready.jpg (תלוי בחבל מעגלה); still:phone/25-play-mid.jpg (נעול בין הקירות)" },
+        { "test_he": "משקל מורגש (פיגור אחרי האצבע)", "result": "unknown", "evidence": "code:src/game/h136/kelonsa-model.js:34-35,91 (קפיץ K_SLIDE 60 / ריסון 14) — תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:126-127,136-137 (עצירת המושב מעמידה את הכלונס מאוזן אוטומטית: דחיפה ימינה עד הסוף = זהב ברמה 1); measure:exploit.anyGain=false (הקשות אקראיות לא מצליחות)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg (בין כותל ההיכל לכותל האולם, העיר ברקע); code:src/game/h136/kelonsa.js:20 (BOOK.s13)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "still:phone/26-end-budget.jpg (הכלונס נשאר); code:src/game/h136/world.js:141-149 (נבנה מ-st.poles); טעינה מחדש לא נבדקה באמת: #kelonsa1 מוחק את השמירה בכל טעינה, src/game/index.js:181-182" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h136/kelonsa.js:174,252 (מסילה, עגלה, חבל ופיגום יורדים — טוב); אבל code:src/game/h136/world.js:212 העגורן של השלב נבנה תמיד ולא יורד; still:phone/26-end-budget.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:156-158 (טעינה באמצע מתחילה את כל הרמה מחדש; כלונסות שננעלו ברמות 2-3 אובדים)" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/15-play-mid.jpg, still:pc/16-end-budget.jpg, still:phone/28-edge-rapid-taps.jpg (מסך סיכום כחול מלא בלי העולם); code:src/game/base141/ui.js:440" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases.reload-mid-play.doubled=false; code:src/game/h136/model.js:99 (st.res רק אם טוב יותר); measure:edge.rapid-taps delta.score=200 = בונוס 3 כוכבים, לא תגמול כפול (director.js:1026)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:exploit.attempts.spam-taps.delta.score=0; edge.rapid-taps.stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases.release-mid-drag/cancel-mid-drag.stuck.pointersStillDown=0; code:src/game/h136/kelonsa.js:237 (cancel מנקה)" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "measure:edge.cases.reload-mid-play.restartedClean=true אבל progressKept=false נובע מהקישור #kelonsa1 שמוחק שמירה (src/game/index.js:182); זיכרון: code:src/game/h136/kelonsa.js:209-210 דליפת גאומטריה בכל פריים" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry=null (לא צולם)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מבט בכפתור ימני (ובאגודל ימין) מכניס את המצלמה לתוך הקיר: מסך בז' מלא",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes.right-drag.after.centerHit=4.06, look.play=true; cameraReturned=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:143-149 (מבט בלי התחמקות מקירות כשאין PK.look; רק h129 משתמש ב-sightPose)" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (Esc לא מחזיר מבט חלקי)" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ על הכפתור הימני כדי להסתכל סביב, והמסך כולו נהיה צבע קיר. אין כלונס, אין כוהן, Esc לא עוזר. המשחקון ממשיך לרוץ ברקע (מצב play) אז הוא עובד עיוור או נתקע עד שיגרור חזרה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:143",
+      "fix_he": "להוסיף לשלב 13 (ולכל אתר סגור) את מבט הקירות של PK.look, או בדיקת קרן מהמטרה למצלמה שמקרבת אותה לפני הקיר. Esc יחזיר גם מבט חלקי.",
+      "retest_he": "גרירה ימנית של 200px לכל כיוון במחשב ובטלפון: הכלונס נשאר בפריים, centerHit גדול ממרחק העבודה, Esc מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה בגלגלת גוש קיר גדול מסתיר את הכלונס",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes.wheel-out.after.look.u=0.6" }
+      ],
+      "child_impact_he": "גלגלת אחורה כדי לראות את האולם: רואים בעיקר גג של גוש אבן בחזית, הכלונס והשקעים מוסתרים. לא מבינים איפה העבודה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:143",
+      "fix_he": "מסלול המשיכה לאחור באולם צריך לעלות מעל הקירות או לעבור לצד, לא לסגת דרך הבניין.",
+      "retest_he": "1 עד 5 נקישות גלגלת: בכל אחת הכלונס והשקעים בפריים בלי גוש מסתיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד על הקצה המערבי ומסתיר את השקע העמוק",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/08-play-end.jpg" },
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:115 (hero.place ב-HW.x1+1.2, צמוד לכותל ההיכל)" }
+      ],
+      "child_impact_he": "הצעד הראשון הוא להכניס את הקצה לשקע העמוק, וזה קורה בדיוק מאחורי הגוף של הכוהן. הילד לא רואה אם הקצה נכנס או נתקע.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להעמיד את הכוהן באמצע הפיגום מתחת לרצועה או בצד הקרוב למצלמה מתחת לכלונס, לא מול השקע.",
+      "retest_he": "צילום מוכן ורגע הכניסה: השקע והקצה גלויים לגמרי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במשחקון; Esc לא עושה כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 12 מנסה חצים או רווח, ולא קורה כלום. אין קיצור לחזרה למבט רגיל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "בשכבת הקלט: Esc או Home מחזירים מבט, Q/E או חצים מסובבים מבט, ואפשר A/D להזזה עדינה של הרצועה.",
+      "retest_he": "כל קבוצת מקשים משנה מצלמה או מצב, Esc מחזיר מכל מבט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המושב מאזן לבד: דחיפה ימינה עד הסוף ושחרור = זהב, בלי דיוק",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:126-127 (הקצה המזרחי נעצר ב-be=0.3 בדיוק)" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:136-137 (איזון = min(bw,be)/0.3; כש-be=0.3 גם bw=0.3 → 40)" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:87 (ברמה 1 הנטייה מתיישרת לבד)" }
+      ],
+      "child_impact_he": "ברמה 1 מגלים מהר שגוררים שמאלה עד שנעצר, ימינה עד שנעצר, ועוזבים, ותמיד מקבלים 'מושלם'. הדיוק שהמשחקון אמור לבחון לא קיים. ברמות 2-3 זה עובד גם על הכלונס הראשון אם ממהרים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "המושב צריך לעצור עמוק יותר מנקודת האיזון (למשל be עד 0.45), כך שדחיפה עד הסוף נותנת 'טוב' וצריך למצוא את האמצע.",
+      "retest_he": "בוט שדוחף ימינה עד העצירה ומשחרר מקבל לכל היותר 'טוב'; בוט שמאזן מקבל זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העגורן של השלב לא יורד אף פעם (כלל 69)",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/world.js:212 (crane נבנה בכל sync בלי תנאי של עבודות שהסתיימו)" },
+        { "type": "still", "ref": "phone/26-end-budget.jpg" },
+        { "type": "still", "ref": "phone/25-play-mid.jpg" }
+      ],
+      "child_impact_he": "אחרי שהכלונס ננעל, העגורן הגדול עדיין עומד באמצע המבט, גם כשהשלב כולו נגמר. לא מרגישים שהעבודה הושלמה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את העגורן כשעבודת המשקופים נגמרה (וגם אחרי כל יחידה אם הוא לא בשימוש), ולהשאיר רק את מה שנבנה.",
+      "retest_he": "צילום מאותה נקודה אחרי כל עבודה בשלב 13: אין עגורן, אין פיגום, הכלונסות והמשקופים במקומם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיום הוא מסך כחול נפרד בלי העולם, ומראה 0 נקודות אחרי משחק מושלם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/15-play-mid.jpg" },
+        { "type": "still", "ref": "pc/16-end-budget.jpg" },
+        { "type": "still", "ref": "phone/29-edge-release-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:440" }
+      ],
+      "child_impact_he": "רגע הסיפוק נלקח מהעולם: במקום לראות את הכלונס בין הקירות רואים במה כחולה ומספר 0. ילד שואל למה קיבל 0 אחרי 'מושלם'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן מעל העולם (כלל 19) והניקוד של המשחקון בפועל. לבדוק אם ה-0 הוא ספירה שלא רצה או נתון שגוי.",
+      "retest_he": "סיום מושלם: העולם נראה מאחורי הכרטיס והניקוד שווה לניקוד שנצבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעינה באמצע מתחילה את כל הרמה מחדש; ברמות 2-3 כלונסות שננעלו אובדים",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:156-158 (load מחזיר fresh(lv), רק הפגמים נשמרים)" },
+        { "type": "code", "ref": "src/game/index.js:181-182 (הקישור #kelonsa1 מוחק שמירה: מבחן הרענון ברובוט לא מוכיח כלום)" },
+        { "type": "measure", "ref": "edge.cases.reload-mid-play.progressKept=false, scoreKept=false" }
+      ],
+      "child_impact_he": "ילד שנעל שני כלונסות ברמה 3 והטלפון רענן, חוזר לאפס וגם הסדקים נשארים כעונש. מרגיש כמו התקדמות שאבדה.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור את הכלונסות שננעלו ואת נטיית הקטעים ולהמשיך מהכלונס הבא.",
+      "retest_he": "רענון אחרי נעילה אחת ברמה 2 (בלי קישור שמוחק שמירה): הכלונס הנעול במקום והמשחק ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דליפת גאומטריה: טבעת חדשה בכל פריים בלי dispose",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:209-210 (new RingGeometry לכל כלונס בכל draw, הישנים מוסרים בלי dispose)" },
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:203-207 (Mesh חדש לכל סדק בכל פריים)" }
+      ],
+      "child_impact_he": "ברמה 3 נוצרות כ-180 גאומטריות בשנייה. בטלפון ישן המשחקון עלול להאט או לקרוס אחרי דקה-שתיים.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "ליצור את הטבעות והסדקים פעם אחת ולהזיז או לשנות scale בכל פריים.",
+      "retest_he": "renderer.info.memory.geometries יציב לאורך 60 שניות של רמה 3.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב בנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=380, triangles=951226 (תקציב 300 / 500K)" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=679, triangles=2135234" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום בזמן הגרירה העדינה. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; אם יש פגיעה, לאחד גאומטריות של העולם ולהוריד צללים בנייד.",
+      "retest_he": "FPS במכשיר אנדרואיד בינוני בזמן גרירה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת ובצביטה עובד וחוזר בדיוק לעמדת העבודה בלי לאבד מצב, יש כפתור 'חזרה לעבודה' במבט-על, ואין שגיאות קונסול. הכלים של המשחקון עצמו (מסילה, עגלה, פיגום) יורדים בסוף.",
+    "worst": "כפתור ימני מכניס את המצלמה לקיר ומשאיר מסך בז' מלא, ו-Esc לא מחזיר. ברמה 1 דחיפה עד העצירה נותנת זהב בלי שום דיוק.",
+    "prototype": "הכלונס הוא גליל חלק, הכוהן עומד בצד בלי לעבוד ומסתיר את השקע, מסך הסיום כחול ונפרד מהעולם, ואין שום שליטה במקלדת.",
+    "needs_live": [
+      "גרירת הרצועה בעכבר אמיתי (הרובוט שיחק דרך A.feed, אפס אירועי קלט)",
+      "תחושת המשקל והפיגור של הכלונס",
+      "FPS וזיכרון בטלפון לאורך רמה 3 (דליפת הטבעות)",
+      "רענון באמצע בלי קישור שמוחק שמירה, וכניסה חוזרת אחרי סיום",
+      "רמות 2 ו-3 (לא צולמו: חריגת זמן)",
+      "האם ה-0 נקודות במסך הסיום הוא ספירה שלא רצה בצילום"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון יושב במקום הנכון באולם והזום עובד, אבל המבט בכפתור ימני נכנס לקיר (S1), הכוהן מסתיר את השקע, ואין מקלדת. ברמה 1 העצירה במושב מאזנת לבד ונותנת זהב בלי דיוק, העגורן לא יורד, מסך הסיום מנותק מהעולם, ויש דליפת גאומטריה בכל פריים. לא מאושר."
+}

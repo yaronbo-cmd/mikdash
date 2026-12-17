@@ -169,10 +169,10 @@ test('run 6: the removal seen — a big tool is held after its act until the wal
   assert.equal(K69.hold.h136, undefined, 'released'); assert.equal(shown('s13.crane', {}), false, 'gone after the wait');
   assert.equal(rebuilt, r0 + 1, 'one rebuild at the release'); assert.equal(sig('h136'), 'k-');
   assert.ok(FX.last && FX.last.id === 's13.crane' && FX.last.held >= WAIT69, 'measured at the release');
-  // a near camera: gone, no puff; a far one: one puff
+  // a near camera and a far one: one light puff each (run 7: no distance gate for a held tool)
   const e = bookOf('s13.crane'); const near = { x: e.x, y: Number.isFinite(+e.y) ? +e.y : 0, z: e.z };
   puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); holdTick('h136', 9, true, near, dust);
-  assert.equal(puffs.length, 0, 'near (< 20 amot): no effect');
+  assert.equal(puffs.length, 1, 'near: a held big tool fades with its one light puff too (run 7)');
   FX.t.length = 0; puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); holdTick('h136', 9, true, { x: e.x + 500, y: near.y, z: e.z }, dust);
   assert.equal(puffs.length, 1, 'far: one light puff');
   // another act or leaving before the fade: dropped at once, no effect, the world rebuilt

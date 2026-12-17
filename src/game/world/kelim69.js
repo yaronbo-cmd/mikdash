@@ -156,6 +156,18 @@ function nearOf(id, cam) {
     return Number.isFinite(best) ? best : null;
   } catch (e) { return null; }
 }
+/* ── b171 run 7 ── the foot of a placed tool nearest the camera (the puff's place: the address book's point of a long tool can be far
+ * from the end the player stands by) ── */
+function footOf(id, cam) {
+  const P = OBJ[id]; if (!P || !P.T || !P.objs.length) return null;
+  try {
+    const u = new P.T.Box3(), b = new P.T.Box3();
+    for (const o of P.objs) { if (!o.parent || !o.visible) continue; o.updateWorldMatrix(true, true); b.setFromObject(o); if (!b.isEmpty()) u.union(b); }
+    if (u.isEmpty()) return null;
+    const v = u.clampPoint(new P.T.Vector3(cam.x, cam.y, cam.z), new P.T.Vector3());
+    return { x: v.x, y: u.min.y, z: v.z };
+  } catch (e) { return null; }
+}
 const DUR = 0.5;
 function fadeCopy(id, byDt) {
   const P = OBJ[id]; if (!P || !P.T || !P.objs.length) return 0;
@@ -219,7 +231,7 @@ export function releaseFx(pack, cam, dust, M) {
  *  once (actOff: the small tools are gone behind the summary, as before). The director's frame calls holdTick(pack, dt, ready, cam,
  *  dust) with its own dt; the record's time runs only while ready (the walk: no act, no film); after WAIT69 of it (the follow camera's
  *  0.9 s glide in from the director's frame, twin.js, and a margin) the distance is measured NOW to the tool's nearest point: 20 amot
- *  or more → the 0.5 s fade (fxTick, the same dt) and its one light dust puff; nearer → simply gone. holdDrop(pack): another act
+ *  or more → the 0.5 s fade (fxTick, the same dt) and its one light dust puff; nearer → simply gone (run 7: the gate is lifted for a held tool, see holdTick). holdDrop(pack): another act
  *  begins, the stage ends or he leaves before the fade — the record goes at once, no effect. One record per pack, no scene walk. */
 export const WAIT69 = 1.2;
 function outBig(pack, k, M) {
@@ -250,10 +262,13 @@ export function holdTick(pack, dt, ready, cam, dust) {
     const e = bookOf(id); if (!e || !cam) continue;
     const y = Number.isFinite(+e.y) ? +e.y : cam.y - 6;
     const d = nearOf(id, cam); FX.last = { id, d, book: Math.hypot(e.x - cam.x, y - cam.y, e.z - cam.z), held: +H.t.toFixed(2) };
-    if ((d == null ? FX.last.book : d) < 20) continue;
+    // ── b171 run 7 ── (the second review: in the walk's own view the tool stands a few amot away, so the 20-amot gate left the fade
+    // and the owner's light dust never seen. A held big tool is in the walk's view by now: it always fades, with its one light puff at
+    // its foot nearest the camera, sized by the distance so it reads near and far. The old immediate path, releaseFx, keeps its gate.)
+    const dd = d == null ? FX.last.book : d; const f = footOf(id, cam) || { x: e.x, y, z: e.z };
     if (fadeCopy(id, true)) n++;
     if (FX.t.length >= 3 || typeof dust !== 'function') continue;
-    try { dust(e.x, y, e.z, 6, 2.2, 2, 1.2); FX.t.push(now); FX.puffs = (FX.puffs | 0) + 1; } catch (ee) { /* */ }
+    try { dust(f.x, f.y, f.z, 6, Math.max(1, Math.min(5, dd * 0.06)), 2, 1.2); FX.t.push(now); FX.puffs = (FX.puffs | 0) + 1; FX.last.puff = [+f.x.toFixed(1), +f.y.toFixed(1), +f.z.toFixed(1)]; } catch (ee) { /* */ }
   }
   tell(pack);   // (the world rebuilt once: the held tool is not drawn; its stand-in fades)
   return n;

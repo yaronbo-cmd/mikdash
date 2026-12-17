@@ -1,0 +1,543 @@
+{
+ "row": "s11:chotem1",
+ "reviewer": "C",
+ "itemType": "skill",
+ "scores": {
+  "1": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (לחץ, מספר משיכות, בחירת ספל)",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem-model.js:33-40"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js:199 (שורה ארוכה, 15 מילים, בלי הידית ובלי מקש הרווח במחשב)"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem-model.js:47-55 + chotem.js:145 (כל בדיקה אחרי שינוי מקבלת 10 נקודות לפחות, בלי תקרה) + src/game/h109/director.js:1026"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:174 (ספל חדש אוטומטית אחרי 1.2 ש')"
+    },
+    {
+     "test_he": "אין חזרות מיותרות",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.play.scriptLog water.strokes=28, wine.strokes=36 (64 משיכות זהות ברמה 1 בלחץ 1)"
+    },
+    {
+     "test_he": "אין הצלחה במזל או בהמתנה",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem-model.js:44-55"
+    },
+    {
+     "test_he": "האם ילד ירצה שוב",
+     "result": "unknown",
+     "evidence": "guess (דורש בדיקה חיה)"
+    }
+   ]
+  },
+  "2": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית לכל קלט תוך 100ms",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dGameMs=250, firstFeedback=null (ללא כרטיס מסך)"
+    },
+    {
+     "test_he": "אין נעילת קלט שהמכניקה לא מחייבת",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:131-150 (נעילה רק בזמן מרוץ הריקון, שהוא רגע צפייה)"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:127 (פריצה: צליל+ניצוצות+שורה), :153 (סיום: צליל+רטט) ; still:pc/12-hit.jpg"
+    },
+    {
+     "test_he": "מושלם נבדל מטוב",
+     "result": "pass",
+     "evidence": "code:src/game/h134/kit11.js:22-27 (40/20/10 דרך X.hit) ; src/game/h133/kit10.js:38 (X.perfect רק בבדיקה מושלמת)"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:1022-1024"
+    },
+    {
+     "test_he": "כל משיכה משנה משהו שרואים",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js:128 (חיתוך והרחבה: רק צליל חבל; התקדמות האטימה לא מוצגת; הטבעת גדלה ב-1 עד 2.5 פיקסלים)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי היד (תחושת פיזיות)",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js:166-167 (הקשת נעה בסינוס קבוע בלי קשר לאצבע; המקדח יורד 4 עד 16 מ\"מ בלבד)"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה",
+     "result": "unknown",
+     "evidence": "still:pc/12-hit.jpg, pc/14-end-budget.jpg (ענן לבן מכסה את הספלים 250ms זמן משחק לפחות; הרצף נקטע אחרי פריים אחד)"
+    }
+   ]
+  },
+  "3": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה",
+     "result": "fail",
+     "evidence": "still:pc/10-play-mid.jpg, phone/07-play-mid.jpg ; code:src/game/h134/look.js:82-90, chotem.js:51-56,66 (גלילים, חרוט, תיבה, כדור 10x8)"
+    },
+    {
+     "test_he": "כסף, עץ ונחושת נבדלים",
+     "result": "fail",
+     "evidence": "still:pc/09-play-chotem-water.jpg (ספלי הכסף נראים דליים כחולים כהים)"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "still:pc/10-play-mid.jpg (ידית הבדיקה: כדור מחוספס עם פאות) ; code:src/game/h134/chotem.js:66"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800x360",
+     "result": "fail",
+     "evidence": "still:phone/07-play-mid.jpg (הספלים כמעט נבלעים ברקע; החוטם עצמו לא נראה)"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ",
+     "result": "fail",
+     "evidence": "still:pc/07..11, phone/05..08 (אין אף דמות בפריים העבודה) ; code:src/game/h134/chotem.js:70-71"
+    },
+    {
+     "test_he": "הקוד מפעיל לדמויות אנימציית עבודה",
+     "result": "unknown",
+     "evidence": "code:src/game/h134/chotem.js:134,140 (setRole pour/hold לממלאים, מחוץ לפריים)"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem-model.js:27 (רמה 2: לחץ 3 קורע תמיד; רמה 3: גם לחץ 2 קורע בפריצה, טולרנס 0.5)"
+    },
+    {
+     "test_he": "נראה בצילום שהרמות שונות",
+     "result": "unknown",
+     "evidence": "measure:levels[0..1].skipped='row time budget' (רמות 2-3 לא צולמו)"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:63,176 (הטבעת הזהובה רק ברמה 1)"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem-model.js:47-58 (אפשר לבדוק שוב ושוב בלי עונש מלבד כוכבים)"
+    },
+    {
+     "test_he": "הרמות נבדלות למראה",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js (אין שום שינוי חזותי לפי רמה מלבד הטבעת; 'כסף דק יותר' רק במספרים)"
+    }
+   ]
+  },
+  "11": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל ייחודי למגע",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:114 (knock בבחירת ספל), :168 (שריקה שמשתנה עם הלחץ)"
+    },
+    {
+     "test_he": "צליל ייחודי להצלחה",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:127 (harp בפריצה), :190 (together)"
+    },
+    {
+     "test_he": "צליל למושלם",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[ui,levelUp,stamp]"
+    },
+    {
+     "test_he": "צליל לטעות",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:125-126 (scrape, crack), :190 (apart)"
+    },
+    {
+     "test_he": "צליל לסיום",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.sounds xpTick"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "pass",
+     "evidence": "code:src/game/h134/kit11.js:60 (מתנד שריקה אחד שמוחזר)"
+    },
+    {
+     "test_he": "יש השתקה (לכל הצלילים)",
+     "result": "fail",
+     "evidence": "code:src/game/h134/kit11.js:60 + src/game/audio.js:78-88 (השריקה מחוברת אחרי עוצם ההשתקה)"
+    },
+    {
+     "test_he": "הצליל מתאים לחומר",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js:128 + src/game/h129/sound129.js:45 (קידוח בכסף משמיע את צליל החבל של שלב 9)"
+    }
+   ]
+  },
+  "14": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמה עולה לפי כלל בעל המשחק",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem-model.js:27-28 ; map.json links #chotem1..3"
+    },
+    {
+     "test_he": "שיא אישי",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:157 + chotem-model.js:66-67 (רק זוג טוב יותר עולה למזבח)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם ורואים שיפור",
+     "result": "unknown",
+     "evidence": "code:src/game/h134/chotem.js:156-159 (Mo.st.cups.on) ; אין צילום של הספלים במזבח"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "במחשב אי אפשר לגלות איך קודחים: מקש הרווח לא מוסבר, היד מצביעה על ראש המקדח",
+   "dim": 5,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:199"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:118-119"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:193"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:125"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-chotem-start.jpg"
+    }
+   ],
+   "child_impact_he": "ילד במחשב קורא 'אגודל אחד לוחץ', לוחץ בעכבר על הראש ולא קורה כלום. אם הוא גורר את הקשת בלי רווח, כל משיכה היא שריטה, רעידה ומילה. הוא לא יידע שצריך להחזיק רווח. גם מי שמגלה: החזקת רווח יותר מ-0.6 שנייה הופכת אוטומטית ללחץ 3 וקורעת את הספל.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": "src/game/h113/acts.js:17 (MOUSE)",
+   "fix_he": "שורה נפרדת למחשב ('החזק רווח ומשוך את הקשת'), יד-רמז על הקשת. לחץ במחשב לפי מקש 1/2/3 או גלגלת בזמן משיכה, לא לפי משך ההחזקה.",
+   "retest_he": "ילד חדש במחשב, בלי הסבר: קידוח ראשון מוצלח עד הניסיון השלישי. הרובוט חייב לקדוח עם עכבר ורווח אמיתיים, לא עם אצבעות סינתטיות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ידית הבדיקה לא מוסברת ולא נראית כמו ידית",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:66"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:193"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:199"
+    },
+    {
+     "type": "still",
+     "ref": "pc/10-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "אחרי הקידוח הילד לא יודע איך מסיימים. יש רק כדור חום עם פאות בפינה. אין יד-רמז עליו ואין שורה שאומרת למשוך אותו למטה. בלי הבדיקה אין תוצאה ואין סוף.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": "null",
+   "fix_he": "ידית עץ אמיתית (מנוף עם ציר), יד-רמז שמופיעה עליה כששני הנקבים פתוחים, ושורה 'משוך לבדיקה'.",
+   "retest_he": "צילום אחרי פריצת שני הספלים: יד-רמז על הידית; ילד מוצא את הבדיקה לבד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הניקוד הפוך: מי שבודק אחרי כל משיכה מקבל נקודות כמו מי שקודח מדויק",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem-model.js:47-55"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:145-146"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:1026"
+    }
+   ],
+   "child_impact_he": "בדיקה אחרי כל משיכה נותנת 10 נקודות כל פעם. 20 בדיקות מגיעות לכ-290 נקודות, יותר מקידוח מושלם בבדיקה אחת (280). הילד לומד ש'לנחש ולבדוק' משתלם כמו לדייק.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": "null",
+   "fix_he": "בדיקה שלא עברה: 0 נקודות (רק המידע). נקודות רק לבדיקה שעברה, לפי מספר הבדיקות (ראשונה 40, שנייה 20, אחר כך 10).",
+   "retest_he": "סימולציה: 20 בדיקות מול בדיקה אחת מושלמת; המושלמת מקבלת יותר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עשרות משיכות זהות, ובחלק הראשון אין שום סימן התקדמות",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.scriptLog water.strokes=28, wine.strokes=36"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:128"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem-model.js:38"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:172"
+    }
+   ],
+   "child_impact_he": "ברמה 1 צריך 40 עד 64 משיכות זהות של 15% מרוחב המסך. בשלב האטום המשיכות משמיעות רק צליל ולא רואים כמה נשאר. אחר כך הטבעת גדלה בפיקסל או שניים למשיכה. זה מסור, לא החלטה.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": "null",
+   "fix_he": "להציג את עומק האטימה (שבבים, נקודה שמעמיקה), להגדיל את צעד ההרחבה כך שיש 4-6 החלטות ולא 18 משיכות, או לתת משיכה ארוכה שמרחיבה יותר.",
+   "retest_he": "ספירת משיכות לרמה 1 (יעד: עד כ-20); צילום באמצע האטימה מראה התקדמות.",
+   "needs_live": true
+  },
+  {
+   "title_he": "הקשת והציר זזים לבד בקצב קבוע ולא לפי האצבע",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:166-167"
+    }
+   ],
+   "child_impact_he": "הילד מושך לאט או מהר, והקשת מתנדנדת באותו קצב. גם הלחץ כמעט לא מזיז את המקדח (4 עד 16 מ\"מ). אין תחושה שהיד היא שמסובבת.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": "null",
+   "fix_he": "הקשת עוקבת אחרי ה-x של האצבע; הציר מסתובב לפי מהירות המשיכה; ראש המקדח שוקע ונרעד לפי הלחץ.",
+   "retest_he": "רצף פריימים בזמן משיכה איטית ומהירה: הקשת במיקום האצבע.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ספלי הכסף נראים כמו דליים כחולים, והחוטם עצמו לא נראה",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/09-play-chotem-water.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/look.js:82-90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:46"
+    }
+   ],
+   "child_impact_he": "החפץ שעליו כל המשחקון (הספל וחוטמו) לא מזוהה ככסף, והחוטם מוסתר מתחת לספל. הנקב מוצג כטבעת שחורה שמרחפת בגובה השפה. ילד לא רואה שהוא מנקב חוטם.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h134/look.js:29",
+   "fix_he": "ספל עם צורת סיבוב (Lathe), רגל וידית, חומר כסף עם מפת סביבה בהירה גם בלילה; חוטם בולט בצד הספל במבט המצלמה; הנקב על החוטם.",
+   "retest_he": "צילום 800x360 בשעת לילה: מזהים 'ספל כסף עם חוטם'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין אף דמות בפריים העבודה: הצורף והממלאים מחוץ לתמונה",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/10-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:70-71"
+    }
+   ],
+   "child_impact_he": "השולחן ריק. אין צורף שמחזיק את המעמד ואין ממלאים שיוצקים, אף שהקוד יוצר אותם. זה נראה כמו בדיקה טכנית, לא כמו בית מלאכה חי (כללים 5 ו-62).",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "null",
+   "fix_he": "להכניס את הצורף לצד הפריים (שליש שמאלי), ואת הממלאים לרגע הבדיקה, או להרחיב את המצלמה ברגע המרוץ.",
+   "retest_he": "צילום מוכן ובדיקה: לפחות דמות אחת עובדת בפריים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מרוץ הריקון כמעט לא קריא: המפלסים נעלמים מאחורי השפה והזרמים יוצאים מהמסך",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/10-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/11-play-chotem-test.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.probes[0].before.dir=[0.037,-0.246,-0.969]"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:183-186"
+    }
+   ],
+   "child_impact_he": "התוצאה של כל העבודה היא 'מי מתרוקן ראשון'. המצלמה כמעט בגובה השפה, ולכן אחרי שליש ריקון לא רואים את הנוזל. הזרמים דקים (כ-9 פיקסלים במחשב) ונופלים מתחת לספסל. הילד לא יודע איזה צד להרחיב.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": "null",
+   "fix_he": "ברגע הבדיקה להטות את המצלמה מלמעלה או לתת לספלים דופן שקופה מחורצת; הקערה והזרמים בפריים.",
+   "retest_he": "רצף פריימים של בדיקה לא שווה: בכל פריים רואים איזה ספל מלא יותר.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שריקת המקדח לא נשתקת בהשתקה",
+   "dim": 11,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/kit11.js:60"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/audio.js:78-88"
+    }
+   ],
+   "child_impact_he": "ילד שהשתיק את המשחק (בכיתה, בלילה) עדיין שומע שריקה בכל משיכה.",
+   "systemic": true,
+   "layer": "sound",
+   "shared_code": "src/game/h134/kit11.js:60",
+   "fix_he": "לחבר את השריקה דרך ה-master של audio.js או לבדוק muted כמו tone().",
+   "retest_he": "השתקה ומשיכה: אין צומת קול פעיל עם רווח מעל 0.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמות 2 ו-3 נראות זהות לרמה 1 ולא צולמו",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "levels[0].skipped='row time budget'"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem-model.js:27"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:63"
+    }
+   ],
+   "child_impact_he": "ברמות הבאות אותו שולחן ואותם ספלים, רק בלי הטבעת ועם מספרים צפופים יותר. יש כלל אמיתי (לחץ חזק קורע), אבל אין מיומנות חדשה שרואים.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": "null",
+   "fix_he": "להוסיף לכל רמה משהו נראה: כסף דק שמתכופף, ספל שלישי, או סדר יין ומים הפוך.",
+   "retest_he": "צילומי רמה 2 ו-3 מוכן ובדיקה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "קידוח בכסף משמיע את צליל החבל של שלב 9",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:128"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h129/sound129.js:45"
+    }
+   ],
+   "child_impact_he": "המשיכה נשמעת כמו משיכת חבל ולא כמו מקדח שחורץ מתכת.",
+   "systemic": false,
+   "layer": "sound",
+   "shared_code": "null",
+   "fix_he": "צליל חריקה דק וקצר שעולה בגובה ככל שהנקב מתרחב.",
+   "retest_he": "האזנה: משיכה בכסף נבדלת מצלילי שלב 9.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון: שתי ידיים (לחץ וקשת), צעד שאי אפשר להחזיר, ובדיקה במרוץ ריקון בלי מספרים. מד הלחץ עם החרוז האדום שמראה מתי ייקרע הספל קריא וחכם (still:pc/07-play-chotem-start.jpg).",
+  "worst": "במחשב אין דרך לגלות שהרווח הוא הלחץ, וידית הבדיקה לא מוסברת. גם מי שמצליח מקבל עשרות משיכות זהות ומרוץ שקשה לראות.",
+  "prototype": "ספלים מגלילים שנראים כחולים, ציר וקשת מפרימיטיבים, ידית שהיא כדור עם פאות, שולחן ריק מדמויות, וקשת שזזה בסינוס קבוע.",
+  "needs_live": [
+   "תחושת המשיכה והלחץ באגודל בטלפון אמיתי",
+   "האם רואים מי מתרוקן ראשון במכשיר אמיתי",
+   "עוצמת השריקה ונעימותה לאורך 60 משיכות",
+   "משך הענן הלבן בסיום על החפץ",
+   "האם ילד ירצה לחזור לרמה 2"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "מכניקה עם רעיון טוב (לחץ, קשת, צעד בלי חזרה, מרוץ ריקון), אבל במחשב אי אפשר לגלות את הלחץ, וידית הבדיקה לא מוסברת. העבודה עצמה היא עשרות משיכות זהות, הניקוד מתגמל ניחוש, והמראה אבטיפוס: ספלים כחולים, בלי חוטם נראה ובלי דמויות. לא מאושר."
+}

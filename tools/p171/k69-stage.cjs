@@ -25,14 +25,19 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
   await pg.waitForFunction('window.__T && window.__T.booted', null, { timeout: 300000, polling: 500 });
   log('booted', STAGE, k0 ? 'k69=0' : 'k69 on');
   for (let i = 0; i < 90; i++) { if (await H(() => !!(__T.game && __T.game.h109))) break; if (i % 5 === 4) log('waiting for the director', await H(() => [...document.querySelectorAll('button')].filter((e) => e.offsetParent).map((e) => e.innerText.trim().slice(0, 14)).slice(0, 8).join(' | '))); await wait(2000); }
+  // (run 5: PACK=h134 — #stage=11 first shows stage 10's director, then the stage-11 page's director takes over: wait for that one)
+  if (process.env.PACK) { for (let i = 0; i < 150; i++) { if (await H((P) => { const D = __T.game.h109; return !!(D && D.pack && D.pack.key === P); }, process.env.PACK)) break; await wait(2000); } log('pack', await H(() => __T.game.h109.pack && __T.game.h109.pack.key)); }
   await H(() => { window.__D0 = __T.game.h109; return 1; });
+  await H((n) => { globalThis.__K69NAMES = n; }, (process.env.NAMES || '').split(',').filter(Boolean));
   const probe = () => H((stage) => {
     const K = __K69, rows = Object.entries(K.KELIM).filter(([, it]) => it.stage === +stage);
     const vis = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return !!o.parent; };
     const r = {};
     for (const [id] of rows) { const P = K.OBJ[id]; const placed = P ? P.objs.length : null; const seen = P ? P.objs.filter(vis).length : null; r[id] = { shown: K.shown(id, {}), placed, seen }; }
     const D = __T.game.h109, s = D.state();
-    return { same: D === window.__D0, ph: s.phase, started: s.started, m: s.mission, i: s.i, n: s.n, prog: s.progress, run: { ...K.K69.run }, on: K.K69.on, rows: r, sum: !!document.querySelector('.b41-sumL'), rep: D.replaying ? D.replaying() : null };
+    const names = (globalThis.__K69NAMES || []), tools = {};   // (run 5: NAMES=a,b — scene names counted, seen deep)
+    if (names.length) { const all = []; __T.scene.traverse((o) => { if (names.includes(o.name)) all.push(o); }); for (const n of names) { const h = all.filter((o) => o.name === n); tools[n] = h.length ? h.filter(vis).length + '/' + h.length : '-'; } }
+    return { tools, same: D === window.__D0, ph: s.phase, started: s.started, m: s.mission, i: s.i, n: s.n, prog: s.progress, run: { ...K.K69.run }, on: K.K69.on, rows: r, sum: !!document.querySelector('.b41-sumL'), rep: D.replaying ? D.replaying() : null };
   }, STAGE);
   const save = () => H(() => Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
   const st = () => H(() => { const D = __T.game.h109, s = D.state(); return { same: D === window.__D0, ph: s.phase, started: s.started, m: s.mission }; });
@@ -88,7 +93,7 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
     const r = { label, id: pick.id, k: pick.k, lv: pick.lv, open: L.map((q) => q.id), act: true, runAct: pa.run, rowsAct: pa.rows, runEnd: pe.run, summary: sm, runAfter: pz.run, rowsAfter: pz.rows, phAfter: pz.ph, i: pz.i, n: pz.n, prog: pz.prog, errs: errs.length };
     rec(r); results.push(r);
     const sh = (rows) => Object.entries(rows).map(([k, v]) => `${k}:${v.shown ? 'S' : '-'}${v.placed == null ? '' : v.seen + '/' + v.placed}`).join(' ');
-    log(`M ${label} ${pick.id} act run=${JSON.stringify(pa.run)} [${sh(pa.rows)}] | ${sm} | after run=${JSON.stringify(pz.run)} [${sh(pz.rows)}] ph=${pz.ph} prog=${pz.prog} errs=${errs.length}`);
+    log(`M ${label} ${pick.id} act run=${JSON.stringify(pa.run)} [${sh(pa.rows)}] | ${sm} | after run=${JSON.stringify(pz.run)} [${sh(pz.rows)}] ph=${pz.ph} prog=${pz.prog} errs=${errs.length} toolsAct=${JSON.stringify(pa.tools)} toolsAfter=${JSON.stringify(pz.tools)}`);
     if (sm === 'stuck-summary') return 'stuck-summary:' + pick.id;
     return 'ok';
   };

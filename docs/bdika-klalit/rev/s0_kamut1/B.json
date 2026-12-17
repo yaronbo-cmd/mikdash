@@ -1,0 +1,270 @@
+{
+  "row": "s0:kamut1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק נלקח בידי המשחק, גריפה וגרירת המכבש עובדות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[*].takenByGame='stopped (a game listener took it)'; play.ended=true stars 3" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=4.17, zoomOut=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false, probes[right-drag].change.moved=0 (התפריט נחסם: code:src/game/h139/act3d.js:158, אבל אין מבט)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc, חצים, רווח)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg — כפתורי פינה של טלפון (מסילה למטה משמאל, מכבש וחותם למטה מימין) על מסך 1600; code:src/game/h139/act3d.js:70-71" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:156 (fit על resize) אבל זווית המצלמה מחושבת פעם אחת: code:src/game/h139/act3d.js:161-162; לא צולם שינוי חלון" },
+        { "test_he": "כפתור התפריט נגיש בזמן המשחקון", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[gm-rb 'תפריט'].flags=['covered'], coveredBy='canvas.h109-ui.h139-act'" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת (מחשב)", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false, probes[pinch-zoom-out].change.moved=0; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.cameraReturned=true, stateLost=false, probes[wheel-back].backToStart.moved=0" },
+        { "test_he": "אחרי זום המטרה בפריים", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg — השולחן במרכז" },
+        { "test_he": "המצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/02-ready.jpg, still:pc/13-play-mid.jpg, still:phone/40-edge-release-mid-drag.jpg, still:phone/18-L3-ready.jpg — הגבעה חותכת באלכסון את צד ימין של הלוחות; הגומות של השורות התחתונות בתוך הדשא" },
+        { "test_he": "החפץ הפעיל גדול מספיק והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg — השולחן כ-50% מהרוחב; code:src/game/h140/act-kamut.js:82 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h140/act-kamut.js:84 (זווית קבועה); measure:stills[*].cam.dist=19.25 לאורך כל המשחק" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:pc/31-burst-end-8.jpg, measure:stills[after-end].cam.dist=58.31 (מ-19.25)" },
+        { "test_he": "מבט סביב (כלל 61/66: כפתור ימני / אגודל ימין)", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; measure:profiles.phone.controls.probes[drag-right-half].change.moved=0" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:57 — פיזור קבוע בלי בדיקת חפיפה; אסימונים חודרים זה לזה בערימה (still:pc/02-ready.jpg)" },
+        { "test_he": "אין ריחוף", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:57,67 — תחתית האסימון ב-0.25..0.37 מעל השולחן, רצפת המגש ב-0.08: ריחוף של 0.17–0.29 (יותר מגובה האסימון 0.14)" },
+        { "test_he": "אין שקיעה", "result": "fail", "evidence": "still:pc/13-play-mid.jpg (צד ימין של הלוחות בתוך הגבעה); still:pc/15-after-end.jpg, still:pc/31-burst-end-8.jpg (שולחן העולם קבור עד המשטח); code:src/game/h140/act-kamut.js:62, code:src/game/h140/world0.js:95-98 (גובה מנקודה אחת במרכז)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h140/act-kamut.js:34-39 (נחיתה שונה לכל סוג) — דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h140/m-kamut.js:102 M.release לא נקרא אף פעם; act-kamut.js:91,116 עזיבה באמצע משאירה את המכבש: שלב הדחיסה לא יכול להיכשל; הגריפה לא תלויה במסלול (m-kamut.js:83)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h140/act-kamut.js:62 (BOOK yard:wax); still:pc/03-wheel-out.jpg — השולחן בעולם" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום", "result": "pass", "evidence": "code:src/game/h140/world0.js:101-107 (ערימות ועגלות מהשמירה); still:pc/31-burst-end-8.jpg — שתי עגלות" },
+        { "test_he": "נשאר אחרי טעינה", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].after.err='Target page ... closed'; כניסה חוזרת ב-hash מוחקת שמירה (shared.md §1)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת המשחקון — מכבש, מוט, מסגרות — מוסרת); code:src/game/h140/world0.js:99 (הלוחות יורדים מהשולחן אחרי ההחתמה); still:pc/15-after-end.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[gm-rb].flags=['covered'] — אין דרך לצאת באמצע; Esc לא מגיב (measure:controls.keys[escape].reacted=false)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h140/pack0.js:101 (Math.max על הערימות); measure:exploit.anyGain=false" },
+        { "test_he": "אין מסך ריק או הבהוב במעבר", "result": "pass", "evidence": "still:pc/14-end.jpg → still:pc/15-after-end.jpg — העולם נשאר" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true" },
+        { "test_he": "ביטול מערכת (pointercancel) לא מבצע פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (cancel = up); measure:edge.cases[cancel-mid-drag].delta.misses=1; still:phone/40-edge-release-mid-drag.jpg" },
+        { "test_he": "רענון באמצע לא שובר", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].after.err (הדפדפן של הרובוט נסגר)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.rewardAgain='replay paid 120', coinsAgain=0; code:src/game/h140/pack0.js:101" },
+        { "test_he": "ניסיונות ניצול נכשלים", "result": "unknown", "evidence": "measure:exploit.anyGain=false אבל 3 מ-4 ניסיונות נקטעו ('cdpSession.send: Target page ... closed')" },
+        { "test_he": "קלט בזמן 'המשחק ממתין' לא משנה מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:459 (hudEl יוצא לפני הבליעה של :464), code:src/game/h109/director.js:1179 (update לא רץ), code:src/game/h139/act3d.js:107-108 (dn לא בודק המתנה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגבעה חותכת את שולחן לוחות השעווה: הגומות של השורות התחתונות בתוך הדשא",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/13-play-mid.jpg" },
+        { "type": "still", "ref": "phone/40-edge-release-mid-drag.jpg" },
+        { "type": "still", "ref": "phone/18-L3-ready.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:62 (גובה השולחן מנקודת קרקע אחת במרכז)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:22,170 (גומה 9 ב-x=4.05; המונה '20 / 0' מצויר ליד גומה 9 ונופל על הדשא)" }
+      ],
+      "child_impact_he": "בשורת העגלות (ובחלק משורת הפינות) הילד גורף, והאסימונים עפים אל תוך הדשא. הוא לא רואה את הקבוצה שהוא ממלא ולא את הדחיסה. המונים צפים על הדשא ליד שולחן חתוך באלכסון.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h139/act3d.js:17 (shownGround בנקודה אחת)",
+      "fix_he": "להעמיד את השולחן על הנקודה הגבוהה מבין ארבע הרגליים (או ליישר מדרון סביבו), ולבדוק את כל שולחנות act3d על מדרון.",
+      "retest_he": "צילום מוכן במחשב ובטלפון: כל ארבע השורות וכל עשר הגומות של כל שורה נראות על השעווה; צילום באמצע מילוי שורת העגלות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צביטה לזום בטלפון ואין מבט סביב בכפתור ימני במחשב",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].change.moved=0" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; probes[right-drag].change.moved=0" },
+        { "type": "measure", "ref": "profiles.pc.controls.canvasOverlay=['h109-ui h139-act']" },
+        { "type": "code", "ref": "src/game/h109/director.js:417,459 (מגע על .h109-ui לא נספר לצביטה ולמבט)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (הקנבס של המשחקון מסומן h109-ui)" }
+      ],
+      "child_impact_he": "בטלפון שתי אצבעות לא מוציאות את המצלמה החוצה. במחשב גרירה בכפתור ימני לא עושה כלום. רק הגלגלת עובדת. נגד כללים 53, 61, 66.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "לתת לקנבס של act3d להעביר מגע שלא נתבע (claim החזיר null) וכפתור ימני אל המבט והצביטה של הבמאי.",
+      "retest_he": "בדיקת השליטה: pinch-zoom-out ו-right-drag עם zoomOut/lookAround=true ומצב שנשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שולחן העולם שוקע בגבעה אחרי המשחקון",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/15-after-end.jpg" },
+        { "type": "still", "ref": "pc/31-burst-end-8.jpg" },
+        { "type": "code", "ref": "src/game/h140/world0.js:95-98" }
+      ],
+      "child_impact_he": "במשיכה לאחור, הרגע של התגמול, הכוהן עומד על משטח שטוח בגובה הקרקע. השולחן שעבד עליו נראה קבור. זה נראה כמו באג.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h140/world0.js:18",
+      "fix_he": "אותו תיקון גובה כמו בשולחן של המשחקון, לפי הנקודה הגבוהה מתחת לטביעת הרגל.",
+      "retest_he": "צילום after-end: רגלי השולחן נראות והמשטח בגובה הירך של הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: אין מקלדת, ו-Esc לא עושה כלום; פקדי פינה של טלפון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "type": "still", "ref": "pc/13-play-mid.jpg" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputCount=44 לשמונה קבוצות" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:70-71" }
+      ],
+      "child_impact_he": "בן 13 במחשב מזיז את העכבר כל קבוצה מפינה שמאל למטה (מסילה), לערימה, ולפינה ימין למטה (מכבש וחותם). זה מרגיש כמו אפליקציה מוגדלת. אין קיצורי מקשים (מספרים למסילה, רווח לחותם).",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:70",
+      "fix_he": "מקשים 1–4 למסילה, רווח לחותם, גרירת עכבר על המכבש עצמו בעולם; Esc לתפריט.",
+      "retest_he": "בדיקת המקשים: reacted=true לרווח ולמספרים, בלי לשבור מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור התפריט מכוסה בקנבס של המשחקון: אי אפשר לצאת באמצע",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls: gm-rb 'תפריט', gm-sc, gm-chip — flags=['covered'], coveredBy='canvas.h109-ui.h139-act'" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (קנבס במסך מלא, z-index:55, pointer-events:auto)" }
+      ],
+      "child_impact_he": "ילד שרוצה לעצור באמצע לוחץ על התפריט ולא קורה כלום. הדרך היחידה לצאת היא לסיים או לסגור את הלשונית.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להעלות את שורת ה-HUD מעל קנבס המשחקון, או לחתוך את הקנבס מאזור הכפתורים.",
+      "retest_he": "dom.controls בלי flag 'covered' לתפריט; קליק על התפריט באמצע ואז חזרה, המצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכבש לא יכול להיכשל, והגריפה לא תלויה בתנועה",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:102 (M.release לא נקרא בשום מקום)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:91,116 (עזיבה באמצע: הלוח נשאר והמשיכה ממשיכה)" },
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:113 (תנאי 'בלי משיכה שנייה' בניקוד אף פעם לא מתקיים)" },
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:83 (הגריפה לוקחת את האסימונים הראשונים, בלי קשר למסלול)" }
+      ],
+      "child_impact_he": "שניים משלושת הצעדים (גריפה ודחיסה) הם טקס בלי אתגר. ההחלטה היחידה היא לבחור מסילה, ובטעות היא רק ‘קופצת’. אחרי שתי קבוצות זה גלגל חוזר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת למכבש חלון לחץ (יותר מדי = סדק, מעט מדי = קפיץ חוזר ונספר כמשיכה), ולגריפה תלות בכיוון/אורך.",
+      "retest_he": "קוד: M.release נקרא; משחק עם עזיבה באמצע מוריד ציון קבוצה ל-20.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן 'המשחק ממתין' הפקדים עדיין עובדים והמסך קפוא",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (היד והמונים מצוירים במקום ישן; 'המשחק ממתין' על שורת ההוראה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:459,464" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-108" }
+      ],
+      "child_impact_he": "ילד שגלגל קצת החוצה יכול ללחוץ על המסילה, למשוך את המכבש ולהחתים, והמודל משתנה בלי שהמסך מתעדכן. כשחוזרים הכול קופץ. הכיתוב 'המשחק ממתין' עולה על שורת ההוראה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d dn: לא לתבוע אצבע כשהבמאי ממתין (lookAway / OV.on); קליק כזה מחזיר את המצלמה כמו על #c.",
+      "retest_he": "גלגלת שתי שנתות החוצה, קליק על החותם ועל המסילה: אין אירוע במודל, המצלמה חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מערכת או גרירה נחשבים קליק",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:117 (המסילה מתחלפת בכל עזיבה, גם אחרי גרירה)" },
+        { "type": "measure", "ref": "edge.cases[cancel-mid-drag].delta.misses=1" },
+        { "type": "still", "ref": "phone/40-edge-release-mid-drag.jpg (10 אסימונים קפצו)" }
+      ],
+      "child_impact_he": "הודעה שקופצת או מחווה של המערכת באמצע גרירה מבצעת פעולה שהילד לא התכוון אליה ונותנת טעות.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel יבטל את האצבע בלי up; לכפתורי פינה לדרוש הקשה (מרחק קטן).",
+      "retest_he": "edge cancel-mid-drag: delta.misses=0 ואין שינוי מסילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אסימונים בערימה מרחפים וחודרים זה לזה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:57 (y=0.25..0.37 מעל השולחן; רצפת המגש 0.08)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:67" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הערימה נראית כמו חלקים מודבקים באוויר ולא כמו אבנים שמונחות במגש.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "להוריד את האסימונים לרצפת המגש ולהשתמש בפריסה בלי חפיפה (רשת עם סטייה).",
+      "retest_he": "צילום קרוב של המגש: כל אסימון נוגע ברצפה או באסימון שמתחתיו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס: משולשים מעל התקציב בטלפון, דליפת גאומטריות בזמן המשחקון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load: triangles 847396→877682, calls 143–155, geometries 219→313; pixelRatio ירד 2→1.5 בסוף" },
+        { "type": "measure", "ref": "profiles.pc.load: triangles 1686278→1746800, calls 271–294" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:221,229,234,238 (סימנים ואסימונים מוסרים בלי dispose; גליל חדש בכל syncAll)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:256 (traverse ו-JSON.stringify לכל אסימון בכל פריים)" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום ככל שמחתימים יותר קבוצות. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h139/act3d.js:55,183",
+      "fix_he": "גאומטריית סימן אחת משותפת; dispose למה שמוסר; לעדכן חומר רק כשהמסילה מתחלפת.",
+      "retest_he": "load ב-end: geometries קרוב לערך ב-ready; משולשים בטלפון מתחת ל-500 אלף או אישור במכשיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הלולאה עובדת מקצה לקצה בלי שגיאות: 8 קבוצות, 'מדויק!' על כל קבוצה מושלמת, מסך מושלם בסוף, משיכה לאחור, והעגלות שהוחתמו עומדות בחצר (Math.max, בלי כפל).",
+    "worst": "הגבעה בולעת את הצד הימני של הלוחות: בשורת העגלות הילד ממלא גומות שהוא לא רואה. ובנוסף: בטלפון אין צביטה ובמחשב אין מבט בכפתור ימני.",
+    "prototype": "פקדי פינה של טלפון על מסך מחשב, מכבש שאי אפשר להיכשל בו, ערימת קופסאות מרחפת, ושולחן העולם קבור בקרקע אחרי הסוף.",
+    "needs_live": [
+      "רענון באמצע המשחקון: מה נשמר (הבדיקה האוטומטית נקטעה)",
+      "שלושה מארבעת ניסיונות הניצול נקטעו: לחזור עליהם",
+      "תחושת המשקל בנחיתת האסימונים ובמשיכת המכבש",
+      "קצב פריימים בטלפון אמיתי (847–878 אלף משולשים)",
+      "שינוי גודל חלון במחשב באמצע המשחקון",
+      "האם ילד רוצה לשחק שוב אחרי שתי קבוצות זהות"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון נגמר בלי שגיאות ובלי ניקוד כפול, והגלגלת מוציאה ומחזירה בלי לאבד מצב. אבל הגבעה חותכת את השולחן ומסתירה את הגומות של השורות התחתונות. בטלפון אין צביטה, במחשב אין מבט בכפתור ימני ואין מקלדת, והתפריט מכוסה. המכבש לא יכול להיכשל, ובזמן 'המשחק ממתין' הפקדים עדיין עובדים."
+}

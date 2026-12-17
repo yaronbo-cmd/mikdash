@@ -1,0 +1,291 @@
+{
+  "row": "s0:kamut1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h140/m-kamut.js:83 (הגריפה לוקחת לבד בדיוק את האסימונים שחסרים, עד 10) | code:src/game/h140/act-kamut.js:109 (המכבש: רק 'עד הסוף', בלי כוח או מיקום) | code:src/game/h140/m-kamut.js:44-45 (ההחלטה היחידה: מסילה = סוג השורה, והסמל מצויר גם על הצללית וגם על הכפתור)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/02-ready.jpg (שורת הוראה של 9 מילים, 'המוט' ו'צללית' בלי המחשה של מה ממלאים) | guess" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h140/m-kamut.js:113 (40 לכל קבוצה בלי טעות; אין דרגת דיוק) | code:src/game/h140/act-kamut.js:116 (שחרור באמצע לא קורא ל-M.release, כך שתנאי 'משיכה אחת' לעולם לא נשבר) | measure:profiles.pc.play.scriptLog end pts=320 max=320, 8 מתוך 8 קבוצות 'מדויק!'" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "measure:edge.reentry (אותו האש נטען שוב והמשחקון נפתח ושוחק שוב) | still:phone/37-reentry-replay.jpg" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h140/m-kamut.js:34,38,50 (רמה 1: 8 קבוצות; רמה 3: 13 קבוצות, מהן 10 זהות בשורת בעלי המלאכה) | measure:profiles.pc.play.ms=80667 (כ-32 פעולות זהות: מסילה, גריפה, מכבש, חותם)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstFeedback.dWallMs=69 (מסילה), inputs[0].firstFeedback.dWallMs=255 (בחירת שורה); בלי כרטיס מסך, לא מכריע" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h140/act-kamut.js:86-107 (אין נעילה בזמן מעוף האסימונים) | code:src/game/h139/act3d.js:102 (900ms רק בסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h140/act-kamut.js:217-220 ('עשר!', צליל, רטט, ניצוצות) | code:src/game/h139/act3d.js:80 (+40 ו'מדויק!') | still:pc/11-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 (בקוד כן) אבל code:src/game/h140/m-kamut.js:113 (זהב = 'לא טעית'; כל ריצה נקייה נותנת 8 'מדויק!' זהים) | measure:profiles.pc.play.events (8 פעמים 'quick מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/14-end.jpg | measure:profiles.pc.play.events 'perfect screen' רק בסוף" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/18-burst-hit-3.jpg (כדורי אור על הקבוצה 300ms אחרי) | code:src/game/h140/act-kamut.js:218 ('עשר!' 1.2 שניות מעל השורה העליונה) | still:phone/07-play-swept.jpg, still:phone/09-hit.jpg (בטלפון שורת ההוראה יושבת על השורה הפעילה)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:47-53 (אסימונים = BoxGeometry / Cone+Sphere / גליל משושה) | code:src/game/h140/act-kamut.js:65-80 (שולחן, לוחות שעווה, לוח המכבש, המוט: קופסאות בצבע אחיד) | still:pc/02-ready.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/02-ready.jpg (עץ ושעווה הם משטחי צבע בלי מרקם; השעווה צהובה כמו הצלליות) | code:src/game/h140/act-kamut.js:63" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/11-hit.jpg (לוח המכבש = קופסה כהה מרחפת בלי מסגרת ובלי בורג) | code:src/game/h140/act-kamut.js:76 | code:src/game/h140/act-kamut.js:74 (הצלליות: ריבועים צהובים שקופים) | code:src/game/h140/m-kamut.js:29-30 (🛒 עגלת קניות לעגלה, 👘 קימונו לבגד כהונה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/18-L3-ready.jpg (אנשים = כתמים כתומים, כהן = כתם לבן; לא מזוהים) | still:phone/07-play-swept.jpg (אבן ארוכה וקצרה כמעט זהות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:82 (X.kohen(false)) ואין דמות אחרת ליד השולחן | still:pc/13-play-mid.jpg" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h140/m-kamut.js:78,98 (שתי אמות, סימן אדמדם וגירוד) | still:phone/15-L2-ready.jpg" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h140/m-kamut.js:92,98,127 (אסימוני מאה, הוצאת כהן מספירה כפולה, מפסלת ומסור) | still:phone/19-L3-play-mid.jpg" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:163 (ברמה 2 התשובה כתובה על כל שורה: 'נלקח/מוחזר' עם חץ שמתאים לחץ שעל כפתור האמה, :161) | code:src/game/h140/m-kamut.js:78 (האמה לא מתאפסת בין קבוצות) | code:src/game/h140/act-kamut.js:178-181 (אותה יד־רמז בכל רמה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "measure:levels[0].play.ended=false, levels[1].play.ended=false (הרובוט לא סיים את רמות 2 ו-3)" },
+        { "test_he": "הרמות נבדלות במראה", "result": "pass", "evidence": "still:phone/15-L2-ready.jpg | still:phone/18-L3-ready.jpg" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:36-38 ('tick' לאבן קצרה, 'ting' לכהן) | code:src/game/audio.js:472 (שם שלא קיים בערכה = שקט); אין tick או ting ב-KIT | code:src/game/h140/act-kamut.js:117,219 ('stone' גם ללחיצת מסילה, גם לנחיתה וגם לחותם)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 ('good') | code:src/game/h140/act-kamut.js:210 ('tier' בדחיסה)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:890 ('perfect' עולה עם הרצף)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:91 ('crack') | code:src/game/h140/act-kamut.js:210 ('crack' לסימן אדמדם)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h140/act-kamut.js:219 ('fanfare' למאה/אלף) | measure:profiles.pc.play.events 'perfect screen'" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:146,203 (עד 10 צלילי נחיתה ו-10 רטטים בתוך כ-0.6 שניות) | code:src/game/h140/act-kamut.js:219 + src/game/h139/act3d.js:80 (בחותם: stone + good + perfect באותו רגע); העוצמה דורשת בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h140/plan0.js:93 (3 ריצות של 3 כוכבים מעלות רמה) | code:src/game/h140/m-kamut.js:34-37 (גיליונות שונים לכל אזור)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h140/pack0.js:101 (הערימות נשמרות) | code:src/game/h140/plan0.js:105-110 (טעות בכתב הכמויות יוצרת חוב בשלב 01) | still:pc/15-after-end.jpg" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h140/plan0.js:26 (שומר רק את הטוב ביותר, אין שיא שמוצג) | code:src/game/h140/m-kamut.js:113 (ריצה נקייה תמיד 320/320; אין מה לשפר אחרי הפעם הראשונה)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h140/plan0.js:93 (כדי לעלות רמה צריך 3 ריצות מושלמות של אותה רמה 1, כ-3 דקות של אותה התאמת סמלים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין מיומנות בליבה: הגריפה ממיינת לבד, המכבש הוא 'עד הסוף', וההחלטה היחידה היא התאמת סמל",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:83 (הגריפה לוקחת בדיוק את מה שעובר במסילה, עד שהקבוצה מלאה)" },
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:44-45 + src/game/h140/act-kamut.js:74,159 (אותו סמל על הצללית ועל כפתור המסילה)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:116 (M.release לא נקרא לעולם, ולכן 'משיכה אחת' לא נמדדת)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: pts=320 max=320; profiles.phone.play.events: 8 מתוך 8 'מדויק!'" }
+      ],
+      "child_impact_he": "הילד לוחץ על הכפתור עם אותו ציור כמו השורה, גורר פעם אחת, מושך ידית ולוחץ חותם. הוא לא סופר, לא בוחר אסימון ולא מכוון. כל ריצה בלי טעות שווה בדיוק אותו ניקוד, ואין במה להשתפר. זו הקשה סתמית שמתקדמת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להעביר את הספירה לידיים: הגריפה מביאה כמות לפי אורך ומהירות התנועה, והילד צריך לעצור בדיוק על 10 (יותר מדי = אסימון עודף שנדחס וסימן אדמדם). או: האסימונים לא ממוינים מראש והילד גורר כל אחד לבור המתאים, כמו בפאזל. ניקוד לפי דיוק ולא רק לפי 'בלי טעות'.",
+      "retest_he": "ריצה נקייה של רובוט שגורף בלי לכוון מקבלת פחות מהמקסימום; שתי ריצות של שחקן אנושי נותנות ניקוד שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חזרתיות: אותו מחזור של 4 פעולות 8 פעמים ברמה 1 ו-13 פעמים ברמה 3",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:34,38,50 (רמה 1: 3+2+1+2 קבוצות; רמה 3: שורת בעלי המלאכה 10 קבוצות זהות)" },
+        { "type": "measure", "ref": "profiles.pc.play.ms=80667, profiles.phone.play.ms=69557" }
+      ],
+      "child_impact_he": "אחרי הקבוצה השנייה אין שום דבר חדש: מסילה, גריפה, ידית, חותם, שוב ושוב. ברמה 3 עשר קבוצות של אנשים ברצף. ילד בן 10 יתחיל ללחוץ בלי להסתכל.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "פחות קבוצות ויותר החלטות בכל קבוצה; לאחד את המכבש והחותם לתנועה אחת בעולם; לגוון בין השורות (שורה עם אסימון מטעה, שורה עם כמות לא עגולה).",
+      "retest_he": "ספירת פעולות לגיליון: לא יותר מ-15, ובכל קבוצה לפחות החלטה אחת שאפשר לטעות בה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "נכסי placeholder: כל מה שהידיים נוגעות בו הוא קופסה או חרוט בצבע אחיד, והמכבש מרחף",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:47-53 (אסימונים: BoxGeometry, Cone+Sphere, גליל משושה)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:65-80 (שולחן, לוחות, לוח מכבש, מוט: A.box בצבע אחיד)" },
+        { "type": "still", "ref": "pc/11-hit.jpg (לוח המכבש = קופסה כהה באוויר מעל הלוח, בלי מסגרת)" },
+        { "type": "still", "ref": "phone/19-L3-play-mid.jpg (אנשים וכהנים = כתמים קטנים)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:82 (הכוהן מוסתר ואין אף דמות שעובדת ליד השולחן)" }
+      ],
+      "child_impact_he": "זה נראה כמו לוח משחק מקרטון ולא כמו שולחן של סופר במקדש. אין שעווה שנראית כמו שעווה, אין מכבש שאפשר להבין איך עובד, ואין אף אדם שעובד ליד השולחן.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54-55 (A.box / A.cyl הם הבונים היחידים בשלד המשותף)",
+      "fix_he": "מודלים אמיתיים: לוחות שעווה במסגרת עץ עם מרקם, מכבש עם קורה ובורג או משקולת, חותם אמיתי, אסימוני חרס עם סימנים חרוטים. סופר או כהן שידיו עובדות על השולחן (כלל 62). להחליף את הצלליות הצהובות בחריטה בשעווה.",
+      "retest_he": "צילום 800×360: כל סוג אסימון מזוהה בלי התווית; המכבש עומד על השולחן; אין BoxGeometry בלי מרקם על חפץ שנוגעים בו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אייקונים לא מתאימים: עגלת קניות לעגלה, קימונו לבגד כהונה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:29-30 (🛒, 👘, 👷)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:20" },
+        { "type": "still", "ref": "phone/18-L3-ready.jpg" }
+      ],
+      "child_impact_he": "ילד רואה עגלת סופרמרקט וקימונו יפני בתוך עבודת בית המקדש. זה שובר את העולם ונראה כמו עבודה זמנית.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "סמלים מצוירים בסגנון המשחק: עגלת עץ עם שני גלגלים, כתונת לבנה, פטיש של חרש.",
+      "retest_he": "צילום רמה 3 בטלפון: אין אימוג'י מודרני בכפתורי המסילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותה חגיגה לכל קבוצה: 'מדויק!' ו'עשר!' ו-40, שמונה פעמים",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.events: 8 פעמים 'quick מדויק!' עם grade=perfect" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:217 ('מאה!' לא יכול לקרות ברמה 1, השורה הגדולה 30)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "ה'מדויק!' לא אומר כלום, כי לא היה צריך לדייק. אחרי שלוש פעמים זה רעש.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80 (כל ציון זהב מפעיל quick, גם כשזהב פירושו רק 'בלי טעות')",
+      "fix_he": "'מדויק!' רק כשיש מדד דיוק אמיתי; חגיגה גדלה בסוף סעיף (שורה מלאה) ובסוף לוח; צליל ש'נועל' סעיף שונה מצליל של קבוצה.",
+      "retest_he": "רצף הפריימים: קבוצה רגילה, סעיף שלם וגיליון שלם נראים ונשמעים שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון השורה הפעילה והחגיגה שלה מתחת לשורת ההוראה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-swept.jpg (עשרת האסימונים של השורה הראשונה מוסתרים חלקית מתחת לשורת ההוראה)" },
+        { "type": "still", "ref": "phone/09-hit.jpg ('עשר!' מתחת לשורת ההוראה, '+40' על פס המטרה)" },
+        { "type": "still", "ref": "pc/18-burst-hit-3.jpg (כדורי אור על הקבוצה)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:84 (המצלמה לא מתחשבת בגובה ה-HUD)" }
+      ],
+      "child_impact_he": "בטלפון הילד לא רואה את האסימונים נוחתים בשורה הראשונה ולא את הסימן שהוטבע. התגמול קורה מאחורי הטקסט.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:571 (מיקום שורת ההוראה) ; src/game/h139/act3d.js (cam של כל act)",
+      "fix_he": "להוריד את המצלמה כך שהשורה העליונה מתחת ל-HUD, או להזיז את שורת ההוראה כשהיא על אזור עבודה; את 'עשר!' לשים ליד הסימן ולא במרכז המסך.",
+      "retest_he": "צילום 800×360 אחרי גריפה בשורה 1: כל 10 הבורות גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני צלילי נחיתה חסרים: אבן קצרה וכהן־אומן נוחתים בשקט",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:36-38 (snd: 'tick', 'ting')" },
+        { "type": "code", "ref": "src/game/audio.js:472 (const f = KIT[name]; if (!f) return;) ואין tick או ting בערכה" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:73 (גם הגרמושקה משתמשת ב-tick/ting)" }
+      ],
+      "child_impact_he": "שתי הקבוצות של האבנים הקצרות ברמה 1 נוחתות בלי קול, אחרי שהארוכות נשמעו. נראה כאילו משהו נשבר.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:472",
+      "fix_he": "להוסיף tick ו-ting לערכה, או למפות שם חסר לצליל ברירת מחדל ולרשום אזהרה; בדיקה אוטומטית שכל שם שנקרא קיים ב-KIT.",
+      "retest_he": "grep לכל X.play/A.snd בשלב 0 מול KIT.has: אפס חסרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצטברות צלילים ורטט: עד 10 נחיתות בתוך 0.6 שניות, ושלושה צלילים בחותם",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:146,203 (כל אסימון: צליל + רטט, הפרש 60ms)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:219 + src/game/h139/act3d.js:80 + src/game/h109/director.js:890 (stone + good + perfect)" }
+      ],
+      "child_impact_he": "כנראה רעש של טרטור ולא 'קליק' ברור של נחיתה. דורש שמיעה במכשיר.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל נחיתה אחד שמתחזק עם מספר האסימונים, או הגבלת קצב כמו m3land; בחותם צליל אחד מוביל.",
+      "retest_he": "האזנה במכשיר אמיתי לגריפה ולחותם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העזרה לא יורדת: ברמה 2 התשובה כתובה על כל שורה",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:161,163 (תווית '⬅ נלקח' מעל השורה וכפתור '⬅ אמה קטנה' עם אותו חץ)" },
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:78 (האמה נשארת בין קבוצות)" },
+        { "type": "still", "ref": "phone/15-L2-ready.jpg" }
+      ],
+      "child_impact_he": "הכלל של 'נוטלין בקטנה ומחזירין בגדולה' הופך להתאמת חצים. הילד לא צריך להבין כלום כדי להצליח.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 2 להראות רק את כיוון התנועה בעולם (אבן נכנסת או יוצאת) בלי חץ על הכפתור; לאפס את האמה בכל קבוצה; ברמה 3 בלי יד־רמז.",
+      "retest_he": "רובוט שבוחר אמה לפי החץ בלבד בלי לקרוא את הכיוון נכשל לפחות פעם אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עליית רמה דורשת 3 ריצות מושלמות של אותה רמה 1",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/plan0.js:93" },
+        { "type": "measure", "ref": "profiles.phone.play.ms=69557 לריצה" }
+      ],
+      "child_impact_he": "כדי להגיע לכלל החדש של שתי האמות הילד צריך לחזור שלוש פעמים על אותה התאמת סמלים שאין בה מה לשפר.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h140/plan0.js:93 (אותו כלל לארבעת המסמכים)",
+      "fix_he": "רמה עולה אחרי ריצה מושלמת אחת כשאין מדד דיוק, או לתת ברמה 1 מדד שבו אפשר להשתפר בין ריצות.",
+      "retest_he": "מספר הדקות עד רמה 2 בשחקן נקי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפעולות העיקריות הן כפתורים וידית בפינות המסך, לא חפצים בעולם",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:90-95,159-168 (מסילה, אמה, ידית מכבש וחותם מצוירים כ-2D בפינות)" },
+        { "type": "still", "ref": "phone/07-play-swept.jpg" }
+      ],
+      "child_impact_he": "שלוש מתוך ארבע הפעולות הן לחיצה על כפתור צד. המכבש בעולם זז, אבל הילד מושך פס בצד המסך. זה מרגיש כמו טופס, לא כמו עבודה בידיים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:70-71 (A.left / A.right: פינות שליטה בשלד המשותף)",
+      "fix_he": "למשוך את ידית המכבש עצמה בעולם, להקיש על החותם שעל השולחן, להזיז את שער המסילה בגרירה עליו (כלל 20).",
+      "retest_he": "בצילום הטלפון אין כפתור צד לפעולה מרכזית.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון התוכני חזק ובנוי לגדול: ספירה בעשרות, מאות ואלפים, שתי האמות, ומניעת ספירה כפולה של כהנים־אומנים. הטעויות משאירות חוב בשלב 01 והערימות נשארות בעולם (pack0.js:101, plan0.js:105).",
+    "worst": "אין מיומנות. הגריפה ממיינת וסופרת לבד, המכבש הוא 'עד הסוף', וההחלטה היחידה היא ללחוץ על כפתור עם אותו ציור כמו השורה. כל ריצה נקייה מקבלת 320/320.",
+    "prototype": "כל החפצים הם קופסאות וחרוטים בצבע אחיד, המכבש מרחף, הצלליות ריבועים צהובים, האייקונים אימוג'י מודרניים (עגלת קניות, קימונו), ואין אף דמות ליד השולחן.",
+    "needs_live": [
+      "האם ילד רוצה לשחק שוב אחרי הגיליון הראשון",
+      "האם צלילי הנחיתה מצטברים לרעש",
+      "תחושת משיכת הידית בטלפון",
+      "רמות 2 ו-3 עד הסוף: הרובוט לא סיים אותן (levels[*].play.ended=false)",
+      "רגע טעות אמיתי: הרובוט תיקן את המסילה לפני הגריפה, אז אין צילום של אסימון שקופץ או של גירוד"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "רמה 2 משתמשת ב'נוטלין בקטנה ומחזירין בגדולה' (כלים יז, ט) כך ששורה 'נכנסת' נמדדת באמה הקטנה ושורה 'יוצאת' בגדולה. במשנה הכלל הוא על האומנים שקיבלו עבודה מההקדש. צריך לבדוק שהמיפוי לכתב כמויות של אבנים ועגלות נכון, או לסמן אותו 'המחשה'.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו. מה שאין לו מקור מסומן המחשה או טיוטה.' ; משנה כלים יז, ט ; src/game/h140/m-kamut.js:14-16",
+      "verified": false
+    },
+    {
+      "claim_he": "בגד כהונה מוצג כאימוג'י קימונו (👘). זה לא מקור, אבל זה מציג בגדי כהונה בצורה לא נכונה.",
+      "rule_or_source": "כלל 37 ; src/game/h140/m-kamut.js:30",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "כתב הכמויות הוא רעיון תוכני טוב שהפך לטקס של ארבע לחיצות בלי מיומנות. הגריפה ממיינת וסופרת לבד, הניקוד תמיד מקסימלי כשלא לוחצים על כפתור לא נכון, והחגיגה זהה בכל קבוצה. המראה הוא אבטיפוס של קופסאות בצבע אחיד, עם אימוג'י מודרניים ובלי דמויות. לא מאושר."
+}

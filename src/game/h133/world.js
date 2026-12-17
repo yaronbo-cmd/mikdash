@@ -118,7 +118,7 @@ function sync(X, M) {
   if (head) smallRamps(X, Mt, D);
   for (const s of flawsOf(st, 'nima.scratch')) scratchAt(X, Mt, D, s.where || 'a');
   // ── the heaps by the kevesh's foot: the stones checked fit (stock), the shards
-  SH10.k69stock = k69Shown('s10.stock', M);   // ── b171 ── (rule 69: the heap stands only while its acts run; floorAt reads this, never the list per frame) ── /b171 ──
+  SH10.k69stock = k69Shown('s10.stock', M);   // ── b171 ── (rule 69, condition B since run 5: the heap stands until the kevesh is built, and while its acts run; floorAt reads this, never the list per frame) ── /b171 ──
   if (stock && !own.stock && SH10.k69stock) stockHeap(X, Mt, D, st);
   const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked) shardsHeap(X, Mt, D, cracked);
   // ── the climb's things: the salt basket by the foot (until the climb), the wood on the fire's place after it

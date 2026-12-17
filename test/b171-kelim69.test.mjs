@@ -115,3 +115,19 @@ test('question 6: the per-level souvenirs of stages 9 and 10 are condition A, ea
   }
   reset();
 });
+
+test('run 5: the stage-10 stock heap is condition B: stands until the kevesh is built (M.built), and while nail/kevesh run', () => {
+  reset();
+  const it = KELIM['s10.stock']; assert.equal(it.cond, 'B'); assert.deepEqual(it.kinds, ['nail', 'kevesh']);
+  const M = (done) => ({ built: (k) => done.includes(k) });
+  assert.equal(shown('s10.stock', M([])), true, 'before the choosing: holds (its world file draws it only once nail is built)');
+  assert.equal(shown('s10.stock', M(['nail'])), true, 'between the choosing and the kevesh: stands');
+  assert.equal(shown('s10.stock', M(['nail', 'malben'])), true, 'the upper body built, the kevesh not yet: stands');
+  assert.equal(shown('s10.stock', M(['nail', 'malben', 'kevesh'])), false, 'the kevesh built: released');
+  assert.equal(shown('s10.stock', {}), true, 'a model without built(): as before the kevesh (holds)');
+  actOn('h133', 'kevesh'); assert.equal(shown('s10.stock', M(['nail', 'kevesh'])), true, 'a return visit to the kevesh raises it'); actOff('h133');
+  actOn('h133', 'nail'); assert.equal(shown('s10.stock', M(['nail', 'kevesh'])), true, 'a return visit to the choosing raises it'); actOff('h133');
+  actOn('h133', 'nima'); assert.equal(shown('s10.stock', M(['nail', 'kevesh'])), false, 'another act: no'); actOff('h133');
+  K69.on = false; assert.equal(shown('s10.stock', M(['nail', 'kevesh'])), true, '?k69=0: build 168'); K69.on = true;
+  reset();
+});

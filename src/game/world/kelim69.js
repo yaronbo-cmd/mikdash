@@ -43,7 +43,11 @@ export const KELIM = {
   's10.keep.kevesh': { stage: 10, pack: 'h133', kinds: ['kevesh'], cond: 'A', book: ['s10', 'keep:w3'], label: 'הגלילים לפי רמות (עבודה 3)' },
   's10.keep.nima': { stage: 10, pack: 'h133', kinds: ['nima'], cond: 'A', book: ['s10', 'keep:w4'], label: 'היתדות עם הנוצה לפי רמות (עבודה 4)' },
   // stage 10 · the altar: the heap of the fit stones by the kevesh's foot (h133/world.js stockHeap; its floor in floorAt)
-  's10.stock': { stage: 10, pack: 'h133', kinds: ['nail', 'kevesh'], cond: 'A', book: ['s10', 'stock'], label: 'ערימת האבנים ליד רגל הכבש' },
+  // ── b171 run 5: condition B (the reviewers: it vanished between the choosing and the kevesh). It holds the fit stones the kevesh is
+  //    built of: it stands from the choosing (build 168: h133/world.js draws it once nail is built) until the kevesh is built — the same
+  //    save fact h133 reads for "kevesh done" (M.built('kevesh'), st.done / st.crews); its own acts (nail, kevesh) raise it too ──
+  's10.stock': { stage: 10, pack: 'h133', kinds: ['nail', 'kevesh'], cond: 'B', book: ['s10', 'stock'], label: 'ערימת האבנים ליד רגל הכבש',
+    holds: (M) => !(M && typeof M.built === 'function' && M.built('kevesh')) },
   // stage 11 · the horns: the goldsmith's corner in the women's court (h134/world.js workshop): bench and awning, the test stand, the
   // basin, the spare cups' shelf. The shelf of the REJECTED cups (rule 55, each kept) is NOT here: an open question to the owner.
   's11.tzoref': { stage: 11, pack: 'h134', kinds: ['chotem'], cond: 'A', book: ['s11', 'tzoref'], label: 'פינת הצורף: השולחן, הסוכך, המעמד, האגן, מדף הרזרבה' },

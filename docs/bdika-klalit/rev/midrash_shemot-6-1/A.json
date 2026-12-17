@@ -1,0 +1,220 @@
+{
+  "row": "midrash:shemot-6-1",
+  "reviewer": "A",
+  "itemType": "quiz",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בחפץ עצמו (בכרטיס), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:64-66 (כל כרטיס הוא כפתור שנוגעים בו ישירות)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls ms-c=186-379x50 עובר; mg-x=40x40 flags small-target" },
+        { "test_he": "מרווח 8px בין יעדים, בלי חפיפה", "result": "fail", "evidence": "measure:profiles.phone.hud.tightGaps gap=7 בין כל הכרטיסים (common.js:66 gap:7px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js:69-73 (נגיעה-נגיעה, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.stateLost=false, zoomOut=false; still:phone/03-pinch-zoom-out.jpg ללא שינוי בלוח" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/kit.js:29 (אירוע click בלבד, אין מצב גרירה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/01-open.jpg (כרטיס השאלה הראשון מכסה את שורת ההוראה); measure:profiles.phone.dom.controls 'כמה ידיים מניחים בסמיכה?' box=[409,329,379,50] flags off-screen" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: כרטיסי התשובות במרכז המסך (x 205-391) רחוקים מהאגודלים בלרוחב; דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "still:phone/01-open.jpg 'חברו כל שאלה לתשובה שלה'" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:49-61 (אין יד ואין הדגמה; grep tutorial/hint בתיקיית midrash ריק)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:51 (רק טקסט 12px 'נגיעה בשאלה ואז בתשובה (או להפך)')" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "code:src/game/midrash/games/common.js:71-72 (כרטיס נבחר מורם ומסומן '✓ נבחר'); still:phone/10-play-mid.jpg" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה בהוראה", "result": "fail", "evidence": "still:phone/01-open.jpg 'לוח 1 מתוך 1', 'סיבוב קצר (5)', '(או להפך)'" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית (על הכרטיסים עצמם)", "result": "pass", "evidence": "still:phone/07-miss.jpg (שני הכרטיסים ורודים והודעה); code:src/game/midrash/games/shemot.js:88-90" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "still:phone/08-miss-2s.jpg (הוורוד נשאר על 'מלח' שהוא תשובה נכונה לשאלה אחרת); code:src/game/midrash/games/common.js:73 (.no לא מוסר)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:75 (אין נעילה אחרי טעות)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:1-3 ואין טיימר בקוד" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/midrash/index.js:216 (רק addPoints כשיש תשלום חיובי)" },
+        { "test_he": "הענישה הוגנת: טעות אחת = פריט אחד", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:87; still:phone/11-play-proof.jpg (שני פריטים ב'מה למדנו' אחרי טעות אחת, measure:profiles.phone.play.scriptLog שגיאה אחת)" },
+        { "test_he": "אין מצב תקוע; הודעת הטעות קריאה", "result": "fail", "evidence": "still:phone/07-miss.jpg (הכרטיס החמישי מכסה את הודעת הטעות: '...טיסים נשארים במקומם')" },
+        { "test_he": "רגע הכישלון מלמד", "result": "pass", "evidence": "still:phone/11-play-proof.jpg (מה למדנו עם הסבר ומקור)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg; code:src/game/midrash/games/common.js:45 direction:rtl" },
+        { "test_he": "טקסט הוראה 16px ומעלה בנייד, משני 12px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'לוח 1 מתוך 1 · נגיעה בשאלה ואז בתשובה' font=12 (הוראת המגע עצמה)" },
+        { "test_he": "אין טקסט חתוך או מוסתר", "result": "fail", "evidence": "still:phone/01-open.jpg (שורת ההוראה מתחת לכרטיס); still:phone/07-miss.jpg (הודעת הטעות חתוכה); still:phone640/01-open.jpg" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (חום כהה על קרם)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/midrash/games/common.js:50 (נקודות ההתקדמות ירוק/אדום בלבד); still:phone/07-miss.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/games/common.js:58 (רעידה 0.35 שנ' בלבד)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/01-open.jpg; still:phone/11-play-proof.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg (מזרק, סמיכה, כלי שרת, עולה, מלכתחילה: טקסט בלבד); code:src/game/midrash/games/shemot.js:56-57 (כרטיסי טקסט); spec docs/specs/beit-midrash-he.md:35 'איור ↔ שם'" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/midrash/games/common.js:31-38 (כרטיס ההוכחה בלי קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/07-miss.jpg 'לא זוג. נסו שוב'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון עמודת השאלות גולשת: מכסה את ההוראה, הכרטיס החמישי יוצא מהמסך ומכסה את הודעת הטעות",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "still", "ref": "phone640/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls 'כמה ידיים מניחים בסמיכה?' box=[409,329,379,50] flags=off-screen; mg-q box=[12,64,776,55] חופף לכרטיס הראשון y=101" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:66 (.ms-col justify-content:center בלי גלילה) ו-common.js:45 overflow:hidden" }
+      ],
+      "child_impact_he": "הילד לא רואה את הוראת המגע, השאלה האחרונה חתוכה בתחתית, ואחרי טעות הוא לא יכול לקרוא את ההודעה כי כרטיס יושב עליה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:66",
+      "fix_he": "לוח של 5 שאלות בטלפון: כרטיסים נמוכים יותר (42-44px) או שתי עמודות שאלות, align-content:start, והודעת הטעות כשכבה צפה מעל הלוח.",
+      "retest_he": "צילום ב-800x360 וב-640x360 עם 5 זוגות ואחרי טעות: אין דגל off-screen, ההוראה וההודעה נקראות במלואן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות אחת נספרת כשתי טעויות: גם השאלה שהתשובה שייכת לה נפסלת",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:87" },
+        { "type": "still", "ref": "phone/11-play-proof.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog: WRONG אחד בלבד, ובכל זאת 2 נקודות אדומות ו-3 מתוך 5" }
+      ],
+      "child_impact_he": "הילד טעה פעם אחת, ואז ב'מה למדנו' הוא רואה ✗ על שאלה שהוא ענה עליה נכון ('מה נותנים על כל קרבן? ← מלח'). זה מרגיש לא הוגן ומבלבל ברגע הכישלון.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:87",
+      "fix_he": "טעות פוסלת רק את הפריט של הכרטיס שנבחר ראשון (או רק את השאלה), לא את בעל התשובה שלא נוסה.",
+      "retest_he": "טעות אחת ושאר הזוגות נכונים: נקודה אדומה אחת, 4 מתוך 5, שורה אחת ב'מה למדנו'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוורוד של הטעות נשאר על הכרטיסים לתמיד, גם על תשובה נכונה לשאלה אחרת",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-miss-2s.jpg" },
+        { "type": "still", "ref": "phone/10-play-mid.jpg" },
+        { "type": "still", "ref": "pc/12-miss.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:73 (.ms-c.no צובע רקע) + shemot.js:88 (המחלקה לא מוסרת)" }
+      ],
+      "child_impact_he": "הילד חושב ש'מלח' הוא תשובה פסולה ונמנע ממנה, אף שהיא התשובה הנכונה לשאלה אחרת. האיפיון אמר 'רועדים וחוזרים', לא 'נשארים אדומים'.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:73",
+      "fix_he": "להסיר את .no בסוף הרעידה (animationend), כך שהכרטיסים חוזרים לצבע רגיל.",
+      "retest_he": "שתי שניות אחרי טעות: הכרטיסים בצבע רגיל, ההודעה עדיין גלויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה ואין יד־רמז; הוראת המגע רק בשורה של 12px",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:51" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:51 (.mg-q small font-size:12px)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "בן 9 בעשר השניות הראשונות רואה עשרה כרטיסים ולא יודע אם לגרור או לגעת. ההוראה זעירה ובטלפון מוסתרת.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:51",
+      "fix_he": "בפעם הראשונה: יד שנוגעת בשאלה ואז בתשובה הנכונה של זוג לדוגמה, ונעלמת אחרי הזוג הראשון הנכון.",
+      "retest_he": "שמירה חדשה: בצילום הפתיחה רואים יד; אחרי זוג נכון היא לא חוזרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי תמונה: מזרק, סמיכה, כלי שרת, עולה – טקסט מול טקסט, בניגוד לאיפיון 'איור ↔ שם'",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:56-57" },
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md:35" }
+      ],
+      "child_impact_he": "ילד שלא יודע מה זה מזרק או סמיכה יכול רק לנחש לפי צירוף מילים. אין תמונה שתעזור לו לזכור.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/games/shemot.js:64",
+      "fix_he": "לכרטיס התשובה (כלי, פעולה) להוסיף איור קטן; ב'מה למדנו' להציג את האיור לצד ההסבר.",
+      "retest_he": "בצילום הלוח לכל כרטיס כלי או פעולה יש איור מזוהה ב-800x360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור היציאה 40x40, צמוד לנקודות, ויוצא מיד בלי אישור",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls mg-x box=[12,8,40,40] flags=small-target" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:18 ו-:49" }
+      ],
+      "child_impact_he": "נגיעה בטעות בפינה מוחקת את הסיבוב בלי שאלה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:49",
+      "fix_he": "48x48 לפחות ואישור קצר אם כבר נענו זוגות.",
+      "retest_he": "מדידה: mg-x 48px; נגיעה באמצע סיבוב שואלת לפני יציאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודות ההתקדמות נבדלות רק בצבע (ירוק/אדום) ובגודל 11px",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/common.js:50" },
+        { "type": "still", "ref": "phone/07-miss.jpg" }
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים לא יודע מה הצליח; הנקודות קטנות מדי לקריאה בטלפון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:50",
+      "fix_he": "להוסיף ✓ / ✗ בתוך הנקודות ולהגדיל ל-14px.",
+      "retest_he": "צילום בגווני אפור: אפשר להבחין בין נכון לשגוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפה טכנית בכותרת: 'סיבוב קצר (5)', 'לוח 1 מתוך 1', '(או להפך)'",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/index.js:204" }
+      ],
+      "child_impact_he": "מילים שלא אומרות לילד כלום תופסות את שורת הכותרת ואת שורת ההוראה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/index.js:204",
+      "fix_he": "להסתיר 'לוח 1 מתוך 1' כשיש לוח אחד ולוותר על 'סיבוב קצר'.",
+      "retest_he": "צילום הפתיחה בלי המונחים האלה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רגע הכישלון מלמד: 'מה למדנו' בסוף מראה כל טעות עם התשובה, ההסבר והמקור (phone/11-play-proof.jpg), בלי טיימר ובלי ניקוד שלילי.",
+    "worst": "בטלפון הלוח לא נכנס למסך: ההוראה והודעת הטעות מוסתרות, ובנוסף טעות אחת נרשמת כשתיים והכרטיסים נשארים אדומים, כך שהילד לא מבין מה בדיוק טעה.",
+    "prototype": "כרטיסי טקסט חומים על רקע קרם בלי איורים, בלי הדגמה ובלי קשר לעולם; במחשב ארבעה חמישיות מהמסך ריקות והכרטיסים צפים באמצע (pc/09-miss.jpg).",
+    "needs_live": [
+      "האם בן 9 מבין נגיעה-נגיעה בלי הדגמה בעשר השניות הראשונות",
+      "נוחות אגודל לכרטיסי התשובות במרכז המסך בטלפון לרוחב",
+      "האם צלילי 'lock' ו-'no' נבדלים ונשמעים, ותחושת הרטט 15/40ms",
+      "האם הילד רוצה סיבוב נוסף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חידון התאמה פשוט ונקי, עם לימוד טוב בסוף, אבל בטלפון הלוח גולש ומסתיר את ההוראה ואת הודעת הטעות. רגע הכישלון לא הוגן: טעות אחת נספרת פעמיים והוורוד נשאר על תשובה נכונה. אין הדגמה ואין איורים למונחים שבן 9 לא מכיר."
+}

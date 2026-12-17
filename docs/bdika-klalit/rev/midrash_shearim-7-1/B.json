@@ -1,0 +1,169 @@
+{
+  "row": "midrash:shearim-7-1",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על שער מסמן אותו, קליק על 'הגישו' בודק את השלשה", "result": "pass", "evidence": "still:pc/09-play-mid.jpg | still:pc/10-miss.jpg | measure:profiles.pc.eventLog.inputs[*].firstFeedback.dWallMs=2..9 (צליל ui לכל קליק)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "code:src/game/midrash/games/shearim.js:1-158 (מסך DOM בלי מצלמה; אין מה לקרב) | measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:338 (מונע תפריט רק בזמן act או הליכה; אין מניעה ב-src/game/midrash) | guess: בפתיחה מקישור העולם עדיין בסרט הפתיחה, אז קליק ימני על המסך פותח את תפריט הדפדפן" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js (אין keydown) | still:pc/06-after-keys.jpg (רווח הפעיל במקרה את השער שהיה בפוקוס) | measure:profiles.pc.controls.keys[escape].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[mz-gate].box=[..,166,627] (כפתור בגובה 627px לשתי מילים) | still:pc/02-ready.jpg | code:src/game/midrash/games/shearim.js:145-149 (אין :hover לשער)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors='phone640 skipped: row time budget' (נבדקו רק 1600×900 ו-800×360)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך חידון DOM מלא בלי מצלמה ובלי עולם גלוי; העולם מוקפא מתחתיו. אין זום, סיבוב או חפץ תלת־ממדי. הגלגלת והגרירה הימנית לא עושות כלום, וזה צפוי במסך כזה.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false | code:src/game/midrash/index.js:58 (layer() עוצר את לולאת העולם)" },
+        { "test_he": "החפץ הפעיל בגודל מזוהה, לא מוסתר", "result": "na", "evidence": "still:pc/02-ready.jpg (כרטיסים ושערים בלבד)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות, ריחוף, משקל", "result": "na", "evidence": "code:src/game/midrash/games/shearim.js (אין פיזיקה, רק כפתורים)" },
+        { "test_he": "בתוך סיבוב: ההגשה הראשונה קובעת, וניסיון כל הצירופים אחריה לא משלם", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:112-113 (first.set רק כש-tries===1) | still:pc/10-miss.jpg (הודעה 'הציון של השלשה כבר נקבע')" },
+        { "test_he": "ניחוש עיוור לא משתלם (נעילה רק כשכל השלוש נכונות)", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:112 (okAll = every)" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות: אין עקיפה ביציאה או ברענון", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:38 (S.left → resolve(null)) | code:src/game/midrash/index.js:205 (if (!out) return open(); שום דבר לא נרשם) | still:phone/15-edge-reload.jpg (אחרי רענון: סיבוב חדש, הנקודות האדומות נמחקו) | measure:edge.cases[reload-mid-play].progressKept=false" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/02-ready.jpg (קלף מלא, אין עולם) | code:src/game/midrash/index.js:56-58 (.m147 position:fixed inset:0 z-index:9000)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/midrash/games/shearim.js (חידון; לא בונה דבר בעולם)" },
+        { "test_he": "כלל 69: כלים, מנופים ופיגומים יורדים בסוף", "result": "na", "evidence": "code:src/game/midrash/games/shearim.js (אין כלים או פיגומים; מסך DOM)" },
+        { "test_he": "יציאה באמצע לא מוחקת (האיפיון: 'סיבוב שנקטע ממשיך מאותו פריט')", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:38 | code:src/game/midrash/index.js:205 | measure:edge.cases[reload-mid-play].progressKept=false | still:phone/15-edge-reload.jpg" },
+        { "test_he": "התוצאה נשמרת בסוף סיבוב", "result": "pass", "evidence": "code:src/game/midrash/index.js:213-215 (scoreRound ואז B.persist)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/midrash/model.js:83-84 (10 לפריט פעם אחת לפי it.paid) | code:src/game/midrash/model.js:96-97 (בונוס רק כהפרש)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] | measure:profiles.pc.pageErrors=[] | measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0 | still:phone/12-edge-rapid-taps.jpg | code:src/game/midrash/games/shearim.js:94,107 (busy חוסם הגשה כפולה)" },
+        { "test_he": "שחרור או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | still:phone/13-edge-release-mid-drag.jpg" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false | still:phone/15-edge-reload.jpg" },
+        { "test_he": "רענון וכניסה חוזרת לא מעניקים ניקוד שלא הורווח", "result": "fail", "evidence": "measure:edge.cases[reload-mid-play].progressKept=false (הכישלון הראשון נמחק, ונותן ניסיון ראשון חדש על אותן 6 שאלות) | code:src/game/midrash/index.js:205" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יציאה או רענון באמצע מוחקים ניסיון ראשון שנכשל: עוקפים את כלל 'ההגשה הראשונה קובעת'",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:38 (✕ → resolve(null))" },
+        { "type": "code", "ref": "src/game/midrash/index.js:205 (if (!out) return open(); בלי scoreRound ובלי persist)" },
+        { "type": "measure", "ref": "edge.cases[reload-mid-play].progressKept=false, restartedClean=false" },
+        { "type": "still", "ref": "phone/15-edge-reload.jpg (סיבוב חדש, הנקודות האדומות נעלמו)" },
+        { "type": "still", "ref": "pc/10-miss.jpg (המסך עצמו אומר 'הציון של השלשה כבר נקבע')" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר: הגשתי לא נכון? לוחצים ✕ ונכנסים שוב. כל המאגר ברמה הזו הוא 6 שאלות, אז אחרי סיבוב או שניים הוא כבר יודע את כל התשובות ומקבל 'מושלם', 40 נקודות בונוס ו'בקיא' בלי שהכישלון נספר. המשפט על המסך שהציון 'כבר נקבע' פשוט לא נכון.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/midrash/index.js:205",
+      "fix_he": "לרשום את ההגשה הראשונה של כל שלשה בשמירה ברגע ההגשה (כמו שהאיפיון דורש: 'שמירה בכל יציאה; סיבוב שנקטע ממשיך מאותו פריט'). ביציאה או רענון: לחזור לאותו סיבוב, או לרשום את מה שכבר הוגש כשגוי.",
+      "retest_he": "להגיש שלשה שגויה, ללחוץ ✕ או לרענן, להיכנס שוב: הנקודה נשארת אדומה, או שהסיבוב ממשיך מאותה שלשה; בסיכום הפריטים האלה שגויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זה נראה כמו אפליקציית טלפון מוגדלת: שערים בגובה 627 פיקסל לשתי מילים, בלי מצב ריחוף",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[mz-gate].box=[1416,207,166,627], font=16" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:145-149 (.mz-gate בלי :hover; .mz-gates flex:1 מותח לגובה)" }
+      ],
+      "child_impact_he": "על מסך גדול רואים תשעה עמודים בהירים וריקים כמעט עד הרצפה, וכתוב בהם רק 'כל אדם'. אין שום שינוי כשהעכבר עובר מעל שער, אז זה מרגיש כמו טופס ולא כמו משחק מחשב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:58 (.mg-main flex:1) | src/game/midrash/games/shearim.js:145",
+      "fix_he": "במחשב: להגביל את גובה השערים (למשל max-height כ-220px) ולמרכז את הלוח. להוסיף :hover (הרמה והארה) לשער, לספר ולכפתור ההגשה.",
+      "retest_he": "צילום ב-1600×900: השערים בגובה סביר, ומעבר עכבר משנה את מראה השער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שליטה במקלדת, וכפתור ימני לא חסום",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js (אין keydown; Esc לא סוגר את הספר או את שאלת האישור)" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg (רווח בחר במקרה את השער שנשאר בפוקוס מהגרירה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:338 (contextmenu נחסם רק ב-act או בהליכה)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ מקש רווח ופתאום שער מסומן בלי שהתכוון. Esc לא סוגר את חלון הספר. קליק ימני פותח את תפריט הדפדפן.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/kit.js:19 (btn: קליק בלבד)",
+      "fix_he": "להוסיף מקשים: 1-3 לבחירת שער בכרטיס המסומן, חיצים לעבור בין כרטיסים, Enter להגשה, Esc לסגירת הספר. ולחסום contextmenu על .m147.",
+      "retest_he": "שלשה שלמה במקלדת בלבד; Esc סוגר את הספר; קליק ימני לא פותח תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך נפרד שמכסה את העולם (לא תחנה בעולם)",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/midrash/index.js:56 (.m147{position:fixed;inset:0;z-index:9000}) ו-:58 (B.hold(true))" }
+      ],
+      "child_impact_he": "הילד יוצא מהר הבית למסך קלף חום. אין רגע שבו הוא רואה איפה זה בעולם או מה זה קשור למקדש שהוא בנה. זה נגד כלל 1 של בעל המשחק ('אין מסך נפרד').",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/midrash/index.js:58",
+      "fix_he": "החלטה של בעל המשחק: למקם את בית המדרש בלשכה בעולם (מעבר מצלמה אליה, והעולם מטושטש ברקע במקום קלף אטום), או לרשום במפורש שבית המדרש פטור מכלל 1.",
+      "retest_he": "פתיחה מ-#shearim-7-1: רואים קודם את המקום בעולם, והחידון נפתח עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: מספרי העולם מעל התקציב, אבל לא של החידון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=380, triangles=2841396; play-mid: calls=136, triangles=1683886" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=185, triangles=1103936" },
+        { "type": "code", "ref": "src/main.js:812,897 (paused: הלולאה לא מציירת כשהמסך פתוח) | src/game/midrash/index.js:58" }
+      ],
+      "child_impact_he": "בזמן החידון לא אמור להיות עומס, כי העולם מוקפא. המספרים שנמדדו הם פריים של העולם שהרובוט כפה. אם העולם לא באמת עוצר, הסוללה בטלפון נגמרת בלי סיבה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:895-898",
+      "fix_he": "אין צורך בתיקון בחידון. לוודא במכשיר שאין ציור מאחורי המסך (renderer.info.render.calls=0 בזמן שהוא פתוח).",
+      "retest_he": "במכשיר אמיתי: מונה הפריימים או ה-calls לא עולה כל עוד המסך פתוח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המנגנון חסין בתוך הסיבוב: נעילה רק כששלושתם נכונים, ההגשה הראשונה בלבד נספרת, ואי אפשר להגיש פעמיים (busy). אין שגיאות קונסול.",
+    "worst": "הכלל 'ההגשה הראשונה קובעת' נעקף בלחיצה אחת על ✕ או ברענון. המאגר הוא 6 שאלות קבועות, אז שחקן בן 13 יגיע ל'מושלם' ול'בקיא' בשינון ולא בידע.",
+    "prototype": "במחשב: שערים ענקיים וריקים, בלי ריחוף ובלי מקלדת. זה מסך טלפון שנמתח למחשב. הסיום (כרטיס 'מה למדנו' והסיכום) לא צולם.",
+    "needs_live": [
+      "סוף סיבוב: כרטיס 'מה למדנו', מסך הסיכום, 'סיבוב נוסף' (הרובוט לא הגיע אליהם בזמן)",
+      "האם העולם באמת לא מצויר מתחת לחידון במכשיר (סוללה ו-FPS)",
+      "קליק ימני על המסך בדפדפן אמיתי: האם נפתח תפריט",
+      "חלון מחשב קטן או לא ביחס 16:9 (נבדקו רק 1600×900 ו-800×360)",
+      "האם ילד ירצה לשחק שוב באותן 6 שאלות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השאלה 'מי אוכל את המעשר?' עם התשובה 'כל אדם' נכונה רק למעשר בהמה (זבחים ה, ח). ילד שמכיר את מעשר ראשון יבחר 'רק לויים', ש'רק לויים' מופיע בין התשובות. צריך לכתוב 'מעשר בהמה'.",
+      "rule_or_source": "משנה זבחים ה, ח: 'הבכור והמעשר והפסח… והמעשר לכל אדם' (שם מדובר במעשר בהמה); מעשר ראשון ללויים: במדבר יח, כא",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידון DOM מלא בלי עולם ובלי מצלמה. בתוך הסיבוב המנגנון חסין ויציב, ואין שגיאות. אבל ✕ או רענון מוחקים ניסיון ראשון שנכשל ועוקפים את כלל הציון, היציאה לא נשמרת כפי שהאיפיון דורש, ובמחשב המסך נראה כמו אפליקציה מוגדלת בלי ריחוף ובלי מקלדת. לא מאושר."
+}

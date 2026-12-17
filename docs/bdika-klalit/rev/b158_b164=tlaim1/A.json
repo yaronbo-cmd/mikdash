@@ -1,0 +1,251 @@
+{
+  "row": "b158:b164=tlaim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא כפתורי צד)", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:107 (האבוקה נגררת על הטלה עצמו); הכפתורים ✓/✗ מעוגנים מתחת לכל טלה, לא בצד המסך (still:phone/05-play-early.jpg)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px ובלי חפיפה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:116 (רדיוס 26 = קוטר 52, עובר בגודל); still:phone/05-play-early.jpg: ✗ של טלה 1 במרכז כ-(360,231) ו-✓ של טלה 2 כ-(395,264) בפיקסלי CSS, מרחק כ-48 בין מרכזים, העיגולים נוגעים/חופפים; אזור הפגיעה 34px (שורה 105) חופף ונבדק לפי הסדר, כך שטלה 1 גובר" },
+        { "test_he": "החפץ/הכלי עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:109 (tor = מיקום האצבע בכל תזוזה)" },
+        { "test_he": "HUD/חלונית לא מכסה את העבודה", "result": "fail", "evidence": "code:src/game/h158/kit158.js:64 (חלונית ההשוואה 230×112 נצמדת ל-y≥160; במסך 360 גובה היא תופסת 160–272, בדיוק גובה הטלאים בצילום phone/05-play-early.jpg, וטבעת המיקוד נצבעת לפניה ומוסתרת ממנה); אין צילום עם אבוקה פעילה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:139 (כל אצבע נתבעת בנפרד; אצבע שנייה הופכת לאבוקה או לסיבוב ומחליפה את tor); measure:profiles.phone.controls.zoomOutWorks=false; shared.md §2 (צביטה חסומה על שכבת act3d)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:110 (up מוחק את האבוקה); src/game/h139/act3d.js:139 (pointercancel → up)" },
+        { "test_he": "הכול בטווח האגודלים וגלוי", "result": "fail", "evidence": "still:phone/05-play-early.jpg ו-still:pc/08-play-wrong-step.jpg: טלה 1 מוסתר מאחורי הספסל (רואים רק ראש וגב), רגליו ופיו לא נראים; code:src/game/h158/m-lishkot.js:68 (בביקור 2 ו-4 לטלה 1 יש מום ברגל/בעין)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:102: ימין: אבוקה ועדשה, והשוו לטלה השכן. סמנו כל טלה: תמים או מום (12 מילים, שני משפטים); still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:115-119 (אין קריאה ל-A.hand במשחקון הזה, בניגוד לשאר משחקוני h158 כמו act-mincha.js:102); still:phone/05-play-early.jpg אין יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "אין הדגמה כלל; האבוקה והעדשה לא מצוירות עד שנוגעים (code:src/game/h158/act-lishkot.js:117)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg: מה שגלוי לילד הוא רק שישה כפתורי ✓/✗; לא ברור שצריך לגרור אצבע על אוזן/עין/פה/רגל. המונה סומנו 0 מתוך 3 והטבעת הצהובה על ✓ הראשון דוחפים להקשה ישירה בלי בדיקה" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:112 (רק טקסט באמצע המסך שדוהה תוך 1.4 שניות, act3d.js:177); still:pc/08-play-wrong-step.jpg: הטלה לא משתנה, אין סימון על האוזן/העין" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:112: ההודעה מגלה את התשובה (יש בו מום — אוזן פגומה / אין בו מום) אבל לא מראה איפה על הטלה ולא לאיזה טלה היא מתייחסת (מופיעה באמצע, still:pc/08-play-wrong-step.jpg)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:81 (סימון שגוי לא נועל; הכפתורים נשארים)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:72-87 (אין טיימר, אין הפחתה; wrongOnce לא נקבע אף פעם)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:83 (הסיום אחרי שלושה סימונים נכונים; טעות תמיד ניתנת לתיקון)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, בלי אותיות הפוכות", "result": "pass", "evidence": "still:phone/16-end-budget.jpg; code:src/game/h139/act3d.js:143 (direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (סרגל העליון: צוותים, מלכים, ספר מידות, היום, הפרויקט); measure:profiles.phone.hud.smallFonts=20. בתוך המשחקון עצמו 13–15px (act-lishkot.js:116,118; kit158.js:71)" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:118 (מונה 15px), :116 (תוצאת סימון 14px), kit158.js:71 (זה / השכן 13px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:pc/08-play-wrong-step.jpg ו-phone/16-end-budget.jpg: טקסט עם קו מתאר כהה קריא על הרצפה הבהירה (בגבול)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:116 (✓/✗ גם בסמל וגם במילה)" },
+        { "test_he": "אין טקסט חתוך או חפיפה", "result": "fail", "evidence": "still:phone640/02-ready.jpg: גררו כאן כדי ללכת נחתך מתחת לשורת המשימה; measure:profiles.phone.hud.tightOrOverlapping=15" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:pc/09-hit.jpg עד 17-burst-hit-8.jpg: הבזק זהב אחד שדועך, לא מהבהב" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טון ענייני, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "תמים, מום, אבוקה, עדשה, ממונה, דיר, ארבעה ימים קודם שחיטה — בלי המחשה לפני הנגיעה (code:src/game/h158/act-lishkot.js:92,102,112); המום מוצג כאימוג'י עם קו אדום בחלונית (kit158.js:69-70) ולא על גוף הטלה" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg (המילה שחיטה מוזכרת בלי תמונה; לא מפחיד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה ואין יד-רמז: הילד לא יודע שצריך לגרור אבוקה על הטלה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:115-119 (אין A.hand; האבוקה מצוירת רק אחרי נגיעה, :117)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 רואה שלושה טלאים ושישה כפתורים. הוא לוחץ ✓ או ✗ בניחוש. הוא לא מגלה שיש אבוקה ועדשה, ולכן לא עושה את הבדיקה שהיא כל המשחקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:176 (A.hand קיים ולא נקרא כאן)",
+      "fix_he": "יד-רמז שגוררת אבוקה מדומה מהאוזן לעין של הטלה הראשון, עם אלומה ועדשה פתוחה, עד הגרירה הראשונה. כפתורי ✓/✗ מופיעים רק אחרי שבדקו את הטלה.",
+      "retest_he": "צילום טלפון בשנייה 2 של המשחקון: רואים יד ואבוקה על הטלה. ילד שלא קרא מגיע לעדשה בניסיון הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה ארוכה (12 מילים), עם מונחים לא מוכרים ו-ימין דו-משמעי",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:102" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא קורא שני משפטים. ימין יכול להיות יד ימין, צד ימין או הטלה הימני; בפועל כל המסך חוץ מהרבע השמאלי הוא אבוקה. במחשב אין בכלל ימין.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:173 (A.hint מכווץ שורה ארוכה במקום לקצר)",
+      "fix_he": "שורה אחת: האירו את הטלה. בדקו כל אחד. ההסבר על השכן נראה בעדשה עצמה.",
+      "retest_he": "ספירת מילים בשורה עד 5 ברמות 1–3, בטלפון ובמחשב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות לא נראית בעולם, וההודעה מגלה את התשובה: אפשר לנחש בלי לבדוק",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:112 (wrongMark → טקסט באמצע המסך עם שם המום)" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:81-82 (wrongOnce לא נקבע אף פעם: סימון נכון אחרי טעות עדיין 40)" },
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg" }
+      ],
+      "child_impact_he": "ילד לוחץ ✓ על כל טלה; מי שטעה מקבל באמצע המסך יש בו מום — אוזן פגומה, לוחץ ✗ ומסיים. הוא לא רואה על הטלה איפה המום, לא יודע לאיזה טלה ההודעה שייכת, ולא לומד לבדוק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בטעות: הממונה מאיר את המקום על הטלה עצמו (טבעת אדומה על האוזן) ומבקש לבדוק שוב, בלי לומר את התשובה. סימון אחרי טעות שווה פחות (לקבוע wrongOnce).",
+      "retest_he": "ניסיון ניצול: לסמן ✓ לכולם בלי אבוקה. אסור לקבל 120 נקודות; הטעות מסומנת על הטלה בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ✓/✗ של טלה 1 וטלה 2 חופפים בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (✗ של טלה 1 ו-✓ של טלה 2 נוגעים, מרחק מרכזים כ-48px CSS)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:105,125 (רדיוס פגיעה 34, נבדק לפי סדר הטלאים)" }
+      ],
+      "child_impact_he": "אגודל שמכוון ל-✓ של הטלה האמצעי ונוחת קצת שמאלה מסמן ✗ לטלה האחורי, והילד מקבל טעות שלא עשה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "כפתור אחד לכל טלה במרחק קבוע במסך, או סימון בגרירת הטלה לדיר/הצידה; לפחות 8px בין יעדים ובחירת הקרוב ביותר ולא הראשון.",
+      "retest_he": "מדידת מרחקים בין יעדים בצילום 800×360 ו-640×360: אין חפיפה, מרווח 8px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חלונית העדשה בטלפון יושבת על הטלאים ומסתירה את המקום שבודקים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:63-65 (y0 לפחות 160, גובה 112: רצועת 160–272 מתוך 360; טבעת המיקוד נצבעת לפני החלונית)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (הטלאים בגובה 150–280 CSS)" }
+      ],
+      "child_impact_he": "כשהאגודל על אוזן הטלה, חלונית גדולה מכסה את הטלה ואת הטבעת שמראה מה נבדק. האצבע עצמה מכסה את השאר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h158/kit158.js:62 pairLens",
+      "fix_he": "בטלפון: חלונית קטנה בפינה הנגדית לאצבע, והטבעת על הטלה מעליה.",
+      "retest_he": "צילום טלפון עם אבוקה על כל טלה: הטבעת והמקום הנבדק גלויים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הטלה האחורי מוסתר מאחורי הספסל",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:68 (בביקורים אחרים לטלה הזה מום ברגל או בעין)" }
+      ],
+      "child_impact_he": "רואים רק ראש וגב. כשהמום ברגל, הילד צריך להאיר מקום שהוא לא רואה, והכפתורים שלו נראים כאילו שייכים לספסל.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את הטלאים לשטח פנוי או את המצלמה, כך שכל טלה שלם בפריים.",
+      "retest_he": "צילום טלפון ומחשב בכל ביקור (n=0..3): כל ארבע נקודות הבדיקה של כל טלה גלויות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 2 הסיבוב הוא רצועה בלתי נראית ברבע השמאלי של המסך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:106 (x < 25% = turn), :102 (שמאל: לסובב), אין ציור של ידית או חץ" },
+        { "type": "measure", "ref": "levels[0].skipped=row time budget (רמות 2–3 לא צולמו)" }
+      ],
+      "child_impact_he": "ילד לא יודע שגרירה בצד שמאל מסובבת את הטלה, ולא יודע איזה טלה מסתובב (הנוכחי, שנבחר בנגיעה קודמת). מום שרואים רק מצד אחד יישאר מוסתר.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "סיבוב בגרירה אופקית על הטלה עצמו, עם חץ מעגלי מתחת לטלה הנבחר.",
+      "retest_he": "צילום רמה 2 בטלפון: רואים איך מסובבים; ילד מגלה את המום הצדדי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הטלה שבודקים בנוי מכדורים, קופסאות וגלילים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:43-49 (SphereGeometry 9×7 לגוף, BoxGeometry לאוזניים, Cylinder 5 צלעות לרגליים; lambMesh({old:true}) ב-act-lishkot.js:100)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg" }
+      ],
+      "child_impact_he": "החפץ היחיד שהילד בודק נראה כמו צעצוע מקוביות. קשה להאמין שמחפשים בו פגם עדין.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:43 lambMesh (old:true גם ב-olah, shelamim, barkai)",
+      "fix_he": "הטלה של Meshy עם נקודות מום אמיתיות על המודל (אוזן חתוכה, עין עכורה, פרסה סדוקה).",
+      "retest_he": "צילום 800×360: הטלה מזוהה כטלה אמיתי והמום נראה על גופו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל עליון 10.5px וחפיפת תוויות בהליכה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5, flags small-font/overlap" },
+        { "type": "still", "ref": "phone640/02-ready.jpg (גררו כאן כדי ללכת נחתך תחת שורת המשימה)" }
+      ],
+      "child_impact_he": "ילד בטלפון לא קורא את שמות הכפתורים העליונים, וב-640 התווית שמלמדת ללכת מוסתרת בדיוק בשניות הראשונות.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-db, gm-top)",
+      "fix_he": "גופן 12px ומעלה בסרגל; להזיז את שורת המשימה מעל תווית ההליכה.",
+      "retest_he": "מדידת DOM ב-800×360 וב-640×360: אין small-font ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, והמום מוצג כאימוג'י ולא על הטלה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:102,112; src/game/h158/kit158.js:69-70" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה מום, תמים, אבוקה או עדשה. הוא רואה 👂 עם קו אדום ולא אוזן פגומה של טלה, ולכן לא לומד איך נראה מום.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה: הממונה מראה טלה תמים ליד טלה עם אוזן חתוכה, ומילה אחת על כל אחד (תמים = שלם). העדשה מגדילה את גוף הטלה עצמו.",
+      "retest_he": "צילום הפתיחה: כל מונח בשורה מופיע ליד תמונה שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השניות הראשונות: מסך הליכה בלי סימן ברור לאן ללכת",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk, act=null" },
+        { "type": "guess", "ref": "לא ראיתי חץ או סימן עבודה מעל הלשכה; ייתכן שכפתור 🐏 משמאל מוביל לשם" }
+      ],
+      "child_impact_he": "הילד רואה כהן, ארבעה כפתורים, וכפתור משחקים אדום. לא ברור שצריך ללכת ללשכה ולא ללחוץ על משחקים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "חץ בעולם אל דלת הלשכה ויד-רמז על כפתור 🐏 בפעם הראשונה.",
+      "retest_he": "צילום פתיחה בטלפון: סימן אחד ברור מוביל ללשכה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "האבוקה עוקבת אחרי האצבע וההשוואה לטלה השכן (זה / השכן) היא רעיון טוב לילד; כפתורי הסימון 52px ומעוגנים לטלה.",
+    "worst": "אין הדגמה: הילד רואה רק כפתורי ✓/✗, מנחש, וההודעה בטעות מגלה לו את התשובה. אפשר לסיים בלי לבדוק טלה אחד.",
+    "prototype": "טלאים מכדורים וקופסאות, מום כאימוג'י בחלונית, אין חושך ואלומה כמו באיפיון, רמות 2–3 לא צולמו.",
+    "needs_live": [
+      "האם ילד בן 9 מגלה את האבוקה בלי עזרה",
+      "האם האגודל מסתיר את נקודת הבדיקה ואם החלונית מכסה את הטלה בטלפון אמיתי",
+      "דיוק הקשה על הכפתורים החופפים באגודל אמיתי",
+      "גילוי הסיבוב ברמה 2 ברבע השמאלי",
+      "רמות 2 ו-3 (לא צולמו)",
+      "צליל ורטט בגילוי מום ובטעות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ארבעה ימים קודם שחיטה מיוחס בקוד למשנה ערכין ב, ה, והקוד עצמו מסמן [ב] (לא ודאי). לשון המשנה שם עוסקת בששה טלאים מבוקרין בלשכת הטלאים; ארבעה ימים מופיע בגמרא (מנחות מט) ולא בלשון המשנה.",
+      "rule_or_source": "klalim-he.md כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו; m-lishkot.js:10",
+      "verified": false
+    },
+    {
+      "claim_he": "שלושה טלאים בלשכה, בעוד המשנה מדברת על לא פחות משישה; אם זה המחשה, צריך לסמן כך.",
+      "rule_or_source": "ערכין ב, ה: אין פוחתין מששה טלאים המבוקרין בלשכת הטלאים; klalim-he.md כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "למשחקון יש רעיון טוב (אבוקה והשוואה לשכן), אבל ילד בטלפון רואה רק כפתורי ✓/✗, בלי הדגמה, ושורה של 12 מילים עם מונחים לא מוכרים. בטעות אין שום סימן על הטלה וההודעה מגלה את התשובה, כך שאפשר לסיים בניחוש. הטלאים פרימיטיביים, אחד מוסתר מאחורי ספסל, והכפתורים של שניים חופפים."
+}

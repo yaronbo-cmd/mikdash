@@ -949,6 +949,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     level: () => { const m = lvM || mission; return m ? M.levelOf(m) : 1; },   // ── h114 ── ── /h114 ──
     loss: (n, at, label, stones, res) => loss(n, at, label, stones, res),   // ── h113 ── (res: 'cedar' for a board or a leaf) ── /h113 ──   // ── h111 ── real damage costs points (the owner 8.11) ── /h111 ──
     save: () => save(),
+    saveAll: () => G(),   // ── b171 ── (read only: a world file asks another stage's existing save field — stage 4's Nikanor blueprint asks stage 6's doors; nothing written) ── /b171 ──
     acting: () => phase === 'act' && !!act,   // ── h129 ── (closing round: a film that runs on while an act has begun — a test's skip — gives the act its camera) ── /h129 ──
     get pack() { return PK; },
     quick: (at, text, mesh) => quick(at, text, mesh),   // ── h120 ── ── /h120 ──

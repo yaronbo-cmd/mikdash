@@ -131,3 +131,16 @@ test('run 5: the stage-10 stock heap is condition B: stands until the kevesh is 
   K69.on = false; assert.equal(shown('s10.stock', M(['nail', 'kevesh'])), true, '?k69=0: build 168'); K69.on = true;
   reset();
 });
+
+test('run 5: the Nikanor gold blueprint (stage 4) goes once stage 6 hangs the doors (G.h128 capstan); ?k69=0 as build 168', async () => {
+  const { nikHung, nikShown } = await import('../src/game/h144/world4.js');
+  const hung = { h128: { v: 1, done: ['sea1', 'sea2', 'sea3', 'capstan'], cap: { done: 1 } } };
+  const notYet = { h128: { v: 1, done: ['sea1'], cap: {} } };
+  assert.equal(nikHung(null), false); assert.equal(nikHung({}), false); assert.equal(nikHung(notYet), false);
+  assert.equal(nikHung(hung), true); assert.equal(nikHung({ h128: { done: [], cap: { done: 1 } } }), true, 'st.cap.done alone');
+  assert.equal(nikShown(false, notYet, true), false, 'before neila: never');
+  assert.equal(nikShown(true, notYet, true), true, 'after neila, doors not hung: the blueprint');
+  assert.equal(nikShown(true, null, true), true, 'no save to read: as build 168');
+  assert.equal(nikShown(true, hung, true), false, 'doors hung: no blueprint');
+  assert.equal(nikShown(true, hung, false), true, '?k69=0: build 168 (from neila on, forever)');
+});

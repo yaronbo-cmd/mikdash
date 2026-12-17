@@ -21,6 +21,7 @@ import * as DY from './daily/index.js';
 // ── u164 ── the "חיי המקדש" tab: two network-planning games (static, like gazit / chevel)
 import * as SR from './shearim/index.js';
 import * as SM from './shomrim/index.js';
+import * as DL from './dli/index.js';   // ── s173 ── the secret's bucket chain (sod spec §14)
 import * as M from './model.js';
 import * as B from './base.js';
 import { bniyaReport } from './bniya.js';
@@ -35,6 +36,7 @@ export const REG = { otzar: OTZAR, gazit: okMod(GZ.GAZIT), chevel: okMod(CV.CHEV
 const safeMod = (f) => { try { return okMod(f()); } catch (e) { return null; } };
 REG.daily = safeMod(() => DY.DAILY);
 REG.shearim = safeMod(() => SR.SHEARIM); REG.shomrim = safeMod(() => SM.SHOMRIM);   // ── u164 ──
+REG.dli = safeMod(() => DL.DLI);   // ── s173 ──
 REG.kela = null; REG.migdal = null;
 REG.shir = null; REG.regel = null; REG.shayara = null; REG.arba = null; REG.maalot = null; REG.sefer = null;   // ── u153 ── wave 4   // ── u148 ── wave 3 (spec gal-3 §1.2), the same dynamic import
 let SF = null;   // ── u153 ── the sefer module's helpers (pendingCount, addWild, sweep), once loaded
@@ -248,7 +250,7 @@ export async function play(id, level, extra = {}) {
   return r;
 }
 
-export const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shir|regel|shayara|arba|maalot|sefer|shearim|shomrim)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u148 ── + shir, regel, shayara   // ── u153 ── + arba, maalot, sefer   // ── u164 ── + shearim, shomrim   // ── ichud ──
+export const HASH = /(?:^|#)(ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shir|regel|shayara|arba|maalot|sefer|shearim|shomrim|dli)(\d*)$/;   // ── u143 ── + kela, migdal, daily   // ── u148 ── + shir, regel, shayara   // ── u153 ── + arba, maalot, sefer   // ── u164 ── + shearim, shomrim   // ── ichud ──
 export const LISTEN = /(?:^|#)shir-listen$/;   // ── u148 ── the listening page (spec gal-3 §2.12.ב)
 let listenEl = null;
 async function openListen() {

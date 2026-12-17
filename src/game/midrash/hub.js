@@ -105,6 +105,13 @@ function play(body, m, o) {
     if (on) { const r = el('div', 'mx-emodes'); for (const [k, he] of MODES) r.appendChild(btn('mx-em', `${esc(he)}${best[k] != null ? `<small>שיא ${best[k]}/5</small>` : ''}`, () => o.eifo(k), { sfx: o.sfx, id: 'eifo-' + k })); e.appendChild(r); }
     adv.appendChild(e);
   }
+  // ── s173 ── "היכן הארון?" (sod spec §12, §14.2): opens when part 3 of the secret is solved (the bow), no rank needed
+  if (o.sod) {
+    let sd = null; try { sd = o.sod(); } catch (er) { /* */ }
+    const on = !!(sd && sd.bowed) || globalThis.__M147_ALL === true, n = sd && sd.match ? sd.match.filter(Boolean).length : 0;
+    // spec §5: no sign before the bow — a locked tile would be one; the tile appears only when it opens
+    if (on) adv.appendChild(btn('mx-a mx-aron', `<b>היכן הארון?</b><span>${n === 3 ? 'שלוש המסורות במקומן · ארבעת הגנוזים על המדף' : `שלוש מסורות, שלושה מקורות · ${n} מתוך 3`}</span>`, () => o.aron(), { sfx: o.sfx, id: 'aron', label: 'היכן הארון?' }));
+  }
   main.appendChild(adv);
   body.appendChild(main);
 }
@@ -210,7 +217,7 @@ function ach(body, m, o, call) {
 export const HUB_CSS = `
 .mx{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#5A3E22,#24160A);color:#FFF4D8;display:flex;flex-direction:column}
 .mx-top{display:flex;align-items:center;gap:12px;padding:6px 14px}.mx-top h2{margin:0;font-size:21px;font-weight:900}
-.mx-a.mx-eifo{height:auto;min-height:92px;grid-column:1/-1;gap:4px}.mx-eifo>span{white-space:normal}.mx-emodes{display:flex;gap:4px}.mx-em{flex:1;min-height:44px;border-radius:12px;border:0;background:#2F6FB5;color:#fff;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mx-em small{font-size:10.5px;opacity:.85}
+.mx-a.mx-aron{background:linear-gradient(#FFF3C4,#F2D27A);box-shadow:0 3px 0 #A8650A}.mx-a.mx-eifo{height:auto;min-height:92px;grid-column:1/-1;gap:4px}.mx-eifo>span{white-space:normal}.mx-emodes{display:flex;gap:4px}.mx-em{flex:1;min-height:44px;border-radius:12px;border:0;background:#2F6FB5;color:#fff;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mx-em small{font-size:10.5px;opacity:.85}
 .mx-full{color:#FFD45A;font-size:13px}
 .mx-prize{display:flex;gap:10px;align-items:center;margin-top:6px;padding:6px 8px;border-radius:12px;background:linear-gradient(90deg,#FFD45A33,#ffffff10);box-shadow:0 0 14px #FFD45A55}.mx-prize b{display:block;color:#FFD45A}.mx-garb{flex:none;width:34px;height:44px;border-radius:8px 8px 4px 4px;background:linear-gradient(#FFF0A8,#F2C230 50%,#B8860B);box-shadow:0 0 12px #FFD45A;animation:mxGlow 1.6s ease-in-out infinite alternate}@keyframes mxGlow{to{box-shadow:0 0 22px #FFE680}}.mx-lk{display:block;font-size:12px}.mx-lk.ok{color:#9BE08A}
 .mx-rank{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:16px;padding:2px 10px 2px 4px;font-weight:800;font-size:14px}

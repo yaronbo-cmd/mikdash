@@ -26,6 +26,11 @@ import * as SEDER from './games/seder.js';
 import * as SHEARIM from './games/shearim.js';
 import * as MIDOT from './games/midot.js';
 import * as EIFO from './games/eifo.js';
+import * as ARON from './games/aron.js';   // ── s173 ── "היכן הארון?" (sod spec §12)
+import { loadSod, storeSod, aronOpen } from '../sod/save.js';
+import { syncSod } from '../sod/bridge.js';
+/** ── s173 ── what the secret earned on its own page is paid into the ONE purse, its titles handed in (sod/bridge.js) */
+export function sodSync() { try { return syncSod(B.saveObj(), { addPoints: (n, why) => B.addPoints(n, why), grant: (id) => BASE.grantItem(id, 'sod'), persist: () => B.persist() }); } catch (e) { return null; } }
 import { GAMES_CSS } from './games/common.js';
 import * as TSOFE from './tsofe/index.js';
 const GAMES = { shemot: SHEMOT.run, mapa: MAPA.run, seder: SEDER.run, shearim: SHEARIM.run, midot: MIDOT.run };
@@ -51,7 +56,7 @@ function css() {
 .mh-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:18px}
 .mh-h{display:flex;align-items:center;gap:10px}.mh-ico{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 3px #0003)}
 .mh-note{font-size:12px;opacity:.75;padding:0 16px 10px}
-${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${SHEARIM.SHEARIM_CSS}${MIDOT.MIDOT_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}${TSOFE.TSOFE_CSS}${EIFO.EIFO_CSS}`;
+${BOD.BODEK_CSS}${TIK.TIK_CSS}${GAMES_CSS}${SHEARIM.SHEARIM_CSS}${MIDOT.MIDOT_CSS}${HUB.HUB_CSS}${MEM.MEMUNE_CSS}${TSOFE.TSOFE_CSS}${EIFO.EIFO_CSS}${ARON.ARON_CSS}`;
   document.head.appendChild(s);
 }
 function layer() { if (!root) { css(); root = el('div', 'm147'); document.body.appendChild(root); B.hold(true); } return root; }   // (the world's loop waits while we are open: one 3D scene at a time)
@@ -59,10 +64,11 @@ export function close() { if (root) { root.remove(); root = null; B.hold(false);
 
 /** wave 1: the hub (spec §8) */
 export function open() {
+  sodSync();   // ── s173 ──
   const R = layer();
   const m = state();
   if (m.rank < 1 && (m.log || []).length) m.rank = 1;
-  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune, tsofe, eifo: (mode) => eifo({ mode }) });
+  HUB.draw(R, m, { sfx, purseBar: (e) => B.purseBar(e), close, play: (k, g, l) => play(k, l, { group: g }), review, memune, tsofe, eifo: (mode) => eifo({ mode }), aron: () => aron(), sod: () => loadSod(B.saveObj()) });
 }
 /** the 3D viewer (§4): the tour always; apart + assembly once level 1 of group 2 is "בקיא" */
 export async function tsofe(vessel) {
@@ -187,6 +193,16 @@ export async function eifo(extra = {}) {
   open();
   return { right, of };
 }
+/** ── s173 ── "היכן הארון?" (sod spec §12): the secret's save lives under the player's save key `sod`; 20 per match, once (the flag);
+ *  no summary screen with stars (nothing is graded: a wrong match costs nothing), the hub comes back on leaving */
+export async function aron(extra = {}) {
+  const R = layer(); R.innerHTML = '';
+  const G = B.saveObj(), st = loadSod(G);
+  if (!aronOpen(st) && !extra.force && globalThis.__M147_ALL !== true) return open();
+  const SN = { tick: 'ui', ok: 'win3', no: 'm3fail', open: 'thud', all: 'fanfare' };
+  await ARON.run(R, { st, save: () => { storeSod(st, G); B.persist(); }, pay: (n, why) => B.addPoints(n, why), sfx: (n) => B.sfx(SN[n] || n), haptic, purseBar: (e) => B.purseBar(e) });
+  open();
+}
 /** play one round, pay, show the base's summary */
 export async function play(game, lv = 1, extra = {}) {
   const R = layer(); R.innerHTML = '';
@@ -243,6 +259,7 @@ function fromHash() {
   if (/#midrash-proto(?:$|[#&?])/.test(h)) return openProto();
   const ts = h.match(/#tsofe(?:-([a-z]+))?(?:$|[#&?])/);
   if (ts) return tsofe(ts[1]);
+  if (/#aron(?:$|[#&?])/.test(h)) return aron({ force: /[#&]force\b/.test(h) });
   const ei = h.match(/#eifo(?:-(move|look|frozen))?(?:$|[#&?])/);
   if (ei) return eifo({ mode: ei[1] || 'look' });
   const mm = h.match(/#(midrash|bodek|tik)(\d)?(?:$|[#&?])/);
@@ -261,5 +278,6 @@ export function mountMidrash(o = {}) {
   } catch (e) { /* the base is away: the links still work */ }
   addEventListener('hashchange', fromHash);
   setTimeout(fromHash, 0);
-  window.__MIDRASH = { open, openProto, close, play, combo, eifo, review, memune, tsofe, state, model: M, data: D, ranks: RK };
+  setTimeout(sodSync, 1200);   // ── s173 ──
+  window.__MIDRASH = { open, openProto, close, play, combo, eifo, aron, sodSync, review, memune, tsofe, state, model: M, data: D, ranks: RK };
 }

@@ -1,0 +1,185 @@
+{
+  "row": "b157:test164",
+  "reviewer": "A",
+  "itemType": "base",
+  "itemType_note_he": "זה תפריט בדיקה למפתח (רשימת כפתורים שבוחרת משחקון ורמה), לא משחקון. סווג כמסך בסיס. בדקתי אותו כפי שילד בן 9–10 בטלפון היה פוגש אותו אם היה פותח את הקישור.",
+  "scores": {
+    "4": {
+      "score": 0,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/h164/pack164.js:163-168 (תפריט DOM, אין פעולה בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "pass", "evidence": "code:src/game/h164/pack164.js:57 (min-height:56px, gap:10px); measure:profiles.phone.dom.controls כפתורי הכרטיס 56px" },
+        { "test_he": "הכפתור מגיב לנגיעה", "result": "fail", "evidence": "measure:profiles.phone.play.unpressable[0].pointerEvents=none, topElement=BUTTON.gm-pill; code:src/game/h109/director.js:491 (.h109-ui{pointer-events:none}) + pack164.js:53 (הכרטיס מקבל את המחלקה h109-ui ולא מחזיר pointer-events:auto)" },
+        { "test_he": "כל הכפתורים בתוך המסך או נגישים בגלילה", "result": "fail", "evidence": "measure:profiles.phone.dom.overflow (כפתורי יום הכיפורים ב-y=332 יוצאים מ-360); still:phone/02-ready.jpg; הגלילה (overflow:auto) לא תעבוד כי אין אירועי מצביע לכרטיס" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls: שני הכפתורים העליונים coveredBy=button.gm-pill.attn.jobs (overlap)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 (בתחנה שאחרי התפריט)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/02-ready.jpg — עשרות כפתורים במרכז ובראש המסך, הרוב מתחת לקצה" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg — כותרת 'מצב בדיקה — גל 8: שאר השנה' ושורת משנה עם קודי מפתח (#yom164=truma, #chai164)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h164/pack164.js:51-60 (אין יד־רמז בכרטיס); still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "תפריט בחירה, אין מכניקה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg — לפחות 37 כפתורים בלי סימון מה מומלץ חוץ מהזהב; האותיות א/ב/ג (רמות) לא מוסברות; code:pack164.js:166" },
+        { "test_he": "אין חומת טקסט", "result": "fail", "evidence": "still:pc/02-ready.jpg — חומה של כ-13 שורות כפתורים" }
+      ]
+    },
+    "9": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "measure:profiles.phone.play.scriptLog 'real tap did not press card'; still:phone/07-end.jpg — הנגיעה עברה לפס 'עד כאן בנוי המשחק' ונפתח חלון לא קשור" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h109/director.js:491 — כל נגיעה חוזרת תיפול באותו אופן; still:phone/07-end.jpg (הכרטיס כבר לא נראה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/pack164.js:51-60 (אין טיימר בכרטיס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "measure:profiles.pc.play.unpressable (pc: topElement=CANVAS); measure:profiles.phone.play.unpressable — אי אפשר לבחור שום פריט בקלט אמיתי, הרובוט עבר רק בקריאה פנימית goTo" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "fail", "evidence": "still:phone/02-ready.jpg — הקודים מתהפכים: מוצג 'chai164#' ו-'yom164=truma#' במקום #chai164" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText — תוויות הסרגל העליון 10.5px, 'משחקים' 11px (מחלת HUD, לא של הכרטיס; כפתורי הכרטיס 16px)" },
+        { "test_he": "טקסט חיוני 16px בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts — שורת המשנה של הכרטיס 14px; 'עד כאן בנוי המשחק' 11px" },
+        { "test_he": "אין טקסט חתוך או יוצא מהמסך", "result": "fail", "evidence": "measure:profiles.phone.dom.overflow (2 כפתורים); measure:profiles.pc.dom.overflow (3 כפתורים 'חילוף לחם הפנים' יוצאים מ-900)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg — טקסט לבן על סגול כהה, מסגרת זהב" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/02-ready.jpg — לכל כפתור אימוג'י ושם" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess — אין אנימציה בכרטיס בקוד (pack164.js:51-60); דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg — 'מצב בדיקה', 'גל 8', קודי # של מפתח; ילד לא יבין" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg — 'שתי הלחם', 'הייתי שם', 'שלוש הקופות', 'הפרים ושמיני עצרת' עם אימוג'י בלבד; code:pack164.js:166" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:51-60" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "לא מוצגים לילד מסכי 'בבנייה'", "result": "fail", "evidence": "still:phone/07-end.jpg — 'עד כאן בנוי המשחק… (בבנייה)' עם תג 'טיוטה'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אי אפשר ללחוץ על אף כפתור בתפריט הבדיקה (גם בטלפון וגם במחשב)",
+      "dim": 4,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:53-57 (הכרטיס מקבל className 'h109-ui …' ואין pointer-events:auto לא לכרטיס ולא לכפתורים)" },
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0].pointerEvents=none, topElement=BUTTON.gm-pill" },
+        { "type": "measure", "ref": "profiles.pc.play.unpressable[0].pointerEvents=none, topElement=CANVAS" },
+        { "type": "still", "ref": "phone/07-end.jpg" }
+      ],
+      "child_impact_he": "הילד נוגע ב'משמרת שלמה' ושום דבר לא קורה, או שנפתח חלון 'עד כאן בנוי המשחק'. אין דרך לבחור משחקון. המסך תקוע.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491; אותה פונקציית card() מועתקת ב-h157..h164/pack*.js (למשל src/game/h157/pack157.js:39-48) — ייתכן שגם כרטיסי התפקיד והמשמרת לא לחיצים",
+      "fix_he": "לתת לכרטיס pointer-events:auto (בסגנון של הכרטיס או בכלל CSS משותף ל-.h157-card), ולבדוק את כל עותקי card() בחבילות.",
+      "retest_he": "נגיעה אמיתית (לא goTo) בכל כפתור בטלפון ובמחשב פותחת את המשחקון הנכון; meta.play.unpressable ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנגיעה נופלת לפס 'עד כאן בנוי המשחק' ופותחת חלון 'בבנייה'",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: '⭐ משמרת שלמה…' ו-'שבועות: שתי הלחם א' coveredBy=button.gm-pill.attn.jobs" },
+        { "type": "measure", "ref": "profiles.phone.play.events[0] modal 'בית המקדש טיוטה עד כאן בנוי המשחק…'" },
+        { "type": "still", "ref": "phone/07-end.jpg" }
+      ],
+      "child_impact_he": "הילד בחר משהו ומקבל הודעה שהמשחק לא בנוי. הוא חושב שעשה טעות או שהמשחק נגמר. הכרטיס נעלם ואין דרך לחזור אליו.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491",
+      "fix_he": "אחרי התיקון של pointer-events: להסתיר את פס ה-HUD כשכרטיס פתוח, ולא להציג לילד את פס 'עד כאן בנוי המשחק'.",
+      "retest_he": "נגיעה בפינה העליונה של כל כפתור בכרטיס בטלפון 800×360 ובמחשב: נפתח המשחקון, לא החלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התפריט ארוך מהמסך בטלפון ובמחשב, והגלילה לא תעבוד",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.overflow: כפתורי יום הכיפורים ב-y=332..388 במסך של 360" },
+        { "type": "measure", "ref": "profiles.pc.dom.overflow: 'חילוף לחם הפנים א/ב/ג' ב-y=881..937 במסך של 900" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:55 (max-height:92vh;overflow:auto, אבל בלי אירועי מצביע)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "בטלפון רואים רק 4–5 שורות מתוך כ-13. אין סימן שיש עוד למטה, ואי אפשר לגלול.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לחלק את התפריט לפי חג (כפתור לכל חג, ואז רמה 1/2/3), או רשת צפופה יותר; להראות חץ או צל 'יש עוד'.",
+      "retest_he": "ב-800×360 וב-640×360 כל הכפתורים נגישים בלי גלילה, או בגלילה שעובדת עם רמז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך כתוב בשפת מפתח: 'מצב בדיקה', 'גל 8', קודי #, ואותיות א/ב/ג בלי הסבר",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:166-167" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'גל 8' או 'yom164=truma', ולא מבין ש-א/ב/ג הן רמות. אין יד שמראה איפה לגעת.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "אם המסך מיועד רק למפתח: להוציא אותו מרשימת המסכים לילדים. אם ילד יראה אותו: כותרת קצרה ('בחרו חג ורמה'), 'רמה 1/2/3' עם כוכבים במקום א/ב/ג, בלי קודים.",
+      "retest_he": "ילד שלא ראה את המסך בוחר משחקון ורמה תוך 10 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קודי # מתהפכים בעברית: מוצג 'chai164#'",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:167 (טקסט לטיני בתוך div עם direction:rtl בלי <bdi>)" }
+      ],
+      "child_impact_he": "טקסט שנראה שבור. פוגע בתחושת מוצר גמור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לעטוף קודים לטיניים ב-<bdi dir=ltr>, או להסיר אותם מהמסך.",
+      "retest_he": "צילום הכרטיס בטלפון: '#chai164' מופיע נכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות הסרגל העליון קטנות (10.5px) והכפתורים בו 34–44px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'צוותים','מלכים','ספר מידות','היום','הפרויקט' font=10.5" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: הצ'יפים 53–73×34, מרווח 6px; כפתורי הסרגל 50×44 מרווח 2px" },
+        { "type": "still", "ref": "phone/08-shift-walk-1.jpg" }
+      ],
+      "child_impact_he": "ילד בטלפון לוחץ על הכפתור הסמוך במקום על מה שרצה, וקשה לו לקרוא את השמות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.css.js (gm-db, gm-chip)",
+      "fix_he": "תוויות 12px לפחות, יעדים 48px עם מרווח 8px, או לקבץ את הכפתורים לתפריט אחד.",
+      "retest_he": "meta.hud.smallText ו-smallTargets ריקים בפרופיל הטלפון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "כפתורי הכרטיס עצמם גדולים (56px גובה, 16px גופן, מרווח 10px), עם אימוג'י לכל חג, וניגודיות טובה (pack164.js:57; phone/02-ready.jpg).",
+    "worst": "אי אפשר ללחוץ על שום כפתור: הכרטיס יורש pointer-events:none מ-.h109-ui, והנגיעה נופלת לפס 'עד כאן בנוי המשחק' שפותח חלון 'בבנייה' (director.js:491; phone/07-end.jpg).",
+    "prototype": "כל המסך הוא כלי מפתח: רשימה ארוכה של כפתורים, קודי #, 'גל 8', אותיות א/ב/ג, ופס 'עד כאן בנוי המשחק' עם תג 'טיוטה'.",
+    "needs_live": [
+      "לוודא בטלפון אנדרואיד אמיתי שנגיעה בכפתור לא עובדת (וגם שכרטיסי התפקיד והמשמרת ב-h157..h164 לא נפגעים מאותה סיבה)",
+      "גלילת הכרטיס באגודל אחרי התיקון",
+      "האם ילד מבין שא/ב/ג הן רמות"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תפריט הבדיקה לא עובד בקלט אמיתי: הכפתורים יורשים pointer-events:none, ובטלפון הנגיעה פותחת חלון 'עד כאן בנוי המשחק'. בנוסף התפריט ארוך מהמסך ואין גלילה, והוא כתוב בשפת מפתח שילד לא יבין. לא מאושר."
+}

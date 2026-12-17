@@ -1,0 +1,190 @@
+{
+  "row": "c:stage=1rank150",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "החלטה אמיתית ולא רק קריאה (תוספת למסכי ניהול)", "result": "fail", "evidence": "measure:profiles.pc.play.screen.decision.pressed=tab nat (ההחלטה היחידה היא מעבר לשונית); measure:profiles.pc.play.screen.open.tables=[]"},
+        {"test_he": "המטרה מובנת תוך 5 שניות / הפעולה הבאה ברורה במבט", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורת הערה אחת על מסך כחול ריק); measure:profiles.pc.play.screen.open.clearPrimary=false"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק (שיא, כוכבים, רמה בכל שורה)", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:188"},
+        {"test_he": "ניסיון נוסף בלי ניווט: 'שבור שיא' מוביל ישר למשחקון", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:193"},
+        {"test_he": "אין זמן מת / אין מסך ריק", "result": "fail", "evidence": "still:pc/09-hit.jpg (כשני שלישים מהמסך ריקים); still:phone/05-screen-open.jpg"},
+        {"test_he": "האם ילד ירצה לחזור למסך", "result": "unknown", "evidence": "guess"}
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback=sound tap dWallMs=20; measure:profiles.phone.eventLog.inputs[0].firstFeedback dWallMs=9"},
+        {"test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/base141/ui.js:41-44"},
+        {"test_he": "לכל נגיעה תגובה (כולל שורות נעולות)", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:92 (שורת ghost היא div בלי פעולה ובלי צליל); measure:profiles.phone.eventLog.inputs[1].firstFeedback=null"},
+        {"test_he": "הרגע המרכזי של מסך הדירוג (תנועת המקום, ספירה למעלה, 'שיא חדש!') קיים", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:177 (slide רק בדמו); code:src/game/nihul150/screens.js:188 (שורות סטטיות, בלי countUp)"},
+        {"test_he": "מושלם נבדל מטוב / מסך מלא רק בסוף מושלם", "result": "na", "evidence": "מסך ניהול, אין צעד משחק"}
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שפה חזותית אחת עם ערכת הבסיס (כפתורים עבים, צבעים, כותרת)", "result": "pass", "evidence": "still:pc/09-hit.jpg; code:src/game/base141/ui.js:200"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:184-185 (אמוג'י 🏛️ 🏅 ⛰️ כאיורים, המזבח = 30 מלבני CSS שטוחים); still:phone/09-play-scrolled.jpg"},
+        {"test_he": "המסך מלא ומאורגן, לא שטח ריק", "result": "fail", "evidence": "still:pc/02-ready.jpg; still:pc/09-hit.jpg"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "מסך DOM בלי דמויות"},
+        {"test_he": "חומרים נבדלים (אבן, עץ, זהב)", "result": "fail", "evidence": "still:pc/09-hit.jpg (אבני המזבח הן ריבועים בצבע אחד על כתום)"}
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות. הקושי שייך למשחקונים שאליהם 'שבור שיא' מוביל.",
+      "tests": []
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41; measure:profiles.pc.eventLog.inputs[0].firstFeedback.name=tap"},
+        {"test_he": "צליל ייחודי לאירוע של המסך (שיא חדש, עלייה במקום, פתיחת לשונית)", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:192-193 (רק tap הכללי ו-swoosh בפתיחה, code:src/game/base141/ui.js:201)"},
+        {"test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (צליל אחד לכל pointerdown)"},
+        {"test_he": "יש השתקה", "result": "unknown", "evidence": "guess (לא נמצא במסך הזה; ייתכן בהגדרות הבסיס)"},
+        {"test_he": "צליל להצלחה/למושלם/לטעות/לסיום", "result": "na", "evidence": "מסך ניהול"}
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "יש סיבה מהותית לביקור חוזר (שיא אישי שנשבר)", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:188 ('שבור שיא'); code:src/game/base141/model.js:199-202"},
+        {"test_he": "רואים שיפור בין ביקורים", "result": "unknown", "evidence": "still:phone/05-screen-open.jpg (שחקן חדש: אין שורות, אין השוואה לשיא קודם במסך)"},
+        {"test_he": "יש תוכן חי בלי שרת", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:174 (בלי שרת רק 'השיאים שלי' ו'כל הילדים בונים' בצפייה בלבד); still:pc/09-hit.jpg"},
+        {"test_he": "המונה של המזבח מוביל לתגמול", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:184 ('המזבח שלך מלא!' ב-30 בלי שום תגמול או פעולה)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מסך הדירוגים בלי החלטה: לשונית אחת ריקה, השנייה 'בצפייה בלבד'",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/02-ready.jpg"},
+        {"type": "still", "ref": "pc/09-hit.jpg"},
+        {"type": "measure", "ref": "profiles.pc.play.screen.open.interactive=3, tables=[], clearPrimary=false"},
+        {"type": "code", "ref": "src/game/nihul150/screens.js:174"},
+        {"type": "code", "ref": "src/game/nihul150/screens.js:189"}
+      ],
+      "child_impact_he": "ילד פותח 'דירוגים' ורואה מסך כחול עם משפט אחד: 'כאן יופיעו השיאים'. בלשונית השנייה כתוב שהכול נפתח 'עם השרת'. אין מה לעשות, אין מקום בטבלה, והוא סוגר.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/nihul150/screens.js:170",
+      "fix_he": "גם בלי שרת לתת מסך חי: להראות את טבלת המשחקונים הפתוחים עם שורות 'עוד לא שוחק' וכפתור 'שחק' (במקום משפט ריק), ולשים בראש יעד אישי ('שבור את השיא במבקעים: 320'). ליגה וכיתה להסתיר עד שיש שרת.",
+      "retest_he": "שחקן חדש פותח #stage=1#rank150: יש לפחות שורה אחת שנגיעה בה מובילה למשחקון, ו-tables אינו ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרגע המרכזי של מסך הדירוג (תנועת מקום, ספירה, 'שיא חדש') קיים רק בדמו",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul150/screens.js:177"},
+        {"type": "code", "ref": "src/game/nihul150/screens.js:188"},
+        {"type": "code", "ref": "docs/specs/nihul-habniya-v2-he.md:141 ('דירוג — תנועת המקום')"}
+      ],
+      "child_impact_he": "גם כשהילד שבר שיא, המסך מציג מספר סטטי. אין החלקה של השורה, אין ספירה למעלה ואין 'שיא חדש!'. המסך מרגיש כמו טבלת אקסל ולא כמו Brawl Stars.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/base141/ui.js:509 (countUp, fireworks, flyTo קיימים בערכה ולא נקראים כאן)",
+      "fix_he": "לשמור את השיא שהוצג בביקור הקודם; כשיש שיא חדש: השורה מחליקה למעלה, המספר נספר עם צליל מטבעות, תג 'שיא חדש!' ונקודה על ☰.",
+      "retest_he": "לשחק משחקון, לשבור שיא, לפתוח דירוגים: רצף פריימים מראה החלקה וספירה, ויומן הצלילים מראה צליל ייחודי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מראה של אב־טיפוס: אמוג'י כאיורים, מזבח מ-30 מלבני CSS, שני שלישים מהמסך ריקים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/09-hit.jpg"},
+        {"type": "still", "ref": "phone/09-play-scrolled.jpg"},
+        {"type": "code", "ref": "src/game/nihul150/screens.js:69-70"},
+        {"type": "code", "ref": "src/game/nihul150/screens.js:184-185"}
+      ],
+      "child_impact_he": "המזבח של כל הילדים הוא רשת של ריבועים חומים זהים, וההיכל והתג הם אמוג'י של הטלפון. במחשב רוב המסך כחול ריק. זה נראה כמו טיוטה ולא כמו מסך פרס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/nihul150/screens.js:69",
+      "fix_he": "איור אמיתי של המזבח (מדרגות, כבש, אבנים שלמות בגוונים) שמתמלא באבנים; אייקונים מצוירים במקום אמוג'י (כמו בהמלצת האיפיון: Kenney או מעצב); לפרוס את התוכן לרוחב במחשב.",
+      "retest_he": "צילום 1600×900 ו-800×360 של לשונית 'כל הילדים בונים': אין אמוג'י, המזבח מזוהה כמזבח, אין שטח ריק מעל חצי מסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות נעולות לא מגיבות לנגיעה",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul150/screens.js:92"},
+        {"type": "measure", "ref": "profiles.phone.eventLog.inputs[1].firstFeedback=null"}
+      ],
+      "child_impact_he": "ילד נוגע ב'היכל התהילה' או ב'תג שותף' ושום דבר לא קורה: לא צליל, לא רעד, לא הסבר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul150/screens.js:91-93",
+      "fix_he": "שורת ghost תהיה כפתור: רעד קטן, צליל 'נעול' ובועה שמסבירה מה יפתח אותה.",
+      "retest_he": "נגיעה בשורה נעולה: firstFeedback לא null.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונה 'המזבח שלך' לא מוביל לשום דבר, ו'השיאים שלי' כפול לפרופיל",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul150/screens.js:184"},
+        {"type": "code", "ref": "src/game/base141/ui.js:217"},
+        {"type": "code", "ref": "docs/specs/nihul-habniya-v2-he.md:121 (טבלה 6 בפרופיל)"}
+      ],
+      "child_impact_he": "המזבח מתמלא עד 30 ואז כתוב 'מלא!' בלי פרס ובלי המשך. השיאים מופיעים גם בפרופיל וגם כאן, כך שאין סיבה לבוא דווקא לדירוגים.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לתת למזבח אבן דרך עם פרס ידוע מראש (חותם, פריט באוסף); להשאיר את השיאים בפרופיל ולהפוך את הדירוגים לטבלת יעדים אישית מול עצמי של שבוע שעבר.",
+      "retest_he": "שמירה עם 30 יחידות: נפתח טקס פרס; בדירוגים יש תוכן שאינו בפרופיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמות המשחקונים בטבלה שונים מהשמות בקטלוג",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul150/screens.js:162"},
+        {"type": "code", "ref": "src/game/base141/catalog.js:23-24"}
+      ],
+      "child_impact_he": "באותו משחק הילד רואה 'הסקר' כאן ו'דו\"ח 0: סקר ההר' בפרופיל, 'האישור' מול 'לוח האישורים'. מבלבל.",
+      "systemic": false, "layer": "content",
+      "shared_code": "src/game/base141/catalog.js:22",
+      "fix_he": "לקרוא את השם מ-GAMES בקטלוג במקום מפה מקומית.",
+      "retest_he": "שמירה עם שיאים ב-seker ו-ishur: אותו שם בפרופיל ובדירוגים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רק צלילים כלליים: tap ו-swoosh, בלי צליל משלו למסך",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/ui.js:41"},
+        {"type": "code", "ref": "src/game/base141/ui.js:201"},
+        {"type": "measure", "ref": "profiles.pc.eventLog.inputs[*].firstFeedback.name=tap"}
+      ],
+      "child_impact_he": "כל נגיעה נשמעת אותו דבר, ואין צליל שמסמן שיא או התקדמות במזבח.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "צליל מטבעות לספירה, צליל 'שיא חדש', וצליל 'נעול' לשורות ghost.",
+      "retest_he": "יומן הצלילים בפתיחה אחרי שבירת שיא מראה צליל ייחודי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "כפתור 'שבור שיא' בכל שורה מוביל ישר למשחקון (screens.js:193), והעיצוב עקבי עם מסכי הבסיס.",
+    "worst": "שחקן חדש רואה מסך כחול ריק עם משפט אחד, ולשונית שנייה 'בצפייה בלבד'. אין שום החלטה ואין רגע דופמין.",
+    "prototype": "המזבח כ-30 ריבועי CSS, אמוג'י במקום איורים, שורות נעולות שלא מגיבות, ותנועת מקום שקיימת רק בדמו.",
+    "needs_live": ["האם ילד בכלל פותח את המסך ורוצה לחזור אליו", "תחושת המעבר והקפיץ של הכפתורים", "עוצמת הצלילים", "איך המסך נראה עם 8 שיאים אמיתיים (הצילומים הם של שחקן חדש בלבד)"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'המזבח שלך' סופר כאבנים למזבח יחידות של בקיעת סלעים, נדבכים ומילוי (model.js:71), עבודות שנעשות במשחק בכלי ברזל. ייתכן שזה מציג אבנים שנגע בהן ברזל כאבני מזבח.",
+      "rule_or_source": "כלל 41: 'אין ברזל במזבח: שהברזל פוסל בנגיעה (מדות ג, ד)'; src/game/nihul150/model.js:71; src/game/nihul150/screens.js:184",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך הדירוגים בלי שרת הוא בעיקר הבטחה: לשונית שיאים ריקה לשחקן חדש ולשונית מזבח 'בצפייה בלבד', בלי החלטה ובלי רגע דופמין. המראה עקבי עם הבסיס, אבל המזבח והאייקונים נראים כאב־טיפוס. לא מאושר."
+}

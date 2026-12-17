@@ -1,0 +1,228 @@
+{
+  "row": "s3:hashE",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:632,675 (הדחיפה היא כל נגיעה בחצי הימני, בלי בדיקת החלקה); :369 (הדחיפה האחרונה תמיד 'עומד'); :358-361 (המשתנה היחיד: היסט אנכי של הקצה, חלון ±24dp)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/02-ready.jpg (שורה 'ימין: דחפו את ראש העמוד' ויד על הרצפה, לא על ראש העמוד); המגרעת עצמה לא נראית בצילום phone/15 — דורש בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:363 (20 לשכבה שיושבת, 10 לשכבה בכוח; אין דרגת זהב); :369 end(null,false,{noStars:true})" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h145/plan3.js:105 (נפתח רק אם !hashed); בתוך הצעד: רווח מחזיר מיד לניסיון (act-gvul.js:367)" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:349 (1.3 שניות נעילה אחרי הדחיפה), :365 (חצי שנייה בין שכבות), :369 (0.9+0.9 שניות לסיום)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק: 'no player for hashE')" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:349 (S.step='hleaning' 1300ms בלי קלט)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:361,363 (צליל joint + X.hit 'good' עם +20 עף); אין רטט בהושבה, בניגוד לשלב הרגיל :201" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:363 (הדרגה הגבוהה היא 'good'; X.quick/'מושלם!' לא נקרא לעולם)" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code:src/game/h109/director.js:1023 (stars=0 → אין מסך מלא; לפי האפיון 'בלי כוכבים')" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:94-97 (שכבת הסריג = PlaneGeometry עם טקסטורת קנבס של פסים, alphaTest); still:pc/05-left-drag-right-side.jpg (יריעה שטוחה נטויה מעל הגדר)" },
+        { "test_he": "אבן, עץ ומתכת נבדלים", "result": "pass", "evidence": "still:pc/02-ready.jpg (עץ חום מול אבן החומה והמעלות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:91,93 (עמודים וקורת ראש BoxGeometry בצבע אחיד flatShading); code:src/game/h145/world3.js:38,99 (גם הסורג הבנוי: פסים מצוירים על משטח)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/15-edge-release-mid-drag.jpg (גדר עם סריג מזוהה)" },
+        { "test_he": "דמויות בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg (השורה 'מושכים חזרה' — אין כוהן ואין אף דמות בפריים); בכל צילומי המשחק אין דמות" },
+        { "test_he": "המגרעות שאליהן מכוונים נראות", "result": "fail", "evidence": "still:phone/15-edge-release-mid-drag.jpg; code:src/game/h145/act-gvul.js:89-100 (אין גאומטריה של מגרעת/חריץ במודול)" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h145/plan3.js:90 (hash תמיד רמה 2); still:phone/11-L2-open.jpg, phone/13-L2-play-mid.jpg (hashN זהה ל-hashE: אותה שורה, אותם צעדים)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:345,356 (אותה שורה ואותה יד בשני הביקורים)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:358-361 (חלון ±24dp, ולחיצה ארוכה מושיבה בכוח)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:348 creak (דחיפה), :676 wood (משיכה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:361 joint + צליל ה-juice של X.hit" },
+        { "test_he": "צליל למושלם", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:363 (אין דרגת זהב, אין צליל מושלם)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:367 soft; :362 A0.damage → crack (act3d.js:93)" },
+        { "test_he": "צליל לסיום, נבדל", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:369 (joint — אותו צליל כמו הושבת שכבה :361)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h145/plan3.js:105 (canDo דורש !hashed), :156 (hashed=1 בסוף) — התחנה נסגרת לתמיד" },
+        { "test_he": "רואים שיפור / שיא", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:369 (noStars; אין שיא, אין רמה עולה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:362 (layers[gi]=2 נשמר), :603 rebuild3 — הסורג נבנה מחדש עם שתי שכבות" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שכבת הסריג שהילד מושיב היא יריעה שטוחה עם פסים מצוירים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:81-97" },
+        { "type": "code", "ref": "src/game/h145/world3.js:38,99" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" },
+        { "type": "still", "ref": "phone/15-edge-release-mid-drag.jpg" }
+      ],
+      "child_impact_he": "הילד מזיז 'מדבקה' שקופה ולא פסי עץ. כשהיא נטויה רואים דף דק שבוקע מעל הגדר. אין תחושה שזה חפץ שנכנס למגרעת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h145/world3.js:38",
+      "fix_he": "לבנות את השכבה מפסים אמיתיים (InstancedMesh של קורות דקות עם עובי), וסרגל עליון ותחתון עם פינים. לעשות זאת גם לסורג הבנוי בעולם.",
+      "retest_he": "צילום מקרוב של שכבה נטויה ושל שכבה יושבת: רואים עובי וצל לכל פס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המגרעות שאליהן מכוונים לא קיימות בעולם",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:89-100" },
+        { "type": "still", "ref": "phone/15-edge-release-mid-drag.jpg" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'הקצה אל המגרעת', אבל אין מגרעת לראות. הילד מנחש עד שהמשחק מקבל.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לבנות חריץ ומגרעת עליונה ותחתונה בעמוד, ולהבליט אותם כשהקצה מתקרב (נקישה כשנכנס).",
+      "retest_he": "בצילום של צעד השכבה רואים את המגרעת ואת הקצה מולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רוב הצעדים הם הקשה סתמית, והתוצאה ידועה מראש",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:632-633,675-676" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:369" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:358-363" }
+      ],
+      "child_impact_he": "דחיפה, משיכה ודחיפה אחרונה הן נגיעה אחת בכל מקום בחצי הימני. הדחיפה האחרונה תמיד מצליחה. המיומנות היחידה היא להזיז קצה למעלה או למטה בחלון רחב, שלוש פעמים. אין במה להתאמן.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "דחיפה כמחווה אמיתית (החלקה קדימה על ראש העמוד, עוצמה לפי מרחק); ניקוד הושבה מדורג לפי ההיסט (זהב עד 6dp); אם שכבה הושבה בכוח, הדחיפה האחרונה מראה את הקצה הרפוי בורח.",
+      "retest_he": "קוד: הדחיפה דורשת החלקה; ניקוד 40/20/10 לפי היסט; צילום של דחיפה אחרונה עם שכבה מקושתת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם' ואין סיום מורגש: כל הצלחה זהה, והסוף שקט",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:361-363" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:369" },
+        { "type": "code", "ref": "src/game/h109/director.js:1023-1027" }
+      ],
+      "child_impact_he": "כל שכבה מקבלת אותו +20 ואותו 'טוק'. אין הבזק זהב, אין 'מושלם!', אין רצף. בסוף רק מילה קטנה ואותו צליל; אין כוכבים, אין משיכה לאחור לראות את הצלע הנעולה.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "דרגת זהב להושבה מדויקת עם X.quick; רטט קצר בהושבה; בסוף: המצלמה נמשכת לאחור לאורך הצלע, והעמודים 'ננעלים' בגל עם צליל נעילה ייחודי.",
+      "retest_he": "ברצף פריימים: הושבה מדויקת נותנת זהב ו'מושלם!'; הסיום מראה את כל הצלע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נעילת קלט של 1.3 שניות אחרי הדחיפה, והפסקות בין צעדים",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:349" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:365,369" }
+      ],
+      "child_impact_he": "אחרי הדחיפה הילד מחכה ולא יכול למשוך. משחקון של 15 שניות מאבד כמעט 4 שניות בהמתנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לאפשר משיכה מיד כשההטיה מגיעה לשיא (0.8 שניות), ולקצר את ההמתנה בין שכבות.",
+      "retest_he": "יומן אירועים: זמן מדחיפה עד משיכה אפשרית מתחת ל-0.8 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין דמויות: הכוהן 'מושך חזרה' רק בטקסט",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:341-369" }
+      ],
+      "child_impact_he": "הסורג נוטה וחוזר לבד. אין ידיים, אין כוהן, אין צוות סביב. האתר נראה ריק.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h145/act-gvul.js:595",
+      "fix_he": "דמות מהסט (swapDmut) ליד העמוד האחרון: נשענת בדחיפה, מושכת בחזרה, מניחה את השכבה.",
+      "retest_he": "צילומי הדחיפה והמשיכה מראים דמות בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי ההשלמות זהות, ואין רמות",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/plan3.js:90" },
+        { "type": "still", "ref": "phone/13-L2-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" }
+      ],
+      "child_impact_he": "בצפון הילד עושה בדיוק אותו דבר כמו במזרח, באותה עזרה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בהשלמה השנייה: בלי דחיפת הדגמה, חלון קטן יותר, או שכבה אחת שהונחה עקום ברמה א וצריך לאתר אותה בדחיפה.",
+      "retest_he": "קוד ושני צילומים: ההשלמה השנייה שונה בכלל או בעזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התחנה נסגרת לתמיד אחרי פעם אחת",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/plan3.js:105" },
+        { "type": "code", "ref": "src/game/h145/plan3.js:156" }
+      ],
+      "child_impact_he": "אין סיבה ואין דרך לחזור. זה עומד מול הכלל 'כל משחקון הוא תחנה פתוחה בעולם'.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h145/plan3.js:98-118",
+      "fix_he": "לאחד את ההשלמה עם מקטע רמה ב כך שהביקור החוזר הוא תיקון/חיזוק בניקוד, או לפתוח אותה שוב ב'עבודה חופשית' עם שיא.",
+      "retest_he": "אחרי ההשלמה, הליכה חזרה לנקודה פותחת אותה שוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל הסיום זהה לצליל הושבת שכבה, ואין צליל מושלם",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:361,369" } ],
+      "child_impact_he": "האוזן לא שומעת שהמקטע ננעל. הסוף נשמע כמו עוד צעד.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל נעילה של כל הצלע (גל נקישות) וצליל זהב להושבה מדויקת.",
+      "retest_he": "יומן צלילים: שם שונה לסיום ולמושלם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מחוות המצלמה מבצעות צעדי משחק: צביטה דוחפת, גרירה ימנית מושכת",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[0].change.zoomOut=false (pinch-zoom-out)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (אחרי הצביטה: 'כל העמודים נוטים יחד')" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg (אחרי גרירה ימנית: 'שכבה שנייה 1 מתוך 3')" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg (כפתור ימני: הדחיפה בוצעה)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:632-633" }
+      ],
+      "child_impact_he": "ילד שמנסה להסתכל סביב או לצאת בזום מתקדם במשחקון בלי לרצות, ולא רואה את העולם.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153 (שכבת הקנבס .h109-ui חוסמת את הצביטה במנהל, director.js:413)",
+      "fix_he": "המשחקון יקבל רק אצבע אחת ורק מחווה שמתחילה על ראש העמוד; שתי אצבעות וכפתור ימני יעברו למצלמה.",
+      "retest_he": "צביטה וגרירה ימנית בכל צעד: המצלמה זזה ושלב המשחקון לא משתנה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: דוחפים מקטע בשכבה אחת ורואים את כל העמודים נוטים, ואחרי שתי שכבות הוא עומד. זה מלמד בידיים למה צריך אלכסון נגדי (act-gvul.js:314-319, phone/03).",
+    "worst": "המכניקה כמעט כולה הקשות, הדחיפה האחרונה תמיד מצליחה, והחפץ עצמו הוא יריעה שטוחה עם פסים מצוירים.",
+    "prototype": "שכבת הסריג כמשטח עם טקסטורה, עמודים כקופסאות חלקות, אין מגרעות, אין דמויות, וסוף בלי משיכה לאחור.",
+    "needs_live": [
+      "האם ההטיה (shear 0.07) נקראת בטלפון",
+      "האם ילד מבין 'מגרעת' בלי לראות אותה",
+      "תחושת ההמתנות (1.3 שניות אחרי דחיפה)",
+      "עוצמת הצלילים",
+      "מהלך מלא עד הסוף: הרובוט לא שיחק (no player for hashE)",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "השלמה קצרה של מקטע רמה א: דחיפה, שלוש שכבות שניות, דחיפה. הרעיון הפיזיקלי טוב, אבל רוב הצעדים הם הקשות, אין דרגת דיוק ואין 'מושלם', שתי ההשלמות זהות, והתחנה נסגרת. החפץ שהילד מושיב הוא משטח שטוח עם פסים מצוירים, בלי מגרעות ובלי דמויות."
+}

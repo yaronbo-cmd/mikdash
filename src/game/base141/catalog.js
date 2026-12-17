@@ -123,7 +123,18 @@ export const MIDRASH = Object.freeze([
   Object.freeze({ id: 'midrash-garb-lavan', kind: 'mark', m: 'garb', c: '#F4F1E8', n: 'בגדי לבן', how: 'בית המדרש: דרגה 3, כהן', rarity: 'heseg', midrash: 1 }),
   Object.freeze({ id: 'midrash-garb-zahav', kind: 'mark', m: 'garb', c: '#E2B33C', n: 'בגדי זהב', how: 'בית המדרש: דרגה 10, כהן גדול', rarity: 'metzuyanut', midrash: 1 }),
 ]);
-export const ALL = Object.freeze([...ALL0, ...ULAM, ...MIDRASH]);
+/* ── s173 ── "סוד גניזת הארון" (docs/specs/sod-haaron-he.md v1.3.1 §14.4, approved by ירון 16.12.2026): the secret's titles, its
+ * emblem, the gold seal and the card. Shown in the badges tab ONLY once owned (§5: no sign of the secret before it is found); handed in
+ * by sod/bridge.js from the secret's save; NOT counted in 31/19. ── */
+export const SOD = Object.freeze([
+  Object.freeze({ id: 'sod-title-yodea', kind: 'title', n: 'יודע הסוד', how: 'נמצא בלשכה שקטה', rarity: 'metzuyanut', sod: 1 }),
+  Object.freeze({ id: 'sod-title-kav', kind: 'title', n: 'הולך בעקבות הקו', how: 'נמצא בלשכה שקטה', rarity: 'metzuyanut', sod: 1 }),
+  Object.freeze({ id: 'sod-title-panas', kind: 'title', n: 'הולך בעקבות הפנס', how: 'נמצא בלשכה שקטה', rarity: 'metzuyanut', sod: 1 }),
+  Object.freeze({ id: 'sod-emblem-shomer', kind: 'pin', n: 'שומר הלשכה', how: 'נמצא בלשכה שקטה, בלילה', rarity: 'metzuyanut', sod: 1 }),
+  Object.freeze({ id: 'sod-seal-gold', kind: 'mark', m: 'symbol', n: 'חותם זהב', how: 'נמצא בלי עזרה', rarity: 'metzuyanut', sod: 1 }),
+  Object.freeze({ id: 'sod-card-gate', kind: 'mark', m: 'card', n: 'הפתח במנהרות הכותל · אזור שער וורן, זיהוי משוער', how: 'נמצא בלשכה שקטה', rarity: 'metzuyanut', sod: 1 }),
+]);
+export const ALL = Object.freeze([...ALL0, ...ULAM, ...MIDRASH, ...SOD]);
 export const byId = (id) => ALL.find((x) => x.id === id) || null;
 export const profOf = (it) => (it && (it.prof || (it.game && GAMES.find((g) => g.k === it.game).prof))) || null;
 /** the collection level's one-time rewards (§9): points → badge / look */

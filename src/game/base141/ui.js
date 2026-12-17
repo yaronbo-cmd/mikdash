@@ -244,7 +244,7 @@ export function createUI(H, B) {
     const head = s.querySelector('.b41-head');
     const tabs = document.createElement('div'); tabs.className = 'b41-tabs'; head.insertBefore(tabs, head.querySelector('.sp'));
     const TABS = [['look', 'הכהן'], ['wear', 'לבוש'], ['tool', 'כלים'], ['badge', 'אותות']];
-    const listOf = (t) => (t === 'look' ? C.LOOKS : t === 'wear' ? [...C.WEAR, ...C.EXCEL] : t === 'tool' ? C.TOOLS : [...C.BADGES, ...C.ULAM.filter((x) => B.owns(x.id) || x.kind !== 'mark' || x.ulam !== 'hall'), ...C.MIDRASH]);
+    const listOf = (t) => (t === 'look' ? C.LOOKS : t === 'wear' ? [...C.WEAR, ...C.EXCEL] : t === 'tool' ? C.TOOLS : [...C.BADGES, ...C.ULAM.filter((x) => B.owns(x.id) || x.kind !== 'mark' || x.ulam !== 'hall'), ...C.MIDRASH, ...(C.SOD || []).filter((x) => B.owns(x.id))]);   // ── s173 ── (the secret's: only once owned)
     const order = (arr) => { const own = arr.filter((x) => B.owns(x.id)), lock = arr.filter((x) => !B.owns(x.id)); return [...own, ...lock]; };
     function draw() {
       tabs.innerHTML = TABS.map(([k, n]) => `<button class="b41-btn b41-tab${tab === k ? ' on' : ''}" data-a="tab" data-k="${k}">${n}${(() => { const c = listOf(k).filter((x) => !B.owns(x.id) && x.seals && B.purse().seals >= x.seals).length; return c ? `<span class="b41-dot" style="top:-9px;left:-9px">${c}</span>` : listOf(k).some((x) => B.isNew(x.id)) ? '<span class="b41-dot" style="top:-7px;left:-7px;min-width:14px;height:14px"></span>' : ''; })()}</button>`).join('');

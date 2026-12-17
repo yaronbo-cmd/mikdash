@@ -5,6 +5,7 @@
  * summer 1981 / today) in front of the gate. The line ends AT the gate: nothing points into the Mount (§0.3).
  * index.js owns the child, the camera and the touch; this file gets them in ctx and returns, each frame, a camera override or null.
  * ── /s173b ── */
+import { owe } from './bridge.js';
 import * as THREE from 'three';
 import { SOD, groundAt, buildRoute, project, pointAt, capOf, aheadOf, segOf, lightsOf, jumpSegs, eyeOf, anchorsOf, surfacesOf, jumpHeading, CAMR } from './route.js';
 import { seeOf, CAL } from './model.js';
@@ -168,8 +169,8 @@ export function createWay(ctx) {
     return see.a;
   }
   function lockJump(n) {
-    const J = jumps[n]; st['jump' + n] = true; save();
-    snd.lock(); buzz(CAL.click); ui.pop('+' + J.pts); jM[n].color.set('#fff1b0');
+    const J = jumps[n], firstJ = !st['jump' + n]; st['jump' + n] = true; if (firstJ) owe(st, J.pts, 'jump' + n); save();
+    snd.lock(); buzz(CAL.click); ui.pop(firstJ ? '+' + J.pts : ''); jM[n].color.set('#fff1b0');
     setTimeout(() => jM[n].color.set('#ffcf4a'), 600);
     // after the lock the camera is the child's again, looking along the line
     cam.h = J.heading; cam.ph = CAMR.ph;
@@ -229,7 +230,7 @@ export function createWay(ctx) {
     glowM.opacity = 0.55 + 0.25 * Math.sin(P.t * 3);
     // the light runs along the way from the slab to the gate in 1.6 s, then stays and breathes; gone as the camera comes back
     { const run = ease((P.t - rise + 0.2) / 1.6); wide.geometry.setDrawRange(0, Math.floor((R.pts.length - 1) * run) * 6); wideM.opacity = back ? 0.7 * (1 - ease((P.t - rise - hold) / 1.0)) : 0.55 + 0.15 * Math.sin(P.t * 2.4); }
-    if (!P.flashed && P.t >= rise + 0.4) { P.flashed = true; ui.flash(); buzz(CAL.long); snd.peak(); snd.layers(); const first = !st.wayPaid; st.wayPaid = true; save(); ui.big('הולך בעקבות הקו', first ? 40 : 0); }
+    if (!P.flashed && P.t >= rise + 0.4) { P.flashed = true; ui.flash(); buzz(CAL.long); snd.peak(); snd.layers(); const first = !st.wayPaid; st.wayPaid = true; if (first) owe(st, 40, 'arc'); save(); ui.big('הולך בעקבות הקו', first ? 40 : 0); }
     if (!P.quoted && P.t >= rise + 3.4) { P.quoted = true; ui.big(null); ui.quote('כאן, אלפיים שנה אחר כך, חיפשו.'); }
     if (P.quoted && P.t >= rise + hold - 0.3) ui.quote(null);
   }

@@ -6,6 +6,7 @@
  * opens the bucket chain (buckets.js: 3 levels, 5/7/9), then the mud, the arch, the vault and the end wall; a knock; "עצור לרגע.
  * הקשב." — one quiet second starts the three echo layers (game sound design), silence, one drop; the lantern is raised: an ordinary
  * wall. "המקום שומר על סודו." Then the fade, and index.js shows today's sealed gate. ── /s173b ── */
+import { owe } from './bridge.js';
 import * as THREE from 'three';
 import { createChain, BCAL, GRADE_NAME } from './buckets.js';
 import { CAL } from './model.js';
@@ -194,7 +195,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
   }
   function levelDone(e) {
     const L = levelNow - 1, best = st.bucketBest[L] || 0, add = Math.max(0, e.sum - best);
-    if (!repeat) { st.bucketBest[L] = Math.max(best, e.sum); save(); }
+    if (!repeat) { st.bucketBest[L] = Math.max(best, e.sum); owe(st, add, 'buckets' + levelNow); save(); }
     if (e.perfect) { perfEl.style.opacity = 1; buzz(CAL.long); snd.peak(); setTimeout(() => (perfEl.style.opacity = 0), 1600); }
     if (HALL) { pop(`מפלס ${levelNow}: ${e.sum}`); chain.done = true; setTimeout(() => { snd.pour(false); stop(); onDone && onDone({ hall: true, sum: e.sum, perfect: e.perfect, grades: e.grades }); }, e.perfect ? 1900 : 1300); return; }
     pop(`מפלס ${levelNow}: ${e.sum}${add && !repeat ? ` (+${add})` : ''}`);
@@ -334,7 +335,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
   }
   function found(i) {
     api.found[i] = true; buzz(CAL.click); snd.glow();
-    if (!st.disc[i] && !repeat) { st.disc[i] = true; save(); pop(`${DISC[i].name} +10`); } else pop(DISC[i].name);
+    if (!st.disc[i] && !repeat) { st.disc[i] = true; owe(st, 10, 'disc' + i); save(); pop(`${DISC[i].name} +10`); } else pop(DISC[i].name);
     if (i === 0) for (let k = 0; k < ND; k += 4) dp.set([5 + (Math.random() - 0.5) * 1.5, 1.5 + Math.random() * 1.2, -K.w / 2 + 0.2 + Math.random() * 0.6], k * 3);
     if (i === 2) { waterM.shininess = 200; waterM.specular.set('#ffffff'); }
   }

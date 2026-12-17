@@ -28,6 +28,9 @@ import * as MIDOT from './games/midot.js';
 import * as EIFO from './games/eifo.js';
 import * as ARON from './games/aron.js';   // ── s173 ── "היכן הארון?" (sod spec §12)
 import { loadSod, storeSod, aronOpen } from '../sod/save.js';
+import { syncSod } from '../sod/bridge.js';
+/** ── s173 ── what the secret earned on its own page is paid into the ONE purse, its titles handed in (sod/bridge.js) */
+export function sodSync() { try { return syncSod(B.saveObj(), { addPoints: (n, why) => B.addPoints(n, why), grant: (id) => BASE.grantItem(id, 'sod'), persist: () => B.persist() }); } catch (e) { return null; } }
 import { GAMES_CSS } from './games/common.js';
 import * as TSOFE from './tsofe/index.js';
 const GAMES = { shemot: SHEMOT.run, mapa: MAPA.run, seder: SEDER.run, shearim: SHEARIM.run, midot: MIDOT.run };
@@ -61,6 +64,7 @@ export function close() { if (root) { root.remove(); root = null; B.hold(false);
 
 /** wave 1: the hub (spec §8) */
 export function open() {
+  sodSync();   // ── s173 ──
   const R = layer();
   const m = state();
   if (m.rank < 1 && (m.log || []).length) m.rank = 1;
@@ -274,5 +278,6 @@ export function mountMidrash(o = {}) {
   } catch (e) { /* the base is away: the links still work */ }
   addEventListener('hashchange', fromHash);
   setTimeout(fromHash, 0);
-  window.__MIDRASH = { open, openProto, close, play, combo, eifo, aron, review, memune, tsofe, state, model: M, data: D, ranks: RK };
+  setTimeout(sodSync, 1200);   // ── s173 ──
+  window.__MIDRASH = { open, openProto, close, play, combo, eifo, aron, sodSync, review, memune, tsofe, state, model: M, data: D, ranks: RK };
 }

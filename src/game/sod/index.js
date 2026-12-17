@@ -25,6 +25,8 @@ import { createWay, KID_GATE } from './way.js';
 import { start81 } from './ch81.js';
 import { startAronPage } from './aron-page.js';
 import { startNight } from './night.js';
+import { owe, woodOf } from './bridge.js';
+import { loadSod, storeSod, gameSaveRaw } from './save.js';
 
 const SAVE_KEY = 'mikdash.sod.v1';
 const D2R = Math.PI / 180;
@@ -34,7 +36,9 @@ export function optsOf(hash = location.hash) {
   return { focus: q.get('focus') !== '0', debug: q.has('debug'), bot: q.get('bot') || null, pr: q.get('pr') ? +q.get('pr') : null, hint: q.has('hint') };
 }
 function hapticsOn() { try { const s = JSON.parse(localStorage.getItem('bh_settings') || '{}'); return s.haptics !== false; } catch (e) { return true; } }
-function putSave(st) { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, sod: st, at: Date.now() })); } catch (e) { /* private mode */ } }
+// ── s173 integration ── one save (sod/save.js): only the real entry (#sod=play) writes it; a test link's save never touches it
+let REAL = false;
+function putSave(st) { if (REAL) storeSod(st); }
 
 /* ───────── the grey world ───────── */
 const GREY = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
@@ -102,7 +106,12 @@ function plainFigure(h) {
 
 /* ───────── the page ───────── */
 export function startSod({ renderer = null, canvas = null, root = document.body, onExit = null, hash = location.hash } = {}) {
-  const O = optsOf(hash), L0 = linkState(hash), st = L0.st;
+  const O = optsOf(hash), L0 = linkState(hash);
+  // ── s173 integration ── #sod=play = the REAL entry (the world's door calls it): the player's own save, written on every change; the
+  // other links keep their test saves (§15.2) and write nothing
+  REAL = L0.mode === 'play';
+  const st = REAL ? loadSod() : L0.st;
+  const WOOD = woodOf(gameSaveRaw());
   // part 7 (§12): #sod=match = "היכן הארון?" of בית המדרש on its own (the game opens it from the midrash hub, #aron)
   if (L0.mode === 'match') {
     const back = () => { try { history.replaceState(null, '', location.pathname + location.search + '#sod=slab'); } catch (e) { /* */ } globalThis.__S173 = startSod({ renderer, canvas, root, onExit, hash: '#sod=slab' }); };
@@ -232,6 +241,24 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
   if (!useDmut) scene.add(hero.root);
   hero.root.visible = true;
   const kid = { x: L0.kid.x, z: L0.kid.z, h: L0.kid.h, vx: 0, vz: 0, act: null };
+  // ── s173 part 8 ── the candle by the door (§13): "המתליע בלילה" opens for one who finished station 2 at level ג (stage 5's save,
+  // G.h130.done 'wood3'); lighting it (a tap) enters the night level — no waiting for night in the world. &candle shows it on a test link
+  const NIGHT_OPEN = WOOD.lv3 || (st.nightLevel | 0) > 0 || /[#&]candle\b/.test(hash);
+  let candleM = null;
+  if (NIGHT_OPEN) {
+    candleM = new THREE.Group(); const c0 = SOD.line[0];
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.55, 10), new THREE.MeshLambertMaterial({ color: '#efe6d2', emissive: '#4a3410', emissiveIntensity: 0.25 })); body.position.y = 0.275; candleM.add(body);
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.1, 12), GREY('#6e6556')); stand.position.y = 0.05; candleM.add(stand);
+    const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.08, 4), new THREE.MeshBasicMaterial({ color: '#222' })); wick.position.y = 0.59; candleM.add(wick);
+    candleM.position.set(c0.x + 1.6, FLOOR, c0.z - 1.2); scene.add(candleM);
+  }
+  function candleHit(x, y) { if (!candleM) return false; const v = candleM.position.clone(); v.y += 0.4; v.project(camera); if (v.z > 1) return false; const sx = (v.x + 1) / 2 * innerWidth, sy = (1 - v.y) / 2 * innerHeight; return Math.hypot(sx - x, sy - y) < 56 && Math.hypot(kid.x - candleM.position.x, kid.z - candleM.position.z) < 9; }
+  function enterNight() {
+    paused = true; cancelAnimationFrame(raf); P.clear(); joyEl.style.display = 'none'; canvas.style.visibility = 'hidden'; ui.style.display = 'none';
+    const lv = Math.min(3, (st.nightLevel | 0) + 1);
+    startNight({ root, lv, st, snd, buzz, save: () => putSave(st), pay: (n) => { owe(st, n, 'night'); putSave(st); },
+      onExit: () => { canvas.style.visibility = ''; ui.style.display = ''; paused = false; last = performance.now(); raf = requestAnimationFrame(frame); } });
+  }
   const groundK = () => (kid.x > ch.x0 && kid.x < ch.x1 && kid.z > ch.z0 && kid.z < ch.z1 ? FLOOR + TT : STAGE2 ? groundAt(kid.x, kid.z) : FLOOR);
   kid.y = groundK();
   const kidY = () => kid.y;   // (smoothed each frame: the passage's steps)
@@ -347,7 +374,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     if (f.role === 'way') { way.up(f); return; }
     // a touch without a drag (≤ the slop, ≤ 250 ms) on the world = an action (a knock); a cancelled pointer is a lift and nothing else
     // (stage 2: a tap on the torch or on 1981's lit opening works on either half: they sit mid-screen; a knock stays the right thumb's)
-    if (e.type === 'pointerup' && WALK.has(mode) && (f.role === 'cam' || f.role === 'joy') && f.moved <= CAL.slop && performance.now() - f.t0 <= CAL.tapMs && !f.bowed) { if (way && way.tap(f.x, f.y)) return; if (mode === 'normal' && f.role === 'cam') tapAt(f.x, f.y); }
+    if (e.type === 'pointerup' && WALK.has(mode) && (f.role === 'cam' || f.role === 'joy') && f.moved <= CAL.slop && performance.now() - f.t0 <= CAL.tapMs && !f.bowed) { if (mode === 'normal' && candleHit(f.x, f.y)) { enterNight(); return; } if (way && way.tap(f.x, f.y)) return; if (mode === 'normal' && f.role === 'cam') tapAt(f.x, f.y); }
   }
   for (const t of ['pointerdown']) canvas.addEventListener(t, onDown);
   for (const t of ['pointermove']) addEventListener(t, onMove);
@@ -394,7 +421,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     } else if (ev === 'cancel') {
       mode = 'normal'; heroAct('idle', { fade: 0.4 }); bowP = 0;
     } else if (ev === 'done') {
-      mode = 'cine'; peakRes = bowDone(st); putSave(st); startPeak(peakRes.first ? 'first' : 'repeat');
+      mode = 'cine'; peakRes = bowDone(st); if (peakRes.pts) owe(st, peakRes.pts, 'bow'); putSave(st); startPeak(peakRes.first ? 'first' : 'repeat');
     }
     if (bow.phase === 'hold' || bow.phase === 'locked') bowP = bow.p;
   }
@@ -548,7 +575,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
   /** the end (§11, §14): the collection card; "ביקרתי" is the player's own tick; 40 points once for the chapter (no fireworks) */
   function finalCard(r) {
     if (O.bot) { BOT.log.push('card'); }
-    const first = !st.ch81Paid; if (first) { st.ch81Paid = true; putSave(st); }
+    const first = !st.ch81Paid; if (first) { st.ch81Paid = true; owe(st, 40, 'ch81'); putSave(st); }
     showCard(`<h2>הולך בעקבות הפנס${first ? ' · +40' : ''}</h2>
 <p style="margin:0 0 4px"><b>כרטיס לאוסף: הפתח במנהרות הכותל</b></p><p style="margin:0 0 6px;opacity:.85">אזור שער וורן · זיהוי משוער</p>
 <p>כאן חיפשו. הארון לא נמצא. המסורת שבמשנה, מקום הגניזה, ודעות החכמים מחכים בבית המדרש.</p>
@@ -700,7 +727,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
     get st() { return st; }, get kid() { return kid; }, get see() { return see; }, get cam() { return cam; }, get mode() { return mode; }, get bow() { return bow; }, get cine() { return cine; },
     get fps() { return fps; }, bot: BOT, hero, scene, camera, renderer, restart, exit, doKnock, tileOf,
     state: () => ({ mode, kid: { x: +kid.x.toFixed(2), z: +kid.z.toFixed(2) }, see: { d: +see.d.toFixed(2), dev: +see.dev.toFixed(2), a: +see.a.toFixed(2) }, seen: cam.seen, knocks: st.slabKnocks, bowed: st.bowed, lineSeg: st.lineSeg, bow: bow.phase, cine: cine ? { t: +cine.t.toFixed(2), lit: cine.lit, done: cine.done } : null, fps: +fps.toFixed(1), log: BOT.log.slice(), heroAct: hero.act, loaded: hero.loaded, y: +kid.y.toFixed(2), way: way ? way.state() : null, c81: ch81 ? ch81.state() : null }),
-    get way() { return way; }, get ch81() { return ch81; }, enter81, camDrag, get P() { return P; },
+    get way() { return way; }, get ch81() { return ch81; }, enter81, camDrag, get P() { return P; }, enterNight, get candle() { return candleM; }, get real() { return REAL; },
   };
   globalThis.__S173 = api;
   return api;

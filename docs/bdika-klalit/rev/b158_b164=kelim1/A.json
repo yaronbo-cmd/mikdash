@@ -1,0 +1,223 @@
+{
+  "row": "b158:b164=kelim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בעמדות), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:155 | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (העמדות הרחוקות במרחק כ-37px לוגיים זו מזו; רדיוס הקשה 40px ב-act-lishkot.js:181) | measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px, כפתורי ניווט 44px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:161,173 (בשלב 2 הכלי נגרר 72px מעל האצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:155 (בשלב 1 כל נגיעה ליד עמדה מניחה כלי מיד ב-pointerdown; אצבע שנייה של צביטה מעל העמדות מניחה כלי). הצביטה נבדקה רק בהליכה: measure:profiles.phone.controls.probes[0].st.phase=walk" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1].stuck.pointersStillDown=0 | measure:edge.cases[2].stuck.pointersStillDown=0" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה והמונה 'סודרו 0 מתוך 12' יושבים על העמדות האחוריות הרחוקות) | code:src/game/h158/act-lishkot.js:172 (תיבת בקשת הממונה 240×56 באמצע המסך, על העמדות האמצעיות)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess (העמדות במרכז-עליון המסך; דורש בדיקה חיה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:151 (כ-20 מילים) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:136-186 (אין קריאה ל-A.hand במשחקון; act3d.js:149 קיים ולא בשימוש) | still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:151 (אין הדגמה בכלל; 'מה שמקדימה חוסם' מוסבר במילים בלבד, ושלב 2 שבו החסימה משנה לא מוצג מראש)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg (בפתיחה רק ציטוט, לא הוראה; העמדה לא בפריים) | measure:profiles.phone.ready.signal=timeout | code:src/game/h158/act-lishkot.js:171 (בשלב 1 הכלי הבא מוצג בפינה עם שמו: זה כן עובד)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:165 (כלי לא נכון: רק טקסט צף 1.4 שניות, בלי סימון בעולם ובלי צליל) | code:src/game/h158/act-lishkot.js:155 (הקשה על עמדה תפוסה בשלב 1: שקט מוחלט)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:157,174 (חסימה: הבהוב על הכלי החוסם וחצים 'גררו הצידה' — טוב) | code:src/game/h158/act-lishkot.js:165 (כלי שגוי: לא אומר איפה הנכון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:117-128 (אין נעילה אחרי טעות)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:124 (40/20/10, לעולם לא מתחת לאפס) | code:src/game/h139/act3d.js:12" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:93 (14 עמדות ל-12 כלים: תמיד 2 פנויות לפינוי) | measure:edge.cases[0..2].stuck.state.phase=act" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg | still:pc/07-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (ההוראה מתכווצת עד 11px; כאן כ-11px) | measure:profiles.phone.hud.smallText (תוויות ניווט 10.5px, 'עד כאן בנוי המשחק' 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה, מונה עם קו מתאר)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:170 (כלי חסום מסומן רק בצבע אפור '#999', ו-fillStyle לא משנה אמוג'י צבעוני: בפועל אין סימון בכלל)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:174 (פעימה כ-1.6 הרץ ל-1.6 שניות)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת ההוראה רחבה מהפס שלה ונוגעת בקצוות)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:151 (משפט ארוך עם מקף ותנאי: קשה לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:90 (מזרק=🏺, מחתה=🥄, מגרפה=🧹, כוס זהב=🏆: אמוג'י שמראים חפץ אחר) | code:src/game/h158/act-lishkot.js:172 ('הממונה' בלי דמות; X.kohen(false) ב-act3d.js:163) | still:phone/05-play-early.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ומסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:136-186" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה היא חומת טקסט של 20 מילים בגופן 11px, בלי יד-רמז",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-lishkot.js:151" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא יקרא משפט ארוך וזעיר. הוא רואה 14 קוביות ואמפורה בפינה ולא יודע שצריך להקיש על קובייה, ובוודאי לא שהמיקום ישנה משהו אחר כך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "שורה של עד 5 מילים ('הניחו כל כלי על עמדה') ויד-רמז שמקישה על עמדה פנויה ונעלמת אחרי ההנחה הראשונה. את כלל החסימה להראות בעולם, לא לכתוב. לאסור במערכת קיצור הוראה מתחת ל-14px.",
+      "retest_he": "צילום טלפון של הפתיחה: שורה עד 5 מילים בגופן 16px, יד שמקישה על עמדה; אחרי הקשה ראשונה היד נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 2 מוסתר בזמן שלב 1: הילד מסדר בעיוורון ואז נענש על החסימה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-lishkot.js:95,112" }, { "type": "code", "ref": "src/game/h158/act-lishkot.js:168" } ],
+      "child_impact_he": "הילד לא יודע שיבקשו ממנו כלים, ולא אילו. כשהכלי המבוקש חסום זה מרגיש כמו מלכודת ולא כמו טעות שלו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות כבר בשלב 1 את 'לוח הבקשות' של הממונה (או לפחות שיבקש כלים מאחר כך), ולהדגים פעם אחת כלי חסום ופינוי שלו.",
+      "retest_he": "ילד שלא ראה את המשחקון מסביר אחרי שלב 1 למה כדאי לשים כלי אחד מכל סוג מקדימה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הפתיחה: אין עבודה ב-10 השניות הראשונות, רק הליכה וציטוט",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }, { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, ms=85354, state.phase=walk" } ],
+      "child_impact_he": "הילד נוחת על רחבה ריקה עם ציטוט מהמשנה. הלשכה לא בפריים, וסמן ה-🏺 בפינה קטן (46px). לא ברור לאן ללכת ומה יקרה שם.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/twin.js:87",
+      "fix_he": "בפתיחה: שורה 'לכו ללשכת הכלים' וחץ בעולם, או הקשה על הסמן שמביאה ישר לעמדה (כלל 26). את הציטוט לשים אחרי ההגעה.",
+      "retest_he": "מפתיחת הקישור ועד הקשה ראשונה על עמדה: פחות מ-15 שניות בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההוראה, המונה ותיבת הבקשה מכסים עמדות בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/08-edge-rapid-taps.jpg" }, { "type": "code", "ref": "src/game/h158/act-lishkot.js:171-172" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" } ],
+      "child_impact_he": "העמדות האחוריות הרחוקות נמצאות מתחת לפס ההוראה ולמונה; הכלים שהונחו שם מוסתרים בחלקם. בשלב 2 תיבת הממונה (240×56) יושבת על העמדות האמצעיות בדיוק כשצריך לחפש בהן.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (A.hintY קבוע 96 אם המשחקון לא מזיז)",
+      "fix_he": "להעביר את ההוראה והמונה לפס עליון צר מעל השולחן או לשים A.hintY; את בקשת הממונה להצמיד לפינה. במצלמה של הטלפון להרחיק או לסובב כך שכל העמדות מתחת לפס.",
+      "retest_he": "צילום טלפון 800×360 וגם 640×360 בשלב 1 ובשלב 2: אף עמדה לא מתחת לטקסט או לתיבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי המגע של העמדות הרחוקות קטנים מ-48px; ברמות 2–3 עוד יותר",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h158/act-lishkot.js:146,181" }, { "type": "code", "ref": "src/game/h158/m-lishkot.js:93" }, { "type": "guess", "ref": "רמה 2 (9 טורים) ורמה 3 (11 טורים) לא צולמו: measure:levels[*].skipped" } ],
+      "child_impact_he": "בצד הרחוק העמדות במרחק כ-37px זו מזו, ושורה קדמית ואחורית מתערבבות באלכסון. אצבע של ילד תניח את הכלי בעמדה הלא נכונה, ואין דרך לתקן בשלב 1.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה פרונטלית יותר על השולחן, או להבליט את העמדה שמתחת לאצבע לפני השחרור (הנחה ב-pointerup ולא ב-pointerdown).",
+      "retest_he": "מדידה בצילום טלפון בכל שלוש הרמות: מרכזי עמדות שכנות במרחק 48px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב 1 ההנחה קורית מיד בנגיעה: צביטה או גרירת מבט מעל השולחן מניחות כלים",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-lishkot.js:155" }, { "type": "code", "ref": "src/game/h139/act3d.js:107-113" } ],
+      "child_impact_he": "ילד שמנסה לצבוט לזום או לגרור באגודל ימין כדי להסתכל, ומתחיל מעל העמדות, מניח כלי בלי לרצות, ואין ביטול.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "להניח רק ב-pointerup של הקשה קצרה עם אצבע אחת; אצבע שנייה מבטלת את ההנחה ועוברת למצלמה.",
+      "retest_he": "צביטה וגרירת אגודל ימין שמתחילות על עמדה בשלב 1: המונה 'סודרו' לא עולה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון: כלי שגוי מקבל רק טקסט צף, והקשה על עמדה תפוסה שקטה לגמרי",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-lishkot.js:155" }, { "type": "code", "ref": "src/game/h158/act-lishkot.js:165" }, { "type": "code", "ref": "src/game/h139/act3d.js:150-151" } ],
+      "child_impact_he": "הילד מקיש על כף במקום מזרק ורואה מילים שעולות ונעלמות תוך פחות משנייה וחצי, בלי צליל ובלי סימון בעולם. הוא ינסה עמדה אחרי עמדה עד שיפגע, וזה לא עולה לו כלום. בשלב 1 הקשה על עמדה תפוסה לא עושה כלום, והוא לא יודע אם המשחק נתקע.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כלי שגוי: הכלי מורם ורועד וחוזר, צליל טעות, והממונה מצביע על הצללית המבוקשת. עמדה תפוסה: הכלי שעליה קופץ וצליל קצר. להחליט אם ניחוש עולה בניקוד.",
+      "retest_he": "רצף פריימים של הקשה על כלי שגוי ועל עמדה תפוסה: תגובה בעולם וצליל תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסימון האפור של כלי חסום לא עובד על אמוג'י",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-lishkot.js:170" }, { "type": "code", "ref": "src/game/h139/act3d.js:121" } ],
+      "child_impact_he": "הכוונה הייתה שכלי חסום ייראה אפור; אמוג'י צבעוני מתעלם מצבע המילוי, אז הילד לא רואה מראש מה חסום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:121",
+      "fix_he": "globalAlpha נמוך או מנעול קטן מעל כלי חסום, ולא רק צבע.",
+      "retest_he": "צילום בשלב 2 עם כלי אחורי חסום: הוא נראה שונה מכלי פנוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה נכונה: מזרק, מחתה, מגרפה, הממונה",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-lishkot.js:90" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/08-edge-rapid-taps.jpg" } ],
+      "child_impact_he": "בן 9 לא יודע מה זה מזרק או מגרפה. האמוג'י מלמדים אותו דבר שגוי: מטאטא, כפית, גביע ספורט. 'הממונה מבקש' — אבל אין שום ממונה על המסך.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "דגמי תלת־ממד של הכלים (או לפחות צלליות נכונות), וממונה אמיתי מהסט החדש שמחזיק את הבקשה.",
+      "retest_he": "צילום: כל כלי מזוהה כצורתו; דמות הממונה בפריים בשלב 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלים הם אמוג'י שטוחים שמצוירים על הקנבס, והעמדות הן קופסאות חשופות",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-lishkot.js:149" }, { "type": "code", "ref": "src/game/h158/act-lishkot.js:170-173" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "החפץ שהילד פועל עליו הוא סמל צבעוני מרחף מעל קובייה חומה. זה נראה כמו אבטיפוס ולא כמו לשכה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54",
+      "fix_he": "דגמי כלים בתלת־ממד עם חומר כסף/זהב, ועמדות/מדפים בנויים.",
+      "retest_he": "צילום טלפון ומחשב בשלב 1 ו-2: כלים ועמדות בנפח וחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים מתחת ל-12px בנייד (הוראה 11px, ניווט עליון 10.5px)",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallText (gm-db 10.5px, gm-k 11px)" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" } ],
+      "child_impact_he": "בטלפון בידיים של ילד הטקסט החיוני קטן מכדי לקרוא, והפס העליון צפוף (מרווח 2px, 'צוותים' חופף ל'מסך הבית').",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "מינימום 14px לטקסט משחק ו-16px להוראה; להסתיר את פס הניווט בזמן משחקון או להקטין את מספר הכפתורים.",
+      "retest_he": "מדידת DOM וקנבס בזמן המשחקון בטלפון: אין טקסט מתחת ל-12px ואין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה גולשת מהפס שלה בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "האותיות הראשונות והאחרונות נוגעות בקצה הפס ונראות חתוכות.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לקצר את ההוראה (ראו ממצא ראשון) או לשבור לשתי שורות.",
+      "retest_he": "צילום טלפון: ריווח פנימי של לפחות 12px משני הצדדים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין מצב תקוע ואין עונש: תמיד יש 2 עמדות פנויות, הניקוד לא יורד מתחת לאפס, ואין טיימר. בחסימה יש הבהוב על הכלי החוסם וחצים 'גררו הצידה'.",
+    "worst": "ילד בן 9 בטלפון לא יבין מה לעשות: משפט של 20 מילים בגופן 11px, בלי יד-רמז, ושלב 2 שבגללו הסידור חשוב לא מוצג בכלל. ברגע הטעות הוא מקבל רק מילים שנעלמות.",
+    "prototype": "אמוג'י שטוחים במקום כלים (ומאוירים לא נכון), עמדות שהן קופסאות חשופות בצבע אחיד, וממונה שמדבר בלי להופיע.",
+    "needs_live": [
+      "האם ילד מבין לבד שצריך להקיש על עמדה ומה הקשר לשלב 2",
+      "דיוק ההקשה על העמדות הרחוקות באצבע של ילד, ברמות 1–3",
+      "צביטה וגרירת אגודל ימין מעל השולחן בזמן שלב 1",
+      "נוחות האגודלים כשהעמדות במרכז-עליון המסך",
+      "כמה זמן לוקח להגיע מהפתיחה לעמדה",
+      "שלב 2 ורגע הסיום לא צולמו כלל (play.ended=false)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האמוג'י מציגים כלים בצורה לא נכונה: מגרפה כמטאטא, מחתה ככפית, כוס זהב כגביע ספורט, מזרק כאמפורה",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; src/game/h158/m-lishkot.js:90",
+      "verified": false
+    },
+    {
+      "claim_he": "רשימת הכלים ובקשת הממונה לשלושה כלים אינן מסומנות 'המחשה'",
+      "rule_or_source": "כלל 37; משנה תמיד ג, ד מצוטטת רק לגבי 'תשעים ושלשה כלי כסף וכלי זהב'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (סידור שקובע אחר כך מה חסום), אבל בטלפון היא לא מובנת לילד: הוראה ארוכה וזעירה, בלי יד-רמז, ושלב 2 מוסתר. העמדות הרחוקות קטנות ומכוסות בטקסט, וטעות מקבלת רק מילים צפות. הכלים הם אמוג'י על קופסאות חשופות."
+}

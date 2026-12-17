@@ -138,6 +138,8 @@ test('run 5: the Nikanor gold blueprint (stage 4) goes once stage 6 hangs the do
   const notYet = { h128: { v: 1, done: ['sea1'], cap: {} } };
   assert.equal(nikHung(null), false); assert.equal(nikHung({}), false); assert.equal(nikHung(notYet), false);
   assert.equal(nikHung(hung), true); assert.equal(nikHung({ h128: { done: [], cap: { done: 1 } } }), true, 'st.cap.done alone');
+  assert.equal(nikHung({ st: { nikanor: { done: 1 } } }), true, 'stage 06 done (a world seeded finished, no G.h128)');
+  assert.equal(nikHung({ st: { nikanor: {} }, h128: { done: [] } }), false);
   assert.equal(nikShown(false, notYet, true), false, 'before neila: never');
   assert.equal(nikShown(true, notYet, true), true, 'after neila, doors not hung: the blueprint');
   assert.equal(nikShown(true, null, true), true, 'no save to read: as build 168');

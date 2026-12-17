@@ -174,8 +174,13 @@ export function sync(X, M) {
   SH.neila = !!st.neila; nikSync();
   // ── /b171 ──
 }
-/** ── b171 ── are Nikanor's doors hung? (stage 6's existing save: G.h128.done has 'capstan', or its st.cap.done) — pure, the tests read it */
-export function nikHung(g) { const s = g && g.h128; return !!(s && ((Array.isArray(s.done) && s.done.includes('capstan')) || (s.cap && s.cap.done))); }
+/** ── b171 ── are Nikanor's doors hung? (stage 6's existing save: G.h128.done has 'capstan', or its st.cap.done; or the whole stage 06 is
+ *  done — state.js isDone(G, 'nikanor') = G.st.nikanor.done: a world seeded finished (#shift157) has no G.h128) — pure, the tests read it */
+export function nikHung(g) {
+  if (!g) return false;
+  if (g.st && g.st.nikanor && g.st.nikanor.done) return true;
+  const s = g.h128; return !!(s && ((Array.isArray(s.done) && s.done.includes('capstan')) || (s.cap && s.cap.done)));
+}
 /** ── b171 ── the blueprint: shown from neila on, until the doors are hung (rule on); as build 168 with ?k69=0 */
 export function nikShown(neila, g, on = K69.on) { return !!neila && !(on && nikHung(g)); }
 function nikSync() {

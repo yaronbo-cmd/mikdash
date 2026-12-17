@@ -1,0 +1,195 @@
+{
+  "row": "b160:b164=lechem1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:38 — 'רודים' מודד שתי גרירות נפרדות; בעכבר אין 'יחד', וההודעה 'שני האגודלים יחד!' לא ניתנת לביצוע"},
+        {"test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה ליד התחנה); בתוך המשחקון רק מהקוד: src/game/h109/director.js:390, לא נמדד"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:107 — dn לא בודק e.button, ימני נתפס כיד העבודה"},
+        {"test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space reacted=false); code:src/game/h109/director.js:399 — רק Esc במבט על"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — הוראה על 'אגודלים' במחשב, כפתור 'אפו' עגול במרכז התחתון"}
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "זום החוצה (גלגלת, צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.probes[pinch-zoom-out].distRatio=4.98 (בטלפון עובד, בהליכה בלבד); בתוך המשחקון לא נמדד"},
+        {"test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154-157 — קנבס המשחקון במסך מלא עם pointer-events:auto נשאר מעל העולם במבט על; OrbitControls על #c לא מקבל עכבר; code:src/game/h109/director.js:1179 — הקנבס לא מתעדכן במבט על (ציור קפוא)"},
+        {"test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מוסתר", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — המגש הדו־ממדי מצויר על חזה הכוהן במרכז; still:phone/06-hit.jpg — התנור הוא ציור שטוח במרכז המסך, אין חפץ תלת־ממדי לזום אליו"},
+        {"test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "still:pc/07-play-early.jpg, pc/09-end-budget.jpg — אותה עמדה (cam.pos [-138,26,-44] בכל צילומי המשחק)"},
+        {"test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:349 — יש סרט לשולחן בהיכל, אבל הרובוט לא הגיע לסוף (play.ended=false)"}
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h160/act-lishkot4.js:20-50 — אין פיזיקה, הכול ציור דו־ממדי"},
+        {"test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — הכוהן והשולחן על הרצפה"},
+        {"test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:27 — הדופן עוקבת ישר אחרי הסמן (y/220), בלי איחור או משקל"},
+        {"test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:22,24-27 — clamp ל-1: גרירת שתי הדפנות עד הסוף נותנת d=0 = 40 נק' תמיד; code:src/game/h160/m-lishkot4.js:47 + act-lishkot4.js:38 — שתי לחיצות בלי גרירה נותנות v=0,0 → d=0 → 'שלם' 40 נק'"}
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — פתח הלשכה בעזרה; code:src/game/world/grid.js:2423 (כתובת בספר)"},
+        {"test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h160/world160.js:21 — 12 קופסאות BoxGeometry על השולחן; code:src/game/h160/plan160.js:102 — st.deliv={} בתחילת המשמרת הבאה, הלחם נעלם"},
+        {"test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-187 — end() מסיר את A.G (השולחן והכוהן) ואת הקנבס; אין צילום סוף (play.ended=false)"},
+        {"test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:20-50 — אין snapAt, ולכן kit160 לא קורא ל-midSave (src/game/h160/kit160.js:42); רענון מתחיל את הזוגות מההתחלה"},
+        {"test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js:43 — ended מונע סיום כפול; act3d.js:97 A.finished"}
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[] ; errors=[]"},
+        {"test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:25,38,46 — כל פעולה בודקת phase; kit160.js:31 claim מחזיר null אחרי done"},
+        {"test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'"},
+        {"test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'"},
+        {"test_he": "קלט בזמן מבט על לא משנה את המשחק", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-113 — dn בודק רק landed/finished, לא מבט על; up() של 'פדל' ו'רודים' (act-lishkot4.js:36-38) מפעילים takeOut/rada בזמן שהמשחקון 'ממתין' (השערה סטטית)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "עקיפת התבנית: מושכים את שתי הדפנות עד הסוף ותמיד 'שווה'",
+      "dim": 10, "severity": "S1",
+      "evidence": [{"type": "code", "ref": "src/game/h160/m-lishkot4.js:22"}, {"type": "code", "ref": "src/game/h160/m-lishkot4.js:24-27"}, {"type": "code", "ref": "src/game/h160/act-lishkot4.js:27"}],
+      "child_impact_he": "ילד בן 12 מגלה תוך ניסיון אחד: גוררים כל דופן למעלה עד שהיא נעצרת, ושתיהן בדיוק 1.0. ניקוד מלא בכל זוג בלי שום דיוק. המיומנות 'להרים שווה' נעלמת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יעד גובה משתנה (קו ירוק שזז בכל זוג) או עצירה בגובה שאינו התקרה; לא להשתמש בקצה ה-clamp כגובה חוקי.",
+      "retest_he": "לגרור את שתי הדפנות עד הסוף וללחוץ 'אפו': אסור לקבל 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקיפת הרדייה: שתי לחיצות בלי גרירה = לחם 'שלם' בניקוד מלא",
+      "dim": 10, "severity": "S1",
+      "evidence": [{"type": "code", "ref": "src/game/h160/act-lishkot4.js:38"}, {"type": "code", "ref": "src/game/h160/m-lishkot4.js:45-48"}],
+      "child_impact_he": "לחיצה בצד שמאל ולחיצה בצד ימין, בלי להחליק בכלל: שתי המהירויות 0, ההפרש 0, ומקבלים 40 ו'שלם'. גם גרירה בכיוון ההפוך נותנת 0. המשחקון כולו (תבנית + רדייה) נפתר בלי מיומנות, כולל 3 כוכבים ועלייה ברמה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לדרוש מרחק מינימלי שמאלה (למשל 120px) ומהירות מינימלית; בעכבר למדוד גרירה אחת שמזיזה את הלחם, לא שתיים נפרדות.",
+      "retest_he": "שתי לחיצות במקום ובלי תנועה בשלב הרדייה: אסור לקבל ניקוד או 'שלם'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, ליד התחנה: הגלגלת, הכפתור הימני והמקלדת לא עושים כלום",
+      "dim": 5, "severity": "S1",
+      "evidence": [{"type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false"}, {"type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false"}, {"type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false"}, {"type": "still", "ref": "pc/03-wheel-out.jpg"}, {"type": "still", "ref": "pc/06-after-keys.jpg"}],
+      "child_impact_he": "שחקן מחשב מגלגל לזום, לוחץ ימני להסתכל, מנסה WASD וחצים: התמונה לא זזה בכלל. בטלפון הצביטה כן עובדת (distRatio 4.98), כך שבמחשב העולם מרגיש נעול.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (גלגלת בהליכה רק מבטלת טיסה); src/game/twin.js (אין wheel ואין keydown)",
+      "fix_he": "בהליכה: גלגלת = זום החוצה עד מבט על, ימני = הסתכלות, WASD/חצים = הליכת הכוהן. פעם אחת בתשתית.",
+      "retest_he": "גלגלת, ימני ו-WASD ליד התחנה ב-1600×900: המצלמה זזה והכוהן הולך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון: כפתור ימני נבלע כיד עבודה, ואין מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h139/act3d.js:107-113"}, {"type": "code", "ref": "src/game/h139/act3d.js:158"}, {"type": "code", "ref": "src/game/h109/director.js:399"}],
+      "child_impact_he": "גרירה ימנית כדי להסתכל סביב מרימה דופן או מוציאה לחם במקום. אין מקש לאפו או לרדייה. כלל 61 (ימני מסתכל סביב) לא מתקיים בתחנה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-dn של act3d להחזיר את button 2 למבט (או להעביר לבמאי), ולהוסיף מקשים בסיסיים (רווח = הכפתור החי).",
+      "retest_he": "גרירה ימנית בשלב התבנית: המצלמה זזה והדופן לא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מכניקת 'שני אגודלים יחד' לא הותאמה לעכבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h160/act-lishkot4.js:38"}, {"type": "code", "ref": "src/game/h160/act-lishkot4.js:42"}, {"type": "still", "ref": "pc/08-play-mid.jpg"}],
+      "child_impact_he": "במחשב ההוראה מדברת על אגודלים. בעכבר אפשר רק אחת אחרי השנייה, וההודעה 'שני האגודלים יחד!' דורשת משהו בלתי אפשרי. 'יחד' הופך לשתי גרירות בזמנים שונים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:44 (mouse = finger אחד, אין מצב עכבר ב-stationAct)",
+      "fix_he": "גרסת עכבר: גרירה אחת שמושכת את הלחם ומודדת יציבות קו; טקסט הוראה נפרד לעכבר.",
+      "retest_he": "במחשב: הוראה בלי 'אגודלים' ומשימת רדייה שאפשר לבצע בעכבר אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חפצי העבודה הם ציורים שטוחים על המסך: דפנות, תנור ולחמים",
+      "dim": 3, "severity": "S1",
+      "evidence": [{"type": "code", "ref": "src/game/h160/act-lishkot4.js:45-49"}, {"type": "still", "ref": "phone/06-hit.jpg"}, {"type": "still", "ref": "pc/08-play-mid.jpg"}],
+      "child_impact_he": "התנור הוא אליפסה חומה במרכז המסך, הלחמים מלבנים בהירים, הדפנות פסים צהובים. אין חפץ בעולם, ולכן גם הזום והמבט לא מגיעים לעבודה. נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:24 (stationAct: draw על קנבס act3d)",
+      "fix_he": "תבנית זהב, תנור ולחמים כמודלים תלת־ממדיים ליד הפתח; הקנבס רק לרמזים.",
+      "retest_he": "צילום בשלב התנור: התנור והלחמים בעולם, בנפח, מאחוריהם הלשכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט על במשחקון: קנבס מלא נשאר מעל העולם, קפוא, וחוסם את העכבר",
+      "dim": 6, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h139/act3d.js:154-157"}, {"type": "code", "ref": "src/game/h109/director.js:1179"}, {"type": "code", "ref": "src/game/h109/director.js:350-352"}],
+      "child_impact_he": "גלגול החוצה פותח מבט על, אבל התנור הצבוע נשאר קפוא באמצע המסך, ואי אפשר לסובב או לזום בעכבר (הקנבס בולע את האירועים). לחיצה שם עלולה להוציא את הלחם 'בעיוורון'. נשאר רק 'חזרה לעבודה'.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "במבט על: להסתיר את קנבס המשחקון (pointer-events:none, display:none) ולחסום dn כשהבמאי במבט על.",
+      "retest_he": "בתוך התחנה: גלגלת עד מבט על, לגרור ולזום בעכבר, ללחוץ בעולם: העולם זז והמשחקון לא משתנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכוהן במרכז, והמגש המצויר עליו",
+      "dim": 6, "severity": "S2",
+      "evidence": [{"type": "still", "ref": "pc/08-play-mid.jpg"}, {"type": "still", "ref": "phone/05-play-early.jpg"}, {"type": "code", "ref": "src/game/h160/act-lishkot4.js:26"}],
+      "child_impact_he": "המגש הבהיר וכפתור 'אפו' מצוירים על גוף הכוהן באמצע המסך. נגד כלל 13 (הכוהן בשליש השמאלי) וכלל 12 (שום דבר לא מסתיר אותו).",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את הכוהן לשליש השמאלי ולצייר את החפץ בעולם ליד הידיים שלו.",
+      "retest_he": "צילום בשלב התבנית: הכוהן שלם ופנוי משכבת הקנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה בעולם: 12 קופסאות, והן נעלמות במשמרת הבאה",
+      "dim": 12, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h160/world160.js:21"}, {"type": "code", "ref": "src/game/h160/plan160.js:102"}],
+      "child_impact_he": "מה שנשאר מהעבודה הוא ערימת קופסאות שטוחות על השולחן, ובתחילת המשמרת הבאה הן נמחקות. הילד לא רואה את הלחם שלו נשאר.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h160/plan160.js:102 (st.deliv מתאפס לכל הלשכות)",
+      "fix_he": "מודל לחם אמיתי, ושמירת הלחם על השולחן עד ההחלפה הבאה בפועל.",
+      "retest_he": "לסיים, להתחיל משמרת חדשה, לטעון מחדש ולהסתכל על השולחן מלמעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירה באמצע: רענון מתחיל את הזוגות מההתחלה",
+      "dim": 12, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h160/kit160.js:42"}, {"type": "code", "ref": "src/game/h160/act-lishkot4.js:20-28"}],
+      "child_impact_he": "ברמה 3 (שלושה זוגות) יציאה באמצע מאבדת את מה שנעשה. לשכות אחרות שומרות דרך snapAt, כאן לא.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "להוסיף snapAt: ['whole','crack'] ללחם הפנים.",
+      "retest_he": "ברמה 3, אחרי זוג אחד: רענון וחזרה, ממשיכים מזוג 2.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לחם שרוף מעט נראה זהה לזהוב: רק המסגרת מסמנת",
+      "dim": 10, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h160/act-lishkot4.js:47"}, {"type": "code", "ref": "src/game/h160/m-lishkot4.js:16"}],
+      "child_impact_he": "הצבע נעצר ב-b=1.1 אבל הזהוב עד 1.35 והמקסימום 1.6. אחרי החלון הלחם נראה אותו דבר, רק המסגרת הזהובה נעלמת. 'צד אחד שחום מדי' מפתיע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "הצבע ממשיך להשחים עד MAX, כך שרואים 'יותר מדי'.",
+      "retest_he": "לחכות אחרי הזהוב ולראות שהלחם כהה יותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: יותר ממיליון משולשים בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [{"type": "measure", "ref": "profiles.phone.load[play-mid].triangles=1005756, calls=164"}, {"type": "measure", "ref": "profiles.pc.load[play-mid].triangles=2007874, calls=305"}],
+      "child_impact_he": "פי 2 מתקציב 500 אלף בנייד. ייתכן גמגום בטלפון זול. אינדיקציה בלבד.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, LOD לעולם בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "התחנה בעולם, בפתח הלשכה, בלי שגיאות קונסול, והמודל שומר מפני לחיצות כפולות.",
+    "worst": "המיומנות ניתנת לעקיפה מלאה: דפנות עד הסוף ושתי לחיצות בלי תנועה נותנות ניקוד מושלם. במחשב הגלגלת, הימני והמקלדת לא עובדים ליד התחנה.",
+    "prototype": "כל חפצי העבודה (דפנות, תנור, לחמים) הם ציורים שטוחים על המסך, והתוצאה בעולם היא 12 קופסאות.",
+    "needs_live": ["גלגלת בתוך המשחקון ומבט על: האם הקנבס חוסם את העכבר", "תחושת הגרירה של הדפנות והרדייה", "FPS בטלפון אמיתי (מעל מיליון משולשים)", "רענון באמצע וכניסה חוזרת (הרובוט דילג)", "רמות 2 ו-3 (לא צולמו)", "האם ילד רוצה לשחק שוב"]
+  },
+  "sources_flags": [
+    {"claim_he": "הלחם נמחק מהשולחן בתחילת כל משמרת, אבל לחם הפנים נשאר משבת לשבת.", "rule_or_source": "מנחות יא, ז (נותנים לחם חדש בשבת ומסלקים את הישן); code:src/game/h160/plan160.js:102", "verified": false},
+    {"claim_he": "הלחמים מוצגים כלוחות שטוחים, בלי צורת 'תיבה פרוצה' עם קרנות.", "rule_or_source": "מנחות יא, ד (קרנותיו שבע אצבעות); code:src/game/h160/world160.js:21", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "תחנת לחם הפנים יושבת במקומה בעולם ויציבה, אבל המיומנות נעקפת לגמרי: דפנות עד הקצה ושתי לחיצות בלי גרירה נותנות ניקוד מושלם. במחשב אין זום, מבט או מקלדת ליד התחנה, ובתוך המשחקון הכפתור הימני נבלע. חפצי העבודה הם ציורים שטוחים, והתוצאה בעולם היא קופסאות שנמחקות במשמרת הבאה."
+}

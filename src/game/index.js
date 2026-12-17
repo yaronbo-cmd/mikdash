@@ -93,6 +93,8 @@ import { makePack161 } from './h161/pack161.js';   // ── b161 ── (build 
 import { makePack162 } from './h162/pack162.js';   // ── b162 ── (build 162: Phase B wave 6 = the calendar, docs/specs/shlav-b-he.md §13.1 item 6) ── /b162 ──
 import { makePack163 } from './h163/pack163.js';   // ── b163 ── (build 163: Phase B wave 7 = together without a server, docs/specs/shlav-b-he.md §9, §13.1 item 7) ── /b163 ──
 import { makePack164 } from './h164/pack164.js';   // ── b164 ── (build 164: Phase B wave 8 = the rest of the year, docs/specs/shlav-b-he.md §13.1 item 8) ── /b164 ──
+import { wrapPack172 } from './h172/pack172.js';   // ── b172 ── (build 172: the forks inside a Phase B shift, spec v4.5.1 §1.1א) ── /b172 ──
+import { b172On, b172Page } from './b172.js';   // ── b172 ── ── /b172 ──
 import { makePack159 } from './h159/pack159.js';   // ── b159 ── (build 159: Phase B wave 3 = rank 3 "ותיק", docs/specs/shlav-b-he.md §13.1 item 3) ── /b159 ──   // ── b158 ── (build 158: Phase B wave 2 = rank 2 "מיומן", docs/specs/shlav-b-he.md §13.1 item 2) ── /b158 ──
 import { makePack157 } from './h157/pack157.js';   // ── b157 ── (build 157: Phase B wave 1 — one shift in the Temple at night, docs/specs/shlav-b-he.md §13.2) ── /b157 ──
 import { makePack01 } from './h139/pack.js';   // ── h139 ── (build 139: the NEW stage 01 "אתר הר הבית", the same director) ── /h139 ──
@@ -404,7 +406,9 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const B164_RANK = /[?&#]rank164\b/.test(B157_QS);
   const B164_YOM = (() => { const f = /[?&#]yom164=(chol|erevpesach|erev|shabbat|rc|omer|cholpesach|sukkot|chanukah|shavuot|bikurim|rh|taanit|yk|hoshana|shmini|pesachsheni|karoz|shulchani|truma|hakhel)\b/.exec(B157_QS); return f ? f[1] : null; })();
   const B164_CHAI = /[?&#]chai164\b/.test(B157_QS);
-  const B164_ON = !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS);
+  // ── b172 ── build 172: #tzomet172=ptiha|ketoret (&role172=<role>) = a fresh game at a fork of the shift (rank 4/5); ?b172=0 = no forks ── /b172 ──
+  const B172_PAGE = b172Page(B157_QS), B172_ON = b172On(B157_QS);
+  const B164_ON = !!B172_PAGE || !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS);
   const B164_KEEP = (() => { try { return !!globalThis.__B164_KEEP; } catch (e) { return false; } })();
   if (B164_ON && !B164_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /b164 ──
@@ -4745,7 +4749,9 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     try { if (H9 && (H9.site !== 'mishmar' || H9.__w !== 164) && H9.dispose) H9.dispose(); } catch (e) { /* */ }
     if (H9 && H9.site === 'mishmar' && H9.__w === 164) return H9;
     if (B164_RANK && !G.h164) { G.h164 = { v: 8, rank: 5, learned: 2, intro: 1, stars: 140 }; }
-    const pack = makePack164({ test: B164_TEST, start: B164_START, from161: G.h161 || null, from162: G.h162 || null, yom: B164_YOM, chai: B164_CHAI, setTime: (k) => { try { b157Hold = true; W.setTimeOfDay(k); tod = k; } catch (e) { /* */ } }, restoreTime: () => { b157Hold = false; tod = null; syncTime(); } });
+    if (B172_PAGE && !G.h164) { G.h164 = { v: 8, rank: B172_PAGE.fork === 'ketoret' ? 5 : 4, learned: 2, intro: 1, stars: 140 }; }   // ── b172 ── ── /b172 ──
+    const pack0 = makePack164({ test: B164_TEST, start: B164_START, from161: G.h161 || null, from162: G.h162 || null, yom: B164_YOM, chai: B164_CHAI, setTime: (k) => { try { b157Hold = true; W.setTimeOfDay(k); tod = k; } catch (e) { /* */ } }, restoreTime: () => { b157Hold = false; tod = null; syncTime(); } });
+    const pack = B172_ON ? wrapPack172(pack0, B172_PAGE || {}) : pack0;   // ── b172 ── (the forks; ?b172=0 = build 168's shift) ── /b172 ──
     H9 = dirNew({ G: () => G, persist: () => persist(), emit: (t, d) => emit(t, d), stages: S0, view, ui, sfx, haptic, juice: () => JU, score: SCR,
       bonus: (n, why, label) => scoreBonus(n, why, label), twin: () => TW, onDone: () => b164Done(), pack });
     try { H9.__w = 164; } catch (e) { /* */ }
@@ -5429,6 +5435,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   { const goal0 = act.goal, kb0 = act.kingsBest; act.goal = () => { if (H109_ON && frontier(G, S)) { frontCard(); return false; } return goal0(); }; act.kingsBest = (a) => (H109_ON && frontier(G, S) ? null : kb0(a)); }
   // ── /h128 ──
   act.jobPill = (a) => {
+    if (B172_ON && H9 && H9.site === 'mishmar') { try { const ph = H9.pill && H9.pill(); if (ph) return ph; } catch (e) { /* */ } return ''; }   // ── b172 ── (rule 67 r1: in the shift the pill does not name the next building stage) ── /b172 ──
     if (H109_ON && frontier(G, S)) { const [k, b] = frontLine(G, S, stageById).split(' · '); return `<span class="gm-k">${esc(k)}</span><span><b>${esc(b || '')}</b></span>`; }   // ── h128 ── (the frontier: the old game does not take the next stage over) ── /h128 ──
     try { if (h9Own() && H9.pill) { const ph = H9.pill(); if (ph) return ph; } } catch (e) { /* */ }   // ── h114 ── (the stage's own count, not the old survey's "מדידה") ── /h114 ──
     if (SC) return `<span class="gm-k">${esc(JB.jobName('strike', SC.id))}</span><b class="gm-sc-n">${isoNum(Math.min(SC.n, SC.of))} מתוך ${isoNum(SC.of)}</b><span><span class="gm-sub">${twinOn() ? "הקישו על 'עבודה' כשהטבעת נסגרת על הזהב" /* ── crafta19 ── (the button's name under two thumbs) ── /crafta19 ── */ : 'הקש על הכהן כשהטבעת נוגעת בזהב'}</span></span>`;

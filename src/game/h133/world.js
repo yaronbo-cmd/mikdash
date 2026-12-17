@@ -200,7 +200,9 @@ const keepCountAll = keepCount;   // ── b171 ── ── /b171 ──
 function keeps(X, Mt, D, done, M) {
   // ── b171 ── (rule 69, the owner's decision on question 6: the things of the finished levels at works 2–4 GO — condition A: they stand
   //    only while their own act runs; ?k69=0 = build 168's world. Work 1's fit stones are on the pit's sheet (no BOOK entry): as before) ── /b171 ──
-  const keepCount = (dn, k) => (k === 'nail' || k69Shown('s10.keep.' + k, M) ? keepCountAll(dn, k) : 0);
+  // ── b171 run 8 ── (work 1's fit stones too, now that they have their address, BOOK.s10 keep:w1: they stand only while the choosing's act
+  //    (nail) runs. The old line, kept: k === 'nail' || k69Shown(…) — work 1's always) ── /b171 ──
+  const keepCount = (dn, k) => (k69Shown('s10.keep.' + k, M) ? keepCountAll(dn, k) : 0);
   const Tt = X.THREE;
   const n1 = keepCount(done, 'nail'); for (let i = 0; i < n1; i++) { const [x, y, z] = pitXYZ(S10.keep.w1[0] + i * 0.9, 0, S10.keep.w1[1]); box(X, Mt.y10field, x - 0.3, y, z - 0.25, x + 0.3, y + 0.4, z + 0.25, D).name = 'h133-keep-nail'; }
   const n2 = keepCount(done, 'malben'); for (let i = 0; i < n2; i++) { const [x, z] = S10.keep.w2, t = new Tt.Mesh(new Tt.TorusGeometry(0.42, 0.12, 6, 14), Mt.y10rope); t.rotation.x = Math.PI / 2; t.position.set(x + i * 1.1, F + 0.12, z); t.name = 'h133-keep-malben'; D.add(t); }

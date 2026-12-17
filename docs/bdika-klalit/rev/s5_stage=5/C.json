@@ -1,0 +1,267 @@
+{
+  "row": "s5:stage=5",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה: מיקום עמודים מול מרווח/מעבר/קו ראייה, גלגול-הקשה-קילוף-חיתוך בבול, קצב ידיים מול כד מתנדנד, מהירות משיכת פתילה, צירוף כלי מידה", "result": "pass", "evidence": "code:src/game/h130/model.js:158 | code:src/game/h130/model.js:466 | code:src/game/h130/model.js:440" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-stage-20s.jpg (כיתוב המקור יושב על הבול; הרובוט לא נגע במשחק, inputCount=0)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h130/model.js:68 (רק 10/20/40 לעבודה שלמה) | code:src/game/h109/director.js:853 (quick לא מוסיף נקודות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h130/gallery.js:319-323 (אחרי מבחן כושל חוזרים מיד לחידה בלי עונש)" },
+        { "test_he": "אין הצלחה במזל", "result": "fail", "evidence": "code:src/game/h130/wood.js:205-209,293 (אפשר לגרור בול לערימה בלי לבדוק ולקבל 'נקי!' זהב)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "code:src/game/h130/gallery.js:293-315 (המבחן החי: תצוגה לכל צופה ולכל עצירה, ברמה 2: 9 תצוגות, הערכה בלי ריצה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (לא נמדד; הקוד נותן צליל ומעבר מיד בגרירה: gallery.js:165, wood.js:198)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h130/gallery.js:268 (A.busy לכל אורך המבחן החי) | code:src/game/h130/wood.js:153-163 (מחכים לצוות שמגלגל כל בול)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h109/director.js:892-905 (הבזק זהב, צליל עולה, מילה, רטט) נקרא ב-wood.js:230,293 light.js:137,325,441,469" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h130/gallery.js:210-217 (אותו stamp לכל מקום של עמוד) | code:src/game/h130/wood.js:293-295 (החלטה נכונה/שגויה בלבד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1022-1023" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "pass", "evidence": "code:src/game/h109/director.js:862 (הבזק 220ms) ו-:900 (מילה 640ms, wordClear מרחיק מדמויות)" }
+      ]
+    },
+    "3": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "still:pc/09-stage-70s.jpg (הבול צינור עם פסי קליפה מצוירים וקצוות שטוחים) | code:src/game/h130/wood3d.js:122-140 | code:src/game/h130/gallery.js:90-94 (עמוד = גליל + קופסה על מזחלת קופסה)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "still:pc/09-stage-70s.jpg (עץ מול אבן הקיר נבדלים); זהב/שמן/כד לא צולמו" },
+        { "test_he": "אפס נכסי placeholder", "result": "unknown", "evidence": "code:src/game/h130/light3d.js (14 Cylinder, 10 Circle, 2 Sphere, 2 Cone, 1 Lathe: מנורה, סולם וכד מפרימיטיבים) — אין צילום של התחנות האלה" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg (בול על חמורי עץ ברור)" },
+        { "test_he": "דמויות מהסט של המשחק בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד", "result": "pass", "evidence": "still:pc/09-stage-70s.jpg (כהן עם פטיש, כהן שני מתכופף לבול שלו) | code:src/game/h130/wood.js:117,232" },
+        { "test_he": "אין דמות שעומדת בלי עבודה", "result": "fail", "evidence": "still:pc/08-stage-45s.jpg (איש עם מקל עומד מאחור בין בולים) | code:src/game/h130/wood.js:122,166 (role hold)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/world/grid.js:614-616 (עמודים: עוד צופים ועצירות, ואז שער + הרמה בחבלים) | code:src/game/h130/model.js:312-331 (בולים: חורים, ואז מתחת לקליפה, ואז חיתוך קצה)" },
+        { "test_he": "רמות שונות נראות בצילום", "result": "unknown", "evidence": "measure:levels=[] (הרובוט צילם רק את wood1)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h130/wood.js:327 (יד-רמז עם תנועה רק ברמה 1)" },
+        { "test_he": "תחנת האור: כל רמה מוסיפה מיומנות לשחקן", "result": "fail", "evidence": "code:src/game/h130/light.js:231-236 (ברמה 3 השחקן רק צופה בפתילות ובשמן) | code:src/game/h130/model.js:457 (אותם קבועי נדנוד בכל הרמות; רק הסולם ארוך יותר)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (דורש משחק חי; PUSH הורד ל-0.22 אחרי בדיקה, model.js:450)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h130/gallery.js:165 (scrape) | code:src/game/h130/wood.js:198,231 (גלגול, הקשה עמוקה מול חלולה בגובה שונה)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "fail", "evidence": "code:src/game/h109/director.js:892 (perfect עולה ברצף) אבל code:src/game/h130/gallery.js:215 (הנחת עמוד: אותו stamp למקום טוב ולרע)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h130/gallery.js:255 (crack) | code:src/game/h130/raise.js:159 (shatter) | אבל code:src/game/h130/wood.js:295 (בול טוב שנזרק: שקט, רק שורת טקסט)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:1023 (perfectScreen) ו-bonus" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:893 (אחד לרבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69,78 | code:src/game/h130/light.js:83 (בודק muted)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h109/director.js:646-700 (ביקורים חוזרים, רמה עולה אחרי 3 מתוך 4 בשלושה כוכבים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h130/gallery.js:566 (הגזוזטרא כפי שנבנתה) | code:src/game/h130/eve.js:1-12 (עמוד רע מטיל צל, טווח האור לפי השמן והפתילות)" },
+        { "test_he": "החוויה בביקור חוזר שונה ורואים שיפור", "result": "fail", "evidence": "code:src/game/h130/model.js:318-331 (טבלאות קבועות) | code:src/game/h130/wood.js:89 (אותו סדר בכל פעם; ברמה 1: נקי, נגוע, נקי, נגוע, נקי, נגוע)" },
+        { "test_he": "שיא אישי", "result": "unknown", "evidence": "code:src/game/h130/model.js:590 (st.best לרצף בלבד; לא ראיתי הצגה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנחת עמוד בחידת הגזוזטרא: אותו צליל לכל מקום, בלי הבזק זהב, והקורות כמעט באותו צבע",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:210-217" },
+        { "type": "code", "ref": "src/game/h130/world.js:43-47,150" },
+        { "type": "code", "ref": "docs/specs/shlav-05-hadash-he.md:88-92,125" }
+      ],
+      "child_impact_he": "הילד מניח עמוד ולא יודע אם זה טוב. ישר, שוקע ונסדק נראים כמעט אותו דבר. את האמת הוא שומע רק במבחן הארוך. האיפיון הבטיח קורה צבועה והבזק זהב מיד.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להחזיר את מה שבאיפיון: קורה ישרה בצבע עץ, שוקעת בכתום וכפופה, נסדקת באדום עם צליל. 'במקום!' זהב (QUICK.place כבר קיים ולא בשימוש) רק על מרווח ישר.",
+      "retest_he": "גוררים עמוד למרווח של 10, 13 ו-16 אמה: שלוש תגובות שונות בעין ובאוזן, תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המבחן החי ארוך מדי בין ניסיון לניסיון",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:238-245,293-315" },
+        { "type": "guess", "ref": "ברמה 2: 3 צופים × 3 עצירות = 9 תצוגות, כ-2 שניות כל אחת, ועוד הצוות והמבט מלמעלה: בערך 25 שניות לכל ניסיון" }
+      ],
+      "child_impact_he": "כל טעות עולה בסרט של חצי דקה שאי אפשר לקצר. ילד שמנסה ומשפר יתעייף אחרי שני ניסיונות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בניסיון חוזר להראות רק את הצופה שבו נכשל, ולאפשר הקשה כדי לדלג לתצוגה הבאה. שאר התצוגות במבט מהיר.",
+      "retest_he": "למדוד בזמן משחק את המבחן השני ברמה 2 אחרי שינוי עמוד אחד: עד 8 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בלשכת העצים אפשר לנחש: החלטה נכונה בלי בדיקה מקבלת 'נקי!' זהב",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/wood.js:193-209 (גרירה בקצה תמיד מותרת)" },
+        { "type": "code", "ref": "src/game/h130/wood.js:293" },
+        { "type": "code", "ref": "src/game/h130/wood.js:326 (הרמז אומר להחליט אחרי כל 3 פעולות, גם 3 הקשות באותו מקום)" }
+      ],
+      "child_impact_he": "ילד שגורר כל בול ימינה מקבל דופמין בחצי מהמקרים. הפרס לא מלמד אותו לבדוק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "פרס 'נקי!'/'נמצא!' רק אם הבול נבדק באמת (סיבוב מלא, או הקשה במקום החלול). החלטה נכונה בלי בדיקה: בלי זהב, ואפשר גם פחות נקודות.",
+      "retest_he": "גוררים בול נקי לערימה בלי לגעת בו קודם: אין מילת זהב. אחרי גלגול מלא: יש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד גס מדי: 10, 20 או 40 לכל עבודה, ואין מספר לכל צעד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/model.js:68,164,407,517" },
+        { "type": "code", "ref": "src/game/h109/director.js:850-853 (quick לא מוסיף נקודות)" }
+      ],
+      "child_impact_he": "טעות אחת בשישה בולים שווה לשש טעויות. אין מספר שעף בכל הצלחה (כלל 51), ולכן קשה לראות שיפור.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "נקודות קטנות לכל צעד נכון (בול, עמוד, שלב בסולם) דרך J.hit, והציון הכולל לפי הדיוק.",
+      "retest_he": "משחקים wood1 עם טעות אחת ועם שלוש: ציון שונה, ומספר עף בכל החלטה נכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות קבועות ובאותו סדר: בביקור חוזר אפשר לשנן",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/model.js:318-331" },
+        { "type": "code", "ref": "src/game/h130/wood.js:89" },
+        { "type": "code", "ref": "src/game/world/grid.js:614-616" }
+      ],
+      "child_impact_he": "ברמה 1 הבולים מתחלפים נקי, נגוע, נקי, נגוע. בביקור השני הילד זוכר את התשובות ואת מקומות העמודים. אין סיבה לחזור חוץ מהכוכבים.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h109/director.js:646",
+      "fix_he": "לערבב את סדר הבולים בכל ביקור, ולהחזיק כמה סטים קבועים של צופים לכל רמה (כתובות קבועות בספר, בחירה ביניהן בביקור חוזר).",
+      "retest_he": "שני ביקורים חוזרים ב-wood: סדר שונה. שני ביקורים בגזוזטרא: פתרון שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת האור ברמה 3 לא מוסיפה מיומנות לשחקן",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:72,231-236 (הפתילות והשמן של הנערים האחרים, השחקן צופה)" },
+        { "type": "code", "ref": "src/game/h130/model.js:457 (CLIMB אחד לכל הרמות)" }
+      ],
+      "child_impact_he": "ברמה האחרונה הוא עושה פחות מאשר ברמה 2: רק טיפוס, באותו קצב, על סולם ארוך יותר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 3 כלל חדש בטיפוס (כד מלא כבד יותר ומאחר יותר, או רוח של נער ליד), והשאר לשחקן לפחות פתילה אחת.",
+      "retest_he": "בקוד: פרמטר טיפוס שמשתנה ברמה 3. במשחק: הילד עושה ברמה 3 לפחות צעד שלא עשה ברמה 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שנוגעים בהם בנויים מפרימיטיבים: עמוד, מזחלת, סולם, מנורה, כד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:90-94" },
+        { "type": "code", "ref": "src/game/h130/light3d.js (גלילים, עיגולים, כדורים וחרוטים)" },
+        { "type": "still", "ref": "pc/09-stage-70s.jpg (רק הבול צולם: צינור עם פסים מצוירים וקצוות שטוחים)" }
+      ],
+      "child_impact_he": "העמוד של הגזוזטרא הוא גליל עם קופסה למעלה. ליד הדמויות המפורטות זה ייראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "docs/bdika-klalit/shared.md §8",
+      "fix_he": "עמוד עם בסיס וכותרת פשוטה ומרקם שיש, בול עם קצוות טבעות ולא דיסק שטוח, כד בצורת סיבוב עם ידית, מנורה עם קנים.",
+      "retest_he": "צילום של כל תחנה ב-800×360: כל חפץ מזוהה בלי הסבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בול טוב שנזרק: בלי צליל, רק שורת טקסט",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:295" } ],
+      "child_impact_he": "הטעות עוברת בשקט, והוא לא שם לב שאיבד עץ טוב.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל טעות רך ו-X.loss בלי נקודות שלילי (או סימן 'חסר במלאי').",
+      "retest_he": "זורקים בול נקי: יש צליל טעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילי לשכת העצים לקוחים משלבי האבן",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/sound129.js:3-7 (גרירת אבן, נוצת סופר, בד)" },
+        { "type": "code", "ref": "src/game/h130/wood.js:198,238,251" }
+      ],
+      "child_impact_he": "גלגול בול נשמע כמו גרירת אבן, וסימון גיר כמו כתיבה.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h129/sound129.js:40",
+      "fix_he": "צלילים של עץ: גלגול עץ על עץ, קילוף קליפה, גיר.",
+      "retest_he": "האזנה: כל פעולה בלשכה נשמעת כמו עץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "איש הצוות עם המקל עומד ומחכה בתמונה",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-stage-45s.jpg" },
+        { "type": "code", "ref": "src/game/h130/wood.js:122,166" }
+      ],
+      "child_impact_he": "דמות שעומדת בלי עבודה ליד העבודה, נגד כלל 5 ו-62.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בזמן ההמתנה הוא מסדר את ערימת הבולים, או יוצא מהתמונה עד הבול הבא.",
+      "retest_he": "צילום אחרי 45 שניות בלי מגע: אין דמות עומדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוף השלב מנגן סרטון מלא, והאיפיון המאושר אומר 'בלי סרטון'",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/pack.js:93-95" },
+        { "type": "code", "ref": "docs/specs/shlav-05-hadash-he.md:18,181" }
+      ],
+      "child_impact_he": "אחרי שהאור שלו הדליק את ירושלים בעולם, הסוף עובר לסרטון שלא קשור למה שבנה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לבדוק עם בעל המשחק אם הסרט אושר אחר כך. אם לא, להוריד אותו ולסיים בכרטיס הקטן בעולם (כלל 19).",
+      "retest_he": "משחקים עד הסוף: אין וידאו, הכרטיס על רקע העולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 בלשכת העצים: שישה בולים במקום שמונה",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/model.js:323-326" },
+        { "type": "code", "ref": "docs/specs/shlav-05-hadash-he.md:147" }
+      ],
+      "child_impact_he": "פחות עבודה מהמתוכנן ביחידה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להוסיף שני בולים לרמה 2, או לעדכן את האיפיון באישור.",
+      "retest_he": "ספירת בולים ב-wood2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחקן חדש מגיע קודם ללשכת העצים, לפני פתיחת הגזוזטרא",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.ready.state.mission=\"wood1\"" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הפתיחה שמסבירה את השלב (הקהל, 'ואם נעלה קומה?') לא קורית ראשונה, והשלב נפתח בבדיקת עצים בלי הקשר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בפעם הראשונה להוביל לגזוזטרא (סימן העבודה הקרוב), ולהשאיר את העצים פתוחים.",
+      "retest_he": "שמירה חדשה, #stage=5: העבודה הראשונה היא gal1.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקות עצמן אמיתיות: חידת עמודים עם שלושה אילוצים שמתנגשים, בדיקת בול בשלוש פעולות יד, וטיפוס בקצב של כד מתנדנד. והסוף בעולם מראה את התוצאה: עמוד רע מטיל צל, והאור מגיע רחוק לפי השמן והפתילות (eve.js).",
+    "worst": "בגזוזטרא הילד לא מקבל שום תשובה כשהוא מניח עמוד, ואת האמת הוא רואה רק במבחן ארוך שחוזר על עצמו. בלשכת העצים ניחוש מקבל אותו זהב כמו בדיקה. בטלפון, כיתוב המקור מכסה את הבול (phone/05-stage-20s.jpg).",
+    "prototype": "העמודים, המזחלות, הסולם, המנורה והכד בנויים מגלילים וקופסאות. הבול הוא צינור עם פסים מצוירים וקצוות שטוחים. הניקוד 10/20/40 לעבודה שלמה.",
+    "needs_live": [
+      "הרובוט לא נגע במשחק (inputCount=0): כל תחנה צריכה משחק אמיתי מההתחלה ועד הסוף",
+      "תחושת הגרירה המאחרת של עמוד ושל בול",
+      "קצב הכד בסולם: האם ילד בן 8 מצליח בלי לשבור כדים שוב ושוב",
+      "משך המבחן החי ברמה 2 בזמן אמת",
+      "עוצמת הצלילים ושההקשה החלולה נשמעת אחרת מהעמוקה",
+      "מראה העמודים, המנורה והכד בצילום, שלא צולמו",
+      "האם ילד ירצה לחזור לתחנות"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "הסרטון בסוף השלב סותר את האיפיון המאושר ('בלי סרטון'), ולא ברור אם בעל המשחק אישר אותו אחר כך", "rule_or_source": "docs/specs/shlav-05-hadash-he.md: 'בלי סרטון. הכול במשחק, מיד אחרי הספל הרביעי'; כלל 19: 'סוף שלב בעולם, לא כרטיס ישן'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקות של השלב מעניינות באמת, והסוף בעולם מראה את התוצאה של מה שעשה הילד. אבל אין תשובה מיידית כשמניחים עמוד, אפשר לנחש בלשכת העצים, הניקוד גס, הרמות קבועות, ורמה 3 של האור לא מוסיפה מיומנות. החפצים בנויים מפרימיטיבים, והרובוט לא שיחק אף צעד, ולכן רוב הממצאים מהקוד ודורשים בדיקה חיה."
+}

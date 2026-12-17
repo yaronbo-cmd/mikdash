@@ -1,0 +1,206 @@
+{
+  "row": "b161:b164=metzora1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:72-81 (בחירת צד ימין/שמאל של המצורע שעומד מול הילד: המלכודת של המראה היא משתנה אמיתי)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (באנר החוק למעלה מדבר על אוזן/יד/רגל, השורה מתחתיו על הנפה; שני יעדים שונים בבת אחת, וחץ ⇣⇡ בלי כיוון ברור)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (40/20/10 לפי מספר הטעויות בכל שלב)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (הרובוט לא הגיע לסוף; משחקון בתוך משמרת, הסיכום מוחלף בשורה)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:89 (שבע החלקות זהות למעלה) ; code:src/game/h161/act-cards5.js:121 (בשלב השמן הנקודות הנכונות כבר צבועות באדום מהדם: חזרה בלי אתגר)" },
+        { "test_he": "אין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:103 (ההנפה: כל החלקה מעל 50px בכל כיוון נספרת)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא הזין קלט; דורש בדיקה חיה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:98-103 (אין נעילה; כל מגע נבדק מיד)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:101 (chime) + :121 (העיגול נצבע) ; אבל ההנפה רק 'ui' ומונה: code:src/game/h161/act-cards5.js:103,117" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב → X.quick 'מדויק!'; טוב → רק hit וצליל), אבל רק בסוף כל שלב ולא בכל נגיעה" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 ; code:src/game/h160/kit160.js:46" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:119-121 (המצורע: עיגול ומלבן מעוגל על קנבס דו־ממדי; הנקודות: עיגולים) ; code:src/game/h161/act-cards5.js:117-118 (הכבש והלוג: אימוג'י) ; still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (שמן, דם, צמר, אבן)", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:121 (דם ושמן = צבע מילוי של עיגול)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:120 (A.disc + A.rr במקום דמות) ; still:pc/08-play-mid.jpg (🐑 🫙 במקום כבש ולוג)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (רק אימוג'י זעירים ליד ראש הכוהן; אין כבש, אין לוג, אין מצורע)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (כוהן Meshy עומד בגבו למצלמה, ידיים ריקות) ; code:src/game/h161/act-cards5.js:97 (רק מיקום וסיבוב, אין dmutAct) ; code:src/game/dmuyot/index.js:409" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:69-71 (ברמה 2 נוסף זיהוי עשיר/עני; ברמה 1 מדלגים)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:67-91 (יש רק בדיקות lv===1; רמה 3 זהה לרמה 2)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:122 (התווית 'ימינו ⟵' רק ברמה 1)" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget' (רמות 2 ו-3 לא צולמו)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:74-75 (טעות לא עוצרת, רק מורידה ניקוד)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:101 (chime על נגיעה נכונה)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30,80 (אין VOICE למצורע: צליל 'good' כללי) ; code:src/game/h161/act-cards5.js:103 (טבילה והזאה מוצלחת: אותו 'pop')" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 → director perfect (levelUp/fanfare)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:101,103 ('thud' = צליל הנחת אבן משמש כטעות) ; code:src/game/h161/act-cards5.js:104 (טעות עשיר/עני: בלי צליל בכלל)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:104 (fanfare ב-pure)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה; שבע החלקות מהירות)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:69 (רמה 3 = רמה 2; עשיר/עני מתחלף לפי זוגיות מספר הביקורים, צפוי)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:94-124 (אין שום דבר שנשאר בעולם; רק ניצוצות בסוף)" },
+        { "test_he": "רואים שיפור (שיא אישי / כוכבים)", "result": "pass", "evidence": "code:src/game/h160/m-common.js:9 (כוכבים לפי אחוז, perfect)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המצורע עצמו הוא עיגול ומלבן מצוירים על המסך, לא דמות",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:119-121" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:88 (LP: נקודות קבועות על המסך)" } ],
+      "child_impact_he": "הלב של המשחקון (אוזן, בוהן יד, בוהן רגל של אדם שעומד מולך) נעשה על בובת נייר דו־ממדית. אין אדם, אין אוזן, אין יד. המלכודת של 'ימינו משמאלך' מאבדת את כוחה כשאין גוף אמיתי מול הילד.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:13 (panel/bigBtn: גל 4–5 מצייר את החפץ הפעיל על קנבס ה-act)",
+      "fix_he": "להעמיד מצורע Meshy בשער ניקנור מול הכוהן, ולעשות את הנגיעה בנקודות על הדמות בעולם (raycast על אוזן/יד/רגל), עם טיפת דם ושמן על הגוף.",
+      "retest_he": "צילום בשלב blood ב-800×360: דמות תלת־ממדית מול הילד, והנקודה הנגועה מסומנת על הגוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האשם, הלוג והקורבנות של עשיר/עני הם אימוג'י",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:117-118" } ],
+      "child_impact_he": "מניפים 🐑 ו-🫙 קטנים ליד ראש הכוהן. אין כבש ואין לוג שמן בידיים; זה נראה כמו צ'אט, לא כמו מקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h161/act-cards5.js:27 (NZ_IC), :128 (BC_IC): אותו דפוס בכל קלפי הדרגה",
+      "fix_he": "lambMesh וכלי שמן תלת־ממדי בידי הכוהן; ההנפה מזיזה אותם בעולם (הולכה והבאה, העלאה והורדה).",
+      "retest_he": "צילום של שלב ההנפה: כבש ולוג בידי הכוהן, זזים בין שני פריימים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בגבו למצלמה בלי עבודה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:97" } ],
+      "child_impact_he": "הדמות היחידה בעולם לא עושה כלום כשהילד מניף, טובל ומזה. כל הפעולה קורית בשכבת ציור מעל העולם.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh: ambientDmut, אין dmutAct)",
+      "fix_he": "אנימציית עבודה לכל שלב (הנפה, טבילת אצבע, הזאה, נתינה על האוזן) ופנים לחפץ.",
+      "retest_he": "שני צילומים צמודים בכל שלב: תנוחת הכוהן משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההנפה היא כל החלקה בכל כיוון: אין מיומנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:103" }, { "type": "code", "ref": "src/game/h161/m-cards5.js:72" } ],
+      "child_impact_he": "שתי החלקות כלשהן, גם למטה, מקדמות. אין טעות אפשרית ואין ניקוד על ההנפה; זה כפתור 'הבא' בתחפושת.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "הנפה כסדרה: הולכה והבאה, העלאה והורדה (כמו בנזיר, makeNazir.wave), עם ציון.",
+      "retest_he": "החלקה למטה בצעד הראשון לא נספרת ומראה לאן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבע החלקות זהות ואז חזרה על אותן שלוש נקודות כשהתשובה כבר צבועה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js:84-90" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:121" } ],
+      "child_impact_he": "שבע פעמים אותה תנועה למעלה מהכפתור. אחר כך שלב השמן: שלוש הנקודות הנכונות כבר אדומות מהדם, אז לוחצים על העיגולים האדומים. בלי אתגר.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "בהזאה: יעד שזז או דיוק כיוון שנמדד (כלפי הפרוכת), וכמות שמן בכף שנגמרת. בשמן: הדם לא מסמן את הצד, או שהמצורע מסתובב/זז בין השלבים.",
+      "retest_he": "בשלב השמן אין סימון שמגלה את התשובה; בהזאה יש הבדל בציון בין הזאה מדויקת לסתמית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 זהה לרמה 2; התוספת של רמה 2 היא ספירת אימוג'י",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js:67-71" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:117" }, { "type": "measure", "ref": "levels[].skipped='row time budget'" } ],
+      "child_impact_he": "מי שחוזר לרמה 3 משחק בדיוק אותו דבר. הזיהוי עשיר/עני הוא לספור 3 כבשים מול כבש ושתי ציפורים ולבחור כפתור צד.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h161/m-cards5.js (כל ארבעת הקלפים בודקים רק lv===1/3 מעט)",
+      "fix_he": "רמה 3: מצורע עני עם מנחת עישרון אחד, או שני מצורעים בתור עם צדדים מתחלפים, או המצורע במבט מהצד.",
+      "retest_he": "קוד: ענף מפורש ל-lv===3 במודל; צילום רמה 3 שונה מרמה 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התגובות רק בשכבת הציור, לא בעולם; אין 'מושלם!' לכל נגיעה",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js:77-79 (ניקוד רק אחרי שלוש נגיעות)" }, { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:104 (drop: רטט 8ms בלבד)" } ],
+      "child_impact_he": "נגיעה נכונה = עיגול שמשנה צבע וצליל. אין טיפה שעפה, אין הבזק זהב על המקום, אין המילה. ההזאה רק מוסיפה 💧 בשורה למטה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:43-48 (שלד התחנה: ניקוד לכל שלב, לא לכל צעד)",
+      "fix_he": "X.quick על כל נגיעה נכונה, טיפת שמן תלת־ממדית שעפה מערבה בכל הזאה, כתם על הגוף.",
+      "retest_he": "רצף פריימים סביב נגיעה: הבזק ומילה תוך 100ms על הנקודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צלילים כלליים וממוחזרים: אותו 'pop' לטבילה ולהזאה, צליל אבן לטעות, טעות זיהוי שקטה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:101,103,117" }, { "type": "code", "ref": "src/game/h139/act3d.js:30" } ],
+      "child_impact_he": "אין לשמן ולדם קול משלהם; הילד לא שומע הבדל בין טבילה להזאה, וטעות בעשיר/עני עוברת בשקט.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30 (VOICE רק לשלבים 0–4)",
+      "fix_he": "צליל טפטוף לטבילה, נתז להזאה, צליל טעות רך משלו, ורשומת VOICE לקלפי שלב ב.",
+      "retest_he": "יומן צלילים: ארבעה שמות שונים לטבילה, הזאה, טעות, נגיעה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שני יעדים בבת אחת: באנר החוק מדבר על הנקודות בזמן ההנפה",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "שורה גדולה אומרת 'תנוך אוזן ימנית…' ושורה קטנה אומרת 'הניפו'. הילד מחפש אוזן שאין.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:18 (law מצויר תמיד)",
+      "fix_he": "באנר החוק רק בשלב שהוא חל עליו, או חוק לכל שלב.",
+      "retest_he": "צילום בשלב ההנפה: שורה אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום תוצאה שנשארת, ועשיר/עני מתחלף בסדר צפוי",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js:69" } ],
+      "child_impact_he": "בביקור חוזר הכול זהה, והתשובה בזיהוי לפי סדר זוגי/אי־זוגי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "מצורעים שונים לפי ספר כתובות (שם, מקרה), וטהורים שנכנסים לעזרה ונשארים בה.",
+      "retest_he": "שלושה ביקורים: מקרים שונים ולא לפי זוגיות.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון המראה: המצורע עומד מולך, ימינו משמאלך. זו מלכודת אמיתית מהמקור, והציון לפי טעויות משקף אותה (m-cards5.js:72-81).",
+    "worst": "המצורע הוא עיגול ומלבן מצוירים, הכבש והלוג אימוג'י, והכוהן עומד בלי עבודה. רוב השלבים (הנפה, שבע הזאות, השמן) הם חזרה בלי החלטה.",
+    "prototype": "כל שלבי העבודה מצוירים על קנבס שטוח מעל העולם; רמה 3 = רמה 2; אין אף צילום מעבר להנפה כי הרובוט לא התקדם.",
+    "needs_live": [
+      "האם ילד ירצה לשחק שוב",
+      "זמן תגובה לנגיעה ולהחלקה",
+      "תחושת שבע ההזאות: מעייף או קצבי",
+      "עוצמת הצלילים והצטברותם בהזאות מהירות",
+      "מראה שלבי הדם, ההזאה והשמן (לא צולמו)",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "העשיר מביא לפי המשחקון 'שלושה כבשים ולוג' ומוצג כשלושה כבשים זהים; חסרים שלושת עשרוני הסולת למנחה, והאחת כבשה ולא כבש.",
+      "rule_or_source": "ויקרא יד, י: \"שני כבשים תמימים וכבשה אחת בת שנתה... ושלשה עשרנים סלת מנחה בלולה בשמן ולג אחד שמן\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "יש כאן רעיון טוב אחד: המצורע עומד מול הילד וימינו בצד שמאל של המסך. אבל המצורע הוא ציור שטוח, הקורבנות אימוג'י, הכוהן לא עובד, ורוב הצעדים הם החלקות וחזרות בלי החלטה. רמה 3 זהה לרמה 2, והתגובות לא קורות בעולם. לא מאושר."
+}

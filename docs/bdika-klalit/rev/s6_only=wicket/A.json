@@ -1,0 +1,221 @@
+{
+  "row": "s6:only=wicket",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (הטבעות על הדלת, בלי כפתורי צד)", "result": "pass", "evidence": "code:src/game/h128/wicket.js:69-84" },
+        { "test_he": "יעד מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h128/wicket.js:75 (רדיוס אחיזה 130px סביב כל טבעת; הטבעת הנראית בטלפון רק כ-46px קוטר, still:phone/02-ready.jpg)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h128/wicket.js:78-81,112 (זווית האצבע סביב מרכז הטבעת מסובבת אותה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; code:src/game/h109/director.js:426 (אצבעות על אחיזה של המשחקון אף פעם לא צביטה) + wicket.js:75 (אחיזה ברדיוס 130px סביב טבעות במרכז המסך)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag].stuck.pointersStillDown=0; code:src/game/h128/wicket.js:83,189" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/02-ready.jpg (שתי הטבעות במרכז המסך, מרכזים בערך x=363 ו-x=436 בפיקסלי CSS, 73px זו מזו; שני האגודלים צריכים לסובב שם עיגולים בו זמנית)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg; measure:profiles.phone.dom.controls['gm-pill attn jobs'].box=[274,58,252,38] מעל ראש הדלת (המשקוף), measure:profiles.phone.dom.texts['h109-line'].box=[82,286,636,61] על תחתית הדלת (הסף)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.dom.texts['h109-line'].text (18 מילים, שתי שורות); code:src/game/h128/wicket.js:172-176" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h128/wicket.js:185 (היד נעלמת בכל נגיעה, גם שגויה, ולא חוזרת); code:src/game/h109/director.js:575" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h109/director.js:496 (היד רק מיטלטלת באלכסון); code:src/game/h128/wicket.js:100 (יד אחת על הטבעת השמאלית בלבד); still:phone/02-ready.jpg. המכניקה: שני אגודלים, עיגולים בכיוונים הפוכים, יחד" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h128/wicket.js:178 (4.2 שניות ראשונות: ציטוט מקור ו'המחשה' במקום הוראה); code:src/game/h128/model.js:698 (END=720°, שני סיבובים מלאים, לא נאמר ואין מד התקדמות); code:src/game/h128/wicket.js:175 + still:pc/07-play-wicketN.jpg (במחשב נאמר 'הבנאי מחזיק את השנייה' ואין לזה קוד)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h128/wicket.js:114-115 (הטבעת המקדימה רועדת, נקישות), :124 (שן מתעקמת: סדק, טלטלה, מילת הפסד). רעד של 0.06 יחידות על טבעת קטנה בטלפון: גודל נראה דורש בדיקה חיה" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h128/wicket.js:121-128 (על חסימה אין שורה ואין סימון איזו טבעת מקדימה ומה לעשות; רק צליל ורעד)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h128/model.js:721-724 (אחרי חסימה ממשיכים לסובב את הטבעת המפגרת, בלי איפוס)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h128/model.js:705-735 (אין טיימר; רק 0.8 שניות של דחיפה בכוח מעקמות שן, BOLT.BREAK)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h128/wicket.js:124 → src/game/h109/director.js:959 (X.loss מוריד 20 מהניקוד; לפי איפיון 8.11 שבעל המשחק אישר, אבל מנוגד למבחן הפרוטוקול)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h128/model.js:723 (אפשר לסובב אחורה עד 0); measure:edge.cases[*].stuck.pointersStillDown=0" }
+      ]
+    },
+    "13": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:pc/07-play-wicketN.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px ומעלה)", "result": "fail", "evidence": "measure:profiles.phone.dom.controls['gm-db'].font=10.5; measure:profiles.phone.dom.texts['המטרה'].font=11 (שורת ההוראה 17px עוברת)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h128/wicket.js:114-117 (רעד, נקישה, חריקה, רטט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h128/wicket.js:114 (רעד מיקום בלבד, לא הבזק)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h128/wicket.js:176,178 ('השיניים משלבות', 'מנגנון הבריחים: המחשה', 'עם כיוון השעון... נגדו' בשורה אחת ארוכה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h128/wicket.js:178 ('פשפש', 'בריח', 'המחשה' בלי הסבר; ברמה 1 גלגל השיניים גלוי, still:phone/02-ready.jpg, אבל מה הבריח עושה ולאן הוא נכנס מוסתר ב-HUD)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/h128/wicket.js (אין קישורים; 'שן של בריח התעקמה' לא מפחיד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המחווה המרכזית (שני אגודלים מסובבים עיגולים הפוכים יחד) לא מודגמת: יד אחת סטטית על טבעת אחת ושורה של 18 מילים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:100 (X.hand על הטבעת השמאלית בלבד)" },
+        { "type": "code", "ref": "src/game/h109/director.js:496 (h109bob: היד זזה באלכסון קדימה ואחורה, לא בעיגול)" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:176 (השורה בטלפון)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts['h109-line'].box=[82,286,636,61], 18 מילים" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה אצבע אחת שמצביעה על טבעת. הוא מקיש, או גורר באצבע אחת. שום דבר לא מראה לו ששני אגודלים צריכים לסובב עיגולים, כל אחד לכיוון אחר, באותו זמן. את השורה הארוכה הוא לא קורא. היד נעלמת בנגיעה הראשונה ולא חוזרת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "הדגמה מונפשת של שתי ידיים שמסובבות את שתי הטבעות בכיוונים הפוכים (או הטבעות עצמן מסתובבות לבד פעם אחת עם חץ קשת), ושורה קצרה: 'שני אגודלים, סובבו יחד'. היד חוזרת אם אחרי 5 שניות לא התחיל סיבוב נכון.",
+      "retest_he": "צילום 02-ready בטלפון מראה הדגמה של שתי ידיים בעיגול; שורת ההוראה עד 5 מילים; מבחן 'הילד התמים': סיבוב ראשון נכון עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מרחיקה את המצלמה: האצבעות נתפסות כאחיזה בטבעות",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, distRatio=1" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (זהה לפריים המוכן)" },
+        { "type": "code", "ref": "src/game/h109/director.js:426 (act.holds() חוסם את הצביטה)" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:75,192 (כל אצבע עד 130px מטבעת נתפסת, והטבעות במרכז המסך)" }
+      ],
+      "child_impact_he": "ילד שצובט כדי לראות את השער מרחוק לא מקבל כלום, ובמקום זה מסובב בטעות טבעות. כלל 53 של בעל המשחק (זום החוצה בכל משחקון) לא מתקיים בטלפון.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:426",
+      "fix_he": "להבחין בין צביטה (שתי אצבעות מתקרבות זו לזו בקו ישר) לבין סיבוב (תנועה משיקית סביב הטבעת) לפני שמחליטים שהאצבעות הן אחיזה; או לצמצם את רדיוס האחיזה לטבעת עצמה.",
+      "retest_he": "בדיקת הרובוט pinch-zoom-out בטלפון: zoomOut=true, ואחרי pinch-back המשחקון ממשיך באותו מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון שתי הטבעות קטנות (כ-46px) וצמודות במרכז המסך (73px בין המרכזים): שני אגודלים שמסובבים עיגולים שם מתנגשים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (טבעות בערך x=363 ו-x=436 CSS, קוטר כ-46px)" },
+        { "type": "still", "ref": "pc/07-play-wicketN.jpg (במחשב הטבעות כ-160px: המצלמה שונה)" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:59,100 (lift(0.22) רק במגע: המצלמה מורמת ומרחיקה בטלפון דווקא)" }
+      ],
+      "child_impact_he": "ילד מחזיק את הטלפון בשתי ידיים; האגודלים צריכים להגיע לאמצע המסך ולסובב שני עיגולים קטנים זה ליד זה. האגודלים מסתירים את הטבעות ואת גלגל השיניים, ונתקלים זה בזה. הסיכוי לשמור על פער של 14° לאורך שני סיבובים מלאים כך נמוך.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בטלפון לקרב את המצלמה (לא להרים אותה) כך שהדלת תמלא את הגובה והטבעות יתרחקו זו מזו; או לאפשר לכל אגודל לסובב בכל מקום בחצי המסך שלו (סיבוב יחסי), בלי צורך להגיע לטבעת.",
+      "retest_he": "צילום 02-ready בטלפון: מרכזי הטבעות לפחות 250px זה מזה, או אזורי סיבוב בחצאי המסך; בדיקה חיה בטלפון אמיתי עם ילד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב ההוראה מבטיחה 'הבנאי מחזיק את השנייה', אבל אין לזה קוד: צריך להחליף טבעת כל 14°, בערך 100 גרירות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:175 (השורה במחשב)" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:101-130 ו-src/game/h128/model.js:703-735 (אין תנועה של הטבעת השנייה בלי קלט; MOUSE לא נקרא ב-boltFresh/boltStep)" },
+        { "type": "code", "ref": "src/game/h128/model.js:698 (tol 14°, END 720°)" },
+        { "type": "still", "ref": "pc/07-play-wicketN.jpg (אין בנאי ליד הדלת)" }
+      ],
+      "child_impact_he": "ילד במחשב מסובב טבעת אחת, היא נעצרת אחרי סיבוב קטן ורועדת. ההוראה אמרה שהבנאי יחזיק את השנייה, אז הוא מחכה או ממשיך לדחוף ומעקם שן. הוראה שקרית היא המכשול הראשון.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לממש את הבנאי שעוקב אחרי הטבעת השנייה (כמו השומר ברמה 3, BOLT_LV.wickets.GUARD), או לשנות את השורה ולהראות שמחליפים טבעת.",
+      "retest_he": "במחשב: סיבוב של הטבעת השמאלית בלבד מקדם את הבריחים, או שההוראה מתארת בדיוק את מה שקורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון: כשהשיניים לא משלבות אין מילה ואין סימון איזו טבעת מקדימה; 0.8 שניות של דחיפה ושן מתעקמת לתמיד עם 20− ",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:114-117 (רעד 0.06 ונקישה בלבד)" },
+        { "type": "code", "ref": "src/game/h128/model.js:702,731 (BREAK 0.8 שניות)" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:124,159 (הפסד 20, ובלי 'ננעל!' בסוף אם יש נזק)" }
+      ],
+      "child_impact_he": "ילד שאגודל אחד שלו מהיר יותר מרגיש שהטבעת 'נתקעה'. הוא לא יודע שצריך לחכות ליד השנייה, ודוחף חזק יותר. אחרי פחות משנייה שן מתעקמת, יורדות נקודות, והחריקה נשארת עד סוף הנעילה. הוא לא מבין מה עשה לא נכון.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בחסימה הראשונה: שורה קצרה 'חכו ליד השנייה' וחץ על הטבעת המפגרת; הדגשה של השן שלא משלבת בגלגל הגלוי; ברמה 1 זמן ארוך יותר לפני עיקום (למשל 2 שניות) או אזהרה הולכת וגוברת.",
+      "retest_he": "רצף פריימים סביב חסימה: תוך 100ms רואים איזו טבעת לסובב; ילד בבדיקה חיה מסביר מה קרה אחרי החסימה הראשונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון ה-HUD מכסה בדיוק את המקומות שבהם הבריחים נכנסים: הכמוסה 'המטרה' על המשקוף ושורת ההוראה על הסף",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls['gm-pill attn jobs'].box=[274,58,252,38]" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts['h109-line'].box=[82,286,636,61]" }
+      ],
+      "child_impact_he": "התוצאה של העבודה (הבריח העליון נכנס למשקוף והתחתון לסף) מוסתרת. הילד לא רואה שהבריח זז ולא מבין למה הוא מסובב.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "בזמן משחקון להסתיר או להקטין את כמוסת המטרה, ולהעביר את שורת ההוראה לצד או לחלק העליון כשהחפץ באמצע; או לכוון את המצלמה כך שהמשקוף והסף בתוך האזור הפנוי.",
+      "retest_he": "צילום 02-ready ו-07-play-mid בטלפון: המשקוף והסף של הדלת גלויים במלואם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "4 השניות הראשונות מראות ציטוט מקור ו'מנגנון הבריחים: המחשה' במקום הוראה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:178 (LINES.wickets + ' · מנגנון הבריחים: המחשה' למשך 4.2 שניות, ההוראה רק אחרי 4.3 שניות)" },
+        { "type": "code", "ref": "src/game/h128/model.js:66" }
+      ],
+      "child_impact_he": "בדיוק בשניות שבהן ילד מחליט אם הוא מבין, הוא קורא 'שני פשפשים היו לו (מידות ב, ו)' ומילה כמו 'המחשה'. זה לא אומר לו מה לעשות, ואז היד כבר מופיעה בלי הסבר.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "קודם הוראה קצרה והדגמה, ואת שורת המקור להראות אחרי הנעילה (בסיכום או במילת ההצלחה).",
+      "retest_he": "ביומן השורות: השורה הראשונה במשחקון היא הוראה של עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'פשפש', 'בריח', 'השיניים משלבות', 'עם כיוון השעון... נגדו'",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:32,176" },
+        { "type": "still", "ref": "phone/01-open.jpg (תווית 'הפשפש הצפוני' בלי תמונה)" }
+      ],
+      "child_impact_he": "ילד בן 8–9 לא יודע מה זה פשפש או בריח, ו'משלבות' היא מילה של מבוגרים. ברמה 1 גלגל השיניים גלוי וזה עוזר, אבל אף אחד לא מראה לו שהבריח הוא המוט שננעל.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "בפתיחה הבריחים מהבהבים בקצרה ונכנסים מעט למשקוף ולסף (הדגמה של המטרה), ובשורה מילים פשוטות: 'נעלו את הדלת'.",
+      "retest_he": "ילד בבדיקה חיה אומר מה הוא צריך לעשות אחרי 10 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גופנים קטנים מ-12px ב-HUD בטלפון (10.5px בכפתורים העליונים, 11px 'המטרה')",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls['gm-db'].font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט)" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts['המטרה'].font=11" }
+      ],
+      "child_impact_he": "תוויות הכפתורים העליונים קשות לקריאה בטלפון קטן. לא חוסם את המשחקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "גופן מינימלי 12px לכל תווית ב-HUD, או אייקונים בלי טקסט בזמן משחקון.",
+      "retest_he": "meta.json של הטלפון: אין smallFonts מתחת ל-12.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנגנון גלוי ברמה 1: גלגל השיניים בין שתי הטבעות נראה (still:phone/02-ready.jpg), ושחרור אצבע או ביטול לא משאירים מצב תקוע (edge).",
+    "worst": "ילד בטלפון לא יכול לנחש את המחווה: שני אגודלים שמסובבים עיגולים הפוכים יחד על שתי טבעות קטנות וצמודות במרכז המסך, עם יד אחת סטטית ושורה של 18 מילים. בחסימה אין הסבר, ושן מתעקמת תוך 0.8 שניות.",
+    "prototype": "יד-הרמז הכללית שלא מדגימה סיבוב; הוראה במחשב שמבטיחה בנאי שלא קיים; דלת שטוחה בצבע זהב אחיד עם פסים כהים (still:pc/07-play-wicketN.jpg).",
+    "needs_live": [
+      "האם ילד בן 9–10 מצליח לסובב שתי טבעות יחד בטלפון אמיתי בלי שהאגודלים יתנגשו",
+      "האם הרעד של הטבעת והחריקה מורגשים ונשמעים מספיק כדי להבין חסימה",
+      "כמה זמן עד הנעילה הראשונה (שני סיבובים מלאים לכל אגודל) והאם זה מתיש",
+      "הרובוט לא שיחק את המשחקון (play.timedOut=true, events=[]): אין צילום של חסימה, עיקום שן או נעילה; רגע ההצלחה והכישלון לא נראו בכלל",
+      "עוצמת הצלילים (נקישה, חריקה, נקישת הנעילה) ורטט 10ms"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הציטוט 'שני פשפשים היו לו (מידות ב, ו)' מוצג כמקור; יש לבדוק את מספר המשנה ואת הלשון במקור",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון מיומנות עם רעיון טוב (להרגיש מנגנון), אבל ילד בטלפון לא יבין מה לעשות: המחווה של שני אגודלים מסובבים יחד לא מודגמת, הטבעות קטנות וצמודות במרכז, וה-HUD מכסה את המקום שבו הבריחים ננעלים. צביטה לא מרחיקה את המצלמה, ובמחשב ההוראה מבטיחה בנאי שאין. בחסימה אין הסבר לאן לתקן."
+}

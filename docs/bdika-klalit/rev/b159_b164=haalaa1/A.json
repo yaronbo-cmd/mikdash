@@ -1,0 +1,469 @@
+{
+ "row": "b159:b164=haalaa1",
+ "reviewer": "A",
+ "itemType": "shift",
+ "scores": {
+  "4": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:257 (כל מגע תופס את הנתח; אין כפתורים בתוך המשחקון)"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.hud.smallTargets=12 (שבבי HUD בגובה 34px, תוויות 10.5px) — HUD שנשאר על המסך בזמן המשחקון"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:254 (הנתח נמשך לנקודת האצבע, 72px מעליה כדי שלא יוסתר; בכוונה מאחר במקום חנוק)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:110-117 + src/game/h159/act-stations3.js:257 (גם אצבע שנייה תופסת 'load', והרמתה מניחה את הנתח); shared.md §2: הצביטה למבט על חסומה על שכבת act3d"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:157 (pointerup ו-pointercancel מטופלים; הנתח מונח או נשאר במקומו)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "unknown",
+     "evidence": "still:phone/05-play-early.jpg (שדה האש במרכז המסך, הכי רחוק משני האגודלים) — דורש בדיקה חיה"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (שורת HUD, פס 'עד כאן בנוי המשחק', פס ההוראה ו'1 מתוך 3' תופסים כמעט חצי מגובה המסך; התווית יושבת על השורה הרחוקה של השדה)"
+    }
+   ]
+  },
+  "7": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:270 (כ-15 מילים: 'הראש והרגל: גררו מעל המערכה — במקום חנוק המשא נגרר אחרי האצבע. הרימו להניח')"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:276 (היד מוצגת בכל פעם שלא מחזיקים את הנתח, כלומר חוזרת לפני כל נתח גם אחרי שהילד כבר יודע)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:149 (אצבע 👆 שקופצת למעלה ולמטה על הנתח; לא מראה גרירה אל השדה ולא מראה מקום חנוק); still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "pass",
+     "evidence": "still:phone/06-hit.jpg ('2 מתוך 3 · שתי הידיים' מעל השדה, הנתח הבא מחכה למטה)"
+    },
+    {
+     "test_he": "אין מונח לא מוכר בלי המחשה",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:248,270 (המערכה, חנוק, המשא, הראש והרגל — והנתח הוא קובייה חומה); still:phone/05-play-early.jpg"
+    }
+   ]
+  },
+  "9": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם וברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-haalaa.js:16 (ברמה 1 החום 0.85 בכל המקומות: כל הנחה היא 'live' ו-40, אין טעות אפשרית) + code:src/game/h159/act-stations3.js:266 (ברמות 2–3: חנוק = אבק ו'חנק את האש: עשן', הנתח נשאר שם, ואין סימון לאן היה עדיף)"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:260 (שחרור מחוץ לשדה: הודעה והנתח נשאר, אפשר לגרור שוב מיד)"
+    },
+    {
+     "test_he": "בלי לחץ זמן",
+     "result": "pass",
+     "evidence": "code:src/game/h159/m-haalaa.js:28-58 (אין טיימר במודל)"
+    },
+    {
+     "test_he": "בלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h159/m-haalaa.js:38 (מינימום 10 לנתח)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "code:src/game/h159/m-haalaa.js:34 (ברמה 3 תשעה נתחים ותשעה מקומות; תמיד נשאר מקום פנוי)"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:120 (direction rtl); still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:177 (הוראה ארוכה מתכווצת עד 11px; כאן כ-80 תווים ברוחב 492px → בערך 11px) + measure:profiles.phone.hud.smallEssentialText (תוויות 10.5px)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/06-hit.jpg (טקסט לבן עם קו מתאר על פס כהה)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:275 (טבעת ירוק/צהוב/אדום היא הסימן היחיד לטיב המקום) + :252 (חום האש רק בצבע התאים)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:252 (פעימת התאים בערך פעם בשנייה)"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:270 (משפט טכני ארוך עם 'חנוק' ו'המשא'; בן 8 לא יבין) — still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:248,262 (הראש והרגל, שתי הידיים, העוקץ והרגל — כולם אותה קובייה); src/game/h159/m-haalaa.js:14-18"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg (אין קישור החוצה בתוך המשחקון)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "האברים הם קוביות: 'הראש והרגל' הוא קופסה חומה",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:248"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:262"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "הילד שומע 'הראש והרגל' ורואה קובייה. אין לו מושג מה הוא מחזיק, וכל תשעת הנתחים נראים אותו דבר.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js (A.box)",
+   "fix_he": "מודל תלת־ממדי לכל נתח (ראש, רגל, דפנות, קרביים בכלי) עם חומר בשר ומלח; שונים זה מזה בצורה ובמשקל.",
+   "retest_he": "צילום 800×360: ילד מזהה מה הנתח בלי לקרוא.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אצבע שנייה או צביטה מניחה את הנתח במקום לזום",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:110-117"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:257"
+    },
+    {
+     "type": "code",
+     "ref": "docs/bdika-klalit/shared.md §2 (צביטה חסומה על שכבת act3d)"
+    }
+   ],
+   "child_impact_he": "ילד שמנסה לצבוט כדי לראות את ההר מניח בטעות את הנתח במקום שלא רצה, ומקבל 'חנק את האש' בלי להבין למה. הזום לא קורה.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:110",
+   "fix_he": "אצבע שנייה לא תופסת את הנתח; שתי אצבעות = צביטה למבט על (דרך director onPtr); pointercancel מבטל ולא מניח.",
+   "retest_he": "בטלפון: צביטה באמצע גרירה — המצלמה מתרחקת והנתח חוזר ליד.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ההוראה ארוכה (כ-15 מילים) ומתכווצת לגופן זעיר",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:270"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "בן 9 לא יקרא משפט של 15 מילים בגופן 11px. הוא ינסה לגעת ולנחש.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "שורה אחת: 'גררו אל האש'. את 'חנוק' להראות בעולם (עשן, נתח כבד) ולא לכתוב.",
+   "retest_he": "מדידת גופן ההוראה ≥16px בטלפון; ספירת מילים ≤5.",
+   "needs_live": false
+  },
+  {
+   "title_he": "יד־הרמז לא מדגימה גרירה וחוזרת לפני כל נתח",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:276"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:149"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-hit.jpg"
+    }
+   ],
+   "child_impact_he": "היד רק קופצת על הקובייה. היא לא מראה לאן לגרור ולא שהמקום חשוב, ואחרי שהילד כבר הבין היא עדיין שם.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:149",
+   "fix_he": "יד שגוררת מהנתח אל השדה ומרימה; נעלמת אחרי ההנחה הראשונה הנכונה.",
+   "retest_he": "רצף פריימים בפתיחה: היד נעה אל השדה; אחרי הנחה ראשונה היא לא חוזרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים בלי המחשה: המערכה, חנוק, המשא, הכבש, העוקץ, הגרה, הדפנות",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:241,270"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-haalaa.js:14-18"
+    },
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    }
+   ],
+   "child_impact_he": "הילד לא יודע מה זו 'מערכה' ולא מה 'מקום חנוק'. המילים לא מחוברות לשום דבר שהוא רואה.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "להראות: עצים בוערים = המערכה, עשן כבד = חנוק; תמונה קטנה של הנתח ליד שמו.",
+   "retest_he": "ילד 9 מסביר במילים שלו מה עושים אחרי 10 שניות.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ברמה 1 אי אפשר לטעות, וההוראה מדברת על 'חנוק' שלא קיים",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-haalaa.js:16"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-haalaa.js:30"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.events (שתי הנחות, שתיהן perfect)"
+    }
+   ],
+   "child_impact_he": "בכל מקום שמניחים — 'מושלם'. הילד לא לומד מה זה מקום חנוק, ובפעם הראשונה שיפגוש אותו ברמה 2 זה יפתיע אותו.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "ברמה 1 מקום אחד או שניים חנוקים ומסומנים בעשן ברור, כדי שהילד יראה את ההבדל בעולם.",
+   "retest_he": "ברמה 1 הנחה על מקום חנוק נותנת תגובה אחרת ונראית.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רגע הכישלון ברמות 2–3: הנתח נשאר בחנוק, בלי לאן לתקן, ולפעמים נוחת לא מתחת לאצבע",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:254"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:258-263"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:249 (S.smoke לא בשימוש: העשן מהאיפיון לא מצויר)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:266"
+    }
+   ],
+   "child_impact_he": "במקום חנוק הנתח מפגר אחרי האצבע; הילד מרים והנתח נוחת איפה שהוא נמצא, לא איפה שהאצבע. מופיע 'חנק את האש: עשן' לשנייה, ואין רטט ואין סימן איזה מקום היה טוב.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "עשן שמתעבה מתחת לנתח לפני השחרור, רטט כבד, ואחרי טעות להאיר את המקום החזק הקרוב. שקלו לאפשר להרים נתח שנחנק פעם אחת.",
+   "retest_he": "רמה 2: גרירה מעל מקום חלש מראה עשן ורטט לפני השחרור; אחרי השחרור מסומן מקום טוב.",
+   "needs_live": true
+  },
+  {
+   "title_he": "טיב המקום מוצג רק בצבע (ירוק/צהוב/אדום)",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:275"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:252"
+    }
+   ],
+   "child_impact_he": "ילד עיוור צבעים (בערך 1 מכל 12 בנים) לא מבחין בין טבעת ירוקה לאדומה.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "להוסיף צורה: להבות גבוהות מול עשן, או אייקון בתוך הטבעת.",
+   "retest_he": "צילום בגווני אפור: ההבדל בין חי לחנוק עדיין נראה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ה-HUD קטן וצפוף ומכסה את ראש השדה; פס 'עד כאן בנוי המשחק' מופיע בזמן המשחק",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.counts.smallTargets=12, smallEssentialText=12 (10.5px)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/16-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "כמעט חצי מהמסך העליון מלא פסים וטקסט. הודעת מפתחים ('עד כאן בנוי המשחק') מבלבלת ונראית כמו הוראה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js (.gm-top)",
+   "fix_he": "בזמן משחקון: להסתיר את פס העבודות, להקטין את שורת השבבים, ולהזיז את פס ההוראה מעל השדה (A.hintY).",
+   "retest_he": "צילום 800×360 בזמן משחק: השורה הרחוקה של השדה פנויה; אין טקסט מתחת ל-12px.",
+   "needs_live": false
+  },
+  {
+   "title_he": "10 השניות הראשונות: לילה כהה, מבט מלמעלה על הכהן, והתחנה לא נראית",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.ready.state.phase=walk (signal timeout)"
+    }
+   ],
+   "child_impact_he": "הילד רואה ריצוף כהה, דמות בטבעת וקו זהב. לא ברור שצריך ללכת, ולאן. המזבח והאש לא בפריים.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "בפתיחה: מבט קצר על המזבח והאש ואז אל הכהן (כלל 3); חץ או קו שמוביל לתחנה ומסתיים בה.",
+   "retest_he": "צילום פתיחה בטלפון: המזבח בפריים, וכיוון ההליכה ברור.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ההודעה 'על המערכה' אחרי שחרור מחוץ לשדה לא ברורה",
+   "dim": 9,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:260"
+    }
+   ],
+   "child_impact_he": "שתי מילים בלי פועל. הילד לא מבין שהוא צריך לשחרר מעל האש.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "'שחררו מעל האש' + הבהוב קצר של השדה.",
+   "retest_he": "שחרור מחוץ לשדה: השדה מהבהב וההודעה אומרת מה לעשות.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "אין כפתורים: גוררים ישירות, הנתח מרחף מעל האצבע ולא מוסתר בה, ויש מונה ברור '1 מתוך 3' עם שם הנתח.",
+  "worst": "הילד מחזיק קובייה שנקראת 'הראש והרגל', קורא משפט של 15 מילים בגופן זעיר, וברמה 1 כל הנחה היא 'מושלם' — הוא לא מבין מה בכלל המיומנות.",
+  "prototype": "נתחים וחתיכות שהונחו הם קופסאות; שדה האש הוא 3×3 ריבועים צבעוניים; העשן מהאיפיון לא קיים בקוד (S.smoke ריק); אין כוהן שעובד.",
+  "needs_live": [
+   "נוחות האגודל כשהשדה במרכז המסך",
+   "תחושת ה'התנגדות' (פיגור הנתח) — האם מורגשת ככבדות או כבאג",
+   "צביטה באמצע גרירה בטלפון אמיתי",
+   "האם ילד בן 9 מבין מה לעשות בלי הסבר",
+   "שמיעות הצלילים chime/thud/crack ועוצמתם",
+   "סיום המשחקון ומסך הסיום (הרובוט לא הגיע לסוף)",
+   "רמות 2 ו-3 לא צולמו"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "ברמות 2–3 גם 'היין' מונח על המערכה כאחד הנתחים. היין מתנסך על היסוד בספלים ולא נשרף על האש.",
+   "rule_or_source": "תמיד ז, ג: 'שחה לנסך' (הניסוך בספלים בקרן מערבית־דרומית); src/game/h159/m-haalaa.js:17 (yayin ברשימת LOADS3)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "המשחקון 'האברים למזבח' בטלפון: גרירה ישירה בלי כפתורים, אבל הנתחים הם קוביות, ההוראה ארוכה וזעירה, ויד־הרמז לא מדגימה את הפעולה. ברמה 1 אי אפשר לטעות, ואצבע שנייה (צביטה) מניחה את הנתח בטעות. לא מאושר."
+}

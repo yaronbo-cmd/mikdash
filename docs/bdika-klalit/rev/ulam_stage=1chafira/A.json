@@ -1,0 +1,239 @@
+{
+  "row": "ulam:stage=1chafira",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (במשבצת), לא בכפתורי צד", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js:704 (pointerdown על הקנבס → cellOf → מכה במשבצת)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/ulam/chafira/view.js:226 (משבצת 67px בטלפון עובר; כפתור השהיה וממצאים שלי 46.8px ב-360 גובה) | measure:profiles.phone.dom.controls[u-back].box=[16,7,44,44] small-target" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/ulam/chafira/view.js:704-720 (משחק הקשה, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js:706-716 (אצבע שנייה נדחית, תזוזה מעל 14px מבטלת את המכה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js:722-723 (pointercancel מנקה את הטיימר)" },
+        { "test_he": "הכול בטווח האגודלים; HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (לוח בצד ימין, פאנל בצד שמאל, אין חפיפה)" },
+        { "test_he": "אין התנגשות מחוות (הקשה מול החזקה ארוכה לדגלון)", "result": "unknown", "evidence": "code:src/game/ulam/chafira/view.js:711 (סף 420ms; ילד שמהסס על המשבצת מקבל דגלון במקום מכה — דורש בדיקה חיה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/ulam/chafira/view.js:929 ('אימון: הקישו על משבצת כדי להתחיל', 6 מילים, 2.6 שניות ונעלמת)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/chafira/view.js (אין יד; grep לא מוצא שום הדרכה או כרטיס פתיחה בתיקיית chafira)" },
+        { "test_he": "ההדגמה זהה למכניקה (מה המספר אומר, איך שמים דגלון)", "result": "fail", "evidence": "code:src/game/ulam/chafira/view.js:929 (ההודעה היחידה) | still:phone/05-play-early.jpg (מספרים 1/2/3 בלי שום הסבר על המסך)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg (מסך פתיחה: מטרות 'אתר 1' אבל הכפתור 'אימון'; אין תמונה של המשחק) | still:phone/06-play-mid.jpg (אין רמז לאן להכות)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "still:phone/08-miss.jpg (מכה מבוזבזת נראית בדיוק כמו מכה טובה: מספר נפתח, המונה עולה) | code:src/game/ulam/chafira/view.js:665 (אותו צליל cf-earth לכל משבצת ריקה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/ulam/index.js:184 (באתר אמיתי צריך מכוש; בלי מכוש — רק 'אימון') | code:src/game/ulam/chafira/view.js:883 (כרטיס 'הלוח נשמר' → 'לאולם' בלבד)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js:1-12 (אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/chafira/index.js:138 (Math.max(0, …))" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/chafira/model.js:300-306 (מכה על משבצת פתוחה/דגלון לא נספרת; הדגלון מוסר בהחזקה) | code:src/game/ulam/chafira/view.js:647" }
+      ]
+    },
+    "13": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg | still:phone/01-open.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText ('אימון' 10.2px, 'עוד 200 לכסף' 10.2px) | code:src/game/ulam/chafira/view.js:521 (טוב/מושלם על הפס ≈9.5px) | code:src/game/ulam/chafira/view.js:620 (שם הממצא ≈11px) | code:src/game/ulam/chafira/view.js:534 (אזהרת 'הלוח יישמר' ≈9.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (מספרים עם קו לבן על רקע בהיר, ברורים)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/05-play-early.jpg (ספרה + צבע; פס הניקוד עם מילים טוב/מושלם)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js:893-895 (הבזק אחד של 0.8 שנייה רק במושלם)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/05-play-early.jpg (ארכיאולוגיה אמיתית, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/ulam/chafira/finds.js:52 ('opus sectile' בלטינית כשורת ההסבר) | code:src/game/ulam/chafira/finds.js:16-18 ('בית התקיעה' בלי הסבר מה זה) | still:phone/01-open.jpg ('מכות', 'מכושים', 'כניסה' בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/chafira/view.js:883-887 ('הלוח נשמר', ניסוח רגוע)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "חוק המספרים (כמה מ-8 השכנות מכסות ממצא) לא מוסבר ולא מודגם בשום מקום",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:929" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 שלא שיחק שולה מוקשים רואה 1, 2, 3 צבעוניים ולא יודע מה הם אומרים. הוא מקיש באקראי, מבזבז מכות, והמשחק הופך למזל. כל הליבה (כל מכה היא החלטה) לא קיימת בשבילו.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:310 (מסך המשחק של האולם בלי הדגמה; אין שכבת הדרכה משותפת במשחקי האולם)",
+      "fix_he": "הדגמה חיה של 3 צעדים בכניסה הראשונה: יד מקישה, מספר 1 נפתח, חץ מראה את השכנה שמכסה ממצא, יד מכה בה וחלק מהממצא נחשף. אחר כך יד שמראה החזקה ארוכה לדגלון.",
+      "retest_he": "ילד תמים בלי הסבר: חושף את הממצא הראשון בלי מכה מבוזבזת אחת לפחות בניסיון השני; בצילום הכניסה הראשונה רואים יד וחץ על מספר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז, וההוראה היחידה היא בועה של 6 מילים שנעלמת אחרי 2.6 שניות",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:929" }
+      ],
+      "child_impact_he": "ילד שלא קרא מהר מפספס את הבועה. אין יד שמראה איפה ואיך, ואין כלום כשהוא נתקע באמצע.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "shared.md §5: משחקי האולם בלי יד הרמז של הבמאי",
+      "fix_he": "יד־רמז מעל משבצת פתיחה עד ההקשה הראשונה; שורה של עד 5 מילים ('הקישו: איפה הממצא?'); רמז שחוזר אחרי 8 שניות בלי מכה.",
+      "retest_he": "צילום 2 שניות אחרי הכניסה: יד על הלוח; אחרי הקשה נכונה היד נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מכה מבוזבזת נראית ונשמעת בדיוק כמו מכה טובה",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-miss.jpg" },
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:665" }
+      ],
+      "child_impact_he": "הילד לא מרגיש שטעה. הוא רואה רק שהמונה עלה, ולא לומד מה היה עדיף. בסוף מקבל 'רגיל' ולא מבין למה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כשמכים במשבצת ריקה בלי מידע חדש (מספר 0 רחוק או משבצת שהמספרים כבר הוכיחו שהיא ריקה): צליל עמום, אבק אפור, ובאימון הבזק קצר על המספרים שהיו צריכים לרמוז.",
+      "retest_he": "רצף פריימים של מכה מבוזבזת מול מכה טובה: נראים שונים; באימון מסומן המספר שהיה רמז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הפתיחה מציג מטרות של 'אתר 1' אבל הכפתור הוא 'אימון' בלי פרס",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:354-357" }
+      ],
+      "child_impact_he": "הילד קורא 'מושלם: עד 12 מכות' ולוחץ, ובסוף מגלה שזה אימון בלי ממצא ובלי פרס. גם הנימוק 'מכוש בא מכל משחקון עבודה' כתוב ב-12px ולא מובן.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:354",
+      "fix_he": "בלי מכושים: לבחור אוטומטית את 'אימון' ולהציג את מטרותיו; ליד 'אתר 1' מנעול קטן עם ציור מכוש ו'צריך מכוש'.",
+      "retest_he": "שמירה חדשה בלי מכושים: הצד מציג 'אימון' והכפתור תואם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באתר אמיתי אין ניסיון חוזר מיד: נגמרו המכות → צריך מכוש חדש",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:883-887" },
+        { "type": "code", "ref": "src/game/ulam/index.js:184" }
+      ],
+      "child_impact_he": "ילד שגמרו לו 22 המכות מקבל 'הלוח נשמר' ו'לאולם', ואם אין לו מכוש הוא לא יכול להמשיך את הלוח שלו. זה עונש ממתין, לא ניסיון חוזר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לשקול כניסה נוספת חינם אחת ביום לאתר שהתחיל, או לפחות כפתור 'אימון על אותו גודל' ישר מכרטיס הסיום.",
+      "retest_he": "גמר מכות באתר 1 עם 0 מכושים: יש כפתור שממשיך לשחק בלי לחזור לאולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני מתחת ל-12px בטלפון (סימני טוב/מושלם, שמות הממצאים, אזהרת סוף המכות)",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:521" },
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:534" },
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:620" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'אימון' 10.2px, 'עוד 200 לכסף' 10.2px" }
+      ],
+      "child_impact_he": "בטלפון 360 גובה הילד לא יכול לקרוא 'טוב 16', 'מושלם 12' ו'הלוח יישמר' (כ-9.5px). דווקא האזהרה לפני שהמכות נגמרות היא הזעירה ביותר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:546 (u-nopick 13px*k) ; ulam hall CSS --k",
+      "fix_he": "רצפה של 12px לכל טקסט ו-16px לאזהרה; אם אין מקום — לקצר מילים ולא להקטין.",
+      "retest_he": "מדידה ב-800×360 וב-640×360: אף טקסט במשחק מתחת ל-12px, האזהרה 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי השהיה/ממצאים שלי (46.8px) וחזרה באולם (44px) מתחת ל-48px",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:226" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[u-btn u-back].box=[16,7,44,44] flags small-target" }
+      ],
+      "child_impact_he": "קצת קשה לפגוע עם אגודל, בעיקר בחזרה למעלה בפינה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:314 (u-back של כל מסכי האולם)",
+      "fix_he": "מינימום 48px לכל כפתור באולם ובמשחקים שלו.",
+      "retest_he": "מדידה ב-800×360: אין small-target.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה בטקס הממצא: 'opus sectile', 'בית התקיעה', ו'מקור: ייבדק מול…'",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/finds.js:52" },
+        { "type": "code", "ref": "src/game/ulam/chafira/finds.js:16-18" },
+        { "type": "code", "ref": "src/game/ulam/chafira/finds.js:28" },
+        { "type": "code", "ref": "src/game/ulam/chafira/finds.js:38" }
+      ],
+      "child_impact_he": "רגע השיא של המשחק (הטקס) מראה לילד מילה לועזית או שם בלי הסבר, ו'ייבדק מול' נראה כמו הערה של עורך. הילד לא לומד מה מצא ולמה זה מרגש.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה אחת בעברית פשוטה לכל ממצא ('כאן עמד הכוהן ותקע בחצוצרה להודיע על שבת'), ותמונה קטנה של המקום; להוריד את 'ייבדק מול' מהמסך.",
+      "retest_he": "קריאה של כל 8 הכרטיסים: אין מילה לועזית, אין 'ייבדק', כל ממצא עם משפט שילד בן 8 מבין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דגלון בהחזקה ארוכה (או קליק ימני) לא מוצג לילד בשום מקום",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:711" },
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:724" }
+      ],
+      "child_impact_he": "כלי החשיבה העיקרי של שולה מוקשים נסתר. ילד שמחזיק בטעות מקבל דגלון כחול ולא מבין למה המשבצת לא נחפרת.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בהדגמה: יד שמחזיקה ודגלון שקופץ, עם המילים 'כאן יש משהו'.",
+      "retest_he": "צילום של שלב ההדגמה עם יד מחזיקה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הלוח עצמו ברור וגדול בטלפון: משבצות של 67px, מספרים גדולים עם קו לבן, פאנל בצד שלא מכסה את העבודה (phone/05-play-early.jpg).",
+    "worst": "אף אחד לא מסביר לילד מה המספרים אומרים. בלי זה המשחק הוא הקשה אקראית, ומכה מבוזבזת לא מרגישה כמו טעות.",
+    "prototype": "הפתיחה: מסך רמות עם טקסט קטן ומטרות של אתר שלא משחקים בו, בועה אחת של 2.6 שניות, בלי יד ובלי הדגמה. הטקס עם 'opus sectile' ו'ייבדק מול'.",
+    "needs_live": [
+      "האם ילד בן 9 בלי ניסיון בשולה מוקשים מבין את המספרים לבד",
+      "האם החזקה של 420ms גורמת לדגלונים בטעות אצל ילדים",
+      "תחושת המכה (רעידה, צליל, עפר) והאם מכה טובה מרגישה טוב",
+      "מסך סוף המכות וכרטיס הסיום לא צולמו (הרובוט נעצר בזמן)",
+      "עוצמת הצלילים",
+      "האם ילד ירצה לחזור לאתר הבא"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מוצג לילד 'מקור: ייבדק מול תוספתא כתובות' (שקל צורי) ו'ייבדק מול משנה כלים י, א' (ספל אבן) — טענה שלא נבדקה מוצגת כמקור",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור… מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; mischakei-beinayim-he.md §6.3: 'מה שלא אומת לא נכנס'",
+      "verified": false
+    },
+    {
+      "claim_he": "'כלי אבן אינם מקבלים טומאה' מוצג כעובדה עם הפניה שעוד לא נבדקה",
+      "rule_or_source": "src/game/ulam/chafira/finds.js:37-38; כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק אולם דו־ממדי של שולה מוקשים הפוך, עם לוח נקי ונוח למגע בטלפון. הליבה (מה המספר אומר) לא מוסברת ולא מודגמת, אין יד־רמז, ומכה מבוזבזת לא נראית כטעות, ולכן ילד בן 9–10 ישחק כאן במזל. גם טקסטים חיוניים קטנים מ-12px, ובטקס יש מונחים לועזיים והערות עורך."
+}

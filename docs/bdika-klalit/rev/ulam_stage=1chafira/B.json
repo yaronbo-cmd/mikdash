@@ -1,0 +1,481 @@
+{
+ "row": "ulam:stage=1chafira",
+ "reviewer": "B",
+ "itemType": "hall",
+ "scores": {
+  "5": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "קליק שמאלי על משבצת מכה בה בצורה צפויה",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.inputs[1..5].target=canvas.cf-cv, firstFeedback תוך 0-2ms | code:src/game/ulam/chafira/view.js:718-722"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false | still:pc/03-wheel-out.jpg | code:src/game/ulam/chafira/view.js:724-728 (אין מאזין wheel)"
+    },
+    {
+     "test_he": "כפתור ימני בלי תפריט דפדפן",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/chafira/view.js:723 (contextmenu → preventDefault ודגלון)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב",
+     "result": "na",
+     "evidence": "code:src/game/ulam/chafira/view.js:705 (לוח דו-ממדי; הכפתור הימני משמש לדגלון)"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס (Esc להשהיה וכו')",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys arrows/escape reacted=false | code:src/game/ulam/chafira/view.js (אין keydown)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת וקליקים לא אובדים",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/chafira/view.js:713-717 (תנועה מעל 14px מבטלת מכה בכוונה)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב (ריחוף, סמן)",
+     "result": "fail",
+     "evidence": "code:src/game/ulam/chafira/view.js:32-34 (אין cursor/hover על משבצות)"
+    },
+    {
+     "test_he": "ממשק לא נשבר בשינוי גודל חלון",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/chafira/view.js:217-231,728"
+    }
+   ]
+  },
+  "6": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה לעולם וחזרה לעבודה",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false | still:pc/03-wheel-out.jpg"
+    },
+    {
+     "test_he": "אחרי זום המטרה בפריים, המצלמה לא תקועה",
+     "result": "na",
+     "evidence": "code:src/game/ulam/chafira/view.js:198 (מצלמה דו-ממדית פנימית, זזה רק בטקס)"
+    },
+    {
+     "test_he": "החפץ הפעיל גדול (30% רוחב)",
+     "result": "pass",
+     "evidence": "still:pc/11-end-budget.jpg (הלוח כ-670 מתוך 1600 פיקסלים, כ-42%)"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר",
+     "result": "na",
+     "evidence": "still:pc/09-play-mid.jpg (אין דמות במשחק)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/chafira/view.js:677,731-739 (זום רק בטקס, כשהקלט נעול)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/chafira/view.js:746,857 (טקס הממצא: התקרבות וחזרה)"
+    }
+   ]
+  },
+  "10": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה",
+     "result": "na",
+     "evidence": "code:src/game/ulam/chafira/model.js (לוח משבצות, אין פיזיקה)"
+    },
+    {
+     "test_he": "חוקי הלוח עקביים: לוח פתיר בלי ניחוש, מכה על משבצת פתוחה לא נספרת",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/chafira/model.js:236-245,313"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "unknown",
+     "evidence": "guess (דורש בדיקה חיה; ניעור ואבק בקוד view.js:657-658)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/ulam/chafira/sites.js:24 (אתר 1: B=22) + model.js:72 (המכה הראשונה פותחת לפחות 9 משבצות) → הקשה עיוורת על כל משבצת מסיימת 'רגיל' במכוש אחד"
+    },
+    {
+     "test_he": "אי אפשר לשנן לוח ולחזור עליו",
+     "result": "fail",
+     "evidence": "code:src/game/ulam/chafira/model.js:239,249 + src/game/ulam/index.js:184,208 (רענון באמצע מחזיר את אותו seed)"
+    }
+   ]
+  },
+  "12": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "na",
+     "evidence": "docs/specs/mischakei-beinayim-he.md §1.2 (האולם הוא מסך נפרד באישור האיפיון; סותר את כלל 1/49 — החלטת בעל המשחק)"
+    },
+    {
+     "test_he": "ההתקדמות נשארת אחרי יציאה מסודרת (השהיה → יציאה, נגמרו המכות)",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/index.js:207-208 (keepSite) + chafira/index.js:139-141"
+    },
+    {
+     "test_he": "ההתקדמות נשארת אחרי רענון/סגירה/חזרה באמצע",
+     "result": "fail",
+     "evidence": "code:src/game/ulam/index.js:184 (המכוש נשמר כמנוצל לפני הריצה) + index.js:208 (מצב האתר נכתב רק בסוף) + chafira/model.js:252-258 (העתק)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "na",
+     "evidence": "still:pc/11-end-budget.jpg (משחק דו-ממדי, אין כלים או פיגומים; אין צילום סיום אמיתי: play.ended=false)"
+    },
+    {
+     "test_he": "הממצאים נשמרים באוסף",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/index.js:209"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/model.js:256-260 (יומן runId) + spec §2.1 כלל paid"
+    },
+    {
+     "test_he": "אין הבהוב או מסך ריק במעבר",
+     "result": "unknown",
+     "evidence": "guess (אין רצף פריימים: bursts={})"
+    }
+   ]
+  },
+  "16": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב",
+     "result": "unknown",
+     "evidence": "code:src/game/ulam/chafira/view.js:649,655-677 (חלון 130ms בלי נעילה; קליק אחרי סוף המכות מדלג על כרטיס 'הלוח נשמר') — לא נבדק חי"
+    },
+    {
+     "test_he": "רענון באמצע לא שובר ולא מאבד",
+     "result": "fail",
+     "evidence": "code:src/game/ulam/index.js:184,208"
+    },
+    {
+     "test_he": "כניסה חוזרת אחרי סיום",
+     "result": "unknown",
+     "evidence": "measure:v2.errors='edge cases skipped: row time budget'"
+    },
+    {
+     "test_he": "קלט לא דולף לעולם שמאחורי האולם",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.stateBefore=film|null|null stateAfter=act|bkia1|bkia1 stateLost=true (מקשים במסך האולם)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/ulam/model.js:259"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "רענון, סגירה או 'חזרה' באמצע כניסה: המכוש אבד וכל החפירה של הכניסה נמחקה",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/index.js:184"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/index.js:208"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/model.js:252-258"
+    },
+    {
+     "type": "code",
+     "ref": "docs/specs/mischakei-beinayim-he.md §6.1 'יציאה באמצע כניסה: המצב נשמר'"
+    }
+   ],
+   "child_impact_he": "ילד שחפר חצי אתר והטלפון נסגר או שלחץ 'חזרה' באנדרואיד חוזר ומוצא אתר ריק, והמכוש (משאב נדיר) כבר ירד.",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/ulam/index.js:184-208",
+   "fix_he": "לכתוב את מצב האתר ל-G.ulam.sites אחרי כל מכה (או להעביר את האובייקט עצמו ולא העתק), ולשמור.",
+   "retest_he": "חופרים 5 מכות באתר 1, מרעננים, נכנסים: הלוח והמכות שנשארו במקומם ואין דרישה למכוש נוסף.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ניצול: רענון באמצע מחזיר את אותו לוח בדיוק, אפשר לשנן ולקבל 'מושלם'",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/model.js:239"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/model.js:249"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/index.js:208"
+    }
+   ],
+   "child_impact_he": "ילד בן 13 מגלה שאם הוא מרענן ומכה באותה משבצת ראשונה, הממצאים באותו מקום. 'מושלם' בלי לפתור.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": "src/game/ulam/index.js:184",
+   "fix_he": "לשמור את מצב האתר כבר במכה הראשונה (seed ו-first), או להעלות את seed בכל כניסה שנפתחה.",
+   "retest_he": "מכה ראשונה, רענון, אותה מכה: הלוח שונה או שהמשחק ממשיך מהמצב השמור.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקשה עיוורת על כל משבצת מסיימת את אתר 1 ב'רגיל' בתוך מכוש אחד",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/sites.js:24 (אתר 1: 6×5, B=22)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/model.js:72 (המכה הראשונה ושכנותיה ריקות: לפחות 9 נפתחות)"
+    }
+   ],
+   "child_impact_he": "30 משבצות, 9 נפתחות בחינם, נשארות 21 = 1+21 = 22 מכות = התקציב. אפשר לעבור אתר ולפתוח את הבא בלי לקרוא אף מספר. גם באתרים אחרים מספיק עוד מכוש.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "ל'רגיל' לדרוש גם מכות מתחת לתקציב שמשאיר לפחות כמה משבצות שאי אפשר לפתוח בעיוורון, או להוריד את B של אתר 1.",
+   "retest_he": "בוט שמכה בכל המשבצות לפי הסדר לא מסיים אתר 1 במכוש אחד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מכת המכוש שקטה: שמות הצלילים של החפירה לא קיימים בערכת הצלילים",
+   "dim": 11,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/base.js:82-88 (ALIAS לא תופס cf-strike/cf-earth/cf-cascade/cf-part/cf-shape/cf-flag/cf-out)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js:653,665,668,672,701,884"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.eventLog.sounds: רק 'ui' בלחיצת הכפתור; 5 קליקים על הלוח רשמו vibrate בלבד"
+    }
+   ],
+   "child_impact_he": "במחשב אין רטט, אז מכה, חשיפת חלק ממצא וסיום צורה עוברות בלי שום צליל. הפעולה המרכזית אילמת.",
+   "systemic": true,
+   "layer": "sound",
+   "shared_code": "src/game/ulam/base.js:82",
+   "fix_he": "לרשום את שמות cf-* בערכה (audio.js KIT) או להוסיף להם כינוי ב-ALIAS; לבדוק כל משחקי האולם.",
+   "retest_he": "יומן האירועים מראה צליל לכל מכה, חלק ממצא ודגלון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מקשים במסך האולם עוברים לעולם שמאחוריו: הסרט דולג ומשחקון 'בקיעה' התחיל ברקע",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.stateBefore=film|null|null, stateAfter=act|bkia1|bkia1, stateLost=true, keys.wasd moved=9.5"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/film130.js:52-55 (keydown על window בשלב capture)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/06-after-keys.jpg"
+    }
+   ],
+   "child_impact_he": "ילד שלוחץ רווח או WASD באולם מזיז את העולם ומדלג על הסרט שלא ראה; כשיוצא מהאולם הוא נוחת באמצע משחקון. (ייתכן שחלקו בגלל הקישור הישיר #stage=1)",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/ulam/index.js:109-116",
+   "fix_he": "כשהאולם פתוח: לתפוס keydown בשלב capture ולעצור אותו, ולא לפתוח את האולם בזמן סרט או משחקון.",
+   "retest_he": "פותחים #stage=1#chafira, לוחצים חצים/WASD/רווח/Esc: מצב העולם לא משתנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין זום החוצה ואין מבט לעולם מתוך החפירה",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    }
+   ],
+   "child_impact_he": "גלגלת וגרירה ימנית לא עושות כלום. כלל 53 של בעל המשחק דורש זום החוצה בכל משחקון; איפיון האולם קבע מסך נפרד. סתירה שצריך להכריע.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "החלטת בעל המשחק: לפטור את משחקי האולם מכלל 53 במפורש, או לתת לגלגלת להראות את הר הבית ברקע ולחזור.",
+   "retest_he": "גלגלת במחשב בזמן חפירה: או זום מוגדר או פטור כתוב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מקלדת בכלל: Esc לא משהה, אין קיצורים",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys escape reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js (אין keydown)"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לוחץ Esc כדי לעצור ולא קורה כלום.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "Esc = השהיה, ואולי F לדגלון על המשבצת שמתחת לעכבר.",
+   "retest_he": "Esc פותח את כרטיס ההשהיה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין ריחוף ואין סמן יד על המשבצות",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js:32-34"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "בשולה מוקשים במחשב רגילים לראות איזו משבצת תיפגע. כאן העכבר לא מסמן כלום, וזה מרגיש כמו אפליקציית טלפון מוגדלת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "הדגשה עדינה של המשבצת שמתחת לעכבר וסמן pointer.",
+   "retest_he": "ריחוף מעל משבצת סגורה מדגיש אותה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "קליק עכבר ארוך מ-0.42 שנייה שם דגלון במקום מכה; ההודעה מדברת על 'החזקה ארוכה' גם במחשב",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js:711"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js:647"
+    }
+   ],
+   "child_impact_he": "ילד שלוחץ לאט מקבל דגלון ולא מבין למה לא חפר.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "בעכבר: דגלון רק בכפתור ימני; במחשב ההודעה תגיד 'קליק ימני מסיר דגלון'.",
+   "retest_he": "קליק שמאלי ארוך חופר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "חלון מרוץ בהקשות מהירות: 130ms בלי נעילה לפני הטקס, וקליק אחרי סוף המכות מדלג על כרטיס הסיום",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js:655-677"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/chafira/view.js:649"
+    }
+   ],
+   "child_impact_he": "שתי הקשות מהירות שחושפות שני ממצאים יכולות לפתוח שני טקסים יחד; הקשה נוספת אחרי המכה האחרונה סוגרת את המשחק בלי ההסבר 'הלוח נשמר'.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לנעול את הקלט מיד כש-strike מחזיר find או out.",
+   "retest_he": "שתי הקשות מהירות על שני ממצאים: טקס אחד אחרי השני.",
+   "needs_live": true
+  },
+  {
+   "title_he": "עומס סטטי: העולם התלת-ממדי כבד מאוד בזמן משחק דו-ממדי",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load: ready calls=164 triangles=1,908,164; play-mid calls=191 triangles=2,023,924"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/ulam/index.js:116 → src/game/index.js:2407-2413 (hold אמור לעצור את הרינדור)"
+    }
+   ],
+   "child_impact_he": "פי 4 מתקציב המשולשים. אם העולם באמת מצויר מאחורי האולם, טלפון חלש יתחמם ויאט; לפי הקוד הוא אמור להיעצר.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/index.js:2407",
+   "fix_he": "לוודא שהרינדור עוצר כשהאולם פתוח (מונה פריימים).",
+   "retest_he": "מכשיר אמיתי: renderer.info.render.frame לא עולה בזמן חפירה.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "מנוע הלוח מוצק: כל לוח נבדק בפותר לוגי כך שאין ניחוש, מכה על משבצת פתוחה לא נספרת, ותגמול כפול חסום ביומן runId (model.js:236, ulam/model.js:259).",
+  "worst": "רענון או 'חזרה' באמצע כניסה מוחק את החפירה ושורף את המכוש, ובאותה דרך מאפשר לשנן לוח ולקבל 'מושלם'. ובמחשב המכה עצמה שקטה.",
+  "prototype": "שליטה במחשב: אין מקלדת, אין ריחוף, אין גלגלת; לחיצה ארוכה הופכת לדגלון. נראה כמו מסך מגע מוגדל.",
+  "needs_live": [
+   "משקל ותחושת המכה (ניעור, אבק) ב-60fps",
+   "האם העולם מצויר מאחורי האולם (FPS וחום בטלפון)",
+   "הקשות מהירות על שני ממצאים וקליק אחרי סוף המכות",
+   "כניסה חוזרת אחרי סיום ורענון באמצע (הרובוט דילג על מצבי הקצה)",
+   "ריצה אמיתית באתר עם מכוש: הרובוט שיחק רק 'אימון' ולא הגיע לסיום (play.timedOut=true)",
+   "האם ילד רוצה לחזור"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "החפירה היא שולה מוקשים דו-ממדי עם מנוע לוח טוב ובלי שגיאות. אבל השמירה לא עומדת באיפיון: רענון באמצע מוחק את הכניסה ושורף מכוש, ופותח ניצול של שינון הלוח; אתר 1 עובר בהקשה עיוורת. במחשב: אין צליל למכה, אין מקלדת, אין גלגלת, ומקשים דולפים לעולם שמאחורי האולם."
+}

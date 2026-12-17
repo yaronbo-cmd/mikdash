@@ -4,7 +4,7 @@
 // the visible HUD: interactive elements (text, CSS box, font size, small-target flags), the instruction lines, overflow
 async function domDump(S) {
   return S.pg.evaluate(({ phone }) => {
-    const W = innerWidth, H = innerHeight, out = { viewport: [W, H], controls: [], texts: [], overflow: [], docOverflow: null, line: null, modal: null };
+    const W = innerWidth, H = innerHeight, out = { viewport: [W, H], dpr: devicePixelRatio, units: 'CSS logical px (devicePixelRatio recorded only)', controls: [], texts: [], overflow: [], docOverflow: null, line: null, modal: null };
     const vis = (e) => {
       const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return null;
       if (r.right < 0 || r.bottom < 0 || r.left > W || r.top > H) return null;
@@ -23,7 +23,7 @@ async function domDump(S) {
       const cx = r.x + r.width / 2, cy = r.y + r.height / 2, top = document.elementFromPoint(Math.min(W - 1, Math.max(0, cx)), Math.min(H - 1, Math.max(0, cy)));
       const c = { tag: e.tagName.toLowerCase(), cls: String(e.className || '').slice(0, 60), text: txt(e), box: box(r), font: Math.round(fs * 10) / 10 };
       const flags = [];
-      if (phone && (r.width < 44 || r.height < 44)) flags.push('small-target');
+      if (phone && (r.width < 48 || r.height < 48)) flags.push('small-target');   // (v2: 48 px, either side; was 44)
       if (fs && fs < 12 && c.text) flags.push('small-font');
       if (top && top !== e && !e.contains(top)) { flags.push('covered'); c.coveredBy = (top.tagName.toLowerCase() + '.' + String(top.className || '').replace(/\s+/g, '.')).slice(0, 50); }
       if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) flags.push('off-screen');
@@ -41,6 +41,8 @@ async function domDump(S) {
       const fs = parseFloat(getComputedStyle(e).fontSize) || 0;
       const t = { text: (e.innerText || own).replace(/\s+/g, ' ').trim().slice(0, 160), box: box(r), font: Math.round(fs * 10) / 10, cls: String(e.className || '').slice(0, 50) };
       if (fs && fs < 12) t.flags = ['small-font'];
+      // v2: instruction / essential text (the line, a modal, a hint, a button, a banner, a toast, the score) under 16 px on the phone
+      if (phone && fs && fs < 16 && e.closest('.h109-line,.gm-modal,.h109-hint,button,[role=button],.jx-big,.gm-toasts,.gm-toast,.gm-bub,.gm-sc,.h109-chip')) t.flags = (t.flags || []).concat('small-essential-text');
       if (r.left < -1 || r.right > W + 1 || r.top < -1 || r.bottom > H + 1) { t.flags = (t.flags || []).concat('overflows-viewport'); out.overflow.push({ text: t.text.slice(0, 60), box: t.box }); }
       else if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible') { t.flags = (t.flags || []).concat('clipped'); out.overflow.push({ text: t.text.slice(0, 60), box: t.box, clipped: true }); }
       out.texts.push(t); if (out.texts.length > 60) break;
@@ -48,10 +50,22 @@ async function domDump(S) {
     const ln = document.querySelector('.h109-line:not(.off):not(.h109-hide)'); if (ln && vis(ln)) out.line = (ln.innerText || '').trim();
     const md = document.querySelector('.gm-modal.on'); if (md && vis(md)) out.modal = (md.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     const de = document.documentElement; if (de.scrollWidth > W + 1 || de.scrollHeight > H + 1) out.docOverflow = [de.scrollWidth, de.scrollHeight];
+    // v2: two targets closer than 8 px, or overlapping (CSS px; nested elements skipped)
+    out.gaps = [];
+    const C = [...new Set(cands)].filter((e) => seen.has(e)).map((e) => ({ e, r: vis(e) })).filter((q) => q.r).slice(0, 60);
+    for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) {
+      const a = C[i], b = C[j]; if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
+      const dx = Math.max(0, Math.max(a.r.left, b.r.left) - Math.min(a.r.right, b.r.right)), dy = Math.max(0, Math.max(a.r.top, b.r.top) - Math.min(a.r.bottom, b.r.bottom));
+      const ov = dx === 0 && dy === 0, gap = Math.round(Math.hypot(dx, dy) * 10) / 10;
+      if (ov || gap < 8) { if (out.gaps.length < 30) out.gaps.push({ a: txt(a.e) || a.e.tagName.toLowerCase() + '.' + String(a.e.className || '').slice(0, 30), b: txt(b.e) || b.e.tagName.toLowerCase() + '.' + String(b.e.className || '').slice(0, 30), gap, overlap: ov, boxA: box(a.r), boxB: box(b.r) });
+        for (const q of [a, b]) { const c = out.controls.find((x) => x.box.join() === box(q.r).join()); if (c) c.flags = [...new Set((c.flags || []).concat(ov ? 'overlap' : 'tight-gap'))]; } }
+    }
+    out.smallEssentialTexts = out.texts.filter((t) => t.flags && t.flags.includes('small-essential-text')).length;
+    out.tightOrOverlapping = out.gaps.length;
     out.smallTargets = out.controls.filter((c) => c.flags && c.flags.includes('small-target')).length;
     out.smallFonts = out.controls.concat(out.texts).filter((c) => c.flags && c.flags.includes('small-font')).length;
     return out;
-  }, { phone: S.prof === 'phone' });
+  }, { phone: !!(S.P && S.P.hasTouch) });
 }
 
 const ang = (a, b) => { if (!a || !b) return 0; const la = Math.hypot(...a) || 1, lb = Math.hypot(...b) || 1; const d = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / la / lb; return Math.round((Math.acos(Math.max(-1, Math.min(1, d))) * 180) / Math.PI * 10) / 10; };

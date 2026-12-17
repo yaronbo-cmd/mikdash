@@ -8,7 +8,7 @@
 // A whole-stage row (#stage=N) gets ~90 s of the stage's opening with h109bot walking him on, stills at fixed times.
 const fs = require('fs'), path = require('path');
 const stepRunner = require('../lib/steps.cjs');
-const TOOLS = path.join(__dirname, '..', '..');
+const TOOLS = process.env.AUDIT_TOOLS || path.join(__dirname, '..', '..');   // (AUDIT_TOOLS: a copy of the harness outside the repository)
 
 // [hash pattern, script (under tools/), how it plays: 'pointer' real mouse/touch through the act's screen points, 'bot' the act's own
 //  functions called in the page (down/move/up or update(1/60) with the model's bot), env for the pc's run (a deliberate bad step)]
@@ -47,10 +47,10 @@ const SCRIPTS = [
 
 function scriptFor(hash) { for (const [re, file, how, env] of SCRIPTS) if (re.test(hash)) return { file, how, env }; return null; }
 
-async function runScript(ctx, sc) {
+async function runScript(ctx, sc, force) {
   const file = path.join(TOOLS, sc.file);
   ctx.notes.script = 'tools/' + sc.file;
-  const env = ctx.S.prof === 'pc' && ctx.mode === 'full' && sc.env ? sc.env : {};
+  const env = force || (ctx.S.prof === 'pc' && ctx.mode === 'full' && sc.env ? sc.env : {});
   const cwd = process.cwd(); process.chdir(path.join(TOOLS, '..'));   // (scripts resolve src/… from the repository's root)
   const saved = {}; for (const k of Object.keys(env)) { saved[k] = process.env[k]; process.env[k] = env[k]; }
   if (Object.keys(env).length) ctx.notes.badStep = 'env ' + JSON.stringify(env) + ': the script plays one deliberate wrong step';
@@ -112,6 +112,20 @@ async function stageOpening(ctx) {
 
 module.exports = {
   name: 'stages',
+  // v2 (the edge pass, phone): a clearly wrong step of its own — the robot script's deliberate bad step (env BAD=1) where it has one;
+  // without one the harness's generic ladder of wrong gestures runs (lib/v2.cjs genericMiss)
+  async miss(ctx) {
+    const sc = scriptFor(ctx.hash);
+    if (sc && sc.env && sc.env.BAD) { ctx.notes.miss = 'tools/' + sc.file + ' with BAD=1 (its own deliberate wrong step), by touch'; return runScript(ctx, sc, sc.env); }
+    if (sc && sc.how === 'pointer') {
+      // no wrong step of its own: the robot's hand made wrong — every drag goes 1.8× as far (too far / the wrong place), every tap
+      // struck 4 times (too hard: over-driving), waits cut to 15 % (too fast)
+      ctx.notes.miss = 'tools/' + sc.file + ' with a wrong hand: every drag overshoots ×1.8, every tap is struck 4 times, its waits are cut to 15 % (too far, too hard, too fast)';
+      ctx.xform = { overshoot: 1.8, repeat: 4 }; ctx.waitScale = 0.15;
+      return runScript(ctx, sc, {});
+    }
+    ctx.notes.miss = 'no wrong step of its own for ' + ctx.hash + (sc ? ' (its robot plays through the act\'s functions, not the pointer)' : '');
+  },
   match(row, section) { return /^s([0-9]|1[0-5])$/.test(section.id); },
   // a whole-stage row: no full play, stills over the first ~90 s
   isStage(row) { return /^#stage=\d+$/.test(row.l[0][1]); },

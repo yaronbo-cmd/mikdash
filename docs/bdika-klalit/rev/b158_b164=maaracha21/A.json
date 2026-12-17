@@ -1,0 +1,260 @@
+{
+  "row": "b158:b164=maaracha21",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:107 (בהצתה: מחוון בפינה השמאלית התחתונה, שליטה צדדית); act-maaracha2.js:105 (גזר-אמוג'י ויד בפינה הימנית)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:32 (גזרים במרחק 1.1 מ' זה מזה) + still:phone/05-play-early.jpg (חמישה גזרים צפופים בכ-90×40 פיקסלים, כ-23px בין מרכזים); act-maaracha2.js:119 (בחירה לפי המרכז הקרוב ברדיוס 50)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:102 (בגרירה זז אמוג'י 🪵 72px מעל האצבע; הגזר התלת־ממדי נשאר בערימה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h158/act-maaracha2.js:52-53 (בשלב שני הגזרים כל אצבע תופסת 'big', כך שצביטה = שתי גרירות); לא צולם" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; cancel-mid-drag זהה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "code:src/game/world/grid.js:2301 (great: x -29.5, z -3.5; cam eye [-34,37,24]) + act-maaracha2.js:73 (שחרור בתוך 4 מ' מהמערכה הגדולה) + still:pc/08-hit.jpg, phone/06-hit.jpg (אין טבעת יעד במסך). חישוב הטלה (guess): המערכה הגדולה ב-x≈905 במסך ברוחב 800" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:48 (כ-20 מילים, שלושה משפטים) + still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:105 (יד רק בשלב 'שני גזרים'; אין יד בבניית המערכה ואין יד בהצתה) + still:phone/05-play-early.jpg (אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:105 (היד מיטלטלת במקום בפינה, לא מראה גרירה אל יעד; היעד מחוץ למסך) + still:phone/06-hit.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:90 (אחרי 'בדיוק' הרמז לא אומר לאן לגרור) + still:phone/14-play-mid.jpg (אין יעד נראה); act-maaracha2.js:108 (בהצתה חץ מעל הלהבה: חיובי)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:48,69,20 (גזר, עדשה, סאה/סאין, מערכה, הממונה, קרן מערבית דרומית, להרבות האש) בלי תמונה" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם (עץ פסול)", "result": "pass", "evidence": "code:src/game/h158/act-maaracha2.js:69 (הגזר מוזז הצידה + הודעה). אבל ברמה 1 אין עץ פסול כלל: m-maaracha2.js heapFor(1)" },
+        { "test_he": "ברור לאן לתקן (מילוי יתר)", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:70-71 (הודעה 'הורידו גזר' ל-1.4 שניות; ההורדה = גרירת גזר מונח 3 מ' הרחק מהמערכה, לא מוסבר ולא מודגם); act3d.js popsDraw (1.4 שניות)" },
+        { "test_he": "הטיה שגויה בהצתה מראה לאן", "result": "pass", "evidence": "code:src/game/h158/act-maaracha2.js:80,108 (הלהבה ממתינה ומהבהבת, חץ אש לכיוון, צליל עולה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "measure:edge.lock.lockMs=0" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-maaracha2.js (אין טיימר; add רק חיובי; dmg 0)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:73 + grid.js:2301 + still:pc/08-hit.jpg; measure:profiles.phone.play.ended=false (הרובוט לא סיים דרך הקלט; ההצלחה דרך קריאות פנימיות)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, phone/06-hit.jpg (עברית קריאה, סדר נכון)" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:174 (רמז ארוך מתכווץ עד 11px ברוחב 520) + still:phone/05-play-early.jpg; measure:profiles.phone.dom gm-db font=10.5, עד כאן בנוי המשחק font=11" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('בסאה: 0 מתוך 3' עולה על התווית 'הסאה'); still:phone/06-hit.jpg ('+40' על הכיתוב בגלולה העליונה); measure:hud.tightGaps צוותים/מסך הבית overlap=true" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/06-hit.jpg (טקסט לבן על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h158/kit158.js:23 (קו אדום + מילים לפגם); act-maaracha2.js:100 (מספר בסאה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h158/act-maaracha2.js:84,86 (פעימות של כ-1.4 עד 3 הרץ בגודל ובבהירות, לא הבזקי מסך)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:48 (משפט ארוך ומונחי משנה; בן 8 לא יבין); still:phone/05-play-early.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:101 (העדשה מציגה אמוג'י 🪵 ולא את הקליפה האמיתית); :69 ('הממונה' בלי דמות בעולם: act3d.js begin X.kohen(false))" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h158/act-maaracha2.js (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h158/act-maaracha2.js:69-70 (טעות בלי עונש, ניסוח ענייני)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המערכה הגדולה מחוץ למסך: אי אפשר להניח את שני הגזרים",
+      "dim": 9,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2301 (great x -29.5 z -3.5; cam eye [-34,37,24] aim [-47,25,4.5])" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:73 (מצליח רק אם נקודת השחרור, 72px מעל האצבע, בתוך 4 מ' מהמערכה הגדולה)" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:105 (טבעת היעד מצוירת בנקודת המסך של המערכה הגדולה)" },
+        { "type": "still", "ref": "pc/08-hit.jpg, pc/17-play-mid.jpg, phone/06-hit.jpg, phone/14-play-mid.jpg (אין טבעת 'המערכה הגדולה' בשום פריים)" },
+        { "type": "measure", "ref": "profiles.phone.play.ended=false, timedOut=true; inputCount=0 (הרובוט לא עבר את השלב בקלט אמיתי)" },
+        { "type": "guess", "ref": "הטלה מחושבת עם fov 32 ומצלמת המשחקון (מאומתת מול מיקום הסאה והערימה בצילום): המערכה הגדולה ב-x≈905 במסך 800×360 וב-x≈2063 במסך 1600×900. בנקודה הכי קרובה במסך המחשב המרחק 6.3 מ' (צריך פחות מ-4): בלתי אפשרי. בטלפון רק פס דק בקצה הימני, עם אצבע בתחתית המסך" }
+      ],
+      "child_impact_he": "הילד מילא את הסאה בדיוק, קיבל '+40', ועכשיו נאמר לו לשים שני גזרים 'על המערכה הגדולה'. אין שום מערכה גדולה במסך. הוא גורר לכל מקום ושום דבר לא קורה. במחשב זה סוף הדרך: אי אפשר לסיים את המשחקון.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": "src/game/world/grid.js:2301",
+      "fix_he": "להזיז את המצלמה בשלב 'שני גזרים' כך שהמערכה הגדולה בתוך המסך (או לקרב את GR), ולצייר את טבעת היעד בתוך המסך תמיד; חץ אל היעד אם הוא בחוץ.",
+      "retest_he": "במחשב 1600×900 ובטלפון 800×360: אחרי 'בדיוק' רואים את טבעת המערכה הגדולה, ושתי גרירות אמיתיות מהערימה אליה עוברות לשלב ההצתה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הדגמה לפעולה הראשית, והוראה של 20 מילים בגופן 11",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:48 (הרמז: 'החזיקו גזר: עדשה. רק תאנה יפה, בלי סדק. גררו למערכה עד שהסאה מתמלאת בדיוק לקו (3 סאין)')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:174 (רמז ארוך מתכווץ עד 11px)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg, pc/07-play-early.jpg (אין יד, אין חץ, הטקסט זעיר)" }
+      ],
+      "child_impact_he": "ילד בן 9 בטלפון רואה פס טקסט צפוף ופחית ענקית. הוא לא יודע שצריך לגרור את הגזרים מימין אל הלוחות ליד הזוהר. 'עדשה' ו'סאין' לא אומרים לו כלום. בשניות הראשונות הוא פשוט מקיש.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:174",
+      "fix_he": "שורה אחת: 'גררו גזר לסאה עד הקו'. יד־רמז מונפשת שגוררת גזר מהערימה אל המערכה ונעלמת אחרי הנחה ראשונה. 'החזיקו להגדלה' רק ברמה 2 שבה יש עץ פסול.",
+      "retest_he": "צילום פתיחה בטלפון: שורה עד 5 מילים בגופן 16 לפחות, ויד שמדגימה גרירה; היד נעלמת אחרי הגזר הראשון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הגזרים בערימה צפופים מדי לאצבע",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:32 (מרווח 1.1 מ', שתי שורות אחת מעל השנייה)" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:119 (נבחר הגזר שמרכזו הכי קרוב, ברדיוס 50px)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (חמשת הגזרים בשטח של כ-90×40 פיקסלים לוגיים)" }
+      ],
+      "child_impact_he": "האצבע מכסה שניים או שלושה גזרים. הילד רוצה את הדק ותופס את העבה, והסאה עוברת את הקו. הוא יחשוב שהמשחק טועה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לפרוס את הערימה לשורה אחת עם מרווח של 48px לפחות בטלפון, או להרים את הגזר הנבחר ולהדגיש אותו לפני הגרירה.",
+      "retest_he": "בטלפון 800×360: מרחק בין מרכזי הגזרים במסך 48px ומעלה; הקשה על כל גזר תופסת אותו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זוהר האש מכסה את חמשת מקומות המערכה",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (הלוחות הכהים של המערכה הקטנה מתחת לכתם לבן גדול)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (אותו דבר; זה לפני כל הצלחה)" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:41 (חמשת המקומות הם לוחות כהים שקופים למחצה)" }
+      ],
+      "child_impact_he": "המקום שאליו צריך לגרור הוא בדיוק הכתם הבוהק. הילד לא רואה לאן להניח, ולא רואה את הגזרים שכבר הניח.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להחליש או להזיז את מקור האור בזמן המשחקון (quiet כבר מכבה עשן), ולסמן את המקומות בקו סיד בהיר.",
+      "retest_he": "צילום play-early: חמשת המקומות נראים בבירור, בלי כתם בוהק מעליהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בגרירה זז אמוג'י, לא הגזר",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:102, :105 (A.text('🪵') 72px מעל האצבע; הגזר התלת־ממדי לא זז עד השחרור)" }
+      ],
+      "child_impact_he": "הילד מושך גזר כבד ובמקומו מרחף ציור קטן. אין תחושה של להרים עץ, וקשה לדעת איזה גזר (עבה או דק) הוא מחזיק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h158/kit158.js:26 (dragIcon)",
+      "fix_he": "להזיז את הגזר התלת־ממדי עצמו עם האצבע (מורם מעט), עם צל על המשטח ונקודת נחיתה.",
+      "retest_he": "רצף פריימים באמצע גרירה: הגזר עצמו מעל האצבע, בעוביו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההצתה: 'שמאל' מבלבל, מחוון בפינה ובלי הדגמה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:116 ('שמאל: הטו את הלהבה לכיוון הגזר הבא')" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:77 (ההטיה = גרירה אופקית יחסית מכל מקום) ו-:107 (המחוון מצויר בפינה השמאלית)" }
+      ],
+      "child_impact_he": "ילד קורא 'שמאל' ומטה שמאלה, גם כשהגזר הבא מימין. הוא לא יודע שצריך לגרור ולהחזיק. החץ שמעל הלהבה עוזר, אבל רק אחרי שכבר טעה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "להוריד את המילה 'שמאל'; יד שגוררת מהלהבה לכיוון הגזר הבא בפעם הראשונה; לתת לגרור את הלהבה עצמה בעולם במקום מחוון בפינה.",
+      "retest_he": "צילום תחילת ההצתה: יד מדגימה, הוראה עד 5 מילים, וילד מצליח בקפיצה הראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מילוי יתר: 'הורידו גזר' בלי להראות איך",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:70 (הודעה), :71 (הורדה רק בגרירת גזר מונח 3 מ' הרחק מהמערכה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js popsDraw (ההודעה נעלמת אחרי 1.4 שניות)" }
+      ],
+      "child_impact_he": "הגחלים גולשות מעל הקו (טוב, רואים את זה), אבל הילד לא יודע שאפשר לגרור גזר בחזרה. ההודעה נעלמת מהר, והוא נשאר עם סאה מלאה מדי.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אחרי מילוי יתר: הגזר האחרון מהבהב ויד מראה גרירה שלו בחזרה לערימה; ההודעה נשארת עד שמורידים.",
+      "retest_he": "מילוי יתר מכוון: רואים יד על הגזר האחרון, והורדה שלו מחזירה את הסאה מתחת לקו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, והעדשה מראה אמוג'י",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:48, :69, :20 (גזר, סאה/סאין, עדשה, הממונה, קרן מערבית דרומית, להרבות האש, קטורת)" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:101 + src/game/h158/kit158.js:21-24 (העדשה מציגה 🪵 וקו אדום, לא את הקליפה והסדק של הגזר עצמו)" }
+      ],
+      "child_impact_he": "'בחירה בעין' הופכת לקריאת תווית. בן 9 לא יודע מה זה סאה או ממונה, ואין דמות של ממונה שמחזירה לו את הגזר.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h158/kit158.js:21",
+      "fix_he": "העדשה מגדילה את הגזר התלת־ממדי עצמו (קליפה וסדק אמיתיים); 'סאה' מוצגת כקו על הכלי עם המילה פעם אחת; ממונה כדמות שמושיטה יד.",
+      "retest_he": "צילום עדשה ברמה 2: רואים את הסדק על הגזר עצמו; כל מונח בהוראה מופיע ליד חפץ שמסביר אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן וחופף בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom: gm-db font 10.5, gm-chip font 14 בגובה 34, 'עד כאן בנוי המשחק' font 11; hud.tightGaps צוותים/מסך הבית overlap=true" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('בסאה: 0 מתוך 3' על התווית 'הסאה'; הרמז כ-11px)" },
+        { "type": "still", "ref": "phone/06-hit.jpg ('+40' מעל כיתוב הגלולה העליונה)" }
+      ],
+      "child_impact_he": "ההוראה החשובה כתובה הכי קטן במסך, והמספר של הסאה מתערבב עם התווית שלה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:174",
+      "fix_he": "רמז לא קטן מ-16px (לקצר במקום להקטין); לרחק את 'בסאה' מתווית הכלי; כפתורי ה-HUD העליונים 48px וטקסט 12px לפחות.",
+      "retest_he": "מדידת dom בטלפון: אין טקסט הוראה מתחת ל-16 ואין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפתיחה: לילה חשוך, התחנה לא בפריים",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg (כהן בטבעת על רצפה כהה; השורה 'מערכה לקטורת, בקרן מערבית דרומית')" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk" }
+      ],
+      "child_impact_he": "בשניות הראשונות הילד רואה חושך ודמות. אין תמונה של המקום שאליו הולכים; 'קרן מערבית דרומית' לא עוזר. רק צ'יפ 🔥 קטן מצביע לכיוון.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מבט קצר על המזבח והתחנה לפני ההליכה, או שביל אור אל התחנה.",
+      "retest_he": "צילום פתיחה בטלפון: התחנה או חץ ברור אליה נראים בפריים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "שלב ההצתה בנוי נכון לטעות: הלהבה מחכה ולא כבה, חץ אש מראה לאן, צליל עולה כשמתקרבים, ואין טיימר (act-maaracha2.js:80,108).",
+    "worst": "אחרי שהסאה מלאה, היעד 'המערכה הגדולה' בכלל לא במסך; במחשב אי אפשר להמשיך, ובטלפון רק בקצה המסך.",
+    "prototype": "גזר-אמוג'י שזז במקום הגזר, עדשה עם אמוג'י, להבה חרוט חשוף, לוחות כהים מתחת לזוהר; והוראות של משפט ארוך במקום הדגמה.",
+    "needs_live": [
+      "האם אפשר בכלל להניח את שני הגזרים על המערכה הגדולה בטלפון ובמחשב",
+      "האם ילד בן 9 מבין בלי קריאה שצריך לגרור גזר לסאה",
+      "נוחות האגודל בגרירת הלהבה בהצתה",
+      "כמה פעמים נתפס גזר לא נכון מהערימה הצפופה",
+      "רמות 2 ו-3 (לא צולמו: row time budget)",
+      "עוצמת הצלילים והרטט"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 1 ממלאים 3 סאין, אבל במקור המערכה השנייה בחול היא חמש סאין; 3 אינו מן המקור ולא מסומן 'המחשה'.",
+      "rule_or_source": "משנה תמיד ב, ה: 'בעומד חמש סאין גחלים, ובשבת בעומד שמנה סאין גחלים'; כלל 37: מה שאין לו מקור מסומן 'המחשה'",
+      "verified": false
+    },
+    {
+      "claim_he": "עובי הגזר = מספר סאין של גחלים: זו המחשה משחקית, לא מקור, ואינה מסומנת כך.",
+      "rule_or_source": "כלל 37 (docs/specs/klalim-he.md)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (סאה שמתמלאת עד קו, להבה שמחכה להטיה), אבל ילד בטלפון לא יבין איך להתחיל: הוראה ארוכה וזעירה, בלי יד, ומונחים בלי המחשה. אחרי מילוי הסאה היעד הבא נמצא מחוץ למסך, כך שהמשחקון כנראה לא נגמר במחשב ובקושי בטלפון. לא מאושר."
+}

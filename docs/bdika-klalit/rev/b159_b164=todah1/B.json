@@ -1,0 +1,250 @@
+{
+  "row": "b159:b164=todah1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת אשכול למגש", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:27,33,36 (האשכול מצויר 72px מעל הסמן, ובדיקת הנחיתה נעשית בנקודה המורמת: סמן במרכז המגש מחטיא)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בעמדה לפני המשחקון); בתוך המשחקון רק מהקוד: src/game/h109/director.js:390-398" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348,458 + src/game/h139/act3d.js:154 (קנבס המשחקון הוא h109-ui ולכן המבט נחסם); measure:profiles.pc.controls.lookAroundWorks=false. תפריט הדפדפן כן חסום: act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h139/act3d.js:153-158 (אין keydown במשחקון)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (לחמים כעיגולים קטנים 9-15px באמצע מסך 1600, מגשים כלוחות 2D; כרזת החוק מכסה חלקית את גלולת 'עד כאן בנוי המשחק')" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (שורת האשכולות השנייה מצוירת בתוך מגשי רבוכה וחמץ); code:src/game/h159/act-cards3.js:49,51" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-399 (גלגלת בתוך משחקון מושכת אחורה ואז מבט־על, 'חזרה לעבודה' ו-Esc). הרובוט בדק רק במצב הליכה (act=null): measure:profiles.pc.controls.probes[0].before.st.act=null. צביטה בתוך המשחקון חסומה: director.js:417 hudEl" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "guess: אין צילום זום מתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הלחמים, החפץ שעליו המיומנות 'מסתכלים על המראה', הם עיגולים זעירים; ההבדל עבה/דק/מבריק לא נראה במחשב); code:src/game/h159/act-cards3.js:54-56" },
+        { "test_he": "הכוהן/הבעלים לא מסתיר את העבודה", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הבעלים והאיל בין השורות, העבודה על שכבת הקנבס מעליהם)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:24 (מצלמה קבועה K3.cam.scale); still:pc/07-play-early.jpg ו-08 באותה נקודה" },
+        { "test_he": "מבט ימני (יד ימין/כפתור ימני) בתוך משחקון", "result": "fail", "evidence": "code:src/game/h109/director.js:458 hudEl(.h109-ui) על src/game/h139/act3d.js:154" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הסיום לא צולם)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות/נחיתה לפי הצורה", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:36,50 (נחיתה לפי מלבן המגש; אשכול שנזרק מחוץ למגש חוזר לסל)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הבעלים והאיל עומדים על הרצפה); code:src/game/h159/act-cards3.js:25 (FL)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h159/act-cards3.js:43-56 (הכול שרטוט 2D על קנבס, אין חפץ פיזי)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:55 + act-cards3.js:54-55 (ברמה 2 בביקור אי־זוגי רקיק ורבוכה מצוירים זהים: אותו צבע, עובי 9, ברק; אין זכוכית מגדלת); act-cards3.js:33,37 + m-cards3.js:84,87 (התנופה: כל שרבוט ב-4 כיוונים = 40 מלא; התרומה: כל 4 הקשות = 40 מלא); act-cards3.js:44 (כפתור 'החזירו לבעלים' מהבהב ברגע שהסל ריק ומגלה את התשובה)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם, מספר הכתובות", "result": "pass", "evidence": "code:src/game/world/grid.js:2348 (BOOK.sB3.card3.scale) + src/game/h159/act-cards3.js:20,23; still:pc/08-play-mid.jpg (בתוך העזרה, לא מסך נפרד)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h159/act-cards3.js:25 (כרטיס שירות, לא נבנה דבר)" },
+        { "test_he": "כלל 69: הכלים והפיגומים יורדים בסוף", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם הבעלים והאיל מוסר, הקנבס נמחק) + kit159.js:59 quiet(false). צילום סוף אין: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/kit159.js:50 (שמירת אמצע רק לפי snapAt) ו-act-cards3.js:18-48 (לתודה אין snapAt): רענון באמצע מתחיל את הכרטיס מאפס" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h159/kit159.js:51 (ended) + kit157.js:78 (A.finished)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess: אין רצף פריימים של הכניסה והיציאה" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ו-pageErrors=[]; profiles.phone אותו דבר" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:63,76,82,87,89 (כל פעולה נעולה לשלב ולפריט)" },
+        { "test_he": "רענון לא שובר ולא נותן כפול", "result": "fail", "evidence": "code:src/game/h159/kit159.js:50 (אין snapAt לתודה: ההתקדמות אובדת, בלי כפילות). הבדיקה החיה דולגה: meta v2.errors 'edge cases skipped'" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "מגע כפול/כפתור עכבר אחר לא משבש", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:27,33,35 (S.drag יחיד: אצבע שנייה דורסת את הגרירה הראשונה; claim לא בודק f.button ולכן קליק ימני תופס אשכול)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמה 2: רקיק ורבוכה מצוירים זהים, אין זכוכית מגדלת, המיון הוא ניחוש",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:55 (alike ברמה 2 ומעלה; בביקור אי־זוגי ['rakik','revucha'])" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:54-55 (שניהם shine=true, עובי 9, והצבע של alike[0] לשניהם)" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:8 (visitOf סופר ביקורים בכל הרמות: מי ששיחק רמה 1 פעם אחת מגיע לרמה 2 עם n=1, כלומר המקרה הזהה)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:1-60 (אין זכוכית מגדלת בתודה; היא קיימת רק באשם, :78)" }
+      ],
+      "child_impact_he": "ילד בן 12 שהבין את רמה 1 מגיע לרמה 2 ורואה שני סוגי לחם שנראים בדיוק אותו דבר. הוא מנחש, טועה, מקבל 'הסתכלו: מבריקה כולה' על משהו שאי אפשר לראות. מושלם אפשרי רק במזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להוסיף את הזכוכית המגדלת שהאיפיון מבטיח (או הבדל ויזואלי אמיתי: רקיק דק עם טיפות שמן בנקודות, רבוכה מבריקה בכל השטח) ולצייר כל סוג לפי מראהו גם כשהצבע זהה.",
+      "retest_he": "רמה 2 בביקור אי־זוגי: צילום של אשכול רקיק ואשכול רבוכה זה ליד זה, הם נבדלים בעין או בזכוכית; ילד ממיין בלי טעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלחמים, הסל והמגשים הם עיגולים ולוחות שטוחים על קנבס, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:25 (build יוצר רק את הבעלים והאיל)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:43,56 (A.disc / panel: עיגולי 2D)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "החפץ שעליו כל המשחקון (סל ארבעים הלחמים) לא קיים בעולם: הילד גורר עיגולים צבעוניים בין מסגרות, כמו אפליקציה. הסל של 'בעל הקרבן' שבשורת ההליכה לא נראה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:13 (panel) + src/game/h139/act3d.js:122 (A.disc)",
+      "fix_he": "סל קלוע ולחמים תלת־ממדיים ליד הבעלים; ארבעה מגשים אמיתיים על שולחן; הגרירה מרימה לחם בעולם (רייקאסט), והקנבס רק לרמז.",
+      "retest_he": "צילום 800x360: סל ומגשים בעולם, ארבעת סוגי הלחם נבדלים בחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעכבר האשכול צף 72px מעל הסמן והנחיתה נבדקת שם: סמן על מרכז המגש מחטיא",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:27,33 (y = f.y - LIFT גם לעכבר)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:36,49 (trayAt על d.y המורם; מגש y=H-150 גובה 100: הסמן חייב להיות ב-28px התחתונים)" }
+      ],
+      "child_impact_he": "שחקן מחשב מכוון את החץ למגש ומשחרר, והאשכול חוזר לסל בלי הסבר. נראה כמו קליק שאבד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h157/kit157.js:85 (LIFT) ושימושיו בכל ה-stationAct",
+      "fix_he": "בעכבר (pointerType mouse) LIFT=0; להדגיש את המגש שמתחת לחפץ בזמן גרירה.",
+      "retest_he": "בעכבר: שחרור עם הסמן במרכז כל מגש מכניס את האשכול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחלון נמוך (800x360) שורת האשכולות השנייה מצוירת בתוך המגשים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:49,51 (מגשים מ-y=H-150=210, שורה 2 ב-y=256)" }
+      ],
+      "child_impact_he": "אשכולות שעוד לא מוינו נראים כאילו כבר נמצאים במגש רבוכה או חמץ. גם בחלון מחשב נמוך זה יקרה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "פריסה לפי גובה החלון: האשכולות בשורה אחת או בטור בצד, והמגשים לא חופפים להם.",
+      "retest_he": "צילומים ב-800x360 וב-640x360: אין חפיפה בין אשכול למגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון אין מבט בכפתור ימני ואין צביטה: הקנבס של המשחקון חוסם אותם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (class h109-ui)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348,417,458 (hudEl מדלג)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "כלל 61 ו-66 לא מתקיימים: אי אפשר להציץ סביב בשער ניקנור. במחשב רק הגלגלת יוצאת.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "hudEl לא יכלול את .h139-act; קליק ימני/אצבע שנייה שה-claim לא לקח יעברו למבט ולצביטה.",
+      "retest_he": "בתוך המשחקון: גרירה ימנית מזיזה את המבט, צביטה יוצאת למבט־על, 'חזרה לעבודה' מחזירה בלי לאבד מגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעמדה, לפני שהמשחקון מתחיל, גלגלת וכפתור ימני לא עושים כלום במחשב; ובתוך המשחקון הזום לא נבדק בצילום",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[*].before.st.act=null" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" },
+        { "type": "code", "ref": "src/game/h109/director.js:391 (הגלגלת פעילה רק כש-phase==='act')" }
+      ],
+      "child_impact_he": "ילד במחשב מגיע לשער, מגלגל כדי לראות איפה הוא, ושום דבר לא זז. בטלפון הצביטה כן עובדת (measure:profiles.phone.controls.zoomOutWorks=true): חוסר עקביות.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 + twin.js (ראו shared.md §2)",
+      "fix_he": "גלגלת במצב הליכה תפעיל את זום ה-twin כמו הצביטה. ולהוסיף לרובוט בדיקת שליטה בתוך המשחקון.",
+      "retest_he": "גלגלת בעמדה ובתוך המשחקון: המצלמה מתרחקת וחוזרת; צילום לכל אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע לכרטיס תודה: רענון מתחיל מאפס",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/kit159.js:50 (midSave רק לפי spec.snapAt)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:18-48 (אין snapAt; כך גם באשם ובקינים באותו קובץ)" }
+      ],
+      "child_impact_he": "מיין 3 מגשים, הטלפון ננעל או הדף רוענן, וכל המיון נעלם. מתסכל במיוחד ברמה 3.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h159/kit159.js:50",
+      "fix_he": "snapAt: ['lock','teruma','wave','strip'] בתודה (ובשאר הכרטיסים).",
+      "retest_he": "נועלים 2 מגשים, מרעננים, חוזרים: 2 המגשים מלאים והניקוד לא נספר פעמיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תרומה ותנופה נותנות ניקוד מלא בלי שום איכות; כפתור 'החזירו לבעלים' מגלה את התשובה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:28,33,37 (כל הקשה על מגש; כל שרבוט שעובר 4 כיוונים)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:84,87 (40 קבוע)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:44 (הכפתור חי ומהבהב ברגע שהסל ריק, תמיד ברמה 3)" }
+      ],
+      "child_impact_he": "שלושה מתוך ארבעת השלבים הם הקשה סתמית או בחירה בין שניים. בן 13 יגיד 'זה רק ללחוץ'. ברמה 3 הילד לא צריך לגלות שחסר לחם: הכפתור הפועם אומר לו.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "התרומה: לבחור את הלחם השלם/הנכון מכל מגש; התנופה: סדר וכיוון נמדדים, זהב רק לתנועה נקייה; כפתור ההחזרה שקט עד שהילד בודק את המגשים.",
+      "retest_he": "שרבוט אקראי לא נותן זהב; ברמה 3 הכפתור לא פועם לפני בדיקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש מקלדת בתוך המשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-158" }
+      ],
+      "child_impact_he": "שחקן מחשב לא יכול לבחור מגש במספר או לבטל ב-Esc; Esc עובד רק במבט־על.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "מקשי 1-4 למגש של האשכול המסומן, Esc לביטול גרירה.",
+      "retest_he": "מיון שלם במקלדת ועכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה ביד אחת בלבד: אצבע שנייה דורסת את הגרירה, קליק ימני תופס אשכול",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:27,33,35 (S.drag יחיד, אין בדיקת f.button)" }
+      ],
+      "child_impact_he": "ילד ששם שתי אצבעות רואה אשכול קופץ חזרה לסל ואחר זז לבד. אין שבירה קבועה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107-116",
+      "fix_he": "S.drag לפי pointerId; להתעלם מכפתור שאינו 0 ב-claim.",
+      "retest_he": "שתי אצבעות על שני אשכולות: כל אחד נוחת במקום שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: בטלפון 1.1 מיליון משולשים ו-292 קריאות ציור באמצע המשחקון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[1]: calls=292, triangles=1097494, pixelRatio=2" },
+        { "type": "measure", "ref": "profiles.pc.load[1]: calls=488, triangles=2062142" }
+      ],
+      "child_impact_he": "לא ידוע: פי 2.2 מתקציב המשולשים, וקריאות הציור כמעט כפולות בזמן המשחקון לעומת העמדה (132 ל-278). ייתכן קיטוע בטלפון זול.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש ירידה: LOD לדמויות ולעולם ופחות מעבר צל בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד ביניים בכרטיס תודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרזת החוק יושבת על גלולת 'עד כאן בנוי המשחק' ושתיהן נקראות יחד",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/kit159.js:19 (y=46)" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls gm-pill box [631,58,338,38]" }
+      ],
+      "child_impact_he": "טקסט מטושטש מאחורי הכותרת; נראה כמו באג.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h159/kit159.js:19",
+      "fix_he": "להסתיר את גלולת המשימות בזמן משחקון או להוריד את כרזת החוק.",
+      "retest_he": "צילום PC ו-phone: אין טקסט מאחורי הכרזה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ונעול: כל פעולה נבדקת לפי שלב, אין ניקוד כפול, אין שגיאות קונסול (m-cards3.js:63-91; consoleErrors=[]).",
+    "worst": "ברמה 2 שני סוגי לחם זהים לגמרי בעין ואין זכוכית מגדלת, ובעכבר השחרור על מרכז המגש מחטיא בגלל ההרמה של 72px.",
+    "prototype": "כל המשחק הוא עיגולים ולוחות 2D על קנבס מעל העולם; הסל והלחמים לא קיימים בתלת־ממד; תרומה ותנופה הן הקשות בלי איכות.",
+    "needs_live": [
+      "זום בגלגלת בתוך המשחקון וחזרה לעבודה (הרובוט בדק רק במצב הליכה)",
+      "צילומי רמה 2 ו-3 ומסך הסיום (דולגו בתקציב הזמן)",
+      "רענון באמצע וכניסה חוזרת (edge cases דולגו)",
+      "FPS בטלפון אמיתי עם 1.1M משולשים",
+      "האם ילד במחשב מבין שהאשכול מעל הסמן הוא מה שנוחת"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק מציג 'ארבעים לחמים' ומחלק עשרה לכל מין; במשנה הסל של התודה מגיע מ'חמש סאין' ועשרה לכל מין, אבל התרומה היא 'אחד מכל קרבן' ולא ברור שהמגשים במשחק משקפים חלוקה זו כמו בגמרא (יש שיטה שכל מין נאפה בעשר חלות). לבדוק את לשון המשנה בעצמה.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; מנחות ז, א-ב כפי שמצוטט ב-src/game/h159/m-cards3.js:3",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס התודה הוא מיון 2D על קנבס מעל העולם, יציב מבחינת קוד ובלי שגיאות. במחשב יש שבירות שליטה (הרמת 72px בעכבר, אין מבט ימני, אין מקלדת, אין זום בעמדה), וברמה 2 המיון הופך לניחוש כי שני סוגי לחם מצוירים זהים. אין שמירת אמצע, ורמות 2-3, הסיום ומצבי הקצה לא צולמו."
+}

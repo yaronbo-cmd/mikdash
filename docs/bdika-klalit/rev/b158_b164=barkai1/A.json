@@ -1,0 +1,613 @@
+{
+ "row": "b158:b164=barkai1",
+ "reviewer": "A",
+ "itemType": "shift",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:107-108 (שלב ברקאי: מחוון 'משקפת' בפינה שמאל וכפתור 'ברקאי!' בפינה ימין) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-barkai.js:54 (רדיוס 52 לכפתור ברקאי), src/game/h158/act-barkai.js:58 (רדיוס 40 לכפתורי 'תמים') | measure:profiles.phone.hud.smallTargets (צ'יפים של ה-HUD בגובה 34px: מערכתי, לא של המשחקון)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:68 + src/game/h158/act-barkai.js:108 + src/game/h139/act3d.js:131 (אצבע למעלה = זום גדל = הידית יורדת: הפוך); src/game/h158/act-barkai.js:117 (הכוס מצוירת בדיוק מתחת לאגודל)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:154 + src/game/h158/act-barkai.js:51-55 (כל אצבע נתבעת בנפרד: אצבע שמאל=זום, ימין=מבט; אין טיפול בצביטה; שכבת act3d חוסמת את צביטת הבמאי, shared.md §2) | guess: לא נבדק בתוך המשחקון"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-barkai.js:73 | measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, edge.cases[cancel-mid-drag].stuck.pointersStillDown=0"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:54-55,131 (כפתור הקריאה יושב בדיוק במקום שבו האגודל הימני מתחיל לגרור מבט) | still:phone/10-edge-release-mid-drag.jpg (שורת ההוראה והטקסט עולים על הטבעת והטלה)"
+    }
+   ]
+  },
+  "7": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:130 (ההוראות 9-15 מילים) | still:phone/05-play-early.jpg (ארבע שכבות טקסט בבת אחת)"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js (אין קריאה ל-A.hand בכל הקובץ; grep) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js (אין הדגמה כלל)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "code:src/game/h158/m-barkai.js:41 (המבט מתחיל ב-yaw 180 = מערב), src/game/h158/m-barkai.js:54-55 (האור עולה רק כשמסתכלים מזרחה), src/game/h158/act-barkai.js:110 ('חושך. הביטו מזרחה' בלי מצפן או חץ) | still:pc/07-play-early.jpg, phone/05-play-early.jpg (קיר אבן כהה במרכז)"
+    }
+   ]
+  },
+  "9": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם וברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:93 + src/game/h139/act3d.js:150-151 (קריאה מוקדמת: רק טקסט שדוהה תוך 1.4 שניות, בשמיים לא קורה כלום; 'עוד לא האיר' לא אומר לאן להסתכל); src/game/h158/act-barkai.js:58,97 (טלה שגוי: רק שורת טקסט עם שם המום, אין סימון על הטלה) | still:phone/08-lock-probe.jpg"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h158/m-barkai.js:63-66 (קריאה מוקדמת לא מוציאה מהשלב), src/game/h158/m-barkai.js:81 (טלה שגוי: אפשר לבחור שוב)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h158/m-barkai.js:54-55 (האור מחכה לילד), src/game/h158/m-barkai.js:67 (מינימום 10 נקודות, לא שלילי); הסימן של התקיעות מהבהב 0.9/1.1 שניות וחוזר תמיד (src/game/h158/m-barkai.js:60)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "code:src/game/h158/m-barkai.js:50 (בענן הפער חוזר), src/game/h158/act-barkai.js:73 | measure:edge.cases[*].stuck.pointersStillDown=0"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:121 (g.direction='rtl') | still:phone/09-edge-rapid-taps.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:177 (הוראה ארוכה מתכווצת עד 11px) | measure:profiles.phone.hud.smallTargets (כפתורי gm-db בגופן 10.5) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/09-edge-rapid-taps.jpg, phone/05-play-early.jpg (טקסט בהיר על רקע כהה)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:113 (הטלה הנוכחי מסומן רק בטבעת צהובה), src/game/h158/act-barkai.js:107 (כפתור ברקאי 'מוכן' רק בשינוי צבע) | still:phone/09-edge-rapid-taps.jpg"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-barkai.js:119 (פעימה של כ-1.6 הרץ), src/game/h158/act-barkai.js:80"
+    }
+   ]
+  },
+  "15": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-barkai.js:93,130 (לשון ישירה, לא ילדותית)"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-barkai.js:130 ('ברקאי'), src/game/h158/m-barkai.js:19-23 ('תבלול', 'סחוס'), src/game/h158/act-barkai.js:113 ('נבדק בלשכה: מום'), src/game/h158/act-barkai.js:50 ('הממונה', 'זמן השחיטה'); src/game/h158/act-barkai.js:117 (כוס הזהב מוצגת כגביע ספורט 🏆)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-barkai.js (אין קישורים)"
+    },
+    {
+     "test_he": "בלי הפחדה ובלי מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "still:phone/09-edge-rapid-taps.jpg (אין דם, אין איום)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "ב-10 השניות הראשונות הילד מול קיר כהה ולא יודע איפה מזרח",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-barkai.js:41"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-barkai.js:54-55"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:110"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "המשחקון נפתח כשהמבט מופנה למערב (yaw 180), וחצי מסך הוא קיר אבן כהה. כתוב 'חושך. הביטו מזרחה', אבל אין מצפן, חץ או אור רמז. ילד בן 9 לא יודע לאיזה צד זה מזרח, והאור מתחיל לעלות רק אם המבט מופנה מזרחה. הוא יגרור לכיוון אקראי, יקרא 'ברקאי' מוקדם, ויתקע.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "להתחיל כשהמבט כבר מופנה מזרחה או כמעט, או להוסיף חץ/זוהר קטן בקצה המסך לכיוון מזרח עד שהמבט מגיע. אף פעם לא לפתוח על קיר.",
+   "retest_he": "ילד חדש, בלי הסבר: תוך 5 שניות המבט מופנה מזרחה והשמיים מתחילים להתבהר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "חומת טקסט, ואין יד־רמז",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:130"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/10-edge-release-mid-drag.jpg"
+    }
+   ],
+   "child_impact_he": "על המסך בבת אחת: פס 'עד כאן בנוי המשחק', הוראה של 15 מילים עם 'ימין:… שמאל:…', שורת מצב ('חושך. הביטו מזרחה') ודברי הממונה. ילד בן 9 לא יקרא. אין יד שמדגימה גרירה או מחזיקה את המחוון.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "הוראה אחת עד 5 מילים לכל שלב ('גררו מזרחה', 'האירו על הטלה', 'החזיקו את הכוס'), ויד שמדגימה את המחווה ונעלמת אחרי מגע נכון.",
+   "retest_he": "לספור מילים בכל שלב; לראות יד בצילום הפתיחה של כל שלב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שלב ברקאי עובד בכפתורי צד, ומחוון הזום זז הפוך לאצבע",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:107-108"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:68"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:126-135"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "המשקפת היא מחוון בפינה שמאל. כשהילד דוחף את האגודל למעלה הזום מתקרב אבל הידית יורדת למטה. הוא ירגיש שהמשחק לא מקשיב לו. גם כפתור 'ברקאי!' נמצא בפינה, נגד כלל 20.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "צביטה או גרירה על השמיים לזום, והקריאה בהקשה כפולה על חברון עצמה (כמו באיפיון). אם נשאר מחוון, הידית צריכה לזוז עם האצבע.",
+   "retest_he": "גרירה למעלה במחוון: הידית עולה והזום מתקרב באותו רגע.",
+   "needs_live": false
+  },
+  {
+   "title_he": "האגודל הימני שמתחיל לגרור את המבט קורא 'ברקאי' בטעות",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:54-55"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:131"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:71"
+    }
+   ],
+   "child_impact_he": "הכפתור יושב בפינה הימנית התחתונה, בדיוק איפה שהאגודל נח. מגע בטווח 52px קורא מיד ברגע הנגיעה, לפני שהילד גרר. הוא מקבל 'עוד לא האיר' ומאבד 10 נקודות על משהו שלא התכוון לעשות.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "להזיז את הקריאה מהפינה (הקשה על חברון), או לקרוא רק בשחרור בלי תזוזה.",
+   "retest_he": "גרירה שמתחילה בפינה הימנית התחתונה לא נספרת כקריאה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אזורי מגע בלתי נראים ותוויות 'שמאל/ימין' שלא תואמות",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:55"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:59"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:62"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:130"
+    },
+    {
+     "type": "still",
+     "ref": "phone/09-edge-rapid-taps.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/10-edge-release-mid-drag.jpg"
+    }
+   ],
+   "child_impact_he": "בשלב הטלה, 30% השמאליים של המסך מסובבים טלה, אבל שם לא מצויר כלום. בשלב הכוס כתוב 'שמאל', אבל הטבעת באמצע המסך וכל אצבע עובדת. הילד לא יגלה את הסיבוב ולא יבין מה 'שמאל' אומר.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לסובב את הטלה בגרירה עליו עצמו; למחוק 'ימין/שמאל' מההוראות; לסמן בעולם מה אפשר לגרור.",
+   "retest_he": "ילד חדש מסובב טלה בלי לקרוא הוראה; אין 'ימין/שמאל' בטקסט.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טעות בקריאה מוקדמת היא טקסט דוהה ל-1.4 שניות, ולא אומר לאן לתקן",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:93"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:150-151"
+    },
+    {
+     "type": "still",
+     "ref": "phone/08-lock-probe.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/11-burst-hit-3.jpg"
+    }
+   ],
+   "child_impact_he": "אחרי קריאה מוקדמת עולה 'עוד לא האיר — הממונה שולח לבדוק שוב' ודוהה מהר. בשמיים לא משתנה כלום ואין חץ. ההודעה עוד נראית כשכבר עוברים לשלב הטלה, אז היא מבלבלת. אין צליל טעות ברור ('ui').",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "להראות את הטעות בעולם: הממונה מצביע מזרחה, חץ זוהר לחברון, צליל טעות משלו. ההודעה נשארת עד התיקון ונמחקת במעבר שלב.",
+   "retest_he": "קריאה מוקדמת בכל אחת מ-4 הסיבות: רואים בעולם לאן להסתכל; ההודעה לא עוברת לשלב הבא.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בחירת טלה שגוי: רק שם מום בטקסט; על הטלה עצמו אין שום הבדל",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:42"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:58"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:97"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/kit158.js:62-74"
+    },
+    {
+     "type": "still",
+     "ref": "phone/09-edge-rapid-taps.jpg"
+    }
+   ],
+   "child_impact_he": "שלושת הטלאים נראים זהים בעולם. המום קיים רק כאייקון עם קו אדום בעדשה. בחירה שגויה נותנת רק שורה כמו 'הממונה עוצר: תבלול: לבן נכנס לשחור שבעין', בלי סימון על הטלה. הילד לא רואה מה פספס.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "לבנות את המום על הטלה (אוזן פגומה, זנב קצר), ובטעות להאיר את המקום הזה על הטלה עצמו.",
+   "retest_he": "בחירה שגויה: בצילום רואים את המום מסומן על הגוף של הטלה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "האגודל מסתיר את הכוס ואת האבוקה",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:117"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:114"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/kit157.js:85"
+    }
+   ],
+   "child_impact_he": "הכוס 🏆 והאבוקה מצוירות בדיוק מתחת לאצבע, אז בטלפון האגודל מכסה אותן. הילד לא רואה אם הכוס בתוך הטבעת. זה הפוך לכלל ההרמה של 72dp שבערכה.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h157/kit157.js:85",
+   "fix_he": "לצייר את החפץ הנגרר 72dp מעל האצבע (LIFT), כמו בשאר הערכה.",
+   "retest_he": "בצילום מגע בשלב הכוס: הכוס נראית מעל האגודל.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בטלפון ה-HUD והטקסט תופסים כ-40% מהגובה ועולים על העבודה",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/10-edge-release-mid-drag.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/08-lock-probe.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallTargets (gm-pill בגובה 38px ב-y=58; פס עליון עד y≈53)"
+    }
+   ],
+   "child_impact_he": "במסך של 360px, שתי שורות כפתורים, פס 'עד כאן בנוי', הוראה ושורת מצב תופסים בערך 150px. בשלב הכוס שורת 'הטלה שותה רק כשהכוס יציבה' ופס ההתקדמות עולים על הטלה ועל הטבעת.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "בזמן משחקון לקפל את ה-HUD לפס אחד, להסתיר את 'עד כאן בנוי', ולהוריד את שורת המצב מעל אזור העבודה.",
+   "retest_he": "צילום 800×360 בכל שלב: אף טקסט לא עולה על הטלה, הטבעת או חברון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "גופן קטן מ-12px בטלפון",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallTargets[gm-db].font=10.5"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ההוראה הארוכה מתכווצת לבערך 11px כדי להיכנס לפס, ותוויות הכפתורים העליונים ב-10.5px. ילד בן 9 בטלפון לא יקרא את זה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "לקצר את ההוראות במקום להקטין את הגופן; מינימום 16px להוראה ו-12px לשאר.",
+   "retest_he": "מדידת גופנים ב-800×360: הוראה 16px ומעלה, שום טקסט מתחת ל-12px.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים בלי המחשה: ברקאי, ממונה, תמים, מום, תבלול, סחוס, לשכה",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:130"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-barkai.js:19-23"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:113"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:93"
+    }
+   ],
+   "child_impact_he": "הילד צריך לקרוא 'ברקאי' בלי לדעת מה זה. 'תבלול: לבן נכנס לשחור שבעין' ו'נפגמה אזנו מן הסחוס' מופיעים כטקסט בלבד. גם 'יומא כח, ב' בתוך הודעת טעות שדוהה תוך שנייה זה רעש בשבילו.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "משפט אחד בקול הממונה: 'ברקאי = האור הגיע'; כל מום מוצג קודם על טלה עם תמונה; את מראה המקום להעביר לספר המידות.",
+   "retest_he": "ילד בן 8 מסביר במילים שלו מה זה ברקאי ומה זה תמים אחרי ניסיון אחד (בדיקה חיה).",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור ✓ 'תמים' מתחת לכל טלה נראה כאילו כולם כבר אושרו",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/09-edge-rapid-taps.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:113"
+    }
+   ],
+   "child_impact_he": "שלושה וי עם המילה 'תמים' נראים כמו תשובה, לא כמו שאלה. הטלה הנוכחי מסומן רק בצבע צהוב.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "כפתור 'בחרו' או יד על הטלה, ו'וי' רק אחרי בחירה; לסמן את הטלה הנוכחי גם בצורה (חץ או הגדלה).",
+   "retest_he": "צילום שלב הטלה: אין וי לפני בחירה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כוס הזהב היא אמוג'י של גביע ספורט (צורה שטוחה)",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:117"
+    },
+    {
+     "type": "still",
+     "ref": "phone/10-edge-release-mid-drag.jpg"
+    }
+   ],
+   "child_impact_he": "החפץ שהילד מחזיק בשלב הכוס הוא 🏆 שטוח, גביע ספורט ולא כלי מקדש. זה נראה כמו טיוטה ומלמד תמונה שגויה.",
+   "systemic": false,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "כוס זהב תלת־ממדית (kliMesh או מודל חדש) ביד הכוהן ליד פי הטלה.",
+   "retest_he": "צילום שלב הכוס: כוס תלת־ממדית עם חומר זהב, בלי אמוג'י.",
+   "needs_live": false
+  },
+  {
+   "title_he": "חברון היא קונוס חשוף, ואחרי הקריאה הוא מרחף בשמיים כמשולש בהיר",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:38-40"
+    },
+    {
+     "type": "still",
+     "ref": "pc/11-burst-hit-3.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/13-burst-hit-5.jpg"
+    }
+   ],
+   "child_impact_he": "המטרה של כל השלב, חברון, היא ConeGeometry עם 7 צלעות בחומר בסיסי (וגם הירח כדור פשוט). ברגע התגמול, במעבר לטלאים, משולש קרם גדול תלוי באמצע השמיים. ילד יראה תקלה ולא הרים. (ייתכן שהמשולש הוא כיפת השחר dawnM ולא חברון: שניהם פרימיטיבים חשופים מאותן שורות.)",
+   "systemic": false,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "קו רכס אמיתי (פרופיל גבהים), להסתיר את רכיבי השמיים במעבר, ושהמצלמה לא תעבור דרכם.",
+   "retest_he": "רצף פריימים של המעבר: אין צורה מרחפת; חברון נראית כגבעה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צביטה בתוך המשחקון לא מגיעה לזום החוצה, ושתי אצבעות נתבעות כשתי פעולות",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:154-157"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-barkai.js:51-55"
+    },
+    {
+     "type": "guess",
+     "ref": "בדיקת הצביטה של הרובוט נעשתה בהליכה ולא בתוך המשחקון (profiles.phone.controls.probes[pinch-zoom-out].before.st.phase=walk)"
+    }
+   ],
+   "child_impact_he": "ילד שמצבט כדי להתרחק מקבל במקום זה זום של המשקפת ביד אחת וסיבוב מבט ביד השנייה. המבט קופץ.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:154",
+   "fix_he": "לזהות שתי אצבעות בשכבת act3d ולהעביר את הצביטה לבמאי (זום החוצה).",
+   "retest_he": "צביטה בתוך שלב ברקאי: מבט על, וחזרה לעבודה בלי שינוי yaw.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון שהאור מחכה לילד ולא רץ שעון (m-barkai.js:54-55) הוא נכון, ואפשר תמיד לנסות שוב בלי עונש קשה.",
+  "worst": "הפתיחה: המבט על קיר כהה במערב, 'הביטו מזרחה' בלי שום כיוון, הוראה של 15 מילים בגופן 11px, ואין יד. ילד בן 9 בטלפון לא ידע מה לעשות.",
+  "prototype": "כוס הזהב היא אמוג'י 🏆, חברון והירח קונוס וכדור חשופים, המום קיים רק כאייקון בעדשה ולא על הטלה, והמחוון זז הפוך לאצבע.",
+  "needs_live": [
+   "האם ילד מוצא את המזרח בלי עזרה, וכמה זמן זה לוקח",
+   "נוחות האגודל בגרירת המבט ליד כפתור ברקאי",
+   "האם צביטה בתוך המשחקון מקפיצה את המבט",
+   "קריאות ההוראה בטלפון אמיתי",
+   "האם ילד מבין שצריך לסובב טלה ברמה 3 (לא צולם)",
+   "תזמון סימן התקיעות (0.9 שניות) לילד בן 8",
+   "עוצמת הצלילים והרטט"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "חברון ממוקמת ב-yaw ‎+28° (מזרח-דרום-מזרח). לפי הערות המקורות באיפיון, חברון בדרום, מעט מערבה מירושלים, לא בדרום-מזרח.",
+   "rule_or_source": "docs/specs/barkai-he.md, הערה 2: \"חברון בדרום, מעט מערבה מירושלים — לא בדרום-מזרח\"; קוד: m-barkai.js:17 HEBRON: 28",
+   "verified": false
+  },
+  {
+   "claim_he": "'פרסה סדוקה' מוצג כמום של טלה, אבל פרסה שסועה היא סימן כשרות של כל בהמה טהורה. זה עלול לבלבל ילד, וצריך לבדוק את לשון המשנה בבכורות פרק ו.",
+   "rule_or_source": "ויקרא יא, ג: \"וְשֹׁסַעַת שֶׁסַע פְּרָסֹת\"; קוד: m-barkai.js:22",
+   "verified": false
+  },
+  {
+   "claim_he": "אייקון התקיעות הוא 📯 (קרן או שופר). לפי הערת המקורות התקיעות לפתיחת השערים היו בחצוצרות.",
+   "rule_or_source": "docs/specs/barkai-he.md, הערה 3 (סוכה ה, ה); קוד: act-barkai.js:121",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "בטלפון, ילד בן 9 נכנס למשחקון מול קיר כהה עם הוראה ארוכה ופצפונת. אין יד ואין כיוון למזרח, והבקרות הן מחוון בצד שזז הפוך וכפתור שנלחץ בטעות. הטעויות מוצגות כטקסט דוהה ולא בעולם, וכוס הזהב וחברון הם אמוג'י וקונוס חשוף. לא מאושר."
+}

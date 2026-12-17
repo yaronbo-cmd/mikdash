@@ -1,0 +1,155 @@
+{
+  "row": "c:stage=5w155-opennorest155store155",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul155/index.js:38 (חלון DOM מהצד, מסך ניהול בלי עולם לגעת בו)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:43 (כפתור ✕ בגודל 44×44) | measure:profiles.phone.play.screen.open.buttons=✕ 44x44" },
+        { "test_he": "מרווח 8px ובלי חפיפה בין כפתורי החלון", "result": "pass", "evidence": "code:src/game/nihul155/index.js:56 (gap 8px) | measure:profiles.pc.play.screen.open.buttons=191x50" },
+        { "test_he": "הסמל שפותח את המחסן גדול ונגיש", "result": "pass", "evidence": "code:src/game/nihul155/index.js:27 (58×58) | still:phone/05-play-early.jpg" },
+        { "test_he": "כל התוכן החשוב נגיש באגודל בטלפון (הסוחר)", "result": "fail", "evidence": "still:phone/07-screen-open.jpg (הסוחר חתוך בתחתית) | measure:profiles.phone.play.screen.open.scroll.moved=false" },
+        { "test_he": "גלילה במגע בתוך החלון עובדת", "result": "unknown", "evidence": "measure:profiles.phone.play.screen.scroll.sh=486,ch=293,moved=false (ייתכן שזה ממגבלת הרובוט)" },
+        { "test_he": "יציאה קלה מהחלון", "result": "pass", "evidence": "code:src/game/nihul155/index.js:155 (נגיעה ברקע הכהה סוגרת)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:220 (פסקת הסוחר כ-35 מילים עם חשבון) | still:pc/09-miss.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul155/index.js (אין hand/רמז בכל הקובץ, grep)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:215-222 (אין הדגמה של מכירה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/09-miss.jpg (עודף 0, אין שום פעולה אפשרית ואין הסבר איך משיגים עודף) | measure:profiles.pc.play.screen.decision.none" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul155/index.js:263 (למכור אבן אחת: חריקה והודעה 'אין עודף'; למכור הכול (0): חריקה בלבד, בלי מילה; אף הודעה לא אומרת איך משיגים עודף) | code:src/game/nihul155/model.js:220" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul155/index.js:263 (אין נעילה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul155/model.js:214-222" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:profiles.pc.play.screen.leave.how=✕ | code:src/game/nihul155/index.js:155" },
+        { "test_he": "כפתור לא זמין נראה לא זמין", "result": "fail", "evidence": "code:src/game/nihul155/index.js:55 (רק opacity .5) | still:pc/09-miss.jpg ('למכור אבן אחת' נשאר צהוב-זהוב)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-screen-open.jpg | still:pc/09-miss.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.smallFont12=0 | code:src/game/nihul155/index.js:47,50" },
+        { "test_he": "טקסט הסבר חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul155/index.js:47 (הסבר הקופה 12px) | code:src/game/nihul155/index.js:50 (הסבר הסוחר 12px, שקיפות .8)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/nihul155/index.js:85 (כרטיס נעול grayscale+opacity .6) | still:phone/07-screen-open.jpg (סיד/חבל דהויים)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-screen-open.jpg (מנעול על סיד וחבל)" },
+        { "test_he": "בלי טקסט חתוך", "result": "fail", "evidence": "still:phone/07-screen-open.jpg (שורת 'בחרו עבודה ולכו אל יתד' ושבב העליון חתוכים בקצה החלון; הסוחר חתוך)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul155/index.js:38-39 (החלקה 0.28 שנ')" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/nihul155/index.js:220 ('שומרים 9: 0 לעבודות של השלב הזה, 9 לעבודות האבן של השלבים הבאים' — חשבון במילים)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/07-screen-open.jpg (מעות, קופת הלשכה, עודף, סיד, אזור הפריקה, חצר המחצבה: אימוג'י בלבד, בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:215-222" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:175 ('הקופה של ההר, לא של הכיס שלך' — כן וישר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין שום הדרכה: לא שורה קצרה, לא יד-רמז, ולא צעד הבא",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:215-222" }, { "type": "still", "ref": "pc/09-miss.jpg" }, { "type": "measure", "ref": "profiles.pc.play.screen.decision={none:'no button to press but close'}" } ],
+      "child_impact_he": "ילד פותח את המחסן, רואה מספרים וכרטיסים, ואין לו מה לעשות. עודף 0, ושום דבר לא אומר לו 'לך לחצוב עוד אבנים כדי שיהיה מה למכור'. הוא סוגר ולא חוזר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:164-172",
+      "fix_he": "שורה אחת למעלה: 'יש עודף? מוכרים לסוחר'. כשאין עודף: כפתור אחד 'לחצוב עוד אבן' שמוביל לתחנה. יד-רמז על 'למכור' בפעם הראשונה שיש עודף.",
+      "retest_he": "צילום טלפון של המחסן עם עודף 0 ועם עודף 3: בכל אחד שורה של עד 5 מילים וצעד הבא ברור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פסקת הסוחר היא חומת טקסט עם חשבון, ב-12px",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:220" }, { "type": "code", "ref": "src/game/nihul155/index.js:50" }, { "type": "still", "ref": "pc/09-miss.jpg" } ],
+      "child_impact_he": "בן 9 לא יקרא 35 מילים קטנות, ולא יבין 'שומרים 9: 0 לעבודות של השלב הזה, 9 לשלבים הבאים'. הוא לא יודע למה אי אפשר למכור 4 אבנים שיש לו.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להחליף בציור: שורת אבנים, חלק נעול 'לבנייה' וחלק פנוי 'למכירה', עם מספר אחד גדול 'אפשר למכור: 0'. ההסבר המלא מאחורי ⓘ.",
+      "retest_he": "צילום טלפון: מספר העודף נקרא בלי לקרוא פסקה, וההסבר הארוך לא מוצג כברירת מחדל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה: מעות, קופת הלשכה, עודף, סיד, אזור הפריקה, חצר המחצבה, ושני סוגי כסף",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-screen-open.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:175" } ],
+      "child_impact_he": "בשורה העליונה יש 230 בכיס, ובחלון 'קופת הלשכה: 8 מעות'. ילד לא מבין למה יש שני כסף, מה זו מעה ומה זו לשכה, ולמה הסוחר לא נותן לו כסף.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/nihul155/index.js:175",
+      "fix_he": "תמונה קטנה ליד כל מונח בפעם הראשונה (מטבע מעה, תיבת הלשכה במקדש), וכרטיס הסבר אחד של 'הכיס שלך מול קופת ההר' עם אנימציה של מטבע שנופל לתיבה.",
+      "retest_he": "צילום הפעם הראשונה במחסן: לכל מונח יש תמונה, ושני סוגי הכסף מוצגים זה לצד זה עם הבדל ברור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הסוחר, עיקר המסך, נמצא מתחת לקצה החלון",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-screen-open.jpg" }, { "type": "still", "ref": "phone/08-play-scrolled.jpg" }, { "type": "measure", "ref": "profiles.phone.play.screen.scroll={sh:486,ch:293,moved:false}" } ],
+      "child_impact_he": "ב-800×360 רואים רק את הכותרת 'הסוחר' חתוכה בתחתית. הכפתורים 'למכור' לא נראים בכלל עד שגוללים, וילד לא יודע שיש מה לגלול.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:44",
+      "fix_he": "בטלפון לרוחב: לשים את הסוחר ראשון (או בטור שני), או לכווץ את כרטיסי החומרים לשורה אחת. רמז גלילה (צל/חץ) כשיש תוכן מתחת.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: כפתורי המכירה בתוך המסך בלי גלילה; גלילת מגע אמיתית בתוך החלון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור 'למכור אבן אחת' נראה פעיל כשאין עודף, ו'למכור הכול (0)' עונה רק בחריקה",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-miss.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:55" }, { "type": "code", "ref": "src/game/nihul155/index.js:263" }, { "type": "measure", "ref": "profiles.pc.play.disabled.change='no visible text change'" } ],
+      "child_impact_he": "הכפתור נשאר צהוב-זהוב (רק שקיפות חצי), הילד לוחץ ושומע חריקה. על הכפתור השני אין אפילו הודעה. גם ההודעה 'אין עודף' לא אומרת מה לעשות כדי שיהיה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:55",
+      "fix_he": "מצב כבוי אפור עם מנעול, והודעה אחת לשני הכפתורים: 'אין עודף עדיין: חצבו עוד X אבנים' עם קישור לתחנה. להראות את המספר החסר.",
+      "retest_he": "לחיצה על כל כפתור כבוי: הודעה בתוך 100ms שאומרת מה חסר ולאן ללכת; צילום הכפתור הכבוי נראה כבוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסברים חיוניים ב-12px ובשקיפות; כרטיסים נעולים דהויים מדי",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:47" }, { "type": "code", "ref": "src/game/nihul155/index.js:50" }, { "type": "code", "ref": "src/game/nihul155/index.js:85" }, { "type": "still", "ref": "phone/07-screen-open.jpg" } ],
+      "child_impact_he": "ההסבר מה זו הקופה ומה קונה הסוחר הוא הטקסט הקטן ביותר על המסך, בעוד המספרים הגדולים לא אומרים כלום בלעדיו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:47-50",
+      "fix_he": "טקסט הסבר חיוני 16px בטלפון בלי שקיפות; כרטיס נעול בניגודיות מלאה עם מנעול, לא רק דהוי.",
+      "retest_he": "מדידת גופנים בחלון בטלפון: כל טקסט חיוני 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור הסגירה ✕ בגודל 44px, מתחת ל-48",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:43" }, { "type": "measure", "ref": "profiles.phone.play.screen.open.buttons=✕ 44x44" } ],
+      "child_impact_he": "בפינה העליונה, ליד קצה המסך, אצבע של ילד מחטיאה לפעמים. יש דרך חלופית (נגיעה ברקע), אז זה לא חוסם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:43",
+      "fix_he": "48×48 לכל ✕ של חלונות הצד (הזמנות, ספרייה, מכתב, מחסן, שליחים).",
+      "retest_he": "מדידת הכפתור בכל חלונות n155.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון החלון חותך את השבבים ואת שורת ההוראה של העולם באמצע מילה",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/07-screen-open.jpg" } ],
+      "child_impact_he": "רואים '...ל יתד' ו'...וך 10 עבודות' חתוכים לצד החלון. נראה שבור, ומושך את העין מהחלון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:38",
+      "fix_he": "כשחלון צד פתוח: להסתיר את שורת ההוראה ואת המטרה, או להזיז אותן לשמאל החלון.",
+      "retest_he": "צילום טלפון עם חלון פתוח: אין טקסט חתוך בקצה החלון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "יציאה קלה (נגיעה ברקע או ✕), כפתורי מכירה גדולים (50px), ומכירה מוצלחת עונה בשלושה ערוצים: מטבע, רטט והודעה (index.js:263).",
+    "worst": "אין מה לעשות ואין מי שיגיד מה לעשות: עודף 0, פסקה של 35 מילים עם חשבון, והסוחר עצמו מתחת לקצה המסך בטלפון.",
+    "prototype": "חלון מידע של טקסט ומספרים, בלי הדגמה, בלי תמונה של אבנים או של הסוחר, וכפתורים כבויים שנראים פעילים.",
+    "needs_live": [ "גלילת מגע בתוך החלון בטלפון אמיתי (הרובוט לא הזיז אותה)", "האם ילד בן 9 מבין את ההבדל בין הכיס לקופת הלשכה", "קריאות ההודעה הצפה מעל קצה החלון בטלפון", "האם ילד מוצא את סמל המחסן בלי הסבר" ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול קטן ושקט: ילד פותח, רואה מספרים, ואין לו פעולה או הסבר. ההסברים ארוכים, קטנים ומלאים מונחים, ובטלפון הסוחר מתחת לקצה. הבסיס תקין (יציאה, RTL, פידבק למכירה), אבל ההבנה וההדרכה חלשות מאוד."
+}

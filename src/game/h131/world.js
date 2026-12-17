@@ -23,6 +23,8 @@ import { makeNoise } from '../../util.js';
 import { PIT3D } from './pit3d.js';
 import { FRAME3D } from './frame3d.js';
 import { POUR3D } from './pour3d.js';
+import { pitCradle } from './pit3d.js';   // ── b171 ── ── /b171 ──
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen, showDeep as k69Deep } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S8 = BOOK.s08, P = S8.pit, O = P.origin;
 const LANES = [PIT3D, FRAME3D, POUR3D];
@@ -142,12 +144,14 @@ function siteBuild(X) {
 function siteSync(X, M) {
   const S = SH8.site; if (!S || !M) return;
   const st = M.st, has = (id) => M.isDone(id);
-  const key = [st.done.join(','), st.crews, st.marks.length, st.pour && st.pour.prep, POUR3D.act].join('|'); if (key === S.key) return; S.key = key;
+  const key = [st.done.join(','), st.crews, st.marks.length, st.pour && st.pour.prep, POUR3D.act, k69Sig('h131')].join('|'); if (key === S.key) return; S.key = key;   // ── b171 ── (k69Sig: the tools' layer) ── /b171 ──
+  k69Apply(X, M);   // ── b171 ── ── /b171 ──
   const T = X.THREE, Mt = mats(X), F = S8.floor, Y1 = S8.top;
   for (const g of [S.pile, S.drawn]) while (g.children.length) g.remove(g.children[0]);
   // the pile from the pit: the stones he brought up (1, 1, 3) until the pour takes them into the frame
   const pitN = (has('pit1') ? 1 : 0) + (has('pit2') ? 1 : 0) + (has('pit3') ? 3 : 0), used = has('pour3') || st.crews;
-  if (!used) { const [x, z] = S8.pile; for (let i = 0; i < pitN; i++) rock(X, i % 2 ? Mt.y8fieldD : Mt.y8field, x + (i % 3) * 1.4 - 1.4, F + 0.45 + Math.floor(i / 3) * 0.75, z + (i % 2) * 0.8 - 0.4, 0.8, 21 + i, S.pile); }
+  if (!used && k69Shown('s08.pile', M)) { const [x, z] = S8.pile;   // ── b171 ── (rule 69: the pit's stones' pile stands only while the pit's or the pour's act runs) ── /b171 ──
+    for (let i = 0; i < pitN; i++) rock(X, i % 2 ? Mt.y8fieldD : Mt.y8field, x + (i % 3) * 1.4 - 1.4, F + 0.45 + Math.floor(i / 3) * 0.75, z + (i % 2) * 0.8 - 0.4, 0.8, 21 + i, S.pile); }
   // the frame: once its first work is done (the frame lane draws its own while it plays: FRAME3D)
   const finale = has('finale') || st.crews;
   if ((has('frame1') || st.crews) && !finale && !(FRAME3D.owns && FRAME3D.owns())) {
@@ -241,3 +245,16 @@ export function restWorld(X, M) {
 }
 export function finalWorld(X) { if (!SH8.X) return; siteSync(X, X.M); }
 export { drop };
+// ── b171 ── (rule 69) the witness's four stakes (built once in siteBuild) and the pit's cradle (the pit lane's own, pit3d.js) stand only
+// while their act runs: hidden in place (visible, no shadow); stage 09's siteStakesAway and the frame's siteTidy put back only what
+// they hid and keep this layer (userData.k69off). Called when the site's key changes and when an act of the stage begins or ends.
+function k69Apply(X, M) {
+  try {
+    const S = SH8.site, geo = X && X.props && X.props.geo && X.props.geo.stake, on = k69Shown('s08.stakes', M);
+    if (S && geo) for (const c of S.g.children) if (c.isMesh && c.geometry === geo) { c.userData.k69off = !on; if (!on) c.visible = false; else if (!c.userData.h132away && !c.userData.tidy131) c.visible = true; c.castShadow = on; }
+    const cr = pitCradle(); if (cr) k69Deep(cr, k69Shown('s08.cradle', M));
+  } catch (e) { /* */ }
+}
+k69Listen('h131', () => { if (SH8.X && SH8.site) { SH8.site.key = ''; siteSync(SH8.X, SH8.X.M); } });
+// ── /b171 ──
+

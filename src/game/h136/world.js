@@ -16,6 +16,7 @@
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen, place as k69Place } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S13 = BOOK.s13, F = S13.floor, FL = S13.hallFloor, FR = S13.front, HW = S13.heichalWall, MA = S13.maltra, KS = S13.kelonsa, CH = S13.chains;
 export const SH13 = { X: null, g: null, dyn: null, key: '', own: {}, M: null, refs: null, H: 22, HT: 70, hang: null, pole: null, lean: null, climb: null, scaf: null, bands: null, wave: 0 };
@@ -185,7 +186,7 @@ function crane(X, Mt, D) {
   const pul = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.3, 12), Mt.y13woodD); pul.rotation.x = Math.PI / 2; pul.position.set(C.armTo + 0.2, top + 0.2, 0); g.add(pul);
   for (const dz of [-17, 17]) { const b = new T.Mesh(X.props.geo.box, Mt.y13wood); b.scale.set(3, 0.4, 0.8); b.position.set(C.x + 1, y0 + 0.2, dz); g.add(b); }
   D.add(g);
-  return { top, x: C.armTo + 0.2 };
+  return { top, x: C.armTo + 0.2, g };   // ── b171 fix ── (g: rule 69's distance and fade) ── /b171 ──
 }
 function champion(X, Mt, D, on) {
   if (!on) return; const T = X.THREE, [x, z] = S13.champion;
@@ -196,7 +197,7 @@ function sync(X, M) {
   if (!SH13.g || !M) return;
   const st = M.st, own = SH13.own;
   const Hk = Math.round(SH13.H * 2) / 2;
-  const key = JSON.stringify([st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
+  const key = JSON.stringify([st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed(), k69Sig('h136')]);   // ── b171 ── (k69Sig: the tools' layer) ── /b171 ──
   if (key === SH13.key) { bandsAt(SH13.H); return; }
   SH13.key = key;
   const D = SH13.g, Mt = mats13(X); clear(D); SH13.bands = null;
@@ -209,7 +210,8 @@ function sync(X, M) {
   const P = poles(X, Mt, D, M, H);
   const C = chainsAndCrowns(X, Mt, D, M, H);
   roof(X, Mt, D, H);
-  const cr = own.crane ? null : crane(X, Mt, D);
+  const cr = own.crane || !k69Shown('s13.crane', M) ? null : crane(X, Mt, D);   // ── b171 ── (rule 69: the crane stands only while the lintels' act runs; the act's hook falls back to the same point) ── /b171 ──   // ── b171 run 8 ── (now condition B, kelim69.js: from the stage's start until the lintels' work is built (M.built('maltra')), then only for a return visit to it) ── /b171 ──
+  try { k69Place('s13.crane', cr ? [cr.g] : [], X.THREE); } catch (e) { /* */ }   // ── b171 fix ── ── /b171 ──
   champion(X, Mt, D, !!st.champion);
   SH13.refs = { L, P, C, crane: cr };
 }
@@ -256,4 +258,5 @@ export function frameWorld(dt, X, loop) {
 }
 export function restWorld(X, M) { mats13(X); SH13.X = X; SH13.M = M; modelHide(X); floorSet(X); if (!SH13.g) build(X); SH13.H = wallsTarget(M); SH13.HT = SH13.H; SH13.key = ''; sync(X, M); try { if (!SH13.tick) { SH13.tick = true; const go = () => { try { frameWorld(1 / 60, SH13.X, true); } catch (e) { /* */ } if (SH13.restLoop) requestAnimationFrame(go); }; SH13.restLoop = true; requestAnimationFrame(go); } } catch (e) { /* */ } }
 export function finalWorld(X) { if (!SH13.X) return; SH13.key = ''; sync(X, X.M); }
+k69Listen('h136', () => { if (SH13.X) { SH13.key = ''; sync(SH13.X, SH13.X.M); } });   // ── b171 ── (an act of the stage begins or ends: the world rebuilt once) ── /b171 ──
 export { sync };

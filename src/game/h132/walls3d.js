@@ -12,6 +12,7 @@
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { SH9, wallSet, mats } from './world.js';
+import { shown as k69Shown, holdDeep } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S9 = BOOK.s09, B = S9.block, T = S9.T, Y0 = S9.base, H = S9.H, F = S9.floor, W9 = S9.wall;
 /** each wall's hinge in the world as world.js has it (its foot's line), its run, its outward normal [x, z] */
@@ -91,12 +92,15 @@ export function stackAt(k) {
 export function lieAfter() {
   if (!SH9.walls) return;
   for (const k of ['N', 'S', 'E', 'W']) {
-    const W = SH9.walls[k]; if (!W) continue; W.grp.visible = true; W.grp.position.set(HG[k].p[0], Y0, HG[k].p[1]);
+    const W = SH9.walls[k]; if (!W) continue; holdDeep(W.grp, wallsUp()); /* ── b171 fix ── (deep: the sight rays read the mesh's own flag) ── */ W.grp.position.set(HG[k].p[0], Y0, HG[k].p[1]);
     if (k === 'W') W.grp.rotation.set(0, 0, FELL_W); else wallSet(k, 0);
   }
 }
+// ── b171 ── (rule 69: after the strip the four boards hold nothing: they lie where they fell only while the strip's act runs; the
+//  release is the registry's 's09.walls' (B: the block before 'bare' — always true here, so only the act's layer shows them)) ── /b171 ──
+const wallsUp = () => { try { return k69Shown('s09.walls', SH9.X && SH9.X.M); } catch (e) { return true; } };
 /** every wall where it fell (lieAfter's place and turn) */
-const fellNow = () => ['N', 'S', 'E', 'W'].every((k) => { const W = SH9.walls[k]; if (!W) return true; const g = W.grp; return g.visible && Math.abs(g.position.x - HG[k].p[0]) < 1e-3 && Math.abs(g.position.z - HG[k].p[1]) < 1e-3 && (k !== 'W' || Math.abs(g.rotation.z - FELL_W) < 1e-3) && (k === 'W' || W.deg === 0); });
+const fellNow = () => ['N', 'S', 'E', 'W'].every((k) => { const W = SH9.walls[k]; if (!W) return true; const g = W.grp; return g.visible === wallsUp() && Math.abs(g.position.x - HG[k].p[0]) < 1e-3 && Math.abs(g.position.z - HG[k].p[1]) < 1e-3 && (k !== 'W' || Math.abs(g.rotation.z - FELL_W) < 1e-3) && (k === 'W' || W.deg === 0); });
 export const WALLS3D = {
   owns(what) { if (what !== 'walls') return false; return WL.who.size > 0 || (!!WL.X && after(WL.X.M)); },
   init(X) { WL.X = X; wmats(X); dress(X); },

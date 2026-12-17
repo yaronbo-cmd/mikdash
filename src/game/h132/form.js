@@ -15,6 +15,7 @@ import { BOOK } from '../world/grid.js';
 import { LOSS, WORDS } from './model.js';
 import { FK, WALLS, STAKES, RODS, fresh, load, save, rodTo, stakeTap, stakesIn, canGrab, grab, push, release, step, shown, result, done, windOn, signOf } from './form-model.js';
 import { addLane, SH9, wallSet } from './world.js';
+import { holdDeep } from '../world/kelim69.js';   // ── b171 fix ── ── /b171 ──
 import { WALLS3D, hold, homeWalls, dress, wallHead, wallHinge, outward } from './walls3d.js';
 import { fmats, rodMesh, rodAt, stakeMesh, seLine, flagMesh, flap, cloudMesh, cloudAt } from './form3d.js';
 import { figTest } from '../h131/frame3d.js';
@@ -286,7 +287,7 @@ export const FORM_ACT = {
         else if (Math.abs(tgt - v) > 8 && S.W[k].st === 'lock') v += Math.sign(tgt - v) * Math.min(Math.abs(tgt - v), 60 * dt);   // (pulled back by the crew)
         else v = tgt;
         A.va[k] = v; wallSet(k, v);
-        if (SH9.walls && SH9.walls[k]) SH9.walls[k].grp.visible = true;
+        if (SH9.walls && SH9.walls[k]) { SH9.walls[k].grp.visible = true; holdDeep(SH9.walls[k].grp, true); }   // ── b171 fix ── (deep: rule 69) ── /b171 ──
       }
       for (const k of RODS) rodAt(rods[k], k, S.rods[k]);
       if (A.sink) { A.sink.t += A.t - (A.sink.l || A.t); A.sink.l = A.t; const u = Math.min(1, A.sink.t / (FA.MALLET * 0.8)); stakes[A.sink.c].position.y = Y0 + 0.95 * (1 - Math.floor(u * 3) / 3); if (u >= 1) { stakes[A.sink.c].position.y = Y0; A.sink = null; } }
@@ -316,7 +317,7 @@ export const FORM_ACT = {
       begin() {
         hold('form', true); homeWalls(); dress(X); fmats(X);
         try { X.kohen(false); } catch (e) { /* */ }
-        for (const k of WALLS) { A.va[k] = shown(S, k); if (SH9.walls && SH9.walls[k]) { SH9.walls[k].grp.visible = true; wallSet(k, A.va[k]); } }
+        for (const k of WALLS) { A.va[k] = shown(S, k); if (SH9.walls && SH9.walls[k]) { SH9.walls[k].grp.visible = true; holdDeep(SH9.walls[k].grp, true); wallSet(k, A.va[k]); } }
         FG.attach(); X.line('', 0);
         if (stakesIn(S)) { A.phase = 'stakes'; plan(0.01); } else plan(0.01);
         ev(resumed ? 'resume' : 'begin'); keep();

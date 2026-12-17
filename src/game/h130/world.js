@@ -13,6 +13,7 @@ import { h120Ladder } from '../../temple.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
 import { woodWorld, woodFrame, woodRest } from './wood3d.js';
 import { lightWorld, lightSync, lightFrame, SL } from './light3d.js';
+import { shown as k69Shown, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S5 = BOOK.s05, GB = S5.gal;
 /** the gallery's sizes (illustration, as build 120's layout): the plinth, the monolith, the beam, the joists, the floor, the railing */
@@ -195,7 +196,9 @@ export function galDraw(X, side, layout, o = {}) {
     }
     inst(X, M.n5limeD, corb, all); inst(X, M.n5cedarD, joist, all); inst(X, M.n5cedarL, plank, all); inst(X, M.n5cedarD, rail, all); seatM = inst(X, M.n5cedar, seat, all);
     // the ladders up to it (the book's, at the run's ends)
-    S5.ladders.forEach(([x, z, fx, fz]) => { if (!(R.axis === 'x' ? Math.sign(z) === Math.sign(R.line) && x >= R.a0 && x <= R.a1 : Math.abs(x - R.line) < 4)) return; for (const geo of h120Ladder(x, z, fx, fz, GEO.FLOOR, Y.GFLOOR)) { const m = new T.Mesh(geo, M.n5cedarD); m.castShadow = true; X.props.root.add(m); all.push(m); } });
+    // ── b171 run 8 ── (rule 69: the ladders stand while the stage is built, then only for the gallery's, the light's or the evening's act:
+    //    kelim69.js s05.ladders; ?k69=0 as build 168) ── /b171 ──
+    if (k69Shown('s05.ladders', X.M)) S5.ladders.forEach(([x, z, fx, fz]) => { if (!(R.axis === 'x' ? Math.sign(z) === Math.sign(R.line) && x >= R.a0 && x <= R.a1 : Math.abs(x - R.line) < 4)) return; for (const geo of h120Ladder(x, z, fx, fz, GEO.FLOOR, Y.GFLOOR)) { const m = new T.Mesh(geo, M.n5cedarD); m.castShadow = true; m.name = 'h130-ladder' /* ── b171 run 8 ── (a name: the robots' eye) ── /b171 ── */; X.props.root.add(m); all.push(m); } });
   }
   const rec = { all, cols, beams, gaps: G, side, seats: seatM };
   SH130.gal[side] = rec;
@@ -205,7 +208,7 @@ export function galClear(X, side) { const r = SH130.gal[side]; if (r) drop(X, r.
 
 /* ───────── the world as the save has it ───────── */
 const layoutOf = (X, side) => { try { return X.M && X.M.galOf ? X.M.galOf(side) : null; } catch (e) { return null; } };
-const keyOf = (X, side) => JSON.stringify([layoutOf(X, side), SH130.own[side] || 0]);
+const keyOf = (X, side) => JSON.stringify([layoutOf(X, side), SH130.own[side] || 0, k69Shown('s05.ladders', X.M) ? 1 : 0 /* ── b171 run 8 ── (the ladders' layer) ── /b171 ── */]);
 function galSync(X) {
   for (const side of ['N', 'S', 'E']) {
     if (SH130.own[side]) continue;
@@ -215,12 +218,23 @@ function galSync(X) {
     SH130.galKey[side] = k;
   }
   // the broken raised column's halves by the gate's stone pile (gal.column): they stay
-  const nb = X.M && X.M.st ? (X.M.st.marks || []).filter((q) => q.f === 'gal.column').length : 0, bk = String(nb);
+  // ── b171 ── (rule 69, the owner's question 3: the halves are a fragment of the work — they lie there only while the gallery's act runs) ── /b171 ──
+  const nb = X.M && X.M.st && k69Shown('s05.broke', X.M) ? (X.M.st.marks || []).filter((q) => q.f === 'gal.column').length : 0, bk = String(nb);
   if (bk !== SH130.brokeKey) {
     SH130.brokeKey = bk; if (SH130.broke) drop(X, SH130.broke); SH130.broke = [];
     const T = X.THREE, M = mats(X), [bx, bz] = S5.brokeAt;
     for (let i = 0; i < nb; i++) for (const [u0, u1, k] of [[0.3, 5.0, 0.12], [5.25, 10.0, -0.1]]) { const m = new T.Mesh(new T.CylinderGeometry(0.53, 0.58, u1 - u0, 14), M.n5marble); m.rotation.set(0, k + i * 0.4, Math.PI / 2); m.position.set(bx + i * 1.4 + k * 3, GEO.FLOOR + 0.55, bz + (u0 + u1) / 2 - 5 + i * 1.3); m.castShadow = true; X.props.root.add(m); SH130.broke.push(m); }
   }
+  siteOff(X);   // ── b171 run 8 ── ── /b171 ──
+}
+/** ── b171 run 8 ── (rule 69, kelim69.js s05.crews) the stage built: the site's scaffolds, their stone piles AND the masons standing on them
+ *  go together (a mason is never left on air; build 168 kept them until a reload, restWorld never builds them). Once: the site is not
+ *  built again (initWorld asks the same row). ?k69=0: as build 168 ── /b171 ── */
+function siteOff(X) {
+  if (!SH130.site || k69Shown('s05.crews', X.M)) return;
+  const S = SH130.site; SH130.site = null;
+  try { for (const w of S.men) if (SH130.crew) SH130.crew.remove(w); } catch (e) { /* */ }
+  drop(X, S.all);
 }
 /** the site's crews (re-planned off the wood chamber): a scaffold with a mason on it at each of its places, the stone piles */
 function siteBuild(X) {
@@ -230,12 +244,14 @@ function siteBuild(X) {
     const top = GEO.FLOOR + 5;
     for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) all.push(box(X, M.n5cedarD, x - 0.1, GEO.FLOOR, z - 0.1, x + 0.1, top + 1.2, z + 0.1));
     all.push(box(X, M.n5cedarL, x0, top, z0, x1, top + 0.15, z1));
+    for (const o of all) if (!o.name) o.name = 'h130-scaff';   // ── b171 run 8 ── (a name: the robots' eye) ── /b171 ──
     const w = SH130.crew ? SH130.crew.add((x0 + x1) / 2, (z0 + z1) / 2, { role: 'hammer', item: 'mallet', fx: (x0 + x1) / 2 + (Math.abs(x1 - x0) < 3 ? -1 : 0), fz: (z0 + z1) / 2 + (Math.abs(x1 - x0) >= 3 ? -1 : 0), crew: 1 }) : null;
     // (build 130 part 3: the site's masons are the world's crews, not an act's men — the figures gate takes them out of an act's frame
     //  quietly instead of reporting them cut)
     if (w) { w.a.y = w.a.fixedY = top + 0.15; w.a.gang = 0; men.push(w); }
   }
   for (const [x, z, n] of CS.piles) for (let i = 0; i < n; i++) { const r = Math.floor(i / 3), c = i % 3; all.push(box(X, M.n5lime, x + (c - 1) * 1.1 - 0.5, GEO.FLOOR + r * 0.7, z - 0.4 + r * 0.2, x + (c - 1) * 1.1 + 0.5, GEO.FLOOR + r * 0.7 + 0.65, z + 0.4 + r * 0.2)); }
+  for (const o of all) if (!o.name) o.name = 'h130-site-pile';   // ── b171 run 8 ── ── /b171 ──
   SH130.site = { all, men };
 }
 function modelHide(X, hide) { try { if (X.stages.nashimGallery) X.stages.nashimGallery(!hide); } catch (e) { /* */ } }
@@ -247,7 +263,7 @@ export function initWorld(X) {
   modelHide(X, true);
   for (const s of ['N', 'S', 'E']) SH130.galKey[s] = null;
   galSync(X);
-  if (!SH130.site) siteBuild(X);
+  if (!SH130.site && k69Shown('s05.crews', X.M) /* ── b171 run 8 ── (a page of a built stage: no site) ── /b171 ── */) siteBuild(X);
   others(X, X.M);
 }
 /** the two other stations' things from the save: the wood chamber's trestles and piles (wood3d.js), the menorah, its ladders, the
@@ -297,3 +313,4 @@ export function tag(cls) {
   return { el, set(t) { el.textContent = t || ''; el.classList.toggle('off', !t); }, remove() { el.remove(); } };
 }
 export { clamp, lerp, ease, GAL };
+k69Listen('h130', () => { if (SH130.X) { SH130.brokeKey = null; galSync(SH130.X); } });   // ── b171 ── ── /b171 ──

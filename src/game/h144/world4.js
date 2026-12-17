@@ -10,6 +10,7 @@
  * west leaf (−x for the east one, built mirrored), local +z·k toward the court; θ (m-swing.js) turns it into the court. */
 import { BOOK } from '../world/grid.js';
 import { GATES, GATE } from './plan4.js';
+import { K69, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── (rule 69's plan-gold line: the Nikanor blueprint) ── /b171 ──
 
 export const W4 = BOOK.s04.w4;
 export let FLOOR = W4.floor;   // (the court's floor as the world shows it: set from the world, see floorFrom)
@@ -142,7 +143,7 @@ function ensure(X) {
   SH.slab = new T.Group(); SH.root.add(SH.slab);
   { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); }
   // Nikanor's doors, still missing (stage 6): a gold blueprint, shown after the ending
-  SH.nik = new T.Group(); SH.root.add(SH.nik); SH.nik.visible = false;
+  SH.nik = new T.Group(); SH.root.add(SH.nik); SH.nik.visible = false; SH.nik.name = 'h144-nik';   // ── b171 ── (named: the finished-world robot finds it) ── /b171 ──
   { const [nx, nz] = BOOK.s04.nikanor; let gy = FLOOR; try { gy = X.ground(nx - 4, nz); } catch (e) { /* */ } for (const s of [-1, 1]) box(T, 0.4, 20, 5, Ms.gold, nx, gy + 10, nz + s * 2.55, SH.nik); }
   return true;
 }
@@ -167,7 +168,27 @@ export function sync(X, M) {
   SH.floorGhost.visible = !st.gates.nitzotz.floor && !!st.gates.nitzotz.built;
   SH.slab.visible = !!st.gates.moked.slab;
   SH.nik.visible = !!st.neila;
+  // ── b171 ── (rule 69, the spec's plan-gold rule: a gold plan line goes where the thing is built. Nikanor's doors are hung by stage 6's
+  //    capstan (h128/world.js stateOf: leaves = isDone('capstan'), the save's G.h128.done): from then on no blueprint. ?k69=0: build 168,
+  //    shown from neila on forever. Read on the stage's own sync, and once more when stage 6's act ends (listen 'h128'), never per frame) ──
+  SH.neila = !!st.neila; nikSync();
+  // ── /b171 ──
 }
+/** ── b171 ── are Nikanor's doors hung? (stage 6's existing save: G.h128.done has 'capstan', or its st.cap.done; or the whole stage 06 is
+ *  done — state.js isDone(G, 'nikanor') = G.st.nikanor.done: a world seeded finished (#shift157) has no G.h128) — pure, the tests read it */
+export function nikHung(g) {
+  if (!g) return false;
+  if (g.st && g.st.nikanor && g.st.nikanor.done) return true;
+  const s = g.h128; return !!(s && ((Array.isArray(s.done) && s.done.includes('capstan')) || (s.cap && s.cap.done)));
+}
+/** ── b171 ── the blueprint: shown from neila on, until the doors are hung (rule on); as build 168 with ?k69=0 */
+export function nikShown(neila, g, on = K69.on) { return !!neila && !(on && nikHung(g)); }
+function nikSync() {
+  if (!SH.nik) return;
+  let g = null; try { g = SH.X && typeof SH.X.saveAll === 'function' ? SH.X.saveAll() : null; } catch (e) { /* */ }
+  SH.nik.visible = nikShown(SH.neila, g);
+}
+try { k69Listen('h128', nikSync); } catch (e) { /* */ }   // ── /b171 ──
 /** a gate set aside while an act works on it (the act draws its own leaves) */
 export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on; }
 export function gateOf(gk) { return SH.gates[gk] || null; }

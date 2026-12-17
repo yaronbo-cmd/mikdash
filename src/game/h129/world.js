@@ -18,6 +18,7 @@ import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
 import { golahInWorld, golahWorldNow } from './golah3d.js';   // (build 129 G5: the Golah's own things in the world)
 import { mokedGateGone } from '../h113/world.js';
 import { framesGoneIn } from '../h111/world.js';   // (round 5: stage 02's frame in the hall goes with it)   // (round 4: stage 04's gate:moked pieces go with the hall)
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S7 = BOOK.s07, GZ = S7.gazit, GL = S7.golah, V = S7.vault, N7 = S7.night, F16 = S7.floors.azara, F6 = S7.floors.nashim;
 const TAU = Math.PI * 2;
@@ -224,7 +225,8 @@ const jointOf = (L) => (L.length && L[0].n > 0 ? L[0].n | 0 : -1);
 const jointAng = (j, n) => Math.PI - ((j > 0 && j < n ? j : Math.floor(n / 2)) / n) * Math.PI;
 export function rebuild(X, force) {
   const S = stateOf(X); SH7.state = S;
-  const k = keyOf(S); if (!force && k === SH7.key.all) return;
+  const k = keyOf(S) + k69Sig('h129'); if (!force && k === SH7.key.all) return;   // ── b171 ── (k69Sig: the tools' layer) ── /b171 ──
+  const k69f = k69Shown('s07.fallen', X.M);   // ── b171 ── (rule 69, question 3: the fallen arch stone is a fragment: on the floor only while the vaults' act runs; its replacement of another shade stays) ── /b171 ──
   SH7.key.all = k;
   for (const o of Object.values(SH7.parts)) if (o) X.props.remove(o); SH7.parts = {};
   const T = X.THREE, P = SH7.parts, M = mats7(X), own = SH7.own;
@@ -255,7 +257,7 @@ export function rebuild(X, force) {
     //  court's, through the opening); the fallen stone broken on the floor by the jamb, and in the arch its replacement of another shade)
     const xF = A.at[0] - 1;
     if (S.vcrack[kk]) { const a = crackAng(jointAng(S.vcrackJ[kk], A.stones)), r0 = A.crown - A.spring; for (const x of [xF - 0.035, A.at[0] + 0.035]) faceCrack(X, x, A.spring, r0, r0 + 1, A.at[1], a, g, 0.12); }
-    if (S.vstone[kk]) { fallen(X, xF - 0.6, A.floor, A.z[1] + 1.0, g, kk === 'N' ? 1 : -1); shadeStone(X, A, Math.floor(A.stones / 2) - 1, g); }
+    if (S.vstone[kk]) { if (k69f) fallen(X, xF - 0.6, A.floor, A.z[1] + 1.0, g, kk === 'N' ? 1 : -1); shadeStone(X, A, Math.floor(A.stones / 2) - 1, g); }
   }
   // the great vault: its rings as built (ring 1 the player's, the rest the crews'); the centering under the next ring; the damage
   if (!own.vM) {
@@ -263,7 +265,7 @@ export function rebuild(X, force) {
     for (let i = 1; i <= S.rings; i++) { const geos = ringGeos(X, i); geos.forEach((ge, j) => { const m = new T.Mesh(ge, i === 1 && S.vstone.M && j === 3 ? M.h7shade : vaultIn(M, T)); m.castShadow = true; m.receiveShadow = true; g.add(m); }); }
     if (S.rings < A.rings) ringCentering(X, S.rings ? S.rings + 1 : 1, g);
     if (S.vcrack.M) faceCrack(X, A.east - A.ringD + 0.05 - 0.04, A.spring, A.R, A.R + 1, A.axisZ, crackAng(jointAng(S.vcrackJ.M, A.stones)), g, 0.24);   // (round 3: down ring 1's west face, seen from the hall)
-    if (S.vstone.M) fallen(X, A.east - 3, A.floor, A.legs[0][1] + 1.2, g, 1);
+    if (S.vstone.M && k69f) fallen(X, A.east - 3, A.floor, A.legs[0][1] + 1.2, g, 1);
   }
   // the marble slab's cracked corner
   if (S.slab && !own.slab) { const s = N7.slab, h = N7.slabSize / 2; P.slab = slabDamage(X, null, s[0], s[1], s[2] + SLAB_TOP, h, s[2]); }   // (round 3: seen)
@@ -442,3 +444,4 @@ export function setBusy(X, v) { SH7.busy = v ? 1 : 0; try { menSync(X, SH7.state
 /** the vault whole at once (the night opens on a finished vault) */
 export function vaultWhole(X) { const st = X.M.st; st.vault.ringsT = RING_T * V.M.rings; rebuild(X, true); }
 export { floorAt, clamp, lerp, ease, TAU, matSeats, corners };
+k69Listen('h129', () => { if (SH7.X) rebuild(SH7.X, true); });   // ── b171 ── ── /b171 ──

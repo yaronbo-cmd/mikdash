@@ -120,7 +120,7 @@ export function siteTidy(X, on) {
     const out = o.name === 'h131-pile' || (fire && Math.hypot(o.position.x - fire[0], o.position.z - fire[1]) < 2.2);
     if (!out) continue;
     if (on) { if (o.visible) { o.visible = false; o.userData.tidy131 = 1; } n++; }
-    else if (o.userData.tidy131) { o.visible = true; delete o.userData.tidy131; }
+    else if (o.userData.tidy131) { o.visible = !o.userData.k69off; delete o.userData.tidy131; }   // ── b171 ── (!k69off: rule 69's layer kept) ── /b171 ──
   }
   return n;
 }

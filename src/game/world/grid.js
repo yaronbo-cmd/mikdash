@@ -1827,6 +1827,9 @@ function s10(S9) {
   const LV = { a: 'א', b: 'ב', c: 'ג' };
   for (const w of ['w2', 'w3', 'w4']) for (const L of ['a', 'b', 'c']) e3(`${w}:${L}`, 'stand', S10[w][L], w === 'w4' && L === 'a' ? rampY(S10.w4.a[1]) : F, `עמדה, עבודה ${w[1]}, רמה ${LV[L]}`, ILL);
   for (const k of ['w2', 'w3', 'w4']) e3('keep:' + k, 'keep', S10.keep[k], F, `חפצי הרמות שהושלמו, עבודה ${k[1]}`, ILL);
+  // ── b171 run 8 ── (rule 69: work 1's per-level fit stones lie at the pit in Beit Kerem — keep.w1 is on the pit's sheet (h133/world.js
+  //  pitXYZ); its entry in world amot (pitWorld), with the sheet's own lx, lz kept) ── /b171 ──
+  { const [lx, lz] = S10.keep.w1, w = pitWorld(lx, lz); e3('keep:w1', 'keep', [w.x, w.z], w.y, 'חפצי הרמות שהושלמו, עבודה 1: אבני ההתאמה בבור בבית כרם', ILL, { sheet: 'pit', lx, lz }); }
   return { ...S10, entries: E };
 }
 // ── /h133 ──

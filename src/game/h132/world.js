@@ -19,6 +19,7 @@
  */
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
+import { shown as k69Shown, sig as k69Sig, listen as k69Listen, holdDeep, place as k69Place } from '../world/kelim69.js';   // ── b171 ── ── /b171 ──
 
 const S9 = BOOK.s09, B = S9.block, T = S9.T, Y0 = S9.base, Y1 = S9.top, H = S9.H, F = S9.floor;
 export const SH9 = { X: null, g: null, key: '', walls: null, t: 0, clear: null };
@@ -100,6 +101,7 @@ function build(X) {
   const drawn = new Tt.Group(); drawn.name = 'h132-drawn'; g.add(drawn);
   SH9.g = g; SH9.drawn = drawn;
   SH9.walls = {}; for (const k of ['N', 'S', 'E', 'W']) SH9.walls[k] = wallBuild(X, k, g);
+  try { k69Place('s09.walls', ['N', 'S', 'E', 'W'].map((k) => SH9.walls[k].grp), X.THREE); } catch (e) { /* */ }   // ── b171 fix ── (rule 69's distance and fade) ── /b171 ──
 }
 const ORDER = ['site', 'formLying', 'formUp', 'filled', 'bare', 'lined'];
 const at = (s, s0) => ORDER.indexOf(s) >= ORDER.indexOf(s0);
@@ -108,15 +110,16 @@ function sync(X, M) {
   const st = M.st, blk = M.block ? M.block() : 'site', cur = st.cur || '';
   if (SH9.clear && SH9.clear !== cur) SH9.clear = null;
   const clean = !!SH9.clear;   // (the strip done, its film still in the pre-state: the site drawn clean)
-  const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean].join('|'); if (key === SH9.key) return; SH9.key = key;
+  const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean, k69Sig('h132')].join('|');   /* ── b171 ── (k69Sig: the tools' layer) ── /b171 ── */ if (key === SH9.key) return; SH9.key = key;
   const D = SH9.drawn, Mt = mats(X), Tt = X.THREE;
   while (D.children.length) D.remove(D.children[0]);
-  for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); }
+  for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); SH9.walls[k].grp.userData.k69deep = undefined; }   /* ── b171 fix ── (its marks rebuilt: a deep hide walks it again) ── */
   const flaws = st.flaws || [], has = (f) => flaws.filter((x) => x.f === f);
   // the walls: lying (formLying; after the strip, where they fell), standing (formUp, filled); none on the site
   const wallsOn = blk !== 'site';
   if (!owns('walls')) for (const k of ['N', 'S', 'E', 'W']) {
     SH9.walls[k].grp.visible = wallsOn;
+    if (wallsOn) holdDeep(SH9.walls[k].grp, true);   // ── b171 fix ── (what rule 69 hid deep comes back with the group) ── /b171 ──
     wallSet(k, blk === 'formUp' || blk === 'filled' ? 90 : 0);
   }
   // (after the strip the walls lie where they fell: walls3d.js lieAfter, which owns them from 'bare' on)
@@ -172,20 +175,24 @@ function sync(X, M) {
   }
   // the strip's timber on the pile (bare and later, and the strip's closing film): the two sills at the bottom, the four braces on them,
   // the four belts across, the wedge on top — nothing of the form left round the block (lane A lays the four walls in their stack beside it)
-  if (at(blk, 'bare') || clean) pileWood(X, Mt, D);
+  if ((at(blk, 'bare') || clean) && k69Shown('s09.pile', M)) pileWood(X, Mt, D);   // ── b171 ── (rule 69: the timber pile stands only while the strip's act runs) ── /b171 ──
   // the red line, six tefachim under the top, round the four faces (with its flaws' marks where the act kept them)
   if (at(blk, 'lined') && !owns('line')) {
     const y = S9.lineY, h = 0.07, e = 0.04;
     box(X, Mt.y9red, B[0] - e, y - h, B[1] - e, B[2] + e, y + h, B[1], D); box(X, Mt.y9red, B[0] - e, y - h, B[3], B[2] + e, y + h, B[3] + e, D);
     box(X, Mt.y9red, B[0] - e, y - h, B[1], B[0], y + h, B[3], D); box(X, Mt.y9red, B[2], y - h, B[1], B[2] + e, y + h, B[3], D);
   }
-  keeps(X, Mt, D, st.done || []);
+  keeps(X, Mt, D, st.done || [], M);   // ── b171 ── (M: rule 69, the owner's question 6 — the per-level souvenirs come down) ── /b171 ──
 }
 /** (review R8) what stays at each station: one more of the work's own things for each of its levels in the save's done list (form1..3 →
  *  stacks of wedges, fill → baskets of stones, strip → layers of belts, sikra → bowls with the red in them); nothing written, no sign */
 export function keepCount(done, k) { return [1, 2, 3].filter((lv) => done.includes(k + lv)).length; }
-function keeps(X, Mt, D, done) {
+const keepCountAll = keepCount;   // ── b171 ── ── /b171 ──
+function keeps(X, Mt, D, done, M) {
   const Tt = X.THREE, K = S9.keep, y = F;
+  // ── b171 ── (rule 69, the owner's decision on question 6: the souvenirs of the finished levels GO — condition A: a station's things
+  //    stand only while its own act runs; ?k69=0 = build 168's world, every one drawn. The save's done list is only read) ── /b171 ──
+  const keepCount = (dn, k) => (k69Shown('s09.keep.' + k, M) ? keepCountAll(dn, k) : 0);
   if (!SH9.kgeo) {
     const wedge = new Tt.CylinderGeometry(0.42, 0.42, 1.3, 3); wedge.rotateZ(Math.PI / 2);   // (a three-sided log: a wedge lying)
     const basket = new Tt.CylinderGeometry(0.62, 0.46, 0.75, 10); basket.translate(0, 0.375, 0);
@@ -245,7 +252,7 @@ export function siteStakesAway(root, away, geo) {
     // (and stage 08's pile of the pit's stones, h131-pile: no role in stage 09, it lay east of the block on the men's way)
     if (!(c.isMesh && c.geometry === geo) && c.name !== 'h131-pile') continue; n++;
     if (away) { if (c.visible) { c.visible = false; c.userData.h132away = true; } }
-    else if (c.userData.h132away) { c.visible = true; c.userData.h132away = false; }
+    else if (c.userData.h132away) { c.visible = !c.userData.k69off; c.userData.h132away = false; }   // ── b171 ── (!k69off: rule 69's layer kept) ── /b171 ──
   }
   return n;
 }
@@ -283,3 +290,4 @@ export function restWorld(X, M) {
   lane('rest', X, M); frameAwayNow(X);
 }
 export function finalWorld(X) { if (!SH9.X) return; SH9.key = ''; sync(X, X.M); }
+k69Listen('h132', () => { if (SH9.X) { SH9.key = ''; sync(SH9.X, SH9.X.M); lane('sync', SH9.X, SH9.X.M); } });   // ── b171 ── (an act of the stage begins or ends: the world rebuilt once) ── /b171 ──

@@ -1,0 +1,246 @@
+{
+  "row": "s2:zizim1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h146/m-zizim.js:33 (הזווית מתחילה ב-50°, כלומר כבר 'תלול') + :43-46 (ברמה 1 השלב הדק מקבל כל מכה) — ברמה 1 מושלם = 18 לחיצות-החזקה בלי לגעת בזווית" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/02-ready.jpg — שורת הוראה של 9 מילים ושני פקדים; טבעת החבל מסמנת מה מסירים (act-zizim.js:3-4), אבל ההבנה דורשת בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h146/m-zizim.js:62 — הניקוד סופר רק מספר מכות ונזק; אין מיקום פגיעה ואין דיוק זווית בתוך הפס (סף בינארי 45°)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h146/site2.js:72 — הזיזים פתוחים כעבודה בעולם; לא צולם ניסיון חוזר מיידי" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h146/m-zizim.js:24-28 — 6 זיזים × 2–5 מכות = 18–28 פעמים אותה מחווה (כלל 22: לא אותה תנועה 10 פעמים)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:113 — מעבר לזיז הבא 0.35+0.7 ש׳; סיבוב לגב החומה 2 ש׳ פעם אחת (m-zizim.js:76)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[5].firstFeedback.dGameMs=564 — נמדד מהלחיצה, והמכה נקבעת בשחרור (act-zizim.js:85-91); בזמן ההחזקה יש טבעת שמתמלאת (:137-139). דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:82 — נעילה רק בזמן התרת החבלים (0.9 ש׳) ובסיבוב לגב (2 ש׳)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:102-105 (צליל, רטט, ניצוצות, אבק, רעידה) + measure:profiles.pc.eventLog.vibrate" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:73 (זהב: X.quick 'מדויק!' עם הבזק וצליל) לעומת טוב: רק X.hit; act-zizim.js:111 chime/ui" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:89-93 → director perfectScreen בסוף בלבד (shared.md §6)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:burst-hit-phone.jpg — אין אפקט על הזיז; מה שמסתיר הוא מעבר המצלמה דרך הפיגום (תחום בודק ב)" },
+        { "test_he": "כל מכה אומרת אם הייתה נכונה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:98-106 — מכה מבוזבזת (חצי שלב) ומכה נכונה נראות ונשמעות כמעט אותו דבר; הילד מגלה רק בסוף הזיז (20 במקום 40)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:43 (הזיז = BoxGeometry 1.35×0.95 עם flatShading, צבע אחיד) + still:pc/02-ready.jpg" },
+        { "test_he": "אבן, עץ ומתכת נבדלים", "result": "pass", "evidence": "still:pc/02-ready.jpg — אזמל כהה, ידית עץ חומה, אבן בז׳ (act-zizim.js:41)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:46,51-54 — לולאת חבל = טורוס, אזמל = גליל 6 פאות + חרוט, ראש פטיש = קופסה" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/10-play-boss3.jpg, still:phone/16-L2-play-mid.jpg — הזיז הוא ריבוע קטן בגוון הקיר, הכלים מסתירים אותו" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:159 (הכוהן מוצב רק לאבן התחתונה, אין אנימציית חציבה) + still:pc/02-ready.jpg, pc/12-play-boss3.jpg — אין דמות; הפטיש והאזמל מרחפים לבד" },
+        { "test_he": "סימוני אתר אמיתיים ולא סימונים צהובים", "result": "fail", "evidence": "code:src/game/h146/world2.js:181-182 + still:pc/09-hit.jpg — פס צהוב רחב על האבן בכל זיז שהוסר" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h146/m-zizim.js:29,45-47 — בשלב הדק רק מכה עדינה ושטוחה, אחרת שריטה/גומה" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h146/m-zizim.js:40 (שבירת פינה) + act-zizim.js:172-178 (שלב עגורן לפני) + still:phone/18-L3-ready.jpg" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:127-131 — הפס המואר וכיתוב 'מכה עמוקה' רק ברמה 1; still:phone/16-L2-play-mid.jpg" },
+        { "test_he": "הרמות נבדלות למראה ובקוד", "result": "fail", "evidence": "still:phone/16-L2-play-mid.jpg לעומת still:phone/05-play-start.jpg — רמה 2 נראית זהה; ההבדל רק בשלב האחרון של כל זיז, והכלל כתוב במפורש בשורה (act-zizim.js:166)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h146/site2.js:127-129 — עלייה לרמה 2 אחרי 3 ניצחונות או 4 ביקורים; רמה 2 מוסברת בשורה" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:102 — 'hammer' למכה עמוקה, 'chisel' לעדינה ולדקה" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:111 — זיז שהוסר בציון 'טוב' מקבל 'ui' (צליל ממשק כללי); act3d.js:73 VOICE בלי מפתח zizim → 'good' כללי" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:111 'chime' + director.js:890 'perfect' עם קומבו" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:84 'crack' + רעידה" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=['star']" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:891 (שומר 250ms ל'מושלם'); measure:edge.cases[rapid-taps] — 20 הקשות בלי תגמול כפול" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ui.js:242" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h146/site2.js:62,124-129" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h146/site2.js:116 (humps נשמרים) + act-zizim.js:68 (גבשושית קטנה נשארת) + still:pc/15-after-end.jpg (ריבועים קטנים על האבן)" },
+        { "test_he": "שיא אישי / רואים שיפור", "result": "fail", "evidence": "code:src/game/h146/site2.js:116 — תוצאת הזיזים נדרסת בכל ביקור; אין 'רק מה שטוב יותר נשאר' כמו בעגורן (:110-111)" },
+        { "test_he": "החוויה בביקור חוזר לא זהה", "result": "unknown", "evidence": "code:src/game/h146/m-zizim.js:22-28 — אותו סדר זיזים בכל קטע; דורש בדיקה חיה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ברמה 1 אפשר לקבל מושלם בלי לגעת בזווית: רק להחזיק ולשחרר 18 פעמים",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:33 (ang: 50 = כבר תלול)" },
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:43-46 (תלול+עמוק לוקח כל שלב גס ובינוני; ברמה 1 השלב הדק מקבל כל מכה)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:127-131 (הפס הנכון מואר והמילים 'מכה עמוקה' כתובות ליד האזמל)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מחזיק את הפטיש, משחרר, וחוזר. אין החלטה ואין סיכון. אחרי שני זיזים הוא מבין שהיד השמאלית מיותרת, וזה הופך ללחיצה סתמית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להתחיל את הזווית בשטוח, או לדרוש החלפה בין שלבים כבר ברמה 1 (למשל השלב הדק רק בשטוח). להוסיף משתנה מיומנות אמיתי: מקום הפגיעה על הזיז (קרוב לקצה / למרכז) או עיתוי השחרור.",
+      "retest_he": "רובוט שלא נוגע בזווית ולוחץ רק החזקה-שחרור לא מקבל 3 כוכבים ברמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה היא בחירה בינארית מתפריט, לא מיומנות: אין כיוון, אין מקום פגיעה, הניקוד סופר מכות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:34 (סף 45° בלבד: הזווית המדויקת לא משנה)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:82 (כל נגיעה בחצי הימני היא מכה, בלי קשר למקום)" },
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:62 (40/20/10 לפי מספר מכות ונזק)" },
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:24-28 (6 זיזים, 18–28 מכות זהות)" }
+      ],
+      "child_impact_he": "הסליידר נראה כמו כלי דיוק, אבל רק 'מעל או מתחת לאמצע' משנה. 'לקרוא את הזיז' (גבוה/נמוך) לא משנה מה הילד עושה, רק כמה פעמים. זה מרגיש כמו לבחור כפתור נכון שוב ושוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפוך את המכה לפעולת יד: לגעת בזיז עצמו במקום הנכון (בסיס הזיז, לא השוליים), לכוון את האזמל בגרירה על הזיז, ושחרור בעיתוי. לגוון את המחוות בין גס לדק (כלל 22).",
+      "retest_he": "שני שחקנים עם אותה בחירת זווית ועומק מקבלים תוצאות שונות לפי דיוק היד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזיז שחוצבים הוא קופסה חלקה בצבע אחיד (פרימיטיב)",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:43 (BoxGeometry 1.35×0.95×1, flatShading, צבע אחיד, בלי טקסטורה)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:66-68 (החציבה = שינוי scale.z של אותה קופסה)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/10-play-boss3.jpg" }
+      ],
+      "child_impact_he": "הדבר היחיד שהילד עובד עליו הוא קובייה. כשהוא מכה, הקובייה פשוט נהיית שטוחה יותר. אין שבבים שנשארים, אין פני אבן גסים, אין תחושה של אבן שנחצבת.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:48 (A.box) — shared.md §8: כל חפצי act3d פרוצדורליים",
+      "fix_he": "זיז מגאומטריה מחוספסת (כמו boulderGeo עם רעש) עם טקסטורת אבן; כל מכה מורידה נתח אמיתי (שבב נעלם, משטח חדש בהיר נחשף במקום הפגיעה).",
+      "retest_he": "צילום מוכן ב-800×360: הזיז נקרא כגוש אבן מחוספס ולא כקופסה; אחרי מכה רואים שבב שחסר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פטיש ואזמל מרחפים בלי ידיים; אין דמות שחוצבת",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:50-54 (גליל, חרוט וקופסה)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:159 (הכוהן מוצב רק לאבן התחתונה, בלי אנימציית חציבה)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/12-play-boss3.jpg" }
+      ],
+      "child_impact_he": "הכלים נעים לבד באוויר. אין חוצב, אין יד, אין גוף שנותן משקל למכה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/dmuyot/kelim.js:49 (kliMesh קיים ולא בשימוש כאן)",
+      "fix_he": "להשתמש בכלי ה-GLB (kliMesh) ובדמות חוצב על הפיגום עם אנימציית הנפה, שהפטיש שלה יורד בשחרור.",
+      "retest_he": "בכל צילום של משחק: דמות על הפיגום מחזיקה את הכלים; בצילום רצף הפגיעה הזרוע נעה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פס צהוב רחב על האבן אחרי כל זיז (סותר כלל 9)",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/world2.js:181-182" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:110" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "pc/13-play-boss4.jpg" }
+      ],
+      "child_impact_he": "רגע ההצלחה נראה כמו סימון של תוכנה: פס צהוב חלק שחוצה את האבן ואת הפיגום.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h146/world2.js:181 (גם act-menof.js:88, act-mashkof.js:134,217)",
+      "fix_he": "במקום הפס: אבק בהיר שנופל, ברק זהוב קצר על פני האבן עצמה, או קו סיד/חבל מדידה אמיתי.",
+      "retest_he": "רצף הפגיעה: אין פס צהוב; ההצלחה נראית על פני האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזיז קטן ובגוון הקיר: בקושי נראה בטלפון",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:40 (#A99A7A מול קיר בז׳)" },
+        { "type": "still", "ref": "phone/10-play-boss3.jpg" },
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" }
+      ],
+      "child_impact_he": "בטלפון הזיז הוא ריבוע קטן שהכלים מסתירים חצי ממנו; קשה לראות כמה נשאר לחצוב.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "ניגוד חומר (אבן לא מעובדת כהה וגסה מול שוליים מסותתים), צל ארוך יותר, ולהזיז את הכלים כך שלא יכסו את הזיז.",
+      "retest_he": "ב-800×360 אפשר לזהות את הזיז ואת עומקו בלי הכיתוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מכה מבוזבזת לא מורגשת: הילד מגלה רק בסוף הזיז שהפסיד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:98-106 (אותם צליל וניצוצות למכה שלקחה שלב ולמכה שלקחה חצי)" },
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:62 (הציון נקבע רק בסוף הזיז)" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 6 × grade good, אף אחד לא gold" }
+      ],
+      "child_impact_he": "הילד מכה, משהו קורה, אבל לא ברור אם זו הייתה מכה טובה. בסוף מופיע +20 במקום +40 בלי הסבר למה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "מכה שלוקחת שלב שלם: נתח גדול נופל עם 'טוק' עמוק; מכה חלשה: רק אבק וצליל עמום, ואולי המילה 'חלש'. בסוף זיז 'טוב': להראות כמה מכות היו מיותרות.",
+      "retest_he": "ברצף הפגיעה, מכה מלאה ומכה של חצי נבדלות בצליל ובתמונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זיז שהוסר בציון 'טוב' מקבל צליל ממשק כללי, ואין קול משלו למשחקון",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:111 ('ui')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:62,73,84 (VOICE רק לשלב 1; כאן נופל ל-'good' ו-'crack')" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.success=['chisel','ui','good']" }
+      ],
+      "child_impact_he": "סיום זיז נשמע כמו לחיצה על כפתור בתפריט, לא כמו גוש אבן שנפל.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h139/act3d.js:62 (VOICE)",
+      "fix_he": "צליל נפילת גוש לסיום זיז, ולהוסיף VOICE לכל משחקוני שלב 2.",
+      "retest_he": "יומן הצלילים: סיום זיז לא משמיע 'ui'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 2 נראית זהה לרמה 1; השינוי רק בשלב האחרון של כל זיז, והכלל כתוב במפורש",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-start.jpg" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:166 (השורה אומרת 'רק מכה עדינה ושטוחה')" },
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:45-47" }
+      ],
+      "child_impact_he": "ברמה 2 הילד עושה אותו דבר ורק בסוף כל זיז מזיז את הזווית למטה ומקיש פעמיים. אין גילוי, רק הוראה נוספת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בכל רמה כלל שמשנה את ההחלטה לאורך כל הזיז (למשל סדקים באבן שמחייבים זווית, זיז אלכסוני), ולתת לילד לגלות את הכלל מהאבן עצמה ולא מהשורה.",
+      "retest_he": "צילום רמה 2 נבדל מרמה 1, ורובוט שמשחק לפי רמה 1 נכשל לאורך כל הזיז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביקור חוזר דורס את התוצאה הקודמת, גם אם היא הייתה טובה יותר",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:116 (st.ziz[p] נכתב מחדש)" },
+        { "type": "code", "ref": "src/game/h146/site2.js:110-111 (בעגורן: רק מה שטוב יותר נשאר)" }
+      ],
+      "child_impact_he": "ילד שחזר לשפר עלול להשאיר גבשושיות שלא היו קודם; אין שיא אישי שמראה שהשתפר.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור לכל זיז את התוצאה הטובה ביותר, ולהראות 'שיא: 5 מתוך 6 מושלמים'.",
+      "retest_he": "ביקור שני גרוע יותר לא מוסיף גבשושיות בעולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק ומבוסס: זיזי הרמה עם חבל קשור, הסרה מלמטה למעלה ואז הגב, וגבשושית שנשארת בעולם אם עבדת גס (m-zizim.js:1-17, act-zizim.js:68).",
+    "worst": "ברמה 1 אין החלטה: הזווית מתחילה נכונה והרמז מראה את התשובה, אז מושלם = להחזיק ולשחרר 18 פעמים. והזיז עצמו קופסה.",
+    "prototype": "הזיז (קופסה), האזמל והפטיש (גליל, חרוט, קופסה) שמרחפים בלי ידיים, לולאת חבל טורוס, והפס הצהוב אחרי כל זיז.",
+    "needs_live": [
+      "תחושת ההחזקה והשחרור של המכה העמוקה, ותזמון התנועה של הפטיש",
+      "זמן מהשחרור עד הצליל והניצוצות במכשיר אמיתי",
+      "עוצמת הצלילים והבדל בין chisel ל-hammer",
+      "האם ילד מבין את הסליידר והפטיש בלי לקרוא",
+      "האם ילד רוצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הזיזים מוצגים כזיזי הרמה עם חבל קשור עליהם, שסותתו אחרי הנחת הנדבכים. מטרת הזיזים במקורות ובמחקר שנויה במחלוקת, ובחלק מהקירות ההרודיאניים הם נשארו. לבדוק את המקור המצוטט ואת לולאת החבל.",
+      "rule_or_source": "src/game/h146/m-zizim.js:2 'Ritmeyer, BAR 1989: bosses ~30 cm left for the ropes, dressed off once the courses were laid'; כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הנושא והמבנה טובים, אבל הליבה היא בחירה בינארית: ברמה 1 מושלם מגיע מהחזקה ושחרור חוזרים בלי לגעת בזווית, והניקוד סופר מכות ולא דיוק. החפץ המרכזי הוא קופסה והכלים מרחפים בלי דמות. לא מאושר."
+}

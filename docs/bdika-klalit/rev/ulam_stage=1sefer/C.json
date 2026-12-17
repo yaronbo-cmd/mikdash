@@ -1,0 +1,192 @@
+{
+  "row": "ulam:stage=1sefer",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/ulam/sefer/view-map.js:109-130 — הבחירה היחידה היא איזה עיגול מתוך 3; בהצבה הראשונה טעות מכבה עיגול ולא עולה כלום, כך שמגיעים לתשובה בניפוי" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg — שחקן חדש פותח עמוד ריק: שרטוט מלבנים אפור והטקסט 'חסרים כאן 9 קלפים... בכפתור קלפים כתוב איך משיגים'. אין מה לעשות כאן" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/sefer/pages.js:160 gradeOf — באתגר העמוד: 0 טעויות מושלם, עד 2 טוב; מונה טעויות מצטבר view.js:250" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/ulam/sefer/view.js:276 — בסוף האתגר יש רק כפתור 'סיום' שיוצא מהספר; כדי לשחק שוב צריך לחזור דרך האולם" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/ulam/sefer/art.js:138-142 — שמות המקומות מצוירים רק למקומות שכבר הוצבו; הרמז 'בין האולם ולמזבח' מתייחס למקומות שאין עליהם שם, ולכן הקלפים הראשונים בעמודי המפה הם ניחוש 1 מ-3" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "unknown", "evidence": "guess — 35 קלפים בסך הכול ו-4 אתגרים בסדר קבוע; לא צולם שום הצבה בפועל (meta: play.sefer.q=null, events=[])" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/ulam/sefer/view-map.js:113-119 — צליל וסימון סינכרוניים בהקשה; לא נמדד (meta.play.events ריק)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:121 (380ms בין שאלות); view-display.js:105-111 (כ-1.5 שניות זכוכית מגדלת בעמוד התצוגה, נראה מוצדק כתגמול)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:118 chime+haptic; ui.js:63-77 placeFx: קלף עף, טבעת זהב, ניצוצות, '✓ שם', starPop" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/sefer/view.js:271-273 — במושלם זיקוקים, צליל perfect ורטט; בטוב/רגיל רק חלון עם כוכבים" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/sefer/view.js:272 fireworks בסוף אתגר מושלם; view.js:182 בטקס עמוד שלם (סוף יחידה)" },
+        { "test_he": "טעות מקבלת תגובה ברורה (לא מצב שמשתנה בשקט)", "result": "fail", "evidence": "code:src/game/ulam/sefer/view-map.js:124 ctx.sfx('no') — 'no' לא קיים ב-SOUNDS (src/game/audio.js:50-62) ולא תואם אף כינוי ב-ulam/base.js:82, לכן אין צליל; במחשב אין רטט — נשאר רק רעד קטן של העיגול" },
+        { "test_he": "דופמין לכל צעד: 'מושלם!', רצף, מספר שעף (כללים 51, 64)", "result": "fail", "evidence": "code:src/game/ulam/sefer/index.js:68 score=0; אין רצף ואין 'מושלם!' לצעד באתגר, רק '✓ שם' זהה לכל צעד" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "still:pc/07-play-early.jpg; still:phone/05-play-early.jpg — מלבנים אפורים על נייר משבצות; code:src/game/ulam/sefer/art.js:112-137 drawSketch" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/ulam/sefer/art.js:128-131 — מקום מוצב = מילוי צבע שטוח; guess לגבי life() (עשן/מים) — לא צולם" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/09-play-mid.jpg — 8 מתוך 12 עמודים הם אריחים אפורים עם ▢ ו'בבנייה הבאה'; סמלי העמודים החיים הם צלליות פשוטות (חולצה, ארבע נקודות, מלבן)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "still:phone/05-play-early.jpg — השרטוט קריא כקווים, אבל אין בו שום חפץ מזוהה; עמודי התצוגה והממונים לא צולמו" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "code:src/game/ulam/sefer/art.js drawMannequin/drawWork — ציור דו-ממדי (המחשה); אין דמויות תלת-ממד באולם (shared.md §8)" },
+        { "test_he": "המציג התלת-ממדי שהאיפיון הבטיח בעמוד התצוגה", "result": "fail", "evidence": "code:src/game/ulam/sefer/index.js:37-42 try3d מחזיר null בבנייה הזו; view-display.js:72-78 — 'סיבוב' של 8 ציורים דו-ממדיים; docs/specs/mischakei-beinayim-gal-4-he.md §11.4.4" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/ulam/sefer/index.js:47-52 — 'רמות' 1-4 הן פשוט ארבעת העמודים, באותו קושי; שלושה משחקונים שונים (מפה/תצוגה/ממונים) אבל אין עלייה בתוך אף אחד" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:124-126 — בהצבה עיגול שגוי נכבה, באתגר שלושה נשארים וכל טעות נספרת; view-display.js:81 ניצוץ עזרה רק בהצבה אחרי 2 החטאות" },
+        { "test_he": "חזרה על האתגר קשה מהקודמת (כלל 29)", "result": "fail", "evidence": "code:src/game/ulam/sefer/pages.js:120-132 challengePlan — אותו סדר קבוע בכל ריצה (cards.js:370), רק צורת השאלה והמסיחים מתחלפים" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/ulam/sefer/pages.js:160 — אתגר תמיד מסתיים, אין כישלון" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/ulam/sefer/ui.js:19 — כל כפתור מנגן 'ui'; סיבוב בתצוגה 'swoosh' view-display.js:97" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:118 'chime' + ui.js:68 'starPop' בהצמדה" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/ulam/sefer/view.js:272 'perfect' בסוף אתגר מושלם" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/ulam/sefer/view-map.js:124, view-display.js:117, view-officials.js:50 sfx('no') — השם לא קיים ב-audio.js:50-62 ולא נתפס בכינויים ulam/base.js:82 → שקט" },
+        { "test_he": "צליל לסיום", "result": "fail", "evidence": "code:src/game/ulam/sefer/view.js:268-276 — סיום טוב/רגיל בלי צליל; גם sfx('start') (view.js:262) לא קיים ושקט (רק ה-'ui' של הכפתור)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code: chime ואחריו starPop ב-380ms (ui.js:77) — סביר, דורש האזנה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69,96 muted; ulam/base.js:84-89 עובר דרך ערכת הצלילים של המשחק" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/ulam/sefer/cards.js:52-146 — כל קלף מהישג בבנייה או במשחק אולם; ulam/index.js:229 קלף חדש מופיע בסיכום של משחק אחר; נקודה אדומה ulam/index.js:288. הספר הוא מטא-סיבה לחזור למשחקים האחרים" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת", "result": "pass", "evidence": "code:src/game/ulam/sefer/model.js:96-101 gold לעמוד נשמר; view.js:56 תאורת זהב; עובדה שנייה view.js:117" },
+        { "test_he": "אתגר העמוד עצמו שווה חזרה", "result": "fail", "evidence": "code:src/game/ulam/sefer/cards.js:370-375 — 9 תשובות באותו סדר קבוע; אחרי מושלם אחד אין שום דבר חדש בעמוד מלבד כתרים של האולם (ulam/index.js:224) על שינון" },
+        { "test_he": "כמות תוכן לתחושת אוסף", "result": "fail", "evidence": "still:pc/09-play-mid.jpg — 4 עמודים חיים, 35 קלפים; שני שלישים מהספר 'בבנייה הבאה'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעמודי המפה הרמז מפנה למקומות שאין עליהם שם, וההצבה הראשונה היא ניחוש",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/art.js:138-142 (תוויות רק למקומות שהוצבו)" },
+        { "type": "code", "ref": "src/game/ulam/sefer/view-map.js:124-126 (טעות בהצבה מכבה עיגול, בלי מחיר)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (שרטוט בלי אף שם)" }
+      ],
+      "child_impact_he": "ילד קורא 'בין האולם ולמזבח' ורואה מלבנים בלי שמות. הוא מקיש באקראי עד שפוגע. אין רגע של 'הבנתי איפה זה', רק ניפוי של 3 עיגולים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להציג תמיד שמות לעוגנים (ההיכל, המזבח, עזרת הנשים, שער ניקנור) ולהסתיר רק את המקום של הקלף; בהצבה הראשונה להאיר בעדינות את העוגן שהרמז מזכיר.",
+      "retest_he": "שחקן שלא ראה את המפה מציב את 3 הקלפים הראשונים עם לכל היותר טעות אחת בממוצע (בדיקה חיה).",
+      "needs_live": true
+    },
+    {
+      "title_he": "שחקן חדש פותח ספר ריק: 0/35 ואין שום פעולה אפשרית",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg (0 / 35 · 0%)" },
+        { "type": "measure", "ref": "profiles.pc.play.sefer = {screen:'page', page:1, q:null}; events=[]" }
+      ],
+      "child_impact_he": "הילד נכנס, רואה שרטוט אפור וטקסט 'לך להשיג קלפים במקום אחר', ויוצא. אין הצבה ראשונה מתנה, אין הדגמה של המשחקון. גם הקלף היחיד שמחכה (עמוד 2, נקודה אדומה) לא נמצא בעמוד שהספר פותח.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "קלף פתיחה אחד או שניים מתנה בכניסה הראשונה, והספר נפתח ישר בעמוד שיש בו קלף מחכה.",
+      "retest_he": "פרופיל נקי: תוך 10 שניות מהכניסה הילד מציב קלף ראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות שקטה: הצליל 'no' לא קיים בערכה, ובמחשב אין גם רטט",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/view-map.js:124; view-display.js:117; view-officials.js:50" },
+        { "type": "code", "ref": "src/game/audio.js:50-62 (אין 'no'); src/game/ulam/base.js:82-87 (שם לא מוכר בלי כינוי = שקט)" }
+      ],
+      "child_impact_he": "באתגר העמוד, שבו כל טעות נספרת, הילד לא שומע שטעה. במחשב רואה רק רעד קטן ומספר שמתחלף. גם 'התחל' (sfx('start')) וסיום טוב/רגיל שקטים.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "להוסיף לכינויים 'no|wrong|bad' → צליל טעות רך (soft / m3bad), ו-'start' → m3start; להוסיף צליל לסיום טוב/רגיל. לשקול אזהרה בפיתוח כששם צליל לא נמצא.",
+      "retest_he": "קריאת קוד: כל שם sfx בתיקיית sefer נמצא ב-SOUNDS או בכינוי; בדיקה חיה של טעות באתגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דופמין לצעד: בלי רצף, בלי מספר שעף ובלי 'מושלם!' (כללים 51, 64)",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/index.js:68 (score=0)" },
+        { "type": "code", "ref": "src/game/ulam/sefer/ui.js:63-77 (אותו '✓ שם' לכל צעד)" }
+      ],
+      "child_impact_he": "תשע תשובות נכונות ברצף באתגר נראות בדיוק כמו תשובה אחת. אין תחושה של 'אני על רצף' שמעלה את המתח לקראת המושלם.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/ulam/base.js (משחקי האולם לא משתמשים ב-juice.js / director quick)",
+      "fix_he": "באתגר העמוד: מונה רצף ליד 'טעויות', 'מושלם!' שקופץ מהמקום בכל צעד נכון כשעוד אין טעות, וצליל chime עולה לפי הרצף (combo).",
+      "retest_he": "צילום רצף פריימים של 3 תשובות נכונות: המונה עולה והמילה מופיעה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האמנות כולה דו-ממדית ופשוטה; המציג התלת-ממדי שהובטח לא קיים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg; phone/05-play-early.jpg (מלבנים על נייר משבצות)" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg (סמלים פשוטים, 8 אריחי ▢)" },
+        { "type": "code", "ref": "src/game/ulam/sefer/index.js:37-42 try3d=null; view-display.js:72-78 סיבוב של 8 ציורים" }
+      ],
+      "child_impact_he": "הספר נראה כמו טופס ולא כמו אלבום אספנות. 'מוזיאון' בגדי הכהן הוא ציור שטוח שמתחלף ב-8 קפיצות ולא סיבוב. אין רגע 'וואו' של קלף נדיר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/ulam/sefer/art.js (וכל art.js של האולם, shared.md §8)",
+      "fix_he": "לחבר את המציג התלת-ממדי של בית המדרש לעמוד התצוגה; לקלפים איור אמיתי (תמונת רינדור מהעולם של המקום/הכלי) במקום סמל; במפה רקע של רינדור מלמעלה של העזרה מהעולם במקום משבצות.",
+      "retest_he": "צילום עמוד 3 עם קלף מחכה: בגד בתלת-ממד שמסתובב ברצף; צילום מפה: מקומות מזוהים בלי לקרוא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני שלישים מהספר הם אריחים ריקים 'בבנייה הבאה'",
+      "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-play-mid.jpg" }, { "type": "code", "ref": "src/game/ulam/sefer/cards.js:22-35" } ],
+      "child_impact_he": "הילד רואה 8 עמודים נעולים שאי אפשר לעשות בהם כלום; זה מרגיש כמו מוצר לא גמור, לא כמו יעד אספנות.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להראות רק את העמודים החיים ועמוד אחד 'בקרוב', או למלא את העמודים הבאים לפני מסירה מסחרית.",
+      "retest_he": "צילום תוכן העניינים: אין יותר מאריח 'בקרוב' אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האתגר חוזר באותו סדר קבוע ולא נעשה קשה יותר",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/sefer/cards.js:370-375 CHALLENGE_ORDER" }, { "type": "code", "ref": "src/game/ulam/sefer/pages.js:120-132" } ],
+      "child_impact_he": "בריצה השנייה הילד זוכר את הסדר ועונה מהזיכרון של הסדר ולא מהידע. ארבע 'הרמות' הן ארבעה עמודים באותו קושי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בכל ריצה של אתגר להוסיף כלל: ריצה 2 בלי תוויות העוגנים או עם המפה מסובבת תמיד, ריצה 3 עם 4 עיגולים או מסיחים מאותה קבוצה; או להוסיף עמוד 'מעורב' שמערבב קלפים מכל העמודים.",
+      "retest_he": "קוד: challengePlan(page, run) נבדל בכלל ולא רק בצורה בין run=0, 1, 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'שוב' בסוף האתגר: רק 'סיום' שיוצא מהספר",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/sefer/view.js:276" } ],
+      "child_impact_he": "ילד שקיבל 'טוב' ורוצה מיד מושלם צריך לצאת לאולם ולחזור פנימה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "כפתור 'שוב' ליד 'סיום' בחלון התוצאה.",
+      "retest_he": "מסך סוף אתגר: שני כפתורים, 'שוב' מתחיל ריצה חדשה בלחיצה אחת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון האלבום מחובר נכון לכל המשחק: כל קלף מהישג בבנייה או באולם, עם עובדה ומקור, והקלף החדש מופיע בסיכום של המשחק האחר (ulam/index.js:229). התגמול על הצבה נכונה (קלף שעף, טבעת זהב, צליל) מושקע.",
+    "worst": "המכניקה עצמה חלשה: בהצבה בוחרים 1 מ-3 עיגולים על שרטוט בלי שמות, טעות לא עולה כלום, ובאתגר עונים באותו סדר קבוע. טעות שקטה. שחקן חדש פוגש ספר ריק.",
+    "prototype": "מפה של מלבנים על נייר משבצות, סמלי עמודים פשוטים, 8 אריחים 'בבנייה הבאה', ובובה דו-ממדית במקום המציג התלת-ממדי שהאיפיון הבטיח.",
+    "needs_live": [
+      "האם ילד מבין את רמזי המקור על המפה בלי שמות",
+      "האם ילד ירצה לשחק את אתגר העמוד יותר מפעם אחת",
+      "תחושת הסיבוב של 8 הציורים בעמוד התצוגה",
+      "עוצמת chime+starPop והאם הם נערמים",
+      "משך הזכוכית המגדלת (כ-1.5 שניות) בעמוד התצוגה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "ספר המקדש הוא מטא-משחק אספנות טוב ברעיון, אבל המשחקונים שבתוכו הם חידון 1 מ-3 עם ניחוש חינם, אתגר בסדר קבוע ובלי עלייה בקושי. המראה דו-ממדי ופשוט ושני שלישים מהספר ריקים. טעות שקטה בגלל שם צליל שלא קיים, ואין רצף או 'מושלם!' לצעד. לא מאושר."
+}

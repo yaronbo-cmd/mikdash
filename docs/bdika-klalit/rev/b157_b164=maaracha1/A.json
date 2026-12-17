@@ -1,0 +1,271 @@
+{
+  "row": "b157:b164=maaracha1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h157/act-maaracha.js:81 (ערימת הגזרים היא כמוסות דו-ממדיות בצד המסך, לא עצים בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:49 (רדיוס 34 בערימה: עובר) ; code:src/game/h157/act-maaracha.js:51 (רדיוס 30 לגזר שהונח, אבל המרווח בין גזרים בטלפון כ-29px: האזורים חופפים) ; still:phone/05-play-early.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:54,83 (הגזר מצויר 72px מעל האצבע; אבל ככמוסה שטוחה ואופקית)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h157/act-maaracha.js:47-49 (אצבע שנייה על הערימה מחליפה את הגזר המוחזק; לא נבדק במכשיר)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | code:src/game/h139/act3d.js:116,157" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הערימה בימין, המיטה במרכז)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הכוהן מוסתר מאחורי פס 'עד כאן בנוי המשחק' ושורת הרמז; במחשב הוא נראה: still:pc/08-play-mid.jpg)" },
+        { "test_he": "דיוק מגע אפשרי בטלפון", "result": "fail", "evidence": "still:phone/05-play-early.jpg (המיטה כ-139px מתוך 800) | code:src/game/h157/m-maaracha.js:21 (חלון 'נכון' 0.35–0.9 עובי ≈ 10px במסך)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:44 (14 מילים בשני משפטים, עם 'ימין:')" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js (אין קריאה ל-A.hand; לעומת act-deshen.js:111, act-olah.js:139)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:83 (הגזר הנגרר אופקי, והמקומות של השכבה התחתונה אנכיים במסך) ; still:phone/05-play-early.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:92 (מונה 'שכבה תחתונה: עוד 5' עוזר) ; code:src/game/h157/act-maaracha.js:59 (השכבה נבחרת לפי מקום השחרור, בלי הסבר מה זה 'גשר')" },
+        { "test_he": "10 השניות הראשונות: מבינים לאן ללכת", "result": "fail", "evidence": "still:phone/01-open.jpg (מבט חשוך מלמעלה, בלי מזבח) | measure:profiles.phone.ready.signal=timeout" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:44,104 (הרמז נשאר כל המשחקון עד ההצתה)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:86-90 (רק נקודות 3px לשנייה; אין מילה 'צפוף'/'רחב') ; code:src/game/h157/m-maaracha.js:81 (שחרור מחוץ למיטה נצמד לקצה ונספר +10) ; still:phone/07-end-budget.jpg" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:51 (הקשה על גזר מרימה אותו; לא מוסבר לילד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h157/m-maaracha.js:56-61 (best counts, אין טיימר)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:70,78 + code:src/game/h139/act3d.js:107-116 (במחשב ברמות 2–3 אי אפשר לסובב עם עכבר יחיד: כל גזר גולש)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (הרמז מתכווץ לרוחב 520, נראה כ-11–12px) ; code:src/game/h157/act-maaracha.js:82,92 (13px, 15px) ; measure:profiles.phone.hud.smallEssentialText (10.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:19,81 (סוג העץ = צבע בלבד; תאנה אפורה #9A9690 מול זית #B8BEC4) ; code:src/game/h157/act-maaracha.js:89 (איכות המרווח = צבע ותנועה של נקודות)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:44 ('גוררים גזר' — לילד 'גזר' הוא ירק; 'גשרים' בלי הסבר)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:44 (רמה 2: 'עצים כשרים' בלי להראות אילו; רמה 3: 'רוח מערבית', 'צד המערב')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ומסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:63-66" },
+        { "test_he": "המסך מרגיש משחק גמור", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא… (בבנייה)' באמצע המסך בזמן המשחק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב, ברמות 2 ו-3, אי אפשר להניח אף גזר",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-maaracha.js:70 (בהרמה הסיבוב 0.6)" },
+        { "type": "code", "ref": "src/game/h157/m-maaracha.js:78 (מעל 0.35 הגזר גולש)" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:47 (סיבוב רק באצבע שנייה בזמן שהגזר מוחזק)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-116 (עכבר = אצבע אחת; אין מקש או גלגלת לסיבוב)" }
+      ],
+      "child_impact_he": "ילד במחשב גורר גזר, משחרר, ושומע 'הגזר גלש'. כל פעם. אין דרך לסיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "בעכבר: גלגלת או מקש Q/E או כפתור ימני מסובבים את הגזר המוחזק; או שהגזר נלקח ישר בכיוון השכבה.",
+      "retest_he": "במחשב, #b164=maaracha2: להניח 8 גזרים בעכבר בלבד ולסיים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין יד-רמז, וההוראה ארוכה (14 מילים) ומתחילה ב'ימין:'",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:44" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:111 (במשחקון השכן יש A.hand)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא שני משפטים. אין יד שמראה 'קח מכאן, שים שם'. הוא מקיש על הכמוסות ולא יודע שצריך לגרור.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד שגוררת גזר מהערימה אל הקו הזהב הראשון ונעלמת אחרי הגזר הראשון. שורה: 'גררו גזע אל הקו'.",
+      "retest_he": "ילד חדש: הגזר הראשון במקום עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לא מסבירים למה הגזר קיבל 10 ולא 40: אין 'צפוף' או 'רחב'",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:86-90 (נקודות ברדיוס 3px ל-1.2 שניות)" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:73 (רק עוצמת הגחלת משתנה)" },
+        { "type": "code", "ref": "docs/specs/maaracha-he.md:113-117 (האיפיון ביקש מד אדום/ירוק ו'סכנת חנק אש')" }
+      ],
+      "child_impact_he": "הילד רואה +10 במקום 'מדויק!' ולא יודע מה לא בסדר ולאן להזיז.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "מעל כל מרווח: סימן אדום 'צפוף' או כחול 'רחב' שנשאר עד התיקון, וחץ לכיוון ההזזה.",
+      "retest_he": "להניח גזר צמוד לשכן: רואים 'צפוף' על המרווח ונשאר עד שמזיזים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור מחוץ למיטה נראה כמו הצלחה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-maaracha.js:81 (המיקום נצמד לקצה המיטה)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg (גזר שהונח בקצה, מחוץ לקווי הזהב, +10)" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:72 (חבטה וניצוצות בכל הנחה)" }
+      ],
+      "child_impact_he": "ילד זורק גזר לכל מקום, שומע חבטה, רואה ניצוצות ו+10. הוא חושב שהצליח.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שחרור רחוק מקווי הזהב: הגזר חוזר לערימה עם 'לא על המיטה'. ברמה 1: הצמדה לקו הזהב הקרוב.",
+      "retest_he": "לשחרר גזר בפינת המסך: הוא חוזר לערימה בלי נקודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון המיטה קטנה מדי לדיוק שהמשחק דורש",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (המיטה כ-139px מתוך 800)" },
+        { "type": "code", "ref": "src/game/h157/m-maaracha.js:21 (חלון 'נכון' 0.55 עובי ≈ 10px בטלפון)" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:85 (הגזר 72px מעל האצבע)" }
+      ],
+      "child_impact_he": "האצבע של ילד רחבה מ-10 פיקסלים. גם כשהוא מכוון לקו הזהב הוא מקבל 10 במקום 40, ולא מבין למה.",
+      "systemic": true, "layer": "camera", "shared_code": null,
+      "fix_he": "מצלמה קרובה יותר בטלפון (המיטה 40% מהרוחב), והצמדה לקו הזהב ברמה 1.",
+      "retest_he": "בטלפון 800×360: להניח 5 גזרים על קווי הזהב באגודל ולקבל 'מדויק!' ב-4 מהם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הערימה כמוסות שטוחות, והגזר הנגרר שוכב בכיוון הלא נכון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:81,83 (מלבנים מעוגלים על הקנבס)" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:59 (השכבה נבחרת לפי מקום השחרור)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (קווי השכבה התחתונה אנכיים, הכמוסה הנגררת אופקית)" }
+      ],
+      "child_impact_he": "הילד מנסה להניח את הגזר האופקי על הקווים האופקיים (הגשרים) והוא נופל לשכבה אחרת או מתגלגל.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:123",
+      "fix_he": "ערימת גזעים בעולם ליד המזבח; הגזר הנגרר הוא הגזע עצמו בעולם, מכוון כמו השכבה הבאה.",
+      "retest_he": "צילום טלפון באמצע גרירה: הגזע מקביל לקו הזהב שמתחתיו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמה של גזר שהונח: לא מוסברת, חופפת לשכנים, ולפעמים נדחית בשקט",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:51 (רדיוס 30, ראשון שנמצא נלקח)" },
+        { "type": "code", "ref": "src/game/h157/m-maaracha.js:93-96 (lift מחזיר null בלי הודעה)" }
+      ],
+      "child_impact_he": "ילד שרוצה לתקן מרווח לא יודע שאפשר להרים; אם מנסה, לפעמים עולה הגזר השכן, ולפעמים לא קורה כלום.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בחירת הגזר הקרוב ביותר, הדגשה שלו במגע, ומשפט 'אי אפשר: גשר נשען עליו' כשנדחה.",
+      "retest_he": "בטלפון: להקיש על גזר באמצע שכבה מלאה ולוודא שעולה דווקא הוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'גזר', 'גשרים', 'כשרים' בלי המחשה; העצים נבדלים רק בגוון",
+      "dim": 15, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:44" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:19,81 (תאנה #9A9690 מול זית #B8BEC4)" },
+        { "type": "measure", "ref": "levels[0].skipped='row time budget' (רמה 2 לא צולמה)" }
+      ],
+      "child_impact_he": "ילד קורא 'גוררים גזר' וחושב על ירק. ברמה 2 הוא לומד מה פסול רק אחרי שהניח אותו ונענש בכוכבים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'גזע' או 'בול עץ' בהוראה; תמונה קטנה ושם לכל עץ בערימה; זית וגפן נראים עקומים בעולם לפני ההנחה.",
+      "retest_he": "צילום רמה 2: כל עץ בערימה עם צורה ושם, וזית מזוהה בלי צבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מתכווצת ל-11–12px, והמונה 15px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (רמז ארוך מוקטן לרוחב 520px)" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:82,92" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (כפתורי HUD 10.5px)" }
+      ],
+      "child_impact_he": "בטלפון ההוראה קטנה וצפופה; ילד מדלג עליה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "הוראה קצרה שלא צריכה להתכווץ, 16px לפחות; מונה 16px.",
+      "retest_he": "מדידת גופן הרמז בטלפון 800×360: 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הכוהן מוסתר מאחורי פסי ה-HUD; במחשב הוא נראה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:35" }
+      ],
+      "child_impact_he": "בטלפון אין מי שעובד; רואים רק רגליים מתחת לפס.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "מיקום הכוהן לפי יחס המסך, או להוריד את הפסים העליונים בזמן משחקון.",
+      "retest_he": "צילום טלפון באמצע משחק: הכוהן שלם ולא מתחת לשום פס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'עד כאן בנוי המשחק… (בבנייה)' במרכז המסך בזמן המשחק",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-pill attn jobs].box=[231,58,338,38]" }
+      ],
+      "child_impact_he": "הילד מקבל הודעה שהמשחק לא גמור, בדיוק כשהוא באמצע עבודה.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להסתיר את הפס בזמן משחקון, ולא להציג הודעת 'בבנייה' לשחקן.",
+      "retest_he": "צילום משחקון: אין פס 'בבנייה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: מבט חשוך מלמעלה בלי מזבח, ו'המערכה במזרח'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk" }
+      ],
+      "child_impact_he": "ילד רואה כוהן בטבעת על רצפה כהה. לא רואים מזבח ולא יודעים איפה מזרח. המשחקון לא התחיל לבד גם אחרי 90 שניות.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "פתיחה עם מבט על המזבח והמערכה, וחץ או יד שמובילים לשם; 'מזרח' מוחלף בסימן בעולם.",
+      "retest_he": "ילד חדש מגיע למערכה ומתחיל עד 20 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3: 'סגרו את המרווח' הופך את הכלל של רמות 1–2 בלי הדגמה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:44,91 (עלה שעף ותווית 13px)" },
+        { "type": "code", "ref": "src/game/h157/m-maaracha.js:58-60 (רק המרווח המערבי צריך להיות צפוף)" }
+      ],
+      "child_impact_he": "ילד שלמד 'לא צפוף' מקבל 'סגרו מרווח' ולא יודע איזה צד הוא מערב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "חץ רוח בעולם מכיוון מערב, המרווח המערבי מסומן, והדגמה של רגע הרוח שמכבה.",
+      "retest_he": "צילום רמה 3: רואים מאיפה הרוח ואיזה מרווח לסגור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ביטול מגע של המערכת מניח את הגזר במקום האצבע",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "type": "code", "ref": "src/game/h157/act-maaracha.js:55-61" }
+      ],
+      "child_impact_he": "התראה או מחוות מערכת באמצע גרירה מפילות גזר למקום לא רצוי.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "בביטול: הגזר חוזר לערימה.",
+      "retest_he": "ביטול באמצע גרירת גזר: הערימה לא השתנתה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המונה 'שכבה תחתונה: עוד N' ותבנית הזהב ברמה 1 נותנים מטרה ברורה; אין טיימר ואין ניקוד שלילי.",
+    "worst": "במחשב ברמות 2–3 אי אפשר להניח גזר בכלל; ובטלפון אין יד-רמז, ההוראה ארוכה, והילד לא יודע למה קיבל 10 ולא 40.",
+    "prototype": "ערימת גזרים של כמוסות שטוחות בצד המסך, גזר נגרר שטוח, ופס 'עד כאן בנוי המשחק' באמצע המשחק.",
+    "needs_live": ["האם ילד מצליח לכוון חלון של כ-10px באגודל בטלפון", "שתי אצבעות בבת אחת ברמה 2 (החזקה + סיבוב)", "הסיבוב בעכבר ברמות 2–3", "האם ילד מגלה שאפשר להרים גזר", "הגעה למערכה מהפתיחה", "ההצתה והסיום (לא צולמו)"]
+  },
+  "sources_flags": [
+    { "claim_he": "שתי שכבות עם 'גשרים' לרוחב, ורוח מערבית שמחייבת לסגור מרווח, מוצגות כסדר המערכה בלי סימון 'המחשה'", "rule_or_source": "כלל 37: 'כל טענה עם מקור… מה שאין לו מקור מסומן המחשה'; תמיד ב, ד מתאר 'רווח היה בין הגזרין' בלבד", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנה עם רעיון טוב (אוויר בין הגזרים), אבל במחשב ברמות 2–3 אי אפשר להניח גזר בכלל. בטלפון אין הדגמה, ההוראה ארוכה וקטנה, הדיוק הנדרש כ-10 פיקסלים, והטעות לא מוסברת. לא מאושר."
+}

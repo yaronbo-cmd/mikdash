@@ -1,0 +1,214 @@
+{
+  "row": "s2:geshem", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:73 (בשלב המנוף חצי שמאל = ידית, חצי ימין = חבל, בלי בדיקת כפתור: קליק ימני מושך את החבל) | code:src/game/h146/act-events.js:138 (בשלב החיפוש כל קליק בכל מקום נתפס כ'find')" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=4.12, look.u 0→0.6, stateKept=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0, lookAroundWorks=false; code:src/game/h139/act3d.js:107-112 (הקנבס תופס כל כפתור); התפריט של הדפדפן כן חסום: act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg (מחווני אגודל בפינות) | code:src/game/h146/act-menof.js:102-131; עכבר אחד לא יכול להחזיק ידית וחבל יחד | measure:profiles.pc.dom.controls[*].flags=covered (תפריט וכל ה-HUD מכוסים בקנבס)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:105,156,173 (fit על resize) | measure:profiles.phone640 ready" }
+      ] },
+    "6": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב (גלגלת)", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true, cameraReturned=true, stateLost=false" },
+        { "test_he": "זום החוצה בצביטה בטלפון", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, zoomOutWorks=false, canvasOverlay=['h109-ui h139-act']" },
+        { "test_he": "אחרי זום המטרה בפריים, בלי חיתוך גאומטריה", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (האבן נראית בראש הקטע; אבל קורה כהה חוצה את החזית, ראו ממצא)" },
+        { "test_he": "החפץ הפעיל לפחות 30% מהרוחב והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-play-early.jpg (האבן כ-490 מתוך 1600 = 31%) | code:src/game/h139/act3d.js:163 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h146/act-events.js:110 (שוט קבוע), act-menof.js:53 (שוט אחד בתחילת המנוף)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הנהג לא שיחק: 'no player for layla'), אין צילום סוף" }
+      ] },
+    "10": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: שלב המנוף לא שוחק בצילום; המודל במנוף משותף (m-menof.js)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/08-play-early.jpg, still:phone/04-drag-right-half.jpg (האבנים יושבות על הנדבך)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: מטוטלת במודל המנוף; דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h146/act-events.js:148 (עיגול כהה מסמן את הנקודה המדויקת) + :96 (פגיעה בטווח 0.08) + :121 (המקום קבוע 0.72/0.28); still:pc/08-play-early.jpg; measure:profiles.phone.controls.probes[pinch-back].change.turnDeg=35.9 + still:phone/04-drag-right-half.jpg (צביטה סתמית סיימה את שלב החיפוש); code:act-events.js:118 (מסלול 'יבש': 3 כוכבים ובונוס בלי שום קלט)" }
+      ] },
+    "12": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (קטע החומה בתוך העזרה, ההר והעיר סביב)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h146/site2.js:120 (dev ו-wet נשמרים); אין צילום אחרי סוף, כי המשחקון לא הסתיים" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:134 (K.dispose מסיר את המנוף), :30 (ציוד Meshy בקבוצת המשחקון), src/game/h139/act3d.js:183 (הקבוצה כולה מוסרת). אין צילום סוף שמאשר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=true, restartedClean=true (המשחקון מתחיל מחדש מהלילה)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h146/act-events.js:130 X.bonus(20,'h146-fix') בלי once, מול הכותרת act-events.js:11 'A fix 20 (once)'; src/game/index.js:469-470; site2.js:137,162 (האירוע יכול לחזור); director.js:1026 (בונוס עבודה 200 גם במסלול 'יבש')" }
+      ] },
+    "16": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0; exploit.anyGain=false" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.nextTapTaken=true, pointersStillDown=0" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, restartedClean=true" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "fail", "evidence": "measure:edge.reentry.rewardAgain='no score from the replay' (אבל ההשמעה לא הגיעה לסוף); code:src/game/h146/act-events.js:118,130 (בונוסים בלי once בכל הופעה של האירוע)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "שלב 'מצאו את המישק הפתוח' נפתר בלי מיומנות: הנקודה מסומנת מראש",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:148" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:96" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:121" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" }
+      ],
+      "child_impact_he": "על הפס הכחול יש עיגול כהה בדיוק במקום הפתוח. ילד לוחץ עליו או מעביר אצבע לאורך כל הפס ומצליח תמיד. אין מה 'לקרוא' בקיר, והמקום תמיד באותה נקודה (72% או 28%).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להסתיר את הנקודה; לגזור את המקום מהסטייה האמיתית של האבן (צד ועומק); להראות את הפער רק דרך העולם (טפטוף, כתם רטוב רחב יותר) ולתת לחיצה שגויה תגובה בעולם.",
+      "retest_he": "צילום שלב החיפוש בלי סימון; קליק על נקודה שגויה לא מצליח; שתי אבנים שונות נותנות מקום שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מרחיקה את המצלמה, ובמקום זה פותרת את שלב החיפוש",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].change.zoomOut=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-back].change.turnDeg=35.9 (מעבר לשוט המנוף)" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:138" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות את העולם בשתי אצבעות לא מקבל זום, ובטעות 'מוצא' את המישק ועובר לשלב המנוף בלי שהבין למה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:154 (קנבס h109-ui) + src/game/h109/director.js:413",
+      "fix_he": "בשכבת act3d: שתי אצבעות לא נתפסות כמשחק, הן עוברות לצביטה של הבמאי; כאן claim לא מחזיר 'find' לאצבע שנייה.",
+      "retest_he": "צביטה בשלב החיפוש: המצלמה מתרחקת, השלב לא מתקדם, חזרה לעבודה שומרת מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב כפתור ימני לא מסתכל סביב: המשחקון בולע אותו",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.moved=0; lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:138" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר בכפתור ימני כדי להסתכל, ושום דבר לא זז. בשלב המנוף אותה גרירה מזיזה את החבל או את הידית.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-dn של act3d: e.button===2 לא נתפס, עובר למבט של הבמאי (lookCandidate).",
+      "retest_he": "גרירה ימנית בכל שלב: המצלמה מסתובבת וחוזרת, מצב המשחקון לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב המנוף בעכבר: מסך מחולק לחצאים, קליק ימני מושך חבל, ואי אפשר ידית וחבל יחד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:73" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:102-131" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" }
+      ],
+      "child_impact_he": "בן 13 עם עכבר צריך לגרור מחוון בפינה, לעזוב, ולגרור מחוון בפינה השנייה. זה מרגיש כמו אפליקציית טלפון מוגדלת, ולייצב תנודה בזמן הורדה כמעט לא אפשרי ביד אחת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h146/act-menof.js:22 (craneKit, משותף לכל מנופי שלב 2)",
+      "fix_he": "מצב עכבר: גלגלת או W/S לחבל, תנועת עכבר אופקית לידית, כפתור שמאלי לפעימה; לבדוק e.button.",
+      "retest_he": "הורדת אבן שלמה בעכבר ובמקלדת בלבד, בלי לגעת בפינות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מקש מקלדת במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false" }
+      ],
+      "child_impact_he": "חצים, WASD ורווח לא עושים כלום, גם לא ביציאה או בזום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153-158 (רק pointer)",
+      "fix_he": "מפת מקשים משותפת ב-act3d (חצים לידית, למעלה/למטה לחבל, רווח לפעולה, Esc למבט רחב).",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לפחות לחצים ולרווח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל ה-HUD (כולל 'תפריט') מכוסה בקנבס המשחקון: לחיצות הולכות לאיבוד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[gm-rb 'תפריט'].flags=['covered'], coveredBy='canvas.h109-ui.h139-act' (וכך כל 15 הכפתורים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (z-index:55, inset:0, pointer-events:auto)" }
+      ],
+      "child_impact_he": "ילד לוחץ על 'תפריט' או על 'ספר מידות' באמצע ולא קורה כלום. הדרך היחידה החוצה היא הגלגלת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להעלות את פס ה-HUD מעל הקנבס או לתת לקנבס pointer-events רק באזור המשחק.",
+      "retest_he": "flags 'covered' נעלמים; קליק על 'תפריט' באמצע משחקון פותח אותו והמצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בונוסים בלי 'פעם אחת': תיקון 20 בכל הופעה, ומסלול 'יבש' נותן 3 כוכבים + 240 בלי קלט",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:130 (X.bonus(20,'h146-fix') בלי once) מול :11 'A fix 20 (once)'" },
+        { "type": "code", "ref": "src/game/index.js:469-470 (once רק אם מועבר)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:118 (due.dry: בונוס 40 ו-finish 3 כוכבים אחרי 1.6 שניות)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1026 (+200 ל-3 כוכבים)" },
+        { "type": "code", "ref": "src/game/h146/site2.js:137,162 (האירוע חוזר כל שליש ביקור או אחרי 4)" }
+      ],
+      "child_impact_he": "ילד שהמנוף שלו יצא טוב מקבל שוב ושוב 'הלילה שופט' שבו הוא רק צופה בגשם ומקבל 240 נקודות ו-3 כוכבים. ילד שהתיקון שלו לא סגר את המישק מקבל את האירוע שוב ועוד 20 כל פעם.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להעביר once ל-'h146-fix' ול-'h146-dry' (מפתח לפי מקום ואבן); במסלול היבש לא לקרוא ל-finish עם כוכבים, או לא לבחור אירוע יבש פעמיים.",
+      "retest_he": "שלוש הופעות של האירוע באותה שמירה: הבונוס ניתן פעם אחת לכל אבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תיקון גרוע עדיין נחשב 'תיקון': המישק מסומן יבש והבונוס ניתן",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:129-133 (wet=false ו-+20 תמיד; dev חדש יכול להיות גרוע מ-2.6)" }
+      ],
+      "child_impact_he": "גם אם האבן הושבה עקום יותר מקודם, הילד שומע 'המישק סגור יותר. הקיר מתייבש' ומקבל נקודות. ההודעה לא אמיתית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בונוס ו-'סגור יותר' רק אם rec.dev קטן מהסטייה הקודמת; אחרת להראות שהמישק עדיין רטוב.",
+      "retest_he": "הושבה בסטייה 4 ס\"מ: אין בונוס תיקון, הפס הרטוב נשאר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרטון הלילה רץ בשעון קיר, לא מתבטל ביציאה, ולא ניתן לדילוג",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:112-117 (async עם setTimeout 3000/2800, בלי בדיקת A.finished)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:156 (dispose מחזיר שעה, אבל ה-async ממשיך ומפעיל setTime('dawn') אחריו)" },
+        { "type": "still", "ref": "phone/14-edge-reload.jpg" }
+      ],
+      "child_impact_he": "בכל כניסה ובכל רענון יש כ-6 שניות של גשם ושחר שאי אפשר לדלג עליהן. זום החוצה בזמן הלילה לא עוצר אותו, והילד מפספס את הרגע.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לרוץ בזמן המשחק (frame dt), לבדוק A.finished אחרי כל המתנה, לקצר בביקור חוזר ולאפשר דילוג בלחיצה.",
+      "retest_he": "יציאה באמצע הלילה: העולם לא נשאר בשחר; ביקור שני קצר יותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט המורחק קורה כהה חוצה את כל החזית, ואין כפתור 'חזרה לעבודה'",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].backWayShown=null; look.u=0.6" }
+      ],
+      "child_impact_he": "כשמגללים החוצה רואים קורה שחורה (כנראה זרוע מנוף) באלכסון על המסך, והדרך חזרה היא רק לגלגל חזרה. כתוב 'המשחק ממתין', אבל אין כפתור.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:354 (ovEnter רק אחרי u>1), figGate director.js:189",
+      "fix_he": "להפעיל את שער החפצים גם במבט חלקי; להציג 'מבט רגיל' כבר במבט חלקי.",
+      "retest_he": "גלגלת 5 צעדים: אין חפץ בחזית, יש כפתור חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 0.91 מיליון משולשים בטלפון, ו-45 תוכניות שיידר חדשות באמצע המשחק",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=911876, calls=102 (תקציב 500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load: triangles=1785966, calls=174; programs 238→284 בין ready ל-play-mid (טלפון 227→272)" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום, במיוחד ברגע המעבר מלילה ליום כשמתקמפלים שיידרים חדשים. זה סימן בלבד, לא הוכחה.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; לחמם שיידרים של לילה/גשם מראש; להוריד משולשים בעולם הרחוק.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד במעבר לילה→שחר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המצלמה במחשב: גלגלת מרחיקה ומחזירה בדיוק לאותה עמדה בלי לאבד מצב, והמשחקון יושב במקומו האמיתי בחומה (pc/03).",
+    "worst": "שלב החיפוש פתור מראש: עיגול כהה מסמן את המקום, וצביטה מקרית בטלפון מסיימת אותו. בנוסף בונוסים שחוזרים בלי 'פעם אחת', כולל 3 כוכבים בלי שום קלט במסלול היבש.",
+    "prototype": "פס רטוב שמצויר על קנבס במקום מישק אמיתי בגאומטריה; שלב המנוף בעכבר עם מחווני אגודל בפינות; אין מקלדת; HUD מכוסה.",
+    "needs_live": [
+      "שלב המנוף לא שוחק כלל (אין נהג לאירוע layla): צריך משחק מלא עד הסוף ולצלם את הסוף",
+      "האם המנוף והציוד יורדים בסוף ומה נשאר בחומה (כלל 69), בצילום",
+      "משקל ותנודה של האבן במנוף, בעכבר ובמגע",
+      "FPS בטלפון אמיתי, במיוחד במעבר לילה→שחר",
+      "האם ילד רוצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון עומד במקומו בחומה, והגלגלת במחשב עובדת היטב. אבל שלב החיפוש נפתר בלי מיומנות (הנקודה מסומנת, וצביטה מקרית פותרת אותו), הצביטה לא מרחיקה בטלפון, ובמחשב אין כפתור ימני, אין מקלדת וה-HUD מכוסה. הבונוסים חוזרים בכל הופעה של האירוע, ושלב המנוף והסוף לא נצפו כלל, כי הרובוט לא שיחק אותם."
+}

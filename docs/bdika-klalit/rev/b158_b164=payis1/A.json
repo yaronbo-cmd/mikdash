@@ -1,0 +1,263 @@
+{
+  "row": "b158:b164=payis1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בכהנים ובמעגל), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:40-49" },
+        { "test_he": "יעדי מגע 48px ומעלה ברמה 1 (8 כהנים)", "result": "pass", "evidence": "still:phone/05-play-early.jpg (רווח של כ-59px בין כהנים, רדיוס פגיעה 46px: code:src/game/h158/act-payis.js:108)" },
+        { "test_he": "יעדי מגע 48px ומעלה ברמה 3 (24 כהנים)", "result": "fail", "evidence": "guess: הערכה מהקוד (m-payis.js:13 LVN 24, act-payis.js:25 רדיוס ×1.25) – כ-29px בין כהנים; רמה 3 לא צולמה (levels: skipped row time budget)" },
+        { "test_he": "החפץ עוקב אחרי האצבע (ההחלקה מדליקה אצבעות ומספר רץ)", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:45,86-89" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h158/act-payis.js:45-48 (תנועה מעל 22px = החלקה ולא ניחוש); אבל הצביטה לזום חסומה על שכבת act3d: docs/bdika-klalit/shared.md §2" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:46-58 (הספירה רצה לבד, ההחלקה נשמרת כמצב)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה מכסה את הכהן העליון במעגל, 'הממונה אמר' יושב על השניים שלידו)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: המעגל במרכז המסך; נוחות אגודל דורשת בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.play.act.hint = 16 מילים ('ימין: החליקו לאורך המעגל מהכהן בלי המצנפת, וספרו אצבעות. אחר כך נגעו בכהן שעליו זה ייפול')" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:95 (היד נעלמת אחרי 7 שניות בכל מקרה, לא כשמתחילים נכון)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:149 + act-payis.js:95 (יד 👆 קופצת על הכהן הפותח = הקשה, אבל המכניקה היא החלקה סביב המעגל; הקשה על כהן = ניחוש סופי: act-payis.js:48); still:phone/05-play-early.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שלוש הודעות בבת אחת: פס הוראה, 'הממונה אמר: 16', 'הממונה: \"16!\"', ויד על כהן; לא ברור שקודם סופרים ורק אחר כך נוגעים)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:64,79-94 (אחרי ניחוש שגוי רואים את הספירה ואת הנבחר יוצא עם סימן, אבל הכהן שהילד בחר לא מסומן ואין הסבר איפה טעה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h158/m-payis.js:13,79-81 (ברמה 1 יש פיס אחד: ניחוש אחד ומשחקון נגמר, act-payis.js:74)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h158/m-payis.js:12 ('No timer'), אין טיימר בקוד המשחקון" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-payis.js:68 (שגוי = 10 נקודות)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:40-58 (הקשה על ריק לא עושה כלום; הספירה נגמרת לבד)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg" },
+        { "test_he": "אין טקסט שבור או מילה לא עברית", "result": "fail", "evidence": "still:phone/06-hit.jpg + still:pc/09-hit.jpg ('הממונה אמר: undefined'); code:src/game/h158/act-payis.js:81 + m-payis.js:47" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px ומעלה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (ההוראה הארוכה מתכווצת לכ-12px ברוחב 520); measure:profiles.phone.dom.controls (כפתורי gm-db בגופן 10.5px); measure:profiles.phone.hud.smallEssentialText ('עד כאן בנוי המשחק' 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט על הקנבס עם קו מתאר, קריא על הרצפה הבהירה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:88-89 (אצבע שנספרה מוזהבת וגם מקבלת מספר רץ)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/h158/act-payis.js:55,79 (פעימת טבעת 0.3 שנייה בכל אצבע אחרונה); דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:38,64,71" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('ממונה', 'מצנפת', 'פיס', 'חוזה!' בלי המחשה; המצנפת החסרה לא נראית בגודל הזה, רק התווית 'בלי מצנפת')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h158/act-payis.js (אין)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:64 ('נראה מה הספירה אומרת…' ולא עונש)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יד־הרמז מדגימה הקשה על הכהן הפותח, והקשה כזו היא הניחוש הסופי",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:95" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:48" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:13" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 עושה מה שהיד מראה: נוגע בכהן שמתחתיו היד. זה נספר כניחוש, הספירה רצה לבד, וברמה 1 המשחקון נגמר אחרי נגיעה אחת. הוא לא הבין מה קרה ולא ספר כלום.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד שמחליקה לאורך המעגל מהכהן הפותח (אנימציית גרירה), שנעלמת רק אחרי החלקה ראשונה. ניחוש רק אחרי החלקה, או אישור קצר לפני ניחוש ראשון.",
+      "retest_he": "ילד חדש, בלי הסבר: האם הנגיעה הראשונה שלו היא החלקה סביב המעגל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה היא 16 מילים ומתכווצת לכ-12px",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.act.hint (16 מילים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד לא קורא שורה ארוכה וקטנה. גם המילה 'ימין:' בהתחלה לא ברורה לו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "שורה אחת קצרה: 'ספרו סביב המעגל'. אחרי ההחלקה: 'נגעו במי שייפול'. בלי כיווץ גופן מתחת ל-16px.",
+      "retest_he": "מדידת גודל הגופן של פס ההוראה ב-800×360 וספירת מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך כותב 'הממונה אמר: undefined' בסוף הפיס",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "phone/07-burst-hit-1.jpg" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:81" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:47" }
+      ],
+      "child_impact_he": "ברגע ההצלחה מופיעה מילה באנגלית שבורה במקום המספר. נראה שבור.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לא לצייר את 'הממונה אמר' כשנגמרו הפיסות (D.Know() ריק).",
+      "retest_he": "צילום אחרי הפיס האחרון ברמות 1, 2 ו-3: אין 'undefined'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס ההוראה וכיתוב 'הממונה אמר' מכסים את הכהנים העליונים במעגל בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:81" }
+      ],
+      "child_impact_he": "הכהן העליון והאצבע שלו מתחת לפס הכהה. ילד שסופר אצבעות מפספס אחד וטועה. במחשב המעגל פנוי, בטלפון לא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להזיז את ההוראה מחוץ לאזור המעגל (A.hintY) או להקטין את המצלמה כך שהמעגל כולו מתחת ל-HUD.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: כל הכהנים והאצבעות גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: 24 כהנים צפופים מדי למגע בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-payis.js:13" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:25" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:108" },
+        { "type": "guess", "ref": "הערכה: כ-29px בין כהנים ב-800×360; רמה 3 לא צולמה" }
+      ],
+      "child_impact_he": "הילד חישב נכון אבל האצבע נוגעת בשכן, והניחוש נספר שגוי. זה מרגיש לא הוגן.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "ברמה 3 מצלמה קרובה יותר או הגדלה של הכהן הנבחר לפני אישור; יעד של 48px לפחות.",
+      "retest_he": "צילום רמה 3 בטלפון ומדידת המרחק בין כהנים על המסך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברגע הכישלון לא רואים במי הילד בחר, ואין ניסיון חוזר ברמה 1",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:64" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:74" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:79-81" }
+      ],
+      "child_impact_he": "הוא רואה כהן אחר יוצא, אבל לא את הבחירה שלו לידו ולא כמה טעה. ברמה 1 המשחקון נגמר מיד, בלי 'נסו שוב'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לסמן את הבחירה של הילד (טבעת כחולה) ליד הנבחר (זהב), ולהראות 'ספרת עד כאן'. ברמה 1 לתת לפחות שני פיסות או ניסיון חוזר.",
+      "retest_he": "ניחוש שגוי בכוונה: שני הכהנים מסומנים, ויש ניסיון נוסף בלי ניווט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: ממונה, מצנפת, פיס, חוזה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:38" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:90" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה מצנפת ולא רואה שחסרה לאחד. 'חוזה!' נקרא כמו 'חוזה' של חתימה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "חץ מהממונה אל הכהן הפותח עם המצנפת ביד הממונה בגודל גדול; 'ניחשת נכון!' במקום 'חוזה!'.",
+      "retest_he": "שאלה לילד אחרי 10 שניות: מאיפה מתחילים לספור?",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשה עם תזוזה קטנה נהיית החלקה ולא קורה כלום",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:45-48" }
+      ],
+      "child_impact_he": "אצבע של ילד זזה יותר מ-22px בהקשה, הניחוש לא נרשם ואין שום תגובה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "סף גבוה יותר להחלקה או תגובה גלויה כשהקשה הפכה להחלקה.",
+      "retest_he": "בדיקה חיה בטלפון: 10 הקשות על כהנים, כמה נרשמו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התווית 'בלי מצנפת' 12px ומוסתרת ביד־הרמז",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:90" }
+      ],
+      "child_impact_he": "דווקא הסימן החשוב (מאיפה מתחילים) קטן ומכוסה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "סימון בעולם (טבעת על הרצפה) ותווית 16px שלא מתחת ליד.",
+      "retest_he": "צילום טלפון בתחילת המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סמלי הכלים מטעים: כף ומטאטא",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:14" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "הילד רואה כפית ומטאטא ולא מבין שזו מחתה ומגרפה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ציור של המחתה והמגרפה, או שם הכלי במילים ליד הסמל.",
+      "retest_he": "צילום ברגע הבחירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון, אחרי מסך 'מושלם!' העולם נעלם ונשאר מסך כחול כהה ריק",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/10-burst-hit-4.jpg" },
+        { "type": "still", "ref": "phone/11-play-mid.jpg" },
+        { "type": "still", "ref": "phone/13-end-budget.jpg" },
+        { "type": "still", "ref": "pc/12-end-budget.jpg" }
+      ],
+      "child_impact_he": "אם זה אמיתי: בסוף ההצלחה המסך ריק, בלי הכהנים ובלי לשכת הגזית. במחשב העולם נשאר. ייתכן שזה ממצא של הרובוט (בלי כרטיס מסך).",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם חוזר, לבדוק את סיום act3d ואת המעבר לסיכום בנייד.",
+      "retest_he": "משחק מושלם ברמה 1 בטלפון אמיתי: העולם נראה אחרי המסך המלא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בתוך המשחקון אין צביטה לזום ואין מבט באגודל ימין, כי ההחלקה ימינה היא הספירה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:45" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes: pinch נבדק רק בהליכה (st.act=null), לא בתוך המשחקון" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט או להרים מבט ביד ימין סופר במקום זה, או שלא קורה כלום.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:483",
+      "fix_he": "צביטה בשתי אצבעות תמיד לזום; ההחלקה לספירה רק כשהיא מתחילה על המעגל.",
+      "retest_he": "צביטה בטלפון בתוך המשחקון, ואז חזרה לעבודה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: לנחש קודם ואז לראות את הספירה רצה ונעצרת, עם מספר גדול שרץ ופעימה באצבעות האחרונות (act-payis.js:53-58,93). אין טיימר ואין ניקוד שלילי.",
+    "worst": "10 השניות הראשונות: הוראה של 16 מילים ב-12px, ויד שמראה הקשה על הכהן הפותח, כשהקשה = ניחוש סופי שמסיים את רמה 1.",
+    "prototype": "'הממונה אמר: undefined', אצבעות שהן אימוג'י מעל הראש ולא ידיים של הדמויות, סמלי כף ומטאטא, ורמה 1 שהיא נגיעה אחת.",
+    "needs_live": [
+      "האם ילד בן 9 מבין שצריך להחליק סביב המעגל לפני שנוגעים",
+      "דיוק הקשה על כהן ברמה 3 (24 כהנים) בטלפון",
+      "האם המסך הכחול הריק אחרי 'מושלם!' בטלפון אמיתי",
+      "קצב הספירה האוטומטית ותחושת המתח",
+      "נוחות האגודל בהחלקה סביב המעגל",
+      "צביטה ומבט באגודל ימין בתוך המשחקון"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 יש כהנים שמוציאים שלוש אצבעות (☝☝☝), אבל המשנה אומרת אצבע אחת או שתיים",
+      "rule_or_source": "משנה יומא ב, א: \"מוציאין אצבע אחת או שתים\"; קוד: src/game/h158/m-payis.js:18 (f=3 ברמה 3)",
+      "verified": false
+    },
+    {
+      "claim_he": "סמל הכף 🥄 למחתה ומטאטא 🧹 למגרפה עלולים להציג כלי לא נכון",
+      "rule_or_source": "כלל 37 (klalim-he.md): כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'. קוד: src/game/h158/act-payis.js:14",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה (לנחש ואז לראות את הספירה) טובה, אבל ההדרכה מכשילה: יד שמראה הקשה במקום החלקה, והקשה מסיימת את רמה 1. בטלפון ההוראה ארוכה וקטנה ומכסה כהן במעגל, ובסוף מופיע 'undefined'. לא מאושר."
+}

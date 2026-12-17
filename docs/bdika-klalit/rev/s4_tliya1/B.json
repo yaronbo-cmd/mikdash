@@ -1,0 +1,259 @@
+{
+  "row": "s4:tliya1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "still:pc/17-play-mid.jpg | code:src/game/h144/act-tliya.js:75-84 (יעדי הקליק הם נקודות עולם מוקרנות: חמורים, יתד, מנוף, תפס, שפת הכנף, וכולן מאחורי קיר שלא רואים)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 3.52), still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved 0); אין תפריט דפדפן: code:src/game/h139/act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; קליקים לא אובדים", "result": "fail", "evidence": "still:pc/02-ready.jpg (עיגול 172px באמצע מסך 1600 על קיר) | measure:profiles.pc.dom.controls 16/16 covered by canvas.h109-ui.h139-act | code:src/game/h144/act4.js:84-85 (כפתורי פינה של טלפון)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved 0), still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "המטרה בפריים, המצלמה לא חותכת גאומטריה ואין קיר מסתיר", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[0].before.centerHit=2.95 (קיר 3 יחידות מהמצלמה) | still:pc/02-ready.jpg, pc/03-wheel-out.jpg | code:src/game/h144/act-tliya.js:58" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "code:src/game/h144/act4.js:66 (R=min(86,H*0.22) כלומר 172px מתוך 1600, 11%) | הכנף עצמה לא נראית: still:pc/17-play-mid.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (שוט קבוע) | measure:stills pc 02..17 cam.pos קבוע [-95,28,-27.5]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:pc/19-burst-end-2.jpg..pc/25-burst-end-8.jpg (השער עם הכנפיים במבט רחב)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h144/m-swing.js:76-100 (מודל זווית בלבד: מעצור ב-θ=0 וקיר ב-MAX; אין צורה) ; הכנף לא נראית בזמן המשחק" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h144/act-tliya.js:126-128 (הכנף על אבן הציר, y לפי שלב) | still:pc/25-burst-end-8.jpg" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h144/m-tliya.js:107-110 (הכנף יורדת בדיוק כמו האגודל, בלי עונש מהירות); code:src/game/h144/m-tliya.js:97-101 (הרמה: 96dp וזהו)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:edge.cases[miss-on-purpose].driverLog res.stars=3, pts 220/240 עם יד שגויה (גרירות ×1.8, כל הקשה ×4, המתנות 15%) | code:src/game/h144/act-tliya.js:191 + src/game/h144/m-swing.js:59,66-69 (החזקת השפה קרוב לסגירה ואז משיכה קטנה)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "code:src/game/h144/act4.js:27-37 (הכנפיים על צירי השער בעולם) | still:pc/03-wheel-out.jpg (העזרה סביב)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h144/plan4.js:121 (x.hung=1 נשמר) | still:pc/25-burst-end-8.jpg (שתי הכנפיים תלויות ופתוחות)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (A.G עם החמורים, המנוף, עמוד הבלם והיתד מוסר) | still:pc/25-burst-end-8.jpg (אין חמורים ואין מנוף)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] progressKept=false, progress 0.045 נשאר; רק ההתקדמות בתוך המשחקון (40 נק') אבדה" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; rapid-taps delta.score=0" },
+        { "test_he": "אין מסך מנותק או מסך ריק במעבר", "result": "fail", "evidence": "still:pc/26-end.jpg (מסך סיכום כחול מלא, בלי העולם מאחור) | code:src/game/base141/ui.js:458" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stepCompleted=false" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "רענון לא שובר מצב ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "ניסיון ניצול וכניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'; רמות 2-3 לא צולמו (levels[].skipped)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המצלמה עומדת מול קיר: הכנף שתולים לא נראית בכל המשחקון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].before.centerHit=2.95, cam.pos [-95,28,-27.5]" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (בזום החוצה רואים מגדל/קיר בין המצלמה לשער)" },
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:58" },
+        { "type": "code", "ref": "src/game/h144/act4.js:40-42" }
+      ],
+      "child_impact_he": "הילד רואה משטח חום ורצפה כחולה ועיגול קטן באמצע. הכנף בגובה 20 אמה, החמורים, המנוף והיתד לא נראים. הוא לוחץ על טבעות שמרחפות על קיר ריק ולא מבין מה הוא תולה ולאן הכנף זזה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h144/act4.js:40 (gateCam d:40; גם act-kanaf.js:63 משתמש באותו מרחק)",
+      "fix_he": "לבדוק את קו הראייה מהמצלמה לשער לפני שבוחרים עמדה (raycast), לקרב את המצלמה (d קטן יותר) או להסתיר את המבנה המסתיר בזמן המשחקון.",
+      "retest_he": "צילום ready בכל אחד מששת השערים: centerHit קרוב למרחק לשער, ושתי הכנפיים בתוך הפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד שגויה עדיין מקבלת 3 כוכבים",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[miss-on-purpose].driverLog: res.stars=3, pts 220/240, dmg 0 (גרירות ×1.8, כל הקשה 4 פעמים, המתנות 15%)" },
+        { "type": "code", "ref": "src/game/h144/m-tliya.js:209 (3 כוכבים מ-80%)" }
+      ],
+      "child_impact_he": "גם מי שגורר רחוק מדי ולוחץ מהר מדי מקבל כמעט מלא. אין סיבה להתאמץ, וה'הארד פאן' לא מורגש.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להחמיר את חלונות הניקוד (אבן בחריץ, דחיפה) ולתת ניקוד גם לשלבי המנוף וההורדה, כך שיד גסה תקבל כוכב אחד או שניים.",
+      "retest_he": "להריץ שוב את מקרה miss-on-purpose: לצפות ל-2 כוכבים לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקיפה: מחזיקים את הכנף כמעט סגורה ומושכים מעט, ומקבלים 'רך' בטוח",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:191 (אחיזת השפה מותרת בכל רגע בשלב swing)" },
+        { "type": "code", "ref": "src/game/h144/m-swing.js:59 (hold קובע θ בכל ערך) ; m-tliya.js:138 (רק θ<0.05 נחסם)" },
+        { "type": "code", "ref": "src/game/h144/m-swing.js:66-69,92-94 (מהלך מינימלי 0.05 רד; מהירות פגיעה נמוכה ⇐ soft 40)" },
+        { "type": "guess", "ref": "חישוב: מ-θ≈0.06 ומשיכה של 7dp מהירות הפגיעה ≈0.17 רד/ש, מתחת ל-SOFT 0.25" }
+      ],
+      "child_impact_he": "ילד בן 13 שמגלה את זה מפסיק לכוון את כוח הדחיפה. המיומנות המרכזית (כמה למשוך) נעלמת.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לחייב שהדחיפה תתחיל מזווית פתיחה מינימלית (למשל θ≥0.6) או לחסום אחיזה בזמן שלב הדחיפה אחרי שהכנף נעמדה.",
+      "retest_he": "בוט: אחיזה עד θ=0.06, שחרור, משיכה 7dp: לא אמור לקבל 40.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין משקל: ההרמה וההורדה הן גרירה שמגיעה לסוף, ושאר הצעדים הקשות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/m-tliya.js:97-110 (הכנף זזה בדיוק כמו האגודל, בלי עונש למהירות; 'מספר איזון' 120…192 בכותרת לא קיים בקוד)" },
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:75-84 (חמורים, יתד, חצי חבק, סגירה, תפס: הקשה אחת כל אחד, בלי ניקוד)" }
+      ],
+      "child_impact_he": "כנף של עשרים אמה זזה כמו נוצה. חצי מהמשחקון הוא רשימת הקשות שלא אפשר לטעות בהן.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "להוסיף איחור ותאוצה לכנף (כלל 21), עונש על הורדה מהירה (מכה בשפת הגומה), ולאחד או להסיר את ההקשות הריקות.",
+      "retest_he": "קוד: הורדה מהירה גורמת לנזק; וידאו: הכנף מפגרת אחרי האגודל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב: כפתור ימני ומקלדת לא עושים כלום, ושכבת המשחקון מכסה את כל כפתורי ה-HUD",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; keys arrows/wasd/space/escape reacted=false" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls: 16/16 flags covered, coveredBy canvas.h109-ui.h139-act (כולל 'תפריט')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה להסתכל סביב בכפתור ימני ולא קורה כלום; לוחץ על התפריט או על הקוביות למעלה והקליק נבלע. Esc לא מוציא.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155 ; src/game/h109/director.js:348,413",
+      "fix_he": "להעביר קליקים שהמשחקון לא לקח (claim=null) לשכבה שמתחת, להחריג את ה-HUD מהקנבס, ולחבר כפתור ימני ו-Esc למבט סביב ולחזרה.",
+      "retest_he": "גרירה ימנית מזיזה מצלמה; לחיצה על 'תפריט' בזמן המשחקון פותחת אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מוציאה לזום",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved 0)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "בטלפון אין דרך לראות את העולם מתוך המשחקון (כלל 53).",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)",
+      "fix_he": "לתת לצביטה של שתי אצבעות לעבור דרך קנבס act3d אל ה-director.",
+      "retest_he": "צביטה החוצה בטלפון: distRatio>1.5 וחזרה למצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיום הוא מסך כחול מלא, מנותק מהעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/26-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:458" }
+      ],
+      "child_impact_he": "אחרי שתלה את הכנפיים הילד לא רואה את השער שלו מאחורי הכרטיס, אלא רקע כחול (כלל 19).",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן ושקוף בחלקו, והמצלמה על השער מאחוריו.",
+      "retest_he": "צילום end: השער והכנפיים נראים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום קל החוצה כבר עוצר את המשחקון",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg ('המשחק ממתין • התקרבו כדי להמשיך')" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look u=0.6 play=false" }
+      ],
+      "child_impact_he": "מי שמזיז קצת את הגלגלת כדי לראות את השער נעצר מיד; כלל 66 מבקש להמשיך לשחק כשהמצלמה קצת בחוץ.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "להשאיר את המשחק פעיל עד u גבוה יותר.",
+      "retest_he": "גלגלת שתי שנתות: המשחקון ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מחזיר את המשחקון להתחלה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[reload-mid-play] scoreKept=false, after.score=0 (לפני 40)" }
+      ],
+      "child_impact_he": "מי שיצא באמצע הכנף הראשונה מתחיל מהפיח שוב. שום דבר בנוי לא נמחק.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור לפחות כנף שהסתיימה בתוך הביקור.",
+      "retest_he": "רענון אחרי הכנף הראשונה: מתחילים מהשנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: triangles 1,734,674 (ready) עד 1,862,124 ו-311 calls (end); profiles.phone.load triangles 868,862" }
+      ],
+      "child_impact_he": "פי 1.7 עד 3.7 מתקציב 500 אלף משולשים; בטלפון חלש עלול לגמגם. דורש מכשיר אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק על אנדרואיד אמיתי; אם יש פגיעה, LOD לעולם בזמן משחקון.",
+      "retest_he": "FPS בטלפון אמיתי במשחקון הזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קו כהה משונן על רצפת העזרה בצילומי הסוף",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/25-burst-end-8.jpg (פינה שמאלית עליונה)" },
+        { "type": "guess", "ref": "לא זוהה בקוד: אולי רשת הגבעה שבוקעת מהרצפה או חבל מדידה" }
+      ],
+      "child_impact_he": "נראה כמו סדק או באג על הרצפה ליד השער החדש.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לזהות את האובייקט ולהסתיר או לתקן.",
+      "retest_he": "צילום מאותה מצלמה בסוף: אין קו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל של הכנף על הציר (נטייה, טריזים, דחיפה עם חיכוך) אמיתי ונבדק; הכלים יורדים בסוף והכנפיים נשארות בשער.",
+    "worst": "המצלמה עומדת מול קיר: כל המשחקון הוא עיגול של 172 פיקסלים על משטח חום, והכנף עצמה לא נראית אף פעם.",
+    "prototype": "העבודה בעיגול דו-ממדי (פיח, אבן, חבק, טריזים) וטבעות על קיר ריק; חצי מהצעדים הם הקשות בלי ניקוד; במחשב פריסת כפתורי פינה של טלפון.",
+    "needs_live": ["תחושת משקל הכנף והדחיפה", "האם ילד מבין מה לעשות בלי לראות את הכנף", "FPS בטלפון עם 870 אלף משולשים", "עוצמת הצלילים", "רמות 2 ו-3 (לא צולמו)", "עקיפת האחיזה והמשיכה הקטנה"]
+  },
+  "sources_flags": [
+    { "claim_he": "כלי ברזל (יתד ברזל) בעבודת שערי העזרה; לא מזבח, כנראה מותר, לבדוק אם יש כלל", "rule_or_source": "klalim-he.md כלל 41: 'אין ברזל במזבח' (חל רק על המזבח); src/game/h144/act-tliya.js:50 Ms.iron", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון בנוי על מודל פיזיקלי טוב, אבל המצלמה עומדת מול קיר ולכן הילד לא רואה את הכנף שהוא תולה ומשחק בעיגול קטן על משטח ריק. במחשב אין מבט בכפתור ימני, אין מקלדת, וקליקים על ה-HUD נבלעים. יד גסה עדיין מקבלת 3 כוכבים, ויש עקיפה בדחיפה."
+}

@@ -109,20 +109,24 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
   function say(txt) { if (txt) { sayEl.textContent = txt; sayEl.style.opacity = 1; } else sayEl.style.opacity = 0; }
 
   /* ── state ── */
-  const repeat = (st.ch81 || 0) >= 4;
+  // ── s173c ── O.hall = 1…3: the chain alone, in the games hall (§14.1: the same three levels; the hall settles the points): no save
+  // writes, no walk, the level's end returns { hall, sum, perfect, grades }
+  const HALL = O.hall | 0;
+  const repeat = (st.ch81 || 0) >= 4 || !!HALL;
   let mode = 'walk';   // 'walk' | 'buckets' | 'listen' | 'end'
-  let section = st.ch81 >= 3 && !repeat ? 3 : st.ch81 === 2 && !repeat ? 2 : 1;
+  let section = HALL ? 2 : st.ch81 >= 3 && !repeat ? 3 : st.ch81 === 2 && !repeat ? 2 : 1;
   if (!repeat && (st.ch81 || 0) < 1) { st.ch81 = 1; save(); }
   const discT = new Array(6).fill(0); let waterFound = false, waterT = 0;
-  let chain = null, obst = null, swipeF = null, rip = 0, bucketsDone = section >= 3, levelNow = Math.min(3, (st.bucketLevel || 0) + 1), carried = [];
+  let chain = null, obst = null, swipeF = null, rip = 0, bucketsDone = section >= 3, levelNow = HALL || Math.min(3, (st.bucketLevel || 0) + 1), carried = [];
   const listen = { quietT: 0, seqT: -1, touchT: 0, flashed: false, raised: 0, done: false, grace: 0 };
   if (section === 2) { kid.s = 19.4; waterFound = true; }
   if (section === 3) { kid.s = O.wallStart ? 50 : 33; }
   lanS = section === 3 ? Math.min(K.lanternStop, kid.s + K.lanternAhead) : section === 2 ? 19.6 : K.lanternWait;
   function setWater(level) { const y = WATER.y - 0.32 * level; water.position.y = y; }
-  setWater(section >= 3 ? 3 : (st.bucketLevel || 0));
+  setWater(HALL ? HALL - 1 : section >= 3 ? 3 : (st.bucketLevel || 0));
+  if (HALL) tEl.textContent = `שרשרת הדליים · מפלס ${HALL}`;
   if (section >= 3) { water.visible = false; poolBed.visible = false; }
-  if (repeat) skipEl.style.display = 'block';
+  if (repeat && !HALL) skipEl.style.display = 'block';
   skipEl.addEventListener('click', (e) => { e.stopPropagation(); finish(true); });
 
   /* ── touch (§4 "מצב 1981", "מצב דליים", "מצב הקשבה") ── */
@@ -192,6 +196,7 @@ export function start81({ renderer, root, st, snd, buzz, save, hero, O = {}, mak
     const L = levelNow - 1, best = st.bucketBest[L] || 0, add = Math.max(0, e.sum - best);
     if (!repeat) { st.bucketBest[L] = Math.max(best, e.sum); save(); }
     if (e.perfect) { perfEl.style.opacity = 1; buzz(CAL.long); snd.peak(); setTimeout(() => (perfEl.style.opacity = 0), 1600); }
+    if (HALL) { pop(`מפלס ${levelNow}: ${e.sum}`); chain.done = true; setTimeout(() => { snd.pour(false); stop(); onDone && onDone({ hall: true, sum: e.sum, perfect: e.perfect, grades: e.grades }); }, e.perfect ? 1900 : 1300); return; }
     pop(`מפלס ${levelNow}: ${e.sum}${add && !repeat ? ` (+${add})` : ''}`);
     // the water goes down; a thing that blocks shows on the dry floor, front right (3 taps clear it)
     setTimeout(() => { setWater(levelNow); const kinds = ['סחף', 'אבן', 'ערימת בוץ']; const m = levelNow === 2 ? box(-0.45, 0, -0.35, 0.45, 0.5, 0.35, GREY('#8a8174')) : new THREE.Mesh(new THREE.SphereGeometry(0.45, 7, 5).scale(1.3, 0.55, 1), GREY(levelNow === 1 ? '#6d5f4e' : '#4c3b2a'));

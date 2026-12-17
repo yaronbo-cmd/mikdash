@@ -12,6 +12,9 @@
  *  · the CROWN ROAD: the fixed table to 2,000, a prize every 100, collected by a touch (it shakes, opens, shows what it is).
  * Every button springs; small motion 100–150 ms, screens 180–260 ms, a prize 500–900 ms with "דלג".
  * ──────────────────────────────────────────────────────────────────────────── */
+import { loadSod } from '../sod/save.js';   // ── s173 ──
+import { dliOpen } from './dli/index.js';
+import { saveObj } from './base.js';
 import { el, btn, esc, fmt, sleep, fxLayer, center, rankBadge, CROWN, LOCK, PICK, KOHEN, REDUCED } from './kit.js';
 import * as M from './model.js';
 import { goalLines } from './otzar.js';
@@ -22,12 +25,14 @@ import { goalLines } from './otzar.js';
 export const ORDER = M.GAMES.slice();
 export const FUTURE = ['Wordle של המקדש', 'שותפים', 'אתגרי צוות'];   // ── u153 ── gal-4 §1.1: 13 built, 3 soon
 // ── u164 ── the second tab "חיי המקדש": its cards, in this order (the first tab's ORDER is untouched)
-export const HAYEI_ORDER = ['shearim', 'shomrim'];
+export const HAYEI_ORDER = ['shearim', 'shomrim', 'dli'];
+// ── s173 ── the secret's bucket chain is not shown before the 1981 chapter is done (sod spec §5: no sign of the secret)
+const hayeiShown = () => HAYEI_ORDER.filter((id) => id !== 'dli' || (() => { try { return dliOpen(loadSod(saveObj())); } catch (e) { return false; } })());
 /** the hall's open tab ('ulam' | 'hayei'), kept across the hall's rebuilds (a run, the back button) */
 let hallTab = 'ulam';
 export const setHallTab = (t) => { hallTab = t === 'hayei' ? 'hayei' : 'ulam'; };
 export const hallTabOf = () => hallTab;
-const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'], arba: ['#EDE3CF', '#6E5A36'], maalot: ['#FFE1C2', '#A2552A'], sefer: ['#F3E6C4', '#6A4A1E'] };   // ── u148 ──   // ── ichud ──
+const TINT = { shearim: ['#F2DCA6', '#A8743A'], shomrim: ['#8E90D8', '#2A2A66'], dli: ['#B8CCD8', '#2E4452'], otzar: ['#F3C98A', '#9A5E2A'], gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], chafira: ['#E8C99A', '#7A4E26'], daily: ['#D9C8F2', '#5A3E8A'], kela: ['#F2D29A', '#9A6A2A'], migdal: ['#D8E2EE', '#55657A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'], arba: ['#EDE3CF', '#6E5A36'], maalot: ['#FFE1C2', '#A2552A'], sefer: ['#F3E6C4', '#6A4A1E'] };   // ── u148 ──   // ── ichud ──
 
 /** the mountain at sunset, blurred (a canvas painted once per size) + floating motes */
 export function backdrop(host) {
@@ -126,7 +131,7 @@ export function topRow(H) {
 }
 
 /* ── u143 review 1 (H3) ── the games' small icons (the challenge's set) and the next game the crown road opens */
-const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿', arba: '◫', maalot: '⌂', sefer: '❡', shearim: '⛩', shomrim: '✦' };   // ── u148 ── (the share icons, §1.4)
+const GICON = { gazit: '▦', chevel: '◔', kela: '➶', chafira: '⛏', migdal: '▥', otzar: '◆', daily: '★', shir: '♫', regel: '➚', shayara: '∿', arba: '◫', maalot: '⌂', sefer: '❡', shearim: '⛩', shomrim: '✦', dli: '◡' };   // ── u148 ── (the share icons, §1.4)
 export function nextGameOf(u, reg) {
   const t = M.roadTotal(u);
   let best = null;
@@ -235,7 +240,7 @@ export function hallScreen(H) {
   const hint = el('div', 'u-hint');
   function fill() {
     for (const c of cards) c._destroy(); row.innerHTML = '';
-    cards = (hallTab === 'hayei' ? HAYEI_ORDER : ORDER).map((id, k) => card(H, id, k)); row.append(...cards);
+    cards = (hallTab === 'hayei' ? hayeiShown() : ORDER).map((id, k) => card(H, id, k)); row.append(...cards);
     row.classList.toggle('hayei', hallTab === 'hayei'); row.scrollLeft = 0;
     for (const [b, id] of [[tU, 'ulam'], [tH, 'hayei']]) { b.classList.toggle('on', hallTab === id); b.setAttribute('aria-selected', hallTab === id ? 'true' : 'false'); }
     hint.innerHTML = hallTab === 'hayei' ? 'מושכים חבלים ומסלולים — ומתכננים את ההר' : (H.hint ? esc(H.hint) : '');
@@ -282,7 +287,7 @@ export function discoverOf(u, reg, direct = () => false) {
 /** the catalog of 16 tiles → { el, destroy } */
 export function catalogScreen(H) {
   const s = el('div', 'u-cat u-screen u-in-r');
-  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine() + ` · ${HAYEI_ORDER.length} בחיי המקדש`));   // ── ichud ──   // ── u148 ── "13 באולם · 3 בבניות הבאות"
+  const head = el('div', 'u-shead'); head.append(btn('u-back u-dark', '<span>➜</span>', () => H.closeTop(), { sfx: H.sfx, id: 'back', label: 'חזרה' }), el('h2', null, 'כל המשחקים'), el('small', null, catalogLine() + ` · ${hayeiShown().length} בחיי המקדש`));   // ── ichud ──   // ── u148 ── "13 באולם · 3 בבניות הבאות"
   const grid = el('div', 'u-catgrid');
   const u = H.u();
   for (const id of ORDER) {   // ── u143 ── the built games, in the hall's order (── u148 ── 10)
@@ -295,7 +300,7 @@ export function catalogScreen(H) {
     const t = btn(`u-tile g-${id}${open ? ' open' : mod ? ' locked' : ' soon'}${fresh ? ' fresh' : ''}`, `<span class="u-tart" style="--t1:${(TINT[id] || TINT.daily)[0]};--t2:${(TINT[id] || TINT.daily)[1]}"><i class="u-tic">${GICON[id] || '·'}</i>${open || !mod ? '' : `<em class="u-tlock">${LOCK(18)}</em>`}</span>${fresh ? '<span class="u-tnew">חדש!</span>' : ''}<b>${esc(M.GAME_HE[id])}</b><small>${sub}</small>`, () => { if (open) H.openGame(id, t); else { t.classList.remove('u-shake'); void t.offsetWidth; t.classList.add('u-shake'); } }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);
   }
-  for (const id of HAYEI_ORDER) {   // ── u164 ── the "חיי המקדש" games, open from the start
+  for (const id of hayeiShown()) {   // ── u164 ── the "חיי המקדש" games, open from the start
     const mod = H.reg[id]; if (!mod) continue;
     const t = btn(`u-tile g-${id} open hayei`, `<span class="u-tart" style="--t1:${TINT[id][0]};--t2:${TINT[id][1]}"></span><b>${esc(M.GAME_HE[id])}</b><small>${esc(M.cardRank(u, id).text)}</small>`, () => { hallTab = 'hayei'; H.openGame(id, t); }, { sfx: H.sfx, id: 'tile-' + id });
     grid.appendChild(t);

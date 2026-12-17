@@ -1,0 +1,222 @@
+{
+  "row": "s14:stage=14",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "גלגלת מזיזה זום (במצב הליכה של השלב)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1" },
+        { "test_he": "גלגלת בתוך עבודה מושכת את המצלמה אחורה", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (קיים בקוד; הרובוט לא בדק בתוך עבודה)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן (במצב הליכה)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false, turnDeg=0" },
+        { "test_he": "כל פעולה בעכבר צפויה: יד העזר (כפתור ימני) מגיעה לעבודה", "result": "fail", "evidence": "code:src/game/h109/director.js:172 (כפתור ימני = מבט, אין mouseRight ב-h137); code:src/game/h137/hakzaa.js:141; code:src/game/h137/taim.js:187; code:src/game/h137/zahav.js:120" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false, moved=0" },
+        { "test_he": "ממשק לא נשבר: כפתורים לא חופפים", "result": "fail", "evidence": "measure:profiles.pc.hud.tightGaps[צוותים/מסך הבית].overlap=true; profiles.pc.dom.controls[צוותים].coveredBy=svg" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים בעבודה", "result": "unknown", "evidence": "guess (הרובוט לא שיחק אף צעד: profiles.pc.eventLog.inputCount=0)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; profiles.phone.controls.probes[pinch-zoom-out].zoomOut=false (במצב הליכה); בתוך עבודה: code:src/game/h109/director.js:390 בלבד" },
+        { "test_he": "המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg, pc/10-stage-90s.jpg, phone/05-stage-20s.jpg: הכוהן לא נראה, יד הרמז מצביעה על קיר ורצפה כהים במשך 70 שניות" },
+        { "test_he": "החפץ הפעיל (הכוהן) בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/08-stage-45s.jpg; measure:profiles.pc.stills[6].cam.fov=50 מול code:src/game/world/grid.js:2160 fov 40" },
+        { "test_he": "פתיחה: מבט על הר הבית (כלל 3)", "result": "fail", "evidence": "still:pc/01-open.jpg: קיר בהיר שטוח ממלא חצי מסך, אין הר; measure:profiles.pc.stills[0].cam.dist=139.28" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h137/taim.js:327 (camTo רק כשאין אצבע: inp.free)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h137/taim.js:283-285 (מבט רחב על כל המבוך בסוף)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h137/taim-model.js (גרף חדרים ופתחים, מגע ושבירת פינה); לא נראה בצילום כי הכוהן מוסתר" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h137/taim.js:293 (הכוהן ב-S.y של הרצפה); אין צילום שבו הוא נראה בעבודה" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "unknown", "evidence": "measure:exploit.skipped='a whole-stage row'; בקוד לא מצאתי עקיפה (צעד נמדד רק בהגעה לחדר: taim.js:236)" },
+        { "test_he": "אין מצב תקוע: מבוי סתום מחזיר לתחילת הצעד", "result": "pass", "evidence": "code:src/game/h137/taim.js:265 (stuck → חזרה לתחילת הצעד)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg (ליד ההיכל, עם מכונת הרמה); code:src/game/world/grid.js:2189 (stands מספר הכתובות)" },
+        { "test_he": "מה שנבנה נשאר ונראה אחרי טעינה", "result": "pass", "evidence": "code:src/game/h137/model.js:6-9 (walls, planks, gilt, corners בשמירה); code:src/game/h137/taim.js:156 (פינות שבורות נשארות)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h137/taim.js:142-145 (keep כל שנייה, K.load בכניסה חוזרת)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h137/taim.js:345 (שורש העבודה מוסר: עובר); code:src/game/h137/world.js:13, :97-101 (שולחן הנגר וערימת השבבים נשארים לתמיד)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess (אין צילומי מעבר וסוף)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h137/model.js:96-100 (תוצאה טובה ביותר נשמרת, done פעם אחת); code:src/game/h137/acts.js:30 (חותם האלוף פעם אחת)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות", "result": "unknown", "evidence": "measure:edge.skipped='a whole-stage row'" },
+        { "test_he": "רענון באמצע לא שובר ולא נותן כפול", "result": "unknown", "evidence": "measure:edge.skipped; code:src/game/h137/taim.js:142 (שמירת מצב העבודה)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:edge.skipped" },
+        { "test_he": "640×360 מגיע למצב מוכן", "result": "unknown", "evidence": "measure:profiles.phone640.ready.signal='timeout', ms=62369 (רק 2 צילומים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעבודה הראשונה (מבוך התאים) הכוהן לא נראה בכלל: יד הרמז מצביעה על קיר",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg, pc/08-stage-45s.jpg, pc/10-stage-90s.jpg, phone/05-stage-20s.jpg, phone/08-stage-90s.jpg" },
+        { "type": "measure", "ref": "profiles.pc.stills[6..9].cam.pos=[-87.23,35.09,-16.17], dist=16 (המצלמה מכוונת אל נקודת ההתחלה)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2133 (רמה 1 מתחילה בחדר pp, 'המעבר בעובי הקיר')" },
+        { "type": "code", "ref": "src/game/h137/acts.js:44 (העבודה מקבלת רק את 'wing'); src/game/h137/world.js:31-36 (קירות ההיכל נבנים גם בזמן העבודה)" }
+      ],
+      "child_impact_he": "הילד רואה קיר חום, רצפה כהה ויד שמצביעה על כלום. ההוראה אומרת 'גררו מהאגן של הכוהן', אבל אין כוהן. הוא לא יודע מה לגרור. זה המסך הראשון של העבודה הראשונה בשלב.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בתחילת רמה 1 להעמיד את הכוהן מחוץ לעובי הקיר, או להסתיר בזמן העבודה את המסה של הקיר והאולם שבין המצלמה לכוהן (כמו שעושים ל-wing), ולבדוק שהכוהן בפריים לפני שמציגים יד.",
+      "retest_he": "צילום 20 שניות אחרי תחילת taim1 במחשב ובטלפון: הכוהן שלם ונראה, והיד על האגן שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין זום ואין מבט סביב במצב ההליכה של השלב, ובטלפון אין צביטה",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false (wheel-out, right-drag: moved=0, distRatio=1)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].zoomOut=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg (זהים ל-02-ready)" }
+      ],
+      "child_impact_he": "שחקן מחשב מגלגל את הגלגלת כדי לראות את ההיכל שבונה, ושום דבר לא קורה. גם כפתור ימני לא מסובב. זה מרגיש כמו אפליקציה ולא כמו משחק מחשב, ונוגד את כלל 53.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/twin.js:118 (twin פעיל במסך רוחבי מ-640); src/main.js:509 (הגלגלת רק עוצרת טיסה); docs/bdika-klalit/shared.md §2",
+      "fix_he": "להוסיף ל-twin טיפול בגלגלת ובכפתור ימני (זום ומבט) גם בהליכה, עם חזרה לעמדה.",
+      "retest_he": "במחשב: גלגלת למטה משנה מרחק מצלמה, גרירה ימנית מסובבת; בטלפון: צביטה מרחיקה. אחר כך חזרה והמצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב יד העזר לא נגישה: הכפתור הימני נבלע במבט, ועכבר הוא אצבע אחת",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:172 (כפתור ימני = 'look' אלא אם לעבודה יש mouseRight)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:141, src/game/h137/taim.js:187, src/game/h137/zahav.js:120 (כולם מצפים ל-button 2; אין mouseRight באף קובץ ב-h137)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:37-38 (רמה 2: 'ההטיה של יד העזר היא הדרך הנקייה היחידה')" },
+        { "type": "code", "ref": "src/game/h109/director.js:479 (לחיצה ימנית בזמן שהשמאלית מוחזקת מגיעה רק כ-chord ב-pointermove, וה-fingers של kit14 מתעלם ממנו)" }
+      ],
+      "child_impact_he": "בהקצעה ברמה 2 ו-3 שחקן מחשב לא יכול להטות את המקצועה, ולכן לא יכול להגיע לקרש נקי בקרש שהסיבים בו מתהפכים. בזהב ברמה 1 אין לו את ה-10 של ייצוב העלה, ובמבוך אין בונוס שתי ידיים. הוא נענש על כך שהוא במחשב, ולא יבין למה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:172; גם src/game/h136/maltra.js, src/game/h138/teivah-view.js, src/game/h138/parochot-view.js, src/game/h139/kit.js משתמשים ב-button 2 בלי mouseRight",
+      "fix_he": "לתת לכל עבודה שמשתמשת ביד עזר mouseRight שמחזיר true על הידית או הטבעת, ולתרגם chord של כפתור ימני בזמן גרירה שמאלית ליד העזר (או מקש, למשל Shift, ליד העזר).",
+      "retest_he": "במחשב: הקצעה רמה 2, קרש 4: גרירה שמאלית על ידית ולחיצה ימנית על השנייה מטה את המקצועה (S.skew שונה מ-0), והקרש יוצא נקי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרט הפתיחה חסום בקיר: אין מבט על הר הבית",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg, phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.pc.stills[0].cam.pos=[-60,120,90], dist=139.28" }
+      ],
+      "child_impact_he": "בפתיחה הילד רואה קיר בהיר וחלק שממלא חצי מסך ופינה של בניין. הוא לא מבין איפה הוא בהר ומה עומדים לבנות (כלל 3).",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להעביר את נקודת המצלמה של הפתיחה לצד שבו חזית האולם לא עומדת בין המצלמה להיכל, או להגביה אותה מעל גובה האולם.",
+      "retest_he": "צילום הפתיחה מראה לפחות חצי מהר הבית ואת ההיכל בלי קיר שחוסם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עדשת העבודה רחבה מהמתוכנן: הכוהן קטן יותר מ-120 נקודות",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.stills[6].cam.fov=50" },
+        { "type": "code", "ref": "src/game/world/grid.js:2159-2160 (fov 40, 'שומר אותו בגובה 120 dp'); src/game/h137/taim.js:153 lens(X, CAM.fov)" }
+      ],
+      "child_impact_he": "גם כשהכוהן ייראה, האגן שצריך לתפוס עליו יהיה קטן יותר ממה שתוכנן, וקשה יותר לפגוע בו בעכבר ובאצבע.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לבדוק מי דורס את ה-fov אחרי lens (הבמאי או act.lensFov) ולקבע 40 בזמן העבודה.",
+      "retest_he": "ב-meta של צילומי העבודה fov=40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'מסך הבית' מכסה את כפתור 'צוותים' במחשב",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.hud.tightGaps[צוותים/מסך הבית].overlap=true; profiles.pc.dom.controls[צוותים].flags=covered" },
+        { "type": "still", "ref": "pc/02-ready.jpg (פינה ימנית עליונה)" }
+      ],
+      "child_impact_he": "קליק על 'צוותים' פוגע לפעמים ב'מסך הבית' ומוציא אותו מהעולם.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-top); class b41-home",
+      "fix_he": "לשמור מקום לכפתור הבית בשורה העליונה במקום לצייר אותו מעל הלשוניות.",
+      "retest_he": "מדידת HUD: אין חפיפה ויש לפחות 8 פיקסלים בין כל שני כפתורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שולחן הנגר וערימת השבבים נשארים בחצר לתמיד אחרי ההקצעה (כלל 69)",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/world.js:13 ('the bench... the heap of chips (it stays)'), :97-101" }
+      ],
+      "child_impact_he": "אחרי שהקרשים עלו לתקרה, כלי העבודה עדיין עומדים בחצר. זה לא 'מה שנבנה', וכלל 69 אומר שרק הבנוי נשאר.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את השולחן ואת הערימה כשהעבודה נגמרת (או להשאיר רק את מה שבתוך תא העצים מקודם).",
+      "retest_he": "צילום של החצר אחרי סיום ההקצעה: אין שולחן ואין ערימת שבבים של השלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: בטלפון בערך מיליון משולשים, ו-369 קריאות ציור בהליכה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=369, triangles=1140006; load[play-mid]: calls=189, triangles=945898 (התקציב: 300 ו-500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=709, triangles=2266736" },
+        { "type": "code", "ref": "src/game/h137/world.js:150-151 (כל עלייה של אמה בקירות בונה מחדש את כל קבוצת האתר); :157 (restWorld פותח לולאת requestAnimationFrame שנייה)" }
+      ],
+      "child_impact_he": "בטלפון זול זה עלול לגמגם, במיוחד כשהקירות עולים לבד. אי אפשר לדעת בלי מכשיר אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h137/world.js:150",
+      "fix_he": "לבנות את הקירות פעם אחת ולשנות רק את הגובה (scale.y), ולהוריד את המשולשים של העולם הרחוק בטלפון.",
+      "retest_he": "מדידת renderer.info בטלפון: עד 300 קריאות ועד 500 אלף משולשים, ובדיקת FPS במכשיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השמירה בנויה טוב: מצב העבודה נשמר כל שנייה וחוזר בכניסה, ומה שהשחקן עשה (פינות שבורות, קרשים, עלי זהב) נשאר בעולם (taim.js:142, model.js:6-9). מבוי סתום מחזיר לתחילת הצעד, כך שאין תקיעה.",
+    "worst": "העבודה הראשונה נפתחת על קיר: הכוהן שצריך לגרור לא נראה, והיד מצביעה על כלום (pc/07 עד 10). ובמחשב אין זום בהליכה ויד העזר לא נגישה.",
+    "prototype": "סרט הפתיחה שנחסם בקיר, וקירות ההיכל שהם קופסאות חלקות בלי מרקם (pc/01-open.jpg).",
+    "needs_live": [
+      "גלגלת וצביטה בתוך עבודה: האם המצלמה נמשכת אחורה וחוזרת בלי לאבד מצב",
+      "תחושת ההליכה של הכוהן בגרירה מהאגן ובסיבוב הטבעת בעכבר",
+      "FPS בטלפון אמיתי עם כמיליון משולשים, ובזמן שהקירות עולים",
+      "רענון באמצע עבודה וכניסה חוזרת אחרי סיום",
+      "האם ילד במחשב מסיים הקצעה ברמה 2 בלי יד עזר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שלוש קומות התאים בגובה 5 אמות לקוחות מפסוק על הבית הראשון ומוצגות בבניין הורדוס",
+      "rule_or_source": "src/game/world/grid.js:2109 '(three storeys of 5: 1 Kings 6:10, said of the First House — המחשה)'; כלל 40: 'לא לערבב פסוקים... בבניין הורדוס'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "שלב 14 לא מאושר מזווית המחשב והבדיקה. בעבודה הראשונה הכוהן מוסתר והיד מצביעה על קיר, במצב ההליכה אין זום ואין מבט סביב, ויד העזר לא נגישה בעכבר ולכן ההקצעה ברמה 2 לא יכולה להיות נקייה. השמירה וההמשך אחרי יציאה בנויים טוב בקוד, אבל מצבי הקצה והעבודות עצמן לא צולמו."
+}

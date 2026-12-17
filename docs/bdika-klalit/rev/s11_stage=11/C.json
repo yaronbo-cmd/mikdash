@@ -1,0 +1,146 @@
+{
+  "row": "s11:stage=11",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h134/orez.js:167-193 (סיבוב והיפוך פוליאומינו); code:src/game/h134/chilutz-model.js:16-49 (הטיה, כיוון, מהירות משיכה); code:src/game/h134/chotem-model.js:32 (לחץ וקוטר)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (שורת הוראה ארוכה); code:src/game/h134/orez.js:362 'טאפ מסובב, גרירה הופכת' הפוך מהקוד :169/:181" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h134/orez.js:325 (ברמה 1 צל זהב של המקום הנכון לכל חלוק) ; ברמה 1 הניקוד המלא כמעט מובטח: מעתיקים צל" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h134/pack.js:183 (כפתור 'שוב, לשיפור' שולח הליכה לתחנה) ; לא צולם" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h134/model.js:13-17 (סבב ראשון: 4 קרנות × 2 שכבות, כולן ברמה 1 עם צל) ; spec docs/specs/shlav-11-he.md:90-97" },
+        { "test_he": "אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h134/pack.js:92-97 (בהקפה: אחרי 8 שניות בלי יד הכהן הולך לבד, ואחרי 10 שניות הקרן נוגעת לבד)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא נגע בחלוק)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "unknown", "evidence": "code:src/game/h134/orez.js:233 (A.busy בזמן יציקת הזפת) ; דורש בדיקה חיה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h134/orez.js:208 (חלוק שהתיישב: צליל click ואבק זעיר 0.06) ; code:src/game/h134/chilutz.js:100 (tick, רטט, award)" },
+        { "test_he": "'מושלם' נבדל מ'טוב' בכל צעד", "result": "fail", "evidence": "code:src/game/h134/*.js אין קריאה ל-X.quick (grep) ; code:src/game/h134/orez.js:248 (ניקוד החלוקים רק בסגירת השכבה, לא ברגע ההנחה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h133/kit10.js:38 (X.perfect רק ב-finish) ; code:src/game/h134/orez.js:299" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "אין רצף פריימים (bursts) לשלב הזה" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ עבודה נפח תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (החלוקים נראים כלבנים מלבניות, הגוף קופסה כהה) ; code:src/game/h134/look.js:65-71 (שחול מתאר משבצות, curveSegments 1) ; code:src/game/h134/chilutz.js:40 (הגוף box)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "code:src/game/h134/look.js mats11 (חומרים נפרדים לאבן, עץ, זפת, כסף, מים, יין) ; בצילומים רק אבן ועץ" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h134/orez.js:62 (המלבן ארבע קופסאות) ; code:src/game/h134/chilutz.js:40-42 (גוף box, חבל box) ; still:pc/07-stage-20s.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg (המסגרת, הגוף והחלוקים בסל ברורים)" },
+        { "test_he": "דמויות בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg..10-stage-90s.jpg (אין אף דמות בפריים במשך 70 שניות) ; code:src/game/h134/orez.js:112 (שני אנשי צוות role 'hold', מחוץ לפריים)" }
+      ] },
+    "8": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h134/orez-model.js:66,77,117-123 (רמה 3: חלוק נשבר וחלופי, חלון זפת 60 ש') ; code:src/game/h134/chilutz-model.js:47-49 (רמה 2: גוף אבן באיחור 0.3) ; code:src/game/h134/chotem-model.js:32 (רמה 3: נקרע גם בלחץ 2)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h134/orez.js:325 (צל רק ברמה 1) ; code:src/game/h134/chilutz.js:45 (פס האור מצטמצם 0.05→0.03→0.014) ; code:src/game/h134/chotem.js:63 (טבעת הקוטר רק ברמה 1)" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (רק רמה 1 צולמה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: הקפיצה מרמה 1 (צל מלא) לרמה 2 (בלי צל, 8+10 חלוקים) גדולה; דורש בדיקה חיה" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/h134/kit11.js:47-58 (click, pour, tick, release, together/apart, whistle) ; code:src/game/h134/orez.js:209-216 (bump, crack לטעות)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h134/pack.js:128-130 (fireworks: תשעה fanfare בהפרש 330ms)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h134/kit11.js:40 (X.sfx.muted)" },
+        { "test_he": "עוצמה ותחושה", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds running=false ; דורש בדיקה חיה" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h134/model.js:13-17 (רמה עולה בכל ביקור) ; code:src/game/h134/acts.js:18-27 (חותם האלוף) ; spec:shlav-11-he.md:232-242 (רק זוג ספלים טוב יותר עולה)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "code:src/game/h134/pack.js:155-176 (כרטיס תוצאה עם כוכבים, נזקים במקומם) ; לא צולם" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "שורת ההוראה הפוכה מהמכניקה: 'טאפ מסובב, גרירה הופכת', אבל בקוד טאפ הופך וגרירה במעגל מסובבת",
+      "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h134/orez.js:362" }, { "type": "code", "ref": "src/game/h134/orez.js:169 (סיבוב בגרירה במעגל)" }, { "type": "code", "ref": "src/game/h134/orez.js:181 (טאפ = flip)" }, { "type": "still", "ref": "phone/05-stage-20s.jpg" } ],
+      "child_impact_he": "הילד מקיש באצבע שנייה כדי לסובב, והחלוק מתהפך במראה. ברמה 1 החלוקים הם פסים ישרים, וההיפוך לא משנה כלום: נראה שהמשחק לא מגיב.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להחליף את השורה לנוסח שתואם את הקוד ולקצר אותה (למשל 'אצבע שנייה: סיבוב במעגל'), ולהראות ביד-רמז את תנועת המעגל.",
+      "retest_he": "אצבע שנייה בטאפ ובמעגל על חלוק לא סימטרי; השורה תואמת את מה שקורה.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב גלגלת לא מסובבת חלוק: הבמאי בולע את הגלגלת ומרחיק את המצלמה במקום",
+      "dim": 5, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:390-397 (capture + stopImmediatePropagation)" }, { "type": "code", "ref": "src/game/h134/orez.js:194,363 (onWheel של החלוק לא נקרא בזמן משחקון)" } ],
+      "child_impact_he": "ילד במחשב מחזיק חלוק ומגלגל כדי לסובב, והמצלמה מתרחקת. הדרך היחידה לסובב היא מקש R, שלא מוזכר במשחק. אי אפשר לפתור את הפאזל ברמות 2 ו-3.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "בבמאי: אם המשחקון מצהיר שהוא צורך גלגלת בזמן שכפתור שמאל מוחזק (act.wants('wheel')), להעביר לו את האירוע ולא לזום.",
+      "retest_he": "במחשב: להחזיק חלוק ולגלגל; החלוק מסתובב ברבע, והמצלמה לא זזה. בלי חלוק מוחזק הגלגלת עדיין מרחיקה.", "needs_live": false
+    },
+    {
+      "title_he": "חפצי העבודה בנויים מקופסאות: החלוקים נראים כלבנים מלבניות, הגוף והמלבן קופסאות חשופות",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "still", "ref": "phone/05-stage-20s.jpg" }, { "type": "code", "ref": "src/game/h134/look.js:65-71 (ExtrudeGeometry של מתאר המשבצות, curveSegments 1)" }, { "type": "code", "ref": "src/game/h134/chilutz.js:40-42 (גוף וחבל: box)" }, { "type": "code", "ref": "src/game/h134/orez.js:62 (המלבן: ארבע קופסאות)" } ],
+      "child_impact_he": "האיפיון מבטיח 'חלוקי אבנים' מעוגלים, והילד רואה לבנים אפורות על רצפה לבנה וקופסה חומה באמצע. זה נראה כמו אבטיפוס, לא כמו בניית קרן.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/world.js box()",
+      "fix_he": "לחלוק: לשמור על טביעת הרגל במשבצות אבל לבנות מעליה כמה אבנים מעוגלות (dodecahedron מעוות לפי זרע קבוע) שממלאות אותה; לגוף: קורת עץ עם סיבים וחבל קלוע; למלבן: קורות עם חיבורים.",
+      "retest_he": "צילום 800×360 של התחנה: החלוקים נקראים כאבנים, הגוף כעץ.", "needs_live": false
+    },
+    {
+      "title_he": "הרשת מצוירת על הקרן, בניגוד לאיפיון ('לא נראית') ולכלל 57",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "code", "ref": "src/game/h134/orez.js:91-95 (drawBed: משבצת לכל תא, מפרקים לבנים)" }, { "type": "code", "ref": "src/game/h134/sets.js:3 ('never drawn')" } ],
+      "child_impact_he": "הילד רואה לוח משבצות לבן, כמו טטריס על נייר משבצות, ולא קרן אבן בבנייה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "במקום משבצות: מצע זפת וחול אחיד, וצל טביעת הרגל של החלוק המוחזק כמו שכבר קיים (shade). אם רוצים רמז, רק ברמה 1.",
+      "retest_he": "צילום התחנה ברמה 2: אין קווי רשת.", "needs_live": false
+    },
+    {
+      "title_he": "סבב ראשון של אריזה הוא העתקת צל: 8 שכבות ברמה 1 עם צל זהב של המקום הנכון, ופסים ישרים בשכבה הראשונה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h134/orez.js:325 (ghost בכל החזקה ברמה 1)" }, { "type": "code", "ref": "src/game/h134/model.js:13-17 (סבב 1 = כל התחנות ברמה 1)" }, { "type": "guess", "ref": "spec shlav-11-he.md:90-97: בקרן הדרומית מזרחית שישה פסים זהים באורך 6" } ],
+      "child_impact_he": "כ-5 דקות של גרירת לבנים לצל שכבר מסמן איפה לשים, ארבע פעמים, וכל פעם מסך מלא 'ארוזה!' שקל מדי להרוויח. הפאזל האמיתי מגיע רק בביקור הבא.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "צל רק לשכבה הראשונה בקרן הראשונה, ואחר כך רק כשמחזיקים חלוק יותר מכמה שניות בלי להניח; שכבה שנייה כבר בלי צל גם ברמה 1.",
+      "retest_he": "לספור בסבב הראשון כמה שכבות יש בהן צל; ילד חדש עדיין מסיים.", "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם!' בכל צעד, וההנחה עצמה כמעט שקטה: הניקוד של החלוקים מגיע רק בסגירת השכבה",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h134/orez.js:208 (התיישבות: click ואבק 0.06)" }, { "type": "code", "ref": "src/game/h134/orez.js:248 (award לכל החלוקים בסגירה)" }, { "type": "code", "ref": "src/game/h134/kit11.js:28 (DUST11 0.08)" }, { "type": "code", "ref": "src/game/h109/director.js:850 (quick קיים ולא נקרא משלב 11)" } ],
+      "child_impact_he": "חלוק נכנס בדיוק למקום ואין הבזק, אין מילה, אין מספר. רק אחרי 6-8 חלוקים מגיע מטר של מספרים בבת אחת. אין קשר בין הצעד הטוב לפרס.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "בהתיישבות של חלוק שלא משאיר משבצת פנויה לידו: הבזק זהב על החלוק, טינג עולה, הרצף עולה (X.quick). הניקוד הסופי בסגירה נשאר.",
+      "retest_he": "להניח חלוק צמוד: ארבע תגובות תוך 100ms (רצף פריימים).", "needs_live": true
+    },
+    {
+      "title_he": "בזמן העבודה אין דמויות בפריים: הצוות עומד בתפקיד 'hold' מחוץ לתמונה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "still", "ref": "pc/10-stage-90s.jpg" }, { "type": "code", "ref": "src/game/h134/orez.js:112" } ],
+      "child_impact_he": "70 שניות של לוח ריק בלי אף אדם. העולם לא מרגיש כמו אתר בנייה חי (כלל 4 וכלל 5).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להכניס לפריים את איש הצוות ליד הקדרה, מערבב זפת או מגיש חלוק, ואת ידי הכהן כשהוא מרים חלוק.",
+      "retest_he": "כל צילום של התחנה: לפחות דמות אחת עובדת בפריים.", "needs_live": false
+    },
+    {
+      "title_he": "ההקפה משחקת לבד: אחרי 8 שניות הכהן הולך ואחרי 10 הקרן נוגעת בלי הילד",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h134/pack.js:92-97" } ],
+      "child_impact_he": "רגע הסיום הגדול קורה גם אם הילד מניח את הטלפון. הוא לא עשה את זה בעצמו.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "במקום נגיעה אוטומטית: יד-רמז שמצביעה על הקרן בתורה אחרי כמה שניות.",
+      "retest_he": "לחכות 20 שניות בהקפה בלי לגעת: הקרן לא נוגעת לבד, ויד-רמז מופיעה.", "needs_live": false
+    },
+    {
+      "title_he": "הזיקוקים בסוף מנגנים תשעה צלילי fanfare ברצף של שליש שנייה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h134/pack.js:128-130" } ],
+      "child_impact_he": "צרור צלילי ניצחון שנערמים זה על זה ונשמע כרעש במקום שיא.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "fanfare אחד בתחילה, ולכל זיקוק צליל פיצוץ רך בגובה משתנה.",
+      "retest_he": "האזנה בבדיקה חיה לסיום שלב.", "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקות עצמן חזקות ושונות זו מזו: פאזל פוליאומינו בשתי ידיים, הטיה וקריאת פס אור ומשיכה איטית, ומקדח קשת עם לחץ וקוטר. הרמות מוסיפות כללים אמיתיים (קוד בלבד).",
+    "worst": "ההוראה של האצבע השנייה הפוכה מהקוד, ובמחשב הגלגלת לא מסובבת חלוק. ילד לא יבין איך מסובבים, והפאזל נתקע.",
+    "prototype": "חלוקים שנראים כלבנים, גוף וחבל מקופסאות, רשת משבצות לבנה, ואין דמות בפריים.",
+    "needs_live": [ "האם פאזל האריזה כיפי בלי צל (רמה 2)", "תחושת המשקל בהרמה (איחור 0.15 ש') וב-גוף האבן (איחור 0.3 ש')", "האם פס האור בחילוץ נראה במסך טלפון", "נוחות שני אגודלים במקדח הקשת", "עוצמת הצלילים והאם השריקה של המקדח מעצבנת", "החילוץ, החוטמים וההקפה כלל לא צולמו: הרובוט לא הניח אף חלוק" ]
+  },
+  "sources_flags": [
+    { "claim_he": "כותרת הסיום מצטטת 'ואחד קרן ואחד קרן, אמה על אמה' בשם מידות ג, א; לא מצאתי שזה לשון המשנה שם", "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו. src/game/h134/pack.js:184 endSub", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "על הנייר שלב 11 הוא מהשלבים החזקים במכניקה: שלוש מיומנויות שונות של שתי ידיים, ולכל רמה יש כלל חדש. בפועל ההוראה של הסיבוב הפוכה, במחשב הגלגלת לא מסובבת חלוק, וחפצי העבודה הם קופסאות על לוח משבצות, בלי דמויות. מהשלב צולמה רק התחנה הראשונה, ולכן רוב השלב דורש בדיקה חיה."
+}

@@ -1,0 +1,207 @@
+{
+  "row": "b161:b164=tzvira1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק לשפיכה, גרירה לגריפה, קליק על גוש, כפתור השתחוו", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:93-104" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (הגלגלת מטופלת בזמן משחקון); measure:profiles.pc.controls.zoomOutWorks=false נמדד רק במצב הליכה (st.act=null), לא בתוך המשחקון" },
+        { "test_he": "גלגלת בהליכה ליד התחנה", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:160-165 (אין בדיקת כפתור); act-stations5.js:96 (קליק ימני על הלוח שופך את הערמה); act-stations5.js:99 (כל לחיצה אחרת הופכת לגריפה); measure:controls.probes[right-drag].lookAround=false. התפריט עצמו חסום: act3d.js:157" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space reacted=false; code:src/game/h109/director.js:399 (רק Esc ביציאה ממבט על)" },
+        { "test_he": "גרירה לא מתנתקת", "result": "unknown", "evidence": "code:src/game/h161/act-stations5.js:100-104 (הסמן הווירטואלי זז משבצת אחת לכל אירוע תנועה, ציר אחד בלבד); דורש בדיקה חיה" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (לוח משבצות שטוח וכפתור מגע עגול בפינה)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-398 (גלגלת למבט על קיים בקוד); הצביטה חסומה על שכבת act3d (shared.md §2); הבדיקה הרובוטית רצה רק בהליכה: measure:controls.stateBefore=walk|tzvira1|null" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:84 (tzOrg: הלוח במיקום קבוע על המסך, לא מוקרן מהמזבח) + h139/act3d.js:154-156 (שכבה במסך מלא) + director.js:368 (במבט על רק השורה מוסתרת): הלוח נשאר צף ומקבל קליקים כשהעולם זז. השערה ממקור הקוד, דורש בדיקה חיה" },
+        { "test_he": "המצלמה לא חותכת גאומטריה ולא נתקעת", "result": "pass", "evidence": "still:pc/07-play-early.jpg, still:pc/08-play-mid.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "במחשב: משבצת 52px, לוח 340px = 21% מהרוחב (code:act-stations5.js:84; still:pc/08). בטלפון: משבצת 21.7px כי c=min(52,(360-230)/6) (still:phone/06-play-mid.jpg)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (אין כוהן בפריים כלל)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:92 (מצלמה קבועה KE.cam)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין צילום סיום)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h161/m-ketoret.js:36-44 (מודל משבצות דו־ממדי, אין פיזיקה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (לוח הגחלים התלת־ממדי יושב על ראש המזבח); code:act-stations5.js:93" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:42 (הגחלים עוברות בין משבצות בקפיצה מספרית); act-stations5.js:94 (התיבה בעולם אחידה ולא משתנה עם הגריפה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:40-41 (גריפה מעבירה רק מגבוה לנמוך, לעולם לא מחמירה); :39 (קנס הזר רק מרמה 2); :25-28 (מקום הערמה לא משנה את הכמות או הניקוד): שפשוף אקראי של כל הלוח והקשה על הגוש מגיעים לזהב" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg (מזבח הזהב בהיכל, המנורה והפרוכת ברקע)" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h161/world161.js:15-19 (תיבה כתומה אחידה, רק אם יש משמרת פתוחה); code:src/game/h164/plan164.js:145,205 (אין משמרת = לא נרשם; בסוף משמרת st.shift=null והתיבה נעלמת). איכות הפיזור לא נשמרת בעולם" },
+        { "test_he": "הכלים והדמויות של העבודה יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:189-195 (end מסיר את כל הקבוצה: הכוהן S.k ותיבת הגחלים); אין צילום סיום לאישור (measure:play.ended=false). המחתה עצמה אף פעם לא נבנתה בתלת־ממד" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:109 (snapAt רק ב-heap); h164/plan164.js:122 (נשמר רק בתוך משמרת): כל הגריפה ושבירת הגושים אובדות ברענון. measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js:49 (ended), h157/kit157.js:78, h139/act3d.js:139 (A.finished)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h161/m-ketoret.js:24,52 (pourAt ו-bow נעולים לפי phase); kit160.js:37 (D.done חוסם)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']; קוד: נשמרת רק הערמה (act-stations5.js:109)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors (לא נבדק); code:src/game/h164/plan164.js:141 (כל משחק חוזר מוסיף כוכבים בלי תקרה)" },
+        { "test_he": "קלט בזמן מבט על לא משנה את המשחקון", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154-160 (השכבה נשארת עם pointer-events:auto ו-dn לא בודק מבט על); director.js:368. השערה מהקוד, דורש בדיקה חיה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החפץ שעובדים עליו הוא לוח משבצות שטוח על המסך, לא גחלים על המזבח",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:111-121 (draw: 36 ריבועים מעוגלים על קנבס דו־ממדי)" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:93 (בעולם: תיבה אחת 0.9×0.04×0.9)" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "הילד רואה טבלת ריבועים צבעוניים צפה מעל המזבח, כמו משחק לוח בטלפון. אין גחלים, אין מחתה, אין עשן. כותרת הקובץ עצמה אומרת 'בלי רשתות מצוירות כרשת', והמסך הוא רשת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:13 (panel) / src/game/h139/act3d.js:153",
+      "fix_he": "לבנות את מצע הגחלים כגאומטריה על ראש המזבח (36 תאים בגובה משתנה עם חומר גחלת זוהר), לקלוט את הקליקים בהקרנה על המשטח, ולהוסיף מחתה תלת־ממדית שזזה עם העכבר.",
+      "retest_he": "צילום אמצע משחק: רואים ערמת גחלים בנפח על המזבח והמחתה, בלי לוח ריבועים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון כל משבצת 22 פיקסלים והגוש 7 פיקסלים",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:84 (c=min(52,(H-230)/6) → 21.7 ב-360)" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "אגודל מכסה שלוש משבצות. לגרור משבצת אחת לשכנה או לפגוע בגוש קשה מאוד, והטעות נראית כאשמת הילד.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להגדיל את משטח העבודה בטלפון (לפחות 48px לתא), או לעבור למצע תלת־ממדי שתופס חצי מהמסך.",
+      "retest_he": "מדידת גודל תא ב-800×360 וב-640×360: 48px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור הימני עושה עבודה במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:160-165 (dn לא בודק e.button)" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:96-99" }, { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" } ],
+      "child_impact_he": "שחקן מחשב שלוחץ ימני כדי להסתכל סביב (כלל 61) שופך את הערמה בלי כוונה, או מתחיל גריפה. אין דרך להסתכל סביב בעכבר בכלל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:160",
+      "fix_he": "ב-act3d: כפתור ימני ואמצעי לא נכנסים ל-claim ועוברים למבט של הבמאי (lookCandidate).",
+      "retest_he": "גרירה ימנית בזמן השפיכה ובזמן הגריפה: המצלמה מסתובבת, הלוח לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל: לא בהליכה ולא במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape reacted=false, moved=0" }, { "type": "code", "ref": "src/game/h109/director.js:399 (רק Esc במבט על)" } ],
+      "child_impact_he": "ילד בן 13 במחשב מצפה ש-WASD יזיז את הכוהן לתחנה ושרווח יעשה 'השתחוו'. שום מקש לא עושה דבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/twin.js (אין keydown)",
+      "fix_he": "WASD/חצים להליכה בשכבת twin; רווח או Enter לפעולת הסיום של התחנה (כאן השתחוו); Esc ליציאה.",
+      "retest_he": "הליכה במקלדת לתחנה והשתחוות ברווח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלוח קבוע במסך ולא קשור למזבח: בזום הוא נשאר צף וממשיך לקבל קליקים",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:84 (tzOrg בפיקסלי מסך)" }, { "type": "code", "ref": "src/game/h139/act3d.js:154-160" }, { "type": "code", "ref": "src/game/h109/director.js:368,397" } ],
+      "child_impact_he": "גלגלת אחורה: העולם מתרחק והמזבח קטן, אבל הלוח נשאר באותו מקום ובאותו גודל. במבט על הלוח מכסה את ההר, וגרירה לסיבוב העולם עלולה לגרוף גחלים במקום.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "לעגן את משטח העבודה בעולם (הקרנה של פינות המזבח), ובמבט על להסתיר את שכבת act3d ולכבות לה pointer-events.",
+      "retest_he": "גלגלת צעד אחד ועד מבט על: הלוח נצמד למזבח או נעלם, וגרירה במבט על מסובבת את העולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שפשוף אקראי מנצח: הגריפה לא יכולה להחמיר",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-ketoret.js:40-42 (רק מגבוה לנמוך, d<=0.001 → flat)" }, { "type": "code", "ref": "src/game/h161/m-ketoret.js:39 (קנס הזר רק מרמה 2)" }, { "type": "code", "ref": "src/game/h161/m-ketoret.js:22-28 (מקום השפיכה לא משנה את הניקוד)" } ],
+      "child_impact_he": "ברמה 1 אפשר לקשקש עם העכבר על כל הלוח בלי לחשוב, להקיש על הגוש, ולקבל 'מושלם'. גם בחירת מקום הערמה לא משנה כלום. אין החלטה ואין טעות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לגריפה מחיר: גחלים שנדחפות חזק מדי מתפזרות או נכבות, מספר משיכות מוגבל לציון זהב, או שמקום הערמה קובע כמה עבודה צריך.",
+      "retest_he": "בוט שגורר אקראית 60 שניות לא מגיע לזהב ברמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגריפה נגררת אחרי העכבר: משבצת אחת לכל אירוע תנועה, ציר אחד",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:100-104" } ],
+      "child_impact_he": "תנועה מהירה של העכבר מזיזה פחות ממה שנראה; תנועה באלכסון הופכת למדרגות. הגריפה מרגישה לא מדויקת.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "בכל אירוע לעבור על כל המשבצות שבין הנקודה הקודמת לנוכחית (קו ברזנהאם).",
+      "retest_he": "גרירה מהירה לאורך 5 משבצות: 5 העברות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מה שנשאר בעולם הוא תיבה כתומה אחידה, ורק עד סוף המשמרת",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/world161.js:15-19" }, { "type": "code", "ref": "src/game/h164/plan164.js:145,205" } ],
+      "child_impact_he": "מצע מושלם ומצע עקום נראים בעולם אותו דבר. אחרי המשמרת הוא נעלם, ובדף התחנה בלי משמרת לא נשמר כלום.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לשמור את מפת הגבהים (out.bed) ולצייר אותה על המזבח עד ההקטרה; אחר כך אפר שנשאר.",
+      "retest_he": "שני משחקים, אחד מושלם ואחד עקום: מבט מלמעלה מראה הבדל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את כל הגריפה",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:109 (snapAt: ['heap'])" }, { "type": "code", "ref": "src/game/h164/plan164.js:122" }, { "type": "measure", "ref": "v2.errors: edge cases skipped" } ],
+      "child_impact_he": "ילד שגרף דקה ורענן חוזר לערמה הראשונה.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:46",
+      "fix_he": "לשמור תמונת מצב גם בסוף כל גרירה ובשבירת גוש (מוגבל בקצב).",
+      "retest_he": "רענון אחרי 10 גרירות: הלוח חוזר כפי שהיה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שני קליקים מסיימים את התחנה וכל חזרה מוסיפה כוכבים",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-ketoret.js:52-58 (השתחוו בכל רגע, מינימום 10)" }, { "type": "code", "ref": "src/game/h164/plan164.js:141 (st.stars += stars בלי תקרה)" } ],
+      "child_impact_he": "שפיכה והשתחוויה מייד = כוכב, שוב ושוב. אפשר לצבור כוכבים בלי לגרוף.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h164/plan164.js:141",
+      "fix_he": "כפתור השתחוו נדלק רק אחרי ניסיון אמיתי, וכוכבים בחזרה רק על שיפור מהשיא.",
+      "retest_he": "שפיכה והשתחוויה מייד 5 פעמים: מונה הכוכבים לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב: 2.35 מיליון משולשים ו-390 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2348736, calls=263; load[play-mid].triangles=2082778, calls=390" } ],
+      "child_impact_he": "בטלפון אנדרואיד פשוט ייתכן גמגום. לא הוכח, דורש מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "קיטוע לפי מרחק והסתרת חלקי עולם מחוץ להיכל בזמן התחנה.",
+      "retest_he": "renderer.info בתחנה: מתחת ל-500 אלף משולשים ו-300 קריאות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המצב נעול היטב: שפיכה, השתחוויה וסיום מוגנים מכפילות, ואין שגיאות בקונסול. התחנה במקומה האמיתי ליד מזבח הזהב.",
+    "worst": "העבודה נעשית על לוח ריבועים שטוח שצף מעל המזבח, וגריפה אקראית מגיעה לזהב כי אי אפשר להחמיר.",
+    "prototype": "לוח המשבצות הדו־ממדי, התיבה הכתומה האחידה בעולם, אין מחתה, אין מקלדת, והכפתור הימני משמש כקליק עבודה.",
+    "needs_live": [
+      "זום בגלגלת בתוך המשחקון והתנהגות הלוח במבט על (הרובוט בדק רק בהליכה)",
+      "משחק שלם עד הסוף, צילום סיום ומשיכה לאחור (הרובוט לא שיחק: play.drivenBy=none, ended=false)",
+      "רמות 2 ו-3 (דולגו מחוסר זמן)",
+      "רענון באמצע וכניסה חוזרת (דולגו)",
+      "דיוק הגריפה בעכבר מהיר",
+      "ביצועים בטלפון אמיתי מול 2.3 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "פיח על הזר כשגחלת נדחפת מהקצה: לא מצאתי מקור, נראה המחשה בלי סימון", "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'", "verified": false },
+    { "claim_he": "הגחלים הלוהטות לפס האמצעי (רמה 3) מסומן בקוד [מח] בלי מקור", "rule_or_source": "כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שמתנהלת על לוח משבצות דו־ממדי במקום על גחלים במזבח; במחשב אין מקלדת, הכפתור הימני עושה עבודה במקום להסתכל, והלוח לא קשור לעולם בזום. במכניקה גריפה אקראית תמיד מנצחת. הראיות חלקיות: הרובוט לא שיחק עד הסוף, ורמות 2–3 ומצבי הקצה לא צולמו."
+}

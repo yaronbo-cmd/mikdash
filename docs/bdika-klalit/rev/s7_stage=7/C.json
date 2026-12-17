@@ -1,0 +1,226 @@
+{
+  "row": "s7:stage=7",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h129/model.js:448 (דחף הקשת לפי משקל), model.js:502 (LOADS: טריז נושא עומס לפי סדר), model.js:282-290 (נדנוד הדלי והקצב)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-stage-20s.jpg — שורת הוראה של 17 מילים; אי אפשר לדעת בלי ילד" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h129/model.js:63-65 — שלוש מדרגות בלבד (40/20/10), כל נזק מוריד ל-10; בתוך 'נקי' אין הבדל בדיוק" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h109/director.js:1074 (sumChoice 'again' → goKind)" },
+        { "test_he": "אין זמן מת / אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h129/model.js:438 + model.js:464 — בחלק א' הצוות מניח אבן כל 3 שניות (10 אבנים ≈ 30 שניות) והשחקן מחזיק אצבע; הקצב בידי הצוות ולא בידי השחקן" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא נגע במשחק; מהקוד יש חריקה רציפה לפי הלחץ (vault.js:320)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h129/model.js:461 — הקשת מחכה לאגודלים, לא נועלת אותם" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h129/vault.js:315,371,440 — X.quick (הבזק, צליל, מילה, רטט) + V.thud/V.knock" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h129/vault.js:312-315 — טעות: שורה וגניחה; מושלם: 'מחזיק!' עם quick" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:614,1022-1024 (perfectScreen ב-endAct בלבד)" },
+        { "test_he": "המשוב נראה על החפץ ולא מוסתר", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg, still:pc/07-stage-20s.jpg — גלולת 'המטרה' וסרגל העליון יושבים על ראש הקשת, בדיוק במקום שבו 'אור נכנס בתפר' (vault.js:313); חוט האנך ברדיוס 0.01 (vault.js:180) כמעט לא נראה בטלפון" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h129/world.js:30,49 (קופסה עם צבע שטוח, בלי טקסטורה); vault.js:158-166 (התמוכות והלוחות שנוגעים בהם: קופסאות); still:pc/07-stage-20s.jpg" },
+        { "test_he": "אבן, עץ, מתכת, מים נבדלים", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg — אבני הקשת חלקות ואפורות כמו טיח מול קירות גזית עם טקסטורה; העץ מזוהה רק בצבע חום. המים בגולה עם שיידר משלהם (golah3d.js:279) — לא צולמו" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h129/vault.js:202 — קובייה חשופה שהבנאים 'מסתתים'; still:phone/06-stage-45s.jpg (הקובייה האפורה במרכז)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg — הקשת, הפיגום והתמוכות נקראים" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "pass", "evidence": "code:src/game/h129/vault.js:205-206 (בנאים עם אזמל ופטיש); still:pc/07-stage-20s.jpg (שני בנאים בתנועה)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h129/model.js:437-440 (קשת סימטרית → צד על סלע → 4 זוגות טריזים ועומס תלוי סדר), model.js:273-279 (עומק ושקתות), model.js:245-255 (סומכין ברמה 3)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] — לא צולמה אף רמה מעבר לפתיחת vaultN" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h129/model.js:499 (WEDGE: כל הטריזים נראים אותו דבר, צריך לקרוא חריקה ואבק)" },
+        { "test_he": "אותה חוויה בכל קלט (עכבר מול מגע)", "result": "fail", "evidence": "code:src/game/h129/model.js:461,468 + vault.js:165 — בעכבר הצוות מחזיק תמיד את הרגל הימנית; ב-vaultS הימנית על סלע, ולכן במחשב חלק א' ברמות 1 ו-2 הוא אותה פעולה ביד אחת" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — vaultM עם דחף פי 3 וקצב 1.5 שנ' (model.js:439); דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h129/sound129.js:47 (scrape), :49 (rope), :51 (creak לפי לחץ)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h129/vault.js:315,371; director quick ting (shared.md §6)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:52-54 (groan, dust, crack); rope(inBeat=false) מחוספס" },
+        { "test_he": "צליל לסיום, ייחודי", "result": "fail", "evidence": "code:src/game/h129/vault.js:315,440 — אותו V.thud ל'מחזיק!' (צעד) ול'עומדת!' (סוף), וה-knock של טריז שיצא הוא ה-knock של אבן שהונחה (vault.js:238,371)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:47,51 — לולאה אחת לכל קול רציף, setTargetAtTime" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:16,30,58 (muted, frame)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h109/director.js:646-650 (ביקורים חוזרים לכל שלב), model.js:245 (הדיין שיוצא משתנה בכל משחק)" },
+        { "test_he": "רמה עולה בביקור", "result": "fail", "evidence": "code:src/game/h109/director.js:655,663-668 — הביקור נפתח ברמה הגבוהה שהושלמה; בשלב 7 כל סוג כבר סיים רמה 3, אז אין רמה לטפס אליה" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h129/model.js:651-652 (marks), pack.js:123-124 (הנזק נשאר ונכתב בסיכום)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess — יש כוכבים ו'חותם שלמות' (director.js:708), אין שיא אישי מוצג לתחנה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החפצים שנוגעים בהם הם קופסאות בצבע אחיד בלי טקסטורה",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/world.js:30 (std: צבע + flatShading, בלי map)" },
+        { "type": "code", "ref": "src/game/h129/world.js:49 (box)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:158-166 (התמוכה והלוח שהאגודל לוחץ עליהם)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:202 (קובייה חשופה שהבנאים מסתתים)" },
+        { "type": "code", "ref": "src/game/h129/world.js:67-69,93-94 (אבני ספסל ועמודי סופר מקופסאות)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על בלוק חום חלק ורואה קשת אפורה חלקה מול קירות אבן אמיתיים. זה נראה כמו שרטוט, לא כמו אבן ועץ.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h129/world.js:27-49 (וכך בכל תיקיות השלבים, shared.md §8)",
+      "fix_he": "טקסטורת אבן ועץ (texAshlar/texWood שכבר קיימות ב-tex.js) לאבני הקשת, לתמוכות, לטריזים ולספסל; קצוות משופעים; להחליף את הקובייה באבן מסותתת חלקית.",
+      "retest_he": "צילום vaultN ב-800×360: אבן, עץ וטיח נבדלים במבט; אין קופסה חלקה בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המד המרכזי, חוט האנך, דק מכדי לראות בטלפון",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:180 (cord רדיוס 0.01 בקשת קטנה)" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'שהרגל תיגע בחוט האנך', אבל החוט פחות מפיקסל אחד. הילד לא רואה אם הוא לוחץ נכון, ונשען רק על החריקה והאבק.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "חוט עבה יותר בעבודה, משקולת גדולה יותר, והבזק קטן על החוט כשהרגל נוגעת בו.",
+      "retest_he": "צילום מקרוב בטלפון: החוט והפער בין הרגל לחוט נראים בלי הגדלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולת המטרה מכסה את ראש הקשת, בדיוק במקום שבו אמור להופיע האור בתפר",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h129/vault.js:313 ('הכתר עולה ואור נכנס בתפר')" }
+      ],
+      "child_impact_he": "כשלוחצים חזק מדי, הסימן היחיד בעולם הוא אור בתפר העליון. בטלפון התפר הזה מתחת לגלולה ולסרגל, אז הילד לא רואה מה קרה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-pill jobs)",
+      "fix_he": "בזמן עבודה להעלים או להקטין את גלולת המטרה, או לכוון את המצלמה כך שראש הקשת נמוך יותר בפריים.",
+      "retest_he": "צילום טלפון של vaultN: כל אבני הקשת והתפר העליון גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חלק א' בקשת הוא בעיקר החזקת אצבע כחצי דקה בקצב של הצוות",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:438-440 (pace 3 שנ', 10/8/18 אבנים)" },
+        { "type": "code", "ref": "src/game/h129/model.js:464 (הצוות מניח אבן לפי הזמן)" }
+      ],
+      "child_impact_he": "אחרי ההבנה הראשונה, הילד מחזיק ומתקן קצת עד שהצוות מסיים. ההצלחה תלויה בסבלנות יותר מבמיומנות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לשחקן לקבוע את הקצב (הקשה על הכתף מורידה אבן), או לקצר ולהוסיף אירועים (דחף פתאומי כשאבן נוחתת).",
+      "retest_he": "יומן אירועים: זמן חלק א' ומספר תיקוני לחץ; בבדיקה חיה: האם ילד מחפש מה לעשות בזמן ההחזקה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב, חלק א' ברמות 1 ו-2 של הקשת הוא אותה פעולה ביד אחת",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:461,468 (opt.mouse: הצוות מחזיק את R)" },
+        { "type": "code", "ref": "src/game/h129/model.js:439 (vaultS: R על סלע)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:165" }
+      ],
+      "child_impact_he": "באיפיון רמה 2 היא 'שתי הידיים מרגישות דבר שונה'. בעכבר הימנית תמיד מוחזקת, אז ההבדל נעלם וההחזקה שוב זהה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בעכבר: מקש או כפתור ימני לרגל השנייה, או להעביר את העכבר בין הרגליים כשהצוות מחזיק רק לרגע.",
+      "retest_he": "שחזור vaultN ו-vaultS בעכבר: הפעולה בחלק א' שונה ברמה 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בביקור חוזר אין רמה לטפס אליה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:655,663-668 (פתיחה ברמה הגבוהה שהושלמה, מקסימום 3)" },
+        { "type": "code", "ref": "src/game/h129/model.js:638-640 (כל סוג כבר מגיע לרמה 3 בבנייה)" }
+      ],
+      "child_impact_he": "מי שחוזר לגזית, לגולה או לקשת מקבל שוב בדיוק את הרמה האחרונה. אין 'עכשיו קשה יותר'.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h109/director.js:646-700",
+      "fix_he": "רמת ביקור רביעית לכל תחנה (למשל קמרון עם טבעת שנייה, בור 40 אמה), או אתגר שיא אישי מוצג.",
+      "retest_he": "שלב 7 גמור → ביקור: התחנה נפתחת במשהו חדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד גס: שלוש מדרגות בלבד",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:63-65" }
+      ],
+      "child_impact_he": "משחק כמעט מושלם ומשחק עם טעות קטנה אחת יכולים לקבל אותו ציון. קשה לראות שיפור.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/score.js:32",
+      "fix_he": "ציון רציף בתוך 'נקי' (זמן תיקון, מספר אזהרות) לצד הכוכבים.",
+      "retest_he": "שני משחקים עם הבדל קטן בדיוק מקבלים ציונים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל לצעד מושלם ולסוף הקשת",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:315,440 (V.thud)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:238,371 (V.knock)" }
+      ],
+      "child_impact_he": "'מחזיק!' ו'עומדת!' נשמעים אותו דבר; הרגע הגדול לא נשמע גדול יותר.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל סיום משלו לקשת שעומדת (הדהוד עמוק + הנבל), שונה מהחבטה של צעד.",
+      "retest_he": "יומן צלילים: שמות שונים לצעד ולסוף.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקות עצמן חכמות: דחף קשת שיורד עם המשקל, טריזים שנושאים עומס לפי סדר (model.js:502), ודלי שמתנדנד לפי הקצב. הרמות מוסיפות כלל אמיתי בכל תחנה.",
+    "worst": "המראה של העבודה: קופסאות חלקות בצבע אחיד, קשת שנראית כמו טיח, וחוט האנך שהוא המד המרכזי כמעט לא נראה בטלפון ומוסתר בחלקו על ידי גלולת המטרה. גם שורת ההוראה ארוכה (17 מילים).",
+    "prototype": "התמוכות, הלוחות, הטריזים, אבני הספסל ועמודי הסופרים נבנו מקופסאות בלי טקסטורה; הקובייה שהבנאים מסתתים היא קובייה חשופה.",
+    "needs_live": [
+      "האם ילד נהנה מחלק א' (החזקה כחצי דקה) או משתעמם",
+      "תחושת הדחף מתחת לאצבע וזמן התגובה",
+      "קצב המשיכה בגולה: האם מרגישים את הנדנוד",
+      "עוצמת הצלילים המסונתזים והאם החריקה מספיקה כמד",
+      "אף מסלול משחק לא צולם: הרובוט לא נגע (inputCount=0), אין צילום של הגזית, הגולה, הטריזים או הלילה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקות של שלב 7 עמוקות והרמות שונות באמת בקוד, אבל הראיות מכסות רק את פתיחת הקשת הראשונה בלי נגיעה. מה שכן נראה: חפצי עבודה מקופסאות בלי חומר, מד שלא נראה בטלפון וגלולה שמכסה את ראש הקשת. לא מאושר."
+}

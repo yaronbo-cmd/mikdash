@@ -1,0 +1,173 @@
+{
+  "row": "ulam:stage=1chevel",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כיוון, צורת הלולאה, סיכון) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:472-480 (סטיק צף בכל זווית) + code:src/game/ulam/chevel/model.js:539-554 (פסילה לפי שובל)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-intro.jpg (כרטיס פתיחה של שני משפטים ושלוש מטרות באחוזים; צריך ילד אמיתי)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/chevel/model.js:572-578 (אחוז השיא קובע את הדרגה) + code:src/game/ulam/chevel/levels.js:69-74" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:849-852,876 + code:src/game/ulam/chain.js:100 + code:src/game/ulam/index.js:243 (כרטיס 'המשך', שרשרת סיום, 'שוב', ושוב כרטיס פתיחה)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:809-833 (הכהן הולך כל הזמן, אין המתנה בתוך סיבוב)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[2].firstFeedback=null (הקשה על הקנבס; לסטיק אין צליל, רק ציור) — דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:460-505 (אין נעילה; רק 900ms לפני כרטיס הסיום, view.js:848)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:559-578 (גל צביעה, 18 ניצוצות, '+N%', chime+rise, רטט, קפיצת האחוז)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:592-598,610-622 (מושלם: 44 ניצוצות זהב, קונפטי, צליל perfect; טוב: 30, צליל stamp)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם ולא על צעד ביניים", "result": "pass", "evidence": "code:src/game/ulam/chain.js:27-28 (מושלם! במסך מלא אחרי הסיבוב) + code:src/game/ulam/chevel/view.js:838-844 (100%)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "code:src/game/ulam/chevel/view.js:571,714-726 (ה-'+N%' נולד 1.5 משבצות מעל נקודת הסגירה ועף 1.3 שנ'); אין רצף פריימים (measure:profiles.pc.bursts={})" },
+        { "test_he": "טעות מוסברת (מה קרה)", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:849-852 (הכרטיס 'החבל נקרע' בלי סיבה) מול code:src/game/ulam/chevel/model.js:435 (overWhy/overBy קיימים ולא מוצגים)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:221-254 (הכהן = עיגול גלימה + עיגול ראש במבט מלמעלה) + still:pc/10-end-budget.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:95-182 (רצפת אבן גיר, עמודים, קיר גזית ואבני נגף אפורות, כל אחד בגוון משלו)" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "still:phone/06-play-early.jpg (ציור דו־ממדי מלוטש: שולי חלקה מעוגלים, צל, חבל שזור; לא צורות זמניות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-play-early.jpg (הכהן שלי, החלקה ושני היריבים עם סמל האופי ברורים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:228-234 (רק ידיים שמתנדנדות בעיגול; אין דמות מ-dmuyot) + shared.md §8 (ulam = ציור 2D)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "fail", "evidence": "code:src/game/ulam/chevel/levels.js:77-79 (שלב 1→2: רק מהירות יריב 7→8; שלב 3: עמוד אחד במרכז)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו שלבים 2 ו-3)" },
+        { "test_he": "קבוצות השלבים מוסיפות כלל חדש", "result": "pass", "evidence": "code:src/game/ulam/chevel/levels.js:80-88 (חמדן ועמודים, צייד וקיר עם פתח, אבני נגף)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/ulam/chevel/levels.js:77 (העזרה היחידה: יריבים איטיים בשלב 1; אין צל או רמז שיורדים)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/ulam/chevel/levels.js:91-95 (סף המושלם הורד כי שחקן תסריטי לא הגיע אליו; דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:824 (rope כשיוצאים מהחלקה) + measure:profiles.pc.eventLog.sounds (rope, tap, m3start)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:572 (chime+rise, סגירה גדולה m3cascade)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:597 (perfect) + code:src/game/ulam/chain.js:71 (fanfare)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:847 (soft) + measure:profiles.phone.eventLog.sounds (soft בסוף)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:839 (fanfare ב-100%) + code:src/game/ulam/chain.js" },
+        { "test_he": "צליל ייחודי לכל רגע (לא שם שנופל לשקט)", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:642 (S('warn')) + code:src/game/ulam/base.js:82-87 + code:src/game/audio.js:606 (אין warn בערכה ואין כינוי: שקט)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/ulam/chevel/view.js:642 (אזהרה פעם בשנייה); לסגירות אין ויסות — דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:90-98 (muted לפי ההגדרות)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי)", "result": "pass", "evidence": "code:src/game/ulam/chevel/index.js:33-45 (12 שלבים נפתחים בהדרגה) + code:src/game/ulam/chain.js:35,71 (שיא חדש!)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:419-423,801 (פס עם דגלי מטרה וסימן שיא) + still:pc/01-open.jpg (כוכבים לכל שלב)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "shared.md §2 (ulam: אין מצלמה ואין עולם); כלל 55 בעל המשחק: חבלי המדידה נשארים בהר" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכהנים הם עיגולים שטוחים במבט מלמעלה, לא דמויות המשחק",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/view.js:221-254" }, { "type": "still", "ref": "pc/10-end-budget.jpg" }, { "type": "still", "ref": "phone/06-play-early.jpg" } ],
+      "child_impact_he": "הילד רואה דיסקית לבנה עם טבעת כחולה. זה מלוטש ונקי, אבל זה לא הכהן שהוא מכיר מהעולם, וזה נראה כמו משחק אחר שהודבק.",
+      "systemic": true, "layer": "assets", "shared_code": "docs/bdika-klalit/shared.md §8 (ulam = ציור 2D פרוצדורלי)",
+      "fix_he": "החלטה של בעל המשחק: או לאשר במפורש סגנון 2D לאולם, או לצייר את הכהן מלמעלה מתוך הדמות התלת־ממדית (sprite מרונדר מ-dmuyot) עם הליכה.",
+      "retest_he": "צילום אמצע משחק בטלפון: הכהן מזוהה כדמות מהמשחק.", "needs_live": false
+    },
+    {
+      "title_he": "כרטיס 'החבל נקרע' לא אומר מה קרה",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/view.js:849-852" }, { "type": "code", "ref": "src/game/ulam/chevel/model.js:435" }, { "type": "still", "ref": "phone/08-end-budget.jpg" } ],
+      "child_impact_he": "הסיבוב נגמר והילד לא יודע אם הוא דרך על החבל של עצמו, אם יריב חתך לו, או התנגשות ראשים. קשה ללמוד מה לעשות אחרת.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להציג את M.overWhy/overBy: 'הזהיר האדום דרך על החבל שלך' / 'דרכת על החבל של עצמך', ולהקפיא לרגע את המצלמה על נקודת החיתוך עם עיגול אדום.",
+      "retest_he": "שלושת סוגי הפסילה: לכל אחד שורה אחרת וסימון במקום.", "needs_live": false
+    },
+    {
+      "title_he": "ניסיון חוזר דורש כ-4 הקשות וכרטיס פתיחה בכל פעם",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/view.js:848-852,876" }, { "type": "code", "ref": "src/game/ulam/chain.js:100" }, { "type": "code", "ref": "src/game/ulam/index.js:243" } ],
+      "child_impact_he": "ב-Paper.io נפסלים ולוחצים פעם אחת. כאן: המתנה, 'המשך', שרשרת הנקודות, 'שוב', ושוב כרטיס הסבר ו'יוצאים למדוד!'. אחרי 3 נפילות מהירות זה מתיש.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/ulam/chain.js:100",
+      "fix_he": "בכרטיס הנפילה כפתור 'שוב' גדול שמתחיל מיד; כרטיס הפתיחה רק בפעם הראשונה בשלב.",
+      "retest_he": "מנפילה לסיבוב חדש: הקשה אחת, פחות משנייה.", "needs_live": false
+    },
+    {
+      "title_he": "שלבים 1–3 כמעט זהים: רק מהירות יריב ועמוד אחד",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/levels.js:77-79" }, { "type": "measure", "ref": "levels=[] (שלבים 2–3 לא צולמו)" } ],
+      "child_impact_he": "שלב 2 מרגיש כמו שלב 1 עם יריבים טיפה מהירים יותר. אין כלל חדש עד שלב 4.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להכניס כבר בשלב 2–3 משהו חדש לשחק בו (עמוד כבר בשלב 2, חמדן אחד בשלב 3), ולתת בשלב 1 עזרה שיורדת (למשל קו מקווקו שמראה את השטח שייסגר).",
+      "retest_he": "צילום שלבים 1, 2, 3: שלושה מצבים שונים בעין.", "needs_live": false
+    },
+    {
+      "title_he": "צליל האזהרה כשיריב ליד החבל לא נשמע",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/view.js:642" }, { "type": "code", "ref": "src/game/ulam/base.js:82-87" }, { "type": "code", "ref": "src/game/audio.js:606" } ],
+      "child_impact_he": "רגע הסכנה הכי חשוב במשחק מסומן רק בציור (חבל מהבהב ו'!'). מי שמסתכל על האצבע לא שומע שמשהו מתקרב.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "להוסיף 'warn' לערכה או לכינויים; ובכלל: base.sfx ידווח בקונסול על שם שנופל לשקט.",
+      "retest_he": "יומן הצלילים בזמן שיריב מתקרב לחבל: warn מופיע ומתנגן.", "needs_live": false
+    },
+    {
+      "title_he": "הצלילים מושאלים ממשחק ההתאמה (m3start, m3cascade)",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/view.js:538,572" }, { "type": "measure", "ref": "profiles.pc.eventLog.sounds (m3start)" } ],
+      "child_impact_he": "סגירת שטח נשמעת כמו שלישייה במשחק אחר. אין קול של חבל נמתח ונמשך, אין 'שששש' של צביעה.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/audio.js:294,305",
+      "fix_he": "קול לחבל שנמתח לפי אורכו, וצליל סגירה שגובהו לפי גודל השטח.",
+      "retest_he": "האזנה חיה לשלוש סגירות בגדלים שונים.", "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם!' לסגירה יפה; רק הדרגה של כל הסיבוב חוגגת",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/view.js:568-579" } ],
+      "child_impact_he": "לולאה גדולה ומסוכנת שנסגרה בדיוק מקבלת אותו טקסט כמו קטנה, רק גדול יותר. אין רגע 'וואו' על מהלך נועז.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "סגירה של 5% ומעלה או סגירה שלוקחת שטח מיריב: 'מושלם!' זהב קופץ מהמקום (כלל 64), ורצף סגירות בלי פסילה.",
+      "retest_he": "סגירה גדולה: ארבע התגובות באותו רגע.", "needs_live": false
+    },
+    {
+      "title_he": "שום דבר מהמשחק לא נשאר בעולם",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/chevel/index.js:46-58 (מחזיר רק דרגה)" } ],
+      "child_impact_he": "יש שלבים ושיא, אבל המדידה לא משאירה סימן בהר. הסיבה לחזור היא רק כתרים.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/base.js",
+      "fix_he": "לשקול: שלב שהושלם מוסיף חבל מדידה או יתד באתר בעולם (כלל 55).",
+      "retest_he": "אחרי שלב: רואים סימן בעולם מהזום.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הלב של המשחק טוב: Paper.io אמיתי עם חוקי פסילה מדויקים, שלושה אופי יריבים וציון לפי שיא, וגל צביעה עם ניצוצות ו'+N%' על כל סגירה.",
+    "worst": "כשנפסלים לא יודעים למה, ולחזור לשחק לוקח 4 הקשות וכרטיס הסבר בכל פעם.",
+    "prototype": "הכהן הוא דיסקית שטוחה ולא דמות מהמשחק; שלבים 1–3 כמעט זהים; צלילים מושאלים ממשחק אחר וצליל אזהרה שלא נשמע.",
+    "needs_live": [
+      "האם ילד רוצה עוד סיבוב",
+      "זמן תגובה של הסטיק ותחושת ההיגוי באגודל",
+      "גל הצביעה והניצוצות בתנועה (הרובוט לא צילם אף סגירה)",
+      "האם ה-'+N%' מכסה את הכהן",
+      "עוצמת הצלילים והצטברות בסגירות רצופות",
+      "קיר קושי בשלבים 7–12"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הציטוט מיחזקאל מ, ג הוא מחזון המקדש העתידי, ומוצג כהמחשה במשחק על בית שני",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; view.js:537 'המחשה: ופתיל פשתים בידו וקנה המדה (יחזקאל מ, ג)'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה חזקה ומוכחת (Paper.io), עם פידבק סגירה טוב ומדרגות רמה ושיא. אבל הנפילה לא מוסברת, הניסיון החוזר ארוך, הכהנים הם עיגולים שטוחים ולא דמויות המשחק, ושלבים 1–3 כמעט זהים. לא מאושר."
+}

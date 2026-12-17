@@ -1,0 +1,555 @@
+{
+ "row": "b159:b164=nituach1",
+ "reviewer": "A",
+ "itemType": "shift",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:211 (החיתוך על גלולה דו־ממדית בשכבת קנבס) | code:src/game/h159/act-stations3.js:218 (הצנרת בלוח דו־ממדי) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:234 (משבצת = min(78,(H-260)/rows): בטלפון H=360 → רמה 1 50px, רמות 2–3 ‏33px) | code:src/game/h159/act-stations3.js:236 (מפרק: 52px רוחב, עובר) | measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:192,214 (קו הסכין האדום נמשך אחרי האצבע)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:188,192 (כל אצבע נתבעת כ'סכין' ו-S.path משותף לשתי האצבעות) | code:src/game/h139/act3d.js:110"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:157,116 (pointercancel → up) | code:src/game/h159/act-stations3.js:195 (המסלול מתאפס)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "unknown",
+     "evidence": "guess: המפרקים במרכז המסך (x 150–650 מתוך 800); כפתור 'פתחו' בפינה ימנית־תחתונה (code:src/game/h139/act3d.js:71). נוחות האגודל דורשת בדיקה חיה"
+    }
+   ]
+  },
+  "7": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:207 (שורת החיתוך 7 מילים, שורת ההדחה 11 מילים) | still:pc/09-end-budget.jpg"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:176-231 (אין A.hand בתחנה הזו, לעומת :82, :166, :334 באותו קובץ)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:207 (אין הדגמה כלל, רק טקסט)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:213 (בחיתוך: הקו הצהוב מסמן את המפרק הבא, עובר) | code:src/game/h159/act-stations3.js:228 (בהדחה: רק הברז מצויר, פתח היציאה לא מצויר) | still:phone/02-ready.jpg (בפתיחה אין הוראה לאן ללכת)"
+    }
+   ]
+  },
+  "9": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם וברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:199 (מפרק שגוי: 'קודם: X' 1.4 שניות, עובר חלקית) | code:src/game/h159/act-stations3.js:202,213 (עצם שבורה מסומנת ירוק כמו חיתוך נקי) | code:src/game/h159/act-stations3.js:204 (שפיכה: 'סובבו צינור' בלי לומר איזה, מקום השפיכה לא מצויר) | code:src/game/h139/act3d.js:151"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:188-189 (אין נעילת קלט אחרי טעות)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h159/m-nituach.js:85-97 (אין טיימר ואין הורדה; אבל הרצה ראשונה שגויה מגבילה את הניקוד לתמיד: 10 במקום 40, 20 במקום 40)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "unknown",
+     "evidence": "code:src/game/h159/m-nituach.js:89-90 (צריך ללחוץ 'פתחו' שלוש פעמים; אחרי זרם טוב אין מילה שאומרת 'עוד פעם', ההבדל בקערה הוא גוון חום) | code:src/game/h159/act-stations3.js:195 (הקשה או החלקה קצרה מ-3 דגימות נבלעת בשקט)"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg | still:phone/06-play-mid.jpg | still:pc/09-end-budget.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט) ; כפתורי התחנה font=10.5 | code:src/game/h139/act3d.js:177 (שורת הרמז מתכווצת עד 11px)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg (טקסט לבן על רצועה כהה). הסצנה עצמה כהה מאוד: still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:213 (מפרק שנחתך/ממתין: ירוק מול חום בלבד) | code:src/game/h159/act-stations3.js:226 (ניקיון קערה: שלושה גוונים של חום; רשת a/b: מסגרת צהובה או סגולה)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h159/kit159.js:21 (פעימת כפתור כ-1 הרץ)"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:199-207 (ציווי ברבים, בלי ילדותיות)"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-nituach.js:18 (העוקץ, החזה והגרה, שתי הדפנות, הקרביים) | code:src/game/h159/act-stations3.js:203 ('הדיחו', 'לשכת המדיחין') | still:phone/07-end-budget.jpg (גלולה בלי שום ציור של האבר)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:176-231"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "בהדחה לא רואים לאן המים צריכים לצאת",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:228"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-nituach.js:63-66"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:204"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "הילד מסובב צינורות בלי לדעת איפה היציאה. כל קצה פתוח נחשב שפיכה. הוא מקבל 'המים נשפכו: סובבו צינור' ולא יודע איזה. זה ניחוש, לא פאזל.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "לצייר את פתח היציאה (ניקוז) בקצה הלוח, לסמן באדום את נקודת השפיכה אחרי 'פתחו', ולהדגיש את הצינור שגרם לה.",
+   "retest_he": "צילום של לוח ההדחה ברמה 1 בטלפון: רואים ברז ויציאה. אחרי שפיכה רואים איפה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "חותכים גלולה שטוחה על המסך, לא את האבר בעולם",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:211-213"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:183-184"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הילד רואה מלבן בז' עם קווים מקווקווים. אין אבר, אין סכין, אין שולחן. הגלולה מסתירה את השולחן ואת הכהן. אין שום קשר בין מה שהוא עושה לבין העולם.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:153-156 (שכבת קנבס מלאה לכל תחנות שלב ב)",
+   "fix_he": "לחתוך על חפץ תלת־ממדי על שולחן השיש (לפי האיפיון: תרשים זהב של ששת הנתחים), עם המפרקים מסומנים עליו.",
+   "retest_he": "צילום בטלפון בזמן החיתוך: השולחן, הנתח והכהן נראים, ואין לוח דו־ממדי שמכסה אותם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין יד־רמז ואין הדגמה של תנועת החיתוך",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:176-231"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:82"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:166"
+    }
+   ],
+   "child_impact_he": "'חתכו בקו אחד' לא אומר לאן מושכים. ילד בן 9 יקיש על הקו הצהוב, ושום דבר לא יקרה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h159/kit159.js:37 (stationAct נותן רק טקסט)",
+   "fix_he": "יד שמושכת קו אנכי דרך הקו הצהוב, ונעלמת אחרי החיתוך הראשון. בהדחה: יד שמקישה על צינור ואז על 'פתחו'.",
+   "retest_he": "פתיחה ראשונה בטלפון: היד נראית ונעלמת אחרי חיתוך נכון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שורות ההוראה ארוכות מדי",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:207"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "שבע מילים בחיתוך ואחת עשרה בהדחה. ילד לא קורא את זה באמצע משחק.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "עד 5 מילים: 'חתכו כאן: הראש והרגל', 'סובבו צינורות, ואז פתחו'.",
+   "retest_he": "ספירת מילים בשתי השורות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "משבצות הצנרת 33px בטלפון ברמות 2 ו-3",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:234"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-nituach.js:21-22"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.viewport.height=360"
+    }
+   ],
+   "child_impact_he": "לוח של 3 שורות על מסך בגובה 360 נותן משבצות של 33 פיקסלים. אצבע של ילד תסובב את השכנה.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לחשב את גודל המשבצת לפי המקום הפנוי בכל המסך (לא להשאיר 260px למעלה), מינימום 48px.",
+   "retest_he": "צילום #b164=nituach2 ו-#b164=nituach3 בטלפון 800×360 ו-640×360: משבצת 48px ומעלה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אצבע שנייה או צביטה הופכות לחיתוך",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:188"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:192"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:110"
+    }
+   ],
+   "child_impact_he": "ילד שמחזיק את הטלפון ונוגע באגודל השני, או מנסה לצבוט, מקבל 'קודם: …' או חיתוך שלא התכוון אליו. שתי האצבעות כותבות לאותו מסלול.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107-114",
+   "fix_he": "רק האצבע הראשונה היא סכין; אצבע שנייה מבטלת את החיתוך ועוברת לצביטה או למבט.",
+   "retest_he": "צביטה על הגלולה בטלפון: אין חיתוך ואין הודעה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "עצם שבורה נראית אחר כך כמו חיתוך נקי",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:202"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:213"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:151"
+    }
+   ],
+   "child_impact_he": "הילד רואה 'נשברה עצם' לשנייה וחצי, ואז הקו נצבע ירוק כמו כל חיתוך טוב. הטעות נעלמת ואין לו מה ללמוד ממנה.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h139/act3d.js:151 (כל ההודעות נעלמות אחרי 1.4 שניות)",
+   "fix_he": "חיתוך שבור נשאר מסומן (קו כתום וסדק על הנתח), ונתח שבור נראה אחרת בעולם.",
+   "retest_he": "חיתוך דרך העצם: אחרי 3 שניות עדיין רואים שהוא שבור.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקשה או החלקה קצרה נבלעות בשקט",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:195"
+    }
+   ],
+   "child_impact_he": "מסלול של פחות משלוש דגימות לא עושה כלום: בלי צליל ובלי מילה. ילד שמקיש על הקו הצהוב חושב שהמשחק תקוע.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "על הקשה: להראות את היד שמושכת קו ולהשמיע צליל קצר; לקבל גם החלקה מהירה לפי נקודת ההתחלה והסוף.",
+   "retest_he": "הקשה בודדת על הקו הצהוב: יש תגובה גלויה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אחרי זרם טוב לא ברור שצריך עוד שתי שטיפות, וחקירה נענשת לתמיד",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-nituach.js:85-97"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:204"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:226"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.eventLog.sounds: שני chime בלי מילה"
+    }
+   ],
+   "child_impact_he": "זרם טוב נותן רק צליל. הקערה משנה גוון חום קל. הילד לא יודע אם סיים. ולחיצה אחת מוקדמת על 'פתחו' מורידה את הציון לתמיד, בלי דרך לתקן.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "מונה שטיפות על כל קערה (1/3, 2/3, 3/3) ומילה 'עוד פעם!'. הניקוד לפי הרשת הנכונה הראשונה, לא לפי הלחיצה הראשונה.",
+   "retest_he": "שלוש הרצות נכונות: אחרי כל אחת רואים כמה נשאר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים לא מוכרים בלי ציור",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-nituach.js:18"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:203"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "'העוקץ והרגל', 'החזה והגרה', 'הדיחו', 'לשכת המדיחין'. ילד בן 9 חושב שעוקץ זה של דבורה. על הגלולה אין שום ציור של האבר.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "ציור זהב קטן של כל נתח ליד שמו, ומילה פשוטה בסוגריים בפעם הראשונה ('הדיחו = שטפו').",
+   "retest_he": "צילום החיתוך: כל שם נתח עם תמונה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "מצב מוצג בצבע בלבד",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:213"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:226"
+    }
+   ],
+   "child_impact_he": "ילד עם עיוורון צבעים לא יבחין בין מפרק שנחתך לממתין, בין קערה עכורה לנקייה, ובין שתי הרשתות ברמה 3.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להוסיף צורה: וי על מפרק שנחתך, מספר שטיפות בקערה, סמל שונה לכל רשת.",
+   "retest_he": "צילום בגווני אפור: המצבים עדיין נבדלים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתורי ה-HUD העליונים בגופן 10.5px ושבבים בגובה 34px",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls gm-db font=10.5"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallTargets (8 פריטים)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "התוויות 'צוותים', 'מלכים', 'ספר מידות' קטנות מדי לקריאה בטלפון, ו'צוותים' חופף לכפתור הבית.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js",
+   "fix_he": "גופן 12px לפחות, יעד 48px, ולהסתיר את הסרגל בזמן משחקון.",
+   "retest_he": "meta.json: אין small-font ואין overlap בטלפון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "10 השניות הראשונות: לא ברור מה לעשות",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.ready.signal=timeout, state.act=null"
+    }
+   ],
+   "child_impact_he": "הילד נוחת בחדר כהה מאוד, עם דמויות כהות וקו זהב באלכסון. השורה היא שם התחנה, לא הוראה. רק מצפן 💧 קטן בפינה רומז לאן ללכת.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h159/kit159.js:29 (walkLine = שם התחנה)",
+   "fix_he": "שורת הליכה כהוראה ('לכו לשולחנות השיש') וסימן עבודה זוהר בעולם; הקשה עליו מביאה לשם (כלל 26).",
+   "retest_he": "פתיחה בטלפון: בתוך 5 שניות רואים לאן ללכת.",
+   "needs_live": true
+  },
+  {
+   "title_he": "פתקית 'עד כאן בנוי המשחק… (בבנייה)' קבועה על המסך",
+   "dim": 15,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls gm-pill attn jobs box=[231,58,338,38]"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הודעת פיתוח יושבת מעל המשחקון כל הזמן ושוברת את התחושה של משחק גמור.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להסתיר את הפתקית בזמן משחקון, או להוציא אותה מגרסה לילדים.",
+   "retest_he": "צילום בזמן משחק: אין פתקית.",
+   "needs_live": false
+  },
+  {
+   "title_he": "סמל הברז מצויר על המשבצת כשהברז בצד דרום או מזרח",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:228"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-nituach.js:21"
+    }
+   ],
+   "child_impact_he": "בביקור השני ברמה 1 הברז מכסה את הצינור הראשון, והילד לא רואה איך הוא מסובב.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להזיז את הסמל מחוץ ללוח לכל ארבעת הצדדים.",
+   "retest_he": "ביקור שני ב-#b164=nituach1: הברז מחוץ ללוח.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "בחיתוך הקו הצהוב המקווקו מראה בבירור איזה מפרק הבא, ומפרק שגוי עונה 'קודם: …' עם השם הנכון (code act-stations3.js:199,213).",
+  "worst": "בהדחה לא רואים את היציאה של המים, ואחרי שפיכה לא רואים איפה. הילד מנחש, ולחיצה מוקדמת מורידה את הציון לתמיד.",
+  "prototype": "החיתוך הוא גלולה בז' דו־ממדית עם קווים, והצנרת לוח דו־ממדי מעל עולם כהה. אין אבר, אין סכין, אין שולחן שיש שמשתתף.",
+  "needs_live": [
+   "נוחות אגודל בקו אנכי במרכז המסך",
+   "האם החלקה מהירה באנדרואיד אמיתי נותנת 3 דגימות",
+   "צביטה על הגלולה במכשיר אמיתי",
+   "רמות 2 ו-3 בטלפון (לא צולמו: row time budget)",
+   "האם ילדים מבינים 'העוקץ', 'הגרה', 'הדיחו'",
+   "קריאוּת הסצנה הכהה במסך טלפון אמיתי",
+   "עוצמת צלילי crack/chime/thud"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "הילד חותך ביד את האבר וקו הסכין אדום, בעוד האיפיון קובע שהשחקן לא חותך",
+   "rule_or_source": "docs/specs/hafshet-nituach-he.md:18 \"השחקן לא חותך או מפשיט ידנית (מניעת סרבול ודם)\"; protokol ד: \"דם מוצג כפי שהוחלט\"",
+   "verified": false
+  },
+  {
+   "claim_he": "ההדחה מוצגת ב'לשכת המדיחין', בעוד המשנה בתמיד מתארת רחיצה על שולחנות השיש",
+   "rule_or_source": "תמיד ד, ב (כמובא באיפיון :124) \"על שולחנות של שיש שבין העמודים\"; האיפיון :123 מציין שהביטוי לא נמצא בנוסח שנבדק",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "בטלפון החיתוך מובן רק בזכות הקו הצהוב, אבל אין יד־רמז, השורות ארוכות, והמונחים לא מומחשים. בהדחה היציאה של המים לא מצוירת, הטעויות נעלמות אחרי שנייה וחצי, ומשבצות רמות 2–3 קטנות מ-48px. הכול מתרחש על לוחות דו־ממדיים שמכסים את העולם, ולכן לא מאושר."
+}

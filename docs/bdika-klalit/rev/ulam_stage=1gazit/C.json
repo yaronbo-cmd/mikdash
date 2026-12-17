@@ -1,0 +1,245 @@
+{
+  "row": "ulam:stage=1gazit",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום וסדר ההנחה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/gazit/model.js:202-224 (place: מקום חופשי, ניקוי שורות וטורים, קומבו ורצף)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (\"נדבכים 0 / 3\" גדול במרכז הפאנל)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/gazit/model.js:99-103 (טוב = בתוך T אבנים, מושלם = גם קומבו; T = חציון בוט, levels.js:64-95)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/chain.js:100 (כפתור \"שוב!\" בכרטיס הסיום)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:211-222 (קלט פתוח גם בזמן אנימציית הניקוי); מגש חדש אחרי 120-420ms (view.js:152)" },
+        { "test_he": "אין התקדמות בהקשה סתמית, במזל או בהמתנה", "result": "pass", "evidence": "code:src/game/ulam/gazit/model.js:76-84 (מגש דטרמיניסטי מהזרע ומהלוח, לא מהשחקן)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה; הרובוט הניח אבן אחת בלבד: measure:profiles.pc.play.scriptLog)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstFeedback.dWallMs=1 (צליל ui + רטט 8 בהרמה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:211-215 (נחסם רק בהשהיה, בגרירה פעילה ובמסך הסיום)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:136-139,159-188 (אבק, רעידה, גל זהב, ניצוצות, צליל, רטט); measure:profiles.pc.eventLog.feedback (thud + vibrate 18 בהנחה)" },
+        { "test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "pass", "evidence": "code:src/game/ulam/chain.js:61-67 (חותמת מושלם, קרניים, פנפרה, רעידה) מול chain.js:131 (win3 לטוב)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם ולא על צעד ביניים", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:146,622-623 (\"חצר נקייה!\" על כל המסך באמצע שלב; נדרש באיפיון §4.1)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:127,142,145 (באנר 44-52px במרכז הלוח 900-2400ms בזמן שהקלט פתוח); measure:profiles.pc.bursts={} (לא צולם)" },
+        { "test_he": "לא אותה חגיגה לכל דבר", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:141-146 (נדבך כפול / משולש / רצף / חצר נקייה נבדלים בגודל ובמשך)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/ulam/gazit/art.js:1-4,21-40 (אבן = ספרייט דו־ממדי: ריבוע מעוגל עם שיפוע וצל); still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "code:src/game/ulam/gazit/art.js:11-18 (5 גוונים של אבן) + A.rock / A.log (סלע וקורת ארז נפרדים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (אבנים מצוירות בקוד, עקביות, לא ריבועים ריקים; אבל שטוחות – ראו ממצא)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-early.jpg (משבצת כ-40px, צורות המגש קריאות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "na", "evidence": "code:docs/bdika-klalit/shared.md §4,§8 (ulam: מסך דו־ממדי בלי three.js ובלי דמויות)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/ulam/gazit/levels.js:24-26 (שלבים 1-3: אותו לוח ריק ואותן צורות, רק 3/4/5 נדבכים); כלל חדש רק בכל 5 שלבים: levels.js:30,36,44,50,56" },
+        { "test_he": "קבוצות השלבים מוסיפות כלל אמיתי", "result": "pass", "evidence": "code:src/game/ulam/gazit/levels.js:29-60 (אבנים מסומנות, סלע בשני ניקויים, קורה 1×3, צורות גדולות + מגש הבא, הכול יחד)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:259-340 (צל היעד והבהוב השורות שיושלמו מוצגים בכל 30 השלבים, בלי תנאי שלב)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/ulam/gazit/levels.js:64-95 (T מכויל לפי חציון בוט; שלבים 21-25 דורשים K קומבו) – דורש בדיקה חיה" },
+        { "test_he": "הבדל נראה בצילום", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (רק שלב 1 צולם)" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (הרמת אבן = 'ui', אותו צליל של כפתורי התפריט); code:src/game/ulam/base.js:82" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds (הנחה = 'thud'); code:src/game/ulam/base.js:82 (clear → chime)" },
+        { "test_he": "צליל עולה לנדבכים רצופים (איפיון §4.1)", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:171,187 שולח gazit-clear1..4 בלי אפשרות combo; base.js:82 ממפה את כולם ל-chime; audio.js:198-200 בלי combo = אותו צליל 880Hz" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/ulam/chain.js:62 (fanfare)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:229 (אבן שלא נכנסה: gazit-back → 'ui'); view.js:217 gazit-no אין לו כינוי ב-base.js:82 → שקט" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:194-195 (win3 / m3fail)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:171 (צלילי הניקוי מפוזרים 300ms זה מזה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:93-100 (קורא את השתקת ההגדרות של המשחק)" }
+      ]
+    },
+    "14": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/ulam/gazit/index.js:30-37 (30 שלבים נפתחים בזה אחר זה + אינסופי עם יעד יומי לפי דרגה); still:pc/01-open.jpg" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "still:pc/01-open.jpg (כוכבים לכל שלב בלוח השלבים); code:src/game/ulam/chain.js:71,177 (\"שיא חדש!\")" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:docs/bdika-klalit/shared.md §7 (ulam מחזיר רק דרגה; שום אבן לא נוספת להר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רוב צלילי המשחקון נבלעים במיפוי הכללי: הניקוי לא עולה, סדק/קורה/מגש שקטים, הרמה = צליל תפריט",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/base.js:82-90 (ALIAS: clear/combo → chime, pick/back → ui; crack, log, tray, stamp, no, pause בלי התאמה → שקט)" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:171,187 (gazit-clear1..4 בלי {combo})" },
+        { "type": "code", "ref": "src/game/audio.js:198-200 (chime עולה רק לפי o.combo)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds = whoosh, stamp, ui, ui, thud, ui, ui" }
+      ],
+      "child_impact_he": "הילד מנקה נדבך כפול ושומע אותו פעמון פעמיים, בלי עלייה. סלע שנסדק וקורה שעפה שקטים. אבן שחזרה למגש נשמעת כמו לחיצה על כפתור. האוזן לא מלמדת מה קרה.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "להעביר ב-sfx את המספר (combo) לפעמון; למפות crack→crack, log→wood, tray→pop, no/back→צליל 'לא' רך נפרד; לבדוק בכל משחקי האולם שאין שם שנופל לשקט.",
+      "retest_he": "יומן הצלילים: ניקוי כפול נותן שני chime בגבהים שונים; סלע נסדק נותן crack; אבן שחוזרת נותנת צליל שונה מ-ui.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבנים הן ספרייטים שטוחים במסך דו־ממדי נפרד מהעולם",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/art.js:1-4,21-40" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:20-21 (קנבס דו־ממדי על כל המסך)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה לוח אריחים נקי ויפה בסגנון משחקי נייד, אבל לא אבן גזית כבדה ולא את ההר. זה נראה כמו אפליקציה אחרת שהודבקה למשחק.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "docs/bdika-klalit/shared.md §8 (ulam = 2D procedural art)",
+      "fix_he": "החלטה של בעל המשחק: לפי לשון הפרוטוקול (חפץ שטוח דו־ממדי) זה S1, אבל האיפיון הגדיר את האולם דו־ממדי. אם נשאר דו־ממדי: להוסיף עומק אמיתי (עובי צד, צל נפילה על הלוח, הרמה בגרירה עם הגדלה וצל) ורקע של חצר ההר במקום קווי קיר.",
+      "retest_he": "צילום 800×360 באמצע שלב: האבן נראית כגוש עם עובי ולא כאריח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת: צל היעד והבהוב השורות מופיעים בכל 30 השלבים",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:259-340 (preview, ghost ו-band בלי תנאי שלב)" }
+      ],
+      "child_impact_he": "בשלב 30 המשחק עדיין מראה מראש כל שורה שתיסגר. החלק הקשה (לראות לבד את ההשלמה) לא נדרש לעולם, והתקרה של המיומנות נמוכה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להוסיף לשורת השלב שדה help: מלא בשלבים 1-10, רק צל בלי הבהוב שורות ב-11-20, צל דק בלבד ב-21-30.",
+      "retest_he": "גרירה בשלב 25: אין פס זהב על השורה שתיסגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך קבוצה של 5 שלבים רק המספר משתנה",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/levels.js:24-28 (שלבים 1-3: אותו לוח, אותם משקלים, 3/4/5 נדבכים)" }
+      ],
+      "child_impact_he": "שלבים 1, 2 ו-3 מרגישים אותו דבר, רק ארוכים יותר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בתוך כל קבוצה לגוון לוח פתיחה או צורה חדשה במשקל (למשל T4 כבר בשלב 3).",
+      "retest_he": "צילומי שלבים 1, 2, 3: לוח פתיחה או מגש שונים לעין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באנרי קומבו ורצף מכסים את מרכז הלוח עד 2.4 שניות כשהקלט פתוח",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:127 (y = מרכז הלוח), :142 (dur 1500+300×combo), :145" }
+      ],
+      "child_impact_he": "מיד אחרי קומבו הילד רוצה להניח את האבן הבאה, והכתובת הגדולה יושבת בדיוק על השורות שהוא מתכנן.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להעלות את הבאנר מעל הלוח או לקצר אותו ל-600ms ולהחליש אותו כשמתחילה גרירה.",
+      "retest_he": "רצף פריימים 100ms אחרי נדבך כפול: הלוח גלוי אחרי חצי שנייה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "\"חצר נקייה!\" על כל המסך באמצע שלב, וסוף השלב אחיד לכל הדרגות",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:146,622-623 (מסך מלא על צעד ביניים)" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:633-635 (\"היעד הושג!\" אותו טקסט לרגיל, טוב ומושלם)" }
+      ],
+      "child_impact_he": "מסך הזהב המלא מופיע גם בלי סוף משחק, ולכן הוא מאבד ערך. בסוף השלב הילד לא יודע בתוך המשחק אם השיג מושלם עד שמגיע הכרטיס.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "חצר נקייה: חגיגה גדולה על הלוח בלבד. במסך הסיום של המשחקון לכתוב את הדרגה (\"טוב!\" / \"מושלם!\").",
+      "retest_he": "קוד: אין מסך מלא לפני finale; מסך הסיום מציג את הדרגה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פריסה במחשב עם הרבה שטח ריק ומשבצות מגש ריקות",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (כ-500px ריקים בעמודת היעד; משבצת מגש ריקה אחרי שימוש)" }
+      ],
+      "child_impact_he": "במסך גדול זה נראה כמו אב טיפוס: לוח גדול, פאנל קטן למעלה, והרבה סגול ריק.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "במחשב להגדיל את פאנל היעד ואת אבני המגש, ולהציג במשבצת ריקה צללית של האבן שהונחה.",
+      "retest_he": "צילום 1600×900: אין אזור ריק גדול מרבע מגובה העמודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבוב אבנים, בניגוד לכלל 30 של בעל המשחק",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/mischakei-beinayim-he.md:89 (השחקן לא מסובב)" },
+        { "type": "code", "ref": "docs/specs/klalim-he.md:61 (כלל 30: חלקים מסתובבים כמו טנגרם)" }
+      ],
+      "child_impact_he": "אותה פעולת יד בדיוק כמו ב-Block Blast: גרירה מהמגש ללוח 8×8. זה עובד ומוכר, אבל אין את רגע ה\"אה, אם אסובב\" שבעל המשחק ביקש.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "החלטת בעל המשחק: להשאיר כמו המקור, או להוסיף סיבוב בהקשה בשלבים 21 ומעלה ככלל חדש.",
+      "retest_he": "האיפיון והקוד מסכימים עם ההחלטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר מהמשחקון לא נשאר בעולם",
+      "dim": 14,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/index.js:4 (המשחק מחזיר רק דרגה)" }
+      ],
+      "child_impact_he": "הסיבה לחזור היא כוכבים וכתרים, לא חצר שנבנית. אין רגע של \"זה הריצוף שלי בהר\".",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/ulam/index.js:191",
+      "fix_he": "לשקול: כל 5 שלבים פותחים קטע ריצוף אמיתי בחצר בעולם.",
+      "retest_he": "אחרי שלב 5: זום החוצה מראה קטע חצר חדש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: העתק נאמן של Block Blast עם מגש הוגן ודטרמיניסטי, ו-30 שלבים בשש קבוצות שכל אחת מוסיפה כלל אמיתי (מסומנות, סלע, קורה, קומבו). הפידבק בקוד עשיר: אבק, רעידה, גל זהב לכל נדבך, באנרים לקומבו.",
+    "worst": "הסאונד: המיפוי הכללי של האולם בולע את רוב הצלילים, הניקוי לא עולה, והטעות נשמעת כמו לחיצת כפתור. והעזרה (צל + הבהוב שורות) לא יורדת אף פעם.",
+    "prototype": "לוח שטוח במסך נפרד מהעולם, שטח ריק גדול בעמודת ה-HUD במחשב, אבנים שהן אריחים מצוירים.",
+    "needs_live": [
+      "האם ילד רוצה לשחק שוב, ואורך שלב בפועל",
+      "תחושת הגרירה וההרמה של אצבע וחצי בטלפון",
+      "עוצמת הצלילים וההבדל בין הצלילים",
+      "קריאות הבאנרים בזמן קומבו ומשך הכיסוי של הלוח",
+      "קושי שלבים 21-30 (יעדי קומבו) מול ילדים",
+      "חסרות ראיות: הרובוט הניח אבן אחת בלבד, אין צילום של ניקוי, קומבו או סיום, ו-bursts ריק"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "טור אנכי שמתמלא נקרא \"נדבך\", אבל נדבך הוא שורה אופקית של אבנים בקיר; הלוח הוא רצפה ולא קיר.",
+      "rule_or_source": "כלל 37 (klalim-he.md): כל טענה עם מקור; האיפיון כותב \"המחשה: רצפת אבן. אין טענה היסטורית\" (mischakei-beinayim-he.md §4.2)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה מוכחת ומהנה (אותה פעולת יד כמו Block Blast) עם 30 שלבים שמוסיפים כללים אמיתיים, ופידבק חזותי עשיר בקוד. אבל הסאונד נבלע במיפוי הכללי, העזרה לא יורדת, והמראה הוא אריחים שטוחים במסך נפרד מהעולם. הראיות חלקיות: הרובוט הניח אבן אחת בלבד."
+}

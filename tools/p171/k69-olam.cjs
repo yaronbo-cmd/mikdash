@@ -34,6 +34,7 @@ const ITEMS = [
   ['s00.ghost (h140-ghost)', 'row', 's00.ghost', { names: ['h140-ghost'] }],
   ['s10.keep.nail (h133-keep-nail)', 'row', 's10.keep.nail', { names: ['h133-keep-nail'] }],
   ['KEEP stage 12 mukhni posts', 'keep', '', { names: ['h135-post', 'h135-brake-post'] }],
+  ['MODEL stage 5 gallery of the finished House (temple.js nashim-gz, its ladders merged in)', 'keep', '', { names: ['nashim-gallery'] }],
   ['KEEP stage 0 preparations yard: board', 'keep', '', { names: ['h140-board'] }],
   ['KEEP stage 0 h140 group', 'keep', '', { names: ['h140'] }],
   ['KEEP stage 8 pit (Beit Kerem)', 'keep', '', { names: ['h131-pit'] }],

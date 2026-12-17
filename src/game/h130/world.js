@@ -198,7 +198,7 @@ export function galDraw(X, side, layout, o = {}) {
     // the ladders up to it (the book's, at the run's ends)
     // ── b171 run 8 ── (rule 69: the ladders stand while the stage is built, then only for the gallery's, the light's or the evening's act:
     //    kelim69.js s05.ladders; ?k69=0 as build 168) ── /b171 ──
-    if (k69Shown('s05.ladders', X.M)) S5.ladders.forEach(([x, z, fx, fz]) => { if (!(R.axis === 'x' ? Math.sign(z) === Math.sign(R.line) && x >= R.a0 && x <= R.a1 : Math.abs(x - R.line) < 4)) return; for (const geo of h120Ladder(x, z, fx, fz, GEO.FLOOR, Y.GFLOOR)) { const m = new T.Mesh(geo, M.n5cedarD); m.castShadow = true; X.props.root.add(m); all.push(m); } });
+    if (k69Shown('s05.ladders', X.M)) S5.ladders.forEach(([x, z, fx, fz]) => { if (!(R.axis === 'x' ? Math.sign(z) === Math.sign(R.line) && x >= R.a0 && x <= R.a1 : Math.abs(x - R.line) < 4)) return; for (const geo of h120Ladder(x, z, fx, fz, GEO.FLOOR, Y.GFLOOR)) { const m = new T.Mesh(geo, M.n5cedarD); m.castShadow = true; m.name = 'h130-ladder' /* ── b171 run 8 ── (a name: the robots' eye) ── /b171 ── */; X.props.root.add(m); all.push(m); } });
   }
   const rec = { all, cols, beams, gaps: G, side, seats: seatM };
   SH130.gal[side] = rec;
@@ -244,12 +244,14 @@ function siteBuild(X) {
     const top = GEO.FLOOR + 5;
     for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) all.push(box(X, M.n5cedarD, x - 0.1, GEO.FLOOR, z - 0.1, x + 0.1, top + 1.2, z + 0.1));
     all.push(box(X, M.n5cedarL, x0, top, z0, x1, top + 0.15, z1));
+    for (const o of all) if (!o.name) o.name = 'h130-scaff';   // ── b171 run 8 ── (a name: the robots' eye) ── /b171 ──
     const w = SH130.crew ? SH130.crew.add((x0 + x1) / 2, (z0 + z1) / 2, { role: 'hammer', item: 'mallet', fx: (x0 + x1) / 2 + (Math.abs(x1 - x0) < 3 ? -1 : 0), fz: (z0 + z1) / 2 + (Math.abs(x1 - x0) >= 3 ? -1 : 0), crew: 1 }) : null;
     // (build 130 part 3: the site's masons are the world's crews, not an act's men — the figures gate takes them out of an act's frame
     //  quietly instead of reporting them cut)
     if (w) { w.a.y = w.a.fixedY = top + 0.15; w.a.gang = 0; men.push(w); }
   }
   for (const [x, z, n] of CS.piles) for (let i = 0; i < n; i++) { const r = Math.floor(i / 3), c = i % 3; all.push(box(X, M.n5lime, x + (c - 1) * 1.1 - 0.5, GEO.FLOOR + r * 0.7, z - 0.4 + r * 0.2, x + (c - 1) * 1.1 + 0.5, GEO.FLOOR + r * 0.7 + 0.65, z + 0.4 + r * 0.2)); }
+  for (const o of all) if (!o.name) o.name = 'h130-site-pile';   // ── b171 run 8 ── ── /b171 ──
   SH130.site = { all, men };
 }
 function modelHide(X, hide) { try { if (X.stages.nashimGallery) X.stages.nashimGallery(!hide); } catch (e) { /* */ } }

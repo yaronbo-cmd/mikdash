@@ -33,11 +33,16 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
     const K = __K69, rows = Object.entries(K.KELIM).filter(([, it]) => it.stage === +stage);
     const vis = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return !!o.parent; };
     const r = {};
-    for (const [id] of rows) { const P = K.OBJ[id]; const placed = P ? P.objs.length : null; const seen = P ? P.objs.filter(vis).length : null; r[id] = { shown: K.shown(id, {}), placed, seen }; }
+    // ── b171 run 8 ── (shown with the director's own model — condition B rows read the save; {} kept as shownE: the empty model's answer) ── /b171 ──
+    const DM = (() => { try { return __T.game.h109.M || {}; } catch (e) { return {}; } })();
+    for (const [id] of rows) { const P = K.OBJ[id]; const placed = P ? P.objs.length : null; const seen = P ? P.objs.filter(vis).length : null; let sh; try { sh = K.shown(id, DM); } catch (e) { sh = K.shown(id, {}); } r[id] = { shown: sh, shownE: K.shown(id, {}), placed, seen }; }
+    // ── b171 run 8 ── (what the stage's world holds now: stage 5's crews' site and its masons, its gallery ladders' meshes) ── /b171 ──
+    const ex = {};
+    try { const S5 = window.__H130_SH; if (S5 && +stage === 5) { ex.site = S5.site ? S5.site.all.length : 0; ex.masons = S5.site ? S5.site.men.length : 0; ex.crewFigs = S5.crew && S5.crew.list ? S5.crew.list().length : null; ex.galMeshes = Object.values(S5.gal || {}).filter(Boolean).map((g) => g.all.length).join('/'); } } catch (e) { /* */ }
     const D = __T.game.h109, s = D.state();
     const names = (globalThis.__K69NAMES || []), tools = {};   // (run 5: NAMES=a,b — scene names counted, seen deep)
     if (names.length) { const all = []; __T.scene.traverse((o) => { if (names.includes(o.name)) all.push(o); }); for (const n of names) { const h = all.filter((o) => o.name === n); tools[n] = h.length ? h.filter(vis).length + '/' + h.length : '-'; } }
-    return { tools, same: D === window.__D0, ph: s.phase, started: s.started, m: s.mission, i: s.i, n: s.n, prog: s.progress, run: { ...K.K69.run }, on: K.K69.on, rows: r, sum: !!document.querySelector('.b41-sumL'), rep: D.replaying ? D.replaying() : null };
+    return { tools, same: D === window.__D0, ph: s.phase, started: s.started, m: s.mission, i: s.i, n: s.n, prog: s.progress, run: { ...K.K69.run }, on: K.K69.on, rows: r, ex, sum: !!document.querySelector('.b41-sumL'), rep: D.replaying ? D.replaying() : null };
   }, STAGE);
   const save = () => H(() => Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
   const st = () => H(() => { const D = __T.game.h109, s = D.state(); return { same: D === window.__D0, ph: s.phase, started: s.started, m: s.mission }; });
@@ -93,7 +98,7 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
     const r = { label, id: pick.id, k: pick.k, lv: pick.lv, open: L.map((q) => q.id), act: true, runAct: pa.run, rowsAct: pa.rows, runEnd: pe.run, summary: sm, runAfter: pz.run, rowsAfter: pz.rows, phAfter: pz.ph, i: pz.i, n: pz.n, prog: pz.prog, errs: errs.length };
     rec(r); results.push(r);
     const sh = (rows) => Object.entries(rows).map(([k, v]) => `${k}:${v.shown ? 'S' : '-'}${v.placed == null ? '' : v.seen + '/' + v.placed}`).join(' ');
-    log(`M ${label} ${pick.id} act run=${JSON.stringify(pa.run)} [${sh(pa.rows)}] | ${sm} | after run=${JSON.stringify(pz.run)} [${sh(pz.rows)}] ph=${pz.ph} prog=${pz.prog} errs=${errs.length} toolsAct=${JSON.stringify(pa.tools)} toolsAfter=${JSON.stringify(pz.tools)}`);
+    log(`M ${label} ${pick.id} act run=${JSON.stringify(pa.run)} [${sh(pa.rows)}] | ${sm} | after run=${JSON.stringify(pz.run)} [${sh(pz.rows)}] ph=${pz.ph} prog=${pz.prog} errs=${errs.length} toolsAct=${JSON.stringify(pa.tools)} toolsAfter=${JSON.stringify(pz.tools)} exAct=${JSON.stringify(pa.ex)} exAfter=${JSON.stringify(pz.ex)}`);
     if (sm === 'stuck-summary') return 'stuck-summary:' + pick.id;
     return 'ok';
   };
@@ -106,6 +111,7 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
   await wait(3000);
   let fin = await H(() => { const D = window.__D0, s = D.state(); return { ph: s.phase, started: s.started, i: s.i, n: s.n, prog: s.progress }; });
   log('FINAL', JSON.stringify(fin));
+  try { const pf = await probe(); log('FINAL rows', JSON.stringify(pf.rows), 'ex', JSON.stringify(pf.ex), 'tools', JSON.stringify(pf.tools)); rec({ finalRows: pf.rows, ex: pf.ex, tools: pf.tools }); } catch (e) { log('final probe failed', String(e).slice(0, 120)); }   // ── b171 run 8 ── ── /b171 ──
   let rep = null;
   if (process.env.REPLAY) {
     await cont();

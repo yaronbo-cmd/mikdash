@@ -67,6 +67,11 @@ export function createSound() {
       else { tone({ f: 73.42, dur: 1.6, g: 0.12, attack: 0.25 }); tone({ f: 110, dur: 1.4, g: 0.05, attack: 0.3, at: 0.1 }); tone({ f: 146.83, dur: 1.2, g: 0.03, attack: 0.3, at: 0.2 }); } },
     hush() { if (master) master.gain.setTargetAtTime(0.0001, ac.currentTime, 0.15); setTimeout(() => { if (master) master.gain.setTargetAtTime(0.8 * level, ac.currentTime, 0.2); }, 500); },
     // ── /s173b ──
+    // ── s173c ── part 8, "המתליע בלילה": a hollow knock on a log, the candle's lighting, a wrong decision
+    hollowLog() { tone({ f: 190, to: 120, dur: 0.28, g: 0.3 }); burst({ dur: 0.22, f: 420, q: 1.2, g: 0.35 }); burst({ dur: 0.5, f: 260, type: 'lowpass', g: 0.12, at: 0.04 }); },
+    deepLog() { tone({ f: 420, to: 380, dur: 0.07, g: 0.22, type: 'triangle' }); burst({ dur: 0.05, f: 1600, q: 2, g: 0.3 }); },
+    light() { burst({ dur: 0.35, f: 2600, q: 0.6, g: 0.12 }); burst({ dur: 0.8, f: 500, type: 'lowpass', g: 0.08, at: 0.1 }); },
+    miss() { tone({ f: 220, to: 160, dur: 0.45, g: 0.16, type: 'triangle' }); },
     /** the master level (0 … 1): the bow fades the world's sounds */
     level(v) { level = v; if (!ac) return; master.gain.setTargetAtTime(0.8 * v, ac.currentTime, 0.08); },
     get levelNow() { return level; },

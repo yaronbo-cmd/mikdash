@@ -24,6 +24,7 @@ import { groundAt, pointAt, lightsOf, segOf } from './route.js';
 import { createWay, KID_GATE } from './way.js';
 import { start81 } from './ch81.js';
 import { startAronPage } from './aron-page.js';
+import { startNight } from './night.js';
 
 const SAVE_KEY = 'mikdash.sod.v1';
 const D2R = Math.PI / 180;
@@ -107,6 +108,17 @@ export function startSod({ renderer = null, canvas = null, root = document.body,
     const back = () => { try { history.replaceState(null, '', location.pathname + location.search + '#sod=slab'); } catch (e) { /* */ } globalThis.__S173 = startSod({ renderer, canvas, root, onExit, hash: '#sod=slab' }); };
     const a = startAronPage({ root, canvas: canvas || (renderer && renderer.domElement), onBack: back }); globalThis.__S173 = a; return a;
   }
+  // part 8 (§13): #sod=night1 … night3 = "המתליע בלילה" on its own (a test save: station 2 done at level ג; the levels before it done)
+  { const nm = /^night([123])$/.exec(L0.mode || '');
+    if (nm) {
+      const lv = +nm[1], cvs = canvas || (renderer && renderer.domElement); if (cvs) cvs.style.visibility = 'hidden';
+      const nst = { ...st, nightLevel: lv - 1, nightBest: [lv > 1 ? 40 : 0, lv > 2 ? 40 : 0, 0] };
+      let pts = 0;
+      const back = () => { if (cvs) cvs.style.visibility = ''; try { history.replaceState(null, '', location.pathname + location.search + '#sod=slab'); } catch (e) { /* */ } globalThis.__S173 = startSod({ renderer, canvas, root, onExit, hash: '#sod=slab' }); };
+      const n = startNight({ root, lv, st: nst, save: () => {}, pay: (k) => { pts += k; }, onExit: back, bot: O.bot === 'night' ? 'solve' : O.bot === 'nightwrong' ? 'wrong' : null });
+      globalThis.__S173 = { night: n, state: () => ({ mode: 'night', ...(globalThis.__NIGHT ? globalThis.__NIGHT.state() : {}), paid: pts }) };
+      return globalThis.__S173;
+    } }
   const STAGE2 = L0.mode !== 'nopass' && !/[#&]nopass\b/.test(hash);   // stage 2 (parts 4–6) on; &nopass = the stage-1 page as it was
   const run = { lastTap: null };
   if (!renderer) {
@@ -291,7 +303,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
 <p>כרטיס בדיקה בלבד: במשחק אין סימן, אין משימה ואין מונה. בודקים כאן אם אפשר <b>לראות</b>, אם ההשתחוויה מרגישה טוב${STAGE2 ? ', אם קו הזהב מושך ללכת אחריו, ואם פרק קיץ 1981 מרגש' : ''}.</p>
 <p>אגודל שמאל: הליכה. אגודל ימין: גרירה = מצלמה; נגיעה קצרה = פעולה (הקשה, לפיד, פתח).</p>
 <div class="s-sol">${SOL}${STAGE2 ? '<br><br>' + SOL2 : ''}</div>`, [['התחלה', () => { hideCard(); snd.init(); tryFull(); if (afterStart) { const f = afterStart; afterStart = null; f(); } }], ['פתרון לבודק', (b) => { card.querySelector('.s-sol').classList.toggle('on'); }, 's'],
-      ...(STAGE2 ? [['קפיצה: מהמרצפת', () => restart('#sod=slab'), 's'], ['קפיצה: קו הזהב', () => restart('#sod=line'), 's'], ['קפיצה: הקפיצה הראשונה', () => restart('#sod=jump1'), 's'], ['קפיצה: המעבר', () => restart('#sod=pass'), 's'], ['קפיצה: השער ופס הזמן', () => restart('#sod=zman'), 's'], ['קפיצה: קיץ 1981', () => restart('#sod=1981'), 's']] : []), ['בית המדרש: היכן הארון?', () => restart('#sod=match'), 's']]);
+      ...(STAGE2 ? [['קפיצה: מהמרצפת', () => restart('#sod=slab'), 's'], ['קפיצה: קו הזהב', () => restart('#sod=line'), 's'], ['קפיצה: הקפיצה הראשונה', () => restart('#sod=jump1'), 's'], ['קפיצה: המעבר', () => restart('#sod=pass'), 's'], ['קפיצה: השער ופס הזמן', () => restart('#sod=zman'), 's'], ['קפיצה: קיץ 1981', () => restart('#sod=1981'), 's']] : []), ['בית המדרש: היכן הארון?', () => restart('#sod=match'), 's'], ['המתליע בלילה', () => restart('#sod=night1'), 's']]);
   }
   let afterStart = null;
   function endCard() {

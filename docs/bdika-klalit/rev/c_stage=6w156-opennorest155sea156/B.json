@@ -1,0 +1,90 @@
+{
+  "row": "c:stage=6w156-opennorest155sea156", "reviewer": "B", "itemType": "management",
+  "scores": {
+    "5": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: כפתורי הכרטיס הם כפתורי DOM רגילים בלחיצה אחת", "result": "pass", "evidence": "code:src/game/nihul156/index.js:376" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (dist 30→30)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=17.8, lookAround=true; still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס (הליכה, סגירת הכרטיס)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/nihul156/index.js (אין keydown בקובץ)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; ממשק לא נשבר", "result": "fail", "evidence": "measure:profiles.pc.hud.tightGaps צוותים/מסך הבית overlap=true; measure:profiles.pc.dom.controls gm-db font 10.5" }
+      ] },
+    "6": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת (מחשב)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false; still:pc/03-wheel-out.jpg" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "pass", "evidence": "still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעמדה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[left-drag-right-side] חזר ל-pos המקורי, stateKept=true" },
+        { "test_he": "אחרי סיבוב הכוהן והשליח בפריים, המצלמה לא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; still:pc/08-play-mid.jpg" },
+        { "test_he": "החפץ הפעיל בגודל מזוהה / הכוהן לא מוסתר", "result": "na", "evidence": "guess: אין חפץ תלת-ממדי פעיל; הכרטיס הוא DOM בתחתית המסך" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "guess: החלטת ניהול, לא יחידת בנייה" }
+      ] },
+    "10": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר לקבל תגמול בלי לבחור (אין עקיפה)", "result": "pass", "evidence": "code:src/game/nihul156/model.js:342-359" },
+        { "test_he": "אין תגמול כפול על אותה תשובה", "result": "pass", "evidence": "code:src/game/nihul156/model.js:345 (done[op]) ו-:359 (ev=null)" },
+        { "test_he": "השליח לא מרחף ולא שוקע", "result": "pass", "evidence": "still:pc/08-play-mid.jpg; still:pc/09-no-screen.jpg" },
+        { "test_he": "התוצאה תואמת את מה שהכרטיס הבטיח", "result": "fail", "evidence": "code:src/game/nihul156/model.js:353-355 (delay/split בלי רפסודה בים: לא קורה כלום אבל ההודעה מבטיחה)" }
+      ] },
+    "12": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם: הכרטיס מעל העולם החי, השליח הולך אל הכוהן", "result": "pass", "evidence": "still:pc/08-play-mid.jpg; code:src/game/nihul156/index.js:357-363" },
+        { "test_he": "ההחלטה נשמרת ונשארת אחרי טעינה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:381 persist; :400 persist; model.js:332 ev בתוך G.n156" },
+        { "test_he": "בדיקת טעינה אמיתית מצילום", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play] — דגל #stage מוחק את השמירה בכל טעינה (shared.md §1), והכרטיס לא היה פתוח" },
+        { "test_he": "כלים ודמויות עזר יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/nihul156/index.js:364 manOut הולך ונמחק; :419" },
+        { "test_he": "יציאה באמצע לא מוחקת: מעבר למשחקון סוגר את הכרטיס אבל ההצעה נשארת", "result": "pass", "evidence": "code:src/game/nihul156/index.js:418 ; model.js:304 (פג אחרי 2 עבודות בלי קנס)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul156/model.js:345" }
+      ] },
+    "16": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאות קונסול", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:edge.cases[*].errors ריקים" },
+        { "test_he": "הקשות מהירות על כפתורי הכרטיס לא נותנות כפל", "result": "pass", "evidence": "code:src/game/nihul156/index.js:381 closeCard לפני כל דבר; model.js:345. לא נבדק ברובוט" },
+        { "test_he": "רענון באמצע ההחלטה", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=false — אבל דגל הבדיקה מוחק שמירה; לא מבחן אמיתי" },
+        { "test_he": "קישור הבדיקה פותח את הכרטיס", "result": "fail", "evidence": "measure:profiles.pc.play.linkClosed (הטיימר 3.6 ש׳ יורה בזמן סרט הפתיחה); code:src/game/nihul156/index.js:423-429, :397" },
+        { "test_he": "כניסה חוזרת: הבועה חוזרת כל עוד יש הצעה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:387-393, :418" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "גלגלת העכבר לא עושה זום ליד כרטיס השליח (מצב הליכה במחשב)", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false, dist 30→30" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את ההר ואת הדרך מיפו, ושום דבר לא זז. צריך לגלות לבד את הכפתור הימני.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (גלגלת רק מבטלת טיסה) + twin.js:209 (twinCam מכבה זום של OrbitControls)",
+      "fix_he": "גלגלת במצב הליכה מזיזה את מרחק מצלמת התאום, עד מבט על, ובחזרה.", "retest_he": "גלגלת 5 שנתות ליד הכרטיס: המרחק גדל, הכרטיס והשליח לא נעלמים, וגלגול חזרה מחזיר.", "needs_live": false },
+    { "title_he": "אין מקלדת: חצים ו-WASD לא מזיזים, Esc לא סוגר את כרטיס השליח", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved=0" }, { "type": "code", "ref": "src/game/nihul156/index.js (אין keydown; גם לא ב-nihul154/155)" } ],
+      "child_impact_he": "בן 13 במחשב מצפה ללכת בחצים ולסגור חלון ב-Esc. כאן חייבים עכבר לכל דבר, וזה מרגיש כמו אפליקציית טלפון.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/twin.js (הליכה רק בגרירה) ; src/game/nihul154/index.js:27 (.n154-msg בלי מקלדת)",
+      "fix_he": "חצים/WASD להליכה; Esc = 'לא עכשיו'; מקשי 1/2 לבחירת תשובה בכרטיס.", "retest_he": "פותחים את השליח, לוחצים 1: הבחירה נרשמת פעם אחת; Esc סוגר והבועה נשארת.", "needs_live": false },
+    { "title_he": "תשובות 'לעגון' ו'לפרוק בחוף' מבטיחות דבר שלא קורה אם הרפסודה כבר הגיעה", "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/model.js:353 (delay: אם אין רפסודה בים לא משתנה כלום)" }, { "type": "code", "ref": "src/game/nihul156/model.js:354-355 (split: k=0)" }, { "type": "code", "ref": "src/game/nihul156/index.js:383 (ההודעה '+3 דקות' / '0 🌲 רטובות')" } ],
+      "child_impact_he": "הילד מחכה עם הכרטיס פתוח, הרפסודה נוחתת בינתיים, והוא בוחר. ההודעה אומרת 'הרפסודה עוגנת +3 דקות' או '0 קורות רטובות' – החלטה שלא שינתה כלום.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "בכל פתיחה ובכל לחיצה לבדוק שהרפסודה עדיין בים; אם לא – לסגור את החלטת השטח בלי קנס ולהודיע 'הרפסודה כבר הגיעה'.", "retest_he": "פותחים את אירוע הסערה, מחכים לנחיתה, בוחרים: מופיעה הודעה נכונה ולא '+3 דקות'.", "needs_live": false },
+    { "title_he": "קישור #sea156 לא פותח כלום: הטיימר יורה בזמן סרט הפתיחה", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.play.linkClosed='the link opened nothing that stayed (its timer fires ~3.5 s after boot, during the opening film)'" }, { "type": "code", "ref": "src/game/nihul156/index.js:423-429 ו-:397" } ],
+      "child_impact_he": "לא נוגע לילד ישירות; אבל הבדיקה האוטומטית לא מגיעה לכרטיס, ולכן אף רובוט לא לחץ על תשובה (אין צילום של בחירה, תוצאה או הודעה).",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul155/index.js:431 (אותו דפוס setTimeout קבוע)",
+      "fix_he": "לחכות בלולאה עד phase==='walk' (כמו nihul155/index.js:329) לפני tryMessenger(true).", "retest_he": "טעינה עם הקישור: הכרטיס פתוח תוך 3 שניות אחרי סוף הסרט; הרובוט לוחץ תשובה ומצלם את ההודעה.", "needs_live": false },
+    { "title_he": "עומס סטטי של העולם גבוה מתקציב הנייד", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.load[ready]: calls=180, triangles=1266718" }, { "type": "measure", "ref": "profiles.pc.load[ready]: calls=338, triangles=2532566" } ],
+      "child_impact_he": "הכרטיס עצמו זול, אבל העולם מאחוריו כ-2.5 פעמים מעל 500 אלף משולשים בטלפון. בטלפון חלש ייתכן גמגום בהליכה אל השליח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "רמות פירוט לדמויות ולמבנים הרחוקים בנייד.", "retest_he": "מדידה בטלפון אנדרואיד אמיתי.", "needs_live": true },
+    { "title_he": "שורת הכפתורים העליונה במחשב: תוויות 10.5px ו'צוותים' חופף ל'מסך הבית'", "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.hud.tightGaps: צוותים/מסך הבית overlap=true gap=0" }, { "type": "measure", "ref": "profiles.pc.dom.controls gm-db font=10.5, coveredBy svg" } ],
+      "child_impact_he": "לחיצה על 'צוותים' עלולה לפתוח את מסך הבית; התוויות זעירות במסך גדול.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top)",
+      "fix_he": "רווח 8px לפחות ותוויות 12px ומעלה בשורה העליונה.", "retest_he": "מדידת hud.tightGaps בלי חפיפה ב-1600×900.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "ההחלטה בטוחה מכנית: תשובה נרשמת פעם אחת (done[op]), נשמרת מיד, והשליח הולך ונעלם אחרי הבחירה. מעבר למשחקון לא מוחק את ההצעה.",
+    "worst": "במחשב אין זום בגלגלת ואין מקלדת בכלל; והאירועים 'סערה' ו'נמל עמוס' יכולים להבטיח תוצאה שלא קורית אם הרפסודה נחתה בזמן שהכרטיס פתוח.",
+    "prototype": "כרטיס DOM בתחתית שמכסה את כפתורי הבית; אין שום פידבק בעולם לבחירה (רק הודעה קופצת וצליל מטבע), הדגל שנבחר מבטיח 'יתנופף על הרפסודות' בלי שראינו זאת.",
+    "needs_live": ["לחיצה אמיתית על כל תשובה וצילום ההודעה והמחסן אחרי", "רענון באמצע עם שמירה אמיתית (בלי דגל #stage)", "האם הדגל שנבחר באמת נראה על הרפסודה", "קצב הופעת השליח במשחק רגיל (2 ביום, אחרי עבודה חדשה)", "ביצועים בטלפון אמיתי"]
+  },
+  "sources_flags": [
+    { "claim_he": "אירוע 'ספינה מצידון' מצוטט 'ברוח עזרא ג, ז' בתוך בניין הורדוס (שער ניקנור)", "rule_or_source": "klalim-he.md כלל 40: 'בניין הורדוס: אבן הורדיאנית, ולא לערבב פסוקים משיבת ציון בבניין הורדוס' ; src/game/nihul156/model.js:74", "verified": false },
+    { "claim_he": "'נושאי הסבל (מלכים א ה, כט)' – פסוק מבניין שלמה בתוך בניין הורדוס", "rule_or_source": "klalim-he.md כלל 40 ; src/game/nihul156/model.js:80", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס ההחלטה של שליח הים בנוי נכון מבחינת שמירה ומניעת כפל, והשליח יורד מהעולם אחרי הבחירה. אבל במחשב אין זום בגלגלת ואין מקלדת (מחלת מערכת), שתי תשובות יכולות להבטיח דבר שלא קורה, והרובוט לא הגיע ללחיצה על תשובה כי קישור הבדיקה יורה בזמן הסרט. הערה למפה: קוד הפריט נמצא ב-src/game/nihul156, לא ב-nihul155 שרשום ב-map.json."
+}

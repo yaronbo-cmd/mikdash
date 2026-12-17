@@ -169,7 +169,9 @@ function mukhni(X, Mt, D) {
   const shoe = new T.Mesh(new T.BoxGeometry(0.24, 0.9, 0.36), Mt.y12woodD); shoe.position.set(shx + 0.12 - pvx, shy - pvy, 0); lever.add(shoe); R.shoe = shoe; shoe.userData.x0 = shoe.position.x;
   const knob = new T.Mesh(new T.SphereGeometry(0.32, 12, 8), Mt.y12woodL); knob.position.set(hx - pvx, hy - pvy, 0); lever.add(knob); R.knob = knob;
   // the wooden platform by the wheel and its stairs from the west (spec v8 §13b; wood only, no iron — המחשה)
-  { const [px0, pz0, px1, pz1] = MK.platform.box, PY = MK.platform.y;
+  // ── b171 run 8 ── (rule 69, kelim69.js s12.platform: the platform and its stairs stand until the stage is built and its first night played,
+  //    then only for a return visit to the mukhni; the floor (floorAt12) and the walls (wallsAt12) follow it. The machine stays) ── /b171 ──
+  if (SH12.k69plat !== false) { const [px0, pz0, px1, pz1] = MK.platform.box, PY = MK.platform.y;
     box(X, Mt.y12wood, px0, PY - 0.25, pz0, px1, PY, pz1, D).name = 'h135-platform';
     for (const [lx, lz] of [[px0 + 0.2, pz0 + 0.2], [px1 - 0.2, pz0 + 0.2], [px0 + 0.2, pz1 - 0.2], [px1 - 0.2, pz1 - 0.2]]) box(X, Mt.y12woodD, lx - 0.17, F, lz - 0.17, lx + 0.17, PY - 0.25, lz + 0.17, D);
     for (const zz of [pz0 + 0.05, pz1 - 0.05]) box(X, Mt.y12woodD, px0 + 0.4, PY, zz - 0.05, px1, PY + 1.1, zz + 0.05, D);   // (the rails)
@@ -233,7 +235,7 @@ const lvShown = (M) => Math.max(1, Math.min(3, (M.levelsDone && M.levelsDone('da
 function sync(X, M) {
   if (!SH12.g || !M) return;
   const st = M.st, own = SH12.own;
-  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk, k69Sig('h135')]);   // ── b171 ── (k69Sig: the tools' layer) ── /b171 ──
+  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk, k69Sig('h135'), (SH12.k69plat = k69Shown('s12.platform', M)) /* ── b171 run 8 ── (the platform's layer: kelim69.js s12.platform) ── /b171 ── */]);   // ── b171 ── (k69Sig: the tools' layer) ── /b171 ──
   if (key === SH12.key) return; SH12.key = key;
   const D = SH12.g, Mt = mats12(X); clear(D);
   if (!SH12.W) SH12.W = createWater(X.THREE);
@@ -288,8 +290,10 @@ const BLOCKS = () => {
 const PREV = { f: null, busy: false };
 export function floorAt12(x, z) {
   const Pf = MK.platform, Sb = MK.stairs.box;
+  if (SH12.k69plat !== false) {   // ── b171 run 8 ── (a platform taken down is no floor) ── /b171 ──
   if (inB(Pf.box, x, z)) return Pf.y;
   if (inB(Sb, x, z)) return S12.floor + ((Pf.y - S12.floor) * Math.max(0, Math.min(1, (x - Sb[0]) / (Sb[2] - Sb[0]))));
+  }
   if (!PREV.f || PREV.busy) return null;   // (a guard: stage 11's hook may hold this one as its own "before")
   PREV.busy = true; try { return PREV.f(x, z); } finally { PREV.busy = false; }
 }
@@ -304,7 +308,7 @@ export function wallsAt12(x, z, x0, z0) {
   try { if (wallsAt11(x, z, x0, z0)) return true; } catch (e) { /* */ }
   for (const b of BLOCKS()) if (inB(b, x, z, 0.18) && !inB(b, x0, z0, 0.18)) return true;
   const Pb = MK.platform.box, Sb = MK.stairs.box, onP = (a, c) => inB(Pb, a, c) || inB(Sb, a, c);
-  if (onP(x, z) !== onP(x0, z0) && !(inB(Sb, x, z) && x < Sb[0] + 0.8) && !(inB(Sb, x0, z0) && x0 < Sb[0] + 0.8)) return true;   // (on and off only at the stairs' foot)
+  if (SH12.k69plat !== false /* ── b171 run 8 ── ── /b171 ── */ && onP(x, z) !== onP(x0, z0) && !(inB(Sb, x, z) && x < Sb[0] + 0.8) && !(inB(Sb, x0, z0) && x0 < Sb[0] + 0.8)) return true;   // (on and off only at the stairs' foot)
   return false;
 }
 function wallsSet(X) { try { const h = X.stages && X.stages.hero; if (h && h.twinExtra) h.twinExtra(wallsAt12); } catch (e) { /* */ } }

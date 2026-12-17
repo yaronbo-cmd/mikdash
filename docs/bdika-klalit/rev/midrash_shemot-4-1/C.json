@@ -1,0 +1,102 @@
+{
+  "row": "midrash:shemot-4-1", "reviewer": "C", "itemType": "quiz",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:69-93 — המשתנה היחיד: איזה כרטיס לחבר לאיזה. זו שאלה אמריקאית בתחפושת, בלי מיומנות מעבר לזיכרון" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/01-open.jpg — 'חברו כל שאלה לתשובה שלה' ושלוש שאלות מול חמש תשובות" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "measure:content.levels['4-1'].units.shemot=3 — שלושה זוגות בלבד; הציון 0/33/67/100%, ובסיבוב הבא אותן שלוש שאלות בדיוק" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:230-233 — 'סיבוב נוסף' במסך הסיכום" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:97-99 — המתנות 900ms בסוף לוח בלבד" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ] },
+    "2": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=6 (בטלפון 101–217ms זמן קיר בלי כרטיס מסך: לא נשפט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:69-93 — אין נעילה; זוג נכון נעלם אחרי 360ms" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:80-81 — צבע ירוק, ניצוצות, צליל win3 ורטט 15ms; still:phone/05-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:99 — 'לוח נקי!' + קרני אור + fanfare רק כשכל הלוח נכון בניסיון ראשון" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:99 — כאן יש לוח אחד, אז הקרניים בסוף. ברמות עם שני לוחות הן יופיעו גם אחרי לוח 1 (ממצא מערכתי)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:phone/05-hit.jpg — הניצוצות דלילים ולא מכסים כרטיסים" },
+        { "test_he": "טעות לא משתנה בשקט", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:88-90 — רעידה, אדום, צליל, רטט והודעה; still:phone/07-miss.jpg" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו מראה אמין (כאן: האיור שהאיפיון דורש)", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:56-58 — כרטיסי טקסט בלבד; האיפיון §3.1 ר1: 'איור ↔ שם'. still:pc/01-open.jpg, phone/01-open.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "משחק DOM, אין חומרים" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:phone/01-open.jpg — בקבוצת 'בעלי החיים' אין תמונה אחת של בהמה או עוף; הטקסט מחליף את האיור" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/01-open.jpg — הטקסט קריא, 16px" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "אין דמויות בבית המדרש בסוג חידון" },
+        { "test_he": "קומפוזיציה ומראה גמור במחשב", "result": "fail", "evidence": "still:pc/09-play-mid.jpg — כרטיסים ברוחב 779px, כשליש מהמסך ריק מעל ומתחת; הכרטיס הנבחר נחתך בקצה הימני" }
+      ] },
+    "8": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:35-63 — run() מתעלם מ-lv; ר3 'ספר שנפתח' ור4 'מחברת' מהאיפיון §3.1 לא קיימים בקוד" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:51,60 — אותה שורת עזרה בכל רמה" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "measure:content.levels['4-2'].units.shemot=8 — אותו מגע, פריטים קשים יותר" },
+        { "test_he": "גודל הסיבוב לפי האיפיון (10 פריטים)", "result": "fail", "evidence": "still:phone/01-open.jpg 'סיבוב קצר (3)'; code:src/game/midrash/data.js:40-41" },
+        { "test_he": "רמות 2 ו-3 נראות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget'" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/midrash/index.js:33 — tick→ui, lock→win3, no→m3fail, perfect→fanfare; הסיכום של הבסיס בסוף" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:99 + src/game/midrash/index.js:218 — בסיבוב מושלם fanfare פעמיים בהפרש של כשנייה, ואחריהם מסך הסיכום" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69,78 — bh_mute משותף" },
+        { "test_he": "עוצמה ואיזון", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "measure:content.levels['4-1'].units.shemot=3 — כל סיבוב חוזר מציג אותן שלוש שאלות; רק המסיחים מתחלפים" },
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:35 — אין שינוי מכני בין רמות" },
+        { "test_he": "תוצאה שנשארת / אוסף", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:1-110 — 'הפריט נכנס לאוסף השמות של הקבוצה' (איפיון §3.1) לא ממומש" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/midrash/index.js:219-223 — מצב הרמה לפני ואחרי ותור חזרה; דרגות במודל" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הליבה היא שאלה אמריקאית בתחפושת: 3 זוגות טקסט, בערך 6 נגיעות", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:14-23,69-93" }, { "type": "measure", "ref": "content.levels['4-1'].units.shemot=3" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "הילד קורא שלוש שאלות ומקיש שש פעמים. אחרי פחות מחצי דקה זה נגמר. אין רגע של מתח או של מיומנות. ב-Quizlet Match השעון הוא מה שמייצר את האתגר, וכאן הוא הוסר ולא הוחלף בשום דבר.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/midrash/data.js:40-46",
+      "fix_he": "לא להציג את 'שמות' ברמה שיש לה פחות מ-8 פריטים (שער התוכן §10). להחליף את הלחץ של השעון באתגר בלי לחץ: רצף זוגות נכונים, או מסיחים מאותה משפחה שמחייבים הבחנה (תור או בן יונה, גדול או קטן).",
+      "retest_he": "סיבוב 'שמות' ברמה הזו כולל לפחות 8 פריטים או שהוא לא נפתח; ילד שמנחש מקבל ציון נמוך בבירור.", "needs_live": false },
+    { "title_he": "אין איורים: 'בעלי החיים ומומיהם' בלי אף תמונה של בהמה או עוף", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:56-58" }, { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "בן 8 שלא יודע מה זה 'תור' או 'מחוסר זמן' לא רואה שום דבר שעוזר לו. המסך נראה כמו דף עבודה ולא כמו משחק. האיפיון קובע שברמה 1 מחברים איור לשם, וזה חסר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/midrash/games/shemot.js:64-68",
+      "fix_he": "להוסיף שדה איור לפריטי זיהוי ולצייר כרטיס תמונה (עוף, בהמה, מום מסומן). ברמה 1 צד אחד תמונות.",
+      "retest_he": "צילום של ר1 בקבוצה 4: בכל זוג צד אחד הוא איור מזוהה ב-800×360.", "needs_live": false },
+    { "title_he": "הרמות לא נבדלות: 'שמות' מתעלם מהרמה, ור3 ור4 שבאיפיון לא קיימות", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:35-63" }, { "type": "code", "ref": "src/game/midrash/index.js:199" } ],
+      "child_impact_he": "ברמה 2 הילד מקבל בדיוק אותו לוח עם שאלות אחרות. 'ספר שנפתח' ו'מחברת' שהובטחו לרמות 3 ו-4 לא קיימים, ואין כלל חדש ואין עזרה שיורדת.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/midrash/games/shemot.js:35",
+      "fix_he": "לממש את lv ב-run(): ר2 מסיחים דומים בלי הכיתוב 'היזהרו', ר3 כרטיס תיאור מול 3 איורים, ר4 מחברת עם אישור בשלשות.",
+      "retest_he": "צילומי ר1 עד ר4 של 'שמות' מראים ארבעה לוחות שונים במכניקה.", "needs_live": false },
+    { "title_he": "אין סיבה לחזור: אותן 3 שאלות בכל סיבוב, ו'שמות' בכלל לא מוצע ב-4-1 בלוח הקבוצה", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "content.levels['4-1'].games=['shearim'], units.shemot=3" }, { "type": "code", "ref": "src/game/midrash/data.js:33-36" }, { "type": "code", "ref": "src/game/midrash/hub.js:121-126" } ],
+      "child_impact_he": "ילד שחוזר מקבל את אותו סיבוב. אפשר להגיע לסיבוב הזה רק מקישור ישיר או מאתגר מעורב, לא מלוח הקבוצה, כך שזה מסלול שילד רגיל כמעט לא יראה.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/midrash/data.js:20-30",
+      "fix_he": "להשלים לפחות 8 פריטי זיהוי ב-4-1, או לחסום את הקישור הישיר כשהרמה מתחת לשער. לממש את 'אוסף השמות' של הקבוצה (§3.1) כתוצאה שנשארת.",
+      "retest_he": "שני סיבובים רצופים ב-4-1 מציגים שאלות שונות ברובן; לוח הקבוצה מציע את 'שמות' או שהקישור לא פותח אותו.", "needs_live": false },
+    { "title_he": "fanfare כפול בסוף סיבוב מושלם, וקרני מסך מלא גם אחרי לוח ביניים", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:99" }, { "type": "code", "ref": "src/game/midrash/index.js:218" } ],
+      "child_impact_he": "בסיבוב נקי אותה תרועה נשמעת פעמיים ברצף לפני הסיכום, וזה מוריד מהערך שלה. ברמות עם שני לוחות, קרני 'מושלם' על כל המסך מופיעות כבר באמצע.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/midrash/index.js:218",
+      "fix_he": "בלוח ביניים: צליל chime והודעה בלי קרניים. fanfare ומסך מלא פעם אחת בלבד, בסוף.",
+      "retest_he": "יומן הצלילים בסיבוב מושלם מראה fanfare אחד בלבד.", "needs_live": true },
+    { "title_he": "במחשב הלוח נראה כמו אפליקציית טלפון מוגדלת", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/09-play-mid.jpg" }, { "type": "code", "ref": "src/game/midrash/games/common.js:65,71" } ],
+      "child_impact_he": "ב-1600×900 יש כרטיסים ענקיים באמצע וכשליש מהמסך ריק מעל ומתחת. כרטיס נבחר גדל ונחתך בקצה הימני.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/midrash/games/common.js:65-76",
+      "fix_he": "רוחב מרבי ללוח (כ-1100px), כרטיסים גבוהים יותר, ו-padding שמשאיר מקום להגדלה של הכרטיס הנבחר.",
+      "retest_he": "צילום ב-1600×900: הלוח ממלא את הגובה ואף כרטיס לא נחתך.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "המשוב לטעות ברור (רעידה, אדום, צליל, רטט והודעה), ובסוף 'מה למדנו' מציג הסבר ומקור לכל טעות (phone/11-end-budget.jpg).",
+    "worst": "שלושה זוגות טקסט בלי תמונה ובלי מיומנות: חצי דקה של דף עבודה, וכל חזרה מציגה אותן שאלות.",
+    "prototype": "כרטיסי טקסט במקום האיורים שבאיפיון, רמות 3 ו-4 שלא קיימות, ופריסה מתוחה במחשב.",
+    "needs_live": ["האם ילד ירצה סיבוב נוסף", "עוצמה ואיזון של win3/fanfare/m3fail", "תחושת הניצוצות והרעידה בטלפון אמיתי", "זמן התגובה למגע בטלפון (101–217ms זמן קיר ברובוט בלי כרטיס מסך)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חידון חיבור זוגות טקסט עם שלוש שאלות בלבד. אין בו איורים, רמות או אתגר, והמשוב לטעות והסבר המקור בסוף טובים. במצבו הנוכחי זה דף עבודה ולא משחק Hard Fun, ולוח הקבוצה בכלל לא מציע אותו ברמה הזו."
+}

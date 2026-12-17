@@ -1,0 +1,173 @@
+{
+  "row": "ulam:stage=1regel",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (נתיב ותזמון) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/regel/model.js:153 (מעבר נתיב), still:pc/09-miss.jpg (לא זז בזמן = התנגשות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:636-645 (שורת יעד, רמז החלקה, 'גע כדי לרוץ' לפני הריצה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/ulam/regel/levels.js CAL n:1 (ok:1, wG:1 = כל ריצות הבוט מגיעות ל'טוב'); code:src/game/ulam/regel/chunks.js:92 (ב-W2 הפירות תמיד בנתיב הבטוח)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "still:pc/09-miss.jpg, still:phone/07-miss.jpg (כפתור 'שוב' גדול מיד); code:src/game/ulam/regel/view.js:207-211" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:src/game/ulam/regel/levels.js (שלב 1: רק F ו-W2, count:10 = אותה החלטה 'עבור לנתיב הפנוי' כעשר פעמים בכ-42 שניות)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:143 (צליל ורטט באותו קריאה של הפעולה); measure:profiles.pc.eventLog.inputs[1].firstFeedback.dWallMs=1 (זמני הגרירה של הרובוט אינם ראיה לשיהוי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:214-220 (חוצץ פעולה, אין נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:148-154 (פרי עף ללוח, צליל, רטט, '+שורה!')" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:184-188, :650-666 (מושלם: קרניים, גשם פירות, הבזק, צליל perfect; טוב: win3 בלבד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:652" },
+        { "test_he": "אפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:150 (מעוף פרי 120ms); still:pc/08-play-mid.jpg" },
+        { "test_he": "לא 'אותה חגיגה לכל דבר'", "result": "fail", "evidence": "code:src/game/audio.js:234 (coin מתעלם מ-semi/rate: כל 60 הפירות נשמעים זהה); code:src/game/audio.js:368 (קפיצה ומעבר נתיב אותו whoosh)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ הפעיל (הרץ, העגלות) נפח ומראה תלת-ממדי אמין", "result": "fail", "evidence": "code:src/game/ulam/regel/art.js:113-147 (הרץ: טרפז, קווי רגליים בעובי 3.8, עיגולים); code:src/game/ulam/regel/view.js:306-313 (עגלות = ארגזים של 3 פאות צבועות); still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (עץ, אבן, מים)", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (עגלות עץ חומות, דרך אבן); code:src/game/ulam/regel/view.js:355 (שוקת עם מים כחולים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/ulam/regel/art.js:129-131 (רגליים = שני קווים, סנדלים = אליפסות); still:phone/05-play-early.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-early.jpg (רץ עם סל, עגלות ופירות מזוהים)" },
+        { "test_he": "הדמויות מהסט החדש של המשחק", "result": "fail", "evidence": "code:src/game/ulam/regel/art.js:113 (ציור דו-ממדי, לא dmuyot)" },
+        { "test_he": "אנימציית עבודה/ריצה רציפה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:408 (phase = floor(R.d/1.1)%2: שתי תנוחות רגליים בלבד)" },
+        { "test_he": "עולם הרקע תואם את האיפיון (הרי יהודה, דרך עולי הרגל)", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (מישור ירוק ריק עד האופק); docs/specs/mischakei-beinayim-gal-3-he.md §3.1" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל (קפיצה, גלגול)", "result": "pass", "evidence": "code:src/game/ulam/regel/levels.js:12-14 (שלב 2: J1 J3; שלב 3: R1 R3); אין צילום של רמה 2 או 3 (measure:levels=[])" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:382 (סימני תצוגה מקדימה רק בשלבים 1-8)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/ulam/regel/levels.js CAL (שיעור הגעה של הבוט 0.65-1.0 בכל 24 השלבים)" },
+        { "test_he": "דרגות הציון ברמה נבדלות (רגיל/טוב/מושלם)", "result": "fail", "evidence": "code:src/game/ulam/regel/levels.js CAL n:1 (wG:1, flag 'P outside the band')" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:143-188 (whoosh, coin, chime, thud, fail→m3fail, fanfare, perfect, win3); measure:profiles.pc.eventLog.sounds (whoosh, coin, m3fail)" },
+        { "test_he": "הצליל מבדיל בין פעולות שונות", "result": "fail", "evidence": "code:src/game/audio.js:368 (whoosh(t) מתעלם מ-{up}: קפיצה = מעבר נתיב); code:src/game/ulam/base.js:82 ('start' ו-'bleat' אינם בערכה ואין להם כינוי: שקט)" },
+        { "test_he": "הסדרה העולה של הפירות (לפי האיפיון)", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:151 שולח semi/rate; code:src/game/audio.js:234 coin(t) מתעלם מהם" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/ulam/regel/chunks.js:92 (פרי כל 2.4 מ' = כרבע שנייה בין צלילים)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:93-100 (השתקה כללית בהגדרות; אין מתג בתפריט ההשהיה)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא)", "result": "pass", "evidence": "code:src/game/ulam/regel/levels.js (24 שלבים נפתחים בהדרגה + אינסופי עם זרע יומי ויעד לפי דרגה); code:src/game/ulam/chain.js:35 ('שיא חדש!')" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "still:pc/01-open.jpg (כוכבים לכל שלב בלוח השלבים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/ulam/regel/index.js:3-5 (המשחק מחזיר רק דרגה; שום דבר לא נוסף להר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הרץ הוא ציור דו-ממדי שטוח עם רגלי קו ושתי תנוחות ריצה",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/art.js:113-147" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:408" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הדמות שהילד שולט בה כל הזמן נראית כמו גזיר נייר: גלימה משולשת ושני קווים שמתחלפים. אין תחושת ריצה ואין משקל. ילד שמכיר משחקי ריצה ירגיש מיד שזה דל.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/ulam/regel/art.js:113 (כל משחקי האולם בציור דו-ממדי, shared.md §8)",
+      "fix_he": "ספרייט רץ מצויר מהדמות החדשה של המשחק (מעובד מהמודל) עם 8-12 פריימים לריצה, קפיצה, גלגול ומעידה; או הדמות עצמה בקנבס תלת-ממדי קטן.",
+      "retest_he": "רצף פריימים של ריצה, קפיצה וגלגול בטלפון: הרגליים זזות ברצף והדמות נראית כמו הדמויות בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם ריק: מישור ירוק שטוח, בלי הרי יהודה ובלי עולי רגל אחרים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:277-290" }
+      ],
+      "child_impact_he": "הילד רץ בדרך זהה לחלוטין לאורך כל השלב, בלי שום דבר בצדדים. אין תחושה שעולים לירושלים, ואין מה להסתכל עליו מלבד הארגזים.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "צדי דרך מתחלפים לפי שלב (כרמים, עצי זית, כפרים, טרסות), הרים ברורים, עולי רגל ושוורים לאורך הדרך, והעיר שגדלה באופק.",
+      "retest_he": "שלושה צילומים מאמצע שלבים 1, 7, 21: הרקע שונה ומזוהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב 1 אין מתח בין חמדנות לבטיחות: הפירות תמיד בנתיב הבטוח, ו'טוב' ניתן כמעט לכולם",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/chunks.js:92" },
+        { "type": "code", "ref": "src/game/ulam/regel/levels.js (CAL n:1 ok:1, wG:1, flag 'P outside the band')" }
+      ],
+      "child_impact_he": "כל השלב הוא אותה החלטה אחת: לעבור לנתיב הפנוי. אין רגע שבו צריך להסתכן בשביל פרי. 'טוב' מגיע בלי מאמץ, ולכן הוא לא מרגיש הישג.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בשלב 1 לשים חלק מהשורות כך שצריך לעבור נתיב מאוחר (פרי ליד העגלה), ולהעלות את G כך שבערך חצי מהריצות מגיעות ל'טוב'.",
+      "retest_he": "כיול מחדש: wG בין 0.5 ל-0.7 בשלב 1, וקטע אחד לפחות שבו הפירות דורשים מעבר מאוחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל הפירות נשמעים אותו דבר: הסדרה העולה מהאיפיון לא קיימת",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:151" },
+        { "type": "code", "ref": "src/game/audio.js:234" }
+      ],
+      "child_impact_he": "שישים 'דינג' זהים בכל שלב. שורה שלמה לא נבנית באוזן, והאיסוף מאבד את הקצב שהופך אותו לממכר.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/audio.js:234 (coin(t) בלי אפשרויות; גם maalot/view.js:154 ו-shayara/view.js:168 שולחים pitch שנזרק)",
+      "fix_he": "להוסיף ל-coin פרמטר גובה (semi) כמו ב-chime, ולהשתמש בו בכל משחקי האולם.",
+      "retest_he": "יומן צלילים: שישה פירות בשורה עם גובה עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קפיצה ומעבר נתיב באותו צליל; צליל ההתחלה לא קיים",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/audio.js:368" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:145" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:721" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82" }
+      ],
+      "child_impact_he": "האוזן לא מבדילה בין קפיצה לצד, ותחילת השלב שקטה.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "צליל קפיצה עולה משלו, ו'start' ממופה לצליל קיים (m3start).",
+      "retest_he": "יומן צלילים: jump ו-lane בשמות או גבהים שונים; צליל בתחילת השלב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: אותה פעולת יד כמו ב-Subway Surfers (החלקה לנתיב), עם מנוע דטרמיניסטי, 24 שלבים שכל קבוצה מוסיפה כלל, וכיול בבוט.",
+    "worst": "המראה: רץ דו-ממדי עם רגלי קו בעולם ריק ושטוח. זה נראה כמו אב-טיפוס של משחק ריצה, לא כמו משחק מסחרי.",
+    "prototype": "הרץ (שתי תנוחות), העגלות (ארגזים צבועים), הרקע (מישור ירוק), וצלילי האיסוף הזהים.",
+    "needs_live": [
+      "תחושת מהירות וקריאת עומק בטלפון אמיתי",
+      "האם החלקה של 28 פיקסלים נקלטת טוב באגודל",
+      "קצב וזרימת השלב, והאם ילד ירצה שוב",
+      "עוצמת הצלילים וההבדל ביניהם",
+      "FPS כשהעולם התלת-ממדי ממשיך להיות מצויר מאחורי המשחק (measure:profiles.pc.load[1].triangles=2051936)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "איסוף 'פירות שבעת המינים' לאורך הדרך מוצג כביכורים, אבל ביכורים מביאים מפירות השדה שלך ולא אוספים בדרך. לבדוק שהמשחק מסמן זאת כהמחשה.",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן המחשה'; משנה ביכורים א, ג",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקת הריצה טובה ובנויה היטב, עם התקדמות ברורה לאורך 24 שלבים. אבל הרץ הוא ציור שטוח עם שתי תנוחות בעולם ריק, ושלב 1 לא מאתגר ('טוב' לכולם, אין סיכון בשביל פרי). הצלילים חוזרים על עצמם. לא מאושר."
+}

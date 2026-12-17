@@ -1,0 +1,225 @@
+{
+  "row": "s7:only=night",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת הלפיד והרמת הטבלה בעכבר אחד (הטיה לפי סטייה הצידה)", "result": "pass", "evidence": "code:src/game/h129/night.js:309 need()=1 בעכבר; night.js:315 slabTilt לעכבר; measure:profiles.pc.eventLog.inputs 3 קליקים, כולם takenByGame" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.look.u=[0,0.6], zoomOutWorks=true; code:src/game/h109/director.js:390-396" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=29.4; code:src/game/h109/director.js:338 contextmenu preventDefault" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape כולם reacted=false; code:src/game/h109/director.js:399 (Esc רק במבט העל)" },
+        { "test_he": "קליקים לא אובדים, גרירה לא מתנתקת", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..2].takenByGame='stopped'; firstStateChange 25-172ms זמן קיר" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/20-play-night-lift.jpg (כפתורי HUD עליונים בגופן 10.5px, measure:profiles.pc.hud.counts.smallText=15)" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת/צביטה)", "result": "pass", "evidence": "code:src/game/h109/director.js:394 (אחרי u=1 מבט על); measure:profiles.phone.controls.probes[pinch-zoom-out].distRatio=38.43" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; measure:profiles.phone.controls.backToWork='↩ חזרה לעבודה'" },
+        { "test_he": "אחרי סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה / קיר לא מסתיר", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (חצי שמאלי של המסך עמוד קרוב, הלפיד ויד-הרמז מאחוריו); measure:profiles.pc.controls.probes[right-drag].change.centerHitRatio=0.18; code:src/game/h129/night.js:327 (clamp רק למלבן האולם, לא לעמודים)" },
+        { "test_he": "גלגלת אחורה מרחיקה באמת ומשאירה את העבודה במשחק", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].after.dist=11.03 (לפני 15.44: המצלמה התקרבה), look.play=false; still:pc/03-wheel-out.jpg 'המשחק ממתין · התקרבו כדי להמשיך'" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/20-play-night-lift.jpg (הטבעת ושתי הידיות ברורות, הטבלה כ-22% מהרוחב: חפץ עדין, הידיות הן נקודת המגע)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h129/night.js:308 lookLift רק במגע; המעברים בין שערים בדעיכה (night.js:300) כשאין מגע פעיל" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "still:pc/28-end-budget.jpg (נשאר קלוז-אפ על הכוהן הישן, אין מבט על העולם בצילומים); code:src/game/h129/night.js:394 film:{kohen:false} מסתמך על תמונת החבילה" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, דמויות לא נכנסות זו בזו ובחפצים", "result": "fail", "evidence": "still:pc/09-hit.jpg (ראשי ישנים בתוך מסגרת המדורה ובגוף השכן); still:pc/03-wheel-out.jpg (ערימת ישנים חופפת)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/28-end-budget.jpg (הכוהן על כסותו נראה מונח; לא ניתן לאמת מגע מדויק מצילום)" },
+        { "test_he": "משקל מורגש: הטבלה עולה באיחור ונופלת בכוח", "result": "pass", "evidence": "code:src/game/h129/model.js:582 VMAX 0.5, FOLLOW 6, FALL 6; model.js:622-623" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:exploit.anyGain=false (spam-taps, drag-outside, cancel-mid-action, camera-during-action); code:src/game/h129/model.js:624-632 (שחרור באוויר = נפילה/סדק, הורדה מהירה מ-SOFT = סדק)" },
+        { "test_he": "אין תגמול/שבח על דבר שלא נעשה", "result": "fail", "evidence": "measure:profiles.pc.play.events 'quick ננעל!' ×5 בלי קלט (eventLog.inputCount=3); code:src/game/h129/night.js:364; code:src/game/h109/director.js:889 QK.run עולה עד ×8" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg (מבט על העזרה והלשכות); code:src/game/world/grid.js:1276 nightHall בכתובות העולם" },
+        { "test_he": "מה שנעשה נשאר: הטבלה במקומה, סדק בפינה אם נסדקה", "result": "pass", "evidence": "code:src/game/h129/world.js:246 (טבלת האולם חוזרת), world.js:269 (הפינה הסדוקה נשמרת); code:src/game/h129/night.js:380 st.night נשמר" },
+        { "test_he": "כלי העבודה יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h129/night.js:334 (הלפיד מוסתר), night.js:462 X.props.remove(root) (טבלה זמנית, מפתחות, שער, הילות), night.js:385 הילות כבויות; still:pc/28-end-budget.jpg בלי לפיד/מפתחות/הילות" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, scoreKept=true, restartedClean=true" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "אין מסך ריק/הבהוב במעבר", "result": "fail", "evidence": "code:src/game/h129/night.js:299-300 דעיכה לשחור מלא בכל אחד מ-7 השערים ובחזרה (כ-0.85 שנ' כל פעם); still:pc/21-play-night-gate0a.jpg" }
+      ]
+    },
+    "16": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, nextTapTaken=true" },
+        { "test_he": "עזיבת אצבע / ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag] same; code:src/game/h129/night.js:451 cancel()" },
+        { "test_he": "רענון באמצע לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שאינו קיים בקובץ" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הטבלה שהשחקן מרים, הלפיד והאש הם פרימיטיבים חשופים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:221 (הטבלה: קופסה בצבע אחיד #EEE8DE בלי טקסטורת שיש)" },
+        { "type": "code", "ref": "src/game/h129/night.js:236 (הלפיד: גליל 6 פאות + חרוט)" },
+        { "type": "still", "ref": "pc/20-play-night-lift.jpg (טבלה = קופסה אפרפרה חלקה; להבות = חרוטים שטוחים בצבע אחיד)" },
+        { "type": "still", "ref": "pc/28-end-budget.jpg (אש מחרוטים בגודל מסך)" }
+      ],
+      "child_impact_he": "הילד מרים 'טבלת שיש' שנראית כמו קופסת קרטון אפורה, והמדורה נראית כמו קונוסים מנייר. זה הרגע הסוגר של השלב והוא נראה כמו אבטיפוס.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h129/night.js:36-92 (nightRig, גם בסיום החבילה)",
+      "fix_he": "חומר שיש עם עורקים ושוליים מעוגלים לטבלה; לפיד עם ראש בד ולהבה חיה; אש בחלקיקים/שיידר במקום חרוטים.",
+      "retest_he": "צילום pc/20 ו-pc/28 מחדש: טבלה מזוהה כשיש, להבה לא קונוסים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט בכפתור ימני מכניס את המצלמה לתוך עמוד: חצי מסך קיר והלפיד נעלם",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.centerHitRatio=0.18, turnDeg=29.4" },
+        { "type": "code", "ref": "src/game/h129/night.js:327 (clamp רק לגבולות האולם, לא לעמודים)" }
+      ],
+      "child_impact_he": "שחקן בן 12 שמסובב עם כפתור ימני רואה פתאום חצי מסך כחול-כהה, יד-הרמז מצביעה על קיר, ולא מבין איפה הלפיד.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h129/vault.js:49 roomLook (אותו דפוס lookFn בחדרי שלב 7)",
+      "fix_he": "לבדוק קרן מהמטרה למצלמה ולקצר את המרחק לפני עמוד/קיר, או להגביל yaw לפי הגאומטריה.",
+      "retest_he": "גרירה ימנית ב-±0.8 yaw: אין פריים שבו קיר מכסה יותר מ-20% והלפיד/הטבעת בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת 'החוצה' מקרבת את המצלמה ועוצרת את המשחק עוד לפני שרואים עולם",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out]: dist 15.44→11.03, fov 50→61.6, look.play=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg ('המשחק ממתין · התקרבו כדי להמשיך', עדיין בתוך האולם)" },
+        { "type": "code", "ref": "src/game/h129/night.js:324-328 (המבט עולה לתקרה בתוך האולם בלבד)" }
+      ],
+      "child_impact_he": "מגלגל אחורה כדי לראות את העולם, רואה את אותו אולם מלמעלה, והמשחק נעצר. צריך כ-9 קליקים עד מבט העל; כלל 66 (ממשיכים לשחק קצת בחוץ) לא מתקיים.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390-396 (WHEEL_STEP 0.12, zone5/UI.wait)",
+      "fix_he": "להשאיר את המשחק פעיל עד u≈0.6, ולהגיע למבט העל בפחות צעדים (או לפתוח את גג האולם במבט).",
+      "retest_he": "5 צעדי גלגלת: המצלמה רחוקה יותר מההתחלה, play=true, הטבעת עדיין ניתנת לאחיזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במקלדת שעושה משהו במשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape, reacted=false לכולם" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה רווח/חצים/Esc ולא קורה כלום; אין קיצור לזום, לחזרה או לדילוג על כרטיס.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "במאי אחד: +/- או Q/E לזום, Esc לחזרה למבט העבודה, רווח לסגירת כרטיס/המשך.",
+      "retest_he": "בדיקת keys ב-meta: לפחות זום וחזרה מגיבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הישנים נכנסים זה בזה ובמסגרת המדורה",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg (ראשים בתוך שפת המדורה ובגוף השכן)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "כהנים ששוכבים עם הראש בתוך האש ובתוך חבר: נראה מגוחך ושבור, בניגוד לכלל 8 של בעל המשחק.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": "src/game/world/grid.js:1290 (מקומות הישנים)",
+      "fix_he": "להרחיק את מקומות השינה מהמדורה ולבדוק חפיפה בין תיבות הדמויות.",
+      "retest_he": "צילום pc/09: אין דמות שחודרת לדמות אחרת או למסגרת האש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבעה 'ננעל!' אוטומטיים מעלים את הרצף ל-×8 בלי פעולה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.events: 'quick ננעל!' 4..8 ללא קלט (eventLog.inputCount=3)" },
+        { "type": "code", "ref": "src/game/h129/night.js:364" },
+        { "type": "code", "ref": "src/game/h109/director.js:889 QK.run" }
+      ],
+      "child_impact_he": "הילד צופה בסרטון נעילה ומקבל 'מושלם ×8' וצליל עולה על משהו שלא עשה; השבח מאבד ערך.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:889",
+      "fix_he": "בסרטון לא לקרוא ל-X.quick (רק צליל נעילה), או לתת לילד לסובב את המפתח בכל שער.",
+      "retest_he": "יומן האירועים: quick רק אחרי קלט של השחקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבע דעיכות לשחור מלא ברצף בין השערים",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:299-300, 358" }
+      ],
+      "child_impact_he": "כ-10 שניות של מסך שחור מהבהב בין שער לשער; קוטע את התחושה של עולם אחד.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "טיסת מצלמה רציפה בין השערים או מבט אחד רחב על העזרה עם הנעילות ברצף.",
+      "retest_he": "ברצף פריימים בין שערים: אין פריים שחור מלא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לא נראית משיכה לאחור לעולם בסוף",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/23-burst-end-2.jpg..pc/28-end-budget.jpg (קלוז-אפ על הכוהן והאש)" },
+        { "type": "code", "ref": "src/game/h129/night.js:394" }
+      ],
+      "child_impact_he": "הסיום נשאר צמוד לכוהן ולחרוטי האש; לא בטוח שהילד רואה את האולם/ההר כתגמול.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לוודא שבסוף יש טיסה החוצה אל בית המוקד והעזרה.",
+      "retest_he": "צילום 3 שניות אחרי end: רואים את האולם מבחוץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=340, triangles=946254 (תקציב 300/500k)" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=792, triangles=1920574" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום בדיוק ברגע ההרמה העדינה. לא הוכח.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להסתיר את העולם מחוץ לאולם בזמן המשחקון.",
+      "retest_he": "FPS במכשיר אנדרואיד בינוני בזמן הרמת הטבלה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מכניקת הטבלה עצמה אמינה ובלתי ניתנת לעקיפה: איחור משקל, נפילה בשחרור, סדק בהורדה מהירה, הטיה בעכבר; כל ניסיונות הניצול לא הניבו כלום והסדק נשאר בעולם.",
+    "worst": "המצלמה: כפתור ימני נכנס לעמוד, והגלגלת 'החוצה' מקרבת ועוצרת את המשחק. ובנוסף הטבלה והאש הן פרימיטיבים.",
+    "prototype": "טבלת השיש כקופסה חלקה, להבות מחרוטים, לפיד מגליל, ודעיכות לשחור בין השערים.",
+    "needs_live": ["תחושת המשקל בהרמה ובהורדה בעכבר", "FPS בטלפון עם 946 אלף משולשים", "האם יש טיסה החוצה אחרי הסוף", "נוחות שני אגודלים על הטבעת מול צביטה למבט על", "עוצמת צליל החריקה והשרשרת"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון סיום קצר: מדליקים מדורה ומרימים ומורידים את טבלת השיש. המכניקה מחזיקה מול ניצול ונשמרת בעולם, הכלים יורדים, אין שגיאות. נפסל בגלל טבלה ואש פרימיטיביות (S1), מצלמה שנכנסת לעמוד וגלגלת שלא מרחיקה, ואין מקלדת."
+}

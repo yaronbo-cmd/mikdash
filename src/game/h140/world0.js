@@ -135,7 +135,7 @@ function draftTable(X, D, B, s0) {
   if (s0 && s0.gilded) { box(X, D, Mt.gilt, 3, 0.4, 3, e.x, y + 3.1, e.z); box(X, D, Mt.gilt, 1.2, 1.4, 0.8, e.x - 0.4, y + 3.9, e.z); }
 }
 /** the survey on the Mount: a stake and pennant at every measured station; the fill's gold ghost; the plan's lines on the ground */
-function mountMarks(X, D, s0, B) {
+function mountMarks(X, D, s0, B, M0) {   // ── b171 run 8 ── (M0: the model, for the ghost's region read) ── /b171 ──
   const Mt = mats(X); if (!s0) return;
   for (const r of BOOK.s00.regions) {
     const done = Object.keys(s0.sheets || {}).some((k) => k.startsWith('seker:' + r + ':'));
@@ -143,7 +143,7 @@ function mountMarks(X, D, s0, B) {
     if (done && !busy && k69Shown('s00.stakes', null)) for (const id of ['p1', 'p2', 'p3', 'p4'])   // ── b171 ── (rule 69: the survey's stakes stand only while a survey act runs) ── /b171 ──
       { const p = pointOf(r, id), y = gnd(X, p.x, p.z); cyl(X, D, Mt.wood, 0.18, 0.12, 4.2, p.x, y + 2.1, p.z, 6); const f = box(X, D, Mt.flag, 1.8, 1.1, 0.05, p.x + 0.9, y + 3.6, p.z); f.castShadow = false; }
     const K = s0.knots && s0.knots[r];
-    if (K && !busy) K.forEach((n, i) => { if (!n) return; const p = pointOf(r, 'd' + (i + 1)), y = gnd(X, p.x, p.z), h = n * 0.9; const m = box(X, D, Mt.ghost, 12, h, 12, p.x, y + h / 2, p.z, 'h140-ghost'); m.castShadow = false; });
+    if (K && !busy && k69Shown('s00.ghost', M0, r) /* ── b171 run 8 ── (rule 69: the fill's ghost stands until stage 01 builds the region) ── /b171 ── */) K.forEach((n, i) => { if (!n) return; const p = pointOf(r, 'd' + (i + 1)), y = gnd(X, p.x, p.z), h = n * 0.9; const m = box(X, D, Mt.ghost, 12, h, 12, p.x, y + h / 2, p.z, 'h140-ghost'); m.castShadow = false; });
     const L = s0.lines && s0.lines[r];
     if (L && L.length) {
       const gold = !!s0.ended && BOOK.s00.regions.length && ['seker', 'gram', 'kamut', 'ishur'].every((d) => s0.sheets[`${d}:${r}:1`]);
@@ -155,12 +155,12 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
 
 export function sync0(X, M) {
   if (!W0.g || !M || !M.st) return;
-  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B, k69Sig('h139')]);   // ── b171 ── (k69Sig: the tools' layer; stage 0's pack keeps the key 'h139') ── /b171 ──
+  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B, k69Sig('h139'), BOOK.s00.regions.map((r) => (k69Shown('s00.ghost', M, r) ? 1 : 0)).join('') /* ── b171 run 8 ── (the ghost's regions) ── /b171 ── */]);   // ── b171 ── (k69Sig: the tools' layer; stage 0's pack keeps the key 'h139') ── /b171 ──
   if (key === W0.key) return; W0.key = key;
   const D = W0.g; clear(D);
   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
   try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
-  try { mountMarks(X, D, s0, B); } catch (e) { console.warn('[h140] marks', e && e.message); }
+  try { mountMarks(X, D, s0, B, M); } catch (e) { console.warn('[h140] marks', e && e.message); }
   try { beacon(X, D, s0, B); } catch (e) { /* */ }
 }
 /** (the review of build 140: "the first station must lead") before the ending, a tall pale-gold pillar of light over the next document's

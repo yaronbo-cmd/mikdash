@@ -1,0 +1,201 @@
+{
+  "row": "ulam:stage=1migdal",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה מזיזה את האבן (יחסית, מכל מקום בקנבס, עם לכידת מצביע), קליק מסובב, כפתור הנח, גרירה מהירה למטה מניחה", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:641-670" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; code:src/game/ulam/migdal/view.js:687-708 (אין מאזין wheel)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:641-650 (אין בדיקת e.button, אין contextmenu); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס (חצים להזזה, רווח להנחה, מעלה לסיבוב, Esc להפסקה)", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:687-708 (רק pointer/click/resize); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/11-end-budget.jpg (כפתור הנח 110 פיקסלים, הכול במגע בלבד, אין רמז מקלדת)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:649 (setPointerCapture), :690 (pointercancel)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:139-155,707-708 (layout מחדש ב-resize); still:pc/07-play-early.jpg" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=false; code:src/game/ulam/migdal/view.js:144 (קנה מידה קבוע, 16 תאים)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "na", "evidence": "code:src/game/ulam/migdal/view.js:948-953 (אין זום או סיבוב; המצלמה עוקבת אנכית בלבד)" },
+        { "test_he": "האבן התלויה ונקודת הנגיעה (צללית ועמוד) תמיד בפריים", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:951; still:pc/11-end-budget.jpg" },
+        { "test_he": "כל המגדל בתוך המסך (כלל 14) גם במגדל גבוה", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:948-953 (ראש המגדל ב-45%, רק כ-7 תאים מתחתיו נראים; שלבים עם H 14-16 ו-K 30)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:948-953,972 (המצלמה זזה רק בהתיישבות או בתלייה חדשה, לא בגרירה האופקית)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "na", "evidence": "still:pc/07-play-early.jpg (משחק דו־ממדי בלי כוהן)" },
+        { "test_he": "משיכה לאחור בסוף יחידה (כלל 18)", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:613-625,948-953 (בסיום אין שינוי מצלמה, רק באנר וקרניים)" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/migdal/shapes.js (פירוק כל צורה למלבנים, גוף מורכב ב-matter.js); still:pc/11-end-budget.jpg" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/ulam/migdal/model.js:18-25,246 (גרף תמיכה; לא מרדימים אבן באוויר)" },
+        { "test_he": "משקל מורגש (צפיפות, אבן כבדה פי 3, ירידה קבועה לפני מגע)", "result": "unknown", "evidence": "code:src/game/ulam/migdal/model.js:280-283; התחושה עצמה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/ulam/migdal/model.js:329,343 (הנח רק כשהמגדל מתיישב); code:src/game/ulam/migdal/model.js:71-84 (ההכרעה בהתיישבות, אבן שנפלה לא נספרת)" },
+        { "test_he": "המגדל לא 'מודבק' בכוח: הריסון אחרי 4 שניות לא מכריע על מגדל שהיה נופל", "result": "fail", "evidence": "code:src/game/ulam/migdal/model.js:37,300-308,246 (×0.85 בכל צעד מצעד 240, הקפאה בצעד 360 של אבנים איטיות מ-1.0 יח'/צעד)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:188 (שכבת DOM קבועה z-index 9500 מעל העולם); still:pc/07-play-early.jpg (מחצבה מצוירת, לא ההר)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:631-636 (cleanup מוחק את הקנבס); code:src/game/ulam/migdal/index.js:3-4 (לא נוגע בשמירה)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/migdal/view.js (אין מנופים, פיגומים או כלים במשחק דו־ממדי; אין מה להוריד)" },
+        { "test_he": "יציאה באמצע לא מוחקת התקדמות", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:703; code:src/game/ulam/index.js:207-213 (quit = בלי תוצאה, B.persist של הכרטיסים שנראו)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:257-260 (פנקס runId); code:src/game/ulam/model.js:281-287 (משלמים רק את ההפרש מעל הדרגה ששולמה)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/02-ready.jpg, still:pc/07-play-early.jpg (אין רצף פריימים של המעבר)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:profiles.phone.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/ulam/migdal/model.js:329,343 (canDrop חסום עד התיישבות ו-pending); code:src/game/ulam/index.js:159 (running חוסם ריצה כפולה)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "סיום כפול (קליק על המסך וגם הטיימר) לא שובר", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:626-629 (finish מוגן ב-alive)" },
+        { "test_he": "run לא זורק לעולם", "result": "pass", "evidence": "code:src/game/ulam/migdal/index.js:53-71 (try/catch, מנקה root)" },
+        { "test_he": "עומס סטטי: המשחק עצמו קנבס דו־ממדי; העולם מאחור 2.05 מיליון משולשים ו-195 קריאות במחשב (1.03 מיליון בטלפון), אבל לולאת העולם מוחזקת כשהאולם פתוח", "result": "pass", "evidence": "measure:profiles.pc.load[0].triangles=2046412,calls=195; code:src/main.js:812,897; code:src/game/ulam/index.js:116" },
+        { "test_he": "קישור ישיר לא עוקף נעילות ותשלום", "result": "fail", "evidence": "code:src/game/ulam/hall.js:333; code:src/game/ulam/index.js:155; still:pc/06-after-keys.jpg (שלב 21 נבחר ופתוח בשחקן חדש)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום החוצה ואין דרך לראות את כל המגדל",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:144 (s קבוע, 16 תאים)" },
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:687-708 (אין wheel ואין צביטה)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל את הגלגלת ושום דבר לא קורה. במגדל גבוה הוא לא רואה את הבסיס ולא מבין למה המגדל נפל.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2 (ulam בלי מצלמה)",
+      "fix_he": "גלגלת וצביטה משנות את s בין 16 תאים לכל המגדל, וחוזרות למצב העבודה; המשחק נעצר בזמן מבט רחוק.",
+      "retest_he": "שלב 6 במחשב: מגדל של 12 תאים, גלגלת החוצה, רואים יסוד ודגל יחד, גלגלת פנימה והמשחק ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שליטה במקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:687-708" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" }
+      ],
+      "child_impact_he": "בן 13 שמכיר טטריס לוחץ חצים ורווח, ושום דבר לא זז. הוא חייב לגרור בעכבר ולקליק על כפתור ענק בפינה.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "חצים ימינה ושמאלה מזיזים חצי תא, חץ למעלה או X מסובב, רווח או חץ למטה מניח, Esc או P מפסיק; כמו maalot ו-chevel באותו אולם.",
+      "retest_he": "שלב 2 במחשב בלי עכבר: מסיימים שלב שלם במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני מתנהג כמו שמאלי ופותח תפריט דפדפן",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:641-650,669 (אין בדיקת e.button; קליק קצר מסובב)" },
+        { "type": "guess", "ref": "אין מאזין contextmenu בקנבס (grep: רק chafira/view.js:726), ולכן כנראה נפתח תפריט הדפדפן" }
+      ],
+      "child_impact_he": "ילד לוחץ ימני כדי להסתכל, האבן מסתובבת בלי כוונה ונפתח תפריט של הדפדפן מעל המשחק.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/ulam/chafira/view.js:726 (הדוגמה היחידה שחוסמת)",
+      "fix_he": "להתעלם מכפתור שאינו 0 בעכבר, ולחסום contextmenu על הקנבס.",
+      "retest_he": "קליק ימני על המשטח: אין סיבוב ואין תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור בסוף, והבסיס יוצא מהמסך במגדל גבוה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:613-625 (סיום: באנר וקרניים בלבד)" },
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:948-953 (ראש המגדל ב-45%)" }
+      ],
+      "child_impact_he": "ברגע הניצחון הילד רואה רק את ראש המגדל ולא את כל מה שבנה. אבן שנופלת מלמטה יכולה ליפול מחוץ לתמונה.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בסיום: המצלמה יוצאת לאט עד שכל המגדל והיסוד בפריים, לפני הכרטיס.",
+      "retest_he": "שלב 6 מנצח: בתמונת הסיום רואים את היסוד, את כל המגדל ואת הדגל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך נפרד מהעולם, והמגדל נמחק בסוף",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:188 (שכבה מעל העולם)" },
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:631-636 (cleanup מסיר את הכול)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד בונה מגדל של 12 תאים, ואחרי הכרטיס הוא נעלם. אין לו זכר בהר ואין במה להתגאות.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/ulam/index.js:188",
+      "fix_he": "החלטה של בעל המשחק: האולם נקבע כמסך נפרד באיפיון ג2, בניגוד לכללים 1 ו-49. לפחות לשמור צילום או מודל של המגדל הטוב ביותר ולהציג אותו באולם או בהר.",
+      "retest_he": "מנצחים שלב, יוצאים ונכנסים: המגדל הטוב ביותר נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הריסון אחרי 4 שניות מדביק מגדל שעוד זז ומכריע עליו",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/migdal/model.js:37 (DAMP_AT 240, FORCE_AT 360, DAMP 0.85, FALL_V 1.0)" },
+        { "type": "code", "ref": "src/game/ulam/migdal/model.js:300-308,246" }
+      ],
+      "child_impact_he": "מגדל שמתנדנד לאט נעצר פתאום כאילו הודבק, ואולי נספר כניצחון. זה מרגיש לא אמיתי.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "לבדוק בכיול כמה ריצות מוכרעות בריסון; להעלות את סף הנפילה או לא לתת ניצחון על מגדל שהוקפא.",
+      "retest_he": "יומן כיול: מספר ההכרעות אחרי forceSettle, וצפייה חיה במגדל נוטה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בשלב 1 קליק על המשטח לא עושה כלום ובלי שום תגובה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/migdal/view.js:674 (def.noTurn: יציאה שקטה)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על האבן כדי לסובב, ואין צליל ואין הבהוב. הוא חושב שהעכבר לא עובד.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בשלב 1: צליל 'no' קטן או שורה 'סיבוב נפתח בשלב 2'.",
+      "retest_he": "שלב 1, קליק על המשטח: יש תגובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור הישיר פותח את כל 30 השלבים ומשלם עליהם",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hall.js:333 (locked && H.direct !== id)" },
+        { "type": "code", "ref": "src/game/ulam/index.js:155 (nextLevel עם direct)" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg (שלב 21 פתוח לשחקן חדש)" }
+      ],
+      "child_impact_he": "ילד שמגיע עם #migdal מדלג על כל הקושי ומקבל כתרים על שלבים נעולים.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/ulam/hall.js:333",
+      "fix_he": "לפתוח נעילות בקישור רק במצב בדיקה (דגל רובוט), או לא לשלם על שלב שנפתח כך.",
+      "retest_he": "שחקן חדש עם #migdal: שלב 2 נעול.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנוע אמין: הנח רק כשהמגדל עומד, גרף תמיכה שלא משאיר אבנים באוויר, ופנקס שמונע תשלום כפול. הגרירה היחסית בעכבר עם לכידת מצביע עובדת יפה.",
+    "worst": "במחשב זה משחק מגע מוגדל: אין גלגלת, אין מקלדת, וכפתור ימני מסובב ופותח תפריט. אין זום ואין משיכה לאחור, ולכן במגדל גבוה לא רואים את הבסיס.",
+    "prototype": "המעבר מהעולם למסך נפרד, והמגדל שנמחק בלי זכר בסוף כל ריצה.",
+    "needs_live": [
+      "תחושת המשקל והנפילה של האבנים",
+      "האם הריסון אחרי 4 שניות מורגש כהדבקה",
+      "רענון באמצע שלב וכניסה חוזרת (הרובוט דילג)",
+      "מסך הסיום ושרשרת האולם (הרובוט לא סיים שלב)",
+      "קליק ימני בדפדפן אמיתי: האם נפתח תפריט",
+      "קצב פריימים של הקנבס בטלפון עם DPR 2"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המנוע הפיזיקלי של המגדל בנוי טוב ובלי עקיפות שמצאתי, ואין תשלום כפול. אבל במחשב אין זום, אין מקלדת, וכפתור ימני שבור, והמשחק רץ במסך נפרד שמוחק את המגדל בסוף. לא מאושר."
+}

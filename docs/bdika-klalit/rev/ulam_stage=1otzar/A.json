@@ -1,0 +1,227 @@
+{
+  "row": "ulam:stage=1otzar",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (בלוח), בלי כפתורי צד", "result": "pass", "evidence": "code:src/match3/view.js:304-339 (החלקה או שתי הקשות על הלוח עצמו)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "still:phone/07-play-early.jpg (משבצת כ-80 פיקסלי מכשיר = 40px לוגי); code:src/match3/ui.js:111 (8×9 משבצות לפי גובה המסך, 360/9=40); measure:profiles.phone.hud.smallTargets ➜ 44px"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/match3/view.js:318-325 (הכלי לא זז עם האצבע; ההחלפה נורית אחרי שליש משבצת)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/match3/view.js:311-316 (אצבע שנייה דורסת את down, אין הגנה מצביטה); הבדיקה של הרובוט נעשתה על המפה ולא על הלוח"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/match3/view.js:326-339 (pointerup/pointercancel מאפסים)"},
+        {"test_he": "הכול בטווח האגודלים; HUD לא מכסה את העבודה", "result": "unknown", "evidence": "still:phone/07-play-early.jpg (הלוח במרכז, HUD בצדדים לא מכסה; אבל הלוח נוגע בקצה העליון והתחתון; טווח אגודל דורש בדיקה חיה)"}
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/07-play-early.jpg, still:pc/07-play-early.jpg (אין שום שורת הוראה על המסך); code:src/match3/levels.js:41 (הטיפ של שלב 1 הוא 15 מילים); code:src/game/ulam/otzar.js:66-71 (כרטיס הפתיחה עם הטיפ נלחץ ומוסתר אוטומטית)"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "still:phone/07-play-early.jpg (יד על הלוח); code:src/match3/index.js:244 (יד רק בשלב 1, בשני המהלכים הראשונים, אחרי 0.9 שנ׳)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/match3/view.js:283-300 (היד לוחצת על כלי ומחליקה אל השכן, בדיוק המחווה)"},
+        {"test_he": "תמיד ברור מה הצעד הבא ומה המטרה", "result": "fail", "evidence": "still:phone/07-play-early.jpg (המטרה '0/30' עם קובייה, בלי הסבר שאבנים נאספות בהתאמה ליד הסלע האפור); still:pc/03-wheel-out.jpg (כוכבים לפי 19,000/23,500 נקודות) מול code:src/match3/ui.js:251-254 (בלוח אין מספר נקודות, רק פס דהוי)"}
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/match3/view.js:347-357 (הכלים מתחלפים וחוזרים), code:src/match3/index.js:253 (צליל m3bad ורטט 8ms); measure:profiles.phone.miss.why='sound m3bad'"},
+        {"test_he": "ברור לאן לתקן / למה זו טעות", "result": "fail", "evidence": "still:phone/05-miss.jpg, still:phone/06-miss-2s.jpg (אין שום סימון או מילה); בסוף שלב שנכשל כרטיס 'כמעט! עוד N אבנים' מוסתר: code:src/game/ulam/otzar.js:69-71, code:src/match3/ui.js:330-337"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/match3/index.js:255-261 (הלוח נפתח מחדש אחרי ~320ms); code:src/game/ulam/chain.js:100 ('שוב!' גדול וצהוב), :115 'ניסיון נוסף תמיד בחינם'"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/match3/index.js:246-262 (מגבלת מהלכים, לא שעון; אין הורדת נקודות)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/match3/engine.js:98, :560-567 (ערבוב כשאין מהלך)"}
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:phone/07-play-early.jpg (המספרים והעברית בסדר נכון)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText ('אחרי שלב 10 במחצבה' 9.2px, 'אתה כאן' 9.2px, 'עוד 200 לכסף' 10.2px, '0 מתוך 15' 10.2px)"},
+        {"test_he": "טקסט לא חתוך", "result": "fail", "evidence": "measure:profiles.phone.dom.overflow ('שחק' box [28,329,253,54] במסך גובה 360); still:phone/01-open.jpg"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/07-play-early.jpg (כותרת 'המחצבה · שלב 1' בהיר על חום בהיר; כוכבי הפס דהויים, code:src/match3/ui.js:44 opacity .4)"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-play-early.jpg (כל כלי בצורה אחרת: מנורה, כד, רימון, ערימה, לחם)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/chain.js:61-63 (הבזק יחיד; תחושת ההבזק בפועל דורשת בדיקה חיה)"}
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:pc/01-open.jpg (מפה בסגנון משחק מסחרי, לא ילדותי); code:src/match3/index.js:266 'הבונים מברכים!'"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('ארד 0 · עוד 200 לכסף', '19,000 נקודות' בלי המחשה); code:src/match3/levels.js:41 ('סלע', 'אבן גזית' מוסברים רק בטקסט שלא מוצג)"},
+        {"test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/otzar.js:110 (גולגולת קטנה לשלב קשה — קלה, לא מפחידה); code:src/game/ulam/chain.js:115 (בלי כסף אמיתי)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון כפתור 'שחק' חתוך בתחתית המסך",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.dom.overflow: 'שחק' box [28,329,253,54] בגובה מסך 360"},
+        {"type": "still", "ref": "phone/01-open.jpg"},
+        {"type": "code", "ref": "src/game/ulam/hall.js:532 (.u-otzside overflow-y:auto), :543 (.u-play margin-top:auto)"}
+      ],
+      "child_impact_he": "בשניות הראשונות הילד רואה רק פס צהוב בלי המילה 'שחק'. הכפתור החשוב ביותר במסך חצי מוסתר, וצריך לגלול בתוך הלוח הצדדי כדי לראות אותו.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:532",
+      "fix_he": "להצמיד את 'שחק' לתחתית הגלויה של הלוח הצדדי (מחוץ לאזור הגלילה), או להקטין את טבלת הכוכבים ב-360px.",
+      "retest_he": "ב-800×360 וב-640×360: כל הכפתור 'שחק' והמילה בתוך המסך, בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "על הלוח אין שום הוראה, והילד לא יודע איך אוספים 'אבנים'",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "still", "ref": "phone/07-play-early.jpg"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"},
+        {"type": "code", "ref": "src/game/ulam/otzar.js:66-71 (כרטיס הפתיחה עם הטיפ נלחץ ומוסתר אוטומטית)"},
+        {"type": "code", "ref": "src/match3/levels.js:41 (הטיפ: 15 מילים, 'שלושה זהים ליד סלע או ליד אבן גזית')"},
+        {"type": "code", "ref": "src/match3/ui.js:249 (הטיפ נכתב ל-.m3-foot .hint, ובצילומים הוא לא מופיע)"}
+      ],
+      "child_impact_he": "היד מראה איך מחליפים שני כלים, אבל המטרה היא '0/30' עם ציור של קובייה. ילד בן 9 ינסה להתאים קוביות, או סתם לעשות שלשות, ולא יבין שהאבנים באות מהתאמה ליד הסלע האפור הסדוק. 30 מהלכים יכולים להיגמר בלי שהבין.",
+      "systemic": false, "layer": "content",
+      "shared_code": "src/game/ulam/otzar.js:66",
+      "fix_he": "שורה קצרה על הלוח, למשל 'התאימו ליד הסלע', וחץ או הבהוב על הסלע האפור בפעם הראשונה שנאספת אבן. לבדוק למה הטיפ ב-.m3-foot לא נראה.",
+      "retest_he": "צילום של רגע הכניסה ללוח: שורה של עד 5 מילים נראית; אחרי ההתאמה הראשונה ליד סלע רואים אבן עפה למונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוכבים נקבעים לפי נקודות, אבל בלוח לא רואים נקודות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/03-wheel-out.jpg (טוב: 19,000 נקודות; מושלם: 23,500)"},
+        {"type": "still", "ref": "phone/08-play-mid.jpg (בלוח רק פס דק עם כוכבים דהויים)"},
+        {"type": "code", "ref": "src/match3/ui.js:251-254 (score מעדכן רק את רוחב הפס)"}
+      ],
+      "child_impact_he": "הילד לא יודע אם הוא קרוב ל'מושלם'. המספרים 19,000 ו-23,500 לא מופיעים שוב, והפס כמעט לא נראה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": "src/match3/ui.js:41",
+      "fix_he": "מונה נקודות גלוי ליד הפס, וכוכבים בפס שנדלקים בבירור כשעוברים סף.",
+      "retest_he": "צילום אמצע משחק בטלפון: רואים מספר נקודות ואיזה כוכב הבא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משבצות של 40px בטלפון, והלוח נוגע בקצה העליון והתחתון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/07-play-early.jpg"},
+        {"type": "code", "ref": "src/match3/ui.js:111 (8×9 לפי גובה המסך; ב-360 יוצא 40px)"}
+      ],
+      "child_impact_he": "אצבע של ילד על משבצת של 40px נוגעת גם בשכנה. ההחלקה בשורה התחתונה היא בדיוק באזור של מחוות המערכת באנדרואיד, ויכולה לסגור את הדפדפן או לא להיקלט.",
+      "systemic": false, "layer": "input",
+      "shared_code": "src/match3/ui.js:111",
+      "fix_he": "בנייד לרוחב: לוח קטן יותר בשורות (למשל 8×8) או שוליים עליונים ותחתונים; להגדיל את אזור הקליטה של ההחלקה.",
+      "retest_he": "מדידת גודל משבצת ב-800×360 ו-640×360; החלקה בשורה התחתונה בטלפון אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בהפסד לא אומרים כמה חסר: כרטיס 'כמעט! עוד N אבנים' מוסתר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/ulam/otzar.js:69-71 (כרטיס עם 'נסה שוב' נסגר אוטומטית דרך 'חזרה לבנייה')"},
+        {"type": "code", "ref": "src/match3/ui.js:330-337 (הכרטיס שמראה 'עוד N אבנים')"},
+        {"type": "code", "ref": "src/game/ulam/chain.js:37-41 (הסיכום מראה כתרים ודרך, לא מה חסר)"}
+      ],
+      "child_impact_he": "הילד מפסיד ורואה סיכום של כתרים, בלי לדעת אם חסרו לו 2 אבנים או 20. אין לו מושג מה לשפר בניסיון הבא.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/ulam/chain.js:37",
+      "fix_he": "להעביר את 'עוד N אבנים' לסיכום של האולם, כשורה ראשונה מעל 'שוב!'.",
+      "retest_he": "להפסיד בכוונה: בסיכום כתוב כמה אבנים חסרו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מהלך לא חוקי: הכלים חוזרים בלי להסביר למה",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/match3/index.js:253"},
+        {"type": "code", "ref": "src/match3/view.js:347-357"},
+        {"type": "still", "ref": "phone/05-miss.jpg"}
+      ],
+      "child_impact_he": "ילד שמנסה הזזה בלי שלשה רואה רק קפיצה חזרה וצליל. בפעם השלישית הוא עלול לחשוב שהמשחק לא עובד.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בשני הניסיונות השגויים הראשונים: מילה קצרה ('צריך 3 זהים') והצגת הרמז מיד.",
+      "retest_he": "רצף פריימים אחרי מהלך לא חוקי בשלב 1: רואים מילה או רמז תוך שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסטים של 9-10px במסך המפה בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallText: 'אחרי שלב 10 במחצבה' 9.2px, 'אתה כאן' 9.2px, 'עוד 200 לכסף' 10.2px, '0 מתוך 15' 10.2px"},
+        {"type": "code", "ref": "src/game/ulam/hall.js:552, :637, :644"}
+      ],
+      "child_impact_he": "ההסבר היחיד למה יער הלבנון ומכרה הזהב נעולים כתוב בגופן שילד לא יקרא בטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:552",
+      "fix_he": "רצפה של 12px לכל טקסט משני באולם (max(12px, calc(...*var(--k)))).",
+      "retest_he": "מדידת DOM ב-800×360 ו-640×360: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD של העולם 'מבצבץ' דרך רקע הלוח, וכותרת הלוח חלשה בניגודיות",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/07-play-early.jpg (בפינה השמאלית העליונה '100', '40', '0' דהויים)"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls: gm-chip/gm-purse/gm-sc coveredBy div של האולם"}
+      ],
+      "child_impact_he": "מספרים דהויים מאחור נראים כמו תקלה, והכותרת 'המחצבה · שלב 1' בקושי נקראת על הרקע הבהיר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/match3/ui.js:15",
+      "fix_he": "רקע אטום ללוח או הסתרת ה-HUD של העולם בזמן משחק באולם; צל כהה יותר לכותרת.",
+      "retest_he": "צילום הלוח בטלפון: אין מספרים של העולם ברקע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: ארד/כסף, סלע, אבן גזית, נקודות",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/01-open.jpg ('ארד 0 · עוד 200 לכסף')"},
+        {"type": "code", "ref": "src/match3/levels.js:41-43"}
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'ארד' כאן, מה ההבדל בין 'סלע' ל'אבן גזית', ולמה צריך 19,000 נקודות. אף מונח לא מוצג בתמונה בזמן המשחק.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/ulam/hall.js",
+      "fix_he": "בפעם הראשונה: חץ על הסלע עם המילה 'סלע', ואבן שעפה ל'0/30'. דרגות: אייקון של מדליה עם הסבר קצר בהקשה.",
+      "retest_he": "בדיקת 'הילד התמים': ילד מצליח לאסוף אבן ראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכלי לא זז עם האצבע, וצביטה על הלוח לא מוגנת",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/match3/view.js:311-325"},
+        {"type": "guess", "ref": "אצבע שנייה דורסת את down ויכולה להפעיל החלקה; לא נבדק על הלוח"}
+      ],
+      "child_impact_he": "בהחלקה הכלי לא 'נדבק' לאצבע, אז קשה להרגיש שמשהו קורה עד שההחלפה קופצת. ניסיון לצבוט לזום יכול להפוך למהלך מבוזבז.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "הכלי זז קצת עם האצבע לפני הסף; להתעלם ממגע כשיש שתי אצבעות על הלוח.",
+      "retest_he": "צביטה על הלוח בטלפון אמיתי: מספר המהלכים לא יורד.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "היד שמדגימה את ההחלקה בשלב 1 בדיוק כמו המחווה האמיתית, והמפה המתפתלת עם 'אתה כאן' נראית כמו משחק מסחרי.",
+    "worst": "בטלפון כפתור 'שחק' חתוך, ועל הלוח אין שום הוראה: הילד לא יודע שאבנים נאספות בהתאמה ליד הסלע האפור, ולא רואה נקודות למרות שהכוכבים לפיהן.",
+    "prototype": "הכרטיסים של המשחק המקורי מוסתרים אוטומטית, ולכן הטיפ ו'כמעט! עוד N אבנים' נעלמו בלי תחליף; ה-HUD של העולם מבצבץ מאחור.",
+    "needs_live": [
+      "האם ילד בן 9 מבין לבד איך אוספים אבנים בשלב 1",
+      "החלקה בשורה התחתונה מול מחוות המערכת באנדרואיד",
+      "דיוק מגע במשבצות של 40px באצבע של ילד",
+      "צביטה על הלוח: האם מבזבזת מהלך",
+      "האם הטיפ ב-.m3-foot מופיע במכשיר אמיתי (בצילומים הוא לא נראה)",
+      "עוצמת הצלילים והרטט במהלך לא חוקי",
+      "האם ילד רוצה לשחק שלב נוסף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "לוח התאמה-3 מלוטש למראה, עם יד שמדגימה נכון את ההחלקה. אבל בטלפון כפתור 'שחק' חתוך, אין שורת הוראה על הלוח, ולא ברור איך אוספים את 30 האבנים או כמה נקודות יש. בהפסד הילד לא לומד מה חסר, והמשבצות והטקסטים קטנים מדי לנייד."
+}

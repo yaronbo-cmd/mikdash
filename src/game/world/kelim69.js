@@ -26,7 +26,14 @@ const ORDER9 = ['site', 'formLying', 'formUp', 'filled', 'bare', 'lined'];
 const blk9 = (M) => { try { return M && M.block ? M.block() : 'site'; } catch (e) { return 'site'; } };
 export const KELIM = {
   // stage 13 · the Ulam: the gantry on the steps' top that lays the five lintels (h136/world.js crane(); the act maltra reads its hook)
-  's13.crane': { stage: 13, pack: 'h136', kinds: ['maltra'], cond: 'A', book: ['s13', 'maltra:crane'], label: 'המנוף שעל המעלות', big: true },
+  // ── b171 run 8 ── (the owner 17.12: "remove whatever is not needed" — a tool stays while a minigame of its stage still needs it. Of the
+  //    stage's three works only the lintels' (maltra.js: the hook hangs from SH13.refs.crane) uses the crane: the cedar poles ride their own
+  //    trolley on a rail (kelonsa.js), the chains are climbed (sharsheret.js). So it stands from the stage's start, between the works too,
+  //    until the lintels' work is built (M.built('maltra'): st.done / st.crews, the save as it is), then comes down with the walk view's
+  //    fade and light puff (holdBig: the maltra summary closes with it released). A return visit to maltra raises it for that act. Before
+  //    run 8: cond 'A', the crane only while maltra ran.) ── /b171 ──
+  's13.crane': { stage: 13, pack: 'h136', kinds: ['maltra'], cond: 'B', book: ['s13', 'maltra:crane'], label: 'המנוף שעל המעלות', big: true,
+    holds: (M) => !(M && typeof M.built === 'function' && M.built('maltra')) },
   // stage 09 · the sovev: the strip's timber on the pile (h132/world.js pileWood: sills, braces, belts, the wedge)
   's09.pile': { stage: 9, pack: 'h132', kinds: ['strip'], cond: 'A', book: ['s09', 'strip:pile'], label: 'ערימת העץ של הפירוק' },
   // stage 09: the four form walls — they hold the fill until the strip ('B': the block before 'bare'); after it they lie where they
@@ -90,6 +97,34 @@ export const KELIM = {
   's12.basket': { stage: 12, pack: 'h135', kinds: ['dadim'], cond: 'A', book: ['s12', 'kiyor:basket'], label: 'סל הדדים' },
   // stage 14 · the carpenters' yard: the bench, the boards' pile, the chips' heap (the owner: all three come down; the act owns it while it runs)
   's14.yard': { stage: 14, pack: 'h137', kinds: ['hakzaa'], cond: 'A', book: ['s14', 'hakzaa:yard'], label: 'חצר הנגרים: השולחן, ערימת הקרשים, ערימת השבבים' },
+  // ── b171 run 8 ── the leftovers (the owner 17.12: "remove whatever is not needed"). act: false = the minigame layer never raises the row
+  //    (its world file builds it once, before; nothing of an act needs it): only the save decides ──
+  // stage 05 · the gallery's ladders (h130/world.js galDraw, BOOK.s05 ladder0..5): they stand while the stage is built (M.finished(): every
+  // mission of its plan done, or the crews'); after it, only while the gallery's act (its own galDraw), the light's (light1 climbs the
+  // gallery's practice ladder, BOOK n:practice) or the evening's (the women on the gallery) runs. No walk reaches the gallery: the walk's
+  // floor (stages.js groundAt, no floorHook of stage 05) never goes up there, and the ladders are not climbed outside light1's act.
+  's05.ladders': { stage: 5, pack: 'h130', kinds: ['gallery', 'light', 'eve'], cond: 'B', book: ['s05', 'ladder0'], label: 'סולמות הגזוזטרא',
+    holds: (M) => !(M && typeof M.finished === 'function' && M.finished()) },
+  // stage 05: the site's crews (h130/world.js siteBuild, BOOK.s05 n:scaff0..3): four scaffolds with a mason on each, the stone piles.
+  // Until the stage is built; then the scaffolds, the piles AND their masons go together (no one left standing on air)
+  's05.crews': { stage: 5, pack: 'h130', kinds: [], act: false, cond: 'B', book: ['s05', 'n:scaff0'], label: 'פיגומי הצוותים, הבנאים עליהם, ערימות האבן',
+    holds: (M) => !(M && typeof M.finished === 'function' && M.finished()) },
+  // stage 12 · the wooden platform by the mukhni's wheel and its stairs (h135/world.js mukhni(), floorAt12, wallsAt12; BOOK.s12
+  // mukhni:platform). The mukhni itself (wheel, drum, chains, brake) is the Temple's and stays. The kohen stands on it in the mukhni's act
+  // and in the stage's finale (pack.js sinking): it stands until the stage is built AND its first night played (st.finale; a save the
+  // crews built has no finale), then only for a return visit to the mukhni. Phase B's kiyor station (h157/act-kiyor.js) stands at
+  // BOOK.sB kiyor.stand on the court's floor and turns a wheel drawn on the screen: it reads neither the platform nor its floor.
+  's12.platform': { stage: 12, pack: 'h135', kinds: ['mukhni'], cond: 'B', book: ['s12', 'mukhni:platform'], label: 'במת העץ והמדרגות ליד גלגל המוכני',
+    holds: (M) => !(M && typeof M.finished === 'function' && M.finished() && M.st && (M.st.finale || M.st.crews)) },
+  // stage 00 · the fill's gold ghost (h140/world0.js mountMarks, 'h140-ghost'): the depth the survey measured at a region's depth points
+  // (s0.knots). A plan's mark for the work of stage 01: it stands until that region is built (M.regionDone(r): rock, wall and fill, the
+  // h139 save under the same key), region by region (holds(M, r))
+  's00.ghost': { stage: 0, pack: 'h139', kinds: [], act: false, cond: 'B', book: ['s00', 'sw:d1'], label: 'רוח המילוי (זהב שקוף)',
+    holds: (M, r) => !(M && typeof M.regionDone === 'function' && r && M.regionDone(r)) },
+  // stage 10 · work 1's per-level fit stones at the pit in Beit Kerem (h133/world.js keeps, 'h133-keep-nail'): the owner's question 6
+  // like works 2–4 (BOOK.s10 keep:w1, the pit's sheet in world amot)
+  's10.keep.nail': { stage: 10, pack: 'h133', kinds: ['nail'], cond: 'A', book: ['s10', 'keep:w1'], label: 'אבני ההתאמה לפי רמות (עבודה 1, בבור)' },
+  // ── /b171 run 8 ──
 };
 
 /** the address book's entry of a tool (or null): every tool has a fixed place */
@@ -99,13 +134,13 @@ export function bookOf(id) {
   return E ? E.find((e) => e.id === it.book[1]) || null : null;
 }
 /** does this tool stand in the world now? M: the pack's model (the save's state); never writes anything */
-export function shown(id, M) {
+export function shown(id, M, part) {   // ── b171 run 8 ── (part: the row's own piece — a region of stage 0 — handed to holds(M, part)) ── /b171 ──
   if (!K69.on) return true;
   const it = KELIM[id]; if (!it) return true;   // (a thing not in the list is never taken down)
   const k = K69.run[it.pack];
-  if (k && (!it.kinds || !it.kinds.length || it.kinds.includes(k))) return true;   // (the minigame layer: its own act is running)
+  if (k && it.act !== false /* ── b171 run 8 ── ── /b171 ── */ && (!it.kinds || !it.kinds.length || it.kinds.includes(k))) return true;   // (the minigame layer: its own act is running)
   { const H = K69.hold[it.pack]; if (H && H.ids.includes(id)) return true; }   // ── b171 run 6 ── (a big far tool held after its act until the walk view is back: then it fades) ── /b171 ──
-  if (it.cond === 'B') { if (!it.holds) return true; try { return !!it.holds(M); } catch (e) { return true; } }   // (no holds: its world file draws it from the save itself)
+  if (it.cond === 'B') { if (!it.holds) return true; try { return !!it.holds(M, part); } catch (e) { return true; } }   // (no holds: its world file draws it from the save itself)
   if (it.cond === 'C') return true;   // (no such tool today; the house's end is not read here)
   return false;   // 'A': not while no act of its own runs
 }

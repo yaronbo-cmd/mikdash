@@ -210,7 +210,7 @@ function sync(X, M) {
   const P = poles(X, Mt, D, M, H);
   const C = chainsAndCrowns(X, Mt, D, M, H);
   roof(X, Mt, D, H);
-  const cr = own.crane || !k69Shown('s13.crane', M) ? null : crane(X, Mt, D);   // ── b171 ── (rule 69: the crane stands only while the lintels' act runs; the act's hook falls back to the same point) ── /b171 ──
+  const cr = own.crane || !k69Shown('s13.crane', M) ? null : crane(X, Mt, D);   // ── b171 ── (rule 69: the crane stands only while the lintels' act runs; the act's hook falls back to the same point) ── /b171 ──   // ── b171 run 8 ── (now condition B, kelim69.js: from the stage's start until the lintels' work is built (M.built('maltra')), then only for a return visit to it) ── /b171 ──
   try { k69Place('s13.crane', cr ? [cr.g] : [], X.THREE); } catch (e) { /* */ }   // ── b171 fix ── ── /b171 ──
   champion(X, Mt, D, !!st.champion);
   SH13.refs = { L, P, C, crane: cr };

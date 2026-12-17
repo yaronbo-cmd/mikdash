@@ -33,9 +33,10 @@ test('every row has its entry in the address book (rule 65), with a place', () =
 
 test('condition A: shown only while an act of its own kind runs in its pack', () => {
   reset();
-  assert.equal(shown('s13.crane', {}), false);
-  actOn('h136', 'maltra'); assert.equal(shown('s13.crane', {}), true);
-  actOff('h136'); assert.equal(shown('s13.crane', {}), false);
+  // (run 8: the stage-13 crane became condition B — the stage-14 yard stands for condition A here)
+  assert.equal(shown('s14.yard', {}), false);
+  actOn('h137', 'hakzaa'); assert.equal(shown('s14.yard', {}), true);
+  actOff('h137'); assert.equal(shown('s14.yard', {}), false);
   actOn('h137', 'other'); assert.equal(shown('s14.yard', {}), false, 'another act of the same pack does not raise it');
   actOn('h136', 'maltra'); assert.equal(shown('s14.yard', {}), false, 'an act of another pack does not raise it');
   actOff('h137'); actOff('h136');
@@ -76,7 +77,7 @@ test('the kill switch: K69.on false = build 168 (every tool shown, sig k0); the 
     assert.equal(m.K69.on, false); assert.equal(m.shown('s13.crane', {}), true);
     Object.defineProperty(globalThis, 'location', { value: { search: '?stage=13&k69=1' }, configurable: true, writable: true });
     const m1 = await import('../src/game/world/kelim69.js?flag1');
-    assert.equal(m1.K69.on, true); assert.equal(m1.shown('s13.crane', {}), false);
+    assert.equal(m1.K69.on, true); assert.equal(m1.shown('s14.yard', {}), false);
   } finally { if (had) Object.defineProperty(globalThis, 'location', had); else delete globalThis.location; }
 });
 
@@ -151,33 +152,34 @@ test('run 6: the removal seen — a big tool is held after its act until the wal
   const K = await import('../src/game/world/kelim69.js');
   const { holdBig, holdTick, holdDrop, fxTick, WAIT69 } = K; const FX = K.FX;
   reset(); for (const k of Object.keys(K69.hold)) delete K69.hold[k];
+  const MB = { built: (k) => k === 'maltra' };   // (run 8: the crane is condition B — released once the lintels' work is built)
   let rebuilt = 0; listen('h136', () => { rebuilt++; });
   const cam = { x: 0, y: 0, z: 0 }; const puffs = []; const dust = (...a) => puffs.push(a);
   assert.ok(WAIT69 >= 0.9 && WAIT69 <= 2, 'longer than the follow camera\'s 0.9 s glide in (twin.js), short: ' + WAIT69);
   // no act running: nothing held
-  assert.equal(holdBig('h136', {}), 0); assert.equal(K69.hold.h136, undefined);
+  assert.equal(holdBig('h136', MB), 0); assert.equal(K69.hold.h136, undefined);
   // the lintels' act ends: the crane is held, the act's layer comes down, the crane still stands; sig changes (the world rebuilds)
   actOn('h136', 'maltra'); const s0 = sig('h136');
-  assert.equal(holdBig('h136', {}), 1); actOff('h136');
-  assert.equal(K69.run.h136, undefined); assert.equal(shown('s13.crane', {}), true, 'held: still standing');
+  assert.equal(holdBig('h136', MB), 1); actOff('h136');
+  assert.equal(K69.run.h136, undefined); assert.equal(shown('s13.crane', MB), true, 'held: still standing');
   assert.notEqual(sig('h136'), s0); assert.notEqual(sig('h136'), 'k-', 'held is its own state key');
   // time runs only while ready, by the dt given
   const r0 = rebuilt;
   assert.equal(holdTick('h136', 5, false, cam, dust), 0); assert.ok(K69.hold.h136 && K69.hold.h136.t === 0, 'not ready: no time');
   holdTick('h136', WAIT69 / 2, true, cam, dust); assert.ok(K69.hold.h136, 'half the wait: still held');
   holdTick('h136', WAIT69, true, cam, dust);   // (no place() given: the distance is the address book point's)
-  assert.equal(K69.hold.h136, undefined, 'released'); assert.equal(shown('s13.crane', {}), false, 'gone after the wait');
+  assert.equal(K69.hold.h136, undefined, 'released'); assert.equal(shown('s13.crane', MB), false, 'gone after the wait');
   assert.equal(rebuilt, r0 + 1, 'one rebuild at the release'); assert.equal(sig('h136'), 'k-');
   assert.ok(FX.last && FX.last.id === 's13.crane' && FX.last.held >= WAIT69, 'measured at the release');
   // a near camera and a far one: one light puff each (run 7: no distance gate for a held tool)
   const e = bookOf('s13.crane'); const near = { x: e.x, y: Number.isFinite(+e.y) ? +e.y : 0, z: e.z };
-  puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); holdTick('h136', 9, true, near, dust);
+  puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', MB); actOff('h136'); holdTick('h136', 9, true, near, dust);
   assert.equal(puffs.length, 1, 'near: a held big tool fades with its one light puff too (run 7)');
-  FX.t.length = 0; puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); holdTick('h136', 9, true, { x: e.x + 500, y: near.y, z: e.z }, dust);
+  FX.t.length = 0; puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', MB); actOff('h136'); holdTick('h136', 9, true, { x: e.x + 500, y: near.y, z: e.z }, dust);
   assert.equal(puffs.length, 1, 'far: one light puff');
   // another act or leaving before the fade: dropped at once, no effect, the world rebuilt
-  puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); const r1 = rebuilt;
-  assert.equal(holdDrop('h136'), true); assert.equal(K69.hold.h136, undefined); assert.equal(shown('s13.crane', {}), false);
+  puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', MB); actOff('h136'); const r1 = rebuilt;
+  assert.equal(holdDrop('h136'), true); assert.equal(K69.hold.h136, undefined); assert.equal(shown('s13.crane', MB), false);
   assert.equal(rebuilt, r1 + 1); assert.equal(holdDrop('h136'), false, 'nothing to drop');
   assert.equal(holdTick('h136', 9, true, { x: 1e4, y: 0, z: 0 }, dust), 0); assert.equal(puffs.length, 0);
   // a small tool of a pack is never held (stage 12's rack); a condition-B big tool still holding is not held (stage 09's walls before the strip)
@@ -187,8 +189,56 @@ test('run 6: the removal seen — a big tool is held after its act until the wal
   assert.equal(shown('s09.walls', { block: () => 'bare' }), true); assert.equal(shown('s09.pile', {}), false, 'the small pile: gone at the close');
   holdDrop('h132');
   // ?k69=0: nothing held
-  actOn('h136', 'maltra'); K69.on = false; assert.equal(holdBig('h136', {}), 0); K69.on = true; actOff('h136');
+  actOn('h136', 'maltra'); K69.on = false; assert.equal(holdBig('h136', MB), 0); K69.on = true; actOff('h136');
   // the fade moves by dt only (fxTick with nothing running does nothing)
   fxTick(0.1); assert.equal(FX.run.length, 0);
+  reset();
+});
+
+test('run 8: the leftovers — the stage-13 crane until the lintels, stage 5 ladders and crews, the stage-12 platform, the stage-0 ghost, work 1 fit stones', () => {
+  reset();
+  // stage 13: the crane stands from the stage's start, between the works, until maltra is built; then only for a return visit to maltra
+  const c = KELIM['s13.crane']; assert.equal(c.cond, 'B'); assert.deepEqual(c.kinds, ['maltra']); assert.equal(c.big, true);
+  const M13 = (done) => ({ built: (k) => done.includes(k) });
+  assert.equal(shown('s13.crane', M13([])), true, 'the stage begins: up');
+  actOn('h136', 'kelonsa'); assert.equal(shown('s13.crane', M13(['kelonsa'])), true, 'during the poles, maltra not yet built: up'); actOff('h136');
+  assert.equal(shown('s13.crane', M13(['kelonsa'])), true, 'between the works: up');
+  assert.equal(shown('s13.crane', M13(['maltra'])), false, 'the lintels built: down');
+  assert.equal(shown('s13.crane', M13(['maltra', 'kelonsa'])), false, 'down for the chains too (sharsheret does not use it)');
+  actOn('h136', 'sharsheret'); assert.equal(shown('s13.crane', M13(['maltra', 'kelonsa'])), false); actOff('h136');
+  actOn('h136', 'maltra'); assert.equal(shown('s13.crane', M13(['maltra'])), true, 'a return visit to maltra raises it'); actOff('h136');
+  K69.on = false; assert.equal(shown('s13.crane', M13(['maltra'])), true, '?k69=0: build 168'); K69.on = true;
+  // stage 5: the ladders and the crews' site, until the stage is built (M.finished)
+  const M5 = (f) => ({ finished: () => f });
+  for (const id of ['s05.ladders', 's05.crews']) {
+    assert.equal(KELIM[id].cond, 'B', id);
+    assert.equal(shown(id, M5(false)), true, id + ': the stage being built');
+    assert.equal(shown(id, M5(true)), false, id + ': the stage built');
+    assert.equal(shown(id, {}), true, id + ': a model without finished(): as being built');
+    K69.on = false; assert.equal(shown(id, M5(true)), true, id + ': ?k69=0'); K69.on = true;
+  }
+  for (const k of ['gallery', 'light', 'eve']) { actOn('h130', k); assert.equal(shown('s05.ladders', M5(true)), true, 'ladders for ' + k); actOff('h130'); }
+  actOn('h130', 'wood'); assert.equal(shown('s05.ladders', M5(true)), false, 'not for the wood chamber'); actOff('h130');
+  for (const k of ['gallery', 'wood', 'light', 'eve']) { actOn('h130', k); assert.equal(shown('s05.crews', M5(true)), false, 'the crews never come back for an act (act: false): ' + k); actOff('h130'); }
+  // stage 12: the platform until the stage is built and its first night played (or the crews built it)
+  const M12 = (f, st) => ({ finished: () => f, st });
+  assert.equal(KELIM['s12.platform'].cond, 'B'); assert.deepEqual(KELIM['s12.platform'].kinds, ['mukhni']);
+  assert.equal(shown('s12.platform', M12(false, {})), true, 'being built');
+  assert.equal(shown('s12.platform', M12(true, { finale: 0 })), true, 'built, the first night not yet played: the kohen stands on it in the finale');
+  assert.equal(shown('s12.platform', M12(true, { finale: 1 })), false, 'built and the night played: down');
+  assert.equal(shown('s12.platform', M12(true, { crews: 1 })), false, 'the crews built it: down');
+  actOn('h135', 'mukhni'); assert.equal(shown('s12.platform', M12(true, { finale: 1 })), true, 'a return visit to the mukhni'); actOff('h135');
+  actOn('h135', 'dadim'); assert.equal(shown('s12.platform', M12(true, { finale: 1 })), false); actOff('h135');
+  // stage 0: the fill's ghost, region by region (holds(M, r))
+  const M0 = (done) => ({ regionDone: (r) => done.includes(r) });
+  assert.equal(shown('s00.ghost', M0(['s']), 'sw'), true, 'the south-west not built: its ghost stands');
+  assert.equal(shown('s00.ghost', M0(['s']), 's'), false, 'the south built: its ghost gone');
+  assert.equal(shown('s00.ghost', M0([])), true, 'no region given: stands');
+  actOn('h139', 'miluy'); assert.equal(shown('s00.ghost', M0(['s']), 's'), false, 'no act raises it (act: false)'); actOff('h139');
+  K69.on = false; assert.equal(shown('s00.ghost', M0(['s']), 's'), true, '?k69=0'); K69.on = true;
+  // stage 10: work 1's fit stones, condition A for the choosing (nail), with an address (the pit's sheet)
+  const n = KELIM['s10.keep.nail']; assert.equal(n.cond, 'A'); assert.deepEqual(n.kinds, ['nail']);
+  const e = bookOf('s10.keep.nail'); assert.ok(e && e.sheet === 'pit' && e.x < -13000, 'BOOK.s10 keep:w1 at Beit Kerem');
+  assert.equal(shown('s10.keep.nail', {}), false); actOn('h133', 'nail'); assert.equal(shown('s10.keep.nail', {}), true); actOff('h133');
   reset();
 });

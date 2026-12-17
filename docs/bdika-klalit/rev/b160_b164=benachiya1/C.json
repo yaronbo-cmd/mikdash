@@ -1,0 +1,223 @@
+{
+  "row": "b160:b164=benachiya1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:63,66,70 — המזיגה היא החזקת אצבע בכל מקום (לא כיוון), הסיבוב הוא כל קשקוש של 900 פיקסלים, והמיון הוא לחיצה על הכפתור שהסימן כבר אמר. רק מילוי הכוס (גובה הגרירה, סובלנות 0.1, שורה 71; m-lishkot4.js:83) הוא משתנה אמיתי, וברמה 1 זו כוס אחת" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg — רק שורת הוראה ושני מלבנים עם '?'; אין כד, כוס או יין בעולם שמסבירים את המטרה (guess לגבי ילד אמיתי)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:66,69-70 — הסימן חד־משמעי (clear/cloud), טעות במיון אפשרית רק בלחיצה מכוונת על הכפתור ההפוך; הניקוד במיון לא משקף מיומנות" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — לא צולם סיום ומסך חזרה (meta: play.timedOut=true, ended=false)" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:63,70 — לכל כד: להחזיק, לקשקש, לחכות לאנימציית השמרים (1.6 שניות, שורה 81), ללחוץ. אותו רצף בדיוק 2/4/6 פעמים" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט קרא למודל ישירות, אין מדידת קלט" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:64-69 — אין נעילה; הכפתורים זמינים מיד כשהסימן מופיע" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.phone.eventLog.feedback — chime+starPop+perfect+vibrate [12,30,18] + quick 'מדויק!' בסוף שלב המיון" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:75 — רק ציון gold מפעיל X.quick 'מדויק!'; m-lishkot4.js:66,85 מדרג 40/20/10" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80 (finishAct → X.perfect רק כש-perfect ו-3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-hit.jpg — ענן זהב מכסה את שני הכדים; ברצף הטלפון (phone/07..14) לא רואים אותו, משך לא מדיד בלי GPU" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:63,70 — המזיגה והסיבוב בלי צליל ובלי תגובה בעולם; :71 כוס בקו וכוס מחוץ לקו מקבלות אותו 'pop'; הכד הממוין לא זז למדף" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:76,79-83,87 — הכדים מלבנים מעוגלים 40×60 על קנבס דו־ממדי, הכוס עיגול, השמרים נקודות ברדיוס 3; still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:phone/06-hit.jpg — אין חרס, אין יין, אין זכוכית; רק צבעי מילוי שטוחים" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h160/world160.js:22 — המדף בעולם הוא גלילים חשופים של 8 פאות בצבע אחיד; ספסלים וקורה = קופסאות (still:pc/07-play-early.jpg)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שני מלבנים חומים עם '?' שלא נראים ככדים" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:19-21 + act-lishkot4.js:62 — גלימה כהה → דמות עולה רגל (ole-regel/olat-regel) דרך ambientDmut בלי אנימציית עבודה; still:pc/07-play-early.jpg — עומד באמצע, הכוס מצוירת על החזה שלו" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:61,63 — רק מספרים: 2/4/6 כדים, 1/3/3 כוסות; אותו סימן, אותה סובלנות. measure:levels[*].skipped='row time budget' — אין צילומי רמה 2-3" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:73 — אותו טקסט רמז בכל הרמות; הסימן מוצג באותה בהירות בכל רמה (:81-83)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:61-63 — אין עלייה בקושי בכלל, ולכן גם אין קיר" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:63,70 — אין צליל למזיגה ולסיבוב (הפעולות המרכזיות)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:72 (sorted ok → starPop, sign → chime)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.perfect=[chime,starPop,ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:72 (thud במיון שגוי); אבל כוס מחוץ לקו = אותו 'pop' כמו כוס טובה (:71)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect) — רק בסיום מושלם; סיום לא מושלם לא נבדק" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:eventLog.sounds — 5 צלילים באותו tGame 34382 ברגע ה'מושלם'; עוצמה וערבוב דורשים בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה שנשארת בעולם)", "result": "fail", "evidence": "code:src/game/h160/plan160.js:166 (רמה עולה ב-3 כוכבים) + world160.js:22 (המדף נשאר) — אבל הרמה הבאה רק מוסיפה כדים, והמדף בעולם הוא גלילים חשופים" },
+        { "test_he": "רואים שיפור / כל חזרה קשה מהקודמת", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:62,66 — כדים שכבר מוינו מדולגים; ביקור חוזר נעשה קצר יותר, ואם כולם ידועים שלב המיון נעלם ונותן 40 נקודות ו'מדויק!' בלי עבודה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכדים, הכוס והיין הם ציור שטוח על המסך, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:76" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:79-83" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:87" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה שני מלבנים חומים קטנים עם סימן שאלה מעל ראש של אדם. אין כד, אין יין נמזג, אין כוס ביד. הסימן שעליו כל המשחק בנוי הוא כמה נקודות של 3 פיקסלים.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס השכבה) + src/game/h160/kit160.js:27 (stationAct של גלים 4–8 מצייר הכול ב-A.rr/A.disc)",
+      "fix_he": "כדי חרס תלת־ממדיים על מדף בעולם, כוס זכוכית או חרס ביד הכהן, יין עם שקיפות ושמרים כחלקיקים בתוך הכוס, במקרו קצר.",
+      "retest_he": "צילום 800×360 בשלב המיון: הכד והכוס מזוהים כצללית, השמרים נראים בבירור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המיון בלי מיומנות: מחזיקים, מקשקשים, ולוחצים על מה שהסימן אמר",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:63" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:66" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:70" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:85" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:69-70" }
+      ],
+      "child_impact_he": "\"גררו למעלה\" עובד גם בלי לגרור: מספיק להחזיק. \"סובבו בעיגולים\" עובד בכל קשקוש. אחר כך הסימן אומר את התשובה, ולוחצים על כפתור בפינה. אין מה לשפר ואין סיכוי לטעות בלי כוונה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את הקריאה לכישור: סימנים מדורגים ולא בינאריים (צבע, צלילות, ריח, משקע) שצריך לשקלל; מזיגה שתלויה בזווית ההטיה עם גלישה אם מגזימים; סיבוב שנמדד כעיגול אמיתי; מיון בגרירת הכד למדף בעולם ולא בכפתורי צד.",
+      "retest_he": "בדיקת קוד: אי אפשר לקבל 40 במיון בלי קריאה נכונה של סימן לא טריוויאלי; צילום שמראה גרירת כד למדף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות נבדלות רק במספר הכדים והכוסות",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:61" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:63" },
+        { "type": "measure", "ref": "levels[0].skipped='row time budget', levels[1].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 3 עושים אותו דבר בדיוק שש פעמים במקום שתיים. אין כלל חדש, אין קושי חדש, רק יותר זמן.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: סימנים פחות ברורים (שני סימנים שצריך לשלב), רמה 3: יין מהול או כדים שנראים דומים, כוסות בגדלים שונים עם קו שונה, ובלי צל עזרה.",
+      "retest_he": "צילומי רמה 2 ו-3 שמראים כלל או מראה שונה; טבלת רמות בקוד עם פרמטר מעבר למספר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדמות היא עולה רגל שעומד באמצע, בלי עבודה, והכוס מצוירת עליו",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:19-21" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:62" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן אחיה, הממונה, נראה כמו עולה רגל שעומד ומסתכל. הוא לא מוזג, לא מחזיק כוס, ועומד בדיוק במקום שבו הכוס מצוירת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:19 (בחירת דמות לפי בהירות הגלימה: גלימה כהה = עולה רגל) + ambientDmut בלי dmutAct",
+      "fix_he": "דמות ממונה/כהן ייעודית בצד שמאל של המסך, עם אנימציית מזיגה וסיבוב כוס שמסונכרנת לאצבע.",
+      "retest_he": "צילום: הדמות בשליש השמאלי, באמצע תנועת עבודה, לא מתחת לכוס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המזיגה והסיבוב שקטים, והעולם לא מגיב למיון",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:63" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:70-72" }
+      ],
+      "child_impact_he": "מוזגים ומסובבים ולא שומעים יין, לא רואים גלים. כוס בקו וכוס מחוץ לקו נשמעות אותו דבר. הכד שמוין לא עובר למדף, רק צבע המסגרת משתנה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:46-56 (stationAct: צלילים רק לפי אירועי מודל; גלים 4–8 בלי אבק/רעידה, shared.md §6)",
+      "fix_he": "צליל מזיגה רציף לפי קצב, צליל ערבול, טפטוף; כד שעף למדף הנכון בעולם; צליל ומראה שונים לכוס מדויקת, קרובה ומחוץ לקו.",
+      "retest_he": "יומן צלילים: צליל בזמן מזיגה וסיבוב, שלושה צלילים שונים לכוס; צילום הכד על המדף אחרי מיון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ביקור חוזר קצר יותר, ולפעמים המיון נעלם ונותן נקודות בחינם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:62" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:66" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:8" },
+        { "type": "code", "ref": "src/game/h160/world160.js:22" }
+      ],
+      "child_impact_he": "מספרי הכדים חופפים בין ביקורים (n*3+i+1), וכד שכבר מוין מדולג. אחרי רמה 3, ביקור ברמה 1 מוצא את שני הכדים כבר במדף: המיון מדולג, ו-40 נקודות עם 'מדויק!' ניתנות בלי עבודה. התוצאה שנשארת בעולם היא גלילים חשופים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כדים חדשים בכל ביקור (בלי חפיפה), אין ניקוד לשלב שלא שוחק, והמדף בעולם עם כדים אמיתיים שמראים את ההיסטוריה של הילד.",
+      "retest_he": "בדיקת מודל: ביקור רמה 1 אחרי רמה 3 מתחיל בשלב המיון עם 2 כדים לא ידועים; אין אירוע score בלי sort.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צלילים משלו לתחנה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:30" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.perfect=[chime,starPop,ui,perfect,good]" }
+      ],
+      "child_impact_he": "ההצלחה כאן נשמעת כמו בכל תחנה אחרת: chime, starPop, good.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30 (VOICE רק לארבעה משחקונים)",
+      "fix_he": "קול ייחודי לתחנה: מזיגה, נקישת חרס, כוס מלאה.",
+      "retest_he": "יומן צלילים עם שמות ייחודיים לבן אחיה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסטים צפים עולים זה על זה מעל הכדים",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:72,77" }
+      ],
+      "child_impact_he": "בטלפון, \"הכהנים באים: מזגו מכד טוב, עד הקו\" נכתב על \"המדף\" ועל שורת הרמז, וקשה לקרוא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149 (A.pop תמיד ב-y=164 בכל התחנות)",
+      "fix_he": "מקום קבוע לטקסט צף שלא חופף לרמז ולחפצים, או להכניס את ההודעה לשורת הרמז.",
+      "retest_he": "צילום 800×360 ברגע המעבר לשלב המזיגה: אין חפיפת טקסטים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מילוי הכוס עד הקו בגרירה הוא משתנה אמיתי עם סובלנות, והפידבק ל'מדויק!' בסוף שלב נשמע ומרגיש בשני ערוצים.",
+    "worst": "כל הליבה היא קריאה של סימן שאומר את התשובה ולחיצה על כפתור בפינה, על מלבנים שטוחים שמצוירים מעל ראש של עולה רגל.",
+    "prototype": "כל התחנה: כדים כמלבנים, כוס כעיגול, שמרים כנקודות, מדף כגלילים חשופים, ספסלים כקופסאות, דמות בלי עבודה.",
+    "needs_live": [
+      "האם ילד ירצה לשחק שוב",
+      "נוחות גרירת הכוס כלפי מעלה בטלפון 360 גובה (הכד ב-y=190, הקו 140 פיקסלים מעליו, קרוב ל-HUD העליון)",
+      "קריאות נקודות השמרים בטלפון אמיתי",
+      "משך ענן הזהב מעל הכדים",
+      "עוצמת וערבוב חמשת הצלילים ברגע ה'מושלם'"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בן אחיה מוצג כדמות של עולה רגל (ואולי עולת רגל, הבחירה מתחלפת), לא כממונה המקדש",
+      "rule_or_source": "שקלים ה, א: \"בן אחיה על חולי מעיים\" ברשימת הממונים שבמקדש; קוד: src/game/h157/kit157.js:19",
+      "verified": false
+    },
+    {
+      "claim_he": "סימן השמרים בסיבוב הכוס הוא המצאה (מסומן [מח] בקוד), ולא ברור שהשחקן רואה שזו המחשה",
+      "rule_or_source": "כלל 37: \"מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\"; src/game/h160/act-lishkot4.js:81",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנה שבה רק מילוי הכוס הוא כישור; המיון עצמו הוא קריאת סימן שנותן את התשובה ולחיצה על כפתור בפינה. כל החפצים ציור שטוח על המסך, הדמות עולה רגל שעומד, והרמות שונות רק במספר הכדים. לא מאושר."
+}

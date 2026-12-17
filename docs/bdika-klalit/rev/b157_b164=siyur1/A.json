@@ -1,0 +1,598 @@
+{
+ "row": "b157:b164=siyur1",
+ "reviewer": "A",
+ "itemType": "shift",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:122 (מחוון 'הליכה' בצד שמאל וכפתור 'פעימת אור' בצד ימין); still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה במרווח 8px",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:57 (כפתור האור: claim ברדיוס 64, תקין); measure:profiles.phone.hud.smallTargets (שבבי ה-HUD העליון 34px גובה, gm-db 50x44, 'צוותים' חופף ל'מסך הבית')"
+    },
+    {
+     "test_he": "החפץ (האור) עוקב אחרי האצבע ונראה",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:130 (האור רק 20px מעל האצבע, לעומת LIFT=72 ב-kit157.js:85): האור והממצא מתחת לאגודל"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:107-113 + act-siyur.js:58-59 (כל אצבע נלקחת: שמאל=הליכה, ימין=אור); measure:profiles.phone.controls.probes[*].before.st.act=null (הצביטה נבדקה רק בהליכה, לא בתוך המשחקון)"
+    },
+    {
+     "test_he": "שחרור או ביטול אצבע לא משאירים פעולה תקועה",
+     "result": "pass",
+     "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; edge.cases[cancel-mid-drag] אותו דבר"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים / HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/07-end-budget.jpg ו-pc/10-end-budget.jpg (פס ההוראה התחתון מכסה את גוף הכוהן והאבוקה); code:src/game/h157/act-siyur.js:63,68 + m-siyur.js M.pulse (פעימת אור דורשת אור דולק, אבל הרמת האגודל מהאור מכבה אותו)"
+    }
+   ]
+  },
+  "7": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים ויד-רמז שנעלמת",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:51 (רמז של 16 מילים בשני משפטים), :52 (שורה שנייה למטה), :124 (שורת מונה); אין קריאה ל-A.hand ב-act-siyur.js (כן יש ב-act-deshen.js:111, act-kiyor.js:111); still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js (אין הדגמה כלל: לא יד, לא אנימציה של גרירה או של עצירת האור)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg, phone/06-play-mid.jpg, pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-play-wrong-step.jpg (מסך שחור, הכוהן לא נראה); measure:profiles.phone.play.timedOut=true, ended=false (הרובוט לא בדק אף מקום ב-60 שניות)"
+    }
+   ]
+  },
+  "9": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם וברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:67 (הקשה שגויה: רק כיתוב 'כאן הכל שלום' שדוהה ב-1.4 שניות); :112-115 (בסוף: ממצא שהוחמץ לא מוצג, מקומות שדולגו רק בשורת טקסט ל-2.6 שניות); חיובי: צליל מתקרב-מתרחק :90-92"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h157/m-siyur.js M.walk (הליכה אחורה מותרת), act-siyur.js:109 ('אפשר לחזור ולבדוק שוב')"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "fail",
+     "evidence": "code:src/game/h157/m-siyur.js M.report (ברמה 2 ומעלה דיווח שגוי −10); אין טיימר (תקין)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "measure:edge.cases[rapid-taps|release-mid-drag|cancel-mid-drag].stuck.nextTapTaken=true, errors ריקים; כפתור הסיום מופיע בסוף המסלול act-siyur.js:109,123"
+    }
+   ]
+  },
+  "13": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.hud.smallText (gm-db 10.5px, gm-k 11px); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)"
+    },
+    {
+     "test_he": "מידע חיוני 16px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:124 (מונה 15px), act3d.js:146 (תווית 'פעימת אור' 13px), :133 ('הליכה' 14px), kit157.js:83 (שמות מקומות 14px); הרמז מתכווץ (הערכה כ-12px) still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/07-end-budget.jpg (טקסט בהיר על פסים כהים)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "pass",
+     "evidence": "code:src/game/h157/act-siyur.js:94,105,121 (מקום שנבדק: טבעת לבנה + ניצוץ + 'נבדק ✓')"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h157/act-siyur.js:85 (פעימת האור כ-1.4 הרץ, עדינה)"
+    },
+    {
+     "test_he": "אין טקסט חתוך או חופף",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg (התווית 'לשכת הכלים' מצוירת מתחת לפס הרמז ולגלולת 'עד כאן בנוי המשחק')"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "still:phone/01-open.jpg ('צאו מן הפשפש, האבוקה ביד'), phone/05-play-early.jpg ('משהו אחד לא שלום הלילה', 'פעימת אור', 'עד הניצוץ'): הטון מכבד, אבל המילים לא מובנות לבן 8"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h157/act-siyur.js:42 (כל הממצאים, 'כלי כסף על הוו הלא נכון', 'טבעת שחיטה', 'בריח השער', הם קובייה אפורה 0.45 או גליל); kit157.js:35 (הלהבה חרוט); אין המחשה לפשפש/אבוקה"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "code:src/game/h157/act-siyur.js (אין קישורים); guess: חושך מוחלט בפתיחה עלול להלחיץ ילד צעיר, דורש בדיקה חיה"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "מסך שחור בחצי הדקה הראשונה של המשחקון: הכוהן לא נראה",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-play-wrong-step.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:101"
+    }
+   ],
+   "child_impact_he": "הילד נכנס למשחקון ורואה רק מסך כחול-שחור עם מחוון וכפתור. אין כוהן, אין אבוקה, אין רצפה. הוא לא יודע איפה הוא ומה עושים. רק אחרי הליכה (still phone/07 ב-+108 שניות) הכוהן מופיע.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "המצלמה בתחילת המסלול (ליד הפשפש) כנראה בתוך קיר או לשכה. להתחיל את המסלול כשהכוהן כבר מואר ונראה בפריים, או להציב את המצלמה בצד הפתוח של העזרה מהשנייה הראשונה.",
+   "retest_he": "צילום ב-+2 שניות מתחילת המשחקון בטלפון ובמחשב: הכוהן והאבוקה בפריים ומוארים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "'פעימת אור' לא עובדת באחיזה רגילה של שני אגודלים",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:63"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:68"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/m-siyur.js M.pulse (if (!M.aim ...) return [])"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:57"
+    }
+   ],
+   "child_impact_he": "אגודל שמאל הולך, אגודל ימין מחזיק את האור. כדי ללחוץ על כפתור האש הגדול הילד מרים את אגודל ימין, האור כבה, והלחיצה נותנת רק קליק ריק. הוא יחשוב שהכפתור שבור.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לשמור את מקום האור האחרון כמה שניות אחרי הרמת האצבע, או שפעימה תאיר סביב הכוהן כשאין אור דולק; או להפעיל את הפעימה בהקשה כפולה על המקום המואר.",
+   "retest_he": "בטלפון: לגרור אור לליד ממצא, להרים, ללחוץ 'פעימת אור': הממצא רועד ונשמע.",
+   "needs_live": true
+  },
+  {
+   "title_he": "חומת טקסט בלי יד-רמז ובלי הדגמה",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:51"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:52"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:124"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "בשנייה הראשונה יש שלוש שורות: רמז של 16 מילים בגופן קטן, שורה תחתונה ומונה. ילד בן 9 לא יקרא. 'גררו למעלה' על מחוון שנראה כמו כפתור, ו'עוצרים את האור עד הניצוץ' בלי להראות. במשחקונים אחרים של אותו גל (act-kiyor, act-deshen) יש יד, כאן אין.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "שורה אחת: 'גררו למעלה ללכת' עם יד מונפשת על המחוון; אחרי הצעד הראשון: 'החזיקו את האור על העיגול' עם יד שנחה על העיגול הקרוב עד הניצוץ הראשון.",
+   "retest_he": "ילד בלי הסבר: הולך ובודק מקום ראשון תוך 3 ניסיונות; הרמז לא חוזר אחרי הצלחה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "האור מתחת לאגודל: הממצא מוסתר באצבע",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:130"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/kit157.js:85"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:87"
+    }
+   ],
+   "child_impact_he": "הממצא נראה רק בתוך האור, והאור רק 20px מעל קצה האגודל. הילד מכסה בעצמו את מה שהוא מחפש.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "להרים את האור 72dp מעל האצבע כמו בכלל LIFT של הגל, ולצייר נקודת כיוון קטנה.",
+   "retest_he": "צילום מסך בטלפון עם אצבע מדומה: מרכז האור והממצא גלויים מעל האצבע.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שורת ההוראה התחתונה מכסה את הכוהן והאבוקה",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/10-end-budget.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:571"
+    }
+   ],
+   "child_impact_he": "הכוהן עומד במרכז התחתון והפס הכהה 'הסיור באבוקות: משהו אחד...' יושב בדיוק עליו. רואים רק ראש.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h109/director.js:571",
+   "fix_he": "להזיז את שורת הבמאי למעלה במשחקון הזה או למקם את הכוהן בשליש השמאלי (כלל 13), ולהעלים את השורה אחרי כמה שניות.",
+   "retest_he": "צילום טלפון ומחשב באמצע המשחק: הכוהן שלם ונקי מכל פס.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צביטה בתוך המשחקון הופכת להליכה ולאור",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:58"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[pinch-zoom-out].before.st.act=null (נבדק רק בהליכה)"
+    }
+   ],
+   "child_impact_he": "ילד שמנסה לצבוט כדי לראות את העולם מזיז את הכוהן ומדליק אור במקום אחר, בלי זום.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:413",
+   "fix_he": "ב-act3d: אצבע שנייה שנוחתת תוך זמן קצר מהראשונה = צביטה שמועברת לבמאי, לא תפקיד חדש.",
+   "retest_he": "בטלפון בתוך המשחקון: צביטה החוצה מראה את ההר; אין תזוזה של הכוהן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ממצא שהוחמץ לא מוצג בסוף, ומקום שדולג רק בטקסט",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:112-115"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/m-siyur.js finish() (missed נשלח ולא בשימוש)"
+    }
+   ],
+   "child_impact_he": "ילד שסיים בלי למצוא לא רואה מה היה לא בסדר ואיפה. רק שורה של 2.6 שניות 'דילגתם על...' עם שמות לשכות שהוא לא מכיר.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "בסוף: המצלמה עוברת לממצא שהוחמץ ומאירה אותו, והמקומות שדולגו מהבהבים בעולם.",
+   "retest_he": "לסיים בלי למצוא: הממצא מוצג בעולם עם שמו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ניקוד שלילי ברמה 2 על דיווח שגוי",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h157/m-siyur.js M.report (lv >= 2: M.pts -= min(10, pts))"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:67 ('כאן הכל שלום (−10)')"
+    }
+   ],
+   "child_impact_he": "ילד שבודק בהקשה מאבד נקודות שכבר הרוויח, וזה מעניש סקרנות. הפרוטוקול דורש בלי ניקוד שלילי.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "במקום −10: הדיווח השגוי מבזבז את 'הכוכב המושלם' (פחות מהודר) אבל לא מוריד נקודות.",
+   "retest_he": "רמה 2: הקשה שגויה לא משנה את הניקוד, ותוצאה מושלמת עדיין נחסמת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הממצאים הם קוביות: 'כלי כסף על הוו הלא נכון' לא ניתן לזיהוי",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:42"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/kit157.js:35"
+    },
+    {
+     "type": "still",
+     "ref": "pc/10-end-budget.jpg (להבת האבוקה חרוט צהוב)"
+    }
+   ],
+   "child_impact_he": "המשימה היא למצוא 'משהו לא במקום', אבל מה שמופיע הוא קובייה אפורה קטנה. הילד לא יכול להבין מה לא בסדר בה, והטקסט הוא ההמחשה היחידה. (ממד 3 של בודק ג: חשד placeholder, לא צולם ממצא בסט הזה.)",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:54",
+   "fix_he": "מודל לכל ממצא: כלי על וו, טבעת מתנדנדת, פתילה עם עשן, עלה; וגם הכלי הנכון לידו להשוואה.",
+   "retest_he": "צילום כל ממצא ברמה 1 ב-800×360: ילד מזהה מה הוא בלי טקסט.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מילים לא מוכרות בלי המחשה: פשפש, אבוקה, 'לא שלום', 'פעימת אור', 'הניצוץ'",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:20,51,52,122"
+    }
+   ],
+   "child_impact_he": "בן 9 לא יודע מה זה פשפש ואבוקה, ו'משהו אחד לא שלום הלילה' נשמע לו משפט שבור. 'פעימת אור' לא אומר לו מה הכפתור עושה.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "לשמור את לשון המקור בכותרת, אבל בהוראה: 'מצאו מה לא במקום'; לכפתור: 'הבזק' עם אנימציה; לפשפש: חץ על הפתח בעולם.",
+   "retest_he": "קריאה של ההוראות לילד בן 8: הוא מסביר במילים שלו מה עושים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "טקסט קטן מהמותר: רמז מתכווץ, תוויות 13-15px, HUD עליון 10.5px",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:124"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:146"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallText: gm-db font 10.5, gm-k font 11"
+    }
+   ],
+   "child_impact_he": "ההוראה החשובה ביותר היא גם הקטנה ביותר על המסך. בטלפון של ילד זה כמעט לא קריא.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "לקצר את הרמז במקום להקטין אותו; מינימום 16px לרמז, למונה ולתוויות הכפתורים; HUD עליון 12px ומעלה.",
+   "retest_he": "מדידה בקנבס (רישום px בפועל) ב-800×360 וב-640×360: כל טקסט חיוני 16px ומעלה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שם המקום נבלע מתחת לפס הרמז",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:121"
+    }
+   ],
+   "child_impact_he": "'לשכת הכלים' מופיע חצי מוסתר מאחורי פסים, כך שהילד לא קורא לאן הוא הולך.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h157/kit157.js:83",
+   "fix_he": "לא לצייר תוויות עולם באזור הפסים העליונים, או להצמיד אותן לשוליים.",
+   "retest_he": "צילום הליכה ליד כל מקום: השם קריא במלואו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב מופיעה הוראת מגע ('שמאל: גררו למעלה'), ועכבר אחד לא יכול ללכת ולהאיר יחד",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:51"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106"
+    }
+   ],
+   "child_impact_he": "ילד במחשב קורא על שני צדדים ושני אגודלים, אבל יש לו סמן אחד. אין הוראה למקלדת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:106",
+   "fix_he": "במחשב: מקשי חצים או W/S להליכה והעכבר לאור, ורמז מותאם לעכבר.",
+   "retest_he": "במחשב: הליכה והארה באותו זמן; הרמז מדבר על עכבר ומקלדת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "גלולת 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' דולקת במרכז העליון בזמן המשחק",
+   "dim": 15,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls[gm-pill attn jobs] box [231,58,338,38]"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "הודעה על מצב הפיתוח באמצע המשחק מסיחה ושוברת את האווירה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להסתיר את הגלולה בזמן משחקון.",
+   "retest_he": "צילום בתוך משחקון: אין גלולת 'בבנייה'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שני סמלי 🔥 חופפים בפתיחה",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    }
+   ],
+   "child_impact_he": "שני עיגולי אש צמודים: הילד לא יודע לאיזה ללכת.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "סמן תחנה אחד.",
+   "retest_he": "צילום הפתיחה: סמן אחד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ביטול מגע (pointercancel) נספר כהקשה ויכול לדווח 'לא שלום'",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:157"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/act-siyur.js:66"
+    }
+   ],
+   "child_impact_he": "הודעה מערכתית או מגע מקרי יכולים לייצר דיווח שגוי (ברמה 2: −10).",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:157",
+   "fix_he": "ב-pointercancel לנקות את האצבע בלי לקרוא ל-up של המשחקון.",
+   "retest_he": "בדיקת קצה cancel באמצע הקשה: אין דיווח.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון: סיור לילה עם אבוקה, חיפוש לפי אור וצליל שמתקרב (act-siyur.js:90-92), בלי טיימר, ומקום שנבדק מסומן בטבעת לבנה, ניצוץ ו'נבדק ✓'. שחרור וביטול אצבע לא תוקעים (meta edge).",
+  "worst": "עשר השניות הראשונות: מסך שחור בלי הכוהן, שלוש שורות טקסט קטנות ומילים כמו פשפש ו'לא שלום', בלי יד ובלי הדגמה. ואחר כך כפתור 'פעימת אור' שלא עושה כלום באחיזה רגילה.",
+  "prototype": "הממצאים הם קוביות וגליל, להבת האבוקה חרוט, המקומות טבעות אפורות על הרצפה, ומחוון 'הליכה' שמצויר בצד כמו בפקד של אפליקציה.",
+  "needs_live": [
+   "האם המסך השחור בתחילת המשחקון קורה גם במכשיר עם כרטיס מסך",
+   "נוחות שני האגודלים: הליכה ביד שמאל והחזקת אור ביד ימין",
+   "האם הממצא נראה בגודל שלו ליד האצבע",
+   "האם צליל ה'קרוב-רחוק' נשמע ומכוון ילד",
+   "גודל הרמז בפועל אחרי ההתכווצות",
+   "רמות 2 ו-3 לא צולמו (נפסקו בתקציב הזמן)",
+   "האם ילד בן 9 מבין בלי הסבר ומסיים סיור"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "הממצאים (כלי על וו לא נכון, פתילה מעשנת וכו') הם המחשה של המשחק ולא מהמקור; הקוד עצמו מציין שאין תקלות במקור. כדאי לסמן 'המחשה' בתוך המשחק",
+   "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן \"המחשה\"'; m-siyur.js:3 'The findings are a game's illustration (§3.1: there are no faults in the source)'",
+   "verified": false
+  },
+  {
+   "claim_he": "עלה בכיור / זרזיף מים 'מאחורי הכיור' בסיור הלילה: לבדוק שבמשנה תמיד א הסיור בודק את העזרה ולא כלים מסוימים",
+   "rule_or_source": "תמיד א, ג ('הגיעו אלו ואלו... אמרו שלום, הכל שלום')",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "תחנת משמרת עם רעיון טוב (חיפוש באור ובצליל, בלי טיימר), אבל לילד בן 9 בטלפון היא לא מובנת: בפתיחה מסך שחור, חומת טקסט קטנה במילים קשות, ואין יד-רמז. כפתור 'פעימת אור' לא עובד באחיזת שני אגודלים, האור מתחת לאצבע, הממצאים קוביות, ובסוף לא מראים מה הוחמץ. לא מאושר."
+}

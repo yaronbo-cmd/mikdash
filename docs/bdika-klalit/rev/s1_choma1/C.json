@@ -1,0 +1,108 @@
+{
+  "row": "s1:choma1", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h165/m165-choma.js:89-99 (lockAt מחזיר את הפער הקרוב גם כשהאבן לא מעליו) + code:src/game/h165/act165-choma.js:150 (snap 48dp תמיד גדול מחצי יחידה של 40dp לכל היותר) + measure:profiles.pc.play.scriptLog 'laid 2 at 3 … arm 12' / 'laid 2 at 5 … arm 0'. מיקום הזרוע לא משנה איפה האבן נוחתת; רק בחירת האבן (2 או 3) והכיוון קובעים" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/02-ready.jpg — שורת הוראה של 10 מילים ושאלה מופשטת ('מה לשמור לנדבך הבא?'); ההחלטה האמיתית (תפר מעל תפר) לא מוסברת בשורה. דורש ילד אמיתי" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:149-152 + m165-choma.js:113 — בונוס 'הנחה בתנופה' (20) ניתן כשמהירות הצד מעל 0.12, כלומר על הורדה מיידית בלי לחכות; הנדנוד ההתחלתי (th=0.35, שורה 76) כמעט אף פעם לא עובר את סף הדחייה 0.5. החיפזון מתוגמל, לא הדיוק. still:phone/18-burst-hit-1.jpg ('הנחה בתנופה' על האבן הראשונה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h165/act165-choma.js:60,78 (הקשה על האבן האחרונה מחזירה אותה לערימה, חינם)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "measure:profiles.phone.play.scriptLog — 17 אבנים ב-3 נדבכים, כל אחת באותו רצף הקשה–גרירה למטה–החלקה; בתצורה 0 (cfg165.js:59, יסוד בלי תפרים) הנדבך הראשון כולו חופשי ואין החלטה" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback dGameMs=0 (צליל rope) — קריאת הקוד בלבד, הפיקסלים בלי כרטיס מסך" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h139/act3d.js:107-116 (אין נעילה; הבול pointer-events:none)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h165/act165-choma.js:93 (טבעת זהב, 'ננעל!', thud, רטט 18, אבק) + still:phone/07-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב' בכל צעד", "result": "fail", "evidence": "code:src/game/h165/m165-choma.js:117 — תפר קשור הוא תמיד grade 'good'; X.quick נקרא רק על נדבך שלם או קושרת (act3d.js:80), ובמילה 'מדויק!' ולא 'מושלם!'. measure:profiles.phone.play.events — 3 'quick' בלבד בכל המשחקון. לאבן בודדת אין 'מושלם'" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:96 X.perfect('נדבך שלם!') → director.js ui.stamp 1600ms; code:src/game/ui.css.js:441 .gm-stamp inset:0 עם קרניים 150vmax — מסך מלא אחרי כל נדבך, באמצע המשחקון" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "code:src/game/h109/director.js perfect() ms:1600 + ui.css.js:442 — המילה הענקית והקרניים מכסות את החומה 1.6 שניות בזמן שהנדבך הבא כבר נפתח" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:174 (כל אבן BoxGeometry בצבע אחיד, בלי טקסטורה ובלי שוליים) + :147 quadH (האבן התלויה מצוירת כמרובע דו־ממדי על קנבס השכבה) + still:phone/06-play-early.jpg, still:pc/11-play-laid.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "fail", "evidence": "אין עץ ואין מתכת: אין מנוף בכלל. החבל הוא קו דו־ממדי (act165-choma.js:119) מנקודה ריקה באוויר. still:phone/06-play-early.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:125 (הערימה = מלבנים מעוגלים דו־ממדיים), :126 (השיירה = אימוג'י 🛒 עגלת סופרמרקט), :127 (חץ ↻), :134 (מד עופרת דו־ממדי); still:phone/17-L3-play-mid.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-early.jpg — האבן התלויה נראית כמלבן שמנת עם מסגרת צהובה, צמודה לקופסת זהב שקופה גדולה ברקע; לא מזוהה כאבן ענק על מנוף" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h139/act3d.js:163 X.kohen(false); אין דמות במנוף ואין צוות; stills phone/07-hit.jpg, pc/09-hit.jpg ריקים מאנשים" },
+        { "test_he": "סימוני אתר ולא סימונים צהובים", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:109 (הפערים בזהב שקוף) + :121 (צל נחיתה לבן/אדום מקווקו); still:phone/02-ready.jpg" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (צילום וקוד)", "result": "pass", "evidence": "code:src/game/h165/m165-choma.js:23-28 (רמה 2: פינה, שני פנים, ראש ופתין) ו-:62-69 (רמה 3: קושרת ונקודות לחץ); stills phone/14-L2-play-mid.jpg, phone/17-L3-play-mid.jpg" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:109,121 — הפערים בזהב וצל הנחיתה הלבן/אדום מצוירים בכל הרמות בלי תנאי רמה; stills phone/13-L2-ready.jpg, phone/16-L3-ready.jpg" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/h165/cfg165.js:56-75 (פותר מוודא לפחות 3 פתרונות לכל תצורה) — אבל אם המיומנות הידנית אפסית, אין גם קיר. דורש בדיקה חיה" },
+        { "test_he": "לא רק מספר משתנה", "result": "pass", "evidence": "code:src/game/h165/cfg165.js:58-75 — תצורות שונות בתפרי הבסיס ובנקודות הלחץ; אבל רמה 2 קצרה יותר (2 נדבכים מול 3)" }
+      ] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h165/act165-choma.js:76 'rope' בהרמת אבן" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h165/act165-choma.js:93 'thud' + act3d.js:80 chomaOk (audio.js:455)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:director.js quick() sfx 'perfect' + perfect() levelUp/fanfare" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:151 — נחיתה שנדחתה משמיעה 'rope', אותו צליל של הרמת אבן; תפר פתוח 'crack' (:94) כן ייחודי" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.phone.play.events 'perfect screen … מושלם!' (director perfectScreen)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code: בנעילה נשמעים יחד thud (נחיתה, :153) ושוב thud + chomaOk (:93, act3d.js:80) ובסוף נדבך גם fanfare — דורש האזנה חיה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess — השתקה כללית בתפריט, לא נבדק בצילומים" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h165/site165.js:62-66 (3 כוכבים ב-3 תצורות שונות)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "still:phone/11-after-end.jpg, still:phone/28-burst-end-3.jpg — החומה נשארת אחרי היציאה" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:174 — 'האבן שלי' אחרי החתימה לא משנה את המראה (mesh לא קורא signed); אין שיא אישי למשחקון. still:pc/11-play-laid.jpg" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הזרוע והנדנוד לא משפיעים: האבן נוחתת לבד בפער הקרוב", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/m165-choma.js:89-99" }, { "type": "code", "ref": "src/game/h165/act165-choma.js:145,150" }, { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'laid 2 at 3 {arm 12}', 'laid 2 at 5 {arm 0}'" } ],
+      "child_impact_he": "הילד מזיז את הזרוע בשמאל, אבל לא משנה איפה היא: האבן נכנסת לבד לחור הקרוב. לב המשחקון (מנוף ונדנוד) הוא קישוט, והמיומנות היחידה היא לבחור קצרה או ארוכה.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לבטל את בחירת הפער הקרוב: נחיתה רק מעל פער, טווח הצמדה בגודל חלק מיחידה, ונדנוד שבאמת מזיז את נקודת הנחיתה.", "retest_he": "לשחרר אבן כשהזרוע רחוקה יחידה מהפער: האבן עולה חזרה ולא ננעלת.", "needs_live": false },
+    { "title_he": "בונוס 'הנחה בתנופה' ניתן על הורדה מיידית", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:76,90,149-152" }, { "type": "still", "ref": "phone/18-burst-hit-1.jpg" } ],
+      "child_impact_he": "מי שממהר ומוריד מיד מקבל 20 נוספים. מי שמחכה ומרגיע מקבל פחות. אין סיכון בתנופה כי הנדנוד כמעט אף פעם לא עובר את סף הדחייה.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "תנופה גדולה יותר שגדלה עם תנועת הזרוע, וסף דחייה שמחייב תזמון (נחיתה בתנופה רק ברגע שהאבן עוברת מעל המקום).", "retest_he": "יומן: אחוז הנחיתות בתנופה שנדחו גדול מאפס בריצת רובוט אקראית.", "needs_live": true },
+    { "title_he": "אבנים הן קופסאות חשופות, האבן התלויה מרובע דו־ממדי, ואין מנוף", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:40,119,147,174" }, { "type": "still", "ref": "phone/06-play-early.jpg" }, { "type": "still", "ref": "pc/11-play-laid.jpg" } ],
+      "child_impact_he": "אבני הענק נראות כמו קוביות סבון אחידות. מה שתלוי הוא מלבן שטוח עם מסגרת צהובה, על קו שיוצא מהאוויר. אין מנוף, אין עץ, אין אנשים.", "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box)",
+      "fix_he": "דגם אבן הרודיאנית עם שוליים וטקסטורה; מנוף עץ (זרוע, גלגלת, חבל תלת־ממדי) עם צוות; האבן התלויה כגוף תלת־ממדי בלבד.", "retest_he": "צילום 800×360: האבן התלויה מזוהה כאבן על חבל מנוף, ובקוד אין quadH.", "needs_live": false },
+    { "title_he": "ממשק דו־ממדי ואימוג'ים במקום חפצים בעולם", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:125-134" }, { "type": "still", "ref": "phone/17-L3-play-mid.jpg" } ],
+      "child_impact_he": "הערימה היא שורת מלבנים כמו מקשי מקלדת, השיירה היא עגלת סופרמרקט 🛒, הפינה היא כפתור ↻ בצד. זה נראה כמו אפליקציה, לא כמו אתר בנייה, וזה סותר את 'החומר הוא הממשק'.", "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:143 (A.button)",
+      "fix_he": "ערימת אבנים אמיתית ליד החומה שנוגעים בה, עגלת שוורים בעולם, וסיבוב הפינה במחווה על החומה.", "retest_he": "באף צילום של המשחקון אין אימוג'י או מלבן דו־ממדי שמייצג חפץ.", "needs_live": false },
+    { "title_he": "'המסגרת ההרודיאנית נחקקה' אבל שום דבר לא משתנה באבן", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:82,170-175" }, { "type": "still", "ref": "pc/11-play-laid.jpg" } ],
+      "child_impact_he": "הילד מסובב אזמל סביב האבן שלו, מקבל ניצוצות ומילים, ואחר כך האבן נראית בדיוק כמו כל השאר. הפרס האישי שהיה צריך להביא אותו חזרה לא קיים.", "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "האבן החתומה מקבלת שוליים חצובים וסימן הסתת, בחומה ובעולם, וגם אחרי טעינה.", "retest_he": "צילום לפני ואחרי החתימה: השוליים נראים על האבן.", "needs_live": false },
+    { "title_he": "מסך מלא עם קרניים אחרי כל נדבך, באמצע המשחקון", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:96" }, { "type": "code", "ref": "src/game/ui.css.js:441-442" } ],
+      "child_impact_he": "שלוש פעמים במשחקון אחד כל המסך מתמלא קרניים ומילה ענקית ל-1.6 שניות. החגיגה של הסוף כבר לא מיוחדת, והחומה מוסתרת כשהנדבך הבא מתחיל.", "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js X.perfect → ui.stamp",
+      "fix_he": "לנדבך שלם: גל זהב לאורך החומה עצמה ומשיכת מצלמה קטנה. מסך מלא רק בסוף משחקון מושלם.", "retest_he": "רצף פריימים סביב סגירת נדבך: אין שכבה על כל המסך.", "needs_live": false },
+    { "title_he": "אין 'מושלם!' לאבן בודדת", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/m165-choma.js:117" }, { "type": "measure", "ref": "profiles.phone.play.events: 3 quick בלבד, כולן 'מדויק!'" } ],
+      "child_impact_he": "כל אבן שנכנסה טוב מקבלת אותו '+20 ננעל!'. אין הבדל בין נחיתה מדויקת לנחיתה רגילה, כי אין נחיתה מדויקת.", "systemic": false, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "אחרי שהנחיתה תהיה מיומנות: נחיתה במרכז בלי נדנוד = gold עם X.quick ו'מושלם!'.", "retest_he": "יומן: quick על נחיתה מדויקת, לא רק על נדבך שלם.", "needs_live": false },
+    { "title_he": "העזרה לא יורדת ברמות 2 ו-3", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:109,121" }, { "type": "still", "ref": "phone/16-L3-ready.jpg" } ],
+      "child_impact_he": "גם ברמה 3 הפערים מסומנים בזהב והצל אומר מראש אם האבן תיכנס. אין רגע שבו הילד צריך לקרוא את החומה לבד.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 2: בלי צל לבן/אדום. רמה 3: בלי פערים בזהב, רק התפרים של הנדבך שמתחת.", "retest_he": "צילום רמה 3: אין סימון זהב לפערים.", "needs_live": false },
+    { "title_he": "אותה פעולה 17 פעמים, והנדבך הראשון בתצורה 0 בלי החלטה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.play.scriptLog (17 pick/laid)" }, { "type": "code", "ref": "src/game/h165/cfg165.js:59" } ],
+      "child_impact_he": "הקשה, גרירה למטה, החלקה, שוב ושוב. בביקור הראשון הנדבך הראשון קשור כולו, אז אין מה להחליט, ורק הנדבך השני מתחיל לעניין.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם הנדבך הראשון מעל בסיס עם תפרים; פעולה שנייה שונה באמצע (למשל הרגעת נדנוד אמיתית או סיבוב אבן).", "retest_he": "ספירת פעולות זהות ברצף ביומן.", "needs_live": true },
+    { "title_he": "צליל דחייה זהה לצליל הרמה", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h165/act165-choma.js:76,151" } ],
+      "child_impact_he": "כשהאבן עולה חזרה הילד שומע את אותו צליל כמו כשהרים אותה, ולא מבין ששגה.", "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל שפשוף או חריקה נפרד לנחיתה שנדחתה.", "retest_he": "יומן צלילים: שם שונה לדחייה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "חוק התפרים עצמו (תפר מעל תפר, ארוכות מעטות, אבן קושרת על נקודת לחץ) הוא פאזל בנייה אמיתי, וכל רמה מוסיפה כלל חדש (m165-choma.js).",
+    "worst": "המנוף לא קיים כמיומנות וגם לא כחפץ: האבן נכנסת לבד לפער הקרוב, והכול נראה כמו קופסאות ומלבנים.",
+    "prototype": "קופסאות אחידות, אבן תלויה שמצוירת כמרובע שטוח, ערימה דו־ממדית, 🛒 כשיירה, מד עופרת דו־ממדי, חתימה שלא משנה את האבן.",
+    "needs_live": ["האם הבחירה בין קצרה לארוכה מרגישה כמו החלטה לילד", "תחושת המשקל של האבן ושל ההורדה", "הצטברות צלילים בנעילה ובסוף נדבך", "האם ילד ירצה לחזור", "האם המסך המלא אחרי כל נדבך מעייף"]
+  },
+  "sources_flags": [
+    { "claim_he": "עופרת שנוצקת סביב הדק ברזל בפינת החומה ההרודיאנית (רמה 2)", "rule_or_source": "כלל 37: 'כל טענה עם מקור'. הקוד: m165-choma.js:175 'the lead poured into the iron clamp's slot'; לא נמצא מקור שמצוטט לכך בקוד", "verified": false },
+    { "claim_he": "אבן קושרת שנכנסת 15 אמה (3 יחידות) לתוך המילוי", "rule_or_source": "כלל 37; act165-choma.js:160 'הזנב נכנס 3 אמות' סותר את המודל (3 יחידות של 5 אמות = 15 אמה)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "חוק התפרים הוא פאזל טוב, אבל המנוף, שהוא לב המשחקון, לא משפיע: האבן נכנסת לבד לפער הקרוב והנדנוד כמעט לא דוחה. המראה הוא אבטיפוס: קופסאות חשופות, אבן תלויה דו־ממדית, ערימה ואימוג'ים במקום חפצים, בלי מנוף ובלי אנשים. לא מאושר."
+}

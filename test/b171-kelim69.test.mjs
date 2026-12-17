@@ -146,3 +146,49 @@ test('run 5: the Nikanor gold blueprint (stage 4) goes once stage 6 hangs the do
   assert.equal(nikShown(true, hung, true), false, 'doors hung: no blueprint');
   assert.equal(nikShown(true, hung, false), true, '?k69=0: build 168 (from neila on, forever)');
 });
+
+test('run 6: the removal seen — a big tool is held after its act until the walk view (holdBig/holdTick/holdDrop, the game\'s dt)', async () => {
+  const K = await import('../src/game/world/kelim69.js');
+  const { holdBig, holdTick, holdDrop, fxTick, WAIT69 } = K; const FX = K.FX;
+  reset(); for (const k of Object.keys(K69.hold)) delete K69.hold[k];
+  let rebuilt = 0; listen('h136', () => { rebuilt++; });
+  const cam = { x: 0, y: 0, z: 0 }; const puffs = []; const dust = (...a) => puffs.push(a);
+  assert.ok(WAIT69 >= 0.9 && WAIT69 <= 2, 'longer than the follow camera\'s 0.9 s glide in (twin.js), short: ' + WAIT69);
+  // no act running: nothing held
+  assert.equal(holdBig('h136', {}), 0); assert.equal(K69.hold.h136, undefined);
+  // the lintels' act ends: the crane is held, the act's layer comes down, the crane still stands; sig changes (the world rebuilds)
+  actOn('h136', 'maltra'); const s0 = sig('h136');
+  assert.equal(holdBig('h136', {}), 1); actOff('h136');
+  assert.equal(K69.run.h136, undefined); assert.equal(shown('s13.crane', {}), true, 'held: still standing');
+  assert.notEqual(sig('h136'), s0); assert.notEqual(sig('h136'), 'k-', 'held is its own state key');
+  // time runs only while ready, by the dt given
+  const r0 = rebuilt;
+  assert.equal(holdTick('h136', 5, false, cam, dust), 0); assert.ok(K69.hold.h136 && K69.hold.h136.t === 0, 'not ready: no time');
+  holdTick('h136', WAIT69 / 2, true, cam, dust); assert.ok(K69.hold.h136, 'half the wait: still held');
+  holdTick('h136', WAIT69, true, cam, dust);   // (no place() given: the distance is the address book point's)
+  assert.equal(K69.hold.h136, undefined, 'released'); assert.equal(shown('s13.crane', {}), false, 'gone after the wait');
+  assert.equal(rebuilt, r0 + 1, 'one rebuild at the release'); assert.equal(sig('h136'), 'k-');
+  assert.ok(FX.last && FX.last.id === 's13.crane' && FX.last.held >= WAIT69, 'measured at the release');
+  // a near camera: gone, no puff; a far one: one puff
+  const e = bookOf('s13.crane'); const near = { x: e.x, y: Number.isFinite(+e.y) ? +e.y : 0, z: e.z };
+  puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); holdTick('h136', 9, true, near, dust);
+  assert.equal(puffs.length, 0, 'near (< 20 amot): no effect');
+  FX.t.length = 0; puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); holdTick('h136', 9, true, { x: e.x + 500, y: near.y, z: e.z }, dust);
+  assert.equal(puffs.length, 1, 'far: one light puff');
+  // another act or leaving before the fade: dropped at once, no effect, the world rebuilt
+  puffs.length = 0; actOn('h136', 'maltra'); holdBig('h136', {}); actOff('h136'); const r1 = rebuilt;
+  assert.equal(holdDrop('h136'), true); assert.equal(K69.hold.h136, undefined); assert.equal(shown('s13.crane', {}), false);
+  assert.equal(rebuilt, r1 + 1); assert.equal(holdDrop('h136'), false, 'nothing to drop');
+  assert.equal(holdTick('h136', 9, true, { x: 1e4, y: 0, z: 0 }, dust), 0); assert.equal(puffs.length, 0);
+  // a small tool of a pack is never held (stage 12's rack); a condition-B big tool still holding is not held (stage 09's walls before the strip)
+  actOn('h135', 'dadim'); assert.equal(holdBig('h135', {}), 0); actOff('h135');
+  actOn('h132', 'strip'); assert.equal(holdBig('h132', { block: () => 'formUp' }), 0, 'walls still hold the fill'); 
+  assert.equal(holdBig('h132', { block: () => 'bare' }), 1, 'after the strip: the walls held'); actOff('h132');
+  assert.equal(shown('s09.walls', { block: () => 'bare' }), true); assert.equal(shown('s09.pile', {}), false, 'the small pile: gone at the close');
+  holdDrop('h132');
+  // ?k69=0: nothing held
+  actOn('h136', 'maltra'); K69.on = false; assert.equal(holdBig('h136', {}), 0); K69.on = true; actOff('h136');
+  // the fade moves by dt only (fxTick with nothing running does nothing)
+  fxTick(0.1); assert.equal(FX.run.length, 0);
+  reset();
+});

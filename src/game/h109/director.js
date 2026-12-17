@@ -22,7 +22,7 @@ import { ACTS } from './acts.js';
 import { finale01 } from './acts3.js';   // ── h115 ── ── /h115 ──
 import { lookZone, WHEEL_STEP, pinchU, lookYawOf, lookClampOf, lookEndOf, actLens } from './look.js';   // ── h117 ── ── /h117 ──
 import { makeLook, LOOK_OPEN_K } from '../world/look.js';
-import { actOn as k69On, actOff as k69Off, K69, releaseFx as k69Fx } from '../world/kelim69.js';   // ── b171 ── (rule 69: the minigame layer of the work tools) ── /b171 ──   // ── h125 ── (one look module for every stage) ── /h125 ──
+import { actOn as k69On, actOff as k69Off, K69, releaseFx as k69Fx, holdBig as k69Hold, holdTick as k69Tick, holdDrop as k69Drop, fxTick as k69FxTick } from '../world/kelim69.js';   // ── b171 ── (rule 69: the minigame layer of the work tools) ── /b171 ──   // ── h125 ── (one look module for every stage) ── /h125 ──
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -992,7 +992,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { OV.pins.clear(); OV.pin0 = new Map(); LOOK.swallow = null; lookReset(); } catch (e) { /* */ }
     QK.run = 0;   // ── h120 ── ── /h120 ──
     if (act) { const a0 = act; act = null; log('act again', mission.id); call(a0.end, {}); polarUp(false); }   // ── h129 ── (closing round: an act begun again over one still on — the probes' vaultN, the first act after a skip during the stage's opening — left the first one's centering, stone and masons standing in the arch's picture: the old one ends first) ── /h129 ──
-    try { k69On(PK.key, mission.k); } catch (e) { /* */ }   // ── b171 ── (rule 69: its own tools stand for the act, before it is made) ── /b171 ──
+    try { k69Drop(PK.key); /* ── b171 run 6 ── (a tool still held from the last act: gone at once, no effect) ── /b171 ── */ k69On(PK.key, mission.k); } catch (e) { /* */ }   // ── b171 ── (rule 69: its own tools stand for the act, before it is made) ── /b171 ──
     try { act = A.make(mission, X) || {}; } catch (e) { console.warn('[h109] make', mission.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); act = null; phase = 'walk'; M.done({ stars: 1 }); syncMount(false); openMission(); return; }
     act.t = 0;
     // ── h114 ── the act's ground kept clear of the carts and the passing crews (ירון 9.11: an ox cart drove into the paving); a pack's
@@ -1066,7 +1066,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (noSum) sumChoice = 'next';
     else if (o.summary && !globalThis.__B141_NOSUM) { try { sumChoice = await o.summary(sumInfo(m, res, stars, perfect)); } catch (e) { console.warn('[h109] summary', e && e.message); } }
     phase = 'walk';
-    try { k69Fx(PK.key, camera.position, S0.dustBurst, M); k69Off(PK.key); } catch (e) { /* */ }   // ── b171 ── (rule 69: the summary closed — the tools of a visit come down behind it; a big far one with one light puff) ── /b171 ──
+    try { if (!k69Hold(PK.key, M) /* ── b171 run 6 ── (a big far tool waits standing for the walk view: the frame's holdTick fades it there) ── /b171 ── */) k69Fx(PK.key, camera.position, S0.dustBurst, M); k69Off(PK.key); } catch (e) { /* */ }   // ── b171 ── (rule 69: the summary closed — the tools of a visit come down behind it; a big far one with one light puff) ── /b171 ──
     if (ONLY) {
       onlyNext();
       if (!M.mission()) { console.info('[h109] only page: all levels done, reload'); line('המשחקון נגמר · מתחילים שוב'); setTimeout(() => { try { localStorage.removeItem(saveKey('bh_beta2'))  /* ── b131 ── ── /b131 ── */; } catch (e) { /* */ } location.reload(); }, 2500); return; }
@@ -1172,6 +1172,10 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const dt = lastMs ? clamp((ms - lastMs) / 1000, 0, 0.25) : 0; lastMs = ms;
     for (let i = WAITS.length - 1; i >= 0; i--) { const w = WAITS[i]; w.t -= dt; if (w.t <= 0) { WAITS.splice(i, 1); w.r(); } }   // ── h111 ── X.wait: the films' beats in the world's own time ── /h111 ──
     if (K69.run[PK.key] && (!started || phase === 'off' || (phase === 'walk' && !act && !ending))) { try { k69Off(PK.key); } catch (e) { /* */ } }   // ── b171 ── (rule 69: an act left any other way — a skip, a leave, a failed make — its tools come down too; one look-up, no scene walk) ── /b171 ──
+    // ── b171 run 6 ── (rule 69: the held big tool — one record — fades once the walk view is back, in this frame's dt; a new act, the stage's
+    //  end or leaving drop it at once; the stand-ins' fades move by the same dt) ── /b171 ──
+    if (K69.hold[PK.key]) { try { if (!started || phase === 'off' || phase === 'end' || (phase === 'act' && act)) k69Drop(PK.key); else k69Tick(PK.key, dt, phase === 'walk' && !act && !ending && !FLY && !OV.on, camera.position, S0.dustBurst); } catch (e) { /* */ } }
+    try { k69FxTick(dt); } catch (e) { /* */ }   // ── b171 run 6 ── ── /b171 ──
     if (!started) return;
     uiFrame();
     tPhase += dt;

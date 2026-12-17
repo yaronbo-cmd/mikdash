@@ -19,7 +19,7 @@ import { BOOK } from './grid.js';
 
 const flagOff = (() => { try { const q = new URLSearchParams((globalThis.location && globalThis.location.search) || ''); return q.get('k69') === '0'; } catch (e) { return false; } })();
 /** the state of the rule: on (false with ?k69=0); run[pack] = the kind of the act running now in that pack (or absent) */
-export const K69 = { on: !flagOff, run: {}, ver: 0 };
+export const K69 = { on: !flagOff, run: {}, ver: 0, hold: {} };   // ── b171 run 6 ── (hold[pack]: the pending release, see holdBig) ── /b171 ──
 
 /* ───────── the list: one row per tool; book = [section, entry id] in the address book (rule 65) ───────── */
 const ORDER9 = ['site', 'formLying', 'formUp', 'filled', 'bare', 'lined'];
@@ -104,12 +104,13 @@ export function shown(id, M) {
   const it = KELIM[id]; if (!it) return true;   // (a thing not in the list is never taken down)
   const k = K69.run[it.pack];
   if (k && (!it.kinds || !it.kinds.length || it.kinds.includes(k))) return true;   // (the minigame layer: its own act is running)
+  { const H = K69.hold[it.pack]; if (H && H.ids.includes(id)) return true; }   // ── b171 run 6 ── (a big far tool held after its act until the walk view is back: then it fades) ── /b171 ──
   if (it.cond === 'B') { if (!it.holds) return true; try { return !!it.holds(M); } catch (e) { return true; } }   // (no holds: its world file draws it from the save itself)
   if (it.cond === 'C') return true;   // (no such tool today; the house's end is not read here)
   return false;   // 'A': not while no act of its own runs
 }
 /** a short signature for a world file's state key (the key changes when a tool's layer changes) */
-export function sig(pack) { return K69.on ? 'k' + (K69.run[pack] || '-') : 'k0'; }
+export function sig(pack) { return K69.on ? 'k' + (K69.run[pack] || '-') + (K69.hold[pack] ? 'h' : '') /* ── b171 run 6 ── ── /b171 ── */ : 'k0'; }
 
 /** a tool hidden in place (built once, not redrawn): the group AND each of its meshes (the game's sight rays — stages.js gwSeen,
  *  avodah/works/common.js seen — ask only the hit mesh's own visible flag); called on a change of the layer, never per frame */
@@ -143,7 +144,7 @@ export function actOn(pack, kind) { if (!pack || K69.run[pack] === kind) return;
  *  dustBurst; at most 3 at once) and a 0.5 s fade: a stand-in copy of it with its OWN cloned materials (the tool's materials are
  *  shared and never touched), no sight ray (raycast off), no shadow, removed and its cloned materials disposed after the fade.
  *  Nearer or small tools are simply gone behind the summary. cam: { x, y, z }; dust(x, y, z, n, size, spread, up) */
-const FX = { t: [], fades: 0 };
+export const FX = { t: [], fades: 0, run: [] };   // ── b171 run 6 ── (exported: the tests read it) ── /b171 ──
 const OBJ = {};
 /** a world file says where a tool is drawn now (its groups; T = THREE): only for the distance and the fade; [] when not drawn */
 export function place(id, objs, T) { OBJ[id] = { objs: (objs || []).filter(Boolean), T }; }
@@ -156,7 +157,7 @@ function nearOf(id, cam) {
   } catch (e) { return null; }
 }
 const DUR = 0.5;
-function fadeCopy(id) {
+function fadeCopy(id, byDt) {
   const P = OBJ[id]; if (!P || !P.T || !P.objs.length) return 0;
   let n = 0;
   for (const o of P.objs) {
@@ -177,6 +178,9 @@ function fadeCopy(id) {
       const gone = new Set(), on = (ev) => gone.add(ev.target); for (const g of geos) g.addEventListener('dispose', on);
       root.add(c); FX.fades++; n++;
       const t0 = (globalThis.performance && performance.now()) || Date.now();
+      // ── b171 run 6 ── (the game's own time: the director's tick (fxTick, its dt) moves the fade, as on a slow phone the game itself
+      //  moves; the wall-clock loop below is kept for a caller with no tick) ── /b171 ──
+      if (byDt) { FX.run.push({ c, list, geos, gone, on, u: 0 }); continue; }
       const step = () => {
         const u = Math.min(1, (((globalThis.performance && performance.now()) || Date.now()) - t0) / 1000 / DUR);
         for (const m of list) m.opacity = m.userData.op * (1 - u);
@@ -209,6 +213,66 @@ export function releaseFx(pack, cam, dust, M) {
   }
   return n;
 }
+/* ── b171 run 6 ── THE REMOVAL SEEN (the reviewers: the fade and the puff ran behind the act's own view, before the camera was back).
+ *  At the summary's close the director asks holdBig(pack, M): every BIG tool of the act that is released now (its kinds, cond B no
+ *  longer holding) is HELD standing — one pending-release record K69.hold[pack] { ids, t, k, M } — and the act's layer comes down at
+ *  once (actOff: the small tools are gone behind the summary, as before). The director's frame calls holdTick(pack, dt, ready, cam,
+ *  dust) with its own dt; the record's time runs only while ready (the walk: no act, no film); after WAIT69 of it (the follow camera's
+ *  0.9 s glide in from the director's frame, twin.js, and a margin) the distance is measured NOW to the tool's nearest point: 20 amot
+ *  or more → the 0.5 s fade (fxTick, the same dt) and its one light dust puff; nearer → simply gone. holdDrop(pack): another act
+ *  begins, the stage ends or he leaves before the fade — the record goes at once, no effect. One record per pack, no scene walk. */
+export const WAIT69 = 1.2;
+function outBig(pack, k, M) {
+  const out = [];
+  for (const [id, it] of Object.entries(KELIM)) {
+    if (!it.big || it.pack !== pack || (it.kinds && it.kinds.length && !it.kinds.includes(k))) continue;
+    if (it.cond === 'B') { try { if (!it.holds || it.holds(M)) continue; } catch (e) { continue; } }
+    out.push(id);
+  }
+  return out;
+}
+export function holdBig(pack, M) {
+  if (!K69.on || !pack) return 0;
+  const k = K69.run[pack]; if (!k) return 0;
+  const ids = outBig(pack, k, M); if (!ids.length) return 0;
+  K69.hold[pack] = { ids, t: 0, k, M };
+  return ids.length;
+}
+export function holdDrop(pack) { if (!pack || !K69.hold[pack]) return false; delete K69.hold[pack]; tell(pack); return true; }
+export function holdTick(pack, dt, ready, cam, dust) {
+  const H = pack && K69.hold[pack]; if (!H) return 0;
+  if (!ready) return 0;
+  H.t += Math.max(0, +dt || 0); if (H.t < WAIT69) return 0;
+  delete K69.hold[pack];
+  const now = (globalThis.performance && performance.now()) || Date.now(); FX.t = FX.t.filter((t) => now - t < 1600);
+  let n = 0;
+  for (const id of H.ids) {
+    const e = bookOf(id); if (!e || !cam) continue;
+    const y = Number.isFinite(+e.y) ? +e.y : cam.y - 6;
+    const d = nearOf(id, cam); FX.last = { id, d, book: Math.hypot(e.x - cam.x, y - cam.y, e.z - cam.z), held: +H.t.toFixed(2) };
+    if ((d == null ? FX.last.book : d) < 20) continue;
+    if (fadeCopy(id, true)) n++;
+    if (FX.t.length >= 3 || typeof dust !== 'function') continue;
+    try { dust(e.x, y, e.z, 6, 2.2, 2, 1.2); FX.t.push(now); FX.puffs = (FX.puffs | 0) + 1; } catch (ee) { /* */ }
+  }
+  tell(pack);   // (the world rebuilt once: the held tool is not drawn; its stand-in fades)
+  return n;
+}
+/** the director's frame: the stand-ins' fades in the game's time (no copy → nothing to do) */
+export function fxTick(dt) {
+  if (!FX.run.length) return;
+  const d = Math.max(0, +dt || 0) * (Number.isFinite(+globalThis.__K69_SLOW) && +globalThis.__K69_SLOW > 0 ? +globalThis.__K69_SLOW : 1);   // (__K69_SLOW: the robots' eye only, a slower fade to photograph on SwiftShader's 2 fps)
+  for (let i = FX.run.length - 1; i >= 0; i--) {
+    const R = FX.run[i]; R.u = Math.min(1, R.u + d / DUR);
+    for (const m of R.list) m.opacity = m.userData.op * (1 - R.u);
+    if (R.u < 1 && R.c.parent) continue;
+    FX.run.splice(i, 1);
+    if (R.c.parent) R.c.parent.remove(R.c);
+    for (const m of R.list) m.dispose();
+    for (const g of R.geos) { g.removeEventListener('dispose', R.on); if (R.gone.has(g)) g.dispose(); }
+    FX.fades--;
+  }
+}
 /** the director: the act's summary closed, or the act ended any other way (a skip, a leave): the world computed from the save again */
 export function actOff(pack) { if (!pack || !K69.run[pack]) return; delete K69.run[pack]; tell(pack); }
-try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX, holdDeep, place, OBJ }; } catch (e) { /* (the probes' eyes) */ }
+try { globalThis.__K69 = { K69, KELIM, shown, bookOf, actOn, actOff, releaseFx, FX, holdDeep, place, OBJ, holdBig, holdTick, holdDrop, fxTick, WAIT69 }; } catch (e) { /* (the probes' eyes) */ }

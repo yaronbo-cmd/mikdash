@@ -1,0 +1,542 @@
+{
+ "row": "s14:taim1",
+ "reviewer": "A",
+ "itemType": "skill",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו (גרירה מהכהן)",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:188"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "fail",
+     "evidence": "code:src/game/h137/taim.js:23,177-182 (האגן 68x76 עובר; אזור הטבעת לא חופף לטבעת המצוירת)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "fail",
+     "evidence": "still:phone/02-ready.jpg (הכהן לא נראה); code:taim-model.js halt"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "pass",
+     "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:192, 343"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "unknown",
+     "evidence": "guess: שני האגודלים סביב אותו כהן במרכז המסך, ייתכן שהם מתנגשים"
+    }
+   ]
+  },
+  "7": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h137/taim.js:321 (10/20/17 מילים)"
+    },
+    {
+     "test_he": "יד-רמז שנעלמת כשמתחילים נכון",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:188 X.hand(null) (רק ברמה 1)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h137/taim.js:300 (גרירה קבועה למטה; ברמה 2-3 אין יד לטבעת)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "still:phone/02-ready.jpg, still:phone/14-L2-ready.jpg (אין כהן ואין אור בפריים)"
+    }
+   ]
+  },
+  "9": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:270-275 (שבר נשאר, אבק, רעידה, צליל)"
+    },
+    {
+     "test_he": "ברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h137/taim.js:277 (תא שגוי: צליל בלבד)"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:taim-model.js phase 'back' 1.2s → חזרה לתחילת הצעד"
+    },
+    {
+     "test_he": "בלי לחץ זמן",
+     "result": "fail",
+     "evidence": "code:taim-model.js PEEK_T 1.5 (קנס אוטומטי על עצירה ברמה 3)"
+    },
+    {
+     "test_he": "בלי ניקוד שלילי",
+     "result": "fail",
+     "evidence": "code:src/game/h137/kit14.js:26-30 (−20)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "code:taim-model.js deadEnd() + תכנית עם ✕ (taim.js:149, 281)"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/17-L3-ready.jpg, still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד (חיוני 16)",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.hud.smallText (10.5, 11); code:src/game/h137/taim.js:139,146,150"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/17-L3-ready.jpg (רקע כהה וטקסט בהיר בשורה; טקסט כהה על קלף בתכנית)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:146 (● ו-✕ בנוסף לצבע)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:251 (sin(t*5): פעימה של כ-0.8Hz)"
+    },
+    {
+     "test_he": "טקסט לא חתוך",
+     "result": "pass",
+     "evidence": "still:phone/14-L2-ready.jpg (שתי שורות, לא חתוך)"
+    }
+   ]
+  },
+  "15": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד גם בן 13 ומובן לבן 8",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js:276, 281"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש",
+     "result": "fail",
+     "evidence": "code:src/game/h137/taim.js:321, 363 (אגן, פשפש, מסיבה)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה",
+     "result": "pass",
+     "evidence": "still:phone/01-open.jpg"
+    },
+    {
+     "test_he": "בלי הפחדה ובלי מניפולציה",
+     "result": "pass",
+     "evidence": "code:src/game/h137/taim.js (אין טיימר מאיים ואין לחץ קנייה)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "בפתיחה הכהן לא נראה: ההוראה אומרת לגרור מהאגן שלו, ובמסך רק טבעת כחולה, קיר ויד",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-start.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/14-L2-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-start.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:154-161 camTo: מצלמה קבועה ממזרח-צפון גם במעבר pp"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.line='גררו מהאגן של הכהן אל הפתח המואר...'"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 רואה קיר חום-בז', טבעת ויד, וקורא 'גררו מהאגן של הכהן'. אין כהן ואין פתח מואר בפריים. הוא לא יודע במה לגעת, ונוגע בקיר או בטבעת. זה רגע ההתחלה של כל שלוש הרמות.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "במעבר הפתיחה (ובכל מקום ארוך) להוריד את הקיר שבין המצלמה לכהן או להעביר את המצלמה כך שהכהן שלם וגלוי (כלל 12), והפס המואר של הפתח הבא בפריים.",
+   "retest_he": "צילום ready בטלפון ובמחשב ברמות 1-3: הכהן שלם וגלוי, והפתח המואר בפריים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אזור המגע של הטבעת (46-104 dp) מחוץ לטבעת המצוירת (רדיוס כ-22-32 px): נגיעה על הטבעת שרואים לא מסובבת",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:23 RING_IN 46, RING_OUT 104"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:177-182 onRing"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:128 TorusGeometry(0.95)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/14-L2-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/17-L3-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "levels[0].play.drivenBy='bot' (A.feed, taim.js:196: הרובוט לא נגע במסך)"
+    }
+   ],
+   "child_impact_he": "ברמה 2 ו-3 הטבעת היא הדרך היחידה לסובב. ילד שם אגודל על הטבעת הכחולה, ושום דבר לא קורה (הנגיעה נופלת באזור האגן או באזור מת). הוא לא יבין למה הכהן לא מסתובב, ועלול להיתקע.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "להתאים את אזור המגע לטבעת המצוירת (או לצייר את הטבעת בגודל אזור המגע), ולהדליק את הטבעת כשהאגודל עליה.",
+   "retest_he": "בטלפון אמיתי: אגודל על הטבעת שרואים, סיבוב, הכהן מסתובב בכל שלוש הרמות.",
+   "needs_live": true
+  },
+  {
+   "title_he": "רמה 2 מלמדת מחווה חדשה של שני אגודלים רק בטקסט של 20 מילים, בלי יד-רמז",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:300 hint(): lv > 1 → אין יד"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:321 שורות ההוראה"
+    },
+    {
+     "type": "still",
+     "ref": "phone/14-L2-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/17-L3-ready.jpg"
+    }
+   ],
+   "child_impact_he": "ילד לא קורא שתי שורות. הוא לא יודע שיש אגודל שני, איפה לשים אותו ומה זה 'מסובב את הטבעת'. ברמה 3 עוד 17 מילים ותכנית קומות. ברמה 1 יש 10 מילים והמילה 'אגן'.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h109/director.js:574 hand()",
+   "fix_he": "שורה של עד 5 מילים לכל רמה ('גררו את הכהן אל האור', 'סובבו את הטבעת'), ויד-רמז שמדגימה סיבוב סביב הרגליים בכניסה הראשונה לרמה 2.",
+   "retest_he": "ילד שלא קרא: מסובב את הכהן בטבעת עד הניסיון השלישי ברמה 2.",
+   "needs_live": false
+  },
+  {
+   "title_he": "היד מדגימה גרירה קבועה למטה (40px), לא אל הפתח",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:300 X.hand({...}, 0, 40)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "הילד מחקה את היד וגורר למטה. ברמה 1 הכהן הולך לכיוון הגרירה, אז הוא עלול ללכת לקיר ולא לפתח.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "לחשב את כיוון היד מהכהן אל הפס המואר במסך.",
+   "retest_he": "צילום ready: היד זזה מהכהן לכיוון הפתח.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמה 3: מי שעוצר לחשוב 1.5 שניות מאבד אוטומטית ניקוד ('הצצה')",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim-model.js: S.peeking (still >= TM.PEEK_T 1.5) ו-stepDone: peek → good"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:280"
+    }
+   ],
+   "child_impact_he": "ילד שעוצר רגע לחשוב לאן ללכת נענש בלי שבחר להציץ. זה לחץ זמן נסתר, והוא לומד שאסור לעצור.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להציג את התכנית רק בבקשה (נגיעה בכפתור תכנית בעולם, או עצירה ארוכה של 4 שניות ומעלה), ולהודיע לפני שהקנס חל.",
+   "retest_he": "רמה 3: לעמוד 2 שניות באמצע צעד. הניקוד לא יורד בלי בחירה של השחקן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ניקוד שלילי: פגיעה חזקה בפינת פתח מורידה 20 נקודות",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:270-275 break → hurt()"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/kit14.js:26-30 X.loss"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/model.js:28 'taim.corner' 20"
+    }
+   ],
+   "child_impact_he": "הילד רואה '−20' עף. מבחן הממד אוסר ניקוד שלילי. (כלל 31 של בעל המשחק מתיר הפסד, אז צריך הכרעה.) יש לזכות: ניסוי ראשון חינם, השבר נשאר בעולם ויש אבק.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h109/director.js:959 X.loss",
+   "fix_he": "הכרעה של בעל המשחק: קנס מהצעד (מהודר לכשר), בלי מספר שלילי.",
+   "retest_he": "שבירת פינה שנייה: אין מספר שלילי, הטעות נראית בעולם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כניסה לתא לא נכון ברמה 1 עונה בצליל בלבד, והצעד יורד ל-10 בשקט",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:277 detour → V.hollow בלבד"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim-model.js: enter() isWrong → S.detour"
+    }
+   ],
+   "child_impact_he": "הילד נכנס לתא הלא נכון ושומע צליל חלול, בלי סימן בעולם ובלי מילה. הוא לא מבין למה קיבל 10 ולא 40.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "סימון בעולם (התא מחשיך או מסגרת אדומה בפתח), שורה קצרה 'לא התא הזה', והפס המואר הבא מהבהב.",
+   "retest_he": "רמה 1: להיכנס לתא שגוי, ולראות סימן ושורה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אחרי כל צעד הכהן קופא עד ששתי האצבעות עוזבות, בלי שום סימן",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim-model.js: S.halt; step(): if (S.halt) ... inp.free"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:4-5, 195"
+    }
+   ],
+   "child_impact_he": "ילד שממשיך לגרור אחרי שנכנס לתא רואה שהכהן נעצר ולא זז. נראה לו שהמשחק נתקע.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "להראות סימן קטן ('הרימו אצבע') או להמשיך ללכת אחרי שהמצלמה מתמקמת.",
+   "retest_he": "בטלפון: גרירה רציפה דרך שני תאים. ברור מה לעשות.",
+   "needs_live": true
+  },
+  {
+   "title_he": "בפעולות של מחשב מופיעה המילה 'אגודל', ואין הסבר על הכפתור הימני",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:321 שורה אחת לכל רמה, בלי בדיקת MOUSE"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:187 button 2 = טבעת"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "ילד במחשב קורא 'אגודל אחד גורר, השני מסובב את הטבעת', ולא יודע שצריך כפתור ימני.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h113/acts.js:17 MOUSE",
+   "fix_he": "שורה נפרדת לעכבר ('כפתור ימני על הטבעת מסובב').",
+   "retest_he": "מחשב רמה 2: ההוראה מזכירה את הכפתור הימני.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טקסט חשוב קטן: תכנית הקומות 11-13px, וכותרות הלשוניות ב-HUD 10.5px",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:139 font 13px; :146 11px; :150 11px"
+    },
+    {
+     "type": "still",
+     "ref": "phone/17-L3-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallText: gm-db font 10.5, 'המטרה' 11"
+    }
+   ],
+   "child_impact_he": "ברמה 3 היעד ('אל התא הרביעי בקומה האמצעית') והמקרא הם המידע היחיד לדרך, והם קטנים מ-16px. בטלפון ילד יתקשה לקרוא אותם.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js (.gm-db)",
+   "fix_he": "יעד ב-16px, מקרא ב-12px לפחות, ולוח גדול יותר.",
+   "retest_he": "מדידה ב-800x360: טקסט היעד 16px ומעלה, ושום טקסט לא קטן מ-12px.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים בלי המחשה: אגן, פשפש, מסיבה, מזוזה",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:321, 363"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/model.js:28"
+    },
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 8-10 לא יודע מה זה 'אגן', 'פשפש' או 'מסיבה'. השלטים בצומת מראים סמלים, אבל בהוראות אין תמונה.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "'גררו את הכהן' במקום 'מהאגן'. בפעם הראשונה שמופיעים 'פשפש' ו'מסיבה', להראות אותם בעולם עם תווית קצרה.",
+   "retest_he": "קריאה של השורות: אין מונח בלי תמונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טעויות כלליות (הקשה במקום אחר, הטחה) לא מקבלות שום תגובה",
+   "dim": 9,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "edge.cases[miss-on-purpose].how: 'no failure feedback from any wrong gesture'"
+    },
+    {
+     "type": "still",
+     "ref": "phone/42-edge-no-miss.jpg"
+    }
+   ],
+   "child_impact_he": "ילד שמקיש על הפתח המואר במקום לגרור את הכהן לא מקבל רמז, וחושב שהמשחק לא עובד.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "הקשה על העולם או על הפתח מדליקה את הכהן ואת היד-רמז.",
+   "retest_he": "הקשה על פתח: מופיע רמז לגרור מהכהן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במקום ארוך הכהן נעצר בקצה המבט בלי הודעה",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/taim.js:213-214 A.edge → fwd=0"
+    }
+   ],
+   "child_impact_he": "הילד גורר והכהן עומד במקום. רק כשמרימים אצבע המצלמה זזה, ואף אחד לא אמר לו את זה.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "שהמצלמה תעקוב בתנועה איטית, או שיופיע חץ 'הרימו אצבע'.",
+   "retest_he": "במעבר הארוך: גרירה עד קצה המסך.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון של תכנית הקומות עם ✕ כשנתקעים, והחזרה לתחילת הצעד בלי עונש כבד. ניסוי ראשון בפינה חינם, והשבר נשאר בעולם.",
+  "worst": "עשר השניות הראשונות: אין כהן ואין פתח מואר במסך, ואחר כך הטבעת שרואים לא מגיבה לנגיעה. ילד בטלפון לא יבין במה לגעת.",
+  "prototype": "העולם נראה כמו קופסאות אפורות ובז' בלי חומר, הטבעת כחולה וחשופה, ושרשרת זהב ענקית מכסה חצי מהפריים בפתיחה (phone/02).",
+  "needs_live": [
+   "האם ילד מוצא את הכהן ואת הפתח בפתיחה",
+   "נגיעה בטבעת בטלפון אמיתי (רמה 2-3)",
+   "נוחות שני אגודלים סביב אותו כהן",
+   "הקפיאה אחרי צעד: האם ילד מרים אצבע",
+   "קריאות תכנית הקומות בטלפון",
+   "האם ילד רוצה לשחק שוב"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "מסלול הפשפש הצפוני → תא → היכל, הפתחים בתקרה והמסיבה לגגות התאים. האיפיון שהקוד מצטט חסר, ולכן אי אפשר לבדוק מולו",
+   "rule_or_source": "משנה מידות ד, ב-ה (פשפשין, שלושה פתחים לכל תא, המסיבה); docs/specs/shlav-14-he.md חסר",
+   "verified": false
+  },
+  {
+   "claim_he": "קורות שחוסמות פתחים ברמות 2-3 מסומנות בקוד 'המחשה'. צריך לוודא שגם במשחק מוצג שזו המחשה",
+   "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "בטלפון ההתחלה לא מובנת: הכהן והפתח המואר לא נראים, ההוראות ארוכות ויש בהן מילים לא מוכרות. ברמה 2 הטבעת שרואים לא מגיבה לאגודל ואין יד שמדגימה. התיקון לרגע הכישלון סביר (חזרה לתחילת הצעד ותכנית עם ✕), אבל יש ניקוד שלילי, קנס אוטומטי על עצירה ברמה 3, וכניסה לתא שגוי עוברת בשקט."
+}

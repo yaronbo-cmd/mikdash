@@ -23,6 +23,7 @@ import { giborA } from '../dmuyot/gibor.js';
 import { groundAt, pointAt, lightsOf, segOf } from './route.js';
 import { createWay, KID_GATE } from './way.js';
 import { start81 } from './ch81.js';
+import { startAronPage } from './aron-page.js';
 
 const SAVE_KEY = 'mikdash.sod.v1';
 const D2R = Math.PI / 180;
@@ -101,6 +102,11 @@ function plainFigure(h) {
 /* ───────── the page ───────── */
 export function startSod({ renderer = null, canvas = null, root = document.body, onExit = null, hash = location.hash } = {}) {
   const O = optsOf(hash), L0 = linkState(hash), st = L0.st;
+  // part 7 (§12): #sod=match = "היכן הארון?" of בית המדרש on its own (the game opens it from the midrash hub, #aron)
+  if (L0.mode === 'match') {
+    const back = () => { try { history.replaceState(null, '', location.pathname + location.search + '#sod=slab'); } catch (e) { /* */ } globalThis.__S173 = startSod({ renderer, canvas, root, onExit, hash: '#sod=slab' }); };
+    const a = startAronPage({ root, canvas: canvas || (renderer && renderer.domElement), onBack: back }); globalThis.__S173 = a; return a;
+  }
   const STAGE2 = L0.mode !== 'nopass' && !/[#&]nopass\b/.test(hash);   // stage 2 (parts 4–6) on; &nopass = the stage-1 page as it was
   const run = { lastTap: null };
   if (!renderer) {
@@ -285,7 +291,7 @@ ${O.debug ? '<div class="s-dbg"></div>' : ''}
 <p>כרטיס בדיקה בלבד: במשחק אין סימן, אין משימה ואין מונה. בודקים כאן אם אפשר <b>לראות</b>, אם ההשתחוויה מרגישה טוב${STAGE2 ? ', אם קו הזהב מושך ללכת אחריו, ואם פרק קיץ 1981 מרגש' : ''}.</p>
 <p>אגודל שמאל: הליכה. אגודל ימין: גרירה = מצלמה; נגיעה קצרה = פעולה (הקשה, לפיד, פתח).</p>
 <div class="s-sol">${SOL}${STAGE2 ? '<br><br>' + SOL2 : ''}</div>`, [['התחלה', () => { hideCard(); snd.init(); tryFull(); if (afterStart) { const f = afterStart; afterStart = null; f(); } }], ['פתרון לבודק', (b) => { card.querySelector('.s-sol').classList.toggle('on'); }, 's'],
-      ...(STAGE2 ? [['קפיצה: מהמרצפת', () => restart('#sod=slab'), 's'], ['קפיצה: קו הזהב', () => restart('#sod=line'), 's'], ['קפיצה: הקפיצה הראשונה', () => restart('#sod=jump1'), 's'], ['קפיצה: המעבר', () => restart('#sod=pass'), 's'], ['קפיצה: השער ופס הזמן', () => restart('#sod=zman'), 's'], ['קפיצה: קיץ 1981', () => restart('#sod=1981'), 's']] : [])]);
+      ...(STAGE2 ? [['קפיצה: מהמרצפת', () => restart('#sod=slab'), 's'], ['קפיצה: קו הזהב', () => restart('#sod=line'), 's'], ['קפיצה: הקפיצה הראשונה', () => restart('#sod=jump1'), 's'], ['קפיצה: המעבר', () => restart('#sod=pass'), 's'], ['קפיצה: השער ופס הזמן', () => restart('#sod=zman'), 's'], ['קפיצה: קיץ 1981', () => restart('#sod=1981'), 's']] : []), ['בית המדרש: היכן הארון?', () => restart('#sod=match'), 's']]);
   }
   let afterStart = null;
   function endCard() {

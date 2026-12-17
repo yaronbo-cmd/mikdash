@@ -4,10 +4,18 @@
  * hall); the titles, the emblem, the gold seal and the card are derived from the save's flags and handed in once (st.granted).
  * The world's side: woodOf(G) reads stage 5's save (G.h130.done: wood1 = the chamber built → parts 1–3; wood3 = station 2 at level ג →
  * "המתליע בלילה"). ── /s173 ── */
-import { loadSod, storeSod } from './save.js';
+import { loadSod, storeSod, ledgerSums } from './save.js';
 
 /** points earned in the secret, paid later by the game (once per event: the callers keep their own once-flags) */
-export function owe(st, n, why = '') { n = Math.max(0, n | 0); if (!n) return 0; st.owed = (st.owed | 0) + n; st.earned = (st.earned | 0) + n; (st.owedLog || (st.owedLog = [])).push([why, n]); if (st.owedLog.length > 40) st.owedLog.shift(); return n; }
+let SEQN = 0;
+export function owe(st, n, why = '') {
+  n = Math.max(0, n | 0); if (!n) return 0;
+  const id = `${why || 'x'}-${Date.now().toString(36)}-${(SEQN++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  (st.ledger || (st.ledger = {}))[id] = [why, n]; st.paid = st.paid || [];
+  ledgerSums(st);
+  (st.owedLog || (st.owedLog = [])).push([why, n]); if (st.owedLog.length > 40) st.owedLog.shift();
+  return n;
+}
 /** what the flags have earned (§14.4) */
 export function itemsOf(st) {
   const out = [];
@@ -24,7 +32,15 @@ export function woodOf(G) { const d = (G && G.h130 && Array.isArray(G.h130.done)
 export function syncSod(G, { addPoints = null, grant = null, persist = null } = {}) {
   const st = loadSod(G);
   let paid = 0; const granted = [];
-  if ((st.owed | 0) > 0 && addPoints) { try { addPoints(st.owed | 0, 'sod'); paid = st.owed | 0; st.owed = 0; } catch (e) { /* the next time */ } }
+  // (paid once, by id: the ids are marked in the game's save object BEFORE the purse call, and the purse call's own save writes both
+  //  together; if the call throws, the marks are taken back. The local copy is written after; a crash between is healed by the merge)
+  const due = Object.keys(st.ledger || {}).filter((id) => !(st.paid || []).includes(id));
+  const sum = due.reduce((a, id) => a + ((st.ledger[id][1]) | 0), 0);
+  if (sum > 0 && addPoints) {
+    const before = (st.paid || []).slice();
+    st.paid = [...before, ...due]; ledgerSums(st); if (G) G.sod = st;
+    try { addPoints(sum, 'sod'); paid = sum; } catch (e) { st.paid = before; ledgerSums(st); }
+  }
   st.granted = Array.isArray(st.granted) ? st.granted : [];
   if (grant) for (const id of itemsOf(st)) if (!st.granted.includes(id)) { try { if (grant(id) !== false) { st.granted.push(id); granted.push(id); } } catch (e) { /* */ } }
   if (paid || granted.length) { storeSod(st, G); try { persist && persist(); } catch (e) { /* */ } }

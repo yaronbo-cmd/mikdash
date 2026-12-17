@@ -16,7 +16,7 @@ const OUT = '/home/user/scratch/k69/play/';
   pg.on('pageerror', (e) => errs.push(String(e).slice(0, 300)));
   const T0 = Date.now(); const log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0)}s]`, ...a);
   const wait = (ms) => pg.waitForTimeout(ms); const H = (f, a) => pg.evaluate(f, a);
-  await pg.goto('file:///home/user/mikdash/dist/test.html' + (K0 ? '?k69=0' : '') + '#stage=' + STAGE);
+  await pg.goto('file:///home/user/mikdash/dist/test.html' + (K0 ? '?k69=0' : '') + (process.env.HASH || ('#stage=' + STAGE)));
   await pg.waitForFunction('window.__T && window.__T.booted', null, { timeout: 300000, polling: 500 });
   log('booted', STAGE, KIND, MODE, K0 ? 'k69=0' : 'k69 on');
   const probe = () => H(([names, rows]) => {

@@ -1,0 +1,218 @@
+{
+  "row": "b160:b164=magrefa1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לוחצים ליד הכפתור בפינה וגוררים למטה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:287-288 (תפיסה רק ברדיוס 140 מהכפתור, כוח = dy/240); code:src/game/h139/act3d.js:71 (הכפתור 104px מעל תחתית החלון)" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (גלגלת בזמן משחקון מרחיקה את המצלמה); לא נמדד: בדיקות השליטה רצו במצב הליכה, measure:profiles.pc.controls.stateBefore=walk|magrefa1|null" },
+        { "test_he": "גלגלת מזיזה זום במצב הליכה ליד התחנה", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348 + code:src/game/h139/act3d.js:153 (הקנבס של המשחקון מסומן h109-ui ולכן המבט נחסם); measure:profiles.pc.controls.lookAroundWorks=false (במצב הליכה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (אין מאזין מקשים לזריקה); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (רשת אריחים דו־ממדית וכפתור עגול בפינה)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398; לא נבדק בתוך המשחקון. במחשב במצב הליכה: measure:profiles.pc.controls.zoomOutWorks=false; בטלפון במצב הליכה: measure:profiles.phone.controls.zoomOutWorks=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא נתקעת", "result": "unknown", "evidence": "guess: אין צילום של זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg (המגרפה היא אמוג'י 34px, הרצפה בעולם חשוכה וריקה; הרשת מצוירת על הקנבס ולא בעולם); code:src/game/h160/act-stations4.js:303" },
+        { "test_he": "הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/08-hit.jpg (גב הכוהן ממלא את מרכז המסך); code:src/game/h160/act-stations4.js:279 + code:src/game/world/grid.js:2418 (הכוהן בקו שבין המצלמה למטרה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:284 (המצלמה זזה רק אחרי השחרור, ב-1.8 שניות)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:284 (X.shot למבט גבוה לפי עוצמת הזריקה); אין צילום סיום" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:44 (ברמה 1 כל זריקה מקבלת 40+40); code:src/game/h160/m-magrefa.js:16 (בשורה הראשונה כל האבנים שלמות או רטובות ולכן תמיד מחליקות לשורה 1)" },
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:300-303 (המגרפה היא אמוג'י שנע בקו ישר על קנבס דו־ממדי, לא גוף בעולם)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:36-38 (החלקה בדידה לפי טבלה, משבצת שלמה בכל פעם, בלי מהירות ובלי חיכוך)" },
+        { "test_he": "אין חלקים קופצים", "result": "unknown", "evidence": "guess: אין רצף פריימים של הזריקה עצמה; הרובוט לא הפעיל את ההצגה" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הרצפה שבין האולם למזבח היא רשת שמצוירת על המסך; בעולם אין אבנים כאלה); code:src/game/h160/act-stations4.js:279 (build בונה רק את הכוהן)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h160/m-magrefa.js:1-11 (תחנת שירות, לא בונה דבר)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-184 (end מסיר את כל הקבוצה של המשחקון); אין צילום סיום: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h160/m-magrefa.js:33 (זריקה אחת, אין מה לאבד); לא נבדק: measure:v2.errors=edge cases skipped" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.feedback (שני אירועי craft:perfect ושני צלילי perfect באותו רגע, אחד לכל רכיב ניקוד); כניסה חוזרת לא נבדקה" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; measure:profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:287 (תפיסה רק בשלב throw); code:src/game/h160/m-magrefa.js:33 (זריקה שנייה מחזירה null)" },
+        { "test_he": "ביטול מגע לא מפעיל פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel מטופל כמו שחרור, ולכן זורק)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors=[edge cases skipped: row time budget]" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ברמה 1 כל זריקה היא 'מושלם': 80 מ-80 ומסך זהב בלי שום מיומנות",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:44" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:16" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:36-38" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:79" }
+      ],
+      "child_impact_he": "ילד מושך קצת ומשחרר, לכל כיוון ובכל כוח, ומקבל 'מושלם!' ומסך זהב. הוא לא לומד כלום ומבין מהר שאין כאן אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 לתת מטרה אמיתית (פס האמצע) ולדרג לפי מרחק: מחוץ לפס 'טוב', בפס 'מושלם'. לא לתת 40 קבועים על הנחיתה.",
+      "retest_he": "שלוש זריקות ברמה 1: חלשה מאוד, חזקה מאוד, ימינה עד הסוף. רק זריקה שמסתיימת בפס האמצע מקבלת מושלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל המשחק הוא ציור שטוח על המסך: אריחים מעוגלים ואמוג'י ⛏ במקום מגרפה ורצפה בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:294" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:303" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:279" }
+      ],
+      "child_impact_he": "הילד רואה לוח משבצות צף מעל עולם חשוך וכפתור עגול. אין מגרפה, אין רצפה, אין קול של ברזל על אבן. זה נראה כמו מסך אפליקציה ולא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153 (קנבס על כל המסך שכל ערכת שלב ב מציירת עליו)",
+      "fix_he": "לבנות את 15 האבנים כרצפה תלת־ממדית במקום האמיתי (grid.js magrefa.zone) ואת המגרפה כחפץ עם חומר; הקנבס רק לקו הכיוון.",
+      "retest_he": "צילום מחשב וטלפון ברגע ההחלקה: המגרפה והאבנים הם עצמים בעולם עם צל וחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גב הכוהן ממלא את מרכז המסך והמצלמה מסתכלת על רצפה ריקה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:279" },
+        { "type": "code", "ref": "src/game/world/grid.js:2418" }
+      ],
+      "child_impact_he": "הכוהן עומד בדיוק בין המצלמה לבין המקום שזורקים אליו. הוא לא זז ולא זורק. מה שבאמת קורה מצויר מעליו על המסך.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעביר את הכוהן לשליש השמאלי (כלל 13) ולתת לו תנועת זריקה, או להוריד אותו (כלל 62). להרים את המצלמה כך שהרצפה כולה בפריים.",
+      "retest_he": "צילום רגע הזריקה: הכוהן בצד, הרצפה פנויה ותופסת לפחות 30% מהרוחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משיכה מהכפתור שבפינה התחתונה לא מספיקה כדי להגיע לשורה הרחוקה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:287-288" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:71" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:30" }
+      ],
+      "child_impact_he": "הכפתור 104 פיקסלים מעל תחתית החלון, וכוח מלא דורש משיכה של 240 פיקסלים למטה. מי שלוחץ על מרכז הכפתור מגיע לכל היותר לכוח 0.43, כלומר לשורה האמצעית. כדי להגיע לאבן שליד האולם (המטרה ברמה 3) צריך ללחוץ מעל הכפתור או לגרור מחוץ לחלון. ילד לא יבין למה הזריקה תמיד קצרה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:71 (A.right בפינה התחתונה לכל המשחקונים שמושכים למטה)",
+      "fix_he": "למדוד את הכוח יחסית למרחק הזמין עד שולי המסך, או לשים את נקודת המשיכה במרכז הרצפה ולמשוך לאחור לכיוון הזורק.",
+      "retest_he": "במחשב 1600×900 ובטלפון 800×360: לחיצה במרכז הכפתור וגרירה עד תחתית המסך מגיעה לכוח 1.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 2: חצי מהניקוד ניתן כמעט תמיד, וכל ההחלקה היא טבלה ולא פיזיקה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:49" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:36-38" }
+      ],
+      "child_impact_he": "ברמה 2 'העצירה' מקבלת 40 בכל פעם שהמגרפה עברה את השורה הראשונה, בלי קשר לאבן המוארת. ההחלקה קופצת משבצת שלמה, אז אין תחושת משקל או חיכוך.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לדרג את העצירה ברמה 2 לפי המרחק מהאבן המוארת; להחליק ברציפות עם חיכוך שונה לכל סוג אבן.",
+      "retest_he": "רמה 2: זריקה שנוחתת רחוק מהאבן המוארת לא מקבלת 40 על העצירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב בזמן המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:348" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על הכפתור הימני כדי להסתכל על האולם והמזבח, ושום דבר לא זז. כלל 61 לא מתקיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:348 (hudEl חוסם כל יעד h109-ui, כולל קנבס act3d)",
+      "fix_he": "בבמאי: לא לסנן את קנבס המשחקון (h139-act) ב-hudEl, ולתת לכפתור ימני או לגרירה שהמשחקון לא תפס להגיע למבט.",
+      "retest_he": "במשחקון: גרירה בכפתור ימני מסובבת את המצלמה, ושחרור מחזיר אותה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במצב הליכה ליד התחנה הגלגלת לא עושה כלום במחשב",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=true" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בטלפון צביטה מרחיקה, במחשב הגלגלת לא מגיבה. השחקן לא יכול לראות איפה הוא בעולם לפני שמתחיל.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (הגלגלת רק מבטלת מעוף; twin.js בלי גלגלת)",
+      "fix_he": "להוסיף לגלגלת את אותו זום של הצביטה ב-twin.js.",
+      "retest_he": "במחשב במצב הליכה: שלושה סיבובי גלגלת מרחיקים, שלושה מחזירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקש לזריקה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }
+      ],
+      "child_impact_he": "במחשב אין דרך לזרוק במקלדת (למשל רווח מוחזק לכוח, חצים לכיוון).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "רווח מוחזק טוען כוח, חצים מכוונים, שחרור זורק.",
+      "retest_he": "במחשב: זריקה שלמה בלי עכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע זורק את המגרפה; משיכה קטנה מדי נבלעת בשקט",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:288" }
+      ],
+      "child_impact_he": "אם המערכת מבטלת את המגע (הודעה, מחוות מערכת) הזריקה היחידה יוצאת בלי כוונה. משיכה של פחות מ-8% לא עושה כלום ולא אומרת כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel יבטל את הגרירה ולא יקרא ל-up; משיכה קצרה תראה 'משכו חזק יותר'.",
+      "retest_he": "ביטול מגע באמצע משיכה לא זורק; משיכה קצרה מציגה שורת עזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: מעל 2 מיליון משולשים ו-426 קריאות ציור במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[1].triangles=2145780, calls=426" },
+        { "type": "measure", "ref": "profiles.phone.load[1].triangles=1074678, calls=230" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם עלול לגמגם. משחקון שמצייר בעצמו רק לוח דו־ממדי לא מוסיף עומס; העומס כולו מהעולם.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד את העולם הרחוק בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בתחנה הזו.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "ברמה 3 יש רעיון מכני אמיתי: לקרוא את סוגי האבנים ולתכנן נחיתה והחלקה לעצירה מדויקת (m-magrefa.js:36-49).",
+    "worst": "ברמה 1 כל זריקה היא 'מושלם' עם מסך זהב, והכל קורה על לוח שטוח שמצויר מעל גב הכוהן.",
+    "prototype": "האריחים המעוגלים, המגרפה כאמוג'י ⛏, ושלוש התגובות מהמקורות כשורות טקסט בפאנל במקום כהנים ולויים שרצים בעולם.",
+    "needs_live": [
+      "זום בגלגלת בתוך המשחקון וחזרה לעבודה (לא נבדק: הבדיקות רצו במצב הליכה)",
+      "האם ילד מצליח להגיע לשורה הרחוקה במשיכה מהכפתור, במחשב ובטלפון",
+      "רמות 2 ו-3 ומסך הסיום (לא צולמו: תקציב זמן)",
+      "רענון באמצע וכניסה חוזרת (לא נבדקו)",
+      "FPS בטלפון אמיתי עם 1 עד 2 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת שירות של זריקה אחת. ברמה 1 כל זריקה מקבלת מושלם בלי מיומנות, והמשחק כולו הוא לוח דו־ממדי עם אמוג'י מעל עולם ריק, כשגב הכוהן חוסם את מרכז המסך. במחשב: אין מבט בכפתור ימני, אין מקלדת, והמשיכה מהפינה לא מגיעה לשורה הרחוקה."
+}

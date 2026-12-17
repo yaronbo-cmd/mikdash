@@ -4,7 +4,7 @@
 // Per mission it logs K69.run during the act, which registry rows of the stage stand (shown(id) and the objects placed with place())
 // during the act and after the summary, and the page errors so far. At the end the save (localStorage) is written.
 //   node tools/p171/k69-stage.cjs <stage> [k0] [maxMissions]
-//   env: CLOCK (daytime clock), REPLAY=kind1,kind2 (after the stage: a return visit, director.replays([kinds]), each kind played once),
+//   env: CLOCK (daytime clock), AUTOFIN=1 (stage 12's finale wheel by itself), REPLAY=kind1,kind2 (after the stage: a return visit, director.replays([kinds]), each kind played once),
 //        SHOTAFTER=kind (a shot after that kind's summary, before the next mission), OUT (folder; default /home/user/scratch/k69/replay/)
 const { chromium } = require('playwright'); const fs = require('fs');
 const [STAGE, K0 = '', MAXM = '80'] = process.argv.slice(2);
@@ -28,6 +28,7 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
   // (run 5: PACK=h134 — #stage=11 first shows stage 10's director, then the stage-11 page's director takes over: wait for that one)
   if (process.env.PACK) { for (let i = 0; i < 150; i++) { if (await H((P) => { const D = __T.game.h109; return !!(D && D.pack && D.pack.key === P); }, process.env.PACK)) break; await wait(2000); } log('pack', await H(() => __T.game.h109.pack && __T.game.h109.pack.key)); }
   await H(() => { window.__D0 = __T.game.h109; return 1; });
+  if (process.env.AUTOFIN) await H(() => { globalThis.__H135_AUTO_FINALE = true; return 1; });   // ── b171 run 8 ── (stage 12's finale: the wheel turns by itself, the robot's taps do not hold it) ── /b171 ──
   await H((n) => { globalThis.__K69NAMES = n; }, (process.env.NAMES || '').split(',').filter(Boolean));
   const probe = () => H((stage) => {
     const K = __K69, rows = Object.entries(K.KELIM).filter(([, it]) => it.stage === +stage);

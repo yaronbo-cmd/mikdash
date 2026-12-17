@@ -4,21 +4,12 @@
  * cloth), the tool in the right hand, and the finish of each (רגיל: raw wood · מהודר: oiled wood and leather · מופת: fine carving, a bronze
  * band, a small spark). A finish changes NOTHING but the look (the tools' gameplay lives in catalog.js, one object for all finishes).
  * No priestly garments while building (§7): the world's kohen keeps his cap and sash only when no work outfit is applied (applyToHero).
- *   loadKohen() → Promise<gltf> · createStage(canvas, o) → { set(look), play(clip), spin(dx), resize(), dispose(), kohen }
+ *   createStage(canvas, o) → { set(look), play(clip), spin(dx), resize(), dispose(), kohen }
  *   applyToHero(api35, look) — the world's kohen (hero35) takes the same look */
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import * as SU from 'three/addons/utils/SkeletonUtils.js';
-import KOHEN_URL from '../../../assets/kohen.glb';
+import { createDmut } from '../dmuyot/index.js';   // ── m168p ── (the stage: the Meshy hero)
+import { giborA } from '../dmuyot/gibor.js';
 import * as C from './catalog.js';
-
-let GLTF = null;
-export function loadKohen() {
-  if (GLTF) return GLTF;
-  GLTF = new Promise((res) => { const L = new GLTFLoader(); try { L.setMeshoptDecoder(MeshoptDecoder); } catch (e) { /* */ } L.load(KOHEN_URL, (g) => res(g), undefined, () => res(null)); });
-  return GLTF;
-}
 
 /* ───────── the texture: the skin tone and the hair, per mesh (the atlas is shared; each look gets its own copy) ───────── */
 const hex = (h) => { const c = new THREE.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; };
@@ -129,43 +120,43 @@ export function dress(model, look) {
 
 /** the stage (the lobby's centre, the collection's left 40%): our own small renderer, a round spotlight, a slow idle, drag to turn */
 export function createStage(canvas, o = {}) {
+  // ── m168p ── (ירון 17.12: "הדמות הישנה בטבלאות עדיין שם. גם התחתית שהיא עומדת עליה קטועה בצדדים. לתקן כל האזור הזה"): the old
+  // KayKit kohen is deleted from the stage; the player's own Meshy hero (gibor.js, the one he walks the world as) stands on it, and
+  // the camera always frames the whole disc (its distance follows the canvas' width, so a narrow card no longer cuts its sides)
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   R.setPixelRatio(Math.min(2, globalThis.devicePixelRatio || 1)); R.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight('#FFF6E6', '#6A5A48', 1.5));
-  const key = new THREE.DirectionalLight('#FFF2DA', 2.2); key.position.set(2, 5, 4); scene.add(key);
+  scene.add(new THREE.HemisphereLight('#FFF6E6', '#6A5A48', 1.6));
+  const key = new THREE.DirectionalLight('#FFF2DA', 2.4); key.position.set(2, 5, 4); scene.add(key);
   const rim = new THREE.DirectionalLight('#9FC4FF', 1.0); rim.position.set(-3, 3, -4); scene.add(rim);
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.35, 0.12, 40), new THREE.MeshStandardMaterial({ color: o.disc || '#E9D9B0', roughness: 0.7 })); disc.position.y = -0.06; scene.add(disc);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.035, 6, 48), new THREE.MeshStandardMaterial({ color: '#E8B83A', roughness: 0.35, metalness: 0.5, emissive: '#6A4A08', emissiveIntensity: 0.4 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
-  const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50); const aim = new THREE.Vector3(0, o.aimY || 1.25, 0);
+  const DISC = 1.1;
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(DISC, DISC + 0.08, 0.12, 48), new THREE.MeshStandardMaterial({ color: o.disc || '#E9D9B0', roughness: 0.7 })); disc.position.y = -0.06; scene.add(disc);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(DISC + 0.05, 0.035, 6, 56), new THREE.MeshStandardMaterial({ color: '#E8B83A', roughness: 0.35, metalness: 0.5, emissive: '#6A4A08', emissiveIntensity: 0.4 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.0; scene.add(ring);
+  const H = 2.45, cam = new THREE.PerspectiveCamera(28, 1, 0.1, 60), aim = new THREE.Vector3(0, H * 0.5, 0);
   const holder = new THREE.Group(); scene.add(holder);
-  let model = null, mixer = null, clips = {}, undress = null, cur = null, yaw = o.yaw || 0.35, vyaw = 0, raf = 0, alive = true, last = 0, want = null, sparkT = 0;
-  const st = { ready: loadKohen().then((g) => {
-    if (!g || !alive) return false;
-    model = SU.clone(g.scene); model.scale.setScalar(1);
-    model.traverse((n) => { if (n.isMesh) { n.frustumCulled = false; n.castShadow = false; } });
-    holder.add(model); mixer = new THREE.AnimationMixer(model); for (const c of g.animations) clips[c.name] = c;
-    play('Idle'); if (want) set(want); return true;
+  let F = null, yaw = o.yaw || 0.35, vyaw = 0, raf = 0, alive = true, last = 0;
+  const ACT = { Idle: 'idle', Cheer: 'cheer', Interact: 'pickup', Victory: 'cheer', Wave: 'cheer' };
+  const st = { ready: Promise.resolve().then(() => {
+    F = createDmut(giborA(), { scene: holder, sun: false, blob: false, vary: false, height: H });
+    return F.ready.then((ok) => { if (ok) F.root.traverse((n) => { if (n.isMesh) n.frustumCulled = false; }); return !!ok && alive; });
   }) };
-  function play(name, once) {
-    if (!mixer) return; const c = clips[name] || clips.Idle; if (!c) return;
-    const a = mixer.clipAction(c); a.reset(); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity); a.clampWhenFinished = !!once;
-    if (cur && cur !== a) a.crossFadeFrom(cur, 0.2, true); a.play(); cur = a;
-    if (once) setTimeout(() => { if (cur === a && alive) play('Idle'); }, (c.duration * 1000) | 0);
-  }
-  function set(look) { want = look; if (!model) return; if (undress) undress(); if (mixer) mixer.update(0.4); undress = dress(model, look); }
+  function play(name, once) { if (!F) return; const a = ACT[name] || 'idle'; F.play(a, { once: !!once && a !== 'idle', restart: true, then: 'idle' }); }
+  function set() { /* (the looks dressed the old model's bones; the Meshy hero wears his own clothes) */ }
   function resize() {
     const w = canvas.clientWidth || 300, h = canvas.clientHeight || 300; R.setSize(w, h, false);
-    cam.aspect = w / h; const dist = o.dist || 7.2; cam.position.set(0, aim.y + 0.9, dist); cam.lookAt(aim); cam.updateProjectionMatrix();
+    cam.aspect = w / h;
+    // (the whole disc and the whole figure: the distance that fits the disc's width and the figure's height, whichever is farther)
+    const tv = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), th = tv * cam.aspect;
+    const dist = Math.max((DISC + 0.2) / th + DISC * 0.6, (H * 0.5 + 0.2) / tv + 0.3);
+    cam.position.set(0, aim.y + 0.55, dist); cam.lookAt(aim); cam.updateProjectionMatrix();
   }
   function frame(t) {
     if (!alive) return; raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
     if (!canvas.isConnected || canvas.offsetParent === null) return;
-    if (mixer) mixer.update(dt);
+    if (F) F.update(dt);
     yaw += vyaw * dt; vyaw *= Math.pow(0.04, dt); if (Math.abs(vyaw) < 0.02) { yaw += ((o.yaw || 0.35) - yaw) * Math.min(1, dt * 0.6) * (o.home === false ? 0 : 1); }
     holder.rotation.y = yaw;
-    sparkT += dt; holder.traverse((n) => { if (n.name === 'b141-spark') { n.rotation.y += dt * 3; n.scale.setScalar(0.7 + 0.4 * Math.abs(Math.sin(sparkT * 2.2))); } });
     R.render(scene, cam);
   }
   // drag to turn (§4: "גרירה באצבע מסובבת אותו")
@@ -178,8 +169,8 @@ export function createStage(canvas, o = {}) {
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => resize()) : null; if (ro) ro.observe(canvas);
   return {
     ready: st.ready, set, play, resize, spin: (v) => { vyaw = v; },
-    get model() { return model; },
-    dispose() { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); try { R.dispose(); R.forceContextLoss(); } catch (e) { /* */ } },
+    get model() { return F && F.model; },
+    dispose() { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (F) F.destroy(); try { R.dispose(); R.forceContextLoss(); } catch (e) { /* */ } },
   };
 }
 

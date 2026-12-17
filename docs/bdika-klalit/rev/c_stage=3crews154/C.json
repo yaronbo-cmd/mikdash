@@ -1,0 +1,107 @@
+{
+  "row": "c:stage=3crews154",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/nihul154/model.js:41-42,114 — חציבה והובלה עולות אותו מחיר לפועל, חציבה נותנת תמיד size אבנים והובלה רק min(size, חצר). חציבה שולטת תמיד, כך שבחירת המשימה מדומה; גודל הצוות הוא רק 'כמה לקנות'" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg, phone/02-ready.jpg — בפתיחה מעל המסך יושב חלון 'חצי משלב 1! בחרו מראה חדש' ומסתיר את המסך; מתחתיו שלוש שורות הסבר, שרשרת של 4 תגים ו-4 מוני מלאי" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/nihul154/index.js:147 — המסך עצמו מחשב ומציע את התשובה הנכונה ('יש מקום ל־N: צוות של N'); אין מיומנות ואין איכות החלטה" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "na", "evidence": "guess — מסך רכישה, אין ניסיון" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "still:pc/12-play-mid.jpg — שחקן חדש: 'בכיס: 0', הכפתור 'חסרים 3 דינרים'; אין שום פעולה אפשרית במסך (1 דינר = 1,000 נקודות, index.js:152)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=18 (צליל tap)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/nihul154/index.js:154-156 — כל בחירה מציירת מחדש מיד" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul154/index.js:158-162 — מימון: צליל coin, רטט 30, טוסט '👷 N פועלים יצאו', עדכון פס עליון" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "code — מסך רכישה, אין דירוג" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code — אין מסך מלא בפריט" },
+        { "test_he": "תוצאת המימון נראית בעולם ולא רק כמספר", "result": "unknown", "evidence": "code:src/game/nihul154/index.js:96-112 crewSync מוסיף פועלים בעולם, אבל אין צילום עם משמרת פעילה (0 דינרים ברובוט); בזמן שהמסך פתוח העולם מוסתר כולו" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו מראה אמין וחומר מזוהה", "result": "fail", "evidence": "still:pc/12-play-mid.jpg — הפועלים במסך הם אימוג'י 👷 עם קסדת בנייה צהובה מודרנית (index.js:151); אבן = אימוג'י 🪨, מזחלת = 🛷" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/12-play-mid.jpg — מסך DOM כחול שטוח, כרטיסים כחול/צהוב, בלי איור של מחצבה, אבן או צוות" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "still:phone/02-ready.jpg — המסך מכוסה בחלון המראה בכל צילומי הטלפון" },
+        { "test_he": "דמויות מהסט של המשחק בתנוחת עבודה עם אנימציית עבודה", "result": "pass", "evidence": "code:src/game/h109/kit.js:52,81-98 — actors עם תנופת מכוש/קורנס על הקצב ואבק במגע (בעולם, לא במסך); לא צולם" },
+        { "test_he": "אנימציית הובלה תואמת את הטקסט", "result": "fail", "evidence": "code:src/game/nihul154/index.js:108 role 'carry' מול model.js:42 'מושכים מזחלת' / anim 'pull'" }
+      ] },
+    "8": { "score": null, "na_reason_he": "מסך ניהול בלי רמות. ההתקדמות היא פתיחת יכולות לפי שלבים (צוותים אחרי שלב 2, שליח שני אחרי שלב 4, model.js open()), לא קושי.", "tests": [] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, טעות", "result": "pass", "evidence": "code:src/game/nihul154/index.js:154-159 — tap לבחירה, coin למימון, creak לכישלון" },
+        { "test_he": "צליל ל'מושלם' ולסיום", "result": "na", "evidence": "code — אין מושלם/סיום במסך; נחיתת האבנים בסוף העבודה היא טוסט בלי צליל משלה (index.js:316)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — שני 'tap' באותו מילישנייה בכל הקשה (base141/ui.js:41 + K.snd במסך)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess — לא במסך הזה; תלוי בהגדרות הכלליות" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור", "result": "pass", "evidence": "code:src/game/nihul154/model.js:37 — משמרת ראשונה ביום בחצי מחיר; עבודות אבן חסומות בלי אבן (gate)" },
+        { "test_he": "תוצאה שנשארת בעולם ורואים שיפור", "result": "fail", "evidence": "code:src/game/nihul154/model.js:148-154 — הפועלים הולכים הביתה בסוף העבודה הבאה, נשאר רק מספר במחסן; אין צילום של צוות בעולם" },
+        { "test_he": "החוויה משתנה בביקור חוזר", "result": "fail", "evidence": "code:src/game/nihul154/index.js:127-152 — אותו מסך ואותה החלטה בכל ביקור; אין שדרוג צוות, אין מומחיות, אין צמיחה" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "החלטה מדומה: חציבה שולטת תמיד על הובלה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/model.js:41-42" }, { "type": "code", "ref": "src/game/nihul154/model.js:114" } ],
+      "child_impact_he": "שתי משימות באותו מחיר. חציבה נותנת תמיד אבן לכל פועל, הובלה רק מה שיש בחצר. ילד חכם בוחר חציבה תמיד, והכפתור השני הוא קישוט.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לכל משימה יתרון אמיתי: למשל הובלה זולה או מיידית (האבנים במחסן עכשיו), חציבה רק בסוף העבודה הבאה; או הובלה כתנאי לחציבה כשהחצר מלאה.",
+      "retest_he": "טבלת מקרים: יש מצב שבו הובלה עדיפה בבירור על חציבה.", "needs_live": false },
+    { "title_he": "המסך פותר את ההחלטה במקום הילד", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:147" }, { "type": "code", "ref": "src/game/nihul154/index.js:170-177" } ],
+      "child_impact_he": "הכפתור 'יש מקום ל־N: צוות של N' ושורת 'העבודות הקרובות ✓/✗' נותנים את התשובה. נשאר רק ללחוץ. אין תכנון, אין סיכון, אין טעות אפשרית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפוך את המימון להימור תכנון: מחיר משתנה לפי עומס, תקלה במשמרת שתלויה בכוכבים של העבודה הבאה, או בחירה בין 2 עבודות קרובות. להשאיר הצגה, להוריד את ההמלצה.",
+      "retest_he": "שני ילדים בוחרים שונה ומקבלים תוצאה שונה שנראית בעולם.", "needs_live": true },
+    { "title_he": "שחקן חדש לא יכול לעשות כלום במסך (0 דינרים)", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/12-play-mid.jpg" }, { "type": "code", "ref": "src/game/nihul154/index.js:152" } ],
+      "child_impact_he": "הילד פותח את המסך ורואה 'בכיס: 0' וכפתור 'חסרים 3 דינרים'. 1 דינר = 1,000 נקודות, כלומר עבודות רבות עד המשמרת הראשונה. הוא סוגר ולא חוזר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "משמרת ראשונה חינם בפתיחת הגל (הדרכה), ומחיר ראשון שמגיעים אליו אחרי 1–2 עבודות.",
+      "retest_he": "פרופיל חדש בשלב 3: הילד מממן משמרת אחת ורואה את הפועלים בעולם תוך 2 דקות.", "needs_live": false },
+    { "title_he": "הפועלים במסך הם אימוג'י עם קסדת בנייה מודרנית", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/12-play-mid.jpg" }, { "type": "code", "ref": "src/game/nihul154/index.js:151" } ],
+      "child_impact_he": "בבית המקדש השני מופיעים שלושה פועלים צהובים עם קסדות של אתר בנייה של היום. זה שובר את העולם ונראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/base141/ui.js (מסכי בסיס בנויים מאימוג'י)",
+      "fix_he": "דיוקנאות קטנים של הדמויות מהסט (צילום מסך של ה-actors) או צלליות פועלים עם מכוש וחגורה בצבע הצוות.",
+      "retest_he": "צילום המסך: אין 👷 ואין קסדות; הפועלים תואמים לדמויות בעולם.", "needs_live": false },
+    { "title_he": "מסך DOM שטוח מסתיר את כל העולם; הפועלים בעולם לא נראים מכאן", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/12-play-mid.jpg" }, { "type": "code", "ref": "src/game/nihul154/index.js:96-112" } ],
+      "child_impact_he": "הילד משלם ורואה רק מספרים מתחלפים על רקע כחול. התגמול (פועלים שחוצבים בהר) קורה במקום אחר ובזמן אחר, והוא צריך לנחש שזה קרה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js (U.screen)",
+      "fix_he": "אחרי מימון: לסגור את המסך ולעוף במצלמה למחצבה לשנייה-שתיים לראות את הפועלים מתחילים להכות, ואז לחזור לכהן.",
+      "retest_he": "רצף פריימים אחרי 'ממן משמרת': הפועלים בעולם בפריים תוך 2 שניות.", "needs_live": true },
+    { "title_he": "הובלה: הטקסט אומר מזחלת, הפועלים נושאים אבנים ביד", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:108" }, { "type": "code", "ref": "src/game/nihul154/model.js:42" } ],
+      "child_impact_he": "הכדור אומר 'מושכים מזחלת', ובעולם אין מזחלת.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/h109/kit.js:99 (role pull קיים)",
+      "fix_he": "להשתמש ב-role 'pull' עם מזחלת ואבן, או לשנות את הטקסט.",
+      "retest_he": "צילום עם משמרת הובלה: מזחלת בעולם.", "needs_live": false },
+    { "title_he": "שני צלילי tap על כל הקשה", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.sounds: tap+tap ב-tGame 44993 וב-48167" }, { "type": "code", "ref": "src/game/base141/ui.js:41" } ],
+      "child_impact_he": "כל לחיצה נשמעת כפולה ומעט חזקה מדי.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "להשמיט את K.snd('tap') במסכי ההרחבה, או לסמן כפתור שכבר משמיע.",
+      "retest_he": "יומן הצלילים: tap אחד להקשה.", "needs_live": false },
+    { "title_he": "אין תוצאה מתמשכת וחוזרת: אותו מסך ואותה החלטה בכל ביקור", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/model.js:148-154" }, { "type": "code", "ref": "src/game/nihul154/index.js:127-152" } ],
+      "child_impact_he": "אחרי פעם-פעמיים הילד מבין שזה כפתור 'קנה אבנים'. אין צוות שגדל, אין פועל שמשתפר, אין משהו שנשאר בהר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "צוות קבוע שצובר ותק (סימן, חגורה, פועל מומחה) ומשאיר עקבות בהר (ערמת אבנים בחצר, חצר מחצבה שהולכת ומעמיקה).",
+      "retest_he": "ביקור רביעי: משהו במסך ובעולם שונה מהביקור הראשון.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הצוות בעולם בנוי טוב בקוד: מכוש וקורנס על הקצב עם אבק, משמרת בלי שעון שמחכה לילד, ושום דבר לא הולך לאיבוד (חצר המחצבה).",
+    "worst": "אין כאן החלטה: חציבה תמיד עדיפה, המסך ממליץ על התשובה, ושחקן חדש עם 0 דינרים לא יכול לעשות כלום.",
+    "prototype": "מסך DOM כחול עם אימוג'י 👷 בקסדות מודרניות, בלי שום חיבור חזותי למחצבה ולפועלים שהכסף קנה.",
+    "needs_live": ["האם ילד מבין את שרשרת חציבה›חצר›הובלה›מחסן", "כמה עבודות לוקח לצבור 3 דינרים בפועל", "האם הפועלים בעולם נראים ומורגשים אחרי מימון", "האם ילד ירצה לחזור למסך"]
+  },
+  "sources_flags": [
+    { "claim_he": "אירוע 'סדק באבן' מצטט מידות ג,ד על אבן פגומה למזבח כהמחשה לאבני בניין; כדאי לוודא שהציטוט לא מוצג כמקור לאבני הבניין", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול שמתפקד, אבל המכניקה היא כפתור קנייה: חציבה תמיד עדיפה על הובלה, המסך מציע את התשובה, ושחקן חדש עם 0 דינרים לא יכול לפעול. המראה הוא DOM כחול עם אימוג'י קסדות מודרניות, והתגמול (פועלים בהר) לא נראה מהמסך. לא מאושר."
+}

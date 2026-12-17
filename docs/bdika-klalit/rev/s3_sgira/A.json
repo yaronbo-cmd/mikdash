@@ -1,0 +1,292 @@
+{
+  "row": "s3:sgira",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא כפתורי צד)", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:610-653 (כפתור עגול בפינה הימנית התחתונה, וחצי מסך שמאלי/ימני במקום החפץ) | still:phone/02-ready.jpg (כפתור 'מוט הכיוון') | still:phone/04-drag-right-half.jpg (כפתור 'פין')" },
+        { "test_he": "יעדי מגע של העבודה 48px ומעלה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:610-611 (רדיוס 46, אזור לחיצה 56) | still:phone/02-ready.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:658,681 (גרירה יחסית 1:2.5 ופיגור 150ms, מכוון); בטלפון הקורה עצמה מחוץ לפריים, רק המוט זז: still:phone/04-drag-right-half.jpg; דורש בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "still:phone/02-ready.jpg (שלב מוט הכיוון) → still:phone/03-pinch-zoom-out.jpg (אחרי צביטה: כבר שלב הכיוון, כפתור 'פין') | measure:profiles.phone.controls.probes[0].change.zoomOut=false | code:src/game/h145/act-gvul.js:648" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1].stuck.pointersStillDown=0 | measure:edge.cases[2].stuck.pointersStillDown=0 | code:src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:610 (כפתור ב-W-92,H-92; עיניים ב-H-64) | still:phone/02-ready.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:162 ('שמאל: הזיזו את הקורה עד שהבד האדום נעלם מאחורי המוט · ימין: הפין', 13 מילים) | code:act-gvul.js:194 | code:act-gvul.js:480 | still:phone/04-drag-right-half.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:712-717 (A.hand רק בשלב הדחיפה; אין יד בשלבי מוט, כיוון, מסגרת, שכבה, חיפוש הקורה) | still:phone/02-ready.jpg (אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:155-163 (אין הדגמה של הכיוון בעין; הדגמת הדחיפה רק ברמה ב, :204) | measure:edge.workPoint.src='screen centre (no hint, no act point)'" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg ו-04: הבד האדום (המטרה) נראה כפס של פיקסל בתוך התורן השחור | code:src/game/h145/act-gvul.js:79 + world3.js:126-127 (רוחב הבד 8dp קטן מקוטר התורן, הבד בתוך הגליל) | measure:profiles.phone.stills[1].cam.fov=5.87 (הקורה מחוץ לפריים בטלפון)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:164-173 (כיוון שגוי ננעל, רק מילה '+10 · השבר נשאר' ל-1.4 שניות, והמצלמה עוברת) | code:act-gvul.js:208 (רווח בשכבה: ההודעה מלמדת לדחוף בכוח) | code:act-gvul.js:111 (שכבה מקושתת = הזזה של 0.02 בלבד) | measure:edge.miss.found=false" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:190 (מסגרת: חוזרים מיד, עובר) מול :164-173 (קורה שכוונה לא טוב ננעלת, ומתקנים רק בסוף בחיפוש בעיניים :476-518)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 ('no timer'), :90 (נזק קל = מילה בלי הורדת נקודות) | code:src/game/h145/act-gvul.js:201-202" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:512-518 (הסגירה חוזרת לחיפוש עד שהמדרגה קטנה משתי אצבעות; אין יציאה, אין רמז מתגבר) | code:act-gvul.js:645 (הקשה ליד קורה לא נכונה: רק צליל רך) | guess: ילד שלא מצליח לכוון יסתובב בלולאה; דורש בדיקה חיה" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg | code:src/game/h139/act3d.js:121 (direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות HUD 10.5px, 'המטרה' 11px) | code:src/game/h139/act3d.js:177 (שורת ההוראה מתכווצת עד 11px כשהיא ארוכה)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על פס כהה, תוויות כפתור עם קו מתאר)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h145/world3.js:44 (בד אדום #E0141C) על תורן כהה; כל רמז הכיוון הוא אדום מול שחור | still:phone/04-drag-right-half.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:698 (גשם בקווים נעים והחשכה קבועה, לא הבהוב); דורש אישור חי" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:480 ('מצאו איפה העמודים מפסיקים להתלכד'), :167 ('השבר נשאר'), :194 ('המגרעת העליונה'): מכבד, אבל לא מובן לבן 8-9" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:158,162,180,194,480 (מוט הכיוון, פין, שקעים, מגרעת, שכבת הסריג, אצבעות כיחידת מידה) | still:phone/16-exploit-after.jpg ('הביאו את המסגרת מעל השקעים' ואין שקעים נראים)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h145/act-gvul.js (אין קישור; 'סופה' מתונה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הבד האדום, המטרה של כל הכיוון, כמעט בלתי נראה: הוא צר מהתורן ונבלע בתוכו",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg, phone/04-drag-right-half.jpg (פס אדום של כפיקסל אחד בתוך התורן השחור), pc/05-left-drag-right-side.jpg (אותו דבר במחשב)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:79 (clothFor: רוחב = 8dp בלבד) + src/game/h145/world3.js:126-127 (התורן גליל ברדיוס 0.07-0.09, הבד במרכזו) + act-gvul.js:74-75" },
+        { "type": "code", "ref": "docs/specs/shlav-03-he.md:372-373 (חובה: הבד נראה ברוחב 8dp, ההפרדה לעין ברורה)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'הזיזו עד שהבד האדום נעלם', אבל הילד לא רואה בד. הוא לא יודע מה לכוון ולמה, ונועל בניחוש.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h145/act-gvul.js:79",
+      "fix_he": "לשים את הבד מחוץ לתורן (דגל שבולט לצד אחד או לוח רחב מהתורן), רוחב גלוי 8dp לפחות כמו באיפיון, וניגודיות חזקה. חוזר בכל פעולות הכיוון של שלב 3 (קטע, פינה, סגירה, ממונה).",
+      "retest_he": "צילום טלפון 800×360 וגם 640×360 בשלב הכיוון: הבד נראה בבירור לצד התורן, ונעלם רק כשמוט הכיוון מכסה אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון מבצעת צעד במשחק (נועצת את מוט הכיוון) ולא מרחיקה מצלמה",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (שלב מוט הכיוון) → phone/03-pinch-zoom-out.jpg (אחרי הצביטה: שלב הכיוון עם כפתור 'פין')" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[0].change.zoomOut=false, lookAround=false" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:648 (כל נגיעה בחצי הימני בשלב 'pole' = נעיצה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-157 (קנבס שכבה על כל המסך תופס את האצבעות; הבמאי מדלג על .h109-ui)" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות את העולם בשתי אצבעות מתקדם בטעות צעד, ולא מבין מה קרה. גם אין לו דרך לראות את הטבעת מלמעלה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "בקנבס של act3d: שתי אצבעות לא נתבעות כצעד, ומועברות לבמאי לצביטה ולמבט. צעדי 'נגיעה בכל מקום בחצי' מתחילים רק באצבע אחת שהורמה בלי אצבע שנייה.",
+      "retest_he": "צביטה בכל שלב: השלב לא משתנה, המצלמה יוצאת, 'חזרה לעבודה' מחזירה לאותו שלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון המצלמה צרה פי 2.5 מהמחשב: הקורה שמזיזים לא נראית בכלל",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.stills[1].cam.fov=5.87 מול profiles.pc.stills[1].cam.fov=14.68" },
+        { "type": "still", "ref": "phone/02-ready.jpg (רק תורנים ועמודים) מול pc/02-ready.jpg (הקורה, הקו הזהוב והמוט נראים)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:59,135 (זווית הראייה = גובה המסך × DP_RAD)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'הזיזו את הקורה', והילד בטלפון לא רואה שום קורה. רק מוט שחור זז. אין לו קשר בין מה שהוא עושה למה שהוא בונה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בטלפון להראות בתחתית את הקורה עצמה (חלון קטן או הטיה), או לשנות את ההוראה ל'הזיזו את המוט'. לשמור את אותו מבנה תמונה בשני המכשירים.",
+      "retest_he": "צילום טלפון בשלב הכיוון: הקורה נראית וזזה יחד עם הגרירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עבודה דרך כפתור בפינה וחצאי מסך, לא נגיעה בחפץ (כלל 20)",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:610-653, 712-717 (כפתורים 'מוט הכיוון', 'פין', 'מושיבים', 'דוחפים', 'מושכים חזרה'; גרירה בכל מקום בחצי השמאלי)" },
+        { "type": "still", "ref": "phone/02-ready.jpg, phone/16-exploit-after.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על עיגול בפינה במקום לגעת בקורה או במסגרת. זה מרגיש כמו שלט ולא כמו בנייה בידיים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:69-71",
+      "fix_he": "המסגרת והשכבה: גוררים ונוגעים בחפץ עצמו. הפין: הקשה על ראש הקורה. כפתור פינה רק כגיבוי.",
+      "retest_he": "צילום כל שלב: אין כפתור צד, והיד־רמז מצביעה על החפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז בשלבים העיקריים, וההוראות ארוכות פי שניים עד שלושה מהכלל",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:158,162,180,194,480 (הוראות של 8 עד 16 מילים, שתי מחוות בשורה אחת)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:712-717 (A.hand רק בדחיפה)" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא שורה של 13 מילים עם 'שמאל' ו'ימין'. הוא לא יודע שצריך לגרור לאט בצד שמאל ולהקיש בצד ימין.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד אחת שמדגימה גרירה קצרה בצד שמאל ונעלמת אחרי הגרירה הראשונה; שורה של עד 5 מילים לכל צעד ('גררו עד שהאדום נעלם').",
+      "retest_he": "צילום ראשון של כל צעד: יד מופיעה; אחרי פעולה נכונה היא נעלמת; ספירת מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסגירה יכולה להפוך ללולאה בלי מוצא: מחפשים קורה עקומה במבט נמוך עד שמצליחים",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:476-518 (closeMeet/closeMeetAgain חוזרים לחיפוש כל עוד המדרגה 2 אצבעות ומעלה)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:643-645 (הקשה שלא קרובה לקורה: רק צליל רך, בלי הסבר)" },
+        { "type": "guess", "ref": "לא צולם: הרובוט לא הגיע לסגירה (meta play.why='no player for sgira')" }
+      ],
+      "child_impact_he": "ילד שלא רואה 'איפה העמודים מפסיקים להתלכד' מקיש שוב ושוב, שומע צליל רך, ולא מתקדם. אין רמז שמתחזק ואין דרך לצאת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "אחרי שתי הקשות שגויות להאיר את הקורה העקומה; אחרי ניסיון שלישי רב האומנים מתקן אותה (עם ניקוד נמוך) והטבעת נסגרת.",
+      "retest_he": "בדיקה חיה: לכוון בכוונה את כל הקורות רע, ואז להקיש במקומות שגויים: תוך 3 ניסיונות יש עזרה והמשחקון נגמר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כיוון שגוי ננעל מיד והמשחק ממשיך: אין ניסיון חוזר, ואפשר לקבל נקודות בלי לכוון",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:164-173 (נעילה בכל מצב, '+10 · השבר נשאר', אחרי 0.9 שניות עוברים למסגרת)" },
+        { "type": "measure", "ref": "exploit.attempts[0].delta.score=10 (30 הקשות אקראיות)" },
+        { "type": "still", "ref": "phone/16-exploit-after.jpg (אחרי הקשות אקראיות: ניקוד 10 והמשחק כבר בשלב המסגרת)" }
+      ],
+      "child_impact_he": "ילד שלחץ 'פין' מוקדם מדי מקבל מילה קצרה ונזרק לשלב הבא. הוא לא יודע מה זה 'השבר', לא רואה אותו, ולא יכול לנסות שוב.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כשהבד נראה כולו: להראות את הסטייה בעולם (קו זהוב מול הקורה העקומה) ולתת 'עוד פעם' לפני הנעילה, או לפחות להשאיר את המבט על הקו 2 שניות.",
+      "retest_he": "לנעול בכוונה בסטייה גדולה: רואים בעולם את השבר ואפשר לכוון שוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשכבת הסריג, הודעת הטעות מלמדת לדחוף בכוח, והנזק כמעט לא נראה",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:208 ('יש רווח ליד המגרעת · החזיקו כדי לדחוף בכוח')" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:111 (שכבה מקושתת = הזזה של 0.02 בלבד), :201-202" }
+      ],
+      "child_impact_he": "ההודעה נשמעת כמו עצה, הילד מחזיק ודוחף, מקבל 'מקושתת', ולא מבין שעשה טעות או איך היה צריך לתקן.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "ההודעה תגיד לאן לתקן ('הורידו את הקצה אל החריץ') עם חץ על הקצה; קשת נראית בעולם (השכבה בולטת ונוטה).",
+      "retest_he": "רצף פריימים אחרי לחיצה עם רווח: חץ על הקצה, ואחרי דחיפה בכוח השכבה נראית עקומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות HUD קטנות מ-12px בטלפון, ושורת ההוראה מתכווצת עד 11px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: 'צוותים','מלכים','ספר מידות','היום','הפרויקט' 10.5px; 'המטרה' 11px" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (px = max(11, ...) לשורה ארוכה)" }
+      ],
+      "child_impact_he": "בטלפון קטן הילד לא קורא את שמות הכפתורים ואת ההוראה הארוכה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "מינימום 12px לתוויות ו-16px להוראה; לקצר את ההוראה במקום לכווץ אותה.",
+      "retest_he": "מדידת DOM ב-800×360 וב-640×360: אין טקסט מתחת ל-12px, הוראה 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמז הכיוון כולו בצבע בלבד: אדום מול תורן כהה",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/world3.js:44 (בד #E0141C), act-gvul.js:65 (מוט כהה)" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" }
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים אדום־ירוק רואה את הבד כמעט שחור על תורן שחור, ולא יכול לשחק בכלל.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h145/world3.js:44",
+      "fix_he": "דגל עם צורה או פסים לבנים, או שפה בהירה, כך שרואים אותו גם בלי צבע.",
+      "retest_he": "צילום בסינון גווני אפור: הבד נבדל מהתורן ומהמוט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרבה מונחים שלא מוסברים בתמונה",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:158 (מוט הכיוון), :162 (פין), :180 (שקעים), :194 (שכבת הסריג, מגרעת), :480 (אצבעות, להתלכד), :167 (השבר)" },
+        { "type": "still", "ref": "phone/16-exploit-after.jpg (ההוראה מדברת על שקעים, ואין שקע נראה בפריים)" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה פין, מגרעת או 'מדרגה של 3 אצבעות'. הוא מנחש.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "כל מונח מסומן בעולם ברגע שנאמר (הבהוב קצר על השקע, על המגרעת); להחליף 'אצבעות' במדד שרואים (רווח מסומן).",
+      "retest_he": "צילום ברגע של כל הוראה: הדבר שהיא מזכירה מסומן בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: מראה מלמעלה קצר, ואז נוחתים בזום של תורנים בלי לראות את הטבעת שסוגרים",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg (מבט על פינה ותווית 'סגירת הטבעת') → phone/02-ready.jpg (זום צר על תורנים ועמודים)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:551-555 (הטבעת כולה מוצגת רק בסוף)" }
+      ],
+      "child_impact_he": "הילד לא יודע מה זה 'הטבעת', איפה הפער, ולמה הוא מסתכל על מוטות. המטרה לא מובנת ב-5 שניות.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בפתיחה: מבט מלמעלה על כל הטבעת עם הפער מסומן בזהב, שורה 'סוגרים את הפער', ואז ירידה רציפה לעין.",
+      "retest_he": "רצף צילומים מהפתיחה: בשניות 0-5 רואים את הטבעת ואת הפער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמות הכפתורים על הקנבס ב-13px",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:146 (label px 13)" },
+        { "type": "still", "ref": "phone/02-ready.jpg ('מוט הכיוון')" }
+      ],
+      "child_impact_he": "קריא, אבל קטן לשם של הפעולה העיקרית.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:146",
+      "fix_he": "16px לתווית של כפתור פעולה.",
+      "retest_he": "צילום טלפון: התווית בגודל ההוראה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין טיימר ואין נקודות שליליות על נזק קל; כפתורי העבודה גדולים (92dp) ובטווח האגודל; שחרור או ביטול גרירה לא משאיר מצב תקוע.",
+    "worst": "המטרה עצמה, הבד האדום, כמעט לא נראית (נבלעת בתורן), ובטלפון גם הקורה מחוץ לפריים. ילד בן 9 לא יודע מה לכוון, ונועל בניחוש. צביטה מתקדמת צעד בטעות.",
+    "prototype": "שורות הוראה ארוכות עם 'שמאל/ימין' במקום יד שמדגימה; כפתורים בפינה במקום נגיעה בחפץ; מונחי נגרות בלי סימון בעולם.",
+    "needs_live": [
+      "האם ילד רואה ומבין מתי הבד נעלם, בטלפון אמיתי",
+      "תחושת הגרירה היחסית (1:2.5) עם פיגור 150ms",
+      "הסגירה עם כמה קורות עקומות: האם ילד מוצא אותן או נתקע",
+      "רגע הכישלון: אף צילום לא הראה טעות או סיום (הרובוט לא שיחק את המשחקון)",
+      "משך כל המשחקון (3 קורות × 7 צעדים, גל, מבחן רוח) והאם ילד נשאר",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מבחינת ילד בן 9-10 בטלפון, המשחקון לא מובן: הבד האדום שצריך להסתיר כמעט לא נראה (צר מהתורן), הקורה מחוץ לפריים בטלפון, ואין יד שמדגימה. צביטה מבצעת צעד במקום להרחיק מצלמה, והסגירה עלולה להפוך ללולאה בלי עזרה. לא מאושר."
+}

@@ -24,6 +24,7 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
   await pg.goto('file:///home/user/mikdash/dist/test.html' + (k0 ? '?k69=0' : '') + '#stage=' + STAGE);
   await pg.waitForFunction('window.__T && window.__T.booted', null, { timeout: 300000, polling: 500 });
   log('booted', STAGE, k0 ? 'k69=0' : 'k69 on');
+  for (let i = 0; i < 90; i++) { if (await H(() => !!(__T.game && __T.game.h109))) break; if (i % 5 === 4) log('waiting for the director', await H(() => [...document.querySelectorAll('button')].filter((e) => e.offsetParent).map((e) => e.innerText.trim().slice(0, 14)).slice(0, 8).join(' | '))); await wait(2000); }
   await H(() => { window.__D0 = __T.game.h109; return 1; });
   const probe = () => H((stage) => {
     const K = __K69, rows = Object.entries(K.KELIM).filter(([, it]) => it.stage === +stage);
@@ -96,7 +97,7 @@ const rec = (o) => fs.appendFileSync(JL, JSON.stringify(o) + '\n');
   for (let n = 0; n < +MAXM; n++) { const r = await playOne(n + 1); if (r !== 'ok') { end = r; break; } }
   log('STAGE', end, 'missions', results.length);
   // the end film and its cards: wait until the director is off (or replaced)
-  for (let i = 0; i < 300; i++) { const s = await st(); if (!s.same || s.ph === 'off') break; if (i % 4 === 3) { try { await pg.mouse.click(640, 300); } catch (e) { /* (a tap skips the end title) */ } } await wait(2000); }
+  for (let i = 0; i < (process.env.ENDWAIT | 0 || 300); i++) { const s = await st(); if (!s.same || s.ph === 'off') break; if (i % 4 === 3) { try { await pg.mouse.click(640, 300); } catch (e) { /* (a tap skips the end title) */ } } await wait(2000); }
   await wait(3000);
   let fin = await H(() => { const D = window.__D0, s = D.state(); return { ph: s.phase, started: s.started, i: s.i, n: s.n, prog: s.progress }; });
   log('FINAL', JSON.stringify(fin));

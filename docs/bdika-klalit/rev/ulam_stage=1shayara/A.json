@@ -1,0 +1,214 @@
+{
+  "row": "ulam:stage=1shayara",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלי ידיות וכפתורי צד)", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:220 (ג'ויסטיק צף ב-55% השמאליים, לא נגיעה בשיירה) + view.js:41 (כפתור 'רוח' בפינה מימין, משלב 6)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls ➜ box 44×44; משבצות השלבים 57px עם מרווח 7.4px; profiles.phone640.hud.smallTargets משבצות 47×47 (מסך האולם). במשחק עצמו: השהיה 48 (view.js:150), רוח 88 (view.js:23)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:227-233 (הבסיס נגרר אחרי האצבע, הכיוון מבסיס לאצבע); still:phone/05-play-early.jpg (טבעת הג'ויסטיק מתחת לאגודל)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:220 (אצבע שנייה מתעלמים כשיש ג'ויסטיק); touch-action:none view.js:35" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:234-238 (pointerup ו-pointercancel מנקים; השיירה ממשיכה ישר לפי התכנון)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:220-223 (ג'ויסטיק בכל החצי השמאלי, מתחת ללוח היעד), רוח בפינה הימנית התחתונה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (השיירה שלך והתג '2' שלה מתחת ללבבות וללוח היעד); לוח היעד + לבבות תופסים כ-95 מתוך 360 פיקסלים במרכז העליון (view.js:23, :404)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:485-496 + levels.js:93-94 (כרטיס פתיחה: שם השלב ועוד שורה של כ-14 מילים: 'לגדול לרמה 6 ולצרף את השיירה הגדולה (5) · מושלם: ציד משולש · בלי לאבד לב', 2.6 שניות בלבד, מתכווץ עד 10.5px)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:454-458 (טבעת מקווקוות עם כפתור שזז ו'גררו כאן כדי לנווט', נעלמת אחרי התנועה הראשונה); view.js:374-381 (חץ 'אתה' 3 שניות)" },
+        { "test_he": "ההדגמה זהה למכניקה (גם החוק המרכזי)", "result": "fail", "evidence": "code:src/game/ulam/shayara/levels.js:75 (הכרטיס הראשון רק משלב 5); בשלב 1 אין שום הדגמה ש'מספר קטן ממך = מצרפים, גדול = לב נסדק'. still:phone/05-play-early.jpg: כל השיירות בתג אדום '2' מול '1' שלך ואין הסבר" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (לוח היעד 'הרמה שלך: 1 ← השיירה הגדולה: 5' ופס XP: מופשט; שום דבר לא אומר 'אספו צרורות'); טבעת ירוקה לטרף רק כשיש שיירה קטנה ממך (view.js:343)" },
+        { "test_he": "מונח לא מוכר מומחש", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('ציד משולש' ליד הלבבות בשלב 1 בלי הסבר); still:phone/02-ready.jpg (מסך האולם: 'מושלם! … ציד משולש')" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:180 (רעידה, אבק, עיגול במקום הפגיעה 700ms, צליל סדק, רטט 80) + :484 (הבזק אדום 260ms) + :405 (לב מתכווץ) + :374 ('אתה' חוזר 3 שניות)" },
+        { "test_he": "ברור לאן לתקן ולמה זה קרה", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:180 (אין מילה בפגיעה: לא 'גדולה ממך'); ובכישלון רק 'הלבבות נגמרו / נסו שוב: זה בחינם' (view.js:511-512)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:197,218,250 (2.4 שניות, הקשה מקצרת) + chain.js:100 ('שוב!' צהוב וגדול); בהשהיה 'התחל מחדש' view.js:255" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/ulam/shayara/model.js:3 ('No timer')" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/shayara/model.js:403 (score = 1000×לבבות + XP, אין הפחתה)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "guess: לא נבדק בחי; רגע הכישלון לא צולם (measure:profiles.phone.eventLog.sounds אין 'crack', רק 'thud'; still:phone/08-miss.jpg עדיין 3 לבבות)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/05-play-early.jpg (עברית מימין לשמאל, החץ בלוח היעד נכון)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText 'עוד 200 לכסף' 10.2px; code:src/game/ulam/shayara/view.js:495 (שורת היעד בפתיחה יכולה לרדת ל-10.5px)" },
+        { "test_he": "מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText 'לצרף את השיירה הגדולה' ו'בלי לאבד יותר מלב אחד' 12px; code:view.js:410-412 (יעד המושלם ליד הלבבות 14px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט HUD עם קו מתאר כהה על חול)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:368 (מספר על כל תג), :304 (מסגרת זהב לשיירה שלך)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:484 (הבזק אדום אחד 260ms), :521 (הבזק מושלם 900ms), prefers-reduced-motion נתמך :64" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:512 ('נסו שוב: זה בחינם'), :171; still:phone/05-play-early.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('ציד משולש' בשלב 1); code:levels.js:94 ('לצרף', 'השיירה הגדולה', 'רמה 6'); צבעי התגים לא מוסברים עד שלב 5 (levels.js:75). הכרטיסים משלב 5 כוללים ציור (view.js:276)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:511-512 (בלי מוות, 'הלבבות נגמרו'); chain.js:115 ('ניסיון נוסף תמיד בחינם')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החוק המרכזי (מספר קטן ממך = מצרפים, גדול = לב נסדק) לא מודגם בשלב 1",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:75 (הכרטיס הראשון 'P' רק משלב 5)" },
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:454-458 (הרמז היחיד: 'גררו כאן כדי לנווט')" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (כל השיירות עם תג אדום 2, שלך כחול 1, בלי הסבר)" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה שיירות עם מספרים אדומים ולא יודע שאסור לגעת בהן ושצריך קודם לאסוף צרורות. הוא נוסע לתוך שיירה, מאבד לב ולא מבין למה. רק מי שמכיר את Snake Clash מבין.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בשלב 1 הדגמה קצרה בעולם: יד שמראה צרור (+1), המספר שלך עולה, תג של שיירה הופך מאדום לירוק, והיד מובילה אליה. שורה אחת: 'ירוק = אפשר לצרף'.",
+      "retest_he": "ילד חדש בשלב 1: מצליח לצרף שיירה ראשונה בלי לאבד לב עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס הפתיחה ארוך מדי וקצר מדי: כ-14 מילים ל-2.6 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:485-496" },
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:93-94" }
+      ],
+      "child_impact_he": "הכרטיס נעלם לפני שילד בן 9 מספיק לקרוא אותו. מה שנשאר זה 'לגדול לרמה 6' ו'ציד משולש', בלי להבין.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה אחת עד 5 מילים ('אספו, גדלו, צרפו את הגדולה'). את יעד המושלם להשאיר בצד בלוח הקבוע. אם יש טקסט, להשאיר אותו עד הנגיעה הראשונה.",
+      "retest_he": "צילום הפתיחה בטלפון: שורה אחת של 5 מילים לכל היותר, בגופן 16px ומעלה, ונשארת עד הנגיעה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'ציד משולש' ו'נקודות' כדרישת מושלם בשלב 1, בלי הסבר",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg ('ציד משולש' ליד הלבבות)" },
+        { "type": "still", "ref": "phone/02-ready.jpg (מסך האולם: 'מושלם! בלי לאבד לב / ציד משולש')" },
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:43 (שלב 1 pch:3)" }
+      ],
+      "child_impact_he": "הילד לא יודע מה זה 'ציד', ולמה 'משולש'. המילה מופיעה רק כבאנר אחרי שזה כבר קרה (view.js:178), ולא לפני.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בשלב 1 לא לדרוש ציד משולש. כשהדרישה מופיעה לראשונה: כרטיס 'חדש!' עם ציור של שלוש שיירות שמצטרפות ברצף.",
+      "retest_he": "שלב 1: אין מונח שלא הוצג קודם בציור. השלב שבו הציד מופיע: יש כרטיס עם ציור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפגיעה אין מילה שמסבירה למה: הילד לא לומד מהטעות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:180 (רעידה, סדק, אבק, הבזק, בלי טקסט)" },
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:511-512 ('הלבבות נגמרו / נסו שוב: זה בחינם')" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.sounds: אין 'crack'. הטעות המכוונת של הרובוט לא גרמה לפגיעה, ורגע הכישלון לא צולם (phone/08-miss.jpg עדיין 3 לבבות)" }
+      ],
+      "child_impact_he": "המשוב החושי חזק, אבל ילד שעוד לא הבין את חוק המספרים לא יודע מה עשה לא בסדר. גם מסך הכישלון לא אומר מה לשנות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בפגיעה הראשונה: מילה קצרה ליד המקום, כמו '5 גדולה ממך!', והתג של הפוגעת מהבהב. במסך הכישלון: טיפ אחד לפי מה שקרה ('אספו צרורות לפני ששיירה אדומה מתקרבת').",
+      "retest_he": "צילום רצף סביב פגיעה בטלפון: רואים במקום הפגיעה מילה שמסבירה, והלב יורד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מסך השלבים באולם: טקסט היעדים 12px ושורה של 10.2px בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'לצרף את השיירה הגדולה' 12px, 'בלי לאבד יותר מלב אחד' 12px, 'עוד 200 לכסף' 10.2px" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "היעד של 'רגיל' ו'טוב' כתוב באותיות קטנות מתחת לכותרת. ילד בטלפון קורא רק 'מושלם' ומפספס מה בכלל צריך לעשות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:506 (u-shead small 12px×k); מסך השלבים המשותף לכל משחקי האולם",
+      "fix_he": "במסך השלבים: יעדים ב-16px לפחות בטלפון, ושורת 'עוד 200 לכסף' ב-12px לפחות.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: אין smallEssentialText, ואין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ג'ויסטיק צף וכפתור 'רוח' בצד, נגד הכלל 'נוגעים בעולם עצמו'",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:9-11, :220-224 (ג'ויסטיק ב-55% השמאליים)" },
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:41, :239 (כפתור 'רוח' 88px בפינה הימנית התחתונה)" }
+      ],
+      "child_impact_he": "זו שליטה מוכרת ממשחקי נחש, והיא עובדת. אבל זה בדיוק 'ידית בצד המסך', ואגודל שמאל מסתיר חלק מהמדבר. האיפיון אישר ג'ויסטיק, והכלל ⭐20 אומר 'אין ידיות'. בעל המשחק צריך להכריע.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להחליט במפורש אם משחקי האולם פטורים מכלל 20. אם לא: היגוי בגרירה מכל מקום (הראש הולך לכיוון האצבע), ו'רוח' בהקשה כפולה כמו בהגדרת 'אגודל אחד' באיפיון §4.2.",
+      "retest_he": "בדיקה חיה בטלפון: משחק שלם בלי לגעת בכפתור צד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לוח היעד והלבבות מכסים את השיירה שלך כשהיא למעלה",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-mid.jpg (התג '2' של השיירה שלך מתחת ללבבות)" },
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:543 (ה-HUD מצויר מעל העולם), :70-73 (המצלמה לא נותנת שוליים ל-HUD)" }
+      ],
+      "child_impact_he": "כשהשיירה עולה למעלה, הראש והמספר שלה נעלמים מתחת ללוח, בדיוק כשצריך לראות מי בסביבה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את מרכז המצלמה מטה בגובה ה-HUD, או להשקיף את הלוח כשהראש מתחתיו.",
+      "retest_he": "צילום כשהשיירה בחלק העליון: הראש והתג שלה גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך השלבים: כפתור חזרה 44px, מרווח 7.4px בין המשבצות, ו-47px ב-640",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: '➜' 44×44; משבצות 57×57 עם מרווח 7.4px" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallTargets: משבצות השלבים 47×47, 'תפריט' 44×44" }
+      ],
+      "child_impact_he": "אצבע של ילד יכולה ללחוץ על שלב שכן. ב-640 הכפתורים קטנים מהמינימום.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:453 (u-back 48px×k)",
+      "fix_he": "רצפה של 48px לכפתורים ו-8px מרווח, גם כש-k קטן מ-1.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: smallTargets ו-tightGaps ריקים במסך השלבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פנייה לא אחידה לילד: 'אתה' / 'לכו' / 'נסו' / 'גררו'",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:171 ('עכשיו אתה גדול'), :392 ('לכו לשיירה הגדולה'), :458 ('גררו כאן'), :512 ('איבדת לב', 'נסו שוב')" }
+      ],
+      "child_impact_he": "קטן, אבל מרגיש כמו טקסט שנכתב בכמה ידיים. ילדה שקוראת 'אתה' לא מרגישה שמדברים אליה.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "לבחור פנייה אחת (רבים, 'אתם') בכל משחקי האולם.",
+      "retest_he": "חיפוש בקוד הטקסטים: פנייה אחידה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי כישלון: שני מסכים עד 'שוב'",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:197 (2.4 שניות 'הלבבות נגמרו'), :218 (הקשה מקצרת אחרי 700ms)" },
+        { "type": "code", "ref": "src/game/ulam/chain.js:100 (מסך סיכום עם 'שוב!')" }
+      ],
+      "child_impact_he": "אחרי הפסד הילד מחכה, מקיש, ורואה מסך חותמת ונקודות לפני שהוא יכול לנסות שוב. זה לא הרבה, אבל זה שובר את הקצב של 'עוד פעם אחת'.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/ulam/chain.js:100",
+      "fix_he": "בכישלון: כפתור 'שוב!' כבר על מסך 'הלבבות נגמרו', בתוך המשחק.",
+      "retest_he": "מהפגיעה האחרונה ועד שהשיירה זזה שוב: הקשה אחת ופחות מ-2 שניות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השליטה בטלפון פשוטה וסלחנית: ג'ויסטיק צף בכל החצי השמאלי, טבעת רמז עם 'גררו כאן', חץ 'אתה', וטבעות אדומה וירוקה סביב סכנה וטרף (view.js:341-343, phone/05).",
+    "worst": "בשלב 1 אף אחד לא מראה לילד את החוק המרכזי: ירוק מצרפים, אדום מסוכן. במקום זה מקבלים כרטיס של 14 מילים ל-2.6 שניות, ו'ציד משולש' שלא הוסבר.",
+    "prototype": "הפתיחה הטקסטואלית והפגיעה בלי מילה מסבירה מרגישות כמו גרסת מפתחים. המשחקיות עצמה מלוטשת.",
+    "needs_live": [
+      "האם ילד בן 9 בלי הסבר מבין שאסור לגעת בתג אדום ושצריך קודם לאסוף צרורות",
+      "רגע הפגיעה והכישלון במכשיר: לא צולם",
+      "נוחות האגודל בג'ויסטיק לאורך משחק שלם, והאם האגודל מסתיר שיירות",
+      "קריאות כרטיס הפתיחה ב-2.6 שניות",
+      "תחושת המהירות והקצב, ועוצמת הצלילים והרטט"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "השליטה במגע ומשוב הסכנה והטרף טובים, אבל בשלב 1 החוק המרכזי (מספר ירוק מצרפים, אדום מסוכן) לא מודגם, וכרטיס הפתיחה הוא חומת טקסט קצרה מדי לקריאה. בפגיעה אין מילה שמסבירה מה קרה, ובמסך השלבים יש טקסט חיוני קטן מדי. לא מאושר."
+}

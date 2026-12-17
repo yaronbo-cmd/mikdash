@@ -1,0 +1,235 @@
+{
+  "row": "b159:b164=chotamot1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כוח, קצב, תזמון) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:27 (גובה הגרירה = קצב המזיגה) ; code:src/game/h159/m-lishkot3.js:51-61 (ההרמה עוצרת ומדרגת)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הכלים שטוחים בגובה 40px, קו היעד כמעט לא נראה) ; code:src/game/h159/act-lishkot3.js:39 (הוראה ארוכה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:35,60-63 (סף 12%/35%, מנה = הציון הנמוך מבין שלושת הכלים)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:58-61 (הרמה אחת נועלת את הכלי; אין השלמה ואין ניסיון חוזר באותה מנה)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:33,45 (חוטא = אותה מנה שלוש פעמים ברצף)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות, אין קלט אמיתי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/kit159.js:51 (רק השהיה של 1800ms בסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[starPop,ui,perfect,good] + vibrate [12,30,18] ; still:pc/08-hit.jpg (+40 והבזק)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:35 (כלי 'טוב' ו'בסדר' מקבלים אותו thud כמו טעות; 'מדויק!' רק ברמת מנה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 ; code:src/game/h159/kit159.js:51" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/09-burst-hit-1.jpg עד pc/16-burst-hit-8.jpg (ההבזק על הקיר, לא על הכלים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:44-49,52-53 (כלים = מלבנים מעוגלים דו־ממדיים, הכד = אימוג'י 🫗, מטבעות = עיגולים) ; still:pc/08-hit.jpg" },
+        { "test_he": "סולת, שמן ויין, אבן ומתכת נבדלים בחומר", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:16,46 (רק צבע מילוי שטוח)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:26 (השולחן = קופסה אחת עם flatShading) ; code:src/game/h159/act-lishkot3.js:43 (החותם = אימוג'י בפאנל)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שלושה פסים אופקיים זהים, לא כלי מידה)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:26-27 (בעל הקרבן ממוקם ולא מונפש) ; code:src/game/h157/kit157.js:20 (ambientDmut בלבד) ; still:pc/17-play-mid.jpg (אין דמות בפריים, רק קיר)" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:38 (רק עוד חותמות; חוטא ברמה 3 = אותה מנה ×3)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:35 (סף הדיוק וקצב המזיגה קבועים); code:src/game/h159/act-lishkot3.js:48 (קו האור מוצג תמיד)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:38 (עלייה מתונה 2→3→5 מנות)" },
+        { "test_he": "הרמות נבדלות במראה", "result": "unknown", "evidence": "guess (צולמה רק רמה 1)" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:28-30 (אין צליל בתפיסת הכלי ואין צליל מזיגה רציף)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:35,38 (chime לכלי מדויק, starPop למנה)" },
+        { "test_he": "צליל למושלם נבדל", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds 'perfect' ב-tGame 37424" },
+        { "test_he": "צליל לטעות נבדל", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:35,38 (thud גם לכלי 'טוב'; גלישה מעבר לקו שקטה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:38 (fanfare ב-settled)" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess (שכבת הסאונד המשותפת; לא נבדק בפריט)" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h159/world159.js:23 (כדי הנסכים נשארים בעולם) ; code:src/game/h164/pack164.js:346" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:24 (אין שיא אישי; רק כוכבים)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:37-40 (ביקור חוזר רק מסובב את סדר החותמות ומחליף עודף/חוסר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל מה שהילד נוגע בו מצויר שטוח על המסך: כלי המידה, הכד, החותם והמטבעות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:44-49 (כלים = A.rr מלבנים, הכד = 🫗)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:52-53 (חותמות וכרטיסים ומטבעות = A.rr / A.disc)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה שלושה מסגרות צהובות ריקות מעל קיר אבן. אין כד שנוטה, אין שמן שזורם, אין כלי מידה. זה נראה כמו טופס, לא כמו לשכה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h159/kit159.js:13-22 (panel/bigBtn: שלד התחנות מצייר הכול על שכבת הקנבס)",
+      "fix_he": "לבנות בעולם שלושה כלי מידה תלת־ממדיים (עשרון, הין, לוג) על שולחן הלשכה, כד שנוטה לפי הגרירה, נוזל שעולה בתוך הכלי וקו אור שמוטל עליו. חותם ומטבעות כחפצים על השולחן.",
+      "retest_he": "צילום אמצע משחק במחשב ובטלפון: הכלים, הכד והנוזל הם גופים בעולם עם חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הכלים מתכווצים לפסים בגובה 40 פיקסלים, ומכניקת הדיוק נעלמת",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:62 (h = min(220, A.H - 320) → 40 ב-360)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "כל לוג הוא כ-7 פיקסלים, וחלון ה'מדויק' כ-3 פיקסלים. הילד לא רואה את הנוזל עולה ולא יכול לכוון. הצלחה הופכת למזל.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "גובה הכלי יחסי למסך (לפחות 45% מהגובה) או כלים בעולם; לבדוק גם ב-640×360.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: הכלי לפחות 150px גובה וקו היעד ברור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שולחן הערב בטלפון: המטבעות יושבים על החותמות, והודעת 'ערב' על שניהם",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:64 (חותמות ב-y=190, מטבעות ב-H/2+40=220)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:65 (רדיוס פגיעה 44: נגיעה בחותם יכולה להיתפס גם כמטבע)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה מה כתוב על החותמות. נגיעה ושחרור במקום עלולים לחבר חותם למטבע הלא נכון, והמושלם אובד בלי שהבין למה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "פריסה יחסית לגובה המסך (חותמות למעלה, מטבעות למטה עם מרווח), חיבור רק אחרי גרירה מינימלית, הודעת 'ערב' במקום אחר.",
+      "retest_he": "צילום שלב הערב ב-800×360: אין חפיפה; שחרור במקום לא יוצר זוג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה רדודה: החותם לא משנה כלום, השולחן הוא התאמת אותיות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:48 (קו היעד מצויר ישירות על הכלי)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:53 (על המטבע האות הראשונה של שם החותם)" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg (מטבעות ז, ג, ?)" }
+      ],
+      "child_impact_he": "הילד לא צריך לקרוא את החותם: ממלאים עד הקו. בערב מחברים ז ל'זכר'. ההחלטה האמיתית היחידה היא לאן הולך העודף, פעם אחת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לחותם תפקיד: ברמה 2 הקו מופיע רק לכלי אחד והשאר לפי החותם; בערב מטבעות לפי ערך ולא לפי אות; אפשר להשלים מזיגה בכמה הטיות.",
+      "retest_he": "לשחק רמה 2 בלי להסתכל על החותם: אי אפשר להגיע ל'מדויק'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמה אחת נועלת את הכלי: אי אפשר להשלים מזיגה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:58-61" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:35" }
+      ],
+      "child_impact_he": "ילד שעוצר מוקדם כדי להיות זהיר מקבל 'בסדר' סופי. זה מעניש זהירות, הפוך ממזיגה אמיתית שבה מוסיפים טיפה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לדרג רק כשהילד מאשר או כשהנוזל עבר את הקו; לאפשר כמה הטיות קצרות.",
+      "retest_he": "שתי הטיות קצרות שמגיעות לקו נותנות 'מדויק'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פידבק לכל כלי חלש ומבלבל: מסגרת צבעונית ו-thud זהה לטוב ולטעות; ההבזק על הקיר ולא על הכלי",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:35 (chime רק ל-40, thud לכל השאר)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:38 (אין handler לאירוע line; spill = טקסט בלבד)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:24 (נקודת האפקט = מרכז הלשכה)" },
+        { "type": "still", "ref": "pc/08-hit.jpg (ההבזק באמצע הקיר, הכלים ריקים)" }
+      ],
+      "child_impact_he": "אחרי כל כלי הילד לא יודע אם 'טוב' זה טוב או טעות. הגלישה מעבר לקו לא נראית (הנוזל נחתך) ולא נשמעת. ה'מדויק!' קופץ במקום שאין בו כלום.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80 (drain: X.hit ו-X.quick בנקודה A.at() של התחנה)",
+      "fix_he": "הבזק ו'מדויק!' על הכלי עצמו לכל כלי; צליל נפרד ל'טוב'; גלישה נראית (נוזל נשפך על השולחן) ונשמעת.",
+      "retest_he": "רצף פריימים סביב עצירת כלי: הבזק על הכלי תוך 100ms, שלושה צלילים שונים למדויק/טוב/גלישה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות לא מוסיפות מיומנות ולא מורידות עזרה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:35 (CH קבוע לכל הרמות)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:38 (רק עוד חותמות)" }
+      ],
+      "child_impact_he": "רמה 3 היא רמה 1 ארוכה יותר. אותו קו אור, אותו חלון דיוק. אין רגע של 'עכשיו זה קשה'.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: חלון דיוק צר יותר וקו אור רק לכלי אחד; רמה 3: הכד כבד (שיהוי) או זרימה משתנה, וחוטא כחישוב אמיתי של שלוש מנות בכלי אחד.",
+      "retest_he": "טבלת רמות: כל רמה משנה פרמטר מיומנות ומורידה עזרה; צילום של כל רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה מול קיר: בעל הקרבן והשולחן לא בפריים, הדמות לא עובדת",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2350 (cam מכוונת לגובה 17, ההערה: 'העין עמדה מחוץ לחומה')" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:26" }
+      ],
+      "child_impact_he": "הילד לא רואה את הלשכה, את בעל הקרבן או את הכלים בעולם. רק קיר אבן גדול ועליו מסגרות.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה מעל השולחן בלשכה, בעל הקרבן מגיש את החותם (אנימציה), הכוהן בשליש השמאלי.",
+      "retest_he": "צילום אמצע: השולחן, הכלים והדמות בפריים, בלי קיר במרכז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל מזיגה ואין צליל תפיסה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:27-30" }
+      ],
+      "child_impact_he": "כל רגע המזיגה, לב המשחקון, שקט. אין אוזן שעוזרת לכוון.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל זרימה רציף שעוצמתו לפי ההטיה וגובהו עולה עם המילוי.",
+      "retest_he": "יומן צלילים: צליל בתפיסה ולאורך המזיגה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שיא אישי ואין שיפור נראה בין ביקורים",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:24,37-40" }
+      ],
+      "child_impact_he": "ביקור חוזר מרגיש אותו דבר. כדי הנסכים בעולם הם סיבה טובה, אבל אין מה לשבור.",
+      "systemic": true, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור שיא דיוק לכל רמה ולהציג אותו בכניסה; להראות את כדי הנסכים מתמלאים לאורך ביקורים.",
+      "retest_he": "כניסה שנייה מציגה את התוצאה הקודמת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "יש משתנה אמיתי: גובה הגרירה קובע את קצב המזיגה וההרמה היא העצירה, והניקוד לפי מרחק מהקו (m-lishkot3.js:51-61). כדי הנסכים נשארים בעולם.",
+    "worst": "בטלפון הכלים הם פסים בגובה 40px ובערב המטבעות על החותמות: המכניקה לא משחקת (phone/05, phone/16).",
+    "prototype": "הכול שטוח על קנבס מעל קיר: מסגרות, אימוג'י כד, אימוג'י חותם, עיגולים עם אות. השולחן קופסה אחת, הדמות מחוץ לפריים.",
+    "needs_live": ["תחושת המזיגה בגרירה אמיתית (קצב 140px להטיה מלאה)", "האם ילד מבין 'קו האור' בלי הסבר", "זמן תגובה אמיתי לקלט", "עוצמת צלילים", "האם ילד ירצה שוב"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "חותם 'חוטא' ממומש כשלוש מנות זהות של כבש (עשרון, 3 לוג שמן, 3 לוג יין). במצורע יש מנחה של שלושה עשרונים ולוג שמן; כדאי לאמת את הנסכים והשמן לכל בהמה.",
+      "rule_or_source": "שקלים ה,ג (ארבעה חותמות: עגל, זכר, גדי, חוטא); רמב\"ם מעשה הקרבנות ב,ד; כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "יש כאן גרעין מכני טוב (מזיגה עד קו בקצב שבשליטת הילד), אבל כל החפצים מצוירים שטוח על המסך מעל קיר, ובטלפון הכלים והשולחן נשברים בפריסה. הרמות רק מאריכות, הפידבק לכל כלי לא מבחין בין טוב לטעות, ואין צליל מזיגה. לא מאושר."
+}

@@ -1,0 +1,234 @@
+{
+  "row": "b159:b164=chotamot1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:44-49 (הכלים הם מלבנים מצוירים על משטח קנבס, לא חפצים בעולם); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה, בלי חפיפה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:62-65 (בטלפון כלי בגובה 40px; בשלב הערב החותמות ב-y=190 והמטבעות ב-y=A.H/2+40=220 ברדיוס 44: אזורי מגע חופפים); still:phone/16-end-budget.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:27,49 (הכד הוא אימוג׳י 🫗 קבוע מעל הכלי; הגרירה רק קובעת קצב מזיגה, שום דבר לא זז עם האצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:29,35 (אצבע שנייה על כלי אחר מחליפה את S.v; הרמת האצבע הראשונה מדרגת את הכלי השני); code:src/game/h139/act3d.js:154 (משטח h109-ui חוסם צביטה לזום, shared.md §2)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel→up); code:src/game/h159/act-lishkot3.js:35 (ההרמה מסיימת את המזיגה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (הכלים במרכז התחתון, הגרירה למעלה עד 140px; נוחות אגודל דורשת בדיקה חיה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס עליון, פס 'עד כאן בנוי המשחק', שורת רמז ולוח החותם תופסים את 3/4 העליונים; הכלים נדחסו ל-40px)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:39 ('חותם זכר: געו בכלי וגררו למעלה. מלאו עד קו האור' = 10 מילים; בערב 11 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:20-60 (אין קריאה ל-A.hand); still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:20-60 (אין הדגמה כלל: לא של 'הרמה = עצירה' ולא של חיבור חותם למטבע)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:39,56-57,61 (בערב 'מה שנשאר בלי זוג — לאן?'; שני הכפתורים פועמים יחד; הכלל מותירות/חסרות מוצג רק אחרי טעות); still:phone/16-end-budget.jpg" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:45 (מסגרת צהובה זהה ל'טוב' ול'חלש'; מילוי חסר לא מקבל שום מילה); code:src/game/h139/act3d.js:151 (הודעת טעות היא טקסט שדוהה תוך 1.4 שניות)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:52,58-61 (הכלי מדורג בהרמה הראשונה וננעל: p.graded[v] חוסם מזיגה נוספת; אין ריקון ואין ניסיון חוזר)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 ('no timer'); code:src/game/h159/m-lishkot3.js:51-56 (אין זמן במודל)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:23,61,90 (רק הוספה: 10/20/40; טעות בשולחן מורידה בונוס 40→20)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:76-92 (זוג שגוי ויעד שגוי מחזירים 'wrong' ומאפשרים שוב)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות הפס העליון 10.5px, 'עד כאן בנוי המשחק' 11px); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:45 (מושלם/טוב/חלש מסומנים רק בצבע המסגרת: ירוק או צהוב)" },
+        { "test_he": "אין טקסט חתוך או חופף", "result": "fail", "evidence": "still:phone/16-end-budget.jpg (המטבעות והכיתוב 'ערב: החשבון מול הקופה' מכסים את שמות החותמות); still:pc/18-end-budget.jpg; still:phone/06-hit.jpg (+40 על הכיתוב העליון)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:phone/07-burst-hit-1.jpg..14-burst-hit-8.jpg (הבזק זהב אחד שדועך)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:61 ('מותירות — להקדש; חסרות — יוחנן משלם מביתו' לשון משנה לילד בן 9); still:phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא… (בבנייה)' הודעת מפתחים על המסך בזמן משחק)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:21,43,56-57 ('חותם' הוא אימוג׳י סימנייה 🔖, 'נסכי איל', 'קופת ההקדש', 'יוחנן' – בלי דמות ובלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:36-38,61 (הודעות עניניות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הכלים נדחסים לגובה 40 פיקסל: קו היעד וחלון ה'מושלם' כ-3 פיקסל",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:62 (h = Math.min(220, A.H - 320) → 40 ב-360; במחשב 220)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:35,60-61 (GOLD 12% מהיעד: ±0.48 לוג ≈ ±3px בטלפון, ±18px במחשב)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg מול pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "בטלפון הילד רואה שלוש קופסאות שטוחות, הפסים בהן במרחק 6 פיקסל זה מזה. אי אפשר לראות מתי המילוי מגיע לקו. 'מושלם' נהיה מזל. במחשב אותה עבודה קלה פי חמישה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לחשב את גובה הכלי מתוך המקום הפנוי בפועל (לפחות 140px בטלפון), להזיז את לוח החותם ואת הרמז הצידה, או להגדיל את הכלי מעל לקו האצבע.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: גובה כלי ≥140px, מרווח בין פסים ≥20px, חלון 'מושלם' ≥12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמת אצבע נועלת את הכלי: אין ניסיון חוזר, ומילוי חסר לא מוסבר",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:52,58-61 (stop מדרג בהרמה הראשונה; graded חוסם מזיגה נוספת)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:35,45 (רק צליל thud; מסגרת צהובה זהה ל-20 ול-10)" },
+        { "type": "guess", "ref": "הרובוט לא צילם רגע כישלון (play.events: רק perfect)" }
+      ],
+      "child_impact_he": "ילד בן 9 מרים אצבע כדי 'לתפוס מחדש', והכלי ננעל חצי ריק. הוא לא יודע שהרמה = סוף, לא רואה כמה חסר, ולא יכול לתקן. הוא לומד את הכלל רק מהפסד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת להוסיף מזיגה לכלי עד שהוא נוגע ב'אישור' או עד שכל הכלים מלאים; לסמן חוסר/עודף בעולם (חץ, צל של הכמות החסרה) ובמילה 'חסר'/'עודף'; לסמן דרגה גם בסמל ולא רק בצבע.",
+      "retest_he": "למזוג חצי, להרים, ולגעת שוב באותו כלי: המזיגה ממשיכה. מילוי חסר מציג 'חסר' ליד הכלי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שולחן הערב בטלפון: המטבעות יושבים על כרטיסי החותמות ומסתירים את השמות",
+      "dim": 13, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:64 (חותמות y=190, מטבעות y=A.H/2+40=220, רדיוס 26; כרטיס 52px גובה)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:38 (הכיתוב 'ערב: החשבון מול הקופה' ב-y=200 על הכרטיסים)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד צריך לחבר 'זכר' ל'ז' אבל לא רואה את המילה 'זכר': המטבע מכסה אותה. הגרירה בין חותם למטבע היא 30 פיקסל, ואזורי המגע חופפים. המשימה הופכת לניחוש.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "למקם שורות לפי גובה המסך (חותמות למעלה, מטבעות למטה, מרחק ≥100px), להזיז את כיתוב הערב מעל השורות, ולכתוב על המטבע את השם המלא.",
+      "retest_he": "צילום טלפון של שלב הערב: אין חפיפה בין כרטיס, מטבע וכיתוב; שמות קריאים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלים, הכד והחותם הם ציורים שטוחים ואימוג׳י, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:44-49 (A.rr מלבנים מעוגלים; הכד '🫗'; החותם '🔖')" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:26 (השולחן: box עם flatShading)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד מוזג לתוך מסגרות צהובות שמרחפות מול קיר אבן ריק. אין כלי מדידה, אין יין שזורם, אין חותם ביד. זה נראה כמו טופס, לא כמו לשכה במקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:13-22 (panel/bigBtn: שפת הקנבס של כל הגל)",
+      "fix_he": "כלי מדידה תלת־ממדיים על השולחן, כד שנוטה עם האצבע וזרם נוזל, חותם אמיתי ביד בעל הקרבן, ומצלמה שמראה את השולחן ולא את הקיר.",
+      "retest_he": "צילום טלפון ומחשב: שלושת הכלים כחפצים בעולם, הכד נוטה בזמן גרירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; הוראה של 10 מילים; כלל הערב מוצג רק אחרי טעות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:39 (שורת הרמז)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:61 (כלל מותירות/חסרות רק בתגובה לבחירה שגויה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:149 (A.hand קיים ולא נקרא במשחקון)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד שלא קורא משפט ארוך לא יודע לגרור למעלה, לא יודע שהרמה עוצרת, ובערב לא יודע למה '?' שייך לקופה או ליוחנן. הוא לוחץ על אחד מהשניים בניחוש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h159/kit159.js:37 (stationAct נותן רק טקסט, בלי יד)",
+      "fix_he": "יד 👆 שגוררת מהכלי למעלה ומשתחררת על הקו (פעם אחת), שורה של עד 5 מילים ('גררו למעלה עד הקו'), ובערב אנימציה קצרה: מטבע עודף עף לקופה.",
+      "retest_he": "צילום רגע ההתחלה: יד מדגימה; אחרי מגע נכון היא נעלמת. ספירת מילים ≤5.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה ולשון משנה לילד",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:21,43,56-57,61" },
+        { "type": "still", "ref": "phone/01-open.jpg ('בעלי הקרבנות מביאים חותם מיוחנן')" }
+      ],
+      "child_impact_he": "'חותם', 'נסכי איל', 'קופת ההקדש', 'יוחנן', 'מותירות… מביתו' – בלי דמות של יוחנן, בלי בעל קרבן, בלי תמונה של חותם. בן 9 לא מבין מה הוא עושה ולמה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בעל קרבן נכנס עם חותם אמיתי ואיל/גדי לידו; יוחנן ליד הקופה; משפט פשוט: 'מטבע עודף – לקופה. חסר מטבע – יוחנן משלם'.",
+      "retest_he": "כל מונח על המסך מופיע ליד חפץ או דמות שמראה אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' על המסך בזמן משחק, ותוויות HUD בגודל 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px ו-11px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (12 יעדים מתחת ל-48px, למשל צ׳יפים 34px)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד קורא 'עד כאן בנוי המשחק' ומבין שהמשחק לא גמור. התוויות למעלה קטנות מדי לקריאה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top, gm-db, gm-pill jobs)",
+      "fix_he": "להסתיר את פס הסטטוס בזמן משחקון ולא להציג הודעת מפתחים לשחקן; תוויות ≥12px וצ׳יפים ≥48px.",
+      "retest_he": "מדידת HUD בטלפון בזמן משחקון: אין טקסט מתחת ל-12px, אין פס 'בבנייה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אצבע שנייה על כלי אחר מחליפה את הכלי הפעיל ומדרגת אותו בטעות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:27,29,35 (S.v יחיד; claim של אצבע שנייה דורס אותו; up של הראשונה קורא D.stop(S.v))" }
+      ],
+      "child_impact_he": "ילד שנוגע בשתי אצבעות (או מנסה לצבוט לזום) מוזג לכלי הלא נכון ומקבל ציון נמוך על כלי שלא נגע בו כמעט.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לשמור את הכלי על האצבע (f.data) ולא במשתנה משותף; להתעלם מאצבע שנייה בזמן מזיגה או להעביר אותה לזום.",
+      "retest_he": "שתי אצבעות על שני כלים: כל אצבע מוזגת לכלי שלה, ואין דירוג לכלי שלא שוחרר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הודעות הטעות הן טקסט שדוהה תוך 1.4 שניות ולא משאיר סימן בעולם",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:150-151 (pop דוהה אחרי 1.4 ש׳)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:36,38,61" }
+      ],
+      "child_impact_he": "הילד שלא הספיק לקרוא את 'נשפך מעבר לקו' או את כלל המטבעות מפספס את ההסבר לגמרי. אין כתם, אין מטבע שחוזר.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "טעות נשארת בעולם עד התיקון: נוזל נשפך על השולחן, חיבור שגוי מהבהב באדום־לא־צבעוני עם X, וההודעה נשארת עד המגע הבא.",
+      "retest_he": "רצף פריימים אחרי טעות: הסימון נראה גם אחרי 3 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "+40 עף על הכיתוב העליון ומסתיר אותו",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/06-hit.jpg" } ],
+      "child_impact_he": "רגע קצר של טקסט על טקסט; מבלבל מעט.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:55 (J.hit float)",
+      "fix_he": "מסלול המספר העף ייגש לקפסולת הניקוד בלי לחצות פסי טקסט.",
+      "retest_he": "רצף פריימים של פגיעה בטלפון: אין חפיפה עם כיתוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: המשחקון לא נפתח לבד, צריך ללכת ללשכה",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד רואה רחבה ושלוש דמויות; היעד מסומן רק בכפתור 🔖 קטן בפינה. לא ברור מיד לאן ללכת.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "חץ או שביל אור מהכוהן אל דלת הלשכה בפתיחה.",
+      "retest_he": "צילום 5 שניות אחרי פתיחה: הדרך ללשכה נראית במסך.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון ברור: קו יעד על כל כלי, בלי חשבון, ובלי טיימר. במחשב הכלים בגובה טוב והקו בולט (pc/07).",
+    "worst": "בטלפון הכלים בגובה 40 פיקסל, והרמת אצבע נועלת כלי בלי תיקון. בשולחן הערב המטבעות מכסים את שמות החותמות.",
+    "prototype": "כל העבודה היא מלבנים ואימוג׳י על קנבס מול קיר ריק: אין כלים, אין כד, אין יוחנן ואין בעל קרבן. פס 'עד כאן בנוי המשחק' על המסך.",
+    "needs_live": [
+      "האם ילד בן 9 מבין לבד שגרירה למעלה = הטיה ושהרמה = עצירה",
+      "נוחות האגודל בגרירה של 140px מהמרכז התחתון בטלפון",
+      "שתי אצבעות וצביטה בזמן מזיגה במכשיר אמיתי",
+      "האם ילד בוחר נכון בין הקופה ליוחנן בלי הסבר קודם",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השחקן בלשכת החותמות ממלא נסכים לפי החותם. לפי המשנה יוחנן ממונה על החותמות ואחיה על הנסכים; את הנסכים נותנים אצל אחיה תמורת החותם. ייתכן ערבוב תפקידים.",
+      "rule_or_source": "משנה שקלים ה, א ('יוחנן בן פנחס על החותמות, אחיה על הנסכים') וה, ד",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון המשחקון כמעט לא שמיש: הכלים דחוסים ל-40 פיקסל, הרמת אצבע נועלת כלי בלי תיקון, ובערב המטבעות מסתירים את שמות החותמות. אין יד־רמז, ההוראה ארוכה, והמונחים לא מומחשים. העבודה כולה ציורים שטוחים מול קיר ריק."
+}

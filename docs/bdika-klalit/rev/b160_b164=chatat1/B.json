@@ -1,0 +1,524 @@
+{
+ "row": "b160:b164=chatat1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה (הקשה על מזרק, גרירה למטה על קרן, גרירה לרוחב לקינוח, כפתורים)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:106-116; code:src/game/h160/act-cards4.js:25-35"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (נבדק במצב הליכה ליד התחנה); בתוך המשחקון הגלגלת כן עובדת לפי הקוד: code:src/game/h109/director.js:390-398"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:154 (בד המשחקון מסומן h109-ui ולכן director.js:347 hudEl מדלג על המבט); התפריט כן חסום: act3d.js:158"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys (חצים, WASD, רווח, Esc: reacted=false); code: אין keydown ב-act3d.js / kit160.js / act-cards4.js, רק Esc בזום החוצה director.js:399"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg (שני כפתורים עגולים בפינות 'צפון/דרום'); still:phone/06-play-mid.jpg (תרשים דו־ממדי של ריבוע ועיגולים)"
+    },
+    {
+     "test_he": "ממשק לא נשבר בגודל חלון אחר",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:105,173 (fit בכל שינוי גודל); code:src/game/h160/act-cards4.js:13-14 (הקרניים והמזרק מחושבים מ-A.W/A.H)"
+    }
+   ]
+  },
+  "6": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בגלגלת בתוך המשחקון וחזרה לעבודה בלי לאבד מצב",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:352-398 (ovEnter/ovLeave, Esc, כפתור '↩ חזרה לעבודה'); לא הוכח בצילום: הבדיקה רצה במצב הליכה (measure:profiles.pc.controls.probes[0].before.st.act=null)"
+    },
+    {
+     "test_he": "זום החוצה בצביטה בתוך המשחקון",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:154 + code:src/game/h109/director.js:347,413-416 (מגע על בד h109-ui לא נרשם לצביטה); measure:profiles.phone.controls.zoomOutWorks=true רק במצב הליכה"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת",
+     "result": "unknown",
+     "evidence": "אין צילום של זום בתוך המשחקון (הבדיקות רצו לפני תחילת המשחקון)"
+    },
+    {
+     "test_he": "החפץ הפעיל גדול ומאפשר לזהות את נקודת המגע",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg (המזבח גדול, אבל נקודות המגע הן תרשים דו־ממדי שלא תואם את הקרניים בעולם); still:phone/06-play-mid.jpg (קרניים 2 ו-3 מתחת לשורת הרמז); code:src/game/h160/act-cards4.js:13"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר ונראה שלם",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg (הכוהן חתוך בשולי המסך למטה); still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h160/act-cards4.js:33,37 (מעבר המצלמה לקרן קורה אחרי הרמת האצבע, והמטרות על המסך לא זזות)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "fail",
+     "evidence": "code:src/game/h160/kit160.js:222 + src/game/h157/kit157.js:77-81 (בסוף אין shot של משיכה לאחור; המצלמה נשארת בפינה האחרונה)"
+    }
+   ]
+  },
+  "10": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "fail",
+     "evidence": "code:src/game/h160/act-cards4.js:28-29 (עיגול 60px סביב עיגול מצויר ועיגול 60px סביב המזרק; לא הקרן בעולם)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "still:pc/08-play-mid.jpg (הכוהן על הסובב נראה עומד; לא נבדק מקרוב)"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "na",
+     "evidence": "אין חפץ פיזי שנגרר; כל הפעולות על תרשים"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h160/m-cards4.js:118,132 (טעות צפון/דרום וטעות יסוד לא מורידות נקודות) + m-common.js:9 (perfect = pts>=max) → 'מושלם!' מלא אחרי ניחוש; act-cards4.js:33-34 (כל גרירה של 30px למטה או לרוחב עוברת)"
+    }
+   ]
+  },
+  "12": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "still:pc/08-play-mid.jpg (על המזבח בעזרה); code:src/game/world/grid.js:2420-2421"
+    },
+    {
+     "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/h160/act-cards4.js:37 (רק ניצוצות; אין סימן דם על הקרניים בעולם, ה-✓ רק בתרשים)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:180-186 (הקבוצה של המשחקון, הכוהן והטלה מוסרים); code:src/game/h157/kit157.js:88-92 (quiet(false) מחזיר את העולם). אין צילום סיום (measure:profiles.pc.play.ended=false)"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:206,221 (שמירת ביניים בכל קינוח ובשיריים); code:src/game/h164/plan164.js:122"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h160/m-cards4.js:113-133 (כל פעולה נשמרת לפי phase); code:src/game/h164/plan164.js:134-147"
+    },
+    {
+     "test_he": "אין הבהוב או מסך ריק במעבר",
+     "result": "unknown",
+     "evidence": "אין רצף פריימים (measure:profiles.pc.bursts={})"
+    }
+   ]
+  },
+  "16": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone אותו דבר; errors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h160/m-cards4.js:113,118,121,132,133 (שמירה לפי phase); code:src/game/h160/kit160.js:222 (ended)"
+    },
+    {
+     "test_he": "רענון באמצע לא שובר",
+     "result": "fail",
+     "evidence": "code:src/game/h160/kit160.js:221 מול :225 (השמירה נעשית לפני שהנקודות של אותו פריים נכנסות לניקוד; רענון מיד אחרי הקרן הרביעית מאבד עד 80 נקודות מהמונה)"
+    },
+    {
+     "test_he": "כניסה חוזרת לא שוברת",
+     "result": "unknown",
+     "evidence": "measure:v2.errors=['edge cases skipped: row time budget']"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "ניחוש בצפון/דרום וביסוד לא עולה כלום, ומקבלים 'מושלם!' מלא",
+   "dim": 10,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/m-cards4.js:118"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/m-cards4.js:132-133"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/m-common.js:9"
+    }
+   ],
+   "child_impact_he": "ילד לוחץ על כפתור אקראי, אם טעה לוחץ על השני. הנקודות לא יורדות, והמסך המלא של 'מושלם!' מגיע בכל זאת. הוא לומד שלא צריך לדעת כלום.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "כל טעות בבחירה מורידה דרגה (40→20→10) כמו בקרן הלא נכונה; perfect רק כש-feat נשאר true.",
+   "retest_he": "לשחק רמה 1 עם טעות בדרום ובמערב: לוודא שאין מסך זהב מלא ושהניקוד יורד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "המחווה בקרניים לא נבדקת: כל גרירה של 30 פיקסלים עוברת, והקינוח נותן 40 בחינם",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/act-cards4.js:33"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/act-cards4.js:34"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/m-cards4.js:122,129"
+    }
+   ],
+   "child_impact_he": "'מחטא ויורד לאורך הקרן' הוא בפועל הזזה קצרה למטה בכל כיוון ליד העיגול. אין דרך לעשות את זה טוב יותר או פחות, אז אין כישור, רק זיכרון סדר. M.unwiped אף פעם לא גדל.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לבדוק כיוון ואורך הגרירה לאורך קו הקרן ולתת ציון לכל מתנה; לקינוח: הגרירה צריכה לעבור על השפה (טבעת), לא בכל העיגול.",
+   "retest_he": "גרירה אלכסונית או קצרה מחוץ לקו: לא נספרת, ויש הודעה איפה לתקן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין צביטה לזום החוצה בתוך המשחקון בטלפון",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:154"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:347"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:413-416"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[0].before.st.act=null (הצביטה עבדה רק בהליכה)"
+    }
+   ],
+   "child_impact_he": "בטלפון ילד לא יכול לצאת לראות את העולם באמצע העבודה, בניגוד לכלל 53.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:347",
+   "fix_he": "לרשום את שתי האצבעות לצביטה גם כשהמגע על בד המשחקון (act3d) ורק אחר כך לתת ל-claim.",
+   "retest_he": "צביטה החוצה בשלב הקרניים בטלפון: המבט עולה, '↩ חזרה לעבודה' מחזיר לאותו מצב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור ימני לא מסתכל סביב, לא בהליכה ולא בתוך המשחקון",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.lookAroundWorks=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:154,158"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לוחץ ימני וגורר ושום דבר לא קורה. כלל 61 לא מתקיים.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:347",
+   "fix_he": "להעביר גרירה בכפתור ימני מבד המשחקון למבט של הבמאי (lookCandidate).",
+   "retest_he": "גרירה ימנית בשלב הקרניים: המצלמה מסתובבת קצת וחוזרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "גלגלת העכבר לא עושה כלום ליד התחנה לפני שהמשחקון מתחיל",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:391"
+    }
+   ],
+   "child_impact_he": "הילד מגיע לכרטיס, מגלגל לראות את העזרה, והמסך קפוא.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/main.js:509",
+   "fix_he": "גלגלת בהליכה מזיזה את מרחק המצלמה העוקבת (twin).",
+   "retest_he": "גלגלת אחורה ליד הכרטיס: המצלמה מתרחקת וחוזרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מקלדת בכלל בתוך המשחקון",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[*].reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:399"
+    }
+   ],
+   "child_impact_he": "ילד במחשב לא יכול לבחור צפון/דרום בחיצים או לאשר ברווח.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:153-158",
+   "fix_he": "חיצים ומספרים לכפתורי הבחירה, רווח לטבילה.",
+   "retest_he": "לחיצה על חץ למעלה בשלב 'איפה שוחטים?' בוחרת צפון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "התרשים של הקרניים לא תואם את המזבח בעולם, והמצלמה מסתובבת בזמן שהתרשים קבוע",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/act-cards4.js:13,51-53"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js:2420-2421"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/act-cards4.js:37"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "המצלמה מסתכלת מדרום־מזרח, אז הקרן הדרומית־מזרחית בעולם היא הפינה הקרובה למטה באמצע. בתרשים היא למטה מימין. אחרי כל מתנה המצלמה עוברת לפינה אחרת והתרשים לא זז. הילד נוגע בריבוע מצויר ולא במזבח.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "לשים את נקודות המגע על הקרניים בעולם (A.scr של K4.corners) ולתת להן לזוז עם המצלמה.",
+   "retest_he": "צילום שלב הקרניים: כל עיגול יושב על קרן אמיתית, גם אחרי המעבר לפינה הבאה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכוהן חתוך בשולי המסך",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js:2421"
+    }
+   ],
+   "child_impact_he": "רואים רק ראש וכתפיים של הכוהן בתחתית המסך, בניגוד לכלל 12.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "להזיז את K4.cam.sovev או את מקום הכוהן כך שהוא שלם בשליש השמאלי.",
+   "retest_he": "צילום מחשב וטלפון: הכוהן שלם בפריים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בטלפון 800×360 הקרניים העליונות והמזרק יושבים מתחת לשורת הרמז",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/act-cards4.js:13-14"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    }
+   ],
+   "child_impact_he": "קרניים 2 ו-3 נחתכות בשורת 'קרן דרומית מזרחית: טבלו', וההודעות הקופצות ב-y=164 נופלות על התרשים.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "בטלפון להוריד את התרשים מתחת לשורת הרמז או לקצר את הכותרות.",
+   "retest_he": "צילום 800×360 ו-640×360: אין חפיפה בין עיגולי הקרניים לשורות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין משיכה לאחור בסוף העבודה",
+   "dim": 6,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:222"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/kit157.js:77-81"
+    }
+   ],
+   "child_impact_he": "אחרי האכילה המצלמה נשארת בפינת המזבח ולא מראה את העזרה.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h157/kit157.js:77",
+   "fix_he": "shot רחב לפני finishAct בכל כרטיסי kit160.",
+   "retest_he": "צילום הסיום: המזבח והעזרה בפריים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שמירת הביניים נעשית לפני שהנקודות של אותו רגע נכנסות למונה",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:221"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:225"
+    }
+   ],
+   "child_impact_he": "רענון מיד אחרי הקרן הרביעית: המודל זוכר את הנקודות, המונה למעלה לא.",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/h160/kit160.js:221",
+   "fix_he": "לשמור אחרי A.drain באותו פריים.",
+   "retest_he": "רענון אחרי הקרן הרביעית: המונה שווה לנקודות המודל.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לא נשאר כלום בעולם: הדם על הקרניים מסומן רק בתרשים",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/act-cards4.js:37,53"
+    }
+   ],
+   "child_impact_he": "אחרי ארבע מתנות המזבח בעולם נראה בדיוק כמו קודם.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "סימן דם קטן על כל קרן בעולם בזמן המשחקון.",
+   "retest_he": "צילום אחרי מתנה: הקרן בעולם מסומנת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי מעל התקציב בטלפון",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[1]: calls=346, triangles=1063388"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[1]: calls=586, triangles=2121296"
+    }
+   ],
+   "child_impact_he": "אולי נפילת קצב בטלפון חלש; לא הוכח.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להוריד משולשים של העולם הרחוק בזמן משחקון.",
+   "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "המודל שומר על הסדר לפי phase, אז הקשות מהירות לא נותנות ניקוד כפול, ואין שגיאות קונסול.",
+  "worst": "אפשר לנחש בכל הבחירות בלי מחיר ולקבל 'מושלם!' מלא; ובקרניים כל גרירה קצרה עוברת.",
+  "prototype": "התרשים הדו־ממדי של ריבוע וארבעה עיגולים מעל המזבח, ושני כפתורים עגולים בפינות.",
+  "needs_live": [
+   "האם התרשים מבלבל כשהמצלמה עוברת בין הפינות",
+   "זום בגלגלת בתוך המשחקון וחזרה לעבודה",
+   "קצב ועומס בטלפון אמיתי",
+   "הבהוב במעבר לסוף"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "לחטאת יחיד (נקבה, שעירה או כשבה) מוצג בעולם דגם של כבש (keves), כלומר זכר.",
+   "rule_or_source": "ויקרא ד, כח; ד, לב: 'שעירת עזים תמימה נקבה' / 'כבש... נקבה תמימה'; code:src/game/h157/kit157.js:60",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "תחנת כרטיס במקום הנכון על המזבח, יציבה ובלי שגיאות. אבל אפשר לנחש בכל הבחירות ולקבל 'מושלם!', הקרניים הן תרשים דו־ממדי שלא תואם את המזבח, והמחווה לא נבדקת. במחשב אין מבט בכפתור ימני ואין מקלדת, ובטלפון אין צביטה לזום בתוך המשחקון."
+}

@@ -1,0 +1,286 @@
+{
+  "row": "s14:zahav1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h137/kit14.js:108-134 (אצבעות על הקנבס בלבד); still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h137/zahav.js:18,112-115 (כרית 64+8 dp, מסכה 56+8 dp; dp=1px ב-360 גובה)" },
+        { "test_he": "יעדי מגע 48px ומעלה ב-HUD שמעל המשחקון", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבים 34px גובה, gm-db 50x44, מרווחים 2-6px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h137/zahav.js:219-222 (העלה המוחזק נצמד לאצבע); אבל מרכזו מתחת לאצבע" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true; code:src/game/h137/zahav.js:121-122" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה ולא יוצר פעולה לא רצויה", "result": "fail", "evidence": "code:src/game/h137/zahav-model.js:103-107,115-129 (הקשה על הכרית שנמשכת יותר מפריים = העלה 'מונח' ליד הכרית, חור)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "measure:profiles.phone.play.scriptLog start cush=[312,250] seg0=[292,207] seg1=[511,113]" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/02-ready.jpg (פס העבודה מתחיל y≈113, ה-HUD נגמר y≈98)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.dom.texts h109-line = 15 מילים; code:src/game/h137/zahav.js:245 (רמה 2 כ-25 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h109/director.js:183,575 (נעלמת בכל מגע ראשון, גם שגוי)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h137/zahav.js:209 hand(...,0,40) + director.js:496 (קפיצה אנכית במקום; המכניקה היא מריחה אופקית לכל אורך המקטע)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h137/zahav.js:182 ('ready' בלי שורה), :245 (השורה לא מזכירה אגט), :223 (מדריך המקום לעלה לא מומש); still:phone/06-play-mid.jpg" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h137/zahav.js:181,183,245 (מקטע, אגט, חפיפה, אחר הדלתות, תבליט, ניסוי חינם)" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "pass", "evidence": "code:src/game/h137/zahav.js:209 (פעם אחת, רק ברמה 1, לא בביקור חוזר)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h137/zahav.js:174,178,188 (שלולית, קריעה, קמט קטן: רק מילה של 15px ל-0.7 שנייה; שום סימן על הקיר); עלה עקום כן מצויר :149" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h137/zahav.js:223 (אין סימון יעד לעלה); zahav-model.js:131-134 (חור לא ניתן לתיקון, המקום מדולג)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js:121 (קריעה: מרימים עלה חדש מהכרית, בלי ניווט)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js (אין טיימר; PUDDLE_T ו-PULL_T הם חלונות תנועה, לא שעון)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h137/kit14.js:26-29 hurt → X.loss (מינוס 20 לכל נזק אחרי הניסוי החינם)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h137/zahav.js:133,263 (שחרור וביטול מנקים את כל האחיזות); בדיקה חיה לא נעשתה" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone640/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות 10.5px; ב-640 10px)" },
+        { "test_he": "טקסט הוראה ומידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:h109-line 17px עובר; code:src/game/h137/zahav.js:165 (מילות הכישלון 15px); measure:gm-k 'המטרה' 11px" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (פס רטוב חום מול פס יבש בורדו, שניהם כהים על כחול); still:pc/07-play-start.jpg (השורה דהויה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h137/zahav.js:177 (איכות העלה גם במילה 'נמתח ונצמד'/'נצמד')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h137/zahav.js:217,230 (פעימות 0.8-1.75 הרץ); הבזק השלמות דורש בדיקה חיה" },
+        { "test_he": "אין טקסט חתוך או גלישה", "result": "pass", "evidence": "measure:profiles.phone640.dom.overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h137/zahav.js:181,183,245 (משפטים של מקצוען: 'כוונו לחפיפה הקטנה', 'העלה מונח מעל החריצים כמו גשר')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg (הכרית היא קופסה כהה, הכלים שלושה פסים; אגט, מקטע, הרטבה בלי תמונה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h137/zahav.js (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h137/zahav.js:173-188 (מילים עניניות, בלי אדום מפחיד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "השלב השלישי (האגט) והמקום של העלה לא מוסברים בכלל",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:245" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:182" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:215-217" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "השורה היחידה מדברת על הרטבה ועלה ונעלמת אחרי 5 שניות. אחרי שהעלים מונחים לא קורה כלום: אין שורה, אין יד. הסימן היחיד הוא פס זעיר שמתחיל להאיר ליד הכרית. ילד בן 9 לא יודע שעכשיו צריך לשפשף, ונתקע מול קיר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בכל מעבר כלי: שורה קצרה (\"שפשפו עד שיבריק\") ויד שמדגימה את התנועה על המקטע. לצייר את הכלי עצמו ביד, לא פס.",
+      "retest_he": "ילד או רובוט מגע: אחרי העלה השני מופיעה שורה ויד של שפשוף תוך שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סימון יעד לעלה, והסבולת צרה מאוד (±10 פיקסלים בטלפון)",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:223 (הערה בלי קוד: 'the slot's guide ... lights faintly')" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:18,123-129" },
+        { "type": "code", "ref": "src/game/h137/kit14.js:16" }
+      ],
+      "child_impact_he": "ברמה 1, שאמורה להיות סלחנית עם צל של היעד, אין שום סימן איפה להניח. סטייה של 18 פיקסלים כבר נחשבת חור או קמט עם נזק. הילד מפספס ולא יודע למה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לצייר צל ירוק של המקום, כולל רצועת החפיפה, לפני כל עלה (כלל 59, כלל 34). ברמה 1 להגדיל את הסבולת או להצמיד.",
+      "retest_he": "צילום טלפון בשלב העלה: צל היעד נראה; ניסיון של 20 הקשות אקראיות ליד היעד: רובן נצמדות ברמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על הכרית (כמו שההוראה אומרת 'געו בכרית') מניחה את העלה ליד הכרית ויוצרת חור",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:124" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:103-107,115-129" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:245" }
+      ],
+      "child_impact_he": "ילד שקורא 'געו בכרית, ואז גררו' נוגע ומרים את האצבע. אם המגע נמשך יותר מפריים אחד העלה נחשב מונח במקום שבו הורם, רחוק מהיעד: בפעם הראשונה הודעת 'ניסוי חינם', ומהשנייה נזק, מינוס נקודות, ועלה עקום ליד הכרית. הוא נענש על כך שציית להוראה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "שחרור בלי תנועה משמעותית (פחות מ-20dp) מהכרית = העלה נשאר על המכחול, לא מונח. לכתוב 'גררו עלה מהכרית'.",
+      "retest_he": "בטלפון: הקשה קצרה על הכרית ואז גרירה נפרדת; אין חור ואין נזק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יד הרמז מדגימה תנועה אנכית קטנה, אבל צריך למרוח לרוחב כל המקטע; ואין יד לעלה, לאגט ולמסכה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:209" },
+        { "type": "code", "ref": "src/game/h109/director.js:496,574" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מחקה את היד: מקיש או מזיז למעלה ולמטה בקצה השמאלי, והפס לא נגמר. ברמות 2 ו-3 יש מסכה, מחווה חדשה, בלי שום הדגמה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "יד שנעה לאורך המקטע (dx≈200) בשלב ההרטבה, יד שגוררת מהכרית ליעד בשלב העלה, יד משפשפת לאגט, ויד על המסכה בפעם הראשונה ברמה 2.",
+      "retest_he": "צילומי רצף בכל אחד מהשלבים: היד מופיעה ותנועתה תואמת לקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראות ארוכות מדי: 15 מילים ברמה 1, כ-25 ברמה 2, הודעות כישלון של 12-13 מילים ל-2.8 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts[h109-line] 15 מילים, 17px" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:173,181,183,245" }
+      ],
+      "child_impact_he": "בן 9 קורא לאט. השורה נעלמת לפני שסיים, והודעת הכישלון נעלמת אחרי פחות מ-3 שניות. הוא לא יודע מה עשה לא נכון.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה אחת עד 5 מילים לכל שלב ('מרחו לכל האורך', 'גררו עלה למקום', 'שפשפו עד שיבריק'), והודעת כישלון של 3-4 מילים שנשארת עד הניסיון הבא.",
+      "retest_he": "ספירת מילים בכל קריאה ל-X.line במשחקון: עד 5.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה וחפצים שלא מזוהים: כרית היא קופסה כהה, הכלים הם שלושה פסים",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:85-87" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:181,183,245" }
+      ],
+      "child_impact_he": "'אגט', 'מקטע', 'חפיפה', 'אחר הדלתות', 'תבליט', 'ניסוי חינם' לא אומרים לילד כלום. הוא רואה מלבן בורדו, קופסה כחולה כהה ושלושה פסים, ולא מבין שזה קיר, כרית ומכחולים. 'עלה' נשמע כמו עלה של עץ.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לבנות כרית, מכחול, מקל ואבן אגט מזוהים, עם שם קטן ליד הכלי הפעיל. להחליף מונחים במילים פשוטות ('אבן החלקה', 'קטע').",
+      "retest_he": "צילום טלפון 800x360: כל כלי מזוהה בלי טקסט; אין מונח בהוראות שלא מופיע בתמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות של חור לא ניתנת לתיקון, ונעלמת מהקיר בסוף המקטע",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:131-134 (העלה הפגום נספר והמקום מדולג)" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:192-193 (כל התאים נצבעים זהב והעלים מוסתרים)" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:10 (מבטיח עלה טלאי שלא קיים בקוד)" }
+      ],
+      "child_impact_he": "הילד רואה עלה עקום, אבל אי אפשר לתקן אותו. אחרי השפשוף כל המקטע נהיה זהב מושלם, כאילו לא קרה כלום. הטעות לא מלמדת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "אחרי חור: עלה טלאי באותו מקום (ניסיון נוסף), והתפר נשאר נראה בזהב הסופי.",
+      "retest_he": "רובוט עם err=30: יש ניסיון חוזר לאותו מקום, ובצילום הסיום רואים תפר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נזק מוריד נקודות (מינוס 20 כפול הרמה)",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/kit14.js:26-29" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:177" }
+      ],
+      "child_impact_he": "הניקוד יורד מול העיניים אחרי טעות. ילד בן 9 מרגיש עונש ולא ניסיון.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h137/kit14.js:26 (hurt → X.loss, director.js:959)",
+      "fix_he": "טעות מקטינה את הציון של הצעד (מהודר, כשר, נכשל = אפס, כלל 31), בלי מספר שלילי שעף.",
+      "retest_he": "רובוט עם טעויות: הניקוד לא יורד אף פעם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'שלולית' ו'קמט קטן' מענישים את התנועה הטבעית של ילד (לשפשף הלוך ושוב ומהר), רק עם מילה קטנה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:90 (מעבר שלישי על אותו תא בתוך 1.2 שניות = שלולית)" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:160 (מעל 300dp לשנייה = קמט)" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:174,188" }
+      ],
+      "child_impact_he": "ילד מורח הלוך ושוב, והמקטע מקבל 'שלולית' שלא נראית על הקיר ולא מוסבר מה לעשות אחרת. השלמות אובדת בלי שהבין.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לצייר את השלולית על הקיר (כתם נוצץ שמטפטף) ולתת שורה 'פעם אחת מספיקה'. ברמה 1 אזהרה בפעם הראשונה.",
+      "retest_he": "רובוט שמשפשף הלוך ושוב: רואים כתם על הקיר ושורה מסבירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מרכז העלה המוחזק נמצא מתחת לאצבע, והוא זה שצריך לנחות בדיוק",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:221" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:115-119" }
+      ],
+      "child_impact_he": "האצבע מכסה בדיוק את הנקודה שצריך לכוון אליה. בטלפון עלה ברוחב כ-140 פיקסלים, וסבולת של 10 פיקסלים. הילד מנחש.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להציג את העלה מעל האצבע (היסט כ-40dp), ולסמן את קצה החפיפה בקו בהיר בזמן הגרירה.",
+      "retest_he": "בטלפון אמיתי: 10 הנחות של ילד, כמה זהב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מילות התגובה והכישלון בגופן 15px ונעלמות תוך 0.7 שנייה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:165-167" }
+      ],
+      "child_impact_he": "'נקרע', 'חור', 'קמט: יצאתם מהחריץ' הן ההסבר היחיד לטעות, והן קטנות ועפות מהר. ילד לא מספיק לקרוא.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "16px ומעלה, להשאיר שנייה וחצי לפחות, ולמקם מתחת לפס ולא קרוב ל-HUD.",
+      "retest_he": "צילום רצף אחרי טעות: המילה קריאה ב-800x360 לפחות שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD העליון: תוויות של 10.5px ושבבים בגובה 34px עם רווחים של 2-6px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets / smallText / tightGaps" },
+        { "type": "measure", "ref": "profiles.phone640.dom.texts (10px)" }
+      ],
+      "child_impact_he": "ליד המשחקון יש שורת כפתורים צפופה עם כתב זעיר. קל ללחוץ בטעות על 'ספר מידות' באמצע עבודה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top, .gm-db, .gm-chip)",
+      "fix_he": "בזמן משחקון לכווץ את השורה לכפתור תפריט אחד, או להגדיל ל-48px עם רווח 8px ותוויות 12px.",
+      "retest_he": "מדידת hud ב-800x360 וב-640x360: אין small-target ואין small-font.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבונוס 'שתי ידיים' ברמה 1 נסתר: אצבע שנייה בכל מקום נחשבת, ואף אחד לא מלמד אותו",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:121,191" }
+      ],
+      "child_impact_he": "הילד מקבל או לא מקבל +10 במקרה. אין לו דרך לדעת שיש כאן מיומנות של יד שנייה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "יד שנייה מודגמת פעם אחת ליד פינת העלה, ונחשבת רק בנגיעה ליד הפינה.",
+      "retest_he": "צילום עם אצבע שנייה רחוקה: אין בונוס; ליד הפינה: יש טבעת ובונוס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב שורת ההוראה באותו גודל קטן (17px, 561px) על מסך 1600x900, ונעלמת",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.texts[h109-line] box=[520,847,561,39] font 17, class off" },
+        { "type": "still", "ref": "pc/07-play-start.jpg" }
+      ],
+      "child_impact_he": "במחשב ההוראה היא פס קטן בתחתית המסך שכמעט לא רואים, ואחרי כמה שניות נעלמת בלי דרך להחזיר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "גופן לפי גובה המסך, והשורה חוזרת כשאין התקדמות כמה שניות.",
+      "retest_he": "צילום מחשב 1600x900: השורה בגובה 24px לפחות, וחוזרת אחרי 6 שניות בלי פעולה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המגע בעולם עצמו: אין כפתורים, טבעת מתחת לאגודל, והצביטה לזום החוצה עובדת בלי לאבד מצב (measure:pinch stateKept=true).",
+    "worst": "ילד בן 9 לא יודע מה לעשות אחרי ההרטבה: אין יעד לעלה, אין הסבר לאגט, והקשה על הכרית כמו שכתוב גורמת לחור ולמינוס נקודות.",
+    "prototype": "הכרית, הכלים והקיר הם קופסאות ומלבנים צבעוניים בלי צורה מזוהה; 'מדריך המקום' של העלה מופיע רק כהערה בקוד; עלה הטלאי שהמודל מבטיח לא קיים.",
+    "needs_live": [
+      "האם הקשה קצרה על הכרית באמת יוצרת חור בטלפון אמיתי",
+      "נוחות הגרירה בדיוק של ±10px כשהאצבע מכסה את העלה",
+      "האם שפשוף טבעי של ילד מפעיל 'שלולית' ו'קמט קטן'",
+      "קריאות השורה והמילים לילד בן 9 בזמן שניתן",
+      "היד נשארה גלויה בכל צילומי המשחק כי הרובוט הזין קלט ישירות (inputCount=0): לבדוק שהיא נעלמת במגע אמיתי",
+      "רמות 2 ו-3 לא צולמו (row time budget): המסכה והחריצים לא נבדקו בצילום",
+      "עוצמת הצליל והרטט ברגע הכישלון"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "טכניקת ההזהבה (הרטבה, עלה על כרית, הברקה באבן אגט, בסיס בולוס) מוצגת כעובדה; אין מקור שכך הוזהב ההיכל בבית שני, וזה לא מסומן 'המחשה' לילד.",
+      "rule_or_source": "כלל 37: \"כל טענה עם מקור... מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\"",
+      "verified": false
+    },
+    {
+      "claim_he": "התבליטים ברמה 3 (דקלים, פרח, שרשרת) מזכירים את 'כרובים ותמרות ופטורי ציצים' של בית ראשון (מלכים א ו, כט); בקוד מסומן 'המחשה' רק בהערה, לא לשחקן.",
+      "rule_or_source": "כלל 40: \"לא לערבב... בבניין הורדוס\"; src/game/h137/zahav-model.js:26",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המגע בעולם עצמו ובלי כפתורים, והזום עובד, אבל ילד בן 9 בטלפון לא יבין את המשחקון. אין יעד לעלה, השלב השלישי לא מוסבר, יד הרמז מדגימה תנועה שגויה, וההוראות ארוכות ומלאות מונחים. ברגע הכישלון הילד מקבל מילה קטנה שנעלמת ומינוס נקודות, ולא יכול לתקן."
+}

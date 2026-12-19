@@ -1,0 +1,234 @@
+{
+  "row": "s6:stage=6",
+  "reviewer": "A",
+  "itemType": "skill",
+  "itemType_note_he": "שורת שלב שלם. הראיות מכסות רק את הפתיחה, ההליכה ואת העבודה הראשונה (sea1 'הסערה מתקרבת', תחנת הנחשול) עד מסך הסיכום. את הכננת, המעלות, הפשפשים וסגירת השער בדקתי רק מהקוד, לא מצילום.",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (קצה חבל על הסיפון), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h128/sea.js:410-437 (gripsNow, FG.down על קצוות החבלים בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets=13 (שבבי המשאבים 34px בגובה, כפתור הניקוד, כפתורי gm-db). בעולם עצמו הרדיוס הוא GRIP=46px, כלומר יעד ברוחב כ-92px: code:src/game/h128/sea.js:36" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h128/sea.js:396,429-433 (גרירה מזיזה את הסליל ב-R.pull ואת המתח). התחושה עצמה דורשת בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/h109/director.js:426 (אצבעות על אחיזות של העבודה אינן צביטה, act.holds)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h128/sea.js:434-437 (up: מלח קושר את החבל), :908 (cancel מנקה את האצבעות)" },
+        { "test_he": "הכול בטווח האגודלים, ה-HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg (HUD תופס כ-100 מתוך 360px; שני הסלילים העליונים במרכז המסך בגובה כ-135px, מתחת לגלולת המטרה, רחוק מהאגודלים)" },
+        { "test_he": "שני אגודלים על שני חבלים בו זמנית לא נבלעים כצביטה", "result": "unknown", "evidence": "code:src/game/h109/director.js:434 (האצבע השנייה שייכת לצביטה כשהעבודה עוד לא מחזיקה). דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h128/sea.js:873 (14 מילים ושתי הוראות: 'גררו קצה חבל אליכם כדי למתוח, הלאה כדי לשחרר · אגודל ימין: הגל הבא')" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h128/sea.js (אין קריאה ל-X.hand בכל תחנת הים: sea1, sea2, sea3). בתחנות האחרות של השלב יש: src/game/h128/capstan.js:199, steps.js:438, wicket.js:100, close.js:128" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h128/sea.js:870-874 (אין הדגמה. ההוראה עולה ל-5.2 שניות ונעלמת)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg, still:phone/07-stage-70s.jpg (באמצע העבודה אין על המסך שום שורה, יד או סימון של החבל שצריך לגעת בו)" },
+        { "test_he": "מונח או מחווה לא מוכרים מוצגים בהמחשה", "result": "fail", "evidence": "code:src/game/h128/sea.js:873 ('אגודל ימין: הגל הבא' היא מחוות מצלמה בלי הדגמה), :479 ('נים אחד נפרם')" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h128/sea.js:476-477 (חבל רפוי: רק חריקה והחלקה, בלי מילה), code:src/game/h128/model.js:239-241 (גל 'לא נקי' בלי שום תגובה). טבעת שנעקרת כן נשארת לעין: sea.js:480-484" },
+        { "test_he": "כישלון הוא כישלון: אי אפשר להצליח בלי לעשות", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputCount=0 ו-feedback 'end sea1 stars 2'; still:phone/08-stage-90s.jpg (2 כוכבים, 100 נקודות). code:src/game/h128/model.js:88 (grade: בלי נזק = 20), :87 (qOf 20 → 0.75 → 2 כוכבים)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "code:src/game/h128/pack.js:36 (התחנה פתוחה לשחק שוב, sea1 קודם). אחרי הסיכום יש טקס פתיחת פריט לפני החזרה (still:pc/10-stage-90s.jpg). זמן החזרה לא נמדד" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h128/model.js:146 (הגלים מגיעים בקצב קבוע, אין שעון על המסך); still:phone/06-stage-45s.jpg" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h109/director.js:957-960 (נזק מוריד 20 או 40 נקודות; זה לפי האיפיון מ-8.11, אבל הפרוטוקול אוסר)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h128/model.js:215-216 (העבודה נגמרת אחרי הגל האחרון בכל מקרה); measure:profiles.phone.eventLog.freezes=[]" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, בלי טקסט חתוך", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg, still:phone/08-stage-90s.jpg; code:src/game/h134/acts.js:18 (שורה ארוכה נשברת לשתי שורות, max 600px)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות התפריט העליון והכפתורים התחתונים 10.5px, 'המטרה' 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg (שורה בהירה על רקע כהה), still:phone/08-stage-90s.jpg" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h128/sea.js:13-15 (מתח החבל מוצג בצורה, ברעד ובצליל, לא רק בצבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/h128/sea.js:70 (רעידת מצלמה בגלים), :445 (הבזק מסך מלא ברגע הרגיעה). דורש בדיקה חיה" },
+        { "test_he": "אותו טקסט מתאים למכשיר (מחשב מול נייד)", "result": "fail", "evidence": "code:src/game/h128/sea.js:873 (במחשב מופיע 'אגודל ימין'. אין כאן ענף MOUSE, לעומת :582 שיש בו)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h128/model.js:58 (בשורת הפתיחה מופיע 'יומא לח ע\"א'), still:phone/08-stage-90s.jpg ('קצבת מתלמד', 'רצף מופת')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h128/sea.js:479 ('נים'); still:pc/10-stage-90s.jpg ('עמל' על מנעול, בלי הסבר מה נפתח)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg, code:src/game/h128/model.js:63-64 (הסערה והדלת שנזרקת מוצגות כסיפור, בלי הפחדה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ילד שלא נוגע בכלום מקבל 2 כוכבים ו-100 נקודות בעבודה הראשונה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputCount=0; feedback 'act sea1 lv 1' → 'end sea1 stars 2'" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" },
+        { "type": "code", "ref": "src/game/h128/model.js:88 (grade: בלי נזק = 20) ו-:87 (qOf 20 = 0.75 = 2 כוכבים)" },
+        { "type": "code", "ref": "src/game/h128/model.js:169-176 (החבלים מתחילים במתח 0.45, בתוך התחום השקט)" }
+      ],
+      "child_impact_he": "הילד לא הבין מה לעשות, ישב והסתכל, ובכל זאת קיבל 'הנחשול ★★'. הוא לומד שאין צורך לגעת. ילד שניסה ונכשל בגל אחד מקבל בדיוק אותו ציון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בלי אף מגע הציון הוא 10 וכוכב אחד, ויש שורה 'לא מתחתם אף חבל'. כדי לקבל 20 צריך לפחות התאמה אחת נכונה לפני גל. אפשר גם שהמתח ההתחלתי ירד לתחום הרפוי לפני הגל הראשון.",
+      "retest_he": "להריץ את sea1 בלי שום קלט: התוצאה כוכב אחד, ומופיעה שורה שמסבירה למה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתחנת הים אין יד־רמז, וההוראה נעלמת אחרי 5 שניות",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:870-874 (X.line ל-5200ms, אין X.hand בכל הקובץ)" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:199, steps.js:438, wicket.js:100, close.js:128 (בתחנות האחרות של השלב יש יד)" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" },
+        { "type": "still", "ref": "phone/07-stage-70s.jpg" }
+      ],
+      "child_impact_he": "זו העבודה הראשונה של השלב. ילד בן 9 רואה שתי דלתות, ארבעה עיגולים לבנים שנראים כמו גלגלי הצלה, ושום רמז. אם פספס את השורה בחמש השניות, הוא לא יודע שהעיגולים הם קצוות חבלים ושצריך לגרור אותם.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h109/director.js:574 (hand)",
+      "fix_he": "יד־רמז על קצה החבל הנמוך של הגל הראשון, שמדגימה גרירה למטה ונעלמת אחרי הגרירה הנכונה הראשונה. לפני כל גל קצה החבל שצריך לטפל בו מהבהב בעדינות (ברמה 1 בלבד).",
+      "retest_he": "צילום ב-45 שניות: יש יד או סימון על חבל. ילד שלא קרא את השורה מצליח לגעת בחבל עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה ארוכה (14 מילים) ומכילה מחוות מצלמה שלא הודגמה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:873" }
+      ],
+      "child_impact_he": "שתי הוראות בשורה אחת. 'אגודל ימין: הגל הבא' לא אומר לילד כלום. החלק החשוב במיומנות, לראות מאיזה צד מגיע הגל, נשאר מאחורי מחווה שאף אחד לא הראה לו.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה ראשונה קצרה: 'גררו חבל אליכם'. הגל הראשון מגיע עם הרמת מצלמה אוטומטית שמראה מאיפה הוא בא, ורק אחר כך: 'החליקו ימינה: הגל הבא'.",
+      "retest_he": "לספור מילים בכל X.line של תחנת הים: לכל היותר 5 בשורה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה מדברת על 'אגודל ימין'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:873 (אין ענף MOUSE; לעומת :582 שיש בו)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" }
+      ],
+      "child_impact_he": "ילד ליד מחשב לא יודע מה זה 'אגודל ימין' בעכבר, ולא מגלה שכפתור ימני או גלגלת מראים את הגל.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h113/acts.js:17 (MOUSE)",
+      "fix_he": "גרסת עכבר לשורה: 'גררו חבל בעכבר · כפתור ימני: הגל הבא'.",
+      "retest_he": "צילום מחשב בתחילת שלב החבלים: בשורה אין 'אגודל'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון שקט: חבל רפוי או גל לא נקי לא מקבלים הסבר, וגם בסיכום אין סיבה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:476-477 (snatch: חריקה והחלקה בלבד)" },
+        { "type": "code", "ref": "src/game/h128/model.js:213 (אירוע 'rough' שאיש לא מגיב עליו)" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg (בסיכום כוכבים ונקודות, בלי 'למה לא 3')" }
+      ],
+      "child_impact_he": "הדלת זזה קצת והספינה רועדת, ואחר כך רואים שני כוכבים במקום שלושה. הילד לא יודע איזה חבל היה רפוי ומה לעשות אחרת בפעם הבאה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:571 (line); base141/ui.js:440 (summary)",
+      "fix_he": "בחבל רפוי: מילה קופצת מהחבל ('רפוי!') והקצה שלו מאיר לרגע. בסיכום שורה אחת: 'גל מימין תפס חבל רפוי'.",
+      "retest_he": "גל עם חבל רפוי מכוון: בתוך 100ms מופיעה מילה על החבל, ובסיכום מופיעה הסיבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן העבודה ה-HUD העליון תופס כרבע מגובה המסך בטלפון, עם 13 יעדים קטנים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts.smallTargets=13; tightGaps כולל חפיפה בין 'צוותים' ל'מסך הבית' (gap 0, overlap true)" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg (גלולת המטרה בגובה 58-96px, הסלילים העליונים בגובה כ-135px)" }
+      ],
+      "child_impact_he": "שבעה מונים של אפס וחמישה כפתורי תפריט מעל הדלתות. כשהאגודל עולה אל הסליל העליון הוא קרוב לתפריט, ונגיעה לא מדויקת פותחת מסך אחר באמצע הסערה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top), src/game/h109/director.js:562",
+      "fix_he": "בזמן עבודה מצמצמים את ה-HUD לקוביות החובה (ניקוד, רצף, יעד) ומסתירים את התפריט ואת המונים שעומדים על אפס. יעדי מגע של 48px לפחות עם מרווח 8px.",
+      "retest_he": "מדידת hud בתוך עבודה: smallTargets=0, אין חפיפה, ה-HUD תופס פחות מ-15% מהגובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המתח של החבל נקרא רק לפי צורת חבל דק מאוד, ובטלפון קשה לראות את זה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:13-15 (רפוי, שקט, שר ונפרם מוצגים רק בצורה ובצליל)" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg (החבלים ברוחב 2-3px)" },
+        { "type": "guess", "ref": "ילד בן 9 לא יבחין בין 'שר' לבין 'נפרם' לפי רעד דק" }
+      ],
+      "child_impact_he": "כל המשחק הוא לקרוא את המתח, אבל בטלפון החבל הוא קו דק. בלי צליל (טלפון על שקט) אין לילד שום מידע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "ברמה 1 מעבים את החבל ומוסיפים לו גוון חם כשהוא שר ואדום עמום כשהוא נפרם (לא רק צבע: גם עובי), והעזרה יורדת ברמות 2 ו-3.",
+      "retest_he": "בדיקה חיה בטלפון על שקט: ילד מזהה חבל רפוי מול חבל מתוח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מילים שילד לא מכיר, בלי המחשה: 'נים', 'יומא לח ע\"א', 'קצבת מתלמד', 'רצף מופת', 'עמל'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:479" },
+        { "type": "code", "ref": "src/game/h128/model.js:58" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" },
+        { "type": "still", "ref": "pc/10-stage-90s.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה נים ומה זה קצבת מתלמד. הציון 'יומא לח ע\"א' בשורת המשחק נראה לו כמו קוד. במסך הסיכום אין לו מה להבין.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/base141/ui.js:440 (summary)",
+      "fix_he": "'נים' יוחלף ב'סיב'. את מקור הגמרא כותבים בכרטיס קטן או בספר המידות, לא בשורת ההוראה. בסיכום: 'דינרים +10' ו'רצף בלי נזק'. ליד 'עמל' מופיעה תמונה של מה שנפתח.",
+      "retest_he": "קריאה של כל השורות והסיכום מול רשימת מילים לבני 8: אין מונח בלי תמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופן 10.5px בתפריט העליון ובכפתורים התחתונים בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts font=10.5 (gm-db, הזמנות/צוותים/מחסן/שליחים), 'המטרה' 11" }
+      ],
+      "child_impact_he": "התוויות קטנות מדי לקריאה בטלפון ביד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-db)",
+      "fix_he": "12px לפחות, או אייקון בלי טקסט ותווית שמופיעה בלחיצה.",
+      "retest_he": "מדידת dom ב-800x360 וב-640x360: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שם העבודה בסיכום ('הנחשול') לא מתאים לעבודה שנעשתה ('הסערה מתקרבת')",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:185-186 (title קבוע 'הנחשול')" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" }
+      ],
+      "child_impact_he": "הילד לא יודע איזה חלק סיים ומה מחכה לו בהמשך.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בכותרת הסיכום שם המקטע: 'הסערה מתקרבת · רמה א'.",
+      "retest_he": "צילום הסיכום של sea1 מראה את שם המקטע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נזק מוריד נקודות (−20 או −40)",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:957-960" },
+        { "type": "code", "ref": "src/game/h128/model.js:79-82 (LOSS)" }
+      ],
+      "child_impact_he": "ילד שטעה רואה את הניקוד שלו יורד. זה מאושר באיפיון מ-8.11, אבל הפרוטוקול מבקש בלי ניקוד שלילי.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "החלטה של בעל המשחק: להשאיר (כלל 31 ואיפיון 8.11), או לעבור ל'הצלחה חלקית' בלי חיסור.",
+      "retest_he": "אחרי ההחלטה: עקביות בכל המשחקונים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אחרי טעות הנזק נשאר לעין: טבעת שנעקרה משאירה חור בסיפון וקשר גס על החבל, וזה עובר הלאה לעבודה הבאה (sea.js:480-484). ההיתלות בחבלים קורית בעולם עצמו, עם יעדי אחיזה גדולים (92px).",
+    "worst": "העבודה הראשונה של השלב לא מלמדת: אין יד, השורה של 14 מילים נעלמת אחרי 5 שניות, וילד שלא עושה כלום מקבל שני כוכבים. מה שהוא לומד הוא שלא צריך לגעת.",
+    "prototype": "קריאת המתח לפי חבל דק בלי שום תמיכה לרמה 1. ה-HUD של מסך ההליכה (7 מונים ותפריט) נשאר מעל העבודה. מסך הסיכום הכחול והמנותק עם מונחים כמו 'קצבת מתלמד'.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר שהעיגולים הלבנים הם קצוות חבלים",
+      "האם רואים בטלפון אמיתי את ההבדל בין חבל רפוי, שר ונפרם",
+      "האם שני אגודלים על שני חבלים לא נבלעים כצביטה",
+      "האם הסלילים העליונים נוחים לאגודל בטלפון לרוחב",
+      "האם רעידת המצלמה בגלים והבזק הרגיעה לא מבהבים מדי",
+      "תחנות הכננת, המעלות, הפשפשים וסגירת השער לא צולמו: צריך לבדוק אותן בנפרד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת הים, הראשונה בשלב 6, יפה ובנויה בעולם, אבל לא מלמדת ילד מה לעשות: אין יד־רמז, שורת ההוראה ארוכה ונעלמת, ומחוות המצלמה לא מודגמת. בלי לגעת בכלום מקבלים שני כוכבים (S1), והכישלון של חבל רפוי לא מוסבר. ה-HUD העליון עמוס, ויש מונחים שבן 9 לא מכיר."
+}

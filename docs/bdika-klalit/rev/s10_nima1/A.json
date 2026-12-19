@@ -1,0 +1,113 @@
+{
+  "row": "s10:nima1", "reviewer": "A", "itemType": "skill",
+  "scores": {
+    "4": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h133/nima.js:88 (כל נגיעה ב-60% השמאליים של המסך היא האגודל; אין כפתורים)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px, מרווח 2-6px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h133/kit10.js:60-72 (האבן לא עוקבת: מהירות האגודל לאורך הדרך מאיצה אותה; דורש בדיקה חיה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out] fov 50→7, zoomOut=false (הצביטה דחפה את האבן לתקריב)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h133/kit10.js:59 + measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h133/nima.js:88,191 (אגודל שמאל בכל מקום בשמאל המסך)" }
+      ] },
+    "7": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים בפתיחה", "result": "fail", "evidence": "code:src/game/h133/nima.js:172 X.line('',0) | measure:profiles.phone.ready + levels[].line=null | still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "unknown", "evidence": "code:src/game/h109/director.js:575 (נעלמת בנגיעה ראשונה); בצילומים היד נשארת גם אחרי הסיום: still:phone/24-burst-end-8.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h133/nima.js:163-167 (היד מראה רק גרירה; הבלימה בהחזקה וההנחה בהרמת האצבע לא מודגמות)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-play-early.jpg, still:phone/06-play-driven.jpg, still:pc/09-play-early.jpg (תקריב כהה בלי אבן ובלי קיר נראים)" }
+      ] },
+    "9": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h133/kit10.js:27-31 + src/game/h133/world.js:118 (השריטה נשמרת בפאת המזבח)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h133/nima-model.js:56-62 (אחרי נגיעה האבן נשארת צמודה; אין הסבר מה לעשות אחרת) | still:phone/07-play-early.jpg" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h133/nima-model.js:41-42,69 (ניסיון חינם רק עד שמרפים בפעם הראשונה; אחר כך נגיעה אחת מסיימת את האבן ב-0)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h133/nima-model.js (אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h133/nima-model.js:59 loss −20 → kit10.js:29 X.loss" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.nextTapTaken=true; errors=[]" }
+      ] },
+    "13": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/08-hit.jpg, still:phone/26-end.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות HUD 10.5px, 'המטרה' 11px; מידע חיוני 13.5px מתחת ל-16)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/08-hit.jpg (שורת ההודעה בהיר על כהה)" },
+        { "test_he": "לא רק צבע", "result": "unknown", "evidence": "guess (דרגת הרווח מוצגת בניקוד ובמילה רק במושלם; צריך לראות בחי)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ] },
+    "15": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h133/nima.js:115-116,128" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h133/model.js:37,50 ('מלא נימא', 'פאת המזבח'); nima.js:116 ('הניסוי החינם'), :159 ('הכבשים הקטנים, מובדלים מן המזבח מלא נימא') – בלי המחשה" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "still:phone/26-end.jpg, code:src/game/h133/nima.js" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "אין שורת הוראה בכלל, והיד לא מלמדת את הבלימה", "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nima.js:172" }, { "type": "code", "ref": "src/game/h133/nima.js:163-167" }, { "type": "code", "ref": "src/game/h133/kit10.js:57-72" }, { "type": "measure", "ref": "profiles.phone.ready / levels[].line = null" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "ילד בן 9 רואה יד על גלילים ולא יודע שצריך לדחוף, אחר כך להחזיק אצבע בלי לזוז כדי לבלום, ורק אז להרים. הוא ידחוף ויעזוב, והאבן תחליק אחורה או תיגע במזבח.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "שורה קצרה ('דחוף, החזק לעצור, הרם') ויד שמדגימה שלושה שלבים: גרירה, עצירה עם מד בלימה, הרמה.",
+      "retest_he": "צילום מוכן בטלפון מראה שורה עד 5 מילים; ילד חדש מניח אבן עד הניסיון השלישי.", "needs_live": false },
+    { "title_he": "התקריב ברגע ההכרעה הוא מסך כהה שאי אפשר לקרוא", "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/07-play-early.jpg" }, { "type": "still", "ref": "phone/06-play-driven.jpg" }, { "type": "still", "ref": "pc/09-play-early.jpg" }, { "type": "code", "ref": "src/game/h133/nima.js:25,81" } ],
+      "child_impact_he": "בדיוק כשצריך לעצור 'כחוט השערה' המסך הופך לסגול-שחור. הילד לא רואה את האבן, את הפאה או את הרווח, ולא יכול לשפוט מתי לבלום.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "תקריב שמראה את שתי הפאות ואת הרווח בהיר, עם קו ירוק ליעד; FOV פחות קיצוני וזווית מהצד.",
+      "retest_he": "בכל פריים של התקריב בטלפון רואים את קצה האבן, את פאת המזבח ואת הרווח.", "needs_live": false },
+    { "title_he": "צביטה לזום החוצה דוחפת את האבן", "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out]: fov 50→7, dist 22.7→3.4, zoomOut=false" }, { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }, { "type": "code", "ref": "src/game/h133/nima.js:88 (כל אצבע בשמאל המסך הופכת לאגודל)" }, { "type": "code", "ref": "src/game/h113/acts.js:35" } ],
+      "child_impact_he": "ילד שמנסה לראות את העולם בצביטה מזיז בלי כוונה את האבן, נכנס לתקריב הכהה ועלול לשרוט את המזבח.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h113/acts.js:31-61",
+      "fix_he": "כששתי אצבעות על המסך – לבטל את האגודל ולהעביר לצביטת המצלמה.",
+      "retest_he": "צביטה החוצה בטלפון: המצלמה יוצאת, האבן לא זזה (s נשאר).", "needs_live": false },
+    { "title_he": "מחוות שגויות והקשות אקראיות מניחות את האבן ונותנות נקודות בלי שום סימן כישלון", "dim": 9, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[miss-on-purpose]: score 0→10, 'no failure feedback from any wrong gesture'" }, { "type": "measure", "ref": "exploit.attempts[spam-taps]: gained=true, score +50, stepCompleted=true" }, { "type": "still", "ref": "phone/38-edge-no-miss.jpg" }, { "type": "code", "ref": "src/game/h133/nima.js:127-131 (רחוק – העוזר מקרב, עדיין 10)" } ],
+      "child_impact_he": "הילד לומד שמספיק לנקש. אין רגע של 'לא הצלחתי' שמלמד, והמיומנות לא נדרשת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הנחה רחוקה = אבן חוזרת לניסיון עם סימון ירוק ליעד, בלי נקודות; הקשות בלי גרירה לא מניחות.",
+      "retest_he": "30 הקשות אקראיות: אין נקודות ואין סיום צעד; הנחה רחוקה מציגה לאן לתקן.", "needs_live": false },
+    { "title_he": "נגיעה אחת במזבח: מינוס 20 ואפס לאבן, בלי ניסיון חוזר", "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nima-model.js:55-62,73" }, { "type": "code", "ref": "src/game/h133/kit10.js:27-31" } ],
+      "child_impact_he": "כל העבודה היא אבן אחת. טעות אחת מסיימת אותה בכוכב אחד וניקוד שלילי, והילד צריך לצאת ולהיכנס מחדש.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h133/kit10.js:27",
+      "fix_he": "השריטה נשארת בעולם, אבל הצוות מושך את האבן חזרה וניתן לנסות שוב מיד; בלי מינוס.",
+      "retest_he": "לגעת במזבח: האבן חוזרת לנקודת התחלה ואפשר להמשיך, הניקוד לא יורד.", "needs_live": false },
+    { "title_he": "עזיבה בלי בלימה: האבן מחליקה אחורה בשקט", "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/kevesh-model.js:58 (אירוע slip)" }, { "type": "code", "ref": "src/game/h133/nima.js:112-118 (slip לא מטופל)" } ],
+      "child_impact_he": "הילד מרים אצבע ומצפה שהאבן תונח; היא נעצרת ואז מחליקה אחורה בלי הודעה. הוא לא מבין מה עשה לא נכון.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h133/kevesh-model.js:43-74",
+      "fix_he": "בהחלקה: שורה קצרה 'החזק כדי לעצור' ויד שמדגימה החזקה.",
+      "retest_he": "לדחוף ולעזוב: מופיעה שורה ויד בלימה.", "needs_live": false },
+    { "title_he": "HUD עליון: יעדים 34px ותוויות 10.5px בטלפון", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets (34px), dom.texts font 10.5/11/13.5" } ],
+      "child_impact_he": "תוויות זעירות שילד לא קורא, וכפתורים צפופים שקל ללחוץ בטעות על ידם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בטלפון: פחות שבבים, 48px, מרווח 8px, תוויות 12px ומעלה ומידע חיוני 16px.",
+      "retest_he": "smallTargets ו-smallFonts ריקים ב-800×360 וב-640×360.", "needs_live": false },
+    { "title_he": "מונחים בלי המחשה: מלא נימא, פאת המזבח, הניסוי החינם, הכבשים הקטנים", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/model.js:37,50" }, { "type": "code", "ref": "src/game/h133/nima.js:116,128,159" }, { "type": "still", "ref": "phone/08-hit.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'נימא' (שערה) ולכן לא מבין שהמטרה היא לעצור קרוב מאוד בלי לגעת.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להראות שערה אמיתית ברווח (הנוצה כבר קיימת) ולהגיד 'רווח של שערה' לפני הניסיון.",
+      "retest_he": "בפתיחה מופיעה המחשה של רווח שערה לפני הנגיעה הראשונה.", "needs_live": false },
+    { "title_he": "יד־הרמז נראית גם בזמן התקריב ואחרי סיום העבודה", "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/08-hit.jpg" }, { "type": "still", "ref": "phone/24-burst-end-8.jpg" }, { "type": "guess", "ref": "הרובוט שיחק דרך פונקציות ולא באצבע, ולכן ייתכן שהיד לא הוסתרה רק אצלו" } ],
+      "child_impact_he": "יד שמצביעה על מקום ריק אחרי הסיום מבלבלת: נראה שעוד צריך לעשות משהו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574-575",
+      "fix_he": "להסתיר את היד בתחילת התקריב ובסוף המשחקון בכל מקרה.",
+      "retest_he": "צילום סיום בלי יד.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "הרעיון של רגע 'כחוט השערה' עם נוצה שיורדת ברווח, והשריטה שנשארת בעולם, מתאימים לילדים ומוחשיים.",
+    "worst": "בעשר השניות הראשונות אין הוראה, היד מראה רק גרירה, ורגע ההכרעה הוא מסך כהה. ילד לא יבין לבלום ולא יראה את הרווח.",
+    "prototype": "אבן לבנה חלקה על שלושה גלילים, תקריב FOV 7 כהה, הנחה רחוקה שעדיין מקבלת נקודות.",
+    "needs_live": ["האם ילד מבין לבד את שלושת המצבים (דחיפה, בלימה, הרמה)", "נוחות אגודל שמאל וזיהוי 'החזקה' לעומת גרירה איטית", "האם התקריב באמת כהה במכשיר עם GPU", "צליל הגרירה והבלימה וחזקם", "שיהוי בתקריב המואט פי 3", "האם ילד ירצה לנסות שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "הרווח בין הכבש למזבח: 'ואויר מעט היה מפסיק בין הכבש למזבח'", "rule_or_source": "רמב\"ם, בית הבחירה ב, יג (מצוטט בקוד nima-model.js:2)", "verified": false },
+    { "claim_he": "הכבשים הקטנים 'מובדלים מן המזבח מלא נימא' (מוצג לילד בשורה)", "rule_or_source": "זבחים סב ע\"ב (מצוטט בקוד nima-model.js:3, nima.js:159)", "verified": false },
+    { "claim_he": "האיפיון שהקוד מצטט (shlav-10-he.md) לא קיים", "rule_or_source": "כלל 48: לפני כל שלב איפיון ואישור; map.json notes", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "ילד בטלפון לא יקבל הוראה ולא הדגמה של הבלימה, ובתקריב המכריע יראה מסך כהה. צביטה דוחפת את האבן, והקשות אקראיות מניחות אותה ונותנות נקודות. טעות אחת נותנת מינוס ואין ניסיון חוזר באותה עבודה."
+}

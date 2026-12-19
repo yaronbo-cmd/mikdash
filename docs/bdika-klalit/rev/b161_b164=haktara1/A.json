@@ -1,0 +1,244 @@
+{
+  "row": "b161:b164=haktara1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:159-162 (חצי ימין/חצי שמאל של שכבת קנבס, לא נגיעה במזבח) | still:phone/07-end-budget.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (צ'יפים 34px, כפתורי gm-db 44px; צוותים חופף למסך הבית overlap=true). אזורי האגודל עצמם (חצי מסך) תקינים" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:146 (260px גרירה) מול :176-180 (top=168, by=H-150): בטלפון הידיים זזות 42px על 260px גרירה, במחשב 582px" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:docs/bdika-klalit/shared.md §2 (צביטה חסומה על קנבס act3d); claim בקוד מפרש כל אצבע בחצי ימין כהטיה: act-stations5.js:161" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:147 (בלי אצבע tilt=0) + src/game/h139/act3d.js:116 (pointercancel→up)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:146 — גרירת שמאל של 260px במסך של 360px (72% מהגובה); guess: אגודל בטלפון לרוחב לא מגיע" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/07-end-budget.jpg ('ימין למעלה: הזרם · שמאל למטה: מן הרחוק אליכם' = 8 מילים); code:src/game/h161/act-stations5.js:167" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין A.hand); shared.md §5" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:132-205 (אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (קיר כהה + 'הכהנים פורשים', אין כהנים, אין מזבח); measure:profiles.phone.stills[6].cam.pos=[-60,60,34] בשלב השפיכה" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:151 (הודעה צפה נעלמת אחרי 1.4 שניות); code:src/game/h161/act-stations5.js:165 (עמוד מפוצל: אין הסבר); code:src/game/h161/m-ketoret.js:83 (back: עונש שקט)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "guess: אחרי סוף המשחקון אין כפתור 'שוב' בקוד המשחקון; תלוי בסיכום המשמרת (pack157 noSum). הרובוט לא הגיע לסוף" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (מינימום 10 לכל פריט); code:src/game/h161/m-ketoret.js:92 (השפיכה נגמרת לפי כמות, לא שעון)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:143-144 (withdraw/wait מתקדמים לבד); m-ketoret.js:96" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.smallEssentialTexts (תוויות HUD 10.5px, 'עד כאן בנוי המשחק' 11px). שורת הרמז 16px והודעות 20px תקינות" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (לבן על פס כהה). הודעות צפות ב-y=164 נופלות על הגחלים הכתומים בטלפון: לא נבדק" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:150,163 (כוויה: הבזק אדום + צליל + רטט + מילים). ברמה 3 נקודות קרות בצבע בלבד" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h161/kit161.js:11 (פעימה ~0.6 הרץ); act-stations5.js:171 (הבזק אחד שדועך)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:161-164 ('הוי זהיר שמא תתחיל לפניך', 'פרשו העם', 'הקטר') — לשון משנה בלי פירוש" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:137 (נבנים רק כהן ושלושה פורשים; אין ממונה); still:phone/05-play-early.jpg" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:132-205" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ברמה 1 המצלמה תקועה כל המשחקון בצילום 'הכהנים פורשים': הילד שופך קטורת מול קיר כהה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg, phone/06-play-mid.jpg, phone/07-end-budget.jpg, pc/09-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.stills[6].cam.pos=[-60,60,34] בשלב pour (=KE.out)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:161 (def.cam נקרא פעם אחת ב-begin); src/game/h161/act-stations5.js:136 (cam לפי phase); src/game/world/grid.js:2379" }
+      ],
+      "child_impact_he": "הילד לא רואה את מזבח הזהב, את הכהן שלו, את הכהנים שיוצאים ולא את עמוד העשן. רואה קיר כהה ועליו פסים כתומים ועיגולים. לא מבין איפה הוא ומה הוא עושה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:161",
+      "fix_he": "לחשב את def.cam מחדש בכל שינוי שלב (או לממש A.follow שמתועד בשורה 37), ולוודא שצילום הפרישה רואה את הכהנים בתוך ההיכל.",
+      "retest_he": "צילום בשלב pour ברמה 1: המזבח, הכהן והעשן בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המזבח והידיים הם מלבנים כתומים ועיגולים שטוחים מצוירים על המסך",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg, phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:174-182 (A.rr / A.disc על קנבס דו־ממדי)" }
+      ],
+      "child_impact_he": "החפץ שהילד פועל עליו הוא 6 מלבנים כתומים ושני עיגולי עור. אין גחלים, אין מזבח, אין ידיים. נראה כמו שרטוט.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לצייר את הגחלים על מזבח הזהב בעולם התלת־ממדי, עם ידיים/חופניים כמודל, ועשן כחלקיקים בעולם.",
+      "retest_he": "צילום אמצע שפיכה: גחלים על מזבח זהב תלת־ממדי, ידי הכהן מעליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון ערוגת הגחלים נמעכת ל-42 פיקסלים: 6 פסים של 4 פיקסלים, הידיים מכסות הכול",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg מול pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:171 (by=A.H-150), :176 (top=168), :180 (ידיים ברדיוס 26)" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לראות איפה הידיים מעל הגחלים, מה רחוק ומה קרוב, ולא איך העשן עולה. במחשב אותו דבר נראה גבוה וברור. המדד של כל המשחקון לא קריא במכשיר העיקרי.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לחשב את גובה הערוגה לפי גובה המסך (למשל 60% מהגובה הפנוי), ולהקטין את הידיים בהתאם.",
+      "retest_he": "צילום 800×360 ו-640×360 בשלב pour: כל 6 הפסים נבדלים והידיים לא מכסות יותר משני פסים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי אגודלים בכיוונים הפוכים נלמדים רק משורת טקסט של 8 מילים, בלי יד ובלי הדגמה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:167; src/game/h160/kit160.js:38 (רק A.hint טקסט)" }
+      ],
+      "child_impact_he": "ילד בן 9 צריך להבין שאגודל ימין עולה ומחזיק קבוע בזמן שאגודל שמאל יורד לאט, ושמה שקובע הוא יציבות. אין יד שמראה, אין סימון על המסך איפה לגעת. רוב הילדים ינסו להקיש.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד־רמז מונפשת לשני האגודלים (ימין עולה ונעצרת, שמאל יורדת) שנעלמת אחרי התחלה נכונה; שורה של עד 5 מילים ('החזיקו זרם יציב, משכו אליכם').",
+      "retest_he": "ילד בלי הסבר מצליח בשפיכה ראשונה עד הניסיון השלישי; צילום של היד בשנייה הראשונה של pour.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החלפת אחיזה באגודל שמאל: עונש שקט ו'אזור מת' שבו הידיים לא זזות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:83 (p>pos+0.04 → back=true); src/game/h161/act-stations5.js:146 (p מחושב מ-y0 של כל מגע חדש); m-ketoret.js:101 (back מוסיף 0.04 לרעד)" }
+      ],
+      "child_impact_he": "גרירה של 260 פיקסלים לא נכנסת במסך של 360. ילד שמרים אגודל ומניח שוב נענש בלי לדעת, והידיים לא זזות עד שהוא גורר שוב את כל מה שכבר עבר. מרגיש שהשליטה נתקעה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להמשיך מהמקום הנוכחי במגע חדש (pos0 = D.pos), לבטל את העונש על אחיזה חדשה, ולהקטין את הגרירה ל-120 פיקסלים בטלפון.",
+      "retest_he": "בדיקה חיה: שתי גרירות קצרות בשמאל מביאות את הידיים מהצד הרחוק לקרוב בלי הורדת ציון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הודעות הטעות צפות ונעלמות תוך 1.4 שניות; עמוד מפוצל ו'חזרה לאחור' לא מוסברים בכלל",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (pop נמחק אחרי 1.4 ש'); src/game/h161/act-stations5.js:163-165 (הודעה רק לעמוד ישר)" }
+      ],
+      "child_impact_he": "'הוי זהיר שמא תתחיל לפניך: מתחילים מן הצד הרחוק' (9 מילים) נעלם לפני שילד בן 9 קורא אותו. כשהעמוד מתפצל הילד מקבל צליל ולא יודע מה עשה לא נכון.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "הודעת טעות נשארת עד הפעולה הבאה ומסומנת בעולם (הידיים מאדימות בצד הקרוב, חץ אל הצד הרחוק); בסוף: 'הזרם קפץ, העמוד נחצה' עם הדגמה של זרם יציב.",
+      "retest_he": "רצף פריימים אחרי כוויה ואחרי עמוד מפוצל: ההסבר על המסך לפחות 3 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "6 השניות הראשונות של המשחקון: אין מה לעשות, והניסיון הטבעי לגעת נענש",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:143 (withdraw 2.4 ש', claim מחזיר null), :144 (wait 3.8 ש': ימין למעלה → notYet), m-ketoret.js:86,105 (early מוריד את ציון הסדר)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה קיר ו'הכהנים פורשים', לא קורה כלום. כשהוא מנסה את האגודל הוא מקבל חבטה, רטט ו'לא מקטירים', ומפסיד ניקוד, לפני שמישהו הראה לו מה לעשות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות את הכהנים יוצאים בעולם ואת הממונה כדמות; ב'מחכים' להראות את היד על ימין עם סימן עצור; לא להוריד ניקוד על נגיעה ראשונה ברמה 1.",
+      "retest_he": "צילום withdraw ו-wait: רואים כהנים יוצאים ואת הממונה; נגיעה מוקדמת ראשונה ברמה 1 לא משנה את ציון הסדר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחי משנה בלי המחשה: 'הקטר', 'הממונה', 'פרשו העם'; הממונה לא קיים כדמות",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:137 (אין דמות ממונה), :160-164" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע ש'הקטר' זה 'עכשיו', ולא רואה מי אומר את זה. קול בלי דמות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "דמות ממונה בפתח ההיכל שמרימה יד; המילה 'הקטר!' בבועה ליד הדמות; פירוש קצר במילים פשוטות.",
+      "retest_he": "צילום רגע ה'הקטר': הממונה בפריים עם בועה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "HUD בטלפון: תוויות 10.5px, צ'יפים בגובה 34px, 'צוותים' חופף ל'מסך הבית'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.smallEssentialTexts (10.5px, 11px); profiles.phone.hud.smallTargets; profiles.phone.hud.tightGaps (צוותים/מסך הבית overlap=true)" }
+      ],
+      "child_impact_he": "תוויות קטנות מדי לקריאה, ולחיצה על 'צוותים' עלולה לפתוח את מסך הבית.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px ומעלה, צ'יפים 48px, מרווח 8px; לפתור את החפיפה בפינה הימנית.",
+      "retest_he": "meta.json בטלפון: אין small-font ואין overlap ב-HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה לזום החוצה לא עובדת בתוך המשחקון בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2 (קנבס act3d עם h109-ui חוסם צביטה); src/game/h139/act3d.js:154" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[0].st.phase=walk (הצביטה נבדקה רק בהליכה)" }
+      ],
+      "child_impact_he": "ילד שרוצה לראות איפה הוא בעולם לא יכול לצבוט החוצה. בנוסף אצבע שנייה בחצי ימין מתפרשת כשפיכה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "להעביר מגע של שתי אצבעות מקנבס המשחקון אל הבמאי (צביטה → מבט על).",
+      "retest_he": "רובוט: צביטה בשלב pour מזיזה מצלמה ל-overview ו'חזרה לעבודה' משאיר את המצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הודעת מפתחים 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' נשארת על המסך באמצע העבודה",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill attn jobs" }
+      ],
+      "child_impact_he": "הילד קורא באמצע ההקטרה שהמשחק 'לא גמור'. מוריד את תחושת המוצר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסתיר את הפס בזמן משחקון, או להעביר אותו למסך הבית.",
+      "retest_he": "צילום אמצע משחקון בלי הפס.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה על הנייר טובה: זרם יציב ותנועה מהרחוק אל הקרוב, עם עונש מוסבר על התחלה קרובה (כוויה) ובלי ניקוד שלילי.",
+    "worst": "ברמה 1 המצלמה נשארת על קיר כהה כל המשחקון, ובטלפון הערוגה נמעכת ל-42 פיקסלים; ילד לא רואה מזבח, כהן או עשן, ולא מקבל הדגמה לשתי האגודלים.",
+    "prototype": "כל השפיכה היא ציור דו־ממדי: 6 מלבנים כתומים ושני עיגולים מעל קיר; אין ממונה; הודעות צפות שנעלמות.",
+    "needs_live": [
+      "האם ילד בן 9 מבין לבד את שני האגודלים",
+      "נוחות גרירה של 260px באגודל שמאל בטלפון לרוחב",
+      "האם רעד טבעי של אצבע (מדידה פר־פריים) הופך 'עמוד ישר' לבלתי אפשרי",
+      "קריאות ההודעות הצפות בזמן אמת",
+      "עוצמת הצלצול, החבטה והרטט",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'עמוד אחד ישר עולה — ונכנס הענן': 'ענן הקטורת' נאמר בעבודת יום הכיפורים, לא נמצא מקור בקוד לקטורת של כל יום.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור'; ויקרא טז, יג (יום הכיפורים)",
+      "verified": false
+    },
+    {
+      "claim_he": "המשחקון חוזר ב-3 רמות ואפשר לשחק אותו שוב, בעוד שהאפיון קובע שהקטורת פעם אחת בקריירה.",
+      "rule_or_source": "docs/specs/ketoret-he.md: 'מעולם לא שנה אדם בה... מפני שמעשרת' (יומא כו ע\"א)",
+      "verified": false
+    },
+    {
+      "claim_he": "רמה 2-3: 'מן הכף אל הידיים' לפני שנבדק סדר הכלים ברמב\"ם, כפי שהאפיון דרש.",
+      "rule_or_source": "docs/specs/ketoret-he.md: 'לבדוק את הרמב\"ם (תמידין ומוספין ג) לפני טקסט במשחק'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ברמה 1 הילד לא רואה את העבודה: המצלמה נשארת על קיר כהה, והשפיכה היא ציור שטוח שבטלפון נמעך לפס של 42 פיקסלים. שתי אגודלים בכיוונים הפוכים נלמדות רק משורת טקסט ארוכה, ההודעות על טעות נעלמות תוך 1.4 שניות, ונגיעה מוקדמת נענשת לפני כל הדגמה. לא מאושר."
+}

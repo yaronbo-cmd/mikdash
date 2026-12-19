@@ -1,0 +1,185 @@
+{
+  "row": "base:stage=1missions",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על שורה עושה משהו או מסביר למה לא", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[0] (קליק על שורה: רק צליל tap, firstStateChange=null) | code:src/game/base141/ui.js:361-362 (שורה כבויה: map.go לא עושה כלום, בלי הסבר ובלי רעידה כמו ב-lockTile)" },
+        { "test_he": "גלגלת מזיזה זום / גוללת את הרשימה", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 (בזמן משחקון הגלגלת נתפסת ב-capture על window עם preventDefault: הרשימה לא נגללת והמצלמה הנסתרת זזה) | measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[right-drag] (אין שינוי; המסך הוא DOM ואין בו מבט סביב)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר, חצים/Tab)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false | code:src/game/base141/ui.js:195-212 (אין מאזין מקלדת במסך; היחיד ב-director.js:399 פועל רק במבט־על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורות ברוחב 1572px, השם בקצה ימין והמצב בקצה שמאל, חצי מסך ריק למטה) | measure:profiles.pc.dom.controls b41-row box [14,70,1572,67]" },
+        { "test_he": "כפתור חזרה זמין בעכבר", "result": "pass", "evidence": "measure:profiles.pc.dom.controls b41-x 'חזור' 46x44, font 22 | still:pc/02-ready.jpg" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך DOM מלא בלי מצלמה משלו (map.json: 'DOM screen; no 3D'). הערה: המצלמה של העולם ממשיכה לזוז מאחוריו (ראו ממצא הגלגלת).",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (אין מצלמה במסך)" },
+        { "test_he": "המצלמה לא נתקעת ולא קופצת", "result": "na", "evidence": "still:pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg" }
+      ]
+    },
+    "10": {
+      "score": null,
+      "na_reason_he": "רשימה בלבד, אין חפצים ואין פיזיקה. נבדק ניצול: השורות לא נותנות ניקוד או פריט, רק מעבר לעבודה (ui.js:362).",
+      "tests": [
+        { "test_he": "אי אפשר להצליח או לקבל תגמול בלי לבצע מיומנות", "result": "pass", "evidence": "code:src/game/base141/ui.js:357-363 (המסך רק קורא progress ומנווט, לא כותב ניקוד)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם, לא מסך מנותק", "result": "fail", "evidence": "still:pc/02-ready.jpg (רקע כחול אטום מכסה את כל ההר) | code:src/game/base141/css.js:74 (.b41-scr inset:0 עם רקע אטום)" },
+        { "test_he": "המסך משקף את מה שנבנה ואת ההתקדמות בעולם", "result": "fail", "evidence": "code:src/game/base141/catalog.js:22-27 (רק 8 משחקוני שלבים 0-1) | code:src/game/base141/ui.js:128 (המסך נפתח רק אחרי שלב 2) | code:src/game/base141/ui.js:359-361 + src/game/h109/director.js:1231 (open לפי חבילת השלב הנוכחי בלבד)" },
+        { "test_he": "העבודה הנוכחית מסומנת פתוחה ואפשר ללכת אליה", "result": "fail", "evidence": "still:pc/02-ready.jpg ('מבקעים את הסלע: עוד לא פתוח כאן' כשהשחקן בשלב 1) | measure:profiles.pc.play.screen.open.buttons (כל 8 השורות b41-row dis)" },
+        { "test_he": "העולם לא מתקדם בשקט מאחורי מסך פתוח", "result": "fail", "evidence": "measure:profiles.pc.controls.stateBefore='film|null|null' stateAfter='act|bkia1|bkia1' בזמן שהמסך פתוח (still:pc/06-after-keys.jpg עדיין מראה את המסך)" },
+        { "test_he": "יציאה באמצע לא מוחקת, אין תגמול כפול", "result": "pass", "evidence": "code:src/game/base141/ui.js:202 (back רק מסיר את המסך ומרענן את הבית; לא נוגע בשמירה)" },
+        { "test_he": "כלל 69: הכלים והפיגומים יורדים בסוף", "result": "na", "evidence": "code:src/game/base141/ui.js:357 (מסך רשימה, אין בנייה ואין כלים)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget' (לא נבדק); מהקוד אין תגמול במסך" },
+        { "test_he": "רענון באמצע וכניסה חוזרת לא שוברים", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "שיבוש: קלט לא דולף לעולם מתחת למסך", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 (גלגלת מעל המסך בזמן משחקון מזיזה את מצלמת המשחקון ואחרי u=1 נכנסת למבט־על) | measure:profiles.pc.controls.keys[arrows].change.moved=11.08 בזמן שהמסך פתוח" },
+        { "test_he": "קליק על 'חזור' מגיע ליעד (אין חפיפה עם כפתור אחר)", "result": "unknown", "evidence": "measure:profiles.pc.hud.tightGaps 'תפריט' [1538,6,50,50] חופף ל'חזור' [1544,6,46,44]; measure:eventLog.inputs[1] takenByGame=false, ואין צילום אחרי הקליק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כשהמסך באמת נפתח לילד (אחרי שלב 2) כל השורות כבויות: 'עוד לא פתוח כאן'",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:128 (OPEN_AFTER missions: 2)" },
+        { "type": "code", "ref": "src/game/base141/catalog.js:22-27 (GAMES = 8 משחקונים של שלבים 0-1 בלבד)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:359-362 (שורה פתוחה רק אם k ב-openK)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1231 (openList = העבודות של החבילה הנוכחית)" },
+        { "type": "guess", "ref": "בשלב 3 החבילה לא כוללת bkia/choma/miluy, ולכן כל 8 השורות כבויות; לא צולם בשלב 3" }
+      ],
+      "child_impact_he": "ילד שגמר שלב 2 רואה כפתור 'משימות' חדש, פותח, ומקבל רשימה של משחקונים ישנים שכולם אפורים ולא לוחצים. המשימות של השלב שלו לא שם בכלל. מרגיש כמו באג.",
+      "systemic": false, "layer": "content", "shared_code": "src/game/base141/catalog.js:22",
+      "fix_he": "לבנות את הרשימה מהעבודות של השלב הנוכחי (openList) ומהשלבים שהושלמו, ולא מרשימה קבועה של שלבים 0-1. שורה של שלב שהושלם מובילה לביקור חוזר.",
+      "retest_he": "שמירה בשלב 3, פתיחת משימות מהבית: לפחות שורה אחת פתוחה עם 'לעבודה ›' ושם של עבודה מהשלב הנוכחי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב 1 העבודה הנוכחית מסומנת 'עוד לא פתוח כאן' וכל השורות כבויות",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.open.buttons: 8 שורות b41-row dis" },
+        { "type": "code", "ref": "src/game/h109/director.js:705-716 (OPEN ריק בזמן סרט הפתיחה)" }
+      ],
+      "child_impact_he": "הילד באמצע 'מבקעים את הסלע' ורואה מולו שהיא 'עוד לא פתוחה'. אין שורה אחת שאפשר ללחוץ, ואין כפתור המשך.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "המשימה הנוכחית תמיד פתוחה ומודגשת; בזמן סרט להציג 'מתחיל עוד רגע' ולא 'לא פתוח'. כפתור המשך אחד ברור.",
+      "retest_he": "#stage=1#missions: השורה 'מבקעים את הסלע' פתוחה ולחיצה מחזירה לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם ממשיך לרוץ מתחת למסך: הסרט נגמר והמשחקון התחיל בלי שהילד ראה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.stateBefore='film|null|null' → stateAfter='act|bkia1|bkia1', stateLost=true" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg (המסך עדיין פתוח)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:171 (fire('home') בלבד; אין עצירה של הבמאי)" }
+      ],
+      "child_impact_he": "הילד סוגר את הרשימה ומגלה שהוא כבר בתוך משחקון, בלי הפתיחה ובלי ההדרכה שרצו מאחורי המסך.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h109/director.js (אין בדיקה של BASE.isHomeOpen)",
+      "fix_he": "כשהבית או מסך שלו פתוחים: לעצור את הבמאי (סרט, התחלת משחקון) ואת הקלט לעולם, ולהמשיך בסגירה.",
+      "retest_he": "לפתוח משימות בזמן הסרט, לחכות 40 שניות, לסגור: הסרט ממשיך מאותה נקודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר מעל המסך מזיזה את מצלמת המשחקון הנסתר ולא גוללת את הרשימה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (wheel ב-capture על window, preventDefault + stopImmediatePropagation בכל act)" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.scroll.sh=624 ch=302 (הרשימה כן נגללת בחלון נמוך)" },
+        { "type": "guess", "ref": "בחלון מחשב נמוך בזמן משחקון הגלילה לא תעבוד; לא צולם" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לגלול: הרשימה לא זזה, ומאחורי המסך המצלמה יוצאת למבט־על. כשסוגר הוא לא במקום שעזב.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במאזין הגלגלת: לצאת מיד אם הקלט מעל שכבת DOM של הבית/מסך (.b41) או אם BASE.isHomeOpen().",
+      "retest_he": "חלון 1280×600 בזמן משחקון, פתיחת משימות וגלגול: הרשימה נגללת והמצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק על שורה כבויה: רק צליל, בלי הסבר",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0]: firstStateChange=null, feedback רק 'tap'" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.disabled.change='no visible text change'" },
+        { "type": "code", "ref": "src/game/base141/ui.js:362 (לעומת lockTile ב-ui.js:167 שמנער ואומר מתי ייפתח)" }
+      ],
+      "child_impact_he": "לוחץ ולא קורה כלום. לא ברור אם זה נעול, שבור, או מה צריך לעשות כדי לפתוח.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה כבויה תנער ותגיד בשורה אחת מה פותח אותה, כמו האריחים הנעולים בבית.",
+      "retest_he": "קליק על שורה כבויה: ניעור ושורת הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סגירה במקלדת (Esc) ואין ניווט במקלדת",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false" },
+        { "type": "code", "ref": "src/game/base141/ui.js:195-212" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לחזור למשחק ושום דבר לא קורה; חייב לחפש את החץ הקטן בפינה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "Esc מפעיל את back בכל מסך של הבסיס.",
+      "retest_he": "Esc במסך משימות סוגר אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פריסה של אפליקציה מוגדלת במחשב: שורות ברוחב כל המסך",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls b41-row box [14,70,1572,67]; טקסט משני 12.5px" }
+      ],
+      "child_impact_he": "השם בקצה ימין והמצב בקצה שמאל, 1400 פיקסלים ביניהם; חצי המסך התחתון ריק. נראה כמו טופס ולא כמו משחק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js",
+      "fix_he": "רוחב מקסימלי לרשימה במחשב (כ-900px) או כרטיסים בעמודות, והמצב צמוד לשם.",
+      "retest_he": "צילום 1600×900: הרשימה ממורכזת וקריאה במבט אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם מצויר במלואו מאחורי מסך אטום (2 מיליון משולשים במחשב, מיליון בטלפון)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=185, triangles=1989932" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=107, triangles=1027594, pixelRatio=1.5" },
+        { "type": "code", "ref": "src/game/base141/css.js:74 (.b41-scr אטום, inset:0)" }
+      ],
+      "child_impact_he": "בטלפון: הסוללה והחום עובדים על עולם שאף אחד לא רואה, בזמן שהילד קורא רשימה.",
+      "systemic": true, "layer": "world", "shared_code": "src/main.js (לולאת הציור לא בודקת body.b41-open)",
+      "fix_he": "כשמסך אטום פתוח: לדלג על ציור העולם או לצייר בקצב נמוך.",
+      "retest_he": "renderer.info בזמן מסך פתוח: אפס או מעט קריאות ציור. דורש מכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המסך עצמו יציב: אין שגיאות קונסול, כפתור 'חזור' גדול וברור, והוא לא נותן ניקוד או פריטים, אז אין מה לנצל.",
+    "worst": "הרשימה קבועה לשמונת משחקוני שלבים 0-1, והמסך נפתח לילד רק אחרי שלב 2. אז כל השורות כבויות; וגם בשלב 1 העבודה הנוכחית כתובה 'עוד לא פתוח כאן'.",
+    "prototype": "רשימת שורות ברוחב מלא על רקע כחול שמחליף את העולם, בלי שום פעולה זמינה ובלי קשר להר. וגם העולם ממשיך לרוץ מאחוריו.",
+    "needs_live": [
+      "האם הגלגלת בזמן משחקון באמת מוציאה למבט־על מתחת למסך (קריאת קוד, לא צולם)",
+      "רענון באמצע, כניסה חוזרת והקשות מהירות (מקרי הקצה דולגו ברובוט)",
+      "חום וסוללה בטלפון כשהעולם מצויר מאחורי המסך",
+      "האם קליק על 'חזור' בפינה אף פעם לא נופל על כפתור התפריט החופף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך משימות הוא רשימת DOM שמכסה את כל העולם. בשלב 1 כל השורות כבויות, כולל העבודה שהילד נמצא בה. כשהמסך נפתח לילד באמת (אחרי שלב 2) הוא עדיין מציג רק משחקונים של שלבים 0-1, ולכן כנראה הכול כבוי. העולם ממשיך לרוץ מאחוריו, והגלגלת דולפת אליו. לא מאושר."
+}

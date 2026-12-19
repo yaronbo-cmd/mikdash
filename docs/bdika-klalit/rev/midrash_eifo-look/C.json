@@ -1,0 +1,226 @@
+{
+  "row": "midrash:eifo-look",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום הסיכה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:111 (pointerdown על המפה קובע pin) ; code:src/game/midrash/games/eifo.js:134 (missOf/isRight לפי המרחק)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg (שאלה גדולה + מפה עם שמות + מבט תלת־ממדי זה לצד זה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:34,37 (נכון/לא נכון בלבד, עד 12 אמה; המרחק מוצג אבל לא נספר) ; code:src/game/midrash/index.js:174-177 (הציון = מספר המקומות הנכונים)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:184-186 (כפתור 'שוב' בסיכום מפעיל eifo באותו מצב)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:18-28,33 (9 מקומות קבועים עם מבט פתיחה קבוע, 5 בכל סיבוב: אחרי 2 סיבובים הכול חוזר)" },
+        { "test_he": "אין הצלחה במזל", "result": "fail", "evidence": "measure:still phone/03-pinch-zoom-out.jpg — העזרה ברוחב כ-150 פיקסל CSS ל-187 אמה, עיגול 'נכון' בקוטר כ-20 פיקסל, קטן מקצה אצבע; אין גרירה לכוונון ואין זום במפה (eifo.js:111)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:147 (כפתור 'למקום הבא' מיד אחרי התשובה, בלי המתנה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/midrash/games/eifo.js:111 (הסיכה מצוירת מיד ב-pointerdown, עם צליל ורטט) — זמן אמיתי לא נמדד" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:132-133 (נעילה רק אחרי 'זה המקום שלי' עד 'למקום הבא')" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:139 (win3 + רטט 30 + פרץ חלקיקים על המפה + הודעה ירוקה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:37,139 (סיכה באמה אחת וסיכה ב-11 אמה מקבלות אותה תגובה בדיוק)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם ולא על צעד ביניים", "result": "fail", "evidence": "code:src/game/midrash/index.js:181-184 (בסוף מושלם: רק צליל fanfare וסיכום) ; code:src/game/base141/ui.js:494 (הסיכום מניח שכבר היה מסך 'מושלם!' מלא ומדלג על הזיקוקים — כאן הוא לא היה)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "code:src/game/midrash/games/common.js:28 (burst קטן על המפה) ; code:src/game/midrash/games/eifo.js:164 (פעימת העיגול 2 שניות, לא מכסה)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:39-66 (רק BoxGeometry/CylinderGeometry בצבע אחיד, בלי טקסטורה) ; still:pc/01-open.jpg (הכיור = גליל חום חלק במרכז המסך)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/01-open.jpg ; still:phone/03-pinch-zoom-out.jpg (ה'זהב' לוח חרדל שטוח, הנחושת של הכיור נראית אפורה-חומה, האבן והקיר כמעט באותו גוון)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:62-65 (עמודי המטבחיים = גלילים בני 8 פאות, השולחנות = קופסאות לבנות) ; still:pc/04-right-drag.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg ; still:phone/08-edge-rapid-taps.jpg (קירות וקופסאות; המזבח מזוהה רק בזכות הפס האדום)" },
+        { "test_he": "הדמויות מהסט החדש בתנוחת עבודה, עם אנימציה", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:39-66 (אין אף דמות בסצנה: עזרה ריקה) ; still:pc/05-left-drag-right-side.jpg" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "unknown", "evidence": "code:src/game/midrash/games/eifo.js:25,87,98 (שלושה מצבים: זז עם שלטים, רק מסתכל, תמונה קפואה) ; measure:levels[].skipped='row time budget' (אין צילומים של זז וקפוא)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:87 (שלטים רק במצב זז) ; code:src/game/midrash/games/eifo.js:98 (בקפוא אין סיבוב)" },
+        { "test_he": "אין קיר קושי / יש עלייה מסודרת", "result": "fail", "evidence": "code:src/game/midrash/hub.js:102-105 (שלושת המצבים נפתחים יחד בדרגה 8, בלי סדר) ; code:src/game/midrash/games/eifo.js:30 (NEAR=12 קבוע בכל מצב, אותם 9 מקומות)" },
+        { "test_he": "לא 'רק מספר משתנה' / רמות לא זהות למראה", "result": "unknown", "evidence": "code:src/game/midrash/games/eifo.js:87 (בזז יש שלטים, בשאר אותה סצנה בדיוק) — אין צילומים" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:111 (sfx('ui') — אותו קליק של כל כפתור)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:139 (win3)" },
+        { "test_he": "צליל למושלם", "result": "fail", "evidence": "code:src/game/midrash/index.js:181 (fanfare רק בסוף סיבוב 5/5; אין צליל למקום מדויק במיוחד)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:139 ; code:src/game/midrash/index.js:33 (no → m3fail)" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/midrash/index.js:181 (רק במושלם; סיום רגיל תלוי בסיכום הבסיס) " },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:132 (locked מונע תשובה כפולה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-99 (sfx דרך ערכת הצליל של המשחק; muted() קורא את ההגדרה)" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (שיא אישי)", "result": "pass", "evidence": "code:src/game/midrash/index.js:176-178 (שיא לכל מצב נשמר) ; code:src/game/midrash/hub.js:105 ('שיא x/5' על הכפתור)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/midrash/index.js:177 (השיא נעצר ב-5/5; אחרי שלושה סיבובים מושלמים אין לאן להשתפר; המרחק באמות לא נשמר כשיא)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:18-28 (9 מקומות קבועים עם אותו מבט פתיחה: ילד זוכר את התמונה, לא קורא את המקום)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "na", "evidence": "code:src/game/midrash/index.js:169 (חידון בבית המדרש, לא בונה דבר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "העזרה בנויה מקופסאות וגלילים חשופים, בלי טקסטורה ובלי חומר",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:39-66" },
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד מקבל את המקום הכי קדוש במשחק כקופסאות בצבע חול. הכיור הוא גליל חום שתופס את מרכז המסך, המזבח קופסה עם פס אדום, ההיכל קיר חלק בגובה 100. זה נראה כמו שרטוט, לא כמו משחק מסחרי.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לבנות את המבט מהעולם האמיתי של המשחק (המצלמה של השחקן בתוך המקדש הבנוי), או לפחות להשתמש בנכסי המזבח, הכיור וההיכל של העולם, עם טקסטורת אבן, זהב ונחושת.",
+      "retest_he": "צילום פתיחה בכל אחד מ-9 המקומות: כל חפץ מזוהה בחומרו בלי השם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עזרה ריקה: אין כהנים, אין אש על המזבח, אין עשן ואין קרבנות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:39-66" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" },
+        { "type": "still", "ref": "phone/08-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "הרמזים שכהן אמיתי היה משתמש בהם (אש המערכה, השחיטה בטבעות, הכיור עם כהנים, עשן) לא קיימים. כמה מקומות נראים אותו דבר: קיר, שמיים וקופסה. המשחק נהיה ניחוש של זוויות קיר במקום קריאה של המקום.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/dmuyot/index.js:292",
+      "fix_he": "להוסיף דמויות מהסט של המשחק בעבודה ליד כל עוגן (שוחטים בצפון, כהנים בכיור, עולים בכבש), אש ועשן על המזבח. כל עוגן הוא גם רמז.",
+      "retest_he": "בכל מבט פתיחה יש לפחות עוגן חי אחד שמזהה את הצד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד בינארי: סיכה באמה אחת וסיכה ב-11 אמה שוות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:30,37" },
+        { "type": "code", "ref": "src/game/midrash/index.js:174-178" }
+      ],
+      "child_impact_he": "אין במה להתאמץ אחרי שנכנסים לעיגול. המרחק מוצג באמות אבל לא נספר. במכניקה שהועתקה (GeoGuessr) הניקוד יורד ברציפות עם המרחק, וזה בדיוק מה שגורם לנסות שוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ניקוד רציף לפי מרחק (למשל 100 נקודות עד 3 אמות, יורד עד 0 ב-40), 'מושלם!' מתחת ל-3 אמות, והשיא נשמר כסכום נקודות.",
+      "retest_he": "שתי סיכות במרחק 2 ו-10 אמות מקבלות תוצאה שונה ונראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון העיגול הנכון קטן מקצה האצבע, ואין כוונון של הסיכה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:111" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:76" }
+      ],
+      "child_impact_he": "העזרה במפה ברוחב כ-150 פיקסל, ועיגול 12 האמה בקוטר כ-20 פיקסל. האצבע מסתירה את המקום שבו נוגעים, והסיכה נופלת איפה שהמגע נרשם. ילד שידע איפה הוא עמד עלול לקבל 'לא כאן' בגלל האצבע.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "המפה תראה רק את העזרה (viewBox צמוד), גרירת הסיכה אחרי ההנחה עם זכוכית מגדלת מעל האצבע, או זום במפה.",
+      "retest_he": "ב-800×360: העזרה ממלאת את חלונית המפה, והסיכה זזה בגרירה לפני האישור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "9 מקומות קבועים עם אותו מבט פתיחה: אחרי שני סיבובים זוכרים תמונות",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:18-28,33" },
+        { "type": "code", "ref": "src/game/midrash/index.js:177" }
+      ],
+      "child_impact_he": "5 מתוך 9 בכל סיבוב, וכל מקום נפתח באותה זווית. בסיבוב השלישי הילד מזהה את התמונה ולא קורא את העזרה. השיא נעצר ב-5/5, ואז אין סיבה לחזור.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "נקודות ותחילת מבט מוגרלות בתוך אזורים מוגדרים (בספר הכתובות), יותר מקומות, ושיא לפי נקודות מרחק ולא לפי ספירה עד 5.",
+      "retest_he": "שני סיבובים באותו מצב: אף מבט פתיחה לא זהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' למקום מדויק, ובסוף 5/5 אין מסך מלא ואין זיקוקים",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:139" },
+        { "type": "code", "ref": "src/game/midrash/index.js:181-184" },
+        { "type": "code", "ref": "src/game/base141/ui.js:494" }
+      ],
+      "child_impact_he": "סיבוב מושלם נגמר בצליל ובכרטיס סיכום בלבד. הסיכום מדלג על הזיקוקים כי הוא מניח שהיה כבר מסך 'מושלם!' מלא, אבל בבית המדרש אין כזה. ההישג הכי גדול מקבל פחות חגיגה ממה שמצפים.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/base141/ui.js:494",
+      "fix_he": "להוסיף לבית המדרש מסך 'מושלם!' מלא לפני הסיכום (כמו perfectScreen של הבמאי), ו'מושלם!' קופץ מהסיכה כשהיא קרובה מאוד.",
+      "retest_he": "סיבוב 5/5: מסך זהב מלא ואז הסיכום; סיכה מתחת ל-3 אמות: המילה קופצת מהמפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושת המצבים נפתחים יחד, בלי עלייה בקושי בתוך מצב",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/hub.js:102-105" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:25,30" },
+        { "type": "measure", "ref": "levels[].skipped='row time budget' (זז וקפוא לא צולמו)" }
+      ],
+      "child_impact_he": "ילד יכול לקפוץ ישר לתמונה קפואה ולהיכשל, או להישאר ב'זז' עם השלטים לנצח. אין כלל חדש מהמקורות בשום שלב; רק מוריד עזרה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סדר פתיחה: זז ← מסתכל ← קפוא, כל אחד נפתח בשיא מסוים בקודם; ברמות גבוהות עיגול נכון קטן יותר ומקומות עדינים (בין האולם למזבח, לשכות).",
+      "retest_he": "שמירה חדשה בדרגה 8: רק 'זז' פתוח; אחרי 4/5 נפתח 'מסתכל'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התשובה מוצגת רק על המפה הקטנה; המבט התלת־ממדי לא מגיב",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:136-146" }
+      ],
+      "child_impact_he": "אחרי התשובה החלון הגדול נשאר כמו שהיה. הילד לא רואה מלמעלה איפה עמד ואיפה סימן, וזה הרגע הכי מלמד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "אחרי התשובה המצלמה עולה למבט על, עם עמוד במקום האמיתי וסיכה במקום שסומן, וקו ביניהם.",
+      "retest_he": "רצף פריימים אחרי 'זה המקום שלי': המצלמה עולה ושני הסימנים בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחת הסיכה משמיעה את אותו קליק של כל כפתור",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:111" }
+      ],
+      "child_impact_he": "הרגע שבו מחליטים 'אני כאן' נשמע כמו לחיצה על תפריט.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל נעיצה ייחודי לסיכה, וצליל נפרד למקום מדויק.",
+      "retest_he": "קריאות sfx שונות לסיכה, לכפתור ולתשובה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה טובה: לעמוד בעזרה, להסתובב ולסמן על המפה זו משימה מרחבית אמיתית שמלמדת את מבנה המקדש, והתשובה מראה קו מהסיכה אל המקום ואת המקור (eifo.js:136-143).",
+    "worst": "הסצנה: קופסאות וגלילים בעזרה ריקה בלי אדם אחד, והכיור כגליל חום במרכז המסך (pc/01-open.jpg). בנוסף הניקוד בינארי ו-9 מקומות קבועים, כך שאחרי שני סיבובים זוכרים תמונות.",
+    "prototype": "כל הסצנה התלת־ממדית (eifo.js:39-66) היא אבטיפוס: בלי טקסטורות, בלי דמויות, שמיים כחולים חלקים במקום העולם של המשחק. גם המעבר לתשובה רק על מפה סטטית.",
+    "needs_live": [
+      "האם ילד בן 10 נהנה ורוצה סיבוב נוסף",
+      "רגישות הגרירה לסיבוב המבט בטלפון ובעכבר",
+      "האם אפשר לפגוע בעיגול של 12 אמה באצבע בטלפון אמיתי",
+      "עוצמת הצלילים win3/m3fail/fanfare",
+      "קצב פריימים של ה-renderer הנפרד בטלפון",
+      "מצבי 'זז' ו'קפוא' לא צולמו (row time budget)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בפתח האולם יש לוח זהב מלא (20×40) שנראה כמו דלת זהב סגורה",
+      "rule_or_source": "src/game/midrash/games/eifo.js:56 box(gold, -76.2, -10, 0.4, 20, 40); משנה מדות ג, ז: 'פתחו של אולם גבהו ארבעים אמה ורחבו עשרים' — לבדוק אם היו לאולם דלתות",
+      "verified": false
+    },
+    {
+      "claim_he": "המקום 'בצפון העזרה, מול ההיכל' מקבל מקור מדות ה, א, שעוסק במידות העזרה ולא בצפון",
+      "rule_or_source": "src/game/midrash/games/eifo.js:26 src: 'משנה מדות ה, א'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה (GeoGuessr בעזרה) מעניינת ומלמדת, אבל הניקוד בינארי, יש 9 מקומות קבועים, ובטלפון העיגול הנכון קטן מהאצבע. הסצנה היא קופסאות וגלילים בעזרה ריקה בלי דמויות ובלי חומרים: placeholder מוכח. אין 'מושלם!' ואין מסך מלא בסוף סיבוב מושלם."
+}

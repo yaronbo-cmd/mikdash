@@ -1,0 +1,252 @@
+{
+  "row": "s3:stage=3",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (זווית הקורה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:164-169 (הניקוד 40/20/10 לפי סטיית dp, m-sorag.js:27 beamScore)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg ו-pc/10-stage-90s.jpg: ההוראה מדברת על בד אדום ועל סימן ברצפה, ושניהם לא בפריים; 70 שניות אותו מסך" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:167 ('+40 · הבד נעלם' / '+20 · מציץ' / '+10 · השבר נשאר')" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:502 (שליפת פין ויישור מחדש קיימים רק בסגירה); לא נראה בצילום" },
+        { "test_he": "אין חזרות מיותרות ואין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:158 ו-:700 (כל קורה ו כל מוט מתחילים בנגיעה בכפתור צד 'נועצים'/'מוט הכיוון' שאין בה מיומנות); 26 קורות באותו מחזור" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:162 (המתנה 1.1 ש' אחרי מוט הכיוון), :171 (0.9 ש'), :311-312 (5.6 ש' של הנטייה בסוף רמה א)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:166 (צליל, רטט ומילה מיד בנעילה); measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא נתן קלט, אין מדידה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:162 (aimWait 1100ms), :171 (900ms), :329 (700ms)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:166-169 (צליל joint, רטט 20, מילה צפה, X.hit)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:166,169 + src/game/juice.js:224 — אותו צליל joint לכל ציון, ו-X.hit עם text '' מנגן 'ui'; אין X.quick ואין 'מושלם!' (רק צבע המילה שונה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:555 (סגירת הטבעת), act-hish.js:93 (הסיום), director.js perfectScreen בסוף מעשה" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:v2.burst — אין רצף פריימים של פגיעה בשלב הזה" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:74-75 (מוט המטרה = גליל 8 צלעות, הבד = מישור שטוח 1×1 MeshBasic בלי תאורה); :119-120 (מוט הכיוון = שתי קופסאות MeshBasic); :95-96 (שכבת הסריג = מישור עם טקסטורה שקופה); still:pc/07-stage-20s.jpg (מקל שחור חלק)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "code:src/game/h145/world3.js:37-47 (חומרים שונים לעץ, אבן, זהב); אין צילום של עבודה עם עץ ואבן יחד" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:74-75,91-93,119-120,125 (BoxGeometry/CylinderGeometry/PlaneGeometry חשופים בצבע אחיד ו-flatShading)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (המוט כמעט כולו מאחורי פס ההוראה וה-HUD; הבד והסימן לא נראים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:597 (swapDmut לממונה); still:pc/07-stage-20s.jpg — אין דמות ליד העבודה; המוט 'נועץ' בלי ידיים" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:1-21 (א: שכבה אחת; ב: שכבה שנייה ומבחן דחיפה; ג: פינה בשתי עיניים, סגירה ומבחן רוח); code:src/game/h145/act-ot.js:9 (חריץ רחב/צר/שתי שורות)" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] — לא צולמו רמות 2 ו-3" },
+        { "test_he": "העזרה יורדת", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:162 (סטיית פתיחה אקראית 30–60 dp בכל רמה; אין צל-יעד ברמה א שנעלם אחר כך)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/h145/plan3.js:82 (המעבר לרמה ב אוטומטי אחרי שני מקטעים, בלי תלות בכוכבים) — דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:161,187,212 (wood, thud, creak)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:166 (joint), act-ot.js:239 (chime עולה ברצף)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:166 (joint לכל ציון) + src/game/juice.js:224 (text ריק → 'ui'); רק act-ot.js:239 מבדיל" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:190,208 (soft) ו-A0.damage" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:553 (chime לכל נקודה), act-hish.js (fanfare)" },
+        { "test_he": "כל הצלילים קיימים בערכה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:528,568 sfx('wind') — אין 'wind' ב-KIT של src/game/audio.js:160, ו-audio.js:472 יוצא בשקט" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:270 (הגל מגביל את הנקישות אחרי הארבע הראשונות) — דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess: הגדרות כלליות של המשחק, לא נבדק בשלב" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h145/plan3.js:62-64 (כל זווית קורה, שכבה, כתם נשמרים), pack3.js:70 (rest מצייר את הטבעת מהשמירה)" },
+        { "test_he": "רמה עולה בביקור חוזר", "result": "fail", "evidence": "code:src/game/h145/plan3.js:101 (canDo מחזיר false למקום שכבר נעשה; open() לא מציע אותו שוב)" },
+        { "test_he": "שיא אישי ורואים שיפור", "result": "unknown", "evidence": "code:src/game/h145/plan3.js:141 (st.best של רצף בלבד; לא נראה בצילום)" },
+        { "test_he": "עבודה חופשית אחרי השלב (כלל 10, 58)", "result": "fail", "evidence": "code:src/game/h145/pack3.js:68 (finale מסמן ended; אין מקום שנשאר פתוח לתיקון או לעוד בנייה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הצעד הראשון לא מובן: ההוראה מדברת על בד אדום וסימן ברצפה שלא בפריים, והמוט תלוי באוויר",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:326-330 (המוט ב-y+3, המצלמה מכוונת ל-y+2, הבד ב-y+6.5)" },
+        { "type": "measure", "ref": "profiles.pc.stills 07–10: אותו מסך מ-+20 עד +90 שניות" }
+      ],
+      "child_impact_he": "הילד רואה מקל שחור תלוי באוויר וכפתור דגל. הוא מחפש בד אדום וסימן ואינו מוצא. בטלפון המקל מוסתר מאחורי פס ההוראה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להעמיד את המצלמה כך שהמוט כולו, הבד והסימן בפריים; להוריד את המוט עד לסימן בתנועה; להראות סימן ברור ברצפה.",
+      "retest_he": "צילום של צעד המוט ב-800×360 וב-1600×900: הבד, המוט והסימן גלויים, לא מתחת ל-HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהילד פועל עליהם הם פרימיטיבים חשופים: גליל, קופסאות ומישורים שטוחים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:74-75 (גליל 8 צלעות ומישור 1×1 בלי תאורה)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:91-96,119-120,125 (עמודים, קורת ראש, אדן ומוט כיוון = BoxGeometry; שכבת הסריג = PlaneGeometry שקוף)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (מוט שחור חלק בלי פרטים)" }
+      ],
+      "child_impact_he": "המוט נראה כמו מקל שחור של תוכנת שרטוט, והבד הוא ריבוע שטוח. זה מרגיש אבטיפוס ולא עבודת עץ אמיתית.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:199 (המשפחה כולה בונה חפצים פרוצדורליים)",
+      "fix_he": "מודלים אמיתיים למוט, לבד (בד מתנופף עם קפלים), לאדן, לעמודים ולסריג עם פסים בעלי עובי; חומר עץ עם טקסטורה.",
+      "retest_he": "צילום קרוב של מוט, אדן ושכבת סריג בגודל העבודה: נפח, חומר עץ, בלי משטח שטוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל קורה ומוט מתחילים בכפתור צד שאין בו מיומנות",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:158 ('נגיעה בכפתור')" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:700-711 (A.button 'נועצים', 'מוט הכיוון', 'מוט הסגירה', 'עין 1/2')" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (כפתור הדגל בפינה)" }
+      ],
+      "child_impact_he": "לחיצה על כפתור עגול בפינה מתקדמת בלי לעשות כלום בעולם. 26 קורות, וכל אחת מתחילה ככה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:44-197 (כפתורי הפינה של act3d)",
+      "fix_he": "לנעוץ את המוט במחווה בעולם (גרירה למטה על המוט עצמו), ולאחד את מוט הכיוון עם תחילת הכיוון.",
+      "retest_he": "קוד: אין A.button לצעד שאין בו החלטה; צילום: אין כפתור צד בצעד המוט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זמן מת ונעילות קלט בכל מחזור קורה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:162 (1.1 ש')" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:171 (0.9 ש')" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:311-312 (5.6 ש' של נטייה בסוף מקטע ברמה א)" }
+      ],
+      "child_impact_he": "אחרי כל לחיצה מחכים שנייה עד שאפשר לפעול. ב-26 קורות זה מצטבר לדקה של המתנה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לכוון מיד; להעביר מצלמה במקביל לקלט; לקצר את הנטייה או לאפשר לדלג.",
+      "retest_he": "יומן אירועים: הזמן מנגיעה עד שהקלט הבא נקלט, מתחת ל-300ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צעד מושלם בסורג ובמעלות בלי 'מושלם!', בלי הבזק זהב על החפץ ובלי צליל משלו",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:166-169 (joint לכל ציון; X.hit עם text '')" },
+        { "type": "code", "ref": "src/game/juice.js:224 (text ריק → צליל 'ui')" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:52 (X.hit בלבד)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (רק A.drain קורא X.quick, ושלב 3 לא עובר דרכו)" }
+      ],
+      "child_impact_he": "קורה ישרה לגמרי וקורה עקומה נשמעות אותו דבר. הילד לא מקבל את רגע ה'מושלם!' שבשאר השלבים (כלל 64).",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:598 (hit) ו-:888 (quick)",
+      "fix_he": "לקרוא ל-X.quick בכל ציון זהב בסורג ובמעלות, ולתת צליל נעילה שונה ל-40.",
+      "retest_he": "קוד: כל ציון 40 קורא X.quick; משחק: 'מושלם!' וצליל עולה בקורה מושלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל הרוח לא קיים: הסערה ומבחן הרוח שקטים",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:528,568 (sfx('wind'))" },
+        { "type": "code", "ref": "src/game/audio.js:160,472 (אין 'wind' ב-KIT; play יוצא בלי צליל)" }
+      ],
+      "child_impact_he": "רגע השיא של הסגירה, מבחן הרוח, ואירוע הלילה מופיעים בלי קול רוח. הדרמה נעלמת.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:472",
+      "fix_he": "להוסיף 'wind' לערכה (או להשתמש בערוץ ה-BEDS), ולהתריע בקוד על שם צליל שלא קיים.",
+      "retest_he": "קוד: KIT.has('wind') אמת; יומן צלילים במבחן הרוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קו זהב צהוב על הרצפה ומסגרות שקופות במקום סימוני אתר",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h145/world3.js:39,233 (חומר gold וקו רצפה)" }
+      ],
+      "child_impact_he": "הסורג העתידי מסומן בקו צהוב ובקופסאות שקופות כמו בעורך. נראה כמו סימון תוכנה ולא כמו אתר בנייה.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבחון עם בעל המשחק: חבל מתוח ויתדות או קו סיד במקום קו זהב (כלל 9), גם אם האפיון בחר בשרטוט זהב.",
+      "retest_he": "צילום של אתר הסורג לפני העבודה: סימני אתר ולא קו צהוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: מקום שנבנה נסגר, ואין עבודה חופשית אחרי הסיום",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/plan3.js:101 (canDo: מקום שנעשה לא נפתח שוב)" },
+        { "type": "code", "ref": "src/game/h145/pack3.js:68 (finale)" }
+      ],
+      "child_impact_he": "ילד שקיבל כוכב אחד בקורה לא יכול לחזור וליישר אותה, למרות שהאפיון מבטיח זאת עד סגירת הטבעת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לאפשר ביקור חוזר בכל מקום בנוי (שחרור קורה, שיפור ציון), ולהשאיר מקום פתוח לעבודה חופשית אחרי הסיום (כללים 2, 10, 58).",
+      "retest_he": "אחרי מקטע של כוכב אחד: הולכים אליו, הוא נפתח, ומשפרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות לא נראו בצילום, והעזרה לא יורדת בקוד",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "levels=[]" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:162 (אותה סטיית פתיחה בכל רמה)" }
+      ],
+      "child_impact_he": "הכללים החדשים קיימים, אבל ברמה א אין צל שמראה את היעד, ואין עזרה שנעלמת אחר כך.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה א: לרכך (סובלנות רחבה או צל של הקו); ברמה ב ו-ג: להסיר.",
+      "retest_he": "לצלם רמות א, ב, ג באותו מקום ולהשוות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: כיוון קורה בעין מול מוט רחוק, שסטייה בה נראית מרחוק ונשארת בעולם. זה כישור אמיתי שהתוצאה שלו נשמרת.",
+    "worst": "הצעד הראשון: מקל שחור תלוי באוויר, הוראה על בד וסימן שלא רואים, וכפתור צד. 70 שניות באותו מסך.",
+    "prototype": "המוט, הבד, האדן, העמודים והסריג הם גליל, קופסאות ומישורים שטוחים. קו זהב צהוב במקום סימוני אתר.",
+    "needs_live": [
+      "האם כיוון הקורה בעין כיף ומובן לבן 8",
+      "תחושת המשקל והשיהוי של הקורה",
+      "קצב הגל וההמתנות בין צעדים",
+      "האם 26 מחזורי קורה מרגישים חוזרים",
+      "עוצמת הצלילים והאם יש הצטברות בגל",
+      "האם האפקטים מסתירים את הקורה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "כותרת הסיום מייחסת למידות ב, ג 'שלושה עשר עמודי זיכרון ושש כתובות אזהרה'. במשנה יש שלוש עשרה פרצות והשתחוויות, לא עמודים; הכתובות הן מיוספוס ומהממצא (CIIP), לא מהמשנה. גם האפיון עצמו קורא להם 'סימן זיכרון: פס עץ'.",
+      "rule_or_source": "src/game/h145/pack3.js:57 מול docs/specs/shlav-03-he.md:585-587 ו-:694-697; כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של כיוון בעין מעניינת ויש לה תוצאה בעולם, אבל הצעד הראשון לא מובן: הבד והסימן לא בפריים, והמוט תלוי באוויר. החפצים שהילד פועל עליהם הם פרימיטיבים, הצעדים מתחילים בכפתור צד, יש המתנות, ובסורג אין 'מושלם!' ואין צליל רוח. לא מאושר."
+}

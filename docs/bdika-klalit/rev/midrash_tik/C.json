@@ -1,0 +1,199 @@
+{
+  "row": "midrash:tik",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (כאן: הסקה מהרמזים ובחירת מילים)", "result": "pass", "evidence": "code:src/game/midrash/tik/rules.js:46-56 (כל זירה דורשת צירוף של 3 רמזים, נבדק ב-unique) ; still:phone/05-play-early.jpg" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/01-open.jpg (שורת פתיחה 'מה ידוע על קרבן הבהמה שבתיק?', חורים נעולים 🔒 וחור 'הקרבן' מסומן) — מובנות לילד דורשת בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/midrash/index.js:150 (pts = right*20 בכל משחק חוזר, בלי 'תשלום רק על שיפור' שבאיפיון §9) ; code:src/game/midrash/tik/rules.js:90-96 (כל סיבוב = בדיוק 6 התשובות, אחת מכל קרבן, הכרטיס האחרון נפתר בהשמטה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:165 (next:'שוב' → combo(game))" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/midrash/tik/rules.js:46-56 (רק 2 זירות לכל תשובה: אחרי 2-3 סיבובים הילד זוכר ולא מסיק) ; code:src/game/midrash/tik/index.js:104,115,95 (נעילת 600ms + 'המשך' + 'לכרטיס הבא' = שתי נגיעות ניווט לכל כרטיס)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.phone.eventLog.inputs[*].firstFeedback=sound 'ui', dWallMs 85-137 (זמן קיר, בלי כרטיס מסך) ; measure:profiles.pc.eventLog.inputs dWallMs 0-6" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:104 (await sleep(600) עם הבזק לפני שמופיעה ההוכחה; אחר כך מודאל שחוסם עד 'המשך')" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:103-114 (צליל win3, רטט 40, הבזק זהוב, חותמת 'פוענח' באנימציה) — לא צולם: הרובוט לא פתר אף כרטיס" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:103,113 (כרטיס בניסיון ראשון וכרטיס אחרי 3 ניסיונות מקבלים אותו צליל ואותה חותמת; ההבדל רק במילים 'בניסיון ראשון!') ; code:src/game/midrash/index.js:155 (fanfare רק בסוף סיבוב מושלם)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/midrash/index.js:165 (perfect רק בסיכום הסיבוב)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:104,147 (הבזק 600ms ואז מודאל ההוכחה מכסה את הכרטיס כולו עד נגיעה) — מכוון, אבל עובר את הרף" },
+        { "test_he": "טעות לא 'משתנה בשקט'", "result": "pass", "evidence": "still:phone/09-miss.jpg (טוסט אדום 'לא נכון. בדוק שוב…' + צליל m3fail, measure:profiles.phone.play.events)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:44-48,133-169 (מסך DOM בלבד: כרטיסי טקסט, אין תמונה של הקרבן, הכלי או המקום) ; still:pc/09-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "code:src/game/midrash/tik/index.js:12-18 (רק 5 אייקוני SVG קטנים לסוג הרמז)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/01-open.jpg (בפריסה של 1600×900 הכרטיס תופס פס עליון של כ-150px וכ-70% מאזור העבודה ריק) ; code:src/game/midrash/tik/index.js:138,157 (גדלי גופן קבועים, בלי התאמה למסך גדול)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/07-play-mid.jpg (בטלפון הפריסה מלאה וקריאה: זירה מימין, כרטיס משמאל, צבע לכל סוג חור)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:113 (גם ב'פוענח' אין דמות: לא כהן, לא ממונה) ; still:phone/01-open.jpg" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/midrash/index.js:128 (play('tik', 2) — רמה אחת בלבד) ; code:src/game/midrash/tik/index.js:29-32 (run לא מקבל רמה) ; האיפיון §8 'מדרגה 6 כל כרטיס מקבל גם גרסת רמה 3' לא מומש" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:121,123 (אותו רמז 'קרוב' ואותו 'הראה את הפתרון' אחרי 3 ניסיונות, תמיד)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:123-124 (אחרי 3 ניסיונות אפשר לראות פתרון ולהמשיך)" },
+        { "test_he": "שלושת התיקים (#tik2, #tik3) נבדלים בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (לא צולמו); מהקוד הם תוכן אחר על אותו מנוע, לא קושי עולה: code:src/game/midrash/tik/makom.js:99 given:[] , avoda.js:111" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:58,77,87 sfx('ui') ; measure:profiles.phone.eventLog.inputs firstFeedback=sound ui" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:103 sfx('lock') → win3 (src/game/midrash/index.js:33)" },
+        { "test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:103 (כרטיס ראשון-נכון = אותו win3); fanfare רק בסוף סיבוב מושלם src/game/midrash/index.js:155" },
+        { "test_he": "צליל לטעות, ונבדל מ'כמעט'", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:119-122 (m3fail גם ל'קרוב' וגם ל'לא נכון')" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/midrash/index.js:155,165 (fanfare/סיכום BASE.summary)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.phone.play.events (5 m3fail ברצף מהגשות חוזרות; עוצמה והצטברות דורשות בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-98 (sfx דרך המשחק, מכבד muted)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/midrash/index.js:139-149 (נשמר best/passed בלבד; אין רמה עולה; אין תוצאה בעולם)" },
+        { "test_he": "החוויה בביקור חוזר שונה", "result": "fail", "evidence": "code:src/game/midrash/tik/rules.js:46-56 (12 זירות, 2 לכל תשובה; כל סיבוב 6 תשובות קבועות) ; still:phone/15-edge-reload.jpg (אחרי רענון: שוב 'כרטיס 1 מתוך 6' וזירה אחרת מאותו מאגר)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/midrash/index.js:157 (שורה 'כרטיסים נכונים בניסיון ראשון X מתוך 6' ו'עבר! (נרשם)')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההסקה מתמוטטת לזיכרון והשמטה: כל סיבוב = 6 התשובות הקבועות, ורק 2 זירות לכל תשובה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tik/rules.js:46-56" },
+        { "type": "code", "ref": "src/game/midrash/tik/rules.js:90-96" },
+        { "type": "code", "ref": "src/game/midrash/tik/makom.js:61-68" }
+      ],
+      "child_impact_he": "בסיבוב הראשון זו חקירה אמיתית. אבל כל סיבוב מכיל בדיוק את ששת הקרבנות, אחד מכל אחד, אז הכרטיס האחרון נפתר בהשמטה. ואחרי 2-3 סיבובים הילד מזהה את הזירה ('בא עם לחם' = תודה) בלי לחשוב. ב-Golden Idol כל תיק הוא חידה חד-פעמית; כאן אותה חידה חוזרת.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מחולל זירות: לבנות זירה מצירוף אקראי של רמזים שעובר unique() (המנוע כבר קיים), לא מרשימה קבועה. לא לכלול כל תשובה בכל סיבוב (6 מתוך 8, עם חזרות), ולהוסיף מסיחים (עולה, פסח) כתשובות אפשריות.",
+      "retest_he": "10 סיבובים עם seed שונה: לא יותר מ-20% זירות זהות, והכרטיס האחרון לא נקבע בהשמטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי שם הקרבן, שאר הכרטיס הוא בחירה מ-2-3 אפשרויות, וחלק מהחורים כבר מולאו מהרמזים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tik/index.js:21-28,33-35" },
+        { "type": "code", "ref": "src/game/midrash/tik/rules.js:108" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" }
+      ],
+      "child_impact_he": "המאגר מסונן לפי החור: ל'איפה' יש רק 'בעזרה / בכל העיר'. שלושה מחמשת החורים ממולאים מראש מהרמזים. הילד מנחש 50/50 ולא באמת ממלא תיק. ב'מקום ועבודה' כל 'מה עושים בו' שייך לדבר אחד בלבד, אז זו התאמה ולא הסקה.",
+      "systemic": false, "layer": "levels", "shared_code": "src/game/midrash/tik/index.js:21",
+      "fix_he": "ברמה גבוהה להציג מאגר מעורב לכל החורים ולא לנעול חורים מהרמזים; להוסיף מילים מסיחות (למנוייו, בלילה עד חצות) גם בכרטיס הקרבן.",
+      "retest_he": "בכרטיס רמה 3: לכל חור לפחות 4 אפשרויות ואף חור לא ממולא מראש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין רמות: התיק תמיד ברמה אחת, העזרה לא יורדת, ו'גרסת רמה 3' מהאיפיון לא קיימת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/index.js:128" },
+        { "type": "code", "ref": "src/game/midrash/tik/index.js:29-32,121-124" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ילד שעבר את התיק פעם אחת חוזר לאותו קושי בדיוק, עם אותו רמז 'קרוב' ואותו 'הראה את הפתרון'. אין מה לכבוש.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/midrash/index.js:134",
+      "fix_he": "פרמטר רמה ל-run: ר2 כמו היום; ר3 בלי חורים נעולים, 4 רמזים עם רמז מטעה שאינו שולל, בלי 'קרוב' ובלי 'הראה פתרון' (כמו מבחן דרגה).",
+      "retest_he": "צילום כרטיס ר2 ור3 של אותה תשובה: מספר החורים, הרמזים והעזרה שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזירה היא רשימת משפטים: הוחסר החצי החזותי של Golden Idol, ובמחשב רוב המסך ריק",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/tik/index.js:44-48,138,157" }
+      ],
+      "child_impact_he": "ב-Golden Idol מסתכלים על תמונה ומגלים בה רמזים. כאן הילד קורא שלוש שורות טקסט. במחשב הכרטיס הוא פס דק למעלה וכ-70% מהמסך ריק, וזה נראה כמו טופס ולא כמו משחק בלשי. אין דמות, אין קרבן, אין מקום.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/midrash/tik/index.js:133",
+      "fix_he": "זירה מאוירת (העזרה עם הבהמה, הלחם, צד הצפון) שבה הרמזים הם נקודות לנגיעה; בהוכחה לשים את הקרבן או הכלי בצופה התלת-ממדי הקיים (tsofe). פריסה שמתמלאת במסך רחב (גופן ומרווחים לפי vh).",
+      "retest_he": "צילום 1600×900: הכרטיס והזירה ממלאים לפחות 70% מהגובה, ויש בזירה איור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד משלם שוב ושוב על אותו תיק (20 לכרטיס בכל משחק חוזר)",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/index.js:150-151" },
+        { "type": "code", "ref": "src/game/ulam/base.js:26-31" }
+      ],
+      "child_impact_he": "ילד שזכר את 12 הזירות מרוויח 120 נקודות בכל סיבוב בלי לחשוב. הסיבה לחזור הופכת לחריש נקודות במקום שיפור. האיפיון §9 קובע תשלום רק על שיפור.",
+      "systemic": false, "layer": "other", "shared_code": "src/game/midrash/index.js:150",
+      "fix_he": "לשלם רק על הפרש מעל rec.best (כמו scoreRound של הסיבובים הרגילים), והבונוס 100 רק בפעם הראשונה (קיים).",
+      "retest_he": "שני סיבובים מושלמים ברצף: השני משלם 0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מושלם' לא נבדל: כרטיס בניסיון ראשון וכרטיס אחרי 3 ניסיונות מקבלים אותו צליל ואותה חותמת; 'קרוב' ו'לא נכון' אותו צליל",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tik/index.js:103,113,119-122" },
+        { "type": "measure", "ref": "profiles.phone.play.events: 5× m3fail" }
+      ],
+      "child_impact_he": "הרגע הגדול של 'פיצחתי בפעם הראשונה' נשמע בדיוק כמו פתרון אחרי ניחושים. 'קרוב!' שאמור לעודד נשמע כמו כישלון.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/midrash/index.js:33",
+      "fix_he": "צליל וחותמת זהובה ('פוענח בניסיון ראשון') לכרטיס ראשון-נכון; צליל רך ועולה ל'קרוב'.",
+      "retest_he": "יומן הצלילים: שלושה שמות שונים לכרטיס ראשון-נכון, לכרטיס מאוחר ול'קרוב'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'הראה את הפתרון' מוכפל בכל הגשה שגויה נוספת",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/midrash/tik/index.js:123-126" }
+      ],
+      "child_impact_he": "אחרי כמה הגשות שגויות מופיעים שלושה כפתורים זהים 'הראה את הפתרון' שדוחקים את 'הגש'. נראה שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להוסיף את הכפתור רק אם הוא לא קיים (או לקרוא ל-drawCard אחרי הגשה שגויה ולצייר אותו שם).",
+      "retest_he": "5 הגשות שגויות: כפתור 'הראה את הפתרון' אחד בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגשה של אותו כרטיס שגוי בלי שינוי נספרת כניסיון ופותחת את הפתרון",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs: 5 נגיעות רצופות ב-button.u-btn.mt-go" },
+        { "type": "code", "ref": "src/game/midrash/tik/index.js:98-100,123" }
+      ],
+      "child_impact_he": "שלוש נגיעות מהירות ב'הגש' בלי לחשוב, והתשובה נחשפת. אין עונש מעבר לניקוד הראשון, אבל זה מלמד לוותר.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להשבית 'הגש' עד שמשנים לפחות מילה אחת מאז ההגשה הקודמת.",
+      "retest_he": "הגשה שגויה ואז נגיעה ב'הגש' בלי שינוי: לא נספר ניסיון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנוע הלוגי: כל זירה נבדקת שמובילה לתשובה אחת בלבד, ומסך 'פוענח' מראה רמז אחרי רמז מה הוא שלל ומה נשאר, עם מקור. זו הסקה אמיתית ולא שאלון (rules.js:61-68, index.js:106-113).",
+    "worst": "החידה לא מתחדשת: 12 זירות קבועות, כל סיבוב מכיל את כל 6 התשובות, ורוב החורים הם 50/50 או ממולאים מראש. אחרי שני סיבובים זה זיכרון, והניקוד ממשיך לשלם.",
+    "prototype": "המסך כולו: טופס DOM בלי איור, בלי דמות ובלי תלת-ממד; במחשב פס דק ומסך ריק. אין רמות, ו-#tik2/#tik3 לא צולמו בכלל.",
+    "needs_live": [
+      "האם ילד בן 8-10 קורא את שלוש שורות הזירה ומבין שצריך להסיק (עומס קריאה)",
+      "האם הילד רוצה סיבוב שני ושלישי",
+      "עוצמת הצלילים ui/win3/m3fail ותחושת ההבזק והחותמת",
+      "צילום של כרטיס שנפתר ומסך 'פוענח' וסיכום הסיבוב (הרובוט לא הגיע אליהם)",
+      "צילום #tik2 ו-#tik3 (דולגו בגלל תקציב זמן)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקת הסקה טובה בבסיס (רמזים שבאמת שוללים, והוכחה עם מקורות), אבל היא נשחקת מהר: מאגר זירות קבוע, כל התשובות בכל סיבוב, חורים של 50/50, ואין רמות. המראה הוא טופס טקסט בלי איור ובלי דמות, ובמחשב רוב המסך ריק; הניקוד משלם שוב על כל משחק חוזר. לא מאושר."
+}

@@ -1,0 +1,257 @@
+{
+  "row": "midrash:shemot-8-1",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (כאן: ידע, איזה זוג לבחור)", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:72-92" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/01-open.jpg (\"חברו כל שאלה לתשובה שלה\")" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:87 — זוג שגוי אחד מסמן כשגויה גם שאלה שהילד לא ניסה; still:phone/11-end-budget.jpg (2 נקודות אדומות) מול measure:profiles.phone.play.scriptLog (טעות אחת בלבד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:230-233 (\"סיבוב נוסף\" → play שוב)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה / אין חזרות מיותרות", "result": "fail", "evidence": "still:phone/11-end-budget.jpg — הלוח האחרון הוא שאלה אחת מול 3 תשובות ששתיים מהן מופרכות (\"דבש ומים\"); code:src/game/midrash/data.js:22 — כל הקבוצה ברמה 1 היא 7 שאלות, אותן 7 בכל סיבוב" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[*].firstFeedback.dGameMs=0 (צליל ui ונעיצת 'נבחר')" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:83,96-99 (המתנה 600+900+900ms רק בין לוחות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:80-81 (חלקיקים, דהייה, צליל win3, רטט 15ms)" },
+        { "test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:99 (\"לוח נקי!\" + קרניים + fanfare רק ללוח בלי טעות)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם ולא על צעד ביניים", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:99 — קרני זהב על כל המסך אחרי לוח 1 מתוך 2" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/07-hit.jpg (חלקיקים דלילים, הלוח גלוי)" },
+        { "test_he": "כלל בעל המשחק 51/64: מספר שעף, רצף, הבזק דופמין בכל הצלחה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:80-83 — אין +10, אין רצף, אין 'מושלם!' מהמקום; measure:profiles.phone.dom.controls (gm-sc מכוסה ב-div.mg-top/mg-q)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי וחומר מזוהה", "result": "na", "evidence": "code:src/game/midrash/games/common.js:65-76 — חידון DOM; לפי האפיון אין כאן חפץ תלת-ממדי" },
+        { "test_he": "אפס נכסי placeholder / האיורים שהאפיון דורש קיימים", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:55-58 (כרטיסי טקסט בלבד) מול docs/specs/beit-midrash-he.md §3.1 ר1 \"איור ↔ שם\"; still:phone/01-open.jpg" },
+        { "test_he": "קריא ומזוהה ב-800×360", "result": "pass", "evidence": "still:phone/01-open.jpg; measure:profiles.phone.dom.controls ms-c font=16" },
+        { "test_he": "פריסה שנראית כמו משחק ולא כמו טופס, גם במחשב", "result": "fail", "evidence": "still:pc/07-hit.jpg — רצועת כרטיסים צרה באמצע מסך 1600×900, כ-60% קלף ריק; חורים שנשארים אחרי זוג (common.js:74 visibility:hidden)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "code:src/game/midrash/index.js:57 — שכבת DOM מלאה, אין דמויות בחידון" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד ובצילום)", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:35-110 — run לא קורא את o.lv בכלל; ר3 (ספר נפתח) ור4 (מחברת) מהאפיון §3.1 לא ממומשות" },
+        { "test_he": "יש רמות לקבוצה הזו במשחק הזה", "result": "fail", "evidence": "code:src/game/midrash/data.js:22 unitsOf — קבוצה 8: שמות ר1=7, ר2=0, ר3=1, ר4=0 (נבדק בהרצת unitsOf)" },
+        { "test_he": "העזרה יורדת / אין קיר קושי", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:26-33 — הקושי היחיד הוא 1–2 תשובות פיתיון; אין שלב בלי פיתיון או עם יותר זוגות" },
+        { "test_he": "הקישור השני (השערים 8-1) הוא סיבוב אמיתי", "result": "fail", "evidence": "code:src/game/midrash/data.js:25 — shearim קבוצה 8 ר1 = 2 פריטים בלבד; measure:levels[0].skipped=\"row time budget\" (לא צולם)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/ulam/kit.js:19-22 btn({sfx}) → 'ui'; measure:profiles.pc.eventLog.inputs[0].firstFeedback.name=ui" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:81 sfx('lock') → win3 (index.js:33)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:99 sfx('perfect') → fanfare; index.js:218" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:89 sfx('no') → m3fail; measure:profiles.pc.play.events[0].text=m3fail" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/midrash/index.js:218,230 — fanfare רק לסיבוב מושלם; סיום רגיל תלוי ב-BASE.summary שלא נבדק כאן" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:56,81 — הנגיעה השנייה בזוג נכון מפעילה גם 'ui' וגם win3 באותו רגע" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-100 (sfx דרך מערכת הצליל של המשחק, muted())" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה)", "result": "fail", "evidence": "code:src/game/midrash/data.js:22 — אין רמה 2 בשמות לקבוצה 8; כל סיבוב אותן 7 שאלות" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/midrash/index.js:219-223 (מצב רמה לפני ← אחרי, פריטים לחזרה מחר)" },
+        { "test_he": "תשלום/שליטה שמעודדים חזרה ולא ריצה על אותו דבר", "result": "pass", "evidence": "code:src/game/midrash/model.js:10-12,110-114 (תשלום רק על שיפור; בקיא דורש שני ימי משחק בבריכה קטנה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "na", "evidence": "docs/specs/beit-midrash-he.md §3.1 — אוסף שמות; לא נמצא בקוד shemot.js מימוש של 'הפריט נכנס לאוסף השמות'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המכניקה היא חידון בחירה עם ניפוי, לא Quizlet Match: בלי שעון, בלי איורים, 3–4 זוגות ללוח",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:14-23,55-58" },
+        { "type": "still", "ref": "phone/11-end-budget.jpg" },
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md §3.1" }
+      ],
+      "child_impact_he": "הילד קורא שאלה ובוחר תשובה מתוך 4–5. הזוג האחרון בכל לוח כמעט נפתר לבד (שאלה אחת מול 'סולת חיטים', 'קמח כוסמין', 'דבש ומים'). אין מתח: ב-Quizlet Match המתח הוא השעון, וכאן הוא הוסר, ולא בא במקומו שום אתגר.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:14",
+      "fix_he": "להחזיר את האתגר בלי טיימר לוחץ: לוח של 5 זוגות אמיתיים לפחות עם פיתיונות קרובים, איור לכל שם ברמה 1 כמו באפיון, ושיא אישי של 'לוח נקי ברצף' במקום שעון.",
+      "retest_he": "סיבוב שלם בקבוצה 8: אף לוח לא נגמר בשאלה בודדת מול תשובות מופרכות; לכל שם ברמה 1 יש איור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות אחת מסמנת שני פריטים כשגויים: גם שאלה שהילד לא ניסה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:87" },
+        { "type": "still", "ref": "phone/11-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog (WRONG pair אחד בלבד; בצילום 2 נקודות אדומות)" }
+      ],
+      "child_impact_he": "הילד טעה פעם אחת ורואה שתי נקודות אדומות. השאלה השנייה, שעוד לא נגע בה, כבר 'נכשלה' ונכנסת לחזרה. הציון לא משקף מה הוא יודע, וזה מרגיש לא הוגן.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:87",
+      "fix_he": "לסמן כשגויה רק את השאלה שבה נגע (או, אם הילד התחיל מכרטיס תשובה, רק את השאלה שנבחרה). תשובה שנבחרה בטעות לא מכשילה את הבעלים שלה.",
+      "retest_he": "זוג שגוי אחד → נקודה אדומה אחת בלבד בסוף הסיבוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שאלות חופפות באותו לוח: 'מה מוסיפים לסולת במנחה רגילה?' ו'מה מוסיפים לכל מנחה?' כשגם המלח נכון לראשונה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "pc/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:12-23 (בודק רק תשובה זהה, לא חפיפה בתוכן)" }
+      ],
+      "child_impact_he": "ילד שיודע שגם למנחה רגילה נותנים מלח מחבר 'מלח' לשאלה הראשונה ומקבל 'לא זוג'. הוא נענש על ידע נכון.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/games/shemot.js:12",
+      "fix_he": "רשימת 'לא באותו לוח' לזוגות שאלות חופפים (כמו רשימת ה-veto לפיתיונות), או ניסוח מדויק: 'מה מוסיפים לסולת חוץ מהמלח?'.",
+      "retest_he": "בכל הגרלה של קבוצה 8 ר1 שתי השאלות לא באותו לוח, או שהניסוח שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין רמות במשחק 'שמות': הקוד מתעלם מהרמה, ובקבוצה 8 יש רק רמה 1 של 7 שאלות",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:35-110 (o.lv לא נקרא)" },
+        { "type": "code", "ref": "src/game/midrash/data.js:22 (unitsOf shemot 8: ר1=7, ר2=0, ר3=1, ר4=0)" },
+        { "type": "still", "ref": "phone/01-open.jpg ('סיבוב קצר (7)')" }
+      ],
+      "child_impact_he": "אחרי סיבוב אחד הילד ראה את כל מה שיש. הסיבוב הבא זהה, רק בסדר אחר. אין 'ספר שנפתח' ואין 'מחברת' שהאפיון מבטיח ברמות 3–4.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:35",
+      "fix_he": "לממש את ר2 (זוגות דומים), ר3 ור4 של §3.1, ולהשלים לקבוצה 8 לפחות 10 שאלות זיהוי מאומתות לכל רמה פתוחה.",
+      "retest_he": "#shemot-8-2 ו-#shemot-8-3 נפתחים עם מכניקה שונה בצילום ובקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור 'השערים 8-1' הוא סיבוב של 2 פריטים בלבד, ולא צולם",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/data.js:25 (shearim קבוצה 8 ר1 = 2 שאלות miyun)" },
+        { "type": "measure", "ref": "levels[0].skipped=\"row time budget\"" }
+      ],
+      "child_impact_he": "משחק של שערים וכללים עם שני פריטים נגמר לפני שהוא מתחיל; אין מה להסיק ואין שלשות (האפיון: 9 פריטים = 3 שלשות).",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/data.js:40",
+      "fix_he": "לא להציג משחק לרמה שאין לה מינימום פריטים למשחק הזה (9 לשערים), או להשלים תוכן.",
+      "retest_he": "לכדור את #shearim-8-1: או שהוא לא מוצע, או שיש בו 9 פריטים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצלחה חלשה: זוג נכון נעלם בדהייה עם 18 חלקיקים, בלי מספר עף, בלי רצף ובלי 'מושלם!'",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:80-83" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:76 (.ms-c.ok opacity:0)" },
+        { "type": "still", "ref": "pc/07-hit.jpg" }
+      ],
+      "child_impact_he": "כשהוא צודק, הכרטיסים פשוט נמוגים ונשאר חור. אין תחושה של 'יש!', אין מונה רצף שמתגמל שלוש נכונות ברצף. זה נגד כלל 51 ו-64 של בעל המשחק.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:7",
+      "fix_he": "בהצלחה: הבזק זהב על הכרטיסים לפני הדהייה, +10 שעף לסרגל, מונה רצף בסרגל העליון של shell, צליל עולה ברצף.",
+      "retest_he": "רצף של 4 נקודות פריימים סביב זוג נכון: הבזק, מספר עף ורצף נראים תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קרני זהב על כל המסך כבר בסוף לוח 1 מתוך 2",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:99" }
+      ],
+      "child_impact_he": "החגיגה הגדולה מגיעה באמצע, ובסוף הסיבוב המושלם היא כבר לא מיוחדת.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/ulam/kit.js:55",
+      "fix_he": "בלוח ביניים: הבזק מקומי ו'לוח נקי!'; קרניים ומסך מלא רק לסיבוב מושלם.",
+      "retest_he": "סיבוב מושלם: קרניים פעם אחת, בסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיסים שנכשלו נשארים ורודים: התשובה הנכונה לשאלה אחרת נראית 'אסורה'",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/10-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:73; shemot.js:88" }
+      ],
+      "child_impact_he": "'העומר' נצבע ורוד אחרי טעות ונשאר כך, אף שהוא התשובה הנכונה ל'איזו היא מנחת ציבור?'. ילד יימנע ממנו.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:73",
+      "fix_he": "להסיר את הצבע אחרי הרעידה (אנימציה בלבד), ולהשאיר את ההודעה למטה.",
+      "retest_he": "שתי שניות אחרי טעות: הכרטיסים בצבע רגיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מראה של טופס אינטרנט: כרטיסי טקסט על קלף, רצועה צרה במחשב וחורים אחרי כל זוג",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-hit.jpg" },
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:65-76" }
+      ],
+      "child_impact_he": "במחשב רוב המסך ריק והכרטיסים קטנים באמצע. אין שום תמונה של מנחה, מחבת, מרחשת או שולחן: ילד בן 8 לא יודע מה זה 'מרחשת' ולא רואה. זה נראה כמו שיעורי בית ולא כמו משחק.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/midrash/games/common.js:65",
+      "fix_he": "איור לכל פריט ברמה 1 (כמו באפיון), לוח שממלא את גובה המסך במחשב, וכרטיסים שנשארים 'נעולים' במקומם במקום חורים.",
+      "retest_he": "צילום 1600×900 ו-800×360: הלוח ממלא את המסך, לכל שם איור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזוג נכון מתנגנים שני צלילים יחד (נגיעה + הצלחה)",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:56,81" }
+      ],
+      "child_impact_he": "צליל ההצלחה מעורבב בצליל הלחיצה; ייתכן שהוא נשמע פחות ברור.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/ulam/kit.js:19",
+      "fix_he": "בנגיעה השנייה של זוג לא לנגן 'ui', רק את צליל התוצאה.",
+      "retest_he": "יומן צלילים: זוג נכון = צליל אחד.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "ההוראה ברורה מיד, יש פיתיונות שמזהירים 'תשובה בלי זוג', ובסוף 'מה למדנו' מסביר כל טעות עם מקור.",
+    "worst": "אין כאן אתגר אמיתי: 7 שאלות קבועות, לוחות של 3–4 זוגות שנפתרים בניפוי, וטעות אחת שמסמנת שתי שאלות כשגויות.",
+    "prototype": "כל המסך: כרטיסי טקסט בלי איורים, רמות 2–4 לא קיימות, הצלחה שנמוגה בלי מספר ובלי רצף, ובמחשב רצועה צרה במסך ריק.",
+    "needs_live": ["האם ילד ירצה סיבוב שני כשהשאלות זהות", "עוצמת הצלילים והבחנה בין win3 ל-ui", "תחושת ההצלחה בזוג נכון בקצב אמיתי", "צליל הסיום של מסך הסיכום בסיבוב לא מושלם"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השאלה 'מה מוסיפים לסולת במנחה רגילה?' מקבלת רק 'שמן ולבונה', אבל גם מלח מוסיפים לכל מנחה, ושתי השאלות מופיעות באותו לוח.",
+      "rule_or_source": "ויקרא ב, יג: \"וכל קרבן מנחתך במלח תמלח\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידון התאמה של 7 שאלות טקסט קבועות, בלי איורים, בלי רמות ובלי מתח. טעות אחת מכשילה שתי שאלות, ושאלות חופפות מופיעות יחד. הפידבק עובד אבל חלש, והמראה הוא טופס ולא משחק."
+}

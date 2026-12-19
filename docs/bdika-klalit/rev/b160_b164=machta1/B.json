@@ -1,0 +1,222 @@
+{
+  "row": "b160:b164=machta1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:227 — בשלב העירוי צריך שתי אצבעות בו-זמנית (שמאל מכוון, ימין מטה); לעכבר יש מצביע אחד (act3d.js: mouse = one finger), אז אי אפשר להטות ולכוון יחד" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה בתחנה); בתוך המשחקון יש קוד גלגלת code:src/game/h109/director.js:390 אבל הרובוט לא בדק אותו בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:154 — שכבת המשחקון מסומנת h109-ui ולכן הבמאי לא מתחיל מבט (shared.md §2); התפריט אמנם נחסם (act3d.js:158) אבל הקליק הימני נבלע כ'אצבע' רגילה" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc); אין שום מאזין מקשים במשחקון (grep keydown: רק Esc ביציאה ממבט-על, director.js:399)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-hit.jpg — מסך אפור עם שני כפתורי אגודל עגולים בפינות וגלולות דו-ממדיות" }
+      ]
+    },
+    "6": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (גלגלת קיימת בקוד); צביטה בטלפון חסומה בגלל שכבת h109-ui (shared.md §2, act3d.js:154). הבדיקות של הרובוט נעשו בהליכה (st.phase=walk), לא בתוך המשחקון" },
+        { "test_he": "המטרה בפריים, המצלמה לא נתקעת ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/13-play-mid.jpg, phone/05-play-early.jpg — כל המסך אפור; code:src/game/world/grid.js:2416 eye [-33,23,21] מול grid.js:1756 rampY(21)=22.05: המצלמה כאמה אחת מעל משטח הכבש ומביטה לתוכו" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:220 — המחתות והכוהן ב-y 16–17.6 בנקודה z=14, שם הכבש בגובה ~24: הם קבורים בתוך הכבש ולא נראים בשום צילום" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:218 cam קבוע (MA.cam), אין תנועת מצלמה בזמן גרירה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "הרובוט לא הגיע לסוף (play.timedOut=true); אין במשחקון קוד משיכה לאחור משלו" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "אין פיזיקה בעולם: העירוי והטאטוא הם חשבון בטבלה (m-machta.js)" },
+        { "test_he": "אין ריחוף ואין שקיעה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:220 + world/grid.js:1756 — הכוהן והמחתות בתוך גוף הכבש; גם המחתה שנשארת בעולם בסוף (world160.js:20, y=FL+0.9) קבורה שם" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "ההטיה מסובבת גליל תלת-ממדי שלא נראה (act-stations4.js:223); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:31-38 — הסחף הוא tilt×0.66 לכל היותר; הטיה קבועה עד 0.48 (רמה 1), 0.33 (רמה 2), 0.24 (רמה 3) בלי להזיז את מחתת הזהב בכלל נותנת lost=0 ו-40 נקודות; גם החתייה היא שתי הקשות על כפתורים (m-machta.js:20) והטאטוא תמיד בשורות נפרדות (m-machta.js:44)" }
+      ]
+    },
+    "12": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2415-2416 — ההערה אומרת 'העירוי לרגלי הכבש', אבל pour z=14 הוא ליד ראש הכבש (רגל הכבש z=42.5, grid.js:1755) ובתוך גוף הכבש" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h160/world160.js:20 — המחתה והגחלת שנשארות הן גליל וכדור 6×4 ב-y=16.9 בתוך הכבש: לא נראות; תלויות ב-shift.res, לא ברור אם נשארות אחרי סוף המשמרת" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js end() מסיר את A.G (המחתות והכוהן) ו-quiet(false) מחזיר את העולם; אין צילום סוף (play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:238 snapAt ['sweep'] — שמירת ביניים רק בתחילת הטאטוא; יציאה בזמן החתייה או העירוי מתחילה מחדש. מצבי הקצה לא צולמו (v2.errors: edge cases skipped)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/plan160.js:171-172 — התוצאה נרשמת ושמירת הביניים נמחקת; snapshot בלי אירועים (m-common.js:10) ולכן ניקוד לא חוזר" },
+        { "test_he": "אין מסך מנותק או ריק במעבר", "result": "fail", "evidence": "still:pc/07-play-early.jpg … pc/14-end-budget.jpg, phone/05 … phone/16 — כל המשחקון על רקע אפור אחיד בלי עולם" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone אותו דבר" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h160/m-machta.js:19-25 — הזזה עד 2, חתייה אחת ואז מעבר שלב; psachter פעם אחת ואז finish; claim מחזיר null אחרי done (kit160.js)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "v2.errors: 'edge cases skipped: row time budget'; בקוד שמירת הביניים לפי k בלבד (לא לפי רמה), kit157.js:74" },
+        { "test_he": "מצב שאי אפשר להשיג (מושלם בלתי אפשרי)", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:44,65-67 — ברמה 3 הפסכתר מכסה רדיוס 1.45 תאים; עם 3 גחלים ומעלה אף נקודה לא מכסה את כולן, ועם 2 גחלים בביקור n=0/4/5/9 המרחק הוא 1.80–2.50. בכניסה נקייה ל-#b164=machta3 (n=0) 'מושלם' לא אפשרי" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המצלמה בתוך הכבש: כל המשחקון על מסך אפור, המחתות והכוהן קבורים",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2416 (cam eye [-33,FL+7,21], pour z=14)" },
+        { "type": "code", "ref": "src/game/world/grid.js:1756-1757 (הכבש x −46…−30, z 10.5…42.5, rampY(21)=22.05, rampY(14)=24.0)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:220 (מחתות וכוהן ב-y 16–17.6)" }
+      ],
+      "child_impact_he": "הילד לוחץ על 'חתיית הגחלים' ורואה מסך אפור ריק עם שני עיגולים בפינות. אין מזבח, אין גחלים, אין מחתה, אין כוהן. הוא לא יודע איפה הוא ומה הוא מזיז.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/world/grid.js:2401 sB4() — כתובות התחנות של דרגה 4 לא נבדקו מול הגופים בעולם; גם מצלמת המגרפה (grid.js:2418, eye [-50,19.2,3]) נראית בתוך גוף המזבח (השערה מהקוד)",
+      "fix_he": "להעביר את נקודת העירוי לרגל הכבש באמת (z≈43–45, ליד הכבש ולא בתוכו) או לשים את המחתות על משטח הכבש לפי rampY; להעמיד מצלמה מחוץ לכל גוף; להוסיף בדיקה אוטומטית שכל cam.eye ו-pour בספר הכתובות לא בתוך מזבח/כבש.",
+      "retest_he": "צילום pc ו-phone של שלב החתייה והעירוי: רואים מזבח, כבש, שתי מחתות וגחלים בפריים; centerHit של המצלמה גדול מ-3 אמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התחנה לא במקומה, ומה שנשאר בעולם בסוף קבור בתוך הכבש",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2415 (ההערה: 'the pour at the kevesh's foot') מול grid.js:1755 (רגל הכבש z 42.5)" },
+        { "type": "code", "ref": "src/game/h160/world160.js:20 (גליל זהב וכדור 6×4 ב-y FL+0.9 בנקודה z=14)" }
+      ],
+      "child_impact_he": "גם אחרי שסיים, אין שום דבר בעולם שמראה שהוא חתה גחלים: מחתת הזהב שנשארת נמצאת בתוך אבני הכבש.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h160/world160.js:12 sync10",
+      "fix_he": "לשים את התוצאה בנקודה הנכונה ועל הקרקע הנראית (shownGround/rampY), במודל מחתה אמיתי; להחליט אם היא נשארת אחרי סוף המשמרת.",
+      "retest_he": "סיום המשחקון, זום החוצה וטעינה מחדש: מחתת הזהב עם הגחלים נראית לרגל הכבש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העירוי עובר בלי מיומנות: הטיה בינונית קבועה בלי לכוון בכלל נותנת 'מושלם'",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:13 (DRIFT 0.22, CATCH [0.32,0.22,0.16])" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:31-38 (drift ≤ tilt×0.66; on אם |drift−aim| ≤ CATCH)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:40-41 (40 נקודות כש-lost ≤ 0.15)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שמספיק לגרור קצת למעלה ולחכות: רמה 1 הטיה 0.48 (כ-9 שניות), רמה 2 0.33 (13 שניות), רמה 3 0.24 (18 שניות). היד השמאלית, 'הלב' של התחנה לפי הקוד, מיותרת. אין במה להשתפר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לסחף רכיב שלא תלוי בהטיה (רעד בסיסי שגדל ברמות), או לדרוש קצב מינימלי (המחתה מתקררת / הגחלים כבות אם מערים לאט), כך שהטיה נמוכה לא תהיה אסטרטגיה בטוחה.",
+      "retest_he": "בוט שמחזיק הטיה קבועה בלי aim: לא מקבל 40 בשום רמה; בוט שעוקב אחרי הזרם כן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החתייה היא שתי הקשות על כפתורים, והטאטוא תמיד ישר: אין פאזל",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:18-25 (הזזה + חתייה אחת = 40)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback: 'quick מדויק! 1' על החתייה בלבד" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:44 (y=(3i+1+n)%5: כל גחלת בשורה משלה, אף פעם לא חוסמות זו את זו)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:40-46 (מיקום הגחלים לא תלוי בצד שבו נשפכו, בניגוד להערה בשורה 7)" }
+      ],
+      "child_impact_he": "מקבלים 'מדויק!' ו-40 על לחיצה על ↔ ואז 🔥. בטאטוא פשוט מחליקים כל גחלת שמאלה עד האמה; היעד תמיד מושג. אחרי פעם אחת אין מה לגלות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחתייה: מגע בעולם על הגחלים הזוהרות מול הכבויות. לטאטוא: גחלים שחוסמות זו את זו ותלויות בצד השפיכה, כך שסדר הדחיפות משנה.",
+      "retest_he": "בקוד: לפחות פריסה אחת בכל רמה שבה דחיפה ישרה של כל גחלת לא עומדת ביעד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 'מושלם' בפסכתר בלתי אפשרי ברוב המקרים",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:42-44 (k = 2…5 גחלים במקומות קבועים)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:65-67 (COVER 1.45)" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:8 (n = מספר הביקורים)" },
+        { "type": "guess", "ref": "חישוב שלי: עם 3+ גחלים הרדיוס הנדרש 2.10–2.83; עם 2 גחלים n=0,4,5,9 → 1.80–2.50" }
+      ],
+      "child_impact_he": "ילד שנכנס לרמה 3 (בדף נקי n=0) מניח את הפסכתר הכי טוב שאפשר ועדיין מקבל רק 20. הוא חושב שהוא לא מספיק טוב, אבל המשחק לא מאפשר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבנות את פריסת הגחלים של רמה 3 כך שתמיד יש הנחה אחת שמכסה הכול (או להגדיל COVER לפי k), ולבדוק בבדיקת יחידה לכל n.",
+      "retest_he": "בדיקת יחידה: לכל n 0–9 ולכל k קיימת נקודה שמכסה את כל הגחלים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: העירוי צריך שתי ידיים בבת אחת, ואין מקלדת, גלגלת בהליכה או מבט בכפתור ימני",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:227 (שמאל=aim, ימין=tilt בו-זמנית)" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (שכבת h109-ui חוסמת מבט ימני וצביטה, shared.md §2)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב לא יכול להטות ולכוון יחד: עכבר אחד. הוא מטה, משחרר, מזיז את מחתת הזהב, ושוב מטה. חצים ו-WASD לא עושים כלום. זה מרגיש כמו אפליקציית טלפון על מסך גדול.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:44-197 (עכבר = אצבע אחת); src/game/h109/director.js:348 hudEl",
+      "fix_he": "ב-act3d: מיפוי מקלדת לשני האגודלים (למשל A/D לכיוון, גרירת עכבר להטיה); לתת לכפתור ימני לעבור לבמאי כשהמשחקון לא צריך אותו.",
+      "retest_he": "pc: לבצע עירוי שלם בעכבר ומקלדת עם כיוון פעיל; כפתור ימני מזיז מבט; גלגלת מרחיקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהשחקן פועל עליהם הם צורות דו-ממדיות (מחוץ לתחום שלי, S1)",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg (מחתת הכסף = גלולה אפורה 'כסף 4.0 קב', מחתת הזהב = מלבן צהוב)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:245-256 (A.rr / A.disc על קנבס: מחתות, זרם, רשת וגחלים)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:220 (המחתות בתלת-ממד: A.cyl גליל חשוף)" }
+      ],
+      "child_impact_he": "במקום מחתה מכסף וגחלים לוחשות, הילד מזיז מלבן עם טקסט ועיגולים כתומים על רשת משבצות.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js stationAct (כל תחנות גל 4 מציירות על הקנבס)",
+      "fix_he": "מחתות וגחלים כמודלים בעולם, מוקרנים למסך; הקנבס רק לרמזים.",
+      "retest_he": "צילום 800×360: מזהים מחתת כסף, מחתת זהב וגחלים בצללית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יציאה באמצע החתייה או העירוי מאפסת את התחנה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:238 (snapAt רק 'sweep')" }
+      ],
+      "child_impact_he": "מי שיוצא באמצע העירוי חוזר ומתחיל מהחתייה. קצר, אז לא כואב מאוד.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h160/kit160.js (snapAt)",
+      "fix_he": "לשמור גם באירוע 'pour'.",
+      "retest_he": "רענון באמצע העירוי: חוזרים לעירוי עם כמות הכסף שנשארה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה בזמן שהמסך מציג קיר אפור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: ready 263 calls / 2,353,224 tris; play-mid 283 calls / 1,890,070 tris" },
+        { "type": "measure", "ref": "profiles.phone.load: play-mid 167 calls / 946,888 tris, pixelRatio 2" }
+      ],
+      "child_impact_he": "פי 2 עד 4.7 מתקציב המשולשים לנייד, בשביל מסך שרואים בו רק אבן אפורה. בטלפון חלש זה עלול להאט.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לתקן את המצלמה קודם; ואז לבדוק culling של העולם בזמן משחקון.",
+      "retest_he": "מדידת renderer.info אחרי התיקון, ובדיקה במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו מסודר וחסין להקשות מהירות: אין שגיאות קונסול, אין ניקוד כפול, ושמירת הביניים נמחקת בסיום (plan160.js:172).",
+    "worst": "המצלמה בתוך הכבש: כל המשחקון הוא מסך אפור עם כפתורים, בלי מזבח, בלי גחלים ובלי כוהן.",
+    "prototype": "כל המשחק הוא גלולות וטקסט על קנבס; העירוי עובר בהטיה קבועה בלי לכוון; החתייה היא שתי הקשות; הטאטוא תמיד ישר.",
+    "needs_live": [
+      "תחושת המשקל של ההטיה והזרם",
+      "גלגלת בתוך המשחקון: האם היא מוציאה את המצלמה מהכבש ומחזירה",
+      "קצב פריימים בטלפון עם כמעט מיליון משולשים",
+      "רענון באמצע וכניסה חוזרת (לא צולמו)",
+      "רמות 2 ו-3 (לא צולמו בגלל תקציב זמן)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "העירוי מתרחש לפי הקוד ליד ראש הכבש (z=14), לא 'לרגלי הכבש' כמו בהודעה במשחק ובמשנה",
+      "rule_or_source": "תמיד ה, ה: \"ירד ועירן לתוך של זהב\"; ההודעה במשחק 'לרגלי הכבש' (act-stations4.js:234)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון לא נראה בכלל: המצלמה והחפצים בתוך גוף הכבש, והילד משחק על מסך אפור עם צורות דו-ממדיות. גם מכנית, העירוי עובר בהטיה קבועה בלי לכוון, החתייה היא שתי הקשות, וברמה 3 'מושלם' לרוב בלתי אפשרי. במחשב אין מקלדת ואי אפשר להטות ולכוון יחד."
+}

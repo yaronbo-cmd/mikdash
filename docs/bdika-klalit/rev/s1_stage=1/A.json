@@ -1,0 +1,293 @@
+{
+  "row": "s1:stage=1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "itemType_note_he": "שלב שלם (פתיחה, חבל, טריז ראשון, ואז משחקון הבקיעה). הראיות מכסות רק כ-90 שניות: הפתיחה, החבל ומשחקון א ברמה 1 בלי משחק בפועל. משחקונים ב-ד לא צולמו.",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:19 + :56-57 (הקו נשלט רק מאזור 0–288 בצד שמאל; נגיעה בקו שעל הסלע, שנמצא ב-x≈400, לא עושה כלום); still:phone/06-stage-45s.jpg (תיבת שליטה בפינה ומגש טריזים בפינה ימין)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:22 (בתוך המשחקון 64dp: עובר); measure:profiles.phone.hud.smallTargets (שבב 40: גובה 34, מונה 0★0: גובה 40, גלולת המטרה: 38; בגודל 640 גם התפריט 44)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h139/pack.js:93-95 (החבל נמשך מהיתד אל האצבע: עובר); code:src/game/h165/act165-bkia.js:64 (הקו על הסלע זז יחסית לגרירה בתיבה בפינה, לא מתחת לאצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, change.moved=0" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/pack.js:130 (pointercancel מאפס את הגרירה); code:src/game/h139/act3d.js:157 (cancel = up)" },
+        { "test_he": "בלי מחוות מתנגשות", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg + measure:profiles.phone.controls.lookAroundWorks=false (גרירת אגודל ימין למבט נבלעה כגרירת חבל שנכשלה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: ראשי הטריזים במרכז המסך (x≈400 מתוך 800); נוחות אגודל דורשת מכשיר אמיתי" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg (שורת הרמז מכסה רק את קצה הקו העליון; התיבה השמאלית חופפת מעט את צד הסלע)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.dom.line='מותחים חבל: געו ביתד הראשונה וגררו את החבל אל השנייה' (9 מילים); code:src/game/h165/act165-bkia.js:45 (13 מילים, שלוש משפטים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:27,99,146 (firstHint לא מקבל false אף פעם: הטבעת והיד מצוירות כל הזמן); still:phone/06,07,08" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/pack.js:69 (יד הקשה קופצת במקום, לא מראה גרירה מיתד ליתד); code:src/game/h139/act3d.js:149 (היד בבקיעה קופצת למעלה ולמטה, והמכניקה היא גרירה הצידה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:146 (אחרי ששרטטו קו הטבעת נשארת על תיבת הקו עד שמניחים טריז, לא מצביעה על המגש); still:phone/06-stage-45s.jpg (חמש שכבות ציור בלי מקרא: קו זהב מקווקו, פס כהה, קו לבן, מלבן זהב, צל זהב)" },
+        { "test_he": "בלי מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:45,69,70,187,189 ('עורק', 'גוש', 'שנתות', 'נאד', 'הגשר הזוהר' בלי חץ או תמונה שמסמנים מה הם)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg (כתוב 'החבל חזר ליתד' אבל הטבעת עברה ליתד השנייה: מסר סותר); code:src/game/h165/act165-bkia.js:133,189 (שבירת הסדק = קו זיגזג 2D של כ-25 פיקסלים, והרמז 'הכו בשכן' לא מסמן איזה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h139/pack.js:104-113 (אפשר לגרור שוב מיד, ואחרי 14 שניות כל נגיעה עובדת); code:src/game/h165/m165-bkia.js:41 (אפשר לשרטט מחדש עד הטריז הראשון)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 ('no timer: nothing fails from waiting')" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:88-89 (נזק בינוני −20, חמור −40 במשחקוני השלב; בבקיעה ברמה 1 רק נזק קל בלי מינוס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h139/pack.js:78,197 (אם החבל לא הושלם תוך 90 שניות, השלב ממשיך אבל הקנבס של החבל, מסך מלא שבולע נגיעות, נשאר; הוא מוסר רק ב-finish)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg, still:phone/02-ready.jpg (אין אותיות הפוכות; החצים בתווית מוצבים נכון)" },
+        { "test_he": "טקסט חיוני 16px ומעלה בנייד, משני 12px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (המטרה 11px, גלולת המטרה 13.5px, 'משחקים' 11px); code:src/game/h165/act165-bkia.js:147 (תווית התיבה 15px); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/02-ready.jpg ('גררו כאן כדי ללכת' אפור בהיר חצי שקוף על חול, 13px)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:123-124 (ההבדל בין 'על העורק' לבין 'לא' הוא רק גוון זהב של הקו והצל, עד שעוזבים ומופיע טקסט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h139/pack.js:69 (טבעת פועמת בגודל, לא מהבהבת)" },
+        { "test_he": "טקסט לא חתוך ולא גולש", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[] ו-profiles.phone640 overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:45,70,189 (הטון מכבד, אבל המשפטים ארוכים וטכניים: 'טריז מקדים את שכנו בשתי שנתות: הסדק פונה הצידה. הכו בשכן')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg ('עורק' ו'גוש' מופיעים בלי חץ לפס הכהה או לגוש); code:src/game/h165/act165-bkia.js:45" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg (אין הפחדה; נקודה אדומה על 'משחקים' בשניות הראשונות מושכת החוצה מההדרכה: ראו ממצא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "נגיעה בקו שעל הסלע לא עושה כלום: הקו נשלט מתיבה בפינה השמאלית",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:19 (ZONE L 288 / R 352)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:56-61 (x>352 בודק רק מגש; אחרת null)" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg (הקו המקווקו על הסלע ב-x≈400, התיבה בפינה)" }
+      ],
+      "child_impact_he": "ילד בן 9 נוגע בקו הזהב שעל הסלע ומנסה להזיז אותו. לא קורה כלום, בלי צליל ובלי הודעה. הוא לא מבין שצריך לגרור בתיבה אחרת בפינה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:69-71 (פקדים בפינות, דפוס של כל משחקוני שלב 1)",
+      "fix_he": "לתת לאצבע לתפוס את הקו עצמו על הסלע (קצה או אמצע) ולגרור אותו שם; את התיבה בפינה להשאיר רק כדרך נוספת.",
+      "retest_he": "בנייד: נגיעה וגרירה על הקו שעל הסלע משנה את מקומו ואת הצל הזהוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משחקון הבקיעה לא מובן לבן 9: רמז של 13 מילים, 'עורק' ו'גוש' בלי המחשה, חמש שכבות ציור בלי מקרא",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:45" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:115-124 (פס כהה, קו לבן, מלבן זהב, צל, קו)" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" }
+      ],
+      "child_impact_he": "הילד רואה כמה קווים וצבעים על סלע ושורה ארוכה עם מילים שהוא לא מכיר. הוא לא יודע איזה קו הוא 'העורק', ולא מבין שהמטרה היא ליישר את הקו עליו. סביר שינחש בהקשות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה של עד 5 מילים ('גררו את הקו אל הפס הכהה'), חץ או יד שנעים מהקו אל העורק בפעם הראשונה, ולהוריד את השכבות שלא צריך בשלב הזה.",
+      "retest_he": "צילום הפתיחה של המשחקון: שורה אחת קצרה, והדגמה מונפשת של הגרירה אל העורק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז בבקיעה לא נעלמת לעולם, ואחרי שרטוט הקו היא נשארת על התיבה ולא מצביעה על המגש",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:27,99,146 (firstHint לא מקבל false)" },
+        { "type": "still", "ref": "phone/07-stage-70s.jpg" }
+      ],
+      "child_impact_he": "היד מצביעה כל הזמן, גם אחרי שהילד כבר עשה נכון. אחרי ששרטט קו היא עדיין מצביעה על התיבה, אז הוא ממשיך לגרור ולא מגיע לטריזים.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לכבות את הרמז בפעולה נכונה ראשונה ולהדליק רק אחרי 6 שניות בלי פעולה (כמו באיפיון §2.7); אחרי עזיבת הקו להעביר את הטבעת למגש.",
+      "retest_he": "גרירה אחת של הקו: היד נעלמת; 6 שניות בלי פעולה: הטבעת חוזרת על המגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתיחת החבל: 9 מילים, יד של הקשה לפעולה של גרירה, והחבל לא נראה לפני שנמתח",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.line (9 מילים)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:69 (👆 קופצת במקום)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:51 (rope.visible=false עד שנמתח)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "בשניות הראשונות של המשחק הילד רואה שתי יתדות ויד שמקישה. הוא מקיש, ולא רואה חבל לגרור. ההבנה מגיעה רק אחרי ניסיונות או אחרי 14 שניות שבהן כל נגיעה עובדת.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "חבל מגולגל שנראה ליד היתד הראשונה, יד שגוררת אותו בהדגמה אל השנייה, ושורה 'גררו את החבל ליתד'.",
+      "retest_he": "צילום מוכן בנייד: החבל נראה, ההדגמה זזה מיתד ליתד, השורה עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירת אגודל ימין למבט נבלעת כגרירת חבל שנכשלה, וההודעה סותרת את הטבעת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg ('החבל חזר ליתד' והטבעת כבר על היתד השנייה)" },
+        { "type": "measure", "ref": "profiles.phone.controls.lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h139/pack.js:107-111 (late: כל נגיעה מתחילה גרירה ומעבירה לשלב 1)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:123-129" }
+      ],
+      "child_impact_he": "הילד מנסה להסתכל סביב באגודל ימין, ובמקום זה המשחק אומר לו שהחבל חזר. הטבעת קופצת ליתד השנייה, אז הוא לא יודע אם הצליח או נכשל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:348 (hudEl: נגיעה על .h109-ui לא מגיעה למבט) ; shared.md §9.1",
+      "fix_he": "לתת לגרירה שמתחילה רחוק מהיתדות בחצי הימני ללכת למצלמה; ובשלב 1 (יתד ראשונה נגעה) להציג 'עכשיו גררו ליתד השנייה' ולא 'החבל חזר'.",
+      "retest_he": "בזמן החבל: גרירה בחצי ימין מזיזה את המצלמה ולא מציגה הודעת כישלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבירת סדק בבקיעה כמעט לא נראית, והתיקון 'הכו בשכן' לא מסמן איזה טריז",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:133 (זיגזג 2D של כ-22–30 פיקסלים)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:189" },
+        { "type": "code", "ref": "src/game/h165/m165-bkia.js:85-86 (שבירה נספרת פעם אחת, והגוש נשאר משונן)" }
+      ],
+      "child_impact_he": "הילד מכה בטריז אחד יותר מדי. מופיעה מילה עפה ושורה ארוכה, אבל אין סימון על הטריז שצריך להכות. הוא לא יודע מה עשה לא נכון ולאן לתקן.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "סימון ברור על הסלע (סדק תלת־ממדי שפונה הצידה, אבק) וטבעת על הטריז השכן שצריך להכות. לפני הטעות: הבהוב קל כשטריז מקדים בשנת אחת.",
+      "retest_he": "רצף פריימים סביב שבירה: הסדק פונה נראה בעולם, והטבעת על הטריז הנכון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אם החבל לא הושלם תוך 90 שניות, שכבת המגע שלו נשארת על המסך כל השלב",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/pack.js:197 (Promise.race עם 90 שניות)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:78 (cv.remove רק ב-finish)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:59 (מסך מלא, z-index 55, pointer-events auto)" }
+      ],
+      "child_impact_he": "ילד שהניח את הטלפון בפתיחה חוזר לשלב שבו נגיעות בהליכה נבלעות, נשמעים צלילי חבל וטריז מוזרים, ושורות 'הקו נמתח' צצות באמצע משחקון אחר. התפריט מכוסה.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "בסיום ה-race להסיר את הקנבס והקבוצה תמיד (גם בפסק זמן), ולהשלים את החבל אוטומטית.",
+      "retest_he": "לחכות 90 שניות בלי נגיעה בפתיחה: אחר כך התפריט נפתח, ואין קנבס h139-rope ב-DOM.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזמן הפתיחה ובזמן משחקון הקנבס מכסה את התפריט ואת קוביות ה-HUD: אין דרך לצאת או לפתוח תפריט",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-rb].coveredBy='canvas.h109-ui.h139-rope'" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (קנבס מסך מלא z-index 55)" }
+      ],
+      "child_impact_he": "ילד שרוצה לעצור, להשתיק או לצאת מקיש על התפריט ולא קורה כלום. זה מרגיש כמו מסך תקוע.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155 ; src/game/h139/pack.js:59",
+      "fix_he": "להעלות את שורת ה-HUD העליונה מעל קנבס המשחקון, או להחסיר מהקנבס את הפינה של התפריט.",
+      "retest_he": "בכל משחקון act3d: elementFromPoint על התפריט מחזיר את הכפתור, והקשה פותחת אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באיפיון גוררים טריז מהמגש, בקוד גרירה נזרקת בשקט ורק הקשה עובדת",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:70 (dist>30 → return בלי משוב)" },
+        { "type": "code", "ref": "docs/specs/shlav-01-he.md:43 ('גוררים מהמגש')" }
+      ],
+      "child_impact_he": "ילד שגורר את הטריז מהמגש אל הסלע (התנועה הטבעית) רואה שהטריז לא זז ולא הונח. הוא מנסה שוב ושוב.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לקבל גם גרירה מהמגש אל הקו (הטריז מצויר מעל האצבע ונצמד לחריץ הבא), וגם הקשה.",
+      "retest_he": "גרירה מהמגש אל הסלע מניחה טריז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן מ-16px בנייד: 'המטרה' 11px, גלולת המטרה 13.5px, תווית התיבה 15px, ורמז ארוך מתכווץ עד 11px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (px עד 11)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:147 (px 15)" }
+      ],
+      "child_impact_he": "בטלפון קטן הילד לא קורא מה המטרה ואיך שולטים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-pill, gm-k) ; src/game/h139/act3d.js:177",
+      "fix_he": "רמז קצר יותר במקום כיווץ גופן; מינימום 16px לטקסט חיוני; גלולת המטרה 16px.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: smallEssentialText ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'גררו כאן כדי ללכת' חיוור ובקושי נקרא, ומוצג גם בזמן הפתיחה ובמחשב עם עכבר",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/twin.js:133" }
+      ],
+      "child_impact_he": "רמז בהליכה שהילד לא יכול להשתמש בו עכשיו, בניגודיות נמוכה. מבלבל ליד הוראת החבל.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/twin.js:133",
+      "fix_he": "להסתיר את רמז ההליכה בזמן סרט או משחקון, ולהגדיל ניגודיות כשהוא מוצג.",
+      "retest_he": "צילום מוכן: אין רמז הליכה בזמן החבל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי HUD קטנים מ-48px ומרווח 5–6px ביניהם",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (34–40px גובה)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps (6px, 5px)" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallTargets (תפריט 44×44)" }
+      ],
+      "child_impact_he": "אצבע של ילד פוגעת בקובייה הלא נכונה או מפספסת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-top)",
+      "fix_he": "אזור מגע של 48px לפחות לכל קובייה (padding שקוף), ומרווח 8px.",
+      "retest_he": "מדידת HUD בשני גדלי הטלפון: smallTargets ו-tightGaps ריקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודה אדומה על 'משחקים' כבר בשנייה הראשונה מושכת מההדרכה החוצה",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[u-worldbtn] (לא מכוסה, 64×64 באזור האגודל הימני)" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה כפתור צהוב גדול עם התראה אדומה ומקיש עליו במקום על היתד, ויוצא לאולם המשחקים לפני שלמד את הבסיס.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/index.js:295",
+      "fix_he": "להסתיר את כפתור המשחקים (או לפחות את ההתראה) עד סוף הפתיחה והבקיעה הראשונה.",
+      "retest_he": "צילומי פתיחה ומוכן בשמירה חדשה: אין נקודה אדומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוסר עקביות במחשב: 'געו', 'שמאל:' ואזור שמאל של 288px מתוך 1600",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-stage-45s.jpg (תיבה קטנה בפינה)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:19,45" }
+      ],
+      "child_impact_he": "ילד עם עכבר קורא 'שמאל' ו'געו' ומקליק על הקו באמצע המסך. כלום לא קורה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:69-71",
+      "fix_he": "בעכבר: גרירת הקו ישירות על הסלע, וטקסט 'גררו' בלי 'שמאל'.",
+      "retest_he": "במחשב: גרירה על הקו מזיזה אותו; הרמז בלי 'שמאל'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המשחק לא מעניש בפתיחה: אחרי 14 שניות כל נגיעה מקדמת את החבל, אין טיימר, ולכל צעד יש צליל ורטט (eventLog: rope/wedge עם vibrate 10–14).",
+    "worst": "משחקון הבקיעה: הקו נשלט מתיבה בפינה ולא על הסלע, הרמז ארוך ומלא מונחים ('עורק', 'גוש'), והיד לא מדגימה את הגרירה ולא נעלמת. ילד בן 9 לא יבין מה לעשות.",
+    "prototype": "קווים ועיגולים דו־ממדיים מצוירים מעל סלע של מצולעים גסים; תיבת שליטה עם '↔ אורך הגוש · ↕ זווית'; קובייה גדולה וחלקה שתופסת חצי מסך מאחורי הסלע (pc/07); יתדות שהן גלילים.",
+    "needs_live": [
+      "האם ילד בן 9–10 מבין בלי הסבר את התיבה בפינה ואת המונח 'עורק'",
+      "נוחות אגודל בהקשה על ראשי טריזים במרכז המסך",
+      "קריאות הקווים הדו־ממדיים על מסך טלפון אמיתי באור יום",
+      "התנהגות אחרי 90 שניות בלי נגיעה בפתיחה (שכבת החבל שנשארת)",
+      "כפתור החזרה של אנדרואיד באמצע משחקון, כשהתפריט מכוסה",
+      "עוצמת הצלילים ותחושת הרטט",
+      "משחקונים ב, ג, ד של השלב: לא צולמו בכלל"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הפתיחה סלחנית ולא תוקעת, אבל לבן 9 בטלפון היא לא מדגימה את מה שהיא מבקשת: יד הקשה לפעולת גרירה, שורות ארוכות, ובמשחקון הבקיעה הקו נשלט מתיבה בפינה ולא בעולם, עם מונחים בלי המחשה. בנוסף הקנבס של המשחקון מכסה את התפריט, ומחוות המצלמה מתנגשות בחבל. לא מאושר."
+}

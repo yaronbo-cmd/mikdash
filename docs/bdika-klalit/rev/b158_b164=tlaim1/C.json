@@ -1,0 +1,234 @@
+{
+  "row": "b158:b164=tlaim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 2,
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:78-84 — אחרי סימון שגוי מקבלים את התשובה ואת 40 הנקודות המלאות (q.wrongOnce לא נקבע בשום מקום). אפשר לסיים בלי לבדוק כלום" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg — שורת הוראה של 13 מילים ('ימין: אבוקה ועדשה, והשוו לטלה השכן...'), אין אבוקה נראית, אין כוהן, שישה כפתורי ✓/✗" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:82 — כל סימון נכון שווה 40 (זהב), גם אחרי טעות; measure:profiles.pc.play.actEnd.pts=120 עם טעות אחת = מקסימום" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — מצבי קצה לא צולמו (v2.errors: edge cases skipped)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "pass", "evidence": "measure:profiles.pc.play.events — 3 סימונים, סיום תוך כ-3 שניות משחק" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds — juice, perfect, good ורטט באותו tGame 36282 (מהיומן, לא מהפיקסלים)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:103-110 — אין נעילה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:112,124 + src/game/h139/act3d.js:78 — chime, ניצוצות, הבזק זהב, 'מדויק!', רטט" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:82 — כל סימון נכון הוא grade gold → X.quick('מדויק!'); measure:profiles.pc.play.events — שלוש פעמים 'quick מדויק!' כולל אחרי הטעות" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80 finishAct → X.perfect רק כש-perfect ו-3 כוכבים; still:pc/10-burst-hit-1.jpg — בצעד ביניים רק וינייטה זהובה בשוליים" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/10-burst-hit-1.jpg..17-burst-hit-8.jpg — ההילות על המעקה, הטלאים גלויים" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "tests": [
+        { "test_he": "לחפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:43-49 + src/game/h158/act-lishkot.js:100 lambMesh({old:true}) — כדורים, קופסאות וגלילים ב-flatShading; still:pc/07-play-early.jpg" },
+        { "test_he": "חומרים נבדלים (צמר, עור, אבן, עץ)", "result": "fail", "evidence": "still:pc/07-play-early.jpg — צמר = כדור לבן מפוליגונים, ראש = כדור חום, רגליים = מקלות" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/kit158.js:62-74 העדשה היא אמוג'י (👂👁👄🦶) ולא פרט מהטלה; code:src/game/h158/act-lishkot.js:117 האבוקה היא עיגול 2D; code:src/game/h158/world158.js:23 הדיר = קופסה שקופה וכדור" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-early.jpg — אפשר לזהות כבשה, אבל הטלה הראשון מוסתר מאחורי שולחן אבן" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:100 — אין kohenMesh ואין torchMesh במשחקון; still:pc/07..17 — אין כוהן בפריים; הטלאים סטטיים (אין אנימציה ב-frame)" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:70 — מרמה 2 מום שנראה רק מצד אחד, וסיבוב הטלה (act-lishkot.js:106,109)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:70,72-74 — רק lv>=2; רמה 3 זהה לרמה 2 בדיוק" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:117 — העדשה מציגה תמיד קו אדום ושם המום (TMUM) בכל הרמות" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels[0..1].skipped='row time budget' — אין צילומי רמה 2 ו-3" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:81 — טעות לא חוסמת" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:103-110 — הזזת האבוקה וסיבוב הטלה בלי צליל; רק 'find' כשהעדשה מוצאת מום (:112)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:124 'chime' + act3d.js:78 'good'" },
+        { "test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=['ui','perfect','good'] — אותו צליל לכל סימון נכון" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:124 — טעות = 'ui' (קליק ממשק כללי), לא צליל טעות" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=['star']" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 bh_mute" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — 3 צלילים באותו רגע (ui+perfect+good); עוצמה דורשת בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "measure:links — 3 רמות #b164=tlaim1..3 (אבל 3 = 2 בקוד)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h158/world158.js:23 — טלה בדיר (כדור בקופסה שקופה) ו-link.tlaim לתחנה 9" },
+        { "test_he": "שיא אישי / רואים שיפור", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:68-69 — 4 תרחישים קבועים במחזור לפי מספר הביקור; אחרי 4 ביקורים זוכרים בעל־פה איזה טלה פגום" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:68 — תמיד 3 טלאים, 4 מומים אפשריים, אותן 4 נקודות" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לסיים בניקוד מלא בלי לבדוק אף טלה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:78-84 (q.wrongOnce אף פעם לא נקבע → 40 נקודות גם אחרי טעות)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:112 (הטעות מגלה את התשובה: 'הממונה: יש בו מום — ...' / 'בדקו שוב: אין בו מום')" },
+        { "type": "measure", "ref": "profiles.pc.play.actEnd.pts=120 (המקסימום) אחרי צעד שגוי" }
+      ],
+      "child_impact_he": "ילד לוחץ ✓ על כל טלה. אם טעה, המשחק אומר לו את התשובה והוא לוחץ ✗. 120 נקודות ושני כוכבים בלי להסתכל על הטלה. אין שום סיבה להשתמש באבוקה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טעות עולה משהו אמיתי: הטלה הפגום חוזר לבדיקה חוזרת, הניקוד יורד (wrongOnce=true ו-20), והתשובה לא נאמרת. אישור של טלה פגום = עיכוב בלו\"ז כמו באפיון.",
+      "retest_he": "לסמן ✓ על כל הטלאים ואז לתקן: הניקוד חייב להיות נמוך מ-120 ובלי 'מדויק!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטלה שבודקים הוא בובת פרימיטיבים (כדורים ומקלות) ולא הטלה החדש",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:43-49 (SphereGeometry/BoxGeometry/CylinderGeometry, flatShading)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:100 lambMesh(A,{old:true}) — מבקש במפורש את הגוף הישן" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בתחנה שכולה 'הסתכל טוב על הטלה' הטלה נראה כמו צעצוע מפוליגונים, בלי עיניים, בלי שפה ובלי טלפיים. אין מה לבדוק עליו.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:54 (olah, lishkot, shelamim, barkai מבקשים old:true)",
+      "fix_he": "להשתמש בטלה של Meshy (keves) ולהוסיף לו את סימני המום כחלקים או כטקסטורה על המודל החדש: אוזן חתוכה, עין עכורה, שפה סדוקה, פרסה סדוקה.",
+      "retest_he": "צילום 07 בשתי הרמות: טלה עם צמר ופנים, והמום נראה על הגוף עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המום לא קיים על הטלה: העדשה מדביקה אמוג'י עם קו אדום ושם המום",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:62-74 pairLens — אמוג'י 👂👁👄🦶 וקו אדום" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:100 — רק מום 'ozen' משנה את הגוף (קנה מידה של אוזן), ein/safa/regel לא מופיעים בתלת־ממד" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:117 — label = TMUM[mum]" }
+      ],
+      "child_impact_he": "זו לא בדיקה בעיניים אלא חיפוש של 4 נקודות עד שמופיע קו אדום וכתוב 'פרסה סדוקה'. אין רגע של 'גיליתי!'. ב-Papers, Please השחקן עצמו מוצא את הפער; כאן המשחק מוצא אותו בשבילו.",
+      "systemic": false, "layer": "other", "shared_code": "src/game/h158/kit158.js:62",
+      "fix_he": "המום מצויר על המודל. העדשה מגדילה את המקום (render-to-texture או מצלמה שנייה) בלי קו אדום ובלי שם. השם מופיע רק אחרי ההכרעה. מומים מטעים (לכלוך שמברישים בהחלקה, כמו באפיון).",
+      "retest_he": "צילום עם העדשה פתוחה על מום: רואים את הפרט של הטלה, לא אייקון וטקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ליבת האפיון חסרה: אין חושך, אין אלומת אבוקה, אין כוהן, הטלה לא זז",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/dir-hatlaim-he.md:104-110 ('החשכה... והנעת אלומת האבוקה באצבע הן ליבת המכניקה', 'טלה דינמי חובה')" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:100,117 — אין torchMesh ואין אור נקודתי, האבוקה עיגול 2D; אין kohenMesh; אין אנימציה לטלאים" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (אור יום מלא)" }
+      ],
+      "child_impact_he": "האבוקה לא מאירה כלום: הכול כבר מואר. אין אווירת לפני עלות השחר ואין תחושה שאני הכוהן שבודק.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/h157/kit157.js:32 torchMesh קיים ולא בשימוש כאן",
+      "fix_he": "סצנה חשוכה, torchMesh עם PointLight/SpotLight שזזים עם האצבע ומטילים צל על הטלה; כוהן מחזיק את האבוקה; נשימה ותנועת ראש לטלה.",
+      "retest_he": "צילום פתיחה: רוב הטלה בחושך, רק אזור האלומה מואר; בצילום אחרי גרירה האלומה זזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הטלה הראשון מוסתר מאחורי שולחן אבן, והכפתורים שלו צפים על רגל השולחן",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:100 (מיקום TA.x-4+i*4 בלי בדיקת חפצי העולם)" }
+      ],
+      "child_impact_he": "רואים רק חצי ראש וגב של הטלה הראשון. אי אפשר לכוון אבוקה לרגליים שלו. נראה כמו באג.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h158/kit158.js:54 quiet() מפנה דמויות אבל לא ריהוט",
+      "fix_he": "להזיז את הטלאים לשטח פתוח או להסתיר את שולחנות הלשכה בזמן המשחקון (roofOff/figGate לחפצים).",
+      "retest_he": "צילום 07: שלושת הטלאים שלמים בפריים, כולל רגליים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל סימון נכון מקבל 'מדויק!' זהב, גם אחרי טעות — אין הבדל בין טוב למושלם",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:82" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:78 (grade gold → X.quick 'מדויק!')" },
+        { "type": "measure", "ref": "profiles.pc.play.events — 'quick מדויק! 1..3' כולל אחרי ה-miss" }
+      ],
+      "child_impact_he": "החגיגה זהה לכל לחיצה, אז היא לא אומרת כלום. ילד שניחש וטעה מקבל אותו 'מדויק!' כמו ילד שבדק.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:78",
+      "fix_he": "מושלם = סימון נכון אחרי בדיקת כל הנקודות ובלי טעות; טוב = נכון בלי בדיקה מלאה; אחרי טעות רק 'ok' בלי זהב.",
+      "retest_he": "ריצה עם טעות: הצעד המתוקן בלי 'מדויק!'; ריצה נקייה: 'מדויק!' בכל צעד ומסך מלא בסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בלי צליל ובלי תגובה על הטלה: רק קליק ממשק וטקסט",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:124 (A.snd('ui') לטעות)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:112 (רק A.pop טקסט)" },
+        { "type": "still", "ref": "pc/09-hit.jpg ('בדקו שוב: אין בו מום' עדיין על המסך בצעד הבא)" }
+      ],
+      "child_impact_he": "הטעות נשמעת כמו לחיצה על כפתור בתפריט. הטלה לא מגיב, והטקסט נשאר גם כשכבר עברתי הלאה.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל טעות ייחודי (פעיית טלה / חותמת עמומה), הטלה מסמן את מקום המום בעולם, הטקסט נעלם בסימון הבא.",
+      "retest_he": "יומן הצלילים: לטעות שם צליל שונה מ-ui.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3 זהה לרמה 2, והעזרה לא יורדת אף פעם",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:70 (side רק lv>=2, אין שימוש אחר ב-lv)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:102,117 (אותו רמז ואותה עדשה שמכריזה על המום)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 3 עושים בדיוק מה שברמה 2. אין מומים חדשים, אין יותר טלאים, אין פחות עזרה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 3: 6 טלאים (כמו 'ששה טלאים המבוקרים'), שני מומים בטלה, לכלוך מטעה, ועדשה בלי קו אדום.",
+      "retest_he": "צילומי #b164=tlaim2 ו-tlaim3: נראה הבדל במספר הטלאים ובעדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיום הוא כרטיס כחול מנותק מהעולם, ובזמן הצילום כתוב '0 נקודות'",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/26-end.jpg" },
+        { "type": "still", "ref": "pc/27-after-end.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.actEnd.pts=120" }
+      ],
+      "child_impact_he": "אחרי שבדקתי טלאים אני רואה רקע כחול וילד רוקד, לא את הטלה שהולך לדיר. '0 נקודות' אחרי 120 מבלבל (אולי ספירה שעוד לא רצה).",
+      "systemic": true, "layer": "hud", "shared_code": "base141/ui.js:440 summary()",
+      "fix_he": "סוף בעולם: הטלה הבדוק נכנס לדיר, כרטיס קטן מעליו. הניקוד מוצג מיד.",
+      "retest_he": "צילום סיום: הדיר והטלה בפריים, הניקוד תואם ל-pts.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רק 4 תרחישים קבועים: אחרי כמה ביקורים זוכרים את התשובות",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:67-71 (S[n % 4])" }
+      ],
+      "child_impact_he": "בביקור החמישי הטלאים זהים לביקור הראשון. אין שיא אישי ואין סיבה לבדוק שוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בריכת שילובים קבועה וגדולה (6 קטגוריות × 8 איברים כמו באפיון) לפי מספר הביקור, ושיא אישי של בדיקה נקייה.",
+      "retest_he": "10 ביקורים: לא חוזר אותו סידור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטלה שנמסר לדיר בעולם הוא כדור בתוך קופסה שקופה",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/world158.js:23" }
+      ],
+      "child_impact_he": "התגמול בעולם לא נראה כמו טלה ולא כמו דיר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h158/world158.js:23-24 (גם הכלים גלילים)",
+      "fix_he": "טלה Meshy עומד בדיר עץ אמיתי.",
+      "retest_he": "זום החוצה אחרי סיום: רואים טלה בדיר.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בפעולה עצמה אין המתנה: 3 סימונים, תגובה באותו רגע (צליל, ניצוצות, רטט). הרעיון של רמה 2, מום שרואים רק כשמסובבים את הטלה, הוא כלל חדש ואמיתי.",
+    "worst": "אין כאן מיומנות: העדשה כותבת את שם המום, טעות מגלה את התשובה ולא עולה כלום, והטלה עצמו בובת כדורים שלא מראה שום מום.",
+    "prototype": "הטלאים מפרימיטיבים, אבוקה כעיגול 2D באור יום, עדשה של אמוג'י, אין כוהן, טלה מוסתר מאחורי שולחן, דיר של קופסה שקופה, ורמה 3 זהה לרמה 2.",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "תחושת הזזת האבוקה באגודל ובעכבר", "סיבוב הטלה ברמה 2", "עוצמת שלושת הצלילים יחד בכל סימון", "האם '0 נקודות' בסיום הוא ספירה שלא רצה או באג"]
+  },
+  "sources_flags": [
+    { "claim_he": "השורה על המסך 'ארבעה ימים קודם שחיטה' מיוחסת בקוד לערכין ב, ה ומסומנת [ב]. במשנה שם כתוב 'ששה טלאים המבוקרים בלשכת הטלאים'; 'ארבעה ימים' הוא מהגמרא. גם המשחק מציג 3 טלאים ולא 6.", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; src/game/h158/m-lishkot.js:10; act-lishkot.js:92", "verified": false },
+    { "claim_he": "הבדיקה במשחק באור יום מלא, והאפיון והמקור מדברים על בדיקה לאור האבוקות.", "rule_or_source": "תמיד ג: 'בודקין אותו לאור האבוקות' (מצוטט ב-docs/specs/dir-hatlaim-he.md:116)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הלשכה עובדת טכנית אבל אין בה בדיקה אמיתית. העדשה מכריזה על המום, טעות מגלה את התשובה ונותנת ניקוד מלא, והטלה בובת פרימיטיבים בלי מומים על הגוף. חסרים החושך, האבוקה, הכוהן והטלה החי שבאפיון, ורמה 3 זהה לרמה 2."
+}

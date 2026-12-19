@@ -1,0 +1,259 @@
+{
+  "row": "b159:b164=shayara1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107 (dn לא בודק איזה כפתור; גרירה בכפתור ימני על הלוח מציירת דרך) + code:src/game/h159/act-lishkot3.js:177-181" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה) + code:src/game/h109/director.js:390-398 (במשחקון הגלגלת מזיזה את המצלמה מאחורי לוח דו-ממדי שמכסה 74% מהמסך)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false + code:src/game/h139/act3d.js:155 (שכבת קנבס מלאה pointer-events:auto, hudEl בבמאי מדלג עליה, director.js:348); התפריט אכן חסום: act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false + code:src/game/h159/act-lishkot3.js:165-215 (אין מקש לצאו, לביטול או למחיקה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (לוח משבצות שטוח עם כפתורים עגולים ענקיים ואימוג'י)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:104 fit() + code:src/game/h159/act-lishkot3.js:216 mapG + still:phone/06-play-mid.jpg" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:1179 (במבט על act.update לא רץ: הלוח קפוא על המסך) + code:src/game/h109/director.js:361-364 (מבט העל בגובה 360 ו-520 רחוק, קרוב יותר ממצלמת המשחקון: dist 1215) + code:src/game/h139/act3d.js:155 (השכבה חוסמת את OrbitControls) ; המצב עצמו נשמר" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי תקיעה ובלי חיתוך", "result": "unknown", "evidence": "measure:profiles.pc.controls (הבדיקות רצו במצב הליכה, act=null; אין ראיה מתוך המשחקון)" },
+        { "test_he": "החפץ הפעיל גדול מספיק לזיהוי נקודת המגע", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (משבצת כ-118 פיקסלים, הלוח 74% מהרוחב) + code:src/game/h159/act-lishkot3.js:216" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:164 X.kohen(false) + still:pc/08-play-mid.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:170 (מצלמה קבועה, הלוח במסך) + measure:profiles.pc.stills[07..09].cam זהה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:354 (צילום סיום אל לשכת העצים) ; אין צילום סיום: profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:48-71 (רק המעבר הצר תפוס; שני חמורים עומדים באותה משבצת ועוברים זה דרך זה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h159/act-lishkot3.js:210 (השיירות הן עיגולים על לוח דו-ממדי, אין פיזיקה)" },
+        { "test_he": "משקל מורגש", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:67 (משבצת עלייה לוקחת שתי פעימות)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:57-61 (שלט 'חכה כאן' הוא רמזור חכם שמחכה לכל שיירה מתקרבת) + code:src/game/h159/m-shayara.js:16-22 ; הרצתי את המודל הטהור: דרכים קצרות + שלט אחד על הרחבה לשיירת ענתות = ניקוד מלא ברמות 1, 2 ו-3" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/08-play-mid.jpg + code:src/game/world/grid.js:2355 (מצלמה 1215 יחידות מעל העיר; לוח מופשט שלא תואם את השטח שמתחתיו)" },
+        { "test_he": "מה שנבנה נשאר, נראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:174 (הדרכים נשמרות רק כרשימת משבצות ומוצגות רק על הלוח בביקור הבא) + code:src/game/h159/world159.js:26 (בעולם רק ערמת 12 גלילים חשופים, ורק כשהמשמרת הבאה מחשבת link.caravan)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:171 (build לא בונה שום חפץ בעולם) + code:src/game/h139/act3d.js end() מסיר את הקבוצה והקנבס ; אין צילום סיום לאישור" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:74-114 (אין snapshot/restore; kit159.js:31 משחזר רק אם יש D.restore) — התכנון המצויר אובד; התקדמות שמורה לא נמחקת" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h159/kit159.js:41 (ended) + code:src/game/h139/act3d.js:94 (A.finished) + code:src/game/h159/m-shayara.js:103 (phase)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped' ; אין רצף סיום" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] , pageErrors=[] , errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:174 (חסימה בזמן הצגה ואחרי done) + code:src/game/h159/m-shayara.js:103" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" },
+        { "test_he": "קלט בזמן מצב 'ממתין' או מבט על לא משנה מצב בשקט", "result": "fail", "evidence": "code:src/game/h109/director.js:1179 (update מושהה) מול code:src/game/h139/act3d.js:156 (המאזינים של הלוח פעילים תמיד): ציור ו'צאו' משנים את המודל בלי שהלוח מתעדכן" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון הוא לוח משבצות שטוח עם אימוג'י, בלי חפץ תלת-ממדי",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:192-214 (A.rr / A.disc / 🫏 ⛩ 🌉 🏘 על קנבס דו-ממדי)" }
+      ],
+      "child_impact_he": "בן 13 רואה טבלה ירוקה עם עיגולים, לא שיירת חמורים בדרך. העולם התלת-ממדי הוא רק טפט מאחור.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h159/kit159.js:23 stationAct + src/game/h139/act3d.js:153",
+      "fix_he": "לצייר את הדרכים, החמורים והמעבר בעולם עצמו (מפה תלת-ממדית קטנה או השטח האמיתי), והלוח רק כשכבת עזר.",
+      "retest_he": "צילום אמצע: חמורים עם משא, גשר וגבעות בתלת-ממד, בלי לוח שמכסה את המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה לא מראה את העולם: הלוח קפוא מעליו והעכבר לא מסובב",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (במבט על ובמצב ממתין act.update לא רץ, הקנבס לא נמחק)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (קנבס מלא z-index 55, pointer-events:auto: חוסם את OrbitControls; 'סובבו וגללו' של director.js:556 לא עובד)" },
+        { "type": "code", "ref": "src/game/h109/director.js:361-364 (מבט העל בגובה 360 קרוב יותר ממצלמת המשחקון שב-1215)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2355" }
+      ],
+      "child_impact_he": "גולל אחורה: רק השוליים מאחורי הלוח זזים, אחר כך 'המשחק ממתין', ובמבט העל הלוח עדיין מכסה שלושה רבעים מהמסך ואי אפשר לסובב.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155 ; src/game/h109/director.js:1179",
+      "fix_he": "במצב ממתין ובמבט על: להסתיר את קנבס המשחקון ולתת לו pointer-events:none; במשחקון הזה להוריד את מצלמת העבודה כך שזום החוצה באמת מרחיק.",
+      "retest_he": "גלגלת 10 נקישות בתוך המשחקון: רואים את ההר בלי הלוח, גוררים לסובב, Esc מחזיר והתכנון במקומו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב: אין זום בגלגלת ואין תזוזה במקלדת במצב הליכה, ואין מקשים במשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false ; lookAroundWorks=false ; keys[arrows,wasd,space,escape].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg ו-pc/06-after-keys.jpg זהים ל-pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:165-215 (אין מאזין מקלדת)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ חצים או WASD ושום דבר לא זז; אין Enter ל'צאו' ואין Ctrl+Z לביטול.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/main.js:434-439 twinCam ; src/game/h109/director.js:390",
+      "fix_he": "WASD/חצים להליכה, גלגלת לזום בהליכה; במשחקון: Enter = צאו, Backspace = מחיקת משבצת אחרונה, 1/2/3 = בחירת שיירה.",
+      "retest_he": "בדיקות השליטה של הרובוט במחשב: zoomOutWorks=true ותזוזה במקשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני מצייר דרך במקום להסתכל סביב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 (claim לכל כפתור עכבר)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:177-181" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על השכבה, לכן מבט הכפתור הימני לא מתחיל)" }
+      ],
+      "child_impact_he": "מנסה להסתכל סביב בכפתור ימני ומקבל קו דרך שלא רצה; צריך למחוק אותו משבצת אחר משבצת.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: רק כפתור שמאלי נכנס ל-claim; ימני מועבר למבט של הבמאי.",
+      "retest_he": "גרירה בכפתור ימני על הלוח: המצלמה מסתובבת והדרך לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתרון אחד פותר את שלוש הרמות: שלט 'חכה כאן' הוא רמזור חכם",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-shayara.js:57-61 (השלט מחכה כל עוד שיירה אחרת מתקרבת למעבר)" },
+        { "type": "code", "ref": "src/game/h159/m-shayara.js:16-22 (ברמה 3 רק בית לחם עוברת במעבר השני, ויש פרצה חופשית ב-3,1)" },
+        { "type": "code", "ref": "הרצת המודל הטהור simulate: דרכים קצרות ושלט אחד a@6,2 → ok=true ברמות 1, 2, 3 בשני סדרי הכפרים" }
+      ],
+      "child_impact_he": "אחרי שמצא את הטריק פעם אחת, הרמות הבאות זהות. אין תכנון זמנים אמיתי, אין מה לגלות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "שהשלט יחכה מספר פעימות שהשחקן קובע, או רק עד שמישהו יוצא; ברמה 3 לחסום את הפרצה ולגרום לשתי שיירות לחלוק את המעבר השני.",
+      "retest_he": "להריץ את המודל: הפתרון של רמה 1 נכשל ברמה 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליקים בזמן 'ממתין' ובמבט על משנים את התכנון בלי שהלוח מתעדכן",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (update מושהה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:156 (מאזיני הלוח פעילים תמיד) + src/game/h159/act-lishkot3.js:175 (צאו מריץ simulate)" }
+      ],
+      "child_impact_he": "גולל קצת אחורה, ממשיך לגרור על הלוח הקפוא, וכשחוזר הדרך אחרת ממה שראה, או שהשיירות כבר יצאו.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-dn של act3d: להתעלם מקלט כשהבמאי במבט על או מחוץ לאזור המשחק (או שהלחיצה תחזיר את המצלמה).",
+      "retest_he": "גלגלת 5 נקישות, גרירה על הלוח: הדרך לא משתנה והמצלמה חוזרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון לא במקומו בעולם, והדרך שנבנתה לא נשארת בעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (לוח מופשט מעל העיר והמקדש; ענתות ובית לחם לא קשורות לשטח שמתחת)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:354 ('הדרך שלכם נשארת על המפה') מול src/game/h139/act3d.js end() שמסיר את הקנבס" },
+        { "type": "code", "ref": "src/game/h159/world159.js:26 (רק 12 גלילים חשופים, ורק כש-link.caravan של המשמרת הבאה)" }
+      ],
+      "child_impact_he": "בזום החוצה אחרי המשחקון לא רואים שום דרך ושום שיירה. 'הדרך נשארת' נכונה רק לביקור הבא בלוח.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להניח את הדרכים ככבישי עפר בעולם סביב ירושלים, וערמת העצים מופיעה מיד בסוף המשחקון.",
+      "retest_he": "סוף משחקון, זום החוצה ורענון: הדרך וערמת העצים נראות בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מחיקת דרך רק משבצת אחר משבצת, ולחיצה ליד הרחבה מחליפה שלט במקום לצייר",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-shayara.js:92 (M.clear קיים ואף אחד לא קורא לו)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:177-180 (רדיוס הרחבה 0.75 משבצת: כ-88 פיקסלים, נכנס לשכנות)" }
+      ],
+      "child_impact_he": "רוצה לנסות דרך אחרת ונאלץ לגרור אחורה 12 משבצות; לוחץ ליד הרחבה כדי להמשיך לצייר ושלט 'חכה' מופיע ונעלם.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לחיצה ארוכה על הכפר או לחיצה כפולה מוחקת את הדרך; השלט רק בלחיצה בתוך משבצת הרחבה.",
+      "retest_he": "מחיקת דרך שלמה בפעולה אחת; לחיצה בשולי משבצת שכנה מתחילה ציור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני חמורים עוברים זה דרך זה בכל משבצת חוץ מהמעבר",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:48-71" } ],
+      "child_impact_he": "רואה שני עיגולים זה על זה בשער ההר או בדרך משותפת, ולא מבין למה שם מותר ובגשר אסור.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "משבצת אחת לחמור אחד בכל פעימה, או להסביר שרק הגשר צר.",
+      "retest_he": "שתי דרכים חופפות: הצגה מראה המתנה או התנגשות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התכנון המצויר אובד ביציאה באמצע",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:74-114 (אין snapshot/restore) + src/game/h159/kit159.js:31" } ],
+      "child_impact_he": "יצא לרגע לתפריט או רענן, וכל הדרכים שצייר נעלמו.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "להוסיף snapshot/restore של paths ו-waits ולשמור ב-snapAt על road/wait.",
+      "retest_he": "לצייר חצי דרך, לרענן: הדרך במקומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס ציור גבוה מאוד מאחורי לוח דו-ממדי",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=2757 , triangles=2278794" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=1388 , triangles=1141018 (תקציב 300 / 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון חלש המשחקון עלול לגמגם, והכול כדי לצייר עיר שלמה שהלוח מכסה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/world/grid.js:2355",
+      "fix_he": "מצלמה נמוכה וקרובה יותר או הורדת פירוט העיר בזמן המשחקון.",
+      "retest_he": "מדידת renderer.info בזמן המשחקון מתחת לתקציב, ובדיקה בטלפון אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי ובטוח: אין ניקוד כפול, טעות מחזירה לתכנון בלי עונש, והגרירה ממלאת משבצות שדולגו (act-lishkot3.js:183-188).",
+    "worst": "זום החוצה לא עובד באמת: הלוח קפוא מעל העולם, העכבר לא מסובב, וקליקים משנים את התכנון בלי שרואים.",
+    "prototype": "לוח משבצות שטוח עם אימוג'י וכפתורים ענקיים מעל עיר שלמה; פתרון אחד לכל הרמות.",
+    "needs_live": [
+      "הרובוט לא שיחק את המשחקון (play.drivenBy=none, events=[]): אין צילומי ציור, תקיעה, הצלחה או סיום",
+      "רמות 2 ו-3 לא צולמו, מצבי קצה דולגו",
+      "גלגלת, מבט על ו-Esc בתוך המשחקון",
+      "קצב ההצגה של השיירות ותחושת ההמתנה",
+      "FPS בטלפון עם 1400-2800 קריאות ציור"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "שער ההר מסומן באימוג'י ⛩, שער מקדש שינטו יפני", "rule_or_source": "src/game/h159/act-lishkot3.js:203 ; כלל 9 בכללי בעל המשחק (מראה, סימוני אתר אמיתיים)", "verified": true },
+    { "claim_he": "המשנה מונה משפחות שהביאו עצים בזמנים קבועים, והמשחק מציג כפרים (ענתות, בית לחם, מצפה) — צריך לסמן 'המחשה'", "rule_or_source": "תענית ד, ה: 'זמן עצי כהנים והעם תשעה' ; כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תכנון דרכים על לוח דו-ממדי מעל העולם. השליטה במחשב והמצלמה חלשות: אין מקלדת, כפתור ימני מצייר, וזום החוצה משאיר לוח קפוא שחוסם את העולם ומקבל קליקים בשקט. המודל יציב, אבל פתרון אחד פותר את שלוש הרמות, והדרך לא נשארת בעולם."
+}

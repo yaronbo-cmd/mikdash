@@ -1,0 +1,223 @@
+{
+  "row": "b161:b164=metzora1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:117 (המצורע בעדשה הוא בובת נייר דו־ממדית על שכבת canvas, לא הדמות התלת־ממדית; ההנפה היא החלקה בכל מקום במסך)" },
+        { "test_he": "יעדי מגע 48px ומעלה בלי חפיפה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:89,102 (בטלפון s=0.44: שתי בהונות הרגל במרחק 27px עם רדיוס פגיעה 30: אזורי הפגיעה חופפים, והשמאלית נבדקת ראשונה)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h161/act-cards5.js:98-107 (אין גרירת חפץ; רק בהזאה יש קו מהכף לאצבע :120)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:101,107 (בשלב ההנפה כל אצבע נתפסת כ'wave'; צביטה של שתי אצבעות = שתי הנפות = השלב נגמר)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:116,157 (pointerup ו-pointercancel מוחקים את האצבע)" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (פס הרמז ב-y=96..134 מצויר אחרי הציור) מול act-cards5.js:89 (ראש המצורע ואוזניו ב-y≈105..148 בטלפון): הרמז מכסה את נקודת המגע הראשונה; still:phone/05-play-early.jpg (שליש עליון של המסך טקסט)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שתי שורות: 'תנוך אוזן ימנית, בוהן יד ימנית, בוהן רגל ימנית' 9 מילים + 'האשם והלוג: הניפו (החליקו) פעמיים')" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:110-122 (אין A.hand בכל המשחקון); docs shared.md §5 (גלים 4+ בלי יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:107,114 (מוצג ⇡⇣ אבל כל החלקה של 50px לכל כיוון נספרת)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (באנר החוק הגדול מדבר על אוזן-יד-רגל בזמן שהצעד הוא הנפה); code:act-cards5.js:93 (החוק קבוע לכל השלבים)" },
+        { "test_he": "10 השניות הראשונות: הילד יודע לאן ללכת", "result": "unknown", "evidence": "still:phone/01-open.jpg (אוזן בעיגול זהב ושורה 'כרטיס מצורע · בשער ניקנור, היום השמיני'; יש 'גררו כאן כדי ללכת'; אבל גם פס 'עד כאן בנוי המשחק')" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:108 (טעות = מילה צפה ל-1.4 שניות ב-y=164 מעל הבובה, act3d.js:150-151; הנקודה השגויה לא מסומנת, הנכונה לא מודגשת)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:75-79 (טעות לא נועלת; נוגעים שוב)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (by: 40/20/10, אין מינוס; אין טיימר בקוד המשחקון)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.play.inputCount=0, timedOut=true (הרובוט לא שיחק; רמות 2-3 דולגו)" },
+        { "test_he": "כישלון הוגן: פעולה נכונה לא נספרת כטעות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:89,102 (בטלפון הקשה במרכז הבוהן הימנית שלו נקלטת כשמאלית: 'זה צד שמאל שלו')" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (כפתורי HUD 10.5px); code:act3d.js:177 (הרמז מתכווץ עד 11px), act-cards5.js:119 ('ימינו ⟵' 13px)" },
+        { "test_he": "ניגודיות ואין חפיפה של טקסט", "result": "fail", "evidence": "still:phone/05-play-early.jpg (באנר החוק עולה על פס 'השלב הבא' ועל קוביות ה-HUD); code:src/game/h160/kit160.js:37" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:118 (נקודה שבוצעה = אדום לדם, זהב לשמן; אין סימן נוסף)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:39 (פעימה עדינה של כפתור, 6 רדיאן לשנייה ברדיוס 4px)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:93,110 (תנוך, בוהן, אשם, לוג, הזאה, טבילה — שפה של משנה, לא של ילד בן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (רק 🐑 🫙; אין המחשה למה זה אשם, לוג, תנוך); code:act-cards5.js:117 (הגוף הוא דיסק ומלבן)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:88-123 (אין; המצורע מוצג בלי נגעים, בלי הפחדה)" },
+        { "test_he": "אין טקסט פיתוח מול הילד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'עד כאן בנוי המשחק' / 'השלב הבא: חנוכת הבית (בבנייה)'; still:phone/01-open.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון: הקשה על הבוהן הימנית של המצורע נקלטת כבוהן השמאלית",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:89 (LP: s=min(1,(H-200)/360)=0.44 ב-360px; toe L/R = cx±13px, ear L/R = cx±20px)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:102 (רדיוס פגיעה 30, הלולאה בודקת L לפני R)" }
+      ],
+      "child_impact_he": "הילד מקיש בדיוק על הבוהן הנכונה ומקבל 'זה צד שמאל שלו'. הוא עשה נכון ונענש, ואחרי שלוש פעמים מוותר או מתחיל להקיש באקראי. גם באוזניים אזור הפגיעה חופף.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להגדיל את הבובה בטלפון (מרחק 56px לפחות בין ימין לשמאל), ולבחור את הנקודה הקרובה ביותר ולא הראשונה בלולאה.",
+      "retest_he": "ב-800×360 ובמסך 640×360: הקשה במרכז כל אחת מ-6 הנקודות נקלטת כנקודה עצמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון פס הרמז מכסה את ראש המצורע ואת האוזן, נקודת המגע הראשונה",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס הרמז ב-y=96..134, מצויר אחרי def.draw)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:89,117 (ב-H=360: ראש y≈105..141, אוזניים y≈132)" }
+      ],
+      "child_impact_he": "הצעד הראשון הוא 'אוזן ימנית', והאוזן מתחבאת מתחת לפס כהה עם טקסט. בשלב האחרון 'הקישו על ראשו' כתוב ממש על הראש. הילד לא רואה במה לגעת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "בטלפון להעביר את הבובה למטה או להקטין את החוק והרמז לשורה אחת; ב-act3d לשמור אזור עבודה פנוי מתחת לרמז.",
+      "retest_he": "צילום בשלב הדם ב-800×360: כל 6 הנקודות והראש גלויים ולא מתחת לשום פס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבובה בעדשה היא צורה שטוחה, והדמות התלת־ממדית עומדת בפרופיל ולא מול הילד",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:117-118 (עיגול לראש, מלבן מעוגל לגוף, 6 עיגולים לנקודות)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:97 (rotation.y=-π/2)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (הדמות בפרופיל, פונה שמאלה)" }
+      ],
+      "child_impact_he": "כל המלכודת של המשחקון היא 'הוא עומד מולכם, ימינו משמאלכם'. אבל הדמות בעולם לא עומדת מולו, והבובה השטוחה בלי פנים ובלי ידיים לא מראה איזה צד הוא ימין. הילד לא מבין למה טעה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:31 (panel/disc: כל כרטיסי גל 4-5 מציירים חפצים כצורות canvas)",
+      "fix_he": "לסובב את הדמות האמיתית מול המצלמה ולגעת בה עצמה (אוזן, יד, רגל של המודל), בלי בובת נייר.",
+      "retest_he": "צילום שלב הדם: דמות תלת־ממדית פונה למצלמה, הנקודות על גופה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה או אצבע שנייה נספרות כהנפה; ההנפה מקבלת כל החלקה לכל כיוון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:101 (כל מגע בשלב wave נתפס)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:107 (כל תזוזה מעל 50px = הנפה, בלי בדיקת כיוון)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את העולם מסיים את ההנפה בלי להתכוון. ילד שמחליק לצד מקבל אותו פרס כמו ילד שעושה ⇡⇣ כמו בציור. אין כאן מיומנות.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107-113",
+      "fix_he": "להתעלם מאצבע שנייה בזמן שאצבע אחת פעילה ולהעביר צביטה למצלמה; לבדוק כיוון: למעלה ואז למטה, כמו בסמל.",
+      "retest_he": "צביטה בשלב ההנפה: המונה נשאר 0/2 והמצלמה מתרחקת. החלקה לצד: לא נספרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; החוק הגדול לא מתאים לצעד הנוכחי",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:93,110 (החוק קבוע; רמזים בטקסט בלבד)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בשניות הראשונות של המשחקון הילד רואה באנר זהב על אוזן, יד ורגל, ומתחתיו 'הניפו (החליקו)'. הוא מנסה לגעת באוזן ולא קורה כלום. אין יד שמראה איפה ואיך להחליק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:55,74",
+      "fix_he": "יד מונפשת לכל שלב (החלקה למעלה-למטה, הקשה על האוזן, החלקה מהכף) שנעלמת אחרי צעד נכון; החוק יופיע רק בשלב שהוא שייך אליו.",
+      "retest_he": "צילום תחילת כל שלב: יד מדגימה את המחווה; אחרי צעד נכון היא נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה: אשם, לוג, תנוך, בוהן, הזאה, טבילה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:93,108,110" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (🐑 🫙 בלבד)" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'לוג' או 'תנוך אוזן'. הוא מחקה הוראות בלי להבין מה הוא עושה ולמה זה מטהר את האיש.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "המחשה במקום: הכבש הוא 'האשם', הצלוחית היא 'לוג שמן', הבהקה על תנוך האוזן בגוף הדמות; מילה קצרה ופשוטה ליד כל מונח.",
+      "retest_he": "כל מונח בהוראה מופיע עם חפץ או נקודה מודגשת על המסך באותו רגע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הטעות: מילה צפה לשנייה וחצי בלבד, בלי סימון בעולם ובלי הדגשה של הנקודה הנכונה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:15,108 (pop ב-y=164)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:150-151 (pop נעלם אחרי 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:119 ('ימינו ⟵' רק ברמה 1)" }
+      ],
+      "child_impact_he": "הילד טועה, משהו כתוב לרגע על החזה של הבובה ונעלם. הנקודה ששגה בה לא מסומנת והנכונה לא מהבהבת. הוא לא יודע מה לעשות אחרת.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "בטעות של צד: חץ קצר מהנקודה ששגה בה אל הנקודה הנכונה, והנקודה הנכונה מהבהבת עד שנוגעים בה.",
+      "retest_he": "רצף פריימים אחרי הקשה שגויה: הנקודה הנכונה מסומנת עד ההקשה הבאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באנר החוק נערם על ה-HUD העליון; שליש מסך הטלפון הוא טקסט",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:37 (law ב-y=46..86, רוחב 560)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (הבאנר עולה על פס 'השלב הבא' ועל קוביות המלאי)" },
+        { "type": "measure", "ref": "profiles.phone.hud.counts.smallEssentialText=12, smallTargets=12" }
+      ],
+      "child_impact_he": "בראש המסך שלוש שכבות של טקסט וכפתורים זו על זו. קשה לקרוא, וקשה לדעת מה חשוב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:37",
+      "fix_he": "בזמן משחקון להסתיר את פס 'השלב הבא' ואת כפתורי הצד, ולמקם את החוק מתחת ל-HUD.",
+      "retest_he": "צילום 800×360 בזמן משחקון: אין חפיפה בין הבאנר לשום רכיב HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי HUD בטלפון קטנים: 34px גובה ותוויות 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-chip box h=34, gm-db font=10.5, 'צוותים' overlap עם 'מסך הבית'" }
+      ],
+      "child_impact_he": "אצבע של ילד לוחצת על הכפתור הלא נכון ליד, ואת התוויות כמעט אי אפשר לקרוא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "יעדים 48px ומעלה ומרווח 8px; תוויות 12px לפחות.",
+      "retest_he": "meta.json: smallTargets=0 ו-small-font=0 בפרופיל הטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט פיתוח מול הילד: 'עד כאן בנוי המשחק'",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts 'עד כאן בנוי המשחק', 'השלב הבא: חנוכת הבית (בבנייה)'" }
+      ],
+      "child_impact_he": "בפתיחה הילד קורא שהמשחק לא גמור. זה מוריד את תחושת המוצר.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להסיר את הפס במוצר, או לנסח כיעד הבא בלי 'בבנייה'.",
+      "retest_he": "צילום פתיחה בלי הפס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימון 'בוצע' רק בצבע (אדום לדם, זהב לשמן)",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:118" }
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים לא יבחין אם כבר נתן שמן על נקודה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להוסיף סימן (טיפה, וי) על נקודה שבוצעה.",
+      "retest_he": "צילום אחרי נקודה אחת בשמן: יש סימן מלבד הצבע.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק: 'הוא עומד מולכם, ימינו משמאלכם' הוא מלכודת אמיתית שמלמדת, והטעות לא מורידה ניקוד מתחת לאפס ואין טיימר.",
+    "worst": "בטלפון הבובה קטנה מדי: אזורי הפגיעה של ימין ושמאל חופפים, הבוהן הימנית נקלטת כשמאלית, והאוזן מוסתרת מתחת לפס הרמז. הילד עושה נכון ונענש.",
+    "prototype": "העדשה היא בובת נייר שטוחה (עיגול ומלבן) מעל דמות תלת־ממדית שעומדת בפרופיל; ההנפה היא החלקה סתמית בכל כיוון; אין יד־רמז.",
+    "needs_live": [
+      "שלב הדם, ההזאה והשמן בטלפון אמיתי: האם ילד פוגע בנקודות (הרובוט לא שיחק: inputCount=0)",
+      "רמות 2 ו-3 (דולגו בצילום): כפתורי עשיר/עני והמלכודת בלי התווית 'ימינו'",
+      "האם הבובה הדו־ממדית והדמות התלת־ממדית חופפות על המסך",
+      "נוחות האגודל בהחלקה מהכף בפינה השמאלית התחתונה, שבע פעמים",
+      "האם ילד בן 9 מבין את המשחקון בלי הסבר"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם מלכודת חכמה (ימין שלו מול ימין שלי), אבל בטלפון היא שבורה: הבוהן הימנית נקלטת כשמאלית והאוזן מוסתרת מתחת לרמז. אין הדגמה, המונחים לא מומחשים, וההנפה מקבלת כל החלקה וגם צביטה. לא מאושר."
+}

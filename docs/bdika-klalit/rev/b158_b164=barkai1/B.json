@@ -1,0 +1,201 @@
+{
+  "row": "b158:b164=barkai1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:68 + code:src/game/h158/act-barkai.js:108 — גרירה למעלה מגדילה את הזום אבל הידית של המשקפת יורדת: הידית זזה הפוך לעכבר" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/h109/director.js:390 — הגלגלת נתפסת בידי הבמאי ומושכת את המצלמה החוצה, ולא מפעילה את המשקפת של המשחקון; measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה ליד התחנה)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106 (הכפתור לא נבדק: ימני = אותה פעולה כמו שמאלי) + code:src/game/h139/act3d.js:154 (בד המשחקון h109-ui חוסם את מבט הבמאי); measure:profiles.pc.controls.lookAroundWorks=false. תפריט הדפדפן חסום (act3d.js:158)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js (אין מאזין מקשים); code:src/game/h139/act3d.js (אין); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg — מחוון אנכי בפינה שמאל וכפתור עגול בפינה ימין, פריסה של מגע; לחיצה כפולה/מקש לקריאה אין" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 (גלגלת → משיכה החוצה ומבט על), :374 ovLeave; לא נבדק בתוך המשחקון — כל בדיקות השליטה צולמו במצב הליכה (measure:profiles.pc.controls.probes[0].before.st.phase=walk)" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא תקועה ולא חותכת", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:77 + code:src/game/h109/director.js:1179 — בשלב ברקאי המשחקון קובע fov=52/zoom בכל פריים; במבט העל המשחקון מושהה וה-fov נשאר של המשקפת (עד 17°) עד החזרה" },
+        { "test_he": "אין קיר שמסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg — פתיחת השלב: קיר אבן ענק ממלא את מרכז המסך (yaw ההתחלתי 180, m-barkai.js:41); still:pc/18-end-budget.jpg — הטלה השמאלי מוסתר חצי מאחורי שולחן אבן" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/18-end-budget.jpg — שלושת הטלאים כ-60% מהרוחב, בלי כוהן בפריים" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:59 + code:src/game/h158/act-barkai.js:84 — כשהכוס מוחזקת 1.2 שניות השלב עובר מעצמו והמצלמה טסה לשער (X.shot 1.2s) בזמן שהעכבר עדיין לחוץ" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "still:pc/09-burst-hit-1.jpg..pc/16-burst-hit-8.jpg — ברגע 'ברקאי!' הניצוצות נולדים בעין המצלמה (act-barkai.js:95, at=B.eye) ומכסים את כל המסך, ומיד המצלמה טסה אל הטלאים: הילד לא רואה את חברון מוארת. סוף המשחקון לא צולם" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "אין חפצים פיזיקליים במשחקון (תצפית, בחירה, החזקה, הקשה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/13-burst-hit-5.jpg — 'חברון' הוא משולש בהיר שנראה תלוי באוויר מעל הרכס (code:src/game/h158/act-barkai.js:38 ConeGeometry ב-y=30); guess לגבי הבסיס" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h158/act-barkai.js:67 — הסיבוב ישיר לפי הפיקסלים, עם החלקה של X.track(rate 9); האפיון ביקש 'חיכוך כבד'. דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:78-83 (בחירה בניחוש בלי אבוקה: עד 2 טעויות ועדיין עוברים), :85-88 (כל הקשה בכל מקום במסך = תקיעה, הקשה מוקדמת רק מורידה ל-20), act-barkai.js:63; measure:edge.cases[release-mid-drag].delta.score=40 — גרירה אקראית של הרובוט בחרה טלה ונתנה 40 בלי בדיקה; צילום still:phone/10-edge-release-mid-drag.jpg" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2304-2306 (גג ההיכל, לשכת הטלאים, השער מספר הכתובות); still:pc/13-burst-hit-5.jpg, pc/18-end-budget.jpg בתוך העזרה" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "תחנת משמרת: לא בונים כלום" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G כולו יוצא: טלאים, חרוט, ממונה, מנורה), act-barkai.js:126 quiet(false) ו-restoreFov; אין צילום סיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:97 — נקודת שמירה רק אחרי בחירת טלה; measure:edge.cases[reload-mid-play].scoreKept=false — הניקוד שהוצג (60) נעלם אחרי רענון" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h158/m-barkai.js:98 (restore לא שולח שוב אירועי ניקוד); measure:edge.cases[reload-mid-play].doubled=false" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, hits=0" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 ; edge.cases[cancel-mid-drag].delta.score=0" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].reload.booted=true, doubled=false; still:phone/12-edge-reload.jpg התחנה מוצעת שוב" },
+        { "test_he": "כניסה חוזרת אחרי סיום / ניסיון ניצול", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'; המשחקון לא הגיע לסוף (profiles.pc.play.timedOut=true)" }
+      ]
+    }
+  },
+  "static_load": {
+    "pc": "measure:profiles.pc.load[play-mid] calls=423, triangles=1,908,468, geometries=911, programs=300 (ready: 263 calls, 2.37M tris)",
+    "phone": "measure:profiles.phone.load[play-mid] calls=165, triangles=948,146 (פי 1.9 מתקציב 500 אלף)",
+    "note_he": "המשולשים מעל התקציב בשני הפרופילים, וקריאות הציור במחשב מעל 300. רוב העומס הוא העולם (sceneCalls 130 כבר במצב הליכה), לא המשחקון. בלולאת הפריים יש הקצאות קטנות (aimOf מחזיר מערך חדש, A.scr, D.lens פעמיים בפריים: act-barkai.js:77,87,114,129). דורש בדיקה במכשיר אמיתי."
+  },
+  "findings": [
+    {
+      "title_he": "הגלגלת לא מפעילה את המשקפת: היא מוציאה את המצלמה מהגג",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:390-397" }, { "type": "code", "ref": "src/game/h158/act-barkai.js:55,68" } ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לקרב את המבט לחברון, ובמקום זה המצלמה מתרחקת מהגג ובסוף קופצת למבט על. הזום של המשקפת עובד רק בגרירה בשליש השמאלי.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "לתת למשחקון לבקש את הגלגלת (כמו act.mouseRight): בשלב ברקאי הגלגלת מזיזה את D.zoom, ורק מעבר לקצה הזום יוצאים למבט על.",
+      "retest_he": "במחשב, בשלב ברקאי: גלגול קדימה מגדיל את המשקפת, גלגול אחורה מקטין, ורק אחרי זום 1 מתחילה משיכה החוצה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ידית המשקפת זזה הפוך לעכבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-barkai.js:68" }, { "type": "code", "ref": "src/game/h158/act-barkai.js:108" }, { "type": "code", "ref": "src/game/h139/act3d.js:132" } ],
+      "child_impact_he": "גוררים למעלה כדי לקרב, והעיגול של המחוון יורד בדיוק באותו מרחק. הילד חושב שהוא מקטין ומנסה הפוך.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להפוך את הציור (k = 1 - (zoom-1)/2) או את הכיוון, כך שהידית תהיה מתחת לעכבר.",
+      "retest_he": "גרירה על המחוון: העיגול נשאר מתחת לסמן לכל אורך הגרירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושה מתוך ארבעה צעדים עוברים בלי מיומנות (ניחוש טלה, כוס, הקשות מהירות)",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-barkai.js:78-83" }, { "type": "code", "ref": "src/game/h158/m-barkai.js:85-89" }, { "type": "code", "ref": "src/game/h158/act-barkai.js:58,63,88" }, { "type": "measure", "ref": "edge.cases[release-mid-drag].delta.score=40, hits=2" }, { "type": "still", "ref": "phone/10-edge-release-mid-drag.jpg" } ],
+      "child_impact_he": "אפשר ללחוץ 'תמים' על טלה אקראי בלי להאיר עליו (טעות לא חוסמת, רק מורידה ניקוד). בתקיעות כל לחיצה בכל מקום במסך נספרת, ולחיצות מהירות מסיימות את השלב בכ-3 שניות. הכוס: לוחצים על הטבעת ומחזיקים את העכבר. ניחוש מוצלח + לחיצות מהירות = 140 מתוך 160 = שלושה כוכבים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טלה: הבחירה נפתחת רק אחרי שהאבוקה עברה על כל טלה, וטעות מחזירה לבדיקה. תקיעות: רק הקשה על הכפתור, והקשה מוקדמת מאפסת את הרצף. כוס: הטבעת זזה עם ראש הטלה השותה כך שצריך לעקוב.",
+      "retest_he": "ניסיון ניצול: 20 הקשות בכל שלב, בחירה בלי אבוקה. אסור לקבל שלושה כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתיחת התצפית: קיר אבן ממלא את המסך",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h158/m-barkai.js:41" } ],
+      "child_impact_he": "על הגג רואים קודם קיר כהה ענק ולא אופק. הילד לא מבין שהוא למעלה ושצריך להסתובב 150 מעלות.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להתחיל ב-yaw שרואים ממנו אופק פתוח (צפון-מזרח), או להזיז את נקודת העין לשפת הגג.",
+      "retest_he": "צילום פתיחה בשני הפרופילים: אופק ושמיים בפריים, בלי קיר במרכז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע 'ברקאי!': הניצוצות נולדים בתוך המצלמה ואז המצלמה בורחת",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "still", "ref": "pc/09-burst-hit-1.jpg" }, { "type": "still", "ref": "pc/11-burst-hit-3.jpg" }, { "type": "code", "ref": "src/game/h158/act-barkai.js:95,84" } ],
+      "child_impact_he": "ברגע ההצלחה המסך מתמלא כתמים מטושטשים, ותוך 200 מ\"ש המצלמה כבר טסה לחצר. לא רואים את חברון מוארת, שזה כל התגמול של השלב.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "X.perfect על נקודת חברון ולא על העין; להחזיק את המבט על האור 1.5–2 שניות לפני המעבר לטלאים.",
+      "retest_he": "רצף פריימים אחרי הקריאה: חברון זוהרת בפריים לפחות שנייה, בלי כתמים על כל המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטלה השמאלי מוסתר בידי שולחן אבן",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/18-end-budget.jpg" }, { "type": "code", "ref": "src/game/h158/act-barkai.js:42" } ],
+      "child_impact_he": "את הטלה הראשון כמעט לא רואים, והכפתור 'תמים' שלו מצויר על השולחן. קשה להאיר על האוזן או הזנב שלו.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את הטלאים או את TL.cam כך ששלושתם פנויים, או להסתיר את השולחן בזמן המשחקון.",
+      "retest_he": "צילום שלב הטלה: שלושת הטלאים שלמים בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט על אחרי משקפת נשאר בזווית צרה",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-barkai.js:77" }, { "type": "code", "ref": "src/game/h109/director.js:1179" } ],
+      "child_impact_he": "מי שמקרב את המשקפת ואז יוצא למבט על רואה עולם 'מוגדל' וצר, לא את ההר כולו.",
+      "systemic": false, "layer": "camera", "shared_code": "src/game/h109/director.js:354",
+      "fix_he": "להחזיר fov0 בכניסה למבט על (מאזין h109overview) ולהחיל שוב ביציאה.",
+      "retest_he": "משקפת על 3, גלגול למבט על: fov=32.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת ואין מבט סביב בכפתור ימני בתוך המשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:106-113,154" }, { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; keys[*].reacted=false" } ],
+      "child_impact_he": "ילד במחשב לוחץ רווח או חצים ולא קורה כלום. בשלבי הטלה, הכוס והתקיעות הכפתור הימני עושה את אותה פעולה כמו השמאלי (ובתקיעות הוא תוקע).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "ב-act3d: כפתור ימני תמיד למבט של הבמאי; מקשים בסיסיים (רווח = ברקאי/תקיעה, חצים = סריקה).",
+      "retest_he": "בכל שלב: גרירה בכפתור ימני מסובבת את המבט, רווח מפעיל את הפעולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע: הניקוד שהוצג נעלם ושלב התצפית לא נשמר",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[reload-mid-play].scoreKept=false, progressKept=false" }, { "type": "code", "ref": "src/game/h158/m-barkai.js:97" } ],
+      "child_impact_he": "אחרי רענון ה-60 שבקפסולה הופכים ל-0. לפי הקוד חוזרים לשלב הטלה, אבל הילד רואה שהניקוד נעלם.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h157/kit157.js:74",
+      "fix_he": "לשמור נקודה גם אחרי ברקאי, ולהציג את הניקוד השמור בכניסה חוזרת.",
+      "retest_he": "רענון אחרי ברקאי ואחרי בחירת טלה: חוזרים לאותו שלב עם אותו ניקוד, בלי כפל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חברון היא חרוט חשוף בצבע אחיד",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-barkai.js:38 (ConeGeometry(120,70,7) + MeshBasicMaterial)" }, { "type": "still", "ref": "pc/13-burst-hit-5.jpg" }, { "type": "still", "ref": "pc/16-burst-hit-8.jpg" } ],
+      "child_impact_he": "היעד של כל התצפית הוא משולש בהיר שטוח שתלוי באוויר, בלי הצללה. הוא נשאר בשמיים גם כשהמצלמה יורדת לחצר.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "פרופיל רכס אמיתי (קו אופק מגבהים) עם אור שחר על הפסגה, במקום חרוט; להסתיר אותו אחרי שלב ברקאי.",
+      "retest_he": "צילום שלב ברקאי ואחריו: אין צורה גאומטרית חשופה בשמיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטלאים הם הטלה הישן מכדורים וגלילים",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-barkai.js:42 lambMesh(A,{old:true})" }, { "type": "code", "ref": "src/game/h157/kit157.js:43-50" }, { "type": "still", "ref": "pc/18-end-budget.jpg" } ],
+      "child_impact_he": "החפץ שבודקים בו מומים הוא כדור צמר עם ארבעה מקלות. המומים מוצגים רק בעדשה, כך שאין סיבה לטלה הישן.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:43",
+      "fix_he": "להשתמש בטלה Meshy (בלי old:true) ולעגן את נקודות הבדיקה לעצמות שלו.",
+      "retest_he": "צילום שלב הטלה: טלאים מהסט החדש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של סריקת אופק עם משקפת ומסיחים (ירח, מדורה, עננים) הוא מכניקה אמיתית, ואין תקיעות או שגיאות בקצוות שנבדקו (measure:edge).",
+    "worst": "במחשב השליטה לא טבעית: הגלגלת לא מקרבת את המשקפת, הידית זזה הפוך, ושלושה צעדים עוברים בניחוש או בהקשות מהירות.",
+    "prototype": "חברון כחרוט חשוף, טלאים מפרימיטיבים, ממשק מגע בפינות, והרגע של 'ברקאי!' מתבזבז בכתמים ובמעוף מצלמה.",
+    "needs_live": [
+      "תחושת הסריקה: האם יש 'חיכוך כבד' כמו באפיון",
+      "החזקת הכוס בעכבר ובאגודל: האם יש בה אתגר",
+      "קצב הסימן בתקיעות",
+      "סוף המשחקון, המסך המלא ומשיכת המצלמה לאחור (לא צולמו)",
+      "רמות 2 ו-3 (ירח, מדורה, עננים) לא צולמו",
+      "ביצועים במכשיר: 0.95–1.9 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחקון שם את חברון 28° דרומה מהמזרח (מזרח-דרום-מזרח). לפי הערת המקורות באפיון חברון בדרום ומעט מערבה, לא בדרום-מזרח.",
+      "rule_or_source": "docs/specs/barkai-he.md:55 \"חברון בדרום, מעט מערבה מירושלים — לא בדרום-מזרח\"; קוד: src/game/h158/m-barkai.js:17 HEBRON: 28",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב, אבל במחשב השליטה חלשה: הגלגלת מוציאה את המצלמה במקום לקרב את המשקפת, הידית זזה הפוך, ואין מקלדת. אפשר לקבל שלושה כוכבים בניחוש ובהקשות מהירות, והמצלמה מסתירה (קיר בפתיחה, שולחן על טלה) ומפספסת את רגע 'ברקאי!'. חברון והטלאים הם פרימיטיבים חשופים (S1)."
+}

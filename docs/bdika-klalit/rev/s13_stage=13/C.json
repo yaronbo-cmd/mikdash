@@ -1,0 +1,214 @@
+{
+  "row": "s13:stage=13",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:1-20 (מתח בכל חבל לפי עומק הגרירה, חלון שחרור 0.65 ש׳, דירוג לפי הקבלה וחריגה); kelonsa-model.js:1-25 (החלקה והטיה בשתי ידיים, סדר הכלונסות ברמה 3); sharsheret-model.js:1-30 (טיפוס בתזמון מול נדנוד)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg — שורת הוראה של 13 מילים ('גררו ידית למטה: החבל נמתח והקורה מסתובבת. כשהחבלים זוהרים, הרפו'); code:src/game/h136/maltra.js:180" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js grades() (40/20/10 לפי הקבלה וחריגה, הנמוך קובע); kelonsa-model.js:18-20 (איזון ויציבות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h136/model.js:6-9 (רמה אחת לכל ביקור; אחרי סיבוב 1 צריך ללכת שוב לתחנה); code:src/game/h136/pack.js resultCard ('שוב, לשיפור' שולח הליכה אל העבודה)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js ML.ARRIVE_T 2.2, DROP_T 2.0, LIFT_T 1.6 — כ-4 שניות המתנה לכל קורה; ברמה 1 רק 2 קורות, ברמה 3 קורה אחת (LEVEL_BEAMS)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא נגע בידיות; דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:13-15 (הנעילה רק בזמן ההורדה 2 ש׳ וההרמה, חלק מהמכניקה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h136/maltra.js:121-122 (V.boom בטון העץ, אבק, רעידה, award→X.hit: מספר, הבזק, רטט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h134/kit11.js:22-27 award לא קורא ל-X.quick: אין המילה 'מושלם!' ואין הבזק זהב על הקורה עצמה (כלל 64); code:src/game/juice.js:224 — ברמה 1 הטקסט ריק ולכן נשמע צליל 'ui' לכל דירוג, בלי פעמון המושלם" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h133/kit10.js finish (X.perfect רק כש-res.perfect בסוף), code:src/game/h109/director.js:614 perfectScreen ב-endAct" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:levels=[] — אין רצף פריימים סביב פגיעה" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h136/maltra.js:38 (המלתרא = קופסה X.props.geo.box) + code:src/game/h136/look.js:51-59 (טקסטורת קנבס 128×32 של ריבועים צבעוניים); still:pc/07-stage-20s.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/01-open.jpg — כותלי האולם קופסאות חלקות בצבע אחיד בלי אבנים, ליד חומות העזרה המרקמות; code:src/game/h136/world.js:54 (InstancedMesh של קופסאות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h136/world.js:111 ו-:147 (השקעים של הכלונסות = עיגולים שטוחים CircleGeometry בחומר שחור); still:pc/07-stage-20s.jpg (שלוש נקודות שחורות על הקיר); code:src/game/h136/world.js:108 (פתח ההיכל = מישור כהה, still:pc/01-open.jpg); code:src/game/h136/world.js:181-184 (העגורן = קופסאות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg — הקורה, החבלים והצל הירוק מזוהים" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07..10, phone/05..08 — אין אף דמות בפריים של המלתראות; code:src/game/h136/maltra.js:181 (הכוהן מוצב למרגלות המעלות, מחוץ לפריים, והחבלים נגמרים בטבעות מסך); בשרשראות יש כוהן Meshy מטפס: code:src/game/h136/look.js:82-100" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js BEAMS/LEVEL_BEAMS (רמה 2 נדנוד צפון-דרום ושני אגודלים, רמה 3 משבי רוח מוכרזים); kelonsa-model.js KL.LEAN/SECT/POLES (קיר נוטה בקטעים, סדר הנעילה משנה); sharsheret-model.js SH.CROWNS (ברמה 3 עטרת חן רק דרך ניצול הנדנוד)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels=[] — לא צולמו רמות 2 ו-3" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js BEAMS (צל המקום רק בקורות 1-2), ספים כפולים ואגודל אחד רק ברמה 1; code:src/game/h136/maltra.js:136 (יד-רמז רק ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — קפיצה מ-6 אחיזות ל-18 בשרשראות ומ-6° ל-3° בכלונסות; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h136/kit13.js voices13 (taut כשהחבל נמתח, glow כשהחבלים זוהרים, seat, rustle לחוליות)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h136/kit13.js boom(i) — כל קורה בטון עץ משלה עד אקורד; tok לכלונס שננעל" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:src/game/juice.js:224 + code:src/game/h134/kit11.js:25 — ברמה 1 הטקסט ריק, ולכן כל דירוג (40/20/10) מקבל את צליל 'ui'; פעמון המושלם רק ברמות 2-3" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h136/kit13.js rim/crack; code:src/game/h136/maltra.js:108 (shove)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h136/maltra.js:133 V.chord; code:src/game/h136/pack.js fireworks (fanfare)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — רוח כל 4 ש׳ בגמר ונקישות כל 700ms בפתיחה; דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h136/kit13.js ok() בודק X.sfx.muted" }
+      ]
+    },
+    "14": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h136/model.js:6-9 (רמה לכל ביקור), bestOf, championDue (+2000 ו'חותם האלוף' כשכל עבודה ברמה 3), beams/poles/flaws נשמרים בעולם" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/h136/pack.js resultCard (כוכבים לכל עבודה, 'מה נשאר בעולם', כפתור 'שוב, לשיפור' לעבודה החלשה)" },
+        { "test_he": "החוויה בביקור החוזר שונה", "result": "unknown", "evidence": "measure:levels=[] — לא צולם ביקור שני" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שקעי הכלונסות, פתח ההיכל והעגורן הם צורות שטוחות וקופסאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/world.js:111" },
+        { "type": "code", "ref": "src/game/h136/world.js:147" },
+        { "type": "code", "ref": "src/game/h136/world.js:108" },
+        { "type": "code", "ref": "src/game/h136/world.js:181-184" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "pc/01-open.jpg" }
+      ],
+      "child_impact_he": "הילד צריך להכניס כלונס לשקע, אבל השקע הוא עיגול שחור מצויר על הקיר, בלי עומק ובלי שפה. פתח ההיכל הוא מלבן שחור. נראה כמו משחק לא גמור.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "שקע אמיתי בקיר (חור עם עומק, שפה ואבן סביבו), פתח עם משקוף ועומק, עגורן עץ בנוי (קורות, גלגלת, חבלים) במקום קופסאות.",
+      "retest_he": "צילום של הכלונסות ושל האולם ב-800×360: השקע נראה חור עמוק, הפתח עם משקוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כותלי האולם קופסאות חלקות בלי אבנים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h136/world.js:54" }
+      ],
+      "child_impact_he": "הבניין שהילד בונה בשלב הזה נראה כמו קרטון חום, דווקא ליד חומות מאבן מפורטת. אין תחושה של בניין אמיתי.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "טקסטורת אבן הורדיאנית עם שוליים (כמו החומות סביב), נדבכים בולטים ושוקעים.",
+      "retest_he": "צילום פתיחה: כותלי האולם מאבן כמו העזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המלתרא היא קופסה עם טקסטורה גסה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:38" },
+        { "type": "code", "ref": "src/game/h136/look.js:51-59" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הקורה המצוירת, החפץ המרכזי של העבודה, נראית כמו פס צבעוני על קופסה. אין קצוות, אין סיבי עץ.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "קורת עץ מעוצבת עם קצוות, עיטור ברזולוציה גבוהה ומרקם עץ; כל מלתרא בעץ שונה כפי שהצליל כבר מבטיח.",
+      "retest_he": "צילום קרוב של הקורה התלויה במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דמות בפריים של המלתראות: החבלים נגמרים בטבעות על המסך",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:181" }
+      ],
+      "child_impact_he": "הילד מושך חבלים שאף אחד לא מחזיק. אין כוהן ואין צוות ליד העגורן, אז אין תחושה של עבודה עם אנשים.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להציב את הכוהן ועוזר בשוליים התחתונים, עם החבלים בידיים שלהם, ולהראות את הצוות על העגורן.",
+      "retest_he": "צילום של מלתרא תלויה: דמות מחזיקה כל חבל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צעד מושלם בלי 'מושלם!' ובלי הבזק זהב על החפץ",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/kit11.js:22-27" },
+        { "type": "code", "ref": "src/game/h109/director.js:850" }
+      ],
+      "child_impact_he": "מלתרא שהונחה מושלם מקבלת רק מספר וויגנט זהב. הילד לא רואה את המילה ולא את הקורה עצמה מאירה, כך שקשה להבדיל בין טוב למושלם.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h134/kit11.js:22",
+      "fix_he": "award ב-kit11 יקרא ל-X.quick על הדירוג gold עם הרשת של החפץ (כמו שלבים 5–10).",
+      "retest_he": "צעד מושלם בכל עבודה של שלבים 11–14: מילה, הבזק על החפץ, צליל עולה, רצף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 כל דירוג מקבל את אותו צליל ממשק",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/juice.js:224" },
+        { "type": "code", "ref": "src/game/h134/kit11.js:25" }
+      ],
+      "child_impact_he": "בביקור הראשון, שבו הילד לומד מה טוב, מושלם וחלש נשמעים אותו דבר (מלבד בום העץ של הנחיתה).",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/juice.js:224",
+      "fix_he": "בחירת הצליל ב-juice לפי grade גם כשהטקסט ריק, או award שמעביר טקסט לא ריק ברמה 1.",
+      "retest_he": "שלוש נחיתות ברמה 1 בדירוגים שונים: שלושה צלילים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת הוראה ארוכה ומכניקה של שני שלבים שקשה להבין מיד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:180" }
+      ],
+      "child_impact_he": "ילד בן 8 מקבל 13 מילים: למשוך, לחכות לזוהר, להרפות. יש סיכוי טוב שימשוך ויחזיק ולא יבין למה הקורה לא יורדת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה של עד 5 מילים ('משכו עד שהחבלים זוהרים'), ואז שורה שנייה רק ברגע הזוהר: 'עכשיו הרפו!'.",
+      "retest_he": "ילד תמים: נחיתה ראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מעט עבודה בכל ביקור והמתנות בין הקורות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra-model.js LEVEL_BEAMS {1:[0,1],2:[2,3],3:[4]}" },
+        { "type": "code", "ref": "src/game/h136/maltra-model.js ML.ARRIVE_T 2.2, DROP_T 2.0, LIFT_T 1.6" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js KL.POLES {1:[0]}" }
+      ],
+      "child_impact_he": "ברמה 1 של המלתראות שתי קורות, בכלונסות כלונס אחד, ברמה 3 של המלתראות קורה אחת. בין כל קורה כ-4 שניות המתנה. זה מרגיש קצר מדי לסיפוק של יחידה שלמה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יחידה שלמה בכל ביקור (למשל כל חמש המלתראות ברמה 1 עם ספים סלחניים), וקיצור הנחיתה וההרמה.",
+      "retest_he": "ספירת צעדים ושניות המתנה לביקור.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: שלוש עבודות שונות באמת (חבלי הכוונה עם חלון שחרור, החלקה והטיה בשתי ידיים מול קיר נוטה, טיפוס שבו הנדנוד הופך לכלי), כל רמה מוסיפה כלל, והאקורד של חמש הקורות הוא רעיון צליל יפה.",
+    "worst": "המראה: האולם עצמו קופסאות חלקות, השקעים עיגולים שחורים שטוחים, הפתח מלבן שחור, ואין דמות שמחזיקה את החבלים.",
+    "prototype": "העגורן והפיגומים מקופסאות, השקעים והפתח כצורות שטוחות, הקורה כקופסה עם טקסטורת קנבס 128×32, ואין 'מושלם!' לצעד.",
+    "needs_live": [
+      "האם ילד מבין את 'למשוך, לחכות לזוהר, להרפות יחד' בלי עזרה",
+      "תחושת המשקל של הקורה והכלונס תחת האגודל",
+      "שיהוי ההיענות לגרירה",
+      "עוצמת הצלילים והאם הרוח והנקישות מצטברות",
+      "האם רמה 3 של השרשראות (18 אחיזות) היא קיר קושי",
+      "האם ילד ירצה לחזור לשפר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הציטוט בגמר 'כל הפתחים שהיו שם היו להן דלתות, חוץ משל אולם' מקוצר מלשון המשנה (שם: 'וכולן היו להן דלתות חוץ משל אולם') ומוצג במירכאות כציטוט",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו; מדות ב, ג",
+      "verified": false
+    },
+    {
+      "claim_he": "מרחק 0.8 אמה בין השרשראות ומיקום העטרות הם המחשה; מסומן בקוד אבל לא ברור אם מסומן לשחקן",
+      "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של שלב 13 טובה על הנייר: שלוש עבודות שונות, כל רמה מוסיפה כלל, והנזק נשאר בעולם. אבל המראה של אבטיפוס: האולם קופסאות חלקות, השקעים והפתח צורות שטוחות, אין דמות בעבודה, ולצעד מושלם אין 'מושלם!' ואין צליל נפרד ברמה 1. הרובוט לא שיחק, כך שהרמות והפידבק נבדקו רק מהקוד."
+}

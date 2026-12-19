@@ -1,0 +1,272 @@
+{
+  "row": "s5:only=light",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h130/model.js:415-419 (מהירות משיכה קורעת), model.js:466-490 (מטוטלת הכד מול תזמון היד), model.js:499-505 (קצב ההטיה שופך החוצה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h130/light.js:127-128 (ההוראה מוחלפת אחרי 6.2 שניות בציטוט מקור); still:pc/07-play-light1.jpg, phone/05-play-light1.jpg (בשורה התחתונה הציטוט 'מבלאי מכנסי כהנים...' ולא ההוראה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h130/light.js:490 + model.js:68 (40/20/10 לפי נקי/לא נקי בלבד; מספר הצעדים 'בקצב' ורוחב הפתילה לא נכנסים לניקוד)" },
+        { "test_he": "אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h130/model.js:457-461 (HOLD_DAMP 1.3: בשתי ידיים הכד נרגע לבד; הרמה כשהכד שקט לא שופכת), light.js:490 (המתנה איטית מקבלת 40 מלא)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h130/light.js:154 (קרע: רצועה חדשה מיד), light.js:351 (כד שנפל: עולים שוב מיד)" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:src/world/grid.js:634 (h: 50) + src/game/h130/light3d.js:66 (שלב לכל אמה: כ-47 שלבים, כ-94 הרמות יד ברמה 2 ושוב ברמה 3); light.js:192 (כרטיס 9 שניות), light.js:313 (3.2 שניות טיסה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dGameMs=143 (בלי כרטיס מסך; הרצועה מצוירת באותו פריים בקוד light.js:155)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h130/light.js:505-552 (אין נעילה; רק phase 'between' קצר בין צעדים)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h109/director.js:885-903 (quick: הבזק, צליל, מילה, רטט); measure:profiles.pc.eventLog.feedback (sound perfect + vibrate 15 באותו tGame 11319)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h130/light.js:137 (מילה רק לפתילה בלי קרע), light.js:223 (מהודר מול 'שלושים לוג'), light.js:441" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h130/light.js:364 (X.perfect 'ראש הסולם!' עם חותמת, פנפרה, מזרקת ניצוצות ורעידה בכל הגעה לראש הסולם, גם אחרי שפיכה או כד שנשבר)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:burst-hit-pc.jpg (המילה לא נראית באף פריים: הצילום בין פריימים איטי מ-640ms של המילה, director.js:899 — ארטפקט רובוט)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h130/light.js:101 (הבגד: PlaneGeometry שטוח), light.js:112-116 (הרצועה: קופסה בעובי 0.012), light3d.js:158-161 (השולחן: 5 קופסאות, ערמת בגדים: קופסה); still:pc/11-hit.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "code:src/game/h130/light3d.js:17-36 (זהב מתכתי, ברונזה, חרס, עץ, פשתן ושמן בחומרים שונים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h130/light3d.js:99-102 (הלהבה: שני קונוסים בחומר בסיסי), light.js:449 (הפתילה: גליל 6 פאות), light.js:461 (הנר: מוט); still:pc/11-hit.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/02-ready.jpg (הבגד נראה כמו דף נייר על שולחן קופסאות); still:phone/11-edge-rapid-taps.jpg, phone/12-edge-release-mid-drag.jpg (בשלב הסולם לא רואים סולם קריא: נער מול קיר)" },
+        { "test_he": "הדמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד", "result": "pass", "evidence": "code:src/game/h130/light.js:90 (AC.add 'kohen' young), light.js:264-276 (זרועות לפי היד על השלב, כד נוטה בזווית המטוטלת); still:phone/12-edge-release-mid-drag.jpg (יד מורמת). תנועה רציפה: טעון וידאו" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h130/light.js:141 (מדידת שמן מרמה 2), light.js:253 (סולם המנורה המלא), light.js:126 (הפתילה בלי הוראה ויד)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h130/light.js:233-249,576 (ברמה 3 הפתילה והשמן נעשים לבד בידי הנערים; השחקן רק צופה), light.js:385-390 (הנערים לא מפריעים ולא משפיעים), model.js:457 (קבועי המטוטלת זהים בכל הרמות)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h130/light.js:125-126 (פתילה ברמה 2 בלי שורה ויד)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h130/model.js:444-456 (PUSH 0.22 'סלחני': מאחר בחצי שנייה לא מפיל)" },
+        { "test_he": "הרמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (הרובוט לא הגיע לרמות 2 ו-3)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h130/light.js:506-531 (אין צליל בתפיסת רצועה, כוס, יד על שלב, כד, נר)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:887 ('perfect' עם combo), light.js:83,325 (צליל עולה לכל שלב בקצב)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h130/light.js:154 (קרע = V.cloak), light.js:216 (מזיגה מוצלחת = V.cloak), light.js:454 (פתילה הונחה = V.cloak); רק נפילת הכד (crack, light.js:343) נבדלת" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h130/light.js:364-365 (perfect + rise(23)); סיום דרך director end" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:888 (quick פעם ברבע שנייה), light.js:83 (צליל קצר 0.4 שניות)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h130/light.js:83 (X.sfx.muted נבדק)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h130/model.js:520-530 (שלוש רמות ואז הערב; אין רמה רביעית), light.js:487 (נשמר רק המצב האחרון, אין שיא אישי ואין מונה צעדים בקצב)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h130/light.js:480-481 + light3d.js:169-180 (הספלים שהודלקו וכתם הכד נשמרים ומצוירים)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h130/light.js:490-491 (רק 40/20/10 וכוכבים; אין השוואה לפעם הקודמת)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "תחנת הפתילה בנויה מצורות גולמיות: בגד שטוח, רצועה-קופסה, שולחן קופסאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:101" },
+        { "type": "code", "ref": "src/game/h130/light.js:112-116" },
+        { "type": "code", "ref": "src/game/h130/light3d.js:158-161" },
+        { "type": "still", "ref": "pc/11-hit.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד רואה דף נייר לבן על שולחן חום חלק ולא בגד כהונה בלוי. אין קפלים, אין שוליים ואין סיבים. הרצועה שהוא קורע היא פס שטוח בלי נפח.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "בגד עם קפלים ושוליים (גאומטריה מעוותת או מודל), טקסטורת פשתן ובלאי, רצועה שמתעקלת ונגררת, שולחן עם רגליים מעוצבות. ערמת הבגדים כבגדים מקופלים ולא קופסה.",
+      "retest_he": "צילום 800×360 של שלב הפתילה: ילד מזהה 'בגד' בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב הסולם לא רואים סולם קריא: הנער עומד מול קיר",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-edge-rapid-taps.jpg" },
+        { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg" },
+        { "type": "still", "ref": "phone/13-edge-cancel-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/h130/light3d.js:69-75" }
+      ],
+      "child_impact_he": "זו עיקר התחנה, אבל בתמונה יש רק נער עם כד על הראש מול קיר אבן. הוא לא רואה שלבים, לא רואה איפה היד צריכה לעלות, ולא מבין שמטפסים.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "סולם עבה ובהיר עם שלבים ברורים מול רקע כהה, מצלמה מהצד שרואה את הסולם לכל אורכו ואת השלב הבא, וסימון אתר (חבל או שלב מודגש) ליד היד הבאה.",
+      "retest_he": "צילום הטלפון בתחילת הטיפוס: הסולם, היד והשלב הבא נראים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לנצח בהמתנה: מחכים שהכד ירגע ומרימים יד. הניקוד לא מתגמל קצב",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/model.js:457-461" },
+        { "type": "code", "ref": "src/game/h130/model.js:466-480" },
+        { "type": "code", "ref": "src/game/h130/light.js:490" }
+      ],
+      "child_impact_he": "ילד זהיר מגלה מהר שאם מחכים שנייה וחצי בין יד ליד שום דבר לא נשפך, ומקבל 40 כמו מי שטיפס בקצב. המיומנות של 'לעלות בקצב הכד' לא שווה כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתגמל קצב: נקודות לכל שלב 'בקצב!' ורצף, או שהכד לא נרגע לבד ברמות 2 ו-3 (הרגליים על שלב רועד, רוח מהמקורות לא, אז למשל משקל השמן שמתנדנד). מהודר רק עם רוב הצעדים בקצב.",
+      "retest_he": "בוט 'ממתין' מול בוט 'בקצב': הניקוד שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טיפוס ארוך וחד־גוני: כ-94 הרמות יד ברמה 2 ושוב ברמה 3",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/world/grid.js:634" },
+        { "type": "code", "ref": "src/game/h130/light3d.js:66" },
+        { "type": "code", "ref": "src/game/h130/light.js:255" }
+      ],
+      "child_impact_he": "אחרי עשרים הרמות הילד כבר יודע את הקצב, ועוד שבעים פעמים אותה תנועה בלי אירוע חדש. זה נגד כלל 22 וכלל 35.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לקצר את הטיפוס לשלבים מייצגים (מצלמה שמדלגת), או לפזר אירועים בדרך: שלב רטוב משמן, החלפת כתף, מעבר ליד הקנה.",
+      "retest_he": "ספירת הרמות יד ומשך הטיפוס ברמה 2 בבדיקה חיה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3 מורידה מיומנויות במקום להוסיף: הפתילה והשמן נעשים לבד",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:233-249" },
+        { "type": "code", "ref": "src/game/h130/light.js:384-390" },
+        { "type": "code", "ref": "src/game/h130/model.js:457" }
+      ],
+      "child_impact_he": "ברמה הקשה ביותר הילד צופה 2.5 שניות בנערים מכינים הכול, ואז מטפס בדיוק כמו ברמה 2. שלושת הנערים לידו רק תפאורה: לא מפריעים, לא תלויים בו.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 3 כלל חדש: לחלק את השמן בין ארבעה כדים, לבחור עובי לכל פתילה לפי האור הנדרש, או שהנערים מנדנדים את המנורה והקצב משתנה. מטוטלת חדה יותר ברמה 3.",
+      "retest_he": "טבלת רמות בקוד: לכל רמה כלל שלא היה ברמה הקודמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חגיגת 'ראש הסולם!' ניתנת לכל מי שהגיע, גם אחרי שפיכה וכד שבור",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:355-366" }
+      ],
+      "child_impact_he": "גם ילד ששפך חצי כד מקבל חותמת, פנפרה וניצוצות. החגיגה הגדולה מאבדת את המשמעות שלה.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:937",
+      "fix_he": "X.perfect רק כשהגיע בלי שפיכה; אחרת שורה רגילה. או חגיגה מדורגת לפי השמן שנשאר.",
+      "retest_he": "טיפוס עם שפיכה: אין חותמת מושלם בראש הסולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רוחב הפתילה, ההחלטה של שלב הפתילה, לא משנה כלום ברמות 1 ו-2",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:51" },
+        { "type": "code", "ref": "src/game/h130/light.js:468" },
+        { "type": "code", "ref": "src/game/h130/light.js:490" }
+      ],
+      "child_impact_he": "הילד לא יודע שיש בחירה (אין שום סימון רוחב), והבחירה משנה רק את גודל הלהבה בסוף. הוא לא מרגיש שקיבל החלטה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להראות את הוויתור מיד: למשל להבה שמתחילה לדעוך בקערה אם הפתילה עבה מדי לשמן, ומשימת רמה שמבקשת 'אור שיחזיק כל הלילה'.",
+      "retest_he": "שתי פתילות שונות נותנות תוצאה שונה שנראית במסך ובניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל לטעות ולהצלחה; אין צליל מגע",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:154" },
+        { "type": "code", "ref": "src/game/h130/light.js:216" },
+        { "type": "code", "ref": "src/game/h130/light.js:454" },
+        { "type": "code", "ref": "src/game/h129/sound129.js:52" }
+      ],
+      "child_impact_he": "קריעת רצועה (טעות), מזיגה לכד והנחת פתילה נשמעים אותו דבר. הילד שלא מסתכל לא יודע אם הצליח. תפיסת יד על שלב שקטה לגמרי.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h129/sound129.js:13",
+      "fix_he": "צליל קריעה לבד, גלגול שמן למזיגה, חריקת עץ לכל יד על שלב, ניתוז שמן לשפיכה.",
+      "retest_he": "רשימת צלילים מהקוד: לכל אירוע צליל אחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראת הפעולה מוחלפת בציטוט מקור לפני שהילד התחיל",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:127-128" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד שלא הספיק לקרוא את 'שמאל מחזיקה, ימין מושכת רצועה' נשאר עם משפט מהמשנה ויד־רמז, בלי לדעת מה לעשות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "הציטוט רק אחרי הפתילה הראשונה; ההוראה נשארת עד המגע הנכון הראשון.",
+      "retest_he": "צילום אחרי 10 שניות בלי מגע: ההוראה עדיין על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלהבה, רגע השיא, היא שני קונוסים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light3d.js:99-102" },
+        { "type": "code", "ref": "src/game/h130/light.js:449" }
+      ],
+      "child_impact_he": "אחרי כל הטיפוס הוא מדליק להבה שהיא קונוס כתום מעל גליל של 6 פאות. התגמול נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "להבה עם שיידר מהבהב ואור נקודתי, עשן ותאורה על הספל והכהן; פתילה שמתעקלת בשמן.",
+      "retest_he": "צילום רגע ההדלקה בטלפון ובמחשב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין סיבה לחזור אחרי רמה 3: אין שיא אישי ואין רמה עולה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:487-491" },
+        { "type": "code", "ref": "src/game/h130/model.js:520-530" }
+      ],
+      "child_impact_he": "בפעם הרביעית זו אותה עבודה בדיוק. אין 'הטיפוס הכי נקי שלך' ואין קושי חדש.",
+      "systemic": true, "layer": "levels", "shared_code": null,
+      "fix_he": "לשמור שיא (צעדים בקצב, שמן שהגיע) ולהציג אותו בכניסה; רמות המשך לפי כלל 29.",
+      "retest_he": "כניסה רביעית: רואים את השיא הקודם והקושי עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זמן מת: כרטיס של 9 שניות, טיסת מצלמה ושורות מקור לפני הטיפוס",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:192" },
+        { "type": "code", "ref": "src/game/h130/light.js:285" },
+        { "type": "code", "ref": "src/game/h130/light.js:310-313" }
+      ],
+      "child_impact_he": "ברמה 2 הילד מחכה לכרטיס, אחר כך 3 שניות של טיסה ועוד 6 שניות עד שההוראה חוזרת.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "כרטיס שאפשר לסגור במגע ומתחיל משחק מאחוריו; ההוראה עם תחילת הטיפוס.",
+      "retest_he": "מדידת הזמן מסוף השמן עד ההרמה הראשונה האפשרית.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה של הסולם: כד שמתנדנד באיחור ונדחף מכל הרמת יד, שפיכה כשמרימים יד לצד שהכד נוטה אליו, וכד שנופל ומשאיר שברים וכתם (model.js:466-490, light.js:338-353). זו מיומנות אמיתית של תזמון.",
+    "worst": "המיומנות לא נמדדת: אפשר לחכות שהכד ירגע ולקבל ניקוד מלא, והטיפוס עצמו ארוך וחד־גוני. בטלפון לא רואים סולם קריא בכלל.",
+    "prototype": "שולחן מקופסאות, בגד שהוא משטח שטוח, רצועה-קופסה, להבה משני קונוסים, ונערים ברמה 3 שהם תפאורה בלבד.",
+    "needs_live": [
+      "האם הקצב של המטוטלת (1.4 שניות) מרגיש טבעי עם שני אגודלים",
+      "כמה זמן לוקח הטיפוס ברמה 2 וברמה 3 והאם ילד משתעמם",
+      "האם 'בקצב!' והצליל העולה מורגשים בכל שלב בלי להציף",
+      "האם ילד מבין לבד שהבחירה היכן לתפוס את הקצה היא רוחב הפתילה",
+      "תחושת ההטיה בזמן המזיגה בעכבר ובמגע",
+      "מראה הלהבה ותאורת הערב במכשיר אמיתי",
+      "האם ילד אמיתי רוצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכרטיס בלשכת בית שמניה מייחס 'שכחתי מה היתה משמשת' לרבי אליעזר בן יעקב ומביא 'לפי אבא שאול', אבל המקור היחיד שמצוטט הוא מנחות ט, ב. צריך לבדוק במשנה במידות (פרק ב) למי מיוחס כל דבר, ולצטט אותה.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (src/game/h130/light.js:192)",
+      "verified": false
+    },
+    {
+      "claim_he": "מילוי כד שמן לשמחת בית השואבה בכלי המידה של המקדש בלשכת בית שמניה הוא חיבור של המשחק, לא מקור. ההערה 'המחשה' מופיעה רק ליד אבא שאול.",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן המחשה' (docs/specs/shlav-05-hadash-he.md, תחנה 3, מדידת השמן)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בסולם יש מכניקה אמיתית ומעניינת: כד שמתנדנד באיחור ונופל, אבל המשחק לא מתגמל אותה כי המתנה מנצחת וניקוד הקצב לא נספר. רמה 3 מורידה עבודה במקום להוסיף. תחנת הפתילה והלהבה בנויות מצורות גולמיות, ובטלפון לא רואים סולם קריא, ולכן לא מאושר."
+}

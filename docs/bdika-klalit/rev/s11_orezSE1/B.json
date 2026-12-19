@@ -1,0 +1,161 @@
+{
+  "row": "s11:orezSE1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת חלוק מהסל למסגרת", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[0..2] x=-62,-81,-101 target=html (שלושה חלוקים מחוץ למסך); still:pc/02-ready.jpg; still:pc/13-end-noresult.jpg" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[0].change.zoomOut=true distRatio=8.14; still:pc/03-wheel-out.jpg" },
+        { "test_he": "גלגלת מסובבת חלוק מוחזק (כפי שהקוד מתכנן)", "result": "fail", "evidence": "code:src/game/h109/director.js:390 (capture + stopImmediatePropagation) חוסם את code:src/game/h134/orez.js:194" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[2].change.lookAround=true; code:src/game/h109/director.js:338; still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; R/F רק בזמן החזקה ולא מוצגים בשום מקום code:src/game/h134/orez.js:195,362" },
+        { "test_he": "ההוראה מתאימה לעכבר", "result": "fail", "evidence": "measure:profiles.pc.dom.line='...אצבע שנייה: טאפ מסובב, גרירה הופכת'; code:src/game/h134/orez.js:33 (MOUSE מוגדר ולא בשימוש)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:pc/02-ready.jpg (הסל חתוך בשמאל ב-1600×900, בטלפון 800×360 הוא שלם: still:phone/05-play-orez-l1-start.jpg)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "guess" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה)", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg; still:phone/03-pinch-zoom-out.jpg; measure:profiles.phone.controls.zoomOutWorks=true" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[1].backToStart.moved=0; stateKept=true" },
+        { "test_he": "אחרי סיבוב המטרה בפריים", "result": "pass", "evidence": "still:pc/04-right-drag.jpg" },
+        { "test_he": "כל מה שאפשר לגעת בו בתוך המסך (כלל 14)", "result": "fail", "evidence": "still:pc/02-ready.jpg; code:src/game/h134/orez.js:32 TRAY_U=[-1.34,-0.62] ביחידות עולם עם FOV קבוע 16, בלי התאמה ליחס המסך" },
+        { "test_he": "החפץ בגודל שמאפשר לזהות נקודת מגע; הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (המסגרת כ-55% מהרוחב); code:src/game/h134/orez.js:359 kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע שמחזיקה חלוק", "result": "pass", "evidence": "code:src/game/h134/orez.js:162,177 (פאן רק כשאין חלוק ביד)" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה את מה שנבנה", "result": "fail", "evidence": "still:phone/23-burst-end-4.jpg … still:phone/27-burst-end-8.jpg (משטח אפור שטוח ממלא 2/3 מהמסך במקום הקרן)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h134/orez-model.js:38-40 (fits לפי משבצות הצורה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h134/orez.js:320,333; still:pc/13-end-noresult.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h134/orez-model.js:24 LIFT_LAG=0.15 (דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h134/sets.js:42-46 + בדיקה סטטית: 216 מתוך 216 חלוקים בכל 24 הערכות מונחים בסל כבר בכיוון הפתרון (solutionPose.o=0), כך שסיבוב והיפוך אף פעם לא נדרשים; measure:edge.miss.found=false; measure:profiles.phone.play.events 14×grade=perfect" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:phone/01-open.jpg; still:pc/03-wheel-out.jpg; code:src/game/h134/orez.js:35 (stand לפי ספר הכתובות S11.horns)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h134/orez.js:269-272 (HC.layers נשמר); code:src/game/h134/world.js:47-57 (העולם מצייר את השכבות)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h134/orez.js:347 (המסגרת מורמת ונעלמת), :390 (הסיר והחלוקים מוסרים עם root); code:src/game/h134/world.js:68,73 (מסגרת וסל רק כש-!packed)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h134/orez.js:44-49,377 שומר וממשיך; אבל דף עם #orezSE1 מוחק את השמירה code:src/game/index.js:182, לכן measure:edge.cases[3] (score 320→0) אינו ראיה" },
+        { "test_he": "אין מסך מנותק או מסך ריק במעבר", "result": "fail", "evidence": "still:phone/24-burst-end-5.jpg … 27 (מסך כמעט ריק בסרט הסיום); still:phone/28-end.jpg (כרטיס כחול מלא שמסתיר את העולם)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:exploit.anyGain=false; חזרה אחרי סיום לא נבדקה כי הדף מוחק שמירה" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.pageErrors=[] consoleErrors=[]; measure:profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[0].delta.score=0 nextTapTaken=true; still:phone/36-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1],[2] pointersStillDown=0; code:src/game/h134/orez.js:381" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "הדף נטען מחדש בלי שגיאה measure:edge.cases[3].reload.booted=true, אבל השמירה נמחקת בגלל ה-hash code:src/game/index.js:182" },
+        { "test_he": "גלגלת בזמן החזקת חלוק לא מבטלת את הפעולה", "result": "fail", "evidence": "code:src/game/h109/director.js:396 (אחרי ~9 חריצים ovEnter) → code:src/game/h109/director.js:351 act.cancel: החלוק חוזר לסל" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry.scoreKept=false (ארטיפקט של hash)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב (16:9) הסל חתוך: חצי מהחלוקים מחוץ למסך, והרובוט לא הצליח לסיים",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/13-end-noresult.jpg" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0..2] x=-62/-81/-101 target=html; profiles.pc.play.ended=false; scriptLog 'covered 54 canClose false'" },
+        { "type": "code", "ref": "src/game/h134/orez.js:32 (TRAY_U, FOV 16, DIST 4.6 קבועים), :115-119 home()" }
+      ],
+      "child_impact_he": "ילד במחשב רואה שלושה חלוקים חתוכים בקצה. לוחץ עליהם ולא קורה כלום. אין רמז שאפשר לגרור את המבט שמאלה. השכבה לא נסגרת והוא תקוע.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לחשב את מיקום המצלמה או הסל לפי יחס המסך (רוחב אופקי), או להזיז את הסל קרוב יותר למסגרת כך שכולו בפריים גם ב-16:9 וב-4:3.",
+      "retest_he": "צילום מוכן ב-1600×900, 1280×1024 ו-800×360: כל החלוקים בתוך המסך; הרובוט מסיים את רמה 1 במחשב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיבוב והיפוך אף פעם לא נדרשים: כל החלוקים כבר בכיוון הנכון בסל",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/sets.js:42-46 solutionPose; src/game/h134/orez.js:335 (בסל תמיד כיוון 0)" },
+        { "type": "measure", "ref": "בדיקה סטטית של setOf בכל 4 הפינות × 3 רמות × 2 שכבות: 216 חלוקים, 0 עם כיוון פתרון שונה מ-0" },
+        { "type": "measure", "ref": "profiles.phone.play.events: 14 פגיעות perfect, 'בלי טעות אחת'; edge.miss.found=false" }
+      ],
+      "child_impact_he": "ההוראה מבטיחה סיבוב והיפוך, אבל הפאזל נפתר רק בגרירה. ברמה 1 יש גם צל שמראה איפה. אין אתגר אמיתי, כל ניסיון נגמר 'מושלם'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לשמור בקובץ הערכות כיוון התחלתי אקראי-קבוע לכל חלוק (שונה מהפתרון), ולהגדיל את חלקם ברמות 2 ו-3.",
+      "retest_he": "סקריפט על sets: ברמה 1 לפחות שליש מהחלוקים, ברמה 3 רובם, דורשים סיבוב או היפוך; הרובוט בלי סיבוב לא מקבל 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא מסובבת את החלוק אלא מרחיקה את המצלמה, ובסוף מבטלת את ההחזקה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:390-398 (wheel capture + stopImmediatePropagation)" },
+        { "type": "code", "ref": "src/game/h134/orez.js:194,363 (onWheel של המשחקון לא נקרא)" },
+        { "type": "code", "ref": "src/game/h109/director.js:349-351 (ovEnter → act.cancel)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה לסובב חלוק בגלגלת, והמצלמה בורחת. אחרי כמה חריצים הוא במבט על והחלוק חזר לסל.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במנהל: כשהמשחקון מחזיק (act.holds()) ויש לו wheel משלו, להעביר אליו את הגלגלת ולא לזום.",
+      "retest_he": "במחשב: להחזיק חלוק ולגלול: החלוק מסתובב ברבע, המצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה במחשב מדברת על 'אצבע שנייה', והפוכה לקוד; מקשי R/F לא מוצגים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.line='גררו חלוקים מהסל ומלאו את המסגרת. אצבע שנייה: טאפ מסובב, גרירה הופכת'" },
+        { "type": "code", "ref": "src/game/h134/orez.js:33 (MOUSE לא בשימוש), :362 (טקסט), :169,182 (בפועל: סיבוב בגרירה, היפוך בטאפ)" }
+      ],
+      "child_impact_he": "לילד עם עכבר אין אצבע שנייה. הוא לא יודע על R/F או על כפתור ימני להיפוך. בטלפון ההוראה מלמדת את ההפך ממה שקורה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה נפרדת לעכבר (למשל 'R מסובב, ימני הופך'), ולתקן את שורת המגע: 'טאפ הופך, סיבוב מסובב'.",
+      "retest_he": "צילום מוכן במחשב: שורה בלי 'אצבע'; בטלפון: טאפ באצבע שנייה עושה מה שכתוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרט הסיום מראה משטח אפור שטוח במקום הקרן הארוזה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/23-burst-end-4.jpg … phone/27-burst-end-8.jpg" },
+        { "type": "code", "ref": "src/game/h134/orez.js:281 film() eye=core-f*3.2, Y+3.4" }
+      ],
+      "child_impact_he": "אחרי 'ארוזה!' הילד מצפה לראות את הקרן שבנה. הוא רואה קיר אפור וכמעט כלום, ואז כרטיס כחול.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעביר את נקודת הסרט כך שאין חפץ בינה לבין הקרן (או להפעיל את שער החתוכים על הסרט), ולתת משיכה לאחור שבה הקרן ומזבח שלם בפריים.",
+      "retest_he": "רצף סיום בטלפון ובמחשב: בכל 8 הפריימים הקרן הארוזה במרכז ונראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב (בעיקר העולם)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=434, triangles=1748058" },
+        { "type": "measure", "ref": "profiles.phone.load[1]: calls=234, triangles=876314" }
+      ],
+      "child_impact_he": "בטלפון חלש עלול להיות גמגום. לא הוכח מהראיות.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד משולשים בעולם סביב המשחקון בזמן העבודה.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי במשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הקלט החזק: ביטול/עזיבה באמצע מחזירים חלוק לסל בלי תקיעה, והזום והמבט בכפתור ימני עובדים במחשב.",
+    "worst": "במחשב חצי מהסל מחוץ למסך ואי אפשר לסיים בלי לגלות פאן נסתר; והסיבוב שההוראה מבטיחה אף פעם לא נדרש.",
+    "prototype": "החלוקים הם קופסאות אפורות פשוטות, המסגרת והקרן קופסאות חלקות, וסרט הסיום מראה משטח ריק.",
+    "needs_live": ["תחושת משקל בהרמה (0.15 ש׳)", "FPS עם 1.75 מיליון משולשים במחשב ו-876 אלף בטלפון", "האם ילד במחשב מגלה גרירת פאן שמאלה", "כפתור ימני תוך החזקת שמאלי (chord) בדפדפנים שונים", "שמירה ורענון באמצע מתוך המשחק הרגיל (לא דרך קישור hash)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במחשב המשחקון לא עובד כמו שצריך: הסל חתוך ב-16:9, הגלגלת לא מסובבת, וההוראה מדברת על אצבע שנייה. מכנית, כל החלוקים כבר בכיוון הנכון, כך שהפאזל הוא גרירה בלבד וכל ניסיון 'מושלם'. הניקיון בסוף (מסגרת וסל יורדים) תקין בקוד, אבל סרט הסיום מראה משטח ריק."
+}

@@ -1,0 +1,164 @@
+{
+  "row": "ulam:stage=1shearim",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה מושכת חבל, הקשה על חבל מחזירה אותו", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:67-109 (pointerdown/move/up עם setPointerCapture)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:108-109 (אין מאזין wheel במשחק); still:pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:67-74 (אין בדיקת e.button ואין חסימת contextmenu; לחיצה ימנית מתחילה גרירת חבל וגם פותחת תפריט דפדפן)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc להשהיה, רווח)", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js (אין keydown בקובץ); measure:profiles.pc.controls.keys[*].reacted=false (נמדד במסך המשחק שלפני הריצה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/09-end-budget.jpg (הלוח ממלא 1600 פיקסל; כרטיס הפתיחה ברוחב 560px בגופן 14px באמצע מסך ענק)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "unknown", "evidence": "measure:profiles.pc.play.cardsPressed=0, timedOut=true (הרובוט במחשב לא עבר את כרטיס הפתיחה; אין ראיית משחק במחשב)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "אין מצלמה: לוח דו-ממדי קבוע במבט על, שמציג תמיד את כל הר הבית (view.js:17, :33). זום, סיבוב וחזרה לעבודה לא רלוונטיים במכניקה הזו. הערה: כלל 53 ו-66 של בעל המשחק (זום החוצה לעולם, יד ימין מרימה מצלמה) לא מתקיימים כאן, כי משחקי האולם בכלל מחוץ לעולם התלת-ממדי (ראו ממצא בממד 12).",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "code:src/game/ulam/shearim/view.js:29-34 (קנה מידה אחד שמתאים את כל ההר לחלון)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:33 (במחשב sc≈7.5, נקודות במרחק 14 יחידות ≈ 105px; בטלפון sc≈3.2 ≈ 45px); still:phone/07-play-mid.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:29-40 (אין תנועת מצלמה)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/ulam/shearim/model.js:238-283 (אין פיזיקה; תנועה על גרף נקודות)" },
+        { "test_he": "אין ריחוף: קבוצה הולכת רק על חבל קיים", "result": "fail", "evidence": "code:src/game/ulam/shearim/model.js:159-163 + :247-251 (cut מוחק קטע גם כשקבוצה הולכת עליו, והקבוצה ממשיכה ללכת באוויר עד היעד)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "guess: משחק תכנון ולא משחק פעולה פיזית" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/ulam/shearim/model.js:126-127, :338 (הציון לפי מספר העולים מול יעד קבוע; 'סיים' מההשהיה לא מוריד את היעד)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "המשחקון במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:187-189 (מסך מלא נפרד z-index 9500, העולם מוסתר ומושהה: base.js:81, main.js:896); still:pc/09-end-budget.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:412-420 (בסוף sh.destroy(); נשמרים רק ניקוד ושיא, index.js:200-203; שום חבל או סימן לא נשאר בעולם)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/shearim/view.js:417 (אין כלים או פיגומים בעולם; כל המסך נהרס בסוף). אין צילום סיום: measure:profiles.*.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/index.js:215-221 (יציאה: אין תוצאה, ההעדפות וה'נראה' נשמרים, חוזרים למסך המשחק)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:257-290 (runId ביומן, תשלום רק על ההפרש מעל paid)" },
+        { "test_he": "תוצאה שהושגה לא הולכת לאיבוד", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:157, :185-189 ('שוב' בכרטיס הסיום מאפס את המודל בלי להחזיר תוצאה; טוב או מושלם נמחקים)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:413 (finish.done), :71 (גרירה אחת בכל פעם), :111 (shake מוגבל)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; code: הריצה לא נשמרת, אין מה לאבד מלבד הריצה" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/index.js:166, :225; src/game/ulam/model.js:259" },
+        { "test_he": "אין מצב תקוע בקלט", "result": "unknown", "evidence": "guess: view.js:71,100-107 — drag.id מתאפס רק ב-pointerup/pointercancel; אין lostpointercapture. עזיבת חלון באמצע גרירה בעכבר עלולה להשאיר 'חבל דבוק' לסמן עד הלחיצה הבאה" },
+        { "test_he": "לחיצה על 'שוב' אחרי הצלחה לא מאבדת מצב", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:157, :185-189" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "'שוב' בכרטיס הסיום מוחק תוצאה טובה או מושלמת",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:157 (כרטיס הצלחה: 'שוב' ← restart())" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:185-189 (restart בונה מודל חדש ולא קורא ל-finish/resolve)" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:129, :161 (אותו דפוס)" }
+      ],
+      "child_impact_he": "ילד שהשיג 'טוב' או 'מושלם' ורוצה לנסות שוב לוחץ 'שוב'. הנקודות, הכתרים והשיא של הריצה הזו לא נרשמים בכלל, בלי שום אזהרה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/ulam/shomrim/view.js:161",
+      "fix_he": "'שוב' צריך לסיים את הריצה עם התוצאה (resolve) ולתת לשרשרת של האולם לפתוח ריצה חדשה (ch === 'again'), או לרשום את התוצאה לפני האיפוס.",
+      "retest_he": "לסיים רמה א בציון 'טוב', ללחוץ 'שוב', לצאת, ולבדוק ש-G.ulam.paid.shearim ו-scores.shearim עודכנו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: אין גלגלת, אין מקלדת, וכפתור ימני פותח תפריט דפדפן ומושך חבל",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:67-74 (onDown בלי בדיקת e.button)" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:108-109 (רק מאזיני pointer; אין wheel, keydown, contextmenu)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 לוחץ Esc ולא קורה כלום; לחיצה ימנית פותחת תפריט של הדפדפן ובאותו זמן מתחילה למשוך חבל. מרגיש כמו אפליקציית טלפון שהוגדלה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/hayei.js:70-162 (המעטפת המשותפת ל-shearim ו-shomrim; רק chafira חוסם contextmenu: src/game/ulam/chafira/view.js:726)",
+      "fix_he": "במעטפת hayei: לחסום contextmenu, לקבל גרירה רק בכפתור שמאלי, Esc/רווח להשהיה, ומקש לביטול החבל האחרון.",
+      "retest_he": "בדפדפן מחשב: לחיצה ימנית על הלוח לא פותחת תפריט ולא מושכת חבל; Esc משהה וממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק הוא מסך נפרד מחוץ לעולם, ושום דבר מהריצה לא נשאר בהר",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:187-189 (מסך מלא נפרד מעל עולם מוסתר)" },
+        { "type": "code", "ref": "src/game/ulam/base.js:81 + src/main.js:896 (העולם מושהה בזמן האולם)" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:417 (sh.destroy בסוף)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד עוזב את הר הבית התלת-ממדי ועובר למפה מצוירת. החבלים שפרש נעלמים בסוף, ואין שום סימן בעולם לעבודה שעשה. זה מנוגד לכללים 1, 49 ו-55 של בעל המשחק.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/ulam/index.js:187",
+      "fix_he": "החלטה של בעל המשחק: האם משחקי האולם פטורים מכלל 'עולם אחד'. אם לא, להציג את המפה כמבט-על מעל ההר עצמו, ולהשאיר בעולם סימן לשערים שנפתחו (חבלים או שלט).",
+      "retest_he": "צילום לפני ואחרי ריצה מאותה נקודה בעולם: רואים שינוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קבוצה הולכת באוויר אחרי שהחבל שמתחתיה הוחזר",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:159-163 (cut לא בודק אם יש קבוצה על הקטע)" },
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:247-251 (walk ממשיך בלי לבדוק built)" }
+      ],
+      "child_impact_he": "ילד מחזיר חבל בדיוק כשקבוצה הולכת עליו. הקבוצה ממשיכה ללכת על הרצפה בלי חבל ומגיעה. זה נראה כמו באג, ואפשר גם 'להעביר' חבל אחד קדימה לפני הקבוצה ולחסוך חבלים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לא לאפשר להחזיר קטע שיש עליו קבוצה (רעידה + צליל 'תקוע'), או שהקבוצה תעצור ותחזור לנקודה האחרונה.",
+      "retest_he": "בבדיקה אוטומטית: cut על קטע עם קבוצה מחזיר false, או שהקבוצה במצב stand.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה בעכבר יכולה להיתקע אם עוזבים את החלון באמצע",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:71, :100-109 (drag.id מתאפס רק ב-pointerup/pointercancel; אין lostpointercapture או blur)" },
+        { "type": "guess", "ref": "התנהגות הדפדפן במעבר חלון באמצע גרירה לא נבדקה" }
+      ],
+      "child_impact_he": "ילד שעובר לחלון אחר באמצע משיכה חוזר ורואה שהחבל ממשיך לעקוב אחרי העכבר בלי לחיצה, עד שילחץ וישחרר שוב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/shomrim/view.js (אותה מעטפת hayei)",
+      "fix_he": "לאפס את הגרירה גם ב-lostpointercapture וב-blur של החלון.",
+      "retest_he": "במחשב: להתחיל גרירה, Alt+Tab, לחזור, להזיז עכבר: אין חבל שעוקב.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הניקוד אמין: יעד קבוע לפי מספר העולים, תשלום רק על ההפרש ויומן runId, כך שאין ניקוד כפול ואין הצלחה בלי לתכנן (model.js:126, ulam/model.js:259).",
+    "worst": "כפתור 'שוב' אחרי הצלחה מוחק את התוצאה, והמחשב לא מקבל שום התאמה: אין גלגלת, אין מקלדת, ולחיצה ימנית פותחת תפריט דפדפן.",
+    "prototype": "הקלט במחשב הוא קלט מגע שהותאם לעכבר. בנוסף, הרובוט לא הגיע לסוף ריצה באף פרופיל, כך שאין צילום סיום, אין רמות 2 עד 4 ואין מצבי קצה.",
+    "needs_live": [
+      "ריצה מלאה במחשב עד כרטיס הסיום (במחשב הרובוט לא עבר את כרטיס הפתיחה)",
+      "רענון באמצע וכניסה חוזרת (מצבי הקצה דולגו)",
+      "האם העולם התלת-ממדי באמת מפסיק לרנדר מתחת לאולם (מדידת ~2 מיליון משולשים נלקחה מפריים שהרובוט צייר)",
+      "קצב פריימים של קנבס הדו-ממד בטלפון חלש עם הרבה קבוצות ברמה 4",
+      "גרירה שנתקעת אחרי מעבר חלון"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק אולם דו-ממדי (שערים וחבלים) עם מנוע ניקוד אמין ובלי תגמול כפול. במחשב הקלט לא מותאם (אין גלגלת ומקלדת, כפתור ימני פותח תפריט), 'שוב' אחרי הצלחה מוחק את התוצאה, והמשחק כולו הוא מסך נפרד שלא משאיר דבר בעולם. לא מאושר."
+}

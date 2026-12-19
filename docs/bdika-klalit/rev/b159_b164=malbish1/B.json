@@ -1,0 +1,230 @@
+{
+  "row": "b159:b164=malbish1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירת בגד בכפתור שמאלי)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:94-99 (pointerdown/move/up עם setPointerCapture); code:src/game/h159/act-lishkot3.js:77-84" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (בתוך משחקון הגלגלת מרחיקה צעד צעד ואז מבט על, לא נבדק ברובוט); measure:profiles.pc.controls.zoomOutWorks=false (הבדיקה רצה במצב הליכה, act=null)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:174 (התפריט נחסם, אבל השכבה מסומנת h109-ui ולכן director.js:347 hudEl מדלג על המבט); code:src/game/h159/act-lishkot3.js:77-78 (כפתור ימני תופס בגד, אין בדיקת button); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: moved=0, reacted=false); code:src/game/h159/act-lishkot3.js (אין שום מקש במשחקון)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (לוח הלבשה דו־ממדי קטן בפינה, 80% מהמסך מדרגות ריקות)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-398 (גלגלת עובדת בקוד); shared.md §2: צביטה חסומה על שכבת act3d; measure:profiles.phone.controls.probes[0].zoomOut=true נמדד רק בהליכה, לא בתוך המשחקון" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:phone/06-play-mid.jpg (רק מדרגות ענק, הכהן התלת־ממדי והעמוד לא נראים); code:src/game/world/grid.js:2352 (malbish ב-x=-70) מול grid.js:2264 (מערבית ל-x=-56 גוש האולם והלשכות מלא)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:98 (figBox רוחב 170px = כ-11% מ-1600); still:pc/07-play-early.jpg" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:178 (שוט קבוע אחד); measure:profiles.pc.stills[6..8].cam זהה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:347 (סרט מסירה אל אותו גוש מלא); measure:profiles.pc.play.ended=false (לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:84 (אזור שחרור מלבן רחב: 60px מכל צד של הדמות; הבגד לא נוגע בגוף)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: הכהן התלת־ממדי ב-(-70,16,44) לא נראה בצילום, כנראה בתוך גוש מלא (grid.js:2264)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h159/act-lishkot3.js:120-126 (בגדים הם מלבנים דו־ממדיים, אין משקל במכניקה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:78,85 (בשלב הפתילות כל הקשה בחצי הימני של המסך = נכון); code:src/game/h159/m-lishkot3.js:108,115-127 (מגבעת תמיד M; ניסוי כל האריחים מסיים תמיד, אין כישלון)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2352 + grid.js:2264; still:pc/08-play-mid.jpg (לא רואים לשכה, כהן או עזרה, רק מדרגות)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h159/world159.js:24 (כהן עוזר נשאר ב-(-68,16,47), כנראה בתוך אותו גוש: guess)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:192-198 end() מסיר את A.G (העמוד והכהן) ואת שכבת הציור; אין צילום סיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:68-96 (אין snapAt), code:src/game/h159/m-lishkot3.js:109-139 (אין snapshot/restore), code:src/game/h159/kit159.js:35,50" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped: row time budget)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות ושתי אצבעות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:77-83 (S.drag אחד לכל האצבעות: אצבע שנייה דורסת, השחרור לפי האצבע שזזה אחרונה)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors ('edge cases skipped: row time budget')" },
+        { "test_he": "ביטול מחווה לא משאיר פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:174 (pointercancel מטופל כמו pointerup: הבגד 'מונח' במקום שבו בוטל)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחקון לא בעולם: המצלמה מצלמת מדרגות ריקות, הכהן התלת־ממדי והעמוד לא נראים",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2352 (malbish x=-70, z=44, eye [-56,26,32])" },
+        { "type": "code", "ref": "src/game/world/grid.js:2264 (מערבית ל-x=-56 גוש האולם והלשכות מלא)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:74 (kohenMesh והעמוד נבנים ב-MB.x, FL)" }
+      ],
+      "child_impact_he": "הילד רואה מדרגות אבן ענקיות ועליהן לוח הלבשה מצויר. אין לשכה, אין כהן אמיתי, לא ברור איפה הוא בעולם. מרגיש כמו מסך נפרד.",
+      "systemic": false, "layer": "world",
+      "shared_code": "src/game/world/grid.js:2352",
+      "fix_he": "להעביר את כתובת המלביש לרצפת העזרה (x ≥ -56) או לפתח הלשכה, לכוון את המצלמה כך שהכהן התלת־ממדי והעמוד במרכז, ולבדוק גם את מקום הכהן המוחזר (world159.js:24) ואת סרט המסירה (pack164.js:347).",
+      "retest_he": "צילום play ב-1600×900 וב-800×360: הכהן התלת־ממדי והעמוד נראים שלמים במרכז, עם העזרה סביבם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ שעובדים עליו הוא צללית דו־ממדית ומלבנים מצוירים על קנבס",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:101-126 (figure/garbOn/garbShape: disc ו-rr על קנבס)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (המכנסיים = מלבן שמנת על צללית שחורה)" }
+      ],
+      "child_impact_he": "מלבישים בובת נייר שחורה במלבנים. אין בד, אין כהן, אין רגע של 'הכהן לבוש'. בן 13 יראה בזה אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:139-147 (ערכת הציור הדו־ממדית שכל גל 3 נשען עליה)",
+      "fix_he": "להלביש את הכהן התלת־ממדי עצמו: בגדים כמודלים (או החלפת חומר/חלקים בדמות Meshy), והאריחים יכולים להישאר כמגש בחירה.",
+      "retest_he": "צילום אחרי כל בגד: הבגד נראה על הדמות התלת־ממדית בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הפתילות: כל הקשה בחצי הימני של המסך היא תשובה נכונה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:78 (claim תופס את הבגד הבלוי מכל נקודה)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:85 (d.x > A.W/2 = סל הפתילות)" }
+      ],
+      "child_impact_he": "אין מה לגרור ואין מטרה: הקשה אחת בימין נותנת 40 נקודות. ניחוש 50/50 ולא מיומנות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לצייר את הבגד הבלוי ליד הכהן ולדרוש לגרור אותו ממנו עד תוך הסל (בדיקת מלבן הסל), לא לפי חצי מסך.",
+      "retest_he": "הקשה בחצי הימני בלי לגרור מהבגד: אין ניקוד ואין התקדמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לסיים בניסוי של כל האריחים; מגבעת תמיד אותה מידה; ברמה 1 כהן אחד בלבד",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:103 (count = lv: ברמה 1 כהן אחד, 4 גרירות + הקשה)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:108 (migbaat תמיד 1)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:115-127 (טעות רק מורידה 40→20→10, תמיד מסיים)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:24 (2 כוכבים מ-50%: ניסוי עיוור נותן 50/80)" }
+      ],
+      "child_impact_he": "ילד שגורר הכול לפי הסדר מסיים עם שני כוכבים בלי להסתכל על המידות. המשחקון נגמר תוך פחות מחצי דקה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 לפחות 2–3 כהנים, מידת מגבעת שתלויה בראש, ומידה שגויה שנראית על הדמות (נגרר/קצר) וחוזרת לתיקון; ניסוי עיוור לא מעל כוכב אחד.",
+      "retest_he": "סקריפט שגורר את כל האריחים לפי הסדר: לכל היותר כוכב אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: כפתור ימני לא מסתכל סביב אלא גורר בגדים, ואין מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:174 (שכבה h109-ui) + src/game/h109/director.js:347 (hudEl מדלג על המבט)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:77-78 (claim לא בודק f.button)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל סביב, ובמקום זה מרים בגד או 'זורק' את הבגד הבלוי. החיצים וה-WASD לא עושים כלום.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:94 (fingerOf שומר button ולא משתמש בו); src/game/h109/director.js:347",
+      "fix_he": "ב-act3d: כפתור ימני לא נמסר ל-claim אלא למבט של הבמאי; להוסיף מקשים (Esc חזרה, מספרים לבחירת מידה).",
+      "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מסובבת מבט ולא מזיזה בגד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה במחשב הגלגלת לא מרחיקה; בתוך המשחקון הזום לא נבדק",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (probe wheel-out, state walk, act=null)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-398 (בתוך משחקון יש גלגלת בקוד)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בדרך ללשכה הגלגלת לא עושה כלום. בתוך המשחקון כנראה כן, אבל לא הוכח.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js (אין wheel; shared.md §2)",
+      "fix_he": "גלגלת בהליכה בשכבת twin; לרובוט: להריץ את בדיקות השליטה גם אחרי תחילת המשחקון.",
+      "retest_he": "בדיקת wheel-out במצב act: distRatio > 1 ו'חזרה לעבודה' מחזירה לאותו שוט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ הפעיל קטן: הדמות 170px ברוחב 1600, והמצלמה על ריק",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:98 (figBox x60 w170)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "במסך מחשב גדול כל העבודה בפינה קטנה משמאל והאריחים בפינה מימין; העין קופצת בין שתי פינות.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "כשהכהן התלת־ממדי במרכז, למסגר אותו לכ-30% מהרוחב ולהניח את המגש קרוב אליו.",
+      "retest_he": "מדידה בצילום 1600×900: הכהן ≥ 30% מגובה/רוחב אזור העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת ביניים: רענון באמצע מתחיל מחדש",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:68-96 (אין snapAt)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:109-139 (אין snapshot/restore)" },
+        { "type": "code", "ref": "src/game/h159/kit159.js:35,50" }
+      ],
+      "child_impact_he": "ברמה 3 עם שלושה כהנים, יציאה באמצע מוחקת את מי שכבר הולבש.",
+      "systemic": false, "layer": "save",
+      "shared_code": "src/game/h159/kit159.js:50",
+      "fix_he": "snapshot/restore ב-makeMalbish ו-snapAt: ['ready'].",
+      "retest_he": "להלביש כהן אחד ברמה 3, לרענן, לחזור: הכהן הראשון לבוש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי אצבעות וביטול מחווה: גרירה אחת משותפת, וביטול 'מניח' בגד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:77-83 (S.drag יחיד לכל האצבעות)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:174 (pointercancel → up)" }
+      ],
+      "child_impact_he": "אצבע שנייה על המסך מחליפה את הבגד הנגרר; מחוות מערכת שמבטלת מגע עלולה להלביש או לספור טעות בלי כוונה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:174",
+      "fix_he": "גרירה לפי pointerId; ב-pointercancel להחזיר את החפץ בלי לשפוט.",
+      "retest_he": "בדיקת קצה: שתי אצבעות בו־זמנית, ו-pointercancel באמצע גרירה: אין שינוי במודל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב הזמני",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=442, triangles=1,908,780" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=241, triangles=956,388, pixelRatio=2" }
+      ],
+      "child_impact_he": "על טלפון חלש אולי גמגום; אי אפשר לדעת בלי מכשיר. כל זה כדי לצייר מדרגות שלא משתתפות במשחק.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יורד ה-FPS, להפחית את העולם סביב שוט המשחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בתוך המשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הלוגיקה נקייה ודטרמיניסטית: סדר הבגדים ומידה לפי גובה והיקף, וכלי העבודה (העמוד והכהן) מוסרים בסוף (act3d.js:192-198). אין שגיאות קונסול.",
+    "worst": "המשחקון לא בעולם: המצלמה מכוונת לגוש מלא, הכהן התלת־ממדי לא נראה, וכל המשחק הוא בובת נייר דו־ממדית על רקע מדרגות.",
+    "prototype": "צללית שחורה ומלבנים כבגדים; שלב פתילות שהוא הקשה בחצי מסך; רמה 1 של חמש פעולות.",
+    "needs_live": [
+      "זום בגלגלת בתוך המשחקון וחזרה לעבודה",
+      "צביטה בתוך המשחקון בטלפון",
+      "רענון, כניסה חוזרת ותגמול כפול (בדיקות הקצה דולגו)",
+      "האם הכהן התלת־ממדי באמת קבור בגוש או מוסתר אחרת",
+      "סרט המסירה וסוף המשחקון (הרובוט לא הגיע לסוף)",
+      "FPS בטלפון אמיתי",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון עובד כלוגיקה, אבל לא בעולם: המצלמה מצלמת מדרגות, והכהן שמלבישים הוא צללית דו־ממדית. במחשב הכפתור הימני גורר בגדים במקום להסתכל, אין מקלדת, ושלב הפתילות נפתר בהקשה בחצי מסך. לא מאושר."
+}

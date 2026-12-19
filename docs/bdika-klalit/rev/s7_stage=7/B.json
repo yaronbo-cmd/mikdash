@@ -1,0 +1,86 @@
+{
+  "row": "s7:stage=7", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (בתוך המשחקון)", "result": "unknown", "evidence": "code:src/game/h129/vault.js:165 (בעכבר תמוכת הצוות מחזיקה את הרגל הימנית; לוחצים רק על השמאלית) · הרובוט לא שיחק אף צעד: measure:profiles.pc.eventLog.inputCount=0" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה, wheel-out distRatio=1) · still:pc/03-wheel-out.jpg זהה ל-02 · בתוך משחקון הקוד כן מטפל: code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes.right-drag.change.lookAround=true turnDeg=17.8 · still:pc/04-right-drag.jpg · code:src/game/h109/director.js:338 (contextmenu נחסם)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false moved=0 · code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (ג'ויסטיק 'גררו כאן כדי ללכת' לעכבר, ארבעה כפתורי אפליקציה בתחתית) · still:pc/07-stage-20s.jpg (יד-אצבע 👆 במחשב) · measure:profiles.pc.hud.tightGaps 'צוותים'/'מסך הבית' overlap=true" }
+      ] },
+    "6": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל מקום (גלגלת, צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (הליכה) · measure:profiles.phone.controls.probes.pinch-zoom-out distRatio=5, stateKept=true · בתוך המשחקון רק מהקוד: code:src/game/h109/director.js:354-399" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "still:pc/04-right-drag.jpg (בהליכה תקין, חזרה: measure:left-drag-right-side cameraReturned=true) · בחדר הקטן המבט עולה לתקרה ומשם המבט העל טס דרך התקרה: code:src/game/h129/vault.js:55,59 + src/game/h109/director.js:362-365 (guess)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (הקשת כ-60% מהרוחב, ראש התמוכה עם טבעת זהב) · code:src/game/h129/vault.js:74 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h129/vault.js:286 (ההרמה פעם אחת בתחילת חלק א, לפני הלחיצה) · stills pc/07-09 באותה מצלמה (measure:cam.pos זהה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h129/vault.js:442 (תמונת 'עומדת'), src/game/h129/pack.js:79 pullView · אין צילום סיום" }
+      ] },
+    "10": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h129/model.js:478-479 (g.x גדל בלי גבול כשלא מחזיקים) + src/game/h129/vault.js:293 (מוכפל ב-K עד 9): הרגל נגררת החוצה מטרים, דרך הקיר (guess לגבי המראה, אין צילום)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: דורש בדיקה חיה; מהקוד יש זחילת התמוכה (model.js:470) וחריקה לפי עומס (vault.js:320)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h129/model.js:556-558 (בקשתות הקטנות כל הטריזים 'free': משיכה ענקית = משיכה זהירה, אין 'קפיצה') · code:src/game/h129/vault.js:411-413 מול :476 (סימון חופשי/עמוס מוצג עם מפתח שגוי)" }
+      ] },
+    "12": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (בתוך הלשכה, העזרה והצוות מאחורי הקשת) · still:pc/01-open.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h129/world.js:225-268 (נבנה מהשמירה), src/game/h129/pack.js:128 rest() · measure:edge.skipped (לא נבדקה טעינה מחדש)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h129/vault.js:325 (התמוכות), :436-448 (טריזים, אנכים, קשת העץ, העמודים, הצוות), src/game/h129/world.js:253,262 (קשת עץ רק עד שהקשת שוחררה / עד כל הטבעות), pack.js:94 vaultWhole בסוף · אין צילום סיום שמוכיח" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h129/vault.js:438 (מצב המשחקון נשמר רק בסיום), :259,266 (סימון נזק נשמר מיד) → נזק מניסיון שננטש נשאר ברשימת 'נשאר בעולם' (pack.js:110)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h129/model.js:681-684 (done מוסיף פעם אחת) · canDo חוסם עבודה גמורה :662" }
+      ] },
+    "16": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] · measure:profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "unknown", "evidence": "measure:exploit.skipped='a whole-stage row' · code:src/game/h129/vault.js:354 (הקשה קצרה על טריז מתעלמת)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:edge.skipped · code:src/game/h109/director.js:992 (שמירה מפני משחקון כפול: באג קודם בדיוק כאן)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "במחשב הגלגלת לא עושה כלום בהליכה: אין זום החוצה", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes.wheel-out.change.distRatio=1" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "code", "ref": "src/main.js:509; src/game/index.js:1484" } ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את כל הלשכות ושום דבר לא קורה. רק בתוך משחקון הגלגלת עובדת, אז זה מרגיש שבור.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:118 (twin פועל בכל מחשב) + src/main.js:434", "fix_he": "גלגלת בהליכה מפעילה את אותו זום החוצה של המשחקון (או את הצביטה של twin).", "retest_he": "בהליכה בשלב 7: גלגלת אחורה, המרחק גדל; גלגלת קדימה חוזר.", "needs_live": false },
+    { "title_he": "אין מקלדת: חצים, WASD ורווח לא עושים דבר", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" }, { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "בן 13 במחשב מנסה ללכת עם WASD, ונאלץ לגרור ג'ויסטיק בעכבר כמו בטלפון.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/twin.js (אין keydown)", "fix_he": "WASD/חצים להליכה, Esc לחזרה, רווח לפעולה הבאה.", "retest_he": "לחיצה על W בהליכה מזיזה את הכוהן.", "needs_live": false },
+    { "title_he": "המחשב מקבל ממשק טלפון: ג'ויסטיק לגרירה, יד-אצבע 👆, כפתורים צפופים", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "measure", "ref": "profiles.pc.hud.tightGaps: 'צוותים' ו'מסך הבית' overlap=true; 'צוותים' coveredBy svg" } ],
+      "child_impact_he": "נראה כמו אפליקציה מוגדלת. כפתור 'צוותים' מוסתר חלקית בכפתור הבית ואפשר לפספס אותו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/twin.js; src/game/h109/director.js:574 (hand)", "fix_he": "במחשב: הליכה בלחיצה על היעד או במקלדת, סמן עכבר במקום יד, סידור מחדש של שורת הכפתורים בלי חפיפה.", "retest_he": "צילום מוכן ב-1600×900: אין ג'ויסטיק, אין חפיפה בשורה העליונה.", "needs_live": false },
+    { "title_he": "סימון טריז 'חופשי/עמוס' מוצג עם מפתח שגוי: התנועה סותרת את הצליל", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/vault.js:411-413 (ld[i + s] → '0L' שאינו קיים)" }, { "type": "code", "ref": "src/game/h129/vault.js:476 (שם נכון: (w.i+1)+side)" }, { "type": "code", "ref": "src/game/h129/model.js:524 wid() → '1L'" } ],
+      "child_impact_he": "כל המיומנות בחלק ב היא להבחין בין טריז חופשי לעמוס לפי איך שהוא זז. הזוג הראשון תמיד זז כמו עמוס, ובבית המוקד כל זוג מציג את מצב הזוג שלפניו. הילד לומד רמז שקרי ונענש.",
+      "systemic": false, "layer": "levels", "shared_code": null, "fix_he": "בשורה 411-413 להשתמש ב-ld[(i + 1) + s] כמו בשורה 476.", "retest_he": "vaultM: טריז 1L ו-4R נעים חלק, 1R נע לאט וחורק, גם בתנועה וגם בצליל.", "needs_live": false },
+    { "title_he": "רגל הקשת שלא מחזיקים נגררת החוצה בלי גבול", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/model.js:478 (g.x += … בלי clamp, נעצר רק הנזק ב-LIMIT)" }, { "type": "code", "ref": "src/game/h129/vault.js:293,296 (מוצג ×K עד 9)" }, { "type": "guess", "ref": "לא צולם: הרובוט לא לחץ" } ],
+      "child_impact_he": "ילד שעוזב את העכבר ומחכה רואה את הרגל של הקשת מחליקה דרך קיר הלשכה, והשלב בכל זאת נגמר אחרי 30 שניות (עם סדק).",
+      "systemic": false, "layer": "levels", "shared_code": null, "fix_he": "לעצור את g.x מעט אחרי LIMIT, ולחכות לילד במקום לסיים את חלק א כשהוא לא נוגע.", "retest_he": "vaultN: ללחוץ פעם אחת ולעזוב 40 שניות; הרגל נעצרת ליד הקו ולא עוברת בקיר.", "needs_live": true },
+    { "title_he": "בקשתות הקטנות משיכה פרועה של טריז זהה למשיכה זהירה", "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/model.js:556-558 (רק טריז עמוס קופץ; ב-vaultN/S כולם חופשיים)" }, { "type": "code", "ref": "src/game/h129/vault.js:355" } ],
+      "child_impact_he": "ב-2 מתוך 3 הקשתות אפשר למשוך כל טריז בכוח והתוצאה אותה תוצאה: רק לסירוגין שמאל-ימין, 10 משיכות. מעט מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null, "fix_he": "לתת גם לטריז חופשי סיכון במשיכה ארוכה מדי (קפיצה קטנה), או לשים זוג עמוס אחד גם ב-vaultS.", "retest_he": "vaultS: משיכה של חצי מסך מדליקה אור.", "needs_live": false },
+    { "title_he": "נזק מניסיון שננטש נשמר ומופיע בסיכום השלב", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/vault.js:259,266 (mark + save מיד)" }, { "type": "code", "ref": "src/game/h129/model.js:676 mark" }, { "type": "code", "ref": "src/game/h129/pack.js:109-110" } ],
+      "child_impact_he": "ילד שסדק קשת, יצא וחזר ובנה אותה בלי טעות, עדיין יראה בסוף 'נשאר בעולם: סדק בתקרה'.",
+      "systemic": false, "layer": "save", "shared_code": null, "fix_he": "לשמור סימוני נזק רק בסיום המשחקון, או למחוק סימונים של עבודה שלא נגמרה כשמתחילים אותה מחדש.", "retest_he": "סדק ב-vaultN, רענון, משחק נקי: אין סדק בסיכום ובעולם.", "needs_live": false },
+    { "title_he": "עומס סטטי מעל התקציב (כמו החציון של כל המשחק)", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load: calls 318→424, triangles 2,429,248 / 1,853,000" }, { "type": "measure", "ref": "profiles.phone.load: calls 171→227, triangles 1,217,304 / 928,764" } ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום. לא הוכח; השלב לא חורג מהחציון (בערך 1.1 מיליון משולשים בטלפון).",
+      "systemic": true, "layer": "world", "shared_code": null, "fix_he": "לבדוק ב-LOD של העולם ושל הדמויות, לא בשלב הזה.", "retest_he": "FPS במכשיר אנדרואיד אמיתי בתוך vaultN.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "מצלמת המשחקון בקשת: מבפנים החדר החשוך אל העזרה המוארת, נקודות האחיזה ברורות, וכפתור ימני מסתכל סביב בלי תפריט.",
+    "worst": "במחשב: אין זום בגלגלת בהליכה ואין מקלדת. במשחקון: הרמז 'חופשי/עמוס' של הטריזים מוצג הפוך בגלל מפתח שגוי.",
+    "prototype": "ההליכה במחשב (ג'ויסטיק לגרירה ויד-אצבע) והקשת מקופסאות ו-Extrude בלי בבל (flatShading).",
+    "needs_live": [ "תחושת המשקל של לחיצת התמוכה והזחילה שלה", "האם ילד מבחין בין טריז חופשי לעמוס בלי מד", "FPS בטלפון אמיתי (1.2 מיליון משולשים)", "המעבר למבט על מתוך הלשכה הסגורה: האם המצלמה חותכת את התקרה", "שאר השלב: הגזית, הגולה, בית המוקד והלילה לא צולמו כלל (הרובוט נשאר במשחקון הראשון)", "צילום סיום שמראה שהקשתות עומדות בלי קשת עץ ובלי תמוכות" ]
+  },
+  "sources_flags": [
+    { "claim_he": "לוי מנגן בנבל תחת הקשת של לשכות כלי השיר", "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן המחשה' — מסומן '(המחשה)' ב-vault.js:454", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "במחשב השליטה בהליכה היא של טלפון: גלגלת לא מזיזה זום ואין מקלדת. בתוך משחקון הקשת יש באג שמציג את הרמז החשוב ביותר (טריז חופשי או עמוס) עם מפתח שגוי, ורגל שעוזבים נגררת בלי גבול. כלל 69 עומד בקוד אבל אין צילום סיום, והרובוט ראה רק את המשחקון הראשון."
+}

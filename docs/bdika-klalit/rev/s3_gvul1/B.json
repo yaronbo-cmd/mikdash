@@ -1,0 +1,258 @@
+{
+  "row": "s3:gvul1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:125 (dn לא בודק e.button) | code:src/game/h145/act-gvul.js:628,648 (כל לחיצה בחצי הימני נועצת את המוט) | still:pc/11-play-beam-aim-0.jpg (ההוראה 'שמאל… ימין: הפין' מדברת על חצאי מסך, לא על כפתורי עכבר)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=6.19, zoomOut=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].after.look={u:0,yaw:0}, המצלמה קפצה לשוט העין של הקורה (fov 14.68) = המשחקון התקדם מנעיצת המוט לשלב הקורה; still:pc/04-right-drag.jpg; code:src/game/h109/director.js:455 (hudEl מחזיר לפני lookCandidate על קנבס h139-act). התפריט עצמו נחסם (act3d.js:158)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false, feedbackEvents=0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/11-play-beam-aim-0.jpg (כפתור עגול 92px בפינה, גרירה בחצי שמאל: פריסת אגודלים של טלפון); code:src/game/h145/act-gvul.js:610" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים, ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:649 (קליק בחצי ימין שלא על הכפתור בשלב הכיוון מוחזר null ואובד בשקט); שינוי גודל חלון לא נבדק בראיות" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (מוט המטרה והקו במרכז)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/11-play-beam-aim-0.jpg עובר (המוט והבד ברורים); still:pc/16-burst-hit-3.jpg, pc/21-burst-hit-8.jpg, phone/18-burst-hit-8.jpg: בשלב המסגרת המסגרת נחתכת בשפה השמאלית; code:src/game/h145/cam.js:8 (ringBand x<182) + act-gvul.js:146 (sideShot מציב את המצלמה ב-x≈188 במסך 1600, מחוץ לרצועה, ולכן היא מורמת לגובה 7; measure:stills[21].cam.pos.y=7)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:162 (X.kohen(false)); stills pc/09–21 בלי כוהן בפריים" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:172,247-264 (השוטים זזים רק אחרי הפין ואחרי סוף הקורה, לא בזמן גרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:289 (במזרח הגל אינו במבט רחב); stills pc/24-burst-end-3.jpg עד pc/29-burst-end-8.jpg: המצלמה מביטה לאורך הקו, והסורג שנבנה נראה כפס דק מהצד" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות ומדידה לפי הצורה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:139,165 (הניקוד מהמרחק בפועל על המסך בין המוט לבד, m-sorag.beamScore)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:326 (Mst.G.position.y = y+3); still:pc/02-ready.jpg (מוט המטרה תלוי באוויר בלי שאיש מחזיק אותו)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:681 (החלקה של 150ms לקורה); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:197-202 (לחיצה ארוכה 0.8 שנ' מושיבה שכבה בכל מצב, נזק 'light' בלבד) + :604 (3 כוכבים כל עוד S.dmg<2) + :285 (רק הפין נכנס לניקוד; המסגרת והשכבה אינן מנוקדות)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/14-burst-hit-1.jpg (הר הבית, הסטווים, החיל); code:src/game/h145/act-gvul.js:38-46 (stand מ-ring.js)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h145/world3.js:180-194 (placeBuild מ-st.gv); still:pc/24-burst-end-3.jpg (הקו נשאר אחרי הסוף); טעינה מחדש לא נבדקה באמת: ה-hash מוחק את השמירה (shared.md §1), measure:edge.reentry.progressKept=false" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:175,250,287 (מוט הכיוון, הקורה והמודול יורדים: טוב); code:src/game/h145/world3.js:206-210 (מוט המטרה עם הבד האדום נשאר עד סוף השלב); still:pc/24-burst-end-3.jpg, pc/25-burst-end-4.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:279 (בכניסה חוזרת למקום גמור s.built=0) + :723 (dispose בונה מחדש לפי built הנוכחי): יציאה באמצע חזרה עלולה להשאיר מקום גמור חלקי; לא נבדק בראיות" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; measure:edge.cases[rapid-taps].delta.score=0" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/30-end.jpg, pc/31-after-end.jpg (מסך סיכום כחול מלא שמחליף את העולם, נגד כלל 19)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta={score:0,progress:0}, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.nextTapTaken=true, pointersStillDown=0" },
+        { "test_he": "רענון באמצע לא שובר", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת לא שוברת", "result": "pass", "evidence": "measure:edge.reentry.after.phase=act, errors none; still:phone/30-reentry.jpg" },
+        { "test_he": "ניסיון ניצול", "result": "unknown", "evidence": "measure:exploit.attempts[*].before.phase='film': כל הניסיונות רצו אחרי שהמשחקון נגמר, ולכן anyGain=false לא מוכיח דבר" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב הכפתור הימני עושה את העבודה במקום להסתכל סביב",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag]: look.u 0→0, yaw 0→0, המצלמה עברה לשוט העין fov 14.68 (המשחקון התקדם)" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:125 (dn מעביר כל כפתור ל-claim)" },
+        { "type": "code", "ref": "src/game/h109/director.js:455 (hudEl: קנבס h139-act מדלג על lookCandidate)" }
+      ],
+      "child_impact_he": "ילד בן 13 לוחץ ימני כדי להסתכל, והמוט ננעץ או הקורה זזה בלי שרצה. אין לו שום דרך להסתכל סביב בעכבר בזמן העבודה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:125",
+      "fix_he": "ב-act3d: לחיצת עכבר עם button 2 לא עוברת ל-claim, אלא למבט של הבמאי (lookCandidate) גם על הקנבס של המשחקון.",
+      "retest_he": "במחשב, בכל שלב (מוט, כיוון, מסגרת, שכבה): גרירה בכפתור ימני מזיזה את המבט, ומצב המשחקון לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה 'שמאל / ימין' מטעה במחשב, וקליק ימני על הפין אובד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/11-play-beam-aim-0.jpg (ההוראה: 'שמאל: הזיזו את הקורה… ימין: הפין')" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:162,649 (שמאל/ימין = חצאי מסך; בחצי הימני רק הכפתור העגול נועל, כל קליק אחר מוחזר null)" }
+      ],
+      "child_impact_he": "שחקן מחשב קורא 'ימין' ככפתור ימני של העכבר. הוא לוחץ ימני, ולא קורה כלום או שהקורה זזה. הוא לא מבין למה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:44",
+      "fix_he": "במחשב (MOUSE) שורת הוראה משלה: 'גררו את הקורה · לחצו על הפין'. או שהכפתור הימני יהיה באמת הפעולה הימנית.",
+      "retest_he": "במחשב, ילד שלא ראה את המשחקון: מצליח לנעוץ פין בניסיון הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape → reacted=false" }
+      ],
+      "child_impact_he": "בן 13 במחשב מצפה שרווח ינעל את הפין וחצים יזיזו את הקורה. שום מקש לא עושה דבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "ב-act3d: מיפוי בסיס אחיד (רווח/Enter = הכפתור הימני, חצים = הגרירה השמאלית בצעדים, Esc = מבט רגיל).",
+      "retest_he": "במחשב: משחקון שלם במקלדת בלבד, וחצים מזיזים את הקורה ב-dp קבוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב המסגרת המצלמה מורמת והמסגרת נחתכת בשפת המסך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/21-burst-hit-8.jpg (המסגרת כמעט מחוץ למסך, משמאל למטה)" },
+        { "type": "still", "ref": "pc/16-burst-hit-3.jpg, phone/18-burst-hit-8.jpg" },
+        { "type": "measure", "ref": "profiles.pc.stills[21-burst-hit-8].cam.pos=[183.07,7,-10.04]: גובה 7 ולא 2.2" },
+        { "type": "code", "ref": "src/game/h145/cam.js:8 (ringBand: x<182) + src/game/h145/act-gvul.js:146-149 (sideShot: D≈23 אמות במסך 1600, x≈188)" }
+      ],
+      "child_impact_he": "הילד צריך לגרור את המסגרת מעל השקעים, אבל הוא רואה רק פינה שלה ליד שפת המסך, מלמעלה. קשה לראות אם היא מול השקעים.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להרחיב את ringBand כך שיכלול את נקודת המצלמה של sideShot (או להגביל את D), ולוודא שכל המודול בתוך הפריים בסוף השוט.",
+      "retest_he": "צילום של שלב המסגרת אחרי שהשוט נגמר (לא 700ms), במסך 1600×900 ו-800×360: כל המסגרת והשקעים בפריים, המצלמה בגובה העין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשיכה לאחור בסוף מביטה לאורך הקו, והסורג נראה כפס דק",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/24-burst-end-3.jpg … pc/29-burst-end-8.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:289 (רק בצפון, בדרום ובמערב הגל מצולם במבט רחב)" }
+      ],
+      "child_impact_he": "אחרי שלוש קורות ושכבות, הרגע של 'תראה מה בנית' מראה פס חום דק על הרצפה. אין תחושת סיפוק.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בסוף המקטע: שוט אלכסוני מהצד שמראה את כל שלושת המודולים עומדים, ורק אחר כך לחזור לכוהן.",
+      "retest_he": "צילום סוף #gvul1: המסגרות והסריג נראים מהצד ותופסים לפחות שליש מרוחב המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לדלג על מיומנות השכבה בלחיצה ארוכה ולשמור 3 כוכבים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:197-202 (force: לחיצה מעל 0.8 שנ' מושיבה בכל סטייה, נזק 'light')" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:604 (3 כוכבים כש-S.dmg<2; S.dmg לא עולה מעל 1)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:285 (רק נעילת הקורה נכנסת ל-S.score; המסגרת והשכבה אינן מנוקדות)" }
+      ],
+      "child_impact_he": "ילד מגלה מהר שלחיצה ארוכה פותרת את השכבה בלי לכוון. שני שלישים מהעבודה בכל קורה לא משנים את הציון.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "שכבה שנדחפה בכוח מורידה ניקוד (למשל מ-40 ל-20 לקורה) ומונעת 3 כוכבים; לתת ניקוד גם למסגרת ולשכבה לפי הדיוק.",
+      "retest_he": "משחקון שלם שבו כל שכבה נדחפת בכוח: פחות מ-3 כוכבים, והקשת נראית בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מוט המטרה מרחף באוויר לפני הנעיצה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:326 (Mst.G.position.y = y + 3)" }
+      ],
+      "child_impact_he": "מוט עץ תלוי שלוש אמות מעל הרצפה בלי יד שמחזיקה. נראה כמו באג.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "דמות עובד מחזיקה את המוט מעל הסימן, או שהמוט מונח שכוב על הרצפה ומורם בנעיצה.",
+      "retest_he": "צילום של שלב 'נועצים': המוט נוגע ברצפה או ביד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מוט המטרה עם הבד האדום נשאר בעולם אחרי המשימה (כלל 69)",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/world3.js:206-210 (המוט עומד עד st.ended, סוף השלב כולו)" },
+        { "type": "still", "ref": "pc/24-burst-end-3.jpg, pc/25-burst-end-4.jpg (המוט האדום בקצה הקו אחרי הסוף)" }
+      ],
+      "child_impact_he": "אחרי שהעבודה נגמרה עדיין עומד כלי מדידה עם בד אדום. לפי כלל 69 צריך להישאר רק מה שנבנה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "האיפיון צריך את המוט למקומות הבאים שמכוונים אליו. להחליט מול בעל המשחק: להוריד אותו בסוף כל משימה ולהחזיר בתחילת הבאה, או לרשום חריגה מכלל 69.",
+      "retest_he": "צילום מאותה נקודה אחרי #gvul1: בעולם רק האדנים, המסגרות והסריג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיכום כחול ומנותק מהעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/30-end.jpg, pc/31-after-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:440 (summary, לפי shared.md §7)" }
+      ],
+      "child_impact_he": "אחרי שבנה סורג במקדש, העולם נעלם ובא מסך כחול עם דמות על במה. זה נגד כלל 19 (סוף בעולם, כרטיס קטן).",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן ושקוף מעל העולם, והסורג שנבנה מאחוריו.",
+      "retest_he": "צילום סוף: העולם והסורג נראים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חזרה למקום גמור מאפסת את מה שנבנה כבר בהתחלה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:279 (segRun: s.built = 0, s.scores = [])" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:723 (dispose בונה את המקום מחדש לפי built הנוכחי)" },
+        { "type": "guess", "ref": "אם השמירה נכתבת כשיוצאים באמצע, מקום שהיה גמור יישאר עם קבוצה אחת או בלי כלום" }
+      ],
+      "child_impact_he": "ילד חוזר לשחק שוב בצד שגמר, יוצא אחרי קורה אחת, ומוצא שהסורג שבנה קודם נעלם בחלקו.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור עותק של המצב הקודם, ולהחזיר אותו אם המשחקון לא הסתיים; או לא לאפס את built עד שהקבוצה החדשה ננעלה.",
+      "retest_he": "בשמירה עם #gvul1 גמור: לחזור, לנעול קורה אחת, לצאת בתפריט ולטעון מחדש. שלוש הקבוצות עומדות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה, וטקסטורות של המודולים לא משתחררות",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: ready 352 קריאות, 1,816,222 משולשים; end 2,185,406 משולשים, textures 66→116" },
+        { "type": "measure", "ref": "profiles.phone.load: ready 186 קריאות, 971,796 משולשים" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:81-87,94 (שתי CanvasTexture עד 2048px וחומרים חדשים לכל מודול) + :250,287 (remove בלי dispose)" }
+      ],
+      "child_impact_he": "בטלפון חלש המשחק עלול להאט ולהתחמם לאורך שלב שלם (16 ביקורים).",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:190",
+      "fix_he": "טקסטורת סריג אחת משותפת לכל המודולים, ו-dispose לגאומטריה ולחומר כשהמודול יורד.",
+      "retest_he": "renderer.info אחרי 3 ביקורים רצופים: מספר הטקסטורות לא עולה; בדיקה במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ראיות חסרות: ניסיונות הניצול רצו אחרי הסוף, והרובוט דילג על המסגרת והשכבה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[*].before.phase='film'" },
+        { "type": "code", "ref": "tools/p145-gvul.cjs:24-25 (הרובוט כותב frameOff=0 ו-ly.h=0 ישירות במצב, ואף הופך את B.sgn), בעוד meta profiles.pc.play.internalCalls=false" }
+      ],
+      "child_impact_he": "אין הוכחה שהגרירה של המסגרת והשכבה עובדת בעכבר ובאצבע, ואין בדיקת ניצול אמיתית בזמן המשחק.",
+      "systemic": true, "layer": "other",
+      "shared_code": null,
+      "fix_he": "רובוט שגורר את המסגרת והשכבה בקלט אמיתי, וניסיונות ניצול שרצים כשהשלב עדיין act.",
+      "retest_he": "ריצה חוזרת: exploit.before.phase=act, ויומן קלט עם גרירות במסגרת ובשכבה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מכניקת הכיוון בעין אמיתית: הניקוד נמדד מהמרחק על המסך בין המוט לבד (act-gvul.js:139), והזום בגלגלת חוזר בדיוק למקום בלי לאבד מצב.",
+    "worst": "במחשב הכפתור הימני עושה את העבודה במקום להסתכל, וההוראות 'שמאל/ימין' הן של אגודלים בטלפון. שחקן מחשב ילחץ ימני ויתבלבל.",
+    "prototype": "פריסת אגודלים מועתקת למחשב בלי מקלדת; מוט שמרחף לפני הנעיצה; מסך סיכום כחול; המסגרת והשכבה בלי ניקוד, ואפשר לדלג על השכבה בלחיצה ארוכה.",
+    "needs_live": [
+      "תחושת המשקל של הקורה (החלקה 150ms) ונוחות הגרירה בעכבר",
+      "האם ההבדל בין 'נעלם' ל'מציץ' נראה בעין במסך 1600 ובטלפון",
+      "שלב המסגרת אחרי שהשוט נגמר: האם המסגרת כולה בפריים",
+      "יציאה באמצע חזרה למקום גמור וטעינה מחדש: האם הסורג הקודם נשאר",
+      "האם הסכום '0 נקודות' במסך הסיכום (pc/31-after-end.jpg) הוא ספירה שנעצרה בצילום או טעות, מול 420 ב-HUD",
+      "FPS וחום בטלפון אמיתי עם 1–2 מיליון משולשים",
+      "האם ילד בן 12–13 ירצה לחזור"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה של כיוון הקורה בעין אמיתית, והזום בגלגלת עובד וחוזר. אבל במחשב הכפתור הימני עושה את העבודה במקום להסתכל, אין מקלדת, וההוראות כתובות לאגודלים. בנוסף, בשלב המסגרת המצלמה מורמת והמסגרת נחתכת, מוט המטרה נשאר אחרי המשימה, הסיכום על מסך כחול, ואפשר לדלג על השכבה בלחיצה ארוכה. לא מאושר."
+}

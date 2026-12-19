@@ -1,0 +1,249 @@
+{
+  "row": "b160:b164=yoledet1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:77 (שחרור מחוץ לרצועת הקיר נבלע בשקט; שחרור בכל רוחב המסך נספר); code:src/game/h139/act3d.js dn() (כל כפתור עכבר, גם ימני, עונה על הכפתורים)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (בתוך משחקון הגלגלת מושכת אחורה); measure:profiles.pc.controls.zoomOutWorks=false (אבל הבדיקה רצה במצב הליכה, st.act=null, ולא בתוך המשחקון)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348 (hudEl מדלג על .h109-ui) + src/game/h139/act3d.js begin() (בד המשחקון h109-ui על כל המסך); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js (אין keydown); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שני כפתורי אגודל עגולים בפינות, 1600 פיקסלים זה מזה, כרטיס טקסט)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:348 (צביטה על בד act3d לא מתחילה); measure:profiles.phone.controls.zoomOutWorks=false; גלגלת במחשב קיימת בקוד בלבד (director.js:390), לא הוכחה בצילום" },
+        { "test_he": "אחרי זום המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "code:src/game/world/grid.js:2421 (gate.eye=[8,22,10]) מול grid.js:905 (בית השער מוצק x −4..10, z ±14): העין בתוך בית השער; still:pc/07-play-early.jpg (גוש חום גדול בחזית)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:82,85 (הסל וקיר הדם מצוירים בבד דו־ממדי, אין חפץ תלת־ממדי שהמצלמה מכוונת אליו); still:pc/07-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-cards4.js:70 (cam קבוע); measure:profiles.pc.stills 07–09 cam.pos=[8,22,10] זהה" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה את העולם", "result": "fail", "evidence": "still:phone/14-burst-hit-7.jpg, phone/16-end-budget.jpg (המצלמה נמשכת ל־dist 28.66 ורואים רק קירות אבן)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h160/act-cards4.js (אין פיזיקה, רק בחירות וגובה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הדמות עומדת על הרצפה)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h160/act-cards4.js (אין חפץ שנגרר)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:83-86 (התשובה הנכונה ב'מה קודם' וב'הביתה' תמיד בכפתור הימני); code:src/game/h160/act-cards4.js:77 + m-cards4.js:160 (הדם: חצי עליון או תחתון, רק גובה השחרור, בלי גרירה); act-cards4.js:85 (ברמה 1 כתוב על הקיר איזה צד)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2420 (card4.nikanor) + act-cards4.js:65-69" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h160/m-cards4.js (תחנת משמרת, לא בונים כלום)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js end() (A.G מוסר ומשוחרר, quiet(false)); still:phone/14-burst-hit-7.jpg (הדמות של המשחקון ירדה)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h160/act-cards4.js:64-88 (אין snapAt ליולדת, midSave לא נקרא: רענון מחזיר לתחילת הכרטיס); meta v2.errors: edge cases skipped" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "meta v2.errors: edge cases skipped" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "fail", "evidence": "still:phone/16-end-budget.jpg (סוף המשחקון: מסך של קירות בלבד)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h160/m-cards4.js:148-168 (כל פעולה בודקת phase); code:src/game/h160/kit160.js:213 (D.done חוסם)" },
+        { "test_he": "תצוגה נכונה בסוף", "result": "fail", "evidence": "still:phone/07-hit.jpg ('סל 2/1' ופאנל ריק אחרי הסיום); code:src/game/h160/act-cards4.js:82 + m-cards4.js:168" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים", "result": "unknown", "evidence": "meta v2.errors: edge cases skipped" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החפצים שהשחקן פועל עליהם שטוחים: הסל הוא כרטיס טקסט עם אימוג'י, קיר המזבח הוא מלבן מצויר",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:82 (panel + A.text של אימוג'י)" },
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:85 (A.rr מלבן + A.seg קו אדום כקיר)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "אין כבש, אין תורים, אין סל ואין קיר מזבח בעולם. הילד לוחץ על עיגולים ומסתכל על כרטיס. זה נראה כמו חידון, לא כמו עבודה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:184 (panel) :192 (bigBtn)",
+      "fix_he": "סל תלת־ממדי ליד הדמות עם כבש ותור אמיתיים; קיר המזבח וחוט הסיקרא כגאומטריה בעולם; ההקשה על החפץ עצמו.",
+      "retest_he": "צילום משחק: הסל והקיר נראים בעולם ב־800×360, ואין פאנל טקסט במקום החפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במשחקון אין מבט ימני ואין צביטה: בד המשחקון חוסם אותם",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl כולל .h109-ui) ו־:413-420 (צביטה רק כשלא hudEl)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js begin() (canvas בשם h109-ui h139-act על כל המסך)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; profiles.phone.controls.zoomOutWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר בכפתור ימני ושום דבר לא זז. בטלפון צביטה לא מוציאה למבט על. כללים 53, 61, 66 לא מתקיימים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לתת לאירועים של בד act3d לעבור ל־onPtr של הבמאי כשהמשחקון לא תבע את האצבע (claim החזיר null), או להוציא את h139-act מ־hudEl.",
+      "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מסובבת, צביטה מוציאה למבט על, ו'חזרה לעבודה' מחזירה לאותו שלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה של הכרטיס יושבת בתוך בית שער ניקנור",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2421 (cam.gate.eye=[8,22,10])" },
+        { "type": "code", "ref": "src/game/world/grid.js:905 (בית השער מוצק מ־x −4 עד 10, z ±14)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (גוש חום גדול בפינה הימנית התחתונה, אין שער ואין אופק)" }
+      ],
+      "child_impact_he": "הילד לא רואה את השער ולא את העזרה. רואים רצפה כהה, דמות אחת וקיר חום שחותך את המסך.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להעביר את העין מחוץ לבית השער (מערבה, x קטן מ־−4) ולכוון אל השער והדמות, כך ששער ניקנור יהיה ברקע.",
+      "retest_he": "צילום play-early: השער נראה, אין גאומטריה חתוכה בחזית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשיכה לאחור בסוף מראה רק קירות",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/14-burst-hit-7.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.stills 08→15 cam.dist 16.4→28.66" }
+      ],
+      "child_impact_he": "אחרי 'מושלם!' הילד מקבל מסך של אבנים חומות. התגמול של כלל 18 (לראות את העולם) הולך לאיבוד.",
+      "systemic": true, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "המשיכה לאחור צריכה לבדוק שאין קיר בין המצלמה לנקודה (raycast) ולעלות מעל בית השער.",
+      "retest_he": "רצף הסיום: בפריים האחרון רואים את העזרה והשער, לא קיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לנצח בלי לדעת את הדין: התשובה תמיד באותו צד, והדם הוא חצי עליון או תחתון",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:84 (החטאת תמיד בכפתור הימני)" },
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:86 (הביתה בימני)" },
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:77 (רק גובה השחרור, x לא נבדק, הקשה בלי גרירה נספרת)" },
+        { "type": "code", "ref": "src/game/h160/m-cards4.js:139 (ברמה 1 סל אחד בלבד)" },
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog: id→order→blood→home→end, 5 steps, pts 40, perfect screen" }
+      ],
+      "child_impact_he": "בסל עשיר ברמה 1: ספאם על הכפתור הימני והקשה אחת בחצי התחתון = מסך 'מושלם!' מלא. ארבע הקשות, בלי מיומנות. ילד בן 13 יגלה את זה מהר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להחליף צדדים לפי הסל, לגרור את הדם אל נקודה על קיר תלת־ממדי עם דיוק (מהודר/כשר/פסול לפי המרחק מהחוט), ויותר מסל אחד ברמה 1.",
+      "retest_he": "ספאם על כפתור אחד לא מסיים בלי טעויות; דם ששוחרר מחוץ לקיר לא נספר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מקלדת, והכפתורים הם אגודלים בפינות",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js A.left/A.right (פינות המסך)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "העכבר נוסע מפינה לפינה, 1600 פיקסלים, על כל שאלה. זה מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:192 (bigBtn)",
+      "fix_he": "במחשב: מקשים 1/2 או חצים לבחירה, והקשה על החפץ בעולם במקום כפתורי פינה.",
+      "retest_he": "שחזור מלא במקלדת ובעכבר בלי לנסוע לפינות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני של העכבר עונה על השאלה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js dn() (claim נקרא לכל e.button)" },
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:73 (b.go() ב־pointerdown)" }
+      ],
+      "child_impact_he": "ילד שמנסה להסתכל סביב בכפתור ימני מעל כפתור עונה בטעות ומקבל טעות.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js dn()",
+      "fix_he": "לסנן e.button!==0 בעכבר לפני claim.",
+      "retest_he": "קליק ימני על כפתור לא משנה את המצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור דם מחוץ לרצועת הקיר נבלע בשקט",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:74 (כל מגע בשלב הדם נתבע) ו־:77 (return בלי שום תגובה)" }
+      ],
+      "child_impact_he": "הילד מקיש ולא קורה כלום, בלי הסבר.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "תגובה קצרה: 'על הקיר' וסימון הקיר.",
+      "retest_he": "שחרור מחוץ לקיר מראה רמז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף מופיע 'סל 2/1' ופאנל ריק",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/h160/m-cards4.js:168 (bi++ לפני finish) + act-cards4.js:82" }
+      ],
+      "child_impact_he": "מספר שגוי ברגע הניצחון נראה כמו באג.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לא לצייר את הפאנל כש־D.done, או להגביל את bi.",
+      "retest_he": "רגע הסיום: אין 'סל 2/1'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת ביניים ליולדת: רענון מתחיל את הכרטיס מחדש",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-cards4.js:64-88 (אין snapAt, לכן kit160.js:221 לא שומר)" }
+      ],
+      "child_impact_he": "ברמה 3 עם שלושה סלים, רענון באמצע מוחק את הסלים שכבר נעשו.",
+      "systemic": false, "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:221",
+      "fix_he": "snapAt: ['pure','returned'] ליולדת.",
+      "retest_he": "רענון אחרי סל 1 ברמה 3 חוזר לסל 2.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: מיליון משולשים בטלפון, 487 קריאות ציור במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].triangles=1052266 calls=266" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].triangles=2099504 calls=487" }
+      ],
+      "child_impact_he": "פי 2 מתקציב המשולשים לנייד. ייתכן שיהוי בטלפון חלש. רק אינדיקציה.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את העולם הרחוק בזמן כרטיס (LOD, הסתרה מחוץ לפריים).",
+      "retest_he": "מדידת renderer.info ו־FPS בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ושומר על הסדר: כל פעולה בודקת שלב, אין ניקוד כפול בהקשות מהירות, ואין שגיאות קונסול.",
+    "worst": "המצלמה בתוך בית השער ובסוף נמשכת אל קירות, ואין מבט ימני או צביטה בתוך המשחקון. ואפשר לנצח בספאם על הכפתור הימני.",
+    "prototype": "כל המשחקון הוא כרטיס דו־ממדי על הבד: פאנל טקסט במקום סל, מלבן במקום קיר המזבח, ושני כפתורי אגודל. ברמה 1 ארבע הקשות.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון במחשב (הבדיקה של הרובוט רצה במצב הליכה)",
+      "רמות 2 ו־3 לא צולמו (row time budget)",
+      "במחשב הרובוט לא שיחק (drivenBy none, אין אירועים)",
+      "רענון באמצע, כניסה חוזרת, 640×360 (דולגו)",
+      "FPS ושיהוי בטלפון אמיתי מול 1M משולשים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "היולדת מוצגת בדמות גבר מזוקן: kohenMesh עם גלימה כהה בוחר לסירוגין ole-regel/olat-regel, ובצילום רואים גבר.",
+      "rule_or_source": "ויקרא יב, ו: 'ובמלאת ימי טהרה... תביא כבש בן שנתו'; src/game/h157/kit157.js:17-19; still:pc/07-play-early.jpg",
+      "verified": false
+    },
+    {
+      "claim_he": "בסל עשיר השאלה 'מה קודם?' מחייבת חטאת העוף לפני עולת הבהמה; המשנה בזבחים י, ד עוסקת בחטאת העוף מול עולת העוף. כדאי לאמת את הסדר מול עולת בהמה.",
+      "rule_or_source": "זבחים י, ד ('חטאת העוף קודמת לעולת העוף'); src/game/h160/m-cards4.js:156",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שהיא כרטיס חידון דו־ממדי: הסל והקיר מצוירים על הבד, ואין חפץ תלת־ממדי לעבוד עליו. במחשב אין מבט ימני, אין מקלדת, המצלמה יושבת בתוך בית השער ובסוף נמשכת אל קירות. אפשר לסיים 'מושלם' בספאם על הכפתור הימני, ולכן לא מאושר."
+}

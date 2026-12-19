@@ -1,0 +1,142 @@
+{
+  "row": "s7:only=gazit",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום וזווית של כל אבן) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h129/model.js:104 | still:pc/20-play-gazit1-arc.jpg" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h129/gazit.js:389 (מבחן אוטומטי אחרי 1.5 שניות, ואחריו שורות של 20+ מילים בשורות 275, 281) | still:phone/07-play-gazit1-arrange.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h129/model.js:269 (40/20/10 לפי 'נכשל מבחן או לא', לא לפי איכות הקשת)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h129/gazit.js:280 (חוזרים מיד לסידור)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h129/gazit.js:252-279 (כל מבחן נועל קלט כ-7-10 שניות); measure:profiles.pc.play.scriptLog (13 גרירות זהות: הזזה+סיבוב לכל אבן)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dWallMs=122 (בלי כרטיס מסך; בקוד: צליל knock וזהב חם בלחיצה, gazit.js:212)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h129/gazit.js:250,276-278 (אחרי מבחן כושל: 2.4 שניות ועוד הליכה חזרה של הדיינים לפני שאפשר לגעת)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h109/director.js:885-901 (מילה, צליל עולה, הבזק על האבן, רטט) ; code:src/game/h129/gazit.js:237" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "code:src/game/h129/gazit.js:237 (אין דירוג לצעד: כל 'רואה!' הוא אותו quick)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/21-burst-end-1.jpg | measure:profiles.pc.play.events[6]" },
+        { "test_he": "ניקוד שזז עם ההצלחה (כלל 51)", "result": "fail", "evidence": "still:pc/11-hit.jpg..pc/22-burst-end-2.jpg (★0 כל הזמן) | still:pc/30-after-end.jpg (3 כוכבים, 0 נקודות) | code:src/game/h109/director.js:854 (quick לא מוסיף נקודות)" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h129/world.js:65-77 (אבן ספסל = קופסה אחת בצבע אחיד עם flatShading, בלי טקסטורה ובלי שוליים מסותתים) | still:pc/20-play-gazit1-arc.jpg (ליד קירות גזית עם טקסטורה)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h129/world.js:79-98 (מחצלת ודוכן הם קופסאות בצבע; לא נראו בצילום כי רמות 2-3 לא צולמו: measure:levels=[])" },
+        { "test_he": "אפס נכסי placeholder וסימונים צהובים", "result": "fail", "evidence": "code:src/game/h129/gazit.js:65-70 (עיגול זהב ושני פסי זהב על כל אבן) | still:pc/11-hit.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/18-play-gazit1-arc.jpg" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "pass", "evidence": "code:src/game/h129/gazit.js:74,256-263 (ישיבה, הרמת יד, התכופפות, סיבוב ראש) ; code:gazit.js:383 (הדוחפים נשענים על המוטות) | still:pc/22-burst-end-2.jpg" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד ובצילום)", "result": "pass", "evidence": "code:src/game/h129/gazit.js:100-115 (מחצלות ודוכנים), 391-399 (סמיכה וציור דרך); בצילום לא נראה: measure:levels=[]" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h129/gazit.js:331-332 (ברמה 3 היד והשורה אומרות בדיוק מי הולך עכשיו ולאן, אז 'הסדר חשוב' מהאיפיון לא נשאר אתגר); gazit.js:323 (דרך מוכנה אחרי 2 טעויות)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (רמה 2 תלויה בקשת מרמה 1; לא צולם)" },
+        { "test_he": "הכלל מהאיפיון ברמה 3: להזיז מחצלת כדי לפתוח מעבר", "result": "fail", "evidence": "code:src/game/h129/gazit.js:143,207 (גרירה רק בשלב arrange; ברמה 3 השלב הוא leave/walk, המחצלות לא זזות)" }
+      ] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h129/gazit.js:212 (knock), 381 (גרירה מתמשכת), 371 (bump)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:883 (perfect עולה ברצף) ; gazit.js:266 (knock עמוק במעבר המבחן)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h129/gazit.js:267-275 (מבחן שנכשל: רק שורת טקסט, אין צליל); סדק ודיו כן: gazit.js:375,306" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:1024 (perfectScreen עם פאנפרה)" },
+        { "test_he": "אין הצטברות ויש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:14,51 (כבוי כשהערכה מושתקת); director.js:885 (צליל בלבד אם פחות מרבע שנייה)" }
+      ] },
+    "14": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h129/model.js:638 (gazit1-3 בשרשרת) ; model.js:244 (הדיין שיוצא משתנה בכל משחק)" },
+        { "test_he": "שיא אישי או ניקוד שמשקף שיפור", "result": "fail", "evidence": "code:src/game/h129/model.js:269 (ציון בינארי, אין מדד לאיכות הקשת)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h129/gazit.js:345 (הספסל נשמר ומשמש ברמות 2-3)" },
+        { "test_he": "החוויה לא זהה בביקור חוזר", "result": "fail", "evidence": "code:src/game/h129/gazit.js:62 (gazit1 תמיד מאותה שורה ישרה, אותו פתרון)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "אבני הספסל הן קופסאות חלקות בצבע אחד, עם עיגול ופסים צהובים עליהן",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/world.js:65-77" }, { "type": "code", "ref": "src/game/h129/gazit.js:65-70" }, { "type": "still", "ref": "pc/20-play-gazit1-arc.jpg" }, { "type": "still", "ref": "phone/18-play-gazit1-arc.jpg" } ],
+      "child_impact_he": "הקירות נראים כמו אבן גזית אמיתית, אבל האבנים שהילד מזיז נראות כמו קוביות פלסטיק עם מדבקות צהובות. זה נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h129/world.js:49-56 (box/obox לכל שלב 7)",
+      "fix_he": "אבן ספסל אמיתית: שוליים מסותתים, טקסטורת גזית כמו בקירות, מושב מעט שקוע. סימון האחיזה כבליטה או כחבל, ולהראות אותו רק במגע.",
+      "retest_he": "צילום 20 ו-11 במחשב ובטלפון: האבן נראית מאותה אבן כמו הקיר ואין סימונים צהובים קבועים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד לא זז בכל המשחקון, ובסוף: 3 כוכבים ו-0 נקודות",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/11-hit.jpg" }, { "type": "still", "ref": "pc/22-burst-end-2.jpg" }, { "type": "still", "ref": "pc/30-after-end.jpg" }, { "type": "code", "ref": "src/game/h109/director.js:854" }, { "type": "code", "ref": "src/game/h129/gazit.js:350,359" } ],
+      "child_impact_he": "הילד מקבל 'רואה!' ו'מושלם!' אבל המספר למעלה נשאר 0, ובמסך הסיכום כתוב 0 נקודות. זה מרגיש כאילו לא קיבל כלום.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h129 (אין קריאה ל-X.hit באף קובץ של שלב 7); src/game/h109/director.js:1084 (pts בסיכום = שינוי בניקוד בלבד)",
+      "fix_he": "להוסיף X.hit לכל 'רואה!' ולמעבר המבחן, או שהבמאי יכניס את res.pts לניקוד בסוף.",
+      "retest_he": "משחק מושלם ב-gazit1: הניקוד עולה בכל 'רואה!', והסיכום מראה יותר מ-0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הציון לא מודד איכות: כל קשת שעוברת מקבלת אותו ציון",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/model.js:269" }, { "type": "code", "ref": "src/game/h129/model.js:63-66" } ],
+      "child_impact_he": "אין הבדל בין קשת יפה ומדויקת לבין קשת עקומה שבקושי עוברת. אין סיבה להשתדל יותר או לנסות שוב כדי לשפר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לדרג לפי איכות: עומק שנשאר לשורות התלמידים, מרווחים שווים, כמה גרירות. 'מהודר' רק לקשת עמוקה ונקייה.",
+      "retest_he": "שתי קשתות שונות שעוברות נותנות ציונים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותה פעולה 13-14 פעמים: הזזה וסיבוב לכל אחת משבע האבנים",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.play.scriptLog (6 אבנים, הזזה+סיבוב לכל אחת)" }, { "type": "code", "ref": "src/game/h129/model.js:24 (VMAX 3: האבן זזה לאט)" } ],
+      "child_impact_he": "אחרי שהבין שצריך קשת, הילד עושה את אותן שתי גרירות איטיות שוב ושוב. החלק המעניין נגמר אחרי האבן השנייה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לצוות להעתיק סיבוב למקביל (סימטריה), או להתחיל ברמה 1 עם פחות אבנים שצריך להזיז ולהגדיל ברמות הבאות.",
+      "retest_he": "ספירת גרירות בפתרון של הבוט: פחות מ-8 ברמה 1.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3 מגלה לילד מי הולך עכשיו, ואת המחצלות אי אפשר להזיז",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/gazit.js:328-333" }, { "type": "code", "ref": "src/game/h129/gazit.js:143,207" }, { "type": "measure", "ref": "levels=[] (רמות 2-3 לא צולמו)" } ],
+      "child_impact_he": "באיפיון, האתגר של הסמיכה הוא לבחור את הסדר ולפתוח מעבר. בקוד היד והשורה אומרות מי הבא, והמחצלות קבועות. נשאר רק לצייר דרך מסביב.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בלי רמז לסדר אחרי הפעם הראשונה; לאפשר גרירת מחצלת בשלב הסמיכה, כמו באיפיון.",
+      "retest_he": "צילום רמה 3: אין יד על האיש הבא, ואפשר לגרור מחצלת ולפתוח מעבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבחן שנכשל נועל את הילד כ-10 שניות ואין לו צליל",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/gazit.js:250-280" } ],
+      "child_impact_he": "כל ניסיון כושל: הדיינים הולכים, יושבים, שלושה סבבים של הרמת יד, ואז הולכים חזרה. בזמן הזה אי אפשר לגעת, ואין צליל שאומר 'לא הצליח'.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לקצר מבחן כושל לסבב אחד שמראה את הזוג שלא רואה, צליל כישלון רך, ולאפשר לגרור כבר כשהדיינים קמים.",
+      "retest_he": "מהלחיצה על ראש הסנהדרין במבחן כושל ועד גרירה אפשרית: פחות מ-4 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צללים לבנים שקופים של דמויות ואבנים בצילומי המחשב",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/22-burst-end-2.jpg" }, { "type": "still", "ref": "pc/11-hit.jpg" }, { "type": "guess", "ref": "לא מופיע בטלפון (phone/18-play-gazit1-arc.jpg); אולי תופעה של רינדור בלי כרטיס מסך" } ],
+      "child_impact_he": "אם זה קורה גם במחשב אמיתי, ליד כל דיין יש רוח רפאים שקופה, וזה נראה כמו באג.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במחשב עם כרטיס מסך באיכות high; אם זה קיים, לבדוק AO/צללים או דמויות במצב שקוף.",
+      "retest_he": "צילום של סוף gazit1 במחשב אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון מצוין: מגלים לבד למה צריך חצי עיגול, ומבחן חי של דיינים שמסובבים ראש במקום מד. 'רואה!' לכל אבן נותן כיוון בלי לגלות את התשובה.",
+    "worst": "אין ניקוד במשחקון (0 נקודות עם 3 כוכבים), והציון לא מבדיל בין קשת טובה לקשת עקומה, אז אין במה להשתפר.",
+    "prototype": "אבני הספסל, המחצלות והדוכנים הם קופסאות בצבע אחד עם סימני זהב צהובים, ליד קירות עם טקסטורה.",
+    "needs_live": ["תחושת המשקל של האבן שזזה באיחור", "האם ילד מבין מהמבחן הראשון שצריך קשת", "קצב המבחן החי ואורכו", "עוצמת הצלילים של הגרירה וה'רואה!'", "רמות 2 ו-3 לא צולמו", "הצללים השקופים במחשב"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה מקורית וטובה: מסדרים ספסל עד שכולם רואים, ודיינים חיים בודקים. אבל הניקוד לא זז ובסוף 0 נקודות, הציון לא משקף איכות, האבנים נראות כמו קופסאות עם סימונים צהובים, ורמה 3 מאבדת את האתגר של הסדר. לא מאושר."
+}

@@ -1,0 +1,112 @@
+{
+  "row": "c:stage=6w156-opennorest155sea156",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/nihul156/model.js:80-81 (סבלי יפו: 'אחר כך' נותן 3 או 1, תמיד לפחות כמו 'עכשיו' = 1); model.js:76-77 (סערה: שתי האפשרויות עולות רק זמן); model.js:78-79 (דגל: מראה בלבד). רק חבלים וסיד (84-87) הם הימור אמיתי של 2 מול 3/1" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/nihul156/model.js:77 (אפשרות 'להמשיך בזהירות' כ-25 מילים ועוד שורת תוצאה ב-11.5px, index.js:374); still:phone/07-end-budget.jpg (כרטיס ספינת צידון ברור יחסית)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/nihul156/model.js:298,301 (הקשר היחיד למיומנות: כוכבי העבודה הבאה ≥★★; ההחלטה עצמה אין בה דיוק)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "na", "evidence": "guess: החלטה חד-פעמית, אין ניסיון חוזר" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/nihul156/model.js:73-88,318-330 (סבב קבוע של 7 כרטיסים באותו נוסח, 2 ביום)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "pass", "evidence": "code:src/game/nihul156/model.js:312-326 (סבב קבוע, לא הגרלה)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא ענה על הכרטיס)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/nihul156/index.js:376-384 (תשובה מיידית, אין נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul156/index.js:381-383 (צליל coin, הודעה, השליח הולך manOut, הפס מתעדכן)" },
+        { "test_he": "תגובה שונה לפי סוג ההחלטה (לא אותה חגיגה לכל דבר)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:381 (אותו snd('coin',2) לקנייה, לעגינה, להימור ולדגל)" },
+        { "test_he": "התוצאה המאוחרת נראית ומוסברת", "result": "fail", "evidence": "code:src/game/nihul156/index.js:345-346 (תוצאת ההימור או 'אחר כך' רק הודעה 4.8 עד 6 שניות אחרי סוף העבודה, בלי צליל ובלי תמונה בעולם)" },
+        { "test_he": "התגובה לא טוענת דבר שלא קרה", "result": "fail", "evidence": "code:src/game/nihul156/index.js:383 ('הדגל החדש יתנופף על הרפסודות') מול index.js:361 (הצבע משמש רק לבגד השליח; אין שימוש אחר ב-looks.flag בקוד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "na", "evidence": "guess: מסך ניהול, אין מושלם" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו מראה אמין", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (כרטיס DOM כללי, בלי תמונה של ספינה, סערה או נמל); code:src/game/nihul156/index.js:371 (משתמש במחלקה n154-msg של השליח הראשון)" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כרטיס מעוצב, לא קופסה ריקה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (השליח ליד הכוהן: דמות לבנה עם אבנט סגול, בלי דגל ובלי חבל נראים; לא מזוהה כשליח מהים); code:src/game/nihul156/index.js:361" },
+        { "test_he": "הדמויות מהסט של המשחק ובתנוחת עבודה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:361-362 (createGang, הליכה ואז תנוחת talk); still:pc/08-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, מים נבדלים", "result": "na", "evidence": "guess: אין חפץ חומרי במסך" }
+      ] },
+    "8": { "score": null, "na_reason_he": "כרטיס החלטה של מסך ניהול, אין רמות. אירועי חבל וסיד נפתחים לפי שלב (model.js:321-322), אבל זה תוכן ולא קושי. החזרתיות נבדקת בממד 14.", "tests": [] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/nihul156/index.js:366,379 (tap); measure:profiles.pc.eventLog.sounds=pop בהגעת השליח" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:381 (coin)" },
+        { "test_he": "צליל לטעות או לסירוב", "result": "pass", "evidence": "code:src/game/nihul156/index.js:380 (creak)" },
+        { "test_he": "צליל ייחודי לכל תוצאה (לא צליל אחד לכל דבר)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:381 (coin גם לעיכוב רפסודה); index.js:345-346 (אין צליל לתוצאה המאוחרת)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/nihul156/model.js:73-88 (7 כרטיסים קבועים, אותו טקסט, תגמול 1–2 יחידות)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/nihul156/index.js:361 (הבחירה היחידה שנראית היא צבע בגד השליח); index.js:383" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/nihul156/model.js:312-333 (אין מעקב ביצועים או החלטות טובות יותר לאורך זמן)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הדילמות דקות: חלק מהבחירות שולטות זו בזו או עולות רק זמן", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/model.js:80-81" }, { "type": "code", "ref": "src/game/nihul156/model.js:76-77" }, { "type": "code", "ref": "src/game/nihul156/model.js:74-75" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "בסבלי יפו 'לחכות' תמיד נותן לפחות כמו 'עכשיו', אז אין מה לחשוב. בסערה שתי הבחירות עולות רק דקות. בספינת צידון לילד בלי אבנים עודפות נשארת אפשרות אחת ו'לא עכשיו'. ההחלטה מרגישה כמו לחיצה על 'אישור'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לכל כרטיס מחיר אמיתי בשני הצדדים: למשל 'עכשיו' = 2, 'אחר כך' = 3 עם ★★ או 0 בלי (נשמר בחוף, לא אובד). בסערה: עגינה מעכבת גם את הרפסודה הבאה, והימור תלוי בעבודה הבאה. להראות לפני הבחירה מה יש לי (קופה, אבנים) כדי שהבחירה תהיה מושכלת.",
+      "retest_he": "לכל אחד מ-7 הכרטיסים: לבדוק שאין אפשרות שתמיד טובה יותר מהשנייה, ושבמצב פתיחה רגיל שתי האפשרויות זמינות.", "needs_live": false },
+    { "title_he": "בחירת הדגל מבטיחה 'יתנופף על הרפסודות' אבל רק צובעת את בגד השליח", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/index.js:383" }, { "type": "code", "ref": "src/game/nihul156/index.js:361" }, { "type": "code", "ref": "src/game/nihul156/model.js:357" } ],
+      "child_impact_he": "הילד בוחר תכלת או ארגמן, מחפש את הדגל על הרפסודה, ולא מוצא. המשחק אמר משהו שלא קרה (נגד כלל 55).",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להוסיף דגל אמיתי בצבע הנבחר על הרפסודה במפה ועל השליח (דגל על החבל כמו באיפיון סעיף 4), או לשנות את הטקסט למה שקורה באמת.",
+      "retest_he": "לבחור דגל ארגמן, לפתוח את המפה ולראות דגל ארגמן על הרפסודה; לראות דגל ביד השליח הבא.", "needs_live": false },
+    { "title_he": "אותה תגובה לכל החלטה, והתוצאה המאוחרת רק הודעה בלי עולם", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/index.js:381-383" }, { "type": "code", "ref": "src/game/nihul156/index.js:345-346" }, { "type": "measure", "ref": "profiles.pc.eventLog.inputCount=0 (לא נבדק בצילום)" } ],
+      "child_impact_he": "קנייה, עגינה בסערה והימור נשמעים אותו דבר (מטבע). כשההימור נכשל, הילד מקבל הודעה קטנה כמה שניות אחרי סיכום העבודה, כשהוא כבר לא מסתכל, ולא רואה קורה נפלטת לחוף. הוא לא מבין שהבחירה שלו גרמה לזה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/nihul156/index.js:381",
+      "fix_he": "צליל לפי סוג: מטבע לקנייה, עוגן לעגינה, גלים להימור. בתוצאה המאוחרת: רגע קצר במפה או בסיכום העבודה ('הסערה: קורה אחת לחוף יפו') עם צליל ותמונה, ולא הודעה מאוחרת.",
+      "retest_he": "לענות על סערה בהימור, לסיים עבודה ב-★, ולראות בסיכום או במפה את הקורה בחוף עם צליל משלה.", "needs_live": true },
+    { "title_he": "אין תמונה לאירוע, והשליח לא מזוהה כשליח מהים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/nihul156/index.js:361,371-374" } ],
+      "child_impact_he": "'סערה בים!' ו'הנמל עמוס' הם רק טקסט על כרטיס זהה לכרטיס של השליח הראשון. השליח שעומד ליד הכוהן נראה כמו עוד כוהן לבן קטן, בלי דגל ובלי חבל. אין תחושה של ים, ספינה או סכנה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/nihul154/index.js:27 (n154-msg)",
+      "fix_he": "איור קטן לכל אירוע בראש הכרטיס (ספינה, סערה, נמל עמוס, סבלים, כבשן). לשליח הים בגד מלח ודגל על חבל בצבע שנבחר, כדי שיהיה שונה מהשליח הראשון.",
+      "retest_he": "צילום 800×360 של שליח הים ליד הכוהן: מזוהה מרחוק כאיש ים; כל כרטיס עם איור משלו.", "needs_live": false },
+    { "title_he": "סבב קבוע של 7 כרטיסים באותו נוסח, בלי העמקה", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/model.js:73-88" }, { "type": "code", "ref": "src/game/nihul156/model.js:318-330" } ],
+      "child_impact_he": "בשבוע השני הילד מכיר כל כרטיס בעל פה ולוחץ אוטומטית. אין החלטה שגדלה, אין זיכרון של מה בחר קודם ואין תוצאה שנשארת בהר.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ערכים שמשתנים לפי מצב ההר (כמה ארז חסר, איפה הרפסודה), גרסה קשה יותר של כל אירוע בסבב השני, ותוצאה שנשארת (דגל על הרפסודות, קורת צידון מסומנת בבניין).",
+      "retest_he": "שלושה סבבים מלאים: לבדוק שהכרטיס השני של אותו אירוע שונה במחיר או בתנאי.", "needs_live": true },
+    { "title_he": "טקסט האפשרויות ארוך וקטן לגיל 8", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/model.js:77,83" }, { "type": "code", "ref": "src/game/nihul156/index.js:23,374 (n156-oc 11.5px)" } ],
+      "child_impact_he": "באפשרות 'להמשיך בזהירות' כ-25 מילים ועוד שורת 'תקבל/מחיר'. ילד בן 8 לא יקרא ויבחר באקראי, כך שההחלטה מאבדת משמעות.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כותרת אפשרות עד 4 מילים ('לעגון בדור', 'להמשיך') וסמלים לתוצאה (⏳+3, 🌲?), הפרטים בלחיצה.",
+      "retest_he": "ספירת מילים בכל כפתור ≤ 6; שורת התוצאה ≥ 12px בנייד.", "needs_live": false },
+    { "title_he": "צליל מטבע גם לעיכוב רפסודה, ואין צליל לתוצאה המאוחרת", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/index.js:381" }, { "type": "code", "ref": "src/game/nihul156/index.js:345-346" } ],
+      "child_impact_he": "'מטבע' אחרי שבחרתי לחכות 3 דקות מבלבל: נשמע כמו רווח.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/nihul156/index.js:71",
+      "fix_he": "מיפוי צליל לפי סוג התוצאה (land/delay/bet/look), וצליל להגעת התוצאה המאוחרת.",
+      "retest_he": "יומן הצלילים: ארבע תשובות מסוגים שונים נותנות ארבעה שמות צליל.", "needs_live": false },
+    { "title_he": "צורות לבנות משוננות ליד הדמויות בעולם", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "guess", "ref": "ייתכן אבק, צל או דמות בכניסה הדרגתית" } ],
+      "child_impact_he": "כתמים לבנים שבורים ליד הצוות נראים כמו תקלה בגרפיקה.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לזהות את מקור הצורות (אבק, fadeIn, צל) ולתקן בשכבת העולם.",
+      "retest_he": "צילום מאותה זווית במכשיר עם כרטיס מסך: אין צורות לבנות משוננות.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "כל אפשרות כתובה עם 'תקבל / מחיר' ברור, ואין הפסד אמיתי (model.js:90-103). השליח הוא דמות בעולם שהולכת אל הכוהן ועוזבת אחרי ההחלטה (index.js:357-364). חבלים וסיד קושרים את ההחלטה לכוכבי העבודה הבאה: זה הרעיון הכי טוב כאן.",
+    "worst": "רוב ההחלטות לא באמת החלטות: בחירה אחת טובה תמיד, או ששתיהן עולות רק זמן. התוצאה המאוחרת מגיעה כהודעה שאף אחד לא קורא, ובחירת הדגל מבטיחה דבר שלא קורה.",
+    "prototype": "כרטיס טקסט גנרי שמועתק מהשליח הראשון, בלי איור. צליל אחד לכל תוצאה. הקישור #sea156 לא פותח את הכרטיס בעצמו (measure:profiles.pc.play.linkClosed: הטיימר נורה בזמן סרט הפתיחה), והרובוט פתח אותו מבפנים.",
+    "needs_live": [ "האם ילד מבין את ההימור בסערה ובוחר בכוונה", "האם הוא שם לב להודעה המאוחרת אחרי העבודה", "עוצמת הצלילים והצטברותם", "האם ילד רוצה לשמוע את השליח בפעם החמישית", "מקור הצורות הלבנות ליד הדמויות" ]
+  },
+  "sources_flags": [
+    { "claim_he": "דגל תכלת וארגמן כ'צבעי המשכן' עם הפניה לשמות כו, א", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (שמות כו, א מזכיר תכלת וארגמן ותולעת שני ביריעות; דגל לרפסודה הוא המחשה)", "verified": false },
+    { "claim_he": "'הצידונים והצורים ים יפו' כהמחשה לספינה מצידון עם קורות עודפות", "rule_or_source": "עזרא ג, ז, מסומן 'המחשה, ברוח' בקוד (model.js:74)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "שליח הים הוא כרטיס החלטה בעולם עם דמות שמגיעה, אבל רוב הדילמות ריקות: אפשרות אחת תמיד טובה או ששתיהן עולות רק זמן. התגובה זהה לכל בחירה, התוצאה המאוחרת רק הודעה, ובחירת הדגל מבטיחה דגל שלא קיים. אין איור לאירוע ואין סיבה לחזור לסבב הקבוע של 7 כרטיסים."
+}

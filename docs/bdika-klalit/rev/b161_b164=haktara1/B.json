@@ -1,0 +1,294 @@
+{
+  "row": "b161:b164=haktara1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה אפשרית בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:142-146,149-151 (שלב השפיכה דורש 'tilt' בחצי הימני ו-'pos' בחצי השמאלי בו-זמנית; העכבר הוא אצבע אחת, act3d.js:93-101; אין שום מסלול חלופי למקלדת או לעכבר)" },
+        { "test_he": "גלגלת מזיזה זום (במצב הליכה ליד התחנה)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (wheel-out: distRatio 1, moved 0)" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 (wheel capture → LOOK.u / ovEnter); הרובוט לא בדק גלגלת בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved 0); בתוך המשחקון קנבס השכבה מסומן h109-ui ולכן הכפתור הימני לא מגיע למבט (docs/bdika-klalit/shared.md §2; code:src/game/h139/act3d.js:153). תפריט הדפדפן אכן חסום: act3d.js:157" },
+        { "test_he": "מקלדת לפעולות בסיס (הליכה, יציאה, חזרה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false, moved 0; ב-act3d.js אין מאזין מקלדת" },
+        { "test_he": "נראה כמו משחק מחשב ולא כמו אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (שישה מלבנים כתומים ושני עיגולים בז' שטוחים על קיר כהה)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:phone/07-end-budget.jpg + code:src/game/h161/act-stations5.js:174,179 (top=168, by=H-150: ב-360 גובה הרצועה כולה 42px, כל שורת גחלים כ-4px)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת וצביטה) וחזרה לעמדת העבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.phone.controls pinch-zoom-out zoomOut=true וחזרה (backToStart moved 0.02) במצב הליכה; אבל measure:profiles.pc.controls.zoomOutWorks=false; בתוך המשחקון צביטה חסומה ע\"י שכבת h109-ui (shared.md §2, act3d.js:153)" },
+        { "test_he": "המטרה בפריים והמצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-end-budget.jpg, phone/05-07 (קיר כהה בלבד); measure:profiles.pc.stills[6..8].cam.pos=[-60,60,34] בכל שלושת הצילומים, גם בשלב pour; code:src/game/h139/act3d.js:161 (def.cam נקרא פעם אחת ב-begin) מול src/game/h161/act-stations5.js:137 (מצלמה לפי שלב)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (מזבח הזהב, הגחלים והידיים לא נראים בעולם כלל; רק ציור דו-ממדי)" },
+        { "test_he": "הכוהן לא מסתיר את העבודה", "result": "pass", "evidence": "still:pc/09-end-budget.jpg (אין דמות בפריים); code:src/game/h139/act3d.js:163 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (shot קבוע אחד לכל המשחקון)" },
+        { "test_he": "משיכה לאחור בסוף היחידה שמראה את התוצאה בעולם", "result": "unknown", "evidence": "code:src/game/h109/director.js:1059 pullBack גנרי לנקודת המזבח, בלי pullView לחבילה (אין ב-pack161/pack164); המזבח בתוך ההיכל המקורה, ולכן מבט מלמעלה כנראה לא רואה את עמוד העשן: guess. המשחקון לא הסתיים בצילום (profiles.pc.play.ended=false)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h161/act-stations5.js:171-186 (כל המכניקה מצוירת על קנבס דו-ממדי; אין גופים מתנגשים)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:141 (הכהנים הפורשים נעים עד x=-70 בגובה HF=22) מול src/places.js:102 (מעלות האולם יורדות מ-22 ב-x=-76 ל-16 ב-x=-55): בערך 1.7 מעל המדרגות. guess לגבי המראה בפועל, לא נראה בצילום" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:83-101 (jitter = הפרש קצב בין פריימים; החזקת העכבר בלי תזוזה = 0; setPos לא נדרש כלל: M.back נקבע רק בתזוזה לאחור, ושפיכה כולה בצד הרחוק לא נקנסת) → 40+40=80=max ברמה 1 בגרירה אחת מוחזקת" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2378 (מזבח הזהב בהיכל, תקין בספר הכתובות) אבל still:pc/07-play-early.jpg..09 מראים קיר כהה בלבד: הילד לא רואה את המקום" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h161/world161.js:3,20 (עמוד לבן דק מעל המזבח 'כל עוד המשמרת נמשכת', לפי M.shift().res); לא צולם, וקישור #b164 מוחק את השמירה בכל טעינה: src/game/index.js:407" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:184-191 (end מסיר את A.G כולל הכהנים, quiet(false)); אין פיגומים במשחקון. צילום סוף אמיתי חסר: profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:132-187 (אין snapAt ל-haktara, לכן midSave לא נקרא לעולם, kit160.js:51); יציאה או רענון מחזירים את המשחקון להתחלה. משחקון קצר, ולכן חומרה נמוכה" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone זהה; errors=[]" },
+        { "test_he": "הקשות מהירות / קלט מקביל לא שוברים מצב", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:85 + act-stations5.js:144-146 (אחרי burn ‏pos חוזר ל-1, אבל setPos בפריים הבא מוריד אותו שוב כי האצבע השמאלית עדיין למטה; left נשאר 1 ⇒ burn בכל פריים: צליל crack, רטט 60ms וחלונית טקסט 60 פעם בשנייה, ו-burns עולה)" },
+        { "test_he": "רענון באמצע לא שובר ולא נותן ניקוד", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'; levels[1..2] skipped" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "guess: לא נבדק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מצלמת המשחקון ננעלת על השלב הראשון: כל רמה 1 משוחקת מול קיר כהה",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.pc.stills[6..8].cam.pos=[-60,60,34] (גם בשלב pour, phone scriptLog 'phase pour')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:161" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:137" },
+        { "type": "code", "ref": "src/game/world/grid.js:2379" }
+      ],
+      "child_impact_he": "הילד לא רואה את מזבח הזהב, את הגחלים, את הכהנים שפורשים ואת העשן. כל הזמן הוא מסתכל על קיר כהה ומשחק בציור שטוח מעליו. 'בהיכל' לא מורגש בכלל.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:161 (def.cam נקרא רק ב-begin); עוד 10 משחקונים מגדירים מצלמה לפי שלב: h160/act-cards4.js:23, h160/act-stations4.js:32, h161/act-stations5.js:200, h161/act-cards5.js:136, h162/act-chag.js:145,196, h164/act-moadim.js:83,183,316",
+      "fix_he": "ב-act3d לקרוא את def.cam בכל פריים (או בכל שינוי שלב) ולעבור בתנועה רציפה לשוט החדש. בנוסף לבדוק ש-KE.out באמת רואה את הכהנים פורשים ולא קיר.",
+      "retest_he": "לשחק את רמה 1: בצילום של שלב pour המצלמה ב-KE.cam (ליד המזבח), והמזבח והגחלים בפריים. ב-withdraw רואים את הכהנים יוצאים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ציון מושלם בלי המיומנות: מחזיקים את העכבר בלי לזוז, והיד השמאלית לא נדרשת",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:83-101 (jitter מחושב מהפרש קצב בין פריימים; החזקה יציבה = 0)" },
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:81 (M.back רק בתזוזה לאחור; אין קנס על שפיכה כולה בצד הרחוק)" },
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:99 (סיום כש-left מגיע ל-0, גם אם pos לא זז)" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב גורר פעם אחת למעלה בצד ימין ומחזיק. אחרי כשלוש שניות מקבל 'עמוד ישר' ו-80/80. הכלל 'מצבר ויוצא' (מן הרחוק אליכם) לא משנה כלום, ואין במה להשתפר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחייב כיסוי של כל הרצועה מרחוק לקרוב (חלק מהקטורת בכל שורה), למדוד יציבות בחלון זמן ולא פריים מול פריים, ולהכניס שינוי בתנאים (שורה קרה, משב) שמחייב תיקון יד.",
+      "retest_he": "גרירה אחת מוחזקת בלי יד שמאל: הציון חייב להיות 'כשר' לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר לבצע את שלב השפיכה כמו שתוכנן: שתי ידיים בו-זמנית, עכבר אחד",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:142-146 (pour קורא גם tilt וגם pos באותו פריים)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:149-151 (claim לפי חצי מסך)" },
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:85 (הזזת יד לקרוב לפני השפיכה = burn)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (ההוראה 'ימין למעלה: הזרם · שמאל למטה: מן הרחוק אליכם')" }
+      ],
+      "child_impact_he": "ההוראה מדברת על שתי אגודלים. בעכבר אפשר להחזיק רק צד אחד. אם מזיזים קודם את 'הידיים' ואז שופכים, נכווים. אז שחקן מחשב או לא מבין מה לעשות, או מגלה שמספיק צד ימין לבד (ראו הממצא על העקיפה).",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:93-101 (העכבר הוא אצבע אחת; אין מיפוי מקלדת או כפתור ימני לתפקיד שני בכל משחקוני שלב ב)",
+      "fix_he": "במחשב: יד שמאל במקלדת (חצים או W/S) או בגלגלת, יד ימין בעכבר; שורת הוראה נפרדת לעכבר (כמו MOUSE ב-h113/acts.js:17).",
+      "retest_he": "במחשב בלבד: לשפוך מהרחוק לקרוב בתנועה רציפה ולקבל 'עמוד ישר' בלי כוויה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החפצים שהילד מפעיל הם ציור שטוח: מלבנים כתומים ועיגולי ידיים על הקנבס",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:171-186 (A.rr / A.disc / A.seg בלבד; העשן הוא עיגולים דו-ממדיים)" }
+      ],
+      "child_impact_he": "זה נראה כמו אפליקציה ולא כמו משחק תלת-ממדי: שישה פסים כתומים ושני עיגולים בצבע עור. אין מחתה, אין מזבח זהב, אין עשן אמיתי שעולה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:56 (stationAct: draw על קנבס act3d בכל משחקוני גלים 4–8)",
+      "fix_he": "לבנות בעולם את מזבח הזהב, ערמת הגחלים (מתוך תחנה 19), ידיים או כף, ועשן כחלקיקים תלת-ממדיים מעליו; את הקנבס להשאיר רק לרמזים.",
+      "retest_he": "צילום של שלב pour ב-800×360: המזבח, הגחלים והעשן הם עצמים בעולם עם חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החזקת שתי אצבעות בסדר הלא נכון מפעילה 'כוויה' 60 פעם בשנייה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:81,85" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:144-146,157" }
+      ],
+      "child_impact_he": "ילד שמושך קודם את יד שמאל למטה ואז שופך שומע צליל סדק חוזר ברצף, מרגיש רטט בלי הפסקה, ורואה ערימת חלונות 'הוי זהיר'. ניקוד הסדר יורד לתחתית. הוא לא מבין שצריך לשחרר את שמאל.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אחרי burn לאפס את נקודת ההתחלה של האצבע השמאלית (l.y0=l.y) או לחסום burn עד שחרור, ולספור כוויה אחת לכל לחיצה.",
+      "retest_he": "יד שמאל למטה, ואז יד ימין למעלה למשך 2 שניות: אירוע burn אחד, צליל אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין זום בגלגלת, אין מבט בכפתור ימני ואין מקלדת ליד התחנה",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false (arrows, wasd, space, escape)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" }
+      ],
+      "child_impact_he": "שחקן מחשב מגלגל, לוחץ ימני ולוחץ על חצים, ושום דבר לא קורה. כדי ללכת לתחנה הוא חייב לגרור 'ג'ויסטיק' בעכבר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js פעיל בכל מסך רוחב ≥640, אין מאזין גלגלת; main.js:509)",
+      "fix_he": "במצב הליכה: גלגלת לזום, כפתור ימני למבט, WASD/חצים להליכה.",
+      "retest_he": "אותם ארבעה ניסויים של הרובוט במחשב: מצלמה זזה ומצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון צביטה וגרירת מבט חסומות ע\"י שכבת הקנבס",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 (class h109-ui h139-act, pointer-events auto)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347,414 (hudEl מדלג על h109-ui)" },
+        { "type": "guess", "ref": "הרובוט בדק שליטה רק במצב הליכה (controls st.phase=walk)" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לצבוט כדי לראות את העולם בזמן הקטרה, ובמחשב הכפתור הימני לא מסתכל סביב. רק הגלגלת במחשב מוציאה למבט על.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153; src/game/h109/director.js:347",
+      "fix_he": "להעביר צביטה וכפתור ימני מהקנבס של המשחקון למנהל, או שהקנבס יעביר אירועים שלא נתבעו (claim=null).",
+      "retest_he": "צביטה וגרירה ימנית בזמן שלב pour: המצלמה זזה וחוזרת, והשלב נמשך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון רצועת הגחלים נדחסת לכ-42 פיקסלים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:174,179 (top=168 קבוע, by=H-150)" }
+      ],
+      "child_impact_he": "בגובה 360 שש שורות הגחלים הן פסים דקים, ושני עיגולי הידיים מכסים אותם. אי אפשר לראות מרחוק לקרוב, איפה קר ואיפה העשן.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לחשב את הרצועה לפי גובה המסך (למשל 15%–85%) ולהקטין את הידיים בהתאם.",
+      "retest_he": "צילום pour ב-800×360 וב-640×360: כל שורה לפחות 30px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור פותח את הילד רחוק מההיכל, והמשחקון לא התחיל לבד ב-80 שניות",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.ready.signal=timeout, state.phase=walk, act=null אחרי 81 שניות" },
+        { "type": "measure", "ref": "profiles.pc.stills 01-open/02-ready cam.pos=[152.66,26.76,-82.66] (לא זז); המזבח ב-x≈-121, grid.js:2378" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "מי שנכנס דרך הקישור עומד בחושך על רצפה, רחוק מההיכל, וצריך ללכת לבד. במחשב ההליכה רק בגרירת ג'ויסטיק.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:403 (ENV.start → M.autoTo)",
+      "fix_he": "בקישור ישיר להביא את הכהן לתחנה, או לפחות להציג מצפן שמוביל אליה בלחיצה.",
+      "retest_he": "פתיחת #b164=haktara1 בלי רובוט: המשחקון מתחיל תוך 10 שניות או שיש לחיצה אחת שמביאה אליו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יציאה או רענון באמצע מחזירים את המשחקון להתחלה (אין שמירת ביניים)",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:132-187 (אין snapAt, בניגוד ל-tzvira:snapAt ['heap'] בשורה 109)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:51" }
+      ],
+      "child_impact_he": "מי שיצא באמצע מתחיל שוב מהכף. המשחקון קצר, ולכן הנזק קטן.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "להוסיף snapAt: ['hands', 'haktar'].",
+      "retest_he": "רענון אחרי 'הקטר' (בשמירה רגילה, לא בקישור #b164): חוזרים לשלב השפיכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהנים הפורשים כנראה מרחפים מעל מעלות האולם",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:138,141 (y=HF=22 קבוע, x עד -70)" },
+        { "type": "code", "ref": "src/places.js:102 (המעלות יורדות מ-x=-76 עד -55)" },
+        { "type": "guess", "ref": "לא נראה בצילום כי המצלמה מול קיר" }
+      ],
+      "child_impact_he": "אם המצלמה תתוקן, הילד יראה שלושה כהנים צפים באוויר מעל המדרגות.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעמיד את הכהנים לפי X.ground או לעצור אותם על רצפת האולם (x ≤ -76).",
+      "retest_he": "צילום שלב withdraw: הרגליים על הרצפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: מעל 2 מיליון משולשים ו-611 קריאות ציור במחשב בזמן המשחקון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load play-mid: calls 611, triangles 2171542" },
+        { "type": "measure", "ref": "profiles.phone.load play-mid: calls 336, triangles 1099536, pixelRatio 2" }
+      ],
+      "child_impact_he": "בטלפון זול זה יכול להאט. בזמן שרואים רק קיר מצוירים יותר מ-1.1 מיליון משולשים. לא הוכחה פגיעה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:446 (workRes מעלה את pixelRatio במשחקון)",
+      "fix_he": "בתוך ההיכל לכבות או להוריד רמת פירוט לעולם שמחוץ לטווח הראייה.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי בזמן שלב pour.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הכללים עצמו מעניין ונאמן לסדר: אסור לשפוך לפני 'הקטר', כוויה אם מתחילים קרוב, ועמוד ישר כשהזרם יציב (m-ketoret.js:73-104). בנוסף אין שגיאות קונסול.",
+    "worst": "ברמה 1 המצלמה תקועה על הקיר לכל המשחקון, והציון המושלם מגיע מגרירה אחת מוחזקת בצד ימין. במחשב החלק השני של המכניקה (מרחוק לקרוב) בכלל לא אפשרי כמו שתוכנן.",
+    "prototype": "כל המשחק עצמו הוא ציור שטוח על קנבס: פסים כתומים, עיגולי ידיים, עשן מעיגולים. העולם התלת-ממדי משמש רק רקע כהה.",
+    "needs_live": [
+      "רמות 2 ו-3 לא צולמו (levels skipped: row time budget); לבדוק את שלב הכף ואת המצלמה בשלב withdraw",
+      "משחק מלא עד הסוף: מסך 'מושלם', משיכה לאחור, עמוד העשן בעולם אחרי הסיום",
+      "מצבי קצה: רענון, כניסה חוזרת, תגמול כפול (edge cases skipped)",
+      "גלגלת וצביטה בתוך המשחקון (הרובוט בדק רק במצב הליכה)",
+      "FPS ועומס בטלפון אמיתי",
+      "האם ילד בן 12–13 במחשב מבין את 'ימין/שמאל' עם עכבר אחד"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק מעניש פיזור מהכף כ'הקטורת מתפזרת לבזך' ומוריד ניקוד. במשנה, מה שנתפזר מהכף לבזך ניתן לו בחופניו, ואין זה הפסד.",
+      "rule_or_source": "תמיד ו, ג: \"נתפזר ממנו לתוכו, נותנו לו בחפניו\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ברמה 1 המצלמה ננעלת על שוט הפתיחה ומראה קיר כהה לכל המשחקון, והמשחק עצמו הוא ציור שטוח על קנבס. ציון מושלם מושג בגרירה אחת מוחזקת, ובמחשב אי אפשר להפעיל את שתי הידיים כמו שתוכנן. אין גלגלת, כפתור ימני ומקלדת במצב הליכה. לא מאושר."
+}

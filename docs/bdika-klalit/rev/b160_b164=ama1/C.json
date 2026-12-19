@@ -1,0 +1,232 @@
+{
+  "row": "b160:b164=ama1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (איזה פיר לפתוח) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:68" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (הוראה של כ-25 מילים מעל תרשים מופשט; הפס מכסה את פירים 2-3) | code:src/game/h160/act-lishkot4.js:179" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (פתיחות מול יעד)", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:65,75" },
+        { "test_he": "אין הצלחה במזל: אי אפשר לנחש בלי לפתוח פירים", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:72-76 (סימון עיוור בלי פתיחות נותן 20, ובמזל 40)" },
+        { "test_he": "שלב התיקון הוא מיומנות ולא הקשה סתמית", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:171,175-177 (כל נגיעה בכל מקום במסך; 3 החלקות או לחיצה ארוכה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא שיחק; drivenBy=none)" },
+        { "test_he": "אין זמן מת / חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:61-65 (4 או 8 פירים, יעד 2-3 פתיחות)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (אין קלטים ביומן)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:169-177 (אין נעילה; רק המתנה 1.8 שנ' בסוף, kit160.js:52)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit + צליל) ; src/game/h160/act-lishkot4.js:178 (starPop + טקסט; fanfare + רטט)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick 'מדויק!' רק לזהב)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "טעות מקבלת תגובה ברורה (לא רק טקסט)", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:172 (סימון שגוי: רק 'לא כאן' בטקסט, בלי צליל ובלי שינוי בעולם)" },
+        { "test_he": "התגובה בעולם, על החפץ הפעיל", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:166 (נקודת הפידבק במרכז העזרה 0,0 ולא בפיר) ; still:pc/08-play-mid.jpg (אין מים ואין אמה בעולם)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:182,184 (האמה והפירים הם מלבנים מעוגלים A.rr על קנבס) ; still:pc/08-play-mid.jpg" },
+        { "test_he": "אבן, מים, מתכת נבדלים", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (המים הם אימוג'י 💧 בתוך מלבן; אין מים נראים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:180-189 (אין build, אין שום חפץ תלת־ממדי במשחקון)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (פס אפור עם 4 מלבנים ממוספרים, לא אמת מים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 (אין kohenMesh, בניגוד ללחם הפנים :26) ; still:pc/08-play-mid.jpg" },
+        { "test_he": "המקום בעולם תואם (אמה מעיטם)", "result": "fail", "evidence": "code:src/game/world/grid.js:2428 (מצלמה 1100 יחידות מעל הר הבית; האמה ועיטם לא קיימים בעולם) ; still:pc/07-play-early.jpg" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:58 (רק מספר: 4→8 פירים, יעד 2→3)" },
+        { "test_he": "רמה 3 מוסיפה כלל (דליפה)", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:63 + src/game/h158/kit158.js:8 (דליפה רק כשמספר הביקורים אי־זוגי; ברצף רגיל n=2 ובקישור ישיר n=0 → סתימה, כמו רמה 2)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:179,183 (אותה הוראה בכל רמה; ברמה 3 נוספת עזרה: כתם רטוב)" },
+        { "test_he": "נראה בצילום שהרמות נבדלות", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget' (רמות 2-3 לא צולמו)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:65 (יעד log2 של מספר הפירים)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע (פתיחת פיר)", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:172 (chime למים, thud ליבש)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:178 (starPop) ; src/game/h139/act3d.js:80" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:172,177 (סימון שגוי ותיקון שגוי בהחלקה: אין צליל; thud משמש גם לפיר יבש שאינו טעות)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:178 (fanfare)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:58 (טבלת רמות 1-3)" },
+        { "test_he": "החידה משתנה בביקור חוזר", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:62 (מקום התקלה נקבע לפי מספר הביקורים בלבד: זהה לכל ילד ונתון לשינון)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (אין אמה בעולם שתזרום) ; code:src/game/h160/plan160.js:100 (רק מונה flow)" },
+        { "test_he": "שיא אישי / שיפור נראה", "result": "unknown", "evidence": "guess (לא נמצא שיא אישי למשחקון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אמת המים היא תרשים דו־ממדי: פס אפור ומלבנים ממוספרים, אין אמה, פירים או מים תלת־ממדיים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:182,184" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה טופס על רקע הר הבית ולא אמת מים. אין מה לפתוח, אין מים שזורמים או נעצרים. זה נראה כמו שרטוט ולא כמו משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:14",
+      "fix_he": "לבנות אמה תלת־ממדית אמיתית (תעלת אבן עם מכסים ופירים) במקומה מדרום להר, עם מים נראים בתעלה; הקשה על מכסה הפיר מרימה אותו וחושפת מים או יובש.",
+      "retest_he": "צילום 800×360: הצללית של האמה והפירים מזוהה בלי טקסט; בקוד אין A.rr לאמה ולפירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה על הר הבית מגובה רב, לא על האמה ולא על עיטם",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2428" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "התרשים 'עיטם ⟵ העזרה' חוצה את העזרה עצמה. הילד לא מבין איפה האמה ומה הקשר לעולם.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה על קטע האמה בעולם, ובסוף משיכה לאחור שמראה את המים מגיעים לעזרה.",
+      "retest_he": "צילום הפתיחה מראה את האמה ואת הר הבית ברקע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין כהן או צוות שעובדים במשחקון",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:163-190" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "אין אף דמות שגורפת או סותמת. העבודה 'בידיים' היא החלקה על המסך בלי יד ובלי דמות.",
+      "systemic": false, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13",
+      "fix_he": "להוסיף build עם kohenMesh ליד הפיר, עם אנימציית גריפה או טיוח בשלב התיקון.",
+      "retest_he": "בצילום שלב התיקון רואים דמות עובדת ליד הפיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לנחש בלי לפתוח פירים: הקשה על החצים לפי הסדר נותנת 20, ובמזל 40 ומושלם",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:72-76" }
+      ],
+      "child_impact_he": "ילד שמגלה שאפשר פשוט לנסות כל חץ מקבל 2 כוכבים בלי לחשוב, ולפעמים 3. החשיבה (חיפוש בינארי) לא משתלמת מספיק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לא לאפשר סימון לפני שיש ראיה (פיר יבש אחרי פיר עם מים מסביב לקטע), או סימון שגוי מוריד ל-10 וכל ניחוש נוסף עולה פתיחה.",
+      "retest_he": "סימון עיוור בלי פתיחות לא יכול לתת יותר מ-10 ואף פעם לא מושלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב התיקון אינו מיומנות: כל החלקה או לחיצה בכל מקום במסך, וסוג התקלה נאמר בטקסט",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:171,175-177" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:63" }
+      ],
+      "child_impact_he": "אחרי שמצאו את התקלה, מעבירים אצבע שלוש פעמים איפה שרוצים. ברמות 1-2 תמיד סתימה, אז אין החלטה. זה סוף משעמם לחידה טובה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לגרוף בפועל בתוך הפיר (גרירה לאורך התעלה בתוך הפיר המסומן), ולסתום בסיד בנקודה המדויקת של הדליפה; סוג התקלה נחשף רק במבט בתוך הפיר.",
+      "retest_he": "החלקה מחוץ לפיר לא נספרת; תיקון דורש פעולה במקום הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המטרה לא מובנת תוך 5 שניות: הוראה של כ-25 מילים מעל תרשים מופשט, ובטלפון הפס מכסה פירים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:179" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד בן 8 צריך לקרוא משפט ארוך עם 'מים = התקלה הלאה; יבש = לפני' כדי להבין. בטלפון ההוראה עצמה מסתירה את פירים 2 ו-3.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "שורה של עד 5 מילים ('פתחו פיר. איפה נעצרים המים?'), והדגמה: פיר ראשון נפתח לבד ומראה מים זורמים.",
+      "retest_he": "בטלפון 800×360 שום הוראה לא מכסה פיר; ההוראה עד 5 מילים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3 (דליפה) מופיעה רק במספר ביקורים אי־זוגי; ברצף רגיל ובקישור ישיר רמה 3 זהה לרמה 2",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:63" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:8" }
+      ],
+      "child_impact_he": "ילד ששיחק רמה 1 ורמה 2 מגיע לרמה 3 עם n=2 ומקבל שוב סתימה עם 8 פירים. הכלל החדש לא מופיע, והתקלה בין פיר 1 ל-2 נמצאת בפתיחה אחת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 3 תמיד דליפה (או שתי תקלות), ולא לפי זוגיות הביקורים; להוסיף כלל ברמה 2 (למשל פיר אחד סתום שאי אפשר לפתוח).",
+      "retest_he": "#b164=ama3 משמירה חדשה ובאחרי רמות 1-2: מופיעה דליפה עם כתם רטוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מקום התקלה קבוע לפי מספר הביקורים: אותה תשובה לכל ילד",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:62" }
+      ],
+      "child_impact_he": "ביקור ראשון תמיד בין פיר 3 ל-4. חבר יכול לומר את התשובה, וחזרה למשחקון לא מחדשת חידה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h158/kit158.js:8",
+      "fix_he": "זרע לפי שמירה וזמן, ותוצאה שנשארת בעולם (המים זורמים באמה ובכיור).",
+      "retest_he": "שתי שמירות חדשות נותנות מקום תקלה שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התגובה לא בעולם: אין מים נראים, והניצוץ והניקוד יוצאים ממרכז העזרה ולא מהפיר",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:166" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:184" }
+      ],
+      "child_impact_he": "פתיחת פיר מחליפה מספר באימוג'י 💧 או קו. הרגע 'המים זורמים שוב' בסוף הוא צליל ורטט בלבד, בלי מים שמגיעים לעזרה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "פיר שנפתח מראה מים זורמים או בוץ יבש בתלת־ממד; בסוף, מים זורמים לאורך האמה עד הכיור במשיכה לאחור.",
+      "retest_he": "רצף פריימים סביב פתיחת פיר מראה שינוי בעולם במקום הפיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימון שגוי ותיקון שגוי בהחלקה בלי צליל; thud משמש גם לפיר יבש שאינו טעות",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:172" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:177-178" }
+      ],
+      "child_impact_he": "טעות עוברת בשקט עם טקסט קטן, ופיר יבש (מידע טוב) נשמע כמו כישלון.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל טעות רך ונפרד לסימון שגוי; לפיר יבש צליל 'הד יבש' שונה מצליל הטעות.",
+      "retest_he": "בקוד: notHere ו-stillBad מפעילים צליל ייחודי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: חיפוש בינארי אמיתי עם מידע מכל פתיחה ויעד פתיחות (m-mayim.js:65-75). זו חידת היגיון טובה.",
+    "worst": "אין אמת מים: פס דו־ממדי על תמונת הר הבית, אין מים, אין דמות; ושלב התיקון הוא החלקה בכל מקום.",
+    "prototype": "כל המשחקון: התרשים, המלבנים הממוספרים, 💧 במקום מים, ורמה 3 שבפועל זהה לרמה 2.",
+    "needs_live": ["האם ילד מבין את 'מים = הלאה, יבש = לפני' בלי הסבר", "זמן תגובה לפתיחת פיר", "עוצמת הצלילים והצטברות", "האם ילד ירצה לשחק שוב", "רמות 2 ו-3 בצילום (דולגו)", "שלב התיקון בפועל (הרובוט לא שיחק: drivenBy=none)"]
+  },
+  "sources_flags": [
+    { "claim_he": "פירים, סתימה, דליפה וסתימה בסיד באמה הם המחשה בלי מקור מצוטט בקוד", "rule_or_source": "klalim-he.md כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'. בקוד מצוטט רק יומא לא, א (האמה מעיטם)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה עצמה (חיפוש בינארי בפירים) מעניינת, אבל המשחקון בנוי כתרשים דו־ממדי על תמונת הר הבית: אין אמה, אין מים ואין דמות. שלב התיקון הוא החלקה בכל מקום, ניחוש עיוור משתלם, ורמה 3 בפועל זהה לרמה 2. לא מאושר."
+}

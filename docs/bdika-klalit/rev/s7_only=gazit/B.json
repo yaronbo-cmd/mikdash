@@ -1,0 +1,101 @@
+{
+  "row": "s7:only=gazit", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "גרירה בעכבר מזיזה ומסובבת אבן בצורה צפויה (אמצע = הזזה, קצה = סיבוב סביב הקצה השני)", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog (stone N moved / turned, end stars 3) | code:src/game/h129/gazit.js:205-232" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 3.49, wheel-back חוזר בדיוק)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:controls.probes.right-drag lookAround=true yaw 0.576 | code:src/game/h109/director.js:338 (contextmenu preventDefault)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false | code:src/game/h109/director.js:399 (רק Escape במבט-על)" },
+        { "test_he": "קליקים לא אובדים, הגרירה לא מתנתקת", "result": "pass", "evidence": "measure:eventLog.inputs takenByGame לכל 12 הקלטים; edge release/cancel pointersStillDown=0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/11-hit.jpg (HUD שלם ב-1600×900); לא צולם חלון מחשב בגודל אחר" }
+      ] },
+    "6": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת וצביטה) וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:controls.probes.wheel-back backToStart moved=0, stateKept=true; phone pinch-zoom-out distRatio 14.2 וחזרה" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רואים את קיר הלשכה מבחוץ ואת העיר, לא את הספסל) | measure:controls.probes.wheel-out turnDeg 48.7, target x -81→-140.85" },
+        { "test_he": "המצלמה לא תקועה ולא חותכת גאומטריה", "result": "pass", "evidence": "still:pc/04-right-drag.jpg | measure:wheel-back backToStart" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע; הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/20-play-gazit1-arc.jpg (הספסל ממלא כ-85% מהרוחב, ידיות זהב בקצוות ברורות, אין כוהן בפריים)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h129/gazit.js:227,241-245 (המבט מהמושב רק בהקשה קצרה, חוזר אחרי 2.2 שניות)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:pc/22-burst-end-2.jpg..pc/29-end.jpg (סרט סיום ותמונת הלשכה עם הבית דין)" },
+        { "test_he": "דרך חזרה ברורה לעבודה במחשב", "result": "fail", "evidence": "measure:controls.probes.wheel-out backWayShown=null; still:pc/03-wheel-out.jpg (רק 'התקרבו כדי להמשיך')" }
+      ] },
+    "10": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h129/model.js:104-122 (blockedPose לפי התנוחה המלאה, קירות ואבנים)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/29-end.jpg (דמויות שקופות למחצה סביב הספסל; כנראה שער הדמויות, לא מוכח)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h129/model.js:108-109 (תאוצה ACC 6 ומהירות מרבית 3: האבן מפגרת אחרי היד); התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:exploit.anyGain=false | code:src/game/h129/model.js:132-158 (המבחן גאומטרי: כל דיין רואה את כולם, אף אבן לא עוברת את קו הקודש)" },
+        { "test_he": "טעות מכנית נראית (מכה מהירה סודקת)", "result": "pass", "evidence": "code:src/game/h129/model.js:117-118, src/game/h129/gazit.js:372-375" }
+      ] },
+    "12": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg, still:pc/03-wheel-out.jpg (הלשכה בתוך העזרה, העיר מאחור)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h129/world.js:234 (הספסל נבנה מהשמירה), src/game/h129/gazit.js:344-349; still:pc/29-end.jpg; טעינה אחרי סיום לא צולמה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h129/gazit.js:95,358,337-341 (צוות הדוחפים יורד, teardown מסיר את אביזרי המשחקון) | still:pc/29-end.jpg (רק הספסל והדיינים)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h129/gazit.js:344-349 (שמירת האבנים רק ב-finish) | measure:edge.cases.reload-mid-play restartedClean=true (חוזר לשורה הישרה)" },
+        { "test_he": "אין תגמול כפול; תווית לא טוענת מה שלא נמדד", "result": "fail", "evidence": "still:pc/30-after-end.jpg ('0 נקודות' אחרי משחק מושלם) מול still:pc/29-end.jpg (מונה 200) | code:src/game/h109/director.js:1084" },
+        { "test_he": "בלי הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/21-burst-end-1.jpg..pc/28-burst-end-8.jpg" }
+      ] },
+    "16": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא מוסיפות", "result": "pass", "evidence": "measure:edge.cases.rapid-taps delta score 0, hits 0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases.release-mid-drag/cancel-mid-drag pointersStillDown=0, nextTapTaken=true | code:src/game/h129/gazit.js:411" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases.reload-mid-play doubled=false, scoreKept=true" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:edge.reentry חסר" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "סיכום אחרי משחק מושלם מראה '0 נקודות', והמשחקון עצמו לא נותן נקודות", "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/30-after-end.jpg" }, { "type": "still", "ref": "pc/29-end.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:1084 (pts = tot - SUM.pts0 מתוך SCo)" },
+        { "type": "code", "ref": "src/game/index.js:469-470 (הבונוס הולך ל-SCR)" },
+        { "type": "code", "ref": "src/game/h109/director.js:850-853 (X.quick לא מוסיף נקודות); src/game/h129/gazit.js:359 (pts של המשחקון לא נכנסים לניקוד)" } ],
+      "child_impact_he": "הילד סידר את הספסל בלי טעות, קיבל 'מושלם!' ושלושה כוכבים, ואז רואה 0 נקודות. זה מרגיש כמו באג ומבטל את התגמול.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:1081-1085",
+      "fix_he": "הסיכום יקרא את אותו מונה שה-HUD מציג (כולל בונוס הכוכבים), והמשחקון יזכה בנקודות לפי gazitPts דרך X.hit.",
+      "retest_he": "משחק מושלם ב-#only=gazit: המספר בסיכום שווה לעלייה במונה למעלה.", "needs_live": false },
+    { "title_he": "זום החוצה בגלגלת מסובב את המצלמה הרחק מהלשכה: הספסל יוצא מהפריים", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.probes.wheel-out turnDeg=48.7, target x -81→-140.85" } ],
+      "child_impact_he": "גלגול קטן החוצה מראה קיר של הלשכה מבחוץ ואת העיר. הילד לא רואה את מה שהוא בונה ולא מבין איפה הוא.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/look.js:9; src/game/h109/director.js:390",
+      "fix_he": "בזום החוצה בתוך משחקון לשמור את מוקד המשחקון (act.at) במרכז, ולהתרחק לאורך אותו כיוון מבט מעל הקירות.",
+      "retest_he": "3 ו-6 נקישות גלגלת החוצה: הספסל בפריים בכל שלב.", "needs_live": false },
+    { "title_he": "אין מקלדת בכלל בתוך המשחקון", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" }, { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חצים או רווח ולא קורה כלום. אין קיצור לבדיקת הספסל או לביטול.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "מקשי בסיס בשכבת הבמאי: חצים או WASD להזזת המבט, רווח לפעולה הראשית (כאן: הקשה על ראש הסנהדרין), Esc לחזרה למבט העבודה.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לכל קבוצה.", "needs_live": false },
+    { "title_he": "במחשב אין כפתור 'חזרה לעבודה' במבט החלקי, רק שורה 'התקרבו כדי להמשיך'", "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.probes.wheel-out backWayShown=null" } ],
+      "child_impact_he": "המשחק עוצר והילד צריך לנחש שצריך לגלגל חזרה. בטלפון יש כפתור, במחשב אין.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:554-558",
+      "fix_he": "להציג את '↩ מבט רגיל' בכל פעם שהמשחקון ממתין בגלל המצלמה.", "retest_he": "גלגלת החוצה במחשב: backWayShown לא ריק.", "needs_live": false },
+    { "title_he": "רענון באמצע מחזיר את הספסל לשורה הישרה: הסידור החלקי אובד", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/gazit.js:344-349" }, { "type": "measure", "ref": "edge.cases.reload-mid-play restartedClean=true" } ],
+      "child_impact_he": "ילד שהזיז חמש אבנים וסגר את הדף מתחיל מאפס.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור את מיקום האבנים בכל שחרור גרירה (בלי לסמן את העבודה כגמורה).", "retest_he": "הזזת 3 אבנים, רענון: האבנים במקומן.", "needs_live": false },
+    { "title_he": "דמויות שקופות למחצה ו'רוחות' אפורות סביב הדיינים", "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/29-end.jpg" }, { "type": "still", "ref": "pc/20-play-gazit1-arc.jpg" }, { "type": "guess", "ref": "כנראה דעיכת שער הדמויות (figgate) שנתפסה בצילום" } ],
+      "child_impact_he": "הדיינים בשורת ההמתנה ועל הספסל נראים כמו רוחות או כפולים.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "לבדוק שהשער לא משאיר דמויות בשקיפות חלקית כשהן במוקד, ושאין שאריות גאומטריה שקופה.", "retest_he": "צילום עם כרטיס מסך של שורת ההמתנה ושל הסיום.", "needs_live": true },
+    { "title_he": "עומס סטטי: 2 מיליון משולשים ו-304 קריאות ציור במחשב, מיליון בטלפון", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load ready triangles=2018960 calls=304; end calls=365" }, { "type": "measure", "ref": "profiles.phone.load triangles=1012780 calls=160" } ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום בגרירת האבנים. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד פרטים בעולם שמחוץ ללשכה בזמן המשחקון.", "retest_he": "FPS באנדרואיד אמיתי בזמן גרירה.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "המכניקה אמינה: האבן מפגרת אחרי היד, נעצרת בקירות ובאבנים, נסדקת במכה מהירה, וההצלחה נמדדת בגאומטריה ולא בהקשה. ניסיונות ניצול לא נתנו כלום.",
+    "worst": "אחרי משחק מושלם הסיכום מראה 0 נקודות, והגלגלת מוציאה את הלשכה מהפריים.",
+    "prototype": "אין מקלדת, ואין כפתור חזרה במחשב. הקוביות של הספסל עצמן פשוטות (לבודק ג).",
+    "needs_live": ["תחושת משקל האבן בגרירה", "FPS בטלפון עם 1 מיליון משולשים", "האם הדמויות השקופות נראות כך גם בתנועה", "כניסה חוזרת אחרי הסיום ורמות gazit2 ו-gazit3 (לא צולמו)", "האם המשחק נראה מחשבי בחלון קטן"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "סידור הספסל בקשת הוא מכניקה אמינה שאי אפשר לעקוף, והמצב יציב ברענון ובהקשות מהירות. אבל הסיכום מראה 0 נקודות אחרי משחק מושלם, הזום בגלגלת מוציא את העבודה מהפריים, ואין מקלדת. לא מאושר."
+}

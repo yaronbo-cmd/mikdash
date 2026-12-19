@@ -1,0 +1,558 @@
+{
+ "row": "s3:ot1",
+ "reviewer": "C",
+ "itemType": "skill",
+ "scores": {
+  "1": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי (איפה מזינים וכמה טיפות)",
+     "result": "pass",
+     "evidence": "code:src/game/h145/m-ot.js:89-100"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "unknown",
+     "evidence": "still:pc/07-play-blk.jpg (שלב הבנייה: קופסה אפורה ושני קווים דקים, הוראה של שני משפטים)"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h145/m-ot.js:190-201 (ניקוד 20 על חסר לא ניתן להשגה; עודף אחרי שאות נגמרה לא נענש); code:src/game/h145/act-ot.js:346 (ספוג על אות גמורה מחזיר אותה לניקוד שוב)"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-ot.js:176,192,206 (טעות בבנייה מחזירה לניסיון מיד)"
+    },
+    {
+     "test_he": "אין חזרות מיותרות ואין זמן מת",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:257,276 (כ-8.7 שניות בלי שליטה אחרי המילה); code:src/game/h145/act-ot.js:162-213 (אותה בנייה בכל ששת הביקורים)"
+    },
+    {
+     "test_he": "האם ילד ירצה שוב",
+     "result": "unknown",
+     "evidence": "guess (דורש בדיקה חיה)"
+    }
+   ]
+  },
+  "2": {
+   "score": 7,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית תוך 100ms",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=9 (thud)"
+    },
+    {
+     "test_he": "אין נעילת קלט מיותרת",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-ot.js:225,378 (נגיעה בזמן מילוי מחכה ולא הולכת לאיבוד)"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "still:pc/13-hit.jpg (+40, הברקה); code:src/game/h145/act-ot.js:239-241 (צליל, X.hit זהב)"
+    },
+    {
+     "test_he": "מושלם נבדל מטוב",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-ot.js:239-241 (40: chime וזהב; 20: good ולבן)"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "still:pc/22-burst-end-1.jpg; code:src/game/h109/director.js:1022-1023"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה",
+     "result": "pass",
+     "evidence": "still:pc/14-burst-hit-1.jpg..pc/21-burst-hit-8.jpg (האות נראית בכל הרצף)"
+    },
+    {
+     "test_he": "המילה 'מושלם!' לכל צעד מושלם (כלל 64)",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:241 (X.hit עם טקסט ריק, אין X.quick)"
+    }
+   ]
+  },
+  "3": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:75-80 (BoxGeometry), src/game/h145/world3.js:40 (צבע אחיד, flatShading, בלי טקסטורה); still:pc/12-play-tab-stuck.jpg"
+    },
+    {
+     "test_he": "החריץ בצורת V נראה כחריץ",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:138-144 (קווים דו־ממדיים על קנבס של מישור שטוח); still:phone/13-edge-release-mid-drag.jpg"
+    },
+    {
+     "test_he": "אבן, עץ, מתכת נבדלים",
+     "result": "pass",
+     "evidence": "still:pc/12-play-tab-stuck.jpg (אבן אפורה מול סורג עץ)"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:403-416 (קערה, ספוג, אבן, מכחול ויד הכוהן כעיגולים וקווים שטוחים); still:pc/13-hit.jpg"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "pass",
+     "evidence": "still:phone/08-play-tab.jpg"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ",
+     "result": "fail",
+     "evidence": "still:pc/07-play-blk.jpg..pc/21-burst-hit-8.jpg (אין דמות עובדת); code:src/game/h145/act-ot.js:414 (יד הכוהן = קו לבן)"
+    },
+    {
+     "test_he": "אנימציית עבודה לדמות",
+     "result": "unknown",
+     "evidence": "code:src/game/h145/act-ot.js:263,371 (הנכרי: Meshy, ראש מתנדנד על ציר ריק; טעון וידאו)"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)",
+     "result": "pass",
+     "evidence": "code:src/game/h145/m-ot.js:15,53,67 (חריץ צר ונקווה קטן); src/game/h145/m-ot.js:164-176 (טפטופת לשורה שמתחת); src/game/h145/ring.js:63-69"
+    },
+    {
+     "test_he": "רמות 2 ו-3 נבדלות בצילום",
+     "result": "unknown",
+     "evidence": "measure:levels[*].skipped='row time budget'"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:24,428 (אותה סובלנות 20 וקו מנחה ירוק בבנייה בכל רמה)"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "unknown",
+     "evidence": "guess (רמה ג לא צולמה; דורש בדיקה חיה)"
+    }
+   ]
+  },
+  "11": {
+   "score": 7,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-ot.js:228 (drip), :239 (chime/good), :244 (splash), :176,194 (thud, creak), :255 (perfect)"
+    },
+    {
+     "test_he": "הצליל העולה ברצף אותיות נקיות",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-ot.js:239 sfx('chime',{n}) מול src/game/audio.js:199 שקורא o.combo"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "unknown",
+     "evidence": "guess (זרם של טיפה כל 2/3 שנייה והקשות מהירות; דורש בדיקה חיה)"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "pass",
+     "evidence": "code:src/game/audio.js:34,69"
+    }
+   ]
+  },
+  "14": {
+   "score": 7,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)",
+     "result": "pass",
+     "evidence": "code:src/game/h145/ring.js:63-69 (שישה לוחות, מילה אחרת ורמה עולה)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "pass",
+     "evidence": "still:pc/24-burst-end-3.jpg; code:src/game/h145/act-ot.js:254 (הכתמים נשמרים)"
+    },
+    {
+     "test_he": "אירוע חוזר שנותן סיבה לחזור",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-ot.js:280-307 (הלילה: גשם על הכתם)"
+    },
+    {
+     "test_he": "רואים שיפור / שיא אישי",
+     "result": "unknown",
+     "evidence": "guess (אין צילום של ביקור שני)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "העמוד, הכותרת, המגרעת והלוח הם קופסאות ומישורים חשופים בצבע אחיד",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:75-80"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/world3.js:40"
+    },
+    {
+     "type": "still",
+     "ref": "pc/12-play-tab-stuck.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/23-burst-end-2.jpg"
+    }
+   ],
+   "child_impact_he": "הילד בונה 'עמוד אבן' שנראה כמו קופסת קרטון אפורה; המגרעת היא מלבן כהה מצויר. אין תחושת אבן מסותתת.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:54 (A.box), docs/bdika-klalit/shared.md §8",
+   "fix_he": "מודל אבן עם שוליים מסותתים, טקסטורת אבן ונורמלים; מגרעת אמיתית בגאומטריה; כותרת עם פרופיל.",
+   "retest_he": "צילום 12-play-tab-stuck ו-23 בבנייה חדשה: אין קופסה חלקה בצבע אחיד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "החריצים שהילד צובע הם קווים מצוירים על מישור שטוח, לא חריץ V",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:84-95,138-144"
+    },
+    {
+     "type": "still",
+     "ref": "phone/13-edge-release-mid-drag.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/13-hit.jpg"
+    }
+   ],
+   "child_impact_he": "כל המשחק הוא 'צבע שיורד בחריץ', אבל אין חריץ: רואים פס צבע על דף. הצבע לא נראה נוזל שרץ בעומק.",
+   "systemic": false,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "נורמל־מאפ או גאומטריה של חריצים על הלוח; צבע עם ברק רטוב שמתייבש; טיפה נראית שנכנסת לחריץ.",
+   "retest_he": "תקריב של אות בטלפון: רואים עומק בחריץ ואת הצבע בתוכו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכלים (קערה, ספוג, אבן שפשוף), המכחול ויד הכוהן הם עיגולים וקווים שטוחים על שכבת המסך",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:403-416"
+    },
+    {
+     "type": "still",
+     "ref": "pc/13-hit.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/11-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "הילד אוחז 'מכחול' שהוא קו חום ועיגול, וטובל ב'קערה' שהיא עיגול אדום בפינה. נראה כמו אבטיפוס, לא כמו עבודה בעולם.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js (ערכת הציור A.disc/A.seg)",
+   "fix_he": "מדף על העמוד עם קערה, ספוג ואבן תלת־ממדיים; מכחול תלת־ממדי; הכוהן עצמו מגיש את הקערה.",
+   "retest_he": "צילום הצביעה: הכלים בעולם, ליד הלוח, בגודל אמיתי.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין דמות שעובדת לאורך כל המשחקון",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-play-blk.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/11-play-tab.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/13-hit.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:414"
+    }
+   ],
+   "child_impact_he": "העמוד זז לבד והלוח נכנס לבד. אין כוהן או בנאי שדוחף, מרים או צובע.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "docs/bdika-klalit/shared.md §8",
+   "fix_he": "בנאים (Meshy) שדוחפים את העמוד ומורידים את הכותרת; כוהן שמחזיק את הקערה.",
+   "retest_he": "בכל צילום של שלב הבנייה והצביעה רואים דמות בתנוחת עבודה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הניקוד לא משקף דיוק: 'חסר טיפה = 20' לא קורה, ועודף אחרי שאות נגמרה לא נספר",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/m-ot.js:190-201"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/m-ot.js:136-137"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.scriptLog: Α40 Ι40 Τ40 Ι40 Ο40 Σ40"
+    }
+   ],
+   "child_impact_he": "אות נספרת רק כשהיא מלאה לגמרי, כך שכמעט כל אות היא 40. ילד שמוסיף עוד טיפות אחרי שהאות הבריקה לא רואה שום תוצאה. אין הבדל בין מי שספר נכון למי שלחץ עד שזה עבד.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לסיים אות גם כשהיא חסרה (המצלמה עוברת, האות נספרת 20); עודף אחרי סיום יוצר טפטופת ומוריד ניקוד.",
+   "retest_he": "בדיקת מודל: אות שחסרה טיפה אחת מקבלת 20; טיפה אחרי סיום יוצרת טפטופת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ספוג על אות גמורה ואז טיפה מחזירה את האות לניקוד שוב: +40 נוסף, רצף, ומכחול מלא",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/m-ot.js:186"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/m-ot.js:194"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:236-241"
+    }
+   ],
+   "child_impact_he": "ילד שמגלה את זה יכול לצבור נקודות בלי סוף על אותה אות. זה תגמול כפול.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "אות שכבר קיבלה ניקוד לא מקבלת אותו שוב; ספוג מוריד ניקוד ולא פותח ניקוד חדש.",
+   "retest_he": "ניסיון ניצול: ספוג וטיפה על אות גמורה 5 פעמים, הניקוד לא עולה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "החידה נפתרת בספירה: מספר הטיפות קבוע לכל אות, ומרווח של שתי טיפות ברמה א",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/m-ot.js:15,21-35"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.events: 6 hits grade=perfect בניסיון הראשון"
+    }
+   ],
+   "child_impact_he": "אחרי שתי אותיות הילד יודע: קו ארוך 3, קצר 2. מכאן זו הקשה סופרת. הרובוט קיבל 40 בכל אות בניסיון הראשון.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להכניס החלטה אמיתית: מכחול שנגמר באמצע, אותיות שהזנה ממקום אחד חוסכת טיפות, או חריץ שבו המיקום משנה.",
+   "retest_he": "בדיקה חיה: ילד בן 10 ברמה א ו-ב, האם יש אות שלא יצאה מושלמת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין 'מושלם!' לכל אות מושלמת (כלל 64)",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:241"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:888"
+    },
+    {
+     "type": "still",
+     "ref": "pc/13-hit.jpg"
+    }
+   ],
+   "child_impact_he": "אות מושלמת מקבלת +40 והברקה, אבל לא את המילה והזהב שהילד מכיר משאר המשחקונים.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h139/act3d.js:79 (A.drain קורא X.quick; act-ot עוקף אותו)",
+   "fix_he": "לקרוא X.quick על האות כשהניקוד 40.",
+   "retest_he": "צילום רצף של אות מושלמת: המילה 'מושלם!' מעל האות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "זמן מת בסוף כל לוח, ובנייה זהה בכל ששת הביקורים",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:257,276"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:103"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:162-213"
+    }
+   ],
+   "child_impact_he": "אחרי המילה הילד מחכה כ-9 שניות (2.6 + 5.2 + 0.9) בלי לעשות כלום. ובכל ביקור אותה בנייה: שמאל מיישר, ימין דוחף, שלוש פעמים, עם אותו קו ירוק.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לאפשר דילוג על הנכרי אחרי הפעם הראשונה; לגוון את הבנייה לפי רמה (סובלנות קטנה יותר, בלי קו ירוק).",
+   "retest_he": "מדידת משך מהמילה ועד הסיכום; השוואת שלב הבנייה בין N1 ל-S2.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בסוף המשחקון לוח המילה של המשחקון מופיע כמדבקה לבנה עקומה על הכתובת שבעולם",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/23-burst-end-2.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:91,266"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/world3.js:138-142"
+    }
+   ],
+   "child_impact_he": "הילד רואה את העמוד הגמור, ובאמצע הכתובת פס לבן עם האותיות שלו, חצי מוסתר. נראה כמו באג ולא כמו 'המילה שלי אדומה בכתובת'.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להסתיר את המישור של המשחקון ברגע הסיום ולהציג רק את הלוח של העולם עם המילה האדומה בחריצים.",
+   "retest_he": "צילום 23 בבנייה חדשה: אין מלבן לבן על הכתובת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הרמות לא נבדלות בשלב הבנייה, ורמות ב ו-ג לא צולמו",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:24,166,182,199"
+    },
+    {
+     "type": "measure",
+     "ref": "levels[*].skipped='row time budget'"
+    }
+   ],
+   "child_impact_he": "בכל רמה אותה בנייה בדיוק. ההבדל של רמה ב (חריץ צר) ורמה ג (שתי שורות) קיים בקוד, אבל לא הוכח שרואים אותו.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "סובלנות ועזרה שיורדות ברמה; לצלם את #ot2, #otS2 ו-#otE2.",
+   "retest_he": "צילום של רמה ב ו-ג: חריץ צר ושתי שורות נראים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הצליל של רצף אותיות נקיות לא עולה",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:239"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/audio.js:199"
+    }
+   ],
+   "child_impact_he": "האפיון מבטיח שכל אות נקייה עולה מדרגה; בפועל אותו צליל.",
+   "systemic": false,
+   "layer": "sound",
+   "shared_code": null,
+   "fix_he": "להעביר combo במקום n.",
+   "retest_he": "האזנה לשש אותיות נקיות ברצף.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הנכרי 'קורא' בתנועת ראש על ציר ריק, כנראה בלי אנימציה אמיתית",
+   "dim": 3,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-ot.js:262-263,370-371"
+    }
+   ],
+   "child_impact_he": "הנכרי אולי רק גולש אל העמוד וחוזר. זה רגע התגמול של הלוח.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/dmuyot/index.js:425 (swapDmut)",
+   "fix_he": "להפעיל קליפ הליכה ועצירה של הדמות.",
+   "retest_he": "וידאו של חמש שניות הנכרי.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון של צבע שיורד בחריץ ומתפצל בצומת הוא מכניקה מקורית ומתאימה, והמודל בקוד עקבי (טיפות שלמות, נקווה משותף, טפטופת לשורה שמתחת).",
+  "worst": "הכול נראה כמו אבטיפוס: קופסאות אבן בצבע אחיד, חריצים מצוירים על מישור, וכלים שהם עיגולים בפינה. ובחידה עצמה, אחרי שתי אותיות זו ספירה.",
+  "prototype": "העמוד והכותרת (BoxGeometry), המגרעת (מישור כהה), הלוח (קנבס שטוח), המדף והכלים והמכחול (ציור דו־ממדי), יד הכוהן (קו לבן), והמדבקה הלבנה בסוף.",
+  "needs_live": [
+   "האם ילד ירצה לצבוע לוח שני",
+   "האם הזרם והסגירה בנגיעה מובנים",
+   "הצטברות צלילי טיפה בזרם ובהקשות מהירות",
+   "אנימציית הנכרי",
+   "קושי רמה ב ו-ג",
+   "קצב החזיתות (60 dp בשנייה) והאם הוא מרגיש נוזל"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "צורות האותיות (Α עם קו ישר, Σ בארבעה קווים) לא נבדקו מול CIIP; הקוד אומר שהשער עדיין פתוח",
+   "rule_or_source": "docs/specs/shlav-03-he.md §3.2 'שער לפני קוד האותיות'; src/game/h145/act-ot.js:8 'the CIIP gate stays open for the shapes'",
+   "verified": false
+  },
+  {
+   "claim_he": "נוסח הכתובת המלא על הלוח שבעולם צריך אימות אות באות מול CIIP",
+   "rule_or_source": "docs/specs/klalim-he.md כלל 37; src/game/h145/tablet3.js (INSCRIPTION)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "המכניקה (צבע שיורד בחריץ ומתפצל) מקורית והמודל בקוד עקבי, אבל החידה נפתרת בספירה, הניקוד כמעט תמיד 40, ויש ניצול של ספוג שנותן ניקוד כפול. המראה הוא אבטיפוס: קופסאות בצבע אחיד, חריצים מצוירים על מישור, כלים דו־ממדיים ואין דמות עובדת. לא מאושר."
+}

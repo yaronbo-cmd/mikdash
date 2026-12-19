@@ -1,0 +1,121 @@
+{
+  "row": "s8:stage=8", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h131/pourlv.js:1 (סימולציית זרימה: איפה, כמה, לאן; כיס אוויר נשאר) ; code:src/game/h131/pit-model.js:132 (צד לא נכון באבן אלכסונית = פגימה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (כרטיס טקסט ארוך מכסה את הבור) ; still:pc/08-stage-45s.jpg (אין שורת הוראה, רק יד)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h131/model.js:84 (רק 40/20/10: בלי טעות, עם החלקה, עם נזק) ; code:src/game/h131/frame-model.js:330 (הסיום תמיד 40)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: הרובוט לא שיחק אף צעד (measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "אין הצלחה בהמתנה ואין זמן מת", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg, pc/09-stage-70s.jpg, pc/10-stage-90s.jpg (בלי קלט שום דבר לא מתקדם: 0 מתוך 10)" },
+        { "test_he": "אין חזרות מיותרות", "result": "unknown", "evidence": "guess: 10 עבודות ב-8-9 דקות לפי האיפיון; לא נצפה" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs=[] (אין קלט, אין מדידה)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "unknown", "evidence": "guess" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h131/pit.js:359 (מילה 'שלמה!' + הבזק + רעד + רטט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:330 (finResult תמיד perfect:true) ; code:src/game/h131/pit-model.js:132 (ברמה 1 של הבור אין דרך לטעות)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h131/pour.js:495 ; shared director endAct" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:v2.burst קיים אך אין רגע הצלחה בצילומים" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h131/pit3d.js:44 (IcosahedronGeometry(1,1) מעוות, flatShading) ; still:pc/08-stage-45s.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg (סולם ומנוף עץ חומים מול אבן לבנה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h131/world.js:102 (קירות הבור גליל חלק בשני צבעים) ; code:src/game/h131/world.js:106 (ערימת העפר = סלעים גסים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-stage-45s.jpg (אבן, יד, אנשים נראים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg (שני חופרים עם את עץ והכוהן עם המנוף) ; code:src/game/h131/pit.js:1 (createGang)" }
+      ] },
+    "8": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h131/pit-model.js:31 (רמה 2: צד עמוק; רמה 3: סדר) ; code:src/game/h131/pourlv.js:22 (מעברים צרים; קורה וקנים)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "guess: הצילומים נגמרים ברמה 1 של הבור" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h131/pit.js:490 (יד־רמז רק ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: דורש משחק חי של היציקה" }
+      ] },
+    "11": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h131/pit.js (V.scrape בגריפה) ; code:src/game/h129/sound129.js:13" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h131/pit.js:359 (X.quick: צליל עולה) ; code:src/game/h131/pour.js:495" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h131/pit.js (V.crack, V.knock, V.groan)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h131/finale.js:1 (מים יורדים בנקבים)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:36 (לולאת הגריפה נוצרת פעם אחת ומשנים לה עוצמה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:15 ; code:src/game/audio.js:34" },
+        { "test_he": "נשמע בפועל", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.soundNote (הקולות הישירים לא נרשמים; נרשמו רק whoosh ו-stamp)" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h109/director.js:647 (ביקור חוזר, רמה עולה, 'חותם שלמות') ; code:src/game/h131/world.js (ערימת הפסולות נשארת לתמיד)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: אין צילום של ביקור חוזר" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "האבן שבבור היא כדור פוליגונים גס ולא אבן", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pit3d.js:44" }, { "type": "code", "ref": "src/game/h131/pit3d.js:28" }, { "type": "still", "ref": "pc/08-stage-45s.jpg" }, { "type": "still", "ref": "phone/06-stage-45s.jpg" } ],
+      "child_impact_he": "החפץ שהילד אמור לחשוף ולהרים נראה כמו גוש לבן עם פאות. אין תחושה של אבן שלמה ויקרה שיוצאת מהאדמה, והרגע הגדול של החלק נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/world.js:62 (X.props.geo.rock המשותף)",
+      "fix_he": "מודל אבן אמיתי (אבן שדה חלקה ומעוגלת, עם טקסטורה ולחות), במקום איקוסהדרון מעוות עם flatShading.",
+      "retest_he": "צילום pit1 בגודל העבודה: האבן נראית כאבן, בלי פאות.", "needs_live": false },
+    { "title_he": "ערימת העפר על שפת הבור היא שורת סלעים ענקיים שתופסת חצי מסך", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-stage-45s.jpg" }, { "type": "still", "ref": "phone/06-stage-45s.jpg" }, { "type": "code", "ref": "src/game/h131/world.js:106" } ],
+      "child_impact_he": "בקדמת המסך יש סלעים חומים גדולים מהאבן עצמה. הילד לא מבין שזה עפר שנגרף, והעבודה קטנה ודחוקה מאחוריהם.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "עפר רך (תלולית עם טקסטורת אדמה) במקום סלעים, ולא בין המצלמה לבין האבן.",
+      "retest_he": "צילום pit1: אין גוש בקדמת המסך, והאבן גדולה ממה שסביבה.", "needs_live": false },
+    { "title_he": "הבור עצמו בנוי מצורות חשופות: גליל חלק, דיסק, וגושי 'אדמה' כמו קרשים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/world.js:102" }, { "type": "code", "ref": "src/game/h131/pit3d.js:97" }, { "type": "still", "ref": "pc/08-stage-45s.jpg" } ],
+      "child_impact_he": "האדמה שצריך לגרוף נראית כמו שני טריזים בהירים ליד האבן, לא כמו עפר. קשה להבין מה מכסה את האבן ומה גורפים. שכבת 'הבתולה' היא רק פס צבע.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "קירות עם טקסטורת שכבות (כהה מעורבבת מעל, בהירה נקייה מתחת), ועפר על האבן שנראה כעפר ונעלם בגריפה.",
+      "retest_he": "צילום לפני ואחרי גריפה: רואים עפר שנעלם מהאבן.", "needs_live": false },
+    { "title_he": "'מושלם' בלי אתגר: הסיום תמיד מושלם, ורמה 1 של הבור אי אפשר להיכשל בה", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/frame-model.js:330" }, { "type": "code", "ref": "src/game/h131/finale.js:523" }, { "type": "code", "ref": "src/game/h131/pit-model.js:132" } ],
+      "child_impact_he": "הילד מקבל מסך זהב מלא על עבודה שלא הייתה בה דרך לטעות. המושלם מאבד ערך, והמושלם האמיתי ביציקה מרגיש אותו דבר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בסיום: לתת איכות (ליבון אחיד, שליפה בלי לשבור את שפת היסוד) ולתת מושלם רק לפיה. ברמה 1 של הבור: מושלם רק בגריפה יעילה או בלי לחיצה מוקדמת.",
+      "retest_he": "משחק הסיום ברישול: אין מסך מושלם.", "needs_live": false },
+    { "title_he": "הניקוד לא מודד דיוק: שלוש מדרגות בלבד, ובבור ההרמה היא לחיצה והחזקה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/model.js:84" }, { "type": "code", "ref": "src/game/h131/pit-model.js:28" } ],
+      "child_impact_he": "בבור ובמלבן אין 'קצת יותר טוב': או שטעית או שלא. אין סיבה לשחק שוב כדי להשתפר, חוץ מלהימנע מהטעות היחידה.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/score.js:32",
+      "fix_he": "ציון רציף לפי יעילות (מספר גריפות, זמן ההחזקה ביחס לשקיעה, כמה המסגרת רחוקה מרבוע לפני האלכסון), ומהודר רק בטווח צר.",
+      "retest_he": "שני משחקים, אחד מהיר ומדויק ואחד מגושם: ציון שונה.", "needs_live": false },
+    { "title_he": "פתיחת הבור: חומת טקסט מכסה את העבודה, ואחריה אין שורת הוראה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "still", "ref": "phone/05-stage-20s.jpg" }, { "type": "still", "ref": "pc/08-stage-45s.jpg" } ],
+      "child_impact_he": "ילד בן 8 רואה כרטיס של חמש שורות על 'בתולה', ואחריו רק יד על האבן בלי מילה. הוא לא יודע אם לגרוף, להקיש או לגרור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להראות את השכבות בעולם במקום כרטיס; להשאיר את השורה 'גרפו את האדמה מהאבן' עד הגריפה הראשונה.",
+      "retest_he": "צילום 3 שניות אחרי הכרטיס: שורת הוראה גלויה.", "needs_live": false },
+    { "title_he": "המילה 'נקי!' קופצת על כל צד שנחשף, גם בגריפה רגילה", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pit.js:313" } ],
+      "child_impact_he": "עד ארבע מילות שבח לאבן אחת על פעולה שאי אפשר לעשות לא נכון. השבח נשחק.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אבק וצליל רך לכל צד; מילה רק כשהאבן כולה חשופה.",
+      "retest_he": "גריפת אבן אחת: מילה אחת.", "needs_live": false },
+    { "title_he": "צורות לבנות שקופות למחצה בקצה הבור", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-stage-45s.jpg" }, { "type": "guess", "ref": "אולי דמויות שהוסתרו בחצי דרך או חפצים מהעולם שנראים דרך הערפל" } ],
+      "child_impact_he": "רוחות לבנות מאחורי החופרים נראות כמו באג.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "לבדוק מה הן ולהסתיר לגמרי או להציג שלם.",
+      "retest_he": "צילום pit1 מאותה מצלמה: אין צורות שקופות.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "היציקה היא מכניקה אמיתית: סימולציית זרימה שבה המקום, הכמות והסדר קובעים אם נשאר חלל (pourlv.js, sim.js). הדמויות בבור עובדות עם כלי עץ.",
+    "worst": "החלק הראשון שהילד פוגש נראה כמו אבטיפוס: אבן גסה, סלעים ענקיים בחזית, וחומת טקסט בלי שורת הוראה אחריה.",
+    "prototype": "האבן בבור, ערימת העפר, קירות הבור והגושים שמסמנים אדמה. הסיום שאי אפשר לטעות בו.",
+    "needs_live": [
+      "היציקה (החלק הראשי) לא צולמה בכלל: הרובוט לא עשה אף קלט ונעצר ב-pit1",
+      "האם ילד מבין בלי מילים למה התערובת נעצרת ולמה נשאר חלל",
+      "תחושת המשקל של האבן (איחור ושקיעה) ושל המסגרת",
+      "זמן תגובה ועוצמת הצלילים; הקולות הישירים לא נרשמו ביומן",
+      "רמות 2 ו-3 של כל חלק ומשך השלב כולו (8-9 דקות לפי האיפיון)",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "בדיקת הציפורן מוצגת כבדיקה באבן בבור. במקור היא שיעור פגימה שפוסל אבן במזבח, ולא תיאור של בחירת אבן במחצבה. לא ראיתי שהשורה מסומנת 'המחשה'.", "rule_or_source": "חולין יח ע\"א: \"כדי שתחגור בה צפורן\"; כלל 37: מה שאין לו מקור מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "על הנייר השלב חזק: ארבעה חלקים עם רמות שונות באמת, ויציקה עם סימולציה אמיתית. בפועל רואים רק את הבור, והוא נראה כמו אבטיפוס: אבן מפוליגונים גסים (S1), עפר כסלעים ענקיים, ופתיחה בחומת טקסט. 'מושלם' ניתן גם בעבודות שאי אפשר לטעות בהן."
+}

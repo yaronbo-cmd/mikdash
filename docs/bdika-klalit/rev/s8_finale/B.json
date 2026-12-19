@@ -1,0 +1,249 @@
+{
+  "row": "s8:finale",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה אחת שולפת את הקורה, גרירה על היסוד מלבינה, גרירה למעלה מטה את הכד", "result": "pass", "evidence": "code:src/game/h131/finale.js:343 (two = MOUSE), :390, :414-415; measure:profiles.pc.play.events (8 hits + end)" },
+        { "test_he": "שורת הוראה מותאמת לעכבר", "result": "pass", "evidence": "still:pc/02-ready.jpg ('גררו: שלפו את הקורה'); code:src/game/h131/finale.js:326" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 5.33); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=31.7, stateKept=true; still:pc/04-right-drag.jpg (אין תפריט דפדפן נראה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" },
+        { "test_he": "קליקים לא אובדים / גרירה לא מתנתקת", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..10].takenByGame='stopped' לכל הקלטים" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess (לא צולם שינוי גודל חלון במחשב)" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב (גלגלת)", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "זום החוצה וחזרה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls.cameraReturned=false (צביטה פנימה לא מחזירה, dist נשאר 632; רק הכפתור)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg, still:pc/04-right-drag.jpg" },
+        { "test_he": "המצלמה לא נתקעת, לא קופצת ולא חותכת גאומטריה", "result": "fail", "evidence": "code:src/game/h131/finale.js:155 (משך 0 כשאין אצבע), :419, :558 (חיתוך מצלמה בכל הרמת אצבע בהלבנה); still:pc/18-play-mid.jpg (קיר החצר ממלא רבע ימני, הקורה מכסה את המושכים)" },
+        { "test_he": "החפץ הפעיל גדול מספיק לזיהוי נקודת המגע", "result": "pass", "evidence": "still:pc/02-ready.jpg (היסוד והקורה מעל 30% מהרוחב)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h131/finale.js:367 + :193-196 (pullCam עוקבת אחרי הקורה בזמן שהעכבר גורר; pxAmah מחושב מחדש כל פריים)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h131/finale.js:520-521 (shot RISE 3.6 ש׳); still:pc/21-burst-end-3.jpg, still:pc/27-end-budget.jpg" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את הפעולה", "result": "pass", "evidence": "measure:exploit.anyGain=false (spam-taps, drag-outside, cancel, camera-during-action)" },
+        { "test_he": "התוצאה תלויה באיכות הביצוע (אין הצלחה מובטחת)", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:330 (finResult מחזיר perfect:true תמיד, בלי פרמטרים); measure:edge.miss.found=false" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h131/finale.js:380-381 (הקורה עפה בקשת 0.8 אמה אל הערימה בלי נושאים ונעלמת)" },
+        { "test_he": "משקל מורגש: הקורה מתעכבת לפני שהיא נכנעת", "result": "pass", "evidence": "code:src/game/h131/finale.js:352 (GIVE 0.75 ש׳ במשיכה מלאה, רעד, חריקה)" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "still:pc/18-play-mid.jpg (הקורה יוצאת 12 אמה מזרחה לכיוון הקיר; לא רואים אם היא חודרת בו)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (העזרה, הקירות, ההיכל)" },
+        { "test_he": "מה שנבנה נשאר: היסוד הלבן בעולם אחרי הסיום", "result": "pass", "evidence": "code:src/game/h131/world.js:152, :178 (Mt.y8white אחרי finale); still:pc/27-end-budget.jpg" },
+        { "test_he": "נראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "guess (אין צילום של היסוד אחרי טעינה מחדש שלאחר הסיום)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h131/finale.js:320, :381, :571 (לוחות, קורות, שוקת, כד יורדים — טוב); אבל code:src/game/h131/world.js:132 (ארבע יתדות העד נשארות תמיד) ו-still:pc/27-end-budget.jpg (חצובה ועגלה שקופות למחצה על היסוד הלבן)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, scoreKept=true" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry='see meta.edge.reentry' (השדה חסר: כניסה חוזרת אחרי הסיום לא נבדקה)" }
+      ]
+    },
+    "16": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, pointersStillDown=0" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true" },
+        { "test_he": "רענון באמצע: ממשיך מהצעד בלי כפילות", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false; code:src/game/h131/finale.js:76, :539-547" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "unknown", "evidence": "code:src/game/h131/finale.js:547 (בכניסה חוזרת אחרי rise קופצים ישר ל-rise() ול-X.end עם perfect שוב); לא נבדק בריצה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "התוצאה תמיד 'מושלם': אין שום דרך להיכשל או לעשות פחות טוב",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame-model.js:330 finResult() { ... perfect: true }" },
+        { "type": "measure", "ref": "edge.miss.found=false (אין צעד שגוי לאף מחווה)" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 'perfect screen הסיום · בלי טעות אחת מושלם!'" }
+      ],
+      "child_impact_he": "כל ילד מקבל מסך זהב, שלושה כוכבים ו-200 נקודות, גם אם גרר בלי לחשוב. 'בלי טעות אחת' נאמר על משהו שלא נמדד. בן 12 מבין מהר שאין כאן אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "למדוד משהו אמיתי: למשל ניגוב אחיד בלי לחזור על אותו מקום, הטיית כד בלי לשפוך מחוץ ליסוד, משיכה בכיוון הנכון בניסיון הראשון. לתת מהודר/כשר לפי המדידה, ומסך מושלם רק כשהושג.",
+      "retest_he": "לשחק פעם ברישול ופעם בדיוק: התוצאות והמסך צריכים להיות שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקורה עפה באוויר אל הערימה בלי נושאים ונעלמת",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/finale.js:380-381 (position.y = sin(u·π)·0.8, ואז g.visible=false)" }
+      ],
+      "child_impact_he": "קורה כבדה מתרוממת לבד, מרחפת ונעלמת. זה שובר את תחושת המשקל שנבנתה רגע קודם במשיכה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "שהמושכים יישאו את הקורה על הכתפיים עד הערימה ויניחו אותה שם (והיא תישאר בערימה), או לחתוך לצילום בלי הקורה.",
+      "retest_he": "רצף פריימים של 1.3 שניות אחרי 'יוצאת!': אין קורה באוויר בלי ידיים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בהלבנה המצלמה חותכת למקום אחר בכל הרמת אצבע",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/finale.js:155 (X.shot(..., A.fl == null ? 0 : ...)) ו-:419 (clothShot בכל up)" },
+        { "type": "code", "ref": "src/game/h131/finale.js:558 (בדיקה כל 1.2 ש׳ וחיתוך כשאין אפור קרוב)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'no grey in the picture yet (the shot moves on)' x3" }
+      ],
+      "child_impact_he": "מנגבים, מרימים את העכבר, והתמונה קופצת בבת אחת למקום אחר. קשה לבנות תמונה של היסוד ולדעת מה כבר לבן.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "מעבר רך של חצי שנייה במקום חיתוך, ולזוז רק כשאין אפור בתמונה, לא בכל הרמה. או צילום רחב אחד שמראה את כל היסוד.",
+      "retest_he": "רצף פריימים אחרי הרמת עכבר בהלבנה: אין קפיצה של יותר מ-X מעלות בפריים אחד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צילום המשיכה רודף אחרי הקורה אל הקיר: הקיר ממלא רבע מסך והקורה מכסה את המושכים",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/18-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h131/finale.js:193-196 (pullCam עוקב עד OUT 12 אמה)" }
+      ],
+      "child_impact_he": "ברגע השיא (הקורה יוצאת) רואים קיר אבן קרוב, קורה ענקית בחזית, ושלושה אנשים שחצי גופם מוסתר.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לעצור את המעקב אחרי 2-3 אמות ולהשאיר צילום צד שבו המושכים לפני הקורה, או לכוון את הקורה החוצה מכיוון אחר.",
+      "retest_he": "צילום 'play-mid': אין קיר ביותר מ-15% מהמסך ואף דמות לא מוסתרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה זזה בזמן שגוררים את הקורה (מתחת לעכבר)",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/finale.js:367 (pullCam בכל פריים כש-s>0.05, גם כשהאצבע למטה); :335 pxAmah מחושב מחדש מהמצלמה הזזה" }
+      ],
+      "child_impact_he": "הכיוון 'לאורך הקורה' על המסך משתנה בזמן הגרירה, כך שהמשיכה מרגישה מחליקה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לנעול את המצלמה בזמן שהאצבע למטה, ולעקוב רק אחרי שהקורה נכנעה.",
+      "retest_he": "יומן מצלמה בזמן גרירה: מיקום המצלמה קבוע עד 'יוצאת!'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון צביטה פנימה לא מחזירה מהמבט החיצוני, רק כפתור",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.cameraReturned=false (pinch-back: dist 632 נשאר)" },
+        { "type": "measure", "ref": "profiles.phone.controls.backToWork.box=[321,304,158,42]" }
+      ],
+      "child_impact_he": "ילד שצבט החוצה מנסה לצבוט חזרה וכלום לא קורה; צריך למצוא את הכפתור.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:354 (ovEnter) / :413 onPtr",
+      "fix_he": "צביטה פנימה במבט העל מחזירה לעבודה, כמו הגלגלת במחשב.",
+      "retest_he": "בדיקת pinch-back: cameraReturned=true.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המקלדת לא עושה כלום בזמן המשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חצים, רווח או Esc ולא מקבל תגובה; זה מרגיש כמו אפליקציה מוגדלת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390 (רק wheel), :413 onPtr",
+      "fix_he": "לפחות: חצים/WASD מסובבים את המבט, Esc מחזיר מבט רגיל, רווח עושה את הפעולה הנוכחית (הטיית הכד).",
+      "retest_he": "בדיקת המקשים: reacted=true לחצים ול-Esc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתמונת הסיום חצובה ועגלה שקופות למחצה עומדות על היסוד הלבן",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/27-end-budget.jpg (פינה ימנית תחתונה: חצובה, גלגל וקופסה רפאים חוצים את שפת היסוד)" },
+        { "type": "still", "ref": "pc/20-burst-end-2.jpg (חצובה רפאים מאחורי היסוד)" },
+        { "type": "guess", "ref": "כנראה דהיית חוסמים של העולם/שער הדמויות, לא קוד המשחקון" }
+      ],
+      "child_impact_he": "בתמונת התגמול, כשהיסוד גמור, רואים מכונות שקופות כמו רוחות בתוך העבודה. זה נראה כמו באג ומקלקל את רגע הסיפוק, ונוגד את כלל 69 (הכלים יורדים).",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "בסוף משימה להוציא את המכונות של הצוותים מתוך שטח המזבח (או להזיז את המסלול שלהן), ולא להשאיר אותן במצב דהוי.",
+      "retest_he": "צילום הסיום: אין חפץ שקוף-למחצה ואין כלי בתוך שטח היסוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יתדות העד נשארות בארבע הפינות אחרי שהעבודה נגמרה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/world.js:132 (היתדות נבנות תמיד, אין תנאי finale)" },
+        { "type": "still", "ref": "pc/27-end-budget.jpg (יתדות בפינות)" }
+      ],
+      "child_impact_he": "סימוני אתר נשארים ליד מזבח גמור; ילד לא ירגיש שהאתר 'פונה'.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בסיום להוריד את היתדות (או להראות איש צוות שעוקר אותן בסרט הסיום).",
+      "retest_he": "צילום אחרי הסיום ואחרי טעינה: אין יתדות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האפור לניגוב ממוקם בשוליים העליונים, צמוד לסרגל העליון",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[5..8].y=128..136 (כל לחיצות הניגוב של הבוט בפס העליון)" },
+        { "type": "code", "ref": "src/game/h131/finale.js:171 (שורה מותרת מ-y>120)" }
+      ],
+      "child_impact_he": "צריך לנגב ממש מתחת ל'המטרה' ולסרגל, במקום במרכז המסך.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "clothEye יכוון את האפור למרכז התמונה, והשוליים יהיו לפחות 20% מהגובה.",
+      "retest_he": "יומן קלט בהלבנה: לחיצות הניגוב בין 25% ל-75% מגובה המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 641 קריאות ציור ו-2 מיליון משולשים במחשב, מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].calls=641, triangles=2000340" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].calls=339, triangles=1005592 (תקציב 300 / 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון ישן ייתכן גמגום; לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה: LOD לקירות ולדמויות, איחוד גאומטריות של העולם.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני במשחקון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עבודה כבדה בלולאת הפריים: elementFromPoint לכל תא וסריקת כל העולם כל חצי שנייה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/finale.js:165-172 (document.elementFromPoint לכל תא יסוד, נקרא מ-:558 כל 1.2 ש׳)" },
+        { "type": "code", "ref": "src/game/h131/finale.js:556 + :202 (traverse של כל props כל 0.5 ש׳ עם new Vector3 לכל רשת)" },
+        { "type": "code", "ref": "src/game/h131/finale.js:490 (new Vector3 x2 בכל פריים של שפיכה)" }
+      ],
+      "child_impact_he": "עלול לגרום לקפיצות קטנות בקצב בטלפון בזמן ההלבנה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לחשב את התאים הנראים פעם אחת לכל צילום; להחביא את הקורות פעם אחת; למחזר וקטורים.",
+      "retest_he": "פרופיל ביצועים בהלבנה במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השליטה במחשב בסיסית עובדת: הגלגלת יוצאת וחוזרת בדיוק לאותה נקודה, כפתור ימני מסתכל סביב, והמשחקון שורד הקשות מהירות, ביטול גרירה ורענון בלי כפילות.",
+    "worst": "אין אתגר אמיתי: כל משחק נגמר ב'מושלם' קבוע בקוד, והמצלמה בהלבנה קופצת בכל הרמת עכבר.",
+    "prototype": "הקורה שעפה לבד ונעלמת, מכונות רפאים שקופות על היסוד בתמונת הסיום, והיתדות שנשארות.",
+    "needs_live": [
+      "תחושת המשקל של הקורה במשיכה (0.75 ש׳ השהיה)",
+      "האם החיתוכים בהלבנה מבלבלים ילד",
+      "הקורה העפה אל הערימה ברצף אמיתי",
+      "FPS בטלפון עם 2M/1M משולשים",
+      "כניסה חוזרת אחרי הסיום: האם נותנת שוב 200 ונקודות",
+      "שינוי גודל חלון במחשב",
+      "תפריט הקשר של הדפדפן בכפתור ימני"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שורת ההוראה מציגה 'מלבינים במפה, ולא בכף ברזל (מידות ג, ד)' כמקור, אבל הקוד עצמו מסמן שההלבנה בזמן הבנייה היא המחשה; המשנה מדברת על הלבנה פעמיים בשנה ולא על סיום הבנייה.",
+      "rule_or_source": "src/game/h131/finale.js:10-11 'whitening during the building המחשה'; כלל 37: 'מה שאין לו מקור מסומן המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון במקומו בעולם, יציב, והגלגלת והכפתור הימני עובדים במחשב. אבל התוצאה 'מושלם' קבועה בקוד ואין דרך להיכשל, והמצלמה קופצת בהלבנה ונתקעת מול קיר במשיכה. בתמונת הסיום נשארים יתדות ומכונות שקופות על היסוד, בניגוד לכלל 69."
+}

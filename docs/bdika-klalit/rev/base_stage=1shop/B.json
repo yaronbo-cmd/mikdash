@@ -1,0 +1,192 @@
+{
+  "row": "base:stage=1shop",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה על מחיר פותחת חלון אישור עם תצוגה על הכהן", "result": "pass", "evidence": "still:pc/09-play-mid.jpg | measure:profiles.pc.eventLog.inputs[0].firstFeedback=tap+tool" },
+        { "test_he": "גלגלת: במסך DOM היא אמורה לגלול את הרשימה. כשהמשחקון רץ מאחורי השוק, הבמאי בולע את הגלגלת (preventDefault) ומזיז מצלמה נסתרת", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:338 (חוסם רק בזמן act או הליכה); אין contextmenu ב-src/game/base141" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר חלון/מסך)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false; אין keydown ב-src/game/base141" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורות ברוחב 940px, כפתור מחיר 61x36 בקצה הרחוק מהשם, רבע מסך ריק למטה)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors='phone640 skipped: row time budget'" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך DOM בלי מצלמת עולם. יש רק במת תצוגה של הכהן שמסתובבת בגרירה (look3d.js:164), בלי זום. המצלמה של העולם שמאחור לא שייכת למסך הזה, אבל היא זזה מאחוריו (ראו ממצא 1).",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה", "result": "na", "evidence": "code:src/game/base141/look3d.js:164-167 (גרירה לסיבוב בלבד)" }
+      ]
+    },
+    "10": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות, ריחוף, משקל", "result": "na", "evidence": "guess: מסך קנייה, אין פיזיקה" },
+        { "test_he": "אי אפשר לקבל פריט בלי לשלם: קנייה אטומית עם מזהה פעולה, לא יורד מתחת לאפס", "result": "pass", "evidence": "code:src/game/base141/model.js:59-67" },
+        { "test_he": "אי אפשר ללבוש צבע או גימור שלא נקנה", "result": "pass", "evidence": "code:src/game/base141/model.js:152,159" },
+        { "test_he": "תצוגה (מדידה) לא נשארת אם מבטלים", "result": "pass", "evidence": "code:src/game/base141/ui.js:298,352 (no: reset)" },
+        { "test_he": "כפתור קנה פעיל גם כשחסר כסף", "result": "fail", "evidence": "still:pc/10-end-budget.jpg (חסרים 15 דינרים + קנה צהוב)" }
+      ]
+    },
+    "12": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "na", "evidence": "guess: מסך בסיס (תפריט), לא מקום בעולם" },
+        { "test_he": "מה שנקנה נשמר ונראה על הכהן בעולם ואחרי טעינה", "result": "pass", "evidence": "code:src/game/base141/ui.js:352 (H.persist, applyWorld) | code:src/game/base141/index.js:100-101 (applyToHero בטעינה)" },
+        { "test_he": "כלל 69: כלים ופיגומים יורדים בסוף", "result": "na", "evidence": "guess: אין בנייה במסך הזה" },
+        { "test_he": "יציאה באמצע לא מוחקת (קנייה רק בלחיצת קנה)", "result": "pass", "evidence": "code:src/game/base141/ui.js:293-299" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/base141/model.js:61,155" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר; העולם לא ממשיך לרוץ מאחור", "result": "fail", "evidence": "measure:profiles.pc.controls.stateAfter='act|bkia1|bkia1' בזמן שהשוק פתוח (still:pc/05-left-drag-right-side.jpg)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/base141/ui.js:293-299,352 (כל לחיצה פותחת חלון אישור נוסף, בלי שמירה מכפילות)" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "המשחק שמאחור לא משתנה בזמן שהשוק פתוח", "result": "fail", "evidence": "measure:profiles.pc.controls.stateLost=true, stateBefore='film', stateAfter='act|bkia1' | code:src/game/base141/ui.js:171 (fire('home') בלי מאזין)" },
+        { "test_he": "עומס סטטי", "result": "unknown", "evidence": "measure:profiles.pc.load[0] calls=193 triangles=2020408; profiles.phone.load[0] calls=106 triangles=1016220 (העולם מצויר מאחורי מסך אטום)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "העולם והמשחקון ממשיכים לרוץ מאחורי השוק, ומשחקון מתחיל בלי שהילד רואה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.stateBefore='film|null|null' → stateAfter='act|bkia1|bkia1', stateLost=true, cameraReturned=false" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg (השוק עדיין פתוח)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:171 fire('home',true) — אין אף מאזין BASE.on('home') בקוד (grep)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (גלגלת ב-capture עם preventDefault כשיש act)" }
+      ],
+      "child_impact_he": "הילד עומד בשוק, ומאחוריו הסרט נגמר והמשחקון 'בקיעה' כבר התחיל. גלגלת העכבר על השוק לא גוללת את הרשימה אלא מזיזה מצלמה שהוא לא רואה. כשהוא חוזר, המצלמה כבר לא במקום.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/base141/ui.js:171",
+      "fix_he": "כשמסך הבסיס פתוח: לעצור את הבמאי (מצב pause), לא לפתוח act, ולהתעלם מגלגלת ומצביע שמגיעים מתוך .b41. מאזין BASE.on('home') בבמאי.",
+      "retest_he": "לפתוח #stage=1#shop, לחכות 40 שניות, לגלגל על הרשימה: המצב נשאר film/walk, הרשימה נגללת, המצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "Esc ומקלדת לא עושים כלום בשוק",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false, modal=null" },
+        { "type": "code", "ref": "src/game/base141 — אין keydown בכל התיקייה" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לסגור את חלון הקנייה או לחזור, ושום דבר לא קורה. צריך לחפש עם העכבר את החץ בפינה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "Esc סוגר חלון אישור, ואם אין חלון חוזר מסך אחורה. Enter = קנה בחלון האישור.",
+      "retest_he": "לפתוח חלון אישור, Esc: נסגר. Esc שוב: חוזרים לבית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ימני פותח תפריט דפדפן בשוק (לפני שמשחקון רץ)",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338 (preventDefault רק ב-act או הליכה)" },
+        { "type": "code", "ref": "src/game/base141 — אין contextmenu" }
+      ],
+      "child_impact_he": "קליק ימני על הכהן או על הרשימה פותח תפריט 'שמור תמונה / בדוק רכיב'. שובר את התחושה של משחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:38",
+      "fix_he": "לחסום contextmenu על שכבת .b41 כולה.",
+      "retest_he": "קליק ימני בכל מקום בשוק: אין תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב השוק נראה כמו אפליקציה מוגדלת",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.open.buttons: var 61x36" }
+      ],
+      "child_impact_he": "שורות ארוכות על 940 פיקסלים: שם הצבע בימין והמחיר בקצה השמאלי, רחוק. רבע מהמסך ריק למטה. נראה כמו רשימת הגדרות ולא חנות במשחק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:94-122",
+      "fix_he": "במסך רחב: כרטיסים בגריד (כמו 'אפשר לקנות עכשיו') במקום שורות, מחיר צמוד לשם, ריחוף עכבר שמלביש את הכהן.",
+      "retest_he": "צילום 1600x900: כל פריט כרטיס עם מחיר צמוד, בלי שטח ריק גדול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'קנה' צהוב ופעיל גם כשחסר כסף",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg ('חסרים 15 דינרים' ולידו 'קנה')" },
+        { "type": "code", "ref": "src/game/base141/ui.js:294-296" }
+      ],
+      "child_impact_he": "הילד לוחץ 'קנה', מקבל חלון שני 'עוד קצת'. שתי לחיצות מיותרות כדי לגלות מה כבר נכתב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:293",
+      "fix_he": "כשחסר: במקום 'קנה' כפתור כבוי 'חסרים 15' עם הסבר איך מרוויחים דינר.",
+      "retest_he": "עם 0 דינרים: אין כפתור קנה פעיל בחלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה כפולה על מחיר פותחת שני חלונות אישור",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:352 (map.var פותח confirm בכל לחיצה)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:297 (אין בדיקה לחלון פתוח)" },
+        { "type": "code", "ref": "src/game/base141/model.js:155 (בפעם השנייה have:true → noMoney 'אי אפשר כרגע')" }
+      ],
+      "child_impact_he": "דאבל־קליק: אחרי 'קנה' מופיע עוד חלון, ואם לוחצים שוב 'קנה' מקבלים 'עוד קצת · אי אפשר כרגע' אחרי קנייה שהצליחה. מבלבל, אבל הכסף לא יורד פעמיים.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:293",
+      "fix_he": "confirm לא נפתח אם כבר יש .b41-dlg; noMoney לא מוצג כש-r.have.",
+      "retest_he": "דאבל־קליק על מחיר: חלון אחד. קנייה ואחריה אין הודעת שגיאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושה ציורי WebGL רצים יחד מאחורי מסך אטום",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=193, triangles=2020408 (העולם, השוק פתוח)" },
+        { "type": "measure", "ref": "profiles.phone.load[0]: calls=106, triangles=1016220, pixelRatio=1.5" },
+        { "type": "code", "ref": "src/game/base141/ui.js:156 (במת הבית) + ui.js:315 (במת השוק) + look3d.js:126,156 (הבית ממשיך לצייר מתחת למסך השוק)" }
+      ],
+      "child_impact_he": "בטלפון חלש: העולם (מיליון משולשים) והבמה של הבית מצוירים מתחת לשוק בלי שרואים אותם. עלול לחמם ולהאט. דורש מכשיר אמיתי.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/base141/look3d.js:156",
+      "fix_he": "כשמסך בסיס אטום פתוח: לעצור את ציור העולם ואת במת הבית; להשאיר רק את במת השוק.",
+      "retest_he": "renderer.info כשהשוק פתוח: העולם לא מצויר; FPS בטלפון אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "לוגיקת הקנייה בטוחה: קנייה אטומית עם מזהה פעולה, לא יורד מתחת לאפס, אישור לפני כל קנייה, ושמירה מיד (model.js:59-67, ui.js:352).",
+    "worst": "העולם לא נעצר מאחורי השוק: המשחקון מתחיל בלי שהילד רואה, והגלגלת נבלעת על ידי הבמאי.",
+    "prototype": "במחשב: שורות רחבות עם כפתור מחיר קטן בקצה, בלי Esc ובלי חסימת קליק ימני. נראה כמו מסך אפליקציה.",
+    "needs_live": [
+      "FPS וחום בטלפון כשהשוק פתוח והעולם מצויר מאחור",
+      "גלילת הרשימה בגלגלת בחלון 1366x768 כשהמשחקון רץ מאחור",
+      "רענון באמצע אישור קנייה וכניסה חוזרת (לא נבדק: edge cases skipped)",
+      "האם הצבע החדש באמת נראה על הכהן בתצוגה ובעולם"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך DOM עם לוגיקת קנייה נקייה ובטוחה, בלי שגיאות קונסול. אבל העולם והבמאי ממשיכים לרוץ מאחוריו (משחקון מתחיל, הגלגלת נבלעת), ובמחשב אין Esc, אין חסימת קליק ימני, והמסך נראה כמו אפליקציה מוגדלת."
+}

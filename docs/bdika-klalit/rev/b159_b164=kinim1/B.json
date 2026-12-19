@@ -1,0 +1,237 @@
+{
+  "row": "b159:b164=kinim1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (הקשה וגרירה של ציפור)", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:140 (פינה = חצי מסך, גובה = מיקום אנכי על לוח דו־ממדי; הקשה בלי גרירה נספרת כהטלה) | code:src/game/h159/act-cards3.js:129 (גם כפתור ימני תופס ציפור)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בתחנה, במצב הליכה: distRatio=1) | code:src/game/h109/director.js:390 (בתוך המשחקון הגלגלת כן מושכת אחורה, סטטי, לא נבדק ברובוט)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false | code:src/game/h109/director.js:458 (hudEl חוסם את .h109-ui) | code:src/game/h139/act3d.js:158 (התפריט נחסם, אבל אין מבט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false | code:src/game/h139/act3d.js:153-166 (אין מאזין מקשים במשחקון; ב-director רק Esc בתוך מבט על, director.js:399)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שני אימוג׳י 40px על משטח ריק ענק) | measure:profiles.pc.hud.smallText (תוויות 10.5px בפס העליון)" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors 'phone640 skipped: row time budget' | code:src/game/h139/act3d.js:105 (fit לפי innerWidth)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה בתוך המשחקון, וחזרה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 (גלגלת: עובד סטטית) | code:src/game/h139/act3d.js:154-155 + director.js:348,417 (צביטה חסומה על שכבת הקנבס של המשחקון) | measure:profiles.pc.controls.probes נעשו במצב walk ולא בתוך המשחקון" },
+        { "test_he": "אחרי זום או סיבוב: המטרה בפריים, המצלמה לא תקועה", "result": "fail", "evidence": "code:src/main.js:89 (OrbitControls על #c) + code:src/game/h139/act3d.js:155 (קנבס המשחקון מכסה את כל המסך ונשאר במבט על) => במבט על אי אפשר לסובב או לזום בעכבר; יוצאים רק בכפתור או Esc (סטטי)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:169 (ציפור = טקסט 40px, 2.5% מרוחב 1600) | still:pc/07-play-early.jpg | still:pc/16-end-budget.jpg (הציפורים דחוקות למעלה, על הטקסט הקופץ)" },
+        { "test_he": "הכוהן לא מסתיר ולא קיר מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg (אין הסתרה; אבל גם אין כוהן בפריים)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:125 (שוט קבוע K3.cam.birds) | measure:profiles.pc.stills play cam pos קבוע [-38,30,36]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false timedOut=true (הסוף לא צולם)" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:140,146,152,157 (הקיר הוא מלבן שקוף מצויר; פינה=חצי מסך; אש/כהנים=חצי עליון/תחתון) | code:src/game/world/grid.js:2348 (swLow/seHigh בספר הכתובות לא בשימוש בשום קובץ)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:126 (כוהן ב-(-36,16,16), מסך פשתן ב-(-38,17.3,14)) מול code:src/game/world/grid.js:1755 (הכבש x −46…−30 מ-z 42.5 עד 10.5, עולה לגובה ~25) => שניהם בתוך גוף הכבש; still:pc/16-end-budget.jpg (שלב המליקה: אין מסך ואין כוהן)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:135 (אימוג׳י צמוד לסמן, בלי אינרציה; אין חפץ תלת־ממדי)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:132,137-141,158 (הקשה בלי תזוזה: y≈190 מעל הקו, ציפור ימנית x>W/2 => 'se' גבוה = הטלת עולה נכונה) | code:act-cards3.js:146 (y<H/2 => לאש: הקשה על העולה שולחת אותה) | code:act-cards3.js:141 (הזאה/מיצוי נקבעים אוטומטית לפי מספר)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2348 (cam.birds מעל המזבח והכבש) | still:pc/07-play-early.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "תחנת משמרת: לא בונה דבר; גם לא נשאר סימן בעולם (דם, עולה על האש)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם המסך והכוהן מוסר) | code:src/game/h158/kit158.js:54 quiet(false) | אין צילום סוף: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/kit159.js:50 (midSave רק ב-snapAt) | code:src/game/h159/act-cards3.js:119-156 (אין snapAt לקינים)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h159/kit159.js:51 (ended) | code:src/game/h157/kit157.js:77-81 (A.finished) | code:src/game/h159/m-cards3.js:201,212 (bloodDone/gone)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (מעבר הסיום לא צולם)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] | measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:188,194,201,206 (שומרי שלב)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped' | code:kit159.js:50 (אין שמירת אמצע לקינים: מתחילים מחדש)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "ביטול מגע או אצבע שנייה לא משאירים פעולה שגויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157,116 (pointercancel קורא ל-up ומבצע הנחה) | code:src/game/h159/act-cards3.js:130-137 (S.drag אחד משותף לכל האצבעות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשה בלי גרירה מצליחה: העולה נזרקת לקרן ולאש בהקשה אחת",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:132 (בלחיצה S.drag.y = f.y בלי LIFT)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:140 (corner = x<W/2; h = (base−y)/(base−line))" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:158 (בשלב הדם הציפורים ב-y=190, x=W/2±40)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:146 (y<H/2 => 'altar')" }
+      ],
+      "child_impact_he": "ילד שלוחץ על הציפור הימנית בלי להזיז אותה מקבל 'מדויק!' על דם העולה, ושוב על 'לאש'. חצי מהמשימה עובר בלי לחשוב על פינה וגובה. ילד בן 13 יגלה את זה מהר ויפסיק להתאמץ.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לספור הטלה רק אחרי גרירה אמיתית (מרחק מינימלי מנקודת ההתחלה), ולהציב את הציפורים בתחילת השלב באזור ניטרלי, לא בתוך אזור יעד. היעדים: נקודות בקרנות המזבח בעולם (swLow/seHigh), לא חצאי מסך.",
+      "retest_he": "בכל אחת משלוש הרמות: הקשה בלי תזוזה על כל ציפור בשלב הדם ובשלב הסוף. מצופה: שום אירוע bloodOn או sent.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הציפורים הן אימוג׳י שטוח, והקיר הוא מלבן מצויר",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:169 (A.text('🐦'/'🕊', 40px))" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:152 (הקיר: A.rr מלבן שקוף + קו אדום על הקנבס)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "החפץ שעליו עובדים הוא סמל טלפון קטן ושטוח שמרחף מעל משטח אבן ריק. זה נראה כמו אפליקציה, לא כמו כוהן שעובד במזבח.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:121 (A.text משמש לחפצים בכל גל 3–8)",
+      "fix_he": "ציפורים תלת־ממדיות במזבח עצמו, והדם על קיר המזבח האמיתי בשתי הקרנות, עם חוט הסיקרא כגאומטריה בעולם.",
+      "retest_he": "צילום pc ו-phone בשלב הדם: הציפור והקיר הם עצמים בעולם עם צל וחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן ומסך הפשתן קבורים בתוך הכבש: המליקה 'מאחורי מסך' לא נראית",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:126 (מסך ב-(-38, FL+1.3, 14), כוהן ב-(-36, FL, 16), FL=16)" },
+        { "type": "code", "ref": "src/game/world/grid.js:1755 (הכבש x −46…−30, מרגל z 42.5 עד ראש z 10.5)" },
+        { "type": "still", "ref": "pc/16-end-budget.jpg (שלב המליקה: רק טקסט, אין מסך ואין כוהן)" },
+        { "type": "guess", "ref": "שהכבש גוף מלא בנקודה הזו: מסקנה מהקואורדינטות ומהצילום" }
+      ],
+      "child_impact_he": "בשלב המליקה הילד רואה רק שלוש נקודות ושורת טקסט, ומחכה 2.2 שניות. אין דמות שעובדת ואין מסך. זמן מת.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להעמיד את הכוהן ואת המסך על משטח שקיים (ראש המזבח או הסובב, לפי ספר הכתובות), בתוך הפריים של cam.birds, ולהפעיל לכוהן אנימציה.",
+      "retest_he": "צילום בשלב melika: מסך הפשתן והכוהן בפריים, רגליים על משטח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון: צביטה וכפתור ימני לא מגיעים למצלמה, ובמבט על אי אפשר לסובב בעכבר",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-155 (קנבס מלא, class h109-ui, pointer-events:auto)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348,417,458 (hudEl מדלג על .h109-ui)" },
+        { "type": "code", "ref": "src/main.js:89 (OrbitControls על #c, מתחת לקנבס המשחקון)" },
+        { "type": "code", "ref": "src/game/h109/director.js:393 (במבט על הגלגלת לא מטופלת ולא מגיעה ל-#c)" }
+      ],
+      "child_impact_he": "שחקן מחשב גולל אחורה ורואה את ההר, אבל לא יכול לסובב או לגלול חזרה: נתקע עד שימצא את הכפתור 'חזרה לעבודה' או Esc. בטלפון הצביטה בכלל לא עובדת.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "במבט על ובמבט צד: pointer-events:none לקנבס המשחקון; ולהעביר לקנבס עצמו צביטה וכפתור ימני שהוא לא תופס אל ה-director.",
+      "retest_he": "בכל משחקון של act3d: גלגלת אחורה עד מבט על, גרירה בעכבר מסובבת, גלגלת קדימה חוזרת לעבודה; צביטה בטלפון; גרירה ימנית.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב בתחנה: גלגלת, כפתור ימני וחצים לא עושים כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd/space/escape: moved=0, reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" }
+      ],
+      "child_impact_he": "ילד בן 12 שמגיע לתחנה מנסה לגלול ולהסתובב בעכבר ובמקשים, ושום דבר לא זז. בטלפון הצביטה דווקא עובדת (phone pinch distRatio 4.99).",
+      "systemic": true, "layer": "input", "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js פועל בכל מחשב, OrbitControls כבוי; main.js:509 גלגלת רק מבטלת טיסה)",
+      "fix_he": "גלגלת לזום ולמבט על גם במצב הליכה במחשב, כפתור ימני למבט, WASD/חצים להליכה.",
+      "retest_he": "probes wheel-out, right-drag, keys בפרופיל pc: distRatio>1, turnDeg>0, moved>0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזאה ומיצוי נקבעים לבד: אין צעד שונה, אין טעות סדר אפשרית",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:141 (act = blood.length===0 ? 'haza' : 'mitzui')" }
+      ],
+      "child_impact_he": "ההבדל ההלכתי בין הזאה למיצוי הוא רק 'גררו פעמיים לאותו מקום'. הילד לא עושה פעולה אחרת ולא יכול לטעות בסדר, אז אין כאן מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שתי מחוות שונות: הזאה = התזה (הנפה מהירה אל הקיר), מיצוי = לחיצה וגרירה לאורך הקיר כלפי מטה. בחירה במחווה הלא נכונה היא טעות.",
+      "retest_he": "קוד: act נגזר מהמחווה ולא מהמונה; ניסיון מיצוי לפני הזאה בחטאת מחזיר wrong.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הציפורים קטנות ודחוקות לראש המסך, על הטקסט; רוב המסך משטח ריק",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/16-end-budget.jpg (הציפורים על 'המליקה מאחורי מסך הפשתן')" },
+        { "type": "still", "ref": "phone/15-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:148 (pop ב-y=200), :158 (ציפורים ב-y=190 / 150)" }
+      ],
+      "child_impact_he": "שתי ציפורים בגודל אגודל מכוסות בכיתוב, ושלושה רבעים מהמסך הם אבן אפורה. קשה לראות מה מסומן חטאת ומה עולה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "שוט קרוב יותר לקרנות המזבח, הציפורים גדולות במרכז, וטקסט קופץ שלא נופל עליהן.",
+      "retest_he": "צילום שלב הדם: ציפור לפחות 8% מרוחב המסך, בלי טקסט עליה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 2 כל הקשה נכונה ומקבלת 'מדויק!'",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:169 (lv2: named=null לשתי הציפורים)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:190-194 (אין מצב wrong כשאין שם)" }
+      ],
+      "child_impact_he": "40 נקודות זהב על הקשה שאין בה החלטה. זה נכון הלכתית (הכהן קובע), אבל זה לא כישור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לבחירה משקל: למשל הכהן חייב לסמן את החטאת בסרט לפני השחיטה, וזה הצעד הנבדק; או ניקוד 'good' ולא 'gold'.",
+      "retest_he": "רמה 2: הקשה ראשונה לא מוציאה 'מדויק!' בלי פעולה נוספת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע לכרטיס הקינים",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/kit159.js:50 (midSave רק לאירועים ב-snapAt)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:119-156 (KINIM_ACT בלי snapAt)" }
+      ],
+      "child_impact_he": "רענון או יציאה באמצע שלב הדם מחזירים את הכרטיס להתחלה. קצר, אז מרגיז ולא יותר.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h159/kit159.js:50",
+      "fix_he": "snapAt: ['melika','blood','end'] כמו בתחנות אחרות.",
+      "retest_he": "רענון בשלב blood: המשחקון חוזר לשלב blood עם אותם תפקידים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע נספר כהנחה, ואצבע שנייה גונבת את הגרירה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:130-137 (S.drag יחיד לכל האצבעות)" }
+      ],
+      "child_impact_he": "מחוות מערכת או אצבע נוספת מפילות ציפור במקום אקראי ונספרות כטעות (צליל סדק, 20 במקום 40).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel מבטל בלי לבצע; גרירה שמורה לפי pointerId.",
+      "retest_he": "סימולציית pointercancel באמצע גרירה: אין אירוע wrongBlood.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.2–2.3 מיליון משולשים במחשב, 485 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: ready 2335220 tri / 259 calls; play-mid 2167392 tri / 485 calls" },
+        { "type": "measure", "ref": "profiles.phone.load: play-mid 1087700 tri / 281 calls, pixelRatio 2" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח; דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD וצמצום העולם בזמן משחקון; לא ייחודי לקינים.",
+      "retest_he": "renderer.info במשחקון ובטלפון אמיתי, מדידת FPS.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ושומר שלבים: אין תגמול כפול ואין שגיאות קונסול (m-cards3.js:199-217, consoleErrors=[]).",
+    "worst": "אפשר להצליח בלי מיומנות: הקשה על העולה בלי לגרור נותנת 'מדויק!' בדם ובאש, והזאה ומיצוי נקבעים לבד.",
+    "prototype": "הציפורים הן אימוג׳י, הקיר מלבן מצויר, הכוהן ומסך הפשתן קבורים בתוך הכבש. כל העבודה קורית על שכבה דו־ממדית מעל העולם.",
+    "needs_live": [
+      "גלגלת אחורה בתוך המשחקון במחשב, ואם במבט על אפשר לסובב ולחזור בגלגלת",
+      "צביטה וגרירה ימנית בתוך המשחקון בטלפון",
+      "שלבי הדם והסוף ברמות 1–3 (הרובוט לא הגיע אליהם; רמות 2 ו-3 דולגו)",
+      "משיכה לאחור ומסך הסיום, והאם נשאר משהו בעולם",
+      "רענון באמצע וכניסה חוזרת (מקרי הקצה דולגו)",
+      "FPS בטלפון אמיתי מול 1.1 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "המליקה נעשית 'מאחורי מסך פשתן': אין מקור מצוטט לכך בכותרת הקובץ", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה' (src/game/h159/m-cards3.js:27)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שכל העבודה בה קורית על שכבה דו־ממדית: ציפורי אימוג׳י, קיר מצויר, ויעדים שהם חצאי מסך. הקשה בלי גרירה מצליחה בעולה, והזאה ומיצוי נקבעים לבד. במחשב השליטה במצלמה חלשה: בתחנה לא עובדים גלגלת, כפתור ימני ומקשים, ובתוך המשחקון שכבת הקנבס חוסמת את המבט."
+}

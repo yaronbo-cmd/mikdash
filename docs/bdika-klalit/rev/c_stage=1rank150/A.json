@@ -1,0 +1,245 @@
+{
+  "row": "c:stage=1rank150",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul150/screens.js:169 (מסך DOM של ניהול, אין בו עולם לגעת בו)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.buttons=[חזור 46x44, השיאים שלי 100x38, כל הילדים בונים 118x38], small44=2" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul150/screens.js:169 (אין גרירה במסך)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; code:src/game/base141/ui.js:42-43 (pointerup/pointercancel מנקים את הלחיצה)" },
+        { "test_he": "הכול בטווח האגודלים / השליטה לא שבורה", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:192 + src/game/base141/ui.js:384 (בתפריט ☰ הדירוגים דורסים את map.tab של התפריט: אחרי כניסה לדירוגים לשוניות התפריט מתות)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "na", "evidence": "still:phone/05-screen-open.jpg (מסך מלא של ניהול, אין עבודה מתחת)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד-רמז", "result": "fail", "evidence": "still:phone/05-screen-open.jpg (משפט של 13 מילים, בלי יד-רמז); code:src/game/nihul150/screens.js:189" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "code:src/game/nihul150/screens.js:169 (מסך קריאה, אין מכניקה להדגים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-screen-open.jpg (מצב ריק בלי כפתור 'לעבודה'); still:phone/07-hit.jpg (0 אבנים, 30 משבצות ריקות, בלי הסבר איך ממלאים); measure:profiles.pc.play.metrics.clearPrimary=false" },
+        { "test_he": "מבט אחד: מה הפעולה הבאה (תוספת מסכי ניהול)", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.primary=null" },
+        { "test_he": "טבלה קריאה ב-800x360 (תוספת מסכי ניהול)", "result": "unknown", "evidence": "measure:profiles.phone.play.screen.open.tables=[] (שחקן חדש: טבלת השיאים לא הוצגה כלל)" },
+        { "test_he": "החלטה אמיתית ולא רק קריאה (תוספת מסכי ניהול)", "result": "fail", "evidence": "measure:profiles.phone.play.screen.decision.change='text changed' (ההחלטה היחידה היא החלפת לשונית); code:src/game/nihul150/screens.js:188 (כפתור 'שבור שיא' קיים רק כשיש שיאים)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טעות נראית וברור לאן לתקן", "result": "pass", "evidence": "still:phone/07-hit.jpg (לשונית שגויה מסומנת בצהוב, הלשונית השנייה נשארת זמינה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:192 (החלפת לשונית מציירת מחדש מיד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:169-195 (אין טיימר ואין הפחתה)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:192 + src/game/base141/ui.js:384,390 (בתפריט ☰: אחרי 'דירוגים' לא אפשר לעבור ל'כתב כמויות', 'חדשות ההר' או 'הגדרות' בלי לצאת ולהיכנס שוב)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/09-play-scrolled.jpg, still:pc/09-hit.jpg (יישור לימין, חץ חזור בצד ימין, מספרים תקינים)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.smallFont12=0; code:src/game/nihul150/screens.js:31 (12.5px), 42 (12px)" },
+        { "test_he": "טקסט הוראה ומידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts[b41-note].font=14.5, [b41-tab].font=14; code:src/game/nihul150/screens.js:31 (.n150-goal p 12.5px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/09-play-scrolled.jpg (שורות 'היכל התהילה' ו'תג שותף' אפורות על כחול); code:src/game/nihul150/screens.js:44 (opacity .42)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-hit.jpg (הלשונית הפעילה בהירה ובולטת, השורות הנעולות גם מקווקוות)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:46-47 (רק החלקת שורה 0.6 שנ'), still:phone/05-screen-open.jpg" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.clippedText=[]" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/05-screen-open.jpg (פנייה ישירה ולא ילדותית)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/07-hit.jpg ('ההשתתפות נפתחת עם השרת', 'בצפייה בלבד', 'הפרויקט הארצי', 'היכל התהילה' בלי המחשה); code:src/game/nihul150/screens.js:183-185" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:169-195 (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:8 (אין דירוג ארצי של ילדים); still:phone/07-hit.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בתפריט ☰: אחרי כניסה ל'דירוגים' שאר לשוניות התפריט מפסיקות לעבוד",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:384 (התפריט מצייר את מסך הדירוגים עם אותו map של התפריט)" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:192 (map.tab = ... דורס את map.tab של התפריט, ui.js:390)" }
+      ],
+      "child_impact_he": "הילד פותח ☰, נוגע ב'דירוגים', ואחר כך נוגע ב'הגדרות' או 'כתב כמויות' ושום דבר לא מתחלף: הלשונית 'דירוגים' נשארת מסומנת ומופיעים שוב השיאים. נראה לו שהמשחק שבור. רק יציאה וכניסה מחדש מצילות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:384",
+      "fix_he": "לתת למסך שמצויר בתוך לשונית map משלו (או לקרוא לו בשם אחר מ-tab), ולא לדרוס פונקציות של המסך העוטף.",
+      "retest_he": "☰ ← דירוגים ← כל הילדים בונים ← הגדרות: מופיעות ההגדרות והלשונית 'הגדרות' מסומנת; כך גם 'כתב כמויות' ו'חדשות ההר'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מצב ריק בלי פעולה: 'סיימו משחקון אחד' בלי כפתור שמוביל למשחקון",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-screen-open.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:189" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.primary=null, clearPrimary=false" }
+      ],
+      "child_impact_he": "ילד חדש פותח את המסך ורואה קופסה מקווקוות עם משפט ארוך ומתחתיה כחול ריק. אין לו מה לעשות חוץ מלחזור. הגרסה הישנה בתפריט (ui.js:387) עוד הייתה עם כפתור צהוב.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "במצב ריק: שורה קצרה ('עוד אין שיאים') וכפתור צהוב גדול 'לעבודה ›' שמוביל למשחקון הפתוח הקרוב, כמו 'למשימה ›' באוסף.",
+      "retest_he": "שחקן חדש ← #rank150: יש כפתור ראשי אחד, ונגיעה בו פותחת משחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך בשם 'דירוגים' בלי שום דירוג: לשונית ריקה ולשונית 'בצפייה בלבד' עם 0 ונעולים",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "still", "ref": "phone/09-play-scrolled.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:183-185" }
+      ],
+      "child_impact_he": "הילד מחפש איפה הוא במקום. הוא מוצא 30 משבצות ריקות, 'המזבח שלך: 0', ושתי שורות אפורות נעולות. לא כתוב איך משיגים אבן למזבח. זה מרגיש כמו מסך שעוד לא נבנה.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "עד שיש שרת: לפתוח בשיאים האישיים עם שיא מודגש ותנועה של 'עלית מקום' מול השיא הקודם; ב'כל הילדים בונים' להוסיף שורה 'כל אבן שתבנה ממלאת משבצת' וכפתור 'לבנות אבן ›'.",
+      "retest_he": "שחקן אחרי משחקון אחד: במסך יש מספר שלו שזז, ונגיעה אחת מובילה לעבודה שממלאת משבצת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה: 'השרת', 'בצפייה בלבד', 'הפרויקט הארצי', 'היכל התהילה'",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:183" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'שרת' ולמה ההשתתפות 'נפתחת' איתו. הוא מבין רק שמשהו סגור בפניו.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/base141/ui.js:376",
+      "fix_he": "לכתוב בשפת המשחק ('בקרוב כל הילדים יבנו כאן יחד'), בלי מילים טכניות, ולהראות תמונה קטנה של המזבח המשותף.",
+      "retest_he": "חיפוש 'שרת' בטקסטים שמוצגים לילד: אפס תוצאות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים מ-48px: כפתור חזור ושתי הלשוניות",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.buttons: חזור 46x44, השיאים שלי 100x38, כל הילדים בונים 118x38" },
+        { "type": "code", "ref": "src/game/base141/css.js:80 (.b41-x 46x42)" }
+      ],
+      "child_impact_he": "באצבע של ילד על טלפון, לשונית בגובה 38 קל לפספס, במיוחד כשהטלפון בידיים לרוחב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:80",
+      "fix_he": "גובה מינימלי 48px ל-.b41-tab ול-.b41-x בכל מסכי הבסיס.",
+      "retest_he": "meta.json: small44=0 וכל הכפתורים במסך 48px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן מ-16px בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts: b41-note 14.5px, לשוניות 14px" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:31 (.n150-goal p 12.5px)" },
+        { "type": "code", "ref": "src/game/base141/css.js:92 (.b41-note 14.5px)" }
+      ],
+      "child_impact_he": "ההסבר היחיד במסך (מה זה הפרויקט ומה חסר) כתוב באותיות קטנות, וילד מדלג עליו.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:92",
+      "fix_he": "הסבר והוראה ב-16px ומעלה; לקצר את המשפט כדי שייכנס.",
+      "retest_he": "meta.json phone: אין smallEssentialText במסך הדירוגים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות נעולות אפורות כמעט לא קריאות",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-play-scrolled.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:44 (opacity .42)" }
+      ],
+      "child_impact_he": "'נפתח עם הפרויקט הארצי' כמעט נבלע ברקע הכחול.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שקיפות 0.7 ומנעול ברור, במקום טקסט דהוי.",
+      "retest_he": "ניגודיות טקסט השורה הנעולה 4.5:1 ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלשוניות נגללות החוצה עם התוכן",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-play-scrolled.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.scroll.after=[56,0], moved=true" }
+      ],
+      "child_impact_he": "אחרי גלילה קטנה הלשוניות נעלמות, והילד לא רואה איך חוזרים ל'השיאים שלי'.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul150/screens.js:95",
+      "fix_he": "לשוניות דביקות בראש הגוף (position:sticky).",
+      "retest_he": "גלילה עד הסוף ב-800x360: הלשוניות נשארות בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתפריט ☰ שתי שורות לשוניות זהות במראה זו מעל זו",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:382 + src/game/nihul150/screens.js:174,95" },
+        { "type": "guess", "ref": "אין צילום של מסלול התפריט; המסקנה מהקוד" }
+      ],
+      "child_impact_he": "ארבע לשוניות של התפריט ומתחתן עוד שתיים באותו עיצוב. קשה להבין איזו שייכת למה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:382",
+      "fix_he": "לשוניות המשנה בסגנון שונה (קטנות, בתוך הכרטיס), או מסך דירוגים נפרד בלי תת-לשוניות.",
+      "retest_he": "צילום של ☰ ← דירוגים בטלפון: ברור לעין איזו שורה ראשית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: מסך הטלפון מתוח ל-1600, כ-60% מהמסך כחול ריק ואותיות קטנות",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "במחשב הכול נדחק לפס דק למעלה, ונראה כמו אפליקציה מוגדלת ולא כמו מסך של משחק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:74",
+      "fix_he": "רוחב תוכן מרבי (כ-900px) במרכז והגדלת הגופן במסכים רחבים.",
+      "retest_he": "צילום 1600x900: התוכן ממלא את מרכז המסך והטקסט קריא ממרחק.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המסך ברור בעיצובו, מימין לשמאל ובלי טקסט חתוך. אין דירוג ארצי של ילדים, ויש רק חזור אחד ולשונית אחת פעילה (phone/05, phone/07).",
+    "worst": "בתפריט ☰ הדירוגים שוברים את הלשוניות של התפריט (ui.js:384 עם screens.js:192). ולשחקן חדש המסך ריק לגמרי ואין בו שום פעולה.",
+    "prototype": "לשונית 'כל הילדים בונים' עם 0 אבנים, 30 משבצות ריקות ושתי שורות נעולות. במחשב מסך הטלפון פשוט מתוח לרוחב.",
+    "needs_live": [
+      "האם ילד בן 9 מוצא את הדירוגים בתפריט ☰ ומבין מה הוא רואה",
+      "מסלול ☰ ← דירוגים ← הגדרות במכשיר אמיתי (לאשר את באג הלשוניות שנמצא בקוד)",
+      "תחושת הלחיצה, צליל הטפיחה ועוצמת ה-swoosh בפתיחת המסך",
+      "איך נראית טבלת השיאים כשיש 3 עד 8 שיאים: קריאות ב-800x360 וכפתור 'שבור שיא'",
+      "חלקות הגלילה והחלקת השורה בטלפון אנדרואיד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול קטן, נקי וקריא, אבל לשחקן חדש אין בו שום דבר לעשות: לשונית ריקה בלי כפתור ולשונית 'בצפייה בלבד' עם 0. לפי הקוד, בתפריט ☰ (מקומו לפי האיפיון) הוא שובר את מעבר הלשוניות של התפריט (S1). יעדי מגע ואותיות קטנים מהרף, ומונחים כמו 'שרת' לא מוסברים."
+}

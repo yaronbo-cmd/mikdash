@@ -1,0 +1,111 @@
+{
+  "row": "s8:pour1", "reviewer": "A", "itemType": "skill",
+  "scores": {
+    "4": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (יתד, מקום הקנים, גרירה על העולם ליציקה), אין כפתורי צד", "result": "pass", "evidence": "code:src/game/h131/pour.js:576-587" },
+        { "test_he": "יעדי מגע 48px ומעלה בעבודה", "result": "pass", "evidence": "code:src/game/h131/pour.js:37,71 (gripPx=max(48, 0.13*innerHeight))" },
+        { "test_he": "החפץ עוקב אחרי האצבע (המרזב נע וניטה לפי הגרירה)", "result": "unknown", "evidence": "measure:profiles.phone.play.timedOut=true; אין אף צילום טלפון של שלב היציקה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך וחוזרת לעבודה", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור או ביטול אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; code:src/game/h131/pour.js:586-587" },
+        { "test_he": "הכול בטווח האגודלים ובלי מחוות מתנגשות", "result": "fail", "evidence": "code:src/game/h109/director.js:174 + src/game/h131/pour.js:589-592 (גרירה בחצי הימני ביציקה = מצלמה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/11-edge-rapid-taps.jpg (פס המטרה מכסה את הקורה הרחוקה ואת טבעות היעד)" }
+      ] },
+    "7": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h131/model.js:46 (holes: 7 מילים + מראה מקום); code:src/game/h131/pour.js:29,33" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "still:phone/05-play-pour1.jpg, phone/09-end-budget.jpg; code:src/game/h131/pour.js:144,150,579 (X.hand(null))" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h131/pour.js:398 (היד מדגימה רק תנועה למעלה, HAND_UP; ההזזה לצדדים לא מודגמת); code:pour.js:578 (באבנים כל הקשה בכל מקום עובדת, היד מצביעה על אבן)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/08-hit.jpg (תקעו את שני הקנים, ואין קנים או סימון בפריים); code:pour.js:31,396 (בטלפון לא כתוב 'גררו', במחשב כן)" }
+      ] },
+    "9": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h131/pour.js:475-479 (חלל מסומן בטבעות: עובר); code:pour.js:143,149 (הקשה ליד היתד או הקנה: אין שום תגובה); measure:edge.miss.found=false (אין צילום של כישלון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h131/pour.js:482-486 (פירוק ויציקה מחדש אוטומטית)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h131/pour.js:10 ('no clock, no fail'); still:phone/* (אין טיימר ב-HUD)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h131/pour.js:455 → src/game/h109/director.js:959 (חלון '−20'); code:src/game/h131/model.js:71 (כל נזק = 10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:exploit.anyGain=false, edge.cases[*].stuck.nextTapTaken=true; code:pour.js:10 (קדרות ממשיכות להגיע)" }
+      ] },
+    "13": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, phone/11-edge-rapid-taps.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'צוותים'/'היום' font=10.5, 'המטרה' font=11; ב-640: font=10" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורת ההוראה בהירה על רקע כהה, 17px)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h131/pour.js:8-9,411-425 (אזהרת חלל: טבעת, בועות, פעימה, רעד ורטט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הפעימה החיוורת של החלל לא נראית בצילום, דורש בדיקה חיה" }
+      ] },
+    "15": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h131/pour.js:28-35" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('מקטע בצפון'); still:phone/02-ready.jpg ('מפגש הקורות'); code:src/game/h131/model.js:46 ('הנקבים', 'מידות ג, ב'); code:pour.js:31,33 ('מרזב', 'כיס אוויר')" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h131/pour.js (אין קישורים); still:phone/*" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "ביציקה, גרירה שמתחילה בחצי הימני של המסך מסובבת את המצלמה במקום להזיז את המרזב", "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:174" }, { "type": "code", "ref": "src/game/h131/pour.js:589-592" }, { "type": "code", "ref": "src/game/h131/pour.js:398" } ],
+      "child_impact_he": "ילד ימני שם את האגודל הימני ליד המרזב (שנמצא באמצע המסך) וגורר. העולם מסתובב, היציקה נעצרת, וההקשה הבאה רק מחזירה את המצלמה. הוא לא מבין למה זה לא יוצק. שום הוראה לא אומרת להשתמש באגודל שמאל.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:174",
+      "fix_he": "בשלב היציקה wants() יחזיר true לגרירה שמתחילה ליד המרזב או בכל חלק התחתון של המסך; או לקבל גרירה מכל מקום ולהשאיר את המבט לצביטה. לחלופין יד־רמז בחצי השמאלי ו'אגודל שמאל'.",
+      "retest_he": "בטלפון: גרירה מהחצי הימני ליד המרזב בשלב היציקה מזיזה ומטה את המרזב, והמצלמה לא זזה.", "needs_live": true },
+    { "title_he": "בטלפון לא נאמר שגוררים, ויד־הרמז מדגימה רק הרמה ולא הזזה", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pour.js:31" }, { "type": "code", "ref": "src/game/h131/pour.js:396-398" }, { "type": "code", "ref": "src/game/h131/pour.js:583-584" } ],
+      "child_impact_he": "במחשב כתוב 'גררו: הזיזו והטו את המרזב', בטלפון רק 'הזיזו והטו את המרזב'. היד עולה למעלה בלבד, אז הילד לא יודע שגרירה לצד מזיזה את המרזב לאורך הקורה. גם המילה 'מרזב' לא מוכרת לבן 9 כחפץ הזה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה אחת לשני המכשירים: 'גררו: ימינה-שמאלה ולמעלה'. יד שמדגימה תנועת L (צד ואז למעלה). להחליף 'מרזב' ב'שוקת' או להצביע עליו בטבעת.",
+      "retest_he": "צילום טלפון של תחילת היציקה: שורה עם 'גררו', יד בשתי התנועות.", "needs_live": true },
+    { "title_he": "פס 'המטרה' מכסה בטלפון את הקורה הרחוקה ואת טבעות היעד", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/11-edge-rapid-taps.jpg" }, { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg" }, { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill jobs box=[271,58,259,38]" } ],
+      "child_impact_he": "היעדים שהחומר צריך להגיע אליהם (הטבעות בקצה הרחוק) מוסתרים מאחורי הפס. הילד לא רואה לאן לכוון, ולא רואה את המילה 'הגיע!' כשהיא קופצת שם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משחקון לכווץ את פס המטרה לשבב קטן בפינה, או להוריד את המצלמה כך שהקורה הרחוקה תהיה מתחת ל-100px.",
+      "retest_he": "צילום טלפון 800×360 של שלב האבנים והיציקה: כל שלוש הטבעות גלויות.", "needs_live": false },
+    { "title_he": "הקשה ליד היתד או ליד מקום הקנה, אבל לא מספיק קרוב: אין שום תגובה", "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pour.js:143" }, { "type": "code", "ref": "src/game/h131/pour.js:149" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "בצילום רואים שני עמודים ליד הפינה, ולפני שהיד מופיעה (1.3 שניות) הילד מקיש על הלא נכון. לא קורה כלום, אין צליל ואין סימון. הוא חושב שהמשחק תקוע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "הקשה מחוץ ליעד: צליל רך והבהוב של היעד הנכון, והיד מופיעה מיד.",
+      "retest_he": "הקשה 100px מהיתד: יש תגובה תוך 100ms והיעד מסומן.", "needs_live": false },
+    { "title_he": "מונחים בלי המחשה: 'מקטע בצפון', 'מפגש הקורות', 'הנקבים', 'כיס אוויר', מראי מקום בשורת ההוראה", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/h131/model.js:42,46" }, { "type": "code", "ref": "src/game/h131/pour.js:29-33" } ],
+      "child_impact_he": "בן 9 לא יודע מה זה מקטע, איפה צפון, מה זה מפגש הקורות או למה תוקעים קנים. השורה 'שני הנקבים בקרן המערבית דרומית (מידות ג, ב)' נראית כמו שיעור, לא כמו הוראה. הוא לא יודע למה הוא עושה את מה שהוא עושה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורות קצרות של פעולה ('הקישו על היתד', 'תקעו קנה בעיגול'), ומשפט הסבר אחד בתמונה: 'כאן יישארו חורים שדרכם יירד הדם'. מראי המקום לספר המידות.",
+      "retest_he": "כל שורה בשלב: עד 5 מילים, בלי מראה מקום, וכל מונח חדש מצביע על חפץ בעולם.", "needs_live": false },
+    { "title_he": "גופן 10.5px בכפתורי ה-HUD ו-11px ב'המטרה' בטלפון (10px ב-640)", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.texts צוותים font=10.5, המטרה font=11" }, { "type": "measure", "ref": "profiles.phone640.dom.texts ספר מידות font=10" } ],
+      "child_impact_he": "תוויות קטנות מדי לקריאה בטלפון של ילד; צריך לקרב את המסך לעיניים.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "מינימום 12px לתוויות, או להסתיר תוויות בזמן משחקון ולהשאיר אייקון.",
+      "retest_he": "מדידת DOM בטלפון וב-640: אין טקסט מתחת ל-12px.", "needs_live": false },
+    { "title_he": "אחרי היתד המצלמה עוברת, והשורה 'תקעו את שני הקנים' מופיעה מעל רצפה ריקה", "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/08-hit.jpg" }, { "type": "code", "ref": "src/game/h131/pour.js:137,146" } ],
+      "child_impact_he": "לרגע הוראה בלי שום דבר לעשות בפריים. אולי זה רק רגע במעבר המצלמה, אבל ילד מתחיל להקיש על הרצפה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להחליף את השורה רק כשהמצלמה הגיעה, וסימון הקנים כבר בפריים.",
+      "retest_he": "רצף פריימים אחרי היתד: בכל פריים עם השורה רואים את שני העיגולים.", "needs_live": true },
+    { "title_he": "ברגע הכישלון קופץ '−20' והציון נחתך ל-10", "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pour.js:452-456" }, { "type": "code", "ref": "src/game/h109/director.js:959" }, { "type": "code", "ref": "src/game/h131/model.js:71" } ],
+      "child_impact_he": "ילד שעשה חלל מקבל מספר שלילי, ואחר כך גם אם יצק מושלם בפעם השנייה הציון 10. כלל בעל המשחק 31 מבקש הפסד בניקוד, אבל 'מינוס' מרגיש עונש ולא 'נסה שוב'.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "להציג את התוצאה כדרגה (כשר/נכשל) ואת הטלאי בעולם, בלי מספר שלילי; ניסיון שני מושלם מחזיר חלק מהניקוד.",
+      "retest_he": "יציקה עם חלל: אין מספר שלילי על המסך; הטלאי נראה.", "needs_live": false },
+    { "title_he": "'הפילו את האבנים פנימה', אבל כל הקשה בכל מקום עובדת והסבלים נושאים", "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pour.js:578" }, { "type": "still", "ref": "phone/11-edge-rapid-taps.jpg" } ],
+      "child_impact_he": "היד מצביעה על אבן, אבל כל הקשה מכל מקום שולחת אבן. השורה אומרת 'הפילו' והילד רואה שני אנשים נושאים. זה שלב בלי החלטה, רק הקשות.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "הקשה על האבן עצמה ובחירת המקום שלה (גרירה לעיגול), או לפחות שורה תואמת: 'הקישו: הצוות מביא אבן'.",
+      "retest_he": "הקשה רחוק מהאבנים לא שולחת אבן, או השורה מתאימה למה שקורה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "שלב ההכנה בטלפון: יעד ברור עם יד־רמז שנעלמת אחרי הקשה, עיגול חיוור במקום הקנה, ותגובה 'במקום!' עם רעד ואבק (phone/05, phone/09). הצביטה יוצאת לעולם וחוזרת בלי לאבד מצב.",
+    "worst": "היציקה עצמה בטלפון: גרירה מהחצי הימני מסובבת מצלמה, אין 'גררו' בשורה, והיד מדגימה רק הרמה. ילד ימני עלול לא להצליח ליצוק בכלל.",
+    "prototype": "קורות עץ שהן קופסאות חלקות ויתד גליל (pour.js:99-101); שורות עם מראי מקום במקום הוראות; שלב האבנים הוא הקשות בלי החלטה.",
+    "needs_live": [ "האם ילד בן 9 מצליח ליצוק בטלפון בלי עזרה, ובאיזה אגודל", "האם הגרירה מרגישה כמו הטיית קדרה (משקל, שיהוי)", "האם הילד מבין את אזהרת החלל לפני שהוא נסגר", "כמה זמן לוקח הפירוק והיציקה מחדש ואם הילד מחכה בסבלנות", "האם הפעימה החיוורת מהבהבת מהר", "צילום טלפון של שלב היציקה ושל כישלון (חסר לגמרי בראיות)", "רמות 2 ו-3 לא צולמו (levels skipped)" ]
+  },
+  "sources_flags": [
+    { "claim_he": "שורת ההסבר מצטטת 'אטום כמין עמוד ואין עושין בו חלל כלל' לרמב\"ם בית הבחירה ב, טז; לא בדקתי את מספר ההלכה", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "שלב ההכנה בטלפון ברור ונענה יפה, אבל היציקה עצמה, לב המשחקון, לא צולמה בטלפון, ובקוד גרירה מהחצי הימני הופכת למצלמה בלי שהילד יודע. ההוראות מלאות מונחים ומראי מקום, יד הרמז לא מדגימה את כל התנועה, והקשה ליד היעד לא עונה. לא מאושר."
+}

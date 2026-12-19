@@ -1,0 +1,211 @@
+{
+  "row": "c:stage=6w156-opennorest155yafo156",
+  "reviewer": "B",
+  "itemType": "skill",
+  "itemType_note_he": "משחקון גיליון דו־ממדי (בדיקת קורות ביפו) שנפתח ממסך ניהול (צ'יפ ⚓ או מגילת ההזמנות). הקוד בפועל ב-src/game/nihul156/index.js ו-yafo-game.js, לא בקבצי nihul155 שב-map.json.",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה (קליק על קורה = פסילה)", "result": "unknown", "evidence": "code:src/game/minigames/frame.js:217-229 (pointerdown → M.tap); measure:profiles.pc.play.screen.opened=false — המשחקון לא נפתח בצילום, אין הוכחה" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/minigames/frame.js (אין מאזין wheel בגיליון); measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/minigames/frame.js:239 — contextmenu נחסם רק על כפתורי החזקה, לא על הקנבס; קליק ימני על הבמה פותח תפריט דפדפן (guess לגבי התצוגה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/minigames/frame.js:243 — רק רווח/Enter, ורק אחרי פוקוס על הגיליון, ותמיד 'נוגע' במרכז (0.5,0.5); אין בחירת קורה במקלדת" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/minigames/frame.js:70,164 — גיליון ברוחב 520px לכל היותר וקנבס עד 496px בתחתית מסך 1600×900 (כ-31% מהרוחב)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false; measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; code:src/game/minigames/frame.js — אין מצלמה ואין זום בגיליון" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים והמצלמה לא נתקעת", "result": "na", "evidence": "code:src/game/nihul156/yafo-game.js:77-111 — ציור דו־ממדי קבוע, אין מצלמה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "unknown", "evidence": "code:src/game/nihul156/yafo-game.js:96,103 — קורה 0.3W×0.15H; ברמה 3 חור ברדיוס ~0.08 מגובה הקורה (בטלפון כ-3px). לא צולם" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:77-111 — רקע קבוע" },
+        { "test_he": "משיכה לאחור בסוף יחידה (רואים את מה שנעשה בעולם)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:252-253 — בסוף רק toast והגיליון נסגר; אין מבט על רפסודה/סבלים בעולם" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות/פגיעה לפי הצורה", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:36 — מלבן פגיעה x-0.04..x+0.34 מול קורה ברוחב 0.3, פס אנכי ±0.13 (נדיב לילדים, בוחר הקרובה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/nihul156/yafo-game.js:77-111 — דו־ממד, אין פיזיקה" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/nihul156/yafo-game.js:52 — קורות נעות במהירות קבועה; אין משקל במכניקה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:38-40,55-56 — נגיעה בקורה טובה = טעות, קורה מתולעת שעוברת = טעות; frame.js:279 patient=true לשחקן ולכן הצוות לא משחק במקומו; yafo-game.js:70 עזרת צוות ×0.4" },
+        { "test_he": "אין תגמול כפול לאותה קורה", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:36-38 — קורה שנפסלה (rej) או עברה (gone) לא נספרת שוב" },
+        { "test_he": "אימות בזמן ריצה", "result": "unknown", "evidence": "measure:profiles.pc.play.screen.opened=false; measure:exploit.skipped='row time budget'" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם, לא מסך מנותק", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:77-90 — יפו מצוירת בקנבס דו־ממדי (מלבנים); docs/specs/nihul-gal-4-he.md:42 'יפו והכבשן הם מחוץ להר'" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/nihul156/model.js:228-234 — נשמר רק כמספר (n.yafo, yafoLv, +קורות לרפסודה); אין עקבה נראית בעולם. לא צולם" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/nihul156/yafo-game.js — לא בונים דבר בעולם, אין כלים או פיגומים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/minigames/frame.js:242 (דילוג → skipped); src/game/nihul156/index.js:244,250 — בלי yafoDone, הרפסודה נשארת זמינה כל זמן שהיא בדרך" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/nihul156/index.js:246 — BASE.addPoints משולם לכל ריצת גיליון לפני השמירה של model.js:227 (again:true); ראו ממצא על גיליון כפול" },
+        { "test_he": "קישור הבדיקה פותח את הפריט", "result": "fail", "evidence": "measure:profiles.pc.play.screen.opened=false; measure:profiles.pc.play.linkClosed; code:src/game/nihul156/index.js:250,426" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; measure:profiles.pc.consoleErrors=[]; measure:edge.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "measure:edge.cases[rapid-taps] נבדק במצב הליכה (הפעיל את 'הסתת רמה 1' של שלב 6), לא בתוך הגיליון; code:src/game/nihul156/yafo-game.js:33-38 נראה תקין" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play] — נבדק בהליכה, לא בגיליון; code: התוצאה נשמרת רק בסוף (index.js:252), כך שרענון = ניסיון אבוד בלבד" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "fail", "evidence": "code:src/game/nihul156/index.js:239-246 — לולאת ההמתנה (16×400ms) ממשיכה גם אם עדיין n155-busy, בלי בדיקה חוזרת (בניגוד ל-nihul155/index.js:330); הנקודות משולמות לפני השמירה" },
+        { "test_he": "מצב משותף לא מתנגש", "result": "fail", "evidence": "code:src/game/nihul156/index.js:241,243 — מוסיף/מסיר ישירות את המחלקה n155-busy, עוקף את BUSY של nihul155/index.js:319-320" }
+      ]
+    }
+  },
+  "static_load": {
+    "note_he": "הפריט עצמו קנבס דו־ממדי זניח. העולם ממשיך להיות מצויר מאחורי הגיליון (phase נשאר walk).",
+    "pc": "measure:profiles.pc.load[ready] calls=336, triangles=2,548,562, geometries=889, textures=133",
+    "phone": "measure:profiles.phone.load[ready] calls=181, triangles=1,266,720 (פי 2.5 מתקציב 500 אלף), pixelRatio=1.5"
+  },
+  "findings": [
+    {
+      "title_he": "קישור הבדיקה #yafo156 לא פותח כלום: בשמירה חדשה אין רפסודה ביפו",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.screen.opened=false; profiles.pc.play.why='the screen did not open'" },
+        { "type": "measure", "ref": "profiles.phone.play.opener='window.__N156.goYafo(null) (ok)' ובכל זאת אין גיליון בשום צילום" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:250 — בלי רפסודה: toast 'הרפסודה כבר עלתה לירושלים' ויציאה" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:423-426 — הטיימר יורה ב-3.6 שניות, בזמן סרט הפתיחה" }
+      ],
+      "child_impact_he": "לילד אין השפעה ישירה, אבל אף אחד מהבודקים לא ראה את המשחקון עצמו, ולכן אין ראיה לשום ציון חזותי. בנוסף, ההודעה 'כבר עלתה לירושלים' לא נכונה כשלא הייתה רפסודה בכלל.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/nihul156/index.js:423",
+      "fix_he": "קישור הבדיקה (עם #w156-open) צריך לשתול רפסודה ביפו לפני הפתיחה, ולחכות לשלב ההליכה במקום טיימר קבוע. הודעה נפרדת כשאין רפסודה בכלל.",
+      "retest_he": "לטעון את הקישור בשמירה חדשה: הגיליון פתוח בצילום 'ready' במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זה גיליון טלפון קטן בתחתית המסך: בלי גלגלת, קליק ימני פותח תפריט דפדפן, מקלדת רק 'נוגעת' במרכז",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:70 (max-width:520px), :164 (קנבס עד 496px)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:239 — contextmenu נחסם רק על כפתורים, לא על הבמה" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:243 — רווח/Enter = M.tap(0.5,0.5) בלבד" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false" }
+      ],
+      "child_impact_he": "בן 13 במחשב רואה כרטיס של 500 פיקסל במסך של 1600, כמו אפליקציה מוגדלת. קליק ימני מקפיץ תפריט דפדפן, ואין דרך לבחור קורה במקלדת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/minigames/frame.js:69-70",
+      "fix_he": "במחשב: גיליון רחב יותר (או במה במרכז), preventDefault ל-contextmenu על הבמה, ומקשי חצים/מספרים לבחירת קורה.",
+      "retest_he": "1600×900: רוחב הבמה, קליק ימני בלי תפריט, משחק שלם במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן הגיליון העולם ממשיך במצב הליכה ונשאר לחיץ מעל הגיליון",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:69 — .fx-mg pointer-events:none מחוץ לגיליון" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:240-243 — רק n155-busy מסומן; phase נשאר 'walk' ואין עצירה של הדירקטור" },
+        { "type": "still", "ref": "pc/02-ready.jpg — מקל ההליכה 'גרור כאן כדי ללכת' בפינה השמאלית התחתונה, מחוץ לאזור גיליון ממורכז" }
+      ],
+      "child_impact_he": "ילד יכול ללכת עם הכהן או ללחוץ על כפתורי הבר העליון באמצע הבדיקה; אם הכהן מגיע ליתד עבודה, משחקון של שלב 6 עלול להתחיל מתחת לגיליון.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/minigames/frame.js:69",
+      "fix_he": "רקע חוסם (scrim) מאחורי הגיליון במשחקוני ניהול, או נעילת ההליכה והדירקטור כל עוד playing=true.",
+      "retest_he": "לפתוח את הגיליון ולגרור את מקל ההליכה / ללחוץ על כפתור בבר העליון: שום דבר לא זז.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גיליון שני יכול להיפתח על הראשון, והנקודות משולמות פעמיים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:239 — ממתינים עד 6.4 שניות ואז ממשיכים גם אם עדיין busy" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:329-330 — גל 3 בודק שוב אחרי ההמתנה; גל 4 לא" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:246 מול model.js:227 — BASE.addPoints לפני ההגנה מכפל" }
+      ],
+      "child_impact_he": "אם הפעולה נקראת פעמיים (קישור + צ'יפ, או לחיצה כפולה במצב גבולי), נפתחים שני גיליונות זה על זה והנקודות ניתנות פעמיים.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "אחרי לולאת ההמתנה לבדוק שוב playing/busy ולצאת; לשלם נקודות רק אם yafoDone החזיר ok בלי again.",
+      "retest_he": "לקרוא ל-__N156.goYafo פעמיים ברצף: גיליון אחד, תשלום אחד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גל 4 מדליק ומכבה ישירות את המחלקה n155-busy ועוקף את מונה העסוקים של גל 3",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:241,243,301,304" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:319-320 (busyOn/busyOff עם BUSY)" }
+      ],
+      "child_impact_he": "מגש הכפתורים של הניהול יכול להופיע מעל הגיליון או להיעלם כשלא צריך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:319",
+      "fix_he": "לחשוף busyOn/busyOff של nihul155 ולהשתמש בהם מגל 4.",
+      "retest_he": "שער סיד/חבל פתוח ואז גיליון: המגש נשאר מוסתר עד שהשניים נסגרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה לא נראית בעולם: יפו היא ציור דו־ממדי והבונוס הוא רק מספר",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:77-110 — fillRect לגבעה, לבתים, לרפסודה ולסבלים" },
+        { "type": "code", "ref": "src/game/nihul156/model.js:233-234 — sh.n += b בלבד" },
+        { "type": "code", "ref": "docs/specs/nihul-gal-4-he.md:42 — האיפיון קבע שיפו מחוץ להר" }
+      ],
+      "child_impact_he": "הילד לא רואה את הקורות הטובות עולות בעולם; ההישג נשאר הודעה קופצת. האיפיון אישר זאת, אבל זה מתנגש בכללים 1 ו-49.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להראות את הבונוס על הרפסודה/הסבלים כשהם מגיעים להר (קורה מסומנת), ומשיכה קצרה של המצלמה אליהם בסוף.",
+      "retest_he": "אחרי ★★★: כשהרפסודה מגיעה, רואים בעולם את הקורות הנוספות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי בטלפון: 1.27 מיליון משולשים, והעולם ממשיך להיות מצויר מאחורי הגיליון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1266720; calls=181" },
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2548562; calls=336" }
+      ],
+      "child_impact_he": "בטלפון חלש הגיליון הפשוט עלול לגמגם, כי העולם כולו ממשיך להיות מצויר מאחוריו.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "בזמן גיליון: להוריד קצב ציור של העולם או לעצור אותו.",
+      "retest_he": "מדידת FPS בטלפון אמיתי עם הגיליון פתוח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "map.json מפנה לקבצים ולאיפיון הלא נכונים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "docs/bdika-klalit/map.json — files: nihul155/*, spec: nihul-gal-3-he.md" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:249 goYafo; src/game/nihul156/yafo-game.js; docs/specs/nihul-gal-4-he.md:5-7" }
+      ],
+      "child_impact_he": "אין השפעה על הילד; בודקים עלולים לבדוק את הקוד הלא נכון.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "לעדכן את השורה: nihul156/index.js, nihul156/yafo-game.js, minigames/frame.js, איפיון גל 4.",
+      "retest_he": "map.json מצביע על הקבצים שבהם goYafo.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל של המשחקון נקי: אי אפשר להצליח בלי לזהות תולעת, קשר בעץ הוא מלכודת אמיתית, וכל קורה נספרת פעם אחת (yafo-game.js:33-56).",
+    "worst": "הפריט לא נפתח בכלל בצילומים, כי קישור הבדיקה לא שותל רפסודה. ובמחשב, גם כשהוא נפתח, זה גיליון טלפון קטן בלי גלגלת ועם תפריט דפדפן בקליק ימני.",
+    "prototype": "יפו מצוירת במלבנים דו־ממדיים, בתג 'טיוטה' (frame.js:151), בלי מצלמה ובלי עקבה בעולם.",
+    "needs_live": ["פתיחת הגיליון בפועל עם רפסודה ביפו, במחשב ובטלפון", "האם העולם מאחור לחיץ באמצע הגיליון", "קליק ימני על הבמה", "גודל חורי התולעת ברמה 3 בטלפון 800×360", "FPS עם הגיליון פתוח"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בבניין הורדוס (שלב 6, שער ניקנור) מצוטט פסוק משיבת ציון על הארזים ליפו.",
+      "rule_or_source": "klalim-he.md כלל 40: 'לא לערבב פסוקים משיבת ציון בבניין הורדוס'; yafo-game.js:11 מצטט 'מִן־הַלְּבָנוֹן אֶל־יָם יָפוֹא' (עזרא ג, ז)",
+      "verified": false
+    },
+    {
+      "claim_he": "דין 'כל עץ שנמצא בו תולעת פסול' הוא בעצי המערכה של המזבח, לא בקורות בניין; הקוד מסמן זאת המחשה, אבל העובדה שמוצגת לילד לא אומרת זאת.",
+      "rule_or_source": "משנה מידות ב, ה; yafo-game.js:4-5,11",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הפריט לא נפתח באף צילום: קישור הבדיקה לא שותל רפסודה ביפו, ולכן אין ראיה חיה. מהקוד: מכניקה הוגנת בלי עקיפה, אבל במחשב זה גיליון טלפון קטן בלי זום, עם תפריט דפדפן בקליק ימני, כשהעולם מאחור ממשיך לזוז ולקבל קליקים. לא מאושר."
+}

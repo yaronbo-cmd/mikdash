@@ -1,0 +1,165 @@
+{
+  "row": "s9:form1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירת המוט, קליק על היתד, גרירת הקיר למעלה)", "result": "pass", "evidence": "measure:profiles.pc.play.drivenBy=pointer, ended=true, stars 3 (scriptLog: rod slid home, stake driven, lift N 450px=90°)" },
+        { "test_he": "הגלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (wheel-out distRatio 4.49, wheel-back חוזר בדיוק)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true, right-drag turnDeg 28.2, canvasOverlay=[]; still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape כולם reacted=false; code:src/game/h109/director.js:399 (רק Esc ורק במבט העל)" },
+        { "test_he": "קליקים לא אובדים ולא גוררים תגובה לא צפויה", "result": "fail", "evidence": "code:src/game/h132/form.js:212 (קליק שמפספס את הקיר בשלב הקירות מעיף את המצלמה לשוט הרחב ומחזיר מבט)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/02-ready.jpg (HUD של כפתורי אפליקציה למעלה, תוויות 10.5px: measure:profiles.pc.hud.smallText); KPX תלוי innerHeight code:src/game/h132/form.js:209" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.stateLost=false, cameraReturned=true; measure:profiles.phone.controls pinch-zoom-out dist 613 + כפתור '↩ חזרה לעבודה'; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (5 חריצי גלגלת: רק קירות אבן של מבנה סמוך, התבנית לא נראית, יד־הרמז על הקיר)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg, still:pc/09-play-mid.jpg; code:src/game/h132/form.js:318 (X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h132/form.js:215 + :163-166 (תפיסת קיר מפעילה closeOn: שוט חדש, חיתוך 0.01 כשהצוות בקיר אחר, בזמן שהעכבר מחזיק את הקיר); code:src/game/h132/form.js:212" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:pc/20-burst-end-2.jpg עד still:pc/27-end.jpg; measure:profiles.pc.stills burst-end dist 47→62; code:src/game/h132/form.js:273" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (קיר על ציר, מוט במסילה, יתד שוקע)", "result": "pass", "evidence": "code:src/game/h132/form-model.js:107-112 (המוט רק פנימה ועד עצירה); code:src/game/h132/form.js:292 (היתד שוקע בשלוש מכות)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/10-hit.jpg, still:pc/09-play-mid.jpg; code:src/game/h132/form.js:302-306 (fixedY לצוות)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h132/form-model.js:34-42 (השהיה 0.6 ש' ובלימה ב-75°-90°); התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:exploit.attempts[0] spam-taps gained=true (+40, hits 2); measure:edge.cases[0] rapid-taps +10; code:src/game/h132/form-model.js:115-122 (יתד = הקשה בלבד, 10 נק'); code:src/game/h132/form-model.js:73 (ברמה 1 קירות E ו-W נתונים)" },
+        { "test_he": "שיפוט הקיר לפי הזווית בפועל, בלי עקיפה", "result": "pass", "evidence": "code:src/game/h132/form-model.js:47-53, :170-192 (שיפוט במנוחה: 89.5-90.5 = 40, מעל 97 נופל ונסדק)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg, still:pc/02-ready.jpg; code:src/game/h132/form.js:13,27 (BOOK.s09)" },
+        { "test_he": "מה שנבנה נשאר ונראה בעולם אחרי המשחקון", "result": "pass", "evidence": "still:pc/27-end.jpg (ארבעה קירות עומדים); code:src/game/h132/world.js:121-124, :133 (formUp: קירות ב-90° ויתדות)" },
+        { "test_he": "נשאר אחרי טעינה מחדש ונראה מהזום", "result": "unknown", "evidence": "measure:edge.cases[3] reload-mid-play scoreKept=false (80→0) אבל הקישור #form1 מוחק שמירה בכל טעינה (shared.md §1); אין צילום זום אחרי הסיום" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף, נשאר רק מה שנבנה (כלל 69)", "result": "fail", "evidence": "still:pc/27-end.jpg (כבש עפר ושתי מזחלות מונחים על התבנית בחזית); code:src/game/h132/world.js:136-140; מנגד code:src/game/h132/form.js:347 מסיר את המוטות והפרופים של המשחקון" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h132/form.js:55-58 (שמירה בכל אירוע, המשך מאותו מצב); code:src/game/h132/form-model.js:85-97" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר; אין תגמול כפול", "result": "fail", "evidence": "still:pc/28-after-end.jpg (מסך סיכום כחול מנותק מהעולם); תגמול כפול בכניסה חוזרת: לא נבדק (meta.edge.reentry חסר)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "measure:edge.cases[0].stuck pointersStillDown=0, nextTapTaken=true; still:phone/09-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1..2] pointersStillDown=0; code:src/game/h132/form.js:341 (cancel משחרר את הקיר)" },
+        { "test_he": "רענון לא שובר ולא נותן ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[3] restartedClean=true, doubled=false; still:phone/12-edge-reload.jpg" },
+        { "test_he": "כניסה חוזרת אחרי סיום בלי תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-meta.edge.reentry שלא קיים" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "גלגלת החוצה במחשב מכניסה את המצלמה לתוך מבנה אבן: התבנית לא נראית",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.probes[0] look.u 0→0.6, away=true, dist 25.7→115" }, { "type": "code", "ref": "src/game/h109/director.js:397" } ],
+      "child_impact_he": "ילד שמגלגל החוצה כדי לראות את העולם רואה קיר אבנים ושלט 'התקרבו כדי להמשיך'. לא רואה את התבנית ולא את ההר. צריך עוד 4-5 חריצים כדי להגיע למבט על.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:111-160 (camStep) ו-:390-397",
+      "fix_he": "בשלבי הביניים של הגלגלת לבדוק הסתרה (קרן מהמטרה למצלמה) ולהרים את המצלמה מעל המכשול, או לקצר את המעבר למבט על.",
+      "retest_he": "5 חריצי גלגלת בכל עמדה של המשחקון: התבנית בפריים ואין קיר שממלא את המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה קופצת ברגע שתופסים קיר או מפספסים אותו",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/form.js:215" }, { "type": "code", "ref": "src/game/h132/form.js:163-166" }, { "type": "code", "ref": "src/game/h132/form.js:212" } ],
+      "child_impact_he": "הילד לוחץ על הקיר כדי להרים, והתמונה מתחלפת בחיתוך לשוט קרוב בזמן שהעכבר עוד מחזיק. קליק שקצת מפספס את הקיר מעיף את המצלמה לשוט הרחב. זה מבלבל בדיוק ברגע העדין.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להחליף שוט רק אחרי שחרור או לפני מגע, לא באמצעו; קליק ריק לא יזיז את המצלמה.",
+      "retest_he": "רצף פריימים סביב תפיסת קיר: המצלמה יציבה עד השחרור; קליק ליד הקיר לא משנה שוט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מקש מקלדת בתוך המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape → reacted=false" }, { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חצים, רווח או Esc ולא קורה כלום. אין קיצור לחזרה, לזום או לפעולה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "במנהל: Esc לחזרה לעבודה/תפריט, +/- או Q/E לזום, חצים לסיבוב מבט; במשחקון: רווח להקשת היתד.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לפחות לחצים, Esc ורווח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב היתדות בלי מיומנות: נקודות על הקשות סתמיות, וברמה 1 רק שני קירות דורשים כישור",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[0] spam-taps: +40, gained=true; exploit.anyGain=true" }, { "type": "measure", "ref": "edge.cases[0] rapid-taps: +10" }, { "type": "code", "ref": "src/game/h132/form-model.js:107-122" }, { "type": "code", "ref": "src/game/h132/form-model.js:73" } ],
+      "child_impact_he": "המוט רק מחליק פנימה עד עצירה והיתד ננעץ בהקשה, אי אפשר לטעות. 40 מתוך 120 נקודות ברמה 1 ניתנות על זה. קירות מזרח ומערב כבר עומדים, אז כל המיומנות ברמה 1 היא שתי הרמות קיר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת ליתד דיוק אמיתי (מקום או עומק, מכות בקצב) עם תוצאה שנראית; לא לתת ניקוד על הקשה שלא כוונה.",
+      "retest_he": "ניסיון ניצול spam-taps: gained=false; הנעצה עקומה מקבלת פחות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר 'לזחול' בבטחה לזווית מושלמת מלמטה",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/form-model.js:174" }, { "type": "code", "ref": "src/game/h132/form.js:209" }, { "type": "guess", "ref": "קיר שנח מתחת ל-88° לא נשפט ואפשר לדחוף אותו שוב בגרירות קטנות; במחשב 0.2° לפיקסל" } ],
+      "child_impact_he": "ילד שמבין את זה מרים לאט בקפיצות קטנות ואין שום מחיר לטעות מלמטה. האתגר הופך לסבלנות ולא לתנופה אחת מדויקת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת מחיר קטן לעצירה מתחת ל-88 (הצוות מתעייף, הקיר שוקע חזרה), או לשפוט מהמנוחה הראשונה ברמות 2-3.",
+      "retest_he": "בדיקה חיה: האם ילדים מגיעים ל'מושלם' בזחילה בלי לשלוט בתנופה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסוף העבודה נשאר על התבנית כבש עפר עם מזחלות (כלי העבודה הבאה)",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/27-end.jpg" }, { "type": "still", "ref": "pc/26-burst-end-8.jpg" }, { "type": "code", "ref": "src/game/h132/world.js:136-140" } ],
+      "child_impact_he": "ברגע התגמול, הקרש והמזחלות חוסמים את החזית של התבנית שנבנתה. לפי כלל 69 בסוף משימה נשאר רק מה שנבנה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להכניס את הכבש והמזחלות רק בתחילת עבודת המילוי, ולא במצב formUp של סוף העבודה הזו.",
+      "retest_he": "צילום הסיום: רק ארבעת הקירות והיתדות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי הסיום מסך סיכום כחול מנותק מהעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/28-after-end.jpg" }, { "type": "code", "ref": "src/game/base141/ui.js:440" } ],
+      "child_impact_he": "אחרי משיכה יפה לאחור מעל התבנית, הכול נעלם למסך כחול עם דמות על במה. בצילום כתוב '0 נקודות' ליד שלושה כוכבים (כנראה ספירה שעוד לא עלתה).",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן מעל העולם, הבניין מאחוריו (כלל 19).",
+      "retest_he": "צילום אחרי הסיום: העולם והתבנית נראים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע: הניקוד נמחק (בקישור הבדיקה); ההמשך בדרך הרגילה לא נבדק",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[3] scoreKept=false (80→0), restartedClean=true" }, { "type": "code", "ref": "src/game/h132/form.js:55-58" } ],
+      "child_impact_he": "בקישור #form1 כל טעינה מתחילה מאפס. בקוד יש המשך מהשמירה, אבל לא ראינו אותו עובד בכניסה רגילה.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/index.js:178",
+      "fix_he": "לבדוק רענון בכניסה דרך העולם (בלי קישור) ולוודא שהיתדות והקירות הנעולים חוזרים.",
+      "retest_he": "שני יתדות, רענון בלי hash: שני היתדות נעוצים והניקוד נשמר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-950 אלף משולשים בנייד, 1.9 מיליון במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.load triangles 951934, calls 227-229" }, { "type": "measure", "ref": "profiles.pc.load triangles 1.81-1.92M, calls 402-502" } ],
+      "child_impact_he": "בטלפון חלש זה עלול לגמגם. כמעט פי 2 מהתקציב של 500 אלף משולשים.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "רמות פירוט למבנים רחוקים ולצוותים, איחוד גאומטריות.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרמת הקיר בגרירה עם השהיה ובלימה, ושיפוט במנוחה לפי זווית אמיתית (89.5-90.5), עובדים טוב גם בעכבר; הגלגלת והכפתור הימני חוזרים בדיוק לעמדה בלי לאבד מצב.",
+    "worst": "חצי מהמשחקון (היתדות) הוא הקשות בלי סיכוי לטעות ועם ניקוד, והמצלמה מתנהגת רע: גלגלת לתוך קיר אבן וחיתוך שוט ברגע התפיסה.",
+    "prototype": "כבש העפר והמזחלות הם קופסאות פשוטות שמונחות על התבנית בסוף; אין מקלדת בכלל; מסך הסיכום הכחול המנותק.",
+    "needs_live": [ "תחושת המשקל וההשהיה של הקיר בעכבר ובאגודל", "האם 'זחילה' מלמטה הורסת את האתגר", "רמות 2 ו-3 (הרוח והנדנוד) לא צולמו בכלל", "רענון בכניסה רגילה מהעולם", "FPS בטלפון אמיתי", "כניסה חוזרת אחרי סיום ותגמול כפול" ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הליבה (הרמת קיר לזווית מדויקת) בנויה נכון ונשלטת היטב בעכבר, אבל שלב היתדות לא דורש מיומנות ונותן ניקוד על הקשות. המצלמה נכנסת לקיר בגלגלת וקופצת ברגע התפיסה, אין מקלדת, ובסוף נשארים על התבנית כבש ומזחלות ומסך סיכום מנותק. רמות 2 ו-3 לא נבדקו."
+}

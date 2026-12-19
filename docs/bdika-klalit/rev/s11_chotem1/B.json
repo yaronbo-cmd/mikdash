@@ -1,0 +1,446 @@
+{
+ "row": "s11:chotem1",
+ "reviewer": "B",
+ "itemType": "skill",
+ "scores": {
+  "5": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר בצורה צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js:87-119 (עכבר אחד לא יכול גם ללחוץ על ראש המקדח וגם למשוך את הקשת; הלחץ רק ממקש רווח)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=11.88; still:pc/03-wheel-out.jpg"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=true; still:pc/04-right-drag.jpg (אין תפריט בצילום)"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys (חצים, WASD, Esc: reacted=false); code:src/game/h134/chotem.js:118 רווח בלבד, ולא מוסבר בשום מקום (:199)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem.js:199 שורת ההוראה מדברת על 'אגודל' גם במחשב; still:pc/02-ready.jpg"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת וקליקים לא אובדים",
+     "result": "unknown",
+     "evidence": "code:src/game/h113/acts.js:31-60 (מאזיני חלון בלכידה); הרובוט שיחק דרך act.down/move ישירות (tools/p134-chotem.cjs:14-18), לא בעכבר אמיתי"
+    },
+    {
+     "test_he": "ממשק לא נשבר בגודל חלון אחר",
+     "result": "unknown",
+     "evidence": "guess: יעדי האחיזה לפי px360 (chotem.js:77), לא צולם גודל חלון אחר במחשב"
+    }
+   ]
+  },
+  "6": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בגלגלת וחזרה בלי לאבד מצב",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true"
+    },
+    {
+     "test_he": "זום החוצה בצביטה",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=1, look.u 0→0; still:phone/03-pinch-zoom-out.jpg זהה ל-02"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים ואין חיתוך או הסתרה",
+     "result": "fail",
+     "evidence": "still:pc/04-right-drag.jpg (דמות ופנס מכסים חצי מסך, הספלים זעירים); measure:profiles.pc.controls.cameraReturned=false"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע",
+     "result": "pass",
+     "evidence": "still:pc/10-play-mid.jpg (ראש המקדח, הקשת והספלים ברורים, כל ספל כ-14% מהרוחב)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.stills play 07-14 cam.pos קבוע [95,8.2,24.6]; code:src/game/h109/director.js:170-174 (מבט רק בכפתור ימני או בחצי ימין שלא נלקח)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "code:src/game/h134/chotem.js:161 (סרט סיום eye/aim מעל השולחן); אין צילום סיום במחשב (play.timedOut=true), ובטלפון כרטיס הסיכום מכסה את העולם"
+    }
+   ]
+  },
+  "10": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה",
+     "result": "fail",
+     "evidence": "still:pc/10-play-mid.jpg (המקדח נכנס לתוך הנוזל, טבעת הנקב צפה על פני המים; אין חוטם בתחתית); code:src/game/h134/chotem.js:46,166,186"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "unknown",
+     "evidence": "code:src/game/h134/chotem.js:166 (המקדח שוקע 4 עד 16 מ\"מ לפי הלחץ) — תחושה דורשת בדיקה חיה"
+    },
+    {
+     "test_he": "אין הגרלה, התוצאה לפי הפעולה",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem-model.js:36-47 (חישוב דטרמיניסטי, D/20 לכל משיכה)"
+    },
+    {
+     "test_he": "אי אפשר להצליח או לצבור ניקוד בלי המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem-model.js:51-52,59 + chotem.js:145 (כל בדיקה אחרי משיכה נספרת ונותנת לפחות 10); damage capped 80 (shared.md §7)"
+    }
+   ]
+  },
+  "12": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "still:pc/03-wheel-out.jpg (השולחן על ריצוף העזרה, קירות סביב); code:src/game/h134/world.js:116-133"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "unknown",
+     "evidence": "code:src/game/h134/world.js:112-115,148 (הספלים ליד הקרן לפי st.cups.on); אין צילום שמראה אותם, ורענון דרך #chotem1 מוחק את השמירה (edge.cases[reload].scoreKept=false)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "unknown",
+     "evidence": "code:src/game/h134/chotem.js:216 (המקדח, הידית וספלי העבודה מוסרים, הצוות מתפזר) אבל world.js:116-133 השולחן, הסוכך, המעמד, האגן והמדפים נשארים לתמיד; אין צילום סיום"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "pass",
+     "evidence": "code:src/game/h134/chotem.js:35-37,208 (שמירת מצב הספלים כל שנייה וחידוש 'resume')"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem-model.js:51-52 (ניקוד על כל בדיקה חדשה, גם אחרי ספל חדש: key כולל rejects.length)"
+    },
+    {
+     "test_he": "אין מסך מנותק או הבהוב במעבר",
+     "result": "fail",
+     "evidence": "still:phone/10-edge-rapid-taps.jpg, phone/12-edge-cancel-mid-drag.jpg (כרטיס כחול על כל המסך, העולם לא נראה); code:src/game/base141/css.js:10"
+    }
+   ]
+  },
+  "16": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], phone אותו דבר, edge.consoleErrors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול",
+     "result": "pass",
+     "evidence": "measure:edge.cases[rapid-taps].delta.score=200 (בונוס 3 כוכבים אחד, 80→280), pointersStillDown=0"
+    },
+    {
+     "test_he": "שחרור או ביטול באמצע גרירה לא משאירים פעולה תקועה",
+     "result": "unknown",
+     "evidence": "measure:edge.cases[release-mid-drag].before.phase=film (נבדק אחרי סוף המשחקון, לא בתוכו); code:src/game/h134/chotem.js:110-113,212 מנקה pr/bow/hd"
+    },
+    {
+     "test_he": "רענון באמצע לא שובר מצב",
+     "result": "unknown",
+     "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, scoreKept=false — הקישור #chotem1 עצמו מוחק שמירה (shared.md §1), כך שהחידוש לא נבדק"
+    },
+    {
+     "test_he": "כניסה חוזרת לא נותנת תגמול כפול",
+     "result": "fail",
+     "evidence": "code:src/game/h134/chotem-model.js:51-52 + chotem.js:147 (ספל רחב מדי → ספל חדש → סדרת בדיקות חדשה שכל אחת נספרת)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "במחשב אי אפשר לקדוח בעכבר, והרווח לא מוסבר",
+   "dim": 5,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:87-96 (עכבר = אצבע אחת: ראש המקדח או הקשת, לא שניהם)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:118-119 (הלחץ במחשב רק ממקש רווח)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:199 (השורה: 'אגודל אחד לוחץ... השני מושך', אין בדיקת MOUSE)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:172 (כפתור ימני = מבט, למשחקון אין mouseRight)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "tools/p134-chotem.cjs:14-18 (הרובוט קדח באצבעות מדומות, לא בעכבר)"
+    }
+   ],
+   "child_impact_he": "ילד במחשב גורר את הקשת בעכבר, המקדח מחליק, כל משיכה היא שריטה ונזק. הוא לא יודע שצריך להחזיק רווח, ולכן לא יפרוץ אף פעם.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h113/acts.js:17 (MOUSE קיים, אבל שורות ההוראה של שלבים 5-14 לא משתמשות בו)",
+   "fix_he": "במחשב: שורה משלו ('החזק רווח ומשוך את הקשת בעכבר') ויד־רמז על מקש. או: לחיצה ימנית מוחזקת = לחץ, כמו באיפיון (כפתור ימני בזמן ששמאל מוחזק).",
+   "retest_he": "עכבר אמיתי ומקלדת, בלי api: לפרוץ ספל מים ברמה 1 בתוך 60 שניות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "החזקת רווח מעלה את הלחץ לבד ל-3 וקורעת את הספל",
+   "dim": 5,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:26 SPACE: [0.25, 0.6]"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:119 (הלחץ לפי משך ההחזקה: אחרי 0.6 שניות = 3)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem-model.js:32 (לחץ 3 קורע בזמן הפריצה בכל רמה, ותמיד ברמות 2-3; ברמה 3 גם לחץ 2 בזמן הפריצה)"
+    }
+   ],
+   "child_impact_he": "משיכה אחת היא 240 פיקסלים במסך 1600. מי שמחזיק רווח ומושך כמה משיכות עובר תוך חצי שנייה ללחץ 3 והספל נקרע. ברמה 3 הוא צריך לשחרר ולהקיש רווח לפני כל משיכה מתוך 18. זה לא כישור, זה מלכודת.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לחץ שנשאר קבוע: מקשים 1/2/3, או גלגלת בזמן שהכפתור מוחזק משנה את הלחץ, וכדורי המד מראים אותו.",
+   "retest_he": "רמה 3 במחשב: פריצה בלחץ 1 בלי קריעה, בהחזקה רצופה של המקש.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צביטה בטלפון לא מרחיקה את המצלמה במשחקון הזה",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[pinch-zoom-out].change: moved=0, distRatio=1, look.u 0→0"
+    },
+    {
+     "type": "still",
+     "ref": "phone/03-pinch-zoom-out.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:425 (אין צביטה כש-act.holds() אמת)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:95-96 (אצבע שנייה בכל מקום הופכת לקשת או ללחץ, ואז holds() אמת)"
+    }
+   ],
+   "child_impact_he": "ילד שצובט כדי לראות את העולם מקבל קידוח במקום זום. כלל 53 של בעל המשחק (זום החוצה בכל משחקון) לא מתקיים בטלפון.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:425",
+   "fix_he": "צביטה (שתי אצבעות שמתקרבות זו לזו) מנצחת את 'האצבע השנייה בכל מקום'; או לקבל את האצבע השנייה כקשת רק אם היא זזה לרוחב.",
+   "retest_he": "בטלפון 800×360: צביטה במרכז המסך ← מבט על, וחזרה למשחקון בלי שינוי בספלים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מבט בכפתור ימני מכניס דמות ופנס לפריים ולא חוזר",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/06-after-keys.jpg (14 שניות משחק אחר כך, אותה מצלמה)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.cameraReturned=false; probes[right-drag].after.look.play=true"
+    }
+   ],
+   "child_impact_he": "אחרי סיבוב קטן הילד רואה ירך של עובד ופנס מסנוור, הספלים קטנים כמו זבוב, והמשחק עדיין 'פעיל'. אין כפתור חזרה בפריים.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:189 figGate (בודק רק u 0 ו-0.3, לא סיבוב)",
+   "fix_he": "להסתיר דמויות שנכנסות בין המצלמה לשולחן בכל זווית מבט; לחזור לעמדת העבודה כשמשחררים את הכפתור הימני, או להציג '↩ מבט רגיל'.",
+   "retest_he": "גרירה ימנית של 30 מעלות לכל צד: אין דמות על השולחן, ושחרור מחזיר את המצלמה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אפשר לצבור ניקוד בלי לקדוח נכון: בדיקה אחרי כל משיכה",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem-model.js:51-52 (כל זוג קטרים חדש נספר; המפתח כולל rejects.length)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem-model.js:59 (ציון 'ok' = 10 גם לבדיקה כושלת, גם כששני הספלים אטומים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:145-147"
+    },
+    {
+     "type": "code",
+     "ref": "docs/bdika-klalit/shared.md §7 (הנזק מוגבל ל-80 למשחקון, הרווח לא)"
+    }
+   ],
+   "child_impact_he": "בן 13 יגלה מהר: משיכה, בדיקה, משיכה, בדיקה. כ-27 בדיקות נותנות בערך 360 נקודות לעומת 280 במשחק מושלם. ספל שהורחב מדי מתחלף בחדש ופותח סדרת בדיקות חדשה, כך שאפשר לצבור בלי סוף.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h134/kit11.js:22 award (אותו דפוס בכל ערכות שלבים 10-14)",
+   "fix_he": "לתת ניקוד רק לבדיקה הטובה ביותר או לבדיקה שעוברת; בדיקה כושלת = 0 נקודות ורק המחשה; תקרה לנקודות במשחקון.",
+   "retest_he": "תסריט: בדיקה אחרי כל משיכה, ואחר כך ספל רחב מדי ושוב. סך הנקודות קטן ממשחק מושלם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הסיכום הוא מסך כחול מלא שמסתיר את העולם",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/10-edge-rapid-taps.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/12-edge-cancel-mid-drag.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/base141/css.js:10 (.b41-bg רקע אטום על כל המסך)"
+    }
+   ],
+   "child_impact_he": "במקום לראות את שני הספלים עולים אל הקרן, הילד מקבל כרטיס על רקע כחול שאין בו עולם. זה נגד כלל 19 ('כרטיס קטן, והבניין מאחוריו').",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/base141/ui.js:440 summary()",
+   "fix_he": "כרטיס קטן ושקוף למחצה בפינה, והמצלמה מראה את הספלים במקומם ליד הקרן.",
+   "retest_he": "סיום רמה 1: בצילום הסיכום רואים את המזבח והספלים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "המקדח קודח לתוך הנוזל והנקב מצויר על פי הספל, לא בחוטם",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/10-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:46 (טבעת הנקב בגובה CUP_R*1.72, בפי הספל)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:166 (המקדח יורד לתוך הספל)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:186 (הזרם יוצא מתחת לספל)"
+    }
+   ],
+   "child_impact_he": "הילד קודח באמצע הספל, הטבעת צפה על פני המים, והזרם יוצא מלמטה. לא ברור איפה החוטם ומה בדיוק נקדח.",
+   "systemic": false,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "חוטם אמיתי בתחתית הספל, מקדח שעומד עליו, וטבעת הנקב על פיו.",
+   "retest_he": "צילום של רמה 1: המקדח נוגע בחוטם, והזרם יוצא מאותה נקודה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בית המלאכה נשאר בעולם לתמיד אחרי העבודה (כלל 69 לא ברור)",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/world.js:116-133 (שולחן, סוכך, מעמד, אגן ומדפים מצוירים תמיד אם !own.workshop)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/chotem.js:216 (רק המקדח, הידית וספלי העבודה יורדים)"
+    }
+   ],
+   "child_impact_he": "אחרי שהספלים עלו למזבח, השולחן, הסוכך והאגן נשארים בעזרת הנשים. אם בעל המשחק רואה בהם פיגום, זה נגד כלל 69. אם זו תחנה פתוחה (כלל 2), זה תקין.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להחליט: תחנה קבועה או כלים. אם כלים — להוריד את הסוכך והאגן בסוף השלב ולהשאיר רק את מדף הספלים.",
+   "retest_he": "צילום מבט על אחרי סיום שלב 11 ואחרי טעינה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס משולשים גבוה מהתקציב בנייד ובמחשב",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[play-mid].triangles=1812884, calls=261"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[play-mid].triangles=876478, calls=125"
+    }
+   ],
+   "child_impact_he": "בטלפון חלש ייתכן גמגום. קריאות הציור בתוך התקציב (300), המשולשים פי 1.75 מהתקציב בטלפון. זה מהעולם, לא מהמשחקון.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להסתיר את מה שמחוץ למבט בזמן משחקון סגור (LOD או culling לדמויות ולמבנים הרחוקים).",
+   "retest_he": "מדידת renderer.info בטלפון אמיתי ו-FPS.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הגלגלת עובדת יפה: זום החוצה וחזרה בדיוק לאותה עמדה, בלי לאבד מצב (measure wheel-back.backToStart.moved=0). החוקים עצמם דטרמיניסטיים והוגנים.",
+  "worst": "במחשב אין דרך מובנת לקדוח: עכבר אחד לא נותן לחץ, מקש הרווח לא מוסבר, והחזקתו קורעת את הספל.",
+  "prototype": "המקדח עשוי גליל, קונוס וטבעת, קודח לתוך הנוזל במקום בחוטם, והנקב מצויר על פי הספל. הסיכום הוא כרטיס כחול מנותק מהעולם.",
+  "needs_live": [
+   "קידוח אמיתי בעכבר ומקלדת ברמות 1-3",
+   "צביטה אמיתית בטלפון בזמן המשחקון",
+   "תחושת המשקל והשריקה של המקדח",
+   "האם הסיכום באמת מראה '0 נקודות' ו-2 כוכבים אחרי 280 נקודות (בצילום כן; ייתכן שזה ארטיפקט של הרובוט)",
+   "שמירה וחידוש באמצע עבודה בלי קישור שמוחק שמירה",
+   "FPS בטלפון אמיתי עם 876 אלף משולשים",
+   "רמות 2 ו-3 (לא צולמו: row time budget)"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "במחשב המשחקון כמעט לא שמיש: עכבר אחד לא יכול לקדוח, מקש הרווח לא מוסבר והחזקתו קורעת את הספל. בטלפון הצביטה לא מרחיקה את המצלמה, ואפשר לצבור ניקוד על ידי בדיקה אחרי כל משיכה. הגלגלת והשמירה באמצע עבודה עובדות."
+}

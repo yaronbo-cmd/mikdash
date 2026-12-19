@@ -1,0 +1,191 @@
+{
+  "row": "ulam:stage=1ulam",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "קליק על כרטיס, לשונית וחץ חזרה עובד וצפוי, עם צליל תוך פחות מ-15 מ״ש", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..4].firstFeedback.dWallMs=2..11; still:pc/08-tab--ulam.jpg, pc/10-tab--hayei.jpg, pc/11-hit.jpg" },
+        { "test_he": "גלגלת העכבר מגלגלת את שורת הכרטיסים (במסך הזה הגלגלת אמורה לגלול, אין זום)", "result": "fail", "evidence": "still:pc/02-ready.jpg זהה ל-pc/03-wheel-out.jpg אחרי 5 נקישות גלגלת על מרכז השורה; code:src/game/ulam/hall.js:249 (scrollLeft -= deltaY) מול scroll-snap-type:x mandatory ב-hall.js:454: צעד של 120px קטן מחצי כרטיס (484px) ולכן נצמד חזרה (השערה לגבי הסיבה)" },
+        { "test_he": "כפתור ימני לא פותח תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:338 מונע contextmenu רק בתוך מעשה או הליכה; אין אף מטפל contextmenu תחת src/game/ulam (grep)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc חוזר, Enter פותח כרטיס, חצים עוברים בין כרטיסים)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false, arrows.reacted=false; code:src/game/ulam/hall.js:167 הכרטיס הוא div עם role=button ו-tabindex אבל בלי keydown; אין keydown ב-hall.js/index.js" },
+        { "test_he": "גרירה לא מתפרשת כקליק", "result": "fail", "evidence": "still:pc/05-left-drag-right-side.jpg גרירה שמאלית של 288px על השורה פתחה את מסך לוח האוצר; measure:profiles.pc.controls.stateLost=true; code:src/game/ulam/hall.js:205 click בלי סף תנועה" },
+        { "test_he": "נראה כמו מסך משחק במחשב ולא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:pc/01-open.jpg; code:src/game/ulam/kit.js:117 fitScale, src/game/ulam/index.js:130 onResize" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך תפריט ב-DOM בלי מצלמה (ulam לא מייבא three); זום ומבט סביב לא חלים. הבדיקות של הרובוט הראו אפס תזוזה, כצפוי.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; map.json notes: DOM-only screen" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "אין פיזיקה במסך הזה; נבדק רק ניצול: פתיחת משחקים ושלבים נעולים בלי לעבוד בשבילם.",
+      "tests": [
+        { "test_he": "התנגשויות, ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/ulam/hall.js (DOM בלבד)" },
+        { "test_he": "אי אפשר לקבל פרס בלי לבצע: אין תשלום כפול על אותה ריצה", "result": "pass", "evidence": "code:src/game/ulam/model.js:252 settle לפי runId; model.js:212 claimRoad עם רשימת claimed; model.js:236 bniyaSync לפי הפרש" },
+        { "test_he": "אי אפשר לעקוף נעילה", "result": "fail", "evidence": "code:src/game/ulam/hall.js:165 open = isOpen || H.direct===id; src/game/ulam/index.js:156 nextLevel פותח שלב נעול כש-direct===id; index.js:309 hashchange → fromHash: שינוי ה-# בשורת הכתובת בלי רענון פותח משחק או שלב נעול" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "na", "evidence": "docs/specs/mischakei-beinayim-he.md §1.1: האולם בנוי במכוון כמסך נפרד בסגנון Brawl Stars; still:pc/01-open.jpg רקע ציור דו-ממדי (hall.js:33)" },
+        { "test_he": "מה שנבנה נשאר; כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/hall.js — המסך לא בונה דבר בעולם ואין בו כלים או פיגומים" },
+        { "test_he": "יציאה באמצע לא מוחקת; התשלום נשמר לפני שרשרת הסיום", "result": "pass", "evidence": "code:src/game/ulam/index.js:231 B.persist() לפני playChain (:238); base.js:28 persist → game.save" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:252 (runId), model.js:212, model.js:236" },
+        { "test_he": "ההתקדמות לא אובדת ברענון", "result": "fail", "evidence": "code:src/game/index.js:188-189 כל כתובת עם #stage=1 מוחקת את השמירה (store.remove) בטעינה; closeHall מוריד רק את #ulam ומשאיר #stage=1 (src/game/ulam/index.js:131-138); measure:v2.errors 'edge cases skipped' — הרענון לא צולם" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר בין האולם למשחק", "result": "unknown", "evidence": "code:src/game/ulam/index.js:141-152 כרטיס שגדל 0.3 שניות; דורש בדיקה חיה" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; meta.errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות כפל", "result": "pass", "evidence": "code:src/game/ulam/index.js:163 play() חסום ב-running; index.js:143-149 הכרטיס הגדל מכסה את הכרטיס בקליק השני (השערה, לא נבדק בריצה: v2.errors edge cases skipped)" },
+        { "test_he": "רענון לא שובר מצב", "result": "fail", "evidence": "code:src/game/index.js:189 (#stage=1 מוחק שמירה)" },
+        { "test_he": "כניסה חוזרת לאולם אחרי סגירה ואחרי משחק", "result": "pass", "evidence": "still:pc/06-after-keys.jpg, pc/12-end-budget.jpg; code:src/game/ulam/index.js:109-138 openHall/closeHall בונים מחדש; index.js:244-246" },
+        { "test_he": "המשחק מאחור מוחזק בזמן שהאולם פתוח", "result": "pass", "evidence": "code:src/game/ulam/base.js:96 hold → src/game/index.js:5238 overlayOn(on,true) → main.js:897 pauseWorld; המעבר film→act bkia1 שנמדד (profiles.pc.controls.stateAfter) הוא תוצר של __T.simulate של הרובוט שעוקף את ההשהיה (main.js:844, 1161)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לגלול את שורת הכרטיסים: הגלגלת לא מזיזה אותה ואין חיצים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg לעומת pc/03-wheel-out.jpg: אותו מיקום כרטיסים אחרי 5 נקישות גלגלת" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls: כרטיס 'נדבכי גזית · יעד היום' ב-box [-401,191,484,613] off-screen" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:249 (scrollLeft -= deltaY) + hall.js:454 scroll-snap-type:x mandatory" },
+        { "type": "guess", "ref": "הסיבה: כל נקישה (120px) קטנה מחצי כרטיס והגלילה נצמדת חזרה לאותו כרטיס" }
+      ],
+      "child_impact_he": "ילד במחשב רואה כרטיס חתוך משמאל (נדבכי גזית, עם 'יעד היום') ולא מצליח להגיע אליו: הגלגלת לא עושה כלום, גרירה בעכבר לא גוללת, ואין חיצים. נשאר לו רק 'כל המשחקים'.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": "src/game/ulam/hall.js:249",
+      "fix_he": "לצבור את הגלגלת ולגלול כרטיס שלם לכל נקישה (scrollBy עם behavior smooth לרוחב כרטיס), ולהוסיף חיצי ימין/שמאל במחשב.",
+      "retest_he": "1600×900 עכבר: 3 נקישות גלגלת על השורה — כרטיס גזית נכנס במלואו למסך; נקישה הפוכה מחזירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גרירה בעכבר על כרטיס נחשבת לקליק ופותחת משחק",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg (מסך לוח האוצר נפתח אחרי גרירה של 288px)" },
+        { "type": "measure", "ref": "profiles.pc.controls.stateLost=true" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:205 click בלי סף תנועה" }
+      ],
+      "child_impact_he": "ילד שמנסה 'לגרור' את השורה כמו בטלפון נזרק פתאום למסך משחק שלא בחר.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": "src/game/ulam/hall.js:205",
+      "fix_he": "לבטל קליק אחרי תנועה של יותר מ-8px, ובעכבר לתת לגרירה לגלול את השורה.",
+      "retest_he": "גרירה של 300px על כרטיס בעכבר: השורה זזה ושום משחק לא נפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא חוזר, Enter לא פותח כרטיס, חצים לא עוברים בין כרטיסים",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: escape/arrows/space reacted=false" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:167 (div role=button tabindex=0 בלי keydown); אין keydown ב-src/game/ulam/hall.js ו-index.js" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מצפה ש-Esc יחזיר אחורה ושחצים יזיזו את הבחירה; כאן רק העכבר עובד.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/hall.js:167",
+      "fix_he": "Esc = closeTop/חזרה, חצים = גלילה לכרטיס הבא, Enter/רווח על כרטיס בפוקוס = קליק.",
+      "retest_he": "באולם: חץ שמאלה מביא את הכרטיס הבא, Enter פותח אותו, Esc חוזר לאולם ואז לעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני באולם פותח את תפריט הדפדפן",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338 (מונע רק בתוך מעשה או הליכה); אין contextmenu תחת src/game/ulam" }
+      ],
+      "child_impact_he": "קליק ימני מקפיץ תפריט 'שמור בשם / בדוק' — מרגיש כמו דף אינטרנט ולא כמו משחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "preventDefault ל-contextmenu על .u142 (ובכל מסך DOM של המשחק).",
+      "retest_he": "קליק ימני על האולם: שום תפריט לא נפתח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון על הקישור של האולם (#stage=1#ulam) מוחק את כל השמירה, כולל הכתרים",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:188-189 #stage=1 → store.remove(keyOf())" },
+        { "type": "code", "ref": "src/game/ulam/index.js:131-138 closeHall מסיר רק את #ulam ומשאיר #stage=1" },
+        { "type": "measure", "ref": "v2.errors: 'edge cases skipped: row time budget' — לא צולם" }
+      ],
+      "child_impact_he": "ילד ששיחק דרך הקישור הזה ולחץ F5 מאבד את כל הכתרים, הדרגות והמכושים. בכניסה רגילה מהעולם זה לא קורה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/index.js:189",
+      "fix_he": "למחוק את השמירה רק בטעינה הראשונה של קישור הבדיקה (דגל ב-sessionStorage), או להסיר את #stage=1 מהכתובת אחרי האתחול.",
+      "retest_he": "לפתוח #stage=1#ulam, לשחק משחק אחד, לרענן: הכתרים נשארים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שינוי ה-# בשורת הכתובת פותח משחקים ושלבים נעולים ומשלם עליהם כתרים",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hall.js:165 open = isOpen || H.direct===id" },
+        { "type": "code", "ref": "src/game/ulam/index.js:156 nextLevel: !n.locked || direct===id" },
+        { "type": "code", "ref": "src/game/ulam/index.js:309 addEventListener('hashchange', fromHash) — בלי רענון, ולכן בלי מחיקת שמירה" }
+      ],
+      "child_impact_he": "ילד בן 13 שמגלה את זה מדלג על דרך הכתרים ומשחק במשחקים ובשלבים שלא הרוויח; הפתיחה מאבדת ערך.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לכבד את direct רק בבניית בדיקה (דגל dev), או לא לשלם כתרים על ריצה שנפתחה בקישור ישיר לשלב נעול.",
+      "retest_he": "במשחק רץ עם 0 כתרים להחליף # ל-#chafira8: המשחק נשאר נעול או ששום כתר לא משולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם מתחת לאולם כבד (כ-2 מיליון משולשים במחשב), אבל מוחזק בזמן שהאולם פתוח",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=183, triangles=1,984,404; profiles.phone.load[ready]: calls=97, triangles=991,460 (מעל תקציב 500 אלף)" },
+        { "type": "code", "ref": "src/game/ulam/base.js:96 hold → src/game/index.js:5238 → src/main.js:897 pauseWorld; main.js:812 הלולאה עוצרת" }
+      ],
+      "child_impact_he": "לפי הקוד העולם לא מצויר כשהאולם פתוח, כך שהאולם עצמו (DOM ו-canvas דו-ממדי) קל. העומס הוא של העולם ולא של המסך הזה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:897",
+      "fix_he": "אין צורך בתיקון באולם; לבדוק במכשיר שהעצירה באמת חלה ושהחזרה לעולם לא קופצת.",
+      "retest_he": "בטלפון אנדרואיד: האולם פתוח 60 שניות, הטלפון לא מתחמם וה-FPS של ה-DOM חלק; סגירה מחזירה את העולם בלי קפיצה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השמירה והתשלום מוגנים היטב: כל ריצה משולמת פעם אחת לפי runId ונשמרת לפני שרשרת הסיום, והעולם מאחור מוחזק בזמן שהאולם פתוח. אין שגיאות קונסול.",
+    "worst": "במחשב השורה לא נגללת: הגלגלת נצמדת חזרה, גרירה פותחת משחק במקום לגלול, ואין חיצים או מקלדת — כרטיס 'נדבכי גזית · יעד היום' נשאר חתוך מחוץ למסך.",
+    "prototype": "המסך נבנה לטלפון והוגדל למחשב: אין Esc, אין חיצים, אין Enter על כרטיס, וקליק ימני פותח את תפריט הדפדפן.",
+    "needs_live": [
+      "גלגלת עכבר אמיתית (Windows, 100px לנקישה) ומשטח מגע: האם השורה נגללת בכלל",
+      "קליק ימני: האם נפתח תפריט דפדפן",
+      "המעבר כרטיס → מסך משחק (0.3 שניות): הבהוב או מסך ריק",
+      "שהעולם באמת עוצר בזמן האולם בטלפון אמיתי (חום וסוללה)",
+      "רענון באמצע וכניסה חוזרת (הרובוט דילג על מצבי קצה)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך האולם יציב ומגן מפני תגמול כפול, אבל השליטה במחשב חלשה: הגלגלת לא גוללת את שורת הכרטיסים, גרירה פותחת משחק, ואין מקלדת או חסימת תפריט ימני. רענון על הקישור #stage=1#ulam מוחק את כל השמירה, ושינוי ה-# פותח משחקים נעולים. מצלמה לא חלה (מסך DOM)."
+}

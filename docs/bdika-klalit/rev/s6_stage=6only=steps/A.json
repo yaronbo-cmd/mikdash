@@ -1,0 +1,244 @@
+{
+  "row": "s6:stage=6only=steps",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h128/steps.js:234-270 (גרירת התבנית, הקשה על אבן, גרירת אבן, מוטות: הכול על העולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/h128/steps.js:131,332 (רדיוס תפיסה 44px לתבנית ולמגש: עובר) | measure:profiles.phone.hud.smallTargets (שבבי ה-HUD בגובה 34px, מרווח 5-6px; ב-640: מרווח 2px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h128/steps.js:257-258 (התבנית והאבן זזות לפי קרן מהאצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true | still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור או ביטול אצבע באמצע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, cancel-mid-drag כנ\"ל" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg, phone/08-play-ring-misfit.jpg, phone640/02-ready.jpg | measure:profiles.phone.eventLog.inputs[1..17].target=button.gm-pill.attn (16 נגיעות על האבן s1.0 נבלעו בתווית המטרה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: שלב המוטות (שני אגודלים) לא צולם בטלפון; הרובוט נתקע בצעד הראשון" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h128/steps.js:435 (12 מילים), :328 (18 מילים), :381 (17 מילים), :263 (9-17 מילים) | still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h109/director.js:183,473,575 (היד נעלמת בכל נגיעה שהמשחקון לוקח, גם הקשה על אבן ולא גרירת התבנית)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h128/steps.js:438 (היד מתנדנדת 40px שמאלה ו-30px למטה, הרחק מהאבנים שנמצאות מימין) | still:phone/02-ready.jpg | code:steps.js:322-382 (לשורה ולשני המוטות אין יד בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h128/steps.js:263 + still:phone/09-play-ring-light.jpg (אחרי אבן לא מתאימה המשחק אומר לסמן אותה) | still:pc/30-end.jpg, pc/31-after-end.jpg (מסך סיום בלי כפתור המשך)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "still:phone/08-play-ring-misfit.jpg, pc/10-play-ring-misfit.jpg (קו אור צהוב, התבנית מתנדנדת) | code:src/game/h128/steps.js:121" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h128/steps.js:263 (ההוראה 'הקישו על האבן שמתחת לתבנית כדי לסמן' מוצגת גם אחרי אי־התאמה) | code:steps.js:284 (סימון אבן שגויה: אין שום תגובה) | code:steps.js:353 (אבן רופפת: רק צליל tap)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h128/steps.js:263 (גוררים את התבנית שוב לאבן אחרת), :356-370 (מרימים אבן שהונחה)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h128/steps.js (אין טיימר; רק 0.8 שניות דחיפה בכוח בפינה תקועה שוברות אותה: model.js:667)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h128/steps.js:400-401 (X.loss מוריד 20 נקודות על פינה שבורה או סדק) | code:src/game/h109/director.js:959" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.state.phase=act, nextTapTaken=true | measure:exploit.anyGain=false" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, בלי אותיות הפוכות", "result": "pass", "evidence": "still:phone/02-ready.jpg, phone/09-play-ring-light.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות הסרגל 10.5px, 'המטרה' 11px; ב-640: 10px) | שורת ההוראה 17px: עוברת" },
+        { "test_he": "טקסט לא נחתך", "result": "unknown", "evidence": "code:src/game/h109/director.js:492 (white-space:nowrap); הערכה: שורת השורה (99 תווים) כ-750px ושורת המוטות כ-670px, רחבות מ-640px; לא צולם" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט שמנת על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h128/steps.js:121 (אי־התאמה: קו אור + נדנוד + צליל חלול); קו אדום של תפר מעל תפר: לא נבדק בצילום" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: מסך 'מושלם!' עם קרניים (pc/22-burst-end-1.jpg); קצב ההבהוב דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h128/model.js:65 (השורה הראשונה היא ציטוט 'מוקפות כחצי גורן עגולה (מידות ב, ה)'), steps.js:328,381 (משפטים ארוכים ומורכבים)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h128/steps.js:328,352,381 ('לסירוגין', 'אבן הסגירה', 'התפר פעור', 'המוט המקדים', 'גורן' בלי המחשה); 'תבנית' מומחשת ביד: still:phone/02-ready.jpg" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h128/model.js:81 (תוויות נזק עובדתיות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון תווית 'המטרה' מכסה את אבני המגרש ובולעת את הנגיעות",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/08-play-ring-misfit.jpg" },
+        { "type": "still", "ref": "phone640/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[1..17]: 16 נגיעות על האבן s1.0 ב-442,96 הגיעו ל-button.gm-pill.attn; profiles.phone.play.timedOut=true, ended=false" }
+      ],
+      "child_impact_he": "בטלפון השורה הרחוקה של האבנים והבנאי נמצאים מתחת לתווית המטרה. הילד נוגע באבן ושום דבר לא קורה. במחשב אותו משחקון נגמר במושלם, בטלפון הרובוט לא עבר את הצעד הראשון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-pill בסרגל העליון) + הצילום camOf(i,'yard') ב-src/game/h128/steps.js:29,433",
+      "fix_he": "בזמן משחקון להקטין או להסתיר את תווית המטרה, ולמסגר את המגרש בטלפון כך שכל האבנים מתחת ל-110px העליונים.",
+      "retest_he": "בטלפון 800×360 ו-640×360: כל אבן במגרש פנויה מ-HUD, ונגיעה בכל אבן מגיעה למשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברגע הטעות המשחק אומר לסמן את האבן הלא נכונה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/steps.js:263 (hintMark מוצג בהנחה הראשונה של התבנית, בלי לבדוק אם היא מתאימה)" },
+        { "type": "still", "ref": "phone/09-play-ring-light.jpg (קו האור דולק ובשורה: 'הקישו על האבן שמתחת לתבנית כדי לסמן אותה בגיר')" }
+      ],
+      "child_impact_he": "הילד מניח את התבנית על אבן לא נכונה, ומיד מקבל הוראה לסמן אותה. הוא מסמן, ואין שום תגובה לסימון השגוי. הטעות מתגלה רק בשורה, והמושלם כבר אבד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "באי־התאמה: שורה קצרה 'קו אור: אבן ממעלה אחרת. נסו אבן אחרת'. את הוראת הסימון להציג רק אחרי התאמה ראשונה. סימון אבן שגויה: נדנוד וצליל חלול.",
+      "retest_he": "מניחים את התבנית קודם על אבן לא מתאימה: ההוראה מפנה לאבן אחרת ולא לסימון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות ארוכות: 12 עד 18 מילים, והשורה הראשונה היא ציטוט",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/steps.js:435-436 (ציטוט 4.2 שניות, אחריו 12 מילים)" },
+        { "type": "code", "ref": "src/game/h128/steps.js:328 (18 מילים), :381 (17 מילים), :352 (14 מילים)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא שורה של 18 מילים שנעלמת אחרי 5 שניות. ב-10 השניות הראשונות הוא רואה ציטוט עם 'גורן' ו'מידות ב, ה', ולא מה לעשות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה אחת עד 5 מילים לכל צעד: 'גררו את התבנית לאבן', 'הניחו אבנים משני הצדדים', 'דחפו את שני המוטות יחד'. את הציטוט להעביר לרגע הסיום של מעלה 15.",
+      "retest_he": "ספירת מילים בכל X.line של המשחקון: עד 5. ילד שלא קרא מצליח עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז זזה לכיוון הלא נכון, ורק בצעד הראשון",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/steps.js:438 (X.hand עם dx=-40, dy=30: שמאלה ולמטה)" },
+        { "type": "still", "ref": "phone/02-ready.jpg (האבנים מימין לשולחן)" },
+        { "type": "code", "ref": "src/game/h109/director.js:183,473 (hintSeen בכל נגיעה)" },
+        { "type": "code", "ref": "src/game/h128/steps.js:322-382 (אין X.hand בשורה ובמוטות)" }
+      ],
+      "child_impact_he": "היד מראה לגרור את התבנית הרחק מהאבנים. בשלב השורה ובשלב שני המוטות, מחווה של שני אגודלים יחד, אין הדגמה בכלל, רק טקסט.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:574 (hand: נדנוד קבוע בכיוון אחד, לא מסלול גרירה)",
+      "fix_he": "יד שמחליקה מהתבנית אל אבן מתאימה. יד לכל צעד: גרירת אבן אל הרווח, ושתי ידיים שדוחפות את המוטות יחד. היד נעלמת רק כשהצעד מתחיל נכון.",
+      "retest_he": "בכל אחד משלושת הצעדים מופיעה יד בכיוון התנועה האמיתית, ונעלמת רק אחרי גרירה נכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימון אבן שגויה ואבן רופפת בלי שום תגובה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/steps.js:284 (wrongMarks++ בשקט)" },
+        { "type": "code", "ref": "src/game/h128/steps.js:353 (אבן רופפת: רק X.play('tap'))" },
+        { "type": "measure", "ref": "edge.miss.found=false (הרובוט לא מצא שום תגובת כישלון לתנועה שגויה)" }
+      ],
+      "child_impact_he": "הילד לא יודע שטעה עד שהשורה לא נסגרת, ואז לא ברור איזו אבן אשמה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "סימון שגוי: הגיר נמרח ונשמע צליל חלול. אבן רופפת: היא מתנדנדת ומופיע חץ קטן אל מקומה.",
+      "retest_he": "מסמנים אבן לא מתאימה ומניחים אבן רחוק מהשכנה: בשני המקרים תגובה נראית תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי: מינוס 20 על פינה שבורה או סדק",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/steps.js:400-401" },
+        { "type": "code", "ref": "src/game/h128/model.js:81 (LOSS ring.crack / ring.corner = 20)" },
+        { "type": "code", "ref": "src/game/h109/director.js:959" }
+      ],
+      "child_impact_he": "ילד שדחף מוט אחד חזק מדי רואה את הניקוד שלו יורד. מבחן המעבר של הממד דורש בלי ניקוד שלילי. כלל 31 של בעל המשחק אומר 'נכשל = אפס', לא מינוס.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959 (loss)",
+      "fix_he": "הנזק מוריד את איכות המעלה (מהודר, כשר, נכשל) ולא מוחק נקודות שכבר הורווחו. החלטה של בעל המשחק.",
+      "retest_he": "שוברים פינה: הניקוד לא יורד מתחת למה שהיה, והאבן מסומנת 'כשר'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיום: 3 כוכבים אבל '0 נקודות', ואין כפתור המשך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/30-end.jpg" },
+        { "type": "still", "ref": "pc/31-after-end.jpg (16 שניות אחרי, עדיין 0 נקודות ובלי כפתורים)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'end ring1 stars 3 pts 40'" }
+      ],
+      "child_impact_he": "אחרי מעלה מושלמת הילד רואה 0 נקודות על רקע כחול ריק, בלי כפתור. הוא לא יודע אם הצליח ומה עכשיו.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440 (summary)",
+      "fix_he": "לבדוק למה הנקודות לא נספרות ולמה הכפתורים לא מופיעים. כפתור המשך אחד גדול, והבניין מאחורי הכרטיס (כלל 19).",
+      "retest_he": "מסיימים מעלה מושלמת: הנקודות שנצברו מוצגות וכפתור המשך נראה תוך 2 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תוויות ה-HUD בנייד קטנות מ-12px ושבבים צפופים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts: 'צוותים','מלכים','ספר מידות','היום','הפרויקט' 10.5px; 'המטרה' 11px; ב-phone640: 10px" },
+        { "type": "measure", "ref": "profiles.phone640.hud.tightGaps: מרווח 2px בין שבבים בגובה 34px" }
+      ],
+      "child_impact_he": "בטלפון קטן התוויות כמעט לא קריאות, והאצבע לוחצת על השבב הלא נכון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-db, gm-chip, gm-k)",
+      "fix_he": "בזמן משחקון לכווץ את הסרגל לאייקונים בלבד בגודל 48px, או להעלים אותו; תוויות שנשארות ב-12px לפחות.",
+      "retest_he": "מדידת DOM ב-800×360 וב-640×360: אין טקסט מתחת ל-12px ואין יעד מתחת ל-48px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות ארוכות בלי שבירה עלולות להיחתך ב-640px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:492 (.h109-line white-space:nowrap, 17px)" },
+        { "type": "guess", "ref": "שורת 62 תווים נמדדה 484px (profiles.phone.dom.texts); לפי זה שורת השורה (99 תווים) כ-750px ושורת המוטות (88) כ-670px" }
+      ],
+      "child_impact_he": "בטלפון צר תחילת המשפט וסופו נחתכים מחוץ למסך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:492",
+      "fix_he": "לקצר את השורות (ממצא ההוראות), ולאפשר שבירה לשתי שורות עם max-width.",
+      "retest_he": "צילום שלב השורה ושלב המוטות ב-640×360: כל השורה בתוך המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימן הטעות הוא קו צהוב, באותה משפחת צבע כמו זוהר ההצלחה",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/steps.js:93 (קו האור 0xFFC21A), :118-119 (שפה מוזהבת בהתאמה)" },
+        { "type": "still", "ref": "phone/08-play-ring-misfit.jpg" }
+      ],
+      "child_impact_he": "ילד רגיל שצהוב וזהב מסמנים 'יפה'. כאן קו צהוב אומר 'לא מתאים', והוא עלול לחשוב שהצליח.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה להמחיש: תבנית שיושבת מול תבנית עם קו אור, זה לצד זה. לחזק את הנדנוד והצליל החלול.",
+      "retest_he": "ילד חדש מניח את התבנית על אבן לא מתאימה ואומר שהיא לא מתאימה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:65 ('גורן')" },
+        { "type": "code", "ref": "src/game/h128/steps.js:328 ('לסירוגין', 'אבן הסגירה'), :352 ('התפר פעור'), :381 ('המוט המקדים')" }
+      ],
+      "child_impact_he": "בן 8 עד 10 לא יודע מה זה 'לסירוגין', 'תפר' או 'מוט מקדים', ואין תמונה שמראה. הוא מנחש.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להחליף במילים פשוטות ('פעם מימין, פעם משמאל'), ולהראות בעולם: חץ על הרווח, הבלטה של המוט שמקדים.",
+      "retest_he": "קריאת כל השורות של המשחקון: אין מונח בלי המחשה בעולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המחוות על העולם עצמו טובות: התבנית נגררת ועוקבת אחרי האצבע, צביטה מוציאה למבט על וחוזרת בלי לאבד מצב, ואין אצבע תקועה.",
+    "worst": "בטלפון תווית המטרה מכסה אבנים ובולעת נגיעות, וברגע הטעות הראשונה המשחק אומר לסמן את האבן הלא נכונה.",
+    "prototype": "הוראות של 12 עד 18 מילים, יד־רמז אחת שזזה לכיוון הלא נכון, שלב שני המוטות בלי הדגמה, ומסך סיום כחול עם 0 נקודות ובלי כפתור.",
+    "needs_live": [
+      "האם ילד בן 9 מבחין בקו אור של 4 עד 8 פיקסלים על אבן בהירה בטלפון",
+      "נוחות שני האגודלים על שני המוטות בטלפון לרוחב",
+      "האם ילד מבין שקו צהוב פירושו טעות",
+      "מסך הסיום: האם הנקודות והכפתורים מופיעים בזמן אמת",
+      "קצב ההבהוב של מסך 'מושלם!'",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון בנוי על מחוות טובות בעולם, אבל בטלפון הוא נכשל כבר בצעד הראשון: תווית המטרה מכסה אבנים ובולעת נגיעות. ברגע הטעות ההוראה מפנה לסמן את האבן השגויה. ההדרכה ארוכה מדי, היד מראה כיוון שגוי, ושני השלבים הקשים בלי הדגמה. לא מאושר."
+}

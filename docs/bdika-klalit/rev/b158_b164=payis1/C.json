@@ -1,0 +1,227 @@
+{
+  "row": "b158:b164=payis1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 5,
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h158/m-payis.js:62-71 (הבחירה בכהן נבדקת מול landOn; נכון 40, שגוי 10)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת הוראה של כ-20 מילים בשני משפטים; code:src/game/h158/act-payis.js:38)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-payis.js:67 (תשובה בינארית; ניחוש שגוי מקבל +10; אין דרגת ביניים ואין מדד מהירות או שיא)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (המסך שאחרי הסיום לא צולם כמשחק חוזר; בטלפון המסכים 10-13 כהים)" },
+        { "test_he": "אין זמן מת ואין הצלחה במזל", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:48,64 (התוצאה מוכרזת ברגע ההקשה ואז הספירה רצה על תוצאה ידועה); code:src/game/h158/m-payis.js:7 (ברמה 1 הקשה אקראית = 1 מתוך 8 למושלם)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:61-75 (אירועי 'tick' של כלי ההחלקה לא מטופלים: אין צליל ואין רטט בזמן ההחלקה, רק שינוי צבע של אמוג'י); להקשה: צליל ו-pop באותו פריים (שורה 48)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:40 (נעול רק בזמן הספירה האוטומטית, שהיא חלק מהטקס)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:48,64 + act3d.js:80 (chime, 'חוזה!', ניצוצות, +40, 'מדויק!'); still:pc/09-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h158/m-payis.js:67 (gold מול ok); still:pc/09-hit.jpg" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/11-burst-hit-2.jpg, still:phone/08-burst-hit-2.jpg; code:src/game/h157/kit157.js:77-80" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-hit.jpg (ענן ניצוצות מכסה חצי מעגל והממונה; ברמה 1 זה אחרי ההחלטה האחרונה, ברמות 2-3 לא צולם)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:88 (האצבעות המורמות, שהן מה שסופרים, הן אמוג'י '☝' בגודל 18px מעל הראש); still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים", "result": "na", "evidence": "guess (אין חומרי עבודה: רצפת אבן ודמויות בלבד)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:14,94 (סימני הגורל אמוג'י 🥄🔪🧹); code:src/game/h157/kit157.js:34-35 (לפידים: גליל וחרוט); still:pc/08-play-mid.jpg (מקלות שחורים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (כהנים בגובה 30-40px, הכהן העליון מוסתר תחת שורת ההוראה; 'בלי מצנפת' מוסתר תחת יד הרמז)" },
+        { "test_he": "דמויות מהסט החדש", "result": "pass", "evidence": "code:src/game/h157/kit157.js:15-21 (ambientDmut Meshy); still:pc/08-play-mid.jpg" },
+        { "test_he": "בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/dmuyot/index.js:400-401 (idle בלבד); still:pc/08-play-mid.jpg (ידיים למטה; אף כהן לא מושיט אצבע)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h158/m-payis.js:15-27 (8/16/24 כהנים; 1/1-2/1-3 אצבעות; שני פיסים, מעגל נסגר וכהן מחליף יד; דילוג סיבוב ברמה 3)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0..1].skipped='row time budget' (רמות 2-3 לא צולמו)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:95 (יד הרמז בכל הרמות); code:src/game/h158/act-payis.js:83-92 (ברמה 3 הדילוג + המספר הרץ פותרים את החשבון במקום הילד)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (ברמה 2 צריך לחסר סיבוב בראש, ברמה 3 הכלי עושה זאת: עקומה הפוכה; דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:45,61-75 (ההחלקה, הפעולה העיקרית, שקטה: אירוע 'tick' ממודל m-payis.js:46 לא מנוגן)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:48 ('chime'); act3d.js:80 ('good')" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[pop,ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:48 ('ui' = צליל כפתור כללי, לא צליל טעות)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=[levelUp,star]" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h158/act-payis.js:53-55 (xpTick כל 60ms, ברמה 3 עד כ-130 תקתוקים; דורש האזנה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:22 + m-payis.js:16-17 (מעגל ומספר חדשים לפי מספר הביקור)" },
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "unknown", "evidence": "guess (רמות לפי hash נפרד; לא נבדק מעבר אוטומטי)" },
+        { "test_he": "שיא אישי או תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h158/plan158.js:152 (רק הכהן שנבחר נשמר לקישור במשמרת; אין שיא ואין סימן בעולם)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h158/m-payis.js:93-97 (תוצאה בינארית; אין מדד שמשתפר מביקור לביקור)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "התוצאה מוכרזת ברגע ההקשה, והספירה אחריה היא זמן מת",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:48,64" }, { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "הילד נוגע בכהן ומיד רואה 'חוזה!' או 'נראה מה הספירה אומרת', +40 או +10 וצליל שונה. אחר כך הספירה 'גלגל המזל' רצה על תוצאה שכבר ידועה. אין מתח, רק המתנה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לדחות את ההכרזה, הניקוד והצליל עד שהספירה נעצרת. בזמן הספירה לסמן רק את הכהן שנבחר (טבעת), והגילוי בסוף.",
+      "retest_he": "רצף פריימים מההקשה ועד העצירה: אין +40, 'חוזה!' או chime לפני הכהן האחרון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא החלטה אחת: הקשה אחת וסיום",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-payis.js:15 (LOTS 1:1)" }, { "type": "measure", "ref": "profiles.pc.bursts.hit.at.tGame=35918" } ],
+      "child_impact_he": "כל התחנה היא חישוב קטן אחד (מספר עד 20 על 8 כהנים עם אצבע אחת) ונגיעה. נגמר לפני שהתחיל, ואין תחושת יחידה שלמה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 שניים-שלושה פיסים ברצף עם מעגל שנסגר, או פיס אחד עם כמה מספרים.",
+      "retest_he": "ספירת החלטות לביקור ברמה 1: לפחות 2-3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניחוש שגוי מקבל +10 ופידבק נקודות",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-payis.js:67 (add(10) על טעות)" }, { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.hit גם ל-ok)" } ],
+      "child_impact_he": "ילד שנוגע באקראי רואה מספר עף ונקודות נוספות. ההבדל בין לחשב לבין לנחש מטשטש, והקשה אקראית ברמה 1 נותנת סיכוי של 1 ל-8 למסך 'מושלם'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "טעות = 0 נקודות ומילה בעולם (בלי מספר עף), והכהן שנבחר מסומן מול הכהן הנכון.",
+      "retest_he": "ניחוש שגוי: אין +N עף, ורואים את שני הכהנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלי הספירה (ההחלקה) שקט: אין תקתוק ואין רטט לכל אצבע",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-payis.js:46 (emit tick)" }, { "type": "code", "ref": "src/game/h158/act-payis.js:61-75 (tick לא מטופל)" } ],
+      "child_impact_he": "הפעולה העיקרית של הילד, להחליק ולספור, לא משמיעה כלום. רק אמוג'י קטן משנה צבע. האיפיון עצמו מבטיח 'קליק' לכל אצבע.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "לנגן xpTick (עולה בגובה) ו-buzz קצר על כל אירוע tick, וצליל מיוחד ב-lap.",
+      "retest_he": "יומן הצלילים בזמן החלקה: צליל לכל כהן שעוברים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הממונה אמר: undefined' על המסך ברגע התוצאה",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "still", "ref": "phone/06-hit.jpg" }, { "type": "code", "ref": "src/game/h158/act-payis.js:81 (D.Know() אחרי הפיס האחרון)" } ],
+      "child_impact_he": "ברגע השיא, מעל 'חוזה!', הילד קורא את המילה האנגלית undefined במקום המספר. נראה שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לשמור את המספר של הפיס האחרון ולהציג אותו עד סוף התחנה.",
+      "retest_he": "צילום רגע הפגיעה: מספר תקין בשורת הממונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האצבעות שסופרים הן אמוג'י מרחף, והכהנים לא מרימים יד",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:88" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הכהנים עומדים בידיים למטה, ומעליהם צף ☝ צהוב קטן. זה נראה כמו סימון של ממשק ולא כמו טקס. הלב של המשחק (לספור אצבעות) לא קיים בעולם.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:13 (kohenMesh בלי תנוחות)",
+      "fix_he": "תנוחה/אנימציה של יד מורמת עם 1-3 אצבעות לדמות Meshy (או יד מודל מחוברת לעצם היד), והאמוג'י רק כעזרה ברמה 1.",
+      "retest_he": "צילום טלפון: רואים ידיים מורמות על הדמויות; ספירה אפשרית בלי האמוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן 'בלי מצנפת' חובש מצנפת: הסתרת המצנפת פוגעת באובייקט ריק",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:105 (k.children[3].visible=false)" }, { "type": "code", "ref": "src/game/h157/kit157.js:24-26 (children[3] הוא Object3D ריק אחרי מחיקת הדמויות הישנות)" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "נקודת ההתחלה של הספירה מסומנת רק בתווית טקסט 12px, שבטלפון מוסתרת תחת יד הרמז. הרמז הוויזואלי מהמקור (הממונה לוקח את המצנפת) לא קיים, וגם הממונה לא מחזיק מצנפת.",
+      "systemic": false, "layer": "assets", "shared_code": "src/game/h157/kit157.js:25",
+      "fix_he": "להסתיר את רשת המצנפת בדמות ה-Meshy עצמה (או להחליף לדמות בלי מצנפת), ולשים מצנפת ביד הממונה.",
+      "retest_he": "צילום: כהן ההתחלה בלי כיסוי ראש, מזוהה בלי תווית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הכהנים זעירים והכהן העליון מוסתר תחת שורת ההוראה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h158/act-payis.js:25,81" } ],
+      "child_impact_he": "ב-800×360 כל כהן כ-30 פיקסלים, והכהן והאצבע העליונים מתחת לפס ההוראה וכיתוב 'הממונה אמר'. ברמות 2-3 (16-24 כהנים, רדיוס גדול יותר) כהן מוסתר שובר את החשבון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571 (UI.line)",
+      "fix_he": "מצלמה קרובה יותר או זווית נמוכה יותר בטלפון, וכיתובים בצד ולא מעל המעגל.",
+      "retest_he": "צילום טלפון ברמות 1-3: כל הכהנים והאצבעות גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 הכלי פותר את החשבון, ורמה 2 קשה ממנה",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:41,83-92" }, { "type": "code", "ref": "src/game/h158/m-payis.js:50" } ],
+      "child_impact_he": "ברמה 3 מקישים במרכז עד 'עוד סיבוב יעבור', ואז מחליקים עד שהמספר על הרצפה מגיע למספר הממונה. אין חשבון בראש. ברמה 2 אין דילוג, וצריך לחסר סיבוב בראש. העזרה לא יורדת (יד הרמז בכל הרמות).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 3 הדילוג מראה רק את סכום הסיבובים בלי מספרים רצים ליד הכהנים, או שהמספרים נעלמים אחרי הסיבוב הראשון. יד הרמז רק ברמה 1.",
+      "retest_he": "טבלת רמות: מה הילד מחשב בכל רמה; צילומי רמות 2-3.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צליל טעות הוא צליל הכפתור הכללי",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:48 ('ui')" } ],
+      "child_impact_he": "ניחוש שגוי נשמע כמו לחיצה על תפריט, לא כמו 'לא הפעם'.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל טעות רך משלו (לא מפחיד), נבדל מ-ui.",
+      "retest_he": "יומן צלילים בניחוש שגוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימני הגורל ולפידים: אמוג'י ופרימיטיבים",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:14,94 (🥄 למחתה, 🧹 למגרפה)" }, { "type": "code", "ref": "src/game/h157/kit157.js:31-35" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "הזוכה מקבל כפית או מטאטא של טלפון. הלפידים נראים מלמעלה כמקלות שחורים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:31",
+      "fix_he": "כלי GLB (מחתה, סכין, מגרפה) ביד הזוכה; לפיד עם להבה נראית מלמעלה.",
+      "retest_he": "צילום רגע הבחירה: כלי תלת־ממדי ביד הכהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מדויק!' ו-+40 קופצים מהממונה ולא מהכהן שנבחר",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-payis.js:76,97" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "הדופמין מופיע במרכז המעגל ולא על הכהן שהילד בחר, אז הקשר בין הבחירה לפרס חלש.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "atOf לאירוע predict = מיקום הכהן שנבחר.",
+      "retest_he": "צילום פגיעה: +40 ו'מדויק!' מעל הכהן הנבחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שיא אישי ואין תוצאה שנשארת בעולם",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/plan158.js:152" }, { "type": "code", "ref": "src/game/h158/m-payis.js:93-97" } ],
+      "child_impact_he": "חוץ ממספרים חדשים, אין מה לשבור בביקור הבא: לא רצף ניחושים, לא זמן, לא אלבום תפקידים.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "רצף 'חוזה' בין ביקורים או אלבום התפקידים שהכהן זכה בהם (כפי שהאיפיון מזכיר).",
+      "retest_he": "שני ביקורים: רואים שיא או אלבום מתעדכן.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: לחשב על מי ייפול הפיס לפי האצבעות, עם כלי החלקה שמראה סכום רץ. זו מכניקה של חשבון אמיתי שנאמנה לטקס, ומעגל חדש בכל ביקור.",
+    "worst": "התוצאה נחשפת ברגע ההקשה, ואז הספירה רצה סתם. בנוסף, ברמה 1 יש הקשה אחת בלבד, האצבעות הן אמוג'י מרחף, וברגע השיא כתוב undefined.",
+    "prototype": "אמוג'י ☝ במקום ידיים, אמוג'י כף ומטאטא במקום כלים, הסתרת מצנפת שלא עובדת, החלקה בלי צליל, ורצפה ריקה עם דמויות זעירות בטלפון.",
+    "needs_live": [
+      "האם ילד מבין את כלי ההחלקה בלי הסבר (הרובוט קרא למודל ישירות, inputCount=0)",
+      "רמות 2 ו-3 לא צולמו: מעגל של 16/24 כהנים בטלפון, סגירת המעגל, דילוג הסיבוב",
+      "קצב הספירה האוטומטית ותחושת המתח, עוצמת רצף xpTick",
+      "מסכים כהים ריקים בטלפון אחרי הסיום (phone/10-13): בדיקה אם זה אמיתי או ארטיפקט של צילום",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 יש כהנים שמוציאים שלוש אצבעות, אבל המשנה אומרת אחת או שתיים",
+      "rule_or_source": "יומא ב, א: \"מוציאין אצבע אחת או שתים\"; code:src/game/h158/m-payis.js:16 (R()<0.12 ? 3)",
+      "verified": false
+    },
+    {
+      "claim_he": "סימני התפקיד: כף (🥄) למחתה ומטאטא (🧹) למגרפה אינם הכלים שבמקור",
+      "rule_or_source": "כלל 37 (כל טענה עם מקור); code:src/game/h158/act-payis.js:14",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה טובה בבסיסה: חשבון אמיתי של על מי ייפול הפיס, נאמן לטקס. אבל הביצוע של אבטיפוס: התוצאה מוכרזת לפני הספירה, ברמה 1 יש החלטה אחת, ההחלקה שקטה, האצבעות והכלים הם אמוג'י, ו-undefined מופיע ברגע השיא. ברמה 3 הכלי פותר את החשבון, וזה הופך את עקומת הקושי."
+}

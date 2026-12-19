@@ -1,0 +1,244 @@
+{
+  "row": "b159:b164=shayara1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h159/act-lishkot3.js:212 (בחירת שיירה בכפתורים בצד שמאל; הלוח הוא ציור דו-ממדי מעל העולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:216 mapG: s=min((800-300)/10,(360-190)/6)=28.3px בטלפון | still:phone/05-play-early.jpg (משבצת כ-57 פיקסלי תמונה = 28 CSS)" },
+        { "test_he": "החפץ (הדרך) עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:183-188 (הדרך נמשכת משבצת אחר משבצת לכיוון האצבע, ממלאת משבצות שדולגו)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess: שכבת הקנבס של act3d חוסמת צביטה (shared.md §2); אצבע שנייה על הלוח כנראה מתחילה ציור נוסף. הרובוט לא בדק צביטה בתוך המשחקון" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:183 (אין מצב גרירה פתוח; כל move מוסיף משבצות שלמות)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שורת הרמז מעל הלוח, לא עליו)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/05-play-early.jpg: כפתורי השיירות משמאל וצאו מימין בטווח; משבצות 28px במרכז דורשות דיוק. דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:191 (18 מילים, שני משפטים) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:192-214 (draw לא קורא A.hand; אין יד בכלל)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:174-180 (אין הדגמה של ציור דרך ולא של הצבת 'חכה כאן': הקשה שנייה על משבצת הרחבה שעל הדרך)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (בשלב ההליכה רק שם התחנה, בלי 'לכו אל'); code:src/game/h109/director.js:738; 'צאו' פועם רק כשמוכן (kit159.js bigBtn) — זה טוב, אבל צעד 'חכה כאן' נסתר" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:191 (הרמז קבוע לאורך כל שלב התכנון, גם בניסיון החמישי)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:211 (עיגול אדום על לוח דו-ממדי, כ-0.75 שנ' ואז נעלם); act-lishkot3.js:190 (צליל ורטט ברגע הלחיצה, לפני שהשיירות נפגשות באנימציה)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:190 ('חזרו לתכנון' בלי לסמן את הרחבה או את השיירה שצריכה לחכות); act3d.js:151 (הטקסט דוהה תוך 1.4 שנ')" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:100-104 (אחרי stuck נשארים בשלב plan והדרכים נשמרות)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js (אין שעון, אין חיסור; עצירה מורידה את ניקוד ההגעה מ-40 ל-20, שורה 109)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:84 (גרירה אחורה מוחקת משבצת); אבל אין עזרה מתגברת לילד שלא מגלה את 'חכה כאן' — guess" },
+        { "test_he": "ציור לא חוקי מקבל תגובה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:187 (draw מחזיר 'no' על סלע/משבצת לא צמודה והלולאה נשברת בשקט, בלי צליל או סימון)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הרמז והתוויות בעברית תקינה)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:203 ('שער ההר' 11px); measure:profiles.phone.hud.smallText (כפתורי הסרגל העליון 10.5px, נראים גם במשחק: still:phone/05-play-early.jpg)" },
+        { "test_he": "הוראה ומידע חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ לרוחב 520px, עד 11px; בצילום כ-12px גם בטלפון וגם במחשב: still:pc/07-play-early.jpg)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:pc/07-play-early.jpg (סימן העלייה ▲ קטן ובהיר על משבצת זית; 🫏 בתוך העיגולים כמעט לא נראה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:206-210 (השיירות נבדלות רק בכתום/כחול; סמל הכפר 🏘 מצויר מתחת לעיגול השיירה ונעלם; שם הכפר רק בכפתור הצד)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h159/kit159.js bigBtn (פעימה איטית sin(t*6), כ-1 הרץ)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:191 (משפט ארוך עם 'מעבר הצר', 'רחבה', מרכאות — קשה לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('רחבה' = ריבוע עם מסגרת לבנה בלי תווית; עלייה = ▲ 12px; שער ההר = סמל ⛩ של מקדש יפני); act-lishkot3.js:199,203" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js (אין)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:190 (הודעת הכישלון רכה)" },
+        { "test_he": "אין טקסט פיתוח מול הילד", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' מופיע לאורך המשחק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון משבצות הלוח 28 פיקסלים בלבד",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:216 mapG: min((W-300)/10,(H-190)/6) → 28.3px ב-800×360" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (הלוח תופס כ-35% מרוחב המסך, שוליים ריקים גדולים)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (במחשב 118px ומכסה את כל המסך: חוסר עקביות)" }
+      ],
+      "child_impact_he": "ילד בן 9 מצייר דרך באצבע על משבצות קטנות מהאצבע שלו. הדרך קופצת למשבצת הלא נכונה או נעצרת, והוא לא מבין למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לחשב את הלוח לפי השטח הפנוי (שוליים לפי הכפתורים בפועל ולא 300/190 קבועים), יעד 48px למשבצת לפחות; אם לא נכנס, להגדיל את הלוח ולהוריד את השורה העליונה בזמן המשחק.",
+      "retest_he": "צילום 800×360 ו-640×360: משבצת 48px ומעלה; ציור דרך מלאה בניסיון ראשון במכשיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה: 18 מילים במקום יד-רמז, ו'חכה כאן' נסתר",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:191 (רמז של 18 מילים, קבוע)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:178 (השלט מוצב רק בהקשה על משבצת הרחבה כשהיא כבר על הדרך של השיירה הנבחרת)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:192-214 (אין A.hand)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא קורא את המשפט. הוא לא יודע שצריך לגרור מהכפר, ולא יגלה לבד שצריך להעביר את הדרך דרך הריבוע הלבן ולגעת בו שוב. הוא ילחץ 'צאו' שוב ושוב ויקבל 'נפגשו' בלי להבין מה לשנות.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h159/kit159.js stationAct (רמז טקסט בלבד, בלי יד, בכל תחנות הגל)",
+      "fix_he": "שורה קצרה לכל צעד ('ציירו דרך לשער', 'עצרו אחת ברחבה', 'צאו!') עם יד שמראה גרירה מהכפר לשער; אחרי הכישלון הראשון — יד שמראה את הרחבה ואת ✋. הרמז נעלם אחרי שהצעד בוצע.",
+      "retest_he": "צילום תחילת המשחקון: שורה עד 5 מילים ויד; אחרי 'נפגשו' — הרחבה מסומנת ויד עליה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכישלון לא מסונכרן: צליל ורטט לפני הפגישה, והסימן נעלם מהר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:190 (buzz+crack באירוע stuck, שנשלח ברגע הלחיצה על 'צאו'; ההודעה אחרי 1.5 שנ')" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:179,211 (ההשמעה 4 צעדים לשנייה; העיגול האדום רק בשלושת הצעדים האחרונים ≈0.75 שנ')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (ההודעה עולה ודוהה תוך 1.4 שנ')" }
+      ],
+      "child_impact_he": "הילד שומע 'קראק' ומרגיש רטט כשהחמורים עוד בכפר. ההודעה מופיעה לפני שהם נפגשים ונעלמת לפני שסיים לקרוא. העיגול האדום מהבהב ונעלם, והשיירות קופצות חזרה להתחלה. הוא לא רואה איפה ולמה זה קרה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להפעיל את הצליל, הרטט וההודעה ברגע שההשמעה מגיעה לצעד הפגישה; להשאיר את שתי השיירות עומדות במעבר עם עיגול אדום עד הנגיעה הבאה; להאריך את ההודעה עד 3 שניות.",
+      "retest_he": "רצף פריימים סביב הפגישה: הצליל וההודעה באותו פריים שבו השיירות נוגעות; הסימן נשאר עד הקלט הבא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ציור לא חוקי נכשל בשקט",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:187 (r==='no' → break, בלי צליל ובלי סימון)" },
+        { "type": "code", "ref": "src/game/h159/m-shayara.js:87 (סלע, משבצת לא צמודה, משבצת שכבר בדרך, אחרי השער)" }
+      ],
+      "child_impact_he": "הילד גורר אל השער והדרך נעצרת ליד הרכס בלי שום סימן. הוא חושב שהמשחק נתקע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "על 'no': רעד קטן של קצה הדרך, צליל עמום, והבהוב של הסלע שחוסם.",
+      "retest_he": "גרירה לתוך הרכס: רואים ושומעים תגובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחירת שיירה בכפתורי צד, והכפרים על המפה לא נראים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:212 (bigBtn בצד שמאל לכל כפר)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:206,210 (🏘 מצויר ואז מכוסה בעיגול השיירה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד נוגע בשיירה על המפה כדי לבחור אותה, ובמקום זה מתחילה דרך של השיירה האחרת. הקשר בין הכפתור בצד לעיגול על המפה הוא רק צבע.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "נגיעה בשיירה על המפה בוחרת אותה ומתחילה ממנה את הציור; שם הכפר ליד העיגול על המפה; כפתורי הצד יוצאים (כלל 20).",
+      "retest_he": "נגיעה בעיגול הכחול בוחרת את בית לחם; אין כפתורי צד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמז מתכווץ לכ-12 פיקסלים, גם במחשב",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (רוחב קבוע 520px, הגופן יורד עד 11px כדי להיכנס)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (פס צר וזעיר על מסך 1600)" }
+      ],
+      "child_impact_he": "ההוראה היחידה כתובה באותיות קטנות שילד בן 9 לא יקרא בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לא לכווץ: לקצר את הטקסט; פס ברוחב המסך הפנוי, 16px לפחות בנייד ושתי שורות אם צריך.",
+      "retest_he": "מדידת גופן הרמז בכל משחקוני act3d: 16px ומעלה בנייד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מומחשים: רחבה, עלייה, ושער ההר כשער יפני",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (הרחבה = ריבוע ריק; העלייה = ▲ זעיר)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:199 (⛰ 12px), :202 (רחבה בלי תווית), :203 (⛩ לשער ההר)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'ברחבה' ו'במעבר הצר', אבל על הלוח אין שום דבר שכתוב עליו רחבה. הילד לא יודע שהמשבצות עם המשולש מאטות. ושער הר הבית מצויר כשער טורי של מקדש שינטו.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "תווית 'רחבה' ומקום ל-✋ מצויר; סימן עלייה גדול עם חמור מתנשף ומקרא קטן; שער ההר כשער אבן עם קשת, לא ⛩.",
+      "retest_he": "צילום הלוח: כל מונח מההוראה מופיע על הלוח בציור או תווית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השלב הראשון: רק שם התחנה, בלי מה לעשות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg, phone/02-ready.jpg (התחנה לא בפריים; השורה: 'שיירת עצי המערכה · עוטף ירושלים')" },
+        { "type": "code", "ref": "src/game/h109/director.js:738 (walkLine = שם התחנה)" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, ms=84041" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד רואה כהן על רצפה ושם תחנה. אין חץ ברור או 'לכו אל השיירה', והמצפן הקטן בפינה לא מוסבר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:738",
+      "fix_he": "שורת הליכה בפועל ('לכו אל החמורים ←') ויד על המצפן בפעם הראשונה.",
+      "retest_he": "צילום פתיחה: יש פועל ויעד נראה או מצפן מודגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל עליון עם כפתורים קטנים וטקסט פיתוח נשאר בזמן המשחק",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom: gm-db 50×44 font 10.5; gm-chip 34px גובה; 'צוותים' חופף ל'מסך הבית' (overlap=true)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)')" }
+      ],
+      "child_impact_he": "באמצע התכנון נגיעה ליד הפינה פותחת תפריט במקום לצייר, וההודעה 'עד כאן בנוי המשחק' מזכירה לילד שזה לא גמור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top)",
+      "fix_he": "בזמן משחקון לכווץ את הסרגל לניקוד וליציאה בלבד ולהסתיר את פס הפיתוח; כפתורים 48px.",
+      "retest_he": "מדידת DOM בתוך המשחקון: אין יעד מתחת ל-48px ואין טקסט 'בבנייה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי אצבעות על הלוח: לא ברור מה קורה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "guess", "ref": "shared.md §2: שכבת act3d חוסמת צביטה לזום; כל אצבע נתבעת לחוד (act-lishkot3.js:174-182) ושתיהן מציירות לאותה שיירה" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את ההר עלול לצייר דרך עקומה במקום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "אצבע שנייה מבטלת את הציור של הראשונה ומעבירה לצביטה של המצלמה.",
+      "retest_he": "צביטה על הלוח במכשיר: אין משבצות חדשות בדרך, המצלמה מתרחקת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההודעה אומרת שהחמורים נוערים, והצליל הוא סדק של אבן",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:190 (A.snd('crack') עם 'החמורים נוערים')" }
+      ],
+      "child_impact_he": "הצליל לא מתאים למה שנאמר, והמילה 'נוערים' לא מוכרת לבן 9 בלי הצליל המתאים.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל נעירת חמור ברגע הפגישה.",
+      "retest_he": "יומן צלילים ברגע stuck: צליל חמור.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הניסיון החוזר מיידי: אחרי פגישה במעבר הדרכים נשמרות ואין שעון ואין חיסור (m-shayara.js:100-104). הציור ממלא משבצות שדולגו, ו'צאו' פועם רק כשהכול מוכן.",
+    "worst": "בטלפון הלוח זעיר (משבצות 28px), אין הדגמה, וההוראה היחידה היא משפט של 18 מילים בכ-12px. המכניקה המרכזית, 'חכה כאן' ברחבה, נסתרת לגמרי, והכישלון מגיע עם צליל לפני שרואים אותו.",
+    "prototype": "לוח משבצות ירוק דו-ממדי עם אימוג'י (▲, ⛩, 🫏 בגודל 14px) מעל העולם, כפתורי צד, וטקסט פיתוח 'עד כאן בנוי המשחק' על המסך.",
+    "needs_live": [
+      "האם ילד בן 9 מגלה את 'חכה כאן' לבד עד הניסיון השלישי",
+      "דיוק ציור באגודל על הלוח בטלפון אמיתי",
+      "צביטה ושתי אצבעות על הלוח",
+      "רמות 2 ו-3 לא צולמו (נדלגו מחוסר זמן) — צריך לבדוק שהכפר השלישי והמעבר השני מוצגים עם הסבר",
+      "הרובוט לא שיחק את המשחקון (drivenBy=none): אין צילומי הצלחה, פגישה או סיום",
+      "עוצמת הצלילים ותחושת הרטט"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שער הר הבית מצויר בסמל ⛩, שער טורי של מקדש שינטו יפני, במשחק על בית המקדש.",
+      "rule_or_source": "src/game/h159/act-lishkot3.js:203 A.text('⛩', …); כללי תוכן klalim-he.md סעיף ה (נאמנות למקורות) — אין כלל מפורש, ולכן לא מאומת",
+      "verified": false
+    },
+    {
+      "claim_he": "השם 'עוטף ירושלים' הוא ביטוי עכשווי (כמו 'עוטף עזה') ועלול להישמע לילד כמושג צבאי מהחדשות, לא כמקום מימי הבית.",
+      "rule_or_source": "src/game/h159/act-lishkot3.js:166 walk; המקור שבקוד הוא תענית ד, ה (grid.js:2355) ואין בו המונח",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידה מעניינת על הנייר, אבל ילד בן 9 בטלפון לא יבין אותה: משבצות של 28 פיקסלים, משפט של 18 מילים בגופן זעיר, בלי יד, ו'חכה כאן' נסתר. הכישלון לא מסונכרן ונעלם מהר, אם כי הניסיון החוזר מיידי ובלי עונש. לא מאושר."
+}

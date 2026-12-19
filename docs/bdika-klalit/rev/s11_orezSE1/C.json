@@ -1,0 +1,283 @@
+{
+  "row": "s11:orezSE1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום, כיוון, סדר) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h134/orez-model.js:59-72 (הנחה חוקית/רופף/נפילה), orez-model.js:97-101 (ציון לפי חורים)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/19-play-mid.jpg — הצד הרחוק של הטבעת מוסתר מאחורי הגוף, אי אפשר לראות מה צריך למלא; code:src/game/h134/orez.js:359 שורת הוראה שגויה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h134/orez-model.js:97-101,129-135 (זהב/טוב/בסדר לפי חורים, כוכבים לפי שיעור זהב). ברמה 1 עם צל הכול זהב כמעט אוטומטית" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h134/orez-model.js:57 (חלוק שהונח אפשר להרים שוב עד סגירת השכבה)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h134/orez.js:244 (שפיכה 0.9 ש'), orez.js:282 (הרמת המסגרת כשנייה)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[0].firstStateChange.dGameMs=250 (רזולוציית טיק 50ms ועיכוב הרמה מכוון 0.15 ש' code:src/game/h134/orez-model.js:23); דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h134/orez.js:153,233 (busy רק בזמן שפיכה וסיום)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (בהנחת חלוק)", "result": "pass", "evidence": "code:src/game/h134/orez.js:208 (קליק + 3 גרגרי אבק זעירים + שקיעה 0.08) — חלש מאוד" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h134/kit11.js:24 (40/20/10), director.js:598-601" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "still:phone/10-burst-hit-1.jpg..phone/14-burst-hit-5.jpg — הבזק לבן מכסה את רוב המסך בסגירת שכבה 1 (צעד ביניים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:phone/15-burst-hit-6.jpg (tGame 14414, 500ms אחרי 13914, עדיין מכוסה חלקית); הערכה בלי GPU" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "still:phone/22-burst-end-3.jpg, still:pc/12-play-orez-l1-poured.jpg — 'חלוקים' הם לוחות מלבניים חלקים בצבע אחיד; code:src/game/h134/look.js:65-80 (אקסטרוזיה של פוליאומינו עם שיפוע קטן), look.js:20 (צבע אחיד, flatShading, בלי טקסטורה)" },
+        { "test_he": "אבן, עץ, זפת נבדלים", "result": "fail", "evidence": "still:phone/08-play-orez-l1-full.jpg — בלילה המסגרת, החלוקים והגוף כולם כחול־אפור כהה; still:pc/12-play-orez-l1-poured.jpg — מסגרת וגוף באותו חום" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h134/orez.js:64 (מסגרת = 4 קופסאות), orez.js:67 (קדרה = גליל + עיגול + טבעת), still:pc/12 (הגוף קופסה חלקה); orez.js:91-95 רשת משבצות עם פסים לבנים שנראית כמו רשת דיבאג" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/32-L2-ready.jpg — צורות החלוקים בסל ברורות" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "still:phone/08-play-orez-l1-full.jpg, still:pc/07-play-orez-l1-start.jpg — אין אף דמות בפריים; code:src/game/h134/orez.js:112 (שני הפועלים מחוץ לפריים), orez.js:355 (הכהן מוסתר, גם הידיים שבאפיון לא מוצגות)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (צילום וקוד)", "result": "pass", "evidence": "still:phone/32-L2-ready.jpg, still:phone/34-L3-ready.jpg (צורות ר ומדרגות, יותר חלוקים); code:src/game/h134/orez-model.js:66,77,123 (רמה 3: חלוק חלופי וחלון זפת 60 ש')" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h134/orez.js:325 (צל המקום הנכון רק ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — רמה 3 עם 12 חלוקים בלי צל וחלון זפת; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h134/orez.js:161 (הרמת חלוק בלי צליל)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h134/orez.js:208 (click), director.js:627 (fanfare/levelUp במסך המושלם)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h134/orez.js:192 (סיבוב = V.bump), orez.js:209-210 (רופף ושפה = אותו V.bump)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h134/orez.js:240,267 (pour, thud)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h134/orez.js:248 (6–12 קריאות award בתוך ~0.1 ש', כל אחת עם צליל juice); measure:profiles.phone.play.events (6 hit באותו t=29425, 8 באותו t=44408)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h134/kit11.js:46 (X.sfx.muted)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h134/orez.js:46 (ביצוע חוזר אורז מחדש את השכבה השנייה ברמה החדשה), orez.js:270 (הקרן נשמרת בעולם), director.js רמות ביקור חוזר" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "still:phone/23-burst-end-4.jpg..phone/27-burst-end-8.jpg — סרט הסיום מראה משטח אפור ריק ולא את הקרן; still:phone/28-end.jpg — כרטיס עם 0 נקודות אחרי ריצה מושלמת" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הצד הרחוק של הטבעת מוסתר לגמרי מאחורי הגוף",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/19-play-mid.jpg" },
+        { "type": "still", "ref": "phone/22-burst-end-3.jpg" },
+        { "type": "still", "ref": "pc/12-play-orez-l1-poured.jpg" },
+        { "type": "code", "ref": "src/game/h134/orez.js:32 (TILT 18, DIST 4.6, PAN 0.45), orez.js:115-119" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: covered 54 ונתקע, ended=false (ייתכן שקשור, לא מוכח)" }
+      ],
+      "child_impact_he": "הגוף גבוה אמה, והמצלמה כמעט אנכית מאחוריו. כ-18 משבצות של הצד הרחוק לא נראות, גם לא החלוק המוחזק מעליהן. כדי לסגור צריך 92 מתוך 108, כך שהילד חייב להניח חלוק בעיוורון. הזזת המבט (עד 0.45) לא מספיקה לפי חישוב גאומטרי.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להטות את המצלמה כך שכל הטבעת נראית (או לסובב את המבט לצד שנבחר), או להוריד את הגוף לגובה השכבה בזמן האריזה ולהציג אותו שקוף.",
+      "retest_he": "צילום בכל ארבע הפינות ובשתי השכבות: כל 108 המשבצות וצל הנחיתה נראים ב-800×360 וב-1600×900.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה הפוכה מהשליטה: כתוב 'טאפ מסובב', בקוד טאפ הופך",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/orez.js:359 ('אצבע שנייה: טאפ מסובב, גרירה הופכת')" },
+        { "type": "code", "ref": "src/game/h134/orez.js:169 (גרירה במעגל = סיבוב), orez.js:182 (טאפ = הפיכה)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד שעושה מה שכתוב מקיש כדי לסובב. ברמה 1 בפינה הזו כל החלוקים מלבנים, וההפיכה לא משנה כלום: נראה כאילו המשחק לא מגיב. במחשב מוצגת אותה שורה של אצבעות, ואין רמז לגלגלת, לכפתור ימני או ל-R/F.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לתקן את השורה ('אצבע שנייה: סיבוב במעגל מסובב, טאפ הופך'), ובמחשב להציג 'גלגלת מסובבת'. עדיף רמז־יד מונפש לסיבוב במקום טקסט.",
+      "retest_he": "קריאת השורה מול הקוד; ילד שלא הוסבר לו מסובב חלוק בניסיון הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחת חלוק כמעט בלי תגובה; כל הניקוד נדחה לסגירת השכבה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/orez.js:208 (seat: קליק ו-3 גרגרי אבק בקנה 0.06)" },
+        { "type": "code", "ref": "src/game/h134/orez.js:248 (award לכל החלוקים רק אחרי השפיכה)" },
+        { "type": "still", "ref": "phone/07-play-orez-l1-three.jpg" }
+      ],
+      "child_impact_he": "דקה של עבודה שבה כל הנחה טובה מקבלת רק קליק קטן, ואז פתאום שש חגיגות זהות בבת אחת. הילד לא יודע תוך כדי אם הנחה הייתה טובה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בהנחה: צליל אבן כבד, רעד קטן, הבהוב קצר של מסגרת החלוק לפי התאמה לשכנים. בסגירה: לספור את החלוקים אחד אחרי השני בקצב, עם צליל שעולה.",
+      "retest_he": "רצף פריימים סביב הנחה: יש שינוי נראה תוך 100ms; ביומן האירועים ה-hits מפוזרים בזמן ולא באותה חותמת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הבזק לבן כמעט במסך מלא עם 'קצב!' בסגירת שכבה (צעד ביניים)",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-hit.jpg" },
+        { "type": "still", "ref": "phone/13-burst-hit-4.jpg" },
+        { "type": "still", "ref": "phone/15-burst-hit-6.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:598-603 (כל gold = perfect ב-juice)" }
+      ],
+      "child_impact_he": "כחצי שנייה לא רואים את הקרן בכלל. המילה 'קצב!' לא קשורה לפאזל בלי קצב. הבזק מסך מלא שמור לפי הפרוטוקול לסוף מושלם.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/minigames/acts.js:39",
+      "fix_he": "באוסף פרסים בבת אחת להפעיל אפקט 'מושלם' מקומי אחד ולא הבזק לכל חלוק; לאפשר למשחקון לבטל את 'קצב!'.",
+      "retest_he": "רצף פריימים בסגירת שכבה 1: החפץ נראה אחרי 200ms לכל היותר, ואין הבזק מסך מלא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צלילים נערמים (6–12 בבת אחת), ולטעות ולסיבוב אותו צליל",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/orez.js:248" },
+        { "type": "measure", "ref": "profiles.phone.play.events: 6 hit ב-t=29425, 8 hit ב-t=44408" },
+        { "type": "code", "ref": "src/game/h134/orez.js:192,209,210,227 (V.bump לסיבוב, לרופף, לשפה ולסגירה שנכשלה)" }
+      ],
+      "child_impact_he": "בסגירה יש רעש עמום של צלילים חופפים. כשהילד מסובב חלוק הוא שומע את צליל הטעות, ולא יודע אם עשה משהו לא נכון.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h134/kit11.js:43-63",
+      "fix_he": "צליל סיבוב עץ קצר משלו; צליל טעות נפרד; בהרמת חלוק צליל גרירה של אבן; בספירת הסגירה צליל אחד בכל פעם, בגובה עולה.",
+      "retest_he": "יומן קריאות הצליל: אין שתי קריאות באותו 50ms; לכל פעולה שם צליל אחר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החלוקים נראים כמו לוחות מלבניים, והגוף, הקדרה והמסגרת הם פרימיטיבים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/22-burst-end-3.jpg" },
+        { "type": "still", "ref": "pc/12-play-orez-l1-poured.jpg" },
+        { "type": "code", "ref": "src/game/h134/look.js:65-80, look.js:20" },
+        { "type": "code", "ref": "src/game/h134/orez.js:64,67" }
+      ],
+      "child_impact_he": "זה לא נראה כמו אבנים שנאספו מהנחל אלא כמו קוביות פלסטיק. הקרן הגמורה היא טבעת חלקה בצבע אחד, בלי זפת נראית ובלי מרקם.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h134/look.js:65",
+      "fix_he": "לשמור את הלוגיקה של הפוליאומינו אבל לבנות מכל משבצת אבן מעוגלת בצורה ובגוון אחרים, עם זפת כהה בתפרים; מסגרת עם קורות וחיבורים; קדרה עם ידיות ואדים.",
+      "retest_he": "צילום בגודל עבודה ב-800×360 ביום ובלילה: אבן, עץ וזפת נבדלים במבט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רשת משבצות לבנה גלויה, למרות שהאפיון קובע שהרשת לא נראית",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/orez.js:91-95" },
+        { "type": "still", "ref": "phone/08-play-orez-l1-full.jpg" }
+      ],
+      "child_impact_he": "המשטח נראה כמו דף משבצות או מסך עריכה, לא כמו ראש מזבח. האפיון כותב במפורש: 'להיגיון בלבד, לא נראית'.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "להראות את הקרקעית כטיח או חול כהה בלי קווים, ולהשאיר רק את צל הנחיתה כמדריך. אם צריך רמז, רשת עדינה רק ברמה 1.",
+      "retest_he": "צילום פתיחה: אין קווי רשת בהירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דמות אחת בפריים העבודה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-play-orez-l1-full.jpg" },
+        { "type": "still", "ref": "pc/07-play-orez-l1-start.jpg" },
+        { "type": "code", "ref": "src/game/h134/orez.js:112, orez.js:355" }
+      ],
+      "child_impact_he": "הילד עובד לבד בחלל ריק. החלוקים זזים בלי יד, והצוות ששופך זפת לא נראה. האפיון מבטיח לפחות את ידי הכהן.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להכניס לפריים את ידי הכהן שאוחזות בחלוק, ואת שני הפועלים ליד הקדרה בתנועת ערבוב.",
+      "retest_he": "בכל צילום משחק נראית לפחות דמות אחת בעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרט הסיום מראה משטח אפור ריק ולא את הקרן שנבנתה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/23-burst-end-4.jpg" },
+        { "type": "still", "ref": "phone/25-burst-end-6.jpg" },
+        { "type": "code", "ref": "src/game/h134/orez.js:281 (film eye 3.2 אחורה, 3.4 למעלה)" }
+      ],
+      "child_impact_he": "רגע התגמול, לראות את הקרן במקומה, נגמר בתמונה של קיר חלק. הסיפוק נעלם.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לכוון את הסרט כך שהקרן והמזבח בפריים (לבדוק שהעין לא בתוך גאומטריה), ולהתרחק לאט.",
+      "retest_he": "רצף פריימים בסיום: הקרן הארוזה נראית בכל פריים של הסרט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הסיום מציג 0 נקודות ושני כוכבים אחרי ריצה של שלושה כוכבים",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/28-end.jpg" },
+        { "type": "still", "ref": "phone/29-after-end.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.events: 'end orezSE1 stars 3', HUD 980" }
+      ],
+      "child_impact_he": "ילד שאסף 980 נקודות ו'ארוזה!' רואה '0 נקודות'. זה נראה כמו עונש. ייתכן שזו אנימציית ספירה שנעצרה בצילום.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לבדוק שכרטיס הסיום מקבל את הנקודות והכוכבים של הריצה.",
+      "retest_he": "צילום הכרטיס שתי שניות אחרי הופעתו: הנקודות והכוכבים תואמים ליומן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 1 בפינה הזו בלי החלטה: שישה מוטות זהים וצל זהב",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/shlav-11-he.md טבלת רמה א (דרומית מזרחית: 6,6,6,6,6,6)" },
+        { "type": "still", "ref": "phone/05-play-orez-l1-start.jpg" }
+      ],
+      "child_impact_he": "השכבה הראשונה היא העתקה של הצל, ואין צורך בסיבוב או בהפיכה. ההחלטות מתחילות רק בשכבה השנייה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה 1 לערבב אורכים (כמו בפינות האחרות), כדי שתהיה החלטה אחת לפחות.",
+      "retest_he": "ספירת מקומות אפשריים לכל חלוק ברמה 1: יותר מאחד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה טובה: פאזל פוליאומינו עם סיבוב והפיכה, כמו קטמינו. יש ניקוד לפי חורים, ורמות 2 ו-3 מוסיפות צורות, סדר וחלון זפת (orez-model.js, phone/34-L3-ready.jpg).",
+    "worst": "רבע מהטבעת מוסתר מאחורי הגוף (phone/19), ושורת ההוראה מלמדת הפוך: 'טאפ מסובב', ובפועל טאפ הופך.",
+    "prototype": "חלוקים כלוחות מלבניים חלקים, גוף, קדרה ומסגרת שהם קופסאות וגלילים, רשת משבצות לבנה, אין דמויות, וסרט סיום על משטח ריק.",
+    "needs_live": [
+      "האם ילד מצליח לסובב בגרירה מעגלית של אצבע שנייה בזמן החזקה",
+      "תחושת המשקל של עיכוב ההרמה 0.15 ש'",
+      "משך ההבזק בסגירת שכבה ועוצמת הצלילים הנערמים",
+      "קושי רמה 3 עם חלון הזפת של 60 שניות",
+      "האם כרטיס הסיום סופר בסוף ל-980",
+      "האם ילד ירצה לחזור לפינה נוספת"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "החלוקים מוצגים כלוחות מלבניים בעובי אחיד, והמקור מדבר על חלוקי אבנים מפולמות (חלקות) בין גדולות לקטנות. האפיון מסמן את הצורות 'המחשה', אבל המראה רחוק מחלוקים.",
+      "rule_or_source": "זבחים נד ע\"א: \"ומביא חלוקי אבנים מפולמות בין גדולות בין קטנות\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הפאזל של אריזת החלוקים טוב, והרמות נבדלות באמת. אבל הצד הרחוק של הטבעת מוסתר מאחורי הגוף, ושורת ההוראה מלמדת את המחוות הפוך. המראה הוא אבטיפוס: לוחות חלקים, קופסאות, רשת לבנה ובלי דמויות. הפידבק דל בזמן העבודה, ובסגירה מגיעים הבזק לבן וערימת צלילים."
+}

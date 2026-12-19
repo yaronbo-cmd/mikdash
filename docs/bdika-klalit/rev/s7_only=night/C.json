@@ -1,0 +1,119 @@
+{
+  "row": "s7:only=night", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מהירות ההרמה וההורדה, איזון שני הצדדים)", "result": "pass", "evidence": "code:src/game/h129/model.js:587-631" },
+        { "test_he": "המטרה מובנת תוך 5 שניות (לפיד אל העצים עם יד־רמז)", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (40 נקי, 20 עם חבטה, 10 עם סדק)", "result": "pass", "evidence": "code:src/game/h129/model.js:65,634" },
+        { "test_he": "ניסיון נוסף בלי ניווט (אחרי חבטה אוחזים שוב מיד)", "result": "pass", "evidence": "code:src/game/h129/night.js:403" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "measure:profiles.pc.eventLog.feedback ננעל! ב-tGame 21063 עד 48467, שבעה שערים בלי קלט" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstStateChange.dWallMs=25" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h129/night.js:342-376 (כ-40 שניות צפייה בלי קלט)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h109/director.js:893-904 (מילה, צליל, רטט, הבזק)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "measure:profiles.pc.eventLog.vibrate — אותו perfect+רטט 15 על 7 שערים אוטומטיים ועל הנחה רכה" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/22-burst-end-1.jpg" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "pass", "evidence": "code:src/game/h109/director.js:900 (המילה 0.64 שניות, מוצבת הצידה)" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h129/night.js:221,236 · still:pc/20-play-night-lift.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב נבדלים", "result": "fail", "evidence": "still:pc/20-play-night-lift.jpg (השיש נראה כמו אריח פלסטיק ורוד)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h129/night.js:62-63,236 (להבות קונוסים בצבע שטוח, לפיד גליל ו-7 פאות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/10-edge-rapid-taps.jpg" },
+        { "test_he": "הדמויות מהסט החדש בתנוחה נכונה, עם אנימציה", "result": "fail", "evidence": "code:src/game/dmuyot/crowd-dmut.js:39 · still:pc/09-hit.jpg · still:pc/23-burst-end-2.jpg" }
+      ] },
+    "8": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h129/model.js:641 (רק lv 1)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h129/night.js:340,375 (אותה יד־רמז, אין רמה שנייה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — התחום של ההורדה הרכה נבדק רק בחיים" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h129/night.js:416 (חריקה שעולה עם המהירות) — אבל אחיזת הלפיד שקטה :430" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h129/night.js:345,379 · measure:profiles.pc.eventLog.sounds levelUp בסוף" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h129/night.js:403,409 (thud, crack)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds levelUp+star ב-74865" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h129/night.js:361-364 (knock + lock + perfect על כל שער); :419 שקשוק כל 0.16 שניות" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:27" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה שנשארת)", "result": "fail", "evidence": "code:src/game/h129/model.js:641 · code:src/game/h129/night.js:380 (נשמרים רק bangs ו-dmg)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h129/model.js:65 (שלושה ערכים בלבד, אין שיא אישי)" },
+        { "test_he": "תוצאה שנשארת בעולם (סדק בטבלה)", "result": "pass", "evidence": "code:src/game/h129/night.js:409" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "כ-40 שניות מתוך 75 הן צפייה: שבעה שערים ננעלים אחד אחרי השני בלי שהילד עושה דבר", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/night.js:354-366" }, { "type": "measure", "ref": "profiles.pc.eventLog.feedback ננעל! מ-tGame 21063 עד 48467" }, { "type": "still", "ref": "pc/21-play-night-gate0a.jpg" } ],
+      "child_impact_he": "שלוש פעולות בכל המשחקון (לפיד, הרמה, הורדה). באמצע הילד מחכה חצי דקה ורואה אותו קטע שבע פעמים. ילד בן 10 יתחיל ללחוץ סתם או ייצא.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לילד לנעול: מחוות הבריח (גרירה לרוחב) בשער הראשון, ואז שאר השערים במבט אחד מהיר מלמעלה. או לקצר לשתיים-שלוש שניות לשער ולאפשר דילוג.",
+      "retest_he": "למדוד זמן בין הקלט השני לשלישי: עד 15 שניות, ובכל שער יש קלט או דילוג.", "needs_live": false },
+    { "title_he": "\"ננעל!\" בזהב, עם צליל מושלם ורטט ורצף ×N, על שערים שנעלו את עצמם", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/night.js:348,364" }, { "type": "measure", "ref": "profiles.pc.eventLog.vibrate: 11 רטטי perfect, רק 3 מהם אחרי פעולה של הילד" } ],
+      "child_impact_he": "הילד מקבל \"מושלם\" על משהו שלא עשה. המילה מאבדת ערך, וההנחה הרכה של הטבלה (הרגע הקשה באמת) נראית כמו עוד שער.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:893",
+      "fix_he": "בשערים: צליל הבריח בלבד ומילה לבנה בלי צליל מושלם ובלי רצף. לשמור את הזהב ל\"מחזיק!\" ול\"במקומה!\".",
+      "retest_he": "ביומן האירועים: perfect ורטט רק אחרי קלט של השחקן.", "needs_live": false },
+    { "title_he": "הישנים מצוירים בתנוחת השתחוויה: פנים לרצפה, ראש אל האש, והכסות לידם ולא עליהם; הכוהן על הטבלה שוכב על בטנו וחזהו באוויר", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/dmuyot/crowd-dmut.js:39 (a.lie → 'bow')" }, { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "still", "ref": "pc/23-burst-end-2.jpg" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "תמונת הסיום של השלב נראית כמו אנשים משתחווים למדורה, לא כמו אנשים ישנים. בטלפון בתחילה הם אפילו כורעים זקופים. הכוהן בסוף נראה מרחף מעל קצה הטבלה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/dmuyot/crowd-dmut.js:39",
+      "fix_he": "קליפ שינה אמיתי (שכיבה על הגב ועל הצד) לדמויות Meshy, או תנוחה סטטית לשוכבים; הכסות מעל הגוף; הכוהן כולו על הטבלה. הרגליים אל האש, כמו באיפיון.",
+      "retest_he": "צילום אחרי הדלקת המדורה ובסוף: כל ישן על גבו או צידו, מכוסה, אף אחד לא באוויר.", "needs_live": false },
+    { "title_he": "האש, שהיא כל התמונה, עשויה קונוסים חלקים בשלושה צבעים שטוחים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/night.js:62-63" }, { "type": "still", "ref": "pc/20-play-night-lift.jpg" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "המדורה נראית כמו קוצים מנייר או סוכריות, לא כמו אש. זה הרגע שאמור להיות הכי יפה בשלב.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "להבות בספרייטים או שיידר עם שקיפות וזוהר, ניצוצות עולים, עשן דק, ואור מהבהב על הקירות.",
+      "retest_he": "צילום מקרוב של המדורה בטלפון ובמחשב: מזהים אש בלי הסבר.", "needs_live": true },
+    { "title_he": "טבלת השיש היא קופסה בצבע אחד והלפיד גליל עם קונוס; הלפיד כמעט לא נראה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/night.js:221,236" }, { "type": "still", "ref": "pc/20-play-night-lift.jpg" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "הטבלה נראית כמו אריח פלסטיק, לא שיש. את הלפיד מוצאים רק בגלל היד־רמז והאור.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לשיש: טקסטורת עורקים, שוליים מעוגלים, בלאי. ללפיד: מקל עם עטיפה ולהבה חיה, גדול כדי לראות אותו בטלפון.",
+      "retest_he": "ב-800×360: מזהים את הלפיד ואת השיש בלי היד־רמז.", "needs_live": false },
+    { "title_he": "יש רק רמה אחת, אין קושי עולה", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/model.js:641" } ],
+      "child_impact_he": "מי שחוזר מקבל בדיוק אותו דבר. באיפיון זה סיום חד־פעמי, אבל כלל 29 של בעל המשחק דורש רמות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "החלטה של בעל המשחק: להשאיר סיום חד־פעמי, או להוסיף לילה שני וקשה יותר (טבלה כבדה יותר, נטייה חזקה יותר, בלי יד־רמז).",
+      "retest_he": "בטבלת הרמות: לכל רמה כלל חדש שרואים בצילום.", "needs_live": false },
+    { "title_he": "אין סיבה לחזור: אין שיא אישי, הציון שלושה ערכים בלבד", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/model.js:65,634" }, { "type": "code", "ref": "src/game/h129/night.js:380" } ],
+      "child_impact_he": "מי שקיבל 3 כוכבים סיים. מי שסדק את הטבלה לא רואה שיפור כשיחזור.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור את הלילה הטוב ביותר, להראות בעולם שהסדק תוקן אחרי לילה נקי, או לילה שני ברמה עולה.",
+      "retest_he": "משחק פעמיים: רואים בעולם או בסיכום את השיפור.", "needs_live": false },
+    { "title_he": "הזקן שמרים ראש בחבטה כנראה לא נראה עם הדמויות החדשות", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/night.js:412" }, { "type": "code", "ref": "src/game/actors.js:611" }, { "type": "code", "ref": "src/game/dmuyot/crowd-dmut.js:39" } ],
+      "child_impact_he": "הילד מאבד את התגובה בעולם לטעות (הזקן שמתעורר); נשארים רק הקול והשורה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/dmuyot/crowd-dmut.js:39",
+      "fix_he": "להעביר את lieHp לדמות Meshy (סיבוב עצם הראש) או קליפ \"מתעורר\".",
+      "retest_he": "רצף פריימים אחרי חבטה: זקן מרים ראש.", "needs_live": true },
+    { "title_he": "סאונד: השלשלת משתמשת בצליל קולמוס, שלושה צלילים על כל שער, ואחיזת הלפיד שקטה", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h129/night.js:419" }, { "type": "code", "ref": "src/game/h129/sound129.js:51" }, { "type": "code", "ref": "src/game/h129/night.js:361-364,430" } ],
+      "child_impact_he": "שקשוק השלשלת נשמע כמו גירוד; הנעילות רועשות; תפיסת הלפיד בלי תגובה.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל שרשרת מתכתי, צליל אחד לשער, צליל קצר באחיזת הלפיד.",
+      "retest_he": "האזנה חיה לכל המשחקון.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "מכניקת הטבלה עצמה טובה: שני אגודלים שצריך להשוות, משקל שמגיע באיחור, נטייה שנשמעת ונראית, וחבטה או סדק שנשארים. האווירה של אור המדורה על הקמרון עובדת.",
+    "worst": "רוב הזמן הילד צופה (שבעה שערים זהים) ומקבל \"מושלם\" על דברים שלא עשה; והישנים נראים משתחווים לאש.",
+    "prototype": "להבות קונוסים שטוחים, טבלה כקופסה בצבע אחד, לפיד גליל וקונוס, כסויות שלא מכסות.",
+    "needs_live": ["תחושת המשקל והאיחור בהרמה", "האם ההורדה הרכה בטלפון אפשרית לילד בן 8 (התחום צר)", "הרמה בשני אגודלים בטלפון אמיתי (הרובוט לא הגיע לשם בטלפון)", "עוצמת הצלילים והחריקה", "האם ילד רוצה לשחק שוב", "האם הזקן מרים ראש בחבטה"]
+  },
+  "sources_flags": [
+    { "claim_he": "פרחי הכהונה והזקנים מצוירים כמשתחווים עם הפנים אל המדורה; זה יכול להיראות כהשתחוויה לאש בתוך המקדש, במקום שינה", "rule_or_source": "מידות א, ח: \"וזקני בית אב ישנים שם... ופרחי כהנה, איש כסתו בארץ\"", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "בלב המשחקון יש מכניקה אמיתית ומעניינת: מרימים ומורידים טבלה כבדה בשני אגודלים, וצריך לשמור על איזון ועל קצב. אבל רוב הזמן הילד רק צופה בשערים שננעלים לבד, \"מושלם\" ניתן על דברים שהוא לא עשה, אין רמות ואין סיבה לחזור. גם האמנות נראית כמו אבטיפוס: אש מקונוסים, שיש כקופסה, וישנים שנראים משתחווים."
+}

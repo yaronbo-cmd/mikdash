@@ -1,0 +1,224 @@
+{
+  "row": "b160:b164=shaar1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה על 'סובבו', גרירה לצד לנגר, גרירה למעלה לדלת", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:51" },
+        { "test_he": "גלגלת מזיזה זום (בתוך המשחקון)", "result": "pass", "evidence": "code:src/game/h109/director.js:390 (לפי הקוד בלבד; הבדיקה ברובוט נעשתה בהליכה ולא בתוך המשחקון)" },
+        { "test_he": "גלגלת מזיזה זום (בעמדה, לפני תחילת המשחקון)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (state walk|shaar1)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:154 (קנבס המשחקון h109-ui חוסם את המבט; התפריט אמנם חסום)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape reacted=false); code:src/game/h139/act3d.js:154 (אין מאזין מקשים במשחקון; רק Esc ביציאה ממבט על)" },
+        { "test_he": "ברמה 3 אפשר לבצע את המטרה בעכבר (שתי דלתות יחד)", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:53 (כל דלת דורשת אצבע משלה בו־זמנית; לעכבר יש מצביע אחד)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כפתור עגול 'סובבו' בפינה); still:pc/14-end-budget.jpg (פס שטוח באמצע המסך)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-399 (גלגלת → מבט על, Esc/כפתור חזרה; המשחקון מושהה director.js:1179). לא נבדק בפועל בתוך המשחקון: הבדיקות רצו בשלב ההליכה" },
+        { "test_he": "במבט על אפשר לסובב את העולם בעכבר", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154 (קנבס שקוף על כל המסך עם pointer-events:auto נשאר גם במבט על ובולע את הגרירה), השערה סטטית" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) והנקודה ברורה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (השער תופס כ־55% מהרוחב)" },
+        { "test_he": "הכוהן לא מסתיר את העבודה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הכוהן בפינה הימנית התחתונה, מכסה רק את תחתית הדלת הימנית)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "measure:profiles.pc.stills fov 44.49→48.85 בין 07 ל־14 בלי קלט; כנראה סוף תנועת הנחיתה, דורש בדיקה חיה" },
+        { "test_he": "סיבוב מבט ביד ימין/כפתור ימני בתוך המשחקון", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154; docs shared.md §2 (h109-ui חוסם)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:66-69 (רק ברמה 3 עם 'קול אחד' יש מעבר ליריחו; ברמה 1–2 אין משיכה לאחור מקוד המשחקון); אין צילום סיום: measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע מיומנות", "result": "fail", "evidence": "code:src/game/h160/m-shaar.js:24 (רמה 1: הקשה אחת = 40 = זהב); still:pc/08-hit.jpg ('מדויק!' ו־+40 על הקשה)" },
+        { "test_he": "הנגר דורש גרירה ארוכה לכיוון אחד", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:58 (Math.abs: נענוע קדימה ואחורה ממלא את הפס)" },
+        { "test_he": "הדלתות: יש סיכון ויש דיוק (רמות 1–2)", "result": "fail", "evidence": "code:src/game/h160/m-shaar.js:55,65 (דחיפה חלשה נעצרת בלי עונש; דחיפות קטנות חוזרות תמיד נותנות 40)" },
+        { "test_he": "התנגשויות לפי הצורה: הדלת נפגשת בקיר", "result": "unknown", "evidence": "code:src/game/h160/act-stations4.js:42 (הדלת מסתובבת רק 1.35 רדיאן ≈ 77° כשהמודל אומר 'בקיר'; התרשים הדו־ממדי מצייר 90°)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:35 (צירי הדלתות על רצפת ההיכל HF); still:pc/07-play-early.jpg" },
+        { "test_he": "משקל מורגש (אינרציה וחיכוך)", "result": "unknown", "evidence": "code:src/game/h160/m-shaar.js:49-56 (יש אינרציה וחיכוך במודל); התחושה דורשת בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg (שער ההיכל עם קירות האולם); code:src/game/world/grid.js:2407" },
+        { "test_he": "מה שנעשה נשאר ונראה בעולם (השער פתוח אחרי המשימה)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:183 (הדלתות של המשחקון נמחקות בסוף); code:src/game/h160/world160.js:16-21 (did('shaar') נבדק אך שום שער פתוח לא נבנה)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h160/act-stations4.js:35 (אין כלים או פיגומים במשחקון: המפתח הוא כפתור)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:44 (midSave ב־click ו־gate); code:src/game/h164/plan164.js:122,148" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h160/m-common.js:10-11 (השחזור לא משחזר אירועים, לכן אין ניקוד כפול לפי הקוד); לא נבדק: measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין צילום סיום)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h160/m-shaar.js:24,36 (שמירה לפי שלב; נתקע → null)" },
+        { "test_he": "רענון באמצע לא שובר", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:30 (שחזור מ־midGet); measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "כניסה חוזרת לא שוברת", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "קלט לא מתקבל כשהמשחקון מושהה (מבט על)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107 (dn בודק רק landed/finished); code:src/game/h160/act-stations4.js:58 (D.slide נקרא ב־move גם כשה־frame מושהה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנגר הוא פס שטוח על המסך, אין נגר בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:94" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:35" }, { "type": "still", "ref": "pc/14-end-budget.jpg" } ],
+      "child_impact_he": "הילד גורר פס צהוב באמצע המסך מעל השער. אין בריח עץ או מתכת שזז. גם המפתח הוא רק כפתור עם אימוג'י.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:166 (A.rr)",
+      "fix_he": "לבנות נגר תלת־ממדי על השער שזז עם הגרירה, ומפתח תלת־ממדי במנעול.",
+      "retest_he": "צילום שלב הנגר: רואים בריח בעולם שזז, בלי פס על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1: הקשה אחת על כפתור נותנת 'מדויק!' ו־40",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-shaar.js:24" }, { "type": "still", "ref": "pc/08-hit.jpg" } ],
+      "child_impact_he": "בן 12 לוחץ פעם אחת ומקבל 'מדויק!'. הוא מבין מיד שאין פה אתגר, והמילה 'מדויק' מאבדת ערך.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 לתת פעולה עם דיוק (סיבוב המפתח בגרירה עד נקישה), ולתת זהב רק על ביצוע מדויק.",
+      "retest_he": "הקשה סתמית ברמה 1 לא נותנת זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנגר מתמלא בנענוע קדימה ואחורה",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:58" } ],
+      "child_impact_he": "ההוראה אומרת 'גררו ארוך לצד', אבל כל נענוע עכבר קטן ממלא את הפס. אין כיוון ואין משקל.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לספור רק תנועה לכיוון הפתיחה, עם התנגדות שמרגישה כמו בריח כבד.",
+      "retest_he": "נענוע ימינה ושמאלה לא מזיז את הנגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדלתות ברמה 1–2: דחיפות קטנות תמיד מצליחות בלי סיכון",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-shaar.js:55" }, { "type": "code", "ref": "src/game/h160/m-shaar.js:65" } ],
+      "child_impact_he": "דלת שנעצרת לפני הקיר ממתינה בלי עונש. ילד חכם דוחף בעדינות שוב ושוב ותמיד מקבל ציון מלא.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת ציון לפי מספר הדחיפות או לפי מהירות ההגעה המדויקת, לא רק לפי 'לא חזק מדי'.",
+      "retest_he": "עשר דחיפות קטנות לא נותנות זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 במחשב: אי אפשר לדחוף שתי דלתות יחד בעכבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:53" }, { "type": "code", "ref": "src/game/h160/m-shaar.js:59" } ],
+      "child_impact_he": "המטרה של רמה 3 היא ששתי הדלתות יגיעו לקיר יחד. בעכבר יש יד אחת, וכל דלת דורשת לחיצה משלה. ילד במחשב כמעט לא יכול לקבל 'קול אחד'.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "במחשב: מקשים לשתי הדלתות (A ו־L), או גרירה אחת באמצע שדוחפת את שתיהן עם איזון שמאל/ימין.",
+      "retest_he": "רמה 3 בעכבר בלבד: אפשר להגיע לקול אחד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב בתוך המשחקון, ובמבט על אי אפשר לסובב את העולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:154" }, { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" } ],
+      "child_impact_he": "ילד שגורר בכפתור ימני לא רואה כלום קורה. גם אחרי גלגלת למבט על, הקנבס של המשחקון מכסה את המסך ובולע את הגרירה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "להעביר כפתור ימני וגרירה מחוץ לחפץ אל המצלמה, ולכבות את pointer-events של קנבס המשחקון בזמן מבט על.",
+      "retest_he": "גרירה ימנית בכל שלב של השער מזיזה את המבט; במבט על גרירה מסובבת את העולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעמדה במחשב הגלגלת לא עושה כלום",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (walk|shaar1)" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "הילד מגיע לשער ומגלגל כדי לראות איפה הוא. שום דבר לא זז. בטלפון הצביטה כן עובדת.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (shared.md §2: twin.js ללא גלגלת)",
+      "fix_he": "להוסיף ל־twin.js זום בגלגלת כמו הצביטה.",
+      "retest_he": "גלגלת בעמדה מרחיקה את המצלמה ומחזירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השער שנפתח לא נשאר פתוח בעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:183" }, { "type": "code", "ref": "src/game/h160/world160.js:16" } ],
+      "child_impact_he": "הילד פותח את השער הגדול ושומע את הקול. כשהמשחקון נגמר הדלתות שלו נמחקות, ובעולם השער נראה כמו קודם. התוצאה לא נשארת.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/h160/world160.js:16",
+      "fix_he": "ב־sync10 לבנות את דלתות השער במצב פתוח כש־did('shaar'), כמו שההערה בראש הקובץ מבטיחה.",
+      "retest_he": "אחרי המשחקון ואחרי טעינה מחדש: השער פתוח, נראה גם במבט על.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון מקבל קלט כשהוא מושהה במבט על",
+      "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:107" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:58" }, { "type": "code", "ref": "src/game/h109/director.js:1179" } ],
+      "child_impact_he": "במבט על המשחקון אמור לחכות. אבל לחיצה או גרירה על המסך עדיין מזיזה את הנגר או מסובבת את המפתח, והניקוד קופץ כשחוזרים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב־dn וב־mv לבדוק שהבמאי לא במבט על או במבט הצידה (look away), ולא לקבל קלט אז.",
+      "retest_he": "במבט על: גרירה לא משנה את מצב המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקשים במשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys reacted=false" }, { "type": "code", "ref": "src/game/h139/act3d.js:154" } ],
+      "child_impact_he": "שחקן מחשב מצפה לרווח לסיבוב המפתח או לחצים לנגר. רק העכבר עובד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "מקש רווח ל'סובבו', חצים לנגר, שני מקשים לדלתות.",
+      "retest_he": "שלם את המשחקון במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדלת נעצרת בזווית 77° כשהמשחק אומר 'בקיר'",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:42" } ],
+      "child_impact_he": "ייתכן שהדלת נעצרת באוויר לפני הקיר בזמן שנשמע קול הפגיעה ומופיע '✓ בקיר'.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לחשב את זווית הקיר האמיתית ולסובב עד אליה.",
+      "retest_he": "צילום שלב הדלתות בסוף: הדלת נוגעת בקיר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "דפוס נצנוץ על הדלת השמאלית בלבד (חשד לשתי משטחים חופפים)",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "guess", "ref": "דלת המשחקון (קופסת זהב) אולי חופפת לדלת העולם; הדלת הימנית כהה וחלקה" } ],
+      "child_impact_he": "דלת אחת מנצנצת כמו רעש והשנייה חלקה. אם זה חפיפה, זה יהבהב בתנועה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לבדוק אם דלת ההיכל בעולם מוסתרת בזמן המשחקון.",
+      "retest_he": "וידאו של שלב המפתח: אין הבהוב על הדלתות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=1435, triangles=1982394" }, { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=798, triangles=997340" } ],
+      "child_impact_he": "בטלפון זה פי 2.7 מקריאות הציור ופי 2 מהמשולשים שבתקציב. ייתכן שהמשחק יהיה איטי במכשיר חלש.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש איטיות, לאחד גאומטריות ולהסתיר את העולם שמחוץ לפריים בזמן משחקון בהיכל.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בשלב הדלתות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל של הדלתות עם אינרציה, חיכוך, טריקה בקיר ו'קול אחד' ברמה 3 הוא רעיון מכני טוב, והשמירה באמצע עובדת לפי הקוד.",
+    "worst": "רמה 1 היא הקשה על כפתור ופס שטוח: אין מיומנות, ובכל זאת 'מדויק!'. במחשב רמה 3 כמעט בלתי אפשרית כי צריך שתי אצבעות.",
+    "prototype": "הנגר פס דו־ממדי, המפתח כפתור אימוג'י, תרשים הדלתות מלמעלה מצויר על המסך, והשער לא נשאר פתוח בעולם.",
+    "needs_live": [
+      "תחושת המשקל של הדלתות והאם ילד מצליח 'קול אחד' בעכבר",
+      "האם הדלת נוגעת בקיר בזווית 77°",
+      "הבהוב על הדלת השמאלית",
+      "זום בגלגלת וחזרה לעבודה בתוך המשחקון (הבדיקות רצו רק בהליכה)",
+      "מסך הסיום, משיכה לאחור ומה נשאר בעולם (הרובוט לא סיים: play.ended=false)",
+      "רמות 2 ו־3 (לא צולמו), רענון באמצע וכניסה חוזרת (דולגו)",
+      "פריימי רצף 15–18 רשומים ב־meta אך חסרים בתיקייה",
+      "FPS בטלפון אמיתי מול העומס הגבוה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שלושת הפינים בעומק שונה במנעול הם המצאה (מסומנת [מח] בקוד) ומוצגים לילד בלי סימון 'המחשה'.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'; קוד: m-shaar.js:4 '[מח: the source says only \"יורד עד אמת השחי\"]'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "במחשב המשחקון עובד בעכבר אבל לא כמו משחק מחשב: אין מבט בכפתור ימני, אין מקשים, ורמה 3 דורשת שתי אצבעות. מכנית, רמה 1 מצליחה בלי מיומנות (הקשה = 'מדויק!', נענוע ממלא את הנגר), והשער שנפתח נמחק בסוף ולא נשאר בעולם. לא מאושר."
+}

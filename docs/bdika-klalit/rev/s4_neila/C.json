@@ -1,0 +1,117 @@
+{
+  "row": "s4:neila", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:48 claim לוקח כל נגיעה ליד הנקודה; :55-57 up() מקדם צעד בכל שחרור, גם בלי תנועה. רק הרמת הטבלה דורשת גרירה (:56)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg שורת הוראה 'מגביהים את הטבלה בטבעת' ויד-רמז על הטבעת" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:90-91 הניקוד נקבע לפי תליית הכנף במשחקון הקודם (st.gates[g].hang), לא לפי מה שהילד עושה עכשיו; :104 stars:3 קבוע" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h144/plan4.js:89,103 אחרי סיום st.neila=1 ו-open() מחזיר רשימה ריקה; אין ניסיון נוסף כלל" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:11,20 אותם 5 צעדים בדיוק ×6 שערים = 34 צעדים; measure:profiles.phone.play.scriptLog 'step delek:keyOut 31 / 34'" },
+        { "test_he": "אין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "measure:edge.cases[rapid-taps].delta={score:+80,hits:+2,stepCompleted:true}" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dGameMs=1356 (הטבלה עוקבת באיחור בכוונה, :53); אין GPU, דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:48 אין המתנה בין צעדים; measure:edge.cases[rapid-taps] כל הקשה נלקחת" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:91 צליל settle + X.hit זהב בכנף; still:pc/10-burst-hit-2.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:91 ההבדל זהב/טוב נקבע מתליה קודמת; אין X.quick ('מושלם!' לצעד) בקובץ; בצעדי המפתח והנגר (:92-94) רק צליל" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "measure:profiles.phone.play.events 'perfect screen ... בלי טעות אחת מושלם!'; code:src/game/h144/act-neila.js:104 stars:3 ו-dmg אפס תמיד: אי אפשר לטעות, המסך המלא ניתן חינם" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "pass", "evidence": "still:pc/09-burst-hit-1.jpg..16-burst-hit-8.jpg הענן הזהוב באמצע הפתח, נקודת הנגיעה בקצה הכנף פנויה" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:65 הנגר קופץ למקומו בלי החלקה; :92 'המפתח למעלה' ו-:94 'המפתח החוצה' בלי שום מודל מפתח שזז, רק צליל" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:42 המפתחות = A.box(0.6,1.0,0.15) עץ חום; :30 הנגר = קופסה 13×0.55×0.55; :41 הטבלה = קופסה; still:phone/05-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "pass", "evidence": "still:pc/17-play-end.jpg כנפי עץ עם קרשים ופסי ברזל כהים; טבעת ברונזה בשיש still:pc/02-ready.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:42 'מפתחות' הם תיבה אחת; המפתח עצמו מוצג רק כאימוג'י 🔑 על הקנבס (:69); still:phone/20-edge-rapid-taps.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/15-play-mid.jpg שער כפול מזוהה" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:163 X.kohen(false); act-neila.js לא בונה דמות; הכנפיים נסגרות לבד (:64). still:pc/17-play-end.jpg אין אף דמות ליד השער" },
+        { "test_he": "אין כפילות או חפצים שלא תואמים", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:41 טבלה שנייה על הטבלה של העולם (world4.js:143) והטבעת נשארת בטבלה של העולם; still:phone/05-play-early.jpg שתי טבלאות זו על זו" }
+      ] },
+    "8": { "score": 1, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h144/plan4.js:17 רמה אחת בלבד (neila lv 1); measure:levels=[]" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:69 טבעת ויד-רמז בכל צעד מ-1 עד 34" },
+        { "test_he": "בתוך הרמה: עלייה בקושי בין השער הראשון לשישי", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:20 אותו רצף בדיוק לכל שער" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "measure:profiles.phone.play.ended=true, אין קושי בכלל" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע/צעד", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:91-97 settle/grind/tap×3/wood/thud/rope/stone; כולם קיימים ב-src/game/audio.js:52-57" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:91 settle לכנף שקטה מול grind לכנף חורקת; :101 tier בסוף" },
+        { "test_he": "צליל לטעות", "result": "na", "evidence": "code:src/game/h144/act-neila.js אין מצב טעות כלל" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:101 A.snd('tier') + buzz" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h144/act-neila.js:91 בכנף המזרחית settle + שני X.hit באותו רגע; measure:profiles.phone.play.events שני hit באותו t; דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:11,34 bh_mute" }
+      ] },
+    "14": { "score": 1, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h144/plan4.js:103 neilaOpen() דורש !st.neila; :89 open() ריק אחרי הסיום: אי אפשר לחזור" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "still:phone/18-after-end.jpg לילה, השער נעול, 'שער הניצוץ הושלם +100'" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:104 תמיד 3 כוכבים, אין מה לשפר" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הסיום הוא 33 הקשות על עיגול: אין מיומנות, אין טעות, התוצאה ידועה מראש", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:48,55-57" }, { "type": "code", "ref": "src/game/h144/act-neila.js:90-91,104" }, { "type": "measure", "ref": "edge.cases[rapid-taps].delta.score=80, stepCompleted=true" }, { "type": "measure", "ref": "profiles.phone.play.scriptLog end pts=280 (=max)" } ],
+      "child_impact_he": "הילד לוחץ על העיגול הזהוב שוב ושוב, 34 פעמים, ותמיד מצליח. אין כוח, אין כיוון ואין דיוק. אחרי השער השני הוא מבין שזה 'לחץ הבא' ומשתעמם, דווקא ברגע השיא של השלב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לבנות כל צעד כמחווה עם משתנה: דחיפת הכנף עם מודל m-swing (משיכה לאחור, עוצמה; טריקה = שבב), סיבוב מפתח בגרירה עם סיבוב אמיתי, החלקת הנגר בגרירה עד הנקודה. הניקוד לפי הביצוע עכשיו, לא לפי התליה הקודמת.",
+      "retest_he": "20 הקשות מהירות לא מקדמות צעד; דחיפה חזקה מדי נותנת טריקה וניקוד נמוך; שני ניסיונות שונים נותנים ציונים שונים.", "needs_live": false },
+    { "title_he": "המפתחות, הנגר והטבלה הם קופסאות חשופות; אין מודל מפתח בכלל", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:30,41-42,69" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/20-edge-rapid-taps.jpg" } ],
+      "child_impact_he": "'נוטלים את המפתחות' והמפתחות הם מקל חום שטוח. 'המפתח למעלה' ואין מפתח, רק אימוג'י 🔑 מצויר מעל. הנגר קופסה ארוכה שקופצת למקום. זה נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box לכל חפץ באקטים של act3d)",
+      "fix_he": "מודלים אמיתיים: צרור מפתחות ברונזה על שלשלת, מפתח שנכנס לבית הפינים ומסתובב, נגר ארז עם קצוות וחריצים שמחליק בתוך התופסים. אפשר מ-kelim GLB.",
+      "retest_he": "צילום 800×360 של צעד המפתח ושל לקיחת המפתחות: מפתח מזוהה בצללית, בלי אימוג'י.", "needs_live": false },
+    { "title_he": "טבלה כפולה: האקט בונה טבלה שנייה מעל טבלת העולם, והטבעת לא עולה איתה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:41" }, { "type": "code", "ref": "src/game/h144/world4.js:143" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "כשמרימים את הטבלה רואים שתי טבלאות זו על זו, והטבעת שמשכו בה נשארת למטה. הקסם של 'הרמתי את האבן' נשבר.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להסתיר את SH.slab בזמן האקט (כמו hideGate) או להרים את הקבוצה של העולם עצמה, כולל הטבעת והשלשלת.",
+      "retest_he": "צילום אחרי הרמה: טבלה אחת, הטבעת עליה.", "needs_live": false },
+    { "title_he": "אין אף דמות: השערים נסגרים לבד", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:163" }, { "type": "code", "ref": "src/game/h144/act-neila.js:64" }, { "type": "still", "ref": "pc/17-play-end.jpg" } ],
+      "child_impact_he": "המקור אומר שהכהן נועל, אבל אין כהן ואין בן לוי. הכנף זזה כאילו ברוח. אין תחושה שאני עושה את העבודה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:163 (כל אקט act3d מסתיר את הכהן)",
+      "fix_he": "כהן מהסט החדש שהולך עם הכנף ודוחף, מכניס מפתח ומסובב; בן לוי בחוץ (מידות א,ט).",
+      "retest_he": "בכל צילום משחק: דמות בתנוחת עבודה ליד השער.", "needs_live": false },
+    { "title_he": "מסך 'מושלם' מלא ניתן תמיד, גם כשלא היה אפשר לטעות", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:103-104" }, { "type": "measure", "ref": "profiles.phone.play.events 'perfect screen ... בלי טעות אחת מושלם!'" } ],
+      "child_impact_he": "הילד מקבל 'בלי טעות אחת מושלם!' על משהו שאי אפשר להיכשל בו. זה מוריד את ערך ה'מושלם' בכל המשחק.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:1022-1024",
+      "fix_he": "לתת את המסך המלא רק כשיש ביצוע שנמדד עכשיו (אחרי שהמכניקה תכלול טעות אפשרית).",
+      "retest_he": "ריצה עם טריקה אחת: אין מסך מושלם.", "needs_live": false },
+    { "title_he": "צעדי המפתח והנגר בלי תנועה בעולם: רק צליל", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:65,92-94" }, { "type": "still", "ref": "phone/15-play-mid.jpg" } ],
+      "child_impact_he": "שלושה מחמשת הצעדים בכל שער לא משנים כמעט כלום במסך. הנגר מופיע בבת אחת. אין 'מושלם!' לצעד ואין הבזק על החפץ (כלל 64).",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אנימציה של מפתח שעולה ומסתובב, פינים שנופלים, נגר שמחליק לאורך 0.3–0.5 שנייה; X.quick על צעד מדויק.",
+      "retest_he": "רצף פריימים סביב צעד הנגר: הנגר בתנועה בין שני פריימים לפחות.", "needs_live": false },
+    { "title_he": "אותו רצף של 5 צעדים שש פעמים", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:11,20" }, { "type": "measure", "ref": "profiles.phone.play.scriptLog 34 צעדים" } ],
+      "child_impact_he": "השער השישי זהה לראשון. אין מתח ואין שיא, בניגוד לכלל 'אין שתי פעולות זהות ברצף' ו'מתח, רוגע ושיא'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לגוון: שער אחד עם כנף חורקת שצריך לכוון בה דחיפה עדינה, שער עם פשפש (בית המוקד), מפתח שצריך למצוא מתוך הצרור לפי השער, שער אחרון בחושך עם נר.",
+      "retest_he": "טבלת צעדים: אין שני שערים עם אותה מחווה ואותו אתגר.", "needs_live": false },
+    { "title_he": "משחקון חד-פעמי: אין רמות ואין דרך לחזור", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/plan4.js:17,89,103" }, { "type": "measure", "ref": "levels=[]" } ],
+      "child_impact_he": "אחרי הסיום העבודה נעלמת מהרשימה. אין שיא, אין רמה קשה יותר, אין סיבה לחזור (כלל 2 וכלל 29).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להשאיר את הנעילה כטקס ערב שחוזר, עם רמה עולה (יותר שערים לפי סדר, מפתחות דומים, אור יורד) ושיא אישי.",
+      "retest_he": "אחרי סיום: העבודה נפתחת שוב ברמה 2 שונה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "האווירה: מעבר מבין ערביים ללילה, הכנפיים הבנויות עם פסי ברזל, והסיום שמשאיר את השערים נעולים בעולם (pc/17-play-end.jpg, phone/18-after-end.jpg). הצלילים שונים לכל צעד.",
+    "worst": "אין משחק: 34 הקשות על עיגול זהוב, אי אפשר לטעות, והניקוד נקבע מראש ממשחקון קודם.",
+    "prototype": "המפתחות (קופסה ואימוג'י), הנגר שקופץ, הטבלה הכפולה, היעדר כל דמות.",
+    "needs_live": ["תחושת המשקל של הרמת הטבלה", "האם ילד נהנה מהטקס או משתעמם אחרי שער 2", "הצטברות צלילים בכנף המזרחית", "עוצמת הצלילים", "קצב המעבר בין השערים (המצלמה 0.7 שנייה)"]
+  },
+  "sources_flags": [
+    { "claim_he": "מנגנון 'המפתח למעלה, הנגר מחליק, הפינים נופלים' מוצג כעובדה בלי מקור", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'", "verified": false },
+    { "claim_he": "לפי המשנה הכהן נועל מבפנים ובן לוי ישן בחוץ; במשחק אין כהן ואין לוי", "rule_or_source": "מידות א,ט: 'ונעל הכהן מבפנים ובן לוי ישן לו מבחוץ'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הטקס יפה כרעיון ונאמן לסדר של מידות א,ט, אבל כמשחק אין בו כלום: הקשה על עיגול 34 פעמים, בלי טעות אפשרית, וניקוד שנקבע מראש. המפתחות והנגר הם קופסאות, אין דמות, והמסך 'מושלם' ניתן חינם. לא מאושר."
+}

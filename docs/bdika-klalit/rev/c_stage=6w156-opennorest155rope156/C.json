@@ -1,0 +1,161 @@
+{
+  "row": "c:stage=6w156-opennorest155rope156",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (קצב הסיבוב) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:21-45" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/06-play-mid.jpg (הוראה של שתי שורות ומד צבעוני; דורש בדיקה חיה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:58-61 (0.7 זמן בפס + 0.2 בלי סלסולים + 0.1 זמן)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/minigames/frame.js:154 (כפתור 'שוב, לשיא')" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/nihul156/rope-game.js:14,45 (תנועה אחת רצופה 20 עד 50 שניות, פס קבוע ברמות 1-2)" },
+        { "test_he": "אין הצלחה בהמתנה או במזל", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:53 + src/game/minigames/frame.js:279 (עזרת הצוות כבויה לשחקן)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:23,95-96 (הגלגל והידית מצוירים לפי M.crank בפריים הבא; המד מוחלק ~0.3 ש')" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/minigames/frame.js:201,219-224" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/nihul156/index.js:242 (לא מועברים sfx ו-haptic) + src/game/minigames/frame.js:128-129 → רק טקסט וצבע" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/minigames/frame.js:325 (רק המילה ' · מושלם' בכרטיס)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/nihul156/index.js:242 (onEvent: () => {}; אין מסך זהב בכלל)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:39-46 (פופים ב-y 0.24-0.3, מעל הגלגל)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/nihul156/rope-game.js:93-96 (עיגול שטוח עם 6 קווים בקנבס דו־ממדי) | still:phone/06-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (עץ, חבל)", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (צבעי חום אחידים, בלי טקסטורה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/nihul156/rope-game.js:75 (השוזר = מלבן ועיגול) + src/game/minigames/frame.js:151 (תג 'טיוטה')" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (השוזר נראה כמו יתד; החבל הגמור נראה גמור כבר ב-0%)" },
+        { "test_he": "דמויות מהסט של המשחק בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/nihul156/rope-game.js:74-76 (אין דמות תלת־ממדית; גוש שזז שמאלה)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/nihul156/rope-game.js:14 (רק פס צר יותר: 0.22→0.15)" },
+        { "test_he": "רמה 3 מוסיפה כלל", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:18 (הפס זז לפי אורך החבל)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/minigames/frame.js:193 (יד־רמז רק בפעם הראשונה או ברמה 1)" },
+        { "test_he": "הרמה עולה בפועל ונשמרת", "result": "pass", "evidence": "code:src/game/nihul156/model.js:216 (עולה אחרי ★★★, עד רמה 3)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (רמה 3: חצי פס 0.12 שזז; דורש בדיקה חיה)" },
+        { "test_he": "הרמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (הרובוט לא צילם רמות 2-3)" }
+      ] },
+    "11": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "fail", "evidence": "code:src/game/nihul156/index.js:242 (R() בלי sfx) + src/game/minigames/frame.js:128 (sfx = () => {}); השמות creak/tap/pop/rope/arrive/tier בקוד לא מתנגנים" },
+        { "test_he": "הצלילים שנשמעים בפועל", "result": "fail", "evidence": "measure:profiles.phone.eventLog.sounds=[whoosh,stamp,swoosh,swoosh] (רק swoosh בפתיחת הגיליון)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/nihul156/rope-game.js:39 (צליל רק במעבר אזור אחרי 0.5 ש')" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (השתקה כללית במשחק; לא רלוונטי כשאין צליל)" }
+      ] },
+    "14": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור", "result": "pass", "evidence": "code:src/game/nihul156/model.js:51,215 (2/3/4 חבלים לפי הכוכבים, דרושים לשערי ניקנור, הכננת והמוכני)" },
+        { "test_he": "הרמה עולה לפי הכלל", "result": "pass", "evidence": "code:src/game/nihul156/model.js:216" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/nihul156/index.js:242 (ctx.best לא מועבר) + src/game/minigames/frame.js:316 (isPB דורש best>0)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "unknown", "evidence": "code:src/game/nihul156/index.js:258 (רק טוסט ומונה במחסן; לא ראיתי חבל בעולם)" }
+      ] },
+    "4": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "5": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "6": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "7": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "9": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "10": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "12": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "13": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "15": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] },
+    "16": { "score": null, "na_reason_he": "לא בתחום של בודק ג", "tests": [] }
+  },
+  "findings": [
+    { "title_he": "משחקון השזירה שקט לגמרי ובלי רטט", "dim": 11, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:242 (R(kind,{root,level,seed,kicker,onEvent:()=>{}}) בלי sfx/haptic/reduced)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:128-129 (בלי ctx.sfx הצליל הוא פונקציה ריקה, haptic=null)" },
+        { "type": "code", "ref": "src/game/index.js:2531 (המשחק הראשי כן מעביר sfx, haptic, onEvent)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.sounds: רק whoosh/stamp/swoosh, אין צליל מתוך המשחקון" }
+      ],
+      "child_impact_he": "הילד מסובב, נכנס לפס הזהוב, החבל מסתלסל, החבל נגמר: ולא שומע כלום ולא מרגיש רטט. החריקה של 'מתוח מדי' שתוכננה לא קיימת.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/nihul156/index.js:242",
+      "fix_he": "להעביר ב-sheet() את sfx, haptic, reduced, onEvent האמיתיים כמו ב-game/index.js:2531 (מתקן גם את רגע יפו).",
+      "retest_he": "לשחק שזירה: לשמוע tap/pop/creak במעברי אזור, rope ב-25%, arrive בסוף, tier בכרטיס; רטט בטלפון.", "needs_live": false },
+    { "title_he": "המשחקון כולו ציור דו־ממדי שטוח: גלגל עיגול, שוזר מלבן", "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:67-107 (Canvas 2D: fillRect/arc)" },
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:75 (השוזר = מלבן 14×34 ועיגול)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד יוצא מעולם תלת־ממדי מלא דמויות לחלון בז' עם עיגול חום ומקל. זה נראה כמו שרטוט של מתכנת, עם תג 'טיוטה' בפינה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/minigames/frame.js:151",
+      "fix_he": "לבנות את מסלול השזירה בעולם: גלגל עץ תלת־ממדי עם ווים, שוזר מהסט שהולך אחורה, גדילים בגאומטריה עם חומר חבל. לפחות להחליף את הקנבס בציור מפורט עם דמות אמיתית.",
+      "retest_he": "צילום 800×360: גלגל ושוזר מזוהים כחפצי עץ וחבל, אין מלבנים ואין תג טיוטה.", "needs_live": false },
+    { "title_he": "החבל הגמור מתקצר כשהחבל גדל (התמונה הפוכה להתקדמות)", "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:74,90 (wx זז שמאלה עם len, והחבל הגמור מצויר מ-0.1W עד wx)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (אורך 0% וחבל שזור ארוך כבר מצויר)" }
+      ],
+      "child_impact_he": "בהתחלה כבר רואים חבל ארוך גמור, וככל שמצליחים הוא נעלם. הילד לא רואה את מה שהוא יצר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לצייר את החבל הגמור בין הגלגל לשוזר ולהאריך אותו עם len; ב-0% רק גדילים קצרים.",
+      "retest_he": "צילומים ב-0%, 50%, 100%: החבל השזור מתארך.", "needs_live": false },
+    { "title_he": "אין 'מושלם' אמיתי: לא הבזק זהב, לא מסך מלא", "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:325 (רק ' · מושלם' בטקסט הכרטיס)" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:242 (onEvent ריק: חגיגות העולם לא שומעות)" },
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:41 ('✓ בדיוק' רק בכניסה לפס)" }
+      ],
+      "child_impact_he": "שזירה מושלמת וטובה נראות כמעט אותו דבר. אין רגע דופמין שהבעלים דרש (כללים 60, 64).",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/minigames/frame.js:316-325",
+      "fix_he": "בסוף שזירה מושלמת: מסך זהב ו'מושלם!'; בכל 25% שעברו בפס: הבזק זהב על החבל ורצף עולה.",
+      "retest_he": "שזירה מושלמת: מסך זהב; שזירה בינונית: בלי מסך.", "needs_live": false },
+    { "title_he": "תנועה אחת רצופה 20 עד 50 שניות בלי שינוי (רמות 1-2)", "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:14,45 (grow 0.04, פי 1.25 בפס → 20 ש' לפחות; מחוץ לפס עד ~50 ש')" },
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:111 (secs [25,40])" }
+      ],
+      "child_impact_he": "אחרי שמוצאים את הקצב אין החלטה חדשה: מסובבים כמו מטרונום עד שהפס הירוק מתמלא. בגלל כלל 22 (2-3 מחוות שונות) זה חסר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחלק לשלבים: שזירת כל גדיל (סיבוב), חיבור (גרירה של השוזר אחורה), ומשיכת קצה; או אירועים בתוך הריצה (קשר בגדיל, משב רוח).",
+      "retest_he": "בשזירה אחת יש לפחות 2 מחוות שונות, ושום קטע לא נמשך מעל ~10 ש' בלי שינוי.", "needs_live": true },
+    { "title_he": "רמה 2 רק מצרה את הפס", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/rope-game.js:14 (half 0.22→0.15)" } ],
+      "child_impact_he": "רמה 2 היא אותו משחק עם מספר אחר; רק רמה 3 מוסיפה פס זז.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לרמה 2 כלל חדש, למשל גדיל שלישי שמצטרף באמצע ומשנה את הקצב הנכון.",
+      "retest_he": "צילום וקוד: ברמה 2 משהו חדש קורה שלא היה ברמה 1.", "needs_live": false },
+    { "title_he": "טקסט המשוב בתוך הקנבס זעיר בטלפון", "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/rope-game.js:102,106 (גופן H*0.04 ו-H*0.026)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:165 (H = min(w*0.86, vh*0.46) ≈ 165px ב-360 גובה → ~7px ו-~4px)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg ('רפוי: מהר יותר' ו'אורך החבל 0%' כמעט לא קריאים)" }
+      ],
+      "child_impact_he": "ההסבר מה קרה ('מתוח מדי: לאט יותר') לא נקרא בטלפון; הילד נשאר עם צבע בלבד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/minigames/frame.js:162-168",
+      "fix_he": "גופן מינימלי 16px לשורת המשוב ו-12px לשורת האורך, בלי קשר לגובה הקנבס.",
+      "retest_he": "מדידה ב-800×360 ו-640×360: טקסט המשוב ≥16px.", "needs_live": false },
+    { "title_he": "אין שיא אישי במסלול הזה, והתוצאה רק מונה", "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:242 (best לא מועבר)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:316 (isPB דורש best>0)" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:258 (טוסט '+N חבלים')" }
+      ],
+      "child_impact_he": "לעולם לא יופיע 'שיא אישי חדש', והחבלים שנשזרו לא נראים בעולם.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור best ל-shzira ולהעביר; להראות סליל חבל במחסן או על הכננת.",
+      "retest_he": "שזירה שנייה טובה מהראשונה: 'שיא אישי חדש'.", "needs_live": false },
+    { "title_he": "סיבוב בכיוון ההפוך מתעלם בשקט", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/rope-game.js:23 (רק d>0 נספר)" } ],
+      "child_impact_he": "ילד שמסובב נגד הכיוון רואה שהגלגל לא זז ולא מבין למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להראות חץ כיוון על הגלגל, או לקבל שני כיוונים (כלל 23).",
+      "retest_he": "סיבוב הפוך: יש תגובה מסבירה או שהגלגל מסתובב.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון המכני טוב: שליטה בקצב בתוך פס, עם הבדל ברור בין מתוח מדי לרפוי מדי, ניקוד שמשקף זמן בפס, ורמה 3 עם פס זז.",
+    "worst": "המשחקון שקט לגמרי (sfx לא מועבר), מצויר כשרטוט דו־ממדי עם תג טיוטה, והחבל הגמור מתקצר כשמתקדמים. בנוסף, בצילום phone/07-end-budget.jpg נפתחו שני גיליונות זה על זה (index.js:239-240 לא בודק שוב busy אחרי ההמתנה).",
+    "prototype": "כל הקנבס: שוזר ממלבן ועיגול, גלגל עיגול שטוח, תג 'טיוטה', טקסטים זעירים בטלפון.",
+    "needs_live": [ "האם השמירה על קצב בפס מהנה או מעייפת לאורך 20-50 ש'", "תחושת ההחלקה של המד (0.3 ש') מול האצבע", "נוחות סיבוב עיגולים באגודל בטלפון", "האם רמה 3 היא קיר קושי", "האם ילד ירצה לשזור שוב" ]
+  },
+  "sources_flags": [
+    { "claim_he": "הטענה שכל גדיל מסובב לכיוון אחד והחבל לכיוון השני מוצגת עם מקור 'קהלת ד, יב', אבל הפסוק אומר רק שחוט משולש לא נקרע מהר.", "rule_or_source": "כלל 37: כל טענה עם מקור, ומה שאין לו מקור מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה סבירה של שמירת קצב בפס, אבל המשחקון שקט לגמרי כי sheet() לא מעביר צליל ורטט, והוא שרטוט דו־ממדי עם תג טיוטה מחוץ לעולם. אין מושלם ואין מסך זהב, רמה 2 רק מצרה את הפס, והחבל הגמור מתקצר כשמתקדמים."
+}

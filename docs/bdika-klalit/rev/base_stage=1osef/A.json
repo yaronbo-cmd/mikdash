@@ -1,0 +1,265 @@
+{
+  "row": "base:stage=1osef",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (במסך בסיס: נוגעים בפריט עצמו ולא בכפתור צד)", "result": "pass", "evidence": "code:src/game/base141/ui.js:259 (כל אריח הוא כפתור בגודל 108×102)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets: לשוניות 'הכהן/לבוש/כלים/אותות' 61×38, מסננים 'הכול/שלי/סגור' 57×32, 'שמור 1-3' 81×32, 'חזור' 46×44"},
+        {"test_he": "מרווח 8px בלי חפיפה", "result": "fail", "evidence": "code:src/game/base141/css.js:82 (.b41-tabs gap:6px); measure:profiles.phone.dom.controls flags tight-gap בכל הלשוניות"},
+        {"test_he": "החפץ עוקב אחרי האצבע (גרירה מסובבת את הכהן על הבמה)", "result": "pass", "evidence": "code:src/game/base141/look3d.js:164-167; still:phone/04-drag-right-half.jpg"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/base141/look3d.js:166 (pointerup ו-pointercancel מאפסים)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "na", "evidence": "measure:profiles.phone.controls.probes pinch-zoom-out change.moved=0 (מסך DOM, אין מצלמה)"},
+        {"test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/02-ready.jpg (הלשוניות במרכז-ימין למעלה; דורש בדיקה חיה)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים ויד-רמז שנעלמת", "result": "fail", "evidence": "still:phone/02-ready.jpg (אין שורת הוראה ואין יד; בכותרת 10 כפתורים); code:src/game/base141/ui.js:236-290 (אין רמז בכניסה)"},
+        {"test_he": "ההדגמה זהה למכניקה (נגיעה באריח מלבישה את הכהן על הבמה)", "result": "fail", "evidence": "code:src/game/base141/look3d.js:144 (set() ריק); still:phone/07-hit.jpg (הכהן לא משתנה)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (אין פריט נבחר, אין 'גע כדי לנסות'); still:phone/08-play-mid.jpg (לשונית לבוש: כל האריחים נעולים, בלי כיוון)"}
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית וברור לאן לתקן (נגיעה בפריט נעול)", "result": "fail", "evidence": "code:src/game/base141/ui.js:268-278 (פריט של משימה: 'תצוגה בלבד' + 'למשימה ›' - טוב; פריט חותמים: כפתור 'N חותמים' → 'קנה' גם בלי חותמים → רק אז 'עוד קצת', ui.js:286; ותצוגה מקדימה לא משנה את הכהן, look3d.js:144)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/base141/ui.js:283 (נגיעה נוספת מבטלת בחירה; אין נעילה)"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/base141/ui.js:236-290 (אין טיימר, אין קנס)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/base141/ui.js:204 (כפתור חזור תמיד), ui.js:296 (דיאלוג נסגר בנגיעה ברקע)"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg ('6 מתוך 31', כפתור חזור מימין, סדר לשוניות מימין לשמאל)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/base141/css.js:104 (שם הפריט 11px); measure:profiles.phone.dom.smallFonts=27; measure:profiles.phone.dom.controls b41-it font 11"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/08-play-mid.jpg (טקסט כהה על לבן, בהיר על כחול כהה)"},
+        {"test_he": "לא רק צבע (דרגה גם בסמל)", "result": "pass", "evidence": "code:src/game/base141/ui.js:259 (span.sym עם ●/💧/★); still:phone/02-ready.jpg"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/base141/css.js:113 (זוהר איטי 2.4 שניות)"},
+        {"test_he": "אין טקסט חתוך", "result": "fail", "evidence": "still:pc/09-play-mid.jpg ('עבודה קבוצתית (נפתחת עם ההר..' נחתך); still:phone/10-end-budget.jpg ('בן ירושלים' מוסתר בחלקו מתחת ל'לעבודה!')"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg (שמות מראה כמו 'בעל התלתלים', 'האדמוני' - חמים ולא ילדותיים)"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/09-play-scrolled.jpg ('חותמי מופת', 'רמה ג · מבקעים את הסלע', 'הדיוט', 'אבנט', 'מגבעת' בלי המחשה); still:phone/02-ready.jpg ('אבן דרך: חצי משלב 1', 'אותות'); code:src/game/base141/ui.js:259 (הסבר הדרגה רק ב-title, לא נראה במגע)"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/base141/ui.js:236-290"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/base141/ui.js:286 (אישור 'קנה'/'לא עכשיו', אין קנייה בנגיעה אחת); 'עוד 1 לפרס' - דחיפה עדינה בלבד"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "נגיעה בפריט לא משנה את הכהן: כל האוסף (מראה, לבוש, כלים, תלבושות שמורות) בלי שום תוצאה נראית",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/look3d.js:144 (function set() {} ריק: 'the Meshy hero wears his own clothes')"},
+        {"type": "code", "ref": "src/game/base141/look3d.js:182 (applyToHero מחזיר false לדמות Meshy - גם בעולם לא משתנה דבר)"},
+        {"type": "still", "ref": "phone/02-ready.jpg מול phone/07-hit.jpg ו-phone/08-play-mid.jpg (אותו ילד בדיוק בכל מצב)"},
+        {"type": "guess", "ref": "האריחים מבטיחים תלתלים, שיער אדמוני, זקן ופאות (phone/02-ready.jpg) והבמה לא מראה אף אחד מהם"}
+      ],
+      "child_impact_he": "הילד נוגע ב'בעל התלתלים', לוחץ 'בחר', ושום דבר לא קורה לכהן. הוא חושב שהמשחק שבור או שהוא לא הבין. כל הסיבה לאסוף פריטים נעלמת.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/base141/look3d.js:144",
+      "fix_he": "להחזיר לבמה ולכהן בעולם את המראה והלבוש על דמות ה-Meshy (צבע עור ושיער, פאות, אבנט, כלי ביד), או להסתיר את האריחים שאין להם ביטוי עד שיהיה.",
+      "retest_he": "נוגעים בכל לשונית בפריט פתוח ובפריט נעול: הכהן על הבמה משתנה מיד; 'בחר' ואז יציאה לעולם: הכהן בעולם נראה אותו דבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדרכה בכניסה: 10 כפתורים קטנים בכותרת ואף שורה שאומרת מה עושים",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg"},
+        {"type": "measure", "ref": "profiles.phone.play.screen.open.clearPrimary=false; tabs=10"}
+      ],
+      "child_impact_he": "בן 9 רואה לשוניות, מסננים ו'+ שמור 1/2/3' בבת אחת, ולא יודע שנוגעים באריח כדי לנסות אותו על הכהן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:236",
+      "fix_he": "בכניסה ראשונה: יד-רמז על האריח הראשון ושורה 'גע כדי לנסות'; להסתיר את 'שמור' עד שיש יותר ממראה אחד שנלבש.",
+      "retest_he": "כניסה ראשונה מפרופיל נקי: רואים יד ושורה; אחרי נגיעה ראשונה בפריט הן נעלמות ולא חוזרות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לשוניות ומסננים קטנים מ-48px וצמודים (6px)",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallTargets: הכהן 61×38, הכול 57×32, סגור 55×32, + שמור 1 81×32, חזור 46×44"},
+        {"type": "code", "ref": "src/game/base141/css.js:82-83,102 (gap 6px, height 38px / 32px)"}
+      ],
+      "child_impact_he": "אצבע של ילד על טלפון קטן תפספס בין 'הכול', 'שלי' ו'סגור', ותלחץ 'שמור' בטעות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:83",
+      "fix_he": "גובה 48px לכל לשונית ומסנן ומרווח 8px; להעביר את 'שמור' לשורה נפרדת או לתפריט.",
+      "retest_he": "מדידת meta ב-800×360 וב-640×360: אף כפתור במסך מתחת 48×48 ואין tight-gap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט זעיר: שמות הפריטים 11px, ובמחשב רשת קטנה בפינה עם חצי מסך ריק",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/css.js:104 (font 11px, גובה אריח קבוע 102px)"},
+        {"type": "measure", "ref": "profiles.phone.dom.smallFonts=27, smallEssentialTexts=37"},
+        {"type": "still", "ref": "pc/09-play-mid.jpg (אריחים בגודל של טלפון במסך 1600 רוחב, טקסט נחתך '..נפתחת עם ההר')"}
+      ],
+      "child_impact_he": "שם הפריט ותנאי הפתיחה הם המידע החשוב, והם הכי קטנים במסך. במחשב הילד מקרב את הפנים למסך.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:103-104",
+      "fix_he": "שם פריט 14px לפחות בנייד; במחשב להגדיל את האריחים לפי רוחב המסך ולא להשאיר רוחב קבוע.",
+      "retest_he": "בנייד אין טקסט מתחת ל-12px; במחשב הרשת ממלאת את 60% ואין טקסט חתוך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פריט של חותמים: 'קנה' מוצע גם כשאין חותמים, והילד מגלה רק אחרי שתי נגיעות",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/ui.js:276 (כפתור 'N חותמים' בלי בדיקת יתרה)"},
+        {"type": "code", "ref": "src/game/base141/ui.js:286 (confirm בלי o.cur, ולכן בלי שורת 'חסרים'; 'קנה' → noMoney 'עוד קצת')"},
+        {"type": "still", "ref": "phone/09-play-scrolled.jpg (שלושה פריטים '4/5/6 חותמי מופת' כשיש 0)"}
+      ],
+      "child_impact_he": "הילד לוחץ 'קנה' בשמחה ומקבל 'עוד קצת'. זה מרגיש כמו טריק ולא כמו מטרה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "כשחסר: כפתור אפור 'חסרים 4 חותמים' ומתחתיו שורה ותמונה 'עבודה מושלמת 5 פעמים ברצף = חותם', בלי 'קנה'.",
+      "retest_he": "עם 0 חותמים נוגעים בפריט מופת: אין כפתור 'קנה', רואים כמה חסר ואיך משיגים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: חותמי מופת, אבן דרך, רמה ג, אותות, וסמלי הדרגה (● 💧) בלי מקרא",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/08-play-mid.jpg ('רמה ג · הגרמושקה', 'רמה ג · דו\"ח 0: סקר ההר')"},
+        {"type": "still", "ref": "phone/02-ready.jpg ('אבן דרך: חצי משלב 1', 'רמת אוסף', 'עוד 1 ← אוסף ראשון')"},
+        {"type": "code", "ref": "src/game/base141/ui.js:259 (שם הדרגה רק ב-title, שלא נראה במגע)"}
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'רמה ג' של משחקון שעוד לא שיחק, מה זו טיפה כחולה, ואיפה משיגים 'חותם מופת'.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/base141/catalog.js:9-15",
+      "fix_he": "בנגיעה בפריט נעול: תמונה קטנה של המשחקון ו'3 כוכבים במשחקון הזה'; מקרא דרגות קבוע בתחתית; אייקון לחותם עם הסבר בנגיעה.",
+      "retest_he": "ילד שלא שיחק עונה מה צריך לעשות כדי לפתוח פריט נעול, אחרי נגיעה אחת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פסקה ארוכה עם מקור בלשונית 'לבוש'",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/09-play-scrolled.jpg"},
+        {"type": "code", "ref": "src/game/base141/ui.js:261"}
+      ],
+      "child_impact_he": "שלוש שורות של 'כהן הדיוט', 'אבנט', 'מגבעת' בלי תמונה. ילד ידלג.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה אחת 'בגדי הקודש נלבשים רק בשלב ב' עם ציור קטן של ארבעת הבגדים.",
+      "retest_he": "בלשונית לבוש: עד שורה אחת, עם תמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'+ שמור 1/2/3' שומר בשקט, בלי אישור ובלי דרך למחוק",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/ui.js:288 (נגיעה שומרת מיד; נגיעה שנייה טוענת; אין מחיקה)"},
+        {"type": "still", "ref": "phone/02-ready.jpg"}
+      ],
+      "child_impact_he": "ילד לוחץ 'שמור' בטעות או מתוך סקרנות, רק התווית משתנה, והוא לא מבין מה קרה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להציג את השמירה כתמונה קטנה של הכהן בתוך הכפתור, ולאפשר לדרוס בלחיצה ארוכה.",
+      "retest_he": "שמירה, החלפה וטעינה של תלבושת: רואים מה נשמר ואפשר לתקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני אריחים נעולים זהים: 'אבן דרך: חצי משלב 1'",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg"},
+        {"type": "code", "ref": "src/game/base141/ui.js:397 (זוג p50: בוחרים אחד מהשניים)"}
+      ],
+      "child_impact_he": "הילד חושב שזה כפול או באג; לא כתוב שבוחרים אחד מהשניים.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "'אבן דרך: תבחר אחד מהשניים' וקו שמחבר ביניהם.",
+      "retest_he": "צילום של שני האריחים: ברור שזו בחירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיבוב הכהן בגרירה קיים אבל אין שום רמז אליו",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/look3d.js:162-167"},
+        {"type": "still", "ref": "phone/02-ready.jpg (אין חץ סיבוב על הבמה)"}
+      ],
+      "child_impact_he": "רוב הילדים לא יגלו שאפשר לסובב את הכהן.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "חץ סיבוב קטן מתחת לבמה, שנעלם אחרי הגרירה הראשונה.",
+      "retest_he": "רואים את החץ בכניסה ראשונה; אחרי גרירה הוא לא חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במסך הבית אחרי חזרה: שם הכהן מוסתר מתחת לכפתור 'לעבודה!'",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/10-end-budget.jpg"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls b41-work [414,275,190,56] flags covered/overlap"}
+      ],
+      "child_impact_he": "השם 'בן ירושלים' חתוך; נראה מרושל.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:122",
+      "fix_he": "להזיז את השם מעל הבמה או את הכפתור ימינה.",
+      "retest_he": "צילום מסך הבית ב-800×360 וב-640×360: שם הכהן שלם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רשת ברורה עם אריחים גדולים (108×102), סמל דרגה ולא רק צבע, ו'למשימה ›' שמוביל מפריט נעול ישר למשחקון (ui.js:277).",
+    "worst": "הנגיעה בפריט לא משנה כלום בכהן: look3d.js:144 ריק מאז המעבר לדמות Meshy, ולכן כל האוסף הוא רשימה בלי תוצאה.",
+    "prototype": "פריטי המראה והלבוש מצוירים כאייקונים שטוחים שלא קשורים לדמות על הבמה; במחשב הפריסה היא פריסת טלפון עם חצי מסך ריק; כפתורי 'שמור 1/2/3' בלי תוכן.",
+    "needs_live": [
+      "האם ילד בן 9 מגלה לבד שנוגעים באריח ושגוררים את הכהן",
+      "נוחות האגודל ללשוניות שבמרכז-ימין למעלה בטלפון אמיתי",
+      "קריאות טקסט 11px בטלפון אנדרואיד אמיתי",
+      "האם 'למשימה ›' מוביל בפועל למשחקון הנכון ומחזיר לאוסף",
+      "האם הצליל 'tap' נשמע פעמיים בכל נגיעה (נרשמו שתי קריאות באותה מילישנייה ב-eventLog)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בלשונית לבוש: 'ארבעת בגדי הכהן ההדיוט (כתונת, מכנסיים, מגבעת, אבנט)... (רמב\"ם, כלי המקדש ח, יא–יב)'. מניית ארבעת הבגדים נמצאת בפרק ח הלכה א; יש לבדוק שהלכות יא–יב הן ההפניה הנכונה.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך האוסף מסודר ונקי בטלפון, אבל הדבר המרכזי בו שבור: נגיעה בפריט ולבישה לא משנות את הכהן לא על הבמה ולא בעולם (look3d.js:144). אין הדרכה בכניסה, הלשוניות קטנות מ-48px, שמות הפריטים 11px, ומונחים כמו 'חותמי מופת' ו'רמה ג' לא מוסברים. לא מאושר."
+}

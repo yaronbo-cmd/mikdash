@@ -1,0 +1,226 @@
+{
+  "row": "b161:b164=gazit1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק שמאלי וגרירה)", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:47-55 (קליק על עיגול, גרירה = החלקה, קליק לפייס)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (הבדיקה נעשתה בהליכה ליד התחנה, act=null); בתוך המשחקון יש קוד גלגלת: code:src/game/h109/director.js:388-396, לא נמדד" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:107 (dn לא בודק איזה כפתור) + act-stations5.js:49 (כל לחיצה בשלב הסינון = החלקה); תפריט הדפדפן אמנם חסום: act3d.js contextmenu" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (לוח עיגולים שטוח על רקע כהה, שורת כפתורים עליונה בגופן 10.5px: measure:profiles.pc.hud.smallText)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת וצביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:413 + :347 hudEl (צביטה על בד המשחקון h109-ui לא נתפסת) ; code:src/game/h139/act3d.js:154; גלגלת בתוך המשחקון קיימת בקוד בלבד (director.js:388), לא נמדדה; בהליכה במחשב הגלגלת לא עושה כלום: measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "המטרה בפריים, המצלמה לא נתקעת ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:phone/05-play-early.jpg (מסך כהה בלי עולם); code:src/game/world/grid.js:2376 (עין בגובה 40 מעל רצפה 16) + src/stages.js:1279 (גג הגזית דלוק כברירת מחדל) ואין gazitOpen ב-act-stations5.js (לעומת h158/act-payis.js:32)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:37 (מעגל ברוחב כ-540px מתוך 1600, כ-34%); still:pc/07-play-early.jpg; הכוהן מוסתר: act3d.js begin X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js begin (X.shot פעם אחת); measure:profiles.pc.stills[07..11].cam זהה [-81,40,58]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true (הסוף לא צולם)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "פגיעה לפי הצורה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:39 gzAt (רדיוס העיגול +6px)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "guess: אין חפץ פיזיקלי; הדמויות התלת־ממדיות לא נראות בכלל (still:pc/07-play-early.jpg)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h161/m-gazit.js (פאזל היגיון, בלי פיזיקה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:71-72 (סימן ⚱ מצויר רק על מי שהרמז שלו הוא חגורה, אייקון ✨ רק על מי שהרמז שלו הוא 'עבד היום'); still:pc/07-play-early.jpg: ברמה 1 כל מי שיש עליו תג יוצא, השניים בלי תג הם החדשים, בלי לקרוא את הרמז" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם, לא מסך מנותק", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:45-46 (המקום נכון: לשכת הגזית); אבל still:pc/07-play-early.jpg, still:pc/08-play-mid.jpg, still:phone/05-play-early.jpg: רואים רק לוח עיגולים דו־ממדי על רקע כהה, בלי חדר, בלי כהנים תלת־ממדיים" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h164/plan164.js:161 (פייס: לא נבנה דבר; שם הזוכה נשמר ב-st.zachu)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-187 end() מסיר את A.G (12 הכהנים והממונה) ו-quiet(false); אין חפץ של הגזית ב-src/game/h161/world161.js; אין צילום סוף (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:63 snapAt ['new','won'] + kit160.js midSave; התקדמות בשלב הסינון לפני 'new' כן אובדת" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/plan164.js:148 (delete s.mid[k] בסוף), :161 (זוכה לא נכנס פעמיים)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא מענישות", "result": "fail", "evidence": "code:src/game/h161/m-gazit.js:79 (אחרי פייס נכון השלב עובר מיד ל'fourth') + act-stations5.js:51-52: קליק כפול על הזוכה נספר כטעות בפייס הרביעי ומוחק את ה'מושלם'" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/m-common.js M.add פעם אחת לכל שלב; src/game/h164/plan164.js:148" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחק הוא לוח עיגולים שטוח; העולם והכהנים התלת־ממדיים מוסתרים מתחת לגג הגזית",
+      "dim": 12,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:46 (12 כהנים תלת־ממדיים בטבעת)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:37,69-80 (העיגולים מצוירים במקומות קבועים על המסך, לא במקום הכהנים)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2376 (מצלמה בגובה 40 מעל רצפה 16)" },
+        { "type": "code", "ref": "src/stages.js:1279 (lishka:gzroof דלוק כברירת מחדל); אין gazitOpen כמו ב-src/game/h158/act-payis.js:32" }
+      ],
+      "child_impact_he": "הילד לא רואה את לשכת הגזית ולא כהנים. הוא רואה עיגולים צבעוניים עם אימוג'י על רקע כחול כהה, כמו אפליקציה. ברמה 3 יש 24 עיגולים אבל רק 12 כהנים בנויים, כך שגם אם הגג יוסר הם לא יתאימו.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h139/act3d.js:154 (בד ציור שקוף מעל העולם, משותף לכל תחנות שלב ב)",
+      "fix_he": "לפתוח את הגג כמו בפייס (gazitOpen) ולהאיר את החדר; לבנות כהן תלת־ממדי לכל משתתף עם חגורה בצבע על הדגם; לצייר רק תווית ותג מעל כל כהן לפי הקרנה (A.scr), ולגעת בכהן עצמו.",
+      "retest_he": "צילום מחשב וטלפון באמצע הסינון: רואים את החדר ואת הכהנים במעגל, והנגיעה בכהן מוציאה אותו. ברמה 3: 24 כהנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב: הוא מחליק על הכהנים ונספר כטעות",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107 (dn לא מסנן לפי e.button)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:49 (בשלב הסינון כל לחיצה בכל מקום מחזירה 'swipe')" },
+        { "type": "code", "ref": "src/game/h109/director.js:347 (hudEl: על בד h109-ui המבט לא מתחיל)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 גורר בכפתור ימני כדי להסתכל, ובמקום זה מוציא כהנים או צובר טעויות ומאבד את ה'מושלם'. בפייס, קליק ימני על כהן נחשב בחירה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d לקבל רק כפתור שמאלי (button 0) כעבודה; כפתור ימני להעביר למבט של הבמאי גם מעל בד המשחקון.",
+      "retest_he": "גרירה בכפתור ימני באמצע הסינון: המצלמה מסתובבת, אף כהן לא יוצא, מונה הטעויות לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה לזום החוצה לא עובדת בתוך המשחקון; גלגלת בהליכה לא עושה כלום",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:413 (צביטה מדולגת כשהמגע על .h109-ui)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (הבד במסך מלא מסומן h109-ui)" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (הליכה)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].zoomOut=true רק בהליכה (act=null); בתוך המשחקון לא נבדק" }
+      ],
+      "child_impact_he": "בטלפון הילד צובט כדי לראות את העולם ושום דבר לא קורה (ובשלב הסינון האצבעות נספרות כהחלקה). במחשב רק הגלגלת בתוך המשחקון אמורה לעבוד, וזה לא הוכח.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:347",
+      "fix_he": "לתת לצביטה של שתי אצבעות לעבור לבמאי גם מעל בד המשחקון (ולבטל את ההחלקה כשנוגעת אצבע שנייה); להוסיף גלגלת זום גם בהליכה.",
+      "retest_he": "בדיקת שליטה בתוך המשחקון (act פעיל): גלגלת וצביטה מרימות למבט על, וחזרה לאותו שלב בלי לאבד כהנים שיצאו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מקש מקלדת: לא בהליכה ולא במשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved=0" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (Esc רק במבט על)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ WASD או חצים ולא קורה כלום. אין קיצור ל'קראתי' או לבחירה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "WASD/חצים להליכה, רווח או Enter ל'קראתי' ולהמשך, Esc לחזרה לעבודה.",
+      "retest_he": "בדיקת מקשים: הכהן זז בהליכה, רווח מעביר את שלב הקריאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 אפשר לסנן בלי לקרוא: מסירים כל מי שיש עליו תג",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:71-72 (⚱ רק על מטרות רמז החגורה, ✨ רק על מטרות רמז 'עבד היום')" },
+        { "type": "code", "ref": "src/game/h161/m-gazit.js:29-33 (חגורות של אחרים מוזזות כך שלא יתאימו לרמז)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (6 עם תג, 2 בלי תג = החדשים)" }
+      ],
+      "child_impact_he": "הילד מגלה מהר שהכלל הוא 'כל מי שיש עליו מדבקה הולך'. הרמז הכתוב מיותר, אין היגיון לפתור.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לצייר את כל הסימנים לכולם (חגורה, ידיים, צד) ולתת לרמז לבחור ביניהם, כך שצריך לקרוא ולהשוות.",
+      "retest_he": "ברמה 1, בצילום של שלב הסינון: גם לחדשים יש סימנים, ורק הרמז מבדיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק כפול על הזוכה נספר כטעות בפייס הרביעי",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-gazit.js:79 (מיד אחרי פייס נכון phase='fourth')" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:51-52 (הקליק השני הולך ל-fourthLot)" }
+      ],
+      "child_impact_he": "שחקן מחשב שלוחץ פעמיים מהר מקבל 'סופרים שוב' וזמזום, ומאבד את המושלם בלי שטעה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "השהיה קצרה (כ-600ms) בין הזכייה לפייס הרביעי, והתעלמות מקליק נוסף על אותו כהן.",
+      "retest_he": "קליק כפול על הזוכה: אין טעות בפייס הרביעי, הניקוד נשאר מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 2.36 מיליון משולשים במחשב ו-1.18 מיליון בטלפון, בשביל מסך שמראה לוח שטוח",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2356736, calls=263; [play-mid].triangles=1992522, calls=249" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1179374, calls=146; [play-mid].triangles=997882, calls=137" }
+      ],
+      "child_impact_he": "בטלפון ילדים זול המשחק עלול להיתקע או להתחמם, והכול כדי לצייר גג שלא רואים.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "בזמן משחקון לכבות מבנים מחוץ לטווח המצלמה; לבדוק במכשיר אמיתי.",
+      "retest_he": "ספירת renderer.info באמצע המשחקון בטלפון: עד 500 אלף משולשים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יציאה באמצע הסינון מאבדת את מה שסונן",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:63 (שמירה רק באירועים 'new' ו-'won')" }
+      ],
+      "child_impact_he": "מי שיוצא אחרי שהוציא חצי מהכהנים חוזר למעגל מלא.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "להוסיף 'out' ו-'clue' ל-snapAt.",
+      "retest_he": "יציאה באמצע הסינון וחזרה: הכהנים שיצאו עדיין בחוץ.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל דטרמיניסטי ונקי: כל רמז מוציא לפחות כהן אחד, תמיד יש פתרון אחד, וזוכה לא חוזר כחדש (m-gazit.js, plan164.js:161). אין שגיאות קונסול.",
+    "worst": "המשחק לא קורה בעולם: לוח עיגולים שטוח על רקע כהה, והכהנים התלת־ממדיים מוסתרים מתחת לגג. כפתור ימני וצביטה לא מזיזים מצלמה אלא מחליקים על הכהנים.",
+    "prototype": "כל המשחקון הוא ציור קנבס דו־ממדי (עיגולים, אימוג'י 🦁🕊🌿⭐, קוביה 🎲 באמצע), בלי שום קשר למקום הכהנים בעולם.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: האם באמת עולה למבט על וחוזרת לאותו שלב",
+      "משיכה לאחור ומסך הסיום אחרי הפייס הרביעי (לא צולמו)",
+      "רמות 2 ו-3 (לא צולמו)",
+      "רענון באמצע ויציאה וכניסה חוזרת",
+      "ביצועים בטלפון עם כ-1 מיליון משולשים",
+      "תחושת ההחלקה על המעגל בעכבר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "חגורה בצבע שונה לכל בית אב (תכלת, ארגמן, שני, לבן) כסימן מזהה לכהנים",
+      "rule_or_source": "רמב\"ם כלי המקדש ח, א-ב: אבנט כהן הדיוט הוא כאבנט כהן גדול, שש תכלת ארגמן ותולעת שני יחד; לא צבע אחד לבית אב. הקוד מסמן זאת [מח] (m-gazit.js:4)",
+      "verified": false
+    },
+    {
+      "claim_he": "רמז ברמה 3: 'שבת: המשמרת היוצאת אינה מפיסה לקטורת'",
+      "rule_or_source": "כלל 37: כל טענה עם מקור. בקוד אין מקור לכלל הזה (m-gazit.js מצטט רק תמיד ה, א-ב ויומא כו, א)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "התחנה יושבת במקום הנכון בעולם, אבל הילד משחק על לוח עיגולים שטוח מעל מסך כהה: הגג סגור והכהנים התלת־ממדיים לא נראים. במחשב הכפתור הימני מחליק על הכהנים במקום להסתכל, אין מקלדת, והצביטה בטלפון לא עובדת בתוך המשחקון. לא מאושר."
+}

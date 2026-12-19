@@ -1,0 +1,285 @@
+{
+  "row": "b157:b164=olah1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (גרירה מסובבת את הכבש, גרירה ימנית מאירה אותו)", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:54" },
+        { "test_he": "אין כפתורים בצד המסך: ההחלטה 'תמים'/'בעל מום' היא שני כפתורים מצוירים, ו'תמים' אפשרי רק בכפתור", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:107 | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה: כפתורי ✓/✗ ברדיוס 40 ותפיסה ברדיוס 48 עוברים; שבבי ה-HUD העליונים 34px גובה, רווח 2–6px", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:52 | measure:profiles.phone.hud.smallTargets (gm-chip 34px, gm-db 50x44 gap 2)" },
+        { "test_he": "החפץ עוקב אחרי האצבע: הטבעת על המסך עוקבת, אבל האבוקה התלת־ממדית קופצת לנקודה קבועה ולא זזה עם האצבע", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:81" },
+        { "test_he": "צביטה לא מתפרשת כמהלך: בתוך המשחקון כל אצבע נתפסת כ'סיבוב' או 'אבוקה'; הצביטה לא מגיעה לבמאי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154 | code:src/game/h157/act-olah.js:54" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה (up ו-pointercancel מאפסים אבוקה ונעילה)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 | code:src/game/h157/act-olah.js:69" },
+        { "test_he": "הכול בטווח האגודלים: כפתורי ההחלטה ונעילת הסמיכה במרכז המסך, רחוק מהאגודלים בטלפון לרוחב", "result": "unknown", "evidence": "code:src/game/h157/act-olah.js:129 | code:src/game/h157/act-olah.js:119 | guess" },
+        { "test_he": "HUD לא מכסה את העבודה: שורת ההודעה התחתונה מכסה את התוויות 'תמים'/'בעל מום' ואת חצי הכפתורים", "result": "fail", "evidence": "still:phone/05-play-early.jpg | still:phone/06-hit.jpg | still:pc/09-play-wrong-step.jpg" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים: ההוראה היא 14 מילים, ומעליה ומתחתיה עוד שלוש שורות טקסט", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:45 | still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון: אין יד בשלב הבדיקה, הסמיכה וההמלחה (רק בשלבי הגרירה)", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:139 | still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה: ה'הדגמה' היא כבש אחר (דגם אחר) שמופיע 3 שניות בצד, בלי חץ, ולא מדגימה סיבוב או אבוקה", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:46 | code:src/game/h157/act-olah.js:80" },
+        { "test_he": "תמיד ברור מה הצעד הבא: 'שלב 1 מתוך 7' טוב; אבל בכבש שלם אין שום מדד כמה נבדק ומתי מותר לומר 'תמים'", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:104 | code:src/game/h157/m-olah.js:58" },
+        { "test_he": "המום עצמו נראה לעין: הכבש תופס כ-9% מרוחב המסך והאוזן הפגומה היא קופסה שקוצרה, כמה פיקסלים, ובוהק האבוקה יושב על הראש", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h157/kit157.js:48 | code:src/game/h157/act-olah.js:131" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה: אבוקה, תמים, סמיכה, מזרק, כלי שרת, שער ניקנור, הממונה, סחוס", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:45 | code:src/game/h157/act-olah.js:142 | code:src/game/h157/act-olah.js:144" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן: 'תמים' שגוי נותן רק שורת טקסט; שום דבר לא מסומן על הכבש", "result": "fail", "evidence": "still:pc/09-play-wrong-step.jpg | code:src/game/h157/act-olah.js:93" },
+        { "test_he": "ניסיון חוזר מיד (נשארים באותו כבש)", "result": "pass", "evidence": "code:src/game/h157/m-olah.js:68" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h157/m-olah.js:37" },
+        { "test_he": "בלי ניקוד שלילי: אין הורדה, אבל טעות אחת מבטלת 3 כוכבים ו'מושלם' לכל הכרטיס, גם בכרטיס ההדגמה הראשון", "result": "pass", "evidence": "code:src/game/h157/m-olah.js:115" },
+        { "test_he": "אין מצב תקוע: בעכבר הסמיכה דורשת שני מצביעים בו־זמנית, ולכן במחשב אי אפשר לעבור את שלב 2", "result": "fail", "evidence": "code:src/game/h157/m-olah.js:74 | code:src/game/h157/act-olah.js:56 | code:src/game/h139/act3d.js:106" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין (קנבס direction rtl, 'שלב 1 מתוך 7' נכון)", "result": "pass", "evidence": "still:phone/05-play-early.jpg | code:src/game/h139/act3d.js:121" },
+        { "test_he": "גופן 12px ומעלה בנייד: סרגל ה-HUD 10.5px ו'עד כאן בנוי המשחק' 11px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (gm-db 10.5, gm-k 11)" },
+        { "test_he": "טקסט הוראה חיוני 16px: ההוראה מתכווצת לכ-13px כדי להיכנס לפס; תוויות הכפתורים 13px, שם המום 14px, 'כך נראה שלם' 13px", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 | code:src/game/h139/act3d.js:146 | code:src/game/h157/act-olah.js:112" },
+        { "test_he": "ניגודיות טובה (פס כהה, טקסט עם קו מתאר)", "result": "pass", "evidence": "still:phone/06-hit.jpg" },
+        { "test_he": "טקסט לא חתוך ולא חופף: שורת ההודעה חופפת את תוויות הכפתורים", "result": "fail", "evidence": "still:phone/05-play-early.jpg | measure:profiles.phone.dom.overflow=[]" },
+        { "test_he": "לא רק צבע (חום האש מסומן באייקונים 🔥🕯💨, מלח בפס מילוי)", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:122 | code:src/game/h157/act-olah.js:123" },
+        { "test_he": "בלי הבהוב מהיר (ריצוד האבוקה ±12% בעוצמה בלבד)", "result": "pass", "evidence": "code:src/game/h157/kit157.js:41" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8: הטון מכובד, אבל השפה ('נפגמה אזנו מן הסחוס', 'תבלול', 'כלי השרת') של מבוגרים", "result": "fail", "evidence": "code:src/game/h157/m-olah.js:23 | still:phone/06-hit.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה: לעדשה יש השוואה 'כך נראה שלם' (טוב), אבל אבוקה, סמיכה, מזרק ושער ניקנור בלי המחשה; 'כבש' פעם הוא הטלה ופעם כבש המזבח", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:115 | code:src/game/h157/act-olah.js:146" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:1" },
+        { "test_he": "בלי הפחדה: הדם מאחורי מסך פשתן, בלי שחיטה גלויה", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:145" },
+        { "test_he": "בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:98" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לעשות סמיכה: צריך שני מצביעים בבת אחת, ולעכבר יש אחד. המשחקון נתקע בשלב 2 מתוך 7",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-olah.js:74-76 (הנעילה נספרת רק כש-L וגם R לחוצים יחד)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:56,70 (צד לפי x; שחרור מבטל את הנעילה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-116 (עכבר = אצבע אחת, pointerId אחד)" }
+      ],
+      "child_impact_he": "ילד במחשב מצא את המום, אמר 'תמים', ואז לוחץ על ראש הכבש שוב ושוב ושום דבר לא קורה. אין דרך להמשיך ואין הסבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h158/act-shelamim.js:59 (אותה סמיכה בשלמים)",
+      "fix_he": "בעכבר: לחיצה ראשונה נועלת צד אחד ונשארת נעולה (כמו בכיור), או החזקת לחיצה על ראש הכבש מספיקה. לבדוק כל מחוות 'שני אגודלים' בשלב ב.",
+      "retest_he": "במחשב בעכבר בלבד: לשחק את הכרטיס מהבדיקה עד 'קרבן לרצון'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "את המום אי אפשר לראות בטלפון: הכבש קטן, האוזן הפגומה היא קופסה מקוצרת, ובוהק האבוקה יושב בדיוק על הראש",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (הכבש כ-9% מרוחב המסך, הראש בתוך הבוהק)" },
+        { "type": "still", "ref": "pc/09-play-wrong-step.jpg" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:48 (אוזן = BoxGeometry 0.12×0.08×0.42)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:131 (המום = scale.z 0.55 של הקופסה)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:36,81 (האבוקה צמודה לראש)" }
+      ],
+      "child_impact_he": "המשימה היא 'מצאו את המום', אבל הילד לא רואה אוזן בכלל. הוא מנחש, או מחכה שהעדשה עם האימוג'י תקפוץ. זה לא 'חפש את ההבדל' אלא מישוש עיוור.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה קרובה לראש הכבש בשלב הבדיקה (הכבש לפחות 30% מהרוחב), אוזן עם חריץ אמיתי בדגם, והאבוקה בצד ולא בין המצלמה לראש.",
+      "retest_he": "צילום טלפון 800×360 בשלב הבדיקה: האוזן הפגומה מזוהה בלי העדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכבש שבודקים הוא דגם ישן מכדורים, קופסאות וגלילים, ליד איל Meshy אמיתי; המזרק, החלקים והאש הם אימוג'י וקופסאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (כבש פוליגונלי עם רגלי מקל ליד איל מפורט)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:34 (lambMesh {old:true})" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:43-49,52-55 (Sphere/Box/Cylinder; old:true בכוונה למעשי בדיקת מום)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:38,121,123 (חלקים = A.box; מזרק 🏺 וחלק ⬜ אימוג'י)" }
+      ],
+      "child_impact_he": "ילד רואה שני כבשים, אחד יפה ואחד 'צעצוע', ודווקא בצעצוע הוא צריך לבדוק. זה נראה כמו משחק לא גמור.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:52-55 (olah, lishkot, shelamim, barkai)",
+      "fix_he": "כבש Meshy עם אוזניים, עין ושפה כחלקים נפרדים שאפשר לפגום; מזרק וחלקי קרבן כדגמים תלת־ממדיים.",
+      "retest_he": "צילום הבדיקה וההמלחה: אין פרימיטיב חשוף ואין אימוג'י במקום חפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה ארוכה (14 מילים), מתכווצת לכ-13px, ויחד איתה ארבעה פסי טקסט על המסך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:45" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (הקטנת גופן עד 11px כדי להיכנס לפס)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (פס הפרויקט, ההוראה, הכותרת, שורת הממונה)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא 14 מילים קטנות ברגע הראשון. הוא לא יודע ש'שמאל' ו'ימין' הם צדי המסך, ומה זו 'אבוקה'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "שורה אחת: 'מצאו את המום'. את 'סובבו' ו'האירו' להראות ביד־רמז מונפשת בכל צד. להסתיר את פס הפרויקט בזמן משחקון.",
+      "retest_he": "ספירת מילים בהוראה ≤5, גופן ≥16px בצילום 800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז לסיבוב, לאבוקה, לסמיכה ולהמלחה: המחוות לא מודגמות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:139 (A.hand רק ב-dragIcon של צפון/מזרק/מערכה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא יודע שצריך לגרור כדי לסובב, ושגרירה בצד ימין היא האבוקה. סביר שילחץ מיד על ✓ או ✗.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד מונפשת שגוררת בצד שמאל ואז מעבירה אור על הראש, ונעלמת אחרי סיבוב ראשון; שתי ידיים לסמיכה; יד שמחליקה על החלקים במלח.",
+      "retest_he": "צילום 1 שנייה אחרי תחילת כל שלב: יש יד; אחרי מגע נכון היא נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הדגמת' האוזן השלמה מבלבלת: כבש אחר, בצד, ל-3 שניות, ו'שלמה' נשמע כמו 'לחצו תמים'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:46,80 (lamb2 גלוי 3 שניות, בלי חץ)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('ראה, כך נראית אוזן שלמה' והאיל מימין, רחוק)" }
+      ],
+      "child_impact_he": "בכרטיס הראשון בחיים הילד שומע 'אוזן שלמה', לא מבין על איזו חיה מדובר, ועלול ללחוץ 'תמים' ולאבד כבר בהתחלה את 3 הכוכבים.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "ההדגמה על אותו דגם, קרוב, עם עדשה שמראה שלם מול פגום זה לצד זה, וחץ; רק אחרי שהילד ראה: 'עכשיו בדקו את שלכם'.",
+      "retest_he": "צילום רצף 0–4 שניות מתחילת הכרטיס הראשון: ברור מה מושווה למה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון: 'תמים' שגוי נותן רק שורת טקסט; שום דבר לא מסומן על הכבש, וטעות אחת מוחקת 'מושלם' לכל הכרטיס",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-wrong-step.jpg (הכבש לא השתנה, רק שורה)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:93" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:69,115-116 (wrong>0 → אין 3 כוכבים ואין perfect)" }
+      ],
+      "child_impact_he": "הילד קורא 'הממונה עוצר: נפגמה אזנו מן הסחוס — ראו באור' ועדיין לא יודע איפה. הוא שוב מגשש. ואין דרך לתקן את הכוכבים.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אחרי טעות: הממונה מצביע, המצלמה מתקרבת לאוזן, טבעת על המקום. הטעות מורידה דרגה רק אם חוזרת, לא בכרטיס ההדגמה.",
+      "retest_he": "רצף פריימים אחרי 'תמים' שגוי: סימון על הכבש בעולם תוך שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההודעה התחתונה מכסה את התוויות 'תמים' ו'בעל מום' ואת חצי הכפתורים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:129 (כפתורים ב-H-70) מול director.js:492 (שורה ב-bottom 14px)" }
+      ],
+      "child_impact_he": "בדיוק כשהילד צריך להחליט, הוא לא רואה מה כתוב מתחת לכל כפתור. ✓ ו-✗ לבד אפשר לפרש הפוך ('כן יש מום').",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:492",
+      "fix_he": "act3d יכריז על אזור תחתון תפוס, והשורה תעלה מעליו (כמו hintY); או כפתורים גבוהים יותר.",
+      "retest_he": "צילום 800×360 עם שורת הממונה: התוויות נראות במלואן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבוקה לא באה אחרי האצבע: רק טבעת שקופה זזה, והלפיד קופץ לנקודה קבועה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:81 (torch.position קבוע בזמן tor)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:110" }
+      ],
+      "child_impact_he": "הוראה אומרת 'מקרבים את האבוקה', אבל האצבע לא מזיזה שום אבוקה. אין תחושה של אור שעובר על הכבש.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "הלפיד והאור שלו נעים במרחב לפי האצבע (onPlane), והאור עצמו מאיר את האזור הנבדק.",
+      "retest_he": "שני צילומים עם אצבע בשני מקומות: הלפיד במקום אחר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בתוך המשחקון צביטה הופכת לסיבוב או לאבוקה, ולא מרחיקה את המצלמה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-155 (קנבס h109-ui על כל המסך)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:54 (כל אצבע מקבלת תפקיד)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[*].before.st.phase=walk (הצביטה נבדקה רק בהליכה)" }
+      ],
+      "child_impact_he": "ילד שמנסה להתרחק בשתי אצבעות מסובב את הכבש ומזיז את האור בלי כוונה, ובסמיכה צביטה יכולה להיחשב כשני אגודלים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)",
+      "fix_he": "act3d יעביר לבמאי זוג אצבעות שמתרחקות/מתקרבות לפני claim.",
+      "retest_he": "צביטה בטלפון בשלב הבדיקה: מבט על, וחזרה בלי שהכבש זז.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המילה 'כבש' בשני מובנים: הטלה כל המשחקון, ובהמלחה 'מולחים על הכבש' (כבש המזבח); ומונחים בלי המחשה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:45,142 ('מסובבים את הכבש', 'ראש הכבש')" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:146 ('מולחים על הכבש')" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:144 ('המזרק — כלי השרת')" }
+      ],
+      "child_impact_he": "ילד יחשוב שמפזרים מלח על הטלה. גם 'אבוקה', 'סמיכה', 'מזרק', 'שער ניקנור' לא מוסברים בתמונה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "'מולחים על כבש המזבח (הגשר אל המזבח)' עם חץ אליו; 'לפיד' במקום 'אבוקה' או אייקון; מילון קופץ במגע על מונח.",
+      "retest_he": "קריאת כל השורות בשלבים 1–7: כל מונח עם תמונה או הסבר של 3 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים קטנים: סרגל ה-HUD 10.5px, תוויות הקנבס 13–14px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (gm-db 10.5px, gm-k 11px)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:146 (תווית כפתור 13px)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:112,115,119,138 (14/13/14/13px)" }
+      ],
+      "child_impact_he": "בטלפון של ילד, 'בעל מום', שם המום בעדשה ו'שני האגודלים על ראש הכבש' כמעט לא קריאים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:146",
+      "fix_he": "רצפה של 16px לכל טקסט חיוני בקנבס act3d; ה-HUD העליון 12px לפחות או מוסתר בזמן משחקון.",
+      "retest_he": "מדידת dom/canvas ב-800×360: אין טקסט חיוני מתחת ל-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בכבש שלם אין מדד בדיקה: לא ברור מתי בדקתי מספיק כדי לומר 'תמים'",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-olah.js:58-59 (תאים קטנים, '✓ נבדק' לכל תא, בלי סכום)" }
+      ],
+      "child_impact_he": "הילד מקבל עשרות 'נבדק' קטנים ולא יודע כמה נשאר. ילד זהיר יבדוק עד שיתעייף, ילד אחר ינחש.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שלושה אזורים קבועים (אוזניים, עיניים, פה) שנדלקים כשנבדקו; 'תמים' נדלק כששלושתם נבדקו.",
+      "retest_he": "צילום כבש שלם אחרי בדיקה מלאה: שלושה סימנים דולקים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "העדשה שמראה את המום ליד 'כך נראה שלם' היא רעיון טוב להשוואה; שחרור אצבע לא משאיר פעולה תקועה; 'שלב 1 מתוך 7' נותן תחושת מסלול.",
+    "worst": "את המום לא רואים בטלפון (כבש קטן, אוזן-קופסה, בוהק על הראש), ההוראה ארוכה בלי יד־רמז, ובמחשב הסמיכה בלתי אפשרית בעכבר והמשחקון נתקע.",
+    "prototype": "הכבש הנבדק בנוי מכדורים וגלילים ליד איל Meshy; המזרק, החלקים והאש הם אימוג'י וקופסאות; העשר שניות הראשונות הן מבט עליון כהה עם 'בעל הקרבן מחכה בשער ניקנור' בלי להבין מה זה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר שגרירה בצד שמאל מסובבת ובצד ימין מאירה",
+      "נוחות סמיכה בשני אגודלים במרכז מסך טלפון לרוחב, ביד של ילד",
+      "האם כפתורי ההחלטה במרכז התחתון בטווח האגודלים",
+      "שלבים 2–7 (סמיכה, צפון, מזרק, דם, מלח, מערכה) לא צולמו: התקציב נגמר בשלב 1",
+      "צביטה ומבט ימני בתוך המשחקון במכשיר אמיתי",
+      "רמות 2 ו-3 לא צולמו; בקוד הרמה לא משפיעה על m-olah (רק מספר הכרטיס)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הילד (בתפקיד כוהן) עושה את הסמיכה, אבל בעולת נדבה הסמיכה היא של הבעלים בשתי ידיו, לא של הכוהן.",
+      "rule_or_source": "רמב\"ם, מעשה הקרבנות ג (דיני סמיכה: הבעלים סומכים, בשתי ידיהם)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (בדיקת מום באור), אבל בטלפון את המום לא רואים, ההוראה ארוכה ואין יד־רמז, והכבש הנבדק הוא דגם פרימיטיבי. במחשב הסמיכה דורשת שני מצביעים ולכן המשחקון נתקע בשלב 2. רגע הטעות מסביר בטקסט ולא בעולם."
+}

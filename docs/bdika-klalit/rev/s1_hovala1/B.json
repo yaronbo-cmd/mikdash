@@ -1,0 +1,333 @@
+{
+  "row": "s1:hovala1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:20 ZONE {L:288,R:352} בפיקסלים קבועים, :73-75 כל לחיצה בx≥352 תופסת את החבל, :90 קליק קצר = עצירה מלאה" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (wheel-out distRatio 3.66, still:pc/03-wheel-out.jpg)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved 0); code:src/game/h139/act3d.js:107-113 לא בודק e.button, כפתור ימני נתפס כגרירת חבל; act3d.js:158 התפריט נחסם" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code: אין keydown ב-act3d.js ובאקט" },
+        { "test_he": "נראה כמשחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg עמוד דו-ממדי בפינה וכפתור 'צאו!' עגול; ההוראה 'ימין: גררו למטה' בלי משמעות בעכבר" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 setPointerCapture; measure:profiles.pc.eventLog.inputs 10/11 takenByGame" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess: ZONE קבוע בפיקסלים, בחלון רחב 78% מהמסך הם 'יד ימין'; לא צולם בגודל אחר במחשב" },
+        { "test_he": "כפתורי ה-HUD נגישים בזמן העבודה", "result": "fail", "evidence": "measure:profiles.pc.dom.controls כל 5 הכפתורים (כולל 'תפריט') coveredBy canvas.h109-ui.h139-act" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg; measure:profiles.pc.controls.probes[wheel-out].zoomOut=true" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved 0); still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; code:src/game/h109/director.js:1179 האקט ממתין כשהמצלמה בחוץ" },
+        { "test_he": "אחרי זום המטרה בפריים ולא חותכת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg האבן והדרך בפריים" },
+        { "test_he": "החפץ הפעיל בגודל 30% מהרוחב", "result": "fail", "evidence": "still:pc/02-ready.jpg האבן כ-290 מתוך 1600 פיקסלים (כ-18%); still:pc/13-hit.jpg דומה; still:phone/09-play-run.jpg קטן יותר" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:163 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h165/act165-hovala.js:83 הגרירה נמדדת בפיקסלי מסך (dy/40), לא בנקודה בעולם" },
+        { "test_he": "הסתכלות סביב (כפתור ימני / אגודל ימין)", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; measure:profiles.phone.controls.probes[drag-right-half].lookAround=false" },
+        { "test_he": "משיכה לאחור בסוף יחידה ורואים את מה שנבנה", "result": "unknown", "evidence": "still:pc/30-burst-end-7.jpg, still:pc/15-after-end.jpg: המצלמה עולה מעט, לא רואים את האבן בערימה ולא דרך רצופה" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "fail", "evidence": "code:src/game/h165/m165-hovala.js:114-116 + cfg165.js:35-38; סימולציה של המודל: בלי שום נגיעה אחרי 'צאו!' 6/6 קטעים זורמים ב-3 מתוך 4 תצורות של רמה 1, אירוע perfectRun ('ירידה מושלמת!') ו-2 כוכבים; כריכה אחת קבועה כל הדרך = 3 כוכבים בתצורה 4" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:46 לוחות דרך שטוחים באורך 10 אמות בגובה נקודת האמצע; :152-154 המזחלת מסתובבת רק סביב ציר אנכי; code:src/game/h165/world165.js:31; still:pc/15-after-end.jpg לוחות שנחתכים בגבעה" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h165/m165-hovala.js:140 הסלע הבולט ברמה 2 קיים רק במודל; act165-hovala.js:36-62 לא בונה לו גוף בעולם" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:m165-hovala.js:109 כריכה נכנסת אחרי 0.4 שניות; נדרשת בדיקה חיה" },
+        { "test_he": "ניסיונות ניצול גנריים (הקשות, גרירה מחוץ, ביטול, מצלמה)", "result": "pass", "evidence": "measure:exploit.anyGain=false" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:779 road:n; still:pc/03-wheel-out.jpg ההר והעיר מסביב" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h165/site165.js:74-77 נשמר; אבל world165.js:30 מצייר את הקטעים בלי עיקולים (bends: []) בעוד ברמה 2 הם נכבשו על עיקול; האבן נעלמת מסוף הדרך ומופיעה בערימה sw:pile במרחק כ-590 יחידות (grid.js:779 מול :794); still:pc/25-burst-end-2.jpg מול pc/26-burst-end-3.jpg" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 קבוצת האקט (עמודים, מזחלת, לוחות זמניים) מוסרת; still:pc/31-burst-end-8.jpg אין עמוד ומזחלת" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry scoreKept=false, אין רווח כפול; measure:exploit.anyGain=false" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "pass", "evidence": "still:pc/14-end.jpg מסך מלא רק בסוף; still:pc/15-after-end.jpg חזרה לעולם" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, nextTapTaken=true" },
+        { "test_he": "שחרור/ביטול באמצע גרירה לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag].pointersStillDown=0" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].booted=true; edge.reentry.ready=act.landed" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h165/m165-hovala.js:112,116 עם כריכה אחת ומעלה או נעילה המהירות יורדת ל-0 ונשארת; סימולציה: '3 כריכות במצע' או עצירה מלאה במצע = האבן עומדת לפני הסוף והמשחקון לא נגמר עד ששחרור; ההוראה במצע (act165-hovala.js:116 'נכנסים לאט') לא אומרת לשחרר" },
+        { "test_he": "מצב עקבי אחרי בחירת המזלג ברמה 3", "result": "fail", "evidence": "code:src/game/h165/m165-hovala.js:99 הדרך מתארכת ב-2 קטעים; act165-hovala.js:47-48 הלוחות והמצע נבנו פעם אחת לפני כן ולא נבנים מחדש" }
+      ]
+    },
+    "static_load": {
+      "score": null,
+      "na_reason_he": "אינדיקציה בלבד, דורש מכשיר אמיתי",
+      "tests": [
+        { "test_he": "קריאות ציור עד 300", "result": "pass", "evidence": "measure:profiles.pc.load calls 95-123; profiles.phone.load calls 60-70" },
+        { "test_he": "משולשים עד 500 אלף", "result": "fail", "evidence": "measure:profiles.pc.load triangles 1,683,326-1,790,836; profiles.phone.load triangles 846,028-899,676" },
+        { "test_he": "הקצאות בלולאת הפריים", "result": "pass", "evidence": "code:src/game/h165/act165-hovala.js:119,146 מערכים ואובייקטים קטנים בכל פריים (X.track, at), חומרים במטמון A.mat; זניח" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמה 1 מצליחה בלי לעשות כלום: אחרי 'צאו!' האבן זורמת לבד וזוכה ב'ירידה מושלמת!'",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:114-116 (בלי כריכה מינימום 0.2, השיפוע מאיץ לאט)" },
+        { "type": "code", "ref": "src/game/h165/cfg165.js:35-38 (דרכים ppsgsp/psptgp/sgpsgp/pstpgs)" },
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:165 perfectRun → act165-hovala.js:113 X.perfect('ירידה מושלמת!')" },
+        { "type": "measure", "ref": "סימולציה של makeHv (dt 0.05): בלי נגיעה: תצורות 2-4 = 6/6 קטעים זורמים, perfectRun, 2 כוכבים; תצורה 1 = 5/6. כריכה אחת קבועה בלי לגעת שוב: 6/6 בכל התצורות, חנייה זהב, 3 כוכבים בתצורה 4" },
+        { "type": "measure", "ref": "edge.miss.found=false (גם יד שגויה לא מייצרת כישלון)" }
+      ],
+      "child_impact_he": "ילד בן 12 לוחץ 'צאו!' ומחכה כדקה. האבן מגיעה, נקודות נופלות, ויש חגיגה 'ירידה מושלמת!'. הוא לומד שאין כאן מה לעשות, ואין סיבה לקרוא את הדרך.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לכייל את רמה 1 כך שבלי כריכות האבן עוברת את 1.4 על סלע חלק ובקצה, ושבכריכה קבועה היא נעצרת על חצץ. ירידה מושלמת רק אם הייתה לפחות החלפת הילוך אחת בזמן. לבדוק במבחן אוטומטי שמדיניות 'לא לגעת' ו'כריכה אחת קבועה' לא מגיעות ל-2 כוכבים.",
+      "retest_he": "להריץ סימולציה של המודל על 4 התצורות ב-3 מדיניויות טיפשות (כלום, כריכה 1, כריכה 2): אף אחת לא מקבלת perfectRun או יותר מכוכב אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב כל קליק ביותר מ-78% מהמסך הוא החבל, וקליק קצר הוא עצירה מלאה",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:20 ZONE {L:288,R:352} בפיקסלים מוחלטים (ההערה בשורה 9 אומרת יחסי)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:90 קליק של פחות מ-14px ו-0.35 שניות = M.stop()" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs: קליקים ב-(500,180), רחוק מהעמוד, נתפסו כ-act.want" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על האבן או על הדרך כדי 'לראות'. האבן נבלמת בבת אחת והקטע מאבד את הבונוס, בלי הסבר. 'ימין: גררו למטה' לא אומר לו כלום עם עכבר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h165/act165-bkia.js:19, act165-choma.js:19, act165-miluy.js:17 (אותו ZONE)",
+      "fix_he": "במחשב: לתפוס רק גרירה שמתחילה על העמוד/החבל (רדיוס סביב postAt) או אזור יחסי לרוחב. להוסיף מקשים: חץ למטה/למעלה = כריכה, רווח = עצירה. לשנות את ההוראה לעכבר.",
+      "retest_he": "ב-1600×900: קליק על האבן ועל השמיים לא משנה wraps ולא נועל; גרירה על העמוד כן; מקשי החצים משנים כריכות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני וגרירת אגודל ימין לא מסתכלים סביב; כפתור ימני נתפס כגרירת חבל",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; probes[right-drag].moved=0" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[drag-right-half].lookAround=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 dn לא בודק e.button" }
+      ],
+      "child_impact_he": "שחקן מחשב שרוצה להציץ סביב בכפתור ימני משנה בטעות את מספר הכריכות ומאיץ או בולם את האבן.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:154-158; src/game/h109/director.js:413,483 (.h109-ui מדולג)",
+      "fix_he": "ב-act3d: כפתור עכבר 2 לא נתפס בידי האקט ומועבר למבט של הבמאי; בנייד גרירה בחצי ימין מחוץ לאזור החפץ מועברת למבט.",
+      "retest_he": "probe right-drag: lookAround=true וה-wraps לא השתנו; drag-right-half בטלפון: lookAround=true.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה בצביטה בטלפון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].distRatio=1" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 קנבס h109-ui מעל כל המסך" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לראות את ההר ואת הדרך כולה באמצע ההובלה; בגלגלת במחשב כן. כלל 53 נשבר במכשיר העיקרי.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413,483; src/game/h139/act3d.js:154",
+      "fix_he": "הבמאי יקבל צביטה גם כשהמגע על הקנבס של act3d (שתי אצבעות שמתרחקות = מבט על), והאקט ישחרר את האצבע הראשונה.",
+      "retest_he": "probe pinch-zoom-out בטלפון: distRatio>2, stateKept=true, ו-pinch-back מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן קטנה מדי במסך (כ-18% מהרוחב במחשב)",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/13-hit.jpg" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:157 עין 14 אחורה, 13 הצידה, 13 למעלה" }
+      ],
+      "child_impact_he": "קשה לראות את הקפיצות והאבק של האבן, שהם 'הממשק' לפי הקוד; בטלפון היא קטנה עוד יותר.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לקרב את המצלמה כך שהאבן כ-30% מהרוחב, ולהשאיר את הדרך שלפניה בפריים העליון.",
+      "retest_he": "מדידת רוחב האבן בצילום ready ו-play-mid ב-1600×900 ו-800×360: 30% ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תפריט וכפתורי ה-HUD מכוסים בקנבס של האקט: אין יציאה באמצע",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls: 'תפריט', '40', '100', '0 ★ 0', פס המטרה: coveredBy canvas.h109-ui.h139-act" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 z-index:55, pointer-events:auto, inset:0" }
+      ],
+      "child_impact_he": "ילד שרוצה לצאת או לפתוח תפריט באמצע ההובלה לוחץ על ☰ ושום דבר לא קורה (או שהאבן נבלמת, כי הקליק בצד ימין).",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להעלות את .gm-top מעל הקנבס או לחתוך ממנו את פס ה-HUD העליון (pointer-events לפי אזור).",
+      "retest_he": "elementFromPoint על כל כפתור HUD בזמן act מחזיר את הכפתור; קליק על ☰ פותח תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן נעצרת לתמיד במצע אם בולמים 'לאט' כמו שההוראה אומרת",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:112 נעילה מורידה ל-0; :116 עם כריכה מינימום 0; מצע -0.60" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:116 'הערימה: המצע הרך בולם. נכנסים לאט'" },
+        { "type": "measure", "ref": "סימולציה: כריכה 1 ואז 3 כריכות במצע = האבן עומדת לפני הסוף, 600 שניות בלי סיום, 5/6" }
+      ],
+      "child_impact_he": "הילד מוסיף כריכות או מקיש לעצירה בכניסה לערימה, האבן עומדת שתי אמות לפני הסוף והמשחקון לא נגמר. שום דבר לא אומר לו לשחרר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "במצע: מינימום מהירות קטן עד הסוף, או שאבן שעומדת במצע נחשבת חונה (חנייה זהב). לחלופין רמז אחרי 2 שניות עמידה: 'שחררו כריכה'.",
+      "retest_he": "סימולציה ומשחק: 3 כריכות או עצירה מלאה במצע מסיימות את המשחקון תוך 3 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: אחרי בחירת הדרך הארוכה המצע והלוחות במקום הלא נכון",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:99 הדרך מתארכת ב-2 קטעים וה-e הופך ל-p" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:47-48 הלוחות והמצע נבנים פעם אחת ב-build; :156 paint לפי אינדקס" }
+      ],
+      "child_impact_he": "מי שבחר 'ארוך ומתון' רואה את האבן עוברת את המצע המסומן וחונה 20 אמות אחריו על אדמה, והקטעים שנצבעים לא תואמים את הקרקע שעליה האבן נוסעת.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבנות מחדש את הלוחות והמצע אחרי fork(), או לבנות מראש את שני הענפים.",
+      "retest_he": "רמה 3 עם steer>0.3 לפני המזלג: האבן חונה על לוח המצע, ומספר הלוחות שווה לאורך הדרך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לוחות הדרך והמזחלת שטוחים על מדרון: מרחפים ושוקעים",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:46 קופסה 5.5×0.12×10 בגובה הקרקע בנקודת האמצע" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:152-154 המזחלת והאבן מסתובבות רק סביב ציר אנכי" },
+        { "type": "code", "ref": "src/game/h165/world165.js:31 אותו דבר בקטעים שנשארים" },
+        { "type": "still", "ref": "pc/15-after-end.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הדרך נראית כמו קרטונים מונחים על ההר, חלקם באוויר וחלקם בתוך האדמה; האבן נוסעת מעל מדרון בלי להיטות איתו, אז ה'משקל' לא נראה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h165/world165.js:31",
+      "fix_he": "לבנות את הדרך כרצועה שעוקבת אחרי הקרקע (נקודה בכל אמה), ולהטות את המזחלת לפי השיפוע בין הקדמה לאחור.",
+      "retest_he": "צילום מהצד של קטע תלול: אין רווח בין לוח לקרקע ואין לוח שנעלם בתוך ההר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסלע הבולט ברמה 2 שורט אבל לא קיים בעולם",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:140 rockHit" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:36-62 build לא מוסיף סלע" }
+      ],
+      "child_impact_he": "האבן 'נשרטת' באמצע הדרך מדבר שאי אפשר לראות; הילד לא יודע ממה להתרחק.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבנות סלע (boulderGeo או נכס) בצד הדרך בקטע C.rock[0] ובצד C.rock[1].",
+      "retest_he": "צילום רמה 2 בקטע הסלע: הסלע נראה בצד הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן לא מגיעה לערימה: נעלמת בסוף הדרך ומופיעה רחוק משם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act-hovala.js:18-31 roadOf = קו ישר באורך הדרך מהתחנה" },
+        { "type": "code", "ref": "src/game/world/grid.js:779 road:n (-120,-300) מול :794 sw:pile (-285,335)" },
+        { "type": "code", "ref": "src/game/h165/world165.js:36-38 האבן מצוירת בערימה" },
+        { "type": "still", "ref": "pc/25-burst-end-2.jpg" },
+        { "type": "still", "ref": "pc/26-burst-end-3.jpg" }
+      ],
+      "child_impact_he": "האבן חונה על 'מיטת הערימה' ובתוך 100 מ\"ש נעלמת באבק. כשמסתכלים מלמעלה היא לא שם; היא בערימה אחרת במרחק. העבודה לא נראית מחוברת לבנייה.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לסיים את הדרך של האקט במיטה האמיתית (או להשאיר את האבן על המזחלת במקומה עד שצוות מוביל אותה לערימה), ולמשוך את המצלמה אחורה אל הערימה.",
+      "retest_he": "רצף הסיום ואז זום החוצה: האבן שהובלה נראית במקום שבו חנתה או בדרך לערימה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקטעים שנכבשו על עיקול (רמה 2) נשמרים כדרך ישרה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/world165.js:30 roadOf(id, {bends: []})" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:41-42 באקט עם עיקולים" }
+      ],
+      "child_impact_he": "הדרך שסללת בעיקול מופיעה אחר כך במקום אחר, ישרה.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור את העיקולים של התצורה עם הקטעים, ולצייר לפיהם.",
+      "retest_he": "רמה 2, לכבוש קטעי עיקול, לצאת ולזום: הקטעים הבהירים בדיוק על הדרך שבה נסעו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת באקט, ו-Esc לא עושה כלום מחוץ למבט העל",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 Esc רק כש-OV.on" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה חצים או רווח, ושום דבר לא קורה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js (אין keydown)",
+      "fix_he": "ב-act3d ממשק מקשים כללי (חצים, רווח) שכל אקט ממפה; כאן: למטה/למעלה = כריכה, רווח = עצירה.",
+      "retest_he": "probe keys: arrows reacted=true ומשנים wraps.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת 'המשחק ממתין' עולה על שורת ההוראה",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "בזום החוצה שתי שורות טקסט חופפות וקשה לקרוא.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:560 ו-src/game/h139/act3d.js:177",
+      "fix_he": "להסתיר את רמז האקט כשהבמאי מציג 'ממתין', או להזיז אחד מהם.",
+      "retest_he": "צילום wheel-out: שורה אחת קריאה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הגלגלת במחשב עובדת: יוצאים לראות את ההר, המשחק נעצר, וחוזרים בדיוק לאותו מקום בלי לאבד דבר. אין שגיאות, וניסיונות הניצול הגנריים לא נתנו ניקוד.",
+    "worst": "ברמה 1 אפשר לעשות כלום אחרי 'צאו!' ולקבל 'ירידה מושלמת!' ו-2 כוכבים. במחשב כל קליק בצד ימין של המסך בולם את האבן, וכפתור ימני מזיז את החבל.",
+    "prototype": "הדרך עשויה לוחות שטוחים שמרחפים או שוקעים על ההר, האבן היא קופסה, העמוד והחבל מצוירים בדו-ממד בפינת המסך, הסלע ברמה 2 לא קיים, והאבן נעלמת בסוף במקום להגיע לערימה.",
+    "needs_live": [
+      "תחושת המשקל: האם כריכה שנכנסת אחרי 0.4 שניות מרגישה כמו בלימה",
+      "האם ילד בן 12 מבין 'ימין: גררו למטה' עם עכבר",
+      "קצב: כדקה עד שתיים לכל הובלה ברמה 1, האם יש זמן מת",
+      "FPS בטלפון עם כ-850 אלף משולשים, ובמחשב עם 1.7 מיליון",
+      "רמה 3 עם בחירת הדרך הארוכה עד הסוף",
+      "האם ילד בכלל ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הגלגלת במחשב עובדת והמצב יציב, אבל ברמה 1 אפשר לנצח בלי לעשות כלום, ובטלפון אין זום בצביטה. השליטה במחשב לא צפויה: כל קליק בצד ימין בולם, כפתור ימני מזיז את החבל, אין מקלדת והתפריט מכוסה. הדרך והמזחלת מרחפות ושוקעות על המדרון, והאבן לא מגיעה לערימה. לא מאושר."
+}

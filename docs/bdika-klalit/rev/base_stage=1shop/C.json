@@ -1,0 +1,170 @@
+{
+  "row": "base:stage=1shop",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בחירת גימור או צבע משנה את הכהן)", "result": "fail", "evidence": "code:src/game/base141/look3d.js:144 (set() ריק: 'the Meshy hero wears his own clothes'); code:src/game/base141/look3d.js:182 (applyToHero יוצא כשהכהן הוא Meshy); still:pc/02-ready.jpg מול still:pc/10-end-budget.jpg (אחרי נגיעה ב'רצועת ראש תכלת' הכהן לא השתנה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/01-open.jpg (פסקת הסבר של 3 שורות, 'אפשר לקנות עכשיו' ריק, המחירים מתחת לקפל); measure:profiles.phone.play.screen.open.interactive=2" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "na", "evidence": "מסך בסיס: אין מיומנות; הכסף נצבר בעבודה (code:src/game/base141/model.js:18 DINAR_EVERY=1000)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "na", "evidence": "מסך קנייה, אין ניסיון" },
+        { "test_he": "אין חזרות מיותרות (קנייה בשני מגעים, לא יותר)", "result": "pass", "evidence": "code:src/game/base141/ui.js:293 (מחיר, יתרה, 'קנה' / 'לא עכשיו'); still:pc/10-end-budget.jpg" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=7 (צליל tap); code:src/game/base141/ui.js:41 (קפיץ בלחיצה)" },
+        { "test_he": "אין נעילת קלט שלא נדרשת", "result": "pass", "evidence": "code:src/game/base141/ui.js:293-299 (חלון אישור בלבד)" },
+        { "test_he": "הצלחה (קנייה) בשני ערוצים לפחות", "result": "unknown", "evidence": "code:src/game/base141/ui.js:350,352 (coinsIn, רטט, זיקוקים, עדכון הפס); לא צולמה קנייה כי לשחקן חדש 0 דינרים: still:pc/10-end-budget.jpg 'חסרים 15 דינרים'" },
+        { "test_he": "התוצאה עצמה נראית: הנגיעה מלבישה את הכהן", "result": "fail", "evidence": "code:src/game/base141/look3d.js:144; still:pc/10-end-budget.jpg (רק תווית טקסט קטנה מעל הכהן, הכהן זהה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'; מסך מלא רק בסוף מושלם", "result": "na", "evidence": "אין דירוג ביצוע במסך קנייה" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "na", "evidence": "אין חפץ פעיל; זיקוקים על הבמה בלבד (code:src/game/base141/ui.js:103)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "still:pc/02-ready.jpg (הסחורה היא ריבועי צבע שטוחים ברשימה); code:src/game/base141/ui.js:345 (div צבעוני 40px); הכלים בגימורים בנויים מגלילים וקופסאות flatShading אבל לא מוצגים בכלל: code:src/game/base141/look3d.js:38,61,144" },
+        { "test_he": "חומרים נבדלים (עץ גולמי / משומן / גילוף)", "result": "fail", "evidence": "code:src/game/base141/look3d.js:43 finishMats קיים אבל אף מסך לא מציג אותו (set ריק :144); code:src/game/base141/icons.js:24 pic(it) מתעלם מהגימור" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורות רשימה כחולות זהות, ריבוע צבע במקום פריט); code:src/game/base141/ui.js:345" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg (הכהן על הבמה ברור)" },
+        { "test_he": "הדמות מהסט החדש של המשחק ומונפשת", "result": "pass", "evidence": "code:src/game/base141/look3d.js:140 createDmut(giborA()); still:phone/03-pinch-zoom-out.jpg (תנוחה שונה = הנפשת המתנה)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך בסיס (שוק). אין רמות ואין קושי; הסולם היחיד הוא המחיר (15–30 צבעים, 40–50 מהודר, 3–4 חותמים: code:src/game/base141/catalog.js:136-144).",
+      "tests": []
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 tap; measure:profiles.pc.eventLog.sounds (tap)" },
+        { "test_he": "צליל להצלחה (קנייה)", "result": "pass", "evidence": "code:src/game/base141/ui.js:350,352 coinsIn; code:src/game/audio.js:347" },
+        { "test_he": "צליל לטעות (אין מספיק כסף)", "result": "fail", "evidence": "code:src/game/base141/ui.js:301-304 noMoney בלי snd" },
+        { "test_he": "צליל מתאים לפעולה (מדידת בגד)", "result": "fail", "evidence": "code:src/game/base141/ui.js:326 snd('tool') = מכת פטיש על אבן (code:src/game/audio.js:334) על נגיעה בצבע של בגד" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds: 'tap' פעמיים באותו tWall=76073 ועוד 'tool' באותה נגיעה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess: הגדרות כלליות של המשחק, לא נבדק במסך הזה" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (יעד לחסוך אליו)", "result": "pass", "evidence": "still:phone/01-open.jpg ('הכי קרוב: רצועת ראש תכלת, עוד 15 דינרים'); code:src/game/base141/ui.js:338" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת", "result": "fail", "evidence": "code:src/game/base141/look3d.js:144,182 (הקנייה לא משנה את הכהן לא בבמה ולא בעולם); code:src/game/base141/icons.js:24 (האייקון באוסף לא מראה גימור)" },
+        { "test_he": "המבחר מספיק לחזרות רבות", "result": "fail", "evidence": "code:src/game/base141/catalog.js:138-145 (6 וריאציות צבע בלבד לשחקן חדש); still:pc/02-ready.jpg ('כשתפתחו כלי ראשון...')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מה שקונים בשוק לא נראה בשום מקום: הכהן לא משתנה בתצוגה ולא בעולם",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/look3d.js:144 (function set() ריק)" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:182 (applyToHero: if (api.dmut) return false)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:319-326 (preview קורא st.set שלא עושה כלום)" },
+        { "type": "still", "ref": "pc/02-ready.jpg מול pc/10-end-budget.jpg: אחרי נגיעה ב'רצועת ראש תכלת' הכובע של הכהן אותו צבע" }
+      ],
+      "child_impact_he": "הילד עובד שעה בשביל 15 דינרים, קונה רצועת תכלת, שומע מטבעות ורואה זיקוקים, והכהן נשאר בדיוק אותו דבר. הוא מרגיש מרומה. זו כל הסיבה של המסך.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/base141/look3d.js:144",
+      "fix_he": "להחזיר הלבשה לדמות ה-Meshy: צביעת הטקסטורה של הכותונת והרצועה, וחיבור כלי וגימור לעצמות של הדמות החדשה. עד אז לסגור את המכירה ולא למכור דבר שלא נראה.",
+      "retest_he": "נגיעה בכל וריאציה ובכל גימור: צילום לפני ואחרי בבמה, ואחרי קנייה צילום הכהן בעולם ובמסך הבית ואחרי טעינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תצוגה מקדימה מבטיחה 'נגיעה מלבישה את הכהן מיד' ולא מלבישה",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg (רק תווית טקסט קטנה מעל הראש)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:337 (הטקסט 'נגיעה מלבישה את הכהן מיד')" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:144" }
+      ],
+      "child_impact_he": "הילד נוגע בצבע ומחכה לראות את הכהן מתלבש. לא קורה כלום חוץ מצליל פטיש. הוא לא מבין אם בחר משהו.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/base141/look3d.js:144 (אותה במה במסך הבית, בפרופיל ובאוסף)",
+      "fix_he": "התצוגה חייבת לשנות את הדמות תוך 100ms, עם הבזק קצר על החלק שהשתנה וסיבוב קטן של הבמה אליו.",
+      "retest_he": "רצף פריימים אחרי נגיעה בווריאציה: הדמות משתנה בפריים הראשון או השני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחקן חדש נכנס לשוק עם 0 דינרים ורואה רק חלון ראווה ריק",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg ('אפשר לקנות עכשיו' ריק, 'גימורים' ריק)" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg ('חסרים 15 דינרים' אבל כפתור 'קנה' צהוב פעיל)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:296 (כפתור 'קנה' מוצג גם כשחסר כסף)" }
+      ],
+      "child_impact_he": "שני מתוך שלושה חלקים במסך ריקים, וכפתור 'קנה' מזמין ללחוץ ואז אומר 'עוד קצת'. אין שום דבר לעשות.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לשחקן בלי כסף: כפתור 'קנה' מושבת עם מד התקדמות ליעד; להראות את הפריט הקרוב בגדול עם 'עוד X נק'' ומעבר ישר לעבודה.",
+      "retest_he": "שמירה חדשה: פתיחת השוק, נגיעה בפריט יקר מדי: אין כפתור קנה פעיל ויש מסלול לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השוק נראה כמו רשימת הגדרות, לא כמו חנות של משחק",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (שישה פסים כחולים זהים, ריבוע צבע 40px, מחיר קטן משמאל)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:345" },
+        { "type": "code", "ref": "src/game/base141/icons.js:24 (pic בלי גימור)" }
+      ],
+      "child_impact_he": "אין פריט שרוצים לגעת בו: אין כרטיסי מוצר עם הבגד עצמו, אין זרקור, אין נדירות. ילד שמכיר חנות במשחק מובייל יראה טופס.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:336 (card) / css.js",
+      "fix_he": "כרטיסים גדולים עם רינדור של הפריט על הכהן או על מדף, מסגרת לפי רמה, וזרקור כמו שהאיפיון מבקש (§10 תנועה ודופמין).",
+      "retest_he": "צילום 800×360: לפחות 3 כרטיסי מוצר גלויים בלי גלילה, כל אחד מראה את הפריט עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל לא מתאים וכפול: פטיש על אבן על נגיעה בבגד, ו'tap' פעמיים",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:326 snd('tool')" },
+        { "type": "code", "ref": "src/game/audio.js:334 (tool = hammer on stone)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: tap, tap, tool באותה נגיעה (tWall 76073–76079)" }
+      ],
+      "child_impact_he": "נגיעה בצבע נשמעת כמו מכת עבודה, שלושה צלילים בבת אחת. אין צליל כשאין מספיק כסף.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "צליל בד או רשרוש למדידה, צליל רך ל'אין מספיק', ולמנוע את ה-tap הכפול.",
+      "retest_he": "יומן הצלילים: צליל אחד לכל נגיעה, צליל ייעודי לכל מצב.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה הכלכלי הוגן ושקוף: מחיר קבוע, 'יישארו לך / חסרים', שני מגעים לקנייה, בלי הגרלות, ושבת סגורה (ui.js:293).",
+    "worst": "קונים ולא מקבלים כלום: הבמה והכהן בעולם לא מתלבשים בכלל מאז המעבר לדמויות Meshy (look3d.js:144, :182).",
+    "prototype": "רשימת שורות כחולות עם ריבועי צבע; אפקט הקנייה (זיקוקים, מטבעות) מודבק על פריט שלא קיים חזותית.",
+    "needs_live": ["אפקט הקנייה בפועל (זיקוקים, ספירת דינרים, רטט) עם שחקן שיש לו כסף", "עוצמת הצלילים והאם ה-tap הכפול נשמע", "האם ילד בן 9 רוצה לחסוך לווריאציית צבע בלבד", "קצב צבירת דינרים מול המחירים (סימולציה)"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "נמכרות כקישוט 'רצועת ראש תכלת' ו'ארגמן' לבגדי עבודה; תכלת וארגמן הם חומרי בגדי הכהונה והמשכן. כדאי לוודא שאין בלבול עם בגדי כהונה (איפיון האוסף §7: בגדי כהונה רק בעבודת הקודש).",
+      "rule_or_source": "שמות כח,ה-ח; docs/specs/osef-he.md §7 'בגדי עבודה בבנייה, בגדי כהונה רק בעבודת הקודש'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "השוק בנוי נכון כלכלית (מחיר קבוע, אישור, בלי הגרלות), אבל המוצר עצמו לא קיים: הבמה והכהן בעולם לא מציגים שום גימור או צבע מאז שהדמות הוחלפה ב-Meshy, כך שהילד משלם ולא רואה כלום. גם המראה הוא רשימת הגדרות ולא חנות, ושחקן חדש רואה מסך כמעט ריק. לא מאושר."
+}

@@ -1,0 +1,113 @@
+{
+  "row": "s10:nail1", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=5.04, zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true; code:src/game/h109/director.js:338 (contextmenu נחסם במשחקון); still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" },
+        { "test_he": "כל פעולה בעכבר צפויה (העברה לאורך השפה, עצירה, גרירה למעלה/למטה)", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא סיים במחשב: גרירת מיון 84px קטנה מהסף המוגדל 107px, code:src/game/h133/nail.js:132,136); אין ראיה למשחק שלם בעכבר" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/02-ready.jpg (מבט כמעט אנכי על קופסה, רוב המסך קרקע ריקה); לא נבדק גודל חלון אחר" }
+      ] },
+    "6": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; still:pc/03-wheel-out.jpg ('המשחק ממתין · התקרבו כדי להמשיך')" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg; still:pc/04-right-drag.jpg" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/02-ready.jpg (האבן כ-22% מהרוחב); still:phone/02-ready.jpg (האבן כ-16% מהרוחב, בשליש העליון, הפס 'המטרה' מכסה את הפאה העליונה והסל מתחת לשבבי ה-HUD); measure:profiles.phone.play.scriptLog e0=[339,126] e1=[464,152]" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h133/nail.js:99 (home פעם אחת ב-begin, אין תנועת מצלמה בזמן גרירה)" },
+        { "test_he": "גרירה ימנית מרימה ומראה אופק (כלל 66)", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (עדיין מבט מלמעלה, אין אופק); measure:controls.probes[right-drag].look.u=0.108" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h133/nail.js:189 (סרט הסיום eye: eye() = אותה עמדת עבודה); still:phone/18-burst-end-3.jpg עד phone/25-play-world.jpg אותו פריים" }
+      ] },
+    "10": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h133/nail.js:68 (pileUp מניח קופסאות בהיסטים קבועים, בלי בדיקת מגע); לא נראה בצילום מקרוב" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h133/nail.js:203-206 (קשת סינוס קבועה 0.8 ש', בלי האטה); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h133/nail-model.js:93 (סימון 'טוב' בלי דרישה שהזוהר הגיע לפגם); code:src/game/h133/nail.js:79 (החריץ מצויר מההתחלה); code:src/game/h133/nail.js:157 (סימון שגוי X.loss(0)); measure:exploit.attempts[spam-taps].delta.score=60, gained=true" }
+      ] },
+    "12": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h133/nail.js:45 (BOOK.s10.w1 ליד הבור של שלב 08); still:pc/03-wheel-out.jpg (הבור, הסולם, השורה). הסביבה עצמה ריקה: קרקע חומה שטוחה" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h133/world.js:173 (מלאי ליד הכבש לפי basket), :191 (ערימת הפסולות), :199 (שורת האבנים שנשמרו); אין צילום אחרי הסיום שמראה אותם" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h133/nail.js:189 (gang.clear), :235 (X.props.remove(root): עריסה, סל, שורה, אבן); still:phone/23-burst-end-8.jpg (המקום ריק)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h133/nail.js:43, nail-model.js:129-145 (שמירת האבן שביד); measure:edge.cases[reload-mid-play].progressKept=false אבל הטעינה דרך #nail1 מוחקת שמירה בכוונה, וגם היא נעשתה אחרי הסיום" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.rewardAgain='the replay paid 340 (the first play paid 340)', coinsAgain=0 (משחק חוזר משלם כמו משחק, לא כפול)" },
+        { "test_he": "אין מסך ריק במעבר", "result": "fail", "evidence": "still:phone/21-burst-end-6.jpg עד phone/25-play-world.jpg (קרקע חומה ריקה עם יד-רמז תלויה באוויר לפני הסיכום)" }
+      ] },
+    "16": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות", "result": "unknown", "evidence": "measure:edge.cases[rapid-taps].before.line='הסל יוצא בדרך אל ההר...' (הבדיקה רצה כשהמשחקון כבר נגמר, לא באמצע עבודה)" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "code:src/game/h133/nail.js:230 (cancel מאפס A.f ו-A.r); measure:exploit.attempts[cancel-mid-action].delta 0 בלי שגיאה" },
+        { "test_he": "רענון וכניסה חוזרת לא נותנים ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; edge.reentry.coinsAgain=0" },
+        { "test_he": "הקשות סתמיות לא נותנות ניקוד", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps].delta.score=60, hits=2, gained=true; still:phone/43-exploit-after.jpg" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "האבן קטנה ודחוקה למעלה: בטלפון 16% מהרוחב ומוסתרת חלקית בפס המטרה", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.play.scriptLog e0=[339,126] e1=[464,152]" }, { "type": "code", "ref": "src/game/h133/nail.js:95-98" } ],
+      "child_impact_he": "הילד בודק שפה דקה בגודל אגודל בחלק העליון של המסך, הפס 'המטרה' מכסה את ראש האבן והסל נמצא מתחת לשבבים. 60% מהמסך הוא קרקע ריקה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:111-160 (shot/camFloor)",
+      "fix_he": "להוריד את העין ולמרכז את האבן בפריים כ-35% מהרוחב, ולהשאיר את הסל והערימה גלויים מתחת ל-HUD.", "retest_he": "צילום מוכן ב-800×360 וב-1600×900: רוחב האבן 30% ומעלה, שום חלק ממנה או מהסל מתחת ל-HUD.", "needs_live": false },
+    { "title_he": "אין משיכה לאחור בסוף: הסיום מצולם מאותה עמדה", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nail.js:189" }, { "type": "still", "ref": "phone/18-burst-end-3.jpg" }, { "type": "still", "ref": "phone/25-play-world.jpg" } ],
+      "child_impact_he": "אחרי שש אבנים הילד לא רואה את הסל יוצא אל ההר ולא את מה שבנה. הטקסט מספר, המצלמה לא מראה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בסרט הסיום להרחיק את העין ולהראות את הסל המלא, את הערימה ואת השורה שנשמרה, ואז את הדרך אל הכבש.", "retest_he": "רצף הסיום: הפריים האחרון רחב יותר מעמדת העבודה ורואים בו את הסל המלא.", "needs_live": false },
+    { "title_he": "גרירה ימנית לא מראה אופק: המבט נשאר מלמעלה", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/04-right-drag.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].after.look.u=0.108, dir.y=-0.90" } ],
+      "child_impact_he": "שחקן מחשב שמסתובב עם הכפתור הימני רואה עוד קרקע חומה, לא את העולם ולא איפה הוא. כלל 66 לא מתקיים.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/look.js:9; src/game/h109/director.js:413",
+      "fix_he": "במשחקונים שהעין בהם גבוהה ואנכית, הגרירה הימנית צריכה להטות את המבט אל האופק ולא רק להגביה.", "retest_he": "גרירה ימנית של 200px במחשב: רואים קו אופק בפריים.", "needs_live": false },
+    { "title_he": "אין שום מקש מקלדת במשחקון", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" }, { "type": "code", "ref": "src/game/h109/director.js:399 (רק Escape, ורק במבט על)" } ],
+      "child_impact_he": "שחקן מחשב בן 13 מחפש מקש לסיבוב האבן או לשלוח לסל, ואין. הכול בגרירות עכבר בלבד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "מקשים לפעולות בסיס: R או רווח לסיבוב לשפה הבאה, חץ למעלה/למטה לסל או לערימה כשמותר.", "retest_he": "בדיקת המקשים של הרובוט: reacted=true לפחות לסיבוב ולמיון.", "needs_live": false },
+    { "title_he": "עקיפה: לוחצים ומחזיקים על החריץ הגלוי בלי להעביר אגודל על השפה, ומקבלים סימון", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nail-model.js:93 (סימון 'טוב' בלי דרישת הגעת הזוהר)" }, { "type": "code", "ref": "src/game/h133/nail.js:79 (החריץ מצויר מההתחלה)" }, { "type": "code", "ref": "src/game/h133/nail.js:113,196 (לחיצה ליד השפה ושקט 0.22 ש' = עצירה)" } ],
+      "child_impact_he": "ילד חכם מבין מהר שלא צריך 'להרגיש' את השפה: רואים את החריץ, לוחצים עליו, מחכים רבע שנייה. השפה מסומנת כבדוקה והאבן מוכנה לערימה. המיומנות שבלב המשחקון הופכת לרשות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לדרוש שהזוהר עבר את הפגם בהעברה הנוכחית גם לסימון 'טוב', ובכל מקרה לא לסמן את השפה כבדוקה לפני שכוסתה; ברמה 2-3 להסתיר את החריץ עד שהזוהר נשבר.", "retest_he": "בדיקת יחידה: stop על הפגם בלי glide קודם מחזיר wrong; משחק בפועל: לחיצה על החריץ לא מסמנת.", "needs_live": false },
+    { "title_he": "סימון שגוי לא עולה כלום: אפשר לזחול לאורך השפה ולעצור כל כמה פיקסלים עד שפוגעים", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nail.js:157 (X.loss(0, ...))" }, { "type": "code", "ref": "src/game/h133/nail-model.js:95-96" }, { "type": "code", "ref": "src/game/h133/nail.js:120 (תזוזה של 6px מאפסת את העצירה)" }, { "type": "measure", "ref": "edge.cases[miss-on-purpose].after.score=0, misses=1" } ],
+      "child_impact_he": "ניחוש עיוור משתלם: עצירות חוזרות באותה גרירה פוגעות בסוף בחלון 10% ומקבלות 20 נקודות. ההפסד היחיד הוא 'מושלם' בסוף.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סימון שגוי עולה משהו שנראה (נקודות קטנות או שהשפה חוזרת לבדיקה), ולא יותר מעצירה אחת לכל העברה.", "retest_he": "גרירה עם עצירה כל 25px לאורך שפה פגומה: לא מקבלים סימון בלי איבוד.", "needs_live": false },
+    { "title_he": "30 הקשות אקראיות נתנו 60 נקודות", "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[spam-taps].delta.score=60, hits=2, gained=true" }, { "type": "still", "ref": "phone/43-exploit-after.jpg" } ],
+      "child_impact_he": "ילד שמקיש סתם על המסך רואה ניקוד עולה. מלמד שהקשה סתמית משתלמת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לאתר מאיפה באו שתי ה'פגיעות' (לא מצאתי בקוד המשחקון מסלול ניקוד בהקשה קצרה; ייתכן מקור בבמאי או ב-HUD) ולחסום.", "retest_he": "שוב 30 הקשות אקראיות: delta.score=0.", "needs_live": true },
+    { "title_he": "מסך ריק אחרי הסיום: קרקע חומה ויד-רמז תלויה באוויר לפני הסיכום", "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/21-burst-end-6.jpg" }, { "type": "still", "ref": "phone/24-play-early.jpg" }, { "type": "still", "ref": "phone/25-play-world.jpg" }, { "type": "code", "ref": "src/game/h133/nail.js:235" } ],
+      "child_impact_he": "רגע הסיפוק נגמר בשטח ריק: האבן, הסל והערימה נעלמו, ויד מצביעה על כלום. נראה כמו באג.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574 (hand)",
+      "fix_he": "להשאיר את מה שנבנה (הסל המלא, הערימה) בעולם עד שהמצלמה מתרחקת, ולהסתיר את יד-הרמז בכניסה לסרט הסיום.", "retest_he": "רצף הסיום: אין פריים בלי האבנים, אין יד אחרי end.", "needs_live": false },
+    { "title_he": "הסביבה ריקה: קרקע שטוחה, בלי צוותים שעובדים בפריים", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "still", "ref": "pc/02-ready.jpg" } ],
+      "child_impact_he": "גם בזום החוצה רואים כוהן אחד עומד, בור וסולם על משטח חום. לא מרגיש אתר בנייה חי (כללים 4 ו-49).",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h131/world.js:201 (goPit)",
+      "fix_he": "להעמיד בבית כרם את הצוותים שמרימים אבנים מהבור, בתוך הפריים של הזום.", "retest_he": "צילום זום החוצה: לפחות צוות אחד בעבודה.", "needs_live": false },
+    { "title_he": "עומס סטטי גבוה: 1.33 מיליון משולשים במחשב, 654 אלף בטלפון", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready].triangles=1334720, calls=89" }, { "type": "measure", "ref": "profiles.phone.load[ready].triangles=653552, calls=51" } ],
+      "child_impact_he": "על משחקון שמראה קופסה אחת וקרקע, העולם המצויר כבד מהתקציב. בטלפון חלש עלול לגמגם.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה מצויר מחוץ לפריים בבית כרם (העולם כולו?) ולקצץ.", "retest_he": "renderer.info בטלפון: עד 500 אלף משולשים.", "needs_live": true },
+    { "title_he": "המהירות מחושבת לכל תנועת מצביע לפי שעון הפריים: קפיצות מהירות אפשריות בעכבר", "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nail.js:118-119 (dt = A.t - last, מינימום 1/240)" }, { "type": "guess", "ref": "כמה pointermove באותו פריים יקבלו dt=1/240 וירשמו מהירות מנופחת: הזוהר יקפוץ ל'מרוח' והכיסוי לא יתקדם" } ],
+      "child_impact_he": "אם זה קורה, ילד שגורר בקצב נכון רואה זוהר מהבהב ושפה שלא נדלקת, ולא מבין למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "למדוד מהירות לפי חותמת הזמן של האירוע (e.timeStamp) ולהחליק על חלון של כ-80ms.", "retest_he": "עכבר 1000Hz: גרירה בקצב קבוע מדליקה את השפה בפעם הראשונה.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת עובד וחוזר בדיוק לעמדה, והמשחקון ממתין בזמן שהמצלמה בחוץ. בסוף כל הכלים, העריסה והסל יורדים (כלל 69 בקוד).",
+    "worst": "אפשר לעקוף את המיומנות: להחזיק על החריץ הגלוי בלי להעביר אגודל, ועצירות שגויות לא עולות כלום. בנוסף האבן קטנה ודחוקה למעלה מתחת ל-HUD בטלפון.",
+    "prototype": "קופסה חלקה על קרקע חומה ריקה, מבט כמעט אנכי, וסיום שבו הכול נעלם לשטח ריק עם יד-רמז תלויה.",
+    "needs_live": ["משחק שלם בעכבר במחשב (הרובוט לא סיים במחשב)", "יציבות הזוהר בגרירת עכבר ומגע אמיתיים", "מקור 60 הנקודות מהקשות אקראיות", "שמירה באמצע אחרי כניסה רגילה (לא דרך #nail1)", "האם המלאי ליד הכבש והערימה ליד הבור נראים אחרי הסיום ואחרי טעינה", "FPS בטלפון עם 654 אלף משולשים"]
+  },
+  "sources_flags": [
+    { "claim_he": "הקוד מייחס לרמב\"ם בית הבחירה א, יד את הלשון 'כל אבן שנפגמה כדי שתחגור בה הציפורן ... פסולה'; ייתכן שההלכה בפרק א טו ושהמקור המקורי במשנה מידות ג ד. לבדוק פרק והלכה.", "rule_or_source": "src/game/h133/nail-model.js:3; כלל 37 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "בעכבר הזום והמבט עובדים ושומרים מצב, והכלים יורדים בסוף, אבל אין מקלדת, האבן קטנה ודחוקה למעלה, אין משיכה לאחור, והסיום נגמר במסך ריק. מכנית אפשר לעקוף את 'הציפורן' בלחיצה על החריץ הגלוי ובניחושים חינם, והקשות סתמיות נתנו 60 נקודות. לא מאושר."
+}

@@ -1,0 +1,98 @@
+{
+  "row": "c:stage=5w155-opennorest155map155", "reviewer": "C", "itemType": "management",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (במסך ניהול: החלטה אמיתית ולא רק קריאה)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:308-313 (הפעולה היחידה: נגיעה בעיר פותחת כרטיס ידע, או סגירה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/02-ready.jpg (כותרת, מסלול ים ויבשה, שורה 'אין רפסודה בדרך · חותמים במגילת ההזמנות')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-315 (אין ניקוד ואין מיומנות במסך)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "na", "evidence": "code:src/game/nihul155/index.js:259 (נפתח מכפתור במגילה)" },
+        { "test_he": "אין זמן מת: יש מה לעשות או לראות", "result": "fail", "evidence": "code:src/game/nihul155/index.js:307 + model.js:149-152 (רפסודה של 10 דקות זזה כ-0.17% מהדרך בשנייה, מתעדכנת פעם בשנייה: בפועל תמונה קפואה); still:pc/02-ready.jpg..pc/10-end-noresult.jpg זהים" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/nihul155/index.js:311-312 (צליל וכרטיס נוצרים מיד בקוד; לא נמדד, הרובוט לא נגע בעיר: measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:308-313" },
+        { "test_he": "תגובה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:311-312 (pop + כרטיס קופץ n155up), אבל העיר הנבחרת עצמה לא מסומנת" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-315 (אין הצלחה/מושלם במסך)" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-315" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "fail", "evidence": "code:src/game/nihul155/index.js:77 (כרטיס הידע בתחתית, ברוחב 90% בטלפון, יושב על ירושלים, בית כרם ודרך הסבלים, ונשאר עד נגיעה בעיר אחרת)" },
+        { "test_he": "הגעת רפסודה או מעבר שלב בדרך מקבלים תגובה על המפה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:305-306 (רק החלפת innerHTML; אין צליל או הבהוב במעבר מים ליבשה או בהגעה)" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו מראה אמין וחומר מזוהה (כאן: 'קלף בסגנון התקופה' לפי האיפיון)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:73,286-289 (מלבן בצבע אחיד #E9D7A8, הרים = משולשים, עצים = משולש ומלבן); still:phone/02-ready.jpg" },
+        { "test_he": "אבן, עץ, מים נבדלים", "result": "pass", "evidence": "still:phone/02-ready.jpg (ים כחול עם גלים, יבשה בז׳, עצים ירוקים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/nihul155/index.js:306 (הסבלים והקורות הם אמוג׳י 🚶🪵, הרפסודה מלבן 5.2×2 יחידות מתוך 125)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "still:phone/02-ready.jpg (הערים מזוהות; רפסודה לא צולמה כי לא היה משלוח)" },
+        { "test_he": "טקסט על המפה לא נחתך ולא חופף", "result": "fail", "evidence": "still:phone/02-ready.jpg, still:pc/02-ready.jpg (השורה 'אין רפסודה בדרך...' עולה על 'אבני המזבח, לא ארז'); code:src/game/nihul155/index.js:295,306 (שתיהן ב-y=94)" },
+        { "test_he": "דמויות מהסט החדש באנימציית עבודה", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-315 (מסך DOM, אין דמויות; הסבלים כאמוג׳י נספרים בבדיקת ה-placeholder)" }
+      ] },
+    "8": { "score": null, "na_reason_he": "מסך מידע בלי רמות; הקושי של שרשרת האספקה נמצא במגילת ההזמנות ובחוזים, לא במפה.", "tests": [] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:259 (swoosh בפתיחה), :309 (tap בסגירה), :311 (pop בנגיעה בעיר)" },
+        { "test_he": "צליל להצלחה, למושלם, לטעות", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-315 (אין הצלחה או טעות במסך)" },
+        { "test_he": "צליל לאירוע המרכזי של המסך (רפסודה הגיעה ליפו / לירושלים)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:305-306 (אין קריאת snd במעבר שלב בדרך)" },
+        { "test_he": "הצליל מתאים למשמעות", "result": "fail", "evidence": "code:src/game/audio.js:356 ('tap' של הסגירה הוא צליל ברז/טפטוף שנבנה לתחנת המים)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:311 (pop אחד לכל נגיעה, הכרטיס הקודם נמחק)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:11,34,69 (השתקה כללית נשמרת)" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/nihul155/index.js:305-306 (הסיבה היחידה: לראות כמה זמן נשאר; אותו מידע כבר במגילה: index.js:178)" },
+        { "test_he": "רואים שיפור או שינוי בין ביקורים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:288-300 (המפה זהה תמיד; לא נשאר עליה סימן למשלוחים שהגיעו או לארז שנבנה); still:pc/01-open.jpg ו-pc/10-end-noresult.jpg זהים" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "na", "evidence": "docs/specs/nihul-gal-3-he.md:43 (מסך ולא מקום בעולם, בכוונה)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "המפה היא תמונה פסיבית: אין בה החלטה, ובמצב הרגיל אין בה תנועה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:308-313" }, { "type": "code", "ref": "src/game/nihul155/index.js:307" }, { "type": "code", "ref": "src/game/nihul155/model.js:149-152" }, { "type": "still", "ref": "pc/02-ready.jpg, pc/08-play-mid.jpg, pc/10-end-noresult.jpg (זהים)" } ],
+      "child_impact_he": "הילד פותח את המפה, רואה ציור שלא זז, ויכול רק לגעת בעיר ולקרוא משפט. גם כשרפסודה בדרך היא זזה בקפיצות של עשירית מילימטר בשנייה, כלומר נראית תקועה. אין מה להחליט ואין סיבה להישאר.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לתת למפה תפקיד: לבחור עליה ספק ודרך (צידון מהר ויקר / צור לאט וזול) ולראות את ההבדל בקו, תנועה רציפה ומונפשת של הרפסודה והסבלים (אינטרפולציה בכל פריים), נגיעה ברפסודה מציגה מטען וזמן, ורגע הגעה ליפו עם צליל ופריקה.",
+      "retest_he": "לפתוח את המפה עם משלוח בדרך: הרפסודה נראית זזה בתוך 5 שניות, ויש לפחות פעולה אחת שמשנה משהו במצב המשחק.", "needs_live": false },
+    { "title_he": "המפה נראית כמו שרטוט עבודה ולא כמו קלף מהתקופה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:73,286-289" }, { "type": "code", "ref": "src/game/nihul155/index.js:306" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "מלבן בצבע אחיד, הרים כמשולשים, נקודות אדומות. הסבלים והקורות הם אמוג׳י שנראים אחרת בכל טלפון, והרפסודה מלבן זעיר. אחרי עולם תלת־ממדי עשיר, זה מרגיש כמו מסך של אפליקציה ולא של משחק.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/nihul155/index.js:288",
+      "fix_he": "טקסטורת קלף עם קצוות בלויים ודיו, הרים ועצים מאוירים, רפסודה מצוירת עם קורות קשורות וסבלים מאוירים במקום אמוג׳י. אותו סגנון לכל מסכי הניהול.",
+      "retest_he": "צילום ב-800×360: אין אמוג׳י על המפה, אין צורה גאומטרית חשופה, הרפסודה מזוהה בלי הסבר.", "needs_live": false },
+    { "title_he": "טקסטים חופפים וקטנים מדי בתחתית המפה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:295 ו-306 (שתי השורות ב-y=94)" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets (ערי המפה 36–64×31px)" } ],
+      "child_impact_he": "השורה שאומרת מה לעשות ('חותמים במגילת ההזמנות') עולה על התווית של בית כרם, ושתיהן לא קריאות. בטלפון רוב הכיתוב על המפה יוצא בערך 8–10 פיקסלים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להזיז את שורת המצב לפס HTML מחוץ ל-SVG (כמו .legs), ולהגדיל את כיתובי הערים לפחות ל-14px בטלפון.",
+      "retest_he": "צילום 800×360 ו-640×360 בלי משלוח: אין חפיפה, כל טקסט חיוני 16px ומעלה.", "needs_live": false },
+    { "title_he": "אין שום אירוע על המפה כשהרפסודה מגיעה ליפו או לירושלים", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:305-306" } ],
+      "child_impact_he": "הרגע היחיד שמעניין במפה, ההגעה, עובר בשקט: הסמל פשוט נעלם או מתחלף.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "כשהשלב בדרך מתחלף (legOf) כשהמפה פתוחה: צליל עוגן, הבהוב של התחנה, וקפיצה של התווית ב-.legs.",
+      "retest_he": "משלוח בדיקה קצר עם מפה פתוחה: ביומן הצלילים מופיע צליל ייחודי במעבר ליפו ובהגעה.", "needs_live": false },
+    { "title_he": "כרטיס העיר מכסה את דרך הסבלים, והעיר הנבחרת לא מסומנת", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:77" }, { "type": "code", "ref": "src/game/nihul155/index.js:310-312" } ],
+      "child_impact_he": "בטלפון הכרטיס נפתח על ירושלים ועל הדרך, בדיוק איפה שהסבלים הולכים, ולא ברור לאיזו נקודה הוא שייך.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להצמיד את הכרטיס ליד העיר, בצד הים, ולהגדיל ולהאיר את העיר הנבחרת; נגיעה במקום ריק סוגרת את הכרטיס.",
+      "retest_he": "נגיעה בירושלים בטלפון: הכרטיס לא מסתיר את הדרך ואת הרפסודות.", "needs_live": false },
+    { "title_he": "צליל הסגירה הוא צליל ברז מתחנת המים", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:309" }, { "type": "code", "ref": "src/game/audio.js:356" } ],
+      "child_impact_he": "סגירת המפה משמיעה רעש מים וטפטוף, שלא קשור לשום דבר שקרה.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/audio.js:356",
+      "fix_he": "להשתמש בצליל ממשק כללי (ui או tab) לסגירת חלונות, ולשמור את 'tap' לברזים.",
+      "retest_he": "יומן הצלילים בסגירת המפה מראה צליל ממשק ולא tap.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "המפה מסבירה במבט אחד מאיפה בא הארז: ים בכחול, יבשה באדום, יפו כנקודת המעבר, וכל עיר עם משפט ומקור.",
+    "worst": "אין בה מה לעשות: בלי החלטה, ובלי משלוח היא ציור קפוא; גם עם משלוח הרפסודה כמעט לא זזה לעין.",
+    "prototype": "הגרפיקה: מלבן בז׳ אחיד, משולשים, אמוג׳י לסבלים, וטקסט שעולה על טקסט בתחתית.",
+    "needs_live": [ "רפסודה בתנועה ומעבר ליבשה (לא צולם: לא היה משלוח בדרך)", "כרטיס העיר בטלפון (הרובוט לא נגע בעיר)", "עוצמת הצלילים ונעימותם", "האם ילד פותח את המפה יותר מפעם אחת" ]
+  },
+  "sources_flags": [
+    { "claim_he": "הדרך מיפו לירושלים עוברת ישירות ובית כרם מסומן כמקור אבני המזבח עם המילים 'לא ארז'; כרטיס בית כרם אומר שאבני המזבח באו מבתולת בית כרם", "rule_or_source": "משנה מידות ג, ד (כפי שצוטט ב-src/game/nihul155/model.js:75)", "verified": false },
+    { "claim_he": "כרטיס יפו מצטט 'אֶל־יָם יָפוֹא' ומפנה גם לדברי הימים ב ב, טו; אצל דה״ב הלשון 'יָם יָפוֹ' (לבדוק שהלשון המצוטטת מתאימה לכל מקור)", "rule_or_source": "כלל 37 בכללים: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; model.js:73", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מסך מידע נקי שמסביר את דרך הארז, אבל אין בו שום החלטה, ובמצב הרגיל הוא תמונה קפואה. הגרפיקה נראית כמו שרטוט (משולשים, אמוג׳י), ובתחתית שתי שורות טקסט עולות זו על זו. לא מאושר."
+}

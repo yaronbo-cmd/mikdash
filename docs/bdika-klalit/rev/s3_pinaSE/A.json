@@ -1,0 +1,230 @@
+{
+  "row": "s3:pinaSE",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:610 + :705-707 (שלושה כפתורי צד: עין 1, עין 2, פין); still:phone/02-ready.jpg. הגרירה בחצי השמאלי יחסית ולא על האדן (act-gvul.js:640, :662-667)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח ובלי חפיפה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:610 — עין 2 במרכז (W-150,H-64) רדיוס 34, פין במרכז (W-92,H-92) רדיוס 46: מרחק המרכזים 64 קטן מ-80, הכפתורים חופפים; still:phone/02-ready.jpg (עין 2 נכנס בתוך הפין). הכפתורים עצמם 68 ו-92px עוברים" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:664-667, :684 — האדן זז 1/2.5 מהאצבע עם החלקה של 0.15 ש׳, והאדן עצמו לא נראה בפריים (still:phone/02-ready.jpg); דורש בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-113 (כל אצבע נתבעת לחוד, אין שמירה מפני שתי אצבעות) + code:src/game/h145/act-gvul.js:640 (אצבע בחצי השמאלי = גרירת האדן); measure:profiles.phone.controls.zoomOutWorks=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag].stuck.pointersStillDown=0; code:src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/02-ready.jpg — הכפתורים בפינה הימנית התחתונה, הגרירה בכל החצי השמאלי" },
+        { "test_he": "HUD לא מכסה את העבודה ואין מחוות מתנגשות", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h139-act — כל כפתורי ה-HUD (תפריט, ספר מידות, הפרויקט) נראים אבל מתים בזמן המשחקון" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:396 — 'שמאל: הזיזו את אדן הפינה לרוחב עד שהבד נעלם · ימין: הפין של הציר' (12 מילים, שני משפטים); still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:705-708 — בשלב caim אין A.hand; רק בשלבי דחיפה/משיכה יש יד (:702-703, :716)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:372-397 — אין שום הדגמה לפינה; מיד עוברים לעין ולשורת הטקסט" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg, phone/05..08 — עדשה צרה (measure:profiles.phone.controls.before.fov=5.87): במרכז לוח כהה ענק, האדן לא בפריים והבד האדום (8dp, code:src/game/h145/m-sorag.js:23) לא נראה. הילד לא רואה את מה שההוראה מדברת עליו" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:410 — אחרי נעיצה גרועה רק '+10' בלי הסבר (בקורה הרגילה יש '+10 · השבר נשאר', :167); measure:edge.miss.found=false — שום מחווה שגויה לא נותנת תגובה" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:407 (ציר נעול לא מגיב), :396 ('הציר הזה נעול'), :415 (בפינה הראשונה חוזרים לעין 1 ושואלים 'הבד עדיין נעלם?' אבל אי אפשר לתקן)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h145/m-sorag.js:27-30 (מינימום 10), act-gvul.js:372-461 אין טיימר" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck — אין אצבע תקועה ואין מודאל; measure:exploit.attempts — המשחקון ממשיך. ריצה מלאה לא נבדקה (measure:profiles.phone.play.drivenBy=none)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, phone/12-L2-ready.jpg — טקסט עברי נקרא נכון, הנקודה המפרידה במקום" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts — תוויות הסרגל העליון 10.5px, 'המטרה' 11px, מטרת השלב 13.5px; code:src/game/h139/act3d.js:177 — שורת הרמז מתכווצת עד 11px כשהיא ארוכה" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg — שורת הרמז לבן על כהה, תוויות הכפתורים עם קו מתאר" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:410 — הדירוג גם במילים ובמספר; המשימה היא הסתרה, לא הבחנת צבע" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess — לא נמצא הבהוב בקוד הפינה; דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:396, :386 — 'אדן הפינה', 'הציר', 'הפין', 'הבד', 'שתי עיניים: בחרו עין': לשון של בנאי מקצועי, לא מובנת לבן 8-10" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg — אף אחד מהמונחים לא מסומן על המסך; האדן והבד לא נראים בכלל" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js (אין קישורים או טקסט מפחיד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הילד לא מבין מה לעשות בפינה: 12 מילים, ארבעה מונחים זרים, בלי יד ובלי הדגמה, והחפץ לא בפריים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:396" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:705-708" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/05-play-pinaSE.jpg" },
+        { "type": "measure", "ref": "profiles.phone.controls.before.fov=5.87" }
+      ],
+      "child_impact_he": "אחרי מבט יפה מלמעלה, המסך מתחלף לעדשה צרה: עמוד כהה ענק באמצע, מדרגות, ושורה ארוכה על 'אדן', 'ציר', 'פין' ו'בד'. האדן לא נראה והבד האדום לא נמצא. ילד בן 9 נוגע באקראי או נתקע.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149 (A.hand קיים, הפעולות לא קוראות לו בשלבי הכיוון)",
+      "fix_he": "בפעם הראשונה: הדגמה של אגודל רפאים שגורר שמאלה וימינה, הבד האדום מוקף בעיגול, והאדן מוצג בחלון קטן מלמעלה. שורה אחת: 'גררו עד שהאדום נעלם'. מילים כמו 'ציר' ו'אדן' רק עם חץ על המסך.",
+      "retest_he": "ילד בן 9 בלי הסבר: מצליח לנעוץ ציר ראשון ב-40 עד הניסיון השלישי. בצילום ready רואים בד אדום, יד ושורה עד 5 מילים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשות אקראיות מקדמות את הפינה ונותנות נקודות בלי לכוון",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[spam-taps].delta.score=30, exploit.anyGain=true" },
+        { "type": "still", "ref": "phone/21-exploit-after.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:639, :406-411, :648-649" },
+        { "type": "code", "ref": "src/game/h145/m-sorag.js:27-30" }
+      ],
+      "child_impact_he": "ילד שמקיש מהר על הצד הימני נועץ את שני הצירים בלי לכוון, מקבל נקודות ועובר לשלב המסגרת. הוא לומד שלא צריך לכוון.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הפין לא ננעץ כשהבד גלוי לגמרי: האדן רועד, צליל עמום, והמילה 'הבד עוד נראה'. או: נעיצה גרועה מחזירה את הציר לכיוון אחרי שנייה.",
+      "retest_he": "30 הקשות אקראיות: הניקוד וההתקדמות לא משתנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'עין 2' חופף לכפתור 'פין', ונגיעה בחפיפה מחליפה עין במקום לנעוץ",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:610-611" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:636-639" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מכוון טוב ולוחץ על הפין בקצה השמאלי שלו, והמצלמה קופצת לעין השנייה. הכיוון שעבד עליו לא ננעץ, והוא לא מבין למה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להרחיק את כפתורי העיניים (מרווח 8px לפחות בין השוליים), ובחפיפה לתת עדיפות לפין.",
+      "retest_he": "מדידה: המרחק בין מרכזי עין 2 והפין לפחות סכום הרדיוסים ועוד 8. נגיעה ב-10 נקודות על שפת הפין: כולן נועצות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון מזיזה את האדן במקום להרחיק את המצלמה; במחשב הגלגלת כן עובדת",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:640" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; profiles.pc.controls.zoomOutWorks=true" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות איפה הוא, מזיז בלי כוונה את האדן שכבר כמעט כיוון. המצלמה לא זזה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107 (dn בלי זיהוי שתי אצבעות); docs shared.md §9.1",
+      "fix_he": "באפליקציית ה-act3d: שתי אצבעות = מחוות מצלמה, מבטלת את הגרירה של האצבע הראשונה ומחזירה את האדן למקומו.",
+      "retest_he": "צביטה החוצה בזמן כיוון: offT של האדן לא השתנה, והמצלמה התרחקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נעיצה גרועה נשארת לתמיד: '+10' בלי הסבר ואין דרך לתקן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:407" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:410" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:415" },
+        { "type": "measure", "ref": "edge.miss.found=false" }
+      ],
+      "child_impact_he": "הילד נועץ מוקדם, רואה '+10' ולא יודע מה היה לא בסדר. בפינה הראשונה המשחק אפילו מחזיר אותו לעין הראשונה ושואל 'הבד עדיין נעלם?', אבל אי אפשר לעשות כלום. זה מרגיש כמו עונש בלי תיקון.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אחרי נעיצה: מילה שמסבירה ('הבד מציץ מימין'), וחץ לאן להזיז. להרשות לשלוף את הפין פעם אחת (נגיעה כפולה), כמו בסגירת הטבעת (closeTap).",
+      "retest_he": "נעיצה ב-10: מופיעה מילה עם כיוון, ונגיעה נוספת מאפשרת לכוון מחדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבד האדום ברוחב 8 נקודות בלבד, ולא מצאתי אותו בצילומי הטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/m-sorag.js:23" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:79" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/08-end-noresult.jpg" }
+      ],
+      "child_impact_he": "בטלפון קטן 8 נקודות הן פס של מילימטר. כל המשחק הוא 'להסתיר את הבד', והילד לא רואה אותו. אולי הוא מוסתר כבר מההתחלה מאחורי הלוח הכהה (השערה).",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בד גדול יותר על הטלפון (או הבהוב רך שלו בשנייה הראשונה), ועיגול שמסמן אותו לפני הנגיעה הראשונה.",
+      "retest_he": "בצילום ready בטלפון הבד האדום נראה בבירור וגלוי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתורי ה-HUD נראים אבל לא עובדים בזמן המשחקון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h139-act" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד שרוצה לצאת או לפתוח את הספר לוחץ על התפריט, ושום דבר לא קורה. הוא חושב שהמשחק נתקע.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס מלא מעל ה-HUD)",
+      "fix_he": "להשאיר את הסרגל העליון מחוץ לקנבס (pointer-events) או להאפיר אותו בזמן משחקון.",
+      "retest_he": "לחיצה על 'תפריט' בזמן הפינה פותחת את התפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט ה-HUD קטן מדי בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts: 'צוותים' 10.5px, 'המטרה' 11px, 'הסורג והחיל' 13.5px" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא תוויות של 10 פיקסלים, ומטרת השלב כתובה בקטן.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-db, gm-pill)",
+      "fix_he": "תוויות 12px לפחות, מידע חיוני 16px; לקצר את הרמז במקום להקטין אותו.",
+      "retest_he": "מדידת meta: אין טקסט מתחת ל-12px, ושורת הרמז 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'עין 1' ו'עין 2' זהים, ולא ברור לאן כל עין מסתכלת",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:706" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "שני כפתורים עם אותו אייקון, בלי רמז שכל אחד מסתכל לאורך צלע אחרת. הילד לוחץ ומקבל תמונה כמעט זהה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "מפה קטנה של הפינה עם שני חצים, והחץ הפעיל מודגש.",
+      "retest_he": "צילום: ליד כל כפתור עין רואים לאיזו צלע הוא מסתכל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מחווה שגויה (נגיעה על העמוד או בצד ימין) לא נותנת שום תגובה",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:638-641" },
+        { "type": "measure", "ref": "edge.miss.how='no failure feedback from any wrong gesture'" }
+      ],
+      "child_impact_he": "הילד נוגע בעמוד הכהה כדי להזיז אותו, ושום דבר לא קורה. אין רמז 'גררו בצד שמאל'.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:111 (claim שמחזיר null נבלע בשקט)",
+      "fix_he": "נגיעה לא מזוהה מקפיצה את היד־רמז במקום הנכון לשנייה.",
+      "retest_he": "נגיעה בצד ימין מחוץ לכפתורים מציגה יד שגוררת בצד שמאל.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השחרור והביטול באמצע גרירה לא משאירים מצב תקוע (measure edge), ואין טיימר או ניקוד שלילי. הרעיון של 'להסתיר את הבד מאחורי המוט' הוא פעולה אמיתית של בנאי.",
+    "worst": "10 השניות הראשונות: עדשה צרה עם לוח כהה באמצע, שורה של 12 מילים עם 'אדן', 'ציר' ו'פין', בלי יד ובלי הדגמה, והבד האדום לא נראה. ובנוסף הקשות אקראיות מקדמות את המשחקון.",
+    "prototype": "שלושה כפתורי עיגול בפינה (עין 1, עין 2, פין) שחופפים זה לזה, פופ '+10' בלי הסבר, וכפתורי HUD שנראים ולא עובדים.",
+    "needs_live": [
+      "האם ילד בן 9 מוצא את הבד האדום בטלפון אמיתי",
+      "תחושת הגרירה היחסית (1 ל-2.5) והאיחור של 0.15 שנייה",
+      "האם הבד מוסתר כבר בתחילת הכיוון",
+      "ריצה מלאה של הפינה עד הזרועות והסוף (הרובוט לא שיחק: drivenBy=none)",
+      "נוחות האגודל בכפתורי הפינה הימנית",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון מיומנות עם רעיון טוב, אבל ילד בן 9-10 בטלפון לא יבין אותו: עדשה צרה בלי חפץ נראה, הוראה ארוכה במונחים זרים, בלי יד והדגמה. כפתורים חופפים, צביטה שמזיזה את האדן, ונעיצה גרועה שאי אפשר לתקן. הקשות אקראיות מתקדמות עם נקודות. לא מאושר."
+}

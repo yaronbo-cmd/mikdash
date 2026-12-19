@@ -1,0 +1,230 @@
+{
+  "row": "s7:only=vault",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה וגרירה פנימה על ראש התמוכה השמאלית, גרירה קצרה על כל טריז. את הרגל הימנית מחזיקה תמוכת הצוות.", "result": "pass", "evidence": "code:src/game/h129/vault.js:466-485 | code:src/game/h129/vault.js:165 | measure:profiles.pc.eventLog.inputs[0].firstStateChange.what=[act.nf,act.A]" },
+        { "test_he": "גלגלת מזיזה זום ומחזירה לאותה עמדה", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; probes[wheel-back].backToStart.moved=0 | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (yaw 0.576) | code:src/game/h109/director.js:338 | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false, moved=0 | still:pc/06-after-keys.jpg" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/02-ready.jpg" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "unknown", "evidence": "code:src/game/h113/acts.js:36-47 (מאזין חלון ל-pointerup/cancel) | measure:profiles.pc.eventLog.inputs[3..7].firstStateChange=null (ייתכן שזה ארטיפקט של הרובוט)" },
+        { "test_he": "החזקה בעכבר אפשרית לאורך כל הנחת המשקולות (כ-30 שניות)", "result": "unknown", "evidence": "code:src/game/h129/model.js:474-478 | code:src/game/h129/vault.js:481 (הזחילה עוקפת את טווח הגרירה המרבי אחרי כ-3 שניות: צריך לשחרר ולתפוס שוב תוך 0.6 שניות)" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].stateKept=true | measure:profiles.phone.controls.backToWork.text='↩ חזרה לעבודה' | still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי קיר שמסתיר", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (כמחצית הפריים קיר כהה של החדר) | still:pc/03-wheel-out.jpg (תקרה וקירות כהים, המשחק ממתין) | code:src/game/h129/vault.js:50-61" },
+        { "test_he": "החפץ הפעיל גדול מספיק לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/02-ready.jpg (הקשת כמחצית מהרוחב, ראש התמוכה מסומן בטבעת זהב)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h129/vault.js:74 X.kohen(false) | still:pc/02-ready.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h129/vault.js:278 (lift רק במגע, לא בעכבר) | code:src/game/h129/vault.js:269-271 (נקודות האחיזה מחושבות מחדש בכל מסגרת)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h129/vault.js:442 | code:src/game/h129/vault.js:463 (res.film) | אין צילום: הרובוט לא הגיע לסוף" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h129/vault.js:215-239 (מקומות קבועים, אין פיזיקה)" },
+        { "test_he": "אין ריחוף ואין שקיעה", "result": "fail", "evidence": "still:pc/10-miss.jpg | still:pc/15-end-budget.jpg | still:phone/09-miss-2s.jpg | code:src/game/h129/vault.js:129 | code:src/game/h129/model.js:478" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: מודל הזחילה (model.js:474) נותן התנגדות, אבל התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h129/model.js:461,486-491 | measure:profiles.pc.play.scriptLog=['hold L (laid 0)','between',...] | measure:profiles.pc.eventLog.inputs: רק שתי לחיצות לפני שלב הטריזים (tGame 7224, 10070), שלב הטריזים התחיל בערך ב-tGame 39000" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg | code:src/game/h129/vault.js:32 (BOOK.s07)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h129/world.js:248-259 (rebuild מהשמירה: הקשת, הסדק והאבן המוחלפת) | אין צילום אחרי סיום" },
+        { "test_he": "כלל 69: הכלים והפיגומים יורדים בסוף", "result": "pass", "evidence": "code:src/game/h129/vault.js:325 (התמוכות), :436-448 (טריזים, חוטי אנך, הפיגום, הצוות, המוטות) | code:src/game/h129/world.js:253 (אחרי הסיום אין פיגום) | אין צילום סיום: הריצה נגמרה בתקציב הזמן" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, restartedClean=true, doubled=false" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:exploit.anyGain=false | code:src/game/h129/vault.js:435" },
+        { "test_he": "אין קפיצה או הבהוב במעבר לעולם", "result": "fail", "evidence": "code:src/game/h129/vault.js:426-433,442-463 (הסרט מציג את הקשת של המשחקון במצבה המוזז, ואז teardown מחליף אותה בקשת שלמה מהעולם)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[] | measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0 | measure:exploit.attempts[spam-taps].gained=false" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag,cancel-mid-drag].stuck.pointersStillDown=0 | code:src/game/h129/vault.js:509" },
+        { "test_he": "רענון באמצע", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true (הרובוט לא סיים, ולכן כניסה חוזרת לא נבדקה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אחרי שהרגל בורחת הקשת שוקעת דרך הרצפה ונעלמת, ואבני המשקל והסדק נשארים לרחף באוויר. המשחק ממשיך ואף נותן \"יצא!\" מושלם",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-miss.jpg" },
+        { "type": "still", "ref": "pc/12-hit.jpg" },
+        { "type": "still", "ref": "pc/15-end-budget.jpg" },
+        { "type": "still", "ref": "phone/08-miss.jpg" },
+        { "type": "still", "ref": "phone/09-miss-2s.jpg" },
+        { "type": "code", "ref": "src/game/h129/model.js:478 (g.x גדל בלי גבול כל עוד לא לוחצים)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:274,293 (K עד 9 כפול g.x)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:129 (archShape מוריד את כל אבני הקשת למטה)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:322-327,434-463 (אין איפוס לצורת הקשת בשלב ב ולא בסרט הסיום)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback: 'quick יצא! 1' at tGame 50702, after 'loss 20 vault.crack' at 10978" }
+      ],
+      "child_impact_he": "הילד מפספס פעם אחת, והקשת שבנה נעלמת מהמסך. נשארות קוביות בהירות תלויות באוויר וקו סדק שחור מרחף ליד הקיר. אחר כך מבקשים ממנו להוריד את הפיגום מתחת לקשת שלא קיימת, ומחמיאים לו \"יצא!\". בסוף כתוב \"היא עומדת\". הוא לא מבין מה קרה ומה המשחק בכלל מודד.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "להגביל את התזוזה (g.x) לטווח קטן שנראה כמו קשת שזזה ולא שוקעת, למשל עד LIMIT ועוד מעט. אחרי סדק להחזיר את הקשת למקום עם הסדק עליה (archShape(0,0) בסוף שלב א). לא לתת \"יצא!\" מושלם כשיש נזק בקשת.",
+      "retest_he": "ב-#only=vault לשחרר את הרגל ל-30 שניות. הקשת צריכה להישאר במקומה עם סדק, בלי אבנים באוויר, בכל צילום עד סוף הסרט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב א (החזקת הרגל) נגמר מעצמו אם מחכים: לוחצים פעם אחת, משחררים, והצוות מסיים להניח את המשקולות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:461 (S.go אחרי לחיצה ראשונה)" },
+        { "type": "code", "ref": "src/game/h129/model.js:464-465 (המשקולות יורדות לפי הזמן בלבד)" },
+        { "type": "code", "ref": "src/game/h129/model.js:486-491 (done כשכל המשקולות הונחו והלחיצה 0, גם אם הרגל ברחה)" },
+        { "type": "code", "ref": "src/game/h129/model.js:480 (רק נזק אחד של 20, פעם אחת)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'hold L (laid 0)' ואחריו 'between', עם שתי לחיצות בלבד (eventLog.inputs 0-1)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שאפשר לעזוב את העכבר ולחכות חצי דקה. המחיר הוא סדק אחד, והשלב עובר. המיומנות המרכזית של התחנה נעקפת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כשהרגל ברחה מעבר ל-LIMIT, לעצור את הנחת המשקולות עד שהילד מחזיר אותה לחוט. או לסיים את השלב רק אחרי שחרור איטי מתוך החזקה אמיתית. נזק נוסף על כל בריחה ממושכת.",
+      "retest_he": "לחיצה אחת ושחרור ל-60 שניות: השלב לא מתקדם, והקו אומר להחזיק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המקלדת לא עושה כלום במשחקון: חצים, WASD, רווח ו-Esc",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false, change.moved=0" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:397 (Esc רק ביציאה ממבט העל)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה חצים או רווח כדי להסתכל או לחזור, ושום דבר לא קורה. הכול רק בעכבר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390-397",
+      "fix_he": "בבמאי: חצים או WASD להסתכל סביב (LOOK.yaw ו-LOOK.u), Q ו-E או +/- לזום, Esc לחזרה למבט העבודה, ורווח כ\"החזק\" על האחיזה הפעילה.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true ו-moved>0 לחצים, ו-Esc מחזיר למבט העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המבט סביב בתוך החדר הסגור מראה בעיקר קיר ותקרה כהים, לא את העולם",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h129/vault.js:50-61 (roomLook: נשאר בתוך החדר ופונה עד 0.6 רדיאן)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:89-96 (ציפוי כהה על קירות החדר)" }
+      ],
+      "child_impact_he": "גרירה בכפתור ימני מסובבת את המבט אל קיר שחור שתופס כמחצית מהמסך. בגלגלת עולים לתקרה, ומופיע \"המשחק ממתין\". הילד לא רואה איפה הוא בעולם (כלל 66).",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בחדר הקטן לסובב את המבט רק לכיוון הפתח והחצר (yaw בצד הפתוח). בגלגלת לצאת דרך פתח הקשת לחצר ולא אל התקרה, כמו שנעשה בקמרון הגדול.",
+      "retest_he": "צילום אחרי גרירה ימנית וצילום אחרי 3 חריצי גלגלת: יותר ממחצית הפריים עולם ואופק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעכבר צריך לשחרר ולתפוס שוב את התמוכה כל כ-3 שניות, ותוך 0.6 שניות, אחרת הרגל בורחת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:474-478 (CREEP 0.35·T לשנייה; ריצה אחרי HOLD 0.6 שניות)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:481 (reach מוגבל ל-PMAX+0.6=2.0 יחידות, יחידה=15% מגובה המסך)" },
+        { "type": "code", "ref": "src/game/h129/model.js:472-473 (שחרור מאפס את הלחיצה)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog: סדק ב-tGame 10978, כ-3.7 שניות אחרי הלחיצה הראשונה" }
+      ],
+      "child_impact_he": "אחרי בערך 270 פיקסלים של גרירה העכבר כבר לא יכול לדחוף חזק יותר. הילד חייב לעזוב, לחזור לראש התמוכה וללחוץ שוב תוך פחות משנייה. זה מרגיש כמו מרוץ עכבר ולא כמו החזקת משקל, ומוביל לסדק מהיר.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בעכבר: שהזחילה תזיז את נקודת הייחוס (x0) ולא תצרוך טווח. או גלגלת או מקש להוספת לחץ, או זמן חסד ארוך יותר בשחרור (HOLD לעכבר).",
+      "retest_he": "שחקן במחשב מחזיק 30 שניות בלי סדק, אחרי 2 ניסיונות לכל היותר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סדק מניסיון שנזנח (רענון או יציאה) נשמר ויצויר על הקשת הגמורה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:259,266 (Mo.mark ו-X.save בזמן הנזק)" },
+        { "type": "code", "ref": "src/game/h129/model.js:674 (marks.push בלי ניקוי בניסיון חדש)" },
+        { "type": "code", "ref": "src/game/h129/world.js:257 (העולם מצייר כל סדק שנשמר)" },
+        { "type": "measure", "ref": "edge.cases[reload-mid-play]: misses 1 לפני הרענון, saveBytes נשמר" }
+      ],
+      "child_impact_he": "ילד שהתחיל מחדש וסיים בלי טעות עלול לראות בעולם סדק מהניסיון שעזב.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לרשום את סימני הנזק רק ב-finish, או לנקות את סימני העבודה הזו ב-make.",
+      "retest_he": "סדק, רענון, ניסיון נקי עד הסוף: בעולם אין סדק על הקשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב צריך כ-9 חריצי גלגלת עד מבט העל, ובמבט החלקי לא נמדד כפתור חזרה",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:389-393 + src/game/h109/look.js:9 (WHEEL_STEP 0.12)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].look.u=0.6, backWayShown=null" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "גלילה רגילה מעלה את המצלמה לתקרת החדר ועוצרת את המשחק. רק גלילה ארוכה מראה את ההר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/look.js:9",
+      "fix_he": "שלב גדול יותר לכל חריץ (או האצה), והכפתור \"↩ מבט רגיל\" גלוי בכל מבט חלקי.",
+      "retest_he": "5 חריצים מגיעים למבט העל, והכפתור מופיע ב-meta.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: במחשב 424 קריאות ציור ו-1.86 מיליון משולשים, בטלפון 227 קריאות ו-929 אלף משולשים",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].calls=424, triangles=1861000" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].calls=227, triangles=928764 (תקציב 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד חלש המשחקון עלול לגמגם. דורש בדיקה במכשיר אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד משולשים בעולם שמסביב בזמן משחקון בתוך חדר (מוסתר ממילא מאחורי הקירות): culling לפי חדר, LOD לדמויות.",
+      "retest_he": "renderer.info בטלפון מתחת ל-500 אלף משולשים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הבמאי שומר מצב: גלגלת, כפתור ימני וצביטה לא מאבדים את המשחקון, הגלגלת חוזרת בדיוק לאותה עמדה, ורענון מתחיל נקי בלי ניקוי כפול.",
+    "worst": "טעות אחת בשלב הרגליים מעלימה את הקשת מהמסך: היא שוקעת, והאבנים והסדק מרחפים. המשחק ממשיך כאילו כלום, נותן \"יצא!\" וכותב \"היא עומדת\". את אותו שלב אפשר לעבור פשוט בהמתנה.",
+    "prototype": "התגובה החזותית לבריחת הרגל לא מוגבלת (K·g.x בלי תקרה). אין שימוש במקלדת. המבט בחדר נתקע על קירות כהים. הטריזים והתמוכות הם קופסאות עץ פשוטות.",
+    "needs_live": [
+      "האם אפשר להחזיק את התמוכה בעכבר 30 שניות ברצף, עם תפיסה מחדש כל 3 שניות",
+      "תחושת המשקל והזחילה תחת היד",
+      "FPS בטלפון עם 929 אלף משולשים",
+      "סוף המשחקון: הסרט, הלוי והנבל, ירידת הפיגום (הרובוט לא הגיע לסוף בתקציב)",
+      "כניסה חוזרת אחרי סיום",
+      "האם קליקים בשלב הטריזים אובדים (eventLog inputs 3-7 בלי שינוי מצב)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במשחקון הכיפות השליטה במצלמה בסיסית תקינה, אבל המכניקה לא אמינה. בריחה של הרגל מוחקת את הקשת מהמסך ומשאירה אבנים מרחפות בזמן שהמשחק ממשיך ומחמיא, ואת שלב ההחזקה אפשר לעבור בהמתנה. במחשב אין מקלדת, וההחזקה בעכבר דורשת תפיסות חוזרות מהירות. לא מאושר."
+}

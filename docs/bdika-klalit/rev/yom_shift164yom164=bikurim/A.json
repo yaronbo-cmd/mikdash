@@ -1,0 +1,247 @@
+{
+  "row": "yom:shift164yom164=bikurim",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:186-200 (בתחנת הביכורים: הקשה על עיגולי אימוג'י דו-ממדיים וכפתורי 'יוצאים'/'שוב'/🗣 בפינות, לא על חפץ בעולם)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי HUD 34px גובה, 12 יעדים קטנים); כרטיס 'יוצאים לעבודה' 112x56 עובר (code:src/game/h164/pack164.js:56)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "guess: הרובוט לא הגיע לתחנה; בקוד שלב הנשיאה הוא גרירה יחסית (act-moadim.js:203) והסל מצויר ב-2D"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[0] (צביטה בזמן הפתיחה: המצלמה הסתובבה 74°, zoomOut=false; בתחנה עצמה לא נבדק)"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel מטופל כמו pointerup)"},
+        {"test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:167-168 (בגובה 360: הסל y110-260 נחתך על ידי עיגולי המינים y236-304 ועל ידי פס הרמז y96-134 של act3d.js:177)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg ('הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' = 11 מילים); code:src/game/h164/act-moadim.js:226 (רמזי התחנה 6-8 מילים)"},
+        {"test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/02-ready.jpg (יש טבעת ויד לפשפש: טוב); אבל בתחנת הביכורים אין יד בכלל: code:src/game/h160/kit160.js:38 + docs/bdika-klalit/shared.md:72-75"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:70-77 (טבעת + 👆 והקשה פותחת) ; code:src/game/h164/act-moadim.js:259 (✋ שזז בכיוון ההנפה)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('היום: עונת הביכורים. סל הביכורים עולה מן הכפר') ואז still:phone/07-shift-card.jpg מציג 🔥💧🐑 בלי סל; measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah]"}
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:128 + act-moadim.js:209-211 (מין לא נכון: רק כיתוב שעולה ונעלם, רטט וחבטה; המין חוזר למחצלת בלי תנועה בעולם)"},
+        {"test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:211 ('השכבה שמתחת עוד חסרה' בלי לומר איזה מין; אין צל של המין הבא ברמה 1, נגד כלל 34)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:128,153,162 (טעות לא מוציאה מהשלב, אפשר להקיש שוב מיד)"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:117-170 (אין טיימר; הניקוד g3 לפי מספר טעויות, לא שלילי)"},
+        {"test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.play (timedOut=true, ended=false; כרטיס 'יוצאים לעבודה' נשאר על המסך מ-07 עד 08 ובצילומי הבקרה; ההקשה של הרובוט נרשמה על target=canvas). כנראה תזמון של הרובוט, דורש בדיקה חיה"},
+        {"test_he": "הקשה במקום לא נכון מקבלת תגובה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:77 (ב-12 השניות הראשונות הקשה רחוקה יותר מ-110px מהטבעת נבלעת בשקט); still:phone/02-ready.jpg (הטבעת בפינה העליונה של הדלת, מרכז הדלת רחוק ממנה)"}
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-shift-card.jpg, still:phone/05-play-early.jpg (הטקסט מימין לשמאל, בלי אותיות הפוכות)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות הניווט 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px); code:src/game/h139/act3d.js:177 (פס הרמז מתכווץ עד 11px)"},
+        {"test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:233 (שם המין מתחת לאייקון ב-13px, והוא הדרך היחידה להבדיל בין שעורים לחיטים); שורות ההוראה בעולם 17px עוברות (measure:profiles.phone.dom.texts h109-line font=17)"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (העולם כמעט שחור); still:phone/02-ready.jpg ('גררו כאן כדי ללכת' אפור על כהה)"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:165 (רימונים = 🔴 עיגול אדום, תאנים = 🟣 עיגול סגול: מובחנים רק בצבע)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h164/pack164.js:70 (הטבעת פועמת בגודל, לא מהבהבת); אין הבהוב בצילומים"}
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg, still:phone/07-shift-card.jpg (טון מכבד, אבל 'פשפש', 'שטבל', 'משמרת לימוד', 'עוזר ההר', 'ממונה' בלי הסבר)"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:165 (שבעת המינים: שעורים וחיטים אותו 🌾, רימון ותאנה עיגולים צבעוניים, תמר 🌴 עץ ולא פרי); still:phone/07-shift-card.jpg (אייקוני המשמרת בלי מקרא)"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg..08 (אין); אבל טקסט פיתוח גלוי לילד: 'עד כאן בנוי המשחק · (בבנייה)' ותגית 'טיוטה' (still:phone/08-end-budget.jpg)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ביום הביכורים ילד חדש לא מקבל את תחנת הביכורים בכלל",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת לפני שמוסיפים את פריטי היום)"},
+        {"type": "code", "ref": "src/game/h164/pack164.js:131 (learned<2 → defaultRole = משמרת לימוד)"},
+        {"type": "measure", "ref": "profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]}"},
+        {"type": "still", "ref": "phone/05-play-early.jpg ('סל הביכורים עולה מן הכפר') מול phone/07-shift-card.jpg (🔥💧🐑 בלי 🧺)"}
+      ],
+      "child_impact_he": "המשחק מבטיח לילד 'היום עונת הביכורים, הסל עולה', ומיד שולח אותו למשמרת של אש, כיור וטלה. הוא מחכה לסל שלא מגיע ולא מבין למה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "במשמרת לימוד ביום מיוחד: להוסיף את תחנת היום כתחנה אחרונה ברמה 1, או לא להציג את שורת היום עד שהיא פתוחה ולהגיד במפורש 'אחרי שתי משמרות לימוד תביאו ביכורים'.",
+      "retest_he": "פרופיל נקי, #shift164#yom164=bikurim: כרטיס המשמרת מציג 🧺, והילד מגיע לתחנת הביכורים באותה משמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבעת המינים לא מזוהים: שעורים וחיטים אותו אייקון, רימון ותאנה עיגולים צבעוניים",
+      "dim": 15, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:165 (seorim:'🌾', chitim:'🌾', rimonim:'🔴', teenim:'🟣', tmarim:'🌴')"},
+        {"type": "code", "ref": "src/game/h164/m-moadim.js:108,128 (הסדר מלמטה למעלה מחייב, טעות = חזרה למחצלת)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:233 (השם מתחת לאייקון ב-13px)"}
+      ],
+      "child_impact_he": "כל המשחק הוא 'שימו את המין הנכון בשכבה הנכונה', אבל בן 9 רואה שתי שיבולים זהות ושני עיגולים. הוא מנחש עד שזה נכנס, ולא לומד כלום על המינים.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "פרי אמיתי בתלת-ממד לכל מין (או לפחות ציור מובחן): שעורה עם זיפים מול חיטה, רימון עם כתר, תאנה, תמר כאשכול. שם המין 16px.",
+      "retest_he": "צילום טלפון של שלב הסידור: כל שבעת המינים מובחנים בלי לקרוא את השם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין יד-רמז בתחנה, רק שורת טקסט ארוכה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/kit160.js:38 (hint טקסט בלבד)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:226 ('שמאל למעלה: הולכים. ימין לצדדים: שומרים על הסל', 'שמאל: הקשיבו למקריא. ימין: החזיקו וחזרו כמותו')"}
+      ],
+      "child_impact_he": "ילד שלא קורא משפט של 8 מילים לא יודע איזה אגודל עושה מה בשלב הנשיאה ובשלב ההקראה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "להוסיף ל-kit160 יד-רמז מונפשת לכל שלב (A.hand כבר קיים ב-act3d.js:149) שנעלמת אחרי מגע נכון, ולקצר כל רמז ל-5 מילים.",
+      "retest_he": "צילום כל שלב בתחנה: יש יד שמראה את התנועה, והיא נעלמת אחרי הצעד הראשון הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מין לא נכון: לא אומרים איזה מין חסר, ואין צל ברמה 1",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/m-moadim.js:128"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:209-211 ('הסל אינו יושב: השכבה שמתחת עוד חסרה')"}
+      ],
+      "child_impact_he": "הילד שומע חבטה, קורא משפט שנעלם תוך שנייה וחצי, והפרי חוזר. הוא לא יודע מה כן לשים, ולכן מקיש על הכול לפי הסדר עד שמשהו נכנס.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "ברמה 1: צל של המין הבא בתוך הסל. בטעות: הפרי נוחת בסל, מתגלגל החוצה, והמין הנכון במחצלת מהבהב פעם אחת.",
+      "retest_he": "בדיקה חיה: ילד בן 9 מסדר סל ברמה 1 עם לכל היותר 2 טעויות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשה על דלת הפשפש עצמה נבלעת בשקט ב-12 השניות הראשונות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/pack164.js:77 (if t<12 && distance>110 return)"},
+        {"type": "still", "ref": "phone/02-ready.jpg (הטבעת בפינה השמאלית העליונה של הדלת)"}
+      ],
+      "child_impact_he": "ההוראה אומרת 'הקישו על הפשפש'. ילד מקיש באמצע הדלת ולא קורה כלום, בלי צליל ובלי תגובה. הוא חושב שהמשחק תקוע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:61-82 (ואותה פונקציה בחבילות h157-h162)",
+      "fix_he": "לשים את הטבעת על מרכז הדלת ולקבל הקשה על כל הדלת; הקשה רחוקה תזיז את הטבעת או תשמיע נקישה.",
+      "retest_he": "הקשה במרכז הדלת בשנייה 2: הפשפש נפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: מסך חשוך, שורה ארוכה עם מונחים, וכרטיס עם אייקונים בלי מקרא",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/01-open.jpg (מבט על חשוך, אין דמות ואין מטרה)"},
+        {"type": "still", "ref": "phone/02-ready.jpg"},
+        {"type": "still", "ref": "phone/07-shift-card.jpg ('משמרת לימוד: השומר', 🔥💧🐑, 'עוזר ההר: ⚱🪵')"},
+        {"type": "code", "ref": "src/game/h164/pack164.js:114 (שורה עם ציון מקור '(תמיד א, א)')"}
+      ],
+      "child_impact_he": "ילד רואה לילה, קורא 'פשפש' ו'טבל', ואז כרטיס עם שלושה אייקונים ו'עוזר ההר'. הוא לוחץ על הכפתור הזהוב בלי לדעת מה מחכה לו.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "בכרטיס: מילה מתחת לכל אייקון ('אש', 'כיור', 'טלה'). להוריד את 'עוזר ההר' מכרטיס הפתיחה. שורת הפשפש: 'הקישו על הדלת'. לא לשים ציון מקור בשורת ההוראה.",
+      "retest_he": "צילומי 02 ו-07: שורה עד 5 מילים, וכל אייקון בכרטיס עם מילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "HUD בנייד: גופנים 10.5-11px, שבבים 34px, וטקסט פיתוח 'עד כאן בנוי המשחק (בבנייה)'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.counts={smallTargets:12, tightOrOverlapping:11, smallEssentialText:8}"},
+        {"type": "code", "ref": "src/game/ui.css.js:92 (.gm-db 11.5px)"},
+        {"type": "code", "ref": "src/game/h128/page.js:47"}
+      ],
+      "child_impact_he": "שורת הכפתורים העליונה קטנה וצפופה (רווח 2px), וילד לוחץ על הלא נכון. הפס 'עד כאן בנוי המשחק' נראה כמו הודעה חשובה, אבל הוא הערת פיתוח.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.css.js:92",
+      "fix_he": "בנייד: תוויות 12px לפחות, יעדים 48px עם רווח 8px, ולהסתיר את פס 'עד כאן בנוי' בזמן משמרת.",
+      "retest_he": "meta.json phone: smallTargets ו-smallEssentialText = 0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם כמעט שחור, ורמז ההליכה אפור על כהה וגלוי גם כשאי אפשר ללכת",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/05-play-early.jpg"},
+        {"type": "still", "ref": "phone/07-shift-card.jpg ('גררו כאן כדי ללכת' מתחת לכרטיס)"}
+      ],
+      "child_impact_he": "בטלפון באור יום הילד לא רואה כלום חוץ מה-HUD. הוא מנסה לגרור בעיגול ההליכה בזמן כרטיס, ושום דבר לא זז.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להאיר את לילה בית המוקד (אש, לפידים, ירח) כך שהדמויות והדלת נראות; להסתיר את רמז ההליכה כשההליכה נעולה.",
+      "retest_he": "צילומי טלפון 01-07: הדלת והכהנים מובחנים; אין רמז הליכה בזמן כרטיס.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פריסת התחנה ב-800x360: הסל, עיגולי המינים, פס הרמז והכיתובים עולים זה על זה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:167-168 (סל במרכז y=185 בגובה 150; מחצלת y=H-90=270 ברדיוס 34)"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:177 (פס רמז y=96-134)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:186-188 (עיטורים ב-y=280 בתוך עיגול ההקשה של הסל, והסל נבדק קודם)"}
+      ],
+      "child_impact_he": "בטלפון לרוחב הסל מוסתר מלמעלה בפס הרמז ומלמטה בפירות, וההודעות קופצות בדיוק עליו. ילד שמקיש על עיטור עלול לבחור סל במקומו.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "פריסה יחסית לגובה המסך: סל קטן יותר בצד, מחצלת בשורה תחתונה בלי חפיפה, הודעות מעל הסל ולא עליו.",
+      "retest_he": "צילום טלפון של שלבי הבחירה והסידור: אין חפיפה בין סל, מחצלת, רמז והודעה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התחנה נשלטת בכפתורי צד ובעיגולים מצוירים, לא במגע בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:190 (bigBtn 'יוצאים' בפינה הימנית)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:236-240 (כפתור 'שוב' 👂 משמאל ועיגול 🗣 מימין בשלב ההקראה)"},
+        {"type": "code", "ref": "src/game/h160/kit160.js:22 (bigBtn משותף)"}
+      ],
+      "child_impact_he": "במקום להרים פרי ולהניח אותו בסל, הילד לוחץ על עיגולים וכפתורים. זה מרגיש כמו אפליקציה ולא כמו לסדר סל ביד.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "גרירה של כל פרי מהמחצלת אל הסל בעולם; 'יוצאים' כתנועה (הרמת הסל לכתף) במקום כפתור.",
+      "retest_he": "בדיקה חיה: הילד מסדר את הסל רק בגרירה של פירות, בלי כפתור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חלון 'בית המוקד' עם תגית 'טיוטה' נפתח מאחורי כרטיס המשמרת",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/08-end-budget.jpg"},
+        {"type": "still", "ref": "pc/09-play-mid.jpg"}
+      ],
+      "child_impact_he": "שני חלונות זה על זה, אחד חתוך. המילה 'טיוטה' אומרת לילד שזה לא גמור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לא לפתוח חלון מידע בזמן כרטיס; להסתיר את תגית 'טיוטה' מהשחקן.",
+      "retest_he": "צילום 08: כרטיס אחד בלבד על המסך.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "כרטיס 'יוצאים לעבודה' גדול וברור (56px, 16px), וטבעת עם יד מדגימה בדיוק איפה להקיש על הפשפש. בתחנה עצמה, ההנפה מודגמת ביד ✋ שזזה בכיוון הנכון, ו'קצר מדי / ארוך מדי' מסביר טעות בהקראה.",
+    "worst": "ילד חדש שבחר ביום הביכורים לא מגיע לביכורים בכלל: שורת היום מבטיחה סל, והכרטיס שולח למשמרת אחרת. ואם הוא מגיע, שבעת המינים מצוירים כשתי שיבולים זהות ושני עיגולים צבעוניים, כך שהסידור הוא ניחוש.",
+    "prototype": "תחנת הביכורים כולה מצוירת על קנבס דו-ממדי מעל העולם: סל הוא מלבן מעוגל, הפירות והשור והחליל הם אימוג'י (act-moadim.js:165-176, 196). נראה כמו אבטיפוס. גם HUD עם 'עד כאן בנוי המשחק (בבנייה)' ו'טיוטה'.",
+    "needs_live": [
+      "האם הכפתור 'יוצאים לעבודה' באמת נלחץ במגע (ההקשה של הרובוט נרשמה על canvas והכרטיס נשאר)",
+      "כל תחנת הביכורים: הרובוט לא הגיע אליה, אין שום צילום שלה",
+      "נוחות האגודלים בשלב הנשיאה (שמאל הולך, ימין מאזן) בטלפון אמיתי",
+      "האם ילד מבין את 'החזיקו וחזרו כמותו' (משך לחיצה = אורך המשפט)",
+      "קריאות המסך החשוך בטלפון באור יום",
+      "האם ילד בן 9 נהנה ורוצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {"claim_he": "ביכורים מובאים רק בימי שני וחמישי, מ-ח' בסיוון עד י\"ד בתשרי", "rule_or_source": "כלל 37: 'כל טענה עם מקור'. הקוד מסמן [מח] בלי מקור (src/game/h164/cal164.js:6,81); במשנה ביכורים א, ו-י הזמן הוא מעצרת ועד החג לקריאה, ומהחג ועד חנוכה בלי קריאה, ואין הגבלה לימי שני וחמישי", "verified": false},
+    {"claim_he": "'שעורים למטה... ותאנים למעלה מכולן, ואשכולות מבחוץ' מיוחס לרמב\"ם ביכורים ג, ז", "rule_or_source": "כלל 37: בדיקת הלשון במקור עצמו (src/game/h164/act-moadim.js:227). לא אימתתי שזה הלשון והמקום", "verified": false},
+    {"claim_he": "תגית 'טיוטה' מוצגת לילד ליד ציטוט ממידות א, ח ותמיד א, א", "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה' או 'טיוטה' (still:phone/08-end-budget.jpg)", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "ביום הביכורים ילד חדש לא מקבל את תחנת הביכורים: הוא נשלח למשמרת לימוד אחרת, אף שהמשחק אומר לו שהסל עולה. גם כשמגיעים לתחנה, המינים לא מזוהים (שתי שיבולים זהות ועיגולים צבעוניים), אין יד-רמז, הטעות לא אומרת מה לתקן, והכול מצויר בדו-ממד עם כפתורים. ה-HUD בנייד קטן מדי וכולל טקסט פיתוח. לא מאושר."
+}

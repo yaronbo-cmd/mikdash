@@ -1,0 +1,453 @@
+{
+ "row": "yom:shift164yom164=shavuot",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:97 + code:src/game/h139/act3d.js:106 (עכבר = אצבע אחת; ברמה ג התנופה דורשת שני אגודלים בבת אחת)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בפתיחה ובכרטיס); code:src/game/h109/director.js:390 (הגלגלת פועלת רק בשלב act)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:106-113 (כפתור ימני נתפס כאצבע עבודה; אין מבט). measure:controls.probes.right-drag lookAround=true הוא תנועת הסרט עצמו, לא הגרירה: המצלמה הגיעה לעמדת הכרטיס [-132.73,26.1,-42.17] הזהה ב-pc/05..09"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc); code:src/game/h164/pack164.js:57 (כרטיס בלי Enter)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/09-end-budget.jpg (כרטיס DOM במרכז, עולם כהה מאחור); code:src/game/h164/act-moadim.js:100-140 (העבודה מצוירת דו-ממדית על קנבס שכבה)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת וקליקים לא אובדים",
+     "result": "unknown",
+     "evidence": "guess: setPointerCapture ב-act3d.js:114; לא נבדק חי"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בכל רגע וחזרה לעבודה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "measure:controls.zoomOutWorks=false, backToWork=null; code:src/game/h109/director.js:390 (רק בתוך act; בסרט, בלוח היום, בכרטיס ובהליכה אין)"
+    },
+    {
+     "test_he": "בתוך המשחקון: גלגלת למבט על וכפתור חזרה",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:354-397 קיים, אבל הרובוט לא הגיע לתחנה (play.stations=[])"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא נתקעת",
+     "result": "unknown",
+     "evidence": "measure:play.steps=0; אין צילום מתוך תחנה"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע והכוהן לא מסתיר",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:62,86 (המצלמה מ-+12,+12 מהתנור, הכוהן מוצב ב-+3,+2: כמעט על קו הראייה) — guess גאומטרי; התנור עצמו קופסה 3x2.4x3"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:50-55 (מעבר זווית רק בהחלפת שלב, אחרי לחיצה)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "pass",
+     "evidence": "code:src/game/h164/pack164.js:437-439 (finale: X.shot(F.eye,F.aim,3.4) מעל ההר); לא צולם"
+    }
+   ]
+  },
+  "10": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:38,47-56 (עריבה רחוקה: תפיחה 0.03 לשנייה, חלון 0.85-1.04 של כ-6 שניות: מנצחים בהמתנה) ; m-moadim.js:96 (כיוון שגוי בתנופה בלי מחיר: ניסוי וטעייה)"
+    },
+    {
+     "test_he": "משקל מורגש והתנגשויות לפי הצורה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:66-70,100-140 (בצק, לוח וקרנות הם מלבנים מעוגלים בקנבס דו-ממדי; אין פיזיקה)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "אין צילום של התחנה"
+    },
+    {
+     "test_he": "המשחקון ניתן לסיום בכל קלט יעד",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:97 (שני sup חייבים להיות לא-null; בעכבר רק אחד) — ברמה ג במחשב אי אפשר לסיים"
+    }
+   ]
+  },
+  "12": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "still:pc/01-open.jpg (ההר והעזרה בלילה), still:pc/02-ready.jpg (פשפש בית המוקד)"
+    },
+    {
+     "test_he": "הפריט נותן את מה ששמו מבטיח (עבודת היום)",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:49 (משמרת לימוד מחזירה בלי פריטי היום) ; still:pc/09-end-budget.jpg (הכרטיס: 'משמרת לימוד: השומר' בלי שורת 📅) מול still:pc/08-play-mid.jpg ('היום: שבועות. שתי הלחם')"
+    },
+    {
+     "test_he": "יציאה באמצע / רענון לא מוחקים",
+     "result": "fail",
+     "evidence": "code:src/game/index.js:409 (כל טעינה של הקישור מוחקת את השמירה)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:182-185 (קבוצת התחנה, התנור והכוהן מוסרים); code:src/game/h164/pack164.js:124 (קבוצת הפתיחה מוסרת). לא צולם סוף"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h164/plan164.js:134-139,184-185 (done דורש mission ומאפס st.cur)"
+    },
+    {
+     "test_he": "אין מסך ריק או הבהוב במעבר",
+     "result": "unknown",
+     "evidence": "needs_live"
+    }
+   ]
+  },
+  "16": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] , pageErrors=[]"
+    },
+    {
+     "test_he": "השהיה ארוכה לא משאירה שכבה תקועה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:119 (Promise.race עם 60 שניות; קנבס הפשפש לא מוסר, z-index 55, מכסה את ה-HUD ומפעיל 'perfect' בקליק הבא)"
+    },
+    {
+     "test_he": "ה-HUD נגיש בזמן הפתיחה",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket' (תפריט ושאר הכפתורים מכוסים)"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב",
+     "result": "unknown",
+     "evidence": "measure:v2.errors 'edge cases skipped: row time budget'"
+    },
+    {
+     "test_he": "רענון וכניסה חוזרת לא שוברים מצב ולא נותנים תגמול כפול",
+     "result": "fail",
+     "evidence": "code:src/game/index.js:409 (רענון = התחלה מאפס)"
+    },
+    {
+     "test_he": "הקשה על כפתור כרטיס סוגרת אותו",
+     "result": "unknown",
+     "evidence": "still:phone/08-end-budget.jpg + meta phone play.scriptLog 'tap card יוצאים לעבודה': הכרטיס נשאר ומעליו נפתח כרטיס מידע 'בית המוקד' — ייתכן תזמון רובוט"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "רמה ג של שתי הלחם לא ניתנת לסיום בעכבר",
+   "dim": 5,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:97"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:93,98"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106-113"
+    }
+   ],
+   "child_impact_he": "בתנופה צריך להחזיק אגודל תחת כל אחד משני הלחמים בבת אחת ואז להחליק. בעכבר יש רק מצביע אחד, אז כל החלקה נגמרת ב'הלחם החליק'. הילד במחשב נתקע ולא יכול לסיים.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:106",
+   "fix_he": "להוסיף במחשב חלופה לאגודל השני: קליק ראשון מקבע תמיכה ללחם אחד (נשארת), השני גורר; או מקש Shift כאגודל שני. לבדוק את כל תחנות act3d שדורשות שני אגודלים בבת אחת.",
+   "retest_he": "במחשב בעכבר בלבד: שתי הלחם רמה ג עד הסוף, 4 תנועות בלי 'החליק'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עבודת שבועות לא מופיעה במשמרת: משמרת לימוד מדלגת על פריטי היום",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:49"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/plan161.js:41,115"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הלוח אומר 'היום: שבועות. שתי הלחם', אבל הכרטיס הוא 'משמרת לימוד: השומר' עם סידור וכיור בלבד. שחקן חדש צריך לסיים שתי משמרות לימוד שלמות לפני שהוא פוגש את לחם שבועות, ובקישור הזה כל רענון מחזיר להתחלה.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:49",
+   "fix_he": "להוסיף את פריט היום גם למשמרת לימוד (בסוף), או ש-#yom164 יתחיל אחרי הלימוד כמו #b164. ולא להציג 'שתי הלחם' כשהוא לא במשמרת.",
+   "retest_he": "#shift164#yom164=shavuot משמירה נקייה: בכרטיס המשמרת מופיע 🥖, והתחנה נפתחת במשמרת הראשונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין זום החוצה במחשב מחוץ לתחנה עצמה",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:390"
+    }
+   ],
+   "child_impact_he": "בפתיחה, בלוח היום, בכרטיס ובהליכה בין תחנות, גלגלת העכבר לא עושה כלום. הילד לא יכול לראות איפה הוא בהר בחלק גדול מהמשמרת.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:390",
+   "fix_he": "להפעיל את הגלגלת גם בשלבי film/walk (למבט על וחזרה), ולא רק כש-phase==='act'.",
+   "retest_he": "גלגלת אחורה בפתיחה ובכרטיס: המצלמה עולה; גלגלת קדימה או Esc: חוזרת לאותו מצב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור ימני ומקלדת לא עושים כלום; בתחנה הימני הוא עוד קליק עבודה",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[*].reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106-113"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:57"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב מנסה להסתובב בכפתור ימני ומזיז במקום זה את העריבה או מותח את הבצק. אין קיצורי מקלדת, ואפילו Enter לא לוחץ 'יוצאים לעבודה'.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:106",
+   "fix_he": "ב-act3d: כפתור 2 = מבט (לא claim); Enter/רווח לכפתור הזהוב בכרטיסים; Esc למבט רגיל.",
+   "retest_he": "כפתור ימני גרירה בתחנה: המבט זז והבצק לא; Enter בכרטיס מתחיל משמרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שלב התפיחה מנוצח בהמתנה; בתנופה כיוון שגוי בלי מחיר",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:38"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:47-56"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:96"
+    }
+   ],
+   "child_impact_he": "מרחיקים את העריבה עד הקיר ומחכים: הבצק עולה לאט וחלון ההוצאה כ-6 שניות, אז אין כאן מיומנות. בתנופה אפשר לנסות את ארבעת הכיוונים עד שמצליחים, והשיפועים קבועים בכל משחק.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לתת ציון לפי קרבת ההוצאה לשיא (לא רק בתוך חלון), לקצר את החלון ברמות ב-ג; כיוון שגוי בתנופה נספר כטעות; שיפועים משתנים לפי יום.",
+   "retest_he": "שחקן שמחכה בקצה הרחוק לא מקבל 3 כוכבים; ניחוש כיוונים מוריד ציון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "קנבס הפשפש נשאר על המסך אחרי 60 שניות בלי הקשה",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:61-82"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:119"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.dom.controls[0].coveredBy=canvas.h109-ui.h157-wicket"
+    }
+   ],
+   "child_impact_he": "ילד שמחכה דקה בפתיחה: המשמרת ממשיכה, אבל העיגול הצהוב נשאר מעל המסך, מכסה את התפריט ואת הכפתורים למעלה, והקליק הבא שלו מנגן חריקה ו'מושלם' של הפשפש באמצע משהו אחר.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "בסיום ה-race להסיר את הקנבס ולבטל את ה-raf (פונקציית ביטול מ-wicket).",
+   "retest_he": "לחכות 65 שניות בפתיחה: אין עיגול, התפריט נלחץ, אין צליל חריקה בקליק הבא.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקישור מוחק את השמירה בכל טעינה: רענון באמצע משמרת מאבד הכול",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/index.js:409"
+    }
+   ],
+   "child_impact_he": "מי שנכנס דרך הקישור לשבועות ומרענן או חוזר אחר כך, מתחיל מאפס: משמרת לימוד שוב, כוכבים ורמות נעלמים.",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/index.js:409",
+   "fix_he": "למחוק שמירה רק בכניסה הראשונה (דגל ב-sessionStorage), או לשמור את מצב #yom164 במפתח נפרד שנשמר.",
+   "retest_he": "לשחק תחנה, לרענן: המשמרת ממשיכה מאותה תחנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכוהן עומד כמעט על קו המצלמה לתנור בשתי הלחם",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:62"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:86"
+    },
+    {
+     "type": "guess",
+     "ref": "חישוב גאומטרי מהקוד, בלי צילום מהתחנה"
+    }
+   ],
+   "child_impact_he": "התנור (קופסה) עלול להיות מוסתר בגוף הכוהן, בניגוד לכלל 13.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "להזיז את הכוהן לצד (שליש שמאלי של הפריים) או את המצלמה.",
+   "retest_he": "צילום מתחנת שתי הלחם: התנור פנוי לגמרי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "עומס סטטי גבוה: 2.58 מיליון משולשים ו-610 קריאות ציור במחשב",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[0].triangles=2583324, calls=610, sceneCalls=304"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[0].triangles=1307358, calls=365"
+    }
+   ],
+   "child_impact_he": "פי 2.5 עד 5 מתקציב הנייד (500 אלף משולשים, 300 קריאות). בטלפון חלש זה עלול לגמגם; לא הוכח.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "LOD ו-culling לקהל הנרות והמבנים בלילה; לבדוק במכשיר.",
+   "retest_he": "FPS באנדרואיד בינוני בפתיחה ובתחנה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "בטלפון: אחרי הקשה על 'יוצאים לעבודה' הכרטיס נשאר וכרטיס מידע נפתח מעליו",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/07-shift-card.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/08-end-budget.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.scriptLog='tap card יוצאים לעבודה [400,233]'"
+    }
+   ],
+   "child_impact_he": "אם זה קורה באמת, הילד רואה שני חלונות זה על זה ולא יודע מה ללחוץ. ייתכן שזה תזמון של הרובוט.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/main.js:350-371",
+   "fix_he": "לא לפתוח כרטיס מידע של מקום כשכרטיס משמרת או סרט פעילים (game.busy).",
+   "retest_he": "בטלפון: הקשה על 'יוצאים לעבודה' סוגרת את הכרטיס ולא פותחת מידע.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הפתיחה בבית המוקד במקום האמיתי בעולם, עם פשפש שנוגעים בו, וקוד שמסיר את חפצי התחנה בסוף (act3d.js:183).",
+  "worst": "במחשב רמה ג של שתי הלחם לא ניתנת לסיום (דורשת שני אגודלים), ובקישור הזה עבודת שבועות בכלל לא מגיעה במשמרת הראשונה.",
+  "prototype": "עבודת הלחם עצמה מצוירת כמלבנים ועיגולים דו-ממדיים על קנבס מעל העולם, והתנור בעולם הוא קופסה. בכל צילומי המחשב לא רואים את התחנה כי הרובוט נעצר בכרטיס.",
+  "needs_live": [
+   "תחושת התפיחה והמתיחה בעכבר",
+   "האם התנופה ניתנת לביצוע בטלפון בשני אגודלים",
+   "FPS בטלפון עם 1.3 מיליון משולשים",
+   "מה קורה בהשהיה של 60 שניות בפתיחה",
+   "הכרטיס שלא נסגר בטלפון: באג או תזמון רובוט",
+   "ראות בתוך תחנה בלילה (הצילומים כהים מאוד)"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "כלל היום: שבועות ב-5 ו-7 בסיון; ברמה ג מניפים את שתי הלחם על שני כבשים חיים. התנופה עם כבשי העצרת נעשית ביום החג עצמו, לא בערב החג ולא למחרת.",
+   "rule_or_source": "מנחות ה, ו (המשחקון מצטט); cal164.js:7 'שבועות (5 and 7 Sivan) → שתי הלחם'; מנחות יא, ט (אפייתן מערב יום טוב)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "הראיות נעצרות בכרטיס הפתיחה: הרובוט לא הגיע לתחנה. מהקוד: במחשב אין זום מחוץ לתחנה, הכפתור הימני והמקלדת לא עובדים, ורמה ג של שתי הלחם לא ניתנת לסיום בעכבר. בנוסף עבודת שבועות לא נכנסת למשמרת הלימוד, והקישור מוחק את השמירה בכל טעינה. לא מאושר."
+}

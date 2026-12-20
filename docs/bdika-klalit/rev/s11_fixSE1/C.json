@@ -1,0 +1,421 @@
+{
+ "row": "s11:fixSE1",
+ "reviewer": "C",
+ "itemType": "skill",
+ "scores": {
+  "1": {
+   "score": 5,
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי (בחירת חלוק, מקום, סיבוב, היפוך)",
+     "result": "pass",
+     "evidence": "code:src/game/h134/orez.js:149-203"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:362 ו-:351 (בתיקון אין שורת פעולה ואין יד־רמז); still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק (40/20/10 לפי חורים)",
+     "result": "pass",
+     "evidence": "code:src/game/h134/orez-model.js:1-20, src/game/h134/orez.js:248"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "unknown",
+     "evidence": "measure:profiles.phone.play.why='no player for fixSE' (הרובוט לא שיחק, אין צילום סיום)"
+    },
+    {
+     "test_he": "אין חזרות מיותרות",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:406 (התיקון = אותו פאזל ואותה ערכה כמו האריזה)"
+    }
+   ]
+  },
+  "2": {
+   "score": 5,
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית תוך 100ms",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.inputCount=0 (אין קלט שנמדד)"
+    },
+    {
+     "test_he": "אין נעילת קלט מיותרת",
+     "result": "pass",
+     "evidence": "code:src/game/h134/orez.js:150-153 (נעילה רק בזמן שפיכה/סיום)"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h134/orez.js:208 (צליל click + אבק + שקיעה)"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:248 (רק בסגירת שכבה); docs/bdika-klalit/shared.md §6 gap 4"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h133/kit10.js:38"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)"
+    }
+   ]
+  },
+  "3": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי וחומר מזוהה",
+     "result": "fail",
+     "evidence": "code:src/game/h134/look.js:60-75 (חלוק מוחלץ עם שיפוע: נפח יש); still:pc/02-ready.jpg (נראה פלסטיק כחול, לא אבן)"
+    },
+    {
+     "test_he": "אבן, עץ, זפת נבדלים",
+     "result": "fail",
+     "evidence": "still:pc/02-ready.jpg, phone/16-L3-play-mid.jpg (הכול כחול־כהה בלילה)"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:64,67 (מסגרת וסיר מקופסאות וגליל)"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "pass",
+     "evidence": "still:phone/13-L2-play-mid.jpg (צורות החלוקים קריאות)"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:112,359; still:pc/02-ready.jpg (אין דמות בפריים)"
+    }
+   ]
+  },
+  "8": {
+   "score": 6,
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (צילום וקוד)",
+     "result": "pass",
+     "evidence": "still:phone/13-L2-play-mid.jpg, phone/16-L3-play-mid.jpg; code:src/game/h134/orez-model.js:66,117 (חלוק חלופי, חלון זפת)"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "pass",
+     "evidence": "code:src/game/h134/orez.js:325 (צל היעד רק ברמה 1)"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "fail",
+     "evidence": "code:docs/specs/shlav-11-horn-sets.json SE:a layer1 (6 מוטות זהים) לעומת layer2 (8 צורות שונות); חלון 60 שניות ברמה 3"
+    }
+   ]
+  },
+  "11": {
+   "score": 6,
+   "tests": [
+    {
+     "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:192 vs :209 (סיבוב וחלוק רופף אותו bump); אין צליל מושלם לצעד"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "pass",
+     "evidence": "code:src/game/h134/kit11.js:36-52 (צלילים קצרים, השריקה מתעדכנת במקום)"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "pass",
+     "evidence": "code:src/game/h134/kit11.js:39 (X.sfx.muted)"
+    }
+   ]
+  },
+  "14": {
+   "score": 5,
+   "tests": [
+    {
+     "test_he": "יש סיבה מהותית לביקור חוזר",
+     "result": "pass",
+     "evidence": "code:src/game/h134/model.js:91,148-157 (הקרן חוזרת להיות שלמה, כוכבים אם טוב יותר)"
+    },
+    {
+     "test_he": "רואים שיפור / לא אותה חוויה בדיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h134/orez.js:46 + orez-model.js:35 (אותה ערכה ואותו פתרון)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "לתיקון אין מכניקה משלו: זה אותו פאזל אריזה בדיוק, עם אותה ערכה קבועה, והפגם לא נראה",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:406 (FIX_ACT = makeOrez(m,X,'fix'))"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez-model.js:35 (setOf(corner,lv,layer): אותה ערכה כמו באריזה המקורית)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "הילד נכנס ל'תיקון' ומקבל מסגרת ריקה ואותם חלוקים שכבר סידר. הוא לא רואה את הסדק או את טלאי המלח, ולא מפרק כלום. זה מרגיש כמו לשחק שוב את אותו שלב, לא כמו לתקן.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לפתוח את התיקון ברגע קצר בעולם: הקרן הפגומה עם הסדק והטלאי הלבן, הצוות מפרק אותה (2-3 שניות). לתת לתיקון ערכה אחרת באותה רמה (או סידור שכבה ראשונה שונה), כדי שזה לא אותו פתרון בעל־פה.",
+   "retest_he": "צילום פתיחה של #fixSE1 מראה סדק וטלאי לפני הפירוק; השוואת setOf בתיקון מול האריזה המקורית: ערכות שונות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בתיקון אין שורת הוראה איך לשחק ואין יד־רמז",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:46 (free=false כשfix)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:351 (hint חוזר מיד כש-!S.free)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:362 (בתיקון השורה היא 'אורזים את הקרן מחדש...' במקום 'גררו חלוקים...')"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "ילד שחוזר אחרי כמה ימים לתקן קרן לא מקבל תזכורת לגרירה, לסיבוב באצבע שנייה ולהיפוך. השורה שהוא רואה (9 מילים) אומרת מה קורה, לא מה לעשות.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "בתיקון להציג אחרי שורת התיקון גם את שורת הפעולה הקצרה, ולהפעיל את יד־הרמז אם השחקן לא נגע תוך 3 שניות.",
+   "retest_he": "#fixSE1 משמירה נקייה: יד־רמז מופיעה על חלוק, ושורה של עד 5 מילים על הפעולה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לילה: האבן, הזפת, העץ ומצע החול נראים כולם כחול־כהה",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/16-L3-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/look.js:13 (אבן #E4DCCB קרם)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:94 (מצע #A8916B חול)"
+    }
+   ],
+   "child_impact_he": "החלוקים בצבע כחול־אפור כמו פלסטיק, המצע שאמור להיות חול חם נראה משבצות כהות, והגוף, המסגרת והזפת נבלעים בשחור. קשה להבין מה אבן ומה זפת, ואין תחושת אבן לבנה של המזבח.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "בזמן עבודה (act) להוסיף אור עבודה חם קבוע על הקרן (לפיד או אור מילוי) או להגביל את התאורה של שעת הלילה, כך שצבעי החומר נשמרים. כלל 9: אור זהוב אחד.",
+   "retest_he": "צילום ready בשעת לילה ובשעת יום: חלוק קרם, מצע חול, זפת שחורה מבריקה נבדלים זה מזה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "המסגרת, הגוף והסיר הם קופסאות וגליל חשופים, ואין אף דמות בפריים",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:64 (המסגרת: box() ארבע קורות)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:67 (הסיר: CylinderGeometry+CircleGeometry+Torus)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:112 (שני אנשי צוות ב-u=1.15, מחוץ לפריים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:359 (X.kohen(false), בלי ידיים)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "הילד רואה קופסה כהה ומשבצות. אין עובדים שמחכים ליד הסיר, אין ידי כהן, ובחלק הימני עיגול כהה שלא ברור שהוא סיר זפת. זה נראה כמו לוח פאזל ולא כמו אתר בנייה על המזבח.",
+   "systemic": false,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "סיר זפת עם אש וידית, מסגרת עץ עם קורות מחוברות ויתדות, ושני אנשי הצוות בתוך הפריים בתנוחת עבודה (כלל 5). ידיים של הכהן שמחזיקות את החלוק המורם.",
+   "retest_he": "צילום ready ו-mid: שתי דמויות נראות בפריים בתנועת עבודה, הסיר מזוהה כסיר זפת ב-800×360.",
+   "needs_live": false
+  },
+  {
+   "title_he": "איכות כל חלוק נחשפת רק בסגירת השכבה, ואין 'מושלם!' לצעד",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:208 (הנחה: click + אבק 0.06 בלבד)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:248 (award רק בסגירה)"
+    },
+    {
+     "type": "code",
+     "ref": "docs/bdika-klalit/shared.md §6 (שלבים 11-15 לא קוראים ל-X.quick)"
+    }
+   ],
+   "child_impact_he": "הילד מניח חלוק טוב או גרוע ושומע אותו קליק. רק אחרי שמילא שכבה שלמה (6-12 חלוקים) הוא מגלה מה היה טוב. אין רגע 'יפה!' בזמן העבודה.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h109/director.js:850",
+   "fix_he": "להשאיר את הניקוד בסגירה (כמו באיפיון), אבל לתת בהנחה רמז מיידי: חלוק שלא משאיר משבצת ריקה מסביבו מקבל ניצוץ זהוב וצליל גבוה יותר (X.quick), חלוק שיוצר חור מקבל צליל עמום.",
+   "retest_he": "יומן אירועים: לכל seat צליל שונה לפי מצב החורים, ו-quick על הנחה מושלמת.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ברמה 3 חלון זפת של 60 שניות: לחץ זמן",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez-model.js:117"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez-model.js:123 (אחרי 60 שניות: רכס −20 ובלי בונוס נקי)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:373 ('הזפת מתקררת')"
+    }
+   ],
+   "child_impact_he": "ילד שחושב לאט על הפאזל הקשה ביותר מקבל קנס ונזק נראה. זה הופך פאזל לחשיבה למרוץ, בניגוד לכלל 32 של בעל המשחק.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להחליף את השעון בכלל שתלוי בפעולה (למשל מספר הרמות חוזרות של חלוק), או להאריך את החלון כך שרק השהיה ארוכה בלי מגע נענשת. להחליט עם בעל המשחק.",
+   "retest_he": "רמה 3: השלמת השכבה השנייה ב-90 שניות של חשיבה רציפה לא מורידה נקודות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "סיבוב חלוק משמיע את אותו צליל של חלוק רופף (טעות)",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:192 (turn → V.bump)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:209 (loose → V.bump)"
+    }
+   ],
+   "child_impact_he": "כל סיבוב באצבע השנייה נשמע כמו טעות. הילד עלול לחשוב שעשה משהו לא נכון.",
+   "systemic": false,
+   "layer": "sound",
+   "shared_code": null,
+   "fix_he": "צליל סיבוב משלו: חיכוך אבן קצר וקל, שונה מהחבטה של חלוק רופף.",
+   "retest_he": "יומן צלילים: turn ו-loose בשמות שונים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "רמה 1, שכבה ראשונה: שישה מוטות זהים, אין החלטה",
+   "dim": 8,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "docs/specs/shlav-11-horn-sets.json SE:a layer1 (6 חלוקים של 18 משבצות, כולם 3×6)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "השכבה הראשונה היא רק להניח מוטות מסביב. ילד בן 12 ישתעמם, והקושי האמיתי מופיע פתאום בשכבה השנייה.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "שני גדלים של מוטות או חלוק פינה אחד בשכבה הראשונה של רמה 1, כדי שתהיה בחירה קטנה כבר מההתחלה.",
+   "retest_he": "רמה 1: לפחות 2 צורות שונות בשכבה 1.",
+   "needs_live": false
+  },
+  {
+   "title_he": "התיקון לא נותן סיבה לחזור מעבר להחזרת הקרן",
+   "dim": 14,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h134/model.js:148-157 (כוכבים רק אם טוב יותר, בלי רמה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h134/orez.js:297 (ניצוץ ושורה 'הקרן שלמה שוב')"
+    }
+   ],
+   "child_impact_he": "התגמול על התיקון הוא שורה ו-24 ניצוצות. אין שיא, אין משהו חדש בעולם מלבד היעלמות הטלאי.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "רגע 'המזבח שלם' במשיכה לאחור אחרי התיקון כשאין עוד קרן פגומה, כמו באיפיון (שורה 196).",
+   "retest_he": "אחרי תיקון אחרון: משיכה לאחור והכיתוב 'המזבח שלם'.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "פאזל אריזה אמיתי: בוחרים חלוק, מסובבים באצבע שנייה, הופכים ומניחים, והניקוד לפי החורים. ברמות 2 ו-3 הצורות באמת קשות יותר (phone/13, phone/16).",
+  "worst": "התיקון הוא העתק של האריזה: אותו פאזל, בלי הפגם שרואים, בלי הוראה ובלי יד־רמז. ובלילה הכול כחול־כהה.",
+  "prototype": "מסגרת, גוף וסיר מקופסאות וגליל; אין דמויות בפריים; החלוקים נראים פלסטיק.",
+  "needs_live": [
+   "תחושת המשקל בהרמה (0.15 שניות איחור)",
+   "נוחות הסיבוב באצבע שנייה בטלפון",
+   "האם הצלילים נבדלים ובאיזו עוצמה",
+   "הרצף האוטומטי לחילוץ אחרי האריזה",
+   "מסך 'שלמה!' בסיום מושלם",
+   "האם ילד ירצה לתקן שוב"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "המכניקה עצמה (פאזל חלוקים בקרן) טובה ונותנת שליטה אמיתית, והרמות נבדלות. אבל התיקון הוא אותו פאזל בדיוק בלי רגע תיקון משלו, בלי הוראה ובלי רמז, והמראה בלילה שטוח וכהה, בלי דמויות. הרובוט לא שיחק, ולכן אין צילום של הנחה, סגירה או סיום."
+}

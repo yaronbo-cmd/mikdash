@@ -1,0 +1,235 @@
+{
+  "row": "b163:shift163",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה (לחיצה על כפתורי הפתיחה)", "result": "fail", "evidence": "measure:profiles.pc.play.unpressable[0]={button:'🧑 לבד · עם עוזר ההר',pointerEvents:'none',topElement:'CANVAS'} | code:src/game/h109/director.js:491 | code:src/game/h163/ui163.js:13" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=1.4, wheel-back החזיר בדיוק (backToStart.moved=0) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "unknown", "evidence": "measure:probes[right-drag] הזיז את המטרה (moved=130) אבל רק בשלב הכרטיס, לא בתוך משחקון; בתוך משחקון שכבת act3d חוסמת (code:src/game/h139/act3d.js:153, director.js:348)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys wasd/space/escape reacted=false | code:src/game/h139/act3d.js:155-158 (אין מאזין מקשים במשחקון)" },
+        { "test_he": "כל משחקון אפשר לבצע בעכבר אחד", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:239 + :253 (הרמת הטבלה דורשת שתי אצבעות בו בזמן hL+hR)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת / ממשק לא נשבר", "result": "unknown", "evidence": "still:pc/10-end-budget.jpg (כרטיס DOM על עולם כהה; לא נכנסנו למשחקון)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת וצביטה) וחזרה בלי לאבד מצב", "result": "pass", "evidence": "measure:pc wheel-out distRatio=1.4 stateKept=true; phone pinch-zoom-out distRatio=3.2 stateKept=true | still:phone/03-pinch-zoom-out.jpg (רק בשלב כרטיס הפתיחה)" },
+        { "test_he": "כפתור 'חזרה לעבודה' / חזרה לעמדת העבודה", "result": "unknown", "evidence": "measure:probes[wheel-out].backWayShown=null; צביטה חזרה לא החזירה לנקודת המוצא (phone pinch-back backToStart.distRatio=0.55)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי חיתוך גאומטריה", "result": "unknown", "evidence": "לא הגענו לאף משחקון; still:pc/05-left-drag-right-side.jpg מראה את העולם מסתובב מאחורי הכרטיס" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "unknown", "evidence": "אין צילום של משחקון; S7 cam בקוד (code:src/game/h163/act-yachad.js:20)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "measure:pc probes[left-drag-right-side].turnDeg=72.5 בזמן שכרטיס מודאלי פתוח: גרירה 'על הכרטיס' מסובבת את העולם מאחוריו" },
+        { "test_he": "מבט סביב בגרירה ימנית בתוך משחקון (כלל 61, 66)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153 (canvas בשם h109-ui) + src/game/h109/director.js:348 (hudEl מדלג) — סטטי" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h163/pack163.js:84-85 (X.shot לטבלה/לוו בסוף), :91 (מוט הדגל)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:232-240 (חדשים לקטורת: הקשה על כולם לפי הסדר מנצחת, ו-40 נק' 'שאלות' גם בלי לשאול) | code:src/game/h163/m-yachad.js:283-287 (המנעול מגלה אילו טבעות שגויות ומאפס רק אותן: ניחוש עד שנפתח)" },
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "unknown", "evidence": "אין צילום משחקון; הטבלה יושבת על A.ground (code:src/game/h163/act-yachad.js:237)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: הרמת הטבלה לינארית dt/1.0 (code:src/game/h163/m-yachad.js:266), דורש בדיקה חיה" },
+        { "test_he": "אין תגמול כפול מצרור", "result": "pass", "evidence": "code:src/game/h163/bundle163.js:87-90 (Y.seen חוסם פתיחה כפולה, Y.sent חוסם צרור עצמי)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:20 (S7 = BOOK.sB7 מספר הכתובות) | still:pc/10-end-budget.jpg (העזרה מעל חצר המקדש)" },
+        { "test_he": "מה שנעשה נשמר אחרי טעינה", "result": "fail", "evidence": "code:src/game/index.js:392-395 (כל טעינה של #shift163 מוחקת את השמירה: store.remove)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:184-188 (end מסיר את A.G: המדף, הטבלה, הכנפיים) | code:src/game/h163/pack163.js:33 (הדמות של המחווה מוסרת)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:36,51 (midSave/midGet בנקודות snapAt) אבל index.js:395 מוחק הכול ברענון הקישור; מקרי הקצה לא צולמו (measure:v2.errors='edge cases skipped')" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h163/bundle163.js:87 | code:src/game/h163/ui163.js:176 (סיכום משותף בלי ניקוד כפול)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "לא נצפה מעבר; צילומי pc 01-10 כולם על אותו כרטיס" }
+      ]
+    },
+    "16": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; errors=[]" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "measure:profiles.pc.play.ended=false timedOut=true steps=0; still:pc/02-ready.jpg עד pc/10-end-budget.jpg (אותו כרטיס 107 שניות) | measure:profiles.phone.play.unpressable" },
+        { "test_he": "רענון לא שובר מצב", "result": "fail", "evidence": "code:src/game/index.js:395 (רענון = התחלה מאפס)" },
+        { "test_he": "הקשות מהירות וכניסה חוזרת לא נותנות תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אי אפשר ללחוץ על כפתורי הפתיחה: המשמרת לא מתחילה",
+      "dim": 16, "severity": "S0",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.unpressable[0]: pointerEvents='none', topElement='CANVAS', 'real tap did not press'" },
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0]: אותו דבר במגע" },
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})" },
+        { "type": "code", "ref": "src/game/h163/ui163.js:13 (הכרטיס מקבל class h109-ui ולא מחזיר pointer-events:auto; הכפתורים יורשים none)" },
+        { "type": "still", "ref": "pc/02-ready.jpg … pc/10-end-budget.jpg; phone/08-end-budget.jpg (גם כרטיס 'איזה עוזר ההר' נשאר פתוח)" }
+      ],
+      "child_impact_he": "הילד רואה 'איך עובדים היום?' ושלושה כפתורים, לוחץ ושום דבר לא קורה. העכבר והאצבע עוברים דרך הכרטיס אל העולם. אין דרך להתחיל.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491; אותו דפוס ב-src/game/h160/pack160.js:48 (כרטיסי גל 4 ואילך)",
+      "fix_he": "להוסיף pointer-events:auto לכרטיס (או כלל CSS אחד: .h160-card,.h163-card{pointer-events:auto}) בכל כרטיסי שלב ב.",
+      "retest_he": "לחיצה אמיתית בעכבר ובמגע על 'לבד' ואז על סגנון העוזר: המשמרת מתחילה. לבדוק גם את כל כרטיסי pack160.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל טעינה של הקישור מוחקת את השמירה",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:392-395 (B163_PAGE בלי __B163_KEEP → store.remove)" },
+        { "type": "code", "ref": "src/game/h163/plan163.js:46 (יעד שבועי, ווים, דגל של יום שישי — כולם בשמירה)" }
+      ],
+      "child_impact_he": "הילד אסף כוכבים ליעד השבוע, פתח צרור מחבר, קיבל דרגה — מרענן או חוזר מחר, והכול מתחיל מאפס. כל לולאת 'השבוע' לא יכולה לעבוד.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/index.js:395 (וכך כל דגלי #shift/#b15N לפי shared.md §1)",
+      "fix_he": "קישור המשחק עצמו שומר את השמירה; מחיקה רק בקישור בדיקה נפרד. או לחבר את גל 7 למשבצת הבית.",
+      "retest_he": "לשחק תחנה אחת, לרענן, לראות שהיעד השבועי וההתקדמות נשארו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבעת המפתחות: הרמת הטבלה דורשת שתי אצבעות, במחשב אי אפשר",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:239 (שלב lift: חצי ימין hR, חצי שמאל hL)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:253 + m-yachad.js:264-268 (מתקדם רק כש-hL וגם hR מוחזקים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113 (עכבר = אצבע אחת, בלי מקש חלופי)" }
+      ],
+      "child_impact_he": "ילד במחשב בוחר 'הלשכה הנעולה', לוחץ על ידית אחת והטבלה 'שוקעת'. הוא לא יכול להחזיק שתיים עם עכבר אחד, ונתקע במשחקון.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "בעכבר: לחיצה ימנית מחזיקה את הידית השנייה, או מקש רווח, או שעוזר ההר מחזיק את הצד השמאלי כמו בכנפי השער.",
+      "retest_he": "במחשב עם עכבר בלבד: להרים את הטבלה ולהשלים את המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'עם חבר על המכשיר' לא עובד במחשב עם עכבר אחד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:51 (laneClaim: צד שמאל = החבר), :154 (pushL), :202 (cardL)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:99 (יד החבר קיימת רק כשהוא לוחץ)" }
+      ],
+      "child_impact_he": "שני ילדים מול מחשב לא יכולים לשחק יחד: העכבר הוא יד אחת, ויד החבר אף פעם לא נפתחת. הכפתור מוצע להם בכל זאת.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "במחשב: החבר במקלדת (W/S לגובה היד, מקש להחזקה), או להסתיר את האפשרות כשאין מגע.",
+      "retest_he": "שני שחקנים במחשב: מסירה יד ליד וכנפי השער מצליחות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בתוך המשחקונים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: wasd reacted=false, space reacted=false, escape reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155-158 (רק pointer, אין keydown)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מצפה לרווח או למקשים; כאן רק עכבר, וזה מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "לשלד act3d: רווח = הפעולה הראשית/החזקה, חצים = הזזה בציר, Esc = מבט רגיל.",
+      "retest_he": "סבב מלא של משחקון אחד במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך משחקון אין מבט סביב בגרירה ימנית",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 (canvas מלא עם class h109-ui)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על h109-ui, לכן look וצביטה לא מתחילים)" }
+      ],
+      "child_impact_he": "באמצע עבודה הילד לא יכול להרים מבט ולראות איפה הוא בעולם (כלל 61, 66). רק הגלגלת יוצאת למבט על.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "ב-act3d: אצבע שלא נתפסה ב-claim, או כפתור ימני, מועברת לדירקטור כמבט.",
+      "retest_he": "בתוך משחקון: גרירה ימנית בעכבר וגרירת אגודל בצד ימין מרימות את המצלמה והמשחקון ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חדשים לקטורת: אפשר לנצח בלי לקרוא רמזים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:232-237 (הקשה על הזוכה רק 'קופצת חזרה'; הקשה על כולם לפי הסדר מסיימת)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:237,240 (40 נק' על 'שאלות' כש-shrugs<=2, גם אם לא שאל כלל)" }
+      ],
+      "child_impact_he": "ילד מגלה שמקישים על כל העיגולים אחד אחרי השני ומנצחים בטעות אחת. הרמזים והשאלות לשותף מיותרים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טעות על הזוכה עולה יותר (ניסיון מחדש של הסבב), וניקוד 'שאלות' רק כשנשאלה שאלה שנדרשה.",
+      "retest_he": "בוט שמקיש לפי הסדר מקבל כוכב אחד לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מנעול שבעת המפתחות נפתח בניחוש",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:283-287 (פתיחה שגויה מאפסת רק את הטבעות השגויות ומדווחת אילו)" },
+        { "type": "code", "ref": "src/game/h163/plan163.js:163 (פתחנו 3 + פריט נדיר + דגל, בלי קשר למספר הטעויות)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:271-276 (גם סדר הטבעות: ניסוי וטעייה בכל משבצת)" }
+      ],
+      "child_impact_he": "אין צורך לזכור מה קרה במשמרת: מסובבים, לוחצים 'פתחו', והמשחק אומר מה לא נכון. הפרס השבועי המלא מתקבל.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טעות מאפסת את כל הטבעות ולא מגלה איזו; אחרי 3 טעויות הטבלה חוזרת למחר (כמו שכתוב בסוף), והפריט הנדיר רק בלי טעויות.",
+      "retest_he": "בוט ניחוש לא מקבל את הפריט הנדיר ואת שלושת הווים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה על הכרטיס מסובבת את העולם מאחוריו",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[left-drag-right-side].change.turnDeg=72.5 בזמן שכרטיס הבחירה פתוח" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" }
+      ],
+      "child_impact_he": "הילד מנסה ללחוץ על הכפתור, העולם מאחור מסתובב, והכפתור לא מגיב. מבלבל.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491",
+      "fix_he": "נפתר יחד עם הממצא הראשון: הרקע של הכרטיס תופס את המגע.",
+      "retest_he": "גרירה על הכרטיס: המצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מאוד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=2727, triangles=2271568, geometries=1073" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=1379, triangles=1139396, pixelRatio=1.5" }
+      ],
+      "child_impact_he": "בטלפון זול זה עלול להיות איטי (פי 4.5 מתקציב קריאות הציור ופי 2.3 ממשולשים). לא הוכח, דורש מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "איחוד גאומטריות של העולם (instancing/merge) והסתרת מה שמחוץ לאתר בזמן משחקון.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד בינוני.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צרורות לא חתומים: אפשר לזייף",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/bundle163.js:82-90 (בדיקת מבנה בלבד, בלי חתימה; כל id חדש מתקבל)" }
+      ],
+      "child_impact_he": "ילד מתוחכם יכול לייצר 'תודה' או 'טבעת מפתחות' לעצמו בפרופיל אחר. השפעה קטנה כי אין ניקוד מצרור.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "חתימה קצרה (hash עם מלח של המשחק) ומגבלת צרורות לשבוע.",
+      "retest_he": "קוד ערוך ידנית נדחה במילה 'הצרור הזה לא שלם'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הגלגלת והצביטה יוצאות למבט על וחוזרות בלי לאבד מצב, והצרורות מוגנים מפתיחה כפולה.",
+    "worst": "אי אפשר ללחוץ על הכרטיס הראשון: המשמרת לא מתחילה בעכבר ולא במגע. ורענון מוחק הכול.",
+    "prototype": "המדף, הטבלה והכנפיים הם קופסאות flatShading; מצב 'עם חבר' לא חשוב למחשב; אין מקלדת.",
+    "needs_live": ["תחושת הרמת הטבלה ומסירה יד ליד", "האם שני ילדים על טלפון אחד לא מתנגשים בידיים", "FPS בטלפון אמיתי עם 1379 קריאות ציור", "רענון באמצע משחקון, הקשות מהירות וכניסה חוזרת (לא צולמו)", "כל המשחקונים עצמם: הרובוט לא הגיע לאף אחד"]
+  },
+  "sources_flags": [
+    { "claim_he": "'הלשכה הנעולה של השבוע' ו'שבעת המפתחות' עם סימני משמרת על טבעות מוצגים כמנהג; בקוד מסומנים [מח] בלי מקור", "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשמרת עם חבר לא מתחילה: כפתורי כרטיס הפתיחה יורשים pointer-events:none, והלחיצה עוברת לעולם (נמדד במחשב ובטלפון). גם כשזה יתוקן, הקישור מוחק את השמירה בכל טעינה, הרמת הטבלה לא אפשרית בעכבר, ושני משחקונים נפתרים בניחוש. אין שגיאות קונסול, והזום עובד."
+}

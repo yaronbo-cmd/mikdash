@@ -1,0 +1,120 @@
+{
+  "row": "yom:shift164yom164=chanukah",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בתחנת הפך)", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:205-215 (חיפוש לפי אבק, שעווה וחותם; מילוי שמן עם גלישה מעל 1.15)" },
+        { "test_he": "בקישור של השורה הילד בכלל מגיע לתוכן של חנוכה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (משמרת learn לא מקבלת את פריטי היום) + measure:profiles.phone.play.shift={role:learn1,seq:[siyur,kiyor,olah]} + still:phone/08-end-budget.jpg (כרטיס בלי שורת 📅 חנוכה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "guess: התחנה לא צולמה; ההודעה היחידה על היום היא 'היום: חנוכה. הפך' (still:pc/04-right-drag.jpg)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:208,216,229 (40/20/10 לפי טעויות בכל שלב)" },
+        { "test_he": "אי אפשר לעקוף את המיומנות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:258-259 (הפגם באבן מצויר גלוי, אין צורך במישוש); code:src/game/h162/m-chag.js:206-207 (ניחוש כד שגוי רק מוריד ל-10 נקודות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט ואין זמן מת", "result": "unknown", "evidence": "measure:profiles.pc.play.steps=0 (הרובוט לא הגיע לתחנה)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=6 (creak בפשפש)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].animationEnd.dWallMs=1895 (אנימציה; לא ברור אם נועל)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit + צליל) ; code:src/game/h162/act-chag.js:221 (ניצוצות + שורה + מצלמה בפך שנמצא)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (gold בלבד: X.quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "pass", "evidence": "code:src/game/h164/pack164.js:458 (perfectScreen בסוף המשמרת)" },
+        { "test_he": "צעדי ביניים (הרמת כד, עדשה, הדלקת נר) מקבלים תגובה בעולם ולא רק צליל ממשק", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:198-199 ('ui'/'pop' וטקסט צף בלבד)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:236-260 (כדים = מלבנים מעוגלים, נרות = עיגולים, אבנים = מלבנים, הפך = אימוג'י 🏺 על קנבס דו־ממדי)" },
+        { "test_he": "אבן, עץ, מתכת, שמן נבדלים", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:246-247 (שפודי הברזל = קווים אפורים; השמן = עיגול צהוב)" },
+        { "test_he": "אפס placeholder", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:247 (אימוג'י 🏺 ככלי שגוררים ממנו); still:pc/02-ready.jpg (פשפש = שני משטחים שטוחים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (סצנת לילה כהה מאוד; רק כבשים חיוורות ניכרות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:193-195 (build של PACH_ACT לא יוצר כוהן); still:pc/04-right-drag.jpg (אין כוהן עובד בפריים)" }
+      ] },
+    "8": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:176 (ברמה 2 יש כדים מטעים עם חותם כהן גדול: חייבים לבדוק את שלושת הסימנים)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:177-182 (רק יותר כדים 12 ויותר אבנים 4/8)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:230 (אותו רמז בכל רמה); code:src/game/h162/act-chag.js:258 (הפגם מצויר בכל רמה)" },
+        { "test_he": "רמות נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:206-207 (טעות לא חוסמת, רק מורידה ניקוד)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:198 ('ui' להרמה, 'pop' לעדשה)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (good/gold → צליל)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:200,222-223 (גלישת שמן ופתילה יבשה: רטט או 'ui' בלבד)" },
+        { "test_he": "צלילים שונים לרגעים שונים", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:197,224,227 (אותו 'fanfare' לפך שנמצא, למנורה ולנדבך)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור", "result": "pass", "evidence": "code:src/game/h164/plan164.js:165 (נדבך למזבח בכל משמרת בחנוכה, עד 8)" },
+        { "test_he": "התוצאה נשארת בעולם ונראית", "result": "fail", "evidence": "code:src/game/h162/world162.js:19-26 (n של המזבח נקרא ולא נבנה ממנו דבר; הנדבכים מצוירים רק בקנבס של התחנה act-chag.js:253)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: אין צילומי חזרה" },
+        { "test_he": "החזרה לא זהה לראשונה", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:203 (again: מדלגים על החיפוש ומתחילים במנורה)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "בקישור של חנוכה אין חנוכה: הילד מקבל משמרת לימוד רגילה בלי תחנת הפך", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/plan164.js:49" }, { "type": "code", "ref": "src/game/h161/plan161.js:115" }, { "type": "code", "ref": "src/game/index.js:408" }, { "type": "measure", "ref": "profiles.phone.play.shift={role:learn1,seq:[siyur,kiyor,olah]}" }, { "type": "still", "ref": "phone/08-end-budget.jpg" } ],
+      "child_impact_he": "הילד לוחץ 'חנוכה' ומשחק את משמרת השומר של יום חול. המילה חנוכה מופיעה רק בשורה אחת למטה. גם בלוח השנה האמיתי, שתי המשמרות הראשונות של ילד חדש בחנוכה לא כוללות את הפך.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "בכפיית יום, או ביום חג אמיתי, להוסיף את פריט היום גם למשמרת לימוד (או לדלג ישר למשמרת רגילה). הקישור צריך להגיע לתחנה של היום.",
+      "retest_he": "לפתוח #shift164#yom164=chanukah בשמירה נקייה ולבדוק שהכרטיס מציג 📅 חנוכה: 🏺 ושהמשמרת מגיעה ללשכת השמנים.", "needs_live": false },
+    { "title_he": "תחנת הפך כולה ציור דו־ממדי: כדים מלבנים, נרות עיגולים, הפך אימוג'י", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-chag.js:236-260" }, { "type": "code", "ref": "src/game/h162/act-chag.js:193-195" } ],
+      "child_impact_he": "ברגע הגדול של חנוכה הילד מקיש על מלבנים חומים מצוירים וגורר אימוג'י של כד, לא כד חרס בלשכה. זה נראה כמו טיוטה. (S1 ברגע שיהיה צילום של התחנה.)",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "לבנות כדי חרס תלת־ממדיים עם שעווה וחותם, מנורת שפודים בעולם, ואבני מזבח בנפח; לשמור את הקנבס רק לרמזים.",
+      "retest_he": "צילום התחנה ב-800×360: כל חפץ שנוגעים בו הוא מודל עם חומר.", "needs_live": false },
+    { "title_he": "יום חנוכה לא משאיר סימן בעולם: אין נרות, אין מזבח שגדל", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/world162.js:19-26" }, { "type": "still", "ref": "pc/04-right-drag.jpg" } ],
+      "child_impact_he": "הילד בונה נדבך חדש למזבח בכל משמרת, אבל לא רואה אותו בעולם. בזום החוצה הכול נראה כמו יום חול.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h162/world162.js:19",
+      "fix_he": "לבנות במזבח בעולם את הנדבכים לפי st.altar.n, ולהדליק את המנורה של שפודי הברזל בהיכל בימי חנוכה.",
+      "retest_he": "שתי משמרות חנוכה, טעינה מחדש, זום החוצה: רואים שני נדבכים חדשים.", "needs_live": false },
+    { "title_he": "המיומנות ניתנת לעקיפה: הפגם באבן מצויר, וניחוש כד עולה מעט", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-chag.js:258-259" }, { "type": "code", "ref": "src/game/h162/m-chag.js:206-207" } ],
+      "child_impact_he": "את מישוש האבן אין צורך לעשות, כי רואים את השקע. בחיפוש אפשר להקיש על כל הכדים ב'זה הפך' עד שמצליחים, והעונש רק ירידה ל-10 נקודות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 2 ומעלה להסתיר את הפגם ולהשאיר רק רטט וצליל; ניחוש שגוי מחזיר את הכד לאבק ומחייב בדיקה מחדש.",
+      "retest_he": "ברמה 2: אבן פגומה לא נראית שונה בצילום; ניחוש עיוור מקבל כוכב אחד.", "needs_live": false },
+    { "title_he": "הרמות נבדלות במספרים בלבד, והעזרה לא יורדת", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-chag.js:173-183" }, { "type": "code", "ref": "src/game/h162/act-chag.js:230" } ],
+      "child_impact_he": "רמה 3 היא עוד כדים ועוד אבנים. אין כלל חדש, והרמז והסימון זהים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 3: כלל חדש מהמקור (למשל שמן שצריך להספיק לשבעה נרות בדיוק, או כד שנראה שלם אך החותם הפוך), ולהוריד רמז וסימון.",
+      "retest_he": "טבלת רמות: כל רמה עם כלל חדש וצילום שונה.", "needs_live": false },
+    { "title_he": "סצנת הלילה כהה מאוד, והפשפש עשוי משטחים שטוחים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/04-right-drag.jpg" } ],
+      "child_impact_he": "בטלפון כמעט לא רואים כלום: קירות כחולים כהים, כבשים חיוורות ושני קווים. הפשפש הוא שני לוחות שטוחים, והלהבות מרחפות בלי מחזיק.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h164/pack164.js:41",
+      "fix_he": "להוסיף אור מילוי חם ליד השחקן ולפידים עם מחזיק; לבנות את הפשפש כדלת עם עובי, מסגרת ובריח.",
+      "retest_he": "צילום 800×360: הכוהן, הקיר והכבשים ניכרים.", "needs_live": true },
+    { "title_he": "אותו צליל לשלושה רגעים, ואין צליל לטעות שמן", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-chag.js:197" }, { "type": "code", "ref": "src/game/h162/act-chag.js:222-227" } ],
+      "child_impact_he": "מציאת הפך, הדלקת המנורה וסיום הנדבך נשמעים אותו דבר. גלישת שמן שקטה, ופתילה יבשה נשמעת כמו הרמת כד.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל משלו לכל אחד משלושת השיאים; צליל טפטוף לגלישה וצליל חריכה לפתילה יבשה.",
+      "retest_he": "יומן הצלילים בתחנה: שמות שונים לכל רגע.", "needs_live": false },
+    { "title_he": "הודעת היום 'היום: חנוכה. הפך' סתומה ואין רגע של יום חג", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/04-right-drag.jpg" }, { "type": "code", "ref": "src/game/h162/cal162.js:23" } ],
+      "child_impact_he": "ילד בן 8 לא יודע מה זה 'הפך' לבד. היום החגיגי עובר בשורה קטנה בתחתית המסך.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h162/cal162.js:23",
+      "fix_he": "שורה מלאה ('היום: חנוכה. מחפשים את פך השמן הטהור') עם תמונה של הכד.",
+      "retest_he": "צילום הפתיחה: השורה מובנת בלי הסבר.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "רעיון החיפוש בתחנת הפך הוא מכניקה אמיתית: שלושה סימנים בחומר (אבק, שעווה, חותם) וכדים מטעים ברמה 2.",
+    "worst": "הקישור של חנוכה לא מגיע לחנוכה: משמרת לימוד רגילה, בלי תחנת הפך.",
+    "prototype": "תחנת הפך כולה מצוירת בקנבס דו־ממדי (מלבנים, עיגולים, אימוג'י), והמזבח שגדל לא נבנה בעולם.",
+    "needs_live": [ "האם הכפתור 'יוצאים לעבודה' בכרטיס המשמרת מגיב בטלפון (בצילומים הכרטיס נשאר אחרי ההקשה)", "תחושת המילוי והגלישה של השמן", "רטט המישוש באבן במכשיר אנדרואיד", "בהירות סצנת הלילה במסך טלפון אמיתי", "האם ילד ירצה לחזור לנדבך הבא" ]
+  },
+  "sources_flags": [
+    { "claim_he": "סימני האבק והשעווה על הכדים מוצגים כעובדה ולא מסומנים 'המחשה'", "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן המחשה או טיוטה'; המקור (שבת כא ע\"ב) מזכיר רק 'מונח בחותמו של כהן גדול'", "verified": false },
+    { "claim_he": "'האור יוצא מן ההיכל ונופל על המזבח' מופיע בלי מקור", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "בקישור של חנוכה הילד משחק משמרת לימוד של יום חול: תחנת הפך לא נכנסת למשמרות לימוד, ולכן לא מגיעים אליה. התחנה עצמה בנויה על רעיון חיפוש טוב, אבל היא מצוירת כולה בדו־ממד, הרמות שונות במספרים בלבד, והמזבח שגדל לא נראה בעולם. לא מאושר."
+}

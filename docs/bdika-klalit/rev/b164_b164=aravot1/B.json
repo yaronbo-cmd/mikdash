@@ -1,0 +1,215 @@
+{
+  "row": "b164:b164=aravot1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה (כולל רמות 2 ו-3)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:392 + :408 — בשלב השער צריך שתי אצבעות בו-זמנית (שמאל הולך, ימין מטה); לעכבר יש מצביע אחד (h139/act3d.js:107), ולכן הענף תמיד נתקע במשקוף (h164/m-moadim.js:305)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה בתחנה); בתוך המשחקון הגלגלת עוברת דרך הבמאי (h109/director.js:385, קוד בלבד, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:347 (hudEl מדלג על .h109-ui) + h164/act-moadim.js:393 — הכפתור הימני הוא עוד 'אצבע' שמזיזה את הבסיס או אוחזת בענף; אין מבט סביב. תפריט הדפדפן חסום (act3d.js:158)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code: אין מאזין מקשים במשחקון (grep keydown ב-h164/act-moadim.js ריק); Esc רק ביציאה ממבט-העל" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg — הוראה 'ימין… שמאל… הרימו את השמאל' שנכתבה לשני אגודלים; במחשב אין לה פירוש עכבר" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:104 fit() על resize; כל מיקומי השכבה ב-A.W/A.H יחסיים (act-moadim.js:374-375)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:1179 — כשהמצלמה בחוץ act.update לא רץ ולכן קנבס המשחקון לא מצויר מחדש (קפוא), אבל מאזיני הקנבס (act3d.js:157) ממשיכים לקבל גרירות: גרירה במבט-העל משחררת את הענף (act-moadim.js:403) ונספרת כטעות" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:438-440 — הקיר, היסוד והענף מצוירים בקואורדינטות מסך קבועות (wall=A.W*0.42) ולא מוצמדים למזבח התלת-ממדי; בזום העולם זז והציור נשאר במקום" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg — הענף הוא קו ירוק ברוחב 5px (act-moadim.js:377); נקודת האחיזה מסומנת ביד ✋ בלבד" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:164 X.kohen(false); still:pc/07-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:387 cam קבוע לכל השלבים (ARV.cam), אין X.shot בזמן גרירה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:423-426 — אירוע rest (ענף עומד) לא מזיז מצלמה; אין shot מרוחק בסוף ההקפה" },
+        { "test_he": "מבט סביב ביד ימין / כפתור ימני בתוך המשחקון (כלל 61, 66)", "result": "fail", "evidence": "code:src/game/h109/director.js:347,455 — שכבת act3d (.h109-ui) חוסמת look; measure:profiles.phone.controls.lookAroundWorks=false" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:436-457 — אין התנגשויות תלת-ממדיות: הכול ציור דו-ממדי על הקנבס; הסטטיקה מחושבת בנוסחה (m-moadim.js:278)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:425 — הענף שנשאר בעולם הוא גליל r=0.12 בגובה 11 שמרכזו ב-y+5, כלומר בסיסו כחצי אמה מתחת לפני היסוד (שקוע); לא נראה בשום צילום" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h164/m-moadim.js:318-321 קפיץ ובולם לנדנוד הראש (K=18, C=4.5) — תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:278-285 — חלון הצלחה צר (s בין d−0.05 ל-d+0.3, ו-r בין 0.7 ל-1.4); אחיזה בלי תזוזה לא משחררת (act-moadim.js:404); בזמן settle אין claim" },
+        { "test_he": "מה שהילד העמיד נשאר כפי שהעמיד", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:425 — הגליל בעולם מוצב בפינה קבועה ובזווית קבועה ±0.25, בלי קשר לבסיס ולאחיזה שהילד בחר" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg — המזבח האמיתי, הכבש והקרנות סביב; still:pc/02-ready.jpg התחנה פתוחה במצב הליכה" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:425 הענף נוסף ל-A.G (A.cyl, h139/act3d.js:55), ו-end() מסיר את A.G ומשחרר אותו (act3d.js:183) — בסוף המשחקון הערבות נעלמות מהמזבח" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 — הקנבס והקבוצה מוסרים, quiet(false) מחזיר את האנשים (kit160.js:63); המשחקון לא בונה כלים תלת-ממדיים. אין צילום סיום (הרובוט לא הגיע לסוף: profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:122 — שמירת-ביניים רק בתוך משמרת (st.shift); בעמוד התחנה אין משמרת ולכן אין שמירה; measure:v2.errors='edge cases skipped'" },
+        { "test_he": "אין 'הבהוב' או מסך ריק במעבר", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true — המעבר לסוף לא צולם" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:grep 'mid(…null)' ריק בכל src — תמונת-הביניים לא נמחקת אחרי סיום; האם כניסה חוזרת באותה משמרת משחזרת שלב מאוחר עם הנקודות — לא נבדק (guess)" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] , pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:404 (רק אחרי תזוזה), claim מחזיר null ב-settle (:390-396); m-moadim.js:310 release רק בשלב stand" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "שיבוש קלט (זום החוצה באמצע גרירה) לא משנה את המשחק", "result": "fail", "evidence": "code:src/game/h109/director.js:355 ovEnter מבטל רק את ptr של הבמאי, לא את A.F של act3d; up() של אצבע 'grip' משחרר את הענף (act-moadim.js:404) גם כשהמשחקון 'ממתין'; pointercancel ממופה ל-up (act3d.js:157)" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "unknown", "evidence": "guess — תמונת-ביניים שלא נמחקת (plan164.js:122, אין mid(k,null)) עלולה להחזיר שלב הקפה עם 40 נקודות שכבר נספרו" },
+        { "test_he": "המשחקון ניתן לסיום בכל אמצעי קלט נתמך", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:392,408 + m-moadim.js:305 — במחשב בעכבר רמות 2 ו-3 לא ניתנות לסיום (מצב תקוע)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לעבור את שער העזרה ברמות 2 ו-3",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:392 (gate: חצי שמאל=walk, חצי ימין=tilt)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:408 (בלי אצבע tilt ההטיה היא 0)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:305 (p בין 0.55 ל-0.7 והטיה<0.6 → נתקע וחוזר אחורה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107 (מצביע אחד לעכבר; כפתור שני לא יוצר pointerdown)" },
+        { "type": "code", "ref": "tools/p164-steps.js:54 (הרובוט קורא למודל ישירות, הקלט לא נבדק)" }
+      ],
+      "child_impact_he": "ילד במחשב גורר שמאלה למעלה, הענף נתקע במשקוף, נזרק אחורה, וחוזר חלילה. אין דרך להוריד את הראש ובו-זמנית ללכת. הוא תקוע ולא יכול לסיים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "לכל מחוות שתי-ידיים לתת חלופה לעכבר: כפתור ימני מוחזק או גלגלת = הטיית הראש, או מקש (רווח/חץ למטה). לבדוק את כל משחקוני גל 8 שדורשים שני אגודלים יחד (שתי הלחם C, התקיעות).",
+      "retest_he": "#b164=aravot2 ו-#b164=aravot3 בעכבר בלבד, בלי מגע: לעבור את השער ולסיים את המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט-העל לא באמת עוצר את המשחקון: הציור קופא וגרירה משחררת את הענף",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא רץ כשהמצלמה בחוץ → הקנבס לא מתנקה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-157 (קנבס מסך מלא z-index 55, pointer-events auto, מאזינים פעילים תמיד)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:393,403-404 (בשלב stand כל נגיעה נתפסת; הרמה = שחרור הענף + צליל)" },
+        { "type": "code", "ref": "src/game/h109/director.js:385-392 (במבט-העל הגלגלת לא נתפסת, אבל מגיעה לקנבס המשחקון ולא ל-OrbitControls)" }
+      ],
+      "child_impact_he": "ילד גולל החוצה כדי לראות את העולם. על המסך נשאר ציור קפוא של קיר וענף מעל ההר. הוא גורר כדי לסובב את העולם, העולם לא זז, ובמקום זה הענף משתחרר, נשמע 'קראק' והוא הפסיד את המושלם בלי להבין למה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "ב-act3d להאזין ל-h109overview ולמצב lookAway: להסתיר את הקנבס (display:none או pointer-events:none) ולבטל אצבעות פתוחות בלי לקרוא ל-up.",
+      "retest_he": "באמצע שלב העמדת הענף: גלגלת החוצה עד מבט-על, גרירה בעכבר ושחרור, 'חזרה לעבודה'. העולם מסתובב, אין צליל שחרור, standErr לא עלה, והציור לא נראה מעל המבט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הענף והמזבח שהילד עובד עליהם הם ציור דו-ממדי שטוח מעל העולם",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (מלבן בז' חצי-שקוף ליד המזבח הלבן, הענף = קו ירוק)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:376-381 (willowPic: A.seg + A.disc)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:450-451 (צד המזבח והיסוד = A.rr בקואורדינטות מסך)" }
+      ],
+      "child_impact_he": "על המסך שני מזבחות: מזבח תלת-ממדי ומלבן בז' שטוח. הענף הוא קו ירוק עם עיגולים. ילד בן 12 מזהה מיד שזה שרטוט ולא משחק.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:176",
+      "fix_he": "לבנות ענף ערבה תלת-ממדי (מקל מתכופף ועלים) שמונח על היסוד ועל שפת המזבח האמיתי, ולהחליף את המלבן בהטלה של נקודות המזבח (A.scr).",
+      "retest_he": "צילום pc ו-phone בשלב stand: אין מלבן בז' על המסך, הענף תלת-ממדי ונשען על המזבח עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הערבות שהילד העמיד נעלמות בסוף המשחקון, ואינן במקום שבו העמיד",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:423-426 (הגליל נוסף ל-A.G דרך A.cyl, בפינה ובזווית קבועות)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:55,183 (A.cyl נכנס ל-A.G; end() מסיר ומשחרר את A.G)" }
+      ],
+      "child_impact_he": "הילד מעמיד ערבה, ההערה בקוד אומרת 'מה שהילד העמיד נשאר', אבל כשהמשחקון נגמר המזבח שוב ריק. גם בזמן המשחק הגליל לא נראה מזווית המצלמה, ואינו בזווית שהילד בחר.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": "src/game/h139/act3d.js:183",
+      "fix_he": "להוסיף את הערבות ל-props של העולם (world162 sync) לפי m.out().stood, במיקום ובזווית שהילד העמיד, ולשמור אותן עד סוף היום.",
+      "retest_he": "לסיים #b164=aravot1, לצאת להליכה, לגלול למבט-על ולרענן: הערבות עומדות בצדי המזבח וראשיהן כפופים עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון הכפתור הימני הוא עוד יד, לא מבט סביב; אין מקלדת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:347,455 (hudEl דוחה את קנבס act3d לפני lookCandidate)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:390-396 (claim לא בודק f.button)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על הכפתור הימני כדי להסתכל סביב, ובמקום זה מזיז את בסיס הענף. ההוראה 'ימין… שמאל…' נשמעת כמו כפתורי עכבר ומבלבלת עוד יותר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:347",
+      "fix_he": "ב-act3d להעביר כפתור 2 של עכבר ל-lookStart של הבמאי; במחשב להחליף 'ימין/שמאל' בהוראה לעכבר; להוסיף מקשים לפעולות הבסיס.",
+      "retest_he": "באמצע משחקון: גרירה בכפתור ימני מסובבת את המבט והמודל לא משתנה; ההוראה במחשב מדברת על עכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא עושה כלום בתחנה (מצב הליכה)",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, probes.wheel-out.change.distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)" }
+      ],
+      "child_impact_he": "הילד מגיע לתחנה ומגלגל כדי לראות את המזבח וההר: שום דבר לא זז.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:509",
+      "fix_he": "בהליכה במחשב לחבר את הגלגלת לזום של מצלמת twin (כמו הצביטה ב-twin.js:410).",
+      "retest_he": "#b164=aravot1 במחשב, לפני כניסה למשחקון: גלגלת אחורה מרחיקה, קדימה מקרבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תמונת-הביניים של המשחקון לא נמחקת אחרי סיום",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:44 (midSave רק ב-cut/yesod/rest; אחרי done snapshot=null ולא נשמר כלום)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:122 (מחיקה רק ב-mid(k,null), ואין קריאה כזו בשום מקום)" },
+        { "type": "guess", "ref": "כניסה חוזרת לאותו סוג משחקון באותה משמרת תשחזר שלב הקפה עם הנקודות שכבר נספרו" }
+      ],
+      "child_impact_he": "אם הילד חוזר לערבות באותה משמרת, ייתכן שיתחיל ישר בהקפה ויקבל 'מושלם' בלי להעמיד ענף.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:44",
+      "fix_he": "ב-done לקרוא ל-X.M.mid(k, null).",
+      "retest_he": "במשמרת: לסיים ערבות, להיכנס שוב: מתחילים מההתחלה ו-pts=0.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה בזמן המשחקון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=895, triangles=2091024" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=520, triangles=1117034, pixelRatio=2" }
+      ],
+      "child_impact_he": "בטלפון זול המשחקון עלול לגמגם. אינדיקציה בלבד.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה: להוריד את העולם הרחוק בזמן משחקון ולא להעלות pixelRatio ל-2.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בשלב stand.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הסטטיקה של הענף אמיתי: אורך, נקודת אחיזה ומרחק הבסיס קובעים אם הענף גולש, צונח, עומד זקוף או גוחן כראוי, בלי מזל (m-moadim.js:278).",
+    "worst": "במחשב רמות 2 ו-3 לא ניתנות לסיום, כי השער דורש שתי אצבעות בו-זמנית; ומבט-העל משאיר ציור קפוא שגרירה בו משחררת את הענף.",
+    "prototype": "כל העבודה היא שרטוט דו-ממדי (מלבן בז' וקו ירוק) מעל מזבח תלת-ממדי שאינו קשור אליו; ההקפה היא טבעת אימוג'י 🌿; הענף שנשאר בעולם הוא גליל חשוף שנמחק בסוף.",
+    "needs_live": ["תחושת המשקל והנדנוד של הענף אחרי השחרור", "האם הגלגלת בתוך המשחקון באמת מרחיקה ומחזירה", "התנהגות מבט-העל עם עכבר: סיבוב, זום, יציאה", "FPS בטלפון אמיתי בזמן המשחקון", "רענון באמצע ובתוך משמרת", "האם ילד בן 12 מבין 'ימין/שמאל' במחשב"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה (העמדת ערבה לפי סטטיקה אמיתית) טובה, אבל במחשב רמות 2–3 תקועות בשער כי צריך שתי ידיים בו-זמנית. מבט-העל לא עוצר את הקלט. העבודה כולה היא שרטוט שטוח מעל המזבח, ומה שהילד העמיד נמחק בסוף. לא מאושר."
+}

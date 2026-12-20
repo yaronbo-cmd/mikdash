@@ -1,0 +1,161 @@
+{
+  "row": "b161:b164=tzon1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:122 (מרחק הגרירה ימינה = מהירות 0..1, שמאל למעלה/למטה = צד הכלב)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/08-play-mid.jpg (פס חום, עדר אימוג'י בקצה ימין, 'שער הצאן' בקצה שמאל; הכיוון אפשר להבין, את הסף 'לאט' אין מד שמראה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:125 (ברמה 1 הכישור היחיד: לא לעבור 75% מהגרירה יותר מ-0.6 שנייה; מתחת לזה הכול 40). code:src/game/h161/m-lishkot5.js:133-134 (ציון אחד בסוף)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא סיים, אין ראיה למסך הסיום)" },
+        { "test_he": "אין זמן מת / אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:128 (at += push*dt*0.06: במהירות הבטוחה 0.75 צריך כ-22 שניות של החזקת אצבע אחת בלי החלטה)" },
+        { "test_he": "לא הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:123 (רמה 3: 'חכו' 3 שניות לשיירה)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא נגע במשחקון)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:123 (ב-at>=0.72 בזמן השיירה העדר קפוא, וכל דחיפה נענשת)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:122-124 (בזמן ההובלה הנכונה אין צליל, אין רטט, אין ניקוד; רק האימוג'י זז. הצלחה רק בשער: fanfare+pop)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (gold → X.quick 'מדויק!'); code:src/game/h157/kit157.js:79" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 (finishAct רק באירוע done)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 1, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:128-134 (הדרך = קו עבה ב-2D, הכבשים 🐑, הרועה 🧑‍🌾, הכלב 🐕, הגשר = מלבן עם המילה 'גשר'); still:pc/08-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:116 (אין חומרים במשחקון)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:116-136 (אין build: שום מש תלת־ממדי); code:src/game/h161/world161.js:22 (העדר שנשאר בעולם = כדורי SphereGeometry(0.4,6,4))" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (אימוג'י 16px על פס שקוף מעל חצר המקדש; מזוהה כאימוג'י, לא כעדר בעולם)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:134 (רועה וכלב הם אימוג'י; אין kohenMesh/lambMesh, למרות שהם קיימים ב-kit157)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:117,126-127 (רמה 2: שדה = כלב למעלה, גשר = עדר צפוף); :123 (רמה 3: שיירה)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:125 (אותו רמז טקסט בכל רמה, רק לפי האזור)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:127 (הגשר נוטרל אחרי 3 תקיעות; אין הפסד)" },
+        { "test_he": "הכלל של רמה 3 הוא מיומנות ולא המתנה", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:122-123 (השיירה = לעצור 3 שניות)" }
+      ] },
+    "11": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:122-123 (אין A.snd בדחיפה או בכלב)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:124 (gate → fanfare); code:src/game/h139/act3d.js:80" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick בציון זהב); code:src/game/h157/kit157.js:79" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:124 (bolt = thud; grain ו-jam בלי צליל, jam רק רטט)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:124 (fanfare בשער)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:123 + :132 (בזמן השיירה, דחיפה > 0.15 קוראת lose בכל פריים → thud + רטט 40ms + הודעה בכל פריים)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (השתקה כללית בהגדרות, לא נבדק במשחקון)" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h161/plan161.js:212 (נספר רק מספר הטלאים); code:src/game/h161/world161.js:22 (עד 12 כדורים לבנים ליד השער); אין שיא אישי" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:132 (שום טלה לא אובד: M.left תמיד N, התוצאה בעולם זהה לשחקן טוב ולשחקן גרוע)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון הוא אימוג'י על פס צבוע מעל המקדש, בלי שום חפץ תלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:126-135" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:116-121 (אין build)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מפה של המקדש מגובה רב, ועליה פס חום ושישה סמלי 🐑 קטנים. זה נראה כמו אפליקציית ציור, לא כמו עדר בעולם. הדרך עוברת מעל חצר המקדש ולא מהשדה לשער.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס 2D, משותף לגלים 4–8)",
+      "fix_he": "לבנות את העדר בעולם: lambMesh מ-kit157 לכל טלה, רועה וכלב מהדמויות, דרך אמיתית מהשדה לשער הצאן במצלמה קרובה. הקנבס רק לרמז.",
+      "retest_he": "צילום אמצע ברמה 1 בטלפון: טלאים תלת־ממדיים בגודל שמזהים, בלי אימוג'י בשטח המשחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא החזקת אצבע אחת כ-22–33 שניות מתחת לסף נסתר",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:124-128" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:122" }
+      ],
+      "child_impact_he": "מחזיקים את האצבע גרורה קצת שמאלה ומחכים. אין החלטה, אין מכשול, והכלב לא משנה כלום ברמה 1. הסף 'מהר מדי' (75% מ-160px) לא נראה על המסך. ילד ישעמם או ילחץ חזק ויתפזר בלי להבין למה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לעדר התנהגות אמיתית (טלאים שסוטים ומתפזרים לפי מיקום הרועה והכלב, כמו ב-Flock!), מכשולים כבר ברמה 1, ומד מהירות שנראה על העדר עצמו (הטלאים מתחילים לרוץ לפני שהם בורחים).",
+      "retest_he": "בקוד: ברמה 1 יש לפחות שתי החלטות שונות בדרך; ההחזקה הרציפה הארוכה ביותר בלי החלטה קצרה מ-5 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזמן השיירה כל דחיפה נענשת בכל פריים: רעש, רטט והודעות נערמות",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:123" },
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:132" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:124 (bolt: thud + buzz 40 + pop)" }
+      ],
+      "child_impact_he": "ברמה 3 ההודעה 'חכו' מופיעה ב-0.70, והעדר נעצר ב-0.72, כחצי שנייה אחר כך. ילד שעוד מחזיק את האצבע מקבל עשרות 'מהר מדי: העדר התפזר' ו-thud ברצף, והטעות נספרת עשרות פעמים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לספור טעות שיירה פעם אחת בלבד (דגל), לעצור את העדר לפני הצומת ולתת לשיירה להיראות מוקדם.",
+      "retest_he": "בדיקת מודל: דחיפה רציפה 3 שניות בזמן השיירה יוצרת אירוע bolt אחד בדיוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הובלה נכונה שקטה לגמרי: אין צליל, אין ניקוד, אין סימן שעושים טוב",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:122-124" },
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:133-137 (ניקוד רק בשער)" }
+      ],
+      "child_impact_he": "20–30 שניות של עבודה בלי שום תגובה חיובית. שלושת הערוצים מגיעים רק בשער, ורק הטעויות מקבלות תגובה במהלך הדרך.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:46-55 (אירועים → צלילים רק כשהמודל פולט)",
+      "fix_he": "פעיות וצעדים של העדר לפי המהירות, ניקוד קטן על כל קטע דרך שעובר צפוף, ו'מושלם!' על גשר או שדה שעוברים בלי טעות.",
+      "retest_he": "בקוד: כל קטע דרך שעבר בלי טעות פולט אירוע עם צליל ופופ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה בעולם לא תלויה באיכות: אף טלה לא אובד, ומה שנשאר הוא כדורים לבנים",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:132" },
+        { "type": "code", "ref": "src/game/h161/world161.js:22" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:212" }
+      ],
+      "child_impact_he": "שחקן גרוע ושחקן מצוין מקבלים בעולם אותו עדר. אין שיא אישי ואין סיבה לשפר.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "טלאים שהגיעו צפופים ובלי מום נכנסים לדיר ליד השער כדמויות טלה אמיתיות; שיא זמן או 'בלי טלה שברח' כיעד.",
+      "retest_he": "שני משחקים באיכות שונה מראים עדר שונה בעולם אחרי טעינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 מוסיפה המתנה ולא מיומנות; העזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:122-123" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:125" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)" }
+      ],
+      "child_impact_he": "הכלל החדש של רמה 3 הוא לעצור ולחכות 3 שניות. רמה 2 מוסיפה שדה וגשר, אבל הגשר נעלם אחרי 3 תקיעות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לשיירה תזמון: לעבור ברווח שבין חמורים, או לפצל את העדר. להוריד רמזים ברמות 2–3.",
+      "retest_he": "צילומי רמה 2 ו-3 ובדיקה בקוד שהכלל של רמה 3 דורש החלטה בזמן.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שתי ידיים שונות (ימין דוחפת, שמאל מכוונת את הכלב) ושל גשר שדורש עדר צפוף הוא בסיס טוב למשחק רעייה.",
+    "worst": "אין עולם ואין עדר: אימוג'י על פס צבוע מעל המקדש, והליבה ברמה 1 היא להחזיק אצבע ולחכות.",
+    "prototype": "כל המשחקון: ציור 2D של קווים, מלבנים ואימוג'י, והעדר שנשאר בעולם הוא כדורים בלי חומר.",
+    "needs_live": ["האם ילד מבין את הסף 'לאט' בלי מד", "תחושת הגרירה הארוכה באגודל בטלפון", "עוצמת ה-thud והרטט", "האם ילד ירצה לשחק שוב", "איך האימוג'י נראים באנדרואיד מול Windows"]
+  },
+  "sources_flags": [
+    { "claim_he": "שער הצאן מוסבר מנחמיה ג, א, בהקשר של בית שני בימי הורדוס", "rule_or_source": "כלל 40: 'לא לערבב פסוקים משיבת ציון בבניין הורדוס'; src/game/world/grid.js:2395", "verified": false },
+    { "claim_he": "כלב רועים בתוך ירושלים ליד המקדש", "rule_or_source": "משנה בבא קמא ז, ז: 'לא יגדל אדם את הכלב אלא אם כן היה קשור בשלשלת'", "verified": false },
+    { "claim_he": "כל המכניקה (רועה, כלב, שיירה) מסומנת בקוד [מח] אבל לא מסומנת 'המחשה' לשחקן", "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן המחשה או טיוטה'", "verified": false },
+    { "claim_he": "שורת הסיום 'בלי מום' אף שהמום הוסר מהמכניקה", "rule_or_source": "כלל 55: 'שום תווית לא טוענת דבר שהמשחק לא מדד'; src/game/h164/pack164.js:360 מול src/game/h161/m-lishkot5.js:132", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון כולו ציור 2D של אימוג'י על פס מעל המקדש, בלי חפץ תלת־ממדי ובלי דמויות. ברמה 1 הליבה היא להחזיק אצבע 20–30 שניות מתחת לסף שלא רואים, וההובלה הנכונה שקטה. ברמה 3 יש באג שמעניש בכל פריים בזמן השיירה. לא מאושר."
+}

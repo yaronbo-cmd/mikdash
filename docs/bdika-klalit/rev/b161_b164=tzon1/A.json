@@ -1,0 +1,232 @@
+{
+  "row": "b161:b164=tzon1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בעדר, לא בחצי מסך)", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:123 (כל נגיעה בחצי ימין = דחיפה, בחצי שמאל = כלב; העדר עצמו לא נלחץ)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12 (שבבי ה-HUD בגובה 34px נשארים על המסך בזמן המשחקון, still:phone/05-play-early.jpg); אזורי המשחקון עצמם חצי מסך = עובר" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:122 (הדחיפה = מרחק האצבע מנקודת המגע חלקי 160, ג'ויסטיק נסתר; העדר לא זז לכיוון האצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153 (כל אצבע נתפסת עם stopPropagation); shared.md סעיף 2: צביטה חסומה על שכבת act3d; אצבע שנייה בצביטה הופכת לדחיפה או לכלב" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:122 (בלי אצבע push=0 והעדר עוצר)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:123 (שמאל = אגודל שמאל, ימין = אגודל ימין)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:129-130 + measure:profiles.phone.hud.smallTargets (בטלפון השדה ב-y 90–160 מתחת לפס הרמז 96–134, והשיירה המתקרבת ב-y 50 מתחת לשבב 280 ולפס 'עד כאן בנוי' 58–96)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('ימין גורר שמאלה: דוחפים. לאט = כולם יחד' = 7 מילים וסימנים)" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט); shared.md סעיף 5: בגלים 4–8 אין יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:122 + src/game/h161/m-lishkot5.js:121 (ההוראה אומרת 'לאט' אבל המהירות נקבעת לפי כמה רחוק האצבע נגררה, לא כמה מהר היא זזה; אין מד שמראה את הסף)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:125 (הרמז מתחלף לפי אזור = טוב), אבל בטלפון השדה והשיירה מוסתרים מתחת ל-HUD (act-lishkot5.js:129-130)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:125 ('שמאל למעלה — הכלב לצד הזה': איזה צד? 'השיירה שלכם': איזו שיירה?)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:124,133 (ריצה מהירה = רק הכבשים מתפזרות על הפס וטקסט ל-1.4 שניות; הכלב לא מחזיר טלה באמת; 'אוכלים מן השדה' הוא טקסט בלבד, אף טלה לא נכנס לשדה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:132 (אחרי בריחה העדר ממשיך, אין נעילה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:5 by() מינימום 10; אין טיימר (המתנה של 3 שניות לשיירה היא חוק, לא טיימר)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js (bridgeHit<3, שחרור עוצר, at מגיע ל-1)" },
+        { "test_he": "הודעת הכישלון מסבירה את מה שקרה", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:123 + act-lishkot5.js:124 (דחיפה בזמן שהשיירה עוברת קוראת ל-lose בכל פריים: מבול של 'מהר מדי: העדר התפזר' עם חבטה ורטט, במקום 'חכו לשיירה')" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הרמז והתווית נקראים נכון; העדר נע מימין לשמאל, אל השער שבשמאל)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות HUD 10.5px, 'עד כאן בנוי המשחק' 11px; נשארות בזמן המשחקון)" },
+        { "test_he": "מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:131 ('שער הצאן' 14px), :129 ('גשר' 12px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (רמז לבן על פס כהה; כבשים לבנות על פס חום)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:129 (שדה עם 🌾, גשר עם מילה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:126-134 (אין הבהוב; הטקסטים דוהים)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אימוג'י כבשים, כלב וחקלאי על פס שקוף מעל צילום אווירי: נראה כמו אפליקציה לגיל הרך; הערכה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:360 ('בלי מום' בלי הסבר), act-lishkot5.js:124 ('השיירה שלכם'), :131 (שער הצאן הוא תווית בקצה המסך ולא שער אמיתי בעולם)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:116-135 (אין קישורים; הכלב מחזיר את הטלה, אף טלה לא אובד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכבשים, הכלב והרועה הם אימוג'י שטוחים על פס מצויר, לא דמויות בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:133-134 (A.text('🐑'), '🐕', '🧑‍🌾' על קנבס דו־ממדי)" },
+        { "type": "code", "ref": "src/game/h161/world161.js:22 (התוצאה בעולם: כדורים SphereGeometry(0.4,6,4))" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:43 (lambMesh קיים ולא בשימוש כאן)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מדבקות של כבשים בגודל 16 פיקסל על פס חום מעל צילום של הר הבית. זה לא מרגיש כמו להוביל עדר אמיתי.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להעביר את העדר לעולם: טלאים מ-lambMesh, כלב ורועה מהסט החדש, דרך אמיתית מהשדה לשער הצאן במקום פס על הקנבס.",
+      "retest_he": "צילום טלפון באמצע המשחקון: הטלאים תלת־ממדיים על הדרך בעולם, בלי אימוג'י.", "needs_live": false
+    },
+    {
+      "title_he": "ההוראה 'לאט' סותרת את המכניקה: המהירות לפי מרחק הגרירה, ואין מד",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:122 (push = (x0 - x)/160)" },
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:121,126 (מעל 0.75 במשך 0.6 שניות = בריחה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד מזיז את האצבע לאט מאוד אבל רחוק, ומקבל 'מהר מדי'. הוא לא מבין מה עשה לא נכון, כי שום דבר על המסך לא מראה כמה חזק הוא דוחף.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להראות את הדחיפה: הרועה הולך אחרי האצבע, או פס כוח קטן עם אזור ירוק ואדום. או לשנות את המכניקה למהירות אצבע אמיתית, כמו שכתוב.",
+      "retest_he": "גרירה איטית לאורך 150px: האם יש בריחה? מד או רועה מראים את הסף לפני הבריחה.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר להחזיק את הכלב ולדחוף יחד: ברמות 2–3 השדה תמיד נכשל",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:122-123 (כלב = אצבע בחצי שמאל, דחיפה = אצבע בחצי ימין, באותו זמן)" },
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:126 (בשדה בלי dog=1 נצברים fieldSlip)" }
+      ],
+      "child_impact_he": "בעכבר יש מצביע אחד. ילד במחשב לא יכול לעבור את השדה בלי 'הטלאים אוכלים מן השדה', ולא יקבל 'מושלם' ברמה 2 או 3, מה שלא יעשה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "במחשב: הכלב במקשים (חיצים או W/S) או בכפתור ימני, בזמן שהשמאלי דוחף.",
+      "retest_he": "רמה 2 בעכבר ובמקלדת: מעבר בשדה בלי אירוע grain, ניקוד מלא.", "needs_live": false
+    },
+    {
+      "title_he": "אין זום בתוך המשחקון, וצביטה הופכת לדחיפה",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-160 (הקנבס תופס כל אצבע, stopPropagation)" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md סעיף 2 (director.js:413 מדלג על .h109-ui)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes: הצביטה נבדקה רק בשלב ההליכה (st.act=null)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את הדרך מקבל דחיפה של העדר ואולי בריחה. אין דרך לראות את העולם בזמן העבודה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "בשכבת act3d: שתי אצבעות = צביטה של המצלמה, לא שני תפקידים; לבטל את הדחיפה כשאצבע שנייה נוגעת באותו חצי.",
+      "retest_he": "צביטה החוצה בזמן המשחקון: המצלמה מתרחקת, העדר לא זז, וחזרה לעבודה בלי אובדן.", "needs_live": false
+    },
+    {
+      "title_he": "ג'ויסטיק נסתר בחצי מסך במקום לגעת בעדר",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:123" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (אין שום סימן איפה לגעת)" }
+      ],
+      "child_impact_he": "הילד ינסה לגעת בכבשים או ברועה. בפועל צריך לשים אצבע בכל מקום בחצי הימני ולגרור, בלי שום סימן על המסך.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:43",
+      "fix_he": "הרועה נגרר באצבע מאחורי העדר והכבשים בורחות ממנו; הכלב נגרר לצד. או לפחות עיגולי אגודל מסומנים.",
+      "retest_he": "ילד תמים בלי הסבר: מתחיל לדחוף נכון בתוך 3 ניסיונות.", "needs_live": true
+    },
+    {
+      "title_he": "בטלפון השדה והשיירה מוסתרים מתחת לפס הרמז ול-HUD",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:129 (שדה ב-y 90–160 כש-H=360)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:130 (שיירה מתקרבת ב-y 50, x 244)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס הרמז ב-y 96–134 מצויר מעל)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: שבב '280' [227,14,71,34], פס 'עד כאן בנוי' [231,58,338,38]" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 בטלפון הילד לא רואה את שדה התבואה ואת השיירה שמגיעה, ולכן לא מבין למה הוא נענש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "למקם את השדה והשיירה לפי גובה המסך מתחת ל-HUD, או להזיז את הרמז (A.hintY) ולהסתיר את שבבי ה-HUD בזמן משחקון.",
+      "retest_he": "צילומי רמה 2 ו-3 ב-800×360 וב-640×360: השדה והשיירה גלויים במלואם.", "needs_live": false
+    },
+    {
+      "title_he": "דחיפה בזמן שהשיירה עוברת: מבול של 'מהר מדי' בכל פריים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:123 (lose('caravan') בכל פריים כל עוד push>0.15)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:124 (bolt מתעלם מ-why: חבטה, רטט 40ms והודעת 'מהר מדי')" }
+      ],
+      "child_impact_he": "הילד מחזיק אצבע ברגע שהשיירה מופיעה ומקבל עשרות חבטות ורטטים והודעה שגויה על מהירות. הניקוד יורד ל-10 בשני סעיפים יחד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "קנס אחד לכל מעבר שיירה, הודעה משלו ('חכו: השיירה עוברת'), והעדר פשוט עוצר מול הצומת.",
+      "retest_he": "רמה 3: מחזיקים דחיפה לאורך כל המעבר: אירוע אחד, הודעה נכונה, bolts גדל ב-1 לכל היותר.", "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון לא נראה בעולם: רק פיזור קטן וטקסט",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:124,133 (בריחה = spread=1 וטקסט ל-1.4 שניות; אין טלה שבורח ואין כלב שרץ)" },
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:126 (שדה: רק אירוע, אף טלה לא נכנס לשדה)" }
+      ],
+      "child_impact_he": "הילד לא רואה טלה בורח או אוכל. הוא רואה מילים שעולות ונעלמות, ולא יודע מה לשנות באצבע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "טלה אחד באמת רץ החוצה והכלב רץ ומחזיר אותו; בשדה טלה נכנס לתבואה עד שהכלב חוסם.",
+      "retest_he": "רצף פריימים סביב בריחה: רואים טלה יוצא וחוזר.", "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז, והרמז ארוך ועמום",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:125" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md סעיף 5 (בגלים 4–8 אין יד)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 קורא 'ימין גורר שמאלה' ולא יודע אם 'ימין' זו יד, צד מסך או כיוון. אין הדגמה שמראה איפה לשים אגודל.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד מונפשת שגוררת מהעדר שמאלה בחצי הימני ונעלמת אחרי הדחיפה הנכונה הראשונה; רמז של עד 5 מילים: 'גררו שמאלה, בעדינות'.",
+      "retest_he": "צילום פתיחה: יד גלויה; אחרי דחיפה נכונה היד נעלמת.", "needs_live": false
+    },
+    {
+      "title_he": "החזקה ארוכה בלי תחושת התקדמות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:129 (at += push*dt*0.06: כ-22–33 שניות של גרירה רצופה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg מול phone/07-end-budget.jpg (העדר במקום; הרובוט לא שיחק, events=[])" }
+      ],
+      "child_impact_he": "בטלפון העדר זז כ-18 פיקסל בשנייה. הילד מחזיק אגודל מתוח חצי דקה ולא בטוח שמשהו קורה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "דרך קצרה יותר או תחנות ביניים, אבק וקול צעדים שמראים תנועה, משיכה של המצלמה אחרי העדר.",
+      "retest_he": "בדיקה חיה בטלפון: נוחות אגודל וזמן עד השער.", "needs_live": true
+    },
+    {
+      "title_he": "טקסטים קטנים בטלפון: HUD ב-10.5px, 'שער הצאן' ב-14px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (צוותים/מלכים/היום 10.5px, 'עד כאן בנוי המשחק' 11px)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:131 (14px), :129 ('גשר' 12px)" }
+      ],
+      "child_impact_he": "היעד עצמו, שער הצאן, כתוב קטן מהרמז. תוויות ה-HUD קשות לקריאה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "תווית היעד 16px ומעלה; תוויות HUD 12px ומעלה או הסתרה בזמן משחקון.",
+      "retest_he": "מדידת DOM וקנבס ב-800×360: אין טקסט מתחת ל-12, וטקסט היעד 16 ומעלה.", "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'השיירה שלכם', 'מום', ושער שאינו בעולם",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:124 ('השיירה שלכם חוצה את הצומת')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:360 ('הטלאים בשער הצאן, בלי מום: מחר — לתמיד')" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (שער הצאן הוא תווית בקצה, לא שער)" }
+      ],
+      "child_impact_he": "בן 8 לא יודע מה זה 'מום' ולא מבין של מי השיירה. השער שאליו הוא מוביל הוא רק מילה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להראות את השער האמיתי בעולם; 'העגלה עם העצים שלכם' עם תמונה; להחליף 'בלי מום' ב'שלמים, בלי פגע' או להמחיש.",
+      "retest_he": "קריאה של כל הטקסטים מול רשימת מונחים לבן 8.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "חלוקה פשוטה לשני אגודלים (ימין דוחף, שמאל כלב), בלי טיימר ובלי טלה שאובד; שחרור עוצר את העדר; הרמז מתחלף לפי האזור בדרך.",
+    "worst": "הילד לא יודע איפה לגעת ומה זה 'לאט': המהירות נקבעת במרחק הגרירה ואין מד, אז מקבלים 'מהר מדי' בלי להבין. בטלפון ברמות 2–3 השדה והשיירה מוסתרים מתחת ל-HUD, ובשיירה יש מבול הודעות שגויות.",
+    "prototype": "כל המשחקון הוא אימוג'י (🐑🐕🧑‍🌾🫏) על פס שקוף מעל מבט־על של הר הבית; גשר ושדה הם מלבנים; בעולם נשארים כדורים לבנים.",
+    "needs_live": ["נוחות אגודל בהחזקה של 20–30 שניות בטלפון", "האם ילד מגלה לבד שצריך לגעת בחצי הימני", "תחושת המשקל של העדר", "עוצמת החבטה והרטט בבריחה", "רמות 2 ו-3 לא צולמו (skipped: row time budget)", "מסך הסיום וה'מושלם!' לא צולמו (play.ended=false, אין קלט)"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שער הצאן מבוסס על נחמיה ג, א (בניין חומות ירושלים בשיבת ציון) ומוצב במשחק של ימי הבית בתקופת הורדוס; כל השאר בקוד מסומן [מח] אבל במשחק לא כתוב 'המחשה'.",
+      "rule_or_source": "klalim-he.md כלל 40: 'לא לערבב פסוקים משיבת ציון בבניין הורדוס'; כלל 37: 'מה שאין לו מקור מסומן המחשה'. src/game/h161/m-lishkot5.js:13-16",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה מובילים עדר בגרירה. החלוקה לשני אגודלים פשוטה ואין לחץ זמן, אבל הילד לא רואה איפה לגעת, ההוראה 'לאט' לא תואמת את המכניקה, והכישלון מוצג בטקסט ולא בעולם. הכול אימוג'י על פס מצויר, ובמחשב רמות 2–3 לא ניתנות לביצוע מושלם. לא מאושר."
+}

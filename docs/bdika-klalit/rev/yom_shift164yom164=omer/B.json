@@ -1,0 +1,454 @@
+{
+ "row": "yom:shift164yom164=omer",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 1,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר עובדת בצורה צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:53 + code:src/game/h109/director.js:491 + measure:profiles.phone.play.unpressable[0].pointerEvents=none + still:pc/09-end-budget.jpg"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (שלב film/כרטיס); code:src/game/h109/director.js:391 (הגלגלת פועלת רק ב-phase act)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.probes[right-drag].lookAround=true הוא שווא: הלחיצה פתחה את הפשפש (still:pc/04-right-drag.jpg, השורה התחלפה); בתוך המשחקון כפתור ימני הופך לאצבע עבודה: code:src/game/h139/act3d.js:107-111"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/09-end-budget.jpg (כרטיס DOM תקוע במרכז); code:src/game/h162/act-chag.js:118-125 (שכבת קנבס דו־ממדית)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת וקליקים לא אובדים",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.play.scriptLog 'real tap did not press card'; הקליק עובר לקנבס שמתחת"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false בפתיחה; המשחקון עצמו לא הושג. בקוד הגלגלת בתוך act מובילה למבט על: code:src/game/h109/director.js:391-396"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (קירות כהים ממלאים את המסך, כבשים חתוכים בקיר, פס לבן באמצע)"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-chag.js:85 (מצלמת המפה S6.map.cam בגובה 900) + :118 (מסך כהה rgba(8,10,24,.6) וציור דו־ממדי); אין חפץ תלת־ממדי לעבוד עליו"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "unknown",
+     "evidence": "לא צולם רגע עבודה"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "המשחקון לא הושג בצילום"
+    }
+   ]
+  },
+  "10": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "na",
+     "evidence": "אין עצמים פיזיקליים: הכול ציור דו־ממדי (code:src/game/h162/act-chag.js:118-125)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "לא צולם"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-chag.js:100 (מגל = כל החלקה למטה מעל 80px, בכל מקום במסך)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-chag.js:111 (טחינה סופרת |dA| סביב מרכז המסך: נדנוד או עיגולים זעירים במרכז מסיימים) + :116 (נפה: מנסים את שלוש התנועות וכל ניסיון שגוי רק מוריד ניקוד)"
+    }
+   ]
+  },
+  "12": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-chag.js:84-85 (place 0,30,0 ומצלמת מפת ירושלים) + :118 (העולם מוחשך ומעליו ציור); המיקום omer ב-grid קיים (src/game/world/grid.js:2472) אבל המשחקון לא מצולם שם"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "grep 'omer' ב-src/game/h162/world162.js: אין שום דבר שנשאר בעולם מהעומר; הדגל #shift164 מוחק את השמירה בכל טעינה (shared.md §1)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "na",
+     "evidence": "המשחקון לא בונה כלים בעולם (code:src/game/h162/act-chag.js:87 build רק S.sw=0); קבוצת הפתיחה של הכהנים מוסרת: code:src/game/h164/pack164.js:123"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "unknown",
+     "evidence": "מקרי הקצה לא צולמו (meta.v2.errors: edge cases skipped)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:52 (finishAct מוגן ב-ended)"
+    },
+    {
+     "test_he": "השורה מגיעה למשחקון שלה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:49 (תפקיד learn חוזר לפני שהעומר נוסף) + measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]"
+    }
+   ]
+  },
+  "16": {
+   "score": 1,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg + still:pc/09-end-budget.jpg (הכרטיס נשאר 30 שניות ויותר); measure:profiles.phone.play.unpressable"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות ולא נותנות תגמול כפול",
+     "result": "unknown",
+     "evidence": "edge cases skipped"
+    },
+    {
+     "test_he": "רענון וכניסה חוזרת לא שוברים מצב",
+     "result": "unknown",
+     "evidence": "edge cases skipped; לפי shared.md §1 הדגל מוחק שמירה"
+    },
+    {
+     "test_he": "אין תגמול בלי מיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:74-83 (אחרי 12 שניות כל הקשה, בכל כפתור ובכל מקום, פותחת את הפשפש עם X.perfect) + measure:eventLog.vibrate [20,40,30] + sound levelUp בהקשה"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "כפתור 'יוצאים לעבודה' לא לחיץ: המשמרת נתקעת אחרי הפשפש",
+   "dim": 16,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:53 (הכרטיס מקבל class h109-ui)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none}, בלי חריגה לכפתורי הכרטיס)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.unpressable[0]: pointerEvents=none, topElement=CANVAS"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-shift-card.jpg"
+    }
+   ],
+   "child_impact_he": "הילד פותח את הפשפש, רואה כרטיס עם כפתור זהב, לוחץ ולא קורה כלום. אין דרך להמשיך בעכבר או באצבע. הרובוט הגיע לתחנה רק בקריאה פנימית.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h109/director.js:491; אותה פונקציית card ב-src/game/h157/pack157.js:41, h160/pack160.js:48, h161/pack161.js:50, h162/pack162.js:51",
+   "fix_he": "להוסיף pointer-events:auto לשכבת הכרטיס (למשל .h157-card{pointer-events:auto}) או להוריד ממנה את המחלקה h109-ui. אותו תיקון ללוח התפקידים שמשתמש באותה פונקציה.",
+   "retest_he": "בפרופיל נקי, במחשב ובטלפון: הקשה אמיתית על 'יוצאים לעבודה' ועל כפתור בלוח התפקידים מתקדמת לתחנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "השורה 'העומר' לא מגיעה לעומר: שחקן חדש מקבל סיור, כיור ועולה",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:49 (תפקיד learn חוזר לפני הוספת items של היום)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:128 (learned<2 → defaultRole)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.shift.seq=[siyur,kiyor,olah], role=learn1"
+    },
+    {
+     "type": "still",
+     "ref": "phone/08-shift-station-1.jpg"
+    }
+   ],
+   "child_impact_he": "הילד בוחר את יום העומר ומקבל משמרת לימוד רגילה. רק השורה בתחתית אומרת 'קצירת העומר'. את המשחקון עצמו הוא יראה רק אחרי שתי משמרות.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:46-55",
+   "fix_he": "ביום כפוי (#yom164) או ביום חג אמיתי: להוסיף את עבודת היום גם למשמרת הלימוד, או לקצר את הלימוד ביום כזה.",
+   "retest_he": "פרופיל נקי עם #shift164#yom164=omer: התחנה omer מופיעה ברצף המשמרת הראשונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "העומר מצויר על קנבס דו־ממדי מעל עולם מוחשך: אימוג'י שיבולים ועיגולים",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-chag.js:118 (מלבן כהה על כל המסך)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-chag.js:120 ('🌾' ו-'🧺' כטקסט, הגליל והגרגרים כ-A.disc)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-chag.js:121 (הרחיים = עיגול אחד)"
+    },
+    {
+     "type": "guess",
+     "ref": "לא צולם: המשחקון לא הושג בגלל הכרטיס התקוע"
+    }
+   ],
+   "child_impact_he": "ילד בן 12 רואה שיבולי אימוג'י ועיגולים שטוחים על מסך כהה, לא שדה, לא מגל ולא רחיים. זה נראה כמו טיוטה.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:153 (שכבת הקנבס של כל תחנות גל 4 ומעלה)",
+   "fix_he": "לבנות את השדה, המגל, האבוב, הרחיים והנפות כחפצים תלת־ממדיים בעולם במקום השדה (grid.js:2472), עם הכוהן עובד לידם.",
+   "retest_he": "צילום המשחקון במחשב ובטלפון: כל חפץ שהילד נוגע בו הוא מודל תלת־ממדי.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב אין זום, אין מקלדת, והכפתור הימני לא מסתכל סביב",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[*].reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:391 (גלגלת רק ב-phase act)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:79 (אחרי 12 שניות כל לחיצה, גם ימנית, פותחת את הפשפש: 'lookAround' במדידה הוא שווא)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107-111 (בתוך המשחקון לחיצה ימנית נתפסת כאצבע עבודה)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    }
+   ],
+   "child_impact_he": "ילד במחשב מגלגל ולא קורה כלום, לוחץ ימני והמשחק מתקדם במקום להסתובב. בתוך העומר כפתור ימני הוא עוד הנפת מגל.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:391; src/game/h139/act3d.js:107",
+   "fix_he": "גלגלת וכפתור ימני גם בפתיחה ובכרטיסים; בשכבת act3d לסנן button 2 ולהעביר אותו למבט של הבמאי; Esc ורווח לפעולות בסיס.",
+   "retest_he": "בפתיחה ובתוך העומר: גלגלת מרחיקה, כפתור ימני מסובב, ומצב המשחקון לא משתנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מצלמת הפתיחה בתוך קירות כהים: כבשים חתוכים, פס לבן, לא רואים את הכוהנים",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    }
+   ],
+   "child_impact_he": "אחרי הפשפש הילד רואה מסך כמעט שחור של אבנים, חצאי כבשים שנבלעים בקיר ופס לבן. לא ברור איפה הוא ולאן הולכים.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "לכוון את מצלמת יציאת הכוהנים לחצר הפתוחה ולהאיר אותה; לבדוק חיתוך ב-near.",
+   "retest_he": "צילום 07-play-early: הכוהנים היוצאים במרכז, בלי קיר חוסם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במשחקון אפשר להצליח בלי המיומנות: טחינה בנדנוד, מגל בכל החלקה, נפה בניחוש",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-chag.js:111 (הטחינה סופרת ערך מוחלט של השינוי בזווית סביב מרכז המסך)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-chag.js:90-93 (זווית סביב A.W/2,A.H/2)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-chag.js:100 (מגל = כל החלקה למטה מעל 80px)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-chag.js:116 (טעות בנפה רק מעלה מונה; שלושה ניסיונות תמיד עוברים)"
+    }
+   ],
+   "child_impact_he": "ילד בן 13 יגלה מהר שנדנוד קטן של העכבר במרכז המסך גומר את הרחיים, ושבנפה מספיק לנסות הכול. הניקוד לא משקף דיוק.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לספור רק סיבוב בכיוון אחד סביב הרחיים עצמם ובמרחק מינימלי מהמרכז; לתת למגל כיוון ואורך נכונים; בנפה טעות גורמת לאבק שנשפך ומחייבת לחכות.",
+   "retest_he": "ניסיון ניצול: נדנוד במרכז לא מקדם את הרחיים; החלקה קצרה לא קוצרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שום דבר מהעומר לא נשאר בעולם, והמשחקון לא קורה במקום שלו",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-chag.js:84-85 (place 0,30,0, מצלמת מפת ירושלים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/world162.js (אין שום עקבה של omer)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js:2472 (לשדה העומר יש כתובת x:1400 z:300 שלא משמשת למשחקון)"
+    }
+   ],
+   "child_impact_he": "אחרי שקצר, קלה, טחן והניף, הילד לא רואה בעולם שום אלומה, עשרון או שדה קצור. אין מה להראות לחבר מהזום.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לשים את המשחקון בשדה העומר שבספר הכתובות, ולהשאיר שם שורה קצורה ואת העשרון על המזבח אחרי הסיום.",
+   "retest_he": "אחרי סיום העומר ומבט על: רואים את השדה הקצור; אחרי טעינה הוא עדיין שם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כל לחיצה אחרי 12 שניות פותחת את הפשפש עם רגע 'מושלם', והפשפש יכול להישאר חי אחרי 60 שניות",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:74-83 (t<12 בלבד בודק מרחק; X.perfect בכל פתיחה ראשונה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:119 (Promise.race עם sleep(60000) בלי להסיר את הקנבס)"
+    },
+    {
+     "type": "measure",
+     "ref": "eventLog.inputs[0]: levelUp + vibrate [20,40,30] בהקשה"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.dom.controls[*].coveredBy=canvas.h157-wicket (התפריט והכפתורים העליונים חסומים בפתיחה)"
+    }
+   ],
+   "child_impact_he": "ילד מקבל חגיגת 'מושלם' על לחיצה סתמית. אם חיכה דקה, הקנבס נשאר מעל המשחק ולחיצה מאוחרת תפעיל חגיגה באמצע המשמרת. בזמן הפתיחה אי אפשר לפתוח את התפריט.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h157/pack157.js:52",
+   "fix_he": "להסיר את הקנבס גם כשהזמן עובר; להשאיר את החגיגה רק להקשה על הפשפש עצמו; לא לכסות את ה-HUD.",
+   "retest_he": "פתיחה בלי הקשה 61 שניות, ואז הקשה: אין חגיגה כפולה; התפריט לחיץ בפתיחה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה: 2.6 מיליון משולשים במחשב, 1.3 מיליון בטלפון",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[0]: calls=610, triangles=2587812"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[0]: calls=365, triangles=1307358 (תקציב 300 / 500 אלף)"
+    }
+   ],
+   "child_impact_he": "בטלפון אנדרואיד פשוט ייתכן גמגום בפתיחה. אי אפשר לדעת בלי מכשיר.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד את העולם הלילי (נרות העיר, קהל) בזמן משמרת.",
+   "retest_he": "מדידת FPS בטלפון אמיתי בפתיחה ובתחנה.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "אין שגיאות קונסול, וקבוצת הכוהנים של הפתיחה מוסרת מהעולם בסוף הסרט (pack164.js:123).",
+  "worst": "הכרטיס 'יוצאים לעבודה' לא לחיץ בעכבר ובמגע, כך שהמשמרת נתקעת. וגם אם עוברים, שחקן חדש בכלל לא מקבל את העומר במשמרת.",
+  "prototype": "העומר עצמו הוא ציור דו־ממדי של אימוג'י ועיגולים על מסך כהה, במצלמת מפה, בלי שום עקבה בעולם.",
+  "needs_live": [
+   "תחושת המגל והרחיים בעכבר",
+   "האם הצלייה (חלון של כחצי שנייה בין זהוב לשרוף) הוגנת",
+   "FPS בטלפון עם 1.3 מיליון משולשים",
+   "האם התפריט הימני של הדפדפן מופיע בפתיחה",
+   "רענון באמצע משמרת וכניסה חוזרת (לא צולמו)"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "המשמרת נתקעת בכרטיס 'יוצאים לעבודה': הכפתור לא מקבל לחיצות (pointer-events:none מהבמאי). זה כשל מערכת בכל כרטיסי שלב ב. גם אחרי תיקון, שחקן חדש לא מגיע לעומר כי משמרת הלימוד מדלגת על עבודת היום. המשחקון עצמו דו־ממדי, ניתן לניצול ולא משאיר דבר בעולם."
+}

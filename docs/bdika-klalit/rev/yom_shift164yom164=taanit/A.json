@@ -1,0 +1,243 @@
+{
+  "row": "yom:shift164yom164=taanit",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו: פתיחת הפשפש בהקשה על הטבעת שמעל הפשפש בעולם", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h164/pack164.js:61-82"},
+        {"test_he": "נוגעים בעולם עצמו בתחנת היום (החצוצרות): הקלט הוא חצי מסך שמאל/ימין ולא הכלים עצמם", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:272"},
+        {"test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (12 יעדים, גובה 34-44px; מרווח 2px בין כפתורי צוותים/מלכים/ספר מידות/היום/הפרויקט)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "guess: אין גרירת חפץ בפתיחה; תחנת התקיעות היא החזקה ולא גרירה (act-moadim.js:272-273)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.stateLost=false, stateAfter=film|null|null"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:273 (up משחרר יד; לא נבדק בצילום, הרובוט לא הגיע לתחנה)"},
+        {"test_he": "הכול בטווח האגודלים / HUD לא מכסה את העבודה", "result": "unknown", "evidence": "measure:profiles.phone.play.stations=[] (הרובוט לא הגיע לאף תחנה; הכרטיס מכסה את מרכז המסך ב-phone/04, phone/07)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg ('הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' = 10 מילים) | code:src/game/h164/act-moadim.js:296 (רמז התחנה 8 מילים)"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/02-ready.jpg (יש יד בפשפש) | code:docs/bdika-klalit/shared.md §5 (גלים 4-8, כולל h164: אין יד בתחנות, רק טקסט)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:178 (הדגמת 'הקשיבו' רק ברמה 3; ברמה 1 מתחילים לתקוע בלי הדגמה)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-mid.jpg ('היום: תענית ציבור. החצוצרות באמצע') + still:phone/04-drag-right-half.jpg (כרטיס 🔥💧🐑 בלי 📯) | code:src/game/h164/plan164.js:49"},
+        {"test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/02-ready.jpg (ממונה, טבל, פשפש) | still:phone/04-drag-right-half.jpg ('עוזר ההר' עם אייקונים בלי מילים)"}
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:281-290 (הטעות היא משפט טקסט קופץ בלבד, למשל 'נכנסים יחד, באותו רגע'; אין סימון בכלים) | code:src/game/h164/pack164.js:75 (הקשה ליד הפשפש מתעלמת בשקט 12 שניות)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:203-210 (reset() ו-'again' מיד אחרי כל טעות)"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:3 ('never below zero', 'free retry') ו-:236 (g3 40/20/10)"},
+        {"test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.play.timedOut=true, ended=false, stations=[] (המשמרת לא הגיעה לתחנה בתקציב הרובוט; לא ניתן לקבוע)"}
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/04-drag-right-half.jpg"},
+        {"test_he": "גופן 12px ומעלה בנייד (ומידע חיוני 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות סרגל 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px, 'השלב הבא' 13.5px)"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/02-ready.jpg ('גררו כאן כדי ללכת' אפור כהה על רקע לילה כמעט שחור, 13px)"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg (אייקונים ומילים בכרטיס)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: טבעת הפשפש פועמת בקצב sin(t*6) (pack164.js:69), איטי; דורש בדיקה חיה"},
+        {"test_he": "טקסט לא חתוך", "result": "pass", "evidence": "still:phone/02-ready.jpg, measure:profiles.phone.dom.texts (h109-line ברוחב 441px)"}
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:295 (שלט קבוע למעלה: 'שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות (ראש השנה ג, ד)')"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg (ממונה/טבל/פשפש) | still:phone/06-play-mid.jpg ('תענית ציבור', 'החצוצרות באמצע' בלי תמונה) | code:src/game/h164/act-moadim.js:296 (תקיעה/תרועה בלי תמונה)"},
+        {"test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg..07-end-budget.jpg (לא נראו)"},
+        {"test_he": "המסר לא מבלבל את הילד לגבי מה המשחק", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (גלולה קבועה במרכז: 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)')"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ביום 'תענית' ילד חדש לא פוגש את החצוצרות בכלל: משמרת לימוד בלי תחנת היום",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn* חוזרת לפני שמוסיפים את פריטי היום)"},
+        {"type": "code", "ref": "src/game/h164/pack164.js:128 (learned<2 → defaultRole = learn1)"},
+        {"type": "still", "ref": "phone/04-drag-right-half.jpg (כרטיס 'משמרת לימוד: השומר' 🔥💧🐑, בלי 📯 ובלי שורת 📅)"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg (השורה מבטיחה 'היום: תענית ציבור. החצוצרות באמצע')"}
+      ],
+      "child_impact_he": "הילד קורא שהיום תענית ושהחצוצרות באמצע, ואז מקבל משמרת רגילה בלי חצוצרות. ההבטחה לא מתקיימת, והוא לא יודע למה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מיוחד להוסיף את תחנת היום גם למשמרת הלימוד, או לא להציג את שורת היום עד שהתחנה נפתחת ולומר זאת במפורש.",
+      "retest_he": "#shift164#yom164=taanit בפרופיל נקי: הכרטיס מציג 📯 ותחנת התקיעות מגיעה במשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתחנת התקיעות אין יד־רמז ואין הדגמה ברמה 1; המחווה (שני אגודלים, שמאל משחרר קודם) מוסברת רק במשפט של 8 מילים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:296 (hint: 'החזיקו שני אגודלים יחד. שמאל מרים ראשון, ימין נשאר')"},
+        {"type": "code", "ref": "src/game/h164/m-moadim.js:178 (phase 'listen' עם הדגמה רק ב-lv 3)"},
+        {"type": "code", "ref": "docs/bdika-klalit/shared.md §5 (גלים 4-8: אין יד, רק טקסט)"}
+      ],
+      "child_impact_he": "ילד בן 9 לא יבין מטקסט שצריך ללחוץ בשתי ידיים יחד ולשחרר בסדר מסוים. הוא ינסה הקשה אחת, יקבל 'שני קולות' ולא יבין מה לא בסדר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "שתי ידיים מונפשות על הכלים שמראות לחיצה יחד ושחרור שמאל קודם; הדגמה קולית קצרה גם ברמה 1; שורה של עד 5 מילים.",
+      "retest_he": "הילד התמים: תקיעה נכונה ראשונה עד הניסיון השלישי, בלי לקרוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כותרת התחנה ביום תענית היא 'ראש השנה: התקיעות'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/plan164.js:20 (TITLES.tekiotrh = 'ראש השנה: התקיעות')"},
+        {"type": "code", "ref": "src/game/h164/pack164.js:156 (שורת 📅 בכרטיס משתמשת ב-TITLES)"},
+        {"type": "code", "ref": "src/game/h164/plan164.js:26 (FEATS.tekiotrh = 'השופר לבדו' גם בתענית, כשהחצוצרות לבדן)"}
+      ],
+      "child_impact_he": "ביום צום כתוב לו 'ראש השנה'. הוא יחשוב שטעה ביום או שהמשחק התבלבל.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "כותרת והישג לפי feed164().taanit: 'תענית: החצוצרות' ו'החצוצרות לבדן'.",
+      "retest_he": "בכרטיס ובסיכום של #yom164=taanit לא מופיע 'ראש השנה' ולא 'השופר לבדו'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראת הפתיחה ארוכה ומלאה מונחים: ממונה, טבל, פשפש",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg"},
+        {"type": "code", "ref": "src/game/h164/pack164.js:118"}
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד מקבל 10 מילים ושלושה מונחים זרים, והפשפש עצמו לא נראה בחושך. הטבעת הצהובה והיד עוזרות, אבל הוא מקיש בלי להבין מה פתח.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h162/pack162.js:116",
+      "fix_he": "שורה קצרה ('פתחו את הפשפש'), להאיר את הפשפש, ואת 'מי שטבל יבוא' לתת כקול של הממונה ולא כהוראה.",
+      "retest_he": "צילום ready בטלפון: שורה של עד 5 מילים והפשפש נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלט 'ההלכה' קבוע בראש התחנה עם ציטוט מקור ושפה למדנית",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:295"},
+        {"type": "code", "ref": "src/game/h160/kit160.js:20 (law מצויר תמיד בראש, 18px)"}
+      ],
+      "child_impact_he": "שלט 'שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות (ראש השנה ג, ד)' נשאר למעלה כל הזמן, מעל ה-HUD הצפוף. לבן 9 זה קיר טקסט, לא המחשה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "להראות את הכלל בתמונה (כלי ארוך באמצע, קצרים בצדדים) ולהעביר את הציטוט לספר המידות.",
+      "retest_he": "צילום התחנה בטלפון: אין שורת מקור קבועה על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת התקיעות נשלטת בחצאי מסך ולא בנגיעה בכלים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:272 (claim: f.x < A.W/2 ? 'L' : 'R')"},
+        {"type": "code", "ref": "docs/bdika-klalit/shared.md §2 (בתוך act של shiftB/yom צביטה ומבט ביד ימין לא מתחילים)"}
+      ],
+      "child_impact_he": "הילד רואה חצוצרות ושופרות, אבל הנגיעה בהם לא קשורה לאיפה שהם; ומי שמנסה לצבוט כדי לראות סביב לא יקבל כלום.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "יעד מגע על כל כלי (שמאל: הצדדים, ימין: האמצע) עם סימון לחוץ; לאפשר צביטה החוצה גם בתוך התחנה.",
+      "retest_he": "בטלפון: לחיצה על הכלי מנגנת אותו; צביטה החוצה בתוך התחנה מזיזה מצלמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתורי הסרגל העליון קטנים וצפופים בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallTargets: 12 יעדים בגובה 34-44px"},
+        {"type": "measure", "ref": "profiles.phone.hud.tightGaps: 2px בין צוותים/מלכים/ספר מידות/היום/הפרויקט"}
+      ],
+      "child_impact_he": "אצבע של ילד תפתח 'מלכים' במקום 'ספר מידות' ותוציא אותו מהמשמרת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "יעדים של 48px לפחות ומרווח 8px, או לקבץ את הכפתורים לתפריט אחד בזמן משמרת.",
+      "retest_he": "meta.hud.smallTargets ריק בפרופיל phone.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט זעיר וחלש בטלפון: תוויות 10.5-11px, 'גררו כאן כדי ללכת' כמעט בלתי נראה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px, 11px, 13.5px)"},
+        {"type": "still", "ref": "phone/02-ready.jpg"}
+      ],
+      "child_impact_he": "הילד לא קורא את שמות הכפתורים ולא רואה את ההוראה ללכת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "12px לפחות לכל טקסט ו-16px למידע חיוני; ניגודיות גבוהה ל-tw-tip.",
+      "retest_he": "meta.hud.smallEssentialText ריק; tw-tip קריא בצילום לילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולה קבועה 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' באמצע המסך בזמן משחק",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/05-play-early.jpg"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls gm-pill box [231,58,338,38]"}
+      ],
+      "child_impact_he": "הילד קורא שהמשחק 'נגמר כאן' ו'בבנייה' באמצע עבודה, וזה מרגיש כמו מוצר לא גמור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "להסתיר בזמן משמרת; להציג רק במסך הבית.",
+      "retest_he": "צילומי play בלי הגלולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה ליד הפשפש (אבל לא עליו) לא עונה בכלום במשך 12 שניות",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/pack164.js:75 (if t<12 && dist>110 return)"}
+      ],
+      "child_impact_he": "ילד שמקיש קצת לידו לא מקבל שום תגובה וחושב שהמשחק תקוע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h162/pack162.js",
+      "fix_he": "תגובה רכה להקשה שגויה: הטבעת קופצת והיד זזה אל הפשפש.",
+      "retest_he": "הקשה 150px מהטבעת: נראית תגובה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון בתחנת התקיעות מוסבר רק במילים, בלי סימן על הכלים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:281-290 (alone/apart/sidesLong/tooShort = A.pop טקסט)"},
+        {"type": "measure", "ref": "profiles.phone.play.stations=[] (רגע הכישלון לא צולם)"}
+      ],
+      "child_impact_he": "אחרי טעות הילד רואה משפט כמו 'השופרות מקצרים, והחצוצרות מאריכות' ולא רואה איזה כלי הפסיק מוקדם מדי.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js",
+      "fix_he": "פס זמן קצר לכל כלי שמראה מי הפסיק מתי, והכלי השגוי מהבהב פעם אחת.",
+      "retest_he": "רצף פריימים סביב טעות 'sidesLong': הכלי השגוי מסומן בעולם.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "טבעת צהובה ויד מעל הפשפש בפתיחה מראות בדיוק איפה להקיש; טעות בתקיעות היא ניסיון חוזר מיד, בלי טיימר ובלי מינוס.",
+    "worst": "ילד חדש ביום 'תענית' לא מקבל את החצוצרות בכלל: שורה מבטיחה, ומשמרת הלימוד מתעלמת מהיום.",
+    "prototype": "תחנה שמוסברת בטקסט במקום ביד ובהדגמה, שלט מקור קבוע למעלה, וגלולת 'עד כאן בנוי המשחק' באמצע המשחק.",
+    "needs_live": [
+      "האם ילד בן 9 מבין את מחוות שני האגודלים בלי הדגמה",
+      "רגע הכישלון בתחנת התקיעות (לא צולם: הרובוט לא הגיע לתחנה)",
+      "שחרור אצבע באמצע תקיעה: האם קול נשאר תקוע",
+      "נוחות האגודלים בהחזקה ארוכה בטלפון לרוחב",
+      "קריאות הסצנה הכהה בלילה במסך טלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "תענית ציבור ב-10 בטבת וב-17 בתמוז בזמן הבית השני: לפי חז\"ל בזמן שיש שלום הימים האלה לששון ולשמחה, וספק אם צמו בהם בזמן הבית. גם 'תעניות' שבמשנה ראש השנה ג, ד מתפרשות בדרך כלל כתעניות על הגשמים.",
+      "rule_or_source": "זכריה ח, יט 'צום הרביעי... יהיו לבית יהודה לששון ולשמחה'; ראש השנה יח ע\"ב 'בזמן שיש שלום יהיו לששון ולשמחה'; כלל 37 ברשימת הכללים",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בפרופיל נקי, יום 'תענית' הוא משמרת לימוד רגילה: השורה מבטיחה חצוצרות, והן לא מגיעות (plan164.js:49). הפתיחה מראה יפה איפה להקיש, אבל ההוראות ארוכות ומלאות מונחים, ובתחנת התקיעות אין יד ואין הדגמה לרמה 1. ה-HUD בטלפון קטן וצפוף; לא מאושר."
+}

@@ -1,0 +1,438 @@
+{
+ "row": "yom:shift164yom164=hakhel",
+ "reviewer": "A",
+ "itemType": "shift",
+ "scores": {
+  "4": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:507-530 (משחקון הקהל כולו על שכבת קנבס דו־ממדית: קורות כמלבנים, קהל ודמויות כאמוג'י); הפשפש בפתיחה כן מסומן על נקודה בעולם: code:src/game/h164/pack164.js:66"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.counts.smallTargets=12, tightOrOverlapping=11 (כפתורי הסרגל העליון 50×44 עם רווח 2px, שבבים בגובה 34px); כפתור 'יוצאים לעבודה' 112×56 תקין: code:src/game/h164/pack164.js:56"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-shana.js:513-514 (הקורה והקבוצה מצוירות במקום האצבע בזמן גרירה)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "unknown",
+     "evidence": "measure:profiles.phone.controls.zoomOutWorks=false בשלב הפתיחה; שלב מסירת הספר דורש שתי אצבעות (code:src/game/h164/act-shana.js:478) ולא נבדק מול צביטה"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:113 (up מוחק את האצבע ומחזיר קורה לא מתאימה למגש)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים ו-HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg (הסרגל העליון והפס 'עד כאן בנוי המשחק' תופסים כ-100 מתוך 360 פיקסלים); measure:profiles.phone.dom.controls[*].coveredBy=canvas.h157-wicket (בזמן הפתיחה שכבה שקופה על כל המסך חוסמת את כל הכפתורים)"
+    }
+   ]
+  },
+  "7": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.line='הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' (10 מילים); code:src/game/h164/act-shana.js:500-505 (רמזי הקהל 9 עד 14 מילים)"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg (טבעת ויד על הפשפש); code:src/game/h164/pack164.js:63-75 (נעלמת בהקשה)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:499-535 (במשחקון הקהל אין יד־רמז ואין הדגמה: רק טקסט; מסירה בשתי אצבעות מוסברת במילים בלבד)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg (השורה 'היום: הקהל. המלך קורא בספר' על עולם כמעט שחור, בלי מלך ובלי ספר); still:phone/07-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' בלי שום אזכור של הקהל)"
+    }
+   ]
+  },
+  "9": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם וברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:495 ('עוד לא תורו. הביטו בבגדים' בלי שסדר המוסרים מוצג אי פעם); code:src/game/h164/pack164.js:74 (הקשה על הדלת עצמה רחוק מ-110px מהטבעת נבלעת בשקט ב-12 השניות הראשונות)"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-shana.js:398-399 (קורה שלא מתאימה נשארת פנויה וחוזרת למגש); code:src/game/h164/m-shana.js:408 (פקק: שתי הקבוצות בוחרות שוב)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-shana.js:390 (err3: 40/20/10, לא פחות מ-10; אין טיימר במשחקון)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-shana.js:419 + src/game/h164/act-shana.js:478,484 + src/game/h139/act3d.js:107-112 (מסירת הספר מחייבת אצבע שנייה 'under'; בעכבר יש מצביע אחד, ולכן כל מסירה מחזירה 'twoHands' ואי אפשר לסיים במחשב)"
+    }
+   ]
+  },
+  "13": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg, still:phone/07-end-budget.jpg (עברית מימין לשמאל, סימני פיסוק במקום)"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.texts (תוויות הסרגל 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px); smallFonts=12"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg ('גררו כאן כדי ללכת' אפור דהוי על רקע כמעט שחור; העולם עצמו כהה מכדי לזהות חפצים)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:495,525 (את מי מוסרים מזהים רק לפי צבע הבגד: אפור, כחול, לבן, כחול כהה)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h164/pack164.js:70 (הטבעת פועמת בגודל, כ-1 הרץ, בלי הבהוב)"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.line (משפט של 10 מילים עם 'ממונה', 'שטבל', 'פשפש'); still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:500-505 ('שגמים', 'חזן הכנסת', 'ראש הכנסת', 'סגן'); code:src/game/h164/act-shana.js:465 ('מוצאי שביעית'); still:phone/06-play-mid.jpg ('הקהל' בלי שום תמונה)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg, still:phone/07-end-budget.jpg (אין קישורים או הפחדה; הטקסטים בכבוד)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "יום הקהל לא מגיע לילד חדש: משמרת הלימוד מדלגת על משחקוני היום",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:49"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/plan161.js:115"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.stations=[] ; lines כוללים רק '📅 היום: הקהל. המלך קורא בספר'"
+    }
+   ],
+   "child_impact_he": "הילד פותח 'הקהל', קורא 'המלך קורא בספר', ומקבל כרטיס 'משמרת לימוד: השומר' עם אש, מים וכבש. אין מלך, אין ספר ואין בימה. הוא לא מבין מה קשור להקהל.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:49 (newShift חוזר לפני itemsOf כשהתפקיד learn*), חל על כל 21 שורות היום",
+   "fix_he": "ביום מיוחד שנבחר, להוסיף את משחקון היום גם למשמרת הלימוד (או להציג כרטיס 'היום: הקהל' שמוביל ישר לבימה), ולכתוב את משחקון היום בכרטיס המשמרת.",
+   "retest_he": "שמירה חדשה, פותחים #shift164#yom164=hakhel: כרטיס המשמרת מציג 📜 הקהל, ומגיעים לבימה בתוך המשמרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב אי אפשר למסור את הספר: נדרשת אצבע שנייה ובעכבר אין",
+   "dim": 9,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-shana.js:419"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:478"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:484"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107-112"
+    }
+   ],
+   "child_impact_he": "ילד במחשב גורר את הספר אל ראש הכנסת ושומע 'הספר שוקע: אגודל שני מתחתיו' בכל פעם. אין לו אגודל שני. הוא תקוע ולא יכול לסיים את הקהל.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107 (מצביע עכבר אחד; אין חלופה לשתי ידיים)",
+   "fix_he": "במחשב: כפתור ימני או מקש רווח לחוץ במקום 'יד מתחת', או החזקה ארוכה לפני גרירה. בנייד להשאיר שתי אצבעות.",
+   "retest_he": "במחשב בעכבר בלבד: לסיים את שלב המסירה עד המלך בלי תקיעה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "בפתיחה הקשה על הדלת שרואים נבלעת בשקט, ושכבה שקופה חוסמת את כל המסך",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:71-74"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket'"
+    }
+   ],
+   "child_impact_he": "הילד מקיש באמצע הדלת הגדולה (יותר מ-110 פיקסלים מהטבעת) ושום דבר לא קורה, בלי צליל ובלי סימן. גם התפריט וכל הכפתורים למעלה לא מגיבים עד שפותחים את הפשפש.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h164/pack164.js:65 (קנבס מסך מלא עם touch-action:none; אותו דפוס ב-bolt/sudar/gateKey)",
+   "fix_he": "להגדיל את אזור ההקשה לכל הדלת, ולהגיב להקשה מחוץ לאזור ב'טק' קטן ובהבהוב של הטבעת. לא לכסות את ה-HUD בשכבה.",
+   "retest_he": "בנייד: הקשה במרכז הדלת פותחת; הקשה רחוקה מקבלת תגובה; התפריט לחיץ בזמן ההמתנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההוראות ארוכות ומלאות מונחים בלי המחשה",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.line (10 מילים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:500-505"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 קורא 'השגמים', 'הממונה', 'שטבל', 'חזן הכנסת' ולא יודע מה הם. הוא מנחש מה לעשות.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177 (פס הרמז מכווץ טקסט ארוך במקום לקצר)",
+   "fix_he": "שורה עד 5 מילים לכל שלב ('גררו קורה לחריץ שלה'), ויד־רמז שמדגימה גרירה אחת. מונח חדש מקבל תמונה קטנה ליד המילה.",
+   "retest_he": "ספירת מילים בכל רמז ≤5; בצילום רואים יד־רמז בתחילת כל שלב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "סדר מסירת הספר לא מוצג אף פעם, והטעות אומרת רק 'הביטו בבגדים'",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-shana.js:388-389"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:495"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:522-526"
+    }
+   ],
+   "child_impact_he": "הילד לא יודע שחזן הכנסת מוסר לראש הכנסת, לסגן, לכהן הגדול ולמלך. הוא מקיש על דמויות לפי ניחוש. ברמות 2 ו-3 הדמויות מעורבבות, והוא נכשל שוב ושוב בלי ללמוד.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "להראות את שרשרת המוסרים פעם אחת (חמש דמויות בשורה עם חץ) לפני השלב, ובטעות להאיר את הבא בתור לרגע.",
+   "retest_he": "ילד שלא מכיר את המשנה מסיים את המסירה ברמה 1 עד הניסיון השלישי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "כל משחקון הקהל מתרחש על שכבה שטוחה עם אמוג'י, לא נוגעים בעולם",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:458-461"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:507-530"
+    }
+   ],
+   "child_impact_he": "הילד גורר מלבנים חומים ופרצופי אמוג'י על מסך, לא קורות של בימה בעזרת הנשים. הוא לא מרגיש שהוא בונה במקדש.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h160/kit160.js:27 (שלד המשחקונים מצייר בקנבס 2D)",
+   "fix_he": "קורות הבימה, הקהל והדמויות כחפצים בעולם, והגרירה על החפץ עצמו (raycast).",
+   "retest_he": "בצילום הטלפון של שלב הבימה: האצבע על קורה תלת־ממדית ליד הבימה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ה-HUD בנייד: 12 כפתורים קטנים, תוויות 10.5px, רווח 2px",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.counts: smallTargets=12, smallFonts=12, tightOrOverlapping=11"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "אצבע של ילד לוחצת 'מלכים' במקום 'ספר מידות'. את המילים הקטנות למעלה הוא בקושי קורא.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "null (סרגל gm-db / gm-chip המשותף)",
+   "fix_he": "פחות כפתורים בסרגל (אחד 'עוד'), 48px לכל כפתור, רווח 8px, תוויות 12px ומעלה.",
+   "retest_he": "מדידת dom בטלפון 800×360: smallTargets=0, smallFonts=0.",
+   "needs_live": false
+  },
+  {
+   "title_he": "העולם כמעט שחור בטלפון: אי אפשר לזהות מה רואים",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/03-pinch-zoom-out.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:44"
+    }
+   ],
+   "child_impact_he": "הילד רואה מסך כחול־שחור עם צללית כבשים ושני פסים לבנים. הוא לא יודע איפה הוא ולאן ללכת.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h164/pack164.js:44 (night() קובע לילה עמוק לכל הפתיחה)",
+   "fix_he": "להעלות את אור הלילה (ירח, לפידים, אש המוקד) כך שהקירות, הדלת והדמויות נראים בטלפון.",
+   "retest_he": "צילום phone/06 אחרי התיקון: דלת, קיר וכהנים מזוהים בלי הגדלה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שתי אצבעות במסירה עלולות להתפרש כצביטה של המצלמה",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:478"
+    },
+    {
+     "type": "guess",
+     "ref": "לא נבדק: הרובוט לא הגיע למשחקון"
+    }
+   ],
+   "child_impact_he": "הילד שם אגודל מתחת לספר ואגודל שני גורר, והמצלמה מתקרבת או מסתובבת במקום שהספר יעבור.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "בשלב המסירה לנעול צביטה ומבט סביב כל עוד יש אצבע על הספר.",
+   "retest_he": "בטלפון אמיתי: עשר מסירות בשתי אצבעות בלי תזוזת מצלמה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "פס מפתחים 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' תקוע באמצע המסך",
+   "dim": 15,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls: gm-pill attn jobs, font 13.5"
+    }
+   ],
+   "child_impact_he": "ילד במשחק מסחרי רואה 'בבנייה' כל הזמן. זה מרגיש לא גמור ומסתיר את העולם למעלה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להוריד את הפס מבניית השחקן, או להחליף ביעד אמיתי של המשמרת.",
+   "retest_he": "בצילום: אין טקסט 'בבנייה' ב-HUD.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כרטיס המשמרת הוא אמוג'י בלי מילים",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:150"
+    }
+   ],
+   "child_impact_he": "הילד רואה 🔥 💧 🐑 ו'עוזר ההר: ⚱ 🪵' ולא יודע מה יעשה. גם אין שום רמז ליום הקהל.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h164/pack164.js:150",
+   "fix_he": "מתחת לכל אייקון מילה אחת ('המזבח', 'הכיור', 'הטלה'), ושורת 📅 של היום תמיד.",
+   "retest_he": "בצילום הכרטיס: מילה מתחת לכל אייקון.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הפתיחה: טבעת ויד־רמז על הפשפש, דפיקות הממונה בצליל, והקשה אחת פותחת עם חריקה, רטט וניצוצות.",
+  "worst": "ילד שבוחר 'הקהל' לא מגיע להקהל בכלל: הוא מקבל משמרת לימוד אחרת. ומי שכן מגיע, במחשב נתקע במסירת הספר כי צריך שתי ידיים.",
+  "prototype": "משחקון הקהל כולו מלבנים ואמוג'י על שכבה שטוחה; פס 'בבנייה' קבוע למעלה; עולם לילה כמעט שחור.",
+  "needs_live": [
+   "האם שתי אצבעות במסירה מתנגשות בצביטה בטלפון אמיתי",
+   "האם ילד בן 9 מבין את סדר המוסרים בלי הסבר",
+   "קריאות העולם הלילי בטלפון אמיתי בבהירות רגילה",
+   "נוחות האגודלים בשלב הקבוצות (שערים בצד שמאל למטה)",
+   "האם ילד ירצה לשחק שוב"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "הקישור 'הקהל' מוביל ילד חדש למשמרת לימוד שאין בה הקהל כלל, ולכן היום הזה לא קיים בשבילו. המשחקון עצמו (לפי הקוד) שטוח, מלא מונחים בלי המחשה, לא מלמד את סדר המסירה, ובמחשב נתקע. לא מאושר."
+}

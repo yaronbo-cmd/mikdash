@@ -1,7 +1,11 @@
 # מושב 4 · ChatGPT · חלק ד (אולם ובית המדרש) · תמצית
 
+## שורות 1–17 (אולם המשחקים), ציון צפוי ומקור העתקה
+sefer 9.3 (Hidden Folks); shomrim 9.2 (Untitled Goose Game); daily 9.2 (Trackmania); regel 9.2 (A Short Hike); maalot 9.2 (Trackmania); migdal 9.4 (Tricky Towers); shearim 9.2 (The Room); shir 9.4 (Rhythm Doctor); chevel 9.2 (Unravel Two); ulam (הכניסה) 9.3 כחוויית כניסה: לא משחקון, מבואה חיה עם 4 אזורים, 3 משחקים פתוחים לילד חדש, שיאים על הקירות, בלי כוכבים; chafira 9.3 (SteamWorld Dig, 3 שכבות חפירה, ממצא אמיתי גם לילד חדש); otzar 9.3 (Professor Layton); shayara 9.2 (Pikmin 4); gazit 9.3 (Tricky Towers); arba 9.2 (Puyo Puyo Tetris 2); kela 9.3 (Angry Birds 2); midrash shemot-10-1 9.3 (Professor Layton).
+(השורות נשלחו בבקשה שנייה; התשובה הראשונה התחילה בשורה 18.)
+
 ## שורות 18–33 (בית המדרש), ציון צפוי
-shemot-9-1 9.3 (מסילת סדר היום, Human Resource Machine); tsofe 9.3 (חיפוש פרטים והרכבה בתלת־ממד, Hidden Folks + LEGO Builder's Journey); shemot-8-1 9.2; shemot-4-1 9.2; bodek1 9.3; shemot-2-1 9.2; shemot-3-1 9.2; shemot-12-1 9.2; shearim-7-1 9.3; shemot-1-1 9.3; shemot-11-1 9.2; shemot-5-1 9.2; shemot-6-1 9.2; tik 9.4; eifo-look 9.3; stage=1midrash (ציון חסר, נשאל שוב).
+shemot-9-1 9.3 (מסילת סדר היום, Human Resource Machine); tsofe 9.3 (חיפוש פרטים והרכבה בתלת־ממד, Hidden Folks + LEGO Builder's Journey); shemot-8-1 9.2; shemot-4-1 9.2; bodek1 9.3; shemot-2-1 9.2; shemot-3-1 9.2; shemot-12-1 9.2; shearim-7-1 9.3; shemot-1-1 9.3; shemot-11-1 9.2; shemot-5-1 9.2; shemot-6-1 9.2; tik 9.4; eifo-look 9.3; stage=1midrash 9.3 כחוויית לימוד (מבואה חיה, 12 תחומים, 3 תחנות פתוחות לילד חדש, אין ספר ריק 0/35).
 עיקרון: טעות נרשמת רק לפריט שהילד בחר; ר3 בלי כרטיסי תשובה גלויים.
 
 ## הקשים ביותר

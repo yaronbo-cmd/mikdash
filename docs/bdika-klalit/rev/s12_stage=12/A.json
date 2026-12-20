@@ -1,0 +1,232 @@
+{
+  "row": "s12:stage=12",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "pass", "evidence": "code:src/game/h135/dadim.js:115 (fingers על קנבס העולם: הסל, הדד, הכפתור במתלה)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:71 (רדיוס תפיסה g2*1.4 ≈ 34px, כלומר קוטר כ-68px בטלפון 360)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h135/dadim.js:213 (הדד הנגרר צמוד לקרן מתחת לאצבע או נצמד למושב הקרוב)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h135/dadim.js:117 (ברמה 2-3 אצבע שנייה בכל מקום = הכפתור; גם בלם במוכני mukhni.js:74 והידוק דופן בהמשכה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:132 (up ו-cancel מנקים drag/aim/knob)" },
+        { "test_he": "הכול בטווח האגודלים ובתוך המסך", "result": "fail", "evidence": "code:src/game/world/grid.js:1921 + still:phone/05-stage-20s.jpg (הסל בהיטל מחושב y≈412 מתוך 360: מחוץ למסך; המתלה בערך x281,y202 מאחורי הכוהן)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "unknown", "evidence": "still:phone/05-stage-20s.jpg (פס עליון וגלולת המטרה תופסים כ-27% מגובה המסך, צמודים לשפת הכיור; לא מכסים מושב שנראה בצילום)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h135/dadim.js:236 (11 מילים); mukhni.js:129 (13 ו-20 מילים); hamshacha.js:175 (14 מילים)" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h135/dadim.js:230 (היד על הסל) + still:pc/07-stage-20s.jpg + still:phone/05-stage-20s.jpg (אין יד ואין סל בפריים)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h135/dadim.js:229 (היד רק מצביעה על נקודה; אין הדגמה של גרירה, כיוון או שתי ידיים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (השורה שולחת להמשכה, המצפן 🚰 ליד הכוהן מראה עבודה אחרת); still:phone/06-stage-45s.jpg (אחרי 5 שניות השורה נעלמת ואין שום רמז)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h135/dadim.js:96 (רטוב: 'הדד נפתח שוב'); dadim.js:165 (עמדה יבשה באדום ודד רזרבי); mukhni.js:99 ('נתקע: הבלם חזק מדי...')" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h135/dadim.js:98 (הנעילה הראשונה ניסוי חינם); mukhni.js:104; hamshacha.js:119" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h135/mukhni-model.js:23 (אין טיימר; רק קצב פיזיקלי של סדק שמתפשט בהמשכה)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h135/model.js:38 (LOSS −20 כפול רמה, עד −80) + code:src/game/h135/kit12.js:13 (X.loss)" },
+        { "test_he": "אזהרה לפני נזק", "result": "fail", "evidence": "code:src/game/h135/dadim.js:217 (דחיפת הדד מעבר לטווח חצי שנייה = שריטה ו-−20, בלי סימן מקדים)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "guess (הרובוט לא שיחק אף צעד: eventLog.inputCount=0)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט) וכפתורי הזמנות/מחסן 10.5" },
+        { "test_he": "טקסט הוראה 16px ומעלה", "result": "pass", "evidence": "measure:profiles.phone.dom.texts h109-line font=17" },
+        { "test_he": "טקסט לא חתוך גם ב-640", "result": "fail", "evidence": "measure:profiles.phone640.dom.overflow 'ההמשכה מבור הגולה' box x=-44" },
+        { "test_he": "לא רק צבע", "result": "unknown", "evidence": "code:src/game/h135/dadim.js:223 (עמדה יבשה = אדום, מלווה בשורה 'עמדה נשארה יבשה')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h135/dadim.js:222 (פעימה איטית sin(t*5))" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h135/model.js:23 + mukhni.js:129 + hamshacha.js:175 (משפטים ארוכים עם מונחים)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h135/dadim.js:236, hamshacha.js:123, pack.js:113 (דד, מוכני, ההמשכה, אגן הארבעים, טבעת הירח, מגלש, 'מיריחו היו שומעין קול העץ' בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h135/pack.js:139 (כרטיס התוצאה: שני כפתורים בלבד)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h135/pack.js:113" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעבודה הראשונה הסל של הדדים ויד-הרמז מחוץ למסך",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:1921 (basket [-55.5,26]) + grid.js:1966 (מצלמת הדדים) + dadim.js:230 (היד על הסל)" },
+        { "type": "measure", "ref": "היטל מחושב של הסל במצלמה fov 50: טלפון y≈412 מתוך 360, מחשב y≈1031 מתוך 900" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg, pc/07-stage-20s.jpg (אין סל ואין יד)" }
+      ],
+      "child_impact_he": "הילד קורא 'גררו דד מהסל' ולא רואה שום סל ושום יד. הוא נוגע בכיור ובעמדות ולא קורה כלום. בדיוק בעשר השניות הראשונות.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את הסל לתוך הפריים (שליש ימני תחתון) או להוריד את המצלמה, ולבדוק אוטומטית שכל יעד של יד-רמז נמצא בתוך המסך.",
+      "retest_he": "צילום בתחילת הדדים בטלפון ובמחשב: הסל והיד נראים בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות ההוראה ארוכות פי 2 עד 4 מהכלל ונעלמות אחרי 5 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:236 (11 מילים, 5000ms); mukhni.js:129 (20 מילים ברמה 2); hamshacha.js:175 (14 מילים)" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg (השורה) מול phone/06-stage-45s.jpg (אין שורה ואין רמז)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא מספיק לקרוא, וכשהוא מרים את העיניים מהשורה היא כבר נעלמה. לא נשאר שום דבר שמזכיר מה לעשות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "שורה של עד 5 מילים לכל צעד (קודם 'גררו דד למושב', אחר כך 'כוונו אל הכפות'), שנשארת עד שהצעד מתחיל נכון.",
+      "retest_he": "ספירת מילים בכל X.line של הפעולות; צילום אחרי 10 שניות בלי מגע: השורה עדיין שם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מתלה הכפתורים של רמה 2 עומד מאחורי הכוהן",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:1920 (rack ממערב לכיור) + grid.js:1922 (dadimStand) + dadim.js:239 (הכוהן מוצב שם)" },
+        { "type": "measure", "ref": "היטל מחושב של המתלה בטלפון בערך x281,y202: אזור הכוהן" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg (הכוהן בשמאל-מרכז, מאחוריו עמודי העץ)" }
+      ],
+      "child_impact_he": "ברמה 2 צריך להחזיק את הכפתור שקפץ במתלה. הילד לא רואה אותו כי הכוהן עומד עליו.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעביר את הכוהן אל ליד הסל (כמו שכתוב בתיעוד) או להזיז את המתלה לצד חשוף, ולוודא שאף דמות לא עומדת על חפץ שנוגעים בו.",
+      "retest_he": "צילום רמה 2 של הדדים עם דד מכוון: הכפתור הזוהר גלוי במלואו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אצבע שנייה בכל מקום היא פעולה ברמות 2-3, ולכן צביטה לזום מתנגשת",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:117 (אצבע שנייה = הכפתור, המים זורמים, השחרור נועל)" },
+        { "type": "code", "ref": "src/game/h135/mukhni.js:74 (אצבע לא על השפה = בלם)" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:10 (אצבע שנייה בכל מקום מהדקת)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות יותר נועל בטעות דד במקום לא נכון, או לוחץ בלם ונתקע.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h113/acts.js",
+      "fix_he": "האצבע השנייה פועלת רק על החפץ שלה (הכפתור, הידית, הדופן) או רק אחרי השהיה; שתי אצבעות שזזות זו מזו = זום.",
+      "retest_he": "ברמה 2 של כל עבודה: צביטה בזמן כיוון לא משנה את המצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שריטה וקנס של −20 בלי שום אזהרה מקדימה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:217 (A.out חצי שנייה = שריטה, creak, hurt)" },
+        { "type": "code", "ref": "src/game/h135/dadim-model.js:19 (RANGE 30, FORCE_T 0.5)" },
+        { "type": "code", "ref": "src/game/h135/model.js:38 (−20 כפול רמה, עד −80)" }
+      ],
+      "child_impact_he": "ילד גורר רחוק כדי לכוון, ופתאום שומע חריקה ורואה מינוס 20. הוא לא ידע שיש קצה ולא קיבל סימן לפני.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "כשמגיעים לקצה: הדד רועד, חריקה קלה וסימן על המושב, ורק אחרי עוד דחיפה שריטה. לשקול ניקוד אפס במקום מינוס לפי הפרוטוקול.",
+      "retest_he": "רצף פריימים בגרירה מעבר לקצה: סימן אזהרה לפני השריטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עמוד העץ של המוכני והכוהן מסתירים חלק מהכיור במבט העבודה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg, pc/07-stage-20s.jpg (עמוד חוצה את הכיור באמצע, הכוהן מכסה את השמאל)" }
+      ],
+      "child_impact_he": "מושבי הדדים קטנים, וחלקם מאחורי העמוד. הילד מנסה לגעת במושב ונוגע בעמוד.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "לסובב את המצלמה כך שהעמוד הדרומי לא חוצה את הכיור, או להבהיר אותו בזמן העבודה.",
+      "retest_he": "צילום הדדים: כל 12 המושבים גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ב-HUD בטלפון גופן 10.5px, כפתורים בגובה 34px וכפתור מכוסה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: gm-db font=10.5; gm-chip box h=34; צוותים covered/overlap עם מסך הבית; smallFonts=20, tightOrOverlapping=13" }
+      ],
+      "child_impact_he": "ילד לא קורא את התוויות הקטנות ונוגע בכפתור הלא נכון בפס העליון הצפוף.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "פס עליון מצומצם בזמן עבודה (ניקוד, רצף, יעד), תוויות 12px ומעלה, יעדים 48px ומרווח 8px.",
+      "retest_he": "מדידת dom בטלפון 800×360 ו-640×360: אפס small-font ואפס overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: דד, מוכני, ההמשכה, אגן הארבעים, טבעת הירח, מגלש",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:236; hamshacha.js:123, 175; pack.js:61, 113" },
+        { "type": "still", "ref": "phone/02-ready.jpg (התוויות 'שנים עשר הדדים', 'המוכני', 'ההמשכה מבור הגולה')" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה דד או מוכני, ולכן לא מבין מה בוחרים ומה בונים. הציטוטים בלשון משנה עוברים מעל הראש.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לכל מונח תמונה קטנה או הצבעה בעולם בפעם הראשונה ('דד = ברז'), וציטוט עם שורת הסבר קצרה.",
+      "retest_he": "קריאת כל שורות השלב: כל מונח מופיע לראשונה עם המחשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה השורה והמצפן מראים שני יעדים שונים, והמילה 'לילה' מבלבלת",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (השורה 'ההמשכה מבור הגולה: אל רצועת העפר, לילה', המצפן 🚰 ליד הכוהן)" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:225 + src/game/h109/director.js:738" }
+      ],
+      "child_impact_he": "באמצע היום כתוב 'לילה', והחץ מראה כיוון אחר מהטקסט. הילד לא יודע לאן ללכת קודם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:738",
+      "fix_he": "שורה אחת שמתאימה למצפן, בלי 'לילה'.",
+      "retest_he": "צילום מוכן: הטקסט והמצפן מצביעים לאותה עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ב-640×360 התווית 'ההמשכה מבור הגולה' יוצאת מהמסך",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone640.dom.overflow box=[-44,156,114,13]" }
+      ],
+      "child_impact_he": "בטלפון קטן שם העבודה חתוך.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להצמיד תוויות עולם לגבולות המסך.",
+      "retest_he": "מדידת dom ב-640×360: overflow ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון צביטה וגרירה בצד ימין במצב הליכה לא מזיזות את המצלמה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false (pinch 300→60px, drag-right-half)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg זהה ל-phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מנסה לראות את כל העזרה כדי להבין איפה הוא, ושום דבר לא זז.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:410",
+      "fix_he": "לבדוק למה הצביטה של twin לא פועלת כשהקלט מגיע מ-touch, ולחבר אותה למבט העל.",
+      "retest_he": "פרוב צביטה בטלפון במצב הליכה: zoomOutWorks=true.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הטיפול בטעויות מכבד: הניסיון הראשון חינם, זרם שנפל על הרצפה פותח את הדד מחדש, ועמדה יבשה מקבלת דד רזרבי עם הסבר (dadim.js:96-165).",
+    "worst": "בעשר השניות הראשונות של הדדים הילד מקבל משפט של 11 מילים עם מונחים לא מוכרים, והסל ויד-הרמז נמצאים מתחת למסך. אין לו מאיפה להתחיל.",
+    "prototype": "פס עליון צפוף עם 17 פקדים ותוויות 10.5px, וכוהן ועמוד עץ שעומדים על החפצים שצריך לגעת בהם: מבט עבודה שלא נבדק בטלפון.",
+    "needs_live": [
+      "האם ילד מוצא את הסל בלי עזרה",
+      "שתי ידיים ברמה 2 (דד + כפתור, גלגל + בלם) על טלפון קטן: נוחות האגודלים",
+      "צביטה בזמן עבודה ברמה 2: האם נועלת דד בטעות",
+      "קריאות המושבים הקטנים על הכיור ב-800×360",
+      "הגמר הלילי: האם ילד מבין שצריך לסובב את הגלגל",
+      "עוצמת הצלילים (נקישות, שכשוך)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הציטוט 'הגיע עת' מיוחס לתמיד א, ד. לא בטוח שזה המקום ושזה הנוסח.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו (src/game/h135/pack.js:113)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "שלב שמטפל יפה בטעות, אבל מבחינת ילד בטלפון ההתחלה שבורה: הסל ויד-הרמז של העבודה הראשונה מחוץ למסך, וההוראות ארוכות ומלאות מונחים. ברמה 2 הכוהן מסתיר את המתלה, ואצבע שנייה בכל מקום מתנגשת בצביטה. לא מאושר."
+}

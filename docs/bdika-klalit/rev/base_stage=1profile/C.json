@@ -1,0 +1,180 @@
+{
+  "row": "base:stage=1profile",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "מסך בסיס ולא משחקון: מבחני המשתנה והדיוק לא חלים. נבדק כמסך: האם יש פעולה ברורה והחלטה אמיתית.",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "na", "evidence": "code:src/game/base141/ui.js:209 (מסך DOM של מידע; הפעולה היחידה היא מעבר למשחקון)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (8 שורות זהות, אפסים ו'עוד לא נפתח', אין פעולה אחת בולטת); still:phone/02-ready.jpg (בטלפון השורות מתחת לקפל, רואים רק את הכותרת 'השיאים שלי')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/base141/ui.js:212 (שיא נקודות, מספר משחקים, כוכבים ורמה לכל משחקון)" },
+        { "test_he": "ניסיון נוסף בלי ניווט ('שבור את השיא' מוביל ישר למשחקון)", "result": "pass", "evidence": "code:src/game/base141/ui.js:226 (map.beat → goWork(k))" },
+        { "test_he": "אין זמן מת או חזרות מיותרות", "result": "pass", "evidence": "code:src/game/base141/ui.js:203 (פתיחה מיידית בהחלקה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=12 (צליל tap); code:src/game/base141/css.js:23 (כיווץ ל-94%)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/base141/ui.js:41" },
+        { "test_he": "פעולה מצליחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (צליל + כיווץ), ui.js:203 (swoosh + החלקה)" },
+        { "test_he": "כל נגיעה מסבירה מה קרה (שורה נעולה)", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[0].takenByGame=false (נגיעה בשורה נעולה: רק tap, שום דבר לא קורה); code:src/game/base141/ui.js:226 (return שקט)" },
+        { "test_he": "'מושלם' נבדל, מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code:src/game/base141/ui.js:209 (אין הצלחה/מושלם במסך הזה)" },
+        { "test_he": "לכל מסך רגע מרכזי אחד (איפיון: הכהן והמסגרת)", "result": "fail", "evidence": "code:src/game/base141/ui.js:214 (המסגרת היא טבעת box-shadow בצבע בלבד, בלי הנפשה); code:src/game/base141/ui.js:225 (Cheer פעם אחת)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "החפץ המרכזי (הכהן) בנפח תלת־ממדי אמין", "result": "pass", "evidence": "code:src/game/base141/look3d.js:140 (דמות Meshy מהסט החדש על במה עגולה); still:pc/02-ready.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "still:pc/02-ready.jpg (אין צורות זמניות; אבל ראו ממצא על המסגרת)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "הדמות מהסט החדש ובתנועה", "result": "pass", "evidence": "code:src/game/base141/look3d.js:143 (Cheer ואז idle); still:phone/01-open.jpg מול phone/02-ready.jpg (תנוחות שונות)" },
+        { "test_he": "כרטיס כהן לפי האיפיון: אייקון, תואר, מסגרת, סיכה, רקע עונתי", "result": "fail", "evidence": "code:src/game/base141/ui.js:214-221 (אין רקע עונתי, אין דרגות מסגרת); still:pc/02-ready.jpg ('עוד אין מסגרת', אין סיכה)" },
+        { "test_he": "המסך נראה כמו משחק ולא כמו אפליקציה", "result": "fail", "evidence": "still:pc/02-ready.jpg (רוב המסך: 8 פסים כחולים זהים ברוחב 1572px, בלי אייקון משחקון)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך בסיס: אין רמות ואין קושי. המסך רק מציג את רמת כל משחקון (א/ב/ג).",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "code:src/game/base141/ui.js:212" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (tap); measure:profiles.pc.eventLog.soundsByMoment.touch=[tap]" },
+        { "test_he": "צליל לפתיחת מסך", "result": "pass", "evidence": "code:src/game/base141/ui.js:203 (swoosh)" },
+        { "test_he": "צליל שונה לטעות (שורה נעולה)", "result": "fail", "evidence": "code:src/game/base141/ui.js:226 (אותו tap גם לשורה נעולה)" },
+        { "test_he": "צליל לרגע המרכזי (הכהן מריע)", "result": "fail", "evidence": "code:src/game/base141/ui.js:225 (st.play('Cheer') בלי צליל, בשונה מהבית ui.js:160)" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess (ההשתקה בהגדרות המשותפות, לא נבדקה במסך הזה)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (שיא אישי, רמה עולה)", "result": "pass", "evidence": "code:src/game/base141/ui.js:212 (שיא, כוכבים, רמה, 'שבור את השיא')" },
+        { "test_he": "רואים שיפור לאורך זמן בכל המשחק", "result": "fail", "evidence": "code:src/game/base141/catalog.js:22-27 (רק 8 משחקונים של שלבים 0–1 בטבלה); code:src/game/base141/model.js:201 (שיאים של משחקונים אחרים נשמרים ולא מוצגים)" },
+        { "test_he": "מסגרת שמשתדרגת עד 9 רמות (איפיון §10)", "result": "fail", "evidence": "code:src/game/base141/ui.js:211 (3 מסגרות קבועות בלבד, בלי עונות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "טבלת השיאים קבועה ל-8 משחקונים של שלבים 0–1",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/catalog.js:22-27" },
+        { "type": "code", "ref": "src/game/base141/ui.js:212" },
+        { "type": "code", "ref": "src/game/base141/model.js:201" }
+      ],
+      "child_impact_he": "ילד ששיחק בשלבים מאוחרים, באולם המשחקים או בבית המדרש לא רואה שם שום שיא. הפרופיל לא משקף את רוב מה שעשה, ואין לו לאן לחזור לשבור שיא.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": "src/game/base141/catalog.js:22",
+      "fix_he": "לבנות את הטבלה מכל המשחקונים שיש להם שיא (b.rec), מקובצים לפי שלב/אולם, עם 5–7 שורות במבט וגלילה.",
+      "retest_he": "לשחק משחקון משלב 5 ומשחק אולם, לפתוח את הפרופיל ולראות את שתי השורות עם השיא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה בשורה נעולה לא עושה כלום ולא מסבירה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0].takenByGame=false (רק צליל tap)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:226" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "בשמירה חדשה כל 8 השורות נעולות. הילד נוגע, שומע קליק, ושום דבר לא קורה. נראה לו שהמסך שבור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בשורה נעולה: רעד קטן, צליל 'נעול' נפרד, ובועה 'נפתח אחרי X' עם כפתור למשימה שפותחת אותו (כמו ב'אוסף').",
+      "retest_he": "שמירה חדשה, נגיעה בשורה נעולה: רואים הסבר ונשמע צליל שונה מנגיעה בשורה פתוחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרגע המרכזי של המסך (הכהן והמסגרת) חסר: מסגרת היא רק טבעת צבע",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:211-214" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "האיפיון מבקש כרטיס שחקן כמו ב-Brawl Stars: אייקון, סיכה, תואר, מסגרת שמשתדרגת ורקע עונתי. בפועל: 'עוד אין מסגרת', מלבן כחול ורשימה. אין במה להתגאות ואין מה לרצות.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "לצייר מסגרות אמיתיות (9 דרגות, כפי שבאיפיון), רקע עונתי וסיכה/תואר בולטים על הכרטיס, ולהנפיש את המסגרת בכניסה למסך.",
+      "retest_he": "צילום פרופיל עם מסגרת זהב וסיכה ובשמירה חדשה: הכרטיס נראה כמו כרטיס שחקן ולא כמו טופס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחקן חדש רואה קיר של אפסים בלי פעולה אחת ברורה; בטלפון השיאים מתחת לקפל",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:212" }
+      ],
+      "child_impact_he": "שלוש קוביות 0, שמונה שורות 'עוד לא שיחקת · עוד לא נפתח'. אין כפתור 'לעבודה' ואין שורה מודגשת. בטלפון רואים רק את הכרטיס והכותרת, וצריך לגלול כדי להגיע לשורה כלשהי.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "במצב ריק: שורה אחת מודגשת 'המשחקון הראשון שלך' עם כפתור, והשאר מקופלות. בטלפון: כרטיס מצד אחד ושיאים מהצד השני, בלי גלילה למסך הראשון.",
+      "retest_he": "שמירה חדשה ב-800×360: בלי לגלול רואים פעולה אחת ברורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורה נעולה נראית כמו פתוחה: אות רמה 'א' וכוכבים ריקים",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:212" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "אין מנעול ואין עמעום. הילד לא מבחין בין מה שאפשר לשחק עכשיו לבין מה שסגור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שורה נעולה: עמומה, עם אייקון מנעול במקום אות הרמה (כמו באוסף).",
+      "retest_he": "צילום עם משחקון פתוח אחד ושבעה נעולים: ההבדל נראה במבט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן מריע בפרופיל בלי צליל, ואין צליל 'נעול'",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:225" },
+        { "type": "code", "ref": "src/game/base141/ui.js:160" }
+      ],
+      "child_impact_he": "בבית הכהן מריע עם 'פופ', כאן בשקט. כל נגיעה נשמעת אותו דבר.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל קצר לכניסת הכהן והמסגרת, וצליל נפרד לשורה נעולה.",
+      "retest_he": "יומן הצלילים בכניסה לפרופיל ובנגיעה בשורה נעולה מראה שני שמות שונים מ-tap.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכהן התלת־ממדי מהסט החדש על במה עם זרקור, זז ומריע; 'שבור את השיא' מוביל ישר למשחקון.",
+    "worst": "בשמירה חדשה המסך הוא רשימה של אפסים ושורות נעולות שלא מגיבות, ובטלפון הרשימה מתחת לקפל.",
+    "prototype": "המסגרת (טבעת צבע), היעדר רקע עונתי וסיכה, וטבלה קבועה של 8 משחקונים בלבד: נראה כמו שלד של מסך ולא כמו כרטיס שחקן.",
+    "needs_live": ["חלקות התנועה של הכהן והחלקת המסך", "עוצמת הצלילים", "סיבוב הכהן בגרירה בטלפון", "האם ילד מבין מה עושים במסך הזה בלי הסבר"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך פרופיל עובד ונקי, עם כהן תלת־ממדי טוב וקישור ישיר לשבירת שיא. אבל הוא רחוק מכרטיס השחקן שבאיפיון: אין מסגרות מדורגות ורקע, הטבלה קבועה ל-8 משחקונים, ובשמירה חדשה אין פעולה ברורה ונגיעות לא מגיבות. לא מאושר."
+}

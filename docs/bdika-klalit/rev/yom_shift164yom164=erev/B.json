@@ -1,0 +1,179 @@
+{
+  "row": "yom:shift164yom164=erev",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על הפשפש וכפתורי הכרטיסים עובדים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0] (קליק על הפשפש, צליל creak אחרי 6ms זמן קיר); still:pc/09-end-budget.jpg (כפתור 'יוצאים לעבודה' DOM)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, dist 45.18→45.18 (בשלב הסרט והכרטיסים); code:src/game/h109/director.js:391 (הגלגלת פועלת רק כש-phase==='act')" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].after.look.u=0,yaw=0 (התזוזה שנמדדה היא הסרט עצמו, אותה תזוזה בדיוק גם בטלפון); code:src/game/h109/director.js:338 (contextmenu נחסם רק ב-act/walk); בתוך תחנה: קנבס act3d חוסם את המבט הימני (shared.md §2)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/h109/director.js:399 (המקש היחיד: Esc בתוך מבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; ממשק לא נשבר", "result": "fail", "evidence": "measure:profiles.pc.dom.controls כל כפתורי ה-HUD כולל 'תפריט' coveredBy=canvas.h109-ui.h157-wicket; still:pc/02-ready.jpg" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל שלב (גלגלת, צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks / probes[wheel-out].zoomOut=false; measure:profiles.phone.controls.probes[pinch-zoom-out].zoomOut=false; בתוך תחנה הגלגלת מגיעה למבט על (code:src/game/h109/director.js:390-398) אבל זה לא נבדק בצילום" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg (לוח היום נראה כפס דק מאחורי קירות, כבשים בקווי מתאר דרך קיר); measure:profiles.pc.stills[07].cam.dist=35 מול 10 בעמדה שבקוד (code:src/game/world/grid.js:2447)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות אותו והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg ו-phone/05-play-early.jpg: לוח היום (התוכן היחיד של ערב שבת לשחקן חדש) לא קריא" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: הרובוט לא הגיע לאף תחנה (profiles.pc.play.stations=[], steps=0)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:438-446 (בערב שבת: מבט על העיר והנרות, ואז SB.finale); לא צולם" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/pack164.js:83 (אחרי 12 שניות כל קליק בכל מקום פותח את הפשפש) ו-:115 (נפתח לבד אחרי 60 שניות); measure:profiles.pc.eventLog.sounds levelUp + vibrate [20,40,30] על קליק אחד" },
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: לא צולמה תחנה" },
+        { "test_he": "משקל מורגש (תקיעות: נשיפה ארוכה, טבעת קול שנסדקת)", "result": "unknown", "evidence": "code:src/game/h162/act-shabbat.js:36-37 (blow לפי גובה הגרירה, short/cracked); דורש בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2457 (תחנת התקיעות בספר הכתובות, BOOK.sB6.tekiot); still:pc/01-open.jpg (הר הבית בלילה)" },
+        { "test_he": "התוכן של היום (ערב שבת: שש תקיעות) באמת נכנס למשמרת", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (משמרת לימוד מחזירה לפני הוספת עבודות היום); code:src/game/index.js:403 (הקישור מוחק את השמירה ולכן תמיד learn1); measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]; still:pc/09-end-budget.jpg (אין שורת 📅 בכרטיס)" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "unknown", "evidence": "code:src/game/h162/world162.js:23 (הלוח מוחלף רק כשמפתח היום משתנה, לא מוסר בסוף); לא צולם סוף משמרת" },
+        { "test_he": "יציאה באמצע לא מוחקת; אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:420 (משמרת שמורה ממשיכה מהתחנה הבאה); דרך הקישור כל טעינה מוחקת (index.js:403); מצבי קצה לא רצו" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:v2.errors edge cases skipped" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors edge cases skipped; code:src/game/index.js:403" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:115 (הפשפש נפתח לבד אחרי 60 שניות); הכרטיס מחכה לקליק בלבד (pack164.js:51) - הרובוט לא לחץ, לא באג" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ערב שבת לא משנה את המשמרת: התקיעות לא נכנסות לשחקן שנכנס מהקישור",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49" },
+        { "type": "code", "ref": "src/game/index.js:403" },
+        { "type": "measure", "ref": "profiles.pc.play.shift = {role: learn1, seq: [siyur, kiyor, olah]}" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד שבוחר 'ערב שבת' מקבל משמרת לימוד רגילה (סידור, כיור, עולה). שש התקיעות לא מופיעות. ההבדל היחיד הוא שורה על לוח שלא רואים וסצנת סיום קצרה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "כשהיום נכפה (#yom164) או כשזה יום מיוחד, להוסיף את תחנת היום גם למשמרת לימוד, או לדלג על משמרות הלימוד בקישור של יום.",
+      "retest_he": "לפתוח #shift164#yom164=erev בשמירה חדשה: בכרטיס המשמרת מופיעה שורת 📅 ותחנת התקיעות מגיעה בסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח היום מצולם מ-35 יחידות מאחורי קירות: המצלמה נדחפת אחורה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:126 (near(X,false) לפני dayBoard בשורה 128)" },
+        { "type": "code", "ref": "src/main.js:1131 (closeCam: minDistance חוזר ל-35)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2447 (עמדת הלוח: מרחק ~10)" },
+        { "type": "measure", "ref": "profiles.pc.stills[07-play-early].cam.pos=[-132.73,26.1,-42.17], dist=35 = כיוון השוט בדיוק, מוכפל ל-35" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "כתוב 'היום: ערב שבת. שש תקיעות', אבל על המסך קיר אבן חשוך ופס לבן דק. הלוח לא נקרא. המצלמה נשארת שם גם בכרטיס המשמרת.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h162/pack162.js:122-124 (אותו סדר בגל 6)",
+      "fix_he": "להחזיק את closeCam בזמן לוח היום (להעביר את near(X,false) אחרי dayBoard), או שוט הלוח יחזיק מפתח משלו.",
+      "retest_he": "צילום 07 מראה את הלוח מקרוב, הכיתוב קריא, ומרחק המצלמה כ-10.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום ואין מבט בכל שלבי הסרט והכרטיסים",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].after.look.u=0 (התזוזה היא הסרט עצמו)" },
+        { "type": "code", "ref": "src/game/h109/director.js:391" }
+      ],
+      "child_impact_he": "בפתיחה (עד דקה מול הפשפש), בלוח היום, בכרטיסים ובהליכה בין תחנות הגלגלת והצביטה לא עושות כלום. ילד שרוצה לראות איפה הוא בהר לא יכול.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:391",
+      "fix_he": "לאפשר את הגלגלת ואת הצביטה גם בשלב film כשאין נעילה קולנועית, עם חזרה לשוט.",
+      "retest_he": "גלגלת אחורה מול הפשפש ומול כרטיס המשמרת: המצלמה עולה, וגלגלת קדימה מחזירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: כפתור ימני לא מסתכל סביב, ואין מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].after.look = {u:0,yaw:0}" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:347 (hudEl מדלג על .h109-ui, כולל קנבס act3d)" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה גרירה ימנית ו-WASD ולא קורה כלום. זה מרגיש כמו אפליקציה של טלפון ולא משחק מחשב.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:347",
+      "fix_he": "כפתור ימני = מבט גם מעל קנבס act3d; מקשים: Esc/רווח לדילוג על סרט, Enter לכרטיס, חיצים למבט.",
+      "retest_he": "גרירה ימנית בתוך תחנת התקיעות: LOOK.yaw משתנה, אין תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפשפש נפתח בכל קליק אחרי 12 שניות ונותן חגיגת 'מושלם' על קליק",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:83" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:86" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:115" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: creak + levelUp, vibrate 20 ואז [20,40,30], הכול ב-tGame 5271" }
+      ],
+      "child_impact_he": "קליק אחד מקבל צליל עליית רמה ורטט של 'מושלם'. אין כאן כישור, והחגיגה מאבדת ערך.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h157/pack157.js (אותו פשפש בגלים קודמים)",
+      "fix_he": "לפתוח את הפשפש בגרירה (כמו הבריח) ולשמור את X.perfect לצעד שנעשה בדיוק.",
+      "retest_he": "קליק אקראי במסך אחרי 12 שניות לא פותח; אין levelUp על קליק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן הפשפש כל ה-HUD מכוסה, גם כפתור התפריט",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket (כולל gm-rb 'תפריט')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:70 (קנבס מסך מלא, z-index 55, pointer-events auto)" }
+      ],
+      "child_impact_he": "עד דקה אי אפשר לפתוח תפריט או השתקה. הקליק על התפריט נבלע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "קנבס שתופס רק את אזור הפשפש, או z-index מתחת ל-HUD העליון.",
+      "retest_he": "קליק על 'תפריט' בזמן הפשפש פותח את התפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב בנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready] calls=365, triangles=1,311,358 (תקציב 300 / 500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready] calls=610, triangles=2,591,324" }
+      ],
+      "child_impact_he": "לא ידוע. אפשר שבטלפון ישן המשמרת תהיה איטית.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "למדוד במכשיר אמיתי; אם יש פגיעה, להוריד את העיר הרחוקה והנרות לאיחוד גאומטריה.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בשלב הפתיחה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין שגיאות קונסול, והמשמרת לא נתקעת: הפשפש נפתח לבד אחרי דקה והכרטיסים עובדים בקליק.",
+    "worst": "הקישור של ערב שבת לא מביא את ערב שבת: שחקן חדש מקבל משמרת לימוד בלי התקיעות, ולוח היום מצולם מאחורי קיר.",
+    "prototype": "הפתיחה והמעברים: מסך חשוך, מצלמה שנדחפת ל-35 יחידות, אין זום ואין מקלדת בשלבי הסרט.",
+    "needs_live": ["תחנת התקיעות עצמה במחשב: כיוון בשמאל ונשיפה בימין עם עכבר אחד", "הגלגלת למבט על בתוך תחנה", "רענון באמצע משמרת שלא מהקישור", "FPS בטלפון", "האם ילד מבין מה קרה בסוף ערב שבת"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הקישור לערב שבת מוחק את השמירה ותמיד מתחיל במשמרת לימוד, ומשמרת לימוד מדלגת על עבודות היום, אז שש התקיעות לא מגיעות לעולם. לוח היום מצולם מרחוק מאחורי קיר בגלל סדר שחרור המצלמה. במחשב אין זום בשלבי הסרט, אין מבט בכפתור ימני ואין מקלדת."
+}

@@ -1,0 +1,121 @@
+{
+  "row": "yom:shift164yom164=shulchani",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (משמרת לימוד לא מקבלת את תחנת היום) | measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah]; במשחקון השולחנים עצמו יש משתנה (אילו מטבעות) אבל הוא לא מגיע לשחקן" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — השורה אומרת 'שולחנות השקלים' ואין שולחן, אין שקלים ואין מה לעשות" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:285,298-306 — ארנק קבוע {3 דינר, 6 מעות}, יעד 12, תקרה 40 נקודות; פותרים פעם אחת ונגמר" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — הרובוט לא הגיע לתחנה" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "measure:profiles.pc.play.timedOut=true, steps=0, stations=[] — 60 שניות של פתיחה, פשפש וכרטיס בלי עבודה" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dGameMs=0 (creak, הפשפש)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "unknown", "evidence": "guess — לא נצפתה תחנה; בטלפון ההקשה על 'יוצאים לעבודה' לא נלקחה (measure:profiles.phone.eventLog.inputs[1].takenByGame=false)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:366 (צליל chime + מילה 'הקורה שווה'), הקורה נוטה בציור :404" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "unknown", "evidence": "guess — דרך A.drain המשותף (shared.md §6), לא נבדק בתחנה הזו" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h164/pack164.js:458 (perfectScreen רק בסוף המשמרת)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:402-418 — המאזניים, הכפות והמטבעות הם קווים ועיגולים על קנבס דו־ממדי; still:pc/02-ready.jpg — הפשפש הוא לוח חום שטוח" },
+        { "test_he": "אבן, עץ, מתכת, זהב נבדלים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:414-418 — דינר = עיגול אפור, מעה = עיגול כתום; אין חומר" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:419 — הלקוחות הם אימוג'י 🧑" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg, still:pc/08-play-mid.jpg — כמעט שחור, קו לבן אנכי לא מזוהה במרכז" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:331 — הכוהן מוצב ליד הלשכה (KU.lishka) ולא ליד השולחן (KU.shulchani, src/game/world/grid.js:2542); אין כוהן נראה ב-pc/07, pc/08" }
+      ] },
+    "8": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:286 (M.customers = lv) — רק עוד לקוח; הארנקים קבועים (PURSES, :272)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:393 — אותה שורת רמז בכל הרמות" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:299-306 — אין עונש מעבר לניקוד" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "meta.levels=[] — אין צילומי רמות" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:337-338 (pop בהנחה, ui בהחזרה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:366 chime" },
+        { "test_he": "צליל למושלם שונה מהצלחה", "result": "unknown", "evidence": "guess — תלוי ב-A.drain המשותף" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:335 thud בהטיה" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "guess — finishAct משותף (h157/kit157.js:77)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:335 + :366 — 'שקלו' מנגן chime וגם האירוע even מנגן chime: שני צלילים זהים באותו רגע" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess — הגדרות משותפות, לא נבדק" }
+      ] },
+    "14": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h164/kit164.js:3 ('No randomness') + m-shana.js:272 — אותם ארנקים באותו סדר בכל פעם" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:284 — תקרה 40 נקודות, אחרי פעם מושלמת אין לאן לעלות" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/plan164.js:166 — רק kupotOpen של התרומה נשמר; לשולחן אין שום עקבה" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "תחנת היום (השולחנים) לא מופיעה במשמרת שהקישור פותח", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/plan164.js:49 — learn* מחזיר בלי itemsOf(yom)" },
+                    { "type": "code", "ref": "src/game/index.js:409 — #yom164 מוחק את השמירה, ולכן learned=0 ותפקיד learn1 (src/game/h160/plan160.js:105)" },
+                    { "type": "measure", "ref": "profiles.phone.play.shift.seq=[siyur,kiyor,olah]; profiles.pc.play.stations=[]" },
+                    { "type": "still", "ref": "phone/07-shift-card.jpg — הכרטיס: 🐑💧🔥 בלי 🪙" } ],
+      "child_impact_he": "הילד בוחר 'השולחנים', רואה שורה 'שולחנות השקלים', ומקבל משמרת לימוד רגילה. המשחקון של היום פשוט לא קיים בשבילו.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49 (וגם src/game/h162/plan162.js:53)",
+      "fix_he": "כשיום נכפה בקישור, או כבר במשמרת הלימוד, להוסיף את תחנת היום לרצף (או לדלג על משמרות הלימוד).",
+      "retest_he": "לפתוח #shift164#yom164=shulchani משמירה נקייה ולוודא ש-🪙 בכרטיס ושהתחנה נפתחת.", "needs_live": false },
+    { "title_he": "שולחן השקלים מצויר דו־ממדי: קווים, עיגולים ואימוג'י", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:402-419 (A.seg/A.disc/A.text '🧑')" },
+                    { "type": "code", "ref": "src/game/h164/act-shana.js:330-331 — המצלמה והכוהן בלשכה, לא בשולחן (grid.js:2542)" } ],
+      "child_impact_he": "המאזניים והמטבעות נראים כמו ציור על זכוכית מעל העולם, לא כמו שולחן חלפנים אמיתי. אין מטבע שמרגיש כבד.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js stationAct (ציור act3d בגלים 4–8)",
+      "fix_he": "שולחן, מאזני כפות ומטבעות תלת־ממדיים בעולם במקום KU.shulchani, מצלמה עליהם, וכוהן או שולחני שעובד ליד.",
+      "retest_he": "צילום 800×360 של התחנה: מאזניים בנפח, מטבע כסף ומטבע נחושת נבדלים, דמות ליד השולחן.", "needs_live": false },
+    { "title_he": "המכניקה רדודה: ארנק קבוע, פתרון אחד, נגמר בשלוש הקשות", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-shana.js:272 PURSES, :285, :298-306" } ],
+      "child_impact_he": "ברמה 1 יש לקוח אחד: שני דינרים לכף ו'שקלו'. אחרי פעם אחת יודעים את התשובה בעל פה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ארנקים משתנים, מטבעות שונים במשקל (שחוקים, מטבע זר), עמלת קולבון שצריך להחזיר, ולקוחות בתור עם לחץ רך.",
+      "retest_he": "שתי הרצות ברצף נותנות ארנקים שונים, וברמה 1 יש לפחות שתי החלטות.", "needs_live": true },
+    { "title_he": "הרמות רק מוסיפות לקוח", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-shana.js:286 M.customers = lv" } ],
+      "child_impact_he": "רמה 3 היא אותו תרגיל שלוש פעמים. אין כלל חדש ואין סיבה להרגיש שהשתפרתי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 2: עודף וקולבון; רמה 3: מטבע חשוד או מטבע שחוק שצריך לזהות. העזרה (צל המשקל הנכון) יורדת.",
+      "retest_he": "טבלת רמות בקוד שבה כל רמה מוסיפה כלל.", "needs_live": false },
+    { "title_he": "העולם במשמרת כמעט שחור, הפשפש לוח שטוח, אין כוהן שעובד בפריים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "רואים מסך כהה עם כבשים עמומים וקו לבן מוזר. לא ברור איפה אני ומה לעשות.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h157/pack157.js:49-80 (wicket) ו-night() ב-pack164.js:41",
+      "fix_he": "תאורת לפידים שמאירה את אזור העבודה, פשפש בעובי עם מסגרת, וכוהנים שעובדים בתוך הפריים.",
+      "retest_he": "צילומי המשמרת: אזור העבודה מואר, דמות שעובדת נראית.", "needs_live": false },
+    { "title_he": "אין סיבה לחזור: בלי אקראיות ובלי עקבה בעולם", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/kit164.js:3" }, { "type": "code", "ref": "src/game/h164/plan164.js:166" } ],
+      "child_impact_he": "כל ביקור זהה, והתוצאה לא נשארת בשום מקום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ערימת שקלים שגדלה בלשכה לפי מה שנאסף, ושיא אישי לזמן או לדיוק.",
+      "retest_he": "אחרי שתי משמרות: יותר שקלים נראים בעולם.", "needs_live": false },
+    { "title_he": "חגיגת 'מושלם' על הקשה פשוטה על הפשפש", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.sounds: levelUp + vibrate [20,40,30] ברגע ההקשה" }, { "type": "code", "ref": "src/game/h157/pack157.js:71" } ],
+      "child_impact_he": "הקשה בלי מיומנות מקבלת אותה חגיגה כמו הצלחה אמיתית, והחגיגה מאבדת ערך.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h157/pack157.js:71",
+      "fix_he": "על הפשפש: חריקה וניצוץ בלבד; X.perfect רק אחרי מיומנות.",
+      "retest_he": "יומן אירועים: אין levelUp בהקשת הפשפש.", "needs_live": false },
+    { "title_he": "שני צלצולים זהים ברגע 'שקלו'", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:335 ו-:366" } ],
+      "child_impact_he": "צליל ההצלחה נשמע כפול ועמום.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל אחד באירוע even, וצליל שונה להחלפת לקוח.",
+      "retest_he": "יומן צלילים: chime אחד בלבד לכל שקילה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון עצמו טוב: לאזן כף מאזניים מול משקל מחצית השקל, עם קורה שנוטה ומשוב 'כבדה מדי / קלה מדי' (act-shana.js:365).",
+    "worst": "הקישור לא מביא את תחנת השולחנים בכלל: שמירה נקייה נותנת משמרת לימוד בלי תחנות היום (plan164.js:49).",
+    "prototype": "השולחן, המאזניים והמטבעות מצוירים בעיגולים וקווים דו־ממדיים עם אימוג'י, והמצלמה מכוונת ללשכה ולא לשולחן.",
+    "needs_live": [ "האם ילד נהנה מהשקילה", "תחושת משקל המטבעות והקורה", "עוצמת הצלילים", "האם ההקשה על 'יוצאים לעבודה' בטלפון נלקחת (ביומן לא נלקחה, אולי תזמון רובוט)", "קצב המשמרת כולה עד התחנה" ]
+  },
+  "sources_flags": [
+    { "claim_he": "המשחק שם את השולחנים במקדש גם בט״ו באדר, אבל בט״ו הם ישבו במדינה ורק בכ״ה במקדש.", "rule_or_source": "שקלים א, ג: \"בחמשה עשר בו שולחנות היו יושבין במדינה, בעשרים וחמשה ישבו במקדש\"; cal164.js:76 מחזיר shulchani לשני התאריכים", "verified": false },
+    { "claim_he": "השולחנים לקחו קולבון (עמלת חילוף), והמשחקון משמיט אותו; השקילה במאזניים היא המחשה ולא מקור.", "rule_or_source": "שקלים א, ו (קולבון)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הקישור פותח משמרת לימוד בלי תחנת השולחנים, כך שהמשחקון של היום לא מגיע לילד. גם בקוד התחנה עצמה דקה: ארנק קבוע, פתרון אחד, רמות שמוסיפות רק לקוח, וציור דו־ממדי של עיגולים ואימוג'י. לא מאושר."
+}

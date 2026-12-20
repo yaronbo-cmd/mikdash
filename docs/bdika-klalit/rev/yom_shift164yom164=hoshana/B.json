@@ -1,0 +1,206 @@
+{
+  "row": "yom:shift164yom164=hoshana",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "measure:profiles.phone.play.unpressable[0]={button:'יוצאים לעבודה',pointerEvents:'none',topElement:'CANVAS'} ; still:pc/09-end-budget.jpg (הכרטיס עדיין פתוח אחרי 82 שניות) ; code:src/game/h109/director.js:491 + src/game/h164/pack164.js:51-53" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1) ; still:pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].turnDeg=97.3, cameraReturned=false ; still:pc/04-right-drag.jpg (קיר חשוך, היעד לא בפריים) ; code:src/game/h109/director.js:338 (contextmenu נחסם רק ב-act או walk, לא ב-film: השערה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "test_he": "פעולה דו־ידנית אפשרית בעכבר", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:305 + src/game/h164/act-moadim.js:391,407 + src/game/h139/act3d.js:106-116 (עכבר = אצבע אחת)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (כרטיס DOM על מסך חשוך) ; measure:profiles.pc.hud.smallText (10.5px בסרגל העליון)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false ; measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out zoomOut=false, רק סיבוב 110°)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים", "result": "fail", "evidence": "still:pc/04-right-drag.jpg ; measure:profiles.pc.controls.cameraReturned=false, backToWork=null" },
+        { "test_he": "המצלמה לא תקועה ולא חותכת גאומטריה / קיר לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כל הפריים קיר, בזמן לוח היום) ; still:pc/04-right-drag.jpg (כבשים נראים דרך קיר: השערה לחיתוך)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "unknown", "evidence": "guess: תחנת הערבות לא הגיעה במחשב; play.stations=[]" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: אין צילומי תחנה במחשב" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h164/m-moadim.js:270-285 (חישוב נשען/מחליק/צונח של הערבה מנוסחה, לא נראה בצילום)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: התחנה לא צולמה" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h164/m-moadim.js:318-327 (קפיץ ומרסן לנדנוד הראש) ; דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:296-316 (כל טעות נספרת ומורידה דירוג g3) ; אבל ההקפות (שבע) בלי ניקוד, רק החזקת עכבר: m-moadim.js:329-333" },
+        { "test_he": "התחנה של היום בכלל מגיעה במשמרת הזו", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 ; still:pc/09-end-budget.jpg (🔥💧🐑 בלי 🌿)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg (בית המוקד, הפשפש) ; code:src/game/h164/act-moadim.js:385 (עמדה ליד המזבח מ-ARV)" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:422 (הערבות נבנות בתוך A.G) + src/game/h139/act3d.js:183 (A.G מוסר בסוף המשחקון)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "תחנת משמרת, אין בנייה; אין צילומי סוף (play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/index.js:409 (כל טעינה עם #shift164/#yom164 מוחקת את השמירה)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    },
+    "16": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[]" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "measure:profiles.phone.play.unpressable ; still:pc/05,06,09 (הכרטיס נשאר) ; code:src/game/h164/pack164.js:51 (card בלי timeout)" },
+        { "test_he": "הקשות מהירות לא שוברות", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped)" },
+        { "test_he": "רענון לא שובר ולא מאבד", "result": "fail", "evidence": "code:src/game/index.js:409" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כפתור 'יוצאים לעבודה' לא לחיץ: המשמרת לא מתחילה",
+      "dim": 16, "severity": "S0",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0]: pointerEvents=none, topElement=CANVAS (הקשה אמיתית לא לחצה, הרובוט השתמש ב-click פנימי)" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg, pc/06-after-keys.jpg, pc/09-end-budget.jpg (הכרטיס עומד עד הסוף; play.cards=[], stations=[])" },
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none}) + src/game/h164/pack164.js:51-53 (הכרטיס מקבל class h109-ui ואין לו pointer-events:auto, הכפתור יורש none)" }
+      ],
+      "child_impact_he": "הילד לוחץ על הכפתור הזהוב ושום דבר לא קורה. המשמרת תקועה על הכרטיס ואין דרך להמשיך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491 ; אותו card() ב-h157/pack157.js:39, h160/pack160.js:46, h161/pack161.js:48, h162/pack162.js:49",
+      "fix_he": "להוסיף pointer-events:auto לכרטיס (או לכפתורים שלו) בכל ה-card() של שלב ב, ולתת פוקוס לכפתור הראשי כדי ש-Enter יעבוד.",
+      "retest_he": "הקשה אמיתית בעכבר ובמגע על 'יוצאים לעבודה' ועל לוח התפקידים; elementFromPoint מחזיר את הכפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הושענא רבה לא משוחק: הערבות לא נכנסות למשמרת",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409 (הקישור מוחק שמירה) → learned=0 → src/game/h160/plan160.js:105 defaultRole='learn1' → src/game/h164/plan164.js:49 (במשמרת לימוד חוזרים לפני שמוסיפים את עבודות היום)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' 🔥💧🐑 בלי 🌿 ובלי שורת היום)" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg (השורה מבטיחה 'הערבות: שבע הקפות')" }
+      ],
+      "child_impact_he": "כתוב לו 'היום הושענא רבה, שבע הקפות', אבל הוא מקבל משמרת לימוד רגילה בלי ערבות. הקישור של הפריט לא מגיע לתוכן של הפריט.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49 (כל 21 שורות היום)",
+      "fix_he": "בכפיית יום: להוסיף את עבודות היום גם למשמרת לימוד, או להתחיל את הקישור עם learned=2.",
+      "retest_he": "לפתוח #shift164#yom164=hoshana בשמירה נקייה: בכרטיס המשמרת מופיע 🌿 הערבות, והתחנה נפתחת עם שבע הקפות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בערבות רמה 2-3 אי אפשר לעבור את השער בעכבר",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:305 (בחלון השער חייבים tilt>=0.6 תוך כדי הליכה, אחרת נתקעים וחוזרים אחורה)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:391,407 (הליכה = אצבע בחצי שמאל, הטיה = אצבע בחצי ימין, בו בזמן)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-116 (לעכבר pointerId אחד: אצבע אחת בלבד)" }
+      ],
+      "child_impact_he": "במחשב הענף נתקע במשקוף שוב ושוב ('צעד אחורה, והטו'), והילד לא יכול לסיים את התחנה. אין מקש חלופי.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "חלופה לעכבר: מקש או כפתור ימני להטיה בזמן שהשמאלי הולך, או הטיה שנשארת אחרי שחרור.",
+      "retest_he": "רמה 2 בעכבר בלבד (#b164=aravot2): עוברים את השער בלי מגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה במחשב ובנייד בפתיחת המשמרת",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1)" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false (הצביטה רק סובבה 110°)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "הגלגלת לא עושה כלום. הילד לא יכול לראות איפה הוא בהר.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js בלי גלגלת; main.js:509)",
+      "fix_he": "גלגלת וצביטה לסקירה גם בפתיחה ובהליכה של המשמרת, עם 'חזרה לעבודה'.",
+      "retest_he": "גלגלת אחורה בכל שלב של המשמרת: המצלמה עולה ויש 'חזרה לעבודה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה מסתכלת על קיר ולא חוזרת",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (כל המסך קיר בזמן לוח היום)" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.cameraReturned=false, backToWork=null" }
+      ],
+      "child_impact_he": "אחרי הפשפש הילד רואה קיר חשוך. אחרי גרירה ימנית המצלמה נשארת מסובבת ואין כפתור חזרה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h164/pack164.js:118-121 (הפתיחה: near(false) בלי shot חדש)",
+      "fix_he": "בסוף הפתיחה לכוון את המצלמה לחצר ולכהן; אחרי מבט ימני לחזור לבד או להציג 'מבט רגיל'.",
+      "retest_he": "צילום אחרי הפשפש ואחרי גרירה ימנית: היעד בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את כל ההתקדמות",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409 (B164_ON בלי __B164_KEEP: store.remove בכל טעינה)" },
+        { "type": "measure", "ref": "v2.errors=['edge cases skipped: row time budget'] (לא נבדק בפועל)" }
+      ],
+      "child_impact_he": "ילד שמרענן או חוזר לקישור מתחיל מאפס, כולל משמרות הלימוד.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/index.js:409",
+      "fix_he": "לא למחוק שמירה כשהכתובת נשארת אותה כתובת אחרי רענון, או לשמור את הקישור למצב בדיקה בלבד.",
+      "retest_he": "רענון באמצע תחנה: המשמרת והכוכבים נשארים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הערבות שהילד העמיד נעלמות בסוף התחנה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:422 (A.cyl בתוך A.G, ההערה אומרת 'נשאר עומד')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:183 (A.G מוסר ב-dispose)" }
+      ],
+      "child_impact_he": "הערבות שהוא העמיד ליד המזבח לא נשארות בעולם, למרות שזה מה שהוא בנה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעביר את הערבות שעמדו לעולם (world162/world157) ולשמור ב-st את מספרן לאותו יום.",
+      "retest_he": "סיום התחנה וזום החוצה: הערבות עומדות סביב המזבח, גם אחרי טעינה באותו יום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מקלדת לא עושה כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:53 (הכפתור לא מקבל focus, לכן גם Enter לא עוזר מול הכרטיס התקוע)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חצים, רווח או Enter ואין תגובה.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "Enter/רווח לכפתור הראשי של כרטיס, חצים או WASD להליכה בהקפות.",
+      "retest_he": "מקלדת בלבד מהפתיחה ועד התחנה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=610, triangles=2595812" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=365, triangles=1306870 (תקציב: 300 / 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד עולם לילה מחוץ לבית המוקד.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בפתיחה ובתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הפשפש בפתיחה מגיב מיד בצליל, רטט וניצוצות (eventLog: creak תוך 14ms), ומודל הערבות בקוד הוא פיזיקה אמיתית של נשען, החלקה ונדנוד.",
+    "worst": "כפתור 'יוצאים לעבודה' לא לחיץ, והמשמרת נתקעת. וגם אם עוברים, משמרת הלימוד בשמירה נקייה לא כוללת את הערבות בכלל.",
+    "prototype": "תחנת הערבות מצוירת על קנבס דו־ממדי (אמוג'י 🧒 ו-🌿, מלבנים למזבח) והערבות בעולם הן גלילים ירוקים; ההקפות הן החזקת עכבר בלי ניקוד.",
+    "needs_live": ["תחושת המשקל של הערבה הנוחתת", "קצב שבע ההקפות והאם זה משעמם", "FPS בטלפון אמיתי", "האם תפריט ההקשר נפתח בגרירה ימנית בשלב הפתיחה", "רענון וכניסה חוזרת (לא נבדקו)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשמרת נתקעת על הכרטיס הראשון כי הכפתור לא מקבל לחיצה (S0, בכל שלב ב). בקישור הזה הערבות של הושענא רבה בכלל לא נכנסות למשמרת, ובמחשב אין זום, אין מקלדת, ושער הערבות ברמה 2-3 בלתי עביר בעכבר. לא מאושר."
+}

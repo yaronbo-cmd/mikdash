@@ -1,0 +1,596 @@
+{
+ "row": "b162:b164=masuot1",
+ "reviewer": "C",
+ "itemType": "shift",
+ "scores": {
+  "1": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:88 ברמה 1 אין תנאי ראייה בשום קישור, ולכן sees() תמיד אמת (src/game/h162/m-rc.js:112). הניפה רק צריכה להמשיך עד סף (src/game/h162/m-rc.js:118,124). המבט שמאלה לא משנה דבר (src/game/h162/act-rc-regel.js:103,120)"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "unknown",
+     "evidence": "still:phone/06-play-mid.jpg השורה 'כרכו את הלפיד: גררו כל חומר אל הכלונס, בסדר' ברורה, אבל הסדר לא מוצג לפני טעות (code:src/game/h162/m-rc.js:101-102). הרובוט לא שיחק: measure:profiles.pc.play.events=[]"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:126 כל קישור שווה 40 בלי קשר לגודל הלהבה או לחלקות. code:src/game/h162/m-rc.js:118 החלקות רק מאטה (jerk חסום ב-0.8, הדרך מצטברת בלי גבול)"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "unknown",
+     "evidence": "measure:v2.errors=['edge cases skipped: row time budget']"
+    },
+    {
+     "test_he": "אין חזרות מיותרות / זמן מת",
+     "result": "unknown",
+     "evidence": "guess: ארבע פעמים אותה הנפה ואותה לחיצה ברמה 1 (code:src/game/h162/m-rc.js:88)"
+    },
+    {
+     "test_he": "האם ילד ירצה שוב",
+     "result": "unknown",
+     "evidence": "דורש בדיקה חיה"
+    }
+   ]
+  },
+  "2": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית לכל קלט תוך 100ms",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא נגע במשחקון). בקוד הלהבה גדלה בכל פריים של הנפה: code:src/game/h162/act-rc-regel.js:105,136"
+    },
+    {
+     "test_he": "אין נעילת קלט שהמכניקה לא מחייבת",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-rc-regel.js:91-101 אין נעילה בין פעולות"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-rc-regel.js:94,108 fanfare + רטט [20,40] + שורת טקסט + X.hit (src/game/h139/act3d.js:80)"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:88,126 ברמה 1 כל קישור זהב תמיד, כך שאין טוב מול מושלם"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:52 → src/game/h157/kit157.js:79 X.perfect רק ב-done"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.bursts={} אין רצף פריימים"
+    },
+    {
+     "test_he": "שום מצב לא משתנה בשקט",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:118 בטלפון שורת החומרים שנכרכו מצוירת ב-y=210 ומיד מעליה המגשים ב-A.H-150=210, כך שההתקדמות מכוסה; still:phone/06-play-mid.jpg הלפיד עצמו מוסתר מאחורי פס הרמז"
+    }
+   ]
+  },
+  "3": {
+   "score": 1,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:90 build לא בונה שום עצם תלת־ממדי. code:src/game/h162/act-rc-regel.js:80,118 החומרים הם אימוג'י (🪵🌿🧶🪢). code:src/game/h162/kit162.js:25 הלהבה היא שלושה עיגולים. code:src/game/h162/act-rc-regel.js:135 המוט הוא קו של 7 פיקסלים. still:pc/07-play-early.jpg"
+    },
+    {
+     "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg ארז = אימוג'י גדם, נעורת פשתן = כדור צמר ורוד"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h162/kit162.js:31 ההרים הם משולשים רכים דו־ממדיים; code:src/game/h162/act-rc-regel.js:117 הירח הוא שני עיגולים"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg הלפיד (גדם) חצי מוסתר מאחורי פס הרמז; העולם מאחור כהה כמעט לגמרי"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:163 X.kohen(false); code:src/game/h162/act-rc-regel.js:90 אין kohenMesh. אף אחד לא מניף את הלפיד"
+    },
+    {
+     "test_he": "המשחקון בעולם ולא על רקע כהה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:89,116 מצלמת המפה (420,900,700) ומעליה שכבה כהה rgba(5,8,25,.72); still:pc/07-play-early.jpg"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)",
+     "result": "pass",
+     "evidence": "code:src/game/h162/m-rc.js:89-90 רמה 2: ערפל דורש מוט גבוה, כתף ההר מחייבת עמידה במזרח; רמה 3: עמידה במערב וגבעת ביניים"
+    },
+    {
+     "test_he": "רמות 2 ו-3 נבדלות בצילום",
+     "result": "unknown",
+     "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:114 הרמז ברמה 2-3 ארוך יותר, ואין צל או סימן שמראה מה מסתיר. code:src/game/h162/act-rc-regel.js:109 הודעת השקט זהה לכל סיבה"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "unknown",
+     "evidence": "guess: מרמה 1 בלי שום החלטה לרמה 2 עם תנאים נסתרים; code:src/game/h162/m-rc.js:125 אפשר לנחש עד 12 צירופים בלי הפסד ממשי (מינימום 10 נקודות)"
+    }
+   ]
+  },
+  "11": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל ייחודי למגע",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:105,103 אין צליל להנפה, להרמת המוט ולמבט, שהם הפעולות העיקריות"
+    },
+    {
+     "test_he": "צליל להצלחה",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-rc-regel.js:94 'fanfare' בתשובת ההר"
+    },
+    {
+     "test_he": "צליל נבדל למושלם",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:94,111 אותו fanfare לקישור ולסיום 'כל הגולה'; X.perfect רק בסוף (src/game/h157/kit157.js:79)"
+    },
+    {
+     "test_he": "צליל לטעות",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:94 'ui' גם ל'להבה קצרה' וגם ל'שקט שם', אותו צליל של לחיצת כפתור גבעת הביניים (src/game/h162/act-rc-regel.js:95). רק טעות סדר מקבלת thud (src/game/h162/act-rc-regel.js:104)"
+    },
+    {
+     "test_he": "צליל לסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-rc-regel.js:111 + src/game/h157/kit157.js:79"
+    },
+    {
+     "test_he": "אין הצטברות / יש השתקה",
+     "result": "unknown",
+     "evidence": "שכבת הסאונד המשותפת, דורש בדיקה חיה"
+    }
+   ]
+  },
+  "14": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמה עולה לפי כלל בעל המשחק",
+     "result": "pass",
+     "evidence": "code:src/game/h162/plan162.js:138 שלושה כוכבים פותחים את הרמה הבאה"
+    },
+    {
+     "test_he": "שיא אישי שרואים בו שיפור",
+     "result": "fail",
+     "evidence": "code:src/game/h162/plan162.js:134 נשמרים רק כוכבים, וברמה 1 תמיד 3 כוכבים (code:src/game/h162/m-rc.js:88,126)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:131 התוצאה היא רק מספר ההרים שהודלקו; אין משואה בעולם (grid.js:2473 נקודות ההרים קיימות ולא בשימוש)"
+    },
+    {
+     "test_he": "החוויה משתנה בביקור חוזר",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:2 'no randomness'; אותם ארבעה קישורים ואותם תנאים בכל ביקור, n לא בשימוש (src/game/h162/m-rc.js:95)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "כל המשחקון הוא ציור דו־ממדי על שכבה כהה: אימוג'י, עיגולים ומשולשים",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:80"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:116-138"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/kit162.js:25"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/kit162.js:31"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הילד גורר אימוג'י של גדם, כדור צמר ורוד וקשר אל אוויר ריק. הלהבה היא שלושה עיגולים צהובים, ההרים משולשים כהים, המוט קו חום. אין לפיד, אין כוהן ואין הר. זה נראה כמו אפליקציה ולא כמו משחק תלת־ממדי.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js:27 (stationAct) + src/game/h139/act3d.js:154 (קנבס המשחקון)",
+   "fix_he": "לבנות בעולם: ראש הר המשחה כמשטח אמיתי, לפיד ארז ארוך עם שכבות שנכרכות עליו (מש תלת־ממדי), כוהן מהסט החדש שמניף, ובהרים הרחוקים לפי grid.js:2473 משואות אמיתיות עם אור. הקנבס רק לרמז.",
+   "retest_he": "צילום טלפון ומחשב בשלב הכריכה ובשלב הפסגה: הלפיד והכוהן תלת־ממדיים, ואין אימוג'י על המסך.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמה 1 בלי כישור: כל הדלקה מצליחה, וציון מושלם מובטח",
+   "dim": 1,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:88"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:112"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:124-126"
+    }
+   ],
+   "child_impact_he": "הילד מניף עד שהכפתור נדלק, לוחץ, וההר עונה. ארבע פעמים אותו דבר. אי אפשר להיכשל ואין מה ללמוד. זו הקשה סתמית שמתקדמת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "גם ברמה 1 לתת לתוצאה להיות תלויה בהנפה: למשל ההר הבא עונה רק אם הלהבה עברה סף בזמן חלון, או שהניקוד לפי איכות הלהבה (רחבה וחלקה = זהב). להכניס תנאי ראייה אחד פשוט כבר ברמה 1, עם צל שמראה את הפתרון.",
+   "retest_he": "שלושה ניסיונות ברמה 1 בהנפה שונה נותנים ציון שונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "חלקות ההנפה לא מתוגמלת: נענוע מהיר מגיע לאותה תוצאה",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:116-118"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:126"
+    }
+   ],
+   "child_impact_he": "המשפט 'מוליך ומביא, לאט ורחב' לא נבדק באמת. הדרך מצטברת בלי גבול, והעונש על טלטול חסום ב-80%, אז שפשוף מהיר רק לוקח עוד שנייה. הציון לא תלוי באיכות.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "למדוד קצב ומשרעת בחלון זמן (למשל 3 הנפות אחרונות), להוריד את הלהבה כשמפסיקים או מטלטלים, ולתת ניקוד לפי איכות הלהבה ברגע ההדלקה.",
+   "retest_he": "נענוע מהיר קצר מול הנפה איטית רחבה: רק השנייה נותנת זהב.",
+   "needs_live": true
+  },
+  {
+   "title_he": "הכריכה היא ניחוש סדר וגרירת אריחים, לא תנועת כריכה",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:101-102"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:104"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:107"
+    }
+   ],
+   "child_impact_he": "הילד לא יודע את הסדר, מנחש, וטעות ראשונה מציגה לו את כל הסדר בטקסט. השחרור נקלט בכל מקום מעל קו, גם לא על הלפיד. אין כאן מיומנות ידיים.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לכרוך בתנועה סיבובית סביב הלפיד (מחוות סיבוב), שהלפיד יתעבה בכל שכבה, ושמשיחה נכרכת בסיבובים. את הסדר להראות בעולם (הערימה מסודרת) ולא לחשוף בטקסט.",
+   "retest_he": "שחרור חומר רחוק מהלפיד לא נקלט; כל שכבה נראית על הלפיד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "המבט בשמאל לא משנה דבר במשחק",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:98"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:103"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:120"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:112"
+    }
+   ],
+   "child_impact_he": "הרמז אומר 'הביטו (שמאל)', אבל הגרירה רק מזיזה את הציור. הילד מבזבז פעולה שאין לה משמעות.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לקשור את המבט לגילוי: רק כשמסתכלים לכיוון הנכון רואים את הכתף או את גבעת הביניים, או להוריד את המחווה.",
+   "retest_he": "בקוד: sees() או הגילוי תלויים במבט.",
+   "needs_live": false
+  },
+  {
+   "title_he": "התגמול חלש: ההר עונה בשלושה עיגולים, והסיום 'כל הגולה' הוא שורת טקסט",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:108"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:111"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:128-129"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:80"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:88"
+    }
+   ],
+   "child_impact_he": "הרגע הכי מרגש (האש קופצת מהר להר עד הגולה) מוצג בנקודות כתומות של 5 פיקסלים בפינה ובאותה fanfare. ה'+40' וה'מדויק!' יוצאים מנקודה בעולם (0,40,0) מתחת לשכבה הכהה, לא מהאש.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h139/act3d.js:80 (X.hit ב-A.at)",
+   "fix_he": "בסוף: מבט רחב שבו חמש המשואות נדלקות בזו אחר זו עד האופק, עם צליל עולה. את הפידבק של כל קישור לעגן במשואה של ההר שעונה.",
+   "retest_he": "רצף פריימים בסיום: רואים את שרשרת האש בעולם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בטלפון הלפיד וההתקדמות מוסתרים",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:118"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    }
+   ],
+   "child_impact_he": "ב-800×360 הגדם נחבא מאחורי פס הרמז, ושורת החומרים שכבר נכרכו מצוירת בדיוק מתחת למגשים. הילד לא רואה מה כבר עשה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177 (פס הרמז ב-y=96 קבוע)",
+   "fix_he": "לחשב את המיקומים יחסית לגובה המסך ולפס הרמז; להראות את ההתקדמות על הלפיד עצמו.",
+   "retest_he": "צילום 800×360 אחרי שתי כריכות: הלפיד ושתי השכבות נראים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בטלפון שם ההר הבא מתחת לפס הרמז, והאש שעונה צמודה לשורת ה-HUD",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:123"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:128"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:130"
+    },
+    {
+     "type": "guess",
+     "ref": "החישוב: ny=0.26×360=94, התווית ב-128 מתחת לפס 96–134; אין צילום של שלב הפסגה"
+    }
+   ],
+   "child_impact_he": "הדבר שהילד מחכה לו, האש על ההר הבא, מופיע בפס העליון ליד כפתורי ה-HUD, ושם ההר מוסתר.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להוריד את ההר הבא לשליש האמצעי או להזיז את פס הרמז בשלב הזה.",
+   "retest_he": "צילום טלפון בשלב הפסגה ובתשובת ההר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין צליל לפעולות העיקריות, וטעות נשמעת כמו לחיצת כפתור",
+   "dim": 11,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:94"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:95"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:103"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:105"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:111"
+    }
+   ],
+   "child_impact_he": "ההנפה, הרמת המוט והמבט שקטים. 'הלהבה קצרה' ו'שקט שם' נשמעים 'ui' כמו כל לחיצה, וההצלחה והסיום באותה fanfare.",
+   "systemic": true,
+   "layer": "sound",
+   "shared_code": "src/game/h160/kit160.js:27 (stationAct בלי שפת צליל משותפת)",
+   "fix_he": "רחש אש שמתגבר עם הלהבה, חריקת מוט, צליל שקט/רוח לכשל, והד רחוק ששונה מ-fanfare הסיום.",
+   "retest_he": "יומן צלילים: חמישה שמות שונים לחמשת הרגעים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "רמות 2–3: תנאים נסתרים עם הודעת כישלון אחת, ופתרון בניחוש",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:89-90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:125-126"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:109"
+    },
+    {
+     "type": "measure",
+     "ref": "levels[*].skipped='row time budget'"
+    }
+   ],
+   "child_impact_he": "'שקט שם' לא אומר אם הבעיה במקום, בגובה או בדרך. הילד יכול לנסות צירופים עד שמצליח, ולכל היותר יורד ל-10 נקודות. הרעיון של קו ראייה טוב, אבל הוא לא נלמד אלא מנוחש.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להראות בעולם למה לא רואים: קרן אור שנעצרת בכתף ההר או בערפל. בכל רמה תנאי חדש אחד שמוצג קודם עם צל, ואז בלי עזרה.",
+   "retest_he": "צילומי רמה 2 ו-3, כולל כשל: רואים מה חסם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין סיבה לחזור: אותו מסלול, בלי שיא אישי ובלי משואה בעולם",
+   "dim": 14,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:2"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:95"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/plan162.js:134"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:131"
+    }
+   ],
+   "child_impact_he": "אחרי רמה 3 כל ביקור זהה לקודם. אין מה לשפר ואין משהו שנשאר על ההרים.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "מדד איכות (גובה להבה ממוצע, מספר נסיונות), ראשי חודש שונים עם מזג אוויר שונה, ומשואות שנשארות דולקות בזום החוצה באותו לילה.",
+   "retest_he": "ביקור שני מציג שיא קודם ותנאים אחרים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הילד לא נמצא על הר המשחה: מצלמת מפה גבוהה מעל המקדש מתחת לשכבה כהה",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:89"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:116"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js:2472"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ברקע רואים את המקדש קטן מלמעלה, כמעט שחור. אין תחושה של לעמוד על פסגה ולהסתכל להר הבא. זה מסך נפרד בלבוש של העולם.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h157/kit157.js:88 (quiet) / src/game/h162/kit162.js:8 (S6.map.cam)",
+   "fix_he": "מצלמה מראש הר המשחה מזרחה, בגובה עיניים, בלי שכבה כהה (תאורת לילה אמיתית), וההרים הבאים בעולם לפי grid.js:2473.",
+   "retest_he": "צילום שלב הפסגה: רואים פסגה, אופק והר הבא בעולם.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון של קו ראייה ברמות 2–3 (איפה לעמוד, כמה גבוה להרים, דרך איזו גבעה) הוא פאזל אמיתי, והלהבה שגדלה בזמן ההנפה נותנת פידבק רציף (act-rc-regel.js:136).",
+  "worst": "רמה 1 בלי שום החלטה וכל הצלחה מובטחת, והכול מצויר כאימוג'י ועיגולים על מסך כהה.",
+  "prototype": "כל המשחקון: חומרים באימוג'י, להבה משלושה עיגולים, הרים משולשים, מוט קו, ירח שני עיגולים, בלי כוהן ובלי לפיד תלת־ממדי.",
+  "needs_live": [
+   "האם ההנפה מרגישה כמו הנפת לפיד בטלפון",
+   "זמן תגובה של הלהבה לאצבע",
+   "האם ילד מבין לבד מה מסתיר ברמה 2–3",
+   "עוצמת הצלילים",
+   "הרובוט לא שיחק את המשחקון (play.events ריק) ולא צילם את שלב הפסגה ואת רמות 2–3: צריך צילום חוזר"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "המשחק אוכף סדר כריכה (ארז, קנים ועצי שמן, נעורת, משיחה) ומפרק את הצרור בסדר אחר",
+   "rule_or_source": "ראש השנה ב, ג: 'מביאין כלונסאות של ארז ארוכין וקנים ועצי שמן ונעורת של פשתן וכורך במשיחה' — רשימת חומרים, לא בהכרח סדר כריכה",
+   "verified": false
+  },
+  {
+   "claim_he": "ערפל בעמק, כתף הר וגבעת ביניים ברמות 2–3 הם המצאה, ובמשחק אין סימון 'המחשה'",
+   "rule_or_source": "כלל 37 בבעל המשחק: 'מה שאין לו מקור מסומן המחשה או טיוטה' (הקוד מסמן [מח] רק בהערה, m-rc.js:13-15)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "הרעיון (שרשרת משואות וקו ראייה) טוב, אבל רמה 1 לא דורשת שום כישור והציון המושלם מובטח, וההנפה לא נמדדת באמת. כל המשחקון מצויר כאימוג'י, עיגולים ומשולשים על שכבה כהה, בלי לפיד, בלי כוהן ובלי הרים בעולם. הרובוט לא הגיע לשלב הפסגה ולרמות 2–3, ולכן חלק מהממצאים נשען על הקוד בלבד."
+}

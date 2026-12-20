@@ -1,0 +1,430 @@
+{
+ "row": "b162:b164=masuot1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה (גרירה, הקשה)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:107-116 (עכבר = אצבע אחת, pointer capture)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום בתוך המשחקון",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:387-394; הבדיקה ברובוט נעשתה במצב הליכה בלבד: measure:profiles.pc.controls.zoomOutWorks=false (act=null)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:155-158 (שכבת הקנבס תופסת את הלחיצה; הכפתור הימני הוא עוד 'אצבע'); measure:profiles.pc.controls.probes[right-drag].change.lookAround=false"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h139/act3d.js (אין מאזין מקלדת)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (כרטיסי אימוג'י על מסך כהה)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת וקליקים לא אובדים",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.play.events=[] (הרובוט לא הצליח לשחק)"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:360-363 — 'זום החוצה' מקרב את המצלמה (מ-1215 ל-כ-630); לא צולם בתוך המשחקון"
+    },
+    {
+     "test_he": "אחרי זום/סיבוב המטרה בפריים והמצלמה לא תקועה",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:155 (הקנבס עם המסך הכהה נשאר מעל העולם גם במבט העל ובולע את גרירת OrbitControls)"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.stills[07].cam.dist=1215.07; still:pc/07-play-early.jpg (ההר כולו קטן במרכז, הלפיד אימוג'י)"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:163 X.kohen(false)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-rc-regel.js:89 (מצלמה קבועה)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה שמראה מה נבנה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:358 (צילום מפה בלי שום אש בעולם); אין צילום סיום: measure:profiles.pc.play.ended=false"
+    }
+   ]
+  },
+  "10": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה / יעד אמיתי להנחה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:104 (כל שחרור מעל 180 פיקסל מהתחתית נחשב 'על הכלונס')"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "na",
+     "evidence": "אין חפצים תלת־ממדיים במשחקון: code:src/game/h162/act-rc-regel.js:90"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:116-138 (הכול ציור דו־ממדי, בלי מסה)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:114-118 + src/game/h162/act-rc-regel.js:105 (האורך מצטבר תמיד, ה'טלטול' דועך כשמחזיקים עכבר במקום)"
+    },
+    {
+     "test_he": "כל שליטה משפיעה על התוצאה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-rc.js:112 (sees() מתעלם מהמבט; גרירת 'הביטו' קוסמטית בלבד, src/game/h162/act-rc-regel.js:98,120)"
+    }
+   ]
+  },
+  "12": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:86,88 (עמידה ב-40,40 ותוצאה ב-0,40,0 על הר הבית); still:pc/05-left-drag-right-side.jpg (הכוהן על רצפת העזרה, הכיתוב 'הר המשחה · לילה')"
+    },
+    {
+     "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-rc-regel.js:90 (לא נבנה שום חפץ בעולם); code:src/game/h162/m-rc.js M.out={lit} בלבד"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "na",
+     "evidence": "אין כלים ופיגומים בעולם כי לא נבנה בו דבר: code:src/game/h162/act-rc-regel.js:90; אין צילום סיום"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "unknown",
+     "evidence": "code:src/game/h162/act-rc-regel.js:113 (שמירת ביניים רק אחרי 'עונה'); מקרי קצה דולגו: measure:v2.errors"
+    },
+    {
+     "test_he": "אין מסך מנותק או מסך ריק במעבר",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (מסך כהה 72% מעל העולם)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "unknown",
+     "evidence": "code:src/game/h162/plan162.js:123 (אין מי שמנקה את שמירת הביניים)"
+    }
+   ]
+  },
+  "16": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב",
+     "result": "unknown",
+     "evidence": "מקרי קצה דולגו: measure:v2.errors='edge cases skipped'; בקוד 'הדליקו' חוזר בלי עונש: src/game/h162/m-rc.js:124"
+    },
+    {
+     "test_he": "רענון באמצע לא שובר מצב",
+     "result": "unknown",
+     "evidence": "measure:v2.errors; code:src/game/h162/act-rc-regel.js:113"
+    },
+    {
+     "test_he": "כניסה חוזרת לא נותנת ניקוד כפול",
+     "result": "unknown",
+     "evidence": "code:src/game/h162/plan162.js:123 + src/game/h160/kit160.js make() restore — guess"
+    },
+    {
+     "test_he": "המשחקון אפשר לסיים",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.play.timedOut=true, ended=false (הרובוט לא שיחק)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "המשחקון לא בעולם: ציור דו־ממדי על מסך כהה מעל מבט מפה רחוק",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:116"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:89"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/kit162.js hill()"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.stills[07].cam.dist=1215.07"
+    }
+   ],
+   "child_impact_he": "הילד רואה מסך כחול כהה, אימוג'י של בול עץ וכרטיסים. אין הר המשחה, אין כלונס, אין אש על הרים. זה נראה כמו אפליקציה ולא כמו העולם שבנה.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h139/act3d.js:153-155",
+   "fix_he": "לבנות את הר המשחה ואת שרשרת ההרים בעולם (BOOK.sB6.map.hills), כלונס ולפיד תלת־ממדיים, ומצלמה צמודה לפסגה. להוריד את המסך הכהה.",
+   "retest_he": "צילום מחשב באמצע המשחקון: רואים הר, לפיד ואש בעולם, בלי שכבה כהה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מצלמה אמיתית לעבודה: 'זום החוצה' מקרב, והמסך הכהה נשאר במבט העל",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:360-363"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:155"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.stills[07].cam.dist=1215.07"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false"
+    }
+   ],
+   "child_impact_he": "גלגלת אחורה מקרבת את ההר במקום להרחיק. גרירה בכפתור ימני לא עושה כלום. במבט העל העולם עדיין מאחורי מסך כהה ואי אפשר לסובב אותו.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:354-363",
+   "fix_he": "במשחקונים שהמצלמה שלהם כבר רחוקה, לחשב את מבט העל ממרחק המצלמה הנוכחי ומעלה. להסתיר את קנבס המשחקון במבט העל ולתת ל-OrbitControls את העכבר.",
+   "retest_he": "במשחקון: 5 נקישות גלגלת אחורה, המרחק עולה; גרירה ימנית מסובבת; 'חזרה לעבודה' מחזירה לאותו מצב.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אפשר להשיג להבה ארוכה בלי הנפה חלקה",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:114-118"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:105"
+    }
+   ],
+   "child_impact_he": "ילד בן 12 מגלה מהר: מנערים את העכבר למעלה ולמטה, עוצרים שנייה, והלהבה מלאה. המיומנות 'לאט ורחב' לא נמדדת באמת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לאפס את האורך ואת המהירות בכל לחיצה חדשה, לגרום ללהבה לדעוך כשלא מניפים, ולמדוד חלקות לאורך כל ההנפה ולא רק ברגע האחרון.",
+   "retest_he": "בדיקת מודל: ניעור חד ואז החזקה במקום לא מגיעים ל-0.7.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עטיפת הלפיד: שחרור בכל מקום על המסך נחשב",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:104"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "לא צריך לכוון לכלונס. מספיק להרים את הכרטיס קצת למעלה. אין דיוק ואין כישור.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "להגדיר אזור יעד על הלפיד עצמו, ולהחזיר את החומר לכרטיס כשמשחררים מחוץ לו.",
+   "retest_he": "שחרור בפינה העליונה: החומר חוזר ולא נספר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "'הביטו' (גרירה בשמאל) לא משפיעה על התוצאה",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-rc.js:112"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:98"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:120"
+    }
+   ],
+   "child_impact_he": "הילד גורר את המבט ומקבל רק הזזה של הציור. קו הראייה, שהוא לב המשחקון, נבחר רק בהקשה על נקודה ובגובה המוט.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לחבר את כיוון המבט לבדיקת sees(), או להסיר את הפעולה.",
+   "retest_he": "ברמה 2: מבט לצד הלא נכון גורם ל'שקט שם'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מחשב: אין מקלדת, הכפתור הימני הוא עוד לחיצה שמאלית, ובהליכה גלגלת ומקשים לא עושים כלום",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106-113"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לוחץ חיצים או WASD ולא קורה כלום. גלגלת בהליכה לא מזיזה. מרגיש כמו אפליקציית טלפון.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107",
+   "fix_he": "להוסיף מקשים בסיסיים (רווח = הדליקו, חיצים = מבט/מוט), להפריד כפתור ימני למבט, וגלגלת זום במצב הליכה.",
+   "retest_he": "בדיקת שליטה במחשב בתוך המשחקון ובהליכה: כל קבוצת מקשים זזה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שום דבר לא נשאר בעולם, ושורת הסיום טוענת אש שלא נראית",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-rc-regel.js:90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:358"
+    }
+   ],
+   "child_impact_he": "בסוף כתוב 'האש קפצה מהר להר', אבל המצלמה מראה את הר הבית בלי שום משואה. אחרי טעינה אין סימן שעשה משהו.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להשאיר בעולם את המשואות שהודלקו (אש או גחלים על ההרים) ולצלם אותן בסוף.",
+   "retest_he": "סיום רמה 1, זום החוצה וטעינה מחדש: המשואות על ההרים נראות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שמירת הביניים לא נמחקת בסוף: כניסה חוזרת יכולה להתחיל כמעט בסוף ולקבל ניקוד שוב",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/plan162.js:123"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js make() midGet/restore"
+    },
+    {
+     "type": "guess",
+     "ref": "לא נבדק ברובוט: מקרי הקצה דולגו"
+    }
+   ],
+   "child_impact_he": "ילד שחוזר לתחנה באותה משמרת עלול למצוא את עצמו על ההר הרביעי ולקבל ניקוד מלא כמעט בלי לעבוד.",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/h157/kit157.js:74",
+   "fix_he": "לקרוא ל-M.mid(k, null) כשהמשחקון מסתיים.",
+   "retest_he": "סיום, יציאה וכניסה חוזרת באותה משמרת: המשחקון מתחיל מהעטיפה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "עומס סטטי גבוה מאוד בזמן שהעולם מוסתר",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[play-mid].calls=2767, triangles=2281674"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[ready].triangles=2353224"
+    }
+   ],
+   "child_impact_he": "בטלפון חלש ייתכן גמגום, ובשביל עולם שמכוסה ב-72% חושך.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לצמצם ציור כשהמצלמה רחוקה (LOD), או לא לצייר את מה שמוסתר.",
+   "retest_he": "מדידה על מכשיר אנדרואיד אמיתי.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "המודל נקי ובלי מזל: סדר העטיפה מהמשנה, ואין עונש על 'הדליקו' מוקדם (code:src/game/h162/m-rc.js:124).",
+  "worst": "המשחקון לא קורה בעולם: מסך כהה, אימוג'י וגבעות מצוירות, ומצלמת מפה רחוקה מאוד.",
+  "prototype": "כל שלב הפסגה: עיגולים, קווים ומשולשים רכים במקום הרים, מוט ואש.",
+  "needs_live": [
+   "משחק מלא ברמות 1–3 (הרובוט לא שיחק: אין אירועים ואין צילום סיום)",
+   "גלגלת בתוך המשחקון ומבט העל",
+   "כניסה חוזרת באותה משמרת",
+   "תחושת ההנפה בעכבר",
+   "ביצועים בטלפון אמיתי"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "התחנה נקראת 'הר המשחה' אבל הכוהן עומד על רצפת הר הבית",
+   "rule_or_source": "ראש השנה ב, ד: \"ומהיכן היו משיאין משואות, מהר המשחה לסרטבא\"",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "המשואות הוא ציור דו־ממדי על מסך כהה מעל מצלמת מפה רחוקה, לא תחנה בעולם. במחשב אין מקלדת ואין מבט בכפתור ימני, ושתי מיומנויות (הנפה חלקה, הבטה) אפשר לעקוף או שאינן משפיעות. הרובוט לא הצליח לשחק, אז הסיום, רמות 2–3 ומקרי הקצה לא נבדקו."
+}

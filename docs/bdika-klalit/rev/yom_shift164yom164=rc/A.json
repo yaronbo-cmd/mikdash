@@ -1,0 +1,285 @@
+{
+  "row": "yom:shift164yom164=rc",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (הפשפש)", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h164/pack164.js:61-82" },
+        { "test_he": "יעדי מגע 48px ומעלה בחלק של המשחקון (כפתור יוצאים לעבודה 112x56, טבעת הפשפש רדיוס 110)", "result": "pass", "evidence": "code:src/game/h164/pack164.js:57 | code:src/game/h164/pack164.js:75" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "guess: בפריט עצמו יש רק הקשה, אין גרירה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[0].stateKept=true, st.phase=film לפני ואחרי" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped" },
+        { "test_he": "HUD לא מכסה את העבודה ולא נחסם", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket (גם כפתור התפריט)" },
+        { "test_he": "כל מה שצריך בטווח האגודלים", "result": "unknown", "evidence": "still:phone/02-ready.jpg (הפשפש במרכז העליון, 394,151) — דורש בדיקה חיה" },
+        { "test_he": "לחיצה על הכפתור של הכרטיס נקלטת", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[1].target=canvas, firstFeedback=null | still:pc/10-end-budget.jpg" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורת הוראה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.dom.line='הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' (10 מילים)" },
+        { "test_he": "יד־רמז שזהה למכניקה", "result": "pass", "evidence": "still:phone/02-ready.jpg (טבעת ויד על הפשפש) | code:src/game/h164/pack164.js:68-69" },
+        { "test_he": "הרמז נעלם כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h164/pack164.js:76 (cv.remove בהקשה)" },
+        { "test_he": "אין הוראות סותרות על המסך", "result": "fail", "evidence": "still:phone/02-ready.jpg ('גררו כאן כדי ללכת' לצד 'הקישו על הפשפש')" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (כרטיס עם 3 אייקונים בלי מילים) | still:phone/05-play-early.jpg (לוח היום לא נראה בחושך)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/06-play-mid.jpg ('המוסף הגדול') | still:phone/07-end-budget.jpg ('עוזר ההר')" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/pack164.js:75 (הקשה מחוץ לטבעת ב-12 השניות הראשונות: return בשקט, בלי צליל ובלי סימון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/pack164.js:73-75 (המאזין נשאר פעיל)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/pack164.js:119 (אחרי 60 שניות ממשיכים לבד, בלי עונש)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/pack164.js:61-82 (אין קריאת ניקוד בשלב הזה)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "still:pc/10-end-budget.jpg (הכרטיס נשאר 8 שניות משחק אחרי לחיצה על הכפתור) — דורש בדיקה חיה" },
+        { "test_he": "רגע הכישלון בתחנות עצמן", "result": "unknown", "evidence": "measure:profiles.phone.play.stations=[] , steps=0 (הרובוט לא הגיע לתחנה)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg | still:phone/07-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (צוותים/מלכים/היום/הפרויקט 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px), smallFonts=12" },
+        { "test_he": "טקסט הוראה 16px ומעלה בנייד", "result": "pass", "evidence": "measure:profiles.phone.dom.texts h109-line font=17" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (העולם כמעט שחור) | still:phone/02-ready.jpg ('גררו כאן כדי ללכת' אפור על כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (אייקונים ולא צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:78 (X.perfect עם רעידה על פתיחת הפשפש) — דורש וידאו" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד לבן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg (הממונה, טבל, פשפש) | still:pc/09-play-mid.jpg (חלון מקור עם לשון משנה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/06-play-mid.jpg ('המוסף הגדול' בלי שום תמונה) | still:phone/07-end-budget.jpg ('עוזר ההר', 'משמרת לימוד')" },
+        { "test_he": "בלי קישורים החוצה", "result": "unknown", "evidence": "still:pc/09-play-mid.jpg (שורת 'מקור · מידות א, ח' בחלון; לא ידוע אם מקשרת החוצה)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg..07 (לילה שקט, אין איום)" },
+        { "test_he": "נראה כמוצר גמור ולא כבנייה", "result": "fail", "evidence": "still:phone/02-ready.jpg (גלולה קבועה 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ב'ראש חודש' אין שום עבודה של ראש חודש לשחקן חדש",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:50 (תפקיד learn חוזר לפני שמוסיפים את עבודות היום)" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:115 (defaultRole: learned<1 → learn1)" },
+        { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}; cards: אין שורת 📅 בכרטיס" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg ('היום: ראש חודש. המוסף הגדול') ואז phone/07-end-budget.jpg (כרטיס בלי ראש חודש)" }
+      ],
+      "child_impact_he": "הילד בחר ראש חודש, שומע 'המוסף הגדול', ומקבל משמרת רגילה של אש, כיור וטלה. ההבטחה לא מתקיימת והוא לא מבין מה מיוחד ביום.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h164/plan164.js:50",
+      "fix_he": "גם במשמרת לימוד להוסיף את עבודת היום (או כרטיס קצר שלה), או לא לפתוח את שורת היום לפני שהילד סיים לימוד, ולהגיד לו את זה במפורש.",
+      "retest_he": "שמירה חדשה, #shift164#yom164=rc: בכרטיס המשמרת מופיע 🐂 המוסף הגדול והילד מגיע אליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה על 'יוצאים לעבודה' במחשב לא סגרה את הכרטיס",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[1]: x=800,y=503 target=canvas, firstFeedback=null" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg, pc/10-end-budget.jpg (הכרטיס עדיין פתוח 8 שניות משחק אחרי הלחיצה)" },
+        { "type": "guess", "ref": "אולי קנבס שקוף מעל z-index 70, או ארטיפקט של הרובוט" }
+      ],
+      "child_impact_he": "אם זה אמיתי: הילד לוחץ על הכפתור הגדול ושום דבר לא קורה. המשמרת לא מתחילה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:51-59",
+      "fix_he": "לבדוק איזה קנבס נמצא מעל הכרטיס בנקודת הכפתור (elementFromPoint), ולוודא שהכרטיס תמיד העליון ושכל קנבס שכבה מוסר לפני שהוא נפתח.",
+      "retest_he": "במחשב ובטלפון: לחיצה אחת על 'יוצאים לעבודה' סוגרת את הכרטיס ומתחילה הליכה לתחנה הראשונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין זום החוצה: צביטה בטלפון וגלגלת במחשב לא מרחיקות",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; profiles.pc.controls.zoomOutWorks=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg, pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:413 (צביטה מדולגת על .h109-ui; קנבס הפשפש הוא h109-ui)" }
+      ],
+      "child_impact_he": "הילד רוצה לראות איפה הוא בעולם ולא יכול. בחושך זה מבלבל עוד יותר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לתת לצביטה ולגלגלת לעבור גם מעל שכבות h109-ui של סרט הפתיחה והכרטיסים.",
+      "retest_he": "צביטה החוצה וגלגלת בכל שלב של הפתיחה: המצלמה מתרחקת וחוזרת לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה ארוכה ומלאה במילים זרות",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.line (10 מילים: הממונה, טבל, פשפש)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:113 (שורת הפתיחה עם '(תמיד א, א)')" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה פשפש או טבל. רק הטבעת הצהובה מצילה אותו.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה קצרה: 'פתחו את הדלת הקטנה'. את המקור להעביר לחלון המקורות.",
+      "retest_he": "שורת ההוראה עד 5 מילים, בלי מונח שלא רואים בתמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'גררו כאן כדי ללכת' מופיע בזמן שאסור/אי אפשר ללכת",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg, phone/07-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts tw-tip 'גררו כאן כדי ללכת' בזמן phase=film" }
+      ],
+      "child_impact_he": "שתי הוראות על המסך. הילד מנסה לגרור כדי ללכת ולא קורה כלום.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/twin.js",
+      "fix_he": "להסתיר את רמז ההליכה בזמן סרט, כרטיס או משחקון.",
+      "retest_he": "בפתיחה ובכרטיס אין רמז הליכה; הוא חוזר רק כשאפשר ללכת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס המשמרת: אייקונים בלי מילים ו'עוזר ההר' בלי הסבר",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg ('משמרת לימוד: השומר', 🔥💧🐑, 'עוזר ההר: ⚱ 🪵')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156" }
+      ],
+      "child_impact_he": "הילד לא יודע מה יעשה: אש? מים? כבש? ומי זה עוזר ההר.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "מילה אחת מתחת לכל אייקון, ו'עוזר ההר' עם דמות קטנה שלו.",
+      "retest_he": "צילום הכרטיס: כל אייקון עם מילה, הדמות של העוזר נראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח היום לא נראה בחושך ו'המוסף הגדול' לא מוסבר",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg, phone/06-play-mid.jpg (מסך כמעט שחור, רק כבשים מעומעמים)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:172-178 (dayBoard: שתי שניות מול הלוח)" }
+      ],
+      "child_impact_he": "שתי שניות של חושך ושורה עם מילים זרות. הילד לא יודע מה זה ראש חודש במקדש.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:172",
+      "fix_he": "להאיר את הלוח (לפיד או אור חם), להראות עליו את הפרים והכבשים של היום, ולהשאיר עד הקשה.",
+      "retest_he": "צילום טלפון ברגע הלוח: הלוח וסימן ראש חודש ברורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שכבת הפשפש מכסה את כל ה-HUD, גם את התפריט",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: כל 13 הכפתורים coveredBy=canvas.h109-ui.h157-wicket" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:64 (inset:0, z-index:55, pointer-events:auto)" }
+      ],
+      "child_impact_he": "עד דקה הילד לא יכול לפתוח תפריט או לצאת. לחיצה על כפתור עליון לא עושה כלום.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:64",
+      "fix_he": "קנבס הרמז בלי pointer-events, והקשה נבדקת על העולם, או חור באזור ה-HUD.",
+      "retest_he": "בזמן הפשפש: התפריט נפתח בהקשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה ליד הפשפש מתעלמת בשקט",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:75 (t<12 ומרחק>110: return בלי תגובה)" }
+      ],
+      "child_impact_he": "הילד מקיש ולא קורה כלום. הוא חושב שהמשחק תקוע.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בהחטאה: נקישת עץ קטנה והטבעת קופצת, כדי להראות לאן להקיש.",
+      "retest_he": "הקשה רחוקה מהפשפש: יש צליל והטבעת מהבהבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט זעיר בנייד: 10.5 ו-11 פיקסלים",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom: smallFonts=12, gm-db 10.5px, gm-k 11px, משחקים 11px; smallTargets=12 (שבבים בגובה 34)" }
+      ],
+      "child_impact_he": "את שמות הכפתורים העליונים קשה לקרוא בטלפון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "לפחות 12px לכל טקסט, ושבבים בגובה 44 לפחות או בלי לחיצה.",
+      "retest_he": "מדידת meta בטלפון: smallFonts=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולה קבועה 'עד כאן בנוי המשחק · (בבנייה)' באמצע המסך",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg ועוד כל הצילומים" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill attn jobs" }
+      ],
+      "child_impact_he": "הילד קורא שהמשחק לא גמור, בכל רגע. זה לא מרגיש כמו מוצר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "להסתיר בזמן משמרת, ולהציג רק במסך הבית או במפה.",
+      "retest_he": "בכל צילומי המשמרת אין את הגלולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סמל לוח השנה מראה 'July 17' ביום עברי",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (📅 עם July 17)" }
+      ],
+      "child_impact_he": "ראש חודש עברי עם תאריך לועזי של יולי. מבלבל.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h164/pack164.js:177",
+      "fix_he": "להחליף בסמל ירח או בציור של לוח עץ.",
+      "retest_he": "שורת היום בלי סמל לועזי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הפשפש: נוגעים בעולם, טבעת ויד מראות בדיוק איפה, והרמז נעלם בהקשה.",
+    "worst": "ראש חודש לא קורה: הילד שומע 'המוסף הגדול' ואז משחק משמרת רגילה, וכל זה בחושך כמעט מוחלט.",
+    "prototype": "כרטיס האייקונים בלי מילים, גלולת 'בבנייה' קבועה, ושורות עם מראי מקום בתוך ההוראה.",
+    "needs_live": [
+      "האם הכפתור 'יוצאים לעבודה' נקלט במחשב ובטלפון",
+      "האם ילד מוצא את הפשפש בלי לקרוא",
+      "כמה חשוך המסך בטלפון אמיתי בבהירות רגילה",
+      "נוחות אגודל להקשה במרכז העליון",
+      "רגע הכישלון בתחנות עצמן (הרובוט לא הגיע לתחנה)",
+      "הבהוב ורעידה ב'מושלם' של הפשפש"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השם 'המוסף הגדול' לראש חודש",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'. מוסף ראש חודש: במדבר כח, יא (פרים שניים, איל, שבעה כבשים, שעיר)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מהטלפון, ראש חודש מרגיש כמו משמרת רגילה בחושך: שורה של שתי שניות מבטיחה 'המוסף הגדול', ומשמרת הלימוד לא כוללת אותו. הפשפש בנוי נכון כמגע בעולם, אבל ההוראות ארוכות, המונחים לא מוסברים, ה-HUD חסום והטקסט קטן. במחשב הכרטיס אולי לא נסגר בלחיצה, וזה דורש בדיקה חיה."
+}

@@ -1,0 +1,210 @@
+{
+  "row": "yom:shift164yom164=rc",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[1] target=canvas (#c) על כפתור 'יוצאים לעבודה' [800,503], firstStateChange=null; still:pc/09-play-mid.jpg, pc/10-end-budget.jpg (הכרטיס עדיין פתוח); code:src/game/h109/director.js:491 + src/game/h164/pack164.js:51-60" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (wheel-out: moved 0, distRatio 1); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (right-drag turnDeg 112.1); still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; אין Enter לכפתור הכרטיס" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/10-end-budget.jpg — לא הגענו לתחנה; רק כרטיס DOM על עולם כהה" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=false; backToWork=null" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "measure:profiles.pc.controls.cameraReturned=false אחרי גרירה ימנית של 112°; still:pc/04-right-drag.jpg מראה קיר" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע והכוהן לא מסתיר", "result": "unknown", "evidence": "measure:profiles.pc.play.stations=[] — אף תחנה לא נפתחה" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "measure:profiles.pc.play.steps=0" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": null,
+      "na_reason_he": "חובה אבל לא נבדק: המשמרת נתקעה בכרטיס ואף תחנה לא נפתחה, אז אין שום מכניקה לבדוק. חוסם אישור.",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "unknown", "evidence": "measure:profiles.pc.play.stations=[]" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/pack164.js:74-80 — אחרי 12 שניות כל הקשה בכל מקום פותחת את הפשפש ומפעילה X.perfect 'הפשפש שבנית' (פתיחה בלבד, חומרה נמוכה)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg (הר הבית בלילה), still:pc/02-ready.jpg (פשפש בית המוקד)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "משמרת עבודה, לא בנייה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:123 מסיר את קבוצת הפתיחה (הממונה והכהנים); אין בנייה ואין פיגומים; סוף המשמרת לא צולם (ended=false)" },
+        { "test_he": "היום שנבחר באמת משנה את המשמרת", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 — משמרת לימוד חוזרת לפני שמוסיפים את פריטי היום; still:pc/08-shift-card.jpg — 🔥💧🐑 בלי מוסף ראש חודש" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h164/pack164.js:125 ו-157 — intro=1 נשמר רק אחרי לחיצה על הכרטיס; רענון בזמן התקיעה מחזיר את כל הפתיחה (חומרה נמוכה)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/pack164.js:79 — X.perfect רק כש-first" }
+      ]
+    },
+    "16": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "אין מצב שבור או תקוע", "result": "fail", "evidence": "still:pc/08-shift-card.jpg → pc/10-end-budget.jpg ו-phone/04 → phone/07-end-budget.jpg: הכרטיס נשאר; code:src/game/h109/director.js:491" },
+        { "test_he": "שכבת הפשפש לא נשארת אחרי פסק הזמן", "result": "fail", "evidence": "code:src/game/h164/pack164.js:119 — Promise.race עם sleep(60000) לא מסיר את הקנבס (z-index 55, pointer-events:auto)" },
+        { "test_he": "הקשות מהירות, רענון וכניסה חוזרת לא שוברים", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכפתור 'יוצאים לעבודה' לא נלחץ: המשמרת נתקעת לפני התחנה הראשונה",
+      "dim": 16,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:491 — .h109-ui{pointer-events:none}" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:51-60 — card() נותן לכרטיס class h109-ui ולא מחזיר pointer-events:auto, לא לכרטיס ולא לכפתור" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[1]: לחיצה בעכבר ב-[800,503] (מרכז הכפתור) הגיעה ל-canvas של העולם, firstStateChange=null" },
+        { "type": "still", "ref": "pc/08-shift-card.jpg, pc/09-play-mid.jpg, pc/10-end-budget.jpg — אותו כרטיס 8.7 שניות משחק אחרי הלחיצה" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg, phone/07-end-budget.jpg — גם בטלפון הכרטיס נשאר" }
+      ],
+      "child_impact_he": "הילד פותח את הפשפש, רואה את כרטיס המשמרת, לוחץ על 'יוצאים לעבודה' ושום דבר לא קורה. אין דרך להמשיך. המשמרת לא מתחילה בכלל.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491; אותו card() ב-h157/pack157.js:39, h160/pack160.js:46, h161/pack161.js:48, h162/pack162.js:49, h164/pack164.js:51",
+      "fix_he": "להוסיף pointer-events:auto לכרטיס (ב-cssText של card) בכל חבילות שלב ב, או כלל CSS אחד: .h157-card{pointer-events:auto}.",
+      "retest_he": "לחיצת עכבר אמיתית והקשה אמיתית על 'יוצאים לעבודה' (ועל לוח התפקידים) ב-#shift164#yom164=rc ובשורת משמרת אחת מכל גל: הכרטיס נסגר והתחנה הראשונה נפתחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה בפתיחה ובכרטיס, לא בגלגלת ולא בצביטה",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out moved 0, distRatio 1)" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל את הגלגלת כדי לראות איפה הוא בהר, ושום דבר לא זז. בפתיחה של כל משמרת אין מבט החוצה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390 (הגלגלת רק בזמן act); shared.md §2",
+      "fix_he": "לחבר את הגלגלת והצביטה למבט העל גם בשלב הסרט והכרטיסים של המשמרת, עם 'חזרה לעבודה'.",
+      "retest_he": "5 חריצי גלגלת ו-צביטה בפשפש ובכרטיס: המצלמה מתרחקת וחוזרת, המצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שכבת הפשפש נשארת על המסך אחרי 60 שניות ובולעת את ההקשה הבאה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:119 — Promise.race([wicket(X, first), sleep(60000)]) לא מבטל את הקנבס" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:63-64 — קנבס מסך מלא, z-index 55, pointer-events:auto; לשכבות אחרות יש פסק זמן שמסיר (שורות 105, 207)" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket' — כל כפתורי ה-HUD מכוסים כל עוד הוא קיים" }
+      ],
+      "child_impact_he": "ילד שמחכה דקה בפשפש ממשיך הלאה, אבל טבעת זהב ממשיכה להבהב, כפתורי התפריט לא נלחצים, וההקשה הבאה שלו פותחת שוב את 'הפשפש שבנית' באמצע משהו אחר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h157/pack157.js:90 (אותו דפוס)",
+      "fix_he": "בסיום ה-race להסיר את הקנבס ולבטל את ה-rAF (פונקציית ביטול מ-wicket), כמו בבריח ובסודר.",
+      "retest_he": "לחכות 65 שניות בפשפש בלי לגעת: אחרי המעבר אין טבעת, וכפתור 'תפריט' נלחץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "היום שנבחר (ראש חודש) לא משנה את המשמרת של ילד חדש",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 — משמרת learn חוזרת לפני itemsOf(yom), אז musafrc לא נכנס" },
+        { "type": "still", "ref": "pc/08-shift-card.jpg — 'משמרת לימוד: השומר 🔥💧🐑' בלי שורת 📅" },
+        { "type": "measure", "ref": "profiles.pc.play.shift.seq=['siyur','kiyor','olah']" }
+      ],
+      "child_impact_he": "הילד בחר ראש חודש, רואה שורה 'היום: ראש חודש. המוסף הגדול', ומקבל משמרת רגילה לגמרי. המוסף לא מופיע.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49 (כל 21 שורות היום)",
+      "fix_he": "בכניסה עם #yom164 להוסיף את פריט היום גם למשמרת הלימוד, או לדלג על הלימוד כשהיום נכפה.",
+      "retest_he": "#shift164#yom164=rc משמירה נקייה: כרטיס המשמרת מציג את המוסף, והתחנה מגיעה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב לנייד",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls 365, triangles 1,305,114 (תקציב 300 / 500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls 610, triangles 2,602,836" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן שהבית יהיה איטי וחם. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק אילו חלקי עולם מצוירים בלילה בבית המוקד (קהל הנרות במבט העל) ולהוריד רמת פירוט בנייד.",
+      "retest_he": "renderer.info בטלפון: עד 300 קריאות ועד 500 אלף משולשים, ו-FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשה בכל מקום פותחת את הפשפש ומקבלת חגיגת 'מושלם'",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:75-79 — אחרי 12 שניות אין בדיקת מרחק; X.perfect בפעם הראשונה" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: creak + levelUp, vibrate [20,40,30] על הקשה אחת" }
+      ],
+      "child_impact_he": "חגיגת הצלחה גדולה על הקשה אחת, עוד לפני שעשה משהו. בן 13 מרגיש שזה זול.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": "src/game/h157/pack157.js:50",
+      "fix_he": "להשאיר את המעבר אחרי 12 שניות, אבל בלי X.perfect כשההקשה רחוקה; או להפוך את הפשפש לגרירת בריח קצרה.",
+      "retest_he": "הקשה רחוקה מהטבעת אחרי 13 שניות: הפשפש נפתח בלי חותמת 'מושלם'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה ימנית בזמן הכרטיס מסובבת את המצלמה לקיר והיא לא חוזרת",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes right-drag: turnDeg 112.1, cameraReturned=false" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "מאחורי הכרטיס רואים קיר כהה במקום את בית המוקד.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בזמן כרטיס: להחזיר את המצלמה לשוט של הסרט כשמשחררים את הכפתור.",
+      "retest_he": "גרירה ימנית עם כרטיס פתוח ושחרור: המצלמה חוזרת לשוט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון בזמן הכרטיס מחזיר את כל הפתיחה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:125 (st.intro=1) ו-157 (X.save רק אחרי הכרטיס)" }
+      ],
+      "child_impact_he": "ילד שרענן כי נתקע רואה שוב את הסרט הארוך ואת הדפיקות.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור מיד אחרי פתיחת הפשפש.",
+      "retest_he": "רענון בזמן כרטיס המשמרת: הפתיחה הקצרה ('משמרת חדשה').",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הפתיחה בעולם האמיתי: בית המוקד בלילה, ממונה שדופק, פשפש עם טבעת זהב והקשה שמקבלת צליל ורטט (pc/02-ready.jpg, eventLog).",
+    "worst": "הכפתור 'יוצאים לעבודה' לא נלחץ בעכבר ולא במגע, כי הכרטיס יורש pointer-events:none. המשמרת לא מתחילה.",
+    "prototype": "יום ראש חודש הוא רק שורת טקסט: לילד חדש אין מוסף. כרטיס DOM אפור על עולם כהה במקום רגע בעולם.",
+    "needs_live": [
+      "לחיצה אמיתית על כפתורי הכרטיסים בכל משמרות שלב ב (לאשר את התקיעה)",
+      "כל התחנות של המשמרת: מצלמה, זום ומכניקה (לא הגענו אליהן)",
+      "FPS בטלפון אמיתי עם 1.3 מיליון משולשים",
+      "רענון באמצע, הקשות מהירות וכניסה חוזרת (דולגו)",
+      "סוף המשמרת: משיכה לאחור והורדת הכלים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשמרת נתקעת בכרטיס הראשון: כפתור 'יוצאים לעבודה' לא נלחץ, כי הכרטיס מקבל pointer-events:none מה-CSS של הבמאי. זו כנראה מחלה של כל משמרות שלב ב. גם אין זום בפתיחה, שכבת הפשפש נשארת אחרי דקה, וראש חודש לא משנה את המשמרת של ילד חדש. לא מאושר."
+}

@@ -1,0 +1,114 @@
+{
+  "row": "b164:b164=pesach21", "reviewer": "C", "itemType": "shift",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כוח, זווית, מקום, קצב, סדר) והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:259-263 — הליבה היא בחירה בין שני כפתורים (היכנס / לא היום); אין משתנה פיזי" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — ההוראה אומרת 'הקישו על מה שהוא נושא', אבל ההכרעה היא בכפתורים; שלוש שורות טקסט ערומות זו על זו" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:244 — 40/20/10 לפי מספר הטעויות בשער" },
+        { "test_he": "אין הצלחה במזל או בניחוש", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:238-240 — טעות לא מקדמת, אותו נוסע נשאר; עם שני כפתורים ניחוש עובר תמיד בניסיון השני" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false — הרובוט לא הגיע לסוף" },
+        { "test_he": "אין הקשה סתמית שמתקדמת / אין זמן מת", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:259 — שלב הכת: שלוש הקשות בחצי הימני, בלי ניקוד ובלי מיומנות (act-shana.js:265)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — אין קלט מוקלט" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:257-266 — claim מיידי, אין נעילה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:262,273 — הכנסה נכונה: צליל chime ורטט 10ms בלבד; אין תנועה בעולם, הנוסע פשוט מתחלף באימוג'י הבא" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:244 — ניקוד רק בסוף השער כולו; לכל פסק דין נכון אין 'מושלם!' (act3d.js:80 נקרא רק על אירוע score)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:283-286 — הנוסע 🧔, החפץ (📜💧🪢🦯🌊), התור 🧍 — כולם אימוג'י שצוירו על קנבס דו־ממדי; still:pc/08-play-mid.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:291-300 — שני הבתים הם מלבנים מעוגלים עם אימוג'י; הכת: '🧔🐑' ועיגול צהוב" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — פני אימוג'י ענק מכסים את הכוהן התלת־ממדי; החפץ 📜 בעיגול 40px שקשה לזהות כאבק" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — דמות Meshy אמיתית עומדת ליד השער, ראש אימוג'י מצויר עליה; code:src/game/h164/act-shana.js:256 — kohenMesh בלי פעולה" },
+        { "test_he": "העולם עצמו (שער, מדרגות, אבן) אמין", "result": "pass", "evidence": "still:pc/07-play-early.jpg — שער עזרת הנשים והמדרגות העגולות בנויים היטב" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:223-227 — רמה 2: 5 נוסעים ושלב 'שני הבתים'; רמה 3: גר (כפתור 'לממונה') ופיתיונות 'שונה למראה ולא במשנה'" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget' — לא צולמו" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:278-280 — אותה הוראה ואותה עדשה בכל רמה" },
+        { "test_he": "החפץ מבדיל בין נוסעים (הקושי אמיתי ולא רק קריאה)", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:247 — 'sprinkled' ו-'third' שניהם 💧: ברמה 2 טהור וטמא נראים זהים, ההבדל רק בטקסט העדשה" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:238-241 — טעות רק מורידה ניקוד" }
+      ] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, טעות, מושלם וסיום", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:259,262,264,265,276 — ui / chime / thud / starPop / pop / fanfare; X.perfect בסוף מושלם (kit157.js:79)" },
+        { "test_he": "'מושלם' בצליל נבדל לכל צעד", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:262 — אותו chime לכל פסק דין נכון; אין צליל זהב לצעד" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — הקשות מהירות על 'הבזיך' עלולות לערום pop; דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js — mute בשכבת השמע המשותפת (grep)" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:224,230 — gateOf(lv) רשימה קבועה; n (מספר הביקור) לא משמש: אותם נוסעים באותו סדר בכל פעם" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:260 — out() מחזיר רק מספרים; 'האיש מן הדרך' הוא בועת טקסט (act-shana.js:276)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:26 — הישג 'מן הדרך הרחוקה' קיים; מסך הסיום לא צולם" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הנוסעים, החפצים ושני הבתים הם אימוג'י על קנבס שטוח", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:283-300" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "הילד רואה פרצוף אימוג'י ענק מודבק על הכוהן, מגילה מצוירת וכפתורים. זה נראה כמו אפליקציית טריוויה, לא כמו שער במקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "נוסעים כדמויות Meshy (עולי רגל) שעומדים בתור בשער ונכנסים או חוזרים בפועל; חפצים כמודלים קטנים (חותם, חבל קשור, רגל חבושה) על הדמות.",
+      "retest_he": "צילום בטלפון: אין אימוג'י בשטח העבודה; הנוסע הוא דמות תלת־ממדית.", "needs_live": false },
+    { "title_he": "אימוג'י הנוסע מצויר בדיוק על הכוהן התלת־ממדי", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h164/act-shana.js:256,284" } ],
+      "child_impact_he": "נראה כאילו לכוהן יש ראש של אימוג'י. מבלבל: מי הנוסע ומי אני?",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להוריד את הכוהן מהפריים או להעמיד אותו בצד השער, והנוסע כדמות נפרדת מולו.",
+      "retest_he": "pc ו-phone: הכוהן והנוסע לא חופפים.", "needs_live": false },
+    { "title_he": "הליבה היא חידון כן/לא שאפשר לנחש בניסיון השני", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-shana.js:236-244" } ],
+      "child_impact_he": "ילד שלוחץ על הכפתור השני אחרי טעות תמיד מתקדם. אין מיומנות יד, רק קריאה וניחוש; העדשה על החפץ לא חובה.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h160/kit160.js:27",
+      "fix_he": "להפוך את הבדיקה לפעולה: לסובב את הנוסע, לנער אבק מהבגד, לחפש את התווית בחגורה; טעות שולחת את הנוסע הלאה (לא חוזרים עליו) ורואים אותו נכנס או חוזר.",
+      "retest_he": "ניחוש עיוור לא מגיע ל-40; יש פעולה פיזית לפני ההכרעה.", "needs_live": false },
+    { "title_he": "שלב הכת: שלוש הקשות סתמיות בלי ניקוד", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-shana.js:259" }, { "type": "code", "ref": "src/game/h164/act-shana.js:265,300" } ],
+      "child_impact_he": "סוף המשחקון הוא הקשה בחצי ימין שלוש פעמים, ועיגול צהוב זז. אין שיא, אין סיפוק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גרירת הבזיך מיד ליד בין דמויות, או לקצר לסצנת סיום אמיתית בעולם (האיש נכנס עם הכבש).",
+      "retest_he": "סוף המשחקון מראה את הנוסע נכנס בעולם.", "needs_live": false },
+    { "title_he": "פסק דין נכון לא נותן פידבק: אין 'מושלם!' ואין תנועה בעולם", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:262,273" }, { "type": "code", "ref": "src/game/h164/m-shana.js:244" } ],
+      "child_impact_he": "אחרי 'היכנס' נכון שומעים צלצול והנוסע פשוט מתחלף. הניקוד מגיע רק בסוף כל השער.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "לכל הכרעה נכונה: הבזק זהב, 'מדויק!' דרך X.quick, והנוסע הולך בפועל פנימה עם הכבש או חוזר.",
+      "retest_he": "רצף פריימים סביב הכרעה נכונה: ארבע תגובות תוך 100ms.", "needs_live": true },
+    { "title_he": "טהור וטמא מקבלים אותו סמל 💧 — החפץ לא מבדיל", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:247" } ],
+      "child_impact_he": "ברמה 2 הילד צריך לקרוא את טקסט העדשה כדי לדעת; ה'מצליבים סיפור מול חפץ' הופך לקריאה. גם 'אבק' מוצג כמגילה 📜.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "סימני הזאה נראים: טיפות בשתי זריחות מול אחת, או עלה אזוב; אבק כאבק על הבגד.",
+      "retest_he": "ברמה 2 אפשר להבדיל בין הטהור לטמא בלי לקרוא.", "needs_live": false },
+    { "title_he": "אותם נוסעים באותו סדר בכל ביקור", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-shana.js:224,230" } ],
+      "child_impact_he": "בפעם השנייה הילד זוכר: היכנס, לא היום, היכנס. אין סיבה לחזור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סדר הנוסעים לפי n (מספר הביקור) מתוך מאגר קבוע, ונוסע שהוכנס נשאר בעזרה ונראה בזום.",
+      "retest_he": "שני ביקורים ברצף נותנים סדר שונה.", "needs_live": false },
+    { "title_he": "כפתורי ההכרעה בפינות המסך", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:70-71" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "הפעולה היא לחיצה על כפתורי צד ולא נגיעה בעולם (כלל 20).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "הכרעה בתנועה בעולם: לגרור את הנוסע אל השער או להחזיר אותו לדרך.",
+      "retest_he": "אין כפתורי היכנס/לא היום בצדדים.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון של 'שער' שמצליב סיפור מול חפץ, ורמה 3 עם 'שונה למראה אבל לא במשנה' — כלל אמיתי מהמשנה.",
+    "worst": "אימוג'י שטוחים במקום נוסעים וחפצים, והכרעה בשני כפתורים שאפשר לנחש.",
+    "prototype": "כל שטח המשחק: הנוסע 🧔, החפצים, שני הבתים כמלבנים, וסוף הכת עם עיגול צהוב.",
+    "needs_live": ["האם ילד רוצה לשחק שוב", "זמן תגובה להכרעה", "עוצמת הצלילים והצטברות pop בהקשות מהירות", "רמות 2 ו-3 לא צולמו", "מסך הסיום ומסך מושלם"]
+  },
+  "sources_flags": [
+    { "claim_he": "מי שעשה את הראשון מזוהה ב'תווית חבורה על החגורה' — המחשה בלי מקור (מסומן [מח] בקוד), ואילו המשנה אינה עוסקת בכך", "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'", "verified": false },
+    { "claim_he": "'חותם שומר הדרך במודיעים' מוצג כעובדה בעדשה; מסומן [מח] רק בתוך הטקסט", "rule_or_source": "כלל 37; פסחים ט, ב: 'מן המודיעים ולחוץ'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון (שער שבודק סיפור מול חפץ, ושני הבתים) טוב ומבוסס משנה, אבל הביצוע הוא חידון כן/לא עם אימוג'י על קנבס שטוח, שאפשר לעבור בניחוש. אין נוסעים תלת־ממדיים, אין תנועה בעולם אחרי הכרעה, ואותו סדר בכל ביקור. לא מאושר."
+}

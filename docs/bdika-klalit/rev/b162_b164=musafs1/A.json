@@ -1,0 +1,222 @@
+{
+  "row": "b162:b164=musafs1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h162/act-shabbat.js:115 — מקישים על חצי מסך מעל שני כרטיסים דו־ממדיים, לא על הכוהנים בעולם; ברמה 3 כפתור 🔥 בפינה ימין (act-shabbat.js:148, kit160 bigBtn)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12 (שבבי HUD בגובה 34px, מרווחים 2–6px, 'צוותים' חופף ל'מסך הבית'); אזורי ההקשה של המשחקון עצמו (חצי מסך, אריחים 170×64, כפתור r=44) עוברים — code:src/game/h162/act-shabbat.js:158" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h162/act-shabbat.js:115 — מכניקת הקשה, אין גרירה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:115 — כל אצבע חדשה היא הקשה על הנתיב שבצד שלה; צביטה = שתי הקשות (ובשני צדדים = הקשה על שני הנתיבים). הצביטה לזום נחסמת על קנבס act3d (shared.md §2)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:115-118 — claim מחזיר תמיד null, אין אצבע מוחזקת" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שני כרטיסים 240×180 ופס HUD+באנר+רמז מכסים את רוב המסך; הכוהנים התלת־ממדיים והמזבח כמעט לא נראים" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:115 — כל חצי מסך הוא יעד" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:135 — רמה 1: 9 מילים 'כשהכהן מרים את הכלי בסוף המשפט: הקישו בצד שלו'; רמה 2: 10 מילים; still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js — אין קריאה ל-A.hand; shared.md §5 פער 5 (גלים 4–8 בלי יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:108-152 — אין הדגמה; השיא הראשון מגיע רק אחרי 6.4 שניות (m-shabbat.js:63 PHRASE 3.2 × A 2) בלי שמראים מה לעשות" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 6 שניות ראשונות בלי מה לעשות; בצד ימין ברמה 1 הנתיב אוטומטי ('עוזר ההר') אבל נראה זהה ומגיב בשקט; code:src/game/h162/m-shabbat.js:81. הגבול המוזהב בזמן ההמתנה כן ברור (still:phone/07-end-budget.jpg)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:115 — הקשה מוקדמת: רטט 8ms בלבד, אין שום תגובה חזותית (במחשב ובאייפון: כלום); איחור: 'השיר ממשיך' (שורה 125) לא אומר שאיחרת; רמה 3 אריח לא בסדר: 'thud' ורטט, אין handler ל-bounce ולא מראים מה קודם (שורה 116, m-shabbat.js:92)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:82 — הקשה מוקדמת לא נועלת, אפשר להקיש שוב; אחרי איחור הנתיב נסגר (אין תיקון באותו ניסיון)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:76,83 — הנתיב מחכה לילד; איחור = 20 במקום 40, אין הורדה" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:73-86; still:phone/07-end-budget.jpg — הנתיב השמאלי מחכה במסגרת זהב. (הרובוט לא סיים את המשחקון: measure:profiles.phone.play.timedOut=true, ended=false)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js (A.text direction='rtl'); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom — תוויות HUD 10.5px ('צוותים','מלכים','היום','הפרויקט'), 'עד כאן בנוי המשחק' 11px; act3d מקטין את הרמז עד 11px כשהוא ארוך (act3d.js update)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg — באנר 'שירת הלויים: יְרַכְּבֵהוּ' (act-shabbat.js:138, y=46) נצבע על פס ה-HUD 'עד כאן בנוי המשחק / השלב הבא' (gm-pill y=58–96) ושני הטקסטים נקראים מעורבבים; התו ♪ (y=96) יושב על פס הרמז (y=96)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/07-end-budget.jpg — '✓' ו'עוזר ההר' בירוק בהיר (#CFF0C0) על גלימה לבנה; code:src/game/h162/act-shabbat.js:146" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:142-144 — המתנה: מסגרת עבה יותר + הכלי מורם, לא רק צבע" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess — הפעמה איטית בלבד בקוד; דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 'בובות נייר' דו־ממדיות ואמוג'י 🦴 (עצם של כלב) לאברי הקרבן: נראה ילדותי לבן 13; code:src/game/h162/act-shabbat.js:145" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:122-135 — 'מוסף', 'משפט' (במובן מוזיקלי), 'אברים', 'עוזר ההר', 'בזיכים', 'הקטירו', 'מערכה', 'תמיד של בין הערביים', 'יְרַכְּבֵהוּ' בלי המחשה" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:108-152 — אין קישורים; הדם מוצג כעיגול אדום בכוס בלבד" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשה מוקדמת או בצד הלא נכון — אין שום תגובה שנראית",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:115 (early → A.buzz(8) בלבד)" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:81-82 (נתיב אוטומטי/גמור מחזיר null בשקט)" }
+      ],
+      "child_impact_he": "ילד מקיש ולא קורה כלום. בטלפון רק רטט של 8 מ\"ש שכמעט לא מרגישים, במחשב ובאייפון כלום. הוא חושב שהמשחק תקוע או שלא הקיש נכון, ולא מבין שצריך לחכות למשפט.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "הקשה מוקדמת: הכוהן בכרטיס מנענע ראש 'עוד לא' והכלי רועד, צליל רך. הקשה על נתיב העוזר: מילה קצרה 'העוזר מטפל בזה'.",
+      "retest_he": "להקיש לפני השיא ועל הצד הימני ברמה 1, בנייד ובמחשב: רואים תגובה תוך 100 מ\"ש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "איחור מקבל 'השיר ממשיך' — הילד לא יודע שפספס",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:125" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:62,84 (CATCH 0.7 שניות)" }
+      ],
+      "child_impact_he": "חלון הדיוק הוא 0.7 שנייה. ילד שאיחר רואה מילה חיובית ולא מבין למה קיבל חצי. אין לו במה להשתפר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "באיחור: 'קצת מאוחר — הקישו כשהכלי למעלה' ותו קטן על הכלי שמראה מתי היה הרגע. בזמן: 'בדיוק על המשפט!'.",
+      "retest_he": "להקיש שנייה אחרי השיא: מופיע הסבר שמבחין בין בזמן למאוחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראה של 9–10 מילים, בלי יד־רמז ובלי הדגמה; 6 שניות ראשונות בלי מה לעשות",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:135" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:62-63 (השיא הראשון אחרי 6.4 שניות)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יקרא משפט ארוך עם 'בסוף המשפט'. הוא רואה שני כרטיסים, מקיש, לא קורה כלום (מוקדם), ומאבד עניין לפני שהמכניקה בכלל מתחילה. 'משפט' נשמע לו כמו משפט כתוב או בית משפט.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:42 (stationAct hint text only); shared.md §5 gap 5",
+      "fix_he": "שורה 'הקישו כשהכלי עולה' + יד שמקישה על הכרטיס ברגע השיא הראשון, ונעלמת אחרי הקשה נכונה. לקצר את ההמתנה לשיא הראשון ברמה 1.",
+      "retest_he": "ילד בלי הסבר: הקשה נכונה עד הניסיון השלישי; ספירת מילים ≤5; יד נראית ונעלמת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "באנר 'שירת הלויים' נצבע על פס ה-HUD 'עד כאן בנוי המשחק' — טקסט מעורבב",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:138 (rr y=46..82)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill box=[231,58,338,38]" }
+      ],
+      "child_impact_he": "בראש המסך שתי שורות עברית אחת על השנייה, ו'(בבנייה)' מציץ מתחת. הילד לא יודע מה לקרוא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:32 (law באותו y=46) ופס gm-pill של ה-HUD",
+      "fix_he": "להסתיר את פס 'עד כאן בנוי המשחק' בזמן משחקון, או שמרחב הקנבס יתחיל מתחת לפסי ה-HUD.",
+      "retest_he": "צילום טלפון 800×360 בזמן המשחקון: אין חפיפת טקסטים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' מוצג לילד",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "הודעה של מפתחים: הילד מבין שהמשחק 'לא גמור'. מוריד את תחושת המוצר.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להוריד את הפס מגרסה לילדים, או לנסח כיעד: 'הבא: חנוכת הבית'.",
+      "retest_he": "צילום פתיחה בלי הפס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: מוסף, משפט, אברים, בזיכים, הקטירו, מערכה, עוזר ההר",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:122-135" } ],
+      "child_impact_he": "בן 8–10 לא יודע מה זה 'בזיך' או 'להקטיר'. 'עוזר ההר' נשמע מוזר. 🦴 נראה כמו עצם של כלב ולא כמו אברי קרבן.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לכל מונח תמונה קטנה במקום (כוס הלבונה, האש על המזבח); 'אברים' בציור של חלקי הכבש על כבש המזבח במקום אמוג'י.",
+      "retest_he": "מעבר על כל טקסט במשחקון: כל מונח לא יומיומי מופיע ליד ציור שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבבי HUD קטנים וצפופים בנייד (34px, תוויות 10.5px, חפיפה)",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts.smallTargets=12, tightOrOverlapping=15" },
+        { "type": "measure", "ref": "profiles.phone.dom.gaps 'צוותים'/'מסך הבית' overlap=true" }
+      ],
+      "child_impact_he": "אצבע של ילד פוגעת ב'צוותים' כשרצה 'מסך הבית'; תוויות זעירות שאי אפשר לקרוא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top/.gm-chip/.gm-db)",
+      "fix_he": "בנייד: שבבים 48px, מרווח 8px, תוויות 12px ומעלה; לקפל חלק מהכפתורים לתפריט.",
+      "retest_he": "מדידת DOM ב-800×360 וב-640×360: אפס small-target ואפס overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון מתנהל על כרטיסים דו־ממדיים שמכסים את העולם",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:139-146 (rr 240×180 + person() דו־ממדי + bazich עיגולים)" },
+        { "type": "code", "ref": "src/game/h162/voice162.js:59 (person = ציור קנבס שטוח)" }
+      ],
+      "child_impact_he": "מה שהילד מסתכל עליו ומקיש עליו הוא בובת נייר שטוחה בתוך ריבוע אפור, לא הכוהן במקדש. הכוהנים התלת־ממדיים והמזבח מוסתרים מאחורי הכרטיסים. מרגיש כמו אפליקציה ולא כמו משחק בעולם.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h162/voice162.js:59 person(); src/game/h160/kit160.js panel()",
+      "fix_he": "להראות את שני הכוהנים התלת־ממדיים (S.ka/S.kb קיימים) בצילום שבו שניהם גדולים, להקיש עליהם עצמם, ואת הכלי שמורם בעולם; להוריד את הכרטיסים.",
+      "retest_he": "צילום טלפון באמצע: רואים את הכוהנים והמזבח, אין כרטיס דו־ממדי, הקשה על הכוהן עובדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לקבל ניקוד מלא בהקשות חוזרות בלי לשמוע את השיר",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:82 (early בלי עונש ובלי נעילה)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:115 (כל אצבע = tap לפי צד)" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי הפסקה בשני הצדדים תמיד 'תופס' את השיא בתוך 0.7 שנייה ומקבל 40. המיומנות (להקשיב למשפט) לא נדרשת, והילד לומד ללחוץ סתם.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הקשה מוקדמת 'מקררת' את הנתיב לשנייה (הכוהן מסמן 'עוד לא'), או שרק ההקשה הראשונה בחלון נספרת.",
+      "retest_he": "רובוט מקיש כל 100 מ\"ש בשני הצדדים: לא מקבל 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: אריח בסדר שגוי — רק 'thud', לא מראים מה קודם",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:116,126-133 (אין handler ל-bounce)" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:92" }
+      ],
+      "child_impact_he": "הילד לוחץ על 'המוסף' ראשון, שומע חבטה ורטט, והאריח נשאר במקום. אין רמז שהתמיד של שחר בא קודם — הוא ינחש עד שיצליח.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "האריח קופץ חזרה ולמשבצת הריקה הראשונה עולה שעון שמש של שחר / 'מה קודם בבוקר?'.",
+      "retest_he": "רמה 3, אריח שגוי: רואים מה הסיבה ולאן לתקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: הבזיכים מוקטרים בכפתור 🔥 בפינת המסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:117,148 (bigBtn at A.right())" } ],
+      "child_impact_he": "שיא הרמה הוא לחיצה על כפתור צד — לא מניחים את הלבונה על האש בעולם. כלל 20 של בעל המשחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:38 bigBtn; src/game/h139/act3d.js A.right",
+      "fix_he": "גרירת הבזיך מהשולחן אל המערכה שעל המזבח בעולם.",
+      "retest_he": "צילום רמה 3: אין כפתור צד; הגרירה אל האש עובדת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הנתיב שממתין לילד מסומן ברור: מסגרת זהב עבה והכלי מורם, בלי עונש ובלי טיימר (still:phone/07-end-budget.jpg).",
+    "worst": "רגע הכישלון שקט: הקשה מוקדמת או בצד הלא נכון לא מראה כלום, ואיחור מקבל מילה חיובית — הילד לא מבין מה עשה ולא לומד את התזמון; ובנוסף אפשר פשוט להקיש בלי הפסקה.",
+    "prototype": "בובות נייר דו־ממדיות בכרטיסים אפורים מעל העולם, 🦴 אמוג'י לאברים, באנר שנצבע על פס ה-HUD.",
+    "needs_live": [
+      "האם ילד שומע את סוף המשפט המוזיקלי (עוצמה, פתיחת הצליל במגע הראשון)",
+      "האם רטט 8/12 מ\"ש מורגש בטלפון אנדרואיד",
+      "האם 0.7 שנייה הוגן לבן 9 כולל שיהוי מגע",
+      "כמה זמן הליכה מהפתיחה עד התחנה ואם הילד מוצא אותה",
+      "רמות 2 ו-3 לא צולמו (measure:levels skipped row time budget)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'שירת הלויים: יְרַכְּבֵהוּ' כשיר של מוסף שבת — ראש השנה לא, א מונה הזי\"ו ל\"ך (פרקי האזינו); צריך לוודא שהפרק שמוצג מתאים לשבת בסבב",
+      "rule_or_source": "ראש השנה לא, א: 'בשבת מה היו אומרים... במוספי דשבת מה היו אומרים? אמר רב חנן בר רבא: הזי\"ו ל\"ך'; כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה מקישים על צד המסך כשכוהן מרים כלי בסוף משפט מוזיקלי. הרעיון ברור והנתיב שמחכה מסומן טוב, אבל ההוראה ארוכה, אין יד־רמז, הקשה מוקדמת או בצד הלא נכון לא מראה כלום, איחור לא מוסבר, ואפשר לצבור ניקוד בהקשות סתמיות. המשחק עצמו מתנהל על כרטיסים דו־ממדיים שמסתירים את העולם, עם טקסט חופף בראש המסך."
+}

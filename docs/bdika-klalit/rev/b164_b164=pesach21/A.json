@@ -1,0 +1,246 @@
+{
+  "row": "b164:b164=pesach21",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h164/act-shana.js:295 (שני כפתורי צד 'לא היום'/'היכנס'; העדשה היא עיגול דו־ממדי, לא הנוסע בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22-23 (bigBtn r=44, פגיעה עד 54px); code:src/game/h164/act-shana.js:259 (עדשה רדיוס 50)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h164/act-shana.js:256-266 (רק הקשות, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-110 + src/game/h164/act-shana.js:265 (בשלב הכת כל אצבע בחצי הימני היא 'מעביר בזיך': צביטה = שני מהלכים)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:256-266 (אין מצב גרירה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שני הכפתורים בפינות התחתונות, העדשה במרכז)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שלושה פסי טקסט + פס עליון תופסים כ-55% מגובה המסך; האימוג'י מכסה את הכוהן)" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h164/act-shana.js:283-287 (משנה + ציטוט והוראה של 10 מילים + אותו ציטוט שוב בכרטיס)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין יד; map.json notes)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:283-286 (אין הדגמה כלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:283-284 (ההוראה לא מזכירה את 'היכנס'/'לא היום' ולא משתנה אחרי שהקישו על החפץ)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:270 (רק רטט ושורת טקסט; הנוסע לא זז ולא מראה כלום)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:270 + src/game/h139/act3d.js:151 (טקסט ארוך 20px, נמוג ב-1.4 שניות, לא אומר 'היה צריך להיכנס/לצאת')" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:237-241 (אחרי טעות הנוסע נשאר, gi לא מתקדם)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:229-262 (אין טיימר במודל)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:245 (40/20/10 לפי טעויות, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:237-262" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg (ציטוט, מקף וסוגריים במקום)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים/מלכים/ספר מידות/היום/הפרויקט, נשארים בפריים במשחקון); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (טקסט העדשה צהוב-חיוור על אבן בהירה, בלי רקע)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/05-play-early.jpg (כפתורים עם סמל ומילה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (פעימה איטית של הכפתור)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס המשנה מונח על פס 'עד כאן בנוי המשחק' שמציץ מתחתיו); still:pc/09-end-budget.jpg (שורת העדשה ברוחב ~700px עם '[מח]')" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:247,270-279,287 (משפטי משנה וגמרא; מובן לבן 13 אולי, לא לבן 8-9)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:247,285,287 (מודיעים, טמא מת, הוזה, חבורה, נאנס, ממונה, בזיך, כת, בל יראה — בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:246-300 (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:268-280" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "10 השניות הראשונות: שלושה פסי טקסט, אותו סיפור פעמיים, ואין יד ואין הדגמה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:283-287" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:291" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה משנה, ציטוט עם הוראה, ושוב אותו ציטוט: כ-30 מילים לפני שנגע. ההוראה אומרת רק 'הקישו על מה שהוא נושא' ולא אומרת שצריך להחליט 'היכנס' או 'לא היום'. אחרי שהקיש על החפץ ההוראה לא משתנה, אז הוא יקיש שוב ושוב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "שורה אחת קצרה לכל צעד: 'הקישו על החפץ' ואז 'נכנס או לא?'. יד שמדגימה הקשה על החפץ ואז על כפתור. להסיר את הסיפור הכפול (או מהפס או מהכרטיס). המשנה קטנה או רק בסוף.",
+      "retest_he": "צילום טלפון בשנייה הראשונה ואחרי הקשה על החפץ: שורה אחת עד 5 מילים, יד, וההוראה מתחלפת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בשער: רטט ושורה ארוכה שנמוגה ב-1.4 שניות, בלי לומר מה נכון",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:270" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:240" }
+      ],
+      "child_impact_he": "הילד לוחץ 'היכנס' לאיש עם תווית החבורה. מקבל רטט וטקסט של 15 מילים שעולה ונעלם תוך שנייה וחצי, מעל כרטיס הסיפור. הוא לא מספיק לקרוא, ופשוט לוחץ על הכפתור השני. כך עוברים בניחוש של שתי אפשרויות ולא לומדים למה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "בטעות: הנוסע עוצר, החפץ שלו גדל ומהבהב בעולם, ומופיעה שורה קצרה שנשארת עד הנגיעה הבאה: 'יש לו תווית: כבר אכל. לא היום'. פופ הסבר לא נמוג לפני שהילד נגע.",
+      "retest_he": "טעות מכוונת בכל אחד משלושת הנוסעים ברמה 1: צילום אחרי 2 שניות עדיין מראה את ההסבר ואת החפץ מודגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנוסע הוא אימוג'י 🧔 שטוח בגובה 80px שמודבק על דמות הכוהן התלת־ממדית",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:292" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:246" }
+      ],
+      "child_impact_he": "בטלפון ראש אימוג'י ענק מסתיר את הכוהן; במחשב הוא יושב על גוף הכוהן כמו מסכה. הילד לא יודע מי הוא ומי הנוסע. החפצים (📜 🪢 🦯 💧) והתור (🧍) הם גם אימוג'י. זה נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:13",
+      "fix_he": "נוסעים כדמויות מהסט החדש (kohenMesh/dmuyot) שעומדות בתור בשער, עם החפץ על הגוף שלהם; הקשה על הדמות עצמה. הכוהן בצד, לא מתחת לנוסע.",
+      "retest_he": "צילום טלפון ומחשב בשער: אין אימוג'י דמות, כל נוסע דמות תלת־ממדית שונה, והכוהן לא מוסתר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי צד במקום מגע בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:295" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ההחלטה היא שני כפתורים עגולים בפינות, כמו אפליקציה. אין תחושה של שומר שער שמכניס או עוצר אדם.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "החלטה בתוך העולם: גרירת הנוסע אל השער (נכנס) או הצידה (לא היום), או הקשה על השער/על המחסום.",
+      "retest_he": "טלפון: מכריעים נוסע בלי לגעת בפינות המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שומר שער בלי הפסקה בין נוסעים: הקשה כפולה שופטת את הבא בלי לראות אותו",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:237-246" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:260-261" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:292" }
+      ],
+      "child_impact_he": "כל הנוסעים הם אותו פרצוף 🧔; אחרי החלטה נכונה רק הכיתוב מתחלף. ילד שמקיש פעמיים מהר נותן פסק דין לנוסע הבא ומקבל טעות שלא הבין.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הנוסע הנכון הולך פנימה/החוצה (חצי שנייה), הבא צועד קדימה, והכפתורים נעולים עד שהוא עומד. כל נוסע נראה אחרת.",
+      "retest_he": "שתי הקשות ב-100ms על 'היכנס': רק נוסע אחד נשפט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטקסט ממלא יותר מחצי מסך הטלפון, ופס המשנה חופף לפס 'עד כאן בנוי המשחק'",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "בטלפון לרוחב רואים בעיקר פסים; פס ישן מציץ מתחת למשנה ונראה כמו באג.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "להסתיר את פס 'השלב הבא' ואת כפתורי הסרגל העליון בזמן משחקון; משנה ברמה 1 רק בסוף; פס אחד בלבד.",
+      "retest_he": "צילום טלפון באמצע המשחקון: הטקסט עד 25% מגובה המסך, אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פופ העדשה: ישן, ארוך, חיוור, עם '[מח]'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:247" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:269" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151" }
+      ],
+      "child_impact_he": "ההסבר על האבק של הנוסע הקודם עדיין צף ליד הנוסע עם התווית, ומבלבל. השורה ברוחב כ-700px, בלי רקע, צהוב חיוור על אבן בהירה. בטלפון ברוחב 800 היא תגיע כמעט מקצה לקצה ותעבור על הכפתורים (הערכה מהקוד). '[מח]' הוא סימון פנימי שילד יקרא כמילה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "פופ עם רקע, עטיפת שורות ורוחב מרבי; מתבטל במעבר לנוסע הבא; להסיר '[מח]' מטקסט שמוצג לילד.",
+      "retest_he": "טלפון 800×360 ו-640×360: הקשה על החפץ ומיד החלטה; ההסבר בתוך המסך, קריא, ונעלם עם הנוסע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, ו'נאנס' בלי הסבר",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:247" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:285" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:287" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "מודיעים, טמא מת, הוזה, חבורה, ממונה, בזיך, כת, בל יראה: ילד בן 9 לא מכיר. 'נאנס' מופיע בגדול בפס המשנה; בעברית של היום ילד וגם הורה יבינו אותו במשמעות אחרת ומביכה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לכל מונח תמונה או מילה פשוטה לצידו: 'נאנס = משהו מנע ממנו (נפצע)', 'בזיך = כלי קטן'. במשנה המוצגת בפס לנקד או להוסיף ביאור קצר.",
+      "retest_he": "קריאה של כל טקסטי המשחקון ברמות 1-3: אין מונח בלי המחשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסמלים סותרים את המשמעות: 🦯 לרגל חבושה, 📜 לאבק, 💧 זהה לטהור ולטמא",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:246" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:223" }
+      ],
+      "child_impact_he": "🦯 הוא מקל של עיוור, לא רגל חבושה. 📜 לא נראה כמו אבק. ברמות 2-3 הטהור והטמא נושאים אותה טיפה 💧, אז אי אפשר להבחין במבט; חייבים לקרוא טקסט שנעלם תוך 1.4 שניות.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "חפצים שרואים את ההבדל: רגל חבושה, אבק על הבגד, סימני הזאה פעם אחת מול פעמיים.",
+      "retest_he": "צילום של כל ששת הנוסעים: כל חפץ שונה ומובן בלי טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הכת: כל אצבע בחצי הימני מעבירה בזיך; בחצי השמאלי שקט",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:265" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-110" }
+      ],
+      "child_impact_he": "צביטה או שתי אצבעות בימין = שתי העברות; הקשה בשמאל לא עושה כלום ולא אומרת למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הקשה על הבזיך עצמו או על הכוהן הבא; התעלמות מאצבע שנייה; תגובה עדינה בהקשה במקום אחר.",
+      "retest_he": "צביטה בצד ימין בשלב הכת: מספר ההעברות לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל עליון בטלפון: כיתובים 10.5px ויעדים בגובה 34-44px צפופים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5, box h=44, gap=2" },
+        { "type": "measure", "ref": "profiles.phone.dom.gaps צוותים/מסך הבית overlap=true" }
+      ],
+      "child_impact_he": "הכפתורים העליונים קטנים וצמודים; בהקשה על 'צוותים' אפשר לפגוע ב'מסך הבית' ולצאת מהמשחקון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משחקון להסתיר את הסרגל או לאסוף אותו לתפריט אחד; כיתובים 12px ומעלה, 48px ו-8px מרווח.",
+      "retest_he": "מדידת DOM בטלפון בזמן משחקון: אין small-font ואין overlap.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שומר שער (סיפור מול חפץ) מתאים לילד, יעדי המגע גדולים, אין טיימר ואין ניקוד שלילי, ואחרי טעות אפשר לנסות שוב מיד.",
+    "worst": "רגע הטעות: רטט ושורה ארוכה שנעלמת בשנייה וחצי, כך שהילד מנחש בין שני כפתורים ולא לומד. ובפתיחה: חומת טקסט בלי יד ובלי הדגמה.",
+    "prototype": "כל המשחקון מצויר באימוג'י על משטח דו־ממדי: הנוסע 🧔 מודבק על הכוהן, החפצים והתור הם אימוג'י, ושני כפתורי צד.",
+    "needs_live": [
+      "האם ילד בן 9 קורא ומבין את טקסט העדשה לפני שהוא נעלם",
+      "האם ילדים מקישים על החפץ בכלל או ישר לוחצים על כפתור",
+      "צביטה בתוך המשחקון בטלפון אמיתי (זום החוצה נחסם בשכבת act3d לפי shared.md)",
+      "רמות 2 ו-3 (בתי פסח, לממונה) לא צולמו: גודל טקסט וחפיפות שם",
+      "640×360 לא צולם",
+      "עוצמת צלילי thud/chime ורטט"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "חותם 'שומר הדרך במודיעים' ותווית חבורה על החגורה מוצגים לילד כעובדה; הסימון [מח] (המחשה) מופיע כטקסט גולמי ולא מוסבר.",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"' (docs/specs/klalim-he.md)",
+      "verified": false
+    },
+    {
+      "claim_he": "השלב 'נאנס' מוצג עם 'הייתי כאן, בירושלים' ורגל חבושה; לפי המשנה (פסחים ט, א) נאנס הוא מי שנמנע באונס; כדאי לוודא שהדוגמה מתאימה לשיטת המשחק (מי שהיה בירושלים ונבצר ממנו להקריב).",
+      "rule_or_source": "פסחים ט, א: 'שגג או נאנס ולא עשה את הראשון יעשה את השני'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת שער עם רעיון טוב (סיפור מול חפץ), אבל ילד בן 9 בטלפון פוגש חומת טקסט בלי יד, נוסע אימוג'י שמכסה את הכוהן, ושני כפתורי צד. ברגע הטעות הוא מקבל שורה ארוכה שנעלמת בשנייה וחצי, ולכן ינחש בין שני כפתורים. לא מאושר."
+}

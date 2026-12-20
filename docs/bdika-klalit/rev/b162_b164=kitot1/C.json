@@ -1,0 +1,227 @@
+{
+  "row": "b162:b164=kitot1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 3,
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:38-55 — הקשה מימין, החלקה שמאלה, הקשה משמאל; אין כוח, זווית או דיוק. הקצב (ההלל) משנה רק את מספר הקולות ולא את הניקוד (m-chag.js:37)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — שורת ההוראה 'הקישו מימין: קבלו את המלא' והבזיך המלא ביד הכהן הימני" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:44-49 — החזרת הריקן אינה חובה: pass() לא בודק אותה, אפשר לדלג ולקבל 40 מלא. ההוראה פשוט אומרת מה לעשות בכל רגע (act-chag.js:47)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — הרובוט לא סיים את המשחקון (meta play.ended=false), אין צילום סיום" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:27-31,35 — רמה 1 = 5 מחזורים זהים; ברמות 2 ו-3 כת 1 חוזרת כמו שהיא לפני הכלל החדש" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא הקיש; מהקוד: צליל pop והבזיך עובר מיד (act-chag.js:33,72)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:30-37 — אין נעילה, כל מגע נבדק מיד" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:61 — נקודות ו'מדויק!' רק בסוף כת (ברמה 1 פעם אחת בכל המשחקון); צעד מוצלח = צליל pop ותזוזת עיגול. still:phone/06-play-mid.jpg — אחרי מסירה הניקוד עדיין ★0" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h160/m-common.js:3,7 + src/game/h139/act3d.js:80 — 40/20/10 לכת, X.quick רק בזהב" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 — X.perfect רק ב-finishAct כש-perfect וכוכבים 3" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h162/kit162.js:21 — הבזיך הוא שני עיגולים שטוחים (A.disc) על קנבס דו־ממדי; still:pc/08-play-mid.jpg" },
+        { "test_he": "כסף, זהב ודם נבדלים כחומר", "result": "fail", "evidence": "code:src/game/h162/kit162.js:21 — צבע מילוי בלבד (#C9CED6 / #D9B24A), אין ברק מתכת" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/voice162.js:59-73 — הכוהנים בשורה הם בובות נייר דו־ממדיות עם ידיים קו ישר; still:phone/06-play-mid.jpg — ידיים נמתחות פי שניים מאורך הגוף" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-play-mid.jpg — הבזיך המלא (אדום) והריק (אפור) נראים בבירור" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:29 — ארבעה kohenMesh בעולם, בלי frame שמזיז אותם; still:pc/08-play-mid.jpg — הם עומדים כהים ברקע ולא עושים דבר, והעבודה עצמה מצוירת בדו־ממד לפניהם" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:35,61-63 — רמה 2 מוסיפה כת של שתי שורות (כסף למעלה, זהב למטה), רמה 3 מוסיפה זריקה אל היסוד ואת השער והתקיעות" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת ברמות הבאות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:47 — אותה שורת הוראה מלאה בכל רמה; katOf מתעלם מהרמה (m-chag.js:27-31)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:33 — סבולת הכיוון AIM 0.22 קבועה ונדיבה; אין טיימר" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:33 — pop בקבלה" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:33,36 — אותו pop לקבלה ולמסירה; 'ui' גם להחזרה נכונה וגם להחטאה בזריקה (act-chag.js:35,37)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — X.quick בציון זהב בסוף כת; X.perfect בסוף (kit157.js:79)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:31,35 — thud לטעות וגם לנעילת השער המוצלחת" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:46 — fanfare ב-hallelFull (אבל אותו fanfare גם לתקיעות, שורה 45)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — מקהלת ההלל עד 4 קולות לכל תו (voice162.js:39-45); דורש האזנה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h162/voice162.js:14 — ctxOf מחזיר null כש-sfx.muted" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק (3–5 פעמים ברמה עולה)", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:35 — רק 3 רמות, ומספר הביקור n (base, m-common.js:5) לא משמש את המודל" },
+        { "test_he": "שיא אישי או הישג", "result": "pass", "evidence": "code:src/game/h162/plan162.js:31 — הישג 'ההלל מלא'" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:22-74 — אין שום דבר שנבנה או נשאר; out רק voices (m-chag.js:66)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess — אין צילום סיכום" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הבזיכים והכוהנים שהשחקן עובד איתם הם ציור דו־ממדי שטוח על המסך",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/kit162.js:21 (bazich = שני A.disc)" },
+        { "type": "code", "ref": "src/game/h162/voice162.js:59-73 (person: בובת נייר עם ידיים קו ישר)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:62-73 (השורה במיקומים קבועים של המסך, לא בעולם)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה חמש מדבקות לבנות עם ידיים כמו מקלות שנמתחות לאורך המסך, ועיגולים אדומים. זה נראה כמו משחק פלאש, לא כמו המקדש שמאחור.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/voice162.js:59",
+      "fix_he": "לבנות את השורה בעולם: kohenMesh אמיתיים בשורה ליד המזבח, בזיך תלת־ממדי (כסף/זהב, בלי שוליים) שעובר מיד ליד; המגע נתפס בעולם (raycast) ולא במיקומי מסך קבועים.",
+      "retest_he": "צילום אמצע משחק בטלפון: כל כוהן ובזיך הם עצמים תלת־ממדיים בעולם, ואין קריאה ל-person/bazich בקנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלל המשנה 'מקבל את המלא ומחזיר את הריקן' לא נאכף: אפשר לא להחזיר אף ריקן ולקבל ציון מלא",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:44-49 (pass לא בודק שהריקן הוחזר; giveBack רק מעניש על החזרה מוקדמת)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:47 (ההוראה 'החזירו את הריקן' דורשת empty && !offered — מצב שלא קורה, כי אחרי מסירה offered=true)" }
+      ],
+      "child_impact_he": "הילד מקיש מימין ומחליק שמאלה חמש פעמים, לא נוגע בריקן אף פעם, ומקבל 'מושלם'. הכלל שהמשחקון בנוי עליו לא קיים בפועל, וההוראה אף פעם לא מבקשת להחזיר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחסום את המסירה הבאה (או את הקבלה הבאה) עד שהריקן הוחזר אחרי שהמלא נלקח; להראות את הכוהן משמאל מושיט יד ומחכה; לתקן את תנאי ההוראה כך ש'החזירו את הריקן' יופיע כשביד מלא וליד ריקן.",
+      "retest_he": "בדיקת מודל: סדר take→pass→take→pass בלי giveBack לא מסיים כת ב-40; ההוראה 'החזירו את הריקן' מופיעה לפחות פעם בכל מחזור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא חמש חזרות של הקשה-החלקה בלי משתנה של מיומנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:28,35 (רמה 1 = כת אחת, 5 בזיכים, כולם כסף)" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:37 (הקצב משנה רק את מספר הקולות, לא את הניקוד)" }
+      ],
+      "child_impact_he": "תוך כחצי דקה הכול נגמר, ואין דרך לעשות טוב יותר או פחות טוב. אין 'הארד פאן' (כלל 27).",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את הקצב למשתנה האמיתי: הבזיך המלא מגיע בקצב ההלל, מסירה בפעמה = זהב, מוקדם/מאוחר = טוב; הבזיך בלי שוליים מתנדנד ואם מחזיקים אותו יותר מדי הדם מתחיל להיקרש (כלשון המשנה). להאריך את הכת ליחידה שלמה.",
+      "retest_he": "שני משחקים ברמה 1, אחד בקצב ואחד לא: ציונים שונים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צעד מוצלח לא מקבל ניקוד, הבזק או מילה — רק בסוף הכת",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:61 (M.add רק ב-endKat)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.hit / X.quick רק על אירוע score)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg (אחרי מסירה: ★0)" }
+      ],
+      "child_impact_he": "הילד מעביר בזיך ושומע 'פופ' קטן, והניקוד לא זז. ברמה 1 יש הבזק אחד בכל המשחקון. זה נוגד את כלל 51 ו-64 (דופמין בכל הצלחה).",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:42 (stationAct: הניקוד מגיע רק מאירועי score של המודל)",
+      "fix_he": "לכל מסירה: נקודות קטנות שעפות, תו הלל נשמע תמיד (לא רק בקצב), הבזק על הבזיך; 'מושלם!' על מסירה בפעמה.",
+      "retest_he": "רצף פריימים סביב מסירה: ניקוד, הבזק וצליל באותו 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכוהנים התלת־ממדיים עומדים בחושך ברקע ולא עושים דבר; העולם לילי וכהה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:29 (kohenMesh בשורה, אין frame שמניע אותם)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:41 (LISH.night כולל 'kitot')" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "יש שתי שורות כוהנים: ארבע דמויות כהות מאחור שעומדות, וחמש מדבקות בהירות מלפנים. העין לא יודעת מי אמיתי.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:41",
+      "fix_he": "שורה אחת בלבד, של הדמויות התלת־ממדיות, עם אנימציית קבלה ומסירה; תאורת יום אחר הצהריים.",
+      "retest_he": "צילום אמצע משחק: אין דמות עומדת, אין שורה כפולה, העולם מואר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות מוסיפות כלל, אבל חוזרות על כת 1 כמו שהיא והעזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:27-31 (katOf מתעלם מהרמה: אותם צבעים ואותו סדר)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:47 (אותה הוראה בכל רמה)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 2 ו-3 הילד מתחיל שוב באותן 5 מסירות קלות לפני שמשהו חדש קורה, והסדר קבוע ואפשר לזכור אותו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמות הגבוהות: כת 1 מקוצרת או מהירה יותר, סדר צבעים משתנה לפי ביקור, ההוראה נעלמת אחרי המחזור הראשון, סבולת הזריקה קטנה.",
+      "retest_he": "צילומי רמה 2 ו-3 (חסרים בריצה הזו) ובדיקת מודל שהסדר והסבולת משתנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בכת 2 בחירת השורה נקבעת לפי סטייה אנכית זעירה בהחלקה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:36 (dy < 0 ? 'silver' : 'gold', בלי סף)" }
+      ],
+      "child_impact_he": "ילד שמחליק ישר שמאלה מקבל 'זהב' בלי לבחור, וטעות 'לא מערבים' שהוא לא הבין למה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לגרור את הבזיך אל שורה אמיתית (שתי שורות כוהנים בעולם) ולשחרר עליה; או סף של 40px אנכי, ומתחתיו לא קורה כלום.",
+      "retest_he": "החלקה אופקית נקייה בכת 2 לא נספרת כבחירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הזריקה אל היסוד: מלבן אפור עם תווית, ואין תמונה של הדם שפוגע",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:58 (היסוד = A.rr אפור + טקסט)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:39-47 (אין handler לאירוע zerika; רק צליל splash)" }
+      ],
+      "child_impact_he": "שיא רמה 3 הוא החלקה למעלה אל פס אפור. לא רואים לאן הזריקה הגיעה, אז אין מה לתקן.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "מצלמה אל יסוד המזבח בעולם, קשת דם שנראית ונוחתת, וסימן במקום הנחיתה בהחטאה.",
+      "retest_he": "צילום אחרי זריקה ואחרי החטאה ברמה 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת הצליל לא מבחינה בין פעולות",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:31,33,35,36,37,45,46" }
+      ],
+      "child_impact_he": "קבלה ומסירה נשמעות אותו דבר; נעילת השער נשמעת כמו טעות; החטאה נשמעת כמו החזרה נכונה.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל מתכת עדין לקבלה, תו הלל למסירה, thud רק לטעות, דלת כבדה לשער, חצוצרות לתקיעות.",
+      "retest_he": "טבלת אירוע→צליל מהקוד בלי כפילויות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין סיבה לחזור: שום דבר לא נשאר בעולם ומספר הביקור לא משפיע",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:35,66" },
+        { "type": "code", "ref": "src/game/h160/m-common.js:5 (n נשמר אבל לא נקרא)" }
+      ],
+      "child_impact_he": "ביקור שני ברמה 1 זהה לגמרי לראשון.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h160/kit160.js:27 (visitOf מועבר למודל)",
+      "fix_he": "קושי לפי ביקור (קצב מהיר יותר, סדר צבעים אחר), שיא אישי של קולות ההלל שמוצג, וסימן בעולם (מספר הפסחים שהוקרבו).",
+      "retest_he": "שני ביקורים רצופים: סדר או קצב שונים, והשיא מוצג.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: כלל המשנה כמנגנון, והלל שמתמלא בקולות כשהשורה עובדת בקצב (voice162.js:49, m-chag.js:37).",
+    "worst": "הכלל המרכזי לא נאכף (אפשר לא להחזיר ריקן ולקבל מושלם), ואין משתנה של מיומנות: הילד רק מבצע את ההוראה.",
+    "prototype": "כל המשחק עצמו: בובות נייר דו־ממדיות, בזיכים כעיגולים, יסוד כמלבן אפור, על רקע עולם לילי שבו ארבעה כוהנים אמיתיים עומדים בלי לעבוד.",
+    "needs_live": ["האם מקהלת ההלל מורגשת כתגמול לקצב", "זמן תגובה ותחושת המגע בקבלה ובמסירה", "עוצמת הצלילים והאם המקהלה מצטברת", "מראה רמות 2 ו-3 (לא צולמו)", "מסך הסיום והמושלם (הרובוט לא סיים)", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "המשחקון מוצג בלילה, אבל הפסח נשחט אחר הצהריים", "rule_or_source": "פסחים ה, א: 'ערבי פסחים נשחט בשבע ומחצה וקרב בשמונה ומחצה'; קוד: src/game/h164/pack164.js:41 LISH.night כולל kitot", "verified": false },
+    { "claim_he": "המזבח מסומן באמוג'י ⛩ — שער מקדש שינטו יפני", "rule_or_source": "כלל 37 (כל דבר עם מקור); קוד: src/game/h162/act-chag.js:59", "verified": true },
+    { "claim_he": "נעילת דלתות העזרה והתקיעות מופיעות רק ברמה 3 ורק בין כתות, ולא בכניסת הכת הראשונה", "rule_or_source": "פסחים ה, ה: 'נכנסה כת ראשונה, נתמלאה העזרה, נעלו דלתות העזרה. תקעו, הריעו ותקעו'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון טוב (כלל המשנה כמנגנון, הלל שמתמלא), אבל הכלל עצמו לא נאכף ואין משתנה של מיומנות: הילד מבצע את ההוראה וזוכה במושלם. כל מה שהשחקן נוגע בו הוא ציור דו־ממדי שטוח מעל עולם לילי עם כוהנים אמיתיים שעומדים. לא מאושר."
+}

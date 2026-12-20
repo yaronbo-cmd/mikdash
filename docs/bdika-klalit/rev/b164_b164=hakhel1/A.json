@@ -1,0 +1,250 @@
+{
+  "row": "b164:b164=hakhel1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:455-456,514-520 | still:phone/05-play-early.jpg — הקורות, המשבצות, הקבוצות והדמויות הם ציורים שטוחים על קנבס שקוף מעל הרצפה, לא חפצים בעולם" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:472 (קורה 100×60), :476 (קבוצה רדיוס 40), :478 (ספר רדיוס 50), kit160.js:22 (תקעו r=44). ה-HUD העליון נשאר ונכשל: measure:profiles.phone.hud.smallTargets (שבבים בגובה 34px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:518 (קורה נגררת מצוירת במקום האצבע), :530, :533" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:472 — שתי אצבעות על רצפה ריקה לא תופסות כלום; אבל גם אין זום בצביטה בתוך המשחקון (shared.md §2)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:118 (pointercancel → up), act-shana.js:517-518 קורה שלא הונחה חוזרת למקומה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess — הקורות במרכז המסך (x 270–530, y 190–240 בטלפון); מסירת הספר דורשת שני אגודלים בו בזמן. דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה; עקביות טלפון/מחשב", "result": "fail", "evidence": "still:pc/09-end-budget.jpg — במחשב המשבצות למעלה (y=190) והקורות למטה (y=780), קטנות, והכוהן עומד על המשבצת האמצעית; code:src/game/h164/act-shana.js:454-455" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז", "result": "fail", "evidence": "still:phone/05-play-early.jpg — ההוראה 10 מילים ('גררו כל קורה אל המקום שהשגמים שלה מתאימים לו') ומעליה שורת מקור של 14 מילים עם ציטוטים; אין יד־רמז (code:src/game/h160/kit160.js:38 רק טקסט)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:478,507 — 'אגודל אחד מתחת לספר' אבל כל נגיעה בכל מקום נחשבת; אין הדגמה בכלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg — בהליכה השורה היא שם מקום ('עזרת הנשים · מוצאי שביעית') ולא פעולה; measure:profiles.phone.ready.signal=timeout, phase=walk אחרי 78 שניות. במסירה אין דרך לדעת מי הבא (code:src/game/h164/m-shana.js:390)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 'שגמים', 'מוצאי שביעית'; code:act-shana.js:459 חזן הכנסת/ראש הכנסת/סגן מוצגים כאימוג'י על כרטיס צבעוני בלי שם" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:488 — קורה לא מתאימה: רק כיתוב שעולה ונעלם תוך 1.4 שניות (h139/act3d.js:112) והקורה חוזרת למטה, בלי נדנוד ובלי סימון המשבצת הנכונה; :495 במסירה שגויה 'עוד לא תורו. הביטו בבגדים' לא אומר מי הבא" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:400 — הקורה נשארת לא מנוצלת ואפשר לגרור שוב; :409 פקק מחזיר רק את שתי הקבוצות" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:396 err3 — 40/20/10, לא פחות מ-10; אין טיימר" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:478,485 + m-shana.js:419 — המסירה דורשת שתי נקודות מגע בו בזמן; בעכבר יש מצביע אחד (h139/act3d.js:106), ולכן במחשב אי אפשר לעבור את שלב המסירה" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:82 direction rtl; still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5, 'עד כאן בנוי המשחק' font=11 (נשארים מעל המשחקון); code:act-shana.js:24 שורת המקור יכולה לרדת ל-11px" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg — לבן על חום כהה" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:516 — משבצת מלאה מסומנת רק בשינוי צבע, הקורה לא מצוירת בתוכה; :459 חזן וראש הכנסת נבדלים בעיקר בצבע הכרטיס" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 פעימה איטית של כפתור 'תקעו'" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שורת המקור יושבת על הגלולה 'עד כאן בנוי המשחק…' והטקסט שלה נראה מתחת" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg — ציטוטי מקור '(סוטה ז, ח)… (רמב\"ם חגיגה ג, ד)' לבן 8; code:act-shana.js:459 המלך אגריפס כאימוג'י 🤴 על כרטיס, ילדותי לבן 13 ליד עולם תלת־ממדי" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:506 'שגמים'; :465 'מוצאי שביעית'; :459 תפקידי השרשרת בלי שם ובלי הסבר" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:464-540 — אין קישורים; רגע 'אחינו אתה' חם ולא מפחיד" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: מסירת הספר דורשת שתי אצבעות בו בזמן",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:478" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:485" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:419" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106" }
+      ],
+      "child_impact_he": "ילד עם עכבר גורר את הספר אל הדמות הנכונה ושומע שוב ושוב 'הספר שוקע: אגודל שני מתחתיו'. אין לו אגודל שני. המשחקון נתקע ולא נגמר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב: כפתור ימני לחוץ (או מקש רווח) נחשב 'יד מתחת', או לוותר על התנאי כשהקלט הוא עכבר. לבדוק את כל משחקוני שתי הידיים בגל 4 ומעלה.",
+      "retest_he": "במחשב בעכבר בלבד: לשחק את הקהל ברמות 1–3 עד הסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבימה, הקבוצות והדמויות הם ציורים שטוחים ואימוג'י על קנבס, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:455-456 (notch = מלבנים מעוגלים)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:458-459 (אנשים = אימוג'י)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד בונה בימה, אבל רואה שישה מלבנים חומים שטוחים מרחפים מעל רצפה ריקה. אין בימה שעולה בעזרה ואין קהל אמיתי. זה מרגיש כמו משחק כרטיסים, לא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:116",
+      "fix_he": "קורות תלת־ממדיות עם זיזים אמיתיים שמונחות על בימה שנבנית בעזרת נשים; קהל מהדמויות של המשחק; הדמויות בשרשרת עם בגדים בתלת־ממד.",
+      "retest_he": "צילום בטלפון 800×360 בכל שלב: הבימה והאנשים בעולם, בלי מלבנים ואימוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה: הוראה של 10 מילים עם 'שגמים', בלי יד, ומעליה שורת מקור של 14 מילים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:506" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה שתי שורות טקסט ארוכות, מילה שהוא לא מכיר ('שגמים'), ושתי שורות של מלבנים. אף אחד לא מראה לו לגרור קורה מלמטה למעלה. הוא מקיש או מחכה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד שגוררת קורה אחת למקומה בפעם הראשונה; שורה קצרה 'גררו קורה למקום שמתאים'; לוותר על 'שגמים' או להציג זיז מוגדל עם המילה; שורת המקור קטנה או רק אחרי הצלחה.",
+      "retest_he": "ילד שלא קרא הוראות: מניח קורה ראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במסירת הספר אין דרך לדעת מי הבא: נחשים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:390 (ברמה 2–3 הסדר מעורבב)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:495" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:459" }
+      ],
+      "child_impact_he": "'הביטו בבגדים' — אבל אף אחד לא אמר לילד שהסגן אחרי ראש הכנסת ומה לובש כל אחד. הוא מנסה דמות אחרי דמות עד שזה עובד. זה מזל, לא כישור.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להציג את השרשרת (חזן → ראש הכנסת → סגן → כהן גדול → מלך) עם הבגד של כל אחד לפני השלב; אחרי טעות להאיר את הבגד של הבא.",
+      "retest_he": "רמה 2: טעות אחת במסירה, ואז הילד יודע לאן לגרור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קורה שלא מתאימה: רק כיתוב שנעלם תוך 1.4 שניות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:488" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:112" }
+      ],
+      "child_impact_he": "הקורה קופצת חזרה למטה והמשפט 'השגמים אינם מתאימים: הקורה מתנדנדת' עולה ונעלם לפני שילד בן 9 סיים לקרוא. הקורה לא מתנדנדת באמת, ואין סימן איזה מקום כן מתאים.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:112",
+      "fix_he": "הקורה נשארת רגע על המשבצת ומתנדנדת, הזיזים שלא מתאימים נצבעים, ואז חוזרת. כיתוב קצר ('לא מתאים') לפחות 2.5 שניות.",
+      "retest_he": "רצף פריימים סביב הנחה שגויה: רואים נדנוד ואת הזיז הבעייתי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: שורת ההליכה היא שם מקום ולא פעולה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk (77965ms)" },
+        { "type": "code", "ref": "src/game/h109/director.js:791" }
+      ],
+      "child_impact_he": "הילד רואה 'עזרת הנשים · מוצאי שביעית' ו'עד כאן בנוי המשחק / השלב הבא: חנוכת הבית (בבנייה)'. לא ברור שצריך ללכת, לאן, ומה יקרה שם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:791",
+      "fix_he": "שורה עם פועל ('לכו לבנות את הבימה') וחץ ברור אל התחנה; להסתיר את גלולת 'עד כאן בנוי המשחק' בתוך שלב.",
+      "retest_he": "צילום פתיחה בטלפון: ילד יודע לאן ללכת בלי לקרוא שתי שורות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת המקור יושבת על גלולת 'עד כאן בנוי המשחק' והטקסט נראה מתחתיה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill box=[231,58,338,38]" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:25 (באנר ב-y 46–86)" }
+      ],
+      "child_impact_he": "שתי שורות טקסט זו על זו בראש המסך. נראה כמו באג.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "להסתיר את גלולת השלב בזמן משחקון, או להוריד את באנר המקור.",
+      "retest_he": "צילום טלפון באמצע משחקון: אין טקסט כפול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס ה-HUD העליון נשאר במשחקון: יעדים בגובה 34px וכיתובים 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-chip 34px, gm-db font 10.5)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps צוותים/מסך הבית overlap=true" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "כפתורים קטנים וצפופים ליד באנר ההוראה; הקשה בטעות פותחת תפריט ויוצאת מהעבודה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משחקון לצמצם את הפס לניקוד בלבד; יעדים 48px עם 8px רווח; כיתובים 12px לפחות.",
+      "retest_he": "מדידת HUD בטלפון בתוך המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הקורות והמשבצות רחוקות זו מזו (590px), קטנות, והכוהן עומד על המשבצת",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:454 (משבצות ב-y=190 קבוע)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:455 (קורות ב-H-120)" }
+      ],
+      "child_impact_he": "במסך גדול צריך לגרור מלבן קטן מתחתית המסך כמעט עד למעלה, והכוהן מסתיר חלק מהמקום. בטלפון זה צמוד. החוויה שונה בין המכשירים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "למקם ולמדוד לפי גודל המסך (יחסי), ולהזיז את הכוהן הצידה.",
+      "retest_he": "צילום מחשב 1600×900 ובטלפון: אותו מרחק יחסי, הכוהן לא על המשבצת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'אגודל מתחת לספר' — אבל כל נגיעה בכל מקום נחשבת",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:478" } ],
+      "child_impact_he": "הילד מנסה לשים אגודל מתחת לספר שזז עם האגודל השני, וזה מסורבל; בפועל אפשר לשים אותו בכל מקום. ההוראה לא תואמת את מה שקורה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להתאים את ההוראה ('החזיקו אצבע אחת על המסך') או לבדוק באמת שהאגודל ליד הספר.",
+      "retest_he": "קריאת קוד ובדיקה חיה בטלפון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קורה שהונחה לא נראית במקום: רק המשבצת מתבהרת",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:516" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הקורה נעלמת מלמטה והמשבצת משנה צבע. ילד עם קושי בצבעים לא בטוח שהצליח.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לצייר את הקורה יושבת בתוך השקעים, עם נקישה קטנה.",
+      "retest_he": "צילום אחרי הנחה: הקורה בתוך המשבצת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 קבוצות הנשים והזקנים חופפות על המסך",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:457,476,526 (שתיהן בשער קיפונוס, הפרש 50px, שלושה אימוג'י של 22px)" } ],
+      "child_impact_he": "שתי שורות אימוג'י נוגעות זו בזו, קשה לדעת מה תופסים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להפריד את הקבוצות בשער או לסדר אותן אחת מעל השנייה.",
+      "retest_he": "צילום רמה 3 בטלפון 800×360 ו-640×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דמויות המשנה הן אימוג'י בלי שם, וברמה 1 השרשרת מסודרת משמאל לימין",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:459-460,531" } ],
+      "child_impact_he": "🤴 ו-🧑‍💼 על כרטיסים צבעוניים לא אומרים לילד מי זה חזן הכנסת או סגן; ילד שקורא מימין לשמאל מחפש את הבא בכיוון הלא נכון.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שם קצר מתחת לכל דמות ברמה 1, ושרשרת מימין לשמאל.",
+      "retest_he": "צילום שלב המסירה ברמה 1.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שלב הבימה ברור בעין: זיזים שצריכים להתאים לשקעים, וטעות לא מורידה מתחת ל-10 נקודות ומאפשרת לנסות מיד (m-shana.js:396-400).",
+    "worst": "במחשב אי אפשר לסיים את מסירת הספר (צריך שתי אצבעות), ובטלפון ילד לא יודע מי הבא בשרשרת ומנחש.",
+    "prototype": "כל המשחקון מצויר במלבנים ובאימוג'י על קנבס שקוף מעל רצפה ריקה; אין בימה ואין קהל בעולם.",
+    "needs_live": [
+      "נוחות מסירה בשני אגודלים בטלפון אמיתי",
+      "האם ילד בן 9 מבין את התאמת הזיזים בלי המילה 'שגמים'",
+      "האם הכיתובים הקופצים נקראים ב-1.4 שניות",
+      "טווח האגודלים לקורות במרכז המסך",
+      "עוצמת הצלילים (crack/thud/fanfare)",
+      "אישור חי שהמסירה נתקעת בעכבר",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון הקהל מצויר כולו במלבנים ובאימוג'י שטוחים, בלי הדגמה, עם הוראה ארוכה ומונחים לא מוכרים. במחשב אי אפשר לסיים את מסירת הספר כי צריך שתי נקודות מגע (S0). רגע הכישלון לא מראה לאן לתקן, והשרשרת לא נלמדת לפני שמבקשים אותה."
+}

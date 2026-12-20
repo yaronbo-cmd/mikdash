@@ -1,0 +1,196 @@
+{
+  "row": "b162:b164=kitot1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק = הקשה, גרירה = החלקה)", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:30-40" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (נבדק רק במצב הליכה, act=null); בתוך המשחקון הגלגלת עובדת לפי הקוד: code:src/game/h109/director.js:390-398" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:107-112 (claim לא בודק כפתור: קליק ימני מקבל/מעביר בזיך), director.js:348 (.h109-ui מדלג על המבט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code: אין keydown ב-act3d.js; ב-director.js:399 רק Esc ביציאה ממבט על" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 setPointerCapture" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:104 fit() על resize, כל המיקומים יחסיים ל-W/H" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שורת דמויות קרטון דו־ממדיות על קנבס מעל העולם); measure:profiles.pc.hud.smallText (כפתורי HUD בגופן 10.5px)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:390-398 (גלגלת במשחקון: כן); צביטה חסומה על שכבת הקנבס: code:src/game/h139/act3d.js:154 (class h109-ui) + director.js:348; הבדיקה הרובוטית רצה רק במצב הליכה: measure:profiles.pc.controls.probes[0].before.st.act=null" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "guess: אין צילום מתוך המשחקון אחרי זום" },
+        { "test_he": "מבט על: העולם חופשי לסיבוב", "result": "fail", "evidence": "code:src/game/h109/director.js:1179 (update לא נקרא במבט על) + act3d.js:154 (קנבס מסך מלא עם pointer-events:auto נשאר קפוא ותופס את העכבר)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg — הבזיך הוא עיגול קנבס ברדיוס 22px (code:src/game/h162/kit162.js:21), לא חפץ בעולם; המצלמה מצלמת רקע ולא את העבודה" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:166 X.kohen(false); still:pc/07-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:28 cam קבוע KI.cam; still:pc/07,08,09 אותה מצלמה (measure:stills cam.pos זהה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1050 pullBack בסוף המשחקון; אין משיכה בסוף כל כת; אין צילום סיום (measure:profiles.pc.play.ended=false)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h162/act-chag.js:30-40 — אין פיזיקה, רק אזורי מסך" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הדמויות בעולם על הרצפה)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:38 — 60px שמאלה מכל מקום מימין ל-35% מהמסך = העברה; הבזיך עוקב אחרי העכבר בלי השהיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:52-58 (pass לא בודק empty) + m-chag.js:46-50 + act-chag.js:52 (הרמז לעולם לא מבקש להחזיר ריקן) — אפשר לא להחזיר אף ריקן ולקבל 40/40" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2461 (צפון המזבח, ספר הכתובות); still:pc/07-play-early.jpg (קיר המזבח עם חוט הסיקרא)" },
+        { "test_he": "המשחק קורה בעולם ולא במסך מנותק", "result": "fail", "evidence": "still:pc/07-play-early.jpg — חמש דמויות קרטון על קנבס במיקומי מסך קבועים (code:src/game/h162/act-chag.js:60-68), ארבע דמויות העולם עומדות ברקע ולא משתתפות" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h162/m-chag.js:72 — עבודת עבודה, לא נבנה דבר; out רק voices" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:184 (A.G יוצא מהסצנה, כולל S.row); אין צילום סיום כי הרובוט לא סיים: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:51 snapAt katDone בלבד; ברמה 1 יש כת אחת, וב-katDone המודל כבר done ולכן snapshot=null (m-chag.js:66, m-common.js:10): כל ההתקדמות ברמה 1 אובדת ברענון" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js:44 (ended), src/game/h164/plan164.js:148 (mid נמחק בסיום)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess: אין צילום של כניסה/סיום" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[] (גם בטלפון); רק חלק מרמה 1 רץ" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:41-58 (שומרי מצב ב-take/pass/giveBack)" },
+        { "test_he": "רענון באמצע לא שובר", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:139-148 (כל ביקור מוסיף כוכבים, mid נמחק); לא נבדק חי" },
+        { "test_he": "קלט בזמן השהיה (מבט על) לא משנה מצב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-112 (dn בודק רק landed/finished) + director.js:1179 (update עוצר במבט על): קליק מימין במבט על מקבל בזיך" },
+        { "test_he": "ביטול מחווה (pointercancel) לא נספר כפעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 pointercancel→up → act-chag.js:38 מעריך החלקה ומעביר בזיך" }
+      ]
+    },
+    "load": {
+      "score": null,
+      "na_reason_he": "עומס סטטי: אינדיקציה בלבד, דורש מכשיר אמיתי",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ו-500 אלף משולשים בנייד", "result": "fail", "evidence": "measure:profiles.phone.load[1] calls=507 triangles=1,075,602; measure:profiles.pc.load[1] calls=958 triangles=2,093,662 (במצב הליכה 263)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החזרת הריקן אף פעם לא נדרשת: אפשר 'מושלם' בלי הכלל של המשנה",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:52-58 (pass לא בודק אם הריקן הוחזר)" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:46-50 (הטעות היחידה האפשרית: להקיש משמאל מוקדם)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:52 (הרמז לעולם לא מבקש 'החזירו את הריקן': offered=false רק כש-full)" }
+      ],
+      "child_impact_he": "ילד שמקיש מימין ומחליק שמאלה בלבד, ולא נוגע בצד שמאל, מקבל 40 מתוך 40 ושלושה כוכבים. הכלל שהמשנה וכותרת המשחקון מדגישים ('מחזיר את הריקן') הוא בפועל רשות, ומי שמנסה לקיים אותו הוא היחיד שיכול לטעות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחסום את ההעברה הבאה (או את קבלת המלא הבא) כל עוד הריקן לא הוחזר אחרי הקבלה; להוסיף רמז 'החזירו את הריקן' כשיש ריקן ומלא ביד; לספור החזקת שני בזיכים מעבר לזמן כשגיאה.",
+      "retest_he": "ברמה 1: לקבל ולהעביר חמש פעמים בלי להקיש משמאל. צפוי: אין סיום מושלם; הרמז מבקש להחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העבודה עצמה היא קרטון דו־ממדי על קנבס, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h162/voice162.js:59-65 (person מצויר בקנבס)" },
+        { "type": "code", "ref": "src/game/h162/kit162.js:21 (bazich = שני עיגולים)" }
+      ],
+      "child_impact_he": "הבזיכים הם עיגולים צבעוניים והכוהנים הם גזרות לבנות עם ידיים כמקלות, צפים מעל עולם תלת־ממדי חשוך. ארבעת הכוהנים האמיתיים בעולם עומדים מאחור ולא עושים כלום. בן 13 יראה אפליקציה ולא משחק.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h162/voice162.js:59; src/game/h162/kit162.js:21 (כל גל 6)",
+      "fix_he": "להעביר את השורה לעולם: הכוהנים של kohenMesh בשורה מול המצלמה עם אנימציית מסירה, בזיך כסף/זהב כמודל תלת־ממדי בידיים, והקנבס רק לרמזים.",
+      "retest_he": "צילום 800×360 ו-1600×900 באמצע כת: הבזיך והכוהנים בעולם, אין גזרות קנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת ואין מבט בכפתור ימני; קליק ימני מבצע פעולה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false, lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (dn לא בודק e.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (.h109-ui מדלג על מבט/צביטה)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה כפתור ימני כדי להסתכל סביב — ובמקום זה הוא לוקח את הבזיך או מעביר אותו. אין שום מקש (רווח, חיצים) לקבל/להעביר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107; src/game/h109/director.js:348",
+      "fix_he": "ב-act3d: כפתור 2 לא נתבע אלא עובר למבט של הבמאי; מיפוי מקלדת בשלד stationAct (למשל → קבלה, ← העברה, ↑/↓ שורה).",
+      "retest_he": "במחשב: גרירה ימנית מזיזה מבט ולא משנה מצב; מקשים מבצעים את שלושת הצעדים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט על הקנבס של המשחקון נשאר קפוא ותופס את העכבר ומשנה מצב",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא רץ במבט על)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (קנבס מסך מלא pointer-events:auto, לא מוסתר)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (dn בלי בדיקת השהיה)" }
+      ],
+      "child_impact_he": "גלגלת אחורה עד מבט על: דמויות הקרטון נשארות מצוירות מעל ההר, גרירה לא מסובבת את העולם, וקליק בצד ימין לוקח בזיך בזמן שהמשחקון 'מושהה'.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:154; src/game/h109/director.js:354",
+      "fix_he": "ב-ovEnter להסתיר את קנבס המשחקון (או pointer-events:none) ולנקות אותו; ב-dn להחזיר מיד כשהבמאי במבט על.",
+      "retest_he": "במשחקון: גלגלת עד מבט על, גרירה מסובבת, קליק לא משנה מצב, 'חזרה לעבודה' מחזיר את השורה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 1 רענון באמצע מוחק את כל ההתקדמות",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:51 snapAt: ['katDone']" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:66 (ברמה 1 katDone ואז finish באותה קריאה) + src/game/h160/m-common.js:10 (snapshot=null כש-done)" }
+      ],
+      "child_impact_he": "ילד שיוצא או מרענן אחרי ארבעה בזיכים חוזר להתחלה. קצר, אבל מתסכל בטלפון.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h160/kit160.js:42 (snapAt בשלד)",
+      "fix_he": "לשמור snapshot גם אחרי כל 'passed'.",
+      "retest_he": "רענון אחרי 3 העברות ברמה 1: חוזרים לבזיך הרביעי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מחווה נספר כהעברה",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel→up) + src/game/h162/act-chag.js:38" } ],
+      "child_impact_he": "בטלפון, מחוות מערכת או צביטה שמבטלת את האצבע באמצע יכולה להעביר בזיך (ובכת 2 לשורה הלא נכונה = טעות).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel ישחרר את האצבע בלי להעריך את המחווה.",
+      "retest_he": "גרירה שמבוטלת באמצע: אין שינוי מצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס ציור גבוה למשחקון שכולו קנבס",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[1] calls=507 triangles=1075602" },
+        { "type": "measure", "ref": "profiles.pc.load: ready calls=263 → play-mid calls=958" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום, למרות שהעבודה עצמה מצוירת בדו־ממד. דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה מוסיף כ-350 קריאות ציור בכניסה למשחקון (פרופיל renderer.info לפי אובייקט).",
+      "retest_he": "renderer.info בטלפון באמצע המשחקון מתחת ל-300 קריאות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ושמור מכל הקשות כפולות, אין שגיאות קונסול, המצלמה קבועה ולא זזה מתחת לאצבע, והמקום בעולם נכון (צפון המזבח, חוט הסיקרא נראה).",
+    "worst": "הכלל המרכזי, להחזיר את הריקן, לא נאכף ולא מוזכר ברמז: מקבלים מושלם בהקשה ימנית והחלקה שמאלה בלבד.",
+    "prototype": "שורת כוהנים מגזרות קרטון ובזיכים עיגוליים על קנבס מעל עולם חשוך, וארבעה כוהנים אמיתיים שעומדים מאחור בלי עבודה.",
+    "needs_live": [
+      "האם הגלגלת בתוך המשחקון מוציאה למבט על וחוזרת, והאם הקנבס הקפוא חוסם סיבוב",
+      "רענון באמצע רמה 2 ו-3 (הרובוט דילג על מצבי קצה)",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "קצב קריאות הציור ו-FPS בטלפון אמיתי",
+      "תחושת ההחלקה וההלל (קצב, סאונד) אצל ילד"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שחיטת הפסח והכתות מוצגות בלילה, אבל הן ביום י״ד אחר הצהריים",
+      "rule_or_source": "פסחים ה, א: 'ערבי פסחים נשחט בשמונה ומחצה וקרב בתשע ומחצה'; בקוד src/game/h164/pack164.js:41 LISH.night כולל 'kitot' (ב-pack162.js:39 זה היה eve)",
+      "verified": false
+    },
+    {
+      "claim_he": "המזבח מסומן באמוג'י ⛩ (שער מקדש שינטו יפני)",
+      "rule_or_source": "src/game/h162/act-chag.js:59; כלל 37 (כל דבר נאמן למקור) — סמל של פולחן זר לציון המזבח",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת פסח פשוטה וחסינה מבחינה טכנית, אבל הכלל שלה ('מחזיר את הריקן') לא נאכף, כך שמושלם מגיע בלי המיומנות. העבודה מצוירת בקרטון דו־ממדי מעל העולם, אין מקלדת ואין מבט בכפתור ימני, ובמבט על הקנבס הקפוא חוסם את העכבר. רמות 2–3, הסיום ומצבי הקצה לא צולמו."
+}

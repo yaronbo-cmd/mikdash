@@ -61,3 +61,31 @@ Gemini: כ1 Monument Valley; כ2 **אין מקור**; כ3 Mario Party (מקור 
 | ה7 | 9.5 מאשר | 9 מאשר |
 
 ChatGPT: "מושב 2 סגור מבחינתי." כל ה1–ה7 עברו 9 אצל שני הכלים. Perplexity: עדיין בלי מכסה; ה1–ה7 וכ14 המתוקן ממתינים לו.
+
+## קישורי התקדימים (מתשובת ChatGPT, סבב 6)
+
+✓ = נפתח ואומת מול הטקסט בביקורת החוזרת.
+
+- ✓ Netmarble + Google (ADPF, Kingsroad): https://developer.android.com/stories/games/netmarble-got-adpf — "It changes the game's image quality based on the device's temperature"; טקסטורות ואפקטים נשארים גבוהים.
+- ✓ Alba, יומן אמנית הסביבה: https://ustwogames.co.uk/news/the-environment-art-of-alba-a-wildlife-adventure/ — צורות פשוטות, LOD, אופטימיזציה למובייל.
+- ✓ Overcooked (Game Developer): https://www.gamedeveloper.com/design/game-design-deep-dive-building-truly-cooperative-play-in-i-overcooked-i- — חלוקת מטלות, אייקונים במקום מילים.
+- ✓ Guerrilla, Horizon Forbidden West: https://www.guerrilla-games.com/read/scaling-tools-for-millions-of-assets-for-horizon-forbidden-west — מאגר נכסים וטעינה/streaming.
+- LEGO Builder's Journey (PlayStation Blog): https://blog.playstation.com/2022/04/19/lego-builders-journey-out-today-on-ps5-and-ps4/
+- LEGO Builder's Journey, מגע (Brick Fanatics): https://www.brickfanatics.com/lego-builders-journey-offers-a-different-type-of-lego-game
+- Monument Valley (Game Developer): https://www.gamedeveloper.com/design/designing-the-surprise-mobile-game-hit-i-monument-valley-i-
+- Monument Valley 3 (Design Week): https://www.designweek.co.uk/how-monument-valley-3-came-to-life/
+- Fortnite, Epic: https://dev.epicgames.com/documentation/fortnite/mobile-optimization-in-fortnite
+- GDC 2018 Level Design Workshop: https://www.gamedeveloper.com/design/gdc-2018-level-design-workshop-an-expert-roundtable-q-a
+- Sago Mini (Apple Developer): https://developer.apple.com/news/?id=3t6o5jec
+- FLO: https://www.gamedeveloper.com/design/the-evolution-of-flo-s-tutorial
+- Animal Crossing (Nintendo support): https://en-americas-support.nintendo.com/app/answers/detail/a_id/49516/p/988
+- Dragon Quest Builders (Steam): https://store.steampowered.com/app/2436570/DRAGON_QUEST_BUILDERS
+- Minecraft (Microsoft Learn): https://learn.microsoft.com/en-us/minecraft/creator/documents/simulationrenderdistanceguide
+- Unpacking (Game Developer): https://www.gamedeveloper.com/design/intimacy-from-the-inanimate-in-house-moving-puzzler-unpacking
+- The Last of Us Part II (Naughty Dog): https://www.naughtydog.com/blog/the_last_of_us_part_ii_accessibility_features_detailed
+- Overwatch, עיוורון צבעים: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2018/10/
+- Assassin's Creed Discovery Tour (Ubisoft): https://www.ubisoft.com/en-us/game/assassins-creed/discovery-tour
+
+## סבב 8 (שני חידודים מהביקורת החוזרת של פייבל)
+- כ17: "ממתין" רק לדבר מוגדר ורשום (waitingFor), עד 5 ש' כשאינו תלוי בילד; דמות בלי עבודה יוצאת מהפריים. ChatGPT 9.7 מאשר, Gemini 9 מאשר.
+- כ20: רשת מפת הניהול היא designLayer ולא דיבאג. ChatGPT 9.8 מאשר, Gemini 9 מאשר.

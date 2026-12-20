@@ -1,0 +1,5 @@
+# מושב 2: סבב רשת של Claude (20.12.2026)
+חיפושים ראשונים לפני הכלים. תוצאות לבדיקה בסבבים:
+- עומס וגאומטריה בטלפון: Android Developers, Optimize geometry (https://developer.android.com/games/optimize/geometry); Unity, Mobile game optimization tips part 2 (https://unity.com/how-to/mobile-game-optimization-tips-part-2); Unreal, best practices for mobile (dev.epicgames.com); Roblox DevForum, tris and mats guidelines (https://devforum.roblox.com/t/tris-and-mats-count-guidelines-to-optimize-rendering/456994); Simplygon לאופטימיזציה אוטומטית (developer.microsoft.com, 10.2025).
+- לילה כהה מדי: תלונות שחקנים ובקשות למילוי אור או מחוון בהירות ב-Timberborn, Enshrouded, Cities: Skylines II, Roblox ("game looks good at day but terrible at night"), Vintage Story; מדריך bugnet "night scene too dark, no fill light".
+- רף מראה אחיד ב-low-poly: Unity, game art styles guide (https://unity.com/blog/game-art-styles-guide); bugnet, low poly 3D style guide for small teams; UCSC Wildfire games devlog על בחירת low-poly מסוגנן; gamedeveloper.com, how to win best art for your mobile game.

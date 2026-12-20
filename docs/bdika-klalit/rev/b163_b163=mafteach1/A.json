@@ -1,0 +1,245 @@
+{
+  "row": "b163:b163=mafteach1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בטבלה, בטבעות), לא בכפתורי צד", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:239 (בשלב ההרמה כל מגע בחצי מסך = ידית) + :262-265 (שני אגרופים בפינות וכרטיס דו־ממדי); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:264 (ידית r=40, קוטר 80) :241 (טבעת במגש רדיוס 44) ; code:src/game/h160/kit160.js:20 (כפתור פתחו r=44); אבל ה-HUD העליון שנשאר בזמן המשחקון: measure:profiles.phone.hud.counts.smallTargets=12" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:271 (הטבעת הנגררת מצוירת במקום האצבע; מוסתרת מתחת לאגודל)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:239 + :253 (בשלב ההרמה שתי אצבעות בשני החצאים = הרמה; צביטה לזום החוצה נחסמת על בד ה-act3d, shared.md §9.1)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:266-268 (עזיבה = הטבלה שוקעת לאט) ; code:src/game/h139/act3d.js:113 (pointercancel = up)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שתי הידיות בפינות התחתונות)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (הודעת 'הטבלה שוקעת' על הכרטיס של הטבלה); code:src/game/h163/act-yachad.js:174 (pop ב-y=164) מול :226 (שורת הטבעות ב-y≈170)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:258 (7, 8 ו-9 מילים בשלושת השלבים); still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:27-68 (שלד המשחקון בלי יד); code:src/game/h163/act-yachad.js:259-275 (אין A.hand במשחקון הזה); still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:259-275 (אין הדגמה בשום שלב)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h163/pack163.js:41-43 + src/game/h163/m-yachad.js:252-253 (הסימן הנכון בכל טבעת נגזר מכמות הכוכבים בתחנות קודמות ולא מוצג לילד)" },
+        { "test_he": "10 השניות הראשונות: ברור לאן ללכת ומה המשחקון", "result": "unknown", "evidence": "still:phone/01-open.jpg (שורה 'בית המוקד · הטבלה והטבעת' וחץ 🔐; שם המשחקון לא מופיע); measure:profiles.phone.ready.signal=timeout, state.phase=walk" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "pass בהרמה: code:src/game/h163/act-yachad.js:255; fail בסדר: :249 ('מה קודם במקדש?' בלי לסמן מקום); fail בסיבוב: :243 + src/game/h163/m-yachad.js:286 (טבעת חוזרת להתחלה בלי לומר מה נכון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:272-276, :283-288 (אין נעילה; אפשר לנסות שוב מיד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:264-270 (אין טיימר; טעות מורידה רק את הפרס, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:239,253 (הרמה דורשת שני מצביעים בו־זמנית; בעכבר יש מצביע אחד); still:pc/09-end-budget.jpg (עדיין בשלב ההרמה)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:139 (direction rtl); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:271 (שמות הטבעות px 11); measure:profiles.phone.hud.smallText (10.5px בסרגל העליון שנשאר בזמן המשחקון)" },
+        { "test_he": "טקסט חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:264 (יד שמאל/יד ימין px 13), :271 (שם הטבעת px 11); code:src/game/h139/act3d.js:139 (הרמז מתכווץ עד 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על רצועה כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:249,243 (צליל, רטט ומילים בכל טעות)" },
+        { "test_he": "טקסט לא נחתך ולא חופף", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (ההודעה הקופצת עולה על הכרטיס ועל שורת ההוראה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:20 (פעימה איטית של הכפתור, sin(6t))" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:247 ('זריקת דם התמיד', 'הטבת חמש הנרות'); code:src/game/h163/act-yachad.js:232 ('בית המוקד')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:247,250 (רק אימוג'י: 🏺 🕎 💨 🕯 ⚱ ⬆ ↗ 〰); still:phone/05-play-early.jpg (הכרטיס הוא מלבן ריק עם עיגול)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:228-277 (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:255,249,243 (הודעות רכות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לעבור את שלב ההרמה: צריך שתי אצבעות בבת אחת, ולעכבר יש רק אחת",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:239" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:253" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ על יד ימין, הטבלה לא עולה. לוחץ על יד שמאל, אותו דבר. ההוראה אומרת 'אגודל בכל צד' והוא לא יכול לסיים את המשחקון.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "בעכבר: לחיצה ארוכה על הטבלה מרימה, או שעוזר ההר מחזיק את הצד השמאלי לבד במשחק יחיד (כמו שכתוב בראש הקובץ). לבדוק כל משחקון act3d שדורש שתי החזקות.",
+      "retest_he": "במחשב בעכבר בלבד: לפתוח #b163=mafteach1, להגיע לטבלה ולעבור את ההרמה עד שלב הטבעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב סיבוב הטבעות הוא ניחוש: הסימן הנכון נגזר בסתר מכוכבים בתחנות קודמות",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/pack163.js:41-43" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:252-253" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:283-287" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:258" }
+      ],
+      "child_impact_he": "ההוראה 'סובבו כל טבעת לסימן שקרה במשמרת שלכם'. הילד לא יודע ש-2 כוכבים בנרות הם '4', או מה המשמעות של ⬆ מול ↗. הוא לוחץ 'פתחו' שוב ושוב עד שהמנעול נפתח במקרה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות לילד את מה שקרה במשמרת שלו (כרטיס קטן עם 'הנר המערבי דלק', 'עמוד העשן עלה ישר') או סימן בעולם; ברמה 1 צל של הסימן הנכון.",
+      "retest_he": "ילד בן 9 בלי הסבר: פותח את המנעול בניסיון 1 או 2, ואומר למה בחר כל סימן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סדר הטבעות דורש ידע (סדר העבודה לפי הרמב\"ם) בלי שום המחשה, והטעות לא אומרת מה נכון",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:249" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:272-276" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:268-269" }
+      ],
+      "child_impact_he": "ברמה 1 יש מספרים 1, 2, 3 על המשבצות אבל לא מה בא קודם. בטעות שומעים חבטה ו'מה קודם במקדש?', והטבעת נעלמת חזרה למגש. הילד מנחש עד שמצליח.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "ברמה 1 צל של האייקון במשבצת הנכונה; אחרי טעות: הטבעת הנכונה מהבהבת במגש ושורה קצרה 'קודם מדליקים את החמש'.",
+      "retest_he": "ילד בלי ידע קודם מסיים את הסדר בעד 2 טעויות ויודע לומר מה קודם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין יד־רמז בכלל, וההוראות ארוכות (7 עד 9 מילים)",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:258" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:27-68" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד שלא קורא רואה שני אגרופים ומלבן ריק, בלי יד שמראה 'לחצו כאן וכאן והחזיקו'. גם בשלב הגרירה אין יד שמראה מהמגש אל השלשלת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:27",
+      "fix_he": "יד־רמז בשלד kit160 לכל שלב (שתי ידיים לוחצות בהרמה, גרירה מהמגש למשבצת 1); הוראה עד 5 מילים: 'החזיקו את שני האגרופים', 'גררו לפי הסדר', 'סובבו ופתחו'.",
+      "retest_he": "צילום של כל שלב: יש יד, השורה עד 5 מילים, והיד נעלמת אחרי מגע נכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא נוגעים בטבלה עצמה: שני אגרופים בפינות וכרטיס שטוח במרכז",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:262-265" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:246" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא מרים טבלת שיש בעולם. הוא לוחץ על שני כפתורים, ומלבן בצבע שמנת עם עיגול עולה 60 פיקסלים. הטבלה האמיתית בעולם לא נראית בפריים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:74-75",
+      "fix_he": "ידיות על הטבלה עצמה בעולם (שתי טבעות בצדדים), מצלמה קרובה לטבלה, והטבלה התלת־ממדית עולה מתחת לאגודלים.",
+      "retest_he": "צילום טלפון בשלב ההרמה: הטבלה בעולם בגודל 30% מהרוחב והאגודלים עליה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בסיבוב מחזירה את הטבעת להתחלה ולא אומרת איזה סימן נכון; הסיבוב רק לכיוון אחד",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:281" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:286" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:243" }
+      ],
+      "child_impact_he": "טבעת שהיה בה הסימן הראשון לא משתנה אחרי טעות, אז הילד לא רואה שהיא טעתה. בטבעת של 6 מצבים, לחיצה אחת יותר מדי מחייבת עוד 5 לחיצות.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "טבעת שגויה מאדימה ונסדקת לרגע בעולם; גרירה לשני הכיוונים; ברמה 1 הטבעות הנכונות ננעלות בצליל.",
+      "retest_he": "צילום אחרי 'פתחו' שגוי: רואים בדיוק אילו טבעות טעו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן: שמות הטבעות 11px, תוויות הידיים 13px, הסרגל העליון 10.5px נשאר בזמן המשחקון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:271" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:264" },
+        { "type": "measure", "ref": "profiles.phone.hud.counts.smallText=20" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "השם 'הטבת חמש הנרות' מתחת לטבעת קטן מדי לקריאה בטלפון, וזה המידע היחיד שמבדיל בין הטבעות מעבר לאימוג'י.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:139",
+      "fix_he": "מינימום 14px לשמות ו-16px להוראה בבד ה-act3d; להסתיר את הסרגל העליון (או להקטין אותו לאייקונים) בזמן משחקון.",
+      "retest_he": "מדידה של כל טקסט על הבד בגודל 800×360: אין פחות מ-12px, וטקסט חיוני 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההודעות הקופצות עולות על אזור העבודה (הכרטיס ושורת הטבעות)",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:249" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:226" }
+      ],
+      "child_impact_he": "בדיוק ברגע הטעות הכיתוב מכסה את המקום שבו הילד צריך לתקן.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:141",
+      "fix_he": "להעלות את ההודעות מעל שורת הטבעות או להצמיד אותן לחפץ שטעה בצד.",
+      "retest_he": "רצף פריימים סביב טעות: ההודעה לא חופפת לשום יעד מגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה, ואימוג'י מבלבלים (⚱ כד אפר, 🕎 חנוכייה, 🕯 נר שעווה)",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:247" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:250" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'הטבה', 'בית המוקד' או 'זריקת דם התמיד'. האימוג'י לא עוזרים, ו⚱ הוא כד של אפר מלוויה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "ציור קטן לכל טבעת מהעבודה עצמה (מזרק, מנורה של שבעה קנים עם 5 נרות מוטבים, מחתה עם עשן); שמות פשוטים: 'מדליקים חמישה נרות'.",
+      "retest_he": "ילד מסביר במילים שלו מה כל טבעת מייצגת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזמן המשחקון מוצג הכיתוב 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)'",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-pill attn jobs].font=13.5" }
+      ],
+      "child_impact_he": "כיתוב פיתוח בראש המסך, צמוד להוראה, נראה כמו משחק לא גמור ומושך את העין מההוראה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסתיר את הכיתוב בזמן משחקון ולהציג אותו רק במסך הבית.",
+      "retest_he": "צילום בזמן משחקון: אין כיתוב 'בבנייה'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בשלב ההרמה הכישלון ברור ורך: עוזבים, הטבלה שוקעת, וההודעה אומרת בדיוק מה לעשות ('שני האגודלים יחד'). אין טיימר ואין מינוס.",
+    "worst": "במחשב אי אפשר לסיים (שתי ידיות בעכבר אחד), ובטלפון שלב הסיבוב הוא ניחוש: התשובה מוסתרת בכוכבים של תחנות קודמות.",
+    "prototype": "כרטיס שמנת עם עיגול במקום טבלת שיש בעולם, שני אגרופי אימוג'י בפינות, טבעות שהן אימוג'י על עיגולים, בלי יד־רמז.",
+    "needs_live": [
+      "האם החזקה של שני אגודלים שנייה שלמה נוחה בטלפון קטן",
+      "האם ילד בן 9 מבין את סדר הטבעות בלי ידע קודם",
+      "האם ילד מבין את הקשר בין המשמרת שלו לסימנים",
+      "עוצמת הצלילים (thud, chime, fanfare) והרטט",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האימוג'י 🕎 מייצג את 'הטבת חמש הנרות' של המנורה; ברוב המכשירים הוא חנוכייה של תשעה קנים, לא מנורת המקדש של שבעה.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; מנורת המקדש בת שבעה נרות (שמות כה, לב-לז)",
+      "verified": false
+    },
+    {
+      "claim_he": "השם 'שבעת המפתחות': במשנה מידות א, ט מתוארים טבלה וטבעת ושלשלת של מפתחות, ולא ברור שיש מקור למספר שבעה.",
+      "rule_or_source": "כלל 37; משנה מידות א, ט (הקוד מצטט אותה ב-src/game/h163/m-yachad.js:13)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון שלב ההרמה עובד וברור, אבל השלבים שאחריו דורשים ידע שהמשחק לא מלמד (סדר העבודה) ומידע שהוא מסתיר (הסימנים של המשמרת), בלי יד־רמז ועם הוראות ארוכות. במחשב אי אפשר לעבור את ההרמה בעכבר אחד, וזה חוסם. מה שהילד נוגע בו הוא כפתורים וכרטיס שטוח, לא הטבלה בעולם."
+}

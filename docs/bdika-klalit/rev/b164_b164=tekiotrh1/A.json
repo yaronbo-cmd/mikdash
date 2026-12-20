@@ -1,0 +1,251 @@
+{
+  "row": "b164:b164=tekiotrh1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בכלי הנגינה), לא בכפתורי צד", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:270 (חצי מסך שמאל/ימין) + code:src/game/h164/act-moadim.js:301-302 (שני עיגולי אגודל בפינות) + still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71 (עיגולים ברדיוס 50 בפינות) + code:src/game/h164/act-moadim.js:270 (כל חצי המסך נתפס)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:270 — מחוות החזקה בלבד, אין גרירה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך (שני אגודלים מוחזקים = שתי אצבעות על המסך)", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:113 (stopPropagation על הקנבס) — לא נבדק במגע אמיתי; measure:profiles.phone.eventLog.inputCount=0" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel→up) + code:src/game/h164/m-moadim.js:186 (reset אחרי כל טעות)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (עיגולים בפינות התחתונות)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (באנר המשנה מעל ה-pill 'השלב הבא'; שתי שורות טקסט מעל הכלים)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:294 — 'החזיקו שני אגודלים יחד. שמאל מרים ראשון, ימין נשאר' (9 מילים), ומעליה עוד שורת משנה ארוכה; still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:266-303 (אין קריאה ל-A.hand); map.json notes: 'no 👆 hand from wave 4 on'" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:272-273 — הדגמה (DEMO) רק ברמה 3 בשלב listen; ברמות 1-2 אין הדגמה בכלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא (כמה זמן להחזיק, מה זה 'ימין נשאר')", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:174,204,207 — נדרש להחזיק שנייה לפחות וימין 0.5 שנייה אחרי שמאל, ושום דבר במסך לא אומר זאת" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:271,281-287 — רק צליל thud ומילים שעולות ונעלמות תוך 1.4 שנ' (act3d.js:146); שום דבר בעולם לא משתנה; ההודעות מדברות על שופרות וחצוצרות ולא על אגודלים" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:186,201-205 (reset והתקיעה חוזרת)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:176-222 (אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:35 (g3: 40/20/10, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:270 + code:src/game/h164/m-moadim.js:201 — בעכבר במחשב אי אפשר להחזיק שני חצאים יחד; כל תקיעה נכשלת 'alone' לנצח" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction=rtl) + still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText — תוויות HUD בגודל 10.5px ו-11px ('צוותים', 'היום', 'עד כאן בנוי המשחק')" },
+        { "test_he": "טקסט לא חתוך ולא מכוסה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — באנר המשנה (y 46-86) מכסה את ה-pill 'השלב הבא' (measure: box [231,58,338,38]); הטקסט שמתחת מבצבץ" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:301-302 (העיגולים נבדלים גם במיקום)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:264 (טבעות בקצב 1.6 הרץ)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:284-287,295 — 'תקיעה כשלוש תרועות', 'יבבה', 'לא בשיעורה', ציטוט משנה עם מראה מקום: מכבד, אבל לא מובן לבן 8-10" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:285 — ברמה 1 אין תרועה כלל (m-moadim.js:175), אבל הודעת הטעות 'כשלוש תרועות'; הכלים מצוירים כקווים ועיגולים שלא מזהים כשופר/חצוצרה (still:phone/05-play-early.jpg)" },
+        { "test_he": "הכותרת תואמת את מה שרואים", "result": "fail", "evidence": "still:phone/05-play-early.jpg — הכותרת 'ראש השנה', אבל המסך מראה סדר של תענית (חצוצרות באמצע) כי יום הצילום הוא י' בטבת (src/game/h164/cal164.js:71), בלי הסבר לילד" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:266-303" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב עם עכבר אי אפשר לסיים: צריך להחזיק את שני חצאי המסך בבת אחת",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:270 (claim לפי חצי מסך, אין מקלדת ואין כפתור ימני)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:201 (שחרור בלי הצד השני = טעות 'alone', reset)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (רק pointer, אין keydown)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (עיגולי אגודל מצוירים גם במחשב)" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ, מקבל 'שני קולות: גם הכלי שבאמצע' שוב ושוב, ולא יכול לעבור אף תקיעה. אין לו דרך לצאת מזה בהצלחה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "במחשב: מקש לכל יד (למשל A/שמאל-עכבר ו-L/רווח), או כפתור שמאל של העכבר לאמצע ומקש לצדדים. לבדוק בכל משחקון שדורש שני אגודלים בבת אחת.",
+      "retest_he": "במחשב בעכבר ומקלדת בלבד: שלוש תקיעות נכונות ברמה 1 עד הסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה ואין יד-רמז ברמות 1-2; ההוראה 9 מילים",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:294 (ההוראה)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:272-273 (DEMO רק בשלב listen של רמה 3)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (שתי שורות טקסט, אין יד)" }
+      ],
+      "child_impact_he": "ילד בן 9 קורא 'שמאל מרים ראשון, ימין נשאר' ולא יודע כמה זמן להחזיק, מתי להרים, ומה קשור לאיזה כלי. הוא ינסה הקשות קצרות וייכשל בלי להבין למה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38 (hint טקסט בלבד, בלי A.hand)",
+      "fix_he": "ברמה 1: הדגמה חיה קצרה (שתי ידיים שקופות לוחצות, שמאל מרים, ימין נשאר) לפני הניסיון הראשון; שורה של עד 5 מילים ('לחצו בשתי הידיים'); היד נעלמת אחרי לחיצה נכונה.",
+      "retest_he": "צילום ברגע הפתיחה ברמה 1: יד-רמז נראית; אחרי לחיצה כפולה נכונה היא נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת הטעות לא מסבירה מה לעשות באצבעות, וברמה 1 מדברת על 'תרועות' שלא נלמדו",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:284-285 ('השופרות מקצרים, והחצוצרות מאריכות'; 'קצרה מדי: תקיעה כשלוש תרועות')" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:175 (ברמה 1 הסדר תקיעה-תקיעה-תקיעה, בלי תרועה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:146 (ההודעה נעלמת אחרי 1.4 שנ')" }
+      ],
+      "child_impact_he": "הילד נכשל ושומע 'טאד' וקורא משפט הלכתי שעף ונעלם. הוא לא יודע אם להחזיק יותר, להרים אחרת או ללחוץ יחד. אין שום שינוי בעולם שמראה מה השתבש.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לכל טעות משפט אצבעות קצר ('ימין עוד קצת', 'לחצו יחד', 'החזיקו יותר') ותמונה בעולם: הקול של הכלי נקטע, הכוהן מוריד את הכלי. להשאיר את ההודעה עד הלחיצה הבאה.",
+      "retest_he": "רצף פריימים של כל אחת מ-5 הטעויות ברמה 1: רואים מה השתבש ולאן לתקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השופר והחצוצרות הם ציורי קווים ועיגולים שטוחים שמרחפים מעל הכוהנים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:257-265 (instr: A.seg ו-A.disc על קנבס דו-ממדי)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (מקלות בז' ו'סוכריות' לבנות מעל שלושה כוהנים שעומדים עם ידיים למטה)" }
+      ],
+      "child_impact_he": "ילד לא מזהה שופר או חצוצרה. הוא רואה מקלות על המסך ושלושה כוהנים שלא תוקעים בכלום.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:121 (ציורי קנבס של משפחת stationAct)",
+      "fix_he": "שופר וחצוצרות כמודלים תלת-ממדיים בידי הכוהנים, בתנוחת תקיעה, וזוהר על הכלי שמנגן.",
+      "retest_he": "צילום טלפון 800×360 באמצע תקיעה: הכלים בידיים ומזוהים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכותרת 'ראש השנה' אבל המסך מראה סדר של תענית, בלי הסבר",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (באנר: 'שופר מקצר וחצוצרות מאריכות... (ראש השנה ג, ד)')" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:269 (taanit מתוך feed164)" },
+        { "type": "code", "ref": "src/game/h164/cal164.js:71 (י' בטבת = taanit; תאריך הצילום 20.12.2026)" }
+      ],
+      "child_impact_he": "ילד נכנס ל'ראש השנה: התקיעות' ורואה חצוצרות באמצע ומשפט 'שמצות היום בחצוצרות'. זה סותר את הכותרת ומבלבל, והוא לא יודע שהיום תענית.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בתענית: כותרת אחרת ('תענית ציבור: התקיעות') ושורת פתיחה 'היום תענית: החצוצרות באמצע', או להשאיר את התחנה תמיד בסדר ראש השנה.",
+      "retest_he": "צילום הפתיחה בתאריך תענית ובתאריך רגיל: הכותרת תואמת את הכלים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באנר המשנה מכסה את ה-pill 'השלב הבא' בזמן המשחק",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: pill box [231,58,338,38]; lawFit מצייר ב-y 46-86 (act-moadim.js:28)" }
+      ],
+      "child_impact_he": "שתי שורות טקסט זו על זו; רואים חצי משפט מבצבץ מאחורי הבאנר. נראה שבור.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20 (law ב-y 46)",
+      "fix_he": "להסתיר את ה-pill בזמן משחקון, או להוריד את הבאנר מתחתיו.",
+      "retest_he": "צילום טלפון באמצע משחקון: אין טקסט מאחורי טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות HUD בגודל 10.5-11 פיקסלים בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (12 פריטים, font 10.5/11)" }
+      ],
+      "child_impact_he": "מילים כמו 'צוותים', 'היום', 'מחסן' קטנות מדי לקריאה נוחה בטלפון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "12px לפחות לכל תווית, 16px לטקסט חיוני.",
+      "retest_he": "מדידת HUD בטלפון 800×360 ו-640×360: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השליטה היא שני עיגולים מופשטים בפינות ולא נגיעה בכלים",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:270,301-302" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על עיגולים בפינות, והכלים קורים במרכז. אין קשר נראה בין האצבע לבין הכלי (כלל 20: נוגעים בעולם). לא ברור שעיגול שמאל = הכלים בצדדים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:70-71",
+      "fix_he": "לחבר חזותית: קו או זוהר מהעיגול לכלי שהוא מפעיל, או לגעת ישירות בכלים עצמם; בתחילה להראות 'שמאל = הצדדים, ימין = האמצע'.",
+      "retest_he": "ילד בן 9 בלי הסבר מצליח בתקיעה ראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 3 שומעים את הסדר פעם אחת בלבד, בלי אפשרות לשמוע שוב",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:273 (DEMO 9.2 שנ', אחר כך heard())" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:183 (heard רק בשלב listen)" }
+      ],
+      "child_impact_he": "ילד שהסתכל הצידה או לא הבין את ההדגמה ממשיך לנחש בלי דרך לשמוע שוב, ונכשל שוב ושוב.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "אחרי שתי טעויות ברצף: להציע 'שמעו שוב' (בלי עונש, או במחיר נקודות קטן).",
+      "retest_he": "רמה 3: שתי טעויות ואז מופיעה אפשרות לשמוע שוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' מוצגת לילד",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: 'עד כאן בנוי המשחק' 11px" }
+      ],
+      "child_impact_he": "הודעת מצב פיתוח בתוך המשחק. ילד מבין ש'המשחק לא גמור'.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסתיר בגרסה לילדים, או לנסח כיעד ('הבא: חנוכת הבית').",
+      "retest_he": "צילום פתיחה: אין מילים 'בבנייה' או 'עד כאן בנוי'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק: שתי ידיים שתוקעות יחד ויד אחת שמאריכה היא פעולה פיזית אמיתית, והניסיון החוזר מיידי בלי טיימר.",
+    "worst": "במחשב אי אפשר לסיים בכלל, ובטלפון אין הדגמה: ילד לא יודע כמה להחזיק ומקבל הודעות טעות הלכתיות שלא אומרות מה לעשות באצבעות.",
+    "prototype": "הכלים הם ציורי קווים ועיגולים מעל כוהנים שעומדים בלי כלים; שני עיגולי אגודל מופשטים בפינות; שתי שורות טקסט צפופות למעלה.",
+    "needs_live": [
+      "האם החזקת שני אגודלים לא מתפרשת כצביטה וזום בטלפון אמיתי",
+      "נוחות האגודלים ותזמון 0.3 שנ' 'יחד' ו-0.5 שנ' 'ימין נשאר' אצל ילד בן 9",
+      "האם הצליל fanfare/bell באמת נשמע כמו שופר וחצוצרות",
+      "רגע הכישלון ורגע הסיום: הרובוט לא ביצע אף קלט (inputCount=0), ואין צילום של טעות או הצלחה",
+      "רמות 2 ו-3 לא צולמו (דילוג בגלל תקציב זמן)",
+      "האם ילד ירצה לנסות שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "התחנה מחליפה לסדר 'תעניות' (חצוצרות באמצע) בי' בטבת ובי\"ז בתמוז. ייתכן ש'בתעניות' במשנה מתייחס לתעניות ציבור על גשמים ולא לצומות הקבועים.",
+      "rule_or_source": "משנה ראש השנה ג, ד: 'בתעניות, בשל זכרים כפופין ופיהן מצופה כסף, ושתי חצוצרות באמצע. שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות'; cal164.js:71",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון מיומנות עם רעיון פיזי טוב, אבל במחשב אי אפשר לסיים אותו (צריך שתי ידיים בו זמנית ואין מקלדת). בטלפון אין הדגמה ואין יד-רמז, ההוראה ארוכה, והודעות הטעות הלכתיות ולא אומרות מה לעשות באצבעות. הכלים מצוירים כקווים שטוחים, והכותרת 'ראש השנה' לא תואמת את סדר התענית שמוצג."
+}

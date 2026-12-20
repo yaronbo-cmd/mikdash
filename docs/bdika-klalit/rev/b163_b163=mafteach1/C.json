@@ -1,0 +1,244 @@
+{
+  "row": "b163:b163=mafteach1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:239 (כל מגע בכל מקום נחשב 'ידית'); code:src/game/h163/m-yachad.js:263-267 (הרמה = להחזיק שתי אצבעות שנייה אחת); code:src/game/h163/m-yachad.js:283-287 (סיבוב = ניחוש עד שהטבעת לא חוזרת)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שורה 'החזיקו את שתי הידיות יחד' ושני עיגולי אגודל)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:264 (גם 2 נפילות של הטבלה = 40 מלא); code:src/game/h163/m-yachad.js:252-253,285 (אמת הסימנים לא מוצגת בשלב, רק ניחוש)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h163/pack163.js:81-85 (בסוף נסגרת הלשכה; אין צילום סיום)" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא עבר את שלב ההרמה)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:236-251 (אין נעילה בין צעדים)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:257-259 (שרשרת: צליל+ניצוצות; פתיחה: פנפרה+רטט+ניצוצות+טקסט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב → X.quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h163/pack163.js:84 (perfectScreen 'פתחנו!' בכל סיום, גם בכוכב אחד)" },
+        { "test_he": "כל שינוי מצב מקבל תגובה בעולם (לא בשקט)", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:255-260 (אין טיפול באירועים seat/clack/tick/back/told; הנחת טבעת וסיבוב = צליל קצר בלבד בקנבס דו־ממדי)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:262-273 (הטבלה, הטבעות והמנעול מצוירים בקנבס: מלבן, עיגולים ואימוג'י); still:phone/06-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת וזהב נבדלים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:238 (טבלת שיש = BoxGeometry בצבע אחיד flatShading, 'טבעת' = גליל 12 צלעות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (מלבן קרם עם עיגול במרכז המסך במקום טבלת שיש)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (אי אפשר לזהות טבלה, טבעות או מפתחות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "still:pc/07-play-early.jpg (אין אף דמות בפריים); code:src/game/h160/kit160.js:40 (quiet מוציא את האנשים מהאזור)" }
+      ] },
+    "8": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:256-259 (רמה 2: טבעת אחת אצל השותף; רמה 3: טבעת דם רביעית ושתיים אצל השותף)" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:270 (מספרי המשבצות רק ברמה 1)" },
+        { "test_he": "התוספת היא מיומנות ולא רק מספר", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:245-246 ('שאלו את השותף' = כפתור חינם בלי מחיר; ההרמה והסיבוב זהים בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:285 (טעות מחזירה רק את הטבעות השגויות, אין הפסד)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:247,250 (ui / pop)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:257 (chime)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (quick + good)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:244,250,256 (אותו thud לשקיעה, לסדר שגוי ולמנעול שלא נפתח)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:259 (fanfare)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 (bh_mute)" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h163/plan163.js:163 (פריט נדיר שמתחלף לפי שבוע ודגל 🔐)" },
+        { "test_he": "רמה עולה לפי כלל בעל המשחק (3–5 פעמים)", "result": "fail", "evidence": "code:src/game/h163/ui163.js:35 (ההצעה נעלמת אחרי 3 פתיחות; העלייה ברמה לא נמצאה בקוד של המשחקון)" },
+        { "test_he": "תוצאה שנשארת בעולם ורואים שיפור", "result": "unknown", "evidence": "code:src/game/h163/pack163.js:81 (רק שורת טקסט 'נפתח! הלשכה...'; לא נמצא שינוי תלת־ממדי בלשכה)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: שלב ההרמה דורש שתי אצבעות בו בזמן, ולעכבר יש מצביע אחד",
+      "dim": 1, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:239" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:253 (holdLift רק כש-hL וגם hR מוחזקים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:108-115 (אצבע = pointerId; עכבר = מצביע אחד)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (עדיין בשלב ההרמה)" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ על יד ימין, ואז על יד שמאל, והטבלה לא עולה לעולם. הוא נתקע במסך הראשון ולא יכול לצאת מהמשחקון בהצלחה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:108",
+      "fix_he": "במחשב: לחיצה ארוכה אחת מחזיקה את שתי הידיות (או רווח + עכבר), או יד שמאל של עוזר ההר מחזיקה לבד במצב סולו. לבדוק כל משחקון act3d שדורש שני מצביעים.",
+      "retest_he": "במחשב 1600×900 בעכבר בלבד: להגיע מהרמה עד 'נפתח!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהשחקן פועל עליהם הם ציור דו־ממדי ואימוג'י, לא טבלת שיש, טבעות ומפתחות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:262-273 (rr מלבן, disc עיגולים, אימוג'י 🏺🕎💨🕯🔐)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:238 (בעולם: BoxGeometry 1.2×0.18×1.2 בצבע אחיד וגליל)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מלבן בהיר עם עיגול באמצע המסך ומדבקות אימוג'י. אין תחושה של טבלת שיש כבדה, של שלשלת או של מפתח. זה נראה כמו טופס, לא כמו בית המוקד.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "טבלת שיש תלת־ממדית עם טבעת ברזל, שלשלת וחוליות אמיתיות; הטבעות כחפצים בעולם שמסתובבים בגרירה; הקנבס רק לסימונים קטנים.",
+      "retest_he": "צילום 800×360 באמצע כל שלב: הטבלה, הטבעות והמפתח מזוהים בלי טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הסיבוב הוא ניחוש: הסימן הנכון לא מוצג, ובקישור ישיר אין משמרת לזכור",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:252-253 (ברירת מחדל קבועה כשאין lastSyms)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:283-287 (רק הטבעות השגויות חוזרות: אפשר לעבור על כל האפשרויות)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:270 (מוצג רק הסימן הנוכחי, לא היעד)" }
+      ],
+      "child_impact_he": "הילד לא יודע מה 'קרה במשמרת שלו' ומה המשמעות של 🥣 או של המספר 3. הוא מקיש עד שזה נפתח. ההצלחה במזל, והפתיחה בסוף לא מרגישה כמו הישג.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות את רמזי המשמרת (למשל לוח קטן שהילד עצמו מילא בסוף המשמרת), ולהגביל ניסיונות או לגרום לכל ניסיון שגוי להחזיר את כל הטבעות.",
+      "retest_he": "ילד שלא שיחק משמרת: האם יכול להסיק את הסימן לפני הניסיון הראשון?",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההרמה בלי מיומנות: שתי נגיעות בכל מקום, שנייה אחת, וגם שתי נפילות מקבלות ניקוד מלא",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:239 (אין בדיקת פגיעה בידית)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:263-264 (lift += dt/1.0; drops<=2 → 40)" }
+      ],
+      "child_impact_he": "אין מה להרגיש: לא משקל, לא איזון, לא תזמון. מחכים שנייה. 'מדויק!' ניתן גם אחרי שהטבלה שקעה פעמיים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הרמה עם איזון: שתי האצבעות צריכות לעלות באותו קצב (כמו כנפי השער), הטבלה נוטה לצד שמקדים; זהב רק בלי נפילה.",
+      "retest_he": "רמה 1: שלוש הרמות שונות נותנות ציון שונה לפי ההפרש בין האצבעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מסך 'פתחנו!' המלא מופיע בכל סיום, גם בכוכב אחד",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/pack163.js:84" } ],
+      "child_impact_he": "החגיגה הגדולה זהה לניחוש עם שלוש טעויות ולביצוע מושלם, ולכן היא מאבדת ערך.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h163/pack163.js:84",
+      "fix_he": "להפעיל perfectScreen רק כשהתוצאה מושלמת; אחרת כרטיס קטן בעולם.",
+      "retest_he": "סיום עם טעויות: אין מסך מלא; סיום בלי טעות: יש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שינויי מצב שקטים: הנחת טבעת, סיבוב וטעות לא משנים דבר בעולם, וכל טעות היא אותו thud",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:255-260 (on: רק sink/chain/turn/open)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:244,250 (thud גם לסדר שגוי וגם למנעול)" }
+      ],
+      "child_impact_he": "טבעת שננעלה בשלשלת לא נשמעת כמו מתכת ולא נראית ננעלת; טבעת שחזרה להתחלה פשוט משנה אימוג'י. הילד לא מבין איזו טבעת הייתה שגויה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "קליק מתכתי לכל סיבוב, נקישת נעילה להנחה, הבהוב אדום-חום וקפיצה אחורה לטבעת השגויה, צליל טעות נפרד למנעול.",
+      "retest_he": "יומן צלילים: לכל אירוע (seat, clack, tick, back) צליל משלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דמויות בזמן המשחקון: השותף הוא שורת טקסט, אין כהן ליד הטבלה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:40 (quiet מפנה אנשים)" }
+      ],
+      "child_impact_he": "המשחקון נקרא 'ביחד', אבל אין אף אחד בתמונה. הרמת טבלה בשניים בלי שני אנשים.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h160/kit160.js:40",
+      "fix_he": "שני כהנים מהסט החדש אוחזים בטבעת ומרימים עם הילד; השותף מושיט יד כשהוא 'אומר' סימן.",
+      "retest_he": "צילום אמצע: שתי דמויות בתנוחת הרמה ליד הטבלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות נבדלות בעיקר במספר הטבעות ובכפתור 'שאלו' שאין לו מחיר",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:256-259" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:245-246" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 3 עושים את אותו הדבר עם עוד טבעת אחת ועוד לחיצה על ❓. ההרמה והסיבוב לא נעשים קשים יותר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: הטבלה כבדה יותר וצריך איזון; רמה 3: השותף אומר את הסימן רק פעם אחת ובמילים, לא בסמל.",
+      "retest_he": "צילומי רמות 2 ו-3 וטבלת רמות שמראה כלל חדש בכל רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משבצת '1' בצד שמאל, נגד כיוון הקריאה; המגש בביקור הראשון הוא בדיוק התשובה בסדר הפוך",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:228-230 (slotXY עולה משמאל לימין; trayOrder הפוך)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:270" }
+      ],
+      "child_impact_he": "ילד עברי שם את הראשון בימין ומקבל 'לא בסדר היום'. מי שמזהה את הדפוס פשוט הופך את המגש בלי לדעת את הסדר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "משבצות מימין לשמאל, וסדר מגש אקראי שאינו הפוך לתשובה.",
+      "retest_he": "רמה 1: המשבצת הימנית היא 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צורה שחורה משוננת בלי חומר על טבעת אבנים בפינת הפריים",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "guess", "ref": "כנראה עצי המדורה של בית המוקד, שהאש שלהם הונמכה ב-quiet והם נשארו שחורים" }
+      ],
+      "child_impact_he": "כתם שחור גדול ליד יד ימין נראה כמו באג.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h160/kit160.js:40",
+      "fix_he": "לבדוק מה העצם; גחלים עם חומר וזוהר, או לא בפריים.",
+      "retest_he": "צילום אמצע בלי צורה שחורה לא מזוהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור אחרי שלוש פתיחות, ואין תוצאה שנראית בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/ui163.js:35 (patachnu < 3)" },
+        { "type": "code", "ref": "src/game/h163/pack163.js:81 (רק שורת טקסט)" }
+      ],
+      "child_impact_he": "הפרס הוא פריט נדיר ברשימה ושורה 'נפתח!'. הלשכה הנעולה לא נפתחת לעיניו בעולם, ואחרי שלוש פעמים ההצעה נעלמת.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "דלת הלשכה נפתחת בעולם ונשארת פתוחה השבוע; שיא אישי (פתיחה ראשונה בלי טעות) שמוצג ליד הטבלה.",
+      "retest_he": "אחרי פתיחה: זום החוצה מראה את הלשכה פתוחה; אחרי טעינה היא עדיין פתוחה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: שלושה שלבים שונים (הרמה בשניים, סדר העבודה, סיבוב לסימן) ופידבק פתיחה בכמה ערוצים (פנפרה, רטט, ניצוצות).",
+    "worst": "במחשב אי אפשר בכלל לעבור את ההרמה, ובטלפון שלב הסיבוב הוא ניחוש של סימנים שהילד לא ראה.",
+    "prototype": "כל המשחקון מצויר בקנבס: מלבן, עיגולים ואימוג'י. הטבלה בעולם היא קופסה וגליל, ואין דמויות.",
+    "needs_live": [
+      "האם ילד מבין מה הסימנים 🥣 / 3 / ⬆ / 🔥 אומרים",
+      "תחושת ההרמה בשתי אצבעות בטלפון אמיתי",
+      "שיהוי ותגובה למגע",
+      "הצטברות צלילים ועוצמה",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בקוד סדר הטבעות: דם התמיד, חמש נרות, קטורת, שתי נרות. אצל אביי (יומא לג, א) הטבת שתי נרות קודמת לקטורת, וגם חמש נרות קודמת לדם התמיד. צריך לבדוק את לשון הרמב\"ם שמצוטט.",
+      "rule_or_source": "יומא לג, א: \"והטבת חמש נרות קודמת לדם התמיד, ודם התמיד קודם להטבת שתי נרות, והטבת שתי נרות קודמת לקטורת\"; הקוד מצטט רמב\"ם תמידין ו, ג–ד (src/game/h163/m-yachad.js:14-15, :246-248)",
+      "verified": false
+    },
+    {
+      "claim_he": "הסמלים של כל טבעת ('מה קרה במשמרת') מסומנים בקוד [מח], כלומר המחשה בלי מקור, ומוצגים לילד כעובדה.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה חלשה: ההרמה היא החזקה של שנייה, הסדר הוא שאלה מהזיכרון והסיבוב הוא ניחוש. במחשב אי אפשר לסיים בכלל (S0). הכול מצויר בקנבס דו־ממדי עם אימוג'י, בלי טבלת שיש ושלשלת אמיתיות ובלי דמויות."
+}

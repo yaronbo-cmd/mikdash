@@ -241,7 +241,7 @@ export function makeSlice1(A, X, getM) {
     const M8 = S.mate; if (!M8) return;
     try {
       if (!M8.el) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:7px 12px;border-radius:14px;border:2px solid #C9A25A;box-shadow:0 3px 10px rgba(0,0,0,.25);max-width:260px;text-align:center;white-space:normal;transition:opacity .25s'; document.body.appendChild(d); M8.el = d; }
-      M8.el.textContent = 'יואב: ' + text; M8.el.style.opacity = '1'; M8.until = S.t + ms / 1000;
+      M8.el.textContent = text;   // (ירון 22.12: no name, only the instruction) M8.el.style.opacity = '1'; M8.until = S.t + ms / 1000;
     } catch (e) { /* */ }
   }
   function bubbleFrame() {

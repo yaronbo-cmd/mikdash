@@ -27,7 +27,7 @@ export function makeCrew(A, X, o = {}) {
       if (key && S.said[key]) return; if (key) S.said[key] = 1;
       try {
         if (!S.el) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .3s;max-width:320px;text-align:center'; document.body.appendChild(d); S.el = d; }
-        S.el.textContent = 'יואב: ' + text; S.el.style.opacity = '1'; S.until = S.t + ms / 1000;
+        S.el.textContent = text;   // (ירון 22.12: no name, only the instruction) S.el.style.opacity = '1'; S.until = S.t + ms / 1000;
       } catch (e) { /* */ }
     },
     frame(dt) {

@@ -17,6 +17,7 @@
 import { FIGS } from '../../actors.js';
 try { globalThis.__FIGS = FIGS; } catch (e) { /* (the probes' eyes) */ }
 
+const GATE_OLD = () => { try { return new URLSearchParams(location.search).get('gate') === 'old'; } catch (e) { return false; } };   // ── prusa1 ──
 const H = 3.9, R = 0.55, U2 = 0.3, EVERY = 0.25, STILL = 0.3;   // ── h132 ── (STILL: the act's camera at rest that long after a look's turn before the gate reads again) ── /h132 ──
 
 export function createFigGate(o) {
@@ -113,6 +114,9 @@ export function createFigGate(o) {
       //  the spectator's long lens on the lifted pose cut him and the far wall alone filled the frame — is never taken out) ── /build 130 ──
       if (a.gateKeep && a.gang) { hide(a, false); continue; }
       const own = !!a.gang;   // (the packs' own men: a pack gang's — an act may set its men out before its first beat; the world's crews and life are not)
+      // ── prusa1 ── (ירון 22.12: "כשאני מזיז מצלמה אני צריך לראות תנופת בנייה, לא רק 3 ניצבים": rule (a) of 15.11 is lifted — the
+      //  world's crews and life stay in the act's picture, working; only one standing between the camera and the work goes. ?gate=old: as before) ── /prusa1 ──
+      if (!own && !GATE_OLD()) { if (r.blk) { hide(a, true); if (r.on) n.hidden++; } else hide(a, false); continue; }
       if (!own) { hide(a, true); if (r.on) n.hidden++; continue; }
       // (the owner 15.11: "whole or absent, never cut" — an own man the frame cuts at u 0 or u 0.3 is not drawn while he is cut; the
       //  act's camera or his stand is fixed where he is needed for the work to read: the report names whom the gate took out)

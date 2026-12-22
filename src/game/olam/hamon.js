@@ -43,7 +43,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     return y;
   };
   setInterval(() => gcache.clear(), 20000);   // (the stages cut and fill the hill as they open: read it again now and then)
-  const actors = createActors({ scene, camera, ground, max: 48, maxItems: 40 });
+  const actors = createActors({ scene, camera, ground, max: 96, maxItems: 72, dmutMax: 40 });
   let seed = 3131;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -120,11 +120,11 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
      only while stage 1 is the director's (not during stage 0's survey), gone after. ── */
   // the work in their hands: a rough block before each mason, a heap before each digger, a block on a sled behind the rope team
   // (one instanced mesh, 24 at most; scale 0 = off)
-  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 24);
+  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 80);
   STONE.count = 0; STONE.castShadow = STONE.receiveShadow = true; STONE.frustumCulled = false; scene.add(STONE);
   const sM = new THREE.Matrix4(), sQ = new THREE.Quaternion(), sP = new THREE.Vector3(), sS = new THREE.Vector3(), sUp = new THREE.Vector3(0, 1, 0);
   const stoneSet = (i, on) => { const t = STONE.userData[i]; if (!t) return; sQ.setFromAxisAngle(sUp, t.yaw); sP.set(t.x, ground(t.x, t.z) + t.h / 2 - 0.05, t.z); sS.set(on ? t.w : 1e-4, on ? t.h : 1e-4, on ? t.d : 1e-4); sM.compose(sP, sQ, sS); STONE.setMatrixAt(i, sM); STONE.instanceMatrix.needsUpdate = true; };
-  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 24) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
+  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 80) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
   const S1 = (H.s1 || []).map(([ax, az, men, carry], g) => {
     const G = { ax, az, on: false, men: [], stones: [], tick: 0 };
     men.forEach(([x, z, yaw, act], i) => {
@@ -158,7 +158,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     } catch (e) { /* */ }
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) for (const i of G.stones) stoneSet(i, true);   // (the ground read again: the world's floor comes in late)
-      const on = want && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 45);
+      const on = want && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
       if (on === G.on) continue;
       G.on = on;
       for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;

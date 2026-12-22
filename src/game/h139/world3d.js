@@ -22,7 +22,7 @@ function mats(X) {
   if (SH.mats) return SH.mats; const T = X.THREE, std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.88, ...o });
   SH.mats = {
     rock: std('#C8B898', { flatShading: true }), cut: std('#D9CDB2'), stone: std('#E2D6BA', { flatShading: true }), stone2: std('#D6C8AA', { flatShading: true }),
-    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.16, depthWrite: false }), ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
+    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.03, depthWrite: false }),   // ── prusa1 ── (0.16 → 0.03: ירון's "צלליות רפאים": the plan's fill washed the site's men and tools white; the gold edges stay) ── /prusa1 ── ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
     safe: std('#FFD24A', { emissive: '#B07A00', emissiveIntensity: 0.55, transparent: true, opacity: 0.9 }),
     road: std('#9C8460', { side: T.DoubleSide }), yard: std('#B7A684', { side: T.DoubleSide }), chips: std('#D2C6A6', { side: T.DoubleSide }),
     earth: std('#8A6A44'), packed: std('#A88A60'), drain: std('#6E8FA8'), quarry: std('#BBAE95', { flatShading: true }), line: std('#5A4428'),

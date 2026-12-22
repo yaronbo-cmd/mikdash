@@ -17,7 +17,7 @@ export function makeCrew(A, X, o = {}) {
   const C = {
     man(key, id, act = 'idle', tool = null) {
       if (!dmutOn()) return null;
-      const F = createDmut(id, { scene: G, height: H0, act }); F.ready.then(() => { F.play(act); toolIn(F, tool); }).catch(() => {});
+      const F = createDmut(id, { scene: G, height: H0, act }); F.ready.then(() => { F.play(act); F.__tool = tool; F.__toolN = 3; }).catch(() => {});   // (the tool goes on after a few frames: the body is sized on its first update, and the hand's scale is read after that)
       S.men[key] = F; return F;
     },
     put(key, p, look) { const F = S.men[key]; if (!F || !p) return; F.root.position.set(p.x, p.y, p.z); if (look) F.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); },
@@ -32,7 +32,7 @@ export function makeCrew(A, X, o = {}) {
     },
     frame(dt) {
       S.t += dt; if (S.cheerT > 0) S.cheerT -= dt;
-      for (const F of Object.values(S.men)) try { F.update(dt); } catch (e) { /* */ }
+      for (const F of Object.values(S.men)) try { F.update(dt); if (F.__tool && --F.__toolN <= 0) { toolIn(F, F.__tool); F.__tool = null; } } catch (e) { /* */ }
       const Y = S.men.yoav; if (!S.el || !Y) return;
       if (S.t > S.until) { S.el.style.opacity = '0'; return; }
       try { const v = new THREE.Vector3(); Y.root.getWorldPosition(v); v.y += H0 + 0.9; v.project(X.camera); S.el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; S.el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; } catch (e) { /* */ }

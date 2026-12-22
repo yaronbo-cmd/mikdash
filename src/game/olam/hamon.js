@@ -25,7 +25,7 @@ export function hamonOn() { try { return new URLSearchParams(location.search).ge
 const PIL = ['#8C5A3C', '#3F5F8C', '#7A3E3E', '#C9A66B', '#556B3A', '#E0D7C5', '#6B4E7A', '#B55A3A', '#D8C9A8', '#9E7B4F'];
 const SELLERS = ['socher', 'ole-regel-zaken', 'menahel-avoda'];
 const PORTERS = ['banai-chason', 'ole-regel-kehe', 'uman-bniya'];
-const CREW_IDS = ['banai-chason', 'uman-bniya', 'ole-regel-kehe', 'menahel-avoda', 'ole-regel-zaken', 'banai-chason', 'uman-bniya'];   // ── m168n ── (stage 1's crews: the builders' faces)
+const CREW_IDS = ['banai-chason', 'uman-bniya', 'naar-avoda', 'menahel-avoda', 'uman-bniya', 'banai-chason', 'naar-avoda'];   // ── prusa1 ── (work clothes only: the robed pilgrims' faces read as passers-by in the quarry) ── /prusa1 ──   // ── m168n ── (stage 1's crews: the builders' faces)
 
 export function createHamon({ scene, camera: cam0, life, crews, createActors }) {
   let camera = cam0;
@@ -131,14 +131,29 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       const f = act === 'pull' ? -4.2 : 1.5, sx = x + Math.sin(yaw) * f, sz = z + Math.cos(yaw) * f;
       if (act === 'hammer') G.stones.push(stoneAdd(sx, sz, yaw + 0.2 * i, 1.9, 0.95, 1.2));
       else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4));
-      else if (act === 'pull' && i === 0) G.stones.push(stoneAdd(x + Math.sin(yaw) * -5, z + Math.cos(yaw) * -5 + 2, yaw, 2.2, 1.2, 1.6));
-      const a = person('worker', x, z, { yaw, id: CREW_IDS[(g * 3 + i) % CREW_IDS.length], item: act === 'pull' ? 'rope' : act === 'dig' ? 'bowl' : null });
+      if (act === 'pull') (G.pull = G.pull || []).push([x, z, yaw]);   // ── prusa1 ── (the rope: see ropeOf) ── /prusa1 ──
+      const a = person('worker', x, z, { yaw, id: CREW_IDS[(g * 3 + i) % CREW_IDS.length], item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
       a.dmutAct = act === 'dig' ? 'push' : act; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });
-    if (carry) { const a = person('worker', carry[0][0], carry[0][1], { id: CREW_IDS[(g + 5) % CREW_IDS.length], item: g % 2 ? 'log' : 'bowl' }); a.dmutAct = 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; G.men.push(a); G.lapA = a; G.lapPts = carry; }
+    if (G.pull) {   // ── prusa1 ── the load they pull: a block on its sled IN FRONT of the team (they face it and lean back), 7 amot ahead of its middle
+      const n = G.pull.length, cx = G.pull.reduce((t, q) => t + q[0], 0) / n, cz = G.pull.reduce((t, q) => t + q[1], 0) / n, yw = G.pull[0][2];
+      G.load = [cx - Math.sin(yw) * 7, cz - Math.cos(yw) * 7, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes) G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6));
+    }
+    if (carry) { const a = person('worker', carry[0][0], carry[0][1], { id: CREW_IDS[(g + 5) % CREW_IDS.length], item: null }); a.dmutAct = 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; G.men.push(a); G.lapA = a; G.lapPts = carry; }
     return G;
   });
+  // ── prusa1 ── (ירון 22.12: a rope team with no rope reads as men raising their hands) one rope per pull team: from the block on its
+  //  sled behind the first man, through every man's hands, a little past the last; drawn while the team is on ── /prusa1 ──
+  const ROPE_M = new THREE.MeshStandardMaterial({ color: '#8A6A42', roughness: 0.9 });
+  const ropeGeo = new THREE.CylinderGeometry(0.09, 0.09, 1, 5, 1); ropeGeo.translate(0, 0.5, 0); ropeGeo.rotateX(Math.PI / 2);
+  function ropeOf(G) {
+    if (!G.pull || !G.load) return;
+    if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+    const [lx, lz, yw] = G.load, dx = Math.sin(yw), dz = Math.cos(yw), gy = ground(lx, lz);
+    const b = new THREE.Vector3(lx + dx * 1.0, gy + 0.8, lz + dz * 1.0);
+    G.pull.forEach(([x, z, w], k) => { const m = G.ropes[k], a = new THREE.Vector3(x - Math.sin(w) * 0.7, ground(x, z) + 1.7, z - Math.cos(w) * 0.7); m.position.copy(a); m.scale.set(1, 1, a.distanceTo(b)); m.lookAt(b); });
+  }
   let s1T = 0;
   const s1Sync = () => {
     const now = performance.now(); if (now < s1T) return; s1T = now + 700;   // (wall time: a slow frame's capped dt must not stretch the wait)
@@ -157,12 +172,13 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       const c = globalThis.__T && __T.controls; if (c) { tx = c.target.x; tz = c.target.z; }
     } catch (e) { /* */ }
     for (const G of S1) {
-      if (G.on && !(++G.tick % 8)) for (const i of G.stones) stoneSet(i, true);   // (the ground read again: the world's floor comes in late)
+      if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
       const on = want && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
       if (on === G.on) continue;
       G.on = on;
       for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;
       for (const i of G.stones) stoneSet(i, on);
+      if (G.pull) { ropeOf(G); for (const m of G.ropes || []) m.visible = on; }   // ── prusa1 ──
       if (on && G.lapA && !G.lapA.hamonLap) lap(G.lapA, G.lapPts, 1.7, { both: true, gap: 2 });
       if (G.lapA) G.lapA.s1off = !on;
     }

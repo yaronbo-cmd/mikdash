@@ -198,6 +198,10 @@ export function act3d(m, X, def) {
 }
 /** a low-poly boulder: an icosahedron pushed in and out by a seed (no randomness at run time beyond the seed) */
 export function boulderGeo(T, r, seed = 1, sy = 0.6) {
+  // ── prusa1 ── (ירון: "הסלע כדור מצולע מכוער") a limestone outcrop: a finer mesh, a smooth bulge (3 octaves of value noise), flat
+  //  bedding ledges across it (the Mount's meleke lies in beds), a flat top and a flat seat, light/dark tones in its vertex colours.
+  //  Same size band as before (0.82–1.12 r), so every act that reads the rock's top is unchanged. ?boulder=old = the old ball. ── /prusa1 ──
+  try { if (new URLSearchParams(location.search).get('boulder') !== 'old') return boulderGeo2(T, r, seed, sy); } catch (e) { /* */ }
   const geo = new T.IcosahedronGeometry(r, 1); const p = geo.attributes.position; let s = seed * 9301 + 49297;
   const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
   const seen = new Map();
@@ -207,4 +211,31 @@ export function boulderGeo(T, r, seed = 1, sy = 0.6) {
     p.setXYZ(i, p.getX(i) * k, Math.max(-r * 0.15, p.getY(i)) * k * sy, p.getZ(i) * k * 1.05);
   }
   geo.computeVertexNormals(); return geo;
+}
+function boulderGeo2(T, r, seed, sy) {
+  const geo = new T.IcosahedronGeometry(r, 4), p = geo.attributes.position, n = p.count, col = new Float32Array(n * 3);
+  const h3 = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + seed * 19.3) * 43758.5453; return v - Math.floor(v); };
+  const sm = (t) => t * t * (3 - 2 * t);
+  const vn = (x, y, z) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = sm(x - xi), yf = sm(y - yi), zf = sm(z - zi); let o = 0;
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) o += h3(xi + a, yi + b, zi + c) * (a ? xf : 1 - xf) * (b ? yf : 1 - yf) * (c ? zf : 1 - zf); return o; };
+  const bed = r * 0.32;
+  for (let i = 0; i < n; i++) {
+    const x = p.getX(i) / r, y = p.getY(i) / r, z = p.getZ(i) / r;
+    const nz = vn(x * 1.6 + 3, y * 1.6, z * 1.6) * 0.6 + vn(x * 3.4, y * 3.4 + 7, z * 3.4) * 0.28 + vn(x * 7, y * 7, z * 7 + 2) * 0.12;
+    const k = 0.82 + nz * 0.3;
+    let X = x * r * k, Y = Math.max(-0.15, y) * r * k * sy, Z = z * r * k * 1.05;
+    // bedding: each bed's outer face pulled in a little near its lower edge (a ledge under every bed)
+    const f = ((Y / bed) % 1 + 1) % 1, inset = f < 0.18 ? 0.93 + 0.07 * (f / 0.18) : 1;
+    X *= inset; Z *= inset;
+    if (Y > r * sy * 0.78) Y = r * sy * 0.78 + (Y - r * sy * 0.78) * 0.25;   // (a flat top: men stand and work on it)
+    p.setXYZ(i, X, Y, Z);
+    const t = 0.86 + vn(x * 5 + 9, y * 9, z * 5) * 0.2 - (f < 0.18 ? 0.08 : 0) - (Y < r * 0.05 ? 0.06 : 0);
+    col[i * 3] = t; col[i * 3 + 1] = t * 0.97; col[i * 3 + 2] = t * 0.9;
+  }
+  geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
+  // (the icosahedron is unindexed: its normals came out per face, a faceted ball. Averaged over the corners that share a place: smooth)
+  { const N = geo.attributes.normal, acc = new Map(), key = (i) => `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`;
+    for (let i = 0; i < n; i++) { const k = key(i); const a = acc.get(k) || [0, 0, 0]; a[0] += N.getX(i); a[1] += N.getY(i); a[2] += N.getZ(i); acc.set(k, a); }
+    for (let i = 0; i < n; i++) { const a = acc.get(key(i)), l = Math.hypot(a[0], a[1], a[2]) || 1; N.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); } N.needsUpdate = true; }
+  geo.userData.vcol = true; return geo;
 }

@@ -1021,7 +1021,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const E = endAt(res.at, (() => { try { return a.at ? a.at() : null; } catch (e) { return null; } })()), at = E.world;   // ── h128 ── (B1: the stars at the act's own point; the pull-back at a world point) ── /h128 ──
     // ── h115 ── the perfect game fills the screen first ── /h115 ──
     const perfect = stars >= 3 && !res.lost && (res.perfect != null ? !!res.perfect : (res.q || 0) >= 0.999);
-    if (perfect) { const A0 = ACTS[m.k]; try { await perfectScreen(((A0 && A0.title) || 'המשחקון') + ' · בלי טעות אחת', res.word || (PK && PK.wordScreen ? actWord : null)); } catch (e) { /* */ } }
+    if (perfect && globalThis.__SLICE_INWORLD) { try { emit('h109perfectScreen', { sub: 'inworld', word: res.word || '' }); } catch (e) { /* */ } }   // ── prusa1 ── (a work inside the living world: its crew cheers in the world, no full-screen word) ── /prusa1 ──
+    else if (perfect) { const A0 = ACTS[m.k]; try { await perfectScreen(((A0 && A0.title) || 'המשחקון') + ' · בלי טעות אחת', res.word || (PK && PK.wordScreen ? actWord : null)); } catch (e) { /* */ } }
     if (J && stars > 0) { try { await J.result({ stars, at: E.stars }); } catch (e) { /* */ } }   // ── h128 ── (E.stars) ── /h128 ──
     if (stars > 0) bonus([0, 50, 100, 200][stars], 'job' + stars, `${'★'.repeat(stars)} ${res.lost ? 'הצוות סיים' : stars >= 3 ? 'מהודר' : 'כשר'}`);
     call(a.end, res); polarUp(false);

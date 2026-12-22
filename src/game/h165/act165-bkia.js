@@ -39,7 +39,7 @@ export const BKIA165_ACT = {
         const R = rockSpot(A.station || 'sw:rock'), y0 = A.ground(R.x, R.z);
         A.rock = R; A.stand = { x: R.x, z: R.z };
         const stone = A.mat(A.region === 'n' ? '#BDB096' : '#C8B898', { flatShading: true });
-        const rock = new A.T.Mesh(boulderGeo(A.T, R.r, (m.lv * 13 + R.x + cfg * 7) | 0, 0.62), stone); rock.position.set(R.x, y0 + R.r * 0.28, R.z); rock.castShadow = rock.receiveShadow = true; A.G.add(rock);
+        const rock = new A.T.Mesh(boulderGeo(A.T, R.r, (m.lv * 13 + R.x + cfg * 7) | 0, 0.62), stone); rock.position.set(R.x, y0 + R.r * 0.28, R.z); if (rock.geometry.userData.vcol) { rock.material = rock.material.clone(); rock.material.vertexColors = true; rock.material.flatShading = false; }   /* ── prusa1 ── */ rock.castShadow = rock.receiveShadow = true; A.G.add(rock);
         A.rockMesh = rock; A.top = y0 + R.r * 0.28 + R.r * 0.62 * 0.9;
         A.block = A.box(R.r * 0.9, R.r * 0.42, R.r * 0.5, A.mat('#D9CBA8', { flatShading: true }), R.x, A.top - R.r * 0.2, R.z); A.block.visible = false;
       },

@@ -42,6 +42,7 @@ import K6 from '../../../assets/kelim/21b-ben-yona.glb';
 import K7 from '../../../assets/kelim/22-shor-masa.glb';
 // ── m168j ── the realistic hand tools of the hero (hero-klei.js; ירון approved the images 15.12 21:59 UTC)
 import T23 from '../../../assets/kelim/23-patish-v4.glb';
+import T33 from '../../../assets/kelim/33-teriz-v4.glb';   // ── prusa1 ── (the iron wedge of the split)
 import T24 from '../../../assets/kelim/24-makevet-v4.glb';
 import T25 from '../../../assets/kelim/25-izmel-v4.glb';
 import T26 from '../../../assets/kelim/26-makosh-v4.glb';
@@ -127,7 +128,7 @@ globalThis.__KELIM_FILES = {
   '80-lechem-hapanim': K80,
   '93-oniyat-nikanor-v1': S93, '94-delet-nikanor-v1': S94,   // ── m168l ──
   'k95-etz-teena': O95, 'k96-etz-rimon': O96,   // ── m168k ──
-  '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30,   // ── m168j ──
+  '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30, '33-teriz-v4': T33,   // ── m168j ──
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
   'k13-chamor-ritma': O13, 'k19-beer-even': O19, 'k20-bayit-even': O20, 'k21-bayit-chatzer': O21, 'k37-rechayim-gdolot': O37, 'k38-rechayim-yad': O38, 'k39-ohel-pasim': O39, 'k41-ohel-shachor': O41,   // ── m168n ──
   '74-manof-galgal-v4': B74, '75-agala-v4': B75, '77-chatzuvat-harama-v3': B77, '78-kanenet-v3': B78, '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools

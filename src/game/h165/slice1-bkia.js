@@ -148,6 +148,7 @@ export function makeSlice1(A, X, getM) {
   const topPoly = (P) => P.map(([u, v]) => { const p = w2(u, v); return [p.x, p.z]; });
 
   function build() {
+    globalThis.__SLICE_INWORLD = (globalThis.__SLICE_INWORLD || 0) + 1;   // ── prusa1 ── (no full-screen word: the crew cheers in the world) ── /prusa1 ──
     const gr = ground(); S.faceG = gr.face;
     S.top = Math.max(gr.hi + 1.05, gr.face + K.H); S.base = Math.min(gr.lo, gr.face) - 1.2;
     A.top = S.top;
@@ -229,7 +230,7 @@ export function makeSlice1(A, X, getM) {
   function partner() {
     if (!dmutOn()) return;
     const H0 = GOVA.adam * 1.25, q = w2(K.halfL + 1.2, K.D / 2 - 2.5 * K.unit + 0.6), c = w2(0, K.D / 2 - 2.5 * K.unit);
-    const F = createDmut(idFor('avoda', 1), { scene: G, height: H0, act: 'idle' });
+    const F = createDmut('banai-chason', { scene: G, height: H0, act: 'idle' });   // (a worker, not a young kohen)
     F.root.position.set(q.x, S.top, q.z); F.root.rotation.y = Math.atan2(c.x - q.x, c.z - q.z);
     F.ready.then(() => { F.play('idle'); hammerIn(F); });
     S.workers.push(F); S.mate = { F, swings: 0, said: {} };
@@ -292,6 +293,16 @@ export function makeSlice1(A, X, getM) {
     const tick = new THREE.MeshBasicMaterial({ color: '#F2E8D0' });
     for (let k = 0; k < 4; k++) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.05), tick); t.position.set(0, -0.3 - k * K.notch, -0.23); g.add(t); }
     g.userData.body = body;
+    // ── prusa1 ── an iron wedge is the Meshy wedge (33): point down, its butt where the code head was; the notches stay on its face
+    if (iron && kelimOn()) {
+      try {
+        const w = new THREE.Group(); w.rotation.z = -Math.PI / 2; w.position.set(-0.38, -0.78, 0);
+        const km = kliMesh('33-teriz-v4', { h: 0.76 }); w.add(km); g.add(w);
+        km.userData.kli.ready.then(() => { m.visible = false; hd.visible = false; cap.visible = false; }).catch(() => { /* (the code wedge stays) */ });
+        g.children.forEach((c) => { if (c.geometry && c.geometry.type === 'BoxGeometry' && c.material === tick) c.position.z = -0.4; });
+      } catch (e) { /* (the code wedge) */ }
+    }
+    // ── /prusa1 ──
     return g;
   }
   /** a wedge set on the line (the model's i): stands with its head SL1.protrude over the stone, its blade along the line */
@@ -463,7 +474,7 @@ export function makeSlice1(A, X, getM) {
     try { (X.props && X.props.root ? X.props.root : X.scene).add(keep); } catch (e) { /* */ }
     KEEP.set(A.station || 'x', { g: keep });
   }
-  function dispose() { try { S.mate && S.mate.el && S.mate.el.remove(); } catch (e) { /* */ } for (const o of S.hidden || []) o.visible = true; for (const o of S.scaled || []) o.scale.setScalar(o.userData.s1Scale || 1); try { persist(); } catch (e) { /* */ } LIVE.floors = []; for (const F of S.workers) { try { F.destroy(); } catch (e) { /* */ } } }
+  function dispose() { setTimeout(() => { globalThis.__SLICE_INWORLD = Math.max(0, (globalThis.__SLICE_INWORLD || 1) - 1); }, 4000); try { S.mate && S.mate.el && S.mate.el.remove(); } catch (e) { /* */ } for (const o of S.hidden || []) o.visible = true; for (const o of S.scaled || []) o.scale.setScalar(o.userData.s1Scale || 1); try { persist(); } catch (e) { /* */ } LIVE.floors = []; for (const F of S.workers) { try { F.destroy(); } catch (e) { /* */ } } }
 
   // ── the lens: from the walk's to 44° with the shot (1.8 s), back to the walk's at the end ──
   const LENS = { fov0: null, t: 0, to: 44 };

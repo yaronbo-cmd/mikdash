@@ -18,6 +18,8 @@
  *  · LEVEL C (the sparks gate, three props): first two stones of the ascent course by the crane on two of three seats (the choice sets the
  *    load); a 10 s guided demo with no words (the hand taps the three, points at the one that trembles most, eases it a step); the third
  *    stone, after the release, is the load test. No finish: the ascent's bosses stay for stage 4. */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
+import { makeCrew } from './slice2.js';   // ── prusa2 ── a worker at the chosen prop, יואב on the platform, two men on the winch (?slice1=0: as 146) ── /prusa2 ──
 import { makeMashkof, MASH } from './m-mashkof.js';
 import { makeZizim } from './m-zizim.js';
 import { act3d, DP } from '../h139/act3d.js';
@@ -42,6 +44,7 @@ export const MASHKOF_ACT = {
     const sAl = (s) => s - 7;   // the model's 0 … 14 → along the gate's frame
     const yaw = Math.atan2(-F.u.z, F.u.x);   // (a group whose local x is the frame's u: the tilt's sign)
     let SELM = null, A0 = null, L = null, props = [], strips = [], plat = null, course = null, seatMarks = [], seated = [], K = null, Bk = null, Zf = null;
+    let W = null, wev = 0;   // ── prusa2 ── the crew
     let phase = 'lower', hang = 4, lift = 0, sel = -1, demo = null, guide = null, testT = -1, ev = 0, fallT = -1, hairM = null;
     const dref = { ev: 0 }, first = !(st.demoSeen && st.demoSeen.mashkof);
     const u0 = () => (M.st ? M.st.y : MASH.G * MASH.D);
@@ -153,6 +156,10 @@ export const MASHKOF_ACT = {
       build(A) {
         A0 = A; hebrew(A); A.stand = F.at(0, -12);
         setLive({ place, open: true }); build(A);
+        if (slice1On()) try {   // ── prusa2 ──
+          W = makeCrew(A, X); W.man('yoav', 'banai-chason', 'kneel'); W.man('w', 'uman-bniya', 'kneel', '23-patish-v4');   /* (kneeling: under the lintel, and יואב with his ear to the wood) */ W.man('r1', 'naar-avoda', 'pull'); W.man('r2', 'uman-bniya', 'pull');
+          W.say('start', 'מורידים לאט על התומכות. אחר כך אני מקשיב לעץ, ואתה מוציא את הטריזים', 4200);
+        } catch (e) { W = null; }   // ── /prusa2 ──
         if (C3) phase = 'lower';
         place3();
       },
@@ -184,6 +191,7 @@ export const MASHKOF_ACT = {
         M.pull(d > 60 ? 2 : 1);
       },
       frame(dt, A) {
+        if (W) try { crewFrame(dt, A); } catch (e) { /* */ }   // ── prusa2 ──
         if (K) { const k0 = K; k0.frame(dt); drainDamage(A, k0.M, dref); place3(); return; }
         if (Bk && phase === 'finish') { Bk.frame(dt); drainDamage(A, Zf, dref); return; }
         if (phase === 'lower') {
@@ -252,7 +260,7 @@ export const MASHKOF_ACT = {
       },
       at() { return F.at(0, 0, LY + 1); },
       dbg(A) { return { broken: M.broken, ps: props.map((P) => { const q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z); return [Math.round(q.x), Math.round(q.y)]; }), zf: Zf ? { stage: Zf.stage(), steep: Zf.steep(), cur: Zf.cur } : null, phase, sel, hang: +hang.toFixed(2), n: M.n.slice(), F: M.st ? M.st.F.map((v) => +v.toFixed(2)) : null, tilt: M.st ? +M.st.tilt.toFixed(1) : 0, mphase: M.phase, seats: M.seats.slice(), pts: M.pts, guide: guide ? guide.step : null, crane: K ? { i: K.M.i, phase: K.M.phase, h: +K.M.h.toFixed(2) } : null, boss: Zf ? Zf.cur : null }; },
-      dispose() { setLive(null); },
+      dispose() { setLive(null); try { W && W.dispose(); } catch (e) { /* */ } },
     };
     function propAt(i) { const P = props[i]; return P ? { x: P.g.position.x, y: P.g.position.y + PH, z: P.g.position.z } : def.at(); }
     function nearProp(A, f, r) { const i = nearestProp(A, f); if (i < 0) return -1; const P = props[i], q = A.scr(P.g.position.x, P.g.position.y + PH * 0.5, P.g.position.z); return Math.abs(q.x - f.x) < r && Math.abs(q.y - f.y) < r * 2 ? i : -1; }
@@ -279,6 +287,27 @@ export const MASHKOF_ACT = {
       if (guide.step === 3 && guide.t >= 4.1) { const F2 = M.st.F, i = F2.indexOf(Math.max(...F2)); guide.at = i; sel = i; M.select(i); guide.step = 4; }
       if (guide.step === 4 && guide.t >= 5.0) { guide.step = 5; guide.at = null; }
     }
+    // ── prusa2 ── the crew's places and its answers to the model's events (read on its own cursor, the act's own reading untouched)
+    function crewFrame(dt, A) {
+      const py = platY(), on = (al, o, y = py) => { const p = F.at(al, o, y); return { x: p.x, y, z: p.z }; };
+      const i = sel >= 0 ? sel : Math.max(0, props.findIndex((P) => !P.gone)), P = props[i];
+      const pa = P ? sAl(P.s) : 0, side = pa > 0 ? -1 : 1;
+      W.put('w', on(pa + side * 1.3, -TH / 2 + 0.45), on(pa, 0));   // (on the deck's front edge: his head passes in front of the lintel, not into it)
+      W.put('yoav', on(side * -3.4, -TH / 2 + 0.5), on(pa, 0));
+      W.put('r1', on(-10.5, -7, G.y0), on(-4, 0, G.y0)); W.put('r2', on(-12.5, -6.4, G.y0), on(-4, 0, G.y0));
+      const hauling = phase === 'lower' || phase === 'recover' || phase === 'test' || !!K;
+      W.act('r1', hauling ? 'pull' : 'idle'); W.act('r2', hauling ? 'pull' : 'idle');
+      for (; wev < M.events.length; wev++) {
+        const e = M.events[wev];
+        if (e.k === 'step') { try { W.men.w.play('hammer', { restart: true, once: true }); } catch (er) { /* */ } W.say('step1', 'טוב. עוד צעד, ותקשיב מה היא אומרת', 2600); }
+        if (e.k === 'shout') W.say('shout', 'שמעת? התומכת הזאת נושאת את כל המשקל. תעזוב אותה ותוציא מאחרת', 3400);
+        if (e.k === 'caught') W.say('caught', 'החבל תפס את המשקוף! מרימים טיפה ומחליפים את התומכת', 3200);
+        if (e.k === 'closed') W.say('closed', 'פסי האור נסגרו. עוד צעד אחרון בכל צד', 2800);
+        if (e.k === 'seated') { W.cheer(); W.say('seated', 'המשקוף יושב על שני הצדדים. השער עומד!', 3200); }
+      }
+      W.frame(dt);
+    }
+    // ── /prusa2 ──
     return act3d(m, X, def);
   },
 };

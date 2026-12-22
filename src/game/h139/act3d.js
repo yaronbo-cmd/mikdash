@@ -159,14 +159,15 @@ export function act3d(m, X, def) {
     try { X.props.root.add(A.G); } catch (e) { X.scene.add(A.G); }
     try { def.build && def.build(A); } catch (e) { console.error('[h139] build', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); }
     const c = def.cam ? def.cam(A) : null;
-    if (c) { try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
-    try { X.kohen(false); } catch (e) { /* */ }
+    if (c) { try { X.shot(c.eye, c.aim, c.t || 1.0); } catch (e) { /* */ } }   // ── slice1 ── (c.t: an act's own ease from the walking view) ── /slice1 ──
+    if (!def.kohen) { try { X.kohen(false); } catch (e) { /* */ } }   // ── slice1 ── (def.kohen: the act keeps the player's kohen in its picture, working) ── /slice1 ──
     try { X.polarUp(true); } catch (e) { /* */ }
     A.say('');
   }
   let errT = -9;
   function update(dt) {
     A.t += dt;
+    if (def.tick) { try { def.tick(dt, A); } catch (e) { /* */ } }   // ── slice1 ── (an act's every frame, landed or not: the lens eased with the shot) ── /slice1 ──
     if (!A.landed && A.t > 1.05) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     try { if (A.landed && def.frame) { const k = Math.max(1, Math.min(20, globalThis.__H139_FF | 0)); for (let i = 0; i < k && !A.finished; i++) def.frame(Math.min(0.1, dt), A); } }   /* __H139_FF: the probes' fast-forward (slow headless frames) */ catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] frame', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     const g = A.g; if (!g) return;
@@ -186,7 +187,7 @@ export function act3d(m, X, def) {
     try { X.kohen(true); } catch (e) { /* */ }
   }
   return {
-    close: true, kohenWorks: false,
+    close: true, kohenWorks: !!def.kohenWorks,   // ── slice1 ── (def.kohenWorks: his hands do the work: the figures gate moves him whole into the frame) ── /slice1 ──
     begin, update, end,
     down() {}, move() {}, up() {}, cancel() {},
     wants: () => false, holds: () => A.F.size > 0,

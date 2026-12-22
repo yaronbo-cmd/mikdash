@@ -11,6 +11,8 @@
  *    scraped by three strokes across it.
  *  · the camera fixed over the table (§12.3); the kohen out of the picture while he works (the table is his hands).
  *  · what is stamped stays in the world: the yard's heaps and rows of wagons (world0.js, from the save). */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa0 ──
+import { makeCrew } from '../h146/slice2.js';   // ── prusa0 ── stage 0 inside the living world: יואב and a crew beside the child (?slice1=0: as 140) ── /prusa0 ──
 import { BOOK } from '../world/grid.js';
 import { makeKamut, TOKENS, railOf, KAMUT } from './m-kamut.js';
 import { act3d, DP } from '../h139/act3d.js';
@@ -81,7 +83,7 @@ export const KAMUT_ACT = {
         syncTray(A);
         X.kohen(false);
       },
-      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0; return { eye: [C.x + 0.2, C.y + 13.5 * k, C.z + 8.2 * k], aim: [C.x + 0.2, C.y - 0.2, C.z - 0.8] }; },
+      cam(A) { const asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), k = Math.max(1, 2.1 / asp) * 1.0 ; return { eye: [C.x + 0.2, C.y + 13.5 * k, C.z + 8.2 * k], aim: [C.x + 0.2, C.y - 0.2, C.z - 0.8] }; },
       ready(A) { A.hint = M.lv === 3 ? 'אסימוני מאה. הניחו את המוט על צללית (הקישו עליה)' : 'הניחו את המוט על צללית (הקישו עליה): השורה שלה מחכה'; S.ready = true; A.bot = { sil: (i) => silScr(A, i), tray: () => trayScr(A), tablet: (i) => pitScr(A, i, 4), rail: (t) => railBtn(A, t), seal: () => sealBtn(A), handle: () => A.right(), frame: (f) => frameBtn(A, f), pit: (j) => pitScr(A, M.g ? M.g.row : 0, j), tool: (k) => toolBtn(A, k), splitAt: () => splitScr(A) }; },
       claim(f, A) {
         if (!M || M.done) return null;
@@ -255,6 +257,22 @@ export const KAMUT_ACT = {
       // the passing kind glows in the tray
       for (const [id, m] of S.meshes) { const t = m.userData.t, pass = M.rail === t || (M.rail === 'people' && (t === 'man' || t === 'priest')); m.traverse((q) => { if (q.isMesh && q.material && q.material.emissive && !M.g?.pits.some((p) => p.id === id)) { q.material = A.mat(TOKENS[t] ? TOKENS[t].c : '#ccc', pass ? { flatShading: true, emissive: '#7A5A10', emissiveIntensity: 0.55 } : { flatShading: true }); } }); }
     }
+    // ── prusa0 ── (ירון 22.12: stage 0 the same way as stages 1–2) the crew, wrapped around the act's own frame/dispose
+    let CW = null;
+    { const f0 = def.frame, d0 = def.dispose;
+      def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!CW && slice1On() && M) { CW = makeCrew(A, X); crewMake(A); } if (CW) { crewFrame(dt, A); if (M && M.done && !CW.fin) { CW.fin = 1; CW.cheer(); CW.say('end', END, 3200); } CW.frame(dt); } } catch (e) { /* */ } return r; };
+      def.dispose = function (...a) { try { CW && CW.dispose(); } catch (e) { /* */ } return d0 ? d0.apply(this, a) : undefined; }; }
+    const g0 = (A, x, z) => ({ x, y: A.ground(x, z), z });
+    const every = (k, act, secs) => { const F = CW.men[k]; if (!F) return; F.__t = (F.__t || 0) + 1 / 60; if (F.__t > secs) { F.__t = 0; try { F.play(act, { restart: true, once: true }); } catch (e) { /* */ } } };
+    const END = 'כתב הכמויות מוכן. עכשיו יודעים כמה אבנים להביא מהמחצבה';
+    function crewMake() { CW.man('yoav', 'banai-chason'); CW.man('h', 'naar-avoda');
+      CW.say('start', 'סופרים כמה אבנים צריך. כל קבוצה של עשר נלחצת בשעווה', 4200); }
+    function crewFrame(dt, A) {
+      const g = C.y - 2.75;
+      CW.put('yoav', { x: C.x - 5.6, y: g, z: C.z + 2.2 }, C); CW.put('h', g0(A, C.x + 6.5, C.z + 3.0), C);   // (beside the table's near corners: from the camera above, standing men read as men, not heads)
+      every('h', 'pickup', 3.5);
+    }
+    // ── /prusa0 ──
     return act3d(m, X, def);
   },
 };

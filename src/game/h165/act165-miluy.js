@@ -13,6 +13,8 @@
 import { makeMl, W, H, CELL, ML } from './m165-miluy.js';
 import { act3d } from '../h139/act3d.js';
 import { sectionOf } from '../h139/act-miluy.js';
+import { slice1On } from './slice1-bkia.js';   // ── prusa1 ──
+import { makeSlice1Ml } from './slice1-miluy.js';   // ── prusa1 ── the fill as a slab in the world, the cart, the crew (?slice1=0: the board) ── /prusa1 ──
 
 const ZONE = { L: 288, R: 352 };
 const COLR = { [CELL.rock]: '#8C8478', [CELL.loose]: '#C9A068', [CELL.packed]: '#6E5032', [CELL.wet]: '#4E4034', [CELL.rubble]: '#A9A39A' };
@@ -22,7 +24,7 @@ export const MILUY165_ACT = {
   stand(m, X) { const w = X.M.stationOf('miluy') || { region: 'sw' }, F = sectionOf(w.region); return { x: F.o.x + F.a.x * 10 + F.b.x * 16, z: F.o.z + F.a.z * 10 + F.b.z * 16, face: [F.o.x + F.a.x * 6, F.o.z + F.a.z * 6] }; },
   prepare() {},
   make: (m, X) => {
-    let M = null, F = null;
+    let M = null, F = null, SL = null;   // ── prusa1 ──
     const cfg = X.M && X.M.cfgOf ? X.M.cfgOf('miluy', m.lv) : 0;
     const S = { kind: 'earth', ref: null, rake: 20, roll: null, rollMode: false, dig: { x: 38, y: 12 }, oxen: null, ended: false, lens: null, idle: 0, staining: 0 };
     const def = {
@@ -31,8 +33,10 @@ export const MILUY165_ACT = {
         M = makeMl({ lv: A.lv, region: A.region, cfg }); A.model = M;
         A.stand = { x: F.o.x + F.a.x * 10, z: F.o.z + F.a.z * 10 };
         if (A.lv === 3) { S.dig = { x: M.C.inlet - 1, y: M.top(M.C.inlet - 1) }; }
+        if (slice1On()) try { SL = makeSlice1Ml(A, X, F, W, H, CELL); } catch (e) { SL = null; }   // ── prusa1 ──
       },
-      cam(A) { const c = { x: F.o.x + F.a.x * 11, z: F.o.z + F.a.z * 11 }, y = A.ground(c.x, c.z); return { eye: [c.x + F.b.x * 40, y + 18, c.z + F.b.z * 40], aim: [c.x, y + 2, c.z] }; },
+      dispose() { try { SL && SL.dispose(); } catch (e) { /* */ } },   // ── prusa1 ──
+      cam(A) { if (SL) { const c = SL.P(W / 2, H * 0.55, 0); return { eye: [c.x + F.b.x * 34, c.y + 9, c.z + F.b.z * 34], aim: [c.x, c.y - 1, c.z] }; }   /* ── prusa1 ── */ const c = { x: F.o.x + F.a.x * 11, z: F.o.z + F.a.z * 11 }, y = A.ground(c.x, c.z); return { eye: [c.x + F.b.x * 40, y + 18, c.z + F.b.z * 40], aim: [c.x, y + 2, c.z] }; },
       ready(A) {
         A.hint = M.lv === 3 ? 'שמאל: הציבו את דגל הסוללה. ימין: חפרו תעלה מהנגר אל הבור. ואז הענן' : M.lv === 2 ? 'ליד החומה קודם שברים (רצועה של שני רגבים), ואז עפר. הקישו על נקודת שפיכה' : 'הקישו על נקודת שפיכה: עגלת השוורים באה. מלאו קודם את השקע';
         { const p = P(A); A.hintY = p.oy + p.h - 44 * p.sc; A.hintW = 440; }   // the hint over the bedrock, never over the line
@@ -67,7 +71,7 @@ export const MILUY165_ACT = {
         }
       },
       up(f, A) {
-        if (f.role === 'point') { if (M.call(f.data.i, S.kind)) { A.snd('rope'); A.hint = 'ימין: משכו למטה את חבל ההטיה, והעגלה נוטה ושופכת. למעלה עוצרים'; } return; }
+        if (f.role === 'point') { if (M.call(f.data.i, S.kind)) { try { SL && SL.event('wagon'); } catch (er) { /* */ } A.snd('rope'); A.hint = 'ימין: משכו למטה את חבל ההטיה, והעגלה נוטה ושופכת. למעלה עוצרים'; } return; }
         if (f.role === 'kind') { S.kind = f.data.k; A.snd('tap'); return; }
         if (f.role === 'rollBtn') { S.rollMode = !S.rollMode; A.hint = S.rollMode ? 'גררו את המכבש (ימין) לרוחב כל השכבה, במעבר אחד' : ''; return; }
         if (f.role === 'roll') { const r = M.roll(S.roll.a, S.roll.b); S.roll = null; if (r) { A.snd(r.bump ? 'thud' : 'good'); A.buzz(r.bump ? 30 : 12); A.hint = r.bump ? 'גבשושית: המכבש קפץ. מיישרים במגרפה' : r.closed ? 'השכבה הודקה והתכהתה. החוט עלה' : r.full ? 'השכבה עוד לא מלאה עד החוט' : 'מעבר חלקי: המכבש צריך לעבור את כל הרוחב'; if (r.closed) S.rollMode = false; } return; }
@@ -81,28 +85,29 @@ export const MILUY165_ACT = {
         M.step(dt);
         const out = A.drain(M, (e) => (e.x != null ? null : null));
         for (const e of out) {
-          if (e.k === 'wallStain') { A.hint = 'עפר נגע בחומה: כתם רטוב, והחומה תרגיש לחץ. שברים קודם!'; A.snd('splash'); S.staining = 1; }
-          if (e.k === 'layerDone') { A.pop(P(A).ox + P(A).w / 2, P(A).oy + 20, 'שכבה ' + (e.layer + 1)); }
+          if (e.k === 'wallStain') { try { SL && SL.event('stain'); } catch (er) { /* */ } A.hint = 'עפר נגע בחומה: כתם רטוב, והחומה תרגיש לחץ. שברים קודם!'; A.snd('splash'); S.staining = 1; }
+          if (e.k === 'layerDone') { try { SL && SL.event('layer'); } catch (er) { /* */ } A.pop(P(A).ox + P(A).w / 2, P(A).oy + 20, 'שכבה ' + (e.layer + 1)); }
           if (e.k === 'counted') { A.hint = e.stable ? 'העמק יציב! המים מצאו את הדרך אל הבור' : (e.foot > ML.rain.foot ? 'מים ברגל החומה. ' : '') + (e.puddles.length ? 'שלולית נשארה. ' : '') + (e.pit < ML.rain.pit ? 'מעט מדי מים בבור. ' : '') + 'תקנו והורידו גשם שוב, או סיימו'; A.snd(e.stable ? 'good' : 'crack'); if (e.stable) { try { X.perfect('העמק יציב!', A.at()); } catch (er) { /* */ } } }
           if (e.k === 'filled') finishVisit(A);
         }
         S.staining = Math.max(0, S.staining - dt);
+        if (SL) try { SL.frame(dt, M, S); } catch (e) { /* */ }   // ── prusa1 ──
         if (S.oxen) { S.oxen.t += dt; if (S.oxen.t > 4.2 && !S.ended) { S.ended = true; const r = M.result(); const site = X.M, reg = A.region; const safe = site && site.safeOf ? site.safeOf(reg) : []; const press = []; for (let i = 0; i < Math.min(3, Math.ceil((M.touch || 0) / 2)); i++) press.push([2, 6, 10][i]); A.finish(r, { cols: r.stars > 0 ? safe : [], stable: !r.soft || M.stable, press }); } }
       },
       draw(g, A) {
         if (!M) return;
         const p = P(A), c = p.cell;
-        A.rr(p.ox - 10, p.oy - 10, p.w + 20, p.h + 20, 12, 'rgba(24,18,12,.72)', 'rgba(255,235,190,.35)', 2);
+        if (!SL) A.rr(p.ox - 10, p.oy - 10, p.w + 20, p.h + 20, 12, 'rgba(24,18,12,.72)', 'rgba(255,235,190,.35)', 2);   // ── prusa1 ── (in the world: no panel, the slab is the world's)
         // the cells
-        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (!SL) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
           const v = M.at(x, y); if (!v) continue; const q = cellScr(A, x, y);
           g.fillStyle = COLR[v]; if (v === CELL.rubble) { g.beginPath(); g.moveTo(q.x + 1, q.y + c * 0.3); g.lineTo(q.x + c * 0.6, q.y + 1); g.lineTo(q.x + c - 1, q.y + c * 0.5); g.lineTo(q.x + c * 0.5, q.y + c - 1); g.closePath(); g.fill(); }
           else { g.fillRect(q.x, q.y, c + 0.5, c + 0.5); if (v === CELL.wet) { g.fillStyle = 'rgba(200,220,255,.25)'; g.fillRect(q.x + 2, q.y + 2, c * 0.5, 2); } }
         }
         // the wall (left) with its stains, the Mount's rock (right)
-        A.rr(p.ox - 22, p.oy - 4, 20, p.h + 4, 3, '#CFC2A4', '#3A2A14', 2);
+        if (!SL) A.rr(p.ox - 22, p.oy - 4, 20, p.h + 4, 3, '#CFC2A4', '#3A2A14', 2);
         for (let y = 0; y < H; y++) if (M.at(0, y) === CELL.wet && M.lv === 2) { const q = cellScr(A, 0, y); A.rr(p.ox - 22, q.y, 20, c, 2, 'rgba(70,50,30,.8)'); A.disc(p.ox - 14, q.y + c / 2, 4, 'rgba(70,50,30,.9)'); }
-        A.rr(p.ox + p.w + 2, p.oy - 4, 18, p.h + 4, 3, '#9A8A70', '#3A2A14', 2);
+        if (!SL) A.rr(p.ox + p.w + 2, p.oy - 4, 18, p.h + 4, 3, '#9A8A70', '#3A2A14', 2);
         // the stretched line between its stakes (A/B)
         if (M.lv < 3 && !M.done) { const y = p.oy + (H - M.line) * c; A.seg({ x: p.ox - 8, y }, { x: p.ox + p.w + 8, y }, '#FFD24A', 2, [10, 6]); A.rr(p.ox - 12, y - 14, 5, 22, 2, '#7A5A3A'); A.rr(p.ox + p.w + 8, y - 14, 5, 22, 2, '#7A5A3A'); }
         // the pour points and wagons (A/B)
@@ -126,15 +131,15 @@ export const MILUY165_ACT = {
           if (M.lastRain) { const dn = doneAt(A); A.button(dn.x, dn.y, 30, '✔', { px: 22, line: '#9EF08A' }); A.text('סיימנו', dn.x, dn.y + 42, { px: 13 }); for (const pu of M.lastRain.puddles) { const q = cellScr(A, pu.x, pu.y); A.disc(q.x, q.y, 18, null, '#E2584A', 3); } }
         }
         // the oxen's crossing
-        if (S.oxen) { const k = Math.min(1, S.oxen.t / 3.6), x = Math.round(k * (W - 1)), q = cellScr(A, x, M.top(x) + 1), sink = M.oxen && M.oxen.sink.includes(x); A.text('🐂', q.x, q.y + (sink ? 8 : -6), { px: 30, stroke: false }); if (sink) A.disc(q.x, q.y + c, 14, 'rgba(60,40,20,.5)'); }
+        if (S.oxen && !SL) { const k = Math.min(1, S.oxen.t / 3.6), x = Math.round(k * (W - 1)), q = cellScr(A, x, M.top(x) + 1), sink = M.oxen && M.oxen.sink.includes(x); A.text('🐂', q.x, q.y + (sink ? 8 : -6), { px: 30, stroke: false }); if (sink) A.disc(q.x, q.y + c, 14, 'rgba(60,40,20,.5)'); }
         if (S.idle > 6 && !S.oxen) { const t = M.lv === 3 ? (M.flag == null ? { x: 140, y: A.H / 2 } : cloudAt(A)) : !M.wagon ? pointAt(A, 0) : null; if (t) { A.disc(t.x, t.y, 30 + 4 * Math.sin(A.t * 6), null, '#FFD24A', 4); A.hand(t.x + 16, t.y + 8); } }
       },
       at(A) { return { x: F.o.x + F.a.x * 10, y: A.ground(F.o.x + F.a.x * 10, F.o.z + F.a.z * 10) + 3, z: F.o.z + F.a.z * 10 }; },
       dbg() { return M ? { lv: M.lv, layer: M.layer, line: M.line, done: M.done, pts: M.pts, max: M.max, rain: M.lastRain, flag: M.flag, cfg, wagon: M.wagon && M.wagon.load } : {}; },
     };
-    function finishVisit(A) { if (S.oxen) return; M.finish(); S.oxen = { t: 0 }; A.hint = M.oxen && M.oxen.sink.length ? 'השוורים חוצים... ושוקעים בכיס רך' : 'השוורים חוצים את המשטח'; A.snd('thud'); }
+    function finishVisit(A) { if (S.oxen) return; try { SL && SL.event('end'); } catch (er) { /* */ } M.finish(); S.oxen = { t: 0 }; A.hint = M.oxen && M.oxen.sink.length ? 'השוורים חוצים... ושוקעים בכיס רך' : 'השוורים חוצים את המשטח'; A.snd('thud'); }
     /** the panel: 528 × 240 dp at (56, 72) on a 640 × 360 screen, scaled */
-    function P(A) { const sc = Math.min(A.W / 640, A.H / 360), cell = 12 * sc, w = W * cell, h = H * cell; return { sc, cell, w, h, ox: (A.W - w) / 2, oy: Math.max(106 * sc, (A.H - h) / 2 + 40 * sc) }; }   /* a clod = 12 dp (spec), the panel under the HUD's two rows; the pour points sit in its sky */
+    function P(A) { if (SL) { const sc = Math.min(A.W / 640, A.H / 360), r = SL.rect(); return { sc, cell: r.cell, w: r.w, h: r.h, ox: r.ox, oy: r.oy }; }   /* ── prusa1 ── (the slab's front face, projected) */ const sc = Math.min(A.W / 640, A.H / 360), cell = 12 * sc, w = W * cell, h = H * cell; return { sc, cell, w, h, ox: (A.W - w) / 2, oy: Math.max(106 * sc, (A.H - h) / 2 + 40 * sc) }; }   /* a clod = 12 dp (spec), the panel under the HUD's two rows; the pour points sit in its sky */
     const cellScr = (A, x, y) => { const p = P(A); return { x: p.ox + x * p.cell, y: p.oy + (H - 1 - y) * p.cell }; };
     const colAt = (A, sx) => { const p = P(A); return Math.max(0, Math.min(W - 1, Math.floor((sx - p.ox) / p.cell))); };
     const pointAt = (A, i) => { const p = P(A); return { x: p.ox + (ML.pour[i] + 0.5) * p.cell, y: p.oy + 18 * p.sc }; };   /* inside the panel's sky, clear of the HUD's goal pill */

@@ -25,7 +25,7 @@ export function hamonOn() { try { return new URLSearchParams(location.search).ge
 const PIL = ['#8C5A3C', '#3F5F8C', '#7A3E3E', '#C9A66B', '#556B3A', '#E0D7C5', '#6B4E7A', '#B55A3A', '#D8C9A8', '#9E7B4F'];
 const SELLERS = ['socher', 'ole-regel-zaken', 'menahel-avoda'];
 const PORTERS = ['banai-chason', 'ole-regel-kehe', 'uman-bniya'];
-const CREW_IDS = ['banai-chason', 'uman-bniya', 'naar-avoda', 'menahel-avoda', 'uman-bniya', 'banai-chason', 'naar-avoda'];   // ── prusa1 ── (work clothes only: the robed pilgrims' faces read as passers-by in the quarry) ── /prusa1 ──   // ── m168n ── (stage 1's crews: the builders' faces)
+const CREW_IDS = ['banai-chason', 'uman-bniya', 'naar-avoda', 'banai-chason', 'uman-bniya', 'banai-chason', 'naar-avoda']   /* (menahel-avoda's striped robe read as a pilgrim) */;   // ── prusa1 ── (work clothes only: the robed pilgrims' faces read as passers-by in the quarry) ── /prusa1 ──   // ── m168n ── (stage 1's crews: the builders' faces)
 
 export function createHamon({ scene, camera: cam0, life, crews, createActors }) {
   let camera = cam0;
@@ -133,7 +133,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4));
       if (act === 'pull') (G.pull = G.pull || []).push([x, z, yaw]);   // ── prusa1 ── (the rope: see ropeOf) ── /prusa1 ──
       const a = person('worker', x, z, { yaw, id: CREW_IDS[(g * 3 + i) % CREW_IDS.length], item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
-      a.dmutAct = act === 'dig' ? 'push' : act; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
+      a.dmutAct = act === 'dig' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });
     if (G.pull) {   // ── prusa1 ── the load they pull: a block on its sled IN FRONT of the team (they face it and lean back), 7 amot ahead of its middle

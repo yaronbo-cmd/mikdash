@@ -232,6 +232,11 @@ function makeBook() {
         // (the opening's camera looks north over the two stakes at the rock: men on both sides of it, in the picture)
         [33, -412, [[33, -410, 1.4, 'hammer'], [30, -415, 1.0, 'hammer'], [36, -418, 0.3, 'dig']], [[28, -404], [20, -396]]],
         [57, -412, [[57, -410, -1.4, 'hammer'], [60, -415, -1.0, 'hammer'], [54, -418, -0.3, 'dig']], [[62, -404], [70, -396]]],
+        // ── prusa1 ── the north road below road:n (the hauling's own way, heading (−0.51, 0.86)): a gang levelling the road's edge, masons
+        //  dressing a pile of blocks by it, a carrier walking the road's side: the stone goes down a road at work, not across a bare hill
+        [-121, -280, [[-123, -283, -2.6, 'dig'], [-119, -279, -2.6, 'dig'], [-117, -274, -2.4, 'dig']], [[-114, -292], [-128, -266], [-142, -242]]],
+        [-147, -275, [[-150, -272, 1.0, 'hammer'], [-145, -279, 0.6, 'hammer'], [-152, -279, 1.6, 'hammer']], [[-150, -262], [-158, -248]]],
+        [-133, -236, [[-131, -232, -2.2, 'dig'], [-127, -238, -2.0, 'hammer']], [[-126, -226], [-136, -210]]],
       ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down

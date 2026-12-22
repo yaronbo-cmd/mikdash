@@ -5,6 +5,8 @@
  * chosen from his role by a seed fixed when he is first seen.
  *   const C = createCrowdDmut({ scene }) → C.take(a) (bool: draw the Meshy one) · C.frame(list, cam, dt) · C.state()
  * ── /m168 ── */
+import * as THREE from 'three';   // ── prusa1 ──
+import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool in a worker's hand: a.dmutTool)
 import { createDmut, idFor, GOVA, reachArms } from './index.js';
 import { giborA } from './gibor.js';   // ── m168h ──
 
@@ -67,6 +69,15 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
         const p = { x: a.x, y: a.y, z: a.z, yaw: a.yaw, vis: true, act: act === 'walk' || act === 'idle' ? null : act };
         F.follow(() => p);
         if (F.loaded) nShown++;
+        // ── prusa1 ── (ירון 22.12: a mason swinging an empty hand reads as a man raising his arms) the tool his cast names, in his right hand
+        if (F.loaded && (F.toolId || null) !== (a.dmutTool || null)) {
+          try {
+            if (F.tool) { F.tool.parent && F.tool.parent.remove(F.tool); F.tool = null; }
+            F.toolId = a.dmutTool || null;
+            const b = a.dmutTool && kelimOn() && F.bone('handR');
+            if (b) { const k = kliMesh(a.dmutTool, { h: 1.1 }), sc = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(sc); k.scale.setScalar(1 / Math.max(1e-3, sc.y)); k.rotation.set(Math.PI / 2, 0, 0); k.position.set(0, 0.08 / Math.max(1e-3, sc.y), 0); b.add(k); F.tool = k; }
+          } catch (e) { /* (the swing alone) */ }
+        }
         F.update(dt);
         // ── m168m ── a person whose hands are the scene (a line, a bucket, the tiller): the Meshy arms reach where his old hands are
         if (a.dmutReach && F.loaded) { try { const r = a.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }

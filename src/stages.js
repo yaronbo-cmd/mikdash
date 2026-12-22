@@ -1846,7 +1846,7 @@ export function createStages(ctx) {
   const ashI = new THREE.InstancedMesh(ashGeo, props.material, 900), roughI = new THREE.InstancedMesh(roughGeo, field.material, 300);
   for (const m of [ashI, roughI]) { m.count = 0; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.visible = false; scene.add(m); }
   const dirtTex = TX.texGround(97, 256).map;
-  const dirtMat = new THREE.MeshStandardMaterial({ color: '#B89C74', map: dirtTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const dirtMat = new THREE.MeshStandardMaterial({ color: '#B89C74', map: dirtTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -0.5, polygonOffsetUnits: -1 });   // ── prusa1 ── (−2/−4 drew the dirt patch over the tools and men standing on it: the quarry's "ghosts") ── /prusa1 ──
   dirtMat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aSize; varying vec2 vLoc; varying vec2 vSz;')
       .replace('#include <uv_vertex>', '#include <uv_vertex>\nvLoc = uv; vSz = aSize;')

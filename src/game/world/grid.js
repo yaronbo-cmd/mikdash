@@ -225,6 +225,13 @@ function makeBook() {
         [-233, -97, [[-229, -101, 2.0, 'pull'], [-226, -104, 2.0, 'pull'], [-223, -107, 2.0, 'pull']], [[-240, -90], [-250, -70]]],
         [0, 362, [[-6, 358, 0.2, 'dig'], [6, 360, -0.3, 'dig'], [0, 368, 3.1, 'dig']], [[12, 352], [20, 340]]],
         [265, 97, [[260, 92, -1.4, 'hammer'], [262, 102, -1.6, 'hammer'], [270, 104, -2.2, 'pull']], [[252, 92], [240, 84]]],
+        // the quarry yard behind the opening's two stakes (h139/pack.js ropeStretch, rockSpot('n:quarry') = (45, −408)): the child's
+        //  first picture is a quarry at work, not a rock alone: cutters at the face beyond the rock, a rope team, a carrier to the yard
+        [45, -424, [[36, -424, 0.1, 'hammer'], [44, -427, 0.0, 'hammer'], [53, -425, -0.2, 'hammer'], [30, -418, 0.9, 'dig']], [[28, -414], [18, -404], [10, -396]]],
+        [64, -414, [[66, -418, -1.9, 'pull'], [69, -415, -1.9, 'pull'], [72, -412, -1.9, 'pull']], [[60, -404], [56, -394]]],
+        // (the opening's camera looks north over the two stakes at the rock: men on both sides of it, in the picture)
+        [33, -412, [[33, -410, 1.4, 'hammer'], [30, -415, 1.0, 'hammer'], [36, -418, 0.3, 'dig']], [[28, -404], [20, -396]]],
+        [57, -412, [[57, -410, -1.4, 'hammer'], [60, -415, -1.0, 'hammer'], [54, -418, -0.3, 'dig']], [[62, -404], [70, -396]]],
       ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down

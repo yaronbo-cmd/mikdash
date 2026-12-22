@@ -174,7 +174,7 @@ let jT = 0;
 function hideOld(X) { try { const g = SW.old || (SW.old = X.scene.getObjectByName('stage-wall')); if (g && !SW.rest && g.visible) g.visible = false; } catch (e) { /* */ } }
 export function frameWorld(dt, X) {
   if (!SW.X) return; jT -= dt; if (jT <= 0) { jT = 0.5; sync(X, X.M); hideOld(X); }
-  SW.pulse += dt; if (SW.mats) SW.mats.ghost.opacity = 0.15 + 0.05 * Math.sin(SW.pulse * 2.2);
+  SW.pulse += dt; if (SW.mats) SW.mats.ghost.opacity = (/[?&]slice1=0/.test(location.search) ? 0.15 + 0.05 * Math.sin(SW.pulse * 2.2) : 0.035 + 0.015 * Math.sin(SW.pulse * 2.2));   // ── prusa2 ── (the plan's gold washed the whole picture yellow, as in stage 1) ── /prusa2 ──
   for (let i = SW.wave.length - 1; i >= 0; i--) { const w = SW.wave[i]; w.t += dt; w.m.material.emissiveIntensity = Math.max(0, 1.2 - w.t); w.m.position.y = w.y0 + w.t * 2; if (w.t > 1.4) { w.m.parent && w.m.parent.remove(w.m); SW.wave.splice(i, 1); } }
 }
 /** a short gold wave along a piece (a stone seated, a stretch turned to stone, the finale's ring) */

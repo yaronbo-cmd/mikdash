@@ -8,6 +8,8 @@
  *  · every end of the swing flashes the shadow's rim gold for 300 ms; a beat in the window sparks on the handle (gold / white).
  *  · a stone seated: a small shake, dust, the heavy sound, a short gold wave along its joint, and its third of the stretch turns to stone
  *    (world2.js); the rope rises by itself with its empty loops, the gold mark moves a third up, the camera with it. */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
+import { makeCrew } from './slice2.js';   // ── prusa2 ── יואב and the crew beside the child (?slice1=0: as 146) ── /prusa2 ──
 import { makeMenof, MENOF } from './m-menof.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { makeCrane, VS } from './crane3d.js';
@@ -151,7 +153,7 @@ export const MENOF_ACT = {
   stand(m) { const F = mainFrame(m.place); if (!F) return null; const p = F.at(-10, -12); return { x: p.x, z: p.z, face: [F.c.x, F.c.z] }; },
   prepare() {},
   make(m, X) {
-    let K = null, F = null; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
+    let K = null, F = null, C = null, seated = 0; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
     const st = X.M.st, firstB = lv === 2 && !(st.atB && st.atB.menof) && !st.arrowSeen;
     const def = {
       build(A) {
@@ -165,6 +167,13 @@ export const MENOF_ACT = {
           onSeat: (i) => { setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
           onDone: () => { A.finish({ ...K.M.result(), perfect: K.M.result().stars >= 3 }, { stones: K.M.stones }); } });
         A.model = K.M; K.crane.kohen(X);
+        // ── prusa2 ── the crew: יואב on the course beside the seat, two men on the winch bars by the treadwheel, two masons dressing
+        //  the stretch already laid (from the ground before the wall). ── /prusa2 ──
+        if (slice1On()) try {
+          C = makeCrew(A, X); C.man('yoav', 'banai-chason'); C.man('w1', 'uman-bniya', 'pull'); C.man('w2', 'naar-avoda', 'pull');
+          C.man('m1', 'uman-bniya', 'hammer', '24-makevet-v4'); C.man('m2', 'banai-chason', 'hammer', '23-patish-v4');
+          C.say('start', lv === 1 ? 'אני פה ליד המושב. תוריד לאט, אני אגיד לך כמה נשאר' : 'קודם לערימה. כשהאבן בקצה התנודה, זה הרגע להזיז', 4000);
+        } catch (e) { C = null; }
       },
       cam() { return camFor(lv, F, keyStones(place)[0]); },
       ready(A) {
@@ -176,12 +185,32 @@ export const MENOF_ACT = {
       claim(f) { return K ? K.claim(f) : null; },
       move(f) { if (K) K.move(f); },
       up(f) { if (K) K.up(f); },
-      frame(dt, A) { if (!K) return; K.frame(dt); A.drain(K.M, () => A.at()); },
+      frame(dt, A) { if (!K) return; K.frame(dt); A.drain(K.M, () => A.at()); if (C) crewFrame(dt, A); },
       draw(g, A) { if (K) K.draw(); A.text(`אבן ${Math.min(K ? K.M.i + 1 : 1, K ? K.M.n : 3)} מתוך ${K ? K.M.n : 3} · ${placeName(place)}`, A.W / 2, 150, { px: 15 }); },
       at(A) { const s = keyStones(place)[K ? Math.min(K.M.i, K.M.n - 1) : 0]; return F ? F.at(s.along, 0, s.y + 2) : null; },
       dbg() { return K ? { i: K.M.i, phase: K.M.phase, h: +K.M.h.toFixed(2), x: +K.M.x.toFixed(1), hook: +K.M.hook.toFixed(1), swing: +K.M.swing().toFixed(1), pts: K.M.pts, stones: K.M.stones } : {}; },
-      dispose() { setLive(null); },
+      dispose() { setLive(null); try { C && C.dispose(); } catch (e) { /* */ } },
     };
+    // ── prusa2 ── where the crew stands and what it does, every frame
+    function crewFrame(dt, A) {
+      const KS = keyStones(place), s = KS[Math.min(K.M.i < 0 ? 0 : K.M.i, KS.length - 1)], M = K.M;
+      const g = (along, out) => { const p = F.at(along, out, 0); return { x: p.x, y: A.ground(p.x, p.z), z: p.z }; };
+      const seatSide = F.at(s.along + s.L / 2 + 2.2, -1.2, s.y), seat = F.at(s.along, 0, s.y);
+      C.put('yoav', { x: seatSide.x, y: s.y, z: seatSide.z }, seat);
+      // everyone on the course top (the wall the stone is set on), where the camera of the act looks: two men on the lowering rope past
+      //  the seat's far end, two masons dressing the course beyond יואב
+      const top = (along, out) => { const p = F.at(along, out, s.y); return { x: p.x, y: s.y, z: p.z }; };
+      C.put('w1', top(s.along - s.L / 2 - 2.6, 0.2), seat); C.put('w2', top(s.along - s.L / 2 - 4.6, -0.3), seat);
+      const moving = M.phase === 'carry' || M.phase === 'fetch' || (K.lastH != null && Math.abs(M.h - K.lastH) > 1e-3); K.lastH = M.h;
+      C.act('w1', moving ? 'pull' : 'idle'); C.act('w2', moving ? 'pull' : 'idle');
+      { const h1 = top(s.along - s.L / 2 - 2.0, 0.2), h2 = top(s.along - s.L / 2 - 5.4, -0.3), bp = K.crane.block.position; h1.y += 1.5; h2.y += 1.2; C.rope('pull', h2, h1); C.rope('up', h1, { x: bp.x, y: bp.y + 0.4, z: bp.z }); }
+      C.put('m1', top(s.along + s.L / 2 + 6, 0.4), F.at(s.along + s.L / 2 + 6, 3, s.y - 2)); C.put('m2', top(s.along + s.L / 2 + 9, -0.4), F.at(s.along + s.L / 2 + 9, -3, s.y - 2));
+      if (M.i > seated) { seated = M.i; C.cheer(['yoav', 'w1', 'w2']); C.say(seated >= M.n ? 'all' : '', seated >= M.n ? 'שלוש אבנים, והקטע עומד. כל הכבוד' : 'ישבה! שמעת את הצליל? זה מושב טוב', 2800); }
+      if (M.swing && M.swing() > 25) C.say('swing', 'היא מתנדנדת. חכה לקצה התנודה, ואז תזיז');
+      if (M.phase === 'carry' && M.h < 1.2) C.say('low', 'לאט עכשיו. עוד טיפה');
+      C.frame(dt);
+    }
+    // ── /prusa2 ──
     return act3d(m, X, def);
   },
 };

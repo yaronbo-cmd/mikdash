@@ -305,6 +305,14 @@ function makeBook() {
         [-160, 88, [[-164, 88, 3.14, 'dig'], [-156, 88, 3.14, 'dig']], null],
         [16, 18, [[16, 22, -1.57, 'pull'], [20, 22, -1.57, 'pull']], null],
         [160, 14, [[160, 10, -1.57, 'hammer'], [160, 18, -1.57, 'hammer']], null],
+        // inside the court, beside each gate the acts look at from the court's side: the wing's carriers and the hinge smiths at
+        //  the gate's foot, in the act's picture (it looks out from the court)
+        [-56, -58, [[-60, -58, 0.4, 'hammer'], [-52, -58, -0.4, 'hammer']], null],
+        [-20, -58, [[-24, -58, 0.4, 'hammer'], [-16, -58, -0.4, 'hammer']], null],
+        [-38, -48, [[-42, -48, 1.57, 'pull'], [-46, -48, 1.57, 'pull']], null],
+        [-110, -58, [[-114, -58, 0, 'hammer'], [-106, -58, 0, 'hammer']], null],
+        [-56, 58, [[-60, 58, 3.14, 'hammer'], [-52, 58, 3.14, 'hammer']], null],
+        [-20, 58, [[-24, 58, 3.14, 'dig'], [-16, 58, 3.14, 'dig']], null],
       ],
       // ── tnufa ── stage 5's crews in the women's court (x 6…141, z ±67): carpenters raising the gallery's beams along the north and
       //  south walls, a rope team hoisting a beam, wood carriers between the wood chamber's corner and the gate, lamp-stand masons

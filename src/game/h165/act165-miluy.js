@@ -71,7 +71,7 @@ export const MILUY165_ACT = {
         }
       },
       up(f, A) {
-        if (f.role === 'point') { if (M.call(f.data.i, S.kind)) { try { SL && SL.event('wagon'); } catch (er) { /* */ } A.snd('rope'); A.hint = 'ימין: משכו למטה את חבל ההטיה, והעגלה נוטה ושופכת. למעלה עוצרים'; } return; }
+        if (f.role === 'point') { if (M.wagonsLeft <= 0 && !(M.wagon && M.wagon.load > 0)) { try { SL && SL.event('noWagon'); } catch (er) { /* */ } A.hint = 'העגלות של השכבה הזאת נגמרו. יישרו את מה שיש, וגלגלו'; } if (M.call(f.data.i, S.kind)) { try { SL && SL.event('wagon'); } catch (er) { /* */ } A.snd('rope'); A.hint = 'ימין: משכו למטה את חבל ההטיה, והעגלה נוטה ושופכת. למעלה עוצרים'; } return; }
         if (f.role === 'kind') { S.kind = f.data.k; A.snd('tap'); return; }
         if (f.role === 'rollBtn') { S.rollMode = !S.rollMode; A.hint = S.rollMode ? 'גררו את המכבש (ימין) לרוחב כל השכבה, במעבר אחד' : ''; return; }
         if (f.role === 'roll') { const r = M.roll(S.roll.a, S.roll.b); S.roll = null; if (r) { A.snd(r.bump ? 'thud' : 'good'); A.buzz(r.bump ? 30 : 12); A.hint = r.bump ? 'גבשושית: המכבש קפץ. מיישרים במגרפה' : r.closed ? 'השכבה הודקה והתכהתה. החוט עלה' : r.full ? 'השכבה עוד לא מלאה עד החוט' : 'מעבר חלקי: המכבש צריך לעבור את כל הרוחב'; if (r.closed) S.rollMode = false; } return; }

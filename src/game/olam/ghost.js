@@ -32,3 +32,10 @@ export function withGhost(ACT, build) {
     },
   };
 }
+/** a gold fence round a rectangle: four thin walls (a ring the eye reads from far, where a line is one pixel) */
+export function ghostFence(THREE, mat, x0, z0, x1, z1, y0, y1, th = 0.5) {
+  const g = new THREE.Group();
+  g.add(ghostBox(THREE, mat, x0, z0 - th / 2, x1, z0 + th / 2, y0, y1), ghostBox(THREE, mat, x0, z1 - th / 2, x1, z1 + th / 2, y0, y1));
+  g.add(ghostBox(THREE, mat, x0 - th / 2, z0, x0 + th / 2, z1, y0, y1), ghostBox(THREE, mat, x1 - th / 2, z0, x1 + th / 2, z1, y0, y1));
+  return g;
+}

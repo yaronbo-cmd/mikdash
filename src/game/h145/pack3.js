@@ -6,6 +6,8 @@
  * Free mode (rule 54): the model's open() offers every open work as a stake; he walks to one. The opening (§1.1, once, 15 s) is the
  * pack's before(null) film: the gold drawing of the ring lights round the courts, the camera comes down to the first beam's place.
  * The world (world3.js) is drawn from the save every 0.5 s and after every act. The work links: every plan id (#gvul1 … #hishtachavaya). */
+import { BOOK } from '../world/grid.js';
+import { withGhost, ghostFence, goldMat } from '../olam/ghost.js';   // ── havana ── ── /havana ──
 import { PLAN3, create3 } from './plan3.js';
 import { GVUL_ACT } from './act-gvul.js';
 import { OT_ACT } from './act-ot.js';
@@ -15,8 +17,11 @@ import { initWorld3, syncWorld3, frameWorld3, holesSync, keepRing3, W3 } from '.
 import { B3 } from './ring.js';
 
 let syncT = 0;
+// ── havana ── (ירון 23.12: understand from the world what is built: the whole soreg round the Mount as a low gold outline, 10 tefachim
+// high (Middot 2:3), while the boundary work runs: each beam he aims is a piece of THIS ring) ── /havana ──
+const soregGhost = (X) => { const T = X.THREE, [x0, z0, x1, z1] = BOOK.s03.ring; let y = 0; try { y = +X.ground((x0 + x1) / 2, z1) || 0; } catch (e) { y = 0; } return ghostFence(T, goldMat(T, 0.35), x0, z0, x1, z1, y, y + 10 / 6, 0.6); };
 const ACTS3 = {
-  gvul: GVUL_ACT, ot: OT_ACT, maalot: MAALOT_ACT, hish: HISH_ACT,
+  gvul: withGhost(GVUL_ACT, soregGhost), ot: OT_ACT, maalot: MAALOT_ACT, hish: HISH_ACT,
   __init(X) { initWorld3(X); try { if (X.M) syncWorld3(X, X.M.st); } catch (e) { /* */ } },
   __frame(dt, X) {
     frameWorld3(dt, X);

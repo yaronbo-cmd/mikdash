@@ -7,6 +7,7 @@
  *    hammers in their hands; a pile of rough blocks by the wall;
  *  · יואב's few words at the moments that matter. ?slice1=0: build 165's act as it was. ── /prusa1 ── */
 import * as THREE from 'three';
+import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 
@@ -67,7 +68,9 @@ export function makeSlice1Ch(A, X) {
     place(w1, a1.x, W.ground, a1.z, wp.x, wp.z); place(w2, a2.x, W.ground, a2.z, wp.x, wp.z); playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle');
     // יואב on the course's top beside the hook (a unit and a half off, not under the stone); the masons on the laid stones' end
     const yu = Math.max(W.rowStart + 0.5, Math.min(W.rowStart + W.rowLen - 0.5, W.hookU + (W.hookU > W.rowStart + W.rowLen / 2 ? -2.2 : 2.2)));
-    const yp = P(yu, -U / 2, W.top); place(yoav, yp.x, W.top, yp.z, hp.x + F.n.x * 6, hp.z + F.n.z * 6);
+    // ── bitul 0–2 ── (the physics eye 23.12: he stood on the course's top inside the gold volume where the stone lands) on the ground in
+    //  front, two units off the hook, looking up at it; ?tnufa=0 = on the top as before ── /bitul ──
+    const yp = CUT012 ? P(yu, 5.2, W.ground) : P(yu, -U / 2, W.top); place(yoav, yp.x, CUT012 ? W.ground : W.top, yp.z, CUT012 ? hp.x : hp.x + F.n.x * 6, CUT012 ? hp.z : hp.z + F.n.z * 6);
     if (yoav && !S.cheerT) playIf(yoav, 'idle');
     const m1p = P(W.rowStart + 1.5, 2.4, W.ground), m2p = P(W.rowStart + 3.5, 2.4, W.ground);   // (dressing the laid stones' face, from the ground before it)
     place(m1, m1p.x, W.ground, m1p.z, m1p.x - F.n.x, m1p.z - F.n.z); place(m2, m2p.x, W.ground, m2p.z, m2p.x - F.n.x, m2p.z - F.n.z);

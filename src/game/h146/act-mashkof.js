@@ -19,6 +19,7 @@
  *    load); a 10 s guided demo with no words (the hand taps the three, points at the one that trembles most, eases it a step); the third
  *    stone, after the release, is the load test. No finish: the ascent's bosses stay for stage 4. */
 import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
+import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { makeCrew } from './slice2.js';   // ── prusa2 ── a worker at the chosen prop, יואב on the platform, two men on the winch (?slice1=0: as 146) ── /prusa2 ──
 import { makeMashkof, MASH } from './m-mashkof.js';
 import { makeZizim } from './m-zizim.js';
@@ -292,8 +293,11 @@ export const MASHKOF_ACT = {
       const py = platY(), on = (al, o, y = py) => { const p = F.at(al, o, y); return { x: p.x, y, z: p.z }; };
       const i = sel >= 0 ? sel : Math.max(0, props.findIndex((P) => !P.gone)), P = props[i];
       const pa = P ? sAl(P.s) : 0, side = pa > 0 ? -1 : 1;
-      W.put('w', on(pa + side * 1.3, -TH / 2 + 0.45), on(pa, 0));   // (on the deck's front edge: his head passes in front of the lintel, not into it)
-      W.put('yoav', on(side * -3.4, -TH / 2 + 0.5), on(pa, 0));
+      // ── bitul 0–2 ── (the physics eye 23.12: two men on the deck right under the lowering lintel) out of its footprint, in front of
+      //  it, reaching in to the prop; ?tnufa=0 = as before ── /bitul ──
+      const OUT = CUT012 ? -TH / 2 - 1.1 : null;
+      W.put('w', on(pa + side * 1.3, OUT != null ? OUT : -TH / 2 + 0.45), on(pa, 0));   // (on the deck's front edge: his head passes in front of the lintel, not into it)
+      W.put('yoav', on(side * -3.4, OUT != null ? OUT - 0.4 : -TH / 2 + 0.5), on(pa, 0));
       W.put('r1', on(-10.5, -7, G.y0), on(-4, 0, G.y0)); W.put('r2', on(-12.5, -6.4, G.y0), on(-4, 0, G.y0));
       const hauling = phase === 'lower' || phase === 'recover' || phase === 'test' || !!K;
       W.act('r1', hauling ? 'pull' : 'idle'); W.act('r2', hauling ? 'pull' : 'idle');

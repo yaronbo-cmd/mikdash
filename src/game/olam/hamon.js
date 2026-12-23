@@ -161,7 +161,8 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     });
     if (G.pull) {   // ── prusa1 ── the load they pull: a block on its sled IN FRONT of the team (they face it and lean back), 7 amot ahead of its middle
       const n = G.pull.length, cx = G.pull.reduce((t, q) => t + q[0], 0) / n, cz = G.pull.reduce((t, q) => t + q[1], 0) / n, yw = G.pull[0][2];
-      G.load = [cx - Math.sin(yw) * 7, cz - Math.cos(yw) * 7, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes) G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6));
+      G.load = [cx - Math.sin(yw) * 7, cz - Math.cos(yw) * 7, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes)
+      G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6));   // ── bitul 0–2 ── (the physics eye 23.12: the team's ropes ran to a point in the air — the block they pull had fallen into the comment above) ── /bitul ──
     }
     if (carry) { const a = person('worker', carry[0][0], carry[0][1], { id: CREW_IDS[(g + 5) % CREW_IDS.length], item: null }); a.dmutAct = 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; G.men.push(a); G.lapA = a; G.lapPts = carry; }
     return G;

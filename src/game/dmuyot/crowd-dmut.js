@@ -58,7 +58,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
       // the picture takes no slot, and an act's own people — a.gang — come first) ── /tnufa ──
       if (cam && TNU_D) { try { cam.updateMatrixWorld(); PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); FR.setFromProjectionMatrix(PM); } catch (e) { /* */ } }
       for (const a of list) {
-        if (!a.alive || a.vis < 0.5 || a.gateOff) continue;
+        if (!a.alive || a.vis < 0.5 || a.gateOff || a.keepOff) continue;   // ── bitul 0–2 ── (keepOff: actors.js, a passer-by in a running act's ground) ── /bitul ──
         if (!cam) { near.push([near.length, a]); continue; }   // ── m168o ── (a cast with no camera, the exile's small scene: its people in order)
         const dx = a.x - cam.position.x, dy = a.y - cam.position.y, dz = a.z - cam.position.z; let d2 = dx * dx + dy * dy + dz * dz;
         if (TNU_D) { SP.center.set(a.x, a.y + 2, a.z); SP.radius = 3.5; if (!FR.intersectsSphere(SP)) d2 += 1e6; if (a.gang) d2 *= 0.25; }

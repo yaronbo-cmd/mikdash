@@ -201,7 +201,8 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }   // ── tnufa 6–8 ── (not 6–8: their acts' own people — the Gazit's court — are crews.js's actors, X.actors(); off, none was drawn) ── /tnufa ──
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
-      const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
+      const K = act && globalThis.__H109_KEEP, inK = (x, z) => !!K && x > K[0] && x < K[2] && z > K[1] && z < K[3];   // ── bitul 0–2 ── (a crew with a man in the act's ground goes for the act: nobody under the stone) ── /bitul ──
+      const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12) && !(K && G.men.some((a) => inK(a.x, a.z)));   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
       if (on === G.on) continue;
       G.on = on;
       for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;
@@ -212,12 +213,26 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     }
   };
 
+  // ── bitul 0–2 ── (the physics eye, 23.12: a pilgrim walked through the giant stone's landing while the child lowered it) the city's
+  //  walkers keep 70 amot clear of a running act's ground; they come back when it ends. The crews have their own rule (s1Sync). ── /bitul ──
+  let keepT = 0; const kept = new Set();
+  const keepPass = () => {
+    const now = performance.now(); if (now < keepT) return; keepT = now + 500;
+    let K = null; try { const H9 = globalThis.__T && __T.game && __T.game.h109; if (H9 && H9.acting && H9.acting()) K = globalThis.__H109_KEEP || null; } catch (e) { /* */ }
+    const m = 70;
+    for (const a of people) {
+      if (a.s1) continue;
+      const inK = !!K && a.x > K[0] - m && a.x < K[2] + m && a.z > K[1] - m && a.z < K[3] + m;
+      if (inK && !kept.has(a)) { kept.add(a); a.visT = 0; }
+      else if (!inK && kept.has(a)) { kept.delete(a); if (!night) a.visT = 1; }
+    }
+  };
   let night = false;
   const near2 = (H.near || 260) ** 2;
   function update(dt) {
     const n = !!(life && life.night);
     if (n !== night) { night = n; for (const a of people) if (night) a.visT = 0; else if (!a.hamonLap && !a.s1) a.visT = 1; }
-    train(dt); s1Sync(); if (PROPS) PROPS.update(dt);
+    train(dt); s1Sync(); keepPass(); if (PROPS) PROPS.update(dt);
     if (night) { actors.update(dt); return; }
     // only the people near enough to matter are moved (the far city is quiet to the CPU): within `near` of the camera
     const c = camera.position;

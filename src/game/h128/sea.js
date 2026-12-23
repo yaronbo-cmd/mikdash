@@ -31,6 +31,7 @@ import { filmFigs } from './figgate.js';
 import { fingers, MOUSE } from '../h113/acts.js';
 import { SH6, leafSlab, clamp, lerp, ease, TAU } from './world.js';
 import { BOOK } from '../world/grid.js';
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── tnufa 6–8 ── ── /tnufa ──
 
 const S6 = BOOK.s06, SB = S6.sea, DK = SB.deck, QY = SB.quay, CM = SB.cam, CM6 = S6.cam;
 const GRIP = 46;                 // (a tail's, a ring's, the hook's touch radius on the screen, px: at least 44, the nearest wins)
@@ -892,6 +893,7 @@ function makeSea(m, X) {
         marks();
         if (id === 'sea3') { akkoBuild(); A.phase = 'arrive'; A.arT = 0; X.line(LINES.akko, 6200); }
         else if (id === 'sea1') { A.phase = 'open'; A.t = 0; X.line(LINES.open + ' · הקישו לדלג', 0); }
+        else if (TNU_CUT && id === 'sea2') ropesDone();   // ── tnufa 6–8 ── (the sea is one short story: from the throw, Yoma 38a) ── /tnufa ──
         else playStart();
         frame(0); if (fresh) fade(false, 600);
       }, fresh ? 1000 : 0);

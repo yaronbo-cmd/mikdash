@@ -18,6 +18,8 @@ import { BOOK } from '../world/grid.js';
 import { filmFigs } from '../h128/figgate.js';
 import { tapOr, card, esc, cite } from './ui7.js';
 
+import { crewsTake, CUT } from '../olam/tnu-skip.js';   // ── tnufa 6–8 ── ── /tnufa ──
+import { solvedArc, solvedRows } from './gazit.js';
 export const GOLAH_IN_PLAY = true;   // (build 129, part 3: golah.js)
 const S7 = BOOK.s07, CAM = S7.cam;
 // (the rooms' walls: four boxes each, as the Azarah's ring)
@@ -61,7 +63,11 @@ export function makePack07(env = {}) {
   const P = {
     time: env,   // (the world's clock: setTime(k), restoreTime() — the night's dark and the morning after)
     id: 'lishka', key: 'h129', name: 'הלשכות', PLAN, ACTS, icon: '🏛',
-    create: (save) => createStage07(save),
+    create: (save) => { const M = createStage07(save); return crewsTake(M, CUT.h129, () => {   // ── tnufa 6–8 ── (the crews' bench is the arc, their rows and stands the solved ones) ── /tnufa ──
+      const g = M.st.gazit || (M.st.gazit = {}), R = solvedRows();
+      if (!g.stones) g.stones = solvedArc().map((q) => ({ i: q.i, x: q.x, z: q.z, a: q.a, L: q.L, D: q.D, crack: 0 }));
+      if (!g.mats) g.mats = R.mats; if (!g.stands) g.stands = R.stands;
+    }); },
     count: (M) => { const k = skipped(M); return [M.nDone() - k, PLAN.length - k]; },
     freeFilms: true,
     look: LOOK7,

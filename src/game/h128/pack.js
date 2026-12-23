@@ -16,7 +16,8 @@ import { createVoices } from './sound128.js';
 import { makeLook, ringBoxes, LOOK_RING_K } from '../world/look.js';
 import { stageById } from '../content.js';
 import { BOOK } from '../world/grid.js';
-import { filmFigs } from './figgate.js';   // ── h128 ── (the figures gate's rule in the end film: only the Levites) ── /h128 ──
+import { filmFigs } from './figgate.js';
+import { crewsTake, CUT } from '../olam/tnu-skip.js';   // ── tnufa 6–8 ── ── /tnufa ──   // ── h128 ── (the figures gate's rule in the end film: only the Levites) ── /h128 ──
 
 export const SEA_IN_PLAY = true;
 const S6 = BOOK.s06, CAM = S6.cam;
@@ -96,7 +97,7 @@ function dawnRig(X) {
 export function makePack06() {
   const P = {
     id: 'nikanor', key: 'h128', name: 'שער ניקנור', PLAN, ACTS, icon: '🚪',
-    create: (save) => createStage06(save),
+    create: (save) => crewsTake(createStage06(save), CUT.h128),   // ── tnufa 6–8 ── (the cut works to the crews; ?tnufa=0 = all) ── /tnufa ──
     count: (M) => { const k = skipped(M); return [M.nDone() - k, PLAN.length - k]; },
     freeFilms: true,
     look: LOOK6,

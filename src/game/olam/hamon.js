@@ -21,7 +21,7 @@ import { createProps } from './hamon-props.js';
 import { PLAN } from '../../city.js';
 import { terrainH } from '../../world.js';
 
-export function hamonOn() { try { return new URLSearchParams(location.search).get('hamon') !== '0'; } catch (e) { return true; } }
+export function hamonOn() { try { return !/[?&#]hamon=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } }
 
 const PIL = ['#8C5A3C', '#3F5F8C', '#7A3E3E', '#C9A66B', '#556B3A', '#E0D7C5', '#6B4E7A', '#B55A3A', '#D8C9A8', '#9E7B4F'];
 const SELLERS = ['socher', 'ole-regel-zaken', 'menahel-avoda'];
@@ -198,7 +198,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     // ── tnufa ── (ירון 23.12: "האבן נוחתת על שיירת שוורים… ואז על בקתת המשחקים") while a stage-2 act runs, crews.js's random-placed crews and
     //  its ox train along the courts' north side are off: the fixed crews (s2) and the act's own crew are the work round the child
     if (PROPS) PROPS.sync(want && !night, stg);
-    { const off = TNUFA && /[2-8]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }
+    { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }   // ── tnufa 6–8 ── (not 6–8: their acts' own people — the Gazit's court — are crews.js's actors, X.actors(); off, none was drawn) ── /tnufa ──
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
       const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──

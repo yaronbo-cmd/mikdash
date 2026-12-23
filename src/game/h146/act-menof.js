@@ -9,7 +9,8 @@
  *  · a stone seated: a small shake, dust, the heavy sound, a short gold wave along its joint, and its third of the stretch turns to stone
  *    (world2.js); the rope rises by itself with its empty loops, the gold mark moves a third up, the camera with it. */
 import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
-import { makeCrew } from './slice2.js';   // ── prusa2 ── יואב and the crew beside the child (?slice1=0: as 146) ── /prusa2 ──
+import { makeCrew } from './slice2.js';
+const TNU = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── prusa2 ── יואב and the crew beside the child (?slice1=0: as 146) ── /prusa2 ──
 import { makeMenof, MENOF } from './m-menof.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { makeCrane, VS } from './crane3d.js';
@@ -25,7 +26,7 @@ export function craneKit(A, F, stones, o = {}) {
   const X = A.X, T = A.T, before = new Set(A.G.children);
   const M = makeMenof({ lv: o.lv || 1, n: stones.length, from: o.from, gap: o.gap, gapAt: o.gapAt, swing: o.swing, firstB: o.firstB, T: o.T });
   const K = { M, i: -1, stone: null, shadow: null, mark: null, crane: null, flash: 0, spark: null, ev: 0, done: false, landT: 0 };
-  const mat = A.mat('#F3E2BC', { flatShading: true, emissive: '#3A2A10', emissiveIntensity: 0.12 }), boss = A.mat('#CBBE9F', { flatShading: true });
+  const mat = A.mat('#C9B58C', { flatShading: true, emissive: '#3A2A10', emissiveIntensity: 0.12 }), face = A.mat('#F3E2BC', { flatShading: true, emissive: '#3A2A10', emissiveIntensity: 0.12 }), boss = A.mat('#CBBE9F', { flatShading: true });
   K.crane = makeCrane(A, F, { along: stones[0].along, top: o.top || 52 });
   // ── m168g ── (ירון 15.12, card: "ציוד אמיתי לצד המשחקון") the Meshy site equipment stands on the Mount outside the wall being built, at the left of the act camera's view, clear of the seat and the stone (measured on #menof1: the crane ≈ 85 amot off), beside the game's crane, whose
   // frame, trolley and treadwheel stay the mechanic: the treadwheel crane 74 working a second stretch, the lifting tripod 77 and the
@@ -38,7 +39,7 @@ export function craneKit(A, F, stones, o = {}) {
   } catch (e) { /* (no equipment) */ }
   // ── /m168g ──
   // the hanging stone (with its two bosses and the rope's loops on them)
-  function stoneMesh(s) { const g = new T.Group(); const b = A.box(s.L, s.h, s.D || TH, mat, 0, 0, 0, g); void b; if (s.bosses !== false) for (const side of [-1, 1]) A.box(1.3, 0.9, 0.7, boss, 0, s.h / 2 - 0.45, side * ((s.D || TH) / 2 + 0.35), g); A.G.add(g); g.rotation.y = F.yaw; return g; }
+  function stoneMesh(s) { const g = new T.Group(); const b = A.box(s.L, s.h, s.D || TH, mat, 0, 0, 0, g); void b; if (s.L > 2.5 && s.h > 2.5) A.box(s.L - 1.6, s.h - 1.6, (s.D || TH) + 0.5, face, 0, 0, 0, g);   /* ── tnufa ── the drafted margin: the boss face proud of a darker frame */ if (s.bosses !== false) for (const side of [-1, 1]) A.box(1.3, 0.9, 0.7, boss, 0, s.h / 2 - 0.45, side * ((s.D || TH) / 2 + 0.35), g); A.G.add(g); g.rotation.y = F.yaw; return g; }
   K.shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#1A120A', transparent: true, opacity: 0.4, depthWrite: false })); K.shadow.rotation.x = -Math.PI / 2; A.G.add(K.shadow);
   K.rim = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0, depthWrite: false })); K.rim.rotation.x = -Math.PI / 2; A.G.add(K.rim);
   K.mark = new T.Group(); A.G.add(K.mark);
@@ -172,6 +173,7 @@ export const MENOF_ACT = {
         if (slice1On()) try {
           C = makeCrew(A, X); C.man('yoav', 'banai-chason'); C.man('w1', 'uman-bniya', 'pull'); C.man('w2', 'naar-avoda', 'pull');
           C.man('m1', 'uman-bniya', 'hammer', '24-makevet-v4'); C.man('m2', 'banai-chason', 'hammer', '23-patish-v4');
+          if (TNU) { C.man('t1', 'naar-avoda', 'climb'); C.man('t2', 'uman-bniya', 'climb'); C.man('g1', 'naar-zakan-avoda', 'pull'); }   // ── tnufa ── two in the wheel, one on the guide rope
           C.say('start', lv === 1 ? 'אני פה ליד המושב. תוריד לאט, אני אגיד לך כמה נשאר' : 'קודם לערימה. כשהאבן בקצה התנודה, זה הרגע להזיז', 4000);
         } catch (e) { C = null; }
       },
@@ -202,7 +204,17 @@ export const MENOF_ACT = {
       const top = (along, out) => { const p = F.at(along, out, s.y); return { x: p.x, y: s.y, z: p.z }; };
       C.put('w1', top(s.along - s.L / 2 - 2.6, 0.2), seat); C.put('w2', top(s.along - s.L / 2 - 4.6, -0.3), seat);
       const moving = M.phase === 'carry' || M.phase === 'fetch' || (K.lastH != null && Math.abs(M.h - K.lastH) > 1e-3); K.lastH = M.h;
-      C.act('w1', moving ? 'pull' : 'idle'); C.act('w2', moving ? 'pull' : 'idle');
+      C.act('w1', TNU || moving ? 'pull' : 'idle'); C.act('w2', TNU || moving ? 'pull' : 'idle');
+      if (TNU) {   // ── tnufa ── the treaders walk the wheel's bottom while the rope runs, lean on the spokes holding it while it hangs; the
+        //  guide man on the ground before the wall holds the tag line to the stone
+        const wp = K.crane.wheelAt, R = K.crane.wheelR || 5, low = wp.y - R + 0.35, ax = new X.THREE.Vector3(0, 0, 1).applyQuaternion(K.crane.wheel.quaternion), fw = { x: -ax.z, z: ax.x };
+        const mid = { x: wp.x + ax.x * 1.2, z: wp.z + ax.z * 1.2 };   // (the treads run 0 … 2.4 along the axle)
+        C.put('t1', { x: mid.x + ax.x * 0.7, y: low, z: mid.z + ax.z * 0.7 }, { x: mid.x + fw.x * 6, y: low, z: mid.z + fw.z * 6 });
+        C.put('t2', { x: mid.x - ax.x * 0.7, y: low, z: mid.z - ax.z * 0.7 }, { x: mid.x + fw.x * 6, y: low, z: mid.z + fw.z * 6 });
+        C.act('t1', moving ? 'climb' : 'pull'); C.act('t2', moving ? 'climb' : 'pull');
+        const gp = g(s.along - 2, -9), bp = K.crane.block.position; C.put('g1', gp, { x: bp.x, y: gp.y, z: bp.z });
+        C.rope('tag', { x: gp.x, y: gp.y + 1.5, z: gp.z }, { x: bp.x, y: bp.y - 1.2, z: bp.z });
+      }
       { const h1 = top(s.along - s.L / 2 - 2.0, 0.2), h2 = top(s.along - s.L / 2 - 5.4, -0.3), bp = K.crane.block.position; h1.y += 1.5; h2.y += 1.2; C.rope('pull', h2, h1); C.rope('up', h1, { x: bp.x, y: bp.y + 0.4, z: bp.z }); }
       C.put('m1', top(s.along + s.L / 2 + 6, 0.4), F.at(s.along + s.L / 2 + 6, 3, s.y - 2)); C.put('m2', top(s.along + s.L / 2 + 9, -0.4), F.at(s.along + s.L / 2 + 9, -3, s.y - 2));
       if (M.i > seated) { seated = M.i; C.cheer(['yoav', 'w1', 'w2']); C.say(seated >= M.n ? 'all' : '', seated >= M.n ? 'שלוש אבנים, והקטע עומד. כל הכבוד' : 'ישבה! שמעת את הצליל? זה מושב טוב', 2800); }

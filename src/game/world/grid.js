@@ -253,6 +253,15 @@ function makeBook() {
         [-200, 250, [[-204, 246, 2.5, 'pull'], [-200, 242, 2.5, 'pull'], [-196, 238, 2.5, 'pull']], null],
         [60, 382, [[56, 382, 0, 'dig'], [64, 382, 0, 'dig']], [[70, 370], [80, 356]]],
         [-240, -330, [[-244, -334, 2.2, 'hammer'], [-236, -334, 2.0, 'hammer'], [-240, -326, -0.8, 'dig']], [[-230, -340], [-214, -360]]],
+        // round the SW corner, where all three of stage 0's works stand (the measuring, the plan's board, the cart): the corner's
+        //  first course being dressed along the west line, the south line's stakes, the ground cleared inside, a rope team bringing
+        //  a block to the corner, a dressing yard behind the cart's way
+        [-290, 350, [[-290, 346, 1.57, 'hammer'], [-290, 354, 1.57, 'hammer']], [[-276, 352], [-262, 356]]],
+        [-292, 300, [[-292, 296, 1.57, 'hammer'], [-292, 304, 1.57, 'hammer']], null],
+        [-262, 392, [[-266, 392, 0, 'hammer'], [-258, 392, 0, 'hammer']], null],
+        [-262, 338, [[-266, 334, 0.6, 'dig'], [-258, 334, -0.4, 'dig']], [[-250, 330], [-236, 322]]],
+        [-232, 372, [[-236, 372, 1.57, 'pull'], [-240, 372, 1.57, 'pull']], null],
+        [-226, 330, [[-230, 330, 0.4, 'hammer'], [-222, 330, -0.4, 'hammer']], [[-216, 320], [-206, 310]]],
       ],
       // ── tnufa ── stage 2's crews round the Azarah's ring (x −193…8, z ±76; h146/site2.js), outside the courses the child sets: masons
       //  dressing blocks on the west and south sides, a rope team hauling a block on its sled along the north side, diggers filling

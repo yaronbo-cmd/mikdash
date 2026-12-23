@@ -10,7 +10,7 @@ import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool
 import { createDmut, idFor, GOVA, reachArms } from './index.js';
 import { giborA } from './gibor.js';   // ── m168h ──
 
-export const CROWD = Object.freeze({ MAX: 18, NEAR: 170, POOL: 48 });   // ── prusa1 ── (POOL 24 → 48: the building site's crews take up to 40, hamon.js) ── /prusa1 ──   // ── m168o ── (no old body behind them any more: more and farther)
+export const CROWD = Object.freeze({ MAX: 18, NEAR: 170, POOL: 96 });   // ── tnufa ── (POOL 48 → 96: the builders' gangs)   // ── prusa1 ── (POOL 24 → 48: the building site's crews take up to 40, hamon.js) ── /prusa1 ──   // ── m168o ── (no old body behind them any more: more and farther)
 const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha' };
 const NOT_ME = (L) => L.filter((x) => x !== giborA());   // ── m168h ── the heroes not chosen walk as children in the crowd; never the player's own
 const WOMEN = NOT_ME(['olat-regel', 'naara-chag', 'isha-ola-regel', 'yalda-a', 'yalda-b']);   // ── m168f ── + the new variety figures

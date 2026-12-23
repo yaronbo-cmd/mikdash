@@ -19,11 +19,19 @@ export function partFrame(part) {
 export const mainFrame = (place) => { const q = segOf(place); return q ? partFrame(q.parts[0]) : null; };
 /** the key stones of a place: a stretch three (lower, middle, upper: each caps its third), a great-stone stretch and a corner two (halves).
  *  { along, y (the seat: the stone's bed), L, h, D } in the place's main frame */
+const TN = () => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } };
 export function keyStones(place) {
   const big = GIANT.includes(place) || CORNERS.includes(place);
-  if (CORNERS.includes(place)) return [0, 1].map((i) => ({ i, along: 0, y: Y0 + (i + 1) * (H / 2) - 3, L: 6, h: 3, D: TH, corner: true }));
-  if (big) return [0, 1].map((i) => ({ i, along: i ? 3 : -3, y: Y0 + (i + 1) * (H / 2) - 3, L: 8, h: 3, D: TH }));
-  return [0, 1, 2].map((i) => ({ i, along: (i - 1) * 4, y: Y0 + (i + 1) * (H / 3) - 2.5, L: 6, h: 2.5, D: TH }));
+  // ── tnufa ── (ירון 23.12: "אין פרופורציה בין הדמויות לאבן… אבנים ענקיות כמו של הכותל") the key stones at the Western Wall's scale beside
+  //  a 3.5-amah man: 11 × 4.5 (a great-stone stretch 16 × 6, a corner 6 × 5); ?tnufa=0 = build 146's 6 × 2.5 ──
+  if (!TN()) {
+    if (CORNERS.includes(place)) return [0, 1].map((i) => ({ i, along: 0, y: Y0 + (i + 1) * (H / 2) - 3, L: 6, h: 3, D: TH, corner: true }));
+    if (big) return [0, 1].map((i) => ({ i, along: i ? 3 : -3, y: Y0 + (i + 1) * (H / 2) - 3, L: 8, h: 3, D: TH }));
+    return [0, 1, 2].map((i) => ({ i, along: (i - 1) * 4, y: Y0 + (i + 1) * (H / 3) - 2.5, L: 6, h: 2.5, D: TH }));
+  }
+  if (CORNERS.includes(place)) return [0, 1].map((i) => ({ i, along: 0, y: Y0 + (i + 1) * (H / 2) - 5, L: 6, h: 5, D: TH, corner: true }));
+  if (big) return [0, 1].map((i) => ({ i, along: i ? 3 : -3, y: Y0 + (i + 1) * (H / 2) - 6, L: 16, h: 6, D: TH }));
+  return [0, 1, 2].map((i) => ({ i, along: (i - 1) * 3, y: Y0 + (i + 1) * (H / 3) - 4.5, L: 11, h: 4.5, D: TH }));
 }
 /** a corner place's frame: the corner square of the ring (x −193 … −187, z ∓73.5 … ∓67.5), u along the west wall (inward along it), n west */
 export function cornerFrame(place) {

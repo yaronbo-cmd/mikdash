@@ -43,7 +43,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     return y;
   };
   setInterval(() => gcache.clear(), 20000);   // (the stages cut and fill the hill as they open: read it again now and then)
-  const actors = createActors({ scene, camera, ground, max: 96, maxItems: 72, dmutMax: 40 });
+  const actors = createActors({ scene, camera, ground, max: 240, maxItems: 72, dmutMax: 90 });   // ── tnufa ── (was 96 / 40: the builders' gangs)
   let seed = 3131;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -120,17 +120,33 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
      only while stage 1 is the director's (not during stage 0's survey), gone after. ── */
   // the work in their hands: a rough block before each mason, a heap before each digger, a block on a sled behind the rope team
   // (one instanced mesh, 24 at most; scale 0 = off)
-  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 200);
+  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 420);
   STONE.count = 0; STONE.castShadow = STONE.receiveShadow = true; STONE.frustumCulled = false; scene.add(STONE);
   const sM = new THREE.Matrix4(), sQ = new THREE.Quaternion(), sP = new THREE.Vector3(), sS = new THREE.Vector3(), sUp = new THREE.Vector3(0, 1, 0);
   const stoneSet = (i, on) => { const t = STONE.userData[i]; if (!t) return; sQ.setFromAxisAngle(sUp, t.yaw); sP.set(t.x, ground(t.x, t.z) + t.h / 2 - 0.05, t.z); sS.set(on ? t.w : 1e-4, on ? t.h : 1e-4, on ? t.d : 1e-4); sM.compose(sP, sQ, sS); STONE.setMatrixAt(i, sM); STONE.instanceMatrix.needsUpdate = true; };
-  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 200) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
+  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 420) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
   // ── tnufa ── (ירון 23.12: "חסר פועלים ברקע… אין תנופת בנייה… והכול בנ.צ") the same fixed crews for stage 0 (BOOK.hamon.s0) and for
   //  stage 2 (BOOK.hamon.s2): each group carries the stages it works in ('0', '1', '2'); stage 1's own list keeps '1', and the quarry
   //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
   const TNUFA = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
   const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2'])] : []);
-  const S1 = ALL.map(([ax, az, men, carry, st], g) => {
+  // ── tnufa ── (ירון 23.12 06:35: "והפועלים הרבים ותחושת הבנייה איפה") every crew grows to a gang like build 68's: a rope team of 8 on
+  //  one line, masons in a row of 7 each at his own block, 6 diggers; the new men stand on the group's own line, at fixed places.
+  const grow = (men) => {
+    if (!TNUFA || !men.length) return men;
+    const kind = men[0][3], want = kind === 'pull' ? 8 : kind === 'hammer' ? 7 : 6, out = men.slice();
+    const [x0, z0, yaw] = men[0], last = men[men.length - 1];
+    let dx = last[0] - x0, dz = last[1] - z0, L = Math.hypot(dx, dz);
+    if (L < 1) { dx = Math.cos(yaw); dz = -Math.sin(yaw); L = 1; }
+    dx /= L; dz /= L; const step = kind === 'pull' ? 3 : 3.6;
+    for (let k = 1; out.length < want; k++) {
+      const side = k % 2 ? 1 : -1, n = Math.ceil(k / 2), b = side > 0 ? last : men[0];
+      out.push([b[0] + side * dx * step * n, b[1] + side * dz * step * n, yaw, kind === 'dig' && k % 3 === 0 ? 'hammer' : kind]);
+    }
+    return out;
+  };
+  const S1 = ALL.map(([ax, az, men0, carry, st], g) => {
+    const men = st === '1' && !/0|2/.test(st) && ax > -300 && g % 2 ? men0 : grow(men0);
     const G = { ax, az, on: false, men: [], stones: [], tick: 0, st: TNUFA ? st : '1' };
     men.forEach(([x, z, yaw, act], i) => {
       const f = act === 'pull' ? -4.2 : 1.5, sx = x + Math.sin(yaw) * f, sz = z + Math.cos(yaw) * f;
@@ -159,7 +175,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     const b = new THREE.Vector3(lx + dx * 1.0, gy + 0.8, lz + dz * 1.0);
     G.pull.forEach(([x, z, w], k) => { const m = G.ropes[k], a = new THREE.Vector3(x - Math.sin(w) * 0.7, ground(x, z) + 1.7, z - Math.cos(w) * 0.7); m.position.copy(a); m.scale.set(1, 1, a.distanceTo(b)); m.lookAt(b); });
   }
-  let s1T = 0;
+  let s1T = 0, crewsOff = false;
   const s1Sync = () => {
     const now = performance.now(); if (now < s1T) return; s1T = now + 700;   // (wall time: a slow frame's capped dt must not stretch the wait)
     let want = false, act = false, tx = 0, tz = 0, stg = '1';
@@ -177,6 +193,9 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       }
       const c = globalThis.__T && __T.controls; if (c) { tx = c.target.x; tz = c.target.z; }
     } catch (e) { /* */ }
+    // ── tnufa ── (ירון 23.12: "האבן נוחתת על שיירת שוורים… ואז על בקתת המשחקים") while a stage-2 act runs, crews.js's random-placed crews and
+    //  its ox train along the courts' north side are off: the fixed crews (s2) and the act's own crew are the work round the child
+    { const off = TNUFA && stg === '2' && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
       const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──

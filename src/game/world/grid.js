@@ -282,8 +282,8 @@ function makeBook() {
       // ── tnufa ── the machines and stores (olam/hamon-props.js): [stages, kind, x, z, yaw] — treadwheel cranes over the soreg's corners,
       //  beam piles and stone carts by the crews (Gemini on build 68: "a crane over the wall, beams and carts by the work")
       props: [
-        ['3', 'crane', 176, 80, Math.PI], ['3', 'crane', -200, -80, 0], ['3', 'crane', 176, -80, 0],
-        ['3', 'beams', 160, 66, 0], ['3', 'beams', -60, 88, 0], ['3', 'beams', 60, -88, 0],
+        ['3', 'crane', 128, 56, Math.PI], ['3', 'crane', -172, -52, 0], ['3', 'crane', 128, -56, 0],   // (23.12: kept 35+ amot inside the ring, off every sighting line)
+        ['3', 'beams', 140, 62, 0], ['3', 'beams', -60, 88, 0], ['3', 'beams', 60, -88, 0],
         ['3', 'cart', 140, 100, 1.57], ['3', 'cart', -140, -100, 1.57], ['3', 'cart', 196, 30, 0],
         ['4', 'crane', -74, -100, 0], ['4', 'beams', -80, -76, 0], ['4', 'beams', -66, -76, 0], ['4', 'cart', 0, 40, 1.57],
         ['5', 'beams', 128, -36, 0], ['5', 'cart', 140, 8, 1.57], ['5', 'beams', 56, -60, 0],

@@ -21,6 +21,9 @@
  * The world as built is h145/world3.js; while a place is worked here its standing pieces are hidden and the act draws its own. */
 import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
+import { makeCrew } from '../h146/slice2.js';
+import { propMesh } from '../olam/hamon-props.js';
+const TNU3 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
 import * as SR from './m-sorag.js';
 import { RUNS3, CORNERS, TARGETS, layPlace, layCorner, cornerAxes, meetStep, closingStep, runOf, OUT, SIDE_OF, B3, PLACES, CORNER_IDS, TABLET_IDS, tabletAt } from './ring.js';
 import { groupMesh, cornerSill, hide3, rebuild3, mats3, W3, TF } from './world3.js';
@@ -152,8 +155,38 @@ export const GVUL_ACT = {
 
     /* ═════════ the beam cycle (§3.1 "מחזור לקורה") — used by the straight places, the corners' arms, the closing, the overseer ═════════ */
     // C: { row, sd, Mst, gi, B, md, step, lv, two (layers), onLocked(sc), onDone(), longLayer, demo, keepFrame }
+    // ── tnufa (23.12, Gemini stage 3: "the material comes from a cart beside the work", not out of nothing) a beam cart stands beside
+    //  each place's start, out from the ring; every beam is carried from it by two men (1.4 s) to its sill line, then the child works it
+    //  ── ?tnufa=0: the beam appears in place as before
+    function depotOf(row) {
+      const o = [row.nom[1], -row.nom[0]], s = 1;
+      const x = row.start[0] - row.nom[0] * 6 + o[0] * 7 * s, z = row.start[1] - row.nom[1] * 6 + o[1] * 7 * s;
+      S.dep = S.dep || {}; const key = Math.round(x) + ':' + Math.round(z);
+      if (!S.dep[key]) { try { const Cg = propMesh('beams'); Cg.G.position.set(x, gy(x, z), z); Cg.G.rotation.y = Math.atan2(row.nom[0], row.nom[1]) + Math.PI / 2; add(Cg.G); } catch (e) { /* */ } S.dep[key] = { x, z }; }
+      return S.dep[key];
+    }
+    function carryIn(C) {
+      if (!TNU3 || !A0) return;
+      if (!S.crew) { try { S.crew = makeCrew(A0, X); S.crew.man('c0', 'uman-bniya', 'pull'); S.crew.man('c1', 'naar-avoda', 'pull'); } catch (e) { S.crew = null; } }
+      const d = depotOf(C.row); S.carry = { C, from: [d.x, d.z], to: [C.row.start[0], C.row.start[1]], t: 0, T: 1.4 };
+      C.B.G.position.set(d.x, gy(d.x, d.z) + 1.2, d.z);
+    }
+    function carryFrame(dt) {
+      if (S.crew) try { S.crew.frame(dt); } catch (e) { /* */ }
+      const K = S.carry; if (!K) return; K.t += dt; const u = Math.min(1, K.t / K.T), e = u * u * (3 - 2 * u);
+      const x = K.from[0] + (K.to[0] - K.from[0]) * e, z = K.from[1] + (K.to[1] - K.from[1]) * e, G = K.C.B && K.C.B.G; if (!G) { S.carry = null; return; }
+      G.position.set(x, gy(x, z) + 1.2 * (1 - u), z);
+      const n = K.C.row.nom, mid = SR.BEAM / 2;
+      if (S.crew) [0, 1].forEach((i) => { const a = i ? SR.BEAM - 0.6 : 0.6, px = x + n[0] * a + n[1] * 0.9, pz = z + n[1] * a - n[0] * 0.9; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x: x + n[0] * (mid + 20), y: 0, z: z + n[1] * (mid + 20) }); S.crew.act('c' + i, 'pull'); });
+      if (u >= 1) {
+        placeAt(G, K.C.row.start, K.C.row.nom); poseBeam(K.C.B); S.carry = null;
+        // (they step off the sighting line, one each side, by the beam's far half, and hold it while the child aims: never before the eye)
+        const st = K.C.row.start; if (S.crew) [0, 1].forEach((i) => { const a = SR.BEAM * 0.7, sd = i ? 3.2 : -3.2, px = st[0] + n[0] * a + n[1] * sd, pz = st[1] + n[1] * a - n[0] * sd; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x: st[0] + n[0] * a, y: 0, z: st[1] + n[1] * a }); S.crew.act('c' + i, i ? 'hammer' : 'kneel'); });
+      }
+    }
     function beamStart(C) {
       S.cur = C; C.B = makeBeam(C.row, C.sd); C.layersDone = 0; S.step = 'beam';   // (the wave handed the camera over: a tap is the beam's again)
+      carryIn(C);
       eyeShot(C.row, C.Mst, C.sd);
       C.step = 'pole'; A0.hint = 'נועצים את מוט הכיוון בקצה הקורה: נגיעה בכפתור';
     }
@@ -244,6 +277,8 @@ export const GVUL_ACT = {
     }
     function takeOver(id) { hide3(id, true); S.took = S.took || new Set(); S.took.add(id); ownBuild(id); }
     /** the group gi of `id` just finished: its wave. o.wide: the wide view carrying the camera over to `o.nextRow`'s eye */
+    // (tnufa 23.12: the wide view looked from OUTSIDE the line, into the porticos' wall; now from inside the open court) ?tnufa=0 = old
+    const inward = (oo) => (TNU3 && oo ? [-oo[0], -oo[1]] : oo);
     function wave(id, gi, o = {}) {
       const s = M.gv(id); const corner = CORNER_IDS.includes(id), rows = corner ? layCorner(id, st) : layPlace(id, st), row = rows[gi];
       ownBuild(id); const h = (S.own[id] || []).find((q) => q.gi === gi); if (!h) { o.after && o.after(); return; }
@@ -254,11 +289,11 @@ export const GVUL_ACT = {
       if (row.pillar && !(st.ot[row.pillar.id.replace('tablet:', '')] || {}).built) S.wave.seat = row.pillar;   // (the pillar's seat waits there)
       const d = row.dir, y0 = gy(row.start[0], row.start[1]);
       if (o.wide && n > 1) {
-        lens(45); const H = Math.max(14, row.len * 0.35), oo = OUT[o.sd || SIDE_OF[id]];
+        lens(45); const H = Math.max(14, row.len * 0.35), oo = inward(OUT[o.sd || SIDE_OF[id]]);
         X.shot([row.start[0] + oo[0] * H * 0.6, y0 + H, row.start[1] + oo[1] * H * 0.6], [row.start[0] + d[0] * 6, y0, row.start[1] + d[1] * 6], 0.4);
         later(420, () => X.shot([row.end[0] + oo[0] * H * 0.6 - d[0] * H * 0.3, y0 + H * 0.7, row.end[1] + oo[1] * H * 0.6 - d[1] * H * 0.3], [row.end[0], y0, row.end[1]], 2.1));
       } else if (n > 1) {
-        lens(45); const oo = OUT[o.sd || SIDE_OF[id]], H = Math.max(8, row.len * 0.5);
+        lens(45); const oo = inward(OUT[o.sd || SIDE_OF[id]]), H = Math.max(8, row.len * 0.5);
         X.shot([row.start[0] + oo[0] * H + d[0] * row.len * 0.2, y0 + H * 0.55, row.start[1] + oo[1] * H + d[1] * row.len * 0.2], [row.start[0] + d[0] * row.len * 0.55, y0, row.start[1] + d[1] * row.len * 0.55], 0.6);
       }
       S.step = 'wave'; A0.hint = '';
@@ -676,7 +711,7 @@ export const GVUL_ACT = {
         if (f.role === 'hpull') { S.lean = null; leanSet(place, 0); sfx('wood'); later(500, () => hashLayer(0)); }
       },
       frame(dt, A) {
-        S.t += dt;
+        S.t += dt; carryFrame(dt);
         const C = S.cur;
         if (C && C.B && !C.B.locked && C.step === 'aim') { const k = 1 - Math.exp(-dt / 0.15); C.B.e += (C.B.eT - C.B.e) * k; poseBeam(C.B); }
         if (C && C.md) { if (C.step === 'frame') frameShow(C); if (C.step === 'layer') layerShow(C); const md = C.md; if (Math.abs(md.th - md.thWant) > 1e-4) { md.th += (md.thWant - md.th) * (1 - Math.exp(-dt * 5)); pose(md); } }
@@ -718,6 +753,7 @@ export const GVUL_ACT = {
       },
       at() { const sp = GVUL_ACT.stand(m) || { x: 0, z: 0 }; return { x: sp.x, y: gy(sp.x, sp.z) + 2, z: sp.z }; },
       dispose() {
+        try { S.crew && S.crew.dispose(); } catch (e) { /* */ }
         try { lens(S.fov0); } catch (e) { /* */ } try { if (S.unlow) S.unlow(); } catch (e) { /* */ }
         for (const id of S.timers || []) clearTimeout(id);
         for (const id of S.took || []) { hide3(id, false); try { rebuild3(X, st, id); } catch (e) { /* */ } }
@@ -725,7 +761,7 @@ export const GVUL_ACT = {
       dbg: () => ({ step: S.step, cur: S.cur ? S.cur.step : null, gi: S.cur ? S.cur.gi : null, e: S.cur && S.cur.B ? +S.cur.B.e.toFixed(4) : null, dev: S.cur && S.cur.B && S.cur.Mst && A0 ? +devOf(S.cur.B, S.cur.Mst).toFixed(2) : null, score: S.score.slice(), log: S.log.slice(-6), wave: S.wave ? S.wave.i : null, cn: S.cn ? { eye: S.cn.eye, locked: S.cn.locked, dev: S.cn.eye >= 0 ? +cornerDev(S.cn.eye).toFixed(2) : null } : null, close: m.kind === 'close' ? +closingStep(st).toFixed(4) : null, lens: S.lens }),
     };
     const act = act3d(m, X, def);
-    act.probe145 = () => ({ S, devOf, cornerDev, closeTap, windTap, kOf, place, end });
+    act.probe145 = () => ({ S, devOf, cornerDev, closeTap, windTap, kOf, place, end, wave });
     return act;
   },
 };

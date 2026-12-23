@@ -11,11 +11,13 @@
  *  · THE ACCOUNT (§5, §14.12): what a region's sheets leave for stage 01 — the debts; the best sheet of each (doc, level, region) is
  *    kept, so mending a sheet erases its debt (§5 "תיקון"), never by magic on what is already built (§14.12: it changes what is left).
  * The save: G.h139.s0 (the stage-01 save holds it: one director, one pack). */
-export const DOCS = Object.freeze(['seker', 'gram', 'kamut', 'ishur']);
+import { s0v2On } from '../s0v2/on.js';   // ── s0v2 ── (23.12: the rebuilt stage 0 has three actions, no approvals board; ?s0new=0 = the four documents) ── /s0v2 ──
+export const V2 = s0v2On();
+export const DOCS = Object.freeze(V2 ? ['seker', 'gram', 'kamut'] : ['seker', 'gram', 'kamut', 'ishur']);
 export const REGIONS = Object.freeze(['sw', 's', 'e', 'n']);
 export const PLAN0 = Object.freeze(DOCS.flatMap((k) => [1, 2, 3].map((lv) => ({ k, id: k + lv, lv, work: k, s0: true }))).map((m, i) => Object.freeze({ ...m, n: 100 + i })));
-export const TITLES0 = Object.freeze({ seker: 'דו"ח 0: סקר ההר', gram: 'הגרמושקה', kamut: 'כתב הכמויות', ishur: 'לוח האישורים' });
-export const ICONS0 = Object.freeze({ seker: '📜', gram: '📐', kamut: '🧮', ishur: '⚖' });
+export const TITLES0 = Object.freeze(V2 ? { seker: 'מדידת ההר', gram: 'תוכנית הבית', kamut: 'מוכנים לבנייה' } : { seker: 'דו"ח 0: סקר ההר', gram: 'הגרמושקה', kamut: 'כתב הכמויות', ishur: 'לוח האישורים' });
+export const ICONS0 = Object.freeze(V2 ? { seker: '📏', gram: '📐', kamut: '🛒' } : { seker: '📜', gram: '📐', kamut: '🧮', ishur: '⚖' });
 export const LEVEL_NAMES = Object.freeze({
   seker: ['קו האופק', 'מה שמתחת', 'לאן המים הולכים'],
   gram: ['תוכנית קרקע', 'חזית', 'מבט'],
@@ -72,7 +74,7 @@ export function createS0(save, o = {}) {
     regions: () => REGIONS.filter((r) => r === 'sw' || openRegion(r)),
     /** where the document's next sheet is: the first open region whose sheet at the doc's level is not exact (else the south-west: a replay) */
     regionFor(doc, lv = S.levelOf(doc)) {
-      if (doc === 'kamut' && lv === 3) return 'global';
+      if (doc === 'kamut' && lv === 3 && !V2) return 'global';
       const rs = S.regions();
       if (!st.ended) return 'sw';
       return rs.find((r) => { const s = S.sheet(doc, r, lv); return !s || s.q !== 'exact'; }) || rs.find((r) => !S.has(doc, r, lv)) || 'sw';
@@ -80,7 +82,7 @@ export function createS0(save, o = {}) {
     ready: () => DOCS.every((d) => S.has(d, 'sw', 1)),
     regionGold: (r) => DOCS.every((d) => S.has(d, r, 1)),
     mountReady: () => REGIONS.every((r) => S.regionGold(r)),
-    allC: () => DOCS.every((d) => (st.lv[d] || 1) >= 3 && (d === 'kamut' ? S.has('kamut', 'global', 3) : REGIONS.some((r) => S.has(d, r, 3)))),
+    allC: () => DOCS.every((d) => (st.lv[d] || 1) >= 3 && (d === 'kamut' && !V2 ? S.has('kamut', 'global', 3) : REGIONS.some((r) => S.has(d, r, 3)))),
     /** a finished sheet: kept if better; the levels; returns { up, gold, ready, mount } — what happened now */
     finish(doc, lv, region, res = {}) {
       const key = sheetKey(doc, region, lv), rec = { q: res.q || 'exact', stars: Math.max(0, Math.min(3, res.stars | 0)), errs: res.errs | 0, extra: res.extra || null };

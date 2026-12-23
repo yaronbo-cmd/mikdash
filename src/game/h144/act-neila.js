@@ -91,7 +91,7 @@ export const NEILA_ACT = {
           A.snd(quiet ? 'settle' : 'grind'); quietNow = quiet; if (quiet) { try { X.hit(A.at(), 'gold', { text: '' }); } catch (e) { /* */ } } else { try { X.shake(0.08, 0.2); } catch (e) { /* */ } } if (k === 'leafB') { const q2 = mag(((st.gates[g].hang || [])[0] || { L: [0, 0] }).L || [0, 0]) < 2; const n = quiet && q2 ? 40 : 20; pts += n; try { X.hit(A.at(), n >= 40 ? 'gold' : 'good', { text: '' }); } catch (e) { /* */ } }
         } else if (k === 'keyUp') { for (let j = 0; j < 3; j++) setTimeout(() => A.snd('tap'), 150 * j); }
         else if (k === 'boltIn') A.snd('wood');
-        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); if (g === ORDER[ORDER.length - 1]) { const c2 = slabCam(); X.shot(c2.eye, c2.aim, 1.2); } }
+        else if (k === 'keyOut') { A.snd('thud'); A.say(`${GATE[g].name} נעול`, 1400); try { def.tnuLit && def.tnuLit(g); } catch (e) { /* */ } if (g === ORDER[ORDER.length - 1]) { const c2 = slabCam(); X.shot(c2.eye, c2.aim, 1.2); } }
       } else if (k === 'take') { A.keys.visible = false; A.snd('rope'); if (Q === null) goGate(A, ORDER[0]); }
       else if (k === 'back') { A.snd('rope'); A.keys.visible = true; }
       else if (k === 'down') { A.snd('stone'); pts += 40; }
@@ -105,6 +105,7 @@ export const NEILA_ACT = {
       }
     }
     void A0;
+    def.tnuEvening = ORDER;   // ── tnufa: a torch pair at each gate, lit as the child locks it (tnufa4.gateTorches) ──
     return act4(m, X, def);
   },
 };

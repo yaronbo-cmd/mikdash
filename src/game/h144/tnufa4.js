@@ -80,6 +80,32 @@ export function gateYard(A, X, gk, o = {}) {
       C.rope('r2', { x: team[0].x, y: y0 + 1.3, z: team[0].z }, { x: last.x - 1.5, y: y0 + 1.0, z: last.z + k * 1.5 });
       void gate;
     },
+    cheer() { try { C.cheer(); } catch (e) { /* */ } },
     dispose() { try { C.dispose(); } catch (e) { /* */ } try { A.G.remove(G); } catch (e) { /* */ } },
+  };
+}
+
+/** ── the evening (neila, Gemini 9.2: "torches are lit by each gate"): a torch on each side of every gate, dark until THAT gate is
+ *  locked; then its flame and a warm light. Returns { lit(gk), frame(dt), dispose() } */
+export function gateTorches(A, gates) {
+  if (!TNU4) return null;
+  const G = new THREE.Group(); A.G.add(G); const by = {}; let t = 0;
+  const pole = new THREE.MeshStandardMaterial({ color: '#4A3420', roughness: 1 });
+  for (const gk of gates || []) {
+    let F; try { F = frameOf(gk); } catch (e) { continue; } const half = W4.half || 5, list = [];
+    for (const sd of [-1, 1]) {
+      const x = F.c + sd * (half + 2.2), z = F.inn(1.4);
+      const P = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 8, 8), pole); P.position.set(x, FLOOR + 4, z); G.add(P);
+      const fl = new THREE.Mesh(new THREE.ConeGeometry(0.75, 2.2, 10), new THREE.MeshBasicMaterial({ color: '#FFB347', transparent: true, opacity: 0.95 }));
+      fl.position.set(x, FLOOR + 9.1, z); fl.visible = false; G.add(fl);
+      const L = new THREE.PointLight('#FFB060', 0, 30, 1.4); L.position.set(x, FLOOR + 9.2, z); G.add(L);
+      list.push({ fl, L });
+    }
+    by[gk] = { list, on: false };
+  }
+  return {
+    lit(gk) { const b = by[gk]; if (!b || b.on) return; b.on = true; for (const q of b.list) { q.fl.visible = true; q.L.intensity = 2.2; } },
+    frame(dt) { t += dt; for (const b of Object.values(by)) if (b.on) b.list.forEach((q, i) => { const f = 0.9 + Math.sin(t * 11 + i * 2) * 0.1; q.fl.scale.set(f, 0.9 + Math.sin(t * 7 + i) * 0.15, f); q.L.intensity = 2.0 * f; }); },
+    dispose() { try { A.G.remove(G); } catch (e) { /* */ } },
   };
 }

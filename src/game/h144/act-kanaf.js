@@ -142,6 +142,7 @@ export const KANAF_ACT = {
         const Lf = M.cur(); A.light.visible = false;
         if (Lf && (M.part === 'fix' || testT > 0) && m.lv === 1 && Lf.loose.length) { const p = onLeaf(A.T, Q.leaves[M.leaf], seamX(1, Lf.loose[0]), LEAF_H / 2, 0); A.light.position.set(p.x, p.y, p.z); A.light.visible = true; }
         if (M.done && !A.sent) { A.sent = true; A.say('הכנפיים עומדות בפתח: עץ במקום הזהב', 2600); A.snd('tier'); A.finish(M.result(), M.out()); }
+        if (TNU4 && m.lv !== 3) closeCam(A);   // ── havana ──
         hintOf(A);
       },
       draw(g, A) {
@@ -167,9 +168,21 @@ export const KANAF_ACT = {
       dbg() { return M ? { part: M.part, leaf: M.leaf, j: M.j, pts: M.pts, max: M.max, err: M.part === 'join' ? M.err() : null, done: M.done } : {}; },
     };
     let A0 = null;
+    // ── havana ── (ירון 23.12, "הבנה מתוך העולם": the work on the door itself, not in circles on the screen: the camera comes close
+    //  to the part the hands work (the seam of the plank in work, then the batten), on the court's side; the close look is a small aid)
+    let camKey = '';
+    function closeCam(A) {
+      const k = M.leaf + ':' + (M.part === 'join' || M.part === 'sweep' ? 'j' + M.j : 'b'); if (k === camKey) return; camKey = k;
+      const L = Q.leaves[M.leaf], seam = k.indexOf(':j') > 0;
+      const ax = seam ? seamX(m.lv, M.j) : PEG_U[1], ay = seam ? 10.15 : BAT_Y[1];
+      const aim = onLeaf(A.T, L, ax, ay, 0), ref = gateCam(gk, { d: 62, up: 14 }).eye;
+      const e1 = onLeaf(A.T, L, ax, ay + 5, 24), e2 = onLeaf(A.T, L, ax, ay + 5, -24), d = (e) => (e.x - ref[0]) ** 2 + (e.z - ref[2]) ** 2, eye = d(e1) < d(e2) ? e1 : e2;
+      try { X.shot([eye.x, eye.y, eye.z], [aim.x, aim.y, aim.z], 0.9); } catch (e) { /* */ }
+    }
+    // ── /havana ──
     const b0 = def.build; def.build = (A) => { A0 = A; b0(A); };
     /** (round 1 of the review: the loupe hid the gate) a smaller loupe, on the side away from the part being worked */
-    function lpK(A, at) { const P = loupeAt(A, at && at.x > A.W / 2 ? -1 : 1); return { x: P.x, y: P.y, R: Math.round(P.R * 0.82) }; }
+    function lpK(A, at) { const P = loupeAt(A, at && at.x > A.W / 2 ? -1 : 1); return { x: P.x, y: P.y, R: Math.round(P.R * (TNU4 ? 0.55 : 0.82)) }; }   // ── havana ── (TNU4: the door is close in the world now; the look only a small aid)
     function trayPt(A, t) { const L = leftBtn(A); return { x: L.x - 40 + TRAY.indexOf(t) * 52, y: L.y + 10 }; }
     function drawTray(A) { for (const t of TRAY) { const p = trayPt(A, t); A.disc(p.x, p.y, 24, 'rgba(30,20,10,.6)', 'rgba(255,235,190,.7)', 2); A.disc(p.x, p.y, t * 1.3, '#8A5A2E', '#3A2410', 2); } }
     function onEvent(e, A) {

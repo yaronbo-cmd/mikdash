@@ -323,6 +323,17 @@ function makeBook() {
         [100, 58, [[96, 58, 3.14, 'pull'], [104, 58, 3.14, 'pull']], null],
         [120, -40, [[124, -40, -1.57, 'dig'], [124, -32, -1.57, 'dig']], [[110, -30], [90, -10], [70, 0]]],
         [70, 30, [[66, 30, 0.8, 'hammer'], [74, 30, -0.8, 'hammer']], [[80, 40], [96, 46]]],
+        // ── tnufa (23.12, Gemini stage 5 §4: three fixed crews that answer the child's work) ──
+        // the wood chamber: beam checkers by the trestles, the clean heap carried on
+        [120, -40, [[116, -40, 3.14, 'hammer'], [126, -40, 3.14, 'hammer']], [[128, -44], [112, -30]]],
+        // the gallery wall, north and south: men on the props, a rope team lifting the joists
+        [64, -54, [[60, -54, 0, 'hammer'], [68, -54, 0, 'hammer']], null],
+        [84, -54, [[80, -54, 0, 'pull'], [88, -54, 0, 'pull']], null],
+        [64, 54, [[60, 54, 3.14, 'hammer'], [68, 54, 3.14, 'hammer']], null],
+        [84, 54, [[80, 54, 3.14, 'pull'], [88, 54, 3.14, 'pull']], null],
+        // the lamps' plaza: bases set, ropes stretched, jars of oil made ready round the great lamp
+        [73.5, 34, [[69, 34, 3.14, 'pull'], [78, 34, 3.14, 'pull']], null],
+        [62, 24, [[62, 20, 1.57, 'hammer'], [62, 28, 1.57, 'dig']], null],
       ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down

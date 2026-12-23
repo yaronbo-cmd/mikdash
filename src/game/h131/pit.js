@@ -19,6 +19,7 @@
  *   PIT_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act } · PLINES
  */
 import { BOOK } from '../world/grid.js';
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── havana ── ── /havana ──
 import { LINES, QUICK, LOSS, qOf, starsOf } from './model.js';
 import { goPit, backFromPit, SH8, pitXYZ } from './world.js';
 import { PIT, SIDES, sideDir, lipOf, halfOf, pitFresh, pitRead, scrape, seenSide, capOf, seat, wrongSide, pitStep, release, nailChip, nailFrom, freeOf, chipOut, leftOf, doneOf, pitPts, pitClean } from './pit-model.js';
@@ -545,7 +546,10 @@ function pitAct(m, X) {
       const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) fovT = 48;
       await X.wait(1.2); if (A.ended) return;
       X.line('', 0);
-      await card(X, `<b style="font:900 20px Heebo,system-ui">${PLINES.title}</b>${cite(LINES.middot34)}<p style="margin:8px 0">${LINES.betula}</p><small style="display:block;margin-top:6px">${PLINES.seen} ${LINES.ill}</small>`, 11000);
+      // ── havana ── (ירון 23.12: understand from the world, not from a window of text: the camera already stands on the layered wall;
+      // one short line names what is seen, the dark earth over the pale virgin soil, and the work begins. ?tnufa=0 = the card) ── /havana ──
+      if (TNU_CUT) { X.line('האדמה הכהה למעלה, והבהירה מתחתיה היא הבתולה: שם שוכבות האבנים השלמות', 0); await tapOr(X, 4200); }
+      else await card(X, `<b style="font:900 20px Heebo,system-ui">${PLINES.title}</b>${cite(LINES.middot34)}<p style="margin:8px 0">${LINES.betula}</p><small style="display:block;margin-top:6px">${PLINES.seen} ${LINES.ill}</small>`, 11000);
       try { Mo.st.pit.betula = 1; X.save(); } catch (e) { /* */ }
       if (A.ended) return;
     }

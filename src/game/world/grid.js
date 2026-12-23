@@ -291,6 +291,31 @@ function makeBook() {
         [60, 100, [[56, 100, 1.57, 'pull'], [52, 100, 1.57, 'pull']], null],
         [-222, 0, [[-222, -4, 1.57, 'hammer'], [-222, 4, 1.57, 'hammer']], [[-230, 14], [-236, 30]]],
       ],
+      // ── tnufa ── stage 4's crews (S04): the carpenters' yard on the chel north (x −84…−64, z −80) planing and joining the wings, a
+      //  team carrying planks to it; at each gate in the north and south walls (outside, on the chel) the smiths fitting hinges and
+      //  sockets; a rope team at Nikanor's gate (x 3) and masons at the east gate
+      s4: [
+        [-74, -88, [[-78, -88, 0, 'hammer'], [-70, -88, 0, 'hammer']], [[-60, -96], [-46, -104]]],
+        [-92, -94, [[-96, -94, 1.57, 'pull'], [-100, -94, 1.57, 'pull']], null],
+        [-38, -88, [[-42, -88, 0, 'hammer'], [-34, -88, 0, 'hammer']], null],
+        [-128, -88, [[-132, -88, 0, 'hammer'], [-124, -88, 0, 'hammer']], null],
+        [-160, -86, [[-164, -86, 0, 'hammer'], [-156, -86, 0, 'hammer']], null],
+        [-38, 88, [[-42, 88, 3.14, 'hammer'], [-34, 88, 3.14, 'hammer']], null],
+        [-118, 88, [[-122, 88, 3.14, 'hammer'], [-114, 88, 3.14, 'hammer']], [[-110, 100], [-100, 112]]],
+        [-160, 88, [[-164, 88, 3.14, 'dig'], [-156, 88, 3.14, 'dig']], null],
+        [16, 18, [[16, 22, -1.57, 'pull'], [20, 22, -1.57, 'pull']], null],
+        [160, 14, [[160, 10, -1.57, 'hammer'], [160, 18, -1.57, 'hammer']], null],
+      ],
+      // ── tnufa ── stage 5's crews in the women's court (x 6…141, z ±67): carpenters raising the gallery's beams along the north and
+      //  south walls, a rope team hoisting a beam, wood carriers between the wood chamber's corner and the gate, lamp-stand masons
+      s5: [
+        [40, -58, [[36, -58, 0, 'hammer'], [44, -58, 0, 'hammer']], null],
+        [100, -58, [[96, -58, 0, 'hammer'], [104, -58, 0, 'hammer']], null],
+        [40, 58, [[36, 58, 3.14, 'hammer'], [44, 58, 3.14, 'hammer']], null],
+        [100, 58, [[96, 58, 3.14, 'pull'], [104, 58, 3.14, 'pull']], null],
+        [120, -40, [[124, -40, -1.57, 'dig'], [124, -32, -1.57, 'dig']], [[110, -30], [90, -10], [70, 0]]],
+        [70, 30, [[66, 30, 0.8, 'hammer'], [74, 30, -0.8, 'hammer']], [[80, 40], [96, 46]]],
+      ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).

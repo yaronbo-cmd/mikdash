@@ -276,6 +276,21 @@ function makeBook() {
         [30, -60, [[26, -60, -1.57, 'hammer'], [34, -60, -1.57, 'hammer'], [30, -54, -1.57, 'dig']], [[40, -70], [56, -84]]],
         [30, 60, [[26, 60, -1.57, 'hammer'], [34, 60, -1.57, 'hammer']], null],
       ],
+      // ── tnufa ── stage 3's crews round the soreg's ring (x −211.5…165.5, z ±92; S03.ring), outside the lattice the child sets: post
+      //  dressers on the east line north and south of the flight, a rope team bringing a step block to the flight, carpenters at the
+      //  lattice panels, levellers on the chel between the ring and the courts' wall, masons on the north, south and west sides
+      s3: [
+        [180, -50, [[180, -54, -1.57, 'hammer'], [180, -46, -1.57, 'hammer']], [[188, -60], [196, -76]]],
+        [180, 50, [[180, 46, -1.57, 'hammer'], [180, 54, -1.57, 'hammer']], null],
+        [192, 20, [[196, 20, -1.57, 'pull'], [200, 20, -1.57, 'pull']], null],
+        [150, -60, [[150, -64, 1.57, 'dig'], [150, -56, 1.57, 'dig']], [[146, -78], [140, -86]]],
+        [150, 60, [[150, 56, 1.57, 'hammer'], [150, 64, 1.57, 'hammer']], null],
+        [-60, -100, [[-64, -100, 0, 'hammer'], [-56, -100, 0, 'hammer']], [[-50, -110], [-40, -124]]],
+        [60, -100, [[56, -100, 0, 'dig'], [64, -100, 0, 'dig']], null],
+        [-60, 100, [[-64, 100, 3.14, 'hammer'], [-56, 100, 3.14, 'hammer']], null],
+        [60, 100, [[56, 100, 1.57, 'pull'], [52, 100, 1.57, 'pull']], null],
+        [-222, 0, [[-222, -4, 1.57, 'hammer'], [-222, 4, 1.57, 'hammer']], [[-230, 14], [-236, 30]]],
+      ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).

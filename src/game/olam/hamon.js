@@ -129,7 +129,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   //  stage 2 (BOOK.hamon.s2): each group carries the stages it works in ('0', '1', '2'); stage 1's own list keeps '1', and the quarry
   //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
   const TNUFA = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
-  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2'])] : []);
+  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012345' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5'])] : []);
   // ── tnufa ── (ירון 23.12 06:35: "והפועלים הרבים ותחושת הבנייה איפה") every crew grows to a gang like build 68's: a rope team of 8 on
   //  one line, masons in a row of 7 each at his own block, 6 diggers; the new men stand on the group's own line, at fixed places.
   const grow = (men) => {
@@ -189,13 +189,13 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       else if (H9 && H9.owns && H9.owns() && crews && crews.setCrews && !/^(har|kodesh|mishmar)$/.test(H9.site)) {
         const pk = H9.pack, s = crews.stats && crews.stats.sites && crews.stats.sites[H9.site];
         if (!(pk && Array.isArray(pk.crews)) && (!s || !s.crews)) crews.setCrews(H9.site, 3, [0, 1, 2]);
-        if (TNUFA && H9.site === 'wall') { want = true; stg = '2'; act = !!(H9.acting && H9.acting()); }   // ── tnufa ──
+        { const SG = { wall: '2', sorag: '3', gates: '4', nashim: '5' }[H9.site]; if (TNUFA && SG) { want = true; stg = SG; act = !!(H9.acting && H9.acting()); } }   // ── tnufa ── (stages 2–5: their fixed crews)
       }
       const c = globalThis.__T && __T.controls; if (c) { tx = c.target.x; tz = c.target.z; }
     } catch (e) { /* */ }
     // ── tnufa ── (ירון 23.12: "האבן נוחתת על שיירת שוורים… ואז על בקתת המשחקים") while a stage-2 act runs, crews.js's random-placed crews and
     //  its ox train along the courts' north side are off: the fixed crews (s2) and the act's own crew are the work round the child
-    { const off = TNUFA && stg === '2' && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }
+    { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
       const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──

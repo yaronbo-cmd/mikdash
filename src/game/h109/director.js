@@ -12,6 +12,7 @@
  *     twin: () => TW, onDone(): the stage is built })
  *   D.owns() · D.acting() · D.start() · D.frame(ms) · D.marks() (twin's markers) · D.goal() (the compass) · D.goTo() · D.state()
  */
+import { kavana, kavanaHide } from '../olam/kavana.js';   // ── kavana ── ── /kavana ──
 import { saveKey } from '../savekey.js';   // ── b131 ── ── /b131 ──
 import * as THREE from 'three';
 import { createFigGate, filmFigs } from '../h128/figgate.js';   // ── h128 ── (the figures gate: one rule for every act) ── /h128 ──
@@ -1004,13 +1005,14 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const g = document.querySelector('.gm'); if (g) g.classList.add('h109-own');
     try { figGate().begin(); } catch (e) { /* */ }   // ── h128 ── (the figures there before the act are the world's) ── /h128 ──
     try { SUM.pts0 = SCo && SCo.get ? SCo.get().total : 0; SUM.lv0 = REP.on ? repRec(mission.k).lv : M.levelOf ? M.levelOf(mission) : 1; } catch (e) { /* */ }   // ── b141 ── (the summary's points: this act's own) ── /b141 ──
+    try { kavana(PK, mission); } catch (e) { /* */ }   // ── kavana ── (ירון 23.12: the goal, what you do, the context: a corner card before every work of stages 0–8) ── /kavana ──
     call(act.begin);
     emit('h109act', { id: mission.id, on: true });
     log('act', mission.id, 'lv', M.levelOf(mission));
   }
   let ending = false;
   async function endAct(res = {}) {
-    if (!act || ending) return; ending = true;
+    if (!act || ending) return; ending = true; try { kavanaHide(); } catch (e) { /* */ }   // ── kavana ── ── /kavana ──
     if (OV.on) { OV.on = false; OV.free = 0; try { UI.ovb.classList.remove('on'); UI.line.classList.remove('h109-hide'); props().marker(null); if (OV.close && view.closeCam) view.closeCam(true, 'h109'); } catch (e) { /* */ } }   // ── h114 ── ── /h114 ──
     const m = mission, a = act;
     const stars = res.stars != null ? res.stars : starsOf(res.q || 0);

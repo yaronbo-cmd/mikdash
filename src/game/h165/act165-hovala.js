@@ -39,7 +39,7 @@ export const HOVALA165_ACT = {
     let SL = null;   // ── prusa1 ──
     const def = {
       build(A) {
-        M = makeHv({ lv: A.lv, region: A.region, cfg }); A.model = M;
+        M = makeHv({ lv: A.lv, region: A.region, cfg, noLose: TNU1 && slice1On() }); A.model = M;
         const station = A.station && /^road:/.test(A.station) ? A.station : stationOfHv(A.lv, A.region);
         A.roadId = station;
         // the bends (level B: the configuration's bend sections) as turns of the road's heading
@@ -126,6 +126,7 @@ export const HOVALA165_ACT = {
           if (e.k === 'score' && e.why === 'gear') { const q = stoneScr(A); A.pop(q.x, q.y - 80, 'הילוך בזמן!', '#FFE07A'); }
           if (e.k === 'score' && e.why === 'rescue') { const q = stoneScr(A); A.pop(q.x, q.y - 60, 'הצלתם את האבן!', '#9EF08A'); }
           if (e.k === 'score' && e.why === 'bay') { const q = postAt(A); A.pop(q.x, q.y - 60, 'במרכז המפרץ'); }
+          if (e.k === 'edge') { A.hint = 'האבן נתפסה על שפת הקדרון! הפועלים גוררים אותה בחזרה. בפעם הבאה כורכים לפני הקצה'; A.snd('scrape'); try { X.shake && X.shake(0.25, 0.5); } catch (er) { /* */ } }
           if (e.k === 'back') { A.hint = 'האבן גלשה לצד הדרך: גוררים אותה בחזרה וממשיכים'; A.snd('scrape'); }
           if (e.k === 'fibre') { A.hint = 'עצירה מלאה במהירות: סיבי החבל נקרעים'; }
           if (e.k === 'damage' && e.why === 'ropeEnd') A.hint = 'סוף החבל! במפרץ הזהוב עוצרים ומעבירים אותו לעמוד הבא';

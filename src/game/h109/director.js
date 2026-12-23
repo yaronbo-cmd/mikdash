@@ -12,7 +12,8 @@
  *     twin: () => TW, onDone(): the stage is built })
  *   D.owns() · D.acting() · D.start() · D.frame(ms) · D.marks() (twin's markers) · D.goal() (the compass) · D.goTo() · D.state()
  */
-import { kavana, kavanaHide } from '../olam/kavana.js';   // ── kavana ── ── /kavana ──
+import { kavana, kavanaHide } from '../olam/kavana.js';
+import { mabatOn, beacon } from '../olam/mabat.js';   // ── mabat ── ── /mabat ──   // ── kavana ── ── /kavana ──
 import { saveKey } from '../savekey.js';   // ── b131 ── ── /b131 ──
 import * as THREE from 'three';
 import { createFigGate, filmFigs } from '../h128/figgate.js';   // ── h128 ── (the figures gate: one rule for every act) ── /h128 ──
@@ -976,6 +977,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     return d;
   }
   // ── /h111 ──
+  const MB = { on: false, seen: new Set(), b: null, t: 0 };   // ── mabat ── ── /mabat ──
   function beginAct() {
     const A = ACTS[mission.k]; if (!A) { M.done({ stars: 0 }); openMission(); return; }
     // ── b154 ── (build 154, management wave 2: a building work that takes material from the hill's store — the gate answers; a work
@@ -983,6 +985,25 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (o.gate && !REP.on && !ONLY) {
       let gt = null; try { gt = o.gate(mission, PK); } catch (e) { gt = null; }
       if (gt && gt.ok === false) { const m0 = mission; try { M.pick(null); } catch (e) { /* */ } mission = null; byWalk = false; VIS.lastK = m0.k; emit('h109gate', { id: m0.id, k: m0.k, pack: PK.key, ...gt }); openMission(); return; }
+    }
+    // ── mabat ── (ירון 23.12: understand FROM THE WORLD where the work is and what it builds: the first visit of each kind, a wide look at
+    // the site with the place marked in gold, then down to the hands; a tap skips) ── /mabat ──
+    if (MB.on) return;
+    if (mabatOn() && !REP.on && !MB.seen.has(PK.key + ':' + mission.k)) {
+      MB.seen.add(PK.key + ':' + mission.k);
+      let sp = null; try { sp = standOf(mission); } catch (e) { sp = null; }
+      if (sp && Number.isFinite(sp.x)) {
+        MB.on = true; props().marker(null); line(''); log('mabat', mission.id); globalThis.__MABAT = (globalThis.__MABAT || '') + mission.id + ' ';
+        let gy = 0; try { const q = ground(sp.x, sp.z); gy = Number.isFinite(q) ? q : (q && Number.isFinite(q.y) ? q.y : 0); } catch (e) { gy = 0; }
+        try { MB.b = beacon(THREE, scene, sp.x, gy, sp.z); } catch (e) { MB.b = null; }
+        try { view.camNow(cq); const dx = cq.px - cq.tx, dz = cq.pz - cq.tz, L = Math.hypot(dx, dz) || 1, d = 120, el = 0.95; shot([sp.x + (dx / L) * d * Math.cos(el), gy + d * Math.sin(el), sp.z + (dz / L) * d * Math.cos(el)], [sp.x, gy, sp.z], 1.0); } catch (e) { /* */ }
+        const go = () => { if (!MB.on) return; MB.on = false; removeEventListener('pointerdown', tap, true); if (film && film.mb) film = null; try { if (MB.b) MB.b.dispose(); } catch (e) { /* */ } MB.b = null; if (mission) beginAct(); };
+        const tap = () => go();
+        setTimeout(() => { if (MB.on) addEventListener('pointerdown', tap, true); }, 400);
+        const secs = (() => { try { const q = String(location.hash).match(/mabatms=(\d+)/); return q ? +q[1] / 1000 : 2.8; } catch (e) { return 2.8; } })();   // (#mabatms=N: a robot's longer look)
+        phase = 'film'; tPhase = 0; film = { t: 0, dur: secs, res: go, mb: 1 };   // (the film phase holds the camera on the wide look)
+        return;
+      }
     }
     props().marker(null);
     phase = 'act'; tPhase = 0; line(''); ptr.down = false; lossNow = 0; actWord = null;
@@ -1172,6 +1193,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     for (let i = WAITS.length - 1; i >= 0; i--) { const w = WAITS[i]; w.t -= dt; if (w.t <= 0) { WAITS.splice(i, 1); w.r(); } }   // ── h111 ── X.wait: the films' beats in the world's own time ── /h111 ──
     if (!started) return;
     uiFrame();
+    if (MB.b) { try { MB.b.frame(dt); } catch (e) { /* */ } }   // ── mabat ── ── /mabat ──
     tPhase += dt;
     // ── b131 ── (a pack's quiet: no walk hint, no walk pad, no markers during a work, a film or the close — stage 08's look round) ── /b131 ──
     if (PK.quiet) { const q = phase === 'act' || phase === 'film' || phase === 'end'; if (q !== quietOn) { quietOn = q; globalThis.__HERO_RING_OFF = q; try { document.body.classList.toggle('h109-quiet', q); } catch (e) { /* */ } } try { document.body.classList.toggle('h109-film', q && phase !== 'act'); } catch (e) { /* */ } }

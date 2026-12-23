@@ -74,7 +74,13 @@ export function makeSlice1Ml(A, X, F, W, H, CELL) {
         let q = S.queue[k]; if (!q && kelimOn() && k < left) { try { q = S.queue[k] = kliMesh('75-agala-v4', { h: 2.4 }); G.add(q); } catch (e) { q = null; } }
         if (!q) continue; q.visible = k < left;
         const xq = W + 5 + k * 6, pq = P(xq, top(W - 1), D * 0.45); q.position.set(pq.x, pq.y, pq.z); q.rotation.set(0, Math.atan2(F.b.x, F.b.z), 0);
+        // ── round 3 (Perplexity: "who brings the wagons? show the chain of people") a driver at each waiting wagon's head, ready
+        S.qmen = S.qmen || []; let d = S.qmen[k]; if (d === undefined) d = S.qmen[k] = man(k % 2 ? 'naar-avoda' : 'uman-bniya', 'pull');
+        if (d) { d.root.visible = k < left; const pd = P(xq - 3, top(W - 1), D * 0.45 - 2); place(d, { x: pd.x, y: pq.y, z: pd.z }, pq); }
       }
+      // the loaders at the line's far end: two men filling the last wagon with earth and stone chips from the quarry's spoil
+      if (!S.loaders) S.loaders = [man('uman-bniya', 'dig'), man('naar-avoda', 'dig')];
+      S.loaders.forEach((L, i) => { if (!L) return; const xl = W + 5 + Math.max(0, left - 1) * 6 + 4, pl = P(xl, top(W - 1), D * 0.45 + (i ? 2.5 : -2.5)), pc = P(xl - 3, top(W - 1), D * 0.45); place(L, { x: pl.x, y: pc.y, z: pl.z }, pc); L.root.visible = left > 0; });
     }
     if (M.wagon) {
       const arr = TNU ? Math.max(0, M.wagon.arrive || 0) / 2 : 0;

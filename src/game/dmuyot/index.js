@@ -289,8 +289,14 @@ export function clipFor(clips, act) {
  * createDmut(id, { scene, height (amot, default GOVA.adam), yaw (model's facing offset) }) → figure.
  * The model faces +z (Meshy's front) and stands with its feet at y 0 of `root`.
  */
+const BREAK_ACTS = new Set(['hammer', 'dig', 'pull', 'climb', 'pickup', 'kneel', 'chisel', 'saw', 'push']);
+const TNU_D = (() => { try { return new URLSearchParams(location.search + location.hash.replace(/^#/, '&')).get('tnufa') !== '0'; } catch (e) { return true; } })();
 export function createDmut(id, o = {}) {
   const root = new THREE.Group(); root.name = 'dmut:' + id; root.visible = false;
+  // ── tnufa (ירון 23.12: "כל הדמויות… עושות את אותן פעולות יחדיו משל היו רקדניות מתואמות… לא טוב. עולם… שכל אחד מתנהל בו עצמאי")
+  //  a working figure (o.crew) keeps its own pace (0.82–1.18), starts every loop at its own moment, and now and then stops for a breath
+  //  (straightens, looks round) and goes back to work, each on its own clock. ?tnufa=0 = all in step as before.
+  const CREW = !!o.crew && TNU_D, SPD = CREW ? 0.82 + Math.random() * 0.36 : 1;
   const st = { loaded: false, err: null, mixer: null, clips: {}, cur: null, act: '', bones: {}, model: null, h: 1.9, height: o.height || GOVA.adam, t: 0, once: null, follow: null, px: NaN, pz: NaN, sp: 0 };
   if (o.scene) o.scene.add(root);
   const ready = loadDmut(id).then((g) => {
@@ -324,13 +330,14 @@ export function createDmut(id, o = {}) {
     if (!st.mixer) { st.want = [act, opt]; return false; }
     const clip = clipFor(st.clips, act); if (!clip) return false;
     if (st.act === act && !opt.restart) { if (st.cur && opt.speed) st.cur.setEffectiveTimeScale(opt.speed); return true; }
-    const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale(opt.speed || 1); a.setEffectiveWeight(1);
+    if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; }
+    const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale((opt.speed || 1) * SPD); a.setEffectiveWeight(1);
     const once = opt.once != null ? opt.once : ONCE.has(act);
     if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else a.setLoop(THREE.LoopRepeat, Infinity);
     if (st.cur && st.cur !== a) a.crossFadeFrom(st.cur, opt.fade != null ? opt.fade : 0.2, true);
-    if (opt.at != null) a.time = opt.at * clip.duration;
+    if (opt.at != null) a.time = opt.at * clip.duration; else if (CREW && !once) a.time = Math.random() * clip.duration;
     a.play(); st.cur = a; st.act = act;
-    st.once = once ? { until: st.t + (clip.duration - (a.time || 0)) / (opt.speed || 1), then: opt.then || null } : null;
+    st.once = once ? { until: st.t + (clip.duration - (a.time || 0)) / ((opt.speed || 1) * SPD), then: opt.then || null } : null;
     return true;
   }
   function update(dt) {
@@ -346,9 +353,22 @@ export function createDmut(id, o = {}) {
       }
     }
     if (st.once && st.t >= st.once.until) { const th = st.once.then; st.once = null; if (th) play(th); }
+    if (CREW) breather();
     if (st.life) st.life.pre();
     st.mixer.update(dt);
     if (st.life) st.life.post(dt, st.act);
+  }
+  // the breath: a crossfade to the idle loop and back, the figure's act unchanged (so a caller asking for its act again changes nothing)
+  function breather() {
+    if (st.nextBrk == null) st.nextBrk = st.t + 4 + Math.random() * 12;
+    if (st.brk) {
+      if (st.t >= st.brk.until) { const b = st.brk; st.brk = null; st.nextBrk = st.t + 7 + Math.random() * 13; try { b.w.enabled = true; b.w.play(); b.w.crossFadeFrom(b.a, 0.35, true); } catch (e) { /* */ } }
+      return;
+    }
+    if (st.t < st.nextBrk || st.once || !st.cur || !BREAK_ACTS.has(st.act)) return;
+    const ic = st.clips.idle || clipFor(st.clips, 'idle'); if (!ic) { st.nextBrk = st.t + 30; return; }
+    const ia = st.mixer.clipAction(ic); ia.reset(); ia.enabled = true; ia.setLoop(THREE.LoopRepeat, Infinity); ia.time = Math.random() * ic.duration; ia.play(); ia.crossFadeFrom(st.cur, 0.35, true);
+    st.brk = { a: ia, w: st.cur, until: st.t + 1.2 + Math.random() * 1.8 };
   }
   const v = new THREE.Vector3();
   const at = (name) => { const b = st.bones[BONE[name] || name]; if (!b) return null; b.getWorldPosition(v); return { x: v.x, y: v.y, z: v.z }; };

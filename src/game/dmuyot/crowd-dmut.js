@@ -32,7 +32,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
     let F = pool.get(a); if (F) return F;
     const id = pickId(a);
     const i = free.findIndex((f) => f.id === id);
-    F = i >= 0 ? free.splice(i, 1)[0] : createDmut(id, { scene, visible: false });
+    F = i >= 0 ? free.splice(i, 1)[0] : createDmut(id, { scene, visible: false, crew: true });
     pool.set(a, F); return F;
   }
   function release(a) { const F = pool.get(a); if (!F) return; pool.delete(a); F.root.visible = false; F.follow(null); if (free.length < CROWD.POOL) free.push(F); else F.destroy(); }

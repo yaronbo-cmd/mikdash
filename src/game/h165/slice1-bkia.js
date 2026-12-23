@@ -211,14 +211,14 @@ export function makeSlice1(A, X, getM) {
       // his rough stone, waist high, that he dresses
       const st = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.6, 2.2), matCut); const dir = yawOut + s.face; const q = { x: p.x + Math.sin(dir) * 2.4, z: p.z + Math.cos(dir) * 2.4 };
       st.position.set(q.x, A.ground(q.x, q.z) + 0.75, q.z); st.rotation.y = dir; st.castShadow = st.receiveShadow = true; G.add(st);
-      const F = createDmut(idFor('avoda', 3 + k * 5), { scene: G, height: H0, act: 'hammer' });
+      const F = createDmut(idFor('avoda', 3 + k * 5), { scene: G, height: H0, act: 'hammer', crew: true });
       F.root.position.set(p.x, y, p.z); F.root.rotation.y = dir;
       F.ready.then(() => { F.play('hammer', { at: k * 0.37, speed: 0.9 + k * 0.12 }); hammerIn(F); });
         S.workers.push(F);
     });
     // the third: he gathers the chips of the shelf into a basket (bends, picks up, again)
     { const p = w2(-8.8, -3.2), y = A.ground(p.x, p.z), dir = yawOut + Math.PI / 2 + 0.5;
-      const F = createDmut(idFor('avoda', 8), { scene: G, height: H0, act: 'pickup' }); F.root.position.set(p.x, y, p.z); F.root.rotation.y = dir;
+      const F = createDmut(idFor('avoda', 8), { scene: G, height: H0, act: 'pickup', crew: true }); F.root.position.set(p.x, y, p.z); F.root.rotation.y = dir;
       F.ready.then(() => F.play('pickup', { once: false, at: 0.2 })); S.workers.push(F);
       if (kelimOn()) { try { const b = kliMesh('k09-sal-netzarim', { h: 1.1 }); const q = { x: p.x + Math.sin(dir + 0.9) * 1.6, z: p.z + Math.cos(dir + 0.9) * 1.6 }; b.position.set(q.x, A.ground(q.x, q.z), q.z); G.add(b); } catch (e) { /* */ } }
       for (let k = 0; k < 9; k++) { const c = new THREE.Mesh(new THREE.TetrahedronGeometry(0.22 + (k % 3) * 0.08, 0), matCut); const q = { x: p.x + Math.sin(dir) * (1.2 + (k % 4) * 0.4) + (k - 4) * 0.25, z: p.z + Math.cos(dir) * (1.2 + (k % 3) * 0.5) }; c.position.set(q.x, A.ground(q.x, q.z) + 0.1, q.z); c.rotation.set(k, k * 2, 0); c.castShadow = true; G.add(c); } }

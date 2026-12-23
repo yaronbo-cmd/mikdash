@@ -25,7 +25,7 @@ export function makeSlice1Ch(A, X) {
     G.add(tripod);
   }
   const man = (id, act, tool) => {
-    if (!dmutOn()) return null; const F = createDmut(id, { scene: G, height: H0, act });
+    if (!dmutOn()) return null; const F = createDmut(id, { scene: G, height: H0, act, crew: true });
     F.ready.then(() => { F.play(act); if (tool && kelimOn()) { try { const b = F.bone('handR'); if (b) { const k = kliMesh(tool, { h: 1.1 }), sc = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(sc); k.scale.setScalar(1 / Math.max(1e-3, sc.y)); k.rotation.set(Math.PI / 2, 0, 0); k.position.set(0, 0.08 / Math.max(1e-3, sc.y), 0); b.add(k); } } catch (e) { /* */ } } }).catch(() => {});
     S.crew.push(F); return F;
   };

@@ -17,7 +17,7 @@ export function makeCrew(A, X, o = {}) {
   const C = {
     man(key, id, act = 'idle', tool = null) {
       if (!dmutOn()) return null;
-      const F = createDmut(id, { scene: G, height: H0, act }); F.ready.then(() => { F.play(act); F.__tool = tool; F.__toolN = 3; }).catch(() => {});   // (the tool goes on after a few frames: the body is sized on its first update, and the hand's scale is read after that)
+      const F = createDmut(id, { scene: G, height: H0, act, crew: true }); F.ready.then(() => { F.play(act); F.__tool = tool; F.__toolN = 3; }).catch(() => {});   // (the tool goes on after a few frames: the body is sized on its first update, and the hand's scale is read after that)
       S.men[key] = F; return F;
     },
     put(key, p, look) { const F = S.men[key]; if (!F || !p) return; F.root.position.set(p.x, p.y, p.z); if (look) F.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); },

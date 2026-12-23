@@ -41,7 +41,7 @@ export function makeSlice1Ml(A, X, F, W, H, CELL) {
   let cart = null, ox = null;
   if (kelimOn()) try { cart = kliMesh('75-agala-v4', { h: 2.4 }); G.add(cart); } catch (e) { /* */ }
   if (dmutOn()) try { ox = createDmut('shor-masa', { scene: G, height: 2.6, act: 'idle' }); ox.ready.then(() => ox.play('idle')).catch(() => {}); S.crew.push(ox); } catch (e) { ox = null; }
-  const man = (id, act) => { if (!dmutOn()) return null; const Fm = createDmut(id, { scene: G, height: H0, act }); Fm.ready.then(() => Fm.play(act)).catch(() => {}); S.crew.push(Fm); return Fm; };
+  const man = (id, act) => { if (!dmutOn()) return null; const Fm = createDmut(id, { scene: G, height: H0, act, crew: true }); Fm.ready.then(() => Fm.play(act)).catch(() => {}); S.crew.push(Fm); return Fm; };
   const yoav = man('banai-chason', 'idle'), raker = man('uman-bniya', 'push'), roller = man('naar-avoda', 'push'), driver = man('uman-bniya', 'walk');
   const rollerLog = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 3.2, 12), new THREE.MeshStandardMaterial({ color: '#B0A488', roughness: 0.9 })); rollerLog.castShadow = true; G.add(rollerLog);
   const place = (Fm, p, look) => { if (!Fm) return; Fm.root.position.set(p.x, p.y, p.z); if (look) Fm.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); };

@@ -24,7 +24,7 @@ export function makeSlice1Hv(A, X) {
   const logM = new THREE.MeshStandardMaterial({ color: '#8A6236', roughness: 0.9 });
   for (let i = 0; i < 2; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 3.4, 10), logM); l.castShadow = true; G.add(l); S.rollers.push(l); }
   // ── the crew ──
-  const man = (id, act) => { if (!dmutOn()) return null; const F = createDmut(id, { scene: G, height: H0, act }); F.ready.then(() => F.play(act)).catch(() => {}); S.crew.push(F); return F; };
+  const man = (id, act) => { if (!dmutOn()) return null; const F = createDmut(id, { scene: G, height: H0, act, crew: true }); F.ready.then(() => F.play(act)).catch(() => {}); S.crew.push(F); return F; };
   const yoav = man('banai-chason', 'idle'), left = man('uman-bniya', 'walk'), right = man('naar-avoda', 'walk'), roll = null;   // (the roller-boy dropped: a log at his shoulder read as a floating beam)
   // ── his words: a DOM label over his head ──
   let el = null, until = 0;

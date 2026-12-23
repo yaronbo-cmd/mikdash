@@ -279,6 +279,15 @@ function makeBook() {
       // ── tnufa ── stage 3's crews round the soreg's ring (x −211.5…165.5, z ±92; S03.ring), outside the lattice the child sets: post
       //  dressers on the east line north and south of the flight, a rope team bringing a step block to the flight, carpenters at the
       //  lattice panels, levellers on the chel between the ring and the courts' wall, masons on the north, south and west sides
+      // ── tnufa ── the machines and stores (olam/hamon-props.js): [stages, kind, x, z, yaw] — treadwheel cranes over the soreg's corners,
+      //  beam piles and stone carts by the crews (Gemini on build 68: "a crane over the wall, beams and carts by the work")
+      props: [
+        ['3', 'crane', 176, 80, Math.PI], ['3', 'crane', -200, -80, 0], ['3', 'crane', 176, -80, 0],
+        ['3', 'beams', 160, 66, 0], ['3', 'beams', -60, 88, 0], ['3', 'beams', 60, -88, 0],
+        ['3', 'cart', 140, 100, 1.57], ['3', 'cart', -140, -100, 1.57], ['3', 'cart', 196, 30, 0],
+        ['4', 'crane', -74, -100, 0], ['4', 'beams', -80, -76, 0], ['4', 'beams', -66, -76, 0], ['4', 'cart', 0, 40, 1.57],
+        ['5', 'beams', 128, -36, 0], ['5', 'cart', 140, 8, 1.57], ['5', 'beams', 56, -60, 0],
+      ],
       s3: [
         [180, -50, [[180, -54, -1.57, 'hammer'], [180, -46, -1.57, 'hammer']], [[188, -60], [196, -76]]],
         [180, 50, [[180, 46, -1.57, 'hammer'], [180, 54, -1.57, 'hammer']], null],

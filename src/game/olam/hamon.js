@@ -17,6 +17,7 @@
  * steps) and kept. ?hamon=0 = the world as before. ── /m168n ── */
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
+import { createProps } from './hamon-props.js';
 import { PLAN } from '../../city.js';
 import { terrainH } from '../../world.js';
 
@@ -129,6 +130,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   //  stage 2 (BOOK.hamon.s2): each group carries the stages it works in ('0', '1', '2'); stage 1's own list keeps '1', and the quarry
   //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
   const TNUFA = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
+  const PROPS = TNUFA ? createProps(scene, ground, H.props) : null;   // ── tnufa ── the machines and stores (hamon-props.js)
   const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012345' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5'])] : []);
   // ── tnufa ── (ירון 23.12 06:35: "והפועלים הרבים ותחושת הבנייה איפה") every crew grows to a gang like build 68's: a rope team of 8 on
   //  one line, masons in a row of 7 each at his own block, 6 diggers; the new men stand on the group's own line, at fixed places.
@@ -195,6 +197,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     } catch (e) { /* */ }
     // ── tnufa ── (ירון 23.12: "האבן נוחתת על שיירת שוורים… ואז על בקתת המשחקים") while a stage-2 act runs, crews.js's random-placed crews and
     //  its ox train along the courts' north side are off: the fixed crews (s2) and the act's own crew are the work round the child
+    if (PROPS) PROPS.sync(want && !night, stg);
     { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
@@ -214,7 +217,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   function update(dt) {
     const n = !!(life && life.night);
     if (n !== night) { night = n; for (const a of people) if (night) a.visT = 0; else if (!a.hamonLap && !a.s1) a.visT = 1; }
-    train(dt); s1Sync();
+    train(dt); s1Sync(); if (PROPS) PROPS.update(dt);
     if (night) { actors.update(dt); return; }
     // only the people near enough to matter are moved (the far city is quiet to the CPU): within `near` of the camera
     const c = camera.position;

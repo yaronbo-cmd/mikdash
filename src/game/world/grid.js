@@ -238,6 +238,35 @@ function makeBook() {
         [-147, -275, [[-150, -272, 1.0, 'hammer'], [-145, -279, 0.6, 'hammer'], [-152, -279, 1.6, 'hammer']], [[-150, -262], [-158, -248]]],
         [-133, -236, [[-131, -232, -2.2, 'dig'], [-127, -238, -2.0, 'hammer']], [[-126, -226], [-136, -210]]],
       ],
+      // ── tnufa ── (ירון 23.12 05:48: "שלב 0… חסר פועלים ברקע, אין תנופת בנייה… הכול בנ.צ, אף אחד לא זז סתם") stage 0's crews, each at a
+      //  fixed address doing one visible work (the brainstorm's three: road east, surveyors west, the quarry north = stage 1's quarry
+      //  groups above, shown in stage 0 too): clearing the house's place, hammering the survey stakes along the west and south lines,
+      //  dressing the first blocks by the SW corner, levelling the east road; a carrier on a fixed lap between heap and work.
+      s0: [
+        [250, -100, [[246, -104, -1.4, 'dig'], [252, -96, -1.6, 'dig'], [258, -104, -1.8, 'dig']], [[262, -120], [256, -100], [262, -80]]],
+        [250, 60, [[246, 56, -1.5, 'dig'], [254, 64, -1.5, 'dig']], [[262, 40], [262, 70]]],
+        [-282, -40, [[-282, -44, 1.57, 'hammer'], [-282, -36, 1.57, 'hammer']], null],
+        [-282, 120, [[-282, 116, 1.57, 'hammer'], [-282, 124, 1.57, 'hammer'], [-276, 120, 1.57, 'dig']], null],
+        [-120, 382, [[-124, 382, 0, 'hammer'], [-116, 382, 0, 'hammer']], null],
+        [-118, 50, [[-124, 46, 0.4, 'dig'], [-114, 48, -0.3, 'dig'], [-120, 56, 3.0, 'dig']], [[-110, 60], [-96, 70], [-80, 76]]],
+        [-250, 330, [[-254, 326, 0.8, 'hammer'], [-246, 326, 0.6, 'hammer'], [-250, 336, 3.1, 'hammer']], [[-240, 320], [-226, 300]]],
+        [-200, 250, [[-204, 246, 2.5, 'pull'], [-200, 242, 2.5, 'pull'], [-196, 238, 2.5, 'pull']], null],
+        [60, 382, [[56, 382, 0, 'dig'], [64, 382, 0, 'dig']], [[70, 370], [80, 356]]],
+        [-240, -330, [[-244, -334, 2.2, 'hammer'], [-236, -334, 2.0, 'hammer'], [-240, -326, -0.8, 'dig']], [[-230, -340], [-214, -360]]],
+      ],
+      // ── tnufa ── stage 2's crews round the Azarah's ring (x −193…8, z ±76; h146/site2.js), outside the courses the child sets: masons
+      //  dressing blocks on the west and south sides, a rope team hauling a block on its sled along the north side, diggers filling
+      //  behind the south wall, a dressing yard east of the ring; the quarry north (stage 1's groups) keeps cutting.
+      s2: [
+        [-212, -40, [[-212, -44, 1.57, 'hammer'], [-212, -36, 1.57, 'hammer'], [-218, -40, 1.57, 'hammer']], null],
+        [-212, 40, [[-212, 36, 1.57, 'hammer'], [-212, 44, 1.57, 'hammer']], [[-222, 50], [-230, 70]]],
+        [-100, -98, [[-104, -98, 1.57, 'pull'], [-108, -98, 1.57, 'pull'], [-112, -98, 1.57, 'pull'], [-116, -98, 1.57, 'pull']], null],
+        [-40, -96, [[-44, -96, 0, 'hammer'], [-36, -96, 0, 'hammer']], [[-30, -110], [-20, -130]]],
+        [-140, 94, [[-144, 94, 3.14, 'hammer'], [-136, 94, 3.14, 'hammer'], [-140, 100, 3.14, 'hammer']], null],
+        [-60, 96, [[-64, 92, 3.0, 'dig'], [-56, 92, 3.2, 'dig'], [-60, 100, 0, 'dig']], [[-50, 110], [-40, 126]]],
+        [30, -60, [[26, -60, -1.57, 'hammer'], [34, -60, -1.57, 'hammer'], [30, -54, -1.57, 'dig']], [[40, -70], [56, -84]]],
+        [30, 60, [[26, 60, -1.57, 'hammer'], [34, 60, -1.57, 'hammer']], null],
+      ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).

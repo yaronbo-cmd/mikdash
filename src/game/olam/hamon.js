@@ -120,13 +120,18 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
      only while stage 1 is the director's (not during stage 0's survey), gone after. ── */
   // the work in their hands: a rough block before each mason, a heap before each digger, a block on a sled behind the rope team
   // (one instanced mesh, 24 at most; scale 0 = off)
-  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 80);
+  const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95, flatShading: true }), 200);
   STONE.count = 0; STONE.castShadow = STONE.receiveShadow = true; STONE.frustumCulled = false; scene.add(STONE);
   const sM = new THREE.Matrix4(), sQ = new THREE.Quaternion(), sP = new THREE.Vector3(), sS = new THREE.Vector3(), sUp = new THREE.Vector3(0, 1, 0);
   const stoneSet = (i, on) => { const t = STONE.userData[i]; if (!t) return; sQ.setFromAxisAngle(sUp, t.yaw); sP.set(t.x, ground(t.x, t.z) + t.h / 2 - 0.05, t.z); sS.set(on ? t.w : 1e-4, on ? t.h : 1e-4, on ? t.d : 1e-4); sM.compose(sP, sQ, sS); STONE.setMatrixAt(i, sM); STONE.instanceMatrix.needsUpdate = true; };
-  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 80) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
-  const S1 = (H.s1 || []).map(([ax, az, men, carry], g) => {
-    const G = { ax, az, on: false, men: [], stones: [], tick: 0 };
+  const stoneAdd = (x, z, yaw, w, h, d) => { const i = STONE.count; if (i >= 200) return -1; STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
+  // ── tnufa ── (ירון 23.12: "חסר פועלים ברקע… אין תנופת בנייה… והכול בנ.צ") the same fixed crews for stage 0 (BOOK.hamon.s0) and for
+  //  stage 2 (BOOK.hamon.s2): each group carries the stages it works in ('0', '1', '2'); stage 1's own list keeps '1', and the quarry
+  //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
+  const TNUFA = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
+  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2'])] : []);
+  const S1 = ALL.map(([ax, az, men, carry, st], g) => {
+    const G = { ax, az, on: false, men: [], stones: [], tick: 0, st: TNUFA ? st : '1' };
     men.forEach(([x, z, yaw, act], i) => {
       const f = act === 'pull' ? -4.2 : 1.5, sx = x + Math.sin(yaw) * f, sz = z + Math.cos(yaw) * f;
       if (act === 'hammer') G.stones.push(stoneAdd(sx, sz, yaw + 0.2 * i, 1.9, 0.95, 1.2));
@@ -157,10 +162,10 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   let s1T = 0;
   const s1Sync = () => {
     const now = performance.now(); if (now < s1T) return; s1T = now + 700;   // (wall time: a slow frame's capped dt must not stretch the wait)
-    let want = false, act = false, tx = 0, tz = 0;
+    let want = false, act = false, tx = 0, tz = 0, stg = '1';
     try {
       const H9 = globalThis.__T && __T.game && __T.game.h109;
-      if (H9 && H9.owns && H9.owns() && H9.site === 'har') { const pk = H9.pack; want = !(pk && (pk.name === 'התכנון' || pk.crews)); act = !!(H9.acting && H9.acting()); }
+      if (H9 && H9.owns && H9.owns() && H9.site === 'har') { const pk = H9.pack; want = !(pk && (pk.name === 'התכנון' || pk.crews)); act = !!(H9.acting && H9.acting()); if (pk && pk.name === 'התכנון') { want = TNUFA; stg = '0'; } }
       // the later stages whose director pack names no crews of its own (02–04 rebuilt, the chambers, the altar, the laver, the Ulam,
       // the Heichal): three of the computer's crews at the stage's own site (crews.js SITES: its stands, pile and crane, built for
       // that stage), as the packs of the wall, the soreg, the gates and the women's court do. Not in the Holy of Holies (its
@@ -168,12 +173,13 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       else if (H9 && H9.owns && H9.owns() && crews && crews.setCrews && !/^(har|kodesh|mishmar)$/.test(H9.site)) {
         const pk = H9.pack, s = crews.stats && crews.stats.sites && crews.stats.sites[H9.site];
         if (!(pk && Array.isArray(pk.crews)) && (!s || !s.crews)) crews.setCrews(H9.site, 3, [0, 1, 2]);
+        if (TNUFA && H9.site === 'wall') { want = true; stg = '2'; act = !!(H9.acting && H9.acting()); }   // ── tnufa ──
       }
       const c = globalThis.__T && __T.controls; if (c) { tx = c.target.x; tz = c.target.z; }
     } catch (e) { /* */ }
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
-      const on = want && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
+      const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12);   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
       if (on === G.on) continue;
       G.on = on;
       for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;
@@ -196,7 +202,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     for (const A of acts) { const a = A.a, dx = a.x - c.x, dz = a.z - c.z; if (dx * dx + dz * dz < near2 * 4) A.update(dt); }
     actors.update(dt);
   }
-  const api = { update, setCamera(c) { camera = c || cam0; actors.setCamera(camera); }, get stats() { return { people: people.length, shown: people.filter((a) => a.vis > 0.5).length, night }; }, _actors: actors, _stone: STONE };
+  const api = { update, setCamera(c) { camera = c || cam0; actors.setCamera(camera); }, get stats() { return { people: people.length, shown: people.filter((a) => a.vis > 0.5).length, night, groups: S1.map((G) => G.st + (G.on ? '+' : '-')).join(' ') }; }, _actors: actors, _stone: STONE };
   globalThis.__HAMON = api;
   return api;
 }

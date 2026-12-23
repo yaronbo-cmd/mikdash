@@ -81,11 +81,11 @@ export function makeSlice1Hv(A, X) {
     // his words
     if (M.wraps > 0 && !S.last.wraps) say('wrap', 'מרגיש? החבל נמתח והאבן מאטה');
     if (fast) say('fast', 'מהר מדי! עוד כריכה, מהר');
-    if (M.s >= M.L() - 8) say('bed', 'הערימה. לאט, לאט… עכשיו');
+    if (M.s >= M.L() - 8) say('bed', 'מתחת למנוף. לאט, לאט… עכשיו');
     S.last.wraps = M.wraps;
     sayFrame();
   }
-  function done(gold) { say('', gold ? 'חנייה רכה! הבנאים יקבלו אותה שלמה' : 'הגענו. בפעם הבאה ננסה רך יותר', 3200); for (const F of S.crew) try { F.play('cheer', { restart: true, once: true }); } catch (e) { /* */ } }
+  function done(gold) { say('', gold ? 'חנייה רכה מתחת לוו! המנוף ירים אותה לחומה' : 'הגענו. בפעם הבאה ננסה רך יותר', 3200); for (const F of S.crew) try { F.play('cheer', { restart: true, once: true }); } catch (e) { /* */ } }
   function dispose() { try { el && el.remove(); } catch (e) { /* */ } }
   return { frame, done, dispose, say };
 }

@@ -31,6 +31,8 @@ function cart(G) {
   for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 2), STONE); s.position.set(0, 2.6, (i - 1) * 2.2); s.castShadow = true; G.add(s); }
   bar(G, [0, 1.6, 3.5], [0, 1.2, 8], 0.15, WOOD);
 }
+/** one piece alone (an act's own scene): its group, and the crane's wheel to turn */
+export function propMesh(kind) { const G = new THREE.Group(); let wheel = null; if (kind === 'crane') wheel = crane(G); else if (kind === 'beams') beams(G); else if (kind === 'cart') cart(G); return { G, wheel }; }
 export function createProps(scene, ground, list) {
   const items = [];
   for (const [st, kind, x, z, yaw] of list || []) {

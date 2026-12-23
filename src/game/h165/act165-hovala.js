@@ -16,7 +16,9 @@ import { roadOf } from '../h139/act-hovala.js';
 import { BOOK } from '../world/grid.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 import { slice1On } from './slice1-bkia.js';   // ── prusa1 ──
-import { makeSlice1Hv } from './slice1-hovala.js';   // ── prusa1 ── the hauling in the living world: a real rope, the crew, יואב (?slice1=0: as 165) ── /prusa1 ──   // ── m168g ── the Meshy stone sledge (79) in place of the box
+import { makeSlice1Hv } from './slice1-hovala.js';
+import { propMesh } from '../olam/hamon-props.js';
+const TNU1 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── prusa1 ── the hauling in the living world: a real rope, the crew, יואב (?slice1=0: as 165) ── /prusa1 ──   // ── m168g ── the Meshy stone sledge (79) in place of the box
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 const ZONE = { L: 288, R: 352 };
@@ -76,6 +78,9 @@ export const HOVALA165_ACT = {
         // ── /m168g ──
         place(A);
         if (slice1On()) try { SL = makeSlice1Hv(A, X); } catch (e) { SL = null; }   // ── prusa1 ──
+        // ── tnufa (23.12, round 3: "the end of the road must be the crane's foot, not a heap") the treadwheel crane stands at the bed's end,
+        //  its rope down over the bed: the stone parks under the hook that will lift it ── ?tnufa=0: the bed alone
+        if (slice1On() && TNU1) try { const e = at(road, M.L() + 14), C = propMesh('crane'); C.G.position.set(e.x, A.ground(e.x, e.z), e.z); C.G.rotation.y = Math.atan2(-Math.cos(e.h), -Math.sin(e.h)); A.G.add(C.G); A.craneW = C.wheel; } catch (e) { /* */ }
       },
       cam(A) { return view(A); },
       dispose() { try { SL && SL.dispose(); } catch (e) { /* */ } },   // ── prusa1 ──
@@ -130,7 +135,7 @@ export const HOVALA165_ACT = {
           if (e.k === 'perfectRun') { try { X.perfect('ירידה מושלמת!', A.at()); } catch (er) { /* */ } }
         }
         // the ground under the stone: its name once, when it changes (the road's own look says it first)
-        const g = M.s >= M.L() - HV.bed ? 'b' : M.groundAt(M.s); if (g !== S.lastG) { S.lastG = g; if (g === 'b') A.hint = 'הערימה: המצע הרך בולם. נכנסים לאט'; }
+        const g = M.s >= M.L() - HV.bed ? 'b' : M.groundAt(M.s); if (g !== S.lastG) { S.lastG = g; if (g === 'b') A.hint = TNU1 ? 'רגל המנוף: המצע הרך בולם. נכנסים לאט מתחת לוו' : 'הערימה: המצע הרך בולם. נכנסים לאט'; }
         S.shake = M.v > HV.flow[1] ? Math.min(1, (M.v - HV.flow[1]) / 0.5) : 0;
         place(A); slFrame(dt, A);
         const v = view(A); try { X.track(v.eye, v.aim, 2.2); } catch (er) { /* */ }

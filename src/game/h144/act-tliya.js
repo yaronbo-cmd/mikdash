@@ -14,6 +14,7 @@
 import { makeTliya, TL } from './m-tliya.js';
 import { SW, mag } from './m-swing.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, loupe, loupeAt, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, LEAF_W, frameOf, pivotOf, mats } from './act4.js';
+const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
 const WEDGE_DEG = [0, 120, 240];
 export const TLIYA_ACT = {
@@ -55,7 +56,7 @@ export const TLIYA_ACT = {
         }
         A.stand = { x: F.c, z: F.inn(10) };
       },
-      cam(A) { return gateCam(gk, { d: 40, up: 12 }); },
+      cam(A) { return gateCam(gk, TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },   // ── tnufa ── (Gemini: a 20-amah gate looked like a house door; the child must be seen at its foot)
       ready(A) {
         A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = lp(A); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => actPt(A), left: () => leftPt(A), again: () => againPt(A), loupe: () => lp(A), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w), edgeAt: (th) => { const P = pivotOf(gk, M.leaf), r = LEAF_W - 0.4; return S(A, { x: P.x + Math.cos(th) * r * (M.leaf ? -1 : 1), y: FLOOR + 9, z: P.z + Math.sin(th) * r * F.k }); } };
         A.hint = A.lv === 3 ? 'נוגעים בחור שבכנף' : 'נוגעים בציר: בדיקה';

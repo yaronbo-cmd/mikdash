@@ -13,6 +13,7 @@
 import { makeKanaf, KN } from './m-kanaf.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, sweepStart, sweepMove, loupe, loupeAt, board, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
+const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
 const PW = (5 - 0.25) / 6;
 const BAT_Y = [3, 10.15, 17.3], PEG_U = [0.9, 2.5, 4.1];
@@ -60,7 +61,7 @@ export const KANAF_ACT = {
         A.light = A.box(0.08, LEAF_H, 0.5, Ms.light, 0, FLOOR + LEAF_H / 2, F.zp); A.light.visible = false;
         A.stand = { x: F.c, z: F.inn(9) };
       },
-      cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, { d: 40, up: 12 }); },
+      cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },
       ready(A) {
         A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => actPt(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
         A.hint = A.lv === 3 ? 'הקורה אל הגומה שבאבן' : 'הלוח מול השקעים, ודוחפים';

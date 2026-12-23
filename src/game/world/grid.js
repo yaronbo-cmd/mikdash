@@ -286,7 +286,7 @@ function makeBook() {
         ['3', 'beams', 140, 62, 0], ['3', 'beams', -60, 88, 0], ['3', 'beams', 60, -88, 0],
         ['3', 'cart', 140, 100, 1.57], ['3', 'cart', -140, -100, 1.57], ['3', 'cart', 196, 30, 0],
         ['4', 'crane', -74, -100, 0], ['4', 'beams', -80, -76, 0], ['4', 'beams', -66, -76, 0], ['4', 'cart', 0, 40, 1.57],
-        ['5', 'beams', 128, -36, 0], ['5', 'cart', 140, 8, 1.57], ['5', 'beams', 56, -60, 0],
+        ['5', 'beams', 128, -36, 0], ['5', 'cart', 140, 8, 1.57], ['5', 'beams', 56, -60, 0], ['5', 'beams', 56, 60, 0], ['5', 'beams', 76, -60, 0],
       ],
       s3: [
         [180, -50, [[180, -54, -1.57, 'hammer'], [180, -46, -1.57, 'hammer']], [[188, -60], [196, -76]]],
@@ -343,6 +343,9 @@ function makeBook() {
         // the lamps' plaza: bases set, ropes stretched, jars of oil made ready round the great lamp
         [73.5, 34, [[69, 34, 3.14, 'pull'], [78, 34, 3.14, 'pull']], null],
         [62, 24, [[62, 20, 1.57, 'hammer'], [62, 28, 1.57, 'dig']], null],
+        // (Gemini's loop "מהלשכה אל האור": the clean wood goes up to the gallery) a carrier from the wood chamber to each gallery wall
+        [118, -44, [[118, -46, 3.14, 'dig']], [[116, -42], [96, -50], [72, -52]]],
+        [118, -34, [[120, -30, 3.14, 'dig']], [[116, -34], [100, 10], [72, 52]]],
       ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down

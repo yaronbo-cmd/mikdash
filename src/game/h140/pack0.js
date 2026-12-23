@@ -174,7 +174,7 @@ async function endingV2(X, M) {
   const gold = new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0, depthWrite: false, depthTest: false, side: T.DoubleSide });
   for (const sg of allSegs()) groundLine(X, G, gold, { x: sg[0], z: sg[1] }, { x: sg[2], z: sg[3] }, 7, 0.7);
   const H = BOOK.s00.oldhouse, hx = (H.x0 + H.x1) / 2, hy = W0.house ? W0.house.y0 : shownGround(X, hx, 0);
-  X.line('המדידה, התוכנית והאבנים מוכנות. והבית הישן עומד שלם באמצע', 0);
+  X.line(DOCS.includes('kamut') ? 'המדידה, התוכנית והאבנים מוכנות. והבית הישן עומד שלם באמצע' : 'המדידה והתוכנית מוכנות, והעגלות כבר מועמסות. והבית הישן עומד שלם באמצע', 0);   // ── bitul 0–2 ── ── /bitul ──
   X.shot([hx + 150, hy + 120, 140], [hx, hy + 20, 0], 1.6);
   const t0 = performance.now(), fade = () => { const k = Math.min(1, (performance.now() - t0) / 1800); gold.opacity = 0.9 * k; if (k < 1) requestAnimationFrame(fade); }; requestAnimationFrame(fade);
   await tapOr(X, 1800);
@@ -305,7 +305,7 @@ export function makePack00(env = {}, base = makePack01) {   // ── ichud ─�
     unitEnd(m, M) {
       if (!m || !m.s0) return P1.unitEnd(m, M);
       const L = M.st.last || {};
-      if (L.mount) return { title: 'ההר מוכן לבנייה!', sub: V2 ? 'המדידה, התוכנית והאבנים, בכל ארבעת האזורים' : 'ארבעת המסמכים, בכל ארבעת האזורים', bonus: 'ההר מוכן לבנייה' };
+      if (L.mount) return { title: 'ההר מוכן לבנייה!', sub: V2 ? (DOCS.includes('kamut') ? 'המדידה, התוכנית והאבנים, בכל ארבעת האזורים' : 'המדידה והתוכנית, בכל ארבעת האזורים') : 'ארבעת המסמכים, בכל ארבעת האזורים', bonus: 'ההר מוכן לבנייה' };
       if (L.gold && L.gold.length && M.st.s0.ended) return { title: `${RN(L.gold[0])}: מוכן לבנייה`, sub: V2 ? 'כל הפעולות של האזור מוכנות' : 'ארבעת המסמכים של האזור. הקווים שלו בזהב מלא', bonus: `גיליון ${RN(L.gold[0])}` };
       return null;
     },

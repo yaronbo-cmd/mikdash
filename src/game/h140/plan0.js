@@ -13,7 +13,8 @@
  * The save: G.h139.s0 (the stage-01 save holds it: one director, one pack). */
 import { s0v2On } from '../s0v2/on.js';   // ── s0v2 ── (23.12: the rebuilt stage 0 has three actions, no approvals board; ?s0new=0 = the four documents) ── /s0v2 ──
 export const V2 = s0v2On();
-export const DOCS = Object.freeze(V2 ? ['seker', 'gram', 'kamut'] : ['seker', 'gram', 'kamut', 'ishur']);
+import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── (stage 0 = the measuring and the plan; the carts to the yard crew; #tnufa=0 = three) ── /bitul ──
+export const DOCS = Object.freeze(V2 ? (CUT012 ? ['seker', 'gram'] : ['seker', 'gram', 'kamut']) : ['seker', 'gram', 'kamut', 'ishur']);
 export const REGIONS = Object.freeze(['sw', 's', 'e', 'n']);
 export const PLAN0 = Object.freeze(DOCS.flatMap((k) => [1, 2, 3].map((lv) => ({ k, id: k + lv, lv, work: k, s0: true }))).map((m, i) => Object.freeze({ ...m, n: 100 + i })));
 export const TITLES0 = Object.freeze(V2 ? { seker: 'מדידת ההר', gram: 'תוכנית הבית', kamut: 'מוכנים לבנייה' } : { seker: 'דו"ח 0: סקר ההר', gram: 'הגרמושקה', kamut: 'כתב הכמויות', ishur: 'לוח האישורים' });

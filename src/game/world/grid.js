@@ -287,6 +287,9 @@ function makeBook() {
         ['3', 'cart', 140, 100, 1.57], ['3', 'cart', -140, -100, 1.57], ['3', 'cart', 196, 30, 0],
         ['4', 'crane', -74, -100, 0], ['4', 'beams', -80, -76, 0], ['4', 'beams', -66, -76, 0], ['4', 'cart', 0, 40, 1.57],
         ['5', 'beams', 128, -36, 0], ['5', 'cart', 140, 8, 1.57], ['5', 'beams', 56, -60, 0], ['5', 'beams', 56, 60, 0], ['5', 'beams', 76, -60, 0],
+        ['6', 'crane', 66, -34, 0], ['6', 'beams', 58, 18, 0], ['6', 'cart', 72, -10, 1.57], ['6', 'crane', -2, 26, Math.PI],
+        ['7', 'crane', -108, 46, 0], ['7', 'beams', -122, 50, 0], ['7', 'cart', -60, 48, 1.57],
+        ['8', 'cart', -8, -30, 1.57], ['8', 'cart', -8, 24, 1.57], ['8', 'beams', -62, 22, 0], ['8', 'crane', -14, 34, Math.PI],
       ],
       s3: [
         [180, -50, [[180, -54, -1.57, 'hammer'], [180, -46, -1.57, 'hammer']], [[188, -60], [196, -76]]],
@@ -346,6 +349,33 @@ function makeBook() {
         // (Gemini's loop "מהלשכה אל האור": the clean wood goes up to the gallery) a carrier from the wood chamber to each gallery wall
         [118, -44, [[118, -46, 3.14, 'dig']], [[116, -42], [96, -50], [72, -52]]],
         [118, -34, [[120, -30, 3.14, 'dig']], [[116, -34], [100, 10], [72, 52]]],
+      ],
+      // ── tnufa 6–8 (ירון 23.12 "סער 6-8 באותו נוהל"; Gemini: crews by the ramp, the steps and the gate; the chambers' court; the altar)
+      // stage 6, Nikanor: the ramp's rope team, masons in the steps' yard, a carrier from the yard to the steps, scaffold masons on the
+      // gate house north and south, the doors' supply from the east gate
+      s6: [
+        [60, 12, [[58, 12, -1.57, 'pull'], [62, 14, -1.57, 'pull'], [66, 12, -1.57, 'pull']], null],
+        [40, -16, [[38, -18, 0.6, 'hammer'], [43, -15, -0.6, 'hammer'], [40, -20, 0, 'dig']], null],
+        [36, -12, [[38, -12, -1.57, 'dig']], [[40, -12], [30, -6], [24, -2]]],
+        [-2, -18, [[-4, -18, 1.57, 'hammer'], [0, -19, 1.57, 'hammer']], null],
+        [-2, 18, [[-4, 18, 1.57, 'hammer'], [0, 19, 1.57, 'climb']], null],
+        [110, 8, [[112, 8, -1.57, 'dig']], [[128, 8], [96, 10], [70, 12]]],
+      ],
+      // stage 7, the chambers: masons along the north court wall under the Gazit and the Golah, a water carrier between them, diggers
+      s7: [
+        [-90, 52, [[-92, 52, 3.14, 'hammer'], [-88, 53, 3.14, 'hammer']], null],
+        [-72, 52, [[-74, 52, 3.14, 'hammer'], [-70, 52, 3.14, 'dig']], null],
+        [-139, 52, [[-141, 52, 3.14, 'pull'], [-137, 52, 3.14, 'pull']], null],
+        [-115, 50, [[-117, 50, 1.57, 'dig']], [[-135, 52], [-115, 49], [-95, 51]]],
+        [-150, -62, [[-152, -62, 0, 'hammer'], [-148, -61, 0, 'hammer']], null],
+      ],
+      // stage 8, the altar's foundation: lime mixers west of the frame, stone carriers from the cart to the frame's edge, masons at corners
+      s8: [
+        [-62, -26, [[-63, -27, 0.8, 'dig'], [-60, -28, -0.8, 'dig']], null],
+        [-14, -28, [[-12, -28, -1.57, 'dig']], [[-10, -30], [-20, -24], [-30, -22]]],
+        [-14, 20, [[-12, 20, -1.57, 'dig']], [[-10, 22], [-18, 18], [-30, 15]]],
+        [-58, 16, [[-58, 18, 0.8, 'hammer'], [-56, 18, 0, 'hammer']], null],
+        [-20, -24, [[-19, -24, -0.8, 'hammer'], [-18, -22, -1.57, 'pull']], null],
       ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down

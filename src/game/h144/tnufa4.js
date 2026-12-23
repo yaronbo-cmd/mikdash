@@ -26,7 +26,7 @@ function tower(G, x, z, y0, H, k) {
   }
 }
 /** the yard round gate gk; returns { frame(dt), dispose() } */
-export function gateYard(A, X, gk) {
+export function gateYard(A, X, gk, o = {}) {
   if (!TNU4 || !gk) return null;
   const G = new THREE.Group(); A.G.add(G);
   let F; try { F = frameOf(gk); } catch (e) { return null; }
@@ -50,10 +50,31 @@ export function gateYard(A, X, gk) {
   // carpenters at the pile
   C.man('c0', 'uman-bniya', 'hammer', '23-patish-v4'); C.put('c0', { x: px - 3, y: y0, z: pz + k * 2 }, { x: px - 3, y: 0, z: pz });
   C.man('c1', 'naar-avoda', 'dig'); C.put('c1', { x: px + 3, y: y0, z: pz + k * 2 }, { x: px + 3, y: 0, z: pz });
+  // ── the delivery (tliya): the wing, lying on three rollers, comes along the court from the carpenters' side to the gate's foot,
+  //  four men ahead on its rope; at the foot it is raised (fades) and the act's own leaf stands in the opening
+  let DV = null;
+  if (o.delivery) {
+    const W = new THREE.Group(); G.add(W);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(LEAF_H * 0.5, 0.42, 5), new THREE.MeshStandardMaterial({ color: '#9A6A3C', roughness: 0.9, transparent: true }));
+    leaf.position.y = 1.05; leaf.castShadow = true; W.add(leaf);
+    for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(LEAF_H * 0.5 + 0.1, 0.25, 0.3), new THREE.MeshStandardMaterial({ color: '#5A3A20' })); b.position.set(0, 1.3, -2 + i * 1.33); W.add(b); }
+    const rollers = [-3, 0, 3].map((x) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 6, 10), new THREE.MeshStandardMaterial({ color: '#6E4E30' })); r.rotation.x = Math.PI / 2; r.position.set(x, 0.4, 0); W.add(r); return r; });
+    const z0 = F.inn(14), xFrom = F.c - 46, xTo = F.c - 6;
+    DV = { W, leaf, rollers, z0, xFrom, xTo, T: 6.5, t: 0 };
+    W.position.set(xFrom, y0, z0);
+    ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => C.man(k2, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'));
+  }
   let t = 0;
   return {
     frame(dt) {
       t += dt; C.frame(dt);
+      if (DV) {
+        DV.t += dt; const u = Math.min(1, DV.t / DV.T), e = u * u * (3 - 2 * u), x = DV.xFrom + (DV.xTo - DV.xFrom) * e;
+        DV.W.position.x = x; for (const r of DV.rollers) r.rotation.y += dt * 2.5 * (1 - u);
+        ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.8 : -0.8) }; C.put(k2, p, { x: p.x + 3, y: 0, z: p.z }); C.act(k2, u < 1 ? 'pull' : 'idle'); });
+        C.rope('dv', { x: x + LEAF_H * 0.25, y: y0 + 1.2, z: DV.z0 }, { x: x + 8 + 3 * 2.2, y: y0 + 1.3, z: DV.z0 });
+        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { DV.W.visible = false; DV = null; } }
+      }
       const last = team[team.length - 1], sway = Math.sin(t * 1.3) * 0.4;
       C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + 1.3 + sway * 0.2, z: team[0].z });
       C.rope('r2', { x: team[0].x, y: y0 + 1.3, z: team[0].z }, { x: last.x - 1.5, y: y0 + 1.0, z: last.z + k * 1.5 });

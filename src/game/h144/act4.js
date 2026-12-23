@@ -77,7 +77,7 @@ export function endAll(A) { for (const f of A.onEnd || []) { try { f(); } catch 
 export function act4(m, X, def) {
   const d0 = def.dispose;
   let YD = null, ydTried = false;   // ── tnufa (23.12): the gate's building yard, see tnufa4.js ──
-  { const f0 = def.frame; def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!ydTried) { ydTried = true; YD = gateYard(A, X, gateOfWork(m, X)); } if (YD) YD.frame(dt); } catch (e) { /* */ } return r; }; }
+  { const f0 = def.frame; def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!ydTried) { ydTried = true; YD = gateYard(A, X, gateOfWork(m, X), { delivery: !!def.tnuDelivery }); } if (YD) YD.frame(dt); } catch (e) { /* */ } return r; }; }
   def.dispose = (A) => { try { d0 && d0(A); } catch (e) { /* */ } try { YD && YD.dispose(); } catch (e) { /* */ } endAll(A); };
   return act3d(m, X, def);
 }

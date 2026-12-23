@@ -304,6 +304,7 @@ export const TLIYA_ACT = {
       for (const i of [0, 1]) A.disc(P.x + P.R * 0.55, P.y + (i ? 1 : -1) * P.R * 0.55, 13, 'rgba(70,60,50,.8)', '#FFD24A', 2);
     }
     void mag; void FLOOR;
+    def.tnuDelivery = true;   // ── tnufa ── (Gemini stage 4: the wing comes from the carpenters' yard on rollers, then is hung)
     return act4(m, X, def);
   },
 };

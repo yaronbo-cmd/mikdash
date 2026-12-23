@@ -9,6 +9,7 @@
  * a tap on a pocket's pole brings it up. A crack in the plaster that grows, the seat that moves away: what the lean looks like.
  *   KELONSA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── ayin 9–15 ── ── /ayin ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as K from './kelonsa-model.js';
@@ -112,7 +113,7 @@ function make(m, X) {
     own('pole' + S.cur, true); buildRail(S.cur); buildScaffold(S.cur); buildWaiting();
     // (level 1: the place's shadow — where the locked pole lies)
     ghost.visible = lv === 1; ghost.scale.set(KS.len, 2 * KS.r, 2 * KS.r); ghost.position.set((KS.lock.w + KS.lock.e) / 2, KS.y, S.cur);
-    try { X.stages.hero.place({ x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }
+    try { X.stages.hero.place(TNU_CUT ? { x: HW.x1 + 1.8, z: S.cur + KS.r + 1.2, face: [-86.5, S.cur] } : { x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }   // ── ayin 9–15 ── (the physics eye: the pole ran through his legs and his back was in the wall: he stands clear of both) ── /ayin ──
   }
   gear();
   // ── the screen: the strap and the ring where they are now

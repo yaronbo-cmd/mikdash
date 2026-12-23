@@ -454,12 +454,39 @@ export function createActors(ctx) {
   let T = 0;
   let enabled = true;
   let NOGO = [];   // ── h117 ── [[x0, z0, x1, z1], …] ── /h117 ──
+  // ── ayin 9–15 (23.12.2026) ── the physics eye saw figures standing inside each other (stage 9's corner crew, stage 10's ramp,
+  // stage 12's laver pit): every 0.2 s two shown figures closer than SEP_R are pushed apart (a walker is not pushed, the one who
+  // stands gives way; a figure that an act holds in place each frame is put back by it). ?tnufa=0 = as before.
+  const SEP = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+  const SEP_R = 0.62;
+  function separate() {   // (every layer's figures together: the crews', the crowd's, a pack's own, FIGS)
+    const G = new Map(), key = (x, z) => (Math.floor(x) * 73856093) ^ (Math.floor(z) * 19349663);
+    const ALL = []; for (const F of FIGS) { if (F.scene !== scene) continue; for (const a of F.list) ALL.push(a); }
+    for (let i = 0; i < ALL.length; i++) { const a = ALL[i]; a._si = i; if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue; const k = key(a.x, a.z); let b = G.get(k); if (!b) G.set(k, (b = [])); b.push(a); }
+    for (const a of ALL) {
+      if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue;
+      const fx = Math.floor(a.x), fz = Math.floor(a.z);
+      for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+        const b = G.get(key(fx + dx, fz + dz)); if (!b) continue;
+        for (const o of b) {
+          if (o._si <= a._si) continue;
+          let ex = o.x - a.x, ez = o.z - a.z; const d = Math.hypot(ex, ez); if (d >= SEP_R) continue;
+          if (d < 1e-4) { const t = (a._si * 2.399) % (Math.PI * 2); ex = Math.cos(t); ez = Math.sin(t); } else { ex /= d; ez /= d; }
+          const need = SEP_R - d, ma = a.path ? 0.5 : 1, mo = o.path ? 0.5 : 1;
+          const ka = (need * ma) / (ma + mo), ko = (need * mo) / (ma + mo);
+          a.x -= ex * ka; a.z -= ez * ka; o.x += ex * ko; o.z += ez * ko;
+        }
+      }
+    }
+  }
+  // ── /ayin ──
   function update(dt) {
     T += dt;
     if (!enabled) { rigEnd(items, 0); if (CD) CD.frame([], null, dt); return; }
     let cx = 0, cy = 0, cz = 0;
     if (camera) { camera.updateMatrixWorld(); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); cx = camera.position.x; cy = camera.position.y; cz = camera.position.z; }
     let KEEP = null; try { const K = globalThis.__H109_KEEP, H9 = globalThis.__T && __T.game && __T.game.h109; if (K && H9 && H9.acting && H9.acting()) KEEP = [K[0] - 70, K[1] - 70, K[2] + 70, K[3] + 70]; } catch (e) { /* */ }   // ── bitul 0–2 ── ── /bitul ──
+    if (SEP) { const nowS = performance.now(); if (nowS - SEP_LAST.t > 200) { SEP_LAST.t = nowS; separate(); } }   // ── ayin 9–15 ── ── /ayin ──
     let ni = 0;
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
@@ -634,3 +661,4 @@ export function createActors(ctx) {
 }
 /** ── h128 ── the registry of figure layers (createActors adds each one) ── /h128 ── */
 export const FIGS = new Set();
+const SEP_LAST = { t: 0 };   // ── ayin 9–15 ── (one separation pass for all the layers, five times a second) ── /ayin ──

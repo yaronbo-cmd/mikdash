@@ -18,6 +18,7 @@
  *  · the camera over the kohen's right shoulder, ~28° down, easing in from the walking view (act3d's shot, 1.8 s).
  * `?slice1=0` restores the act exactly as build 165 had it (every old line is kept in act165-bkia.js). ── /slice1 ── */
 import * as THREE from 'three';
+import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { createDmut, idFor, GOVA, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 
@@ -229,7 +230,7 @@ export function makeSlice1(A, X, getM) {
   //  in a bubble over his head (a word, not a lecture). ──
   function partner() {
     if (!dmutOn()) return;
-    const H0 = GOVA.adam * 1.25, q = w2(K.halfL + 1.2, K.D / 2 - 2.5 * K.unit + 0.6), c = w2(0, K.D / 2 - 2.5 * K.unit);
+    const H0 = GOVA.adam * 1.25, q = w2(K.halfL + (CUT012 ? 0.45 : 1.2), K.D / 2 - 2.5 * K.unit + 0.6)   /* ── bitul 0–2 ── (the physics eye 23.12: 0.3 amot from the slab's edge, a foot over the drop; now a full amah in) ── /bitul ── */, c = w2(0, K.D / 2 - 2.5 * K.unit);
     const F = createDmut('banai-chason', { scene: G, height: H0, act: 'idle' });   // (a worker, not a young kohen)
     F.root.position.set(q.x, S.top, q.z); F.root.rotation.y = Math.atan2(c.x - q.x, c.z - q.z);
     F.ready.then(() => { F.play('idle'); hammerIn(F); });

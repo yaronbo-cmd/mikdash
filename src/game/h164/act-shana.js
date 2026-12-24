@@ -359,9 +359,12 @@ export const PESACH2_ACT = stationAct({
 /* ───────── יא שלוש הקופות ───────── */
 const bigAt = (A, b) => ({ x: A.W / 2 + (b - 1) * Math.min(220, A.W * 0.26), y: 230 });
 const smallAt = (A, k) => ({ x: A.W / 2 + (k - 1) * Math.min(150, A.W * 0.18), y: A.H - 140 });
-const SLOT = { floor: { x: 0.72, y: 0.78 }, niche: { x: 0.72, y: 0.43 }, peg: { x: 0.9, y: 0.5 } };
+const SLOT = { floor: { x: 0.72, y: 0.78 }, niche: { x: 0.72, y: 0.43 }, peg: OR && TMUNA ? { x: 0.555, y: 0.35 } : { x: 0.9, y: 0.5 } };   // ── tzevet-10 ── (the peg hung before the pilgrims' faces: now on the bare wall)
 const slotRect = (A, k) => ({ x: A.W * SLOT[k].x - 60, y: A.H * SLOT[k].y - 40, w: 120, h: 80 });
 const itemAt = (A, i) => ({ x: A.W * 0.28 + (i % 2 ? 36 : -36), y: 170 + Math.floor(i / 2) * Math.min(70, (A.H - 230) / 3) });   // (two by two on the body: one above the other they lay on each other)
+// ── tzevet-10 ── he stands on the chamber's floor, as tall as the men beside him, and each thing is where a man wears it
+const GUF = (A) => ({ x: A.W * 0.28, y: A.H * 0.9, h: Math.max(270, A.H * 0.6) }), ON = { tefillin: [-0.05, -0.95], amulet: [0.05, -0.74], tunic: [-0.1, -0.56], hem: [0.1, -0.34], shoe: [-0.07, -0.05], sandal: [0.07, -0.05] };
+const wornAt = (A, i, id) => { if (!(OR && TMUNA) || !ON[id]) return itemAt(A, i); const b = GUF(A); return { x: b.x + ON[id][0] * b.h, y: b.y + ON[id][1] * b.h }; };
 const ITEM = { sandal: '🩴', shoe: '👞', tefillin: '📦', amulet: '🧿', hem: '🧥', tunic: '👕' };
 const ROADV = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
 const coinAt = (A, kind, i) => ({ x: 60 + (i % 6) * 34, y: A.H / 2 + (kind === 'dinar' ? -40 : 40) + Math.floor(i / 6) * 30 });
@@ -381,7 +384,7 @@ export const KUPOT_ACT = stationAct({
       if (f.x < A.W * 0.42) { const k = f.y < A.H / 2 ? 'dinar' : 'maah'; if (D.put(k) != null) A.snd('pop'); }
       return null;
     }
-    if (D.phase === 'strip') { for (let i = 0; i < D.body.length; i++) { const p = itemAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 34) { f.data = { id: D.body[i] }; return 'item'; } } return null; }
+    if (D.phase === 'strip') { for (let i = 0; i < D.body.length; i++) { const p = wornAt(A, i, D.body[i]); if (Math.hypot(f.x - p.x, f.y - p.y) < 34) { f.data = { id: D.body[i] }; return 'item'; } } return null; }
     if (D.phase === 'ask') { if (hitBtn(f, S.ask)) { const r = D.ask(); A.snd(r === 'clash' ? 'thud' : 'ui'); } return null; }
     if (D.phase === 'rsg') { if (f.x > A.W / 2) { const r = D.push(); if (r) A.snd(r === 'pushed' ? 'starPop' : 'thud'); } return null; }
     if (D.phase === 'pick') { for (let b = 0; b < 3; b++) { const p = bigAt(A, b); if (Math.hypot(f.x - p.x, f.y - p.y) < 70) { const r = D.pick(b); A.snd(r === 'ok' ? 'pop' : 'ui'); return null; } } return null; }
@@ -454,9 +457,8 @@ export const KUPOT_ACT = stationAct({
     }
     if (OR && TMUNA && (D.phase === 'strip' || D.phase === 'ask')) {   // ── tzevet-10 ── (the man himself, a niche, a peg and a mat)
       for (const k of Object.keys(SLOT)) { const r = slotRect(A, k); K.place(A, k, r); D.shelf.filter((id) => SUSPECT[id] === k).forEach((id, j) => K.thingOf(A, id, r.x + 28 + j * 42, r.y + r.h / 2 + (k === 'floor' ? 12 : k === 'peg' ? 18 : 10), 19)); }
-      portal(A, A.W * 0.28, Math.min(A.H - 24, 170 + 250), 272);   // (he stands in the chamber's doorway, before he goes in)
-      man(A, 'kohen-shura', 'idle', A.W * 0.28, Math.min(A.H - 24, 170 + 250), 270, { ph: 1 });
-      D.body.forEach((id, i) => { const f = A.has('item'), p = f && f.data.id === id ? f : itemAt(A, i); A.disc(p.x, p.y, 30, 'rgba(255,244,216,.78)', '#E9C46A', 2.5); K.thingOf(A, id, p.x, p.y, 20); });
+      { const b = GUF(A), g = A.g; g.fillStyle = 'rgba(20,16,30,.34)'; g.beginPath(); g.ellipse(b.x + b.h * 0.12, b.y - 4, b.h * 0.26, b.h * 0.045, -0.12, 0, 7); g.fill(); man(A, 'kohen-shura', 'idle', b.x, b.y, b.h, { ph: 1 }); }
+      D.body.forEach((id, i) => { const f = A.has('item'), p = f && f.data.id === id ? f : wornAt(A, i, id); A.disc(p.x, p.y, 30, 'rgba(255,244,216,.6)', '#E9C46A', 2.5); K.thingOf(A, id, p.x, p.y, 20); });
       if (D.phase === 'ask') { [[0.345, 0.71, 'kohen-shura'], [0.41, 0.735, 'naar-zakan-kehuna'], [0.625, 0.7, 'kohen-memune']].forEach(([x, y, id], i) => man(A, id, i < D.answers ? 'signal' : 'idle', A.W * x, A.H * y, A.H * 0.28, { ph: i * 1.7, yaw: i < 2 ? 0.5 : -0.5 })); S.ask = bigBtn(A, A.right().x, A.right().y, '❓', 'אתרום?', !D.asked); }
       return;
     }

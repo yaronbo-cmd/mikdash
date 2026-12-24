@@ -420,7 +420,7 @@ export const CAST_B = {   // Phase B, one line a station: m = [x, z, yaw, who, a
   bikurim: { m: [[-53.7,18.2,0.79,'I','carry'],[-52.1,14,0,'K','carry']] },
   shtei: { m: [[-48.8,-34.3,1.57,'K','stand'],[-43.8,-36.8,-0.59,'K','carry']] },
   hakhel: { m: [[56.6,1.5,1.57,'KG','stand'],[56.4,-1.4,1.5,'KM','stand'],[60.6,-5.1,0.1,'W','bent work'],[63.9,-4.9,-0.2,'W','carry'],[58.4,7.9,2.7,'I','stand'],[68.4,-6.6,-0.9,'K','blow'],[69.2,6.4,-2.2,'K','blow']] },   // (tzevet-10: round the platform; they stood where it is built)
-  kupot: { m: [[11,-61,-2.5,'K','bent work'],[15.4,-63.6,-1.57,'I','stand'],[16.6,-61,-1.8,'I','stand'],[15,-58,-2.4,'I','stand'],[9.2,-57.6,2.9,'Lg','stand']] },
+  kupot: { m: [[11,-61,-2.5,'K','stand'],[15.4,-63.6,-1.57,'I','stand'],[16.6,-61,-1.8,'I','stand'],[15,-58,-2.4,'I','stand'],[9.2,-57.6,2.9,'Lg','stand']] },
   parim: { m: [[-86.5,62.6,1,'K','stand'],[-85,66.4,1.8,'K','stand'],[-77.6,67.6,-2.3,'K','stand'],[-75.6,61.6,-1.2,'K','stand']] },
   pesach2: { m: [[34,-7.7,0.94,'I','stand'],[36.3,-10.3,0.73,'I','stand'],[30.7,-3.2,1.36,'IW','stand'],[37.7,-13.3,0.49,'C','stand'],[31.7,-6.3,1.14,'C','stand']] },
 };

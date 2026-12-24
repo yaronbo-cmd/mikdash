@@ -13,7 +13,7 @@ import { trough as trough10, hay as hay10, cage as cage10 } from './game/olam/tn
 import * as THREE from 'three';
 import { rigPart, rigMaterial, merge, box, cyl, sph } from './animals.js';
 import { terrainH } from './world.js';
-import { PENS, LAMBS_CHAMBER } from './places.js';
+import { PENS, LAMBS_CHAMBER, LAMBS_CHAMBER_DOOR } from './places.js';
 import { rng } from './util.js';
 
 const STATIC_POSE = 'void rigPose(out mat3 R, out vec3 T){ R = mat3(1.0); T = vec3(0.0); }';
@@ -254,6 +254,13 @@ export function buildLambsChamber(scene, animals, ground) {
   // the manger's hay (the manger itself, along the west wall, is temple.js's: x0 + 0.1 … 1.3, its top at the floor + 1.05)
   parts.push(P(sph(1, [x0 + 0.7, floor + 0.98, (z0 + z1) / 2], [0.45, 0.28, (z1 - z0) / 2 - 1.6], 8, 4), '#D2AE58', 0, { rough: 1, emit: 0.05 }));
   strawOn(x0 + 0.7, floor + 0.98, (z0 + z1) / 2, 0.4, (z1 - z0) / 2 - 1.7, 0.26, 40);
+  if (OR) {   // ── tzevet-10 ── (object 97: water beside the hay, and a low gate of rails standing ajar at their door)
+    for (const [g, c, o] of trough10(3)) parts.push(P(g.translate((x0 + x1) / 2 + 0.3, floor, z1 - 1), c, 0, o));
+    const D = LAMBS_CHAMBER_DOOR, gx = x1 - 0.55, gz = D.z - D.w / 2 + 0.2, w = D.w - 0.5, a = 0.75, bar = (len, h, d, y, u) => parts.push(P(box(len, h, d, [0, 0, 0]).translate(u, 0, 0).rotateY(a - Math.PI / 2).translate(gx, floor + y, gz), y > 1.3 ? '#7A5230' : '#8A5E38', 0, { rough: 0.9 }));
+    for (const y of [0.35, 0.8, 1.25]) bar(w, 0.13, 0.08, y, w / 2); for (const u of [0.05, w - 0.05]) bar(0.16, 1.5, 0.16, 0.75, u);
+    { const L = Math.hypot(w, 0.9), g = box(L, 0.1, 0.06, [0, 0, 0]).rotateZ(Math.atan2(0.9, w)).translate(w / 2, 0, 0.06).rotateY(a - Math.PI / 2).translate(gx, floor + 0.8, gz); parts.push(P(g, '#7A5230', 0, { rough: 0.9 })); }
+    parts.push(P(box(0.24, 1.9, 0.24, [gx, floor + 0.95, gz - 0.2]), '#6E4828', 0, { rough: 0.9 }));
+  }
   const mesh = new THREE.Mesh(merge(parts), staticMaterial()); mesh.name = 'lambs-hay'; mesh.matrixAutoUpdate = false; scene.add(mesh);
   // two rows of three, facing east toward the door into Beit HaMoked's hall (the stalls are the Sanctuary agent's)
   const spots = [];

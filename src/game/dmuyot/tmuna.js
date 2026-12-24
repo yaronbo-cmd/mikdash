@@ -80,6 +80,8 @@ function pic(id, act, yaw, reach) {
   return P;
 }
 const PACE = { walk: 1.1, carry: 1.3, cheer: 1.6, signal: 2.2, hammer: 1.8, dig: 1.8, bent: 3, idle: 5 };
+/** ── tzevet-10 ── how many pictures of people are still being made (an act opens once its own are ready) */
+export const pending = () => (TMUNA ? JOBS.length : 0);
 export function man(A, id, act, x, y, h, o = {}) {
   if (!TMUNA || !A.g) return false;
   const P = pic(id, act, o.yaw != null ? o.yaw : act === 'walk' || act === 'carry' ? 0.9 : 0.25, o.reach); if (P.bad) return false;

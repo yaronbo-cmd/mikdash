@@ -14,7 +14,7 @@
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { crewOf, crew7 } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
 import { thing } from '../olam/tnu-pic.js';
-import { people } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
+import { people, pending } from '../dmuyot/tmuna.js'; import { CAST_B } from '../world/people.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-9 ──
 import { works } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { house } from '../olam/tnu-beit.js';   // ── tzevet-5 ──
 import { feet, face } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
@@ -22,6 +22,7 @@ import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (?keli
 /** the ground as it is SHOWN: the world's floor (X.ground) and the Mount's hill mesh, whichever is higher. (Beyond the old platform's
  *  bounds X.ground answers the valley's terrain, while the hill's own mesh still shows up to ~2.2 amot above it at the SW corner:
  *  stones set on X.ground there sank into the hill.) */
+let OFF10 = null;   // ── tzevet-10 ──
 export function shownGround(X, x, z) {
   let y = 0; try { y = X.ground(x, z); } catch (e) { y = 0; }
   try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt && !(KELIM && ((h.mesh && !h.mesh.visible) || (X.stages._dbg.ST && X.stages._dbg.ST.har && X.stages._dbg.ST.har.status === 'done')))) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
@@ -183,7 +184,9 @@ export function act3d(m, X, def) {
   function update(dt) {
     A.t += dt;
     if (def.tick) { try { def.tick(dt, A); } catch (e) { /* */ } }   // ── slice1 ── (an act's every frame, landed or not: the lens eased with the shot) ── /slice1 ──
-    if (!A.landed && A.t > 1.05) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
+    // ── tzevet-10 ── (while the camera comes in, the act's first picture is drawn out of sight, so that its people are ready when it opens: a pole hung in the air until its men appeared)
+    const pre = OR && !!CAST_B[m.k]; if (pre && !A.landed && def.draw && A.g && A.t - (A.pre10 || -1) > 0.15) { A.pre10 = A.t; const g0 = A.g; if (!OFF10) { const c = document.createElement('canvas'); c.width = c.height = 8; OFF10 = c.getContext('2d'); } A.g = OFF10; OFF10.save(); try { def.draw(OFF10, A); } catch (e) { /* */ } OFF10.restore(); A.g = g0; }
+    if (!A.landed && A.t > 1.05 && (!pre || A.t > 2.8 || !pending())) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     try { if (A.landed && def.frame) { const k = Math.max(1, Math.min(20, globalThis.__H139_FF | 0)); for (let i = 0; i < k && !A.finished; i++) def.frame(Math.min(0.1, dt), A); } }   /* __H139_FF: the probes' fast-forward (slow headless frames) */ catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] frame', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     try { works(A, dt); crew7(A, dt); } catch (e) { /* */ }   // ── tzevet-7 ──
     try { feet(A); if (hs) hs.frame(A.model); } catch (e) { /* */ }   // ── tzevet-5 ──

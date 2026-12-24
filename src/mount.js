@@ -1,4 +1,5 @@
 // The Herodian Temple Mount platform, its walls, porticoes, gates and bridges.
+import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { mkParts, groundAO } from './batch.js';
 
@@ -147,7 +148,14 @@ export function buildMount(B, P) {
   wall(268, -16, 285, 16, 0, 44);
   door('E', 285, 0, 12, 0, 20, 'gold');
   box('wmarble', 285, 23.5, -7.5, 285.35, 32, 7.5, -999);
-  for (let k = -3; k <= 3; k++) box('gold', 285.35, 24.4, k * 1.9 - 0.55, 285.6, 27.4 + (Math.abs(k) % 2 ? 1.6 : 0) + (k === 0 ? 2.2 : 0), k * 1.9 + 0.55, -999);
+  if (OR) {   // ── tzevet-10 ── (object 112: seven yellow boxes stood for the capital). A beaten relief of a Persian capital: a wall with battlements and a gate, six towers, a stepped palace with its columns
+    const re = (z0, z1, y0, y1, d) => box('gold', 285.35, y0, z0, 285.35 + d, y1, z1, -999), teeth = (z0, z1, y, d, w = 0.32) => { const n = Math.max(2, Math.round((z1 - z0) / (w * 2))), q = (z1 - z0) / (2 * n - 1); for (let i = 0; i < n; i++) { re(z0 + 2 * i * q, z0 + (2 * i + 1) * q, y, y + 0.34, d); re(z0 + (2 * i + 0.25) * q, z0 + (2 * i + 0.75) * q, y + 0.34, y + 0.5, d); } };
+    re(-7.1, 7.1, 23.75, 23.95, 0.3); re(-7.1, 7.1, 31.6, 31.8, 0.3); re(-7.1, -6.95, 23.95, 31.6, 0.3); re(6.95, 7.1, 23.95, 31.6, 0.3);   // its frame
+    re(-6.7, -0.75, 24, 25.7, 0.12); re(0.75, 6.7, 24, 25.7, 0.12); teeth(-6.7, -0.75, 25.7, 0.12); teeth(0.75, 6.7, 25.7, 0.12);
+    for (const [z, h, w] of [[-6, 27.4, 0.6], [-3.6, 27, 0.5], [-1.25, 27.2, 0.48], [1.25, 27.2, 0.48], [3.6, 27, 0.5], [6, 27.4, 0.6]]) { re(z - w, z + w, 24, h, 0.26); re(z - w - 0.1, z + w + 0.1, h, h + 0.16, 0.32); teeth(z - w - 0.1, z + w + 0.1, h + 0.16, 0.3, 0.2); box('dark', 285.6, h - 1.1, z - 0.09, 285.625, h - 0.5, z + 0.09, -999); }
+    re(-0.77, 0.77, 26, 26.5, 0.2); box('dark', 285.36, 24, -0.55, 285.38, 25.6, 0.55, -999); for (let i = 0; i < 9; i++) { const t = Math.PI * (i + 0.5) / 9; re(Math.cos(t) * 0.68 - 0.1, Math.cos(t) * 0.68 + 0.1, 25.45 + Math.sin(t) * 0.55 - 0.08, 25.45 + Math.sin(t) * 0.55 + 0.08, 0.22); }
+    for (const [z, y0, y1, d] of [[4.4, 27.5, 27.9, 0.1], [3.7, 27.9, 28.25, 0.13]]) re(-z, z, y0, y1, d); for (let i = -4; i <= 4; i++) { re(i * 0.72 - 0.1, i * 0.72 + 0.1, 28.25, 29.75, 0.2); re(i * 0.72 - 0.19, i * 0.72 + 0.19, 29.65, 29.85, 0.24); } re(-3.4, 3.4, 29.85, 30.15, 0.24); teeth(-3.4, 3.4, 30.15, 0.2); re(-1.5, 1.5, 30.15, 30.95, 0.14); teeth(-1.5, 1.5, 30.95, 0.16, 0.24);
+  } else for (let k = -3; k <= 3; k++) box('gold', 285.35, 24.4, k * 1.9 - 0.55, 285.6, 27.4 + (Math.abs(k) % 2 ? 1.6 : 0) + (k === 0 ? 2.2 : 0), k * 1.9 + 0.55, -999);
   box('ash', 285, -72, -12, 295, -0.3, 12); box('pave', 285, -0.3, -12, 295, 0, 12, -999);
   for (let k = 0; k < 29; k++) {
     const top = -2 - 2 * k, z0 = 12 + 4 * k;

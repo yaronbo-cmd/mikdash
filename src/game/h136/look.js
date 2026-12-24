@@ -1,4 +1,5 @@
 import { OR } from '../olam/tnu-or.js'; import { link } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
+import { crownParts } from '../olam/tnu-melacha.js';   // ── tzevet-10 ──
 import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 /* ── build 136 ── h136/look.js — what the things of stage 13 look like (spec docs/specs/shlav-13-he.md v4, "המראה"): white stone against
  * painted wood (the lintels "מצוירות ומכוירות", Bartenura: simple bands of colour, low-poly), cedar poles, gold chains and crowns, the
@@ -71,6 +72,7 @@ export function linkGeo(T) { if (!LG) { if (OR) LG = link(); else { LG = new T.T
 /** a crown (עטרה): a gold ring standing on the wall with points on top */
 export function crownMesh(X) {
   const T = X.THREE, M = mats13(X), g = new T.Group();
+  if (OR) { const P = crownParts(T, M.y13goldDark); g.add(...P); g.userData.lit = (on) => { for (const o of P) o.material = on ? M.y13goldLit : M.y13goldDark; }; return g; }
   const band = new T.Mesh(new T.CylinderGeometry(1.0, 1.1, 0.9, 16, 1, true), M.y13goldDark); band.position.y = 0.45; g.add(band);
   for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, p = new T.Mesh(new T.ConeGeometry(0.16, 0.6, 5), M.y13goldDark); p.position.set(Math.cos(a) * 1.0, 1.15, Math.sin(a) * 1.0); g.add(p); }
   const gem = new T.Mesh(new T.OctahedronGeometry(0.22), M.y13goldDark); gem.position.set(1.05, 0.45, 0); g.add(gem);

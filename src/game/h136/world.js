@@ -13,6 +13,7 @@
  * An act holds what moves: SH13.hang (the lintel on the hook), SH13.pole (the pole on its trolley) and SH13.lean (the sections), SH13.climb.
  *   SH13 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt13 · bandsWave(t, k)
  */
+import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
@@ -154,6 +155,7 @@ function poles(X, Mt, D, M, H) {
   // the cracks: in the corners and between the lean's sections (st.flaws kelonsa.crack, and the act's live lean)
   const cracks = (M.st.flaws || []).filter((x) => x.f === 'kelonsa.crack');
   for (const c of cracks) { const zc = [-30, 0, 30][c.at] != null ? (c.at === 0 ? -29.6 : c.at === 1 ? 0.4 : 29.6) : 0; box(X, Mt.y13crack, FR.x0 - 0.03, KS.y - 6, zc - 0.06, FR.x0 + 0.01, KS.y + 5, zc + 0.06, D).name = 'h136-crack'; }
+  if (OR) for (const m of D.children) if (m.name === 'h136-crack') m.geometry = crackGeo(T);
   for (const x of M.st.flaws || []) if (x.f === 'kelonsa.rim') { const m = new T.Mesh(new T.RingGeometry(KS.pocket.dia / 2, KS.pocket.dia / 2 + 0.18, 14, 1, 0, 2), Mt.y13scratch); m.rotation.y = Math.PI / 2; m.position.set(HW.x1 + 0.03, KS.y, +x.at || 0); D.add(m); }
   return R;
 }

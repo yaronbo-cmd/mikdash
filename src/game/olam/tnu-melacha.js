@@ -110,3 +110,26 @@ export function shavings(T, n, r, mat) {
   const g = new T.Group(); for (let i = 0; i < n; i++) { const k = 2 + rnd(i) * 2.2, P = [], w = 0.05 + 0.03 * rnd(i + 5), q = new T.BufferGeometry(), I = [], N = 26; for (let j = 0; j <= N; j++) { const a = j / N * k * PI * 2, R = 0.05 + 0.05 * j / N; for (const s of [-1, 1]) P.push(Math.cos(a) * R, Math.sin(a) * R, s * w + j / N * 0.12); if (j < N) I.push(j * 2, j * 2 + 1, j * 2 + 2, j * 2 + 1, j * 2 + 3, j * 2 + 2); }
     q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals(); const m = new T.Mesh(q, mat), a = rnd(i + 11) * 6.28, d = r * Math.sqrt(rnd(i + 21)); m.position.set(Math.cos(a) * d, 0.07 + 0.28 * (1 - d / r) * rnd(i + 31), Math.sin(a) * d); m.rotation.set(rnd(i + 41) * 3, rnd(i + 51) * 6, rnd(i + 61) * 3); g.add(m); } return g;
 }
+
+/* ───────── a crack (object 110: a black bar) ───────── */
+const CR = {};
+/** a unit box's stand-in: a split that runs along `long`, jagged across `wide` by up to amp widths, thin at both ends, with two small branches */
+export function crackGeo(T, long = 'y', wide = 'z', amp = 3.5) {
+  const key = long + wide + amp; if (CR[key]) return CR[key]; const thin = 'xyz'.replace(long, '').replace(wide, ''), P = [], I = [], N = 13;
+  const mid = (i) => (i === 0 || i === N ? 0.35 : 1) * amp * ((rnd(i * 3 + 1) - 0.5) * 1.1 + (i % 2 ? 0.32 : -0.32)), v = (l, w, t) => { const q = { [long]: l, [wide]: w, [thin]: t }; P.push(q.x, q.y, q.z); };
+  const ribbon = (L) => { for (const t of [-0.5, 0.5]) { const b = P.length / 3; L.forEach(([l, w, h]) => { v(l, w - h / 2, t); v(l, w + h / 2, t); }); for (let i = 0; i + 1 < L.length; i++) { const k = b + i * 2; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2, k + 2, k + 1, k, k + 2, k + 3, k + 1); } } };
+  ribbon(Array.from({ length: N + 1 }, (_, i) => [i / N - 0.5, mid(i), 1.5 * Math.pow(Math.sin((0.04 + 0.92 * i / N) * PI), 0.7) * (0.7 + 0.5 * rnd(i + 20))]));
+  for (const [i, s, d] of [[4, 1, 1], [9, -1, -1]]) { const l = i / N - 0.5, w = mid(i); ribbon([[l, w, 0.9], [l + d * 0.05, w + s * amp * 0.7, 0.6], [l + d * 0.085, w + s * amp * 1.0, 0.45], [l + d * 0.13, w + s * amp * 1.7, 0.05]]); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return (CR[key] = g);
+}
+
+/* ───────── a crown of the Ulam's windows (object 111: half a dark ring with spikes) ───────── */
+/** Zechariah 6:14, Middot 3:8 — a wreath of gold: two rolled rims, a band of beads, laurel leaves standing round it; r = 1.05, about 1.5 high */
+export function crownParts(T, mat) {
+  const out = [], add = (geo, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; out.push(m); return m; };
+  add(new T.LatheGeometry([[1.0, 0.02], [1.1, 0], [1.16, 0.06], [1.1, 0.13], [1.05, 0.16], [1.03, 0.4], [1.05, 0.64], [1.11, 0.68], [1.13, 0.74], [1.07, 0.8], [0.97, 0.78], [0.96, 0.4], [1.0, 0.02]].map(([r, h]) => new T.Vector2(r, h)), 44));
+  const L = new T.Shape(); L.moveTo(0, 0); L.bezierCurveTo(0.2, 0.12, 0.17, 0.48, 0, 0.72); L.bezierCurveTo(-0.17, 0.48, -0.2, 0.12, 0, 0); const leaf = new T.ExtrudeGeometry(L, { depth: 0.02, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.022, bevelSegments: 2 }), lp = leaf.attributes.position; for (let i = 0; i < lp.count; i++) { const x = lp.getX(i), y = lp.getY(i); lp.setZ(i, lp.getZ(i) + 0.9 * x * x + 0.16 * y * y); } leaf.computeVertexNormals();
+  const bead = new T.SphereGeometry(0.075, 12, 8);
+  for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2, m = add(leaf, Math.cos(a) * 1.0, 0.74, Math.sin(a) * 1.0); m.rotation.y = PI / 2 - a; m.scale.setScalar(k % 2 ? 0.82 : 1.05); add(bead, Math.cos(a + 0.224) * 1.06, 0.4, Math.sin(a + 0.224) * 1.06); }
+  return out;
+}

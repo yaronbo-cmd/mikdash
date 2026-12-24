@@ -22,6 +22,7 @@ import { makeBirkat } from './m-birkat.js';
 import { makeMenorah, ORDER } from './m-menorah.js';
 import { stationAct, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
 import { TITLES } from './plan161.js';
+import { OR } from '../olam/tnu-or.js';
 import { lampHand } from '../h160/act-stations4.js';   // ── tzevet-10 ──
 
 const GZ = S5.gazit, KE = S5.ketoret, BK = S5.birkat, MR = S5.menorah, HF = S5.hfloor;
@@ -226,8 +227,9 @@ export const BIRKAT_ACT = stationAct({
   model: (lv, n) => makeBirkat({ lv, n }),
   place: () => ({ x: BK.row[2].x, y: HF + 2, z: 0 }),
   cam: (A, D) => (TNUOT ? BK.near : D.phase === 'bless' ? BK.sun : BK.cam),
-  build(A, D, S) { S.k = BK.row.slice(0, D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; }); },
-  frame(dt, A, D, S) { if (TNUOT) S.k.forEach((k, i) => { const p = bkZ(D, i), e = Math.min(1, dt * 3); k.position.x += (p.x - k.position.x) * e; k.position.z += (p.z - k.position.z) * e; }); if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); if (TNUOT) row(A, S.k, both ? 'bless' : null); else S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
+  build(A, D, S) { S.k = BK.row.slice(0, D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; });
+    if (OR) S.k5 = BK.row.slice(D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; }); },   // ── tzevet-10 ── (Tamid 7:2: five stood in the row; the first levels left it half empty)
+  frame(dt, A, D, S) { if (S.k5 && D.phase === 'bless') row(A, S.k5, A.has('upL') && A.has('upR') ? 'bless' : null); if (TNUOT) S.k.forEach((k, i) => { const p = bkZ(D, i), e = Math.min(1, dt * 3); k.position.x += (p.x - k.position.x) * e; k.position.z += (p.z - k.position.z) * e; }); if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); if (TNUOT) row(A, S.k, both ? 'bless' : null); else S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
   claim(f, A, D, S) {
     if (D.phase === 'vessels') { const T = bkTray(A, D); for (let i = 0; i < D.vs.length; i++) if (D.given[D.vs[i]] == null && Math.hypot(f.x - T[i].x, f.y - T[i].y) < 40) { f.data = { v: D.vs[i] }; return 'vessel'; } return null; }
     if (D.phase === 'stand') { const R = bkRow(A, D); for (let i = 0; i < R.length; i++) if (Math.hypot(f.x - R[i].x, f.y - R[i].y) < 54) { f.data = { p: i }; return 'aside'; } return null; }
@@ -254,7 +256,7 @@ export const BIRKAT_ACT = stationAct({
       const mine = D.vs.find((x) => D.owner[x] === i); if (mine && D.phase === 'vessels') A.text(SIGN[mine], q.x + (TNUOT ? 0 : 30), q.y - (TNUOT ? 88 : 68), { px: 18, stroke: false });
       if (!TNUOT && D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
     });
-    if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v, B = S.bounce, age = B && B.v === v ? (A.t - B.t) / 0.45 : 9; const p = drag ? f : age < 1 ? { x: R[B.p].x + (q.x - R[B.p].x) * age, y: R[B.p].y - 40 + (q.y - R[B.p].y + 40) * age - 30 * Math.sin(age * Math.PI) } : q; A.disc(p.x, p.y, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); VT(A, v, p.x, p.y, { px: 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
+    if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v, B = S.bounce, age = B && B.v === v ? (A.t - B.t) / 0.45 : 9; const p = drag ? f : age < 1 ? { x: R[B.p].x + (q.x - R[B.p].x) * age, y: R[B.p].y - 40 + (q.y - R[B.p].y + 40) * age - 30 * Math.sin(age * Math.PI) } : q; A.disc(p.x, p.y, 34, OR ? 'rgba(44,30,18,.82)' : 'rgba(201,162,58,.95)', '#FFE27A', 3); VT(A, v, p.x, p.y, { px: OR ? 40 : 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
     if (D.phase === 'bless') { bigBtn(A, A.left().x, A.left().y, '🙌', 'למעלה', !A.has('upL')); bigBtn(A, A.right().x, A.right().y, '🙌', 'למעלה', !A.has('upR')); }
   },
 });

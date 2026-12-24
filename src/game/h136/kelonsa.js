@@ -9,6 +9,7 @@
  * a tap on a pocket's pole brings it up. A crack in the plaster that grows, the seat that moves away: what the lean looks like.
  *   KELONSA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { TNU_CUT } from '../olam/tnu-skip.js';   // ── ayin 9–15 ── ── /ayin ──
 import { BOOK } from '../world/grid.js';
@@ -205,7 +206,7 @@ function make(m, X) {
     // the live cracks: in the corners and between the sections, as wide as the lean's difference
     for (let k = cracks.children.length - 1; k >= 0; k--) cracks.remove(cracks.children[k]);
     const SE = K.KL.SECT[lv] || K.KL.SECT[1];
-    const crackAt = (z, w) => { if (w < 0.01) return; const c = new T.Mesh(X.props.geo.box, Mt.y13crack); c.scale.set(0.05, 8 + w * 10, 0.05 + w * 0.8); c.position.set(FR.x0 - 0.02, KS.y - 1, z); cracks.add(c); };
+    const crackAt = (z, w) => { if (w < 0.01) return; const c = new T.Mesh(OR ? crackGeo(T) : X.props.geo.box, Mt.y13crack); c.scale.set(0.05, 8 + w * 10, 0.05 + w * 0.8); c.position.set(FR.x0 - 0.02, KS.y - 1, z); cracks.add(c); };
     crackAt(-29.6, S.d[0]); crackAt(29.6, S.d[S.d.length - 1]);
     for (let i = 1; i < SE.length; i++) crackAt(SE[i][0], Math.abs(S.d[i] - S.d[i - 1]));
     // (the seat's mark in the front's inner face moves east with its section: drawn live here for the poles of this level)

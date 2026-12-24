@@ -12,6 +12,7 @@
  * round the three sites while the player is elsewhere. The floors (stages.floorHook) and the rooms open to the left thumb
  * (stages.twinOpen). Every place is the book's (BOOK.s07); every size a size.
  */
+import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { row0, corners, H129, matSeats, VAULT_LV } from './model.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
@@ -69,7 +70,7 @@ export function benchStone(X, s, o = {}) {
   // the seat's dressed band along its inner edge (the judges' side) — the eye reads which way it faces
   const band = new T.Mesh(X.props.geo.box, M.h7shade); band.scale.set(s.L - 0.1, 0.06, 0.28); band.position.set(0, H + 0.01, -s.D / 2 + 0.16); g.add(band);
   if (s.crack || o.crack) {
-    const c = new T.Mesh(X.props.geo.box, M.h7crack); c.scale.set(0.04, 0.02, s.D * 0.8); c.position.set(s.L / 2 - 0.55, H + 0.012, 0.05); c.rotation.y = 0.5; g.add(c);
+    const c = new T.Mesh(OR ? crackGeo(T, 'z', 'x') : X.props.geo.box, M.h7crack); c.scale.set(0.04, 0.02, s.D * 0.8); c.position.set(s.L / 2 - 0.55, H + 0.012, 0.05); c.rotation.y = 0.5; g.add(c);
     const chip = new T.Mesh(X.props.geo.box, M.h7dark); chip.scale.set(0.3, 0.3, 0.3); chip.position.set(s.L / 2 - 0.12, H - 0.12, s.D / 2 - 0.12); g.add(chip);
   }
   g.position.set(s.x, F16, s.z); g.rotation.y = -s.a; (o.parent || X.props.root).add(g);

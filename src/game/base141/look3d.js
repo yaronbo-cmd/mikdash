@@ -10,6 +10,8 @@ import * as THREE from 'three';
 import { createDmut } from '../dmuyot/index.js';   // ── m168p ── (the stage: the Meshy hero)
 import { giborA } from '../dmuyot/gibor.js';
 import * as C from './catalog.js';
+import { dressDmut } from '../olam/tnu-levush.js';   // ── tzevet-10 ── (what he bought is seen on him)
+const lvOpts = (look, where) => { const v = VARC(look, 'base-band'), it = look.tool && C.byId(look.tool); return { robe: robeOf(look), band: v ? v.c : null, tool: it ? where : null, toolMesh: it ? toolMesh(it.shape, (look.fin && look.fin[look.tool]) || 'ragil') : null }; };
 
 /* ───────── the texture: the skin tone and the hair, per mesh (the atlas is shared; each look gets its own copy) ───────── */
 const hex = (h) => { const c = new THREE.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; };
@@ -141,7 +143,10 @@ export function createStage(canvas, o = {}) {
     return F.ready.then((ok) => { if (ok) F.root.traverse((n) => { if (n.isMesh) n.frustumCulled = false; }); return !!ok && alive; });
   }) };
   function play(name, once) { if (!F) return; const a = ACT[name] || 'idle'; F.play(a, { once: !!once && a !== 'idle', restart: true, then: 'idle' }); }
-  function set() { /* (the looks dressed the old model's bones; the Meshy hero wears his own clothes) */ }
+  let undress = null, wantLook = null;
+  st.ready.then((ok) => { if (ok && wantLook) set(wantLook); });
+  function set(look) { wantLook = look; if (!look || !F || !F.loaded) return; try { if (undress) undress(); undress = dressDmut(F, look, lvOpts(look, 'hand')); } catch (e) { console.warn('[b141] stage look', e && e.message); } }
+  function setOld() { /* (the looks dressed the old model's bones; the Meshy hero wears his own clothes) */ }
   function resize() {
     const w = canvas.clientWidth || 300, h = canvas.clientHeight || 300; R.setSize(w, h, false);
     cam.aspect = w / h;
@@ -179,6 +184,7 @@ let heroUndress = null;
 export function applyToHero(api, look) {
   try {
     if (!api || !api.root || !api.loaded) return false;
+    if (api.dmut && api.fig && api.fig.loaded) { if (heroUndress) heroUndress(); heroUndress = /^(yeled|yalda)/.test(api.fig.id) ? dressDmut(api.fig, look, lvOpts(look, 'belt')) : null; return true; }   // ── tzevet-10 ── (only while he builds: the shift's young kohen keeps the priestly garments)
     if (api.dmut) return false;   // ── m168 ── the Meshy kohen wears his own garments (the work outfit's props fit the KayKit bones only) ── /m168 ──
     const model = api.root.children.find((c) => c.isObject3D) || api.root;
     if (heroUndress) heroUndress();

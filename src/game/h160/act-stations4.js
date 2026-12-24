@@ -13,6 +13,8 @@
  *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
+import { OR } from '../olam/tnu-or.js';
+import { machta10 } from '../olam/tnu-machta.js';   // ── tzevet-10 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BEIT } from '../olam/tnu-beit.js';
 import { makeShaar, SH } from './m-shaar.js';
@@ -236,10 +238,11 @@ export const MACHTA_ACT = stationAct({
   stand: MA.stand, quiet: { x0: -60, x1: -30, z0: 0, z1: 25 },
   model: (lv, n) => makeMachta({ lv, n }),
   place: () => ({ x: MA.pour.x, y: FL + 1.5, z: MA.pour.z }),
-  cam: () => MA.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MA.pour.x + 1.4, FL, MA.pour.z + 1.2); S.k.rotation.y = -2.4; S.sil = A.cyl(0.45, 0.12, A.mat('#C8CCD2', { metalness: 0.6 })); S.sil.position.set(MA.pour.x, FL + 1.6, MA.pour.z); S.gold = A.cyl(0.4, 0.12, A.mat('#C9A23A', { metalness: 0.6 })); S.gold.position.set(MA.pour.x - 0.3, FL + 1.0, MA.pour.z); },
+  cam: (A, D, S) => (S.m10 || OR ? (D.phase === 'take' ? { eye: [MA.pyre.x - 1.6, 29.6, MA.pyre.z + 7.4], aim: [MA.pyre.x + 1.1, 25.9, MA.pyre.z] } : { eye: [MA.pour.x + 2.9, FL + 4.2, MA.pour.z + 6.6], aim: [MA.pour.x - 0.5, FL + 1.75, MA.pour.z - 0.8] }) : MA.cam),
+  build(A, D, S) { if (OR) { S.k = kohenMesh(A); S.g = kohenMesh(A); S.m10 = machta10(A, { pyre: MA.pyre, pour: MA.pour, FL }); S.m10.grip(S.k, S.m10.sil); S.m10.grip(S.g, S.m10.gold); if (D.phase !== 'take') S.m10.scoop(); return; } S.k = kohenMesh(A); S.k.position.set(MA.pour.x + 1.4, FL, MA.pour.z + 1.2); S.k.rotation.y = -2.4; S.sil = A.cyl(0.45, 0.12, A.mat('#C8CCD2', { metalness: 0.6 })); S.sil.position.set(MA.pour.x, FL + 1.6, MA.pour.z); S.gold = A.cyl(0.4, 0.12, A.mat('#C9A23A', { metalness: 0.6 })); S.gold.position.set(MA.pour.x - 0.3, FL + 1.0, MA.pour.z); },
   frame(dt, A, D, S) {
     const f = A.has('tilt'); if (f) { const r = D.pour(clamp((f.y0 - f.y) / 180, 0, 1), dt); if (r === 'spill' && (S.sp = (S.sp || 0) - dt) <= 0) { A.buzz(10); S.sp = 0.2; } }
+    if (S.m10) { if (S.m10.frame(dt, D, f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, S.k, S.g) === 'foot') A.X.shot([MA.pour.x + 2.9, FL + 4.2, MA.pour.z + 6.6], [MA.pour.x - 0.5, FL + 1.75, MA.pour.z - 0.8], 1.3); return; }
     S.sil.rotation.z = f ? clamp((f.y0 - f.y) / 180, 0, 1) * 1.1 : 0; S.gold.position.z = MA.pour.z + D.aim * 0.6;
   },
   claim(f, A, D, S) {
@@ -254,12 +257,13 @@ export const MACHTA_ACT = stationAct({
     if (f.role === 'coal') { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 16) { if (D.tap(f.data.i)) A.snd('pop'); return; } const r = Math.abs(dx) > Math.abs(dy) ? D.push(f.data.i, -Math.sign(dx), 0) : D.push(f.data.i, 0, Math.sign(dy)); if (r === 'stuck') A.pop(A.W / 2, 164, 'הגחלת תקועה בחריץ: הקישו עליה', '#FFC0A0'); }
     if (f.role === 'cover') { const o = mcOrg(A); D.psachter((A.W - f.x - o.x) / o.c - 0.5, (f.y - o.y) / o.c - 0.5); }
   },
-  on: { pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
+  on: { aside(e, A, D, S) { if (S.m10) S.m10.aside(e.n); }, scoop(e, A, D, S) { if (S.m10) S.m10.scoop(); }, pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
   snapAt: ['sweep'],
   hint(D) { return { take: 'שמאל: הילך והילך, מזיזים את החיצוניות. ימין: חותים פעם אחת מהגחלים הפנימיות, הזוהרות', pour: 'ימין: גררו למעלה = הטיה. שמאל: הזיזו את מחתת הזהב מתחת לזרם', sweep: 'החליקו כל גחלת לאמה (משמאל). גחלת בחריץ: הקישו קודם', psachter: 'גררו את הפסכתר מעל כל הגחלים ושחררו פעם אחת' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = A.right(), L = A.left();
     if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); return; }
+    if (D.phase === 'pour' && S.m10) { if (S.m10.at !== 'foot') return; const f = A.has('tilt'); A.text(`כסף ${D.silver.toFixed(1)} קב · זהב ${D.gold.toFixed(1)}/3`, A.W / 2, 150, { px: 15 }); A.button(L.x, L.y, 40, '↔', { label: 'זהב' }); A.button(R.x, R.y, 40, '⤴', { label: 'הטו' }); if (!f && D.silver > 3.99) A.hand(R.x, R.y - 60); return; }
     if (D.phase === 'pour') {
       const cx = A.W / 2, cy = A.H / 2 - 20, f = A.has('tilt'), t = f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, sx = cx + D.drift * 140, gx = cx + D.aim * 140;
       A.rr(cx - 80, cy - 90, 160, 28, 12, '#C8CCD2', '#8A8E94', 3); A.text(`כסף ${D.silver.toFixed(1)} קב`, cx, cy - 76, { px: 13, c: '#222', stroke: false });

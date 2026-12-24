@@ -6,7 +6,7 @@
 import { TNUOT } from '../dmuyot/tnuot.js';
 export const BEIT = (() => { try { return !/[?&#]beit=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 /** what is hidden while the child plays station k, because he makes it there */
-const ASIDE = { maaracha: ['maaracha'], haalaa: ['maaracha'], tapuach: ['maaracha', 'tapuach'], maaracha2: ['maaracha', 'maaracha2'], deshen: ['maaracha', 'tapuach'] };
+const ASIDE = { maaracha: ['maaracha'], haalaa: ['maaracha'], tapuach: ['maaracha', 'tapuach'], maaracha2: ['maaracha', 'maaracha2'], deshen: ['maaracha', 'tapuach'], machta: ['maaracha2'] };
 const off = { act: new Set(), pyre: false };
 function sets(X) { for (const n of ['maaracha', 'maaracha2', 'tapuach']) try { X.stages.subSet('kodesh:' + n, !(off.act.has(n) || (n === 'maaracha' && off.pyre))); } catch (e) { /* */ } }
 /** the child's own pyre stands (world157): the model's steps aside until the shift ends */

@@ -12,6 +12,7 @@
  * only here; the cups go up finished.
  *   CHOTEM_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { streamGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, press, stroke, replace, test, result, right, empty, betterPair, wouldTear, DK, WINE, SIDES } from './chotem-model.js';
@@ -42,7 +43,7 @@ function make(m, X) {
     if (cups[side]) root.remove(cups[side]);
     const g = cupMesh(X, DA.CUP_R); g.position.set(CX[side], TOP, TZ.stand[1]); g.name = 'h134-cup-' + side; root.add(g); cups[side] = g;
     const lq = new T.Mesh(new T.CylinderGeometry(DA.CUP_R * 0.95, DA.CUP_R * 0.7, 1, 16), side === 'water' ? Mt.y11water : Mt.y11wine); lq.visible = false; g.add(lq); lvlM[side] = lq;
-    const st = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 8), side === 'water' ? Mt.y11water : Mt.y11wine); st.visible = false; root.add(st); streams[side] = st;
+    const st = new T.Mesh(OR ? streamGeo(T) : new T.CylinderGeometry(1, 1, 1, 8), side === 'water' ? Mt.y11water : Mt.y11wine); st.visible = false; root.add(st); streams[side] = st;
     const ring = new T.Mesh(new T.TorusGeometry(1, 0.08, 6, 24), Mt.y11hollow); ring.rotation.x = Math.PI / 2; ring.position.y = DA.CUP_R * 1.72; ring.visible = false; g.add(ring); g.userData.hole = ring;
   }
   for (const s of SIDES) castCup(s);

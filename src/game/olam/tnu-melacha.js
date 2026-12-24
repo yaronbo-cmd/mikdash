@@ -219,3 +219,10 @@ export function marblePlate(T, L, h) {
   const e = new T.ExtrudeGeometry(S, { depth: h - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 3 }); e.rotateX(-PI / 2); e.translate(0, -h / 2 + b, 0); const U = e.attributes.uv, P = e.attributes.position; for (let i = 0; i < U.count; i++) U.setXY(i, P.getX(i) / L + 0.5, P.getZ(i) / L + 0.5);
   const m = new T.Mesh(e, new T.MeshStandardMaterial({ map: t, roughness: 0.35 })); m.castShadow = m.receiveShadow = true; return m;
 }
+
+/** a falling stream, a unit high and about a unit wide at its mouth (scale it as a cylinder): it narrows as it falls, twists, and breaks to beads near its end */
+export function streamGeo(T) {
+  const g = new T.CylinderGeometry(1, 1, 1, 14, 26, true), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const v = 0.5 - P.getY(i), a = Math.atan2(P.getZ(i), P.getX(i)), k = (1 - 0.5 * Math.sqrt(v)) * (1 + 0.16 * Math.cos(2 * a + v * 9)) * (v > 0.72 ? 1 + 0.34 * Math.sin((v - 0.72) * 58) : 1); P.setX(i, Math.cos(a) * k); P.setZ(i, Math.sin(a) * k); }
+  g.computeVertexNormals(); return g;
+}

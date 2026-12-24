@@ -31,8 +31,13 @@ export const NAZIR_ACT = stationAct({
   model: (lv, n) => makeNazir({ lv, n }),
   place: () => ({ x: K5.nezirim.pot.x, y: NASHIM + 1.5, z: K5.nezirim.pot.z }),
   cam: () => K5.cam.nazir,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(K5.nezirim.pot.x + (PB ? 2.2 : 1.2), NASHIM, K5.nezirim.pot.z + 1); S.pot = A.cyl(0.8, 0.9, A.mat('#5A4A3A'), A.G, 12); S.pot.position.set(K5.nezirim.pot.x, NASHIM + 0.9, K5.nezirim.pot.z); S.fire = A.cyl(0.6, 0.3, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.7 }), A.G, 8); S.fire.position.set(K5.nezirim.pot.x, NASHIM + 0.15, K5.nezirim.pot.z); },
-  frame(dt, A, D, S) { S.fire.scale.set(1, 1 + (S.flare || 0) * 2, 1); S.flare = Math.max(0, (S.flare || 0) - dt * 0.6); },
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(K5.nezirim.pot.x + (PB ? 2.2 : 1.2), NASHIM, K5.nezirim.pot.z + 1); S.pot = A.cyl(0.8, 0.9, A.mat('#5A4A3A'), A.G, 12); S.pot.position.set(K5.nezirim.pot.x, NASHIM + 0.9, K5.nezirim.pot.z); S.fire = A.cyl(0.6, 0.3, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.7 }), A.G, 8); S.fire.position.set(K5.nezirim.pot.x, NASHIM + 0.15, K5.nezirim.pot.z);
+    if (PB) {   // ── tzevet-4 ── (two pots stood there, a small one of the act's on the paving and the chamber's own on its hearth: one, with its fire)
+      S.pot.visible = false; S.k.position.set(116.2, NASHIM, 46); S.fire.position.set(121, NASHIM + 1.35, 50); S.fire.scale.set(1, 1, 1);
+      for (let i = 0; i < 7; i++) { const a = i * 0.9, l = A.cyl(0.2, 2.6, A.mat('#5A3A22', { flatShading: true }), A.G, 6); l.rotation.set(Math.PI / 2, 0, a); l.position.set(121 + Math.cos(a) * 1.9, NASHIM + 1.4, 50 + Math.sin(a) * 1.9); }
+    }
+  },
+  frame(dt, A, D, S) { S.fire.scale.set(PB ? 3.4 : 1, 1 + (S.flare || 0) * 2, PB ? 3.4 : 1); S.flare = Math.max(0, (S.flare || 0) - dt * 0.6); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'sort') { const T = trayPos(A, D.items.length); for (let j = 0; j < T.length; j++) if (!D.placed.includes(j) && Math.hypot(f.x - T[j].x, f.y - T[j].y) < 40) { f.data = { j }; return 'item'; } return null; }
@@ -124,7 +129,7 @@ export const METZORA_ACT = stationAct({
 });
 
 /* ───────── בכור ומעשר ───────── */
-const BC_IC = { bechor: '🐂 + 🧑‍🌾', maaser: '🐑 ▬', mum: '🐂 ✚' };
+const BC_IC = { bechor: '🐂 + 🧑‍🌾', maaser: '🐑 ▬', mum: '🐂 מום' };
 const SIDE_NM = { n: 'צפון', w: 'מערב', s: 'דרום', se: 'קרן דרומית מזרחית' };
 const altarBox = (A) => { const s = Math.min(220, A.H - 260); return { x: A.W / 2 - s / 2, y: 140, s }; };
 const sideAt = (A, f) => { const b = altarBox(A), cx = b.x + b.s / 2, cy = b.y + b.s / 2, dx = f.x - cx, dy = f.y - cy; if (Math.max(Math.abs(dx), Math.abs(dy)) < b.s / 2 - 10 || Math.max(Math.abs(dx), Math.abs(dy)) > b.s / 2 + 60) return null; if (dx > b.s / 3 && dy > b.s / 3) return 'se'; if (Math.abs(dy) > Math.abs(dx)) return dy < 0 ? 'n' : 's'; return dx < 0 ? 'w' : 'e'; };

@@ -449,6 +449,7 @@ export class Batch {
   }
 }
 
+export const SHAAR = !(() => { try { return /[?&#]shaar=0\b/.test(location.search + location.hash); } catch (e) { return false; } })();
 export function mkParts(B) {
   const box = (k, ...a) => B.box(k, ...a);
   const cornice = (x0, z0, x1, z1, y, o = 0.5, k = 'ash') => box(k, x0 - o, y - 1.3, z0 - o, x1 + o, y + 0.25, z1 + o, -999);
@@ -475,6 +476,30 @@ export function mkParts(B) {
     }
   };
   const gate = (face, x0, z0, x1, z1, y0, yT, c, w, dy0, dy1, mat) => {
+    // ── tzevet-4 ── (R55, ?shaar=0 = as before: the gate was a solid block with a door painted on its outer face: from the court there
+    //  was no gate and people walked through stone) now an opening goes right through the block, the two leaves stand open along its sides
+    if (SHAAR) {
+      const ns = face === 'N' || face === 'S', a0 = c - w / 2, a1 = c + w / 2, X0 = ns ? x0 : z0, X1 = ns ? x1 : z1, D0 = ns ? z0 : x0, D1 = ns ? z1 : x1;
+      const b3 = (k, u0, v0, d0, u1, v1, d1, ...r) => (ns ? box(k, u0, v0, d0, u1, v1, d1, ...r) : box(k, d0, v0, u0, d1, v1, u1, ...r));
+      b3('ash', X0, y0, D0, a0, yT, D1); b3('ash', a1, y0, D0, X1, yT, D1); b3('ash', a0, dy1, D0, a1, yT, D1);
+      if (dy0 > y0) b3('ash', a0, y0, D0, a1, dy0, D1);
+      cornice(x0, z0, x1, z1, yT, 0.5);
+      const f = face === 'N' ? z0 : face === 'S' ? z1 : face === 'E' ? x1 : x0, g = ns ? (face === 'N' ? z1 : z0) : (face === 'E' ? x0 : x1);
+      const back = { N: 'S', S: 'N', E: 'W', W: 'E' }[face], jw = 1.3;
+      for (const [F, p] of [[face, f], [back, g]]) {
+        fbox('ash', F, p, a0 - jw, a0, dy0, dy1, 0, 0.7); fbox('ash', F, p, a1, a1 + jw, dy0, dy1, 0, 0.7); fbox('ash', F, p, a0 - jw, a1 + jw, dy1, dy1 + 1.8, 0, 0.8);
+      }
+      if (ns) return;   // (the five court gates: their leaves are stage 4's own, hung on the court's side)
+      // the leaves: hung at the outer end, turned in against the sides, half the opening long each
+      const sg = f === D1 ? -1 : 1, e0 = f + sg * 1.2, e1 = f + sg * (1.2 + w / 2), lo = Math.min(e0, e1), hi = Math.max(e0, e1);
+      for (const [u, q] of [[a0, 1], [a1, -1]]) {
+        const s0 = u + q * 0.06, s1 = u + q * 0.4, s2 = u + q * 0.54;
+        b3(mat, Math.min(s0, s1), dy0 + 0.08, lo, Math.max(s0, s1), dy1 - 0.15, hi, -999);
+        for (const t of [0.28, 0.6]) { const yy = dy0 + (dy1 - dy0) * t; b3(mat, Math.min(s1, s2), yy, lo + 0.3, Math.max(s1, s2), yy + 0.45, hi - 0.3, -999); }
+      }
+      return;
+    }
+    // ── /tzevet-4 ──
     wall(x0, z0, x1, z1, y0, yT);
     const f = face === 'N' ? z0 : face === 'S' ? z1 : face === 'E' ? x1 : x0;
     door(face, f, c, w, dy0, dy1, mat);

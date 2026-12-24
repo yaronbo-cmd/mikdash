@@ -7,6 +7,7 @@
  *  · THE CEREMONY "מצטיין המשמרת" (Tamid 5:2 and 6:3: the lot for the ketoret; the spoon and the bazach): in the Gazit the lot's count
  *    stops on the child; the memune hands him the spoon and the bazach — he lifts them himself (a swipe up); the five new stations
  *    light; the NEXT shift opens with his first ketoret (role בעל הקטורת, chosen for him once). */
+import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH161, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2, R3, R4, R5, C5, L5, seals3, seals4, seals5, RANK, seqOf } from './plan161.js';
 import { ACTS as A160 } from '../h160/pack160.js';
 import { GAZIT_ACT, TZVIRA_ACT, HAKTARA_ACT, BIRKAT_ACT, MENORAH_ACT } from './act-stations5.js';
@@ -32,7 +33,7 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime(LISH.on && !LISH.dark ? 'noon' : LISH.eve ? 'dusk' : 'nightd'); } catch (e) { /* */ } };   // (build 161: the evening's menorah at dusk)   // (the locking is night work)
+const night = () => { try { ENV.setTime && ENV.setTime(zman(LISH.on && !LISH.dark ? 'noon' : LISH.eve ? 'dusk' : 'nightd')); } catch (e) { /* */ } };   // (build 161: the evening's menorah at dusk)   // (the locking is night work)
 // a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
 const LISH = { on: false };
 const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k); LISH.dark = (k || (s && s.seq && s.seq[0])) === 'neilah'; LISH.eve = k === 'menorah' || !!(s && s.role === 'erev'); } catch (e) { LISH.on = false; } };
@@ -369,7 +370,7 @@ export function makePack161(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); sync10(X, M); sync11(X, M); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; setPlan(M); lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); sync10(X, M); sync11(X, M); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);

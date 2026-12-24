@@ -8,7 +8,7 @@
 import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
 import { rng } from './util.js';
-import { mkParts, groundAO } from './batch.js';
+import { mkParts, groundAO, SHAAR } from './batch.js';
 import * as PL from './places.js';
 import { BLOOD } from './avodah/works/blood.js';   // ── blooda25 ── (the ember's orange; the palette's one source)
 import { H120, Y as H120Y, COLS as H120COLS, BEAMS as H120BEAMS, RUNS as H120RUNS, LADDERS as H120LAD, MIK as H120MIK, joistsOf as h120Joists } from './game/world/layout05.js';   // ── h120 ── ── /h120 ──
@@ -91,6 +91,11 @@ export function buildTemple(B, P) {
   gate('S', -127, 64, -109, 78, 6, 50, -118, 10, 6, 26, 'gold');   // שער הבכורות
   gate('S', -47, 64, -29, 78, 6, 50, -38, 10, 6, 26, 'gold');      // שער המים
   for (const [a, b, c, d] of [[-104, -78, -86, -64], [-47, -78, -29, -64], [-169, 64, -151, 78], [-127, 64, -109, 78], [-47, 64, -29, 78]]) P('azara-gates', a, 6, b, c, 51, d);
+  // ── tzevet-4 ── (R55) the court is ten amot above the Chel here: twenty steps of half an amah by half an amah (Middot 2:3) go up
+  // to each of the five gates and end at the wall's opening; before, the opening ended at a wall ten amot high
+  if (SHAAR) for (const [c, k] of [[-95, -1], [-38, -1], [-160, 1], [-118, 1], [-38, 1]]) for (let i = 0; i < 20; i++) {
+    const a = 83.5 - i * 0.5, b = 73.4, y = 6 + (i + 1) * 0.5; box('pave', c - 4.96, y - 0.5, k > 0 ? b : -a, c + 4.96, y, k > 0 ? a : -b, -999);
+  }
   // ── site14 ── (BRAIN14-SITE14 cause 5: "the building floats, not him") footings down to the Mount under the parts that stand on
   // the Chel's terrace (y 6): the gates, the chambers, Nikanor and the Ezrat Nashim can rise before the sorag lays the terrace round
   // them (the demo's order builds the gates and the Ezrat Nashim first); hidden inside the terrace once it is laid

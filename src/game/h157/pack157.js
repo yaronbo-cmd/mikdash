@@ -8,6 +8,7 @@
  *  · A SHIFT STOPPED MID-WAY goes on where it stopped (the save: the director's, st.shift + each station's mid()).
  *  · THE FINALE (~15 s): the fire runs along the logs, the camera pulls back over the whole Temple, "שלום, הכל שלום" in two voices,
  *    the sky from blue to dawn, three gold stars, gold-and-tekhelet fireworks with a buzz on each, the next shift's peek. */
+import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, createH157, defaultRole, memuneOpen, STATIONS } from './plan157.js';
 import { SIYUR_ACT } from './act-siyur.js';
 import { KIYOR_ACT } from './act-kiyor.js';
@@ -26,7 +27,7 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime('nightd'); } catch (e) { /* */ } };   // (main.js polish23: the Temple day's dark night — the moon a pale edge, the fire and the torches the lights)
+const night = () => { try { ENV.setTime && ENV.setTime(zman('nightd')); } catch (e) { /* */ } };   // (main.js polish23: the Temple day's dark night — the moon a pale edge, the fire and the torches the lights)
 const near = (X, on) => { try { if (X.view && X.view.closeCam) X.view.closeCam(!!on, 'h157-film'); } catch (e) { /* */ } };
 function tapOr(X, ms) {
   return new Promise((res) => {
@@ -154,7 +155,7 @@ export function makePack157(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; night(); try { syncWorld(X, M); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; setPlan(M); night(); try { syncWorld(X, M); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);

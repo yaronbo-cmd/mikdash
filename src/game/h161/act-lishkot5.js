@@ -9,6 +9,7 @@
  *    grass moves; a sunk grave → tap again: a lime ring; then the pit: pour, tamp with both thumbs, the cart rolls over.
  *  · הצאן: the finger is the shepherd: RIGHT drag = the push, LEFT up / down = the dog holds that side; the bridge, the field, the
  *    junction where the child's own caravan crosses. */
+import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
 import { makeParochet, makeKaroz, makeDrachim, makeTzon, GROUPS, PR } from './m-lishkot5.js';
 import { stationAct, S5, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
@@ -103,7 +104,7 @@ export const DRACHIM_ACT = stationAct({
   draw(A, D, S) {
     S.bt = [];
     if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
-    if (D.phase === 'graves') { A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? '⚱' : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
+    if (D.phase === 'graves') { A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? KEVER : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
     if (D.phase === 'pit') {
       const y = A.H / 2; A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
       if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');

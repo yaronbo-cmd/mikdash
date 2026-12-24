@@ -1,4 +1,5 @@
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
 import * as THREE from 'three';
 import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -677,7 +678,7 @@ async function boot() {
   band(x0 - W2, z0 - W2, x1 + W2, z0 + W2); band(x0 - W2, z1 - W2, x1 + W2, z1 + W2); band(x0 - W2, z0, x0 + W2, z1); band(x1 - W2, z0, x1 + W2, z1);
   squareG.visible = false; scene.add(squareG);
   prog(0.78, 'עולי הרגל מגיעים…'); await tick();
-  life = buildLife(scene, T);
+  life = buildLife(scene, T);  try { globalThis.__LIFE = life; } catch (e) { /* */ }   // ── tzevet-4 ── (the gate leaves ask if it is night)
   // the 15 build stages (each its own group), the hill, boulders, construction and the builder hero
   stages = createStages({
     scene, camera, controls, renderer, B, mats, T, life, columns, flyToPos,

@@ -8,6 +8,7 @@
  *  · THE SHIFT does not get longer, it divides (brainstorm rule): a role's stations + a card; עוזר ההר does the rest, SEEN (≤ 3 s).
  *  · THE CEREMONY "ותיק": the memune hands the child THE SUDAR at the SW corner — the child swipes it up himself (the gesture of station
  *    23) — then the camera passes over the five new stations as they light. */
+import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH159, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2, R3, L3, CARDS, seals3, RANK } from './plan159.js';
 import { ACTS as A158 } from '../h158/pack158.js';
 import { CHAVITIN_ACT, DAM_ACT, NITUACH_ACT, HAALAA_ACT, NISUCH_ACT } from './act-stations3.js';
@@ -31,7 +32,7 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime(LISH.on ? 'noon' : 'nightd'); } catch (e) { /* */ } };
+const night = () => { try { ENV.setTime && ENV.setTime(zman(LISH.on ? 'noon' : 'nightd')); } catch (e) { /* */ } };
 // a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
 const LISH = { on: false };
 const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k); } catch (e) { LISH.on = false; } };
@@ -266,7 +267,7 @@ export function makePack159(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; setPlan(M); lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);

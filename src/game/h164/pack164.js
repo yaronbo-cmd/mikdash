@@ -4,6 +4,7 @@
  * lines marked "164"): wave 8's ten day minigames, the day kinds of cal164.js (`#yom164=<kind>`), and the closing flight
  * "המקדש שלך חי" (condition 15: one flight over the Mount, a gold line "X שבנית / Y שעשית בו" from the child's real data, half a
  * minute; once, when rank 5 and a wave-8 festival was played; `#chai164` shows it at once). */
+import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH164, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2, R3, R4, R5, C5, L5, seals3, seals4, seals5, RANK, seqOf, YOMI, YOMI8, YREQ } from './plan164.js';   // 164
 import { ACTS as A161 } from '../h161/pack161.js';   // 162
 import { TEKIOT_ACT, PANIM_ACT, MUSAFS_ACT, CHALUKA_ACT } from '../h162/act-shabbat.js';
@@ -35,7 +36,7 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime(LISH.night ? 'nightd' : LISH.on && !LISH.dark ? 'noon' : LISH.eve ? 'dusk' : 'nightd'); } catch (e) { /* */ } };   // (build 161: the evening's menorah at dusk)   // (the locking is night work)
+const night = () => { try { ENV.setTime && ENV.setTime(zman(LISH.night ? 'nightd' : LISH.on && !LISH.dark ? 'noon' : LISH.eve ? 'dusk' : 'nightd')); } catch (e) { /* */ } };   // (build 161: the evening's menorah at dusk)   // (the locking is night work)
 // a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
 const LISH = { on: false };
 const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k) || (YOMI.includes(k) && !['tekiot', 'kitot', 'omer'].includes(k));   /* 162: the day's work is day work */ LISH.dark = (k || (s && s.seq && s.seq[0])) === 'neilah'; LISH.eve = k === 'menorah' || k === 'tekiot' || !!(s && s.role === 'erev'); LISH.night = ['masuot', 'omer', 'kitot', 'shoeva'].includes(k);   /* 164: the water-drawing's night */   /* 162: the blasts at dusk; the masuot and the omer at night */ } catch (e) { LISH.on = false; } };
@@ -415,7 +416,7 @@ export function makePack164(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); sync10(X, M); sync11(X, M); sync12(X, M, null); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; setPlan(M); lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); sync10(X, M); sync11(X, M); sync12(X, M, null); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);

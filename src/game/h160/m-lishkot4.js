@@ -89,7 +89,8 @@ export function makeBenachiya(o = {}) {
   M.out = () => ({ shelf: M.shelf });
   return M;
 }
-export const NL = Object.freeze({ KEYS: ['☗', '⚿', '⌘', '◆', '⚲', '⛫', '♜']   /* ── tzevet-5 ── (R18: the fourth sign, over the Nikanor gate, was a cross) */ });
+import { SIMANIM } from '../olam/simanim.js';   // ── tzevet-4 ──
+export const NL = Object.freeze({ KEYS: SIMANIM ? ['🔥', '🐑', '✨', '⛩', '💧', '🐂', '🪵'] : ['☗', '⚿', '⌘', '◆', '⚲', '⛫', '♜']   /* ── tzevet-5 ── (R18: the fourth sign, over the Nikanor gate, was a cross) */ });
 export const GATE_NAMES = Object.freeze({ moked: 'שער בית המוקד', korban: 'שער הקרבן', nitzotz: 'שער הניצוץ', nikanor: 'שער ניקנור', mayim: 'שער המים', bechorot: 'שער הבכורות', delek: 'שער הדלק' });
 export function makeNeilah(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;

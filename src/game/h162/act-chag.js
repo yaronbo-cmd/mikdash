@@ -12,6 +12,7 @@
  *  · יג הפך: the overturned oil chamber — tap a jug to lift it (the wax shows), tap again for the lens (the seal), "זה הפך". Then drag oil
  *    from the jug to each of the seven iron spits and tap to light. Then drag the defiled stones to the chamber's door, rub a finger over
  *    each new stone (a flaw buzzes), and drag the whole ones onto the course. */
+import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
 import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from './m-chag.js';
 import { person, hands, hen, hallel, splash } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, bazich, flame, dirOf, clamp, feed162 } from './kit162.js';
@@ -56,7 +57,7 @@ export const KITOT_ACT = stationAct({
     for (let v = 0; v < D.voices; v++) A.text('♪', 60 + v * 22, 110 + 4 * Math.sin(A.t * 4 + v), { px: 18, c: '#E0D4FF' });
     if (D.phase === 'gate') { A.rr(A.W / 2 - 80, y - 90, 160, 180, 10, D.gateShut ? '#6A4A2A' : 'rgba(106,74,42,.4)', '#E9C46A', 4); S.g = bigBtn(A, A.right().x, A.right().y, D.gateShut ? '📯' : '🚪', D.gateShut ? 'תקעו' : 'נעלו'); return; }
     if (D.phase === 'throw') { A.rr(A.W / 2 - 160, 120, 320, 40, 8, 'rgba(150,140,120,.9)', '#E9C46A', 3); A.text('היסוד', A.W / 2, 140, { px: 15 }); const col = D.color(); bazich(A, A.W / 2, A.H - 130, 26, { silver: col === 'silver', blood: true }); const f = A.has('aim'); if (f) A.seg({ x: A.W / 2, y: A.H - 130 }, f, 'rgba(160,20,20,.6)', 4); return; }
-    A.text('⛩ המזבח', 60, y - 80, { px: 16 });
+    A.text(`${ALTAR} המזבח`, 60, y - 80, { px: 16 });
     const sway = Math.sin(A.t * 3) * 6, fp = A.has('pass'), pass = S.passT != null && A.t - S.passT < 0.5;
     /* r1: the row is people: the right one holds the full bazich out to you, you (the middle) take and pass it, the left one reaches back
        for the empty; after a pass the next kohen leftward swings his arms on */

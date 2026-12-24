@@ -374,12 +374,13 @@ function stateOf(X) {
     laid: (i) => cap && (i <= laidN || i === next || M.finished()),
     closed: (i) => M.ringClosed(i),
     rec: (i) => st.rings[i] || null,
-    leaves: cap, closedGate: d('close'), dent: (st.close && st.close.dent) || [0, 0], salt: M.finished(),
+    leaves: cap, closedGate: d('close') && nightNow(X), /* ── tzevet-4 ── (R55: shut by night, open all the day) */ dent: (st.close && st.close.dent) || [0, 0], salt: M.finished(),
     wN: d('wicketN') || d('wickets'), wS: d('wicketS') || d('wickets'), tooth: { N: st.bolts.N.tooth, S: st.bolts.S.tooth },
     timber: (st.cap && st.cap.timber) || [],
   };
   return S;
 }
+const nightNow = (X) => { try { if (/[?&#]shaar=0\b/.test(location.search + location.hash)) return true; const L = X.life || (globalThis.__LIFE); return L ? !!L.night : false; } catch (e) { return true; } };
 const keyOf = (S) => JSON.stringify([S.cap, S.fin, [...Array(15)].map((_, k) => (S.laid(k + 1) ? 1 : 0) + (S.closed(k + 1) ? 2 : 0) + (S.rec(k + 1) ? JSON.stringify(S.rec(k + 1)).length * 4 : 0)), S.closedGate, S.dent, S.salt, S.wN, S.wS, S.tooth, S.timber, SH6.own]);
 export function rebuild(X, force) {
   const S = stateOf(X); SH6.state = S;
@@ -448,7 +449,7 @@ export function frameWorld(dt, X) {
   rustFrame(dt);
   // (the closing's lifted view — the act waits then — sees the twenty men from above: the passage's ceiling left out while the camera is high)
   const ce = SH6.parts.ceil; if (ce) { let hi = false; if (SH6.own.leaves && X.view && X.view.camNow) { const q = {}; try { X.view.camNow(q); hi = q.py > GT.top + 8; } catch (e) { /* */ } } ce.visible = !hi; }
-  jT -= dt; if (jT <= 0) { jT = 0.5; try { rebuild(X); holesSync(X); } catch (e) { console.warn('[h128] world', e && e.message); } }
+  jT -= dt; if (jT <= 0) { jT = 0.5; try { if (globalThis.__W4TICK) globalThis.__W4TICK(0.5); } catch (e) { /* */ } try { rebuild(X); holesSync(X); } catch (e) { console.warn('[h128] world', e && e.message); } }
   hookT -= dt; if (hookT <= 0) { hookT = 2; try { if (X.stages.floorHook) X.stages.floorHook(floorAt); } catch (e) { /* */ } }
 }
 /* ───────── (build 128 tuning) rust dust: a dry bolt, a stiff hinge shed rust when they are worked ───────── */

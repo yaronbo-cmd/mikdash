@@ -9,6 +9,7 @@
  *  · THE FINALE as wave 1; and when the rank opens, THE CEREMONY "מיומן" (round 2, ChatGPT's physical rite): the memune hands the key,
  *    the child SLIDES THE BOLT of לשכת העצים's door himself, and the camera passes over the five new stations as they light one by one.
  *  · A CHAMBER'S VISIT ends with its delivery seen where it goes (the wood by the kevesh, the lamb in the pen, the vessels at stations). */
+import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH158, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2 } from './plan158.js';
 import { ACTS as A157 } from '../h157/pack157.js';
 import { PAYIS_ACT } from './act-payis.js';
@@ -36,7 +37,7 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime(LISH.on ? 'noon' : 'nightd'); } catch (e) { /* */ } };
+const night = () => { try { ENV.setTime && ENV.setTime(zman(LISH.on ? 'noon' : 'nightd')); } catch (e) { /* */ } };
 // a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
 const LISH = { on: false };
 const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k); } catch (e) { LISH.on = false; } };
@@ -214,7 +215,7 @@ export function makePack158(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; setPlan(M); lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);

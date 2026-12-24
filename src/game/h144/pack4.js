@@ -11,14 +11,14 @@ import { KANAF_ACT } from './act-kanaf.js';
 import { TLIYA_ACT } from './act-tliya.js';
 import { BARIACH_ACT } from './act-bariach.js';
 import { NEILA_ACT } from './act-neila.js';
-import { initWorld, restWorld, sync as syncWorld, frameOf, FLOOR, gateOf } from './world4.js';
+import { frameWorld, initWorld, restWorld, sync as syncWorld, frameOf, FLOOR, gateOf } from './world4.js';
 import { mag } from './m-swing.js';
 import { BOOK } from '../world/grid.js';
 
 export const ACTS = {
   kanaf: KANAF_ACT, tliya: TLIYA_ACT, bariach: BARIACH_ACT, neila: NEILA_ACT,
   __init: initWorld,
-  __frame() {},
+  __frame(dt) { frameWorld(dt); },   // ── tzevet-4 ──
 };
 const CAM4 = BOOK.s04.cam;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

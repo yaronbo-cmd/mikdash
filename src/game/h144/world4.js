@@ -147,13 +147,20 @@ function ensure(X) {
   { const [nx, nz] = BOOK.s04.nikanor; let gy = FLOOR; try { gy = X.ground(nx - 4, nz); } catch (e) { /* */ } for (const s of [-1, 1]) box(T, 0.4, 20, 5, Ms.gold, nx, gy + 10, nz + s * 2.55, SH.nik); }
   return true;
 }
+/* ── tzevet-4 ── (R55, ?shaar=0) after stage 4's own evening the court's gates are shut by night only, and stand open all the day */
+const later = (X) => over(X, 'nashim') || !!globalThis.__B_ON;
+const SHAAR0 = (() => { try { return /[?&#]shaar=0\b/.test(location.search + location.hash); } catch (e) { return false; } })();
+const isNight = () => { try { return !!(globalThis.__LIFE && globalThis.__LIFE.night); } catch (e) { return false; } };
+const shut = (X, st) => !!st.neila && (SHAAR0 || !later(X) || isNight());
+let LN = null, LW = null, LM = null, LT = 0;
 /** the world against the save (M.st.gates) */
 export function sync(X, M) {
   if (!ensure(X)) return;
+  LM = M; LN = isNight(); LW = later(X); globalThis.__W4TICK = frameWorld;
   holesSync(X);
   const st = M.st;
   for (const g of GATES) {
-    const Q = SH.gates[g.key], x = st.gates[g.key], hide = !!SH.hide[g.key], fin = !!st.neila;
+    const Q = SH.gates[g.key], x = st.gates[g.key], hide = !!SH.hide[g.key], fin = shut(X, st);
     Q.G.visible = !hide;
     for (const Gh of Q.ghosts) Gh.g.visible = !x.built;
     for (const L of Q.leaves) { L.g.visible = !!x.built; L.setTheta(x.hung && !fin ? (L.th0 != null ? L.th0 : OPEN_DAY) : 0); if (L.house) L.house.visible = !!x.lock; if (L.loop) L.loop.visible = !!x.lock; if (L.wicket) L.wicket.visible = g.key === 'moked' && !!x.wicket; }
@@ -167,11 +174,14 @@ export function sync(X, M) {
   if (SH.ascentOwn == null || (SH.tAsc = (SH.tAsc | 0) + 1) % 20 === 0) { let own = false; try { own = !!X.scene.getObjectByName('h146-ascent'); } catch (e) { /* */ } SH.ascentOwn = own; SH.ascent.visible = !own; }
   SH.floorGhost.visible = !st.gates.nitzotz.floor && !!st.gates.nitzotz.built;
   SH.slab.visible = !!st.gates.moked.slab;
-  SH.nik.visible = !!st.neila && !over(X, 'nashim');   // ── tzevet-5 ── (R17: the gold plan of Nikanor's leaves: glass sheets before the gate in every later stage)
+  SH.nik.visible = !!st.neila && !later(X);   // ── tzevet-5 ── (R17: the gold plan of Nikanor's leaves: glass sheets before the gate in every later stage)
 }
 /** a gate set aside while an act works on it (the act draws its own leaves) */
 export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on; }
 export function gateOf(gk) { return SH.gates[gk] || null; }
-export function initWorld(X) { ensure(X); }
+export function initWorld(X) { ensure(X); globalThis.__W4TICK = frameWorld; }
 export function restWorld(X, M) { sync(X, M); }
-export function frameWorld() { /* (the leaves stand; the acts and the films move them) */ }
+export function frameWorld(dt) { /* (the leaves stand; the acts and the films move them; the evening shuts them) */
+  LT -= dt || 0.016; if (LT > 0) return; LT = 1;
+  if (LM && SH.X && LM.st.neila && LN + '|' + LW !== isNight() + '|' + later(SH.X)) try { sync(SH.X, LM); } catch (e) { /* */ }
+}

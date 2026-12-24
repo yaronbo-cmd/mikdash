@@ -31,9 +31,9 @@ const shadow = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry
 const sparkle = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#FFFFFF"/>`;
 
 const PIC = {
-  /* the menorah: seven straight diagonal branches (the project's default; the Arch of Titus shows round ones), lamps lit */
+  /* the menorah: seven round branches on one shaft (the owner's choice for the whole game), lamps lit */
   menorah: () => `${shadow(50, 95, 30, 3)}
-<g stroke="${U('gold')}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 31L50 67L86 31"/><path d="M26 31L50 55L74 31"/><path d="M38 31L50 43L62 31"/><path d="M50 29V80" stroke-width="7"/></g>
+<g stroke="${U('gold')}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 31A36 36 0 0 0 86 31"/><path d="M26 31A24 24 0 0 0 74 31"/><path d="M38 31A12 12 0 0 0 62 31"/><path d="M50 29V80" stroke-width="7"/></g>
 <path d="M34 79H66L72 88H28Z" fill="${U('gold')}"/><path d="M23 88H77L83 95H17Z" fill="${U('gold')}"/>
 <ellipse cx="50" cy="52" rx="5" ry="3" fill="${U('gold')}"/><ellipse cx="50" cy="66" rx="5" ry="3" fill="${U('gold')}"/>
 ${[14, 26, 38, 50, 62, 74, 86].map((x) => `<ellipse cx="${x}" cy="30" rx="5.5" ry="3" fill="${U('gold')}"/>`).join('')}
@@ -89,7 +89,7 @@ ${[32, 42, 52, 62, 72].map((x, q) => `<path d="M${x} 50L${x - 2 + (q % 2) * 4} 8
 <path d="M40 60C50 64 60 64 70 58" stroke="#F2B98A" stroke-width="1.6" fill="none" opacity=".8"/>
 <ellipse cx="50" cy="25" rx="11" ry="4" fill="#B0603A"/>
 <ellipse cx="38" cy="60" rx="6" ry="14" fill="#FFFFFF" opacity=".22"/>
-<circle cx="50" cy="20" r="9" fill="${U('gold')}"/><circle cx="50" cy="20" r="5" fill="none" stroke="#7A4A08" stroke-width="1.4"/><path d="M50 16v8M46 20h8" stroke="#7A4A08" stroke-width="1.4"/>`,
+<circle cx="50" cy="20" r="9" fill="${U('gold')}"/><circle cx="50" cy="20" r="5" fill="none" stroke="#7A4A08" stroke-width="1.4"/><path d="M46.6 22.6V18L48.6 20L50 17L51.4 20L53.4 18V22.6Z" fill="none" stroke="#7A4A08" stroke-width="1.2" stroke-linejoin="round"/>`,
   /* the salt of the offerings: a white heap on a wooden dish, crystals glinting (Lev. 2:13) */
   salt: () => `${shadow(50, 94, 32, 3)}
 <path d="M12 72H88L80 88H20Z" fill="${U('wood')}"/><path d="M16 72H84" stroke="#D9B07A" stroke-width="2"/>

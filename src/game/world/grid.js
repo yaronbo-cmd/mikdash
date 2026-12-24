@@ -118,14 +118,14 @@ function placesB(S) {
   sB2.card.cam.eye = [-20, 21.5, 9];
   sB2.kelim.cam.eye = [-3, 25, -50];
   Object.assign(sB3.chavitin, { x: -14, pan: { x: -12, z: 14 }, cam: { eye: [-2, 27, 26], aim: [-14, 17, 12] } });   // (the bench on the court's flat floor, out of the gate house)
-  Object.assign(sB3.malbish, { z: 53, cam: { eye: [-56, 26, 41], aim: [-70, 17.5, 53] } });   // (south of the Ulam's stairs)
+  Object.assign(sB3.malbish, { z: 53, cam: { eye: [-55, 22.5, 61], aim: [-70, 17.6, 54] } });   // (south of the Ulam's stairs)
   sB3.nisuch.duchan.x = -11.5;
   Object.assign(sB4.machta, { pour: { x: -50, z: 20 }, stand: { x: -52, z: 24 }, cam: { eye: [-58, 23, 32], aim: [-50, 17, 20] } });   // (beside the ramp's foot, west of it)
   sB.deshen.place.x = -26.7;   // (O7-deshen-4: beside the small ramp, not inside it)
-  sB4.magrefa.cam.eye = [-54.2, 19.5, 4];
+  Object.assign(sB4.magrefa.cam, { eye: [-54.2, 20.6, 8.5], aim: [-62.5, 17, 0] });
   sB4.card4.sovev = 22; sB4.card4.cam.gate = gate;
   sB5.card5.sovev = 22; sB5.card5.cam.gate = gate;
-  sB5.card5.cam.nazir = { eye: [132, 16, 60], aim: [120, 7, 47] };   // (the women's court's floor is 6)
+  sB5.card5.cam.nazir = { eye: [109, 14.5, 38], aim: [121, 8, 49] };   // (the women's court's floor is 6)
   sB5.birkat.cam.eye = [-54.2, 21, 5];
   sB6.chaluka.cam.eye = [-80, FL + 12, 8];
   sB6.musafs.cam = { eye: [-6, 40, -40], aim: [-38, 20, 0] };   // (from the north-east: both lanes seen)

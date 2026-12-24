@@ -6,6 +6,7 @@
  *  · THE SHIFT does not get longer, it divides (build condition 1): a role's stations + a card; עוזר ההר does the rest, SEEN (≤ 3 s).
  *  · THE CEREMONY "מומחה" (Tamid 3:6: the memune hands the two keys of the Heichal): the child turns the key in the great gate himself
  *    (station 10's own gesture), then the camera passes over the five new stations as they light. */
+import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH160, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2, R3, R4, L3, L4, CARDS, C4, seals3, seals4, RANK } from './plan160.js';
 import { ACTS as A159 } from '../h159/pack159.js';
 import { SHAAR_ACT, ZAHAV_ACT, NEROT_ACT, MACHTA_ACT, MAGREFA_ACT } from './act-stations4.js';
@@ -30,7 +31,7 @@ export const ACTS = {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
-const night = () => { try { ENV.setTime && ENV.setTime(LISH.on && !LISH.dark ? 'noon' : 'nightd'); } catch (e) { /* */ } };   // (the locking is night work)
+const night = () => { try { ENV.setTime && ENV.setTime(zman(LISH.on && !LISH.dark ? 'noon' : 'nightd')); } catch (e) { /* */ } };   // (the locking is night work)
 // a chamber's visit is day work (the probe: the chambers at night were black rooms with gray dots): the time follows it
 const LISH = { on: false };
 const lishOf = (M) => { try { const s = M.shift(), k = M.nowK ? M.nowK() : null; LISH.on = !!(s && s.kind === 'lishka' && !s.done) || LISHKOT.includes(k); LISH.dark = (k || (s && s.seq && s.seq[0])) === 'neilah'; } catch (e) { LISH.on = false; } };
@@ -313,7 +314,7 @@ export function makePack160(env = {}) {
     endTitle: 'המשמרת הושלמה!',
     endSub: 'שלום, הכל שלום (תמיד א, ג)',
     film: [],
-    sync(M, S0, instant, X) { if (!X) return; X0 = X; lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); sync10(X, M); } catch (e) { /* */ } },
+    sync(M, S0, instant, X) { if (!X) return; X0 = X; setPlan(M); lishOf(M); night(); try { syncWorld(X, M); sync8(X, M); sync9(X, M); sync10(X, M); } catch (e) { /* */ } },
     before(m, X, M) {
       if (m) return null;
       if (!M.shift()) return ENV.test ? testPick(X, M) : opening(X, M);

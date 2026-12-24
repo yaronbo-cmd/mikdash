@@ -13,6 +13,7 @@
  *  · 23 ניסוך ושיר (the SW cups, the duchan): RIGHT tilts the wine (lift = stop); the memune shows the signs; answer: hold = tekia,
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
+import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
 import { makeNituach, JOINTS } from './m-nituach.js';
@@ -37,6 +38,12 @@ export const CHAVITIN_ACT = stationAct({
     S.pan = A.cyl(1.4, 0.12, A.mat('#3A3A40', { metalness: 0.6 }), A.G, 20); S.pan.position.set(C3.pan.x, FL + 1.2, C3.pan.z);
     S.cakes = Array.from({ length: 6 }, () => { const c = A.cyl(0.32, 0.08, A.mat('#E8D6A0', { flatShading: true, emissive: '#000000' }).clone(), A.G, 10); c.visible = false; return c; });
     S.k = kohenMesh(A); S.k.position.set(C3.x + 2.6, FL, C3.z + 1.6); S.k.rotation.y = Math.PI * 0.8;
+    if (PB) {   // ── tzevet-4 ── (he stood inside the griddle, and it hung in the air: he works behind his table, it lies on a hearth of stones)
+      S.k.position.set(C3.x - 0.6, FL, C3.z - 2); S.k.rotation.y = 0;
+      const st = A.mat('#8E8068', { flatShading: true });
+      for (const [x, z] of [[-0.95, 0], [0.95, 0], [0, -0.95]]) A.box(0.8, 1.1, 0.8, st, C3.pan.x + x, FL + 0.55, C3.pan.z + z);
+      A.box(1.1, 0.25, 1.1, A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 }), C3.pan.x, FL + 0.13, C3.pan.z);
+    }
   },
   frame(dt, A, D, S) {
     D.time(dt);

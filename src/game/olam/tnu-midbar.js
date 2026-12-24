@@ -49,3 +49,6 @@ export function desert(A, D, S, OLIM) {
     const h = D.hills[S.lens], x = h.x * W, y = Math.max(peakY(A, S.lens) - 18, 205), r = 66; g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const q = g.createLinearGradient(0, y - r, 0, y + r); q.addColorStop(0, '#BAD3E2'); q.addColorStop(0.62, '#F1DDBA'); q.addColorStop(0.64, '#DDC092'); q.addColorStop(1, '#B08A56'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); const lx = S.lens === D.prev ? x - 62 : x; booth(g, lx, y + 44, 1.45, S.lens); post(lx, y + 44, 1.45, S.lens, S.lens === D.prev, A.t); g.restore(); A.disc(x, y, r, null, S.lens === D.prev ? '#FFD24A' : 'rgba(255,248,226,.9)', 4);
   }
 }
+/** the men's pictures are made ready while the people still bow, so that nobody is missing on the hills when they open */
+let OFF = null;
+export function warm(A, D, S, OLIM) { if (S.w10 && A.t - S.w10 < 0.6) return; S.w10 = A.t; if (!OFF) { const c = document.createElement('canvas'); c.width = c.height = 8; OFF = c.getContext('2d'); } desert({ g: OFF, W: A.W, H: A.H, t: A.t, disc() { /* */ } }, D, { lens: D.prev, waved: S.w8 ? A.t : 0 }, OLIM); S.w8 = !S.w8; }

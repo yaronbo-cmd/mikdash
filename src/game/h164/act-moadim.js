@@ -21,7 +21,7 @@
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
-import { desert, peakY } from '../olam/tnu-midbar.js';
+import { desert, peakY, warm } from '../olam/tnu-midbar.js';
 import { basketBack, basketFront, rod, leaves, tongueDoor, street } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
@@ -372,6 +372,7 @@ export const YK_ACT = stationAct({
   hint(D) { return { bow: D.bowed ? 'החליקו למעלה: קמים' : 'הקשיבו להמון', darkiyot: 'מצאו בעין את הבמה הקודמת, והניפו', lashon: 'בחרו היכן לעמוד, והתקרבו (שמאל למעלה)', tahalucha: D.place ? 'שמאל למעלה: הולכים עם האבוקה' : 'בחרו מקום בתהלוכה' }[D.phase] || ''; },
   law: 'דרכיות (תנא קמא), חישוב (ר\' יהודה), לשון של זהורית (ר\' ישמעאל): יומא ו, ח',
   draw(A, D, S) {
+    if (OR && TMUNA && D.phase === 'bow') warm(A, D, S, OLIM);
     if (D.phase === 'bow' && S.am) { const me = S.am.find((q) => q.me).k.position, s = A.scr(me.x, me.y + 0.1, me.z); if (s) A.disc(s.x, s.y, 34, null, D.bowed ? 'rgba(255,240,200,.45)' : 'rgba(255,214,90,.95)', 4); return; }
     if (D.phase === 'bow') {
       const front = D.crowd * A.W;

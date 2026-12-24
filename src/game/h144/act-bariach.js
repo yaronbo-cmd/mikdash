@@ -8,6 +8,7 @@
  *  · ONE LOCKING, THEN THE GATE OPENS: each step at its place, one at a time.
  *  · LEVEL C (Beit HaMoked): the wicket's lock built from the soot alone, tried by what it does; the slab, the keys on its chain, and the
  *    order of Middot 1:9 / Tamid 1:3. */
+import { OR } from '../olam/tnu-or.js';
 import { makeBariach, BR } from './m-bariach.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, loupe, loupeAt, rightBtn, leftBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
@@ -34,8 +35,23 @@ export const BARIACH_ACT = {
         const Ms = mats(A.T);
         for (const L of Q.leaves) { for (const r of L.pegs) for (const p of r) p.visible = true; if (L.loop) L.loop.visible = true; }
         if (A.lv === 3) Q.leaves[1].wicket.visible = true;
-        V.bracket = A.box(1.4, 1.8, 1.1, Ms.stone, F.c - 6, FLOOR + 3, F.zb);
-        V.pocket = A.box(1.6, 1.8, 1.1, Ms.stone, F.c + 6, FLOOR + 3, F.zb);
+        if (OR) {
+          // (each end of the beam rests on a stone bracket out of the wall, held by iron straps: the passage of the beam is seen, not a blank cube)
+          const iron = new A.T.MeshStandardMaterial({ color: '#3A3632', roughness: 0.55, metalness: 0.5 }), dark = new A.T.MeshStandardMaterial({ color: '#2A2018', roughness: 1 });
+          const y = FLOOR + 3, zw = F.zb - F.k * 0.42;   // the wall's side
+          const holder = (x, lid) => {
+            const b = A.box(1.5, 0.5, 1.1, Ms.stone, x, y - 0.56, F.zb);
+            A.box(1.1, 0.35, 0.7, Ms.stone, x, y - 0.95, F.zb - F.k * 0.2);
+            A.box(1.5, 0.66, 0.2, dark, x, y, zw);
+            if (lid) A.box(1.5, 0.4, 1.1, Ms.stone, x, y + 0.52, F.zb);
+            for (const d of [-0.42, 0.42]) { A.box(0.16, lid ? 1.5 : 1.0, 0.07, iron, x + d, y - (lid ? 0.02 : 0.27), F.zb + F.k * 0.58); if (!lid) A.box(0.16, 0.07, 1.0, iron, x + d, y - 0.3, F.zb + F.k * 0.08); }
+            return b;
+          };
+          V.bracket = holder(F.c - 6, false); V.pocket = holder(F.c + 6, true);
+        } else {
+          V.bracket = A.box(1.4, 1.8, 1.1, Ms.stone, F.c - 6, FLOOR + 3, F.zb);
+          V.pocket = A.box(1.6, 1.8, 1.1, Ms.stone, F.c + 6, FLOOR + 3, F.zb);
+        }
         V.beam = A.box(13, 0.55, 0.55, Ms.cedarD, 0, 0, 0);
         V.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], FLOOR + 0.15, W4.slab[1]); V.slab.visible = false;
         A.stand = { x: F.c, z: F.inn(9) };

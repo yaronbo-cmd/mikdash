@@ -51,7 +51,11 @@ export function gateYard(A, X, gk, o = {}) {
   xs.forEach((x, i) => { C.man('m' + i, i ? 'uman-bniya' : 'naar-avoda', 'hammer', '23-patish-v4'); C.put('m' + i, { x, y: y0 + H + 0.13, z: zT + k * 1.5 }, { x: F.c, y: 0, z: zT + k * 1.5 }); });
   // the rope team: four men in a line in the court, the rope from the pulley down through them
   const rx = F.c - half - 10, team = [0, 1, 2, 3].map((i) => ({ x: rx - i * 2.2, y: y0, z: F.inn(10 + i * 2.6) }));
-  team.forEach((p, i) => { C.man('p' + i, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'); C.put('p' + i, p, { x: p.x + 2.2, y: 0, z: p.z - k * 2.6 }); });
+  team.forEach((p, i) => { C.man('p' + i, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'); 
+    // (a team that brings the leaf begins AT the leaf's rope: put here first, it walked off after a leaf that went without it)
+    const q = KELIM && o.delivery ? { x: F.c - 46 + 8 + i * 2.2, y: y0, z: F.inn(14) + (i % 2 ? 0.5 : -0.5) } : null;
+    C.put('p' + i, q || p, q ? { x: q.x - 3, y: 0, z: q.z } : { x: p.x + 2.2, y: 0, z: p.z - k * 2.6 }); });
+  const HY = KELIM ? 1.95 : 1.3;   // (the height of the hands that hold a rope)
   // carpenters at the pile
   C.man('c0', 'uman-bniya', 'hammer', '23-patish-v4'); C.put('c0', { x: px - 3, y: y0, z: pz + k * 2 }, { x: px - 3, y: 0, z: pz });
   C.man('c1', 'naar-avoda', 'dig'); C.put('c1', { x: px + 3, y: y0, z: pz + k * 2 }, { x: px + 3, y: 0, z: pz });
@@ -78,16 +82,16 @@ export function gateYard(A, X, gk, o = {}) {
       if (DV) {
         DV.t += dt; const u = Math.min(1, DV.t / DV.T), e = u * u * (3 - 2 * u), x = DV.xFrom + (DV.xTo - DV.xFrom) * e;
         DV.W.position.x = x; for (const r of DV.rollers) r.rotation.y += dt * 2.5 * (1 - u);
-        (KELIM ? ['p0', 'p1', 'p2', 'p3'] : ['d0', 'd1', 'd2', 'd3']).forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.8 : -0.8) }; C.put(k2, p, { x: p.x + 3, y: 0, z: p.z }); C.act(k2, u < 1 ? 'pull' : 'idle'); });
-        C.rope('dv', { x: x + LEAF_H * 0.25, y: y0 + 1.2, z: DV.z0 }, { x: x + 8 + 3 * 2.2, y: y0 + 1.3, z: DV.z0 });
+        (KELIM ? ['p0', 'p1', 'p2', 'p3'] : ['d0', 'd1', 'd2', 'd3']).forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.5 : -0.5) }; C.put(k2, p, { x: p.x + (KELIM ? -3 : 3), y: 0, z: p.z });   /* (hand over hand: he faces the load and steps back) */ C.act(k2, u < 1 ? 'pull' : 'idle'); });
+        C.rope('dv', { x: x + LEAF_H * 0.25, y: y0 + 1.2, z: DV.z0 }, { x: x + 8 + 3 * 2.2 + 0.6, y: y0 + HY, z: DV.z0 });
         if (KELIM && u >= 1) C.rope('dv', hid, hid);
-        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { if (KELIM) WK = { t: 0, from: team.map((q, i) => ({ x: x + 8 + i * 2.2, z: DV.z0 + (i % 2 ? 0.8 : -0.8) })) }; DV.W.visible = false; DV = null; } }
+        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { if (KELIM) WK = { t: 0, from: team.map((q, i) => ({ x: x + 8 + i * 2.2, z: DV.z0 + (i % 2 ? 0.5 : -0.5) })) }; DV.W.visible = false; DV = null; } }
       }
       if (WK) { WK.t += dt; let on = false; team.forEach((q, i) => { const a = WK.from[i], L = Math.hypot(q.x - a.x, q.z - a.z), w = Math.min(1, Math.max(0, WK.t - 0.25 * i) * 4.4 / L); if (w < 1) on = true; C.put('p' + i, { x: a.x + (q.x - a.x) * w, y: y0, z: a.z + (q.z - a.z) * w }, w < 1 ? { x: q.x, y: y0, z: q.z } : { x: q.x + 2.2, y: 0, z: q.z - k * 2.6 }); C.act('p' + i, w < 1 ? 'walk' : 'pull'); }); if (!on) WK = null; }
       if (KELIM && (DV || WK)) { C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + 0.2, z: team[0].z }); C.rope('r2', hid, hid); return; }   // (nobody at the pulley's rope yet: its end lies on the floor)
       const last = team[team.length - 1], sway = Math.sin(t * 1.3) * 0.4;
-      C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + 1.3 + sway * 0.2, z: team[0].z });
-      C.rope('r2', { x: team[0].x, y: y0 + 1.3, z: team[0].z }, { x: last.x - 1.5, y: y0 + 1.0, z: last.z + k * 1.5 });
+      C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + HY + sway * 0.2, z: team[0].z });
+      C.rope('r2', { x: team[0].x, y: y0 + HY, z: team[0].z }, { x: last.x - 1.5, y: y0 + 1.0, z: last.z + k * 1.5 });
       void gate;
     },
     cheer() { try { C.cheer(); } catch (e) { /* */ } },

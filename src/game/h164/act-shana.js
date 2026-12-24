@@ -15,6 +15,7 @@
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
 import { go } from '../olam/tnu-mesi.js';
+import { feast, nation } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
 import * as THREE7 from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
@@ -78,6 +79,7 @@ export const SHOEVA_ACT = stationAct({
   /* ── tzevet-9 ── the young kohen climbs the menorah's own ladder (temple.js LAD7), and the camera climbs with him */
   cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] } : D.phase === 'juggle' ? SV.cam : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
   build(A, D, S) {
+    S.f10 = feast(A);
     S.k = kohenMesh(A, { id: TNUOT ? 'naar-kehuna' : undefined }); S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2);
     if (TNUOT) { S.k.userData.freeY = true; S.y7 = 0; S.at7 = (u) => { const y = NASHIM + 0.9 + u * 45; S.k.position.set(58 + 6.6 - Math.tan(0.12) * (y - 30) + 0.62, y, 26); S.k.rotation.y = -Math.PI / 2; }; S.at7(0); S.jar7 = new THREE7.Group(); A.G.add(S.jar7);
       loadKli('52-kad-shemen-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE7.Box3().setFromObject(o), s = 1.5 / Math.max(0.01, b.max.y - b.min.y); o.scale.setScalar(s); o.position.y = -b.max.y * s; S.jar7.add(o); }).catch(() => {}); }
@@ -104,6 +106,7 @@ export const SHOEVA_ACT = stationAct({
     }
   },
   frame(dt, A, D, S) {
+    if (S.f10) S.f10.frame(dt);
     if (S.at7) {
       const on = D.phase !== 'juggle', want = D.phase === 'climb' ? D.rung / D.rungs : 1, d = want - S.y7; S.y7 += Math.sign(d) * Math.min(Math.abs(d), dt * 0.09 * Math.max(1, Math.abs(d) * 9));
       if (on) { S.at7(S.y7); S.k.userData.dmutAct = Math.abs(d) > 0.002 ? 'climb' : 'idle'; } else { S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2); S.k.rotation.y = 0.8; }
@@ -501,7 +504,8 @@ export const HAKHEL_ACT = stationAct({
   model: (lv, n, X) => makeHakhel({ lv, n, hakhelYear: feed164(X).hakhelYear }),
   place: () => ({ x: HK.bima.x, y: NASHIM + 3, z: HK.bima.z }),
   cam: () => HK.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(HK.bima.x + 3, NASHIM, HK.bima.z + 3); },
+  build(A, D, S) { S.n10 = nation(A); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + 3, NASHIM, HK.bima.z + 3); },
+  frame(dt, A, D, S) { if (S.n10) S.n10.frame(dt, D); },
   claim(f, A, D, S) {
     if (D.phase === 'bima') { const n = D.beams.length; for (let i = 0; i < n; i++) { const p = beamAt(A, i, n); if (!D.beams[i].used && Math.abs(f.x - p.x) < 50 && Math.abs(f.y - p.y) < 30) { f.data = { i }; return 'beam'; } } return null; }
     if (D.phase === 'gather') {

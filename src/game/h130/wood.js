@@ -46,7 +46,7 @@ const SHOTS = Object.freeze({
   wide: Object.freeze({ D: 14, EL: 18, FOV: 46, AIM: Object.freeze([0.86, -0.59, 2.6]), SIDE: 0 }),
 });
 /** the second kohen's own log: beside his place (offsets from it), lying across the room */
-const OWN = Object.freeze({ dx: 1.7, dz: 0 });
+const OWN = Object.freeze({ dx: 2.6, dz: 0 });   // (his blow bends him low: nearer, his head went into the log)
 /** where the next logs wait: well behind the trestles (away from the camera), in the log's own frame (amot); the crew man who rolls
  *  each onto the trestles waits beside it (ROLLER: his place from the stack's middle; he walks the log in at its right end, END past it,
  *  his staff on it, and lets it go at LET of the way — the last push rolls it on, he stays back, whole in the frame at u 0 and 0.3;

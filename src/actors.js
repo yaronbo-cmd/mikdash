@@ -534,11 +534,13 @@ export function createActors(ctx) {
     // ── m168 ── (the held item and the lead rope, as before: moved into a function so a person drawn as a Meshy figure keeps them)
     function drawItem(a, i) {
       const sc = a.s * (a.vis < 1 ? Math.max(0.001, a.vis) : 1);
-      if (a.item && ni < MAXI - 1) {
+      if (a.item7) { /* ── tzevet-7 ── (his tool is in the fist: dmuyot/yad.js) */ }
+      else if (a.item && ni < MAXI - 1) {
         const def = ITEM_DEF[a.item];
         if (a.hold === 'R' || a.hold === 'staff' || a.hold === 'rope') { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, V); }
         else if (a.hold === 'shoulder') { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, V); V.y -= 0.05 * a.s; }
         else { armLocal(a, 1, HANDL, SHL, _e); toWorld(a, _e, a.handL); armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, a.handR); V.copy(a.handL).add(a.handR).multiplyScalar(0.5); }
+        if (a.hand7) V.set(a.hand7[0], a.hand7[1], a.hand7[2]);   // ── tzevet-7 ──
         V.y += (def.y || 0) * a.s + (a.hold === 'two' || a.hold === 'arms' ? 0.12 * a.s : 0);
         IA[0] = ITEM_ID[a.item]; IA[1] = a.tilt + (a.hold === 'blow' ? -0.45 - a.bow : 0); IA[2] = a.fill; IA[3] = a.hold === 'cymbals' ? Math.max(0, a.handL.distanceTo(a.handR) / a.s * 0.5 - 0.06) : 0;
         IB[0] = T + i * 1.7;

@@ -18,6 +18,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { GOVA, dmutOn } from './gova.js';
+import { TNUOT, cutActs, CUT, LEAN, FIST } from './tnuot.js';   // ── tzevet-7 ── (the acts cut from our own clips)
+import { YAD, curl } from './yad.js';   // ── tzevet-7 ──
 import { giborA } from './gibor.js';   // ── m168h ── the player's own figure never walks in the crowd
 
 export { GOVA, dmutOn };
@@ -220,6 +222,7 @@ export function loadDmut(id) {
         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
         g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = !TZ5; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
         const clips = {}; for (const c of g.animations) { pinRoot(c); if (c.name === 'Idle') calmIdle(c); clips[c.name] = c; }
+        cutActs(clips);   // ── tzevet-7 ──
         if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
         res({ scene: g.scene, clips, h });
       }, (e) => rej(e));
@@ -282,6 +285,7 @@ function idleClip(walk, scene) {
 
 /** which clip an act plays on this figure */
 export function clipFor(clips, act) {
+  if (TNUOT && CUT[act] && clips[CUT[act]]) return clips[CUT[act]];   // ── tzevet-7 ──
   const names = ACTS[act] || [act];
   for (const n of names) if (clips[n]) return clips[n];
   if (TZ5 && act !== 'idle') { const d = act === 'dig' ? clips.Heavy_Hammer_Swing : null; return d || clips.Idle || clips.idle || null; }   // ── tzevet-5 ── (R36: a name without a clip left him with his arms out like a scarecrow)
@@ -335,7 +339,7 @@ export function createDmut(id, o = {}) {
     if (st.act === act && !opt.restart) { if (st.cur && opt.speed) st.cur.setEffectiveTimeScale(opt.speed); return true; }
     if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; if (TZ5) st.nextBrk = st.t + 7 + Math.random() * 13; }   // ── tzevet-5 ── (R36: a break that was cut came back at once, for ever: he never struck again)
     const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale((opt.speed || 1) * SPD); a.setEffectiveWeight(1);
-    const once = opt.once != null ? opt.once : ONCE.has(act);
+    const once = opt.once != null ? opt.once : ONCE.has(act) && !(TNUOT && CUT[act] && st.clips[CUT[act]]);
     if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else a.setLoop(THREE.LoopRepeat, Infinity);
     if (st.cur && st.cur !== a) a.crossFadeFrom(st.cur, opt.fade != null ? opt.fade : 0.2, true);
     if (opt.at != null) a.time = opt.at * clip.duration; else if (CREW && !once) a.time = Math.random() * clip.duration;
@@ -351,12 +355,17 @@ export function createDmut(id, o = {}) {
         root.position.set(p.x, p.y, p.z); root.rotation.y = p.yaw || 0; root.visible = p.vis !== false;
         if (Number.isFinite(st.px) && dt > 0) { const d = Math.hypot(p.x - st.px, p.z - st.pz) / dt; st.sp = d > 80 ? st.sp : st.sp + (d - st.sp) * Math.min(1, dt * 8); }
         st.px = p.x; st.pz = p.z;
-        if (!st.once && !p.act) { const k = st.height / 3.5, want = st.sp >= 9 * k ? 'run' : st.sp >= 0.6 * k ? 'walk' : 'idle'; play(want, { speed: want === 'walk' ? Math.max(0.6, Math.min(1.6, st.sp / (2.6 * k))) : want === 'run' ? Math.max(0.8, Math.min(1.5, st.sp / (11 * k))) : 1 }); }
+        if (!st.once && !p.act) { const k = st.height / 3.5, want = st.sp >= 9 * k ? 'run' : st.sp >= 0.6 * k ? 'walk' : 'idle'; play(want, { speed: want === 'walk' ? TNUOT ? Math.max(0.35, Math.min(1.6, st.sp / (3.1 * k))) : Math.max(0.6, Math.min(1.6, st.sp / (2.6 * k))) : want === 'run' ? Math.max(0.8, Math.min(1.5, st.sp / (11 * k))) : 1 }); }
         else if (p.act && p.act !== st.act) play(p.act, p.actOpt || {});
+        if (TNUOT && p.scrub != null && st.cur && st.act === p.act) { st.cur.setEffectiveTimeScale(0); st.cur.time = p.scrub * st.cur.getClip().duration; }   // ── tzevet-7 ── (a rope team heaves in one breath)
       }
     }
     if (st.once && st.t >= st.once.until) { const th = st.once.then; st.once = null; if (th) play(th); }
     if (CREW) breather();
+    if (TNUOT && st.model) {   // ── tzevet-7 ── (the whole man leans back on his rope; his fingers close on what he holds)
+      const L = st.brk ? 0 : LEAN[st.act] || 0; if (L || st.lean) { st.lean = (st.lean || 0) + (L - (st.lean || 0)) * Math.min(1, dt * 4); if (Math.abs(st.lean) < 0.002) st.lean = 0; st.model.rotation.x = st.lean; }
+      if (YAD && !(DMUT[id] || {}).animal) { const Q = FIST[st.act]; curl(api, 'R', api.tool ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
+    }
     if (st.life) st.life.pre();
     st.mixer.update(dt);
     if (st.life) st.life.post(dt, st.act);
@@ -421,7 +430,7 @@ function ambLoop(t) {
     const sp = Number.isFinite(E.px) && dt > 0 ? Math.hypot(_wp.x - E.px, _wp.z - E.pz) / dt : 0; E.px = _wp.x; E.pz = _wp.z;
     E.sp += (Math.min(sp, 60) - E.sp) * Math.min(1, dt * 6);
     const want = g.userData.dmutAct || (E.sp > 0.5 * (F.height / 3.5) ? 'walk' : 'idle');
-    F.play(want, want === 'walk' ? { speed: Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
+    F.play(want, want === 'walk' ? { speed: TNUOT ? Math.max(0.35, Math.min(1.6, E.sp / (3.1 * F.height / 3.5))) : Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
     F.update(dt);
     if (g.userData.dmutReach) { try { const r = g.userData.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }   // ── m168d ──
   }
@@ -430,7 +439,7 @@ function ambLoop(t) {
 }
 /** a Meshy person inside `group` (feet at the group's origin, facing its +z), `height` in the group's units */
 export function ambientDmut(group, id, height) {
-  const F = createDmut(id, { height, visible: true });
+  const F = createDmut(id, { height, visible: true, crew: TNUOT });   // ── tzevet-7 ── (crew: each his own pace and moment, T3-07)
   group.add(F.root);
   const E = { group, F, px: NaN, pz: NaN, sp: 0, gone: 0, seen: false };
   AMB.add(E);

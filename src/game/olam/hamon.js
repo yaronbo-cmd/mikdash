@@ -15,6 +15,7 @@
  * crowd-dmut (each person keeps the face chosen here: a.dmutId). Nobody by night but the well at dusk; groups on a lap fade in
  * at its start and out at its end. The ground under a path is read once from the world (the market's floor, the street's
  * steps) and kept. ?hamon=0 = the world as before. ── /m168n ── */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-7 ──
 import { TZ5 } from './tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
@@ -201,7 +202,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       const a = person(body(i), x, z, { yaw, id: idOf(i, WHO[1] ? WHO[1][(g * 3 + i) % WHO[1].length] : undefined), scale: scOf(i), item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
       if (act === 'pull') (G.pullA = G.pullA || []).push(a);   // ── ayin ── (the rope follows the man himself: see ropeOf) ── /ayin ──
       if (opt) a.cast = true;   // (every place of the tables is tested by numbers: PERCH leaves him)
-      a.dmutAct = act === 'dig' || act === 'unload' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
+      a.dmutAct = TNUOT ? (act === 'unload' ? 'bent' : act) : act === 'dig' || act === 'unload' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; else if (TNUOT && act === 'dig') a.dmutTool = '26-makosh-v4'; if (act === 'pull') a.team7 = -0.02 * G.pullA.length; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });
     for (const [kd, ox, oz, oy, w, h, d] of (opt && opt.o) || []) if (kd !== 'curtain' && kd !== 'rope') G.stones.push(stoneAdd(ox, oz, oy, w, h, d, TINT[kd]));   // (first as plain coloured blocks; table T names the model for each kind)
@@ -224,6 +225,13 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; if (FEET) m.userData.kli = true;   /* ── tzevet-2 ── (D2-79: a rope is no floor: the men climbed on their own ropes, 17 amot in 5 minutes) ── */ scene.add(m); return m; });
     const [lx, lz, yw] = G.load, dx = Math.sin(yw), dz = Math.cos(yw), gy = ground(lx, lz);
     const b = new THREE.Vector3(lx + dx * 1.0, gy + 0.8, lz + dz * 1.0);
+    if (TNUOT && G.pullA && G.pullA.length === G.pull.length) {   // ── tzevet-7 ── (T3-92) ONE rope: from the block through the hands of every man, nearest first
+      const O = G.pullA.map((P, k) => [P, k, Math.hypot(P.x - lx, P.z - lz)]).sort((p, q) => p[2] - q[2]); let from = b;
+      for (const [P] of O) if (!P.path) P.yaw = Math.atan2(lx - P.x, lz - P.z);   // (they face the load and lean back from it)
+      for (const [P, k] of O) { const m = G.ropes[k], w = P.yaw, [x0, z0] = G.pull[k]; m.userData.off = !!(P.keepOff || P.vis < 0.01 || Math.hypot(P.x - x0, P.z - z0) > 2.5);
+        const a = new THREE.Vector3(P.x + Math.sin(w) * 0.55, ground(P.x, P.z) + 2.05, P.z + Math.cos(w) * 0.55); if (m.userData.off) continue; m.position.copy(a); m.scale.set(0.6, 0.6, Math.max(0.01, a.distanceTo(from))); m.lookAt(from); from = a; }
+      return;
+    }
     G.pull.forEach(([x0, z0, w], k) => {   // ── ayin ── (the physics eye 24.12: a fan of ropes from the block to empty floor, the men pushed aside by keep-off or
       //  separate(), or hidden: the rope now runs to the man where he stands, and is not drawn when he is not seen or has walked off) ── /ayin ──
       const m = G.ropes[k], P = TNUFA && G.pullA && G.pullA[k], x = P && Number.isFinite(P.x) ? P.x : x0, z = P && Number.isFinite(P.z) ? P.z : z0;

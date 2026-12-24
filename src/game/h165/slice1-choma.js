@@ -6,6 +6,7 @@
  *  · יואב on the course's top, guiding the stone down, cheering a locked joint; two masons dressing the stones already laid, with
  *    hammers in their hands; a pile of rough blocks by the wall;
  *  · יואב's few words at the moments that matter. ?slice1=0: build 165's act as it was. ── /prusa1 ── */
+import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
 import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
@@ -28,7 +29,7 @@ export function makeSlice1Ch(A, X) {
   }
   const man = (id, act, tool) => {
     if (!dmutOn()) return null; const F = createDmut(id, { scene: G, height: H0, act, crew: true });
-    F.ready.then(() => { F.play(act); if (tool && kelimOn()) { try { const b = F.bone('handR'); if (b) { const k = kliMesh(tool, { h: 1.1 }), sc = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(sc); k.scale.setScalar(1 / Math.max(1e-3, sc.y)); k.rotation.set(Math.PI / 2, 0, 0); k.position.set(0, 0.08 / Math.max(1e-3, sc.y), 0); b.add(k); } } catch (e) { /* */ } } }).catch(() => {});
+    F.ready.then(() => { F.play(act); if (tool) try { gripTool(F, tool); } catch (e) { /* */ } }).catch(() => {});
     S.crew.push(F); return F;
   };
   const yoav = man('banai-chason', 'idle'), w1 = man('uman-bniya', 'pull'), w2 = man('naar-avoda', 'pull'), m1 = man('uman-bniya', 'hammer', '24-makevet-v4'), m2 = man('naar-avoda', 'hammer', '23-patish-v4');

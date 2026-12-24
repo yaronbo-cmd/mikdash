@@ -3,6 +3,7 @@
  * the crew working beside the child, a tool always in a hand, his few words at the moments that matter. One helper for the three acts:
  *   const C = makeCrew(A, X);  C.man(key, id, act, tool) · C.put(key, p, look) · C.act(key, act) · C.say(key, text) · C.frame(dt) · C.dispose()
  * ?slice1=0 (the same switch as stage 1): build 146 as it was. ── /prusa2 ── */
+import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
 import * as THREE from 'three';
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
@@ -12,7 +13,7 @@ export function makeCrew(A, X, o = {}) {
   globalThis.__SLICE_INWORLD = (globalThis.__SLICE_INWORLD || 0) + 1;   // (no full-screen word: the crew cheers in the world)
   function toolIn(F, tool) {
     if (!tool || !kelimOn()) return;
-    try { const b = F.bone('handR'); if (!b) return; const k = kliMesh(tool, { h: 0.62 }), sc = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(sc); k.scale.setScalar(1 / Math.max(1e-3, sc.y)); k.rotation.set(Math.PI / 2, 0, 0); k.position.set(0, 0.08 / Math.max(1e-3, sc.y), 0); b.add(k); } catch (e) { /* */ }
+    try { gripTool(F, tool, 0.62); } catch (e) { /* */ }   // ── tzevet-7 ──
   }
   const C = {
     man(key, id, act = 'idle', tool = null) {

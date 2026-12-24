@@ -9,6 +9,8 @@ import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one sw
 import * as THREE from 'three';   // ── prusa1 ──
 import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool in a worker's hand: a.dmutTool)
 import { createDmut, idFor, GOVA, reachArms } from './index.js';
+import { gripTool } from './yad.js';   // ── tzevet-7 ──
+import { TNUOT } from './tnuot.js';
 import { giborA } from './gibor.js';   // ── m168h ──
 
 const TNU_D = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
@@ -20,13 +22,19 @@ const WOMEN = NOT_ME(['olat-regel', 'naara-chag', 'isha-ola-regel', 'yalda-a', '
 const MEN_OLAH = NOT_ME(['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled', 'yeled-kehe']);
 // ── tzevet-5 ── (R13: two of every six grown men, judges and torch bearers too, were boys) a child's body only for a child's size
 const cast5 = (L, s, a) => { if (!TZ5) return L[s % L.length]; const kid = (a.s || 1.1) < 0.9, M = L.filter((x) => /^(yeled|yalda)/.test(x) === kid); return (M.length ? M : L)[s % (M.length || L.length)]; };
+// ── tzevet-7 ──
+const DIGS = new Set(['pick', 'spade', 'rake']), HAULS = new Set(['push', 'pull']), BACK = new Set(['stone', 'fieldstone', 'basket', 'log', 'jar']);
+const POSE_ACT = { sit: 'sit', point: 'signal', kneel: 'kneel', bow: 'greet', wash: 'bent', lean: 'bent', semicha: 'bent', bless: 'bless', raise: 'signal', lift: null };
+const TOOL_OF = { hammer: '23-patish-v4', mallet: '24-makevet-v4', maul: '24-makevet-v4', sledge: '24-makevet-v4', pick: '26-makosh-v4' };
+const IN_HAND = new Set(['R', 'staff', 'rope']), HELD = new Set(['two', 'arms', 'cymbals', 'harp', 'lyre', 'blow']);
+const _h = new THREE.Vector3(), _hR = new THREE.Vector3(), _hL = new THREE.Vector3();
 const STRIKE = new Set(['hammer', 'mallet', 'maul', 'pick', 'sledge']);
 
 export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
   const pool = new Map();      // a → figure
   const free = [];             // figures not in use, by id: { id → [figures] }
   const want = new Set();
-  let seedN = 1, nShown = 0;
+  let seedN = 1, nShown = 0, now = 0;
   const pickId = (a) => {
     if (a.dmutId) return a.dmutId;
     const s = (a.dmutSeed = a.dmutSeed || seedN++);
@@ -44,6 +52,23 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
   function release(a) { const F = pool.get(a); if (!F) return; pool.delete(a); F.root.visible = false; F.follow(null); if (free.length < CROWD.POOL) free.push(F); else F.destroy(); }
   /** the act a person's state shows */
   function actOf(a) {
+    if (TNUOT) {   // ── tzevet-7 ── (agent 3: the act comes from what he IS doing, and it stays while he does it; T3-01 … T3-06)
+      const walks = a.wk > 0.3, hi = a.arm ? Math.max(a.arm[0], a.arm[2]) : 0, pn = a.poseName;
+      if (a.lie || pn === 'prostrate') return 'bow';
+      if (a.act7 && !(walks && !HAULS.has(a.act7))) return a.act7;   // (a pack's own worker: his role's act, h109/kit.js)
+      if (!walks) {
+        if (POSE_ACT[pn] && !(a.item && pn === 'bless')) return POSE_ACT[pn];
+        const tool = STRIKE.has(a.item) ? 'hammer' : DIGS.has(a.item) ? 'dig' : null;
+        if (tool) { if (hi > 1.3) a.busy7 = now; if (now - (a.busy7 || -9) < 2.6) return tool; }   // (one long act, not a new swing at every beat of the old arms)
+        else if (hi > 1.1 && (a.hold === 'rope' || (a.rope && a.rope.alive && a.bow < -0.05))) return 'pull';
+        if (a.kn > 0.5) return a.bow > 0.6 ? 'bow' : a.kn > 0.85 ? 'sit' : 'kneel';
+        if (a.bow > 0.45) return 'bent';
+        if (!a.item && hi > 2.5) return a.variant === 'kohen' && !a.playing ? 'bless' : 'cheer';
+        return 'idle';
+      }
+      if (a.bow > 0.45) return 'push';
+      return BACK.has(a.item) ? 'carry' : 'walk';
+    }
     if (a.lie) return 'bow';
     if (a.kn > 0.5) return 'kneel';
     if (a.bow > 0.6) return !TZ5 || a.poseName === 'bow' || a.poseName === 'kneel' ? 'bow' : a.wk > 0.3 ? 'push' : 'idle';   // ── tzevet-5 ── (R10: a worker who bent over his load fell on his face)
@@ -57,6 +82,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
     take: (a) => want.has(a) && pool.has(a) && pool.get(a).loaded,
     /** at the end of actors.update: the nearest in view get figures for the next frame; the figures follow their people */
     frame(list, cam, dt) {
+      now += dt;
       const near = [];
       // ── tnufa 6–8 ── (the Gazit's court was not seen: the near slots went to the site's crews behind the camera. A person out of
       // the picture takes no slot, and an act's own people — a.gang — come first) ── /tnufa ──
@@ -77,18 +103,28 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
         F.setHeight(GOVA.adam * (a.s / actorS) * (a.young ? 0.96 : 1));
         const act = a.dmutAct || actOf(a);   // ── m168m ── (a cast may name each person's act: the sailors at sea)
         const p = { x: a.x, y: a.y, z: a.z, yaw: a.yaw, vis: true, act: act === 'walk' || act === 'idle' ? null : act };
+        if (TNUOT && a.team7 != null) p.scrub = ((now / 3.1 + a.team7) % 1 + 1) % 1;   // ── tzevet-7 ── (T3-92: one breath for one rope)
         F.follow(() => p);
         if (F.loaded) nShown++;
         // ── prusa1 ── (ירון 22.12: a mason swinging an empty hand reads as a man raising his arms) the tool his cast names, in his right hand
-        if (F.loaded && (F.toolId || null) !== (a.dmutTool || null)) {
+        if (F.loaded && (F.toolId || null) !== (a.dmutTool || (TNUOT && TOOL_OF[a.item]) || null)) {
           try {
-            if (F.tool) { F.tool.parent && F.tool.parent.remove(F.tool); F.tool = null; }
-            F.toolId = a.dmutTool || null;
-            const b = a.dmutTool && kelimOn() && F.bone('handR');
-            if (b) { const k = kliMesh(a.dmutTool, { h: 1.1 }), sc = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(sc); k.scale.setScalar(1 / Math.max(1e-3, sc.y)); k.rotation.set(Math.PI / 2, 0, 0); k.position.set(0, 0.08 / Math.max(1e-3, sc.y), 0); b.add(k); F.tool = k; }
+            a.item7 = TNUOT && !a.dmutTool && !!TOOL_OF[a.item]; gripTool(F, a.dmutTool || (a.item7 && TOOL_OF[a.item]) || null);   // ── tzevet-7 ── (yad.js: the handle in a closed fist)
           } catch (e) { /* (the swing alone) */ }
         }
         F.update(dt);
+        // ── tzevet-7 ── (D2-02) what he holds is drawn from HIS hand, not from the hand of the old body that is no longer seen; both his
+        //  hands reach the thing that takes two (actors.js drawItem)
+        if (TNUOT && F.loaded) {
+          a.item7 = !!F.tool && !a.dmutTool && !!TOOL_OF[a.item]; a.hand7 = null;
+          if (a.item && !a.item7) {
+            if (BACK.has(a.item) && F.act === 'carry') { const b = F.bone('spine2'); if (b) { b.getWorldPosition(_h); a.hand7 = [_h.x - Math.sin(a.yaw) * 0.62, _h.y - 0.1, _h.z - Math.cos(a.yaw) * 0.62]; } }
+            else if (IN_HAND.has(a.hold)) { const b = F.bone('handR'); if (b) { b.getWorldPosition(_h); a.hand7 = [_h.x, _h.y, _h.z]; } }
+            else if (HELD.has(a.hold) || a.hold === 'shoulder') { const w = a.hold === 'two' || a.hold === 'arms' ? 0.3 : 0.5, c = Math.cos(a.yaw), n = Math.sin(a.yaw);
+              if (a.hold === 'blow' || a.hold === 'lyre' || a.hold === 'harp' || a.hold === 'cymbals') { _hR.copy(a.handR); _hL.copy(a.handL); } else { const q = a.hand; _hR.set(q.x - c * w, q.y, q.z + n * w); _hL.set(q.x + c * w, q.y, q.z - n * w); }
+              if (!a.dmutReach) reachArms(F, _hR, a.hold === 'shoulder' ? null : _hL); }
+          }
+        }
         // ── m168m ── a person whose hands are the scene (a line, a bucket, the tiller): the Meshy arms reach where his old hands are
         if (a.dmutReach && F.loaded) { try { const r = a.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }
       }

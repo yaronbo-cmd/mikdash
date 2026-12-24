@@ -17,6 +17,7 @@
  *    the world after the act (until this act is played again at the same station);
  *  · the camera over the kohen's right shoulder, ~28° down, easing in from the walking view (act3d's shot, 1.8 s).
  * `?slice1=0` restores the act exactly as build 165 had it (every old line is kept in act165-bkia.js). ── /slice1 ── */
+import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
 import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { createDmut, idFor, GOVA, dmutOn } from '../dmuyot/index.js';
@@ -268,9 +269,7 @@ export function makeSlice1(A, X, getM) {
   function hammerIn(F) {
     if (!kelimOn()) return;
     try {
-      const b = F.bone('handR'); if (!b) return;
-      const k = kliMesh('23-patish-v4', { h: 1.1 }); const s = new THREE.Vector3(); b.updateWorldMatrix(true, false); b.getWorldScale(s);
-      k.scale.setScalar(1 / Math.max(1e-3, s.y)); k.rotation.set(Math.PI / 2, 0, 0); k.position.set(0, 0.08 / Math.max(1e-3, s.y), 0); b.add(k);
+      gripTool(F, '23-patish-v4');   // ── tzevet-7 ──
     } catch (e) { /* (no hammer: the swing alone) */ }
   }
 

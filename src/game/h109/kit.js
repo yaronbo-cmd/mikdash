@@ -4,6 +4,8 @@
  */
 import { H109 } from './model.js';
 
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-7 ──
+const ACT7 = TNUOT ? { pick: 'dig', hammer: 'hammer', pull: 'pull', push: 'push', lever: 'push', brace: 'bent', pour: 'bent', kneel: 'kneel', point: 'signal' } : {};
 const TAU = Math.PI * 2;
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -53,7 +55,7 @@ export function createGang(X) {
     const a = A.add(o.variant || 'worker', x, z, { yaw: 0, col2: o.col2 || CREW[(o.crew | 0) % CREW.length], fadeIn: true });   // ── h120 ── (o.variant: 'kohen' for a life-size kohen among the crew, in white with his turban and sash) ── /h120 ──
     try { a.col.set(o.tunic || TUNIC[Math.floor(rnd() * TUNIC.length)]); } catch (e) { /* */ }
     a.vis = 0; a.visT = 1; a.gang = 1;   // ── h128 ── (gang: a pack's own worker — the figures gate counts a gang's man put there during an act as the act's) ── /h128 ──
-    const w = { a, role: o.role || 'hold', off: o.off != null ? o.off : rnd() * 0.15, k: o.k || 2, fx: o.fx, fz: o.fz, t: 0, lastU: 0, onHit: o.onHit || null, from: o.from || null, to: o.to || null, leg: 0, wait: 0, item: o.item || null, dust: o.dust !== false, lean: o.lean || 0 };
+    const w = { a, role: o.role || 'hold', off: o.off != null ? o.off : rnd() * (TNUOT && (o.role === 'pick' || o.role === 'hammer') ? 1 : 0.15), k: o.k || 2, fx: o.fx, fz: o.fz, t: 0, lastU: 0, onHit: o.onHit || null, from: o.from || null, to: o.to || null, leg: 0, wait: 0, item: o.item || null, dust: o.dust !== false, lean: o.lean || 0 };
     if (o.fx != null) a.yaw = Math.atan2(o.fx - x, o.fz - z);
     if (o.item) A.setItem(a, o.item);
     if (w.role === 'kneel') A.pose(a, 'kneel');
@@ -77,6 +79,7 @@ export function createGang(X) {
     tt += dt;
     for (const w of L) {
       const a = w.a; if (!a.alive) continue;
+      a.act7 = ACT7[w.role] || null;   // ── tzevet-7 ── (a role names its act)
       if (w.fx != null && !a.path && (w.role === 'pick' || w.role === 'hammer' || w.role === 'pull' || w.role === 'push' || w.role === 'lever' || w.role === 'hold' || w.role === 'brace')) a.yaw = Math.atan2(w.fx - a.x, w.fz - a.z);
       if (w.role === 'pick' || w.role === 'hammer') {
         // the swing: up slowly, the fall fast, the contact ON the beat (crews.js's digger), so the crew teaches the beat without words

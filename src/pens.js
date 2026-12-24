@@ -7,6 +7,8 @@
 // All static geometry is merged into one mesh per site with the rig material (vertex colours, per-vertex roughness),
 // so the whole fold complex is ONE draw call and is frustum-culled as a whole. 1 unit = 1 amah.
 import { PENS as PENS5 } from './game/world/ktovot.js';   // ── tzevet-5 ──
+import { OR } from './game/olam/tnu-or.js';
+import { trough as trough10, hay as hay10, cage as cage10 } from './game/olam/tnu-dir.js';   // ── tzevet-10 ──
 import * as THREE from 'three';
 import { rigPart, rigMaterial, merge, box, cyl, sph } from './animals.js';
 import { terrainH } from './world.js';
@@ -81,6 +83,7 @@ export function buildPens(scene, animals) {
   const trough = (x, z, len, yaw) => {
     const y = H(x, z);
     spots.water.push([x, z]);
+    if (OR) { for (const [g, c, o] of trough10(len)) parts.push(P(g.rotateY(yaw).translate(x, y, z), c, 0, o)); return; }
     parts.push(P(box(len, 0.8, 1.3, [0, 0, 0], [0, yaw, 0]).translate(x, y + 0.4, z), '#C2B393', 0, { rough: 0.9 }));
     parts.push(P(box(len - 0.3, 0.05, 0.9, [0, 0, 0], [0, yaw, 0]).translate(x, y + 0.76, z), '#5E8DA8', 0, { rough: 0.08, metal: 0.1 }));
   };
@@ -90,6 +93,7 @@ export function buildPens(scene, animals) {
   for (const f of folds) for (let k = 0; k < 2; k++) {
     const x = f.x0 + 4 + r() * (f.x1 - f.x0 - 8), z = f.z0 + 5 + r() * (f.z1 - f.z0 - 10);
     spots.hay.push([x, z]);
+    if (OR) { for (const [g, c, o] of hay10(1.45, k + (f.x0 | 0))) parts.push(P(g.translate(x, H(x, z) + 0.05, z), c, 0, o)); continue; }
     parts.push(P(sph(1.6, [x, H(x, z) + 0.1, z], [1.4, 0.45, 1.1], 8, 5), '#D9B45C', 0, { rough: 1, fn: (xx, y, zz, c) => { c.offsetHSL(0, 0, Math.sin(xx * 9 + zz * 7) * 0.05); } }));
   }
   // a timber shelter over the north of the bulls' fold
@@ -110,6 +114,7 @@ export function buildPens(scene, animals) {
       const cx = sx, cz = sz + dz, cy = y + 1.43;
       cages.push([cx, cy, cz]);
       // a wicker cage: a base, bent withies and a lid
+      if (OR) { for (const [g, c, o] of cage10()) parts.push(P(g.translate(cx, cy, cz), c, 0, o)); continue; }
       parts.push(P(cyl(0.55, 0.55, 0.08, [cx, cy, cz], 10), '#B98F52', 0, { rough: 0.95 }));
       for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; parts.push(P(cyl(0.025, 0.025, 0.72, [cx + Math.cos(a) * 0.52, cy, cz + Math.sin(a) * 0.52], 3), '#A87E45', 0)); }
       parts.push(P(new THREE.TorusGeometry(0.52, 0.035, 4, 14).rotateX(Math.PI / 2).translate(cx, cy + 0.36, cz), '#B98F52', 0));

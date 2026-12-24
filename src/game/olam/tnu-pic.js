@@ -245,3 +245,17 @@ export function planks(A, y) {
   }
   g.fillStyle = 'rgba(255,226,170,.4)'; g.fillRect(x0, y, x1 - x0, 1.5); g.restore();
 }
+
+/** a stone shelf in the wall on its corbels (what stands on it has its foot at y) */
+export function shelf(A, x0, x1, y, h = 20) {
+  const g = A.g; if (!g) return; g.save(); g.fillStyle = 'rgba(20,16,10,.28)'; g.fillRect(x0 + 10, y + h, x1 - x0, 16);
+  for (const u of [0.12, 0.5, 0.88]) { const x = x0 + (x1 - x0) * u; g.fillStyle = lg(g, x - 17, 0, x + 17, 0, [[0, '#EFE4CB'], [1, '#A8987A']]); g.beginPath(); g.moveTo(x - 17, y + h); g.lineTo(x + 17, y + h); g.quadraticCurveTo(x + 13, y + h + 30, x + 5, y + h + 38); g.lineTo(x - 5, y + h + 38); g.quadraticCurveTo(x - 13, y + h + 30, x - 17, y + h); g.fill(); }
+  g.fillStyle = '#F2EAD6'; g.beginPath(); g.moveTo(x0 + 14, y - 14); g.lineTo(x1 - 14, y - 14); g.lineTo(x1, y); g.lineTo(x0, y); g.fill();
+  g.fillStyle = lg(g, 0, y, 0, y + h, [[0, '#DFD2B4'], [1, '#B3A27F']]); g.fillRect(x0, y, x1 - x0, h); g.fillStyle = 'rgba(255,252,240,.6)'; g.fillRect(x0, y, x1 - x0, 1.6); g.restore();
+}
+/** steps of stone going down towards us, n of them: the i-th one's tread ends at y + i * rise */
+export function tiers(A, x0, x1, y, rise, n, foot) {
+  const g = A.g; if (!g) return; g.save();
+  for (let i = 0; i < n; i++) { const a = x0 - i * 14, b = x1 + i * 14, yy = y + i * rise, h = i === n - 1 ? foot : rise; g.fillStyle = '#F1E8D3'; g.beginPath(); g.moveTo(a + 8, yy - 12); g.lineTo(b - 8, yy - 12); g.lineTo(b, yy + 6); g.lineTo(a, yy + 6); g.fill(); g.fillStyle = lg(g, 0, yy + 6, 0, yy + 6 + h, [[0, '#D8CAA9'], [1, '#AA9974']]); g.fillRect(a, yy + 6, b - a, h); g.fillStyle = 'rgba(90,72,44,.35)'; for (let k = 1; k < 4; k++) g.fillRect(a + (b - a) * (k + (i % 2) * 0.4) / 4.4, yy + 8, 1.4, h - 2); }
+  g.restore();
+}

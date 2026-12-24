@@ -20,7 +20,7 @@ import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-
 import * as THREE7 from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
-import { table, tablet, beam, portal } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7, 10 ──
+import { table, tablet, beam, portal, shelf, tiers } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7, 10 ──
 import { TMUNA, man } from '../dmuyot/tmuna.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP } from './m-shana.js';
@@ -454,13 +454,14 @@ export const KUPOT_ACT = stationAct({
     }
     if (OR && TMUNA && (D.phase === 'strip' || D.phase === 'ask')) {   // ── tzevet-10 ── (the man himself, a niche, a peg and a mat)
       for (const k of Object.keys(SLOT)) { const r = slotRect(A, k); K.place(A, k, r); D.shelf.filter((id) => SUSPECT[id] === k).forEach((id, j) => K.thingOf(A, id, r.x + 28 + j * 42, r.y + r.h / 2 + (k === 'floor' ? 12 : k === 'peg' ? 18 : 10), 19)); }
+      portal(A, A.W * 0.28, Math.min(A.H - 24, 170 + 250), 300);   // (he stands in the chamber's doorway, before he goes in)
       man(A, 'kohen-shura', 'idle', A.W * 0.28, Math.min(A.H - 24, 170 + 250), 270, { ph: 1 });
       D.body.forEach((id, i) => { const f = A.has('item'), p = f && f.data.id === id ? f : itemAt(A, i); A.disc(p.x, p.y, 30, 'rgba(255,244,216,.78)', '#E9C46A', 2.5); K.thingOf(A, id, p.x, p.y, 20); });
-      if (D.phase === 'ask') { for (let i = 0; i < 9; i++) { const u = Math.floor(i / 3); man(A, ['kohen-shura', 'naar-zakan-kehuna', 'naar-kehuna'][(i * 2 + u) % 3], i < D.answers * 3 ? 'signal' : 'idle', A.W * 0.5 + (i % 3) * 52 + u * 16, 236 + u * 44, 96, { ph: i * 1.7, yaw: -0.5 }); } S.ask = bigBtn(A, A.right().x, A.right().y, '❓', 'אתרום?', !D.asked); }
+      if (D.phase === 'ask') { tiers(A, A.W * 0.5 - 40, A.W * 0.5 + 160, 236, 44, 3, 40); for (let i = 0; i < 9; i++) { const u = Math.floor(i / 3); man(A, ['kohen-shura', 'naar-zakan-kehuna', 'naar-kehuna'][(i * 2 + u) % 3], i < D.answers * 3 ? 'signal' : 'idle', A.W * 0.5 + (i % 3) * 52 + u * 16, 236 + u * 44, 96, { ph: i * 1.7, yaw: -0.5 }); } S.ask = bigBtn(A, A.right().x, A.right().y, '❓', 'אתרום?', !D.asked); }
       return;
     }
     if (OR && TMUNA) {   // ── tzevet-10 ── (the chamber: three great boxes, three small ones with their letters, the linen, the scoop)
-      const bg = D.bigs(), g = A.g; for (let b = 0; b < 3; b++) { const p = bigAt(A, b); K.box(A, p.x, p.y, 150, 134, bg[b], { lit: D.src === b, cloth: D.covered[b] }); }
+      const bg = D.bigs(), g = A.g, b0 = bigAt(A, 0), b2 = bigAt(A, 2); shelf(A, Math.min(b0.x, b2.x) - 110, Math.max(b0.x, b2.x) + 110, b0.y + 68); for (let b = 0; b < 3; b++) { const p = bigAt(A, b); K.box(A, p.x, p.y, 150, 134, bg[b], { lit: D.src === b, cloth: D.covered[b] }); }
       for (let k = 0; k < 3; k++) { const p = smallAt(A, k); K.box(A, p.x, p.y, 96, 96, clamp(k < D.ki ? 1 : k === D.ki && D.phase === 'fill' ? D.lvl : 0, 0, 1), { lit: k === D.ki, letter: 'אבג'[k] }); }
       for (let i = 0; i < D.floor; i++) K.coin(g, 60 + i * 26, A.H - 40, 12, i);
       if (D.phase === 'rsg') { man(A, 'socher', 'signal', A.W * 0.08, 330, 190, { yaw: 0.9 }); if (D.rsg) { const q = D.rsg.t / KP.RSG_T; K.coin(g, A.W * 0.1 + q * A.W * 0.8, 180 + 120 * Math.sin(q * Math.PI), 13, Math.floor(A.t * 9)); } A.rr(A.W * 0.55, 170, A.W * 0.24, 200, 20, null, 'rgba(255,230,150,.35)', 2); }

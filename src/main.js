@@ -124,6 +124,7 @@ function makeMats() {
     gold: { mat: std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), tile: 5 },
     bronze: { mat: std({ color: '#D9A060', metalness: 1, roughness: 0.3, envMapIntensity: 1.2 }), tile: 5 },
     cedar: { mat: groundAO(std({ map: T.wood.map, color: '#E8BE93', roughness: 0.72 })), tile: 4 },
+    log9: { mat: std({ color: '#8E6F4E', roughness: 0.92 }), tile: 4 },   // ── tzevet-10 ── (split logs of the pyre and the wood chamber: they were a deep red)
     oak: { mat: std({ map: T.wood.map, color: '#B08A62', roughness: 0.7 }), tile: 4 },
     roof: { mat: std({ map: T.roof.map, normalMap: T.roof.normalMap, roughness: 0.78 }), tile: 8 },
     dark: { mat: std({ color: '#2C2118', roughness: 1 }), tile: 10, cast: false },

@@ -48,7 +48,7 @@ export const GAZIT_ACT = stationAct({
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
-  cam: () => (TNUOT ? { eye: [GZ.x, FL + 28.5, GZ.z - 17], aim: [GZ.x, FL, GZ.z - 2.2] } : GZ.cam),
+  cam: () => (TNUOT ? { eye: [GZ.x, FL + 28.5, GZ.z - 17], aim: [GZ.x, FL, GZ.z - 0.6] } : GZ.cam),
   frame(dt, A, D, S) { if (TNUOT) S.ring.forEach((k, i) => { const w = gzW(D.P.length, i, D.P[i].out && D.phase !== 'fourth'), e = Math.min(1, dt * 2.4); k.position.x += (w.x - k.position.x) * e; k.position.z += (w.z - k.position.z) * e; }); },
   dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
   build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = TNUOT ? D.P.length : Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); const w = gzW(n, i); k.position.set(TNUOT ? w.x : GZ.x + Math.cos(a) * GZ.r, FL, TNUOT ? w.z : GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
@@ -155,7 +155,7 @@ export const HAKTARA_ACT = stationAct({
   stand: KE.stand, quiet: { x0: -130, x1: -60, z0: -10, z1: 10 }, fire: 0.05,
   model: (lv, n, X) => makeHaktara({ lv, n, bed: feed(X).bed }),
   place: () => ({ x: KE.x, y: KE.y + 1, z: KE.z }),
-  cam: (A, D) => (D.phase === 'withdraw' ? (TNUOT ? { eye: [-38, FL + 9, 21], aim: [-70, FL + 5, -1] } : KE.out) : TNUOT && (D.phase === 'wait' || D.phase === 'pour') ? KNEAR : KE.cam),
+  cam: (A, D) => (D.phase === 'withdraw' ? (TNUOT ? { eye: [-49, FL + 9.5, -27], aim: [-72, FL + 4.5, -3] } : KE.out) : TNUOT && (D.phase === 'wait' || D.phase === 'pour') ? KNEAR : KE.cam),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); if (TNUOT) { k.position.set(-74 - j * 1.7, HF, 3.4 - j * 3.1); k.rotation.y = Math.PI / 2; } return k; });   // ── tzevet-7 ── (they come out of the Ulam and go down its steps, as the eye outside sees them)
     S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; },
   frame(dt, A, D, S) {

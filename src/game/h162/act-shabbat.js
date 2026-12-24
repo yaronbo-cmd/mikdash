@@ -24,10 +24,15 @@ const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.h
 const ZONE = { fields: { x: 0.18, icon: '🌾', he: 'השדות' }, market: { x: 0.5, icon: '🏪', he: 'השוק' }, houses: { x: 0.82, icon: '🏠', he: 'הבתים' } };
 // ── tzevet-9 ── the blower stands ON the corner's walk (the old point hung a little outside the wall, in the air), a silver trumpet at his mouth
 const TK7 = { x: -291, y: 34, z: 398.4 };
+/** how high above his feet this man's mouth is now (the head bone's foot is about 0.17 under the lips); null until his body has loaded */
+export function mouthY(A, k) {
+  const u = k.userData; if (!u.head7) k.traverse((o) => { if (!u.head7 && o.isBone && /Head$/.test(o.name)) u.head7 = o; }); if (!u.head7) return null;
+  const y = u.head7.getWorldPosition(new A.T.Vector3()).y + 0.17 - k.position.y; return y > 1.5 && y < 3.4 ? y : null;
+}
 export function trumpet7(A, k) {
   const T = A.T, m = new T.MeshStandardMaterial({ color: '#DDE3EA', metalness: 0.85, roughness: 0.28, side: T.DoubleSide }), g = new T.Mesh(new T.LatheGeometry([[0.035, 0], [0.05, 0.02], [0.03, 0.06], [0.035, 1.2], [0.06, 1.5], [0.13, 1.68], [0.24, 1.8]].map((p) => new T.Vector2(...p)), 24), m);
-  g.castShadow = true; A.G.add(g); const y = k.rotation.y, d = new T.Vector3(Math.sin(y) * 0.985, 0.17, Math.cos(y) * 0.985), o = new T.Vector3(k.position.x + Math.sin(y) * 0.42, k.position.y + 2.98, k.position.z + Math.cos(y) * 0.42);
-  g.position.copy(o); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); k.userData.own7 = true; k.userData.dmutAct = null; const at = (s) => ({ x: o.x + d.x * s, y: o.y + d.y * s - 0.04, z: o.z + d.z * s }), H = { R: new T.Vector3().copy(at(0.3)), L: new T.Vector3().copy(at(0.75)) }; k.userData.dmutReach = () => H;
+  g.castShadow = true; A.G.add(g); const y = k.rotation.y, d = new T.Vector3(Math.sin(y) * 0.985, 0.17, Math.cos(y) * 0.985), o = new T.Vector3(k.position.x + Math.sin(y) * 0.42, k.position.y + 2.55, k.position.z + Math.cos(y) * 0.42);
+  g.position.copy(o); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); k.userData.own7 = true; k.userData.dmutAct = null; const at = (s) => ({ x: o.x + d.x * s, y: o.y + d.y * s - 0.04, z: o.z + d.z * s }), H = { R: new T.Vector3().copy(at(0.3)), L: new T.Vector3().copy(at(0.75)) }; k.userData.dmutReach = () => { const y = mouthY(A, k); if (y != null) { const e = k.position.y + y - o.y; o.y += e; g.position.y += e; H.R.y += e; H.L.y += e; } return H; };
 }
 export const TEKIOT_ACT = stationAct({
   k: 'tekiot', walk: 'בית התקיעה · פינת הר הבית',

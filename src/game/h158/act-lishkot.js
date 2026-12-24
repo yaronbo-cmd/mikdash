@@ -36,6 +36,7 @@ export const ETZIM_ACT = {
         else for (let r = 0; r < LK.ROWS; r++) A.box(4.4, 0.1, 1.8, A.mat('#5A4A3A', { transparent: true, opacity: 0.8 }), ET.x - 2.6, FL + 0.05, ET.z - 3 + r * 2.4);
         if (!TNUOT) A.box(2.4, 0.1, 2.4, A.mat('#7A3A2A', { transparent: true, opacity: 0.7 }), side.x, FL + 0.05, side.z);
         D.logs.forEach((q) => { const g = logMesh(A, q.w, 2, 1.2); g.visible = false; meshes[q.id] = g; });
+        if (TNUOT) for (const [x, z, y, a] of [[ET.x + 2.2, ET.z - 0.6, -Math.PI / 2, 'bent'], [ET.x - 6.4, ET.z - 4.4, Math.PI / 2, 'pickup']]) { const k = kohenMesh(A); k.position.set(x, FL, z); k.rotation.y = y; k.userData.own7 = true; k.userData.dmutAct = a; A.G.add(k); }   // ── tzevet-8 ── (the kohanim who go over the wood for worms: Middot 2:5)
         A.stand = { x: ET.x, z: ET.z };
         show();
         quiet(true, { x0: ET.x - 20, x1: ET.x + 20, z0: ET.z - 20, z1: ET.z + 20 });

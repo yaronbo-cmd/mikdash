@@ -116,6 +116,7 @@ function placesB(S) {
   sB.kiyor.stand = { x: -53.5, z: 20 };   // (east of the Ulam's lowest step)
   sB2.barkai.eye = [-78, 114, -20];
   sB2.card.cam.eye = [-20, 21.5, 9];
+  Object.assign(sB2.etzim, { x: 120.6, cam: { eye: [131, 19, -31.5], aim: [119, 7, -45] } });   // (tzevet-8: between the wood chamber's own stacks, not under one)
   sB2.kelim.cam.eye = [-3, 25, -50];
   Object.assign(sB3.chavitin, { x: -14, pan: { x: -12, z: 14 }, cam: { eye: [-2, 27, 26], aim: [-14, 17, 12] } });   // (the bench on the court's flat floor, out of the gate house)
   Object.assign(sB3.malbish, { z: 53, cam: { eye: [-55, 22.5, 61], aim: [-70, 17.6, 54] } });   // (south of the Ulam's stairs)

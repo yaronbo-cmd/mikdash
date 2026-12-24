@@ -22,7 +22,7 @@
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { basketBack, basketFront, rod, leaves } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
-import { trumpet7 } from '../h162/act-shabbat.js';
+import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
@@ -195,7 +195,7 @@ export const BIKURIM_ACT = stationAct({
   stand: { x: BKR.gate.x + 4, z: BKR.gate.z + 3 }, quiet: false,
   model: (lv, n) => makeBikurim({ lv, n }),
   place: (D) => (D.phase === 'carry' ? { x: BKR.gate.x, y: FL + 2, z: BKR.gate.z } : { x: BKR.mizbe.x, y: FL + 2, z: BKR.mizbe.z }),
-  cam: (A, D) => (D.phase === 'carry' ? BKR.road : TNUOT ? { eye: [-66, FL + 9.5, 24], aim: [-51, FL + 2.5, 9] } : BKR.cam),
+  cam: (A, D) => (D.phase === 'carry' ? BKR.road : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
   build(A, D, S) { S.hand = 0; try { const k = kohenMesh(A); k.position.set(BKR.mizbe.x + 3, FL, BKR.mizbe.z + 2); } catch (e) { /* */ } },
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
@@ -282,11 +282,11 @@ function instr(A, x, y, kind, on, flip) {
 function horns7(A, D, S) {
   const mid = D.mid, side = D.sides; S.m7.forEach((k, i) => {
     const sh = i === 1 ? mid === 'shofar' : side !== 'chatzotzrot'; if (!sh) { trumpet7(A, k); return; }
-    const y = k.rotation.y, d = { x: Math.sin(y), z: Math.cos(y) }, H = {}; const at = (s, u) => ({ x: k.position.x + d.x * s, y: k.position.y + u, z: k.position.z + d.z * s }); H.R = at(0.62, 2.92); H.L = at(0.98, 3.02); k.userData.own7 = true; k.userData.dmutAct = null; k.userData.dmutReach = () => H;
-    loadKli('59-shofar-v4').then((s) => { if (!s) return; const o = (s.scene || s).clone(true), B = new A.T.Box3().setFromObject(o), z = B.getSize(new A.T.Vector3()), c = B.getCenter(new A.T.Vector3()), w = new A.T.Group(), m = Math.max(z.x, z.y, z.z); o.position.sub(c); w.add(o); w.scale.setScalar(1.25 / m); w.position.copy(at(0.98, 3.02)); w.rotation.y = y - (z.x >= z.z ? Math.PI / 2 : 0); A.G.add(w); }).catch(() => {});
+    const y = k.rotation.y, d = { x: Math.sin(y), z: Math.cos(y) }, H = {}; const at = (s, u) => ({ x: k.position.x + d.x * s, y: k.position.y + u, z: k.position.z + d.z * s }); let w7 = null, m0 = 2.5; H.R = at(0.62, m0 - 0.02); H.L = at(0.98, m0 + 0.08); k.userData.own7 = true; k.userData.dmutAct = null; k.userData.dmutReach = () => { const v = mouthY(A, k); if (v != null) { m0 = v; H.R.y = k.position.y + m0 - 0.02; H.L.y = k.position.y + m0 + 0.08; if (w7) w7.position.y = k.position.y + m0 + 0.12; } return H; };
+    loadKli('59-shofar-v4').then((s) => { if (!s) return; const o = (s.scene || s).clone(true), B = new A.T.Box3().setFromObject(o), z = B.getSize(new A.T.Vector3()), c = B.getCenter(new A.T.Vector3()), w = new A.T.Group(), m = Math.max(z.x, z.y, z.z); o.position.sub(c); w.add(o); w.scale.setScalar(1.25 / m); w.position.copy(at(0.98, m0 + 0.12)); w7 = w; w.rotation.y = y - (z.x >= z.z ? Math.PI / 2 : 0); A.G.add(w); }).catch(() => {});
   });
 }
-const mouth7 = (A, S, i) => { const k = S.m7[i]; return A.scr(k.position.x + 2.1 * Math.sin(k.rotation.y), k.position.y + 3.3, k.position.z + 2.1 * Math.cos(k.rotation.y)); };
+const mouth7 = (A, S, i) => { const k = S.m7[i]; return A.scr(k.position.x + 2.1 * Math.sin(k.rotation.y), k.position.y + 2.9, k.position.z + 2.1 * Math.cos(k.rotation.y)); };
 export const TEKIOTRH_ACT = stationAct({
   k: 'tekiotrh', walk: 'העזרה · התקיעות',
   stand: { x: TQ.x + 4, z: TQ.z + 3 }, quiet: { x0: TQ.x - 8, x1: TQ.x + 8, z0: TQ.z - 8, z1: TQ.z + 8 },

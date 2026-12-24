@@ -8,7 +8,7 @@
  *    back over the whole court when the tall cone stands. */
 import { makeTapuach, TAP, SPOTS } from './m-tapuach.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
+import { S2, kohenMesh, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { ashField, charred } from '../olam/tnu-props.js';
@@ -24,14 +24,14 @@ export const TAPUACH_ACT = {
     const D = makeTapuach({ lv, n: visitOf(X, 'tapuach') });
     { const d = midGet({ X }, 'tapuach'); if (d) D.restore(d); }
     const G = D.G, half = (G - 1) / 2;
-    let ev = 0, cols = [], pieces = [], sideCells = [], hold = null, drag = null, sel = 0, pulled = false, glow = 0, ash = null;
+    let ev = 0, cols = [], pieces = [], sideCells = [], hold = null, drag = null, sel = 0, pulled = false, glow = 0, ash = null, raker = null; const goal = { x: 0, z: 0, set: false };
     const cellXZ = (x, y) => ({ x: P.x + (x - half) * C, z: P.z + (y - half) * C });
     const sideXZ = (x, y) => ({ x: P.sides.x + (y - (D.SH - 1) / 2) * 1.2, z: P.sides.z + (x - (D.SW - 1) / 2) * 1.2 });
     const def = {
       build(A) {
         A.model = D;
         for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const p = cellXZ(x, y), b = A.box(C * 0.96, 1, C * 0.96, A.mat('#CFC8BC', { flatShading: true }), p.x, TOP, p.z); cols.push(b); if (TNUOT) A.G.remove(b); }
-        if (TNUOT) { ash = ashField(A.T, G, C); ash.position.set(P.x, TOP + 0.02, P.z); A.G.add(ash); }   // ── tzevet-8 ── (one soft heap that is raked and grows: they were grey cubes)
+        if (TNUOT) { ash = ashField(A.T, G, C); ash.position.set(P.x, TOP + 0.02, P.z); A.G.add(ash); raker = kohenMesh(A); raker.userData.own7 = true; raker.position.set(P.x - 4, TOP, P.z - half * C - 1.6); A.G.add(raker); }   // ── tzevet-8 ── (one soft heap that is raked and grows: they were grey cubes)
         { const l = new A.T.PointLight('#FFC890', 70, 28, 1.6); l.position.set(P.x, TOP + 8, P.z); A.G.add(l); }   // the great pyre's light on the ash field
         for (const [x, y] of SPOTS) { const p = cellXZ(x, y); if (TNUOT) { const r = new A.T.Mesh(new A.T.RingGeometry(C * 0.36, C * 0.43, 36), new A.T.MeshBasicMaterial({ color: '#FFCF5A', transparent: true, opacity: 0.8 })); r.rotation.x = -Math.PI / 2; r.position.set(p.x, TOP + 0.1, p.z); A.G.add(r); } else A.box(C * 0.9, 0.08, C * 0.9, A.mat('#E9C46A', { emissive: '#C08A1A', emissiveIntensity: 0.5 }), p.x, TOP + 0.04, p.z); }
         for (let y = 0; y < D.SH; y++) for (let x = 0; x < D.SW; x++) { const p = sideXZ(x, y), b = A.box(1.1, 0.06, 1.1, A.mat('#6E655A', { transparent: true, opacity: 0.8 }), p.x, TOP + 0.03, p.z); sideCells.push(b); if (TNUOT) { b.visible = false; const l = new A.T.LineSegments(new A.T.EdgesGeometry(new A.T.PlaneGeometry(1.06, 1.06)), new A.T.LineBasicMaterial({ color: '#8A7A5C', transparent: true, opacity: 0.7 })); l.rotation.x = -Math.PI / 2; l.position.set(p.x, TOP + 0.04, p.z); A.G.add(l); (A.side8 = A.side8 || []).push(l); } }
@@ -68,6 +68,7 @@ export const TAPUACH_ACT = {
           const dir = Math.abs(dx) > Math.abs(dz) ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
           const path = []; for (const [sx, sy] of pts) { const p = A.onPlane(sx, sy, { x: 0, y: TOP + 0.5, z: 0 }); if (!p) continue; const cx = Math.round((p.x - P.x) / C + half), cy = Math.round((p.z - P.z) / C + half); path.push([cx, cy]); if (dir[0]) { path.push([cx, cy - 1], [cx, cy + 1]); } else { path.push([cx - 1, cy], [cx + 1, cy]); } }
           const k = Math.max(0.25, Math.min(0.8, L / (C * 6)));
+          goal.to = Math.atan2(pa.z - P.z, pa.x - P.x);
           const r = D.swipe(path, dir[0], dir[1], k);
           A.snd(r === 'avalanche' ? 'crack' : 'whoosh'); A.buzz(r === 'avalanche' ? 26 : 8);
           if (r === 'avalanche') A.pop(A.W / 2, 220, 'הצד היה תלול: האפר החליק. דחיפות קצרות ליד הראש', '#FFC0A0');
@@ -75,7 +76,7 @@ export const TAPUACH_ACT = {
         }
       },
       frame(dt, A) {
-        glow = Math.max(0, glow - dt); if (ash) ash.userData.tick(dt);
+        glow = Math.max(0, glow - dt); if (ash) ash.userData.tick(dt); if (raker) rake(dt);
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];
           if (e.k === 'packDone') { A.hint = hintCone(); for (const b of sideCells) b.material = A.mat('#3A332C'); for (const l of A.side8 || []) l.visible = false; midSave(A, 'tapuach', D.snapshot()); }
@@ -104,6 +105,12 @@ export const TAPUACH_ACT = {
       dbg() { return { phase: D.phase, pts: D.pts, centre: +D.centre().toFixed(2), share: +D.coneShare().toFixed(2), dirty: D.isDirty(), done: D.done }; },
       dispose() { quiet(false); },
     };
+    /* the kohen with the rake: he walks round the heap to where the ash is pushed from, and rakes toward its middle */
+    function rake(dt) {
+      const p = raker.position, u = raker.userData; if (!goal.set) { goal.set = true; goal.a = Math.atan2(p.z - P.z, p.x - P.x); goal.r = Math.hypot(p.x - P.x, p.z - P.z); goal.to = goal.a; }
+      let d = goal.to - goal.a; d = Math.atan2(Math.sin(d), Math.cos(d)); const go = Math.abs(d) > 0.04; if (go) goal.a += Math.sign(d) * Math.min(Math.abs(d), dt * 0.5);
+      p.set(P.x + Math.cos(goal.a) * goal.r, TOP, P.z + Math.sin(goal.a) * goal.r); raker.rotation.y = go ? Math.atan2(-Math.sin(goal.a) * Math.sign(d), Math.cos(goal.a) * Math.sign(d)) : Math.atan2(P.x - p.x, P.z - p.z); u.dmutAct = go ? null : D.done ? 'cheer' : 'sweep';
+    }
     function hintCone() { return lv >= 2 ? 'החליקו מן השוליים פנימה: גל אפר. ליד הראש — דחיפות קצרות, אחרת הוא מחליק' : 'החליקו מן השוליים אל האמצע: כל החלקה דוחפת גל אפר'; }
     function btns(A) { const L = A.left(); return { turn: { x: L.x, y: L.y - 30 }, sovev: { x: L.x + 100, y: L.y + 20 } }; }
     function shapePiece(A, i) { const g = pieces[i]; while (g.children.length) g.remove(g.children[0]); if (TNUOT) { D.cellsOf(D.pieces[i]).forEach(([x, y], j) => { for (let n = 0; n < 2; n++) { const b = charred(A.T, 1.24, 0.27 + 0.05 * ((i + j + n) % 2), i * 9 + j * 3 + n); b.position.set(y * 1.2 + (n - 0.5) * 0.5, -0.02 + 0.05 * ((j + n) % 2), x * 1.2); b.rotation.y = Math.PI / 2 + 0.09 * Math.sin(i * 3 + j * 5 + n); g.add(b); } }); return; } for (const [x, y] of D.cellsOf(D.pieces[i])) { const b = new A.T.Mesh(new A.T.BoxGeometry(1.0, 0.55, 1.0), A.mat('#262220', { flatShading: true })); b.position.set(y * 1.2, 0, x * 1.2); b.castShadow = true; g.add(b); const a = new A.T.Mesh(new A.T.BoxGeometry(1.02, 0.1, 1.02), A.mat('#9C948A')); a.position.set(y * 1.2, 0.3, x * 1.2); g.add(a); } }

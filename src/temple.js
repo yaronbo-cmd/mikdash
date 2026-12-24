@@ -5,6 +5,7 @@
 // Levels: Temple Mount 0 · Chel & Ezrat Nashim 6 (12 steps × ½) · Ezrat Yisrael 13.5 (15 steps × ½)
 //         Ezrat Kohanim 16 (+2½, R. Eliezer b. Yaakov) · Heichal floor 22 (12 steps × ½, אוטם 6)
 // Every piece is routed into one of the 15 build stages (B.stage(id)); see PROJECT.md §6.
+import { OR } from './game/olam/tnu-or.js';
 import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
 import { rng } from './util.js';
@@ -353,7 +354,7 @@ export function buildTemple(B, P) {
   for (const [px, pz] of [[112, -58], [128, -58], [112, -42], [128, -42]]) {
     let lay = 0;
     for (const n of [5, 4, 3]) {
-      for (let k = 0; k < n; k++) { const g = new THREE.CylinderGeometry(0.38, 0.38, 8, 7); g.rotateZ(Math.PI / 2); g.translate(px, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo('cedar', g, -999); }
+      for (let k = 0; k < n; k++) { const g = new THREE.CylinderGeometry(0.38, 0.38, 8, 7); g.rotateZ(Math.PI / 2); g.translate(px, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(OR ? 'log9' : 'cedar', g, -999); }
       lay++;
     }
   }
@@ -541,13 +542,13 @@ function buildAltarService(B, box, S) {
   { const { x, z } = MA.great;
     for (let lay = 0; lay < 4; lay++) for (let i = 0; i < 5; i++) {
       const o = (i - 2) * 1.05 + (r() - 0.5) * 0.2, y = 25.3 + lay * 0.5;
-      log('cedar', lay % 2 ? x + o : x, y, lay % 2 ? z : z + o, 5.2 + r() * 0.6, 0.26 + r() * 0.05, lay % 2 ? Math.PI / 2 + (r() - 0.5) * 0.1 : (r() - 0.5) * 0.1);
+      log(OR ? 'log9' : 'cedar', lay % 2 ? x + o : x, y, lay % 2 ? z : z + o, 5.2 + r() * 0.6, 0.26 + r() * 0.05, lay % 2 ? Math.PI / 2 + (r() - 0.5) * 0.1 : (r() - 0.5) * 0.1);
     }
     for (let k = 0; k < 22; k++) { const g = new THREE.IcosahedronGeometry(0.2 + r() * 0.16, 0); g.translate(x + (r() - 0.5) * 4.4, 25.15 + r() * 0.5, z + (r() - 0.5) * 4.4); B.geo('ember', g, -999); } }
   // the second maaracha, for the coals of the ketoret: small, of fine fig wood (Tamid 2:5)
   if (BEIT) S('kodesh:maaracha2');
   { const { x, z } = MA.ketoret;
-    for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 3; i++) { const o = (i - 1) * 0.55; log('cedar', lay % 2 ? x + o : x, 25.2 + lay * 0.36, lay % 2 ? z : z + o, 2.4, 0.16, lay % 2 ? Math.PI / 2 : 0); }
+    for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 3; i++) { const o = (i - 1) * 0.55; log(OR ? 'log9' : 'cedar', lay % 2 ? x + o : x, 25.2 + lay * 0.36, lay % 2 ? z : z + o, 2.4, 0.16, lay % 2 ? Math.PI / 2 : 0); }
     for (let k = 0; k < 8; k++) { const g = new THREE.IcosahedronGeometry(0.12 + r() * 0.08, 0); g.translate(x + (r() - 0.5) * 1.6, 25.1 + r() * 0.2, z + (r() - 0.5) * 1.6); B.geo('ember', g, -999); } }
   // the תפוח: the heap of ashes in the middle
   // ── light28 ── the owner's shot 4: a white featureless mound. Now a heaped cone of grey-brown ash (a lathe: steep flanks, a rounded crown, the
@@ -560,7 +561,8 @@ function buildAltarService(B, box, S) {
     g.computeVertexNormals(); g.translate(x, 25, z); B.geo('tapuach28', g, -999);
     const rim = new THREE.TorusGeometry(3.3, 0.3, 6, 30); rim.rotateX(Math.PI / 2); rim.scale(1, 0.55, 1); rim.translate(x, 25.06, z); B.geo('tapuachRim28', rim, -999);
     const rr = rng(828);
-    for (let k = 0; k < 16; k++) { const t = rr() * Math.PI * 2, d = 3.7 + rr() * 2.2, w = 0.35 + rr() * 0.55; const f = new THREE.CylinderGeometry(w, w * 1.15, 0.05, 9); f.scale(1, 1, 0.6 + rr() * 0.6); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.03, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }
+    if (OR) for (let k = 0; k < 70; k++) { const t = rr() * Math.PI * 2, d = 3.5 + rr() * rr() * 2.6, w = 0.05 + rr() * 0.12, f = new THREE.IcosahedronGeometry(w, 0); f.scale(1, 0.6, 1); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.02, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }   // ── tzevet-10 ── (crumbs: they were flat dark discs)
+    else for (let k = 0; k < 16; k++) { const t = rr() * Math.PI * 2, d = 3.7 + rr() * 2.2, w = 0.35 + rr() * 0.55; const f = new THREE.CylinderGeometry(w, w * 1.15, 0.05, 9); f.scale(1, 1, 0.6 + rr() * 0.6); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.03, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }
   }
   // ── /light28 ──
   S('karnot');

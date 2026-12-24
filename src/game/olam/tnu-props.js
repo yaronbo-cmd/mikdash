@@ -32,7 +32,7 @@ export function mound(T, r, h, c, s = 1, rough = 0.12) { const q = new T.CircleG
 
 /** a charred log, l long, r thick, ash on its back */
 export function charred(T, l, r, s = 1) {
-  const g = new T.CylinderGeometry(r, r * 0.92, l, 11, 7); g.rotateZ(Math.PI / 2); const P = g.attributes.position, C = new Float32Array(P.count * 3), a = new T.Color('#1D1816'), b = new T.Color('#A79F94'), k = new T.Color();
+  const g = new T.CylinderGeometry(r, r * 0.92, l, 11, 7); g.rotateZ(Math.PI / 2); const P = g.attributes.position, C = new Float32Array(P.count * 3), a = new T.Color('#1D1816'), b = new T.Color('#848D95'), k = new T.Color();
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), n = 0.82 + 0.34 * rnd(Math.round(x * 7) * 3.1 + Math.round(Math.atan2(y, z) * 3) + s); P.setXYZ(i, x, y * n, z * n); k.copy(a).lerp(b, Math.max(0, Math.min(1, (y / r - 0.25) * 1.3 * rnd(i % 17 + s) + 0.1))); C[i * 3] = k.r; C[i * 3 + 1] = k.g; C[i * 3 + 2] = k.b; }
   g.setAttribute('color', new T.BufferAttribute(C, 3)); g.computeVertexNormals(); const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); m.castShadow = true; return m;
 }
@@ -40,10 +40,10 @@ export function charred(T, l, r, s = 1) {
 /** one heap of ash over a field of G × G heights (cell c wide, middle at 0): sync(at) lays its skin over at(x, y) */
 export function ashField(T, G, c, k = 0.6) {
   const N = G * 4, W = G * c, g = new T.PlaneGeometry(W, W, N, N); g.rotateX(-Math.PI / 2); const P = g.attributes.position, C = new Float32Array(P.count * 3); g.setAttribute('color', new T.BufferAttribute(C, 3));
-  const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); m.receiveShadow = m.castShadow = true; let A = null, B = null; const lo = new T.Color('#8F877C'), hi = new T.Color('#DCD6CB'), q = new T.Color();
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); m.receiveShadow = m.castShadow = true; let A = null, B = null; const lo = new T.Color('#50575E'), hi = new T.Color('#98A2AB'), q = new T.Color();
   const H = (at, u, v) => { const x = Math.floor(u), y = Math.floor(v), a = u - x, b = v - y, s = (t) => t * t * (3 - 2 * t), h = (i, j) => (i < 0 || j < 0 || i >= G || j >= G ? 0 : at(i, j)); const A0 = s(a), B0 = s(b); return (h(x, y) * (1 - A0) + h(x + 1, y) * A0) * (1 - B0) + (h(x, y + 1) * (1 - A0) + h(x + 1, y + 1) * A0) * B0; };
   const lay = () => { for (let i = 0; i < P.count; i++) P.setY(i, A[i]); P.needsUpdate = true; g.computeVertexNormals(); };
-  m.userData.sync = (at) => { B = new Float32Array(P.count); for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), h = H(at, x / c + (G - 1) / 2, z / c + (G - 1) / 2), r = rnd(i % 911); B[i] = h < 0.03 ? -0.05 : h * k + 0.05 * Math.min(1, h) * (Math.sin(x * 6.1 + z * 2.3) * Math.cos(z * 5.3 - x) + (r - 0.5) * 0.8); q.copy(lo).lerp(hi, Math.min(1, 0.25 + h * 0.3 + 0.3 * r)); if (r > 0.985) q.set('#3A332E'); C[i * 3] = q.r; C[i * 3 + 1] = q.g; C[i * 3 + 2] = q.b; } g.attributes.color.needsUpdate = true; if (!A) { A = B; B = null; lay(); } };
+  m.userData.sync = (at) => { B = new Float32Array(P.count); for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), h = H(at, x / c + (G - 1) / 2, z / c + (G - 1) / 2), r = rnd(i % 911); const e9 = Math.max(0, Math.min(1, (W / 2 - Math.max(Math.abs(x), Math.abs(z)) * 0.3 - Math.hypot(x, z) * 0.6 - W * (0.045 * Math.sin(Math.atan2(z, x) * 9 + 1) + 0.03 * Math.sin(Math.atan2(z, x) * 23))) / (W * 0.09)));   /* (the foot of the heap runs out in an uneven line, not in a square) */ B[i] = h < 0.03 || e9 <= 0 ? -0.05 : h * k * e9 + 0.05 * Math.min(1, h) * (Math.sin(x * 6.1 + z * 2.3) * Math.cos(z * 5.3 - x) + (r - 0.5) * 0.8); q.copy(lo).lerp(hi, Math.min(1, 0.25 + h * 0.3 + 0.3 * r)); if (r > 0.985) q.set('#3A332E'); C[i * 3] = q.r; C[i * 3 + 1] = q.g; C[i * 3 + 2] = q.b; } g.attributes.color.needsUpdate = true; if (!A) { A = B; B = null; lay(); } };
   m.userData.tick = (dt) => { if (!A || !B) return; const f = Math.min(1, dt * 7); let d = 0; for (let i = 0; i < A.length; i++) { const e = B[i] - A[i]; A[i] += e * f; d = Math.max(d, Math.abs(e)); } if (d < 0.004) { A = B; B = null; } lay(); };   // (the ash slides to its new shape, it does not jump)
   return m;
 }

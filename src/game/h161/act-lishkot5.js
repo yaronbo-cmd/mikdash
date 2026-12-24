@@ -64,7 +64,7 @@ export const PAROCHET_ACT = stationAct({
 const G_NM = { kohanim: 'כהנים לעבודתכם', leviim: 'לויים לדוכנכם', israel: 'ישראל למעמדכם', yotzim: 'המשמרת היוצאת' };
 const G_IC = { kohanim: '👨‍🦲', leviim: '🎶', israel: '🧔', yotzim: '🚶' };
 // ── tzevet-9 ── the court itself answers him: six of each, standing about at first, and at their call each walks to his own post (they were faces in boxes)
-const KZ7 = { cam: { eye: [-20.5, FL + 11.5, 25], aim: [-9.5, FL + 1, -3] },
+const KZ7 = { cam: GOVA1 ? { eye: [-20.8, FL + 7.4, 16.5], aim: [-9.8, FL + 1.7, -2.5] } : { eye: [-20.5, FL + 11.5, 25], aim: [-9.5, FL + 1, -3] },
   kohanim: { from: [-17, -7], to: (i) => [-20.4, 13 - i * 2.1, -Math.PI / 2], id: (i) => ['kohen-shura', 'naar-zakan-kehuna', 'kohen-tzair-kehe'][i % 3] },
   leviim: { from: [-13, -16], to: (i) => [-8.6, -23 + i * 2.3, -Math.PI / 2], id: (i) => ['levi-meshorer', 'levi-shoer'][i % 2] },
   israel: { from: [-6, 9], to: (i) => [-3.2 - (i % 2) * 2, 8.4 + i * 1.7, -Math.PI / 2], id: (i) => ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken'][i % 3] },
@@ -83,7 +83,12 @@ export const KAROZ_ACT = stationAct({
     for (const g of D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS) for (let i = 0; i < 6; i++) { const G = KZ7[g], a = i * 1.047 + 0.4, k = kohenMesh(A, { id: G.id(i) }), x = G.from[0] + 2 * Math.cos(a) * (0.75 + 0.25 * (i % 2)), z = G.from[1] + 2.3 * Math.sin(a); k.position.set(x, feet7(A, x, z), z); k.rotation.y = Math.atan2(G.from[0] - x, G.from[1] - z); k.userData.own7 = true; k.userData.dmutAct = i % 3 ? 'idle' : 'greet'; S.men.push({ k, g, i, wait: 0.15 + 0.22 * ((i * 5) % 6), v: 3 + 0.35 * ((i * 7) % 4) }); }
   },
   frame(dt, A, D, S) {
-    if (S.men) { const c = A.has('call'); S.k.userData.own7 = true; S.k.userData.dmutAct = c ? 'signal' : 'idle';
+    if (S.men) { const c = A.has('call'); S.k.userData.own7 = true; S.k.userData.dmutAct = c && !GOVA1 ? 'signal' : 'idle';
+      if (GOVA1) {   /* (both hands round his mouth, a breath and the chest goes back before the call) */
+        if (!S.H9) { S.H9 = { R: S.k.position.clone(), L: S.k.position.clone() }; S.u9 = 0; S.k.userData.dmutReach = () => (S.u9 > 0.05 ? S.H9 : null); }
+        S.u9 += ((c ? 1 : 0) - S.u9) * Math.min(1, dt * 7); const p9 = S.k.position, q9 = S.k.rotation.y, s9 = Math.sin(q9), c9 = Math.cos(q9), f9 = 0.42 + 0.03 * Math.sin(A.t * 11) * S.u9, h9 = 1.6 + 1.2 * S.u9;
+        S.H9.R.set(p9.x + s9 * f9 - c9 * 0.24, p9.y + h9, p9.z + c9 * f9 + s9 * 0.24); S.H9.L.set(p9.x + s9 * f9 + c9 * 0.24, p9.y + h9, p9.z + c9 * f9 - s9 * 0.24);
+      }
       for (const m of S.men) { const gone = D.calls.indexOf(m.g) >= 0 && D.calls.indexOf(m.g) < D.ci; if (!gone) continue; if ((m.wait -= dt) > 0) continue; const [tx, tz, ty] = KZ7[m.g].to(m.i), p = m.k.position, dx = tx - p.x, dz = tz - p.z, L = Math.hypot(dx, dz); if (L > 0.12) { const s = Math.min(L, m.v * dt); p.x += dx / L * s; p.z += dz / L * s; p.y = feet7(A, p.x, p.z); m.k.rotation.y = Math.atan2(dx, dz); m.k.userData.dmutAct = null; } else { m.k.rotation.y += (ty - m.k.rotation.y) * Math.min(1, dt * 5); m.k.userData.dmutAct = m.g === 'leviim' ? (m.i % 2 ? 'bless' : 'idle') : m.i % 3 === 1 ? 'greet' : 'idle'; } } }
     const f = A.has('call'); if (f && f.data) { f.data.h += dt; if (f.data.h > 0.45 && !f.data.sent) { f.data.sent = 1; const r = D.call(f.data.g); A.snd(r === 'wrong' ? 'thud' : 'bell'); } } for (const g of Object.keys(S.ans)) S.ans[g] = Math.min(1, S.ans[g] + dt * 0.8); },
   claim(f, A, D, S) {

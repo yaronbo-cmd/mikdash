@@ -149,9 +149,21 @@ export function buildLife(scene, tex) {
   const DC = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, dW = DC('#F4F2EE'), dT = DC('#6F777F'), dB = DC('#D8DADC'), dH = DC('#8C949C');
   dg.setAttribute('color', new THREE.BufferAttribute(new Float32Array([...dB, ...dT, ...dW, ...dB, ...dW, ...dT, ...dB, ...dT, ...dT, ...dH, ...dH, ...dH]), 3));
   dg.computeVertexNormals();
+  // ── tzevet-10 ── (?or=0 = the flat paper bird) a round body, a neck and head with a bill, wings of two joints with flight feathers' tips, and a fanned tail; and a bird that comes near the eye shrinks away instead of crossing the screen like a kite
+  if (OR) {
+    const P = [], C = [], tri = (a, b, c, ca, cb, cc) => { P.push(...a, ...b, ...c); C.push(...ca, ...(cb || ca), ...(cc || ca)); };
+    const RG = [[-0.95, 0.07, 0.03], [-0.6, 0.2, 0], [-0.1, 0.29, -0.03], [0.35, 0.24, 0], [0.62, 0.14, 0.06], [0.82, 0.13, 0.12], [1.0, 0.09, 0.13], [1.08, 0.03, 0.11], [1.2, 0.008, 0.08]], N7 = 7, col = (i, k) => i >= 7 ? DC('#5A4A44') : i >= 4 ? dH : (Math.sin(k / N7 * 6.283) > 0 ? dW : dB), at = (i, k) => { const [z, R7, y] = RG[i], a7 = k / N7 * 6.283; return [Math.cos(a7) * R7, y + Math.sin(a7) * R7 * 0.9, z]; };
+    for (let i = 0; i < RG.length - 1; i++) for (let k = 0; k < N7; k++) { tri(at(i, k), at(i + 1, k), at(i, k + 1), col(i, k), col(i + 1, k), col(i, k + 1)); tri(at(i + 1, k), at(i + 1, k + 1), at(i, k + 1), col(i + 1, k), col(i + 1, k + 1), col(i, k + 1)); }
+    for (const sd of [-1, 1]) {
+      const v = (x, y, z) => [x * sd, y, z], A7 = v(0.12, 0.1, 0.45), B7 = v(0.12, 0.08, -0.45), J = v(0.95, 0.3, 0.62), K = v(0.95, 0.24, -0.4), TP = [[1.5, 0.33, 0.42, -0.42], [1.85, 0.35, 0.2, -0.4], [2.1, 0.36, -0.02, -0.38], [2.25, 0.36, -0.2, -0.36]];
+      tri(A7, J, B7, dW); tri(J, K, B7, dW, dB, dB); let pf = J, pb = K; for (const [x, y, zf, zb] of TP) { const f7 = v(x, y, zf), b7 = v(x - 0.12, y - 0.04, zb), n7 = v(x - 0.3, y - 0.03, zb + 0.16); tri(pf, f7, pb, dB, dT, dT); tri(f7, b7, pb, dT, dT, dT); tri(pb, b7, n7, dT); pf = f7; pb = b7; }
+    }
+    for (let k = 0; k < 5; k++) { const a7 = (k - 2) * 0.17, b7 = (k - 1) * 0.17 - 0.03, o7 = [0, 0.05, -0.75], e = (q7, R7) => [Math.sin(q7) * R7, 0.05 - Math.abs(q7) * 0.05, -0.75 - Math.cos(q7) * R7]; tri(o7, e(a7 - 0.09, 0.85), e(b7 - 0.09, 0.85), dB, dT, dT); }
+    dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); dg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(C), 3)); dg.computeVertexNormals();
+  }
   const doves = new THREE.InstancedMesh(dg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), 16);
   const D = [...Array(16)].map(() => ({ cx: -110 + (r() - 0.5) * 120, cz: (r() - 0.5) * 140, R: 90 + r() * 170, y: 122 + r() * 50, w: (0.07 + r() * 0.07) * (r() < 0.5 ? -1 : 1), a: r() * 6.28, f: r() * 6.28 }));
-  doves.frustumCulled = false; scene.add(doves);
+  doves.frustumCulled = false; scene.add(doves); let dvEye = null; if (OR) doves.onBeforeRender = (R7, S7, c7) => { if (c7.isPerspectiveCamera) dvEye = new THREE.Vector3().setFromMatrixPosition(c7.matrixWorld); };
 
   /* ── fire, smoke ── */
   const FIRE = [-29.5, 25.4, -3.5], KET = [-49.5, 25.3, 6.5], NAZ = [121, 9.3, 50];
@@ -270,6 +282,7 @@ export function buildLife(scene, tex) {
       q.setFromAxisAngle(up, -d.a + (d.w > 0 ? 0 : Math.PI));
       s3.set(1.4, 0.35 + Math.abs(Math.sin(T * 9 + d.f)) * 1.3, 1.4);
       p.set(x, d.y + Math.sin(T * 0.7 + d.f) * 3, z);
+      if (OR && dvEye) { const n7 = Math.hypot(p.x - dvEye.x, p.y - dvEye.y, p.z - dvEye.z); s3.multiplyScalar(n7 < 45 ? 0 : n7 < 75 ? (n7 - 45) / 30 : 1); }
       M.compose(p, q, s3); doves.setMatrixAt(i, M);
     });
     doves.instanceMatrix.needsUpdate = true;

@@ -127,3 +127,56 @@ export function pitWall(T, R, depth, dark, cTop, cLow) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals();
   const w = new T.Mesh(g, earthMat(T, '#FFFFFF', 1, 1, { vertexColors: true, side: T.DoubleSide })); w.receiveShadow = true; return w;
 }
+/** ── tzevet-10 ── the gilder's things, standing in the wall's own frame (x right, y up, z out; about 0.34 amah tall, middle at 0): 0 a soft round brush, 1 the wide thin hair brush that lifts a leaf, 2 a polishing stone on a handle. Each group's .material is its handle's (it glows when its turn comes) */
+export function gildTool(T, j) {
+  const g = new T.Group(), H = new T.MeshStandardMaterial({ color: ['#B98A52', '#8E5F34', '#6E4526'][j], roughness: 0.6 }), M = (c, me = 0, r = 0.7) => new T.MeshStandardMaterial({ color: c, metalness: me, roughness: r }), add = (geo, m, x, y, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; }, L = (p, n = 16) => new T.LatheGeometry(p.map(([a, b]) => new T.Vector2(a, b)), n);
+  H.userData.or = false; g.material = H;
+  if (j === 0) { add(L([[0, -0.17], [0.014, -0.165], [0.018, -0.1], [0.012, -0.02], [0.02, 0.03], [0, 0.035]]), H, 0, 0); add(L([[0.021, 0.02], [0.026, 0.05], [0.024, 0.06]]), M('#B08040', 0.8, 0.35), 0, 0); add(L([[0.022, 0.055], [0.04, 0.09], [0.043, 0.13], [0.026, 0.17], [0, 0.185]]), M('#D9C29A', 0, 1), 0, 0); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28, h = add(new T.CylinderGeometry(0.0012, 0.0012, 0.11, 4), M('#8E6E44', 0, 1), Math.cos(a) * 0.036, 0.115, Math.sin(a) * 0.036); h.rotation.set(Math.sin(a) * -0.1, 0, Math.cos(a) * 0.1); } }
+  else if (j === 1) { add(L([[0, -0.17], [0.012, -0.165], [0.016, -0.08], [0.01, 0.0], [0, 0.0]]), H, 0, 0); add(new T.BoxGeometry(0.15, 0.06, 0.018), H, 0, 0.02); add(new T.BoxGeometry(0.152, 0.012, 0.022), M('#C9A86A', 0, 1), 0, 0.044); for (let i = 0; i < 26; i++) { const u = i / 25 - 0.5, h = add(new T.CylinderGeometry(0.0022, 0.001, 0.12, 4), M(i % 3 ? '#7A5636' : '#A8835A', 0, 1), u * 0.146, 0.108); h.rotation.z = -u * 0.12; } }
+  else { add(L([[0, -0.17], [0.016, -0.165], [0.022, -0.09], [0.013, 0.0], [0.018, 0.05], [0, 0.05]]), H, 0, 0); add(L([[0.019, 0.035], [0.022, 0.07], [0.018, 0.09]]), M('#B08040', 0.85, 0.3), 0, 0); const c = new T.CatmullRomCurve3([new T.Vector3(0, 0.08, 0), new T.Vector3(0.004, 0.12, 0), new T.Vector3(0.03, 0.155, 0), new T.Vector3(0.062, 0.15, 0)]); const t = new T.TubeGeometry(c, 18, 0.017, 12); const P = t.attributes.position; add(t, M('#A8907E', 0, 0.12), 0, 0); add(new T.SphereGeometry(0.017, 12, 8), M('#A8907E', 0, 0.12), 0.062, 0.15); void P; }
+  return g;
+}
+/** the gilder's cushion: a leather pad on its board, sewn round, and a little ledge of wood under it and the tools (w = the ledge's width; its left end under the cushion) */
+export function gildCushion(T) {
+  const g = new T.Group(), le = new T.MeshStandardMaterial({ color: '#8A5A3A', roughness: 0.85 }), wd = new T.MeshStandardMaterial({ color: '#7A5230', roughness: 0.8 }); le.userData.or = false;
+  const b = new T.Mesh(new T.BoxGeometry(0.52, 0.38, 0.04), wd); b.position.z = -0.03; g.add(b);
+  const s = new T.SphereGeometry(0.5, 36, 24), P = s.attributes.position, e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.3); for (let i = 0; i < P.count; i++) P.setXYZ(i, e(P.getX(i) * 2) * 0.245, e(P.getY(i) * 2) * 0.175, P.getZ(i) * 0.1); s.computeVertexNormals(); const p = new T.Mesh(s, le); p.castShadow = true; g.add(p);
+  const st = new T.MeshStandardMaterial({ color: '#D8B98A', roughness: 1 }), n = new T.BoxGeometry(0.014, 0.004, 0.004); for (let i = 0; i < 44; i++) { const u = i / 44 * 4, k = Math.floor(u), f = (u % 1) * 2 - 1, x = k === 0 ? f * 0.21 : k === 1 ? 0.225 : k === 2 ? -f * 0.21 : -0.225, y = k === 0 ? 0.155 : k === 1 ? -f * 0.14 : k === 2 ? -0.155 : f * 0.14, q = new T.Mesh(n, st); q.position.set(x, y, 0.03); if (k % 2) q.rotation.z = Math.PI / 2; g.add(q); }
+  return g;
+}
+/** a round of real earth under a near work: soil, little stones and dry tufts, its edge fading into the wide ground. at(x, z) = the ground's height there (world), c = the ground's colour */
+export function earthPatch(T, X0, Z0, R, at, c = '#9A8258') {
+  const g = new T.Group(), n = 40, m = 12, P = [], U = [], C = [], I = [], q = new T.Color('#FFFFFF');
+  for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const r = R * j / m, a = i / n * 6.283, x = X0 + Math.cos(a) * r, z = Z0 + Math.sin(a) * r, s = 0.9 + 0.12 * Math.sin(x * 1.3 + 2 * Math.sin(z * 0.9)); P.push(x, at(x, z) + 0.02, z); U.push(x / 5, z / 5); C.push(q.r * s, q.g * s, q.b * s, j > m - 5 ? (m - j) / 5 : 1); if (i < n && j < m) { const o = j * (n + 1) + i; I.push(o, o + 1, o + n + 1, o + 1, o + n + 2, o + n + 1); } }
+  const e = new T.BufferGeometry(); e.setAttribute('position', new T.Float32BufferAttribute(P, 3)); e.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); e.setAttribute('color', new T.Float32BufferAttribute(C, 4)); e.setIndex(I); e.computeVertexNormals();
+  const M = earthMat(T, c, 1, 1, { vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, side: T.DoubleSide }); M.userData.or = false; const w = new T.Mesh(e, M); w.receiveShadow = true; g.add(w);
+  const st = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1, flatShading: true }), 70), o = new T.Object3D(); st.castShadow = st.receiveShadow = true;
+  for (let i = 0; i < 70; i++) { const a = rnd(i + 0.7) * 6.283, r = R * 0.8 * Math.sqrt(rnd(i + 11.3)), s = 0.03 + 0.11 * Math.pow(rnd(i + 5.9), 3), x = X0 + Math.cos(a) * r, z = Z0 + Math.sin(a) * r; o.position.set(x, at(x, z) + s * 0.25, z); o.rotation.set(rnd(i) * 3, rnd(i + 2) * 6, 0); o.scale.set(s * 1.3, s * 0.7, s); o.updateMatrix(); st.setMatrixAt(i, o.matrix); st.setColorAt(i, q.set(['#C9B898', '#B3A07E', '#DACDB2'][i % 3])); } g.add(st);
+  const bl = new T.InstancedMesh(new T.ConeGeometry(0.012, 0.26, 3), new T.MeshStandardMaterial({ color: '#8C8444', roughness: 1 }), 130); for (let i = 0; i < 130; i++) { const k = i / 13 | 0, a = rnd(k + 0.4) * 6.283, r = R * (0.35 + 0.42 * rnd(k + 8.8)), x = X0 + Math.cos(a) * r + (rnd(i + 0.1) - 0.5) * 0.22, z = Z0 + Math.sin(a) * r + (rnd(i + 0.2) - 0.5) * 0.22; o.position.set(x, at(x, z) + 0.1, z); o.rotation.set((rnd(i + 1) - 0.5) * 1.1, 0, (rnd(i + 3) - 0.5) * 1.1); o.scale.setScalar(0.7 + 0.6 * rnd(i + 4)); o.updateMatrix(); bl.setMatrixAt(i, o.matrix); } g.add(bl);
+  return g;
+}
+/** the gilder's red clay as a brush lays it: long strokes over each other, thin at places so the pale ground breathes through (it tiles along the band) */
+export function boleTex(T) {
+  if (cache.has('bole')) return cache.get('bole'); const W = 512, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#EFE3DC'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 420; i++) { const y = rnd(i + 0.2) * H, x = rnd(i + 0.5) * W, l = 60 + 190 * rnd(i + 0.9), h = 1 + 9 * rnd(i + 1.3) ** 2, v = rnd(i + 2.1); g.fillStyle = v > 0.55 ? `rgba(120,46,30,${0.05 + 0.1 * rnd(i + 3)})` : `rgba(255,232,214,${0.06 + 0.13 * rnd(i + 4)})`; for (const d of [-W, 0, W]) { g.beginPath(); g.ellipse(x + d, y, l / 2, h, (rnd(i + 6) - 0.5) * 0.05, 0, 7); g.fill(); } }
+  for (let i = 0; i < 260; i++) { const y = rnd(i + 20.2) * H, x = rnd(i + 20.5) * W, l = 30 + 120 * rnd(i + 20.9); g.strokeStyle = `rgba(90,30,18,${0.06 + 0.12 * rnd(i + 23)})`; g.lineWidth = 0.8; for (const d of [-W, 0, W]) { g.beginPath(); g.moveTo(x + d, y); g.lineTo(x + d + l, y + (rnd(i + 25) - 0.5) * 5); g.stroke(); } }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; cache.set('bole', t); return t;
+}
+/** a high window seen from inside: the wall's thickness splays toward us, a stone lattice at its far end and the sky behind it. A panel w × h facing +z, with a hewn frame that stands a little out of the wall */
+export function wallWindow(T, w, h, frame = '#C9B896') {
+  const g = new T.Group(), k = 'win' + Math.round(w / h * 20); let t = cache.get(k);
+  if (!t) {
+    const H = 512, W = Math.max(64, Math.round(H * w / h)), c = document.createElement('canvas'); c.width = W; c.height = H; const q = c.getContext('2d'), a = W * 0.22, b = W * 0.26, e = W * 0.4;   // side, top and sill reveals
+    const quad = (p, f) => { q.fillStyle = f; q.beginPath(); p.forEach(([x, y], i) => q[i ? 'lineTo' : 'moveTo'](x, y)); q.closePath(); q.fill(); };
+    const L = (x0, y0, x1, y1, A, B) => { const r = q.createLinearGradient(x0, y0, x1, y1); r.addColorStop(0, A); r.addColorStop(1, B); return r; };
+    quad([[0, 0], [a, b], [a, H - e], [0, H]], L(0, 0, a, 0, '#8E7F66', '#D9C9A6')); quad([[W, 0], [W - a, b], [W - a, H - e], [W, H]], L(W, 0, W - a, 0, '#7A6C56', '#B8A888')); quad([[0, 0], [W, 0], [W - a, b], [a, b]], L(0, 0, 0, b, '#5E5342', '#9C8C6E')); quad([[0, H], [W, H], [W - a, H - e], [a, H - e]], L(0, H, 0, H - e, '#B7A684', '#FFF3D2'));
+    q.fillStyle = L(0, b, 0, H - e, '#8FC0E8', '#E4F2FA'); q.fillRect(a, b, W - 2 * a, H - e - b);
+    const nx = 3, ny = Math.max(4, Math.round((H - e - b) / ((W - 2 * a) / nx))), cw = (W - 2 * a) / nx, ch = (H - e - b) / ny; q.strokeStyle = '#A8987A'; q.lineWidth = cw * 0.24; q.lineCap = 'butt'; for (let i = 0; i <= nx; i++) { q.beginPath(); q.moveTo(a + i * cw, b); q.lineTo(a + i * cw, H - e); q.stroke(); } for (let j = 0; j <= ny; j++) { q.beginPath(); q.moveTo(a, b + j * ch); q.lineTo(W - a, b + j * ch); q.stroke(); }
+    q.strokeStyle = 'rgba(255,248,226,.55)'; q.lineWidth = cw * 0.05; for (let i = 0; i <= nx; i++) { q.beginPath(); q.moveTo(a + i * cw - cw * 0.1, b); q.lineTo(a + i * cw - cw * 0.1, H - e); q.stroke(); }
+    q.strokeStyle = 'rgba(60,48,32,.35)'; q.lineWidth = 2; for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H]]) { q.beginPath(); q.moveTo(x, y); q.lineTo(x ? W - a : a, y ? H - e : b); q.stroke(); }
+    t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; cache.set(k, t);
+  }
+  const p = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t })); p.position.z = 0.03; g.add(p);
+  const m = new T.MeshStandardMaterial({ color: frame, roughness: 0.95 }), f = 0.45; for (const [bw, bh, x, y] of [[w + 2 * f, f, 0, h / 2 + f / 2], [w + 2 * f + 0.3, f, 0, -h / 2 - f / 2], [f, h, -w / 2 - f / 2, 0], [f, h, w / 2 + f / 2, 0]]) { const o = new T.Mesh(new T.BoxGeometry(bw, bh, 0.3), m); o.position.set(x, y, 0.12); o.castShadow = o.receiveShadow = true; g.add(o); }
+  return g;
+}

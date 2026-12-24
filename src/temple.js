@@ -7,6 +7,7 @@
 // Every piece is routed into one of the 15 build stages (B.stage(id)); see PROJECT.md §6.
 import { lampPillar, lampArm, lampBowl } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
+import { lump } from './game/olam/tnu-even.js';
 import { salt as salt10, hides as hides10, shofarot as shofarot10 } from './game/olam/tnu-lishkot.js';   // ── tzevet-10 ──
 import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
@@ -15,6 +16,7 @@ import { mkParts, groundAO, SHAAR } from './batch.js';
 import * as PL from './places.js';
 import { BLOOD } from './avodah/works/blood.js';   // ── blooda25 ── (the ember's orange; the palette's one source)
 import { H120, Y as H120Y, COLS as H120COLS, BEAMS as H120BEAMS, RUNS as H120RUNS, LADDERS as H120LAD, MIK as H120MIK, joistsOf as h120Joists } from './game/world/layout05.js';   // ── h120 ── ── /h120 ──
+const PLAIN = (() => { try { return /[?&]or=0/.test(location.search); } catch (e) { return false; } })();   // ── tzevet-10 ── (?or=0 = the steps and the floor of Beit HaMoked as they were)
 const H120HOLE = [H120MIK.x0, H120MIK.bottom - 0.1, H120MIK.z0, H120MIK.stair, 7, H120MIK.z1];   // ── h120 ── (the basin's cut) ── /h120 ──
 
 export const COMPLEX = { x0: -193, x1: 147, z0: -73.5, z1: 73.5 };
@@ -138,9 +140,9 @@ export function buildTemple(B, P) {
   /* ───────── Azara floors: Ezrat Yisrael 13.5 → Duchan → Ezrat Kohanim 16 ───────── */
   S('wall');
   box('ash', -8, 6, -67.5, 0, 13.25, 67.5); box('pave', -8, 13.25, -67.5, 0, 13.5, 67.5, -999);
-  box('pave', -9, 6, -67.5, -8, 14.5, 67.5, -999);     // the 1-amah step on which the Duchan stands
-  box('pave', -10, 6, -67.5, -9, 15, 67.5, -999);      // three half-amah steps
-  box('pave', -11, 6, -67.5, -10, 15.5, 67.5, -999);
+  box(PLAIN ? 'pave' : 'wmarble', -9, 6, -67.5, -8, 14.5, 67.5, -999);     // the 1-amah step on which the Duchan stands
+  box(PLAIN ? 'pave' : 'wmarble', -10, 6, -67.5, -9, 15, 67.5, -999);      // three half-amah steps
+  box(PLAIN ? 'pave' : 'wmarble', -11, 6, -67.5, -10, 15.5, 67.5, -999);
   box('ash', -187, 6, -67.5, -11, 15.75, 67.5); box('pave', -187, 15.75, -67.5, -11, 16, 67.5, -999);
   P('azara', -187, 6, -67.5, -12, 16, 67.5);
   P('duchan', -12, 6, -67.5, 0, 15.6, 67.5);
@@ -404,7 +406,6 @@ function extraMats(B) {
 }
 const lathe = (pts, seg = 14) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.001), y)), seg);
 
-const PLAIN = (() => { try { return /[?&]or=0/.test(location.search); } catch (e) { return false; } })();   // ── tzevet-10 ──
 function buildMoked(B, box, cornice, door) {
   const r = rng(61);
   // walls (1 amah) round the hall; floor at the azara's level, 16
@@ -455,9 +456,17 @@ function buildMoked(B, box, cornice, door) {
   B.stage('lishka');   // ── h129 ── ── /h129 ──
   // a hearth in the hall (the name "בית המוקד"; illustration)
   B.stage('lishka:hearth');   // ── h129 ── (its own set: stage 07's night lays its own fire of long logs here, and this steps aside) ── /h129 ──
+  if (OR) {   // ── tzevet-10 ── rough field stones round it (they were cubes), split logs laid crosswise, coals low between them and tongues of fire
+    const hx = -160, hz = -70.5;
+    for (let k = 0; k < 11; k++) { const a = k / 11 * 6.283 + (r() - 0.5) * 0.15, g = lump(0.36, 2, 1.3, k); g.scale(1.05 + r() * 0.35, 0.72 + r() * 0.25, 0.85 + r() * 0.2); g.rotateY(a + 1.57 + (r() - 0.5) * 0.6); g.translate(hx + Math.cos(a) * 1.35, 16.16, hz + Math.sin(a) * 1.35); B.geo('ash', g, -999); }
+    for (let k = 0; k < 7; k++) { const L = k < 4 ? 0 : 1, R7 = 0.11 + r() * 0.05, g = new THREE.CylinderGeometry(R7, R7 * 1.1, 1.75 + r() * 0.3, 10); g.rotateZ(Math.PI / 2); g.rotateY((L ? Math.PI / 2 : 0) + (r() - 0.5) * 0.25); const o = L ? (k - 5) * 0.52 : (k - 1.5) * 0.4; g.translate(hx + (L ? o : 0), 16.17 + L * 0.27, hz + (L ? 0 : o)); B.geo('dark', g, -999); }
+    for (let k = 0; k < 16; k++) { const a = k * 2.4, d = 0.75 * Math.sqrt((k + 0.5) / 16), g = lump(0.1 + r() * 0.05, 1, 1, k); g.scale(1, 0.6, 1); g.translate(hx + Math.cos(a) * d, 16.06 + (k % 3) * 0.12, hz + Math.sin(a) * d); B.geo('ember', g, -999); }
+    for (let k = 0; k < 7; k++) { const a = k * 2.4 + 0.5, d = k ? 0.55 * Math.sqrt(k / 7) : 0, h = (k ? 0.5 + r() * 0.4 : 1.15), w = 0.1 + h * 0.09, g = new THREE.LatheGeometry([[0, 0], [0.6, 0.07], [0.95, 0.22], [0.9, 0.38], [0.6, 0.6], [0.28, 0.82], [0, 1]].map(([x, y]) => new THREE.Vector2(x * w, y * h)), 10), P = g.attributes.position; for (let q = 0; q < P.count; q++) { const y = P.getY(q) / h; P.setX(q, P.getX(q) + Math.sin(y * 4 + k) * 0.1 * y * h); P.setZ(q, P.getZ(q) + Math.cos(y * 5 + k * 2) * 0.07 * y * h); } g.computeVertexNormals(); g.translate(hx + Math.cos(a) * d, 16.35, hz + Math.sin(a) * d); B.geo('ember', g, -999); }
+  } else {
   for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; box('ash', -160 + Math.cos(a) * 1.3 - 0.3, 16, -70.5 + Math.sin(a) * 1.3 - 0.3, -160 + Math.cos(a) * 1.3 + 0.3, 16.5, -70.5 + Math.sin(a) * 1.3 + 0.3, -999); }
   for (let k = 0; k < 5; k++) { const g = new THREE.CylinderGeometry(0.14, 0.14, 1.8, 6); g.rotateZ(Math.PI / 2); g.rotateY(k * 1.2); g.translate(-160, 16.25 + (k % 2) * 0.12, -70.5); B.geo('dark', g, -999); }
   for (let k = 0; k < 9; k++) { const g = new THREE.IcosahedronGeometry(0.16 + r() * 0.1, 0); g.translate(-160 + (r() - 0.5) * 1.4, 16.2, -70.5 + (r() - 0.5) * 1.4); B.geo('ember', g, -999); }   // ── blooda25 ── (was 'red': the coals of בית המוקד are the ember's orange)
+  }
   B.stage('lishka');   // ── h129 ── ── /h129 ──
   // SW — the lambs' chamber: a manger along the west wall, two stall rails, hay in the corners; the middle of the floor
   // (y = 16) stays clear for the lambs (the Life agent places six there)

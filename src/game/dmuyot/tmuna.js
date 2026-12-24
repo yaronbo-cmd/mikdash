@@ -13,9 +13,9 @@ import { kliMesh, kelimOn } from './kelim.js';
 const W = 176, H = 224, FR = { walk: 6, carry: 6, cheer: 4, signal: 4, hammer: 4, dig: 4, bent: 3, idle: 3, bless: 2 };
 export const TMUNA = (() => { try { return YAD && dmutOn(); } catch (e) { return false; } })();
 const PIC = new Map(), FIG = new Map(), JOBS = [];
-let RT = null, SC = null, CAM = null, BUF = null, on = false, LUT = null;
+let RT = null, SC = null, CAM = null, BUF0 = null, on = false, LUT = null;
 function setup() {
-  RT = new THREE.WebGLRenderTarget(W, H, { samples: 4 }); SC = new THREE.Scene(); BUF = new Uint8Array(W * H * 4);
+  RT = new THREE.WebGLRenderTarget(W, H, { samples: 4 }); SC = new THREE.Scene(); BUF0 = new Uint8Array(W * H * 4);
   CAM = new THREE.OrthographicCamera(-1.728, 1.728, 4.2, -0.2, 0.1, 40); CAM.position.set(0, 0.9, 12); CAM.lookAt(0, 0, 0); CAM.position.y += 0.05;
   SC.add(new THREE.HemisphereLight('#FFF6E4', '#A08868', 2.1)); const s = new THREE.DirectionalLight('#FFF0D0', 2.6); s.position.set(-4, 7, 8); SC.add(s);
   LUT = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) { const c = i / 255; LUT[i] = 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055); }
@@ -54,10 +54,12 @@ function shoot(J, R) {
   if (J.reach != null) { const c = Math.cos(J.reach) * 1.35, s = -Math.sin(J.reach) * 1.35, p = (d) => ({ x: c + d * 0.16, y: 2.75 + s, z: 0.75 }); try { reachArms(F, p(-1), p(1)); F.root.updateMatrixWorld(true); } catch (e) { /* */ } }
   snap(J, R, CAM); SC.remove(F.root); return true;
 }
+const BIGK = 2.6; let RTB = null, BUFB = null;   // (a person shown as tall as the screen: his own large picture)
 function snap(J, R, cam) {
+  const W = J.big ? Math.round(176 * BIGK) : 176, H = J.big ? Math.round(224 * BIGK) : 224; let rt = RT, BUF = BUF0; if (J.big) { if (!RTB) { RTB = new THREE.WebGLRenderTarget(W, H, { samples: 4 }); BUFB = new Uint8Array(W * H * 4); } rt = RTB; BUF = BUFB; }
   const T0 = R.getRenderTarget(), a0 = R.getClearAlpha(), c0 = R.getClearColor(new THREE.Color()), sh = R.shadowMap.needsUpdate, ac = R.autoClear;
-  R.shadowMap.needsUpdate = false; R.autoClear = true; R.setRenderTarget(RT); R.setClearColor(0x000000, 0); R.clear(); R.render(SC, cam);
-  R.readRenderTargetPixels(RT, 0, 0, W, H, BUF);
+  R.shadowMap.needsUpdate = false; R.autoClear = true; R.setRenderTarget(rt); R.setClearColor(0x000000, 0); R.clear(); R.render(SC, cam);
+  R.readRenderTargetPixels(rt, 0, 0, W, H, BUF);
   R.setRenderTarget(T0); R.setClearColor(c0, a0); R.autoClear = ac; R.shadowMap.needsUpdate = sh;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), im = g.createImageData(W, H), q = im.data;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -71,11 +73,11 @@ function loop() {
   if (R && JOBS.length) { if (!RT) setup(); try { const i = JOBS.findIndex((J) => { if (J.kli) return true; const F = fig(J.id); return F.loaded || F.err; }); if (i >= 0) { const J = JOBS[i]; if (shoot(J, R)) JOBS.splice(i, 1); } } catch (e) { const J = JOBS.shift(); if (J) J.pic.bad = true; console.warn('[tmuna]', e && e.message); } }
   if (JOBS.length) requestAnimationFrame(loop); else on = false;
 }
-function pic(id, act, yaw, reach) {
-  const r = reach == null ? null : Math.round(reach / (Math.PI / 8)) * Math.PI / 8, key = id + '|' + act + '|' + yaw + '|' + (r == null ? '' : r.toFixed(2));
+function pic(id, act, yaw, reach, big) {
+  const r = reach == null ? null : Math.round(reach / (Math.PI / 8)) * Math.PI / 8, key = id + '|' + act + '|' + yaw + '|' + (r == null ? '' : r.toFixed(2)) + (big ? '|b' : '');
   let P = PIC.get(key); if (P) return P;
   const n = r != null ? 1 : FR[act] || 1; P = { f: [], n, bad: false }; PIC.set(key, P);
-  for (let k = 0; k < n; k++) JOBS.push({ id, act, yaw, reach: r, k, n, pic: P });
+  for (let k = 0; k < n; k++) JOBS.push({ id, act, yaw, reach: r, k, n, pic: P, big });
   if (!on) { on = true; requestAnimationFrame(loop); }
   return P;
 }
@@ -84,7 +86,7 @@ const PACE = { walk: 1.1, carry: 1.3, cheer: 1.6, signal: 2.2, hammer: 1.8, dig:
 export const pending = () => (TMUNA ? JOBS.length : 0);
 export function man(A, id, act, x, y, h, o = {}) {
   if (!TMUNA || !A.g) return false;
-  const P = pic(id, act, o.yaw != null ? o.yaw : act === 'walk' || act === 'carry' ? 0.9 : 0.25, o.reach); if (P.bad) return false;
+  const P = pic(id, act, o.yaw != null ? o.yaw : act === 'walk' || act === 'carry' ? 0.9 : 0.25, o.reach, h > 260); if (P.bad) return false;
   const u = (A.t || 0) / (PACE[act] || 3) + (o.ph || 0) * 0.37, c = P.f[Math.floor((((u % 1) + 1) % 1) * P.n)] || P.f.find(Boolean); if (!c) return true;
   const g = A.g, s = h / 3.5, w = 3.456 * s, t = 4.4 * s, hh = w * H / W;   // (the picture's frame: 3.456 × 4.4 amot, feet 0.15 above its lower edge)
   g.save(); g.fillStyle = 'rgba(20,12,4,.28)'; g.beginPath(); g.ellipse(x, y, 0.62 * s, 0.16 * s, 0, 0, Math.PI * 2); g.fill();

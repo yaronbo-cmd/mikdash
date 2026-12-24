@@ -8,6 +8,7 @@
  *  · בכור ומעשר: what is it (a red stripe = maaser; an Israelite handing the rope = bechor; C a blemish = out, to the priest); walk to a
  *    wall with a yesod (the SE corner has none) and give ONE gift low; who eats.
  *  · צירופים: drag each thing to its shelf (or back to him), tap the shelves in the source's order, one key touch each. */
+import { man } from '../dmuyot/tmuna.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { NASHIM, PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
 import { stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
@@ -100,7 +101,7 @@ export const METZORA_ACT = stationAct({
   model: (lv, n) => makeMetzora({ lv, n }),
   place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
   cam: () => K5.cam.gate,
-  build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; },
+  build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; S.m.userData.own7 = true; },
   claim(f, A, D, S) {
     if (D.phase === 'sprinkle') return 'drop';   // (the palm too: a stroke starts there)
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
@@ -120,8 +121,12 @@ export const METZORA_ACT = stationAct({
     if (D.phase === 'wave') A.text(`🐑 🫙  ⇡⇣  ${D.waves}/2`, A.W / 2, A.H / 2, { px: 28 });
     if (['blood', 'sprinkle', 'oil', 'head'].includes(D.phase)) {
       const P = LP(A), s = P.s;
+      // ── tzevet-10 ── the man himself, facing us, and a small ring at each place to touch (a round head and a white board stood for him)
+      const him = OR && man(A, 'ole-regel', 'idle', P.cx, P.cy + 172 * s, 346 * s, { yaw: 0 });
+      if (him) { for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], b = sd === 'R' && D.blood.includes(part), o = sd === 'R' && D.oil.includes(part); if (b) A.disc(q.x, q.y, 6, 'rgba(150,16,24,.92)'); if (o) { A.disc(q.x + 1, q.y - 1, 7, 'rgba(226,196,90,.75)'); A.disc(q.x - 1, q.y - 3, 2.2, 'rgba(255,250,220,.9)'); } if (!o && (D.phase === 'blood' ? !b : D.phase === 'oil')) A.disc(q.x, q.y, 15 + 1.5 * Math.sin(A.t * 4), null, 'rgba(255,214,90,.9)', 2.5); } if (D.phase === 'head') A.disc(P.head.x, P.head.y, 34 * s + 2 * Math.sin(A.t * 4), null, 'rgba(255,214,90,.9)', 3); }
+      else {
       A.disc(P.head.x, P.head.y, 40 * s, 'rgba(232,200,160,.95)', '#8A6A3A', 3); A.rr(P.cx - 60 * s, P.cy - 100 * s, 120 * s, 220 * s, 30 * s, 'rgba(240,236,224,.9)', '#B0A080', 2);
-      for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], done = sd === 'R' && (D.blood.includes(part) || D.oil.includes(part)); A.disc(q.x, q.y, 16, done ? (D.oil.includes(part) ? 'rgba(220,190,80,.95)' : 'rgba(160,20,30,.9)') : 'rgba(232,200,160,.9)', '#8A6A3A', 2); }
+      for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], done = sd === 'R' && (D.blood.includes(part) || D.oil.includes(part)); A.disc(q.x, q.y, 16, done ? (D.oil.includes(part) ? 'rgba(220,190,80,.95)' : 'rgba(160,20,30,.9)') : 'rgba(232,200,160,.9)', '#8A6A3A', 2); } }
       if (D.lv === 1 && (D.phase === 'blood' || D.phase === 'oil')) A.text('ימינו ⟵', P.cx - 120 * s, P.cy - 160 * s, { px: 13 });
       if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', 'מן הכף ⇡', true), go: () => {} }]; A.text(`${'💧'.repeat(D.sprinkles)}${'·'.repeat(7 - D.sprinkles)}`, A.W / 2, A.H - 30, { px: 20 }); A.text('⇡ קודש הקדשים', A.W - 110, 200, { px: 14 }); const fd = A.has('drop'), B0 = S.bt[0]; if (fd && B0 && Math.hypot(fd.x0 - B0.x, fd.y0 - B0.y) < 80) { A.seg({ x: B0.x, y: B0.y }, fd, 'rgba(230,200,90,.5)', 4); A.disc(fd.x, fd.y, 9, 'rgba(240,205,80,.95)', '#FFF3B0', 2); }   /* (rule 67 r2 ChatGPT: the finger visibly dipped in the palm's oil for each sprinkle) */ }
     }

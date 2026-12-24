@@ -38,8 +38,9 @@ const FC = `
     float n = orN(q + 3.7), r = 0.5 + 0.5 * sin((length(p.yz + 0.13) * 34.0) + n * 5.5), f = orN(vec3(p.x * 2.2, p.yz * 38.0));
     orH = wood * ((n - 0.5) * 0.30 * a + (r - 0.5) * 0.13 * a * (1.0 - vOrBig) + (f - 0.5) * 0.22 * b); }
   if (stone > 0.01) { float a = 1.0 - smoothstep(0.2, 0.7, px), b = 1.0 - smoothstep(0.03, 0.13, px);
-    float n = orN(p * 1.15 + 11.0), m = orN(p * 5.5), f = orN(p * 17.0);
-    orH += stone * ((n - 0.5) * 0.15 * a + (m - 0.5) * 0.10 * a + (f - 0.5) * 0.12 * b - smoothstep(0.80, 0.92, m * 0.5 + f * 0.5) * 0.16 * b);
+    vec3 p1 = vec3(0.80 * p.x + 0.60 * p.y, -0.48 * p.x + 0.64 * p.y + 0.60 * p.z, 0.36 * p.x - 0.48 * p.y + 0.80 * p.z), p2 = vec3(0.28 * p.x - 0.96 * p.z, 0.75 * p.x + 0.62 * p.y + 0.22 * p.z, -0.60 * p.x + 0.78 * p.y - 0.18 * p.z);   /* (turned, or the noise's own squares show from near) */
+    float n = orN(p1 * 1.15 + 11.0), m = 0.62 * orN(p1 * 5.5) + 0.38 * orN(p2 * 11.3), f = 0.6 * orN(p2 * 17.0) + 0.4 * orN(p1 * 37.0);
+    orH += stone * ((n - 0.5) * 0.15 * a + (m - 0.5) * 0.10 * a + (f - 0.5) * 0.12 * b - smoothstep(0.72, 0.84, m * 0.5 + f * 0.5) * 0.16 * b);
     float lime = stone * smoothstep(0.78, 0.92, mn); if (lime > 0.01) { float w = orN(p * vec3(0.32, 0.7, 0.32) + 5.0), s = orN(vec3(p.x * 0.9 + p.z * 2.6, p.y * 2.6, p.z * 0.9 - p.x * 2.2)); orH += lime * (-0.10 + (w - 0.5) * 0.22 * (1.0 - smoothstep(0.8, 3.0, px)) + (s - 0.5) * 0.12 * a); } }
   diffuseColor.rgb *= 1.0 + orH; }
 `;
@@ -58,7 +59,7 @@ function ok(m) {
 export function skin(m) {
   if (seen.has(m)) return !!m.userData.or7; seen.add(m); if (!ok(m)) return false; m.userData.or7 = 1;
   m.onBeforeCompile = (s) => { s.vertexShader = VP + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + VM); s.fragmentShader = FP + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>' + FC).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + FN); };
-  m.customProgramCacheKey = () => 'or8'; m.needsUpdate = true; return true;
+  m.customProgramCacheKey = () => 'or9'; m.needsUpdate = true; return true;
 }
 function pass(S) {
   S.traverse((o) => {

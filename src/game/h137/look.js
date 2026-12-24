@@ -1,4 +1,5 @@
 import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
+import { OR } from '../olam/tnu-or.js'; import { boleTex } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 /* ── build 137 ── h137/look.js — what the things of stage 14 look like (spec docs/specs/shlav-14-he.md v3, "המראה"): white stone in
  * section, dim light in the cells, the light strips of the openings passed; warm wood, black charcoal and curled chips in the yard;
  * the red bole, the leaf, the gold that goes from matte to deep and mirrors. The hands: right gold, left sky blue (as in stage 13).
@@ -26,7 +27,7 @@ export function mats14(X) {
   P0.M.y14plank = std('#E0B886', { roughness: 0.75, flatShading: false });
   P0.M.y14charcoal = new T.MeshBasicMaterial({ color: '#1E1A16', transparent: true, opacity: 1, depthWrite: false });
   P0.M.y14chip = std('#F0CF9C', { roughness: 0.6, side: T.DoubleSide });
-  P0.M.y14bole = std('#C46A4C', { roughness: 0.95 });             // (the bole: red clay on the gesso — המחשה)
+  P0.M.y14bole = std('#C46A4C', { roughness: 0.95, ...(OR ? { map: boleTex(X.THREE) } : {}) });             // (the bole: red clay on the gesso — המחשה)
   P0.M.y14gesso = std('#F3EEE2', { roughness: 0.95 });
   P0.M.y14wet = new T.MeshStandardMaterial({ color: '#7E2E1C', roughness: 0.1, metalness: 0.0, emissive: '#3A0E06', emissiveIntensity: 0.4, transparent: true, opacity: 0.9 });
   P0.M.y14leaf = new T.MeshStandardMaterial({ color: '#E6BE58', roughness: 0.5, metalness: 0.25, emissive: '#5A3E08', emissiveIntensity: 0.3, side: T.DoubleSide });

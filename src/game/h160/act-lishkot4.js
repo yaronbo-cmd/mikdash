@@ -12,9 +12,11 @@ import { makeLechem, makeBenachiya, makeNeilah, LP, BA, GATE_NAMES } from './m-l
 import { makeShichin, makeAma, SC, AM } from './m-mayim.js';
 import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit160.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
-import { tableMesh } from '../olam/tnu-props.js';
+import { tableMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
 
 const LC = S4.lechem, BN = S4.benachiya, NL = S4.neilah, MY = S4.mayim;
+const SLAB7 = [NL.moked.x, NL.moked.z - 5.5];   // (the marble slab of Beit HaMoked's floor, temple.js 'lishka:slab')
+const nearSlab = () => ({ eye: [SLAB7[0] + 1.2, FL + 5.6, SLAB7[1] + 4.6], aim: [SLAB7[0] - 0.3, FL + 0.7, SLAB7[1]] });
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const shelfOf = (X) => { try { return X.M.st.shelf || {}; } catch (e) { return {}; } };
 
@@ -122,9 +124,17 @@ export const NEILAH_ACT = stationAct({
   stand: { x: NL.moked.x + 4, z: NL.moked.z + 4 },
   model: (lv, n) => makeNeilah({ lv, n }),
   place: (D) => { const g = D.cur && NL.gates.find((q) => q.k === D.cur); return g ? { x: g.x, y: FL + 3, z: g.z } : { x: NL.moked.x, y: FL + 3, z: NL.moked.z }; },
-  cam: () => NL.cam.night,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NL.moked.x + 2, FL, NL.moked.z + 2); },
-  frame(dt, A, D, S) { if (D.phase === 'tablet') { if (A.has('tl') && A.has('tr')) { S.lift = (S.lift || 0) + dt; if (S.lift > 0.7) D.lift(); } else S.lift = 0; } },
+  cam: (A, D) => OR && D.phase === 'tablet' ? nearSlab() : NL.cam.night,
+  build(A, D, S, X) { S.k = kohenMesh(A); S.k.position.set(NL.moked.x + 2, FL, NL.moked.z + 2);
+    if (OR && D.phase === 'tablet') {   // ── tzevet-10 ── (Middot 1:9: the slab, its ring and the keys on their chain under it; it was a card on the screen and the eye was over the whole courtyard)
+      const T = A.T; S.tv = tavla(T, new T.MeshStandardMaterial({ color: '#F1ECE0', roughness: 0.35 }), new T.MeshStandardMaterial({ color: '#B8863C', roughness: 0.35, metalness: 0.8 })); S.tv.g.position.set(SLAB7[0], FL + 0.04, SLAB7[1]); S.tv.g.scale.setScalar(1.25); S.tv.set(0); S.k.parent.add(S.tv.g);
+      try { X.stages.subSet('lishka:slab', false); } catch (e) { /* */ }
+      S.lamp7 = new T.PointLight(0xFFC080, 14, 14, 1.4); S.lamp7.position.set(SLAB7[0] + 1.6, FL + 3.4, SLAB7[1] + 1.4); S.k.parent.add(S.lamp7);
+      S.k.position.set(SLAB7[0] + 1.75, FL, SLAB7[1] - 0.1); S.k.rotation.y = Math.atan2(-1, 0);
+    } },
+  dispose(A, D, S, X) { if (S.tv) try { X.stages.subSet('lishka:slab', true); } catch (e) { /* */ } },
+  frame(dt, A, D, S, X) { if (S.tv) { const u = D.phase === 'tablet' ? Math.min(1, (S.lift || 0) / 0.7) : 1; S.lk = (S.lk || 0) + (u - (S.lk || 0)) * Math.min(1, dt * 6); S.tv.set(S.lk); if (D.phase !== 'tablet' && !S.went) { S.went = A.t; } if (S.went && !S.far && A.t - S.went > 1.3) { S.far = 1; S.tv.keys.userData.taken = 1; S.lamp7.visible = false; try { X.shot(NL.cam.night.eye, NL.cam.night.aim, 1.6); } catch (e) { /* */ } } }
+    if (D.phase === 'tablet') { if (A.has('tl') && A.has('tr')) { S.lift = (S.lift || 0) + dt; if (S.lift > 0.7) D.lift(); } else S.lift = 0; } },
   claim(f, A, D, S) {
     if (D.phase === 'tablet') return f.x < A.W / 2 ? 'tl' : 'tr';   // (the marble tablet: both thumbs lift it by its ring)
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
@@ -137,8 +147,8 @@ export const NEILAH_ACT = stationAct({
   hint(D) { if (D.phase === 'tablet') return 'שני האגודלים: הרימו את טבלת השיש בטבעת. המפתחות תחתיה'; if (D.phase === 'chain') return 'הקישו: המפתחות חוזרים לשלשלת'; if (!D.cur) return D.lv === 3 ? 'הקישו על שער במפה. הסבב נגמר בבית המוקד' : 'הקישו על שער במפה'; return `${GATE_NAMES[D.cur]}: ${{ close: 'החליקו: סוגרים', bar: 'גררו את הנגר', key: 'איזה מפתח מתאים לחור? הסתכלו על השיניים' }[D.step]}`; },
   draw(A, D, S) {
     S.bt = [];
-    for (const g of NL.gates) { if (!D.gates.includes(g.k)) continue; const p = A.scr(g.x, FL + 3, g.z), dn = D.locked.includes(g.k); A.disc(p.x, p.y, 26, dn ? 'rgba(120,200,120,.6)' : 'rgba(255,210,90,.25)', D.cur === g.k ? '#FFF' : '#FFD24A', 3); A.text(dn ? '🔒' : D.lv === 1 ? D.keyOf(g.k) : '🚪', p.x, p.y, { px: 18 }); A.text(GATE_NAMES[g.k].replace('שער ', ''), p.x, p.y + 38, { px: 12 }); }
-    if (D.phase === 'tablet') { const u = Math.min(1, (S.lift || 0) / 0.7); A.rr(A.W / 2 - 120, A.H - 130 - 30 * u, 240, 70, 10, '#E8E2D4', '#8A7A60', 3); A.disc(A.W / 2, A.H - 95 - 30 * u, 12, null, '#6A5A40', 4); A.button(A.left().x, A.left().y, 40, '👍', { line: A.has('tl') ? '#FFD24A' : null }); A.button(A.right().x, A.right().y, 40, '👍', { line: A.has('tr') ? '#FFD24A' : null }); }
+    if (!S.tv || S.far) for (const g of NL.gates) { if (!D.gates.includes(g.k)) continue; const p = A.scr(g.x, FL + 3, g.z), dn = D.locked.includes(g.k); A.disc(p.x, p.y, 26, dn ? 'rgba(120,200,120,.6)' : 'rgba(255,210,90,.25)', D.cur === g.k ? '#FFF' : '#FFD24A', 3); A.text(dn ? '🔒' : D.lv === 1 ? D.keyOf(g.k) : '🚪', p.x, p.y, { px: 18 }); A.text(GATE_NAMES[g.k].replace('שער ', ''), p.x, p.y + 38, { px: 12 }); }
+    if (D.phase === 'tablet') { const u = Math.min(1, (S.lift || 0) / 0.7); if (!S.tv) { A.rr(A.W / 2 - 120, A.H - 130 - 30 * u, 240, 70, 10, '#E8E2D4', '#8A7A60', 3); A.disc(A.W / 2, A.H - 95 - 30 * u, 12, null, '#6A5A40', 4); } A.button(A.left().x, A.left().y, 40, '👍', { line: A.has('tl') ? '#FFD24A' : null }); A.button(A.right().x, A.right().y, 40, '👍', { line: A.has('tr') ? '#FFD24A' : null }); }
     if (D.phase === 'chain') S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '⛓', 'תלו'), go: () => D.hang() }];
     if (D.cur && D.step === 'key') { keyhole(A, A.W / 2, A.H - 200, D.teeth(D.keyOf(D.cur))); S.bt = D.choices(D.cur).map((k, i) => { const x = A.W / 2 + (i - 1) * 140, y = A.H - 70; keyShape(A, x, y, D.teeth(k), D.lv === 1 ? k : ''); return { x, y, r: 50, go: () => D.key(k) }; }); }
     if (D.cur && D.step !== 'key') A.text(D.step === 'close' ? '⟵ 🚪 ⟶' : '⟵ ▬ ⟶', A.W / 2, A.H - 90, { px: 34 });

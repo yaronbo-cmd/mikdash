@@ -9,7 +9,7 @@
  *     the wooden mask on its track along the border of "אחר הדלתות", moved before wetting or laying there; it stays where it is left.
  * Juice: the leaf flutters and settles at once, matte to deep gold cell by cell under the agate, its soft hiss, the shine. */
 import { dabMap } from '../olam/tnu-pic.js';
-import { OR } from '../olam/tnu-or.js';
+import { OR } from '../olam/tnu-or.js'; import { gildTool, gildCushion } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
 import * as K from './zahav-model.js';
 import { WORDS } from './model.js';
@@ -84,11 +84,12 @@ function make(m, X) {
   const maskWorld = () => { if (horiz) return wallPt(S.k, ZH.W / 2, S.mask * ZH.H, 0.08); const t = S.mask * N; const i = Math.min(N - 1, Math.floor(t)); return wallPt(i, (t - i) * ZH.W, ZH.H / 2, 0.08); };
   // the cushion and the three tools' places (left of the segment), the held leaf on the gilder's tip
   const cushX = 24, cushY = -58;   // (under the segment's left end: never over a neighbour's gold)
-  const cushM = new T.Mesh(new T.BoxGeometry(0.5, 0.36, 0.1), Mt.y14belt); root.add(cushM);
+  const cushM = OR ? gildCushion(T) : new T.Mesh(new T.BoxGeometry(0.5, 0.36, 0.1), Mt.y14belt); root.add(cushM);
+  const ledge = OR ? new T.Group() : null; if (ledge) { const a = new T.Mesh(new T.BoxGeometry(1.62, 0.045, 0.24), Mt.y14wood); ledge.add(a); for (const x of [-0.62, 0.62]) { const b = new T.Mesh(new T.BoxGeometry(0.05, 0.16, 0.18), Mt.y14woodD); b.position.set(x, -0.1, -0.02); ledge.add(b); } ledge.traverse((o) => { o.castShadow = o.receiveShadow = true; }); root.add(ledge); }   // ── tzevet-10 ── (they hung in the air before the wall)
   const leafOnCush = new T.Mesh(new T.PlaneGeometry(0.32, 0.26), Mt.y14leaf); root.add(leafOnCush);
-  const toolM = [Mt.y14woodL, Mt.y14wood, Mt.y14agate].map((mt) => { const t = new T.Mesh(new T.BoxGeometry(0.1, 0.32, 0.06), mt.clone()); root.add(t); return t; });
+  const toolM = [Mt.y14woodL, Mt.y14wood, Mt.y14agate].map((mt) => { const t = new T.Mesh(new T.BoxGeometry(0.1, 0.32, 0.06), mt.clone()); root.add(t); return t; }); if (OR) toolM.splice(0, 3, ...[0, 1, 2].map((j) => { root.remove(toolM[j]); const t = gildTool(T, j); root.add(t); return t; }));
   const held = new T.Mesh(new T.PlaneGeometry(1, 1, 6, 1), Mt.y14leaf); held.visible = false; root.add(held);
-  const tip = new T.Mesh(new T.BoxGeometry(0.06, 0.5, 0.02), Mt.y14woodD); tip.visible = false; root.add(tip);
+  const tip = OR ? new T.Group() : new T.Mesh(new T.BoxGeometry(0.06, 0.5, 0.02), Mt.y14woodD); if (OR) { const q = gildTool(T, 1); q.rotation.z = Math.PI; q.scale.setScalar(2.2); q.position.y = 0.05; tip.add(q); } tip.visible = false; root.add(tip);
   const rings = { work: ring(HANDS.R), helper: ring(HANDS.L) };
   try { X.kohen(false); } catch (e) { /* */ }
   // ── the view: square to the wall, a metre 100 dp; the segment and the cushion on its left
@@ -212,7 +213,7 @@ function make(m, X) {
   function draw(dt) {
     paint();
     // the cushion, the tools' places (the active one glows), the leaf waiting on the cushion
-    const cp = wallPt(S.k, cushX, cushY, 0.1); cushM.position.set(cp[0], cp[1], cp[2]); cushM.rotation.y = faceRot;
+    const cp = wallPt(S.k, cushX, cushY, 0.1); cushM.position.set(cp[0], cp[1], cp[2]); cushM.rotation.y = faceRot; if (ledge) { const q = wallPt(S.k, cushX + 48, cushY - 20.5, 0.1); ledge.position.set(q[0], q[1], q[2]); ledge.rotation.y = faceRot; }
     leafOnCush.position.set(cp[0] + nrm[0] * 0.06, cp[1], cp[2] + nrm[1] * 0.06); leafOnCush.rotation.y = faceRot; leafOnCush.visible = S.phase === 'leaf' && !S.held;
     const ti = S.phase === 'wet' || S.phase === 'press' ? 0 : S.phase === 'leaf' ? 1 : 2;   // (the press: the soft brush, dry)
     { const P = grooves.get(S.k); if (P && S.pressed) for (const pc of P) { let n = 0; for (let j = pc.j0; j < pc.j1; j++) n += S.pressed[j] || 0; const ok = n >= (pc.j1 - pc.j0) * 0.7; pc.m.material = ok ? groovePressed : grooveM; pc.m.scale.y = !ok && S.phase === 'press' ? 1.3 + 0.5 * Math.sin(A.t * 5) : 1; } }   // (the grooves still to press throb: no hunting for the missed bit)

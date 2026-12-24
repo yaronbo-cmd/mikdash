@@ -21,6 +21,7 @@ import { box, pitXYZ, goPit, backFromPit } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { OR } from '../olam/tnu-or.js'; import { earthPatch, wickerBasket } from '../olam/tnu-props.js'; import { lump } from '../olam/tnu-even.js';   // ── tzevet-10 ──
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, S8 = BOOK.s08;
@@ -53,6 +54,10 @@ export const NAIL_ACT = {
     // the stone
     const stone = new T.Group(); stone.position.set(base[0], base[1] + 0.25, base[2]); stone.rotation.y = yaw; root.add(stone);
     const body = box(X, Mt.y10field, -NA1.W / 2, 0, -NA1.D / 2, NA1.W / 2, NA1.H, NA1.D / 2, stone);
+    if (OR) {   // ── tzevet-10 ── a field stone as it was found: flat above, where the nail passes, uneven below; and real soil under the work
+      const g7 = new T.BoxGeometry(NA1.W, NA1.H, NA1.D, 16, 6, 12), Q = g7.attributes.position; for (let i = 0; i < Q.count; i++) { const x = Q.getX(i), y = Q.getY(i) / NA1.H + 0.5, z = Q.getZ(i), k = Math.max(0, 0.8 - y) * (1 - 0.0 * y), n7 = 0.10 * Math.sin(x * 7 + z * 3) + 0.08 * Math.sin(z * 9 - x * 4 + y * 5); Q.setXYZ(i, x * (1 + k * (n7 - 0.1)), Q.getY(i), z * (1 + k * (n7 - 0.12))); } g7.computeVertexNormals(); body.geometry = g7;
+      root.add(earthPatch(T, base[0], base[2], 11, () => base[1]));
+    }
     const marks = new T.Group(); stone.add(marks);
     const glint = box(X, Mt.y10glow, -0.07, -0.012, -0.012, 0.07, 0.012, 0.012, stone); glint.visible = false;
     const litBar = box(X, Mt.y10glow.clone(), -NA1.W / 2, NA1.H - 0.012, NA1.D / 2 - 0.012, NA1.W / 2, NA1.H + 0.012, NA1.D / 2 + 0.012, stone); litBar.visible = false;
@@ -64,13 +69,15 @@ export const NAIL_ACT = {
     // (seen from above: its floor and a thick rim, so the basket reads as a basket and not a thin arc)
     { const fl = new T.Mesh(new T.CircleGeometry(0.55, 14), Mt.y10woodD); fl.rotation.x = -Math.PI / 2; fl.position.set(bk[0], bk[1] + 0.02, bk[2]); root.add(fl);
       const rim = new T.Mesh(new T.TorusGeometry(0.75, 0.06, 6, 18), Mt.y10woodD); rim.rotation.x = Math.PI / 2; rim.position.set(bk[0], bk[1] + 0.6, bk[2]); root.add(rim); }
+    if (OR) { root.remove(...root.children.slice(root.children.indexOf(basket))); const w = wickerBasket(T, 0.75, 0.6); w.position.set(bk[0], bk[1] + 0.02, bk[2]); root.add(w); }
+    const field = (g, x0, y0, z0, x1, y1, z1, sd) => { const o = new T.Mesh(lump(0.5, 2, 1, sd), Mt.y10field); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); o.scale.set((x1 - x0) * 1.12, (y1 - y0) * 1.15, (z1 - z0) * 1.12); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
     const inB = new T.Group(); root.add(inB); const inH = new T.Group(); root.add(inH);
     const heapN = () => inH.children.length, bN = () => inB.children.length;
-    function pileUp(g, at, n, mat) { const i = n, a = i * 2.3, r = 0.15 + (i % 4) * 0.12; box(X, mat, at[0] + Math.cos(a) * r - 0.22, at[1] + 0.05 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r - 0.16, at[0] + Math.cos(a) * r + 0.22, at[1] + 0.25 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r + 0.16, g); }
+    function pileUp(g, at, n, mat) { const i = n, a = i * 2.3, r = 0.15 + (i % 4) * 0.12; (OR ? (...q) => field(q[8], ...q.slice(2, 8), i % 7).rotateY(i * 1.3) : box)(X, mat, at[0] + Math.cos(a) * r - 0.22, at[1] + 0.05 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r - 0.16, at[0] + Math.cos(a) * r + 0.22, at[1] + 0.25 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r + 0.16, g); }
     for (let i = 0; i < S.basket; i++) pileUp(inB, bk, i, Mt.y10field); for (let i = 0; i < S.heap; i++) pileUp(inH, hp, i, Mt.y10field);
     // the row of stones still waiting
     const row = new T.Group(); root.add(row);
-    function drawRow() { while (row.children.length) row.remove(row.children[0]); const left = S.stones.length - S.i - 1; for (let i = 0; i < left; i++) { const q = P(sL[0] - rt[0] * (3.6 + i * 0.95) - dx * 1.2, 0, sL[1] - rt[1] * (3.6 + i * 0.95) - dz * 1.2); box(X, Mt.y10field, q[0] - 0.4, q[1], q[2] - 0.32, q[0] + 0.4, q[1] + 0.55, q[2] + 0.32, row).rotation.y = i * 0.7; } }
+    function drawRow() { while (row.children.length) row.remove(row.children[0]); const left = S.stones.length - S.i - 1; for (let i = 0; i < left; i++) { const q = P(sL[0] - rt[0] * (3.6 + i * 0.95) - dx * 1.2, 0, sL[1] - rt[1] * (3.6 + i * 0.95) - dz * 1.2); (OR ? (...k) => field(k[8], ...k.slice(2, 8), i % 7) : box)(X, Mt.y10field, q[0] - 0.4, q[1], q[2] - 0.32, q[0] + 0.4, q[1] + 0.55, q[2] + 0.32, row).rotation.y = i * 0.7; } }
     // ── the edge's marks: the flaw's notch, the mud, the moss (each edge in front, local +z, its top)
     const Ex = (u) => -NA1.W / 2 + u * NA1.W;
     function drawMarks() {

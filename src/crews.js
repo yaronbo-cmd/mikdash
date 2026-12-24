@@ -1753,7 +1753,7 @@ function makeDust(n) {
   const mat = new THREE.ShaderMaterial({
     uniforms: U,
     vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
-      void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * scale / max(1.0, -mv.z); gl_Position = projectionMatrix * mv; }`,
+      void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); float ps = size * scale / max(1.0, -mv.z); float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; } gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
       void main(){ vec4 t = texture2D(map, gl_PointCoord); if (t.a * vA < 0.01) discard; gl_FragColor = vec4(color, t.a * vA); }`,
     transparent: true, depthWrite: false,

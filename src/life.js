@@ -16,7 +16,7 @@ function particleMat(tex, color, additive) {
     // a torch's or a lamp's sprites seen from a close camera no longer stack into a white blob (the owner's shot 2, the pen at dawn)
     vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale; uniform float uNear;
       void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vA = alpha * mix(1.0, 0.12 + 0.88 * clamp((length(mv.xyz) - 6.0) / 34.0, 0.0, 1.0), uNear);
-        gl_PointSize = size * scale / max(1.0, -mv.z); gl_Position = projectionMatrix * mv; }`,
+        float ps = size * scale / max(1.0, -mv.z); float pm = 0.3 * scale; if (uNear < 0.5 && ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; } gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
       void main(){ vec4 t = texture2D(map, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)); gl_FragColor = vec4(color * t.rgb, t.a * vA); }`,
     transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,

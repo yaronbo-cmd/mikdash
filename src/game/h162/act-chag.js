@@ -16,6 +16,7 @@ import { torchMesh, onStand } from '../h157/kit157.js';
 import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
+import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { roast, mill, sieve } from '../olam/tnu-omer.js';   // ── tzevet-10 ──
 import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
 import { trumpet7 } from './act-shabbat.js';
@@ -138,7 +139,7 @@ export const OMER_ACT = stationAct({
   stand: { x: 40, z: 40 }, quiet: false,
   model: (lv, n) => makeOmer({ lv, n }),
   place: () => ({ x: 0, y: 30, z: 0 }),
-  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } return { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
+  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } if (OR10) globalThis.__EYE10 = { k: 'omer', y: Math.max(y, A.ground(OF7[0] + 7, OF7[1] + 18)) + 3 }; return { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
   build(A, D, S) { S.sw = 0; if (TNUOT) S.f3 = field3(A); },
   claim(f, A, D, S) {
     if (D.phase === 'call') { if (hitBtn(f, S.ask)) { const r = D.ask(); A.snd(r === 'hen' ? 'fanfare' : 'thud'); } return null; }

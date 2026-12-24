@@ -319,7 +319,8 @@ function stepFly(now) {
 }
 function clampCam() {
   const p = camera.position, onMount = p.x > -310 && p.x < 290 && p.z > -490 && p.z < 410;
-  const minY = onMount ? (stages && typeof stages.camFloor === 'function' ? stages.camFloor(p.x, p.z) : 7) : terrainH(p.x, p.z) + 14;   // ── site9 ── (the Mount's walls: 8 over the ground there)
+  const low10 = globalThis.__EYEY; globalThis.__EYEY = null;   // ── tzevet-10 ── (an act's own floor, said anew every frame)
+  const minY = Number.isFinite(low10) ? low10 : onMount ? (stages && typeof stages.camFloor === 'function' ? stages.camFloor(p.x, p.z) : 7) : terrainH(p.x, p.z) + 14;   // ── site9 ── (the Mount's walls: 8 over the ground there)
   if (p.y < minY) p.y = minY;
   const t = controls.target;
   t.x = THREE.MathUtils.clamp(t.x, -1800, 1800); t.z = THREE.MathUtils.clamp(t.z, -1800, 1800); t.y = THREE.MathUtils.clamp(t.y, -60, 160);

@@ -14,6 +14,7 @@
  *    kupa, HOLD right to scoop, tap rolled shekels to gather them, DRAG the mitpachat onto the big, "השאירו גלויה" for the third.
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
+import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
 import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
 import * as THREE7 from 'three';
@@ -332,6 +333,13 @@ export const PESACH2_ACT = stationAct({
       S.ask = D.lv === 3 ? bigBtn(A, A.W / 2, A.H - 70, '⚖', 'לממונה', false, 32) : null;
       return;
     }
+    if (D.phase === 'houses' && OR && TMUNA) {   // ── tzevet-10 ── (two rooms, their lamps, their tables; olam/tnu-kupa.js)
+      const w = A.W * 0.42, y0 = A.H / 2 - 65, a = K.room(A, A.W * 0.05, y0, w, 248, { window: 1 }), b = K.room(A, A.W * 0.53, y0, w, 248, { window: 1, who: D.lv === 3 ? ['ole-regel', 'isha-ola-regel', 'ole-regel-zaken', 'yeled-kehe', 'olat-regel', 'ole-regel-kehe'] : null });
+      A.text('ליל פסח ראשון', A.W * 0.05 + w / 2, y0 + 17, { px: 15 }); A.text('ליל פסח שני', A.W * 0.53 + w / 2, y0 + 17, { px: 15 });
+      ['tzli', 'matza', 'maror'].forEach((k, i) => K.dish(A, k, a.x + a.w * (0.2 + 0.3 * i), a.y - 11, 15)); if (D.lv === 3) A.text('🪔', A.W * 0.1, y0 + 66, { px: 30, stroke: false }); A.text('🎶', A.W * 0.05 + w * 0.8, y0 + 62 + 4 * Math.sin(A.t * 2), { px: 26, stroke: false });
+      D.spots.forEach((q, i) => { const p = spotAt(A, i); A.disc(p.x, p.y, 27, 'rgba(255,240,205,.3)', q.found ? '#FFD24A' : 'rgba(233,196,106,.7)', q.found ? 5 : 2); if (q.id === 'hallel') { A.text('🎶', p.x, p.y, { px: 26, stroke: false }); A.seg({ x: p.x - 17, y: p.y + 17 }, { x: p.x + 17, y: p.y - 17 }, '#C0392B', 5); } else if (q.id === 'guests') A.text(SPOT.guests, p.x, p.y, { px: 30, stroke: false }); else K.dish(A, q.id, p.x, p.y, 17); }); void b;
+      return;
+    }
     if (D.phase === 'houses') {
       const w = A.W * 0.42;
       A.rr(A.W * 0.05, A.H / 2 - 65, w, 248, 16, 'rgba(90,60,30,.8)', '#E9C46A', 3); A.text('ליל פסח ראשון', A.W * 0.05 + w / 2, A.H / 2 - 48, { px: 15 });
@@ -436,6 +444,29 @@ export const KUPOT_ACT = stationAct({
   },
   law: (D) => (D.mode === 'karoz' ? 'באחד באדר משמיעין על השקלים ועל הכלאים (שקלים א, א)' : D.mode === 'shulchani' ? 'בחמישה עשר בו שולחנות היו יושבין במדינה, בעשרים וחמישה ישבו במקדש (שקלים א, ג)' : D.phase === 'strip' ? 'אין התורם נכנס לא בפרגוד חפות ולא במנעל ולא בסנדל ולא בתפילין ולא בקמיע (שקלים ג, ב)' : 'השלישית אינו מחפה, כדי שתהיה ניכרת שבה סיים (רמב"ם שקלים ב, ה)'),
   draw(A, D, S) {
+    if (OR && TMUNA && D.phase === 'karoz') { K.roads(A, D, ROADV); const f = A.has('road'); if (f) A.seg({ x: f.x0, y: f.y0 }, f, 'rgba(255,230,150,.8)', 4, [10, 8]); return; }   // ── tzevet-10 ──
+    if (OR && TMUNA && D.phase === 'table') {   // ── tzevet-10 ── (the balance, its chains and the coins of silver)
+      const p = panAt(A), q = K.balance(A, p, clamp((D.weight() - 12) / 12, -1, 1) * 0.35), g = A.g; K.weight(g, q.R.x, q.R.y + 38, 17);
+      for (let i = 0; i < D.pan.dinar; i++) K.coin(g, q.L.x - 24 + i * 14, q.L.y + 46 - (i % 2) * 4, 11, i); for (let i = 0; i < D.pan.maah; i++) K.coin(g, q.L.x - 28 + (i % 8) * 8, q.L.y + 40 - Math.floor(i / 8) * 5, 5, i + 9); q.lips();
+      A.rr(32, A.H / 2 - 66, 232, 178, 12, 'rgba(240,231,211,.96)', '#A89468', 2); A.rr(40, A.H / 2 - 58, 216, 162, 8, null, 'rgba(74,104,168,.7)', 2); for (let i = 0; i < D.purse.dinar; i++) { const c = coinAt(A, 'dinar', i); K.coin(g, c.x, c.y, 14, i); } for (let i = 0; i < D.purse.maah; i++) { const c = coinAt(A, 'maah', i); K.coin(g, c.x, c.y, 8, i + 5); }
+      for (let i = D.ci + 1; i < D.customers; i++) A.text('🧑', A.W - 60 - (i - D.ci) * 44, 200, { px: 46 });
+      S.seal = bigBtn(A, A.right().x, A.right().y, '⚖', 'שקלו'); return;
+    }
+    if (OR && TMUNA && (D.phase === 'strip' || D.phase === 'ask')) {   // ── tzevet-10 ── (the man himself, a niche, a peg and a mat)
+      for (const k of Object.keys(SLOT)) { const r = slotRect(A, k); K.place(A, k, r); D.shelf.filter((id) => SUSPECT[id] === k).forEach((id, j) => K.thingOf(A, id, r.x + 28 + j * 42, r.y + r.h / 2 + (k === 'floor' ? 12 : k === 'peg' ? 18 : 10), 19)); }
+      man(A, 'kohen-shura', 'idle', A.W * 0.28, Math.min(A.H - 24, 170 + 250), 270, { ph: 1 });
+      D.body.forEach((id, i) => { const f = A.has('item'), p = f && f.data.id === id ? f : itemAt(A, i); A.disc(p.x, p.y, 30, 'rgba(255,244,216,.78)', '#E9C46A', 2.5); K.thingOf(A, id, p.x, p.y, 20); });
+      if (D.phase === 'ask') { for (let i = 0; i < 9; i++) { const u = Math.floor(i / 3); man(A, ['kohen-shura', 'naar-zakan-kehuna', 'naar-kehuna'][(i * 2 + u) % 3], i < D.answers * 3 ? 'signal' : 'idle', A.W * 0.5 + (i % 3) * 52 + u * 16, 236 + u * 44, 96, { ph: i * 1.7, yaw: -0.5 }); } S.ask = bigBtn(A, A.right().x, A.right().y, '❓', 'אתרום?', !D.asked); }
+      return;
+    }
+    if (OR && TMUNA) {   // ── tzevet-10 ── (the chamber: three great boxes, three small ones with their letters, the linen, the scoop)
+      const bg = D.bigs(), g = A.g; for (let b = 0; b < 3; b++) { const p = bigAt(A, b); K.box(A, p.x, p.y, 150, 134, bg[b], { lit: D.src === b, cloth: D.covered[b] }); }
+      for (let k = 0; k < 3; k++) { const p = smallAt(A, k); K.box(A, p.x, p.y, 96, 96, clamp(k < D.ki ? 1 : k === D.ki && D.phase === 'fill' ? D.lvl : 0, 0, 1), { lit: k === D.ki, letter: 'אבג'[k] }); }
+      for (let i = 0; i < D.floor; i++) K.coin(g, 60 + i * 26, A.H - 40, 12, i);
+      if (D.phase === 'rsg') { man(A, 'socher', 'signal', A.W * 0.08, 330, 190, { yaw: 0.9 }); if (D.rsg) { const q = D.rsg.t / KP.RSG_T; K.coin(g, A.W * 0.1 + q * A.W * 0.8, 180 + 120 * Math.sin(q * Math.PI), 13, Math.floor(A.t * 9)); } A.rr(A.W * 0.55, 170, A.W * 0.24, 200, 20, null, 'rgba(255,230,150,.35)', 2); }
+      if (D.phase === 'fill') { if (D.ki < 2) { const f = A.has('cloth'); if (f) K.cloth(A, f.x, f.y, 150, 70); else K.folded(A, 70, 150); } S.leave = bigBtn(A, A.left().x, A.left().y, '👁', 'השאירו גלויה', D.ki === 2 && D.lvl >= KP.BRIM && !D.floor, 34); if (A.has('scoop') && D.src != null) K.scoop(A, bigAt(A, D.src), smallAt(A, D.ki), A.t); }
+      return;
+    }
     if (D.phase === 'karoz') {
       const c = { x: A.W / 2, y: A.H / 2 + 40 }; A.text('🏙', c.x, c.y, { px: 40 });
       for (const r of D.roads) { const v = ROADV[r], ry = v[1] < 0 ? c.y - 165 : A.H - 36 - c.y, e = { x: c.x + v[0] * A.W * 0.36, y: c.y + v[1] * ry }; A.seg(c, e, 'rgba(200,170,110,.8)', 10); A.text('🏘', e.x, e.y, { px: 28 }); if (D.sent.includes(r)) A.text('📯', c.x + v[0] * A.W * 0.24, c.y + v[1] * ry * 0.66, { px: 26 }); }
@@ -494,7 +525,7 @@ const notch = (A, x, y, s, up, c) => { const w = 90; if (TNUOT) { beam(A, x, y, 
 // (build 164, the probe: the court's map ran from 0.28·H, its north passage under the law and the hint bar; now from 0.5·H, and west of
 // the 'תקעו' button)
 const GATE = { chulda1: { x: 0.12, y: 0.8 }, chulda2: { x: 0.24, y: 0.86 }, kiponos: { x: 0.08, y: 0.5 } };
-const PASS = OR ? { S: { x: 0.33, y: 0.86 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
+const PASS = OR ? { S: { x: 0.4, y: 0.87 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
 const WHO = { men: '👨', women: '👩', kids: '🧒', elders: '👴' };
 const FIG = { chazan: { i: '🧑‍💼', c: 'rgba(120,120,140,.9)' }, rosh: { i: '🧓', c: 'rgba(60,60,120,.9)' }, segan: { i: '🧑', c: 'rgba(245,245,245,.95)' }, kg: { i: '🧑', c: 'rgba(30,60,160,.95)' }, king: { i: '🤴', c: 'rgba(130,20,40,.95)' } };
 const figAt = (A, i) => ({ x: A.W / 2 + (i - 2) * Math.min(150, (A.W - 120) / 5), y: A.H / 2 + 20 });

@@ -156,7 +156,8 @@ export function createH109Director(o) {
     try {
       const p = camera.position, md = view.minDist ? view.minDist() : 0, d = p.distanceTo(CAM.t);
       if (md > 0 && d < md && d > 1e-6) p.sub(CAM.t).multiplyScalar(md / d).add(CAM.t);
-      const fl = S0.camFloor ? S0.camFloor(p.x, p.z) : null; if (Number.isFinite(fl) && p.y < fl) p.y = fl;
+      const low = globalThis.__EYE10 && act && phase === 'act' && mission && mission.k === globalThis.__EYE10.k ? globalThis.__EYE10.y : null; globalThis.__EYEY = low;   // ── tzevet-10 ── (an act down in the valley says its own floor for the eye: the valley's lies far under 7, and the omer's field was seen from the sky)
+      const fl = low != null ? low : S0.camFloor ? S0.camFloor(p.x, p.z) : null; if (Number.isFinite(fl) && p.y < fl) p.y = fl;
     } catch (e) { /* */ }
     try { camera.lookAt(CAM.t); camera.updateMatrixWorld(); } catch (e) { /* the controls turn it at the render */ }   // (the touch's ray and project() agree in this frame)
   }

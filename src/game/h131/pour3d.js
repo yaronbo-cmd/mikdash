@@ -14,7 +14,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NX, NZ, DX, W, D, H, X0, Z0, N, T, cellX, cellZ, mulberry32, stoneHeightAt, stoneRadiusScale } from './sim.js';
 import { LEVELS, frameOf, yawOf, toWorld, REED_R, REED_H, patchR, patchSeed, patchK } from './pourlv.js';
 import { BOOK } from '../world/grid.js';
-import { OR } from '../olam/tnu-or.js'; import { lump } from '../olam/tnu-even.js';   // ── tzevet-10 ── (object 83: tongues of fire and field stones under the pot, not cones and dice)
+import { OR } from '../olam/tnu-or.js'; import { lump } from '../olam/tnu-even.js'; import { coalLook } from '../olam/tnu-props.js';   // ── tzevet-10 ── (object 83: tongues of fire and field stones under the pot, not cones and dice)
 const lump7 = (r, k) => lump(r, 2, 1, k), drop7 = (r, h) => new THREE.LatheGeometry([[0, 0], [0.55, 0.06], [0.95, 0.22], [1, 0.36], [0.78, 0.56], [0.42, 0.78], [0.14, 0.93], [0, 1]].map(([x, y]) => new THREE.Vector2(x * r, (y - 0.5) * h)), 14);
 
 const S8 = BOOK.s08;
@@ -228,6 +228,7 @@ export function createPourView(X, lv, sim, o = {}) {
     const st = new Merger(), stoneCol = col(0x9c8f7c); for (let j = 0; j < 3; j++) { const a = j * 2.1 + 0.3; st.add(OR ? lump7(0.3, j) : new THREE.IcosahedronGeometry(0.28, 0), stoneCol, [Math.cos(a) * 0.55, 0.28, Math.sin(a) * 0.55]); }
     fireG.add(new THREE.Mesh(logs.build(), vcMat), new THREE.Mesh(st.build(), vcMat));
     const ember = new THREE.Mesh(keep(new THREE.CircleGeometry(0.75, 12)), keep(new THREE.MeshBasicMaterial({ color: 0xff7a2a }))); ember.rotation.x = -Math.PI / 2; ember.position.y = 0.03; fireG.add(ember);
+    if (OR) { ember.visible = false; const n7 = 46, im = new THREE.InstancedMesh(keep(lump(0.11, 1, 1.3, 4)), keep(coalLook(new THREE.MeshStandardMaterial({ color: '#1C1210', roughness: 1, flatShading: true, emissive: '#FF3C08', emissiveIntensity: 1 }))), n7), o7 = new THREE.Object3D(); for (let i = 0; i < n7; i++) { const a = i * 2.4, d = 0.72 * Math.sqrt((i + 0.5) / n7); o7.position.set(Math.cos(a) * d, 0.05 + 0.06 * (1 - d), Math.sin(a) * d); o7.rotation.set(i, i * 2, i * 0.6); o7.scale.setScalar(0.7 + 0.12 * (i % 6)); o7.updateMatrix(); im.setMatrixAt(i, o7.matrix); } fireG.add(im); }
     for (let j = 0; j < 5; j++) { const f = new THREE.Mesh(keep(OR ? drop7(0.2 + rnd() * 0.1, 0.95) : new THREE.ConeGeometry(0.2 + rnd() * 0.1, 0.9, 5)), fm[j % 2]); const a = j * 1.3; f.position.set(Math.cos(a) * 0.3, 0.45, Math.sin(a) * 0.3); fireG.add(f); flames.push(f); }
   }
   const nextCauldron = makeCauldron(); nextCauldron.g.position.set(0, 1.55, 0); fireG.add(nextCauldron.g);

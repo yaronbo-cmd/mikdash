@@ -172,7 +172,12 @@ function chainsAndCrowns(X, Mt, D, M, H) {
     R.chains.push(piv);
   }
   for (const x of M.st.flaws || []) if (x.f === 'sharsheret.link') { const m = new T.Mesh(new T.SphereGeometry(0.12, 6, 5), Mt.y13break); m.position.set(CH.x, +x.at, CH.z[0]); D.add(m); }
-  for (const c of S13.crowns) { const g = crownMesh(X); g.position.set(c.x + 1.1, c.y0, c.z); g.scale.setScalar(0.9); D.add(g); g.userData.lit((M.st.crowns || []).includes(c.k)); R.crowns[c.k] = g; }
+  for (const c of S13.crowns) { const g = crownMesh(X); g.position.set(c.x + 1.1, c.y0, c.z); g.scale.setScalar(0.9); D.add(g); g.userData.lit((M.st.crowns || []).includes(c.k)); R.crowns[c.k] = g;
+    if (OR) for (const dz of [-0.55, 0.55]) {   // (each crown lies on two arms that come out of the wall; it hung in the air)
+      const arm = new T.Mesh(X.props.geo.box, Mt.y13goldDark); arm.scale.set(2.15, 0.12, 0.14); arm.position.set(c.x + 1.0, c.y0 - 0.06, c.z + dz); D.add(arm);
+      const cur = new T.Mesh(new T.TorusGeometry(1.25, 0.07, 8, 20, Math.PI / 2), Mt.y13goldDark); cur.rotation.z = Math.PI / 2; cur.rotation.y = 0; cur.position.set(c.x + 1.3, c.y0 - 1.37, c.z + dz); D.add(cur);
+    }
+  }
   return R;
 }
 function roof(X, Mt, D, H) {

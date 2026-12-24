@@ -11,7 +11,7 @@
  * The night's look (nightRig: the world's dark and the fire's light) serves the pack's finale too.
  * The model: model.js (slabFresh, slabStep, nightPts, SLAB). Places: BOOK.s07.night (its locks read from stage 04's gate entries).
  */
-import { marblePlate } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh } from '../olam/tnu-props.js';   // ── tzevet-10 ──
+import { marblePlate } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh, coalLook, soilTex } from '../olam/tnu-props.js'; import { lump, logGeo } from '../olam/tnu-even.js';   // ── tzevet-10 ──
 import { SLAB, TILT, QUICK, LOSS, LINES, slabFresh, slabStep, slabTilt, nightPts, qOf, starsOf } from './model.js';
 import { SH7, mats7, box, own, setBusy, vaultWhole, slabDamage, walkHide } from './world.js';
 import { createVoices } from './sound129.js';
@@ -42,13 +42,14 @@ export function nightRig(X) {
   const charM = M.h7char || (M.h7char = new T.MeshStandardMaterial({ color: '#1E1712', roughness: 1, flatShading: true }));
   const hsM = M.h7hearth || (M.h7hearth = new T.MeshStandardMaterial({ color: '#8A7E70', roughness: 1, flatShading: true }));
   // the hearth's ring of rough stones (rounded, never cubes) and its bed of ash
-  const stoneG = new T.IcosahedronGeometry(1, 1);
+  const stoneG = OR ? lump(1, 3, 1, 5) : new T.IcosahedronGeometry(1, 1);
   for (let i = 0; i < F.ringN; i++) { const a = (i / F.ringN) * Math.PI * 2 + FL[i] * 0.2, q = new T.Mesh(stoneG, hsM); q.scale.set(0.3 + 0.08 * FL[i + 3], 0.18 + 0.06 * FL[i + 7], 0.26 + 0.07 * FL[i + 11]); q.rotation.y = a + FL[i + 5]; q.position.set(...at(Math.cos(a) * F.ringR, 0.12, Math.sin(a) * F.ringR)); q.castShadow = true; q.receiveShadow = true; g.add(q); }
   const ash = new T.Mesh(new T.CircleGeometry(F.ringR - 0.2, 24), new T.MeshStandardMaterial({ color: '#2A2420', roughness: 1 })); ash.rotation.x = -Math.PI / 2; ash.position.set(...at(0, 0.012, 0)); g.add(ash);
   // the logs: three layers crosswise (along x, along z, along x), each a long round log with its charred ends
   const logs = [];
   F.layers.forEach((L, li) => L.forEach((off, i) => {
     const k = li * 3 + i, len = F.len[0] + (F.len[1] - F.len[0]) * FL[k + 13], r = F.r * (0.85 + 0.3 * FL[k + 2]), lg = new T.Group();
+    if (OR) { const q = logGeo(len, r, k + 30), bk = M.or7bark || (M.or7bark = new T.MeshStandardMaterial({ color: '#6E523A', roughness: 1, map: soilTex(T) })), en = M.or7end || (M.or7end = new T.MeshStandardMaterial({ color: '#8E6A44', roughness: 1 })); const b7 = new T.Mesh(q.body, li ? bk : charM); b7.castShadow = true; lg.add(b7); for (const c of q.caps) lg.add(new T.Mesh(c, li ? en : charM)); const y7 = F.r + li * 2 * F.r * 0.9; lg.rotation.y = (li % 2 ? Math.PI / 2 : 0) + (FL[k + 21] - 0.5) * 0.14; lg.position.set(...(li % 2 ? at(off, y7, 0) : at(0, y7, off))); g.add(lg); logs.push(lg); return; }
     const body = new T.Mesh(new T.CylinderGeometry(r, r * 1.06, len, 9), logM); body.rotation.z = Math.PI / 2; body.castShadow = true; lg.add(body);
     for (const e of [-1, 1]) { const c = new T.Mesh(new T.CircleGeometry(r * 0.98, 9), charM); c.rotation.y = (e * Math.PI) / 2; c.position.x = (e * len) / 2 + e * 0.002; lg.add(c); }
     const y = F.r + li * 2 * F.r * 0.9, along = li % 2 ? Math.PI / 2 : 0;
@@ -57,6 +58,8 @@ export function nightRig(X) {
   // the embers: a glowing bed under the logs and coals between the layers (three shades, swapped by the table)
   const emberMs = [0x7A1E06, 0xC2410C, 0xFF8A2A].map((c) => new T.MeshBasicMaterial({ color: c }));
   const bed = new T.Mesh(new T.CircleGeometry(F.ringR - 0.7, 20), emberMs[0]); bed.rotation.x = -Math.PI / 2; bed.position.set(...at(0, 0.02, 0)); g.add(bed);
+  const coal7 = OR ? coalLook(new T.MeshStandardMaterial({ color: '#1C1210', roughness: 1, flatShading: true, emissive: '#FF3C08', emissiveIntensity: 0.35 })) : null;   // ── tzevet-10 ── (a flat red plate lay under the logs: a bed of coals)
+  if (OR) { bed.visible = false; const n7 = 150, R7 = F.ringR - 0.35, im = new T.InstancedMesh(lump(0.17, 1, 1.4, 8), coal7, n7), o7 = new T.Object3D(); for (let i = 0; i < n7; i++) { const a = i * 2.39996, d = R7 * Math.sqrt((i + 0.5) / n7); o7.position.set(...at(Math.cos(a) * d, 0.06 + 0.12 * (1 - d / R7) + 0.05 * FL[i % 32], Math.sin(a) * d)); o7.rotation.set(i, i * 2.1, i * 0.7); o7.scale.setScalar(0.7 + 0.7 * FL[(i * 3) % 32]); o7.updateMatrix(); im.setMatrixAt(i, o7.matrix); } im.receiveShadow = true; g.add(im); }
   const coalG = new T.SphereGeometry(1, 7, 5), embers = [];
   for (let i = 0; i < F.embers; i++) { const a = i * 2.39996, r = (F.ringR - 0.8) * Math.sqrt((i + 0.5) / F.embers), lay = i % 3, e = new T.Mesh(coalG, emberMs[1 + (i % 2)]); e.scale.set(0.09 + 0.07 * FL[i % 32], 0.05 + 0.03 * FL[(i + 9) % 32], 0.08 + 0.06 * FL[(i + 4) % 32]); e.position.set(...at(Math.cos(a) * r, 0.04 + lay * 2 * F.r * 0.9, Math.sin(a) * r)); g.add(e); embers.push(e); }
   // the flames: many, each its own height and width and pace (a teardrop turned on a lathe: no cones, no boxes); orange round, yellow inside
@@ -74,7 +77,7 @@ export function nightRig(X) {
   const moon = new T.Group(); { const hm = new T.HemisphereLight(0x8AA4E8, 0x141A2A, 0.9), md = new T.DirectionalLight(0x9DB6FF, 0.9); md.position.set(...N7.moon.at); md.target.position.set(...N7.moon.aim); moon.add(hm, md, md.target); }
   let fire = 0, dim = 1;
   const R = {
-    lit: (v) => { fire = v ? 1 : 0; light.intensity = v ? FIRE_I * dim : 0; for (const f of flames) f.visible = !!v; for (const e of embers) e.visible = !!v; bed.material = v ? emberMs[1] : emberMs[0]; },
+    lit: (v) => { fire = v ? 1 : 0; if (coal7) coal7.emissiveIntensity = v ? 1.1 : 0.35; light.intensity = v ? FIRE_I * dim : 0; for (const f of flames) f.visible = !!v; for (const e of embers) e.visible = !!v; bed.material = v ? emberMs[1] : emberMs[0]; },
     /** the fire's light only (0 … 1): while the gates are locked far off, the court's own night stays the moon's */
     dim: (k) => { dim = clamp(+k, 0, 1); },
     /** the moon over the courts (the finale's pictures outside the hall: the water in the troughs, the Gazit's bench) */

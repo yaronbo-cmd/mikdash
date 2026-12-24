@@ -144,13 +144,20 @@ export const TZON_ACT = stationAct({
   hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה: שמאל למעלה — הכלב לצד הזה' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין גורר שמאלה: דוחפים. לאט = כולם יחד'; },
   draw(A, D, S) {
     const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
-    if (OR) land(A, 'tz' + D.lv, (h) => { h.meadow(12); if (D.lv >= 2) h.wadi((X(0.55) + X(0.65)) / 2, Math.abs(X(0.65) - X(0.55)) * 0.62); if (D.lv === 3) h.roadV(X(0.76), -20, A.H + 20, 50); h.road([[-20, y + 3], [A.W * 0.3, y - 3], [A.W * 0.6, y + 3], [A.W + 20, y]], 86, 3); if (D.lv >= 2) { h.wheat(Math.min(X(0.3), X(0.45)), y - 150, Math.abs(X(0.45) - X(0.3)), 96); h.bridge(Math.min(X(0.55), X(0.65)), y - 46, Math.abs(X(0.65) - X(0.55)), 92); } });
+    if (OR) land(A, 'tz' + D.lv, (h) => { h.meadow(12); if (D.lv >= 2) h.wadi((X(0.55) + X(0.65)) / 2, Math.abs(X(0.65) - X(0.55)) * 0.62); if (D.lv === 3) h.roadV(X(0.76), -20, A.H + 20, 50); h.road([[-20, y + 3], [A.W * 0.3, y - 3], [A.W * 0.6, y + 3], [A.W + 20, y]], 128, 3); h.terrace(A.W * 0.14, y - 180, A.W * 0.35, y - 190, 8, 1); h.terrace(A.W * 0.48, y - 176, A.W * 0.7, y - 190, 8, 3); h.terrace(A.W * 0.52, y + 168, A.W + 10, y + 150, 8, 5); const OL = [[0.24, -210, 30], [0.34, -236, 34], [0.5, -226, 30], [0.62, 232, 34], [0.76, 214, 30], [0.9, 240, 36], [0.32, 236, 32], [0.2, 170, 27], [0.86, -196, 33], [0.97, -236, 30], [0.72, -250, 31], [0.5, 290, 33]]; h.trees = () => OL.map(([u, d, q], k) => [u * A.W, y + d, q * 1.4, k]).filter(([a, b]) => b > 0 && b < A.H + 60).sort((p, q) => p[1] - q[1]).forEach((o) => h.olive(...o)); if (D.lv >= 2) { h.wheat(Math.min(X(0.3), X(0.45)), y - 150, Math.abs(X(0.45) - X(0.3)), 96); h.bridge(Math.min(X(0.55), X(0.65)), y - 68, Math.abs(X(0.65) - X(0.55)), 136); } h.trees(); h.cityGate(66, y, 128); });
     else A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
     if (D.lv >= 2 && OR) A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 64, { px: 12 });
     if (D.lv >= 2 && !OR) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
     if (D.lv === 3) { if (!OR) A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
-    A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
+    if (OR) A.text('שער הצאן', x1 + 26, y - 160, { px: 15 }); else A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
     const cx = X(D.at), sp = 18 + 50 * D.spread;
+    if (OR) {   // ── tzevet-10 ── (a flock the size of an ant on a bare green sheet)
+      const L = [], q = 34 + 52 * D.spread, mv = S.push > 0.05 ? 1 : 0, dog = S.dog === 1 ? -q - 46 : S.dog === -1 ? q + 46 : q + 40;
+      for (let i = 0; i < D.left; i++) { const a = i * 2.4, w = q * Math.sqrt((i + 1) / D.left); L.push([y + w * Math.sin(a) * 0.62 + mv * 2.2 * Math.sin(A.t * 9 + i * 1.9), cx + 14 + w * Math.cos(a) * 1.15, '🐑', 38]); }
+      L.push([y + 4 + mv * 1.6 * Math.sin(A.t * 7), cx + q * 1.15 + 62, '🧑‍🌾', 66], [y + dog + mv * 2 * Math.sin(A.t * 11), cx + 8, '🐕', 40]);
+      for (const [b, a, k, px] of L.sort((u, v) => u[0] - v[0])) { A.g.fillStyle = 'rgba(40,28,10,.28)'; A.g.beginPath(); A.g.ellipse(a + 4, b + px * 0.42, px * 0.44, px * 0.13, 0, 0, 7); A.g.fill(); A.text(k, a, b, { px, stroke: false }); }
+      return;
+    }
     for (let i = 0; i < D.left; i++) { const a = i * 2.4, r = sp * Math.sqrt((i + 1) / D.left); A.text('🐑', cx + 10 + r * Math.cos(a) * 0.8, y + r * Math.sin(a) * 0.6, { px: 16, stroke: false }); }
     A.text('🧑‍🌾', cx + sp + 40, y, { px: 24, stroke: false }); A.text('🐕', cx, y + (S.dog === 1 ? -sp - 30 : S.dog === -1 ? sp + 30 : sp + 30), { px: 20, stroke: false });
   },

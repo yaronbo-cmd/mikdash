@@ -13,7 +13,7 @@
 import { makeMusafRC, makeMasuot, HILLS } from './m-rc.js';
 import { makeRegel, makeRegLuach, BEAST, TILE } from './m-regel.js';
 import { person, hands } from './voice162.js';
-import * as MSU from '../olam/tnu-masua.js';   // ── tzevet-10 ──
+import { altarPanel, homePanel, homeTable, homeSeat, plate } from '../olam/tnu-panel.js'; import { OR } from '../olam/tnu-or.js'; import * as MSU from '../olam/tnu-masua.js';   // ── tzevet-10 ──
 import { TNUOT as TN10 } from '../dmuyot/tnuot.js';
 import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill as hill0 } from './kit162.js';
 
@@ -144,7 +144,7 @@ export const MASUOT_ACT = stationAct({
 
 /* ───────── ח תור הרגל ───────── */
 const ZONES = (A) => ({ altar: { x: 30, y: 120, w: A.W * 0.3, h: A.H - 290 }, table: { x: A.W * 0.7 - 30, y: 120, w: A.W * 0.3, h: A.H - 290 } });
-const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j]; const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => q === w).length; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * 34 + j * 68, y: A.H - 110 }; };
+const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j]; const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => q === w).length; if (OR && w === 'olah') return { x: Z.altar.x + Z.altar.w * 0.14 + (idx % 4) * Z.altar.w * 0.2, y: Z.altar.y + Z.altar.h * 0.9 - Math.floor(idx / 4) * 62 }; if (OR && (w === 'chagiga' || w === 'simcha')) return { x: Z.table.x + Z.table.w * 0.12 + (idx % 5) * Z.table.w * 0.19, y: Z.table.y + Z.table.h - 26 - Math.floor(idx / 5) * 50 }; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * (OR ? 46 : 34) + j * (OR ? 92 : 68), y: A.H - 110 }; };
 export const REGEL_ACT = stationAct({
   k: 'regel', walk: 'שער ניקנור · עולי הרגל',
   stand: { x: RG.gate.x - 3, z: RG.gate.z }, quiet: { x0: -12, x1: 8, z0: -10, z1: 10 },
@@ -189,15 +189,24 @@ export const REGEL_ACT = stationAct({
   draw(A, D, S) {
     if (D.phase === 'lift' || D.done) { A.rr(A.W / 2 - 160, A.H / 2 - 40, 320, 90, 16, '#C9A23A', '#FFE27A', 4); for (let i = 0; i < 6; i++) A.disc(A.W / 2 - 120 + i * 48, A.H / 2 - 50 - 8 * Math.sin(A.t * 3 + i), 8, 'rgba(250,250,250,.5)'); return; }
     const F = D.fam(), v = D.view(), Z = ZONES(A);
-    A.rr(Z.altar.x, Z.altar.y, Z.altar.w, Z.altar.h, 20, 'rgba(120,60,30,.45)', '#FF9A40', 3); A.text('🔥 המזבח', Z.altar.x + Z.altar.w / 2, Z.altar.y + 24, { px: 18 });
-    A.rr(Z.table.x, Z.table.y, Z.table.w, Z.table.h, 20, 'rgba(90,70,40,.45)', '#E9C46A', 3); A.text('🍽 השולחן בירושלים', Z.table.x + Z.table.w / 2, Z.table.y + 24, { px: 16 });
+    if (OR) { altarPanel(A, Z.altar); homePanel(A, Z.table, F.eaters > 4 ? 2 : 1); } else { A.rr(Z.altar.x, Z.altar.y, Z.altar.w, Z.altar.h, 20, 'rgba(120,60,30,.45)', '#FF9A40', 3); A.rr(Z.table.x, Z.table.y, Z.table.w, Z.table.h, 20, 'rgba(90,70,40,.45)', '#E9C46A', 3); }
+    A.text(OR ? 'המזבח' : '🔥 המזבח', Z.altar.x + Z.altar.w / 2, Z.altar.y + 24, { px: 18 });
+    A.text(OR ? 'השולחן בירושלים' : '🍽 השולחן בירושלים', Z.table.x + Z.table.w / 2, Z.table.y + 24, { px: 16 });
     /* r1: while an animal is held over a place, what it would do shows before "שלחו": the purse it would tear glows red, the plates it
        would leave empty glow softly (the same look the family will have) */
     const fb = A.has('beast'), held = fb && !fb.data.tap ? fb.data.j : null; let pv = null;
     if (held != null) { const w = inRect(fb, Z.altar) ? 'olah' : inRect(fb, Z.table) ? (D.put.some((q, j) => q === 'chagiga' && j !== held) && D.put[held] !== 'chagiga' ? 'simcha' : 'chagiga') : null; if (w) { const was = D.put[held]; D.put[held] = w; pv = D.view(); D.put[held] = was; } }
     const torn = pv && (pv.chulin < 0 || pv.maaser < 0), hungry = pv ? pv.plates : null;
     /* the family at its table: each eater holds a plate; an empty one is held out, a full one is hugged and the eater sways happily */
-    for (let e = 0; e < F.eaters; e++) {
+    if (OR) {   // ── tzevet-10 ── (heads the size of a bean stood on a brown sheet, each with a white disc: the family sits behind its table)
+      const rows = F.eaters > 4 ? 2 : 1;
+      for (let j = 0; j < rows; j++) {
+        const L = []; for (let e = j * 4; e < Math.min(F.eaters, j * 4 + 4); e++) L.push(e);
+        for (const e of L) { const q = homeSeat(Z.table, rows, e, F.eaters), old = e === F.eaters - 1, kid = e > 1 && !old, full = e < v.plates; person(A, q.x, q.y, q.h * (kid ? 0.84 : 1) / 62, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#C08A50'][e % 4], hat: false, kid, age: old ? 'old' : null, bob: full, act: full && e % 2 ? 'cheer' : undefined, ph: e }); }
+        homeTable(A, Z.table, rows, j, F.eaters);
+        for (const e of L) { const q = homeSeat(Z.table, rows, e, F.eaters); if (hungry != null && e >= hungry) A.disc(q.plate.x, q.plate.y, q.h * 0.2, 'rgba(255,230,140,.35)'); plate(A, q.plate.x, q.plate.y, q.h * 0.13, e < v.plates, e); }
+      }
+    } else for (let e = 0; e < F.eaters; e++) {
       const x = Z.table.x + 30 + (e % 4) * ((Z.table.w - 60) / 3), y = Z.table.y + 50 + Math.floor(e / 4) * 56, full = e < v.plates, old = e === F.eaters - 1, kid = e > 1 && !old;
       const willEmpty = hungry != null && e >= hungry;
       const py = full ? y + 36 : y + 30;   /* (the plate in front of the chest; an empty one held up and out) */
@@ -208,7 +217,7 @@ export const REGEL_ACT = stationAct({
     if (torn) A.disc(D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, 50, 'rgba(255,90,60,.25)');
     purse(A, D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, A.W / 2 + 46, 230, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });
     A.text(F.he, A.W / 2, 150, { px: 16 });
-    F.beasts.forEach((b, j) => { const p = beastPos(A, D, j); const f = A.has('beast'); const drag = f && f.data.j === j && !f.data.tap; const q = drag ? f : p; A.text(b === 'par' ? '🐂' : '🐑', q.x, q.y, { px: b === 'par' ? 40 : 30 }); if (D.lv >= 3 && (D.put[j] === 'chagiga' || D.put[j] === 'simcha')) A.disc(q.x + 18, q.y + 16, 7, D.pay[j] === 'maaser' ? '#3AA05A' : '#8A5A24'); });
+    F.beasts.forEach((b, j) => { const p = beastPos(A, D, j); const f = A.has('beast'); const drag = f && f.data.j === j && !f.data.tap; const q = drag ? f : p; A.text(b === 'par' ? '🐂' : '🐑', q.x, q.y, { px: OR ? (b === 'par' ? 74 : 50) : b === 'par' ? 40 : 30 }); if (D.lv >= 3 && (D.put[j] === 'chagiga' || D.put[j] === 'simcha')) A.disc(q.x + 18, q.y + 16, 7, D.pay[j] === 'maaser' ? '#3AA05A' : '#8A5A24'); });
     if (D.phase === 'choose') S.send = bigBtn(A, A.right().x, A.right().y - 20, '🚪', 'שלחו');
     if (D.phase === 'kohen' && v.tables) { const n = D.kohen.length; A.text('🤲', A.W / 2 + [0, -40, 0, 0, 0][n] , A.H / 2 - [0, 0, 0, 40, 0][n], { px: 60 }); A.text('✋✋', A.W / 2, A.H / 2 + 50, { px: 30 }); }
     if (D.phase === 'kohen' && !v.tables) bazich(A, A.W / 2, A.H / 2, 26, { blood: true });

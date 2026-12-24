@@ -177,8 +177,19 @@ Object.assign(DRAW, {
 });
 DRAW['🥩'] = DRAW['⬜']; DRAW['🍖'] = DRAW['⬜']; DRAW['🍞'] = DRAW['🫓'];
 const HANDS = { '✋': [1], '🤚': [-1], '🫴': [1], '🤲': [-1, 1], '✋✋': [-1, 1] };
-export function thing(A, ch, x, y, px) {
-  if (!A.g || px < 20) return false; const c = ch.replace(/\ufe0f/g, ''), H = HANDS[c];
+/** a hand held out with n fingers up (the lot of Yoma 2:1, "put out your finger"): a linen cuff, a fist, the thumb across it; hot = it is counted now */
+function fingers(A, x, y, px, n, hot) {
+  const g = A.g, r = px * 0.62; g.save(); g.translate(x, y); g.lineWidth = Math.max(0.8, r * 0.07); g.lineJoin = 'round';
+  if (hot) { const q = g.createRadialGradient(0, -r * 0.3, 0, 0, -r * 0.3, r * 1.9); q.addColorStop(0, 'rgba(255,214,90,.85)'); q.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = q; g.fillRect(-r * 2, -r * 2.3, r * 4, r * 4); }
+  const sk = lg(g, -r, 0, r, 0, [[0, '#EFC79E'], [0.6, '#D9A273'], [1, '#B07C50']]); g.strokeStyle = 'rgba(100,58,30,.75)';
+  g.fillStyle = '#F4F0E6'; g.beginPath(); g.moveTo(-r * 0.5, r * 0.7); g.lineTo(-r * 0.68, r * 1.5); g.lineTo(r * 0.68, r * 1.5); g.lineTo(r * 0.5, r * 0.7); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = sk; for (const fx of n > 1 ? [-0.34, 0.08] : [-0.16]) { const w = 0.19 * r, X = fx * r, h = -r * (fx > 0 ? 1.5 : 1.42); g.beginPath(); g.moveTo(X - w, r * 0.1); g.lineTo(X - w, h + w); g.arc(X, h + w, w, Math.PI, 0); g.lineTo(X + w, r * 0.1); g.closePath(); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,238,224,.75)'; g.beginPath(); g.ellipse(X, h + w * 1.05, w * 0.55, w * 0.7, 0, 0, 7); g.fill(); g.fillStyle = sk; }
+  g.beginPath(); g.moveTo(-r * 0.62, 0); g.quadraticCurveTo(-r * 0.6, -r * 0.34, 0, -r * 0.32); g.quadraticCurveTo(r * 0.68, -r * 0.34, r * 0.66, r * 0.1); g.quadraticCurveTo(r * 0.66, r * 0.8, r * 0.4, r * 0.86); g.lineTo(-r * 0.42, r * 0.86); g.quadraticCurveTo(-r * 0.68, r * 0.6, -r * 0.62, 0); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); for (const fx of n > 1 ? [0.36] : [0.12, 0.38]) { g.moveTo(fx * r, -r * 0.28); g.lineTo(fx * r, r * 0.12); } g.stroke(); g.beginPath(); g.ellipse(r * 0.02, r * 0.28, r * 0.5, r * 0.19, -0.18, 0, 7); g.fill(); g.stroke(); g.restore(); return true;
+}
+export function thing(A, ch, x, y, px, col) {
+  const c = ch.replace(/\ufe0f/g, ''); if (A.g && (c === '☝' || c === '☝☝')) return fingers(A, x, y, px, c.length, col === '#FFD24A');
+  if (!A.g || px < 20) return false; const H = HANDS[c];
   if (H) { const r = px * 0.34; H.forEach((d) => palm(A, x + (H.length > 1 ? d * r * 1.12 : 0), y, r, d)); return true; }
   const F = DRAW[c]; if (!F) return false; const g = A.g, s = px * 0.62;
   g.save(); if (c !== '🔥' && c !== '💧' && c !== '💨' && c !== '☀' && c !== '🌙' && px >= 28) SHADE(g, x, y + px * 0.62, px * 0.5); g.translate(x, y); F(g, s); g.restore(); return true;

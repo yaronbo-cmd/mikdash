@@ -315,7 +315,7 @@ export function createActors(ctx) {
     const a = {
       variant, x, z, y: opts.y !== undefined ? opts.y : (opts.ground || ground)(x, z), yaw: opts.yaw || 0, s: ACTOR_S * (opts.scale || (0.92 + rnd() * 0.16)),
       vis: opts.hidden ? 0 : (opts.fadeIn ? 0 : 1), visT: opts.hidden ? 0 : 1, ground: opts.ground || null, fixedY: opts.y,
-      path: null, pi: 0, speed: opts.speed || 3.4, res: null, face: null, faceRes: null, moving: false,
+      born: T, path: null, pi: 0, speed: opts.speed || 3.4, res: null, face: null, faceRes: null, moving: false,
       ph: rnd() * 6, wk: 0, bow: 0, bowT: 0, kn: 0, knT: 0, sway: 0,
       arm: [0, 0.05, 0, 0.05], armT: [0, 0.05, 0, 0.05], lift: 0, liftT: 0,
       hy: 0, hp: 0, hyT: 0, hpT: 0, lookT: rnd() * 3, look: null,
@@ -502,6 +502,7 @@ export function createActors(ctx) {
         if ((dir > 0 && a.vis >= a.visT) || (dir < 0 && a.vis <= a.visT)) { a.vis = a.visT; if (a.vis === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }
       }
       a.keepOff = !!KEEP && (a.variant === 'pilgrim' || a.variant === 'woman') && !a.gang && !a.cast && a.x > KEEP[0] && a.x < KEEP[2] && a.z > KEEP[1] && a.z < KEEP[3];   // ── bitul 0–2 ── (a passer-by is not drawn inside a running act's ground, 70 amot round it: the physics eye saw a pilgrim standing in the giant's landing) ── /bitul ──
+      if (ONLY !== null && older(a)) a.keepOff = true;
       if (PERCH && !a.keepOff && !a.cast && !a.gang && a.fixedY === undefined && !a.path) {   // ── ayin ── (the physics eye 24.12: workers standing on the tops of high walls, a
         //  ledge no one could climb to: a world figure whose floor stands 5+ amot above the floor 6 amot round it is not drawn; read again when he moves) ── /ayin ──
         const kx = Math.round(a.x), kz = Math.round(a.z);
@@ -526,7 +527,7 @@ export function createActors(ctx) {
       const p = props[i];
       if (p.vis !== p.visT && instantVis) p.vis = p.visT;   // ── h120 ── ── /h120 ──
       if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
-      if (p.vis <= 0.001) continue;
+      if (p.vis <= 0.001 || (ONLY !== null && older(p))) continue;
       if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
       IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
       rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
@@ -561,7 +562,7 @@ export function createActors(ctx) {
   }
   function prop(item, x, y, z, yaw = 0, o = {}) {
     if (!ITEM_DEF[item]) return null;
-    const p = { item, x, y, z, yaw, fill: o.fill || 0, tilt: o.tilt || 0, s: o.s, vis: o.fadeIn === false ? 1 : 0, visT: 1 };
+    const p = { born: T, item, x, y, z, yaw, fill: o.fill || 0, tilt: o.tilt || 0, s: o.s, vis: o.fadeIn === false ? 1 : 0, visT: 1 };
     props.push(p); return p;
   }
   function unprop(p) { const i = props.indexOf(p); if (i >= 0) props.splice(i, 1); }
@@ -658,12 +659,16 @@ export function createActors(ctx) {
     a.sway = (Math.sin(T * 0.55 + a.shade * 20) * 0.022 + Math.sin(T * 1.3 + a.shade * 7) * 0.006) * (1 - a.wk);
   }
 
+  // ── 24.12 ── (stages 2–5: the random crews go off while an act runs, and with their layer went the act's OWN men — the wood chamber's
+  //  second kohen and the roller, the galleries' bearer. Now the layer stays, and only who stood in it before the act is not drawn)
+  let ONLY = null; const older = (o) => ONLY !== null && !o.gang && !(o.born >= ONLY);
   let instantVis = false;   // ── h120 ── ── /h120 ──
   const API = {   // ── h128 ── (API: registered below in FIGS, the one list of every figure layer) ── /h128 ──
     add, remove, walk, face, pose, setItem, update, list, items, prop, unprop, props, ITEM_ID,
     setNoGo(L) { NOGO = (L || []).filter((r) => Array.isArray(r) && r.length >= 4 && r.every(Number.isFinite)); },   // ── h117 ── ── /h117 ──
     get noGo() { return NOGO.slice(); },
     setEnabled(v) { enabled = !!v; },
+    setGangOnly(v) { ONLY = v ? T - 3 : null; },
     setInstantVis(v) { instantVis = !!v; },   // ── h120 ── (stage 05: a fade never shrinks a figure) ── /h120 ──
     setCamera(c) { camera = c; },
     get drawn() { return items.visible ? 1 : 0; },

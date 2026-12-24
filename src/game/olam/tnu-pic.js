@@ -279,3 +279,20 @@ export function trestle(A, x0, x1, y, h) {
   g.strokeStyle = '#6E4A26'; g.lineWidth = 7; g.beginPath(); g.moveTo(x0 + 16, y + h * 0.55); g.lineTo(x1 - 16, y + h * 0.55); g.stroke();
   g.fillStyle = lg(g, 0, y, 0, y + 14, [[0, '#B98A50'], [1, '#7A5228']]); g.fillRect(x0, y, x1 - x0, 14); g.fillStyle = 'rgba(255,230,180,.4)'; g.fillRect(x0, y, x1 - x0, 1.6); g.restore();
 }
+
+/** a turned timber from (x0, y0) to (x1, y1), w thick: round (light above, shade below), its grain along it, a few knots */
+export function timber(g, x0, y0, x1, y1, w, o = {}) {
+  const L = Math.hypot(x1 - x0, y1 - y0), h = w / 2; g.save(); g.translate(x0, y0); g.rotate(Math.atan2(y1 - y0, x1 - x0));
+  const q = g.createLinearGradient(0, -h, 0, h); q.addColorStop(0, o.lo || '#6A4A2A'); q.addColorStop(0.28, o.hi || '#B98D5B'); q.addColorStop(0.6, o.mid || '#8F683E'); q.addColorStop(1, o.dk || '#3E2814');
+  g.beginPath(); g.roundRect(0, -h, L, w, o.r != null ? o.r : h * 0.8); g.fillStyle = q; g.fill(); g.lineWidth = Math.max(0.8, w * 0.07); g.strokeStyle = '#2A1808'; g.stroke(); g.clip();
+  g.lineWidth = Math.max(0.5, w * 0.035);
+  for (let i = 0; i < 7; i++) { const y = -h + w * (i + 0.7) / 7.4; g.strokeStyle = i % 2 ? 'rgba(40,22,8,.32)' : 'rgba(255,224,170,.16)'; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= L; x += w) g.lineTo(x, y + Math.sin(x * 0.045 + i * 2.1) * w * 0.05); g.stroke(); }
+  for (let i = 1; i < 4; i++) { g.fillStyle = 'rgba(50,28,10,.55)'; g.beginPath(); g.ellipse(L * (i * 0.27 - 0.06), (i % 2 ? -0.12 : 0.16) * w, w * 0.16, w * 0.08, 0, 0, 7); g.fill(); }
+  g.restore();
+}
+/** a lashing of rope round a timber: n turns across it at (x, y), the timber's angle a */
+export function lashing(g, x, y, a, w, n = 5) {
+  g.save(); g.translate(x, y); g.rotate(a); const d = w * 0.2;
+  for (let i = 0; i < n; i++) { const X = (i - n / 2) * d; g.lineCap = 'round'; g.strokeStyle = '#5E4422'; g.lineWidth = d * 1.05; g.beginPath(); g.moveTo(X, -w * 0.56); g.lineTo(X + d * 0.5, w * 0.56); g.stroke(); g.strokeStyle = '#CDAE78'; g.lineWidth = d * 0.62; g.beginPath(); g.moveTo(X, -w * 0.54); g.lineTo(X + d * 0.5, w * 0.5); g.stroke(); }
+  g.restore();
+}

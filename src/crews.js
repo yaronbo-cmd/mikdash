@@ -1123,12 +1123,18 @@ export function createCrews(ctx = {}) {
   }
   // ── /h120 ──
   // ── /h112 ──
+  let gangOnly = false;
   function update(dt) {
     if (!(dt > 0)) dt = 0;
     if (dt > 0.25) dt = 0.25;
     T += dt; KDT = dt;
     const phaseOk = !life || life.phase === undefined || life.phase === 'build';
     const on = enabled && phaseOk;
+    if (!on && gangOnly && phaseOk) {   // (an act in stages 2–5: its own men stay, see actors.setGangOnly)
+      if (shown) { shown = false; animals.setEnabled(false); cartsOff(); dust.points.visible = false; }
+      actors.setEnabled(true); if (camera) actors.setCamera(camera); actors.update(dt); animals.update(dt);
+      return;
+    }
     if (!on) {
       if (shown) { shown = false; actors.setEnabled(false); animals.setEnabled(false); cartsOff(); dust.points.visible = false; }
       actors.update(dt); animals.update(dt);
@@ -1712,6 +1718,7 @@ export function createCrews(ctx = {}) {
     setCrews, setQuarry, caravan, trainees, cheer, update, reset, keepOut,
     lifeCount, lifeList, pickPerson, setLife(v) { LIFE.on = !!v; LIFE.key = ''; },   // ── site16 ── the life layer and the tap card
     setEnabled(v) { enabled = !!v; },
+    setGangOnly(v) { gangOnly = !!v; actors.setGangOnly(gangOnly); },
     setScale(s) { if (Number.isFinite(s) && s > 0) pxScale = s; },
     get enabled() { return enabled; },
     get stats() {

@@ -9,6 +9,7 @@
  *    grass moves; a sunk grave → tap again: a lime ring; then the pit: pour, tamp with both thumbs, the cart rolls over.
  *  · הצאן: the finger is the shepherd: RIGHT drag = the push, LEFT up / down = the dog holds that side; the bridge, the field, the
  *    junction where the child's own caravan crosses. */
+import { OR } from '../olam/tnu-or.js'; import { land, pothole } from '../olam/tnu-sade.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
 import { makeParochet, makeKaroz, makeDrachim, makeTzon, GROUPS, PR } from './m-lishkot5.js';
@@ -119,11 +120,12 @@ export const DRACHIM_ACT = stationAct({
   hint(D) { return { choose: 'איזו דרך קודם? מספר העולים נראה במפה', graves: 'הקישו: העשב זז · קבר — הקישו שוב: סיד', pit: 'ימין: חצץ · שמאל: הדקו · ישר? העגלה' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = [];
-    if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
-    if (D.phase === 'graves') { A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? KEVER : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
+    if (OR && D.phase === 'choose') land(A, 'dr3', (h) => { h.meadow(3); for (let i = 0; i < 3; i++) { const y = 150 + i * 70; h.road([[-20, y + 6], [A.W * 0.25, y - 5], [A.W * 0.5, y + 5], [A.W * 0.75, y - 5], [A.W + 20, y + 4]], 42, i * 40); } });
+    if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; if (!OR) A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
+    if (D.phase === 'graves') { if (OR) land(A, 'dr4', (h) => { h.meadow(8); h.road([[-20, A.H * 0.84], [A.W * 0.3, A.H * 0.8], [A.W * 0.6, A.H * 0.86], [A.W + 20, A.H * 0.8]], 74, 5); }); else A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? KEVER : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
     if (D.phase === 'pit') {
-      const y = A.H / 2; A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
-      if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');
+      const y = A.H / 2; if (OR) land(A, 'dr5', (h) => h.cut(y - 10)); else A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
+      if (OR) pothole(A, A.W / 2, y - 6, 190, D.level); else if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');
       S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪨', 'חצץ'), go: () => D.pour(0.12) }, { ...bigBtn(A, A.left().x, A.left().y, '👊', 'הדקו'), go: () => D.tamp() }, { ...bigBtn(A, A.W / 2, A.H - 80, '🛒', 'העגלה', Math.abs(D.level) < 0.08, 34), go: () => D.cart() }];
     }
   },
@@ -142,9 +144,11 @@ export const TZON_ACT = stationAct({
   hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה: שמאל למעלה — הכלב לצד הזה' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין גורר שמאלה: דוחפים. לאט = כולם יחד'; },
   draw(A, D, S) {
     const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
-    A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
-    if (D.lv >= 2) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
-    if (D.lv === 3) { A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
+    if (OR) land(A, 'tz' + D.lv, (h) => { h.meadow(12); if (D.lv >= 2) h.wadi((X(0.55) + X(0.65)) / 2, Math.abs(X(0.65) - X(0.55)) * 0.62); if (D.lv === 3) h.roadV(X(0.76), -20, A.H + 20, 50); h.road([[-20, y + 3], [A.W * 0.3, y - 3], [A.W * 0.6, y + 3], [A.W + 20, y]], 86, 3); if (D.lv >= 2) { h.wheat(Math.min(X(0.3), X(0.45)), y - 150, Math.abs(X(0.45) - X(0.3)), 96); h.bridge(Math.min(X(0.55), X(0.65)), y - 46, Math.abs(X(0.65) - X(0.55)), 92); } });
+    else A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
+    if (D.lv >= 2 && OR) A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 64, { px: 12 });
+    if (D.lv >= 2 && !OR) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
+    if (D.lv === 3) { if (!OR) A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
     A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
     const cx = X(D.at), sp = 18 + 50 * D.spread;
     for (let i = 0; i < D.left; i++) { const a = i * 2.4, r = sp * Math.sqrt((i + 1) / D.left); A.text('🐑', cx + 10 + r * Math.cos(a) * 0.8, y + r * Math.sin(a) * 0.6, { px: 16, stroke: false }); }

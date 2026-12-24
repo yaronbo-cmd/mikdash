@@ -156,17 +156,19 @@ function ensure(X) {
 /* ── tzevet-4 ── (R55, ?shaar=0) after stage 4's own evening the court's gates are shut by night only, and stand open all the day */
 const later = (X) => over(X, 'nashim') || !!globalThis.__B_ON;
 const SHAAR0 = (() => { try { return /[?&#]shaar=0\b/.test(location.search + location.hash); } catch (e) { return false; } })();
+/* ── tzevet-10 ── once Beit HaMoked is built round that gate (stage 7) its own two gates serve: the great leaves of stage 4 stood alone in the middle of the hall, taller than its chambers' walls */
+const inHall = (X, k) => k === 'moked' && !SHAAR0 && over(X, 'lishka');
 const isNight = () => { try { return !!(globalThis.__LIFE && globalThis.__LIFE.night); } catch (e) { return false; } };
 const shut = (X, st) => !!st.neila && (SHAAR0 || !later(X) || isNight());
 let LN = null, LW = null, LM = null, LT = 0;
 /** the world against the save (M.st.gates) */
 export function sync(X, M) {
   if (!ensure(X)) return;
-  LM = M; LN = isNight(); LW = later(X); globalThis.__W4TICK = frameWorld;
+  LM = M; LN = isNight(); LW = later(X) + '' + inHall(X, 'moked'); globalThis.__W4TICK = frameWorld;
   holesSync(X);
   const st = M.st;
   for (const g of GATES) {
-    const Q = SH.gates[g.key], x = st.gates[g.key], hide = !!SH.hide[g.key], fin = shut(X, st);
+    const Q = SH.gates[g.key], x = st.gates[g.key], hide = !!SH.hide[g.key] || inHall(X, g.key), fin = shut(X, st);
     Q.G.visible = !hide;
     for (const Gh of Q.ghosts) Gh.g.visible = !x.built;
     for (const L of Q.leaves) { L.g.visible = !!x.built; L.setTheta(x.hung && !fin ? (L.th0 != null ? L.th0 : OPEN_DAY) : 0); if (L.house) L.house.visible = !!x.lock; if (L.loop) L.loop.visible = !!x.lock; if (L.wicket) L.wicket.visible = g.key === 'moked' && !!x.wicket; }
@@ -183,11 +185,11 @@ export function sync(X, M) {
   SH.nik.visible = !!st.neila && !later(X);   // ── tzevet-5 ── (R17: the gold plan of Nikanor's leaves: glass sheets before the gate in every later stage)
 }
 /** a gate set aside while an act works on it (the act draws its own leaves) */
-export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on; }
+export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on && !(SH.X && inHall(SH.X, gk)); }
 export function gateOf(gk) { return SH.gates[gk] || null; }
 export function initWorld(X) { ensure(X); globalThis.__W4TICK = frameWorld; }
 export function restWorld(X, M) { sync(X, M); }
 export function frameWorld(dt) { /* (the leaves stand; the acts and the films move them; the evening shuts them) */
   LT -= dt || 0.016; if (LT > 0) return; LT = 1;
-  if (LM && SH.X && LM.st.neila && LN + '|' + LW !== isNight() + '|' + later(SH.X)) try { sync(SH.X, LM); } catch (e) { /* */ }
+  if (LM && SH.X && LM.st.neila && LN + '|' + LW !== isNight() + '|' + later(SH.X) + inHall(SH.X, 'moked')) try { sync(SH.X, LM); } catch (e) { /* */ }
 }

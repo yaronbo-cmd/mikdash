@@ -13,7 +13,7 @@
  *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
-import { OR } from '../olam/tnu-or.js';
+import { OR } from '../olam/tnu-or.js'; import { flagstone } from '../olam/tnu-pic.js';
 import { kliMesh } from '../dmuyot/kelim.js';   // ── tzevet-10 ──
 import { machta10 } from '../olam/tnu-machta.js';   // ── tzevet-10 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
@@ -288,7 +288,7 @@ export const MACHTA_ACT = stationAct({
 
 /* ───────── 18 המגרפה ───────── */
 const STONE = { whole: ['#D8D0C0'], wet: ['#7E98AC'], salt: ['#F2F0E6'], crack: ['#B8AC98'] };
-const mgOrg = (A) => { const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
+const mgOrg = (A) => { if (OR) { const c = Math.min((A.W - 260) / MG.COLS, (A.H - 330) / MG.ROWS, 118); return { x: A.W / 2 - c * MG.COLS / 2, y: 172, c }; } const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
 /** the stone's own look (rule 67 r1, Gemini: no names): wet = a sky streak, salt = white crystals, cracked = a dark crack, whole = smooth */
 function stoneLook(A, s, p, c) {
   if (s === 'wet') { A.seg({ x: p.x - c * 0.3, y: p.y - c * 0.2 }, { x: p.x + c * 0.15, y: p.y - c * 0.32 }, 'rgba(220,240,255,.85)', 4); A.seg({ x: p.x - c * 0.1, y: p.y + c * 0.12 }, { x: p.x + c * 0.28, y: p.y }, 'rgba(220,240,255,.5)', 3); }
@@ -316,8 +316,8 @@ export const MAGREFA_ACT = stationAct({
   hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה אחורה (למטה) ושחררו: זריקה אחת בין האולם ולמזבח' : D.lv === 2 ? 'זריקה אחת: נחתו על האבן המוארת. כל אבן מחליקה אחרת' : 'זריקה אחת: עצרו בדיוק על האבן המוארת שליד האולם. קראו את האבנים: ברק = מחליקה, גבישים לבנים = עוצרת, סדק = תופסת') : ''; },
   draw(A, D, S) {
     const o = mgOrg(A);
-    A.text('האולם', A.W / 2, o.y - 18, { px: 14 }); A.text('המזבח', A.W / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
-    D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); stoneLook(A, s, p, o.c); });
+    if (OR) { A.g.save(); A.g.shadowColor = 'rgba(0,0,0,.55)'; A.g.shadowBlur = 18; A.g.shadowOffsetY = 8; A.g.fillStyle = '#5B4F3D'; A.g.fillRect(o.x, o.y, o.c * MG.COLS, o.c * MG.ROWS); A.g.restore(); } A.text('האולם', A.W / 2, o.y - 18, { px: 14 }); A.text('המזבח', A.W / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
+    D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; if (OR) { flagstone(A, p.x, p.y, o.c, s, lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.8)' : null, lit ? 5 + Math.sin(A.t * 6) : 3, i + 1); return; } A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); stoneLook(A, s, p, o.c); });
     if (D.phase === 'throw') {
       const R = A.right(), f = A.has('pull');
       if (f) { const p = clamp((f.y - f.y0) / 240, 0, 1), L = D.landOf(p, clamp((f.x - f.x0) / 160, -1, 1)); const q = mgXY(A, L.r * MG.COLS + L.c); A.rr(q.x - o.c * 1.4, q.y - o.c * 0.9, o.c * 2.8, o.c * 1.8, o.c * 0.9, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.35)', 2); A.seg(R, f, '#FFD24A', 4); }   // (rule 67 r1: a wide zone, not the spot)

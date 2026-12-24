@@ -275,6 +275,7 @@ const HOLD = {
   none: null, two: [1.05, -0.3, 1.05, -0.3], R: [0, 0.05, 0.62, -0.05], shoulder: [0, 0.05, 2.55, -0.42], arms: [1.15, -0.36, 1.15, -0.36],
   blow: [1.75, -0.42, 1.95, -0.34], lyre: [0.95, -0.12, 0.85, -0.38], harp: [0.8, -0.2, 0.8, -0.2], cymbals: [1.25, 0.1, 1.25, 0.1], staff: [0, 0.05, 0.5, -0.05], rope: [0, 0.05, 0.5, -0.02],
 };
+const TNU_PERCH = (() => { try { return !/[?&#]tnufa=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();   // ── ayin ── (#tnufa=0 = old: figures on wall tops drawn) ── /ayin ──
 /** ctx: { scene, camera?, blobs, ground(x, z) } */
 export function createActors(ctx) {
   const { scene, blobs } = ctx;
@@ -485,6 +486,8 @@ export function createActors(ctx) {
     if (!enabled) { rigEnd(items, 0); if (CD) CD.frame([], null, dt); return; }
     let cx = 0, cy = 0, cz = 0;
     if (camera) { camera.updateMatrixWorld(); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); cx = camera.position.x; cy = camera.position.y; cz = camera.position.z; }
+    let perchN = 0;
+    const PERCH = TNU_PERCH && !/noperch/.test(location.hash) ? [[6, 0], [-6, 0], [0, 6], [0, -6]] : null;   // ── ayin ── ── /ayin ──
     const HOOKS = globalThis.__HAMON_HOOKS && globalThis.__HAMON_HOOKS.length ? globalThis.__HAMON_HOOKS : null;   // ── ayin-b ──
     let KEEP = null; try { const K = globalThis.__H109_KEEP, H9 = globalThis.__T && __T.game && __T.game.h109; if (K && H9 && H9.acting && H9.acting()) KEEP = [K[0] - 70, K[1] - 70, K[2] + 70, K[3] + 70]; } catch (e) { /* */ }   // ── bitul 0–2 ── ── /bitul ──
     if (SEP) { const nowS = performance.now(); if (nowS - SEP_LAST.t > 200) { SEP_LAST.t = nowS; separate(); } }   // ── ayin 9–15 ── ── /ayin ──
@@ -497,6 +500,12 @@ export function createActors(ctx) {
         if ((dir > 0 && a.vis >= a.visT) || (dir < 0 && a.vis <= a.visT)) { a.vis = a.visT; if (a.vis === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }
       }
       a.keepOff = !!KEEP && (a.variant === 'pilgrim' || a.variant === 'woman') && !a.gang && !a.cast && a.x > KEEP[0] && a.x < KEEP[2] && a.z > KEEP[1] && a.z < KEEP[3];   // ── bitul 0–2 ── (a passer-by is not drawn inside a running act's ground, 70 amot round it: the physics eye saw a pilgrim standing in the giant's landing) ── /bitul ──
+      if (PERCH && !a.keepOff && !a.cast && !a.gang && a.fixedY === undefined && !a.path) {   // ── ayin ── (the physics eye 24.12: workers standing on the tops of high walls, a
+        //  ledge no one could climb to: a world figure whose floor stands 5+ amot above the floor 6 amot round it is not drawn; read again when he moves) ── /ayin ──
+        const kx = Math.round(a.x), kz = Math.round(a.z);
+        if (a.perchK !== kx * 4099 + kz && perchN++ < 3) {   /* (at most 3 figures read a frame: the ground read is a ray) */ a.perchK = kx * 4099 + kz; const g0 = ground(a.x, a.z); let lo = g0; for (const [ox, oz] of PERCH) { const g = ground(a.x + ox, a.z + oz); if (Number.isFinite(g) && g < lo) lo = g; } a.perch = Number.isFinite(g0) && g0 - lo > 5; }
+        if (a.perch) a.keepOff = true;
+      }
       if (!a.keepOff && !a.cast && HOOKS) { for (const k of HOOKS) if (Math.hypot(a.x - k[0], a.z - k[1]) < 5) { a.keepOff = true; break; } }   // ── ayin-b ── (24.12: nobody drawn under a crane's hanging stone; hamon.js publishes the hooks) ── /ayin-b ──
       let inView = a.vis > 0.001 && !a.gateOff && !a.keepOff;   // ── h128 ── (gateOff: the figures gate keeps a world figure out of an act's picture; it goes on living) ── /h128 ──
       if (inView && camera) {

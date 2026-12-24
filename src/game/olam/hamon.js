@@ -161,6 +161,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4));
       if (act === 'pull') (G.pull = G.pull || []).push([x, z, yaw]);   // ── prusa1 ── (the rope: see ropeOf) ── /prusa1 ──
       const a = person('worker', x, z, { yaw, id: CREW_IDS[(g * 3 + i) % CREW_IDS.length], item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
+      if (act === 'pull') (G.pullA = G.pullA || []).push(a);   // ── ayin ── (the rope follows the man himself: see ropeOf) ── /ayin ──
       a.dmutAct = act === 'dig' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });
@@ -181,7 +182,11 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
     const [lx, lz, yw] = G.load, dx = Math.sin(yw), dz = Math.cos(yw), gy = ground(lx, lz);
     const b = new THREE.Vector3(lx + dx * 1.0, gy + 0.8, lz + dz * 1.0);
-    G.pull.forEach(([x, z, w], k) => { const m = G.ropes[k], a = new THREE.Vector3(x - Math.sin(w) * 0.7, ground(x, z) + 1.7, z - Math.cos(w) * 0.7); m.position.copy(a); m.scale.set(1, 1, a.distanceTo(b)); m.lookAt(b); });
+    G.pull.forEach(([x0, z0, w], k) => {   // ── ayin ── (the physics eye 24.12: a fan of ropes from the block to empty floor, the men pushed aside by keep-off or
+      //  separate(), or hidden: the rope now runs to the man where he stands, and is not drawn when he is not seen or has walked off) ── /ayin ──
+      const m = G.ropes[k], P = TNUFA && G.pullA && G.pullA[k], x = P && Number.isFinite(P.x) ? P.x : x0, z = P && Number.isFinite(P.z) ? P.z : z0;
+      const a = new THREE.Vector3(x - Math.sin(w) * 0.7, ground(x, z) + 1.7, z - Math.cos(w) * 0.7); m.position.copy(a); m.scale.set(1, 1, a.distanceTo(b)); m.lookAt(b);
+      m.userData.off = !!(P && (P.keepOff || P.vis < 0.01 || Math.hypot(x - x0, z - z0) > 2.5 || a.distanceTo(b) > 14)); });
   }
   let s1T = 0, crewsOff = false;
   const s1Sync = () => {
@@ -207,14 +212,14 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     if (hookStg !== (want ? stg : '')) { hookStg = want ? stg : ''; globalThis.__HAMON_HOOKS = HOOKS.filter((k) => hookStg && k.st.includes(hookStg)).map((k) => [k.x, k.z]); }   // ── ayin-b ── (actors.js reads them too: the Meshy passers-by)
     { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }   // ── tnufa 6–8 ── (not 6–8: their acts' own people — the Gazit's court — are crews.js's actors, X.actors(); off, none was drawn) ── /tnufa ──
     for (const G of S1) {
-      if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
+      if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); for (const m of G.ropes || []) m.visible = !m.userData.off; }   // (the ground read again: the world's floor comes in late)
       const K = act && globalThis.__H109_KEEP, inK = (x, z) => !!K && x > K[0] && x < K[2] && z > K[1] && z < K[3];   // ── bitul 0–2 ── (a crew with a man in the act's ground goes for the act: nobody under the stone) ── /bitul ──
       const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12) && !(K && G.men.some((a) => inK(a.x, a.z))) && !(hookStg && G.men.some((a) => underHook(a.x, a.z)));   // ── ayin-b ── (+ nobody under a crane's stone)   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
       if (on === G.on) continue;
       G.on = on;
       for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;
       for (const i of G.stones) stoneSet(i, on);
-      if (G.pull) { ropeOf(G); for (const m of G.ropes || []) m.visible = on; }   // ── prusa1 ──
+      if (G.pull) { ropeOf(G); for (const m of G.ropes || []) m.visible = on && !m.userData.off; }   // ── prusa1 ──
       if (on && G.lapA && !G.lapA.hamonLap) lap(G.lapA, G.lapPts, 1.7, { both: true, gap: 2 });
       if (G.lapA) G.lapA.s1off = !on;
     }

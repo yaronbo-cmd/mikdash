@@ -145,7 +145,7 @@ export const MASUOT_ACT = stationAct({
 });
 
 /* ───────── ח תור הרגל ───────── */
-const ZONES = (A) => ({ altar: { x: 30, y: 120, w: A.W * 0.3, h: A.H - 290 }, table: { x: A.W * 0.7 - 30, y: 120, w: A.W * 0.3, h: A.H - 290 } });
+const ZONES = (A) => { const w = GOVA1 ? 0.24 : 0.3, h = A.H - (GOVA1 ? 350 : 290); return { altar: { x: 30, y: 120, w: A.W * w, h }, table: { x: A.W * (1 - w) - 30, y: 120, w: A.W * w, h } }; };   // (narrower: the living family stands between them)
 const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j]; const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => q === w).length; if (OR && w === 'olah') return { x: Z.altar.x + Z.altar.w * 0.14 + (idx % 4) * Z.altar.w * 0.2, y: Z.altar.y + Z.altar.h * 0.9 - Math.floor(idx / 4) * 62 }; if (OR && (w === 'chagiga' || w === 'simcha')) return { x: Z.table.x + Z.table.w * 0.12 + (idx % 5) * Z.table.w * 0.19, y: Z.table.y + Z.table.h - 26 - Math.floor(idx / 5) * 50 }; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * (OR ? 46 : 34) + j * (OR ? 92 : 68), y: A.H - 110 }; };
 export const REGEL_ACT = stationAct({
   k: 'regel', walk: 'שער ניקנור · עולי הרגל',

@@ -89,7 +89,7 @@ export const BENACHIYA_ACT = stationAct({
   model: (lv, n, X) => makeBenachiya({ lv, n, shelf: shelfOf(X) }),
   place: () => ({ x: BN.door.x, y: FL + 2, z: BN.door.z }),
   cam: () => (GOVA1 ? { eye: [BN.door.x + 5.6, FL + 4.3, BN.door.z + 8.4], aim: [BN.door.x - 0.1, FL + 2.1, BN.door.z + 1.4] } : BN.cam),
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); if (GOVA1) S.men9 = benachiyaMan(A, S, BN); },
+  build(A, D, S) { S.k = kohenMesh(A, GOVA1 ? { id: 'kohen-memune' } : { robe: '#8A7A5A' }); S.k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); if (GOVA1) S.men9 = benachiyaMan(A, S, BN); },
   frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (A.has('pour')) D.pourSample(dt); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }

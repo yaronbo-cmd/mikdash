@@ -57,7 +57,7 @@ export function lechemMan(A, S, o) {
 }
 
 export function benachiyaMan(A, S, BN) {
-  const T = A.T, k = S.k, H = hands(T, k), cup = kliMesh('51-sefel-v3', { h: 0.36, metal: 0.9 }), jug = kliMesh('52-kad-shemen-v3', { h: 0.95 }), wine = new T.Mesh(new T.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#7A1A3A', roughness: 0.2 })), v = new T.Vector3(); A.G.add(cup, jug, wine);
+  const T = A.T, k = S.k, H = hands(T, k), cup = kliMesh('42-mizrak-v3', { h: 0.36, metal: 0.9 }), jug = kliMesh('52-kad-shemen-v3', { h: 0.95 }), wine = new T.Mesh(new T.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#7A1A3A', roughness: 0.2 })), v = new T.Vector3(); A.G.add(cup, jug, wine);
   k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); k.rotation.y = 0.55; let t = 0, tl = 0, up = 0;
   return (dt, D) => {
     t += dt; const f = A.has('pour') || A.has('cup'), sw = A.has('swirl'); k.userData.dmutAct = 'idle'; tl += ((f ? 1 : 0) - tl) * Math.min(1, dt * 7); up += ((D.phase === 'sort' && D.sample >= 0.3 && !f ? 1 : 0) - up) * Math.min(1, dt * 4);

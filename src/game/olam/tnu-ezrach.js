@@ -42,7 +42,7 @@ export function crewOf(A, m) {
   if (!TNUOT || !dmutOn()) return;
   const C = CAST_B[m.k], own = (A.men7 || []).map((g) => g.position), y0 = own.length ? own[0].y : null, S = { men: [], walk: [], side: [] };
   let n = 0; const id = (w) => { const L = BODY[w] || BODY.K; return L[n++ % L.length]; };
-  if (C && A.feetOf) {
+  if (C && (A.feetOf || (A.feetOf = []))) {   // (tzevet-10: a station whose child has no kohen of his own stood empty: the vessels' chamber)
     for (const [x, z, yaw, w, act] of C.m) {
       if (own.some((p) => Math.hypot(p.x - x, p.z - z) < 1.3)) continue;
       const y = floorAt(A, x, z, y0); if (y == null) continue;

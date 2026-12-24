@@ -150,7 +150,7 @@ export const KELIM_ACT = {
     const slotXZ = (s) => ({ x: KE.x - (D.cols - 1) * 1.0 + (+s.slice(1)) * 2.0,   /* (round 2, Gemini: a fixed gap between stands) */ z: KE.z + (s[0] === 'f' ? 1.4 : -1.4) });
     const allSlots = () => { const o = []; for (let c = 0; c < D.cols; c++) o.push('f' + c, 'b' + c); return o; };
     const def = {
-      build(A) { A.model = D; for (const s of allSlots()) { const p = slotXZ(s); if (TNUOT) { const g = stand8(A.T, 1.5, 1.1, s[0] === 'f' ? 0.9 : 1.4); g.position.set(p.x, FL, p.z); A.G.add(g); continue; } A.box(1.3, s[0] === 'f' ? 0.9 : 1.4, 1.1, A.mat(s[0] === 'f' ? '#6B5A44' : '#54463A'), p.x, FL + (s[0] === 'f' ? 0.45 : 0.7), p.z); } A.stand = { x: KE.x, z: KE.z }; quiet(true, { x0: KE.x - 15, x1: KE.x + 15, z0: KE.z - 12, z1: KE.z + 12 }); },
+      build(A) { A.model = D; for (const s of allSlots()) { const p = slotXZ(s); if (TNUOT) { const g = stand8(A.T, 2.02, 1.1, s[0] === 'f' ? 0.9 : 1.4); g.position.set(p.x, FL, p.z); A.G.add(g); continue; } A.box(1.3, s[0] === 'f' ? 0.9 : 1.4, 1.1, A.mat(s[0] === 'f' ? '#6B5A44' : '#54463A'), p.x, FL + (s[0] === 'f' ? 0.45 : 0.7), p.z); } A.stand = { x: KE.x, z: KE.z }; quiet(true, { x0: KE.x - 15, x1: KE.x + 15, z0: KE.z - 12, z1: KE.z + 12 }); },
       cam() { return KE.cam; },
       ready(A) { A.hint = 'שלב 1: הקישו על עמדה כדי להניח שם את הכלי. אתם בוחרים איפה — אבל מה שמקדימה חוסם את מה שמאחור'; },
       claim(f, A) {

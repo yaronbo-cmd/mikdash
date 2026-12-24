@@ -35,3 +35,13 @@ export function leafMat(kind) {
   const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.92, side: THREE.DoubleSide, alphaMap: mask(kind === 'cypress' ? 5 : 9, kind === 'cypress', kind === 'cypress' ? 130 : 105), alphaTest: 0.42, vertexColors: true }); m.userData.or = false;
   m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; m.customProgramCacheKey = () => 'etz10'; return m;
 }
+/* ── the great lamps of the women's court (object 38: a yellow pipe with four cones): a turned golden pillar — foot, drum, knops, calyx — its four arms
+ * bowed like boughs, open bowls at their heads. y runs from 0 to h (the bowls' rim). [Sukkah 5:2; the pillar's turning: המחשה] */
+const lathe10 = (P, n = 20) => new THREE.LatheGeometry(P.map(([r, y]) => new THREE.Vector2(r, y)), n);
+export function lampPillar(h, r = 0.62) {
+  const P = [[0, 0], [2.3, 0], [2.35, 0.35], [2.05, 0.55], [1.95, 1.0], [1.45, 1.35], [1.3, 2.1], [1.62, 2.45], [1.62, 2.75], [1.05, 3.1], [0.95, 3.6]], n = 5, y0 = 4.2, y1 = h - 3.4;
+  for (let k = 0; k <= n; k++) { const y = y0 + (y1 - y0) * k / n, q = r * (1.12 - 0.3 * k / n); P.push([q, y - 0.75], [q * 1.55, y - 0.5], [q * 1.28, y - 0.32], [q * 2.05, y], [q * 1.28, y + 0.32], [q * 1.55, y + 0.5], [q * 0.98, y + 0.8]); if (k < n) P.push([q * 0.86, y + (y1 - y0) / n * 0.5]); }
+  P.push([0.55, h - 2.5], [0.7, h - 2.2], [1.15, h - 1.5], [1.35, h - 1.1], [1.2, h - 1.05], [0.5, h - 1.5], [0, h - 1.5]); return lathe10(P, 22);
+}
+export function lampArm(dx, dz, h) { const L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, c = new THREE.CatmullRomCurve3([[0.3, -4.2], [L * 0.45, -3.9], [L * 0.86, -2.7], [L, -0.75]].map(([d, y]) => new THREE.Vector3(ux * d, h + y, uz * d))); return new THREE.TubeGeometry(c, 14, 0.2, 8); }
+export const lampBowl = () => lathe10([[0, -0.75], [0.3, -0.72], [0.34, -0.62], [0.66, -0.46], [0.92, -0.16], [1.0, 0], [0.92, 0], [0.8, -0.18], [0.5, -0.38], [0, -0.42]], 20);

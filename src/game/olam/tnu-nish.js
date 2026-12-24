@@ -28,6 +28,13 @@ export function tick(g) { if (!g) return; const t = performance.now() / 1000; fo
 export const loaf = (T, r, s = 1) => { const m = mound(T, r, r * 0.42, '#C8964E', s, 0.1); m.castShadow = true; return m; };
 const vessel = (id, h, o = {}) => kliMesh(id, { h, ...o });
 
+/** the laver's base (Ex 30:18 "וכנו נחושת"): it stands on it between the washings and is not a bucket on ropes; y0 the pavement, y1 its bottom */
+export function kan(T, g, x, z, y0, y1, r, pit) {
+  if (pit) { const w = pit[2] - pit[0] + 0.7, d = pit[3] - pit[1] + 0.1, n = Math.max(3, Math.round(d / 0.62)); for (let i = 0; i < n; i++) { const q = logOf(T, w, 0.17, 'egoz', 0, i + 3); q.scale.set(1, 0.7, 1.7); put(g, q, (pit[0] + pit[2]) / 2, y0 + 0.43, pit[1] + d * (i + 0.5) / n); } y0 += 0.53; }   // (by day the pit it sinks into at night lies under planks)
+  const h = y1 - y0; if (!(h > 0.15)) return; const m = new T.MeshStandardMaterial({ color: '#9A5A2E', metalness: 0.55, roughness: 0.42 });
+  const P = [[1.18, 0], [1.2, 0.1], [1.05, 0.16], [0.78, 0.3], [0.62, 0.5], [0.66, 0.66], [0.9, 0.84], [1.06, 0.93], [1.08, 1], [0, 1]].map(([a, b]) => new T.Vector2(a * r, b * h)); const b = new T.Mesh(new T.LatheGeometry(P, 40), m); b.castShadow = b.receiveShadow = true; put(g, b, x, y0, z);
+  for (const k of [0.13, 0.52]) { const q = new T.Mesh(new T.TorusGeometry((k < 0.2 ? 1.1 : 0.65) * r, 0.05, 8, 40), m); q.rotation.x = Math.PI / 2; q.position.set(x, y0 + k * h, z); g.add(q); }
+}
 export function w7(T, g, { ash, pyre, D, P, TOP, FL, U, MAR }) {
   if (ash) put(g, ashHeap(T, 0.95, 0.42, 3), D.place.x, FL, D.place.z);
   if (!pyre) return;

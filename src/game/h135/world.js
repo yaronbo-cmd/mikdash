@@ -96,7 +96,7 @@ function kiyor(X, Mt, st) {
   const bot = new T.Mesh(new T.CircleGeometry(K.r0, 32), Mt.y12copperIn); bot.rotation.x = -Math.PI / 2; bot.position.y = 0.05; g.add(bot);
   const lip = new T.Mesh(new T.TorusGeometry(K.r1, 0.06, 6, 40), Mt.y12copper); lip.rotation.x = Math.PI / 2; lip.position.y = K.h; g.add(lip);
   // the sun ring and the moon ring, engraved inside (ChatGPT): the morning's full level and the evening's
-  const rIn = (y) => K.r0 + (K.r1 - K.r0) * Math.pow((y - K.y0) / K.h, 1.4) - 0.02;
+  const rIn = (y) => K.r0 + (K.r1 - K.r0) * Math.pow((y - K.y0) / K.h, 1.4) - 0.07;   // (tzevet-10: at 0.02 the engraved ring broke through the outer wall as a white dashed line)
   for (const [y, m] of [[S12.rings.sun, Mt.y12ring], [S12.rings.moon, Mt.y12ringMoon]]) { const r = new T.Mesh(new T.TorusGeometry(rIn(y), 0.025, 4, 48), m); r.rotation.x = Math.PI / 2; r.position.y = y - K.y0; g.add(r); }
   // the water inside (full to the sun ring by day; the evening's to the moon ring is the act's)
   const wm = new T.MeshStandardMaterial({ color: '#3E7E8C', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8 });

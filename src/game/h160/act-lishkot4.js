@@ -19,14 +19,37 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const shelfOf = (X) => { try { return X.M.st.shelf || {}; } catch (e) { return {}; } };
 
 /* ───────── לחם הפנים ───────── */
+/** ── tzevet-10 ── the golden mould on the table itself: its two walls rise with the thumbs and the dough rises with them; a cord marks the height */
+function bake(A, x, y, z) {
+  const T = A.T, g = new T.Group(), gold = new T.MeshStandardMaterial({ color: '#C9A23A', metalness: 0.65, roughness: 0.35 }), dough = new T.MeshStandardMaterial({ color: '#EAD9B4', roughness: 0.95 }), H = 1.15, W = 2.2, D0 = 1.1;
+  const part = (w, h, d, m, r = 0.05) => { const q = new T.BoxGeometry(w, h, d, 8, 3, 6), P = q.attributes.position; for (let i = 0; i < P.count; i++) { const a = P.getX(i) / w * 2, b = P.getZ(i) / d * 2, c = P.getY(i); if (m === dough) P.setY(i, c + (c > 0 ? 0.05 * Math.sin(a * 5 + b * 3) : 0)); P.setX(i, P.getX(i) * (1 - r * b * b * b * b)); } q.computeVertexNormals(); const o = new T.Mesh(q, m); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  const base = part(W + 0.2, 0.08, D0 + 0.12, gold); base.position.y = 0.05; const flat = part(W - 0.1, 0.16, D0, dough); flat.position.y = 0.17;
+  const wall = [-1, 1].map((s) => { const k = new T.Group(); k.position.set(s * W / 2, 0.08, 0); g.add(k); const o = part(0.07, H, D0 + 0.12, gold), d = part(0.17, H * 0.95, D0, dough); o.position.set(s * 0.05, H / 2, 0); d.position.set(-s * 0.08, H / 2, 0); k.add(o, d); return k; });
+  const horn = [-1, 1].map((s) => { const h = part(0.16, 0.4, 0.2, dough); h.visible = false; h.position.x = s * (W / 2 - 0.08); return h; });
+  const cord = [-1, 1].map((s) => { const c = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, D0 + 0.8, 6), new T.MeshBasicMaterial({ color: '#C22A2A' })); c.rotation.x = Math.PI / 2; c.position.set(s * (W / 2 + 0.16), 0.08 + H * 0.6, 0); g.add(c); return c; });
+  g.position.set(x, y, z); A.G.add(g);
+  return { sync(D) { const on = D.phase === 'mold'; for (const s of [0, 1]) { wall[s].scale.y = Math.max(0.12, on ? D.wall[s] : 1); horn[s].visible = on && D.lv === 3 && D.horns[s] > 0.05; horn[s].scale.y = Math.max(0.1, D.horns[s] || 0); horn[s].position.y = 0.08 + H * D.wall[s] + 0.2 * (D.horns[s] || 0); cord[s].visible = on; } g.visible = on; } };
+}
+/** the oven's mouth, embers under it */
+function ovenMouth(g, x, y, t) {
+  g.save(); const c = g.createRadialGradient(x, y + 30, 20, x, y, 200); c.addColorStop(0, '#C98A58'); c.addColorStop(1, '#7A4526'); g.fillStyle = c; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 20; g.beginPath(); g.ellipse(x, y, 200, 122, 0, 0, 7); g.fill(); g.shadowColor = 'transparent';
+  const q = g.createRadialGradient(x, y + 70, 10, x, y, 170); q.addColorStop(0, `rgb(255,${150 + 25 * Math.sin(t * 5) | 0},60)`); q.addColorStop(0.45, '#A8390E'); q.addColorStop(1, '#1E0E08'); g.fillStyle = q; g.beginPath(); g.ellipse(x, y + 6, 168, 96, 0, 0, 7); g.fill(); g.clip();
+  for (let i = 0; i < 46; i++) { const a = x - 160 + (i * 73) % 320, b = y + 72 + (i * 31) % 34, k = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7); g.fillStyle = `rgb(${200 + 55 * k | 0},${50 + 90 * k | 0},${16 + 20 * k | 0})`; g.beginPath(); g.ellipse(a, b, 7 + i % 6, 5 + i % 4, i, 0, 7); g.fill(); } g.restore();
+}
+/** a loaf of the shewbread, its foot at y: a floor and two walls folded up (Menachot 94b "כתיבה פרוצה"); k: 0 white … 1 golden */
+function panimPic(g, x, y, w, k, glow) {
+  const c = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * k)), S = (a) => `rgb(${a})`, hi = c([250, 243, 224], [226, 164, 84]), lo = c([214, 200, 170], [148, 84, 34]), h = w * 0.52, t = w * 0.15; g.save(); if (glow) { g.shadowColor = '#FFD24A'; g.shadowBlur = 18; }
+  const q = g.createLinearGradient(0, y - h, 0, y); q.addColorStop(0, S(hi)); q.addColorStop(1, S(lo)); g.fillStyle = q; g.beginPath(); g.moveTo(x - w / 2, y - 4); g.quadraticCurveTo(x - w / 2 - 3, y - h * 0.6, x - w / 2 + 1, y - h); g.quadraticCurveTo(x - w / 2 + t * 0.6, y - h - 6, x - w / 2 + t, y - h + 2); g.quadraticCurveTo(x - w / 2 + t + 2, y - t * 1.6, x - w / 2 + t * 1.7, y - t); g.lineTo(x + w / 2 - t * 1.7, y - t); g.quadraticCurveTo(x + w / 2 - t - 2, y - t * 1.6, x + w / 2 - t, y - h + 2); g.quadraticCurveTo(x + w / 2 - t * 0.6, y - h - 6, x + w / 2 - 1, y - h); g.quadraticCurveTo(x + w / 2 + 3, y - h * 0.6, x + w / 2, y - 4); g.quadraticCurveTo(x, y + 5, x - w / 2, y - 4); g.fill();
+  g.shadowColor = 'transparent'; g.lineWidth = 1.5; g.strokeStyle = 'rgba(90,50,20,.6)'; g.stroke(); g.fillStyle = `rgba(110,56,18,${0.35 * k})`; for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse(x - w * 0.42 + (i * 37 % 84) / 100 * w, y - 3 - (i * 13 % 9), 3 + i % 3, 1.6, 0.2, 0, 7); g.fill(); } g.restore();
+}
 export const LECHEM_ACT = stationAct({
   k: 'lechem', walk: 'לשכת לחם הפנים · בית גרמו', quiet: false,
   stand: { x: LC.door.x + 3, z: LC.door.z + 4 },
   model: (lv, n) => makeLechem({ lv, n }),
   place: () => ({ x: LC.door.x, y: FL + 2, z: LC.door.z }),
   cam: () => LC.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); if (TNUOT) { const t = tableMesh(A.T, 4, 2, 1.35); t.position.set(LC.door.x - 1, FL, LC.door.z + 2); A.G.add(t); } else A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
-  frame(dt, A, D) { D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) D.raise(s, f.data.h0 + (f.y0 - f.y) / 220); } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); if (TNUOT) { const t = tableMesh(A.T, 4, 2, 1.35); t.position.set(LC.door.x - 1, FL, LC.door.z + 2); A.G.add(t); S.b10 = bake(A, LC.door.x - 1, FL + 1.35, LC.door.z + 2); } else A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
+  frame(dt, A, D, S) { if (S.b10) S.b10.sync(D); D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) D.raise(s, f.data.h0 + (f.y0 - f.y) / 220); } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'mold') { const left = f.x < A.W / 2, horn = D.lv === 3 && f.y < A.H / 2; const side = left ? 0 : 1; f.data = { h0: horn ? D.horns[side] : D.wall[side] }; return (horn ? 'h' : 'w') + (left ? 'l' : 'r'); }
@@ -44,13 +67,14 @@ export const LECHEM_ACT = stationAct({
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
     A.text(`זוג ${D.pi + 1} מתוך ${D.pairs}`, cx, 140, { px: 16 });
-    if (D.phase === 'mold') { const h = 150; [0, 1].forEach((s) => { const x = cx + (s ? 90 : -110); A.rr(x, cy + 60 - h * D.wall[s], 20, h * D.wall[s], 6, '#C9A23A', '#8A6A2A', 2); if (D.lv === 3) A.rr(x + (s ? 0 : 10), cy + 60 - h * D.wall[s] - 40 * D.horns[s], 10, 40 * D.horns[s], 4, '#E9C46A'); }); A.rr(cx - 90, cy + 40, 180, 20, 8, '#D9B878'); A.seg({ x: cx - 130, y: cy + 60 - h * 0.6 }, { x: cx + 130, y: cy + 60 - h * 0.6 }, 'rgba(255,255,255,.4)', 2, [6, 6]); S.bt = [{ ...bigBtn(A, cx, A.H - 70, '🔥', 'אפו', Math.min(...D.wall) >= 0.6, 36), go: () => D.setMold() }]; }
+    if (D.phase === 'mold') { const h = 150; if (!S.b10) [0, 1].forEach((s) => { const x = cx + (s ? 90 : -110); A.rr(x, cy + 60 - h * D.wall[s], 20, h * D.wall[s], 6, '#C9A23A', '#8A6A2A', 2); if (D.lv === 3) A.rr(x + (s ? 0 : 10), cy + 60 - h * D.wall[s] - 40 * D.horns[s], 10, 40 * D.horns[s], 4, '#E9C46A'); }); if (!S.b10) A.rr(cx - 90, cy + 40, 180, 20, 8, '#D9B878'); if (!S.b10) A.seg({ x: cx - 130, y: cy + 60 - h * 0.6 }, { x: cx + 130, y: cy + 60 - h * 0.6 }, 'rgba(255,255,255,.4)', 2, [6, 6]); S.bt = [{ ...bigBtn(A, cx, A.H - 70, '🔥', 'אפו', Math.min(...D.wall) >= 0.6, 36), go: () => D.setMold() }]; }
     if (D.phase === 'oven') {   // (rule 67 r1: no bar and no window: the colour through the oven's mouth; waiting never burns)
+      if (S.b10) { ovenMouth(A.g, cx, cy + 10, A.t); for (let i = 0; i < 2; i++) panimPic(A.g, cx + (D.at[i] ? 70 : -70), cy + 44, 104, Math.min(1, D.b[i] / 1.1), D.gold(i)); return; }   // ── tzevet-10 ──
       A.rr(cx - 170, cy - 70, 340, 170, 80, '#3A2418', '#8A5A3A', 6); A.rr(cx - 150, cy - 40, 300, 120, 60, `rgba(255,${120 + 40 * Math.sin(A.t * 3) | 0},40,.35)`);
       if (D.lv > 1) A.text('🔥 חם', cx - 90, cy - 54, { px: 13 });
       for (let i = 0; i < 2; i++) { const k = Math.min(1, D.b[i] / 1.1), x = cx + (D.at[i] ? 70 : -70); A.rr(x - 55, cy, 110, 44, 16, `rgb(${235 - 25 * k | 0},${225 - 85 * k | 0},${190 - 140 * k | 0})`, D.gold(i) ? '#FFD24A' : 'rgba(80,50,20,.6)', D.gold(i) ? 4 : 2); }
     }
-    if (D.phase === 'rada') { A.text('⟵ 🍞 ⟵', cx, cy, { px: 40, stroke: false }); A.button(A.left().x, A.left().y, 40, '👍'); A.button(A.right().x, A.right().y, 40, '👍'); }
+    if (D.phase === 'rada') { if (S.b10) { A.text('⟵', cx + 104, cy, { px: 44 }); A.text('⟵', cx - 104, cy, { px: 44 }); panimPic(A.g, cx, cy + 26, 120, 1); } else A.text('⟵ 🍞 ⟵', cx, cy, { px: 40, stroke: false }); A.button(A.left().x, A.left().y, 40, '👍'); A.button(A.right().x, A.right().y, 40, '👍'); }
   },
 });
 

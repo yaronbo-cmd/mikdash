@@ -5,6 +5,7 @@
 // Levels: Temple Mount 0 · Chel & Ezrat Nashim 6 (12 steps × ½) · Ezrat Yisrael 13.5 (15 steps × ½)
 //         Ezrat Kohanim 16 (+2½, R. Eliezer b. Yaakov) · Heichal floor 22 (12 steps × ½, אוטם 6)
 // Every piece is routed into one of the 15 build stages (B.stage(id)); see PROJECT.md §6.
+import { lampPillar, lampArm, lampBowl } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
 import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
@@ -661,11 +662,13 @@ export const MENOROT = [[58, -26], [58, 26], [89, -26], [89, 26]];
 const LAD7 = (() => { try { return !/[?&#]mnof=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 export function buildMenorot(B) {
   for (const [x, z] of MENOROT) {
+    if (OR) { B.geo('gold', lampPillar(49.3).translate(x, 6, z), -999); for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) { B.geo('gold', lampArm(dx, dz, 49.3).translate(x, 6, z), -999); B.geo('gold', lampBowl().translate(x + dx, 55.3, z + dz), -999); } } else {   // ── tzevet-10 ── (olam/tnu-etz.js)
     B.cyl('gold', x, 6, z, 1.1, 2.1, 2, 16, -999);
     B.cyl('gold', x, 8, z, 0.45, 0.55, 46, 10, -999);
     B.box('gold', x - 3.2, 53.8, z - 0.3, x + 3.2, 54.4, z + 0.3, -999);
     B.box('gold', x - 0.3, 53.8, z - 3.2, x + 0.3, 54.4, z + 3.2, -999);
     for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) B.cyl('gold', x + dx, 54.4, z + dz, 0.95, 0.55, 0.9, 12, -999);
+    }
     if (LAD7) {   // ── tzevet-10 ── (two poles in one line with no rung between them: now a ladder, its head at the east cup)
       const cx = x + 6.6, tx = Math.tan(0.12);
       for (const s of [-0.6, 0.6]) { const g = new THREE.CylinderGeometry(0.11, 0.13, 50, 6); g.rotateZ(0.12); g.translate(cx, 30, z + s); B.geo('cedar', g, -999); }

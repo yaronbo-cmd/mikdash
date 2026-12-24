@@ -15,7 +15,7 @@ import { loadKli } from '../dmuyot/kelim.js';
 const BODY = { K: ['kohen-shura', 'naar-zakan-kehuna', 'kohen-tzair-bahir', 'naar-kehuna', 'kohen-tzair-kehe'], KM: ['kohen-memune'], KG: ['kohen-gadol-zahav'], Lg: ['levi-shoer'], Ls: ['levi-meshorer'],
   I: ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken'], IW: ['isha-ola-regel', 'olat-regel', 'naara-chag'], C: ['yalda-a', 'yeled-kehe', 'yalda-b'], W: ['uman-bniya', 'naar-zakan-avoda', 'banai-chason'] };
 const SMALL = { 'yalda-a': 0.72, 'yalda-b': 0.66, 'yeled-kehe': 0.74 };
-const DO = { stand: null, 'bent work': 'bent', 'kneel work': 'kneel', carry: 'carry', lever: 'push', blow: 'horn', signal: 'signal', sit: 'sit', sleep: 'sit' };
+const DO = { stand: null, talk: 'talk', 'bent work': 'bent', 'kneel work': 'kneel', carry: 'carry', lever: 'push', blow: 'horn', signal: 'signal', sit: 'sit', sleep: 'sit' };
 /** the works of the building stages with nobody at them → [bodies, act] */
 const AIDES = { sgira: [['banai-chason', 'uman-bniya'], 'bent'], maalot: [['uman-bniya', 'naar-zakan-avoda'], 'bent'], ot: [['uman-bniya', 'naar-avoda'], 'bent'], hash: [['banai-chason', 'naar-zakan-avoda'], 'push'],
   kanaf: [['uman-bniya', 'naar-zakan-avoda'], 'hammer'], bariach: [['banai-chason', 'uman-bniya'], 'push'], neila: [['levi-shoer', 'levi-shoer'], 'push'] };

@@ -7,7 +7,7 @@
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeChatat, makeYoledet, CT } from './m-cards4.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
-import { chatatMan, hornCam, yoledetMen, NIKCAM } from './yad160b.js';   // ── bamai-3 ──
+import { chatatMan, hornCam, hornWay, yoledetMen, NIKCAM } from './yad160b.js';   // ── bamai-3 ──
 import { stationAct, S4, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit160.js';
 
 const K4 = S4.card4;
@@ -25,7 +25,7 @@ export const CHATAT_ACT = stationAct({
   place: () => ({ x: -38, y: K4.sovev, z: -3.5 }),
   cam: (A, D) => (D.phase === 'check' ? K4.cam.gate : GOVA1 && D.phase !== 'eat' ? hornCam(K4, (D.phase === 'horns' && D.horn()) || (D.phase === 'rest' ? 'sw' : 'se')) : K4.cam.sovev),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + (PB ? 0.3 : 1.5), K4.sovev, K4.corners.se.z + (PB ? 0.8 : 1.5)); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); if (GOVA1) S.men9 = chatatMan(A, S, K4); },
-  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
+  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D); const w = S.way9; if (w && (w.t -= dt) <= 0) { S.way9 = null; try { (X || A.X).shot(w.eye, w.aim, 0.8); } catch (e) { /* */ } } },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase !== 'horns') return null;
@@ -38,7 +38,7 @@ export const CHATAT_ACT = stationAct({
     if (f.role === 'wipe') { if (Math.abs(f.x - f.x0) < 30) { A.pop(A.W / 2, 164, 'קנחו: גררו לאורך שפת המזרק'); return; } D.touch(null, 'wipe'); A.snd('ui'); }
   },
   on: {
-    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn], dx = Math.sign(c.x + 38), dz = Math.sign(c.z + 3.5); try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); if (GOVA1) { S.gift9(e.horn); const h = D.phase === 'horns' && D.horn(), q = h && hornCam(K4, h); if (q) X.shot(q.eye, q.aim, 1.6); } else X.shot([c.x + dx * 12, K4.sovev + 9, c.z + dz * 12], [c.x, K4.sovev + 1, c.z], 0.9); } catch (er) { /* */ } },   // (the camera goes round the altar with the gifts)
+    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn], dx = Math.sign(c.x + 38), dz = Math.sign(c.z + 3.5); try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); if (GOVA1) { S.gift9(e.horn); const h = D.phase === 'horns' && D.horn(); if (h && h !== e.horn) S.way9 = hornWay(A, X, K4, e.horn, h); } else X.shot([c.x + dx * 12, K4.sovev + 9, c.z + dz * 12], [c.x, K4.sovev + 1, c.z], 0.9); } catch (er) { /* */ } },   // (the camera goes round the altar with the gifts)
     returned(e, A) { A.pop(A.W / 2, 164, 'זכר הוחזר. חטאת יחיד: נקבה'); }, wrongAnimal(e, A) { A.pop(A.W / 2, 164, 'זה זכר: חטאת יחיד היא נקבה', '#FFC0A0'); },
     goodOne(e, A) { A.pop(A.W / 2, 164, 'זו נקבה: היא כשרה', '#FFC0A0'); }, notNorth(e, A) { A.pop(A.W / 2, 164, 'שחיטתה בצפון', '#FFC0A0'); },
     notSouth(e, A) { A.pop(A.W / 2, 164, 'השיריים על יסוד דרומי', '#FFC0A0'); }, ate(e, A, D, S, X) { A.snd('fanfare'); },

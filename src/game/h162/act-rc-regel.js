@@ -16,7 +16,7 @@ import { person, hands } from './voice162.js';
 import { altarPanel, homePanel, homeTable, homeSeat, plate } from '../olam/tnu-panel.js'; import { OR } from '../olam/tnu-or.js'; import * as MSU from '../olam/tnu-masua.js';   // ── tzevet-10 ──
 import { TNUOT as TN10 } from '../dmuyot/tnuot.js';
 import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill as hill0 } from './kit162.js';
-import { GOVA1 } from '../dmuyot/gova.js'; import { musafRcMen, RCCAM } from './yad162.js';   // ── bamai-3 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { musafRcMen, RCCAM, regelMen, REGCAM } from './yad162.js';   // ── bamai-3 ──
 
 const PR = S6.par, RG = S6.regel;
 
@@ -152,8 +152,8 @@ export const REGEL_ACT = stationAct({
   stand: { x: RG.gate.x - 3, z: RG.gate.z }, quiet: { x0: -12, x1: 8, z0: -10, z1: 10 },
   model: (lv, n) => makeRegel({ lv, n }),
   place: () => ({ x: RG.gate.x, y: FL + 2, z: RG.gate.z }),
-  cam: () => RG.cam,
-  build(A, D, S) { S.fam = [0, 1, 2].map((i) => { const k = kohenMesh(A, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0'][i] }); k.position.set(RG.gate.x + 3 + i, FL, RG.gate.z + 2 - i); return k; }); },
+  cam: () => (GOVA1 ? REGCAM(RG) : RG.cam),
+  build(A, D, S) { S.fam = [0, 1, 2].map((i) => { const k = kohenMesh(A, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0'][i] }); k.position.set(RG.gate.x + 3 + i, FL, RG.gate.z + 2 - i); return k; }); if (GOVA1) S.men9 = regelMen(A, S, RG); },
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
       if (hitBtn(f, S.send)) { const r = D.send(); A.snd(r === 'enter' ? 'starPop' : 'thud'); return null; }
@@ -175,7 +175,7 @@ export const REGEL_ACT = stationAct({
     }
     if ((f.role === 'tn' || f.role === 'tn2') && D.phase === 'kohen') { const other = A.has(f.role === 'tn' ? 'tn2' : 'tn'); const d = dirOf(f); if (other && d) { const r = D.act(d); A.snd(r === 'ok' || r === 'next' || r === 'lift' ? 'pop' : 'ui'); } }
   },
-  frame(dt, A, D) { if (D.phase === 'lift') { const a = A.has('lift'), b = A.has('lift2'); if (a && b) D.lift(clamp(((a.y0 - a.y) + (b.y0 - b.y)) / 2 / 160, 0, 1)); } },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (D.phase === 'lift') { const a = A.has('lift'), b = A.has('lift2'); if (a && b) D.lift(clamp(((a.y0 - a.y) + (b.y0 - b.y)) / 2 / 160, 0, 1)); } },
   on: {
     bounce(e, A) { A.buzz(25); A.pop(A.W / 2, 164, { purse: 'הצרור נקרע: אין די מעות', noOlah: 'עולת ראייה: לפחות בהמה אחת למזבח', noChagiga: 'חגיגה: לפחות בהמה אחת לשולחן', emptyPlate: 'סבתא עם צלחת ריקה: חסר בשר לשמחה', maaser: 'ראייה וחגיגה באות מן החולין, לא מן המעשר' }[e.why] || '', '#FFC0A0'); },
     brow(e, A) { A.pop(A.W / 2, 194, 'הממונה מרים גבה: הצרור עדיין תפוח', '#FFE9C0'); },
@@ -221,7 +221,7 @@ export const REGEL_ACT = stationAct({
     A.text(F.he, A.W / 2, 150, { px: 16 });
     F.beasts.forEach((b, j) => { const p = beastPos(A, D, j); const f = A.has('beast'); const drag = f && f.data.j === j && !f.data.tap; const q = drag ? f : p; A.text(b === 'par' ? '🐂' : '🐑', q.x, q.y, { px: OR ? (b === 'par' ? 74 : 50) : b === 'par' ? 40 : 30 }); if (D.lv >= 3 && (D.put[j] === 'chagiga' || D.put[j] === 'simcha')) A.disc(q.x + 18, q.y + 16, 7, D.pay[j] === 'maaser' ? '#3AA05A' : '#8A5A24'); });
     if (D.phase === 'choose') S.send = bigBtn(A, A.right().x, A.right().y - 20, '🚪', 'שלחו');
-    if (D.phase === 'kohen' && v.tables) { const n = D.kohen.length; A.text('🤲', A.W / 2 + [0, -40, 0, 0, 0][n] , A.H / 2 - [0, 0, 0, 40, 0][n], { px: 60 }); A.text('✋✋', A.W / 2, A.H / 2 + 50, { px: 30 }); }
+    if (D.phase === 'kohen' && v.tables && !S.men9) { const n = D.kohen.length; A.text('🤲', A.W / 2 + [0, -40, 0, 0, 0][n] , A.H / 2 - [0, 0, 0, 40, 0][n], { px: 60 }); A.text('✋✋', A.W / 2, A.H / 2 + 50, { px: 30 }); }
     if (D.phase === 'kohen' && !v.tables) bazich(A, A.W / 2, A.H / 2, 26, { blood: true });
   },
 });

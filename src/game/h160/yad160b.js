@@ -12,10 +12,16 @@ import { go, at, hands } from '../h159/yad159.js';
 
 const sg = (h) => [h.includes('e') ? 1 : -1, h.includes('s') ? 1 : -1];
 export const hornCam = (K4, h) => { const c = K4.corners[h], [sx, sz] = sg(h); return { eye: [c.x - sx * 6.4, K4.sovev + 3.7, c.z + sz * 7.6], aim: [c.x - sx * 1.1, K4.sovev + 2.1, c.z + sz * 0.1] }; };
+/** the eye goes from horn to horn round the altar's outside; a straight way passed through the stone */
+export function hornWay(A, X, K4, a, b) {
+  const p = hornCam(K4, a), q = hornCam(K4, b), u = K4.corners[a], v = K4.corners[b], cx = (K4.corners.nw.x + K4.corners.se.x) / 2, cz = (K4.corners.nw.z + K4.corners.se.z) / 2, mx = (u.x + v.x) / 2, mz = (u.z + v.z) / 2, side = Math.abs(u.x - v.x) < 1;
+  const eye = side ? [mx + Math.sign(mx - cx) * 13, Math.max(p.eye[1], q.eye[1]) + 1.5, mz] : [mx, Math.max(p.eye[1], q.eye[1]) + 1.5, mz + Math.sign(mz - cz) * 13];
+  X.shot(eye, [mx, K4.sovev + 2.1, mz], 0.8); return { eye: q.eye, aim: q.aim, t: 0.8 };
+}
 export function chatatMan(A, S, K4) {
   const T = A.T, k = S.k, H = hands(T, k), Y = K4.sovev, bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), blood = new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 }), marks = {}, v = new T.Vector3();
   A.G.add(bowl); const red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), blood); A.G.add(red);
-  const st = (h) => { const c = K4.corners[h], [sx, sz] = sg(h); return { x: c.x - sx * 1.25, z: c.z + sz * 0.52, yaw: Math.atan2(sx * 0.55, -sz * 0.75), out: { x: c.x + sx * 0.5, z: c.z + sz * 0.5 }, horn: { x: c.x - sx * 0.52, z: c.z + sz * 0.03 } }; };
+  const st = (h) => { const c = K4.corners[h], [sx, sz] = sg(h); return { x: c.x - sx * 1.25, z: c.z + sz * 0.86, yaw: Math.atan2(sx * 0.8, -sz * 0.6), out: { x: c.x + sx * 0.8, z: c.z + sz * 0.8 }, horn: { x: c.x - sx * 0.52, z: c.z + sz * 0.03 } }; };
   let cur = 'se', way = [], t = 0, dn = 0; { const p = st('se'); k.position.set(p.x, Y, p.z); k.rotation.y = p.yaw; }
   S.gift9 = (h) => { if (marks[h]) return; const p = st(h), m = new T.Mesh(new T.CircleGeometry(0.16, 12).scale(0.8, 2.1, 1), blood); m.position.set(p.horn.x, 25.25, p.horn.z + sg(h)[1] * 0.02); if (sg(h)[1] < 0) m.rotation.y = Math.PI; marks[h] = m; A.G.add(m); };
   return (dt, D) => {

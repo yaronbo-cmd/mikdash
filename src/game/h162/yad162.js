@@ -5,7 +5,7 @@
  *                (they were small drawings on a grey stripe)
  * Each maker gives a function called once a frame; off with ?gova=0. */
 import { FL, kohenMesh } from './kit162.js';
-import { kliMesh } from '../dmuyot/kelim.js';
+import { kliMesh } from '../dmuyot/kelim.js'; import { ambientDmut } from '../dmuyot/index.js';
 import { share } from '../olam/tnu-ezrach.js';
 import { go, at, hands, ease } from '../h159/yad159.js';
 
@@ -50,7 +50,8 @@ export function sefalimMan(A, S, SF) {
   const water = new T.MeshStandardMaterial({ color: '#9CCBEF', roughness: 0.08, transparent: true, opacity: 0.82 }), wine = new T.MeshStandardMaterial({ color: '#5E1230', roughness: 0.15 });
   (two ? [-0.62, 0.62] : [0]).forEach((dx, i) => {
     const bowl = kliMesh('51-sefel-v3', { h: 0.72, metal: 1 }), f = new T.Group(), q = kliMesh('50-tzlochit-v3', { h: 0.86, metal: 0.9 }), top = new T.Mesh(new T.CircleGeometry(0.3, 28).rotateX(-Math.PI / 2), i ? wine : water), st = new T.Mesh(new T.CylinderGeometry(0.03, 0.02, 1, 9), i ? wine : water);
-    { const c = bowl.userData.kli; c.ready && c.ready.then(() => c.mats.forEach((m) => m.color.set('#DCE2EA'))); if (i) { const c2 = q.userData.kli; c2.ready && c2.ready.then(() => c2.mats.forEach((m) => m.color.set('#DCE2EA'))); } } bowl.position.set(C.x + dx, C.y, z); q.position.y = -0.43; f.add(q); A.G.add(bowl, f, top, st); bowl.visible = top.visible = st.visible = f.visible = false; M.push({ bowl, f, top, st, x: C.x + dx, tip: 0, s: i ? -1 : 1 });
+    { const c = bowl.userData.kli; c.ready && c.ready.then(() => c.mats.forEach((m) => { m.map = null; m.color.set('#D3D9E2'); m.metalness = 0.62; m.roughness = 0.34; m.needsUpdate = true; })); if (i) { const c2 = q.userData.kli; c2.ready && c2.ready.then(() => c2.mats.forEach((m) => m.color.set('#DCE2EA'))); } } bowl.position.set(C.x + dx, C.y + 0.16, z); { const st9 = new T.Mesh(new T.CylinderGeometry(0.3, 0.36, 0.4, 20), new T.MeshStandardMaterial({ color: '#E4DED0', roughness: 0.85 })); st9.position.set(C.x + dx, C.y + 0.2, z); st9.castShadow = st9.receiveShadow = true; A.G.add(st9); }   /* (its nose stands in a stone ring: on its nose alone it hung in the air) */
+    q.position.y = -0.43; f.add(q); A.G.add(bowl, f, top, st); bowl.visible = top.visible = st.visible = f.visible = false; M.push({ bowl, f, top, st, x: C.x + dx, tip: 0, s: i ? -1 : 1 });
   });
   let up = 0.4, t = 0; const reach0 = k.userData.dmutReach;
   return (dt, D) => {
@@ -58,8 +59,8 @@ export function sefalimMan(A, S, SF) {
     k.position.set(C.x, C.y, z - 1.25); k.rotation.y = 0; k.userData.dmutAct = 'idle'; up += (Math.max(0, Math.min(1, D.hands)) * 0.75 - up) * Math.min(1, dt * 5); H.on = true; H.palm = false;
     M.forEach((m, i) => {
       const c = D.cups[i]; if (!c) return; const run = c.eff > 0.02 && c.src > 0; m.tip += ((run ? 0.75 + 0.5 * c.eff : 0) - m.tip) * Math.min(1, dt * 9);
-      const y = C.y + 1.75 + up + 0.02 * Math.sin(t * 1.7 + i); m.f.position.set(m.x - m.s * 0.42 - (two ? 0 : 0.05), y, z - 0.12); m.f.rotation.set(0, 0, -m.s * m.tip);   /* (the neck leans in over the bowl, away from his face) */
-      m.top.visible = c.lvl > 0.01; m.top.position.set(m.x, C.y + 0.32 + 0.33 * Math.min(1, c.lvl), z); m.top.scale.setScalar(0.72 + 0.28 * Math.min(1, c.lvl));
+      const y = C.y + 1.85 + up + 0.02 * Math.sin(t * 1.7 + i); m.f.position.set(m.x - m.s * 0.42 - (two ? 0 : 0.05), y, z - 0.12); m.f.rotation.set(0, 0, -m.s * m.tip);   /* (the neck leans in over the bowl, away from his face) */
+      m.top.visible = c.lvl > 0.01; m.top.position.set(m.x, C.y + 0.5 + 0.31 * Math.min(1, c.lvl), z); m.top.scale.setScalar(0.72 + 0.28 * Math.min(1, c.lvl));
       const y1 = y + 0.43 * Math.cos(m.tip), x1 = m.f.position.x + m.s * 0.43 * Math.sin(m.tip), y0 = m.top.position.y; m.st.visible = run && m.tip > 0.5; if (m.st.visible) { v.set(m.x - x1, y0 - y1, z - m.f.position.z); const L = v.length(); m.st.scale.set(0.7 + 1.6 * c.eff, L, 0.7 + 1.6 * c.eff); m.st.position.set((x1 + m.x) / 2, (y1 + y0) / 2, (z + m.f.position.z) / 2); m.st.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), v.normalize()); }
     });
     const a = M[0].f.position, b = M[1] && M[1].f.position; H.R.set(a.x - (b ? 0.05 : 0.2), a.y - 0.08, a.z - 0.12); if (b) H.L.set(b.x + 0.05, b.y - 0.08, b.z - 0.12); else H.L.set(a.x + 0.16, a.y - 0.24, a.z - 0.1);
@@ -86,5 +87,27 @@ export function pachMan(A, S, D0) {
     M.forEach((m, i) => { m.u += ((i === s ? 1 : 0) - m.u) * Math.min(1, dt * 6); if (m.u < 0.002) m.u = 0; m.q.position.lerpVectors(m.home, to, m.u); m.q.position.y += 0.35 * 4 * m.u * (1 - m.u) * 0.6; });
     if (h) { const p = M[s].q.position; H.R.set(p.x + 0.1, p.y + 0.24, p.z + 0.14); } else at(k, H.R, 0.55, 0.32, 1.75 + 0.04 * Math.sin(t)); at(k, H.L, 0.72, -0.3, 2.3 + 0.02 * Math.sin(t * 2)); H.on = true; H.palm = false;
     lamp.position.set(H.L.x, H.L.y + 0.06, H.L.z); fl.position.set(H.L.x, H.L.y + 0.27, H.L.z); fl.scale.y = 1 + 0.16 * Math.sin(t * 13) + 0.1 * Math.sin(t * 21); li.position.set(fl.position.x, fl.position.y + 0.1, fl.position.z); li.intensity = 16 + 1.8 * Math.sin(t * 11);
+  };
+}
+
+/* ── the queue of the festival: a family comes in by Nikanor's gate and stands before the child: the father points where the beast he looks at
+   shall go, the mother holds the little one's hand, the grandfather leans on his staff, and the boy holds the lamb by its rope ── */
+export const REGCAM = (R) => ({ eye: [R.gate.x - 12.2, FL + 4.7, R.gate.z + 1.2], aim: [R.gate.x - 1.2, FL + 1.75, R.gate.z] });
+export function regelMen(A, S, R) {
+  const T = A.T, X0 = R.gate.x - 1.5, Z0 = R.gate.z, F = [['ole-regel', 0, 0, 1], ['isha-ola-regel', 1, 1.7, 1], ['yeled-kehe', -0.9, -2, 0.7], ['ole-regel-zaken', 1.6, -1, 0.97]].map(([id, dx, dz, s]) => { const k = kohenMesh(A, { robe: '#8A6A3A', id }); k.scale.multiplyScalar(s); k.position.set(X0 + 9 + dx, FL, Z0 + dz * 0.6); return { k, H: hands(T, k), dx, dz, s }; });
+  const ko = kohenMesh(A), Hk = hands(T, ko), lamb = new T.Group(), meat = share(1), rope = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1, 6), new T.MeshStandardMaterial({ color: '#9A7A4C', roughness: 0.95 })), staff = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 3.2, 8), new T.MeshStandardMaterial({ color: '#6A4A2C', roughness: 0.9 })), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), w = new T.Vector3();
+  try { ambientDmut(lamb, 'keves', 1.7); } catch (e) { /* */ } A.G.add(lamb, meat, rope, staff); ko.position.set(X0 - 1, FL, Z0 + 4.6); for (const k of S.fam) k.visible = false;
+  let t = 0, fi = 0, out = 0, side = 0, wx = 0, wy = 0;   /* (the share goes out, back, up and down with the child's own thumbs) */
+  return (dt, D) => {
+    t += dt; if (D.fi !== fi) { fi = D.fi; out = 1.6; } out = Math.max(0, out - dt); const wave = D.phase === 'kohen', shift = out > 0.8 ? 9 : 0;
+    const f = A.has('beast'), to = f ? Math.max(-1, Math.min(1, (f.x - A.W / 2) / (A.W * 0.3))) : 0; side += (to - side) * Math.min(1, dt * 5);
+    F.forEach((m, i) => { const fa = i === 0 && wave, x = X0 + m.dx + shift, z = Z0 + (fa ? -0.85 : m.dz); go(m.k, x, z, fa ? 0 : -Math.PI / 2 + 0.12 * Math.sin(t * 0.5 + i * 2), dt, i === 1 && !wave ? 'talk' : 'idle', shift ? 9 : 4.5); m.k.position.y = FL; m.H.on = i !== 1; });
+    go(ko, X0, wave ? Z0 + 0.95 : Z0 + 4.6, wave ? Math.PI : -Math.PI / 2 - 0.5, dt, 'idle', 5); ko.position.y = FL; Hk.on = wave;
+    const nk = wave ? D.kohen.length : 0; wx += ((nk === 1 ? -0.6 : nk === 2 ? 0.25 : 0) - wx) * Math.min(1, dt * 6); wy += ((nk === 3 ? 0.65 : nk === 4 ? -0.35 : 0) - wy) * Math.min(1, dt * 6); const mx = wx + 0.03 * Math.sin(t * 1.7), my = 2 + wy + 0.03 * Math.sin(t * 1.3), fa = F[0], b = F[2], g = F[3]; meat.visible = wave;
+    if (wave) { meat.position.set(X0 + mx, FL + my, Z0 + 0.05); fa.H.palm = Hk.palm = true; fa.H.R.set(X0 - 0.42 + mx, FL + my - 0.08, Z0 - 0.1); fa.H.L.set(X0 + 0.42 + mx, FL + my - 0.08, Z0 - 0.1); Hk.R.set(X0 + 0.36 + mx, FL + my - 0.14, Z0 + 0.2); Hk.L.set(X0 - 0.36 + mx, FL + my - 0.14, Z0 + 0.2); }
+    else { const p = fa.k; fa.H.palm = false; at(p, fa.H.R, 0.55, 0.5, 1.7); at(p, fa.H.L, 0.55, -0.5, 1.7); if (Math.abs(side) > 0.05) { const q = side < 0 ? 'L' : 'R', s = side < 0 ? -1 : 1; void s; fa.H[q].set(p.position.x - 0.55, FL + 2.75, p.position.z + side * 1.25); } else at(p, fa.H.R, 0.85, 0.3, 2.1 + 0.12 * Math.sin(t * 1.6)); }
+    lamb.position.set(b.k.position.x - 0.7, FL, b.k.position.z - 1.35); lamb.rotation.y = -Math.PI / 2 + 0.5 + 0.1 * Math.sin(t * 0.7);
+    at(b.k, b.H.R, 0.5, -0.05, 1.25); at(b.k, b.H.L, 0.55, -0.3, 1.2); v.copy(b.H.L); w.set(lamb.position.x - 0.45, FL + 1.25, lamb.position.z + 0.3); rope.position.copy(v).add(w).multiplyScalar(0.5); rope.scale.y = v.distanceTo(w); rope.quaternion.setFromUnitVectors(up, w.sub(v).normalize());
+    at(g.k, g.H.R, 0.6, 0.42, 1.95); at(g.k, g.H.L, 0.4, -0.3, 1.45); staff.position.set(g.H.R.x, FL + 1.6, g.H.R.z);
   };
 }

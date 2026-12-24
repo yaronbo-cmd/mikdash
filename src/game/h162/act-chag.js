@@ -48,6 +48,7 @@ function row3(A, D, S, y) {
   if (D.full) { const u = f ? clamp((f.x0 - f.x) / (A.W * 0.2), 0, 1) : 0, p = front(2).lerp(hand(1, 2, 0.6), u); t[2] = p; if (u > 0.5) t[1] = p; face[2] = u > 0.1 ? 1 : 3; b[1].set(p, D.full === 'silver', true); }
   if (D.empty) { const p = hand(0, 1, 0.6); t[0] = p; b[2].set(p, true, false); }
   if (pass) { const u = (A.t - S.passT) / 0.5, p = hand(1, 0, 0.2 + u); t[1] = p; face[1] = 0; if (!D.empty) b[2].set(p, D.color() !== 'silver', true); }
+  if (GOVA1) for (let i = 0; i < 5; i++) if (!t[i]) t[i] = hand(i, face[i], 0.42).add(new THREE.Vector3(0, -0.45 + 0.08 * Math.sin(A.t * (1.1 + 0.13 * i) + i * 2), 0));   /* (whoever waits holds his hands ready toward the next man; hanging arms made the row look asleep) */
   m.forEach((k, i) => { const q = m[face[i]].position, yaw = Math.atan2(q.x - k.position.x, q.z - k.position.z); let e = yaw - k.rotation.y; e = Math.atan2(Math.sin(e), Math.cos(e)); k.rotation.y += e * 0.12; });
   return true;
 }

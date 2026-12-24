@@ -9,6 +9,7 @@
  *    grass moves; a sunk grave → tap again: a lime ring; then the pit: pour, tamp with both thumbs, the cart rolls over.
  *  · הצאן: the finger is the shepherd: RIGHT drag = the push, LEFT up / down = the dog holds that side; the bridge, the field, the
  *    junction where the child's own caravan crosses. */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
 import { makeParochet, makeKaroz, makeDrachim, makeTzon, GROUPS, PR } from './m-lishkot5.js';
 import { stationAct, S5, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit161.js';
@@ -58,18 +59,32 @@ export const PAROCHET_ACT = stationAct({
 /* ───────── הכרוז ───────── */
 const G_NM = { kohanim: 'כהנים לעבודתכם', leviim: 'לויים לדוכנכם', israel: 'ישראל למעמדכם', yotzim: 'המשמרת היוצאת' };
 const G_IC = { kohanim: '👨‍🦲', leviim: '🎶', israel: '🧔', yotzim: '🚶' };
-const kzBox = (A, D) => { const L = D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS, w = Math.min(190, (A.W - 80) / L.length - 14); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w + 14) - w / 2, y: A.H / 2 - 40, w, h: 150 })); };
+// ── tzevet-9 ── the court itself answers him: six of each, standing about at first, and at their call each walks to his own post (they were faces in boxes)
+const KZ7 = { cam: { eye: [-20.5, FL + 11.5, 25], aim: [-9.5, FL + 1, -3] },
+  kohanim: { from: [-17, -7], to: (i) => [-20.4, 13 - i * 2.1, -Math.PI / 2], id: (i) => ['kohen-shura', 'naar-zakan-kehuna', 'kohen-tzair-kehe'][i % 3] },
+  leviim: { from: [-13, -16], to: (i) => [-8.6, -23 + i * 2.3, -Math.PI / 2], id: (i) => ['levi-meshorer', 'levi-shoer'][i % 2] },
+  israel: { from: [-6, 9], to: (i) => [-3.2 - (i % 2) * 2, 8.4 + i * 1.7, -Math.PI / 2], id: (i) => ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken'][i % 3] },
+  yotzim: { from: [-14, 5], to: (i) => [2 + i * 1.8, i % 2 ? 1.1 : -1.1, Math.PI / 2], id: (i) => ['naar-zakan-kehuna', 'kohen-shura'][i % 2] } };
+function feet7(A, x, z) { try { const y = A.ground(x, z); if (Number.isFinite(y) && Math.abs(y - FL) < 7) return y; } catch (e) { /* */ } return FL; }
+const kzBox = (A, D) => { const L = D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS; if (TNUOT) { const w7 = Math.min(170, (A.W - 60) / L.length - 12); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w7 + 12) - w7 / 2, y: A.H - 92, w: w7, h: 62 })); } const w = Math.min(190, (A.W - 80) / L.length - 14); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w + 14) - w / 2, y: A.H / 2 - 40, w, h: 150 })); };
 export const KAROZ_ACT = stationAct({
   k: 'karoz', walk: 'הכרוז · על מעלת הדוכן',
   stand: { x: KZ.at.x, z: KZ.at.z }, quiet: { x0: -45, x1: 5, z0: -25, z1: 25 },
   model: (lv, n) => makeKaroz({ lv, n }),
   place: () => ({ x: KZ.at.x, y: KZ.at.y + 2, z: KZ.at.z }),
-  cam: () => KZ.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#3A6A8A' }); S.k.position.set(KZ.at.x, FL, KZ.at.z); S.ans = {}; },
-  frame(dt, A, D, S) { const f = A.has('call'); if (f && f.data) { f.data.h += dt; if (f.data.h > 0.45 && !f.data.sent) { f.data.sent = 1; const r = D.call(f.data.g); A.snd(r === 'wrong' ? 'thud' : 'bell'); } } for (const g of Object.keys(S.ans)) S.ans[g] = Math.min(1, S.ans[g] + dt * 0.8); },
+  cam: () => (TNUOT ? KZ7.cam : KZ.cam),
+  build(A, D, S) {
+    S.k = kohenMesh(A, { robe: '#3A6A8A', id: TNUOT ? 'levi-shoer' : undefined }); S.k.position.set(KZ.at.x, FL, KZ.at.z); S.ans = {}; if (!TNUOT) return;
+    S.k.rotation.y = -Math.PI / 2; S.k.position.y = feet7(A, KZ.at.x, KZ.at.z); S.men = [];
+    for (const g of D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS) for (let i = 0; i < 6; i++) { const G = KZ7[g], a = i * 1.047 + 0.4, k = kohenMesh(A, { id: G.id(i) }), x = G.from[0] + 2 * Math.cos(a) * (0.75 + 0.25 * (i % 2)), z = G.from[1] + 2.3 * Math.sin(a); k.position.set(x, feet7(A, x, z), z); k.rotation.y = Math.atan2(G.from[0] - x, G.from[1] - z); k.userData.own7 = true; k.userData.dmutAct = i % 3 ? 'idle' : 'greet'; S.men.push({ k, g, i, wait: 0.15 + 0.22 * ((i * 5) % 6), v: 3 + 0.35 * ((i * 7) % 4) }); }
+  },
+  frame(dt, A, D, S) {
+    if (S.men) { const c = A.has('call'); S.k.userData.own7 = true; S.k.userData.dmutAct = c ? 'signal' : 'idle';
+      for (const m of S.men) { const gone = D.calls.indexOf(m.g) >= 0 && D.calls.indexOf(m.g) < D.ci; if (!gone) continue; if ((m.wait -= dt) > 0) continue; const [tx, tz, ty] = KZ7[m.g].to(m.i), p = m.k.position, dx = tx - p.x, dz = tz - p.z, L = Math.hypot(dx, dz); if (L > 0.12) { const s = Math.min(L, m.v * dt); p.x += dx / L * s; p.z += dz / L * s; p.y = feet7(A, p.x, p.z); m.k.rotation.y = Math.atan2(dx, dz); m.k.userData.dmutAct = null; } else { m.k.rotation.y += (ty - m.k.rotation.y) * Math.min(1, dt * 5); m.k.userData.dmutAct = m.g === 'leviim' ? (m.i % 2 ? 'bless' : 'idle') : m.i % 3 === 1 ? 'greet' : 'idle'; } } }
+    const f = A.has('call'); if (f && f.data) { f.data.h += dt; if (f.data.h > 0.45 && !f.data.sent) { f.data.sent = 1; const r = D.call(f.data.g); A.snd(r === 'wrong' ? 'thud' : 'bell'); } } for (const g of Object.keys(S.ans)) S.ans[g] = Math.min(1, S.ans[g] + dt * 0.8); },
   claim(f, A, D, S) {
     const B = kzBox(A, D);
-    for (const b of B) { if (D.missing[b.g] != null && Math.hypot(f.x - (b.x + b.w + 6), f.y - (b.y + b.h + 20)) < 30) { D.fetch(b.g); A.snd('pop'); return null; } }
+    for (const b of B) { if (D.missing[b.g] != null && Math.hypot(f.x - (b.x + b.w + 6), f.y - (TNUOT ? b.y - 26 : b.y + b.h + 20)) < 30) { D.fetch(b.g); A.snd('pop'); return null; } }
     const b = B.find((q) => f.x >= q.x && f.x <= q.x + q.w && f.y >= q.y && f.y <= q.y + q.h); if (!b) return null; f.data = { g: b.g, h: 0 }; return 'call';
   },
   on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'שלוש קריאות — וכל העזרה מסתדרת!'); } },
@@ -78,6 +93,7 @@ export const KAROZ_ACT = stationAct({
     kzBox(A, D).forEach((b) => {
       const done = D.calls.indexOf(b.g) < D.ci, a = S.ans[b.g] == null ? 0 : S.ans[b.g], hold = A.has('call');
       A.rr(b.x, b.y, b.w, b.h, 16, done ? 'rgba(60,90,60,.75)' : 'rgba(40,30,60,.75)', hold && hold.data && hold.data.g === b.g ? '#FFD24A' : '#8A7A9A', 3);
+      if (TNUOT) { A.text(G_NM[b.g], b.x + b.w / 2, b.y + b.h / 2, { px: 15 }); if (D.missing[b.g] != null) A.text(G_IC[b.g], b.x + b.w + 6, b.y - 26 + 3 * Math.sin(A.t * 3), { px: 30, stroke: false }); return; }
       A.text(G_NM[b.g], b.x + b.w / 2, b.y + 18, { px: 13 });
       for (let i = 0; i < 6; i++) { let x = b.x + 22 + (i % 3) * (b.w - 44) / 2, y = b.y + 60 + Math.floor(i / 3) * 44; if (done && a > 0) { if (b.g === 'kohanim') x += (i % 2 ? 1 : -1) * 40 * a; if (b.g === 'leviim') y -= 30 * a; if (b.g === 'israel') { x = b.x + 22 + (i % 3) * (b.w - 44) / 2; y = b.y + 60 + Math.floor(i / 3) * 34; } if (b.g === 'yotzim') x += 60 * a; } A.text(G_IC[b.g], x, y, { px: 22, stroke: false }); }
       if (D.missing[b.g] != null) A.text(G_IC[b.g], b.x + b.w + 6, b.y + b.h + 20 + 3 * Math.sin(A.t * 3), { px: 22, stroke: false });

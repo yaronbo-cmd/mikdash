@@ -1,4 +1,5 @@
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
 import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
 import * as THREE from 'three';
 import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)

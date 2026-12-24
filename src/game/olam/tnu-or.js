@@ -1,0 +1,64 @@
+/* ── tzevet-8 (24.12.2026) ── olam/tnu-or.js — A SKIN FOR EVERY SMOOTH THING (object 8 of the list: some 900 pieces of one flat colour).
+ * No picture is loaded and no body is changed: a flat-coloured material gets its grain in the shader, by its own colour — brown = wood (long
+ * fibres along the piece's longest side, rings at its ends), grey and cream = stone (grain, pits, soft stains). It is laid in the piece's own
+ * measure (amot), so it does not swim when the piece moves, and fades where it would be finer than a pixel.
+ * Left alone: what already has a picture or its own shader, metal, what glows, what is seen through, painted vertices, and every figure.
+ * ?or=0 = the flat colours as before. */
+import * as THREE from 'three';
+export const OR = (() => { try { return !/[?&]or=0/.test(location.search); } catch (e) { return false; } })();
+const seen = new WeakSet();
+const VP = `attribute vec3 aDim; varying vec3 vOr; varying float vOrBig;\n`;
+const VM = `
+{ mat4 oM = modelMatrix;
+#ifdef USE_INSTANCING
+  oM = modelMatrix * instanceMatrix;
+#endif
+  vec3 oS = vec3(length(oM[0].xyz), length(oM[1].xyz), length(oM[2].xyz)), oD = aDim * oS, oP = position * oS;
+  vOrBig = step(26.0, max(oD.x, max(oD.y, oD.z)));
+  vOr = oD.y > oD.x && oD.y > oD.z ? oP.yxz : oD.z > oD.x ? oP.zyx : oP; }
+`;
+const FP = `varying vec3 vOr; varying float vOrBig; float orH = 0.0;
+float orR(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float orN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(orR(i), orR(i + vec3(1,0,0)), f.x), mix(orR(i + vec3(0,1,0)), orR(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(orR(i + vec3(0,0,1)), orR(i + vec3(1,0,1)), f.x), mix(orR(i + vec3(0,1,1)), orR(i + vec3(1,1,1)), f.x), f.y), f.z); }
+`;
+const FC = `
+{ vec3 oc = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.4545)); float mx = max(oc.r, max(oc.g, oc.b)), mn = min(oc.r, min(oc.g, oc.b)), sat = mx > 0.0 ? (mx - mn) / mx : 0.0;
+  float warm = step(oc.b, oc.g + 0.02) * step(oc.g, oc.r) * step(oc.g * 1.0, oc.r * 0.94) * step(oc.r * 0.42, oc.g);
+  float wood = warm * smoothstep(0.30, 0.42, sat) * (1.0 - smoothstep(0.80, 0.90, mx)) * smoothstep(0.12, 0.2, mx), stone = (1.0 - wood) * (1.0 - smoothstep(0.30, 0.45, sat)) * smoothstep(0.2, 0.35, mx);
+  vec3 p = vOr; float px = length(fwidth(p));
+  if (wood > 0.01) { float a = 1.0 - smoothstep(0.05, 0.22, px), b = 1.0 - smoothstep(0.012, 0.05, px); vec3 q = vOrBig > 0.5 ? p * 3.0 : vec3(p.x * 0.55, p.yz * 6.5);
+    float n = orN(q + 3.7), r = 0.5 + 0.5 * sin((length(p.yz + 0.13) * 34.0) + n * 5.5), f = orN(vec3(p.x * 2.2, p.yz * 38.0));
+    orH = wood * ((n - 0.5) * 0.30 * a + (r - 0.5) * 0.13 * a * (1.0 - vOrBig) + (f - 0.5) * 0.22 * b); }
+  if (stone > 0.01) { float a = 1.0 - smoothstep(0.2, 0.7, px), b = 1.0 - smoothstep(0.03, 0.13, px);
+    float n = orN(p * 1.15 + 11.0), m = orN(p * 5.5), f = orN(p * 17.0);
+    orH += stone * ((n - 0.5) * 0.15 * a + (m - 0.5) * 0.10 * a + (f - 0.5) * 0.12 * b - smoothstep(0.80, 0.92, m * 0.5 + f * 0.5) * 0.16 * b); }
+  diffuseColor.rgb *= 1.0 + orH; }
+`;
+const FN = `
+if (abs(orH) > 0.0001) { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition), r1 = cross(dy, normal), r2 = cross(normal, dx); float dt = dot(dx, r1); vec3 gr = sign(dt) * (dFdx(orH) * r1 + dFdy(orH) * r2); normal = normalize(abs(dt) * normal - 0.045 * gr); }
+`;
+function dims(g) { if (g.attributes.aDim) return true; const n = g.attributes.position && g.attributes.position.count; if (!n || n > 6000) return false; if (!g.boundingBox) g.computeBoundingBox(); const s = g.boundingBox.getSize(new THREE.Vector3()), a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = s.x; a[i * 3 + 1] = s.y; a[i * 3 + 2] = s.z; } g.setAttribute('aDim', new THREE.BufferAttribute(a, 3)); return true; }
+const own = Object.prototype.hasOwnProperty;
+function ok(m) {
+  if (!m || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial) || m.isMeshPhysicalMaterial) return false;
+  if (m.map || m.normalMap || m.vertexColors || m.transparent || m.wireframe || m.alphaTest || m.userData.or === false) return false;
+  if (own.call(m, 'onBeforeCompile') || own.call(m, 'customProgramCacheKey') || (m.metalness || 0) > 0.3) return false;
+  return !(m.emissive && (m.emissiveIntensity == null ? 1 : m.emissiveIntensity) > 0.05 && m.emissive.r + m.emissive.g + m.emissive.b > 0.08);
+}
+export function skin(m) {
+  if (seen.has(m)) return !!m.userData.or7; seen.add(m); if (!ok(m)) return false; m.userData.or7 = 1;
+  m.onBeforeCompile = (s) => { s.vertexShader = VP + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + VM); s.fragmentShader = FP + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>' + FC).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + FN); };
+  m.customProgramCacheKey = () => 'or7'; m.needsUpdate = true; return true;
+}
+function pass(S) {
+  S.traverse((o) => {
+    if (!o.isMesh || o.isSkinnedMesh || o.isBatchedMesh || o.userData.or7 === o.material || !o.material || Array.isArray(o.material) || !o.geometry) return;
+    const g = o.geometry; if (g.morphAttributes && g.morphAttributes.position) return;
+    const m = o.material; if (seen.has(m) && !m.userData.or7) return; if (!seen.has(m) && !ok(m)) { seen.add(m); return; }
+    if (!dims(g)) return;   // (a material whose other body is too heavy: that body reads aDim = 0 and gets the pattern along x, which is right for merged ground pieces)
+    skin(m); o.userData.or7 = m;
+  });
+}
+if (OR && typeof window !== 'undefined') { const run = () => { const T = globalThis.__T; if (T && T.scene) try { pass(T.scene); } catch (e) { console.warn('[or]', e && e.message); } }; setInterval(run, 1600); globalThis.__OR = { run, skin, ok }; }

@@ -6,6 +6,7 @@
 // the room itself (walls, stalls, trough) is the Sanctuary agent's; here only the lambs and a little hay.
 // All static geometry is merged into one mesh per site with the rig material (vertex colours, per-vertex roughness),
 // so the whole fold complex is ONE draw call and is frustum-culled as a whole. 1 unit = 1 amah.
+import { PENS as PENS5 } from './game/world/ktovot.js';   // ── tzevet-5 ──
 import * as THREE from 'three';
 import { rigPart, rigMaterial, merge, box, cyl, sph } from './animals.js';
 import { terrainH } from './world.js';
@@ -161,8 +162,11 @@ export function buildPens(scene, animals) {
   mesh.name = 'pens'; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
   scene.add(mesh);
 
+  // ── tzevet-5 ── (agent 12: the dealers looked away from their tables, their buyers a step beside them; ?olam=old)
+  const N5 = !/[?&#]olam=old\b/.test(String(location.search) + String(location.hash));
+  const M5 = N5 ? PENS5.flatMap(([id, s, b]) => [{ x: s[0], z: s[1], yaw: s[2], role: /^dove/.test(id) ? 'seller' : 'dealer' }, ...b.map(([x, z, yaw]) => ({ x, z, yaw, role: 'buyer' }))]) : null;
   // shepherds in the aisle and in the folds (actors are placed by avodah3d.js)
-  const people = [
+  const people = M5 ? [...M5, ...[[85, -520, 0.3], [62, -548, -2.4], [105, -545, 2.8], [34, -520, 1.2], [86, -560, 3.1]].map(([x, z, yaw]) => ({ x, z, yaw, role: 'shepherd' }))] : [
     ...sellers,
     // buyers at the dealers' stalls and at their pens (illustration)
     { x: 125.2, z: -516.6, yaw: 0.2, role: 'buyer' }, { x: 141.3, z: -516.8, yaw: -0.3, role: 'buyer' }, { x: 136.2, z: -531.4, yaw: 1.4, role: 'buyer' }, { x: 128.4, z: -508.2, yaw: 2.9, role: 'buyer' },

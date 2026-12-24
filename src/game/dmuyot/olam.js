@@ -4,6 +4,7 @@
  * inlined by files.js (globalThis.__KELIM_FILES). Each copy gets its own small turn and size (±6%), so repeated things never read as
  * stamped. A prop farther than BOOK.olam.near from the camera is not drawn. The donkeys and the oxen stand (tied at the market, the
  * cart parked) until they get a rig and walk. ?olam=0 (or ?kelim=0 / ?dmut=0) = the world as before. ── /m168g ── */
+import { OLAM as OLAM5, TREES } from '../world/ktovot.js';   // ── tzevet-5 ──
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
 import { terrainH } from '../../world.js';
@@ -14,6 +15,29 @@ export function olamOn() {
 }
 
 const PLACED = [];
+/* ── tzevet-5 ── the short names of the address table, and three things built here from what we own */
+const NAME5 = { 'c75-agala': '75-agala-v4', 'sho-shor': '22-shor-masa', 'kev-keves': '18-keves' };
+const here = (st) => !st || !globalThis.__HAMON_STG || st.includes(globalThis.__HAMON_STG);
+const mat5 = new Map(), M5 = (c) => { if (!mat5.has(c)) mat5.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.92 })); return mat5.get(c); };
+function own5(file, h, yaw) {
+  if (!/^(awn|log|c7o)-/.test(file)) return null;
+  const G = new THREE.Group(), S = new THREE.Group(); S.rotation.y = yaw; G.add(S); G.name = 'kli-' + file; G.userData.kli = { id: file, loaded: true, err: null, ready: Promise.resolve() };
+  const add = (geo, c, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(geo, M5(c)); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = m.receiveShadow = true; S.add(m); return m; };
+  if (file === 'c7o-agala-shvarim') {   // the cart and its two oxen before it
+    const c = kliMesh('75-agala-v4', { h, yaw: Math.PI / 2 });   /* (the model's shaft points along −x) */ S.add(c); const L = [c];
+    for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: 3 }); o.position.set(s * 1.25, 0, 4.1); S.add(o); L.push(o); }
+    G.userData.kli.ready = Promise.all(L.map((q) => q.userData.kli.ready)); return G;
+  }
+  if (file === 'log-arazim') { const g = new THREE.CylinderGeometry(0.34, 0.38, 11, 9); for (const [y, z] of [[0.36, -0.8], [0.36, 0], [0.36, 0.8], [1.0, -0.4], [1.0, 0.4]]) add(g, '#8A5A34', 0, y, z, 0, Math.PI / 2); return G; }
+  // a dealer's stall: a striped awning on four poles, a table, his goods
+  const C = { 'awn-lechem': ['#B3452E', '#D9A55A'], 'awn-peirot': ['#7A8A3A', '#8E3B46'], 'awn-bad': ['#3F6E8C', '#B9A2C8'] }[file] || ['#B3452E', '#D9A55A'];
+  for (const [x, z, y] of [[-2.7, -1.9, 4.6], [2.7, -1.9, 4.6], [-2.7, 1.9, 3.9], [2.7, 1.9, 3.9]]) add(new THREE.CylinderGeometry(0.09, 0.11, y, 6), '#6E5234', x, y / 2, z);
+  const sl = new THREE.BoxGeometry(5.8 / 6 + 0.01, 0.06, 4.3); for (let i = 0; i < 6; i++) add(sl, i % 2 ? '#EEDFC0' : C[0], -2.9 + (i + 0.5) * 5.8 / 6, 4.28, 0, 0.18);
+  add(new THREE.BoxGeometry(4.6, 0.14, 1.3), '#8C6A43', 0, 1.5, 0.9); for (const [x, z] of [[-2.1, 0.4], [2.1, 0.4], [-2.1, 1.4], [2.1, 1.4]]) add(new THREE.CylinderGeometry(0.07, 0.07, 1.45, 5), '#6E5234', x, 0.72, z);
+  if (file === 'awn-bad') for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(0.2, 0.2, 1.1, 9), ['#7A3E3E', '#3F5F8C', '#C9A66B', '#556B3A', '#E0D7C5', '#6B4E7A'][i], -1.8 + i * 0.72, 1.78, 0.9, Math.PI / 2);
+  else for (let i = 0; i < 4; i++) { add(new THREE.CylinderGeometry(0.46, 0.34, 0.3, 11), '#B58A4A', -1.65 + i * 1.1, 1.72, 0.9); for (let k = 0; k < 5; k++) add(new THREE.SphereGeometry(file === 'awn-lechem' ? 0.24 : 0.17, 8, 6), file === 'awn-lechem' ? C[1] : ['#8E3B46', '#6E8A3A', '#5A3A5E', '#C98A3A'][i], -1.65 + i * 1.1 + 0.2 * Math.cos(k * 1.26), 1.92, 0.9 + 0.2 * Math.sin(k * 1.26)).scale.y = 0.7; }
+  return G;
+}
 let GROUND = null, FLOOR = null;
 const FEET = (() => { try { return !/[?&#]feet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 const glass = (m) => FEET && !Array.isArray(m.material) && !!m.material && m.material.transparent === true && m.material.depthWrite === false;   // ── tzevet-2 ── (D2-155, D2-69: a see-through plan, outline, glow or ghost is no floor) ──
@@ -23,11 +47,13 @@ export function startOlam(root, groundFn = null) {
   const O = BOOK.olam; if (!O) return null;
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const all = [...O.shuk, ...O.camp, ...O.derech, ...O.kidron, ...(O.peirot || []), ...(O.kfar || [])];   // ── m168n ── + the village and the market's well and mill   // ── m168k ── + figs, pomegranates
+  const N5 = !/[?&#]olam=old\b/.test(String(location.search) + String(location.hash));   // ── tzevet-5 ── (agent 12's tested addresses, with the stages of each)
+  const all = N5 ? [...OLAM5.shuk, ...OLAM5.camp, ...OLAM5.agalot, ...OLAM5.chayot, ...OLAM5.kfar, ...O.derech, ...O.kidron, ...(O.peirot || []).map((q) => (q[1] === 284 && q[2] === 30 ? [q[0], ...TREES['peirot:1'], ...q.slice(3)] : q))] : [...O.shuk, ...O.camp, ...O.derech, ...O.kidron, ...(O.peirot || []), ...(O.kfar || [])];   // ── m168n ── + the village and the market's well and mill   // ── m168k ── + figs, pomegranates
   const ready = [];
-  for (const [file, x, z, h, yaw] of all) {
-    const k = 1 + (rnd() - 0.5) * 0.12;
-    const g = kliMesh(file, { h: h * k, yaw: yaw + (rnd() - 0.5) * 0.3 });
+  for (const [file, x, z, h, yaw, st, extra] of all) {
+    const fix = !!(extra && extra.fix), k = fix ? 1 + 0 * rnd() : 1 + (rnd() - 0.5) * 0.12, tn = fix ? 0 * rnd() : (rnd() - 0.5) * 0.3;
+    const g = own5(file, h * k, yaw + tn) || kliMesh(NAME5[file] || file, { h: h * k, yaw: yaw + tn + (file === 'c75-agala' ? Math.PI / 2 : 0) });
+    if (st) g.userData.st = st;
     g.position.set(x, terrainH(x, z) - 0.05, z);   // (until the site answers: then the ground as the site SHOWS it — the hill's cut, the fill)
     g.userData.olam = file;
     root.add(g); PLACED.push(g); ready.push(g.userData.kli.ready);
@@ -57,7 +83,7 @@ export function startOlam(root, groundFn = null) {
     const c = globalThis.__T && globalThis.__T.camera; if (!c) return;
     const p = c.position; let redraw = false;
     for (const g of PLACED) {
-      const dx = g.position.x - p.x, dz = g.position.z - p.z; g.visible = globalThis.__OLAM_ALL === true || dx * dx + dz * dz < near2;   // (__OLAM_ALL: the lab shots, whose free camera the game moves back between frames)
+      const dx = g.position.x - p.x, dz = g.position.z - p.z; g.visible = globalThis.__OLAM_ALL === true || (dx * dx + dz * dz < near2 && here(g.userData.st));   // (__OLAM_ALL: the lab shots, whose free camera the game moves back between frames)
       if (g.visible && (!g.userData.fl || Date.now() - g.userData.fl > 5000)) { g.userData.fl = Date.now(); const y = floorAt(g.position.x, g.position.z); if (Number.isFinite(y)) { if (Math.abs(g.position.y - (y - 0.05)) > 0.2) redraw = true; g.position.y = y - 0.05; } }
     }
     if (redraw) try { globalThis.__T.renderer.shadowMap.needsUpdate = true; } catch (e) { /* */ }

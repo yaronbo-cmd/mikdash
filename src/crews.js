@@ -31,6 +31,7 @@
  * then along the north side of the courts to the site. Road, colours, dress and numbers: illustration.
  * 1 unit = 1 amah; +x east, +z south, +y up.
  * ──────────────────────────────────────────────────────────────────────────── */
+import { SITEFIX } from './game/world/ktovot.js';   // ── tzevet-5 ──
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
@@ -90,6 +91,11 @@ const SITES = {
   kodesh: { kind: 'kohen', stand: [[-182, -44, -182, -40], [-176, -48, -176, -44], [-152, -45, -152, -41], [-146, -48, -146, -44]],
     pile: [-184, -54], drop: [-178, -40], saw: [-150, -54, 0], rope: [[-172, -50], [-163, -51], [-168, -55]], boss: [-158, -54], enter: [-130, -58] },
 };
+// ── tzevet-5 ── (agent 12: places that stood in a wall, a cart or on stairs; ?olam=old)
+if (!/[?&#]olam=old\b/.test(String(globalThis.location && location.search) + String(globalThis.location && location.hash))) for (const [id, F] of Object.entries(SITEFIX)) {
+  const S = SITES[id]; for (const k of ['saw', 'pile', 'drop']) if (F[k]) S[k] = F[k];
+  for (const [a, b] of F.men || []) for (const L of [S.rope, S.stand]) for (const m of L || []) if (m[0] === a[0] && m[1] === a[1]) { m[0] = b[0]; m[1] = b[1]; }
+}
 for (const id of ['sovev', 'guf', 'karnot']) SITES[id] = SITES.yesod;
 // the altar's pile of whole stones: the same field stones as its courses
 // (the har crew works at a boulder: its slots are made around the rock, see harLayout)

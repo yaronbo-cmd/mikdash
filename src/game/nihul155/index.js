@@ -12,6 +12,7 @@
  *   · the store window: every material, and the MERCHANT for surplus stone (its price goes to the hill's fund).
  *   Links: #stage=N#w155-open (tests: open the wave without playing stages 1–4) · #orders155 · #lib155 · #map155 · #store155
  *   window.__N155 = { W3, ... } */
+import { MERCHANT } from '../world/ktovot.js';   // ── tzevet-5 ──
 import { createWave3, SUPPLIERS, PLACES, ROUTE, routeAt, NEED_E, TITLE_E, CEDAR_CAP, MAX_CLOCKS, raftYield, offerOf, SELL_STONE, FORECAST, LEGS, legOf, JAFFA_F } from './model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
@@ -443,18 +444,20 @@ function start(g) {
    *  the orders scroll and the store. Each stage has his fixed place: beside its delivery cart (BOOK.hamon.props), else its second fixed crew, by the quarry in stage 1.)
    *  #nihulOlam=0 = the old dock and home buttons. ── */
   const merchAt = () => {
+    { const q = NEW5 && MERCHANT[SGNOW()]; if (q) return [q.man[0], q.man[1] - 1.6]; }   // ── tzevet-5 ── (tested places: he stood in a wall in stage 4, his goods hung in the air)
     try { const H9 = D(), SG = { wall: '2', sorag: '3', gates: '4', nashim: '5', nikanor: '6', lishka: '7', yesod: '8' }[H9 && H9.site]; const L = SG && BOOK.hamon && BOOK.hamon['s' + SG];
       const C = SG && (BOOK.hamon.props || []).find((p) => p[0].includes(SG) && p[1] === 'cart');   // (beside the stage's delivery cart: the goods come in there)
       const q = C ? [C[2], C[3]] : L && (L[1] || L[0]); if (q) { const [x, z] = q, d = Math.hypot(x, z) || 1, k = C ? 8 : 9; return [x - (x / d) * k, z - (z / d) * k]; } } catch (e) { /* */ }
     const f = (BOOK.nihul && BOOK.nihul.flags || []).find((q) => q.station === 'n:quarry'); return f ? [f.x - 44, f.z + 30] : [15, -400]; };
+  const NEW5 = !/[?&#]olam=old\b/.test(location.search + location.hash), SGNOW = () => { try { const H9 = D(); return { har: '1', wall: '2', sorag: '3', gates: '4', nashim: '5', nikanor: '6', lishka: '7', yesod: '8' }[H9 && H9.site]; } catch (e) { return null; } };
   let merch = null, merchG = null, pileKey = '';
   const mChip = document.createElement('button'); mChip.className = 'n155-mchip'; mChip.style.display = 'none'; document.body.appendChild(mChip);
   mChip.addEventListener('click', (e) => { e.stopPropagation(); snd('tap'); side(W3.open().scroll ? 'orders' : 'store'); });
   function piles(X, at) {
     const st = (() => { try { return globalThis.__N154.stat().free | 0; } catch (e) { return 0; } })(), ce = (() => { try { return W3.open().erez ? W3.status().free | 0 : 0; } catch (e) { return 0; } })();
-    const key = [at.join(), Math.min(12, st), Math.min(12, ce)].join('|'); if (key === pileKey && merchG && merchG.parent) return; pileKey = key;
+    const key = [at.join(), Math.min(12, st), Math.min(12, ce), NEW5 && globalThis.__OLAM ? Math.round((globalThis.__OLAM.floor(at[0], at[1]) || 0) * 2) : ''].join('|'); if (key === pileKey && merchG && merchG.parent) return; pileKey = key;
     const T = X.THREE; if (merchG) { merchG.parent && merchG.parent.remove(merchG); merchG.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
-    merchG = new T.Group(); const y = (() => { try { const v = X.ground(at[0], at[1]); return Number.isFinite(v) ? v : 0; } catch (e) { return 0; } })();
+    merchG = new T.Group(); const y = (() => { try { const f5 = NEW5 && globalThis.__OLAM && globalThis.__OLAM.floor(at[0], at[1]); if (Number.isFinite(f5)) return f5;   /* ── tzevet-5 ── (F9-30: the floor as it is drawn; the goods hung six amot over the paving) */ const v = X.ground(at[0], at[1]); return Number.isFinite(v) ? v : 0; } catch (e) { return 0; } })();
     merchG.position.set(at[0], y, at[1]);
     const SM = new T.MeshStandardMaterial({ color: 0xd8c9a6, roughness: 0.9 }), WM = new T.MeshStandardMaterial({ color: 0x8a5a32, roughness: 0.85 });
     for (let i = 0; i < Math.min(12, st); i++) { const r = Math.floor(i / 4), j = i % 4; const m = new T.Mesh(new T.BoxGeometry(1.5, 0.75, 0.9), SM); m.position.set(2.2 + (j % 2) * 1.6 - r * 0.2, 0.38 + r * 0.76, -1 + Math.floor(j / 2) * 1.0); m.castShadow = true; merchG.add(m); }

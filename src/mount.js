@@ -182,6 +182,7 @@ export function buildMount(B, P) {
   return { cols, royal };
 }
 
+const OLD5 = /[?&#]olam=old\b/.test(String(globalThis.location && location.search) + String(globalThis.location && location.hash));   // ── tzevet-5 ──
 // The Herodian street along the foot of the Western Wall, with its row of shops
 export function buildStreet(B, terrainH) {
   B.stage('har');
@@ -194,6 +195,23 @@ export function buildStreet(B, terrainH) {
       B.box('ash', -337.5, y + 7.5, z + 0.5, -323.5, y + 8.4, z + 19.5, -999);
       B.box('dark', -324.06, y, z + 7.5, -323.96, y + 4.2, z + 12.5, -999);
       B.box('dark', -324.06, y + 5, z + 3, -323.96, y + 6.4, z + 5, -999);
+      // ── tzevet-5 ── (every opening was one flat black square: a shop has a sill with goods, a door leaf folded to the wall,
+      //  a beam over it and an awning; ?olam=old)
+      if (!OLD5) {
+        const k = Math.round((z + 470) / 20), x = -323.96;
+        B.box('oak', x, y + 4.2, z + 7.1, x + 0.3, y + 4.6, z + 12.9, -999);
+        B.box('oak', x, y + 0.05, z + 12.7, x + 0.16, y + 4.1, z + 15, -999);
+        B.box('ash', x, y, z + 7.5, x + 0.75, y + 1.35, z + 11, -999); B.box('oak', x, y + 1.35, z + 7.4, x + 0.85, y + 1.5, z + 11.1, -999);
+        B.box('oak', x, y + 2.75, z + 7.6, x + 0.35, y + 2.85, z + 12.4, -999);
+        const w = new THREE.BoxGeometry(2.5, 0.07, 6); w.rotateZ(-0.24); w.translate(x + 1.2, y + 4.75, z + 10); B.geo(k % 2 ? 'roof' : 'plaster', w, -999);
+        for (let i = 0; i < 5; i++) {
+          const gz = z + 7.85 + i * 0.68, gx = x + 0.42, up = z + 8 + i * 0.95;
+          if (k % 4 === 0) { B.cyl('clay', gx, y + 1.5, gz, 0.15, 0.25, 0.62, 9, -999); B.cyl('clay', x + 0.18, y + 2.85, up, 0.16, 0.1, 0.4, 8, -999); }
+          else if (k % 4 === 1) { B.cyl('cedar', gx, y + 1.5, gz, 0.3, 0.22, 0.2, 9, -999); B.cyl('plaster', gx, y + 1.7, gz, 0.16, 0.24, 0.14, 8, -999); B.cyl('clay', x + 0.18, y + 2.85, up, 0.13, 0.15, 0.34, 8, -999); }
+          else if (k % 4 === 2) { B.cyl('bronze', gx, y + 1.5, gz, 0.3, 0.14, 0.2 + (i % 2) * 0.16, 11, -999); B.cyl('bronze', x + 0.18, y + 2.85, up, 0.12, 0.16, 0.36, 9, -999); }
+          else { B.box(['roof', 'plaster', 'cedar', 'plaster', 'roof'][i], gx - 0.3, y + 1.5, gz - 0.26, gx + 0.3, y + 1.72 + (i % 3) * 0.14, gz + 0.26, -999); B.box(i % 2 ? 'plaster' : 'cedar', x + 0.02, y + 2.85, up - 0.25, x + 0.32, y + 3.15, up + 0.25, -999); }
+        }
+      }
     }
   }
 }

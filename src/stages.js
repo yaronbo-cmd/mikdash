@@ -31,6 +31,7 @@ const CG = (() => {
 })();
 // ── /h115 ──
 
+const OLD5 = /[?&#]olam=old\b/.test(String(globalThis.location && location.search) + String(globalThis.location && location.hash));   // ── tzevet-5 ── (cranes off the duchan's steps and the carts' lane)
 export const STAGE_IDS = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal', 'kodesh'];
 const FOUND = 0.15;   // progress below which the site is in its foundation phase
 
@@ -115,7 +116,7 @@ const DEF = {
   },
   yesod: {
     foot: [[-54, -19.5, -22, 12.5]], base: 16, stone: 'field',
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 24, reach: 13 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 24, reach: 13 },
     // (wave 4: the site's camera from the north-east, so the line of sight passes north of the Nikanor gatehouse, which hid the
     // whole altar from the old east view once it was built; the builder, the hot spot and the crews on the east and north faces)
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 32 }, crew: [6, 5],
@@ -125,24 +126,24 @@ const DEF = {
     scaff: { lift: 3, gap: 4, rows: 1, runs: [
       [[-53, -18.5], [-23, -18.5], [0, -1], 16, 22.5], [[-23, -18.5], [-23, 11.5], [1, 0], 16, 22.5],
       [[-53, 11.5], [-23, 11.5], [0, 1], 16, 22.5], [[-53, -18.5], [-53, 11.5], [-1, 0], 16, 22.5]] },
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 24, reach: 14 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 24, reach: 14 },
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 32 }, crew: [6, 5],
   },
   guf: {
     foot: [[-54, -19.5, -22, 12.5], [-46, 12.5, -30, 42.5]], base: 16, stone: 'field',
     scaff: { lift: 3, gap: 4, rows: 1, runs: [
       [[-52, -17.5], [-24, -17.5], [0, -1], 16, 25.5], [[-24, -17.5], [-24, 10.5], [1, 0], 16, 25.5], [[-52, -17.5], [-52, 10.5], [-1, 0], 16, 25.5]] },
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 32 }, crew: [6, 5],
   },
   karnot: {
     foot: [[-54, -19.5, -22, 12.5]], base: 16, stone: 'field',
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 36 }, crew: [5, 4],
   },
   kiyor: {
     foot: [[-66, 17.5, -61, 22.5]], base: 16, stone: 'bronze',
-    crane: { mode: 'ground', x: -63, z: 30, dir: [0, -1], H: 16, reach: 9.5 },
+    crane: { mode: 'ground', x: OLD5 ? -63 : -64, z: 30, dir: [0, -1], H: 16, reach: 9.5 },
     spot: { x: -55, z: 22, face: [-63.5, 20], r: 'az' }, view: { az: 30, el: 32 }, crew: [3, 3],
   },
   ulam: {

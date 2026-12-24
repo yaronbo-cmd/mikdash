@@ -8,6 +8,7 @@
  *   · the hill's store (build 150's, by op id) shows its stones in the base's top bar (build 150's chip) and in the crews screen.
  *   Links: #stage=N#crews154 (the screen) · #msg154 (a messenger now, tests) · window.__N154 = { W, ui }
  * Not here (wave 3): the orders scroll, suppliers, wax-sealed contracts, the shipments map and the supply clocks. */
+import { FOREMAN } from '../world/ktovot.js';   // ── tzevet-5 ──
 import { createWave2, TASKS, WORKER_DINARS, SHIFT_MIN, SHIFT_MAX, quarryYield, NEED, STORE_CAP, LATER_STARS } from './model.js';
 import { createNihul } from '../nihul150/model.js';
 import { createGang, createBeat } from '../h109/kit.js';
@@ -102,7 +103,8 @@ function start(g) {
   let gang = null, gangX = null, men = [], beat = null, msgMan = null;
   let walkIn = false, boss = null;   // ── nihul-olam ──
   const campAt = () => {   // the foreman's fixed place: by the quarry in stage 1, beside the stage's first fixed crew later (BOOK.hamon.sN), 7 amot toward the court
-    try { const H9 = D(), SG = { wall: '2', sorag: '3', gates: '4', nashim: '5', nikanor: '6', lishka: '7', yesod: '8' }[H9 && H9.site]; const L = SG && BOOK.hamon && BOOK.hamon['s' + SG];
+    try { const H9 = D(), SG = { wall: '2', sorag: '3', gates: '4', nashim: '5', nikanor: '6', lishka: '7', yesod: '8' }[H9 && H9.site]; if (!/[?&#]olam=old\b/.test(location.search + location.hash)) { const q = FOREMAN[SG || (H9 && H9.site === 'har' ? 1 : 0)]; if (q) return [q[0], q[1]]; }   // ── tzevet-5 ── (tested places)
+      const L = SG && BOOK.hamon && BOOK.hamon['s' + SG];
       if (L && L[0]) { const [x, z] = L[0], d = Math.hypot(x, z) || 1; return [x - (x / d) * 7, z - (z / d) * 7]; } } catch (e) { /* */ }
     const q = flagAt('n:quarry') || [59, -430]; return [q[0] - 26, q[1] + 34]; };
   function gangOf() {

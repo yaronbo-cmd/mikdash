@@ -1026,11 +1026,12 @@ function s01site() {
  *  the kohen's way to the work nor the minigame's own things. The hovala flag of a road is shown only where the transport works now.
  *  §11: the tables are SCREENS, not places — they have no address here. The main store (`stock:main`) is the quarry's yard, where the
  *  split blocks wait (stage 01 has no other store); the unloading area (`unload`) waits for the first supply contract (§13). */
+const OLD5 = (() => { try { return /[?&#]olam=old\b/.test(String(location.search) + String(location.hash)); } catch (e) { return false; } })();   // ── tzevet-5 ──
 const NIHUL_FLAGS = [
   // [station, x, z]  (from tools: the station + 8–10 amot toward the Mount's middle, checked against the roads and the walls)
   ['n:quarry', 59, -430], ['n:rock', -49, -342], ['e:rock', 222, -58], ['sw:rock', -194, 194],
-  ['road:n', -117, -293], ['road:bend', -233, -97], ['road:steep', -262, 249], ['road:e', 233, -97],
-  ['sw:wall', -291, 334], ['s:wall', 0, 388], ['e:wall', 265, 97],
+  ['road:n', -117, -293], ['road:bend', ...(OLD5 ? [-233, -97] : [-230, -92])], ['road:steep', -262, 249], ['road:e', 233, -97],
+  ['sw:wall', ...(OLD5 ? [-291, 334] : [-286, 332])], ['s:wall', 0, 388], ['e:wall', 265, 97],
   ['sw:fill', -247, 342], ['s:fill', 0, 362], ['e:fill', 238, 97],
 ];
 function nihul150() {
@@ -2747,7 +2748,7 @@ function sB8() {
 // round them; the main street is the middle path (x −264 … −260). Plot 1 (the west column's southern, nearest the gate) is always the
 // player's own until there is a server. The ground's height is NEVER stored here: the camp reads it from the world at run time. המחשה.
 function camp() {
-  const P = 28, W = 4, X0 = -296, X1 = -228, Z0 = -476, Z1 = -312, CX = -262, CZ = -394;
+  const P = 28, W = 4, MV = OLD5 ? 0 : 30, X0 = -296 + MV, X1 = -228 + MV, Z0 = -476 + MV, Z1 = -312 + MV, CX = -262 + MV, CZ = -394 + MV;   // ── tzevet-5 ── (30 east and south: it stood in the columns of the porticoes; ?olam=old)
   const colX = { w: X0 + W + P / 2, e: X1 - W - P / 2 };   // −278, −246
   const plotZ = (k) => Z1 - W - P / 2 - (k - 1) * (P + W);   // k 1 … 5 from the south: −330, −362, −394, −426, −458
   const plots = {};
@@ -2760,9 +2761,9 @@ function camp() {
     src: 'קדמוניות טו, יא, ב (אומנים ועגלות; המחנה עצמו המחשה)',
     centre: { x: CX, z: CZ }, box: { x0: X0, x1: X1, z0: Z0, z1: Z1 }, plot: P, path: W,
     street: { x0: CX - 2, x1: CX + 2, z0: Z0, z1: Z1 },
-    gate: { x: CX, z: -314 },
-    unload: { x: CX, z: -307, x0: -266, x1: -258, z0: -310, z1: -304 },
-    road: { from: { x: CX, z: -314 }, to: { x: -120, z: -300 } },   // (to: BOOK.s01's road:n, the quarry road)
+    gate: { x: CX, z: -314 + MV },
+    unload: { x: CX, z: -307 + MV, x0: CX - 4, x1: CX + 4, z0: -310 + MV, z1: -304 + MV },
+    road: { from: { x: CX, z: -314 + MV }, to: { x: -120, z: -300 + (MV ? 15 : 0) } },   // (to: BOOK.s01's road:n, the quarry road)
     plots,
     tiers: { a: { area: 12, h: 6 }, b: { area: 20, h: 8 }, c: { area: 28, h: 10 } },
   };

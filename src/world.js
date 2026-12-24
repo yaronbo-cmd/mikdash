@@ -215,7 +215,7 @@ export function buildTrees(scene, extra = [], rows = null, courts = []) {   // â
     p.set(x, y - 0.5, z); s.set(k, k * 1.2, k); M.compose(p, q, s); trunk.setMatrixAt(i, M);
   });
   const cone = new THREE.InstancedMesh(new THREE.ConeGeometry(1.7, 12, 7).translate(0, 7, 0), new THREE.MeshStandardMaterial({ color: '#3E5C37', roughness: 0.9, flatShading: true }), cyp.length);
-  if (OR) { const cm = leafMat('cypress'); cm.color.set('#4A6B42'); cone.geometry = cypressGeo(); cone.material = cm; const ct = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.36, 4, 6).translate(0, 1.6, 0), bark, cyp.length); cyp.forEach(([x, y, z, k], i) => { p.set(x, y, z); s.setScalar(k); q.identity(); M.compose(p, q, s); ct.setMatrixAt(i, M); }); ct.castShadow = true; ct.frustumCulled = false; scene.add(ct); }
+  if (OR) { const cm = leafMat('cypress'); cm.color.set('#4A6B42').multiplyScalar(1.6); cone.geometry = cypressGeo(); cone.material = cm; const ct = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.36, 4, 6).translate(0, 1.6, 0), bark, cyp.length); cyp.forEach(([x, y, z, k], i) => { p.set(x, y, z); s.setScalar(k); q.identity(); M.compose(p, q, s); ct.setMatrixAt(i, M); }); ct.castShadow = true; ct.frustumCulled = false; scene.add(ct); }
   cyp.forEach(([x, y, z, k], i) => { p.set(x, y, z); s.set(k, k * (1 + (i % 3) * 0.15), k); q.identity(); M.compose(p, q, s); cone.setMatrixAt(i, M); });
   for (const m of [can, trunk, cone]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
 }

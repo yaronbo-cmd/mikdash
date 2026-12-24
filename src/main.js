@@ -265,6 +265,7 @@ function applyGrade() {
 }
 // ── end world6 ──
 
+try { globalThis.__SETTIME = (k) => { if (TIMES[k] && k !== curTime) setTime(k); }; } catch (e) { /* */ }   // ── tzevet-10 ── (olam/tnu-zman.js: an act that opens in the dark)
 function setTime(k) {
   const t = TIMES[k]; curTime = k;
   const el = THREE.MathUtils.degToRad(t.el), az = THREE.MathUtils.degToRad(t.az);

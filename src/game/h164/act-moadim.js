@@ -19,6 +19,7 @@
  *    before the gate's lintel. The standing: RIGHT drags sideways = where the base stands on the yesod from the altar's wall, LEFT
  *    slides along the willow = where you hold it (the point laid on the edge); lift the LEFT = let go, and the willow settles by itself
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
@@ -314,8 +315,13 @@ export const YK_ACT = stationAct({
   stand: { x: YKP.am.x, z: YKP.am.z }, quiet: false,
   model: (lv, n) => makeYk({ lv, n }),
   place: (D) => (D.phase === 'darkiyot' ? { x: YKP.darkiyot[0][0], y: 30, z: YKP.darkiyot[0][1] } : { x: YKP.am.x, y: FL + 2, z: YKP.am.z }),
-  cam: (A, D) => (D.phase === 'darkiyot' ? YKP.map : YKP.cam),
-  build(A, D, S) { S.dist = 1; S.walkV = 0; },
+  cam: (A, D) => (D.phase === 'darkiyot' ? YKP.map : TNUOT && D.phase === 'bow' ? { eye: [-18.5, FL + 8.5, 33], aim: [-5, FL - 1, 2] } : YKP.cam),
+  build(A, D, S) {
+    S.dist = 1; S.walkV = 0;
+    // ── tzevet-9 ── the people themselves in the court of Israel (Yoma 6:2), each bows in his own moment as the wave comes to him; rows of little pictures hung over the altar
+    if (TNUOT) { S.am = []; const IDS = ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'naar-zakan-avoda', 'ole-regel-kehe'];
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const me = r === 0 && i === 4, k = kohenMesh(A, { robe: '#8A6A3A', id: me ? 'naar-kehuna' : IDS[(i * 5 + r * 2) % IDS.length] }), x = -8.6 + r * 3.1 + 0.5 * Math.sin(i * 2.3 + r), z = 20 - i * 4.6 + (r % 2) * 2.2 + 0.5 * Math.cos(i * 1.7 + r * 2); let y = FL; try { const g = A.ground(x, z); if (Number.isFinite(g)) y = g; } catch (e) { /* */ } k.position.set(x, y, z); k.rotation.y = -Math.PI / 2 + 0.14 * Math.sin(i * 3.1 + r); S.am.push({ k, me, u: i / 8, w: 0.05 + 0.32 * ((i * 7 + r * 5) % 9) / 9, t: 0, d: false }); } }
+  },
   claim(f, A, D, S) {
     if (D.phase === 'bow') return 'body';
     if (D.phase === 'darkiyot') { if (hitBtn(f, S.wave)) { const r = D.wave(); A.snd(r === 'lashon' ? 'chime' : 'swoosh'); return null; } for (let i = 0; i < D.hills.length; i++) { const h = D.hills[i]; if (Math.hypot(f.x - h.x * A.W, f.y - A.H * 0.42) < 50) { D.look(i); S.lens = i; A.snd('ui'); return null; } } return null; }
@@ -325,7 +331,7 @@ export const YK_ACT = stationAct({
   },
   move(f, A, D, S) { if (f.role === 'near') { S.dist = clamp(f.data.d0 - (f.y0 - f.y) / (A.H * 0.5), 0, 1); D.approach(S.dist); } },
   up(f, A, D) { if (f.role === 'body') { const d = dirOf(f); if (d === 'down') { D.bow(); A.buzz(20); } else if (d === 'up') D.rise(); } },
-  frame(dt, A, D, S) { D.time(dt); if (D.phase === 'tahalucha') { const w = A.has('walk'); D.walkOn(w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0, dt); } },
+  frame(dt, A, D, S) { D.time(dt); if (S.am) for (const q of S.am) { q.k.visible = D.phase === 'bow'; const want = q.me ? !!D.bowed : q.u < D.crowd; if (want !== q.d) { q.t += dt; if (q.me || q.t > q.w) { q.d = want; q.t = 0; } } else q.t = 0; q.k.userData.dmutAct = q.d ? 'bow' : 'idle'; } if (D.phase === 'tahalucha') { const w = A.has('walk'); D.walkOn(w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0, dt); } },
   on: {
     near(e, A) { A.buzz(6); },
     rewach(e, A) { A.snd('settle'); A.pop(A.W / 2, 164, 'עומדים צפופים, ומשתחווים רווחים'); },
@@ -341,6 +347,7 @@ export const YK_ACT = stationAct({
   hint(D) { return { bow: D.bowed ? 'החליקו למעלה: קמים' : 'הקשיבו להמון', darkiyot: 'מצאו בעין את הבמה הקודמת, והניפו', lashon: 'בחרו היכן לעמוד, והתקרבו (שמאל למעלה)', tahalucha: D.place ? 'שמאל למעלה: הולכים עם האבוקה' : 'בחרו מקום בתהלוכה' }[D.phase] || ''; },
   law: 'דרכיות (תנא קמא), חישוב (ר\' יהודה), לשון של זהורית (ר\' ישמעאל): יומא ו, ח',
   draw(A, D, S) {
+    if (D.phase === 'bow' && S.am) { const me = S.am.find((q) => q.me).k.position, s = A.scr(me.x, me.y + 0.1, me.z); if (s) A.disc(s.x, s.y, 34, null, D.bowed ? 'rgba(255,240,200,.45)' : 'rgba(255,214,90,.95)', 4); return; }
     if (D.phase === 'bow') {
       const front = D.crowd * A.W;
       for (let r = 0; r < 4; r++) for (let i = 0; i < 18; i++) { const x = 20 + i * (A.W - 40) / 17 + (r % 2) * 12, y = A.H * 0.42 + r * 46, down = x < front; A.text(down ? '🙇' : '🧍', x, y + (down ? 14 : 0), { px: 30 + r * 4, stroke: false }); }

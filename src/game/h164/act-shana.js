@@ -14,6 +14,10 @@
  *    kupa, HOLD right to scoop, tap rolled shekels to gather them, DRAG the mitpachat onto the big, "השאירו גלויה" for the third.
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
+import { go } from '../olam/tnu-mesi.js';
+import * as THREE7 from 'three';
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
+import { loadKli } from '../dmuyot/kelim.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP } from './m-shana.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, inRect, flame, clamp, feed164 } from './kit164.js';
@@ -59,13 +63,23 @@ const sparks = (X, p, y, n = 24) => { try { X.sparks(p.x, y, p.z, n); } catch (e
 
 /* ───────── ח שמחת בית השואבה ───────── */
 const cupAt = (A) => ({ x: A.W / 2, y: 215 });   // (under the hint bar, the jar over it too)
+/** ── tzevet-9 ── the line at the gate walks up */
+const THIS7 = (S, D) => {
+    if (!S.q7) return; const g = P2.gate, gate = D.phase === 'gate'; S.k.rotation.y = Math.atan2(4.6, -1);
+    for (const q of S.q7) { const n = q.i - D.gi, k = q.root; if (n < 0 || !gate) { const u = go(k.r7 || (k.r7 = { root: k }), g.x - 6 - q.i, NASHIM, g.z - 9, Math.PI); k.visible = !(n < 0 && u); } else go(k.r7 || (k.r7 = { root: k }), g.x + 5.2 + n * 2.9, NASHIM, g.z + 1 - n * 1.7, Math.atan2(-3.2, 1 + n * 1.7)); }
+};
 export const SHOEVA_ACT = stationAct({
   k: 'shoeva', walk: 'עזרת הנשים · מוצאי יום טוב',
   stand: { x: SV.menorah.x + 6, z: SV.menorah.z + 6 },
   model: (lv, n, X) => makeShoeva({ lv, n, day: feed164(X).day }),
   place: () => ({ x: SV.menorah.x, y: 30, z: SV.menorah.z }),
-  cam: () => SV.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2); },
+  /* ── tzevet-9 ── the young kohen climbs the menorah's own ladder (temple.js LAD7), and the camera climbs with him */
+  cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] } : D.phase === 'juggle' ? SV.cam : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
+  build(A, D, S) {
+    S.k = kohenMesh(A, { id: TNUOT ? 'naar-kehuna' : undefined }); S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2);
+    if (TNUOT) { S.y7 = 0; S.at7 = (u) => { const y = NASHIM + 0.9 + u * 45; S.k.position.set(58 + 6.6 - Math.tan(0.12) * (y - 30) + 0.62, y, 26); S.k.rotation.y = -Math.PI / 2; }; S.at7(0); S.jar7 = new THREE7.Group(); A.G.add(S.jar7);
+      loadKli('52-kad-shemen-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE7.Box3().setFromObject(o), s = 1.5 / Math.max(0.01, b.max.y - b.min.y); o.scale.setScalar(s); o.position.y = -b.max.y * s; S.jar7.add(o); }).catch(() => {}); }
+  },
   claim(f, A, D, S) {
     if (D.phase === 'climb') { const h = f.x < A.W / 2 ? 'L' : 'R'; const r = D.step(h); A.snd(r === 'ok' ? 'pop' : r === 'spill' ? 'splash' : 'ui'); return 'grip' + h; }
     if (D.phase === 'pour') { if (hitBtn(f, S.lift)) { const r = D.lift(); A.snd(r === 'full' ? 'chime' : 'ui'); return null; } return f.x > A.W / 2 ? 'tilt' : null; }
@@ -87,7 +101,12 @@ export const SHOEVA_ACT = stationAct({
       const r = D.toss(hand, up / (A.H * 0.6), to); if (r) A.snd(r === 'touch' ? 'thud' : 'pop');
     }
   },
-  frame(dt, A, D) {
+  frame(dt, A, D, S) {
+    if (S.at7) {
+      const on = D.phase !== 'juggle', want = D.phase === 'climb' ? D.rung / D.rungs : 1, d = want - S.y7; S.y7 += Math.sign(d) * Math.min(Math.abs(d), dt * 0.09 * Math.max(1, Math.abs(d) * 9));
+      if (on) { S.at7(S.y7); S.k.userData.dmutAct = Math.abs(d) > 0.002 ? 'climb' : 'idle'; } else { S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2); S.k.rotation.y = 0.8; }
+      S.jar7.visible = D.phase === 'climb' || D.phase === 'pour'; const p = S.k.position; S.jar7.position.set(p.x + 0.35, p.y + 2.1, p.z + 1.05); S.jar7.rotation.x = D.phase === 'climb' ? 0.7 * Math.sin(D.sw) : 0;
+    }
     if (D.phase === 'climb') D.time(dt, { hold: !!(A.has('gripL') && A.has('gripR')) });
     else if (D.phase === 'pour') { D.pour(!!A.has('tilt')); D.time(dt); }
     else if (D.phase === 'juggle') D.time(dt, { L: !!A.has('hL'), R: !!A.has('hR') });
@@ -125,7 +144,12 @@ export const SHOEVA_ACT = stationAct({
   },
   law: (D) => (D.phase === 'juggle' ? 'היה נוטל שמונה אבוקות של אור, ואין נוגעות זו בזו (סוכה נג, א)' : 'מבלאי מכנסי כהנים ומהמייניהן היו מפקיעין, ובהן היו מדליקין (סוכה ה, ג)'),
   draw(A, D, S) {
-    A.rr(0, 0, A.W, A.H, 0, 'rgba(6,8,22,.55)');
+    if (!(S.at7 && D.phase === 'climb')) A.rr(0, 0, A.W, A.H, 0, 'rgba(6,8,22,.55)');
+    if (S.at7 && D.phase === 'climb') {   // (he and his ladder are in the world; here only how far he is, and the oil that spills)
+      const x = A.W - 40, y0 = 190, y1 = A.H - 190; A.rr(x - 6, y0, 12, y1 - y0, 6, 'rgba(255,240,200,.25)'); A.rr(x - 6, y1 - (y1 - y0) * S.y7, 12, (y1 - y0) * S.y7, 6, '#E9C46A'); A.disc(x, y0 - 14, 12, '#D9B24A', '#FFE27A', 2);
+      if (Math.abs(D.sw) > SH.SLIP[D.lv] * 0.8) { const q = S.jar7.position, s = A.scr(q.x, q.y - 1, q.z); if (s) for (let i = 0; i < 3; i++) A.disc(s.x, s.y + 20 + ((A.t * 90 + i * 14) % 40), 3, '#E0C060'); }
+      return;
+    }
     if (D.phase === 'climb') {
       const x = A.W / 2, top = 170, bot = A.H - 40, n = D.rungs, step = (bot - top) / n;
       A.seg({ x: x - 50, y: top }, { x: x - 50, y: bot }, '#8A6A3A', 8); A.seg({ x: x + 50, y: top }, { x: x + 50, y: bot }, '#8A6A3A', 8);
@@ -254,7 +278,11 @@ export const PESACH2_ACT = stationAct({
   model: (lv, n) => makePesach2({ lv, n }),
   place: () => ({ x: P2.gate.x, y: NASHIM + 2, z: P2.gate.z }),
   cam: () => P2.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(P2.gate.x + 2, NASHIM, P2.gate.z + 2); },
+  build(A, D, S) {
+    S.k = kohenMesh(A); S.k.position.set(P2.gate.x + 2, NASHIM, P2.gate.z + 2);
+    // ── tzevet-9 ── the line of those who were far away, themselves: the first one before the kohen, the rest behind him; who was judged walks off, and the next comes up
+    if (TNUOT) { const IDS = ['ole-regel', 'ole-regel-zaken', 'ole-regel-kehe']; S.q7 = (D.line || []).map((id, i) => { const k = kohenMesh(A, { robe: '#8A6A3A', id: IDS[i % 3] }); k.position.set(P2.gate.x + 6 + i * 3, NASHIM, P2.gate.z - 1 + i * 1.3); return { root: k, i }; }); }
+  },
   claim(f, A, D, S) {
     if (D.phase === 'gate') {
       if (Math.hypot(f.x - A.W / 2 - 70, f.y - A.H / 2 - 34) < 50) { D.look(); A.snd('ui'); return null; }
@@ -287,12 +315,13 @@ export const PESACH2_ACT = stationAct({
   },
   law: (D) => (D.phase === 'houses' ? 'הראשון אסור בבל יראה, והשני מצה וחמץ עמו בבית (פסחים ט, ג)' : 'שגג או נאנס ולא עשה את הראשון, יעשה את השני (פסחים ט, א)'),
   draw(A, D, S) {
+    THIS7(S, D);
     if (D.phase === 'gate') {
       const t = D.who(), id = D.line[D.gi];
       A.rr(A.W / 2 - 200, 146, 400, 52, 20, 'rgba(250,240,220,.9)', '#8A6A3A', 2); A.text(t.story, A.W / 2, 172, { px: 18, c: '#3A2A10', stroke: false });
-      A.text('🧔', A.W / 2 - 30, A.H / 2 + 44, { px: 80 }); if (t.thing === 'dust' || id === 'knot') A.disc(A.W / 2 - 30, A.H / 2 + 94, 40, 'rgba(180,150,100,.35)');
+      if (!S.q7) A.text('🧔', A.W / 2 - 30, A.H / 2 + 44, { px: 80 }); if (!S.q7) if (t.thing === 'dust' || id === 'knot') A.disc(A.W / 2 - 30, A.H / 2 + 94, 40, 'rgba(180,150,100,.35)');
       A.disc(A.W / 2 + 70, A.H / 2 + 34, 40, D.looked.includes(id) ? 'rgba(255,240,200,.4)' : 'rgba(255,255,255,.15)', '#E9C46A', 2); A.text(THING[t.thing], A.W / 2 + 70, A.H / 2 + 34, { px: 36, stroke: false });
-      A.text(`${D.line.length - D.gi - 1 > 0 ? '🧍'.repeat(D.line.length - D.gi - 1) : ''}`, A.W / 2 + 200, A.H / 2 + 74, { px: 26, stroke: false });
+      if (!S.q7) A.text(`${D.line.length - D.gi - 1 > 0 ? '🧍'.repeat(D.line.length - D.gi - 1) : ''}`, A.W / 2 + 200, A.H / 2 + 74, { px: 26, stroke: false });
       S.out = bigBtn(A, A.left().x, A.left().y, '✋', 'לא היום'); S.in = bigBtn(A, A.right().x, A.right().y, '🐑', 'היכנס');
       S.ask = D.lv === 3 ? bigBtn(A, A.W / 2, A.H - 70, '⚖', 'לממונה', false, 32) : null;
       return;

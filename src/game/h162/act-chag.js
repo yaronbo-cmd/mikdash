@@ -12,6 +12,7 @@
  *  · יג הפך: the overturned oil chamber — tap a jug to lift it (the wax shows), tap again for the lens (the seal), "זה הפך". Then drag oil
  *    from the jug to each of the seven iron spits and tap to light. Then drag the defiled stones to the chamber's door, rub a finger over
  *    each new stone (a flaw buzzes), and drag the whole ones onto the course. */
+import { torchMesh, onStand } from '../h157/kit157.js';
 import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
@@ -105,14 +106,37 @@ export const KITOT_ACT = stationAct({
   },
 });
 
+/** ── tzevet-9 ── THE FIELD OF THE OMER (Menachot 10:3): the barley in the Kidron valley at night, the townspeople in a half ring with torches,
+ *  the reaper with his sickle and his basket. It was a look at the dark city from the sky, and little pictures along the screen's edge. */
+const OF7 = [346, 66];
+function field3(A) {
+  const [cx, cz] = OF7, gy = (x, z) => { let y = 0; try { y = A.ground(x, z); } catch (e) { /* */ } return Number.isFinite(y) ? y : 0; }, W = { m: [], cut: [] };
+  const geo = new THREE.CylinderGeometry(0.03, 0.045, 2, 4).translate(0, 1, 0), ear = new THREE.ConeGeometry(0.11, 0.5, 5).translate(0, 2.15, 0), N = 900, sm = new THREE.MeshStandardMaterial({ color: '#C9A94E', roughness: 1 }), em = new THREE.MeshStandardMaterial({ color: '#E3C468', roughness: 1 });
+  const a = new THREE.InstancedMesh(geo, sm, N), b = new THREE.InstancedMesh(ear, em, N), o = new THREE.Object3D(); W.o = [];
+  for (let i = 0; i < N; i++) { const r = (i * 0.6180339) % 1, q = (i * 0.7548777) % 1, x = cx - 9 + r * 18, z = cz - 12 + q * 13.5; o.position.set(x, gy(x, z), z); o.rotation.set(0.1 * Math.sin(i * 3.7), i, 0.12 * Math.cos(i * 2.1)); o.scale.setScalar(0.85 + 0.3 * ((i * 0.313) % 1)); o.updateMatrix(); a.setMatrixAt(i, o.matrix); b.setMatrixAt(i, o.matrix); W.o.push([x, z]); }
+  a.castShadow = true; A.G.add(a, b); W.a = a; W.b = b;
+  W.k = kohenMesh(A, { robe: '#8A6A3A', id: 'naar-zakan-avoda' }); W.k.position.set(cx, gy(cx, cz + 3), cz + 3); W.k.rotation.y = Math.PI;
+  const IDS = ['ole-regel', 'isha-ola-regel', 'ole-regel-zaken', 'olat-regel', 'ole-regel-kehe', 'naara-chag', 'ole-regel', 'yalda-a', 'yeled-kehe'];
+  for (let i = 0; i < 24; i++) { const u = (i % 12) / 11, an = Math.PI * (0.06 + 0.88 * u), R = 13.5 + (i > 11 ? 3.1 : 0) + 0.7 * Math.sin(i * 2.7), x = cx + Math.cos(an) * R * 1.05, z = cz - 3 - Math.sin(an) * R * 0.95, id = IDS[(i * 4 + (i > 11 ? 1 : 0)) % IDS.length], k = kohenMesh(A, { robe: '#8A6A3A', id }); k.position.set(x, gy(x, z), z); k.rotation.y = Math.atan2(cx - x, cz + 2 - z); if (/^ye?l/.test(id) || id === 'yalda-a') k.scale.setScalar(0.72); W.m.push({ k, ph: 0.45 * ((i * 7) % 11) / 11, t: 0 }); }
+  for (const [dx, dz] of [[-12.5, -4], [12.5, -4], [-6, 3.5], [6.5, 4]]) { const t = torchMesh(A, { i: 46, dist: 30 }); t.position.set(cx + dx, gy(cx + dx, cz + dz), cz + dz); onStand(A, t, 1.8); }
+  W.bk = [-2.6, 2.4, 4.2].map((dx, i) => { const g = new THREE.Group(); g.position.set(cx + dx, gy(cx + dx, cz + 4.2), cz + 4.2 - (i === 2 ? 1 : 0)); A.G.add(g); loadKli('k09-sal-netzarim').then((s) => { const q = s.clone(true); q.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(q), c = 1.3 / Math.max(0.01, bx.max.y - bx.min.y); q.scale.setScalar(c); q.position.y = -bx.min.y * c; g.add(q); }).catch(() => {}); const h = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.8, 9).translate(0, 1.5, 0), em); h.visible = false; g.add(h); return h; });
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0); let sw = 0;
+  W.frame = (dt, D) => {
+    for (const q of W.m) { const up = D.busy > 0.15; if (up !== q.up) { q.t += dt; if (q.t > q.ph) { q.up = up; q.t = 0; } } else q.t = 0; q.k.userData.dmutAct = q.up ? 'cheer' : 'idle'; }
+    W.k.userData.dmutAct = D.phase === 'reap' ? 'bent' : D.busy > 0.15 ? 'signal' : 'idle';
+    if (D.swings > sw) { sw = D.swings; const x0 = cx - 4.5 + (sw - 1) * 3; W.o.forEach(([x, z], i) => { if (x > x0 && x < x0 + 3 && z > cz - 3) { a.setMatrixAt(i, zero); b.setMatrixAt(i, zero); } }); a.instanceMatrix.needsUpdate = b.instanceMatrix.needsUpdate = true; if (W.bk[sw - 1]) W.bk[sw - 1].visible = true; }
+  };
+  return W;
+}
+
 /* ───────── יא העומר ───────── */
 export const OMER_ACT = stationAct({
   k: 'omer', walk: 'שדה העומר · מוצאי יום טוב',
   stand: { x: 40, z: 40 }, quiet: false,
   model: (lv, n) => makeOmer({ lv, n }),
   place: () => ({ x: 0, y: 30, z: 0 }),
-  cam: () => S6.map.cam,
-  build(A, D, S) { S.sw = 0; },
+  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } return { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
+  build(A, D, S) { S.sw = 0; if (TNUOT) S.f3 = field3(A); },
   claim(f, A, D, S) {
     if (D.phase === 'call') { if (hitBtn(f, S.ask)) { const r = D.ask(); A.snd(r === 'hen' ? 'fanfare' : 'thud'); } return null; }
     if (D.phase === 'reap') return 'sickle';
@@ -132,7 +156,7 @@ export const OMER_ACT = stationAct({
     if (f.role === 'sift') { const m = Math.abs(f.data.ang) > Math.PI * 1.2 ? 'turn' : f.data.rev >= 3 ? 'shake' : Math.hypot(f.x - f.x0, f.y - f.y0) < 20 ? 'tap' : null; if (m) { const r = D.sift(m); A.snd(r === 'ok' ? 'pop' : 'ui'); } }
     if (f.role === 'wave') { const d = dirOf(f); if (d) { D.tnufa(d); A.snd('pop'); } }
   },
-  frame(dt, A, D, S) { D.time(dt); if (D.phase === 'roast') { D.turn(!!A.has('turn')); if (A.has('turn')) S.rot = (S.rot || 0) + dt * 6; } },
+  frame(dt, A, D, S) { D.time(dt); if (S.f3) S.f3.frame(dt, D); if (D.phase === 'roast') { D.turn(!!A.has('turn')); if (A.has('turn')) S.rot = (S.rot || 0) + dt * 6; } },
   on: {
     hen(e, A, D, S, X) { A.buzz([20, 20, 40]); hen(X); },   /* r1: a crowd's voice, not a word */
     clash(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'ההמון עוד עונה: חכו לסוף ה"הן!"', '#FFC0A0'); },
@@ -146,8 +170,9 @@ export const OMER_ACT = stationAct({
   snapAt: ['ktzor', 'gold', 'issaron'],
   hint(D) { return { call: `שאלו: "${D.callText()}" — וחכו ל"הן!"`, reap: 'החליקו למטה: הנפת מגל', roast: 'החזיקו: מסובבים את האבוב על האש. זהוב? הורידו', grind: 'סובבו את הרחיים באצבע', sieve: 'מה הקמח עושה? גושים — הקשה בשוליים · נתקע בצד — סיבוב · זורם — ניעור', tnufa: 'מוליך ⟵, מביא ⟶, מעלה ⇡, מוריד ⇣' }[D.phase] || ''; },
   draw(A, D, S) {
-    A.rr(0, 0, A.W, A.H, 0, 'rgba(8,10,24,.6)');
-    if (D.phase === 'call') { for (let i = 0; i < 40; i++) person(A, 20 + (i * 97) % (A.W - 40), A.H - 30 - (i % 4) * 20, 0.55, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#D8D0C0'][i % 4], hat: false, arms: D.busy > 0.15 ? 'up' : 'down', ph: i }); if (D.busy > 0) A.text('הן!', A.W / 2, A.H / 2, { px: 40 + 20 * D.busy, c: 'rgba(255,226,122,.8)' });   /* r1: all the crowd's arms go up together with the voice; the word is only a smaller echo */ S.ask = bigBtn(A, A.right().x, A.right().y, '🗣', CALLS[Math.floor(D.call / 3)] || 'קצור!', D.busy <= 0); for (let i = 0; i < 12; i++) A.disc(A.W / 2 - 132 + i * 24, 120, 6, i < D.call ? '#FFD24A' : 'rgba(255,240,200,.2)'); return; }
+    if (!(S.f3 && (D.phase === 'call' || D.phase === 'reap'))) A.rr(0, 0, A.W, A.H, 0, 'rgba(8,10,24,.6)');
+    if (S.f3 && D.phase === 'reap') return;
+    if (D.phase === 'call') { if (!S.f3) for (let i = 0; i < 40; i++) person(A, 20 + (i * 97) % (A.W - 40), A.H - 30 - (i % 4) * 20, 0.55, { robe: ['#B07A4A', '#6A8A5A', '#8A6AA0', '#D8D0C0'][i % 4], hat: false, arms: D.busy > 0.15 ? 'up' : 'down', ph: i }); if (D.busy > 0) A.text('הן!', A.W / 2, A.H / 2, { px: 40 + 20 * D.busy, c: 'rgba(255,226,122,.8)' });   /* r1: all the crowd's arms go up together with the voice; the word is only a smaller echo */ S.ask = bigBtn(A, A.right().x, A.right().y, '🗣', CALLS[Math.floor(D.call / 3)] || 'קצור!', D.busy <= 0); for (let i = 0; i < 12; i++) A.disc(A.W / 2 - 132 + i * 24, 120, 6, i < D.call ? '#FFD24A' : 'rgba(255,240,200,.2)'); return; }
     if (D.phase === 'reap') { for (let i = 0; i < 9; i++) A.text('🌾', A.W / 2 - 160 + i * 40, A.H / 2 + (i < D.swings * 3 ? 40 : 0), { px: 34 }); for (let i = 0; i < 3; i++) A.text(i < D.swings ? '🧺' : '◯', A.W / 2 - 60 + i * 60, A.H - 90, { px: 30 }); return; }
     if (D.phase === 'roast') { const c = D.color, r = Math.round(240 - 80 * c), g = Math.round(220 - 140 * c), b = Math.round(150 - 130 * c); A.rr(A.W / 2 - 150, A.H / 2 - 24, 300, 48, 24, 'rgba(60,40,20,.9)', '#5A3A1A', 4); for (let i = 0; i < 22; i++) { const a = (S.rot || 0) + i * 1.7; A.disc(A.W / 2 - 135 + (i * 13) % 270, A.H / 2 + 12 * Math.sin(a), 6, `rgb(${r},${g},${Math.max(10, b)})`); }   /* the grains in the perforated tube, tumbling as it turns: their colour is the measure */ for (let i = 0; i < 8; i++) flame(A, A.W / 2 - 120 + i * 34, A.H / 2 + 70, 0.4, { ph: i }); S.off = bigBtn(A, A.left().x, A.left().y, '🤚', 'הורידו', c >= 0.55); return; }
     if (D.phase === 'grind') { A.disc(A.W / 2, A.H / 2, 110, '#8A8070', '#5A5040', 6); A.disc(A.W / 2 + 80 * Math.cos(D.grind * Math.PI * 2), A.H / 2 + 80 * Math.sin(D.grind * Math.PI * 2), 14, '#5A3A1A'); return; }

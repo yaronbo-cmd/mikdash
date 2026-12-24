@@ -655,6 +655,7 @@ function buildAvtinas(B, box) {
 
 // Sukkot night: four golden menorot, 50 amot, four gold bowls each (Sukkah 5:2; Bavli 52b)
 export const MENOROT = [[58, -26], [58, 26], [89, -26], [89, 26]];
+const LAD7 = (() => { try { return !/[?&#]mnof=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 export function buildMenorot(B) {
   for (const [x, z] of MENOROT) {
     B.cyl('gold', x, 6, z, 1.1, 2.1, 2, 16, -999);
@@ -662,7 +663,11 @@ export function buildMenorot(B) {
     B.box('gold', x - 3.2, 53.8, z - 0.3, x + 3.2, 54.4, z + 0.3, -999);
     B.box('gold', x - 0.3, 53.8, z - 3.2, x + 0.3, 54.4, z + 3.2, -999);
     for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) B.cyl('gold', x + dx, 54.4, z + dz, 0.95, 0.55, 0.9, 12, -999);
-    for (const [dx, dz] of [[1.5, 0], [-1.5, 0]]) {    // a ladder
+    if (LAD7) {   // ── tzevet-10 ── (two poles in one line with no rung between them: now a ladder, its head at the east cup)
+      const cx = x + 6.6, tx = Math.tan(0.12);
+      for (const s of [-0.6, 0.6]) { const g = new THREE.CylinderGeometry(0.11, 0.13, 50, 6); g.rotateZ(0.12); g.translate(cx, 30, z + s); B.geo('cedar', g, -999); }
+      for (let y = 6.9; y < 54; y += 1.2) B.box('cedar', cx - tx * (y - 30) - 0.06, y - 0.06, z - 0.6, cx - tx * (y - 30) + 0.06, y + 0.06, z + 0.6, -999);
+    } else for (const [dx, dz] of [[1.5, 0], [-1.5, 0]]) {    // a ladder
       const g = new THREE.CylinderGeometry(0.1, 0.1, 50, 5); g.rotateZ(0.12); g.translate(x + 3.1 + dx * 0.4, 30, z + dz); B.geo('cedar', g, -999);
     }
   }

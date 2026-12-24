@@ -135,7 +135,7 @@ function makeMats() {
     clay: { mat: std({ color: '#B8784C', roughness: 0.8 }), tile: 10 },
     ashpile: { mat: std({ color: '#B9B3AA', roughness: 1 }), tile: 10, cast: false },
     // ── light28 ── the תפוח: grey-brown ash, its darker rim, the dust at its foot (the owner's shot 4: a white blob) ── /light28 ──
-    tapuach28: { mat: std({ color: '#8C867E', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
+    tapuach28: { mat: std({ color: /[?&]or=0/.test(location.search) ? '#8C867E' : '#B4B0AA', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
   };
   return { mats, T };
 }

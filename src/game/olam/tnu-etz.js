@@ -6,10 +6,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const seq = (s) => { let r = s; return () => (r = (r * 16807) % 2147483647) / 2147483647; };
 /** a spray of leaves as a mask: twigs from the middle, narrow leaves along them */
 function mask(seed, long, n, f = 1, tone = false) {   // (tone: the same leaves, each in its own shade, a dark edge between them)
-  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = seq(seed); g.fillStyle = tone ? '#777' : '#000'; g.fillRect(0, 0, 128, 128); g.strokeStyle = g.fillStyle = '#fff'; if (tone) { g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1.4; }
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = seq(seed); g.fillStyle = tone ? '#a8a8a8' : '#000'; g.fillRect(0, 0, 128, 128); g.strokeStyle = g.fillStyle = '#fff'; if (tone) { g.strokeStyle = 'rgba(30,30,20,.4)'; g.lineWidth = 1.2; }
   for (let i = 0; i < n; i++) {
     const a = r() * 6.283, d = Math.sqrt(r()) * 50, x = 64 + Math.cos(a) * d, y = 64 + Math.sin(a) * d, L = (long ? 13 : 9) + r() * 7, w = (long ? 2.6 : 4) + r() * 1.8, b = long ? -1.57 + (r() - 0.5) * 0.9 : a + (r() - 0.5) * 1.6;
-    g.save(); g.translate(x, y); g.rotate(b); g.beginPath(); g.ellipse(0, 0, L * f, w * f, 0, 0, 7); if (tone) { const q = 188 + ((i * 53) % 67); g.fillStyle = `rgb(${q},${q},${Math.round(q * 0.94)})`; } g.fill(); if (tone) g.stroke(); g.restore();
+    g.save(); g.translate(x, y); g.rotate(b); g.beginPath(); g.ellipse(0, 0, L * f, w * f, 0, 0, 7); if (tone) { const q = 205 + ((i * 53) % 51); g.fillStyle = `rgb(${q},${q},${Math.round(q * 0.94)})`; } g.fill(); if (tone) g.stroke(); g.restore();
   }
   const t = new THREE.CanvasTexture(c); t.anisotropy = 4; if (tone) t.colorSpace = THREE.SRGBColorSpace; return t;
 }

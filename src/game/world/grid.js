@@ -114,7 +114,7 @@ function placesB(S) {
   sB.route.splice(0, 2, [-38, -64], [-8, -62]); sB.routeW.splice(0, 2, [-38, -64], [-8, -62]);
   sB.places.kelim = { ...sB.places.kelim, x: -24, z: -63 };
   sB.kiyor.stand = { x: -53.5, z: 20 };   // (east of the Ulam's lowest step)
-  sB2.barkai.eye = [-78, 114, -20];
+  sB2.barkai.eye = [-75.6, 118.6, -20];   // (tzevet-10: on the top of the front wall, 115; behind it half the east was hidden)
   sB2.card.cam.eye = [-20, 21.5, 9];
   Object.assign(sB2.etzim, { x: 121.6, cam: { eye: [131, 19, -31.5], aim: [119, 7, -45] } });   // (tzevet-8: between the wood chamber's own stacks, not under one)
   sB2.kelim.x = -19; Object.assign(sB2.kelim.cam, { eye: [-10, 24.5, -50.5], aim: [-20, 16.5, -63] });   // (on the court's floor: the east stands hung over the steps down)

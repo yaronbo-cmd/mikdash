@@ -21,6 +21,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { OR } from '../olam/tnu-or.js';
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, R = S10.ramp, U = S10.upper, F = S10.floor, B9 = S10.block9;
@@ -99,11 +100,13 @@ export const NIMA_ACT = {
     function draw(dt) {
       const a = pos(), d = dirAt(), Mm = S.mo;
       // the stone: its leading edge at a, its body behind it (level 1 a wedge on the slope; else a block)
-      if (lv === 1) stone.position.set(a.x, a.y + NA.LIFT * (S.seated ? 0 : 1), a.z);
-      else { stone.position.set(a.x - d[0] * 0 , a.y + (S.seated ? 0 : NA.LIFT), a.z); stone.rotation.y = d[0] ? Math.PI / 2 * (d[0] < 0 ? 1 : -1) : 0; }
-      rollers.forEach((c, k) => { c.visible = !S.seated; const o = 0.4 + k * (lv === 1 ? 0.6 : 0.35); const x = a.x - d[0] * o, z = a.z - d[1] * o; c.position.set(x, (lv === 1 ? S10.rampY(z) : a.y) + 0.12, z); c.rotation.set(0, 0, 0); if (d[1]) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; });
+      // ── tzevet-10 ── (K1-85: it ploughed through the finished slabs, its rollers inside it) on its rollers ON the slope; by the face it comes down over the edge to its bed, and once seated it settles
+      const thick = lv === 1 ? 1.2 : 0.9, u = Math.max(0, Math.min(1, (gapOf(S) - 0.5) / 1.6)), up = !OR || lv === 3 ? NA.LIFT : NA.LIFT + (thick - 0.02) * u * u * (3 - 2 * u); A.lift = S.seated ? (OR && A.lift != null ? Math.max(0, A.lift - dt * 0.55) : 0) : up; const LF = A.lift;
+      if (lv === 1) stone.position.set(a.x, a.y + LF, a.z);
+      else { stone.position.set(a.x - d[0] * 0 , a.y + LF, a.z); stone.rotation.y = d[0] ? Math.PI / 2 * (d[0] < 0 ? 1 : -1) : 0; }
+      rollers.forEach((c, k) => { c.visible = !S.seated; const o = 0.4 + k * (lv === 1 ? 0.6 : 0.35); const x = a.x - d[0] * o, z = a.z - d[1] * o; c.position.set(x, OR ? (lv === 3 ? F + 0.2 : (lv === 1 ? S10.rampY(z) : S10.ksY(z)) + LF - thick - 0.14) : (lv === 1 ? S10.rampY(z) : a.y) + 0.12, z); if (OR && lv === 3) c.scale.set(1.43, 1, 1.43); c.rotation.set(0, 0, 0); if (d[1]) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; });
       bar.visible = !S.seated && Mm.brake > 0.05; if (bar.visible) { const x = a.x - d[0] * (W.size[1] + 0.5), z = a.z - d[1] * (W.size[1] + 0.5); bar.position.set(x, a.y + 0.2, z); bar.rotation.set(d[1] ? -0.9 * Mm.brake : 0, d[0] ? Math.PI / 2 : 0, d[0] ? 0.9 * Mm.brake : 0); }
-      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + (S.seated ? 0 : NA.LIFT) - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
+      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + LF - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
       // the true gap's thin shadow line (seen once the picture leaves the close-up)
       const g = gapOf(S); shadow.visible = !!S.seated && g > 0;
       if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, KELIM ? 0.008 : 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }

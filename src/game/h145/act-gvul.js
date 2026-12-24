@@ -165,9 +165,10 @@ export const GVUL_ACT = {
       if (!S.dep[key]) { try { const Cg = propMesh('beams'); Cg.G.position.set(x, gy(x, z), z); Cg.G.rotation.y = Math.atan2(row.nom[0], row.nom[1]) + Math.PI / 2; add(Cg.G); } catch (e) { /* */ } S.dep[key] = { x, z }; }
       return S.dep[key];
     }
+    function crewIn() { if (!S.crew) { try { S.crew = makeCrew(A0, X); S.crew.man('c0', 'uman-bniya', 'pull'); S.crew.man('c1', 'naar-avoda', 'pull'); } catch (e) { S.crew = null; } } return S.crew; }
     function carryIn(C) {
       if (!TNU3 || !A0) return;
-      if (!S.crew) { try { S.crew = makeCrew(A0, X); S.crew.man('c0', 'uman-bniya', 'pull'); S.crew.man('c1', 'naar-avoda', 'pull'); } catch (e) { S.crew = null; } }
+      crewIn();
       const d = depotOf(C.row); S.carry = { C, from: [d.x, d.z], to: [C.row.start[0], C.row.start[1]], t: 0, T: 1.4 };
       C.B.G.position.set(d.x, gy(d.x, d.z) + 1.2, d.z);
     }
@@ -361,6 +362,10 @@ export const GVUL_ACT = {
       Mst.G.position.y = y + 3; lens(45);
       const o = (() => { let best = [1, 0]; for (const v of Object.values(OUT)) { const p = [x + v[0] * 8, z + v[1] * 8]; if (Math.abs(p[1]) > Math.abs(z) || Math.abs(p[0] - 0) > Math.abs(x)) best = v; } return best; })();
       X.shot([x + o[0] * 9 + 3, y + 5, z + o[1] * 9 + 3], [x, y + 2, z], 1.0);
+      if (TNU3 && A0 && crewIn()) {   // ── tzevet-10 ── (the pole hung in the air three amot up with nobody near: two men hold it upright over its mark)
+        Mst.G.position.y = y + 0.8; const sx = -o[1], sz = o[0];
+        [0, 1].forEach((i) => { const q = i ? -1 : 1, px = x + sx * 1.15 * q - o[0] * 0.25, pz = z + sz * 1.15 * q - o[1] * 0.25; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x, y: 0, z }); S.crew.act('c' + i, 'pull'); });
+      }
       S.step = 'mast'; S.mastK = k; S.mastAfter = () => { st.masts[k] = 1; Mst.G.position.y = y; sfx('thud'); A0.buzz(18); try { X.dust(x, y + 0.2, z, 10, 3); } catch (e) { /* */ } later(700, () => plantThen(keys, after)); };
       A0.hint = 'מוט המטרה, עם הבד האדום: ימין נועץ אותו בסימן שעל הרצפה';
     }

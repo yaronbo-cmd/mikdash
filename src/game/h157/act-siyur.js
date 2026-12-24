@@ -19,6 +19,11 @@ import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct
 import { TITLES } from './plan157.js';
 
 const THINGS = { ring: '#C0C6CF', clink: '#9C8A5A', smoke: '#8A8A8A', drip: '#4E9A3A', wood: '#A87A4A', creak: '#6B5A3A', glint: '#DCE6F0' };
+/** ── tzevet-10 ── the torch in his raised left hand as he walks: it swayed in the air an amah beside him */
+function held(k, t, u) {
+  const y = k.rotation.y, c = Math.cos(y), n = Math.sin(y), sd = 0.62, f = 0.72, up = 1.72 + 0.04 * Math.sin(u * 5.5); t.position.set(k.position.x + c * sd + n * f, k.position.y + up, k.position.z - n * sd + c * f); t.rotation.set(0.12 * c, 0, -0.12 * n);
+  if (!k.userData.dmutReach) { const L = t.position.clone(); k.userData.dmutReach = () => { L.copy(t.position); L.y += 0.42; return { R: null, L }; }; }
+}
 export const SIYUR_ACT = {
   icon: '🔥', title: TITLES.siyur,
   walkLine: () => `${TITLES.siyur} · צאו מן הפשפש, האבוקה ביד`,
@@ -84,8 +89,8 @@ export const SIYUR_ACT = {
         M.step(dt);
         // the figures
         const k = M.kohen(); kE.position.set(k.x, y0(A, k.x, k.z), k.z); kE.rotation.y = k.yaw;
-        tE.position.set(k.x + Math.cos(k.yaw) * 1.1, kE.position.y + 1.2, k.z - Math.sin(k.yaw) * 1.1); flick(tE, A.t);
-        if (kW) { const w = M.kohenW(); kW.position.set(w.x, y0(A, w.x, w.z), w.z); kW.rotation.y = w.yaw; tW.position.set(w.x + 0.5, kW.position.y + 1.2, w.z + 0.3); flick(tW, A.t + 1); }
+        if (OR) held(kE, tE, A.t); else tE.position.set(k.x + Math.cos(k.yaw) * 1.1, kE.position.y + 1.2, k.z - Math.sin(k.yaw) * 1.1); flick(tE, A.t);
+        if (kW) { const w = M.kohenW(); kW.position.set(w.x, y0(A, w.x, w.z), w.z); kW.rotation.y = w.yaw; if (OR) held(kW, tW, A.t + 2); else tW.position.set(w.x + 0.5, kW.position.y + 1.2, w.z + 0.3); flick(tW, A.t + 1); }
         // the light's pool
         if (M.aim) { light.position.set(M.aim.x, y0(A, M.aim.x, M.aim.z) + 0.07, M.aim.z); light.material.opacity = 0.22 + 0.05 * Math.sin(A.t * 9); } else light.material.opacity = 0;
         // a finding is seen only in light (or near the kohen) and from its side

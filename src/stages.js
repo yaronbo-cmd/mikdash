@@ -2144,9 +2144,9 @@ export function createStages(ctx) {
             // (wave 6) cut down to the rock: a pale bedrock floor between the shadowed walls (thin, just above the dirt decal),
             // earth banked on both lips, so the cut reads sunk
             const mx = (ax + bx) / 2, mz = (az + bz) / 2;
-            put(mx + nx * tw / 2, st.base + 0.085, mz + nz * tw / 2, tw * 0.62, 0.03, L, yaw, '#D4C8AA');
-            put(mx + nx * tw * 0.1, st.base + 0.09, mz + nz * tw * 0.1, tw * 0.2, 0.03, L, yaw, '#3B2E22');
-            put(mx + nx * tw * 0.9, st.base + 0.09, mz + nz * tw * 0.9, tw * 0.2, 0.03, L, yaw, '#4A3A2A');
+            put(mx + nx * tw / 2, st.base + 0.085, mz + nz * tw / 2, tw * 0.62, 0.03, L, yaw, OR ? '#B7A27C' : '#D4C8AA');
+            put(mx + nx * tw * 0.1, st.base + 0.09, mz + nz * tw * 0.1, tw * 0.2, 0.03, L, yaw, OR ? '#7A6347' : '#3B2E22');
+            put(mx + nx * tw * 0.9, st.base + 0.09, mz + nz * tw * 0.9, tw * 0.2, 0.03, L, yaw, OR ? '#8A7152' : '#4A3A2A');
             const kb = Math.max(1, Math.ceil(L / 12));
             // ── site11 ── (by touch, 29.9: at the wall's first course the banks stood as tall beige tents in his working frame) once
             // the courses start the trench is being filled round the first stones: its banks lie low, the tall heaps are gone

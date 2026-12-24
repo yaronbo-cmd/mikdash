@@ -320,7 +320,7 @@ export const MAGREFA_ACT = stationAct({
   stand: MF.stand, quiet: { x0: -80, x1: -50, z0: -12, z1: 12 },
   model: (lv, n) => makeMagrefa({ lv, n }),
   place: () => ({ x: -66, y: FL + 1, z: 0 }),
-  cam: () => MF.cam,
+  cam: () => (GOVA1 ? { eye: [-52.9, FL + 4.7, 9.6], aim: [-60, FL + 1.9, -0.6] } : MF.cam),   /* (the eye stood inside the altar and was pushed to where his head was cut) */
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MF.from.x, FL, MF.from.z + 1); S.k.rotation.y = -Math.PI / 2; S.show = null; if (GOVA1) S.men9 = magrefaMan(A, S, MF); },
   frame(dt, A, D, S, X) {
     if (S.men9) S.men9(dt, D); if (!S.show) return; S.show.t += dt; const t = S.show.t;

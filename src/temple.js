@@ -378,7 +378,7 @@ export function buildTemple(B, P) {
   box('wmarble', PL.ODD_STONE.x - 0.8, 5.99, PL.ODD_STONE.z - 0.55, PL.ODD_STONE.x + 0.8, 6.05, PL.ODD_STONE.z + 0.55, -999);
   B.stage('nashim-lc');   // ── site13 ──
   // Nazirites' hearth and pot (SE)
-  box('ash', 117.5, 6, 46.5, 124.5, 7.2, 53.5, 6);
+  if (OR) box('ash', 118.9, 6, 47.9, 123.1, 7.2, 52.1, 6); else box('ash', 117.5, 6, 46.5, 124.5, 7.2, 53.5, 6);   // (25.12: a block of 7 on 7 swallowed whoever knelt by the fire)
   if (OR) {   // ── tzevet-10 ── the great pot on three stones over its fire (it was a closed bucket four amot wide, standing on the bare block)
     const g = new THREE.LatheGeometry([[0, 0], [0.5, 0.03], [0.88, 0.22], [1.08, 0.6], [1.06, 1.05], [0.9, 1.42], [0.86, 1.52], [1.0, 1.62], [1.02, 1.7], [0.94, 1.7], [0.82, 1.56], [0.84, 1.4]].map(([x, y]) => new THREE.Vector2(x * 1.4, y * 1.4)), 36); g.translate(121, 7.95, 50); B.geo('bronze', g, -999);
     { const t = new THREE.CircleGeometry(1.2, 30); t.rotateX(-Math.PI / 2); t.translate(121, 7.95 + 1.98, 50); B.geo('oak', t, -999); }

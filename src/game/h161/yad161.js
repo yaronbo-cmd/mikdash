@@ -14,7 +14,7 @@ export function nazirMen(A, S, Y) {
   const T = A.T, k = S.k, H = hands(T, k), b = kohenMesh(A, { robe: '#6A5A8A', id: 'ole-regel-zaken' }), Hb = hands(T, b), px = 121, pz = 50, yaw = Math.atan2(1.7, 1.6), dark = new T.MeshStandardMaterial({ color: '#4A2E18', roughness: 1 });
   const hair = new T.Group(); for (let i = 0; i < 9; i++) { const c = new T.CatmullRomCurve3([0, 1, 2, 3, 4].map((j) => new T.Vector3(0.05 * Math.sin(j * 1.9 + i) + (i % 3 - 1) * 0.035, -0.13 * j, 0.05 * Math.cos(j * 1.6 + i * 2) + (i % 4 - 1.5) * 0.02))); hair.add(new T.Mesh(new T.TubeGeometry(c, 14, 0.017, 5), dark)); } hair.visible = false; A.G.add(hair);
   const razor = new T.Mesh(new T.BoxGeometry(0.34, 0.09, 0.015), new T.MeshStandardMaterial({ color: '#B9C0C8', metalness: 0.85, roughness: 0.3 })); A.G.add(razor);
-  k.position.set(px - 1.95, Y, pz - 1.85); k.rotation.y = yaw; let t = 0, fl = 0; const v = new T.Vector3();
+  k.position.set(px - 2.6, Y, pz - 2.45); k.rotation.y = yaw; let t = 0, fl = 0; const v = new T.Vector3();
   return (dt, D) => {
     t += dt; const ph = D.phase, sh = ph === 'shave', fire = ph === 'fire'; k.userData.dmutAct = ph === 'wave' ? 'idle' : 'kneel'; k.position.y = Y; at(k, v, -0.75, 0.25, 0); go(b, v.x, v.z, yaw - 0.15, dt, 'idle', 3); b.position.y = Y;
     H.on = true; const f = A.has('hair'); fl = S.flare > 0 ? Math.min(1, fl + dt * 2.2) : fire ? 0 : fl; hair.visible = fire || (S.flare > 0 && fl < 1); razor.visible = sh;

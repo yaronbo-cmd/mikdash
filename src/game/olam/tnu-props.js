@@ -1,5 +1,6 @@
 /* ── tzevet-8 ── the stations' small things as they are, in place of grey boxes and brown plates: a table on its legs, a bed of beams the
  * logs lie on, one soft heap of ash that is raked and grows, a charred log, a pan, a mound of flour, a flame with a heart, a vessels' stand. */
+import * as THREE from 'three';
 import { OR } from './tnu-or.js';
 import { lump } from './tnu-even.js';
 const cache = new Map();
@@ -287,4 +288,22 @@ export function ashRake(T, L = 3.4) {
   g.traverse((o) => { o.castShadow = true; }); const d = new T.Vector3(), up = new T.Vector3(0, 1, 0);
   g.userData.set = (a, c) => { g.position.copy(a); d.copy(c).sub(a).normalize(); g.quaternion.setFromUnitVectors(up, d); g.updateMatrixWorld(true); };
   g.userData.at = (k, out) => g.localToWorld(out.set(0, L * k, 0)); return g;
+}
+
+/** ── bamai-3 ── a wicker basket, h high: willow rods woven over and under, a plaited lip, open above; birds: two doves look over it */
+let WICK = null;
+function wickTex() {
+  if (WICK) return WICK; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#4E361C'; g.fillRect(0, 0, 128, 128);
+  for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) { const x = q * 32 + (r % 2 ? 16 : 0), y = r * 16, a = g.createLinearGradient(0, y, 0, y + 15); a.addColorStop(0, '#8C6A3C'); a.addColorStop(0.4, '#C9A468'); a.addColorStop(1, '#6E4F29'); g.fillStyle = a; for (const d of [0, -128]) { g.beginPath(); g.ellipse(x + 16 + d, y + 7.5, 17, 6.6, 0, 0, 7); g.fill(); } }
+  WICK = new THREE.CanvasTexture(c); WICK.wrapS = WICK.wrapT = THREE.RepeatWrapping; WICK.repeat.set(7, 1.6); WICK.colorSpace = THREE.SRGBColorSpace; return WICK;
+}
+export function wicker(h = 0.6, birds = false) {
+  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ map: wickTex(), bumpMap: wickTex(), bumpScale: 1.5, roughness: 0.95, side: THREE.DoubleSide }), rim = new THREE.MeshStandardMaterial({ color: '#A9824A', roughness: 0.95 }), P = [[0, 0.01], [0.52, 0], [0.62, 0.3], [0.7, 0.7], [0.74, 1]].map(([x, y]) => new THREE.Vector2(x * h, y * h));
+  const b = new THREE.Mesh(new THREE.LatheGeometry(P, 28), m); b.castShadow = b.receiveShadow = true; g.add(b); for (const s of [0, 1]) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.74 * h, 0.045 * h, 7, 30), rim); t.rotation.x = Math.PI / 2 + (s ? 0.05 : -0.05); t.position.y = h; g.add(t); }
+  if (birds) for (const s of [-1, 1]) {
+    const q = new THREE.Group(), f = new THREE.MeshStandardMaterial({ color: s < 0 ? '#EDEAE4' : '#B9AFA8', roughness: 0.85 }), dk = new THREE.MeshStandardMaterial({ color: '#2A211C', roughness: 0.5 }), be = new THREE.MeshStandardMaterial({ color: '#B4745C', roughness: 0.6 }), o = (geo, mt, x, y, z) => { const e = new THREE.Mesh(geo, mt); e.position.set(x, y, z); e.castShadow = true; q.add(e); return e; };
+    o(new THREE.SphereGeometry(0.17, 14, 10).scale(0.85, 0.85, 1.35), f, 0, 0, 0); o(new THREE.CylinderGeometry(0.055, 0.1, 0.2, 10), f, 0, 0.14, 0.15).rotation.x = 0.25; o(new THREE.SphereGeometry(0.078, 12, 9), f, 0, 0.26, 0.19); o(new THREE.ConeGeometry(0.022, 0.08, 6), be, 0, 0.25, 0.28).rotation.x = Math.PI / 2; for (const e of [-1, 1]) o(new THREE.SphereGeometry(0.014, 6, 5), dk, e * 0.068, 0.275, 0.215);
+    q.position.set(s * 0.19 * h / 0.6, h * 0.86, 0); q.rotation.y = s * 0.5; q.name = 'dove'; g.add(q);
+  }
+  return g;
 }

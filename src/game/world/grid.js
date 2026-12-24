@@ -2476,7 +2476,7 @@ function sB() {
     deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 25, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
     maaracha: { x: -29.5, z: -3.5, stand: { x: -38, z: 12 }, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
     olah: {
-      gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)
+      gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)
       rings: { x: -41, z: -33.5, north: -17, cam: { eye: [-30, 26, -16], aim: [-41, 16, -33.5] } },
       salt: { x: -38, z: 34, cam: { eye: [-24, 27, 40], aim: [-38, 19.5, 34] } },
       pyre: { x: -29.5, z: -3.5, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
@@ -2508,7 +2508,7 @@ function sB2() {
     // half the kevesh down (z 26.5 … 42.5); the three stability stones on the way
     evarim: { x0: -46, x1: -30, zTop: 10.5, zFoot: 42.5, west: -42.5, start: { x: -38, z: 50 }, stones: [46, 40, 34, 28], cam: { eye: [-14, 30, 48], aim: [-40, 19, 34] }, src: 'תמיד ד, ג; עירובין י, יד' },
     // the cards: Nikanor's gate (the olah's), the court's places for the shelamim, the bowls' table, the pyre; the mincha's table
-    card: { gate: { x: -12, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
+    card: { gate: { x: -12, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
     // the chambers (rank 2): their doors in the court (המחשה) — the wood chamber in the women's court's NE corner (Middot 2:5),
     // the lambs' chamber of Beit HaMoked (Middot 1:6) at its door, the vessels' chamber by the north passage
     etzim: { x: 118, z: -44, floor: 6, cam: { eye: [128, 20, -30], aim: [116, 7, -44] }, src: 'מידות ב, ה; תענית ד, ה' },

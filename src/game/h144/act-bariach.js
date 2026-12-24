@@ -166,7 +166,7 @@ export const BARIACH_ACT = {
       else if (p === 'key') A.hint = 'יתד מול הקו השחור';
       else if (p === 'trial') A.hint = A.lv === 3 ? 'מנסים את המפתח' : 'מפתח למעלה, ומושכים';
       else if (p === 'tlock') A.hint = 'נעילת ניסיון: ' + TL_LBL[M.tlockStep()];
-      else if (p === 'open') A.hint = 'השער נפתח: ' + OP_LBL[M.openStep()];
+      else if (p === 'open') A.hint = OP_LBL[M.openStep()] ? 'השער נפתח: ' + OP_LBL[M.openStep()] : 'השער פתוח';   // ── tzevet-5 ── (R21: "undefined")
       else if (p === 'slab') A.hint = 'הטבלה מעל מקומה, ומורידים';
       else if (p === 'hang') A.hint = 'המפתחות על השלשלת';
       else if (p === 'seq') A.hint = 'הסדר: הטבלה, המפתח, הפשפש, ובחזרה';

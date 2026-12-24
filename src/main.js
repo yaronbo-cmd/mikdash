@@ -1,3 +1,4 @@
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -159,6 +160,7 @@ scene.add(sun, sun.target);
   const sc = sun.shadow.camera; sc.left = -600; sc.right = 600; sc.top = 600; sc.bottom = -600; sc.near = 100; sc.far = 3400;
   const S = FAST ? 256 : Q.level === 'high' ? 4096 : 2048; sun.shadow.mapSize.set(S, S);
   sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.5;
+  if (TZ5 && S >= 4096) { sun.shadow.bias = -0.0001; sun.shadow.normalBias = 0.25; }   // ── tzevet-5 ── (R11: the shadow began up to half an amah from the foot; −0.00004 / 0.12 made teeth on the chel's steps, tried live)
 }
 // ── world6 ── the sky (src/sky.js): gradient, sun, haze, far hills and Moab, horizon cumulus, a lit cloud layer, the moon
 const sky = createSky();
@@ -207,7 +209,13 @@ class HideDuring extends Pass {
   render(r, wb, rb, dt, m) {
     const v = this.objs.map((o) => o.visible);
     this.objs.forEach((o) => { o.visible = false; });
-    this.inner.render(r, wb, rb, dt, m);
+    // ── tzevet-5 ── (R09: this pass draws with a material of its own, so it saw what the game hides by its shaders (the pool of carried
+    //  things, the rigs, courses not laid yet) and what is see-through: grey furniture round people, a black plate behind every sign)
+    const H = [];
+    if (TZ5) scene.traverseVisible((o) => { if (o.isSprite) { H.push(o); return; } if (!o.isMesh) return; const M = Array.isArray(o.material) ? o.material[0] : o.material, A = o.geometry && o.geometry.attributes;
+      if (o.name === 'items' || (A && A.iA) || (M && (M.transparent || M.depthWrite === false || (M.defines && M.defines.BCLIP !== undefined && !(o.userData.whole5 && o.userData.whole5()))))) H.push(o); });
+    for (const o of H) o.visible = false;
+    try { this.inner.render(r, wb, rb, dt, m); } finally { for (const o of H) o.visible = true; }
     this.objs.forEach((o, i) => { o.visible = v[i]; });
   }
   dispose() { this.inner.dispose(); }

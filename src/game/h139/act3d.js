@@ -11,12 +11,13 @@
  *    word and no points, medium −20, severe −40 (X.loss: never under zero). The stars, and the full-screen perfect, are the director's.
  *  · no timer: nothing fails from waiting.
  */
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (?kelim=0 = as before)
 /** the ground as it is SHOWN: the world's floor (X.ground) and the Mount's hill mesh, whichever is higher. (Beyond the old platform's
  *  bounds X.ground answers the valley's terrain, while the hill's own mesh still shows up to ~2.2 amot above it at the SW corner:
  *  stones set on X.ground there sank into the hill.) */
 export function shownGround(X, x, z) {
   let y = 0; try { y = X.ground(x, z); } catch (e) { y = 0; }
-  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
+  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt && !(KELIM && ((h.mesh && !h.mesh.visible) || (X.stages._dbg.ST && X.stages._dbg.ST.har && X.stages._dbg.ST.har.status === 'done')))) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
   return y;
 }
 export const DP = { slider: 160, target: 64, snap: 48, lift: 72, gap: 12 };

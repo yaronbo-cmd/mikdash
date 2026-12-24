@@ -21,6 +21,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, U = S10.upper, B9 = S10.block9, F = S10.floor, Y0 = S10.base, Y1 = S10.top, MID = S10.mid;
 export const MA = Object.freeze({ FOV: 62, HANG: 2.6, PICK: 0.5, TAP: 14, MIDR: 80, FILL: 4.2 });
@@ -112,7 +113,7 @@ export const MALBEN_ACT = {
       frame.position.set(MID[0] + S.dx, y, MID[1] + S.dz); frame.rotation.y = (S.a * Math.PI) / 180;
       for (const k of SIDES) {
         const [x, z] = toW(...SM[k]), w = crew[k] && crew[k][0], a = [x, y, z], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.3, w.a.z] : [...S10.crew[k].slice(0, 1), (F + 4), S10.crew[k][1]];
-        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(1, 1, L); r.lookAt(b[0], b[1], b[2]);
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(KELIM ? 0.08 : 1, KELIM ? 0.08 : 1, L); r.lookAt(b[0], b[1], b[2]);
       }
       const G = green(S); for (const k of SIDES) lines[k].userData.glow.visible = !!G[k] && !S.landed;
       V.creak(Math.min(1, Math.hypot(S.vx, S.vz) * 0.8 + Math.abs(S.va) * 0.2));

@@ -13,6 +13,7 @@
  * An act running at a place hides the world's pieces it draws itself there (no double stones). */
 import { STRETCHES, GIANT, GATES, CORNERS, segOf } from './site2.js';
 import { partFrame, mainFrame, keyStones, gateOf, closingFrame, cornerFrame, Y0, TOP, H, TH, N2 } from './geom2.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export const SW = { X: null, g: null, key: '', mats: null, live: null, gold: [], wave: [], pulse: 0, rest: false };
 function mats(X) {
@@ -97,6 +98,7 @@ function drawAll(X, M, D, Mt, B, L) {
         // the closing stone's gap in the west wall's top course (between stretches 3 and 4)
         const holes = part[0] === 'W' && j === parts - 1 && !st.sgira && part[1] <= C.b && part[2] >= C.a ? [[C.a, C.b, C.y, TOP + 1]] : [];
         if (j < nSeat) masonry(X, D, F, part[1], part[2], y0, y1, holes);
+        else if (KELIM && live && j === nSeat && !live.hideKeys) { const bed = keyStones(s)[j].y; masonry(X, D, F, part[1], part[2], y0, bed); ghost(X, D, F, 0, bed, F.len, y1 - bed); }   // ── tzevet-1 ── (K1-92: the courses under the stone that is being lowered stand; the crew stands on them)
         else ghost(X, D, F, 0, y0, F.len, step);
         if (holes.length && j < nSeat) { /* the gap stays gold */ }
       }

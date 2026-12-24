@@ -14,6 +14,7 @@
  * the bench, the stand and the shelves too. The old game's 'karnot' model stays hidden (stages.stageOwn): this world draws the horns.
  *   SH11 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · hornGroup(X, c, st, o) · wallsAt11 · floorAt11
  */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { wallsAt as walls10 } from '../h133/world.js';
@@ -74,6 +75,15 @@ export function hornGroup(X, c, st, o = {}) {
     const [bx, bz] = h.basket, b = new T.Mesh(new T.CylinderGeometry(0.34, 0.26, 0.3, 12), Mt.y11basket); b.position.set(bx, Y + 0.15, bz); b.castShadow = true; b.name = 'h134-basket'; g.add(b);
     for (let i = 0; i < 6; i++) { const r = 0.12 + (i % 3) * 0.05, a = i * 2.1; box(X, Mt['y11stone' + c], bx + Math.cos(a) * r - 0.07, Y + 0.28, bz + Math.sin(a) * r - 0.05, bx + Math.cos(a) * r + 0.07, Y + 0.36, bz + Math.sin(a) * r + 0.05, g); }
   }
+  marks(X, Mt, g, c, st);
+  return g;
+}
+/** ── tzevet-5 ── the horn when stage 11 is over: one white block, an amah by an amah, a shallow hollow in its top (no frame, pitch or core);
+ *  the marks of the child's own flaws stay on it */
+function hornDone(X, c, st) {
+  const T = X.THREE, Mt = mats11(X), h = S11.horns[c], g = new T.Group(), [x0, z0, x1, z1] = h.box, core = h.core, q = h.coreHalf; g.name = 'h134-horn-' + c;
+  const b = box(X, Mt.y11white, x0, Y, z0, x1, Y + HH, z1, g); b.name = 'h134-horn-done'; b.castShadow = b.receiveShadow = true;
+  box(X, Mt['y11stone' + c], core[0] - q, Y + HH, core[1] - q, core[0] + q, Y + HH + 0.012, core[1] + q, g).name = 'h134-horn-top';
   marks(X, Mt, g, c, st);
   return g;
 }
@@ -141,13 +151,13 @@ function clear(G) { while (G.children.length) { const c = G.children[0]; G.remov
 function sync(X, M) {
   if (!SH11.g || !M) return;
   const st = M.st, own = SH11.own;
-  const key = JSON.stringify([st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
+  const key = JSON.stringify([over(X, 'karnot'), over(X, 'kodesh'), st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
   if (key === SH11.key) return; SH11.key = key;
   const D = SH11.g, Mt = mats11(X); clear(D);
-  for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(hornGroup(X, c, st)); }
+  for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(over(X, 'karnot') ? hornDone(X, c, st) : hornGroup(X, c, st)); }
   if (st.cups.on && !own.cups) cupsOn(X, Mt, D);
-  if (!own.workshop) workshop(X, Mt, D, st);
-  champion(X, Mt, D, !!st.champion);
+  if (!own.workshop && !over(X, 'kodesh')) workshop(X, Mt, D, st);   // ── tzevet-5 ── (R17: the bench and its awning in the finished court)
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
 }
 
 /* ───────── the floor and the walls ───────── */

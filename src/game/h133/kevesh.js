@@ -20,6 +20,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, R = S10.ramp, F = S10.floor, SL = 9 / 32;
 export const KA = Object.freeze({ FOV: 50, TOP: 43.5, ROLL: 3.2, CREW: 5 });
@@ -118,7 +119,7 @@ export const KEVESH_ACT = {
       // the rope from the slab's head to the pullers
       const w = men[1], a = [-38 + Mm.x, yOn(zU) + 0.2, zU], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.1, w.a.z] : [-38, yOn(zU - 6) + 1, zU - 6];
       const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); rope.visible = L > 0.4;
-      rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(1, 1, L); rope.lookAt(b[0], b[1], b[2]);
+      rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(KELIM ? 0.06 : 1, KELIM ? 0.06 : 1, L); rope.lookAt(b[0], b[1], b[2]);
       // the lime bed (level 3): darkens from its edges inward over 12 s
       if (lv === 3) { const u = Math.min(1, S.tSlab / KM.LIME); lime.material.color.setRGB(0.91 - 0.45 * u, 0.89 - 0.47 * u, 0.85 - 0.48 * u); }
       for (const w2 of men.slice(0, 3)) if (w2) w2.role = TH.state === 'pull' ? 'pull' : Mm.brake > 0.05 ? 'brace' : 'hold';

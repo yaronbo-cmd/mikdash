@@ -543,7 +543,8 @@ function pitAct(m, X) {
     if (A.ended) return;
     if (lv === 1 && A.fresh && !Mo.st.pit.betula) {
       // (the layered wall in the frame: the dark mixed top, the pale clean virgin soil under it)
-      const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) fovT = 48;
+      const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) ── tzevet-5: a line break (R16) ──
+        fovT = 48;
       await X.wait(1.2); if (A.ended) return;
       X.line('', 0);
       // ── havana ── (ירון 23.12: understand from the world, not from a window of text: the camera already stands on the layered wall;

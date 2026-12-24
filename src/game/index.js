@@ -78,6 +78,7 @@ import { makePack09, migrate09 } from './h132/pack.js';
 import { PLAN as PLAN09 } from './h132/model.js';
 import { makePack10, migrate10 } from './h133/pack.js';   // ── h133 ── (build 133: stage 10 "גוף המזבח והכבש", the same director) ── /h133 ──
 import { PLAN as PLAN10, NEXT_STAGE as NEXT10S } from './h133/model.js';
+import { KELIM } from './olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 import { makePack11, migrate11 } from './h134/pack.js';   // ── h134 ── (build 134: stage 11 "הקרנות", the same director) ── /h134 ──
 import { PLAN as PLAN11, KINDS as KINDS11, NEXT_STAGE as NEXT11S } from './h134/model.js';
 import { makePack12, migrate12 } from './h135/pack.js';   // ── h135 ── (build 135: stage 12 "הכיור", the same director) ── /h135 ──
@@ -3490,6 +3491,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   function seedPage(n) {
     if (!H109_ON || !h139Use()) return;
     try { const L = seedNew(G, n); if (L.length) persist(); } catch (e) { console.warn('[h151] seed', e && e.message); }
+    if (KELIM) try { for (const id of ['har', 'wall', 'sorag', 'gates'].slice(0, n - 1)) if (S.isDone(G, id)) W.setStage(id, 'done', 1, { instant: true }); } catch (e) { /* */ }   // ── tzevet-1 ── (K1-59: the doors were hung on the old hill, 17 amot too high)
     restNew();
   }
   try { globalThis.__H151 = { seedNew: (n) => seedNew(G, n), restNew: () => restNew(), G: () => G, visit: (n, only) => olamVisit(n, only), seedOld: () => seedOld(G, [['h130', (x) => makePack130({}).create(x)], ['h128', (x) => makePack06().create(x)], ['h129', (x) => makePack07({}).create(x)]]), back: () => olamBack(), stages: () => olamStages(), open: () => olamOpen(), done: (n) => ({ 1: h9Done, 2: h11Done, 3: h12Done, 4: h13Done, 5: h20Done })[n](), dir: () => H9 }; } catch (e) { /* (the probes' hands) */ }

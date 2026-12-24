@@ -15,6 +15,7 @@
  * crowd-dmut (each person keeps the face chosen here: a.dmutId). Nobody by night but the well at dusk; groups on a lap fade in
  * at its start and out at its end. The ground under a path is read once from the world (the market's floor, the street's
  * steps) and kept. ?hamon=0 = the world as before. ── /m168n ── */
+import { TZ5 } from './tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
 import { createProps } from './hamon-props.js';
@@ -33,16 +34,18 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   if (!hamonOn() || !BOOK.hamon || !createActors) return null;
   const H = BOOK.hamon;
   // the ground under a point, as the world draws it (the market's floor, the street's steps), cached on a 2-amah grid
+  const FEET = (() => { try { return !/[?&#]feet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();   // ── tzevet-2 ── (feet on the ground: ?feet=0 = as before)
   const gcache = new Map();
   const ground = (x, z) => {
     const k = Math.round(x / 2) * 100000 + Math.round(z / 2);
     let y = gcache.get(k);
     if (y === undefined) {
-      try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : terrainH(x, z); } catch (e) { y = terrainH(x, z); }
+      try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; if (FEET && !Number.isFinite(f)) return terrainH(x, z); y = Number.isFinite(f) ? f : terrainH(x, z); } catch (e) { y = terrainH(x, z); }   // ── tzevet-2 ── (D2-154: before the floor reader starts the valley's −50 came back and was remembered for 20 s: every man stood 50 under the ground) ──
       gcache.set(k, y);
     }
     return y;
   };
+  if (TZ5) setInterval(() => { let n = Math.ceil(gcache.size / 20); for (const k of [...gcache.keys()]) { if (n-- <= 0) break; gcache.delete(k); } }, 1000); else   // ── tzevet-5 ── (R07: every 20 s all floors were read again in one frame: the whole world stuttered)
   setInterval(() => gcache.clear(), 20000);   // (the stages cut and fill the hill as they open: read it again now and then)
   const actors = createActors({ scene, camera, ground, max: 240, maxItems: 72, dmutMax: 90 });   // ── tnufa ── (was 96 / 40: the builders' gangs)
   let seed = 3131;
@@ -136,7 +139,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   const HOOKS = TNUFA ? (H.props || []).filter((p) => p[1] === 'crane').map(([st, , x, z, yaw]) => ({ st, x: x + 14 * Math.sin(yaw || 0), z: z + 14 * Math.cos(yaw || 0) })) : [];
   let hookStg = '';
   const underHook = (x, z) => { for (const k of HOOKS) if (k.st.includes(hookStg) && Math.hypot(x - k.x, z - k.z) < 5) return true; return false; };
-  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012345' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5']), ...(H.s6 || []).map((q) => [q[0], q[1], q[2], q[3], '6']), ...(H.s7 || []).map((q) => [q[0], q[1], q[2], q[3], '7']), ...(H.s8 || []).map((q) => [q[0], q[1], q[2], q[3], '8'])] : []);
+  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? (TZ5 ? '01' : '012345') : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5']), ...(H.s6 || []).map((q) => [q[0], q[1], q[2], q[3], '6']), ...(H.s7 || []).map((q) => [q[0], q[1], q[2], q[3], '7']), ...(H.s8 || []).map((q) => [q[0], q[1], q[2], q[3], '8'])] : []);
   // ── tnufa ── (ירון 23.12 06:35: "והפועלים הרבים ותחושת הבנייה איפה") every crew grows to a gang like build 68's: a rope team of 8 on
   //  one line, masons in a row of 7 each at his own block, 6 diggers; the new men stand on the group's own line, at fixed places.
   const grow = (men) => {
@@ -167,7 +170,8 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     });
     if (G.pull) {   // ── prusa1 ── the load they pull: a block on its sled IN FRONT of the team (they face it and lean back), 7 amot ahead of its middle
       const n = G.pull.length, cx = G.pull.reduce((t, q) => t + q[0], 0) / n, cz = G.pull.reduce((t, q) => t + q[1], 0) / n, yw = G.pull[0][2];
-      G.load = [cx - Math.sin(yw) * 7, cz - Math.cos(yw) * 7, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes)
+      const ahead = FEET ? 3.5 + Math.max(0, ...G.pull.map((q) => (cx - q[0]) * Math.sin(yw) + (cz - q[1]) * Math.cos(yw))) : 7; if (FEET) G.far = ahead * 2 + 6;   // ── tzevet-2 ── (D2-79: grow() made the row 21 long: the block 7 ahead of its middle lay between the men) ──
+      G.load = [cx - Math.sin(yw) * ahead, cz - Math.cos(yw) * ahead, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes)
       G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6));   // ── bitul 0–2 ── (the physics eye 23.12: the team's ropes ran to a point in the air — the block they pull had fallen into the comment above) ── /bitul ──
     }
     if (carry) { const a = person('worker', carry[0][0], carry[0][1], { id: CREW_IDS[(g + 5) % CREW_IDS.length], item: null }); a.dmutAct = 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; G.men.push(a); G.lapA = a; G.lapPts = carry; }
@@ -179,14 +183,14 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   const ropeGeo = new THREE.CylinderGeometry(0.09, 0.09, 1, 5, 1); ropeGeo.translate(0, 0.5, 0); ropeGeo.rotateX(Math.PI / 2);
   function ropeOf(G) {
     if (!G.pull || !G.load) return;
-    if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+    if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; if (FEET) m.userData.kli = true;   /* ── tzevet-2 ── (D2-79: a rope is no floor: the men climbed on their own ropes, 17 amot in 5 minutes) ── */ scene.add(m); return m; });
     const [lx, lz, yw] = G.load, dx = Math.sin(yw), dz = Math.cos(yw), gy = ground(lx, lz);
     const b = new THREE.Vector3(lx + dx * 1.0, gy + 0.8, lz + dz * 1.0);
     G.pull.forEach(([x0, z0, w], k) => {   // ── ayin ── (the physics eye 24.12: a fan of ropes from the block to empty floor, the men pushed aside by keep-off or
       //  separate(), or hidden: the rope now runs to the man where he stands, and is not drawn when he is not seen or has walked off) ── /ayin ──
       const m = G.ropes[k], P = TNUFA && G.pullA && G.pullA[k], x = P && Number.isFinite(P.x) ? P.x : x0, z = P && Number.isFinite(P.z) ? P.z : z0;
       const a = new THREE.Vector3(x - Math.sin(w) * 0.7, ground(x, z) + 1.7, z - Math.cos(w) * 0.7); m.position.copy(a); m.scale.set(1, 1, a.distanceTo(b)); m.lookAt(b);
-      m.userData.off = !!(P && (P.keepOff || P.vis < 0.01 || Math.hypot(x - x0, z - z0) > 2.5 || a.distanceTo(b) > 14)); });
+      m.userData.off = !!(P && (P.keepOff || P.vis < 0.01 || Math.hypot(x - x0, z - z0) > 2.5 || a.distanceTo(b) > (G.far || 14))); });
   }
   let s1T = 0, crewsOff = false;
   const s1Sync = () => {

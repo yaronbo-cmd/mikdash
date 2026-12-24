@@ -21,6 +21,7 @@ import { box, pitXYZ, goPit, backFromPit } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, S8 = BOOK.s08;
 export const NA1 = Object.freeze({ FOV: 22, W: 1.4, H: 0.8, D: 0.9, NEAR: 46, STILL: 0.22, STILLPX: 5, SORT: 50, FLY: 0.8 });
@@ -194,7 +195,7 @@ export const NAIL_ACT = {
     function draw(dt) {
       // the stillness of the left thumb on the edge: the mark
       if (A.f && A.f.edge) { A.stillT += dt; if (A.stillT >= NA1.STILL && A.t - A.f.t > 0.15) doStop(); }
-      const G = A.glint; if (G) { G.t -= dt; const w = Ex(G.u); glint.visible = G.k !== 'off' && G.t > 0 && A.brk <= 0 && !A.fly; glint.position.set(w, NA1.H, NA1.D / 2); glint.scale.set(G.k === 'smear' ? 5 : 1, 1, 1); glint.material.opacity = G.k === 'smear' ? 0.35 : 0.95; if (G.t <= 0) A.glint = null; } else glint.visible = false;
+      const G = A.glint; if (G) { G.t -= dt; const w = Ex(G.u); glint.visible = G.k !== 'off' && G.t > 0 && A.brk <= 0 && !A.fly; glint.position.set(w, NA1.H, NA1.D / 2); if (KELIM) glint.scale.set(G.k === 'smear' ? 0.7 : 0.14, 0.024, 0.024); else glint.scale.set(G.k === 'smear' ? 5 : 1, 1, 1); glint.material.opacity = G.k === 'smear' ? 0.35 : 0.95; if (G.t <= 0) A.glint = null; } else glint.visible = false;
       if (A.brk > 0) A.brk -= dt;
       if (A.autoRot > 0) { A.autoRot -= dt; if (A.autoRot <= 0 && !A.f && !A.spin) { const s = cur(S); if (s && s.ck.some((c) => !c)) { while (s.ck[s.e]) rotate(S); spin(); } } }
       if (A.lit > 0) { A.lit -= dt; litBar.visible = true; litBar.material.opacity = 0.35 + A.lit; }

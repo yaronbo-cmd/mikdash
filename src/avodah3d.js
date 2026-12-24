@@ -33,6 +33,7 @@
  * Middot 1:4–8, 3:1–5, Zevachim 5:4, 6:2–5, Sukkah 4:9, Sotah 38a, Yoma 3:10, 25a, Arachin 2:3–6, Pesachim 58b.
  * Where they are silent (which way the Levites face, where exactly the trumpeters stand, spacing): illustration.
  * ──────────────────────────────────────────────────────────────────────────── */
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import * as PL from './places.js';
 import { createAnimals, Blobs, ANIMAL_KINDS } from './animals.js';
@@ -270,7 +271,7 @@ export function createAvodah3D(ctx = {}) {
   const blobs = ctx.blobs || (life && life.blobs) || new Blobs(scene, 256);
   const ownAnimals = !ctx.animals && !(life && life.animals);
   const animals = ctx.animals || (life && life.animals) || createAnimals({ scene, camera, blobs, ground: G });
-  const actors = createActors({ scene, camera, blobs, ground: G });
+  const actors = createActors({ scene, camera, blobs, ground: G, dmutMax: TZ5 ? 48 : undefined });
   if (life && life.setCamera && camera) life.setCamera(camera);
   const marks = makeMarks(scene);
   const warn = (e) => { try { console.warn('[avodah3d]', e && e.message ? e.message : e); } catch (_) { /* */ } };
@@ -774,7 +775,7 @@ export function createAvodah3D(ctx = {}) {
     for (const a of actors.list) {
       // pilgrims on their way stop where they are and bow down; kohanim busy with the service go on
       if ((a.variant === 'pilgrim' || a.variant === 'woman') && a.path) a.paused = down;
-      if (!a.alive || (a.path && !a.paused) || a.gesture || a.variant === 'levite') continue;
+      if (!a.alive || (a.path && !a.paused && !(TZ5 && !down)) || a.gesture || a.variant === 'levite') continue;
       if (a.poseName === 'bless' && down) continue;
       if (trumpeters.some((h) => h._a === a)) continue;
       ps.push(actors.pose(a, down ? 'kneel' : 'stand'));

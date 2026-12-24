@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export function makeSlice1Ch(A, X) {
   const G = A.G, H0 = GOVA.adam * 1.25, S = { t: 0, crew: [], said: {}, apex: new THREE.Vector3(), init: false };
@@ -40,7 +41,8 @@ export function makeSlice1Ch(A, X) {
     if (key && S.said[key]) return; if (key) S.said[key] = 1;
     try {
       if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .3s;max-width:320px;text-align:center'; document.body.appendChild(el); }
-      el.textContent = text;   // (ירון 22.12: no name, only the instruction) el.style.opacity = '1'; until = S.t + ms / 1000;
+      el.textContent = text;   // (ירון 22.12: no name, only the instruction) ── tzevet-5: a line break (R16) ──
+        el.style.opacity = '1'; until = S.t + ms / 1000;
     } catch (e) { /* */ }
   }
   const place = (F, x, y, z, fx, fz) => { if (!F) return; F.root.position.set(x, y, z); F.root.rotation.y = Math.atan2(fx - x, fz - z); };
@@ -51,30 +53,31 @@ export function makeSlice1Ch(A, X) {
    *  rowLen, hang (THREE mesh of the hanging stone, or null), done } */
   function frame(dt, W) {
     S.t += dt;
+    const gy = (x, z) => { if (!KELIM) return W.ground; const y = A.ground(x, z); return Number.isFinite(y) ? y : W.ground; };   // ── tzevet-1 ── (K1-15: one height for the whole row hung the winch, its men and the pile 1.2 to 2 amot in the air)
     const F = W.F, U = W.unit, P = (u, out, y) => ({ x: F.o.x + F.dir.x * u * U + F.n.x * out, y, z: F.o.z + F.dir.z * u * U + F.n.z * out });
     // the tripod over the hook: its feet astride the wall, its head 10 over the course
     const hp = P(W.hookU, -U / 2, W.ground);
     S.apex.set(hp.x, W.top + 8.5, hp.z);
     { const feet = [P(W.hookU, 4.5, W.ground), P(W.hookU - 2.6, -U - 3.2, W.ground), P(W.hookU + 2.6, -U - 3.2, W.ground)];   // one before the wall, two behind
-      tripod.userData.legs.forEach((leg, i) => { const f = feet[i], a = new THREE.Vector3(f.x, W.ground, f.z); leg.position.copy(a); leg.scale.set(1, 1, a.distanceTo(S.apex) + 0.4); leg.lookAt(S.apex); });
+      tripod.userData.legs.forEach((leg, i) => { const f = feet[i], a = new THREE.Vector3(f.x, gy(f.x, f.z), f.z); leg.position.copy(a); leg.scale.set(1, 1, a.distanceTo(S.apex) + 0.4); leg.lookAt(S.apex); });
       tripod.userData.head.position.copy(S.apex); }
     if (W.hang && W.hang.visible) { rope.visible = true; const b = new THREE.Vector3(W.hang.position.x, W.hang.position.y + 0.6, W.hang.position.z); rope.position.copy(S.apex); rope.scale.set(1, 1, S.apex.distanceTo(b)); rope.lookAt(b); }
     else rope.visible = false;
     // the winch at the row's start, in front; its rope up to the tripod's head
-    const wp = P(W.rowStart + W.rowLen + 2.4, 4.2, W.ground); if (winch) { winch.position.set(wp.x, W.ground, wp.z); winch.rotation.y = Math.atan2(F.n.x, F.n.z); }
-    const wa = new THREE.Vector3(wp.x, W.ground + 1.4, wp.z); winchRope.position.copy(wa); winchRope.scale.set(1, 1, wa.distanceTo(S.apex)); winchRope.lookAt(S.apex);
+    const wp = P(W.rowStart + W.rowLen + 2.4, 4.2, W.ground); if (winch) { winch.position.set(wp.x, gy(wp.x, wp.z), wp.z); winch.rotation.y = Math.atan2(F.n.x, F.n.z); }
+    const wa = new THREE.Vector3(wp.x, gy(wp.x, wp.z) + 1.4, wp.z); winchRope.position.copy(wa); winchRope.scale.set(1, 1, wa.distanceTo(S.apex)); winchRope.lookAt(S.apex);
     const hanging = !!(W.hang && W.hang.visible);
     const a1 = P(W.rowStart + W.rowLen + 1.2, 6.2, W.ground), a2 = P(W.rowStart + W.rowLen + 3.6, 6.2, W.ground);
-    place(w1, a1.x, W.ground, a1.z, wp.x, wp.z); place(w2, a2.x, W.ground, a2.z, wp.x, wp.z); playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle');
+    place(w1, a1.x, gy(a1.x, a1.z), a1.z, wp.x, wp.z); place(w2, a2.x, gy(a2.x, a2.z), a2.z, wp.x, wp.z); playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle');
     // יואב on the course's top beside the hook (a unit and a half off, not under the stone); the masons on the laid stones' end
     const yu = Math.max(W.rowStart + 0.5, Math.min(W.rowStart + W.rowLen - 0.5, W.hookU + (W.hookU > W.rowStart + W.rowLen / 2 ? -2.2 : 2.2)));
     // ── bitul 0–2 ── (the physics eye 23.12: he stood on the course's top inside the gold volume where the stone lands) on the ground in
     //  front, two units off the hook, looking up at it; ?tnufa=0 = on the top as before ── /bitul ──
-    const yp = CUT012 ? P(yu, 5.2, W.ground) : P(yu, -U / 2, W.top); place(yoav, yp.x, CUT012 ? W.ground : W.top, yp.z, CUT012 ? hp.x : hp.x + F.n.x * 6, CUT012 ? hp.z : hp.z + F.n.z * 6);
+    const yp = CUT012 ? P(yu, 5.2, W.ground) : P(yu, -U / 2, W.top); place(yoav, yp.x, CUT012 ? gy(yp.x, yp.z) : W.top, yp.z, CUT012 ? hp.x : hp.x + F.n.x * 6, CUT012 ? hp.z : hp.z + F.n.z * 6);
     if (yoav && !S.cheerT) playIf(yoav, 'idle');
     const m1p = P(W.rowStart + 1.5, 2.4, W.ground), m2p = P(W.rowStart + 3.5, 2.4, W.ground);   // (dressing the laid stones' face, from the ground before it)
-    place(m1, m1p.x, W.ground, m1p.z, m1p.x - F.n.x, m1p.z - F.n.z); place(m2, m2p.x, W.ground, m2p.z, m2p.x - F.n.x, m2p.z - F.n.z);
-    const pp = P(W.rowStart + W.rowLen + 3.0, 10, W.ground); pile.position.set(pp.x, W.ground, pp.z); pile.rotation.y = Math.atan2(F.dir.x, F.dir.z) + Math.PI / 2;
+    place(m1, m1p.x, gy(m1p.x, m1p.z), m1p.z, m1p.x - F.n.x, m1p.z - F.n.z); place(m2, m2p.x, gy(m2p.x, m2p.z), m2p.z, m2p.x - F.n.x, m2p.z - F.n.z);
+    const pp = P(W.rowStart + W.rowLen + 3.0, 10, W.ground); pile.position.set(pp.x, gy(pp.x, pp.z), pp.z); pile.rotation.y = Math.atan2(F.dir.x, F.dir.z) + Math.PI / 2;
     if (S.cheerT) { S.cheerT -= dt; if (S.cheerT <= 0) S.cheerT = 0; }
     for (const Fm of S.crew) try { Fm.update(dt); } catch (e) { /* */ }
     if (el && yoav) { if (S.t > until) el.style.opacity = '0'; else try { const v = new THREE.Vector3(); yoav.root.getWorldPosition(v); v.y += H0 + 0.9; v.project(X.camera); el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; } catch (e) { /* */ } }

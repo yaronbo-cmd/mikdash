@@ -20,6 +20,7 @@
  *   SH10 · mats10(X) · wedge(...) · slabMesh(...) · addLane(L) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
  *   floorAt(x, z) · onRamp(x, z, st) · own(k, on)
  */
+import { TZ5, over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats as mats9 } from '../h132/world.js';
@@ -66,7 +67,8 @@ export function wedge(X, mat, x0, x1, z0, z1, yb0, yb1, yt0, yt1, parent) {
     [x0, yb0, z0], [x1, yb0, z0], [x1, yb1, z1], [x0, yb1, z1],
     [x0, yt0, z0], [x1, yt0, z0], [x1, yt1, z1], [x0, yt1, z1]];
   const q = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]], P = [];
-  for (const [a, b, c, d] of q) { for (const i of [a, c, b, a, d, c]) P.push(...v[i]); }
+  const out = TZ5 && (x1 - x0) * (z1 - z0) > 0;   // ── tzevet-5 ── (R08: the faces looked inwards: the kevesh was an empty shell)
+  for (const [a, b, c, d] of q) { for (const i of out ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) P.push(...v[i]); }
   const g = new Tt.BufferGeometry(); g.setAttribute('position', new Tt.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
   const m = new Tt.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; (parent || X.props.root).add(m); return m;
 }
@@ -90,7 +92,7 @@ const X0geo = () => (SH10.X && SH10.X.props && SH10.X.props.geo ? SH10.X.props.g
 function sync(X, M) {
   if (!SH10.g || !M) return;
   const st = M.st, own = SH10.own;
-  const key = [st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
+  const key = [over(X, 'guf'), over(X, 'karnot'), over(X, 'kodesh'), st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
   if (key === SH10.key) return; SH10.key = key;
   const D = SH10.drawn, Mt = mats10(X); clear(D);
   const stock = builtOf(M, 'nail'), upper = builtOf(M, 'malben'), ramp = builtOf(M, 'kevesh'), head = builtOf(M, 'nima');
@@ -109,7 +111,7 @@ function sync(X, M) {
   for (const c of flawsOf(st, 'malben.crack')) crackAt(X, Mt, D, c.corner || 'SE');
   // ── the kevesh: its site in scaffold, or its slabs
   if (!own.ramp) {
-    rampBody(X, Mt, D);
+    rampBody(X, Mt, D, over(X, 'guf'));
     if (!ramp) rampScaffold(X, Mt, D);
     else rampSlabs(X, Mt, D, st);
   }
@@ -117,14 +119,14 @@ function sync(X, M) {
   if (head) smallRamps(X, Mt, D);
   for (const s of flawsOf(st, 'nima.scratch')) scratchAt(X, Mt, D, s.where || 'a');
   // ── the heaps by the kevesh's foot: the stones checked fit (stock), the shards
-  if (stock && !own.stock) stockHeap(X, Mt, D, st);
-  const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked) shardsHeap(X, Mt, D, cracked);
+  if (stock && !own.stock && !over(X, 'kodesh')) stockHeap(X, Mt, D, st);   // ── tzevet-5 ── (R17: heaps of the work in the finished court)
+  const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked && !over(X, 'kodesh')) shardsHeap(X, Mt, D, cracked);
   // ── the climb's things: the salt basket by the foot (until the climb), the wood on the fire's place after it
   if (!st.finale) saltBasket(X, Mt, D);
-  if (st.finale) woodBundle(X, Mt, D);
-  champion(X, Mt, D, !!st.champion);
+  if (st.finale && !over(X, 'karnot')) woodBundle(X, Mt, D);   // ── tzevet-5 ── (R17: the "black star" on the altar's top for ever)
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);
   rejects(X, Mt, D, st.rejects | 0);
-  keeps(X, Mt, D, st.done || []);
+  if (!over(X, 'kodesh')) keeps(X, Mt, D, st.done || []);
 }
 function crackAt(X, Mt, D, corner) {
   const B = S10.block9, x = corner.includes('E') ? B[2] - 0.5 : B[0] + 0.5, z = corner.includes('S') ? B[3] - 0.5 : B[1] + 0.5;
@@ -132,9 +134,10 @@ function crackAt(X, Mt, D, corner) {
   for (let i = 0; i < 4; i++) { const m = box(X, Mt.y10crack, x + sx * i * 0.5 - 0.07, Y0 - 0.01, z + sz * (i % 2) * 0.25 - 0.3, x + sx * i * 0.5 + 0.07, Y0 + 0.012, z + sz * (i % 2) * 0.25 + 0.3, D); m.rotation.y = 0.5 * (i % 2 ? 1 : -1); m.name = 'h133-crack'; }
 }
 /** the kevesh's rough body: field stones and fill under the slabs (half an amah under the slope), from the foot to the ground's line */
-export function rampBody(X, Mt, D) {
+export function rampBody(X, Mt, D, white = false) {
   const z0 = R.ground, z1 = R.foot;
-  const m = wedge(X, Mt.y10rough, R.x0, R.x1, z0, z1, F - 0.02, F - 0.02, S10.rampY(z0) - 0.5, S10.rampY(z1) - 0.5 + 0.02, D); m.name = 'h133-body';
+  // ── tzevet-5 ── (R08: the stage over, the ramp's sides are whitened like the altar: Middot 3:4)
+  const m = wedge(X, white ? Mt.y10white : Mt.y10rough, R.x0, R.x1, z0, z1, F - 0.02, F - 0.02, S10.rampY(z0) - 0.5, S10.rampY(z1) - 0.5 + 0.02, D); m.name = 'h133-body';
   // its west side's rabuva: the opening in the body, one amah by one
   const rb = S10.rabuva; box(X, Mt.y10hole, rb.x - 0.03, rb.y0, rb.z0, rb.x + 0.6, rb.y1, rb.z1, D).name = 'h133-rabuva-hole';
 }

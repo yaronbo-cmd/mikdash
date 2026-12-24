@@ -9,6 +9,7 @@
  *  · the work board of each region (§1): its three big signs — a stone missing, a course missing, a fill missing — lit when wanting.
  * Every place from BOOK.s01.site (grid.js). The act's own things stand where the world's are while it runs: the world's ones at that
  * station are hidden then (no double rock, no double wall). */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { NEED, ON_REGIONS } from './site.js';
 import { rockSpot } from './act-bkia.js';
@@ -23,7 +24,8 @@ function mats(X) {
   SH.mats = {
     rock: std('#C8B898', /[?&]boulder=old/.test(location.search) ? { flatShading: true } : { vertexColors: true }),   // ── prusa1 ── (the new outcrop carries its tones) ── /prusa1 ──
      cut: std('#D9CDB2'), stone: std('#E2D6BA', { flatShading: true }), stone2: std('#D6C8AA', { flatShading: true }),
-    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.03, depthWrite: false }),   // ── prusa1 ── (0.16 → 0.03: ירון's "צלליות רפאים": the plan's fill washed the site's men and tools white; the gold edges stay) ── /prusa1 ── ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
+    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.03, depthWrite: false }),   // ── prusa1 ── (0.16 → 0.03: ירון's "צלליות רפאים": the plan's fill washed the site's men and tools white; the gold edges stay) ── /prusa1 ──
+    ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
     safe: std('#FFD24A', { emissive: '#B07A00', emissiveIntensity: 0.55, transparent: true, opacity: 0.9 }),
     road: std('#9C8460', { side: T.DoubleSide }), yard: std('#B7A684', { side: T.DoubleSide }), chips: std('#D2C6A6', { side: T.DoubleSide }),
     earth: std('#8A6A44'), packed: std('#A88A60'), drain: std('#6E8FA8'), quarry: std('#BBAE95', { flatShading: true }), line: std('#5A4428'),
@@ -57,10 +59,11 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
 
 export function sync(X, M) {
   if (!SH.g || !M) return;
-  const st = M.st, B = busy(X), key = JSON.stringify([st.regions, st.blocks, st.opened, B, st.milestones]);
+  const st = M.st, B = busy(X), late = !B && over(X, 'har'), key = JSON.stringify([late, st.regions, st.blocks, st.opened, B, st.milestones]);
   if (key === SH.key) return; SH.key = key;
   const D = SH.g, Mt = mats(X), T = X.THREE; clear(D);
   SH.safe = [];
+  if (late) return;   // ── tzevet-5 ── (R17: the Mount is paved: its work site is gone; a visit draws it again)
   // ── the stations read from afar by their matter (the rule-67 review of build 139): the roads in packed earth, the quarry's pale
   //    yard of fresh-cut rock, a strip of pale chips at each wall's foot; the fill is earth in layers, the rocks stand on a pale pad ──
   try {

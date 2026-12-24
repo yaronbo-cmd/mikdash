@@ -18,6 +18,7 @@ import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 import { slice1On } from './slice1-bkia.js';   // ── prusa1 ──
 import { makeSlice1Hv } from './slice1-hovala.js';
 import { propMesh } from '../olam/hamon-props.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 const TNU1 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── prusa1 ── the hauling in the living world: a real rope, the crew, יואב (?slice1=0: as 165) ── /prusa1 ──   // ── m168g ── the Meshy stone sledge (79) in place of the box
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
@@ -64,7 +65,7 @@ export const HOVALA165_ACT = {
         A.plates = R.map((c, i) => plate(i * HV.sec, (i + 1) * HV.sec - 0.3, done.has(i) ? '#E2D6BC' : COL[c]));
         plate(M.L() - HV.bed, M.L(), COL.b, 0.1);
         // the posts (level B: 0, 40, 80) and the heap's bed
-        A.posts = M.posts.map((s) => { const p = at(road, s), sx = -Math.sin(p.h), sz = Math.cos(p.h); const c = A.cyl(0.35, 2.4, A.mat('#6A4A2A'), A.G, 8); c.position.set(p.x + sx * 3.6, A.ground(p.x, p.z) + 1.2, p.z + sz * 3.6); return c; });
+        A.posts = M.posts.map((s) => { const p = at(road, s), sx = -Math.sin(p.h), sz = Math.cos(p.h); const c = A.cyl(0.35, 2.4, A.mat('#6A4A2A'), A.G, 8); const o = KELIM ? 5.4 : 3.6; c.position.set(p.x + sx * o, A.ground(p.x + sx * (KELIM ? o : 0), p.z + sz * (KELIM ? o : 0)) + 1.2, p.z + sz * o); return c; });
         // the stone on its sledge
         const st = A.box(3.2, 1.6, 2.2, A.mat('#D9CBA8', { flatShading: true })); A.stoneMesh = st;
         A.sled = A.box(3.6, 0.3, 2.6, A.mat('#7A5A3A'));
@@ -175,6 +176,7 @@ export const HOVALA165_ACT = {
       A.stoneMesh.position.set(x, y + 1.25 + j, z); A.sled.position.set(x, y + 0.3, z);
       const roll = M && M.lv === 3 && M.tiltAt(M.s) !== M.beam ? 0.12 * Math.min(1, M.turnT / 4) : 0;
       A.stoneMesh.rotation.set(roll, -p.h, 0); A.sled.rotation.set(0, -p.h, 0);
+      if (KELIM) { const fx = Math.cos(p.h) * 2, fz = Math.sin(p.h) * 2, y1 = A.ground(x + fx, z + fz), y0 = A.ground(x - fx, z - fz), pit = Math.atan2(y1 - y0, 4), ym = Math.max(y, (y0 + y1) / 2); A.stoneMesh.position.y = ym + 1.25 + j; A.sled.position.y = ym + 0.3; for (const o of [A.stoneMesh, A.sled]) o.rotation.order = 'YXZ'; A.stoneMesh.rotation.set(roll, -p.h, pit); A.sled.rotation.set(0, -p.h, pit); }   // ── tzevet-1 ── (K1-89: the sledge stayed level like a tray: one end in the ground, the other in the air)
     }
     function slFrame(dt, A) {   // ── prusa1 ──
       if (!SL || !M || !road || !A.posts) return;

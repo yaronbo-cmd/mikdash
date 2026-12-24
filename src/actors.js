@@ -20,6 +20,7 @@
 // Items: machta mizrak kaf bazach teni kuz flask limb salt log lamb oil trumpet bread torch cage kinor nevel cymbals
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
 
@@ -459,16 +460,16 @@ export function createActors(ctx) {
   // stage 12's laver pit): every 0.2 s two shown figures closer than SEP_R are pushed apart (a walker is not pushed, the one who
   // stands gives way; a figure that an act holds in place each frame is put back by it). ?tnufa=0 = as before.
   const SEP = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
-  const SEP_R = 0.62;
+  const SEP_R = TZ5 ? 1.2 : 0.62, CELL = TZ5 ? 1.3 : 1;   // ── tzevet-5 ── (R15: 0.62 amah = 30 cm between two middles: one lump with two hats)
   function separate() {   // (every layer's figures together: the crews', the crowd's, a pack's own, FIGS)
-    const G = new Map(), key = (x, z) => (Math.floor(x) * 73856093) ^ (Math.floor(z) * 19349663);
+    const G = new Map(), key = (x, z) => (Math.floor(x / CELL) * 73856093) ^ (Math.floor(z / CELL) * 19349663);
     const ALL = []; for (const F of FIGS) { if (F.scene !== scene) continue; for (const a of F.list) ALL.push(a); }
     for (let i = 0; i < ALL.length; i++) { const a = ALL[i]; a._si = i; if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue; const k = key(a.x, a.z); let b = G.get(k); if (!b) G.set(k, (b = [])); b.push(a); }
     for (const a of ALL) {
       if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue;
-      const fx = Math.floor(a.x), fz = Math.floor(a.z);
+      const fx = Math.floor(a.x / CELL) * CELL, fz = Math.floor(a.z / CELL) * CELL;
       for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
-        const b = G.get(key(fx + dx, fz + dz)); if (!b) continue;
+        const b = G.get(key(fx + (dx + 0.5) * CELL, fz + (dz + 0.5) * CELL)); if (!b) continue;
         for (const o of b) {
           if (o._si <= a._si) continue;
           let ex = o.x - a.x, ez = o.z - a.z; const d = Math.hypot(ex, ez); if (d >= SEP_R) continue;

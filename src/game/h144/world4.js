@@ -8,6 +8,7 @@
  * The wall's openings are holes again (stages.siteOpen + wallHoles: the pattern of h113/world.js).
  * LEAF FRAME: a leaf is a group at its pivot (the post's axis on the floor). Local +x along the leaf toward the opening's middle for the
  * west leaf (−x for the east one, built mirrored), local +z·k toward the court; θ (m-swing.js) turns it into the court. */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { GATES, GATE } from './plan4.js';
 
@@ -166,7 +167,7 @@ export function sync(X, M) {
   if (SH.ascentOwn == null || (SH.tAsc = (SH.tAsc | 0) + 1) % 20 === 0) { let own = false; try { own = !!X.scene.getObjectByName('h146-ascent'); } catch (e) { /* */ } SH.ascentOwn = own; SH.ascent.visible = !own; }
   SH.floorGhost.visible = !st.gates.nitzotz.floor && !!st.gates.nitzotz.built;
   SH.slab.visible = !!st.gates.moked.slab;
-  SH.nik.visible = !!st.neila;
+  SH.nik.visible = !!st.neila && !over(X, 'nashim');   // ── tzevet-5 ── (R17: the gold plan of Nikanor's leaves: glass sheets before the gate in every later stage)
 }
 /** a gate set aside while an act works on it (the act draws its own leaves) */
 export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on; }

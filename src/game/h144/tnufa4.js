@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { makeCrew } from '../h146/slice2.js';
 import { frameOf, FLOOR, LEAF_H, W4 } from './world4.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export const TNU4 = (() => { try { return new URLSearchParams(location.search + location.hash.replace(/^#/, '&')).get('tnufa') !== '0'; } catch (e) { return true; } })();
 
@@ -62,8 +63,10 @@ export function gateYard(A, X, gk, o = {}) {
     const z0 = F.inn(14), xFrom = F.c - 46, xTo = F.c - 6;
     DV = { W, leaf, rollers, z0, xFrom, xTo, T: 6.5, t: 0 };
     W.position.set(xFrom, y0, z0);
-    ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => C.man(k2, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'));
+    if (!KELIM) ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => C.man(k2, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'));
   }
+  // ── tzevet-1 ── (K1-30: the leaf and its four men drove through the team that stood on its way: now ONE team brings the leaf, lets go and walks to the pulley's rope)
+  let WK = null; const hid = { x: F.c, y: y0 - 3, z: F.inn(14) };
   let t = 0;
   return {
     frame(dt) {
@@ -71,10 +74,13 @@ export function gateYard(A, X, gk, o = {}) {
       if (DV) {
         DV.t += dt; const u = Math.min(1, DV.t / DV.T), e = u * u * (3 - 2 * u), x = DV.xFrom + (DV.xTo - DV.xFrom) * e;
         DV.W.position.x = x; for (const r of DV.rollers) r.rotation.y += dt * 2.5 * (1 - u);
-        ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.8 : -0.8) }; C.put(k2, p, { x: p.x + 3, y: 0, z: p.z }); C.act(k2, u < 1 ? 'pull' : 'idle'); });
+        (KELIM ? ['p0', 'p1', 'p2', 'p3'] : ['d0', 'd1', 'd2', 'd3']).forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.8 : -0.8) }; C.put(k2, p, { x: p.x + 3, y: 0, z: p.z }); C.act(k2, u < 1 ? 'pull' : 'idle'); });
         C.rope('dv', { x: x + LEAF_H * 0.25, y: y0 + 1.2, z: DV.z0 }, { x: x + 8 + 3 * 2.2, y: y0 + 1.3, z: DV.z0 });
-        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { DV.W.visible = false; DV = null; } }
+        if (KELIM && u >= 1) C.rope('dv', hid, hid);
+        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { if (KELIM) WK = { t: 0, from: team.map((q, i) => ({ x: x + 8 + i * 2.2, z: DV.z0 + (i % 2 ? 0.8 : -0.8) })) }; DV.W.visible = false; DV = null; } }
       }
+      if (WK) { WK.t += dt; let on = false; team.forEach((q, i) => { const a = WK.from[i], L = Math.hypot(q.x - a.x, q.z - a.z), w = Math.min(1, Math.max(0, WK.t - 0.25 * i) * 4.4 / L); if (w < 1) on = true; C.put('p' + i, { x: a.x + (q.x - a.x) * w, y: y0, z: a.z + (q.z - a.z) * w }, w < 1 ? { x: q.x, y: y0, z: q.z } : { x: q.x + 2.2, y: 0, z: q.z - k * 2.6 }); C.act('p' + i, w < 1 ? 'walk' : 'pull'); }); if (!on) WK = null; }
+      if (KELIM && (DV || WK)) { C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + 0.2, z: team[0].z }); C.rope('r2', hid, hid); return; }   // (nobody at the pulley's rope yet: its end lies on the floor)
       const last = team[team.length - 1], sway = Math.sin(t * 1.3) * 0.4;
       C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + 1.3 + sway * 0.2, z: team[0].z });
       C.rope('r2', { x: team[0].x, y: y0 + 1.3, z: team[0].z }, { x: last.x - 1.5, y: y0 + 1.0, z: last.z + k * 1.5 });

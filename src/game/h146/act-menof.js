@@ -19,6 +19,7 @@ import { setLive, wave } from './world2.js';
 import { TITLES, placeName, GIANT } from './site2.js';
 import { hebrew } from './kit2.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168g ── the real site equipment beside the crane
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 /** the crane kit: stones [{ along, y, L, h, D, out }] on frame F lowered one by one with the pendulum model. o: { lv, from, gap, gapAt,
  *  swing, firstB (the arrow), onSeat(i, rec), onDone(), neighbours: [{ along, y, L, h }] (drawn), heapAlong, cam: (i) → { eye, aim } } */
@@ -154,7 +155,7 @@ export const MENOF_ACT = {
   stand(m) { const F = mainFrame(m.place); if (!F) return null; const p = F.at(-10, -12); return { x: p.x, z: p.z, face: [F.c.x, F.c.z] }; },
   prepare() {},
   make(m, X) {
-    let K = null, F = null, C = null, seated = 0; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
+    let K = null, F = null, C = null, seated = 0, satN = 0; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
     const st = X.M.st, firstB = lv === 2 && !(st.atB && st.atB.menof) && !st.arrowSeen;
     const def = {
       build(A) {
@@ -165,7 +166,7 @@ export const MENOF_ACT = {
         setLive({ place, n: 0, bosses: true });
         K = craneKit(A, F, KS.map((k) => ({ ...k })), { lv, from: lv >= 2 ? 'heap' : 'over', firstB, neighbours,
           cam: (i) => camFor(lv, F, KS[i]),   /* (from the heap: the heap, the hook and the seat in one wider frame) */
-          onSeat: (i) => { setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
+          onSeat: (i) => { satN = i + 1; setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
           onDone: () => { A.finish({ ...K.M.result(), perfect: K.M.result().stars >= 3 }, { stones: K.M.stones }); } });
         A.model = K.M; K.crane.kohen(X);
         // ── prusa2 ── the crew: יואב on the course beside the seat, two men on the winch bars by the treadwheel, two masons dressing
@@ -197,11 +198,12 @@ export const MENOF_ACT = {
     function crewFrame(dt, A) {
       const KS = keyStones(place), s = KS[Math.min(K.M.i < 0 ? 0 : K.M.i, KS.length - 1)], M = K.M;
       const g = (along, out) => { const p = F.at(along, out, 0); return { x: p.x, y: A.ground(p.x, p.z), z: p.z }; };
+      const kI = KS.indexOf(s), sat = KELIM && satN > kI ? s.h : 0, upL = KELIM && lv === 3 ? s.h : sat, upR = KELIM && lv === 3 && kI > 0 ? s.h : sat;   // ── tzevet-1 ── (K1-94: beside a finished neighbour the men stand ON it, not in it: the first great stone has one on the left, the second on both sides; and when the stone sits, its whole third turns to stone round them: they stand on the new course and cheer, not inside it)
       const seatSide = F.at(s.along + s.L / 2 + 2.2, -1.2, s.y), seat = F.at(s.along, 0, s.y);
-      C.put('yoav', { x: seatSide.x, y: s.y, z: seatSide.z }, seat);
+      C.put('yoav', { x: seatSide.x, y: s.y + upR, z: seatSide.z }, seat);
       // everyone on the course top (the wall the stone is set on), where the camera of the act looks: two men on the lowering rope past
       //  the seat's far end, two masons dressing the course beyond יואב
-      const top = (along, out) => { const p = F.at(along, out, s.y); return { x: p.x, y: s.y, z: p.z }; };
+      const top = (along, out) => { const p = F.at(along, out, s.y); return { x: p.x, y: s.y + (along < s.along ? upL : upR), z: p.z }; };
       C.put('w1', top(s.along - s.L / 2 - 2.6, 0.2), seat); C.put('w2', top(s.along - s.L / 2 - 4.6, -0.3), seat);
       const moving = M.phase === 'carry' || M.phase === 'fetch' || (K.lastH != null && Math.abs(M.h - K.lastH) > 1e-3); K.lastH = M.h;
       C.act('w1', TNU || moving ? 'pull' : 'idle'); C.act('w2', TNU || moving ? 'pull' : 'idle');
@@ -215,7 +217,7 @@ export const MENOF_ACT = {
         const gp = g(s.along - 2, -9), bp = K.crane.block.position; C.put('g1', gp, { x: bp.x, y: gp.y, z: bp.z });
         C.rope('tag', { x: gp.x, y: gp.y + 1.5, z: gp.z }, { x: bp.x, y: bp.y - 1.2, z: bp.z });
       }
-      { const h1 = top(s.along - s.L / 2 - 2.0, 0.2), h2 = top(s.along - s.L / 2 - 5.4, -0.3), bp = K.crane.block.position; h1.y += 1.5; h2.y += 1.2; C.rope('pull', h2, h1); C.rope('up', h1, { x: bp.x, y: bp.y + 0.4, z: bp.z }); }
+      { const h1 = top(s.along - s.L / 2 - 2.0, 0.2), h2 = top(s.along - s.L / 2 - 5.4, -0.3), bp = K.crane.block.position; h1.y += 1.5; h2.y += 1.2; C.rope('pull', h2, h1); C.rope('up', h1, KELIM && K.stone ? { x: K.stone.position.x - F.u.x * (s.L / 2 - 0.4), y: K.stone.position.y - s.h / 2 + 0.5, z: K.stone.position.z - F.u.z * (s.L / 2 - 0.4) } : { x: bp.x, y: bp.y + 0.4, z: bp.z }); }
       C.put('m1', top(s.along + s.L / 2 + 6, 0.4), F.at(s.along + s.L / 2 + 6, 3, s.y - 2)); C.put('m2', top(s.along + s.L / 2 + 9, -0.4), F.at(s.along + s.L / 2 + 9, -3, s.y - 2));
       if (M.i > seated) { seated = M.i; C.cheer(['yoav', 'w1', 'w2']); C.say(seated >= M.n ? 'all' : '', seated >= M.n ? 'שלוש אבנים, והקטע עומד. כל הכבוד' : 'ישבה! שמעת את הצליל? זה מושב טוב', 2800); }
       if (M.swing && M.swing() > 25) C.say('swing', 'היא מתנדנדת. חכה לקצה התנודה, ואז תזיז');

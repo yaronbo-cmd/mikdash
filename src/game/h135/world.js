@@ -17,6 +17,7 @@
  * and stays down while st.sunk (after the finale).
  *   SH12 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · wallsAt12 · seatPose(n, yaw, pitch, d)
  */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { wallsAt11 } from '../h134/world.js';
@@ -201,7 +202,7 @@ function stations(X, Mt, D, lv) {
 /** the strip of earth (its old channels dark), the conduit's cover slabs, the mouths with their sluices */
 function field(X, Mt, D, st) {
   const T = X.THREE, Fd = S12.field;
-  if (!SH12.own.field) {
+  if (!SH12.own.field && !over(X, 'kodesh')) {   // ── tzevet-5 ── (R17: a strip of dug earth on the finished marble)
     const tex = traceTex(T, st.trace), m = new T.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 1 });
     const p = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), m); p.rotation.x = -Math.PI / 2; p.position.set((Fd.x0 + Fd.x1) / 2, F + 0.012, (Fd.z0 + Fd.z1) / 2); p.receiveShadow = true; p.name = 'h135-field'; D.add(p);
   }
@@ -232,7 +233,7 @@ const lvShown = (M) => Math.max(1, Math.min(3, (M.levelsDone && M.levelsDone('da
 function sync(X, M) {
   if (!SH12.g || !M) return;
   const st = M.st, own = SH12.own;
-  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
+  const key = JSON.stringify([over(X, 'kodesh'), st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
   if (key === SH12.key) return; SH12.key = key;
   const D = SH12.g, Mt = mats12(X); clear(D);
   if (!SH12.W) SH12.W = createWater(X.THREE);
@@ -247,7 +248,7 @@ function sync(X, M) {
   if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
   field(X, Mt, D, st);
   basin(X, Mt, D, st);
-  champion(X, Mt, D, !!st.champion);
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
   SH12.refs = R;
   pose();
 }

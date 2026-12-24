@@ -17,6 +17,7 @@
  *
  *   SH9 · mats(X) · addLane(L) · wallSet(k, deg) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
  */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 
@@ -108,7 +109,7 @@ function sync(X, M) {
   const st = M.st, blk = M.block ? M.block() : 'site', cur = st.cur || '';
   if (SH9.clear && SH9.clear !== cur) SH9.clear = null;
   const clean = !!SH9.clear;   // (the strip done, its film still in the pre-state: the site drawn clean)
-  const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean].join('|'); if (key === SH9.key) return; SH9.key = key;
+  const key = [over(X, 'sovev'), over(X, 'kodesh'), blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean].join('|'); if (key === SH9.key) return; SH9.key = key;
   const D = SH9.drawn, Mt = mats(X), Tt = X.THREE;
   while (D.children.length) D.remove(D.children[0]);
   for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); }
@@ -132,7 +133,8 @@ function sync(X, M) {
     m.name = 'h132-patch';
   }
   // the stakes at the corners (from the form's standing on: the four "בכל מקרה")
-  if (at(blk, 'formUp')) for (const k of ['NE', 'SE', 'SW', 'NW']) { const [x, z] = S9.corner[k], s = new Tt.Mesh(X.props.geo.stake, Mt.y9woodD); s.scale.set(1.1, 1.0, 1.1); s.position.set(x + (k.includes('E') ? 0.45 : -0.45), Y0, z + (k.includes('S') ? 0.45 : -0.45)); s.castShadow = true; D.add(s); }
+  if (at(blk, 'formUp') && !over(X, 'sovev')) for (const k of ['NE', 'SE', 'SW', 'NW']) {   // ── tzevet-5 ── (R17: they stood for ever at the finished altar's corners)
+    const [x, z] = S9.corner[k], s = new Tt.Mesh(X.props.geo.stake, Mt.y9woodD); s.scale.set(1.1, 1.0, 1.1); s.position.set(x + (k.includes('E') ? 0.45 : -0.45), Y0, z + (k.includes('S') ? 0.45 : -0.45)); s.castShadow = true; D.add(s); }
   // the ramp from the north for the fill, its three sleds (while the form stands and the fill is ahead; gone before the strip)
   if (blk === 'formUp' && !owns('ramp')) {
     const R = S9.ramp, dz = R.head[1] - R.foot[1], dy = R.headY - R.footY, len = Math.hypot(dz, dy), ang = Math.atan2(dy, dz);
@@ -172,7 +174,7 @@ function sync(X, M) {
   }
   // the strip's timber on the pile (bare and later, and the strip's closing film): the two sills at the bottom, the four braces on them,
   // the four belts across, the wedge on top — nothing of the form left round the block (lane A lays the four walls in their stack beside it)
-  if (at(blk, 'bare') || clean) pileWood(X, Mt, D);
+  if ((at(blk, 'bare') || clean) && !over(X, 'sovev')) pileWood(X, Mt, D);   // ── tzevet-5 ── (R17)
   // the red line, six tefachim under the top, round the four faces (with its flaws' marks where the act kept them)
   if (at(blk, 'lined') && !owns('line')) {
     const y = S9.lineY, h = 0.07, e = 0.04;

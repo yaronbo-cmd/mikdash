@@ -13,6 +13,7 @@
  * sizes both together — the ONE place stays where it was.
  *   attachHeroDmut({ HB, id }) → { ready, update(), on, setOn(bool), state(), setId(id) }
  * ── /m168 ── */
+import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
@@ -39,7 +40,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
   const load = (want) => loadDmut(want).then((g) => {
     if (st.model) { holder.remove(st.model); }
     const model = SU.clone(g.scene); st.model = model; st.B = {};
-    model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.B[n.name] = n; if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; } });
+    model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.B[n.name] = n; if (n.isMesh) { n.castShadow = !TZ5; n.frustumCulled = false; } });
     st.k = OLD_H / g.h; holder.scale.setScalar(st.k); holder.add(model);
     if (!st.sun) st.sun = sunShadow(holder, () => (holder.visible ? OLD_H * holder.parent.getWorldScale(_v).y : 0), 0.3, () => { const a = st.B[BONE.footL], b = st.B[BONE.footR]; if (!a || !b) return null; a.getWorldPosition(_v3); const y = _v3.y; b.getWorldPosition(_v3); return Math.min(y, _v3.y) - 0.12 * holder.parent.getWorldScale(_v).y; });   // ── m168e ── his own sun shadow
     st.life = addLife(model, want, { look: false });   // ── m168c ── blink + breath (life.js); his head is his own

@@ -20,6 +20,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, R = S10.ramp, U = S10.upper, F = S10.floor, B9 = S10.block9;
 export const NA = Object.freeze({ FOV: 50, CLOSE_FOV: 7, SLOW: 3, LIFT: 0.3 });
@@ -95,10 +96,10 @@ export const NIMA_ACT = {
       else { stone.position.set(a.x - d[0] * 0 , a.y + (S.seated ? 0 : NA.LIFT), a.z); stone.rotation.y = d[0] ? Math.PI / 2 * (d[0] < 0 ? 1 : -1) : 0; }
       rollers.forEach((c, k) => { c.visible = !S.seated; const o = 0.4 + k * (lv === 1 ? 0.6 : 0.35); const x = a.x - d[0] * o, z = a.z - d[1] * o; c.position.set(x, (lv === 1 ? S10.rampY(z) : a.y) + 0.12, z); c.rotation.set(0, 0, 0); if (d[1]) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; });
       bar.visible = !S.seated && Mm.brake > 0.05; if (bar.visible) { const x = a.x - d[0] * (W.size[1] + 0.5), z = a.z - d[1] * (W.size[1] + 0.5); bar.position.set(x, a.y + 0.2, z); bar.rotation.set(d[1] ? -0.9 * Mm.brake : 0, d[0] ? Math.PI / 2 : 0, d[0] ? 0.9 * Mm.brake : 0); }
-      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], 1, g0); slit.position.set(a.x, a.y - 0.012 + (S.seated ? 0 : NA.LIFT), W.face + g0 / 2); } }
+      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + (S.seated ? 0 : NA.LIFT) - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
       // the true gap's thin shadow line (seen once the picture leaves the close-up)
       const g = gapOf(S); shadow.visible = !!S.seated && g > 0;
-      if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
+      if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, KELIM ? 0.008 : 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
       if (!S.seated) { V.scrape(Math.min(1, Math.abs(Mm.v) / 2)); V.creak(Mm.brake * Math.min(1, Math.abs(Mm.v) * 2)); }
       // the feather down the gap
       const Fh = A.feather; if (Fh) { Fh.t += dt; const u = Math.min(1, Fh.t / 2.2); feather.visible = true; feather.position.set(a.x + Math.sin(Fh.t * 5) * 0.05, a.y + 0.6 - u * (Fh.through ? 1.6 : 0.6), W.face + Math.max(0.002, g / 2)); feather.rotation.z = Math.sin(Fh.t * 3) * 0.3; if (u >= 1) { A.feather = null; feather.visible = false; Fh.res(); } }   // (review fix 16: the feather goes once it is down)

@@ -71,6 +71,7 @@ export function workFlag(ids, src) {
   return { id: null, asked: null };
 }
 import { lvNote } from '../h151/lvnotes.js';   // ── h151 ── (rule 67 r2: what is new at this level, from each stage's spec) ── /h151 ──
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 export function createH109Director(o) {
   const PK = o.pack || PACK01, ACTS = PK.ACTS, PLAN = PK.PLAN;   // ── h111 ── ── /h111 ──
   const S0 = o.stages, view = o.view, ui = o.ui;
@@ -878,7 +879,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // ── b131 ── (the look round 3b, D1: the combo words sat on the carriers and the crew — a word goes to the nearest place on the screen
   //  where it covers no man, nor the goal pill at the top nor the line at the bottom; where there is none it stays) ── /b131 ──
   function wordClear(q, text, avoid) {
-    const W = innerWidth, Hh = innerHeight, ww = Math.max(90, text.length * 19), hh = 46, B = avoid ? [avoid] : [];   // ── h132 ── (avoid: a box kept clear too — the points' own number) ── /h132 ── let L = []; try { const fg = figGate(); L = fg && fg.figures ? fg.figures() : []; } catch (e) { L = []; }
+    const W = innerWidth, Hh = innerHeight, ww = Math.max(90, text.length * 19), hh = 46, B = avoid ? [avoid] : [];   // ── h132 ── (avoid: a box kept clear too — the points' own number) ── /h132 ── ── tzevet-5: a line break (R16) ──
+        let L = []; try { const fg = figGate(); L = fg && fg.figures ? fg.figures() : []; } catch (e) { L = []; }
     for (const a of L) { if (!a || !a.alive || a.gateOff || !Number.isFinite(a.x)) continue; const p0 = scr(a.x, a.y || 0, a.z), p1 = scr(a.x, (a.y || 0) + 3.9 * (a.s || 1.1) / 1.1, a.z); if (!p0 || !p1 || (p0.on === false && p1.on === false)) continue; const hw = Math.max(12, Math.abs(p0.y - p1.y) * 0.17); B.push({ x0: Math.min(p0.x, p1.x) - hw, x1: Math.max(p0.x, p1.x) + hw, y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y) }); }
     try { const ex = act && act.figs ? act.figs() : []; for (const f of ex || []) { const p0 = scr(f.x, f.y, f.z), p1 = scr(f.x, f.y + (f.h || 3), f.z); const hw = Math.max(12, Math.abs(p0.y - p1.y) * 0.2); B.push({ x0: Math.min(p0.x, p1.x) - hw, x1: Math.max(p0.x, p1.x) + hw, y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y) }); } } catch (e) { /* (an act's own figures, when it has them) */ }
     const free = (x, y) => { const r = { x0: x - ww / 2, x1: x + ww / 2, y0: y - hh / 2 - 46, y1: y + hh / 2 }; if (r.x0 < 8 || r.x1 > W - 8 || r.y0 < 112 || r.y1 > Hh - 72) return false; return B.every((b) => r.x1 < b.x0 || r.x0 > b.x1 || r.y1 < b.y0 || r.y0 > b.y1); };
@@ -1061,6 +1063,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     // ── b131 ── (the onlookers come back when the film ends, not before it: the scribe's table stood in the pit's after-film) ── /b131 ──
     phase = 'film'; tPhase = 0; act = null; ending = false;
     M.done({ ...res, stars, loss: lossNow });   // ── h125 ── (the points the act's damage cost — the score's −N — in its result too) ── /h125 ──
+    if (KELIM && ACTS.__frame) call(ACTS.__frame, 0.6, X);   // ── tzevet-1 ── (K1-82: the world draws its own copy at once, not at its next half-second tick)
     const repUp = REP.on ? repEnd(m, stars) : false;
     emit('h109end', { id: m.id, k: m.k, stars, lost: !!res.lost, rep: !!REP.on, pack: (PK && PK.key) || '' });   // ── b154 ── (build 154: the management's wave 2 hears every finished work: a shift's crew goes home, a messenger's 'later' comes) ── /b154 ──
     if (REP.on && !repUp) { try { const R = repRec(m.k); const h = heroAt(); if (h && R.lv < 3) word({ x: h.x, y: (h.y || 0) + 2.4, z: h.z }, stars >= 3 ? `★★★ נספר · ${R.s3} מתוך 3 לרמה ${'אבג'[R.lv]}` : `צריך ★★★ כדי שייספר · ${R.s3} מתוך 3`); } catch (e) { /* */ } }   // rule 67 r2 (Gemini): why the count moved, or not   // ── h151 ── (the visit's level; the real model draws the world again) ── /h151 ──

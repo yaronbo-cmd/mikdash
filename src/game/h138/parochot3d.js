@@ -40,7 +40,8 @@ export function parochot3D(X, lv) {
   const M = {
     cloth: gain(basic({ map: texO, vertexColors: true, side: THREE.DoubleSide }), weave ? 1.45 : 1.6),
     clothI: gain(basic({ map: texI, vertexColors: true, side: THREE.DoubleSide }), weave ? 1.45 : 1.6),
-    back: gain(basic({ color: '#8A7658', side: THREE.DoubleSide }), 1.35),   // (the cloth's back, doubled over: the twill's dull side) cut: gain(basic({ color: '#2A1C10' }), 1),
+    back: gain(basic({ color: '#8A7658', side: THREE.DoubleSide }), 1.35),   // (the cloth's back, doubled over: the twill's dull side) ── tzevet-5: a line break (R16) ──
+        cut: gain(basic({ color: '#2A1C10' }), 1),
     gold: gain(basic({ color: '#E8C04A' }), 1.3), wood: gain(basic({ map: null, color: '#6B4A2A' }), 1.6), rope: gain(basic({ color: '#B79A6A' }), 1.3),
   };
   // ── the two cloths: a sheet in the plane x = const (normal +x), z −10 … +10 along, from the floor to the cut

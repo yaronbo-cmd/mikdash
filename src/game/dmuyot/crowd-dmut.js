@@ -5,6 +5,7 @@
  * chosen from his role by a seed fixed when he is first seen.
  *   const C = createCrowdDmut({ scene }) → C.take(a) (bool: draw the Meshy one) · C.frame(list, cam, dt) · C.state()
  * ── /m168 ── */
+import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';   // ── prusa1 ──
 import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool in a worker's hand: a.dmutTool)
 import { createDmut, idFor, GOVA, reachArms } from './index.js';
@@ -13,10 +14,13 @@ import { giborA } from './gibor.js';   // ── m168h ──
 const TNU_D = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), SP = new THREE.Sphere();
 export const CROWD = Object.freeze({ MAX: 18, NEAR: 170, POOL: 96 });   // ── tnufa ── (POOL 48 → 96: the builders' gangs)   // ── prusa1 ── (POOL 24 → 48: the building site's crews take up to 40, hamon.js) ── /prusa1 ──   // ── m168o ── (no old body behind them any more: more and farther)
-const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha' };
+const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha', ...(TZ5 ? { worker: 'avoda' } : {}) };   // ── tzevet-5 ── (O11-32: a hired worker had no role here and came out as a kohen in the holy garments)
 const NOT_ME = (L) => L.filter((x) => x !== giborA());   // ── m168h ── the heroes not chosen walk as children in the crowd; never the player's own
 const WOMEN = NOT_ME(['olat-regel', 'naara-chag', 'isha-ola-regel', 'yalda-a', 'yalda-b']);   // ── m168f ── + the new variety figures
 const MEN_OLAH = NOT_ME(['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled', 'yeled-kehe']);
+// ── tzevet-5 ── (R13: two of every six grown men, judges and torch bearers too, were boys) a child's body only for a child's size
+const cast5 = (L, s, a) => { if (!TZ5) return L[s % L.length]; const kid = (a.s || 1.1) < 0.9, M = L.filter((x) => /^(yeled|yalda)/.test(x) === kid); return (M.length ? M : L)[s % (M.length || L.length)]; };
+const STRIKE = new Set(['hammer', 'mallet', 'maul', 'pick', 'sledge']);
 
 export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
   const pool = new Map();      // a → figure
@@ -27,7 +31,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
     if (a.dmutId) return a.dmutId;
     const s = (a.dmutSeed = a.dmutSeed || seedN++);
     const r = ROLE[a.variant] || 'kohen';
-    a.dmutId = r === 'olah-isha' ? WOMEN[s % WOMEN.length] : r === 'olah' ? MEN_OLAH[s % MEN_OLAH.length] : idFor(r, s);
+    a.dmutId = r === 'olah-isha' ? cast5(WOMEN, s, a) : r === 'olah' ? cast5(MEN_OLAH, s, a) : idFor(r, s);
     return a.dmutId;
   };
   function get(a) {
@@ -42,10 +46,10 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
   function actOf(a) {
     if (a.lie) return 'bow';
     if (a.kn > 0.5) return 'kneel';
-    if (a.bow > 0.6) return 'bow';
+    if (a.bow > 0.6) return !TZ5 || a.poseName === 'bow' || a.poseName === 'kneel' ? 'bow' : a.wk > 0.3 ? 'push' : 'idle';   // ── tzevet-5 ── (R10: a worker who bent over his load fell on his face)
     if (a.wk > 0.3) return 'walk';
     if (a.hold === 'two' || a.hold === 'arms' || a.hold === 'shoulder') return 'idle';
-    if (a.arm && (a.arm[2] > 1.3 || a.arm[0] > 1.3) && Math.abs(a.armV || 0) >= 0) return a.gesture || a.playing ? 'cheer' : 'hammer';
+    if (a.arm && (a.arm[2] > 1.3 || a.arm[0] > 1.3) && Math.abs(a.armV || 0) >= 0) return a.gesture || a.playing ? 'cheer' : !TZ5 || STRIKE.has(a.item) || a.dmutTool ? 'hammer' : 'idle';   // ── tzevet-5 ── (R10: empty hands swung a sledge hammer)
     return 'idle';
   }
   return {

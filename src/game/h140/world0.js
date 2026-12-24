@@ -12,6 +12,7 @@
  *  · the act's own things stand where the world's are while it runs (the world's ones at its station hidden then). */
 import { BOOK } from '../world/grid.js';
 import { shownGround } from '../h139/act3d.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const E0 = (id) => BOOK.s00.entries.find((e) => e.id === id);
 export const W0 = { X: null, g: null, key: '', mats: null, house: null, pulse: 0, glow: [] };
@@ -171,9 +172,11 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
 
 export function sync0(X, M) {
   if (!W0.g || !M || !M.st) return;
-  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
+  const late = KELIM && (() => { try { return X.stages._dbg.ST.har.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-60: the Mount is built: the stakes and ropes of the planning day are pulled out)
+  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([late, s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
   if (key === W0.key) return; W0.key = key;
   const D = W0.g; clear(D);
+  if (late) return;
   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
   try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
   try { mountMarks(X, D, s0, B); } catch (e) { console.warn('[h140] marks', e && e.message); }

@@ -18,6 +18,7 @@ import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
 import { golahInWorld, golahWorldNow } from './golah3d.js';   // (build 129 G5: the Golah's own things in the world)
 import { mokedGateGone } from '../h113/world.js';
 import { framesGoneIn } from '../h111/world.js';   // (round 5: stage 02's frame in the hall goes with it)   // (round 4: stage 04's gate:moked pieces go with the hall)
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S7 = BOOK.s07, GZ = S7.gazit, GL = S7.golah, V = S7.vault, N7 = S7.night, F16 = S7.floors.azara, F6 = S7.floors.nashim;
 const TAU = Math.PI * 2;
@@ -113,7 +114,7 @@ export function gazitLayout(st) {
 /** a beam (box) from p0 to p1 in the plane x = const (points [z, y]), width w (in that plane) and depth d (along x) from x0 */
 function zyBeam(X, mat, x0, d, p0, p1, w, parent) {
   const m = new X.THREE.Mesh(X.props.geo.box, mat), dz = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dz, dy);
-  m.scale.set(d, L, w); m.position.set(x0 + d / 2, (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2); m.rotation.x = -Math.atan2(dz, dy); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+  m.scale.set(d, L, w); m.position.set(x0 + d / 2, (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2); m.rotation.x = (KELIM ? 1 : -1) * Math.atan2(dz, dy); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
 /** a small arch's timber centering under its opening (build 129 round 2, as the great vault's): in each of the face's two planes a curved
  *  rib, a tie beam, a king post and two struts; lagging boards across the two ribs under the stones; a bearer under the tie beams; open

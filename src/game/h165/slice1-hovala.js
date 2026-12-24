@@ -10,6 +10,7 @@
  * ?slice1=0: build 165's act as it was. ── /prusa1 ── */
 import * as THREE from 'three';
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export function makeSlice1Hv(A, X) {
   const G = A.G, H0 = GOVA.adam * 1.25, S = { t: 0, crew: [], said: {}, last: { wraps: 0 }, rollers: [], rollS: 0 };
@@ -32,13 +33,15 @@ export function makeSlice1Hv(A, X) {
     if (key && S.said[key]) return; if (key) S.said[key] = 1;
     try {
       if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .3s;max-width:320px;text-align:center'; document.body.appendChild(el); }
-      el.textContent = text;   // (ירון 22.12: no name, only the instruction) el.style.opacity = '1'; until = S.t + ms / 1000;
+      el.textContent = text;   // (ירון 22.12: no name, only the instruction) ── tzevet-5: a line break (R16) ──
+        el.style.opacity = '1'; until = S.t + ms / 1000;
     } catch (e) { /* */ }
   }
   function sayFrame() {
     if (!el || !yoav) return; if (S.t > until) { el.style.opacity = '0'; return; }
     try { const v = new THREE.Vector3(); yoav.root.getWorldPosition(v); v.y += H0 + 0.9; v.project(X.camera); el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; } catch (e) { /* */ }
   }
+  const gy = (x, z, y) => { if (!KELIM) return y; const g = A.ground(x, z); return Number.isFinite(g) ? g : y; };   // ── tzevet-1 ── (K1-17: all had the height of the road's middle; the hill leans across it: one man walked up to 5 amot in the air, the other up to 5 in the earth)
   const face = (F, x, z) => { F.root.rotation.y = Math.atan2(x - F.root.position.x, z - F.root.position.z); };
   const playIf = (F, act) => { if (F && F.state && F.state().act !== act) try { F.play(act); } catch (e) { /* */ } else if (F && !F.state) try { if (F._act !== act) { F._act = act; F.play(act); } } catch (e) { /* */ } };
 
@@ -67,10 +70,10 @@ export function makeSlice1Hv(A, X) {
     const sx = -fz, sz = fx;
     [-1.3, 1.3].forEach((k, i) => { const l = S.rollers[i]; l.position.set(sled.x + fx * k, sled.y + 0.28, sled.z + fz * k); l.rotation.set(0, -sled.h, Math.PI / 2); l.rotateY(S.rollS / 0.28); });
     // the crew
-    if (yoav) { yoav.root.position.set(post.x - fx * 1.6 + sx * 1.2, post.y, post.z - fz * 1.6 + sz * 1.2); face(yoav, sled.x, sled.z); playIf(yoav, M.wraps > 0 ? 'pull' : 'idle'); }
+    if (yoav) { const yx = post.x - fx * 1.6 + sx * 1.2, yz = post.z - fz * 1.6 + sz * 1.2; yoav.root.position.set(yx, gy(yx, yz, post.y), yz); face(yoav, sled.x, sled.z); playIf(yoav, M.wraps > 0 ? 'pull' : 'idle'); }
     const walking = M.v > 0.05;
-    if (left) { left.root.position.set(sled.x + sx * 3.6 + fx * 1.2, sled.y, sled.z + sz * 3.6 + fz * 1.2); left.root.rotation.y = Math.atan2(fx, fz); playIf(left, walking ? 'walk' : 'idle'); }
-    if (right) { right.root.position.set(sled.x - sx * 3.6 - fx * 2.8, sled.y, sled.z - sz * 3.6 - fz * 2.8); right.root.rotation.y = Math.atan2(fx, fz); playIf(right, walking ? 'push' : 'idle'); }
+    if (left) { const lx = sled.x + sx * 3.6 + fx * 1.2, lz = sled.z + sz * 3.6 + fz * 1.2; left.root.position.set(lx, gy(lx, lz, sled.y), lz); left.root.rotation.y = Math.atan2(fx, fz); playIf(left, walking ? 'walk' : 'idle'); }
+    if (right) { const rx = sled.x - sx * 3.6 - fx * 2.8, rz = sled.z - sz * 3.6 - fz * 2.8; right.root.position.set(rx, gy(rx, rz, sled.y), rz); right.root.rotation.y = Math.atan2(fx, fz); playIf(right, walking ? 'push' : 'idle'); }
     if (roll) {   // the roller-boy: behind the sledge, then trots round to lay it in front (a 6-second loop while it moves)
       const ph = walking ? (S.t % 6) / 6 : 0, k = ph < 0.5 ? -3.2 + ph * 2 * 7.4 : 4.2 - (ph - 0.5) * 2 * 7.4, side = ph < 0.5 ? 3.4 : 3.8;
       roll.root.position.set(sled.x + fx * k + sx * side, sled.y, sled.z + fz * k + sz * side); roll.root.rotation.y = Math.atan2(ph < 0.5 ? fx : -fx, ph < 0.5 ? fz : -fz);

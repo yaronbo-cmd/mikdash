@@ -15,6 +15,8 @@ export function olamOn() {
 
 const PLACED = [];
 let GROUND = null, FLOOR = null;
+const FEET = (() => { try { return !/[?&#]feet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+const glass = (m) => FEET && !Array.isArray(m.material) && !!m.material && m.material.transparent === true && m.material.depthWrite === false;   // ── tzevet-2 ── (D2-155, D2-69: a see-through plan, outline, glow or ghost is no floor) ──
 export function startOlam(root, groundFn = null) {
   if (!olamOn() || !root || PLACED.length) return null;
   GROUND = groundFn;
@@ -41,7 +43,7 @@ export function startOlam(root, groundFn = null) {
   const mine = (o) => { for (let q = o; q; q = q.parent) if (q.userData && (q.userData.kli || q.userData.dmut)) return true; return false; };
   const floorAt = (x, z) => {
     const now = Date.now();
-    if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !mine(m)) meshes.push(m); }); }
+    if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !glass(m) && !mine(m)) meshes.push(m); }); }
     FROM.set(x, 600, z); RC.set(FROM, DOWN); RC.far = 1200; let top = -Infinity;
     for (const m of meshes) { if (!m.visible) continue; let v = true; for (let q = m.parent; q; q = q.parent) if (!q.visible) { v = false; break; } if (!v) continue;
       try { const h = RC.intersectObject(m, false); if (h.length && h[0].point.y > top) top = h[0].point.y; } catch (e) { /* */ } }

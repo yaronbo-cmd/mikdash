@@ -11,6 +11,7 @@
  *
  * Off switch: `?dmut=0` in the address (or globalThis.__DMUT_OFF) keeps every old figure, byte for byte as build 166.
  * Never a Divine Name. ── /m168 ── */
+import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -99,12 +100,13 @@ function b64ToBuf(url) {
 }
 /** rule 67 r1 (Gemini): a soft warm rim so a figure reads against a bright floor seen from above (the old figures had an outline);
  *  shared by every clone of the figure, one shader variant */
-function rim(m) {
+function rim(m) {   // ── tzevet-5 ── (R12: the edge shone in full by night: glass ghosts; now it follows the hour's light, and a normal turned away counts as turned to the eye)
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+      { float dn = dot(normalize(normal), normalize(vViewPosition)), fr = 1.0 - clamp(${TZ5 ? 'abs(dn)' : 'dn'}, 0.0, 1.0), lit = 1.0;
+        ${TZ5 ? '#if NUM_DIR_LIGHTS > 0\n lit = clamp(max(directionalLights[0].color.r, max(directionalLights[0].color.g, directionalLights[0].color.b)) / 2.6, 0.05, 1.0);\n #endif' : ''}
         diffuseColor.rgb *= mix(1.0, 0.38, smoothstep(0.55, 0.95, fr));   /* r2: a dark edge, the outline's job without a hull */
-        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18; }`);
+        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18 * lit; }`);
   };
   m.customProgramCacheKey = () => 'dmut-rim';
 }
@@ -216,7 +218,7 @@ export function loadDmut(id) {
     try {
       LOADER.parse(b64ToBuf(url), '', (g) => {
         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
-        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
+        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = !TZ5; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
         const clips = {}; for (const c of g.animations) { pinRoot(c); if (c.name === 'Idle') calmIdle(c); clips[c.name] = c; }
         if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
         res({ scene: g.scene, clips, h });
@@ -282,6 +284,7 @@ function idleClip(walk, scene) {
 export function clipFor(clips, act) {
   const names = ACTS[act] || [act];
   for (const n of names) if (clips[n]) return clips[n];
+  if (TZ5 && act !== 'idle') { const d = act === 'dig' ? clips.Heavy_Hammer_Swing : null; return d || clips.Idle || clips.idle || null; }   // ── tzevet-5 ── (R36: a name without a clip left him with his arms out like a scarecrow)
   return null;
 }
 
@@ -289,7 +292,7 @@ export function clipFor(clips, act) {
  * createDmut(id, { scene, height (amot, default GOVA.adam), yaw (model's facing offset) }) → figure.
  * The model faces +z (Meshy's front) and stands with its feet at y 0 of `root`.
  */
-const BREAK_ACTS = new Set(['hammer', 'dig', 'pull', 'climb', 'pickup', 'kneel', 'chisel', 'saw', 'push']);
+const BREAK_ACTS = new Set(TZ5 ? ['hammer', 'dig', 'pull', 'climb', 'pickup', 'chisel', 'saw'] : ['hammer', 'dig', 'pull', 'climb', 'pickup', 'kneel', 'chisel', 'saw', 'push']);   // ── tzevet-5 ── (R36: who kneels or pushes does not stand up in the middle)
 const TNU_D = (() => { try { return new URLSearchParams(location.search + location.hash.replace(/^#/, '&')).get('tnufa') !== '0'; } catch (e) { return true; } })();
 export function createDmut(id, o = {}) {
   const root = new THREE.Group(); root.name = 'dmut:' + id; root.visible = false;
@@ -330,7 +333,7 @@ export function createDmut(id, o = {}) {
     if (!st.mixer) { st.want = [act, opt]; return false; }
     const clip = clipFor(st.clips, act); if (!clip) return false;
     if (st.act === act && !opt.restart) { if (st.cur && opt.speed) st.cur.setEffectiveTimeScale(opt.speed); return true; }
-    if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; }
+    if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; if (TZ5) st.nextBrk = st.t + 7 + Math.random() * 13; }   // ── tzevet-5 ── (R36: a break that was cut came back at once, for ever: he never struck again)
     const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale((opt.speed || 1) * SPD); a.setEffectiveWeight(1);
     const once = opt.once != null ? opt.once : ONCE.has(act);
     if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else a.setLoop(THREE.LoopRepeat, Infinity);

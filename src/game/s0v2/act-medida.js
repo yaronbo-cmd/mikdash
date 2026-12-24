@@ -14,6 +14,7 @@ import { BOOK } from '../world/grid.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
 import { twin, seq, tick, walk } from './kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const H0 = 3.1;                 // the chorobates' top over its feet
 const ROD = 12;                 // the rod's marks, amot
@@ -154,7 +155,8 @@ export const MEDIDA_ACT = {
       const p = cur(), w = want(p), got = S.ring * ROD, err = Math.abs(got - w), ok = err <= TOL[lv];
       const kd = order[S.i] === 'p1' ? 'flat' : kind(p);
       const col = kd === 'cut' ? '#D0402A' : kd === 'fill' ? '#2A70C8' : '#F2EAD6';
-      const mesh = A.box(0.5, 5, 0.5, A.mat(col), p.x + 1.2, gy(p.x, p.z) + 2.5, p.z); A.box(1.4, 0.9, 0.08, A.mat(col), 0.7, 2.0, 0, mesh);
+      const r0 = ref(), a0 = Math.atan2(p.z - r0.z, p.x - r0.x), qx = p.x - Math.sin(a0) * 1.3, qz = p.z + Math.cos(a0) * 1.3;   // ── tzevet-1 ── (K1-87: on the other side of the rod: the man stands at −1.1)
+      const mesh = KELIM ? A.box(0.32, 3.2, 0.32, A.mat(col), qx, gy(qx, qz) + 1.6, qz) : A.box(0.5, 5, 0.5, A.mat(col), p.x + 1.2, gy(p.x, p.z) + 2.5, p.z); A.box(1.4, 0.9, 0.08, A.mat(col), 0.7, KELIM ? 1.1 : 2.0, 0, mesh);
       S.stakes.push({ p, kind: kd, ok, mesh, err });
       A.snd('stone'); A.buzz(ok ? [18, 30, 18] : 40);
       M.max += 40;

@@ -82,7 +82,8 @@ export function createPourView(X, lv, sim, o = {}) {
       for (let r = 0; r < US.length; r++) for (let t = 0; t < NT; t++) {
         const th = (t / NT) * Math.PI * 2, u = Math.min(US[r], 1.0), rs = stoneRadiusScale(s, th), ex = u * rs * Math.cos(th), ez = u * rs * Math.sin(th), lx = ex * s.rx, lz = ez * s.rz;
         const wx = Math.max(-5.95, Math.min(5.95, s.x + lx * c - lz * sn)), wz = Math.max(-3.95, Math.min(3.95, s.z + lx * sn + lz * c));   // (inside the boards: none crosses a beam)
-        let y = US[r] >= 1 ? -0.03 : stoneHeightAt(s, wx, wz); y = y * Math.min(1, 0.72 / Math.max(0.1, s.h));   // (b131 look round 2: a stone two men carry, its top under the mix — the sim keeps its own heights) if (r > 0 && r < 4) y += (rnd() - 0.5) * 0.04 * s.h;
+        let y = US[r] >= 1 ? -0.03 : stoneHeightAt(s, wx, wz); y = y * Math.min(1, 0.72 / Math.max(0.1, s.h));   // (b131 look round 2: a stone two men carry, its top under the mix — the sim keeps its own heights) ── tzevet-5: a line break (R16) ──
+        if (r > 0 && r < 4) y += (rnd() - 0.5) * 0.04 * s.h;
         P.push(wx - s.x, y, wz - s.z); const shade = 0.88 + rnd() * 0.16 + (y / s.h) * 0.08; C.push(base.r * shade, base.g * shade, base.b * shade);
       }
       for (let r = 0; r < US.length - 1; r++) for (let t = 0; t < NT; t++) { const a = r * NT + t, b = r * NT + (t + 1) % NT, c2 = (r + 1) * NT + t, d = (r + 1) * NT + (t + 1) % NT; I.push(a, b, c2, b, d, c2); }
@@ -245,7 +246,8 @@ export function createPourView(X, lv, sim, o = {}) {
   }
   const troughMixMat = keep(new THREE.MeshBasicMaterial({ color: 0xffa040 }));
   const troughMix = new THREE.Mesh(keep(new THREE.BoxGeometry(0.3, 0.02, TROUGH_LEN - 0.1)), troughMixMat); troughMix.position.set(0, 0.04, -TROUGH_LEN / 2); trough.add(troughMix);
-  const knocker = makeFigure(0xb9a27a, 0x6f8450, 0x5d7a4a); knocker.g.userData.dmutAct = 'hammer';   // ── m168d ── knocker.g.position.set(KNOCK_HOME[0], B0, KNOCK_HOME[1]); knocker.g.rotation.y = 2.2; G.add(knocker.g);
+  const knocker = makeFigure(0xb9a27a, 0x6f8450, 0x5d7a4a); knocker.g.userData.dmutAct = 'hammer';   // ── m168d ── ── tzevet-5: a line break (R16) ──
+        knocker.g.position.set(KNOCK_HOME[0], B0, KNOCK_HOME[1]); knocker.g.rotation.y = 2.2; G.add(knocker.g);
   { const mallet = new THREE.Group(), mm = new THREE.Mesh(new Merger().add(new THREE.CylinderGeometry(0.045, 0.05, 1.5, 6), col(0x8c5f34), [0, -0.75, 0]).add(new THREE.CylinderGeometry(0.2, 0.2, 0.55, 8), col(0x6e4a2a), [0, -1.5, 0], [0, 0, Math.PI / 2]).build(), figMat); mm.castShadow = true; mallet.add(mm); mallet.position.set(0, -1.05, 0.05); knocker.armR.add(mallet); }
   knocker.armR.rotation.x = -0.25;
   // the stream ribbon, the short stream from the lip, the spill's stream over the timber

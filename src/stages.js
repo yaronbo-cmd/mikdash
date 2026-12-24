@@ -18,6 +18,7 @@ import { attachHeroKlei } from './game/dmuyot/hero-klei.js';   // ── m168j �
 import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168o ── (the site's workers: Meshy figures)
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
+import { KELIM } from './game/olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 const CG = (() => {
   const K = 24, R0 = -12, R1 = 23, NR = R1 - R0 + 1, PITS = G_BOOK.pits, NC = K * NR, N = NC + PITS.length;
   const idOf = (k, r) => (k >= 0 && k < K && r >= R0 && r <= R1 ? k * NR + (r - R0) : -1);
@@ -1659,6 +1660,8 @@ export function createStages(ctx) {
     st.U.uY.value = 1e6; st.U.uGlow.value.setRGB(0, 0, 0);
     st.mats.forEach((m) => setBuilding(m, !!on));
     for (const m of st.meshes) m.customDepthMaterial = on ? st.depth : undefined;
+    if (on && KELIM && st.lay && st.lay.kind !== 'cast') { try { stonesTo(st, st.lay.N, true); } catch (e) { /* */ } }   // ── tzevet-1 ── (K1-27, 73, 74: a finished site shows ALL its courses: the count stood at 0 and the reveal shader threw the wall, the court's floor and the platform away)
+    for (const m of st.meshes) m.userData.whole5 = () => st.status === 'done';   // ── tzevet-5 ── (R09: such a wall is drawn whole, so the shading pass must see it: main.js HideDuring)
     requestShadow(true);
     return true;
   }
@@ -8942,7 +8945,8 @@ export function createStages(ctx) {
     stageOwn: (id, on) => { if (on) H131OWN.add(id); else H131OWN.delete(id); const st = ST[id]; if (st && on && st.group.visible) { st.group.visible = false; requestShadow(true); } else if (st && !on) applyStage(st, st.status); return !!st; },   // ── h131 ── (sticky: the stage's model hidden while a director draws its own) ── /h131 ──
     floorHookOf: () => floorHook,   // ── h131 ── (the floor a director laid before: the next one keeps it where it does not know the height) ── /h131 ──
     nashimGallery: (on) => { H120GZ.off = !on; if (H120GZ.g) H120GZ.g.visible = !!on; },   // (sticky: a rebuilt stage keeps it hidden)   // ── h120 ── ── /h120 ──
-    s20Pin, wallHoles, siteHoles, siteOpen, floorHook: (fn) => { floorHook = typeof fn === 'function' ? fn : null; }, craneOff: (on) => { craneHide = !!on; craneDirty = true; }, h120Scaff: (id, on) => { const sc = ST[id] && ST[id].scaff; if (sc) sc.P.m.visible = sc.Bd.m.visible = !!on; H120W.noScaff = !on; },   // ── h120 ── (a stage's own wall scaffold hidden while an act's close shots play) ── /h120 ── wallTopAt: (x, z) => shownTop('wall', x, z, ST.wall.top, 0),
+    s20Pin, wallHoles, siteHoles, siteOpen, floorHook: (fn) => { floorHook = typeof fn === 'function' ? fn : null; }, craneOff: (on) => { craneHide = !!on; craneDirty = true; }, h120Scaff: (id, on) => { const sc = ST[id] && ST[id].scaff; if (sc) sc.P.m.visible = sc.Bd.m.visible = !!on; H120W.noScaff = !on; },   // ── h120 ── (a stage's own wall scaffold hidden while an act's close shots play) ── /h120 ── ── tzevet-5: a line break (R16) ──
+        wallTopAt: (x, z) => shownTop('wall', x, z, ST.wall.top, 0),
     slotAt: (id, n) => { const st = ST[id]; if (!st) return null; const L = layout(st); if (!L.N) return null; const n0 = L.n, c0 = L.nwc; L.n = clamp(Math.round(+n || 0), 0, L.N); L.nwc = null; try { return nextSlot(id); } finally { L.n = n0; L.nwc = c0; } },   // ── h111 ── (stage 02: the ramp at the station, the gates' openings, the top as laid) ── /h111 ──
     // ── site8 ── the Mount's close camera (wave 8B): boulderView(i, from?) → { p, t, dist, az, el, hero } · clearView(x, y, z, dist,
     // az, el, also?) → { az, el, dist, moved } | null · occluded(x, y, z, from?) → bool · heroRock() → the builder's rock (−1: none)

@@ -15,6 +15,7 @@
  * An act holds what it shows itself: SH14.own (wing: work 1's section; yard: work 2's bench; gold:<wall>: work 3's wall).
  *   SH14 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt14 · wallsTarget
  */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from './look.js';
 import { mats14 } from './look.js';
@@ -50,7 +51,8 @@ function wing(X, Mt, D, Ht) {
 function ceilings(X, Mt, D, M) {
   if (!roofed(M) || SH14.H < TK.two[TK.two.length - 1] - 0.5) return;
   const x0 = KD.x0, x1 = H.x1, z0 = H.z0, z1 = H.z1;
-  for (const L of [TK.one, TK.two]) {
+  const fin5 = over(X, 'heichal');   // ── tzevet-5 ── (R17, O10-07: the House's own gold ceiling and beams lie just above this flat board)
+  for (const L of fin5 ? [TK.two] : [TK.one, TK.two]) {
     box(X, Mt.y14goldMatte, x0, L[0], z0, x1, L[1], z1, D).name = 'h137-kiyor';               // (the kiyor: the lower beam, gilded and painted — Bartenura)
     box(X, Mt.y14cedar, x0, L[1], z0, x1, L[2], z1, D).name = 'h137-dilfa';                   // (beit dilfa)
     box(X, Mt.y14plank, x0, L[2], z0, x1, L[3], z1, D).name = 'h137-nesarim';                 // (the nesarim: his boards)
@@ -58,7 +60,7 @@ function ceilings(X, Mt, D, M) {
   }
   // his boards in the lower ceiling: one plank per board he planed, the scarred ones darker (seen from inside)
   const pl = (M.st.planks || []).slice(-12), T = X.THREE;
-  pl.forEach((p, i) => { const z = z0 + 0.8 + i * 1.5; if (z > z1 - 0.8) return; const m = box(X, p.scars && p.scars.length ? Mt.y14woodD : Mt.y14woodL, x0 + 2, TK.one[2] - 0.05, z - 0.6, x1 - 2, TK.one[2], z + 0.6, D); m.castShadow = false; void T; });
+  if (!fin5) pl.forEach((p, i) => { const z = z0 + 0.8 + i * 1.5; if (z > z1 - 0.8) return; const m = box(X, p.scars && p.scars.length ? Mt.y14woodD : Mt.y14woodL, x0 + 2, TK.one[2] - 0.05, z - 0.6, x1 - 2, TK.one[2], z + 0.6, D); m.castShadow = false; void T; });
   // the roof, the parapet and its spikes
   box(X, Mt.y14stoneB, WEST[0], RF.y, -NS[1], H.x1, RF.y + 0.6, NS[1], D).name = 'h137-roof';
   const p = (x0_, z0_, x1_, z1_) => box(X, Mt.y14stone, x0_, RF.y, z0_, x1_, RF.parapet, z1_, D);
@@ -107,13 +109,14 @@ function champion(X, Mt, D, on) {
 function sync(X, M) {
   if (!SH14.g || !M) return;
   const st = M.st, Hk = Math.round(SH14.H * 2) / 2;
-  const key = JSON.stringify([st.done, st.crews, st.flaws.length, (st.planks || []).length, Object.keys(SH14.own), st.champion, st.walls, Hk, SH14.shine > 0.5]);
+  const key = JSON.stringify([over(X, 'heichal'), st.done, st.crews, st.flaws.length, (st.planks || []).length, Object.keys(SH14.own), st.champion, st.walls, Hk, SH14.shine > 0.5]);
   if (key === SH14.key) return;
   SH14.key = key;
   const D = SH14.g, Mt = mats14(X); clear(D);
   floorAndShell(X, Mt, D, SH14.H); wing(X, Mt, D, SH14.H);
-  ceilings(X, Mt, D, M); doors(X, Mt, D, M);
-  const G = gold(X, Mt, D, M);
+  const fin5 = over(X, 'heichal');   // ── tzevet-5 ── (R17: the finished House has its own doors and gold: two walls in one plane flickered)
+  ceilings(X, Mt, D, M); if (!fin5) doors(X, Mt, D, M);
+  const G = fin5 ? [] : gold(X, Mt, D, M);
   yard(X, Mt, D, M);
   champion(X, Mt, D, !!st.champion);
   SH14.refs = { gold: G };

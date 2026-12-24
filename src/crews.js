@@ -31,6 +31,7 @@
  * then along the north side of the courts to the site. Road, colours, dress and numbers: illustration.
  * 1 unit = 1 amah; +x east, +z south, +y up.
  * ──────────────────────────────────────────────────────────────────────────── */
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
 import { createActors as defActors, ACTOR_S } from './actors.js';
@@ -138,7 +139,7 @@ export function createCrews(ctx = {}) {
 
   const ownBlobs = !(life && life.blobs);
   const blobs = life && life.blobs ? life.blobs : new Blobs(scene, 256);
-  const actors = mkActors({ scene, camera, blobs, ground, max: 160, maxItems: 220 });   // ── site16 ── (the life layer shares the instance)
+  const actors = mkActors({ scene, camera, blobs, ground, max: 160, maxItems: 220, dmutMax: TZ5 ? 48 : undefined });   // ── site16 ── (the life layer shares the instance)
   const animals = mkAnimals({ scene, camera, blobs, ground });
 
   /* ── carts: bodies and wheels, instanced; per-instance culling by us ── */
@@ -238,6 +239,7 @@ export function createCrews(ctx = {}) {
     try {
       const sc = stages && typeof stages.scaffold === 'function' ? stages.scaffold(id) : null;
       if (!sc || !sc.runs) return null;
+      if (TZ5) { const s5 = stages._dbg && stages._dbg.ST && stages._dbg.ST[id]; let q = s5 && s5.scaff && s5.scaff.P && s5.scaff.P.m; if (s5) { if (!q) return null; for (; q; q = q.parent) if (!q.visible) return null; } }   // ── tzevet-5 ── (R19: masons hammered in the empty air on a scaffold that is not drawn)
       const v = sc.view || { az: -30 }, az = v.az * Math.PI / 180, cx = Math.cos(az), cz = Math.sin(az);
       const runs = sc.runs.filter((r) => r[2][0] * cx + r[2][1] * cz > 0.3 && Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) > 8);
       return runs.length ? { sc, runs } : null;
@@ -1053,7 +1055,7 @@ export function createCrews(ctx = {}) {
 
   /* ───────── per frame ───────── */
   const near = (x, z, d) => { const dx = x - camP.x, dz = z - camP.z; return dx * dx + dz * dz < d * d; };
-  const farScale = (d2) => (d2 < 220 * 220 ? 1 : 1 + Math.min(0.35, (Math.sqrt(d2) - 220) / 950));
+  const farScale = (d2) => (TZ5 || d2 < 220 * 220 ? 1 : 1 + Math.min(0.35, (Math.sqrt(d2) - 220) / 950));
   let chk = 0;
   // ── h112 ── (stage 03, the owner's rule 19: nothing between the eye and the work) rects a director's act keeps clear of the
   // crews: a worker whose way takes him in steps out to its nearest edge (x0 z0 x1 z1)

@@ -64,3 +64,15 @@ export function coalLook(m) {
 }
 /** a field stone, w × h × d, its foot at 0 */
 export function stoneMesh(T, w, h, d, s = 1, c = '#A29378') { const g = new T.BoxGeometry(1, 1, 1, 6, 6, 6), P = g.attributes.position; for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); const L = Math.hypot(x, y, z), k = 0.5 / L * 0.42 + 0.66, n = 1 + 0.05 * Math.sin(x * 9 + s * 3) * Math.cos(z * 8 + y * 7 + s); P.setXYZ(i, x * k * n * w * 1.08, (y * k * n * 1.08 + 0.5) * h, z * k * n * d * 1.08); } g.computeVertexNormals(); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: c, roughness: 0.95 })); m.castShadow = m.receiveShadow = true; return m; }
+
+/** ── tzevet-10 ── (object 102: a white board stood in the air) a screen of linen: two posts on their feet, a rod, the cloth on its loops in soft folds to a hand above the floor; (0,0,0) = the floor under its middle */
+export function linenScreen(T, w = 4, h = 3) {
+  const g = new T.Group(), m = woodMat(T, 1), add = (geo, x, y, z, mat = m) => { const o = new T.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; };
+  for (const s of [-1, 1]) { const x = s * w / 2; add(new T.CylinderGeometry(0.06, 0.08, h + 0.2, 12), x, (h + 0.2) / 2, 0); add(new T.SphereGeometry(0.1, 12, 8), x, h + 0.24, 0); add(new T.BoxGeometry(0.14, 0.12, 1.1), x, 0.06, 0); }
+  const rod = add(new T.CylinderGeometry(0.045, 0.045, w + 0.3, 10), 0, h, 0); rod.rotation.z = Math.PI / 2;
+  const W = w - 0.22, y0 = 0.14, y1 = h - 0.16, c = new T.PlaneGeometry(W, y1 - y0, 96, 14), P = c.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), v = (P.getY(i) + (y1 - y0) / 2) / (y1 - y0), a = 0.05 + 0.075 * (1 - v); P.setZ(i, a * Math.sin(x * 9.5 + 0.7 * Math.sin(x * 2.3)) + 0.03 * (1 - v) * Math.sin(x * 21 + 2)); P.setY(i, P.getY(i) - 0.05 * v * v * v * Math.abs(Math.sin((x / W + 0.5) * Math.PI * 9))); }
+  c.computeVertexNormals(); const lin = new T.MeshStandardMaterial({ color: '#F1EADB', roughness: 0.96, side: T.DoubleSide }); add(c, 0, (y0 + y1) / 2, 0, lin);
+  for (let i = 0; i <= 9; i++) { const l = add(new T.TorusGeometry(0.085, 0.018, 6, 14), -W / 2 + W * i / 9, h - 0.05, 0, lin); l.rotation.y = Math.PI / 2; l.scale.y = 1.35; }
+  return g;
+}

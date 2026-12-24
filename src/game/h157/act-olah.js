@@ -12,7 +12,8 @@
 import { mumPic } from '../olam/tnu-mum.js';   // ── tzevet-10 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-8 ──
-import { tableMesh } from '../olam/tnu-props.js';
+import { tableMesh, linenScreen } from '../olam/tnu-props.js';
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { makeOlah, MUMIM, OLAH, RINGS } from './m-olah.js';
 import { MAR } from './m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
@@ -38,7 +39,7 @@ export const OLAH_ACT = {
         lamb = lambMesh(A, { old: true }); lamb.position.set(lambAt.x, FL, lambAt.z); lamb.rotation.y = Math.PI;
         lamb2 = lambMesh(A); lamb2.position.set(lambAt.x + 3, FL, lambAt.z + 4); lamb2.visible = false;
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1); onStand(A, torch);
-        screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); screen.visible = false;
+        screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); if (OR) { A.G.remove(screen); screen = linenScreen(A.T, 4, 3.4); screen.position.set(RINGS.x, FL, RINGS.z + 2); A.G.add(screen); } screen.visible = false;
         for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#B8A390', { emissive: '#FFFFFF', emissiveIntensity: 0 })); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; if (TNUOT) { const q = share(i % 6); q.position.copy(b.position); q.visible = false; q.rotation.y = 0.5 * Math.sin(i * 2.1); q.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.userData.c0 = o.material.color.clone(); } }); q.material = b.material; A.G.remove(b); A.G.add(q); parts.push(q); } else parts.push(b); }   // ── tzevet-8 ── (the shares themselves, whitened by the salt)
         A.stand = { x: O.gate.stand.x, z: O.gate.stand.z };
         quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);

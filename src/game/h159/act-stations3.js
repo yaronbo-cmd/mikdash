@@ -15,7 +15,7 @@
  *    perek's end (tekia), up in the air = a breath (nothing). */
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
-import { tableMesh, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
+import { tableMesh, linenScreen, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { slab, channel, basin, spout, drain, edge } from '../olam/tnu-tzinor.js'; import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
@@ -124,7 +124,7 @@ export const DAM_ACT = stationAct({
   cam(A, D) { const p = D.phase; return p === 'zerika' || p === 'pasul' ? DA.cam[D.corner() || 'ne'] : p === 'rest' ? DA.cam.yesod : DA.cam.ring; },
   build(A, D, S) {
     S.lamb = lambMesh(A); S.lamb.position.set(DA.ring.x, FL, DA.ring.z); S.lamb.rotation.y = Math.PI / 2;
-    S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), DA.ring.x + 1.6, FL + 1.3, DA.ring.z + 1.2); S.screen.visible = false;
+    S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), DA.ring.x + 1.6, FL + 1.3, DA.ring.z + 1.2); if (OR10) { A.G.remove(S.screen); S.screen = linenScreen(A.T, 4, 3.4); S.screen.position.set(DA.ring.x + 1.6, FL, DA.ring.z + 1.2); A.G.add(S.screen); } S.screen.visible = false;
     S.k = kohenMesh(A); S.k.position.set(DA.ring.x + 2, FL, DA.ring.z + 2);
     S.cup = A.cyl(0.22, 0.6, A.mat('#D8B84A', { metalness: 0.7, emissive: '#5A3A00', emissiveIntensity: 0.3 }), A.G, 12); S.cup.position.set(DA.ring.x + 1.2, FL + 1.4, DA.ring.z + 1);
     S.view = 'ring';

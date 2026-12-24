@@ -22,6 +22,7 @@ import { loadDmut, BONE, sunShadow } from './index.js';
 /** the Meshy body's height in the old model's units. The old model is 4.1 tall (world/scale.js HERO_MODEL_H) but its arms are
  *  long (1.15 + palm); a Meshy figure's arms are a quarter of its height, so at 4.1 the swing's top (the tool held high behind
  *  the head) was out of reach by ≈ 0.2. 4.35 (+6 %) gives the arms 1.09 and brings the tool back to the hand */
+const SACHUT = TZ5 && !(typeof location !== 'undefined' && /[?&#]sachut=0/.test(location.href));   // ── tzevet-10 ── (?sachut=0 = the limbs' old turns)
 const OLD_H = 4.35;
 /** the old rig's rest joints (stages.js HJ): hips, shoulders, ankles */
 const OLD = { hips: new THREE.Vector3(0, 1.15, 0), ankleY: 0.13 };
@@ -130,7 +131,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     setW(b, _W);
   }
   const Wtmp = new THREE.Quaternion();
-  function limb(up, lo, end, oldUp, oldLo, target, cal1, cal2, endW) {
+  function limb(up, lo, end, oldUp, oldLo, target, cal1, cal2, endW, trunk) {
     const B = st.B, bu = B[BONE[up]], bl = B[BONE[lo]], be = B[BONE[end]]; if (!bu || !bl || !be) return 0;
     const R = st.rest;
     // base turns: the old limb's turn on the calibrated Meshy rest (a plausible twist), then aimed by the IK
@@ -143,11 +144,21 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     modelP(oldLo, _P); _P.sub(_S); _P.addScaledVector(dv, -_P.dot(dv)); if (_P.lengthSq() < 1e-6) _P.set(0, 0, 1); _P.normalize();
     _E.copy(_S).addScaledVector(dv, along).addScaledVector(_P, h);
     const tEnd = new THREE.Vector3().copy(_S).addScaledVector(dv, d);
-    modelQ(oldUp, Wtmp); Wtmp.multiply(cal1).multiply(R[up].q);
+    // ── tzevet-10 ── the old limb's own turn is NOT the body's: its hinge frame stands turned half round (the legs) or a quarter (the arms) at
+    // rest, so the thighs were wrung and the tunic shrank to a strip. The limb starts from the trunk's turn instead, and follows it.
+    if (SACHUT) Wtmp.copy(trunk).multiply(cal1).multiply(R[up].q);
+    else { modelQ(oldUp, Wtmp); Wtmp.multiply(cal1).multiply(R[up].q); }
     aim(bu, bl, Wtmp, _v3.copy(_E).sub(_S));
     _E.copy(meshyP(bl, _v3));   // (the elbow/knee where the Meshy bone put it)
-    modelQ(oldLo, Wtmp); Wtmp.multiply(cal2).multiply(R[lo].q);
-    aim(bl, be, Wtmp, tEnd.sub(_E));
+    if (SACHUT) {   // the lower part goes on from the upper one; the forearm takes half of the hand's turn about its own line, as an arm does
+      Wtmp.copy(_W).multiply(_q3.copy(R[up].q).invert()).multiply(R[lo].q);
+      aim(bl, be, Wtmp, tEnd.sub(_E));
+      if (endW) {
+        const ax = _d.clone(), rel = endW.clone().multiply(_W.clone().multiply(R[lo].q.clone().invert()).multiply(R[end].q).invert());
+        const t = 2 * Math.atan2(rel.x * ax.x + rel.y * ax.y + rel.z * ax.z, rel.w), tw = Math.atan2(Math.sin(t), Math.cos(t));
+        setW(bl, Wtmp.copy(_W).premultiply(rel.setFromAxisAngle(ax, tw * 0.5)));
+      }
+    } else { modelQ(oldLo, Wtmp); Wtmp.multiply(cal2).multiply(R[lo].q); aim(bl, be, Wtmp, tEnd.sub(_E)); }
     if (endW) setW(be, endW);
     return miss;
   }
@@ -183,7 +194,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     for (const [s, up, lo, end, oU, oL, oH] of [['R', 'armR', 'foreR', 'handR', OB.uArmR, OB.fArmR, OB.handR], ['L', 'armL', 'foreL', 'handL', OB.uArmL, OB.fArmL, OB.handL]]) {
       modelP(oH, tgt);
       modelQ(oH, W); W.multiply(st.cal[lo]).multiply(R[end].q);
-      const m = limb(up, lo, end, oU, oL, tgt, st.cal[up], st.cal[lo], W);
+      const m = limb(up, lo, end, oU, oL, tgt, st.cal[up], st.cal[lo], W, modelQ(OB.spine, W2));
       miss = Math.max(miss, m);
       // beyond reach: the old hand (and the tool on it) goes to the Meshy hand
       if (m > 0.02) { meshyP(B[BONE[end]], tmpP); const p = oH.parent; p.worldToLocal(mesh.localToWorld(tmpP)); oH.position.copy(tmpP); oH.updateMatrixWorld(true); }
@@ -191,7 +202,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     for (const [s, up, lo, end, oU, oL, oF] of [[1, 'thighL', 'shinL', 'footL', OB.thighL, OB.shinL, OB.footL], [-1, 'thighR', 'shinR', 'footR', OB.thighR, OB.shinR, OB.footR]]) {
       modelP(oF, tgt); tgt.y += st.ankleY - OLD.ankleY; tgt.x += s * (st.legX - 0.2);
       modelQ(oF, W); W.multiply(R[end].q);
-      limb(up, lo, end, oU, oL, tgt, st.cal[up], st.cal[lo], W);
+      limb(up, lo, end, oU, oL, tgt, st.cal[up], st.cal[lo], W, modelQ(OB.hips, W2));
     }
     st.reachMiss = miss;
     // the hands: a fist round the tool's handle while he holds one, a loose curl otherwise (the curl's sign: −1 turns the fingers toward

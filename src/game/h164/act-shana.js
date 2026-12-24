@@ -14,6 +14,7 @@
  *    kupa, HOLD right to scoop, tap rolled shekels to gather them, DRAG the mitpachat onto the big, "השאירו גלויה" for the third.
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
+import { hakhelMen } from './yad164.js';   // ── bamai-3 ──
 import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
 import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
@@ -544,8 +545,8 @@ export const HAKHEL_ACT = stationAct({
   model: (lv, n, X) => makeHakhel({ lv, n, hakhelYear: feed164(X).hakhelYear }),
   place: () => ({ x: HK.bima.x, y: NASHIM + 3, z: HK.bima.z }),
   cam: () => HK.cam,
-  build(A, D, S) { S.n10 = nation(A); S.b10 = bima(A, HK.bima); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + (S.b10 ? 5.4 : 3), NASHIM, HK.bima.z + (S.b10 ? 3.4 : 3)); if (S.b10) S.k.rotation.y = -1.9; },
-  frame(dt, A, D, S) { if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
+  build(A, D, S) { S.n10 = nation(A); S.b10 = bima(A, HK.bima); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + (S.b10 ? 5.4 : 3), NASHIM, HK.bima.z + (S.b10 ? 3.4 : 3)); if (S.b10) S.k.rotation.y = -1.9; if (GOVA1 && S.b10) S.men9 = hakhelMen(A, S, D, HK.bima, NASHIM); },
+  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
   claim(f, A, D, S) {
     if (D.phase === 'bima') { const n = D.beams.length; for (let i = 0; i < n; i++) { const p = beamAt(A, i, n); if (!D.beams[i].used && Math.abs(f.x - p.x) < 50 && Math.abs(f.y - p.y) < 30) { f.data = { i }; return 'beam'; } } return null; }
     if (D.phase === 'gather') {
@@ -557,10 +558,10 @@ export const HAKHEL_ACT = stationAct({
     if (D.phase === 'read') { if (f.x > A.W / 2) { D.next(); A.snd('ui'); } return null; }
     return null;
   },
-  up(f, A, D) {
+  up(f, A, D, S) {
     if (f.role === 'beam') { const n = D.slots.length; for (let s = 0; s < n; s++) { const p = slotAt(A, s, n); if (Math.abs(f.x - p.x) < 55 && Math.abs(f.y - p.y) < 40) { const r = D.fit(f.data.i, s); A.snd(r === 'fits' ? 'crack' : 'thud'); return; } } }
     if (f.role === 'group') { for (const p of Object.keys(PASS)) { const q = { x: A.W * PASS[p].x, y: A.H * PASS[p].y }; if (Math.hypot(f.x - q.x, f.y - q.y) < 60) { D.route(f.data.g, p, D.waves > 1 && f.y > q.y ? 2 : 1); A.snd('pop'); return; } } }
-    if (f.role === 'scroll') { for (let i = 0; i < 5; i++) { const p = figAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 60) { const two = [...A.F.values()].some((g) => g.role === 'under'); const r = D.give(D.stand[i], two); A.snd(r === 'ok' ? 'chime' : 'ui'); return; } } }
+    if (f.role === 'scroll') { for (let i = 0; i < 5; i++) { const p = S.fig9 ? S.fig9(i) : figAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 60) { const two = [...A.F.values()].some((g) => g.role === 'under'); const r = D.give(D.stand[i], two); A.snd(r === 'ok' ? 'chime' : 'ui'); return; } } }
   },
   on: {
     wobble(e, A) { A.buzz(20); A.pop(A.W / 2, 164, 'השגמים אינם מתאימים: הקורה מתנדנדת', '#FFE9C0'); },
@@ -617,6 +618,7 @@ export const HAKHEL_ACT = stationAct({
       S.go = bigBtn(A, A.right().x, A.right().y, '📯', 'תקעו', D.groups.every((g) => g.p));
       return;
     }
+    if (S.men9 && (D.phase === 'handoff' || D.phase === 'read')) { const hi = D.stand.indexOf(D.holder()), p = S.fig9(hi), f = A.has('scroll'); S.scroll = f || { x: p.x, y: p.y }; if (f) A.disc(f.x, f.y, 26, null, 'rgba(255,230,140,.8)', 3); return; }   // ── bamai-3 ──
     if (D.phase === 'handoff' || D.phase === 'read') {
       D.stand.forEach((who, i) => { const p = figAt(A, i), F = FIG[who]; if (TNUOT && TMUNA && man(A, { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'menahel-avoda' }[who], D.holder() === who ? 'greet' : 'idle', p.x, p.y + 92, 168, { ph: i, yaw: 0.2 - i * 0.1 })) { if (who === 'king') A.text('👑', p.x, p.y - 82, { px: 34, stroke: false }); return; } A.rr(p.x - 34, p.y - 10, 68, 90, 18, F.c, who === 'kg' ? '#FFD24A' : '#3A2A10', who === 'kg' ? 4 : 2); A.text(F.i, p.x, p.y - 30, { px: 44, stroke: false }); if (who === 'king') A.text('👑', p.x, p.y - 66, { px: 24, stroke: false }); if (who === 'kg') { A.rr(p.x - 14, p.y + 10, 28, 28, 4, 'rgba(230,190,60,.95)'); A.rr(p.x - 20, p.y - 58, 40, 8, 4, '#FFD24A'); } if (who === 'segan') A.seg({ x: p.x - 30, y: p.y + 40 }, { x: p.x + 30, y: p.y + 40 }, 'rgba(200,60,60,.8)', 3); });
       const hi = D.stand.indexOf(D.holder()), hp = figAt(A, hi), f = A.has('scroll');

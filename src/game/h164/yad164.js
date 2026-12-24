@@ -40,3 +40,28 @@ export function bikurimMen(A, S, D0, P) {
     b.position.x += (w.x - b.position.x) * Math.min(1, dt * 9); b.position.y += (w.y - b.position.y) * Math.min(1, dt * 9); b.position.z += (w.z - b.position.z) * Math.min(1, dt * 9); const p = b.position; H.on = C.on = !set; H.R.set(p.x + 0.22, p.y + 0.6, p.z - 0.4); H.L.set(p.x + 0.22, p.y + 0.6, p.z + 0.4); C.R.set(p.x - 0.12, p.y + 0.02, p.z + 0.26); C.L.set(p.x - 0.12, p.y + 0.02, p.z - 0.26); C.palm = true;
   };
 }
+
+/* ── Hakhel: the five stand on the platform in their own clothes; the scroll goes from two hands to two hands, and the king reads it to the
+ *   nation from the platform's edge (Sotah 7:8). They were five pictures and a paper strip on the glass ── */
+const WHO5 = { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'menahel-avoda' };
+export const HAKCAM = (B, y) => ({ eye: [B.x + 11.2, y + 6.1, B.z + 4.6], aim: [B.x + 0.7, y + 3.9, B.z] });
+export function hakhelMen(A, S, D0, B, floor) {
+  const T = A.T, Y = floor + 2.14, X0 = B.x + 0.7, M = D0.stand.map((who, i) => { const k = kohenMesh(A, { id: WHO5[who], robe: who === 'segan' || who === 'kg' ? undefined : '#6A4A8A' }), z = B.z - (i - 2) * 1.22; k.position.set(X0, Y, z); k.rotation.y = Math.PI / 2; return { who, k, z, H: hands(T, k), u: 0 }; });
+  const roll = kliMesh('41-megila-v4', { len: 1.05 }); A.G.add(roll); const gold = new T.MeshStandardMaterial({ color: '#E6B94A', metalness: 1, roughness: 0.25 }), crown = new T.Group(); crown.add(new T.Mesh(new T.CylinderGeometry(0.33, 0.31, 0.16, 28, 1, true), gold)); gold.side = T.DoubleSide; for (let i = 0; i < 8; i++) { const c = new T.Mesh(new T.ConeGeometry(0.06, 0.2, 6), gold), a = i * Math.PI / 4; c.position.set(Math.cos(a) * 0.33, 0.17, Math.sin(a) * 0.33); crown.add(c); } A.G.add(crown);
+  let hx = null, t = 0, set = false; const p = new T.Vector3(), w = new T.Vector3(); const show = (on) => { for (const m of M) m.k.visible = on; roll.visible = crown.visible = on; }; show(false);
+  S.fig9 = (i) => A.scr(M[i].k.position.x, Y + 2.0, M[i].k.position.z);
+  return (dt, D, X) => {
+    t += dt; const on = D.phase === 'handoff' || D.phase === 'read' || (D.done && set); show(on); if (!on) return; if (!set) { set = true; const c = HAKCAM(B, floor); try { X.shot(c.eye, c.aim, 1.2); } catch (e) { /* */ } }
+    const read = D.phase === 'read' || D.done, hi = M.findIndex((m) => m.who === D.holder()), f = A.has('scroll'), h = M[Math.max(0, hi)]; let to = h.z, near = null;
+    if (f && !read) { const a = S.fig9(0), b = S.fig9(4), u = Math.max(0, Math.min(1, (f.x - a.x) / ((b.x - a.x) || 1))); to = M[0].z + (M[4].z - M[0].z) * u; let d = 1; for (const m of M) if (m !== h && Math.abs(m.z - to) < d) { d = Math.abs(m.z - to); near = m; } }
+    if (hx == null) hx = to; hx += (to - hx) * Math.min(1, dt * (f ? 12 : 5)); const king = M.find((m) => m.who === 'king');
+    for (const m of M) {
+      const mine = m === h, get = m === near, x = read ? (m === king ? X0 + 1.75 : X0 - 0.7) : X0 + (mine ? 0.12 : 0), z = read && m === king ? B.z : m.z, yaw = read ? Math.PI / 2 : mine || get ? Math.atan2(1.1, (get ? h.z : near ? near.z : m.z) - m.z) : Math.atan2(1.6, (h.z - m.z) * 0.6); go(m.k, x, z, yaw, dt, 'idle', 2.2); m.k.position.y = Y;
+      m.H.on = mine || get || !read; if (!mine && !get) { at(m.k, m.H.R, 0.42, 0.06, 1.98); at(m.k, m.H.L, 0.42, -0.06, 1.9); m.H.on = !read; }   /* (whose turn has not come keeps his hands folded) */
+      if (read && m !== king) m.k.userData.dmutAct = D.read > 5 && m.who !== 'chazan' ? 'bless' : 'idle';
+    }
+    if (read) { at(king.k, p, 0.72, 0, 2.1 + 0.02 * Math.sin(t * 1.4)); king.H.on = true; } else p.set(X0 + 0.78, Y + 2.0 + 0.02 * Math.sin(t * 1.6), hx); roll.position.set(p.x, p.y - 0.1, p.z); roll.rotation.y = Math.PI / 2; const z = p.z;
+    const give = near ? 0.24 : 0.34; if (!read && near) { const s = Math.sign(near.z - h.z) || 1; h.H.R.set(p.x - 0.05, p.y - 0.12, z - s * give); h.H.L.set(p.x - 0.05, p.y - 0.12, z - s * 0.05); near.H.R.set(p.x - 0.05, p.y - 0.12, z + s * give); near.H.L.set(p.x - 0.05, p.y - 0.12, z + s * 0.08); } else { const q = read ? king : h; q.H.R.set(p.x - 0.06, p.y - 0.1, z + 0.36); q.H.L.set(p.x - 0.06, p.y - 0.1, z - 0.36); }
+    at(king.k, w, 0.04, 0, 3.5); crown.position.copy(w);
+  };
+}

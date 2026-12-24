@@ -20,6 +20,7 @@
  */
 import { BOOK, pitWorld } from '../world/grid.js';
 import { makeNoise } from '../../util.js';
+import { OR } from '../olam/tnu-or.js'; import { pitWall, earthMat, mound } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 import { PIT3D } from './pit3d.js';
 import { FRAME3D } from './frame3d.js';
 import { POUR3D } from './pour3d.js';
@@ -100,10 +101,11 @@ function pitBuild(X) {
   // the pit's walls: the dark top layer over the pale virgin soil, and its floor
   const [cx, , cz] = pitXYZ(H.at[0], 0, H.at[1]);
   const wall = (y0, y1, mat) => { const w = new T.Mesh(new T.CylinderGeometry(R0, R0, y1 - y0, SEG, 1, true), mat); w.material = mat.clone(); w.material.side = T.BackSide; w.position.set(cx, O.y + (y0 + y1) / 2, cz); w.receiveShadow = true; g.add(w); return w; };
-  wall(-H.dark, 0, M.y8dark); wall(-H.depth, -H.dark, M.y8virgin);
-  const fl = new T.Mesh(new T.CircleGeometry(R0, SEG), M.y8virgin); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, O.y - H.depth + 0.01, cz); fl.receiveShadow = true; g.add(fl);
+  if (OR) { const w = pitWall(T, R0, H.depth, H.dark, '#6A5038', '#D8C49C'); w.position.set(cx, O.y, cz); g.add(w); }
+  else { wall(-H.dark, 0, M.y8dark); wall(-H.depth, -H.dark, M.y8virgin); }
+  const fl = new T.Mesh(new T.CircleGeometry(R0, SEG), OR ? earthMat(T, '#D2BE97', R0 / 2, R0 / 2) : M.y8virgin); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, O.y - H.depth + 0.01, cz); fl.receiveShadow = true; g.add(fl);
   // the dug earth heaped on the rim (north and east: the stand and the cradle are south and west)
-  for (let i = 0; i < 9; i++) { const a = -Math.PI * 0.9 + i * 0.16, r = R0 + 2.2; const [x, , z] = pitXYZ(H.at[0] + Math.cos(a) * r, 0, H.at[1] + Math.sin(a) * r); rock(X, M.y8spoil, x, O.y + 0.1, z, 1.1 + 0.25 * Math.sin(i * 2.3), i, g); }
+  for (let i = 0; i < 9; i++) { const a = -Math.PI * 0.9 + i * 0.16, r = R0 + 2.2; const [x, , z] = pitXYZ(H.at[0] + Math.cos(a) * r, 0, H.at[1] + Math.sin(a) * r); if (OR) { const k = 1.35 + 0.3 * Math.sin(i * 2.3), m = mound(T, k * 1.25, k * 0.85, '#8F7350', i + 1, 0.16); m.material = earthMat(T, i % 3 ? '#8F7350' : '#A98C62', 2, 2, { side: T.DoubleSide }); m.castShadow = true; m.position.set(x, O.y - 0.03, z); g.add(m); } else rock(X, M.y8spoil, x, O.y + 0.1, z, 1.1 + 0.25 * Math.sin(i * 2.3), i, g); }
   // the stones where the book lays them, half in the virgin soil (the pit lane takes them over: SH8.pit.stones)
   const stones = {};
   for (const [lv, L] of Object.entries(P.stones)) stones[lv] = L.map(([lx, lz], i) => { const [x, , z] = pitXYZ(lx, 0, lz); return rock(X, i % 2 ? M.y8fieldD : M.y8field, x, O.y - H.depth + 0.25, z, lv === '3' ? 0.75 : 0.9, +lv * 3 + i, g); });

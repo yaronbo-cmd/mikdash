@@ -106,3 +106,24 @@ export function wickerBasket(T, r, h, c = '#B98A4E') {
   for (const s of [-1, 1]) { const q = new T.Mesh(new T.TorusGeometry(r * 0.26, r * 0.045, 8, 16, Math.PI), p); q.position.set(s * r, h, 0); q.rotation.y = Math.PI / 2; g.add(q); }
   return g;
 }
+/** dug earth painted once: clods, small stones and roots' ends, grey-white so that the material's colour tints it */
+export function earthTex(T) {
+  if (cache.has('earth')) return cache.get('earth'); const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.fillStyle = '#D8D2C8'; g.fillRect(0, 0, S, S);
+  const dot = (x, y, r, f, e = 0.7) => { g.fillStyle = f; for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { if (x + dx < -r || x + dx > S + r || y + dy < -r || y + dy > S + r) continue; g.beginPath(); g.ellipse(x + dx, y + dy, r, r * e, x, 0, 7); g.fill(); } };
+  for (let i = 0; i < 900; i++) { const v = rnd(i) * 90; dot(rnd(i + 0.3) * S, rnd(i + 0.6) * S, 2 + 9 * rnd(i + 0.8), v > 45 ? `rgba(255,250,240,${0.05 + 0.1 * rnd(i + 1.4)})` : `rgba(70,55,40,${0.05 + 0.12 * rnd(i + 1.7)})`); }
+  for (let i = 0; i < 90; i++) { const x = rnd(i + 3.1) * S, y = rnd(i + 5.2) * S, r = 1.5 + 4 * rnd(i + 7.7); dot(x + 1, y + 1.4, r, 'rgba(50,38,26,.45)'); dot(x, y, r * 0.9, `rgb(${200 + 50 * rnd(i) | 0},${192 + 48 * rnd(i) | 0},${175 + 45 * rnd(i) | 0})`); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; cache.set('earth', t); return t;
+}
+export const earthMat = (T, c, rx = 1, ry = 1, o = {}) => { const t = earthTex(T).clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return new T.MeshStandardMaterial({ color: c, map: t, roughness: 1, ...o }); };
+/** a round pit's wall as it is dug: uneven, leaning a little out, the dark upper earth ending in a wavy line over the pale soil below; a lip of trodden earth covers the edge */
+export function pitWall(T, R, depth, dark, cTop, cLow) {
+  const n = 128, m = 22, P = [], C = [], U = [], I = [], a = new T.Color(cTop), b = new T.Color(cLow), q = new T.Color();
+  for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) {
+    const t = i / n * Math.PI * 2, y = j === 0 ? 0.035 : -depth * (j - 1) / (m - 1), ed = -dark + 0.16 * Math.sin(t * 5 + 1) + 0.1 * Math.sin(t * 13), k = Math.max(0, Math.min(1, (ed - y) / 0.22 + 0.5));
+    const bump = 0.10 * Math.sin(t * 17 + y * 3.1) + 0.07 * Math.sin(t * 41 - y * 7) + 0.06 * Math.sin(y * 11 + t * 9), r = j === 0 ? R + 0.55 + 0.12 * Math.sin(t * 23) : j === 1 ? R - 0.05 : R - 0.12 - 0.1 * (-y / depth) + bump * (y < -depth + 0.1 ? 0 : 1) * 0.8;
+    P.push(Math.cos(t) * r, y + (j === 1 ? 0.03 : 0), Math.sin(t) * r); U.push(i / n * Math.round(R * 1.6), y / 4); q.copy(a).lerp(b, k); const s = 0.92 + 0.1 * Math.sin(t * 7 + y * 5); C.push(q.r * s, q.g * s, q.b * s);
+    if (i < n && j < m) { const o = j * (n + 1) + i; I.push(o, o + n + 1, o + 1, o + 1, o + n + 1, o + n + 2); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals();
+  const w = new T.Mesh(g, earthMat(T, '#FFFFFF', 1, 1, { vertexColors: true, side: T.DoubleSide })); w.receiveShadow = true; return w;
+}

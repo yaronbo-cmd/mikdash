@@ -83,7 +83,7 @@ export const NIMA_ACT = {
       if (PB) {   // ── tzevet-5 ── (F9-39: both men on the slope behind the stone, or on the small ramp and the floor beside it)
         const at = { 1: [[-33, a.z + 3.6], [-43, a.z + 3.6]], 2: [[X2, a.z + 2.2], [X2 - 1.8, a.z + 1.2]], 3: [[-49.5, 17], [a.x - side, a.z + 1.2]] }[lv];
         const yOf = (x, z) => (x >= R.x0 && x <= R.x1 && z >= R.head && z <= R.foot ? S10.rampY(z) : lv === 2 && x > R.x1 ? S10.ksY(z) : F);
-        for (const [i, role] of [[0, { role: 'hold', item: 'log', crew: 1 }], [1, { role: 'hold', variant: 'kohen' }]]) { const [x, z] = at[i], h = gang.add(x, z, { ...role, fx: a.x, fz: a.z - (i ? 3 : 0) }); if (h && h.a) h.a.fixedY = yOf(x, z); men.push(h); }
+        for (const [i, role] of [[0, OR && lv === 1 ? { role: 'push', item: null, crew: 1 } : { role: 'hold', item: 'log', crew: 1 }], [1, { role: 'hold', variant: 'kohen' }]]) { const [x, z] = at[i], h = gang.add(x, z, { ...role, fx: a.x, fz: a.z - (i ? 3 : 0) }); if (h && h.a) h.a.fixedY = yOf(x, z); men.push(h); }
         return;
       }
       const h = gang.add(a.x + side, a.z + 2.2, { role: 'hold', item: 'log', crew: 1, fx: a.x, fz: a.z }); if (h && h.a) h.a.fixedY = a.y - (lv === 1 ? 0 : 0.9); men.push(h);
@@ -106,6 +106,7 @@ export const NIMA_ACT = {
     });
     function draw(dt) {
       const a = pos(), d = dirAt(), Mm = S.mo;
+      if (OR && PB && lv === 1 && men[0] && men[0].a && !S.seated) { const q = men[0], z = a.z + 3.6; q.a.z = z; q.a.fixedY = z >= R.head && z <= R.foot ? S10.rampY(z) : q.a.fixedY; q.fz = a.z; }   // ── tzevet-10 ── (he pushes the stone and goes up behind it; he stood with a log over his head)
       // the stone: its leading edge at a, its body behind it (level 1 a wedge on the slope; else a block)
       // ── tzevet-10 ── (K1-85: it ploughed through the finished slabs, its rollers inside it) on its rollers ON the slope; by the face it comes down over the edge to its bed, and once seated it settles
       const thick = lv === 1 ? 1.2 : 0.9, u = Math.max(0, Math.min(1, (gapOf(S) - 0.5) / 1.6)), up = !OR || lv === 3 ? NA.LIFT : NA.LIFT + (thick - 0.02) * u * u * (3 - 2 * u); A.lift = S.seated ? (OR && A.lift != null ? Math.max(0, A.lift - dt * 0.55) : 0) : up; const LF = A.lift;

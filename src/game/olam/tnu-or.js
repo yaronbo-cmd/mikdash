@@ -26,7 +26,7 @@ float orN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
 `;
 const FC = `
 { vec3 oc = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.4545)); float mx = max(oc.r, max(oc.g, oc.b)), mn = min(oc.r, min(oc.g, oc.b)), sat = mx > 0.0 ? (mx - mn) / mx : 0.0;
-  float warm = step(oc.b, oc.g + 0.02) * step(oc.g, oc.r) * step(oc.g * 1.0, oc.r * 0.94) * step(oc.r * 0.42, oc.g);
+  float warm = step(oc.b, oc.g + 0.02) * step(oc.g, oc.r) * step(oc.g * 1.0, oc.r * 0.94) * step(oc.r * 0.42, oc.g) * smoothstep(0.592, 0.622, oc.g / max(oc.r, 0.001));   /* (redder than that is fired clay, not timber) */
   float wood = warm * smoothstep(0.30, 0.42, sat) * (1.0 - smoothstep(0.80, 0.90, mx)) * smoothstep(0.12, 0.2, mx), stone = (1.0 - wood) * (1.0 - smoothstep(0.30, 0.45, sat)) * smoothstep(0.2, 0.35, mx);
   vec3 p = vOr; float px = length(fwidth(p));
   if (wood > 0.01 && vOrBig > 1.5) {   /* a wide wooden face is laid of boards: seams, butt joints, each board of its own tone */

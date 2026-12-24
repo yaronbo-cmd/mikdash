@@ -131,4 +131,13 @@ export function people(A, s, x, y, px, text) {
   });
   return true;
 }
+/** ── tzevet-10 ── a line of words with things among them: every thing its own picture in its place, the words between as they were (a glass jar stood for the Temple's oil jug) */
+const MIX = new Map(), hasKli = new RegExp(KLK.filter((k) => KL[k]).join('|'), 'u');
+export function mixed(A, s, x, y, px, o, text) {
+  if (!TMUNA || typeof s !== 'string' || px < 15 || !kelimOn()) return false; let L = MIX.get(s);
+  if (L === undefined) { L = null; if (hasKli.test(s) && /[\p{L}\p{N}⇡⇣]/u.test(s)) { L = []; let r = s, t = ''; while (r) { const q = KLK.find((z) => KL[z] && r.startsWith(z)); if (q) { if (t) L.push({ t }); t = ''; L.push({ k: q }); r = r.slice(q.length).replace(/^\ufe0f/, ''); } else { const c = String.fromCodePoint(r.codePointAt(0)); t += c; r = r.slice(c.length); } } if (t) L.push({ t }); } if (MIX.size < 400) MIX.set(s, L); }
+  if (!L) return false; const g = A.g; g.save(); g.font = A.font(px, o.w || 800); const W1 = L.map((q) => (q.k ? px * 1.35 : g.measureText(q.t).width)), all = W1.reduce((a, b) => a + b, 0); g.restore();
+  let r = o.align === 'right' || o.align === 'start' ? x : o.align === 'left' || o.align === 'end' ? x + all : x + all / 2;   // (as the writing goes: from the right)
+  L.forEach((q, i) => { const m = r - W1[i] / 2; r -= W1[i]; if (!q.k) { if (q.t.trim()) text(q.t, m, y); } else if (!kliPic(A, q.k, m, y, px * 1.15)) text(q.k, m, y); }); return true;
+}
 if (typeof globalThis !== 'undefined') globalThis.__TMUNA = { man, people, PIC, JOBS, KL };

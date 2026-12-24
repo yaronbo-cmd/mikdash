@@ -9,7 +9,7 @@
  *    open for the steps the child lays (stages.floorHook: he walks up them).
  * One group = two meshes (wood with vertex colours; both lattice layers on one tiling texture), its modules in order in the buffers,
  * so the WAVE (§2) reveals it module by module by the draw range. */
-import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── import { over } from '../olam/tnu-tzevet.js';
 import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
 import { paintTablet } from './tablet3.js';
@@ -263,6 +263,7 @@ export function initWorld3(X) {
 /** the world against the save (cheap when nothing changed) */
 export function syncWorld3(X, st) {
   if (!W3.G) initWorld3(X);
+  if (W3.gold) W3.gold.visible = !over(X, 'sorag');   // ── tzevet-10 ── (the drawing on the floor goes when the ring stands: it lay there for ever)
   for (const id of [...PLACES, 'C', ...CORNER_IDS]) if (W3.keys[id] !== keyOf(st, id)) placeBuild(X, st, id);
   pillarsBuild(X, st); mastsBuild(X, st); marksBuild(X, st);
   const sk = JSON.stringify(st.steps); if (W3.stepsKey !== sk) { W3.stepsKey = sk; stepsBuild(X, st); }

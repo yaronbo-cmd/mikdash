@@ -21,10 +21,12 @@ export function bikurimMen(A, S, D0, P) {
   const T = A.T, k = kohenMesh(A, { robe: '#8A6A4A', id: 'ole-regel' }), H = hands(T, k), c = S.k9, C = hands(T, c), pals = [[5.2, -1.4, 'ole-regel-zaken'], [7.8, 0.9, 'olat-regel']].map(([dx, z, id], i) => { const m = kohenMesh(A, { robe: '#6A8A5A', id }), Hm = hands(T, m), b = basket(T, false, 0.5); A.G.add(b); return { m, Hm, b, dx, z, i }; });
   const flt = kohenMesh(A, { robe: '#8A6AA0', id: 'ole-regel-kehe' }), Hf = hands(T, flt), reed = new T.Mesh(new T.CylinderGeometry(0.03, 0.04, 1.0, 10), new T.MeshStandardMaterial({ color: '#C9A868', roughness: 0.7 })); A.G.add(reed);
   const ox = new T.Group(); A.G.add(ox); try { ambientDmut(ox, 'shor-masa', 3.4); } catch (e) { /* */ } ox.userData.own7 = true;
-  let b = null, kind = null, t = 0, w = new T.Vector3(), o = new T.Vector3(), camT = 0; const up = new T.Vector3(0, 1, 0), v = new T.Vector3(), cam = NACHCAM(P); let shot = false;
+  const tab = bikurimTable(A, S, D0, P, D0.mat); let b = null, kind = null, t = 0, w = new T.Vector3(), o = new T.Vector3(), camT = 0; const up = new T.Vector3(0, 1, 0), v = new T.Vector3(), cam = NACHCAM(P); let shot = false;
   return (dt, D, X) => {
     t += dt; if (kind !== D.basket) { kind = D.basket; if (b) A.G.remove(b); b = basket(T, D.basket === 'zahav', 0.62); A.G.add(b); }
     const road = D.phase === 'carry', near = D.phase === 'read' || D.phase === 'wave' || D.done || D.phase === 'end'; for (const q of pals) { q.m.visible = q.b.visible = road; } flt.visible = reed.visible = ox.visible = road; k.visible = b.visible = road || near;
+    const tb = tab(dt, D); if (tb) {   /* he stands behind the table, his hands on the basket he chose; the kohen looks on from its end */
+      k.visible = true; b.visible = false; k.position.y = c.position.y = FL; go(k, tb.x + 0.05, tb.table - 1.75, 0, dt, 'idle', 3); go(c, P.x + 4.6, tb.table - 0.9, -1.2, dt, 'talk', 6); C.on = false; H.on = true; H.palm = false; const q = 0.03 * Math.sin(t * 1.7); H.R.set(tb.x - 0.42, tb.y + 0.62 + q, tb.z - 0.12); H.L.set(tb.x + 0.42, tb.y + 0.62 - q, tb.z - 0.12); return; }
     if (road) {
       const x = 62 - 36 * D.walked; go(k, x, 0, -Math.PI / 2, dt, 'idle', 5); k.position.y = gy(A, k.position.x, 0); at(k, w, 0.12, 0.42, 3.05); b.position.copy(w); b.rotation.set(0.5 * D.lean, 0, 0); at(k, H.R, 0.3, 0.62, 3.1); at(k, H.L, 0.32, 0.2, 3.3); H.on = true;
       for (const q of pals) { go(q.m, x + q.dx, q.z, -Math.PI / 2, dt, 'idle', 5); q.m.position.y = gy(A, q.m.position.x, q.z); const s = q.i ? 1 : -1; at(q.m, q.b.position, 0.1, 0.4 * s, 2.95); at(q.m, q.Hm.R, 0.3, s > 0 ? 0.6 : 0.1, 3.05); at(q.m, q.Hm.L, 0.3, s > 0 ? 0.15 : -0.6, 3.05); q.Hm.on = true; }
@@ -77,5 +79,46 @@ export function kupotMan(A, S, KU, Y) {
     if (fill) { const c = dip ? (t * 0.55) % 1 : 0, u = c < 0.5 ? 0 : c < 0.85 ? (c - 0.5) / 0.35 : 1 - (c - 0.85) / 0.15, down = dip ? 0.5 + 0.5 * Math.cos((c < 0.5 ? c / 0.5 : (c - 0.5) / 0.5) * Math.PI * 2) : 0.5, cx = x - 0.95 + 1.9 * u, cy = Y + 1.95 - 0.75 * (1 - down) * (c < 0.5 ? 1 : 0.6); H.R.set(cx - 0.17, cy, z + 0.85); H.L.set(cx + 0.17, cy, z + 0.85); hand.visible = dip && c > 0.25 && c < 0.8; hand.position.set(cx, cy + 0.1, z + 0.87); }
     else { const sh = 0.09 * Math.sin(t * 9) * Math.max(0, Math.sin(t * 0.9)); at(k, H.R, 0.7, 0.62, 2.05 + sh); at(k, H.L, 0.7, -0.62, 2.05 - sh); }
     heap[1].visible = D.ki > 0 || (D.phase === 'fill' && D.lvl > 0.15);
+  };
+}
+
+/* ── yaron 25.12.2026 ("כל החום והסל נראה גרסה אפורה ישנה. יש לנו סל יותר יפה שקנינו") ── the first fruits on a real table: our own woven basket and a gilded one,
+ * seven heaps of real fruit in front of them; what the child taps goes over into the basket, layer on layer (Rambam Bikkurim 3:7). They were drawn planks,
+ * a drawn basket and names in circles. */
+export const SALCAM = (P) => ({ eye: [P.x + 0.5, FL + 5.0, P.z + 12.4], aim: [P.x, FL + 2.0, P.z + 6.2] });
+const KINDS7 = {
+  seorim: { c: '#C9A24E', ear: 1 }, chitim: { c: '#D9B563', ear: 1 }, zeitim: { c: '#5C6B2C', r: 0.052, n: 26, sq: 1.3 }, tmarim: { c: '#5A2E16', r: 0.058, n: 24, sq: 1.5 },
+  rimonim: { c: '#A8281F', r: 0.15, n: 7, sq: 0.95, crown: 1 }, teenim: { c: '#4B2A52', r: 0.095, n: 13, sq: 1.15, stem: 1 }, anavim: { c: '#3A1F48', r: 0.05, n: 34, sq: 1, vine: 1 },
+};
+function heap(T, kind, R) {
+  const q = KINDS7[kind], g = new T.Group(), m = new T.MeshStandardMaterial({ color: q.c, roughness: q.ear ? 0.8 : 0.42 }), rnd = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };
+  if (q.ear) {   // two hands' full of ears lying side by side, bound with a straw
+    const ear = new T.LatheGeometry([[0, 0], [0.028, 0.03], [0.04, 0.12], [0.03, 0.22], [0, 0.28]].map((v) => new T.Vector2(...v)), 7), st = new T.CylinderGeometry(0.008, 0.008, 0.5, 5); const awn = new T.ConeGeometry(0.016, 0.2, 4);
+    for (let i = 0; i < 17; i++) { const e = new T.Group(), a = new T.Mesh(ear, m), s = new T.Mesh(st, m), w = new T.Mesh(awn, m); a.position.y = 0.25; w.position.y = kind === 'seorim' ? 0.6 : 0.55; s.position.y = 0; e.add(a, s, w); const u = (i % 6) / 5 - 0.5; e.position.set(u * R * 1.3, 0.05 + 0.055 * Math.floor(i / 6), 0.05 * (rnd(i) - 0.5)); e.rotation.set(-Math.PI / 2 + 0.1 * (rnd(i + 5) - 0.5), 0, u * 0.7 + 0.1 * (rnd(i + 9) - 0.5)); e.traverse((o) => { o.castShadow = true; }); g.add(e); }
+    return g;
+  }
+  const geo = new T.SphereGeometry(q.r, 14, 10), cr = new T.CylinderGeometry(q.r * 0.34, q.r * 0.2, q.r * 0.45, 6, 1, true), sm = new T.MeshStandardMaterial({ color: '#6B4A2A', roughness: 0.9, side: T.DoubleSide });
+  for (let i = 0; i < q.n; i++) { const a = i * 2.4, e = R * 0.85 * Math.sqrt((i + 0.5) / q.n), b = new T.Mesh(geo, m), y = q.r * 0.9 + (1 - e / R) * q.r * 2.6; b.position.set(Math.cos(a) * e, y, Math.sin(a) * e); b.rotation.set(rnd(i) * 0.8, rnd(i + 2) * 6, rnd(i + 4) * 0.8); b.scale.y = q.sq; b.castShadow = true; g.add(b); if (q.crown || q.stem) { const c = new T.Mesh(cr, sm); c.position.y = q.r * 1.05; if (q.stem) c.scale.set(0.4, 0.8, 0.4); b.add(c); } }
+  if (q.vine) for (let i = 0; i < 3; i++) { const lf = new T.Mesh(new T.CircleGeometry(0.13, 7), new T.MeshStandardMaterial({ color: '#5F7F35', roughness: 0.8, side: T.DoubleSide })); lf.position.set(Math.cos(i * 2.1) * R * 0.8, 0.12, Math.sin(i * 2.1) * R * 0.8); lf.rotation.set(-1.1, i * 2.1, 0); g.add(lf); }
+  return g;
+}
+export function bikurimTable(A, S, D0, P, kinds) {
+  const T = A.T, G = new T.Group(), X0 = P.x, Z0 = P.z + 6, Y = FL + 1.55, wood = [['#8A5A30', 0.8], ['#7A4D27', 0.85], ['#97663A', 0.78]].map(([c, r]) => new T.MeshStandardMaterial({ color: c, roughness: r })); G.position.set(X0, 0, Z0); A.G.add(G);
+  const box = (w, h, d, x, y, z, m = 0, rz = 0) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), wood[m]); o.position.set(x, y, z); o.rotation.z = rz; o.castShadow = o.receiveShadow = true; G.add(o); return o; };
+  for (let i = 0; i < 4; i++) box(7.6, 0.13, 0.6, 0.04 * (i % 2), Y - 0.065, -0.93 + i * 0.62, i % 3); for (const x of [-2.9, 2.9]) { for (const z of [-0.8, 0.8]) for (const s of [-1, 1]) box(0.16, 1.5, 0.16, x + s * 0.28, FL + 0.72, z, 1, s * 0.2); box(0.18, 0.16, 2.2, x, Y - 0.2, 0, 1); } box(5.8, 0.14, 0.14, 0, FL + 0.6, 0, 2);
+  const cloth = new T.Mesh(new T.BoxGeometry(7.0, 0.02, 1.05), new T.MeshStandardMaterial({ color: '#EDE4D0', roughness: 0.95 })); cloth.position.set(0, Y + 0.012, 0.66); cloth.receiveShadow = true; G.add(cloth);
+  const sal = (x, gold) => { const g = new T.Group(), b = kliMesh('k09-sal-netzarim', { h: 0.72, metal: gold ? 1 : 0 }), c = b.userData.kli; g.add(b); if (gold) c.ready.then(() => c.mats.forEach((m) => { m.color.setRGB(1.9, 1.5, 0.75); m.metalness = 0.75; m.roughness = 0.32; })); g.position.set(x, Y, -0.35); g.userData.x0 = x; G.add(g); return g; };
+  const B = { nitzarim: sal(-1.7, false), zahav: sal(1.7, true) }, H7 = {}, v = new T.Vector3(), dec = new T.Group(); let dk = null, u = 0;
+  kinds.forEach((kd, i) => { const g = heap(T, kd, 0.36), h = new T.Vector3((i - 3) * 0.98, Y + 0.03, 0.68); g.position.copy(h); G.add(g); H7[kd] = { g, home: h, u: 0, i }; });
+  const DEC = { zayit: ['#6B7F3A', 0], perach: ['#D9728A', 1], kesher: ['#B0242E', 2], shibolet: ['#D9B563', 3] };
+  const dress = (k) => { while (dec.children.length) dec.remove(dec.children[0]); if (!k) return; const m = new T.MeshStandardMaterial({ color: DEC[k][0], roughness: 0.7, side: T.DoubleSide }), t = DEC[k][1]; if (t === 2) { const r = new T.Mesh(new T.TorusGeometry(0.5, 0.03, 8, 40).rotateX(Math.PI / 2), m); r.scale.set(1, 1.6, 1); dec.add(r); for (const s of [-1, 1]) { const l = new T.Mesh(new T.TorusGeometry(0.1, 0.028, 8, 18), m); l.position.set(s * 0.1, 0, 0.52); l.scale.y = 0.6; dec.add(l); } return; } for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, q = new T.Mesh(t === 1 ? new T.SphereGeometry(0.055, 8, 6) : t === 3 ? new T.ConeGeometry(0.03, 0.24, 6) : new T.CircleGeometry(0.075, 8), m); q.position.set(Math.cos(a) * 0.52, 0.04 * (i % 2), Math.sin(a) * 0.52); if (t !== 1) q.rotation.set(t === 3 ? 1.2 : 0.4, -a, i % 2 ? 0.7 : -0.7); if (!t) q.scale.x = 0.45; dec.add(q); } };
+  dec.position.y = 0.62;
+  S.sal = { at: (kd) => { const h = H7[kd].home; return A.scr(X0 + h.x, h.y + 0.15, Z0 + h.z); }, label: (kd) => { const h = H7[kd].home; return A.scr(X0 + h.x, h.y - 0.05, Z0 + 1.2); }, basket: (k) => { const b = B[k].position; return A.scr(X0 + b.x, b.y + 0.4, Z0 + b.z); } };
+  return (dt, D) => {
+    const on = D.phase === 'choose' || D.phase === 'arrange'; G.visible = on; if (!on) return null; const b = B[D.basket] || null, arr = D.phase === 'arrange';
+    if (D.decor !== dk) { dk = D.decor; dress(dk); } if (b && dec.parent !== b) b.add(dec); u += ((arr ? 1 : 0) - u) * Math.min(1, dt * 4);
+    for (const k in B) { const q = B[k]; q.visible = !arr || q === b; q.position.x = q.userData.x0 * (1 - u); q.position.y = Y + (q === b && !arr ? 0.05 : 0); }
+    for (const k in H7) { const h = H7[k], j = D.basketIn.indexOf(k); h.g.visible = arr || (j >= 0); if (!arr) { h.g.visible = false; continue; } h.u += ((j >= 0 ? 1 : 0) - h.u) * Math.min(1, dt * 6); const w = h.u; if (k === 'anavim') v.set(0.46, Y + 0.62, -0.05); else v.set(0, Y + 0.22 + 0.11 * Math.max(0, j), -0.35); h.g.position.set(h.home.x + (v.x - h.home.x) * w, h.home.y + (v.y - h.home.y) * w + 1.1 * w * (1 - w) * 2, h.home.z + (v.z - h.home.z) * w); }
+    return { x: X0 + (b ? b.position.x : 0), y: Y, z: Z0 - 0.35, table: Z0 };
   };
 }

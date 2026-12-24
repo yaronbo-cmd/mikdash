@@ -1,5 +1,5 @@
 /* ── tzevet-10 (24.12.2026) ── olam/tnu-pach.js — THE JUG OF OIL (Shabbat 21b) drawn as things: clay jugs with a neck, a handle and a wax seal on the
- * stopper, standing on the chamber's plank shelves; the lampstand of seven iron spits sheathed in tin (Menachot 28b); the altar of whole, undressed
+ * stopper, standing on the chamber's plank shelves; the altar of whole, undressed
  * field stones (Devarim 27:6; Middot 3:4). All in the act's own 2D layer, at the same places, so no touch changes.                 ?or=0 = old */
 const lg = (g, x0, y0, x1, y1, L) => { const q = g.createLinearGradient(x0, y0, x1, y1); L.forEach(([k, c]) => q.addColorStop(k, c)); return q; };
 const rnd = (s) => { const v = Math.sin(s * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -45,23 +45,6 @@ export function waxPic(g, x, y, r, whole, seal, s = 1) {
   g.strokeStyle = 'rgba(70,6,6,.6)'; g.lineWidth = Math.max(0.8, r * 0.08); g.beginPath(); g.ellipse(0, 0, r * 0.72, r * 0.55, 0, 0, 7); g.stroke();
   if (!whole) { g.strokeStyle = '#2C0C08'; g.lineWidth = r * 0.12; g.beginPath(); g.moveTo(-r * 0.8, -r * 0.5); g.lineTo(-r * 0.1, -r * 0.05); g.lineTo(-r * 0.25, r * 0.25); g.lineTo(r * 0.5, r * 0.8); g.stroke(); }
   if (seal) { g.strokeStyle = 'rgba(255,190,170,.9)'; g.lineWidth = r * 0.09; g.beginPath(); if (seal === 'kg') { g.moveTo(-r * 0.42, r * 0.18); g.lineTo(-r * 0.42, -r * 0.2); g.quadraticCurveTo(0, -r * 0.42, r * 0.42, -r * 0.2); g.lineTo(r * 0.42, r * 0.18); g.quadraticCurveTo(0, -r * 0.02, -r * 0.42, r * 0.18); } else { for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; g.moveTo(-r * 0.4 * Math.cos(a), -r * 0.32 * Math.sin(a)); g.lineTo(r * 0.4 * Math.cos(a), r * 0.32 * Math.sin(a)); } } g.stroke(); }
-  g.restore();
-}
-/** the seven spits: P = the lamps' places [{x, y}], floor = y of the ground; fill 0..1 per lamp */
-export function spits(g, P, floor, fill) {
-  g.save(); g.lineCap = 'round'; const L = P[0].x, R = P[P.length - 1].x, by = floor - 26;
-  g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse((L + R) / 2, floor + 6, (R - L) / 2 + 60, 13, 0, 0, 7); g.fill();
-  for (const y of [by, by + 18]) { g.fillStyle = lg(g, 0, y - 9, 0, y + 10, [[0, '#8A5C32'], [0.4, '#6E4522'], [1, '#3A220E']]); g.beginPath(); g.roundRect(L - 44, y - 9, R - L + 88, 17, 4); g.fill(); g.strokeStyle = 'rgba(30,15,4,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(L - 40, y); g.lineTo(R + 40, y - 1); g.stroke(); }
-  P.forEach((p, i) => {
-    const lean = (i - 3) * 1.4, top = p.y + 15; const bar = (w, c, dx = 0) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(p.x + dx, top); g.lineTo(p.x + lean + dx, by + 2); g.stroke(); };
-    bar(9, '#26262C'); bar(6, '#6C7078'); bar(2, '#C4CAD2', -1.4);
-    g.strokeStyle = 'rgba(30,32,38,.6)'; g.lineWidth = 1.4; for (let y = top + 20; y < by - 6; y += 19 + 6 * rnd(i + y)) { g.beginPath(); g.moveTo(p.x - 4, y); g.lineTo(p.x + 4, y + 3); g.stroke(); }
-    g.strokeStyle = '#5A3E22'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(p.x + lean - 8, by - 3 + k * 5); g.lineTo(p.x + lean + 8, by - 6 + k * 5); g.stroke(); }
-    // an iron bowl hammered on the spit's head, its lip towards the middle
-    const d = i === 3 ? 0 : i < 3 ? 1 : -1; g.fillStyle = lg(g, p.x - 19, 0, p.x + 19, 0, [[0, '#3C4048'], [0.35, '#B0B6C0'], [0.7, '#6A6E78'], [1, '#2A2C32']]); g.beginPath(); g.moveTo(p.x - 19, p.y + 3); g.bezierCurveTo(p.x - 17, p.y + 18, p.x + 17, p.y + 18, p.x + 19, p.y + 3); g.closePath(); g.fill(); if (d) { g.beginPath(); g.moveTo(p.x + d * 15, p.y); g.lineTo(p.x + d * 27, p.y + 1); g.lineTo(p.x + d * 14, p.y + 10); g.closePath(); g.fill(); }
-    g.fillStyle = '#23252B'; g.beginPath(); g.ellipse(p.x, p.y + 3, 19, 5.4, 0, 0, 7); g.fill(); const f = Math.max(0, Math.min(1, fill[i] || 0)); if (f > 0) { g.fillStyle = '#C9A834'; g.beginPath(); g.ellipse(p.x, p.y + 4.5 - 1.5 * f, 17 * (0.55 + 0.45 * f), 4.4 * (0.55 + 0.45 * f), 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,245,190,.6)'; g.beginPath(); g.ellipse(p.x - 5, p.y + 3, 4, 1, 0, 0, 7); g.fill(); }
-    g.strokeStyle = '#E8DCC0'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(p.x + d * 6, p.y + 4); g.quadraticCurveTo(p.x + d * 3, p.y - 1, p.x, p.y - 3); g.stroke();
-  });
   g.restore();
 }
 /** one undressed field stone inside w × h; tone 0 = the new whole ones, 1 = the defiled altar's (smoked) */

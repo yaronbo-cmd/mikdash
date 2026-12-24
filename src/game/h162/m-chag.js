@@ -18,7 +18,7 @@
  *    murmurs, etrogim rise; at C one flies (laughter — a humorous feedback, not a penalty). High hands = harder to aim (the pour lags).
  * ── יג חנוכה: הפך (Shabbat 21b ✓; I Maccabees 4 ✓; Middot 1:6 ✓; Menachot 28b ✓). ONE sequence: 1. the SEARCH (Hidden Folks) — the oil
  *    chamber overturned; lift jugs, check the seal with the lens; clues IN THE MATERIAL (untouched dust, whole wax), never a pixel hunt;
- *    one jug sealed by a kohen gadol. 2. THE MENORAH of seven iron spits, plated with wood (Menachot 28b; no daily upgrade): pour from the
+ *    one jug sealed by a kohen gadol. 2. THE MENORAH, the House's own seven lamps (his word, 25.12.2026): pour from the
  *    small jug into seven lamps and light. 3. THE ALTAR: carry the defiled altar stones to the NE chamber of the Beit Hamoked ("בה גנזו
  *    בני חשמונאי את אבני המזבח", Middot 1:6), then choose WHOLE stones by touch — a finger over the stone, a flaw felt as a buzz (like
  *    the knife's check); a flawed stone stays aside. One course a shift; the altar grows by shifts PLAYED in Chanukah, not by days. */
@@ -198,7 +198,7 @@ export function makePach(o = {}) {
     if (!(j.dust === 'whole' && j.wax === 'whole' && j.seal === 'kg')) { M.wrongTakes++; M.emit({ k: 'tamei', i, why: j.seal !== 'kg' ? 'seal' : j.wax !== 'whole' ? 'wax' : 'dust' }); return 'tamei'; }
     M.add(M.wrongTakes === 0 ? 40 : M.wrongTakes <= 1 ? 20 : 10, 'pach'); M.emit({ k: 'found', i }); M.phase = 'menorah'; return 'found';
   };
-  /** the menorah of seven iron spits: pour into lamp i (amount 0..1 a pour), then light it */
+  /** the menorah: pour into lamp i (amount 0..1 a pour), then light it */
   M.fill = (i, a) => { if (M.phase !== 'menorah') return null; M.lamps[i] = M.lamps[i] + a; if (M.lamps[i] > 1.15) { M.spill++; M.lamps[i] = 1; M.emit({ k: 'spill', i }); } return M.lamps[i]; };
   M.light = (i) => {
     if (M.phase !== 'menorah' || M.lit.includes(i)) return null;

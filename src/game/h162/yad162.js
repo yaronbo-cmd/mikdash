@@ -4,6 +4,7 @@
  *   musafRcMen   the bull's twenty-four of Rosh Chodesh: real men, two and two up the ramp, each with his share, each at his own pace
  *                (they were small drawings on a grey stripe)
  * Each maker gives a function called once a frame; off with ?gova=0. */
+import { BOOK } from '../world/grid.js';
 import { FL, kohenMesh } from './kit162.js';
 import { kliMesh } from '../dmuyot/kelim.js'; import { ambientDmut } from '../dmuyot/index.js';
 import { share } from '../olam/tnu-ezrach.js';
@@ -110,5 +111,19 @@ export function regelMen(A, S, R) {
     lamb.position.set(b.k.position.x - 0.7, YI, b.k.position.z - 1.35); lamb.rotation.y = -Math.PI / 2 + 0.5 + 0.1 * Math.sin(t * 0.7);
     at(b.k, b.H.R, 0.5, -0.05, 1.25); at(b.k, b.H.L, 0.55, -0.3, 1.2); v.copy(b.H.L); w.set(lamb.position.x - 0.45, YI + 1.25, lamb.position.z + 0.3); rope.position.copy(v).add(w).multiplyScalar(0.5); rope.scale.y = v.distanceTo(w); rope.quaternion.setFromUnitVectors(up, w.sub(v).normalize());
     at(g.k, g.H.R, 0.6, 0.42, 1.95); at(g.k, g.H.L, 0.4, -0.3, 1.45); staff.position.set(g.H.R.x, YI + 1.6, g.H.R.z);
+  };
+}
+
+/* ── yaron 25.12.2026 ── the jug's oil goes into the one menorah of the House: he stands on its stone, the sealed jug in his hands over the lamp he pours into ── */
+const LM = BOOK.sB4.nerot;
+export function pachLamps(A, S) {
+  const T = A.T, k = kohenMesh(A), H = hands(T, k), q = kliMesh('50-tzlochit-v3', { h: 0.5, yaw: 0 }), HF = BOOK.sB4.hfloor, to = new T.Vector3(); let u = 0;
+  const oil = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, 1, 8), new T.MeshStandardMaterial({ color: '#D9B23A', roughness: 0.2 })); A.G.add(q, oil); k.userData.own7 = true; k.visible = q.visible = oil.visible = false;
+  return (dt, D) => {
+    const on = D.phase === 'menorah'; k.visible = q.visible = on; H.on = on; if (!on) { oil.visible = false; return; }
+    const x = LM.x + (3 - S.at) * 0.4, sx = LM.stone.x - 0.55; k.position.set(sx, HF + 0.5, LM.stone.z + 0.25); k.rotation.y = -Math.PI / 2; k.userData.dmutAct = 'idle';
+    u += ((S.pour ? 1 : 0) - u) * Math.min(1, dt * 7); to.set(x + 0.32, LM.top + 0.2 + 0.12 * u, LM.z + 0.02); q.position.lerp(to, Math.min(1, dt * 6)); if (q.position.lengthSq() < 1) q.position.copy(to); q.rotation.z = 0.15 + 1.35 * u;
+    const p = q.position; H.R.set(p.x + 0.1, p.y + 0.2, p.z - 0.06); H.L.set(p.x + 0.16, p.y + 0.06, p.z + 0.12); H.palm = false;
+    oil.visible = u > 0.75; if (oil.visible) { const y0 = p.y + 0.1, y1 = LM.top + 0.02; oil.position.set(x + 0.02, (y0 + y1) / 2, LM.z); oil.scale.y = Math.max(0.05, y0 - y1); }
   };
 }

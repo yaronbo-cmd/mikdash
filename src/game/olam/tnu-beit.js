@@ -19,6 +19,7 @@ const VES = {
   shaar: (D, H) => H.setDoors(mean(D.leaves.map((l) => l.a))),
   knafayim: (D, H) => H.setDoors(mean(D.a)),
   nerot: (D, H) => lamps(H, (i) => { if (TNUOT && !D.done) return 0; const L = D.lamps[i], act = D.phase === 'late' ? D.late.includes(i) : i >= 2; return L.oilDone || (L.lit && (D.phase === 'plan' || !act)) ? 1 : 0; }),
+  pach: (D, H) => { if (D.phase === 'search') H.setLamps(0); else lamps(H, (i) => (D.lit.includes(i) ? 1 : 0)); },
   menorah: (D, H) => lamps(H, (i) => (D.lamps[i].lit ? 1 : 0)),
   tzvira: (D, H) => H.setGoldAltar({ coals: D.phase === 'pour' ? 0 : 1, smoke: 0 }),
   haktara: (D, H) => H.setGoldAltar({ coals: 1, smoke: D.done ? 1 : D.phase === 'pour' ? Math.max(0, 1 - D.left) : 0 }),

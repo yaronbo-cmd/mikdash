@@ -193,7 +193,8 @@ const lamp7 = (A, i) => A.scr(NE.x + (3 - i) * 0.4, NE.top + 0.02, NE.z);   // �
 const lampX = (A, i) => (TNUOT && A.landed ? lamp7(A, i).x : A.W / 2 + (3 - i) * Math.min(96, (A.W - 120) / 7));   // (index 0 = the eastern lamp, on the right of the screen; RTL)
 const LY = (A) => (TNUOT && A.landed ? lamp7(A, 3).y - 44 : A.H / 2 + 10);
 /** ── tzevet-10 ── a gold lamp on its cup, cut open for the eye: soot in it, the wick in its lip, the oil rising to the line (was a yellow tile) */
-function lampPic(A, x, y, L, act, sel, line, dirty) {
+function lampPic(A, x, y, L, act, sel, line, dirty, dir = 1) {   // (dir -1 = a lamp on the right: its lip and wick turn left, to the middle one)
+  if (dir < 0) { const g0 = A.g; g0.save(); g0.translate(2 * x, 0); g0.scale(-1, 1); lampPic(A, x, y, L, act, sel, line, dirty); g0.restore(); return; }
   const g = A.g, b = new Path2D(), n = new Path2D(); b.moveTo(x - 25, y + 4); b.bezierCurveTo(x - 25, y + 34, x - 12, y + 40, x, y + 40); b.bezierCurveTo(x + 12, y + 40, x + 20, y + 32, x + 30, y + 2); b.closePath();
   n.moveTo(x - 21, y + 7); n.bezierCurveTo(x - 21, y + 30, x - 10, y + 35, x, y + 35); n.bezierCurveTo(x + 10, y + 35, x + 16, y + 28, x + 24, y + 7); n.closePath();
   g.save(); g.globalAlpha = act ? 1 : 0.6; const q = g.createLinearGradient(x - 25, 0, x + 28, 0); q.addColorStop(0, '#8A5F1C'); q.addColorStop(0.35, '#F2CF74'); q.addColorStop(0.6, '#C99A38'); q.addColorStop(1, '#7E5517'); g.fillStyle = q; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6; g.fillRect(x - 7, y + 38, 14, 7); g.fill(b); g.shadowColor = 'transparent'; g.fillStyle = '#3A2710'; g.fill(n);
@@ -237,7 +238,7 @@ export const NEROT_ACT = stationAct({
     if (!TNUOT) A.seg({ x: lampX(A, 6) - 30, y: y + 50 }, { x: lampX(A, 0) + 30, y: y + 50 }, '#C9A23A', 8);
     for (let i = 0; i < 7; i++) {
       const L = D.lamps[i], x = lampX(A, i), act = D.phase === 'plan' ? true : D.phase === 'late' ? D.late.includes(i) : NR.FIVE.includes(i);
-      if (TNUOT) { lampPic(A, x, y, L, act, S.sel === i, D.phase === 'oil' || D.phase === 'late', D.phase !== 'plan'); if ((L.lit && (D.phase === 'plan' || !act)) || L.oilDone) A.text('🔥', x + 26, y - 16 + 2 * Math.sin(A.t * 9 + i), { px: 34, stroke: false }); if (D.marks[i]) A.text({ now: 'להטיב', later: 'להניח', altar: 'להדליק' }[D.marks[i]], x, y - 48, { px: 12 }); if (i === 1) A.text('מערבי', x, y + 62, { px: 11, c: '#CFE0FF' }); continue; }   // ── tzevet-10 ──
+      if (TNUOT) { lampPic(A, x, y, L, act, S.sel === i, D.phase === 'oil' || D.phase === 'late', D.phase !== 'plan', i < 3 ? -1 : 1); if ((L.lit && (D.phase === 'plan' || !act)) || L.oilDone) A.text('🔥', x + (i < 3 ? -26 : 26), y - 16 + 2 * Math.sin(A.t * 9 + i), { px: 34, stroke: false }); if (D.marks[i]) A.text({ now: 'להטיב', later: 'להניח', altar: 'להדליק' }[D.marks[i]], x, y - 48, { px: 12 }); if (i === 1) A.text('מערבי', x, y + 62, { px: 11, c: '#CFE0FF' }); continue; }   // ── tzevet-10 ──
       A.rr(x - 26, y - 10, 52, 60, 14, act ? 'rgba(201,162,58,.95)' : 'rgba(201,162,58,.45)', S.sel === i ? '#FFF' : '#8A6A2A', 3);
       if (!L.clean && act && D.phase !== 'plan') A.disc(x, y + 6, 12, '#4A4038');
       if (L.wick) A.seg({ x, y: y + 10 }, { x: x + (L.crooked ? 9 : 0), y: y - 10 }, '#FFF6E0', 4);

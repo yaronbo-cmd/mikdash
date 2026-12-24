@@ -10,16 +10,17 @@
  *  · יב שני הספלים: part 1 — LEFT drags up = walk, RIGHT drags sideways against the flask's sway; part 2 — LEFT pours water, RIGHT pours
  *    wine (drag up = more); the thumbs' height on the screen = the hands' height ("הגבה ידך").
  *  · יג הפך: the overturned oil chamber — tap a jug to lift it (the wax shows), tap again for the lens (the seal), "זה הפך". Then drag oil
- *    from the jug to each of the seven iron spits and tap to light. Then drag the defiled stones to the chamber's door, rub a finger over
+ *    from the jug to each of the menorah's seven lamps. Then drag the defiled stones to the chamber's door, rub a finger over
  *    each new stone (a flaw buzzes), and drag the whole ones onto the course. */
-import { GOVA1 } from '../dmuyot/gova.js'; import { sefalimMan, SEFCAM, pachMan, PACHCAM } from './yad162.js';   // ── bamai-2, bamai-3 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { sefalimMan, SEFCAM, pachMan, PACHCAM, pachLamps } from './yad162.js';   // ── bamai-2, bamai-3 ──
 import { torchMesh, onStand } from '../h157/kit157.js';
 import * as THREE from 'three';
+import { BOOK } from '../world/grid.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { roast, mill, sieve, earGeo } from '../olam/tnu-omer.js';   // ── tzevet-10 ──
-import { bowl } from '../olam/tnu-pic.js'; import { shelves, jugPic, waxPic, spits, rockPic, altarStack, doorPic } from '../olam/tnu-pach.js';   // ── tzevet-7 ──
+import { bowl } from '../olam/tnu-pic.js'; import { shelves, jugPic, waxPic, rockPic, altarStack, doorPic } from '../olam/tnu-pach.js';   // ── tzevet-7 ──
 import { trumpet7 } from './act-shabbat.js';
 import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
 import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from './m-chag.js';
@@ -292,22 +293,24 @@ export const SEFALIM_ACT = stationAct({
 
 /* ───────── יג חנוכה: הפך ───────── */
 const jugAt = (A, D, i) => { const n = D.jugs.length, cols = Math.min(6, n), w = Math.min(120, (A.W - 100) / cols); return { x: A.W / 2 - ((cols - 1) * w) / 2 + (i % cols) * w, y: A.H / 2 - 40 + Math.floor(i / cols) * 120 }; };
-const lampAt = (A, i) => ({ x: A.W / 2 + (i - 3) * Math.min(90, (A.W - 160) / 7), y: A.H / 2 + 4 });
+/* ── yaron 25.12.2026 ── "להעיף את החנוכיה הזו מהמשחק, למחוק מהקוד לחלוטין. יש מנורה אחת, רק היא נדלקת": the drawn stand is deleted; the seven lamps are
+ * the House's own menorah's, 0 = the easternmost (on the right of the screen). */
+const LM = BOOK.sB4.nerot, lampAt = (A, i) => { const p = A.scr(LM.x + (3 - i) * 0.4, LM.top + 0.04, LM.z); return { x: p.x, y: p.y }; };
 const stoneAt = (A, D, i) => { const n = D.stones.length, w = Math.min(110, (A.W - 80) / Math.min(n, 7)); return { x: A.W / 2 - ((Math.min(n, 7) - 1) * w) / 2 + (i % 7) * w, y: A.H - 150 + Math.floor(i / 7) * 80 }; };
 export const PACH_ACT = stationAct({
   k: 'pach', walk: 'לשכת השמנים · חנוכה',
   stand: { x: PC.lishka.x + 3, z: PC.lishka.z - 3 },
   model: (lv, n, X) => { const f = feed162(X); return makePach({ lv, n, course: f.course, again: f.again }); },
   place: (D) => (D.phase === 'search' ? { x: PC.lishka.x, y: FL + 2, z: PC.lishka.z } : D.phase === 'menorah' ? { x: PC.menorah.x, y: S6.hfloor + 2, z: PC.menorah.z } : { x: PC.altar.x, y: FL + 3, z: PC.altar.z }),
-  cam: (A, D) => (D.phase === 'search' ? (GOVA1 ? PACHCAM(A) : PC.cam.lishka) : D.phase === 'menorah' ? PC.cam.menorah : PC.cam.altar),
-  build(A, D, S) { S.oil = 0; if (GOVA1 && D.phase === 'search') S.men9 = pachMan(A, S, D); },
+  cam: (A, D) => (D.phase === 'search' ? (GOVA1 ? PACHCAM(A) : PC.cam.lishka) : D.phase === 'menorah' ? LM.front : PC.cam.altar),
+  build(A, D, S) { S.oil = 0; S.at = 3; if (GOVA1 && D.phase === 'search') S.men9 = pachMan(A, S, D); S.lamp9 = pachLamps(A, S); },
   claim(f, A, D, S) {
     if (D.phase === 'search') {
       if (hitBtn(f, S.take) && S.sel != null) { const r = D.take(S.sel); A.snd(r === 'found' ? 'fanfare' : 'thud'); S.sel = null; return null; }
       for (let i = 0; i < D.jugs.length; i++) { const p = S.jp ? S.jp(i) : jugAt(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) { const j = D.jugs[i]; if (!j.up) { D.lift(i); A.snd('ui'); } else if (!j.lens) { D.lens(i); A.snd('pop'); } S.sel = i; return null; } }
       return null;
     }
-    if (D.phase === 'menorah') { for (let i = 0; i < 7; i++) { const p = lampAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 34) { const r = D.light(i); A.snd(r === 'ok' ? 'chime' : 'ui'); return null; } } if (Math.hypot(f.x - A.W * 0.85, f.y - (A.H - 80)) < 60) return 'oil'; return null; }
+    if (D.phase === 'menorah') return 'oil';   // (the jug is in his hand: a finger over a lamp pours, and a full lamp takes the flame)
     if (D.phase === 'carry') { if (f.x > A.W * 0.5) return 'stoneOut'; return null; }
     if (D.phase === 'stones') { for (let i = 0; i < D.stones.length; i++) { const p = stoneAt(A, D, i); if (!D.stones[i].used && Math.hypot(f.x - p.x, f.y - p.y) < 40) { f.data = { i, moved: 0 }; return 'stone'; } } }
     return null;
@@ -319,12 +322,17 @@ export const PACH_ACT = stationAct({
     if (f.role === 'stoneOut' && f.x < A.W * 0.25) { D.carryOne(); A.snd('thud'); }
     if (f.role === 'stone' && f.data.moved > 120) { const r = D.lay(f.data.i); A.snd(r === 'flawed' ? 'thud' : 'starPop'); }
   },
-  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); const f = A.has('oil'); if (f && D.phase === 'menorah') for (let i = 0; i < 7; i++) { const p = lampAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) D.fill(i, dt * 0.9); } },
+  frame(dt, A, D, S) {
+    if (S.men9) S.men9(dt, D); const f = A.has('oil'); S.pour = false;
+    if (f && D.phase === 'menorah') { let b = -1, bd = 60; for (let i = 0; i < 7; i++) { const p = lampAt(A, i), d = Math.abs(f.x - p.x); if (d < bd && Math.abs(f.y - p.y) < 150) { bd = d; b = i; } }
+      if (b >= 0) { S.at = b; if (!D.lit.includes(b)) { if (D.lamps[b] < 1) { S.pour = true; D.fill(b, dt * 0.9); } else { D.light(b); A.snd('chime'); } } } }
+    if (S.lamp9) S.lamp9(dt, D);
+  },
   on: {
     wax(e, A) { A.pop(A.W / 2, 164, e.wax === 'whole' ? 'השעווה שלמה' : 'השעווה פרוצה', e.wax === 'whole' ? '#CFF0C0' : '#FFC0A0'); },
     seal(e, A) { A.pop(A.W / 2, 194, { kg: 'בעדשה: חותמו של כהן גדול', other: 'בעדשה: חותם אחר', none: 'בעדשה: אין חותם' }[e.seal], e.seal === 'kg' ? '#CFF0C0' : '#FFE9C0'); },
     tamei(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'הפך הזה נגעו בו: הניחו אותו', '#FFC0A0'); },
-    found(e, A, D, S, X) { A.pop(A.W / 2, 164, 'פך אחד של שמן, מונח בחותמו של כהן גדול'); try { X.sparks(PC.lishka.x, FL + 2, PC.lishka.z, 24); X.shot(PC.cam.menorah.eye, PC.cam.menorah.aim, 1.4); } catch (er) { /* */ } },   // (to the menorah: the camera follows the jug)
+    found(e, A, D, S, X) { A.pop(A.W / 2, 164, 'פך אחד של שמן, מונח בחותמו של כהן גדול'); try { X.sparks(PC.lishka.x, FL + 2, PC.lishka.z, 24); X.shot(LM.front.eye, LM.front.aim, 0.05); } catch (er) { /* */ } },   // (to the menorah: the camera follows the jug)
     dry(e, A) { A.pop(A.W / 2, 164, 'הפתילה יבשה: קודם שמן', '#FFE9C0'); },
     spill(e, A) { A.buzz(10); },
     lightOut(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'האור יוצא מן ההיכל ונופל על המזבח'); try { X.sparks(PC.menorah.x, S6.hfloor + 3, PC.menorah.z, 30); setTimeout(() => { try { X.shot(PC.cam.altar.eye, PC.cam.altar.aim, 1.6); } catch (er) { /* */ } }, 1200); } catch (er) { /* */ } },
@@ -333,7 +341,7 @@ export const PACH_ACT = stationAct({
     course(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, `נדבך ${e.n} של המזבח החדש`); try { X.sparks(PC.altar.x, FL + 4, PC.altar.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['found', 'lightOut'],
-  hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: גררו ממנו שמן לכל נר, והקישו להדליק' : 'גררו שמן מן הפך (בפינה) לכל אחד משבעת הנרות, והקישו להדליק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה למעלה, אל הנדבך' }[D.phase] || ''; },
+  hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: החזיקו אצבע על כל נר, השמן נמזג והנר נדלק' : 'החזיקו אצבע על כל אחד משבעת נרות המנורה: השמן נמזג, והנר נדלק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה למעלה, אל הנדבך' }[D.phase] || ''; },
   draw(A, D, S) {
     if (D.phase === 'search' && S.men9) {   /* ── bamai-3 ── (the shelf and the jars are real; under the lens, the wax of the one in his hand) */
       const j = S.sel != null ? D.jugs[S.sel] : null; if (j && j.lens) { const p = S.jp(S.sel), g = A.g, x = Math.min(A.W - 90, p.x + 120), y = Math.max(130, p.y - 50); g.save(); g.strokeStyle = 'rgba(255,230,170,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x + 6, p.y - 18); g.lineTo(x - 40, y + 14); g.stroke(); g.fillStyle = 'rgba(30,18,10,.92)'; g.beginPath(); g.arc(x, y, 48, 0, 7); g.fill(); g.strokeStyle = '#D9B24A'; g.lineWidth = 5; g.stroke(); g.restore(); waxPic(A.g, x, y, 36, j.wax === 'whole', j.seal === 'kg' ? 'kg' : j.seal === 'other' ? 'other' : null, S.sel + 2); }
@@ -352,15 +360,9 @@ if (j.dust === 'whole') { A.rr(p.x - 24, p.y - 32, 48, 34, 10, 'rgba(205,205,195
 else { A.rr(p.x - 24, p.y - 32, 48, 34, 10, 'rgba(205,205,195,.55)'); for (let d = 0; d < 3; d++) A.seg({ x: p.x - 12 + d * 9, y: p.y - 32 }, { x: p.x - 8 + d * 9, y: p.y }, 'rgba(120,80,40,.95)', 5); } if (j.up) A.disc(p.x, p.y - 34, 10, j.wax === 'whole' ? '#B02020' : 'rgba(176,32,32,.4)', j.wax === 'whole' ? '#FF8080' : null); if (j.lens) A.text(j.seal === 'kg' ? '👑' : j.seal === 'other' ? '✳' : '·', p.x, p.y + 6, { px: 20 }); });
       S.take = S.sel != null && D.jugs[S.sel].lens ? bigBtn(A, A.right().x, A.right().y, '🏺', 'זה הפך') : null; return;
     }
-    if (D.phase === 'menorah') {
-      A.rr(0, 0, A.W, A.H, 0, `rgba(10,8,5,${0.8 - 0.06 * D.lit.length})`);   /* the Heichal dark, the gold menorah gone (the Hasmoneans found none): the seven iron spits' light alone */
-      if (OR10 && A.g) {   // ── tzevet-10 ── (olam/tnu-pach.js)
-        const g = A.g, P = [0, 1, 2, 3, 4, 5, 6].map((i) => lampAt(A, i)), f = A.has('oil'), hx = A.W * 0.85, hy = A.H - 88; D.lit.forEach((i) => { const p = P[i], q = g.createRadialGradient(p.x, p.y - 14, 4, p.x, p.y - 14, 150); q.addColorStop(0, 'rgba(255,190,90,.34)'); q.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = q; g.fillRect(p.x - 150, p.y - 164, 300, 300); });
-        spits(g, P, A.H - 104, D.lamps); D.lit.forEach((i) => flame(A, P[i].x, P[i].y - 3, 0.5, { ph: i }));
-        if (!f) jugPic(g, hx, hy, 84, { seed: 3, open: 1 }); else { const over = P.find((p) => Math.abs(p.x - f.x) < 40 && Math.abs(p.y - f.y) < 60), x = over ? over.x + 34 : f.x, y = over ? over.y - 48 : f.y; jugPic(g, x, y, 74, { seed: 3, open: 1, tilt: over ? -1.75 : -0.35 }); if (over) { g.save(); g.strokeStyle = 'rgba(222,190,70,.95)'; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 33, y + 6); g.quadraticCurveTo(over.x - 3, y + 14, over.x - 2, over.y + 3); g.stroke(); g.restore(); } } return;
-      }
-      for (let i = 0; i < 7; i++) { const p = lampAt(A, i); A.seg({ x: p.x, y: p.y + 10 }, { x: p.x, y: A.H - 130 }, '#4A4A50', 6); A.seg({ x: p.x, y: p.y + 20 }, { x: p.x, y: A.H - 140 }, 'rgba(140,100,60,.6)', 3); A.disc(p.x, p.y + 6, 14, '#5A5A60', '#9A9AA0', 2); if (D.lamps[i] > 0) A.disc(p.x, p.y + 6, 10 * clamp(D.lamps[i], 0, 1), '#D9C060'); if (D.lit.includes(i)) flame(A, p.x, p.y, 0.5, { ph: i }); }
-      A.text('🏺', A.W * 0.85, A.H - 80, { px: 46 }); const f = A.has('oil'); if (f) { A.seg({ x: A.W * 0.85, y: A.H - 100 }, f, 'rgba(217,192,96,.8)', 4); A.text('🏺', f.x, f.y, { px: 30 }); } return;
+    if (D.phase === 'menorah') {   /* (the House's menorah itself; only the lamp under the finger is marked, and how full it is) */
+      for (let i = 0; i < 7; i++) { if (D.lit.includes(i)) continue; const p = lampAt(A, i), u = clamp(D.lamps[i], 0, 1), g = A.g; if (g) { g.save(); g.lineWidth = 4; g.strokeStyle = 'rgba(20,12,4,.45)'; g.beginPath(); g.arc(p.x, p.y, 17, 0, 7); g.stroke(); g.strokeStyle = '#FFE27A'; if (u > 0) { g.beginPath(); g.arc(p.x, p.y, 17, -Math.PI / 2, -Math.PI / 2 + 6.283 * u); g.stroke(); } g.restore(); } }
+      return;
     }
     // the altar: its courses (the new ones whole), the chamber's door on the left
     if (OR10 && A.g) {   // ── tzevet-10 ── (olam/tnu-pach.js)

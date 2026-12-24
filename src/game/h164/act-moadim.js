@@ -26,7 +26,7 @@ import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { desert, peakY, warm } from '../olam/tnu-midbar.js';
 import { basketBack, basketFront, rod, leaves, tongueDoor, street, planks } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
-import { bikurimMen, NACHCAM } from './yad164.js';   // ── bamai-3 ──
+import { bikurimMen, NACHCAM, SALCAM } from './yad164.js';   // ── bamai-3 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
@@ -239,17 +239,18 @@ export const BIKURIM_ACT = stationAct({
   stand: { x: BKR.gate.x + 4, z: BKR.gate.z + 3 }, quiet: false,
   model: (lv, n) => makeBikurim({ lv, n }),
   place: (D) => (D.phase === 'carry' ? { x: BKR.gate.x, y: FL + 2, z: BKR.gate.z } : { x: BKR.mizbe.x, y: FL + 2, z: BKR.mizbe.z }),
-  cam: (A, D) => (D.phase === 'carry' ? (GOVA1 ? { eye: [53.4, 11, 10.2], aim: [60.4, 8, 0] } : BKR.road) : GOVA1 && (D.phase === 'read' || D.phase === 'wave' || D.done) ? NACHCAM(BKR.mizbe) : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
+  cam: (A, D) => (D.phase === 'carry' ? (GOVA1 ? { eye: [53.4, 11, 10.2], aim: [60.4, 8, 0] } : BKR.road) : GOVA1 && (D.phase === 'read' || D.phase === 'wave' || D.done) ? NACHCAM(BKR.mizbe) : GOVA1 ? SALCAM(BKR.mizbe) : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
   build(A, D, S) { S.hand = 0; try { const k = kohenMesh(A); k.position.set(BKR.mizbe.x + 3, FL, BKR.mizbe.z + 2); S.k9 = k; if (GOVA1) S.men9 = bikurimMen(A, S, D, BKR.mizbe); } catch (e) { /* */ } },
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
-      if (Math.hypot(f.x - A.W * 0.3, f.y - BY(A)) < 90) { D.choose('nitzarim'); A.snd('wood'); return null; }
-      if (Math.hypot(f.x - A.W * 0.7, f.y - BY(A)) < 90) { D.choose('zahav'); A.snd('chime'); return null; }
+      if (S.sal) for (const b of ['nitzarim', 'zahav']) { const p = S.sal.basket(b); if (Math.hypot(f.x - p.x, f.y - p.y) < 85) { D.choose(b); A.snd(b === 'zahav' ? 'chime' : 'wood'); return null; } }
+      if (!S.sal && Math.hypot(f.x - A.W * 0.3, f.y - BY(A)) < 90) { D.choose('nitzarim'); A.snd('wood'); return null; }
+      if (!S.sal && Math.hypot(f.x - A.W * 0.7, f.y - BY(A)) < 90) { D.choose('zahav'); A.snd('chime'); return null; }
       for (let i = 0; i < DECOR.length; i++) if (Math.hypot(f.x - (A.W / 2 + (i - 1.5) * 80), f.y - (A.H - 80)) < 34) { D.decorate(DECOR[i]); A.snd('pop'); return null; }
       if (hitBtn(f, S.go)) { D.ready(); A.snd('fanfare'); }
       return null;
     }
-    if (D.phase === 'arrange') { const free = D.mat.filter((k) => !D.basketIn.includes(k)); for (let i = 0; i < free.length; i++) { const p = matAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) { const r = D.pick(free[i]); A.snd(r === 'ok' ? 'settle' : r === 'carry' || r === 'wave' ? 'fanfare' : 'thud'); return null; } } return null; }
+    if (D.phase === 'arrange') { const free = D.mat.filter((k) => !D.basketIn.includes(k)); for (let i = 0; i < free.length; i++) { const p = S.sal ? S.sal.at(free[i]) : matAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 44) { const r = D.pick(free[i]); A.snd(r === 'ok' ? 'settle' : r === 'carry' || r === 'wave' ? 'fanfare' : 'thud'); return null; } } return null; }
     if (D.phase === 'carry') return f.x < A.W / 2 ? 'walk' : 'bal';
     if (D.phase === 'read') { if (hitBtn(f, S.listen)) { const len = D.listen(); S.say = { t0: A.t, len, text: D.phrase() }; A.snd('ui'); return null; } if (f.x > A.W / 2) { f.data = { t0: A.t }; return 'say'; } return null; }
     if (D.phase === 'wave') return 'wave';
@@ -287,10 +288,12 @@ export const BIKURIM_ACT = stationAct({
   law: (D) => (D.phase === 'wave' ? 'ואוחזו בשפתותיו, וכהן מניח ידו תחתיו ומניפו (ביכורים ג, ו)' : D.phase === 'read' ? 'בראשונה כל מי שיודע לקרות קורא, ומי שאינו יודע מקרין אותו (ביכורים ג, ז)' : 'שעורים למטה... ותאנים למעלה מכולן, ואשכולות מבחוץ (רמב"ם ביכורים ג, ז)'),
   draw(A, D, S) {
     if (D.phase === 'choose') {
+      if (S.sal) { if (D.basket) { const p = S.sal.basket(D.basket); A.disc(p.x, p.y, 74, null, '#FFD24A', 4); } } else {
       if (OR) planks(A, BY(A) + 58);   // ── tzevet-10 ── (the baskets stand on a table: they hung before the men's faces)
       const b0 = { ...D, basket: 'nitzarim', basketIn: [], decor: null }, b1 = { ...D, basket: 'zahav', basketIn: [], decor: null };
       basketPic(A, b0, A.W * 0.3, BY(A), { list: [] }); basketPic(A, b1, A.W * 0.7, BY(A), { list: [] });
       if (D.basket) A.rr(A.W * (D.basket === 'zahav' ? 0.7 : 0.3) - 114, BY(A) - 89, 228, 178, 36, null, '#FFD24A', 4);
+      }
       DECOR.forEach((d, i) => { const x = A.W / 2 + (i - 1.5) * 80, y = A.H - 80; A.disc(x, y, 30, 'rgba(40,30,20,.6)', D.decor === d ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(DEC_IC[d], x, y, { px: 28, stroke: false }); });
       S.go = D.basket ? bigBtn(A, A.right().x, A.right().y - 60, '🧺', 'יוצאים') : null; return;
     }
@@ -301,6 +304,7 @@ export const BIKURIM_ACT = stationAct({
       if (D.har) A.text('👑🧺', A.W * 0.85, A.H / 2 - 40, { px: 34, stroke: false });
       return;
     }
+    if (S.sal && D.phase === 'arrange') { D.mat.filter((k) => !D.basketIn.includes(k)).forEach((k) => { const p = S.sal.label(k); A.text(MIN_HE[k], p.x, p.y + 10, { px: 15 }); }); return; }   // (the real fruit lies on the table)
     if (OR && D.phase === 'arrange') planks(A, BY(A) + 58);
     if (!S.men9 && D.events.some((e) => e.k === 'compare') && D.phase !== 'arrange') {   // as it left · as it arrived
       if (D.lv >= 2) { basketPic(A, D, A.W * 0.22, BY(A), { list: MINIM }); basketPic(A, D, A.W * 0.5, BY(A), { list: MINIM, shift: D.shifted }); }
@@ -470,8 +474,8 @@ function willowPic(A, x0, y0, ang, len, u, o = {}) {   // a long rod with a leaf
     const a = { x: x0, y: y0 }, m = { x: ex, y: ey }, h = { x: hx, y: hy }, w = Math.max(2.4, u * 0.2), at = (k) => ({ x: x0 + (ex - x0) * k, y: y0 + (ey - y0) * k });
     if (GOVA1) {   // ── bamai-2 ── (a willow's leaf is a narrow strip, many of them; the head hangs over: "their tops bent over the altar", Sukkah 4:5)
       const sn = Math.sin(ang), cs = Math.cos(ang), q = [{ x: hx - sn * u * 0.9 - u * 0.25, y: hy - cs * u * 0.55 }, { x: hx - sn * u * 1.3 - u * 1.1, y: hy - cs * u * 0.5 + u * 0.25 }, { x: hx - sn * u * 1.4 - u * 1.7, y: hy - cs * u * 0.2 + u * 1.1 }];
-      rod(A, a, m, w * 0.8, w * 0.5); if (o2 > 0) rod(A, m, h, w * 0.5, w * 0.3); rod(A, h, q[0], w * 0.3, w * 0.24); rod(A, q[0], q[1], w * 0.24, w * 0.18); rod(A, q[1], q[2], w * 0.18, w * 0.1);
-      leaves(A, at(0.4), m, 44, u * 0.8, 3); if (o2 > 0) leaves(A, m, h, 36, u * 0.85, 7); leaves(A, h, q[0], 14, u * 0.85, 5); leaves(A, q[0], q[1], 14, u * 0.8, 9); leaves(A, q[1], q[2], 14, u * 0.75, 11); return { hx, hy, ex, ey };
+      rod(A, a, m, w * 0.55, w * 0.4); if (o2 > 0) rod(A, m, h, w * 0.4, w * 0.3); rod(A, h, q[0], w * 0.3, w * 0.24); rod(A, q[0], q[1], w * 0.24, w * 0.18); rod(A, q[1], q[2], w * 0.18, w * 0.1);
+      const lf = u * 0.42; leaves(A, at(0.4), m, 90, lf, 3); if (o2 > 0) leaves(A, m, h, 70, lf, 7); leaves(A, h, q[0], 26, lf, 5); leaves(A, q[0], q[1], 26, lf, 9); leaves(A, q[1], q[2], 26, lf, 11); return { hx, hy, ex, ey };
     }
     rod(A, a, m, w, w * 0.62); if (o2 > 0) rod(A, m, h, w * 0.62, w * 0.3); leaves(A, at(0.45), m, 26, u * 1.25, 3); if (o2 > 0) leaves(A, m, h, 18, u * 1.35, 7); leaves(A, { x: hx, y: hy }, { x: hx - Math.sin(ang) * u * 0.8, y: hy - Math.cos(ang) * u * 0.8 + bend }, 9, u * 1.4, 5); return { hx, hy, ex, ey };
   }
@@ -516,6 +520,10 @@ export const ARAVOT_ACT = stationAct({
     if (f.role === 'beat') { if (dirOf(f) === 'down') { D.beatOne(); A.snd('strike'); } }
   },
   frame(dt, A, D, S) {
+    if (S.kh) {   // (the willow in his hands is a real one, eleven amot, the same that stays standing by the altar)
+      const on = D.phase === 'stand' || D.phase === 'settle'; if (on && S.wl !== D.L) { if (S.wil) A.G.remove(S.wil); S.wl = D.L; S.wil = new A.T.Group(); const w = willowBranch(A.T, D.L, 3 + (D.wi | 0)); w.rotation.y = Math.PI; S.wil.add(w); A.G.add(S.wil); }
+      if (S.wil) { S.wil.visible = on; S.wil.position.set(-23 + S.b, FL + 1, 14.4); S.wil.rotation.z = Math.atan2(S.b, AR.H) + (D.phase === 'settle' ? (D.sway - D.eq) * 0.08 : 0); }
+    }
     if (S.ring) { const on = D.phase === 'hakafa' || D.phase === 'chibut'; S.ring.forEach((k, i) => { k.visible = on; if (!on) return; const w = A.has('walk') && D.phase === 'hakafa', p = ringAt(i / S.ring.length + 0.008 * Math.sin(i * 5.3) + D.circ, i % 2 * 2.1); let y = FL; try { const g = A.ground(p.x, p.z); if (Number.isFinite(g) && Math.abs(g - FL) < 3) y = g; } catch (e) { /* */ } k.position.set(p.x, y, p.z); k.rotation.y = D.phase === 'chibut' ? p.yaw + Math.PI / 2 : p.yaw; k.userData.own7 = true; k.userData.dmutAct = w ? null : i % 3 === 0 ? 'bless' : i % 3 === 1 ? 'cheer' : 'greet'; }); }
     if (D.phase === 'gate') { const w = A.has('walk'), t = A.has('tilt'); D.carry(w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0, t ? clamp((t.y - t.y0) / 140, 0, 1) : 0, dt); }
     if (D.phase === 'settle') D.time(dt);
@@ -563,6 +571,7 @@ export const ARAVOT_ACT = stationAct({
       for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + D.circ * Math.PI * 2; A.text('🌿', wall - AR.H * u * 0.45 + Math.cos(a) * AR.H * u * 0.7, top + AR.H * u * 0.4 + Math.sin(a) * 40, { px: 24, stroke: false }); }
       if (D.phase === 'chibut') A.text('🌿', A.W * 0.75, A.H / 2 + 10 * Math.sin(A.t * 4), { px: 60, stroke: false }); return;
     }
+    if (S.kh) { if (D.phase !== 'stand') return; const g = Math.atan2(S.b, AR.H), r = S.g * D.L, p = A.scr(-23 + S.b - Math.sin(g) * r, FL + 1 + Math.cos(g) * r, 14.4); A.disc(p.x, p.y, 13 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.disc(wall, top, 5, '#FFF6E0'); return; }
     D.stood.forEach((r, i) => { const x = wall + 3 * u + i * 0.5 * u; willowPic(A, x, yes, Math.atan2(3, AR.H), 11, u, { s: Math.hypot(3, AR.H), bend: 0.6 }); });
     const x0 = wall + S.b * u, ang = Math.atan2(S.b, AR.H);
     if (D.phase === 'settle') { const w = D.last; willowPic(A, x0, yes, ang, D.L, u, { s: w.s, bend: 0.4 + (D.sway - D.eq) }); return; }

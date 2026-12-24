@@ -68,7 +68,7 @@ let FLN = 0;
 export function flameMesh(T, r = 0.24, h = 0.8) {
   if (!OR) return flameOld(T, r, h);
   const g = new T.Group(), n = FLN++, m = new T.SpriteMaterial({ map: flameTex(T)[n % 3], transparent: true, depthWrite: false, toneMapped: false }), o = new T.Sprite(m); o.center.set(0.5, 0.08); o.scale.set(r * 3.1, h * 1.22, 1); o.userData.or = false;
-  const p = n * 2.399; o.onBeforeRender = () => { const t = performance.now() / 1000 + p; m.rotation = 0.05 * Math.sin(t * 5.3) + 0.03 * Math.sin(t * 11.7 + 1); }; g.add(o); return g;
+  const p = n * 2.399; o.onBeforeRender = () => { const t = performance.now() / 1000 + p; m.rotation = (g.userData.lean || 0) + 0.05 * Math.sin(t * 5.3) + 0.03 * Math.sin(t * 11.7 + 1); }; g.add(o); return g;
 }
 function flameOld(T, r = 0.24, h = 0.8) { const g = new T.Group(), P = (a) => [[0, 0], [0.55, 0.06], [0.95, 0.22], [1, 0.36], [0.78, 0.56], [0.42, 0.78], [0.14, 0.93], [0, 1]].map(([x, y]) => new T.Vector2(x * r * a, y * h * a)), o = new T.Mesh(new T.LatheGeometry(P(1), 16), new T.MeshBasicMaterial({ color: '#FF8A2A', transparent: true, opacity: 0.72, depthWrite: false })), i = new T.Mesh(new T.LatheGeometry(P(0.62), 14), new T.MeshBasicMaterial({ color: '#FFF0A8' })); i.position.y = h * 0.04; g.add(i, o); return g; }
 /** a linen bundle tied at its head */
@@ -251,12 +251,15 @@ export function hangingCurtain(T, w, h) {
 /** ── bamai-2 ── a tall willow branch for the altar's side (Sukkah 4:5: eleven amot, its top bent one amah over the altar): its foot at y 0,
  *  it leans toward +x and bends at the top; the seed makes each one its own */
 export function willowBranch(T, h, seed = 0) {
-  const g = new T.Group(), R = (i) => { const v = Math.sin((i + seed * 17) * 91.7) * 43758.5; return v - Math.floor(v); }, S = (R(1) - 0.5) * 0.9;
-  const C = new T.CatmullRomCurve3([[0, 0, 0], [0.12 * h * 0.3, h * 0.35, S * 0.3], [0.05 * h, h * 0.7, S], [0.09 * h, h * 0.93, S * 0.8], [0.09 * h + 1, h * 0.98, S * 0.6]].map((p) => new T.Vector3(...p)));
-  const b = new T.Mesh(new T.TubeGeometry(C, 24, 0.07, 6), new T.MeshStandardMaterial({ color: '#7E4A32', roughness: 0.85 })); b.castShadow = true; g.add(b);
-  const lf = new T.PlaneGeometry(0.13, 0.95, 1, 3); lf.translate(0, -0.48, 0); { const P = lf.attributes.position; for (let i = 0; i < P.count; i++) { const v = -P.getY(i) / 0.95; P.setX(i, P.getX(i) * Math.sin(Math.PI * (0.12 + 0.86 * v)) * 1.2); P.setZ(i, 0.12 * v * v); } lf.computeVertexNormals(); }
-  const n = 150, L = new T.InstancedMesh(lf, new T.MeshStandardMaterial({ color: '#7FA24A', roughness: 0.75, side: T.DoubleSide }), n), o = new T.Object3D(), c = new T.Color();
-  for (let i = 0; i < n; i++) { const u = 0.22 + 0.78 * (i / n), p = C.getPoint(u); o.position.copy(p); o.rotation.set((R(i + 5) - 0.5) * 1.5, R(i + 60) * 6.283, (R(i + 9) - 0.5) * 1.5); o.scale.setScalar(0.75 + 0.6 * R(i + 33)); o.updateMatrix(); L.setMatrixAt(i, o.matrix); L.setColorAt(i, c.setHSL(0.22 + 0.05 * R(i + 71), 0.4 + 0.15 * R(i + 3), 0.55 + 0.35 * R(i + 13))); }
+  // (yaron 25.12.2026: "the willow is huge". Its height is the Mishnah's, eleven amot (Sukkah 4:5); its leaves were half an arm long. A willow's leaf is a finger's length: a third of an amah here, very many, on thin hanging shoots.)
+  const g = new T.Group(), R = (i) => { const v = Math.sin((i + seed * 17) * 91.7) * 43758.5; return v - Math.floor(v); }, S = (R(1) - 0.5) * 0.5, V = (...q) => new T.Vector3(...q);
+  const C = new T.CatmullRomCurve3([V(0, 0, 0), V(0.01 * h, h * 0.35, S * 0.3), V(0.02 * h, h * 0.7, S), V(0.05 * h, h * 0.93, S * 0.8), V(0.05 * h + 1, h * 0.98, S * 0.6), V(0.05 * h + 1.6, h * 0.91, S * 0.5)]);
+  const bark = new T.MeshStandardMaterial({ color: '#7E4A32', roughness: 0.85 }), shoot = new T.MeshStandardMaterial({ color: '#9A8A3E', roughness: 0.8 }), tube = (c, n, r, m) => { const b = new T.Mesh(new T.TubeGeometry(c, n, r, 6), m); b.castShadow = true; g.add(b); };
+  tube(C, 28, 0.055, bark); const runs = [[C, 0.5, 1, 150]];
+  for (let k = 0; k < 15; k++) { const u = 0.36 + 0.6 * (k / 15), p = C.getPoint(u), a = R(k + 200) * 6.283, l = 0.8 + 0.9 * R(k + 220), dx = Math.cos(a) * l * 0.5, dz = Math.sin(a) * l * 0.5, c = new T.CatmullRomCurve3([p, V(p.x + dx * 0.6, p.y + l * 0.42, p.z + dz * 0.6), V(p.x + dx, p.y + l * 0.5, p.z + dz), V(p.x + dx * 1.35, p.y + l * 0.12, p.z + dz * 1.35)]); tube(c, 9, 0.018, shoot); runs.push([c, 0.1, 1, 34]); }
+  const lf = new T.PlaneGeometry(0.075, 0.36, 2, 3); lf.translate(0, -0.18, 0); { const P = lf.attributes.position; for (let i = 0; i < P.count; i++) { const v = -P.getY(i) / 0.36; P.setX(i, P.getX(i) * Math.sin(Math.PI * (0.1 + 0.88 * v)) * 1.1); P.setZ(i, 0.05 * v * v); } lf.computeVertexNormals(); }
+  const n = runs.reduce((q, r) => q + r[3], 0), L = new T.InstancedMesh(lf, new T.MeshStandardMaterial({ color: '#7FA24A', roughness: 0.75, side: T.DoubleSide }), n), o = new T.Object3D(), c = new T.Color(); let i = 0;
+  for (const [cv, a, b, m] of runs) for (let q = 0; q < m; q++, i++) { o.position.copy(cv.getPoint(a + (b - a) * (q / m))); o.rotation.set((R(i + 5) - 0.5) * 1.6, R(i + 60) * 6.283, (R(i + 9) - 0.5) * 1.6); o.scale.setScalar(0.75 + 0.5 * R(i + 33)); o.updateMatrix(); L.setMatrixAt(i, o.matrix); L.setColorAt(i, c.setHSL(0.21 + 0.05 * R(i + 71), 0.34 + 0.14 * R(i + 3), 0.5 + 0.35 * R(i + 13))); }
   L.castShadow = true; g.add(L); return g;
 }
 

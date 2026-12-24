@@ -41,6 +41,13 @@ const WAY = {
 };
 void B9;
 
+/** ── tzevet-10 ── (object 101) a goose feather: a curved quill, its two vanes, a notch or two in their edge (a white slip of paper before) */
+function quillMesh(T) {
+  const g = new T.Group(), V = new T.Shape(); V.moveTo(0, -0.1); V.bezierCurveTo(-0.05, -0.05, -0.045, 0.1, 0.01, 0.2); V.bezierCurveTo(0.03, 0.12, 0.036, 0.08, 0.034, 0.05); V.lineTo(0.022, 0.035); V.lineTo(0.034, 0.018); V.bezierCurveTo(0.032, -0.03, 0.02, -0.08, 0, -0.1);
+  const vane = new T.Mesh(new T.ShapeGeometry(V, 8), new T.MeshStandardMaterial({ color: '#F6F1E4', roughness: 0.9, side: T.DoubleSide })); g.add(vane);
+  const C = new T.CatmullRomCurve3([new T.Vector3(0.004, -0.17, 0), new T.Vector3(-0.004, -0.05, 0.002), new T.Vector3(0, 0.08, 0.002), new T.Vector3(0.01, 0.19, 0)]);
+  g.add(new T.Mesh(new T.TubeGeometry(C, 12, 0.0045, 5), new T.MeshStandardMaterial({ color: '#CDB98C', roughness: 0.6 }))); return g;
+}
 export const NIMA_ACT = {
   icon: '🪶',
   title: 'מלא נימא',
@@ -68,7 +75,7 @@ export const NIMA_ACT = {
     const shadow = box(X, Mt.y10charcoal, -0.5, -0.5, -0.004, 0.5, 0.5, 0.004, root); shadow.visible = false;   // (the gap's thin shadow line, true size)
     // the gap itself, dark between the two faces (the shadow down in it): as wide as the gap, the close-up shows it large
     const slit = box(X, Mt.y10hole, -0.5, -0.6, -0.5, 0.5, 0, 0.5, root); slit.visible = false;
-    const feather = new T.Mesh(new T.PlaneGeometry(0.06, 0.32), Mt.y10salt); feather.visible = false; root.add(feather);
+    const feather = OR ? quillMesh(T) : new T.Mesh(new T.PlaneGeometry(0.06, 0.32), Mt.y10salt); feather.visible = false; root.add(feather);
     // ── the crew: the helper with the last roller, the kohen with the feather beside the stone
     const Bt = createBeat(X), gang = createGang(X), men = [];
     function castMen() {

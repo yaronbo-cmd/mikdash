@@ -7,6 +7,7 @@
 // Every piece is routed into one of the 15 build stages (B.stage(id)); see PROJECT.md §6.
 import { lampPillar, lampArm, lampBowl } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
+import { salt as salt10, hides as hides10, shofarot as shofarot10 } from './game/olam/tnu-lishkot.js';   // ── tzevet-10 ──
 import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
 import { rng } from './util.js';
@@ -554,6 +555,7 @@ function buildAltarService(B, box, S) {
   // the תפוח: the heap of ashes in the middle
   // ── light28 ── the owner's shot 4: a white featureless mound. Now a heaped cone of grey-brown ash (a lathe: steep flanks, a rounded crown, the
   // shovels' furrows down its sides), a darker rim where it meets the altar's top, and the ash's dust strewn about its foot
+  if (OR) { S('kodesh'); shofarot10(B, box, [...[32, 34.1, 36.2, 38.3, 40.4, 42.5].map((x) => [x, -26.5, -Math.PI / 2]), ...[104.4, 106.2, 108, 109.8, 111.6, 113.4, 115.2].map((x) => [x, -26.5, -Math.PI / 2])], 6); }
   if (BEIT) S('kodesh:tapuach');
   { const { x, z } = MA.tapuach;
     const prof = [[3.45, 0], [3.25, 0.18], [2.8, 0.55], [2.15, 1.05], [1.45, 1.55], [0.85, 1.92], [0.35, 2.12], [0, 2.18]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -613,10 +615,10 @@ function buildNorthChambers(B, box) {
     box('ash', a - 0.5, H, z0, b + 0.5, H + 0.7, z1 + 0.3, -999);
   }
   // salt: heaps and sacks
-  for (let k = 0; k < 3; k++) { const g = new THREE.ConeGeometry(1.2 + r() * 0.4, 1.3 + r() * 0.4, 14); g.translate(N.salt.x0 + 2 + k * 2.6, 16.7, z0 + 2.2 + (k % 2) * 1.2); B.geo('wmarble', g); }
+  if (OR) salt10(B, N.salt.x0, z0, 16); else for (let k = 0; k < 3; k++) { const g = new THREE.ConeGeometry(1.2 + r() * 0.4, 1.3 + r() * 0.4, 14); g.translate(N.salt.x0 + 2 + k * 2.6, 16.7, z0 + 2.2 + (k % 2) * 1.2); B.geo('wmarble', g); }
   for (let k = 0; k < 4; k++) B.geo('cedar', lathe([[0.45, 0], [0.55, 0.3], [0.5, 1.0], [0.3, 1.25], [0.12, 1.3]], 10).translate(N.salt.x0 + 1.5 + k * 1.3, 16, z1 - 3));
   // hides: salted on wooden racks
-  for (let k = 0; k < 3; k++) {
+  if (OR) hides10(B, box, N.parva.x0, z0, 16); else for (let k = 0; k < 3; k++) {
     const x = N.parva.x0 + 1.8 + k * 2.6;
     box('cedar', x - 0.08, 16, z0 + 1.5, x + 0.08, 19.4, z0 + 1.66); box('cedar', x - 0.08, 16, z0 + 5.5, x + 0.08, 19.4, z0 + 5.66); box('cedar', x - 0.1, 19.3, z0 + 1.4, x + 0.1, 19.5, z0 + 5.8, -999);
     const g = new THREE.BoxGeometry(3.8, 2.4, 0.06, 6, 1, 1); g.rotateY(Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + Math.sin(p.getZ(i) * 2) * 0.12);

@@ -135,6 +135,7 @@ function makeMats() {
     clay: { mat: std({ color: '#B8784C', roughness: 0.8 }), tile: 10 },
     ashpile: { mat: std({ color: '#B9B3AA', roughness: 1 }), tile: 10, cast: false },
     // ── light28 ── the תפוח: grey-brown ash, its darker rim, the dust at its foot (the owner's shot 4: a white blob) ── /light28 ──
+    salt10: { mat: std({ color: '#DAD8D2', roughness: 0.75 }), tile: 10, cast: true }, hide10: { mat: std({ color: '#B08A66', roughness: 0.95, side: THREE.DoubleSide }), tile: 10, cast: true }, hide10b: { mat: std({ color: '#8A5E40', roughness: 0.95, side: THREE.DoubleSide }), tile: 10, cast: true },   // ── tzevet-10 ── (olam/tnu-lishkot.js)
     tapuach28: { mat: std({ color: /[?&]or=0/.test(location.search) ? '#8C867E' : '#B4B0AA', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
   };
   return { mats, T };

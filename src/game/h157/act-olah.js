@@ -9,6 +9,7 @@
  *  5. SALTING on the kevesh: drag the thumb over the four linen-wrapped parts; white grains fall where it passes; a full one glints.
  *  6. ON THE PYRE: each part to where the child's own pyre burns strong (its flames tall where the air flowed); a choked pyre smokes.
  *  7. THE END: the owner bows and leaves happy. */
+import { mumPic } from '../olam/tnu-mum.js';   // ── tzevet-10 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-8 ──
 import { tableMesh } from '../olam/tnu-props.js';
@@ -111,7 +112,8 @@ export const OLAH_ACT = {
           if (tor) {
             const near = C.seen && magnifyNear(A);
             A.disc(tor.x, tor.y, 46, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3);
-            if (near) {
+            if (near && mumPic(A, tor.x, tor.y - 96, 60, lensIcon(), true)) { A.text(MUMIM[C.cur().mum].name, tor.x, tor.y - 168, { px: 14, c: '#FFE9A0' }); const sx = tor.x < A.W / 2 ? tor.x + 132 : tor.x - 132; mumPic(A, sx, tor.y - 96, 46, lensIcon(), false, '#9FD08A'); A.text('כך נראה שלם', sx, tor.y - 154, { px: 13, c: '#CFF0C0' }); }   // ── tzevet-10 ──
+            else if (near) {
               A.disc(tor.x, tor.y - 90, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(lensIcon(), tor.x, tor.y - 92, { px: 40, stroke: false }); A.text(MUMIM[C.cur().mum].name, tor.x, tor.y - 150, { px: 14, c: '#FFE9A0' });
               A.seg({ x: tor.x + 14, y: tor.y - 112 }, { x: tor.x + 30, y: tor.y - 96 }, '#E03A2A', 5);   // the flaw marked on the lens
               // rule 67 r1 (Gemini: Papers, Please): the whole one beside it, so the eye compares and does not guess

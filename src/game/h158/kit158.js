@@ -1,6 +1,7 @@
 /* ── build 158 ── h158/kit158.js — what wave 2's acts share, on top of wave 1's kit (h157/kit157.js, unchanged): the book's new places,
  * the visit number of any kind, a log mesh by its wood and thickness, a wrapped part, the lens with its "כך נראה שלם" twin, a drag
  * icon over the thumb, and a small world-anchored ring. No randomness. */
+import { mumPic } from '../olam/tnu-mum.js';   // ── tzevet-10 ──
 import { TNUOT as TN8 } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { bundleMesh } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
@@ -21,6 +22,7 @@ export function logMesh(A, w, thick = 2, len = 3.2, crack = false) {
 export function wrapMesh(A, w = 1, h = 0.5, d = 0.7, c = '#E8E0CC') { if (TN8) { const b = bundleMesh(A.T, w, h, d, c); A.G.add(b); return b; } const m = A.box(w, h, d, A.mat(c, { flatShading: true, emissive: '#FFFFFF', emissiveIntensity: 0 })); return m; }
 /** the lens: a round magnified detail, and beside it the same detail whole ("כך נראה שלם") */
 export function lens(A, x, y, icon, flaw, label, whole = true) {
+  if (mumPic(A, x, y - 96, 60, icon, flaw)) { if (flaw) A.text(label || '', x, y - 168, { px: 14, c: '#FFE9A0' }); if (whole) { const sx = x < A.W / 2 ? x + 132 : x - 132; mumPic(A, sx, y - 96, 46, icon, false, '#9FD08A'); A.text('כך נראה שלם', sx, y - 154, { px: 13, c: '#CFF0C0' }); } return; }   // ── tzevet-10 ──
   A.disc(x, y - 90, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(icon, x, y - 92, { px: 40, stroke: false });
   if (flaw) { A.seg({ x: x + 14, y: y - 112 }, { x: x + 30, y: y - 96 }, '#E03A2A', 5); A.text(label || '', x, y - 152, { px: 14, c: '#FFE9A0' }); }
   if (whole) { const sx = x < A.W / 2 ? x + 120 : x - 120; A.disc(sx, y - 90, 40, 'rgba(240,236,220,.9)', '#9FD08A', 3); A.text(icon, sx, y - 92, { px: 30, stroke: false }); A.text('כך נראה שלם', sx, y - 140, { px: 13, c: '#CFF0C0' }); }

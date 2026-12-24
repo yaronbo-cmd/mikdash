@@ -6,6 +6,7 @@
  *   W.plotY(n) · W.local(n) → { x0, z0, y } · W.drawBoard(key, board, origin) · W.ghost(...) · W.update(dt) …
  * ──────────────────────────────────────────────────────────────────────────── */
 import { MATS, ITEMS, DECOS } from './model.js';
+import { campItem } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 94)
 
 export function createCampWorld(o) {
   const T = o.THREE, scene = o.scene, C = o.camp, ground = o.ground;
@@ -188,6 +189,7 @@ export function createCampWorld(o) {
   function legs(g, w, d, h, m) { for (const [a, b] of [[-w / 2 + 0.06, -d / 2 + 0.06], [w / 2 - 0.06, -d / 2 + 0.06], [-w / 2 + 0.06, d / 2 - 0.06], [w / 2 - 0.06, d / 2 - 0.06]]) add(g, Bx(0.08, h, 0.08), m, a, h / 2, b); }
   function itemModel(t) {
     const g = new T.Group();
+    if (OR && campItem(T, g, t, IM)) { g.userData.item = t; return g; }
     switch (t) {
       case 'situt': legs(g, 0.9, 0.9, 0.5, IM.rough); add(g, Bx(0.95, 0.18, 0.95), IM.stone, 0, 0.59, 0); add(g, Bx(0.35, 0.25, 0.3), IM.stone, 0.1, 0.8, 0); break;
       case 'nagar': legs(g, 0.95, 0.7, 0.55, IM.dark); add(g, Bx(1, 0.1, 0.75), IM.wood, 0, 0.6, 0); add(g, Bx(0.5, 0.06, 0.2), IM.dark, -0.1, 0.68, 0.1); break;

@@ -5,6 +5,7 @@
  * real rope-walk (a turned wheel twisting the strands while the maker walks back) — the walk itself: המחשה.
  * Levels (0–2): L1 a wide band · L2 a narrower band · L3 the band drifts (the strands harden as the rope grows).
  * q = .7 time in the band + .2 no kinks + .1 par. The autopilot circles at the band's middle. */
+import { ropeYard, ropePost, twist, ropeWheel, ropeMan } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const FACT = { he: 'חבל נשזר משלושה גדילים, וכל גדיל מסובב לכיוון אחד והחבל כולו לכיוון השני, ולכן הוא לא נפרם: "וְהַחוּט הַמְשֻׁלָּשׁ לֹא בִמְהֵרָה יִנָּתֵק" (קהלת ד, יב).', src: 'קהלת ד, יב' };
 const CX = 0.8, CY = 0.55, CR = 0.16;   // the crank (in the box; y scaled by the frame's aspect in draw)
@@ -65,14 +66,16 @@ function model({ level = 0 } = {}) {
 }
 
 function draw(g, M, W, H) {
+  if (OR) ropeYard(g, W, H); else {
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#F3DFB0'); bg.addColorStop(1, '#D9BC82'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(120,80,40,.15)'; for (let x = 0; x < W; x += 60) g.fillRect(x, H * 0.82, 30, H * 0.18);   // the long walk's floor
+  g.fillStyle = 'rgba(120,80,40,.15)'; for (let x = 0; x < W; x += 60) g.fillRect(x, H * 0.82, 30, H * 0.18); }   // the long walk's floor
   const cx = CX * W, cy = CY * H, cr = CR * W * 0.62;
   const top = { x: W * (0.12 + 0.55 * (1 - M.len)) * 0 + W * 0.12, y: H * 0.55 };
   const endX = W * 0.12 + (cx - cr - W * 0.12) * (1 - M.len * 0) ; // the strands always run hook → top
   // the walker at the top (he walks backward as the rope grows)
   const wx = W * (0.62 - 0.5 * M.len), wy = H * 0.55;
-  g.fillStyle = '#6A4A2A'; g.fillRect(wx - 7, wy - 4, 14, 34); g.fillStyle = '#D9A77B'; g.beginPath(); g.arc(wx, wy - 12, 9, 0, 6.2832); g.fill();
+  const mh = H * 0.5, seen = OR && (ropePost(g, W * 0.1, H * 0.55 + 6, H * 0.8), ropeMan(g, M.t, wx - mh * 0.1, wy + mh * 0.52, mh));   // ── tzevet-10 ── (object 68)
+  if (!seen) { g.fillStyle = '#6A4A2A'; g.fillRect(wx - 7, wy - 4, 14, 34); g.fillStyle = '#D9A77B'; g.beginPath(); g.arc(wx, wy - 12, 9, 0, 6.2832); g.fill(); }
   g.fillStyle = '#8A6A3A'; g.beginPath(); g.moveTo(wx - 10, wy + 2); g.lineTo(wx + 12, wy - 6); g.lineTo(wx + 12, wy + 10); g.fill();   // the top (the cone)
   // the strands: three helices from the hooks to the walker's top
   const [lo, hi] = M.band(), ok = M.rate >= lo && M.rate <= hi, slack = M.rate < lo ? (lo - M.rate) * 60 : 0;
@@ -87,13 +90,15 @@ function draw(g, M, W, H) {
     g.stroke();
   }
   // the finished rope behind the walker
+  if (OR) twist(g, W * 0.1, H * 0.55 + 6, wx - 10, wy + 6, 6, Math.min(26, (wx - W * 0.1) * 0.05), M.twist * 0.4); else {
   g.strokeStyle = '#B48A4E'; g.lineWidth = 9; g.beginPath(); g.moveTo(W * 0.1, H * 0.55 + 6); g.lineTo(wx - 10, wy + 6); g.stroke();
-  g.strokeStyle = 'rgba(80,50,20,.5)'; g.lineWidth = 2; for (let x = W * 0.1; x < wx - 10; x += 8) { g.beginPath(); g.moveTo(x, H * 0.55 + 1); g.lineTo(x + 6, H * 0.55 + 11); g.stroke(); }
+  g.strokeStyle = 'rgba(80,50,20,.5)'; g.lineWidth = 2; for (let x = W * 0.1; x < wx - 10; x += 8) { g.beginPath(); g.moveTo(x, H * 0.55 + 1); g.lineTo(x + 6, H * 0.55 + 11); g.stroke(); } }
   // the crank wheel (it turns with my finger)
+  if (OR) ropeWheel(g, cx, cy, cr, M.crank || 0, Math.min(H * 0.87, cy + cr * 1.35)); else {
   g.fillStyle = '#7A5A33'; g.fillRect(cx - 8, cy, 16, H * 0.3); g.fillStyle = '#9C7A4A'; g.beginPath(); g.arc(cx, cy, cr, 0, 6.2832); g.fill();
   g.strokeStyle = '#5A3A1A'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, cr, 0, 6.2832); g.stroke();
   for (let k = 0; k < 6; k++) { const a = (M.crank || 0) + (k * Math.PI) / 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * cr, cy + Math.sin(a) * cr); g.stroke(); }
-  const ha = M.crank || 0; g.fillStyle = '#FFD66E'; g.beginPath(); g.arc(cx + Math.cos(ha) * cr, cy + Math.sin(ha) * cr, 11, 0, 6.2832); g.fill(); g.strokeStyle = '#1B1340'; g.lineWidth = 2; g.stroke();
+  const ha = M.crank || 0; g.fillStyle = '#FFD66E'; g.beginPath(); g.arc(cx + Math.cos(ha) * cr, cy + Math.sin(ha) * cr, 11, 0, 6.2832); g.fill(); g.strokeStyle = '#1B1340'; g.lineWidth = 2; g.stroke(); }
   // the twist gauge (gold band)
   const gx = W * 0.3, gy = H * 0.12, gw = W * 0.4, gh = H * 0.06;
   g.fillStyle = 'rgba(28,20,10,.65)'; g.fillRect(gx - 4, gy - 4, gw + 8, gh + 8);

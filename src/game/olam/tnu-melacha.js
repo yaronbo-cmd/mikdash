@@ -1,0 +1,112 @@
+/* ── tzevet-10 (24.12.2026) ── olam/tnu-melacha.js — the crafts' things, shaped as they are (objects 67, 68, 92, 94; they were tubes, boxes
+ * and discs): the camp's forge (hearth, anvil, bellows), its saw, sack, pail, oven and lamp; the rope walk with its spoked wheel, hooks and
+ * a walking man; the sling's stones; the carpenter's plane and its shavings. All of it replaces shapes at their very places: no touch moves.
+ *   campItem(T, g, kind, IM) → true when it built the kind · ropeWalk(g, W, H, M, o) · slingStone(g, col, r, long) · planeBody(T, L, wood, dark) */
+import { woodMat } from './tnu-props.js';
+import { man } from '../dmuyot/tmuna.js';
+
+const PI = Math.PI, rnd = (s) => { const v = Math.sin(s * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+/* ───────── the camp's things (one cell = 1) ───────── */
+export function campItem(T, g, kind, IM) {
+  const put = (geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const lathe = (P, m, x, y, z, n = 22) => put(new T.LatheGeometry(P.map(([r, h]) => new T.Vector2(r, h)), n), m, x, y, z);
+  const lump = (r, m, x, y, z, s = 1) => { const q = new T.IcosahedronGeometry(r, 1), P = q.attributes.position; for (let i = 0; i < P.count; i++) { const k = 0.86 + 0.24 * rnd(s * 7 + Math.round((P.getX(i) * 31 + P.getY(i) * 57 + P.getZ(i) * 83) * 40)); P.setXYZ(i, P.getX(i) * k, P.getY(i) * k * 0.8, P.getZ(i) * k); } q.computeVertexNormals(); return put(q, m, x, y, z); };
+  const bar = (pts, r, m) => put(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p))), 24, r, 8), m);
+  const wood = woodMat(T, 0), dark = woodMat(T, 1);
+  switch (kind) {
+    case 'kur': {   // a hearth of field stones, a bed of live coals, the smith's pot in it
+      for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) { const a = (i + row * 0.5) / 9 * PI * 2; if (row < 2 && Math.abs(Math.atan2(Math.sin(a - PI / 2), Math.cos(a - PI / 2))) < 0.3) continue; lump(0.135, IM.rough, Math.cos(a) * 0.36, 0.09 + row * 0.17, Math.sin(a) * 0.36, i + row * 9); }
+      const cm = new T.MeshStandardMaterial({ color: '#2A1712', emissive: '#FF5A14', emissiveIntensity: 0.9, roughness: 1 }), cd = new T.MeshStandardMaterial({ color: '#241C18', roughness: 1 });
+      for (let i = 0; i < 26; i++) { const a = rnd(i) * 6.28, r = 0.27 * Math.sqrt(rnd(i + 50)); lump(0.055, i % 3 ? cm : cd, Math.cos(a) * r, 0.44 + 0.05 * rnd(i + 9), Math.sin(a) * r, i); }
+      lathe([[0, 0], [0.08, 0], [0.12, 0.08], [0.115, 0.16], [0.13, 0.19], [0.112, 0.19], [0.095, 0.15], [0.1, 0.08], [0, 0.04]], IM.clay, 0.09, 0.46, 0); return true;
+    }
+    case 'sadan': {   // an oak stump bound with a hoop, the iron on it: a face, a waist, a horn
+      lathe([[0, 0], [0.25, 0], [0.235, 0.1], [0.22, 0.3], [0.225, 0.42], [0.2, 0.44], [0, 0.44]], dark, 0, 0, 0, 14); const hoop = put(new T.TorusGeometry(0.226, 0.016, 6, 28), IM.dark, 0, 0.36, 0); hoop.rotation.x = PI / 2;
+      const iron = new T.MeshStandardMaterial({ color: '#4C4A49', metalness: 0.65, roughness: 0.5 }), S = new T.Shape(); [[-0.2, 0], [-0.13, 0.05], [-0.09, 0.1], [-0.12, 0.14], [-0.24, 0.17], [-0.24, 0.25], [0.16, 0.25], [0.3, 0.232], [0.42, 0.205], [0.3, 0.17], [0.14, 0.14], [0.09, 0.1], [0.13, 0.05], [0.2, 0]].forEach(([x, y], i) => (i ? S.lineTo(x, y) : S.moveTo(x, y)));
+      const e = new T.ExtrudeGeometry(S, { depth: 0.13, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.014, bevelSegments: 2 }); e.translate(0, 0, -0.065); put(e, iron, 0, 0.45, 0); return true;
+    }
+    case 'mapuach': {   // two boards and the pleated skin between them, a clay nozzle, on two logs
+      const B = new T.Shape(); B.moveTo(0.26, 0.05); B.bezierCurveTo(0.12, 0.27, -0.24, 0.27, -0.3, 0.12); B.lineTo(-0.3, -0.12); B.bezierCurveTo(-0.24, -0.27, 0.12, -0.27, 0.26, -0.05); B.closePath();
+      const board = (y, tilt) => { const e = new T.ExtrudeGeometry(B, { depth: 0.03, bevelEnabled: false }); e.rotateX(-PI / 2); const o = put(e, wood, 0, y, 0); o.rotation.z = tilt; return o; };
+      board(0.12, 0); board(0.33, -0.2);
+      for (let k = 0; k < 4; k++) { const u = (k + 0.5) / 4, e = new T.ExtrudeGeometry(B, { depth: 0.028, bevelEnabled: true, bevelSize: k % 2 ? 0.004 : 0.03, bevelThickness: 0.012, bevelSegments: 2 }); e.rotateX(-PI / 2); const o = put(e, IM.clay, 0, 0.155 + u * 0.17, 0); o.rotation.z = -0.19 * u; o.scale.set(0.93, 1, 0.93); }
+      const n = lathe([[0.022, 0], [0.034, 0.14], [0.055, 0.26], [0.05, 0.27], [0.014, 0]], IM.dark, 0.48, 0.17, 0, 14); n.rotation.z = PI / 2;
+      for (const x of [-0.2, 0.12]) { const l = put(new T.CylinderGeometry(0.055, 0.06, 0.5, 12), dark, x, 0.06, 0); l.rotation.x = PI / 2; } bar([[-0.28, 0.42, 0], [-0.38, 0.45, 0], [-0.45, 0.44, 0]], 0.022, dark); return true;
+    }
+    case 'masor': {   // a frame saw leaning: blade with teeth, two cheeks, the twisted cord above
+      const S = new T.Shape(); S.moveTo(-0.38, 0.05); for (let i = 0; i <= 19; i++) { S.lineTo(-0.38 + i * 0.04, i % 2 ? 0.02 : -0.012); } S.lineTo(0.38, 0.06); S.closePath(); const bl = new T.ExtrudeGeometry(S, { depth: 0.008, bevelEnabled: false }); put(bl, IM.cu, 0, 0.2, 0);
+      for (const s of [-1, 1]) bar([[s * 0.4, 0.1, 0], [s * 0.385, 0.38, 0], [s * 0.42, 0.68, 0]], 0.026, dark); bar([[-0.385, 0.42, 0], [0, 0.4, 0], [0.385, 0.42, 0]], 0.02, wood); bar([[-0.41, 0.64, 0], [0, 0.62, 0.01], [0.41, 0.64, 0]], 0.014, IM.cloth); return true;
+    }
+    case 'chavit': {   // staves with a belly, two withy hoops, water a hand under the rim
+      lathe([[0, 0], [0.27, 0], [0.31, 0.16], [0.335, 0.36], [0.315, 0.58], [0.28, 0.74], [0.25, 0.74], [0.285, 0.58], [0.3, 0.5]], wood, 0, 0, 0, 20); for (const [y, r] of [[0.14, 0.315], [0.6, 0.318]]) { const h = put(new T.TorusGeometry(r, 0.018, 6, 30), IM.dark, 0, y, 0); h.rotation.x = PI / 2; }
+      const w = put(new T.CircleGeometry(0.272, 24), IM.water, 0, 0.66, 0); w.rotation.x = -PI / 2; return true;
+    }
+    case 'menora': {   // a stand of three legs, a clay lamp with its lip, a little flame
+      for (let i = 0; i < 3; i++) { const a = i * 2.094; bar([[Math.cos(a) * 0.19, 0, Math.sin(a) * 0.19], [Math.cos(a) * 0.07, 0.14, Math.sin(a) * 0.07], [0, 0.28, 0]], 0.02, dark); } put(new T.CylinderGeometry(0.022, 0.026, 0.3, 10), dark, 0, 0.4, 0); lathe([[0, 0], [0.12, 0], [0.14, 0.02], [0.02, 0.02]], dark, 0, 0.53, 0);
+      const l = lathe([[0, 0], [0.06, 0], [0.09, 0.03], [0.075, 0.055], [0.03, 0.062], [0.026, 0.05], [0, 0.05]], IM.clay, 0, 0.55, 0); l.scale.set(1.25, 1, 1); const s = lump(0.026, IM.clay, 0.12, 0.588, 0); s.scale.set(1.5, 0.8, 0.9); lathe([[0, 0], [0.013, 0.014], [0.016, 0.03], [0.007, 0.065], [0, 0.085]], IM.fire, 0.14, 0.595, 0, 12); return true;
+    }
+    case 'tanur': {   // a clay oven, narrowing up, its mouth open above, the fire in its eye below
+      lathe([[0.45, 0], [0.46, 0.12], [0.42, 0.4], [0.33, 0.66], [0.25, 0.8], [0.2, 0.8], [0.27, 0.66], [0.34, 0.4], [0.35, 0.1]], IM.clay, 0, 0, 0, 26); const eye = put(new T.CircleGeometry(0.12, 20), IM.dark, 0, 0.17, 0.452); eye.rotation.x = -0.06; const f = lathe([[0, 0], [0.05, 0.03], [0.055, 0.07], [0.02, 0.15], [0, 0.18]], IM.fire, 0, 0.08, 0.44, 12); f.scale.z = 0.3;
+      const rim = put(new T.TorusGeometry(0.13, 0.022, 8, 24), IM.clay, 0, 0.17, 0.45); rim.rotation.x = -0.06; return true;
+    }
+    case 'dli': { lathe([[0, 0], [0.13, 0], [0.155, 0.15], [0.18, 0.31], [0.162, 0.31], [0.14, 0.15], [0, 0.03]], wood, 0, 0, 0, 16); for (const y of [0.07, 0.25]) { const h = put(new T.TorusGeometry(0.142 + y * 0.13, 0.009, 6, 24), IM.dark, 0, y, 0); h.rotation.x = PI / 2; } bar([[-0.172, 0.28, 0], [-0.15, 0.44, 0.02], [0, 0.52, 0.03], [0.15, 0.44, 0.02], [0.172, 0.28, 0]], 0.012, IM.cloth); return true; }
+    case 'kad': { lathe([[0, 0], [0.09, 0], [0.17, 0.12], [0.225, 0.3], [0.2, 0.46], [0.1, 0.57], [0.075, 0.66], [0.11, 0.71], [0.09, 0.71], [0.06, 0.66], [0.07, 0.56]], IM.sid, 0, 0, 0, 26); for (const s of [-1, 1]) bar([[s * 0.085, 0.64, 0], [s * 0.19, 0.64, 0], [s * 0.22, 0.52, 0], [s * 0.19, 0.43, 0]], 0.02, IM.sid); return true; }
+    case 'sak': { const q = new T.SphereGeometry(0.3, 26, 18), P = q.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i) / 0.3, a = Math.atan2(P.getZ(i), P.getX(i)), k = 1 + 0.05 * Math.sin(a * 5 + y * 3) + (y > 0.6 ? -0.45 * (y - 0.6) : 0); P.setXYZ(i, P.getX(i) * k, Math.max(0, 0.29 + P.getY(i) * 1.02 + (y > 0.75 ? 0.05 : 0)), P.getZ(i) * k); } q.computeVertexNormals(); put(q, IM.cloth, 0, 0, 0); lathe([[0.075, 0], [0.05, 0.04], [0.09, 0.12], [0.07, 0.13], [0.03, 0.05]], IM.cloth, 0, 0.56, 0, 14); const t = put(new T.TorusGeometry(0.056, 0.013, 6, 18), IM.dark, 0, 0.6, 0); t.rotation.x = PI / 2; return true; }
+    default: return false;
+  }
+}
+
+/* ───────── the rope walk ───────── */
+/** the yard behind (a wall with vines, trodden ground, posts with pegs that carry the finished rope) */
+export function ropeYard(g, W, H) {
+  const s = g.createLinearGradient(0, 0, 0, H * 0.42); s.addColorStop(0, '#9CC4DC'); s.addColorStop(1, '#F2E3C0'); g.fillStyle = s; g.fillRect(0, 0, W, H * 0.42);
+  const y0 = H * 0.27, y1 = H * 0.6, rows = 7, h = (y1 - y0) / rows; for (let r = 0; r < rows; r++) for (let i = -1; i < 15; i++) { const w = W / 13, x = (i + (r % 2) * 0.5) * w, k = rnd(r * 17 + i * 5); g.fillStyle = `hsl(${38 + k * 5},${26 + k * 8}%,${66 + k * 9 - r}%)`; g.fillRect(x, y0 + r * h, w - 1.5, h - 1.5); g.fillStyle = 'rgba(255,250,235,.35)'; g.fillRect(x, y0 + r * h, w - 1.5, 1.4); }
+  g.fillStyle = '#E8DCBE'; g.fillRect(0, y0 - H * 0.018, W, H * 0.022); g.fillStyle = 'rgba(60,44,20,.25)'; g.fillRect(0, y0 + H * 0.004, W, H * 0.01);
+  for (let i = 0; i < 80; i++) { const x = W * (0.02 + 0.3 * rnd(i)), y = y0 + H * 0.12 * rnd(i + 90) * (1 - rnd(i)); g.fillStyle = ['#5E7F3A', '#6E9244', '#4A6A30'][i % 3]; g.beginPath(); g.ellipse(x, y, W * 0.009, W * 0.006, rnd(i + 7) * 3, 0, 7); g.fill(); }
+  const f = g.createLinearGradient(0, y1, 0, H); f.addColorStop(0, '#CDB283'); f.addColorStop(1, '#A98A58'); g.fillStyle = f; g.fillRect(0, y1, W, H - y1); const sh = g.createLinearGradient(0, y1, 0, y1 + H * 0.07); sh.addColorStop(0, 'rgba(60,40,16,.35)'); sh.addColorStop(1, 'rgba(60,40,16,0)'); g.fillStyle = sh; g.fillRect(0, y1, W, H * 0.07);
+  for (let i = 0; i < 60; i++) { const y = y1 + (H - y1) * rnd(i + 3), k = (y - y1) / (H - y1); g.fillStyle = i % 2 ? 'rgba(255,240,205,.35)' : 'rgba(80,56,24,.25)'; g.beginPath(); g.ellipse(W * rnd(i + 40), y, 2 + 5 * k, 1 + 2 * k, 0, 0, 7); g.fill(); }
+}
+/** a post in the ground with its peg, the rope lies on it at y */
+export function ropePost(g, x, y, y1, w = 9) { g.fillStyle = 'rgba(40,26,8,.25)'; g.beginPath(); g.ellipse(x + 8, y1, w * 1.8, w * 0.5, 0, 0, 7); g.fill(); const l = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); l.addColorStop(0, '#9A6E3E'); l.addColorStop(1, '#5C3C1C'); g.fillStyle = l; g.fillRect(x - w / 2, y - w * 2, w, y1 - y + w * 2); g.fillStyle = '#7A5228'; g.fillRect(x - w * 1.3, y + 4, w * 2.6, w * 0.6); }
+/** a twisted rope from (x0,y0) to (x1,y1), r thick: its strands seen as slanting shades */
+export function twist(g, x0, y0, x1, y1, r, sag = 0, ph = 0, cols = ['#D8B678', '#9A7440']) {
+  const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / (r * 0.95))), at = (u) => [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + sag * Math.sin(u * PI)];
+  g.lineCap = 'round'; g.strokeStyle = '#6E4F28'; g.lineWidth = r * 2; g.beginPath(); for (let i = 0; i <= 24; i++) { const [x, y] = at(i / 24); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke();
+  for (let i = 0; i < n; i++) { const u = ((i + (ph % 1)) / n) % 1, [x, y] = at(u), a = Math.atan2(y1 - y0, x1 - x0) + 0.75; g.strokeStyle = cols[0]; g.lineWidth = r * 0.72; g.beginPath(); g.moveTo(x - Math.cos(a) * r * 0.72, y - Math.sin(a) * r * 0.72); g.lineTo(x + Math.cos(a) * r * 0.72, y + Math.sin(a) * r * 0.72); g.stroke(); }
+}
+/** the wheel on its two posts: rim of felloes, six turned spokes, a hub, the crank's grip where the finger goes */
+export function ropeWheel(g, cx, cy, cr, ang, floor) {
+  g.fillStyle = 'rgba(40,26,8,.28)'; g.beginPath(); g.ellipse(cx + 10, floor, cr * 1.1, cr * 0.16, 0, 0, 7); g.fill();
+  for (const s of [-1, 1]) { const x = cx + s * cr * 0.5; g.strokeStyle = '#5C3C1C'; g.lineWidth = cr * 0.15; g.lineCap = 'butt'; g.beginPath(); g.moveTo(cx + s * cr * 0.08, cy); g.lineTo(x, floor); g.stroke(); g.strokeStyle = 'rgba(255,214,150,.25)'; g.lineWidth = cr * 0.03; g.beginPath(); g.moveTo(cx + s * cr * 0.03, cy); g.lineTo(x - cr * 0.05, floor); g.stroke(); }
+  g.fillStyle = '#6E4A26'; g.fillRect(cx - cr * 0.75, floor - cr * 0.1, cr * 1.5, cr * 0.13);
+  g.save(); g.translate(cx, cy); g.rotate(ang);
+  for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * PI / 3); const l = g.createLinearGradient(0, -cr * 0.06, 0, cr * 0.06); l.addColorStop(0, '#C08C50'); l.addColorStop(1, '#6E4822'); g.fillStyle = l; g.beginPath(); g.moveTo(0, -cr * 0.05); g.quadraticCurveTo(cr * 0.45, -cr * 0.085, cr * 0.9, -cr * 0.04); g.lineTo(cr * 0.9, cr * 0.04); g.quadraticCurveTo(cr * 0.45, cr * 0.085, 0, cr * 0.05); g.fill(); g.restore(); }
+  g.strokeStyle = '#7A5228'; g.lineWidth = cr * 0.17; g.beginPath(); g.arc(0, 0, cr * 0.93, 0, 7); g.stroke(); g.strokeStyle = '#B58248'; g.lineWidth = cr * 0.09; g.beginPath(); g.arc(0, 0, cr * 0.945, 0, 7); g.stroke();
+  g.strokeStyle = 'rgba(50,28,8,.7)'; g.lineWidth = 1.6; for (let k = 0; k < 6; k++) { const a = k * PI / 3 + PI / 6; g.beginPath(); g.moveTo(Math.cos(a) * cr * 0.85, Math.sin(a) * cr * 0.85); g.lineTo(Math.cos(a) * cr * 1.01, Math.sin(a) * cr * 1.01); g.stroke(); }
+  g.fillStyle = '#8A5E30'; g.beginPath(); g.arc(0, 0, cr * 0.17, 0, 7); g.fill(); g.fillStyle = '#4A3018'; g.beginPath(); g.arc(0, 0, cr * 0.07, 0, 7); g.fill(); g.restore();
+  const hx = cx + Math.cos(ang) * cr, hy = cy + Math.sin(ang) * cr, q = g.createRadialGradient(hx - 4, hy - 5, 1, hx, hy, 14); q.addColorStop(0, '#FFF0B8'); q.addColorStop(0.5, '#EDBE5A'); q.addColorStop(1, '#96641E'); g.fillStyle = q; g.beginPath(); g.arc(hx, hy, 13, 0, 7); g.fill(); g.strokeStyle = 'rgba(60,34,8,.7)'; g.lineWidth = 1.5; g.stroke();
+}
+/** the man who walks backward with the grooved top in his hands; false while his picture is not there yet */
+export function ropeMan(g, t, x, foot, h) { return man({ g, t, W: 0, H: 0 }, 'uman-bniya', 'carry', x, foot, h, { yaw: 0.9 }); }
+
+/* ───────── the sling's stone: a river pebble, not a ball of steel ───────── */
+export function pebble(g, r, long, s = 1) { g.beginPath(); for (let i = 0; i <= 18; i++) { const a = i / 18 * PI * 2, k = 1 + 0.07 * Math.sin(a * 2 + s) + 0.05 * Math.sin(a * 3 + s * 2.3), x = Math.cos(a) * r * k * (long ? 1.35 : 1.08), y = Math.sin(a) * r * k * (long ? 0.8 : 0.9); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); }
+export function grit(g, r, s = 1) { for (let i = 0; i < 9; i++) { const a = rnd(i + s) * 6.28, d = r * 0.75 * Math.sqrt(rnd(i + s + 30)); g.fillStyle = i % 2 ? 'rgba(40,32,22,.28)' : 'rgba(255,250,235,.3)'; g.beginPath(); g.ellipse(Math.cos(a) * d, Math.sin(a) * d * 0.8, r * 0.09, r * 0.05, a, 0, 7); g.fill(); } }
+
+/* ───────── the plane ───────── */
+/** its block L long: a rounded nose, a worn back, the throat with its iron and wedge (0 = the sole's middle) */
+export function planeBody(T, L, wood, dark) {
+  const g = new T.Group(), S = new T.Shape(), h = L / 2; S.moveTo(-h, 0); S.lineTo(h, 0); S.lineTo(h, 0.12); S.quadraticCurveTo(h - 0.02, 0.2, h - 0.12, 0.21); S.lineTo(0.12, 0.225); S.lineTo(0.02, 0.1); S.lineTo(-0.05, 0.225); S.lineTo(-h + 0.12, 0.2); S.quadraticCurveTo(-h, 0.19, -h, 0.1); S.closePath();
+  const e = new T.ExtrudeGeometry(S, { depth: 0.24, bevelEnabled: true, bevelSize: 0.014, bevelThickness: 0.018, bevelSegments: 3 }); e.translate(0, 0, -0.12); const b = new T.Mesh(e, dark); b.castShadow = true; g.add(b);
+  const iron = new T.Mesh(new T.BoxGeometry(0.016, 0.34, 0.17), new T.MeshStandardMaterial({ color: '#8C8F94', metalness: 0.8, roughness: 0.35 })); iron.position.set(-0.015, 0.2, 0); iron.rotation.z = 0.62; g.add(iron);
+  const wd = new T.Mesh(new T.BoxGeometry(0.035, 0.24, 0.13), wood); wd.position.set(0.015, 0.22, 0); wd.rotation.z = 0.56; g.add(wd);
+  return g;
+}
+/** a handle grown like a horn, from the block up, leaning to s (−1 back, 1 front); its top at y */
+export function planeHorn(T, x, s, y, wood) { const c = new T.CatmullRomCurve3([new T.Vector3(x - s * 0.03, 0.17, 0), new T.Vector3(x + s * 0.0, 0.3, 0), new T.Vector3(x + s * 0.02, y - 0.05, 0), new T.Vector3(x, y, 0)]); const m = new T.Mesh(new T.TubeGeometry(c, 16, 0.055, 12), wood); m.castShadow = true; return m; }
+/** n curls of shaving lying in a heap r wide */
+export function shavings(T, n, r, mat) {
+  const g = new T.Group(); for (let i = 0; i < n; i++) { const k = 2 + rnd(i) * 2.2, P = [], w = 0.05 + 0.03 * rnd(i + 5), q = new T.BufferGeometry(), I = [], N = 26; for (let j = 0; j <= N; j++) { const a = j / N * k * PI * 2, R = 0.05 + 0.05 * j / N; for (const s of [-1, 1]) P.push(Math.cos(a) * R, Math.sin(a) * R, s * w + j / N * 0.12); if (j < N) I.push(j * 2, j * 2 + 1, j * 2 + 2, j * 2 + 1, j * 2 + 3, j * 2 + 2); }
+    q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals(); const m = new T.Mesh(q, mat), a = rnd(i + 11) * 6.28, d = r * Math.sqrt(rnd(i + 21)); m.position.set(Math.cos(a) * d, 0.07 + 0.28 * (1 - d / r) * rnd(i + 31), Math.sin(a) * d); m.rotation.set(rnd(i + 41) * 3, rnd(i + 51) * 6, rnd(i + 61) * 3); g.add(m); } return g;
+}

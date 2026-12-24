@@ -11,6 +11,7 @@
  * The camera never moves while a finger is down. Juice: the curled chip (one long chip when clean), the creak turning to a hiss, the
  * charcoal fading cell by cell, the clean tone and the wood's sheen when the board is flat; the board rises to the House. */
 import { BOOK } from '../world/grid.js';
+import { planeBody, planeHorn } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 67)
 import * as K from './hakzaa-model.js';
 import { WORDS } from './model.js';
 import { mats14, box } from './look.js';
@@ -92,11 +93,13 @@ function make(m, X) {
   box(X, Mt.y14wood, -PL / 2 + 0.05, 0.2, -0.11, PL / 2 - 0.05, 0.26, 0.11, plane);
   const hA = box(X, Mt.y14wood, -PL / 2 + 0.02, 0.2, -0.07, -PL / 2 + 0.2, 0.46, 0.07, plane);   // (the handle at the −x end)
   const hB = box(X, Mt.y14wood, PL / 2 - 0.2, 0.2, -0.07, PL / 2 - 0.02, 0.46, 0.07, plane);     // (the handle at the +x end)
+  if (OR) { for (const c of [...plane.children]) c.visible = false; plane.add(planeBody(T, PL, Mt.y14wood, Mt.y14woodD), planeHorn(T, -PL / 2 + 0.11, -1, 0.46, Mt.y14wood), planeHorn(T, PL / 2 - 0.11, 1, 0.46, Mt.y14wood)); }
   const post = box(X, Mt.y14woodD, -0.03, 0.235, -0.21, 0.03, 1.275, -0.15, plane); post.rotation.x = -Math.atan2(WH[2] * -1, WH[1] - 0.26);   // (leaning back: the wheel ≥ 20 dp clear of both handles' targets on the screen)
   const wheel = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.06, 18), Mt.y14woodL); wheel.rotation.x = Math.PI / 2; wheel.position.set(0, WH[1], WH[2]); plane.add(wheel);
   const notch = box(X, Mt.y14dark, -0.02, 0, -0.035, 0.02, 0.2, 0.035, wheel); notch.position.set(0, 0.04, 0); notch.rotation.set(Math.PI / 2, 0, 0);
-  const capA = box(X, Mt.y14handR, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capA.position.x = -PL / 2 + 0.11;
-  const capB = box(X, Mt.y14handL, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capB.position.x = PL / 2 - 0.11;
+  const capOf = (m) => { const c = new T.Mesh(new T.SphereGeometry(0.075, 14, 10), m); c.position.y = 0.48; plane.add(c); return c; };
+  const capA = OR ? capOf(Mt.y14handR) : box(X, Mt.y14handR, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capA.position.x = -PL / 2 + 0.11;
+  const capB = OR ? capOf(Mt.y14handL) : box(X, Mt.y14handL, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capB.position.x = PL / 2 - 0.11;
   void post;
   const rings = { work: ring(HANDS.R), helper: ring(HANDS.L) };
   // the depth's word under the wheel (three names, no millimetres), and level 3's gauge

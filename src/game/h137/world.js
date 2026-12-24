@@ -15,6 +15,7 @@
  * An act holds what it shows itself: SH14.own (wing: work 1's section; yard: work 2's bench; gold:<wall>: work 3's wall).
  *   SH14 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt14 · wallsTarget
  */
+import { shavings } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';
 import { BEIT } from '../olam/tnu-beit.js';
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
@@ -102,7 +103,7 @@ function yard(X, Mt, D, M) {
   for (const s of [-1, 1]) box(X, Mt.y14woodD, B.x + s * 1.1 - 0.2, FY, B.z - 0.6, B.x + s * 1.1 + 0.2, top, B.z + 0.6, D);
   const n = Math.min(12, Math.max(3, (M.st.planks || []).length));
   for (let i = 0; i < n; i++) { const m = box(X, Mt.y14plank, YD.pile[0] - 1.5, FY + 0.1 + i * 0.1, YD.pile[1] - 0.45, YD.pile[0] + 1.5, FY + 0.18 + i * 0.1, YD.pile[1] + 0.45, D); m.rotation.y = Math.PI / 2 + (i % 2 ? 0.04 : -0.03); }
-  const T = X.THREE, heap = new T.Mesh(new T.SphereGeometry(0.9, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2), Mt.y14chip); heap.scale.set(1.3, 0.45, 1); heap.position.set(YD.chips[0], FY, YD.chips[1]); heap.name = 'h137-chips'; D.add(heap);
+  const T = X.THREE, heap = new T.Mesh(new T.SphereGeometry(0.9, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2), Mt.y14chip); heap.scale.set(1.3, 0.45, 1); heap.position.set(YD.chips[0], FY, YD.chips[1]); heap.name = 'h137-chips'; D.add(heap); if (OR) { heap.scale.set(1.1, 0.3, 0.85); const c = shavings(T, 46, 1.05, Mt.y14chip); c.position.set(YD.chips[0], FY, YD.chips[1]); D.add(c); }   // ── tzevet-10 ── (curls of cedar)
 }
 function champion(X, Mt, D, on) {
   if (!on) return; const T = X.THREE, [x, z] = S14.champion;

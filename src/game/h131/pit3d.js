@@ -8,7 +8,7 @@
  *   PD · pmats(X) · W3(lx, y, lz) · L2(x, z) · stoneMesh · stonePose · moundsOf · leverMesh · cradleMesh · ringMesh · showFilm · filmStop
  * Units: amot on the pit's sheet (lx east, lz south of the pit's middle; y over the valley's floor). (המחשה: all of it.)
  */
-import { BOOK } from '../world/grid.js';
+import { BOOK } from '../world/grid.js'; import { lump } from '../olam/tnu-even.js';
 import { SH8, mats, pitXYZ } from './world.js';
 import { halfOf, sideDir, SIDES } from './pit-model.js';
 import { createGang, createBeat } from '../h109/kit.js';
@@ -113,7 +113,7 @@ export function lipW(s, side, rise = 0) { const [hx, hz] = halfOf(s), d = sideDi
 export function leverMesh(X, parent) {
   const T = X.THREE, PM = pmats(X), g = new T.Group();
   const bar = new T.Mesh(new T.CylinderGeometry(PD.LEVER_R, PD.LEVER_R * 1.15, 1, 7), PM.y8pLever); bar.castShadow = true; g.add(bar);
-  const ful = new T.Mesh(new T.DodecahedronGeometry(0.32, 0), PM.y8pFulcrum); ful.scale.set(1.1, 0.75, 0.9); ful.castShadow = true; ful.visible = false; g.add(ful);
+  const ful = new T.Mesh(lump(0.32, 2, 1.5, 6), PM.y8pFulcrum); ful.scale.set(1.1, 0.75, 0.9); ful.castShadow = true; ful.visible = false; g.add(ful);
   (parent || X.props.root).add(g); g.userData = { bar, ful };
   return g;
 }

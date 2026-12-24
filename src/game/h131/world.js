@@ -19,7 +19,7 @@
  *   initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X) · goPit(X) · backFromPit(X) · pitFloor(lx, lz)
  */
 import { BOOK, pitWorld } from '../world/grid.js';
-import { makeNoise } from '../../util.js';
+import { makeNoise } from '../../util.js'; import { lump } from '../olam/tnu-even.js';
 import { OR } from '../olam/tnu-or.js'; import { pitWall, earthMat, mound } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 import { PIT3D } from './pit3d.js';
 import { FRAME3D } from './frame3d.js';
@@ -99,7 +99,7 @@ function pitBuild(X) {
   const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); gg.setAttribute('color', new T.Float32BufferAttribute(col, 3)); gg.setIndex(idx); gg.computeVertexNormals();
   if (OR) {   // ── tzevet-10 ── (the valley's floor was a smear of colour: soil under it, tufts and field stones on it)
     const uv = new Float32Array(pos.length / 3 * 2); for (let i = 0; i < uv.length / 2; i++) { uv[i * 2] = pos[i * 3] / 7; uv[i * 2 + 1] = pos[i * 3 + 2] / 7; } gg.setAttribute('uv', new T.BufferAttribute(uv, 2));
-    const R8 = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5453; return v - Math.floor(v); }, o8 = new T.Object3D(), k8 = new T.Color(), st = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1, flatShading: true }), 240), bl = new T.InstancedMesh(new T.ConeGeometry(0.02, 0.42, 3), new T.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1 }), 2600);
+    const R8 = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5453; return v - Math.floor(v); }, o8 = new T.Object3D(), k8 = new T.Color(), st = new T.InstancedMesh(lump(1, 2, 1.7, 5), new T.MeshStandardMaterial({ color: "#FFFFFF", roughness: 1 }), 240), bl = new T.InstancedMesh(new T.ConeGeometry(0.02, 0.42, 3), new T.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1 }), 2600);
     const put = (a, r) => { const lx = H.at[0] + Math.cos(a) * r, lz = H.at[1] + Math.sin(a) * r, [x, , z] = pitXYZ(lx, 0, lz); return [x, O.y + hillAt(lx, lz), z]; };
     for (let i = 0; i < 240; i++) { const [x, y, z] = put(R8(i) * 6.283, R0 + 1.2 + 46 * R8(i + 0.5) ** 1.4), s = 0.06 + 0.32 * R8(i + 7) ** 3; o8.position.set(x, y + s * 0.2, z); o8.rotation.set(R8(i + 2) * 3, i, 0); o8.scale.set(s * 1.3, s * 0.72, s); o8.updateMatrix(); st.setMatrixAt(i, o8.matrix); st.setColorAt(i, k8.set(['#C9BC9E', '#B0A080', '#DCD0B6'][i % 3])); }
     for (let i = 0; i < 2600; i++) { const k = i / 13 | 0, a = R8(k + 0.3) * 6.283, [x, y, z] = put(a, R0 + 3 + 42 * R8(k + 0.8) ** 1.3), dx = (R8(i + 0.1) - 0.5) * 0.44, dz = (R8(i + 0.2) - 0.5) * 0.44; o8.position.set(x + dx, y + 0.16, z + dz); o8.rotation.set((R8(i + 1) - 0.5) * 1.1, 0, (R8(i + 3) - 0.5) * 1.1); o8.scale.setScalar(0.7 + 0.9 * R8(k + 4)); o8.updateMatrix(); bl.setMatrixAt(i, o8.matrix); bl.setColorAt(i, k8.set(['#8E8A44', '#A79A54', '#74803A', '#BFAE6A'][k % 4])); }

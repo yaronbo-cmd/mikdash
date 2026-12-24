@@ -18,7 +18,7 @@
  *   SH9 · mats(X) · addLane(L) · wallSet(k, deg) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
  */
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
-import { BOOK } from '../world/grid.js';
+import { BOOK } from '../world/grid.js'; import { lump } from '../olam/tnu-even.js';
 import { box } from '../h131/world.js';
 
 const S9 = BOOK.s09, B = S9.block, T = S9.T, Y0 = S9.base, Y1 = S9.top, H = S9.H, F = S9.floor;
@@ -191,7 +191,7 @@ function keeps(X, Mt, D, done) {
   if (!SH9.kgeo) {
     const wedge = new Tt.CylinderGeometry(0.42, 0.42, 1.3, 3); wedge.rotateZ(Math.PI / 2);   // (a three-sided log: a wedge lying)
     const basket = new Tt.CylinderGeometry(0.62, 0.46, 0.75, 10); basket.translate(0, 0.375, 0);
-    const stone = new Tt.DodecahedronGeometry(0.2, 0);
+    const stone = lump(0.2, 2, 1.5, 4);
     // (round 8: a shallow clay dish — a foot, a low wall and a flat rim, turned on a wheel (lathe) — and the red only in its well: from
     //  above a ring of clay round a small red pool, not a red ball)
     const bowl = new Tt.LatheGeometry([[0, 0], [0.2, 0], [0.22, 0.03], [0.34, 0.12], [0.42, 0.19], [0.45, 0.22], [0.37, 0.23], [0.31, 0.16], [0.19, 0.09], [0, 0.08]].map(([r, h]) => new Tt.Vector2(r, h)), 16);

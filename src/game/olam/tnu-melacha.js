@@ -2,7 +2,7 @@
  * and discs): the camp's forge (hearth, anvil, bellows), its saw, sack, pail, oven and lamp; the rope walk with its spoked wheel, hooks and
  * a walking man; the sling's stones; the carpenter's plane and its shavings. All of it replaces shapes at their very places: no touch moves.
  *   campItem(T, g, kind, IM) → true when it built the kind · ropeWalk(g, W, H, M, o) · slingStone(g, col, r, long) · planeBody(T, L, wood, dark) */
-import { woodMat } from './tnu-props.js';
+import { woodMat } from './tnu-props.js'; import { lump as lump10 } from './tnu-even.js';
 const TAU = Math.PI * 2;
 import { man } from '../dmuyot/tmuna.js';
 
@@ -147,7 +147,7 @@ export function benchBlock(T, L, H, D, mat, face) {
  *  returns tick(t): the fire breathes, the smoke climbs and leans with the wind. Foot at 0, about 8 across and 7 high, the hole looks +z */
 export function limeKiln(T, g) {
   const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.95, ...o }), rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(771), D = new T.Object3D(), C = new T.Color();
-  const lumps = (n, col, put) => { const m = new T.InstancedMesh(new T.DodecahedronGeometry(1, 0), std('#FFFFFF', { flatShading: true }), n); for (let i = 0; i < n; i++) { put(i, D); D.updateMatrix(); m.setMatrixAt(i, D.matrix); m.setColorAt(i, C.set(col).multiplyScalar(0.82 + rnd() * 0.3)); } m.castShadow = m.receiveShadow = true; g.add(m); };
+  const lumps = (n, col, put) => { const m = new T.InstancedMesh(lump10(1, 2, 1.7, 2), std('#FFFFFF'), n); for (let i = 0; i < n; i++) { put(i, D); D.updateMatrix(); m.setMatrixAt(i, D.matrix); m.setColorAt(i, C.set(col).multiplyScalar(0.82 + rnd() * 0.3)); } m.castShadow = m.receiveShadow = true; g.add(m); };
   const core = new T.Mesh(new T.CylinderGeometry(2.7, 3.7, 5.4, 28), std('#4A3A2C')); core.position.y = 2.7; g.add(core);
   const hole = (a, y) => Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.3 && y < 2.2, rows = 9, per = 22; const L = [];
   for (let r = 0; r < rows; r++) for (let i = 0; i < per; i++) { const a = (i + (r % 2) / 2) / per * TAU, y = 0.32 + r * 0.6; if (!hole(a, y)) L.push([a, y]); }

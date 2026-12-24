@@ -503,7 +503,11 @@ function buildMoked(B, box, cornice, door) {
     box('cedar', L.x0 + 1, 16, L.z0 + 1, L.x0 + 4.5, 17.2, L.z0 + 2.4); box('clay', L.x0 + 1.2, 17.2, L.z0 + 1.2, L.x0 + 4.3, 17.35, L.z0 + 2.2, -999);
     box('cedar', L.x0 + 5, 17.6, L.z0 + 0.8, L.x1 - 0.8, 17.8, L.z0 + 2.6); for (const [x, z] of [[L.x0 + 5.2, L.z0 + 1], [L.x1 - 1, L.z0 + 1], [L.x0 + 5.2, L.z0 + 2.4], [L.x1 - 1, L.z0 + 2.4]]) box('cedar', x - 0.1, 16, z - 0.1, x + 0.1, 17.6, z + 0.1);
     for (let k = 0; k < 3; k++) { const x = L.x0 + 5.6 + k * 1.2; box('iron', x, 17.8, L.z0 + 1.1, x + 0.9, 17.86, L.z0 + 2.3, -999); box('iron', x, 17.8, L.z0 + 1.1, x + 0.9, 18.15, L.z0 + 1.16, -999); box('iron', x, 17.8, L.z0 + 2.24, x + 0.9, 18.15, L.z0 + 2.3, -999); }
-    for (let k = 0; k < 4; k++) box('clay', L.x0 + 1.1, 16 + k * 0.32, L.z1 - 1.6, L.x0 + 2.2, 16.24 + k * 0.32, L.z1 - 0.4, -999); }
+    if (OR) {   // ── tzevet-10 ── (four bricks with air between them stood for the moulds: they are open pans with two raised sides, one in the other, on a low bench)
+      const x0 = L.x0 + 0.9, z0 = L.z1 - 2, pan = (y, e) => { box('bronze', x0 + 0.2, y, z0 + 0.3 + e, x0 + 2.0, y + 0.05, z0 + 1.4 + e, -999); for (const q of [0.2, 1.93]) box('bronze', x0 + q, y, z0 + 0.3 + e, x0 + q + 0.07, y + 0.55, z0 + 1.4 + e, -999); };
+      box('cedar', x0, 16.5, z0, x0 + 2.2, 16.62, z0 + 1.7); for (const [i, j] of [[0.08, 0.08], [2.0, 0.08], [0.08, 1.5], [2.0, 1.5]]) box('cedar', x0 + i, 16, z0 + j, x0 + i + 0.13, 16.5, z0 + j + 0.13);
+      for (let k = 0; k < 4; k++) pan(16.62 + k * 0.09, 0.03 * (k % 2)); }
+    else for (let k = 0; k < 4; k++) box('clay', L.x0 + 1.1, 16 + k * 0.32, L.z1 - 1.6, L.x0 + 2.2, 16.24 + k * 0.32, L.z1 - 0.4, -999); }
   // NE — the stones of the altar the Greek kings defiled, stored by the Hasmoneans (a neat stack)
   { const L = C.stones;
     for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 4 - lay; i++) for (let j = 0; j < 2; j++) {

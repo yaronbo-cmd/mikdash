@@ -7,7 +7,7 @@
  *   FILL3D (the lane's hooks: while the act plays it owns the ramp and the block's top — world.js leaves them to it)
  * Units: amot; one unit of the fill's height = one amah (five layers fill the form's five amot, from the yesod's top up). (המחשה: all of it.)
  */
-import { BOOK } from '../world/grid.js';
+import { BOOK } from '../world/grid.js'; import { lump } from '../olam/tnu-even.js';
 import { mats, addLane } from './world.js';
 import { box } from '../h131/world.js';
 import { FILL, ZONES, band } from './fill-model.js';
@@ -44,7 +44,7 @@ export function fmats(X) {
   const G = X.props.geo;
   G.y9fCyl = G.y9fCyl || new T.CylinderGeometry(1, 0.86, 1, 12, 1, true);
   G.y9fDisc = G.y9fDisc || new T.CircleGeometry(1, 12);
-  G.y9fPeb = G.y9fPeb || new T.DodecahedronGeometry(1, 0);
+  G.y9fPeb = G.y9fPeb || lump(1, 2, 1.6, 1);
   return PM;
 }
 

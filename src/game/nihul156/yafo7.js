@@ -5,7 +5,7 @@
  *    the time that is left times a man's pace, so they reach the yard at the very second the store grows.
  * 2. The rope-walk and the lime kiln stand on the empty north side of the Mount with their men at work, from the stages that use them.
  * ?tnuot=0 / #nihulOlam=0 = the chips alone, as before. */
-import * as THREE from 'three';
+import * as THREE from 'three'; import { lump } from '../olam/tnu-even.js';
 import { ambientDmut, dmutOn } from '../dmuyot/index.js';
 import { TNUOT } from '../dmuyot/tnuot.js';
 
@@ -67,7 +67,7 @@ export function createYafo7({ X, floor }) {
     mesh(g, new THREE.CylinderGeometry(3.1, 4.1, 5.4, 18, 1, true, 0.32, Math.PI * 2 - 0.64), W.stone, 0, 2.7, 0).material.side = THREE.DoubleSide;
     mesh(g, new THREE.TorusGeometry(3.1, 0.32, 6, 22).rotateX(Math.PI / 2), W.stone, 0, 5.4, 0); mesh(g, new THREE.CylinderGeometry(2.9, 2.9, 0.4, 16), W.lime, 0, 4.9, 0);
     mesh(g, new THREE.BoxGeometry(2.4, 0.6, 0.8), W.stone, 0, 2.9, 3.6); const fire = mesh(g, new THREE.BoxGeometry(1.7, 1.9, 0.3), new THREE.MeshBasicMaterial({ color: 0xff7a24 }), 0, 0.95, 2.9); mesh(g, new THREE.BoxGeometry(2, 0.3, 1.2), W.coal, 0, 0.15, 3.9);
-    for (let i = 0; i < 7; i++) { const o = mesh(g, new THREE.DodecahedronGeometry(0.55 + (i % 3) * 0.14, 0), W.stone, 5.4 + (i % 3) * 0.9, 0.42 + (i > 4 ? 0.8 : 0), -0.8 + (i % 4) * 0.8); o.rotation.set(i, i * 2, 0); }
+    for (let i = 0; i < 7; i++) { const o = mesh(g, lump(0.55 + (i % 3) * 0.14, 2, 1.6, i), W.stone, 5.4 + (i % 3) * 0.9, 0.42 + (i > 4 ? 0.8 : 0), -0.8 + (i % 4) * 0.8); o.rotation.set(i, i * 2, 0); }
     mesh(g, new THREE.ConeGeometry(1.7, 1.2, 14), W.lime, -5.6, 0.6, 1.4);
     for (let i = 0; i < 6; i++) mesh(g, new THREE.CylinderGeometry(0.17, 0.19, 3, 7).rotateX(Math.PI / 2), W.wood, 2.9 + (i % 3) * 0.4, 0.19 + (i > 2 ? 0.34 : 0), 5.8);
     for (let i = 0; i < 5; i++) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 6), W.smoke.clone()); g.add(o); puffs.push({ o, t: i / 5 }); }

@@ -22,7 +22,7 @@ import { makeBirkat } from './m-birkat.js';
 import { makeMenorah, ORDER } from './m-menorah.js';
 import { stationAct, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
 import { TITLES } from './plan161.js';
-import { OR } from '../olam/tnu-or.js';
+import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh } from '../olam/tnu-props.js';
 import { lampHand } from '../h160/act-stations4.js';   // ── tzevet-10 ──
 
 const GZ = S5.gazit, KE = S5.ketoret, BK = S5.birkat, MR = S5.menorah, HF = S5.hfloor;
@@ -270,7 +270,8 @@ export const MENORAH_ACT = stationAct({
   model: (lv, n, X) => makeMenorah({ lv, n, morning: feed(X).morning }),
   place: () => ({ x: MR.x, y: MR.top, z: MR.z }),
   cam: () => (TNUOT ? MR.front : MR.cam),
-  build(A, D, S) { S.k = kohenMesh(A); if (TNUOT) { S.k.position.set(MR.stone.x, HF + 0.5, MR.stone.z); S.k.rotation.y = -Math.PI / 2; lampHand(A, S.k, MR, () => { const i = D.target && D.target(); return i >= 0 ? i : 1; }); } else { S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; } S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
+  build(A, D, S) { S.k = kohenMesh(A); if (TNUOT) { S.k.position.set(MR.stone.x, HF + 0.5, MR.stone.z); S.k.rotation.y = -Math.PI / 2; lampHand(A, S.k, MR, () => { const i = D.target && D.target(); return i >= 0 ? i : 1; }); } else { S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; } S.fl = []; for (let i = 0; i < 7; i++) { if (OR && TNUOT) { const b = bowlMesh(A.T, 0.13, 0.12, '#D9A93E', 0.85); b.position.set(MR.x + (3 - i) * 0.4, MR.top + 0.01, MR.z); A.G.add(b); const oil = new A.T.Mesh(new A.T.CircleGeometry(0.105, 18), new A.T.MeshStandardMaterial({ color: '#A8821E', roughness: 0.15 })); oil.rotation.x = -Math.PI / 2; oil.position.y = 0.088; b.add(oil); }   /* (a gold lamp with oil; it burned like a wax candle) */
+    const f = OR && TNUOT ? flameMesh(A.T, 0.075, 0.26) : A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); if (OR && TNUOT) A.G.add(f); f.position.set(MR.x + (3 - i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
   frame(dt, A, D, S) {
     const r = A.has('carry'), l = A.has('palm');
     let v = 0;

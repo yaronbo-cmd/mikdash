@@ -11,8 +11,8 @@
  *   · in the narrow box's phase the box hangs from its rope over the amah's north end (BOOK.s15.teivahAmah).
  * The world's own parochot (world.js; the sanctuary's) are hidden while the act runs and come back at its end.
  * The flat canvas over it keeps the hands' rings, the palm, the light seams and the words — parochot-view.js with opt.three. */
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (wider bands and soft folds: seventy even stripes read as a barcode)
 import { BOOK } from '../world/grid.js';
-import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 105)
 import { hangingBox } from '../olam/tnu-teivah.js';
 import * as P from './parochot-model.js';
 import { SH15 } from './world.js';
@@ -37,7 +37,7 @@ export function parochot3D(X, lv) {
   const hidden = [];
   try { SH15.hideCloth = true; SH15.key = ''; X.scene.traverse((o) => { if (o.name === 'parochot' && o.visible) { o.visible = false; hidden.push(o); } }); } catch (e) { /* */ }
   let weave = null; try { const mp = hidden[0] && hidden[0].material && hidden[0].material.map; if (mp && mp.image) weave = mp; } catch (e) { weave = null; }
-  const texOf = (h) => { if (!weave) return stripes(THREE); const t = weave.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((PO.z1 - PO.z0) / 2, h / 2); t.needsUpdate = true; return t; };
+  const texOf = (h) => { if (!weave) return stripes(THREE); const t = weave.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; const w10 = OR ? 5 : 2; t.repeat.set((PO.z1 - PO.z0) / w10, h / w10); t.anisotropy = 8; t.needsUpdate = true; return t; };
   const texO = texOf(YO - FL), texI = texOf(YI - FL), tex = texO;
   const M = {
     cloth: gain(basic({ map: texO, vertexColors: true, side: THREE.DoubleSide }), weave ? 1.45 : 1.6),
@@ -61,7 +61,7 @@ export function parochot3D(X, lv) {
     for (let i = 0; i < n; i++) {
       const z = pos.getZ(i), u = P.uAt(S, z), du = (P.uAt(S, z + 0.12) - P.uAt(S, z - 0.12)) / 0.24;
       pos.setX(i, s.x0 + sgn * u * amp);
-      const sh = Math.max(-0.6, Math.min(0.5, -du * sgn * 1.4)), top = pos.getY(i) > s.y1 - 0.01 ? 0.45 : 1, k = (1 + sh) * top;   // (the cut's edge reads dark)
+      const sh = Math.max(-0.6, Math.min(0.5, -du * sgn * 1.4)), top = pos.getY(i) > s.y1 - 0.01 ? 0.45 : 1, k = (1 + sh) * top * (OR ? 1 + 0.17 * Math.sin(z * 2.3 + 1.7 * Math.sin(z * 0.61)) + 0.07 * Math.sin(z * 5.1 + pos.getY(i) * 0.12) : 1);   // (the cut's edge reads dark)
       col.setXYZ(i, k, k, k);
     }
     pos.needsUpdate = true; col.needsUpdate = true;

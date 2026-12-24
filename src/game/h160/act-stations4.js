@@ -111,13 +111,28 @@ export const SHAAR_ACT = stationAct({
 const ZCELL = (A) => Math.min(44, (A.H - 250) / ZH.N);
 const zOrg = (A) => { const c = ZCELL(A); return { x: A.W / 2 - c * ZH.N / 2, y: 150, c }; };
 const zCellAt = (A, f) => { const o = zOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return x >= 0 && y >= 0 && x < ZH.N && y < ZH.N ? { x, y } : null; };
+/** ── tzevet-10 ── the altar's gold top from above (it was one yellow square): beaten gold with its rim and four horns, the ash lying on it in a soft uneven layer */
+let ALT10 = null;
+function altarTop(A, D, o, N) {
+  const g = A.g, W = o.c * N, rnd = (i) => { const v = Math.sin(i * 91.7 + 13.1) * 43758.5453; return v - Math.floor(v); };
+  if (!ALT10) { ALT10 = document.createElement('canvas'); ALT10.width = ALT10.height = 512; const q = ALT10.getContext('2d'), b = q.createLinearGradient(0, 0, 512, 512); b.addColorStop(0, '#F6D988'); b.addColorStop(0.35, '#DDAE4A'); b.addColorStop(0.62, '#EBC469'); b.addColorStop(1, '#B9852C'); q.fillStyle = b; q.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 520; i++) { const x = rnd(i) * 512, y = rnd(i + 0.4) * 512, r = 9 + 14 * rnd(i + 0.8), u = q.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r); u.addColorStop(0, 'rgba(255,244,196,.20)'); u.addColorStop(0.6, 'rgba(255,236,170,.05)'); u.addColorStop(0.9, 'rgba(120,76,14,.10)'); u.addColorStop(1, 'rgba(120,76,14,0)'); q.fillStyle = u; q.beginPath(); q.arc(x, y, r, 0, 7); q.fill(); } }
+  g.save(); g.drawImage(ALT10, o.x, o.y, W, W); g.lineWidth = 9; g.strokeStyle = '#A87722'; g.strokeRect(o.x + 1, o.y + 1, W - 2, W - 2); g.lineWidth = 2; g.strokeStyle = '#FBE7A8'; g.strokeRect(o.x + 6, o.y + 6, W - 12, W - 12);
+  const h = o.c * 1.7; for (const [cx, cy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const x = o.x + 5 + cx * (W - 10 - h), y = o.y + 5 + cy * (W - 10 - h), u = g.createLinearGradient(x, y, x + h, y + h); u.addColorStop(0, '#FFEFB4'); u.addColorStop(0.5, '#E2B654'); u.addColorStop(1, '#9A6C1E'); g.shadowColor = 'rgba(60,34,4,.6)'; g.shadowBlur = 8; g.shadowOffsetX = 3; g.shadowOffsetY = 4; g.fillStyle = u; g.fillRect(x, y, h, h); g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(110,72,16,.7)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + h, y + h); g.moveTo(x + h, y); g.lineTo(x, y + h); g.stroke(); }
+  g.beginPath(); g.rect(o.x, o.y, W, W); g.clip();
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, a = clamp(D.ash[i] * 3, 0, 1); if (a < 0.03) continue; const px = o.x + (x + 0.5) * o.c, py = o.y + (y + 0.5) * o.c;
+    for (let k = 0; k < 3; k++) { const r = o.c * (0.62 + 0.3 * rnd(i * 3 + k)), X = px + (rnd(i * 5 + k) - 0.5) * o.c * 0.7, Y = py + (rnd(i * 7 + k) - 0.5) * o.c * 0.7, v = 96 + 46 * rnd(i * 11 + k) | 0, u = g.createRadialGradient(X, Y, 0, X, Y, r); u.addColorStop(0, `rgba(${v + 8},${v + 3},${v - 4},${0.72 * a})`); u.addColorStop(0.6, `rgba(${v},${v - 4},${v - 10},${0.5 * a})`); u.addColorStop(1, `rgba(${v},${v - 4},${v - 10},0)`); g.fillStyle = u; g.fillRect(X - r, Y - r, r * 2, r * 2); }
+    if (rnd(i + 0.6) < 0.4 * a) { g.fillStyle = rnd(i) > 0.5 ? 'rgba(48,42,38,.75)' : 'rgba(214,208,198,.8)'; g.beginPath(); g.ellipse(px + (rnd(i + 2) - 0.5) * o.c, py + (rnd(i + 3) - 0.5) * o.c, 2.2, 1.5, i, 0, 7); g.fill(); }
+    if (D.tough[i] > 1 && a > 0.2) { g.fillStyle = 'rgba(52,44,38,.6)'; g.beginPath(); g.ellipse(px, py, o.c * 0.34, o.c * 0.26, i, 0, 7); g.fill(); } }
+  g.restore();
+}
 export const ZAHAV_ACT = stationAct({
   k: 'zahav', walk: 'מזבח הזהב · בהיכל, עם הטני',
   stand: ZA.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
   model: (lv, n) => makeZahav({ lv, n }),
   place: () => ({ x: ZA.x, y: ZA.y + 0.5, z: ZA.z }),
   cam: () => ZA.cam,
-  build(A, D, S) { S.alt = A.box(1, 0.06, 1, A.mat('#8A8070'), ZA.x, ZA.y + 0.04, ZA.z); S.k = kohenMesh(A); S.k.position.set(ZA.stand.x, HF, ZA.stand.z); S.k.rotation.y = -2.3; S.tani = A.cyl(0.3, 0.3, A.mat('#C9A23A', { metalness: 0.5 })); S.tani.position.set(ZA.x + 0.8, ZA.y + 0.15, ZA.z); },
+  build(A, D, S) { S.alt = A.box(1, 0.06, 1, A.mat('#8A8070'), ZA.x, ZA.y + 0.04, ZA.z); S.k = kohenMesh(A); S.k.position.set(ZA.stand.x, HF, ZA.stand.z); S.k.rotation.y = -2.3; if (OR) { S.tani = kliMesh('48-teni-v3', { h: 0.66, metal: 1 }); S.tani.position.set(ZA.x + 0.95, HF, ZA.z + 0.35); A.G.add(S.tani); return; } S.tani = A.cyl(0.3, 0.3, A.mat('#C9A23A', { metalness: 0.5 })); S.tani.position.set(ZA.x + 0.8, ZA.y + 0.15, ZA.z);   /* (Tamid 3:9, 6:1: the golden basket stands on the floor before him, not in the air beside the altar) */ },
   frame(dt, A, D, S) { D.time(dt); const q = D.left() / D.total0; S.alt.material.color.setRGB(0.54 + 0.4 * (1 - q), 0.5 + 0.3 * (1 - q), 0.44 - 0.2 * (1 - q)); },
   claim(f, A, D, S) {
     if (D.phase === 'scoop') { if (hitBtn(f, S.sc)) { D.scoop(); A.snd('thud'); } return null; }
@@ -146,7 +161,8 @@ export const ZAHAV_ACT = stationAct({
     if (D.phase === 'scoop') { S.sc = bigBtn(A, R.x, R.y, '🤲', `חופנים ${D.scoops + 1}`); return; }
     const o = zOrg(A), N = ZH.N, w = D.wind();
     A.rr(o.x - 8, o.y - 8, o.c * N + 16, o.c * N + 16, 10, '#5A4A20', '#E9C46A', 3);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (OR) altarTop(A, D, o, N);
+    for (let y = 0; y < N && !OR; y++) for (let x = 0; x < N; x++) {
       const i = y * N + x, a = clamp(D.ash[i] * 3, 0, 1), s = surfaceOf(x, y, D.lv);   // (a thin layer already greys the gold: the clean gold is earned)
       A.rr(o.x + x * o.c, o.y + y * o.c, o.c + 0.6, o.c + 0.6, 0, `rgb(${(232 - 130 * a) | 0},${(186 - 100 * a) | 0},${(70 + 10 * a) | 0})`, null);   // (rule 67 r1: one surface, no grid lines)
       if (D.tough[i] > 1 && a > 0.2) A.disc(o.x + x * o.c + o.c / 2, o.y + y * o.c + o.c / 2, o.c * 0.3, 'rgba(70,60,50,.45)');

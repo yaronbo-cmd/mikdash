@@ -68,7 +68,7 @@ export const MEDIDA_ACT = {
       ready(A) {
         // where am I: from high over the Mount, down to the station by itself
         const r = ref(), y = gy(r.x, r.z);
-        try { X.shot([r.x + 95, y + 100, r.z + 90], [r.x + 60, y, r.z - 60], 0.01); } catch (e) { /* */ }
+        try { X.shot([r.x + 95, y + 100, r.z + 90], [r.x + 22, y, r.z - 24], 0.01); } catch (e) { /* */ }
         S.phase = 'open'; S.t = 0;
         A.hint = '';
         A.bot = { ring: () => A.right(), stake: () => stakeBtn(A) };

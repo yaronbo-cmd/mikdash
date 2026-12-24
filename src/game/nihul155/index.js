@@ -17,6 +17,7 @@ import { createWave3, SUPPLIERS, PLACES, ROUTE, routeAt, NEED_E, TITLE_E, CEDAR_
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
 import { BASE } from '../base141/api.js';
+import { goods } from '../olam/tnu-teva.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';   // ── nihul-olam ──
 const OLAM = (() => { try { return !/[?&#]nihulOlam=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();   // ── nihul-olam ──
 
@@ -460,6 +461,7 @@ function start(g) {
     merchG = new T.Group(); const y = (() => { try { const f5 = NEW5 && globalThis.__OLAM && globalThis.__OLAM.floor(at[0], at[1]); if (Number.isFinite(f5)) return f5;   /* ── tzevet-5 ── (F9-30: the floor as it is drawn; the goods hung six amot over the paving) */ const v = X.ground(at[0], at[1]); return Number.isFinite(v) ? v : 0; } catch (e) { return 0; } })();
     merchG.position.set(at[0], y, at[1]);
     const SM = new T.MeshStandardMaterial({ color: 0xd8c9a6, roughness: 0.9 }), WM = new T.MeshStandardMaterial({ color: 0x8a5a32, roughness: 0.85 });
+    if (OR) { goods(merchG, Math.min(12, st), Math.min(12, ce)); X.scene.add(merchG); return; }   // ── tzevet-10 ──
     for (let i = 0; i < Math.min(12, st); i++) { const r = Math.floor(i / 4), j = i % 4; const m = new T.Mesh(new T.BoxGeometry(1.5, 0.75, 0.9), SM); m.position.set(2.2 + (j % 2) * 1.6 - r * 0.2, 0.38 + r * 0.76, -1 + Math.floor(j / 2) * 1.0); m.castShadow = true; merchG.add(m); }
     for (let i = 0; i < Math.min(12, ce); i++) { const r = Math.floor(i / 4), j = i % 4; const m = new T.Mesh(new T.CylinderGeometry(0.28, 0.3, 6, 8), WM); m.rotation.z = Math.PI / 2; m.position.set(-3.4, 0.3 + r * 0.55, -0.9 + j * 0.62); m.castShadow = true; merchG.add(m); }
     X.scene.add(merchG);

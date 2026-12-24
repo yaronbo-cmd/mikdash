@@ -8,6 +8,7 @@
 // so the whole fold complex is ONE draw call and is frustum-culled as a whole. 1 unit = 1 amah.
 import { PENS as PENS5 } from './game/world/ktovot.js';   // ── tzevet-5 ──
 import { OR } from './game/olam/tnu-or.js';
+import { balance, cashBox } from './game/olam/tnu-teva.js';
 import { trough as trough10, hay as hay10, cage as cage10 } from './game/olam/tnu-dir.js';   // ── tzevet-10 ──
 import * as THREE from 'three';
 import { rigPart, rigMaterial, merge, box, cyl, sph } from './animals.js';
@@ -140,10 +141,11 @@ export function buildPens(scene, animals) {
     // the dealer's table: a money box and a balance
     parts.push(P(box(3.2, 0.14, 1.1, [sx, y + 1.18, sz - 0.6]), '#8C6A43', 0, { rough: 0.85 }));
     for (const [dx, dz] of [[-1.4, -1.05], [1.4, -1.05], [-1.4, -0.15], [1.4, -0.15]]) parts.push(P(cyl(0.07, 0.07, 1.12, [sx + dx, y, sz + dz], 5), '#6E5234', 0));
+    if (OR) { for (const [g, c, o] of cashBox()) parts.push(P(g.translate(sx - 0.8, y + 1.25, sz - 0.6), c, 0, o)); for (const [g, c, o] of balance()) parts.push(P(g.translate(sx + 0.7, y + 1.25, sz - 0.6), c, 0, o)); } else {   // ── tzevet-10 ──
     parts.push(P(box(0.6, 0.35, 0.42, [sx - 0.8, y + 1.43, sz - 0.6]), '#5C4128', 0, { rough: 0.8 }));
     parts.push(P(cyl(0.04, 0.04, 0.7, [sx + 0.7, y + 1.25, sz - 0.6], 5), '#8A6A2A', 0, { metal: 0.6, rough: 0.4 }));
     parts.push(P(box(0.8, 0.04, 0.05, [sx + 0.7, y + 1.95, sz - 0.6]), '#8A6A2A', 0, { metal: 0.6, rough: 0.4 }));
-    for (const s of [-1, 1]) parts.push(P(cyl(0.18, 0.2, 0.05, [sx + 0.7 + s * 0.38, y + 1.62, sz - 0.6], 8), '#A8843A', 0, { metal: 0.6, rough: 0.35 }));
+    for (const s of [-1, 1]) parts.push(P(cyl(0.18, 0.2, 0.05, [sx + 0.7 + s * 0.38, y + 1.62, sz - 0.6], 8), '#A8843A', 0, { metal: 0.6, rough: 0.35 })); }
     for (let c = 0; c < 5; c++) parts.push(P(cyl(0.07, 0.07, 0.025, [sx - 0.2 + c * 0.13, y + 1.25, sz - 0.9 + (c % 2) * 0.12], 7), '#C9A650', 0, { metal: 0.7, rough: 0.3 }));
     // the roped pen beside it (to the east or the west), stakes and a rope, a little trough and straw
     const px = sx + (k === 1 ? -0.2 : 0) + (k === 2 ? 5.6 : 0), pz = sz + (k === 2 ? 0 : 5.2), pw = 4.6, pd = 3.6;

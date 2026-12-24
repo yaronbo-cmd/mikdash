@@ -1,4 +1,4 @@
-import { earthTex } from './game/olam/tnu-props.js';   // ── tzevet-10 ──
+import { soilTex } from './game/olam/tnu-props.js';   // ── tzevet-10 ──
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
 import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
@@ -125,7 +125,7 @@ function makeMats() {
     gold: { mat: std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), tile: 5 },
     bronze: { mat: std({ color: '#D9A060', metalness: 1, roughness: 0.3, envMapIntensity: 1.2 }), tile: 5 },
     cedar: { mat: groundAO(std({ map: T.wood.map, color: '#E8BE93', roughness: 0.72 })), tile: 4 },
-    log9: { mat: std({ color: '#93704C', roughness: 0.95, map: earthTex(THREE) }), tile: 2.2 }, logEnd9: { mat: std({ color: '#D8B684', roughness: 0.9 }), tile: 4 }, logChar9: { mat: std({ color: '#33271F', roughness: 1, map: earthTex(THREE) }), tile: 2.2 }, ember9: { mat: std({ color: '#7A2A0C', emissive: new THREE.Color(1.15, 0.34, 0.05), roughness: 0.95 }), tile: 4, cast: false },   // ── tzevet-10 ── (split logs of the pyre and the wood chamber: they were a deep red)
+    log9: { mat: std({ color: '#93704C', roughness: 0.95, map: soilTex(THREE) }), tile: 2.2 }, logEnd9: { mat: std({ color: '#D8B684', roughness: 0.9 }), tile: 4 }, logChar9: { mat: std({ color: '#33271F', roughness: 1, map: soilTex(THREE) }), tile: 2.2 }, ember9: { mat: std({ color: '#7A2A0C', emissive: new THREE.Color(1.15, 0.34, 0.05), roughness: 0.95 }), tile: 4, cast: false },   // ── tzevet-10 ── (split logs of the pyre and the wood chamber: they were a deep red)
     oak: { mat: std({ map: T.wood.map, color: '#B08A62', roughness: 0.7 }), tile: 4 },
     roof: { mat: std({ map: T.roof.map, normalMap: T.roof.normalMap, roughness: 0.78 }), tile: 8 },
     dark: { mat: std({ color: '#2C2118', roughness: 1 }), tile: 10, cast: false },

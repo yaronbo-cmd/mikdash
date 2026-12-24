@@ -368,7 +368,19 @@ export function buildTemple(B, P) {
   B.stage('nashim-lc');   // ── site13 ──
   // Nazirites' hearth and pot (SE)
   box('ash', 117.5, 6, 46.5, 124.5, 7.2, 53.5, 6);
-  B.cyl('bronze', 121, 7.2, 50, 2.3, 1.5, 2.4, 20, -999);
+  if (OR) {   // ── tzevet-10 ── the great pot on three stones over its fire (it was a closed bucket four amot wide, standing on the bare block)
+    const g = new THREE.LatheGeometry([[0, 0], [0.5, 0.03], [0.88, 0.22], [1.08, 0.6], [1.06, 1.05], [0.9, 1.42], [0.86, 1.52], [1.0, 1.62], [1.02, 1.7], [0.94, 1.7], [0.82, 1.56], [0.84, 1.4]].map(([x, y]) => new THREE.Vector2(x * 1.4, y * 1.4)), 36); g.translate(121, 7.95, 50); B.geo('bronze', g, -999);
+    { const t = new THREE.CircleGeometry(1.2, 30); t.rotateX(-Math.PI / 2); t.translate(121, 7.95 + 1.98, 50); B.geo('oak', t, -999); }
+    for (const s7 of [-1, 1]) { const h = new THREE.TorusGeometry(0.34, 0.07, 8, 20); h.rotateY(0.3); h.translate(121 + s7 * 1.6, 9.45, 50); B.geo('iron', h, -999); }
+    for (let k = 0; k < 3; k++) { const a7 = k * 2.094 + 0.5, l = lump(0.5, 2, 1, k); l.scale(1.1, 0.95, 0.9); l.rotateY(a7); l.translate(121 + Math.cos(a7) * 1.05, 7.55, 50 + Math.sin(a7) * 1.05); B.geo('ash', l, -999); }
+    for (let k = 0; k < 6; k++) { const a7 = k * 1.047, q = logGeo(1.5, 0.11, k + 70, 10, 3); for (const c of [q.body, ...q.caps]) { c.rotateY(-a7); c.translate(121 + Math.cos(a7) * 1.25, 7.36, 50 + Math.sin(a7) * 1.25); B.geo(c === q.body ? 'log9' : 'logEnd9', c, -999); } }
+    for (let k = 0; k < 20; k++) { const a7 = k * 2.4, d = 0.85 * Math.sqrt((k + 0.5) / 20), e = lump(0.1, 1, 1.2, k); e.scale(1.2, 0.7, 1); e.translate(121 + Math.cos(a7) * d, 7.27 + (k % 3) * 0.05, 50 + Math.sin(a7) * d); B.geo('ember9', e, -999); }
+    // what the chamber lives by: split wood for the fire, a stone bench along the wall, water jars and a basin
+    for (let row = 0; row < 4; row++) for (let k = 0; k < 7 - row; k++) { const q = logGeo(4.2, 0.3, row * 9 + k + 90, 10, 4); for (const c of [q.body, ...q.caps]) { c.translate(136.5, 6.3 + row * 0.52, 58.2 + k * 0.62 + row * 0.31); B.geo(c === q.body ? 'log9' : 'logEnd9', c, -999); } }
+    for (const bz of [36, 41.2, 46.4]) { box('ash', 138.2, 6, bz - 1.8, 139.6, 7.1, bz - 1.1, -999); box('ash', 138.2, 6, bz + 1.1, 139.6, 7.1, bz + 1.8, -999); } box('ash', 137.9, 7.1, 33.8, 139.9, 7.55, 48.6, 6);
+    for (const [jx, jz, js] of [[105.6, 62.6, 0.95], [105.4, 60, 0.85], [107.8, 64.6, 0.9]]) { const g = new THREE.LatheGeometry([[0, 0], [0.5, 0.05], [0.9, 0.6], [1.05, 1.5], [0.9, 2.3], [0.45, 2.7], [0.4, 3.1], [0.55, 3.2], [0.42, 3.2], [0.3, 2.8]].map(([x, y]) => new THREE.Vector2(x * js, y * js)), 28); g.translate(jx, 6, jz); B.geo('clay', g, -999); }
+    { const g = new THREE.LatheGeometry([[0, 0], [0.9, 0.04], [1.15, 0.5], [1.3, 0.75], [1.18, 0.75], [1.0, 0.45], [0.7, 0.2], [0, 0.16]].map(([x, y]) => new THREE.Vector2(x, y)), 32); g.translate(111.4, 6, 64.4); B.geo('bronze', g, -999); }
+  } else B.cyl('bronze', 121, 7.2, 50, 2.3, 1.5, 2.4, 20, -999);
   // wine and oil jars (SW)
   const jar = new THREE.LatheGeometry([[0, 0], [0.5, 0.05], [0.9, 0.6], [1.05, 1.5], [0.9, 2.3], [0.45, 2.7], [0.4, 3.1], [0.55, 3.2], [0.01, 3.2]].map(([a, b]) => new THREE.Vector2(a, b)), 10);
   for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) { const g = jar.clone(); g.translate(13 + j * 4.2, 6, 42 + i * 5); B.geo('clay', g, 6); }

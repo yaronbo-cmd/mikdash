@@ -166,7 +166,7 @@ export function buildLife(scene, tex) {
   doves.frustumCulled = false; scene.add(doves); let dvEye = null; if (OR) doves.onBeforeRender = (R7, S7, c7) => { if (c7.isPerspectiveCamera) dvEye = new THREE.Vector3().setFromMatrixPosition(c7.matrixWorld); };
 
   /* ── fire, smoke ── */
-  const FIRE = [-29.5, 25.4, -3.5], KET = [-49.5, 25.3, 6.5], NAZ = [121, 9.3, 50];
+  const FIRE = [-29.5, 25.4, -3.5], KET = [-49.5, 25.3, 6.5], NAZ = OR ? [121, 7.4, 50] : [121, 9.3, 50];
   const smokeCol = new THREE.Color('#DDD4C9');
   // "ולא נצחה הרוח את עמוד העשן" — a straight column
   const smoke = new Emitter(120, particleMat(tex.puff, smokeCol, false), (e, i) => {
@@ -196,7 +196,7 @@ export function buildLife(scene, tex) {
   const flames = [
     new Emitter(46, fmGreat, spawnAt(FIRE, 4.5, 0.9), greatStep),
     new Emitter(14, fm, spawnAt(KET, 1.6, 0.7), flameStep(3.5, 2.6)),
-    new Emitter(10, fm, spawnAt(NAZ, 1.4, 0.7), flameStep(3, 2.2)),
+    new Emitter(10, fm, spawnAt(NAZ, OR ? 1.1 : 1.4, OR ? 0.15 : 0.7), OR ? flameStep(1.1, 0.9) : flameStep(3, 2.2)),
   ];
   const nightFlames = [];
   for (const [x, z] of MENOROT) for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) nightFlames.push([x + dx, 55.4, z + dz]);

@@ -38,3 +38,12 @@ export function sieve(g, x, y, k, on, flour) {
   g.fillStyle = rim; g.beginPath(); g.ellipse(x, y - 9, W, H, 0, Math.PI, 0, true); g.lineTo(x + W, y + 5); g.ellipse(x, y + 5, W, H, 0, 0, Math.PI); g.closePath(); g.fill(); g.strokeStyle = on ? '#FFD98A' : 'rgba(40,22,8,.6)'; g.lineWidth = on ? 2.4 : 1.2; g.beginPath(); g.ellipse(x, y - 9, W, H, 0, 0, 7); g.stroke();
   g.fillStyle = '#3A2210'; for (const s of [-0.5, 0.45]) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x + W * s + i * 5, y - 2 + H * Math.sqrt(1 - s * s) + i % 2 * 4, 1.5, 0, 7); g.fill(); } g.restore();
 }
+
+/** one ear of barley on its bent neck: rows of grains in a braid, long awns standing over them (they were yellow arrow heads); its foot at y = 1.95 */
+export function earGeo(T) {
+  const P = [], I = [], C = 7, R = 9; const v = (x, y, z) => P.push(x, y, z) / 3 - 1, bend = (y) => 0.16 * Math.pow(y / 0.85, 2);
+  for (let j = 0; j <= R; j++) { const u = j / R, y = u * 0.85, r0 = 0.085 * Math.pow(Math.sin(Math.PI * (0.1 + 0.86 * u)), 0.6); for (let k = 0; k < C; k++) { const a = k / C * 6.2832 + j * 0.45, r = r0 * (0.72 + 0.42 * ((j + k) % 2)); v(Math.cos(a) * r + bend(y), 1.95 + y, Math.sin(a) * r * 0.8); } }
+  for (let j = 0; j < R; j++) for (let k = 0; k < C; k++) { const a = j * C + k, b = j * C + (k + 1) % C; I.push(a, a + C, b, b, a + C, b + C); }
+  for (let k = 0; k < 9; k++) { const a = k * 2.4, y = 0.2 + 0.075 * k, x = bend(y), c = Math.cos(a), q = Math.sin(a), h = 0.62 + 0.1 * (k % 3), i = v(x + c * 0.05 - q * 0.011, 1.95 + y, q * 0.05 + c * 0.011), j = v(x + c * 0.05 + q * 0.011, 1.95 + y, q * 0.05 - c * 0.011), t = v(x + c * 0.2 + 0.1, 1.95 + y + h, q * 0.2); I.push(i, j, t, j, i, t); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+}

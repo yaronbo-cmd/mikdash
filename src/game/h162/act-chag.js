@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
-import { roast, mill, sieve } from '../olam/tnu-omer.js';   // ── tzevet-10 ──
+import { roast, mill, sieve, earGeo } from '../olam/tnu-omer.js';   // ── tzevet-10 ──
 import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
 import { trumpet7 } from './act-shabbat.js';
 import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
@@ -115,7 +115,7 @@ export const KITOT_ACT = stationAct({
 const OF7 = [346, 66];
 function field3(A) {
   const [cx, cz] = OF7, gy = (x, z) => { let y = 0; try { y = A.ground(x, z); } catch (e) { /* */ } return Number.isFinite(y) ? y : 0; }, W = { m: [], cut: [] };
-  const geo = new THREE.CylinderGeometry(0.03, 0.045, 2, 4).translate(0, 1, 0), ear = new THREE.ConeGeometry(0.11, 0.5, 5).translate(0, 2.15, 0), N = 900, sm = new THREE.MeshStandardMaterial({ color: '#C9A94E', roughness: 1 }), em = new THREE.MeshStandardMaterial({ color: '#E3C468', roughness: 1 });
+  const geo = new THREE.CylinderGeometry(OR10 ? 0.018 : 0.03, OR10 ? 0.028 : 0.045, 2, 4).translate(0, 1, 0), ear = OR10 ? earGeo(THREE) : new THREE.ConeGeometry(0.11, 0.5, 5).translate(0, 2.15, 0), N = 900, sm = new THREE.MeshStandardMaterial({ color: '#C9A94E', roughness: 1 }), em = new THREE.MeshStandardMaterial({ color: '#E3C468', roughness: 1 });
   const a = new THREE.InstancedMesh(geo, sm, N), b = new THREE.InstancedMesh(ear, em, N), o = new THREE.Object3D(); W.o = [];
   for (let i = 0; i < N; i++) { const r = (i * 0.6180339) % 1, q = (i * 0.7548777) % 1, x = cx - 9 + r * 18, z = cz - 12 + q * 13.5; o.position.set(x, gy(x, z), z); o.rotation.set(0.1 * Math.sin(i * 3.7), i, 0.12 * Math.cos(i * 2.1)); o.scale.setScalar(0.85 + 0.3 * ((i * 0.313) % 1)); o.updateMatrix(); a.setMatrixAt(i, o.matrix); b.setMatrixAt(i, o.matrix); W.o.push([x, z]); }
   a.castShadow = true; A.G.add(a, b); W.a = a; W.b = b;
@@ -123,7 +123,7 @@ function field3(A) {
   const IDS = ['ole-regel', 'isha-ola-regel', 'ole-regel-zaken', 'olat-regel', 'ole-regel-kehe', 'naara-chag', 'ole-regel', 'yalda-a', 'yeled-kehe'];
   for (let i = 0; i < 24; i++) { const u = (i % 12) / 11, an = Math.PI * (0.06 + 0.88 * u), R = 13.5 + (i > 11 ? 3.1 : 0) + 0.7 * Math.sin(i * 2.7), x = cx + Math.cos(an) * R * 1.05, z = cz - 3 - Math.sin(an) * R * 0.95, id = IDS[(i * 4 + (i > 11 ? 1 : 0)) % IDS.length], k = kohenMesh(A, { robe: '#8A6A3A', id }); k.position.set(x, gy(x, z), z); k.rotation.y = Math.atan2(cx - x, cz + 2 - z); if (/^ye?l/.test(id) || id === 'yalda-a') k.scale.setScalar(0.72); W.m.push({ k, ph: 0.45 * ((i * 7) % 11) / 11, t: 0 }); }
   for (const [dx, dz] of [[-12.5, -4], [12.5, -4], [-6, 3.5], [6.5, 4]]) { const t = torchMesh(A, { i: 46, dist: 30 }); t.position.set(cx + dx, gy(cx + dx, cz + dz), cz + dz); onStand(A, t, 1.8); }
-  W.bk = [-2.6, 2.4, 4.2].map((dx, i) => { const g = new THREE.Group(); g.position.set(cx + dx, gy(cx + dx, cz + 4.2), cz + 4.2 - (i === 2 ? 1 : 0)); A.G.add(g); loadKli('k09-sal-netzarim').then((s) => { const q = s.clone(true); q.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(q), c = 1.3 / Math.max(0.01, bx.max.y - bx.min.y); q.scale.setScalar(c); q.position.y = -bx.min.y * c; g.add(q); }).catch(() => {}); const h = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.8, 9).translate(0, 1.5, 0), em); h.visible = false; g.add(h); return h; });
+  W.bk = [-2.6, 2.4, 4.2].map((dx, i) => { const g = new THREE.Group(); g.position.set(cx + dx, gy(cx + dx, cz + 4.2), cz + 4.2 - (i === 2 ? 1 : 0)); A.G.add(g); loadKli('k09-sal-netzarim').then((s) => { const q = s.clone(true); q.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(q), c = 1.3 / Math.max(0.01, bx.max.y - bx.min.y); q.scale.setScalar(c); q.position.y = -bx.min.y * c; g.add(q); }).catch(() => {}); const h = OR10 ? new THREE.InstancedMesh(earGeo(THREE), em, 60) : new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.8, 9).translate(0, 1.5, 0), em); if (OR10) for (let j = 0; j < 60; j++) { const a = j * 2.4, q = 0.5 * Math.sqrt(j / 60); o.position.set(Math.cos(a) * q, -1.05 + 0.25 * (1 - q), Math.sin(a) * q); o.rotation.set(Math.sin(a) * q * 0.9, a, -Math.cos(a) * q * 0.9); o.scale.setScalar(1); o.updateMatrix(); h.setMatrixAt(j, o.matrix); } h.visible = false; g.add(h); return h; });
   const zero = new THREE.Matrix4().makeScale(0, 0, 0); let sw = 0;
   W.frame = (dt, D) => {
     for (const q of W.m) { const up = D.busy > 0.15; if (up !== q.up) { q.t += dt; if (q.t > q.ph) { q.up = up; q.t = 0; } } else q.t = 0; q.k.userData.dmutAct = q.up ? 'cheer' : 'idle'; }

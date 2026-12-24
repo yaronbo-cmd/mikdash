@@ -84,7 +84,7 @@ export const DESHEN_ACT = {
           if (e.k === 'scooped') { A.hint = 'המחתה מלאה. יורדים בכבש: ימין = הקצב, שמאל = מטים נגד הנדנוד'; }
           if (e.k === 'step') { A.snd('thud'); A.buzz(6); }
           if (e.k === 'roll') A.buzz(14);
-          if (e.k === 'fall') { A.snd('crack'); const g = A.box(0.25, 0.2, 0.25, A.mat('#FF7A2A', { emissive: '#FF5A00', emissiveIntensity: 1 }), kohen.position.x + 0.8, kohen.position.y + 0.1, kohen.position.z); fallenMeshes.push(g); }
+          if (e.k === 'fall') { A.snd('crack'); const g = A.box(0.25, 0.2, 0.25, A.mat('#FF7A2A', { emissive: '#FF5A00', emissiveIntensity: 1 }), kohen.position.x + 0.8, kohen.position.y + 0.1, kohen.position.z); if (TNUOT) { g.geometry = lumps(A.T, 0.5, 9, 5); g.position.y -= 0.08; } fallenMeshes.push(g); }
           if (e.k === 'downDone') { A.hint = lv === 1 ? 'מניחים את הדשן ליד האבן, מזרחית לכבש' : 'מניחים את הדשן במזרח הכבש, כעשר אמות ממנו'; try { X.shot([-16, FL + 12, 40], [PL.x, FL, PL.z], 0.9); } catch (er) { /* */ } }
           if (e.k === 'placed') { try { X.dust(PL.x, FL + 0.3, PL.z, 10, 1.5); X.sparks(PL.x, FL + 0.8, PL.z, e.grade >= 40 ? 14 : 4); } catch (er) { /* */ } const ash = A.box(0.9, 0.25, 0.9, A.mat('#D8D2C8'), PL.x + (e.d > 0.75 ? 1.5 : 0), FL + 0.12, PL.z); if (TNUOT) { ash.geometry = mound(A.T, 0.8, 0.45, '#D8D2C8', 7).geometry; ash.position.y = FL + 0.02; } }
           if (e.k === 'done') { const r = D.result(); finishAct(A, r, r.out, 'הדשן במקומו'); }
@@ -127,7 +127,7 @@ export const DESHEN_ACT = {
     }
     let burnMat = null, deadMat = null;
     const act = act3d(m, X, def);
-    const A0 = act.probe(); burnMat = A0.mat('#FF8A2A', { emissive: '#FF5A00', emissiveIntensity: 0.8 }); deadMat = A0.mat('#1A1A1A', { roughness: 1 });
+    const A0 = act.probe(); burnMat = TNUOT ? A0.mat('#3A150A', { emissive: '#FF3A06', emissiveIntensity: 0.62, flatShading: true }) : A0.mat('#FF8A2A', { emissive: '#FF5A00', emissiveIntensity: 0.8 }); deadMat = A0.mat(TNUOT ? '#2E2A28' : '#1A1A1A', { roughness: 1 });
     function colZAt(A, x, y) { const p = A.onPlane(x, y, { x: H.x, y: TOP + 0.4, z: H.z }); return p ? p.z : H.z; }
     function colAt(A, x, y) { const z = colZAt(A, x, y); return Math.max(0, Math.min(DSH.COLS - 1, Math.round((z - H.z) / 0.9 + (DSH.COLS - 1) / 2))); }
     act.bot = () => ({ D, colZ });

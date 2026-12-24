@@ -8,6 +8,7 @@
  *  · בית אבטינס: the mortar seen from above; what is on top decides the move: resin = scrape (long drags), bark = pound (taps),
  *    crystals = circle; the memune's "הדק היטב" → a tap in his beat = a double pound.
  *  · שיירת העצים: the map: pick a caravan, draw its road cell by cell, a "חכה כאן" sign on the plaza, "צאו": the beats play back. */
+import { man, garb, garbTile, mortar, crumb } from '../olam/tnu-beged.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { tableMesh, bowlMesh, mound } from '../olam/tnu-props.js';
 import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-8 ──
@@ -69,13 +70,22 @@ function tPos(A, D, row, id) { const T = D.table(), L = T[row], i = L.findIndex(
 function tableAt(A, D, f, row) { for (const q of D.table()[row]) { const p = tPos(A, D, row, q.id); if (Math.hypot(f.x - p.x, f.y - p.y) < 44) return q; } return null; }
 
 /* ───────── המלביש ───────── */
+/** ── tzevet-10 ── the dresser's rail with the linen hung on it and his bench of folded garments (a bare post stood there) */
+function wardrobe(A, x, z) {
+  const T = A.T, wood = new T.MeshStandardMaterial({ color: '#7A5532', roughness: 0.85 }), linen = new T.MeshStandardMaterial({ color: '#F1EAD8', roughness: 1, side: T.DoubleSide }), sash = new T.MeshStandardMaterial({ color: '#5B4596', roughness: 1, side: T.DoubleSide });
+  const cyl = (r, l, px, py, pz, rx = 0) => { const m = new T.Mesh(new T.CylinderGeometry(r, r * 1.1, l, 10), wood); m.position.set(px, py, pz); m.rotation.x = rx; m.castShadow = true; A.G.add(m); };
+  for (const s of [-1, 1]) { cyl(0.09, 3.3, x, FL + 1.65, z + s * 2.6); cyl(0.07, 1.2, x, FL + 0.08, z + s * 2.6, 0); } cyl(0.06, 5.6, x, FL + 3.2, z, Math.PI / 2);
+  for (let i = 0; i < 6; i++) { const belt = i === 2 || i === 5, w = belt ? 0.22 : 0.72, h = belt ? 2.3 : 2.2 - (i % 2) * 0.35, g = new T.PlaneGeometry(w, h, 10, 8), P = g.attributes.position; for (let k = 0; k < P.count; k++) { const u = P.getX(k), v = 0.5 - P.getY(k) / h; P.setX(k, u * (0.8 + 0.35 * v)); P.setZ(k, (0.05 + 0.1 * v) * Math.sin(u * 14 + i * 2) + 0.05); } g.computeVertexNormals(); const m = new T.Mesh(g, belt ? sash : linen); m.rotation.y = Math.PI / 2; m.position.set(x, FL + 3.22 - h / 2, z - 2.1 + i * 0.84); m.castShadow = true; A.G.add(m); }
+  const t = tableMesh(T, 2.4, 0.9, 0.95); t.position.set(x + 0.4, FL, z - 4.1); t.rotation.y = 0.2; A.G.add(t);
+  for (let i = 0; i < 9; i++) { const m = new T.Mesh(new T.BoxGeometry(0.56, 0.1, 0.5, 3, 1, 3), i % 4 === 3 ? sash : linen); m.position.set(x - 0.35 + Math.floor(i / 3) * 0.75, FL + 1.0 + (i % 3) * 0.105, z - 4.1 - (Math.floor(i / 3) - 1) * 0.15); m.rotation.y = 0.2 + 0.07 * Math.sin(i * 5); m.castShadow = true; A.G.add(m); }
+}
 export const MALBISH_ACT = stationAct({
   k: 'malbish', walk: 'המלביש · כהן בבגד קרוע', quiet: false,
   stand: { x: MB.x + 4, z: MB.z + 6 },
   model: (lv, n) => makeMalbish({ lv, n }),
   place: () => ({ x: MB.x, y: FL + 2, z: MB.z }),
   cam: () => MB.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MB.x, FL, MB.z); S.post = A.box(0.2, 3.4, 0.2, A.mat('#8A6A3A'), MB.x + 1.4, FL + 1.7, MB.z); },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MB.x, FL, MB.z); if (TNUOT) { wardrobe(A, MB.x - 1.8, MB.z); S.k.rotation.y = 1.5; return; } S.post = A.box(0.2, 3.4, 0.2, A.mat('#8A6A3A'), MB.x + 1.4, FL + 1.7, MB.z); },
   frame(dt, A, D, S) { const k = D.cur(); if (k && TNUOT) { S.k.scale.setScalar(0.88 + 0.12 * k.h); } else if (k) { S.k.scale.set(0.85 + 0.12 * k.g, 0.85 + 0.12 * k.h, 0.85 + 0.12 * k.g); } },
   claim(f, A, D, S) {
     if (D.phase === 'dress') { const t = tileAt(A, f); if (t) { S.drag = { ...t, x: f.x, y: f.y - LIFT }; return 'garb'; } return null; }
@@ -99,13 +109,14 @@ export const MALBISH_ACT = stationAct({
   },
 });
 // the kohen's 2D silhouette, left of centre: height h and girth g (0..2) scale it; dotted guides show where the NEXT garment must reach
-function figBox(A) { return { x: 60, y: 175, w: 170, h: Math.max(150, Math.min(320, A.H - 215)) }; }
+function figBox(A) { if (TNUOT) { const h = Math.max(150, Math.min(470, A.H - 260)); return { x: 60, y: 185, w: Math.max(170, h * 0.52), h }; } return { x: 60, y: 175, w: 170, h: Math.max(150, Math.min(320, A.H - 215)) }; }
 const figDims = (F, k) => { const sc = 0.78 + 0.11 * k.h, bw = F.h * (0.17 + 0.05 * k.g); return { cx: F.x + F.w / 2, top: F.y + F.h * (1 - sc), bot: F.y + F.h, bw, H: F.h * sc }; };
 function dotted(A, a, b, c) { const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 9)); for (let i = 0; i < n; i += 2) A.seg({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }, { x: a.x + (b.x - a.x) * (i + 1) / n, y: a.y + (b.y - a.y) * (i + 1) / n }, c, 3); }
 function figure(A, k, next) {
   const F = figBox(A), d = figDims(F, k), C = TNUOT ? '#D9C6A0' : 'rgba(30,24,20,.75)', SK = TNUOT ? '#C99A6E' : C;   // ── tzevet-9 ── (a man in his linen, not the sign on a door)
   A.rr(F.x - 8, F.y - 8, F.w + 16, F.h + 16, 12, 'rgba(240,236,224,.12)', '#E9C46A', 2);
-  A.disc(d.cx, d.top + d.H * 0.08, d.H * 0.075, SK, TNUOT ? '#5A3A22' : undefined, 3); if (TNUOT) { A.rr(d.cx - d.bw / 2 - 16, d.top + d.H * 0.18, 13, d.H * 0.38, 6, SK); A.rr(d.cx + d.bw / 2 + 3, d.top + d.H * 0.18, 13, d.H * 0.38, 6, SK); A.rr(d.cx - d.H * 0.055, d.top + d.H * 0.1, d.H * 0.11, d.H * 0.07, 6, '#5A3A22'); for (const e of [-1, 1]) A.disc(d.cx + e * d.H * 0.027, d.top + d.H * 0.07, 2.4, '#2A1A0E'); } A.rr(d.cx - d.bw / 2, d.top + d.H * 0.17, d.bw, d.H * 0.45, 10, C); A.rr(d.cx - d.bw / 2 + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, SK); A.rr(d.cx + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, SK);
+  if (TNUOT) man(A.g, d); else {
+  A.disc(d.cx, d.top + d.H * 0.08, d.H * 0.075, SK, TNUOT ? '#5A3A22' : undefined, 3); if (TNUOT) { A.rr(d.cx - d.bw / 2 - 16, d.top + d.H * 0.18, 13, d.H * 0.38, 6, SK); A.rr(d.cx + d.bw / 2 + 3, d.top + d.H * 0.18, 13, d.H * 0.38, 6, SK); A.rr(d.cx - d.H * 0.055, d.top + d.H * 0.1, d.H * 0.11, d.H * 0.07, 6, '#5A3A22'); for (const e of [-1, 1]) A.disc(d.cx + e * d.H * 0.027, d.top + d.H * 0.07, 2.4, '#2A1A0E'); } A.rr(d.cx - d.bw / 2, d.top + d.H * 0.17, d.bw, d.H * 0.45, 10, C); A.rr(d.cx - d.bw / 2 + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, SK); A.rr(d.cx + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, SK); }
   for (let q = 0; q <= 4; q++) A.seg({ x: F.x + F.w + 2, y: F.bot - F.h * q / 4 }, { x: F.x + F.w + 10, y: F.bot - F.h * q / 4 }, '#C9A43A', 2);
   for (const g of k.on) garbOn(A, g, d, k);
   if (next) { const G = '#FFD24A'; const ex = garbExt(next, d, next === 'avnet' ? k.g : next === 'migbaat' ? 1 : k.h, k);
@@ -120,8 +131,9 @@ function garbExt(item, d, s, k) {
   const w = H * 0.17 * fit(1); return { x0: cx - w / 2, x1: cx + w / 2, y0: d.top - H * 0.04, y1: d.top + H * 0.08 };
 }
 const GC = { michnasayim: '#F4EEDC', ketonet: '#FBF7EA', avnet: '#7A5AA8', migbaat: '#FFFDF2' };
-function garbOn(A, item, d, k) { const e = garbExt(item, d, item === 'avnet' ? k.g : item === 'migbaat' ? 1 : k.h, k); A.rr(e.x0, e.y0, e.x1 - e.x0, e.y1 - e.y0, item === 'migbaat' ? 10 : 6, GC[item], '#6A5A3A'); }
+function garbOn(A, item, d, k) { const e = garbExt(item, d, item === 'avnet' ? k.g : item === 'migbaat' ? 1 : k.h, k); if (TNUOT) { garb(A.g, item, e); return; } A.rr(e.x0, e.y0, e.x1 - e.x0, e.y1 - e.y0, item === 'migbaat' ? 10 : 6, GC[item], '#6A5A3A'); }
 function garbShape(A, item, s, x, y, sc) {   // a garment as a shape: its length or width grows with the size
+  if (TNUOT) { garbTile(A.g, item, s, x, y, sc * 1.35); return; }
   const L = (1 + 0.28 * s) * sc, c = GC[item], o = '#6A5A3A';
   if (item === 'michnasayim') { A.rr(x - 22 * sc, y - 22 * L, 20 * sc, 44 * L, 5, c, o); A.rr(x + 2 * sc, y - 22 * L, 20 * sc, 44 * L, 5, c, o); }
   else if (item === 'ketonet') { A.rr(x - 18 * sc, y - 34 * L, 36 * sc, 68 * L, 8, c, o); A.rr(x - 34 * sc, y - 34 * L, 16 * sc, 26 * sc, 5, c, o); A.rr(x + 18 * sc, y - 34 * L, 16 * sc, 26 * sc, 5, c, o); }
@@ -154,8 +166,8 @@ export const AVTINAS_ACT = stationAct({
   hint(D) { if (D.phase !== 'grind') return ''; const m = D.top(); return `${SAM[m].name} למעלה: ${{ scrape: 'גרדו במשיכה ארוכה', pound: 'הלמו בהקשות', circle: 'אספו בסיבוב' }[SAM[m].move]}`; },
   draw(A, D, S) {
     const c = { x: A.W / 2, y: A.H / 2 + 20 }, m = D.phase === 'grind' ? D.top() : null;
-    A.disc(c.x, c.y, 150, 'rgba(90,90,96,.92)', '#C9C9D0', 6);
-    for (const q of D.pool) { const f = Math.min(1, D.fine[q]), n = Math.round(14 * (1 - f)) + 3; for (let i = 0; i < n; i++) { const a = i * 2.4 + q.length, r = (q === 'crystal' ? 120 : q === 'resin' ? 135 : 60) - (q === m ? 0 : 20) - i * (q === 'bark' ? 3 : 1); A.disc(c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 7 : 5) * (1 - f * 0.6), SAMC[q], q === m ? '#FFF' : null, 1); } }
+    if (TNUOT) mortar(A.g, c.x, c.y, 150); else A.disc(c.x, c.y, 150, 'rgba(90,90,96,.92)', '#C9C9D0', 6);
+    for (const q of D.pool) { const f = Math.min(1, D.fine[q]), n = Math.round(14 * (1 - f)) + 3; for (let i = 0; i < n; i++) { const a = i * 2.4 + q.length, r = (q === 'crystal' ? 120 : q === 'resin' ? 135 : 60) - (q === m ? 0 : 20) - i * (q === 'bark' ? 3 : 1); if (TNUOT) { crumb(A.g, q, c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 11 : 8.5) * (1 - f * 0.6), i + q.length, q === m); continue; } A.disc(c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 7 : 5) * (1 - f * 0.6), SAMC[q], q === m ? '#FFF' : null, 1); } }
     D.pool.forEach((q, i) => { const x = A.W / 2 - (D.pool.length - 1) * 80 + i * 160, f = Math.min(1, D.fine[q]); A.text(SAM[q].name, x, A.H - 70, { px: 14, c: q === m ? '#FFD24A' : '#FFF6E0' }); A.rr(x - 50, A.H - 54, 100, 10, 5, 'rgba(255,255,255,.15)'); A.rr(x - 50, A.H - 54, 100 * f, 10, 5, f >= 0.95 ? '#9FD08A' : '#FFD24A'); });
     if (D.phase === 'grind' && D.calls && !D.answered) A.text('"הדק היטב…" — הלמו!', c.x, c.y - 180, { px: 22, c: '#FFE9A0' });   // (rule 67 r1) the call stays until answered
     else if (D.phase === 'grind' && D.calls && D.t - D.lastCall < 2) A.text('"היטב הדק"', c.x, c.y - 180, { px: 18, c: '#CFF0C0' });

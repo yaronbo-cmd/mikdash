@@ -28,7 +28,7 @@ function fig(id) {
 const KL = { '🔨': ['23-patish-v4', 0.4, 0], '⛏': ['26-makosh-v4', 0.4, 0], '🪓': ['28-garzen-v4', 0.4, 0], '🪚': ['27-masor-v4', 0.4, 0], '🥄': ['46-kaf-v4', 0.5, 0], '📜': ['41-megila-v4', 0.3, 0],
   '🐂': ['par', 0.9, 0], '🐑': ['keves', 0.9, 0], '🐏': ['keves', 0.9, 0], '🕊': ['ben-yona', 0.9, 0], '🕎': ['menora', 0, 0],
   '🏺': ['52-kad-shemen-v3', 0.5, 0], '🥣': ['42-mizrak-v3', 0.5, 0], '🧹': ['55-magrefa-v3', 0.5, 0], '🏆': ['51-sefel-v3', 0.5, 0], '📯': ['58-chatzotzra-v3', 0.3, 0], '🎺': ['58-chatzotzra-v3', 0.3, 0], '🗝': ['45-mafteach-v3', 0.3, 0], '🔑': ['45-mafteach-v3', 0.3, 0],
-  '🔪': ['56-sakin-v3', 0.4, 0], '🪣': ['54-psachter-v3', 0.5, 0], '🧺': ['k09-sal-netzarim', 0.5, 0], '🫗': ['50-tzlochit-v3', 0.5, 0], '🪜': ['36-sulam-v4', 0.6, 0], '⚱': ['43-machta-v3', 0.6, 0], '🫙': ['52-kad-shemen-v3', 0.5, 0] };
+  '🔪': ['56-sakin-v3', 0.4, 0], '🪣': ['54-psachter-v3', 0.5, 0], '🧺': ['k09-sal-netzarim', 0.5, 0], '🫗': ['50-tzlochit-v3', 0.5, 0], '🪜': ['36-sulam-v4', 0.6, 0], '⚱': ['43-machta-v3', 0.6, 0], '🫙': ['52-kad-shemen-v3', 0.5, 0], '🍽': ['42-mizrak-v3', 0.5, 0] };
 const MZ = ['42-mizrak-v3', 0.5, 0], MH = ['43-machta-v3', 0.6, 0];
 /** one sign, another vessel: by the station that draws it (Tamid 1:4 the pan of the terumah; 7:2 the five vessels; Yoma 3:4 the bowl) */
 const BY = { deshen: { '🥄': MH }, tzvira: { '🥄': MH }, payis: { '🥄': MH }, machta: { '🥄': MH }, dam: { '🏺': MZ }, olah: { '🏺': MZ }, kitot: { '🏺': MZ }, five: { '🏺': MZ }, madaf: { '🏺': MZ }, pach: { '🏺': ['50-tzlochit-v3', 0.5, 0] },

@@ -120,7 +120,7 @@ function placesB(S) {
   sB2.kelim.x = -19; Object.assign(sB2.kelim.cam, { eye: [-10, 24.5, -50.5], aim: [-20, 16.5, -63] });   // (on the court's floor: the east stands hung over the steps down)
   Object.assign(sB3.chotamot, { x: -64, z: 53.4, cam: { eye: [-53, 24, 43.5], aim: [-64, 17.4, 53.4] } });   // (before the south wall: the table stood inside it)
   Object.assign(sB3.chavitin, { x: -14, pan: { x: -12, z: 14 }, cam: { eye: [-2, 27, 26], aim: [-14, 17, 12] } });   // (the bench on the court's flat floor, out of the gate house)
-  Object.assign(sB3.malbish, { z: 53, cam: { eye: [-55, 22.5, 61], aim: [-70, 17.6, 54] } });   // (south of the Ulam's stairs)
+  Object.assign(sB3.malbish, { z: 53, cam: { eye: [-60.5, 20, 54], aim: [-71, 17.8, 52.6] } });   // (south of the Ulam's stairs)
   sB3.nisuch.duchan.x = -11.5;
   Object.assign(sB4.machta, { pour: { x: -50, z: 20 }, stand: { x: -52, z: 24 }, cam: { eye: [-58, 23, 32], aim: [-50, 17, 20] } });   // (beside the ramp's foot, west of it)
   Object.assign(sB.moked, { wicket: { x: -159, z: -58.4 }, cam: { eye: [-150.5, 21.8, -42.5], aim: [-159.4, 18.4, -59] } });   // (R29: from the court, before its small gate to it)

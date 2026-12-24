@@ -199,7 +199,7 @@ export const NITUACH_ACT = stationAct({
   build(A, D, S) {
     if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.1, true); t.position.set(NI.x, FL, NI.z); A.G.add(t); } else A.box(5, 1.1, 2.2, A.mat('#E8E4DA', { flatShading: true }), NI.x, FL + 0.55, NI.z);   // ── tzevet-8 ──
     S.parts = []; for (let i = 0; i < 6; i++) { const b = A.box(0.7, 0.4, 0.6, A.mat('#E8E0CC', { flatShading: true }), NI.x - 1.8 + i * 0.7, FL + 1.3, NI.z); if (TNUOT) { const q = share(i); q.position.set(NI.x - 1.9 + i * 0.76, FL + 1.3, NI.z); q.rotation.y = Math.PI / 2; A.G.remove(b); A.G.add(q); S.parts.push(q); } else S.parts.push(b); }
-    S.k = kohenMesh(A); S.k.position.set(NI.x + 1, FL, NI.z + 2);
+    S.k = kohenMesh(A); if (OR10) { S.k.position.set(NI.x + 1.2, FL, NI.z - 1.9); S.k.rotation.y = 0; } else S.k.position.set(NI.x + 1, FL, NI.z + 2);   // (tzevet-10: behind the table; from this side the cut lay over his head)
   },
   claim(f, A, D, S) {
     if (D.phase === 'cut') { S.path = [{ x: f.x, y: f.y }]; return 'knife'; }
@@ -223,6 +223,7 @@ export const NITUACH_ACT = stationAct({
   },
   hint(D) { return D.phase === 'cut' ? `חתכו בקו אחד דרך המפרק: ${JOINTS[D.nextJoint()] || ''}` : D.phase === 'rinse' ? 'הקישו על צינור לסובב, ואז "פתחו": כל קערה צריכה שלוש שטיפות' : ''; },
   draw(A, D, S) {
+    if (OR10 && S.parts) S.parts.forEach((q, i) => { q.visible = D.phase !== 'cut' || i < D.cuts.length; });   // (a share is there when it is cut)
     if (D.phase === 'cut') {
       const J = jointRects(A, D), y = A.H / 2 + 10;
       if (TNUOT) side8(A, A.W / 2, y); else {
@@ -236,7 +237,7 @@ export const NITUACH_ACT = stationAct({
       panel(A, G.x - 16, G.y - 40, G.s * B.W + 32, G.s * B.H + 56, 'לשכת המדיחין: הצינורות');
       for (const row of B.cells) for (const c of row) {
         const x = G.x + c.x * G.s, y = G.y + c.y * G.s, cx = x + G.s / 2, cy = y + G.s / 2;
-        if (OR10) { slab(A, x, y, G.s, c.x * 7 + c.y * 31 + 3); if (c.kind !== '.') channel(A, cx, cy, G.s, c.kind === 'x' ? 15 : rotm({ I: 5, L: 3, T: 7 }[c.kind], c.r), fl[c.x + ',' + c.y]); const w = B.bowls.find((b) => b[0] === c.x && b[1] === c.y); if (w) basin(A, cx, cy, Math.min(20, G.s * 0.36), Math.min(3, D.washed[c.x + ',' + c.y] | 0), w[2] === 'b' ? '#E9A0FF' : '#FFE9A0'); continue; }   // ── tzevet-10 ──
+        if (OR10) { slab(A, x, y, G.s, c.x * 7 + c.y * 31 + 3); if (c.kind !== '.') channel(A, cx, cy, G.s, c.kind === 'x' ? 15 : rotm({ I: 5, L: 3, T: 7 }[c.kind], c.r), fl[c.x + ',' + c.y]); const w = B.bowls.find((b) => b[0] === c.x && b[1] === c.y); if (w) basin(A, cx, cy, G.s * 0.3, Math.min(3, D.washed[c.x + ',' + c.y] | 0), w[2] === 'b' ? '#E9A0FF' : '#FFE9A0'); continue; }   // ── tzevet-10 ──
         A.rr(x + 2, y + 2, G.s - 4, G.s - 4, 8, 'rgba(240,236,224,.12)');
         if (c.kind === '.') continue;
         const open = c.kind === 'x' ? 15 : rotm({ I: 5, L: 3, T: 7 }[c.kind], c.r), wet = fl[c.x + ',' + c.y];
@@ -259,7 +260,7 @@ function side8(A, cx, y) {
   g.fillStyle = '#F4EADB'; for (let i = 0; i < 29; i++) { g.beginPath(); g.ellipse(cx - 290 + i * 20.7, y, 8.5, 6, 0, 0, 7); g.fill(); } g.restore(); g.save(); g.lineWidth = 2; g.strokeStyle = 'rgba(90,34,26,.7)'; g.stroke(o); g.restore();
 }
 const rotm = (m, r) => { let v = m; for (let i = 0; i < (r & 3); i++) v = ((v << 1) | (v >> 3)) & 15; return v; };
-function grid(A, D) { const B = D.board, s = Math.min(78, (A.H - 260) / B.H, (A.W - 360) / B.W); return { s, x: A.W / 2 - (s * B.W) / 2, y: 190 }; }
+function grid(A, D) { const B = D.board, s = Math.min(OR10 ? 128 : 78, (A.H - (OR10 ? 340 : 260)) / B.H, (A.W - 360) / B.W); return { s, x: A.W / 2 - (s * B.W) / 2, y: 190 }; }
 function cellAt(A, D, f) { const G = grid(A, D), x = Math.floor((f.x - G.x) / G.s), y = Math.floor((f.y - G.y) / G.s); return D.board.cells[y] && D.board.cells[y][x] ? { x, y } : null; }
 function jointRects(A, D) { const n = D.nCuts, y = A.H / 2 + 10; return Array.from({ length: n }, (_, i) => ({ x: A.W / 2 - 250 + (500 / (n - 1 || 1)) * i, y })); }
 

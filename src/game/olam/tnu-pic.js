@@ -183,3 +183,11 @@ export function street(A, y, off, lit) {
     win(x + w * 0.28, y - h * 0.62, 6, 11); win(x + w * 0.7, y - h * 0.62, 6, 11); g.fillStyle = '#3E2A18'; g.fillRect(x + w * 0.42, y - 34, 19, 34); g.fillStyle = 'rgba(255,210,140,.2)'; g.fillRect(x + w * 0.42 + 9, y - 34, 1, 34); }
   const e = g.createLinearGradient(0, y, 0, y + 90); e.addColorStop(0, '#5A4A36'); e.addColorStop(1, 'rgba(30,24,18,.0)'); g.fillStyle = e; g.fillRect(0, y, A.W, 90); g.restore();
 }
+/** ── tzevet-10 ── a gate in a court wall: dressed stones, a lintel, the light of the court through it when somebody goes there; (x, y) = its threshold */
+export function portal(A, x, y, h, lit) {
+  const g = A.g, w = h * 0.62, W = h * 1.1, T = h * 1.24; g.save(); g.translate(x, y); g.fillStyle = 'rgba(30,20,8,.35)'; g.beginPath(); g.ellipse(6, 2, W * 0.62, h * 0.08, 0, 0, 7); g.fill();
+  const rows = 6, c = ['#D9C9A4', '#CDBB93', '#E2D4B3', '#C6B48C']; for (let r = 0; r < rows; r++) for (let k = 0; k < 4; k++) { const q = (r % 2) * 0.5, x0 = Math.max(-W / 2, -W / 2 + (k - q) * W / 3.5), x1 = Math.min(W / 2, -W / 2 + (k + 1 - q) * W / 3.5); if (x1 - x0 < 2) continue; g.fillStyle = c[(r * 3 + k) % 4]; g.fillRect(x0, -T + r * T / rows, x1 - x0 - 1, T / rows - 1); g.fillStyle = 'rgba(255,250,232,.4)'; g.fillRect(x0, -T + r * T / rows, x1 - x0 - 1, 1.6); }
+  const l = g.createLinearGradient(0, -h, 0, 0); l.addColorStop(0, lit ? '#FFF3CC' : '#2A1E12'); l.addColorStop(1, lit ? '#E8C27A' : '#4A3824'); g.fillStyle = l; g.fillRect(-w / 2, -h, w, h); g.fillStyle = '#EADFC2'; g.fillRect(-w * 0.72, -h * 1.12, w * 1.44, h * 0.13); g.fillStyle = 'rgba(70,52,28,.5)'; g.fillRect(-w * 0.72, -h, w * 1.44, 2);
+  for (const s of [-1, 1]) { g.fillStyle = '#7A5028'; g.beginPath(); g.moveTo(s * w / 2, -h); g.lineTo(s * w * 0.33, -h * 0.95); g.lineTo(s * w * 0.33, -h * 0.03); g.lineTo(s * w / 2, 0); g.fill(); g.strokeStyle = '#C99A48'; g.lineWidth = 1.4; for (const u of [0.25, 0.5, 0.75]) { g.beginPath(); g.moveTo(s * w / 2, -h * u); g.lineTo(s * w * 0.34, -h * u * 0.96); g.stroke(); } }
+  g.fillStyle = '#CDBE98'; g.fillRect(-w * 0.6, -3, w * 1.2, 6); g.restore();
+}

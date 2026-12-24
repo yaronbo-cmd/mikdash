@@ -19,7 +19,7 @@ import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-
 import * as THREE7 from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
-import { table, tablet, beam } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
+import { table, tablet, beam, portal } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7, 10 ──
 import { TMUNA, man } from '../dmuyot/tmuna.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP } from './m-shana.js';
@@ -555,6 +555,14 @@ export const HAKHEL_ACT = stationAct({
       const f = A.has('beam');
       D.beams.forEach((b, i) => { if (b.used) return; const p = f && f.data.i === i ? f : beamAt(A, i, n); notch(A, p.x, p.y, b.s, true, 'rgba(200,150,90,.95)'); });
       return;
+    }
+    if (OR && TMUNA && D.phase === 'gather') {   // ── tzevet-10 ── (three walls' gates open on the court; the groups stand outside in their own bodies)
+      const PEOPLE = { men: ['ole-regel', 'ole-regel-kehe', 'ole-regel'], women: ['isha-ola-regel', 'olat-regel', 'naara-chag'], kids: ['yalda-a', 'yeled-kehe', 'yalda-b'], elders: ['ole-regel-zaken', 'ole-regel-zaken', 'ole-regel-kehe'] };
+      for (const p of Object.keys(PASS)) { const g = { x: A.W * PASS[p].x, y: A.H * PASS[p].y }; portal(A, g.x, g.y + 44, 92, D.groups.some((q) => q.p === p)); if (D.waves > 1) for (const [k, y] of [['א', -20], ['ב', 22]]) A.text(k, g.x, g.y + y, { px: 18, c: '#FFE9A0' }); }
+      const crowd = (g, x, y, k) => PEOPLE[g.id].forEach((id, j) => man(A, id, k ? 'walk' : 'idle', x + (j - 1) * 30, y + (j === 1 ? 6 : 0), g.id === 'kids' ? 64 : 88, { ph: j * 1.9 + g.id.length, yaw: k ? 0.9 : 0.3 * (j - 1) }));
+      const f = A.has('group'); D.groups.forEach((g, i) => { if (f && f.data.g === i) return; const q = GATE[g.gate], o = { x: A.W * q.x + (i === 3 ? 90 : 0), y: A.H * q.y }; if (g.p) { const t = { x: A.W * PASS[g.p].x, y: A.H * PASS[g.p].y + (D.waves > 1 ? (g.w === 1 ? -20 : 20) : 0) }; A.seg(o, t, 'rgba(255,230,150,.7)', 4, [10, 8]); crowd(g, t.x - 74, t.y + 44, 0); } else { A.disc(o.x, o.y + 4, 46, 'rgba(255,240,205,.22)', '#E9C46A', 2); crowd(g, o.x, o.y + 36, 0); } });
+      if (f) crowd(D.groups[f.data.g], f.x, f.y + 40, 1);
+      S.go = bigBtn(A, A.right().x, A.right().y, '📯', 'תקעו', D.groups.every((g) => g.p)); return;
     }
     if (D.phase === 'gather') {
       A.rr(A.W * 0.5, A.H * 0.5, A.W * 0.22, A.H * 0.37, 16, 'rgba(200,180,140,.25)', '#E9C46A', 2);

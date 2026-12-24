@@ -7,12 +7,14 @@ import { bundleMesh } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
 export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, midSave, midGet, finishAct, LIFT, tag } from '../h157/kit157.js';
 import { quiet as quiet157 } from '../h157/kit157.js';
+import { OR } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; let N10 = 0;
 export const S2 = BOOK.sB2;
 export const visitOf = (X, k) => { try { const p = X.M.st.plays || {}; return (p[k + '1'] | 0) + (p[k + '2'] | 0) + (p[k + '3'] | 0); } catch (e) { return 0; } };
 export const BARK = { teena: '#A7A39C', egoz: '#6B4A2E', shemen: '#8A6A3A', zayit: '#8F9A88', gefen: '#5A3E2A' };
 /** a log lying along x (its thickness 1..3 → radius) */
 export function logMesh(A, w, thick = 2, len = 3.2, crack = false) {
   const T = A.T, r = 0.13 + 0.07 * thick;
+  if (OR && !crack) { const m = logMesh10(len, r, BARK[w] || '#8A6A3A', (N10 = (N10 + 1) % 23)); m.geometry.rotateZ(-Math.PI / 2); m.rotation.z = Math.PI / 2; A.G.add(m); return m; }   // ── tzevet-10 ── (they were eight-sided posts)
   const m = new T.Mesh(new T.CylinderGeometry(r, r * 1.05, len, 8), A.mat(BARK[w] || '#8A6A3A', { flatShading: true }));
   m.rotation.z = Math.PI / 2; m.castShadow = true;
   if (crack) { const c = new T.Mesh(new T.BoxGeometry(len * 0.6, 0.04, 0.05), A.mat('#1A120A')); c.position.set(0, r * 0.95, 0); m.add(c); c.rotation.z = -Math.PI / 2; }

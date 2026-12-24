@@ -19,7 +19,7 @@
  */
 import { coil } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { dab } from '../olam/tnu-pic.js';
-import { OR } from '../olam/tnu-or.js';
+import { OR } from '../olam/tnu-or.js'; import { sealFoot } from '../olam/tnu-props.js';
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -228,7 +228,7 @@ export function traceTex(T, trace, size = 4) {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
 }
 function champion(X, Mt, D, won) {
-  const [x, z] = S12.champion; box(X, Mt.y12stone, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h135-seal';
+  const [x, z] = S12.champion; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y12stone, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h135-seal';
   if (won) { const T = X.THREE, c = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.12, 20), Mt.y12gold); c.position.set(x, F + 1.48, z); D.add(c); }
 }
 function clear(G) { while (G.children.length) { const c = G.children[0]; G.remove(c); c.traverse && c.traverse((o) => { if (o.geometry && o.geometry !== (SH12.X && SH12.X.props.geo.box)) { try { o.geometry.dispose(); } catch (e) { /* */ } } if (o.material && o.material.map && o.material.map.isCanvasTexture) { try { o.material.map.dispose(); } catch (e) { /* */ } } }); } }

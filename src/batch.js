@@ -362,9 +362,10 @@ export class Batch {
   add(key, geo, base, opt = {}) {
     const m = this.mats[key];
     if (!m) throw new Error('unknown material ' + key);
+    const own = geo.userData && geo.userData.uv10 && geo.attributes.uv;   // ── tzevet-10 ── (a log's sawn end brings its own rings)
     let g = geo.index ? geo.toNonIndexed() : geo;
     if (!g.attributes.normal) g.computeVertexNormals();
-    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal') g.deleteAttribute(a);
+    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal' && !(own && a === 'uv')) g.deleteAttribute(a);
     const pos = g.attributes.position.array, nor = g.attributes.normal.array, n = pos.length / 3, tile = m.tile || 10;
     let b = base;
     if (b === undefined) { b = Infinity; for (let i = 1; i < pos.length; i += 3) if (pos[i] < b) b = pos[i]; }
@@ -381,7 +382,7 @@ export class Batch {
       else { u = nz > 0 ? x : -x; v = y; }
       uv[2 * i] = u / tile + uo; uv[2 * i + 1] = v / tile + vo;
     }
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (!own) g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.setAttribute('aBase', new THREE.BufferAttribute(ab, 1));
     g.clearGroups();
     (this.lists[key] || (this.lists[key] = [])).push(g);

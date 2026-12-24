@@ -365,7 +365,7 @@ export function buildTemple(B, P) {
   for (const [px, pz] of [[112, -58], [128, -58], [112, -42], [128, -42]]) {
     let lay = 0;
     for (const n of [5, 4, 3]) {
-      for (let k = 0; k < n; k++) { if (OR) { const q = logGeo(7.6 + 0.8 * Math.sin(k * 5 + lay + px), 0.36, px + pz + lay * 7 + k, 12, 5), o = 0.2 * Math.sin(k * 7 + lay * 3); for (const [g, m] of [[q.body, 'log9'], ...q.caps.map((c) => [c, 'logEnd9'])]) { g.translate(px + o, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(m, g, -999); } continue; } const g = new THREE.CylinderGeometry(0.38, 0.38, 8, 7); g.rotateZ(Math.PI / 2); g.translate(px, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(OR ? 'log9' : 'cedar', g, -999); }
+      for (let k = 0; k < n; k++) { if (OR) { const q = logGeo(7.6 + 0.8 * Math.sin(k * 5 + lay + px), 0.36, px + pz + lay * 7 + k, 18, 5), o = 0.2 * Math.sin(k * 7 + lay * 3); for (const [g, m] of [[q.body, 'log9'], ...q.caps.map((c) => [c, 'logEnd9'])]) { g.translate(px + o, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(m, g, -999); } continue; } const g = new THREE.CylinderGeometry(0.38, 0.38, 8, 7); g.rotateZ(Math.PI / 2); g.translate(px, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(OR ? 'log9' : 'cedar', g, -999); }
       lay++;
     }
   }

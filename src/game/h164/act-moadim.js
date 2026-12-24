@@ -27,6 +27,7 @@ import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
+import { boardPic, sheetPic, troughPic, ovenPic } from '../olam/tnu-batzek.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
 /* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
@@ -79,6 +80,10 @@ const boardPx = (A) => Math.min((A.W - 260) / 9, (A.H - 260) / 6);   // (px per 
 const cornerAt = (A, D, i) => { const u = boardPx(A), cx = A.W / 2, cy = A.H / 2 + 20, hw = (D.len * u) / 2, hh = (D.wid * u) / 2; return { x: cx + (i % 2 ? hw : -hw), y: cy + (i < 2 ? -hh : hh), sx: i % 2 ? 1 : -1, sy: i < 2 ? -1 : 1 }; };
 function doughSheet(A, cx, cy, len, wid, u, horns, o = {}) {
   const w = len * u, h = wid * u;
+  if (OR && A.g) {   // ── tzevet-10 ── (olam/tnu-batzek.js)
+    const g = A.g; if (horns) horns.forEach((L, i) => { if (L == null) return; const x = cx + (i % 2 ? w / 2 : -w / 2), y = cy + (i < 2 ? -h / 2 : h / 2), e = (L / 4) * u * 0.7, sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1; g.save(); g.lineCap = 'round'; g.strokeStyle = o.fill ? '#7A4212' : '#A8854C'; g.lineWidth = 17; g.beginPath(); g.moveTo(x - sx * 14, y - sy * 14); g.quadraticCurveTo(x, y, x + sx * e, y + sy * e); g.stroke(); g.strokeStyle = o.fill ? '#CC8A44' : '#F1DDAE'; g.lineWidth = 13; g.stroke(); g.strokeStyle = 'rgba(255,250,228,.5)'; g.lineWidth = 3; g.stroke(); g.restore(); });
+    sheetPic(g, cx, cy, w, h, { baked: !!o.fill }); return;
+  }
   A.rr(cx - w / 2, cy - h / 2, w, h, Math.min(w, h) * 0.25, o.fill || '#E8CC94', o.line || '#9A6A2A', 2);
   if (horns) horns.forEach((L, i) => { if (L == null) return; const x = cx + (i % 2 ? w / 2 : -w / 2), y = cy + (i < 2 ? -h / 2 : h / 2), e = (L / 4) * u * 0.7; A.seg({ x, y }, { x: x + (i % 2 ? e : -e), y: y + (i < 2 ? -e : e) }, o.fill || '#E8CC94', 12); });
 }
@@ -137,11 +142,12 @@ export const SHTEI_ACT = stationAct({
   draw(A, D, S) {
     const u = boardPx(A);
     if (D.phase === 'rise') {
-      const ox = OVEN_X(A), oy = A.H / 2; A.disc(ox - 20, oy, 90, '#3A1A0A', '#8A4A1A', 6); for (let i = 0; i < 5; i++) flame(A, ox - 70 + i * 16, oy + 30, 0.6, { ph: i });
+      const ox = OVEN_X(A), oy = A.H / 2; if (OR && A.g) ovenPic(A.g, ox - 10, oy + 96, 190, A.t); else { A.disc(ox - 20, oy, 90, '#3A1A0A', '#8A4A1A', 6); for (let i = 0; i < 5; i++) flame(A, ox - 70 + i * 16, oy + 30, 0.6, { ph: i }); }
       const tx = ox + 120 + S.dist * A.W * 0.45, ty = A.H / 2 + 60, hd = 30 + 70 * clamp(D.h, 0, 1.1);
+      if (OR && A.g) troughPic(A.g, tx, ty, 190, 62, hd, () => { const g = A.g, m = Math.floor(clamp(D.h, 0, 1.1) * 12); for (let i = 0; i < m; i++) { const bx = tx - 66 + ((i * 37) % 132), by = ty + 6 - hd * 0.7 + ((i * 23) % Math.max(10, hd * 0.65)), r = 3 + (i % 3) * 1.4 + (D.fizzed ? 2 * Math.abs(Math.sin(A.t * 20 + i)) : 0); g.fillStyle = 'rgba(255,250,228,.7)'; g.beginPath(); g.arc(bx, by, r, 0, 7); g.fill(); g.strokeStyle = 'rgba(150,108,50,.55)'; g.lineWidth = 1.2; g.beginPath(); g.arc(bx, by, r, 0.2, 2.6); g.stroke(); } }); else {
       A.rr(tx - 90, ty, 180, 60, 18, '#7A5030', '#3A2010', 3);
       A.rr(tx - 80, ty - hd + 10, 160, hd, Math.min(60, hd / 2), '#EED7A6', '#A07A40', 2);
-      const nb = Math.floor(clamp(D.h, 0, 1.1) * 9); for (let i = 0; i < nb; i++) { const bx = tx - 60 + ((i * 37) % 120), by = ty - hd * 0.6 + ((i * 23) % Math.max(10, hd * 0.6)); A.disc(bx, by, 3 + (i % 3) + (D.fizzed ? 2 * Math.abs(Math.sin(A.t * 20 + i)) : 0), null, 'rgba(140,100,50,.7)', 1.5); }
+      const nb = Math.floor(clamp(D.h, 0, 1.1) * 9); for (let i = 0; i < nb; i++) { const bx = tx - 60 + ((i * 37) % 120), by = ty - hd * 0.6 + ((i * 23) % Math.max(10, hd * 0.6)); A.disc(bx, by, 3 + (i % 3) + (D.fizzed ? 2 * Math.abs(Math.sin(A.t * 20 + i)) : 0), null, 'rgba(140,100,50,.7)', 1.5); } }
       if (D.li === 1 && D.loaves[0]) loaf(A, A.W - 125, 195, 130, 38);
       S.take = bigBtn(A, A.right().x, A.right().y, '🍞', 'ללוח'); return;
     }
@@ -157,11 +163,13 @@ export const SHTEI_ACT = stationAct({
       return;
     }
     const cx = A.W / 2, cy = A.H / 2 + 20;
+    if (OR && A.g) boardPic(A.g, cx, cy, SH.BL * u, SH.BW * u); else {
     A.rr(cx - (SH.BL * u) / 2, cy - (SH.BW * u) / 2, SH.BL * u, SH.BW * u, 6, '#B08452', '#5A3A1A', 4);   // the board (7×4 tefachim)
     for (let k = 1; k < 6; k++) A.seg({ x: cx - (SH.BL * u) / 2 + 6, y: cy - (SH.BW * u) / 2 + k * (SH.BW * u) / 6 }, { x: cx + (SH.BL * u) / 2 - 6, y: cy - (SH.BW * u) / 2 + k * (SH.BW * u) / 6 }, 'rgba(90,58,26,.25)', 1);   // (the wood's grain)
+    }
     if (D.phase !== 'bake') doughSheet(A, cx, cy, D.len, D.wid, u, D.phase === 'horns' ? D.horns : null);
     else loaf(A, cx, cy, D.len * u, D.wid * u * 0.6);
-    const hf = A.has('horn'); if (hf) A.seg(hf.data.c, hf, '#E8CC94', 12);
+    const hf = A.has('horn'); if (hf && OR && A.g) { A.seg(hf.data.c, hf, '#A8854C', 17); A.seg(hf.data.c, hf, '#F1DDAE', 13); } else if (hf) A.seg(hf.data.c, hf, '#E8CC94', 12);
     if (D.loaves[0] && D.li === 1) { const L = D.loaves[0]; doughSheet(A, 130, A.H / 2 + 20, L.len, L.wid, u * 0.35, L.horns, { fill: '#D9A05B', line: '#7A4A18' }); }
     if (D.phase === 'shape') S.lay = bigBtn(A, A.W - 90, A.H / 2 - 40, '✋', 'הנחתי', true, 36);
     if (D.phase === 'bake') S.bake = bigBtn(A, A.right().x, A.right().y, '🔥', 'לתנור');

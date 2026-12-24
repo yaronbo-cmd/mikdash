@@ -37,8 +37,10 @@ const BY = { deshen: { '🥄': MH }, tzvira: { '🥄': MH }, payis: { '🥄': MH
   birkat: { '🏺': ['49-kuz-v3', 0.5, 0], '🥣': ['47-bazach-v3', 0.5, 0], '🧺': ['48-teni-v3', 0.5, 0], '🍳': MH }, tekiot: { '🏪': ['k02-duchan-kadim', 0.6, 0], '🏠': ['k20-bayit-even', 0.6, 0], '🌾': ['k17-sakei-tvua', 0.4, 0] }, tekiotrh: { '📯': ['76-shofar-nedava-v3', 0.3, 0] } };
 const kliOf = (e, kind) => (BY[kind] && BY[kind][e]) || KL[e] || null;
 const KM = new Map();
+// ── tzevet-10 ── (one vessel that was slow to arrive kept every other picture waiting behind it: whoever is ready goes first)
+const kliG = (id) => { let g = KM.get(id); if (!g) { g = kliMesh(id, { shadow: false }); KM.set(id, g); } return g; };
 function shootKli(J, R) {
-  const [id, yaw, tilt] = J.m; let g = KM.get(id); if (!g) { g = kliMesh(id, { shadow: false }); KM.set(id, g); }
+  const [id, yaw, tilt] = J.m; const g = kliG(id);
   const K = g.userData.kli; if (K.err) { J.pic.bad = true; return true; } if (!K.loaded) return false;
   g.position.set(0, 0, 0); g.rotation.set(tilt, yaw, 0); SC.add(g); g.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() * 0.42;
@@ -70,7 +72,7 @@ function snap(J, R, cam) {
 }
 function loop() {
   const R = globalThis.__T && globalThis.__T.renderer;
-  if (R && JOBS.length) { if (!RT) setup(); try { const i = JOBS.findIndex((J) => { if (J.kli) return true; const F = fig(J.id); return F.loaded || F.err; }); if (i >= 0) { const J = JOBS[i]; if (shoot(J, R)) JOBS.splice(i, 1); } } catch (e) { const J = JOBS.shift(); if (J) J.pic.bad = true; console.warn('[tmuna]', e && e.message); } }
+  if (R && JOBS.length) { if (!RT) setup(); try { const i = JOBS.findIndex((J) => { if (J.kli) { const K = kliG(J.m[0]).userData.kli; return !K || K.loaded || K.err; } const F = fig(J.id); return F.loaded || F.err; }); if (i >= 0) { const J = JOBS[i]; if (shoot(J, R)) JOBS.splice(i, 1); } } catch (e) { const J = JOBS.shift(); if (J) J.pic.bad = true; console.warn('[tmuna]', e && e.message); } }
   if (JOBS.length) requestAnimationFrame(loop); else on = false;
 }
 function pic(id, act, yaw, reach, big) {
@@ -96,8 +98,8 @@ export function man(A, id, act, x, y, h, o = {}) {
 /** the thing itself in place of its emoji; false = there is no model for it */
 function kliPic(A, e, x, y, px) {
   const m = kliOf(e, A.kind7); if (!m || !kelimOn()) return false; let P = PIC.get('kli:' + m[0]);
-  if (!P) { P = { f: [], n: 1, bad: false }; PIC.set('kli:' + m[0], P); JOBS.push({ kli: e, m, k: 0, n: 1, pic: P }); if (!on) { on = true; requestAnimationFrame(loop); } }
-  if (P.bad) return false; const c = P.f[0]; if (!c) return true;
+  if (!P) { P = { f: [], n: 1, bad: false, t0: performance.now() }; PIC.set('kli:' + m[0], P); JOBS.push({ kli: e, m, k: 0, n: 1, pic: P }); if (!on) { on = true; requestAnimationFrame(loop); } }
+  if (P.bad) return false; const c = P.f[0]; if (!c) return performance.now() - P.t0 < 1500;   /* (after a moment without it the old sign stands in, never an empty place) */
   const g = A.g, w = px * 1.5, h = w * H / W; g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(c, x - w / 2, y - h / 2, w, h); g.restore(); return true;
 }
 /** the robe a station asked for → which of our people (white = a kohen; a coloured one = one of the pilgrims, each his own) */

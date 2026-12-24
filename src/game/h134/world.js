@@ -14,7 +14,7 @@
  * the bench, the stand and the shelves too. The old game's 'karnot' model stays hidden (stages.stageOwn): this world draws the horns.
  *   SH11 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · hornGroup(X, c, st, o) · wallsAt11 · floorAt11
  */
-import { OR } from '../olam/tnu-or.js'; import { woodEnd, lump } from '../olam/tnu-even.js'; import { wickerBasket } from '../olam/tnu-props.js';   // ── tzevet-10 ──
+import { OR } from '../olam/tnu-or.js'; import { woodEnd, lump } from '../olam/tnu-even.js'; import { wickerBasket, sealFoot } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -150,7 +150,7 @@ function workshop(X, Mt, D, st) {
   void T;
 }
 function champion(X, Mt, D, won) {
-  const [x, z] = S11.champion, F = S11.floor; box(X, Mt.y11white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h134-seal';
+  const [x, z] = S11.champion, F = S11.floor; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y11white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h134-seal';
   if (won) { const T = X.THREE, c = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.12, 20), mats11(X).y10gold); c.position.set(x, F + 1.48, z); c.name = 'h134-seal-gold'; D.add(c); }
 }
 function clear(G) { while (G.children.length) { const c = G.children[0]; G.remove(c); c.traverse && c.traverse((o) => { if (o.geometry && o.geometry !== (SH11.X && SH11.X.props.geo.box)) { try { o.geometry.dispose(); } catch (e) { /* */ } } }); } }

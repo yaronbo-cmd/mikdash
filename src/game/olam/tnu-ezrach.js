@@ -39,6 +39,8 @@ export function share(i) {
   return g;
 }
 
+// ── tzevet-10 ── the two hands lie under what they hold, also in a step or a turn (the jug went along beside an empty hand)
+const under = (g, k) => { const R = new THREE.Vector3(), L = new THREE.Vector3(), w = /kelim|sefalim|mincha/.test(k) ? 0.24 : 0.42; g.userData.dmutReach = () => { g.updateWorldMatrix(true, false); return { R: g.localToWorld(R.set(-w, 1.78, 0.58)), L: g.localToWorld(L.set(w, 1.78, 0.58)) }; }; };
 export function crewOf(A, m) {
   if (!TNUOT || !dmutOn()) return;
   const C = CAST_B[m.k], own = (A.men7 || []).map((g) => g.position), y0 = own.length ? own[0].y : null, S = { men: [], walk: [], side: [] };
@@ -49,7 +51,7 @@ export function crewOf(A, m) {
       const y = floorAt(A, x, z, y0); if (y == null) continue;
       const g = add(A, id(w), x, y, z, yaw, DO[act] || null), nn = S.men.push(g);
       // ── tzevet-10 ── (what is in their hands: olam/tnu-masa.js)
-      if (act === 'carry' && m.k !== 'evarim') { const q = burden(m.k, nn); if (q) { q.position.set(0, 1.95, 0.62); g.add(q); } }
+      if (act === 'carry' && m.k !== 'evarim') { const q = burden(m.k, nn); if (q) { q.position.set(0, 1.95, 0.62); g.add(q); under(g, m.k); } }
       if (act === 'blow') { const q = blower(A, g, nn); if (q) (S.tick || (S.tick = [])).push(q); }
     }
     for (const [w, k, road] of C.l || []) {
@@ -60,7 +62,7 @@ export function crewOf(A, m) {
   }
   const key = Object.keys(AIDES).find((k) => String(m.k || '').startsWith(k) || String(m.id || '').startsWith(k));
   if (key && !C) { const [ids, act] = AIDES[key]; ids.forEach((q, i) => S.side.push({ g: add(A, q, 0, -500, 0, 0, null), sd: i ? 1 : -1, act, set: false })); }
-  if (m.k === 'evarim' && own.length) { S.lead = A.men7[0]; S.line = S.men.splice(0); S.line.forEach((g, i) => { g.userData.dmutAct = null; const q = share(i); q.position.set(0, 1.95, 0.62); g.add(q); }); }   // (they walk behind the child, each with his own share)
+  if (m.k === 'evarim' && own.length) { S.lead = A.men7[0]; S.line = S.men.splice(0); S.line.forEach((g, i) => { g.userData.dmutAct = null; const q = share(i); q.position.set(0, 1.95, 0.62); g.add(q); under(g, 'evarim'); }); }   // (they walk behind the child, each with his own share)
   if (S.men.length || S.walk.length || S.side.length || S.line) A.crew7 = S;
 }
 const _d = new THREE.Vector3();

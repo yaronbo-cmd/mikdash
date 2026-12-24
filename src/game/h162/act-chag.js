@@ -18,7 +18,7 @@ import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { roast, mill, sieve, earGeo } from '../olam/tnu-omer.js';   // ── tzevet-10 ──
-import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
+import { bowl } from '../olam/tnu-pic.js'; import { shelves, jugPic, waxPic, spits, rockPic, altarStack, doorPic } from '../olam/tnu-pach.js';   // ── tzevet-7 ──
 import { trumpet7 } from './act-shabbat.js';
 import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
 import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from './m-chag.js';
@@ -306,6 +306,12 @@ export const PACH_ACT = stationAct({
   snapAt: ['found', 'lightOut'],
   hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: גררו ממנו שמן לכל נר, והקישו להדליק' : 'גררו שמן מן הפך (בפינה) לכל אחד משבעת הנרות, והקישו להדליק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה למעלה, אל הנדבך' }[D.phase] || ''; },
   draw(A, D, S) {
+    if (D.phase === 'search' && OR10 && A.g) {   // ── tzevet-10 ── (olam/tnu-pach.js)
+      const P = D.jugs.map((j, i) => jugAt(A, D, i)), R = {}; P.forEach((p) => { const r = R[p.y] || (R[p.y] = { x0: 1e9, x1: -1e9, y: p.y + 40 }); r.x0 = Math.min(r.x0, p.x - 50); r.x1 = Math.max(r.x1, p.x + 50); }); shelves(A.g, Object.values(R));
+      D.jugs.forEach((j, i) => { const p = P[i], u = j.up ? 9 : 0; jugPic(A.g, p.x, p.y - u, 80, { seed: i * 7 + 3, dust: j.dust === 'whole' ? 'whole' : 'wiped', wax: j.up ? j.wax === 'whole' ? 'whole' : 'broken' : null, sel: i === S.sel }); });
+      D.jugs.forEach((j, i) => { if (!j.lens) return; const p = P[i], g = A.g, x = p.x + 26, y = p.y - 52; g.save(); g.strokeStyle = 'rgba(255,230,170,.7)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p.x, p.y - 50); g.lineTo(x - 10, y + 8); g.stroke(); g.fillStyle = 'rgba(30,18,10,.92)'; g.beginPath(); g.arc(x, y, 23, 0, 7); g.fill(); g.strokeStyle = '#D9B24A'; g.lineWidth = 3; g.stroke(); g.restore(); waxPic(A.g, x, y, 17, j.wax === 'whole', j.seal === 'kg' ? 'kg' : j.seal === 'other' ? 'other' : null, i + 2); });
+      S.take = S.sel != null && D.jugs[S.sel].lens ? bigBtn(A, A.right().x, A.right().y, '🏺', 'זה הפך') : null; return;
+    }
     if (D.phase === 'search') {
       D.jugs.forEach((j, i) => { const p = jugAt(A, D, i); A.rr(p.x - 26, p.y - 34, 52, 68, 18, j.up ? 'rgba(170,120,70,.98)' : 'rgba(140,100,60,.9)', i === S.sel ? '#FFD24A' : '#5A3A1A', i === S.sel ? 4 : 2); /* r1: seen at first glance — an untouched jug wears a thick even grey coat with specks; a touched one has the coat wiped through by
    fingers: three dark clean streaks down its shoulder */
@@ -315,10 +321,21 @@ else { A.rr(p.x - 24, p.y - 32, 48, 34, 10, 'rgba(205,205,195,.55)'); for (let d
     }
     if (D.phase === 'menorah') {
       A.rr(0, 0, A.W, A.H, 0, `rgba(10,8,5,${0.8 - 0.06 * D.lit.length})`);   /* the Heichal dark, the gold menorah gone (the Hasmoneans found none): the seven iron spits' light alone */
+      if (OR10 && A.g) {   // ── tzevet-10 ── (olam/tnu-pach.js)
+        const g = A.g, P = [0, 1, 2, 3, 4, 5, 6].map((i) => lampAt(A, i)), f = A.has('oil'), hx = A.W * 0.85, hy = A.H - 88; D.lit.forEach((i) => { const p = P[i], q = g.createRadialGradient(p.x, p.y - 14, 4, p.x, p.y - 14, 150); q.addColorStop(0, 'rgba(255,190,90,.34)'); q.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = q; g.fillRect(p.x - 150, p.y - 164, 300, 300); });
+        spits(g, P, A.H - 104, D.lamps); D.lit.forEach((i) => flame(A, P[i].x, P[i].y - 3, 0.5, { ph: i }));
+        if (!f) jugPic(g, hx, hy, 84, { seed: 3, open: 1 }); else { const over = P.find((p) => Math.abs(p.x - f.x) < 40 && Math.abs(p.y - f.y) < 60), x = over ? over.x + 34 : f.x, y = over ? over.y - 48 : f.y; jugPic(g, x, y, 74, { seed: 3, open: 1, tilt: over ? -1.75 : -0.35 }); if (over) { g.save(); g.strokeStyle = 'rgba(222,190,70,.95)'; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 33, y + 6); g.quadraticCurveTo(over.x - 3, y + 14, over.x - 2, over.y + 3); g.stroke(); g.restore(); } } return;
+      }
       for (let i = 0; i < 7; i++) { const p = lampAt(A, i); A.seg({ x: p.x, y: p.y + 10 }, { x: p.x, y: A.H - 130 }, '#4A4A50', 6); A.seg({ x: p.x, y: p.y + 20 }, { x: p.x, y: A.H - 140 }, 'rgba(140,100,60,.6)', 3); A.disc(p.x, p.y + 6, 14, '#5A5A60', '#9A9AA0', 2); if (D.lamps[i] > 0) A.disc(p.x, p.y + 6, 10 * clamp(D.lamps[i], 0, 1), '#D9C060'); if (D.lit.includes(i)) flame(A, p.x, p.y, 0.5, { ph: i }); }
       A.text('🏺', A.W * 0.85, A.H - 80, { px: 46 }); const f = A.has('oil'); if (f) { A.seg({ x: A.W * 0.85, y: A.H - 100 }, f, 'rgba(217,192,96,.8)', 4); A.text('🏺', f.x, f.y, { px: 30 }); } return;
     }
     // the altar: its courses (the new ones whole), the chamber's door on the left
+    if (OR10 && A.g) {   // ── tzevet-10 ── (olam/tnu-pach.js)
+      const g = A.g; altarStack(g, A.W / 2, 140, D.course, A.t);
+      if (D.phase === 'carry') { doorPic(g, 24, A.H / 2 - 60, 84, 128); A.text('הלשכה', 66, A.H / 2 + 90, { px: 14 }); for (let i = D.carried + (A.has('stoneOut') ? 1 : 0); i < D.carry; i++) rockPic(g, A.W * 0.62 + (i % 2) * 70 + 30, A.H - 150 + Math.floor(i / 2) * 60 + 22, 64, 46, i + 5, 1); const f = A.has('stoneOut'); if (f) rockPic(g, f.x, f.y, 66, 48, D.carried + 5, 1); return; }
+      D.stones.forEach((s, i) => { if (s.used) return; const p = stoneAt(A, D, i), f = A.has('stone'), drag = f && f.data.i === i && f.data.moved > 30, q = drag ? f : p; g.save(); g.fillStyle = `rgba(0,0,0,${drag ? 0.2 : 0.4})`; g.beginPath(); g.ellipse(q.x + 3, q.y + (drag ? 44 : 25), 38, 8, 0, 0, 7); g.fill(); g.restore(); rockPic(g, q.x, q.y, 84, 54, i * 3 + 2); if (s.flaw != null) { const dx = q.x - 40 + 80 * s.flaw; g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(92,78,58,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(dx - 1, q.y - 15); g.lineTo(dx - 4, q.y - 3); g.lineTo(dx, q.y + 3); g.lineTo(dx - 3, q.y + 13); g.stroke(); g.strokeStyle = 'rgba(255,255,248,.75)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(dx + 2, q.y - 14); g.lineTo(dx - 1, q.y - 3); g.lineTo(dx + 3, q.y + 3); g.lineTo(dx, q.y + 13); g.stroke(); g.restore(); } });
+      return;
+    }
     const n = D.course; for (let c = 0; c < 8; c++) A.rr(A.W / 2 - 140 + c * 4, 140 + (7 - c) * 22, 280 - c * 8, 20, 4, c < n ? 'rgba(220,215,200,.95)' : c === n ? 'rgba(220,215,200,.35)' : 'rgba(120,110,100,.15)', c < n ? '#8A8070' : null, 1);
     if (D.phase === 'carry') { A.rr(20, A.H / 2 - 60, 90, 120, 12, 'rgba(60,40,20,.9)', '#E9C46A', 3); A.text('🚪 הלשכה', 65, A.H / 2 + 80, { px: 13 }); for (let i = D.carried; i < D.carry; i++) A.rr(A.W * 0.62 + (i % 2) * 70, A.H - 150 + Math.floor(i / 2) * 60, 60, 44, 8, 'rgba(110,100,90,.95)', '#3A3020', 2); const f = A.has('stoneOut'); if (f) A.rr(f.x - 30, f.y - 22, 60, 44, 8, 'rgba(110,100,90,.95)'); return; }
     D.stones.forEach((s, i) => { if (s.used) return; const p = stoneAt(A, D, i), f = A.has('stone'), drag = f && f.data.i === i && f.data.moved > 30; const q = drag ? f : p; A.rr(q.x - 40, q.y - 26, 80, 52, 10, 'rgba(225,220,205,.98)', '#8A8070', 2);

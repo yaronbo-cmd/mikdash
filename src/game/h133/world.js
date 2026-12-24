@@ -20,7 +20,7 @@
  *   SH10 · mats10(X) · wedge(...) · slabMesh(...) · addLane(L) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
  *   floorAt(x, z) · onRamp(x, z, st) · own(k, on)
  */
-import { OR } from '../olam/tnu-or.js'; import { sirim } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
+import { sealFoot } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { sirim } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { TZ5, over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -188,7 +188,7 @@ function saltBasket(X, Mt, D) {
 }
 function woodBundle(X, Mt, D) { const [x, z] = MID; for (let i = 0; i < 6; i++) { const m = box(X, Mt.y10woodD, x - 1.1, Y1 + (i % 3) * 0.18, z - 0.4 + (i % 3) * 0.28 - 0.1, x + 1.1, Y1 + (i % 3) * 0.18 + 0.2, z - 0.4 + (i % 3) * 0.28 + 0.1, D); m.rotation.y = i * 0.5; m.name = 'h133-bundle'; } }
 function champion(X, Mt, D, won) {
-  const [x, z] = S10.champion; box(X, Mt.y10white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h133-seal';
+  const [x, z] = S10.champion; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y10white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h133-seal';
   if (won) { const Tt = X.THREE, c = new Tt.Mesh(new Tt.CylinderGeometry(0.42, 0.42, 0.12, 20), Mt.y10gold); c.position.set(x, F + 1.48, z); c.name = 'h133-seal-gold'; D.add(c); }
 }
 /** at the pit (BOOK.s08.pit.rejects): the rejected stones of every play, a heap that grows and stays */

@@ -13,7 +13,7 @@
  *  · 23 ניסוך ושיר (the SW cups, the duchan): RIGHT tilts the wine (lift = stop); the memune shows the signs; answer: hold = tekia,
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
-import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { tableMesh, linenScreen, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { slab, channel, basin, spout, drain, edge } from '../olam/tnu-tzinor.js'; import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
@@ -101,11 +101,11 @@ export const CHAVITIN_ACT = stationAct({
       A.rr(cx - 100, 180, 200, 10, 5, 'rgba(255,255,255,.15)'); A.rr(cx - 100, 180, 200 * Math.min(1, D.stir), 10, 5, '#FFD24A');
     }
     if (D.phase === 'cut' || D.phase === 'comb') {
-      A.disc(cx, cy, 160, '#E6D4A0', '#8A6A3A', 4);
+      if (OR3 && A.g) { boardPic(A.g, cx, cy, 390, 352); sheetPic(A.g, cx, cy, 320, 320, { r: 160 }); } else A.disc(cx, cy, 160, '#E6D4A0', '#8A6A3A', 4);
       if (D.phase === 'cut') { const f = A.has('cut'); if (f) A.seg({ x: f.x, y: cy - 165 }, { x: f.x, y: cy + 165 }, '#5A3A1A', 4, [8, 6]); }
       else { const xc = cx - 160 + 320 * D.cut; A.seg({ x: xc, y: cy - 160 }, { x: xc, y: cy + 160 }, '#5A3A1A', 4); const f = A.has('comb'); const w = f ? Math.max(0.1, Math.min(0.9, Math.abs(f.x - f.x0) / 320 + 0.15)) : 0.3; const half = D.combs.length === 0 ? D.cut : 1 - D.cut; const x0 = D.combs.length === 0 ? cx - 160 : xc; for (let i = 1; i <= 6; i++) { const x = x0 + 320 * Math.min(w, half) / 6 * i; A.seg({ x, y: cy - 140 }, { x, y: cy + 140 }, i === 6 ? '#E03A2A' : '#FFD24A', 2); } A.text('רוחב השן: ' + Math.round(w * 100) + '%', cx, cy + 190, { px: 15 }); }
     }
-    if (D.phase === 'shape') { const r = D.rowsDone.length; A.rr(cx - 220, cy - 30, 440, 60, 30, '#E6D4A0', '#8A6A3A', 3); A.rr(cx - 220, cy - 30, 440 * D.roll[r], 60, 30, 'rgba(255,240,200,.8)'); if (D.cracked[r]) A.seg({ x: cx - 40, y: cy - 20 }, { x: cx + 20, y: cy + 18 }, '#5A3A1A', 3); A.text(`שורה ${r + 1}`, cx, cy - 50, { px: 16 }); }
+    if (D.phase === 'shape') { const r = D.rowsDone.length; if (OR3 && A.g) { boardPic(A.g, cx, cy + 4, 520, 116); rollPic(A.g, cx, cy, 440, 60, D.roll[r], D.cracked[r]); } else { A.rr(cx - 220, cy - 30, 440, 60, 30, '#E6D4A0', '#8A6A3A', 3); A.rr(cx - 220, cy - 30, 440 * D.roll[r], 60, 30, 'rgba(255,240,200,.8)'); } if (D.cracked[r] && !OR3) A.seg({ x: cx - 40, y: cy - 20 }, { x: cx + 20, y: cy + 18 }, '#5A3A1A', 3); A.text(`שורה ${r + 1}`, cx, cy - (OR3 ? 74 : 50), { px: 16 }); }
     if (D.phase === 'fry') { const p = A.scr(C3.pan.x, FL + 1.3, C3.pan.z); A.disc(p.x, p.y, 55, null, 'rgba(255,140,40,.7)', 3); A.text('מרכז חם', p.x, p.y - 64, { px: 12 }); D.cakes.forEach((c, i) => { if (c.out) return; const q = cakeScr(A, c, i); const gold = c.c >= CH.GOLD[0] && c.c <= CH.GOLD[1]; A.disc(q.x, q.y, 18, null, gold ? '#FFD24A' : c.c > CH.GOLD[1] ? '#FF6A3A' : 'rgba(255,255,255,.4)', gold ? 4 : 2); A.text(c.side ? '②' : '①', q.x, q.y - 28, { px: 12 }); }); A.text(`מחבת ${D.batch + 1}`, A.W / 2, 160, { px: 15 }); }
     if (D.phase === 'split') { panel(A, A.W - 230, 170, 200, 110, 'מגש הבוקר'); panel(A, 30, 170, 200, 110, 'מגש הערב'); A.text(`${D.trays.boker} / 12`, A.W - 130, 230, { px: 28 }); A.text(`${D.trays.erev} / 12`, 130, 230, { px: 28 }); }
   },

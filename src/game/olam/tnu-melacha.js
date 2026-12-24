@@ -3,6 +3,7 @@
  * a walking man; the sling's stones; the carpenter's plane and its shavings. All of it replaces shapes at their very places: no touch moves.
  *   campItem(T, g, kind, IM) → true when it built the kind · ropeWalk(g, W, H, M, o) · slingStone(g, col, r, long) · planeBody(T, L, wood, dark) */
 import { woodMat } from './tnu-props.js';
+const TAU = Math.PI * 2;
 import { man } from '../dmuyot/tmuna.js';
 
 const PI = Math.PI, rnd = (s) => { const v = Math.sin(s * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -139,4 +140,30 @@ export function crownParts(T, mat) {
 export function benchBlock(T, L, H, D, mat, face) {
   const g = new T.Group(), slab = (l, h, d, y, r, m) => { const S = new T.Shape(), a = l / 2 - r, b = d / 2 - r; S.moveTo(-a, -b); S.lineTo(a, -b); S.lineTo(a, b); S.lineTo(-a, b); S.closePath(); const e = new T.ExtrudeGeometry(S, { depth: h - 2 * r, bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 3 }); e.rotateX(-PI / 2); const o = new T.Mesh(e, m); o.position.y = y + r; o.castShadow = true; o.receiveShadow = true; g.add(o); };
   const t = Math.min(0.24, H * 0.24); slab(L - 0.02, H * 0.14, D - 0.04, 0, 0.025, mat); slab(L - 0.1, H - t - H * 0.14 + 0.02, D - 0.26, H * 0.14 - 0.01, 0.012, face); slab(L - 0.02, t, D, H - t, 0.05, mat); return g;
+}
+
+/* ───────── the lime kiln (object 89: only an emoji of a fire on a card) ───────── */
+/** a field-stone drum dug into its own bank, a stoke hole where brushwood burns, limestone domed over the top, white lime and wood beside;
+ *  returns tick(t): the fire breathes, the smoke climbs and leans with the wind. Foot at 0, about 8 across and 7 high, the hole looks +z */
+export function limeKiln(T, g) {
+  const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.95, ...o }), rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(771), D = new T.Object3D(), C = new T.Color();
+  const lumps = (n, col, put) => { const m = new T.InstancedMesh(new T.DodecahedronGeometry(1, 0), std('#FFFFFF', { flatShading: true }), n); for (let i = 0; i < n; i++) { put(i, D); D.updateMatrix(); m.setMatrixAt(i, D.matrix); m.setColorAt(i, C.set(col).multiplyScalar(0.82 + rnd() * 0.3)); } m.castShadow = m.receiveShadow = true; g.add(m); };
+  const core = new T.Mesh(new T.CylinderGeometry(2.7, 3.7, 5.4, 28), std('#4A3A2C')); core.position.y = 2.7; g.add(core);
+  const hole = (a, y) => Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.3 && y < 2.2, rows = 9, per = 22; const L = [];
+  for (let r = 0; r < rows; r++) for (let i = 0; i < per; i++) { const a = (i + (r % 2) / 2) / per * TAU, y = 0.32 + r * 0.6; if (!hole(a, y)) L.push([a, y]); }
+  lumps(L.length, '#A8916E', (i, d) => { const [a, y] = L[i], R = 3.62 - y * 0.185; d.position.set(Math.sin(a) * R, y, Math.cos(a) * R); d.rotation.set(rnd() * 0.3, a, rnd() * 0.3); d.scale.set(0.56, 0.36, 0.42 + rnd() * 0.1); });
+  for (const s of [-1, 1]) { const j = new T.Mesh(new T.BoxGeometry(0.5, 2.1, 1.1), std('#94805F')); j.position.set(s * 1.05, 1.05, 3.6); j.castShadow = true; g.add(j); }
+  const li = new T.Mesh(new T.BoxGeometry(2.9, 0.55, 1.2), std('#9C8664')); li.position.set(0, 2.35, 3.55); li.castShadow = true; g.add(li);
+  lumps(70, '#D8CDB4', (i, d) => { const a = rnd() * TAU, q = Math.sqrt(rnd()) * 2.5; d.position.set(Math.sin(a) * q, 5.4 + (1 - q * q / 7) * 1.05, Math.cos(a) * q); d.rotation.set(rnd() * 3, rnd() * 3, 0); d.scale.setScalar(0.3 + rnd() * 0.16); });
+  const glow = new T.Mesh(new T.CircleGeometry(0.95, 20), new T.MeshBasicMaterial({ color: '#FF7A1E' })); glow.position.set(0, 0.95, 3.72); g.add(glow);
+  const flames = []; for (let i = 0; i < 5; i++) { const f = new T.Mesh(new T.ConeGeometry(0.22, 1.1, 7), new T.MeshBasicMaterial({ color: i % 2 ? '#FFC24A' : '#FF9428', transparent: true, opacity: 0.9 })); f.position.set((i - 2) * 0.32, 0.6, 3.9); g.add(f); flames.push(f); }
+  const heap = new T.Mesh(new T.ConeGeometry(2, 1.5, 24, 3), std('#F7F4EA')); heap.position.set(6.4, 0.75, 1.2); heap.castShadow = heap.receiveShadow = true; { const P = heap.geometry.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) < 0.7) { const k = 0.9 + 0.18 * Math.sin(P.getX(i) * 3.1) * Math.cos(P.getZ(i) * 2.7); P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } heap.geometry.computeVertexNormals(); } g.add(heap);
+  lumps(26, '#CFC3A6', (i, d) => { const a = rnd() * TAU, q = rnd() * 1.7; d.position.set(-6.6 + Math.sin(a) * q, 0.25 + (1 - q / 1.7) * 0.8, 0.4 + Math.cos(a) * q); d.rotation.set(rnd() * 3, rnd() * 3, 0); d.scale.setScalar(0.34 + rnd() * 0.2); });
+  const twigs = new T.InstancedMesh(new T.CylinderGeometry(0.07, 0.11, 3.2, 6), std('#7A5634'), 40); for (let i = 0; i < 40; i++) { D.position.set(-4.6 + rnd() * 1.4, 0.15 + Math.floor(i / 9) * 0.24, 5 + (i % 9) * 0.22); D.rotation.set(0, (rnd() - 0.5) * 0.5, Math.PI / 2 + (rnd() - 0.5) * 0.12); D.scale.setScalar(0.8 + rnd() * 0.35); D.updateMatrix(); twigs.setMatrixAt(i, D.matrix); } twigs.castShadow = true; g.add(twigs);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,.75)'); gr.addColorStop(0.5, 'rgba(255,255,255,.3)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  const map = new T.CanvasTexture(cv), puffs = []; for (let i = 0; i < 16; i++) { const p = new T.Sprite(new T.SpriteMaterial({ map, color: '#B4ADA4', transparent: true, depthWrite: false, opacity: 0 })); g.add(p); puffs.push(p); }
+  return (t) => {
+    glow.material.color.setRGB(1, 0.42 + 0.1 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 17), 0.1); flames.forEach((f, i) => { const k = 0.75 + 0.3 * Math.sin(t * (8 + i * 1.7) + i * 2); f.scale.set(1, k, 1); f.position.y = 0.35 + 0.5 * k; });
+    puffs.forEach((p, i) => { const k = (t * 0.055 + i / 16) % 1, w = 2 + k * 8; p.position.set(k * k * 9 + Math.sin(i * 2.4 + t * 0.4) * k * 1.4, 6.4 + k * 26, Math.cos(i * 1.7) * k * 1.6); p.scale.set(w, w, 1); p.material.opacity = 0.85 * Math.min(1, k * 9) * (1 - k); p.material.rotation = i + t * 0.05; });
+  };
 }

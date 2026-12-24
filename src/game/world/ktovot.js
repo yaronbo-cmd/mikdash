@@ -49,6 +49,7 @@ export const PROPS = [
   ['6', 'crane', 76, -36, -1.57], ['6', 'crane', 51, 41, PI], ['6', 'beams', 70, 18, 0], ['6', 'cart', 84, 0, 1.57],
   ['7', 'crane', -114, 41, -1.57], ['7', 'beams', -98, 54, 0], ['7', 'cart', -60, 48, 1.57],
   ['8', 'crane', -33, 41, PI], ['8', 'beams', -68, 30, 0], ['8', 'cart', -20, -40, -1.57], ['8', 'cart', -24, 28, 1.57],
+  ['23456789abcdef', 'kiln', 128, -392, -0.6],   // the lime kiln by the quarry (object 89)
 ];
 /** the men of every machine, by agent 1's rule (01-kelim.md, table F): crane = the rope man at its side (6.6, 10) and the signaller (-7, 5);
  *  cart = its driver (3.4, 9). They move with the machine: change PROPS and they follow */
@@ -58,7 +59,7 @@ const MENFIX = {   // three cranes stand by a lane or a wall: their men have a p
 export const MEN = () => PROPS.filter((p) => p[1] !== 'beams').map(([st, k, x, z, y], i) => {
   const w = (u, v, f, a) => [+(x + u * Math.cos(y) + v * Math.sin(y)).toFixed(1), +(z - u * Math.sin(y) + v * Math.cos(y)).toFixed(1), +(y + f).toFixed(2), a];
   const key = 'X-' + st + '-' + k + '-' + i;
-  return [key, [x, z, MENFIX[key] || (k === 'crane' ? [w(6.6, 10, -1.57, 'pull'), w(-7, 5, 0.95, 'point')] : [w(3.4, 9, 0, 'idle')]), null, { who: 'W', t: k === 'crane' ? 'the rope man and the signaller of the crane' : 'the driver of the cart' }], st];
+  return [key, [x, z, MENFIX[key] || (k === 'kiln' ? [w(1.6, 7.4, PI + 0.2, 'dig'), w(-6, 3.6, PI, 'hammer'), w(6.4, 4.4, PI, 'dig')] : k === 'crane' ? [w(6.6, 10, -1.57, 'pull'), w(-7, 5, 0.95, 'point')] : [w(3.4, 9, 0, 'idle')]), null, { who: 'W', t: k === 'kiln' ? 'the lime burners: one feeds the fire, one breaks the stone, one rakes the lime' : k === 'crane' ? 'the rope man and the signaller of the crane' : 'the driver of the cart' }], st];
 });
 /** the animal market of the finished House (src/pens.js people): the dealers turn to their tables (today they look north, away from them, with a
  *  buyer 1 amah beside them); buyers 4 -> 9 as agent 11 counts: before the table, never behind it. Each row: [stall, seller, buyers] */

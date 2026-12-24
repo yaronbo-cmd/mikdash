@@ -296,7 +296,7 @@ export const MENORAH_ACT = stationAct({
       const from = D.k === 0 ? P[1] : P[ORDER[D.k - 1]], to = P[D.target()] || from;
       S.flame = { x: from.x + (to.x - from.x) * D.s, y: from.y - 26 + (to.y - from.y) * D.s };
     }
-    if (D.burning && S.flame) { const f = S.flame, a = D.lean * 0.9; A.seg({ x: f.x, y: f.y + 12 }, { x: f.x + 26 * Math.sin(a), y: f.y - 24 * Math.cos(a) }, 'rgba(255,170,50,.95)', 12); A.disc(f.x, f.y + 6, 7, '#FFE9A0'); if (Math.abs(S.palm || 0) > 0.3) A.rr(f.x + (S.palm > 0 ? 18 : -34), f.y - 30, 16, 44, 8, 'rgba(230,190,150,.85)'); }
-    if (!D.burning) { if (S.flame) A.seg({ x: S.flame.x, y: S.flame.y }, { x: S.flame.x + 10 * Math.sin(A.t * 3), y: S.flame.y - 60 }, 'rgba(200,200,200,.5)', 3); S.re = bigBtn(A, A.right().x, A.right().y, '🔥', 'מדליקים שוב'); }
+    if (D.burning && S.flame) { const f = S.flame, a = D.lean * 0.9; if (TNUOT && A.g) { const g = A.g; g.save(); g.translate(f.x, f.y + 14); g.strokeStyle = '#7A5230'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 2); g.lineTo(34, 46); g.stroke(); g.rotate(a); g.scale(1, 1 + 0.12 * Math.sin(A.t * 13)); A.text('🔥', 0, -22, { px: 52, stroke: false }); g.restore(); } else { A.seg({ x: f.x, y: f.y + 12 }, { x: f.x + 26 * Math.sin(a), y: f.y - 24 * Math.cos(a) }, 'rgba(255,170,50,.95)', 12); A.disc(f.x, f.y + 6, 7, '#FFE9A0'); } if (Math.abs(S.palm || 0) > 0.3) A.rr(f.x + (S.palm > 0 ? 18 : -34), f.y - 30, 16, 44, 8, 'rgba(230,190,150,.85)'); }
+    if (!D.burning) { if (S.flame) { if (TNUOT) A.text('💨', S.flame.x + 4 * Math.sin(A.t * 3), S.flame.y - 34, { px: 64, stroke: false }); else A.seg({ x: S.flame.x, y: S.flame.y }, { x: S.flame.x + 10 * Math.sin(A.t * 3), y: S.flame.y - 60 }, 'rgba(200,200,200,.5)', 3); } S.re = bigBtn(A, A.right().x, A.right().y, '🔥', 'מדליקים שוב'); }
   },
 });

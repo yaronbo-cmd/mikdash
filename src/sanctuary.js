@@ -831,7 +831,7 @@ export function createSanctuary(ctx) {
         const i = l * NF + j, s = fl.seed[i], ph = time * (7 + s * 5) + s * 40;
         fl.pos[i * 3] = P.x + Math.sin(ph) * 0.012; fl.pos[i * 3 + 1] = P.y + 0.07 + j * 0.035 + Math.sin(ph * 1.3) * 0.01; fl.pos[i * 3 + 2] = P.z + Math.cos(ph * 0.9) * 0.012;
         fl.size[i] = L * (0.34 - j * 0.05) * (0.9 + 0.1 * Math.sin(ph * 2.1));
-        fl.alpha[i] = L > 0.01 ? 0.85 - j * 0.12 : 0;
+        fl.alpha[i] = L > 0.01 ? (0.85 - j * 0.12) * Math.min(1, L * L * 1.6) : 0;
       }
     }
     const A = flG.attributes; A.position.needsUpdate = A.size.needsUpdate = A.alpha.needsUpdate = true;

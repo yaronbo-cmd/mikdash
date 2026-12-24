@@ -21,6 +21,7 @@ export function open7(X, root, w, FL, helperKohen) {
   const glow = new T.PointLight('#FF9A40', 60, 26, 1.5); glow.position.set(FIRE[0], FL + 3.2, FIRE[1] + 3); root.add(glow);
   const mem = helperKohen(T), men = SEAT.map((a, i) => { const g = helperKohen(T); g.position.set(FIRE[0] + Math.cos(a * 1) * 3.6, FL, FIRE[1] + Math.sin(a) * 3.6 - 0.2); turn(g, FIRE[0], FIRE[1]); g.userData.dmutAct = 'sit'; if (i % 2) for (const c of g.children.slice()) if (c.isPointLight) g.remove(c); root.add(g); return g; });
   mem.position.set(w.x + 0.5, FL, w.z + 1.75); turn(mem, w.x, w.z - 1); root.add(mem);
+  for (const c of mem.children) if (c.isPointLight) c.intensity = 4;   // (a step from the planks: 30 burned them white)
   // his fist on the planks: two knocks, a rest
   const R = new T.Vector3(); let t = 0, knocking = false, opened = 0, going = null, live = true, prev = performance.now(), hit = 0;
   mem.userData.dmutReach = () => { if (!knocking) return null; const c = t % 1.9, u = c < 0.9 ? Math.abs(Math.sin(c / 0.45 * Math.PI)) : 0.8; R.set(mem.position.x - 0.35, FL + 2.75, w.z + 0.3 + 0.55 * u); return { R, L: null }; };

@@ -188,7 +188,7 @@ export function buildLife(scene, tex) {
   ];
   const nightFlames = [];
   for (const [x, z] of MENOROT) for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) nightFlames.push([x + dx, 55.4, z + dz]);
-  const menFl = new Emitter(nightFlames.length * 4, fm, (e, i) => { const P = nightFlames[Math.floor(i / 4)]; e.pos.set([P[0] + (r() - 0.5) * 1.2, P[1], P[2] + (r() - 0.5) * 1.2], i * 3); e.life[i] = 0.6 + r() * 0.5; e.seed[i] = 0.8 + r() * 0.6; }, flameStep(4, 4.2));
+  const menFl = new Emitter(nightFlames.length * 4, fm, (e, i) => { const P = nightFlames[Math.floor(i / 4)]; e.pos.set([P[0] + (r() - 0.5) * 1.2, P[1], P[2] + (r() - 0.5) * 1.2], i * 3); e.life[i] = 0.6 + r() * 0.5; e.seed[i] = 0.8 + r() * 0.6; }, OR ? flameStep(3, 2.1) : flameStep(4, 4.2));   // (tzevet-10: four flames in four bowls; they ran into one white cloud)
   const torchPos = [[-95, 27, -78.8], [-38, 27, -78.8], [-160, 27, 78.8], [-118, 27, 78.8], [-38, 27, 78.8], [10.9, 34.5, -6], [10.9, 34.5, 6], [150.9, 27, -6], [150.9, 27, 6], [-160, 25, -83.8], [285.9, 21, -7], [285.9, 21, 7]];
   const torches = new Emitter(torchPos.length * 3, fm, (e, i) => { const P = torchPos[Math.floor(i / 3)]; e.pos.set([P[0] + (r() - 0.5) * 0.4, P[1], P[2] + (r() - 0.5) * 0.4], i * 3); e.life[i] = 0.5 + r() * 0.4; e.seed[i] = 0.7 + r() * 0.5; }, flameStep(2.4, 2.4));
   for (const e of [smoke, ...flames]) scene.add(e.points);
@@ -196,7 +196,7 @@ export function buildLife(scene, tex) {
 
   const fireLight = new THREE.PointLight('#FF8A3A', 120, 0, 2); fireLight.position.set(FIRE[0], FIRE[1] + 5, FIRE[2]);
   scene.add(fireLight);
-  const menLights = MENOROT.map(([x, z]) => { const L = new THREE.PointLight('#FFB35A', 0, 0, 2); L.position.set(x, 58, z); L.visible = false; scene.add(L); return L; });
+  const menLights = MENOROT.map(([x, z]) => { const L = new THREE.PointLight('#FFB35A', 0, 0, 2); L.position.set(x, OR ? 72 : 58, z); L.visible = false; scene.add(L); return L; });
   const menHome = menLights.map((L) => L.position.clone());
 
   // ── world12 ── the lamps hung for Chanukat HaBayit (the owner, 29.9 20:37: "והרבה אור"): little oil lamps along the courts'
@@ -306,7 +306,7 @@ export function buildLife(scene, tex) {
     // lights: the site, the builder's lantern); [2] and [3] light only the finished Temple's menorot.
     menLights.forEach((L, i) => {
       L.visible = S.night && (full || i < 2);
-      if (full) { L.position.copy(menHome[i]); L.color.set('#FFB35A'); L.distance = 0; L.decay = 2; L.intensity = S.night ? 5200 * S.menK : 0; }   // ── polish23 ── (menK: the Temple day's dark night lets the menorot light the House, not the whole court)
+      if (full) { L.position.copy(menHome[i]); L.color.set('#FFB35A'); L.distance = 0; L.decay = 2; L.intensity = S.night ? (OR ? 7600 : 5200) * S.menK : 0; }   // ── polish23 ── (menK: the Temple day's dark night lets the menorot light the House, not the whole court)
       else if (i > 1) L.intensity = 0;
     });
   }

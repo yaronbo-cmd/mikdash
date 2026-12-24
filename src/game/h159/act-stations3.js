@@ -15,7 +15,7 @@
  *    perek's end (tekia), up in the air = a breath (nothing). */
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
-import { tableMesh, bowlMesh, mound, panMesh, stoneMesh, lumps } from '../olam/tnu-props.js';   // ── tzevet-8 ──
+import { tableMesh, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
@@ -48,7 +48,7 @@ export const CHAVITIN_ACT = stationAct({
     if (PB) {   // ── tzevet-4 ── (he stood inside the griddle, and it hung in the air: he works behind his table, it lies on a hearth of stones)
       S.k.position.set(C3.x - 0.6, FL, C3.z - 2); S.k.rotation.y = 0;
       const st = A.mat('#8E8068', { flatShading: true });
-      if (TNUOT) { [[-0.95, 0.1], [0.95, 0], [0, -0.95], [-0.7, -0.7], [0.72, -0.72]].forEach(([x, z], i) => { const s = stoneMesh(T, 0.85, 1.12, 0.8, i + 1); s.position.set(C3.pan.x + x, FL, C3.pan.z + z); s.rotation.y = i * 1.1; A.G.add(s); }); const e = new T.Mesh(lumps(T, 1.2, 3), A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 })); e.position.set(C3.pan.x, FL + 0.02, C3.pan.z); A.G.add(e); } else
+      if (TNUOT) { [[-0.95, 0.1], [0.95, 0], [0, -0.95], [-0.7, -0.7], [0.72, -0.72]].forEach(([x, z], i) => { const s = stoneMesh(T, 0.85, 1.12, 0.8, i + 1); s.position.set(C3.pan.x + x, FL, C3.pan.z + z); s.rotation.y = i * 1.1; A.G.add(s); }); const e = new T.Mesh(lumps(T, 1.2, 3), coalLook(new T.MeshStandardMaterial({ color: '#241612', roughness: 1, flatShading: true, emissive: '#FF4A0C', emissiveIntensity: 0.8 }))); e.position.set(C3.pan.x, FL + 0.02, C3.pan.z); A.G.add(e); } else
       for (const [x, z] of [[-0.95, 0], [0.95, 0], [0, -0.95]]) A.box(0.8, 1.1, 0.8, st, C3.pan.x + x, FL + 0.55, C3.pan.z + z);
       if (!TNUOT) A.box(1.1, 0.25, 1.1, A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 }), C3.pan.x, FL + 0.13, C3.pan.z);
     }
@@ -273,7 +273,8 @@ export const HAALAA_ACT = stationAct({
     if (TNUOT) {   // ── tzevet-7 ── (the great pyre: logs crosswise, glowing coals on them; and what he carries is the real share)
       const T = A.T, log = new T.MeshStandardMaterial({ color: '#3A2418', roughness: 1 }), c = fieldXZ(Math.floor(HA.SPOTS / 2));
       for (let i = -2; i < 3; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.26, 0.3, 9.2, 10), log); l.rotation.set(Math.PI / 2, 0, 0); l.position.set(c.x + i * 1.9, TOP + 0.28, c.z); l.castShadow = true; A.G.add(l); }
-      S.cells.forEach((b, i) => { const p = fieldXZ(i), m = new T.Mesh(embers(T, i), b.material); m.position.set(p.x, TOP + 0.5, p.z); b.visible = false; A.G.add(m); });
+      S.cells.forEach((b, i) => { const p = fieldXZ(i), m = new T.Mesh(embers(T, i), coalLook(b.material)); m.position.set(p.x, TOP + 0.5, p.z); b.visible = false; A.G.add(m); });
+      S.fl10 = S.cells.flatMap((b, i) => { const p = fieldXZ(i); return [0, 1, 2].map((k) => { const f = flameMesh(T, 0.26 - 0.04 * k, 1.5 - 0.35 * k); f.position.set(p.x + 0.62 * Math.cos(k * 2.1 + i), TOP + 0.62, p.z + 0.62 * Math.sin(k * 2.1 + i)); f.userData.c = i; f.userData.ph = i * 1.7 + k * 2.3; A.G.add(f); return f; }); });
       S.load = share(0); S.load.scale.setScalar(1.3); S.li7 = 0; S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); A.G.add(S.load);
     } else S.load = A.box(1.1, 0.55, 0.9, A.mat('#E8E0CC', { flatShading: true }), HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
     S.smoke = [];
@@ -281,6 +282,7 @@ export const HAALAA_ACT = stationAct({
   frame(dt, A, D, S) {
     if (TNUOT) S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.1 + 0.16 * h, 0.05 + 0.03 * h, 0.035); b.material.emissive.setRGB(1, 0.09 + 0.13 * h, 0.01); b.material.emissiveIntensity = 0.04 + 0.62 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });   // ── tzevet-10 ── (glowing coals: they came out yellow like popcorn)
     else S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.25 + 0.6 * h, 0.12 + 0.3 * h * h, 0.08); b.material.emissive.setRGB(1, 0.25 + 0.35 * h, 0); b.material.emissiveIntensity = 0.05 + 0.9 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });
+    if (S.fl10) for (const q of S.fl10) { const h = Math.max(0, D.heat[q.userData.c] - 0.25) / 0.75, p = q.userData.ph, t = A.t; q.visible = h > 0.05; q.scale.set(0.6 + 0.4 * h, h * (1 + 0.22 * Math.sin(t * 8.7 + p * 2) + 0.1 * Math.sin(t * 19 + p)), 0.6 + 0.4 * h); q.rotation.z = 0.09 * Math.sin(t * 5 + p); }
     const f = A.has('load');
     if (f) { const p = A.onPlane(f.x, f.y - LIFT, { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p); const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; S.load.position.x += (p.x - S.load.position.x) * k; S.load.position.z += (p.z - S.load.position.z) * k; S.load.position.y = TOP + 1.2; S.over = i; } }
     if (TNUOT && S.li7 !== D.li && !D.done) { const n = share(D.li % 8); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }

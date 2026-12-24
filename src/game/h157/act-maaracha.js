@@ -13,7 +13,7 @@ import { act3d, DP } from '../h139/act3d.js';
 import { SB, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
-import { lumps } from '../olam/tnu-props.js';
+import { lumps, coalLook } from '../olam/tnu-props.js';
 
 const P = SB.maaracha;
 // the bed in the world: across = z (x along the screen), along = x (each log of layer 0 lies east–west)
@@ -34,7 +34,7 @@ export const MAARACHA_ACT = {
     const def = {
       build(A) {
         A.model = M;
-        ember = A.box(0.6, 0.15, 0.6, A.mat('#FF6A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }), P.x, TOP + 0.08, P.z); if (TNUOT) { ember.geometry = lumps(A.T, 1.1, 5, 26); ember.scale.set(1, 1, 1); ember.position.y = TOP + 0.02; }
+        ember = A.box(0.6, 0.15, 0.6, A.mat('#FF6A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }), P.x, TOP + 0.08, P.z); if (TNUOT) { ember.geometry = lumps(A.T, 1.1, 5, 26); ember.scale.set(1, 1, 1); ember.material = coalLook(ember.material.clone()); ember.material.color.set('#241612'); ember.position.y = TOP + 0.02; }
         const k = kohenMesh(A); k.position.set(P.x - 5, TOP, P.z + 5); k.rotation.y = 2.2;
         // the gold template (level A), fading by visit
         if (M.template && M.templateAlpha > 0) for (const [L, xs] of M.template.entries()) for (const x of xs) { const t = A.box(L ? 0.5 : MAR.LEN * U, 0.06, L ? MAR.LEN * U : 0.5, new A.T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.45 * M.templateAlpha, depthWrite: false })); if (L) t.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.62, P.z); else t.position.set(P.x, TOP + 0.05, bedZ(x)); }

@@ -1,7 +1,7 @@
 /* ── tzevet-10 (24.12.2026) ── olam/tnu-nish.js — WHAT A STATION LEAVES BEHIND IT IN THE WORLD, real things in their real places
  * (world157 … world161 left cones for ash and fire, boxes for limbs and loaves, balls for sheep, vessels hanging in the air).
  * Each function fills the wave's group g from the same save; ?tnuot=0 = the old bodies. */
-import { mound, flameMesh, lumps, panMesh, bowlMesh, tableMesh, charred } from './tnu-props.js';
+import { mound, flameMesh, lumps, coalLook, panMesh, bowlMesh, tableMesh, charred } from './tnu-props.js';
 import { share } from './tnu-ezrach.js';
 import { kliMesh } from '../dmuyot/kelim.js';
 import { ambientDmut } from '../dmuyot/index.js';
@@ -17,7 +17,7 @@ export function logOf(T, l, r, wood = 'egoz', hot = 0, s = 1) {
   const m = new T.Mesh(q, [bark, end, end]); m.castShadow = m.receiveShadow = true; m.userData.bark = bark; return m;
 }
 export const ashHeap = (T, r, h, s = 1) => mound(T, r, h, '#8B9298', s, 0.2);
-const hotMat = (T, i = 0.75) => new T.MeshStandardMaterial({ color: '#1C1210', roughness: 1, flatShading: true, emissive: '#FF3C08', emissiveIntensity: i });
+const hotMat = (T, i = 0.75) => coalLook(new T.MeshStandardMaterial({ color: '#1C1210', roughness: 1, flatShading: true, emissive: '#FF3C08', emissiveIntensity: i }));
 export const coals = (T, w, s = 1, n = 30) => new T.Mesh(lumps(T, w, s, n), hotMat(T));
 /** a fire of several tongues that do not move together; name = the wave's own flame name, so that its frame() finds it */
 export function fire(T, w, h, n = 7, s = 1) {

@@ -13,7 +13,7 @@ import { act3d, DP } from '../h139/act3d.js';
 import { SB, FL, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
-import { lumps, mound } from '../olam/tnu-props.js';
+import { lumps, mound, coalLook } from '../olam/tnu-props.js';
 
 const H = SB.deshen.heap, PL = SB.deshen.place;
 const colZ = (c) => H.z + (c - (DSH.COLS - 1) / 2) * 0.9;
@@ -31,7 +31,7 @@ export const DESHEN_ACT = {
     const def = {
       build(A) {
         A.model = D;
-        for (let c = 0; c < DSH.COLS; c++) { const b = A.box(0.8, 0.5, 0.8, A.mat('#202020'), H.x, TOP + 0.25, colZ(c)); const ash = A.box(0.78, 0.2, 0.78, A.mat('#D8D2C8', { emissive: '#3A3530', emissiveIntensity: 0.4 }), H.x, TOP + 0.1, colZ(c)); if (TNUOT) { b.geometry = lumps(A.T, 1.15, c + 2, 24); b.geometry.translate(0, -0.25, 0); ash.geometry = mound(A.T, 0.72, 0.34, '#D8D2C8', c + 1, 0.14).geometry; ash.geometry.translate(0, -0.08, 0); ash.material = new A.T.MeshStandardMaterial({ color: '#CFC8BD', roughness: 1 }); } cols.push({ b, ash }); }   // ── tzevet-8 ── (lumps of coal and soft ash, not cubes)
+        for (let c = 0; c < DSH.COLS; c++) { const b = A.box(0.8, 0.5, 0.8, A.mat('#202020'), H.x, TOP + 0.25, colZ(c)); const ash = A.box(0.78, 0.2, 0.78, A.mat('#D8D2C8', { emissive: '#3A3530', emissiveIntensity: 0.4 }), H.x, TOP + 0.1, colZ(c)); if (TNUOT) { b.geometry = lumps(A.T, 1.15, c + 2, 24); b.geometry.translate(0, -0.25, 0); b.material = coalLook(b.material.clone()); ash.geometry = mound(A.T, 0.72, 0.34, '#D8D2C8', c + 1, 0.14).geometry; ash.geometry.translate(0, -0.08, 0); ash.material = new A.T.MeshStandardMaterial({ color: '#CFC8BD', roughness: 1 }); } cols.push({ b, ash }); }   // ── tzevet-8 ── (lumps of coal and soft ash, not cubes)
         // level A's hint: the white stripe in a crack over the window
         const [a, b] = D.window(); const st = A.box(0.08, 0.04, (b - a + 1) * 0.9, A.mat('#FFFFFF', { emissive: '#FFFFFF', emissiveIntensity: 0.6 }), H.x - 0.45, TOP + 0.52, (colZ(a) + colZ(b)) / 2); st.visible = lv === 1; A.stripe = st;
         kohen = kohenMesh(A); kohen.position.set(H.x + 1, TOP, H.z + 6.5); kohen.rotation.y = Math.PI;   // (beside the heap, never between the camera and it)
@@ -127,7 +127,7 @@ export const DESHEN_ACT = {
     }
     let burnMat = null, deadMat = null;
     const act = act3d(m, X, def);
-    const A0 = act.probe(); burnMat = TNUOT ? A0.mat('#3A150A', { emissive: '#FF3A06', emissiveIntensity: 0.62, flatShading: true }) : A0.mat('#FF8A2A', { emissive: '#FF5A00', emissiveIntensity: 0.8 }); deadMat = A0.mat(TNUOT ? '#2E2A28' : '#1A1A1A', { roughness: 1 });
+    const A0 = act.probe(); burnMat = TNUOT ? coalLook(A0.mat('#3A150A', { emissive: '#FF3A06', emissiveIntensity: 0.62, flatShading: true }).clone()) : A0.mat('#FF8A2A', { emissive: '#FF5A00', emissiveIntensity: 0.8 }); deadMat = A0.mat(TNUOT ? '#2E2A28' : '#1A1A1A', { roughness: 1 });
     function colZAt(A, x, y) { const p = A.onPlane(x, y, { x: H.x, y: TOP + 0.4, z: H.z }); return p ? p.z : H.z; }
     function colAt(A, x, y) { const z = colZAt(A, x, y); return Math.max(0, Math.min(DSH.COLS - 1, Math.round((z - H.z) / 0.9 + (DSH.COLS - 1) / 2))); }
     act.bot = () => ({ D, colZ });

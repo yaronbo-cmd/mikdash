@@ -22,7 +22,7 @@ const AIDES = { sgira: [['banai-chason', 'uman-bniya'], 'bent'], maalot: [['uman
 // ── bamai-2 ── (who stands round the stations whose own men now do the work: they stood in the fire's bed, on the walk, or inside his friend)
 const CAST9 = { haalaa: { m: [[-39.8, -8.2, 1.1, 'KM', 'stand'], [-40.6, 2.6, 1.7, 'K', 'stand']], top: 1 }, dam: { m: [[-48.9, -33, 1.4, 'K', 'kneel work']] },
   nituach: { m: [[-45.2, -57.7, 0.1, 'K', 'bent work'], [-30.4, -57.7, -0.1, 'K', 'bent work'], [-41.5, -61, 0.3, 'KM', 'stand']] }, chavitin: { m: [[-3.1, 10.2, -0.5, 'K', 'bent work'], [-11.4, 9.4, 0.8, 'K', 'stand']] },
-  malbish: { m: [] }, neilah: { m: [] }, yoledet: { m: [[0.2, -3.6, -1.57, 'IW', 'stand'], [3.6, 3.4, -1.8, 'IW', 'stand']] }, mincha: { m: [[-23.6, 18.4, 1.6, 'I', 'stand']] }, avtinas: { m: [[-40.6, 61.1, 2.1, 'K', 'signal']] } };   // (the memune beats the measure with his hand: "grind well")
+  malbish: { m: [] }, nazir: { m: [[124.2, 47.6, -1, 'I', 'stand'], [124.9, 50.4, -1.5, 'I', 'stand']] }, metzora: { m: [[2.6, -2.6, -1.4, 'IW', 'stand'], [-1.2, -3.9, -0.4, 'I', 'stand']] }, tzeruf: { m: [[-1.4, -3.4, -0.9, 'I', 'stand']] }, neilah: { m: [] }, yoledet: { m: [[0.2, -3.6, -1.57, 'IW', 'stand'], [3.6, 3.4, -1.8, 'IW', 'stand']] }, mincha: { m: [[-23.6, 18.4, 1.6, 'I', 'stand']] }, avtinas: { m: [[-40.6, 61.1, 2.1, 'K', 'signal']] } };   // (the memune beats the measure with his hand: "grind well")
 const open = (x, z) => x > -92 && Math.abs(z) < 67.5;
 const _a = new THREE.Vector3();
 

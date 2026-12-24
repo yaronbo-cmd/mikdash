@@ -11,6 +11,8 @@
 import { man } from '../dmuyot/tmuna.js'; import { OR } from '../olam/tnu-or.js';  import { flameMesh } from '../olam/tnu-props.js'; import { headTop, hairLock, cauldronPic } from '../olam/tnu-pic.js';   // ── tzevet-10 ──
 import { NASHIM, PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { nazirMen, NAZCAM, metzoraMen, METCAM, bechorMan, sideCam, tzerufMen } from './yad161.js';   // ── bamai-3 ──
 import { stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
 const K5 = S5.card5;
@@ -31,15 +33,15 @@ export const NAZIR_ACT = stationAct({
   law: 'כבשה לחטאת, כבש לעולה, איל לשלמים — והשער תחת הדוד',
   model: (lv, n) => makeNazir({ lv, n }),
   place: () => ({ x: K5.nezirim.pot.x, y: NASHIM + 1.5, z: K5.nezirim.pot.z }),
-  cam: () => K5.cam.nazir,
+  cam: () => (GOVA1 ? NAZCAM(NASHIM) : K5.cam.nazir),
   build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(K5.nezirim.pot.x + (PB ? 2.2 : 1.2), NASHIM, K5.nezirim.pot.z + 1); S.pot = A.cyl(0.8, 0.9, A.mat('#5A4A3A'), A.G, 12); S.pot.position.set(K5.nezirim.pot.x, NASHIM + 0.9, K5.nezirim.pot.z); S.fire = A.cyl(0.6, 0.3, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.7 }), A.G, 8); S.fire.position.set(K5.nezirim.pot.x, NASHIM + 0.15, K5.nezirim.pot.z);
     if (PB) {   // ── tzevet-4 ── (two pots stood there, a small one of the act's on the paving and the chamber's own on its hearth: one, with its fire)
-      if (OR) { S.pot.visible = false; S.k.position.set(116.2, NASHIM, 46); S.fire.visible = false; S.fl7 = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 0.95 * Math.sqrt((i + 0.6) / 9), f = flameMesh(A.T, 0.17, 0.75); f.position.set(121 + Math.cos(a) * d, NASHIM + 1.3, 50 + Math.sin(a) * d); A.G.add(f); S.fl7.push(f); } return; }
+      if (OR) { S.pot.visible = false; S.k.position.set(116.2, NASHIM, 46); S.fire.visible = false; S.fl7 = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 0.95 * Math.sqrt((i + 0.6) / 9), f = flameMesh(A.T, 0.17, 0.75); f.position.set(121 + Math.cos(a) * d, NASHIM + 1.3, 50 + Math.sin(a) * d); A.G.add(f); S.fl7.push(f); } if (GOVA1) S.men9 = nazirMen(A, S, NASHIM); return; }
       S.pot.visible = false; S.k.position.set(116.2, NASHIM, 46); S.fire.position.set(121, NASHIM + 1.35, 50); S.fire.scale.set(1, 1, 1);
       for (let i = 0; i < 7; i++) { const a = i * 0.9, l = A.cyl(0.2, 2.6, A.mat('#5A3A22', { flatShading: true }), A.G, 6); l.rotation.set(Math.PI / 2, 0, a); l.position.set(121 + Math.cos(a) * 1.9, NASHIM + 1.4, 50 + Math.sin(a) * 1.9); }
     }
   },
-  frame(dt, A, D, S) { if (S.fl7) S.fl7.forEach((f, i) => f.scale.set(1 + (S.flare || 0) * 0.8, 0.8 + 0.25 * Math.sin(A.t * 7 + i * 2.1) + (S.flare || 0) * 1.6, 1 + (S.flare || 0) * 0.8)); S.fire.scale.set(PB ? 3.4 : 1, 1 + (S.flare || 0) * 2, PB ? 3.4 : 1); S.flare = Math.max(0, (S.flare || 0) - dt * 0.6); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (S.fl7) S.fl7.forEach((f, i) => f.scale.set(1 + (S.flare || 0) * 0.8, 0.8 + 0.25 * Math.sin(A.t * 7 + i * 2.1) + (S.flare || 0) * 1.6, 1 + (S.flare || 0) * 0.8)); S.fire.scale.set(PB ? 3.4 : 1, 1 + (S.flare || 0) * 2, PB ? 3.4 : 1); S.flare = Math.max(0, (S.flare || 0) - dt * 0.6); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'sort') { const T = trayPos(A, D.items.length); for (let j = 0; j < T.length; j++) if (!D.placed.includes(j) && Math.hypot(f.x - T[j].x, f.y - T[j].y) < 40) { f.data = { j }; return 'item'; } return null; }
@@ -94,15 +96,16 @@ function straightOf(A, pts, z) {
 }
 
 /* ───────── מצורע ───────── */
-const LP = (A) => { const cx = A.W / 2, cy = A.H / 2 + 10, s = Math.min(OR ? 1.5 : 1, (A.H - 200) / 360), eX = OR ? Math.max(24 * s, 20) : 46 * s, tX = (OR ? 68 : 92) * s; return { cx, cy, s, ear: { L: { x: cx + eX, y: cy - 130 * s }, R: { x: cx - eX, y: cy - 130 * s } }, thumb: { L: { x: cx + tX, y: cy + 20 * s }, R: { x: cx - tX, y: cy + 20 * s } }, toe: { L: { x: cx + 30 * s, y: cy + 160 * s }, R: { x: cx - 30 * s, y: cy + 160 * s } }, head: { x: cx, y: cy - 150 * s } }; };   // (he FACES the child: his right is on the child's left)
+const LP = (A) => { const cx = GOVA1 ? A.W * 0.72 : A.W / 2, cy = A.H / 2 + 10, s = Math.min(OR ? 1.5 : 1, (A.H - 200) / 360), eX = OR ? Math.max(24 * s, 20) : 46 * s, tX = (OR ? 68 : 92) * s; return { cx, cy, s, ear: { L: { x: cx + eX, y: cy - 130 * s }, R: { x: cx - eX, y: cy - 130 * s } }, thumb: { L: { x: cx + tX, y: cy + 20 * s }, R: { x: cx - tX, y: cy + 20 * s } }, toe: { L: { x: cx + 30 * s, y: cy + 160 * s }, R: { x: cx - 30 * s, y: cy + 160 * s } }, head: { x: cx, y: cy - 150 * s } }; };   // (he FACES the child: his right is on the child's left)
 export const METZORA_ACT = stationAct({
   k: 'metzora', walk: 'כרטיס מצורע · בשער ניקנור, היום השמיני',
   stand: { x: K5.nikanor.x - 3, z: K5.nikanor.z + 3 }, quiet: { x0: -20, x1: 30, z0: -55, z1: 12 },
   law: 'תנוך אוזן ימנית, בוהן יד ימנית, בוהן רגל ימנית',
   model: (lv, n) => makeMetzora({ lv, n }),
   place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
-  cam: () => K5.cam.gate,
-  build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; S.m.userData.own7 = true; },
+  cam: () => (GOVA1 ? METCAM(K5.nikanor) : K5.cam.gate),
+  build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; S.m.userData.own7 = true; if (GOVA1) S.men9 = metzoraMen(A, S, K5.nikanor); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     if (D.phase === 'sprinkle') return 'drop';   // (the palm too: a stroke starts there)
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
@@ -137,7 +140,7 @@ export const METZORA_ACT = stationAct({
 /* ───────── בכור ומעשר ───────── */
 const BC_IC = { bechor: '🐂 + 🧑‍🌾', maaser: '🐑 ▬', mum: '🐂 מום' };
 const SIDE_NM = { n: 'צפון', w: 'מערב', s: 'דרום', se: 'קרן דרומית מזרחית' };
-const altarBox = (A) => { const s = Math.min(220, A.H - 260); return { x: A.W / 2 - s / 2, y: 140, s }; };
+const altarBox = (A) => { const s = Math.min(GOVA1 ? 150 : 220, A.H - 260); return GOVA1 ? { x: 92, y: A.H - s - 96, s } : { x: A.W / 2 - s / 2, y: 140, s }; };
 const sideAt = (A, f) => { const b = altarBox(A), cx = b.x + b.s / 2, cy = b.y + b.s / 2, dx = f.x - cx, dy = f.y - cy; if (Math.max(Math.abs(dx), Math.abs(dy)) < b.s / 2 - 10 || Math.max(Math.abs(dx), Math.abs(dy)) > b.s / 2 + 60) return null; if (dx > b.s / 3 && dy > b.s / 3) return 'se'; if (Math.abs(dy) > Math.abs(dx)) return dy < 0 ? 'n' : 's'; return dx < 0 ? 'w' : 'e'; };
 export const BECHOR_ACT = stationAct({
   k: 'bechor', walk: 'כרטיס בכור ומעשר · ליד המזבח',
@@ -145,8 +148,9 @@ export const BECHOR_ACT = stationAct({
   law: 'מתן אחת, ובלבד שיתן כנגד היסוד',
   model: (lv, n) => makeBechor({ lv, n }),
   place: () => ({ x: -38, y: K5.sovev, z: -3.5 }),
-  cam: (A, D) => (D.phase === 'id' ? K5.cam.gate : K5.cam.yesod),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(PB ? -21 : K5.yesodSE.x, FL, PB ? 13 : K5.yesodSE.z); S.a = lambMesh(A); S.a.position.set(K5.nikanor.x - 3, FL, 2); },
+  cam: (A, D) => (D.phase === 'id' ? K5.cam.gate : GOVA1 ? sideCam(D.at) : K5.cam.yesod),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(PB ? -21 : K5.yesodSE.x, FL, PB ? 13 : K5.yesodSE.z); S.a = lambMesh(A); S.a.position.set(K5.nikanor.x - 3, FL, 2); if (GOVA1) S.men9 = bechorMan(A, S); },
+  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'blood') { const s = sideAt(A, f); if (s && s !== 'e') { D.moveTo(s); A.snd('ui'); } }
@@ -164,7 +168,7 @@ export const BECHOR_ACT = stationAct({
       { const fl = S.shake != null && A.t - S.shake < 0.8; A.rr(b.x + b.s * 0.7, b.y + b.s, b.s * 0.3 + 14, 14, 4, fl ? 'rgba(200,40,40,.85)' : 'rgba(30,20,15,.85)'); A.rr(b.x + b.s, b.y + b.s * 0.6, 14, b.s * 0.4 + 14, 4, fl ? 'rgba(200,40,40,.85)' : 'rgba(30,20,15,.85)'); if (fl) A.seg({ x: b.x + b.s + 6, y: b.y + b.s * 0.75 }, { x: b.x + b.s + 6, y: b.y + b.s + 40 * (A.t - S.shake) }, '#A01020', 5); }   // (the SE corner: the wall goes down to the floor with no step under it)
       const at = { n: { x: b.x + b.s / 2, y: b.y - 40 }, w: { x: b.x - 44, y: b.y + b.s / 2 }, s: { x: b.x + b.s * 0.35, y: b.y + b.s + 40 }, se: { x: b.x + b.s + 30, y: b.y + b.s + 30 } }[D.at] || { x: 0, y: 0 };
       A.text('🧍', at.x + (S.shake != null && A.t - S.shake < 0.4 ? 6 * Math.sin(A.t * 60) : 0), at.y, { px: 30, stroke: false });
-      S.bt = [{ ...bigBtn(A, R.x, R.y, '🩸', 'מתן אחת'), go: () => { const r = D.give(); A.snd(r === 'ok' ? 'chime' : 'thud'); } }];
+      S.bt = [{ ...bigBtn(A, R.x, R.y, '🩸', 'מתן אחת'), go: () => { if (S.give9) S.give9(); const r = D.give(); A.snd(r === 'ok' ? 'chime' : 'thud'); } }];
     }
     if (D.phase === 'eat') S.bt = [{ ...bigBtn(A, R.x, R.y, '👨‍🦲', 'הכהנים'), go: () => D.eatBy('kohen') }, { ...bigBtn(A, L.x, L.y, '👪', 'הבעלים'), go: () => D.eatBy('owner') }];
   },
@@ -179,7 +183,9 @@ export const TZERUF_ACT = stationAct({
   law: 'חטאת קודמת לעולה',
   model: (lv, n) => makeTzeruf({ lv, n }),
   place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
-  cam: () => K5.cam.gate,
+  cam: () => (GOVA1 ? { eye: [K5.nikanor.x - 4.6, FL + 4.2, K5.nikanor.z + 7.4], aim: [K5.nikanor.x + 0.9, FL + 1.5, K5.nikanor.z] } : K5.cam.gate),
+  build(A, D, S) { if (GOVA1) S.men9 = tzerufMen(A, S, K5.nikanor); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'sort') { const T = trayPos(A, D.items.length); for (let j = 0; j < T.length; j++) if (!D.placed[j] && !D.back.includes(j) && Math.hypot(f.x - T[j].x, f.y - T[j].y) < 40) { f.data = { j }; return 'item'; } return null; }

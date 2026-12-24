@@ -24,7 +24,7 @@ export function feast(A) {
   const D = ['cheer', 'bless', 'signal', 'cheer', 'greet']; for (let i = 0; i < (PHONE ? 3 : 5); i++) { const a = i * 1.257 + 0.4, r = i ? 3 : 0.3; mid.push({ g: one(A, MEN[(i * 2 + 2) % MEN.length], C.x + Math.cos(a) * r, F, C.z + Math.sin(a) * r, a), i, t: rnd(i, 3) * 3, a: 0 }); }
   const at = []; for (let i = 0; i < 16; i++) at.push([27 + i * 3.3 + rnd(i) * 1.2, -19 - (i % 3) * 3.1 - rnd(i, 1) * 1.3]); for (let i = 0; i < 6; i++) at.push([52.5 + (i % 2) * 3 + rnd(i, 4), -10 + i * 4.4 + rnd(i, 5)]);
   at.forEach(([x, z], i) => { if (PHONE && i % 3) return; const id = i % 7 === 5 ? KIDS[i % 3] : MEN[(i * 3 + 1) % MEN.length]; stand.push({ g: one(A, id, x, F, z, Math.atan2(C.x - x, C.z - z) + (rnd(i, 6) - 0.5) * 0.3), i }); });
-  for (let i = 0; i < 14; i++) { if (PHONE && i % 3) continue; stand.push({ g: one(A, i % 5 === 3 ? KIDS[0] : WOMEN[i % 3], 49.5 + i * 3.6 + rnd(i, 7) * 0.9, GAL, -63.7 - 0.5 * (i % 2), (rnd(i, 8) - 0.5) * 0.5 - 0.1), i: i + 30 }); }
+  for (const n of [-1, 1]) for (let i = 0; i < 14; i++) { if (PHONE && i % 3) continue; const k = i + (n > 0 ? 40 : 0); stand.push({ g: one(A, k % 5 === 3 ? KIDS[k % 2 ? 0 : 2] : WOMEN[k % 3], 49.5 + i * 3.6 + rnd(k, 7) * 0.9, GAL, n * (63.7 + 0.5 * (i % 2)), (n > 0 ? Math.PI : 0) + (rnd(k, 8) - 0.5) * 0.5 - 0.1, null), i: k + 30 }); }
   let t0 = 0;
   return { frame(dt) {
     const t = A.t; t0 += dt; for (const q of T) q.userData.tick(t);

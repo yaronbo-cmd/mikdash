@@ -14,6 +14,7 @@
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
 import { OR } from '../olam/tnu-or.js';
+import { kliMesh } from '../dmuyot/kelim.js';   // ── tzevet-10 ──
 import { machta10 } from '../olam/tnu-machta.js';   // ── tzevet-10 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BEIT } from '../olam/tnu-beit.js';
@@ -190,7 +191,8 @@ export const NEROT_ACT = stationAct({
   model: (lv, n) => makeNerot({ lv, n }),
   place: () => ({ x: NE.x, y: NE.top, z: NE.z }),
   cam: () => (TNUOT ? NE.front : NE.cam),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - (TNUOT ? 0 : 0.6)); S.k.rotation.y = TNUOT ? -Math.PI / 2 : Math.PI; S.cur = -1; if (TNUOT) lampHand(A, S.k, NE, () => (S.cur >= 0 ? S.cur : 2)); },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - (TNUOT ? 0 : 0.6)); S.k.rotation.y = TNUOT ? -Math.PI / 2 : Math.PI; S.cur = -1; if (TNUOT) lampHand(A, S.k, NE, () => (S.cur >= 0 ? S.cur : 2));
+    if (OR && TNUOT) [['48-teni-v3', 0.62, -126.35, 8.05], ['49-kuz-v3', 0.72, -126.75, 7.2]].forEach(([id, h, x, z]) => { const v = kliMesh(id, { h, metal: 1 }); v.position.set(x, HF, z); A.G.add(v); }); },   // ── tzevet-10 ── (Tamid 3:6, 3:9: the ash basket and the jug, both of gold, before the one who kneels)
   frame(dt, A, D, S) {
     const f = A.has('pass'); if (!f) return;
     const i = lampAt(A, f); if (i !== S.cur) { if (S.cur >= 0) { const r = D.leave(S.cur); if (r === 'ok') A.snd('chime'); if (r === 'over') A.snd('thud'); } S.cur = i; }

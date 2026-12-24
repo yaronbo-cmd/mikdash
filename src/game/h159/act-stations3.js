@@ -16,6 +16,7 @@
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { tableMesh, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
+import { slab, channel, basin, spout, drain, edge } from '../olam/tnu-tzinor.js'; import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
@@ -235,6 +236,7 @@ export const NITUACH_ACT = stationAct({
       panel(A, G.x - 16, G.y - 40, G.s * B.W + 32, G.s * B.H + 56, 'לשכת המדיחין: הצינורות');
       for (const row of B.cells) for (const c of row) {
         const x = G.x + c.x * G.s, y = G.y + c.y * G.s, cx = x + G.s / 2, cy = y + G.s / 2;
+        if (OR10) { slab(A, x, y, G.s, c.x * 7 + c.y * 31 + 3); if (c.kind !== '.') channel(A, cx, cy, G.s, c.kind === 'x' ? 15 : rotm({ I: 5, L: 3, T: 7 }[c.kind], c.r), fl[c.x + ',' + c.y]); const w = B.bowls.find((b) => b[0] === c.x && b[1] === c.y); if (w) basin(A, cx, cy, Math.min(20, G.s * 0.36), Math.min(3, D.washed[c.x + ',' + c.y] | 0), w[2] === 'b' ? '#E9A0FF' : '#FFE9A0'); continue; }   // ── tzevet-10 ──
         A.rr(x + 2, y + 2, G.s - 4, G.s - 4, 8, 'rgba(240,236,224,.12)');
         if (c.kind === '.') continue;
         const open = c.kind === 'x' ? 15 : rotm({ I: 5, L: 3, T: 7 }[c.kind], c.r), wet = fl[c.x + ',' + c.y];
@@ -242,7 +244,8 @@ export const NITUACH_ACT = stationAct({
         const bowl = B.bowls.find((b) => b[0] === c.x && b[1] === c.y);
         if (bowl) { const w = Math.min(3, D.washed[c.x + ',' + c.y] | 0); A.disc(cx, cy, 14, w >= 3 ? '#CFF0FF' : ['#7A5A3A', '#9A7A5A', '#BCA88A'][w], bowl[2] === 'b' ? '#E9A0FF' : '#FFE9A0', 3); }
       }
-      for (const t of B.taps) A.text('🚰', G.x + t[0] * G.s + G.s / 2 + (t[2] === 'W' ? -G.s / 2 : 0), G.y + t[1] * G.s + G.s / 2 + (t[2] === 'N' ? -G.s / 2 : 0), { px: 22, stroke: false });
+      if (OR10) { const col = (n) => (n === 'b' ? '#E9A0FF' : '#FFE9A0'); for (const t of B.holes) { const q = edge(G, t); drain(A, q.x, q.y, t[2], col(t[3])); } for (const t of B.taps) { const q = edge(G, t); spout(A, q.x, q.y, t[2], fl[t[0] + ',' + t[1]]); } }
+      else for (const t of B.taps) A.text('🚰', G.x + t[0] * G.s + G.s / 2 + (t[2] === 'W' ? -G.s / 2 : 0), G.y + t[1] * G.s + G.s / 2 + (t[2] === 'N' ? -G.s / 2 : 0), { px: 22, stroke: false });
       S.tap = bigBtn(A, A.right().x, A.right().y, '💧', 'פתחו', true);
     }
   },

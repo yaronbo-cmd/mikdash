@@ -8,6 +8,8 @@
  *  · בית אבטינס: the mortar seen from above; what is on top decides the move: resin = scrape (long drags), bark = pound (taps),
  *    crystals = circle; the memune's "הדק היטב" → a tap in his beat = a double pound.
  *  · שיירת העצים: the map: pick a caravan, draw its road cell by cell, a "חכה כאן" sign on the plaza, "צאו": the beats play back. */
+import { OR } from '../olam/tnu-or.js';
+import { land, trail } from '../olam/tnu-mapa.js';   // ── tzevet-10 ──
 import { man, garb, garbTile, mortar, mortar3, crumb } from '../olam/tnu-beged.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { tableMesh, bowlMesh, mound } from '../olam/tnu-props.js';
@@ -211,6 +213,7 @@ export const SHAYARA_ACT = stationAct({
   hint(D, S) { return D.phase === 'plan' ? 'בחרו שיירה וציירו את דרכה עד שער ההר. במעבר הצר רק אחת בכל פעם: "חכה כאן" ברחבה' : ''; },
   draw(A, D, S) {
     const G = mapG(A), M = D.map, k = (x, y) => x + ',' + y;
+    if (OR) land(A, G, { W: SY.W, H: SY.H, rocks: M.rocks, up: M.up, narrow: M.narrow, plaza: M.plaza, gate: M.gate, roads: D.roads, homes: D.villages.map((v) => v.at) }); else {
     A.rr(G.x - 10, G.y - 10, G.s * SY.W + 20, G.s * SY.H + 20, 14, 'rgba(60,70,40,.92)', '#C9A43A', 3);
     for (let y = 0; y < SY.H; y++) for (let x = 0; x < SY.W; x++) {
       const px = G.x + x * G.s, py = G.y + y * G.s, kk = k(x, y);
@@ -220,14 +223,15 @@ export const SHAYARA_ACT = stationAct({
     }
     for (const n of M.narrow) { const px = G.x + n[0] * G.s, py = G.y + n[1] * G.s; A.rr(px + 2, py + 2, G.s - 4, G.s - 4, 6, 'rgba(180,90,40,.7)', '#FFD24A', 2); A.text('🌉', px + G.s / 2, py + G.s / 2, { px: 16, stroke: false }); }
     for (const p of M.plaza) { const px = G.x + p[0] * G.s, py = G.y + p[1] * G.s; A.rr(px + 4, py + 4, G.s - 8, G.s - 8, 10, null, '#FFF6E0', 2); }
-    const gp = cellC(G, M.gate); A.text('⛩', gp.x, gp.y, { px: 22, stroke: false }); A.text('שער ההר', gp.x, gp.y + G.s / 2 + 6, { px: 11 });
+    }
+    const gp = cellC(G, M.gate); if (!OR) A.text('⛩', gp.x, gp.y, { px: 22, stroke: false }); else for (const p of M.plaza) { const q = cellC(G, p); A.disc(q.x, q.y, G.s * 0.46, null, `rgba(255,246,224,${0.45 + 0.3 * Math.sin(A.t * 3)})`, 2); } A.text('שער ההר', gp.x, gp.y + G.s / 2 + 6, { px: 11 });
     for (const v of D.villages) {
-      const P = D.paths[v.id]; for (let i = 1; i < P.length; i++) A.seg(cellC(G, P[i - 1]), cellC(G, P[i]), VC[v.id], v.id === S.sel ? 6 : 4);
-      const vp = cellC(G, v.at); A.text('🏘', vp.x, vp.y, { px: 20, stroke: false });
+      const P = D.paths[v.id]; if (OR) trail(A, P.map((c) => cellC(G, c)), VC[v.id], v.id === S.sel); else for (let i = 1; i < P.length; i++) A.seg(cellC(G, P[i - 1]), cellC(G, P[i]), VC[v.id], v.id === S.sel ? 6 : 4);
+      const vp = cellC(G, v.at); if (!OR) A.text('🏘', vp.x, vp.y, { px: 20, stroke: false });
       for (const w of D.waits) if (w.startsWith(v.id + '@')) { const [x, y] = w.split('@')[1].split(',').map(Number); const q = cellC(G, [x, y]); A.text('✋', q.x, q.y, { px: 18, stroke: false }); }
     }
     // the caravans: at their start, or played back beat by beat
-    D.villages.forEach((v, j) => { const P = D.paths[v.id]; let i = 0; if (S.play) { const L = S.play.R.log, b = Math.min(L.length - 1, Math.floor(S.play.t)); i = (L[b] || [])[j] || 0; } else if (D.done) i = P.length - 1; const q = cellC(G, P[Math.min(i, P.length - 1)]); A.disc(q.x, q.y, G.s * 0.32, VC[v.id], '#FFF', 2); A.text('🫏', q.x, q.y, { px: 14, stroke: false }); });
+    D.villages.forEach((v, j) => { const P = D.paths[v.id]; let i = 0; if (S.play) { const L = S.play.R.log, b = Math.min(L.length - 1, Math.floor(S.play.t)); i = (L[b] || [])[j] || 0; } else if (D.done) i = P.length - 1; const q = cellC(G, P[Math.min(i, P.length - 1)]); if (OR) { const go = S.play && !D.done, b = go ? 2 * Math.abs(Math.sin(A.t * 9 + j)) : 0; A.disc(q.x, q.y + G.s * 0.24, G.s * 0.36, 'rgba(255,250,232,.7)', VC[v.id], 3); A.text('🫏', q.x, q.y - b, { px: G.s * 0.72, stroke: false }); A.g.save(); A.g.translate(q.x - 1, q.y - G.s * 0.12 - b); for (let w = 0; w < 5; w++) { A.g.fillStyle = w % 2 ? '#8A5E34' : '#A87848'; A.g.beginPath(); A.g.roundRect(-G.s * 0.17, -w * 2.6 * G.s / 52, G.s * 0.34, 3 * G.s / 52, 1.4); A.g.fill(); } A.g.restore(); } else { A.disc(q.x, q.y, G.s * 0.32, VC[v.id], '#FFF', 2); A.text('🫏', q.x, q.y, { px: 14, stroke: false }); } });
     if (S.play && !S.play.R.ok && S.play.R.stuck && S.play.t > S.play.R.log.length - 1) { const q = cellC(G, S.play.R.stuck.cell); A.disc(q.x, q.y, G.s * 0.5, null, '#FF3A2A', 4); }
     const R = A.right(); D.villages.forEach((v, i) => { S['v' + v.id] = bigBtn(A, 70, 190 + i * 100, '🫏', v.name, v.id === S.sel, 34); A.disc(70, 190 + i * 100, 40, null, VC[v.id], 3); });
     S.goB = bigBtn(A, R.x, R.y, '▶', 'צאו', D.ready() && !S.play);

@@ -274,7 +274,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }   // ── tnufa 6–8 ── (not 6–8: their acts' own people — the Gazit's court — are crews.js's actors, X.actors(); off, none was drawn) ── /tnufa ──
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { if (NEWP) for (const a of G.men) if (!a.s1lap) a.y = ground(a.x, a.z); for (const i of G.stones) stoneSet(i, true); ropeOf(G); for (const m of G.ropes || []) m.visible = !m.userData.off; }   // (the ground read again: the world's floor comes in late)
-      const K = act && globalThis.__H109_KEEP, inK = (x, z) => !!K && x > K[0] && x < K[2] && z > K[1] && z < K[3];   // ── bitul 0–2 ── (a crew with a man in the act's ground goes for the act: nobody under the stone) ── /bitul ──
+      const K = act && globalThis.__H109_KEEP, inK = (x, z) => !!K && x > K[0] && x < K[2] && z > K[1] && z < K[3] && !(NEWP && stg === '0' && [K[0] + 16, K[2] - 16].every((cx) => [K[1] + 16, K[3] - 16].every((cz) => Math.hypot(x - cx, z - cz) > 14)));   // ── tzevet-10 ── (stage 0: no stone hangs there, and the box from the child to the far stake emptied half the hill: only who stands by either goes)   // ── bitul 0–2 ── (a crew with a man in the act's ground goes for the act: nobody under the stone) ── /bitul ──
       if (G.opt && NEWP) {   // ── tzevet-4 ── G8: the act's ground takes the MAN, not his crew
         const on = want && G.st.includes(stg) && !!night === !!G.opt.night;
         for (const a of G.men) if (!a.s1lap) a.visT = on && !(K && inK(a.x, a.z)) && !(hookStg && underHook(a.x, a.z)) ? 1 : 0;

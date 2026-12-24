@@ -559,7 +559,8 @@ function buildAltarService(B, box, S) {
     const g = new THREE.LatheGeometry(prof, 30), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), n = 1 + 0.07 * Math.sin(a * 7 + py * 1.3) + 0.05 * Math.sin(a * 13 - py * 2.1) - 0.04 * Math.max(0, Math.sin(a * 5)) * Math.min(1, py); p.setXYZ(i, px * n, py * (1 + 0.06 * Math.sin(a * 3)), pz * n); }
     g.computeVertexNormals(); g.translate(x, 25, z); B.geo('tapuach28', g, -999);
-    const rim = new THREE.TorusGeometry(3.3, 0.3, 6, 30); rim.rotateX(Math.PI / 2); rim.scale(1, 0.55, 1); rim.translate(x, 25.06, z); B.geo('tapuachRim28', rim, -999);
+    const rim = OR ? new THREE.TorusGeometry(2.6, 0.1, 6, 30) : new THREE.TorusGeometry(3.3, 0.3, 6, 30);   // (tzevet-10: its broken black skirt showed through the heap's foot)
+    rim.rotateX(Math.PI / 2); rim.scale(1, 0.55, 1); rim.translate(x, 25.06, z); B.geo('tapuachRim28', rim, -999);
     const rr = rng(828);
     if (OR) for (let k = 0; k < 70; k++) { const t = rr() * Math.PI * 2, d = 3.5 + rr() * rr() * 2.6, w = 0.05 + rr() * 0.12, f = new THREE.IcosahedronGeometry(w, 0); f.scale(1, 0.6, 1); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.02, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }   // ── tzevet-10 ── (crumbs: they were flat dark discs)
     else for (let k = 0; k < 16; k++) { const t = rr() * Math.PI * 2, d = 3.7 + rr() * 2.2, w = 0.35 + rr() * 0.55; const f = new THREE.CylinderGeometry(w, w * 1.15, 0.05, 9); f.scale(1, 1, 0.6 + rr() * 0.6); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.03, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }

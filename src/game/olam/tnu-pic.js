@@ -118,3 +118,20 @@ export function thing(A, ch, x, y, px) {
   const F = DRAW[c]; if (!F) return false; const g = A.g, s = px * 0.62;
   g.save(); if (c !== '🔥' && c !== '💧' && px >= 28) SHADE(g, x, y + px * 0.62, px * 0.5); g.translate(x, y); F(g, s); g.restore(); return true;
 }
+/** one cell of a painted surface as a dab of the brush: round, uneven, running into its neighbours (they lit up square by square) */
+export function dab(g, x, y, s, col, seed = 1) {
+  g.fillStyle = col; const cx = x + s / 2, cy = y + s / 2, a0 = g.globalAlpha; g.beginPath(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, q = s * (0.66 + 0.34 * rnd(seed * 1.7 + i)); g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * q, cy + Math.sin(a) * q); } g.closePath(); g.fill();
+  g.globalAlpha = a0 * 0.5; for (let i = 0; i < 3; i++) { const q = rnd(seed + i * 5) - 0.5; g.beginPath(); g.ellipse(cx + (rnd(seed + i) - 0.5) * s * 1.3, cy + q * s * 1.5, s * 0.55, s * 0.16, 0.25, 0, 7); g.fill(); } g.globalAlpha = a0;
+}
+let DT = null;
+/** the same dab as an alpha map, for a cell that is a small plane of its own */
+export function dabMap(T) {
+  if (DT) return DT; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 64, 64); g.filter = 'blur(2.5px)'; dab(g, 12, 12, 40, '#fff', 3); g.filter = 'none'; DT = new T.CanvasTexture(c); return DT;
+}
+/** a split log lying across: middle (x, y), w long, h thick, c = its bark's colour */
+export function logPic(A, x, y, w, h, c, rot = 0) {
+  const g = A.g, e = h * 0.3; g.save(); g.translate(x, y); g.rotate(rot); SHADE(g, 0, h * 0.62, w * 0.46);
+  g.fillStyle = c; g.beginPath(); g.roundRect(-w / 2, -h / 2, w - e, h, h * 0.28); g.fill(); g.fillStyle = lg(g, 0, -h / 2, 0, h / 2, [[0, 'rgba(255,240,210,.34)'], [0.45, 'rgba(0,0,0,0)'], [1, 'rgba(18,8,0,.5)']]); g.fill();
+  g.strokeStyle = 'rgba(30,18,8,.42)'; g.lineWidth = Math.max(1, h * 0.06); for (let i = 0; i < 5; i++) { const q = (-0.34 + i * 0.17) * h, a = -w * 0.47 + rnd(i + c.length + w) * w * 0.25; g.beginPath(); g.moveTo(a, q); g.quadraticCurveTo(0, q + (rnd(i + 5) - 0.5) * h * 0.2, w * 0.28 + rnd(i + 8) * w * 0.14, q); g.stroke(); }
+  g.fillStyle = '#DDBE92'; g.beginPath(); g.ellipse(w / 2 - e, 0, e, h / 2, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(112,76,40,.7)'; g.lineWidth = 1; for (const k of [0.95, 0.62, 0.3]) { g.beginPath(); g.ellipse(w / 2 - e, 0, e * k, h / 2 * k, 0, 0, 7); g.stroke(); } g.restore();
+}

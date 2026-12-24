@@ -48,7 +48,7 @@ export const GAZIT_ACT = stationAct({
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
-  cam: () => (TNUOT ? { eye: [GZ.x, FL + 28.5, GZ.z - 17], aim: [GZ.x, FL, GZ.z - 0.6] } : GZ.cam),
+  cam: () => (TNUOT ? { eye: [GZ.x, FL + 28.5, GZ.z - 17], aim: [GZ.x, FL, GZ.z - 3.4] } : GZ.cam),
   frame(dt, A, D, S) { if (TNUOT) S.ring.forEach((k, i) => { const w = gzW(D.P.length, i, D.P[i].out && D.phase !== 'fourth'), e = Math.min(1, dt * 2.4); k.position.x += (w.x - k.position.x) * e; k.position.z += (w.z - k.position.z) * e; }); },
   dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
   build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = TNUOT ? D.P.length : Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); const w = gzW(n, i); k.position.set(TNUOT ? w.x : GZ.x + Math.cos(a) * GZ.r, FL, TNUOT ? w.z : GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },

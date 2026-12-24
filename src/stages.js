@@ -2,6 +2,7 @@
 // (Mount Moriah) with its boulders, footprints and pins, foundation works, scaffolding, a treadwheel
 // crane, workers, and the builder hero (הבנאי). The game logic drives it through createStages(ctx).
 // 1 unit = 1 amah; +x east, +z south, +y up. Hot loops reuse preallocated objects (no per-frame garbage).
+import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, setBuilding, buildDepthMaterial, BUILD_TIME, revealUniforms, jointUniforms, XRAY, xrayCode } from './batch.js';   // ── twin18 ── (XRAY) ── /twin18 ──
@@ -5125,6 +5126,15 @@ export function createStages(ctx) {
     for (const [a, b] of lp) lv.push(0, b, a);
     for (let i = 0; i < lp.length; i++) lidx.push(0, 1 + i, 1 + ((i + 1) % lp.length));
     const leafG = new THREE.BufferGeometry(); leafG.setAttribute('position', new THREE.Float32BufferAttribute(lv, 3)); leafG.setIndex(lidx);
+    if (OR) {   // ── tzevet-10 ── (object 63: paper stars. A beaten gold leaf: five toothed lobes, its veins raised, its edge curling back, on a stalk)
+      const V = [], I = [], NA = 44, NR = 4, lobe = [[0, 0.98], [0.95, 0.82], [-0.95, 0.82], [2.05, 0.62], [-2.05, 0.62]];
+      const rim = (a) => { let r = 0.3; for (const [c, h] of lobe) { let d = Math.abs(a - c); d = Math.min(d, 6.2832 - d); r = Math.max(r, h * Math.pow(Math.max(0, Math.cos(Math.min(1.57, d * 2.1))), 0.75)); } return Math.max(0.12, r * (1 + 0.07 * Math.sin(a * 21)) - (Math.PI - Math.abs(a) < 0.3 ? 0.2 : 0)); };
+      V.push(0.12, 0, 0);
+      for (let k = 1; k <= NR; k++) for (let i = 0; i < NA; i++) { const a = i / NA * 6.2832 - Math.PI, t = k / NR, r = rim(a) * t; let vein = 0; for (const [c] of lobe) { let d = Math.abs(a - c); d = Math.min(d, 6.2832 - d); vein = Math.max(vein, Math.exp(-d * d * 60)); } V.push(0.12 + 0.09 * vein * (1 - t * 0.5) - 0.3 * t * t * (0.6 + 0.4 * Math.sin(a * 3 + 1)), 0.32 + Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72); }
+      V[1] = 0.32; for (let i = 0; i < NA; i++) { const j = (i + 1) % NA; I.push(0, 1 + i, 1 + j); for (let k = 0; k < NR - 1; k++) { const p = 1 + k * NA; I.push(p + i, p + NA + i, p + NA + j, p + i, p + NA + j, p + j); } }
+      const b0 = V.length / 3; V.push(0.1, 0.2, -0.03, 0.1, 0.2, 0.03, 0, -0.25, 0.03, 0, -0.25, -0.03); I.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3);
+      leafG.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); leafG.setIndex(I);
+    }
     leafG.translate(0, -0.1, 0); leafG.computeVertexNormals();
     const grapeG = new THREE.SphereGeometry(0.24, 8, 6);
     const cl = [];

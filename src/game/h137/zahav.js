@@ -8,6 +8,8 @@
  *   · the helper: level 1 — a second finger near the held leaf steadies its corner against the opening's draught (+10); levels 2–3 —
  *     the wooden mask on its track along the border of "אחר הדלתות", moved before wetting or laying there; it stays where it is left.
  * Juice: the leaf flutters and settles at once, matte to deep gold cell by cell under the agate, its soft hiss, the shine. */
+import { dabMap } from '../olam/tnu-pic.js';
+import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import * as K from './zahav-model.js';
 import { WORDS } from './model.js';
@@ -45,14 +47,14 @@ function make(m, X) {
   { const L = W.a1 - W.a0, c = W.axis === 'x' ? [mid, W.face] : [W.face, mid]; const wl = new T.Mesh(new T.PlaneGeometry(L, 14), Mt.y14stone); wl.position.set(c[0] + nrm[0] * 0.01, horiz ? LINE + 1 : ZT.Y, c[1] + nrm[1] * 0.01); wl.rotation.y = faceRot; root.add(wl);
     const deck = box(X, Mt.y14wood, -2, 0, -1.5, 2, 0.2, 1.5, root); deck.scale.set(W.axis === 'x' ? N * SW + 2 : 3, 0.2, W.axis === 'x' ? 3 : N * SW + 2); deck.position.set(c[0] + nrm[0] * 1.6, (horiz ? LINE - SH : yb) - 1.6, c[1] + nrm[1] * 1.6); }
   const segG = [];
-  const wetQ = [], burnQ = [], leafQ = [];
+  const wetQ = [], burnQ = [], leafQ = []; const wetM = Mt.y14wet.clone(); if (OR) { wetM.transparent = true; wetM.depthWrite = false; wetM.alphaMap = dabMap(T); }   // ── tzevet-10 ── (dabs of a brush, not squares)
   for (let i = 0; i < N; i++) {
     quad(Mt.y14bole, i, 0, 0, ZH.W, ZH.H, 0.015);
     const wq = [], bq = [];
     for (let r = 0; r < ZH.ROWS; r++) for (let c = 0; c < ZH.COLS; c++) {
       const x0 = c * ZH.W / ZH.COLS, y0 = r * ZH.H / ZH.ROWS, x1 = x0 + ZH.W / ZH.COLS, y1 = y0 + ZH.H / ZH.ROWS;
-      const w = quad(Mt.y14wet, i, x0, y0, x1, y1, 0.02); w.visible = false; wq.push(w);
-      const b = quad(Mt.y14gold.clone(), i, x0, y0, x1, y1, 0.035); b.visible = false; b.material.transparent = true; b.material.opacity = 0; bq.push(b);
+      const w = quad(Mt.y14wet, i, x0, y0, x1, y1, 0.02); w.visible = false; wq.push(w); if (OR) { w.material = wetM; w.scale.setScalar(1.45); }
+      const b = quad(Mt.y14gold.clone(), i, x0, y0, x1, y1, 0.035); b.visible = false; b.material.transparent = true; b.material.opacity = 0; bq.push(b); if (OR) { b.material.alphaMap = dabMap(T); b.material.depthWrite = false; b.scale.setScalar(1.45); }
     }
     wetQ.push(wq); burnQ.push(bq); leafQ.push([]); segG.push(i);
   }

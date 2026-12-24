@@ -15,6 +15,8 @@
  *     dark earth). The goal: the basin full to its line with the white stones showing; then the night passes fast and the pit fills.
  *   HAMSHACHA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dab } from '../olam/tnu-pic.js';
+import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as H from './hamshacha-model.js';
@@ -42,7 +44,7 @@ function make(m, X) {
   const base = document.createElement('canvas'); base.width = NX * px; base.height = NZ * px;
   { const g = base.getContext('2d'); g.fillStyle = C.earth; g.fillRect(0, 0, base.width, base.height); let s = 11; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
     for (let i = 0; i < NX * NZ * 3; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,40,22,0.2)' : 'rgba(180,150,110,0.18)'; g.fillRect(rnd() * base.width, rnd() * base.height, 2 + rnd() * 4, 2 + rnd() * 4); }
-    const tr = Mo.st.trace; if (tr && tr.cells) { g.fillStyle = 'rgba(60,42,28,0.55)'; for (const k of tr.cells) { const i = k % NX, j = (k / NX) | 0; g.fillRect(i * px, j * px, px, px); } } }
+    const tr = Mo.st.trace; if (tr && tr.cells) { g.fillStyle = 'rgba(60,42,28,0.55)'; for (const k of tr.cells) { const i = k % NX, j = (k / NX) | 0; if (OR) dab(g, i * px, j * px, px, 'rgba(60,42,28,0.4)', k); else g.fillRect(i * px, j * px, px, px); } } }
   const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height; const cg = cv.getContext('2d');
   const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
   const plane = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), new T.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.18 }));

@@ -15,6 +15,8 @@
  * waterPath, finResult). Every place: BOOK.s08 (wood, reeds, yesod, stakes, work.lime / jar / water / logs, stand.south, cam.end).
  *   FINALE_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dab } from '../olam/tnu-pic.js';   // ── tzevet-10 ── (one soft brush: object 45)
+import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import { LINES, QUICK } from './model.js';
 import { FIN, finLoad, finSave, wipe, cover, clothStep, whiteAll, pullable, waterPath, finResult, cellsOf, STAKE, SIDES } from './frame-model.js';
@@ -227,7 +229,7 @@ export const FINALE_ACT = {
       for (const s of [-1, 1]) { const h = new T.Mesh(new T.TorusGeometry(0.17, 0.045, 5, 10, Math.PI), Mt.y8clay); h.position.set(s * 0.33, 1.15, 0); h.rotation.z = s * -Math.PI / 2; jar.add(h); } }
     jar.position.set(W8.jar[0], F, W8.jar[1]);
     // the white on the yesod: a canvas over the poured place, a cell an amah (the patches a little grey)
-    const CPX = 8, cv = document.createElement('canvas'); cv.width = FIN.NX * CPX; cv.height = FIN.NZ * CPX;
+    const CPX = OR ? 16 : 8, cv = document.createElement('canvas'); cv.width = FIN.NX * CPX; cv.height = FIN.NZ * CPX;
     const cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv); try { tex.colorSpace = T.SRGBColorSpace; } catch (e) { /* */ }
     const whiteM = new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     const white = new T.Mesh(new T.PlaneGeometry(FIN.NX, FIN.NZ), whiteM); white.rotation.x = -Math.PI / 2; white.position.set(FIN.X0 + FIN.NX / 2, Y1 + 0.025, FIN.Z0 + FIN.NZ / 2); white.renderOrder = 4; root.add(white);
@@ -237,7 +239,7 @@ export const FINALE_ACT = {
     const shade = (c) => { const h = ((c * 2654435761) >>> 0) % 17; return patch.has(c) ? `rgb(${222 + h % 6},${214 + h % 5},${196 + h % 7})` : `rgb(${246 + h % 9},${244 + h % 8},${236 + h % 9})`; };
     function paint(all) {
       if (all) cx.clearRect(0, 0, cv.width, cv.height);
-      for (let c = 0; c < CELLS.length; c++) if (CELLS[c] && Fs.mask[c] && (all || !A.painted[c])) { A.painted[c] = 1; const i = c % FIN.NX, j = Math.floor(c / FIN.NX); cx.fillStyle = shade(c); cx.fillRect(i * CPX, j * CPX, CPX, CPX); }
+      for (let c = 0; c < CELLS.length; c++) if (CELLS[c] && Fs.mask[c] && (all || !A.painted[c])) { A.painted[c] = 1; const i = c % FIN.NX, j = Math.floor(c / FIN.NX); if (OR) dab(cx, i * CPX, j * CPX, CPX, shade(c), c); else { cx.fillStyle = shade(c); cx.fillRect(i * CPX, j * CPX, CPX, CPX); } }
       tex.needsUpdate = true;
     }
     A.painted = new Uint8Array(CELLS.length);

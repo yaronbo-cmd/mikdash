@@ -7,6 +7,7 @@
  *    bridges across them (layer 1). A log off its supports rolls back. LEFT (from level B): turn the held log (its facing).
  *  · A placed log can be lifted again (tap it) to fix a gap. Level C: the west wind (lit leaves blow from the west): close the windward
  *    gap. THE END: the helper lights it — the fire runs along the logs by their gaps. */
+import { logPic } from '../olam/tnu-pic.js';   // ── tzevet-10 ──
 import { makeMaaracha, MAR, WOODS } from './m-maaracha.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { SB, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
@@ -80,9 +81,9 @@ export const MAARACHA_ACT = {
       },
       draw(g, A) {
         // the pile (each wood by its bark), and the held log
-        for (let i = 0; i < M.pile.length; i++) { const p = pileXY(A, i), w = M.pile[i].w; A.rr(p.x - 30, p.y - 12, 60, 24, 10, BARK[w], 'rgba(255,240,210,.7)', 2); if (w === 'gefen') A.seg({ x: p.x - 26, y: p.y + 4 }, { x: p.x + 26, y: p.y - 4 }, '#3A2A1A', 2); if (w === 'zayit') A.text('〰', p.x, p.y, { px: 14, stroke: false, c: '#FFFFFF' }); }
+        for (let i = 0; i < M.pile.length; i++) { const p = pileXY(A, i), w = M.pile[i].w; if (TNUOT) logPic(A, p.x, p.y, 64, 24, BARK[w]); else A.rr(p.x - 30, p.y - 12, 60, 24, 10, BARK[w], 'rgba(255,240,210,.7)', 2); if (w === 'gefen') A.seg({ x: p.x - 26, y: p.y + 4 }, { x: p.x + 26, y: p.y - 4 }, '#3A2A1A', 2); if (w === 'zayit') A.text('〰', p.x, p.y, { px: 14, stroke: false, c: '#FFFFFF' }); }
         A.text('ערימת הגזרים', A.W - 140, 160, { px: 13 });
-        if (drag && held) { const g2 = A.g; g2.save(); g2.translate(drag.x, drag.y); g2.rotate(lv > 1 ? M.rot : 0); A.rr(-46, -12, 92, 24, 10, BARK[held.w], '#FFF6E0', 2); g2.restore(); }
+        if (drag && held) { const g2 = A.g; g2.save(); g2.translate(drag.x, drag.y); g2.rotate(lv > 1 ? M.rot : 0); if (TNUOT) logPic(A, 0, 0, 104, 34, BARK[held.w]); else A.rr(-46, -12, 92, 24, 10, BARK[held.w], '#FFF6E0', 2); g2.restore(); }
         if (held && lv > 1) { const L = A.left(); A.button(L.x, L.y, 40, '↻', { label: 'סיבוב הגזר' }); }
         // the air: a second of dust through the gaps after each log (steady = right, swirling = choked, broken = wide)
         if (airT > 0) for (const q of airGaps) {

@@ -72,6 +72,7 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-letter b{color:#7A1A10;font-weight:900}.n155-letter .src{font:700 11.5px Heebo;opacity:.7;margin-top:8px}
 .n155-sealw{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;user-select:none;-webkit-user-select:none}
 .n155-seal{position:relative;width:110px;height:110px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 60%,#2a0a0a);box-shadow:0 5px 0 #1B1340,inset 0 -6px 12px rgba(0,0,0,.35);color:#FFE9C2;font:900 30px 'Frank Ruhl Libre',serif;touch-action:none}
+.n155-seal{border-radius:47% 53% 45% 55%/54% 46% 56% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55) 0 5%,transparent 13%),radial-gradient(circle at 50% 52%,transparent 0 47%,rgba(0,0,0,.34) 49% 53%,rgba(255,255,255,.2) 55% 57%,transparent 60%),radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 62%,#2a0a0a);text-shadow:0 1px 0 rgba(255,255,255,.25),0 -2px 2px rgba(0,0,0,.6);box-shadow:0 4px 9px rgba(40,14,8,.5),inset 0 -7px 10px rgba(0,0,0,.32),inset 0 3px 5px rgba(255,255,255,.18)}   /* tzevet-10 (object 48): poured wax, its edge run, a pressed ring */
 .n155-seal svg{position:absolute;inset:-8px;width:126px;height:126px;transform:rotate(-90deg);pointer-events:none}
 .n155-seal svg circle{fill:none;stroke:#FFE266;stroke-width:7;stroke-linecap:round;stroke-dasharray:364;stroke-dashoffset:364}
 .n155-seal.hold svg circle{transition:stroke-dashoffset 1.1s linear;stroke-dashoffset:0}

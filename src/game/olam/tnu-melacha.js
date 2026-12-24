@@ -133,3 +133,10 @@ export function crownParts(T, mat) {
   for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2, m = add(leaf, Math.cos(a) * 1.0, 0.74, Math.sin(a) * 1.0); m.rotation.y = PI / 2 - a; m.scale.setScalar(k % 2 ? 0.82 : 1.05); add(bead, Math.cos(a + 0.224) * 1.06, 0.4, Math.sin(a + 0.224) * 1.06); }
   return out;
 }
+
+/* ───────── the bench of the Sanhedrin (object 96: white sofas) ───────── */
+/** a dressed stone L × H × D (its foot at 0): a plinth, a drawn-in face with a margin, a seat slab with a rounded lip over it */
+export function benchBlock(T, L, H, D, mat, face) {
+  const g = new T.Group(), slab = (l, h, d, y, r, m) => { const S = new T.Shape(), a = l / 2 - r, b = d / 2 - r; S.moveTo(-a, -b); S.lineTo(a, -b); S.lineTo(a, b); S.lineTo(-a, b); S.closePath(); const e = new T.ExtrudeGeometry(S, { depth: h - 2 * r, bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 3 }); e.rotateX(-PI / 2); const o = new T.Mesh(e, m); o.position.y = y + r; o.castShadow = true; o.receiveShadow = true; g.add(o); };
+  const t = Math.min(0.24, H * 0.24); slab(L - 0.02, H * 0.14, D - 0.04, 0, 0.025, mat); slab(L - 0.1, H - t - H * 0.14 + 0.02, D - 0.26, H * 0.14 - 0.01, 0.012, face); slab(L - 0.02, t, D, H - t, 0.05, mat); return g;
+}

@@ -15,6 +15,7 @@
  * Mouse: the same drag with the left button (one hand); the right button is the camera's.
  *   POUR_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { BOOK } from '../world/grid.js';
 import { LINES, QUICK, LOSS, grade, qOf, starsOf } from './model.js';
 import { LEVELS, newSim, frameOf, toWorld, toLocal, cellsOf, landing, clearAround, packWork, unpackWork, SIM_T as T, NX, N, cellX, cellZ, X0, DX } from './pourlv.js';
@@ -75,7 +76,7 @@ export const POUR_ACT = {
     //  little toward the near board, so the cauldron's crew stand above the instruction line, large at the near edge)
     const FOV = 31, AIM_Z = 1.9;
     function camOf() {
-      const aspect = innerWidth / Math.max(1, innerHeight), p = 50 * Math.PI / 180; let dist = 21.5 + (50 - 35) / 45 * 3.5; if (aspect < 1.75) dist *= Math.pow(1.75 / aspect, 0.85); dist *= 1.08;   // (a little farther than the sample: the hearth at its left and the stones' heap at its right whole in the frame)
+      const aspect = innerWidth / Math.max(1, innerHeight), p = (GOVA1 ? 36 : 50) * Math.PI / 180; let dist = GOVA1 ? 17.5 : 21.5 + (50 - 35) / 45 * 3.5; if (aspect < 1.75) dist *= Math.pow(1.75 / aspect, 0.85); dist *= 1.08;   // (a little farther than the sample: the hearth at its left and the stones' heap at its right whole in the frame)
       const e = toWorld(lv, 0, 0.15 + Math.sin(p) * dist, AIM_Z + Math.cos(p) * dist), t = toWorld(lv, 0, 0.15, AIM_Z);
       return { p: e, t };
     }

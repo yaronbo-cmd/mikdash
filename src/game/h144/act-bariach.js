@@ -113,7 +113,11 @@ export const BARIACH_ACT = {
         if (HERO_K < 1 && A.X && A.X.hands && A.lv !== 3) {
           if (!A.hands7) { A.hands7 = 1; const b = V.beam.position, P = { x: 0, z: 0, yaw: 0 }, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 1, y: 0, z: 0 }, feet: P };
             A.X.hands(() => {
-              if (M.done || !b) return null; const p = M.part, on = p === 'slide' || p === 'head' || p === 'tlock' || p === 'open' || p === 'trial'; if (!on) return null;
+              if (M.done || !b) return null; const p = M.part, on = p === 'slide' || p === 'head' || p === 'tlock' || p === 'open' || p === 'trial';
+              if (!on) {   // (the pin house and its key: he stands beside it, his hands under it, not before it)
+                const h = Q && Q.leaves[0] && Q.leaves[0].house; if (!h || !h.visible) return null; h.updateWorldMatrix(true, false); const e = h.matrixWorld.elements, hx = e[12], hy = e[13], hz = e[14] + F.k * 0.3;
+                q.R.x = hx - 0.15 + 0.4 * F.k; q.L.x = hx - 0.15 - 0.4 * F.k; q.R.y = q.L.y = hy - 0.62; q.R.z = q.L.z = hz; P.x = hx - 1.5; P.z = F.zb + F.k * 1.35; P.yaw = Math.atan2(1.15, -F.k * 0.9); return q;
+              }
               const xt = p === 'head' ? b.x - 1.2 : b.x - 5.2, side = F.zb + F.k * 0.3; q.R.x = xt + 0.45 * F.k; q.L.x = xt - 0.45 * F.k; q.R.y = q.L.y = b.y + (p === 'head' ? -0.1 : 0.2); q.R.z = q.L.z = side;
               P.x = xt - 0.35; P.z = F.zb + F.k * 1.15; P.yaw = Math.atan2(0.5, -F.k); return q; });
           }

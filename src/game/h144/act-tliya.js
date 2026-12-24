@@ -11,6 +11,7 @@
  *  · LEVEL B: the meeting's band in the close look (top against foot); the wedges of either leaf; a touch on the band: done.
  *  · LEVEL C (Beit HaMoked's wicket): stand the wicket in its hole, lift it onto its pins, even the light round it by its pins, one
  *    wedge for the collar that settled, and the test with the wicket open. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { socketStone } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { makeTliya, TL } from './m-tliya.js';
 import { SW, mag } from './m-swing.js';
@@ -56,8 +57,17 @@ export const TLIYA_ACT = {
           M.leaves[0].latch = true;
         }
         A.stand = { x: F.c, z: F.inn(10) };
+        // ── bamai-2 ── (the leaf was tried and swung with nobody at it: his two hands are on its free edge, and he walks with it)
+        if (GOVA1 && X.hands) {
+          const feet = { x: 0, z: 0, yaw: 0 }, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, feet };
+          X.hands(() => {
+            const L = Q && Q.leaves[M.leaf | 0]; if (!L || !L.g.visible || A.lv === 3 || M.done) return null; const kk = F.k;
+            const a = onLeaf(A.T, L, LEAF_W - 0.35, 2.7, 0.3 * kk), b = onLeaf(A.T, L, LEAF_W - 1.15, 2.7, 0.3 * kk), c = onLeaf(A.T, L, LEAF_W - 0.7, 0, 1.35 * kk); if (Math.abs(c.y - FLOOR) > 1.2) return null;
+            const n0 = (a.x - b.x) * -(c.z - a.z) + (a.z - b.z) * (c.x - a.x) > 0; Object.assign(q.R, n0 ? a : b); Object.assign(q.L, n0 ? b : a); feet.x = c.x; feet.z = c.z; feet.yaw = Math.atan2((a.x + b.x) / 2 - c.x, (a.z + b.z) / 2 - c.z); return q;
+          });
+        }
       },
-      cam(A) { return gateCam(gk, TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },   // ── tnufa ── (Gemini: a 20-amah gate looked like a house door; the child must be seen at its foot)
+      cam(A) { return gateCam(gk, GOVA1 ? { d: 42, up: 10, ty: FLOOR + 8 } : TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },   // ── tnufa ── (Gemini: a 20-amah gate looked like a house door; the child must be seen at its foot)
       ready(A) {
         A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = lp(A); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => actPt(A), left: () => leftPt(A), again: () => againPt(A), loupe: () => lp(A), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w), edgeAt: (th) => { const P = pivotOf(gk, M.leaf), r = LEAF_W - 0.4; return S(A, { x: P.x + Math.cos(th) * r * (M.leaf ? -1 : 1), y: FLOOR + 9, z: P.z + Math.sin(th) * r * F.k }); } };
         A.hint = A.lv === 3 ? 'נוגעים בחור שבכנף' : 'נוגעים בציר: בדיקה';

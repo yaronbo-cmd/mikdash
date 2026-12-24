@@ -10,6 +10,7 @@
  *   · nothing held to keep a state: the plane rests on the board where it was left, the wheel keeps its notch.
  * The camera never moves while a finger is down. Juice: the curled chip (one long chip when clean), the creak turning to a hiss, the
  * charcoal fading cell by cell, the clean tone and the wood's sheen when the board is flat; the board rises to the House. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { BOOK } from '../world/grid.js';
 import { planeBody, planeHorn } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 67)
 import * as K from './hakzaa-model.js';
@@ -116,7 +117,13 @@ function make(m, X) {
   let twist0 = null;
   const gaugeEl = lv === 3 ? ui('h137-gauge', 'position:fixed;z-index:4;pointer-events:none;right:14px;top:70px;width:22px;height:120px;border-radius:6px;background:#F6EAD2cc;border:2px solid #7A4E2C') : null;
   const gaugeMk = gaugeEl ? (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-4px;width:26px;height:4px;background:#7A2E1A;border-radius:2px'; gaugeEl.appendChild(d); const band = document.createElement('div'); band.style.cssText = `position:absolute;left:0;width:22px;top:${60 - 60 * HK.GAUGE / 1.0}px;height:${120 * HK.GAUGE / 1.0}px;background:#9EE08A88`; gaugeEl.appendChild(band); return d; })() : null;
-  try { X.kohen(false); } catch (e) { /* (the board and the plane only: the hands are the player's) */ }
+  // ── bamai-2 ── (the plane ran along the board by itself, two coloured balls for hands: he stands behind the board, his face to us, his two
+  // hands on its horns, and walks along with it)
+  if (GOVA1 && X.hands) {
+    const zS = BZ - BW / 2 - 0.62, feet = { x: 0, z: zS, yaw: 0 }, q = { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 0, y: 1, z: 0 }, feet }; capA.visible = capB.visible = false;
+    try { X.kohen(true); X.stages.hero.place({ x: BX, z: zS, face: [BX, BZ] }); } catch (e) { /* */ }
+    X.hands(() => { plane.updateWorldMatrix(true, false); plane.localToWorld(q.R.set(-PL / 2 + 0.11, 0.4, 0)); plane.localToWorld(q.L.set(PL / 2 - 0.11, 0.4, 0)); feet.x = plane.position.x; return q; });
+  } else try { X.kohen(false); } catch (e) { /* (the board and the plane only: the hands are the player's) */ }
   // ── the view: fixed (45° over, 15° off the side), the board 300 dp: the distance that makes a metre 100 dp at this lens
   const cam0 = X.camera, fov0 = cam0.fov;
   const D = 360 / (200 * Math.tan(HT.FOV / 2 * RAD));

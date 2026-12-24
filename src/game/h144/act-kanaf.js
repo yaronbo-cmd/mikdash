@@ -10,6 +10,7 @@
  *  · LEVEL C, the upper storey's floor over שער הניצוץ: three beams, six boards (the height, then the push, then the pegs' sweep), the
  *    walk (LEFT leads the kohen; a board that jumps = its peg; boards that sink together = the beam under them), RIGHT taps the place;
  *    then the guard goes up. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
 import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { makeKanaf, KN } from './m-kanaf.js';
@@ -63,7 +64,7 @@ export const KANAF_ACT = {
         A.light = A.box(0.08, LEAF_H, 0.5, Ms.light, 0, FLOOR + LEAF_H / 2, F.zp); A.light.visible = false;
         A.stand = { x: F.c, z: F.inn(9) };
       },
-      cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },
+      cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, GOVA1 ? { d: 42, up: 10, ty: FLOOR + 8 } : TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },
       ready(A) {
         A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => actPt(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
         A.hint = A.lv === 3 ? 'הקורה אל הגומה שבאבן' : 'הלוח מול השקעים, ודוחפים';

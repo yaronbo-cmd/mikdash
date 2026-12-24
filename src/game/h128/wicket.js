@@ -8,6 +8,7 @@
  * moment. The lock's mechanism is illustration (said on the opening line). The model: boltStep, pairStep.
  *   BOLT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { BOLT_LV, boltFresh, boltStep, boltPts, pairFresh, pairStep, pairPts, travelOf, LINES, QUICK, LOSS, qOf, starsOf } from './model.js';
 import { SH6, wicketMesh, own, setBusy, rust, rustInfo, clamp, TAU } from './world.js';
 import { createVoices } from './sound128.js';
@@ -56,6 +57,13 @@ export const BOLT = {
     }
     const mason = [];
     if (pair) for (const k of sides) { const w = SH6.crew.add(WK[k][0] - 0.7, WK[k][1] + (k === 'N' ? 2.5 : -2.5), { role: 'hold', crew: 2, fx: WK[k][0], fz: WK[k][1] }); if (w) mason.push(w); }   // (beside his wicket, on its side toward the gate: never in front of it, and inside the frame — on the outer side the frame's edge cut him)
+    // ── bamai-2 ── (the rings turned by themselves: he stands beside the wicket, a hand on each ring)
+    if (GOVA1 && !pair && X.hands) {
+      const k = sides[0], sg = k === 'N' ? -1 : 1, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, stay: true }, v7 = new T.Vector3();
+      try { X.kohen(true); X.stages.hero.place({ x: WK[k][0] - 1.75, z: WK[k][1] + sg * 1.15, face: [WK[k][0], WK[k][1] + sg * 0.1] }); } catch (e) { /* */ }
+      const grip = (P, r, s) => { r.updateWorldMatrix(true, false); v7.set(0, 0.27 * s, 0.1).applyMatrix4(r.matrixWorld); P.x = v7.x - 0.04; P.y = v7.y; P.z = v7.z; };
+      X.hands(() => { const U = W[k].userData; grip(q.L, U.ringL, 1); grip(q.R, U.ringR, 1); return q; });
+    }
     const lift = (u) => { try { if (X.lookLift && !MOUSE) X.lookLift(u); } catch (e) { /* */ } };   // (brief §0.6: both thumbs on the work: the camera a little lifted by the act itself)
     const s = pair ? pairFresh({ mouse: MOUSE }) : boltFresh(m.id);
     const L = BOLT_LV[m.id];

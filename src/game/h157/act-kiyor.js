@@ -8,6 +8,7 @@
  *    tick; too fast = the water sloshes over (light damage); the left thumb holds the brake, or it sinks back slowly.
  *  · LEVEL C: first the spigot: the water's level is read on the kiyor itself (the 12 spigots round it), the child taps the highest one
  *    under the water (a full stream); a lower one runs strong but the next kohen will lack (20); a dry one gives nothing. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeKiyor, KIY, SPIGOTS } from './m-kiyor.js';
 import { act3d, DP } from '../h139/act3d.js';
@@ -25,16 +26,19 @@ export const KIYOR_ACT = {
     { const d = midGet({ X }, 'kiyor'); if (d) K.restore(d); }
     let kohen = null, torch = null, stream = null, bowl = null, ev = 0, wheelA = 0, crankF = null, tickN = 0, washT = 0, readyT = 0;
     const hand = { L: null, R: null };
-    const feet = (A) => { const s = SB.kiyor.stand; const y = FL + 0.2; const l = A.scr(s.x - 0.2, y, s.z - 1.0), r = A.scr(s.x - 0.2, y, s.z + 1.0); return l.x < r.x ? { L: l, R: r } : { L: r, R: l }; };
+    const feet = (A) => { const s = SB.kiyor.stand; const y = FL + 0.2; const w7 = GOVA1 ? 0.5 : 1.0, l = A.scr(s.x - 0.2, y, s.z - w7), r = A.scr(s.x - 0.2, y, s.z + w7); return l.x < r.x ? { L: l, R: r } : { L: r, R: l }; };
     const def = {
       build(A) {
         A.model = K;
         const s = SB.kiyor.stand;
         kohen = kohenMesh(A); kohen.position.set(s.x, FL, s.z); kohen.rotation.y = Math.atan2(SB.kiyor.x - s.x, SB.kiyor.z - s.z);
-        torch = torchMesh(A, { i: 14, dist: 12 }); torch.position.set(s.x + 1, FL, s.z - 3.5); onStand(A, torch);
-        { const t2 = torchMesh(A, { i: 26, dist: 16 }); t2.position.set(SB.kiyor.x + 3.5, FL + 2.5, SB.kiyor.z + 4); onStand(A, t2, 2.5); A.t2 = t2; }   // (the kiyor's own torch on its stand: the bronze must be seen at night)
+        torch = torchMesh(A, { i: 14, dist: 12 }); torch.position.set(s.x + 1, FL, s.z - (GOVA1 ? 4.5 : 3.5)); onStand(A, torch);
+        { const t2 = torchMesh(A, { i: 26, dist: 16 }); t2.position.set(SB.kiyor.x + (GOVA1 ? 5.5 : 3.5), FL + 2.5, SB.kiyor.z + (GOVA1 ? 3.2 : 4)); onStand(A, t2, 2.5); A.t2 = t2; }   // (the kiyor's own torch on its stand: the bronze must be seen at night)
         stream = new A.T.Mesh(new A.T.CylinderGeometry(0.12, 0.18, 3, 8), new A.T.MeshStandardMaterial({ color: '#9CD2F0', transparent: true, opacity: 0, emissive: '#2A5A7A', emissiveIntensity: 0.6 }));
-        stream.position.set(SB.kiyor.x + 2.2, FL + 2, SB.kiyor.z); A.G.add(stream);
+        stream.position.set(GOVA1 ? s.x - 0.42 : SB.kiyor.x + 2.2, FL + 2, SB.kiyor.z); A.G.add(stream);
+        // ── bamai-2 ── ("he lays his right hand on his right foot and his left on his left, and washes": his palms are on his feet, and the
+        // water falls on them; he stood with hanging arms and the stream fell on empty stones)
+        if (GOVA1) { const q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 0, z: 1 }, palm: true }; kohen.userData.dmutReach = () => { if (K.bend < 0.2) return null; const y = FL + 0.42; q.R.x = q.L.x = s.x - 0.4; q.R.y = q.L.y = y; q.R.z = s.z - 0.24; q.L.z = s.z + 0.24; return q; }; }
         bowl = A.cyl(2.2, 0.6, A.mat('#B8873A', { metalness: 0.6, roughness: 0.4 })); bowl.position.set(SB.kiyor.x, FL + (lv === 2 ? -3 : 3.2), SB.kiyor.z); bowl.visible = lv === 2;
         A.stand = { x: s.x, z: s.z };
         quiet(true, { x0: -80, x1: -40, z0: 0, z1: 40 }, 0.6);

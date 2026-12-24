@@ -4115,7 +4115,7 @@ export function createStages(ctx) {
     if (H.door) {
       H.door.t += dt;
       const u = H.door.t / 0.22;
-      if (H.door.phase === 0) { H.fade = 1 - clamp(u, 0, 1); if (u >= 1) { dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); H.x = H.door.x; H.z = H.door.z; H.y = groundAt(H.x, H.z); H.door.phase = 1; H.door.t = 0; dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); } }
+      if (H.door.phase === 0) { H.fade = 1 - clamp(u, 0, 1); if (u >= 1) { if (HERO_K >= 1) dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); H.x = H.door.x; H.z = H.door.z; H.y = groundAt(H.x, H.z); H.door.phase = 1; H.door.t = 0; dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); } }
       else { H.fade = clamp(u, 0, 1); if (u >= 1) { H.door = null; H.fade = 1; } }
     } else if (TWD.on) moving = twinStep(H, dt);   // ── twin17 ── (the left thumb wins over a walk the game asked for: it goes on at the release) ── /twin17 ──
     else if (H.path) {

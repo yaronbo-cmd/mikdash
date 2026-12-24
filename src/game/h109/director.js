@@ -12,6 +12,7 @@
  *     twin: () => TW, onDone(): the stage is built })
  *   D.owns() · D.acting() · D.start() · D.frame(ms) · D.marks() (twin's markers) · D.goal() (the compass) · D.goTo() · D.state()
  */
+import { bimui } from './bimui.js';   // ── bamai-3 ──
 import { BAMAI } from '../dmuyot/index.js';   // ── bamai-2 ──
 import { kavana, kavanaHide } from '../olam/kavana.js';
 import { mabatOn, beacon } from '../olam/mabat.js';   // ── mabat ── ── /mabat ──   // ── kavana ── ── /kavana ──
@@ -116,6 +117,7 @@ export function createH109Director(o) {
   function shot(p, t, dur = 0.8) {
     // ── h128 ── (B1: a shot that is no place is not taken; a camera that is no place — never again — is not eased from) ── /h128 ──
     if (![p[0], p[1], p[2], t[0], t[1], t[2]].every(Number.isFinite)) { if (!CAM.badShot) { CAM.badShot = 1; console.warn('[h109] a shot that is no place', String(p), String(t)); } return; }
+    const b7 = bimui(p, t); if (b7) { p = b7[0]; t = b7[1]; }   // ── bamai-3 ──
     view.camNow(cq); if (![cq.px, cq.py, cq.pz, cq.tx, cq.ty, cq.tz].every(Number.isFinite)) { cq.px = p[0]; cq.py = p[1]; cq.pz = p[2]; cq.tx = t[0]; cq.ty = t[1]; cq.tz = t[2]; }
     CAM.p0.set(cq.px, cq.py, cq.pz); CAM.t0.set(cq.tx, cq.ty, cq.tz);
     CAM.p1.set(p[0], p[1], p[2]); CAM.t1.set(t[0], t[1], t[2]); CAM.u = dur > 0 ? 0 : 1; CAM.dur = Math.max(0.01, dur); CAM.on = true; CAM.chase = 0;
@@ -123,6 +125,7 @@ export function createH109Director(o) {
   // ── h114 ── (ירון 9.11: "המסך קופץ 10 שניות") a follow shot: called every frame with where the camera should be, it never restarts the
   // ease (a shot() every frame did, and the picture jumped); the first call eases in, then the camera chases the moving aim smoothly ── /h114 ──
   function track(p, t, rate = 2.5, dur = 0.9) {
+    const b7 = bimui(p, t); if (b7) { p = b7[0]; t = b7[1]; }
     if (![p[0], p[1], p[2], t[0], t[1], t[2]].every(Number.isFinite)) return;   // ── h128 ── (B1: no place, no shot) ── /h128 ──
     if (!CAM.on || !CAM.chase) { shot(p, t, dur); CAM.chase = rate; return; }
     CAM.p1.set(p[0], p[1], p[2]); CAM.t1.set(t[0], t[1], t[2]); CAM.chase = rate;

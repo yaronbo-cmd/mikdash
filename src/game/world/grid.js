@@ -12,6 +12,7 @@
  *          entries [{ id, kind, x, z, y?, cell, label, src }] (cell = nameOf(cellOf(x, z)); src: the source, or "המחשה"), and the
  *          stage's own tables the code reads its places from (stage 05: h120/layout.js, routes.js and model.js read BOOK.s05)
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { KIYOR, KIYOR_MECHANISM, GAZIT, ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL, ULAM_TABLES, HEICHAL, KODESH, UPPER_OPENINGS, AMAH_TRAKSIN } from '../../places.js';
 import { MENORAH as B160_MENORAH, MENORAH_STONE as B160_STONE, GOLD_ALTAR as B160_GALTAR, SHULCHAN as B160_SHULCHAN, GATES as B160_GATES } from '../../places.js';   // ── b160 ── (build 160: the Heichal's vessels and the court's gates for wave 4) ── /b160 ──   // ── h136 ── (+ stage 13's: the Ulam, the Heichal's door, the steps, the levels, the tables) ── /h136 ──   // ── h135 ── (stage 12's places are derived from the shared map) ── /h135 ──
 export const CELL = 25;
@@ -130,6 +131,19 @@ function placesB(S) {
   sB.deshen.place.x = -26.7;   // (O7-deshen-4: beside the small ramp, not inside it)
   Object.assign(sB4.magrefa.cam, { eye: [-54.2, 20.6, 8.5], aim: [-62.5, 17, 0] });
   sB4.card4.sovev = 22; sB4.card4.cam.gate = gate;
+  // ── bamai-3 (24.12) ── the kohanim's works seen from a man's height and near him (docs/brainstorm/tzevet/33-bamai-kohanim.md §B: each
+  // eye 55–60° off his side and 15–20° down; they were filmed from the roofs, 8–20 % of the picture's height)
+  if (GOVA1) {
+    const C = (o, eye, aim) => { if (o && o.cam && o.cam.eye) Object.assign(o.cam, { eye, aim }); };
+    sB.kiyor.stand = { x: -60.4, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
+    C(sB.deshen, [-27.2, 29.2, -6.8], [-36, 26.3, -1.5]); C(sB.maaracha, [-21.4, 30, 1], [-31.8, 26.5, -2.8]);
+    C(sB2.tapuach, [-27.9, 31, -5.1], [-38, 26.4, 0.3]); C(sB2.maaracha2, [-57.3, 29.6, 11.2], [-47.8, 26.3, 7.7]);
+    C(sB2.payis, [-81, 25.5, 56.5], [-81, 17.6, 71]); C(sB5.gazit, [-81, 25.5, 56.5], [-81, 17.6, 71]);
+    C(sB2.etzim, [126.5, 10.4, -36.5], [118.9, 7.8, -43.6]); C(sB2.kelim, [-12.6, 20.4, -54.2], [-19.8, 18, -61.8]); C(sB2.tlaim, [-17.4, 19.8, -51.2], [-24.5, 17, -57.5]);
+    C(sB3.nituach, [-32, 20.6, -49.6], [-37.1, 17.9, -57]); C(sB3.haalaa, [-21.1, 30, 3.1], [-32, 26.4, -0.3]);
+    C(sB3.malbish, [-65.3, 19.8, 59.7], [-70.5, 18.2, 53]); C(sB3.chavitin, [-11.4, 20.4, 23.3], [-11.7, 17.7, 13.8]);
+    C(sB4.magrefa, [-63.7, 20.6, 9.6], [-58.5, 17.4, 0]);
+  }
   sB5.card5.sovev = 22; sB5.card5.cam.gate = gate;
   sB5.card5.cam.nazir = { eye: [109, 14.5, 38], aim: [121, 8, 49] };   // (the women's court's floor is 6)
   sB5.birkat.cam.eye = [-54.2, 21, 5];

@@ -32,6 +32,7 @@ const KL = { '🔨': ['23-patish-v4', 0.4, 0], '⛏': ['26-makosh-v4', 0.4, 0], 
 const MZ = ['42-mizrak-v3', 0.5, 0], MH = ['43-machta-v3', 0.6, 0];
 /** one sign, another vessel: by the station that draws it (Tamid 1:4 the pan of the terumah; 7:2 the five vessels; Yoma 3:4 the bowl) */
 const BY = { deshen: { '🥄': MH }, tzvira: { '🥄': MH }, payis: { '🥄': MH }, machta: { '🥄': MH }, dam: { '🏺': MZ }, olah: { '🏺': MZ }, kitot: { '🏺': MZ }, five: { '🏺': MZ }, madaf: { '🏺': MZ }, pach: { '🏺': ['50-tzlochit-v3', 0.5, 0] },
+  kelim: { '🏺': MZ, '🥄': MH, '🥣': ['46-kaf-v4', 0.5, 0], '🏆': ['49-kuz-v3', 0.5, 0] },
   mincha: { '🫒': ['52-kad-shemen-v3', 0.5, 0], '🥄': MZ, '🍽': MZ, '🥣': MZ }, chavitin: { '🫒': ['52-kad-shemen-v3', 0.5, 0] },
   birkat: { '🏺': ['49-kuz-v3', 0.5, 0], '🥣': ['47-bazach-v3', 0.5, 0], '🧺': ['48-teni-v3', 0.5, 0], '🍳': MH }, tekiot: { '🏪': ['k02-duchan-kadim', 0.6, 0], '🏠': ['k20-bayit-even', 0.6, 0], '🌾': ['k17-sakei-tvua', 0.4, 0] }, tekiotrh: { '📯': ['76-shofar-nedava-v3', 0.3, 0] } };
 const kliOf = (e, kind) => (BY[kind] && BY[kind][e]) || KL[e] || null;

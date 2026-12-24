@@ -524,7 +524,7 @@ function makeHill(T) {
   bm.castShadow = true; bm.receiveShadow = true; bm.frustumCulled = false;
   if (OR) {   // ── tzevet-10 ── (object 61: the scrub was one sharp green lump each. The rocks stay stones, the plants are leafy: a second body on the same places)
     const K = new Float32Array(bushes.map((b) => (b[5] === 1 ? 1 : 0))), only = (m, rock) => { const old = m.onBeforeCompile; m.onBeforeCompile = (s, R) => { if (old) old.call(m, s, R); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aK;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed *= ' + (rock ? 'aK;' : '(1.0 - aK);')); }; m.customProgramCacheKey = () => 'bush10' + rock; return m; };
-    const lg = bushGeo(), bf = new THREE.InstancedMesh(lg, only(leafMat('olive'), 0), bushes.length); lg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); bg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); only(bm.material, 1);
+    const lg = bushGeo(), bf = new THREE.InstancedMesh(lg, only(leafMat('bush'), 0), bushes.length); lg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); bg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); only(bm.material, 1);
     bf.instanceMatrix = bm.instanceMatrix; bf.instanceColor = bm.instanceColor; bf.receiveShadow = true; bf.frustumCulled = false; bf.name = 'scrub-leaves'; bm.add(bf);
   }
   // ── site12 ── the scrub stays on the hill until the works reach it (v21 cleared it all at the first course): gone under the

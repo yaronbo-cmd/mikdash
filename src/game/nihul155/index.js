@@ -142,6 +142,7 @@ function start(g) {
     const I = ICONS.find((x) => x.k === b.dataset.k); if (!I) return;
     if (!I.on()) { snd('creak'); toast(`🔒 ${I.lock}`, '#FFE9B0'); return; }
     snd('tap');
+    if (I.k === 'crews' && globalThis.__N154 && globalThis.__N154.openBoss) { globalThis.__N154.openBoss(); return; }   // ── nihul-olam ── (the foreman's card over the world)
     if (I.k === 'crews') { try { B.openHome && B.openHome(); } catch (e2) { /* */ } setTimeout(() => U.screen('crews'), 250); return; }
     side(I.k);
   });

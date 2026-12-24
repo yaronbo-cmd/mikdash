@@ -113,15 +113,15 @@ export const GROUPS = {
   'M-water': [-45, -535, [], [[-47.2, -512], [-57, -512.6], [-60, -526], [-46.2, -548]], { n: 2, who: 'F', t: 'water from the well to the village, jar on the shoulder' }, A],
   'M-yard-road': [-80, -514, [], [[-97, -510.6], [-88, -510], [-76, -513], [-66, -520.6], [-57, -520.6]], { n: 2, who: 'W', t: 'bread and jars from the market to the builders\' yard' }, A],
   /* ── the Chuldah plaza: three stalls in one row on its south edge, six before a pilgrim festival; the stairs and 30 amot before them stay free ── */
-  'P-doves': [-52, 466, [q(-52, 468.6, PI, 'sell'), q(-53.4, 463.6, 0.2), q(-50.4, 463.2, -0.2)], null, { who: 'F', t: 'dove seller and two buyers', o: [['scaletable', -52, 466.4, 0, 3, 1.1, 1.2]] }, A2],
-  'P-jars': [-40, 466, [q(-40, 468.6, PI, 'sell'), q(-41.4, 463.2, 0.2), q(-38.4, 463.6, -0.2)], null, { who: 'F', t: 'water jars: seller and two buyers', o: [['scaletable', -40, 466.4, 0, 3, 1.1, 1.2]] }, A2],
-  'P-bread': [-28, 466, [q(-28, 468.6, PI, 'sell'), q(-29.4, 463.6, 0.2), q(-26.4, 463.2, -0.2)], null, { who: 'F', t: 'bread and dates: seller and two buyers', o: [['scaletable', -28, 466.4, 0, 3, 1.1, 1.2]] }, A2],
+  'P-doves': [-52, 466, [q(-52, 468.6, PI, 'sell'), q(-53.4, 463.6, 0.2), q(-50.4, 463.2, -0.2)], null, { who: 'F', t: 'dove seller and two buyers', o: [['stallyonim', -52, 466.4, 0, 3, 1.1, 1.2]] }, A2],
+  'P-jars': [-40, 466, [q(-40, 468.6, PI, 'sell'), q(-41.4, 463.2, 0.2), q(-38.4, 463.6, -0.2)], null, { who: 'F', t: 'water jars: seller and two buyers', o: [['stallkadim', -40, 466.4, 0, 3, 1.1, 1.2]] }, A2],
+  'P-bread': [-28, 466, [q(-28, 468.6, PI, 'sell'), q(-29.4, 463.6, 0.2), q(-26.4, 463.2, -0.2)], null, { who: 'F', t: 'bread and dates: seller and two buyers', o: [['stalllechem', -28, 466.4, 0, 3, 1.1, 1.2]] }, A2],
   'P-fest-lambs': [10, 466, [q(10, 468.6, PI, 'sell'), q(8.6, 463.4, 0.2), q(11.6, 463.2, -0.2)], null, { who: 'I', t: 'before a pilgrim festival: lambs, seller and two buyers' }, 'B'],
-  'P-fest-doves': [22, 466, [q(22, 468.6, PI, 'sell'), q(20.6, 463.4, 0.2), q(23.6, 463.2, -0.2)], null, { who: 'F', t: 'before a pilgrim festival: second dove seller', o: [['scaletable', 22, 466.4, 0, 3, 1.1, 1.2]] }, 'B'],
-  'P-fest-fruit': [34, 466, [q(34, 468.6, PI, 'sell'), q(32.6, 463.4, 0.2), q(35.6, 463.2, -0.2)], null, { who: 'F', t: 'before a pilgrim festival: fruit', o: [['scaletable', 34, 466.4, 0, 3, 1.1, 1.2]] }, 'B'],
+  'P-fest-doves': [22, 466, [q(22, 468.6, PI, 'sell'), q(20.6, 463.4, 0.2), q(23.6, 463.2, -0.2)], null, { who: 'F', t: 'before a pilgrim festival: second dove seller', o: [['stallyonim', 22, 466.4, 0, 3, 1.1, 1.2]] }, 'B'],
+  'P-fest-fruit': [34, 466, [q(34, 468.6, PI, 'sell'), q(32.6, 463.4, 0.2), q(35.6, 463.2, -0.2)], null, { who: 'F', t: 'before a pilgrim festival: fruit', o: [['stallpri', 34, 466.4, 0, 3, 1.1, 1.2]] }, 'B'],
   'P-way-east': [44, 456, [], [[60, 472], [44, 456], [34, 440], [31, 433]], { n: 4, who: 'F', t: 'pilgrims to the eastern Chuldah gate' }, A2],
   /* the nine shops of the Herodian street (agent 4's C0-C8) have a seller and buyers but no table: one counter each, along the shop front */
-  'S-counters': [-319.5, 140, [], null, { who: 'I', t: 'the counters of the nine shops of the street', o: [-20, 20, 60, 100, 140, 180, 220, 260, 300].map((z) => ['scaletable', -319.5, z, 1.57, 2.6, 1.1, 1]) }, A2],
+  'S-counters': [-319.5, 140, [], null, { who: 'I', t: 'the counters of the nine shops of the street', o: [-20, 20, 60, 100, 140, 180, 220, 260, 300].map((z, i) => [['stallpri', 'stallkadim', 'stallbad', 'stalllechem', 'scaletable'][i % 5], -319.5, z, 1.57, 2.6, 1.1, 1]) }, A2],
   /* ── roads ── */
   'R-shepherd': [253, -513, [q(253, -513, -1.2)], null, { who: 'I', t: 'the shepherd of the eight sheep by the Sheep Gate road' }, A],
   'R-north': [150, -500, [], [[17.6, -515.5], [18.4, -502.6], [90, -499], [180, -498], [262, -500]], { n: 8, who: 'F', t: 'the north road along the wall to the Sheep Gate corner' }, A],

@@ -3,7 +3,7 @@
  * which finds them here at run time (globalThis.__DMUT_FILES). Without this file the Meshy figures are off. ── /m168 ── */
 import F01 from '../../../assets/dmuyot/01-naar-avoda.glb';
 import F02 from '../../../assets/dmuyot/02-naara-avoda.glb';
-import F03 from '../../../assets/dmuyot/03-naar-kehuna.glb';
+import F03 from '../../../assets/dmuyot/03-naar-kehuna-v2.glb';
 import F04 from '../../../assets/dmuyot/04-naara-chag.glb';
 import F05 from '../../../assets/dmuyot/05-naar-zakan-avoda.glb';
 import F06 from '../../../assets/dmuyot/06-naar-zakan-kehuna.glb';

@@ -204,6 +204,12 @@ function flask7(A, k, S) {
   loadKli('50-tzlochit-v3').then((s) => { if (!s) return; const o = s.clone(true), b = new THREE.Box3().setFromObject(o), z = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); o.position.sub(c); w.add(o); w.scale.setScalar(0.95 / Math.max(z.x, z.y, z.z)); }).catch(() => {});
   const H = { R: new THREE.Vector3(), L: new THREE.Vector3() }; k.userData.own7 = true; k.userData.dmutReach = () => { const p = w.position, y = k.rotation.y, c = Math.cos(y) * 0.27, s = -Math.sin(y) * 0.27; H.R.set(p.x - c, p.y - 0.1, p.z - s); H.L.set(p.x + c, p.y - 0.1, p.z + s); return H; };
 }
+/** ── tzevet-10 ── the wine's flask, of silver (the water's is of gold: Sukkah 4:9), its neck up; the caller tips it */
+function flaskPic(g, gold) {
+  const c = g.createLinearGradient(-26, 0, 26, 0), k = gold ? ['#8A5F1C', '#FFE08A', '#C99A38', '#7A5216'] : ['#6E7680', '#F4F8FC', '#AEB7C2', '#5E6670']; k.forEach((v, i) => c.addColorStop([0, 0.34, 0.66, 1][i], v));
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 8; g.fillStyle = c; g.beginPath(); g.moveTo(-9, -44); g.quadraticCurveTo(0, -49, 9, -44); g.lineTo(6, -38); g.bezierCurveTo(6, -20, 9, -16, 17, -8); g.bezierCurveTo(32, 6, 27, 30, 11, 35); g.lineTo(13, 41); g.lineTo(-13, 41); g.lineTo(-11, 35); g.bezierCurveTo(-27, 30, -32, 6, -17, -8); g.bezierCurveTo(-9, -16, -6, -20, -6, -38); g.closePath(); g.fill(); g.shadowColor = 'transparent';
+  g.strokeStyle = 'rgba(40,30,20,.45)'; g.lineWidth = 1.5; g.stroke(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-14, 2); g.quadraticCurveTo(-20, 14, -12, 26); g.stroke(); g.strokeStyle = 'rgba(60,44,20,.4)'; g.lineWidth = 1.4; for (const y of [-12, 4]) { g.beginPath(); g.ellipse(0, y, y < 0 ? 12 : 25, 4, 0, 0.1, 3.04); g.stroke(); } g.restore();
+}
 export const SEFALIM_ACT = stationAct({
   k: 'sefalim', walk: 'מן השילוח לשער המים',
   stand: { x: SF.gate.x, z: SF.gate.z - 3 }, quiet: { x0: -56, x1: -30, z0: 0, z1: 75 },
@@ -220,7 +226,7 @@ export const SEFALIM_ACT = stationAct({
     if (S.k) {   // ── tzevet-7 ──
       const k = S.k; if (D.phase === 'walk') { const q = D.walked || 0, z = S.gz + 3 - 15 * q; let y = FL; try { const g = A.ground(S.gx, z); if (Number.isFinite(g) && Math.abs(g - FL) < 4) y = g; } catch (e) { /* */ } k.position.set(S.gx, y, z); k.rotation.y = Math.PI; k.userData.dmutAct = A.has('walk') ? null : 'idle'; }
       else { k.position.set(SF.cups.x + 0.2, SF.cups.y, SF.cups.z - 1.7); k.rotation.y = 0; k.userData.dmutAct = 'idle'; S.tr.forEach((t) => { t.visible = true; }); }
-      const y = k.rotation.y, p = D.phase === 'pour' && D.cups.some((c) => c.eff > 0.02); S.fl.position.set(k.position.x + Math.sin(y) * 0.72, k.position.y + (D.phase === 'walk' ? 2.25 : 2.5), k.position.z + Math.cos(y) * 0.72); S.fl.rotation.set(p ? 0.9 : 0, y, D.phase === 'walk' ? -0.5 * S.tilt : 0);
+      const y = k.rotation.y, p = D.phase === 'pour' && D.cups.some((c) => c.eff > 0.02); S.fl.position.set(k.position.x + Math.sin(y) * 0.72, k.position.y + (D.phase === 'walk' ? 2.25 : 2.5), k.position.z + Math.cos(y) * 0.72); S.fl.rotation.set(p ? (OR10 ? 1.5 : 0.9) : 0, y, D.phase === 'walk' ? -0.5 * S.tilt : 0);
     }
     if (D.phase === 'walk') { const w = A.has('walk'), b = A.has('bal'); const v = w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0; S.d += v * dt; const sway = Math.sin(S.d * 5) * 0.6; const hand = b ? clamp((b.x - b.x0) / 120, -1, 1) : 0; S.tilt = sway + hand; D.walk(v, S.tilt, dt); return; }
     if (D.phase === 'pour') { S.sp = (S.sp || 0) + dt; if (S.sp > 0.22) { S.sp = 0; const e = Math.max(...D.cups.map((c) => (c.src > 0 ? c.eff : 0))); if (e > 0.02) splash(X, e); }
@@ -243,8 +249,8 @@ export const SEFALIM_ACT = stationAct({
     if (D.phase === 'walk') { if (TNUOT && S.k) { if (Math.abs(S.tilt) > 0.3) { const p = A.scr(S.fl.position.x, S.fl.position.y, S.fl.position.z); for (let i = 0; i < 4; i++) A.disc(p.x - Math.sign(S.tilt) * (10 + 3 * i), p.y + ((A.t * 120 + i * 17) % 60), 3, '#A0D0FF'); } return; } A.text('🏺', A.W / 2, A.H / 2, { px: 70 }); A.seg({ x: A.W / 2 - 50, y: A.H / 2 - 50 }, { x: A.W / 2 + 50 * Math.cos(S.tilt), y: A.H / 2 - 50 + 50 * Math.sin(S.tilt) }, 'rgba(160,210,255,.8)', 4); if (Math.abs(S.tilt) > 0.3) for (let i = 0; i < 3; i++) A.disc(A.W / 2 + Math.sign(S.tilt) * 50, A.H / 2 - 30 + ((A.t * 120 + i * 20) % 60), 3, '#A0D0FF'); return; }
     D.cups.forEach((c, i) => {
       const one = D.cups.length === 1, x = one ? A.W / 2 : i ? A.W * 0.64 : A.W * 0.36, cy = A.H - 150, col = c.k === 'mayim' ? '#7AB8FF' : '#8A1A3A', side = i ? 1 : -1, H = 104;
-      const fx = x + side * 92, fy = cy - 96 - 20 * (1 - c.src);   // (the flask beside the cup, tilted to pour; lighter as it empties)
-      if (TNUOT) { const g = A.g; g.save(); g.translate(fx, fy); g.rotate(-side * (pour7(c) ? 1.25 : 0.25)); A.text('🫗', 0, 0, { px: 62, stroke: false }); g.restore(); } else A.rr(fx - 26, fy - 22, 52, 44, 14, c.k === 'mayim' ? '#D9B24A' : '#C9CED6', '#FFE27A', 2);
+      const own = OR10 && TNUOT && S.fl && i === 0, q3 = own ? A.scr(S.fl.position.x, S.fl.position.y, S.fl.position.z) : null, fx = own ? x + side * 24 + clamp(q3.x - x, -70, 70) : x + side * 92, fy = own ? Math.min(cy - 90, q3.y + 34) : cy - 96 - 20 * (1 - c.src);   // (the flask beside the cup, tilted to pour; lighter as it empties)
+      if (TNUOT) { const g = A.g; g.save(); g.translate(fx, fy); if (own) { /* the water's flask is the one in his hands */ } else if (OR10) { g.rotate(-side * (pour7(c) ? 1.25 : 0.25)); flaskPic(g, c.k === 'mayim'); } else { g.rotate(-side * (pour7(c) ? 1.25 : 0.25)); A.text('🫗', 0, 0, { px: 62, stroke: false }); } g.restore(); } else A.rr(fx - 26, fy - 22, 52, 44, 14, c.k === 'mayim' ? '#D9B24A' : '#C9CED6', '#FFE27A', 2);
       const sy = cy + H / 2 - 4 - (H - 8) * clamp(c.lvl, 0, 1), hit = x - side * 10, pouring = c.eff > 0.02 && c.src > 0;
       if (pouring) A.seg({ x: fx - side * 24, y: fy }, { x: hit, y: sy }, col, 2 + 10 * c.eff);   // (the stream: its thickness is the pace)
       if (TNUOT) bowl(A, x, cy, 124, H, c.lvl, col); else {

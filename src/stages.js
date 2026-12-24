@@ -512,12 +512,12 @@ function makeHill(T) {
     if (BOULDERS.some((b) => Math.hypot(x - b[0], z - b[1]) < b[2] + 6)) continue;   // ── site9 ── (none in the boulder field's rocks)
     bushes.push([x, y, z, tree ? k * 1.7 : k, r() * 6.28, rockish ? 1 : tree ? 2 : 0]);
   }
-  const bg = lump(1, 2);
-  const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR }), bushes.length);
+  const bg = OR ? lump(1, 5, 1.9, 3) : lump(1, 2);
+  const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR, map: OR ? T.rock.map : null }), bushes.length);   // ── tzevet-10 ── (the bedrock lay on the slope like white plates)
   { const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), cc = new THREE.Color(), e = new THREE.Euler();
     const pal = ['#5F7040', '#6C7A45', '#56673A', '#76834B'].map((h) => new THREE.Color(h)), rk = ['#BFB6A1', '#B3A993', '#C8C0AD'].map((h) => new THREE.Color(h)), ol = new THREE.Color('#7D8A63');
     bushes.forEach(([x, y, z, k, a, kind], i) => {
-      if (kind === 1) { e.set((r() - 0.5) * 0.4, a, (r() - 0.5) * 0.4); q.setFromEuler(e); p.set(x, y - k * 0.16, z); s.set(k * 1.7, k * 0.34, k * 1.25); cc.copy(rk[i % 3]); }
+      if (kind === 1) { e.set((r() - 0.5) * 0.4, a, (r() - 0.5) * 0.4); q.setFromEuler(e); p.set(x, y - k * (OR ? 0.24 : 0.16), z); s.set(k * (OR ? 1.45 : 1.7), k * (OR ? 0.55 + 0.25 * ((i * 7) % 5) / 5 : 0.34), k * (OR ? 1.05 : 1.25)); cc.copy(rk[i % 3]); if (OR) cc.multiplyScalar(0.92); }
       else if (kind === 2) { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), a); p.set(x, y + k * 0.75, z); s.set(k * 1.25, k * 0.8, k * 1.2); cc.copy(ol); }
       else { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), a); p.set(x, y + k * 0.3, z); s.set(k * 1.3, k * 0.75, k * 1.1); cc.copy(pal[i % 4]); }
       M.compose(p, q, s); bm.setMatrixAt(i, M); bm.setColorAt(i, cc);
@@ -570,17 +570,19 @@ const BOULDERS = [[206.3, -8.6, 8.6], [202.3, 15.3, 7.4], [225.9, 10.3, 9.2], [2
 const BORDER = [4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3];
 function makeBoulderChunks(T) {
   // one rock, cut into three pie slices around its vertical axis (fresh stone shows in the cuts)
-  let g = new THREE.IcosahedronGeometry(1, 2);
+  let g = new THREE.IcosahedronGeometry(1, OR ? 7 : 2);   // ── tzevet-10 ── (a cut gem, not a rock: finer, rounded, with its small hollows)
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   g = mergeVerticesSimple(g);
   const p = g.attributes.position, N3 = makeNoise(9);
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     const k = 0.8 + N3(x * 1.7 + 3, z * 1.7 + y * 1.3, 3) * 0.42;
+    if (OR) { const e = 1 + 0.05 * (N3(x * 5.1 + 7, z * 5.1 + y * 4.3, 3) - 0.5) * 2 - 0.035 * Math.max(0, Math.sin(y * 9 + 2 * x)) ** 3; x *= e; y *= e; z *= e; }
     x *= k; y *= k; z *= k;
     if (y < -0.25) y = -0.25 + (y + 0.25) * 0.35;
     p.setXYZ(i, x * 1.08, y * 0.82, z);
   }
+  if (OR) g.computeVertexNormals(); const nv = OR ? g.attributes.normal.array : null;
   const pa = p.array, ix = g.index.array, nt = ix.length / 3;
   const seeds = [0.3, 0.3 + 2.1, 0.3 + 4.2];
   const sector = (x, z) => { let a = Math.atan2(z, x) - seeds[0]; a = ((a % 6.2832) + 6.2832) % 6.2832; return a < 2.1 ? 0 : a < 4.2 ? 1 : 2; };
@@ -596,23 +598,23 @@ function makeBoulderChunks(T) {
     (edgeUse.get(key) || edgeUse.set(key, []).get(key)).push([t, a, b]);
   }
   const V = (k) => [pa[k * 3], pa[k * 3 + 1], pa[k * 3 + 2]];
-  const push = (s, A, B, C, col) => out[s].push(A, B, C, col);
+  const push = (s, A, B, C, col, id = null) => out[s].push(A, B, C, col, id);
   for (let t = 0; t < nt; t++) {
     const a = ix[t * 3], b = ix[t * 3 + 1], c = ix[t * 3 + 2], s = faceOf[t];
     const cy = (pa[a * 3 + 1] + pa[b * 3 + 1] + pa[c * 3 + 1]) / 3;
-    push(s, V(a), V(b), V(c), outer.clone().lerp(outerD, smooth(0.1, -0.25, cy)));
+    push(s, V(a), V(b), V(c), outer.clone().lerp(outerD, smooth(0.1, -0.25, cy)), [a, b, c]);
   }
   for (const list of edgeUse.values()) {
     if (list.length !== 2 || faceOf[list[0][0]] === faceOf[list[1][0]]) continue;
     for (const [t, a, b] of list) {
-      const s = faceOf[t], A = V(a), B = V(b), A2 = [0, A[1], 0], B2 = [0, B[1], 0];
+      const s = faceOf[t], A = V(a), B = V(b); if (OR) for (const Q of [A, B]) { Q[0] *= 0.975; Q[1] = Q[1] > 0 ? Q[1] * 0.975 : Q[1]; Q[2] *= 0.975; } const A2 = [0, A[1], 0], B2 = [0, B[1], 0];
       push(s, B, A, A2, inner); push(s, B, A2, B2, inner);
     }
   }
   const geos = out.map((L) => {
-    const n = L.length / 4, P = new Float32Array(n * 9), Cc = new Float32Array(n * 9), UV = new Float32Array(n * 6);
+    const n = L.length / 5, P = new Float32Array(n * 9), Cc = new Float32Array(n * 9), UV = new Float32Array(n * 6);
     for (let t = 0; t < n; t++) {
-      const [A, B, C, col] = [L[t * 4], L[t * 4 + 1], L[t * 4 + 2], L[t * 4 + 3]];
+      const [A, B, C, col] = [L[t * 5], L[t * 5 + 1], L[t * 5 + 2], L[t * 5 + 3]];
       P.set(A, t * 9); P.set(B, t * 9 + 3); P.set(C, t * 9 + 6);
       for (let q = 0; q < 3; q++) { Cc[t * 9 + q * 3] = col.r; Cc[t * 9 + q * 3 + 1] = col.g; Cc[t * 9 + q * 3 + 2] = col.b; }
       const e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
@@ -620,6 +622,7 @@ function makeBoulderChunks(T) {
       for (let q = 0; q < 3; q++) {
         const Pp = [A, B, C][q];
         const u = ny >= nx && ny >= nz ? [Pp[0], Pp[2]] : nx >= nz ? [Pp[2], Pp[1]] : [Pp[0], Pp[1]];
+        if (nv && L[t * 5 + 4]) { const d = Math.hypot(Pp[0], Pp[2]) || 1e-6, th = Math.atan2(d, Pp[1] + 0.3); u[0] = Pp[0] / d * th * 1.15; u[1] = Pp[2] / d * th * 1.15; }   // (one skin laid from the top down: each face had its own piece)
         UV[t * 6 + q * 2] = u[0] * 0.28; UV[t * 6 + q * 2 + 1] = u[1] * 0.28;
       }
     }
@@ -628,10 +631,11 @@ function makeBoulderChunks(T) {
     G.setAttribute('color', new THREE.BufferAttribute(Cc, 3));
     G.setAttribute('uv', new THREE.BufferAttribute(UV, 2));
     G.computeVertexNormals();
+    if (nv) { const N = G.attributes.normal; for (let t = 0; t < n; t++) { const id = L[t * 5 + 4]; if (id) id.forEach((v, q) => N.setXYZ(t * 3 + q, nv[v * 3], nv[v * 3 + 1], nv[v * 3 + 2])); } }
     return G;
   });
   const dirs = seeds.map((s) => [Math.cos(s + 1.05), Math.sin(s + 1.05)]);
-  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(1.32, 1.32, 1.32), vertexColors: true, map: T.rock.map, roughness: 0.9, flatShading: true });
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(1.32, 1.32, 1.32), vertexColors: true, map: T.rock.map, roughness: 0.9, flatShading: !OR });
   return { geos, dirs, mat };
 }
 // (BufferGeometryUtils.mergeVertices without the attribute juggling: positions only)

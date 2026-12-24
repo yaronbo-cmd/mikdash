@@ -15,7 +15,7 @@
  *     dark earth). The goal: the basin full to its line with the white stones showing; then the night passes fast and the pit fills.
  *   HAMSHACHA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
-import { dab } from '../olam/tnu-pic.js';
+import { dab } from '../olam/tnu-pic.js'; import { soilOver, ragged, fieldStones, troughOf } from '../olam/tnu-adama.js';
 import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
@@ -44,17 +44,19 @@ function make(m, X) {
   const base = document.createElement('canvas'); base.width = NX * px; base.height = NZ * px;
   { const g = base.getContext('2d'); g.fillStyle = C.earth; g.fillRect(0, 0, base.width, base.height); let s = 11; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
     for (let i = 0; i < NX * NZ * 3; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,40,22,0.2)' : 'rgba(180,150,110,0.18)'; g.fillRect(rnd() * base.width, rnd() * base.height, 2 + rnd() * 4, 2 + rnd() * 4); }
-    const tr = Mo.st.trace; if (tr && tr.cells) { g.fillStyle = 'rgba(60,42,28,0.55)'; for (const k of tr.cells) { const i = k % NX, j = (k / NX) | 0; if (OR) dab(g, i * px, j * px, px, 'rgba(60,42,28,0.4)', k); else g.fillRect(i * px, j * px, px, px); } } }
+    if (OR) soilOver(T, g, base.width, base.height, 0);   // ── tzevet-10 ── (a speckled carpet: now clods, small stones)
+    const tr = Mo.st.trace; if (tr && tr.cells) { g.fillStyle = 'rgba(60,42,28,0.55)'; for (const k of tr.cells) { const i = k % NX, j = (k / NX) | 0; if (OR) dab(g, i * px, j * px, px, 'rgba(60,42,28,0.4)', k); else g.fillRect(i * px, j * px, px, px); } }
+    if (OR) ragged(g, base.width, base.height); }
   const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height; const cg = cv.getContext('2d');
   const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
-  const plane = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), new T.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.18 }));
+  const plane = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), new T.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: OR ? 0.1 : 0.18, transparent: OR, depthWrite: !OR }));
   plane.rotation.x = -Math.PI / 2; plane.position.set((Fd.x0 + Fd.x1) / 2, F + 0.012, (Fd.z0 + Fd.z1) / 2); plane.receiveShadow = true; root.add(plane);
   // (canvas row 0 is the strip's north edge, z0: the texture's top is the plane's +y, −z after the rotation)
   const cell = (i, j) => [i * px, j * px];
   // the hard stones (raised) and the trough (a wooden box), in 3D over the earth
-  for (const b of S12.stones[lv] || []) box(X, Mt.y12stoneHard, b[0] + 0.05, F, b[1] + 0.05, b[2] - 0.05, F + 0.35, b[3] - 0.05, root);
+  for (const b of S12.stones[lv] || []) if (OR) fieldStones(T, root, b, F); else box(X, Mt.y12stoneHard, b[0] + 0.05, F, b[1] + 0.05, b[2] - 0.05, F + 0.35, b[3] - 0.05, root);
   const tb = S12.trough[lv]; let trX = null;
-  if (tb) { box(X, Mt.y12woodD, tb[0], F, tb[1], tb[2], F + 0.45, tb[3], root); trX = new T.Group(); trX.visible = true; root.add(trX);   // (review: the wooden X stands on the trough from the start — a vessel, keep out)
+  if (tb) { if (OR) troughOf(T, root, tb, F); else box(X, Mt.y12woodD, tb[0], F, tb[1], tb[2], F + 0.45, tb[3], root); trX = new T.Group(); trX.visible = true; root.add(trX);   // (review: the wooden X stands on the trough from the start — a vessel, keep out)
     const L = Math.hypot(tb[2] - tb[0], tb[3] - tb[1]); for (const s of [-1, 1]) { const b = new T.Mesh(new T.BoxGeometry(L * 0.9, 0.1, 0.14), Mt.y12x); b.rotation.y = s * Math.atan2(tb[3] - tb[1], tb[2] - tb[0]); trX.add(b); } trX.position.set((tb[0] + tb[2]) / 2, F + 0.52, (tb[1] + tb[3]) / 2); }
   // the torches (the night's light) and one warm light over the strip
   const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); root.add(torch);
@@ -129,16 +131,16 @@ function make(m, X) {
   }
   /** the canvas: the earth, the channels (dry dark, wet water — muddy as the mud), the bends' strips and cracks, the breaches' fans */
   function paint() {
-    cg.drawImage(base, 0, 0);
+    if (OR) cg.clearRect(0, 0, cv.width, cv.height); cg.drawImage(base, 0, 0);
     const mud = S.mud, wc = C.water.map((v, i) => Math.round(v + (C.mud[i] - v) * Math.min(1, mud * 1.3))), sh = Math.sin(A.t * 3);
     for (let k = 0; k < S.cells.length; k++) {
       const kind = S.cells[k]; if (kind === H.KIND.EARTH) continue;
       const i = k % NX, j = (k / NX) | 0, [x, y] = cell(i, j);
-      if (kind === H.KIND.STONE) { cg.fillStyle = C.stone; cg.fillRect(x, y, px, px); continue; }
-      if (kind === H.KIND.TROUGH) { cg.fillStyle = C.trough; cg.fillRect(x, y, px, px); continue; }
+      if (kind === H.KIND.STONE) { if (OR) { dab(cg, x, y, px, 'rgba(58,40,24,.55)', k); continue; } cg.fillStyle = C.stone; cg.fillRect(x, y, px, px); continue; }
+      if (kind === H.KIND.TROUGH) { if (OR) { dab(cg, x, y, px, 'rgba(58,40,24,.55)', k); continue; } cg.fillStyle = C.trough; cg.fillRect(x, y, px, px); continue; }
       if (S.wet[k] >= 0) { const l = 1 + 0.08 * Math.sin(i * 1.7 + j * 0.9 - A.t * 4) + 0.03 * sh; cg.fillStyle = `rgb(${Math.round(wc[0] * l)},${Math.round(wc[1] * l)},${Math.round(wc[2] * l)})`; }
       else cg.fillStyle = C.dug;
-      cg.fillRect(x, y, px, px);
+      if (OR) { const col = cg.fillStyle; dab(cg, x, y, px * 1.12, S.wet[k] >= 0 ? col : 'rgba(40,26,16,.8)', k); } else cg.fillRect(x, y, px, px);
     }
     const toC = (wx, wz) => [((wx - Fd.x0) / H.HK.CELL) * px, ((wz - Fd.z0) / H.HK.CELL) * px];
     for (const b of S.bends) {

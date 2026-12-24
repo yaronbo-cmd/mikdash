@@ -1,5 +1,7 @@
 /* ── tzevet-8 ── the stations' small things as they are, in place of grey boxes and brown plates: a table on its legs, a bed of beams the
  * logs lie on, one soft heap of ash that is raked and grows, a charred log, a pan, a mound of flour, a flame with a heart, a vessels' stand. */
+import { OR } from './tnu-or.js';
+import { lump } from './tnu-even.js';
 const cache = new Map();
 const rnd = (s) => { const v = Math.sin(s * 91.7 + 47.3) * 43758.5453; return v - Math.floor(v); };
 /** boards painted once: grain along x */
@@ -48,13 +50,33 @@ export function ashField(T, G, c, k = 0.6) {
   return m;
 }
 /** a flame: an outer body and a bright heart, 1 high from its foot */
-export function flameMesh(T, r = 0.24, h = 0.8) { const g = new T.Group(), P = (a) => [[0, 0], [0.55, 0.06], [0.95, 0.22], [1, 0.36], [0.78, 0.56], [0.42, 0.78], [0.14, 0.93], [0, 1]].map(([x, y]) => new T.Vector2(x * r * a, y * h * a)), o = new T.Mesh(new T.LatheGeometry(P(1), 16), new T.MeshBasicMaterial({ color: '#FF8A2A', transparent: true, opacity: 0.72, depthWrite: false })), i = new T.Mesh(new T.LatheGeometry(P(0.62), 14), new T.MeshBasicMaterial({ color: '#FFF0A8' })); i.position.y = h * 0.04; g.add(i, o); return g; }
+let FLT = null;
+/** ── tzevet-10 ── three tongues of fire painted once: a torn red edge, orange, yellow, a pale heart low down, almost nothing at the very foot */
+function flameTex(T) {
+  if (FLT) return FLT; const W = 128, H = 256, R = (i) => { const v = Math.sin(i * 57.3 + 4.1) * 43758.5; return v - Math.floor(v); };
+  FLT = [0, 1, 2].map((k) => {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), B = 236;
+    const tongue = (x, w, h, lean, col, blur) => { g.filter = `blur(${blur}px)`; g.fillStyle = col; const t = B - h; g.beginPath(); g.moveTo(x, B); g.bezierCurveTo(x - w * 0.95, B - 4, x - w * 0.92, B - h * 0.34, x - w * 0.42 + lean * 0.25, B - h * 0.55); g.bezierCurveTo(x - w * 0.12 + lean * 0.3, B - h * 0.7, x - w * 0.14 + lean * 0.9, B - h * 0.86, x + lean, t); g.bezierCurveTo(x + w * 0.2 + lean * 0.9, B - h * 0.8, x + w * 0.42 + lean * 0.4, B - h * 0.7, x + w * 0.5 + lean * 0.2, B - h * 0.5); g.bezierCurveTo(x + w * 0.95, B - h * 0.3, x + w * 0.9, B - 4, x, B); g.fill(); };
+    const q = k - 1; tongue(64, 50, 206, q * 15, 'rgba(226,62,8,.5)', 7); tongue(64 - 17 - 4 * R(k), 24, 128 + 30 * R(k + 3), -9, 'rgba(240,84,12,.55)', 4); tongue(64 + 19, 22, 104 + 44 * R(k + 6), 10, 'rgba(240,84,12,.55)', 4);
+    tongue(64, 41, 176, q * 13, 'rgba(255,122,18,.85)', 4); tongue(64 + q * 2, 31, 132, q * 9, 'rgba(255,184,48,.95)', 4); tongue(64, 22, 92, q * 5, 'rgba(255,232,140,1)', 4); tongue(64, 12, 52, 0, 'rgba(255,252,226,1)', 4);
+    g.filter = 'none'; g.globalCompositeOperation = 'destination-out'; const f = g.createLinearGradient(0, H, 0, B - 26); f.addColorStop(0, 'rgba(0,0,0,1)'); f.addColorStop(0.4, 'rgba(0,0,0,.75)'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, W, H);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  }); return FLT;
+}
+let FLN = 0;
+export function flameMesh(T, r = 0.24, h = 0.8) {
+  if (!OR) return flameOld(T, r, h);
+  const g = new T.Group(), n = FLN++, m = new T.SpriteMaterial({ map: flameTex(T)[n % 3], transparent: true, depthWrite: false, toneMapped: false }), o = new T.Sprite(m); o.center.set(0.5, 0.08); o.scale.set(r * 3.1, h * 1.22, 1); o.userData.or = false;
+  const p = n * 2.399; o.onBeforeRender = () => { const t = performance.now() / 1000 + p; m.rotation = 0.05 * Math.sin(t * 5.3) + 0.03 * Math.sin(t * 11.7 + 1); }; g.add(o); return g;
+}
+function flameOld(T, r = 0.24, h = 0.8) { const g = new T.Group(), P = (a) => [[0, 0], [0.55, 0.06], [0.95, 0.22], [1, 0.36], [0.78, 0.56], [0.42, 0.78], [0.14, 0.93], [0, 1]].map(([x, y]) => new T.Vector2(x * r * a, y * h * a)), o = new T.Mesh(new T.LatheGeometry(P(1), 16), new T.MeshBasicMaterial({ color: '#FF8A2A', transparent: true, opacity: 0.72, depthWrite: false })), i = new T.Mesh(new T.LatheGeometry(P(0.62), 14), new T.MeshBasicMaterial({ color: '#FFF0A8' })); i.position.y = h * 0.04; g.add(i, o); return g; }
 /** a linen bundle tied at its head */
 export function bundleMesh(T, w, h, d, c) { const g = new T.SphereGeometry(0.5, 26, 18), P = g.attributes.position; for (let i = 0; i < P.count; i++) { let x = P.getX(i) * 2, y = P.getY(i) * 2, z = P.getZ(i) * 2; const a = Math.atan2(z, x), f = 1 + 0.07 * Math.sin(a * 9 + y * 3) + 0.04 * Math.sin(a * 17); const e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.72); x = e(x) * f; z = e(z) * f; y = y < 0 ? Math.max(-0.8, e(y)) : e(y) + 0.28 * Math.max(0, 1 - Math.hypot(x, z) * 2.6); P.setXYZ(i, x * w / 2, y * h / 2, z * d / 2); } g.computeVertexNormals(); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: c, roughness: 0.95, emissive: '#FFFFFF', emissiveIntensity: 0 })); m.castShadow = true; return m; }
 /** lumps of coal in one body, w wide (its foot at 0) */
-export function lumps(T, w, s = 1, n = 22) { const P = [], v = new T.Vector3(); let r = s * 7919 + 13; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) { const q = new T.IcosahedronGeometry(w * (0.1 + R() * 0.1), 0), a = q.attributes.position, x = (R() + R() - 1) * w * 0.5, z = (R() + R() - 1) * w * 0.5, y = w * (0.07 + 0.2 * Math.max(0, 1 - Math.hypot(x, z) * 2 / w) * R()), k = 0.6 + R() * 0.5; for (let j = 0; j < a.count; j++) { v.fromBufferAttribute(a, j); P.push(v.x + x, v.y * k + y, v.z + z); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g; }
+export function lumps(T, w, s = 1, n = 22, sz = 1) { const N = [], P = [], v = new T.Vector3(); let r = s * 7919 + 13; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) { const rq = w * (0.1 + R() * 0.1) * sz, q = OR ? lump(rq, 1, 1.5, i * 1.7 + s).toNonIndexed() : new T.IcosahedronGeometry(rq, 0), a = q.attributes.position, x = (R() + R() - 1) * w * 0.5, z = (R() + R() - 1) * w * 0.5, y = w * (0.07 + 0.2 * Math.max(0, 1 - Math.hypot(x, z) * 2 / w) * R()), k = 0.6 + R() * 0.5; for (let j = 0; j < a.count; j++) { v.fromBufferAttribute(a, j); P.push(v.x + x, v.y * k + y, v.z + z); if (OR) { v.fromBufferAttribute(q.attributes.normal, j); N.push(v.x, v.y, v.z); } } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); if (OR) g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); else g.computeVertexNormals(); return g; }
 /** ── tzevet-10 ── coals that glow from inside: char and a breath of ash on their backs, the fire in the cracks between them (one flat orange looked like foam) */
 export function coalLook(m) {
+  if (OR) m.flatShading = false;
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCoal; varying float vUpC;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCoal = position; vUpC = normal.y;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCoal; varying float vUpC;\nfloat coalN(vec3 p) { return 0.5 + 0.25 * sin(p.x * 5.3 + 1.7 * sin(p.z * 4.1)) + 0.25 * sin(p.z * 6.7 + 1.9 * sin(p.x * 3.3 + p.y * 5.0)); }')

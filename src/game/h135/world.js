@@ -19,7 +19,7 @@
  */
 import { coil } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { dab } from '../olam/tnu-pic.js';
-import { OR } from '../olam/tnu-or.js'; import { sealFoot } from '../olam/tnu-props.js';
+import { OR } from '../olam/tnu-or.js'; import { soilOver, ragged } from '../olam/tnu-adama.js'; import { sealFoot } from '../olam/tnu-props.js';
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -206,7 +206,7 @@ function stations(X, Mt, D, lv) {
 function field(X, Mt, D, st) {
   const T = X.THREE, Fd = S12.field;
   if (!SH12.own.field && !over(X, 'kodesh')) {   // ── tzevet-5 ── (R17: a strip of dug earth on the finished marble)
-    const tex = traceTex(T, st.trace), m = new T.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 1 });
+    const tex = traceTex(T, st.trace), m = new T.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 1, transparent: OR, depthWrite: !OR });
     const p = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), m); p.rotation.x = -Math.PI / 2; p.position.set((Fd.x0 + Fd.x1) / 2, F + 0.012, (Fd.z0 + Fd.z1) / 2); p.receiveShadow = true; p.name = 'h135-field'; D.add(p);
   }
   const C = S12.golah.conduit, n = Math.floor((C.x1 - C.x0) / 1.5);
@@ -218,13 +218,15 @@ function field(X, Mt, D, st) {
   }
 }
 /** the strip's earth as a canvas: soft deterministic speckles, the old channels dark (the trace of the last night) */
-export function traceTex(T, trace, size = 4) {
+export function traceTex(T, trace, size = OR ? 8 : 4) {
   const Fd = S12.field, NX = Math.round((Fd.x1 - Fd.x0) / Fd.cell), NZ = Math.round((Fd.z1 - Fd.z0) / Fd.cell);
   const c = document.createElement('canvas'); c.width = NX * size; c.height = NZ * size; const g = c.getContext('2d');
   g.fillStyle = '#8A6B4A'; g.fillRect(0, 0, c.width, c.height);
   let s = 7; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let i = 0; i < NX * NZ * 2; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,40,22,0.18)' : 'rgba(170,140,100,0.18)'; g.fillRect(rnd() * c.width, rnd() * c.height, 2 + rnd() * 3, 2 + rnd() * 3); }
+  if (OR) soilOver(T, g, c.width, c.height);
   if (trace && trace.cells) { g.fillStyle = 'rgba(52,36,22,0.75)'; for (const k of trace.cells) { const i = k % NX, j = (k / NX) | 0; if (OR) dab(g, i * size, j * size, size, 'rgba(52,36,22,0.5)', k); else g.fillRect(i * size, j * size, size, size); } }
+  if (OR) ragged(g, c.width, c.height);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
 }
 function champion(X, Mt, D, won) {

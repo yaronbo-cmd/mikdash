@@ -269,6 +269,7 @@ export function texLattice(size = 256) {
 
 // Weathered limestone bedrock of the natural hill (Mount Moriah before the platform) and its boulders.
 // Pale grey-cream rock, bleached and shadowed blotches, lichen, bedding lines, cracks and solution pits. Tile ≈ 26 amot.
+const O10 = (() => { try { return !/[?&]or=0/.test(location.search); } catch (e) { return true; } })();
 export function texRock(seed = 91, size = 512) {
   const r = rng(seed), c = cv(size), x = c.getContext('2d'), hc = cv(size), h = hc.getContext('2d');
   x.fillStyle = hsl(40, 13, 70); x.fillRect(0, 0, size, size);
@@ -302,8 +303,8 @@ export function texRock(seed = 91, size = 512) {
     for (let k = 0; k < n; k++) { ang += (r() - 0.5) * 1.1; const l = 6 + r() * 16; X += Math.cos(ang) * l; Y += Math.sin(ang) * l; pts.push([X, Y]); }
     around((ox, oy) => {
       x.strokeStyle = 'rgba(58,46,32,.22)'; x.lineWidth = 1.1; x.beginPath(); pts.forEach(([a, b], k) => (k ? x.lineTo(a + ox, b + oy) : x.moveTo(a + ox, b + oy))); x.stroke();
-      x.strokeStyle = 'rgba(255,250,235,.25)'; x.lineWidth = 1; x.beginPath(); pts.forEach(([a, b], k) => (k ? x.lineTo(a + ox + 1, b + oy + 1) : x.moveTo(a + ox + 1, b + oy + 1))); x.stroke();
-      h.strokeStyle = 'rgba(0,0,0,.6)'; h.lineWidth = 2.2; h.beginPath(); pts.forEach(([a, b], k) => (k ? h.lineTo(a + ox, b + oy) : h.moveTo(a + ox, b + oy))); h.stroke();
+      x.strokeStyle = O10 ? 'rgba(255,250,235,.07)' : 'rgba(255,250,235,.25)'; x.lineWidth = 1; x.beginPath(); pts.forEach(([a, b], k) => (k ? x.lineTo(a + ox + 1, b + oy + 1) : x.moveTo(a + ox + 1, b + oy + 1))); x.stroke();
+      h.strokeStyle = O10 ? 'rgba(0,0,0,.16)' : 'rgba(0,0,0,.6)'; h.lineWidth = O10 ? 1.4 : 2.2;   /* ── tzevet-10 ── (from above the cracks read as wires strewn over the whole hill) */ h.beginPath(); pts.forEach(([a, b], k) => (k ? h.lineTo(a + ox, b + oy) : h.moveTo(a + ox, b + oy))); h.stroke();
     });
   }
   // solution pits

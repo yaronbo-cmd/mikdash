@@ -13,7 +13,7 @@
  *  · 23 ניסוך ושיר (the SW cups, the duchan): RIGHT tilts the wine (lift = stop); the memune shows the signs; answer: hold = tekia,
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
-import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { kliMesh } from '../dmuyot/kelim.js'; import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { tableMesh, linenScreen, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { slab, channel, basin, spout, drain, edge } from '../olam/tnu-tzinor.js'; import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
@@ -276,7 +276,7 @@ export const HAALAA_ACT = stationAct({
     S.cells = Array.from({ length: HA.SPOTS }, (_, i) => { const p = fieldXZ(i); const b = A.box(2.6, 0.15, 2.6, A.mat('#7A3A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }).clone(), p.x, TOP + 0.08, p.z); return b; });
     if (TNUOT) {   // ── tzevet-7 ── (the great pyre: logs crosswise, glowing coals on them; and what he carries is the real share)
       const T = A.T, log = new T.MeshStandardMaterial({ color: '#3A2418', roughness: 1 }), c = fieldXZ(Math.floor(HA.SPOTS / 2));
-      for (let i = -2; i < 3; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.26, 0.3, 9.2, 10), log); l.rotation.set(Math.PI / 2, 0, 0); l.position.set(c.x + i * 1.9, TOP + 0.28, c.z); l.castShadow = true; A.G.add(l); }
+      if (OR3) for (let i = 0; i < 11; i++) { const up = i > 4, l = logMesh10(9 + 0.6 * Math.sin(i * 3), up ? 0.2 : 0.28, up ? '#3E2A1E' : '#2A1D17', i + 60); if (!up) l.rotation.y = Math.PI / 2; l.rotation.y += 0.03 * Math.sin(i * 5); l.position.set(c.x + (up ? 0 : (i - 2) * 1.9), TOP + (up ? 0.72 : 0.28), c.z + (up ? (i - 7.5) * 1.75 : 0)); A.G.add(l); } else for (let i = -2; i < 3; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.26, 0.3, 9.2, 10), log); l.rotation.set(Math.PI / 2, 0, 0); l.position.set(c.x + i * 1.9, TOP + 0.28, c.z); l.castShadow = true; A.G.add(l); }
       S.cells.forEach((b, i) => { const p = fieldXZ(i), m = new T.Mesh(embers(T, i), coalLook(b.material)); m.position.set(p.x, TOP + 0.5, p.z); b.visible = false; A.G.add(m); });
       S.fl10 = S.cells.flatMap((b, i) => { const p = fieldXZ(i); return [0, 1, 2].map((k) => { const f = flameMesh(T, 0.26 - 0.04 * k, 1.5 - 0.35 * k); f.position.set(p.x + 0.62 * Math.cos(k * 2.1 + i), TOP + 0.62, p.z + 0.62 * Math.sin(k * 2.1 + i)); f.userData.c = i; f.userData.ph = i * 1.7 + k * 2.3; A.G.add(f); return f; }); });
       S.load = share(0); S.load.scale.setScalar(1.3); S.li7 = 0; S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); A.G.add(S.load);
@@ -317,6 +317,7 @@ export const HAALAA_ACT = stationAct({
 });
 /** ── tzevet-7 ── a bed of coals, 2.7 amot wide: lumps of many sizes, heaped in the middle (one mesh, its glow follows the spot's heat) */
 function embers(T, s) {
+  if (OR3) return lumps(T, 2.8, s + 3, 90, 0.52);   // ── tzevet-10 ──
   const P = [], v = new T.Vector3(); let r = s * 7919 + 13; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 46; i++) { const q = new T.IcosahedronGeometry(0.16 + rnd() * 0.2, 0), a = q.attributes.position, x = (rnd() + rnd() - 1) * 1.35, z = (rnd() + rnd() - 1) * 1.35, y = 0.1 + 0.3 * Math.max(0, 1 - Math.hypot(x, z)) * rnd(), sy = 0.6 + rnd() * 0.4; for (let k = 0; k < a.count; k++) { v.fromBufferAttribute(a, k); P.push(v.x + x, v.y * sy + y, v.z + z); } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g;
@@ -325,6 +326,17 @@ function spotAt(p) { for (let i = 0; i < HA.SPOTS; i++) { const c = fieldXZ(i); 
 
 /* ───────── 23 ניסוך ושיר ───────── */
 const SIGN_IC = { T: '📯', R: '〰', N: '🏳' };
+/** ── tzevet-10 ── the silver cup on the altar's corner and the jug in his hands (it was a grey can, and he poured out of nothing): it tips as the finger drags, the wine runs and rises */
+function nesech(A, S) {
+  const T = A.T, C = NS3.cups, cup = kliMesh('51-sefel-v3', { h: 0.72, metal: 0.6 }), jug = new T.Group(), j = kliMesh('50-tzlochit-v3', { h: 0.86, metal: 0.6 }), wine = new T.MeshStandardMaterial({ color: '#6E1230', roughness: 0.25 });
+  S.cup.visible = false; cup.position.set(C.x, TOP, C.z); A.G.add(cup); j.position.y = -0.36; jug.add(j); A.G.add(jug);
+  const lvl = new T.Mesh(new T.CircleGeometry(1, 24), wine), run = new T.Mesh(new T.CylinderGeometry(0.028, 0.016, 1, 8), wine); lvl.rotation.x = -Math.PI / 2; A.G.add(lvl, run);
+  const K = S.k; K.position.set(C.x + 1.25, TOP, C.z + 0.55); K.rotation.y = Math.atan2(C.x - K.position.x, C.z - K.position.z); K.userData.own7 = true; K.userData.dmutAct = 'idle';
+  const d = new T.Vector3(C.x - K.position.x, 0, C.z - K.position.z).normalize(), side = new T.Vector3(-d.z, 0, d.x), R = new T.Vector3(), L = new T.Vector3(); let k = 0; const ax = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), d);
+  K.userData.dmutReach = () => (jug.visible ? { R: R.copy(jug.position).addScaledVector(side, 0.2).addScaledVector(d, -0.06), L: L.copy(jug.position).addScaledVector(side, -0.2).addScaledVector(d, -0.06) } : null);
+  S.ns = (D, dt) => { const f = A.has('tilt'), w = D.phase === 'pour' && f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0; k += (w - k) * Math.min(1, dt * 7); jug.position.copy(K.position).addScaledVector(d, 0.74 + 0.1 * k); jug.position.y = TOP + 1.72 + 0.1 * k; jug.quaternion.setFromAxisAngle(ax, 0.1 + 1.45 * k);
+    const u = Math.min(1, D.fill || 0), on = k > 0.3 && D.phase === 'pour'; lvl.visible = u > 0.03; lvl.scale.setScalar(0.1 + 0.12 * u); lvl.position.set(C.x, TOP + 0.3 + 0.34 * u, C.z); run.visible = on; if (on) { const y1 = TOP + 1.62, y0 = TOP + 0.34 + 0.3 * u; run.scale.set(0.7 + k, y1 - y0, 0.7 + k); run.position.set(C.x - d.x * 0.04, (y1 + y0) / 2, C.z - d.z * 0.04); } };
+}
 export const NISUCH_ACT = stationAct({
   k: 'nisuch', walk: 'הניסוך והשיר · הספלים בקרן מערבית־דרומית, הלויים על הדוכן',
   stand: { x: NS3.cups.x + 4, z: NS3.cups.z + 6 }, quiet: { x0: -60, x1: 0, z0: -30, z1: 30 },
@@ -333,13 +345,14 @@ export const NISUCH_ACT = stationAct({
   cam: (A, D) => (D.phase === 'pour' ? NS3.cam.pour : NS3.cam.song),
   build(A, D, S) {
     S.cup = A.cyl(0.35, 0.5, A.mat('#C8C8D0', { metalness: 0.7 }), A.G, 12); S.cup.position.set(NS3.cups.x, TOP + 0.3, NS3.cups.z);
-    S.k = kohenMesh(A); S.k.position.set(NS3.cups.x + 1.6, TOP, NS3.cups.z + 1);
+    S.k = kohenMesh(A); S.k.position.set(NS3.cups.x + 1.6, TOP, NS3.cups.z + 1); if (OR3) nesech(A, S);
     S.lev = []; for (let i = 0; i < 8; i++) { const k = kohenMesh(A, { robe: '#D8D2C0' }); k.position.set(NS3.duchan.x, FL + 0.8, -12 + i * 3.4); k.rotation.y = -Math.PI / 2; S.lev.push(k); }
     S.view = 'pour'; S.taps = [];
   },
   frame(dt, A, D, S, X) {
     D.time(dt);
     const v = D.phase === 'pour' ? 'pour' : 'song'; if (v !== S.view) { S.view = v; const c = NS3.cam[v]; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
+    if (S.ns) S.ns(D, dt);
     if (D.phase === 'pour') { const f = A.has('tilt'); D.tilt(f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0, dt); }
     if (D.phase === 'call') { S.callT = (S.callT || 0) + dt; if (S.callT > 0.7 * D.seq().length + 0.6) { S.callT = 0; D.showDone(); } }
     // the three taps = terua: counted over 0.8 s

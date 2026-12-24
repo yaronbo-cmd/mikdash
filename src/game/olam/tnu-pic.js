@@ -160,3 +160,26 @@ export function logPic(A, x, y, w, h, c, rot = 0) {
   g.strokeStyle = 'rgba(30,18,8,.42)'; g.lineWidth = Math.max(1, h * 0.06); for (let i = 0; i < 5; i++) { const q = (-0.34 + i * 0.17) * h, a = -w * 0.47 + rnd(i + c.length + w) * w * 0.25; g.beginPath(); g.moveTo(a, q); g.quadraticCurveTo(0, q + (rnd(i + 5) - 0.5) * h * 0.2, w * 0.28 + rnd(i + 8) * w * 0.14, q); g.stroke(); }
   g.fillStyle = '#DDBE92'; g.beginPath(); g.ellipse(w / 2 - e, 0, e, h / 2, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(112,76,40,.7)'; g.lineWidth = 1; for (const k of [0.95, 0.62, 0.3]) { g.beginPath(); g.ellipse(w / 2 - e, 0, e * k, h / 2 * k, 0, 0, 7); g.stroke(); } g.restore();
 }
+
+/** ── tzevet-10 ── a wide doorway of hewn stones and the wool strip (לשון של זהורית) that hangs in it, stirring; white 0…1 (Yoma 6:8) */
+export function tongueDoor(A, cx, top, w, h, white, near) {
+  const g = A.g, j = Math.max(7, w * 0.11); g.save();
+  const d = g.createLinearGradient(0, top, 0, top + h); d.addColorStop(0, '#2A1C10'); d.addColorStop(1, '#5A3F22'); g.fillStyle = d; g.fillRect(cx - w / 2, top, w, h);
+  g.fillStyle = 'rgba(255,205,110,.16)'; g.beginPath(); g.moveTo(cx - w * 0.12, top + h * 0.35); g.lineTo(cx + w * 0.12, top + h * 0.35); g.lineTo(cx + w * 0.36, top + h); g.lineTo(cx - w * 0.36, top + h); g.fill();   // (the light of the hall inside)
+  const st = (x, y, a, b, k) => { g.fillStyle = ['#D8CCB2', '#CDBFA2', '#E0D6C0'][k % 3]; g.fillRect(x + 0.7, y + 0.7, a - 1.4, b - 1.4); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x + 0.7, y + 0.7, a - 1.4, 1.4); g.fillStyle = 'rgba(70,50,25,.28)'; g.fillRect(x + 0.7, y + b - 2, a - 1.4, 1.4); };
+  g.fillStyle = '#7A6A50'; g.fillRect(cx - w / 2 - j, top - j * 1.3, w + 2 * j, j * 1.3); g.fillRect(cx - w / 2 - j, top, j, h); g.fillRect(cx + w / 2, top, j, h);
+  const n = 7, b = h / n; for (let i = 0; i < n; i++) { st(cx - w / 2 - j, top + i * b, j, b, i); st(cx + w / 2, top + i * b, j, b, i + 1); } for (let i = 0; i < 3; i++) st(cx - w / 2 - j + i * (w + 2 * j) / 3, top - j * 1.3, (w + 2 * j) / 3, j * 1.3, i + 2);
+  const L = h * (0.2 + 0.16 * near), a = Math.max(2.2, w * 0.05), sway = (k) => Math.sin(A.t * 1.7 + k * 2.4) * a * 0.55 * k, N = 14, c = (o) => `rgb(${Math.round(o + (250 - o) * white)},${Math.round(o * 0.13 + (246 - o * 0.13) * white)},${Math.round(o * 0.18 + (236 - o * 0.18) * white)})`;
+  g.lineCap = 'round'; for (let s = 0; s < 5; s++) { g.strokeStyle = c([150, 196, 172, 208, 160][s]); g.lineWidth = a * 0.46; g.beginPath(); for (let i = 0; i <= N; i++) { const k = i / N, x = cx + (s - 2) * a * 0.36 * (1 + 0.25 * k) + sway(k) + a * 0.1 * Math.sin(i * 1.9 + s * 2), y = top + k * L * (0.94 + 0.06 * Math.sin(s * 4)); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }   // (five strands of combed wool)
+  g.fillStyle = '#8A6A3A'; g.fillRect(cx - a * 1.3, top - 1, a * 2.6, Math.max(2, a * 0.4)); g.restore();
+}
+/** ── tzevet-10 ── a street of Jerusalem's stone houses at night, their windows lit, sliding by: x0 = how far he has walked */
+export function street(A, y, off, lit) {
+  const g = A.g, P = 104, n = Math.ceil(A.W / P) + 2, f0 = Math.floor(off / P); g.save();
+  for (let q = 0; q < n; q++) { const i = f0 + q, r = (k) => { const v = Math.sin(i * 12.9 + k * 78.2) * 43758.5; return v - Math.floor(v); }, x = i * P - off, w = P - 6 - 16 * r(1), h = 62 + 46 * r(2);
+    const s = g.createLinearGradient(0, y - h, 0, y); s.addColorStop(0, ['#6A6058', '#74685A', '#5E564E'][Math.floor(r(3) * 3)]); s.addColorStop(1, '#8A7458'); g.fillStyle = s; g.fillRect(x, y - h, w, h); g.fillStyle = 'rgba(255,240,210,.18)'; g.fillRect(x - 2, y - h - 4, w + 4, 5);
+    g.strokeStyle = 'rgba(30,22,14,.22)'; g.lineWidth = 1; for (let k = 1; k * 13 < h; k++) { g.beginPath(); g.moveTo(x, y - k * 13); g.lineTo(x + w, y - k * 13); g.stroke(); }
+    const win = (wx, wy, a, b) => { const on = lit * (0.55 + 0.45 * r(wx)); g.fillStyle = '#241A12'; g.beginPath(); g.arc(wx, wy, a, Math.PI, 0); g.rect(wx - a, wy, 2 * a, b); g.fill(); g.fillStyle = `rgba(255,196,96,${0.25 + 0.7 * on})`; g.beginPath(); g.arc(wx, wy, a - 2, Math.PI, 0); g.rect(wx - a + 2, wy, 2 * a - 4, b - 2); g.fill(); };
+    win(x + w * 0.28, y - h * 0.62, 6, 11); win(x + w * 0.7, y - h * 0.62, 6, 11); g.fillStyle = '#3E2A18'; g.fillRect(x + w * 0.42, y - 34, 19, 34); g.fillStyle = 'rgba(255,210,140,.2)'; g.fillRect(x + w * 0.42 + 9, y - 34, 1, 34); }
+  const e = g.createLinearGradient(0, y, 0, y + 90); e.addColorStop(0, '#5A4A36'); e.addColorStop(1, 'rgba(30,24,18,.0)'); g.fillStyle = e; g.fillRect(0, y, A.W, 90); g.restore();
+}

@@ -17,6 +17,7 @@
  * and stays down while st.sunk (after the finale).
  *   SH12 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · wallsAt12 · seatPose(n, yaw, pitch, d)
  */
+import { coil } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { dab } from '../olam/tnu-pic.js';
 import { OR } from '../olam/tnu-or.js';
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
@@ -149,7 +150,7 @@ function mukhni(X, Mt, D) {
   // walks along the groove as it pays out — up to 0.66 to a side; both grooves the same hand, so both chains move together)
   MK.chains.grooves.forEach(([g0, g1]) => {
     for (const e of [g0 - 0.03, g1 + 0.03]) { const f = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 0.05, 16), Mt.y12wood); f.rotation.x = Math.PI / 2; f.position.z = e; axle.add(f); }
-    for (let i = 0; i < MK.chains.coils; i++) { const r = new T.Mesh(new T.TorusGeometry(MK.drum.rDraw + 0.02, 0.04, 5, 16), Mt.y12copper); r.position.z = g0 + MK.chains.pitch * (i + 0.5); axle.add(r); R.wound.push(r); r.userData.i = i; }
+    const cg = OR ? coil(MK.drum.rDraw + 0.02) : null; for (let i = 0; i < MK.chains.coils; i++) { const r = new T.Mesh(cg || new T.TorusGeometry(MK.drum.rDraw + 0.02, 0.04, 5, 16), Mt.y12copper); r.position.z = g0 + MK.chains.pitch * (i + 0.5); axle.add(r); R.wound.push(r); r.userData.i = i; }
   });
   for (const dz of [-MK.drum.L / 2, MK.drum.L / 2]) { const f = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.08, 16), Mt.y12wood); f.rotation.x = Math.PI / 2; f.position.z = MK.drum.z + dz; axle.add(f); }
   const wheel = new T.Group(); wheel.position.z = WZ; axle.add(wheel); R.wheel = wheel;

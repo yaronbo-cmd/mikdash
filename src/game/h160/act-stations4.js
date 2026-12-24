@@ -166,7 +166,7 @@ export const ZAHAV_ACT = stationAct({
 /* ───────── 12 הנרות ───────── */
 /** ── tzevet-10 ── he stands straight on the stone and his hand is at the lamp (he bent over the floor beside it, an arm in the air) */
 export function lampHand(A, k, N, at) {
-  const R = new A.T.Vector3(); k.userData.dmutAct = 'stand';
+  const R = new A.T.Vector3(); k.userData.own7 = true; k.userData.dmutAct = 'idle';
   k.userData.dmutReach = () => { const i = at(), x = N.x + (3 - i) * 0.4, dx = x - k.position.x, dz = N.z - k.position.z, d = Math.hypot(dx, dz) || 1, m = Math.min(d, 1.45) / d; R.set(k.position.x + dx * m, N.top + 0.12 + 0.05 * Math.sin(A.t * 3.1), k.position.z + dz * m); return { R, L: null }; };
 }
 const lamp7 = (A, i) => A.scr(NE.x + (3 - i) * 0.4, NE.top + 0.02, NE.z);   // ── tzevet-7 ── (the seven lamps of the real menorah)

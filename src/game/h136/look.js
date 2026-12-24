@@ -1,3 +1,4 @@
+import { OR } from '../olam/tnu-or.js'; import { link } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 /* ── build 136 ── h136/look.js — what the things of stage 13 look like (spec docs/specs/shlav-13-he.md v4, "המראה"): white stone against
  * painted wood (the lintels "מצוירות ומכוירות", Bartenura: simple bands of colour, low-poly), cedar poles, gold chains and crowns, the
@@ -66,7 +67,7 @@ export function beamMat(X, i) {
 }
 let LG = null;
 /** a chain link (alternating: the instance turns every other by 90°) */
-export function linkGeo(T) { if (!LG) { LG = new T.TorusGeometry(0.1, 0.032, 5, 10); LG.scale(1, 1.45, 1); } return LG; }
+export function linkGeo(T) { if (!LG) { if (OR) LG = link(); else { LG = new T.TorusGeometry(0.1, 0.032, 5, 10); LG.scale(1, 1.45, 1); } } return LG; }
 /** a crown (עטרה): a gold ring standing on the wall with points on top */
 export function crownMesh(X) {
   const T = X.THREE, M = mats13(X), g = new T.Group();

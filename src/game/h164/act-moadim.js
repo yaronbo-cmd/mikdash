@@ -21,7 +21,7 @@
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
-import { basketBack, basketFront, rod, leaves } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
+import { basketBack, basketFront, rod, leaves, tongueDoor, street } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
@@ -387,13 +387,19 @@ export const YK_ACT = stationAct({
     }
     if (D.phase === 'lashon') {
       const k = 1 - S.dist, top = 146, w = ((A.H - 112 - top) / 1.6) * (0.45 + 0.55 * k), y = top + w * 0.9;   // (the door grows as you come near; its top stays under the hint bar, its foot above the places)
-      A.rr(A.W / 2 - w / 2, y - w * 0.9, w, w * 1.6, 6, 'rgba(60,40,20,.8)', '#E9C46A', 3);
+      if (OR) tongueDoor(A, A.W / 2, y - w * 0.9 + 12, w, w * 1.6 - 12, D.white, k); else {
+        A.rr(A.W / 2 - w / 2, y - w * 0.9, w, w * 1.6, 6, 'rgba(60,40,20,.8)', '#E9C46A', 3);
       const col = `rgb(${Math.round(170 + 85 * D.white)},${Math.round(20 + 235 * D.white)},${Math.round(30 + 225 * D.white)})`; A.seg({ x: A.W / 2, y: y - w * 0.9 }, { x: A.W / 2 + 2, y: y - w * 0.9 + 8 + 30 * k }, col, 2 + 6 * k);   // (the tongue, small far off)
+      }
       ['🔥', '🏛', '🚪'].forEach((ic, i) => { const x = A.W * 0.35 + i * A.W * 0.15; A.disc(x, A.H - 70, 30, 'rgba(40,30,20,.6)', D.spot === ['mizbe', 'ulam', 'shaar'][i] ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(ic, x, A.H - 70, { px: 26, stroke: false }); });
       return;
     }
     A.rr(0, 0, A.W, A.H, 0, 'rgba(8,10,24,.5)');
     if (!D.place) { A.text('🚶🔥', A.W * 0.35, A.H / 2, { px: 50, stroke: false }); A.text('👳🔥', A.W * 0.65, A.H / 2, { px: 50, stroke: false }); A.disc(A.W * 0.35, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); A.disc(A.W * 0.65, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); return; }
+    if (OR && TMUNA) {   // (the elders of the people and the torches walk him home through the lit street)
+      street(A, A.H * 0.56, D.walk * 700, 0.25 + 0.75 * D.walk); const go = A.has('walk') ? 'walk' : 'idle', y = A.H * 0.72, kg = D.place === 'kg', row = kg ? [['ole-regel-zaken', 0], ['naar-kehuna', 62], ['kohen-shura', -70], ['ole-regel', -140], ['ole-regel-kehe', 132], ['naar-zakan-kehuna', 200]] : [['naar-kehuna', 40], ['ole-regel', 110], ['ole-regel-zaken', -60], ['kohen-shura', -130], ['ole-regel-kehe', -200]];
+      row.forEach(([id, dx], i) => { const x = A.W / 2 + dx, me = id === 'naar-kehuna', q = me || i > 2, h = me ? 100 : 108, k = h / 108, yy = y + (i % 2 ? 12 : 0); if (q) { rod(A, { x: x + 19 * k, y: yy - 96 * k }, { x: x + 25 * k, y: yy - 146 * k }, 4, 6); flame(A, x + 26 * k, yy - 152 * k, 0.55, { ph: i }); } man(A, id, go, x, yy, h, { ph: i * 1.7, yaw: 1.2, reach: q ? -0.9 : undefined }); }); return;
+    }
     for (let i = 0; i < 14; i++) { const x = ((i * 90 - D.walk * 600) % (A.W + 90) + A.W + 90) % (A.W + 90) - 45; A.text('🏠', x, A.H * 0.4, { px: 30, stroke: false }); flame(A, x + 10, A.H * 0.4 - 20, 0.2 + 0.6 * D.walk, { ph: i }); }
     A.text(D.place === 'kg' ? '👳 🧒' : '🧒', A.W / 2, A.H * 0.6, { px: 46, stroke: false }); flame(A, A.W / 2 + 30, A.H * 0.6 - 30, 0.5);
   },

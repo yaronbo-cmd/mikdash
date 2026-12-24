@@ -26,7 +26,7 @@ export function machta10(A, o) {
   const fly = Array.from({ length: 16 }, (_, i) => { const c = coal(hot, 0, -99, 0, i); c.scale.setScalar(0.6); c.userData.t = -1; return c; }), down = [];
   const V = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new T.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
   // his own hands: on the handle's end and its middle
-  const grip = (k, p) => { k.userData.dmutAct = 'stand'; const R = new T.Vector3(), L = new T.Vector3(); k.userData.dmutReach = () => { R.copy(V(p.t, -p.L * 0.44, 0.02, 0)); L.copy(V(p.t, -p.L * 0.2, 0.02, 0)); return { R, L }; }; };
+  const grip = (k, p) => { k.userData.own7 = true; k.userData.dmutAct = 'idle'; const R = new T.Vector3(), L = new T.Vector3(); k.userData.dmutReach = () => { R.copy(V(p.t, -p.L * 0.44, 0.02, 0)); L.copy(V(p.t, -p.L * 0.2, 0.02, 0)); return { R, L }; }; };
   let at = 'top', push = 0, sc = -1, wait = 0, acc = 0, nf = 0;
   const S = { x: 0 };
   return {

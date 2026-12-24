@@ -20,6 +20,7 @@
  *   SH10 · mats10(X) · wedge(...) · slabMesh(...) · addLane(L) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
  *   floorAt(x, z) · onRamp(x, z, st) · own(k, on)
  */
+import { OR } from '../olam/tnu-or.js'; import { sirim } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { TZ5, over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -104,7 +105,7 @@ function sync(X, M) {
       for (const [dx, dz] of [[-hx, -hz], [hx, -hz], [-hx, hz], [hx, hz]]) box(X, Mt.y10woodD, x + dx - 0.12, y0, z + dz - 0.12, x + dx + 0.12, y0 + h, z + dz + 0.12, D);
       box(X, Mt.y10wood, x - hx, y0 + h - 0.2, z - hz, x + hx, y0 + h, z + hz, D).name = 'h133-scaff-' + k;
     }
-    S10.mat.forEach(([x, z], i) => { const m = [Mt.y10field, Mt.y10lime, Mt.y10pitch][i]; const c = new X.THREE.Mesh(new X.THREE.ConeGeometry(1.4, 1.2, 9), m); c.position.set(x, F + 0.6, z); c.castShadow = c.receiveShadow = true; c.name = 'h133-mat'; D.add(c); });
+    if (OR) sirim(X, D, S10.mat, F, Mt); else S10.mat.forEach(([x, z], i) => { const m = [Mt.y10field, Mt.y10lime, Mt.y10pitch][i]; const c = new X.THREE.Mesh(new X.THREE.ConeGeometry(1.4, 1.2, 9), m); c.position.set(x, F + 0.6, z); c.castShadow = c.receiveShadow = true; c.name = 'h133-mat'; D.add(c); });
   }
   // ── the upper block and its cracks on the sovev's step
   if (upper && !own.upper) { const b = box(X, Mt.y10white, U[0], Y0, U[1], U[2], Y1, U[3], D); b.name = 'h133-upper'; }

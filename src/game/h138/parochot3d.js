@@ -12,6 +12,8 @@
  * The world's own parochot (world.js; the sanctuary's) are hidden while the act runs and come back at its end.
  * The flat canvas over it keeps the hands' rings, the palm, the light seams and the words — parochot-view.js with opt.three. */
 import { BOOK } from '../world/grid.js';
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 105)
+import { hangingBox } from '../olam/tnu-teivah.js';
 import * as P from './parochot-model.js';
 import { SH15 } from './world.js';
 
@@ -73,7 +75,8 @@ export function parochot3D(X, lv) {
   const hook = { S: clasp(), N: clasp() };
   // ── the narrow box over the amah's north end (its phase)
   const TA = B.teivahAmah, boxG = new THREE.Group(); root.add(boxG); boxG.visible = false;
-  { const b = new THREE.Mesh(new THREE.BoxGeometry(TA.w, TA.h, TA.w), M.wood); b.position.y = TA.h / 2; boxG.add(b);
+  if (OR) hangingBox(THREE, boxG, TA.w, TA.h);
+  else { const b = new THREE.Mesh(new THREE.BoxGeometry(TA.w, TA.h, TA.w), M.wood); b.position.y = TA.h / 2; boxG.add(b);
     const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 40, 5), M.rope); rope.position.y = TA.h + 20; boxG.add(rope); }
   // ── the camera: fixed for the whole act
   const cam = X.camera, fov0 = cam.fov, T0 = C3.TILT * Math.PI / 180, A = C3.AIM;

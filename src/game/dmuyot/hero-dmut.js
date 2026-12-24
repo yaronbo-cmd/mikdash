@@ -201,6 +201,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     for (const F of st.fingers) F.b.quaternion.copy(F.q0).multiply(_q.setFromAxisAngle(F.ax, st.curl * F.k * st.curlSign));
     if (st.life) { const now = performance.now(), dt = st.lastT ? Math.min(0.1, (now - st.lastT) / 1000) : 0.016; st.lastT = now; st.life.post(dt, 'idle'); }
   }
+  try { globalThis.__GIBOR = { get id() { return st.id; }, get loaded() { return st.loaded; }, get model() { return st.model; } }; } catch (e) { /* */ }   // ── tzevet-10 ── (what he bought is put on this very hero)
   return {
     ready, update, setOn, get on() { return st.on && st.loaded; }, holder,
     stripMore(list) { for (const b of list) st.more.add(b); full.drawn = null; stripBody(st.on && st.loaded); },   // ── m168j ──

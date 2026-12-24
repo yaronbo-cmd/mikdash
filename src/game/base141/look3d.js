@@ -179,6 +179,13 @@ export function createStage(canvas, o = {}) {
   };
 }
 
+/** ── tzevet-10 ── the hero who walks the world (stages.js, hero-dmut.js): dressed once a model, again whenever the look changes */
+let gUndress = null, gModel = null, gKey = '';
+export function dressWorld(look) {
+  const F = globalThis.__GIBOR; if (!F || !F.loaded || !F.model || !look) return false;
+  const key = F.id + JSON.stringify([look.outfit, look.tool, look.fin, look.vars]); if (gModel === F.model && gKey === key) return true;
+  if (gUndress) gUndress(); gModel = F.model; gKey = key; gUndress = /^(yeled|yalda)/.test(F.id) ? dressDmut(F, look, lvOpts(look, 'belt')) : null; return true;
+}
 /** the world's kohen (hero35) in the chosen look: his face and hair, the work outfit; the priestly cap and sash off while building (§7) */
 let heroUndress = null;
 export function applyToHero(api, look) {

@@ -10,6 +10,7 @@
  *  · where am I: the act opens from high over the Mount and comes down to the station by itself.
  *  · the victory: the child's own figure kneels, drives the last stake with the hammer, gets up and cheers; the diggers dig.
  * The place: BOOK.s00.points[region] (p1 the reference, p2 … p4 the stations). ── /s0v2 ── */
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (water, not a lamp)
 import { MNOF } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { act3d, DP } from '../h139/act3d.js';
@@ -51,7 +52,7 @@ export const MEDIDA_ACT = {
         for (const x of [-3.2, 3.2]) A.box(0.12, 1.6, 0.6, dark, x, H0 - 1, 0.42, S.cho);
         S.plumbs = [-3.2, 3.2].map((x) => { const g = new T.Group(); g.position.set(x, H0 - 0.25, 0.6); A.box(0.03, 1.2, 0.03, A.mat('#E8DCC0'), 0, -0.6, 0, g); const b = A.cyl(0.1, 0.24, A.mat('#5A5A5A'), g, 8); b.position.y = -1.25; S.cho.add(g); return g; });
         A.box(6.8, 0.08, 0.3, A.mat('#3A2A1A'), 0, H0 + 0.2, 0, S.cho);
-        S.water = A.box(6.4, 0.1, 0.24, A.mat('#5EA0E0', { emissive: '#1A4A8A', emissiveIntensity: 0.6, transparent: true, opacity: 0.9 }), 0, H0 + 0.27, 0, S.cho);
+        S.water = A.box(6.4, 0.1, 0.24, OR ? A.mat('#8FBCC6', { roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.82 }) : A.mat('#5EA0E0', { emissive: '#1A4A8A', emissiveIntensity: 0.6, transparent: true, opacity: 0.9 }), 0, H0 + 0.27, 0, S.cho);
         // the reference stake (white, a gold cap) and the rod at the station (marks every amah, numbers drawn on the canvas)
         const r = ref(); S.refStake = A.box(0.35, 4.2, 0.35, A.mat('#F2EAD6'), r.x, gy(r.x, r.z) + 2.1, r.z); A.box(0.6, 0.3, 0.6, A.mat('#FFD24A', { emissive: '#7A5200', emissiveIntensity: 0.5 }), 0, 2.2, 0, S.refStake);
         S.rod = new T.Group(); A.G.add(S.rod); A.box(0.22, ROD, 0.22, A.mat('#E8D6A8'), 0, ROD / 2, 0, S.rod);

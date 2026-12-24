@@ -113,6 +113,7 @@ export function createBase141(o = {}) {
   return {
     model: B, ui: U, tick, progress,
     summary: (info) => U.summary(info),
+    redress: () => { const h = o.hero ? o.hero() : globalThis.__HERO35; return h ? applyToHero(h, B.lookNow()) : false; },   // ── tzevet-10 ──
     openHome: () => U.openHome(),
   };
 }

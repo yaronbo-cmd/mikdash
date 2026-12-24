@@ -13,6 +13,9 @@
  * Test mode (window.__U148_TEST = { songClock:'frames' }): the song time moves 1/60 s a frame; window.__U148_SHIR = { play(), tap(lane,
  * t), up(lane, t), pause(), resume(), state(), layout() } (robots inject taps in song time). */
 import { makeJudge, buildChart, buildEndless, extendEndless, lanesFor, laneAt, calibrate, delayOf, Q_HE, CAL_BEATS, CAL_BPM, hand } from './model.js';
+import { instrument } from '../../olam/tnu-neginah.js';   // ── tzevet-10 ──
+import { OR } from '../../olam/tnu-or.js';
+import { man } from '../../dmuyot/tmuna.js';
 import { makeAudio, accompEvents, LOOK } from './audio.js';
 import { GOAL_LINE, SOURCES, TORCHES_SRC, endlessBars, endlessGrade } from './levels.js';
 
@@ -696,6 +699,7 @@ function shade(hex) { const n = parseInt(hex.slice(1), 16), f = (v) => Math.roun
 function star(g, x, y, s, col) { g.save(); g.translate(x, y); g.fillStyle = col; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * 0.45 : s, a = -Math.PI / 2 + (i * Math.PI) / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(90,50,4,0.7)'; g.lineWidth = 1; g.stroke(); g.restore(); }
 /** the instruments as line icons (Arakhin 2:3–6): the kinnor an ancient lyre (not a violin), the nevel a harp, the chalil a pipe, the tziltzal a cymbal */
 export function drawInstrument(g, id, s) {
+  if (OR && instrument(g, id, s)) return;   // ── tzevet-10 ── (the instruments as they were)
   g.lineCap = 'round'; g.lineJoin = 'round';
   if (id === 'kinor') { g.beginPath(); g.moveTo(-s * 0.45, s * 0.5); g.quadraticCurveTo(-s * 0.7, -s * 0.1, -s * 0.35, -s * 0.55); g.moveTo(s * 0.45, s * 0.5); g.quadraticCurveTo(s * 0.7, -s * 0.1, s * 0.35, -s * 0.55); g.moveTo(-s * 0.45, -s * 0.38); g.lineTo(s * 0.45, -s * 0.38); g.moveTo(-s * 0.45, s * 0.5); g.lineTo(s * 0.45, s * 0.5); g.stroke(); g.lineWidth = 1.2; g.beginPath(); for (const k of [-0.2, 0, 0.2]) { g.moveTo(s * k, -s * 0.38); g.lineTo(s * k, s * 0.5); } g.stroke(); }
   if (id === 'nevel') { g.beginPath(); g.moveTo(-s * 0.4, s * 0.55); g.lineTo(-s * 0.4, -s * 0.55); g.lineTo(s * 0.5, s * 0.45); g.closePath(); g.stroke(); g.lineWidth = 1.2; g.beginPath(); for (const k of [-0.2, 0, 0.2]) { g.moveTo(s * k, -s * 0.55 + (k + 0.4) * s * 1.1); g.lineTo(s * k, s * 0.5); } g.stroke(); }
@@ -732,12 +736,14 @@ function drawFlames(g, W, H, Lo, T, torches, glow) {
   if (torches) for (let i = 0; i < 8; i++) fl(l + cw * (0.2 + (i * 0.6) / 7), H * 0.32 - 4, 3, i + 9);
   g.restore();
 }
+const LEVI = (g, T, i, x, y, s) => { try { return man({ g, t: T / 1000 }, i % 2 ? 'levi-shoer' : 'levi-meshorer', 'idle', x, y + s * 0.4, s * 4.6, { ph: i * 1.7, reach: 0.9 }); } catch (e) { return false; } };
 /** the Levites on the steps, with their instruments; they lift them on a long streak */
 function drawLevites(g, W, H, Lo, T, combo) {
   const l = Lo.x[1] + Lo.w + 10, r = Lo.x[2] - 10, cw = r - l, base = Lo.yHit + 6, lift = combo >= 25 ? 4 + 2 * Math.sin(T / 120) : 0;
   const ids = ['kinor', 'nevel', 'chalil', 'kinor', 'tziltzal'];
   for (let i = 0; i < 5; i++) {
     const x = l + cw * (0.18 + i * 0.16), y = base - (i % 2) * 10 - 20, s = Math.min(14, cw * 0.05);
+    if (OR && LEVI(g, T, i, x, y, s)) { g.save(); g.translate(x + s * 0.35, y - s * 2.3 - lift); if (ids[i] === 'chalil') g.rotate(1.4); drawInstrument(g, ids[i], s * 0.95); g.restore(); continue; }   // ── tzevet-10 ── (Levites of flesh and blood)
     g.fillStyle = '#F4EEDC'; g.beginPath(); g.moveTo(x - s * 0.9, y); g.lineTo(x + s * 0.9, y); g.lineTo(x + s * 0.5, y - s * 2.6); g.lineTo(x - s * 0.5, y - s * 2.6); g.closePath(); g.fill();
     g.fillStyle = '#E2B48A'; g.beginPath(); g.arc(x, y - s * 3.1, s * 0.55, 0, TAU); g.fill();
     g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(x, y - s * 3.35, s * 0.5, Math.PI, 0); g.fill();

@@ -12,6 +12,8 @@
  *    line (the entrance pair), reads, and goes back. Five seconds.
  *  · THE NIGHT (§3.4) at a finished tablet: the rain spreads a dry stain into a longer streak — the rubbing stone, three rubs (a fix, 20);
  *    nothing to fix → "יבש" (40). */
+import { paintBowl, seaSponge, rubStone, reedBrush } from '../olam/tnu-melacha.js';   // ── tzevet-10 ──
+import { OR } from '../olam/tnu-or.js';
 import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
 import { makeWord, along, BRUSH } from './m-ot.js';
@@ -401,18 +403,24 @@ export const OT_ACT = {
         if (S.rowShine && S.t - S.rowShine < 1.2) A.text('✦ חצי הדרך ✦', A.W / 2, 118, { px: 18 });
         // the shelf: the bowl, the sponge, the rubbing stone
         const TL = toolsAt(); A.rr(10, A.H - 100, 280, 92, 16, 'rgba(60,44,26,.55)');
+        if (OR) { paintBowl(A.g, TL.bowl.x, TL.bowl.y, TL.bowl.r); seaSponge(A.g, TL.sponge.x, TL.sponge.y, TL.sponge.r, S.brush.tool === 'sponge'); rubStone(A.g, TL.stone.x, TL.stone.y, 56, S.brush.tool === 'stone'); }   // ── tzevet-10 ──
+        else {
         A.disc(TL.bowl.x, TL.bowl.y, TL.bowl.r, '#6B4A2E', '#2A1A0E', 3); A.disc(TL.bowl.x, TL.bowl.y - 4, TL.bowl.r - 9, '#B5121A');
         A.disc(TL.sponge.x, TL.sponge.y, TL.sponge.r, S.brush.tool === 'sponge' ? '#F3E29A' : '#D9C67A', '#5A4A1A', S.brush.tool === 'sponge' ? 5 : 2);
         A.rr(TL.stone.x - 26, TL.stone.y - 18, 52, 36, 8, S.brush.tool === 'stone' ? '#E8E2D4' : '#BDB6A6', '#4A443A', S.brush.tool === 'stone' ? 5 : 2);
+        }
         // the brush at its place; its tip pales with three drops left; a waiting drop swells during the fill
         const b = S.brush; let bx = b.x, by = b.y;
         if (S.bowlAnim > 0) { const k = Math.sin((1 - S.bowlAnim / 0.5) * Math.PI); bx += (TL.bowl.x - bx) * k; by += (TL.bowl.y - by) * k; }
         if (b.tool === 'brush') {
+          if (OR) reedBrush(A.g, bx, by, b.n > 3 ? 1 : b.n > 0 ? 0.2 : 0); else {
           A.seg({ x: bx + 6, y: by - 70 }, { x: bx, y: by - 14 }, '#7A5230', 7); A.seg({ x: bx, y: by - 16 }, { x: bx, y: by - 2 }, '#3A2A1A', 9);
           const red = b.n > 3 ? '#C0161C' : b.n > 0 ? '#D9888A' : '#CFC4B0'; A.disc(bx, by, 6 + Math.min(4, b.n / 3), red, '#4A1010', 1.5);
+          }
           if (S.queued > 0 || (S.stream.on && S.stream.t > 0.3)) A.disc(bx, by + 8, 3 + Math.min(3, S.queued + 1), '#D0181E');
           if (S.kohen > 0) { const k = Math.sin(Math.min(1, S.kohen / 0.9) * Math.PI); A.disc(bx + 34, by - 18 + (1 - k) * 30, 16, '#6B4A2E', '#2A1A0E', 2); A.seg({ x: bx + 50, y: by - 10 + (1 - k) * 30 }, { x: bx + 86, y: by + 40 }, '#F4F1E8', 10); }
-        } else if (b.tool === 'sponge') A.disc(bx, by, 16, '#F3E29A', '#5A4A1A', 2);
+        } else if (OR && b.tool === 'sponge') seaSponge(A.g, bx, by, 18, false); else if (OR) rubStone(A.g, bx, by, 38, false);
+        else if (b.tool === 'sponge') A.disc(bx, by, 16, '#F3E29A', '#5A4A1A', 2);
         else A.rr(bx - 16, by - 11, 32, 22, 6, '#E8E2D4', '#4A443A', 2);
         if (S.stream.on) A.text('זרם · נגיעה סוגרת', A.W - 110, A.H - 40, { px: 14 });
       },

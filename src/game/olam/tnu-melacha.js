@@ -167,3 +167,30 @@ export function limeKiln(T, g) {
     puffs.forEach((p, i) => { const k = (t * 0.055 + i / 16) % 1, w = 2 + k * 8; p.position.set(k * k * 9 + Math.sin(i * 2.4 + t * 0.4) * k * 1.4, 6.4 + k * 26, Math.cos(i * 1.7) * k * 1.6); p.scale.set(w, w, 1); p.material.opacity = 0.85 * Math.min(1, k * 9) * (1 - k); p.material.rotation = i + t * 0.05; });
   };
 }
+
+/* ───────── the scarlet line's tools, drawn on the act's shelf (object 44: circles and strips) ───────── */
+/** a turned wooden bowl of red (r = its half width) */
+export function paintBowl(g, x, y, r) {
+  g.save(); g.translate(x, y); g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(0, r * 0.8, r * 0.75, r * 0.2, 0, 0, TAU); g.fill();
+  const q = g.createLinearGradient(-r, 0, r, 0); q.addColorStop(0, '#4E2E16'); q.addColorStop(0.35, '#A56E3C'); q.addColorStop(1, '#4A2A12'); g.fillStyle = q; g.beginPath(); g.moveTo(-r, -r * 0.2); g.bezierCurveTo(-r * 0.95, r * 0.55, -r * 0.5, r * 0.8, 0, r * 0.8); g.bezierCurveTo(r * 0.5, r * 0.8, r * 0.95, r * 0.55, r, -r * 0.2); g.closePath(); g.fill();
+  g.fillStyle = '#7C4E28'; g.beginPath(); g.ellipse(0, -r * 0.2, r, r * 0.36, 0, 0, TAU); g.fill(); g.fillStyle = '#A80F18'; g.beginPath(); g.ellipse(0, -r * 0.15, r * 0.84, r * 0.26, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,190,170,.55)'; g.beginPath(); g.ellipse(-r * 0.3, -r * 0.2, r * 0.26, r * 0.05, -0.1, 0, TAU); g.fill(); g.restore();
+}
+/** a sea sponge */
+export function seaSponge(g, x, y, r, on) {
+  g.save(); g.translate(x, y); g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(0, r * 0.75, r * 0.9, r * 0.2, 0, 0, TAU); g.fill();
+  g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, k = r * (0.92 + 0.09 * Math.sin(a * 5 + 1) + 0.05 * Math.sin(a * 11)); g.lineTo(Math.cos(a) * k, Math.sin(a) * k * 0.78); } g.closePath();
+  const q = g.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r * 1.1); q.addColorStop(0, '#FBE9A6'); q.addColorStop(1, '#BF9A48'); g.fillStyle = q; g.fill(); if (on) { g.lineWidth = 3; g.strokeStyle = '#FFF3C0'; g.stroke(); }
+  g.fillStyle = 'rgba(110,76,24,.6)'; for (let i = 0; i < 22; i++) { const a = i * 2.4, k = r * 0.8 * Math.sqrt((i + 0.5) / 22); g.beginPath(); g.ellipse(Math.cos(a) * k, Math.sin(a) * k * 0.76, r * (0.04 + (i % 3) * 0.025), r * (0.035 + (i % 3) * 0.02), a, 0, TAU); g.fill(); } g.restore();
+}
+/** the rubbing stone: a palm-sized piece of sandstone, its lower face worn flat */
+export function rubStone(g, x, y, w, on) {
+  g.save(); g.translate(x, y); const h = w * 0.62; g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(0, h * 0.52, w * 0.5, h * 0.14, 0, 0, TAU); g.fill();
+  const P = [[-0.5, 0.34], [-0.52, -0.05], [-0.34, -0.38], [0.02, -0.5], [0.36, -0.36], [0.52, 0], [0.48, 0.36], [0.1, 0.46], [-0.28, 0.46]]; g.beginPath(); P.forEach(([a, b]) => g.lineTo(a * w, b * h)); g.closePath(); const q = g.createLinearGradient(0, -h * 0.5, 0, h * 0.5); q.addColorStop(0, '#EDE2CB'); q.addColorStop(0.55, '#C6B495'); q.addColorStop(1, '#8E7C60'); g.fillStyle = q; g.lineJoin = 'round'; g.fill(); g.lineWidth = on ? 3 : 1.2; g.strokeStyle = on ? '#FFF3C0' : '#6B5B42'; g.stroke();
+  g.fillStyle = 'rgba(100,80,50,.4)'; for (let i = 0; i < 16; i++) g.fillRect((Math.sin(i * 5.1) * 0.4) * w, (Math.cos(i * 3.7) * 0.3) * h, 1.6, 1.6); g.restore();
+}
+/** a reed brush standing on its tip at x, y: a cane, a thread binding, hair that holds red (k 0…1) */
+export function reedBrush(g, x, y, k) {
+  g.save(); g.translate(x, y); g.rotate(0.09); const q = g.createLinearGradient(-5, 0, 5, 0); q.addColorStop(0, '#8E6A34'); q.addColorStop(0.4, '#E8CC8A'); q.addColorStop(1, '#7E5A28'); g.fillStyle = q; g.fillRect(-4, -96, 8, 78); g.fillStyle = '#7A5626'; for (const j of [-72, -46]) g.fillRect(-4.6, j, 9.2, 2.4);
+  g.fillStyle = '#8E3F2E'; g.fillRect(-5.2, -26, 10.4, 9); g.strokeStyle = '#5A2016'; g.lineWidth = 0.8; for (const j of [-24, -21.5, -19]) { g.beginPath(); g.moveTo(-5.2, j); g.lineTo(5.2, j); g.stroke(); }
+  const h = g.createLinearGradient(0, -18, 0, 4); h.addColorStop(0, '#4A3420'); h.addColorStop(0.4, k > 0 ? '#8E1A18' : '#8A7050'); h.addColorStop(1, k > 0.25 ? '#D0181E' : k > 0 ? '#D9888A' : '#CFC4B0'); g.fillStyle = h; g.beginPath(); g.moveTo(-5, -18); g.bezierCurveTo(-9, -8, -4, 0, 0, 5); g.bezierCurveTo(4, 0, 9, -8, 5, -18); g.closePath(); g.fill(); g.restore();
+}

@@ -504,6 +504,10 @@ export function archetypes() {
   // far: a plain block with a parapet · an L-house round a court
   A.far = new Acc(true).k(1); A.far.plain = 1; A.far.block(-9.6, 9.6, -9.6, 9.6, G, 0).hole('z', 9.6, 1, -1.2, 1.2, -10, -6.6);
   A.farL = new Acc(true).k(1).block(-9.6, 9.6, -9.6, 0, G, 0).block(-9.6, 0, 0, 9.6, G, -3.5).k(0.8, 0.78, 0.74).box(0, 9.6, G, -10.5, 0, 9.6);
+  if (OR10) {   // ── tzevet-10 ── (a man on the roads outside sees them near: bare boxes; small dark windows on every side, two triangles each)
+    for (const [w, a, b] of [[9.6, -6.6, 4.4], [-9.6, -4.8, 5.6]]) for (const u of [a, b]) { A.far.hole('z', w, Math.sign(w), u, u + 1.2, -4.2, -2.5); A.far.hole('x', w, Math.sign(w), u + 0.7, u + 1.9, -4.4, -2.7); }
+    A.farL.plain = 1; for (const u of [-6.4, 3.6]) { A.farL.hole('z', -9.6, -1, u, u + 1.2, -4, -2.3); } A.farL.hole('z', 0, 1, 2.6, 4.6, -10, -6.4).hole('z', 0, 1, 6.4, 7.6, -4, -2.4).hole('x', 9.6, 1, -5.6, -4.4, -4, -2.4).hole('x', -9.6, -1, -5, -3.8, -4.2, -2.6).hole('x', 0, 1, 3.4, 4.6, -7.4, -5.8);
+  }
   // pergola with a vine (on roofs and in courts) · an awning of cloth over a door
   A.pergola = new Acc(true).k(0.42, 0.33, 0.24).box(-2.8, -2.4, 0, 3.4, 1.8, 2.2).box(2.4, 2.8, 0, 3.4, 1.8, 2.2).box(-3, 3, 3.4, 3.7, 1.8, 2.2)
     .k(0.36, 0.52, 0.24).box(-3.3, 3.2, 3.7, 4.3, -2.6, 2.5).k(0.3, 0.46, 0.2).box(-2.4, 1.2, 4.3, 4.8, -1.6, 1.4);

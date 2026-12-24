@@ -99,7 +99,7 @@ vec2 luH(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2
     vec3 tU = an.x == mx ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0), tV = an.y == mx ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
     vec2 q = vec2(dot(vLuW, tU), dot(vLuW, tV)) / ${P.toFixed(2)}, c = floor(q), f = q - c, wd = fwidth(q) * ${P.toFixed(2)};
     float nrK = 1.0 - smoothstep(0.12, 0.6, max(wd.x, wd.y));
-    vec2 e = (0.5 - abs(f - 0.5)) * ${P.toFixed(2)}, bv = (1.0 - smoothstep(0.0, 0.26, e)) * sign(f - 0.5) * 0.34 * nrK, j = (luH(c + floor(dot(vLuW, abs(cross(tU, tV))) / 6.0 + 0.37) * 17.0) - 0.5) * 0.05;
+    vec2 e = (0.5 - abs(f - 0.5)) * ${P.toFixed(2)}, bv = (1.0 - smoothstep(0.0, 0.26, e)) * sign(f - 0.5) * 0.2 * nrK, j = (luH(c + floor(dot(vLuW, abs(cross(tU, tV))) / 6.0 + 0.37) * 17.0) - 0.5) * 0.035;
     wn = normalize(wn + tU * (j.x + bv.x) + tV * (j.y + bv.y));
     normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
     diffuseColor.rgb *= 1.0 - 0.45 * nrK * (1.0 - smoothstep(0.02, 0.07, min(e.x, e.y)));

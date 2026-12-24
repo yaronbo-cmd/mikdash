@@ -120,7 +120,7 @@ function make(m, X) {
   // ── bamai-2 ── (the plane ran along the board by itself, two coloured balls for hands: he stands behind the board, his face to us, his two
   // hands on its horns, and walks along with it)
   if (GOVA1 && X.hands) {
-    const zS = BZ - BW / 2 - 0.62, feet = { x: 0, z: zS, yaw: 0 }, q = { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 0, y: 1, z: 0 }, feet }; capA.visible = capB.visible = false;
+    const zS = BZ - BW / 2 - 0.26, feet = { x: 0, z: zS, yaw: 0 }, q = { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 0, y: 1, z: 0 }, feet }; capA.visible = capB.visible = false;
     try { X.kohen(true); X.stages.hero.place({ x: BX, z: zS, face: [BX, BZ] }); } catch (e) { /* */ }
     X.hands(() => { plane.updateWorldMatrix(true, false); plane.localToWorld(q.R.set(-PL / 2 + 0.11, 0.4, 0)); plane.localToWorld(q.L.set(PL / 2 - 0.11, 0.4, 0)); feet.x = plane.position.x; return q; });
   } else try { X.kohen(false); } catch (e) { /* (the board and the plane only: the hands are the player's) */ }

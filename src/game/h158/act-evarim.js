@@ -18,6 +18,8 @@ import { TITLES } from './plan158.js';
 
 const E = S2.evarim;
 const yAt = (z) => FL + (TOP - FL) * (E.zFoot - z) / (E.zFoot - E.zTop);
+/** a place marked by light, no edges (bamai-2) */
+let GL9 = null; const glow9 = (T) => { if (GL9) return GL9; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), q = g.createRadialGradient(32, 32, 2, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.45, 'rgba(255,255,255,.55)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return (GL9 = new T.CanvasTexture(c)); };
 const zOfU = (u) => E.zTop + (E.zFoot - E.zTop) * (0.5 + 0.5 * u);   // (u 0 = the kevesh's middle, 1 = its foot)
 export const EVARIM_ACT = {
   icon: '🦴', title: TITLES.evarim,
@@ -36,7 +38,7 @@ export const EVARIM_ACT = {
         kohen = kohenMesh(A); kohen.position.set(E.x0 + 4, FL, E.zFoot + 6);
         part = TNUOT ? share((D.li | 0) % 5) : wrapMesh(A, 1.0, 0.5, 0.8); kohen.add(part); part.position.set(0, TNUOT ? 1.95 : 1.7, 0.6);
         if (TNUOT) { const R = new A.T.Vector3(), L = new A.T.Vector3(); kohen.userData.dmutReach = () => { if (!part.visible || part.parent !== kohen) return null; kohen.localToWorld(R.set(-0.42, 1.55, 0.6)); kohen.localToWorld(L.set(0.42, 1.55, 0.6)); return { R, L }; }; kohen.userData.own7 = true; }   // ── tzevet-7 ── (both arms under the limb)
-        for (const z of E.stones) { const s = A.box(1.6, 0.1, 1.2, GOVA1 ? new A.T.MeshBasicMaterial({ color: '#FFE2A0', transparent: true, opacity: 0.26, depthWrite: false }) : A.mat('#E9C46A', { emissive: '#C08A1A', emissiveIntensity: 0.4 }), E.x0 + 4, yAt(Math.min(E.zFoot, z)) + 0.05, Math.min(E.zFoot, z)); if (GOVA1) { s.scale.y *= 0.2; s.position.y -= 0.03; } s.rotation.x = Math.atan2(TOP - FL, E.zFoot - E.zTop) * (z < E.zFoot ? 1 : 0); }
+        for (const z of E.stones) { const s = A.box(1.6, 0.1, 1.2, GOVA1 ? new A.T.MeshBasicMaterial({ color: '#FFE2A0', transparent: true, opacity: 0.26, depthWrite: false }) : A.mat('#E9C46A', { emissive: '#C08A1A', emissiveIntensity: 0.4 }), E.x0 + 4, yAt(Math.min(E.zFoot, z)) + 0.05, Math.min(E.zFoot, z)); if (GOVA1) { s.geometry = new A.T.CircleGeometry(0.5, 28).rotateX(-Math.PI / 2); s.scale.set(2.6, 1, 2.6); s.material.map = glow9(A.T); s.material.opacity = 0.55; } s.rotation.x = Math.atan2(TOP - FL, E.zFoot - E.zTop) * (z < E.zFoot ? 1 : 0); }
         if (lv === 1) { const z = zOfU(PLACES[D.loadK()]); A.box(1.4, 0.08, 1.4, A.mat('#BFB6A4', { emissive: '#FFFFFF', emissiveIntensity: 0.2 }), E.west, yAt(z) + 0.05, z); }
         if (lv === 3) { for (let i = 0; i < 8; i++) { const z = E.zTop + 4 + i * 3.6; const b = A.box(10, 0.05, 3.2, A.mat('#5A6470', { transparent: true, opacity: 0.55 }), (E.x0 + E.x1) / 2, yAt(z) + 0.06, z); keveshSalt.push(b); } for (let i = 0; i < 30; i++) { const d = A.box(0.03, 0.8, 0.03, A.mat('#9FB0C8', { transparent: true, opacity: 0.5 }), E.x0 + ((i * 7) % 16), FL + 10, E.zTop + ((i * 13) % 32)); rain.push(d); } }
         A.stand = { x: E.start.x, z: E.start.z };

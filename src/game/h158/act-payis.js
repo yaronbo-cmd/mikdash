@@ -6,6 +6,7 @@
  *  · A TAP ON A KOHEN = the prediction (no count before it). Then the count runs by itself, fast clicks, and stops on the true one:
  *    he steps forward and his gold sign lights (מחתה / סכין / מגרפה). Two lots (B, C): he steps OUT and the circle closes — seen —
  *    before the second prediction. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { gluyRosh } from '../olam/tnu-levush.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { makePayis } from './m-payis.js';
@@ -29,6 +30,8 @@ export const PAYIS_ACT = {
       build(A) {
         A.model = D;
         memune = kohenMesh(A, { robe: '#E9E2CF' }); memune.position.set(P.x, FL, P.z);
+        // ── bamai-2 ── (every man puts his hand forward with his fingers, Yoma 2:1; the memune turns to the one he counts and points at him)
+        if (GOVA1) { const H = { R: new A.T.Vector3(), L: null }, u = memune.userData; u.own7 = true; u.dmutAct = 'idle'; u.dmutReach = () => { const k = count ? men[count.i] : null; if (!k) return null; const d = Math.hypot(k.position.x - P.x, k.position.z - P.z) || 1; H.R.set(P.x + (k.position.x - P.x) / d * 1.25, FL + 2.75, P.z + (k.position.z - P.z) / d * 1.25); return H; }; }
         layout(A);
         A.stand = { x: P.x, z: P.z };
         quiet(true, { x0: -100, x1: -62, z0: 58, z1: 82 }); unroof = gazitOpen();
@@ -50,6 +53,7 @@ export const PAYIS_ACT = {
         if (!f.slid) { const i = manAt(A, f.x, f.y); if (i >= 0) { const r = D.predict(i); A.snd(r === 'right' ? 'chime' : 'ui'); count = { t: 0, k: 0, i: D.start, left: D.Know() - D.skips * D.lap(), stop: D.target(), sum: D.skips * D.lap() }; } }
       },
       frame(dt, A) {
+        if (GOVA1 && memune) { const k = count ? men[count.i] : slide != null && men.length ? men[(D.start + Math.max(0, slide - 1)) % men.length] : men[D.start]; if (k) { let e = Math.atan2(k.position.x - P.x, k.position.z - P.z) - memune.rotation.y; e = Math.atan2(Math.sin(e), Math.cos(e)); memune.rotation.y += e * Math.min(1, dt * 7); } }
         // the count runs by itself: fast clicks, slowing near the end (Wheel of Fortune)
         if (count) {
           count.t += dt; const N = D.ring.length, last = D.lot >= 1, gap = count.left > 12 ? 0.06 : count.left > 4 ? 0.14 : last ? 0.46 : 0.28;   // (rule 67 round 1, Gemini: the second lot slower at its end, a heartbeat on each of the last fingers)
@@ -85,7 +89,7 @@ export const PAYIS_ACT = {
         let run = D.skips * D.lap();
         for (let j = 0; j < N; j++) {
           const i = (D.start + j) % N, man = men[i]; if (!man) continue;
-          const q = A.scr(man.position.x, FL + 3.6, man.position.z), counted = !count && j < live;
+          const h9 = GOVA1 ? 1.2 / Math.max(1, Math.hypot(P.x - man.position.x, P.z - man.position.z)) : 0, q = A.scr(man.position.x + (P.x - man.position.x) * h9, FL + (GOVA1 ? 2.85 : 3.6), man.position.z + (P.z - man.position.z) * h9), counted = !count && j < live;
           if (counted) run += D.ring[i].f;
           A.text('☝'.repeat(D.ring[i].f), q.x, q.y, { px: 18, stroke: true, c: counted || lit === i ? '#FFD24A' : '#FFFFFF' });
           if (counted) { const s = A.scr(man.position.x, FL + 0.1, man.position.z); A.text(String(run), s.x, s.y + 16, { px: 13, c: '#FFE9A0' }); }
@@ -104,7 +108,8 @@ export const PAYIS_ACT = {
       for (const k of men) { try { k.parent && k.parent.remove(k); } catch (e) { /* */ } }
       men = []; outMan = null;
       const N = D.ring.length;
-      for (let i = 0; i < N; i++) { const p = posOf(i, N), k = kohenMesh(A, i === D.start ? { id: 'kohen-tzair-bahir' } : {}); k.position.set(p.x, FL, p.z); k.rotation.y = Math.atan2(P.x - p.x, P.z - p.z); k.scale.setScalar(TNUOT ? 1 : 0.85); men.push(k); if (i === D.start) { const F = k.userData.dmutF; if (F) F.ready.then(() => gluyRosh(F)).catch(() => {});   // ── tzevet-10 ── (his turban is really off)
+      for (let i = 0; i < N; i++) { const p = posOf(i, N), k = kohenMesh(A, i === D.start ? { id: 'kohen-tzair-bahir' } : {}); k.position.set(p.x, FL, p.z); k.rotation.y = Math.atan2(P.x - p.x, P.z - p.z); k.scale.setScalar(TNUOT ? 1 : 0.85); men.push(k);
+        if (GOVA1) { const R = new A.T.Vector3(), q = { R, L: null }; k.userData.own7 = true; k.userData.dmutAct = 'idle'; k.userData.dmutReach = () => { if (k === outMan && stepOut <= 0) return null; const d = Math.hypot(P.x - k.position.x, P.z - k.position.z) || 1, ux = (P.x - k.position.x) / d, uz = (P.z - k.position.z) / d; R.set(k.position.x + ux * 1.2 - uz * 0.3, FL + 2.45 + 0.04 * Math.sin(A.t * 1.3 + i * 1.7), k.position.z + uz * 1.2 + ux * 0.3); return q; }; } if (i === D.start) { const F = k.userData.dmutF; if (F) F.ready.then(() => gluyRosh(F)).catch(() => {});   // ── tzevet-10 ── (his turban is really off)
         const tur = k.children[3]; if (tur) tur.visible = false; } }
       slide = null; lit = -1;
     }

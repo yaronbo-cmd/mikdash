@@ -10,7 +10,7 @@
  *  · LEVEL C, the upper storey's floor over שער הניצוץ: three beams, six boards (the height, then the push, then the pegs' sweep), the
  *    walk (LEFT leads the kohen; a board that jumps = its peg; boards that sink together = the beam under them), RIGHT taps the place;
  *    then the guard goes up. */
-import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
+import { GOVA1, HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
 import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { makeKanaf, KN } from './m-kanaf.js';
@@ -48,8 +48,19 @@ export const KANAF_ACT = {
       return S(A, onLeaf(A.T, Q.leaves[M.leaf], 4.4, 0.5, Q.leaves[M.leaf].k * 0.9));
     }
     const battenPts = (A, i) => { const L = Q.leaves[i]; return PEG_U.map((u) => S(A, onLeaf(A.T, L, u, BAT_Y[1], L.k * 0.5))); };
+    // ── bamai-2 ── (a board eleven amot tall slid to its place alone: he stands at its free edge, both palms on it, and walks in after it; at the
+    // batten and the trial he stands by the foot lever, his hands on its end)
+    const man9 = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, feet: { x: 0, z: 0, yaw: 0 } };
+    function hands9(A) {
+      if (!M || M.done || !Q) return null; const L = Q.leaves[M.leaf], q = man9, F9 = q.feet, on = (x, y, z) => onLeaf(A.T, L, x, y, z * L.k); let a, b, c;
+      if (M.part === 'join' || M.part === 'sweep') { const set = halfOf(m.lv, M.j), p = L.planks[set[set.length - 1]], e = p.position.x * L.dir + PW / 2; a = on(e + 0.02, 2.75, 0.3); b = on(e + 0.02, 2.2, 0.16); c = on(e + 0.75, 0, 1.0); }
+      else if (M.part === 'test' || M.part === 'fix') { a = on(5.3, 0.95, 0.75); b = on(5.3, 0.95, 1.1); c = on(6.3, 0, 1.2); q.axis.y = 0; q.axis.z = 1; } else { a = on(3.4, 2.7, 0.4); b = on(2.6, 2.7, 0.4); c = on(3, 0, 1.35); }
+      F9.x = c.x; F9.z = c.z; const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2; F9.yaw = Math.atan2(mx - c.x, mz - c.z); const rx = -(mz - c.z), rz = mx - c.x, r = (a.x - b.x) * rx + (a.z - b.z) * rz >= 0; Object.assign(q.R, r ? a : b); Object.assign(q.L, r ? b : a); return q;
+    }
     const def = {
+      kohen: HERO_K < 1 && m.lv !== 3,
       build(A) {
+        if (HERO_K < 1 && m.lv !== 3 && X.hands) X.hands(() => hands9(A));
         M = makeKanaf({ lv: A.lv, seed }); A.model = M;
         if (A.lv === 3) return buildFloor(A);
         gk = gateOfWork(m, X); F = frameOf(gk); Q = gateInAct(A, gk);

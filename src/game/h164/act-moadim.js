@@ -20,8 +20,8 @@
  *    slides along the willow = where you hold it (the point laid on the edge); lift the LEFT = let go, and the willow settles by itself
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
 import { kliMesh } from '../dmuyot/kelim.js';   // ── bamai-2 ──
-import { willowBranch } from '../olam/tnu-props.js';   // ── bamai-2 ──
-import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { willowBranch, soilTex, flameMesh } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { ambientDmut } from '../dmuyot/index.js'; import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { desert, peakY, warm } from '../olam/tnu-midbar.js';
@@ -90,6 +90,34 @@ function doughSheet(A, cx, cy, len, wid, u, horns, o = {}) {
   A.rr(cx - w / 2, cy - h / 2, w, h, Math.min(w, h) * 0.25, o.fill || '#E8CC94', o.line || '#9A6A2A', 2);
   if (horns) horns.forEach((L, i) => { if (L == null) return; const x = cx + (i % 2 ? w / 2 : -w / 2), y = cy + (i < 2 ? -h / 2 : h / 2), e = (L / 4) * u * 0.7; A.seg({ x, y }, { x: x + (i % 2 ? e : -e), y: y + (i < 2 ? -e : e) }, o.fill || '#E8CC94', 12); });
 }
+// ── bamai-2 ── a clay oven with its fire, a wooden trough whose dough rises in it, the child behind it with both hands on its rim; and in the
+// waving two real lambs with him between them, a hand under each loaf (Menachot 5:6). Before: a crate, a drawn trough, two emoji sheep
+function build9(A, D, S) {
+    const T = A.T, G = new T.Group(); A.G.add(G); G.position.set(SHT.tanur.x, FL, SHT.tanur.z);
+    const tx = soilTex(T).clone(); tx.needsUpdate = true; tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(3, 1.4); const clay = new T.MeshStandardMaterial({ color: '#D79A6A', map: tx, bumpMap: tx, bumpScale: 1.2, roughness: 1, side: T.DoubleSide });
+    const ov = new T.Mesh(new T.LatheGeometry([[1.42, 0], [1.5, 0.35], [1.44, 1.1], [1.22, 1.8], [0.94, 2.3], [0.86, 2.42], [0.7, 2.42], [0.72, 2.28], [1.0, 1.7], [1.1, 0.6]].map((p) => new T.Vector2(...p)), 36), clay); ov.castShadow = ov.receiveShadow = true; G.add(ov);
+    const em = new T.Mesh(new T.CircleGeometry(1.05, 20), new T.MeshBasicMaterial({ color: '#FF7A2A' })); em.rotation.x = -Math.PI / 2; em.position.y = 0.9; G.add(em); const fl = flameMesh(T, 0.42, 1.3); fl.position.y = 1.5; G.add(fl); S.fl9 = fl;
+    const l = new T.PointLight('#FF8A3A', 7, 10, 1.6); l.position.y = 3; G.add(l);
+    const r = [Math.SQRT1_2, -Math.SQRT1_2], wood = new T.MeshStandardMaterial({ color: '#8A5E36', roughness: 0.9, side: T.DoubleSide }), t = S.tr9 = new T.Group(); A.G.add(t);
+    const bowl = new T.Mesh(new T.SphereGeometry(1, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), wood); bowl.scale.set(1.15, 0.62, 0.62); bowl.position.y = 1.5; bowl.castShadow = true; t.add(bowl); { const rim = new T.Mesh(new T.TorusGeometry(1, 0.05, 8, 36), wood); rim.rotation.x = Math.PI / 2; rim.scale.set(1.15, 0.62, 1.4); rim.position.y = 1.5; t.add(rim); }
+    for (const [x, z] of [[-0.7, -0.35], [0.7, -0.35], [-0.7, 0.35], [0.7, 0.35]]) { const q = new T.Mesh(new T.CylinderGeometry(0.07, 0.09, 1.25, 8), wood); q.position.set(x, 0.62, z); q.castShadow = true; t.add(q); }
+    const dough = S.do9 = new T.Mesh(new T.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshStandardMaterial({ color: '#F0DDB2', roughness: 0.75 })); dough.position.y = 1.4; dough.castShadow = true; t.add(dough);
+    const bm = new T.MeshStandardMaterial({ color: '#FBF0D2', roughness: 0.5 }); S.bu9 = Array.from({ length: 9 }, (_, i) => { const q = new T.Mesh(new T.SphereGeometry(0.06 + 0.02 * (i % 3), 10, 6), bm); q.visible = false; t.add(q); return q; }); t.rotation.y = Math.PI / 4;
+    S.at9 = (d) => [SHT.tanur.x + r[0] * (2.9 + 3.4 * d) + 0.5, SHT.tanur.z + r[1] * (2.9 + 3.4 * d) + 0.5];
+    const k = S.k9 = kohenMesh(A), H = { R: new T.Vector3(), L: new T.Vector3(), palm: true }; k.userData.own7 = true; k.userData.dmutAct = 'idle';
+    k.userData.dmutReach = () => { if (D.phase === 'rise') { const p = t.position; H.R.set(p.x - r[0] * 0.45 - 0.36, FL + 1.56, p.z - r[1] * 0.45 - 0.36); H.L.set(p.x + r[0] * 0.45 - 0.36, FL + 1.56, p.z + r[1] * 0.45 - 0.36); return H; } if (D.phase === 'tnufa' && S.lm9) { for (const i of [0, 1]) { const g = S.lm9[i].position; (i ? H.L : H.R).set(g.x, FL + 2.0, g.z).lerp(k.position, 0.12).setY(FL + 2.0); } return H; } return null; };
+  }
+function frame9(dt, A, D, S) {
+    if (!S.tr9) return; if (S.fl9.userData.tick) S.fl9.userData.tick(A.t); const p = S.at9(S.dist), c = Math.SQRT1_2; S.tr9.position.set(p[0], FL, p[1]); S.tr9.visible = D.phase === 'rise'; const h = clamp(D.h || 0, 0, 1.1); S.do9.scale.set(1.02, 0.14 + 0.62 * h, 0.54);
+    S.bu9.forEach((q, i) => { q.visible = h * 10 > i + 1; const a = i * 2.4, e = 0.2 + 0.55 * ((i * 0.37) % 1); q.position.set(Math.cos(a) * e, 1.4 + (0.14 + 0.62 * h) * Math.sqrt(1 - e * e), Math.sin(a) * e * 0.5); q.scale.setScalar(D.fizzed ? 1 + 0.5 * Math.abs(Math.sin(A.t * 14 + i)) : 1); });
+    const k = S.k9;
+    if (D.phase === 'tnufa') {
+      const e = SHT.tcam.eye, a = SHT.tcam.aim, dx = a[0] - e[0], dz = a[2] - e[2], L = Math.hypot(dx, dz), f = [dx / L, dz / L], R = [-f[1], f[0]];
+      if (!S.lm9) S.lm9 = [0, 1].map((i) => { const g = new A.T.Group(); A.G.add(g); ambientDmut(g, 'keves', 1.7); g.position.set(SHT.tnufa.x + R[0] * (i ? 1.75 : -1.75), FL, SHT.tnufa.z + R[1] * (i ? 1.75 : -1.75)); g.rotation.y = Math.atan2(-f[0], -f[1]) + (i ? -0.9 : 0.9); return g; });
+      k.position.set(SHT.tnufa.x + f[0] * 0.75, FL, SHT.tnufa.z + f[1] * 0.75); k.rotation.y = Math.atan2(-f[0], -f[1]);
+    } else { k.position.set(p[0] - c * 1.25, FL, p[1] - c * 1.25); k.rotation.y = Math.PI / 4; }
+  }
+const lambX = (A, S, i) => (S.lm9 ? A.scr(S.lm9[i].position.x, FL + 1.7, S.lm9[i].position.z).x : A.W * (i ? 0.72 : 0.28));   // ── bamai-2 ──
 export const SHTEI_ACT = stationAct({
   k: 'shtei', walk: 'העזרה · שבועות',
   stand: { x: SHT.tanur.x + 6, z: SHT.tanur.z + 4 }, quiet: { x0: SHT.tanur.x - 10, x1: SHT.tnufa.x + 8, z0: SHT.tanur.z - 8, z1: SHT.tnufa.z + 8 },
@@ -98,7 +126,8 @@ export const SHTEI_ACT = stationAct({
   cam: (A, D) => (D.phase === 'tnufa' ? SHT.tcam : SHT.cam),
   build(A, D, S) {
     S.dist = 0.6; S.sw = 0;
-    try { if (GOVA1) { const v = kliMesh('82-tanur-v1', { h: 3 }); v.position.set(SHT.tanur.x, FL, SHT.tanur.z); A.G.add(v); const l = new A.T.PointLight('#FF7A30', 5, 9, 1.6); l.position.set(SHT.tanur.x + 0.4, FL + 2.6, SHT.tanur.z + 0.6); A.G.add(l); } else A.box(3, 2.4, 3, A.mat('#8A6A4A'), SHT.tanur.x, FL + 1.2, SHT.tanur.z);   // ── bamai-2 ── (a clay oven; it read as a wooden crate)
+    if (GOVA1) try { build9(A, D, S); } catch (e) { console.error('[h164] shtei', e && e.message); } else
+    try { A.box(3, 2.4, 3, A.mat('#8A6A4A'), SHT.tanur.x, FL + 1.2, SHT.tanur.z);
       const k = kohenMesh(A); k.position.set(SHT.tanur.x + 3, FL, SHT.tanur.z + 2); } catch (e) { /* */ }
   },
   claim(f, A, D, S) {
@@ -106,7 +135,7 @@ export const SHTEI_ACT = stationAct({
     if (D.phase === 'shape') { if (hitBtn(f, S.lay)) { const r = D.lay(); A.snd(r === 'horns' ? 'settle' : 'thud'); return null; } f.data = { l0: D.len, w0: D.wid }; return f.x < A.W / 2 ? 'len' : 'wid'; }
     if (D.phase === 'horns') { for (let i = 0; i < 4; i++) { if (D.horns[i] != null) continue; const c = cornerAt(A, D, i); if (Math.hypot(f.x - c.x, f.y - c.y) < 48) { f.data = { i, c }; return 'horn'; } } return null; }
     if (D.phase === 'bake') { if (hitBtn(f, S.bake)) { D.bake(); A.snd('fanfare'); } return null; }
-    if (D.phase === 'tnufa') { const i = f.x < A.W / 2 ? 0 : 1, cx = A.W * (i ? 0.72 : 0.28); D.hold(i, (f.x - cx) / (A.W * 0.14)); return 'lamb' + i; }
+    if (D.phase === 'tnufa') { const i = f.x < A.W / 2 ? 0 : 1, cx = lambX(A, S, i); D.hold(i, (f.x - cx) / (A.W * 0.14)); return 'lamb' + i; }
     return null;
   },
   move(f, A, D, S) {
@@ -120,7 +149,7 @@ export const SHTEI_ACT = stationAct({
     if (f.role === 'horn') { const c = f.data.c, out = ((f.x - c.x) * c.sx + (f.y - c.y) * c.sy) / Math.SQRT2, len = out / (boardPx(A) / 4) / 0.7; if (len > 0.5) { const r = D.pinch(f.data.i, len); A.snd(r === 'ok' ? 'pop' : 'thud'); } }
     if (f.role === 'lamb0' || f.role === 'lamb1') { const d = dirOf(f); if (d) { const r = D.wave(d); A.snd(r === 'ok' || r === 'done' ? 'swoosh' : 'ui'); } D.hold(f.role === 'lamb0' ? 0 : 1, null); }
   },
-  frame(dt, A, D, S) { if (D.phase === 'rise') { D.rise(S.dist, dt); if (D.h > SH.FIZZ - 0.03 && Math.floor(A.t * 8) % 2) A.buzz(5); } },
+  frame(dt, A, D, S) { if (GOVA1) frame9(dt, A, D, S); if (D.phase === 'rise') { D.rise(S.dist, dt); if (D.h > SH.FIZZ - 0.03 && Math.floor(A.t * 8) % 2) A.buzz(5); } },
   on: {
     fizz(e, A) { A.snd('crack'); A.buzz([10, 30, 10, 30, 10]); },
     fall(e, A) { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'הבצק קרס. לשים שוב, ולקרוא אותו מוקדם יותר', '#FFC0A0'); },
@@ -145,6 +174,7 @@ export const SHTEI_ACT = stationAct({
   law: (D) => (D.phase === 'tnufa' ? 'מניח שתי הלחם על גבי שני כבשים... מוליך ומביא, מעלה ומוריד (מנחות ה, ו)' : 'ארכן שבעה ורחבן ארבעה, וקרנותיהן ארבע אצבעות (מנחות יא, ד)'),
   draw(A, D, S) {
     const u = boardPx(A);
+    if (D.phase === 'rise' && S.tr9) { if (D.li === 1 && D.loaves[0]) loaf(A, A.W - 125, 195, 130, 38); S.take = bigBtn(A, A.right().x, A.right().y, '🍞', 'ללוח'); return; }   // ── bamai-2 ──
     if (D.phase === 'rise') {
       const ox = OVEN_X(A), oy = A.H / 2; if (OR && A.g) ovenPic(A.g, ox - 10, oy + 96, 190, A.t); else { A.disc(ox - 20, oy, 90, '#3A1A0A', '#8A4A1A', 6); for (let i = 0; i < 5; i++) flame(A, ox - 70 + i * 16, oy + 30, 0.6, { ph: i }); }
       const tx = ox + 120 + S.dist * A.W * 0.45, ty = A.H / 2 + 60, hd = 30 + 70 * clamp(D.h, 0, 1.1);
@@ -157,8 +187,8 @@ export const SHTEI_ACT = stationAct({
     }
     if (D.phase === 'tnufa') {
       for (let i = 0; i < 2; i++) {
-        const cx = A.W * (i ? 0.72 : 0.28), cy = A.H / 2 + 40, ln = D.lean(i), wob = Math.sin(A.t * 3 + i * 2) * 0.05, ang = (ln + wob) * 0.35;
-        A.text('🐑', cx, cy + 40, { px: 120, stroke: false });
+        const cx = lambX(A, S, i), cy = S.lm9 ? A.scr(S.lm9[i].position.x, FL + 1.75, S.lm9[i].position.z).y + 14 : A.H / 2 + 40, ln = D.lean(i), wob = Math.sin(A.t * 3 + i * 2) * 0.05, ang = (ln + wob) * 0.35;
+        if (!S.lm9) A.text('🐑', cx, cy + 40, { px: 120, stroke: false });
         const sup = D.sup[i], off = sup == null ? ln * 40 : (ln - sup) * 60, bx = cx + Math.cos(ang) * off;
         A.seg({ x: cx - 70 * Math.cos(ang), y: cy - 20 - 70 * Math.sin(ang) }, { x: cx + 70 * Math.cos(ang), y: cy - 20 + 70 * Math.sin(ang) }, 'rgba(240,230,210,.6)', 6);
         loaf(A, bx, cy - 36 + Math.sin(ang) * off, 120, 34);
@@ -435,6 +465,11 @@ function willowPic(A, x0, y0, ang, len, u, o = {}) {   // a long rod with a leaf
   const o2 = (len - s) * u, bend = (o.bend || 0) * u, hx = ex - Math.sin(ang) * o2, hy = ey - Math.cos(ang) * o2 + bend;
   if (TNUOT) {   // ── tzevet-7 ── (a branch with its bark and its narrow leaves)
     const a = { x: x0, y: y0 }, m = { x: ex, y: ey }, h = { x: hx, y: hy }, w = Math.max(2.4, u * 0.2), at = (k) => ({ x: x0 + (ex - x0) * k, y: y0 + (ey - y0) * k });
+    if (GOVA1) {   // ── bamai-2 ── (a willow's leaf is a narrow strip, many of them; the head hangs over: "their tops bent over the altar", Sukkah 4:5)
+      const sn = Math.sin(ang), cs = Math.cos(ang), q = [{ x: hx - sn * u * 0.9 - u * 0.25, y: hy - cs * u * 0.55 }, { x: hx - sn * u * 1.3 - u * 1.1, y: hy - cs * u * 0.5 + u * 0.25 }, { x: hx - sn * u * 1.4 - u * 1.7, y: hy - cs * u * 0.2 + u * 1.1 }];
+      rod(A, a, m, w * 0.8, w * 0.5); if (o2 > 0) rod(A, m, h, w * 0.5, w * 0.3); rod(A, h, q[0], w * 0.3, w * 0.24); rod(A, q[0], q[1], w * 0.24, w * 0.18); rod(A, q[1], q[2], w * 0.18, w * 0.1);
+      leaves(A, at(0.4), m, 44, u * 0.8, 3); if (o2 > 0) leaves(A, m, h, 36, u * 0.85, 7); leaves(A, h, q[0], 14, u * 0.85, 5); leaves(A, q[0], q[1], 14, u * 0.8, 9); leaves(A, q[1], q[2], 14, u * 0.75, 11); return { hx, hy, ex, ey };
+    }
     rod(A, a, m, w, w * 0.62); if (o2 > 0) rod(A, m, h, w * 0.62, w * 0.3); leaves(A, at(0.45), m, 26, u * 1.25, 3); if (o2 > 0) leaves(A, m, h, 18, u * 1.35, 7); leaves(A, { x: hx, y: hy }, { x: hx - Math.sin(ang) * u * 0.8, y: hy - Math.cos(ang) * u * 0.8 + bend }, 9, u * 1.4, 5); return { hx, hy, ex, ey };
   }
   A.seg({ x: x0, y: y0 }, { x: ex, y: ey }, '#6A8A3A', 5);
@@ -455,6 +490,9 @@ export const ARAVOT_ACT = stationAct({
   cam: (A, D) => (!TNUOT ? ARV.cam : D.phase === 'hakafa' || D.phase === 'chibut' ? { eye: [4, FL + 26, 58], aim: [-34, FL + 2, 4] } : AC),
   build(A, D, S) {
     S.b = 1.5; S.g = 0.7; S.meshes = 0;
+    // ── bamai-2 ── (the willow stood by itself with a drawn palm beside it: a kohen holds its stem in his two hands and leans it on the altar)
+    if (GOVA1) { const k = S.kh = kohenMesh(A), H = { R: new A.T.Vector3(), L: new A.T.Vector3() }; k.position.set(-21, FL, 14.4); k.rotation.y = -Math.PI / 2; k.userData.own7 = true; k.userData.dmutAct = 'idle';
+      k.userData.dmutReach = () => { if (D.phase !== 'stand' && D.phase !== 'settle') return null; const g = Math.atan2(S.b, AR.H), at = (v, r) => v.set(-23 + S.b - Math.sin(g) * r, FL + 1 + Math.cos(g) * r, 14.4); at(H.R, 2.1); at(H.L, 1.35); H.R.z -= 0.05; H.L.z += 0.05; k.position.x = -23 + S.b + 0.75; return H; }; }
     if (TNUOT) { S.ring = []; for (let i = 0; i < 22; i++) { const k = kohenMesh(A, i % 3 ? {} : { robe: '#8A6A3A', id: OLIM[i % OLIM.length] }); k.visible = false; S.ring.push(k); } }   // (they who go round the altar, the people themselves)
   },
   claim(f, A, D, S) {
@@ -526,7 +564,7 @@ export const ARAVOT_ACT = stationAct({
     const x0 = wall + S.b * u, ang = Math.atan2(S.b, AR.H);
     if (D.phase === 'settle') { const w = D.last; willowPic(A, x0, yes, ang, D.L, u, { s: w.s, bend: 0.4 + (D.sway - D.eq) }); return; }
     const p = willowPic(A, x0, yes, ang, D.L, u, { s: S.g * D.L, bend: 0.3 });
-    A.text('✋', p.ex, p.ey, { px: 30, stroke: false });   // (the hand on the willow: lay it on the altar's edge)
+    if (!S.kh) A.text('✋', p.ex, p.ey, { px: 30, stroke: false }); else A.disc(p.ex, p.ey, 13 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3);   // (the hand on the willow: lay it on the altar's edge)
     A.disc(wall, top, 5, '#FFF6E0');
   },
 });

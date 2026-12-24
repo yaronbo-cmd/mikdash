@@ -6,6 +6,7 @@
  *  · the second goes onto the seat above and closes against it: the gap a dark line until it shuts;
  *  · 20 a stone; 40 for one aligned and in with one push. No crane.
  *  · after the pair the camera draws back for a second: the steps rise toward the Chel. */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { stepGeo } from '../olam/tnu-melacha.js';
 import { act3d } from '../h139/act3d.js';
 import { stepOf, mats3 } from './world3.js';
@@ -13,7 +14,7 @@ import { B3 } from './ring.js';
 import { makeCrew } from '../h146/slice2.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { lowEye, floorAt, ringBand } from './cam.js';
 
-const TOL = 20;
+const TOL = HERO_K < 1 ? 14 : 20;   // (bamai-2: the eye stands farther, the men are whole; the same slack in the world)
 export const MAALOT_ACT = {
   icon: '▤', title: 'המעלות',
   walkLine(m) { const k = ((m && m.pair) | 0) * 2 + 1; return `מעלות ${k}–${k + 1} מתוך 12`; },
@@ -37,7 +38,8 @@ export const MAALOT_ACT = {
       S.line.position.set(s.face - s.D / 2, base + s.top - 0.5 + 0.02, zc + Wd / 2 - 0.02);
       pose();
       lens(40);
-      const e = [s.face + 4.2, base + s.top + 2.6, zc + Wd / 2 + 5.2], a = [s.face - 0.3, base + s.top - 0.3, zc + Wd / 2 - 0.5]; X.shot(e, a, 0.8);
+      if (HERO_K < 1) X.shot([s.face + 8.6, base + s.top + 4.4, zc + Wd / 2 + 6.4], [s.face + 0.2, base + s.top + 0.5, zc + 1.2], 0.8); else {
+      const e = [s.face + 4.2, base + s.top + 2.6, zc + Wd / 2 + 5.2], a = [s.face - 0.3, base + s.top - 0.3, zc + Wd / 2 - 0.5]; X.shot(e, a, 0.8); }
       S.step = 'align'; A0.hint = S.i ? 'השנייה: אל המושב שמעליה · שמאל מיישר, ימין דוחף' : 'שמאל: מיישרים לקו הצל של המעלה שמתחת · ימין: דוחפים למושב';
     }
     function pose() { const C = S.cur, s = C.s; C.g.position.set(s.face - s.D / 2 + C.x, base + s.top - 0.25, zc + C.z); }
@@ -63,14 +65,17 @@ export const MAALOT_ACT = {
       });
     }
     // ── tzevet-10 ── (K1-25: a step ten amot long glided to its seat alone) three men behind it lean on it with the player's finger
-    const MEN = [['m0', 'uman-bniya', -4.4], ['m1', 'naar-avoda', -6.5], ['m2', 'uman-bniya', -8.5]];
+    const MEN = HERO_K < 1 ? [['m0', 'uman-bniya', -2.9], ['m1', 'naar-avoda', -5.3], ['m2', 'uman-bniya', -7.9]] : [['m0', 'uman-bniya', -4.4], ['m1', 'naar-avoda', -6.5], ['m2', 'uman-bniya', -8.5]];
     function crewOn() {
-      if (!OR || S.crew !== undefined) return; try { S.crew = makeCrew(A0, X); for (const [k, id] of MEN) S.crew.man(k, id, 'idle'); } catch (e) { S.crew = null; }
+      if (!OR || S.crew !== undefined) return; try { S.crew = makeCrew(A0, X); for (const [k, id] of MEN) S.crew.man(k, id, 'idle');
+        // ── bamai-2 ── (their palms lie on the stone's own edge, and go with it to its seat)
+        if (HERO_K < 1) MEN.forEach(([k, , dz]) => { const R = new T.Vector3(), L = new T.Vector3(), q = { R, L, palm: true }; S.crew.hold(k, () => { const C = S.cur; if (!C || S.step === 'look') return null; const z = zc + Wd / 2 + dz + C.z * 0.5, y = base + C.s.top - 0.06, x = C.s.face + C.x + 0.03; R.set(x, y, z - 0.42); L.set(x, y, z + 0.42); return q; }); });
+      } catch (e) { S.crew = null; }
     }
     function crewFrame(dt) {
       const C = S.cur; if (!C || !OR) return; crewOn(); const s = C.s, near = zc + Wd / 2, face = s.face + C.x, mv = S.step === 'in' && C.x > 0.05;
       if (!S.crew) return;
-      MEN.forEach(([k, , dz], i) => { const z = near + dz + C.z * 0.5, x = face + 0.95 + (i % 2) * 0.12, h = Math.max(0, s.top - 0.5 * Math.ceil((x - s.face) / 0.5)); if (z < zc - Wd / 2 + 0.6) return; S.crew.put(k, { x, y: base + h, z }, { x: x - 3, z }); S.crew.act(k, 'bent')   /* (the step is knee-high: they bend with their hands on it, at rest and in the push) */; });
+      MEN.forEach(([k, , dz], i) => { const z = near + dz + C.z * 0.5, x = face + 0.95 + (i % 2) * 0.12, h = Math.max(0, s.top - 0.5 * Math.ceil((x - s.face) / 0.5)); if (z < zc - Wd / 2 + 0.6) return; S.crew.put(k, { x, y: base + h, z }, { x: x - 3, z }); S.crew.act(k, HERO_K < 1 && S.step !== 'look' ? 'kneel' : 'bent')   /* (the step is knee-high: they bend with their hands on it, at rest and in the push) */; });
       S.aligned = Math.max(0, (S.aligned || 0) - dt); S.crew.frame(dt);
     }
     const BTN = () => ({ x: A0.W - 92, y: A0.H - 92, r: 46 });

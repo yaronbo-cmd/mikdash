@@ -62,7 +62,8 @@ export function crewOf(A, m) {
     }
   }
   const key = Object.keys(AIDES).find((k) => String(m.k || '').startsWith(k) || String(m.id || '').startsWith(k));
-  if (key && !C) { const [ids, act] = AIDES[key]; ids.forEach((q, i) => S.side.push({ g: add(A, q, 0, -500, 0, 0, null), sd: i ? 1 : -1, act, set: false })); }
+  if (key && !C && !(GOVA1 && key === 'bariach')) {   // ── bamai-2 ── (the bolt's own two men hold the leaves shut: act-bariach.js)
+    const [ids, act] = AIDES[key]; ids.forEach((q, i) => S.side.push({ g: add(A, q, 0, -500, 0, 0, null), sd: i ? 1 : -1, act, set: false })); }
   if (m.k === 'evarim' && own.length) { S.lead = A.men7[0]; S.line = S.men.splice(0); S.line.forEach((g, i) => { g.userData.dmutAct = null; const q = share(i); q.position.set(0, 1.95, 0.62); g.add(q); under(g, 'evarim'); }); }   // (they walk behind the child, each with his own share)
   if (S.men.length || S.walk.length || S.side.length || S.line) A.crew7 = S;
 }

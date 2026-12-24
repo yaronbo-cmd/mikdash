@@ -10,6 +10,7 @@
  *    THE TIGHTENING, in the same move: the same finger goes on SIDEWAYS without lifting, and the stone locks to its neighbour (a jagged
  *    stone wants the slide twice its length). A tap on the last stone takes it back, free. The caravan's wagon: a stone more (no 40).
  *  · after the course with "my stone": the chisel round it (one drag around) — the Herodian margin. Level B's last: the lead. */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { makeCh, CH } from './m165-choma.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { facesOf, UNIT, COURSE_H } from '../h139/act-choma.js';
@@ -19,6 +20,7 @@ import { makeSlice1Ch } from './slice1-choma.js';   // ── prusa1 ── the 
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 const ZONE = { L: 288, R: 352 };
+const CUTN = HERO_K < 1 ? 20 : 30;   // (bamai-2: a short row is seen from nearer, its men are people and not specks)
 export const CHOMA165_ACT = {
   icon: '🧱', title: 'חומת הענקים',
   walkLine: () => 'אל החומה: מניחים נדבך של אבני ענק',
@@ -195,7 +197,7 @@ export const CHOMA165_ACT = {
       const row = M ? M.cur() : { face: 'A', start: 0, len: 12 }, F = FC[row.face] || FC.A, len = row.len, u = row.start + len / 2;
       const mid = { x: F.o.x + F.dir.x * u * UNIT, z: F.o.z + F.dir.z * u * UNIT };
       const y = foot + 0.6 + (base + (M ? M.k : 0) + 1) * COURSE_H, Lw = (len + 2) * UNIT, aspect = Math.max(1.2, (A.W || innerWidth) / (A.H || innerHeight)), fov = (X.camera.fov || 32) * Math.PI / 180;
-      const D = Math.max(30, (Lw / 2) / (Math.tan(fov / 2) * aspect) * 0.95), el = 15 * Math.PI / 180;
+      const D = Math.max(CUTN, (Lw / 2) / (Math.tan(fov / 2) * aspect) * 0.95), el = 15 * Math.PI / 180;
       return { eye: [mid.x + F.n.x * D * Math.cos(el), y + D * Math.sin(el), mid.z + F.n.z * D * Math.cos(el)], aim: [mid.x, y - 0.6, mid.z] };
     }
     void CH;

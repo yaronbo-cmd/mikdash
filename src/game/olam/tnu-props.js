@@ -278,3 +278,13 @@ export function ravenMesh(T) {
   for (const s of [-1, 1]) { const w = new T.Group(); w.position.set(0.05, 0.05, s * 0.09); g.add(w); add(F([[0.17, 0], [0.2, s * 0.32], [0.1, s * 0.66], [-0.06, s * 0.88], [-0.09, s * 0.78], [-0.17, s * 0.8], [-0.18, s * 0.68], [-0.26, s * 0.66], [-0.24, s * 0.5], [-0.26, s * 0.2], [-0.2, 0]]), w); g.userData['w' + s] = w; }
   return g;
 }
+/** ── bamai-2 ── a rake for the ash: a shaft worn by hands, a bronze head with six teeth. set(head, grip): the head lies there, the shaft goes up
+ *  through the grip; at(k, out) = a place on the shaft, k 0 (head) … 1 (its end) */
+export function ashRake(T, L = 3.4) {
+  const g = new T.Group(), w = new T.MeshStandardMaterial({ color: '#8E6A42', roughness: 0.8 }), b = new T.MeshStandardMaterial({ color: '#9A6B3A', roughness: 0.4, metalness: 0.8 });
+  const C = new T.CatmullRomCurve3([[0, 0.05, 0], [0.03, L * 0.35, 0.02], [-0.02, L * 0.7, -0.02], [0, L, 0]].map((p) => new T.Vector3(...p))), s = new T.Mesh(new T.TubeGeometry(C, 20, 0.05, 8), w); g.add(s);
+  const h = new T.Group(); g.add(h); const bar = new T.Mesh(new T.CapsuleGeometry(0.06, 1.0, 4, 10).rotateZ(Math.PI / 2), b); h.add(bar); for (let i = 0; i < 6; i++) { const t = new T.Mesh(new T.ConeGeometry(0.045, 0.32, 7), b); t.position.set((i - 2.5) * 0.19, -0.02, 0.15); t.rotation.x = Math.PI * 0.62; h.add(t); }
+  g.traverse((o) => { o.castShadow = true; }); const d = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+  g.userData.set = (a, c) => { g.position.copy(a); d.copy(c).sub(a).normalize(); g.quaternion.setFromUnitVectors(up, d); g.updateMatrixWorld(true); };
+  g.userData.at = (k, out) => g.localToWorld(out.set(0, L * k, 0)); return g;
+}

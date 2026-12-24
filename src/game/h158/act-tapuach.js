@@ -6,6 +6,7 @@
  *    much, a short one little (level B: a long stroke onto a side at its angle slides down — From Dust). The two pyres' places glow
  *    as gold stones and must stay clean. The cone settles, glowing powder rises from its head. Level C: "נוי למזבח" — the camera pulls
  *    back over the whole court when the tall cone stands. */
+import { GOVA1 } from '../dmuyot/gova.js'; import { ashRake } from '../olam/tnu-props.js';   // ── bamai-2 ──
 import { makeTapuach, TAP, SPOTS } from './m-tapuach.js';
 import { act3d } from '../h139/act3d.js';
 import { S2, kohenMesh, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
@@ -24,12 +25,12 @@ export const TAPUACH_ACT = {
     const D = makeTapuach({ lv, n: visitOf(X, 'tapuach') });
     { const d = midGet({ X }, 'tapuach'); if (d) D.restore(d); }
     const G = D.G, half = (G - 1) / 2;
-    let ev = 0, cols = [], pieces = [], sideCells = [], hold = null, drag = null, sel = 0, pulled = false, glow = 0, ash = null, raker = null; const goal = { x: 0, z: 0, set: false };
+    let ev = 0, cols = [], pieces = [], sideCells = [], hold = null, drag = null, sel = 0, pulled = false, glow = 0, ash = null, raker = null, tool9 = null, THREE9 = null; const goal = { x: 0, z: 0, set: false };
     const cellXZ = (x, y) => ({ x: P.x + (x - half) * C, z: P.z + (y - half) * C });
     const sideXZ = (x, y) => ({ x: P.sides.x + (y - (D.SH - 1) / 2) * 1.2, z: P.sides.z + (x - (D.SW - 1) / 2) * 1.2 });
     const def = {
       build(A) {
-        A.model = D;
+        A.model = D; THREE9 = A.T;
         for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const p = cellXZ(x, y), b = A.box(C * 0.96, 1, C * 0.96, A.mat('#CFC8BC', { flatShading: true }), p.x, TOP, p.z); cols.push(b); if (TNUOT) A.G.remove(b); }
         if (TNUOT) { ash = ashField(A.T, G, C); ash.position.set(P.x, TOP + 0.02, P.z); A.G.add(ash); raker = kohenMesh(A); raker.userData.own7 = true; raker.position.set(P.x - 4, TOP, P.z - half * C - 1.6); A.G.add(raker); }   // ── tzevet-8 ── (one soft heap that is raked and grows: they were grey cubes)
         { const l = new A.T.PointLight('#FFC890', 70, 28, 1.6); l.position.set(P.x, TOP + 8, P.z); A.G.add(l); }   // the great pyre's light on the ash field
@@ -109,7 +110,12 @@ export const TAPUACH_ACT = {
     function rake(dt) {
       const p = raker.position, u = raker.userData; if (!goal.set) { goal.set = true; goal.a = Math.atan2(p.z - P.z, p.x - P.x); goal.r = Math.hypot(p.x - P.x, p.z - P.z); goal.to = goal.a; }
       let d = goal.to - goal.a; d = Math.atan2(Math.sin(d), Math.cos(d)); const go = Math.abs(d) > 0.04; if (go) goal.a += Math.sign(d) * Math.min(Math.abs(d), dt * 0.5);
-      p.set(P.x + Math.cos(goal.a) * goal.r, TOP, P.z + Math.sin(goal.a) * goal.r); raker.rotation.y = go ? Math.atan2(-Math.sin(goal.a) * Math.sign(d), Math.cos(goal.a) * Math.sign(d)) : Math.atan2(P.x - p.x, P.z - p.z); u.dmutAct = go ? null : D.done ? 'cheer' : 'sweep';
+      p.set(P.x + Math.cos(goal.a) * goal.r, TOP, P.z + Math.sin(goal.a) * goal.r); raker.rotation.y = go ? Math.atan2(-Math.sin(goal.a) * Math.sign(d), Math.cos(goal.a) * Math.sign(d)) : Math.atan2(P.x - p.x, P.z - p.z); u.dmutAct = go ? null : D.done ? 'cheer' : GOVA1 ? 'idle' : 'sweep';
+      if (GOVA1) {   // ── bamai-2 ── (he swept with empty hands: the rake lies in the ash before him, both hands on its shaft, long slow draws toward the middle)
+        const T = raker.position.constructor, K = tool9 || (tool9 = { g: ashRake(THREE9), a: new T(), c: new T(), R: new T(), L: new T(), t: 0 }); if (!K.g.parent) raker.parent.add(K.g); if (!u.dmutReach) u.dmutReach = () => (D.done ? null : K);
+        K.t += dt; const f = raker.rotation.y, sx = Math.sin(f), sz = Math.cos(f), o = go ? 0.9 : 1.9 + 0.55 * Math.sin(K.t * 1.7), lift = go ? 0.5 : Math.max(0, -Math.cos(K.t * 1.7)) * 0.22; K.g.visible = !D.done;
+        K.a.set(p.x + sx * o, TOP + 0.55 + lift, p.z + sz * o); K.c.set(p.x + sx * 0.42 + sz * 0.1, TOP + 2.35, p.z + sz * 0.42 - sx * 0.1); K.g.userData.set(K.a, K.c); const L0 = K.a.distanceTo(K.c) / 3.4; K.g.userData.at(Math.min(0.97, L0 + 0.02), K.L); K.g.userData.at(Math.max(0.3, L0 - 0.24), K.R);
+      }
     }
     function hintCone() { return lv >= 2 ? 'החליקו מן השוליים פנימה: גל אפר. ליד הראש — דחיפות קצרות, אחרת הוא מחליק' : 'החליקו מן השוליים אל האמצע: כל החלקה דוחפת גל אפר'; }
     function btns(A) { const L = A.left(); return { turn: { x: L.x, y: L.y - 30 }, sovev: { x: L.x + 100, y: L.y + 20 } }; }

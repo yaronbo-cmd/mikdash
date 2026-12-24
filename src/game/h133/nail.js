@@ -95,8 +95,14 @@ export const NAIL_ACT = {
     const Bt = createBeat(X), gang = createGang(X);
     function castMen() {
       gang.clear(); const k = P(st[0], 0, st[1]);
-      const w = gang.add(k[0], k[2], { role: 'kneel', variant: 'kohen', fx: base[0], fz: base[2] }); if (w && w.a) w.a.fixedY = k[1];
-      if (HERO_K < 1 && w && w.a) { const R = new T.Vector3(), L = new T.Vector3(), q = { R, L, palm: true }; w.a.dmutReach = () => { if (A.fly || !stone.visible) return null; stone.updateWorldMatrix(true, false); const z = 0.12; stone.localToWorld(R.set(NA1.W / 2 + 0.03, 0.45, z)); stone.localToWorld(L.set(-NA1.W / 2 - 0.03, 0.45, z)); if ((R.x - L.x) * -dz + (R.z - L.z) * dx < 0) { const t = R.clone(); R.copy(L); L.copy(t); } return q; }; }   // ── bamai-2 ── (his two hands hold the stone he checks)
+      if (HERO_K < 1 && X.hands) {   // ── bamai-2 ── (the checker is the player's own kohen, over the stone, his two hands on its sides; he was never seen here)
+        const R = new T.Vector3(), L = new T.Vector3(), feet = { x: 0, z: 0, yaw: Math.atan2(dx, dz) }, q = { R, L, feet, axis: { x: 0, y: 1, z: 0 } }; feet.x = base[0] - dx * 1.05; feet.z = base[2] - dz * 1.05; let up = null;
+        try { X.kohen(true); X.stages.hero.place({ x: feet.x, z: feet.z, face: [base[0], base[2]] }); } catch (e) { /* */ }
+        X.hands(() => {
+          if (up == null) { try { X.stages.hero.lift(0); up = Math.max(0, k[1] - X.stages.hero.position.y); X.stages.hero.lift(up); } catch (e) { up = 0; } }
+          if (A.fly || !stone.visible) return null; stone.updateWorldMatrix(true, false); stone.localToWorld(R.set(NA1.W / 2 + 0.03, 0.45, 0.12)); stone.localToWorld(L.set(-NA1.W / 2 - 0.03, 0.45, 0.12)); if ((R.x - L.x) * -dz + (R.z - L.z) * dx < 0) { const t = R.clone(); R.copy(L); L.copy(t); } return q;
+        });
+      } else { const w = gang.add(k[0], k[2], { role: 'kneel', variant: 'kohen', fx: base[0], fz: base[2] }); if (w && w.a) w.a.fixedY = k[1]; }
       // (beside the row, left of the stone, raising the next on ropes: out of the narrow lens's line)
       for (const [o, f] of [[4.6, 1], [5.8, 1]]) { const q = P(sL[0] - rt[0] * o + dx * 0.6, 0, sL[1] - rt[1] * o + dz * 0.6); const h = gang.add(q[0], q[2], { role: 'pull', item: 'rope', crew: 2, fx: P(hole[0], 0, hole[1])[0], fz: P(hole[0], 0, hole[1])[2] }); if (h && h.a) h.a.fixedY = q[1]; void f; }
     }
@@ -226,7 +232,7 @@ export const NAIL_ACT = {
       close: true, kohenWorks: true,
       begin() {
         goPit(X);
-        try { X.kohen(false); } catch (e) { /* (the kohen kneels at the stone as one of the figures, his hand the thumb) */ }
+        if (!(HERO_K < 1 && X.hands)) try { X.kohen(false); } catch (e) { /* (the kohen kneels at the stone as one of the figures, his hand the thumb) */ }
         castMen(); drawMarks(); drawRow(); FG.attach(); home(0.01); X.line('', 0);
         X.wait(0.9).then(() => { if (!A.ended) hintGlide(); });
         ev(resumed ? 'resume' : 'begin'); keep();
@@ -242,7 +248,7 @@ export const NAIL_ACT = {
       wants(p) { if (!p) return true; if (p.x < innerWidth * 0.6) return true; return onStone(p.x, p.y); },
       holds() { return !!A.f || !!A.r; },
       lensFov: FOV9,
-      end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); backFromPit(X); },
+      end() { A.ended = true; if (HERO_K < 1) try { X.hands(null); X.stages.hero.lift(0); } catch (e) { /* */ } FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); backFromPit(X); },
       at() { return V3(X, base[0], base[1] + 0.8, base[2]); },
       dbg() {
         const E = edgeOf(S), a = sEdge(0), b = sEdge(1), c = X.scr(base[0], base[1] + 0.4, base[2]);

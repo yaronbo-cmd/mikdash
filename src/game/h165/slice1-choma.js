@@ -8,6 +8,8 @@
  *  · יואב's few words at the moments that matter. ?slice1=0: build 165's act as it was. ── /prusa1 ── */
 import { go } from '../olam/tnu-mesi.js';   // ── tzevet-8 ──
 import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { stepGeo } from '../olam/tnu-melacha.js';
 import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { createDmut, GOVA, CREW_K, dmutOn } from '../dmuyot/index.js';
@@ -37,7 +39,7 @@ export function makeSlice1Ch(A, X) {
   // the pile of rough blocks on the ground before the wall (decoration: the pile the child picks from is the tray below)
   const pile = new THREE.Group(); G.add(pile);
   const stM = new THREE.MeshStandardMaterial({ color: '#D9CBA8', roughness: 0.95, flatShading: true });
-  for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.6 + (i % 3) * 0.9, 1.3, 1.6), stM); b.position.set((i % 3) * 3.4, 0.65 + Math.floor(i / 3) * 1.3, (i % 2) * 0.3); b.rotation.y = (i * 0.37) % 0.3 - 0.15; b.castShadow = b.receiveShadow = true; pile.add(b); }
+  for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(HERO_K < 1 ? stepGeo(THREE, 1.6, 1.3, 2.6 + (i % 3) * 0.9).rotateY(Math.PI / 2) : new THREE.BoxGeometry(2.6 + (i % 3) * 0.9, 1.3, 1.6), stM); b.position.set((i % 3) * 3.4, 0.65 + Math.floor(i / 3) * 1.3, (i % 2) * 0.3); b.rotation.y = (i * 0.37) % 0.3 - 0.15; b.castShadow = b.receiveShadow = true; pile.add(b); }
   let el = null, until = 0;
   function say(key, text, ms = 2800) {
     if (key && S.said[key]) return; if (key) S.said[key] = 1;
@@ -70,13 +72,18 @@ export function makeSlice1Ch(A, X) {
     const wa = new THREE.Vector3(wp.x, gy(wp.x, wp.z) + 1.4, wp.z); winchRope.position.copy(wa); winchRope.scale.set(1, 1, wa.distanceTo(S.apex)); winchRope.lookAt(S.apex);
     const hanging = !!(W.hang && W.hang.visible);
     const a1 = P(W.rowStart + W.rowLen + 1.2, 6.2, W.ground), a2 = P(W.rowStart + W.rowLen + 3.6, 6.2, W.ground);
-    place(w1, a1.x, gy(a1.x, a1.z), a1.z, wp.x, wp.z); place(w2, a2.x, gy(a2.x, a2.z), a2.z, wp.x, wp.z); playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle');
+    place(w1, a1.x, gy(a1.x, a1.z), a1.z, wp.x, wp.z); place(w2, a2.x, gy(a2.x, a2.z), a2.z, wp.x, wp.z); if (HERO_K >= 1) { playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle'); }
+    else {   // ── bamai-2 ── (they ran on the spot two amot from the winch: now each stands at a bar's end, both hands on it, and it goes up and down with them)
+      const c1 = P(W.rowStart + W.rowLen + 2.4 - 0.34, 5.25, W.ground), c2 = P(W.rowStart + W.rowLen + 2.4 + 0.34, 5.25, W.ground); S.wt = (S.wt || 0) + (hanging ? dt : 0);
+      [[w1, c1, 0], [w2, c2, Math.PI]].forEach(([Fm, c, ph]) => { if (!Fm) return; place(Fm, c.x, gy(c.x, c.z), c.z, c.x - F.n.x, c.z - F.n.z); playIf(Fm, 'idle');
+        if (!Fm.hold) return; const h = Fm.h9 || (Fm.h9 = { R: new THREE.Vector3(), L: new THREE.Vector3() }), y = gy(c.x, c.z) + 1.85 + 0.45 * Math.sin(S.wt * 2.6 + ph), q = 0.85; h.R.set(c.x - F.n.x * q + F.dir.x * 0.22, y, c.z - F.n.z * q + F.dir.z * 0.22); h.L.set(c.x - F.n.x * q - F.dir.x * 0.22, y, c.z - F.n.z * q - F.dir.z * 0.22);
+        if (!h.fix) { h.fix = 1; const rx = F.n.z, rz = -F.n.x; if (rx * F.dir.x + rz * F.dir.z < 0) h.sw = 1; } if (h.sw) { const t = h.R.clone(); h.R.copy(h.L); h.L.copy(t); } if (!h.on) { h.on = 1; Fm.hold(() => h); } }); }
     // יואב on the course's top beside the hook (a unit and a half off, not under the stone); the masons on the laid stones' end
     const yu = Math.max(W.rowStart + 0.5, Math.min(W.rowStart + W.rowLen - 0.5, W.hookU + (W.hookU > W.rowStart + W.rowLen / 2 ? -2.2 : 2.2)));
     // ── bitul 0–2 ── (the physics eye 23.12: he stood on the course's top inside the gold volume where the stone lands) on the ground in
     //  front, two units off the hook, looking up at it; ?tnufa=0 = on the top as before ── /bitul ──
     const yp = CUT012 ? P(yu, 5.2, W.ground) : P(yu, -U / 2, W.top); place(yoav, yp.x, CUT012 ? gy(yp.x, yp.z) : W.top, yp.z, CUT012 ? hp.x : hp.x + F.n.x * 6, CUT012 ? hp.z : hp.z + F.n.z * 6);
-    if (yoav && !S.cheerT) playIf(yoav, 'idle');
+    if (yoav && !S.cheerT) playIf(yoav, HERO_K < 1 && hanging && S.t % 7 < 2.6 ? 'signal' : 'idle');
     const m1p = P(W.rowStart + 1.5, 2.4, W.ground), m2p = P(W.rowStart + 3.5, 2.4, W.ground);   // (dressing the laid stones' face, from the ground before it)
     place(m1, m1p.x, gy(m1p.x, m1p.z), m1p.z, m1p.x - F.n.x, m1p.z - F.n.z); place(m2, m2p.x, gy(m2p.x, m2p.z), m2p.z, m2p.x - F.n.x, m2p.z - F.n.z);
     const pp = P(W.rowStart + W.rowLen + 3.0, 10, W.ground); pile.position.set(pp.x, gy(pp.x, pp.z), pp.z); pile.rotation.y = Math.atan2(F.dir.x, F.dir.z) + Math.PI / 2;

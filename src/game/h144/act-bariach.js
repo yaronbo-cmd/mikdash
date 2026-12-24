@@ -13,6 +13,7 @@ import { makeBariach, BR } from './m-bariach.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, loupe, loupeAt, rightBtn, leftBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
 import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { ambientDmut } from '../dmuyot/index.js';
 
 const LENS = [3, 4, 5, 6, 7];
 const TL_LBL = { cover: 'סוגרים את המכסה', keyUp: 'המפתח פנימה ולמעלה', boltIn: 'הנגר פנימה', keyOut: 'המפתח החוצה', pull: 'מושכים: נעול' };
@@ -56,6 +57,11 @@ export const BARIACH_ACT = {
         }
         V.beam = A.box(13, 0.55, 0.55, Ms.cedarD, 0, 0, 0);
         V.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], FLOOR + 0.15, W4.slab[1]); V.slab.visible = false;
+        // ── bamai-2 ── (one man on each leaf, both palms on it: they hold the gate shut while the boy bolts it)
+        if (HERO_K < 1 && A.lv !== 3) for (const [i, id] of [[0, 'banai-chason'], [1, 'uman-bniya']]) {
+          const sd = i ? 1 : -1, x = F.c + sd * 4.1, g = new A.T.Group(), v = (dx, y) => new A.T.Vector3(x + dx, y, F.zb - F.k * 0.38), R = v(-0.42 * -F.k, FLOOR + 2.15), L = v(0.42 * -F.k, FLOOR + 2.15 + 0.1 * i), H = { R, L, palm: true };
+          g.position.set(x, FLOOR, F.zb + F.k * 1.25); g.rotation.y = Math.atan2(0, -F.k); g.userData.own7 = true; g.userData.dmutAct = 'idle'; g.userData.dmutReach = () => (M.part === 'open' || M.done ? null : H); A.G.add(g); ambientDmut(g, id, 3.5);
+        }
         A.stand = { x: F.c, z: F.inn(9) };
       },
       cam(A) { return gateCam(gk, HERO_K < 1 ? { d: 17, up: 6, ty: FLOOR + 3.4 } : { d: 22, up: 7, ty: FLOOR + 4 }); },

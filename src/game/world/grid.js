@@ -1476,10 +1476,10 @@ const S07 = {
     //  HaMoked from the north)
     open: [[[70.2, 103.2, 54.1], [4, 19, 0]], [[-52.8, 112.6, 2.3], [-81, 28, 70]], [[-125.9, 84.2, 73.9], [-139, 22, 66]], [[-127.9, 108.7, -124], [-160, 23, -70.5]]], openFov: 44,
     // (part 2) the Gazit's play view: from high over the north wall, down on the chol half (the roof is not on yet); its lens (degrees)
-    gazit: [[-81, 44, 59], [-81, 16, 75.5]], gazitFov: 40,
+    gazit: GOVA1 ? [[-81, 38, 54], [-81, 16.5, 74.5]] : [[-81, 44, 59], [-81, 16, 75.5]], gazitFov: 40,
     // (the rows: nearly overhead, the holy half's strip by the line in the frame where the mats wait; from so high a kneeling student
     //  covers only his own place, never the bench behind him)
-    gazitRows: [[-81, 50, 64], [-81, 16, 74.5]],
+    gazitRows: GOVA1 ? [[-81, 41, 54.5], [-81, 16.5, 73.6]] : [[-81, 50, 64], [-81, 16, 74.5]],
     // (part 2) the instruments chambers from inside, at the stand, looking east at the arch against the day (a wide lens: the room is 6
     // deep); Beit HaMoked's great vault from the hall west of ring 1, at the deck's height
     vaultN: [[1.4, 9.6, -20], [8, 10.2, -20]], vaultS: [[1.4, 9.6, 20], [8, 10.2, 20]], vaultFov: 64,

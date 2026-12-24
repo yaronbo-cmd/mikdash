@@ -55,7 +55,7 @@ export const NEILA_ACT = {
             const k = kind(); if (!k) return null;
             if (!cur().includes(':')) {
               if (!A.V10) return null; const r = A.V10.ring; r.updateWorldMatrix(true, false); v.set(0, 0, 0).applyMatrix4(r.matrixWorld);
-              put(W4.slab[0] + 1.25, W4.slab[1] - 0.55, W4.slab[0], W4.slab[1]); q.axis.x = 0; q.axis.y = 0; q.axis.z = 1; q.R.x = q.L.x = v.x; q.R.y = q.L.y = v.y + 0.05; q.R.z = v.z + 0.14; q.L.z = v.z - 0.14; return q;
+              put(W4.slab[0] + 1.0, W4.slab[1] - 0.45, W4.slab[0], W4.slab[1]); q.axis.x = 0; q.axis.y = 0; q.axis.z = 1; q.R.x = q.L.x = v.x; q.R.y = q.L.y = v.y + 0.05; q.R.z = v.z + 0.14; q.L.z = v.z - 0.14; return q;
             }
             if (!Q || gk !== cur().split(':')[0]) return null; const F = frameOf(gk);
             if (k === 'leafA' || k === 'leafB') {

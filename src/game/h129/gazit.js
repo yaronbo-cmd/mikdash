@@ -117,7 +117,7 @@ export const GAZIT = {
     const rows = [[], [], []], scribes = [];
     const slotsOf = (k) => matSeats(mats[k]).filter((_, q) => q % 2 === 0);
     function seatStudents() {
-      for (let k = 0; k < 3; k++) slotsOf(k).forEach((p, q) => { const a = add(p[0], p[1], { col: STUD[(k * 3 + q) % STUD.length] }); if (a) { a.yaw = Math.PI; AC.pose(a, 'sit'); } rows[k].push(a); });
+      for (let k = 0; k < 3; k++) slotsOf(k).forEach((p, q) => { const a = add(p[0], p[1], { col: STUD[(k * 3 + q) % STUD.length] }); if (a) { a.yaw = Math.PI + 0.34 * Math.sin(k * 2.3 + q * 1.7);   /* (bamai-2: each turned his own way, two to one another) */ AC.pose(a, (k * 3 + q) % 4 === 2 ? 'kneel' : 'sit'); } rows[k].push(a); });
       (stands || []).forEach((s, q) => { const a = add(s.x + (s.side === 'W' ? -0.9 : 0.9), s.z, { variant: 'levite', item: 'scroll' }); if (a) { facing(a, s.x, s.z); AC.pose(a, 'lean'); } scribes.push(a); });
     }
     // ── the camera: high over the north wall, a wider lens (the room is 36 amot wide)

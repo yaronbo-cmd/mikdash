@@ -20,6 +20,7 @@
  */
 import { WICK, wickFresh, wickStep, MEASURES, measure, minPours, CLIMB, climbFresh, climbStep, climbQuiet, pourFresh, pourStep, lightOf, grade, qOf, starsOf, lossPts, LOSS, LINES, QUICK } from './model.js';
 import { OR } from '../olam/tnu-or.js'; import { lyingCloth } from '../olam/tnu-props.js';
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { matsL, ladderOf, bowlsOf, menorahMesh, oilDisc, flameMesh, clayBowl, jarMesh, measuresLayout, wicksLayout, brokenJar, boxAt, rod, GFLOOR, SL } from './light3d.js';
 import { createVoices } from '../h129/sound129.js';
 import { card, esc } from '../h129/ui7.js';
@@ -85,7 +86,24 @@ export const LIGHT = {
     const shot = (p, t, d = 1.2) => X.shot(p, t, d);
     /** a close shot of a place, seen from a book camera's side at distance D */
     const closeShot = (aim, from, D, up = 0, d = 1.2) => { const v = [from[0] - aim[0], from[1] - aim[1], from[2] - aim[2]], L = Math.hypot(...v) || 1; shot([aim[0] + (v[0] / L) * D, aim[1] + (v[1] / L) * D + up, aim[2] + (v[2] / L) * D], aim, d); };
-    X.kohen(false);
+    const SEEN = HERO_K < 1 && !!X.hands && lv !== 3; if (!SEEN) X.kohen(false);
+    // ── bamai-2 ── the strip tore itself off the garment and the cups poured by themselves. He stands behind the table facing us: one hand
+    // holds the garment, the other draws the strip; behind the measures' bench he lifts each cup over to the jar
+    const man9 = { R: new T.Vector3(), L: new T.Vector3(), look: new T.Vector3(), feet: { x: 0, z: 0, yaw: Math.PI } };
+    function hands9() {
+      const q = man9, F = q.feet; F.yaw = Math.PI;   // (he faces north, −z: the eye is there)
+      if (A.phase === 'oil' || A.phase === 'oilcard') {
+        let c = null; for (const k of cups) { const g = k.g.position; if (Math.abs(g.x - k.home[0]) + Math.abs(g.y - k.home[1]) + Math.abs(g.z - k.home[2]) > 0.05) c = k; }
+        const bx = ML.bench[0], tx = c ? Math.max(bx - 1.9, Math.min(bx + 1.9, c.g.position.x + 0.3)) : bx + 0.4; F.x += (tx - F.x) * 0.12; F.z = ML.bench[2] + 1.05;
+        if (c) q.R.set(c.g.position.x, c.g.position.y + c.g.userData.s * 0.7, c.g.position.z + c.g.userData.s); else q.R.set(F.x - 0.5, FLOOR + 0.95, ML.bench[2] + 0.42);
+        q.L.set(F.x + 0.5, FLOOR + 0.95, ML.bench[2] + 0.42); q.look.copy(q.R); return q;
+      }
+      if (A.phase !== 'intro' && A.phase !== 'wick' && !(A.phase === 'between' && !S)) return null;
+      F.x = cx + pullDir[0] * 0.15; F.z = cz + 1.2; const hold = q.L, pull = q.R, a = pullDir[0] < 0 ? pull : hold, b = pullDir[0] < 0 ? hold : pull;   // (his right is to the west)
+      const len = WS && strip && strip.visible ? WS.len : 0.02;
+      const ex = edgeX() + pullDir[0] * len, hx = cloth.position.x - pullDir[0] * CL * 0.22; if (pullDir[0] < 0) { a.set(ex, cy + 0.05, edge0Z + 0.1); b.set(hx, cy + 0.05, cz + 0.2); } else { b.set(ex, cy + 0.05, edge0Z + 0.1); a.set(hx, cy + 0.05, cz + 0.2); }
+      q.look.set(ex, cy, edge0Z); return q;
+    }
 
     // ── the boy (a young kohen: the player's own figure in this station) ──
     const boyAdd = (x, z, y = FLOOR) => { if (!AC) return null; const a = AC.add('kohen', x, z, { young: true, scale: 0.8, y, fadeIn: false }); if (a) { a.vis = a.visT = 1; a.gang = 1; } return a; };
@@ -305,7 +323,7 @@ export const LIGHT = {
       A.said.ill = 1; say('climbIll', 3500); ev('ill');
     }
     function goLadder() {
-      A.phase = 'go'; X.hand(null); keepStep('ladder'); labelsOff(); try { SL.cups && SL.cups.forEach((c) => { c.visible = true; }); } catch (e) { /* */ }
+      A.phase = 'go'; X.hand(null); if (SEEN) try { X.hands(null); X.kohen(false); } catch (e) { /* (from here he is the climber on the ladder) */ } keepStep('ladder'); labelsOff(); try { SL.cups && SL.cups.forEach((c) => { c.visible = true; }); } catch (e) { /* */ }
       for (const c of cups) root.remove(c.g); cups = []; if (jarB) { root.remove(jarB); jarB = null; }
       if (boy) boy.visT = boy.vis = 0;
       if (lv >= 2) X.line(LINES.sukkah52b + ' · ' + LIGHT_LINES.place, 5000);
@@ -563,9 +581,9 @@ export const LIGHT = {
     const lightNow = () => { try { const L = X.lookNow(); return L; } catch (e) { return null; } };
 
     return {
-      close: true, hintOnce: true,
+      close: true, hintOnce: true, kohenWorks: SEEN,
       begin() {
-        FG.attach();
+        FG.attach(); if (SEEN) try { man9.feet.x = kept ? ML.bench[0] : cx; X.stages.hero.place({ x: man9.feet.x, z: kept ? ML.bench[2] + 1.05 : cz + 1.2, face: kept ? [ML.bench[0], ML.bench[2]] : [cx, cz] }); X.hands(hands9); } catch (e) { /* */ }
         // which way the strip comes off: toward the screen's right
         if (kept) {
           // (back to the step he had reached: his wicks in the basket, his oil as he measured it)
@@ -613,7 +631,7 @@ export const LIGHT = {
       // (build 130 review: the right mouse button is no hand any more — it stays the look's; one button climbs, see mouseHand)
       holds() { return Object.keys(A.fing).length > 0; },
       end() {
-        X.lookLift(0); FG.detach(); V.stop(); X.hand(null); labelsOff();
+        X.lookLift(0); FG.detach(); V.stop(); X.hand(null); labelsOff(); try { if (X.hands) X.hands(null); } catch (e) { /* */ }
         try { SL.cups && SL.cups.forEach((c) => { c.visible = true; }); } catch (e) { /* */ }
         if (boy) AC.remove(boy); for (const B of others) if (B.a) AC.remove(B.a);
         X.props.remove(root);

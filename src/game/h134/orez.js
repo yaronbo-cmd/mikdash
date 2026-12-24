@@ -20,6 +20,7 @@ import { WORDS, CORNER_OF } from './model.js';
 import { fresh, load, save, lift, drop, step, canClose, full, close, result, ghost, fits, cellsOf, covered, anyLoose, tarShine, secondOnly, sideOf, OK } from './orez-model.js';
 import { orient, N, setOf } from './sets.js';
 import { RING } from './sets.js';
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { mats11, CELL, LAYER_H, cellXZ, pebbleGeo, viewOf } from './look.js';
 export { viewOf };
 import { hornGroup, own, SH11 } from './world.js';
@@ -119,6 +120,13 @@ function makeOrez(m, X, mode) {
   function castMen() { gang.clear(); crew.length = 0; for (const [u, v] of [[1.15, 0.0], [1.15, 0.8]]) { const p = V3c(u, v, Y); const w = gang.add(p.x, p.z, { role: 'hold', crew: 1, fx: h.core[0], fz: h.core[1] }); if (w && w.a) w.a.fixedY = Y; crew.push(w); } }
   // ── the camera: 30° off the vertical, forward along the view's outer axis
   const cam0 = X.camera, fov0 = cam0.fov;
+  // ── bamai-2 ── the pebbles flew into the frame by themselves. He bends over the basket's side of the horn, out of the picture but for his
+  // arms: the right hand carries the pebble that the finger drags, the left rests on the frame's edge
+  const man9 = (() => { const p = V3c(-1.62, -0.42, Y); return { feet: { x: p.x, z: p.z, yaw: Math.atan2(h.core[0] - p.x, h.core[1] - p.z) }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: VW.f[0], y: 0, z: VW.f[1] }, look: new T.Vector3(h.core[0], Y + 0.4, h.core[1]) } }; })();
+  function hands9() {
+    if (A.chain || A.finished || (A.salt && A.salt.on)) return null; const q = man9.q, mm = A.w && A.w.i >= 0 ? MESH[A.w.i] : null;
+    if (mm && mm.visible) { q.R.copy(mm.position); q.R.y += 0.12; } else q.R.copy(V3c(-0.6, -0.28, base() + 0.62)); q.L.copy(V3c(-0.6, 0.36, base() + 0.62)); q.feet = man9.feet; return q;
+  }
   function home(d = 0) {
     lens(X, OA.FOV);
     const [pu, pv] = A.panUV, t = V3c(pu, pv, Y + 0.3), a = (OA.TILT * Math.PI) / 180;
@@ -361,9 +369,9 @@ function makeOrez(m, X, mode) {
     X.hand({ x: mm.position.x, y: mm.position.y, z: mm.position.z }, Math.round((b.x - a.x) * 0.6), Math.round((b.y - a.y) * 0.6));
   }
   return {
-    close: true,
+    close: true, kohenWorks: HERO_K < 1,
     begin() {
-      try { X.kohen(false); } catch (e) { /* (the kohen kneels by the corner, out of the picture: his hands) */ }
+      try { if (HERO_K < 1 && X.hands) { X.stages.hero.place({ x: man9.feet.x, z: man9.feet.z, face: h.core.slice() }); X.hands(hands9); } else X.kohen(false); } catch (e) { /* (the kohen kneels by the corner, out of the picture: his hands) */ }
       castMen(); rebuild(); FG.attach(); home(0.01); X.line('', 0);
       // (build 134, the review: one short line at the start, gone at the first touch)
       if (!resumed && !(HC.salt === 1 && Mo.flawed(c))) { A.first = true; try { X.line(fix ? 'תיקון: אורזים את הקרן מחדש, ואחר כך מחלצים את הגוף' : S.layer >= 2 ? 'כל חלוק על שני חלוקים שמתחתיו: שכבה קשורה' : 'גררו חלוקים מהסל ומלאו את המסגרת. אצבע שנייה: טאפ מסובב, גרירה הופכת', 5000); } catch (e) { /* */ } }
@@ -391,7 +399,7 @@ function makeOrez(m, X, mode) {
     holds() { return !!A.w || !!(A.chain && A.chain.holds()); },
     lensFov: OA.FOV,
     end() {
-      A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0);
+      A.ended = true; try { if (X.hands) X.hands(null); } catch (e) { /* */ } FG.detach(); V.hush(); X.hand(null); lens(X, fov0);
       try { removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey); } catch (e) { /* */ }
       if (A.salt) A.salt.end(); if (A.chain && A.chain.end) A.chain.end();
       try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('horn:' + c, false);

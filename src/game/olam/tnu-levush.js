@@ -58,6 +58,12 @@ export function dressDmut(F, look, o = {}) {
   const add = (x) => { if (x) out.push(x); }, O = look.outfit || {}, fin = (id) => (look.fin && look.fin[id]) || 'ragil';
   const girl = /yalda/.test(F.id || ''), waist = F.id === 'yalda-b' ? 0.2 : 0.12;   // (the girls: a long robe and long sleeves; the boys: to the knee)
   if (o.robe) add(shell(m, girl ? B.robe : B.short, { off: 0.008, color: o.robe, keep: girl ? 'p.y > -0.86 && p.y < 0.6 && !(abs(p.x) > 0.3 && p.y < 0.05)' : 'p.y > -0.4 && p.y < 0.6 && !(abs(p.x) > 0.2 && p.y > 0.0 && p.y < 0.335)' }));
+  const K = look.look, hair = F.id === 'yeled' ? '#6B4A2A' : '#1C1614';   // the look he chose: a young beard, side locks (straight or curled)
+  if (K && K.style === 'beard' && !girl) add(shell(m, B.head, { off: 0.006, color: hair, color2: F.id === 'yeled' ? '#7E5A34' : '#2C2420', rough: 1, keep: 'p.z > -0.05 && p.y < 0.752 + 0.008 * sin(p.x * 190.0 + p.z * 150.0) - 0.075 * smoothstep(0.075, 0.03, abs(p.x)) * step(0.04, p.z) && p.y > 0.645', band: 'sin(p.x * 420.0 + sin(p.y * 160.0) * 2.0 + p.z * 380.0) > 0.35' }));
+  if (K && /^peot/.test(K.style) && !girl) for (const s of [-1, 1]) {
+    const c = K.style === 'peotCurl', P = []; for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * Math.PI * (c ? 9 : 2), r = (c ? 0.0105 : 0.004) * Math.min(1, t * 6); P.push(new T.Vector3(s * (0.112 + 0.02 * t) + Math.cos(a) * r, 0.825 - t * (c ? 0.17 : 0.2), 0.008 + t * 0.03 + Math.sin(a) * r)); }
+    const q = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P), 80, c ? 0.0062 : 0.009, 7), std(hair, { roughness: 1 })); const g = new T.Group(); g.add(q); add(tie(m, /Head$/, g));
+  }
   for (const id of Object.values(O)) {
     if (!id) continue; const C = COL[fin(id)] || COL.ragil, c2 = C.band || C.leather;
     if (id === 'base-band') { if (o.band) add(shell(m, B.head, { off: 0.016, color: o.band, keep: 'abs(p.y - 0.865 - p.z * 0.25) < 0.02' })); }

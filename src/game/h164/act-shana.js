@@ -26,6 +26,7 @@ import { table, tablet, beam, portal, shelf, trestle } from '../olam/tnu-pic.js'
 import { TMUNA, man } from '../dmuyot/tmuna.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP } from './m-shana.js';
+import { parimTable, PARCAM } from './parim9.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, inRect, flame, clamp, feed164 } from './kit164.js';
 
 /* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
@@ -207,9 +208,9 @@ export const SHOEVA_ACT = stationAct({
 /* ───────── ט הפרים ───────── */
 // the round table seen at a slant: the 24 tablets on an ellipse under the hint bar (build 164, the probe: on a circle of H·0.36 round
 // H/2+30 the top tablets lay under the law and the hint, and the days' flags on the ring)
-const TB = (A) => { const ry = (A.H - 210) / 2; return { cx: A.W / 2, cy: 190 + ry, rx: Math.min(A.W * 0.38, 340), ry }; };   // (the top row under the pops' line, y 164)
-const tabAt = (A, i) => { const T = TB(A), a = -Math.PI / 2 + (i * Math.PI * 2) / 24; return { x: T.cx + T.rx * Math.cos(a), y: T.cy + T.ry * Math.sin(a), a }; };
-const sectorOf = (A, f) => { const T = TB(A); let a = Math.atan2((f.y - T.cy) / T.ry, (f.x - T.cx) / T.rx) + Math.PI / 2; if (a < 0) a += Math.PI * 2; return Math.round(a / (Math.PI * 2 / 24)) % 24; };
+const TB = (A) => { if (A.tab3) { const c = A.tab3.c(), t = A.tab3.at(0), r = A.tab3.at(6); return { cx: c.x, cy: c.y, rx: r.x - c.x, ry: c.y - t.y }; } const ry = (A.H - 210) / 2; return { cx: A.W / 2, cy: 190 + ry, rx: Math.min(A.W * 0.38, 340), ry }; };   // (the top row under the pops' line, y 164)
+const tabAt = (A, i) => { if (A.tab3) return A.tab3.at(i); const T = TB(A), a = -Math.PI / 2 + (i * Math.PI * 2) / 24; return { x: T.cx + T.rx * Math.cos(a), y: T.cy + T.ry * Math.sin(a), a }; };
+const sectorOf = (A, f) => { if (A.tab3) return A.tab3.sector(f); const T = TB(A); let a = Math.atan2((f.y - T.cy) / T.ry, (f.x - T.cx) / T.rx) + Math.PI / 2; if (a < 0) a += Math.PI * 2; return Math.round(a / (Math.PI * 2 / 24)) % 24; };
 const TOK = { bull: '🐂', ram: '🐏', goat: '🐐', lamb: '🐑' };
 const dayX = (A, d) => A.W / 2 + (d - 4) * Math.min(80, (A.W - 120) / 8);
 export const PARIM_ACT = stationAct({
@@ -217,8 +218,9 @@ export const PARIM_ACT = stationAct({
   stand: { x: PR.x + 4, z: PR.z - 7 },   // (inside the Gazit: z + 5 stood in the court's north wall)
   model: (lv, n, X) => makeParim({ lv, n, day: feed164(X).day }),
   place: () => ({ x: PR.x, y: PR.y + 2, z: PR.z }),
-  cam: () => PR.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(PR.x + 7, FL, PR.z - 2); },
+  cam: () => (GOVA1 ? PARCAM(PR) : PR.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(PR.x + (GOVA1 ? -1.5 : 7), FL, PR.z - (GOVA1 ? 4 : 2)); if (GOVA1) S.men9 = parimTable(A, S, PR); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     if (D.phase === 'flag') { for (let d = D.day; d <= 7; d++) if (Math.hypot(f.x - dayX(A, d), f.y - TB(A).cy) < 32) { D.flag(d); A.snd('pop'); return null; } if (Math.hypot(f.x - dayX(A, 8), f.y - TB(A).cy) < 32) { D.flag(0); A.snd('pop'); } return null; }
     const tab = () => { for (let i = 0; i < 24; i++) { const p = tabAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 26) return i; } return -1; };
@@ -262,6 +264,11 @@ export const PARIM_ACT = stationAct({
   draw(A, D, S) {
     const { cx, cy, ry } = TB(A), R = ry * 0.8;
     if (D.phase === 'pais' || D.phase === 'one') { A.rr(0, 0, A.W, A.H, 0, 'rgba(10,10,20,.35)'); for (let i = 0; i < 12; i++) A.text('☝', cx - 220 + i * 40, cy, { px: 26, c: D.chosen === ((i * 2) % 24) ? '#FFD24A' : '#FFF6E0' }); if (D.phase === 'one') A.text('🐂', cx, cy - 90, { px: 60 }); return; }
+    if (A.tab3) {   // (the table, its tablets and its figures stand in the world itself: parim9.js)
+      const f = A.has('sow'); if (f) A.disc(f.x, f.y, 22, null, 'rgba(255,226,140,.9)', 4);
+      if (D.phase === 'flag') for (let d = D.day; d <= 8; d++) { A.disc(dayX(A, d), cy, 28, 'rgba(120,90,50,.95)', '#E9C46A', 3); A.text(d === 8 ? '—' : 'אבגדהוז'[d - 1], dayX(A, d), cy, { px: 20 }); }
+      return;
+    }
     const T7 = TNUOT ? TB(A) : null; if (T7) table(A, cx, cy, T7.rx + 42, ry + 30); else A.disc(cx, cy, R * 0.72, 'rgba(150,140,120,.85)', '#5A5040', 4);   // ── tzevet-7 ── (one round table that carries all the tablets)
     const y = D.plan ? D.yesterday() : [], show = D.lv < 3;
     for (let i = 0; i < 24; i++) {
@@ -621,7 +628,7 @@ export const HAKHEL_ACT = stationAct({
     }
     if (S.men9 && (D.phase === 'handoff' || D.phase === 'read')) { const hi = D.stand.indexOf(D.holder()), p = S.fig9(hi), f = A.has('scroll'); S.scroll = f || { x: p.x, y: p.y }; if (f) A.disc(f.x, f.y, 26, null, 'rgba(255,230,140,.8)', 3); return; }   // ── bamai-3 ──
     if (D.phase === 'handoff' || D.phase === 'read') {
-      D.stand.forEach((who, i) => { const p = figAt(A, i), F = FIG[who]; if (TNUOT && TMUNA && man(A, { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'menahel-avoda' }[who], D.holder() === who ? 'greet' : 'idle', p.x, p.y + 92, 168, { ph: i, yaw: 0.2 - i * 0.1 })) { if (who === 'king') A.text('👑', p.x, p.y - 82, { px: 34, stroke: false }); return; } A.rr(p.x - 34, p.y - 10, 68, 90, 18, F.c, who === 'kg' ? '#FFD24A' : '#3A2A10', who === 'kg' ? 4 : 2); A.text(F.i, p.x, p.y - 30, { px: 44, stroke: false }); if (who === 'king') A.text('👑', p.x, p.y - 66, { px: 24, stroke: false }); if (who === 'kg') { A.rr(p.x - 14, p.y + 10, 28, 28, 4, 'rgba(230,190,60,.95)'); A.rr(p.x - 20, p.y - 58, 40, 8, 4, '#FFD24A'); } if (who === 'segan') A.seg({ x: p.x - 30, y: p.y + 40 }, { x: p.x + 30, y: p.y + 40 }, 'rgba(200,60,60,.8)', 3); });
+      D.stand.forEach((who, i) => { const p = figAt(A, i), F = FIG[who]; if (TNUOT && TMUNA && man(A, { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'melech' }[who], D.holder() === who ? 'greet' : 'idle', p.x, p.y + 92, 168, { ph: i, yaw: 0.2 - i * 0.1 })) { if (who === 'king') A.text('👑', p.x, p.y - 82, { px: 34, stroke: false }); return; } A.rr(p.x - 34, p.y - 10, 68, 90, 18, F.c, who === 'kg' ? '#FFD24A' : '#3A2A10', who === 'kg' ? 4 : 2); A.text(F.i, p.x, p.y - 30, { px: 44, stroke: false }); if (who === 'king') A.text('👑', p.x, p.y - 66, { px: 24, stroke: false }); if (who === 'kg') { A.rr(p.x - 14, p.y + 10, 28, 28, 4, 'rgba(230,190,60,.95)'); A.rr(p.x - 20, p.y - 58, 40, 8, 4, '#FFD24A'); } if (who === 'segan') A.seg({ x: p.x - 30, y: p.y + 40 }, { x: p.x + 30, y: p.y + 40 }, 'rgba(200,60,60,.8)', 3); });
       const hi = D.stand.indexOf(D.holder()), hp = figAt(A, hi), f = A.has('scroll');
       S.scroll = f || { x: hp.x, y: hp.y + 30 };
       A.rr(S.scroll.x - 26, S.scroll.y - 14, 52, 28, 12, '#F4EEDD', '#8A6A3A', 3);

@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import '../../src/game/dmuyot/files.js';
+import { createDmut } from '../../src/game/dmuyot/index.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+window.lab = async (kind, list, acts, o = {}) => {
+  const W = o.W || 1600, H = o.H || 800, r = window.__r || (window.__r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })); r.setSize(W, H); r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+  const s = new THREE.Scene(); s.background = new THREE.Color('#cfd8e0'); s.add(new THREE.HemisphereLight('#ffffff', '#b8a888', 1.6)); const d = new THREE.DirectionalLight('#fff2d8', 2.4); d.position.set(5, 12, 9); d.castShadow = true; s.add(d); const f = new THREE.Mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#cdbf9f' })); f.receiveShadow = true; s.add(f);
+  if (kind === 'fig') { const F = list.map((id, i) => { const q = createDmut(id, { scene: s, visible: true, vary: false, life: false }); q.root.position.set((i - (list.length - 1) / 2) * (o.gap || 2.4), 0, 0); q.root.rotation.y = o.yaw || 0; return q; }); for (let i = 0; i < 200 && !F.every((q) => q.loaded); i++) await new Promise((k) => setTimeout(k, 50)); F.forEach((q, i) => q.play(acts[i % acts.length])); for (let i = 0; i < (o.n || 24); i++) F.forEach((q) => q.update(0.05)); window.__info = F.map((q) => q.clips && q.clips.length); }
+  else { const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); let x = 0; for (const u of list) { const g = await L.loadAsync(u); const b = new THREE.Box3().setFromObject(g.scene), z = b.getSize(new THREE.Vector3()), k = (o.h || 6) / z.y; g.scene.scale.setScalar(k); g.scene.position.set(x + z.x * k / 2 - (b.min.x + z.x / 2) * k, -b.min.y * k, 0); g.scene.rotation.y = 0; x += z.x * k + 1; g.scene.traverse((m) => { if (m.isMesh) m.castShadow = true; }); s.add(g.scene); window.__info = (window.__info || []); window.__info.push(z.toArray().map((v) => +v.toFixed(2))); } s.children.forEach((c) => { if (c.type === 'Group') c.position.x -= x / 2; }); }
+  const c = new THREE.PerspectiveCamera(o.fov || 30, W / H, 0.1, 500); c.position.set(...(o.eye || [0, 4, 24])); c.lookAt(...(o.aim || [0, 2, 0])); r.render(s, c); return JSON.stringify(window.__info);
+};

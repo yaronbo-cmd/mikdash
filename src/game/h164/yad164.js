@@ -22,6 +22,7 @@ export function bikurimMen(A, S, D0, P) {
   const flt = kohenMesh(A, { robe: '#8A6AA0', id: 'ole-regel-kehe' }), Hf = hands(T, flt), reed = new T.Mesh(new T.CylinderGeometry(0.03, 0.04, 1.0, 10), new T.MeshStandardMaterial({ color: '#C9A868', roughness: 0.7 })); A.G.add(reed);
   const ox = new T.Group(); A.G.add(ox); try { ambientDmut(ox, 'shor-masa', 3.4); } catch (e) { /* */ } ox.userData.own7 = true;
   const tab = bikurimTable(A, S, D0, P, D0.mat); let b = null, kind = null, t = 0, w = new T.Vector3(), o = new T.Vector3(), camT = 0; const up = new T.Vector3(0, 1, 0), v = new T.Vector3(), cam = NACHCAM(P); let shot = false;
+  k.position.set(P.x, FL, P.z + 4.25); c.position.set(P.x + 4.6, FL, P.z + 5.1);
   return (dt, D, X) => {
     t += dt; if (kind !== D.basket) { kind = D.basket; if (b) A.G.remove(b); b = basket(T, D.basket === 'zahav', 0.62); A.G.add(b); }
     const road = D.phase === 'carry', near = D.phase === 'read' || D.phase === 'wave' || D.done || D.phase === 'end'; for (const q of pals) { q.m.visible = q.b.visible = road; } flt.visible = reed.visible = ox.visible = road; k.visible = b.visible = road || near;
@@ -45,7 +46,7 @@ export function bikurimMen(A, S, D0, P) {
 
 /* ── Hakhel: the five stand on the platform in their own clothes; the scroll goes from two hands to two hands, and the king reads it to the
  *   nation from the platform's edge (Sotah 7:8). They were five pictures and a paper strip on the glass ── */
-const WHO5 = { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'menahel-avoda' };
+const WHO5 = { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'melech' };
 export const HAKCAM = (B, y) => ({ eye: [B.x + 11.2, y + 6.1, B.z + 4.6], aim: [B.x + 0.7, y + 3.9, B.z] });
 export function hakhelMen(A, S, D0, B, floor) {
   const T = A.T, Y = floor + 2.14, X0 = B.x + 0.7, M = D0.stand.map((who, i) => { const k = kohenMesh(A, { id: WHO5[who], robe: who === 'segan' || who === 'kg' ? undefined : '#6A4A8A' }), z = B.z - (i - 2) * 1.22; k.position.set(X0, Y, z); k.rotation.y = Math.PI / 2; return { who, k, z, H: hands(T, k), u: 0 }; });
@@ -88,10 +89,10 @@ export function kupotMan(A, S, KU, Y) {
 export const SALCAM = (P) => ({ eye: [P.x + 0.5, FL + 5.0, P.z + 12.4], aim: [P.x, FL + 2.0, P.z + 6.2] });
 const KINDS7 = {
   seorim: { c: '#C9A24E', ear: 1 }, chitim: { c: '#D9B563', ear: 1 }, zeitim: { c: '#5C6B2C', r: 0.052, n: 26, sq: 1.3 }, tmarim: { c: '#5A2E16', r: 0.058, n: 24, sq: 1.5 },
-  rimonim: { c: '#A8281F', r: 0.15, n: 7, sq: 0.95, crown: 1 }, teenim: { c: '#4B2A52', r: 0.095, n: 13, sq: 1.15, stem: 1 }, anavim: { c: '#3A1F48', r: 0.05, n: 34, sq: 1, vine: 1 },
+  rimonim: { c: '#8E2A20', r: 0.13, n: 8, sq: 0.95, crown: 1 }, teenim: { c: '#3E2440', r: 0.085, n: 13, sq: 1.15, stem: 1 }, anavim: { c: '#33203E', r: 0.045, n: 34, sq: 1, vine: 1 },
 };
 function heap(T, kind, R) {
-  const q = KINDS7[kind], g = new T.Group(), m = new T.MeshStandardMaterial({ color: q.c, roughness: q.ear ? 0.8 : 0.42 }), rnd = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };
+  const q = KINDS7[kind], g = new T.Group(), m = new T.MeshStandardMaterial({ color: q.c, roughness: q.ear ? 0.85 : 0.6 }), rnd = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };
   if (q.ear) {   // two hands' full of ears lying side by side, bound with a straw
     const ear = new T.LatheGeometry([[0, 0], [0.028, 0.03], [0.04, 0.12], [0.03, 0.22], [0, 0.28]].map((v) => new T.Vector2(...v)), 7), st = new T.CylinderGeometry(0.008, 0.008, 0.5, 5); const awn = new T.ConeGeometry(0.016, 0.2, 4);
     for (let i = 0; i < 17; i++) { const e = new T.Group(), a = new T.Mesh(ear, m), s = new T.Mesh(st, m), w = new T.Mesh(awn, m); a.position.y = 0.25; w.position.y = kind === 'seorim' ? 0.6 : 0.55; s.position.y = 0; e.add(a, s, w); const u = (i % 6) / 5 - 0.5; e.position.set(u * R * 1.3, 0.05 + 0.055 * Math.floor(i / 6), 0.05 * (rnd(i) - 0.5)); e.rotation.set(-Math.PI / 2 + 0.1 * (rnd(i + 5) - 0.5), 0, u * 0.7 + 0.1 * (rnd(i + 9) - 0.5)); e.traverse((o) => { o.castShadow = true; }); g.add(e); }

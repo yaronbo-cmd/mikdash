@@ -28,7 +28,7 @@ export function createYafo7({ X, floor }) {
 
   /* ── the caravan ── */
   const C = new THREE.Group(); C.visible = false; G.add(C);
-  const IDS = ['banai-chason', 'naar-avoda', 'uman-bniya', 'naar-zakan-avoda', 'banai-chason', 'uman-bniya'];
+  const IDS = ['yamai', 'banai-chason', 'yamai', 'naar-avoda', 'uman-bniya', 'naar-zakan-avoda', 'banai-chason', 'uman-bniya'];
   // three beams, a man at each end: [back along the road, aside]
   const PAIRS = [0, 1, 2].map((i) => { const side = i % 2 ? 1.1 : -1.1, at = 4 + i * 9.4; const f = man(C, IDS[i * 2], 0, 0, 0, null), b = man(C, IDS[i * 2 + 1], 0, 0, 0, null);
     const log = mesh(C, new THREE.CylinderGeometry(0.3, 0.36, 8.6, 10).rotateX(Math.PI / 2), W.log, 0, 0, 0); return { f, b, log, at, side }; });

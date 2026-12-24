@@ -31,9 +31,9 @@ export function hamonOn() { try { return !/[?&#]hamon=0\b/.test(String(location.
 
 const PIL = ['#8C5A3C', '#3F5F8C', '#7A3E3E', '#C9A66B', '#556B3A', '#E0D7C5', '#6B4E7A', '#B55A3A', '#D8C9A8', '#9E7B4F'];
 const SELLERS = ['socher', 'ole-regel-zaken', 'menahel-avoda'];
-const PORTERS = ['banai-chason', 'ole-regel-kehe', 'uman-bniya'];
-const KOHEN_IDS = ['kohen-tzair-bahir', 'kohen-tzair-kehe', 'kohen-shura', 'naar-kehuna'];   // ── tzevet-4 ──
-const CREW_IDS = ['banai-chason', 'uman-bniya', 'naar-avoda', 'banai-chason', 'uman-bniya', 'banai-chason', 'naar-avoda']   /* (menahel-avoda's striped robe read as a pilgrim) */;   // ── prusa1 ── (work clothes only: the robed pilgrims' faces read as passers-by in the quarry) ── /prusa1 ──   // ── m168n ── (stage 1's crews: the builders' faces)
+const PORTERS = ['banai-tzair-yarok', 'ole-regel-kehe', 'uman-bniya', 'banai-chason'];
+const KOHEN_IDS = ['kohen-tzair-bahir', 'kohen-tzair-kehe', 'kohen-shura', 'naar-kehuna', 'kohen-zaken'];   // ── tzevet-4 ──
+const CREW_IDS = ['banai-tzair', 'uman-bniya', 'banai-tzair-kachol', 'banai-chason', 'banai-tzair-adom', 'naar-avoda', 'banai-tzair-yarok', 'banai-zaken']   /* (menahel-avoda's striped robe read as a pilgrim) */;   // ── prusa1 ── (work clothes only: the robed pilgrims' faces read as passers-by in the quarry) ── /prusa1 ──   // ── m168n ── (stage 1's crews: the builders' faces)
 
 export function createHamon({ scene, camera: cam0, life, crews, createActors }) {
   let camera = cam0;

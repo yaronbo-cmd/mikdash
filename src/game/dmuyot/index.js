@@ -18,6 +18,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { GOVA, dmutOn } from './gova.js';
+import { arbaClips } from './arba.js';
 import { TNUOT, cutActs, CUT, LEAN, FIST } from './tnuot.js';   // ── tzevet-7 ── (the acts cut from our own clips)
 import { YAD, curl } from './yad.js';   // ── tzevet-7 ──
 import { giborA } from './gibor.js';   // ── m168h ── the player's own figure never walks in the crowd
@@ -38,7 +39,7 @@ export const DMUT = Object.freeze({
   // ── m168d ── the animals (v3: a four-legged rig, 6 clips; ירון 13.12: "החיות אינן נראות טבעיות", no motion): animal: true
   // ── m168e ── ירון 14.12: the lamb's fawn_idle01 sniff folds its head into its body ("טו מאצ'") → never for the lamb (skip);
   // the goat also white, brown and spotted: the same model, its texture recoloured in code (TINT); the two birds (no clips: tziporim.js)
-  keves: { he: 'כבש (איל)', role: 'animal', animal: true, skip: ['fawn_idle01'] }, par: { he: 'פר', role: 'animal', animal: true },
+  keves: { he: 'כבש (איל)', role: 'animal', animal: true, arba: true }, 'keves-v3': { he: 'כבש (הקודם)', role: 'animal', animal: true, skip: ['fawn_idle01'] }, par: { he: 'פר', role: 'animal', animal: true },
   chamor: { he: 'חמור', role: 'animal', animal: true }, gamal: { he: 'גמל', role: 'animal', animal: true },   // ── bamai-30 ──
   sair: { he: 'שעיר', role: 'animal', animal: true }, 'shor-masa': { he: 'שור משא', role: 'animal', animal: true },
   'sair-lavan': { he: 'שעיר לבן', role: 'animal', animal: true, file: 'sair', tint: 'lavan' },
@@ -63,6 +64,14 @@ export const DMUT = Object.freeze({
   'yeled-kehe': { he: 'ילד, עור כהה', role: 'olah', scale: 0.72 }, 'yalda-a': { he: 'ילדה', role: 'olah', female: true, scale: 0.72 },
   'yalda-b': { he: 'ילדה, עור כהה', role: 'olah', female: true, scale: 0.72 },
   'kohen-tzair-bahir': { he: 'כהן צעיר', role: 'kohen' }, 'kohen-tzair-kehe': { he: 'כהן צעיר, עור כהה', role: 'kohen' },
+  // ── yaron 25.12.2026 ("מאשר") ── eight new people. Their files carry only the walk and the run; every other act comes from the figure named in `acts`
+  // (the same skeleton; lend() below), and the young builder goes about in three more colours of tunic
+  'levi-tzair': { he: 'לוי צעיר', role: 'levi', acts: 'levi-meshorer' }, 'kohen-zaken': { he: 'כהן זקן', role: 'kohen', acts: 'levi-meshorer' },
+  'banai-zaken': { he: 'רב־בנאים זקן', role: 'uman', acts: 'levi-meshorer' }, 'banai-tzair': { he: 'בנאי צעיר', role: 'avoda', acts: 'levi-meshorer' },
+  'banai-tzair-kachol': { he: 'בנאי צעיר, כותונת כחולה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bKachol' }, 'banai-tzair-adom': { he: 'בנאי צעיר, כותונת אדמדמה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bAdom' },
+  'banai-tzair-yarok': { he: 'בנאי צעיר, כותונת ירקרקה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bYarok' },
+  'isha-tzeira': { he: 'אישה צעירה', role: 'olah', female: true, acts: 'levi-meshorer' }, 'isha-zkena': { he: 'אישה זקנה', role: 'olah', female: true, acts: 'levi-meshorer' },
+  melech: { he: 'המלך בהקהל', role: 'melech', acts: 'levi-meshorer' }, yamai: { he: 'ימאי מיפו', role: 'yamai', acts: 'levi-meshorer' },
 });
 
 /** act → the clip's name (the first one the figure has). The v3 files (Meshy thread, 13.12) add Idle, Kneel_Both_Knees (כריעה,
@@ -186,6 +195,8 @@ function hash2(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; r
 function vnoise(x, y) { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
   return (hash2(ix, iy) * (1 - u) + hash2(ix + 1, iy) * u) * (1 - v) + (hash2(ix, iy + 1) * (1 - u) + hash2(ix + 1, iy + 1) * u) * v; }
 export function tintPixels(px, W, H, kind) {   // px: RGBA bytes (sRGB) → recoloured in place
+  const CLOTH = { bKachol: [0.42, 0.54, 0.68], bAdom: [0.72, 0.42, 0.33], bYarok: [0.52, 0.58, 0.4] }[kind];   // ── yaron 25.12 ── ("the builder in several colours": only the pale linen takes the dye, not the skin, the belt or the beard)
+  if (CLOTH) { const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; for (let i = 0; i < W * H * 4; i += 4) { const r = px[i], g = px[i + 1], b = px[i + 2], mx = Math.max(r, g, b), L = mx / 255, sat = mx ? (mx - Math.min(r, g, b)) / mx : 0, w = sm(0.42, 0.6, L) * (1 - sm(0.3, 0.42, sat)); if (w < 0.004) continue; for (let c = 0; c < 3; c++) px[i + c] = Math.round(px[i + c] * (1 - w) + w * 255 * Math.min(1, L * 1.12) * CLOTH[c]); } return px; }
   const T = TINTS[kind]; if (!T) return px;
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -225,13 +236,32 @@ export function loadDmut(id) {
         g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = !TZ5; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
         const clips = {}; for (const c of g.animations) { pinRoot(c); if (c.name === 'Idle') calmIdle(c); clips[c.name] = c; }
         cutActs(clips);   // ── tzevet-7 ──
-        if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
-        res({ scene: g.scene, clips, h });
+        if (R.arba) Object.assign(clips, arbaClips(g.scene) || {});
+        const done = () => { if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene); res({ scene: g.scene, clips, h }); };
+        if (R.acts && R.acts !== id) loadDmut(R.acts).then((d) => { try { lend(d.clips, clips); } catch (e) { console.warn('[dmut] lend', id, e); } done(); }, done); else done();
       }, (e) => rej(e));
     } catch (e) { rej(e); }
   });
   CACHE.set(id, p);
   return p;
+}
+
+/** ── yaron 25.12.2026 ── the acts of one figure on another of the same skeleton. Both have the walk, made by the same hand for each body: at every
+ *  moment of it each bone of the one stands off the other's by the same small turn (measured: it holds within 1–5°), so that turn, taken from the walk,
+ *  is what every other act needs. The hips' height goes by the two walks' heights */
+function lend(from, to) {
+  const A = from.Walking, B = to.Walking; if (!A || !B) return; const Q = THREE.Quaternion, off = {}, find = (c, n) => c.tracks.find((t) => t.name === n); let hy = 1, hx = 0, hz = 0;
+  for (const t of B.tracks) {
+    const a = find(A, t.name); if (!a) continue;
+    if (t.name.endsWith('.quaternion')) { const s = [0, 0, 0, 0], p = new Q(), q = new Q(), n = Math.min(a.times.length, t.times.length); let r = null; for (let i = 0; i < n; i++) { p.fromArray(a.values, i * 4).normalize().invert(); q.fromArray(t.values, i * 4).normalize(); p.multiply(q); if (r && r.dot(p) < 0) p.set(-p.x, -p.y, -p.z, -p.w); if (!r) r = p.clone(); s[0] += p.x; s[1] += p.y; s[2] += p.z; s[3] += p.w; } off[t.name] = new Q(...s).normalize(); }
+    else if (t.name === BONE.hips + '.position') { const mean = (v) => { let m = 0; for (let i = 1; i < v.length; i += 3) m += v[i]; return m / (v.length / 3); }; hy = mean(t.values) / mean(a.values); hx = t.values[0]; hz = t.values[2]; }
+  }
+  const q = new Q();
+  for (const k in from) {
+    if (to[k]) continue; const src = from[k], tr = [];
+    for (const t of src.tracks) { const c = t.clone(); if (t.name.endsWith('.quaternion')) { const o = off[t.name]; if (o) for (let i = 0; i < c.values.length; i += 4) { q.fromArray(c.values, i).multiply(o).toArray(c.values, i); } } else if (t.name === BONE.hips + '.position') { for (let i = 0; i < c.values.length; i += 3) { c.values[i] = hx; c.values[i + 1] *= hy; c.values[i + 2] = hz; } } else if (t.name.endsWith('.position')) continue; tr.push(c); }
+    to[k] = new THREE.AnimationClip(src.name, src.duration, tr);
+  }
 }
 
 /** the game moves the figure: a clip that walks its hips away (the prostration, the push) keeps them over the feet — every
@@ -464,11 +494,11 @@ export function createDmut(id, o = {}) {
 
 /** a figure for a role (the crews, the shift, the pilgrims): the ids that fit, chosen by a seed so a person keeps his face */
 export const ROLE_IDS = Object.freeze({
-  kohen: ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'],
+  kohen: ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna', 'kohen-zaken'],
   gadol: ['kohen-gadol-zahav'], 'gadol-lavan': ['kohen-gadol-lavan'],
-  memune: ['kohen-memune'], levi: ['levi-meshorer', 'levi-shoer'],
-  avoda: ['uman-bniya', 'naar-avoda', 'naar-zakan-avoda', 'banai-chason'], uman: ['uman-bniya'], menahel: ['menahel-avoda'],
-  olah: ['ole-regel', 'olat-regel', 'naara-chag', 'ole-regel-kehe', 'ole-regel-zaken', 'isha-ola-regel', 'yeled', 'yeled-kehe', 'yalda-a', 'yalda-b'], socher: ['socher'],
+  memune: ['kohen-memune'], levi: ['levi-meshorer', 'levi-tzair', 'levi-shoer'],
+  avoda: ['uman-bniya', 'naar-avoda', 'naar-zakan-avoda', 'banai-chason', 'banai-tzair', 'banai-tzair-kachol', 'banai-tzair-adom', 'banai-tzair-yarok'], uman: ['uman-bniya', 'banai-zaken'], menahel: ['menahel-avoda'],
+  olah: ['ole-regel', 'olat-regel', 'naara-chag', 'ole-regel-kehe', 'ole-regel-zaken', 'isha-ola-regel', 'yeled', 'yeled-kehe', 'yalda-a', 'yalda-b', 'isha-tzeira', 'isha-zkena'], socher: ['socher'],
 });
 export function idFor(role, seed = 0) { let L = ROLE_IDS[role] || ROLE_IDS.kohen; const me = giborA(); if (L.includes(me) && L.length > 1) L = L.filter((x) => x !== me); return L[Math.abs(seed | 0) % L.length]; }   // ── m168h ── not the player's face
 

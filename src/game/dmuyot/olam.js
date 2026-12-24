@@ -20,7 +20,9 @@ const PLACED = [];
 const NAME5 = { 'c75-agala': '75-agala-v4', 'sho-shor': '22-shor-masa', 'kev-keves': '18-keves' };
 const here = (st) => !st || !globalThis.__HAMON_STG || st.includes(globalThis.__HAMON_STG);
 const mat5 = new Map(), M5 = (c) => { if (!mat5.has(c)) mat5.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.92 })); return mat5.get(c); };
+const DUCHAN = { 'awn-lechem': '113-duchan-lechem-v1', 'awn-peirot': '114-duchan-peirot-v1', 'awn-bad': '115-duchan-bad-v1' }, YARON25 = !/[?&#]duchan=0\b/.test(String(location.search) + String(location.hash));   // ── yaron 25.12 ── (the approved stalls of bread, fruit and cloth in the old stalls' addresses; ?duchan=0 = the ones built here)
 function own5(file, h, yaw) {
+  if (YARON25 && DUCHAN[file]) return kliMesh(DUCHAN[file], { h, yaw });
   if (!/^(awn|log|c7o)-/.test(file)) return null;
   const G = new THREE.Group(), S = new THREE.Group(); S.rotation.y = yaw; G.add(S); G.name = 'kli-' + file; G.userData.kli = { id: file, loaded: true, err: null, ready: Promise.resolve() };
   const add = (geo, c, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(geo, M5(c)); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = m.receiveShadow = true; S.add(m); return m; };

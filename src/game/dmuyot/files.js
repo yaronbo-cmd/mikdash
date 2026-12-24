@@ -29,6 +29,14 @@ import F88 from '../../../assets/dmuyot/88-yeled-kehe-v1.glb';
 import F89 from '../../../assets/dmuyot/89-yalda-a-v1.glb';
 import F90 from '../../../assets/dmuyot/90-yalda-b-v1.glb';
 import F91 from '../../../assets/dmuyot/91-kohen-tzair-bahir-v1.glb';
+import F101 from '../../../assets/dmuyot/101-levi-tzair-v1.glb';   // ── yaron 25.12.2026 ── the eight figures he approved (docs/brainstorm/tzevet/35)
+import F102 from '../../../assets/dmuyot/102-kohen-zaken-v1.glb';
+import F103 from '../../../assets/dmuyot/103-banai-zaken-v1.glb';
+import F104 from '../../../assets/dmuyot/104-banai-tzair-v1.glb';
+import F105 from '../../../assets/dmuyot/105-isha-tzeira-v1.glb';
+import F106 from '../../../assets/dmuyot/106-isha-zkena-v1.glb';
+import F107 from '../../../assets/dmuyot/107-melech-v1.glb';
+import F108 from '../../../assets/dmuyot/108-yamai-v1.glb';
 import F92 from '../../../assets/dmuyot/92-kohen-tzair-kehe-v1.glb';
 
 // ── the vessels and animals (dmuyot/kelim.js) ──
@@ -56,6 +64,7 @@ import S94 from '../../../assets/kelim/94-delet-nikanor-v1.glb';
 import K80 from '../../../assets/kelim/80-lechem-hapanim-v1.glb';   // ── m168f ── the showbread loaf (Menachot 94b: an open box, four horns)
 
 import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
+import A109 from '../../../assets/dmuyot/chayot/109-keves-tzair-v1.glb';   // ── yaron 25.12 ── the approved yearling lamb
 import A19 from '../../../assets/dmuyot/chayot/19-par-v4.glb';   // ── m168f ── v4: the heavy, muscular bull (ירון: v3 "נראה יותר כמו סוס"; 19-par-v3.glb kept)
 import A97 from '../../../assets/dmuyot/chayot/97-chamor-v1.glb';   // ── bamai-30 ── (the donkey and the camel that walk)
 import A98 from '../../../assets/dmuyot/chayot/98-gamal-v1.glb';
@@ -64,6 +73,12 @@ import A22 from '../../../assets/dmuyot/chayot/22-shor-masa-v3.glb';
 import A21 from '../../../assets/dmuyot/chayot/21-tor-v3.glb';   // ── m168e ── the turtledove and the rock pigeon (a Smart Rig, no clips: tziporim.js moves them)
 import A21b from '../../../assets/dmuyot/chayot/21b-ben-yona-v3.glb';
 // ── m168g ── the world's props from the Meshy community (free, CC0; dmuyot/olam.js, places BOOK.olam)
+import O110 from '../../../assets/olam/110-bayit-koma-v1.glb';
+import O111 from '../../../assets/olam/111-bayit-chatzer-v1.glb';
+import O112 from '../../../assets/olam/112-chanut-v1.glb';
+import O113 from '../../../assets/olam/113-duchan-lechem-v1.glb';
+import O114 from '../../../assets/olam/114-duchan-peirot-v1.glb';
+import O115 from '../../../assets/olam/115-duchan-bad-v1.glb';
 import O01 from '../../../assets/olam/k01-duchan-dagim.glb';
 import O02 from '../../../assets/olam/k02-duchan-kadim.glb';
 import O03 from '../../../assets/olam/k03-beit-melacha.glb';
@@ -130,7 +145,7 @@ import B77 from '../../../assets/kelim/77-chatzuvat-harama-v3.glb';
 import B78 from '../../../assets/kelim/78-kanenet-v3.glb';
 import B79 from '../../../assets/kelim/79-mizchelet-avanim-v3.glb';
 globalThis.__DMUT_FILES = {
-  keves: A18, par: A19, sair: A20, 'shor-masa': A22, chamor: A97, gamal: A98, tor: A21, 'ben-yona': A21b,   // ── m168d ──
+  keves: A109, 'keves-v3': A18, par: A19, sair: A20, 'shor-masa': A22, chamor: A97, gamal: A98, tor: A21, 'ben-yona': A21b,   // ── m168d ──
   'naar-avoda': F01,
   'naara-avoda': F02,
   'naar-kehuna': F03,
@@ -149,6 +164,7 @@ globalThis.__DMUT_FILES = {
   'ole-regel': F16,
   'olat-regel': F17,
   'ole-regel-kehe': F83, 'ole-regel-zaken': F84, 'isha-ola-regel': F85, yeled: F86, 'banai-chason': F87,   // ── m168f ──
+  'levi-tzair': F101, 'kohen-zaken': F102, 'banai-zaken': F103, 'banai-tzair': F104, 'isha-tzeira': F105, 'isha-zkena': F106, melech: F107, yamai: F108,   // ── yaron 25.12 ──
   'yeled-kehe': F88, 'yalda-a': F89, 'yalda-b': F90, 'kohen-tzair-bahir': F91, 'kohen-tzair-kehe': F92,   // ── m168h ──
 };
 
@@ -165,6 +181,12 @@ globalThis.__KELIM_FILES = {
   '93-oniyat-nikanor-v1': S93, '94-delet-nikanor-v1': S94,   // ── m168l ──
   'k95-etz-teena': O95, 'k96-etz-rimon': O96,   // ── m168k ──
   '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30, '33-teriz-v4': T33,   // ── m168j ──
+  '110-bayit-koma-v1': O110,
+  '111-bayit-chatzer-v1': O111,
+  '112-chanut-v1': O112,
+  '113-duchan-lechem-v1': O113,
+  '114-duchan-peirot-v1': O114,
+  '115-duchan-bad-v1': O115,
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
   'k13-chamor-ritma': O13, 'k19-beer-even': O19, 'k20-bayit-even': O20, 'k21-bayit-chatzer': O21, 'k37-rechayim-gdolot': O37, 'k38-rechayim-yad': O38, 'k39-ohel-pasim': O39, 'k41-ohel-shachor': O41,   // ── m168n ──
   '27-masor-v4': V27, '28-garzen-v4': V28, '29-kne-mida-v4': V29, '35-kad-mayim-v4': V35, '36-sulam-v4': V36, '37-alunka-v4': V37, '38-galgelet-v4': V38, '39-kaf-tayachim-v4': V39, '40-et-v4': V40, '41-megila-v4': V41, '42-mizrak-v3': V42, '43-machta-v3': V43, '44-mazleg-v4': V44, '45-mafteach-v3': V45, '46-kaf-v4': V46, '47-bazach-v3': V47, '48-teni-v3': V48, '49-kuz-v3': V49, '50-tzlochit-v3': V50, '51-sefel-v3': V51, '52-kad-shemen-v3': V52, '54-psachter-v3': V54, '55-magrefa-v3': V55, '56-sakin-v3': V56, '57-kalpi-v3': V57, '58-chatzotzra-v3': V58, '59-shofar-v4': V59, '64-avuka-v3': V64, '65-lulav-v3': V65, '71-shulchan-shayish-v3': V71, '76-shofar-nedava-v3': V76, '81-dfus-lechem-hapanim-v1': V81, '82-tanur-v1': V82,   // ── tzevet-9 ──

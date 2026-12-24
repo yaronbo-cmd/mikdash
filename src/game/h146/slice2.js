@@ -4,10 +4,12 @@
  *   const C = makeCrew(A, X);  C.man(key, id, act, tool) · C.put(key, p, look) · C.act(key, act) · C.say(key, text) · C.frame(dt) · C.dispose()
  * ?slice1=0 (the same switch as stage 1): build 146 as it was. ── /prusa2 ── */
 import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
 import * as THREE from 'three';
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 
+const LOADED = new Set(['carry', 'pull', 'haul', 'push']);   // (he walks as he works)
 export function makeCrew(A, X, o = {}) {
   const G = A.G, H0 = o.height || GOVA.adam, S = { t: 0, men: {}, said: {}, until: 0, el: null, cheerT: 0 };
   globalThis.__SLICE_INWORLD = (globalThis.__SLICE_INWORLD || 0) + 1;   // (no full-screen word: the crew cheers in the world)
@@ -21,9 +23,20 @@ export function makeCrew(A, X, o = {}) {
       const F = createDmut(id, { scene: G, height: H0, act, crew: true }); F.ready.then(() => { F.play(act); F.__tool = tool; F.__toolN = 3; }).catch(() => {});   // (the tool goes on after a few frames: the body is sized on its first update, and the hand's scale is read after that)
       S.men[key] = F; return F;
     },
-    put(key, p, look) { const F = S.men[key]; if (!F || !p) return; F.root.position.set(p.x, p.y, p.z); if (look) F.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); },
-    act(key, act) { const F = S.men[key]; if (!F || S.cheerT > 0) return; try { if (F.state().act !== act) F.play(act); } catch (e) { /* */ } },
-    cheer(keys) { for (const k of keys || Object.keys(S.men)) try { S.men[k].play('cheer', { restart: true, once: true }); } catch (e) { /* */ } S.cheerT = 1.8; },
+    put(key, p, look) {
+      const F = S.men[key]; if (!F || !p) return;
+      // ── tzevet-8 ── (R39: a man whose place is more than an amah away WALKS there, he does not jump; on another level he is simply set)
+      if (TNUOT) {
+        const c = F.root.position, L = Math.hypot(p.x - c.x, p.z - c.z), W = F.__w;
+        if (F.__set && (W || (L > 1 && L < 60)) && Math.abs(p.y - c.y) < 2.5) { F.__w = { x: p.x, y: p.y, z: p.z, look: look ? { x: look.x, z: look.z } : null, v: W ? W.v : Math.max(4.5, L / 2.5), act: W ? W.act : F.state().act }; return; }
+        F.__set = true; F.__w = null;
+      }
+      F.root.position.set(p.x, p.y, p.z); if (look) F.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); },
+    act(key, act) { const F = S.men[key]; if (!F || S.cheerT > 0) return; if (F.__w) { F.__w.act = act; return; } try { if (F.state().act !== act) F.play(act); } catch (e) { /* */ } },
+    cheer(keys) {
+      // ── tzevet-8 ── (R38: joy runs from man to man, 0–0.9 s apart; one in two lifts his arms, the other looks up and nods, then all go on)
+      if (TNUOT) { (keys || Object.keys(S.men)).forEach((k, i) => { const F = S.men[k]; if (F && !F.__w) F.__joy = { t: i === 0 ? 0.05 : ((i * 0.37) % 0.9) + 0.1, act: i % 2 ? 'signal' : 'cheer', back: F.state().act }; }); S.cheerT = 2.6; return; }
+      for (const k of keys || Object.keys(S.men)) try { S.men[k].play('cheer', { restart: true, once: true }); } catch (e) { /* */ } S.cheerT = 1.8; },
     say(key, text, ms = 2800) {
       if (key && S.said[key]) return; if (key) S.said[key] = 1;
       try {
@@ -35,6 +48,15 @@ export function makeCrew(A, X, o = {}) {
     frame(dt) {
       S.t += dt; if (S.cheerT > 0) S.cheerT -= dt;
       for (const F of Object.values(S.men)) try { F.update(dt); if (F.__tool && --F.__toolN <= 0) { toolIn(F, F.__tool); F.__tool = null; } } catch (e) { /* */ }
+      if (TNUOT) for (const F of Object.values(S.men)) try {   // ── tzevet-8 ──
+        const J = F.__joy, W = F.__w, p = F.root.position;
+        if (J && (J.t -= dt) <= 0) { if (!J.on) { J.on = true; J.t = 1.7; F.play(J.act, { restart: true, once: true }); } else { F.__joy = null; if (J.back) F.play(J.back); } }
+        if (!W) continue;
+        const dx = W.x - p.x, dz = W.z - p.z, L = Math.hypot(dx, dz), a = LOADED.has(W.act) ? W.act : 'walk';
+        if (L < 0.12) { p.set(W.x, W.y, W.z); if (W.look) F.root.rotation.y = Math.atan2(W.look.x - W.x, W.look.z - W.z); F.__w = null; F.play(W.act || 'idle'); continue; }
+        const k = Math.min(1, W.v * dt / L); p.x += dx * k; p.z += dz * k; p.y += (W.y - p.y) * k; F.root.rotation.y = Math.atan2(dx, dz);
+        if (F.state().act !== a) F.play(a);
+      } catch (e) { /* */ }
       const Y = S.men.yoav; if (!S.el || !Y) return;
       if (S.t > S.until) { S.el.style.opacity = '0'; return; }
       try { const v = new THREE.Vector3(); Y.root.getWorldPosition(v); v.y += H0 + 0.9; v.project(X.camera); S.el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; S.el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; } catch (e) { /* */ }

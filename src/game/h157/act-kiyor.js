@@ -8,6 +8,7 @@
  *    tick; too fast = the water sloshes over (light damage); the left thumb holds the brake, or it sinks back slowly.
  *  · LEVEL C: first the spigot: the water's level is read on the kiyor itself (the 12 spigots round it), the child taps the highest one
  *    under the water (a full stream); a lower one runs strong but the next kohen will lack (20); a dry one gives nothing. */
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeKiyor, KIY, SPIGOTS } from './m-kiyor.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
@@ -82,7 +83,7 @@ export const KIYOR_ACT = {
         if (washing) { washT -= dt; if (washT <= 0) { washT = 0.18; const need = K.stream === 'strong' ? KIY.WASH : KIY.WASH_WEAK; try { X.play('xpTick', { n: 1 + Math.min(7, Math.floor(8 * K.wash / need)) }); } catch (er) { /* */ } } }
         if (readyT > 0) readyT -= dt;
         stream.material.opacity = washing ? 0.75 : 0;
-        kohen.rotation.x = 0; kohen.children[0].rotation.x = -0.5 * K.bend; kohen.position.y = FL - 0.3 * K.bend;
+        kohen.rotation.x = 0; if (TNUOT) { kohen.userData.own7 = !A.joy7; if (!A.joy7) kohen.userData.dmutAct = K.bend > 0.2 ? 'bent' : null; } else { kohen.children[0].rotation.x = -0.5 * K.bend; kohen.position.y = FL - 0.3 * K.bend; }
         flick(torch, A.t); if (A.t2) flick(A.t2, A.t + 0.7);
         for (; ev < K.events.length; ev++) {
           const e = K.events[ev];

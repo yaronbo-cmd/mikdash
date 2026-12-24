@@ -10,6 +10,7 @@
  *     A wrong bowl = the memune stops and shows the line in the book. At the end the three bowls side by side, a flash on each.
  *  6. THE WAVING: both thumbs under the breast and thigh, then both together forward, back, up, down (an arrow shows the next).
  *  7. THE BURNING: drag the eimurim to the pyre; the owner leaves with the meat, a family eating appears in the small Jerusalem. */
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeShelamim, BOWLS, SH } from './m-shelamim.js';
 import { act3d } from '../h139/act3d.js';
 import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh, lens } from './kit158.js';
@@ -89,7 +90,7 @@ export const SHELAMIM_ACT = {
         if (courtLight) courtLight.intensity = C.phase === 'place' ? 900 : 0;
         if (C.phase === 'place') { walkers.forEach((k, i) => { const w = C.court.ways[i], u = ((A.t * 0.08 + i * 0.37) % 2), v = u > 1 ? 2 - u : u; k.visible = true; k.position.set(w[0][0] + (w[1][0] - w[0][0]) * v, FL, w[0][1] + (w[1][1] - w[0][1]) * v); k.rotation.y = Math.atan2(w[1][0] - w[0][0], w[1][1] - w[0][1]) + (u > 1 ? Math.PI : 0); }); for (const b of busy) b.visible = true; }
         else walkers.forEach((k) => { k.visible = false; });
-        if (leaving > 0) { leaving -= dt; owner.position.x += dt * 4; }
+        if (leaving > 0) { leaving -= dt; if (TNUOT) { owner.userData.own7 = true; const go = leaving < 1.9; owner.userData.dmutAct = go ? null : 'greet'; if (go) { owner.rotation.y += (Math.PI / 2 - owner.rotation.y) * Math.min(1, dt * 7); owner.position.x += dt * 2.4; } } else owner.position.x += dt * 4; }
         if (wave) wave.t += dt;
         camFor(A);
         for (; ev < C.events.length; ev++) {

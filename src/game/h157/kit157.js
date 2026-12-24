@@ -2,6 +2,7 @@
  * mends, the owner and his lamb), the night's light (a torch's point light that moves with its flame), the floor's height, the mid-save,
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
+import { who, joy } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BOOK } from '../world/grid.js';
 import { stand } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (feet on the floor)
 import { ambientDmut, dmutOn, GOVA } from '../dmuyot/index.js';   // ── m168 ── the kohanim and owners as Meshy figures
@@ -19,7 +20,7 @@ export function kohenMesh(A, o = {}) {
     const c = new T.Color(o.robe || WHITE), lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, kohen = lum > 0.62;
     const ids = kohen ? ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'] : ['ole-regel', 'olat-regel'];
     const id = ids[(KN++) % ids.length];
-    try { ambientDmut(g, id, GOVA.kit); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
+    try { ambientDmut(g, who(A, kohen) || id, GOVA.kit); (A.men7 || (A.men7 = [])).push(g); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
   }
   // ── /m168 ──
   // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder parts are deleted; empty places keep the children's order (callers
@@ -76,8 +77,9 @@ export function midSave(A, k, snap) { try { if (snap) { A.X.M.mid(k, snap); A.X.
 export function midGet(A, k) { try { return A.X.M.mid(k); } catch (e) { return null; } }
 /** the end of a station: a perfect one gets the stamp and the sparks here, and the director's full screen after it (director endAct) */
 export function finishAct(A, r, out, word) {
-  if (A.finished) return;
+  if (A.finished || A.joy7) return;
   if (r.perfect && r.stars >= 3) { try { A.X.perfect(word || 'מושלם!', A.at()); } catch (e) { /* */ } }
+  const w7 = joy(A); if (w7) { setTimeout(() => { if (!A.finished) A.finish({ ...r, word }, out); }, w7); return; }   // ── tzevet-7 ── (he is glad before the picture leaves him)
   A.finish({ ...r, word }, out);
 }
 /** a short world-anchored label (a stand's place name, a finding's word) drawn on the act's canvas */

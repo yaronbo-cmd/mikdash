@@ -11,6 +11,9 @@
  *    word and no points, medium −20, severe −40 (X.loss: never under zero). The stars, and the full-screen perfect, are the director's.
  *  · no timer: nothing fails from waiting.
  */
+import { crewOf, crew7 } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
+import { people } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
+import { works } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { house } from '../olam/tnu-beit.js';   // ── tzevet-5 ──
 import { feet, face } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (?kelim=0 = as before)
@@ -121,7 +124,8 @@ export function act3d(m, X, def) {
   // ── the drawing kit (dp) ──
   const g0 = () => A.g;
   A.font = (px, w = 800) => `${w} ${px}px Heebo, system-ui, sans-serif`;
-  A.text = (s, x, y, o = {}) => { const g = g0(); g.save(); g.font = A.font(o.px || 16, o.w || 800); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; if (o.stroke !== false) { g.lineWidth = 4; g.strokeStyle = o.sc || 'rgba(20,12,4,.75)'; g.strokeText(s, x, y); } g.fillStyle = o.c || '#FFF6E0'; g.fillText(s, x, y); g.restore(); };
+  A.text = (s, x, y, o = {}) => { if (!o.raw && people(A, s, x, y, o.px || 16, (t, tx, ty) => A.text(t, tx, ty, { ...o, raw: true }))) return; const g = g0();   /* ── tzevet-9 ── (a person is a person, not a face emoji) */
+    g.save(); g.font = A.font(o.px || 16, o.w || 800); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; if (o.stroke !== false) { g.lineWidth = 4; g.strokeStyle = o.sc || 'rgba(20,12,4,.75)'; g.strokeText(s, x, y); } g.fillStyle = o.c || '#FFF6E0'; g.fillText(s, x, y); g.restore(); };
   A.disc = (x, y, r, fill, line, lw = 3) => { const g = g0(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } };
   A.rr = (x, y, w, h, r, fill, line, lw = 2) => { const g = g0(); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } };
   A.seg = (a, b, c, w = 3, dash = null) => { const g = g0(); g.save(); g.beginPath(); if (dash) g.setLineDash(dash); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.stroke(); g.restore(); };
@@ -161,8 +165,10 @@ export function act3d(m, X, def) {
     cv.addEventListener('pointerdown', dn); cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('contextmenu', (e) => e.preventDefault());
     try { X.props.root.add(A.G); } catch (e) { X.scene.add(A.G); }
+    A.kind7 = m.k;   // ── tzevet-7 ──
     try { hs = house(X, m.k); if (hs) hs.begin(); } catch (e) { hs = null; }   // ── tzevet-5 ── (the House's own vessels answer)
     try { def.build && def.build(A); } catch (e) { console.error('[h139] build', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); }
+    try { crewOf(A, m); } catch (e) { console.warn('[crew7]', m.id, e && e.message); }   // ── tzevet-6 ── (somebody is at every work)
     try { face(A, def.at ? def.at(A) : null); feet(A); } catch (e) { /* */ }   // ── tzevet-5 ── (Phase B's men on their floor, turned to their work)
     const c = def.cam ? def.cam(A) : null;
     if (c) { try { X.shot(c.eye, c.aim, c.t || 1.0); } catch (e) { /* */ } }   // ── slice1 ── (c.t: an act's own ease from the walking view) ── /slice1 ──
@@ -176,6 +182,7 @@ export function act3d(m, X, def) {
     if (def.tick) { try { def.tick(dt, A); } catch (e) { /* */ } }   // ── slice1 ── (an act's every frame, landed or not: the lens eased with the shot) ── /slice1 ──
     if (!A.landed && A.t > 1.05) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     try { if (A.landed && def.frame) { const k = Math.max(1, Math.min(20, globalThis.__H139_FF | 0)); for (let i = 0; i < k && !A.finished; i++) def.frame(Math.min(0.1, dt), A); } }   /* __H139_FF: the probes' fast-forward (slow headless frames) */ catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] frame', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
+    try { works(A, dt); crew7(A, dt); } catch (e) { /* */ }   // ── tzevet-7 ──
     try { feet(A); if (hs) hs.frame(A.model); } catch (e) { /* */ }   // ── tzevet-5 ──
     const g = A.g; if (!g) return;
     if (A.el.width !== Math.round(innerWidth * A.dpr)) fit();

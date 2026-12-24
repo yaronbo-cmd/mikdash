@@ -9,6 +9,7 @@
  * a tap on a pocket's pole brings it up. A crack in the plaster that grows, the seat that moves away: what the lean looks like.
  *   KELONSA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { TNU_CUT } from '../olam/tnu-skip.js';   // ── ayin 9–15 ── ── /ayin ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
@@ -89,6 +90,7 @@ function make(m, X) {
     const y = KS.scaffold.y, h = KS.scaffold.half, x0 = HW.x1 + 0.3, x1 = FR.x0 - 0.3;
     const deck = new T.Mesh(X.props.geo.box, Mt.y13wood); deck.scale.set(x1 - x0, 0.25, h * 2); deck.position.set((x0 + x1) / 2, y - 0.12, z); deck.receiveShadow = true; scaf.add(deck);
     for (const x of [x0 + 0.3, x1 - 0.3]) for (const s of [-1, 1]) { const leg = new T.Mesh(X.props.geo.box, Mt.y13woodD); leg.scale.set(0.25, y - S13.hallFloor, 0.25); leg.position.set(x, (y + S13.hallFloor) / 2, z + s * (h - 0.2)); scaf.add(leg); }
+    if (MNOF) chizuk(T, scaf).scaffold(x0 + 0.3, z - h + 0.2, x1 - 0.3, z + h - 0.2, S13.hallFloor, y - 0.2);   // ── tzevet-10 ── (K1-54)
     SH13.scaf = [x0, z - h, x1, z + h, y];
   }
   function buildWaiting() {

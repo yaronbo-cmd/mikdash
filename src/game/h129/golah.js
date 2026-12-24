@@ -16,6 +16,7 @@
  * world camera is kept on the Golah (so the act plays while the look is small). Its figures (the two haulers, the kohen at the end)
  * are its own (golah3d's figure layer). Every place is the book's (BOOK.s07.golah, .cam).
  */
+import { MNOF } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import * as THREE from 'three';
 import { LINES, QUICK, LOSS, GOLAH, GOLAH_LV, CHANNEL, H129, golahFresh, fillStep, pullStep, golahStep, pourStep, sluiceSet, emptyY, periodNow, channelWater, golahPts, lossPts, qOf, starsOf } from './model.js';
 import { golahInWorld, LINE_D } from './golah3d.js';
@@ -111,7 +112,8 @@ export const GOLAH_ACT = {
     const ev = (e) => { A.ev.push(e); if (A.ev.length > 16) A.ev.shift(); };
     const say = (k, ms = 5200) => { if (A.lines[k]) return; A.lines[k] = 1; X.line(GLINES[k], ms); };
     // ── the haulers: two men on the plank over the mouth, either side of the ropes, each holding the line that goes down
-    const crew = GL.crew.map((p, i) => { const a = AC.add('pilgrim', p[0], p[1], { col: i ? '#6E7A5A' : '#8C6E4A', col2: '#E8E0CC', fadeIn: false, y: F0 + GL.rimH + GL.plank.h }); a.vis = a.visT = 1; a.fixedY = F0 + GL.rimH + GL.plank.h; return a; });
+    const CR = MNOF ? [[GL.well[0] - 2.9, GL.well[1] + 2.4], [GL.well[0] + 2.9, GL.well[1] - 2.4]] : GL.crew, CY = MNOF ? F0 : F0 + GL.rimH + GL.plank.h;   // ── tzevet-10 ── (K1-37: they stood on one plank over 30 amot of shaft: now on the paving, outside the rim)
+    const crew = CR.map((p, i) => { const a = AC.add('pilgrim', p[0], p[1], { col: i ? '#6E7A5A' : '#8C6E4A', col2: '#E8E0CC', fadeIn: false, y: CY }); a.vis = a.visT = 1; a.fixedY = CY; return a; });
     const ropeM = new THREE.MeshStandardMaterial({ color: '#8C6A43', roughness: 0.7 }), ropeG = new THREE.CylinderGeometry(0.035, 0.035, 1, 5); ropeG.translate(0, 0.5, 0);
     const tails = crew.map(() => { const r = new THREE.Mesh(ropeG, ropeM); r.frustumCulled = false; S.scene.add(r); return r; });
     AC.setCamera(X.camera);
@@ -429,7 +431,8 @@ export const GOLAH_ACT = {
         const hx = (_h[0].x + _h[1].x) / 2, hy = (_h[0].y + _h[1].y) / 2, hz = (_h[0].z + _h[1].z) / 2;
         // (the line at the hands' height: from the wheel's side down to the empty bucket's bail)
         const u = clamp((AXLE - hy) / Math.max(0.5, AXLE - ebl[1]), 0, 1), rx = lerp(WX, ebl[0], u), rz = lerp(lz, ebl[2], u);
-        const r = tails[i]; _d.set(rx - hx, 0, rz - hz); const L = _d.length(); r.visible = A.ph === 'play' && L > 0.02;
+        const r = tails[i]; if (MNOF) _d.set(WX - hx, AXLE - hy, lz - hz); else _d.set(rx - hx, 0, rz - hz);   // ── tzevet-10 ── (from the wheel down to his hands)
+        const L = _d.length(); r.visible = A.ph === 'play' && L > 0.02;
         if (r.visible) { r.position.set(hx, hy, hz); r.quaternion.setFromUnitVectors(_up, _d.normalize()); r.scale.set(1, L, 1); }
       });
       AC.update(dt);

@@ -7,6 +7,7 @@
  * corner); the ground under the hero agreeing with what stands (stages.floorHook). The crews at work: masons in the yard, carriers.
  * Every place is the book's (BOOK.s06); every size a size.
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK, ringOf } from '../world/grid.js';
 import { ringPlan, CAP, tailX, Q } from './model.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
@@ -192,6 +193,7 @@ export function capstanMesh(X) {
   // the pawl ring on the floor (its teeth) and the pawl
   const ring = new T.Mesh(new T.CylinderGeometry(1.25, 1.25, 0.16, 20), M.h6timber); ring.position.y = 0.08; g.add(ring);
   box(X, M.h6bronzeD, 1.05, 0.12, -0.12, 1.55, 0.3, 0.12, g);
+  if (MNOF) { const Z = chizuk(T, g); for (const s of [-1, 1]) { Z.rod([0, 0, s * 5], [0, 3.7, s * 5], 0.5); Z.rod([-1.9, 0, s * 5], [0, 2.8, s * 5], 0.28, 'dark'); Z.rod([1.9, 0, s * 5], [0, 2.8, s * 5], 0.28, 'dark'); Z.rod([-2.3, 0.15, s * 5], [2.3, 0.15, s * 5], 0.32, 'dark'); Z.stay([0, 3.5, s * 5], [-9, 0, s * 7]); } Z.rod([0, 3.5, -5.6], [0, 3.5, 5.6], 0.45); Z.rod([0, 2.2, 0], [0, 3.4, 0], 0.34, 'iron'); }   // ── tzevet-10 ── (K1-34: the drum stands in a frame that is tied back)
   g.userData.rot = rot;
   g.userData.ropeAt = (out) => out.set(c[0] + 0.85, c[2] + 0.75, c[1]);   // (the rope leaves the drum toward the east)
   return g;

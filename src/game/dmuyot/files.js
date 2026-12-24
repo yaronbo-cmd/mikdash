@@ -89,6 +89,40 @@ import O39 from '../../../assets/olam/k39-ohel-pasim.glb';
 import O41 from '../../../assets/olam/k41-ohel-shachor.glb';
 // ── m168g ── the big Meshy tools in the game so far: the stone sledge (stage 1's hauling); the crane 74, tripod 77 and capstan 78 beside stage 2's crane; the rest are packed in assets/kelim, wired when their place is decided
 import B74 from '../../../assets/kelim/74-manof-galgal-v4.glb';
+// ── tzevet-9 ── (24.12) the vessels and hand tools we own (docs/brainstorm/tzevet/luach.md, lists b and c), packed small: 256² maps, 1–4K triangles
+import V27 from '../../../assets/kelim/27-masor-v4.glb';
+import V28 from '../../../assets/kelim/28-garzen-v4.glb';
+import V29 from '../../../assets/kelim/29-kne-mida-v4.glb';
+import V35 from '../../../assets/kelim/35-kad-mayim-v4.glb';
+import V36 from '../../../assets/kelim/36-sulam-v4.glb';
+import V37 from '../../../assets/kelim/37-alunka-v4.glb';
+import V38 from '../../../assets/kelim/38-galgelet-v4.glb';
+import V39 from '../../../assets/kelim/39-kaf-tayachim-v4.glb';
+import V40 from '../../../assets/kelim/40-et-v4.glb';
+import V41 from '../../../assets/kelim/41-megila-v4.glb';
+import V42 from '../../../assets/kelim/42-mizrak-v3.glb';
+import V43 from '../../../assets/kelim/43-machta-v3.glb';
+import V44 from '../../../assets/kelim/44-mazleg-v4.glb';
+import V45 from '../../../assets/kelim/45-mafteach-v3.glb';
+import V46 from '../../../assets/kelim/46-kaf-v4.glb';
+import V47 from '../../../assets/kelim/47-bazach-v3.glb';
+import V48 from '../../../assets/kelim/48-teni-v3.glb';
+import V49 from '../../../assets/kelim/49-kuz-v3.glb';
+import V50 from '../../../assets/kelim/50-tzlochit-v3.glb';
+import V51 from '../../../assets/kelim/51-sefel-v3.glb';
+import V52 from '../../../assets/kelim/52-kad-shemen-v3.glb';
+import V54 from '../../../assets/kelim/54-psachter-v3.glb';
+import V55 from '../../../assets/kelim/55-magrefa-v3.glb';
+import V56 from '../../../assets/kelim/56-sakin-v3.glb';
+import V57 from '../../../assets/kelim/57-kalpi-v3.glb';
+import V58 from '../../../assets/kelim/58-chatzotzra-v3.glb';
+import V59 from '../../../assets/kelim/59-shofar-v4.glb';
+import V64 from '../../../assets/kelim/64-avuka-v3.glb';
+import V65 from '../../../assets/kelim/65-lulav-v3.glb';
+import V71 from '../../../assets/kelim/71-shulchan-shayish-v3.glb';
+import V76 from '../../../assets/kelim/76-shofar-nedava-v3.glb';
+import V81 from '../../../assets/kelim/81-dfus-lechem-hapanim-v1.glb';
+import V82 from '../../../assets/kelim/82-tanur-v1.glb';
 import B75 from '../../../assets/kelim/75-agala-v4.glb';   // ── m168o ── (the carts)
 import B77 from '../../../assets/kelim/77-chatzuvat-harama-v3.glb';
 import B78 from '../../../assets/kelim/78-kanenet-v3.glb';
@@ -131,5 +165,6 @@ globalThis.__KELIM_FILES = {
   '23-patish-v4': T23, '24-makevet-v4': T24, '25-izmel-v4': T25, '26-makosh-v4': T26, '30-anach-v4': T30, '33-teriz-v4': T33,   // ── m168j ──
   'k01-duchan-dagim': O01, 'k02-duchan-kadim': O02, 'k03-beit-melacha': O03, 'k04-agalat-shvarim-katzir': O04, 'k05-agalat-shvarim-etzim': O05, 'k06-kad-cheres-atik': O06, 'k07-klei-cheres': O07, 'k08-kad-mechuse': O08, 'k09-sal-netzarim': O09, 'k10-sal-gavoha': O10, 'k11-etz-zayit': O11, 'k12-chamor': O12, 'k14-chamor-masa': O14, 'k15-dekel-tamar': O15, 'k17-sakei-tvua': O17, 'k18-sak': O18,   // ── m168g ──
   'k13-chamor-ritma': O13, 'k19-beer-even': O19, 'k20-bayit-even': O20, 'k21-bayit-chatzer': O21, 'k37-rechayim-gdolot': O37, 'k38-rechayim-yad': O38, 'k39-ohel-pasim': O39, 'k41-ohel-shachor': O41,   // ── m168n ──
+  '27-masor-v4': V27, '28-garzen-v4': V28, '29-kne-mida-v4': V29, '35-kad-mayim-v4': V35, '36-sulam-v4': V36, '37-alunka-v4': V37, '38-galgelet-v4': V38, '39-kaf-tayachim-v4': V39, '40-et-v4': V40, '41-megila-v4': V41, '42-mizrak-v3': V42, '43-machta-v3': V43, '44-mazleg-v4': V44, '45-mafteach-v3': V45, '46-kaf-v4': V46, '47-bazach-v3': V47, '48-teni-v3': V48, '49-kuz-v3': V49, '50-tzlochit-v3': V50, '51-sefel-v3': V51, '52-kad-shemen-v3': V52, '54-psachter-v3': V54, '55-magrefa-v3': V55, '56-sakin-v3': V56, '57-kalpi-v3': V57, '58-chatzotzra-v3': V58, '59-shofar-v4': V59, '64-avuka-v3': V64, '65-lulav-v3': V65, '71-shulchan-shayish-v3': V71, '76-shofar-nedava-v3': V76, '81-dfus-lechem-hapanim-v1': V81, '82-tanur-v1': V82,   // ── tzevet-9 ──
   '74-manof-galgal-v4': B74, '75-agala-v4': B75, '77-chatzuvat-harama-v3': B77, '78-kanenet-v3': B78, '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools
 };

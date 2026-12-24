@@ -13,6 +13,7 @@
  *  · 23 ניסוך ושיר (the SW cups, the duchan): RIGHT tilts the wine (lift = stop); the memune shows the signs; answer: hold = tekia,
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
@@ -119,6 +120,7 @@ export const DAM_ACT = stationAct({
     S.k = kohenMesh(A); S.k.position.set(DA.ring.x + 2, FL, DA.ring.z + 2);
     S.cup = A.cyl(0.22, 0.6, A.mat('#D8B84A', { metalness: 0.7, emissive: '#5A3A00', emissiveIntensity: 0.3 }), A.G, 12); S.cup.position.set(DA.ring.x + 1.2, FL + 1.4, DA.ring.z + 1);
     S.view = 'ring';
+    if (TNUOT) { const R = new A.T.Vector3(), L = new A.T.Vector3(); S.k.userData.dmutReach = () => { if (!S.cup.visible || S.k.position.distanceTo(S.cup.position) > 2.6) return null; const c = S.cup.position; R.set(c.x, c.y, c.z + 0.25); L.set(c.x, c.y, c.z - 0.25); return { R, L }; }; }   // ── tzevet-7 ── (both hands on the bowl)
   },
   frame(dt, A, D, S, X) {
     D.time(dt);
@@ -306,7 +308,7 @@ export const NISUCH_ACT = stationAct({
     if (D.phase === 'call') { S.callT = (S.callT || 0) + dt; if (S.callT > 0.7 * D.seq().length + 0.6) { S.callT = 0; D.showDone(); } }
     // the three taps = terua: counted over 0.8 s
     if (S.taps.length && A.t - S.taps[0] > 0.8) { const n = S.taps.length; S.taps = []; if (n >= 3) D.sign('R'); }
-    S.lev.forEach((k, i) => { k.position.y = FL + 0.8 + (D.phase === 'song' && D.state === 'sing' ? 0.1 * Math.sin(A.t * 6 + i) : 0); });
+    S.lev.forEach((k, i) => { if (TNUOT) { const on = D.phase === 'song' && D.state === 'sing'; k.userData.own7 = true; k.position.y = FL + 0.8; k.rotation.z = on ? 0.045 * Math.sin(A.t * (1.8 + 0.13 * (i % 5)) + i * 1.7) : 0; return; } k.position.y = FL + 0.8 + (D.phase === 'song' && D.state === 'sing' ? 0.1 * Math.sin(A.t * 6 + i) : 0); });
   },
   claim(f, A, D, S) {
     if (D.phase === 'pour') return 'tilt';

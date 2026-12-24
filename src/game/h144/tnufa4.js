@@ -2,6 +2,7 @@
  * timber beside the openings, beams by the work, a rope team" — today the gate stood alone as a door). Every stage-4 act gets, at ITS gate:
  * two timber scaffold towers astride the opening with a mason on each (hammer), a shear-legs over the opening with its rope down to a team
  * of four pulling in the court, a beam pile with two carpenters. All fixed to the gate's frame (נ.צ), nobody walks. ?tnufa=0 = without. */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import * as THREE from 'three';
 import { makeCrew } from '../h146/slice2.js';
 import { frameOf, FLOOR, LEAF_H, W4 } from './world4.js';
@@ -24,7 +25,9 @@ function tower(G, x, z, y0, H, k) {
     const pl = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.25, dz + 0.4), new THREE.MeshStandardMaterial({ color: WOOD2, roughness: 1 }));
     pl.position.set(x, y0 + y, z + k * dz / 2); pl.receiveShadow = pl.castShadow = true; G.add(pl);
     beam(G, [x - w / 2, y0 + y - 5, z], [x + w / 2, y0 + y, z], 0.1);   // the X brace
+    if (MNOF) beam(G, [x + (y % 10 ? -1 : 1) * w / 2, y0 + y + 0.2, z + k * dz], [x + (y % 10 ? -1 : 1) * w / 2, y0 + y + 0.2, z - k * 1.4], 0.13, WOOD2);   // ── tzevet-10 ── (K1-28: a putlog into the wall at every floor)
   }
+  if (MNOF) { const Z = chizuk(THREE, G); for (let y = 0; y + 5 <= H; y += 5) Z.ladder([x + (y % 10 ? 1 : -1) * 0.8, y0 + y, z + k * (dz + 0.35)], [x + (y % 10 ? 1 : -1) * 0.8, y0 + y + 5.6, z + k * (dz + 0.12)], [1, 0], 0.9); }
 }
 /** the yard round gate gk; returns { frame(dt), dispose() } */
 export function gateYard(A, X, gk, o = {}) {
@@ -38,6 +41,7 @@ export function gateYard(A, X, gk, o = {}) {
   const top = [F.c, y0 + H + 6, F.inn(2.5)];
   beam(G, [xs[0], y0, F.inn(4)], top, 0.28); beam(G, [xs[1], y0, F.inn(4)], top, 0.28);
   const pul = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.4, 14), new THREE.MeshStandardMaterial({ color: '#4A3A28' })); pul.rotation.z = Math.PI / 2; pul.position.set(top[0], top[1] - 0.6, top[2]); G.add(pul);
+  if (MNOF) { const Z = chizuk(THREE, G); for (const s of [-1, 1]) { Z.stay(top, [F.c + s * 9, y0, F.inn(26)]); } Z.rod([top[0], top[1] - 0.9, top[2]], [top[0], top[1] - 7, top[2]], 0.1, 'rope'); Z.rod([top[0] - 1.1, top[1] - 7, top[2]], [top[0] + 1.1, top[1] - 7, top[2]], 0.3, 'dark'); }   // ── tzevet-10 ── (K1-29: guy ropes to stakes; the hoist's own end hangs ready with its spreader)
   // the beam pile on the court floor, beside the east tower
   const px = F.c + half + 12, pz = F.inn(9);
   for (let i = 0; i < 9; i++) { const row = Math.floor(i / 3), j = i % 3; beam(G, [px - 5, y0 + 0.35 + row * 0.7, pz + (j - 1) * 0.75], [px + 5, y0 + 0.35 + row * 0.7, pz + (j - 1) * 0.75], 0.33, i % 2 ? WOOD : WOOD2); }

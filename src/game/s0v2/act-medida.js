@@ -10,6 +10,7 @@
  *  · where am I: the act opens from high over the Mount and comes down to the station by itself.
  *  · the victory: the child's own figure kneels, drives the last stake with the hammer, gets up and cheers; the diggers dig.
  * The place: BOOK.s00.points[region] (p1 the reference, p2 … p4 the stations). ── /s0v2 ── */
+import { MNOF } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
@@ -46,7 +47,7 @@ export const MEDIDA_ACT = {
         const wood = A.mat('#8A6440', { flatShading: true }), dark = A.mat('#5A4028', { flatShading: true });
         // the chorobates: beam, four legs, the two plumbs, the channel with its water
         S.cho = new T.Group(); A.G.add(S.cho);
-        A.box(8, 0.35, 0.7, wood, 0, H0, 0, S.cho); for (const [x, z] of [[-3.6, -0.3], [3.6, -0.3], [-3.6, 0.3], [3.6, 0.3]]) A.box(0.22, H0, 0.22, dark, x, H0 / 2, z, S.cho);
+        A.box(8, 0.35, 0.7, wood, 0, H0, 0, S.cho); for (const [x, z] of [[-3.6, -0.3], [3.6, -0.3], [-3.6, 0.3], [3.6, 0.3]]) (S.legs || (S.legs = [])).push(A.box(0.22, H0, 0.22, dark, x, H0 / 2, z, S.cho));
         for (const x of [-3.2, 3.2]) A.box(0.12, 1.6, 0.6, dark, x, H0 - 1, 0.42, S.cho);
         S.plumbs = [-3.2, 3.2].map((x) => { const g = new T.Group(); g.position.set(x, H0 - 0.25, 0.6); A.box(0.03, 1.2, 0.03, A.mat('#E8DCC0'), 0, -0.6, 0, g); const b = A.cyl(0.1, 0.24, A.mat('#5A5A5A'), g, 8); b.position.y = -1.25; S.cho.add(g); return g; });
         A.box(6.8, 0.08, 0.3, A.mat('#3A2A1A'), 0, H0 + 0.2, 0, S.cho);
@@ -129,7 +130,7 @@ export const MEDIDA_ACT = {
     function chorAt() { const r = ref(), p = cur() || r; return { x: r.x + (p.x - r.x) * 0.35, z: r.z + (p.z - r.z) * 0.35 }; }
     function place(A, first) {
       const p = cur() || ref(), r = ref(), c = chorAt(), a = Math.atan2(p.z - r.z, p.x - r.x);
-      S.cho.position.set(c.x, gy(r.x, r.z), c.z); S.cho.rotation.set(0, -a, 0);   // (its length along the sight line; the plumbs on its side)
+      S.cho.position.set(c.x, gy(r.x, r.z), c.z); S.cho.rotation.set(0, -a, 0); if (MNOF) for (const l of S.legs) { const lx = c.x + l.position.x * Math.cos(a) - l.position.z * Math.sin(a), lz = c.z + l.position.x * Math.sin(a) + l.position.z * Math.cos(a), g0 = gy(lx, lz) - gy(r.x, r.z), h = Math.max(0.6, H0 - g0 + 0.1); l.scale.y = h / H0; l.position.y = H0 - h / 2; }   /* ── tzevet-10 ── (K1-86: each foot reaches the hill under it) */    // (its length along the sight line; the plumbs on its side)
       S.rod.position.set(p.x, gy(p.x, p.z), p.z);
       if (!first) { const k = camOf(A); try { X.shot(k.eye, k.aim, S.phase === 'demo' ? 1.6 : 1.0); } catch (e) { /* */ } }
     }

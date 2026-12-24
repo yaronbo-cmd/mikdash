@@ -3,6 +3,8 @@
  * the material appeared inside the act out of nothing). Static low-poly pieces, shown with the stage's crews (hamon.js), none moves but
  * the crane's wheel. BOOK.hamonProps: [stages, kind, x, z, yaw]; kinds: crane · beams · cart. ?tnufa=0 = none. */
 import * as THREE from 'three';
+import { MNOF, menof7 } from './menof7.js';   // ── tzevet-10 ── (the crane that works)
+export { MNOF };
 
 const M = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true });
 const WOOD = M('#8A6440'), WOOD2 = M('#6E4E30'), STONE = M('#CDBB92'), ROPE = M('#C9A86A');
@@ -33,16 +35,17 @@ function cart(G) {
 }
 /** one piece alone (an act's own scene): its group, and the crane's wheel to turn */
 export function propMesh(kind) { const G = new THREE.Group(); let wheel = null; if (kind === 'crane') wheel = crane(G); else if (kind === 'beams') beams(G); else if (kind === 'cart') cart(G); return { G, wheel }; }
-export function createProps(scene, ground, list) {
+export function createProps(scene, ground, list, camera = null) {
   const items = [];
   for (const [st, kind, x, z, yaw] of list || []) {
-    const G = new THREE.Group(); let wheel = null;
-    if (kind === 'crane') wheel = crane(G); else if (kind === 'beams') beams(G); else if (kind === 'cart') cart(G); else continue;
-    G.rotation.y = yaw || 0; G.visible = false; G.userData = { st, x, z }; scene.add(G); items.push({ G, st, x, z, wheel, ok: false });
+    const G = new THREE.Group(); let wheel = null, m7 = null;
+    if (kind === 'crane' && MNOF) m7 = menof7(G, x, z);   // ── tzevet-10 ──
+    else if (kind === 'crane') wheel = crane(G); else if (kind === 'beams') beams(G); else if (kind === 'cart') cart(G); else continue;
+    G.rotation.y = yaw || 0; G.visible = false; G.userData = { st, x, z }; scene.add(G); items.push({ G, st, x, z, wheel, m7, ok: false });
   }
   return {
     sync(want, stg) { for (const I of items) { const on = want && I.st.includes(stg); if (on && !I.ok) { try { const y = ground(I.x, I.z); if (Number.isFinite(y)) { I.G.position.set(I.x, y, I.z); I.ok = true; } } catch (e) { /* */ } } I.G.visible = on && I.ok; } },
-    update(dt) { for (const I of items) if (I.wheel && I.G.visible) I.wheel.rotation.x += dt * 0.5; },
+    update(dt) { for (const I of items) if (I.G.visible) { if (I.m7) I.m7.tick(dt, camera); else if (I.wheel) I.wheel.rotation.x += dt * 0.5; } },
     items,
   };
 }

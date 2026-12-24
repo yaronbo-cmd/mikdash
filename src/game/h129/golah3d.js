@@ -10,6 +10,7 @@
  *   F (a frame of the look's script): { full: { x, y, z, tilt, fill, swing }, empty: { x, y, z, swing }, wheel, head, front, trough,
  *   pour, threads: [...], drips: [[x, y, z, s]...], wells: [[x, z, t0, amp]...], spots, light }
  */
+import { MNOF } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BOOK } from '../world/grid.js';
@@ -392,7 +393,7 @@ export function createGolah3d({ renderer, play = false, world = false, camera: c
     }
     // the plank laid over the mouth along the wheel's axle, between the two ropes: the crew stand on it to haul (illustration)
     const pk = GL.plank, pg = box(wx - pk.L / 2, F0 + GL.rimH, wz - pk.w / 2, wx + pk.L / 2, F0 + GL.rimH + pk.h, wz + pk.w / 2, 3, '#CDA982');
-    Q.plank = new THREE.Mesh(keep(pg), woodM); Q.plank.castShadow = true; Q.plank.receiveShadow = true; Q.plank.name = 'h129-plank'; scene.add(Q.plank);
+    Q.plank = new THREE.Mesh(keep(pg), woodM); Q.plank.castShadow = true; Q.plank.receiveShadow = true; Q.plank.name = 'h129-plank'; Q.plank.visible = !MNOF; scene.add(Q.plank);
     Q.actors = createActors({ scene, ground: () => F0, max: 6, maxItems: 6 });
     Q.actors.setCamera(camera); Q.actors.setInstantVis(true);
     // a flood's puddle on the court's floor beside the basin (its water a standing surface) and the wet stain round it

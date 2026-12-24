@@ -11,6 +11,7 @@
  *  · ח שבעת המפתחות: lift the slab with two thumbs, chain the rings in the day's order (Rambam Temidin 6:3–4), turn each ring to the
  *    symbol of YOUR shift; a ring the partner holds — ask him.
  *  · ט מסע המפתחות: catch the ring of keys from the outgoing head, hang your plaque, the blessing, hang the ring on the swaying hook. */
+import { TMUNA, man, KOH } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { gazitOpen } from '../h158/kit158.js';
 import { makeMadaf, makeKnafayim, makeChelki, makeMafteach, makeMaftechot, SHELF, PART_NAME, MEET, SIGNS, TODAY_IC, ASK, RINGS, SYMS, symsOf, styleOf } from './m-yachad.js';
@@ -216,12 +217,12 @@ export const CHELKI_ACT = stationAct({
   hint(D, S, A) { if (D.phase === 'lot') return 'נשאר אחד — הפייס יאשר אותו'; return D.friend ? 'כל אחד מחזיק 📜 שלו וקורא לשני · הקישו על מי שכבר הקטיר' : 'החזיקו 📜 · שאלו את העוזר · הקישו על מי שכבר הקטיר'; },
   draw(A, D, S, X) {
     const P = chPos(A, D);
-    for (let i = 0; i < D.N; i++) { const k = D.K[i], q = P[i], out = D.crossed.includes(i); A.disc(q.x, q.y, 30, out ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', '#C9A43A', out ? 2 : 4); if (!out) { A.text(SIGNS[k.sign], q.x - 10, q.y - 6, { px: 16, stroke: false }); A.text(TODAY_IC[k.today], q.x + 10, q.y + 8, { px: 16, stroke: false }); } A.text(String(i + 1), q.x, q.y + 42, { px: 13, c: out ? 'rgba(255,240,210,.4)' : '#FFF6E0' }); }
+    for (let i = 0; i < D.N; i++) { const k = D.K[i], q = P[i], out = D.crossed.includes(i); if (!out) man(A, KOH[i % 3], 'idle', q.x, q.y + 15, 86, { ph: i, yaw: 0.15 });   /* ── tzevet-9 ── */ A.disc(q.x, q.y, 30, out ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', '#C9A43A', out ? 2 : 4); if (!out) { A.text(SIGNS[k.sign], q.x - 10, q.y - 6, { px: 16, stroke: false }); A.text(TODAY_IC[k.today], q.x + 10, q.y + 8, { px: 16, stroke: false }); } A.text(String(i + 1), q.x, q.y + 42, { px: 13, c: out ? 'rgba(255,240,210,.4)' : '#FFF6E0' }); }
     const card = (side, list, held, who) => { const r = cardR(A, side); if (!held) { A.rr(r.x, r.y, r.w, r.h, 14, 'rgba(120,80,10,.85)', '#FFD24A', 3); A.text(`📜 ${who}: החזיקו לקרוא`, r.x + r.w / 2, r.y + r.h / 2, { px: 13 }); return; } const h = 34 + list.length * 26; A.rr(r.x, r.y, r.w, h, 14, 'rgba(240,232,212,.96)', '#FFD24A', 3); list.forEach((c, j) => A.text(clueTxt(c), r.x + r.w / 2, r.y + 22 + j * 26, { px: 13, c: '#3A2A10', stroke: false })); };
     card(1, [...D.mine, ...D.got], !!A.has('cardR'), 'הדף שלכם');
     if (D.friend) card(0, D.theirs, !!A.has('cardL'), 'הדף של החבר');
     if (D.phase === 'clues') for (const b of askBtns(A)) { A.button(b.x, b.y, b.r, ASK[b.q].ic, { label: ASK[b.q].name, px: 22 }); }
-    if (D.phase === 'lot') S.lotB = bigBtn(A, A.right().x, A.right().y, '🎲', 'הפייס מאשר');
+    if (D.phase === 'lot') S.lotB = bigBtn(A, A.right().x, A.right().y, TMUNA ? '☝' : '🎲', 'הפייס מאשר');
   },
   dbg: (D) => ({ a: D.a, crossed: D.crossed.length, N: D.N }),
 });

@@ -19,7 +19,7 @@ import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-7 ──
 import { TZ5 } from './tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
-import { createProps } from './hamon-props.js';
+import { createProps, MNOF } from './hamon-props.js';
 import { PLAN } from '../../city.js';
 import { terrainH } from '../../world.js';
 import { ANASHIM as PEOPLE } from '../world/cast.js';
@@ -152,10 +152,10 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
   const TNUFA = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
   const HP = NEWP ? PROPS5 : H.props;
-  const PROPS = TNUFA ? createProps(scene, ground, HP) : null;   // ── tnufa ── the machines and stores (hamon-props.js)
+  const PROPS = TNUFA ? createProps(scene, ground, HP, camera) : null;   // ── tnufa ── the machines and stores (hamon-props.js)
   // ── ayin-b ── (the physics eye, 24.12: "a crane's stone hangs directly above a worker" in stage 6) the ground under each crane's hanging
   //  stone (5 amot round its hook, hamon-props.js local z 14) is kept clear of the city's walkers and of the fixed crews. ?tnufa=0 = old. ── /ayin-b ──
-  const HOOKS = TNUFA ? (HP || []).filter((p) => p[1] === 'crane').map(([st, , x, z, yaw]) => ({ st, x: x + 14 * Math.sin(yaw || 0), z: z + 14 * Math.cos(yaw || 0) })) : [];
+  const HOOKS = TNUFA ? (HP || []).filter((p) => p[1] === 'crane').map(([st, , x, z, yaw]) => { const s = Math.sin(yaw || 0), c = Math.cos(yaw || 0), k = MNOF ? 10 : 14, e = MNOF ? 0.95 : 0; return { st, x: x + k * s + e * c, z: z + k * c - e * s }; }) : [];
   let hookStg = '';
   const underHook = (x, z) => { for (const k of HOOKS) if (k.st.includes(hookStg) && Math.hypot(x - k.x, z - k.z) < 5) return true; return false; };
   // ── tzevet-5 ── what the people of the city and the market work with (tables, jars, baskets): laid once the ground answers, there always
@@ -211,6 +211,10 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       const n = G.pull.length, cx = G.pull.reduce((t, q) => t + q[0], 0) / n, cz = G.pull.reduce((t, q) => t + q[1], 0) / n, yw = G.pull[0][2];
       const ahead = FEET ? 3.5 + Math.max(0, ...G.pull.map((q) => (cx - q[0]) * Math.sin(yw) + (cz - q[1]) * Math.cos(yw))) : 7; if (FEET) G.far = ahead * 2 + 6;   // ── tzevet-2 ── (D2-79: grow() made the row 21 long: the block 7 ahead of its middle lay between the men) ──
       G.load = [cx - Math.sin(yw) * ahead, cz - Math.cos(yw) * ahead, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes)
+      if (MNOF) {   // ── tzevet-10 ── (R47: it lies on a sledge: two runners and two cross pieces)
+        const s = Math.sin(yw), c = Math.cos(yw), at = (u, v, w, h, d) => G.stones.push(stoneAdd(G.load[0] + u * c + v * s, G.load[1] - u * s + v * c, yw, w, h, d, '#7A5230'));
+        at(-1.25, 0.3, 0.34, 0.42, 4.4); at(1.25, 0.3, 0.34, 0.42, 4.4); at(0, 2.0, 2.9, 0.5, 0.34); at(0, -1.5, 2.9, 0.5, 0.34);
+      }
       G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6));   // ── bitul 0–2 ── (the physics eye 23.12: the team's ropes ran to a point in the air — the block they pull had fallen into the comment above) ── /bitul ──
     }
     if (carry) { G.lapPts = carry; G.laps = []; const nc = (opt && opt.n) || 1; for (let k = 0; k < nc; k++) { const a = person(body(k), carry[0][0], carry[0][1], { id: idOf(men.length + k, WHO[1] ? WHO[1][(g + 5 + k) % WHO[1].length] : undefined), scale: scOf(men.length + k), item: null }); a.dmutAct = opt && /[IF]/.test(opt.who || '') ? null : 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; a.nightP = !!(opt && opt.night); G.men.push(a); G.laps.push(a); } G.lapA = G.laps[0]; }
@@ -230,6 +234,11 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       for (const [P] of O) if (!P.path) P.yaw = Math.atan2(lx - P.x, lz - P.z);   // (they face the load and lean back from it)
       for (const [P, k] of O) { const m = G.ropes[k], w = P.yaw, [x0, z0] = G.pull[k]; m.userData.off = !!(P.keepOff || P.vis < 0.01 || Math.hypot(P.x - x0, P.z - z0) > 2.5);
         const a = new THREE.Vector3(P.x + Math.sin(w) * 0.55, ground(P.x, P.z) + 2.05, P.z + Math.cos(w) * 0.55); if (m.userData.off) continue; m.position.copy(a); m.scale.set(0.6, 0.6, Math.max(0.01, a.distanceTo(from))); m.lookAt(from); from = a; }
+      if (MNOF && O.length) {   // ── tzevet-10 ── (R47: the loose end hangs from the last man's hand and lies on the ground behind him)
+        const m = G.tail || (G.tail = new THREE.Mesh(ropeGeo, ROPE_M)), P = O[O.length - 1][0]; if (!m.parent) { m.frustumCulled = false; m.userData.kli = true; scene.add(m); }
+        m.userData.off = !!G.ropes[O[O.length - 1][1]].userData.off; const x = P.x - Math.sin(P.yaw) * 2.6, z = P.z - Math.cos(P.yaw) * 2.6, a = new THREE.Vector3(x, ground(x, z) + 0.06, z);
+        m.position.copy(a); m.scale.set(0.6, 0.6, Math.max(0.01, a.distanceTo(from))); m.lookAt(from); if (!G.ropes.includes(m)) G.ropes.push(m);
+      }
       return;
     }
     G.pull.forEach(([x0, z0, w], k) => {   // ── ayin ── (the physics eye 24.12: a fan of ropes from the block to empty floor, the men pushed aside by keep-off or

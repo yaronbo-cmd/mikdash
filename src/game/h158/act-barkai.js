@@ -8,6 +8,7 @@
  *    lamb picks it. The lamb checked in the chamber yesterday stands apart with its tag.
  *  · THE GOLD CUP: LEFT holds the cup in the ring at the lamb's mouth while it drinks.
  *  · THE THREE BLASTS at the upper gate: RIGHT taps on the memune's sign; three rings of sound spread over the city. */
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeBarkai, BK, BMUM } from './m-barkai.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { S2, FL, lambMesh, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, lens , pairLens } from './kit158.js';
@@ -86,7 +87,7 @@ export const BARKAI_ACT = {
         }
         if (D.phase === 'lamb' && tor) { const s = spotAt(A, cur, tor); if (s) D.lens(cur, s, sideOf(cur)); }
         if (D.phase === 'cup') { const r = ringAt(A); D.cup(!!cupAt && Math.hypot(cupAt.x - r.x, cupAt.y - r.y) <= 48); }
-        if (D.phase === 'blast' && memune) memune.rotation.z = D.sign ? 0.18 : 0;
+        if (D.phase === 'blast' && memune) { if (TNUOT) { memune.userData.own7 = !A.joy7; if (!A.joy7) memune.userData.dmutAct = D.sign ? 'signal' : null; } else memune.rotation.z = D.sign ? 0.18 : 0; }
         for (const w of waves) w.t += dt;
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];

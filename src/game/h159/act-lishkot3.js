@@ -8,6 +8,7 @@
  *  · בית אבטינס: the mortar seen from above; what is on top decides the move: resin = scrape (long drags), bark = pound (taps),
  *    crystals = circle; the memune's "הדק היטב" → a tap in his beat = a double pound.
  *  · שיירת העצים: the map: pick a caravan, draw its road cell by cell, a "חכה כאן" sign on the plaza, "צאו": the beats play back. */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZES, SAM, AV } from './m-lishkot3.js';
 import { makeShayara, SY } from './m-shayara.js';
 import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
@@ -99,9 +100,9 @@ function figBox(A) { return { x: 60, y: 175, w: 170, h: Math.max(150, Math.min(3
 const figDims = (F, k) => { const sc = 0.78 + 0.11 * k.h, bw = F.h * (0.17 + 0.05 * k.g); return { cx: F.x + F.w / 2, top: F.y + F.h * (1 - sc), bot: F.y + F.h, bw, H: F.h * sc }; };
 function dotted(A, a, b, c) { const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 9)); for (let i = 0; i < n; i += 2) A.seg({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }, { x: a.x + (b.x - a.x) * (i + 1) / n, y: a.y + (b.y - a.y) * (i + 1) / n }, c, 3); }
 function figure(A, k, next) {
-  const F = figBox(A), d = figDims(F, k), C = 'rgba(30,24,20,.75)';
+  const F = figBox(A), d = figDims(F, k), C = TNUOT ? '#D9C6A0' : 'rgba(30,24,20,.75)', SK = TNUOT ? '#C99A6E' : C;   // ── tzevet-9 ── (a man in his linen, not the sign on a door)
   A.rr(F.x - 8, F.y - 8, F.w + 16, F.h + 16, 12, 'rgba(240,236,224,.12)', '#E9C46A', 2);
-  A.disc(d.cx, d.top + d.H * 0.08, d.H * 0.075, C); A.rr(d.cx - d.bw / 2, d.top + d.H * 0.17, d.bw, d.H * 0.45, 10, C); A.rr(d.cx - d.bw / 2 + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, C); A.rr(d.cx + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, C);
+  A.disc(d.cx, d.top + d.H * 0.08, d.H * 0.075, SK, TNUOT ? '#5A3A22' : undefined, 3); if (TNUOT) { A.rr(d.cx - d.bw / 2 - 16, d.top + d.H * 0.18, 13, d.H * 0.38, 6, SK); A.rr(d.cx + d.bw / 2 + 3, d.top + d.H * 0.18, 13, d.H * 0.38, 6, SK); A.rr(d.cx - d.H * 0.055, d.top + d.H * 0.1, d.H * 0.11, d.H * 0.07, 6, '#5A3A22'); for (const e of [-1, 1]) A.disc(d.cx + e * d.H * 0.027, d.top + d.H * 0.07, 2.4, '#2A1A0E'); } A.rr(d.cx - d.bw / 2, d.top + d.H * 0.17, d.bw, d.H * 0.45, 10, C); A.rr(d.cx - d.bw / 2 + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, SK); A.rr(d.cx + 2, d.top + d.H * 0.6, d.bw / 2 - 4, d.H * 0.4, 6, SK);
   for (let q = 0; q <= 4; q++) A.seg({ x: F.x + F.w + 2, y: F.bot - F.h * q / 4 }, { x: F.x + F.w + 10, y: F.bot - F.h * q / 4 }, '#C9A43A', 2);
   for (const g of k.on) garbOn(A, g, d, k);
   if (next) { const G = '#FFD24A'; const ex = garbExt(next, d, next === 'avnet' ? k.g : next === 'migbaat' ? 1 : k.h, k);

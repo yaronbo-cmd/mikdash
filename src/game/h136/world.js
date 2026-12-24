@@ -13,6 +13,7 @@
  * An act holds what moves: SH13.hang (the lintel on the hook), SH13.pole (the pole on its trolley) and SH13.lean (the sections), SH13.climb.
  *   SH13 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt13 · bandsWave(t, k)
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -186,6 +187,10 @@ function crane(X, Mt, D) {
   const boom = new T.Mesh(X.props.geo.box, Mt.y13wood); boom.scale.set(C.x - C.armTo + 1, 0.55, 0.55); boom.position.set((C.x + C.armTo) / 2, top + 0.6, 0); boom.castShadow = true; g.add(boom);
   const pul = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.3, 12), Mt.y13woodD); pul.rotation.x = Math.PI / 2; pul.position.set(C.armTo + 0.2, top + 0.2, 0); g.add(pul);
   for (const dz of [-17, 17]) { const b = new T.Mesh(X.props.geo.box, Mt.y13wood); b.scale.set(3, 0.4, 0.8); b.position.set(C.x + 1, y0 + 0.2, dz); g.add(b); }
+  if (MNOF) {   // ── tzevet-10 ── (K1-52: two bare posts of 56 amot) tied to the Ulam's wall every 12 amot, knees under the head beam, stays to the court
+    const Z = chizuk(T, g), wx = FR.face; for (const s of [-1, 1]) { for (let y = y0 + 12; y < top - 4; y += 12) Z.rod([C.x, y, s * 17], [wx, y, s * 17], 0.36, 'dark'); Z.rod([C.x, top - 8, s * 17], [C.x, top, s * 9], 0.4, 'dark'); Z.stay([C.x, top, s * 17], [C.x + 24, F, s * 30]); }
+    Z.rod([C.x + 0.4, top + 0.2, 0], [C.x + 0.4, top + 0.2, 16.4], 0.12, 'rope'); Z.rod([C.x + 0.4, top + 0.2, 16.4], [C.x + 0.6, y0 + 1.6, 16.2], 0.12, 'rope'); Z.rod([C.x + 0.6, y0 + 1.6, 14.6], [C.x + 0.6, y0 + 1.6, 18.4], 0.9, 'dark');   // (the hoisting rope comes down the south post to its winch)
+  }
   D.add(g);
   return { top, x: C.armTo + 0.2 };
 }

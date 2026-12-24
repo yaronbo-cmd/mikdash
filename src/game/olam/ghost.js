@@ -4,6 +4,7 @@
  * taken away when it ends. ?tnufa=0 (or #tnufa=0) = no shadow.
  *   goldMat(THREE) · ghostBox(THREE, mat, x0, z0, x1, z1, y0, y1) · withGhost(ACT, build)
  */
+import { OR } from './tnu-or.js';
 import { TNU_CUT } from './tnu-skip.js';
 
 export function goldMat(THREE, op = 0.16) {
@@ -34,8 +35,23 @@ export function withGhost(ACT, build) {
 }
 /** a gold fence round a rectangle: four thin walls (a ring the eye reads from far, where a line is one pixel) */
 export function ghostFence(THREE, mat, x0, z0, x1, z1, y0, y1, th = 0.5) {
+  if (OR) return latticeFence(THREE, x0, z0, x1, z1, y0, y1);   // ── tzevet-10 ──
   const g = new THREE.Group();
   g.add(ghostBox(THREE, mat, x0, z0 - th / 2, x1, z0 + th / 2, y0, y1), ghostBox(THREE, mat, x0, z1 - th / 2, x1, z1 + th / 2, y0, y1));
   g.add(ghostBox(THREE, mat, x0 - th / 2, z0, x0 + th / 2, z1, y0, y1), ghostBox(THREE, mat, x1 - th / 2, z0, x1 + th / 2, z1, y0, y1));
   return g;
+}
+
+/** ── tzevet-10 ── the same ring as a breath of the lattice that will stand here (it read as a wall of yellow plastic): slats of light,
+ * strong at the foot and melting upward, a fine line along its rail */
+function latticeFence(THREE, x0, z0, x1, z1, y0, y1) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const q = c.getContext('2d'); q.strokeStyle = '#fff'; q.lineCap = 'butt';
+  q.lineWidth = 7; for (let i = -2; i < 6; i++) { q.globalAlpha = 0.75; q.beginPath(); q.moveTo(i * 64, 128); q.lineTo(i * 64 + 128, 0); q.stroke(); q.beginPath(); q.moveTo(i * 64 + 128, 128); q.lineTo(i * 64, 0); q.stroke(); }
+  q.globalAlpha = 1; q.fillStyle = '#fff'; q.fillRect(0, 0, 256, 9); q.fillRect(0, 119, 256, 9); q.fillRect(0, 0, 12, 128);
+  q.globalCompositeOperation = 'destination-in'; const l = q.createLinearGradient(0, 0, 0, 128); l.addColorStop(0, 'rgba(0,0,0,.95)'); l.addColorStop(0.12, 'rgba(0,0,0,.35)'); l.addColorStop(1, 'rgba(0,0,0,.85)'); q.fillStyle = l; q.fillRect(0, 0, 256, 128);
+  const h = y1 - y0, g = new THREE.Group(), wall = (ax, az, bx, bz) => {
+    const L = Math.hypot(bx - ax, bz - az), t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(L / (h * 2))), 1); t.anisotropy = 8;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L, h), new THREE.MeshBasicMaterial({ color: 0xFFD98A, map: t, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); m.position.set((ax + bx) / 2, (y0 + y1) / 2, (az + bz) / 2); m.rotation.y = -Math.atan2(bz - az, bx - ax); m.renderOrder = 5; g.add(m);
+  };
+  wall(x0, z0, x1, z0); wall(x0, z1, x1, z1); wall(x0, z0, x0, z1); wall(x1, z0, x1, z1); return g;
 }

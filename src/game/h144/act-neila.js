@@ -5,7 +5,9 @@
  * the slab down. The first real locking: till now the gates stood open. */
 import { act4, gateInAct, gateCam, standAt, onLeaf, near, S, FLOOR, frameOf, mats } from './act4.js';
 import { ORDER, GATE } from './plan4.js';
-import { W4, hideGate } from './world4.js';
+import { W4, hideGate, slabAside } from './world4.js';
+import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
+import { TNUOT } from '../dmuyot/tnuot.js';
 import { mag } from './m-swing.js';
 
 const STEPS = ['leafA', 'leafB', 'keyUp', 'boltIn', 'keyOut'];
@@ -32,7 +34,7 @@ export const NEILA_ACT = {
     }
     let gy0 = FLOOR;
     /** the slab seen from the court's side of it, from above (the wall of the chel side is behind the camera otherwise) */
-    const slabCam = () => ({ eye: [W4.slab[0] + 7, gy0 + 8, W4.slab[1] + 5], aim: [W4.slab[0], gy0, W4.slab[1]] });
+    const slabCam = () => (TNUOT ? { eye: [W4.slab[0] + 3.4, gy0 + 4.3, W4.slab[1] + 2.4], aim: [W4.slab[0], gy0 + 0.35, W4.slab[1]] } : { eye: [W4.slab[0] + 7, gy0 + 8, W4.slab[1] + 5], aim: [W4.slab[0], gy0, W4.slab[1]] });
     const def = {
       build(A) {
         A0 = A;
@@ -40,9 +42,11 @@ export const NEILA_ACT = {
         const Ms = mats(A.T); let gy = FLOOR; try { gy = X.ground(W4.slab[0], W4.slab[1]); } catch (e) { /* */ } gy0 = gy;
         A.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], gy + 0.15, W4.slab[1]); slabY = gy + 0.15;
         A.keys = A.box(0.6, 1.0, 0.15, Ms.cedarL, W4.slab[0], gy + 0.6, W4.slab[1]);
+        if (TNUOT) { const V = A.V10 = tavla(A.T, Ms.marble, Ms.bronze); V.g.position.set(W4.slab[0], gy, W4.slab[1]); V.set(0); A.G.add(V.g); A.slab.visible = false; A.keys.position.y = -500; slabAside(true); }
         A.stand = { x: W4.slab[0], z: W4.slab[1] + 6 };
         max = 40 * 6 + 40;
       },
+      dispose() { slabAside(false); },
       cam() { return slabCam(); },
       ready(A) { A.bot = { step: () => btn(A) }; A.hint = LBL.ring; },
       claim(f, A) { if (A.finished || !cur()) return null; return near(f, btn(A), 60) ? (kind() === 'ring' ? 'ring' : 'step') : null; },
@@ -59,6 +63,7 @@ export const NEILA_ACT = {
       frame(dt, A) {
         if (kind() === 'ring' && ringWant > ringK) ringK += (ringWant - ringK) * Math.min(1, dt * 3);
         if (A.slab) A.slab.position.y = slabY + (kind() === 'ring' ? ringK * 0.8 : i > 0 && i < seq.length - 1 ? 0.8 : 0);
+        if (A.V10) { const w = kind() === 'ring' ? ringK : i > 0 && i < seq.length - 1 ? 1 : 0; A.lid10 = (A.lid10 || 0) + (w - (A.lid10 || 0)) * Math.min(1, dt * 6); A.V10.keys.userData.taken = !A.keys.visible; A.V10.set(A.lid10); }
         if (Q) {
           const c = cur() || '', s = c.split(':')[1], n = c.startsWith(gk + ':') ? STEPS.indexOf(s) : (ORDER.indexOf(gk) < ORDER.indexOf((c.split(':')[0]) || '') || !c.includes(':') ? 5 : 0);
           Q.leaves.forEach((L, j) => { const shut = n > j; const tgt = shut ? 0 : 1.45; L.th0 = (L.th0 == null ? 1.45 : L.th0) + (tgt - (L.th0 == null ? 1.45 : L.th0)) * Math.min(1, dt * (quietNow ? 4.5 : 1.4)); L.setTheta(L.th0); });

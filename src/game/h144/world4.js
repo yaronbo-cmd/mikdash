@@ -10,6 +10,8 @@
  * west leaf (−x for the east one, built mirrored), local +z·k toward the court; θ (m-swing.js) turns it into the court. */
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
+import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
+import { TNUOT } from '../dmuyot/tnuot.js';
 import { GATES, GATE } from './plan4.js';
 
 export const W4 = BOOK.s04.w4;
@@ -71,6 +73,8 @@ export function leafMesh(T, i, k, o = {}) {
 }
 
 /* ───────── the gates in the world ───────── */
+/** the act's own slab stands in for the world's while it is lifted */
+export function slabAside(on) { try { for (const c of SH.slab.children) c.visible = !on; } catch (e) { /* */ } }
 const SH = { root: null, gates: {}, opened: false, hide: {}, final: false, nik: null, floor: null, slab: null, ev: null, X: null };
 export const W4SH = SH;
 function holeRects() {
@@ -141,7 +145,7 @@ function ensure(X) {
   SH.floorGhost = box(T, 12, 0.35, 6, Ms.gold, Fn.c, W4.floorY + 0.9, -70.5, SH.root);
   // Beit HaMoked's slab on the chel side, its ring and chain (BOOK moked:slab)
   SH.slab = new T.Group(); SH.root.add(SH.slab);
-  { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); }
+  { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } if (TNUOT) { const V = tavla(T, Ms.marble, Ms.bronze); V.g.position.set(sx, gy, sz); V.set(0); SH.slab.add(V.g); } else { box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); } }
   // Nikanor's doors, still missing (stage 6): a gold blueprint, shown after the ending
   SH.nik = new T.Group(); SH.root.add(SH.nik); SH.nik.visible = false;
   { const [nx, nz] = BOOK.s04.nikanor; let gy = FLOOR; try { gy = X.ground(nx - 4, nz); } catch (e) { /* */ } for (const s of [-1, 1]) box(T, 0.4, 20, 5, Ms.gold, nx, gy + 10, nz + s * 2.55, SH.nik); }

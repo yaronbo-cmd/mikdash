@@ -53,7 +53,7 @@ export const KITOT_ACT = stationAct({
   stand: { x: KI.rows[0].x, z: KI.rows[0].z1 }, quiet: { x0: -50, x1: -26, z0: -34, z1: -16 },
   model: (lv, n) => makeKitot({ lv, n }),
   place: () => ({ x: KI.yesod.x, y: FL + 2, z: KI.yesod.z }),
-  cam: () => KI.cam,
+  cam: () => (TNUOT ? KI.near : KI.cam),
   build(A, D, S) { S.row = (TNUOT ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]).map((i) => { const k = kohenMesh(A); k.position.set(KI.rows[0].x, FL, KI.rows[0].z0 + i * 3); return k; }); },
   claim(f, A, D, S) {
     if (D.phase === 'gate') { if (hitBtn(f, S.g)) { const r = D.gate(); A.snd(r === 'shut' ? 'thud' : 'fanfare'); } return null; }

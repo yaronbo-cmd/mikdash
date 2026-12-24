@@ -2656,7 +2656,7 @@ function sB6() {
     par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
     // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court
     kitot: { rows: [{ x: -44, z0: -30, z1: -20 }, { x: -32, z0: -30, z1: -20 }], yesod: { x: -38, z: -19.5 }, gate: { x: 3, z: 0 },
-      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, src: 'פסחים ה, ה–י' },
+      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, near: { eye: [-30.6, 20.8, -33.4], aim: [-38, 17.9, -26.3] }, src: 'פסחים ה, ה–י' },
     // Sukkot: the Water Gate (the court's south side), the cups on the SW corner (the world's own, stage 09)
     sefalim: { gate: { x: B160_GATES.mayim.x, z: B160_GATES.mayim.z }, cups: { x: -49.1, z: 9.3, y: TOP }, cam: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, walk: { eye: [-40, 40, 110], aim: [-50, 16, 60] }, src: 'סוכה ד, ט' },
     // Chanukah: the oil chamber of the women's court (stage 05's), the menorah, the defiled stones' chamber in בית המוקד (NE room: Middot 1:6)

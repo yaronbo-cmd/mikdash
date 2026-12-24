@@ -115,7 +115,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
       nShown = 0;
       for (const a of want) {
         const F = get(a);
-        F.setHeight(GOVA.adam * (a.s / actorS) * (a.young ? 0.96 : 1));
+        F.setHeight(Math.max(TNUOT && !a.rider ? 2.35 : 0, GOVA.adam * (a.s / actorS) * (a.young ? 0.96 : 1)));   // ── tzevet-7 ── (a child who walks alone is six or seven, not a baby)
         const act = a.dmutAct || actOf(a);   // ── m168m ── (a cast may name each person's act: the sailors at sea)
         const p = { x: a.x, y: a.y, z: a.z, yaw: a.yaw, vis: true, act: act === 'walk' || act === 'idle' ? null : act };
         if (TNUOT && a.team7 != null) p.scrub = ((now / 3.1 + a.team7) % 1 + 1) % 1;   // ── tzevet-7 ── (T3-92: one breath for one rope)

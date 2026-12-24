@@ -118,10 +118,11 @@ function make(m, X) {
     own('pole' + S.cur, true); buildRail(S.cur); buildScaffold(S.cur); buildWaiting();
     // (level 1: the place's shadow — where the locked pole lies)
     ghost.visible = lv === 1; ghost.scale.set(KS.len, 2 * KS.r, 2 * KS.r); ghost.position.set((KS.lock.w + KS.lock.e) / 2, KS.y, S.cur);
-    // ── bamai-2 ── (behind the pole, his face to us, both hands on its strap: he slides it)
+    // ── bamai-2 ── (on our side of the pole, beside its strap, both hands on it: he slides it and it does not hide his face)
     if (HERO_K < 1) {
-      try { X.stages.hero.place({ x: -86.5, z: S.cur - KS.r - 0.75, face: [-86.5, S.cur] }); } catch (e) { /* */ }
-      X.hands(barHands({ at: () => (S.cur == null ? null : { x: poleG.position.x, y: KS.y - KS.r * 0.4, z: S.cur - KS.r * 0.85 }), axis: { x: -1, y: 0, z: 0 }, gap: 1.0 }));
+      try { X.stages.hero.place({ x: -86.5 - 2.3, z: S.cur + KS.r + 0.85, face: [-86.5 - 2.3, S.cur] }); } catch (e) { /* */ }
+      const ax7 = { x: 1, y: 0, z: 0 }, grip7 = () => { const p = S.phi * RAD, d = (X_7 - poleG.position.x) / Math.cos(p); ax7.x = Math.cos(p); ax7.y = Math.sin(p); return { x: X_7, y: KS.y + d * Math.sin(p) - KS.r * 0.45, z: S.cur + KS.r * 0.85 }; }, X_7 = -88.8;
+      X.hands(barHands({ at: () => (S.cur == null ? null : grip7()), axis: ax7, gap: 1.0 }));
     } else
     try { X.stages.hero.place(TNU_CUT ? { x: HW.x1 + 1.8, z: S.cur + KS.r + 1.2, face: [-86.5, S.cur] } : { x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }   // ── ayin 9–15 ── (the physics eye: the pole ran through his legs and his back was in the wall: he stands clear of both) ── /ayin ──
   }

@@ -9,6 +9,7 @@ import { W4, hideGate, slabAside } from './world4.js';
 import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';
 import { mag } from './m-swing.js';
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 
 const STEPS = ['leafA', 'leafB', 'keyUp', 'boltIn', 'keyOut'];
 const LBL = { ring: 'מגביהים את הטבלה בטבעת', take: 'נוטלים את המפתחות', leafA: 'דוחפים את הכנף המערבית', leafB: 'דוחפים את המזרחית', keyUp: 'המפתח למעלה, ומחליקים אל הנגר', boltIn: 'הנגר מחליק פנימה', keyOut: 'המפתח החוצה', back: 'המפתחות לשלשלת', down: 'הטבלה למקומה' };
@@ -44,6 +45,25 @@ export const NEILA_ACT = {
         A.keys = A.box(0.6, 1.0, 0.15, Ms.cedarL, W4.slab[0], gy + 0.6, W4.slab[1]);
         if (TNUOT) { const V = A.V10 = tavla(A.T, Ms.marble, Ms.bronze); V.g.position.set(W4.slab[0], gy, W4.slab[1]); V.set(0); A.G.add(V.g); A.slab.visible = false; A.keys.position.y = -500; slabAside(true); }
         A.stand = { x: W4.slab[0], z: W4.slab[1] + 6 };
+        // ── bamai-2 ── (the slab rose, the leaves shut and the beam slid with nobody near: he lifts it by its ring, pushes each leaf with
+        // his palms and slides the beam)
+        if (HERO_K < 1 && X.hands) {
+          const feet = { x: 0, z: 0, yaw: 0 }, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, feet }, v = new A.T.Vector3(); let at7 = null;
+          const put = (x, z, tx, tz) => { feet.x = x; feet.z = z; feet.yaw = Math.atan2(tx - x, tz - z); if (at7 !== (Q ? gk : 'slab')) { at7 = Q ? gk : 'slab'; try { X.stages.hero.place({ x, z, face: [tx, tz] }); } catch (e) { /* */ } } };
+          X.hands(() => {
+            const k = kind(); if (!k) return null;
+            if (!cur().includes(':')) {
+              if (!A.V10) return null; const r = A.V10.ring; r.updateWorldMatrix(true, false); v.set(0, 0, 0).applyMatrix4(r.matrixWorld);
+              put(W4.slab[0] + 1.25, W4.slab[1] - 0.55, W4.slab[0], W4.slab[1]); q.axis.x = 0; q.axis.y = 0; q.axis.z = 1; q.R.x = q.L.x = v.x; q.R.y = q.L.y = v.y + 0.05; q.R.z = v.z + 0.14; q.L.z = v.z - 0.14; return q;
+            }
+            if (!Q || gk !== cur().split(':')[0]) return null; const F = frameOf(gk);
+            if (k === 'leafA' || k === 'leafB') {
+              const L = Q.leaves[k === 'leafA' ? 0 : 1], a = onLeaf(A.T, L, 3.9, 2.7, 0.25 * F.k), b = onLeaf(A.T, L, 3.1, 2.7, 0.25 * F.k), c = onLeaf(A.T, L, 3.6, 2.7, 1.3 * F.k), n0 = (a.x - b.x) * -(c.z - a.z) + (a.z - b.z) * (c.x - a.x) > 0;
+              const R = n0 ? a : b, W = n0 ? b : a; q.axis.x = q.axis.z = 0; q.axis.y = 1; Object.assign(q.R, R); Object.assign(q.L, W); put(c.x, c.z, (a.x + b.x) / 2, (a.z + b.z) / 2); return q;
+            }
+            const b = Q.beam.position, x = Math.min(b.x + 5, F.c - 1.2), z = F.zb + F.k * 1.3; q.axis.x = 1; q.axis.y = q.axis.z = 0; q.R.x = x - 0.45 * F.k; q.L.x = x + 0.45 * F.k; q.R.y = q.L.y = Math.max(FLOOR + 2.2, b.y + 0.2); q.R.z = q.L.z = F.zb + F.k * 0.3; put(x, z, x, F.zb); return k === 'boltIn' || k === 'keyOut' ? q : null;
+          });
+        }
         max = 40 * 6 + 40;
       },
       dispose() { slabAside(false); },

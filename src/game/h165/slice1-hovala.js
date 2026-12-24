@@ -9,13 +9,14 @@
  *  · יואב's few words at the moments that matter (start, first wrap, too fast, the bed, parked).
  * ?slice1=0: build 165's act as it was. ── /prusa1 ── */
 import * as THREE from 'three';
-import { createDmut, GOVA, CREW_K, dmutOn } from '../dmuyot/index.js';
+import { createDmut, GOVA, CREW_K, HERO_K, dmutOn } from '../dmuyot/index.js';
+import { barHands } from '../dmuyot/yadayim.js';   // ── bamai-2 ──
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export function makeSlice1Hv(A, X) {
   const G = A.G, H0 = GOVA.adam * CREW_K, S = { t: 0, crew: [], said: {}, last: { wraps: 0 }, rollers: [], rollS: 0 };
   // ── the rope: 28 short pieces (one instanced mesh), laid every frame along a sagging curve ──
-  const N = 28, ropeM = new THREE.MeshStandardMaterial({ color: '#B08A58', roughness: 0.85 });
+  const B2 = HERO_K < 1, N = B2 ? 36 : 28, NM = 28, ropeM = new THREE.MeshStandardMaterial({ color: '#B08A58', roughness: 0.85 });
   const rg = new THREE.CylinderGeometry(0.11, 0.11, 1, 6, 1); rg.translate(0, 0.5, 0); rg.rotateX(Math.PI / 2);
   const rope = new THREE.InstancedMesh(rg, ropeM, N); rope.castShadow = true; rope.frustumCulled = false; G.add(rope);
   const _m = new THREE.Matrix4(), _o = new THREE.Object3D(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
@@ -47,6 +48,8 @@ export function makeSlice1Hv(A, X) {
 
   say('start', 'אני על העמוד. אתה שולט בכריכות. כשהאבן רצה מהר, כורכים', 4200);
 
+  const HY = { p: { x: 0, y: 0, z: 0 }, a: { x: 1, y: 0, z: 0 }, on: false }, HL7 = [null, null], sz7 = (s) => Math.cos(s.h);
+  if (B2) { if (yoav && yoav.hold) yoav.hold(barHands({ at: () => (HY.on ? HY.p : null), axis: HY.a, gap: 0.7 })); [left, right].forEach((F, i) => { if (F && F.hold) F.hold(() => HL7[i]); }); }
   /** every frame: M = the model, post = {x, y, z} (the rope's post top), sled = {x, y, z, h} (the sledge's place and heading) */
   function frame(dt, M, post, sled) {
     S.t += dt;
@@ -56,10 +59,16 @@ export function makeSlice1Hv(A, X) {
     _a.set(post.x, post.y + 1.9, post.z); _b.set(sled.x - fx * 2.2, sled.y + 0.9, sled.z - fz * 2.2);
     const L = _a.distanceTo(_b), sag = taut ? 0.15 : Math.min(3.5, 0.6 + L * 0.06), j = fast ? Math.sin(S.t * 55) * 0.18 : 0;
     let px = _a.x, py = _a.y, pz = _a.z;
-    for (let i = 1; i <= N; i++) {
-      const u = i / N, x = _a.x + (_b.x - _a.x) * u, z = _a.z + (_b.z - _a.z) * u, y = _a.y + (_b.y - _a.y) * u - sag * 4 * u * (1 - u) + (i % 2 ? j : -j);
+    for (let i = 1; i <= NM; i++) {
+      const u = i / NM, x = _a.x + (_b.x - _a.x) * u, z = _a.z + (_b.z - _a.z) * u, y = _a.y + (_b.y - _a.y) * u - sag * 4 * u * (1 - u) + (i % 2 ? j : -j);
       _c.set(x, y, z); _o.position.set(px, py, pz); _o.scale.set(1, 1, Math.hypot(x - px, y - py, z - pz) + 0.02); _o.lookAt(_c); _o.updateMatrix(); rope.setMatrixAt(i - 1, _o.matrix);
       px = x; py = y; pz = z;
+    }
+    // ── bamai-2 ── (the free end goes from the post into Yoav's two hands; it began in the air at the post's top)
+    if (B2 && yoav) {
+      const q = yoav.root.position, dx = post.x - q.x, dz = post.z - q.z, l = Math.hypot(dx, dz) || 1, hx = HY.p.x = q.x + dx / l * (taut ? 1.0 : 0.8), hz = HY.p.z = q.z + dz / l * (taut ? 1.0 : 0.8), hy = HY.p.y = q.y + 1.95, ty = post.y + 1.35; HY.a.x = dx / l; HY.a.z = dz / l; HY.on = true;
+      const P7 = [[post.x, ty, post.z], [hx, hy, hz], [hx - dx / l * 1.0, hy - 0.15, hz - dz / l * 1.0], [hx - dx / l * 1.15, q.y + 0.1, hz - dz / l * 1.15], [hx - dx / l * 2.6 + sz7(sled) * 0.6, q.y + 0.1, hz - dz / l * 2.6]];
+      let k = NM; for (let s = 0; s < 4; s++) for (let h = 0; h < 2; h++) { const a = P7[s], b = P7[s + 1], u0 = h / 2, u1 = (h + 1) / 2, sg = s === 0 && !taut ? -0.18 : 0; _o.position.set(a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0 + (h ? sg : 0), a[2] + (b[2] - a[2]) * u0); _c.set(a[0] + (b[0] - a[0]) * u1, a[1] + (b[1] - a[1]) * u1 + (h ? 0 : sg), a[2] + (b[2] - a[2]) * u1); _o.scale.set(1, 1, _o.position.distanceTo(_c) + 0.03); _o.lookAt(_c); _o.updateMatrix(); rope.setMatrixAt(k++, _o.matrix); }
     }
     rope.instanceMatrix.needsUpdate = true;
     ropeM.color.set(fast ? '#E0A060' : taut ? '#C9A26A' : '#A88452');
@@ -72,8 +81,14 @@ export function makeSlice1Hv(A, X) {
     // the crew
     if (yoav) { const yx = post.x - fx * 1.6 + sx * 1.2, yz = post.z - fz * 1.6 + sz * 1.2; yoav.root.position.set(yx, gy(yx, yz, post.y), yz); face(yoav, sled.x, sled.z); playIf(yoav, M.wraps > 0 ? 'pull' : 'idle'); }
     const walking = M.v > 0.05;
+    if (B2) {   // (the two beside the sledge: each at a back corner of the stone, his hands on it; they walked 3.6 amot off and pushed the air)
+      const cr = Math.cos(sled.h), sr = Math.sin(sled.h), hw = 1.15;
+      [[left, 1, -1.2], [right, -1, 0.9]].forEach(([F, sd, k], i) => { if (!F) return; const x = sled.x + sx * sd * (hw + 1.25) + fx * k, z = sled.z + sz * sd * (hw + 1.25) + fz * k; F.root.position.set(x, gy(x, z, sled.y), z);
+        const tx = sled.x + sx * sd * hw + fx * (k + 0.75), tz = sled.z + sz * sd * hw + fz * (k + 0.75), y = sled.y + 1.7, g = 0.4; F.root.rotation.y = Math.atan2(tx - x, tz - z); playIf(F, walking ? 'walk' : 'idle');
+        const q = HL7[i] || (HL7[i] = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, palm: true }); q.R.x = tx + cr * g * sd; q.R.z = tz + sr * g * sd; q.L.x = tx - cr * g * sd; q.L.z = tz - sr * g * sd; q.R.y = q.L.y = y; });
+    } else {
     if (left) { const lx = sled.x + sx * 3.6 + fx * 1.2, lz = sled.z + sz * 3.6 + fz * 1.2; left.root.position.set(lx, gy(lx, lz, sled.y), lz); left.root.rotation.y = Math.atan2(fx, fz); playIf(left, walking ? 'walk' : 'idle'); }
-    if (right) { const rx = sled.x - sx * 3.6 - fx * 2.8, rz = sled.z - sz * 3.6 - fz * 2.8; right.root.position.set(rx, gy(rx, rz, sled.y), rz); right.root.rotation.y = Math.atan2(fx, fz); playIf(right, walking ? 'push' : 'idle'); }
+    if (right) { const rx = sled.x - sx * 3.6 - fx * 2.8, rz = sled.z - sz * 3.6 - fz * 2.8; right.root.position.set(rx, gy(rx, rz, sled.y), rz); right.root.rotation.y = Math.atan2(fx, fz); playIf(right, walking ? 'push' : 'idle'); } }
     if (roll) {   // the roller-boy: behind the sledge, then trots round to lay it in front (a 6-second loop while it moves)
       const ph = walking ? (S.t % 6) / 6 : 0, k = ph < 0.5 ? -3.2 + ph * 2 * 7.4 : 4.2 - (ph - 0.5) * 2 * 7.4, side = ph < 0.5 ? 3.4 : 3.8;
       roll.root.position.set(sled.x + fx * k + sx * side, sled.y, sled.z + fz * k + sz * side); roll.root.rotation.y = Math.atan2(ph < 0.5 ? fx : -fx, ph < 0.5 ? fz : -fz);
@@ -88,7 +103,7 @@ export function makeSlice1Hv(A, X) {
     S.last.wraps = M.wraps;
     sayFrame();
   }
-  function done(gold) { say('', gold ? 'חנייה רכה מתחת לוו! המנוף ירים אותה לחומה' : 'הגענו. בפעם הבאה ננסה רך יותר', 3200); for (const F of S.crew) try { F.play('cheer', { restart: true, once: true }); } catch (e) { /* */ } }
+  function done(gold) { say('', gold ? 'חנייה רכה מתחת לוו! המנוף ירים אותה לחומה' : 'הגענו. בפעם הבאה ננסה רך יותר', 3200); S.crew.forEach((F, i) => { const go = () => { try { if (F.hold && B2) F.hold(null); F.play('cheer', { restart: true, once: true }); } catch (e) { /* */ } }; if (B2) setTimeout(go, 180 + i * 420); else go(); }); }
   function dispose() { try { el && el.remove(); } catch (e) { /* */ } }
   return { frame, done, dispose, say };
 }

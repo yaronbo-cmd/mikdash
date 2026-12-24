@@ -142,7 +142,7 @@ export function craneKit(A, F, stones, o = {}) {
 
 /** the crane's camera (§3.1): at the seat's height, back along the wall's line and a little into the court; the seat low in the frame,
  *  the hanging stone over it, both clear of the top bar */
-export function menofCam(F, s, dir = 1, back = 17) { const hi = back > 17, e = F.at(s.along - back * dir, -11, s.y + (hi ? 3 : 2.6)), t = F.at(s.along + dir, 0, s.y + (hi ? 3.4 : 2.7)); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
+export function menofCam(F, s, dir = 1, back = 17) { const hi = back > 17, e = F.at(s.along - back * dir, -11, s.y + (hi ? 3 : 2.6)), t = F.at(s.along - (hi ? -1 : 1.8) * dir, 0, s.y + (hi ? 3.4 : 2.7)); return { eye: [e.x, e.y, e.z], aim: [t.x, t.y, t.z] }; }
 /** level A: along the wall; B: wider, the heap in the frame; C: from the court nearly square to the wall — the neighbours on the course
  *  stood between a camera along the line and the stone, and the gap between two stones is read from the front */
 function camFor(lv, F, s) {

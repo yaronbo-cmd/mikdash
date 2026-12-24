@@ -10,6 +10,7 @@
  *    post = the full stop. Level C: the same drag sideways sets the beam's notch (−1 / 0 / 1: the two ropes' balance).
  *  · LEFT (0–288, relative): level B steers (sideways), level C chooses at the fork (sideways: right = the long gentle way).
  *  · level B, a gold bay by each post: stop in it, then drag the rope's end (by the post) UP to move it to the next post. */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 import { makeHv, HV, groundName } from './m165-hovala.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { roadOf } from '../h139/act-hovala.js';
@@ -114,7 +115,12 @@ export const HOVALA165_ACT = {
         if (f.role === 'ropeEnd') { if (S.bayDrag && f.y - S.bayDrag.y0 >= 60 && M.moveRope()) { A.snd('rope'); A.buzz(12); A.hint = 'החבל עבר לעמוד הבא. משחררים וממשיכים'; } S.bayDrag = null; }
       },
       frame(dt, A) {
-        if (M && !S.go && !S.flown) {   // spec v7 §4: before the start, a 3-second flight along the road (any tap skips it)
+        if (M && HERO_K < 1 && !S.go && !S.flown) {   // ── bamai-3 ── (the stone first, with the road before it; then in to it. The old flight left the stone out of the picture for three seconds)
+          const p = at(road, M.s), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h);
+          if (!S.fly) { try { X.shot([p.x - fx * 25 - fz * 13, y + 15, p.z - fz * 25 + fx * 13], [p.x + fx * 13, y, p.z + fz * 13], 0.01); } catch (er) { /* */ } }
+          S.fly = (S.fly || 0) + dt; if (S.fly > 1.7) { S.flown = true; const v = view(A); try { X.shot(v.eye, v.aim, 1.3); } catch (er) { /* */ } }
+        }
+        if (M && !S.go && !S.flown && HERO_K >= 1) {   // spec v7 §4: before the start, a 3-second flight along the road (any tap skips it)
           S.fly = (S.fly || 0) + dt; const k = Math.min(1, S.fly / 3), p = at(road, k * M.L()), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h);
           try { X.track([p.x - fx * 30 - fz * 18, y + 34, p.z - fz * 30 + fx * 18], [p.x + fx * 20, y, p.z + fz * 20], 3.2); } catch (er) { /* */ }
           if (k >= 1) { S.flown = true; const v = view(A); try { X.shot(v.eye, v.aim, 0.8); } catch (er) { /* */ } }
@@ -184,7 +190,7 @@ export const HOVALA165_ACT = {
       SL.frame(dt, M, { x: pc.position.x, y: A.ground(pc.position.x, pc.position.z), z: pc.position.z }, { x: A.sled.position.x, y: A.ground(p.x, p.z), z: A.sled.position.z, h: p.h });
     }
     function paint(A, i) { const b = A.plates && A.plates[i]; if (b) { if (SL) { b.material = A.mat('#CDBE9C', { side: A.T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); const q = A.at(); try { X.dust(q.x, q.y - 1.5, q.z, 6, 2); } catch (e) { /* */ } return; } b.material = A.mat('#E2D6BC', { flatShading: true }); try { X.dust(b.position.x, b.position.y, b.position.z, 6, 2); } catch (e) { /* */ } } }
-    function view(A) { const p = at(road, M ? M.s : 0), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h), sx = -fz, sz = fx; if (SL) return { eye: [p.x - fx * 20 + sx * 15, y + 12, p.z - fz * 20 + sz * 15], aim: [p.x + fx * 22, y - 2, p.z + fz * 22] };   /* ── prusa1 ── (wider: the post, the crew and the road ahead in one picture) */ return { eye: [p.x - fx * 14 + sx * 13, y + 13, p.z - fz * 14 + sz * 13], aim: [p.x + fx * 12, y - 1, p.z + fz * 12] }; }
+    function view(A) { const p = at(road, M ? M.s : 0), y = A.ground(p.x, p.z), fx = Math.cos(p.h), fz = Math.sin(p.h), sx = -fz, sz = fx; if (SL && HERO_K < 1) return { eye: [p.x - fx * 14 + sx * 10.5, y + 7.5, p.z - fz * 14 + sz * 10.5], aim: [p.x + fx * 4, y + 1.2, p.z + fz * 4] }; if (SL) return { eye: [p.x - fx * 20 + sx * 15, y + 12, p.z - fz * 20 + sz * 15], aim: [p.x + fx * 22, y - 2, p.z + fz * 22] };   /* ── prusa1 ── (wider: the post, the crew and the road ahead in one picture) */ return { eye: [p.x - fx * 14 + sx * 13, y + 13, p.z - fz * 14 + sz * 13], aim: [p.x + fx * 12, y - 1, p.z + fz * 12] }; }
     const goAt = (A) => ({ x: A.W / 2, y: A.H - 90 });
     const postAt = (A) => ({ x: A.W - 96, y: A.H - 140 });
     const stoneScr = (A) => { const q = A.at(); return A.scr(q.x, q.y, q.z); };

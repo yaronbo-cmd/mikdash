@@ -15,6 +15,7 @@
  *     dark earth). The goal: the basin full to its line with the white stones showing; then the night passes fast and the pit fills.
  *   HAMSHACHA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 import { dab } from '../olam/tnu-pic.js'; import { soilOver, ragged, fieldStones, troughOf } from '../olam/tnu-adama.js';
 import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
@@ -59,7 +60,7 @@ function make(m, X) {
   if (tb) { if (OR) troughOf(T, root, tb, F); else box(X, Mt.y12woodD, tb[0], F, tb[1], tb[2], F + 0.45, tb[3], root); trX = new T.Group(); trX.visible = true; root.add(trX);   // (review: the wooden X stands on the trough from the start — a vessel, keep out)
     const L = Math.hypot(tb[2] - tb[0], tb[3] - tb[1]); for (const s of [-1, 1]) { const b = new T.Mesh(new T.BoxGeometry(L * 0.9, 0.1, 0.14), Mt.y12x); b.rotation.y = s * Math.atan2(tb[3] - tb[1], tb[2] - tb[0]); trX.add(b); } trX.position.set((tb[0] + tb[2]) / 2, F + 0.52, (tb[1] + tb[3]) / 2); }
   // the torches (the night's light) and one warm light over the strip
-  const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); root.add(torch);
+  const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); if (HERO_K < 1) torch.intensity = 4.4; root.add(torch);
   for (const [x, z] of [[Fd.x1 + 1, Fd.z1 - 2], [Fd.x1 + 1, (Fd.z0 + Fd.z1) / 2], [Fd.x1 + 1, Fd.z0 + 2], [Fd.x0 - 1, (Fd.z0 + Fd.z1) / 2]]) {
     box(X, Mt.y12woodD, x - 0.08, F, z - 0.08, x + 0.08, F + 2.4, z + 0.08, root);
     const fl = new T.Mesh(new T.ConeGeometry(0.16, 0.5, 8), Mt.y12torch); fl.position.set(x, F + 2.65, z); root.add(fl);
@@ -87,11 +88,11 @@ function make(m, X) {
       if (A.finished || A.busy) return;
       const p = gp(f); if (!onField(p)) return;
       if (A.dig || (H.packTarget(S, p.x, p.z) && !A.dig && S.bends.length)) { A.packs.set(f.id, { x: p.x, z: p.z }); ev('pack'); return; }
-      A.dig = { id: f.id }; H.touch(S, p.x, p.z); X.hand(null); ev('dig'); out(H.dig(S, p.x, p.z));
+      A.dig = { id: f.id }; A.dig7 = { x: p.x, z: p.z }; H.touch(S, p.x, p.z); X.hand(null); ev('dig'); out(H.dig(S, p.x, p.z));
     },
     move(f) {
       const p = gp(f); if (!p) return;
-      if (A.dig && f.id === A.dig.id) { out(H.dig(S, Math.max(Fd.x0, Math.min(Fd.x1, p.x)), Math.max(Fd.z0, Math.min(Fd.z1, p.z)))); return; }
+      if (A.dig && f.id === A.dig.id) { if (A.dig7) { A.dig7.x = p.x; A.dig7.z = p.z; } out(H.dig(S, Math.max(Fd.x0, Math.min(Fd.x1, p.x)), Math.max(Fd.z0, Math.min(Fd.z1, p.z)))); return; }
       if (A.packs.has(f.id)) A.packs.set(f.id, { x: p.x, z: p.z });
     },
     up(f) {
@@ -104,7 +105,7 @@ function make(m, X) {
   /** the events of the digging */
   function out(evs) {
     for (const e of evs) {
-      if (e.k === 'dug') { if (!A.sounds.dug || A.t - A.sounds.dug > 0.12) { A.sounds.dug = A.t; V.earth(); } A.dirty = true; }
+      if (e.k === 'dug') { if (HERO_K < 1 && A.dig7 && (!A.hit7 || A.t - A.hit7 > 0.75)) { const h = X.hero && X.hero.mesh && X.hero.mesh.position; if (h && Math.hypot(h.x - A.dig7.x, h.z - A.dig7.z) < 2.6) { A.hit7 = A.t; try { X.hero.act('pick', { x: A.dig7.x, y: F, z: A.dig7.z }, { snap: true }); } catch (er) { /* */ } } } if (!A.sounds.dug || A.t - A.sounds.dug > 0.12) { A.sounds.dug = A.t; V.earth(); } A.dirty = true; }
       else if (e.k === 'stone') { if (!A.sounds.stone || A.t - A.sounds.stone > 0.4) { A.sounds.stone = A.t; V.knock && V.knock(1.4); } }
       else if (e.k === 'trough') { V.trough(); if (trX) { trX.visible = true; A.trT = 0; } ev('trough'); }
       else if (e.k === 'bend') { ev('bend:' + e.ang); A.dirty = true; }
@@ -179,6 +180,10 @@ function make(m, X) {
       X.line(lv === 1 ? 'לילה. חפרו באצבע תעלה מהמוצא אל אגן הארבעים: המים זורמים בה מיד' : 'חפרו באצבע אחת. בכל פנייה, האצבע השנייה מהדקת את פס הדופן שמבחוץ', 5200);
       try { addEventListener('keydown', onKey); addEventListener('keyup', onKey); addEventListener('pointermove', onPtr, true); } catch (e) { /* */ }
       try { X.stages.hero.place({ x: Fd.x1 + 1.2, z: S12.golah.mouth1[1] - 4, face: [S12.golah.mouth1[0], S12.golah.mouth1[1] - 4] }); } catch (e) { /* (the kohen kneels in the earth by the strip) */ }
+      // ── bamai-2 ── (the channel dug itself under the finger while he knelt in a corner: he walks with it, on the dry side, and strikes the earth)
+      if (HERO_K < 1 && X.hands) { const feet = { x: 0, z: 0, yaw: 0 }, q = { R: null, L: null, look: null, feet }; X.hands(() => {
+        const p = A.dig7; if (!p || A.finished) return null; if (!A.dig && A.packs.size) { const k = [...A.packs.values()][0]; feet.x = k.x + 1.0; feet.z = k.z + 0.5; feet.yaw = Math.atan2(-1.0, -0.5); q.look = { x: k.x, y: F, z: k.z }; q.R = { x: k.x, y: F + 0.15, z: k.z + 0.25 }; q.L = { x: k.x, y: F + 0.15, z: k.z - 0.25 }; return q; }
+        feet.x = p.x + 1.5; feet.z = p.z + 0.5; feet.yaw = Math.atan2(-1.5, -0.5); q.R = q.L = null; q.look = { x: p.x, y: F, z: p.z }; return q; }); }
       X.wait(1.0).then(() => { if (!A.ended) hint(); });
       paint(); ev('begin');
     },

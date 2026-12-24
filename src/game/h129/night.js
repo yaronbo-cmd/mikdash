@@ -11,7 +11,7 @@
  * The night's look (nightRig: the world's dark and the fire's light) serves the pack's finale too.
  * The model: model.js (slabFresh, slabStep, nightPts, SLAB). Places: BOOK.s07.night (its locks read from stage 04's gate entries).
  */
-import { marblePlate } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { marblePlate } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 import { SLAB, TILT, QUICK, LOSS, LINES, slabFresh, slabStep, slabTilt, nightPts, qOf, starsOf } from './model.js';
 import { SH7, mats7, box, own, setBusy, vaultWhole, slabDamage, walkHide } from './world.js';
 import { createVoices } from './sound129.js';
@@ -150,6 +150,16 @@ export function nightRelease(X) {
   if (AC) for (const a of K.actors) { try { AC.remove(a); } catch (e) { /* */ } NIGHTA.set.delete(a); }
   try { X.props.remove(K.g); } catch (e) { /* */ }
 }
+/** a clay oil lamp on the floor: a low round body, its spout, the filling hole and a small flame (a glowing ball stood for it before) */
+function clayLamp(T, parent, x, y, z) {
+  const g = new T.Group(), m = new T.MeshStandardMaterial({ color: '#B8703F', roughness: 0.9 });
+  const b = new T.Mesh(new T.SphereGeometry(0.17, 20, 14), m); b.scale.y = 0.5; b.position.y = 0.085; b.castShadow = true; g.add(b);
+  const n = new T.Mesh(new T.SphereGeometry(0.08, 14, 10), m); n.scale.set(1.5, 0.6, 0.9); n.position.set(0.18, 0.1, 0); g.add(n);
+  const h = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.02, 14), new T.MeshBasicMaterial({ color: '#241208' })); h.position.y = 0.168; g.add(h);
+  const f = flameMesh(T, 0.05, 0.22); f.position.set(0.25, 0.13, 0); g.add(f);
+  g.position.set(x, y, z); parent.add(g); return g;
+}
+
 /** stage 04's gold, for the night: the goldsmiths' leaf metal with less metalness (by torch and moon it reads as gold, not as black) */
 function nightGold(X) { const M4 = mats4(X); return M4.goldN || (M4.goldN = Object.assign(M4.goldL.clone(), { metalness: 0.35, roughness: 0.45 })); }
 /** a gateway's two leaves, stage 04's own (h113 makeLeaf: planks, battens on the back, the pins), built to the gateway's width w and
@@ -234,17 +244,24 @@ export const NIGHT = {
     { const b = new T.Mesh(X.props.geo.box, MT.h7timberD); b.scale.set(0.09, 0.84, 0.09); b.position.set(0, 0.42, 0); b.castShadow = true; stay.add(b); }
     const staySet = (u) => { stay.rotation.z = -(Math.PI / 2) * (1 - u); };   // (u 0 lying east along the floor … 1 standing)
     staySet(0);
-    const torch = new T.Group(); { const s = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.1, 6), MT.h7timberD); s.rotation.z = Math.PI / 2; torch.add(s); const tip = new T.Mesh(new T.ConeGeometry(0.13, 0.35, 7), new T.MeshBasicMaterial({ color: 0xFF9A3A })); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.7; torch.add(tip); }
+    const torch = new T.Group(); let torchF = null;
+    if (OR) {   // (a real torch: a staff, its head bound in oiled linen, burning upward; it waits standing in a clay jar, not lying on the air)
+      const s = new T.Mesh(new T.CylinderGeometry(0.06, 0.045, 1.5, 10), MT.h7timberD); s.position.y = 0.17; s.castShadow = true; torch.add(s);
+      const wm = new T.MeshStandardMaterial({ color: '#4A3626', roughness: 1 }), wrap = new T.Mesh(new T.CylinderGeometry(0.13, 0.09, 0.34, 12), wm); wrap.position.y = 0.98; torch.add(wrap);
+      for (let i = 0; i < 3; i++) { const b = new T.Mesh(new T.TorusGeometry(0.105 + i * 0.012, 0.018, 6, 16), MT.h7iron); b.rotation.x = Math.PI / 2; b.position.y = 0.87 + i * 0.11; torch.add(b); }
+      torchF = flameMesh(T, 0.17, 0.7); torchF.position.y = 1.1; torch.add(torchF); torch.rotation.z = -0.1;
+    } else { const s = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.1, 6), MT.h7timberD); s.rotation.z = Math.PI / 2; torch.add(s); const tip = new T.Mesh(new T.ConeGeometry(0.13, 0.35, 7), new T.MeshBasicMaterial({ color: 0xFF9A3A })); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.7; torch.add(tip); }
     const th0 = [N7.hearth[0] + 3.2, F16 + 0.6, N7.hearth[1] - 1.6]; torch.position.set(...th0); root.add(torch);
+    if (OR) { const jar = bowlMesh(T, 0.34, 0.62, '#A8623A', 0); jar.position.set(th0[0] - 0.05, F16, th0[2]); root.add(jar); }
     // (closing round 2: the night's first frame, before the fire, was all but black — the torch now lights the hall round it (the
     //  brightest thing in the frame), and a low cool fill shows the hall's walls, the wood and the sleepers; both go when the fire is lit,
     //  so the frames after keep their light)
-    const torchL = new T.PointLight(0xFFB060, 9, 20, 1.3); torchL.position.set(0.75, 0.35, 0); torch.add(torchL);
+    const torchL = new T.PointLight(0xFFB060, 9, 20, 1.3); torchL.position.set(OR ? 0 : 0.75, OR ? 1.9 : 0.35, 0); torch.add(torchL);
     const fill = new T.HemisphereLight(0x8C9CC8, 0x3A2A20, 0.55); fill.visible = false; root.add(fill);
     const LP = [sx + 1.0, sz + 1.5];   // (his lamp on the floor beside him, by the slab: the ring, the pit and the keys read at night)
     const lamp = new T.PointLight(0xFFD9A0, 0, 9, 1.6); lamp.position.set(LP[0], F16 + 2.2, LP[1]); root.add(lamp);
-    const lampM = new T.Mesh(new T.SphereGeometry(0.08, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lampM.position.set(LP[0], F16 + 0.14, LP[1]); root.add(lampM);
-    { const bowl = new T.Mesh(new T.CylinderGeometry(0.12, 0.08, 0.08, 10), MT.h7stone); bowl.position.set(LP[0], F16 + 0.04, LP[1]); root.add(bowl); }
+    const lampM = new T.Mesh(new T.SphereGeometry(0.08, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lampM.position.set(LP[0], F16 + 0.14, LP[1]); root.add(lampM); if (OR) { lampM.visible = false; clayLamp(T, root, LP[0], F16, LP[1]); }
+    if (!OR) { const bowl = new T.Mesh(new T.CylinderGeometry(0.12, 0.08, 0.08, 10), MT.h7stone); bowl.position.set(LP[0], F16 + 0.04, LP[1]); root.add(bowl); }
     // (his garment, spread over the slab when it is down: he sleeps on it)
     // (closing round 2: a garment seen as one — a darker wool than the floor, laid over the ring (the ring hidden under it), its two
     //  ends falling from the slab's edges to the floor, a fold across it; it was a pale sheet at the ring's height before and read as
@@ -284,8 +301,8 @@ export const NIGHT = {
     const LV = N7.levi, LD = N7.leviDoor;
     let levi = null;
     { const fr = leavesPair(X, LD.w, LD.h, gold); fr.userData.set(1); fr.userData.bolt(1); fr.position.set(LV[0], LV[2], N7.door.chel[1] - LD.out); fr.rotation.y = Math.PI; leviG.add(fr);
-      const lp = [LV[0] + 2.3, LV[1] - 0.4]; const lm = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lm.position.set(lp[0], LV[2] + 0.16, lp[1]); leviG.add(lm);
-      const lb = new T.Mesh(new T.CylinderGeometry(0.14, 0.09, 0.09, 10), MT.h7stone); lb.position.set(lp[0], LV[2] + 0.05, lp[1]); leviG.add(lb);
+      const lp = [LV[0] + 2.3, LV[1] - 0.4]; const lm = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lm.position.set(lp[0], LV[2] + 0.16, lp[1]); leviG.add(lm); if (OR) { lm.visible = false; clayLamp(T, leviG, lp[0], LV[2], lp[1]); }
+      const lb = new T.Mesh(new T.CylinderGeometry(0.14, 0.09, 0.09, 10), MT.h7stone); lb.position.set(lp[0], LV[2] + 0.05, lp[1]); if (!OR) leviG.add(lb);
       const ll = new T.PointLight(0xFFC070, 2.5, 8, 1.6); ll.position.set(lp[0], LV[2] + 1.2, lp[1] - 1.8); leviG.add(ll); }
     const leviOn = (v) => {
       // (closing round 2: the Chel's terrace before the door is half an amah deep (the BOOK's note on night.levi) and below it are its

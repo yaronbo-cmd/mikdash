@@ -19,6 +19,7 @@
  * Places: BOOK.s05.light (light3d.js); the rules: model.js (WICK, MEASURES, CLIMB, POUR, lightOf).
  */
 import { WICK, wickFresh, wickStep, MEASURES, measure, minPours, CLIMB, climbFresh, climbStep, climbQuiet, pourFresh, pourStep, lightOf, grade, qOf, starsOf, lossPts, LOSS, LINES, QUICK } from './model.js';
+import { OR } from '../olam/tnu-or.js'; import { lyingCloth } from '../olam/tnu-props.js';
 import { matsL, ladderOf, bowlsOf, menorahMesh, oilDisc, flameMesh, clayBowl, jarMesh, measuresLayout, wicksLayout, brokenJar, boxAt, rod, GFLOOR, SL } from './light3d.js';
 import { createVoices } from '../h129/sound129.js';
 import { card, esc } from '../h129/ui7.js';
@@ -98,7 +99,7 @@ export const LIGHT = {
     const cloth = new T.Group(); root.add(cloth);
     const CL = 1.2, CW = 0.9, cx = W.cloth[0], cy = W.cloth[1], cz = W.cloth[2];
     let pullDir = [-1, 0];   // (the strip comes off the garment's edge toward the screen's right: set in begin())
-    const garment = new T.Mesh(new T.PlaneGeometry(CL, CW), MT.l30linen); garment.rotation.x = -Math.PI / 2; garment.receiveShadow = true; cloth.add(garment);
+    const garment = new T.Mesh(new T.PlaneGeometry(CL, CW), MT.l30linen); garment.rotation.x = -Math.PI / 2; garment.receiveShadow = true; cloth.add(garment); if (OR) { garment.visible = false; cloth.add(lyingCloth(T, CL, CW, MT.l30linen)); }
     // (the nick at the garment's edge where a strip starts; no marks for its width)
     const threads = [];
     const edgeX = () => cx + pullDir[0] * CL / 2, edge0Z = cz - CW / 2;

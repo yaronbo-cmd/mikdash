@@ -13,9 +13,10 @@ const VM = `
 #ifdef USE_INSTANCING
   oM = modelMatrix * instanceMatrix;
 #endif
-  vec3 oS = vec3(length(oM[0].xyz), length(oM[1].xyz), length(oM[2].xyz)), oD = aDim * oS, oP = position * oS;
+  vec3 oS = vec3(length(oM[0].xyz), length(oM[1].xyz), length(oM[2].xyz)), oD = abs(aDim) * oS, oP = position * oS;
   vOrBig = step(26.0, max(oD.x, max(oD.y, oD.z)));
-  vOr = oD.y > oD.x && oD.y > oD.z ? oP.yxz : oD.z > oD.x ? oP.zyx : oP; }
+  vOr = oD.y > oD.x && oD.y > oD.z ? oP.yxz : oD.z > oD.x ? oP.zyx : oP;
+  if (aDim.x < 0.0) { vec3 q = oD.y > oD.x && oD.y > oD.z ? oD.yxz : oD.z > oD.x ? oD.zyx : oD; if (q.z > q.y) { vOr = vOr.xzy; q = q.xzy; } if (q.y > 2.2) vOrBig = 2.0; else vOrBig = 0.0; } }
 `;
 const FP = `varying vec3 vOr; varying float vOrBig; float orH = 0.0;
 float orR(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
@@ -28,7 +29,12 @@ const FC = `
   float warm = step(oc.b, oc.g + 0.02) * step(oc.g, oc.r) * step(oc.g * 1.0, oc.r * 0.94) * step(oc.r * 0.42, oc.g);
   float wood = warm * smoothstep(0.30, 0.42, sat) * (1.0 - smoothstep(0.80, 0.90, mx)) * smoothstep(0.12, 0.2, mx), stone = (1.0 - wood) * (1.0 - smoothstep(0.30, 0.45, sat)) * smoothstep(0.2, 0.35, mx);
   vec3 p = vOr; float px = length(fwidth(p));
-  if (wood > 0.01) { float a = 1.0 - smoothstep(0.05, 0.22, px), b = 1.0 - smoothstep(0.012, 0.05, px); vec3 q = vOrBig > 0.5 ? p * 3.0 : vec3(p.x * 0.55, p.yz * 6.5);
+  if (wood > 0.01 && vOrBig > 1.5) {   /* a wide wooden face is laid of boards: seams, butt joints, each board of its own tone */
+    float a = 1.0 - smoothstep(0.10, 0.45, px), b = 1.0 - smoothstep(0.012, 0.05, px), bw = 0.95, k = floor(p.y / bw), t = orR(vec3(k, 7.0, 3.0)), v = fract(p.y / bw) * bw, x2 = p.x + t * 9.0, j = floor(x2 / 8.5), t2 = orR(vec3(k, j, 5.0)), e = min(v, bw - v), ex = fract(x2 / 8.5) * 8.5; ex = min(ex, 8.5 - ex);
+    float w = max(0.035, px * 0.7), seam = max(1.0 - smoothstep(w * 0.5, w * 1.4, e), 1.0 - smoothstep(w * 0.4, w * 1.1, ex)) * min(1.0, 0.05 / w);
+    float n = orN(vec3(p.x * 0.4 + t2 * 40.0, p.y * 5.5, p.z * 5.5)), f = orN(vec3(p.x * 2.2, p.yz * 38.0));
+    orH = wood * ((t2 - 0.5) * 0.30 + (n - 0.5) * 0.30 * a + (f - 0.5) * 0.2 * b - seam * 0.55); }
+  else if (wood > 0.01) { float a = 1.0 - smoothstep(0.05, 0.22, px), b = 1.0 - smoothstep(0.012, 0.05, px); vec3 q = vOrBig > 0.5 ? p * 3.0 : vec3(p.x * 0.55, p.yz * 6.5);
     float n = orN(q + 3.7), r = 0.5 + 0.5 * sin((length(p.yz + 0.13) * 34.0) + n * 5.5), f = orN(vec3(p.x * 2.2, p.yz * 38.0));
     orH = wood * ((n - 0.5) * 0.30 * a + (r - 0.5) * 0.13 * a * (1.0 - vOrBig) + (f - 0.5) * 0.22 * b); }
   if (stone > 0.01) { float a = 1.0 - smoothstep(0.2, 0.7, px), b = 1.0 - smoothstep(0.03, 0.13, px);
@@ -40,7 +46,7 @@ const FC = `
 const FN = `
 if (abs(orH) > 0.0001) { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition), r1 = cross(dy, normal), r2 = cross(normal, dx); float dt = dot(dx, r1); vec3 gr = sign(dt) * (dFdx(orH) * r1 + dFdy(orH) * r2); normal = normalize(abs(dt) * normal - 0.045 * gr); }
 `;
-function dims(g) { if (g.attributes.aDim) return true; const n = g.attributes.position && g.attributes.position.count; if (!n || n > 6000) return false; if (!g.boundingBox) g.computeBoundingBox(); const s = g.boundingBox.getSize(new THREE.Vector3()), a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = s.x; a[i * 3 + 1] = s.y; a[i * 3 + 2] = s.z; } g.setAttribute('aDim', new THREE.BufferAttribute(a, 3)); return true; }
+function dims(g) { if (g.attributes.aDim) return true; const n = g.attributes.position && g.attributes.position.count; if (!n || n > 6000) return false; if (!g.boundingBox) g.computeBoundingBox(); const s = g.boundingBox.getSize(new THREE.Vector3()), a = new Float32Array(n * 3), k = n === 24 && g.index && g.index.count === 36 ? -1 : 1; /* (minus = one plain box: its sides are known, so a wide one can be laid of boards) */ for (let i = 0; i < n; i++) { a[i * 3] = s.x * k; a[i * 3 + 1] = s.y; a[i * 3 + 2] = s.z; } g.setAttribute('aDim', new THREE.BufferAttribute(a, 3)); return true; }
 const own = Object.prototype.hasOwnProperty;
 function ok(m) {
   if (!m || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial) || m.isMeshPhysicalMaterial) return false;
@@ -52,7 +58,7 @@ function ok(m) {
 export function skin(m) {
   if (seen.has(m)) return !!m.userData.or7; seen.add(m); if (!ok(m)) return false; m.userData.or7 = 1;
   m.onBeforeCompile = (s) => { s.vertexShader = VP + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + VM); s.fragmentShader = FP + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>' + FC).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + FN); };
-  m.customProgramCacheKey = () => 'or7'; m.needsUpdate = true; return true;
+  m.customProgramCacheKey = () => 'or8'; m.needsUpdate = true; return true;
 }
 function pass(S) {
   S.traverse((o) => {

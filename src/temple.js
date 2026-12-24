@@ -404,6 +404,7 @@ function extraMats(B) {
 }
 const lathe = (pts, seg = 14) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.001), y)), seg);
 
+const PLAIN = (() => { try { return /[?&]or=0/.test(location.search); } catch (e) { return false; } })();   // ── tzevet-10 ──
 function buildMoked(B, box, cornice, door) {
   const r = rng(61);
   // walls (1 amah) round the hall; floor at the azara's level, 16
@@ -417,7 +418,7 @@ function buildMoked(B, box, cornice, door) {
   box('ash', -178, 15.7, -59, -142, 16.3, -57.8, -999);
   const well = [-175, 9.5, -81, -171, 16.5, -75];     // the stair down to the immersion (NW chamber)
   carve((q) => box('ash', ...q), [-177, 6, -82, -143, 15.75, -59], [well]);
-  carve((q) => box('wmarble', ...q, -999), [-177, 15.75, -82, -143, 16, -59], [well]);
+  carve((q) => box(PLAIN ? 'wmarble' : 'pave', ...q, -999), [-177, 15.75, -82, -143, 16, -59], [well]);   // ── tzevet-10 ── (laid flagstones: it was one bare sheet)
   // the dome ("בית המוקד כפה") — its own mesh, taken off when the camera comes close
   // ── h129 ── (the dome a set of its own: stage 07's world draws the vault ring by ring as the player and the crews build it, and keeps
   // its own after; sanctuary.js cuts this set away with the roofs) ── /h129 ──

@@ -663,7 +663,7 @@ class Puffs {
       uniforms: { map: { value: tex }, color: { value: color }, scale: { value: 600 } },
       vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
         void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          float ps = size * scale / max(1.0, -mv.z); ${additive ? '' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ gl_Position = projectionMatrix * mv; }`,
+          float ps = size * scale / max(1.0, -mv.z); ${additive ? '' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
       fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
         void main(){ if (vA < 0.004) discard; vec4 t = texture2D(map, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)); gl_FragColor = vec4(color * t.rgb, t.a * vA); }`,
       transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,

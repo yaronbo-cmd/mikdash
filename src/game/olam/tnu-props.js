@@ -76,3 +76,33 @@ export function linenScreen(T, w = 4, h = 3) {
   for (let i = 0; i <= 9; i++) { const l = add(new T.TorusGeometry(0.085, 0.018, 6, 14), -W / 2 + W * i / 9, h - 0.05, 0, lin); l.rotation.y = Math.PI / 2; l.scale.y = 1.35; }
   return g;
 }
+/** woven stuff painted once: linen threads (kind 'linen') or a basket's wicker (kind 'wicker'); white to grey, the material's own colour tints it */
+export function weaveTex(T, kind = 'linen') {
+  const k = 'w' + kind; if (cache.has(k)) return cache.get(k);
+  const S = 128, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.fillStyle = kind === 'linen' ? '#F4F1EA' : '#3A2A1C'; g.fillRect(0, 0, S, S);
+  if (kind === 'linen') { const n = 32, q = S / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = 214 + 34 * rnd(i * 31 + ((i + j) % 2 ? 0 : j * 7)); g.fillStyle = `rgb(${v | 0},${(v - 4) | 0},${(v - 12) | 0})`; if ((i + j) % 2) g.fillRect(i * q, j * q + 0.5, q, q - 1); else g.fillRect(i * q + 0.5, j * q, q - 1, q); } }
+  else { const n = 8, q = S / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = 170 + 70 * rnd(i * 13 + j * 5), w = q * 1.9, x = (i * 2 + (j % 2)) * q - q; g.fillStyle = `rgb(${v | 0},${(v * 0.92) | 0},${(v * 0.8) | 0})`; g.beginPath(); g.ellipse(x + q, j * q + q / 2, w / 2, q * 0.44, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(x + q * 0.4, j * q + q * 0.25, q * 1.2, 2); } }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; cache.set(k, t); return t;
+}
+export const linenMat = (T, c, rep = 5) => { const t = weaveTex(T).clone(); t.needsUpdate = true; t.repeat.set(rep, rep); return new T.MeshStandardMaterial({ color: c, map: t, roughness: 1, side: T.DoubleSide }); };
+/** a garment lying on a board: soft ripples, its edges not ruled (w along x, d along z; it lies on y 0) */
+export function lyingCloth(T, w, d, mat) {
+  const g = new T.PlaneGeometry(w, d, 60, 44), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), u = x / w * 2, v = y / d * 2, e = Math.max(Math.abs(u), Math.abs(v)), k = Math.min(1, (1 - e) * 5);
+    const r = 0.5 + 0.5 * Math.sin(x * 9 + 2.2 * Math.sin(y * 4.1) + 1), q = 0.5 + 0.5 * Math.sin(y * 13 - x * 5 + 1.7 * Math.sin(x * 6)); P.setZ(i, 0.004 + (0.028 * r * r + 0.016 * q * q) * (0.25 + 0.75 * k)); if (v > -0.98) P.setX(i, x + 0.02 * u * Math.sin(y * 11)); if (e > 0.9 && v > 0) P.setY(i, y + 0.016 * Math.sin(x * 14)); }
+  g.rotateX(-Math.PI / 2); g.computeVertexNormals(); const m = new T.Mesh(g, mat); m.receiveShadow = m.castShadow = true; return m;
+}
+/** garments folded one on another, each a rounded soft slab */
+export function foldedPile(T, w, h, d, mat, n = 3) {
+  const g = new T.Group(), q = h / n;
+  for (let i = 0; i < n; i++) for (const s of [0, 1]) { const b = new T.SphereGeometry(0.5, 28, 14), P = b.attributes.position, e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.32); for (let j = 0; j < P.count; j++) { const x = e(P.getX(j) * 2), y = P.getY(j) * 2, z = e(P.getZ(j) * 2); P.setXYZ(j, x * w / 2 * (1 - 0.05 * rnd(i * 3 + s)), y * q * 0.3 + 0.006 * Math.sin(x * 5 + z * 4 + i), z * d / 2 * (1 - 0.05 * rnd(i + s * 5))); } b.computeVertexNormals(); const m = new T.Mesh(b, mat); m.position.set(0.01 * (rnd(i + 2) - 0.5), q * (i + 0.27 + s * 0.46), 0); m.rotation.y = 0.12 * (rnd(i * 5) - 0.5); m.castShadow = m.receiveShadow = true; g.add(m); }
+  return g;
+}
+/** a wicker basket on its foot (y 0), a braided rim and two ears */
+export function wickerBasket(T, r, h, c = '#B98A4E') {
+  const g = new T.Group(), t = weaveTex(T, 'wicker').clone(); t.needsUpdate = true; t.repeat.set(5, 1.6); const m = new T.MeshStandardMaterial({ color: c, map: t, roughness: 0.95, side: T.DoubleSide }), p = new T.MeshStandardMaterial({ color: '#8A6134', roughness: 0.95 });
+  const b = new T.Mesh(new T.LatheGeometry([[0, 0.012], [0.74, 0], [0.86, 0.25], [0.95, 0.6], [1, 1]].map(([x, y]) => new T.Vector2(x * r, y * h)), 30), m); b.castShadow = true; g.add(b);
+  for (const s of [0, 1]) { const q = new T.Mesh(new T.TorusGeometry(r * 1.0, r * 0.05, 8, 36), p); q.rotation.x = Math.PI / 2; q.position.y = h - s * r * 0.08; g.add(q); }
+  for (const s of [-1, 1]) { const q = new T.Mesh(new T.TorusGeometry(r * 0.26, r * 0.045, 8, 16, Math.PI), p); q.position.set(s * r, h, 0); q.rotation.y = Math.PI / 2; g.add(q); }
+  return g;
+}

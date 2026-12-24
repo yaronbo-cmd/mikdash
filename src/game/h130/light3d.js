@@ -4,7 +4,7 @@
  * burn, a broken jar and an oil stain lie where a jar fell (light.jar). Every place is the book's (BOOK.s05.light, ladders, court);
  * every number here is a size or an offset from a book place.
  */
-import { OR } from '../olam/tnu-or.js';
+import { OR } from '../olam/tnu-or.js'; import { linenMat, foldedPile, wickerBasket } from '../olam/tnu-props.js';
 import { lampPillar, lampArm, lampBowl } from '../olam/tnu-etz.js';
 import { BEIT } from '../olam/tnu-beit.js';
 import { over } from '../olam/tnu-tzevet.js';
@@ -28,8 +28,8 @@ export function matsL(X) {
   P.M.l30clay = std('#B06A40', { roughness: 0.9, emissive: '#000000' });
   P.M.l30clayD = std('#7A4428', { roughness: 0.95 });
   P.M.l30bronze = std('#B88A44', { roughness: 0.4, metalness: 0.7, flatShading: false, emissive: '#000000' });
-  P.M.l30linen = std('#ECE6D6', { roughness: 1, side: T.DoubleSide });
-  P.M.l30linenW = std('#D6CDB8', { roughness: 1, side: T.DoubleSide });
+  P.M.l30linen = OR ? linenMat(T, '#ECE6D6') : std('#ECE6D6', { roughness: 1, side: T.DoubleSide });
+  P.M.l30linenW = OR ? linenMat(T, '#D6CDB8') : std('#D6CDB8', { roughness: 1, side: T.DoubleSide });
   P.M.l30oil = new T.MeshStandardMaterial({ color: '#B8902A', roughness: 0.15, metalness: 0.1, emissive: '#3A2800', emissiveIntensity: 0.4 });
   P.M.l30stain = new T.MeshBasicMaterial({ color: 0x3A2A10, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
   P.M.l30flame = new T.MeshBasicMaterial({ color: 0xFFC860, transparent: true, opacity: 0.95, depthWrite: false });
@@ -168,8 +168,8 @@ export function lightWorld(X, st) {
     const WL = wicksLayout(), [tx, , tz] = WL.table;
     boxAt(X, M.l30wood, tx, WL.top - 0.05, tz, 2.6, 0.1, 1.4, SL.g);
     for (const [dx, dz] of [[-1.15, -0.55], [1.15, -0.55], [-1.15, 0.55], [1.15, 0.55]]) boxAt(X, M.l30woodD, tx + dx, FLOOR + 0.5, tz + dz, 0.12, 1.0, 0.12, SL.g);
-    const pile = boxAt(X, M.l30linenW, tx + 0.9, WL.top + 0.06, tz - 0.4, 0.6, 0.12, 0.4, SL.g); pile.rotation.y = 0.2;
-    const bk = mesh(X, new T.CylinderGeometry(0.3, 0.24, 0.2, 12, 1, true), M.l30woodD, SL.g); bk.position.set(WL.basket[0], WL.basket[1] + 0.1, WL.basket[2]);
+    if (OR) { const p = foldedPile(T, 0.62, 0.24, 0.42, M.l30linenW); p.position.set(tx + 0.9, WL.top, tz - 0.4); p.rotation.y = 0.2; SL.g.add(p); } else { const pile = boxAt(X, M.l30linenW, tx + 0.9, WL.top + 0.06, tz - 0.4, 0.6, 0.12, 0.4, SL.g); pile.rotation.y = 0.2; }
+    if (OR) { const b = wickerBasket(T, 0.3, 0.24); b.position.set(WL.basket[0], WL.top, WL.basket[2]); SL.g.add(b); } else { const bk = mesh(X, new T.CylinderGeometry(0.3, 0.24, 0.2, 12, 1, true), M.l30woodD, SL.g); bk.position.set(WL.basket[0], WL.basket[1] + 0.1, WL.basket[2]); }
     SL.dyn = new T.Group(); SL.g.add(SL.dyn);
   }
   lightSync(X, st);

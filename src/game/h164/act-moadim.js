@@ -22,7 +22,7 @@
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { desert, peakY, warm } from '../olam/tnu-midbar.js';
-import { basketBack, basketFront, rod, leaves, tongueDoor, street } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
+import { basketBack, basketFront, rod, leaves, tongueDoor, street, planks } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
@@ -243,6 +243,7 @@ export const BIKURIM_ACT = stationAct({
   law: (D) => (D.phase === 'wave' ? 'ואוחזו בשפתותיו, וכהן מניח ידו תחתיו ומניפו (ביכורים ג, ו)' : D.phase === 'read' ? 'בראשונה כל מי שיודע לקרות קורא, ומי שאינו יודע מקרין אותו (ביכורים ג, ז)' : 'שעורים למטה... ותאנים למעלה מכולן, ואשכולות מבחוץ (רמב"ם ביכורים ג, ז)'),
   draw(A, D, S) {
     if (D.phase === 'choose') {
+      if (OR) planks(A, BY(A) + 58);   // ── tzevet-10 ── (the baskets stand on a table: they hung before the men's faces)
       const b0 = { ...D, basket: 'nitzarim', basketIn: [], decor: null }, b1 = { ...D, basket: 'zahav', basketIn: [], decor: null };
       basketPic(A, b0, A.W * 0.3, BY(A), { list: [] }); basketPic(A, b1, A.W * 0.7, BY(A), { list: [] });
       if (D.basket) A.rr(A.W * (D.basket === 'zahav' ? 0.7 : 0.3) - 114, BY(A) - 89, 228, 178, 36, null, '#FFD24A', 4);
@@ -255,6 +256,7 @@ export const BIKURIM_ACT = stationAct({
       if (D.har) A.text('👑🧺', A.W * 0.85, A.H / 2 - 40, { px: 34, stroke: false });
       return;
     }
+    if (OR && D.phase === 'arrange') planks(A, BY(A) + 58);
     if (D.events.some((e) => e.k === 'compare') && D.phase !== 'arrange') {   // as it left · as it arrived
       if (D.lv >= 2) { basketPic(A, D, A.W * 0.22, BY(A), { list: MINIM }); basketPic(A, D, A.W * 0.5, BY(A), { list: MINIM, shift: D.shifted }); }
     } else basketPic(A, D, A.W / 2, BY(A));

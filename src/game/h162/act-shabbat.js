@@ -15,6 +15,7 @@ import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from 
 import { phrase, chant, person, hands as reachOut } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-9 ──
+import { panim3, chaluka3 } from '../olam/tnu-lechem.js';   // ── tzevet-9 ──
 import { PEREK_NAME } from './cal162.js';
 
 const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.hfloor;
@@ -66,8 +67,9 @@ export const PANIM_ACT = stationAct({
   stand: { x: PN.north.x + 1.5, z: PN.north.z - 1 }, quiet: { x0: -130, x1: -85, z0: -12, z1: 12 }, fire: 0.05,
   model: (lv, n) => makePanim({ lv, n }),
   place: () => ({ x: PN.table.x, y: PN.table.y + 0.6, z: PN.table.z }),
-  cam: () => PN.cam,
-  build(A, D, S) { S.p0 = 0; S.q0 = 0; },   // (the camera is over the table: the two kohanim are the child's two hands)
+  cam: () => (TNUOT ? PN.near : PN.cam),
+  dispose(A, D, S) { if (S.p3) S.p3.dispose(); },
+  build(A, D, S) { S.p0 = 0; S.q0 = 0; if (TNUOT) S.p3 = panim3(A, D, S, PN, HF, kohenMesh); },   // (the camera is over the table: the two kohanim are the child's two hands)
   claim(f, A, D, S) {
     const T = tbl(A), it = D.item();
     if (f.x < A.W / 2) { S.p0 = D.p; return 'pull'; }
@@ -75,6 +77,7 @@ export const PANIM_ACT = stationAct({
     S.q0 = D.q; return 'push';
   },
   frame(dt, A, D, S) {
+    if (S.p3) S.p3.frame(dt);
     const l = A.has('pull'), r = A.has('push'), span = A.W * 0.42, it = D.item(); if (!it) return;
     const fine = it.grip === 'fine';
     const p = l ? clamp(S.p0 + (l.x0 - l.x) / span * (fine ? 1.4 : 1), 0, 1) : D.p, q = r ? clamp(S.q0 + (r.x0 - r.x) / span * (fine ? 1.4 : 1), 0, 1) : D.q;
@@ -90,8 +93,9 @@ export const PANIM_ACT = stationAct({
   snapAt: ['swapped'],
   hint(D) { const it = D.item(); if (!it) return ''; return D.lv === 1 ? 'שמאל מושך את הישן דרומה, ימין דוחף את החדש אחריו: שלא ייראה זהב' : D.lv === 2 ? 'שתי הידיים באותו קצב: המגדל זקוף, הקנים במקומם' : it.grip === 'fine' ? 'בזיך: נגיעה קטנה ומדויקת (ימין על הכוס)' : 'סדר: אגודל שטוח על הלחמים, גרירה איטית'; },
   law: 'אלו מושכין ואלו מניחין, וטפחו של זה כנגד טפחו של זה (מנחות יא, ז)',
-  draw(A, D) {
+  draw(A, D, S) {
     const T = tbl(A), it = D.item(); if (!it) return;
+    if (S.p3) { const g3 = D.gap(); if (g3 > 0.02) { const q = A.scr(PN.table.x, HF + 1.55, PN.table.z + D.p * 1.04 - g3 * 0.52 - 0.5); A.disc(q.x, q.y, 26 + 90 * g3, `rgba(255,226,120,${0.18 + 0.12 * Math.sin(A.t * 10)})`); } if (D.lv === 3) { A.rr(A.W / 2 - 60, T.y + T.h + 12, 120, 54, 16, 'rgba(40,30,20,.6)', it.grip === 'fine' ? '#FFD24A' : 'rgba(255,240,200,.3)', 3); bazich(A, A.W / 2, T.y + T.h + 38, 16); } const l3 = A.has('pull'), r3 = A.has('push'); if (l3) A.disc(l3.x, l3.y, 22, 'rgba(255,230,140,.35)'); if (r3) A.disc(r3.x, r3.y, D.grip === 'fine' ? 12 : 30, 'rgba(255,230,140,.35)'); return; }   // ── tzevet-9 ──
     A.rr(T.x, T.y, T.w, T.h, 18, '#C9A23A', '#FFE27A', 4);
     const gap = D.gap(); if (gap > 0.005) A.rr(T.x + T.w * (1 - D.p), T.y + 10, T.w * gap, T.h - 20, 8, `rgba(255,236,140,${0.6 + 0.4 * Math.sin(A.t * 10)})`);
     const lean = D.lean || 0, oldX = T.x + T.w / 2 - D.p * T.w, newX = T.x + T.w / 2 + T.w - D.q * T.w;   // (the old leaves south as the new comes in: the gap is the gold between them)
@@ -164,17 +168,17 @@ function tiles(A) { const w = 170, h = 64, x0 = A.W / 2 - (w * 4 + 30) / 2; retu
 const SIT = { regular: 'שבת רגילה: הנכנס נוטל שש והיוצא נוטל שש', regel: 'שבת של רגל: כל המשמרות שוות בלחם הפנים', gap: 'יום אחד מפסיק: זמנו קבוע — עשר, המתעכב — שתיים' };
 const SIT_SHORT = { regular: '📅 שבת רגילה', regel: '📅 שבת בתוך הרגל', gap: '📅 יום טוב · יום אחד · שבת' };
 const BELTS = ['#3A7BD5', '#D02A2A', '#2E8A4A', '#8A2A8A'];
-const grpPos = (A, D, i) => { const g = D.groups[i], north = g.side === 'north', same = D.groups.filter((q) => q.side === g.side), j = same.indexOf(g), r = same.length > 1 ? 58 : 74; return { x: north ? A.W - 40 - r - 30 : 40 + r + 30, y: A.H / 2 + 30 + (j - (same.length - 1) / 2) * (2 * r + 16), r }; };   // (north = right, as at the table of the Panim; south = left)
+const grpPos = (A, D, i) => { if (A.c7) return A.c7.pos(i); const g = D.groups[i], north = g.side === 'north', same = D.groups.filter((q) => q.side === g.side), j = same.indexOf(g), r = same.length > 1 ? 58 : 74; return { x: north ? A.W - 40 - r - 30 : 40 + r + 30, y: A.H / 2 + 30 + (j - (same.length - 1) / 2) * (2 * r + 16), r }; };   // (north = right, as at the table of the Panim; south = left)
 export const CHALUKA_ACT = stationAct({
   k: 'chaluka', walk: 'שולחן הזהב באולם · חלוקת הלחם',
   stand: { x: CHL.table.x + 2, z: CHL.table.z }, quiet: { x0: -95, x1: -78, z0: -12, z1: 12 },
   model: (lv, n) => makeChaluka({ lv, n }),
   place: () => ({ x: CHL.table.x, y: HF + 1.5, z: CHL.table.z }),
-  cam: () => CHL.cam,
-  build(A, D, S) { S.pos = null; S.v = 0; S.dir = null; S.turn = 0; },   // (the two groups are drawn round the table: no figure in front of the camera)
+  cam: () => (TNUOT ? CHL.near : CHL.cam),
+  build(A, D, S) { S.pos = null; S.v = 0; S.dir = null; S.turn = 0; A.c7 = TNUOT ? chaluka3(A, D, S, CHL, HF, kohenMesh) : null; },   // (the two groups are drawn round the table: no figure in front of the camera)
   claim(f, A, D, S) {
     if (D.phase === 'keys') { if (hitBtn(f, S.key)) { D.keys(); A.snd('fanfare'); } return null; }
-    const T = { x: A.W / 2 - 110, y: A.H / 2 - 20, w: 220, h: 110 };
+    const T = { x: A.W / 2 - 110, y: A.H / 2 - 20, w: 220, h: 110 }; if (A.c7) { const q = A.c7.table(); T.x = q.x - 90; T.y = q.y - 80; T.w = 180; T.h = 150; }
     if (S.pos && D.hand) { if (Math.hypot(f.x - S.pos.x, f.y - S.pos.y) < 70) { S.last = { x: f.x, y: f.y, t: A.t }; return 'carry'; } return 'steady'; }
     if (inRect(f, T) && !D.hand) { const n = D.pick(); if (n) { A.snd('pop'); S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t }; S.dir = null; return 'carry'; } }
     return D.hand ? 'steady' : null;
@@ -185,10 +189,10 @@ export const CHALUKA_ACT = stationAct({
     if (d > 3) { const dir = Math.atan2(dy, dx); if (S.dir != null) { let a = Math.abs(dir - S.dir); if (a > Math.PI) a = 2 * Math.PI - a; S.turn = Math.max(S.turn, clamp((a - 0.6) / 1.4, 0, 1)); } S.dir = dir; }
     S.v = d / dt / A.W; S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t };
   },
-  frame(dt, A, D, S) { if (D.phase === 'carry' && D.hand && A.has('carry')) { const r = D.walk(S.v, S.turn, !!A.has('steady'), dt); if (r === 'slip') { S.pos = null; } S.turn = Math.max(0, S.turn - dt * 3); S.v *= 0.85; } },
+  frame(dt, A, D, S) { if (A.c7) A.c7.frame(dt); if (D.phase === 'carry' && D.hand && A.has('carry')) { const r = D.walk(S.v, S.turn, !!A.has('steady'), dt); if (r === 'slip') { S.pos = null; } S.turn = Math.max(0, S.turn - dt * 3); S.v *= 0.85; } },
   up(f, A, D, S) {
     if (f.role !== 'carry' || !D.hand) return;
-    for (let i = 0; i < D.groups.length; i++) { const p = grpPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (r === 'noHands') { S.back = { x: f.x, y: f.y, t: A.t }; S.pos = { x: A.W / 2, y: A.H / 2 - 44 }; } if (!D.hand) S.pos = null; return; } }
+    for (let i = 0; i < D.groups.length; i++) { const p = grpPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (r === 'noHands') { S.back = { x: f.x, y: f.y, t: A.t }; S.pos = A.c7 ? A.c7.table() : { x: A.W / 2, y: A.H / 2 - 44 }; } if (!D.hand) S.pos = null; return; } }
   },
   on: {
     slip(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'החלה העליונה החליקה: לאט יותר, והאגודל השני מלמעלה', '#FFC0A0'); },
@@ -201,6 +205,12 @@ export const CHALUKA_ACT = stationAct({
   draw(A, D, S) {
     A.rr(A.W / 2 - 190, 46, 380, 40, 20, 'rgba(90,60,20,.88)', '#FFD24A', 3); A.text(SIT_SHORT[D.sit], A.W / 2, 66, { px: 18 });
     if (D.lv === 1) A.text(SIT[D.sit], A.W / 2, 96, { px: 13, c: '#FFE9C0' });
+    if (A.c7) {   // ── tzevet-9 ── (the table, the loaves and the people are the world's own: only the mishmar's colour and what is still owed)
+      D.groups.forEach((g, i) => { const p = grpPos(A, D, i), full = g.got >= g.want; A.disc(p.x, p.y - 96, 15, BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)], full ? '#9BE08A' : '#FFF3D0', 3); A.text(full ? '✓' : String(g.got), p.x, p.y - 96, { px: 15, stroke: false }); if (D.hand && !full) A.disc(p.x, p.y, p.r - 8 + 3 * Math.sin(A.t * 4 + i), 'rgba(255,240,190,.08)', 'rgba(255,220,120,.75)', 3); });
+      if (D.phase === 'carry' && !D.hand && D.table) { const q = A.c7.table(); A.disc(q.x, q.y, 52 + 4 * Math.sin(A.t * 4), 'rgba(255,240,190,.06)', 'rgba(255,220,120,.8)', 3); }
+      if (D.phase === 'keys') S.key = bigBtn(A, A.right().x, A.right().y, '🗝', 'למשמר הנכנס');
+      return;
+    }
     A.rr(A.W / 2 - 110, A.H / 2 - 20, 220, 110, 18, '#C9A23A', '#FFE27A', 4);
     for (let i = 0; i < D.table; i++) loaf(A, A.W / 2 - 75 + (i % 4) * 50, A.H / 2 + 5 + Math.floor(i / 4) * 30, 42, 16, { steam: i < 2 });
     D.groups.forEach((g, i) => {

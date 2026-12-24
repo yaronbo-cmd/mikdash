@@ -38,8 +38,9 @@ function clueText(q) {
   if (q.t === 'mishmar') return 'שבת: המשמרת היוצאת אינה מפיסה לקטורת';
   return '';
 }
-const gzPos = (A, D) => { const n = D.P.length, rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
-const gzR = (D) => (D.P.length > 12 ? 22 : 30);
+const gzW = (n, i, out) => { const a = (i / n) * Math.PI * 2, R = GZ.r * (n > 12 ? 1.25 : 1) + (out ? 2.6 : 0); return { x: GZ.x + Math.cos(a) * R, z: GZ.z + Math.sin(a) * R, a }; };   // ── tzevet-9 ── (man i of the ring; who is told "aside" steps back)
+const gzPos = (A, D) => { const n = D.P.length; if (TNUOT && A.scr) return D.P.map((p, i) => { const w = gzW(n, i, p.out && D.phase !== 'fourth'), q = A.scr(w.x, FL + 5.2, w.z); return { x: q.x, y: q.y }; }); const rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
+const gzR = (D) => (D.P.length > 12 ? 22 : TNUOT ? 26 : 30);
 const gzAt = (A, D, f) => { const P = gzPos(A, D), r = gzR(D) + 6; for (let i = 0; i < P.length; i++) if (Math.hypot(f.x - P[i].x, f.y - P[i].y) < r) return i; return -1; };
 export const GAZIT_ACT = stationAct({
   k: 'gazit', walk: 'לשכת הגזית · הפייס השלישי',
@@ -47,8 +48,9 @@ export const GAZIT_ACT = stationAct({
   model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
   cam: () => GZ.cam,
+  frame(dt, A, D, S) { if (TNUOT) S.ring.forEach((k, i) => { const w = gzW(D.P.length, i, D.P[i].out && D.phase !== 'fourth'), e = Math.min(1, dt * 2.4); k.position.x += (w.x - k.position.x) * e; k.position.z += (w.z - k.position.z) * e; }); },
   dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
-  build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * GZ.r, FL, GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
+  build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = TNUOT ? D.P.length : Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); const w = gzW(n, i); k.position.set(TNUOT ? w.x : GZ.x + Math.cos(a) * GZ.r, FL, TNUOT ? w.z : GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
   claim(f, A, D, S) {
     if (D.phase === 'read') { if (hitBtn(f, S.go)) { D.skipRead(); A.snd('ui'); } return null; }
     if (D.phase === 'filter') { S.swept = new Set(); const i0 = gzAt(A, D, f); if (i0 >= 0) { S.swept.add(i0); const r = D.touch(i0); if (r === 'out') A.snd('pop'); } return 'swipe'; }
@@ -72,7 +74,7 @@ export const GAZIT_ACT = stationAct({
     A.disc(A.W / 2, A.H / 2 + 34, 40, 'rgba(120,110,90,.6)', '#E9C46A', 2); A.text(TMUNA ? '☝' : '🎲', A.W / 2, A.H / 2 + 34, { px: 26 });   // ── tzevet-9 ── (fingers are counted, no dice: Yoma 2:1)
     D.P.forEach((p, i) => {
       const q = P[i], gone = p.out && D.phase !== 'fourth';
-      if (!gone) man(A, KOH[i % 3], D.phase === 'read' ? 'idle' : 'give', q.x, q.y + r * 0.5, r * 2.9, { ph: i, yaw: 0.15 });   // ── tzevet-9 ── (a kohen behind his plate)
+      if (!gone && !TNUOT) man(A, KOH[i % 3], D.phase === 'read' ? 'idle' : 'give', q.x, q.y + r * 0.5, r * 2.9, { ph: i, yaw: 0.15 });   // ── tzevet-9 ── (a kohen behind his plate)
       A.disc(q.x, q.y, r, gone ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', BELT_C[p.belt] || '#888', gone ? 2 : 6);
       if (!gone && D.clues.some((c) => (c.t === 'belt' || c.t === 'belt2') && c.v === p.belt)) { A.disc(q.x - r * 0.75, q.y - r * 0.75, 10, BELT_C[p.belt], '#3A2A10', 2); A.text('⚱', q.x - r * 0.75, q.y - r * 0.75, { px: 12, stroke: false }); }   // (the censer mark: he already offered)
       if (!gone) { A.text(p.house, q.x, q.y - 2, { px: r > 24 ? 18 : 13, stroke: false }); if (p.did) A.text(HAND[p.did] || '', q.x + r * 0.75, q.y - r * 0.75, { px: 14, stroke: false }); if (p.mishmar === 'out' && D.lv === 3) A.text('⇠', q.x - r * 0.8, q.y - r * 0.8, { px: 14, c: '#FFD24A' }); }
@@ -197,16 +199,19 @@ const VT = (A, v, x, y, o) => A.text(VIC[v], x, y, o);   // ── tzevet-9 ─�
 const VIC = { tani: '🧺', kuz: '🏺', machta: '🍳', bazach: '🥣', kaf: '🥄' };
 const SIGN = { tani: '🌫', kuz: '💧', machta: '🔥', bazach: '✨', kaf: '💨' };
 const VNAME = { tani: 'הטני', kuz: 'הכוז', machta: 'המחתה', bazach: 'הבזך', kaf: 'הכף וכיסויה' };
-const bkRow = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * Math.min(130, (A.W - 120) / D.vs.length), y: A.H / 2 + 60 }));
+/* ── tzevet-9 ── the five are real kohanim on the Ulam's step: the hand works on them, not on pictures; ?tnuot=0 = the pictures */
+const bkZ = (D, i) => { const h = D.phase !== 'vessels' && D.hide.find((q) => q.who === i && !q.fixed); return h ? { x: BK.row[i].x - 1.5, z: BK.row[i + 1 < D.vs.length ? i + 1 : i - 1].z + (i + 1 < D.vs.length ? -0.9 : 0.9) } : BK.row[i]; };
+const bkRow = (A, D) => (TNUOT && A.scr ? D.vs.map((v, i) => { const p = bkZ(D, i), q = A.scr(p.x, HF + 2, p.z); return { x: q.x, y: q.y }; }) : bkRow2(A, D));
+const bkRow2 = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * Math.min(130, (A.W - 120) / D.vs.length), y: A.H / 2 + 60 }));
 const bkTray = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * 96, y: 172 }));
 export const BIRKAT_ACT = stationAct({
   k: 'birkat', walk: 'ברכת כהנים · על מעלות האולם',
   stand: { x: BK.row[0].x + 1, z: BK.row[0].z - 2 }, quiet: { x0: -80, x1: -30, z0: -15, z1: 15 },
   model: (lv, n) => makeBirkat({ lv, n }),
   place: () => ({ x: BK.row[2].x, y: HF + 2, z: 0 }),
-  cam: (A, D) => (D.phase === 'bless' ? BK.sun : BK.cam),
+  cam: (A, D) => (TNUOT ? BK.near : D.phase === 'bless' ? BK.sun : BK.cam),
   build(A, D, S) { S.k = BK.row.slice(0, D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; }); },
-  frame(dt, A, D, S) { if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); if (TNUOT) row(A, S.k, both ? 'bless' : null); else S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
+  frame(dt, A, D, S) { if (TNUOT) S.k.forEach((k, i) => { const p = bkZ(D, i), e = Math.min(1, dt * 3); k.position.x += (p.x - k.position.x) * e; k.position.z += (p.z - k.position.z) * e; }); if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); if (TNUOT) row(A, S.k, both ? 'bless' : null); else S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
   claim(f, A, D, S) {
     if (D.phase === 'vessels') { const T = bkTray(A, D); for (let i = 0; i < D.vs.length; i++) if (D.given[D.vs[i]] == null && Math.hypot(f.x - T[i].x, f.y - T[i].y) < 40) { f.data = { v: D.vs[i] }; return 'vessel'; } return null; }
     if (D.phase === 'stand') { const R = bkRow(A, D); for (let i = 0; i < R.length; i++) if (Math.hypot(f.x - R[i].x, f.y - R[i].y) < 54) { f.data = { p: i }; return 'aside'; } return null; }
@@ -222,15 +227,16 @@ export const BIRKAT_ACT = stationAct({
   hint(D) { return { vessels: 'גררו כל כלי אל מי שעבד בו היום [מח]', stand: 'מישהו מוסתר: גררו את המסתיר הצידה', bless: 'שני האגודלים למעלה, והחזיקו' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = bkRow(A, D), T = bkTray(A, D);
-    A.rr(40, A.H / 2 + 120, A.W - 80, 30, 8, 'rgba(200,190,170,.5)');   // (the steps)
+    if (!TNUOT) A.rr(40, A.H / 2 + 120, A.W - 80, 30, 8, 'rgba(200,190,170,.5)');   // (the steps)
     R.forEach((q, i) => {
       const hidden = D.hide.find((h) => h.who === i && !h.fixed) && D.phase !== 'vessels';
+      if (hidden && TNUOT) { A.disc(q.x, q.y, 40 + 3 * Math.sin(A.t * 4), 'rgba(255,220,120,.12)', '#FFD24A', 3); return; }
       if (hidden) { A.rr(q.x + 26, q.y - 40, 16, 50, 8, 'rgba(240,236,224,.7)'); return; }
       const up9 = D.phase === 'bless' && A.has('upL') && A.has('upR');   // ── tzevet-9 ── (our own kohanim, one after the other)
-      if (!man(A, KOH[i % 3], up9 ? 'bless' : 'idle', q.x, q.y + 134, 210, { ph: i * 1.7, yaw: 0 })) { A.disc(q.x, q.y - 50, 22, '#E8C8A0', '#8A6A3A', 2); A.rr(q.x - 28, q.y - 28, 56, 90, 18, 'rgba(246,242,230,.95)', '#B0A080', 2); }
-      const v = Object.keys(D.given).find((x) => D.given[x] === i); if (v) VT(A, v, q.x, q.y + 10, { px: 28, stroke: false });
-      const mine = D.vs.find((x) => D.owner[x] === i); if (mine && D.phase === 'vessels') A.text(SIGN[mine], q.x + 30, q.y - 68, { px: 18, stroke: false });
-      if (D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
+      if (!TNUOT && !man(A, KOH[i % 3], up9 ? 'bless' : 'idle', q.x, q.y + 134, 210, { ph: i * 1.7, yaw: 0 })) { A.disc(q.x, q.y - 50, 22, '#E8C8A0', '#8A6A3A', 2); A.rr(q.x - 28, q.y - 28, 56, 90, 18, 'rgba(246,242,230,.95)', '#B0A080', 2); }
+      const v = Object.keys(D.given).find((x) => D.given[x] === i); if (v) VT(A, v, q.x, q.y + (TNUOT ? 4 : 10), { px: 28, stroke: false });
+      const mine = D.vs.find((x) => D.owner[x] === i); if (mine && D.phase === 'vessels') A.text(SIGN[mine], q.x + (TNUOT ? 0 : 30), q.y - (TNUOT ? 88 : 68), { px: 18, stroke: false });
+      if (!TNUOT && D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
     });
     if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v, B = S.bounce, age = B && B.v === v ? (A.t - B.t) / 0.45 : 9; const p = drag ? f : age < 1 ? { x: R[B.p].x + (q.x - R[B.p].x) * age, y: R[B.p].y - 40 + (q.y - R[B.p].y + 40) * age - 30 * Math.sin(age * Math.PI) } : q; A.disc(p.x, p.y, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); VT(A, v, p.x, p.y, { px: 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
     if (D.phase === 'bless') { bigBtn(A, A.left().x, A.left().y, '🙌', 'למעלה', !A.has('upL')); bigBtn(A, A.right().x, A.right().y, '🙌', 'למעלה', !A.has('upR')); }

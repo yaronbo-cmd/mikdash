@@ -9,6 +9,7 @@
  *  · THE FINALE as wave 1; and when the rank opens, THE CEREMONY "מיומן" (round 2, ChatGPT's physical rite): the memune hands the key,
  *    the child SLIDES THE BOLT of לשכת העצים's door himself, and the camera passes over the five new stations as they light one by one.
  *  · A CHAMBER'S VISIT ends with its delivery seen where it goes (the wood by the kevesh, the lamb in the pen, the vessels at stations). */
+import { open7 } from '../olam/tnu-petach.js';   // ── tzevet-5 ──
 import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH158, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2 } from './plan158.js';
 import { ACTS as A157 } from '../h157/pack157.js';
@@ -115,13 +116,20 @@ async function opening(X, M) {
   X.line(first ? 'בית המוקד, לפני עלות השחר. הכהנים ישנים סביב האש (תמיד א, א)' : 'בית המוקד. משמרת חדשה', 0);
   if (first) await tapOr(X, 3200);
   const T = X.THREE, gO = new T.Group(); gO.name = 'h158-open'; initWorld(X).add(gO);
-  const w = SB.moked.wicket, mem = helperKohen(T); mem.position.set(w.x + 1.6, FL, w.z - 1.6); gO.add(mem);
+  const w = SB.moked.wicket, O7 = open7(X, gO, w, FL, helperKohen);   // ── tzevet-5 ── (R29: the small gate seen from the court, real men; ?pB=0 = below)
+  if (O7) {
+    X.line('הממונה דופק: "מי שטבל יבוא". הקישו על הפשפש ופתחו אותו', 0); O7.knock();
+    await Promise.race([wicket(X, first), sleep(60000)]);
+    X.line('הכהנים שהתעוררו יוצאים לעבודה', 0); await O7.out(); O7.stop();
+  } else {
+    const mem = helperKohen(T); mem.position.set(w.x + 1.6, FL, w.z - 1.6); gO.add(mem);
   let knock = true; (async () => { for (let i = 0; knock && i < 40; i++) { mem.rotation.z = 0.15; try { X.play('thud'); } catch (e) { /* */ } await beat(X, 220); mem.rotation.z = 0; try { if (i % 2 === 0) X.play('thud'); } catch (e) { /* */ } await beat(X, i % 2 ? 1400 : 260); } })();
   X.line('הממונה דופק: "מי שטבל יבוא". הקישו על הפשפש ופתחו אותו', 0);
   await Promise.race([wicket(X, first), sleep(60000)]);
   knock = false; X.line('הכהנים שהתעוררו יוצאים לעבודה', 0);
   const out = [0, 1, 2].map(() => { const k = helperKohen(T); k.position.set(w.x, FL, w.z); k.visible = false; gO.add(k); return k; });
   for (let i = 0; i <= 24; i++) { out.forEach((k, j) => { const u = Math.max(0, Math.min(1, (i - j * 5) / 14)); k.visible = u > 0; k.position.set(w.x + 2 + 7 * u, FL, w.z - 1 - 6 * u + j * 2); k.rotation.y = -0.6; }); await beat(X, 70); }
+  }
   try { initWorld(X).remove(gO); } catch (e) { /* */ }
   X.line(''); near(X, false);
   st.intro = 1;

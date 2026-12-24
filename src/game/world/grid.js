@@ -121,6 +121,7 @@ function placesB(S) {
   Object.assign(sB3.malbish, { z: 53, cam: { eye: [-55, 22.5, 61], aim: [-70, 17.6, 54] } });   // (south of the Ulam's stairs)
   sB3.nisuch.duchan.x = -11.5;
   Object.assign(sB4.machta, { pour: { x: -50, z: 20 }, stand: { x: -52, z: 24 }, cam: { eye: [-58, 23, 32], aim: [-50, 17, 20] } });   // (beside the ramp's foot, west of it)
+  Object.assign(sB.moked, { wicket: { x: -159, z: -58.4 }, cam: { eye: [-150.5, 21.8, -42.5], aim: [-159.4, 18.4, -59] } });   // (R29: from the court, before its small gate to it)
   sB.deshen.place.x = -26.7;   // (O7-deshen-4: beside the small ramp, not inside it)
   Object.assign(sB4.magrefa.cam, { eye: [-54.2, 20.6, 8.5], aim: [-62.5, 17, 0] });
   sB4.card4.sovev = 22; sB4.card4.cam.gate = gate;
@@ -2545,7 +2546,7 @@ function sB3() {
     // the chambers of rank 3 (their work at the door in the court, [מח]): the seals, the dresser, Beit Avtinas
     chotamot: { x: -70, z: 62, cam: { eye: [-57, 26, 49], aim: [-70, 17, 62] },   // (the probe: the eye stood outside the court's wall)
       src: 'שקלים ה, א; ה, ג–ד' },
-    malbish: { x: -70, z: 44, cam: { eye: [-56, 26, 32], aim: [-70, 17.5, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
+    malbish: { x: -70, z: 44, cam: { eye: [-58, 24, 40], aim: [-70, 17.8, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
     avtinas: { x: -38, z: 71, y: 50, door: { x: -38, z: 62 }, cam: { eye: [-29, 26, 48], aim: [-38, 17, 62] }, src: 'שקלים ה, א; יומא א, ה; כריתות ו, א–ב' },
     // layer 3, the wood caravan: the map round Jerusalem (the camera high over the Mount); the map's grid on the screen
     shayara: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, src: 'תענית ד, ה' },
@@ -2575,7 +2576,7 @@ function sB5() {
       out: { eye: [-60, 60, 34], aim: [-110, 40, 0] }, withdraw: { x: -70, z: 0 }, src: 'תמיד ו, ב–ג' },
     // station 21: the Ulam's steps (x −76 at the top … −55 at the foot); the five stand south of their brothers; the people east of the steps
     birkat: { steps: { x0: ST.x0, x1: ST.x1, z0: -12, z1: 12, top: HF, foot: FL }, row: [-6, -3, 0, 3, 6].map((z) => ({ x: -74.5, z })), people: { x: -40, z: 0 },
-      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
+      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, near: { eye: [-52, HF + 4.5, 3], aim: [-74.5, HF + 2.2, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
     // station 24: the menorah in the evening (places.js MENORAH, MENORAH_STONE); the way out to the outer altar for level C
     menorah: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: -122.8, z: MN.z }, stand: { x: -121.6, z: MN.z - 1.5 }, altar: { x: -38, z: -3.5, y: 25 }, door: { x: -95, z: 0 },
       cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },
@@ -2586,7 +2587,7 @@ function sB5() {
     // the chambers of rank 5: the curtain mended in place, at the Heichal's west end [מח: the spot]; the crier on the duchan's step
     parochet: { x: -136.5, z: 0, y: HF, cam: { eye: [-131, HF + 4, 3], aim: [-137.5, HF + 4, 0] }, src: 'שקלים ה, א; ח, ה; יומא עא, ב' },
     karoz: { at: { x: -10, z: 0, y: FL + 1.5 }, kohanim: { x: -38, z: 20 }, leviim: { x: -8.5, z: -18 }, israel: { x: -2, z: 14 },
-      cam: { eye: [26, 54, 46], aim: [-30, 16, 0] }, src: 'שקלים ה, א; יומא כ, ב; תמיד ג, ח' },
+      cam: { eye: [-32, 27, 12], aim: [-8, 17.5, 0] }, src: 'שקלים ה, א; יומא כ, ב; תמיד ג, ח' },
     // layer 3: the roads and graves, the flock to the sheep gate (the map round Jerusalem, as the water works)
     map: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, sheepGate: { x: 60, z: -150 }, src: 'שקלים א, א; מועד קטן א, ב; מעשר שני ה, א; נחמיה ג, א' },
     // the rank-up ceremony "מצטיין המשמרת": the lot stops on him in the Gazit, then the five new stations
@@ -2643,9 +2644,9 @@ function sB6() {
     luach: { x: -158.5, z: -64.5, y: FL, cam: { eye: [-151, FL + 4.5, -58], aim: [-158.5, FL + 2.2, -64.5] } },
     // Shabbat: the table in the Heichal (north side), the two tables in the Ulam (marble for the new, gold for the old: Menachot 11:7)
     panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
-      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
+      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, near: { eye: [SH.x + 5.8, HF + 4.6, SH.z + 0.3], aim: [SH.x, HF + 1.9, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
     // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
-    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, src: 'סוכה ה, ז–ח' },
+    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, near: { eye: [-78.6, HF + 6, 7.4], aim: [-89.5, HF + 1.6, 7] }, src: 'סוכה ה, ז–ח' },
     // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
     musafs: { laneA: { x: -42, z: -33.5 }, laneB: { x: -38, z: 30 }, ne: { x: -24.5, z: -17 }, top: { x: -38, z: -3.5 }, duchan: { x: -8.5, z: 0 },
       cam: { eye: [-6, 44, 40], aim: [-38, 20, 0] }, src: 'במדבר כח, ט–י; ראש השנה לא, א' },

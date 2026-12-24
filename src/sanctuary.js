@@ -1339,3 +1339,16 @@ export function createSanctuary(ctx) {
   };
   return api;
 }
+
+/** ── tzevet-9 ── the House's own showbread for an act: `one()` = a single loaf (lies on y 0, open to ±x), `stack(i)` = six loaves of
+ *  stack i (0 west, 1 east) in the table's own frame, `cup(i)` = its bazich with the frankincense */
+export function breadParts() {
+  const sh = shulchanGeos(), mat = new THREE.MeshStandardMaterial({ color: '#C98F4E', roughness: 0.85 }), gold = new THREE.MeshStandardMaterial({ color: '#E0B040', roughness: 0.32, metalness: 0.85 }), lev = new THREE.MeshStandardMaterial({ color: '#EDE4CC', roughness: 0.8 });
+  const M = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = true; return o; };
+  return {
+    one() { return M(loafGeo(0.96, 7 / 24, 0.075, 0.81), mat); },
+    stack(i) { return M(mergeGeometries(sh.bread.slice(i * 6, i * 6 + 6).map(clean)), mat); },
+    cup(i) { const g = new THREE.Group(); g.add(M(sh.bez[i * 2], gold), M(sh.bez[i * 2 + 1], gold), M(sh.lev[i], lev)); return g; },
+    sites: sh.loaves,
+  };
+}

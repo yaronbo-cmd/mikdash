@@ -4,6 +4,7 @@
  * lines marked "164"): wave 8's ten day minigames, the day kinds of cal164.js (`#yom164=<kind>`), and the closing flight
  * "המקדש שלך חי" (condition 15: one flight over the Mount, a gold line "X שבנית / Y שעשית בו" from the child's real data, half a
  * minute; once, when rank 5 and a wave-8 festival was played; `#chai164` shows it at once). */
+import { open7 } from '../olam/tnu-petach.js';   // ── tzevet-5 ──
 import { zman, setPlan } from '../olam/tnu-zman.js';   // ── tzevet-4 ── (the hour of each station; ?zman=0)
 import { PLAN, TITLES, ICONS, ROLES, REQ, createH164, defaultRole, memuneOpen, rolesOpen, DAWN, LISHKOT, R2, R3, R4, R5, C5, L5, seals3, seals4, seals5, RANK, seqOf, YOMI, YOMI8, YREQ } from './plan164.js';   // 164
 import { ACTS as A161 } from '../h161/pack161.js';   // 162
@@ -114,13 +115,20 @@ async function opening(X, M) {
   X.line(first ? 'בית המוקד, לפני עלות השחר. הכהנים ישנים סביב האש (תמיד א, א)' : 'בית המוקד. משמרת חדשה', 0);
   if (first) await tapOr(X, 3200);
   const T = X.THREE, gO = new T.Group(); gO.name = 'h164-open'; initWorld(X).add(gO);
-  const w = SB.moked.wicket, mem = helperKohen(T); mem.position.set(w.x + 1.6, FL, w.z - 1.6); gO.add(mem);
+  const w = SB.moked.wicket, O7 = open7(X, gO, w, FL, helperKohen);   // ── tzevet-5 ── (R29: the small gate seen from the court, real men; ?pB=0 = below)
+  if (O7) {
+    X.line('הממונה דופק: "מי שטבל יבוא". הקישו על הפשפש ופתחו אותו', 0); O7.knock();
+    await Promise.race([wicket(X, first), sleep(60000)]);
+    X.line('הכהנים שהתעוררו יוצאים לעבודה', 0); await O7.out(); O7.stop();
+  } else {
+    const mem = helperKohen(T); mem.position.set(w.x + 1.6, FL, w.z - 1.6); gO.add(mem);
   let knock = true; (async () => { for (let i = 0; knock && i < 40; i++) { mem.rotation.z = 0.15; try { X.play('thud'); } catch (e) { /* */ } await beat(X, 220); mem.rotation.z = 0; try { if (i % 2 === 0) X.play('thud'); } catch (e) { /* */ } await beat(X, i % 2 ? 1400 : 260); } })();
   X.line('הממונה דופק: "מי שטבל יבוא". הקישו על הפשפש ופתחו אותו', 0);
   await Promise.race([wicket(X, first), sleep(60000)]);
   knock = false; X.line('הכהנים שהתעוררו יוצאים לעבודה', 0);
   const out = [0, 1, 2].map(() => { const k = helperKohen(T); k.position.set(w.x, FL, w.z); k.visible = false; gO.add(k); return k; });
   for (let i = 0; i <= 24; i++) { out.forEach((k, j) => { const u = Math.max(0, Math.min(1, (i - j * 5) / 14)); k.visible = u > 0; k.position.set(w.x + 2 + 7 * u, FL, w.z - 1 - 6 * u + j * 2); k.rotation.y = -0.6; }); await beat(X, 70); }
+  }
   try { initWorld(X).remove(gO); } catch (e) { /* */ }
   X.line(''); near(X, false);
   st.intro = 1;

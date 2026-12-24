@@ -30,7 +30,20 @@ const IN_HAND = new Set(['R', 'staff', 'rope']), HELD = new Set(['two', 'arms', 
 const _h = new THREE.Vector3(), _hR = new THREE.Vector3(), _hL = new THREE.Vector3();
 const STRIKE = new Set(['hammer', 'mallet', 'maul', 'pick', 'sledge']);
 
+/* ── tzevet-6 ── (R57) one budget of living bodies for all the crowd layers together: a phone 40, a computer 120 (?tkziv=N; ?tkziv=0 = each
+ * layer by its own cap, as before). Every layer tells how far its people are; the nearest of ALL layers get the bodies. */
+const BUDGET = (() => { try { const q = /[?&#]tkziv=(\d+)/.exec(String(location.search) + String(location.hash)); if (q) return +q[1] || Infinity; return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(screen.width, screen.height) < 700 ? 40 : 120; } catch (e) { return Infinity; } })();
+const LAYERS = new Map();   // layer → { t, d: its sorted distances }
+let bT = 0;
+function farthest() {   // the distance at which the budget is full
+  if (BUDGET === Infinity) return Infinity;
+  const all = [], t = performance.now(); for (const [k, L] of LAYERS) { if (t - L.t > 1500) { LAYERS.delete(k); continue; } for (const d of L.d) all.push(d); }
+  bT = all.length; if (all.length <= BUDGET) return Infinity; all.sort((p, q) => p - q); return all[BUDGET - 1];
+}
+export const crowdBudget = () => ({ budget: BUDGET, asked: bT, layers: LAYERS.size });
+
 export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
+  const LK = {};
   const pool = new Map();      // a → figure
   const free = [];             // figures not in use, by id: { id → [figures] }
   const want = new Set();
@@ -92,10 +105,12 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
         if (!cam) { near.push([near.length, a]); continue; }   // ── m168o ── (a cast with no camera, the exile's small scene: its people in order)
         const dx = a.x - cam.position.x, dy = a.y - cam.position.y, dz = a.z - cam.position.z; let d2 = dx * dx + dy * dy + dz * dz;
         if (TNU_D) { SP.center.set(a.x, a.y + 2, a.z); SP.radius = 3.5; if (!FR.intersectsSphere(SP)) d2 += 1e6; if (a.gang) d2 *= 0.25; }
+        if (want.has(a)) d2 *= 0.85;   // ── tzevet-6 ── (who has a body keeps it at the border: no flicker)
         if (d2 < CROWD.NEAR * CROWD.NEAR || (TNU_D && d2 - 1e6 < CROWD.NEAR * CROWD.NEAR && d2 >= 1e6)) near.push([d2, a]);
       }
       near.sort((p, q) => p[0] - q[0]);
-      want.clear(); for (let i = 0; i < near.length && i < max; i++) want.add(near[i][1]);
+      LAYERS.set(LK, { t: performance.now(), d: near.slice(0, max).map((q) => q[0]) }); const far7 = cam ? farthest() : Infinity;   // ── tzevet-6 ──
+      want.clear(); for (let i = 0; i < near.length && i < max && near[i][0] <= far7; i++) want.add(near[i][1]);
       for (const a of [...pool.keys()]) if (!want.has(a)) release(a);
       nShown = 0;
       for (const a of want) {

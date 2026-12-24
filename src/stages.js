@@ -2,6 +2,7 @@
 // (Mount Moriah) with its boulders, footprints and pins, foundation works, scaffolding, a treadwheel
 // crane, workers, and the builder hero (הבנאי). The game logic drives it through createStages(ctx).
 // 1 unit = 1 amah; +x east, +z south, +y up. Hot loops reuse preallocated objects (no per-frame garbage).
+import { bushGeo, leafMat } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -521,6 +522,11 @@ function makeHill(T) {
       M.compose(p, q, s); bm.setMatrixAt(i, M); bm.setColorAt(i, cc);
     }); }
   bm.castShadow = true; bm.receiveShadow = true; bm.frustumCulled = false;
+  if (OR) {   // ── tzevet-10 ── (object 61: the scrub was one sharp green lump each. The rocks stay stones, the plants are leafy: a second body on the same places)
+    const K = new Float32Array(bushes.map((b) => (b[5] === 1 ? 1 : 0))), only = (m, rock) => { const old = m.onBeforeCompile; m.onBeforeCompile = (s, R) => { if (old) old.call(m, s, R); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aK;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed *= ' + (rock ? 'aK;' : '(1.0 - aK);')); }; m.customProgramCacheKey = () => 'bush10' + rock; return m; };
+    const lg = bushGeo(), bf = new THREE.InstancedMesh(lg, only(leafMat('olive'), 0), bushes.length); lg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); bg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); only(bm.material, 1);
+    bf.instanceMatrix = bm.instanceMatrix; bf.instanceColor = bm.instanceColor; bf.receiveShadow = true; bf.frustumCulled = false; bf.name = 'scrub-leaves'; bm.add(bf);
+  }
   // ── site12 ── the scrub stays on the hill until the works reach it (v21 cleared it all at the first course): gone under the
   // fill and the spoil tipped just above it, and from the cut crest with its benches
   const bushM = bushes.map((_, i) => { const M = new THREE.Matrix4(); bm.getMatrixAt(i, M); return M; }), ZM = new THREE.Matrix4().makeScale(0, 0, 0);

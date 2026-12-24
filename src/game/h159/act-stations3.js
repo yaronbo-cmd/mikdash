@@ -279,7 +279,8 @@ export const HAALAA_ACT = stationAct({
     S.smoke = [];
   },
   frame(dt, A, D, S) {
-    S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.25 + 0.6 * h, 0.12 + 0.3 * h * h, 0.08); b.material.emissive.setRGB(1, 0.25 + 0.35 * h, 0); b.material.emissiveIntensity = 0.05 + 0.9 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });
+    if (TNUOT) S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.1 + 0.16 * h, 0.05 + 0.03 * h, 0.035); b.material.emissive.setRGB(1, 0.09 + 0.13 * h, 0.01); b.material.emissiveIntensity = 0.04 + 0.62 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });   // ── tzevet-10 ── (glowing coals: they came out yellow like popcorn)
+    else S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.25 + 0.6 * h, 0.12 + 0.3 * h * h, 0.08); b.material.emissive.setRGB(1, 0.25 + 0.35 * h, 0); b.material.emissiveIntensity = 0.05 + 0.9 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });
     const f = A.has('load');
     if (f) { const p = A.onPlane(f.x, f.y - LIFT, { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p); const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; S.load.position.x += (p.x - S.load.position.x) * k; S.load.position.z += (p.z - S.load.position.z) * k; S.load.position.y = TOP + 1.2; S.over = i; } }
     if (TNUOT && S.li7 !== D.li && !D.done) { const n = share(D.li % 8); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }

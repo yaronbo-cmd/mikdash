@@ -151,7 +151,7 @@ function menorahGeos(style) {
     put(new THREE.SphereGeometry(0.085, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.4, 0.75, 1).translate(d, TOP - 0.03, 0));
     put(new THREE.TorusGeometry(0.08, 0.011, 5, 16).rotateX(Math.PI / 2).scale(1.4, 1, 1).translate(d, TOP - 0.03, 0));
     put(new THREE.CylinderGeometry(0.022, 0.034, 0.1, 8).rotateZ(Math.PI / 2 * -dir).translate(d + dir * 0.14, TOP - 0.026, 0));
-    flames.push([d + dir * 0.19, TOP + 0.01]);
+    flames.push([d + (kelimOn() ? 0 : dir * 0.19), TOP + 0.01]);   // ── tzevet-10 ── (the Meshy cups have no spout: the flame burned beside its cup, in the air between two branches)
   }
   return { gold: gold.map(clean), flames };
 }

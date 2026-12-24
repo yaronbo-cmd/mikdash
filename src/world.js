@@ -1,4 +1,6 @@
 // Terrain of Jerusalem around the Mount, the city, trees, sky.
+import { OR } from './game/olam/tnu-or.js';
+import { crownGeo, cypressGeo, trunkGeo, leafMat } from './game/olam/tnu-etz.js';
 import * as THREE from 'three';
 import { rng, makeNoise, smooth, lerp } from './util.js';
 import { PLAT } from './mount.js';
@@ -203,7 +205,7 @@ export function buildTrees(scene, extra = [], rows = null, courts = []) {   // �
   { const p = cg.attributes.position, jr = rng(4); for (let i = 0; i < p.count; i++) { const k = 0.82 + jr() * 0.3; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } cg.computeVertexNormals(); }
   const leaf = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, flatShading: true });
   const bark = new THREE.MeshStandardMaterial({ color: '#6B5942', roughness: 1 });
-  const can = new THREE.InstancedMesh(cg, leaf, olives.length), trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.6, 3.2, 5).translate(0, 1.6, 0), bark, olives.length);
+  const can = new THREE.InstancedMesh(OR ? crownGeo() : cg, OR ? leafMat('olive') : leaf, olives.length), trunk = new THREE.InstancedMesh(OR ? trunkGeo() : new THREE.CylinderGeometry(0.35, 0.6, 3.2, 5).translate(0, 1.6, 0), bark, olives.length);   // ── tzevet-10 ── (olam/tnu-etz.js)
   const M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), cc = new THREE.Color();
   const leafPal = ['#7D8F57', '#6F824B', '#8A9A60', '#76884F', '#839552'].map((h) => new THREE.Color(h));
   olives.forEach(([x, y, z, k, rot], i) => {
@@ -213,6 +215,7 @@ export function buildTrees(scene, extra = [], rows = null, courts = []) {   // �
     p.set(x, y - 0.5, z); s.set(k, k * 1.2, k); M.compose(p, q, s); trunk.setMatrixAt(i, M);
   });
   const cone = new THREE.InstancedMesh(new THREE.ConeGeometry(1.7, 12, 7).translate(0, 7, 0), new THREE.MeshStandardMaterial({ color: '#3E5C37', roughness: 0.9, flatShading: true }), cyp.length);
+  if (OR) { const cm = leafMat('cypress'); cm.color.set('#4A6B42'); cone.geometry = cypressGeo(); cone.material = cm; const ct = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.36, 4, 6).translate(0, 1.6, 0), bark, cyp.length); cyp.forEach(([x, y, z, k], i) => { p.set(x, y, z); s.setScalar(k); q.identity(); M.compose(p, q, s); ct.setMatrixAt(i, M); }); ct.castShadow = true; ct.frustumCulled = false; scene.add(ct); }
   cyp.forEach(([x, y, z, k], i) => { p.set(x, y, z); s.set(k, k * (1 + (i % 3) * 0.15), k); q.identity(); M.compose(p, q, s); cone.setMatrixAt(i, M); });
   for (const m of [can, trunk, cone]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
 }

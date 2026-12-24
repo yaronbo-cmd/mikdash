@@ -15,6 +15,7 @@
  * An act holds what it shows itself: SH14.own (wing: work 1's section; yard: work 2's bench; gold:<wall>: work 3's wall).
  *   SH14 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt14 · wallsTarget
  */
+import { BEIT } from '../olam/tnu-beit.js';
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from './look.js';
@@ -95,6 +96,7 @@ function gold(X, Mt, D, M) {
   return out;
 }
 function yard(X, Mt, D, M) {
+  if (BEIT && over(X, 'kodesh')) return;   // ── tzevet-5 ── (O7-W27)
   if (SH14.own.yard || !(M.built('hakzaa') || M.st.crews)) return;
   const B = YD.bench, FY = YD.floor, top = FY + B.h;
   for (const s of [-1, 1]) box(X, Mt.y14woodD, B.x + s * 1.1 - 0.2, FY, B.z - 0.6, B.x + s * 1.1 + 0.2, top, B.z + 0.6, D);

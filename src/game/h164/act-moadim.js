@@ -19,6 +19,7 @@
  *    before the gate's lintel. The standing: RIGHT drags sideways = where the base stands on the yesod from the altar's wall, LEFT
  *    slides along the willow = where you hold it (the point laid on the edge); lift the LEFT = let go, and the willow settles by itself
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
@@ -269,7 +270,7 @@ export const TEKIOTRH_ACT = stationAct({
   model: (lv, n, X) => makeTekiot({ lv, n, taanit: !!feed164(X).taanit }),
   place: () => ({ x: TQ.x, y: (TQ.y || FL) + 3, z: TQ.z }),
   cam: () => TQ.cam,
-  build(A, D, S) { S.demo = D.phase === 'listen' ? 0 : null; try { for (let i = -1; i <= 1; i++) { const k = kohenMesh(A); k.position.set(TQ.x, FL, TQ.z + i * 1.6); } } catch (e) { /* */ } },
+  build(A, D, S) { S.demo = D.phase === 'listen' ? 0 : null; try { for (let i = -1; i <= 1; i++) { const k = kohenMesh(A); k.position.set(TQ.x, FL, TQ.z + i * 1.6); if (PB) k.rotation.y = Math.PI / 2; } } catch (e) { /* */ } },
   claim(f, A, D) { if (D.phase !== 'blow') return null; const hand = f.x < A.W / 2 ? 'L' : 'R'; D.press(hand, A.t); return hand; },
   up(f, A, D) { if (f.role === 'L' || f.role === 'R') { const r = D.release(f.role, A.t); if (r === 'again') A.snd('thud'); } },
   frame(dt, A, D, S) {

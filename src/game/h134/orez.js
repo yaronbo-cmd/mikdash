@@ -13,6 +13,7 @@
  *   · the layer closes with a tap on the pot once 92 cells are covered and nothing is loose (a full ring closes by itself).
  *   OREZ_ACT · FIX_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS, CORNER_OF } from './model.js';
 import { fresh, load, save, lift, drop, step, canClose, full, close, result, ghost, fits, cellsOf, covered, anyLoose, tarShine, secondOnly, sideOf, OK } from './orez-model.js';
@@ -63,6 +64,11 @@ function makeOrez(m, X, mode) {
   const frame = new T.Group(); root.add(frame);
   { const [x0, z0, x1, z1] = h.box, t = 0.06; for (const q of [[x0 - t, z0 - t, x1 + t, z0], [x0 - t, z1, x1 + t, z1 + t], [x0 - t, z0, x0, z1], [x1, z0, x1 + t, z1]]) box(X, Mt.y11wood, q[0], Y, q[1], q[2], Y + S11.hornH + 0.02, q[3], frame).name = 'h134-frame'; }
   const potAt = V3c(OA.POT[0], OA.POT[1], Y);
+  if (PB) {   // ── tzevet-5 ── (F9-40: the pot and the two men stood on nothing outside the altar's edge: a board on posts from the sovev under them)
+    const a = V3c(0.5, -0.5, Y), b = V3c(1.95, 1.4, Y), x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), z0 = Math.min(a.z, b.z), z1 = Math.max(a.z, b.z);
+    box(X, Mt.y11wood, x0, Y - 0.14, z0, x1, Y - 0.005, z1, root);
+    for (const [x, z] of [[x0, z0], [x1 - 0.18, z0], [x0, z1 - 0.18], [x1 - 0.18, z1 - 0.18]]) box(X, Mt.y11woodD, x, Y - 3, z, x + 0.18, Y - 0.14, z + 0.18, root);
+  }
   const pot = new T.Group(); root.add(pot); pot.position.copy(potAt);
   { const b = new T.Mesh(new T.CylinderGeometry(0.17, 0.13, 0.22, 14), Mt.y11woodD); b.position.y = 0.11; pot.add(b); const p = new T.Mesh(new T.CircleGeometry(0.15, 14), Mt.y11pitch); p.rotation.x = -Math.PI / 2; p.position.y = 0.215; p.name = 'h134-pot-pitch'; pot.add(p); pot.userData.top = p; const gl = new T.Mesh(new T.TorusGeometry(0.2, 0.025, 6, 20), Mt.y11glow); gl.rotation.x = Math.PI / 2; gl.position.y = 0.23; gl.visible = false; pot.add(gl); pot.userData.glow = gl; }
   // the pebbles' meshes: one per pebble and orientation (cached)

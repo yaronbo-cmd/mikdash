@@ -10,6 +10,7 @@
  *    TAP that side. C: the four tiles of the day's order, then the two bazichin burn.
  *  · ה חלוקת הלחם: the gold table, the two groups north and south; take two loaves (tap the table), carry them (drag: fast or sharp =
  *    the top loaf slides; the other thumb on top steadies), let go in the hands of a group. Then the keys and the blessing. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
 import { phrase, chant, person, hands as reachOut } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
@@ -111,7 +112,7 @@ export const MUSAFS_ACT = stationAct({
   model: (lv, n, X) => makeMusafs({ lv, n, perek: feed162(X).perek }),
   place: () => ({ x: MS.top.x, y: S6.top + 1, z: MS.top.z }),
   cam: () => MS.cam,
-  build(A, D, S) { S.ka = kohenMesh(A); S.ka.position.set(MS.laneA.x, FL, MS.laneA.z); S.kb = kohenMesh(A); S.kb.position.set(MS.laneB.x, FL, MS.laneB.z); S.ph = -1; S.lv = [0, 0]; },
+  build(A, D, S) { S.ka = kohenMesh(A); S.ka.position.set(MS.laneA.x, FL, MS.laneA.z); S.kb = kohenMesh(A); S.kb.position.set(MS.laneB.x, FL, MS.laneB.z); if (PB) S.kb.rotation.y = Math.PI; S.ph = -1; S.lv = [0, 0]; },
   claim(f, A, D, S) {
     if (D.phase === 'lanes') { const i = f.x < A.W / 2 ? 0 : 1; const r = D.tap(i); if (r === 'early') A.buzz(8); return null; }
     if (D.phase === 'order') { const T = tiles(A); for (let i = 0; i < T.length; i++) if (inRect(f, T[i].r) && !D.order.includes(T[i].k)) { const r = D.put(T[i].k); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') A.buzz(30); return null; } }
@@ -123,6 +124,7 @@ export const MUSAFS_ACT = stationAct({
     D.time(dt);
     const ph = Math.floor(D.t / 3.2); if (ph !== S.ph) { S.ph = ph; if (ph > 0) phrase(X, ph, D.voices); }   /* r1: the phrase closes with the song's own motif, not a chime */
     for (const i of [0, 1]) { const s = D.soon(i); if (s > 0.75 && S.lv[i] === 0 && !D.lanes[i].auto) { S.lv[i] = 1; A.buzz(i ? [6, 30, 6] : 12); } if (D.lanes[i].done) S.lv[i] = 2; }
+    if (PB) { if (S.kb) S.kb.position.z = MS.laneB.z - (MS.laneB.z - 12.6) * D.prog(1); if (S.ka) S.ka.position.z = MS.laneA.z + (-21 - MS.laneA.z) * D.prog(0); return; }   // ── tzevet-5 ── (to the altar's foot and up the ramp, not into the stone; feet() gives the height)
     if (S.kb) S.kb.position.z = MS.laneB.z - (MS.laneB.z - MS.top.z) * D.prog(1) * 0.6;
     if (S.ka) S.ka.position.z = MS.laneA.z + (MS.top.z - MS.laneA.z) * D.prog(0) * 0.6;
   },

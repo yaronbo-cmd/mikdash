@@ -11,6 +11,8 @@
  *    word and no points, medium −20, severe −40 (X.loss: never under zero). The stars, and the full-screen perfect, are the director's.
  *  · no timer: nothing fails from waiting.
  */
+import { house } from '../olam/tnu-beit.js';   // ── tzevet-5 ──
+import { feet, face } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (?kelim=0 = as before)
 /** the ground as it is SHOWN: the world's floor (X.ground) and the Mount's hill mesh, whichever is higher. (Beyond the old platform's
  *  bounds X.ground answers the valley's terrain, while the hill's own mesh still shows up to ~2.2 amot above it at the SW corner:
@@ -151,6 +153,7 @@ export function act3d(m, X, def) {
   A.pop = (x, y, s, c = '#FFE9A0') => A.pops.push({ x, y, s, c, t: 0 });
   function popsDraw(dt) { for (let i = A.pops.length - 1; i >= 0; i--) { const p = A.pops[i]; p.t += dt; if (p.t > 1.4) { A.pops.splice(i, 1); continue; } const g = g0(); g.save(); g.globalAlpha = Math.max(0, 1 - p.t / 1.4); A.text(p.s, p.x, p.y - p.t * 40, { px: 20, c: p.c }); g.restore(); } }
   // ── the act ──
+  let hs = null;   // ── tzevet-5 ── (tnu-beit.js)
   function begin() {
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h139-act';
     cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:55;display:block;background:transparent;touch-action:none;pointer-events:auto';
@@ -158,7 +161,9 @@ export function act3d(m, X, def) {
     cv.addEventListener('pointerdown', dn); cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('contextmenu', (e) => e.preventDefault());
     try { X.props.root.add(A.G); } catch (e) { X.scene.add(A.G); }
+    try { hs = house(X, m.k); if (hs) hs.begin(); } catch (e) { hs = null; }   // ── tzevet-5 ── (the House's own vessels answer)
     try { def.build && def.build(A); } catch (e) { console.error('[h139] build', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); }
+    try { face(A, def.at ? def.at(A) : null); feet(A); } catch (e) { /* */ }   // ── tzevet-5 ── (Phase B's men on their floor, turned to their work)
     const c = def.cam ? def.cam(A) : null;
     if (c) { try { X.shot(c.eye, c.aim, c.t || 1.0); } catch (e) { /* */ } }   // ── slice1 ── (c.t: an act's own ease from the walking view) ── /slice1 ──
     if (!def.kohen) { try { X.kohen(false); } catch (e) { /* */ } }   // ── slice1 ── (def.kohen: the act keeps the player's kohen in its picture, working) ── /slice1 ──
@@ -171,6 +176,7 @@ export function act3d(m, X, def) {
     if (def.tick) { try { def.tick(dt, A); } catch (e) { /* */ } }   // ── slice1 ── (an act's every frame, landed or not: the lens eased with the shot) ── /slice1 ──
     if (!A.landed && A.t > 1.05) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     try { if (A.landed && def.frame) { const k = Math.max(1, Math.min(20, globalThis.__H139_FF | 0)); for (let i = 0; i < k && !A.finished; i++) def.frame(Math.min(0.1, dt), A); } }   /* __H139_FF: the probes' fast-forward (slow headless frames) */ catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] frame', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
+    try { feet(A); if (hs) hs.frame(A.model); } catch (e) { /* */ }   // ── tzevet-5 ──
     const g = A.g; if (!g) return;
     if (A.el.width !== Math.round(innerWidth * A.dpr)) fit();
     g.setTransform(A.dpr, 0, 0, A.dpr, 0, 0); g.clearRect(0, 0, A.W, A.H);
@@ -181,6 +187,7 @@ export function act3d(m, X, def) {
   }
   function end() {
     A.finished = true;
+    try { if (hs) hs.end(); hs = null; } catch (e) { /* */ }   // ── tzevet-5 ──
     try { def.dispose && def.dispose(A); } catch (e) { /* */ }
     try { A.G.parent && A.G.parent.remove(A.G); A.G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); } catch (e) { /* */ }
     for (const k of Object.keys(A.mats)) { try { A.mats[k].dispose(); } catch (e) { /* */ } }

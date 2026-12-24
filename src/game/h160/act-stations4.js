@@ -13,6 +13,7 @@
  *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
+import { BEIT } from '../olam/tnu-beit.js';
 import { makeShaar, SH } from './m-shaar.js';
 import { makeZahav, ZH, surfaceOf } from './m-zahav.js';
 import { makeNerot, NR, markOf } from './m-nerot.js';
@@ -32,7 +33,7 @@ export const SHAAR_ACT = stationAct({
   cam: (A, D) => (D.phase === 'gate' || D.phase === 'end' ? SR.cam.gate : SR.cam.key),
   build(A, D, S, X) {
     const T = X.THREE, gold = A.mat('#C9A23A', { metalness: 0.5, roughness: 0.5 });
-    S.piv = [-1, 1].map((sd) => { const g = new T.Group(); g.position.set(SR.gate.x, HF, sd * SR.gate.w / 2); A.G.add(g); A.box(0.4, SR.gate.h, SR.gate.w / 2, gold, 0, SR.gate.h / 2, -sd * SR.gate.w / 4, g); return g; });
+    S.piv = [-1, 1].map((sd) => { const g = new T.Group(); g.position.set(SR.gate.x, HF, sd * SR.gate.w / 2); A.G.add(g); A.box(0.4, SR.gate.h, SR.gate.w / 2, gold, 0, SR.gate.h / 2, -sd * SR.gate.w / 4, g); if (BEIT) g.visible = false; return g; });   // ── tzevet-5 ── (the House's own leaves open: tnu-beit.js)
     S.k = kohenMesh(A); S.k.position.set(SR.gate.x - 4, HF, -1.5); S.k.rotation.y = Math.PI / 2;
     S.nb = 0; S.tone = 0;
   },

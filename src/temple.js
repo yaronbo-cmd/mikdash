@@ -5,6 +5,7 @@
 // Levels: Temple Mount 0 · Chel & Ezrat Nashim 6 (12 steps × ½) · Ezrat Yisrael 13.5 (15 steps × ½)
 //         Ezrat Kohanim 16 (+2½, R. Eliezer b. Yaakov) · Heichal floor 22 (12 steps × ½, אוטם 6)
 // Every piece is routed into one of the 15 build stages (B.stage(id)); see PROJECT.md §6.
+import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
 import { rng } from './util.js';
 import { mkParts, groundAO } from './batch.js';
@@ -172,7 +173,7 @@ export function buildTemple(B, P) {
   /* ───────── North of the altar: rings, pillars with cedar, marble tables (Middot 3:5) ───────── */
   // (b131 look round 2: the slaughter rings serve the altar — they come with it (its horns' stage), not with the chambers: on the
   //  altar's empty place in stage 08 they read as stray black rings on the floor)
-  S('karnot');
+  S(BEIT ? 'kodesh:kli' : 'karnot');   // ── tzevet-5 ── (R25: the building stages that draw the altar hide the whole set 'karnot')
   for (let k = 0; k < 6; k++) for (const x of [-47, -41, -35, -29]) {
     const g = new THREE.TorusGeometry(0.45, 0.09, 6, 12); g.rotateX(Math.PI / 2); g.translate(x, 16.1, -29.5 - 4 * k); B.geo('iron', g, -999);
   }
@@ -246,14 +247,15 @@ export function buildTemple(B, P) {
   // wave 4 removed the old fixed lumps of gold that stood here, which read as blobs, not a vine)
   // (── site13 ── the poles and Queen Helena's candelabrum belong to the Ulam's stage: its finish raises the poles in "כלונסות הארז"
   //  and the gold in "גפן הזהב" — stages.js FINCUT)
-  S('ulam');
+  S(BEIT ? 'kodesh:kli' : 'ulam');
   box('cedar', -91.55, 22, -10.25, -91.2, 46.8, -9.75, -999); box('cedar', -91.55, 22, 9.75, -91.2, 46.8, 10.25, -999);
   box('cedar', -91.55, 46.45, -10.25, -91.2, 46.9, 10.25, -999);
   // Queen Helena's golden candelabrum over the opening (Yoma 3:10)
   B.cyl('gold', -86.5, 53.6, 0, 1.7, 1.0, 0.55, 18, -999);
   box('gold', -86.56, 54.2, -0.06, -86.44, 95, 0.06, -999);
-  S('ulam');
+  S(BEIT ? 'kodesh:kli' : 'ulam');
   buildUlamItems(B, box);
+  S('ulam');
   // five oak lintels over the Ulam opening, 22 → 30 amot, stone courses between (Middot 3:7)
   for (let i = 0; i < 5; i++) { const hw = 11 + i, y0 = 62.3 + 2 * i; box('oak', -76, y0, -hw, -75.3, y0 + 1.1, hw, -999); }
   // four engaged columns — the façade as drawn on the Bar Kokhba tetradrachm (schematic)
@@ -266,6 +268,7 @@ export function buildTemple(B, P) {
   box('marble', -76, 94.5, -50, -72.4, 100, 50, -999);
   box('gold', -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
   // gold cornice band under the parapet (all round)
+  if (BEIT) S('kodesh:chazit');   // ── tzevet-5 ── (the crown: the band, the parapet, the spikes; the four columns wait for the owner)
   box('gold', -76, 109.6, -50.25, -75.75, 110.6, 50.25, -999);
   box('gold', -92, 109.6, -50.25, -76, 110.6, -50, -999); box('gold', -92, 109.6, 50, -76, 110.6, 50.25, -999);
   split((a, b) => { box('gold', a, 109.6, -35.25, b, 110.6, -35, -999); box('gold', a, 109.6, 35, b, 110.6, 35.25, -999); }, -176, -92);
@@ -273,19 +276,19 @@ export function buildTemple(B, P) {
   box('gold', -176.25, 109.6, -35, -176, 110.6, 35, -999);
   // parapet (מעקה, 3 amot)
   const Pp = (x0, z0, x1, z1) => { box('marble', x0, 112, z0, x1, 115, z1, -999); box('gold', x0, 115, z0, x1, 115.22, z1, -999); };   // (world7: the spikes' gold coping — illustration)
-  S('ulam');
+  S(BEIT ? 'kodesh:chazit' : 'ulam');
   Pp(-77, -50, -76, 50); Pp(-92, -50, -77, -49); Pp(-92, 49, -77, 50);
-  Pp(-92, -49, -91, -35); Pp(-92, 35, -91, 49);
+  if (BEIT) { Pp(-98, -49, -97, -35); Pp(-98, 35, -97, 49); Pp(-98, -50, -92, -49); Pp(-98, 49, -92, 50); } else { Pp(-92, -49, -91, -35); Pp(-92, 35, -91, 49); }   // (the new roof ends at x −98)
   split((a, b) => { Pp(a, -35, b, -34); Pp(a, 34, b, 35); }, -176, -92);
   S('kodesh');
   Pp(-176, -34, -175, 34);
   // כלה עורב — gold spikes against the ravens (Middot 4:6)
   // (world7: 0.22 → 0.34 wide, on a gold coping — from the courts and the Mount of Olives the roofline now reads as a gold crest)
-  const spike = (x, z) => { S(x < KX ? 'kodesh' : x > -92 ? 'ulam' : 'heichal'); const g = new THREE.ConeGeometry(0.34, 1.0, 5); g.translate(x, 115.7, z); B.geo('gold', g, -999); };
+  const spike = (x, z) => { S(x < KX ? 'kodesh' : x > (BEIT ? -98 : -92) ? (BEIT ? 'kodesh:chazit' : 'ulam') : 'heichal'); const g = new THREE.ConeGeometry(0.34, 1.0, 5); g.translate(x, 115.7, z); B.geo('gold', g, -999); };
   const lineSp = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 1.25)); for (let k = 0; k <= n; k++) spike(x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n); };
   lineSp(-76.5, -49.5, -76.5, 49.5);
   lineSp(-91.5, -49.5, -77.5, -49.5); lineSp(-91.5, 49.5, -77.5, 49.5);
-  lineSp(-91.5, -48.3, -91.5, -35.5); lineSp(-91.5, 35.5, -91.5, 48.3);
+  if (BEIT) { lineSp(-97.5, -48.3, -97.5, -35.5); lineSp(-97.5, 35.5, -97.5, 48.3); lineSp(-97.5, -49.5, -92.5, -49.5); lineSp(-97.5, 49.5, -92.5, 49.5); } else { lineSp(-91.5, -48.3, -91.5, -35.5); lineSp(-91.5, 35.5, -91.5, 48.3); }
   lineSp(-175.5, -34.5, -92.5, -34.5); lineSp(-175.5, 34.5, -92.5, 34.5); lineSp(-175.5, -33.3, -175.5, 33.3);
   S('heichal');
   P('heichal', -176, 16, -35, -92, 116, 35); P('heichal', -92, 16, -50, -81, 116, 50);
@@ -527,7 +530,7 @@ function buildKiyor(B, box) {
 
 function buildAltarService(B, box, S) {
   const r = rng(5), MA = PL.MAARACHOT;
-  S('karnot');
+  S(BEIT ? 'kodesh:maaracha' : 'karnot');
   // the great maaracha: logs laid crosswise, the lower ones charred, embers between
   const log = (k, x, y, z, len, rad, rotY) => { const g = new THREE.CylinderGeometry(rad, rad * 1.06, len, 7); g.rotateZ(Math.PI / 2); g.rotateY(rotY); g.translate(x, y, z); B.geo(k, g, -999); };
   { const { x, z } = MA.great;
@@ -537,12 +540,14 @@ function buildAltarService(B, box, S) {
     }
     for (let k = 0; k < 22; k++) { const g = new THREE.IcosahedronGeometry(0.2 + r() * 0.16, 0); g.translate(x + (r() - 0.5) * 4.4, 25.15 + r() * 0.5, z + (r() - 0.5) * 4.4); B.geo('ember', g, -999); } }
   // the second maaracha, for the coals of the ketoret: small, of fine fig wood (Tamid 2:5)
+  if (BEIT) S('kodesh:maaracha2');
   { const { x, z } = MA.ketoret;
     for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 3; i++) { const o = (i - 1) * 0.55; log('cedar', lay % 2 ? x + o : x, 25.2 + lay * 0.36, lay % 2 ? z : z + o, 2.4, 0.16, lay % 2 ? Math.PI / 2 : 0); }
     for (let k = 0; k < 8; k++) { const g = new THREE.IcosahedronGeometry(0.12 + r() * 0.08, 0); g.translate(x + (r() - 0.5) * 1.6, 25.1 + r() * 0.2, z + (r() - 0.5) * 1.6); B.geo('ember', g, -999); } }
   // the תפוח: the heap of ashes in the middle
   // ── light28 ── the owner's shot 4: a white featureless mound. Now a heaped cone of grey-brown ash (a lathe: steep flanks, a rounded crown, the
   // shovels' furrows down its sides), a darker rim where it meets the altar's top, and the ash's dust strewn about its foot
+  if (BEIT) S('kodesh:tapuach');
   { const { x, z } = MA.tapuach;
     const prof = [[3.45, 0], [3.25, 0.18], [2.8, 0.55], [2.15, 1.05], [1.45, 1.55], [0.85, 1.92], [0.35, 2.12], [0, 2.18]].map(([r, y]) => new THREE.Vector2(r, y));
     const g = new THREE.LatheGeometry(prof, 30), p = g.attributes.position;
@@ -553,6 +558,7 @@ function buildAltarService(B, box, S) {
     for (let k = 0; k < 16; k++) { const t = rr() * Math.PI * 2, d = 3.7 + rr() * 2.2, w = 0.35 + rr() * 0.55; const f = new THREE.CylinderGeometry(w, w * 1.15, 0.05, 9); f.scale(1, 1, 0.6 + rr() * 0.6); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.03, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }
   }
   // ── /light28 ──
+  S('karnot');
   // two silver bowls by the SW horn, perforated — water (west) and wine (east) (Sukkah 4:9)
   for (const [x, y, z] of [PL.LIBATION_BOWLS.water, PL.LIBATION_BOWLS.wine]) {
     B.geo('silver', lathe([[0.02, 0], [0.18, 0.02], [0.3, 0.12], [0.36, 0.3], [0.33, 0.31], [0.26, 0.15], [0.02, 0.07]], 16).translate(x, y, z), -999);
@@ -560,12 +566,12 @@ function buildAltarService(B, box, S) {
   }
   // the two holes on the yesod at the SW corner, "כמין שני חטמין דקין" (Middot 3:2); and the marble slab with its ring in
   // the paving at that corner (Middot 3:3)
-  S('guf');
+  S(BEIT ? 'kodesh:kli' : 'guf');
   for (const [x, y, z] of PL.LIBATION_BOWLS.holes) { const g = new THREE.CircleGeometry(0.2, 12); g.rotateX(-Math.PI / 2); g.translate(x, y + 0.012, z); B.geo('dark', g, -999); }
   { const { x, z } = PL.RING_SLAB; box('plaster', x - 0.5, 15.98, z - 0.5, x + 0.5, 16.045, z + 0.5, -999);
     const g = new THREE.TorusGeometry(0.2, 0.045, 6, 14); g.rotateX(Math.PI / 2); g.translate(x, 16.08, z); B.geo('dark', g, -999); }
   // the place of the ashes on the floor east of the kevesh (Tamid 1:4)
-  { const g = new THREE.SphereGeometry(0.62, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.5, 1.2); g.translate(PL.DESHEN_PLACE.x + 0.3, 16, PL.DESHEN_PLACE.z); B.geo('plaster', g, -999); }
+  { const g = new THREE.SphereGeometry(0.62, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.5, 1.2); g.translate(PL.DESHEN_PLACE.x + (BEIT ? 2.6 : 0.3), 16, PL.DESHEN_PLACE.z); B.geo('plaster', g, -999); }
 }
 
 function buildUlamItems(B, box) {
@@ -579,7 +585,7 @@ function buildUlamItems(B, box) {
   table('wmarble', PL.ULAM_TABLES.marble.x, PL.ULAM_TABLES.marble.z);
   table('gold', PL.ULAM_TABLES.gold.x, PL.ULAM_TABLES.gold.z);
   // golden chains fixed in the Ulam's ceiling (Middot 3:8): links of alternating orientation
-  for (const z of [-24, -15, 15, 24]) {
+  for (const z of BEIT ? [-24, 15, 24] : [-24, -15, 15, 24]) {   // (stage 13 hung its own at −15)
     const y0 = 95, y1 = 25.5, n = Math.round((y0 - y1) / 0.34);
     for (let k = 0; k < n; k++) { const y = y0 - k * 0.34, g = new THREE.BoxGeometry(k % 2 ? 0.05 : 0.16, 0.38, k % 2 ? 0.16 : 0.05); g.translate(-86.5, y - 0.19, z); B.geo('gold', g, -999); }
     box('gold', -87, 94.6, z - 0.5, -86, 95, z + 0.5, -999);

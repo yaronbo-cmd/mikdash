@@ -6,6 +6,7 @@
  * place, the camera opens to the whole Mount, fireworks fill the screen; then the result card (what stands in the world, every flaw
  * in its place) with one button "שוב, לשיפור" that names the work with the fewest stars.
  */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { h131Card } from '../h131/card.js';
 import { PLAN, LINES, NEXT_STAGE, TITLES, KINDS, LOSS, createH133, fromOld, MUL } from './model.js';
 import { ACTS } from './acts.js';
@@ -64,7 +65,7 @@ export async function climb(X, opts = {}) {
   const Bt = createBeat(X), gang = createGang(X);
   const k = gang.add(C.x, C.z, { role: 'carry', variant: 'kohen', item: 'log', fx: C.x, fz: C.z - 5 }); if (k && k.a) { k.a.fixedY = F; try { gang.setRole(k, 'hold', { item: 'log' }); } catch (e) { /* */ } }
   // the crews along the kevesh, cheering
-  const crew = []; for (let i = 0; i < 6; i++) { const z = 40 - i * 5, side = i % 2 ? R.x0 - 1.4 : R.x1 + 1.4; const w = gang.add(side, z, { role: 'point', crew: i, fx: -38, fz: z }); if (w && w.a) w.a.fixedY = F; crew.push(w); }
+  const crew = []; for (let i = 0; i < 6; i++) { const z = PB && i === 5 ? 18 : 40 - i * 5, side = i % 2 ? R.x0 - (PB ? 3.4 : 1.4) : R.x1 + (PB ? 3.6 : 1.4); const w = gang.add(side, z, { role: 'point', crew: i, fx: -38, fz: z }); if (w && w.a) w.a.fixedY = F; crew.push(w); }
   X.line('החזק את האגודל: הכהן עולה עם צרור העצים. במלח הוא לא מחליק', 2600);
   const dn = (e) => { if (e.target && e.target.closest && e.target.closest('button,.gm-top,.gm-menu,.gm-modal')) return; C.held = { id: e.pointerId, x: e.clientX }; };
   const mv = (e) => { if (C.held && e.pointerId === C.held.id) C.held.x = e.clientX; };

@@ -4,6 +4,7 @@
  *    a wrong horn shakes. The rest: south / west yesod. The eating: in the court / at home.
  *  · יולדת (by Nikanor): the basket's contents → rich / poor (C: a mixed one → return); which first; the birds' blood below / above the
  *    red line; the mother goes home pure. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeChatat, makeYoledet, CT } from './m-cards4.js';
 import { stationAct, S4, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit160.js';
 
@@ -21,7 +22,7 @@ export const CHATAT_ACT = stationAct({
   model: (lv, n) => makeChatat({ lv, n }),
   place: () => ({ x: -38, y: K4.sovev, z: -3.5 }),
   cam: (A, D) => (D.phase === 'check' ? K4.cam.gate : K4.cam.sovev),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + 1.5, K4.sovev, K4.corners.se.z + 1.5); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + (PB ? 0.3 : 1.5), K4.sovev, K4.corners.se.z + (PB ? 0.8 : 1.5)); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase !== 'horns') return null;

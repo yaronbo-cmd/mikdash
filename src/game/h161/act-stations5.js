@@ -11,6 +11,8 @@
  *  · 21 ברכת כהנים: from the people's eyes: drag each vessel into the hand that worked with it today; drag a hidden one aside; both
  *    thumbs up and held.
  *  · 24 המנורה בערב: the flame is the figure: RIGHT carries it along the branch, LEFT is the palm round it (on the leaning side). */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
+import { gazitOpen } from '../h158/kit158.js';
 import { makeGazit } from './m-gazit.js';
 import { makeTzvira, makeHaktara, KT } from './m-ketoret.js';
 import { makeBirkat } from './m-birkat.js';
@@ -43,7 +45,8 @@ export const GAZIT_ACT = stationAct({
   model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
   cam: () => GZ.cam,
-  build(A, D, S) { S.ring = []; const n = Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * GZ.r, FL, GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
+  dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
+  build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * GZ.r, FL, GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
   claim(f, A, D, S) {
     if (D.phase === 'read') { if (hitBtn(f, S.go)) { D.skipRead(); A.snd('ui'); } return null; }
     if (D.phase === 'filter') { S.swept = new Set(); const i0 = gzAt(A, D, f); if (i0 >= 0) { S.swept.add(i0); const r = D.touch(i0); if (r === 'out') A.snd('pop'); } return 'swipe'; }

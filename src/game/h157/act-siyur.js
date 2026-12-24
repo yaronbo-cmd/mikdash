@@ -9,6 +9,7 @@
  *    outside the torch's light (rule 67 r1, ChatGPT: Luigi's Mansion). The light near a finding: a tick that climbs as it comes closer.
  *  · LEVEL C: the two groups — left drives the east group, right the west one; both reach the meeting place together.
  *  · THE END (A, B): at the route's end the button "סיימנו: שלום, הכל שלום". */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeSiyur, SIY, PLACE_NAME } from './m-siyur.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, tag, quiet } from './kit157.js';
@@ -26,7 +27,7 @@ export const SIYUR_ACT = {
     M.restore(midGet({ X }, 'siyur'));
     let kE = null, kW = null, tE = null, tW = null, light = null, second = null, mend = null, ev = 0, endBtn = false;
     const things = new Map(), rings = new Map(), trem = new Map(), checkedT = new Map(), reveal = new Map(); let hotT = 0;
-    const y0 = (A, x, z) => { const g = A.ground(x, z); return Number.isFinite(g) ? Math.max(g, FL - 0.2) : FL; };
+    const y0 = (A, x, z) => { const g = A.ground(x, z); return Number.isFinite(g) ? (PB ? g : Math.max(g, FL - 0.2)) : FL; };
     const def = {
       build(A) {
         A.model = M;

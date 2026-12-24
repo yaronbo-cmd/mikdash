@@ -11,6 +11,7 @@
  *  · the old world's wall (stages.js 'wall') stays in its survey (chalk lines) meanwhile; at the stage's end it stands done with its seven
  *    openings, and only what stays for ever is still drawn here: the closing stone's outer boss, the sparks gate's ascent.
  * An act running at a place hides the world's pieces it draws itself there (no double stones). */
+import { BEIT } from '../olam/tnu-beit.js';
 import { STRETCHES, GIANT, GATES, CORNERS, segOf } from './site2.js';
 import { partFrame, mainFrame, keyStones, gateOf, closingFrame, cornerFrame, Y0, TOP, H, TH, N2 } from './geom2.js';
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
@@ -99,6 +100,7 @@ function drawAll(X, M, D, Mt, B, L) {
         const holes = part[0] === 'W' && j === parts - 1 && !st.sgira && part[1] <= C.b && part[2] >= C.a ? [[C.a, C.b, C.y, TOP + 1]] : [];
         if (j < nSeat) masonry(X, D, F, part[1], part[2], y0, y1, holes);
         else if (KELIM && live && j === nSeat && !live.hideKeys) { const bed = keyStones(s)[j].y; masonry(X, D, F, part[1], part[2], y0, bed); ghost(X, D, F, 0, bed, F.len, y1 - bed); }   // ── tzevet-1 ── (K1-92: the courses under the stone that is being lowered stand; the crew stands on them)
+        else if (BEIT && !live) { if (j === nSeat) ghost(X, D, F, 0, y0, F.len, 0.3); }   // ── tzevet-5 ── (O6-2-14: a gold cord on the ground where the wall will rise, not a forest of wire boxes)
         else ghost(X, D, F, 0, y0, F.len, step);
         if (holes.length && j < nSeat) { /* the gap stays gold */ }
       }

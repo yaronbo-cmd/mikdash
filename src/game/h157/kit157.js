@@ -3,6 +3,7 @@
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
 import { BOOK } from '../world/grid.js';
+import { stand } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (feet on the floor)
 import { ambientDmut, dmutOn, GOVA } from '../dmuyot/index.js';   // ── m168 ── the kohanim and owners as Meshy figures
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168 ── the lamb as the Meshy lamb
 export const SB = BOOK.sB;
@@ -24,7 +25,7 @@ export function kohenMesh(A, o = {}) {
   // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder parts are deleted; empty places keep the children's order (callers
   // reach for children[3], the turban's place)
   for (const y of [1.05, 1.45, 2.45, 2.72]) { const p = new T.Object3D(); p.position.y = y; g.add(p); }
-  A.G.add(g);
+  A.G.add(g); stand(A, g);
   return g;
 }
 let KN = 0;   // ── m168 ── (the figures in turn, so a row is not one face)
@@ -64,7 +65,7 @@ export function lambMesh(A, o = {}) {
     const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
     g.add(k);
   }
-  A.G.add(g);
+  A.G.add(g); stand(A, g);
   return g;
 }
 /** the visit's number of a kind (its plays so far: the fixed scenario of "לוח היום") */

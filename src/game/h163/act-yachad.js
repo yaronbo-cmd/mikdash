@@ -11,6 +11,8 @@
  *  · ח שבעת המפתחות: lift the slab with two thumbs, chain the rings in the day's order (Rambam Temidin 6:3–4), turn each ring to the
  *    symbol of YOUR shift; a ring the partner holds — ask him.
  *  · ט מסע המפתחות: catch the ring of keys from the outgoing head, hang your plaque, the blessing, hang the ring on the swaying hook. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
+import { gazitOpen } from '../h158/kit158.js';
 import { makeMadaf, makeKnafayim, makeChelki, makeMafteach, makeMaftechot, SHELF, PART_NAME, MEET, SIGNS, TODAY_IC, ASK, RINGS, SYMS, symsOf, styleOf } from './m-yachad.js';
 import { stationAct as act161, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, circle } from '../h161/kit161.js';
 import { BOOK } from '../world/grid.js';
@@ -196,7 +198,8 @@ export const CHELKI_ACT = stationAct({
   model: (lv, n, X) => makeChelki({ lv, n, friend: friendOn(X) }),
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
   cam: () => GZ.cam,
-  build(A, D, S) { S.ring = []; for (let i = 0; i < D.N; i++) { const a = (i / D.N) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * (GZ.r || 4), FL, GZ.z + Math.sin(a) * (GZ.r || 4)); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } },
+  dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
+  build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; for (let i = 0; i < D.N; i++) { const a = (i / D.N) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * (GZ.r || 4), FL, GZ.z + Math.sin(a) * (GZ.r || 4)); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } },
   claim(f, A, D, S, X) {
     if (inR(f, cardR(A, 1))) return 'cardR';
     if (inR(f, cardR(A, 0))) return friendOn(X) ? 'cardL' : null;

@@ -11,6 +11,7 @@
  * A perfect gap: one hair runs round the whole altar through every gap there is and closes on itself, a thin string's sound.
  *   NIMA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, step, gapOf, closeOf, result, done, NM, WAYS } from './nima-model.js';
@@ -71,6 +72,12 @@ export const NIMA_ACT = {
     const Bt = createBeat(X), gang = createGang(X), men = [];
     function castMen() {
       gang.clear(); men.length = 0; const a = W.at(0), side = lv === 1 ? 9.2 : 1.6;
+      if (PB) {   // ── tzevet-5 ── (F9-39: both men on the slope behind the stone, or on the small ramp and the floor beside it)
+        const at = { 1: [[-33, a.z + 3.6], [-43, a.z + 3.6]], 2: [[X2, a.z + 2.2], [X2 - 1.8, a.z + 1.2]], 3: [[-49.5, 17], [a.x - side, a.z + 1.2]] }[lv];
+        const yOf = (x, z) => (x >= R.x0 && x <= R.x1 && z >= R.head && z <= R.foot ? S10.rampY(z) : lv === 2 && x > R.x1 ? S10.ksY(z) : F);
+        for (const [i, role] of [[0, { role: 'hold', item: 'log', crew: 1 }], [1, { role: 'hold', variant: 'kohen' }]]) { const [x, z] = at[i], h = gang.add(x, z, { ...role, fx: a.x, fz: a.z - (i ? 3 : 0) }); if (h && h.a) h.a.fixedY = yOf(x, z); men.push(h); }
+        return;
+      }
       const h = gang.add(a.x + side, a.z + 2.2, { role: 'hold', item: 'log', crew: 1, fx: a.x, fz: a.z }); if (h && h.a) h.a.fixedY = a.y - (lv === 1 ? 0 : 0.9); men.push(h);
       const k = gang.add(a.x - side, a.z + 1.2, { role: 'hold', variant: 'kohen', fx: a.x, fz: a.z - 3 }); if (k && k.a) k.a.fixedY = a.y - (lv === 1 ? 0 : 0.9); men.push(k);
     }

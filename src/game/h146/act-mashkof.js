@@ -18,6 +18,7 @@
  *  · LEVEL C (the sparks gate, three props): first two stones of the ascent course by the crane on two of three seats (the choice sets the
  *    load); a 10 s guided demo with no words (the hand taps the three, points at the one that trembles most, eases it a step); the third
  *    stone, after the release, is the load test. No finish: the ascent's bosses stay for stage 4. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { makeCrew } from './slice2.js';   // ── prusa2 ── a worker at the chosen prop, יואב on the platform, two men on the winch (?slice1=0: as 146) ── /prusa2 ──
@@ -57,7 +58,9 @@ export const MASHKOF_ACT = {
       // the work platform across the opening, on four posts from the sill
       const py = platY();
       plat = new T.Group(); A.G.add(plat);
-      const deck = A.box(G.w - 0.4, 0.35, TH - 0.6, woodD, 0, 0, 0, plat); const pc = F.at(0, 0, py - 0.18); deck.position.set(pc.x, pc.y, pc.z); deck.rotation.y = F.yaw;
+      const deck = A.box(G.w - 0.4, 0.35, PB ? 8.4 : TH - 0.6, woodD, 0, 0, 0, plat); const pc = F.at(0, PB ? -1.5 : 0, py - 0.18);   // ── tzevet-5 ── (D2-27: the boards reach under the two men in front of the lintel)
+      deck.position.set(pc.x, pc.y, pc.z); deck.rotation.y = F.yaw;
+      if (PB) for (const a of [-4.4, 4.4]) { const q = F.at(a, -5.4, 0); let gy = G.y0; try { gy = Math.min(G.y0, A.ground(q.x, q.z)); } catch (e) { /* */ } A.box(0.35, py - gy, 0.35, wood, q.x, (py + gy) / 2, q.z, plat); }   // (the front posts, down to the pavement)
       for (const a of [-4.4, 4.4]) for (const o of [-TH / 2 + 0.6, TH / 2 - 0.6]) { const h = py - G.y0, p = A.box(0.35, h, 0.35, wood, 0, 0, 0, plat), q = F.at(a, o, G.y0 + h / 2); p.position.set(q.x, q.y, q.z); }
       // the lintel (its own group: local x along u, the tilt about the wall's normal)
       L = new T.Group(); L.rotation.order = 'YZX'; A.G.add(L);
@@ -298,7 +301,8 @@ export const MASHKOF_ACT = {
       const OUT = CUT012 ? -TH / 2 - 1.1 : null;
       W.put('w', on(pa + side * 1.3, OUT != null ? OUT : -TH / 2 + 0.45), on(pa, 0));   // (on the deck's front edge: his head passes in front of the lintel, not into it)
       W.put('yoav', on(side * -3.4, OUT != null ? OUT - 0.4 : -TH / 2 + 0.5), on(pa, 0));
-      W.put('r1', on(-10.5, -7, G.y0), on(-4, 0, G.y0)); W.put('r2', on(-12.5, -6.4, G.y0), on(-4, 0, G.y0));
+      const gr = (p) => { if (PB) { const y = A.ground(p.x, p.z); if (Number.isFinite(y)) p.y = y; } return p; };   // ── tzevet-5 ── (the rope men on the ground that is there)
+      W.put('r1', gr(on(-10.5, -7, G.y0)), on(-4, 0, G.y0)); W.put('r2', gr(on(-12.5, -6.4, G.y0)), on(-4, 0, G.y0));
       const hauling = phase === 'lower' || phase === 'recover' || phase === 'test' || !!K;
       W.act('r1', hauling ? 'pull' : 'idle'); W.act('r2', hauling ? 'pull' : 'idle');
       for (; wev < M.events.length; wev++) {

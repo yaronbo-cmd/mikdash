@@ -10,6 +10,8 @@
  *    points (§3.1, "רוח המילוי"); the plan's locked lines as pale gold on the ground (§3.2) — after the ending a region whose four
  *    level-A sheets are done shows them in full gold (§14.3).
  *  · the act's own things stand where the world's are while it runs (the world's ones at its station hidden then). */
+import { BEIT } from '../olam/tnu-beit.js';
+import { s0v2On } from '../s0v2/on.js';
 import { BOOK } from '../world/grid.js';
 import { shownGround } from '../h139/act3d.js';
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
@@ -178,7 +180,8 @@ export function sync0(X, M) {
   const D = W0.g; clear(D);
   if (late) return;
   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
-  try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
+  if (BEIT && s0v2On()) { try { lectern(X, D, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); } }   // ── tzevet-5 ── (O6-0-8, 10, 13: the stands of the cut documents are not drawn)
+  else try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
   try { mountMarks(X, D, s0, B); } catch (e) { console.warn('[h140] marks', e && e.message); }
   try { beacon(X, D, s0, B); } catch (e) { /* */ }
 }

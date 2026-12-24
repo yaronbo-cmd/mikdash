@@ -104,7 +104,9 @@ export function buildLife(scene, tex) {
   const inCourts = (x, y, z, c) => y >= 5.9 && x > -205 && x < 160 && Math.abs(z) < 86 && c !== LEVI;
   // (the floor as the world draws it, cached on a 2-amah grid: the courts stand higher than the old crowd's fixed heights)
   const gC = new Map();
-  const floorAt = (x, z, y0) => { const k = Math.round(x / 2) * 100000 + Math.round(z / 2); let y = gC.get(k); if (y === undefined) { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : null; } catch (e) { y = null; } if (y !== null) gC.set(k, y); } return y === null || y === undefined ? y0 : Math.max(y, y0); };
+  // ── tzevet-5 ── (F9-45: on the fifteen steps and the duchan's a cell of 2 amot covers four steps: half an amah there; ?pB=0 = as before)
+  const STEP5 = !/[?&#]pB=0\b/.test(location.search + location.hash);
+  const floorAt = (x, z, y0) => { const k = STEP5 && x > -14 && x < 32 && Math.abs(z) < 24 ? 5e8 + Math.round(x * 2) * 100000 + Math.round(z * 2) : Math.round(x / 2) * 100000 + Math.round(z / 2); let y = gC.get(k); if (y === undefined) { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : null; } catch (e) { y = null; } if (y !== null) gC.set(k, y); } return y === null || y === undefined ? y0 : Math.max(y, y0); };
   setInterval(() => gC.clear(), 30000);
   const cast = createActors({ scene, ground: (x, z) => floorAt(x, z, 0), max: 8, maxItems: 8, dmutMax: DAY_MAX, tag: 'life' });
   const kindOf = (c, i) => (c === WHITE ? 'kohen' : c === LEVI ? 'levite' : i % 3 === 1 ? 'woman' : 'pilgrim');

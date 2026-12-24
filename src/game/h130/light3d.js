@@ -4,6 +4,8 @@
  * burn, a broken jar and an oil stain lie where a jar fell (light.jar). Every place is the book's (BOOK.s05.light, ladders, court);
  * every number here is a size or an offset from a book place.
  */
+import { BEIT } from '../olam/tnu-beit.js';
+import { over } from '../olam/tnu-tzevet.js';
 import { BOOK } from '../world/grid.js';
 import { MEASURES } from './model.js';
 
@@ -148,7 +150,8 @@ export function lightWorld(X, st) {
   if (!SL.g || SL.X !== X || !SL.g.parent) {
     SL.X = X; SL.g = new T.Group(); SL.g.name = 'h130-light-world'; X.props.root.add(SL.g); SL.key = ''; SL.flames = []; SL.dyn = null;
     SL.menorah = menorahMesh(X, SL.g);
-    SL.ladders = [0, 1, 2, 3].map((k) => ladderMesh(X, ladderOf(k), SL.g));
+    SL.lad = new T.Group(); SL.lad.name = 'h130-ladders'; SL.g.add(SL.lad);
+    SL.ladders = [0, 1, 2, 3].map((k) => ladderMesh(X, ladderOf(k), SL.lad));
     // the measures' bench and the seven cups on it, the great vat beside
     const ML = measuresLayout(); boxAt(X, M.l30stone, ML.bench[0], FLOOR + 0.45, ML.bench[2], 4.6, 0.9, 1.0, SL.g);
     SL.cups = ML.cups.map((c) => { const m = measureMesh(X, c.log, SL.g); m.position.set(...c.at); return m; });
@@ -168,6 +171,7 @@ export function lightWorld(X, st) {
 /** the save's light: st.light.lit { b0..b3: 1, clay: 1 } burn; st.marks light.jar: a broken jar and a stain where it fell */
 export function lightSync(X, st) {
   if (!SL.g || !st) return;
+  if (BEIT && SL.lad && !SL.lad.userData.held) { let act = false; try { act = X.acting && X.acting(); } catch (e) { /* */ } SL.lad.visible = !over(X, 'nashim') || !!act; }   // ── tzevet-5 ── (O7-W29: the four ladders stand while they are climbed: stage 5 and the water-drawing)
   const L = st.light || {}, lit = L.lit || {}, marks = (st.marks || []).filter((q) => q.f === 'light.jar' && q.at);
   const key = JSON.stringify([lit, marks.map((q) => q.at)]);
   if (key === SL.key) return; SL.key = key;

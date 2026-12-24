@@ -1,6 +1,7 @@
 /* ── build 157 ── h157/world157.js — what the shift leaves in the world (§1.1 "links between the stations are physical"): the ash the
  * child set east of the kevesh, the pyre he built on the altar's east (the card's parts burn on it), the altar's fire, the moon's night.
  * Drawn from the shift's save (M.link(), M.shift().res) on every sync; a new shift starts clean. Not an act: its own group in the props. */
+import { ownPyre } from '../olam/tnu-beit.js';
 import { ambientDmut } from '../dmuyot/index.js';   // ── m168d ──
 import { dmutOn, GOVA } from '../dmuyot/gova.js';   // ── m168d ──
 import { SB, TOP, FL } from './kit157.js';
@@ -30,6 +31,7 @@ export function sync(X, M) {
   if (res.deshen || helped.includes('deshen')) { const a = new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); a.position.set(SB.deshen.place.x, FL + 0.25, SB.deshen.place.z); g.add(a); }
   // the pyre (the child's layout; the helper's: the gold template)
   const pyre = link.pyre || ((res.maaracha || helped.includes('maaracha')) ? [[0.5, 2.1, 3.7, 5.3, 6.9].map((x) => ({ x, w: 'teena' })), [2.1, 3.7, 5.3].map((x) => ({ x, w: 'egoz' }))] : null);
+  ownPyre(X, !!pyre);   // ── tzevet-5 ── (his own pyre in the model's place)
   if (pyre) {
     for (const [L, row] of pyre.entries()) for (const q of row) {
       const m = new T.Mesh(new T.CylinderGeometry(0.24, 0.24, MAR.LEN * U, 7), mat(T, BARK[q.w] || '#8A6A3A', { emissive: '#FF4A00', emissiveIntensity: 0.35 }));

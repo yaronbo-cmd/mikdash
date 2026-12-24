@@ -8,6 +8,7 @@
  *  · קינים: C sort the birds by the lens to their owners; the roles (the ribbon); the melika behind linen; the wall: drag each bird's
  *    blood to its corner and height — chatat LOW at SW (haza'a, then mitzui), olah HIGH at SE (mitzui); the end: olah to the fire,
  *    chatat to the kohanim. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeTodah, makeAsham, makeKinim, LECHEM, LK4, AS, KN } from './m-cards3.js';
 import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
 
@@ -123,7 +124,7 @@ export const KINIM_ACT = stationAct({
   model: (lv, n) => makeKinim({ lv, n }),
   place: (D) => ({ x: -38, y: KN.LINE + FL + 3, z: 10 }),
   cam: () => K3.cam.birds,
-  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -38, FL + 1.3, 14); S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(-36, FL, 16); },
+  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -38, (PB ? A.ground(-38, 14) : FL) + 1.3, 14); S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(-36, FL, 16); },
   frame(dt, A, D, S) { S.screen.visible = D.phase === 'melika'; if (D.phase === 'melika') { S.mt = (S.mt || 0) + dt; if (S.mt > 2.2) D.melikaDone(); } },
   claim(f, A, D, S) {
     const b = birdAt(A, D, f);

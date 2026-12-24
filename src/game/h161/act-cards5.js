@@ -8,6 +8,7 @@
  *  · בכור ומעשר: what is it (a red stripe = maaser; an Israelite handing the rope = bechor; C a blemish = out, to the priest); walk to a
  *    wall with a yesod (the SE corner has none) and give ONE gift low; who eats.
  *  · צירופים: drag each thing to its shelf (or back to him), tap the shelves in the source's order, one key touch each. */
+import { NASHIM, PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
 import { stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
@@ -28,9 +29,9 @@ export const NAZIR_ACT = stationAct({
   stand: { x: K5.nezirim.pot.x + 2, z: K5.nezirim.pot.z + 2 }, quiet: { x0: 105, x1: 135, z0: 35, z1: 60 },
   law: 'כבשה לחטאת, כבש לעולה, איל לשלמים — והשער תחת הדוד',
   model: (lv, n) => makeNazir({ lv, n }),
-  place: () => ({ x: K5.nezirim.pot.x, y: FL + 1.5, z: K5.nezirim.pot.z }),
+  place: () => ({ x: K5.nezirim.pot.x, y: NASHIM + 1.5, z: K5.nezirim.pot.z }),
   cam: () => K5.cam.nazir,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(K5.nezirim.pot.x + 1.2, FL, K5.nezirim.pot.z + 1); S.pot = A.cyl(0.8, 0.9, A.mat('#5A4A3A'), A.G, 12); S.pot.position.set(K5.nezirim.pot.x, FL + 0.9, K5.nezirim.pot.z); S.fire = A.cyl(0.6, 0.3, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.7 }), A.G, 8); S.fire.position.set(K5.nezirim.pot.x, FL + 0.15, K5.nezirim.pot.z); },
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(K5.nezirim.pot.x + (PB ? 2.2 : 1.2), NASHIM, K5.nezirim.pot.z + 1); S.pot = A.cyl(0.8, 0.9, A.mat('#5A4A3A'), A.G, 12); S.pot.position.set(K5.nezirim.pot.x, NASHIM + 0.9, K5.nezirim.pot.z); S.fire = A.cyl(0.6, 0.3, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.7 }), A.G, 8); S.fire.position.set(K5.nezirim.pot.x, NASHIM + 0.15, K5.nezirim.pot.z); },
   frame(dt, A, D, S) { S.fire.scale.set(1, 1 + (S.flare || 0) * 2, 1); S.flare = Math.max(0, (S.flare || 0) - dt * 0.6); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
@@ -50,7 +51,7 @@ export const NAZIR_ACT = stationAct({
   on: {
     swap(e, A) { pop(A, 'שני כבשים ואין איל: כבש אחד חוזר, והבעלים מביא איל'); }, twoLambs(e, A) { pop(A, 'שני כבשים? חסר האיל לשלמים', 1); }, shelf(e, A) { pop(A, 'לא המדף הזה', 1); A.buzz(25); }, keep(e, A) { pop(A, 'זה שייך לקרבן', 1); },
     stop(e, A) { pop(A, { chatat: 'החטאת: על הקרנות, למעלה', olah: 'העולה: למטה', shelamim: 'השלמים: בכל העזרה' }[e.what], 1); A.buzz(30); }, done1(e, A) { A.snd('chime'); },
-    clean(e, A) { A.buzz(8); }, flare(e, A, D, S, X) { S.flare = 1; A.snd('starPop'); try { X.sparks(K5.nezirim.pot.x, FL + 1, K5.nezirim.pot.z, 30); } catch (er) { /* */ } pop(A, 'השער תחת הדוד: האש מתלקחת'); }, notThere(e, A) { pop(A, 'את השער משלחים תחת הדוד', 1); },
+    clean(e, A) { A.buzz(8); }, flare(e, A, D, S, X) { S.flare = 1; A.snd('starPop'); try { X.sparks(K5.nezirim.pot.x, NASHIM + 1, K5.nezirim.pot.z, 30); } catch (er) { /* */ } pop(A, 'השער תחת הדוד: האש מתלקחת'); }, notThere(e, A) { pop(A, 'את השער משלחים תחת הדוד', 1); },
     again(e, A) { pop(A, 'מוליך ומביא, מעלה ומוריד — מן ההתחלה', 1); }, wine(e, A) { A.snd('fanfare'); pop(A, 'ואחר ישתה הנזיר יין'); },
   },
   snapAt: ['confirm', 'hair'],
@@ -134,7 +135,7 @@ export const BECHOR_ACT = stationAct({
   model: (lv, n) => makeBechor({ lv, n }),
   place: () => ({ x: -38, y: K5.sovev, z: -3.5 }),
   cam: (A, D) => (D.phase === 'id' ? K5.cam.gate : K5.cam.yesod),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K5.yesodSE.x, FL, K5.yesodSE.z); S.a = lambMesh(A); S.a.position.set(K5.nikanor.x - 3, FL, 2); },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(PB ? -21 : K5.yesodSE.x, FL, PB ? 13 : K5.yesodSE.z); S.a = lambMesh(A); S.a.position.set(K5.nikanor.x - 3, FL, 2); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'blood') { const s = sideAt(A, f); if (s && s !== 'e') { D.moveTo(s); A.snd('ui'); } }

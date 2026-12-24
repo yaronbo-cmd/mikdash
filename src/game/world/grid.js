@@ -103,6 +103,38 @@ function allSectors() {
   const O = kohenRocks(OTHER_CELLS, 3, KOHEN_CELLS.length, all, stands);
   return K.concat(O);
 }
+/* ── tzevet-5 (24.12.2026) ── batch 2 of docs/brainstorm/tzevet/05-reshima-meuchedet.md (roots R22, R23): Phase B's men out of the stone
+ * and its cameras out of the walls. Every eye below was tested by rays against the world's solids (09-ayin-fizika.md F9-36, F9-47).
+ * ?pB=0 / #pB=0 = the places before it */
+export const PB = (() => { try { return !/[?&#]pB=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+function placesB(S) {
+  const { sB, sB2, sB3, sB4, sB5, sB6, sB8 } = S, FL = 16;
+  const gate = { eye: [-17, 27, 7], aim: [-4, 14.5, 0] };   // (over the Levites' heads into Nikanor's gate, from the open court)
+  // the patrol: along the north wall on the court's floor, not in the wall's thickness
+  sB.route.splice(0, 2, [-38, -64], [-8, -62]); sB.routeW.splice(0, 2, [-38, -64], [-8, -62]);
+  sB.places.kelim = { ...sB.places.kelim, x: -24, z: -63 };
+  sB.kiyor.stand = { x: -53.5, z: 20 };   // (east of the Ulam's lowest step)
+  sB2.barkai.eye = [-78, 114, -20];
+  sB2.card.cam.eye = [-20, 21.5, 9];
+  sB2.kelim.cam.eye = [-3, 25, -50];
+  Object.assign(sB3.chavitin, { x: -14, pan: { x: -12, z: 14 }, cam: { eye: [-2, 27, 26], aim: [-14, 17, 12] } });   // (the bench on the court's flat floor, out of the gate house)
+  Object.assign(sB3.malbish, { z: 53, cam: { eye: [-56, 26, 41], aim: [-70, 17.5, 53] } });   // (south of the Ulam's stairs)
+  sB3.nisuch.duchan.x = -11.5;
+  Object.assign(sB4.machta, { pour: { x: -50, z: 20 }, stand: { x: -52, z: 24 }, cam: { eye: [-58, 23, 32], aim: [-50, 17, 20] } });   // (beside the ramp's foot, west of it)
+  sB.deshen.place.x = -26.7;   // (O7-deshen-4: beside the small ramp, not inside it)
+  sB4.magrefa.cam.eye = [-54.2, 19.5, 4];
+  sB4.card4.sovev = 22; sB4.card4.cam.gate = gate;
+  sB5.card5.sovev = 22; sB5.card5.cam.gate = gate;
+  sB5.card5.cam.nazir = { eye: [132, 16, 60], aim: [120, 7, 47] };   // (the women's court's floor is 6)
+  sB5.birkat.cam.eye = [-54.2, 21, 5];
+  sB6.chaluka.cam.eye = [-80, FL + 12, 8];
+  sB6.musafs.cam = { eye: [-6, 40, -40], aim: [-38, 20, 0] };   // (from the north-east: both lanes seen)
+  sB6.regel.cam = gate;
+  { const m = S.sB7.madaf; Object.assign(m.etzim, { y: S.s10.rampY(m.etzim.z) }); Object.assign(m.machta, { x: -56.7, y: 16.5 }); }   // (the shelves: on the slope; beside the altar, not in it)
+  sB8.tokea.cam.eye = [-5, FL + 5, 8];
+  sB8.pesach2.cam = { eye: [60, 12, 10], aim: [45, 8, 0] };
+  sB8.kupot.cam = { eye: [18, 12, -52], aim: [10, 7.5, -63] };
+}
 const deepFreeze = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const k of Object.keys(o)) deepFreeze(o[k]); } return o; };
 function makeBook() {
   const SECTORS = allSectors();
@@ -128,6 +160,7 @@ function makeBook() {
   stages.sB3 = sB3();   // ── b159 ── (build 159: Phase B wave 3 = rank 3 — stations 3, 13, 14, 22, 23, the cards, three chambers, the wood caravan's map; table docs/specs/sefer-ktovot-he.md) ── /b159 ──
   stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
   stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
+  if (PB) placesB(stages);   // ── tzevet-5 ── (batch 2: Phase B stands on its floor; ?pB=0 = the old places)
   stages.camp = camp();   // ── m149 ── (build 149: "מחנה הבונים", spec docs/specs/machane-habonim-he.md §5 — BOOK.camp at כב־צ9) ── /m149 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };

@@ -126,13 +126,13 @@ export const PANIM_ACT = stationAct({
 /* ───────── ג מוסף שבת והשיר ───────── */
 export const MUSAFS_ACT = stationAct({
   k: 'musafs', walk: 'העזרה · מוסף שבת',
-  stand: { x: MS.ne.x, z: MS.ne.z }, quiet: { x0: -50, x1: -20, z0: -36, z1: 34 },
+  stand: { x: MS.ne.x, z: MS.ne.z }, quiet: GOVA1 ? { x0: -64, x1: -26, z0: 8, z1: 52 } : { x0: -50, x1: -20, z0: -36, z1: 34 },
   model: (lv, n, X) => makeMusafs({ lv, n, perek: feed162(X).perek }),
   place: () => ({ x: MS.top.x, y: S6.top + 1, z: MS.top.z }),
   cam: () => (GOVA1 ? MUSCAM : MS.cam),
   build(A, D, S) { S.ka = kohenMesh(A); S.ka.position.set(MS.laneA.x, FL, MS.laneA.z); S.kb = kohenMesh(A); S.kb.position.set(MS.laneB.x, FL, MS.laneB.z); if (PB) S.kb.rotation.y = Math.PI; S.ph = -1; S.lv = [0, 0]; if (GOVA1) S.men9 = musafsMen(A, S); },
   claim(f, A, D, S) {
-    if (D.phase === 'lanes') { const i = f.x < A.W / 2 ? 0 : 1; const r = D.tap(i); if (r === 'early') A.buzz(8); return null; }
+    if (D.phase === 'lanes') { const i = (f.x < A.W / 2) === !S.men9 ? 0 : 1; const r = D.tap(i); if (r === 'early') A.buzz(8); return null; }
     if (D.phase === 'order') { const T = tiles(A); for (let i = 0; i < T.length; i++) if (inRect(f, T[i].r) && !D.order.includes(T[i].k)) { const r = D.put(T[i].k); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') A.buzz(30); return null; } }
     if (D.phase === 'bazich' && hitBtn(f, S.bz)) { D.burn(); A.snd('chime'); }
     return null;
@@ -150,9 +150,9 @@ export const MUSAFS_ACT = stationAct({
   },
   on: {
     peak(e, A) { A.snd('pop'); },
-    voice(e, A, D, S, X) { chant(X, 4, D.voices); A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'קול נוסף מצטרף למקהלה'); try { X.sparks(MS.duchan.x, FL + 3, MS.duchan.z, 10); } catch (er) { /* */ } },
-    late(e, A) { A.pop(e.i ? A.W * 0.75 : A.W * 0.25, 164, 'השיר ממשיך', '#FFE9C0'); },
-    helper(e, A) { A.pop(A.W * 0.75, 164, 'עוזר ההר מעלה את האברים'); },
+    voice(e, A, D, S, X) { chant(X, 4, D.voices); A.pop((e.i === 1) !== GOVA1 ? A.W * 0.75 : A.W * 0.25, 164, 'קול נוסף מצטרף למקהלה'); try { X.sparks(MS.duchan.x, FL + 3, MS.duchan.z, 10); } catch (er) { /* */ } },
+    late(e, A) { A.pop((e.i === 1) !== GOVA1 ? A.W * 0.75 : A.W * 0.25, 164, 'השיר ממשיך', '#FFE9C0'); },
+    helper(e, A) { A.pop(A.W * (GOVA1 ? 0.25 : 0.75), 164, 'עוזר ההר מעלה את האברים'); },
     order(e, A) { A.snd('ui'); },
     bazichim(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'שני הבזיכים שהוצאתם מן השולחן: למערכה'); },
     smoke(e, A, D, S, X) { try { X.sparks(MS.top.x, S6.top + 1, MS.top.z, 20); } catch (er) { /* */ } },
@@ -163,7 +163,7 @@ export const MUSAFS_ACT = stationAct({
     const perek = PEREK_NAME[D.perek] || PEREK_NAME[0];
     A.rr(A.W / 2 - 150, 46, 300, 36, 18, 'rgba(60,40,90,.8)', '#C9B6FF', 2); A.text(`🎶 שירת הלויים: ${perek}`, A.W / 2, 64, { px: 16 });
     for (let v = 0; v < D.voices; v++) A.text('♪', A.W / 2 - (D.voices - 1) * 9 + v * 18, 96 + 4 * Math.sin(A.t * 5 + v), { px: 16, c: '#E0D4FF' });
-    if (D.phase === 'lanes' && S.men9) { for (const i of [0, 1]) if (D.waiting(i)) { const x = i ? A.W * 0.8 : A.W * 0.2, r = 44 + 5 * Math.sin(A.t * 9); A.disc(x, A.H * 0.62, r, 'rgba(255,210,74,.18)', '#FFD24A', 5); } return; }   /* ── bamai-3 ── (the men themselves are the sign; a ring only where the thumb goes) */
+    if (D.phase === 'lanes' && S.men9) { for (const i of [0, 1]) if (D.waiting(i)) { const x = i ? A.W * 0.2 : A.W * 0.8, r = 44 + 5 * Math.sin(A.t * 9); A.disc(x, A.H * 0.62, r, 'rgba(255,210,74,.18)', '#FFD24A', 5); } return; }   /* ── bamai-3 ── (the men themselves are the sign; a ring only where the thumb goes) */
     if (D.phase === 'lanes') for (const i of [0, 1]) {
       const L = D.lanes[i], x = i ? A.W * 0.75 : A.W * 0.25, y = A.H / 2 + 40, s = D.soon(i);
       A.rr(x - 120, y - 90, 240, 180, 22, 'rgba(25,18,40,.45)', D.waiting(i) ? '#FFD24A' : 'rgba(255,240,200,.25)', D.waiting(i) ? 5 : 2);

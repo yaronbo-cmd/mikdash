@@ -101,11 +101,11 @@ export function minchaMen(A, o) {
 /** the chamber of the seals: Yochanan's man stands behind his table and pours from the jug in his two hands into the measure the finger holds */
 export function chotamotMan(A, S, CT) {
   const T = A.T, k = S.k, H = hands(T, k), clay = new T.MeshStandardMaterial({ color: '#B9774A', roughness: 0.85, side: T.DoubleSide }), jug = new T.Mesh(new T.LatheGeometry([[0, 0], [0.13, 0], [0.24, 0.16], [0.26, 0.32], [0.18, 0.5], [0.08, 0.6], [0.08, 0.72], [0.12, 0.76]].map((p) => new T.Vector2(...p)), 20), clay); jug.castShadow = true; A.G.add(jug);
-  const C = { solet: '#F4EEDF', shemen: '#C8A43A', yayin: '#7A1A3A' }, flow = new T.Mesh(new T.CylinderGeometry(0.025, 0.035, 1, 7), new T.MeshStandardMaterial({ roughness: 0.4 })); A.G.add(flow); let x = 0.2, tl = 0;
+  const C = { solet: '#F4EEDF', shemen: '#C8A43A', yayin: '#7A1A3A' }, flow = new T.Mesh(new T.CylinderGeometry(0.025, 0.035, 1, 7), new T.MeshStandardMaterial({ roughness: 0.4 })); A.G.add(flow); let x = 0, tl = 0;
   k.position.set(CT.x + 0.6, FL, CT.z + 1.75); k.rotation.y = Math.PI;
   return (dt, D) => {
-    const pour = D.phase === 'pour', f = A.has('pour'), i = S.v ? ['solet', 'shemen', 'yayin'].indexOf(S.v) : -1, want = i >= 0 ? 0.2 + i * 1.3 : x, bx = CT.x + x; x += (want - x) * Math.min(1, dt * 7);
-    tl += ((f && i >= 0 ? 0.25 + 1.15 * Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0) - tl) * Math.min(1, dt * 9); k.position.x = Math.max(CT.x + 0.4, Math.min(CT.x + 2.6, bx)); k.userData.dmutAct = 'idle';
+    const pour = D.phase === 'pour', f = A.has('pour'), i = S.v ? ['solet', 'shemen', 'yayin'].indexOf(S.v) : -1, want = i >= 0 ? -1.35 + i * 1.35 : x, bx = CT.x + x; x += (want - x) * Math.min(1, dt * 7);
+    tl += ((f && i >= 0 ? 0.25 + 1.15 * Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0) - tl) * Math.min(1, dt * 9); k.position.x = Math.max(CT.x - 1.5, Math.min(CT.x + 1.5, bx)); k.userData.dmutAct = 'idle';
     jug.visible = pour; jug.position.set(bx, FL + 2.25, CT.z + 0.72); jug.rotation.set(-1.25 * tl, 0, 0); H.on = true;
     if (!pour) { flow.visible = false; H.palm = true; H.R.set(k.position.x - 0.5, FL + 1.45, CT.z + 0.85); H.L.set(k.position.x + 0.5, FL + 1.45, CT.z + 0.85); return; }
     H.palm = false; H.R.set(bx + 0.24, FL + 2.5, CT.z + 0.85); H.L.set(bx - 0.24, FL + 2.38, CT.z + 0.85); flow.visible = tl > 0.45; if (flow.visible) { flow.material.color.set(C[S.v] || '#C8A43A'); const a = FL + 2.4, b = FL + 1.75; flow.position.set(bx, (a + b) / 2, CT.z + 0.1); flow.scale.y = a - b; }

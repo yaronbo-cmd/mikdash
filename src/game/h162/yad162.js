@@ -12,14 +12,14 @@ import { go, at, hands, ease } from '../h159/yad159.js';
 /** the ramp's face: its foot at z 42.5 on the court's floor, its head at z 10.5 on the altar's top */
 export const rampY = (z) => FL + 9 * Math.max(0, Math.min(1, (42.5 - z) / 32));
 
-export const MUSCAM = { eye: [-49, FL + 7.4, 50], aim: [-48.2, FL + 3.6, 28] }, MUSCAM2 = { eye: [-49.4, FL + 9.6, 38], aim: [-47.6, FL + 5.2, 16] };
+/* (the eye is on the altar's edge and looks south, down on both: their faces and what they lift; from behind they hid it with their backs) */
+export const MUSCAM = { eye: [-48.4, 28.4, 10.6], aim: [-48.2, 19.6, 25.6] };
 export function musafsMen(A, S) {
-  const T = A.T, a = S.ka, b = S.kb, Ha = hands(T, a), Hb = hands(T, b), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 })), limb = share(0), v = new T.Vector3(), up = [0, 0]; let t = 0, near = false;
-  A.G.add(bowl, red, limb); a.position.set(-53.6, FL, 36); b.position.set(-42, rampY(39), 39); a.rotation.y = b.rotation.y = Math.PI;
-  return (dt, D, X) => {
+  const T = A.T, a = S.ka, b = S.kb, Ha = hands(T, a), Hb = hands(T, b), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 })), limb = share(0), v = new T.Vector3(), up = [0, 0]; let t = 0;
+  A.G.add(bowl, red, limb); a.position.set(-53.4, FL, 42); b.position.set(-42.6, rampY(41), 41); a.rotation.y = b.rotation.y = Math.PI;
+  return (dt, D) => {
     t += dt; for (const i of [0, 1]) { const w = D.phase !== 'lanes' || D.lanes[i].done ? 0.12 : ease((D.soon(i) - 0.25) / 0.75); up[i] += (w - up[i]) * Math.min(1, dt * 7); }
-    const pa = Math.min(1, D.prog(0)), pb = Math.min(1, D.prog(1)); go(a, -53.6, 36 - 22.6 * pa, Math.PI - 0.5 * (pa >= 1 ? 1 : 0), dt, 'idle', 5); a.position.y = FL; go(b, -42, 39 - 24 * pb, Math.PI, dt, 'idle', 5); b.position.y = rampY(b.position.z);
-    if (!near && pa > 0.55) { near = true; try { X.shot(MUSCAM2.eye, MUSCAM2.aim, 3); } catch (e) { /* */ } }
+    const pa = Math.min(1, D.prog(0)), pb = Math.min(1, D.prog(1)); go(a, -53.4, 42 - 22 * pa, Math.PI, dt, 'idle', 5); a.position.y = FL; go(b, -42.6, 41 - 22 * pb, Math.PI, dt, 'idle', 5); b.position.y = rampY(b.position.z);
     const ya = 1.75 + 1.75 * up[0] + 0.03 * Math.sin(t * 6), yb = 1.8 + 1.65 * up[1] + 0.03 * Math.sin(t * 5.3 + 1);
     at(a, bowl.position, 0.72 - 0.35 * up[0], 0, ya); red.position.set(bowl.position.x, bowl.position.y + 0.36, bowl.position.z); at(a, Ha.R, 0.7 - 0.35 * up[0], 0.28, ya + 0.12); at(a, Ha.L, 0.7 - 0.35 * up[0], -0.28, ya + 0.12);
     at(b, limb.position, 0.74 - 0.35 * up[1], 0, yb); limb.rotation.y = b.rotation.y; at(b, Hb.R, 0.7 - 0.35 * up[1], 0.36, yb - 0.1); at(b, Hb.L, 0.7 - 0.35 * up[1], -0.36, yb - 0.1); void v;

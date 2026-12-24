@@ -4,6 +4,7 @@ import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (on
 import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
 import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
 import * as THREE from 'three';
+import { createMirror } from './game/olam/tnu-bavua.js';   // ── bamai-3 ── (?bavua=0)
 import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -101,6 +102,7 @@ controls.autoRotateSpeed = 0.35;
 controls.rotateSpeed = 0.7; controls.zoomSpeed = 1.1;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
+let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
 
@@ -885,6 +887,7 @@ function nightSky() { try { const n = nightOf(); sky.setMoon(n.moon, !n.rain); }
 function renderFrame(dt) {
   // ── h128 ── (build 128, the sea: an act that draws a scene of its own — the ship at sea — draws it in place of the Mount's) ── /h128 ──
   if (globalThis.__H128_DRAW) { try { globalThis.__H128_DRAW(dt); return; } catch (e) { console.warn('[h128] draw', e && e.message); } }
+  try { if (!mirror) mirror = createMirror({ renderer, scene, camera, pmrem, phone: matchMedia('(pointer: coarse)').matches }); mirror.tick(dt); } catch (e) { mirror = { tick() {} }; console.warn('[bavua]', e && e.message); }   // ── bamai-3 ── (the metals mirror the place)
   const o = stages && !reducedMotion ? stages.shakeOffset : null, sh = o && (o.x || o.y || o.z);
   if (sh) camera.position.add(o);
   if (TZ5) { if (nb10 == null) nb10 = sun.shadow.normalBias; sun.shadow.normalBias = nb10 + Math.max(0, Math.min(1, (camera.position.y - 70) / 160)) * 1.1; }   // ── tzevet-10 ── (from high over the Mount the House's front carried rings of its own shadow)

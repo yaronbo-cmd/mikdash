@@ -34,10 +34,11 @@ export function chatatMan(A, S, K4) {
   };
 }
 
-export const NIKCAM = (K4) => ({ eye: [K4.nikanor.x - 6.5, FL + 4.2, K4.nikanor.z + 6.2], aim: [K4.nikanor.x + 0.9, FL + 2, K4.nikanor.z + 0.7] });
+const YI = 13.5;   /* (the court of Israel, by Nikanor's gate, is 2.5 below the kohanim's: Middot 2:6. Hands reckoned from the upper floor bent everybody) */
+export const NIKCAM = (K4) => ({ eye: [K4.nikanor.x - 5.4, YI + 4.4, K4.nikanor.z + 5.6], aim: [K4.nikanor.x + 0.9, YI + 2, K4.nikanor.z + 0.7] });
 export function yoledetMen(A, S, K4) {
-  const T = A.T, x = K4.nikanor.x, z = K4.nikanor.z, b = kliMesh('78-kanenet-v3', { h: 0.75 }), k = kohenMesh(A), H = hands(T, k), M = hands(T, S.m), v = new T.Vector3(); A.G.add(b);
-  S.m.position.set(x + 2.1, FL, z + 0.9); S.m.rotation.y = -Math.PI / 2 + 0.2; S.f.position.set(x + 3.6, FL, z - 0.7); S.f.rotation.y = -Math.PI / 2; k.position.set(x - 0.3, FL, z + 0.5); k.rotation.y = Math.PI / 2 + 0.15; let u = 0, t = 0;
+  const T = A.T, x = K4.nikanor.x, z = K4.nikanor.z, b = kliMesh('48-teni-v3', { h: 0.62 }), k = kohenMesh(A), H = hands(T, k), M = hands(T, S.m), v = new T.Vector3(); A.G.add(b);
+  S.m.position.set(x + 2.1, YI, z + 0.9); S.m.rotation.y = -Math.PI / 2 + 0.2; S.f.position.set(x + 3.6, YI, z - 0.7); S.f.rotation.y = -Math.PI / 2; k.position.set(x - 0.3, YI, z + 0.5); k.rotation.y = Math.PI / 2 + 0.15; let u = 0, t = 0;
   return (dt, D) => {
     t += dt; const his = D.phase === 'order' || D.phase === 'blood'; u += ((his ? 1 : 0) - u) * Math.min(1, dt * 3); if (D.phase === 'home') { M.on = false; H.on = false; b.visible = false; k.userData.dmutAct = 'greet'; go(S.m, x + 9, z + 1.2, Math.PI / 2, dt, 'idle', 2.4); return; }
     b.visible = true; k.userData.dmutAct = 'idle'; go(S.m, x + 2.1, z + 0.9, -Math.PI / 2 + 0.2, dt); at(S.m, v, 0.85, 0, 1.72); const a = v.clone(); at(k, v, 0.8, 0, 1.75); a.lerp(v, u); b.position.set(a.x, a.y - 0.3 + 0.02 * Math.sin(t * 1.3), a.z); M.on = u < 0.6; H.on = true;

@@ -14,7 +14,7 @@
  *    kupa, HOLD right to scoop, tap rolled shekels to gather them, DRAG the mitpachat onto the big, "השאירו גלויה" for the third.
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
-import { hakhelMen } from './yad164.js';   // ── bamai-3 ──
+import { hakhelMen, kupotMan } from './yad164.js';   // ── bamai-3 ──
 import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
 import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
@@ -376,13 +376,14 @@ const ITEM = { sandal: '🩴', shoe: '👞', tefillin: '📦', amulet: '🧿', h
 const ROADV = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
 const coinAt = (A, kind, i) => ({ x: 60 + (i % 6) * 34, y: A.H / 2 + (kind === 'dinar' ? -40 : 40) + Math.floor(i / 6) * 30 });
 const panAt = (A) => ({ x: A.W * 0.62, y: A.H / 2 + 50 });   // (the beam and its pans under the hint bar)
+const floor9 = (A, KU9) => { try { const y = A.ground(KU9.lishka.x + 2.4, KU9.lishka.z + 2.6); if (Number.isFinite(y)) return y; } catch (e) { /* */ } return NASHIM; };
 export const KUPOT_ACT = stationAct({
   k: 'kupot', walk: 'לשכת התרומה',
   stand: { x: KU.lishka.x + 4, z: KU.lishka.z + 4 },
   model: (lv, n, X) => { const f = feed164(X); return makeKupot({ lv, n, mode: f.mode, perek: f.perek, open: f.open }); },
   place: (D) => (D.mode === 'shulchani' ? { x: KU.shulchani.x, y: NASHIM + 2, z: KU.shulchani.z } : { x: KU.lishka.x, y: NASHIM + 2, z: KU.lishka.z }),
   cam: () => KU.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KU.lishka.x + 2, NASHIM, KU.lishka.z + 2); S.wait = 0; },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KU.lishka.x + 2, NASHIM, KU.lishka.z + 2); S.wait = 0; if (GOVA1 && D.mode !== 'shulchani') S.men9 = kupotMan(A, S, KU, S.y9 = floor9(A, KU)); },
   claim(f, A, D, S) {
     if (D.phase === 'karoz') return 'road';
     if (D.phase === 'table') {
@@ -409,7 +410,7 @@ export const KUPOT_ACT = stationAct({
     if (f.role === 'cloth' && D.src != null) { const p = bigAt(A, D.src); if (Math.hypot(f.x - p.x, f.y - p.y) < 90) { const r = D.cover(); if (r) A.snd(r === 'covered' || r === 'done' ? 'chime' : 'thud'); } }
   },
   frame(dt, A, D, S) {
-    D.time(dt);
+    D.time(dt); if (S.men9) S.men9(dt, D);
     if (D.phase === 'fill' && A.has('scoop')) D.pour(dt * 0.45);
     if (D.phase === 'rsg' && !D.rsg) { S.wait += dt; if (S.wait > 1.2) { S.wait = 0; D.rsgThrow(); } }
   },

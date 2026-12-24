@@ -25,9 +25,10 @@ export function nazirMen(A, S, Y) {
   };
 }
 
-export const METCAM = (N) => ({ eye: [N.x - 5.6, FL + 3.9, N.z + 6.4], aim: [N.x + 1.8, FL + 1.8, N.z + 1.5] });
+const YI = 13.5;   /* the court of Israel's floor, by Nikanor's gate (2.5 below the kohanim's) */
+export const METCAM = (N) => ({ eye: [N.x - 5.6, YI + 3.9, N.z + 6.4], aim: [N.x + 1.8, YI + 1.8, N.z + 1.5] });
 export function metzoraMen(A, S, N) {
-  const T = A.T, m = S.m, M = hands(T, m), k = kohenMesh(A), H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.36, metal: 1 }), log = kliMesh('50-tzlochit-v3', { h: 0.5 }); A.G.add(bowl, log); const mx = N.x + 1.5, mz = N.z; m.position.set(mx, FL, mz); m.rotation.y = -Math.PI / 2; k.position.set(mx - 1.5, FL, mz - 0.1); k.rotation.y = Math.PI / 2; let t = 0; const v = new T.Vector3();
+  const T = A.T, m = S.m, M = hands(T, m), k = kohenMesh(A), H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.36, metal: 1 }), log = kliMesh('50-tzlochit-v3', { h: 0.5 }); A.G.add(bowl, log); const mx = N.x + 1.5, mz = N.z; m.position.set(mx, YI, mz); m.rotation.y = -Math.PI / 2; k.position.set(mx - 1.5, YI, mz - 0.1); k.rotation.y = Math.PI / 2; let t = 0; const v = new T.Vector3();
   return (dt, D) => {
     t += dt; const ph = D.phase, L = ph === 'blood' ? D.blood : ph === 'oil' ? D.oil : null, next = L ? ['ear', 'thumb', 'toe'][L.length] : null, oil = ph === 'oil' || ph === 'sprinkle' || ph === 'head'; let yaw = Math.PI / 2, x = mx - 1.5;
     if (ph === 'sprinkle') { yaw = -Math.PI / 2; x = mx - 2.2; } go(k, x, mz - 0.1, yaw, dt, next === 'toe' ? 'kneel' : 'idle', 3); H.on = true; H.palm = false; M.on = false; bowl.visible = !oil && ph !== 'id' && ph !== 'wave'; log.visible = ph === 'id' || ph === 'wave';

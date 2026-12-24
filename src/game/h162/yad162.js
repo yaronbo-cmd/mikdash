@@ -92,22 +92,23 @@ export function pachMan(A, S, D0) {
 
 /* ── the queue of the festival: a family comes in by Nikanor's gate and stands before the child: the father points where the beast he looks at
    shall go, the mother holds the little one's hand, the grandfather leans on his staff, and the boy holds the lamb by its rope ── */
-export const REGCAM = (R) => ({ eye: [R.gate.x - 12.2, FL + 4.7, R.gate.z + 1.2], aim: [R.gate.x - 1.2, FL + 1.75, R.gate.z] });
+const YI = 13.5;   /* the court of Israel's floor, by Nikanor's gate */
+export const REGCAM = (R) => ({ eye: [R.gate.x - 9.6, YI + 5, R.gate.z + 1.2], aim: [R.gate.x + 0.8, YI + 1.9, R.gate.z] });
 export function regelMen(A, S, R) {
-  const T = A.T, X0 = R.gate.x - 1.5, Z0 = R.gate.z, F = [['ole-regel', 0, 0, 1], ['isha-ola-regel', 1, 1.7, 1], ['yeled-kehe', -0.9, -2, 0.7], ['ole-regel-zaken', 1.6, -1, 0.97]].map(([id, dx, dz, s]) => { const k = kohenMesh(A, { robe: '#8A6A3A', id }); k.scale.multiplyScalar(s); k.position.set(X0 + 9 + dx, FL, Z0 + dz * 0.6); return { k, H: hands(T, k), dx, dz, s }; });
+  const T = A.T, X0 = R.gate.x + 0.5, Z0 = R.gate.z, F = [['ole-regel', 0, 0, 1], ['isha-ola-regel', 1, 1.7, 1], ['yeled-kehe', -0.9, -2, 0.7], ['ole-regel-zaken', 1.6, -1, 0.97]].map(([id, dx, dz, s]) => { const k = kohenMesh(A, { robe: '#8A6A3A', id }); k.scale.multiplyScalar(s); k.position.set(X0 + 9 + dx, YI, Z0 + dz * 0.6); return { k, H: hands(T, k), dx, dz, s }; });
   const ko = kohenMesh(A), Hk = hands(T, ko), lamb = new T.Group(), meat = share(1), rope = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1, 6), new T.MeshStandardMaterial({ color: '#9A7A4C', roughness: 0.95 })), staff = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 3.2, 8), new T.MeshStandardMaterial({ color: '#6A4A2C', roughness: 0.9 })), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), w = new T.Vector3();
-  try { ambientDmut(lamb, 'keves', 1.7); } catch (e) { /* */ } A.G.add(lamb, meat, rope, staff); ko.position.set(X0 - 1, FL, Z0 + 4.6); for (const k of S.fam) k.visible = false;
+  try { ambientDmut(lamb, 'keves', 1.7); } catch (e) { /* */ } A.G.add(lamb, meat, rope, staff); ko.position.set(X0 - 1, YI, Z0 + 4.6); for (const k of S.fam) k.visible = false;
   let t = 0, fi = 0, out = 0, side = 0, wx = 0, wy = 0;   /* (the share goes out, back, up and down with the child's own thumbs) */
   return (dt, D) => {
     t += dt; if (D.fi !== fi) { fi = D.fi; out = 1.6; } out = Math.max(0, out - dt); const wave = D.phase === 'kohen', shift = out > 0.8 ? 9 : 0;
     const f = A.has('beast'), to = f ? Math.max(-1, Math.min(1, (f.x - A.W / 2) / (A.W * 0.3))) : 0; side += (to - side) * Math.min(1, dt * 5);
-    F.forEach((m, i) => { const fa = i === 0 && wave, x = X0 + m.dx + shift, z = Z0 + (fa ? -0.85 : m.dz); go(m.k, x, z, fa ? 0 : -Math.PI / 2 + 0.12 * Math.sin(t * 0.5 + i * 2), dt, i === 1 && !wave ? 'talk' : 'idle', shift ? 9 : 4.5); m.k.position.y = FL; m.H.on = i !== 1; });
-    go(ko, X0, wave ? Z0 + 0.95 : Z0 + 4.6, wave ? Math.PI : -Math.PI / 2 - 0.5, dt, 'idle', 5); ko.position.y = FL; Hk.on = wave;
+    F.forEach((m, i) => { const fa = i === 0 && wave, x = X0 + m.dx + shift, z = Z0 + (fa ? -0.85 : m.dz); go(m.k, x, z, fa ? 0 : -Math.PI / 2 + 0.12 * Math.sin(t * 0.5 + i * 2), dt, i === 1 && !wave ? 'talk' : 'idle', shift ? 9 : 4.5); m.k.position.y = YI; m.H.on = i !== 1; });
+    go(ko, X0, wave ? Z0 + 0.95 : Z0 + 4.6, wave ? Math.PI : -Math.PI / 2 - 0.5, dt, 'idle', 5); ko.position.y = YI; Hk.on = wave;
     const nk = wave ? D.kohen.length : 0; wx += ((nk === 1 ? -0.6 : nk === 2 ? 0.25 : 0) - wx) * Math.min(1, dt * 6); wy += ((nk === 3 ? 0.65 : nk === 4 ? -0.35 : 0) - wy) * Math.min(1, dt * 6); const mx = wx + 0.03 * Math.sin(t * 1.7), my = 2 + wy + 0.03 * Math.sin(t * 1.3), fa = F[0], b = F[2], g = F[3]; meat.visible = wave;
-    if (wave) { meat.position.set(X0 + mx, FL + my, Z0 + 0.05); fa.H.palm = Hk.palm = true; fa.H.R.set(X0 - 0.42 + mx, FL + my - 0.08, Z0 - 0.1); fa.H.L.set(X0 + 0.42 + mx, FL + my - 0.08, Z0 - 0.1); Hk.R.set(X0 + 0.36 + mx, FL + my - 0.14, Z0 + 0.2); Hk.L.set(X0 - 0.36 + mx, FL + my - 0.14, Z0 + 0.2); }
-    else { const p = fa.k; fa.H.palm = false; at(p, fa.H.R, 0.55, 0.5, 1.7); at(p, fa.H.L, 0.55, -0.5, 1.7); if (Math.abs(side) > 0.05) { const q = side < 0 ? 'L' : 'R', s = side < 0 ? -1 : 1; void s; fa.H[q].set(p.position.x - 0.55, FL + 2.75, p.position.z + side * 1.25); } else at(p, fa.H.R, 0.85, 0.3, 2.1 + 0.12 * Math.sin(t * 1.6)); }
-    lamb.position.set(b.k.position.x - 0.7, FL, b.k.position.z - 1.35); lamb.rotation.y = -Math.PI / 2 + 0.5 + 0.1 * Math.sin(t * 0.7);
-    at(b.k, b.H.R, 0.5, -0.05, 1.25); at(b.k, b.H.L, 0.55, -0.3, 1.2); v.copy(b.H.L); w.set(lamb.position.x - 0.45, FL + 1.25, lamb.position.z + 0.3); rope.position.copy(v).add(w).multiplyScalar(0.5); rope.scale.y = v.distanceTo(w); rope.quaternion.setFromUnitVectors(up, w.sub(v).normalize());
-    at(g.k, g.H.R, 0.6, 0.42, 1.95); at(g.k, g.H.L, 0.4, -0.3, 1.45); staff.position.set(g.H.R.x, FL + 1.6, g.H.R.z);
+    if (wave) { meat.position.set(X0 + mx, YI + my, Z0 + 0.05); fa.H.palm = Hk.palm = true; fa.H.R.set(X0 - 0.42 + mx, YI + my - 0.08, Z0 - 0.1); fa.H.L.set(X0 + 0.42 + mx, YI + my - 0.08, Z0 - 0.1); Hk.R.set(X0 + 0.36 + mx, YI + my - 0.14, Z0 + 0.2); Hk.L.set(X0 - 0.36 + mx, YI + my - 0.14, Z0 + 0.2); }
+    else { const p = fa.k; fa.H.palm = false; at(p, fa.H.R, 0.55, 0.5, 1.7); at(p, fa.H.L, 0.55, -0.5, 1.7); if (Math.abs(side) > 0.05) { const q = side < 0 ? 'L' : 'R', s = side < 0 ? -1 : 1; void s; fa.H[q].set(p.position.x - 0.55, YI + 2.75, p.position.z + side * 1.25); } else at(p, fa.H.R, 0.85, 0.3, 2.1 + 0.12 * Math.sin(t * 1.6)); }
+    lamb.position.set(b.k.position.x - 0.7, YI, b.k.position.z - 1.35); lamb.rotation.y = -Math.PI / 2 + 0.5 + 0.1 * Math.sin(t * 0.7);
+    at(b.k, b.H.R, 0.5, -0.05, 1.25); at(b.k, b.H.L, 0.55, -0.3, 1.2); v.copy(b.H.L); w.set(lamb.position.x - 0.45, YI + 1.25, lamb.position.z + 0.3); rope.position.copy(v).add(w).multiplyScalar(0.5); rope.scale.y = v.distanceTo(w); rope.quaternion.setFromUnitVectors(up, w.sub(v).normalize());
+    at(g.k, g.H.R, 0.6, 0.42, 1.95); at(g.k, g.H.L, 0.4, -0.3, 1.45); staff.position.set(g.H.R.x, YI + 1.6, g.H.R.z);
   };
 }

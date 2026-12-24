@@ -65,3 +65,17 @@ export function hakhelMen(A, S, D0, B, floor) {
     at(king.k, w, 0.04, 0, 3.5); crown.position.copy(w);
   };
 }
+
+/* ── the chamber of the shekels: he comes in with his hands open before him and his sleeves shaken, so that all see they are empty
+   (Shekalim 3:2); then he bends to the great box and lifts from it to the small one, both hands ── */
+export function kupotMan(A, S, KU, Y) {
+  const T = A.T, k = S.k, H = hands(T, k), x = KU.lishka.x + 2.4, z = KU.lishka.z + 2.6, big = kliMesh('48-teni-v3', { h: 1.15 }), small = kliMesh('48-teni-v3', { h: 0.75 }), silver = new T.MeshStandardMaterial({ color: '#D5DAE2', roughness: 0.35, metalness: 0.7 }), heap = [];
+  for (const [g, dx, r, n] of [[big, -1.15, 0.5, 26], [small, 1.15, 0.32, 14]]) { g.position.set(x + dx, Y, z + 0.95); A.G.add(g); const q = new T.Group(); for (let i = 0; i < n; i++) { const c = new T.Mesh(new T.CylinderGeometry(0.085, 0.085, 0.025, 12), silver), a = i * 2.4, d = r * Math.sqrt((i + 0.5) / n); c.position.set(Math.cos(a) * d, 0.1 * (1 - d / r), Math.sin(a) * d); c.rotation.set(0.4 * Math.sin(i * 3), 0, 0.4 * Math.cos(i * 5)); q.add(c); } q.position.set(x + dx, Y + (dx < 0 ? 1.0 : 0.62), z + 0.95); A.G.add(q); heap.push(q); }
+  const hand = new T.Group(); for (let i = 0; i < 7; i++) { const c = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.025, 12), silver); c.position.set(0.13 * Math.cos(i * 2.4), 0.03 * (i % 3), 0.13 * Math.sin(i * 2.4)); hand.add(c); } A.G.add(hand); k.position.set(x, Y, z); k.rotation.y = 0; let t = 0;
+  return (dt, D) => {
+    t += dt; go(k, x, z, 0, dt); k.position.y = Y; const fill = D.phase === 'fill' || D.phase === 'pick', dip = A.has('scoop'); H.palm = true; hand.visible = false;
+    if (fill) { const c = dip ? (t * 0.55) % 1 : 0, u = c < 0.5 ? 0 : c < 0.85 ? (c - 0.5) / 0.35 : 1 - (c - 0.85) / 0.15, down = dip ? 0.5 + 0.5 * Math.cos((c < 0.5 ? c / 0.5 : (c - 0.5) / 0.5) * Math.PI * 2) : 0.5, cx = x - 0.95 + 1.9 * u, cy = Y + 1.95 - 0.75 * (1 - down) * (c < 0.5 ? 1 : 0.6); H.R.set(cx - 0.17, cy, z + 0.85); H.L.set(cx + 0.17, cy, z + 0.85); hand.visible = dip && c > 0.25 && c < 0.8; hand.position.set(cx, cy + 0.1, z + 0.87); }
+    else { const sh = 0.09 * Math.sin(t * 9) * Math.max(0, Math.sin(t * 0.9)); at(k, H.R, 0.7, 0.62, 2.05 + sh); at(k, H.L, 0.7, -0.62, 2.05 - sh); }
+    heap[1].visible = D.ki > 0 || (D.phase === 'fill' && D.lvl > 0.15);
+  };
+}

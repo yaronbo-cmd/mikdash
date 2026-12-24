@@ -22,13 +22,20 @@ const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.h
 
 /* ───────── ד שש התקיעות ───────── */
 const ZONE = { fields: { x: 0.18, icon: '🌾', he: 'השדות' }, market: { x: 0.5, icon: '🏪', he: 'השוק' }, houses: { x: 0.82, icon: '🏠', he: 'הבתים' } };
+// ── tzevet-9 ── the blower stands ON the corner's walk (the old point hung a little outside the wall, in the air), a silver trumpet at his mouth
+const TK7 = { x: -291, y: 34, z: 398.4 };
+function trumpet7(A, k) {
+  const T = A.T, m = new T.MeshStandardMaterial({ color: '#DDE3EA', metalness: 0.85, roughness: 0.28, side: T.DoubleSide }), g = new T.Mesh(new T.LatheGeometry([[0.035, 0], [0.05, 0.02], [0.03, 0.06], [0.035, 1.2], [0.06, 1.5], [0.13, 1.68], [0.24, 1.8]].map((p) => new T.Vector2(...p)), 24), m);
+  g.castShadow = true; A.G.add(g); const y = k.rotation.y, d = new T.Vector3(Math.sin(y) * 0.985, 0.17, Math.cos(y) * 0.985), o = new T.Vector3(k.position.x + Math.sin(y) * 0.42, k.position.y + 2.98, k.position.z + Math.cos(y) * 0.42);
+  g.position.copy(o); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); k.userData.own7 = true; k.userData.dmutAct = null; const at = (s) => ({ x: o.x + d.x * s, y: o.y + d.y * s - 0.04, z: o.z + d.z * s }), H = { R: new T.Vector3().copy(at(0.3)), L: new T.Vector3().copy(at(0.75)) }; k.userData.dmutReach = () => H;
+}
 export const TEKIOT_ACT = stationAct({
   k: 'tekiot', walk: 'בית התקיעה · פינת הר הבית',
   stand: { x: TQ.x + 2, z: TQ.z - 2 }, quiet: false,
   model: (lv, n) => makeTekiot({ lv, n }),
   place: () => ({ x: TQ.x, y: TQ.y + 2, z: TQ.z }),
-  cam: () => TNUOT ? { eye: [TQ.x + 9.5, TQ.y + 12, TQ.z - 5.4], aim: [TQ.x - 100, TQ.y - 26, TQ.z + 100] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.9 : 0.8; if (TNUOT) S.k.userData.dmutAct = 'horn'; S.ring = []; S.done = []; },
+  cam: () => TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.95 : 0.8; if (TNUOT) { S.k.position.set(TK7.x, TK7.y, TK7.z); trumpet7(A, S.k); } S.ring = []; S.done = []; },
   claim(f, A, D, S) {
     const b = D.blast(); if (!b) return null;
     if (f.x < A.W * 0.45) { f.data = { a0: D.aim }; return 'aim'; }

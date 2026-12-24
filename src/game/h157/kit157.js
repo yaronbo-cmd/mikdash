@@ -48,6 +48,20 @@ export function torchMesh(A, o = {}) {
 }
 export function flick(tg, t, k = 1) { const u = tg.userData; if (!u) return; const f = 1 + 0.12 * Math.sin(t * 17) + 0.07 * Math.sin(t * 29); u.flame.scale.set(1, f * k, 1); u.light.intensity = (u.base || (u.base = u.light.intensity)) * (0.85 + 0.15 * f) * k; }
 /** a lamb (low poly): body, head, ears (the ear notch is its own mesh: shown when the lamb has 'ozen') */
+/** ── tzevet-7 ── the lamb whose ear is looked at (its marks sit on this one): a body of curls, a long face, eyes, soft ears, hooves; ?tnuot=0 = the faceted one */
+function woolly(T, A, g, body, head, ears) {
+  const wool = new T.MeshStandardMaterial({ color: '#EFE8D8', roughness: 1 }), skin = new T.MeshStandardMaterial({ color: '#C9AB8E', roughness: 0.9 }), dark = new T.MeshStandardMaterial({ color: '#2A211A', roughness: 0.5 });
+  const curl = (r, f, a) => { const q = new T.SphereGeometry(r, 56, 40), P = q.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + a * (Math.abs(Math.sin(x * f + 1.3 * Math.sin(y * f * 0.6)) * Math.sin(y * f + 1.1 * Math.sin(z * f * 0.7)) * Math.sin(z * f + x * 3)) ** 0.5 - 0.5); P.setXYZ(i, x * k, y * k, z * k); } q.computeVertexNormals(); return q; };
+  body.geometry = curl(0.75, 15, 0.16); body.material = wool; body.scale.set(1.3, 0.86, 0.82);
+  head.geometry = new T.SphereGeometry(0.33, 28, 20); head.material = skin; head.scale.set(1.35, 0.92, 0.8);
+  const nz = new T.Mesh(new T.SphereGeometry(0.2, 20, 14), skin); nz.scale.set(1.2, 0.8, 0.9); nz.position.set(1.42, 1.24, 0); g.add(nz);
+  const cap = new T.Mesh(curl(0.3, 16, 0.2), wool); cap.position.set(0.93, 1.6, 0); cap.scale.set(1, 0.7, 0.95); g.add(cap);
+  const neck = new T.Mesh(curl(0.42, 15, 0.18), wool); neck.position.set(0.72, 1.24, 0); g.add(neck);
+  const tail = new T.Mesh(curl(0.2, 16, 0.2), wool); tail.position.set(-1, 1.05, 0); tail.scale.set(0.7, 1.4, 0.8); g.add(tail);
+  for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.05, 12, 8), dark); e.position.set(1.28, 1.46, s * 0.2); g.add(e); const n = new T.Mesh(new T.SphereGeometry(0.024, 8, 6), dark); n.position.set(1.64, 1.27, s * 0.07); g.add(n); }
+  for (const ear of ears) { ear.geometry = new T.SphereGeometry(0.21, 20, 12).scale(0.42, 0.24, 1); ear.material = skin; }
+  for (const leg of g.children.filter((q) => q.geometry && q.geometry.type === 'CylinderGeometry')) { leg.geometry = new T.CylinderGeometry(0.1, 0.07, 0.72, 12); leg.material = skin; const h = new T.Mesh(new T.CylinderGeometry(0.075, 0.095, 0.1, 12), dark); h.position.set(leg.position.x, 0.05, leg.position.z); g.add(h); }
+}
 export function lambMesh(A, o = {}) {
   const T = A.T, g = new T.Group(), wool = A.mat('#EEE8DA', { flatShading: true }), skin = A.mat('#C9A78A', { flatShading: true });
   const body = new T.Mesh(new T.SphereGeometry(0.75, 9, 7), wool); body.scale.set(1.35, 0.85, 0.85); body.position.y = 1; g.add(body);
@@ -56,6 +70,7 @@ export function lambMesh(A, o = {}) {
   for (const s of [-1, 1]) { const ear = new T.Mesh(new T.BoxGeometry(0.12, 0.08, 0.42), skin); ear.position.set(0.98, 1.55, s * 0.36); ear.rotation.x = s * 0.5; g.add(ear); ears.push(ear); }
   for (const [x, z] of [[0.6, 0.35], [0.6, -0.35], [-0.6, 0.35], [-0.6, -0.35]]) { const leg = new T.Mesh(new T.CylinderGeometry(0.09, 0.08, 0.7, 5), skin); leg.position.set(x, 0.35, z); g.add(leg); }
   g.userData = { ears, head };
+  if (TNUOT && o.old) woolly(T, A, g, body, head, ears);   // ── tzevet-7 ──
   g.traverse((q) => { q.castShadow = true; });
   // ── m168 ── the Meshy lamb (faces +z → turned to the old one's +x head), the old one's size; the old meshes stay in the group,
   // hidden once it is parsed (the acts still move their ears and head: nothing shows)

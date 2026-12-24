@@ -2579,7 +2579,7 @@ function sB5() {
       cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, near: { eye: [-52, HF + 4.5, 3], aim: [-74.5, HF + 2.2, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
     // station 24: the menorah in the evening (places.js MENORAH, MENORAH_STONE); the way out to the outer altar for level C
     menorah: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: -122.8, z: MN.z }, stand: { x: -121.6, z: MN.z - 1.5 }, altar: { x: -38, z: -3.5, y: 25 }, door: { x: -95, z: 0 },
-      cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },
+      cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },
     // the cards of rank 5: the Nazirites' chamber (SE of the women's court) and its cauldron, the lepers' chamber (NE) and Nikanor's gate,
     // the altar's yesod (none under the SE horn, Middot 3:1)
     card5: { nezirim: { x: 122, z: 48.5, pot: { x: 119, z: 46 } }, metzoraim: { x: 25, z: -48.5 }, nikanor: { x: -6, z: 0 }, yesodSE: { x: -24.5, z: 10 }, yesodW: { x: -51.5, z: -3.5 }, sovev: 23,
@@ -2607,7 +2607,7 @@ function sB4() {
     // station 11: the golden altar, a cubit square and two high (places.js GOLD_ALTAR)
     zahav: { x: GA.x, z: GA.z, y: HF + GA.h, w: GA.w, stand: { x: GA.x + 2.2, z: GA.z + 1.6 }, cam: { eye: [GA.x + 2.4, HF + 4.2, GA.z + 1.6], aim: [GA.x, HF + GA.h, GA.z] }, src: 'תמיד ג, ט; ו, א' },
     // station 12: the menorah and the stone of three steps before it (places.js MENORAH, MENORAH_STONE); the lamps run east–west (Rashi Shabbat 22b)
-    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
+    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
     shulchan: { x: SH.x, z: SH.z },
     // station 17: the second pyre on the altar's top, the pour at the kevesh's foot, the amah south of it
     machta: { pyre: { x: -49.5, z: 6.5 }, pour: { x: -38, z: 14 }, amah: { x: -54.6, z: 12 }, stand: { x: -36, z: 17 }, cam: { eye: [-33, FL + 7, 21], aim: [-39, FL + 0.6, 13] }, src: 'תמיד ה, ה; יומא ד, ד' },

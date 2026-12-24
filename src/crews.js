@@ -33,6 +33,7 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 import { SITEFIX } from './game/world/ktovot.js';   // ── tzevet-5 ──
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import { TNUOT } from './game/dmuyot/tnuot.js';   // ── tzevet-8 ──
 import * as THREE from 'three';
 import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
 import { createActors as defActors, ACTOR_S } from './actors.js';
@@ -1073,9 +1074,26 @@ export function createCrews(ctx = {}) {
     for (const r of KEEP) {
       if (a.x <= r[0] || a.x >= r[2] || a.z <= r[1] || a.z >= r[3]) continue;
       const d = [a.x - r[0], r[2] - a.x, a.z - r[1], r[3] - a.z], m = Math.min(...d), k = d.indexOf(m);
+      // ── tzevet-8 ── (R32: a work opens and its men stood in the ground of the act: they WALK out of it, nobody is thrown to its edge)
+      if (TNUOT && w.h120 && w.h120.deep) { if (T - w.h120.deep < 9) return; w.h120.deep = 0; }
+      if (TNUOT && m > 0.5 && walkOut(w, m, k)) return;
       if (k === 0) a.x = r[0] - 0.05; else if (k === 1) a.x = r[2] + 0.05; else if (k === 2) a.z = r[1] - 0.05; else a.z = r[3] + 0.05;
       if (OFF.on) offHold(w, k);   // ── h120 ── ── /h120 ──
     }
+  }
+  let KDT = 0;
+  function walkOut(w, m, k) {
+    const a = w.a, nx = k === 0 ? -1 : k === 1 ? 1 : 0, nz = k === 2 ? -1 : k === 3 ? 1 : 0;
+    if (!OFF.on) { const v = Math.min(m, 3.2 * KDT + 0.04); a.x += nx * v; a.z += nz * v; return true; }   // (his own way goes on; he is led out beside it)
+    if (w.h120 && w.h120.at) return false;
+    const taken = (x, z) => OFF.held.some((o) => o !== w && o.h120 && o.h120.at && Math.hypot(o.h120.at[0] - x, o.h120.at[1] - z) < 1.3);
+    for (let e = 1.5; e <= 12; e += 1.5) for (let j = 0; j < 9; j++) {
+      const q = (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 1.5, x = a.x + nx * (m + e) + (nx ? 0 : q), z = a.z + nz * (m + e) + (nz ? 0 : q);
+      if (inKeepAny(x, z, 0.4) || taken(x, z)) continue;
+      const p = a.path && a.path[a.path.length - 1]; w.h120 = { to: w.leaving ? null : p ? [p[0], p[1]] : Number.isFinite(w.x) && Number.isFinite(w.z) ? [w.x, w.z] : null, at: [x, z], deep: T || 0.001 }; OFF.held.push(w);
+      walkTo(w, x, z, 3 + 0.2 * (OFF.held.length % 4)); return true;
+    }
+    return false;
   }
   // ── h120 ── (stage 05: a man whose way runs into an act's ground has no job there in that moment: he does not wait at its edge
   // in a clump but walks off, to a place of his own outside it (1.2 amot and more from the others), and takes up his way again when
@@ -1108,7 +1126,7 @@ export function createCrews(ctx = {}) {
   function update(dt) {
     if (!(dt > 0)) dt = 0;
     if (dt > 0.25) dt = 0.25;
-    T += dt;
+    T += dt; KDT = dt;
     const phaseOk = !life || life.phase === undefined || life.phase === 'build';
     const on = enabled && phaseOk;
     if (!on) {

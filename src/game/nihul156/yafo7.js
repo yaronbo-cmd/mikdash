@@ -11,7 +11,7 @@ import { TNUOT } from '../dmuyot/tnuot.js';
 
 /** [x, z] of the road (crews.js inboundRoute, its inner lane) and the addresses of the two workshops */
 export const ROAD = [[-480, -55], [-304, -55], [-286, -56.5], [-250, -56.5], [-250, -112], [-60, -112], [-46, -132]];
-export const ROPEWALK = [-6, -152], KILN = [26, -152], YARDAT = [-46, -138];
+export const ROPEWALK = [-6, -152], KILN = [56, -152], YARDAT = [-46, -138];
 const PACE = 2.6, FAR = 190;
 const lam = (c, r = 0.95) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 const LEN = [0]; for (let i = 1; i < ROAD.length; i++) LEN.push(LEN[i - 1] + Math.hypot(ROAD[i][0] - ROAD[i - 1][0], ROAD[i][1] - ROAD[i - 1][1]));

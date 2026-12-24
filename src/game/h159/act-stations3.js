@@ -14,6 +14,7 @@
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
@@ -254,13 +255,19 @@ export const HAALAA_ACT = stationAct({
   cam: () => HL.cam,
   build(A, D, S) {
     S.cells = Array.from({ length: HA.SPOTS }, (_, i) => { const p = fieldXZ(i); const b = A.box(2.6, 0.15, 2.6, A.mat('#7A3A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }).clone(), p.x, TOP + 0.08, p.z); return b; });
-    S.load = A.box(1.1, 0.55, 0.9, A.mat('#E8E0CC', { flatShading: true }), HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
+    if (TNUOT) {   // ── tzevet-7 ── (the great pyre: logs crosswise, glowing coals on them; and what he carries is the real share)
+      const T = A.T, log = new T.MeshStandardMaterial({ color: '#3A2418', roughness: 1 }), c = fieldXZ(Math.floor(HA.SPOTS / 2));
+      for (let i = -2; i < 3; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.26, 0.3, 9.2, 10), log); l.rotation.set(Math.PI / 2, 0, 0); l.position.set(c.x + i * 1.9, TOP + 0.28, c.z); l.castShadow = true; A.G.add(l); }
+      S.cells.forEach((b, i) => { const p = fieldXZ(i), m = new T.Mesh(embers(T, i), b.material); m.position.set(p.x, TOP + 0.5, p.z); b.visible = false; A.G.add(m); });
+      S.load = share(0); S.load.scale.setScalar(1.3); S.li7 = 0; S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); A.G.add(S.load);
+    } else S.load = A.box(1.1, 0.55, 0.9, A.mat('#E8E0CC', { flatShading: true }), HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
     S.smoke = [];
   },
   frame(dt, A, D, S) {
     S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.25 + 0.6 * h, 0.12 + 0.3 * h * h, 0.08); b.material.emissive.setRGB(1, 0.25 + 0.35 * h, 0); b.material.emissiveIntensity = 0.05 + 0.9 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });
     const f = A.has('load');
     if (f) { const p = A.onPlane(f.x, f.y - LIFT, { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p); const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; S.load.position.x += (p.x - S.load.position.x) * k; S.load.position.z += (p.z - S.load.position.z) * k; S.load.position.y = TOP + 1.2; S.over = i; } }
+    if (TNUOT && S.li7 !== D.li && !D.done) { const n = share(D.li % 8); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }
     S.load.visible = !D.done;
   },
   claim(f, A, D) { return D.phase === 'place' ? 'load' : null; },
@@ -268,7 +275,8 @@ export const HAALAA_ACT = stationAct({
     if (f.role !== 'load') return;
     const i = spotAt(S.load.position); if (i < 0 || !D.canUse(i)) { A.pop(A.W / 2, 220, i < 0 ? 'על המערכה' : 'כבר הנחתם שם'); return; }
     const r = D.lay(i); A.snd(r === 'live' ? 'chime' : r === 'mid' ? 'thud' : 'crack');
-    const p = fieldXZ(i); const b = A.box(1.0, 0.45, 0.8, A.mat('#E2DAC4', { flatShading: true }), p.x, TOP + 0.4 + 0.2 * D.laid.filter((q) => q.spot === i).length, p.z); void b;
+    const p = fieldXZ(i); if (TNUOT) { const s = share((D.li - 1 + 8) % 8); s.scale.setScalar(1.25); s.rotation.y = i * 1.7; s.position.set(p.x, TOP + 0.95 + 0.4 * (D.laid.filter((q) => q.spot === i).length - 1), p.z); A.G.add(s); S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); return; }
+    const b = A.box(1.0, 0.45, 0.8, A.mat('#E2DAC4', { flatShading: true }), p.x, TOP + 0.4 + 0.2 * D.laid.filter((q) => q.spot === i).length, p.z); void b;
     S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
   },
   on: {
@@ -285,6 +293,12 @@ export const HAALAA_ACT = stationAct({
     if (!A.has('load')) { const q = A.scr(S.load.position.x, S.load.position.y, S.load.position.z); A.hand(q.x, q.y); }
   },
 });
+/** ── tzevet-7 ── a bed of coals, 2.7 amot wide: lumps of many sizes, heaped in the middle (one mesh, its glow follows the spot's heat) */
+function embers(T, s) {
+  const P = [], v = new T.Vector3(); let r = s * 7919 + 13; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 46; i++) { const q = new T.IcosahedronGeometry(0.16 + rnd() * 0.2, 0), a = q.attributes.position, x = (rnd() + rnd() - 1) * 1.35, z = (rnd() + rnd() - 1) * 1.35, y = 0.1 + 0.3 * Math.max(0, 1 - Math.hypot(x, z)) * rnd(), sy = 0.6 + rnd() * 0.4; for (let k = 0; k < a.count; k++) { v.fromBufferAttribute(a, k); P.push(v.x + x, v.y * sy + y, v.z + z); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g;
+}
 function spotAt(p) { for (let i = 0; i < HA.SPOTS; i++) { const c = fieldXZ(i); if (Math.abs(p.x - c.x) < 1.5 && Math.abs(p.z - c.z) < 1.5) return i; } return -1; }
 
 /* ───────── 23 ניסוך ושיר ───────── */

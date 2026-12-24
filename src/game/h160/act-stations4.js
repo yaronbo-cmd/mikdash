@@ -13,6 +13,7 @@
  *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BEIT } from '../olam/tnu-beit.js';
 import { makeShaar, SH } from './m-shaar.js';
 import { makeZahav, ZH, surfaceOf } from './m-zahav.js';
@@ -161,16 +162,17 @@ export const ZAHAV_ACT = stationAct({
 });
 
 /* ───────── 12 הנרות ───────── */
-const lampX = (A, i) => A.W / 2 + (3 - i) * Math.min(96, (A.W - 120) / 7);   // (index 0 = the eastern lamp, on the right of the screen; RTL)
-const LY = (A) => A.H / 2 + 10;
-const lampAt = (A, f) => { for (let i = 0; i < 7; i++) if (Math.abs(f.x - lampX(A, i)) < 40 && Math.abs(f.y - LY(A)) < 70) return i; return -1; };
+const lamp7 = (A, i) => A.scr(NE.x + (3 - i) * 0.4, NE.top + 0.02, NE.z);   // ── tzevet-7 ── (the seven lamps of the real menorah)
+const lampX = (A, i) => (TNUOT && A.landed ? lamp7(A, i).x : A.W / 2 + (3 - i) * Math.min(96, (A.W - 120) / 7));   // (index 0 = the eastern lamp, on the right of the screen; RTL)
+const LY = (A) => (TNUOT && A.landed ? lamp7(A, 3).y - 44 : A.H / 2 + 10);
+const lampAt = (A, f) => { if (TNUOT) { let b = -1, bd = 45; for (let i = 0; i < 7; i++) { const d = Math.abs(f.x - lampX(A, i)); if (d < bd && Math.abs(f.y - LY(A)) < 110) { bd = d; b = i; } } return b; } for (let i = 0; i < 7; i++) if (Math.abs(f.x - lampX(A, i)) < 40 && Math.abs(f.y - LY(A)) < 70) return i; return -1; };
 export const NEROT_ACT = stationAct({
   k: 'nerot', walk: 'הטבת הנרות · על האבן שלפני המנורה',
   stand: NE.stand, quiet: { x0: -132, x1: -115, z0: 0, z1: 12 }, fire: 0.1,
   model: (lv, n) => makeNerot({ lv, n }),
   place: () => ({ x: NE.x, y: NE.top, z: NE.z }),
-  cam: () => NE.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - 0.6); S.k.rotation.y = Math.PI; S.cur = -1; },
+  cam: () => (TNUOT ? NE.front : NE.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - (TNUOT ? 0 : 0.6)); S.k.rotation.y = TNUOT ? -Math.PI / 2 : Math.PI; S.cur = -1; },
   frame(dt, A, D, S) {
     const f = A.has('pass'); if (!f) return;
     const i = lampAt(A, f); if (i !== S.cur) { if (S.cur >= 0) { const r = D.leave(S.cur); if (r === 'ok') A.snd('chime'); if (r === 'over') A.snd('thud'); } S.cur = i; }
@@ -193,7 +195,7 @@ export const NEROT_ACT = stationAct({
   hint(D, S) { if (D.phase === 'plan') return S.sel >= 0 ? 'מה עושים בנר הזה?' : 'הקישו על כל נר וקבעו: עכשיו, אחרי הקטורת, או ממזבח העולה'; const p = D.pass(); return { clean: 'גררו אצבע אחת לאורך חמשת הנרות: השהו על כל נר עד שהוא מצלצל', wick: 'הפתילות: מעבר אחד דרך מרכז כל נר (סטייה = פתילה עקומה)', oil: 'השמן: עזבו כל נר כשהוא בקו' }[p] || ''; },
   draw(A, D, S) {
     const y = LY(A);
-    A.seg({ x: lampX(A, 6) - 30, y: y + 50 }, { x: lampX(A, 0) + 30, y: y + 50 }, '#C9A23A', 8);
+    if (!TNUOT) A.seg({ x: lampX(A, 6) - 30, y: y + 50 }, { x: lampX(A, 0) + 30, y: y + 50 }, '#C9A23A', 8);
     for (let i = 0; i < 7; i++) {
       const L = D.lamps[i], x = lampX(A, i), act = D.phase === 'plan' ? true : D.phase === 'late' ? D.late.includes(i) : NR.FIVE.includes(i);
       A.rr(x - 26, y - 10, 52, 60, 14, act ? 'rgba(201,162,58,.95)' : 'rgba(201,162,58,.45)', S.sel === i ? '#FFF' : '#8A6A2A', 3);

@@ -79,7 +79,7 @@ export const PAYIS_ACT = {
       draw(g, A) {
         if (A.t - hb < 0.3 && lit >= 0 && men[lit]) { const p = men[lit].position, q = A.scr(p.x, FL + 3, p.z), k = 1 - (A.t - hb) / 0.3; A.disc(q.x, q.y, 22 + 30 * (1 - k), null, `rgba(255,210,90,${k.toFixed(2)})`, 4); }
         const N = D.ring.length, live = slide != null ? slide : 0;
-        A.text(`הממונה אמר: ${D.Know()}${D.lots > 1 ? ` · פיס ${D.lot + 1} מתוך ${D.lots}` : ''}`, A.W / 2, 150, { px: 17, c: '#FFE9A0' });
+        if (D.Know() != null) A.text(`הממונה אמר: ${D.Know()}${D.lots > 1 ? ` · פיס ${D.lot + 1} מתוך ${D.lots}` : ''}`, A.W / 2, 150, { px: 17, c: '#FFE9A0' });
         // the fingers over each head, lit when counted; a running number on the floor stone
         let run = D.skips * D.lap();
         for (let j = 0; j < N; j++) {

@@ -245,14 +245,14 @@ export const BIRKAT_ACT = stationAct({
 
 /* ───────── 24 המנורה בערב ───────── */
 const mnBase = (A) => A.H - 60;
-const mnPos = (A) => { const cx = A.W / 2, by = mnBase(A), s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 180 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
+const mnPos = (A) => { if (TNUOT && A.landed) return Array.from({ length: 7 }, (_, i) => { const q = A.scr(MR.x + (3 - i) * 0.4, MR.top + 0.03, MR.z); return { x: q.x, y: q.y }; }); const cx = A.W / 2, by = mnBase(A), s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 180 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
 export const MENORAH_ACT = stationAct({
   k: 'menorah', walk: 'המנורה בערב · בין הערביים',
   stand: MR.stand, quiet: { x0: -130, x1: -110, z0: -2, z1: 12 }, fire: 0.1,
   model: (lv, n, X) => makeMenorah({ lv, n, morning: feed(X).morning }),
   place: () => ({ x: MR.x, y: MR.top, z: MR.z }),
-  cam: () => MR.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * 0.32, MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
+  cam: () => (TNUOT ? MR.front : MR.cam),
+  build(A, D, S) { S.k = kohenMesh(A); if (TNUOT) { S.k.position.set(MR.stone.x, HF + 0.5, MR.stone.z); S.k.rotation.y = -Math.PI / 2; } else { S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; } S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
   frame(dt, A, D, S) {
     const r = A.has('carry'), l = A.has('palm');
     let v = 0;
@@ -262,7 +262,7 @@ export const MENORAH_ACT = stationAct({
     D.lamps.forEach((L, i) => { if (S.fl[i]) { S.fl[i].visible = !!L.lit; S.fl[i].scale.y = 1 + 0.2 * Math.sin(A.t * 12 + i); } });
   },
   claim(f, A, D, S) { if (!D.burning) { if (hitBtn(f, S.re)) { D.relight(); A.snd('pop'); } return null; } return f.x > A.W / 2 ? 'carry' : 'palm'; },
-  on: { out(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק', '#FFC0A0'); }, lit(e, A, D, S, X) { A.snd('chime'); A.buzz(10); try { X.sparks(MR.x + (3 - e.i) * 0.32, MR.top + 0.15, MR.z, 6); } catch (er) { /* */ } }, western(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'הנר המערבי דולק מאש המזבח'); }, seven(e, A) { A.snd('fanfare'); } },
+  on: { out(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק', '#FFC0A0'); }, lit(e, A, D, S, X) { A.snd('chime'); A.buzz(10); try { X.sparks(MR.x + (3 - e.i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.15, MR.z, 6); } catch (er) { /* */ } }, western(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'הנר המערבי דולק מאש המזבח'); }, seven(e, A) { A.snd('fanfare'); } },
   endMs: 2600,
   hint(D) { if (!D.burning) return 'הקישו: מדליקים שוב מן הנר האחרון'; if (D.phase === 'fetch') return 'הנר המערבי כבה: אש ממזבח העולה · שמאל: כף היד בצד הנטייה'; const L = D.lamps[D.target()]; return L && L.soot && D.s >= 1 ? 'פתילה מפויחת: החזיקו עליה' : 'ימין: הלהבה אל הנר · שמאל: כף היד בצד הנטייה'; },
   draw(A, D, S) {
@@ -275,9 +275,9 @@ export const MENORAH_ACT = stationAct({
       const fx = D.way <= 0.5 ? x0 + (x1 - x0) * D.way * 2 : x1 - (x1 - x0) * (D.way - 0.5) * 2;
       S.flame = { x: fx, y: y - 28 };
     } else {
-      A.seg({ x: cx, y: base + 60 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
-      for (let i = 0; i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
-      P.forEach((p, i) => { const L = D.lamps[i]; A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
+      if (!TNUOT) A.seg({ x: cx, y: base + 60 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
+      for (let i = 0; !TNUOT && i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
+      P.forEach((p, i) => { const L = D.lamps[i]; if (TNUOT) { if (i === D.target()) A.disc(p.x, p.y - 6, 20 + 2 * Math.sin(A.t * 5), null, '#FFE27A', 3); return; } A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
       const from = D.k === 0 ? P[1] : P[ORDER[D.k - 1]], to = P[D.target()] || from;
       S.flame = { x: from.x + (to.x - from.x) * D.s, y: from.y - 26 + (to.y - from.y) * D.s };
     }

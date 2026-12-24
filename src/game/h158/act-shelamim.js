@@ -90,6 +90,11 @@ export const SHELAMIM_ACT = {
         if (courtLight) courtLight.intensity = C.phase === 'place' ? 900 : 0;
         if (C.phase === 'place') { walkers.forEach((k, i) => { const w = C.court.ways[i], u = ((A.t * 0.08 + i * 0.37) % 2), v = u > 1 ? 2 - u : u; k.visible = true; k.position.set(w[0][0] + (w[1][0] - w[0][0]) * v, FL, w[0][1] + (w[1][1] - w[0][1]) * v); k.rotation.y = Math.atan2(w[1][0] - w[0][0], w[1][1] - w[0][1]) + (u > 1 ? Math.PI : 0); }); for (const b of busy) b.visible = true; }
         else walkers.forEach((k) => { k.visible = false; });
+        if (TNUOT && C.phase === 'semicha' && beast && beast.visible) {   // ── tzevet-9 ── (both hands on the animal's head, standing by it: Menachot 9:8)
+          const h = beast.userData.head7 || (beast.userData.head7 = new A.T.Vector3()); beast.userData.head.getWorldPosition(h); h.y += 0.3; owner.userData.own7 = true; owner.userData.dmutAct = null;
+          const e7 = Math.min(1, dt * 4); owner.position.x += (h.x - owner.position.x) * e7; owner.position.z += (h.z + 1.25 - owner.position.z) * e7; owner.rotation.y = Math.PI;
+          owner.userData.dmutReach = () => (C.phase === 'semicha' ? { R: { x: h.x + 0.2, y: h.y, z: h.z + 0.1 }, L: { x: h.x - 0.2, y: h.y, z: h.z + 0.1 } } : null);
+        }
         if (leaving > 0) { leaving -= dt; if (TNUOT) { owner.userData.own7 = true; const go = leaving < 1.9; owner.userData.dmutAct = go ? null : 'greet'; if (go) { owner.rotation.y += (Math.PI / 2 - owner.rotation.y) * Math.min(1, dt * 7); owner.position.x += dt * 2.4; } } else owner.position.x += dt * 4; }
         if (wave) wave.t += dt;
         camFor(A);

@@ -10,7 +10,7 @@ import { giborB } from '../dmuyot/gibor.js';
 
 const ACT = {};
 const set = (act, kinds) => { for (const k of kinds.split(' ')) ACT[k] = act; };
-set('bent', 'deshen maaracha kiyor shelamim olah dam nituach nisuch zahav nerot machta tzvira haktara menorah nazir bechor yoledet chatat metzora nezirim chavitin kinim avtinas kupot pesach2 shoeva lechem chotamot');
+set('bent', 'deshen maaracha kiyor olah dam nituach nisuch zahav nerot machta tzvira haktara menorah nazir bechor chatat metzora nezirim chavitin kinim avtinas kupot pesach2 shoeva lechem chotamot');
 set('push', 'shaar neilah mafteach'); set('carry', 'evarim musafs'); set('horn', 'tekiot tekiotrh'); set('signal', 'karoz hakhel magrefa payis');
 /** a whole row does it, not only the first man */
 const ALL = new Set(['tekiot', 'tekiotrh', 'musafs']);

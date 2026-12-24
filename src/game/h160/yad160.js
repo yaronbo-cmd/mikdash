@@ -35,7 +35,7 @@ export function gateMen(A, k, HF, o = {}) {
 
 /* ── the magrefa (Tamid 5:6): he draws the great shovel back as the finger draws, and throws it; it flies, strikes the stones, slides, rings ── */
 export function magrefaMan(A, S, MF) {
-  const T = A.T, k = S.k, H = hands(T, k), sh = new T.Group(), kl = kliMesh('55-magrefa-v3', { h: 2.5, metal: 0.8 }); kl.position.y = -1.25; sh.add(kl); A.G.add(sh);
+  const T = A.T, k = S.k, H = hands(T, k), sh = new T.Group(), kl = kliMesh('55-magrefa-v3', { len: 2.7, metal: 0.8 }); kl.rotation.z = Math.PI / 2; kl.position.x = 0.12; sh.add(kl); A.G.add(sh);
   const hx = MF.from.x, hz = MF.from.z + 1, yaw = -Math.PI / 2; k.position.set(hx, FL, hz); k.rotation.y = yaw; let back = 0; const a = new T.Vector3(), b = new T.Vector3(), g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } };
   let fl = null;
   return (dt, D) => {

@@ -72,7 +72,7 @@ export const NITCAM = { eye: [-34.2, 20.9, -48.2], aim: [-38, 17.5, -56.6] };
 export const nitX = (NI, i, n) => NI.x - 2 + i * (n > 3 ? 0.52 : 0.8);
 export function nituachMen(A, S, NI, D) {
   const T = A.T, k = S.k, H = hands(T, k), n = D.nCuts, tx = (i) => nitX(NI, i, n), ty = FL + 1.32, tz = NI.z - 0.35, w = new T.Vector3(); let cur = null, t = 0;
-  const knife = new T.Group(), kn = kliMesh('56-sakin-v3', { h: 1.0, metal: 1 }); kn.position.y = -0.5; knife.add(kn); A.G.add(knife);
+  const knife = new T.Group(), kn = kliMesh('56-sakin-v3', { len: 1.15, metal: 1, yaw: 1.35 }); kn.position.y = -0.05; knife.add(kn); A.G.add(knife);
   const cloth = new T.Mesh(new T.PlaneGeometry(1.9, 1.5, 12, 10).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#EFE8D8', roughness: 1, side: T.DoubleSide })); { const P = cloth.geometry.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, 0.012 + 0.012 * Math.sin(P.getX(i) * 7 + P.getZ(i) * 5)); cloth.geometry.computeVertexNormals(); } cloth.position.set(NI.x + 1.4, FL + 1.1, NI.z - 0.1); A.G.add(cloth);
   S.parts.forEach((q, i) => { q.visible = i < n; q.scale.setScalar(n > 3 ? 0.8 : 1.05); q.position.set(tx(i), ty, tz); q.rotation.set(0, Math.PI / 2, 0); });
   const m = kohenMesh(A), Hm = hands(T, m); m.position.set(NI.x + 1.5, FL, NI.z - 1.62); m.rotation.y = 0;   // his friend, who takes the share and lays it on the linen
@@ -119,7 +119,7 @@ export const CHAVCAM = { eye: [-10.6, 21.6, 21.6], aim: [-5.6, 17.4, 12.2] };
 export function chavitinMen(A, S, C3) {
   const T = A.T, k = S.k, H = hands(T, k), z0 = C3.z - 0.62, x0 = C3.x - 1.2; let t = 0, run = 0, seen = null;
   S.bowl.position.set(x0, FL + 1, z0); S.dough.position.set(x0, FL + 1.3, z0); k.position.set(x0, FL, C3.z - 1.95); k.rotation.y = 0;
-  const jug = new T.Group(), j = kliMesh('50-tzlochit-v3', { h: 0.82 }); j.position.y = -0.4; jug.add(j); A.G.add(jug); const kn = new T.Group(), q = kliMesh('56-sakin-v3', { h: 0.9, metal: 1 }); q.position.y = -0.45; kn.add(q); A.G.add(kn);
+  const jug = new T.Group(), j = kliMesh('50-tzlochit-v3', { h: 0.82 }); j.position.y = -0.4; jug.add(j); A.G.add(jug); const kn = new T.Group(), q = kliMesh('56-sakin-v3', { len: 1.0, metal: 1, yaw: 1.35 }); q.position.y = -0.05; kn.add(q); A.G.add(kn);
   const paddle = new T.Group(), wood = new T.MeshStandardMaterial({ color: '#9A7146', roughness: 0.8 }); { const h = new T.Mesh(new T.CylinderGeometry(0.035, 0.045, 1.3, 10).rotateX(Math.PI / 2), wood); h.position.z = -0.75; const b = new T.Mesh(new T.CylinderGeometry(0.26, 0.24, 0.035, 20), wood); b.scale.z = 1.25; paddle.add(h, b); } A.G.add(paddle);
   const oil = new T.Mesh(new T.CylinderGeometry(0.02, 0.012, 1, 8), new T.MeshStandardMaterial({ color: '#C9A238', roughness: 0.2, transparent: true, opacity: 0.85 })); A.G.add(oil);
   return (dt, D) => {

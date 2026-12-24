@@ -10,6 +10,8 @@
  *  · אמת המים: the channel with its shafts: tap a shaft to open it; then mark the gap and fix it. */
 import { makeLechem, makeBenachiya, makeNeilah, LP, BA, GATE_NAMES } from './m-lishkot4.js';
 import { makeShichin, makeAma, SC, AM } from './m-mayim.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { lechemMan, benachiyaMan, neilahMen, gateCam9 } from './yad160b.js';   // ── bamai-3 ──
 import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit160.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
 import { tableMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { aqueduct, well, hillside, ditch, cistern } from '../olam/tnu-sade.js'; import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
@@ -49,9 +51,9 @@ export const LECHEM_ACT = stationAct({
   stand: { x: LC.door.x + 3, z: LC.door.z + 4 },
   model: (lv, n) => makeLechem({ lv, n }),
   place: () => ({ x: LC.door.x, y: FL + 2, z: LC.door.z }),
-  cam: () => LC.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); if (TNUOT) { const t = tableMesh(A.T, 4, 2, 1.35); t.position.set(LC.door.x - 1, FL, LC.door.z + 2); A.G.add(t); S.b10 = bake(A, LC.door.x - 1, FL + 1.35, LC.door.z + 2); } else A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
-  frame(dt, A, D, S) { if (S.b10) S.b10.sync(D); D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) D.raise(s, f.data.h0 + (f.y0 - f.y) / 220); } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
+  cam: () => (GOVA1 ? { eye: [LC.door.x + 4.4, FL + 4.5, LC.door.z + 9.4], aim: [LC.door.x - 0.9, FL + 1.9, LC.door.z + 1.6] } : LC.cam),
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); if (TNUOT) { const t = tableMesh(A.T, 4, 2, 1.35); t.position.set(LC.door.x - 1, FL, LC.door.z + 2); A.G.add(t); S.b10 = bake(A, LC.door.x - 1, FL + 1.35, LC.door.z + 2); if (GOVA1) S.men9 = lechemMan(A, S, { x: LC.door.x - 1, y: FL + 1.35, z: LC.door.z + 2 }); } else A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (S.b10) S.b10.sync(D); D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) D.raise(s, f.data.h0 + (f.y0 - f.y) / 220); } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'mold') { const left = f.x < A.W / 2, horn = D.lv === 3 && f.y < A.H / 2; const side = left ? 0 : 1; f.data = { h0: horn ? D.horns[side] : D.wall[side] }; return (horn ? 'h' : 'w') + (left ? 'l' : 'r'); }
@@ -86,9 +88,9 @@ export const BENACHIYA_ACT = stationAct({
   stand: { x: BN.door.x + 3, z: BN.door.z + 4 },
   model: (lv, n, X) => makeBenachiya({ lv, n, shelf: shelfOf(X) }),
   place: () => ({ x: BN.door.x, y: FL + 2, z: BN.door.z }),
-  cam: () => BN.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); },
-  frame(dt, A, D) { if (A.has('pour')) D.pourSample(dt); },
+  cam: () => (GOVA1 ? { eye: [BN.door.x + 5.6, FL + 4.3, BN.door.z + 8.4], aim: [BN.door.x - 0.1, FL + 2.1, BN.door.z + 1.4] } : BN.cam),
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); if (GOVA1) S.men9 = benachiyaMan(A, S, BN); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (A.has('pour')) D.pourSample(dt); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'sort') { if (D.sample < 0.3) return 'pour'; S.last = { x: f.x, y: f.y }; return 'swirl'; }
@@ -131,9 +133,10 @@ export const NEILAH_ACT = stationAct({
       try { X.stages.subSet('lishka:slab', false); } catch (e) { /* */ }
       S.lamp7 = new T.PointLight(0xFFC080, 14, 14, 1.4); S.lamp7.position.set(SLAB7[0] + 1.6, FL + 3.4, SLAB7[1] + 1.4); S.k.parent.add(S.lamp7);
       S.k.position.set(SLAB7[0] + 1.75, FL, SLAB7[1] - 0.1); S.k.rotation.y = Math.atan2(-1, 0);
-    } },
+    } if (GOVA1) S.men9 = neilahMen(A, S, NL); },
   dispose(A, D, S, X) { if (S.tv) try { X.stages.subSet('lishka:slab', true); } catch (e) { /* */ } },
-  frame(dt, A, D, S, X) { if (S.tv) { const u = D.phase === 'tablet' ? Math.min(1, (S.lift || 0) / 0.7) : 1; S.lk = (S.lk || 0) + (u - (S.lk || 0)) * Math.min(1, dt * 6); S.tv.set(S.lk); if (D.phase !== 'tablet' && !S.went) { S.went = A.t; } if (S.went && !S.far && A.t - S.went > 1.3) { S.far = 1; S.tv.keys.userData.taken = 1; S.lamp7.visible = false; try { X.shot(NL.cam.night.eye, NL.cam.night.aim, 1.6); } catch (e) { /* */ } } }
+  frame(dt, A, D, S, X) { if (S.men9 && D.phase !== 'tablet') { const near = S.men9(dt, D), key = near ? D.cur : ''; if (S.cam9 !== key && (S.cam9 != null || key)) { S.cam9 = key; const g = key && NL.gates.find((q) => q.k === key), c = g ? gateCam9(g) : NL.cam.night; try { X.shot(c.eye, c.aim, 1.4); } catch (e) { /* */ } } }   // ── bamai-3 ──
+    if (S.tv) { const u = D.phase === 'tablet' ? Math.min(1, (S.lift || 0) / 0.7) : 1; S.lk = (S.lk || 0) + (u - (S.lk || 0)) * Math.min(1, dt * 6); S.tv.set(S.lk); if (D.phase !== 'tablet' && !S.went) { S.went = A.t; } if (S.went && !S.far && A.t - S.went > 1.3) { S.far = 1; S.tv.keys.userData.taken = 1; S.lamp7.visible = false; try { X.shot(NL.cam.night.eye, NL.cam.night.aim, 1.6); } catch (e) { /* */ } } }
     if (D.phase === 'tablet') { if (A.has('tl') && A.has('tr')) { S.lift = (S.lift || 0) + dt; if (S.lift > 0.7) D.lift(); } else S.lift = 0; } },
   claim(f, A, D, S) {
     if (D.phase === 'tablet') return f.x < A.W / 2 ? 'tl' : 'tr';   // (the marble tablet: both thumbs lift it by its ring)

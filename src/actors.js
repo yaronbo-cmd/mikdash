@@ -510,6 +510,7 @@ export function createActors(ctx) {
         if (a.perch) a.keepOff = true;
       }
       if (!a.keepOff && !a.cast && HOOKS) { for (const k of HOOKS) if (Math.hypot(a.x - k[0], a.z - k[1]) < 5) { a.keepOff = true; break; } }   // ── ayin-b ── (24.12: nobody drawn under a crane's hanging stone; hamon.js publishes the hooks) ── /ayin-b ──
+      if (a.fixedY !== undefined && !a.path && Math.abs(a.fixedY - a.y) > 6) a.y = a.fixedY;   // ── bamai-3 ── (a man put up on a scaffold or a wall began on the ground under it; if that ground was out of the picture he was never stepped, and never came up: the empty scaffolds)
       let inView = a.vis > 0.001 && !a.gateOff && !a.keepOff;   // ── h128 ── (gateOff: the figures gate keeps a world figure out of an act's picture; it goes on living) ── /h128 ──
       if (inView && camera) {
         const dx = a.x - cx, dy = a.y - cy, dz = a.z - cz;

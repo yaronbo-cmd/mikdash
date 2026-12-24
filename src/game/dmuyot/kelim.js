@@ -54,7 +54,7 @@ export function kliMesh(id, o = {}) {
     const m = src.clone(true);
     const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const fy = o.fit || [box.min.y, box.max.y], fx = o.span || [box.min.x, box.max.x];
-    const sy = (o.h || size.y) / (fy[1] - fy[0]);
+    const sy = o.len ? o.len / Math.max(size.x, size.y, size.z) : (o.h || size.y) / (fy[1] - fy[0]);   // (len: by its longest side — a knife that lies on its side measured by its thickness was four men long)
     const sx = o.w ? o.w / (fx[1] - fx[0]) : sy, sz = o.d ? o.d / size.z : (o.w ? sx : sy);
     const spin = new THREE.Group(); spin.rotation.y = o.yaw || 0; g.add(spin);
     m.position.set(-c.x * sx, -fy[0] * sy, -c.z * sz); m.scale.set(sx, sy, sz);

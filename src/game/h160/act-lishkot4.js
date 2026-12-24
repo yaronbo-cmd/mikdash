@@ -12,7 +12,7 @@ import { makeLechem, makeBenachiya, makeNeilah, LP, BA, GATE_NAMES } from './m-l
 import { makeShichin, makeAma, SC, AM } from './m-mayim.js';
 import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit160.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
-import { tableMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
+import { tableMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { aqueduct, well, hillside, ditch, cistern } from '../olam/tnu-sade.js'; import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
 
 const LC = S4.lechem, BN = S4.benachiya, NL = S4.neilah, MY = S4.mayim;
 const SLAB7 = [NL.moked.x, NL.moked.z - 5.5];   // (the marble slab of Beit HaMoked's floor, temple.js 'lishka:slab')
@@ -180,15 +180,15 @@ export const SHICHIN_ACT = stationAct({
   hint(D) { return `גררו לחפור תעלה מלמעלה (משם הגשם). לחיצה ארוכה = בור (${D.pits.length}/${D.nPits}). ${D.lv >= 2 ? (D.read ? 'בסוף השרברובין יש מעיין: בור שם מתמלא גם מהסלע. ' : 'הקישו על סלע: נחוניא ידע לקרוא את השרברובין. ') : ''}ואז "גשם"`; },
   draw(A, D, S) {
     const o = scOrg(A), w = D.rains ? D.wet() : null;
-    A.text('☁ הגשם בא מכאן ☁', A.W / 2, o.y - 16, { px: 13 });
+    if (OR) hillside(A, o, SC.W, SC.H, Array.from(D.field)); A.text('☁ הגשם בא מכאן ☁', A.W / 2, o.y - 16, { px: 13 });
     for (let y = 0; y < SC.H; y++) for (let x = 0; x < SC.W; x++) {
       const i = y * SC.W + x, c = D.field[i], sx = o.x + (SC.W - 1 - x) * o.c, sy = o.y + y * o.c;
-      A.rr(sx + 1, sy + 1, o.c - 2, o.c - 2, 5, CELLC[c], null);
+      if (!OR) A.rr(sx + 1, sy + 1, o.c - 2, o.c - 2, 5, CELLC[c], null);
       if (c === 'r' && D.read) A.seg({ x: sx + 6, y: sy + o.c / 2 }, { x: sx + o.c - 6, y: sy + o.c / 2 + 4 }, 'rgba(120,180,230,.7)', 2);
       if (c === 'v' && D.read) { A.seg({ x: sx + 4, y: sy + 6 }, { x: sx + o.c / 2, y: sy + o.c / 2 }, 'rgba(120,200,255,.9)', 3); A.disc(sx + o.c / 2, sy + o.c / 2, 5 + Math.sin(A.t * 5), 'rgba(140,210,255,.9)'); }
       if (c === 'd') A.text('👣', sx + o.c / 2, sy + o.c / 2, { px: 12, stroke: false });
-      if (D.dug.includes(i)) A.rr(sx + o.c * 0.3, sy + 2, o.c * 0.4, o.c - 4, 4, w && w.has(i) ? '#5AA8E8' : '#5A4028');
-      if (D.pits.includes(i)) A.disc(sx + o.c / 2, sy + o.c / 2, o.c * 0.36, D.full.includes(i) ? '#5AA8E8' : '#3A2818', '#E9C46A', 2);
+      if (D.dug.includes(i) && OR) ditch(A, sx, sy, o.c, !!(w && w.has(i)), A.t); else if (D.dug.includes(i)) A.rr(sx + o.c * 0.3, sy + 2, o.c * 0.4, o.c - 4, 4, w && w.has(i) ? '#5AA8E8' : '#5A4028');
+      if (D.pits.includes(i) && OR) cistern(A, sx + o.c / 2, sy + o.c / 2, o.c * 0.38, D.full.includes(i), A.t); else if (D.pits.includes(i)) A.disc(sx + o.c / 2, sy + o.c / 2, o.c * 0.36, D.full.includes(i) ? '#5AA8E8' : '#3A2818', '#E9C46A', 2);
     }
     S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🌧', `גשם (${D.rains})`, D.pits.length > 0), go: () => D.rain() }];
   },
@@ -215,9 +215,9 @@ export const AMA_ACT = stationAct({
   hint(D) { return D.phase === 'find' ? `הקישו על פיר: מים = התקלה הלאה; יבש = לפני. כמה שפחות פתיחות (יעד ${D.par}). ואז הקישו על המקום ⬇ בין הפירים` : 'סתימה: גרפו בשלוש החלקות. דליפה: לחיצה ארוכה סותמת בסיד'; },
   draw(A, D, S) {
     S.bt = []; const y = A.H / 2;
-    A.rr(80, y - 10, A.W - 160, 20, 10, 'rgba(120,110,90,.8)', '#5A4A30', 2); A.text('עיטם ⟵', A.W - 60, y - 30, { px: 13 }); A.text('⟵ העזרה', 80, y - 30, { px: 13 });
+    if (OR) aqueduct(A, y, Array.from({ length: D.shafts })); else A.rr(80, y - 10, A.W - 160, 20, 10, 'rgba(120,110,90,.8)', '#5A4A30', 2); A.text('עיטם ⟵', A.W - 60, y - 30, { px: 13 }); A.text('⟵ העזרה', 80, y - 30, { px: 13 });
     if (D.kind === 'leak' && D.wetPatch() != null) { const x = shaftX(A, D, Math.min(D.shafts - 1, D.wetPatch())); A.disc(x + 20, y - 26, 16, 'rgba(80,140,200,.35)'); }
-    for (let i = 0; i < D.shafts; i++) { const x = shaftX(A, D, i), o = D.opened[i]; A.rr(x - 16, y - 90, 32, 80, 8, o ? 'rgba(40,30,20,.9)' : 'rgba(160,150,130,.9)', '#E9C46A', 2); A.text(o === 'flow' ? '💧' : o === 'dry' ? '—' : String(i + 1), x, y - 50, { px: 18 }); if (D.phase === 'find' && i < D.shafts) { const mx = i + 1 < D.shafts ? (x + shaftX(A, D, i + 1)) / 2 : x - 50; A.text('⬇', mx, y + 60, { px: 18, c: '#FFE9A0' }); } }
+    for (let i = 0; i < D.shafts; i++) { const x = shaftX(A, D, i), o = D.opened[i]; if (OR) { well(A, x, y, !!o, o === 'flow', A.t); if (!o) A.text(String(i + 1), x, y - 128, { px: 17 }); } else { A.rr(x - 16, y - 90, 32, 80, 8, o ? 'rgba(40,30,20,.9)' : 'rgba(160,150,130,.9)', '#E9C46A', 2); A.text(o === 'flow' ? '💧' : o === 'dry' ? '—' : String(i + 1), x, y - 50, { px: 18 }); } if (D.phase === 'find' && i < D.shafts) { const mx = i + 1 < D.shafts ? (x + shaftX(A, D, i + 1)) / 2 : x - 50; A.text('⬇', mx, y + 60, { px: 18, c: '#FFE9A0' }); } }
     A.text(`פתיחות ${D.opens}`, A.W / 2, y + 110, { px: 14 });
     if (D.phase === 'fix') {   // (the fix by hand: the blockage swept in three swipes, the leak sealed by a long press with lime)
       const sp = shaftX(A, D, Math.min(D.shafts - 1, Math.floor(D.fault))) - 40; A.disc(sp, y, 30 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3);

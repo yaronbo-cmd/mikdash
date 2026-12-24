@@ -8,7 +8,7 @@
  *  · קינים: C sort the birds by the lens to their owners; the roles (the ribbon); the melika behind linen; the wall: drag each bird's
  *    blood to its corner and height — chatat LOW at SW (haza'a, then mitzui), olah HIGH at SE (mitzui); the end: olah to the fire,
  *    chatat to the kohanim. */
-import { PB } from '../olam/tnu-pb.js'; import { OR } from '../olam/tnu-or.js'; import { linenScreen } from '../olam/tnu-props.js';   // ── tzevet-5 ──
+import { PB } from '../olam/tnu-pb.js'; import { OR } from '../olam/tnu-or.js'; import { linenScreen } from '../olam/tnu-props.js'; import { altarWall } from '../olam/tnu-sade.js';   // ── tzevet-5 ──
 import { makeTodah, makeAsham, makeKinim, LECHEM, LK4, AS, KN } from './m-cards3.js';
 import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
 
@@ -150,7 +150,7 @@ export const KINIM_ACT = stationAct({
   hint(D) { return { sortOwners: 'שני זוגות התערבבו: גררו כל ציפור לבעלים שלה (ימין / שמאל). העדשה מראה את הסימן', name: D.lv === 1 ? 'הבעלים קרא "זו לחטאת" על אחת (הסרט). הקישו עליה' : 'הבעלים לא קרא שם: הכהן קובע. הקישו על אחת לחטאת', melika: '…', blood: 'גררו כל ציפור אל הקיר: חטאת למטה בקרן מערבית־דרומית (הזאה ואז מיצוי), עולה למעלה במזרחית־דרומית', end: 'העולה — גררו למעלה, לאש. החטאת — למטה, לכהנים' }[D.phase] || ''; },
   draw(A, D, S) {
     if (D.phase === 'sortOwners') { panel(A, 30, A.H - 170, 220, 120, 'הבעלים הראשון'); panel(A, A.W - 250, A.H - 170, 220, 120, 'הבעלים השני'); }
-    if (D.phase === 'blood' || D.phase === 'end') { const W = wall(A); A.rr(60, W.top, A.W - 120, W.base - W.top, 12, 'rgba(200,190,170,.25)', 'rgba(255,255,255,.4)', 2); A.seg({ x: 60, y: W.line }, { x: A.W - 60, y: W.line }, '#C0302A', 5); A.text('קרן מערבית־דרומית', A.W * 0.25, W.base + 16, { px: 13 }); A.text('קרן מזרחית־דרומית', A.W * 0.75, W.base + 16, { px: 13 }); if (D.phase === 'end') { A.text('🔥 לאש', A.W / 2, W.top - 10, { px: 16 }); A.text('לכהנים', A.W / 2, A.H - 40, { px: 16 }); } }
+    if (D.phase === 'blood' || D.phase === 'end') { const W = wall(A); if (OR) altarWall(A, 60, W.top, A.W - 120, W.base, W.line); else A.rr(60, W.top, A.W - 120, W.base - W.top, 12, 'rgba(200,190,170,.25)', 'rgba(255,255,255,.4)', 2); if (!OR) A.seg({ x: 60, y: W.line }, { x: A.W - 60, y: W.line }, '#C0302A', 5); A.text('קרן מערבית־דרומית', A.W * 0.25, W.base + 16, { px: 13 }); A.text('קרן מזרחית־דרומית', A.W * 0.75, W.base + 16, { px: 13 }); if (D.phase === 'end') { A.text('🔥 לאש', A.W / 2, W.top - 10, { px: 16 }); A.text('לכהנים', A.W / 2, A.H - 40, { px: 16 }); } }
     if (!(OR && D.phase === 'melika')) D.birds.forEach((b, i) => { if (S.drag && S.drag.b === b) return; if (b.gone) return; const p = birdPos(A, D, i); drawBird(A, D, b, p.x, p.y); });
     if (S.drag) drawBird(A, D, S.drag.b, S.drag.x, S.drag.y, true);
   },

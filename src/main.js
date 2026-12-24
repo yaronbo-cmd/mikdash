@@ -155,6 +155,7 @@ function columnGeo() {
 }
 
 /* ───────── lights, sky ───────── */
+let nb10 = null;
 const hemi = new THREE.HemisphereLight('#BFD6EE', '#CDB894', 1.0);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 3);
@@ -885,6 +886,7 @@ function renderFrame(dt) {
   if (globalThis.__H128_DRAW) { try { globalThis.__H128_DRAW(dt); return; } catch (e) { console.warn('[h128] draw', e && e.message); } }
   const o = stages && !reducedMotion ? stages.shakeOffset : null, sh = o && (o.x || o.y || o.z);
   if (sh) camera.position.add(o);
+  if (TZ5) { if (nb10 == null) nb10 = sun.shadow.normalBias; sun.shadow.normalBias = nb10 + Math.max(0, Math.min(1, (camera.position.y - 70) / 160)) * 1.1; }   // ── tzevet-10 ── (from high over the Mount the House's front carried rings of its own shadow)
   composer.render(dt);
   if (sh) camera.position.sub(o);
   // ── h135 ── (build 135, stage 12's mukhni: the wheel stands right over the kiyor — the pit in a second window, drawn after the frame) ── /h135 ──

@@ -20,6 +20,7 @@
 // Items: machta mizrak kaf bazach teni kuz flask limb salt log lamb oil trumpet bread torch cage kinor nevel cymbals
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
+import { lump } from './game/olam/tnu-even.js';
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
@@ -203,7 +204,7 @@ const ITEM_DEF = {
       P(box(0.03, 0.025, 2.3, [0, -0.19, 1.15]), '#8C6A43', 0, { rough: 0.8 }),
       P(rod([0, 0.1, 0], [0, -0.28, 0], 0.035, 0.035, 5), WOOD, 0), P(rod([0, 0.1, 2.3], [0, -0.28, 2.3], 0.035, 0.035, 5), WOOD, 0)] },
     stone: { hold: 'shoulder', y: 0.18, build: () => [P(box(0.95, 0.5, 0.62, [0, 0, 0]), ASH, 0, { rough: 0.92 })] },
-    fieldstone: { hold: 'arms', y: 0.06, build: () => [P(new THREE.IcosahedronGeometry(0.34, 0).scale(1.2, 0.85, 1).translate(0, 0, 0.12), '#D5CCBA', 0, { rough: 0.95 })] },
+    fieldstone: { hold: 'arms', y: 0.06, build: () => [P(lump(0.34, 2).scale(1.2, 0.85, 1).translate(0, 0, 0.12), '#D5CCBA', 0, { rough: 0.95 })] },
     basket: { hold: 'shoulder', y: 0.12, build: () => [
       P(lathe([[0.001, -0.2], [0.26, -0.19], [0.33, 0.02], [0.35, 0.12], [0.33, 0.13], [0.001, 0.1]], 10), '#B08A52', 0, { rough: 1 }),
       P(sph(0.28, [0, 0.1, 0], [1, 0.35, 1], 8, 4), EARTH, 0, { rough: 1 })] },

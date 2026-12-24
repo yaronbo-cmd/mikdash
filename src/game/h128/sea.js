@@ -19,6 +19,7 @@
  * each stays to the eye (a rough knot, a hole in the plank and a bent ring) and goes on to the next work on the same ship.
  *   SEA = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { lump } from '../olam/tnu-even.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createSea3d } from './sea3d.js';
@@ -100,7 +101,7 @@ function buildExtras(S) {
   const fib = keep(new THREE.BoxGeometry(1, 1, 1)); fib.translate(0, 0.5, 0);
   E.NF = 4 * 12; E.fib = new THREE.InstancedMesh(fib, keep(new THREE.MeshLambertMaterial({ color: '#D9C9A0' })), E.NF); E.fib.frustumCulled = false; deck.add(E.fib);
   // the rough knots (lumps of rope) and the scars a ring pulled out leaves: a hole in the plank, the bent ring beside it
-  const kg = keep(new THREE.IcosahedronGeometry(0.26, 0)); kg.scale(1.25, 0.8, 1.05);
+  const kg = keep(lump(0.26, 2, 1.6)); kg.scale(1.25, 0.8, 1.05);
   E.knot = new THREE.InstancedMesh(kg, keep(new THREE.MeshLambertMaterial({ color: '#7A5E3A' })), 8); E.knot.count = 0; E.knot.frustumCulled = false; deck.add(E.knot);
   const hole = new THREE.BoxGeometry(0.75, 0.05, 0.42); hole.translate(0, 0.02, 0);
   const bent = new THREE.TorusGeometry(0.28, 0.07, 5, 10, Math.PI * 1.35); bent.rotateX(Math.PI / 2 - 0.5); bent.scale(1.25, 1, 0.7); bent.translate(0.65, 0.1, 0.15);

@@ -4,6 +4,7 @@
 // 1 unit = 1 amah; +x east, +z south, +y up. Hot loops reuse preallocated objects (no per-frame garbage).
 import { bushGeo, leafMat } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
+import { lump } from './game/olam/tnu-even.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, setBuilding, buildDepthMaterial, BUILD_TIME, revealUniforms, jointUniforms, XRAY, xrayCode } from './batch.js';   // ── twin18 ── (XRAY) ── /twin18 ──
@@ -511,8 +512,8 @@ function makeHill(T) {
     if (BOULDERS.some((b) => Math.hypot(x - b[0], z - b[1]) < b[2] + 6)) continue;   // ── site9 ── (none in the boulder field's rocks)
     bushes.push([x, y, z, tree ? k * 1.7 : k, r() * 6.28, rockish ? 1 : tree ? 2 : 0]);
   }
-  const bg = new THREE.IcosahedronGeometry(1, 0);
-  const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: true }), bushes.length);
+  const bg = lump(1, 2);
+  const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR }), bushes.length);
   { const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), cc = new THREE.Color(), e = new THREE.Euler();
     const pal = ['#5F7040', '#6C7A45', '#56673A', '#76834B'].map((h) => new THREE.Color(h)), rk = ['#BFB6A1', '#B3A993', '#C8C0AD'].map((h) => new THREE.Color(h)), ol = new THREE.Color('#7D8A63');
     bushes.forEach(([x, y, z, k, a, kind], i) => {
@@ -1850,7 +1851,7 @@ export function createStages(ctx) {
   /* ── foundation props (stakes, ropes, flags, stone piles) in one instanced mesh ── */
   const props = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88 }), 4000);
   props.count = 0; props.castShadow = true; props.receiveShadow = true; props.frustumCulled = false; scene.add(props);
-  const field = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.7, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: true }), 1200);
+  const field = new THREE.InstancedMesh(lump(0.7, 3), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR }), 1200);
   field.count = 0; field.castShadow = true; field.frustumCulled = false; scene.add(field);
   // (wave 6) real stones: dressed/drafted ashlars and rough blocks — same materials (and programs) as props / field
   const ashGeo = ashlarGeometry(), roughGeo = roughGeometry();
@@ -2442,7 +2443,7 @@ export function createStages(ctx) {
     ['#CDBB94', '#CDBB94', '#BFAE88', '#BFAE88', dark, '#CDBB94', '#CDBB94', dark].forEach((h, i) => ropes.setColorAt(i, rc.set(h)));
     const blockMat = new THREE.MeshStandardMaterial({ color: '#D8C9A6', roughness: 0.85 });
     const block = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.0, 1.3), blockMat); block.castShadow = false; scene.add(block); block.visible = false;
-    const fieldBlock = new THREE.IcosahedronGeometry(0.85, 0), boxBlock = ashGeo;   // (wave 6: a real ashlar on the hook)
+    const fieldBlock = lump(0.85, 3), boxBlock = ashGeo;   // (wave 6: a real ashlar on the hook)
     return { g, base, wheel, tilt, legs, ropes, block, blockMat, fieldBlock, boxBlock, st: null, H: 20, t: 0, aP: 0.15, aW: 0.4, wheelA: 0, ropeL: 5, walking: 0, placeX: 0, placeZ: 0, fwd: new THREE.Vector2(0, 1) };
   })();
   function legsGeo(H) {

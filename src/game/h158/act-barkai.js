@@ -133,7 +133,7 @@ export const BARKAI_ACT = {
       dispose() { zmanHold(null); restoreFov(); quiet(false); },
     };
     function restoreFov() { try { if (fov0) { X.camera.fov = fov0; X.camera.updateProjectionMatrix(); } } catch (e) { /* */ } }
-    function aimOf() { const d = dirOf(D.yaw); return [B.eye[0] + d.x * 120, B.eye[1] - 14, B.eye[2] + d.z * 120]; }
+    function aimOf() { const d = dirOf(D.yaw); return [B.eye[0] + d.x * 120, B.eye[1] - 14 + (E ? 20 * Math.min(1, (D.zoom - 1) / 0.6) : 0), B.eye[2] + d.z * 120]; }   // (nearer: the gaze rises to the hills)
     function hintFor(A) { A.hint = D.phase === 'barkai' ? 'ימין: הזיזו את המבט לאורך האופק. שמאל: משקפת. קראו "ברקאי" כשהאור מגיע לחברון' : D.phase === 'lamb' ? 'ימין: האבוקה על הטלה. שמאל: לסובב. בחרו את התמים' : D.phase === 'cup' ? 'שמאל: החזיקו את כוס הזהב בטבעת שליד פי הטלה' : D.phase === 'blast' ? 'שלוש תקיעות לפתיחת השערים: הקישו כשהממונה מסמן' : ''; }
     function callBtn(A) { const R = A.right(); return { x: R.x, y: R.y - 10 }; }
     function pickBtn(A, i) { const l = lambs[i]; if (!l) return null; const s = A.scr(l.position.x, FL - 0.4, l.position.z); return { x: s.x, y: s.y + 26 }; }

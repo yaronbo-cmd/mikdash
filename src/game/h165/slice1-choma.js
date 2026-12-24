@@ -10,12 +10,12 @@ import { go } from '../olam/tnu-mesi.js';   // ── tzevet-8 ──
 import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
 import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
-import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
+import { createDmut, GOVA, CREW_K, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export function makeSlice1Ch(A, X) {
-  const G = A.G, H0 = GOVA.adam * 1.25, S = { t: 0, crew: [], said: {}, apex: new THREE.Vector3(), init: false };
+  const G = A.G, H0 = GOVA.adam * CREW_K, S = { t: 0, crew: [], said: {}, apex: new THREE.Vector3(), init: false };
   const ropeM = new THREE.MeshStandardMaterial({ color: '#B08A58', roughness: 0.85 });
   const rg = new THREE.CylinderGeometry(0.09, 0.09, 1, 6, 1); rg.translate(0, 0.5, 0); rg.rotateX(Math.PI / 2);
   const rope = new THREE.Mesh(rg, ropeM); rope.castShadow = true; rope.frustumCulled = false; rope.visible = false; G.add(rope);

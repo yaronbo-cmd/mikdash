@@ -9,7 +9,7 @@
  *   createPourView(X, lv, sim, o) → { G, frame(dt, S), word, ring, burst, sfx, dropStone(i), stoneUp(i), setReed(j, clogged), dispose }
  *   POUR3D = { init, sync, frame, rest, owns }   the world's hooks (world.js): the patches and stains he left, from the save's marks
  */
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { swapDmut, GOVA } from '../dmuyot/index.js';   // ── m168d ──
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NX, NZ, DX, W, D, H, X0, Z0, N, T, cellX, cellZ, mulberry32, stoneHeightAt, stoneRadiusScale } from './sim.js';
 import { LEVELS, frameOf, yawOf, toWorld, REED_R, REED_H, patchR, patchSeed, patchK } from './pourlv.js';
@@ -191,7 +191,7 @@ export function createPourView(X, lv, sim, o = {}) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
     const pivot = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p); return p; };
     const legL = pivot(-0.2, 1.38), legR = pivot(0.2, 1.38), armL = pivot(-0.52, 2.55), armR = pivot(0.52, 2.55);
-    swapDmut(g, POUR_IDS[(PN++) % POUR_IDS.length], { face: '+z', height: 3.0, y: 0 });
+    swapDmut(g, POUR_IDS[(PN++) % POUR_IDS.length], { face: '+z', height: GOVA.adam, y: 0 });
     return { g, body, legL, legR, armL, armR, walk: 0 };
   }
   function poseWalk(f, phase, amt) { const s = Math.sin(phase) * 0.55 * amt; f.legL.rotation.x = s; f.legR.rotation.x = -s; f.body.position.y = Math.abs(Math.cos(phase)) * 0.06 * amt; }

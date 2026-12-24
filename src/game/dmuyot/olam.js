@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
 import { terrainH } from '../../world.js';
 import { kliMesh, kelimOn } from './kelim.js';
+import { tied, startCaravans, chamorimOn } from './chamorim.js';   // ── bamai-30 ──
 
 export function olamOn() {
   try { return kelimOn() && new URLSearchParams(location.search).get('olam') !== '0'; } catch (e) { return false; }
@@ -52,7 +53,7 @@ export function startOlam(root, groundFn = null) {
   const ready = [];
   for (const [file, x, z, h, yaw, st, extra] of all) {
     const fix = !!(extra && extra.fix), k = fix ? 1 + 0 * rnd() : 1 + (rnd() - 0.5) * 0.12, tn = fix ? 0 * rnd() : (rnd() - 0.5) * 0.3;
-    const g = own5(file, h * k, yaw + tn) || kliMesh(NAME5[file] || file, { h: h * k, yaw: yaw + tn + (file === 'c75-agala' ? Math.PI / 2 : 0) });
+    const g = (chamorimOn() && /^k1[234]-/.test(file) ? tied(file, h * k, yaw + tn) : null) || own5(file, h * k, yaw + tn) || kliMesh(NAME5[file] || file, { h: h * k, yaw: yaw + tn + (file === 'c75-agala' ? Math.PI / 2 : 0) });
     if (st) g.userData.st = st;
     g.position.set(x, terrainH(x, z) - 0.05, z);   // (until the site answers: then the ground as the site SHOWS it — the hill's cut, the fill)
     g.userData.olam = file;
@@ -77,7 +78,7 @@ export function startOlam(root, groundFn = null) {
     let y = null; try { y = groundFn ? groundFn(x, z) : null; } catch (e) { y = null; }
     return Number.isFinite(y) ? y : terrainH(x, z);
   };
-  FLOOR = floorAt;
+  FLOOR = floorAt; startCaravans(root, floorAt);   // ── bamai-30 ──
   const near2 = (O.near || 200) ** 2;
   const cull = () => {
     const c = globalThis.__T && globalThis.__T.camera; if (!c) return;

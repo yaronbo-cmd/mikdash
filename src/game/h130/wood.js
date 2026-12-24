@@ -110,6 +110,10 @@ export const WOOD_ACT = {
     const orient = (g, roll) => { g.rotation.order = 'YXZ'; g.rotation.set(roll, YAW, 0); };
     // ── the figures: the kohen with his mallet; the second kohen checking a log of his own (a mallet, on the beat); level 3's sawyers
     try { X.kohen(true); if (X.hero && X.hero.setTool) X.hero.setTool('wood'); } catch (e) { /* */ }
+    // ── bamai-2 ── (his hands on the log: both of them roll it and carry it, and between taps the left one rests on the bark)
+    X.hands(() => {
+      if (typeof A === 'undefined' || !log || !X.hero || !X.hero.mesh) return null; const h = X.hero.mesh.position, u = U, s0 = clamp((h.x - tx) * u[0] + (h.z - tz) * u[1] + log.L / 2 - A.off, 0.5, log.L - 0.5), w = A.w7, both = w && (w.mode === 'roll' || w.mode === 'carry'), a = atS(s0 + (both ? -0.42 : -0.3)), b = atS(s0 + 0.42);
+      const side = (h.x - a.x) * -u[1] + (h.z - a.z) * u[0] > 0 ? 1 : -1; return { L: side > 0 ? a : both ? b : a, R: both ? (side > 0 ? b : a) : null, axis: { x: u[0], y: 0, z: u[1] } }; });
     const B = createBeat(X), gang = createGang(X);
     const sec = W5.second, ownAt = [sec[0] + OWN.dx, sec[1] + OWN.dz];
     const ownG = new T.Group(); root.add(ownG);
@@ -183,7 +187,7 @@ export const WOOD_ACT = {
       down(f) {
         if (A.busy || A.phase !== 'look' || A.fl) return;
         const k = pick(f); if (!k) return;
-        A.fl = f.id; f.w = { s: k.s, band: k.band, ax: k.ax, ay: k.ay, len: k.len, mode: null, rot0: S.rot, peeled: 0 };
+        A.fl = f.id; f.w = { s: k.s, band: k.band, ax: k.ax, ay: k.ay, len: k.len, mode: null, rot0: S.rot, peeled: 0 }; A.w7 = f.w;
         X.hand(null);
       },
       move(f) {
@@ -201,7 +205,7 @@ export const WOOD_ACT = {
         else if (w.mode === 'chalk' && !w.peeled && Math.abs(ac) > 34) { w.peeled = 1; chalk(w.s); }
       },
       up(f) {
-        const w = f.w; if (!w || A.fl !== f.id) return; A.fl = null; V.scrape(0);
+        const w = f.w; if (!w || A.fl !== f.id) return; A.fl = null; A.w7 = null; V.scrape(0);
         if (!w.mode && f.moved <= K.TAP) { tap(w.s); return; }
         if (w.mode === 'carry') {
           A.carry = 0; greens.clean.visible = greens.out.visible = false;

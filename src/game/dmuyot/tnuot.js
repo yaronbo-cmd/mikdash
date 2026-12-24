@@ -57,6 +57,7 @@ export function cutActs(C) {
 export const CUT = Object.freeze({
   idle: 't-stand', hammer: 't-blow', dig: 't-blow', push: 't-haul', pull: 't-tug', climb: 't-tread', carry: 't-load',
   kneel: 't-knee', bent: 't-bent', sit: 't-sit', sweep: 't-ash', greet: 't-greet', bless: 't-bless', signal: 't-sign', horn: 't-horn',
+  point: 't-sign', grind: 't-bent', 'bent work': 't-bent',   // ── bamai-9 ──
 });
 /** how far back the whole man leans about his heels in an act (radians) */
 export const LEAN = Object.freeze({ pull: -0.27 });

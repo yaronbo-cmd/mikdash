@@ -7,14 +7,14 @@
  * touch, marker and line of build 165 lands on the clod it names. ?slice1=0: build 165's board. ── /prusa1 ── */
 import { go } from '../olam/tnu-mesi.js';   // ── tzevet-8 ──
 import * as THREE from 'three';
-import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
+import { createDmut, GOVA, CREW_K, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 const TNU = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
 export const SLAB = { s: 0.55, D: 5 };   // a clod's size in amot, the slab's depth
 
 export function makeSlice1Ml(A, X, F, W, H, CELL) {
-  const G = A.G, s = SLAB.s, D = SLAB.D, H0 = GOVA.adam * 1.25, S = { t: 0, crew: [], said: {}, key: '', queue: [] };
+  const G = A.G, s = SLAB.s, D = SLAB.D, H0 = GOVA.adam * CREW_K, S = { t: 0, crew: [], said: {}, key: '', queue: [] };
   const c0 = { x: F.o.x + F.a.x * W * s / 2, z: F.o.z + F.a.z * W * s / 2 };
   const y0 = A.ground(F.o.x + F.a.x * 2, F.o.z + F.a.z * 2) - 0.3;   // the valley's floor: the slab's foot
   /** a world point of the slab: x along the section (cells), y up (cells), b out of the back (amot; D = the front face) */

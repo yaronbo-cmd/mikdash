@@ -12,6 +12,7 @@
  *     twin: () => TW, onDone(): the stage is built })
  *   D.owns() · D.acting() · D.start() · D.frame(ms) · D.marks() (twin's markers) · D.goal() (the compass) · D.goTo() · D.state()
  */
+import { BAMAI } from '../dmuyot/index.js';   // ── bamai-2 ──
 import { kavana, kavanaHide } from '../olam/kavana.js';
 import { mabatOn, beacon } from '../olam/mabat.js';   // ── mabat ── ── /mabat ──   // ── kavana ── ── /kavana ──
 import { saveKey } from '../savekey.js';   // ── b131 ── ── /b131 ──
@@ -937,6 +938,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     sparks(x, y, z, n = 10) { try { S0.sparkBurst(x, y, z, n, 5, 6); } catch (e) { /* */ } },
     end: (res) => endAct(res),
     // ── h115 ── (ירון 10.11: the figure out where it has no work, the brief's figure rule) the kohen hidden for this act; back at its end ── /h115 ──
+    hands(fn) { try { if (S0.hero.hands) S0.hero.hands(BAMAI ? fn : null); } catch (e) { /* */ } },   // ── bamai-2 ── (fn() → { R, L, axis, look, stay }: his hands on the thing; let go at the act's end)
     kohen(v) { KOH.off = !v; try { S0.hero.show(!!v); } catch (e) { /* */ } },
     // ── h114 ── (ירון 9.11: an exact stop "צריך להיות תגובה מרגשת כמו 'הסתת רמה 4' — זה דופמין מדויק") the perfect moment: the level-up's
     // own stamp, fanfare and buzz, a fountain of sparks where it happened and a short shake ── /h114 ──
@@ -1016,6 +1018,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { OV.pins.clear(); OV.pin0 = new Map(); LOOK.swallow = null; lookReset(); } catch (e) { /* */ }
     QK.run = 0;   // ── h120 ── ── /h120 ──
     if (act) { const a0 = act; act = null; log('act again', mission.id); call(a0.end, {}); polarUp(false); }   // ── h129 ── (closing round: an act begun again over one still on — the probes' vaultN, the first act after a skip during the stage's opening — left the first one's centering, stone and masons standing in the arch's picture: the old one ends first) ── /h129 ──
+    X.hands(null);   // ── bamai-2 ──
     try { act = A.make(mission, X) || {}; } catch (e) { console.warn('[h109] make', mission.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); act = null; phase = 'walk'; M.done({ stars: 1 }); syncMount(false); openMission(); return; }
     act.t = 0;
     // ── h114 ── the act's ground kept clear of the carts and the passing crews (ירון 9.11: an ox cart drove into the paving); a pack's
@@ -1043,7 +1046,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const m = mission, a = act;
     const stars = res.stars != null ? res.stars : starsOf(res.q || 0);
     log('end', m.id, 'stars', stars, res.lost ? 'LOST' : '');
-    line(''); hand(null); meter(null); count(null);
+    line(''); hand(null); meter(null); count(null); X.hands(null);
     // the result in the world first (the act's own last beat), then the stars and the work's end points (the old JOB_END)
     const J = o.juice && o.juice();
     const E = endAt(res.at, (() => { try { return a.at ? a.at() : null; } catch (e) { return null; } })()), at = E.world;   // ── h128 ── (B1: the stars at the act's own point; the pull-back at a world point) ── /h128 ──

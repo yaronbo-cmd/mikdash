@@ -21,6 +21,7 @@ import { attachHeroKlei } from './game/dmuyot/hero-klei.js';   // ── m168j �
 import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168o ── (the site's workers: Meshy figures)
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
+import { HERO_K } from './game/dmuyot/gova.js';   // ── bamai-1 ──
 import { KELIM } from './game/olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 const CG = (() => {
   const K = 24, R0 = -12, R1 = 23, NR = R1 - R0 + 1, PITS = G_BOOK.pits, NC = K * NR, N = NC + PITS.length;
@@ -897,7 +898,7 @@ const GHOST_SOFT = new THREE.Color(1.15, 0.95, 0.62);  // the chapter showcase: 
    Sources for the look: barefoot on the Temple Mount (Berakhot 9:5, "לא יכנס להר הבית ... במנעלו"); the Herodian ashlar's
    drafted margins and flat boss (the stones of the Western Wall, archaeology); the tools (mallet, hammer, chisel, pick,
    wedges, plumb line): illustration of Roman-period masonry. The tunic, head cloth and sash: illustration. */
-const HERO_S = 1.6;
+const HERO_S = HERO_K;   // ── bamai-1 ── (dmuyot/gova.js; ?gova=0 = 1.6)
 const HIDE_BODY = '(b < 15.5 || (b > 31.5 && b < 37.5))';   // ── m168 ── the old body's bones (dmuyot/hero-dmut.js BODY_BONES): 0–15 body, 32–37 beards, lids, avnet, belt ── /m168 ──
 const HJ = {   // joints in model space (bind pose)
   hips: [0, 1.15, 0], waist: [0, 1.62, 0], neck: [0, 3.0, 0], shL: [0.5, 2.7, 0], elL: [0.5, 2.1, 0], wrL: [0.5, 1.55, 0],
@@ -3066,7 +3067,7 @@ export function createStages(ctx) {
   scene.add(hero.mesh, hero.ring);
   // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body.
   // While building he wears the work clothes, not the priestly garments (osef-he.md §7, approved 30.11): the Meshy 'naar-avoda'
-  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke) }) : null;
+  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke || hero.gripping) }) : null;
   try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
   try { if (HD) globalThis.__HERO_KLEI = attachHeroKlei({ HB, HD }); } catch (e) { /* */ }   // ── m168j ── (?klei=0: the old code tools)
   // ── /m168 ──
@@ -3896,6 +3897,48 @@ export function createStages(ctx) {
     hD.copy(PZ.WR).add(PZ.WL).multiplyScalar(0.5); m2w(hD, H120R.hand);
   }
   // ── /h120 ──
+  // ── bamai-2 ── HIS HANDS ARE ON THE THING (the wheel turned, the pole rose and the bar slid while he stood by with hanging arms).
+  // hands(fn): fn() → { R, L: a world point of the grip (or null: that arm rests), axis: the held thing's direction, look, stay: his feet do
+  // not move } each frame. The arms ease in and out; he bends and lowers himself to a far or a low point, and only then steps to it.
+  const HNDS = { fn: null, w: [0, 0], P: [new THREE.Vector3(), new THREE.Vector3()], Q: [new THREE.Quaternion(), new THREE.Quaternion()], bow: 0, drop: 0, sh: new THREE.Vector3(), d: new THREE.Vector3(), y: new THREE.Vector3(), ax: new THREE.Vector3(), look: new THREE.Vector3(), home: null };
+  function handsHold(dt, moving) {
+    let q = null; if (HNDS.fn && !moving) { try { q = HNDS.fn(); } catch (e) { q = null; } }
+    const arm = HL.up + HL.fore + HL.palm - 0.06, c = Math.cos(hero.yaw), s = Math.sin(hero.yaw); let bow = 0, drop = 0, mx = 0, mz = 0, n = 0;
+    for (let i = 0; i < 2; i++) {
+      const tg = q ? (i ? q.L : q.R) : null, on = !!(tg && Number.isFinite(tg.x));
+      HNDS.w[i] += ((on ? 1 : 0) - HNDS.w[i]) * (1 - Math.exp(-dt * (on ? 8 : 5))); if (!on && HNDS.w[i] < 0.01) HNDS.w[i] = 0;
+      if (!on) continue;
+      const P = w2m(tg, HNDS.P[i]); shoulderAt(i ? 1 : -1, HNDS.drop, HNDS.bow, 0, 0, 0, HNDS.sh);
+      const d = HNDS.d.copy(P).sub(HNDS.sh), L = d.length() || 1, miss = L - arm;
+      // (a low thing: he bends and goes down to it; a far one: he leans, and the rest is a step)
+      if (miss > 0) { bow = Math.max(bow, Math.min(0.75, HNDS.bow + miss * 0.9)); if (d.y < -0.7) drop = Math.max(drop, Math.min(0.42, HNDS.drop + miss * 0.5)); } else { bow = Math.max(bow, HNDS.bow + miss * 0.25); drop = Math.max(drop, HNDS.drop + miss * 0.25); }
+      const far = Math.hypot(d.x, d.z) - 0.8; if (miss > 0.12 || far > 0.35) { mx += d.x; mz += d.z; n++; }
+      // the hand: its fingers along the reach, its grip along the thing
+      const ax = HNDS.ax; if (q.axis) { ax.set(q.axis.x * c - q.axis.z * s, q.axis.y, q.axis.x * s + q.axis.z * c).normalize(); } else ax.set(i ? -1 : 1, 0, 0);
+      const y = HNDS.y.copy(d).multiplyScalar(-1 / L); y.addScaledVector(ax, -y.dot(ax)); if (y.lengthSq() < 0.04) y.set(0, 1, 0).addScaledVector(ax, -ax.y); y.normalize();
+      if (ax.z < 0) ax.multiplyScalar(-1);
+      frameQ(y, ax, HNDS.Q[i]); P.addScaledVector(y, HL.palm);
+    }
+    const kb = 1 - Math.exp(-dt * 6); HNDS.bow += (clamp(bow, 0, 0.75) - HNDS.bow) * kb; HNDS.drop += (clamp(drop, 0, 0.42) - HNDS.drop) * kb;
+    if (n && !q.stay && !q.feet && !hero.step && !hero.path && HNDS.w[0] + HNDS.w[1] > 0.5) {   // (a step to the thing: slowly, on the same floor, never more than 2.5 amot from his place)
+      const L = Math.hypot(mx, mz) || 1, v = Math.min(1.6 * dt, 0.05), x = hero.x + (mx * c + mz * s) / L * v, z = hero.z + (-mx * s + mz * c) / L * v, H = HNDS.home || (HNDS.home = { x: hero.x, z: hero.z });
+      if (Math.hypot(x - H.x, z - H.z) < 2.5 && Math.abs(groundAt(x, z) - groundAt(hero.x, hero.z)) < 0.25) { hero.x = x; hero.z = z; hero.walkAmt = Math.max(hero.walkAmt, 0.35); }
+    }
+    // (feet: his place goes with the thing — a bar pushed, a load drawn: he walks after it, step by step, no more than a man's pace)
+    if (q && q.feet && !hero.step && !hero.path) {
+      const dx = q.feet.x - hero.x, dz = q.feet.z - hero.z, L = Math.hypot(dx, dz);
+      if (L > 0.04) { const v = Math.min(L, Math.min(7, 2.2 + L * 1.5) * dt); hero.x += dx / L * v; hero.z += dz / L * v; hero.ph += v / (2.2 * HERO_S) * Math.PI * 0.5; hero.walkAmt = Math.min(0.8, hero.walkAmt + dt * 5); }
+      if (Number.isFinite(q.feet.yaw)) { let d = q.feet.yaw - hero.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); hero.yaw += d * Math.min(1, dt * 6); }
+    }
+    const w0 = HNDS.w[0], w1 = HNDS.w[1], w = Math.max(w0, w1); if (w <= 0) return;
+    PZ.bow = lerp(PZ.bow, Math.max(PZ.bow, HNDS.bow), w); PZ.drop = lerp(PZ.drop, Math.max(PZ.drop, HNDS.drop), w); PZ.twist = lerp(PZ.twist, 0, w); PZ.roll = lerp(PZ.roll, 0, w);
+    if (w0 > 0) { const e = w0 * w0 * (3 - 2 * w0); PZ.WR.lerp(HNDS.P[0], e); PZ.QR.slerp(HNDS.Q[0], e); }
+    if (w1 > 0) { const e = w1 * w1 * (3 - 2 * w1); PZ.WL.lerp(HNDS.P[1], e); PZ.QL.slerp(HNDS.Q[1], e); }
+    PZ.poleR.lerp(POLE_R, w0); PZ.poleL.lerp(POLE_L, w1);
+    if (!moving) { const wf = w * (1 - Math.min(1, hero.walkAmt * 1.6)); PZ.FL.lerp(hA.set(0.26, 0.13, 0.28), wf); PZ.FR.lerp(hA.set(-0.27, 0.13, -0.22), wf); }
+    if (q) PZ.look = q.look ? w2m(q.look, HNDS.look) : HNDS.look.copy(HNDS.P[w0 >= w1 ? 0 : 1]).add(HNDS.P[w0 >= w1 ? (w1 > 0.3 ? 1 : 0) : (w0 > 0.3 ? 0 : 1)]).multiplyScalar(0.5);
+  }
+  // ── /bamai-2 ──
   function poseCarry(S, t) {
     // bend at the knees, both hands under the stone, lift it to the chest (the beat), and set it down again
     const tC = S.K.tC, tE = S.K.tE;
@@ -4126,7 +4169,7 @@ export function createStages(ctx) {
     }
     const stepD = H.px === undefined ? 0 : Math.hypot(H.x - H.px, H.z - H.pz); H.px = H.x; H.pz = H.z;
     const gyL = gy + TW.lift + (H120R.lift || 0);   // ── site15 ── (on the treadwheel's bottom tread: no edge there)   // ── h120 ── (+ a ladder's rung: H120R.lift) ── /h120 ──
-    if (Math.abs(gyL - H.y) > 1.05 + 2.2 * stepD && !H.door) { H.edgeT = 0.14; if (H.edgeF > 0.5) dustBurst(H.x, gy + 0.5, H.z, 6, 3, 2, 1); }
+    if (Math.abs(gyL - H.y) > 1.05 + 2.2 * stepD && !H.door) { H.edgeT = 0.14; if (H.edgeF > 0.5) { if (HERO_K < 1) dustBurst(H.x, gy + 0.15, H.z, 3, 1.4, 0.6, 0.45); else dustBurst(H.x, gy + 0.5, H.z, 6, 3, 2, 1); } }
     H.edgeT = Math.max(0, (H.edgeT || 0) - dt);
     H.edgeF = clamp((H.edgeF === undefined ? 1 : H.edgeF) + ((edge || H.edgeT > 0 ? 0 : 1) - (H.edgeF === undefined ? 1 : H.edgeF)) * Math.min(1, dt * 22), 0, 1);
     H.y = gyL;   // ── site15 ── (inside the treadwheel: on the bottom tread, 1.2 over the crane's base)
@@ -4204,12 +4247,14 @@ export function createStages(ctx) {
       if (craftPosing() && !moving && !stepping && !H.gest) craftPose();   // ── site16 ── his hands on the saw / the cord
       poseEase(Math.min(1, dt * 11), Math.min(1, dt * (moving ? 30 : 14)));
     }
+    if (!H.stroke && !H120R.on && (HNDS.fn || HNDS.w[0] || HNDS.w[1])) handsHold(dt, moving);   // ── bamai-2 ──
     if (H120R.on && !H.stroke && !moving) h120Hold(H120R.on);   // ── h120 ── ── /h120 ──
     applyPose();
     // ── people7 ── he blinks every few seconds (the lids fold down from the top of the eyes)
     H.blinkT = (H.blinkT === undefined ? 2 : H.blinkT) - dt;
     if (H.blinkT <= 0) { H.blinkT = 2.4 + Math.random() * 3.6; H.blink = 0.17; }
     if (H.blink > 0) { H.blink -= dt; const b = Math.sin(clamp(1 - H.blink / 0.17, 0, 1) * Math.PI); HN.lids.scale.set(1, Math.max(0.02, b), 1); if (H.blink <= 0) HN.lids.scale.setScalar(1e-4); }
+    H.gripping = HNDS.w[0] > 0.6 || HNDS.w[1] > 0.6;
     H.toolIn = !!(H.stroke || H.step || H.armed || craftPosing() || (H.readyS && !moving && !stepping && !H.gest && H.idle < 1.6));   // ── tools21 ── (in his hand: a stroke, the arm, the ready pose a moment after it; else hung)
     toolsUpdate(H.stroke, dt);
     wpUpdate(dt);
@@ -4227,20 +4272,20 @@ export function createStages(ctx) {
     H.ring.scale.setScalar(HERO_S * 3.1 * (fv < 1 ? fv : 1) * (1 + comboV * 0.12));
     // after dark: the lantern (hung on the banker's post while he works there, in his left hand when he walks) and a thin
     // cool rim; a combo warms the rim to gold, brightens the ring and sends up motes
-    const lampOn = nightK > 0.02 && H.fade > 0.3;
+    const lampOn = nightK > (HERO_K < 1 ? 0.6 : 0.02) && H.fade > 0.3 && (HERO_K > 1 || (H.vis && H.mesh.visible));   // ── bamai-15 ── (by day it lay as a white half ball on the floor, also when he was not there)
     const atBanker = wp.state && wp.state !== 'quarry' && Math.hypot(wp.x - H.x, wp.z - H.z) < 5 * HERO_S && !moving;
     if (atBanker) { wpToWorld(0.72, 1.55, 0.3, hA); w2m(hA, HN.lamp.position); }
     else HN.lamp.position.set(0, -HL.palm, 0.02).applyQuaternion(PZ.QL).add(PZ.WL);
     HN.lamp.quaternion.identity();
     HN.lamp.scale.setScalar(lampOn ? 1 : 1e-4);
     const cv = comboV, fl = 0.9 + 0.1 * Math.sin(time * 17) * Math.sin(time * 5.3);
-    HB.U.uLamp.value.setRGB(7, 4.2, 1.5).multiplyScalar(nightK * fl);
+    HB.U.uLamp.value.setRGB(7, 4.2, 1.5).multiplyScalar(nightK * fl * (HERO_K < 1 ? (lampOn ? 0.4 : 0) : 1));
     HB.U.uRim.value.setRGB(0.12 * nightK + 0.7 * cv, 0.16 * nightK + 0.45 * cv, 0.26 * nightK + 0.1 * cv);
     H.ring.material.color.setRGB(1 + 0.6 * cv, 1 + 0.3 * cv, 1 - 0.2 * cv);
     if (lampOn) {
       hA.copy(HN.lamp.position).sub(HB.lampBind).add(HB.lampAt);
       m2w(hA, lampW);
-      glows.set(G_LANTERN, lampW.x, lampW.y, lampW.z, 2.6, cLantern, 0.75 * nightK * fl, 0.12);
+      glows.set(G_LANTERN, lampW.x, lampW.y, lampW.z, HERO_K < 1 ? 0.7 : 2.6, cLantern, (HERO_K < 1 ? 0.45 : 0.75) * nightK * fl, 0.12);
     } else glows.off(G_LANTERN);
     if (cv > 0 && H.fade > 0.5) {
       glows.set(G_AURA, H.x, H.y + 2.2 * HERO_S, H.z, 6.5 + 2.5 * cv, cAura, 0.05 + 0.1 * cv, 0);
@@ -4256,6 +4301,7 @@ export function createStages(ctx) {
   const heroApi = {
     // ── h120 ── rope(target | null, reach, lean): both hands on a rope toward target, held until rope(null); → the hands' world point
     rope: (target, reach = 0.5, lean = 0) => { if (!target) { H120R.on = null; return null; } const o = H120R.on && H120R.on.tg === target ? H120R.on : { tg: target, S: planStroke('pull', target, {}) }; o.reach = clamp(+reach || 0, 0, 1); o.lean = clamp(+lean || 0, 0, 1); H120R.on = o; return H120R.hand; },
+    hands: (fn) => { HNDS.fn = typeof fn === 'function' ? fn : null; HNDS.home = null; },   // ── bamai-2 ──
     lift: (y) => { H120R.lift = Math.max(0, +y || 0); hero.y = groundAt(hero.x, hero.z) + H120R.lift; hero.edgeT = 0; hero.ring.visible = !H120R.lift; },   // (on a ladder's rung y over the floor; 0: down)
     // ── /h120 ──
     walkTo: heroWalkTo, swing: heroSwing, place: heroPlace, show: (v) => { hero.vis = !!v; hero.mesh.visible = hero.ring.visible = !!v; if (!v) heroCancel(); },

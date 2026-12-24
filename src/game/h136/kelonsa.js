@@ -20,6 +20,8 @@ import { own, SH13 } from './world.js';
 import { award, extra, hurt, finish, V3, lens, voices13, ring, HANDS, dp } from './kit13.js';
 import { fingers } from '../h113/acts.js';
 
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { barHands } from '../dmuyot/yadayim.js';
 const S13 = BOOK.s13, KS = S13.kelonsa, FR = S13.front, HW = S13.heichalWall, RAD = Math.PI / 180;
 export const SEC_COL = Object.freeze(['#78B4F0', '#F0C850', '#D08CF0']);   // each wall section's colour: its waiting pole's ring and its band on the front
 export const KT = Object.freeze({ FOV: 44, GRIP: 34, CHOOSE: [[-86.5, 74, 28], [-86.5, 60, -14]], PICK_R: 70 });   // (the choice: from over the hall's south end, inside it — z 38 was in the wing's wall)
@@ -116,6 +118,11 @@ function make(m, X) {
     own('pole' + S.cur, true); buildRail(S.cur); buildScaffold(S.cur); buildWaiting();
     // (level 1: the place's shadow — where the locked pole lies)
     ghost.visible = lv === 1; ghost.scale.set(KS.len, 2 * KS.r, 2 * KS.r); ghost.position.set((KS.lock.w + KS.lock.e) / 2, KS.y, S.cur);
+    // ── bamai-2 ── (behind the pole, his face to us, both hands on its strap: he slides it)
+    if (HERO_K < 1) {
+      try { X.stages.hero.place({ x: -86.5, z: S.cur - KS.r - 0.75, face: [-86.5, S.cur] }); } catch (e) { /* */ }
+      X.hands(barHands({ at: () => (S.cur == null ? null : { x: poleG.position.x, y: KS.y - KS.r * 0.4, z: S.cur - KS.r * 0.85 }), axis: { x: -1, y: 0, z: 0 }, gap: 1.0 }));
+    } else
     try { X.stages.hero.place(TNU_CUT ? { x: HW.x1 + 1.8, z: S.cur + KS.r + 1.2, face: [-86.5, S.cur] } : { x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }   // ── ayin 9–15 ── (the physics eye: the pole ran through his legs and his back was in the wall: he stands clear of both) ── /ayin ──
   }
   gear();

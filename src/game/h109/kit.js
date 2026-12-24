@@ -90,13 +90,14 @@ export function createGang(X) {
         if (u < 0.52) { const v = ease(u / 0.52); r = lerp(hit, top, v); bow = lerp(0.55, 0.04, v); }
         else if (u < 0.66) { const v = (u - 0.52) / 0.14; r = lerp(top, hit, v * v); bow = lerp(0.04, 0.58, v * v); }
         else { const v = (u - 0.66) / 0.34; r = hit + Math.sin(v * Math.PI) * 0.1; bow = 0.55; }
-        const hitNow = w.lastU < 0.66 && u >= 0.66; w.lastU = u;
+        const hitNow = w.lastU < 0.66 && u >= 0.66; w.lastU = u; a.hit7 = u;   // ── bamai-7 ──
+       
         if (w.role === 'pick') { a.arm[0] = a.armT[0] = r; a.arm[2] = a.armT[2] = r; a.arm[1] = a.armT[1] = -0.12; a.arm[3] = a.armT[3] = -0.12; a.tilt = a.tiltT = -r + 0.35; }
         else { a.arm[2] = a.armT[2] = r; a.arm[3] = a.armT[3] = -0.1; a.arm[0] = a.armT[0] = 0.98; a.arm[1] = a.armT[1] = -0.34; a.tilt = a.tiltT = -r + 0.2; bow *= 0.6; }
         a.bow = a.bowT = bow;
         if (hitNow) {
           const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw), x = a.x + fx * 1.7, z = a.z + fz * 1.7;
-          if (w.dust) X.dust(x, X.ground(x, z) + 0.4, z, 3, 1.6);
+          if (w.dust && !a.rest7) X.dust(x, X.ground(x, z) + 0.4, z, 3, 1.6);
           if (w.onHit) try { w.onHit(w); } catch (e) { /* */ }
         }
       } else if (w.role === 'pull' || w.role === 'push') {

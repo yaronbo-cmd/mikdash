@@ -15,10 +15,11 @@
  *   createFigGate({ THREE, camera, scene, actors: () => actors.js API, workers(fn | null), hero: { xyz(), show(v), keep() }, pose: (u) => { p, t, fov } | null })
  *   → { begin(focus), step(dt, focus), end(), report(), stats() } */
 import { FIGS } from '../../actors.js';
+import { GOVA } from '../dmuyot/gova.js';   // ── bamai-1 ──
 try { globalThis.__FIGS = FIGS; } catch (e) { /* (the probes' eyes) */ }
 
 const GATE_OLD = () => { try { return new URLSearchParams(location.search).get('gate') === 'old'; } catch (e) { return false; } };   // ── prusa1 ──
-const H = 3.9, R = 0.55, U2 = 0.3, EVERY = 0.25, STILL = 0.3;   // ── h132 ── (STILL: the act's camera at rest that long after a look's turn before the gate reads again) ── /h132 ──
+const H = GOVA.adam, R = 0.55, U2 = 0.3, EVERY = 0.25, STILL = 0.3;   // ── h132 ── (STILL: the act's camera at rest that long after a look's turn before the gate reads again) ── /h132 ──
 
 export function createFigGate(o) {
   const T = o.THREE;

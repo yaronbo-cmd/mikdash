@@ -9,11 +9,11 @@
  *  · יואב's few words at the moments that matter (start, first wrap, too fast, the bed, parked).
  * ?slice1=0: build 165's act as it was. ── /prusa1 ── */
 import * as THREE from 'three';
-import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
+import { createDmut, GOVA, CREW_K, dmutOn } from '../dmuyot/index.js';
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export function makeSlice1Hv(A, X) {
-  const G = A.G, H0 = GOVA.adam * 1.25, S = { t: 0, crew: [], said: {}, last: { wraps: 0 }, rollers: [], rollS: 0 };
+  const G = A.G, H0 = GOVA.adam * CREW_K, S = { t: 0, crew: [], said: {}, last: { wraps: 0 }, rollers: [], rollS: 0 };
   // ── the rope: 28 short pieces (one instanced mesh), laid every frame along a sagging curve ──
   const N = 28, ropeM = new THREE.MeshStandardMaterial({ color: '#B08A58', roughness: 0.85 });
   const rg = new THREE.CylinderGeometry(0.11, 0.11, 1, 6, 1); rg.translate(0, 0.5, 0); rg.rotateX(Math.PI / 2);

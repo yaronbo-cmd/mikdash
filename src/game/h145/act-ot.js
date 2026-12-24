@@ -14,7 +14,7 @@
  *    nothing to fix → "יבש" (40). */
 import { paintBowl, seaSponge, rubStone, reedBrush } from '../olam/tnu-melacha.js';   // ── tzevet-10 ──
 import { OR } from '../olam/tnu-or.js';
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { swapDmut, GOVA } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
 import { makeWord, along, BRUSH } from './m-ot.js';
 import { TABLETS, tabletAt, B3 } from './ring.js';
@@ -262,7 +262,7 @@ export const OT_ACT = {
     /* ═════════ 3. the border works: the foreigner (5 s) ═════════ */
     function figure(mat) {
       const g = new T.Group(); const body = new T.Object3D(); body.position.y = 0.85; g.add(body);   // ── m168o ── (old cylinder body deleted: only the pivots the act moves; the Meshy person below)
-      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: 2.2, y: 0 }); return g;   // ── m168d ── a Meshy person
+      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: GOVA.adam, y: 0 }); return g;   // ── m168d ── a Meshy person
     }
     function nakhriRun() {
       plane.position.set(...W3P(0, 0.505, 1.0));

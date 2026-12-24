@@ -20,7 +20,7 @@
 import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
 import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
-import { createDmut, idFor, GOVA, dmutOn } from '../dmuyot/index.js';
+import { createDmut, idFor, GOVA, CREW_K, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
 
 export const slice1On = () => { try { return new URLSearchParams(location.search).get('slice1') !== '0'; } catch (e) { return true; } };
@@ -206,7 +206,7 @@ export function makeSlice1(A, X, getM) {
   // ── the people around: two masons at a second shelf (left, beyond), and a carrier going to and fro ──
   function people() {
     if (!dmutOn()) return;
-    const H0 = GOVA.adam * 1.25;   // (they stand nearer the camera's scale of the player's kohen, who is drawn 1.6 × life)
+    const H0 = GOVA.adam * CREW_K;   // (they stand nearer the camera's scale of the player's kohen, who is drawn 1.6 × life)
     const spots = [{ u: -14.5, v: 5.5, face: 0.9 }, { u: -19.5, v: 12, face: 2.2 }];
     spots.forEach((s, k) => {
       const p = w2(s.u, s.v), y = A.ground(p.x, p.z);
@@ -231,7 +231,7 @@ export function makeSlice1(A, X, getM) {
   //  in a bubble over his head (a word, not a lecture). ──
   function partner() {
     if (!dmutOn()) return;
-    const H0 = GOVA.adam * 1.25, q = w2(K.halfL + (CUT012 ? 0.45 : 1.2), K.D / 2 - 2.5 * K.unit + 0.6)   /* ── bitul 0–2 ── (the physics eye 23.12: 0.3 amot from the slab's edge, a foot over the drop; now a full amah in) ── /bitul ── */, c = w2(0, K.D / 2 - 2.5 * K.unit);
+    const H0 = GOVA.adam * CREW_K, q = w2(K.halfL + (CUT012 ? 0.45 : 1.2), K.D / 2 - 2.5 * K.unit + 0.6)   /* ── bitul 0–2 ── (the physics eye 23.12: 0.3 amot from the slab's edge, a foot over the drop; now a full amah in) ── /bitul ── */, c = w2(0, K.D / 2 - 2.5 * K.unit);
     const F = createDmut('banai-chason', { scene: G, height: H0, act: 'idle' });   // (a worker, not a young kohen)
     F.root.position.set(q.x, S.top, q.z); F.root.rotation.y = Math.atan2(c.x - q.x, c.z - q.z);
     F.ready.then(() => { F.play('idle'); hammerIn(F); });
@@ -250,7 +250,7 @@ export function makeSlice1(A, X, getM) {
   function bubbleFrame() {
     const M8 = S.mate; if (!M8 || !M8.el) return;
     if (S.t > M8.until) { M8.el.style.opacity = '0'; return; }
-    try { const v = new THREE.Vector3(); M8.F.root.getWorldPosition(v); v.y += GOVA.adam * 1.25 + 0.9; v.project(X.camera); const W = innerWidth, H = innerHeight; M8.el.style.left = ((v.x + 1) / 2 * W) + 'px'; M8.el.style.top = ((1 - v.y) / 2 * H) + 'px'; M8.el.style.display = v.z < 1 ? 'block' : 'none'; } catch (e) { /* */ }
+    try { const v = new THREE.Vector3(); M8.F.root.getWorldPosition(v); v.y += GOVA.adam * CREW_K + 0.9; v.project(X.camera); const W = innerWidth, H = innerHeight; M8.el.style.left = ((v.x + 1) / 2 * W) + 'px'; M8.el.style.top = ((1 - v.y) / 2 * H) + 'px'; M8.el.style.display = v.z < 1 ? 'block' : 'none'; } catch (e) { /* */ }
   }
   /** the child struck: the partner swings in the same beat (on the stone beside the line, never on the child's wedge) */
   function mateBlow(clean) {

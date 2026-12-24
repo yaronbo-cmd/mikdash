@@ -8,7 +8,7 @@
 import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';   // ── prusa1 ──
 import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool in a worker's hand: a.dmutTool)
-import { createDmut, idFor, GOVA, reachArms } from './index.js';
+import { createDmut, idFor, GOVA, reachArms, BAMAI } from './index.js';
 import { gripTool } from './yad.js';   // ── tzevet-7 ──
 import { TNUOT } from './tnuot.js';
 import { giborA } from './gibor.js';   // ── m168h ──
@@ -120,7 +120,9 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
         F.setHeight(Math.max(TNUOT && !a.rider ? 2.35 : 0, GOVA.adam * (a.s / actorS) * (a.young ? 0.96 : 1)));   // ── tzevet-7 ── (a child who walks alone is six or seven, not a baby)
         const act = a.dmutAct || actOf(a);   // ── m168m ── (a cast may name each person's act: the sailors at sea)
         const p = { x: a.x, y: a.y, z: a.z, yaw: a.yaw, vis: true, act: act === 'walk' || act === 'idle' ? null : act };
-        if (TNUOT && a.team7 != null) p.scrub = ((now / 3.1 + a.team7) % 1 + 1) % 1;   // ── tzevet-7 ── (T3-92: one breath for one rope)
+        if (TNUOT && a.team7 != null) p.scrub = ((now / 3.1 + a.team7) % 1 + 1) % 1;
+        else if (BAMAI && a.hit7 != null && (act === 'hammer' || act === 'dig') && !F.resting) p.scrub = a.hit7 < 0.66 ? a.hit7 / 0.66 * 0.722 : 0.722 + (a.hit7 - 0.66) / 0.34 * 0.277;   // ── bamai-7 ── (the tool lands when the dust and the sound come)
+        a.rest7 = !!F.resting;   // ── tzevet-7 ── (T3-92: one breath for one rope)
         F.follow(() => p);
         if (F.loaded) nShown++;
         // ── prusa1 ── (ירון 22.12: a mason swinging an empty hand reads as a man raising his arms) the tool his cast names, in his right hand
@@ -143,7 +145,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
           }
         }
         // ── m168m ── a person whose hands are the scene (a line, a bucket, the tiller): the Meshy arms reach where his old hands are
-        if (a.dmutReach && F.loaded) { try { const r = a.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }
+        if (a.dmutReach && F.loaded) { try { const r = a.dmutReach(); if (BAMAI) F.holdNow(r, dt); else if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }
       }
     },
     state: () => ({ shown: nShown, pool: pool.size, free: free.length, want: want.size }),

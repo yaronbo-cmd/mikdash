@@ -12,6 +12,7 @@ import { OR } from '../olam/tnu-or.js';
 import { makeBariach, BR } from './m-bariach.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, loupe, loupeAt, rightBtn, leftBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 
 const LENS = [3, 4, 5, 6, 7];
 const TL_LBL = { cover: 'סוגרים את המכסה', keyUp: 'המפתח פנימה ולמעלה', boltIn: 'הנגר פנימה', keyOut: 'המפתח החוצה', pull: 'מושכים: נעול' };
@@ -56,7 +57,7 @@ export const BARIACH_ACT = {
         V.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], FLOOR + 0.15, W4.slab[1]); V.slab.visible = false;
         A.stand = { x: F.c, z: F.inn(9) };
       },
-      cam(A) { return gateCam(gk, { d: 22, up: 7, ty: FLOOR + 4 }); },
+      cam(A) { return gateCam(gk, HERO_K < 1 ? { d: 17, up: 6, ty: FLOOR + 3.4 } : { d: 22, up: 7, ty: FLOOR + 4 }); },
       ready(A) { A.bot = { right: () => actPt(A), left: () => (M.part === 'soot' ? housePt(A) : leftBtn(A)), edge: (i) => edgePt(A, i), lens: (L) => lenPt(A, L), hole: (i) => holePt(A, i), step: () => stepPt(A), seq: (w) => seqPt(A, w) }; },
       claim(f, A) {
         if (!M || M.done) return null;
@@ -108,6 +109,15 @@ export const BARIACH_ACT = {
         const B = M.bolt, out = M.part === 'open' && M.seq >= 2;
         const x = F.c - 6 - 6.5 + 13 * B.x * (out ? 0 : 1) + (B.head < 1 && B.x === 0 ? -1 : 0), y = FLOOR + (B.head >= 1 && !out ? 3 : 0.3 + 2.7 * B.head);
         V.beam.position.set(x + (B.x > 0 && !out ? 0 : 0), y, F.zb + (B.head >= 1 && !out ? 0 : F.k * 0.3)); V.beam.rotation.z = B.head > 0 && B.head < 1 ? 0.2 * B.head : 0;
+        // ── bamai-2 ── (the bolt slid home by itself behind a man with hanging arms: now he pushes it, and walks after it)
+        if (HERO_K < 1 && A.X && A.X.hands && A.lv !== 3) {
+          if (!A.hands7) { A.hands7 = 1; const b = V.beam.position, P = { x: 0, z: 0, yaw: 0 }, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 1, y: 0, z: 0 }, feet: P };
+            A.X.hands(() => {
+              if (M.done || !b) return null; const p = M.part, on = p === 'slide' || p === 'head' || p === 'tlock' || p === 'open' || p === 'trial'; if (!on) return null;
+              const xt = p === 'head' ? b.x - 1.2 : b.x - 5.2, side = F.zb + F.k * 0.3; q.R.x = xt + 0.45 * F.k; q.L.x = xt - 0.45 * F.k; q.R.y = q.L.y = b.y + (p === 'head' ? -0.1 : 0.2); q.R.z = q.L.z = side;
+              P.x = xt - 0.35; P.z = F.zb + F.k * 1.15; P.yaw = Math.atan2(0.5, -F.k); return q; });
+          }
+        }
         if (A.lv === 3) { V.beam.visible = false; V.slab.visible = M.slab.set || M.part === 'slab'; V.slab.position.x = W4.slab[0] + (M.slab.set ? 0 : M.slab.x * 0.03); V.slab.position.y = FLOOR + 0.15 + (M.slab.set ? 0 : 0.6); }
         if (M.done && !A.sent) { A.sent = true; A.say(A.lv === 3 ? 'המפתחות בשלשלת, והטבלה במקומה' : 'השער נפתח במפתח שבניתם', 2600); A.snd('tier'); A.finish(M.result(), M.out()); }
         hintOf(A);

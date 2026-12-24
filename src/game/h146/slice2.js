@@ -33,6 +33,8 @@ export function makeCrew(A, X, o = {}) {
       }
       F.root.position.set(p.x, p.y, p.z); if (look) F.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); },
     act(key, act) { const F = S.men[key]; if (!F || S.cheerT > 0) return; if (F.__w) { F.__w.act = act; return; } try { if (F.state().act !== act) F.play(act); } catch (e) { /* */ } },
+    /** his two hands on a thing: fn() → { R, L } in the world (null: free) */
+    hold(key, fn) { const F = S.men[key]; if (F && F.hold) F.hold(fn); },   // ── bamai-8 ──
     cheer(keys) {
       // ── tzevet-8 ── (R38: joy runs from man to man, 0–0.9 s apart; one in two lifts his arms, the other looks up and nods, then all go on)
       if (TNUOT) { (keys || Object.keys(S.men)).forEach((k, i) => { const F = S.men[k]; if (F && !F.__w) F.__joy = { t: i === 0 ? 0.05 : ((i * 0.37) % 0.9) + 0.1, act: i % 2 ? 'signal' : 'cheer', back: F.state().act }; }); S.cheerT = 2.6; return; }

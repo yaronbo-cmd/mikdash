@@ -57,6 +57,8 @@ import K80 from '../../../assets/kelim/80-lechem-hapanim-v1.glb';   // ── m1
 
 import A18 from '../../../assets/dmuyot/chayot/18-keves-v3.glb';   // ── m168d ── the animals with a rig and clips
 import A19 from '../../../assets/dmuyot/chayot/19-par-v4.glb';   // ── m168f ── v4: the heavy, muscular bull (ירון: v3 "נראה יותר כמו סוס"; 19-par-v3.glb kept)
+import A97 from '../../../assets/dmuyot/chayot/97-chamor-v1.glb';   // ── bamai-30 ── (the donkey and the camel that walk)
+import A98 from '../../../assets/dmuyot/chayot/98-gamal-v1.glb';
 import A20 from '../../../assets/dmuyot/chayot/20-sair-v3.glb';
 import A22 from '../../../assets/dmuyot/chayot/22-shor-masa-v3.glb';
 import A21 from '../../../assets/dmuyot/chayot/21-tor-v3.glb';   // ── m168e ── the turtledove and the rock pigeon (a Smart Rig, no clips: tziporim.js moves them)
@@ -128,7 +130,7 @@ import B77 from '../../../assets/kelim/77-chatzuvat-harama-v3.glb';
 import B78 from '../../../assets/kelim/78-kanenet-v3.glb';
 import B79 from '../../../assets/kelim/79-mizchelet-avanim-v3.glb';
 globalThis.__DMUT_FILES = {
-  keves: A18, par: A19, sair: A20, 'shor-masa': A22, tor: A21, 'ben-yona': A21b,   // ── m168d ──
+  keves: A18, par: A19, sair: A20, 'shor-masa': A22, chamor: A97, gamal: A98, tor: A21, 'ben-yona': A21b,   // ── m168d ──
   'naar-avoda': F01,
   'naara-avoda': F02,
   'naar-kehuna': F03,

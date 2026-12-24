@@ -16,10 +16,11 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 import { Vector3 } from 'three';
 import { createActors, ACTOR_S } from '../actors.js';
+import { HERO_K } from '../game/dmuyot/gova.js';   // ── bamai-1 ──
 
 const CV = new Vector3();
 
-const SCALE = 1.6 / ACTOR_S;           // the builder's size (stages.js HERO_S 1.6)
+const SCALE = HERO_K / ACTOR_S;           // the builder's size (stages.js HERO_S 1.6)
 const HEAD = 3.5;                      // plate height over his feet, in the rig's units (× his size: 5.6 amot)
 const SWING = 0.5;                     // one blow (s): up 0.3, down 0.08, settle
 

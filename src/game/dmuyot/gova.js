@@ -12,11 +12,17 @@ const num = (() => { const m = /[?&#]dmutH=([0-9.]+)/.exec(qs()); const v = m ? 
 
 /** a man's height today in the game's crowd: the actors' model (3.555) × ACTOR_S (1.1) ≈ 3.9 amot — the figures keep the world's
  *  look until ירון chooses (3.5 = the spec's) */
-export const ADAM = num || 3.9;
+// ── bamai-1 ── (24.12, the director's first fix: one size of man. The player was 6.96 amot, the crews 3.9, the kohanim 2.87.) ?gova=0 = as before
+export const GOVA1 = !/[?&#]gova=0\b/.test(qs());
+export const ADAM = num || (GOVA1 ? 3.5 : 3.9);
+/** the player's figure: model units (4.35 high) → amot. Half a head over a man, so that the child finds himself (question 18, answer א) */
+export const HERO_K = GOVA1 ? 0.86 : 1.6;
+/** the men of an act's crew stood 1.25 × a man, to go with the giant player */
+export const CREW_K = GOVA1 ? 1 : 1.25;
 export const GOVA = Object.freeze({
   adam: ADAM,
   /** the shift's kits (h157 kohenMesh): today's 2.87 amot (world/scale.js KOHEN_MESH_H), kept until ירון chooses the height */
-  kit: num || 2.87,
+  kit: num || (GOVA1 ? 3.5 : 2.87),
   /** the role's factor over ADAM: the young (נער/נערה) a little shorter; the Kohen Gadol as the rest */
   role: Object.freeze({ naar: 0.94, naara: 0.9, isha: 0.95, gadol: 1, kohen: 1, levi: 1 }),
 });

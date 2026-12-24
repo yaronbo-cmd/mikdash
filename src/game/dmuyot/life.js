@@ -9,6 +9,7 @@
  * Each figure gets its own copies of its materials (the same shader program: one variant for all), so each blinks on its own.
  * ?life=0 turns it all off (the figures as before). */
 import * as THREE from 'three';
+import { HERO_K } from './gova.js';   // ── bamai-1 ──
 import EYES from './eyes-data.js';
 
 export const lifeOn = () => { try { return new URLSearchParams(location.search).get('life') !== '0'; } catch (e) { return true; } };
@@ -97,7 +98,7 @@ export function addLife(model, id, o = {}) {
     if (o.look !== false && neck && head && LOOK_ACTS.has(act)) {
       // whom to look at: the player's figure when he is near (people turn to the one who works beside them), else the camera when close
       let tgt = null; const H = globalThis.__HERO_DMUT;
-      if (H && H.holder && H.on) { H.holder.getWorldPosition(_v3); _v3.y += 3.4; tgt = _v3; }
+      if (H && H.holder && H.on) { H.holder.getWorldPosition(_v3); _v3.y += 2.17 * HERO_K; tgt = _v3; }
       head.getWorldPosition(_v);
       if (!tgt || _v.distanceTo(tgt) > 16) tgt = cam && _v.distanceTo(cam.position) < 12 ? cam.position : null;
       if (tgt && _v.distanceTo(tgt) > 0.8) {

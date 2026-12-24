@@ -19,7 +19,7 @@
  *  · THE EVENTS (§3.4) at a place just built: the night (the weakest layer creaks in the wind; tap it) and the overseer (he looks along
  *    the line: straight, a nod; else the worst beam aimed again).
  * The world as built is h145/world3.js; while a place is worked here its standing pieces are hidden and the act draws its own. */
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { swapDmut, GOVA, BAMAI } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
 import { propMesh } from '../olam/hamon-props.js';
@@ -364,7 +364,8 @@ export const GVUL_ACT = {
       X.shot([x + o[0] * 9 + 3, y + 5, z + o[1] * 9 + 3], [x, y + 2, z], 1.0);
       if (TNU3 && A0 && crewIn()) {   // ── tzevet-10 ── (the pole hung in the air three amot up with nobody near: two men hold it upright over its mark)
         Mst.G.position.y = y + 0.8; const sx = -o[1], sz = o[0];
-        [0, 1].forEach((i) => { const q = i ? -1 : 1, px = x + sx * 0.82 * q - o[0] * 0.12, pz = z + sz * 0.82 * q - o[1] * 0.12; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x, y: 0, z }); S.crew.act('c' + i, 'pull'); });
+        [0, 1].forEach((i) => { const q = i ? -1 : 1, px = x + sx * 0.82 * q - o[0] * 0.12, pz = z + sz * 0.82 * q - o[1] * 0.12; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x, y: 0, z }); S.crew.act('c' + i, BAMAI ? 'idle' : 'pull');
+          if (BAMAI && S.crew.hold) S.crew.hold('c' + i, () => { const b = Mst.G.position, u = i ? 0.34 : 0; return S.step === 'mast' && S.mastK === k ? { palm: true, R: { x: b.x, y: b.y + 1.55 + u, z: b.z }, L: { x: b.x, y: b.y + 2.25 + u, z: b.z } } : null; }); });   // ── bamai-2 ── (four fists on the pole, one over the other)
       }
       S.step = 'mast'; S.mastK = k; S.mastAfter = () => { st.masts[k] = 1; Mst.G.position.y = y; sfx('thud'); A0.buzz(18); try { X.dust(x, y + 0.2, z, 10, 3); } catch (e) { /* */ } later(700, () => plantThen(keys, after)); };
       A0.hint = 'מוט המטרה, עם הבד האדום: ימין נועץ אותו בסימן שעל הרצפה';
@@ -634,7 +635,7 @@ export const GVUL_ACT = {
     }
     function figure() {
       const g = new T.Group(); const body = new T.Object3D(); body.position.y = 0.85; g.add(body);   // ── m168o ── (old cylinder body deleted: only the pivots the act moves; the Meshy person below)
-      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: 2.2, y: 0 }); return g;   // ── m168d ── a Meshy person
+      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: GOVA.adam, y: 0 }); return g;   // ── m168d ── a Meshy person
     }
 
     /* ═════════ the end of the act ═════════ */

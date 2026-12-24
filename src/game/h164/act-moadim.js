@@ -21,6 +21,7 @@
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
+import { desert, peakY } from '../olam/tnu-midbar.js';
 import { basketBack, basketFront, rod, leaves, tongueDoor, street } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
@@ -348,7 +349,7 @@ export const YK_ACT = stationAct({
   },
   claim(f, A, D, S) {
     if (D.phase === 'bow') return 'body';
-    if (D.phase === 'darkiyot') { if (hitBtn(f, S.wave)) { const r = D.wave(); A.snd(r === 'lashon' ? 'chime' : 'swoosh'); return null; } for (let i = 0; i < D.hills.length; i++) { const h = D.hills[i]; if (Math.hypot(f.x - h.x * A.W, f.y - A.H * 0.42) < 50) { D.look(i); S.lens = i; A.snd('ui'); return null; } } return null; }
+    if (D.phase === 'darkiyot') { if (hitBtn(f, S.wave)) { const r = D.wave(); S.waved = A.t; A.snd(r === 'lashon' ? 'chime' : 'swoosh'); return null; } for (let i = 0; i < D.hills.length; i++) { const h = D.hills[i]; if (Math.hypot(f.x - h.x * A.W, f.y - (OR ? peakY(A, i) - 24 : A.H * 0.42)) < (OR ? 64 : 50)) { D.look(i); S.lens = i; A.snd('ui'); return null; } } return null; }
     if (D.phase === 'lashon') { for (let i = 0; i < 3; i++) if (Math.hypot(f.x - (A.W * 0.35 + i * A.W * 0.15), f.y - (A.H - 70)) < 36) { D.stand(['mizbe', 'ulam', 'shaar'][i]); A.snd('pop'); return null; } if (f.x < A.W / 2) { f.data = { d0: S.dist }; return 'near'; } return null; }
     if (D.phase === 'tahalucha') { if (!D.place) { if (Math.hypot(f.x - A.W * 0.35, f.y - A.H / 2) < 70) D.choosePlace('rosh'); else if (Math.hypot(f.x - A.W * 0.65, f.y - A.H / 2) < 70) D.choosePlace('kg'); return null; } return f.x < A.W / 2 ? 'walk' : null; }
     return null;
@@ -380,6 +381,7 @@ export const YK_ACT = stationAct({
       return;
     }
     if (D.phase === 'darkiyot') {
+      if (OR && TMUNA) { desert(A, D, S, OLIM); S.wave = bigBtn(A, A.right().x, A.right().y, '🏳️', 'הניפו', D.found); return; }   // ── tzevet-10 ──
       if (!TMUNA) A.rr(0, A.H * 0.45, A.W, A.H * 0.55, 0, 'rgba(176,140,90,.55)');
       D.hills.forEach((h, i) => { const x = h.x * A.W, y = A.H * 0.42; if (TMUNA) { const b = i === D.prev, w = b ? Math.sin(A.t * 5) : 0; A.disc(x, y + 32, 20 * h.s, 'rgba(60,45,25,.28)'); man(A, OLIM[(i * 3) % OLIM.length], b ? 'signal' : 'idle', x, y + 34, 46 + 14 * h.s, { ph: i * 1.3, yaw: 0.3 * (i % 3 - 1) }); if (b) { A.seg({ x: x + 9, y: y - 6 }, { x: x + 13, y: y - 26 }, '#6A4A2A', 2); A.rr(x + 13 + (w > 0 ? 0 : -12), y - 28, 13, 8, 2, 'rgba(255,255,255,.95)'); } return; } A.disc(x, y + 30, 40 * h.s, 'rgba(150,115,70,.9)'); if (i === D.prev) { const s = Math.sin(A.t * 5); A.seg({ x, y: y + 2 }, { x: x + 3 * s, y: y - 10 }, 'rgba(240,240,240,.9)', 2); } });   // (the cloth far away is tiny, and waves until you see it)
       if (S.lens != null) { const h = D.hills[S.lens], x = h.x * A.W, y = A.H * 0.42 + 30; A.disc(x, y, 54, 'rgba(240,230,200,.25)', '#E9C46A', 3); A.text(S.lens === D.prev ? '🧍‍♂️🏳️' : '⛰', x, y, { px: 32, stroke: false }); }   // (the lens on the hill itself, under the hint bar)

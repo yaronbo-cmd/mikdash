@@ -15,6 +15,7 @@
  *     dark earth). The goal: the basin full to its line with the white stones showing; then the night passes fast and the pit fills.
  *   HAMSHACHA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { flameMesh } from '../olam/tnu-props.js';   // ── bamai-2 ──
 import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 import { dab } from '../olam/tnu-pic.js'; import { soilOver, ragged, fieldStones, troughOf } from '../olam/tnu-adama.js';
 import { OR } from '../olam/tnu-or.js';
@@ -60,10 +61,10 @@ function make(m, X) {
   if (tb) { if (OR) troughOf(T, root, tb, F); else box(X, Mt.y12woodD, tb[0], F, tb[1], tb[2], F + 0.45, tb[3], root); trX = new T.Group(); trX.visible = true; root.add(trX);   // (review: the wooden X stands on the trough from the start — a vessel, keep out)
     const L = Math.hypot(tb[2] - tb[0], tb[3] - tb[1]); for (const s of [-1, 1]) { const b = new T.Mesh(new T.BoxGeometry(L * 0.9, 0.1, 0.14), Mt.y12x); b.rotation.y = s * Math.atan2(tb[3] - tb[1], tb[2] - tb[0]); trX.add(b); } trX.position.set((tb[0] + tb[2]) / 2, F + 0.52, (tb[1] + tb[3]) / 2); }
   // the torches (the night's light) and one warm light over the strip
-  const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); if (HERO_K < 1) torch.intensity = 4.4; root.add(torch);
+  const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); if (HERO_K < 1) { torch.intensity = 9; torch.distance = 70; const fill = new T.HemisphereLight("#8FA4D8", "#6A5038", 1.1); root.add(fill); } root.add(torch);
   for (const [x, z] of [[Fd.x1 + 1, Fd.z1 - 2], [Fd.x1 + 1, (Fd.z0 + Fd.z1) / 2], [Fd.x1 + 1, Fd.z0 + 2], [Fd.x0 - 1, (Fd.z0 + Fd.z1) / 2]]) {
     box(X, Mt.y12woodD, x - 0.08, F, z - 0.08, x + 0.08, F + 2.4, z + 0.08, root);
-    const fl = new T.Mesh(new T.ConeGeometry(0.16, 0.5, 8), Mt.y12torch); fl.position.set(x, F + 2.65, z); root.add(fl);
+    const fl = HERO_K < 1 ? flameMesh(T, 0.2, 0.75) : new T.Mesh(new T.ConeGeometry(0.16, 0.5, 8), Mt.y12torch); fl.position.set(x, F + (HERO_K < 1 ? 2.4 : 2.65), z); root.add(fl);
   }
   // the basin's water (rising to its line) and the pit's (the big moment), in the cut
   const inCut = (mm, k) => { const M = mm.material; M.transparent = false; M.blending = T.CustomBlending; M.blendSrc = T.SrcAlphaFactor; M.blendDst = T.OneMinusSrcAlphaFactor; M.blendEquation = T.AddEquation; mm.renderOrder = -7.5 + 0.5 + 0.2 * k; return mm; };

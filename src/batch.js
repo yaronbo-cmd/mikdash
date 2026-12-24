@@ -84,7 +84,33 @@ float bcThOf(float fi) { int i = int(fi + 0.5); vec4 t = uBcTh[i / 4]; int k = i
 // ── site13 ── two more reveals: a finish-only material with a cut of its own (uBcJ.z; uBcJ.w 1 = a height, 2 = laid along +x:
 // the House's finish step by step, the Ezrat Nashim's cedar gallery) and a cut per footprint rect (uBcC.w < 0 rects, the cut in
 // uBcRK[i].x: the Ezrat Nashim's corner chambers rising one at a time); bcCutY is the height the glowing line follows.
-function patchShader(sh, gao, bc) {
+// ── bamai-2 (24.12.2026) ── GOLD LAID IN PLATES: every plate stands a hair out of true and is rounded at its edges, so each one holds another
+// piece of the sky and the sun runs from plate to plate as one walks (a flat gold wall was one even yellow). Flat faces only; it fades
+// out far away. ?luach=0 = as before.
+const LUACH = (() => { try { return !/[?&#](or|luach)=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return false; } })();
+function platesCode(vs, fs, P) {
+  vs = vs.replace('#include <common>', '#include <common>\nvarying vec3 vLuW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvLuW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  fs = fs.replace('#include <common>', `#include <common>
+varying vec3 vLuW;
+vec2 luH(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }`)
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 wn = normalize(inverseTransformDirection(normal, viewMatrix)), an = abs(wn); float mx = max(an.x, max(an.y, an.z));
+  if (mx > 0.96) {
+    vec3 tU = an.x == mx ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0), tV = an.y == mx ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+    vec2 q = vec2(dot(vLuW, tU), dot(vLuW, tV)) / ${P.toFixed(2)}, c = floor(q), f = q - c, wd = fwidth(q) * ${P.toFixed(2)};
+    float nrK = 1.0 - smoothstep(0.12, 0.6, max(wd.x, wd.y));
+    vec2 e = (0.5 - abs(f - 0.5)) * ${P.toFixed(2)}, bv = (1.0 - smoothstep(0.0, 0.26, e)) * sign(f - 0.5) * 0.34 * nrK, j = (luH(c + floor(dot(vLuW, abs(cross(tU, tV))) / 6.0 + 0.37) * 17.0) - 0.5) * 0.05;
+    wn = normalize(wn + tU * (j.x + bv.x) + tV * (j.y + bv.y));
+    normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
+    diffuseColor.rgb *= 1.0 - 0.45 * nrK * (1.0 - smoothstep(0.02, 0.07, min(e.x, e.y)));
+  } }`);
+  return [vs, fs];
+}
+export function goldPlates(mat, P = 4) {
+  if (!LUACH) return mat; mat.userData.luach = P;
+  mat.onBeforeCompile = (sh) => patchShader(sh, null, null, P); mat.customProgramCacheKey = () => 'luach' + P; return mat;
+}
+function patchShader(sh, gao, bc, lu = 0) {
   if (bc) {
     const U = bc.U;
     sh.uniforms.uBuildY = U.uY;
@@ -281,6 +307,7 @@ ${BC_FRONT_GLSL}
   // ── twin18 ── the see-through (every patched building material)
   { const x = xrayCode(vs, fs, sh); vs = x.vs; fs = x.fs; }
   // ── /twin18 ──
+  if (lu) [vs, fs] = platesCode(vs, fs, lu);   // ── bamai-2 ──
   sh.vertexShader = vs; sh.fragmentShader = fs;
 }
 
@@ -314,8 +341,9 @@ export function buildMaterial(src, U, tile = 10, per = null) {
   const pj = per || jointUniforms();
   const bc = { U, tile, J: pj.J, E: pj.E };
   m.userData.bcJ = pj;
-  m.onBeforeCompile = (sh) => patchShader(sh, gao, bc);
-  m.customProgramCacheKey = () => gaoKey(gao);
+  const lu = src.userData.luach || 0;   // ── bamai-2 ──
+  m.onBeforeCompile = (sh) => patchShader(sh, gao, bc, lu);
+  m.customProgramCacheKey = () => gaoKey(gao) + (lu ? 'luach' + lu : '');
   if (src.side === THREE.FrontSide) m.shadowSide = THREE.BackSide;   // same shadow pass whether FrontSide or DoubleSide (reveal)
   m.userData.bcSide = src.side;
   m.userData.bcCap = src.side !== THREE.DoubleSide && !src.transparent && !src.alphaTest;

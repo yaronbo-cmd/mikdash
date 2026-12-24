@@ -15,6 +15,7 @@
  * What stays: the gallery as he built it (st.gal[side]), drawn by world.js from the save for the rest of the game.
  * The model: model.js (spans, placeOk, blockedAt, testBelow, testAbove, galCheck, galPts). Every place: BOOK.s05.gal.
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { mesi } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { LEVELS, LINES, QUICK, LOSS, spans, colXZ, blockedAt, placeOk, testBelow, testAbove, galCheck, galPts, colPts, qOf, starsOf, solve, GAL, COL_H } from './model.js';
 import { SH130, GEO, Y, mats, box, galDraw, galClear, own, label, tag, frameOf, railOf, sinkAt } from './world.js';
@@ -590,12 +591,13 @@ export const GALLERY = {
       const mA = [new T.MeshStandardMaterial({ color: '#7A3E5E', roughness: 0.9 }), new T.MeshStandardMaterial({ color: '#4E5E8A', roughness: 0.9 })];
       const mB = [new T.MeshStandardMaterial({ color: '#D8C8A0', roughness: 0.9 }), new T.MeshStandardMaterial({ color: '#8A6A44', roughness: 0.9 })];
       const skin = new T.MeshStandardMaterial({ color: '#C89A72', roughness: 0.9 });
-      const F = [];
+      const F = [], AC = GOVA1 && X.actors ? X.actors() : null;   // ── bamai-2 ── (48 drums with a ball for a head: the town's own women and men now)
       for (let k = 0; k < 48; k++) {
         const grp = k % 2, i = k >> 1, g = new T.Group(), b = new T.Mesh(geoB, (grp ? mB : mA)[i % 2]); b.position.y = 1.4; g.add(b);
         const h = new T.Mesh(geoH, grp ? skin : mA[(i + 1) % 2]); h.position.y = 3.2; g.add(h);
         g.position.set(gate[0] + 10, GEO.FLOOR, gate[1] + ((i % 5) - 2) * 1.4); g.visible = false; PR.root.add(g);
-        F.push({ g, grp, i, from: null, to: null, t0: 0, dur: 1, via: null });
+        let act = null; if (AC) { try { act = AC.add(grp ? 'pilgrim' : 'woman', g.position.x, g.position.z, { y: GEO.FLOOR, fadeIn: false }); if (act) { act.gang = 1; act.vis = act.visT = 0; b.visible = h.visible = false; } } catch (e) { act = null; } }
+        F.push({ g, act, grp, i, from: null, to: null, t0: 0, dur: 1, via: null });
       }
       return { F, inner, outer, gate, mats: [...mA, ...mB, skin], geos: [geoB, geoH], all: F.map((f) => f.g) };
     }
@@ -605,7 +607,7 @@ export const GALLERY = {
         const inn = toInnerFor(f.grp), P = inn ? CR.inner : CR.outer, p = P[f.i % P.length];
         const from = [f.g.position.x, f.g.position.z], via = viaGate ? [CR.gate[0] - 4, CR.gate[1] + ((f.i % 5) - 2) * 1.6] : null;
         const len = (via ? Math.hypot(via[0] - from[0], via[1] - from[1]) + Math.hypot(p[0] - via[0], p[1] - via[1]) : Math.hypot(p[0] - from[0], p[1] - from[1]));
-        Object.assign(f, { from, via, to: p, t0: t + f.i * delay, dur: len / 16 }); f.g.visible = true;
+        Object.assign(f, { from, via, to: p, t0: t + f.i * delay, dur: len / (f.act ? 10 + ((f.i * 7) % 5) * 0.5 : 16) }); f.g.visible = true; if (f.act) f.act.visT = 1;
       }
       return Math.max(...CR.F.map((f) => f.t0 + f.dur)) - t;
     }
@@ -615,10 +617,11 @@ export const GALLERY = {
         let x, z;
         if (f.via) { const l1 = Math.hypot(f.via[0] - f.from[0], f.via[1] - f.from[1]), l2 = Math.hypot(f.to[0] - f.via[0], f.to[1] - f.via[1]), s = u * (l1 + l2); if (s < l1) { const k = s / (l1 || 1); x = lerp(f.from[0], f.via[0], k); z = lerp(f.from[1], f.via[1], k); } else { const k = (s - l1) / (l2 || 1); x = lerp(f.via[0], f.to[0], k); z = lerp(f.via[1], f.to[1], k); } }
         else { x = lerp(f.from[0], f.to[0], u); z = lerp(f.from[1], f.to[1], u); }
+        if (f.act) { const q = f.act, dx = x - q.x, dz = z - q.z, mv = u < 1 && Math.hypot(dx, dz) > 1e-4; q.x = x; q.z = z; q.y = GEO.FLOOR; q.wk = mv ? 1 : 0; if (mv) { q.yaw = Math.atan2(dx, dz); q.ph = (q.ph || 0) + 0.16; } }
         f.g.position.x = x; f.g.position.z = z; f.g.position.y = GEO.FLOOR + (u < 1 ? Math.abs(Math.sin(A.t * 9 + f.i)) * 0.15 : 0);
       }
     }
-    function crowdDrop(CR) { if (!CR) return; for (const g of CR.all) PR.remove(g); for (const q of CR.mats) q.dispose(); for (const q of CR.geos) q.dispose(); }
+    function crowdDrop(CR) { if (!CR) return; for (const f of CR.F) if (f.act) { try { X.actors().remove(f.act); } catch (e) { /* */ } } for (const g of CR.all) PR.remove(g); for (const q of CR.mats) q.dispose(); for (const q of CR.geos) q.dispose(); }
     // the drawn line on the floor: dashes round the ring, shown as the left hand draws
     function ringDashes() {
       const P = GB.ring, segs = [], D = [];

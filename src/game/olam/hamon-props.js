@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { MNOF, menof7 } from './menof7.js';   // ── tzevet-10 ── (the crane that works)
 import { limeKiln } from './tnu-melacha.js';
+import { kliMesh } from '../dmuyot/kelim.js'; import { HERO_K } from '../dmuyot/gova.js'; import { logMesh10, lump } from './tnu-even.js';   // ── bamai-2 ──
 export { MNOF };
 
 const M = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true });
@@ -27,8 +28,16 @@ function crane(G) {
   bar(G, [-1.6, 0, -4], [-1.6, 5.3, -4], 0.25, WOOD); bar(G, [1.6, 0, -4], [1.6, 5.3, -4], 0.25, WOOD);
   return W;
 }
-function beams(G) { for (let i = 0; i < 12; i++) { const r = Math.floor(i / 4), j = i % 4; bar(G, [-6, 0.35 + r * 0.7, (j - 1.5) * 0.8], [6, 0.35 + r * 0.7, (j - 1.5) * 0.8], 0.33, i % 2 ? WOOD : WOOD2); } }
+/* ── bamai-2 ── (G15: bars for beams, a cart on solid discs with nobody to draw it) */
+function beams2(G) { for (let i = 0; i < 9; i++) { const r = i < 5 ? 0 : i < 8 ? 1 : 2, j = i < 5 ? i - 2 : i < 8 ? i - 6 : 0, m = logMesh10(11.4 + 0.9 * Math.sin(i * 3.3), 0.42 + 0.05 * Math.sin(i * 5), ['#8E6A48', '#7C5838', '#977250'][i % 3], i); const H = new THREE.Group(); H.add(m); H.position.set(0.35 * Math.sin(i * 2.7), 0.62 + r * 0.76, j * 0.92 + (r === 1 ? 0 : 0)); H.rotation.x = i; G.add(H); } for (const x of [-3.6, 3.6]) bar(G, [x, 0.1, -2.4], [x, 0.1, 2.4], 0.12, WOOD2); }
+function cart2(G) {
+  const c = kliMesh('75-agala-v4', { h: 3.4, yaw: Math.PI / 2 }); G.add(c);
+  for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: 3.1 }); o.position.set(s * 1.15, 0, 7 + 0.15 * s); o.rotation.y = 0.05 * s; G.add(o); }
+  const m = new THREE.MeshStandardMaterial({ color: '#CDBB92', roughness: 0.95 }); for (let i = 0; i < 4; i++) { const q = new THREE.Mesh(lump(0.8, 3, 1, i + 3), m); q.scale.set(1.2, 0.8, 1); q.position.set(3.2 + 1.1 * (i % 2), 0.45, -2 + i * 1.1); q.rotation.y = i * 2; q.castShadow = true; G.add(q); }
+}
+function beams(G) { if (HERO_K < 1) return beams2(G); for (let i = 0; i < 12; i++) { const r = Math.floor(i / 4), j = i % 4; bar(G, [-6, 0.35 + r * 0.7, (j - 1.5) * 0.8], [6, 0.35 + r * 0.7, (j - 1.5) * 0.8], 0.33, i % 2 ? WOOD : WOOD2); } }
 function cart(G) {
+  if (HERO_K < 1) return cart2(G);
   const bed = new THREE.Mesh(new THREE.BoxGeometry(4, 0.4, 7), WOOD2); bed.position.y = 1.6; G.add(bed);
   for (const [x, z] of [[-2.2, -2.2], [2.2, -2.2], [-2.2, 2.2], [2.2, 2.2]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.3, 12), WOOD); w.rotation.z = Math.PI / 2; w.position.set(x, 1.3, z); G.add(w); }
   for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 2), STONE); s.position.set(0, 2.6, (i - 1) * 2.2); s.castShadow = true; G.add(s); }

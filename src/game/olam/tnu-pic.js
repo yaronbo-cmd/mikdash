@@ -347,3 +347,60 @@ export function cauldronPic(A, x, y, s, flare, t) { const g = A.g; g.save(); g.t
   const b = g.createLinearGradient(-s * 0.8, 0, s * 0.8, 0); b.addColorStop(0, '#5A3416'); b.addColorStop(0.3, '#D9965A'); b.addColorStop(0.55, '#A8683A'); b.addColorStop(1, '#3E2410'); g.fillStyle = b; g.beginPath(); g.moveTo(-s * 0.66, -s * 0.5); g.bezierCurveTo(-s * 1.0, -s * 0.1, -s * 0.8, s * 0.36, 0, s * 0.38); g.bezierCurveTo(s * 0.8, s * 0.36, s * 1.0, -s * 0.1, s * 0.66, -s * 0.5); g.closePath(); g.fill();
   g.fillStyle = '#E0A468'; g.beginPath(); g.ellipse(0, -s * 0.5, s * 0.72, s * 0.17, 0, 0, 7); g.fill(); g.fillStyle = '#6E3F22'; g.beginPath(); g.ellipse(0, -s * 0.49, s * 0.62, s * 0.125, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(236,196,140,.6)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(-s * 0.4 + i * s * 0.16, -s * 0.49 + 3 * Math.sin(i * 2), 2 + 1.6 * Math.abs(Math.sin(t * 3 + i)), 0, 7); g.fill(); }
   g.strokeStyle = '#4A2E18'; g.lineWidth = s * 0.07; for (const e of [-1, 1]) { g.beginPath(); g.arc(e * s * 0.86, -s * 0.16, s * 0.13, 0, 7); g.stroke(); } for (const e of [-0.55, 0.05, 0.58]) { g.fillStyle = '#B7A98C'; g.beginPath(); g.ellipse(e * s, s * 0.52, s * 0.17, s * 0.15, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(40,28,14,.35)'; g.beginPath(); g.ellipse(e * s + 3, s * 0.57, s * 0.14, s * 0.1, 0, 0, 7); g.fill(); } g.restore(); }
+
+/* ── bamai-2 ── a live coal seen from above: a broken lump, black at its edges, glowing in its cracks, ash on its shoulder */
+export function coalPic(g, x, y, r, seed, t = 0) {
+  const R = (i) => { const v = Math.sin((i + seed * 13) * 91.7) * 43758.5; return v - Math.floor(v); }, n = 9, P = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + R(i) * 0.4, q = r * (0.78 + 0.34 * R(i + 20)); P.push([x + Math.cos(a) * q * 1.08, y + Math.sin(a) * q * 0.9]); }
+  const path = (k, dx = 0, dy = 0) => { g.beginPath(); P.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + (a - x) * k + dx, y + (b - y) * k + dy)); g.closePath(); }, w = 0.75 + 0.25 * Math.sin(t * 3 + seed);
+  g.save(); g.globalCompositeOperation = 'lighter'; { const h = g.createRadialGradient(x, y, r * 0.3, x, y, r * 1.8); h.addColorStop(0, `rgba(255,110,20,${0.4 * w})`); h.addColorStop(1, 'rgba(255,80,10,0)'); g.fillStyle = h; g.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); } g.restore();
+  g.save(); path(1, r * 0.08, r * 0.14); g.fillStyle = 'rgba(10,5,2,.5)'; g.fill(); path(1); { const f = g.createRadialGradient(x - r * 0.1, y + r * 0.1, r * 0.1, x, y, r * 1.1); f.addColorStop(0, `rgb(255,${130 + 50 * w | 0},50)`); f.addColorStop(0.45, '#D8420E'); f.addColorStop(0.8, '#5A1A0C'); f.addColorStop(1, '#1E1210'); g.fillStyle = f; } g.fill(); g.clip();
+  g.lineWidth = r * 0.07; g.strokeStyle = `rgba(255,214,120,${0.55 + 0.4 * w})`; for (let i = 0; i < 3; i++) { const [a, b] = P[(i * 3 + 1) % n]; g.beginPath(); g.moveTo(x + (R(i) - 0.5) * r * 0.4, y + (R(i + 5) - 0.5) * r * 0.4); g.lineTo(x + (a - x) * 0.5 + (R(i + 7) - 0.5) * r * 0.4, y + (b - y) * 0.5); g.lineTo(a, b); g.stroke(); }
+  g.fillStyle = 'rgba(214,206,196,.55)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(x - r * 0.35 + R(i + 40) * r * 0.7, y - r * 0.62 + R(i + 50) * r * 0.36, r * 0.13, r * 0.07, R(i) * 3, 0, 7); g.fill(); } g.restore();
+}
+
+/* ── bamai-2 ── the mizrak (a wide silver bowl on a pointed foot: Pesachim 5:5, "they had no bases, lest they be set down and the blood
+ * congeal") held under the stream: (x, y) the middle of its rim, the stream from (sx, y0); fill 0…1 */
+export function mizrakPic(g, x, y, sx, y0, fill, t = 0) {
+  const w = 58, h = 62; g.save(); g.lineJoin = g.lineCap = 'round';
+  const inB = Math.abs(sx - x) < w * 0.9, ye = inB ? y + 6 + (1 - fill) * 18 : y + 84, wob = (k) => Math.sin(t * 9 + k * 5) * 1.6;
+  { const G = g.createLinearGradient(x - w, 0, x + w, 0); G.addColorStop(0, '#7E8690'); G.addColorStop(0.25, '#F4F7FA'); G.addColorStop(0.5, '#B9C1CA'); G.addColorStop(0.8, '#E3E8ED'); G.addColorStop(1, '#6C747E');
+    g.beginPath(); g.ellipse(x, y, w, 15, 0, 0, 7); g.fillStyle = '#5E666F'; g.fill();
+    if (fill > 0.02) { const k = 0.55 + 0.4 * fill; g.save(); g.beginPath(); g.ellipse(x, y, w - 3, 13, 0, 0, 7); g.clip(); g.beginPath(); g.ellipse(x, y + 9 * (1 - fill), w * k, 12 * k, 0, 0, 7); g.fillStyle = '#7A1218'; g.fill(); g.beginPath(); g.ellipse(x - 14, y + 7 * (1 - fill) - 3, 16 * k, 3, -0.1, 0, 7); g.fillStyle = 'rgba(255,170,160,.35)'; g.fill(); g.restore(); }
+    // the stream: it bends, thins as it falls and breaks into drops
+    g.strokeStyle = '#9C1A20'; for (let i = 0; i < 9; i++) { const a = i / 9, b = (i + 1.05) / 9; g.lineWidth = 7.5 - 4 * a + Math.sin(t * 14 + i * 2) * 0.7; g.beginPath(); g.moveTo(sx + wob(a) * a * 2, y0 + (ye - y0) * a); g.lineTo(sx + wob(b) * b * 2, y0 + (ye - y0) * b); g.stroke(); }
+    g.strokeStyle = 'rgba(255,150,140,.5)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(sx - 1.5, y0); g.quadraticCurveTo(sx - 2.5 + wob(0.4), (y0 + ye) / 2, sx - 1 + wob(1) * 1.5, ye - 12); g.stroke();
+    g.fillStyle = '#9C1A20'; for (let i = 0; i < 4; i++) { const k = (t * 1.8 + i * 0.25) % 1; g.beginPath(); g.arc(sx + (i - 1.5) * 9 * k * (inB ? 1 : 2), ye - 16 * k + 22 * k * k, 2.6 * (1 - k * 0.6), 0, 7); g.fill(); }
+    // the bowl in front of the stream
+    g.beginPath(); g.moveTo(x - w, y); g.bezierCurveTo(x - w * 0.95, y + h * 0.62, x - w * 0.42, y + h * 0.86, x - 7, y + h); g.quadraticCurveTo(x, y + h + 9, x + 7, y + h); g.bezierCurveTo(x + w * 0.42, y + h * 0.86, x + w * 0.95, y + h * 0.62, x + w, y); g.bezierCurveTo(x + w * 0.7, y + 20, x - w * 0.7, y + 20, x - w, y); g.closePath(); g.fillStyle = G; g.fill();
+    g.strokeStyle = 'rgba(70,78,88,.7)'; g.lineWidth = 1.4; g.stroke(); for (const k of [0.3, 0.36]) { g.beginPath(); g.moveTo(x - w * (1 - k * 0.26), y + h * k); g.quadraticCurveTo(x, y + h * k + 20, x + w * (1 - k * 0.26), y + h * k); g.stroke(); }
+    g.strokeStyle = '#F2F5F8'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, w, 15, 0, 0, Math.PI); g.stroke(); }
+  g.restore();
+}
+
+/* ── bamai-2 ── the curtain's cloth close to the eye: thick wool of the four kinds (Shekalim 8:5), over one, under one, and in its middle a
+ * real tear: its lips curl, the broken threads hang from them. open 0…1 = how wide the tear stands */
+let CLOTH = null; const C4 = ['#33519E', '#77307F', '#A92B31', '#E6DCC6'];
+function clothPic() {
+  if (CLOTH) return CLOTH; const c = document.createElement('canvas'); c.width = 720; c.height = 440; const g = c.getContext('2d'), q = 10; g.fillStyle = '#2A1838'; g.fillRect(0, 0, 720, 440);
+  for (let j = 0; j < 44; j++) for (let i = 0; i < 72; i++) { const up = (i + j) % 2, col = up ? C4[(j >> 1) % 4] : C4[(i >> 2) % 3], x = i * q, y = j * q; g.save(); g.translate(x + q / 2, y + q / 2); if (!up) g.rotate(Math.PI / 2); g.fillStyle = col; g.beginPath(); g.ellipse(0, 0, q * 0.68, q * 0.44, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1; for (const k of [-3, 0, 3]) { g.beginPath(); g.moveTo(k - 1.5, 3.4); g.lineTo(k + 1.5, -3.4); g.stroke(); } g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.ellipse(0, -2, q * 0.5, 1.3, 0, 0, 7); g.fill(); g.restore(); }
+  return (CLOTH = c);
+}
+export function clothPatch(g, x0, y0, w, h, open = 1, t = 0) {
+  const cx = x0 + w / 2, cy = y0 + h / 2, R = (i) => { const v = Math.sin(i * 91.7 + 4.1) * 43758.5; return v - Math.floor(v); };
+  g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.beginPath(); g.roundRect(x0, y0, w, h, 14); g.fillStyle = '#2A1838'; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.roundRect(x0, y0, w, h, 14); g.clip(); g.drawImage(clothPic(), 0, 0, 720, 440, x0, y0, Math.max(w, h * 720 / 440), Math.max(h, w * 440 / 720));
+  for (let i = 0; i < 4; i++) { const x = x0 + w * (0.1 + i * 0.27), G = g.createLinearGradient(x - w * 0.09, 0, x + w * 0.12, 0); G.addColorStop(0, 'rgba(0,0,0,0)'); G.addColorStop(0.45, 'rgba(0,0,0,.34)'); G.addColorStop(0.6, 'rgba(255,240,220,.12)'); G.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = G; g.fillRect(x - w * 0.09, y0, w * 0.21, h); }
+  if (open > 0.01) {
+    const H = Math.min(h * 0.4, 74), W = 15 + 24 * open, L = [], n = 16; for (const s of [-1, 1]) for (let i = 0; i <= n; i++) { const u = (s < 0 ? i : n - i) / n, k = Math.sin(u * Math.PI); L.push([cx + s * (W * k + (R(i + s * 20) - 0.5) * 7 * k), cy - H + 2 * H * u, s]); }
+    g.beginPath(); L.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath(); g.save(); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 9; g.fillStyle = '#120A18'; g.fill(); g.restore();
+    g.lineCap = 'round'; L.forEach(([x, y, s], i) => { if (i % 17 === 0 || i % 17 === 16) return; const l = 9 + 13 * R(i), b = Math.sin(t * 1.6 + i) * 1.5; g.lineWidth = 3.6; g.strokeStyle = '#160C1C'; g.beginPath(); g.moveTo(x + s * 7, y); g.quadraticCurveTo(x - s * l * 0.5, y + 1, x - s * l + b, y + 5 + 7 * R(i + 9)); g.stroke(); g.lineWidth = 2.3; g.strokeStyle = C4[i % 4]; g.beginPath(); g.moveTo(x + s * 7, y); g.quadraticCurveTo(x - s * l * 0.5, y + 1, x - s * l + b, y + 5 + 7 * R(i + 9)); g.stroke(); });
+  }
+  g.restore();
+}
+/** a twisted woollen thread through points, w thick; its end frayed */
+export function woolThread(g, pts, w, cols = C4, fray = true) {
+  g.save(); g.lineCap = g.lineJoin = 'round'; const P = (dx, dy) => { g.beginPath(); g.moveTo(pts[0][0] + dx, pts[0][1] + dy); for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(pts[i][0] + dx, pts[i][1] + dy, (pts[i][0] + pts[i + 1][0]) / 2 + dx, (pts[i][1] + pts[i + 1][1]) / 2 + dy); const e = pts[pts.length - 1]; g.lineTo(e[0] + dx, e[1] + dy); };
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = w + 2.5; P(2, 3); g.stroke(); g.lineWidth = w; cols.forEach((c, i) => { g.strokeStyle = c; g.setLineDash([w * 0.9, w * 0.9 * (cols.length - 1)]); g.lineDashOffset = -i * w * 0.9; g.lineCap = 'butt'; P(0, 0); g.stroke(); }); g.setLineDash([]);
+  if (fray) { const e = pts[pts.length - 1]; g.lineWidth = 1.2; cols.forEach((c, i) => { g.strokeStyle = c; g.beginPath(); g.moveTo(e[0], e[1]); g.quadraticCurveTo(e[0] + (i - 1.5) * 2, e[1] + 6, e[0] + (i - 1.5) * 4, e[1] + 10); g.stroke(); }); }
+  g.restore();
+}

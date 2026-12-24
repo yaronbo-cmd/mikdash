@@ -12,6 +12,7 @@
  * A fit stone flips in the air into the basket with a deep stone sound; a flawed one splits at its mark as it lands on the heap.
  *   NAIL_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, cur, edgeOf, glide, stop, rotate, canSort, sort, done, result, NK } from './nail-model.js';
@@ -95,16 +96,17 @@ export const NAIL_ACT = {
     function castMen() {
       gang.clear(); const k = P(st[0], 0, st[1]);
       const w = gang.add(k[0], k[2], { role: 'kneel', variant: 'kohen', fx: base[0], fz: base[2] }); if (w && w.a) w.a.fixedY = k[1];
+      if (HERO_K < 1 && w && w.a) { const R = new T.Vector3(), L = new T.Vector3(), q = { R, L, palm: true }; w.a.dmutReach = () => { if (A.fly || !stone.visible) return null; stone.updateWorldMatrix(true, false); const z = 0.12; stone.localToWorld(R.set(NA1.W / 2 + 0.03, 0.45, z)); stone.localToWorld(L.set(-NA1.W / 2 - 0.03, 0.45, z)); if ((R.x - L.x) * -dz + (R.z - L.z) * dx < 0) { const t = R.clone(); R.copy(L); L.copy(t); } return q; }; }   // ── bamai-2 ── (his two hands hold the stone he checks)
       // (beside the row, left of the stone, raising the next on ropes: out of the narrow lens's line)
       for (const [o, f] of [[4.6, 1], [5.8, 1]]) { const q = P(sL[0] - rt[0] * o + dx * 0.6, 0, sL[1] - rt[1] * o + dz * 0.6); const h = gang.add(q[0], q[2], { role: 'pull', item: 'rope', crew: 2, fx: P(hole[0], 0, hole[1])[0], fz: P(hole[0], 0, hole[1])[2] }); if (h && h.a) h.a.fixedY = q[1]; void f; }
     }
     // ── the camera: low over his shoulder, the stone a third of the screen
-    const cam0 = X.camera, fov0 = cam0.fov;
+    const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 28 : NA1.FOV;   // ── bamai-2 ──
     // (the camera's floor is 7 over the valley everywhere off the Mount — the director's camFloor: so the eye stands high over his shoulder and the
     //  lens is narrow, the stone a third of the screen as the spec's low shot would give it)
-    const eye = () => { const k = P(st[0] - dx * 2.6 + rt[0] * 0.8, 0, st[1] - dz * 2.6 + rt[1] * 0.8); return [k[0], base[1] + 10.5, k[2]]; };
-    const aim = () => [base[0] - dx * 0.5, base[1] - 0.2, base[2] - dz * 0.5];   // (the stone in the frame's middle, not its lower third)
-    const home = (d = 0) => { lens(X, NA1.FOV); X.shot(eye(), aim(), d); };
+    const eye = () => { if (HERO_K < 1) { const q = P(st[0] - dx * 3.8 + rt[0] * 2.1, 0, st[1] - dz * 3.8 + rt[1] * 2.1); return [q[0], base[1] + 8.8, q[2]]; } const k = P(st[0] - dx * 2.6 + rt[0] * 0.8, 0, st[1] - dz * 2.6 + rt[1] * 0.8); return [k[0], base[1] + 10.5, k[2]]; };
+    const aim = () => HERO_K < 1 ? [base[0] - dx * 0.9, base[1] + 0.5, base[2] - dz * 0.9] : [base[0] - dx * 0.5, base[1] - 0.2, base[2] - dz * 0.5];   // (the stone in the frame's middle, not its lower third)
+    const home = (d = 0) => { lens(X, FOV9); X.shot(eye(), aim(), d); };
     // the edge on the screen: its two ends (world), u of a screen point
     const wEdge = (u) => { const v = new T.Vector3(Ex(u), NA1.H, NA1.D / 2); stone.localToWorld(v); return v; };
     const sEdge = (u) => { const w = wEdge(u); const r = X.scr(w.x, w.y, w.z); return { x: r.x, y: r.y }; };
@@ -239,7 +241,7 @@ export const NAIL_ACT = {
       // (the right thumb on the stone turns it; elsewhere it is the director's look)
       wants(p) { if (!p) return true; if (p.x < innerWidth * 0.6) return true; return onStone(p.x, p.y); },
       holds() { return !!A.f || !!A.r; },
-      lensFov: NA1.FOV,
+      lensFov: FOV9,
       end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); backFromPit(X); },
       at() { return V3(X, base[0], base[1] + 0.8, base[2]); },
       dbg() {

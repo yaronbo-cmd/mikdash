@@ -19,6 +19,9 @@
  *    before the gate's lintel. The standing: RIGHT drags sideways = where the base stands on the yesod from the altar's wall, LEFT
  *    slides along the willow = where you hold it (the point laid on the edge); lift the LEFT = let go, and the willow settles by itself
  *    (or slips, flops, stands upright). The circuit: LEFT drags up = walk with the crowd; the seventh day: swipe down = beat the willow. */
+import { kliMesh } from '../dmuyot/kelim.js';   // ── bamai-2 ──
+import { willowBranch } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { desert, peakY, warm } from '../olam/tnu-midbar.js';
@@ -95,7 +98,8 @@ export const SHTEI_ACT = stationAct({
   cam: (A, D) => (D.phase === 'tnufa' ? SHT.tcam : SHT.cam),
   build(A, D, S) {
     S.dist = 0.6; S.sw = 0;
-    try { A.box(3, 2.4, 3, A.mat('#8A6A4A'), SHT.tanur.x, FL + 1.2, SHT.tanur.z); const k = kohenMesh(A); k.position.set(SHT.tanur.x + 3, FL, SHT.tanur.z + 2); } catch (e) { /* */ }
+    try { if (GOVA1) { const v = kliMesh('82-tanur-v1', { h: 3 }); v.position.set(SHT.tanur.x, FL, SHT.tanur.z); A.G.add(v); const l = new A.T.PointLight('#FF7A30', 5, 9, 1.6); l.position.set(SHT.tanur.x + 0.4, FL + 2.6, SHT.tanur.z + 0.6); A.G.add(l); } else A.box(3, 2.4, 3, A.mat('#8A6A4A'), SHT.tanur.x, FL + 1.2, SHT.tanur.z);   // ── bamai-2 ── (a clay oven; it read as a wooden crate)
+      const k = kohenMesh(A); k.position.set(SHT.tanur.x + 3, FL, SHT.tanur.z + 2); } catch (e) { /* */ }
   },
   claim(f, A, D, S) {
     if (D.phase === 'rise') { if (hitBtn(f, S.take)) { const r = D.take(); A.snd(r === 'board' ? 'chime' : 'thud'); return null; } if (f.x < A.W * 0.6) { f.data = { d0: S.dist }; return 'trough'; } return null; }
@@ -489,7 +493,7 @@ export const ARAVOT_ACT = stationAct({
     lean(e, A) { A.buzz(8); },
     rest(e, A, D, S, X) {
       A.snd('settle'); A.buzz([10, 20, 10]);
-      try { const s = ARV.side[e.i % ARV.side.length], m = A.cyl(0.12, 11, A.mat('#6A9A3A')); m.position.set(s[0], (ARV.y || FL) + 5, s[1]); m.rotation.z = (s[0] < ARV.x + 10 ? -1 : 1) * 0.25; } catch (er) { /* */ }   // (what the child stood stays standing)
+      try { const s = ARV.side[e.i % ARV.side.length], m = GOVA1 ? willowBranch(A.T, 11, e.i) : A.cyl(0.12, 11, A.mat('#6A9A3A')); if (GOVA1) { A.G.add(m); m.rotation.y = Math.atan2(-(ARV.z != null ? ARV.z - s[1] : 0), ARV.x - s[0]); m.position.set(s[0], (ARV.y || FL), s[1]); return; } m.position.set(s[0], (ARV.y || FL) + 5, s[1]); m.rotation.z = (s[0] < ARV.x + 10 ? -1 : 1) * 0.25; } catch (er) { /* */ }   // (what the child stood stays standing)
     },
     hakafa(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, e.rounds === 7 ? 'היום מקיפין שבע פעמים' : 'מקיפין את המזבח פעם אחת'); },
     round(e, A) { A.snd('chime'); },

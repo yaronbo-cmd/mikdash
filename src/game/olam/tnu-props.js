@@ -229,3 +229,52 @@ export function sealFoot(T, x, y, z) {
   const g = new T.Group(), m = new T.MeshStandardMaterial({ color: '#E3D9C2', roughness: 0.72, map: marbleTex(T) }); const b = stoneMesh(T, 1.3, 0.26, 1.3, 3, '#D3C7AC'); g.add(b);
   const c = new T.Mesh(new T.LatheGeometry([[0, 0.2], [0.58, 0.2], [0.63, 0.27], [0.6, 0.35], [0.5, 0.38], [0.47, 0.45], [0.53, 0.5], [0.53, 0.55], [0.42, 0.6], [0.4, 1.1], [0.45, 1.16], [0.44, 1.2], [0.52, 1.24], [0.57, 1.3], [0.57, 1.38], [0.54, 1.4], [0, 1.4]].map((p) => new T.Vector2(...p)), 40), m); c.castShadow = c.receiveShadow = true; g.add(c); g.position.set(x, y, z); return g;
 }
+
+/* ── bamai-2 ── A CURTAIN THAT HANGS: woven of the four kinds (Shekalim 8:5: tchelet, argaman, tola'at shani, shesh; 24 threads each), in
+ * soft folds that deepen downward, on a wooden bar with rings. Its face looks to +x; w along z; the middle of the cloth at 0. */
+export function hangingCurtain(T, w, h) {
+  const g = new T.Group(), c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), K = ['#2B4C9B', '#6A2C78', '#A3272E', '#E9DFC8'];
+  x.fillStyle = '#4A2A70'; x.fillRect(0, 0, 256, 256);
+  for (let r = 0; r < 64; r++) for (let q = 0; q < 64; q++) { const up = (r + q) % 2; x.globalAlpha = 0.75 + 0.25 * (((r * 7 + q * 13) % 5) / 4); x.fillStyle = up ? K[(q >> 2) % 4] : K[((q >> 3) + 1) % 3]; x.fillRect(q * 4, r * 4, 3.6, 3.6); }
+  x.globalAlpha = 1; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(w / 0.9, h / 0.9); t.anisotropy = 8;
+  const geo = new T.PlaneGeometry(w, h, 120, 24), P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getY(i), d = 0.5 - v / h, f = Math.sin(u * 4.1 + Math.sin(u * 0.9) * 1.7); P.setXYZ(i, u * (0.97 + 0.03 * d), v + 0.05 * Math.cos(u * 4.1) * (1 - d), f * (0.12 + 0.2 * d) + 0.1 * Math.sin(u * 1.3 + d * 2)); }
+  geo.computeVertexNormals(); const m = new T.Mesh(geo, new T.MeshStandardMaterial({ map: t, roughness: 0.92, side: T.DoubleSide })); m.castShadow = m.receiveShadow = true; g.add(m);
+  const hem = new T.MeshStandardMaterial({ color: '#D8A63C', metalness: 0.8, roughness: 0.4, side: T.DoubleSide });
+  for (const [y0, hh] of [[-h / 2 + 0.3, 0.16], [-h / 2 + 0.62, 0.06]]) { const b = new T.PlaneGeometry(w, hh, 120, 1), Q = b.attributes.position, d = 0.5 - y0 / h; for (let i = 0; i < Q.count; i++) { const u = Q.getX(i); Q.setXYZ(i, u * (0.97 + 0.03 * d), Q.getY(i) + y0, Math.sin(u * 4.1 + Math.sin(u * 0.9) * 1.7) * (0.12 + 0.2 * d) + 0.1 * Math.sin(u * 1.3 + d * 2) + 0.025); } b.computeVertexNormals(); const q = new T.Mesh(b, hem); g.add(q); }
+  const bar = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, w + 1.4, 12), new T.MeshStandardMaterial({ color: '#6A4A2C', roughness: 0.8 })); bar.rotation.z = Math.PI / 2; bar.position.y = h / 2 + 0.3; bar.castShadow = true; g.add(bar);
+  for (let i = 0; i < Math.round(w * 1.4); i++) { const r = new T.Mesh(new T.TorusGeometry(0.2, 0.03, 6, 16), hem); r.position.set(-w / 2 + 0.3 + i * (w - 0.6) / (Math.round(w * 1.4) - 1), h / 2 + 0.2, 0); r.rotation.y = Math.PI / 2; g.add(r); }
+  g.rotation.y = Math.PI / 2; return g;
+}
+
+/** ── bamai-2 ── a tall willow branch for the altar's side (Sukkah 4:5: eleven amot, its top bent one amah over the altar): its foot at y 0,
+ *  it leans toward +x and bends at the top; the seed makes each one its own */
+export function willowBranch(T, h, seed = 0) {
+  const g = new T.Group(), R = (i) => { const v = Math.sin((i + seed * 17) * 91.7) * 43758.5; return v - Math.floor(v); }, S = (R(1) - 0.5) * 0.9;
+  const C = new T.CatmullRomCurve3([[0, 0, 0], [0.12 * h * 0.3, h * 0.35, S * 0.3], [0.05 * h, h * 0.7, S], [0.09 * h, h * 0.93, S * 0.8], [0.09 * h + 1, h * 0.98, S * 0.6]].map((p) => new T.Vector3(...p)));
+  const b = new T.Mesh(new T.TubeGeometry(C, 24, 0.07, 6), new T.MeshStandardMaterial({ color: '#7E4A32', roughness: 0.85 })); b.castShadow = true; g.add(b);
+  const lf = new T.PlaneGeometry(0.13, 0.95, 1, 3); lf.translate(0, -0.48, 0); { const P = lf.attributes.position; for (let i = 0; i < P.count; i++) { const v = -P.getY(i) / 0.95; P.setX(i, P.getX(i) * Math.sin(Math.PI * (0.12 + 0.86 * v)) * 1.2); P.setZ(i, 0.12 * v * v); } lf.computeVertexNormals(); }
+  const n = 150, L = new T.InstancedMesh(lf, new T.MeshStandardMaterial({ color: '#7FA24A', roughness: 0.75, side: T.DoubleSide }), n), o = new T.Object3D(), c = new T.Color();
+  for (let i = 0; i < n; i++) { const u = 0.22 + 0.78 * (i / n), p = C.getPoint(u); o.position.copy(p); o.rotation.set((R(i + 5) - 0.5) * 1.5, R(i + 60) * 6.283, (R(i + 9) - 0.5) * 1.5); o.scale.setScalar(0.75 + 0.6 * R(i + 33)); o.updateMatrix(); L.setMatrixAt(i, o.matrix); L.setColorAt(i, c.setHSL(0.22 + 0.05 * R(i + 71), 0.4 + 0.15 * R(i + 3), 0.55 + 0.35 * R(i + 13))); }
+  L.castShadow = true; g.add(L); return g;
+}
+
+/** ── bamai-2 ── a closed hand on a thing (the palm at 0, the fingers over the top, toward +z; the wrist and a linen sleeve go down −y): side 1 right, −1 left */
+export function gripHand(T, side = 1, s = 1, skin = '#B9835C') {
+  const g = new T.Group(), m = new T.MeshStandardMaterial({ color: skin, roughness: 0.75 }), n = new T.MeshStandardMaterial({ color: '#EFE8D8', roughness: 1, side: T.DoubleSide });
+  const add = (q, k, x = 0, y = 0, z = 0) => { const o = new T.Mesh(q, k); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; };
+  { const p = new T.SphereGeometry(0.1, 18, 14); p.scale(1, 0.95, 0.55); add(p, m, 0, -0.02, -0.055); }
+  for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.045, r = [0.021, 0.024, 0.023, 0.019][i], C = new T.CatmullRomCurve3([[x, 0.03, -0.075], [x, 0.09, -0.03], [x, 0.085, 0.045], [x * 0.95, 0.03, 0.07], [x * 0.9, -0.01, 0.045]].map((v) => new T.Vector3(...v))); add(new T.TubeGeometry(C, 14, r, 8), m); add(new T.SphereGeometry(r, 8, 6), m, x * 0.9, -0.01, 0.045); }
+  { const C = new T.CatmullRomCurve3([[-side * 0.085, -0.04, -0.06], [-side * 0.12, 0, 0], [-side * 0.07, 0.01, 0.075], [-side * 0.02, 0.01, 0.085]].map((v) => new T.Vector3(...v))); add(new T.TubeGeometry(C, 12, 0.026, 8), m); add(new T.SphereGeometry(0.026, 8, 6), m, -side * 0.02, 0.01, 0.085); }
+  { const w = new T.CylinderGeometry(0.055, 0.07, 0.2, 14); add(w, m, 0, -0.17, -0.06); const v = new T.CylinderGeometry(0.095, 0.15, 0.36, 18, 2, true); add(v, n, 0, -0.4, -0.07); }
+  g.scale.setScalar(s); return g;
+}
+/** a raven, its beak toward +x, 1.1 long; its wings turn on g.userData.w1 / w-1 (rotation.x) */
+export function ravenMesh(T) {
+  const g = new T.Group(), m = new T.MeshStandardMaterial({ color: '#15161C', roughness: 0.45, metalness: 0.15, side: T.DoubleSide }), add = (q, p = g) => { const o = new T.Mesh(q, m); o.castShadow = true; p.add(o); return o; };
+  const L = new T.LatheGeometry([[0, -0.36], [0.06, -0.3], [0.13, -0.12], [0.145, 0.04], [0.11, 0.2], [0.075, 0.29], [0.088, 0.36], [0.07, 0.43], [0.028, 0.47], [0.018, 0.55], [0, 0.6]].map((p) => new T.Vector2(...p)), 16); L.rotateZ(-Math.PI / 2); add(L);
+  const F = (P) => { const s = new T.Shape(); P.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, y)); const q = new T.ShapeGeometry(s); q.rotateX(Math.PI / 2); return q; };
+  add(F([[-0.28, -0.05], [-0.62, -0.13], [-0.7, 0], [-0.62, 0.13], [-0.28, 0.05]]));
+  for (const s of [-1, 1]) { const w = new T.Group(); w.position.set(0.05, 0.05, s * 0.09); g.add(w); add(F([[0.17, 0], [0.2, s * 0.32], [0.1, s * 0.66], [-0.06, s * 0.88], [-0.09, s * 0.78], [-0.17, s * 0.8], [-0.18, s * 0.68], [-0.26, s * 0.66], [-0.24, s * 0.5], [-0.26, s * 0.2], [-0.2, 0]]), w); g.userData['w' + s] = w; }
+  return g;
+}

@@ -17,6 +17,8 @@
  * and stays down while st.sunk (after the finale).
  *   SH12 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · wallsAt12 · seatPose(n, yaw, pitch, d)
  */
+import { wickerBasket, mound } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { coil } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { dab } from '../olam/tnu-pic.js';
 import { OR } from '../olam/tnu-or.js'; import { soilOver, ragged } from '../olam/tnu-adama.js'; import { sealFoot } from '../olam/tnu-props.js';
@@ -250,7 +252,7 @@ function sync(X, M) {
   const R = mukhni(X, Mt, D); R.kiyor = kg;
   R.knobs = own.rack ? [] : rack(X, Mt, D);
   R.stations = own.stations ? [] : stations(X, Mt, D, lvShown(M));
-  if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
+  if (!own.basket && HERO_K < 1) { const [bx, bz] = S12.basket, b = wickerBasket(X.THREE, 0.46, 0.42), m = mound(X.THREE, 0.4, 0.14, '#B9B0A0', 2); m.position.y = 0.3; b.add(m); b.position.set(bx, F, bz); b.name = 'h135-basket'; D.add(b); } else if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
   field(X, Mt, D, st);
   basin(X, Mt, D, st);
   if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)

@@ -13,7 +13,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Batch, groundAO } from './batch.js';
+import { Batch, groundAO, goldPlates } from './batch.js';
 import * as TX from './tex.js';
 import { buildTemple, buildMenorot, MENOROT } from './temple.js';
 import { buildMount, buildStreet, SQUARE } from './mount.js';
@@ -123,7 +123,7 @@ function makeMats() {
     marbleIn: { mat: groundAO(std({ map: T.marble.map, normalMap: T.marble.normalMap, color: '#A89F92', roughness: 0.5, envMapIntensity: 0.4 })), tile: 19.2 },
     wmarble: { mat: groundAO(std({ color: '#EDE5D6', map: /[?&]or=0/.test(location.search) ? null : marbleTex(THREE), roughness: 0.42, envMapIntensity: 0.7 })), tile: 10 },
     plaster: { mat: groundAO(std({ map: T.plaster.map, normalMap: T.plaster.normalMap, normalScale: n(0.8), roughness: 0.95 })), tile: 10 },
-    gold: { mat: std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), tile: 5 },
+    gold: { mat: goldPlates(std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), 4), tile: 5 },   // ── bamai-2 ── (in plates: batch.js)
     bronze: { mat: std({ color: '#D9A060', metalness: 1, roughness: 0.3, envMapIntensity: 1.2 }), tile: 5 },
     cedar: { mat: groundAO(std({ map: T.wood.map, color: '#E8BE93', roughness: 0.72 })), tile: 4 },
     log9: { mat: std({ color: '#93704C', roughness: 0.95, map: soilTex(THREE) }), tile: 2.2 }, logEnd9: { mat: std({ color: OR ? '#F2E2C8' : '#D8B684', roughness: 0.9, map: OR ? endMat().map : null }), tile: 4 }, logChar9: { mat: std({ color: '#33271F', roughness: 1, map: soilTex(THREE) }), tile: 2.2 }, ember9: { mat: std({ color: '#7A2A0C', emissive: new THREE.Color(1.15, 0.34, 0.05), roughness: 0.95 }), tile: 4, cast: false },   // ── tzevet-10 ── (split logs of the pyre and the wood chamber: they were a deep red)

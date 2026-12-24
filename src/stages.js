@@ -5,6 +5,7 @@
 import { bushGeo, leafMat } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
 import { lump } from './game/olam/tnu-even.js';
+import { fieldKit } from './game/olam/tnu-field.js';   // ── bamai-2 ──
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, setBuilding, buildDepthMaterial, BUILD_TIME, revealUniforms, jointUniforms, XRAY, xrayCode } from './batch.js';   // ── twin18 ── (XRAY) ── /twin18 ──
@@ -1858,6 +1859,7 @@ export function createStages(ctx) {
   props.count = 0; props.castShadow = true; props.receiveShadow = true; props.frustumCulled = false; scene.add(props);
   const field = new THREE.InstancedMesh(lump(0.7, 3), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR }), 1200);
   field.count = 0; field.castShadow = true; field.frustumCulled = false; scene.add(field);
+  const FK = HERO_K < 1 ? fieldKit(THREE, scene) : null;   // ── bamai-2 ── (heaps, baskets, jars, wheels, oxen: each its own thing)
   // (wave 6) real stones: dressed/drafted ashlars and rough blocks — same materials (and programs) as props / field
   const ashGeo = ashlarGeometry(), roughGeo = roughGeometry();
   const ashI = new THREE.InstancedMesh(ashGeo, props.material, 900), roughI = new THREE.InstancedMesh(roughGeo, field.material, 300);
@@ -2088,7 +2090,7 @@ export function createStages(ctx) {
   }
   function rebuildProps() {
     propsDirty = false;
-    let n = 0, nf = 0, nd = 0, na = 0, nr = 0;
+    let n = 0, nf = 0, nd = 0, na = 0, nr = 0; if (FK) FK.begin();
     const tmpC = tmpC0;
     const put = (x, y, z, sx, sy, sz, yaw, hex, rot = 0) => {
       if (n >= 4000) return;
@@ -2107,6 +2109,7 @@ export function createStages(ctx) {
       tmpM.compose(tmpV, tmpQ, tmpS); roughI.setMatrixAt(nr, tmpM); roughI.setColorAt(nr, tmpC.set(hex).multiplyScalar(k)); nr++;
     };
     const putF = (x, y, z, sx, sy, sz, yaw, hex) => {   // a heap / a jar / a coil (the rough icosahedron, flattened)
+      if (FK && FK.put(x, y, z, sx, sy, sz, yaw, hex)) return;   // ── bamai-2 ──
       if (nf >= 1200) return;
       tmpV.set(x, y, z); tmpQ.setFromEuler(tmpE.set(0, yaw, 0)); tmpS.set(sx, sy, sz);
       tmpM.compose(tmpV, tmpQ, tmpS); field.setMatrixAt(nf, tmpM); field.setColorAt(nf, tmpC.set(hex)); nf++;
@@ -2224,7 +2227,7 @@ export function createStages(ctx) {
     siteDressing(put, putA, putR, putF);
     jobProps(put, putA);   // ── site14 ── the planks, the chalk line, her lamps
     treadProps(put);       // ── site15 ── the stones the operator seated, until the count reveals them
-    props.count = n; field.count = nf; dirt.count = nd;
+    props.count = n; field.count = nf; dirt.count = nd; if (FK) FK.end();
     ashI.count = na; roughI.count = nr; ashI.visible = na > 0; roughI.visible = nr > 0;
     ashI.instanceMatrix.needsUpdate = true; if (ashI.instanceColor) ashI.instanceColor.needsUpdate = true;
     roughI.instanceMatrix.needsUpdate = true; if (roughI.instanceColor) roughI.instanceColor.needsUpdate = true;
@@ -3903,15 +3906,15 @@ export function createStages(ctx) {
   const HNDS = { fn: null, w: [0, 0], P: [new THREE.Vector3(), new THREE.Vector3()], Q: [new THREE.Quaternion(), new THREE.Quaternion()], bow: 0, drop: 0, sh: new THREE.Vector3(), d: new THREE.Vector3(), y: new THREE.Vector3(), ax: new THREE.Vector3(), look: new THREE.Vector3(), home: null };
   function handsHold(dt, moving) {
     let q = null; if (HNDS.fn && !moving) { try { q = HNDS.fn(); } catch (e) { q = null; } }
-    const arm = HL.up + HL.fore + HL.palm - 0.06, c = Math.cos(hero.yaw), s = Math.sin(hero.yaw); let bow = 0, drop = 0, mx = 0, mz = 0, n = 0;
+    const arm = HL.up + HL.fore + HL.palm - 0.06, c = Math.cos(hero.yaw), s = Math.sin(hero.yaw); let bow = 0, drop = 0, mx = 0, mz = 0, n = 0, low = false;
     for (let i = 0; i < 2; i++) {
       const tg = q ? (i ? q.L : q.R) : null, on = !!(tg && Number.isFinite(tg.x));
       HNDS.w[i] += ((on ? 1 : 0) - HNDS.w[i]) * (1 - Math.exp(-dt * (on ? 8 : 5))); if (!on && HNDS.w[i] < 0.01) HNDS.w[i] = 0;
       if (!on) continue;
       const P = w2m(tg, HNDS.P[i]); shoulderAt(i ? 1 : -1, HNDS.drop, HNDS.bow, 0, 0, 0, HNDS.sh);
-      const d = HNDS.d.copy(P).sub(HNDS.sh), L = d.length() || 1, miss = L - arm;
+      const d = HNDS.d.copy(P).sub(HNDS.sh), L = d.length() || 1, miss = L - arm; if (P.y < 0.75) low = true;
       // (a low thing: he bends and goes down to it; a far one: he leans, and the rest is a step)
-      if (miss > 0) { bow = Math.max(bow, Math.min(0.75, HNDS.bow + miss * 0.9)); if (d.y < -0.7) drop = Math.max(drop, Math.min(0.42, HNDS.drop + miss * 0.5)); } else { bow = Math.max(bow, HNDS.bow + miss * 0.25); drop = Math.max(drop, HNDS.drop + miss * 0.25); }
+      if (miss > 0) { bow = Math.max(bow, Math.min(low ? 1.25 : 0.75, HNDS.bow + miss * 0.9)); if (d.y < -0.7) drop = Math.max(drop, Math.min(low ? 0.52 : 0.42, HNDS.drop + miss * 0.5)); } else { bow = Math.max(bow, HNDS.bow + miss * 0.25); drop = Math.max(drop, HNDS.drop + miss * 0.25); }
       const far = Math.hypot(d.x, d.z) - 0.8; if (miss > 0.12 || far > 0.35) { mx += d.x; mz += d.z; n++; }
       // the hand: its fingers along the reach, its grip along the thing
       const ax = HNDS.ax; if (q.axis) { ax.set(q.axis.x * c - q.axis.z * s, q.axis.y, q.axis.x * s + q.axis.z * c).normalize(); } else ax.set(i ? -1 : 1, 0, 0);
@@ -3919,7 +3922,7 @@ export function createStages(ctx) {
       if (ax.z < 0) ax.multiplyScalar(-1);
       frameQ(y, ax, HNDS.Q[i]); P.addScaledVector(y, HL.palm);
     }
-    const kb = 1 - Math.exp(-dt * 6); HNDS.bow += (clamp(bow, 0, 0.75) - HNDS.bow) * kb; HNDS.drop += (clamp(drop, 0, 0.42) - HNDS.drop) * kb;
+    const kb = 1 - Math.exp(-dt * 6); HNDS.bow += (clamp(bow, 0, low ? 1.25 : 0.75) - HNDS.bow) * kb; HNDS.drop += (clamp(drop, 0, low ? 0.52 : 0.42) - HNDS.drop) * kb;
     if (n && !q.stay && !q.feet && !hero.step && !hero.path && HNDS.w[0] + HNDS.w[1] > 0.5) {   // (a step to the thing: slowly, on the same floor, never more than 2.5 amot from his place)
       const L = Math.hypot(mx, mz) || 1, v = Math.min(1.6 * dt, 0.05), x = hero.x + (mx * c + mz * s) / L * v, z = hero.z + (-mx * s + mz * c) / L * v, H = HNDS.home || (HNDS.home = { x: hero.x, z: hero.z });
       if (Math.hypot(x - H.x, z - H.z) < 2.5 && Math.abs(groundAt(x, z) - groundAt(hero.x, hero.z)) < 0.25) { hero.x = x; hero.z = z; hero.walkAmt = Math.max(hero.walkAmt, 0.35); }

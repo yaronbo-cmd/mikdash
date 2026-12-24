@@ -192,7 +192,8 @@ export function buildTemple(B, P) {
   //  altar's empty place in stage 08 they read as stray black rings on the floor)
   S(BEIT ? 'kodesh:kli' : 'karnot');   // ── tzevet-5 ── (R25: the building stages that draw the altar hide the whole set 'karnot')
   for (let k = 0; k < 6; k++) for (const x of [-47, -41, -35, -29]) {
-    const g = new THREE.TorusGeometry(0.45, 0.09, 6, 12); g.rotateX(Math.PI / 2); g.translate(x, 16.1, -29.5 - 4 * k); B.geo('iron', g, -999);
+    const g = new THREE.TorusGeometry(0.45, BEIT ? 0.045 : 0.09, BEIT ? 10 : 6, BEIT ? 36 : 12); g.rotateX(Math.PI / 2); if (BEIT) g.rotateX(0.07); g.translate(x, BEIT ? 16.09 : 16.1, -29.5 - 4 * k); B.geo('iron', g, -999);
+    if (BEIT) { const h = new THREE.TorusGeometry(0.1, 0.035, 8, 16, Math.PI); h.translate(x, 16, -29.5 - 4 * k - 0.45); B.geo('iron', h, -999); const p = new THREE.CylinderGeometry(0.17, 0.19, 0.04, 16); p.translate(x, 16.02, -29.5 - 4 * k - 0.45); B.geo('iron', p, -999); }   // ── bamai-2 ── (a forged ring on a staple set in lead, not a tyre)
   }
   S('lishka');
   for (let k = 0; k < 8; k++) { const x = -52 + 4 * k; box('wmarble', x - 0.4, 16, -60.4, x + 0.4, 19.6, -59.6, 16); }

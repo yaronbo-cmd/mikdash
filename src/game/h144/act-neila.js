@@ -35,7 +35,7 @@ export const NEILA_ACT = {
     }
     let gy0 = FLOOR;
     /** the slab seen from the court's side of it, from above (the wall of the chel side is behind the camera otherwise) */
-    const slabCam = () => (TNUOT ? { eye: [W4.slab[0] + 3.4, gy0 + 4.3, W4.slab[1] + 2.4], aim: [W4.slab[0], gy0 + 0.35, W4.slab[1]] } : { eye: [W4.slab[0] + 7, gy0 + 8, W4.slab[1] + 5], aim: [W4.slab[0], gy0, W4.slab[1]] });
+    const slabCam = () => (TNUOT ? { eye: HERO_K < 1 ? [W4.slab[0] - 0.6, gy0 + 4.4, W4.slab[1] + 6.6] : [W4.slab[0] + 3.4, gy0 + 4.3, W4.slab[1] + 2.4], aim: HERO_K < 1 ? [W4.slab[0] + 0.5, gy0 + 1.2, W4.slab[1]] : [W4.slab[0], gy0 + 0.35, W4.slab[1]] } : { eye: [W4.slab[0] + 7, gy0 + 8, W4.slab[1] + 5], aim: [W4.slab[0], gy0, W4.slab[1]] });
     const def = {
       kohen: HERO_K < 1,   // ── bamai-2 ── (he is seen: his hands do the work)
       build(A) {

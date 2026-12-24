@@ -4,6 +4,7 @@
  *                  men, one at each side of the thing in work (A.at()), who go along with it and work while the child's finger works.
  *   crew7(A, dt)   every frame.
  * A man never stands between the child's eye and the work, never on another man, and never above the floor. ?tnuot=0 = nobody, as before. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { burden, blower } from './tnu-masa.js';   // ── tzevet-10 ──
 import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';
@@ -51,7 +52,7 @@ export function crewOf(A, m) {
       const y = floorAt(A, x, z, y0); if (y == null) continue;
       const g = add(A, id(w), x, y, z, yaw, DO[act] || null), nn = S.men.push(g);
       // ── tzevet-10 ── (what is in their hands: olam/tnu-masa.js)
-      if (act === 'carry' && m.k !== 'evarim') { const q = burden(m.k, nn); if (q) { q.position.set(0, 1.95, 0.62); g.add(q); under(g, m.k); } }
+      if (act === 'carry' && m.k !== 'evarim') { const q = burden(m.k, nn); if (q) { q.position.set(0, 1.95, 0.62); g.add(q); under(g, m.k); } if (GOVA1) haul(A, S, g, q, x, z, yaw || 0, y, nn); }
       if (act === 'blow') { const q = blower(A, g, nn); if (q) (S.tick || (S.tick = [])).push(q); }
     }
     for (const [w, k, road] of C.l || []) {
@@ -65,11 +66,29 @@ export function crewOf(A, m) {
   if (m.k === 'evarim' && own.length) { S.lead = A.men7[0]; S.line = S.men.splice(0); S.line.forEach((g, i) => { g.userData.dmutAct = null; const q = share(i); q.position.set(0, 1.95, 0.62); g.add(q); under(g, 'evarim'); }); }   // (they walk behind the child, each with his own share)
   if (S.men.length || S.walk.length || S.side.length || S.line) A.crew7 = S;
 }
+// ── bamai-2 ── (a man who carried trod on the spot for as long as the station was open: now he really brings it. From up to eight amot
+// behind his place he walks in with the load, bends and sets it down, goes back with empty hands, takes the next.)
+function haul(A, S, g, load, x, z, yaw, y, n) {
+  let D = 0; const sx = -Math.sin(yaw), sz = -Math.cos(yaw);
+  for (let d = 1; d <= 8; d++) { const f = floorAt(A, x + sx * d, z + sz * d, null); if (f == null || Math.abs(f - y) > 0.5) break; if ((A.men7 || []).some((m) => m !== g && Math.hypot(m.position.x - x - sx * d, m.position.z - z - sz * d) < 1)) break; D = d; }
+  if (load) { const r = g.userData.dmutReach; g.userData.dmutReach = () => (load.visible ? r() : null); }
+  (S.haul || (S.haul = [])).push({ g, load, x, z, y, sx, sz, yaw, D: D >= 3 ? D : 0, s: D >= 3 ? D * (((n * 5) % 7) / 7) : 0, st: 'in', t: 0, v: 2.6 + 0.35 * ((n * 3) % 4) / 3, w: 1.1 + 0.5 * ((n * 7) % 5) / 4 });
+}
+function haulStep(A, h, dt) {
+  const g = h.g, u = g.userData; if (u.own7 || !g.parent) return;
+  if (!h.D) { u.dmutAct = 'idle'; return; }
+  if (h.st === 'in') { h.s = Math.max(0, h.s - h.v * dt); u.dmutAct = h.load ? 'carry' : null; if (h.s <= 0) { h.st = 'down'; h.t = 0; } }
+  else if (h.st === 'out') { h.s = Math.min(h.D, h.s + (h.v + 0.4) * dt); u.dmutAct = null; if (h.s >= h.D) { h.st = 'take'; h.t = 0; } }
+  else { h.t += dt; u.dmutAct = h.t < h.w ? 'bent' : 'idle'; if (h.load && h.t > h.w * 0.6) h.load.visible = h.st === 'take'; if (h.t > h.w + 0.35) { h.st = h.st === 'down' ? 'out' : 'in'; h.t = 0; } }
+  g.position.x = h.x + h.sx * h.s; g.position.z = h.z + h.sz * h.s;
+  const want = h.st === 'out' || h.st === 'take' ? h.yaw + Math.PI : h.yaw; let e = want - g.rotation.y; e = Math.atan2(Math.sin(e), Math.cos(e)); g.rotation.y += e * Math.min(1, dt * 7);
+}
 const _d = new THREE.Vector3();
 export function crew7(A, dt) {
   const S = A.crew7; if (!S || !A.X || !A.X.camera) return; const cam = A.X.camera.position;
   let at = null; try { at = A.at(); } catch (e) { return; } if (!at) return;
   if (S.tick) for (const q of S.tick) q(dt);
+  if (S.haul) for (const h of S.haul) haulStep(A, h, dt);
   if (S.line) { const p = S.lead.position; S.line.forEach((g, i) => { const z = p.z + 2.5 * (i + 1), x = p.x + (i % 2 ? 0.35 : -0.35), q = g.position; const y = floorAt(A, x, z, null); q.set(x, y != null ? q.y + (y - q.y) * Math.min(1, dt * 8) : q.y, z); g.rotation.y = Math.PI + 0.06 * Math.sin(A.t * 0.7 + i * 2.1); }); }
   // nobody between the eye and the work
   S.chk = (S.chk || 0) - dt;

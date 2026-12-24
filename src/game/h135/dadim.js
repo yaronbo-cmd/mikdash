@@ -14,6 +14,7 @@
  *     open); a dry station opens its row's spare spigot for a fix (20 at most).
  *   DADIM_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js'; import { woodMat } from '../olam/tnu-props.js';   // ── bamai-2 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as D from './dadim-model.js';
@@ -107,6 +108,27 @@ function make(m, X) {
     keep();
     if (D.allLocked(S)) runTests();
   }
+  // ── bamai-2 ── the spigots flew from the basket and turned by themselves, he stood behind with his arms hanging. The upper seats are 5.9 amot
+  // over the floor: he stands on a low wheeled trestle beside the seat (never in the jet's way), carries the spigot to it and turns it with
+  // both hands; between them he waits by the basket
+  const W9 = { n: null, up: 0, feet: { x: S12.dadimStand[0], z: S12.dadimStand[1], yaw: Math.PI }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 0, y: 1, z: 0 }, look: new T.Vector3() }, g: null, at: null };
+  function trestle9() {
+    const g = new T.Group(), w = woodMat(T, 1), v = woodMat(T, 0), add = (q, m, x, y, z, rx = 0, rz = 0) => { const o = new T.Mesh(q, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = o.receiveShadow = true; g.add(o); return o; }, H9 = 2.3;
+    for (let i = 0; i < 4; i++) add(new T.BoxGeometry(1.5, 0.12, 0.36), v, 0, H9 - 0.06, -0.57 + i * 0.38); for (const x of [-0.62, 0.62]) for (const z of [-0.62, 0.62]) { add(new T.CylinderGeometry(0.07, 0.08, H9 - 0.42, 10), w, x, H9 / 2 + 0.14, z); const c = add(new T.CylinderGeometry(0.2, 0.2, 0.1, 20), v, x, 0.2, z, Math.PI / 2, 0); c.rotation.set(0, 0, Math.PI / 2); }
+    for (const z of [-0.62, 0.62]) { add(new T.BoxGeometry(1.4, 0.1, 0.08), w, 0, 0.55, z); add(new T.BoxGeometry(0.07, 2.0, 0.07), w, 0, 1.3, z, 0, z > 0 ? 0.62 : -0.62); } for (let i = 0; i < 3; i++) add(new T.CylinderGeometry(0.045, 0.045, 1.24, 8), v, 0.62, 0.8 + i * 0.45, 0, Math.PI / 2);
+    g.visible = false; root.add(g); return g;
+  }
+  function man9(dt) {
+    if (HERO_K >= 1) return; const n = A.finished ? null : A.aim ? A.aim.n : A.drag && A.drag.seat != null ? A.drag.seat : A.busy ? null : W9.n, f = W9.feet; W9.n = n; if (!W9.g) W9.g = trestle9();
+    if (n != null) { const s9 = S12.seats[n], b = s9.bear * Math.PI / 180 - 0.42, rr = Math.hypot(s9.x - K.x, s9.z - K.z) + 1.0; f.x = K.x + Math.cos(b) * rr; f.z = K.z + Math.sin(b) * rr; f.yaw = Math.atan2(s9.x - f.x, s9.z - f.z); W9.stool = { x: f.x, z: f.z, b }; }
+    else { f.x = S12.dadimStand[0]; f.z = S12.dadimStand[1]; f.yaw = Math.atan2(bx - f.x, bz - f.z); }
+    const h9 = X.stages.hero, p9 = h9.position, st = W9.stool; if (st) { const g = W9.g; g.visible = true; const k = Math.min(1, dt * 4); if (!W9.at) { W9.at = { x: st.x, z: st.z }; } W9.at.x += (st.x - W9.at.x) * k; W9.at.z += (st.z - W9.at.z) * k; g.position.set(W9.at.x, F, W9.at.z); g.rotation.y = -st.b; }
+    const on = n != null && p9 && W9.at && Math.hypot(p9.x - W9.at.x, p9.z - W9.at.z) < 0.75; W9.up += ((on ? 2.3 : 0) - W9.up) * Math.min(1, dt * 6); if (h9.lift) h9.lift(W9.up < 0.02 ? 0 : W9.up);
+  }
+  const hands9 = () => {
+    const q = W9.q; q.feet = W9.feet; const n = A.drag ? A.drag.n : A.aim ? A.aim.n : null; if (n == null || A.busy) return { feet: W9.feet, R: null, L: null }; const g = spig[n]; if (!g) return { feet: W9.feet, R: null, L: null };
+    g.updateWorldMatrix(true, false); q.look.setFromMatrixPosition(g.matrixWorld); const dx = Math.sin(W9.feet.yaw), dz = Math.cos(W9.feet.yaw); q.R.copy(q.look); q.L.copy(q.look); q.R.x += -dz * 0.12; q.R.z += dx * 0.12; q.L.x -= -dz * 0.12; q.L.z -= dx * 0.12; q.R.y += 0.06; q.L.y -= 0.04; return q;
+  };
   // ── the fingers
   const FG = fingers(X, {
     down(f) {
@@ -182,7 +204,7 @@ function make(m, X) {
     return { p0: [q.x, q.y, q.z], p1: [q.x + q.dx * v * t / 2, q.y + q.dy * v * t / 2, q.z + q.dz * v * t / 2], p2: [L.x, L.y, L.z], L };
   };
   function draw(dt) {
-    poseAll();
+    man9(dt); poseAll();
     // the held spigot under the finger: on the seat it would snap to, else on the ground under the finger
     if (A.drag) {
       const g = spig[A.drag.n], n = A.drag.seat;
@@ -224,7 +246,7 @@ function make(m, X) {
       FG.attach(); home(0.01);
       X.line(resumed ? '' : lv === 1 ? 'גררו דד מהסל למושב, ואז כוונו את הקשת אל הכפות החרוטות' : 'כוונו כל דד באצבע אחת, והחזיקו את הכפתור שקפץ במתלה כדי שהמים יזרמו', resumed ? 0 : 5000);
       try { addEventListener('keydown', onKey); addEventListener('keyup', onKey); } catch (e) { /* */ }
-      try { X.stages.hero.place({ x: S12.dadimStand[0], z: S12.dadimStand[1], face: [K.x, K.z] }); } catch (e) { /* (the kohen by the basket, in the picture) */ }
+      try { X.stages.hero.place({ x: S12.dadimStand[0], z: S12.dadimStand[1], face: [K.x, K.z] }); if (HERO_K < 1 && X.hands) X.hands(hands9); } catch (e) { /* (the kohen by the basket, in the picture) */ }
       X.wait(0.9).then(() => { if (!A.ended) hint(); });
       ev(resumed ? 'resume' : 'begin'); keep();
       if (resumed && D.allLocked(S)) runTests();
@@ -239,7 +261,7 @@ function make(m, X) {
     wants(p) { if (!p) return true; if (A.drag || A.aim) return true; return onBasket(p) || onSpigot(p) != null; },
     holds() { return !!(A.drag || A.aim || A.knob); },
     lensFov: DA.FOV,
-    end() { A.ended = true; FG.detach(); V.hiss(0); V.hush(); X.hand(null); lens(X, fov0); try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } X.props.remove(root); SH12.hold = false; SH12.own.spigotsSkip = null; own('stations', false); if (SH12.refs && SH12.refs.knobs) SH12.refs.knobs.forEach((k) => { if (k.userData.x0 != null) k.position.x = k.userData.x0; k.material = Mt.y12woodL; }); },
+    end() { A.ended = true; if (HERO_K < 1) { try { X.stages.hero.lift(0); } catch (e) { /* */ } } FG.detach(); V.hiss(0); V.hush(); X.hand(null); lens(X, fov0); try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } X.props.remove(root); SH12.hold = false; SH12.own.spigotsSkip = null; own('stations', false); if (SH12.refs && SH12.refs.knobs) SH12.refs.knobs.forEach((k) => { if (k.userData.x0 != null) k.position.x = k.userData.x0; k.material = Mt.y12woodL; }); },
     at() { return V3(X, K.x + 2.5, K.y0 + 1, K.z); },
     dbg() {
       const r2 = (v) => (Number.isFinite(v) ? +v.toFixed(2) : null);

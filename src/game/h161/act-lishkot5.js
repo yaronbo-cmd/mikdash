@@ -9,6 +9,9 @@
  *    grass moves; a sunk grave → tap again: a lime ring; then the pit: pour, tamp with both thumbs, the cart rolls over.
  *  · הצאן: the finger is the shepherd: RIGHT drag = the push, LEFT up / down = the dog holds that side; the bridge, the field, the
  *    junction where the child's own caravan crosses. */
+import { clothPatch, woolThread } from '../olam/tnu-pic.js';   // ── bamai-2 ──
+import { hangingCurtain } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js';
 import { OR } from '../olam/tnu-or.js'; import { land, pothole } from '../olam/tnu-sade.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
@@ -27,7 +30,7 @@ export const PAROCHET_ACT = stationAct({
   model: (lv, n) => makeParochet({ lv, n }),
   place: () => ({ x: PC.x, y: HF + 4, z: PC.z }),
   cam: () => PC.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(PC.x + 3, HF, PC.z + 1.5); S.c = A.box(0.2, 8, 9, A.mat('#5A3A8A'), PC.x, HF + 4, PC.z); },
+  build(A, D, S) { S.k = kohenMesh(A, GOVA1 ? { id: 'naar-kehuna' } : { robe: '#6A5A8A' }); S.k.position.set(PC.x + 3, HF, PC.z + 1.5); S.c = A.box(0.2, 8, 9, A.mat('#5A3A8A'), PC.x, HF + 4, PC.z); if (GOVA1) { S.c.visible = false; const h = hangingCurtain(A.T, 9, 7.4); h.position.set(PC.x, HF + 3.95, PC.z); A.G.add(h); } /* bamai-2: it was one flat purple box */ },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'pull') { f.data = { y: f.y, t: A.t }; return 'pull'; }
@@ -45,13 +48,13 @@ export const PAROCHET_ACT = stationAct({
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
     // the curtain's piece: rows of the weave in four colours; the tear in the middle
     const cw = Math.min(460, A.W - 260), ch = Math.min(280, A.H - 220), x0 = cx - cw / 2, y0 = cy - ch / 2;
-    A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);
-    for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
-    if (D.phase === 'pull') { const len = D.pulled / D.target(); A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); }
-    if (D.phase === 'twist') { A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
+    const W2 = GOVA1 && A.g; if (W2) clothPatch(A.g, x0, y0, cw, ch, D.phase === 'weave' ? Math.max(0, 1 - D.r / D.rows.length) : 0.75 + 0.4 * D.tear, A.t); else A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);   // ── bamai-2 ──
+    if (!W2) for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
+    if (D.phase === 'pull') { const len = D.pulled / D.target(); if (W2) { const q = 8 * Math.sin(A.t * 3); woolThread(A.g, [[cx - 6, cy - 6], [cx + 5, cy + 16], [cx - q * 0.5, cy + 40 + len * 90], [cx + q, cy + 46 + len * 180]], 6); } else { A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); } }
+    if (D.phase === 'twist') { if (!W2) A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; if (W2) { woolThread(A.g, [[cx, cy], [cx + 3 * Math.sin(A.t * 4), cy + 60], [cx, cy + 112]], 3 + n * 0.36); for (let i = n; i < 24; i++) { const a = (i / 24) * 6.2832 + D.turns * 2; woolThread(A.g, [[cx, cy + 112], [cx + 22 * Math.cos(a + 0.5), cy + 118 + 18 * Math.sin(a + 0.5)], [cx + 50 * Math.cos(a), cy + 124 + 40 * Math.sin(a)]], 2, [KINDS4[i % 4]]); } } else for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
     if (D.phase === 'weave') {
       const rows = D.rows, cs = Math.min(36, (cw - 40) / rows[0].length);
-      rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
+      rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; if (W2) { const g = A.g, on = ou === 'o' && (done || ref || D.lv === 1); g.save(); g.fillStyle = 'rgba(14,8,20,.55)'; g.fillRect(x - 2, y - 7, cs, 44); const V = () => { g.fillStyle = '#5C2A6E'; g.beginPath(); g.roundRect(x + cs * 0.28, y - 7, cs * 0.4, 44, 5); g.fill(); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + cs * 0.36, y - 7, 3, 44); }, H = (al) => { g.globalAlpha = al; g.fillStyle = KINDS4[(r + 3) % 4]; g.beginPath(); g.roundRect(x - 2, y + 5, cs, 19, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1.4; for (let k = 3; k < cs; k += 7) { g.beginPath(); g.moveTo(x + k - 5, y + 23); g.lineTo(x + k, y + 6); g.stroke(); } g.globalAlpha = 1; }; if (on) { V(); H(done || ref ? 1 : 0.5); } else { if (done || ref || D.lv === 1) H(done || ref ? 0.9 : 0.35); V(); } if (r === D.r && c === D.c) { g.strokeStyle = '#FFD24A'; g.lineWidth = 3; g.beginPath(); g.roundRect(x - 3, y - 9, cs + 2, 48, 8); g.stroke(); } g.restore(); return; } A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
       S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '⬆', 'מעל'), go: () => D.pass('o') }, { ...bigBtn(A, A.left().x, A.left().y, '⬇', 'מתחת'), go: () => D.pass('u') }];
     }
   },

@@ -5,6 +5,7 @@
  *   const W = createCampWorld({ THREE, scene, ground, camp })   (camp = BOOK.camp)
  *   W.plotY(n) · W.local(n) → { x0, z0, y } · W.drawBoard(key, board, origin) · W.ghost(...) · W.update(dt) …
  * ──────────────────────────────────────────────────────────────────────────── */
+import { kliMesh } from '../dmuyot/kelim.js'; import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { MATS, ITEMS, DECOS } from './model.js';
 import { campItem } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 94)
 
@@ -292,6 +293,10 @@ export function createCampWorld(o) {
 
   /* ── the cart: comes down the road to the bay, unloads, drives away (§1.4, §10: no figure stands idle) ── */
   const cart = new T.Group(); cart.visible = false; root.add(cart);
+  if (GOVA1) {   // ── bamai-2 ── (it was an ox of seven boxes: now the game's own cart and its two oxen; the crates ride in its bed)
+    const c = kliMesh('75-agala-v4', { h: 2.6, yaw: -Math.PI / 2 }); cart.add(c); for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: 2.6 }); o.position.set(s * 1.05, 0, -3.9 - 0.12 * s); o.rotation.y = Math.PI + 0.03 * s; cart.add(o); }
+    const crates = new T.Group(); crates.position.set(0, 1.25, 0.4); crates.scale.setScalar(0.8); cart.add(crates); cart.userData.crates = crates;
+  } else
   { box(2.2, 0.25, 3.6, wood2, 0, 1.1, 0, cart); box(0.12, 0.6, 3.6, wood, -1.05, 1.5, 0, cart); box(0.12, 0.6, 3.6, wood, 1.05, 1.5, 0, cart); box(2.2, 0.6, 0.12, wood, 0, 1.5, -1.75, cart);
     for (const [a, b] of [[-1.2, -1.1], [1.2, -1.1], [-1.2, 1.1], [1.2, 1.1]]) { const w = new T.Mesh(Cy(0.6, 0.6, 0.15, 10), wood); w.rotation.z = Math.PI / 2; w.position.set(a, 0.6, b); cart.add(w); }
     box(0.1, 0.1, 2.2, wood, 0, 0.9, -2.8, cart);

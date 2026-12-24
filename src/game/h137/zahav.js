@@ -8,6 +8,7 @@
  *   · the helper: level 1 — a second finger near the held leaf steadies its corner against the opening's draught (+10); levels 2–3 —
  *     the wooden mask on its track along the border of "אחר הדלתות", moved before wetting or laying there; it stays where it is left.
  * Juice: the leaf flutters and settles at once, matte to deep gold cell by cell under the agate, its soft hiss, the shine. */
+import { gripHand } from '../olam/tnu-props.js'; import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { dabMap } from '../olam/tnu-pic.js';
 import { OR } from '../olam/tnu-or.js'; import { gildTool, gildCushion } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
@@ -78,8 +79,8 @@ function make(m, X) {
   if (horiz) for (let i = 0; i < N; i++) { const g = S.P.segs[i]; if (!g.border) { quad(ghostM, i, -2, -70, ZH.W + 2, -25, 0.04); continue; } const y = g.border * ZH.H; const z = quad(ghostM, i, -2, -70, ZH.W + 2, y, 0.04); const l = quad(Mt.y14scar, i, -6, y - 1.2, ZH.W + 6, y + 1.2, 0.05); borders.push({ i, x: y, z, l }); }
   else for (let i = 0; i < N; i++) { const g = S.P.segs[i]; if (!g.border) continue; const x = (g.border * N - i) * ZH.W, side = g.border < 0.5 ? -1 : 1; const z = quad(Mt.y14dark, i, side < 0 ? x - 40 : x, 0, side < 0 ? x : x + 40, ZH.H, 0.04); z.material = Mt.y14dark.clone(); z.material.transparent = true; z.material.opacity = 0.18; const l = quad(Mt.y14scar, i, x - 1.2, -6, x + 1.2, ZH.H + 6, 0.05); borders.push({ i, x, z, l }); }
   let maskM = null;
-  if (horiz) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(SW + 0.5, 0.34, 0.06), Mt.y14mask); pl.position.y = -0.17; maskM.add(pl); const hd = new T.Mesh(new T.BoxGeometry(0.22, 0.4, 0.12), Mt.y14handL); hd.position.x = SW / 2 + 0.36; hd.position.y = -0.17; maskM.add(hd); }
-  else if (lv > 1) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(0.34, SH + 0.5, 0.06), Mt.y14mask); maskM.add(pl); const hd = new T.Mesh(new T.BoxGeometry(0.4, 0.22, 0.12), Mt.y14handL); hd.position.y = -(SH / 2 + 0.25); maskM.add(hd);
+  if (horiz) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(SW + 0.5, 0.34, 0.06), Mt.y14mask); pl.position.y = -0.17; maskM.add(pl); const hd = HERO_K < 1 ? gripHand(T, -1, 1.5) : new T.Mesh(new T.BoxGeometry(0.22, 0.4, 0.12), Mt.y14handL); hd.position.x = SW / 2 + 0.36; hd.position.y = -0.17; maskM.add(hd); }
+  else if (lv > 1) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(0.34, SH + 0.5, 0.06), Mt.y14mask); maskM.add(pl); const hd = HERO_K < 1 ? gripHand(T, -1, 1.5) : new T.Mesh(new T.BoxGeometry(0.4, 0.22, 0.12), Mt.y14handL); hd.position.y = -(SH / 2 + 0.25); maskM.add(hd);
     const tr = new T.Mesh(new T.BoxGeometry(W.axis === 'x' ? N * SW : 0.05, 0.05, W.axis === 'x' ? 0.05 : N * SW), Mt.y14woodD); const tc = wallPt(0, 0, 0); const tc2 = wallPt(N - 1, ZH.W, 0); tr.position.set((tc[0] + tc2[0]) / 2 + nrm[0] * 0.05, yb + track.y * M_DP - 0.35, (tc[2] + tc2[2]) / 2 + nrm[1] * 0.05); root.add(tr); }
   const maskWorld = () => { if (horiz) return wallPt(S.k, ZH.W / 2, S.mask * ZH.H, 0.08); const t = S.mask * N; const i = Math.min(N - 1, Math.floor(t)); return wallPt(i, (t - i) * ZH.W, ZH.H / 2, 0.08); };
   // the cushion and the three tools' places (left of the segment), the held leaf on the gilder's tip

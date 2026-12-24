@@ -2,6 +2,8 @@
  * timber beside the openings, beams by the work, a rope team" — today the gate stood alone as a door). Every stage-4 act gets, at ITS gate:
  * two timber scaffold towers astride the opening with a mason on each (hammer), a shear-legs over the opening with its rope down to a team
  * of four pulling in the court, a beam pile with two carpenters. All fixed to the gate's frame (נ.צ), nobody walks. ?tnufa=0 = without. */
+import { flameMesh } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import * as THREE from 'three';
 import { makeCrew } from '../h146/slice2.js';
@@ -110,8 +112,8 @@ export function gateTorches(A, gates) {
     for (const sd of [-1, 1]) {
       const x = F.c + sd * (half + 2.2), z = F.inn(1.4);
       const P = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 8, 8), pole); P.position.set(x, FLOOR + 4, z); G.add(P);
-      const fl = new THREE.Mesh(new THREE.ConeGeometry(0.75, 2.2, 10), new THREE.MeshBasicMaterial({ color: '#FFB347', transparent: true, opacity: 0.95 }));
-      fl.position.set(x, FLOOR + 9.1, z); fl.visible = false; G.add(fl);
+      const fl = GOVA1 ? flameMesh(THREE, 0.55, 2) : new THREE.Mesh(new THREE.ConeGeometry(0.75, 2.2, 10), new THREE.MeshBasicMaterial({ color: '#FFB347', transparent: true, opacity: 0.95 }));   // ── bamai-2 ──
+      fl.position.set(x, FLOOR + (GOVA1 ? 8 : 9.1), z); fl.visible = false; G.add(fl);
       const L = new THREE.PointLight('#FFB060', 0, 30, 1.4); L.position.set(x, FLOOR + 9.2, z); G.add(L);
       list.push({ fl, L });
     }

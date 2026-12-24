@@ -13,6 +13,8 @@
  *  · 23 ניסוך ושיר (the SW cups, the duchan): RIGHT tilts the wine (lift = stop); the memune shows the signs; answer: hold = tekia,
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
+import { mizrakPic } from '../olam/tnu-pic.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { kliMesh } from '../dmuyot/kelim.js'; import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { tableMesh, linenScreen, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
@@ -126,7 +128,7 @@ export const DAM_ACT = stationAct({
     S.lamb = lambMesh(A); S.lamb.position.set(DA.ring.x, FL, DA.ring.z); S.lamb.rotation.y = Math.PI / 2;
     S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), DA.ring.x + 1.6, FL + 1.3, DA.ring.z + 1.2); if (OR10) { A.G.remove(S.screen); S.screen = linenScreen(A.T, 4, 3.4); S.screen.position.set(DA.ring.x + 1.6, FL, DA.ring.z + 1.2); A.G.add(S.screen); } S.screen.visible = false;
     S.k = kohenMesh(A); S.k.position.set(DA.ring.x + 2, FL, DA.ring.z + 2);
-    S.cup = A.cyl(0.22, 0.6, A.mat('#D8B84A', { metalness: 0.7, emissive: '#5A3A00', emissiveIntensity: 0.3 }), A.G, 12); S.cup.position.set(DA.ring.x + 1.2, FL + 1.4, DA.ring.z + 1);
+    S.cup = A.cyl(0.22, 0.6, A.mat('#D8B84A', { metalness: 0.7, emissive: '#5A3A00', emissiveIntensity: 0.3 }), A.G, 12); S.cup.position.set(DA.ring.x + 1.2, FL + 1.4, DA.ring.z + 1); if (GOVA1) { S.cup.material = new A.T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }); const v = kliMesh('42-mizrak-v3', { h: 0.62, metal: 1 }); v.position.y = -0.3; S.cup.add(v); }   // ── bamai-2 ── (the mizrak itself, not a glowing drum)
     S.view = 'ring';
     if (TNUOT) { const R = new A.T.Vector3(), L = new A.T.Vector3(); S.k.userData.dmutReach = () => { if (!S.cup.visible || S.k.position.distanceTo(S.cup.position) > 2.6) return null; const c = S.cup.position; R.set(c.x, c.y, c.z + 0.25); L.set(c.x, c.y, c.z - 0.25); return { R, L }; }; }   // ── tzevet-7 ── (both hands on the bowl)
   },
@@ -169,7 +171,7 @@ export const DAM_ACT = stationAct({
   draw(A, D, S) {
     const cx = A.W / 2;
     if (D.phase === 'akeda') { const L = A.left(), R = A.right(); A.button(L.x, L.y, 46, '🦵', { label: D.fold[0] ? 'כפותה' : 'החזיקו', line: D.fold[0] ? '#9FD08A' : '#FFD24A' }); A.button(R.x, R.y, 46, '🦵', { label: D.fold[1] ? 'כפותה' : 'החזיקו', line: D.fold[1] ? '#9FD08A' : '#FFD24A' }); }
-    if (D.phase === 'kabbala') { const sx = cx + D.streamX * 260, cxp = cx + D.cupX * 260, y = A.H / 2; A.seg({ x: sx, y: y - 160 }, { x: sx, y: y + 40 }, '#B0202A', 6); A.rr(cxp - 30, y + 40, 60, 70, 12, 'rgba(216,184,74,.9)', '#FFF6E0', 3); A.rr(cxp - 26, y + 106 - 62 * D.fill, 52, 62 * D.fill, 8, '#8A1A20'); A.text('🫴', cxp, y + 140, { px: 30, stroke: false }); if (!A.has('cup')) A.hand(A.left().x, A.left().y); }
+    if (D.phase === 'kabbala') { const sx = cx + D.streamX * 260, cxp = cx + D.cupX * 260, y = A.H / 2; if (GOVA1 && A.g) mizrakPic(A.g, cxp, y + 40, sx, y - 160, D.fill, A.t); else { A.seg({ x: sx, y: y - 160 }, { x: sx, y: y + 40 }, '#B0202A', 6); A.rr(cxp - 30, y + 40, 60, 70, 12, 'rgba(216,184,74,.9)', '#FFF6E0', 3); A.rr(cxp - 26, y + 106 - 62 * D.fill, 52, 62 * D.fill, 8, '#8A1A20'); A.text('🫴', cxp, y + 140, { px: 30, stroke: false }); } if (!A.has('cup')) A.hand(A.left().x, A.left().y); }
     if (D.phase === 'holacha') { const L = A.left(), R = A.right(); A.button(R.x, R.y, 46, '👣', { label: `${D.step}/${DM.STEPS}` }); A.disc(L.x, L.y, 50, 'rgba(30,20,10,.4)', Math.abs(D.tilt) > DM.TIP * 0.7 ? '#FF8A4A' : '#FFE9A0', 3); A.disc(L.x + D.tilt * 80, L.y, 12, '#B0202A'); A.text('⇆ יישור', L.x, L.y - 64, { px: 14 }); }
     if (D.phase === 'zerika' || D.phase === 'pasul') {
       const c = cornerOf(D), y0 = A.scr(c.x, FL + 2, c.z).y, l = A.scr(c.x, DA.line, c.z), wake = D.woke ? 4 * Math.sin(A.t * 40) : 0;

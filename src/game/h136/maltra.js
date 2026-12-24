@@ -14,6 +14,7 @@
  * Mouse: the left button on a handle is that hand; the right button pressed alone works the right handle; both pressed draw both.
  *   MALTRA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js'; import { woodMat } from '../olam/tnu-props.js'; import { createGang } from '../h109/kit.js';   // ── bamai-2 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as K from './maltra-model.js';
@@ -51,6 +52,23 @@ function make(m, X) {
   // ── the camera
   const cam0 = X.camera, fov0 = cam0.fov;
   const home = (d = 0) => { lens(X, MT.FOV); X.shot(CAM[0].slice(), CAM[1].slice(), d); };
+  // ── bamai-2 ── the two tag ropes ended in the open sky. Now two men hold them, each on his plank stage on tall poles under his handle: on
+  // the left our child, on the right a mason; they lean back when the rope is drawn
+  const RM = { at: [null, null], gang: null, w: null, feet: { x: 0, z: 0, yaw: -Math.PI / 2 }, q: [0, 1].map(() => ({ R: new T.Vector3(), L: new T.Vector3(), axis: { x: 0, y: 1, z: 0 }, look: new T.Vector3(), palm: true })), end: [new T.Vector3(), new T.Vector3()], lift: 0 };
+  function stage9(b) {
+    const g = new T.Group(), w = woodMat(T, 1), v = woodMat(T, 0), add = (q, m, x, y, z, rx = 0) => { const o = new T.Mesh(q, m); o.position.set(x, y, z); o.rotation.x = rx; o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+    for (let i = 0; i < 6; i++) add(new T.BoxGeometry(0.42, 0.13, 3.6), v, -1.1 + i * 0.44, -0.07, 0); const H9 = b.y0 - 16.2; for (const x of [-1.05, 1.05]) for (const z of [-1.6, 1.6]) { const o = add(new T.CylinderGeometry(0.11, 0.15, H9, 10), w, x, -H9 / 2 - 0.13, z); void o; }
+    for (let y = 3; y < H9; y += 5.5) for (const x of [-1.05, 1.05]) { add(new T.BoxGeometry(0.09, 0.14, 3.4), w, x, -y, 0); add(new T.BoxGeometry(0.08, 6.2, 0.1), w, x, -y - 2.7, 0, (y / 5.5 | 0) % 2 ? 0.55 : -0.55); }
+    add(new T.BoxGeometry(0.1, 0.12, 3.6), w, 1.12, 1.6, 0); for (const z of [-1.6, 1.6]) add(new T.CylinderGeometry(0.06, 0.06, 1.7, 8), w, 1.12, 0.8, z);
+    g.position.set(b.x, b.y0, b.z); root.add(g); return g;
+  }
+  function men9(i, a, b, tk) {   // i 0 the left handle (the child), 1 the right one; a the beam's end, b the hands' place
+    if (!RM.at[i]) { const P = RM.at[i] = { x: b[0] + 0.55, y: b[1], y0: b[1] - 1.75, z: b[2] }; stage9(P); if (i) { RM.gang = createGang(X); const w = RM.w = RM.gang.add(P.x, P.z, { role: 'pull', crew: 2, fx: a[0], fz: a[2] }); if (w && w.a) { w.a.fixedY = P.y0; w.a.dmutReach = () => RM.q[1]; } } else { RM.feet.x = P.x; RM.feet.z = P.z; try { const h = X.stages.hero; h.place({ x: P.x, z: P.z, face: [a[0], a[2]] }); X.hands(() => ({ ...RM.q[0], feet: RM.feet })); } catch (e) { /* */ } } }
+    const P = RM.at[i], q = RM.q[i], dx = a[0] - P.x, dy = a[1] - P.y, dz = a[2] - P.z, L = Math.hypot(dx, dy, dz) || 1, back = 0.35 * Math.min(1, tk);
+    q.R.set(P.x + dx / L * (0.95 - back), P.y + 0.05 + dy / L * 0.5, P.z + dz / L * (0.95 - back)); q.L.set(P.x + dx / L * (0.5 - back), P.y - 0.05 + dy / L * 0.2, P.z + dz / L * (0.5 - back)); q.axis.x = dx / L; q.axis.y = dy / L; q.axis.z = dz / L; q.look.set(a[0], a[1], a[2]);
+    if (!i) { RM.feet.yaw = Math.atan2(dx, dz); const h = X.stages.hero; if (h.lift) { h.lift(0); const g0 = h.position.y; h.lift(Math.max(0, P.y0 - g0)); } }
+    return [q.R.x, q.R.y, q.R.z];
+  }
   // ── the two handles on the screen: [south (screen left), north (screen right)] → the model's line index (0 north, 1 south)
   const LINE_OF = [1, 0];
   const handleAt = (h) => ({ x: innerWidth * (h === 0 ? MT.HANDLE_X : 1 - MT.HANDLE_X), y: innerHeight * MT.HANDLE_Y });
@@ -153,12 +171,13 @@ function make(m, X) {
     for (let hIdx = 0; hIdx < 2; hIdx++) {
       const k = LINE_OF[hIdx], e = E[k], a = [R.x + e.x, y0 + be.h * 0.5, e.z];
       const hp = handleAt(hIdx); let b = null;
-      try { const r = X.rayAt ? X.rayAt(hp.x, hp.y) : null, ray = r && (r.ray || r); if (ray) { const t = (-60 - ray.origin.x) / ray.direction.x; if (t > 0) b = [ray.origin.x + ray.direction.x * t, ray.origin.y + ray.direction.y * t, ray.origin.z + ray.direction.z * t]; } } catch (er) { b = null; }
+      try { const r = X.rayAt ? X.rayAt(hp.x, hp.y) : null, ray = r && (r.ray || r); if (ray) { const t = ((HERO_K < 1 ? -67.5 : -60) - ray.origin.x) / ray.direction.x; if (t > 0) b = [ray.origin.x + ray.direction.x * t, ray.origin.y + ray.direction.y * t, ray.origin.z + ray.direction.z * t]; } } catch (er) { b = null; }
       if (!b) b = [-60, y0 - 6, e.z * 0.5];
       if (hIdx === 0) A.hb = b;
       const tk = Math.max(S.T[k] || 0, S.auto[k] || 0), taut = tk > K.ML.SLACK;
       const L = lines[hIdx]; L.material = S.glow ? Mt.y13ropeGlow : taut ? Mt.y13ropeT : Mt.y13rope;
-      L.userData.set(a, b, taut ? 0.05 : 1.6, 0.075);
+      if (HERO_K < 1 && X.hands && A.t > 0.25 && !A.finished) { b = men9(hIdx, a, RM.at[hIdx] ? [0, 0, 0] : b, tk); }
+      L.userData.set(a, b, taut ? 0.05 : HERO_K < 1 ? 0.8 : 1.6, 0.075);
       // (the ring tells the state without words — build 136's review: the quiet growing as a widening halo; once one thumb let go of its
       // line, the OTHER ring swells and blinks white for what is left of the window; after a late release its end flashes)
       const winLeft = S.win && S.win.k !== k ? Math.max(0, 1 - (S.t - S.win.t) / K.ML.WINDOW) : 0;
@@ -191,7 +210,7 @@ function make(m, X) {
           const evs = K.step(S, Math.min(dt, 1 / 30), inp);
           for (const e of evs) handle(e);
         }
-        draw(dt);
+        draw(dt); if (RM.gang) RM.gang.update(dt, null);
         if (A.t % 1 < dt) keep();
       } catch (e) { if (!A.errT || A.t - A.errT > 5) { A.errT = A.t; console.error('[h136] maltra', e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     },
@@ -201,7 +220,7 @@ function make(m, X) {
     holds() { return !!(F.size || A.mouse); },
     lensFov: MT.FOV,
     end() {
-      A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0);
+      A.ended = true; if (HERO_K < 1) { try { X.stages.hero.lift(0); } catch (e) { /* */ } try { if (RM.gang) RM.gang.clear(); } catch (e) { /* */ } } FG.detach(); V.hush(); X.hand(null); lens(X, fov0);
       for (const t of MEV) removeEventListener(t, onMouse, true);
       for (const r of rings) r.remove();
       for (let i = 0; i < 5; i++) own('beam' + i, false);

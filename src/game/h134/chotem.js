@@ -12,6 +12,7 @@
  * only here; the cups go up finished.
  *   CHOTEM_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { streamGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
@@ -68,12 +69,12 @@ function make(m, X) {
   const Bt = createBeat(X), gang = createGang(X), crew = [];
   function castMen() {
     gang.clear(); crew.length = 0;
-    const sm = gang.add(TZ.stand[0] + 0.95, TZ.stand[1] - 0.35, { role: 'hold', crew: 2, fx: TZ.stand[0], fz: TZ.stand[1] }); if (sm && sm.a) sm.a.fixedY = NY; crew.push(sm);
-    for (const dx of [-0.45, 0.45]) { const w = gang.add(TZ.stand[0] + dx, TZ.stand[1] - 0.8, { role: 'hold', item: 'jar', crew: 3, fx: TZ.stand[0], fz: TZ.stand[1] }); if (w && w.a) w.a.fixedY = NY; crew.push(w); }
+    const sm = gang.add(TZ.stand[0] + (HERO_K < 1 ? 2.1 : 0.95), TZ.stand[1] - (HERO_K < 1 ? 0.9 : 0.35), { role: 'hold', crew: 2, fx: TZ.stand[0], fz: TZ.stand[1] }); if (sm && sm.a) sm.a.fixedY = NY; crew.push(sm);
+    for (const dx of [-0.45, 0.45]) { const w = gang.add(TZ.stand[0] + (HERO_K < 1 ? dx * 1.2 - 1.9 : dx), TZ.stand[1] - (HERO_K < 1 ? 1.5 : 0.8), { role: 'hold', item: 'jar', crew: 3, fx: TZ.stand[0], fz: TZ.stand[1] }); if (w && w.a) w.a.fixedY = NY; crew.push(w); }
   }
   // ── the camera: the bench from the south, the cups big (each about a quarter of the screen's width)
-  const cam0 = X.camera, fov0 = cam0.fov;
-  const home = (d = 0) => { lens(X, DA.FOV); X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 27 : DA.FOV;   // ── bamai-2 ──
+  const home = (d = 0) => { lens(X, FOV9); if (HERO_K < 1) X.shot([TZ.stand[0] + 1.3, NY + 3.3, TZ.stand[1] + 4.6], [TZ.stand[0] + 0.05, TOP + 0.5, TZ.stand[1] - 0.2], d); else X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const g2 = () => Math.max(MIN_GRIP * px360(), 26);
   const headScr = () => scrOf(head.getWorldPosition(new T.Vector3()));
@@ -165,7 +166,7 @@ function make(m, X) {
     const side = S.sel, x = CX[side]; drill.position.x += (x - drill.position.x) * Math.min(1, dt * 8); drill.position.z = TZ.stand[1];
     const pr = pressure(), C = S.c[side];
     drill.position.y = TOP + DA.CUP_R * 0.32 + 0.02 - [0, 0.004, 0.009, 0.016][pr];
-    if (A.bow) { spindle.rotation.y += dt * 30; bow.position.x = Math.sin(A.t * 9) * 0.04; }
+    if (A.bow) { spindle.rotation.y += dt * 30; bow.position.x = Math.sin(A.t * 9) * (HERO_K < 1 ? 0.1 : 0.04); }
     V.whistle(A.bow ? 0.25 + pr * 0.25 : 0);
     gauge.forEach((q, j) => { const n = j + 1, bad = wouldTear(S, side, n), on = pr >= n; const mt = bad ? (on ? redS : Mt.y11bad) : on ? Mt.y11glow : Mt.y11woodD; if (q.material !== mt) q.material = mt; });
     for (const s of SIDES) {
@@ -200,7 +201,7 @@ function make(m, X) {
       X.line(resumed ? '' : 'אגודל אחד לוחץ על ראש המקדח, השני מושך את הקשת. נקב היין רחב יותר: שני הספלים צריכים להתרוקן יחד', resumed ? 0 : 5500);
       drill.position.set(CX[S.sel], TOP + 0.06, TZ.stand[1]);
       try { addEventListener('keydown', onKey); addEventListener('keyup', onKey); } catch (e) { /* */ }
-      try { X.stages.hero.place({ x: TZ.kohen[0], z: TZ.kohen[1], face: TZ.stand.slice() }); } catch (e) { /* (the kohen by the smith, in the picture) */ }
+      try { X.stages.hero.place(HERO_K < 1 ? { x: TZ.stand[0], z: TZ.stand[1] - 0.95, face: TZ.stand.slice() } : { x: TZ.kohen[0], z: TZ.kohen[1], face: TZ.stand.slice() }); if (HERO_K < 1 && X.hands) { const q = { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 1, y: 0, z: 0 }, look: new T.Vector3(), stay: true }; X.hands(() => { if (A.test || A.finished) return null; drill.updateWorldMatrix(true, true); bow.localToWorld(q.R.set(-0.23, -0.02, 0.04)); head.localToWorld(q.L.set(0, 0.05, 0)); q.look.set(drill.position.x, TOP + 0.15, TZ.stand[1]); return q; }); } } catch (e) { /* (the kohen by the smith, in the picture) */ }
       X.wait(0.9).then(() => { if (!A.ended) hint(); });
       ev(resumed ? 'resume' : 'begin'); keep();
     },
@@ -213,7 +214,7 @@ function make(m, X) {
     cancel() { A.pr = null; A.bow = null; A.hd = null; keep(); },
     wants(p) { if (!p) return true; if (A.pr || A.bow) return true; return onHead(p) || onBow(p) || onKnob(p) || !!onCup(p); },
     holds() { return !!(A.pr || A.bow || A.hd); },
-    lensFov: DA.FOV,
+    lensFov: FOV9,
     end() { A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('cupsWork', false); },
     at() { return V3(X, TZ.stand[0], TOP, TZ.stand[1]); },
     dbg() {

@@ -57,3 +57,18 @@ export function machta10(A, o) {
     },
   };
 }
+
+/* ── bamai-2 ── ONE PAN IN HIS HANDS for the lifting of the ash (Tamid 1:4: the silver pan): the same model and the same grip, for an
+ * act that moves the pan itself. pan1(A, k) → { y (place, yaw), t (tip: rotation.z the mouth down, rotation.x to a side), heap, L, on(bool) } */
+export function pan1(A, k) {
+  if (!OR) return null;
+  const T = A.T, h = 0.38, y = new T.Group(), t = new T.Group(), heap = new T.Group(), p = { y, t, heap, L: h * 2.6 };
+  const hot = coalLook(new T.MeshStandardMaterial({ color: '#2A1A14', roughness: 1, emissive: '#FF5A14', emissiveIntensity: 1.6 })), geo = [lump(0.17, 2, 1.8, 1), lump(0.13, 2, 1.8, 2)]; hot.userData.or = false;
+  const m = kliMesh('43-machta-v3', { h, metal: 0.55, onReady: (g) => { g.traverse((q) => { if (q.isMesh) { q.material = q.material.clone(); q.material.map = null; q.material.color.set('#D3D7DC'); q.material.roughness = 0.34; q.material.needsUpdate = true; q.castShadow = true; } }); } });
+  m.position.y = -h / 2; t.add(m); t.add(heap); y.add(t); y.rotation.order = 'YXZ'; A.G.add(y);
+  for (let i = 0; i < 16; i++) { const c = new T.Mesh(geo[i % 2], hot); c.position.set(0.12 + 0.72 * rnd(i + 3), -0.1 + 0.16 * rnd(i + 8), (rnd(i + 21) - 0.5) * 0.44); c.scale.setScalar(0.62); heap.add(c); }
+  heap.visible = false;
+  const R = new T.Vector3(), L = new T.Vector3(); k.userData.own7 = true; k.userData.dmutAct = 'idle';
+  k.userData.dmutReach = () => { if (!y.visible) return null; t.updateWorldMatrix(true, false); R.set(-p.L * 0.44, 0.02, 0).applyMatrix4(t.matrixWorld); L.set(-p.L * 0.2, 0.02, 0).applyMatrix4(t.matrixWorld); return { R, L }; };
+  return p;
+}

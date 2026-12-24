@@ -14,6 +14,8 @@ import { SB, FL, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet
 import { TITLES } from './plan157.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { lumps, mound, coalLook } from '../olam/tnu-props.js';
+import { pan1 } from '../olam/tnu-machta.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js';
 
 const H = SB.deshen.heap, PL = SB.deshen.place;
 const colZ = (c) => H.z + (c - (DSH.COLS - 1) / 2) * 0.9;
@@ -26,6 +28,7 @@ export const DESHEN_ACT = {
     const lv = m.lv | 0 || 1;
     const D = makeDeshen({ lv, n: visitN(X, m) });
     { const d = midGet({ X }, 'deshen'); if (d) D.restore(d); }
+    let pan = null, sw = null, atZ = 0; const PS = { x: 0, y: 0, z: 0 };   // ── bamai-2 ── (the pan in his hands, the last push, his place along the coals)
     let ev = 0, kohen = null, fallenMeshes = [], drag = null, vapour = 0, camDown = false, mark = null;
     const cols = [];
     const def = {
@@ -34,7 +37,7 @@ export const DESHEN_ACT = {
         for (let c = 0; c < DSH.COLS; c++) { const b = A.box(0.8, 0.5, 0.8, A.mat('#202020'), H.x, TOP + 0.25, colZ(c)); const ash = A.box(0.78, 0.2, 0.78, A.mat('#D8D2C8', { emissive: '#3A3530', emissiveIntensity: 0.4 }), H.x, TOP + 0.1, colZ(c)); if (TNUOT) { b.geometry = lumps(A.T, 1.15, c + 2, 24); b.geometry.translate(0, -0.25, 0); b.material = coalLook(b.material.clone()); ash.geometry = mound(A.T, 0.72, 0.34, '#D8D2C8', c + 1, 0.14).geometry; ash.geometry.translate(0, -0.08, 0); ash.material = new A.T.MeshStandardMaterial({ color: '#CFC8BD', roughness: 1 }); } cols.push({ b, ash }); }   // ── tzevet-8 ── (lumps of coal and soft ash, not cubes)
         // level A's hint: the white stripe in a crack over the window
         const [a, b] = D.window(); const st = A.box(0.08, 0.04, (b - a + 1) * 0.9, A.mat('#FFFFFF', { emissive: '#FFFFFF', emissiveIntensity: 0.6 }), H.x - 0.45, TOP + 0.52, (colZ(a) + colZ(b)) / 2); st.visible = lv === 1; A.stripe = st; if (TNUOT) { st.material = new A.T.MeshStandardMaterial({ color: '#F1E6CC', roughness: 1, transparent: true, opacity: 0.75 }); st.scale.set(2.4, 0.25, 1); st.position.y = TOP + 0.012; }   // (a streak of white ash on the stones: it stood in the air like a stick)
-        kohen = kohenMesh(A); kohen.position.set(H.x + 1, TOP, H.z + 6.5); kohen.rotation.y = Math.PI;   // (beside the heap, never between the camera and it)
+        kohen = kohenMesh(A); kohen.position.set(H.x + 1, TOP, H.z + 6.5); kohen.rotation.y = Math.PI; if (GOVA1 && TNUOT) pan = pan1(A, kohen);   // (beside the heap, never between the camera and it)
         mark = A.box(1.2, 0.3, 1.2, A.mat('#BFB6A4'), PL.x, FL + 0.15, PL.z); if (TNUOT) { mark.geometry = mound(A.T, 0.95, 0.3, '#BFB6A4', 3).geometry; mark.position.y = FL + 0.02; } mark.visible = lv === 1;
         A.stand = { x: H.x, z: H.z };
         quiet(true, { x0: -60, x1: -10, z0: -25, z1: 50 }, 0.15);
@@ -58,7 +61,7 @@ export const DESHEN_ACT = {
         if (f.role === 'swipe') {
           const dx = f.x - f.x0; if (Math.abs(dx) < 40) { A.pop(f.x, f.y - 30, 'מטאטאים: גוררים לצד', '#DDE6FF'); return; }
           const c = colAt(A, f.x0, f.y0), z1 = colZAt(A, f.x, f.y), z0 = colZAt(A, f.x0, f.y0);
-          const r = D.swipe(c, z1 > z0 ? 1 : -1); A.snd('crack');
+          const r = D.swipe(c, z1 > z0 ? 1 : -1); A.snd('crack'); sw = { t: 0, s: z1 > z0 ? 1 : -1, z: colZ(c) };
           if (r === 'settle') A.pop(A.W / 2, 200, 'הגחלים התגלגלו בחזרה. עוד פעם, מאותה נקודה לשני הצדדים', '#DDE6FF');
           if (r === 'cover') A.pop(A.W / 2, 200, 'התנועה כיסתה את האפר שוב', '#DDE6FF');
           syncCols();
@@ -74,8 +77,9 @@ export const DESHEN_ACT = {
           const u = D.step / DSH.STEPS; kohen.position.set(-38, TOP - (TOP - FL) * u, 10.5 + 32 * u); kohen.rotation.y = 0;
           if (!camDown) { camDown = true; try { X.shot(SB.deshen.down.eye, SB.deshen.down.aim, 1.0); } catch (e) { /* */ } }
         }
-        if (D.phase === 'place' && kohen.position.z < 42) { kohen.position.set(-34, FL, 38); }
+        if (!pan && D.phase === 'place' && kohen.position.z < 42) { kohen.position.set(-34, FL, 38); }
         vapour = Math.max(0, vapour - dt);
+        if (pan) panFrame(dt, A);
         for (let c = 0; c < cols.length; c++) { const q = D.cols[c]; if (q.cover > 0 && q.mat === 'burn') cols[c].b.material.emissiveIntensity = 0.6 + 0.3 * Math.sin(A.t * 7 + c); }
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];
@@ -110,12 +114,33 @@ export const DESHEN_ACT = {
           A.text(`מדרגה ${Math.min(DSH.STEPS, Math.floor(D.step) + 1)} מתוך ${DSH.STEPS}`, A.W / 2, 150, { px: 15 });
           const R = A.right(), L = A.left(); A.text('⇆ יישור', R.x, R.y, { px: 16 }); A.text('⇆ יישור', L.x, L.y, { px: 16 });
         }
-        if (D.phase === 'place') { if (drag) A.text('🥄', drag.x, drag.y, { px: 40, stroke: false }); else { const R = A.right(); A.text('🥄', R.x, R.y, { px: 40, stroke: false }); A.hand(R.x, R.y); } }
+        if (D.phase === 'place') { if (drag) pan ? A.disc(drag.x, drag.y, 26, null, '#FFE9A0', 4) : A.text('🥄', drag.x, drag.y, { px: 40, stroke: false }); else if (pan) { const R = A.right(); A.hand(R.x, R.y); } else { const R = A.right(); A.text('🥄', R.x, R.y, { px: 40, stroke: false }); A.hand(R.x, R.y); } }
       },
       at() { return D.phase === 'down' || D.phase === 'place' || D.phase === 'end' ? { x: PL.x, y: FL + 2, z: PL.z } : { x: H.x, y: TOP + 2, z: H.z }; },
       dbg() { return { phase: D.phase, win: D.window(), swipes: D.swipes, tilt: D.tilt, step: +D.step.toFixed(2), panTilt: +D.panTilt.toFixed(2), fallen: D.fallen, pts: D.pts, done: D.done }; },
       dispose() { fallenMeshes = []; quiet(false); },
     };
+    // ── bamai-2 ── (Tamid 1:4: he takes the silver pan, goes up, clears the coals this way and that, scoops, comes down and sets it on the
+    //  floor. He stood at the side nodding over bare stone with nothing in his hands: now he is behind the coals, his face to us, the
+    //  long pan in both hands; it pushes the coals, scoops, is carried level down the ramp and tipped at the place.)
+    function panFrame(dt, A) {
+      const k = kohen, u = k.userData, on = D.phase, K1 = Math.min(1, dt * 7);
+      if (on === 'clear' || on === 'scoop') {
+        if (sw) { sw.t += dt * 1.25; if (sw.t >= 1) sw = null; }
+        const w = D.window(), zT = sw ? sw.z : on === 'scoop' ? (colZ(w[0]) + colZ(w[1])) / 2 : atZ || H.z + 1.2; if (!atZ) atZ = zT; const d = zT - atZ, st = Math.min(Math.abs(d), dt * 2.6); atZ += Math.sign(d) * st;
+        k.position.set(H.x - 3.05, TOP, atZ); k.rotation.y = Math.PI / 2; u.dmutAct = Math.abs(d) > 0.08 ? null : 'idle';
+        const s = sw ? Math.sin(Math.min(1, sw.t) * Math.PI) * sw.s : 0, tip = on === 'scoop' ? 0.24 + 0.5 * D.tilt : 0.6;
+        pan.y.position.set(H.x - 1.45 + (sw ? 0.25 : 0), TOP + 0.98 - (on === 'scoop' ? 0.1 : 0) + 0.03 * Math.sin(A.t * 1.7), atZ + 0.95 * s); pan.y.rotation.y = -0.42 * s; pan.t.rotation.set(0, 0, -tip); pan.heap.visible = false;
+      } else if (on === 'down') {
+        u.dmutAct = null; pan.heap.visible = true; pan.y.position.set(k.position.x, k.position.y + 2.02, k.position.z + 1.32); pan.y.rotation.y = -Math.PI / 2; pan.t.rotation.set(D.panTilt * 0.5, 0, 0.04); PS.x = k.position.x; PS.z = k.position.z;
+      } else {
+        const tx = PL.x + 0.1, tz = PL.z + 2.95, dx = tx - k.position.x, dz = tz - k.position.z, L = Math.hypot(dx, dz), v = dt * 4.2; k.position.y = FL;
+        if (L > 0.05 && k.position.y === FL) { const q = Math.min(1, v / L); k.position.x += dx * q; k.position.z += dz * q; }
+        const far = L > 0.35, want = far ? Math.atan2(dx, dz) : Math.PI; let e = want - k.rotation.y; e = Math.atan2(Math.sin(e), Math.cos(e)); k.rotation.y += e * K1; u.dmutAct = far ? null : 'idle';
+        PS.y += ((on === 'place' || far ? 0 : 1) - PS.y) * Math.min(1, dt * 3); const a = k.rotation.y, r = 1.32 + 0.25 * PS.y;
+        pan.y.position.set(k.position.x + Math.sin(a) * r, k.position.y + 2.02 - 0.75 * PS.y, k.position.z + Math.cos(a) * r); pan.y.rotation.y = a - Math.PI / 2; pan.t.rotation.set(0, 0, 0.04 - 0.8 * PS.y); pan.heap.visible = PS.y < 0.6;
+      }
+    }
     function hintScoop() { return 'שמאל: מטים את המחתה. ימין: הקישו על האפר הלבן'; }
     function syncCols() {
       for (let c = 0; c < cols.length; c++) {

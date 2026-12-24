@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { VESSELS as OLD } from './vessels.js';
 import { loadKli, kelimOn } from '../../dmuyot/kelim.js';
 import { OR } from '../../olam/tnu-or.js';
+import { flameMesh, mound, lumps, coalLook } from '../../olam/tnu-props.js'; import { logMesh10 } from '../../olam/tnu-even.js'; import { GOVA1 } from '../../dmuyot/gova.js';   // ── bamai-2 ──
 
 const BAKED = new Map();
 /** a model baked into the vessel's own units (its foot on 0, its middle on the axis): [{ geo, mat, mid: Float32Array of triangle middles }] */
@@ -78,6 +79,38 @@ function winch(M) {   // the wheel that lets the laver down into the water (kl-4
   const r = put(g, new THREE.CylinderGeometry(0.03, 0.03, 1.25, 10), rope, -0.125, 0.62, 0.02); void r; g.position.set(2.1, 0, 0); return g;
 }
 
+/* ── bamai-2 ── the outer altar (Middot 3:1): whole stones under plaster, their edges soft; on it real wood crossed in rows, real fire, the
+ * heap of ash (Tamid 2:2). The measures are those of vessels.js. */
+let PLS = null;
+/** white plaster laid by hand with a linen cloth, not an iron trowel (Middot 3:4): wide soft strokes, hair lines, a breath of grey */
+function plasterTex() {
+  const c = document.createElement('canvas'), S = 512; c.width = c.height = S; const g = c.getContext('2d'); g.fillStyle = '#F6F3EC'; g.fillRect(0, 0, S, S); let r = 7; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 520; i++) { const x = R() * S, y = R() * S, a = R() * 6.283, l = 30 + 70 * R(), w = 8 + 16 * R(), d = R() < 0.5; for (const ox of [0, x > S / 2 ? -S : S]) for (const oy of [0, y > S / 2 ? -S : S]) { g.save(); g.translate(x + ox, y + oy); g.rotate(a); const G = g.createLinearGradient(0, -w, 0, w); G.addColorStop(0, d ? 'rgba(150,140,122,0)' : 'rgba(255,255,255,0)'); G.addColorStop(0.7, d ? 'rgba(150,140,122,.09)' : 'rgba(255,255,255,.2)'); G.addColorStop(1, 'rgba(120,110,95,0)'); g.fillStyle = G; g.beginPath(); g.ellipse(0, 0, l, w, 0, 0, 7); g.fill(); g.restore(); } }
+  g.fillStyle = 'rgba(110,98,80,.22)'; for (let i = 0; i < 500; i++) g.fillRect(R() * S, R() * S, 1 + R() * 1.6, 1 + R());
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+function plaster(M, k, rx, ry) { if (!PLS) PLS = plasterTex(); const t = PLS.clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return smooth(M, k, { map: t, bumpMap: t, bumpScale: 0.8, roughness: 0.95 }); }
+function slab(M, k, w, h, d, x, y, z) { const e = Math.min(0.22, h * 0.3), s = new THREE.Shape(), a = w / 2 - e, b = d / 2 - e; s.moveTo(-a, -b); s.lineTo(a, -b); s.lineTo(a, b); s.lineTo(-a, b); s.lineTo(-a, -b); const g = new THREE.ExtrudeGeometry(s, { depth: h - 2 * e, bevelEnabled: true, bevelSize: e, bevelThickness: e, bevelSegments: 3 }); g.rotateX(-Math.PI / 2); g.translate(0, e, 0); const o = new THREE.Mesh(g, plaster(M, k, 0.16, 0.16)); o.position.set(x, y, z); return o; }
+function pyre(x, z, w, rows) {   // logs crossed, two hand-breadths between them so that the fire takes (Tamid 2:4)
+  const g = new THREE.Group(); g.position.set(x, 9.12, z); const r = w * 0.055, n = 5;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) { const o = logMesh10(w * (0.96 + 0.06 * Math.sin(i * 3 + j)), r, ['#6E4A2C', '#5C3C24', '#7A5432'][(i + j) % 3], i + j * 7), H = new THREE.Group(); H.add(o); H.position.set(j % 2 ? 0 : 0, r + j * r * 1.85, 0); if (j % 2) { H.rotation.y = Math.PI / 2; H.position.x = (i - (n - 1) / 2) * w * 0.22; } else H.position.z = (i - (n - 1) / 2) * w * 0.22; g.add(H); }
+  const c = put(g, lumps(THREE, w * 0.9, 3, 40, 0.3), coalLook(new THREE.MeshStandardMaterial({ color: 0x2a1a14, emissive: 0xff5a14, emissiveIntensity: 1.6, roughness: 1 })), 0, 0.02, 0); void c;
+  for (let i = 0; i < 5; i++) { const f = flameMesh(THREE, w * 0.13, w * (0.42 + 0.12 * Math.sin(i * 4))); f.position.set(w * 0.27 * Math.cos(i * 2.4) * (i ? 1 : 0), rows * r * 1.3, w * 0.27 * Math.sin(i * 2.4) * (i ? 1 : 0)); g.add(f); }
+  return g;
+}
+function outerAltar(v) {
+  const G = (...a) => { const g = new THREE.Group(); a.forEach((o) => g.add(o)); return g; };
+  return swap(v, {
+    yesod: { make: (T, M) => G(slab(M, 'stone2', 32, 1, 1.3, 0, 0, -15.35), slab(M, 'stone2', 1.3, 1, 31, -15.35, 0, 0.5), slab(M, 'stone2', 1.3, 1, 1, 15.35, 0, -14.5), slab(M, 'stone2', 1, 1, 1.3, -14.5, 0, 15.35)) },
+    guf: { make: (T, M) => { const g = G(slab(M, 'stone', 30, 5, 30, 0, 1, 0)); put(g, new THREE.BoxGeometry(30.06, 0.22, 30.06), smooth(M, 'red', { roughness: 1 }), 0, 3.5, 0); return g; } },
+    elyon: { make: (T, M) => G(slab(M, 'stone', 28, 3, 28, 0, 6, 0), slab(M, 'stone2', 24.1, 0.16, 24.1, 0, 8.94, 0)) },
+    sovev: { make: (T, M) => slab(M, 'stone2', 30, 0.14, 30, 0, 6, 0) },
+    kevesh: { make: (T, M) => { const s = new THREE.Shape(); s.moveTo(0.08, 0); s.lineTo(31.6, 0); s.lineTo(0.08, 8.9); s.lineTo(0.08, 0); const g = new THREE.ExtrudeGeometry(s, { depth: 15.8, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 3 }), o = new THREE.Mesh(g, plaster(M, 'stone2', 0.16, 0.16)); o.rotation.y = -Math.PI / 2; o.position.set(7.9, 0.02, 15); return o; } },
+    keranot: { make: (T, M) => G(...[[-13.5, -13.5], [13.5, -13.5], [-13.5, 13.5], [13.5, 13.5]].map(([x, z]) => slab(M, 'stone', 1, 1, 1, x, 9, z))) },
+    maaracha: { make: (T, M) => { const g = G(pyre(-6, -6, 6, 5), pyre(6, -6, 3.4, 4), pyre(6, 6, 2.4, 3)), a = mound(THREE, 11, 0.12, '#8E8880', 3, 0.5); a.position.y = 9.1; g.add(a); return g; } },
+    tapuach: { make: () => { const o = mound(THREE, 3.6, 2.3, '#A7A19A', 2, 0.07), c = new THREE.Mesh(lumps(THREE, 6.4, 5, 46, 0.22), new THREE.MeshStandardMaterial({ color: 0x4e4843, roughness: 1 })); o.position.set(0, 9.08, 0); o.add(c); return o; } },
+  });
+}
 const swap = (v, makes, extra = {}) => ({ ...v, ...extra, parts: v.parts.map((p) => (makes[p.id] ? { ...p, ...makes[p.id] } : p)) });
 const TS = 2.48;   // (the table's own top is 0.39 of its height and 2 amot long at this scale: 12 tefachim, kl-4-06)
 const wrap = (o, s) => { const g = new THREE.Group(); g.scale.set(...s); g.add(o); return g; };
@@ -88,6 +121,7 @@ function build(v) {
     nerot: { make: (T, M) => cut('67-menora-v3', MH, PICK.nerot, (g) => lamps(g, M)) },
     maaravi: { make: (T, M) => { const g = new THREE.Group(); flame(g, M, 0, MH + 0.07, 0.05, 1.35); return g; } }, even: { make: (T, M) => stepStone(M) },
   }, { shitot: v.shitot.map((s) => (s.id === 'rashi' ? { ...s, parts: { kanim: (T, M) => straight(M) } } : { ...s, parts: null })) });
+  if (v.id === 'altar' && GOVA1) return outerAltar(v);   // ── bamai-2 ──
   if (v.id === 'kiyor') return swap(v, { agan: { make: (T, M) => basin(M) }, dadim: { at: [1.41, 1.6, 0], make: (T, M) => spouts(M) }, basis: { make: (T, M) => foot(M) }, mochani: { at: [2.1, 1.3, 0.95], make: (T, M) => winch(M) } }, { fit: 5 });
   if (v.id === 'zahav') return swap(v, { guf: { make: () => cut('69-mizbach-zahav-v3', 2, (x, y) => y < 1.77) }, keranot: { make: () => cut('69-mizbach-zahav-v3', 2, (x, y) => y >= 1.77) }, makom: { make: (T, M) => { const g = new THREE.Group(); for (let i = 0; i < 30; i++) { const o = put(g, new THREE.IcosahedronGeometry(0.028 + 0.012 * ((i * 7) % 3), 0), i % 3 ? M.fire : M.red, Math.cos(i * 2.4) * 0.05 * Math.sqrt(i), 1.84, Math.sin(i * 2.4) * 0.05 * Math.sqrt(i)); o.scale.y = 0.7; } return g; } } });
   if (v.id === 'table') {

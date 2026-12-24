@@ -5,6 +5,7 @@
  *                   being moved walks; the others of a row join each at his own moment
  *   joy(A)          the end: outside he lifts his hands, inside the House he bows and withdraws. Returns how long to wait (ms)
  * ?tnuot=0 = as before. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { TNUOT } from '../dmuyot/tnuot.js';
 import { giborB } from '../dmuyot/gibor.js';
 
@@ -44,7 +45,7 @@ export function row(A, men, act) {
 export function joy(A) {
   if (!TNUOT || !A.men7 || !A.men7.length || A.joy7) return 0;
   A.joy7 = true;
-  A.men7.forEach((g, i) => { if (i > 0 && i % 2) return; const u = g.userData; setTimeout(() => { u.own7 = true; u.dmutAct = INSIDE.has(A.kind7) ? 'greet' : i ? 'signal' : 'cheer'; }, i ? 250 + 140 * i : 0); });
+  A.men7.forEach((g, i) => { if (!GOVA1 && i > 0 && i % 2) return; const u = g.userData; setTimeout(() => { u.own7 = true; u.dmutAct = INSIDE.has(A.kind7) ? 'greet' : GOVA1 ? (i % 3 === 1 ? 'signal' : 'greet') : i ? 'signal' : 'cheer'; }, i ? 250 + 140 * i + (GOVA1 ? 90 * ((i * 5) % 4) : 0) : 0); });   // ── bamai-2 ── (in the court: a slow bow, every man at his own moment; no fists in the air)
   return 1300;
 }
 export { TNUOT };

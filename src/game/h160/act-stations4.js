@@ -13,6 +13,8 @@
  *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
+import { coalPic } from '../olam/tnu-pic.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js';
 import { OR } from '../olam/tnu-or.js'; import { flagstone } from '../olam/tnu-pic.js';
 import { kliMesh } from '../dmuyot/kelim.js';   // ── tzevet-10 ──
 import { machta10 } from '../olam/tnu-machta.js';   // ── tzevet-10 ──
@@ -292,10 +294,10 @@ export const MACHTA_ACT = stationAct({
       return;
     }
     const o = mcOrg(A);
-    for (let y = 0; y < MC.GH; y++) for (let x = 0; x <= MC.GW; x++) { const sx = A.W - (o.x + (x + 1) * o.c), amah = x >= MC.AMAH; A.rr(sx + 1, o.y + y * o.c + 1, o.c - 2, o.c - 2, 6, amah ? 'rgba(80,140,200,.7)' : 'rgba(200,190,170,.55)', null); }
+    for (let y = 0; y < MC.GH; y++) for (let x = 0; x <= MC.GW; x++) { const sx = A.W - (o.x + (x + 1) * o.c), amah = x >= MC.AMAH; A.rr(sx + 1, o.y + y * o.c + 1, o.c - 2, o.c - 2, 6, amah ? (GOVA1 ? 'rgba(80,140,200,.38)' : 'rgba(80,140,200,.7)') : (GOVA1 ? 'rgba(200,190,170,.14)' : 'rgba(200,190,170,.55)'), null); }
     A.text('האמה', A.W - (o.x + (MC.AMAH + 0.5) * o.c), o.y - 16, { px: 14, c: '#CFE6FF' });
     for (const g of D.grooves) if (g.stuck) A.rr(A.W - (o.x + (g.x + 1) * o.c) + 6, o.y + (g.y + 0.5) * o.c - 4, o.c - 12, 8, 4, 'rgba(60,40,20,.8)');
-    D.coals.forEach((q) => { if (q.in) return; A.disc(A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.3, '#FF6A1A', '#FFD24A', 2); });
+    D.coals.forEach((q) => { if (q.in) return; if (GOVA1 && A.g) { coalPic(A.g, A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.36, q.x * 7 + q.y * 3 + 1, A.t); return; } A.disc(A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.3, '#FF6A1A', '#FFD24A', 2); });
     if (D.phase === 'psachter') { const f = A.has('cover'); const p = f || { x: A.W / 2, y: A.H - 90 }; A.disc(p.x, p.y, o.c * MC.COVER, 'rgba(150,150,160,.55)', '#E0E0E8', 3); A.text('פסכתר', p.x, p.y, { px: 14 }); }
     if (D.phase === 'sweep') A.text(`דחיפות ${D.pushes} · יעד ${D.par}`, A.W / 2, A.H - 30, { px: 14 });
   },

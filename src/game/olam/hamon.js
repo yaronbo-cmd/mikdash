@@ -191,6 +191,8 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     }
     return out;
   };
+  // ── tzevet-10 ── (what is before them says what is in their hands: a rake for lime, a rammer for a slab, nothing where the hands themselves work)
+  const toolFor = (o) => { const k = o.map((q) => q[0]); return k.some((q) => q === 'trough' || q === 'limepit' || q === 'sandheap') ? 'x-maroch' : k.includes('slab') ? 'x-mekosh' : k.some((q) => q === 'rope' || q === 'cord' || q === 'trestle' || q === 'lavermodel' || q === 'cloth') ? null : '26-makosh-v4'; };
   const S1 = ALL.map(([ax, az, men0, carry, st, opt], g) => {
     const men = opt ? men0 : st === '1' && !/0|2/.test(st) && ax > -300 && g % 2 ? men0 : grow(men0);
     const G = { ax, az, on: false, men: [], stones: [], tick: 0, st: TNUFA ? st : '1', opt: opt || null };
@@ -205,7 +207,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       const a = person(body(i), x, z, { yaw, id: idOf(i, WHO[1] ? WHO[1][(g * 3 + i) % WHO[1].length] : undefined), scale: scOf(i), item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
       if (act === 'pull') (G.pullA = G.pullA || []).push(a);   // ── ayin ── (the rope follows the man himself: see ropeOf) ── /ayin ──
       if (opt) a.cast = true;   // (every place of the tables is tested by numbers: PERCH leaves him)
-      a.dmutAct = TNUOT ? (act === 'unload' ? 'bent' : act) : act === 'dig' || act === 'unload' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; else if (TNUOT && act === 'dig') a.dmutTool = '26-makosh-v4'; if (act === 'pull') a.team7 = -0.02 * G.pullA.length; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
+      a.dmutAct = TNUOT ? (act === 'unload' ? 'bent' : act) : act === 'dig' || act === 'unload' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; else if (TNUOT && act === 'dig') a.dmutTool = OR && opt && opt.o ? toolFor(opt.o) : '26-makosh-v4'; if (act === 'pull') a.team7 = -0.02 * G.pullA.length; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });
     for (const [kd, ox, oz, oy, w, h, d] of (opt && opt.o) || []) if (kd !== 'curtain' && kd !== 'rope') G.stones.push(stoneAdd(ox, oz, oy, w, h, d, TINT[kd], kd));   // (first as plain coloured blocks; table T names the model for each kind)

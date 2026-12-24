@@ -8,7 +8,7 @@
  *   PD · pmats(X) · W3(lx, y, lz) · L2(x, z) · stoneMesh · stonePose · moundsOf · leverMesh · cradleMesh · ringMesh · showFilm · filmStop
  * Units: amot on the pit's sheet (lx east, lz south of the pit's middle; y over the valley's floor). (המחשה: all of it.)
  */
-import { BOOK } from '../world/grid.js'; import { lump } from '../olam/tnu-even.js';
+import { BOOK } from '../world/grid.js'; import { lump } from '../olam/tnu-even.js'; import { OR } from '../olam/tnu-or.js';
 import { SH8, mats, pitXYZ } from './world.js';
 import { halfOf, sideDir, SIDES } from './pit-model.js';
 import { createGang, createBeat } from '../h109/kit.js';
@@ -26,7 +26,7 @@ export function pmats(X) {
   const PM = X.props.M, T = X.THREE; mats(X);
   if (PM.y8pStone) return PM;
   const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.92, flatShading: true, ...o });
-  PM.y8pStone = std('#B9AB8D');                                   // (each stone clones it: its wetness is its own)
+  PM.y8pStone = std('#B9AB8D', { flatShading: !OR });                                   // (each stone clones it: its wetness is its own)
   PM.y8pMound = std('#A88F66');                                   // the virgin soil still on a stone (damp, a little darker than the walls)
   PM.y8pLever = std('#8E6A40', { roughness: 0.8 });
   PM.y8pPole = std('#7A5634', { roughness: 0.85 });
@@ -42,6 +42,7 @@ export function pmats(X) {
 const GEO = {};
 function stoneGeo(T, seed) {
   const k = 'g' + (seed % 6); if (GEO[k]) return GEO[k];
+  if (OR) { const q = lump(1, 4, 0.9, seed % 6), a = q.attributes.position, f = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.62); for (let i = 0; i < a.count; i++) a.setXYZ(i, f(a.getX(i)), f(a.getY(i)) * 0.92, f(a.getZ(i))); q.computeVertexNormals(); GEO[k] = q; return q; }   // ── tzevet-10 ── (a cut gem, not a field stone)
   const g = new T.IcosahedronGeometry(1, 1), p = g.attributes.position;
   let s = 9301 + (seed % 6) * 49297; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const seen = new Map();

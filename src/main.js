@@ -1149,6 +1149,7 @@ $('q').textContent = Q.level === 'high' ? 'איכות: גבוהה' : 'איכות
   view.closeCam = (on, key = 'f24') => {
     if (on) held.add(key); else held.delete(key);
     if (held.size && !saved) { saved = [controls.minDistance, camera.near]; controls.minDistance = 0.5; camera.near = 1.5; camera.updateProjectionMatrix(); }
+    else if (held.size && controls.minDistance > 0.5) { controls.minDistance = 0.5; camera.near = 1.5; camera.updateProjectionMatrix(); }   // ── tzevet-10 ── (the House's own camera put 35 back when the eye left it, while a work still held it near: the Pesach rows were seen from 40 amot off, the men eight amot apart)
     else if (!held.size && saved) { [controls.minDistance, camera.near] = saved; saved = null; camera.updateProjectionMatrix(); }
     return saved ? saved[0] : controls.minDistance;
   };

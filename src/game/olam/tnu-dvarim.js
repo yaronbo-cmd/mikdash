@@ -73,6 +73,7 @@ const MAKE = {
   plantable: () => { const b = legs(bag(), 1.7, 1.2, 1.08, 0.13, WOOD2).box(1.7, 0.1, 1.2, 0, 1.12, 0, WOOD).box(1.3, 0.012, 0.9, 0, 1.18, 0, '#E9DDBF'); for (const [w, d, x, z] of [[0.9, 0.02, 0, -0.28], [0.9, 0.02, 0, 0.28], [0.02, 0.58, -0.45, 0], [0.02, 0.58, 0.45, 0], [0.02, 0.36, 0.1, 0]]) b.box(w, 0.006, d, x, 1.189, z, '#6B4A2C'); return [1.7, 1.2, 1.2, b]; },
   lavermodel: () => { const b = bag().turn([[0, 0], [0.62, 0], [0.62, 0.12], [0.4, 0.22], [0.26, 0.5], [0.24, 0.8], [0.36, 0.95], [0.72, 1.2], [0.84, 1.6], [0.82, 1.95], [0.86, 2.05], [0.78, 2.05], [0.7, 1.5], [0, 1.3]], 0, 0, 0, BRONZE, 28).cyl(0.76, 0.76, 0.01, 0, 1.85, 0, '#5E8C9C'); for (let k = 0; k < 12; k++) { const a = k * 0.5236; b.cyl(0.035, 0.045, 0.16, Math.cos(a) * 0.82, 1.42, Math.sin(a) * 0.82, '#C99A3E', 8); } return [1.7, 2.2, 1.7, b]; },
 };
+MAKE.limepit = () => { const b = bag(); for (let k = 0; k < 19; k++) { const a = k * 6.2832 / 19; b.lump(0.33 + 0.07 * rnd(k), Math.cos(a) * 2.05, 0.17, Math.sin(a) * 2.05, k % 3 ? STONE : '#BDAE8C', 1.05, 0.78, 1, k); } b.cyl(1.95, 1.95, 0.24, 0, 0.13, 0, '#F1EDE2', 30); for (let k = 0; k < 7; k++) b.lump(0.24 + 0.16 * rnd(k + 3), 1.3 * Math.cos(k * 2.4) * rnd(k + 6), 0.23, 1.3 * Math.sin(k * 2.4) * rnd(k + 2), '#FBF8F0', 1.5, 0.3, 1.2, k); return [4.8, 0.5, 4.8, b]; };
 MAKE.stone = MAKE.mason;
 let TEX = null;
 /** a neutral grain: fine specks and short fibres, so no face is one flat colour */

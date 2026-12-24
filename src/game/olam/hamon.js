@@ -19,6 +19,8 @@ import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-7 ──
 import { TZ5 } from './tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
+import { OR } from './tnu-or.js';
+import { dvarim, isKind } from './tnu-dvarim.js';   // ── tzevet-10 ── (each thing its own body)
 import { createProps, MNOF } from './hamon-props.js';
 import { PLAN } from '../../city.js';
 import { terrainH } from '../../world.js';
@@ -144,9 +146,10 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   const STONE = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.95, flatShading: true }), 1400);
   STONE.count = 0; STONE.castShadow = STONE.receiveShadow = true; STONE.frustumCulled = false; scene.add(STONE);
   const sM = new THREE.Matrix4(), sQ = new THREE.Quaternion(), sP = new THREE.Vector3(), sS = new THREE.Vector3(), sUp = new THREE.Vector3(0, 1, 0);
-  const stoneSet = (i, on) => { const t = STONE.userData[i]; if (!t) return; sQ.setFromAxisAngle(sUp, t.yaw); sP.set(t.x, ground(t.x, t.z) + t.h / 2 - 0.05, t.z); sS.set(on ? t.w : 1e-4, on ? t.h : 1e-4, on ? t.d : 1e-4); sM.compose(sP, sQ, sS); STONE.setMatrixAt(i, sM); STONE.instanceMatrix.needsUpdate = true; };
+  const DV = OR ? dvarim(scene, 420) : null;
+  const stoneSet = (i, on) => { const t = STONE.userData[i]; if (!t) return; sQ.setFromAxisAngle(sUp, t.yaw); sP.set(t.x, ground(t.x, t.z) + t.h / 2 - 0.05, t.z); sS.set(on ? t.w : 1e-4, on ? t.h : 1e-4, on ? t.d : 1e-4); sM.compose(sP, sQ, sS); if (t.e) { DV.set(t.e, sM); return; } STONE.setMatrixAt(i, sM); STONE.instanceMatrix.needsUpdate = true; };
   const TINT = { beam: '#8A5A34', board: '#A8743F', trestle: '#A8743F', frame: '#8A5A34', beamonblocks: '#8A5A34', sledbeam: '#8A5A34', logs: '#7A5230', trough: '#8A5A34', scaletable: '#8A5A34', plantable: '#8A5A34', lavermodel: '#A8743F', pail: '#6E4A2C', baskets: '#B58A4A', sack: '#B79C6A', fodder: '#C9A94E', metal: '#B8862F', basin: '#B8862F', bowls: '#C9CBD0', jar: '#B5653A', pot: '#9A4F2E', tiles: '#B0573A', oven: '#9A6A48', cloth: '#E8E2D2', plan: '#E8DFC6', sandheap: '#D9BE86', slab: '#E9E6DE' }, tintC = new THREE.Color();   // ── tzevet-4 ──
-  const stoneAdd = (x, z, yaw, w, h, d, tint) => { const i = STONE.count; if (i >= 1400) return -1; STONE.setColorAt(i, tintC.set(tint || '#CDBB92')); STONE.userData[i] = { x, z, yaw, w, h, d }; STONE.count = i + 1; stoneSet(i, false); return i; };
+  const stoneAdd = (x, z, yaw, w, h, d, tint, kd) => { const i = STONE.count; if (i >= 1400) return -1; STONE.setColorAt(i, tintC.set(tint || '#CDBB92')); STONE.userData[i] = { x, z, yaw, w, h, d, e: DV && kd && isKind(kd) ? DV.add(kd) : null }; if (STONE.userData[i].e) { STONE.setMatrixAt(i, sM.makeScale(1e-4, 1e-4, 1e-4)); } STONE.count = i + 1; stoneSet(i, false); return i; };
   // ── tnufa ── (ירון 23.12: "חסר פועלים ברקע… אין תנופת בנייה… והכול בנ.צ") the same fixed crews for stage 0 (BOOK.hamon.s0) and for
   //  stage 2 (BOOK.hamon.s2): each group carries the stages it works in ('0', '1', '2'); stage 1's own list keeps '1', and the quarry
   //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
@@ -160,7 +163,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   const underHook = (x, z) => { for (const k of HOOKS) if (k.st.includes(hookStg) && Math.hypot(x - k.x, z - k.z) < 5) return true; return false; };
   // ── tzevet-5 ── what the people of the city and the market work with (tables, jars, baskets): laid once the ground answers, there always
   if (NEWP) { const L = [];
-    for (const G of [...PEOPLE.city, ...PEOPLE.market]) for (const [kd, ox, oz, oy, w, h, d] of G[4].o || []) if (kd !== 'curtain' && kd !== 'rope') L.push([stoneAdd(ox, oz, oy, w, h, d, TINT[kd]), !!G[4].late || (G[0] < -295 && G[0] > -400)]);
+    for (const G of [...PEOPLE.city, ...PEOPLE.market]) for (const [kd, ox, oz, oy, w, h, d] of G[4].o || []) if (kd !== 'curtain' && kd !== 'rope') L.push([stoneAdd(ox, oz, oy, w, h, d, TINT[kd], kd), !!G[4].late || (G[0] < -295 && G[0] > -400)]);
     setInterval(() => { const early = /^[01]$/.test(hookStg); for (const [i, late] of L) stoneSet(i, !(late && early)); }, 6000); }
   const GONE = [[60, -470], [0, 392], [245, 100], [-292, 340], [-291, 334], [0, 362], [265, 97], [-247, 342]];   // (stage 1's groups that stand in walls: PEOPLE.s1 takes their place)
   const listNew = () => {   // a group is written once and carries the letters of its stages: '1'…'9', 'a' = 10 … 'f' = 15
@@ -196,8 +199,8 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     men.forEach(([x, z, yaw, act], i) => {
       const f = act === 'pull' ? -4.2 : 1.5, sx = x + Math.sin(yaw) * f, sz = z + Math.cos(yaw) * f;
       if (opt && opt.only) { /* everything they work on is in opt.o */ }
-      else if (act === 'hammer') G.stones.push(stoneAdd(sx, sz, yaw + 0.2 * i, 1.9, 0.95, 1.2));
-      else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4));
+      else if (act === 'hammer') G.stones.push(stoneAdd(sx, sz, yaw + 0.2 * i, 1.9, 0.95, 1.2, null, 'mason'));
+      else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4, null, 'dug'));
       if (act === 'pull') (G.pull = G.pull || []).push([x, z, yaw]);   // ── prusa1 ── (the rope: see ropeOf) ── /prusa1 ──
       const a = person(body(i), x, z, { yaw, id: idOf(i, WHO[1] ? WHO[1][(g * 3 + i) % WHO[1].length] : undefined), scale: scOf(i), item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
       if (act === 'pull') (G.pullA = G.pullA || []).push(a);   // ── ayin ── (the rope follows the man himself: see ropeOf) ── /ayin ──
@@ -205,7 +208,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       a.dmutAct = TNUOT ? (act === 'unload' ? 'bent' : act) : act === 'dig' || act === 'unload' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; else if (TNUOT && act === 'dig') a.dmutTool = '26-makosh-v4'; if (act === 'pull') a.team7 = -0.02 * G.pullA.length; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });
-    for (const [kd, ox, oz, oy, w, h, d] of (opt && opt.o) || []) if (kd !== 'curtain' && kd !== 'rope') G.stones.push(stoneAdd(ox, oz, oy, w, h, d, TINT[kd]));   // (first as plain coloured blocks; table T names the model for each kind)
+    for (const [kd, ox, oz, oy, w, h, d] of (opt && opt.o) || []) if (kd !== 'curtain' && kd !== 'rope') G.stones.push(stoneAdd(ox, oz, oy, w, h, d, TINT[kd], kd));   // (first as plain coloured blocks; table T names the model for each kind)
     if (opt && G.pull && opt.o && opt.o.length) G.load = [opt.o[0][1], opt.o[0][2], G.pull[0][2]];
     if (G.pull && G.pull.length > 2 && !G.load) {   // ── prusa1 ── the load they pull: a block on its sled IN FRONT of the team (they face it and lean back), 7 amot ahead of its middle
       const n = G.pull.length, cx = G.pull.reduce((t, q) => t + q[0], 0) / n, cz = G.pull.reduce((t, q) => t + q[1], 0) / n, yw = G.pull[0][2];
@@ -215,7 +218,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
         const s = Math.sin(yw), c = Math.cos(yw), at = (u, v, w, h, d) => G.stones.push(stoneAdd(G.load[0] + u * c + v * s, G.load[1] - u * s + v * c, yw, w, h, d, '#7A5230'));
         at(-1.25, 0.3, 0.34, 0.42, 4.4); at(1.25, 0.3, 0.34, 0.42, 4.4); at(0, 2.0, 2.9, 0.5, 0.34); at(0, -1.5, 2.9, 0.5, 0.34);
       }
-      G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6));   // ── bitul 0–2 ── (the physics eye 23.12: the team's ropes ran to a point in the air — the block they pull had fallen into the comment above) ── /bitul ──
+      G.stones.push(stoneAdd(G.load[0], G.load[1], yw, 2.2, 1.2, 1.6, null, 'mason'));   // ── bitul 0–2 ── (the physics eye 23.12: the team's ropes ran to a point in the air — the block they pull had fallen into the comment above) ── /bitul ──
     }
     if (carry) { G.lapPts = carry; G.laps = []; const nc = (opt && opt.n) || 1; for (let k = 0; k < nc; k++) { const a = person(body(k), carry[0][0], carry[0][1], { id: idOf(men.length + k, WHO[1] ? WHO[1][(g + 5 + k) % WHO[1].length] : undefined), scale: scOf(men.length + k), item: null }); a.dmutAct = opt && /[IF]/.test(opt.who || '') ? null : 'carry'; a.visT = 0; a.vis = 0; a.s1 = true; a.s1lap = true; a.nightP = !!(opt && opt.night); G.men.push(a); G.laps.push(a); } G.lapA = G.laps[0]; }
     return G;

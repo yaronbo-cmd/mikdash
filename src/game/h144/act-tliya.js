@@ -11,6 +11,7 @@
  *  · LEVEL B: the meeting's band in the close look (top against foot); the wedges of either leaf; a touch on the band: done.
  *  · LEVEL C (Beit HaMoked's wicket): stand the wicket in its hole, lift it onto its pins, even the light round it by its pins, one
  *    wedge for the collar that settled, and the test with the wicket open. */
+import { socketStone } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { makeTliya, TL } from './m-tliya.js';
 import { SW, mag } from './m-swing.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, loupe, loupeAt, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, LEAF_W, frameOf, pivotOf, mats } from './act4.js';
@@ -41,7 +42,7 @@ export const TLIYA_ACT = {
         const Ms = mats(A.T);
         for (const L of Q.leaves) for (const r of L.pegs) for (const p of r) p.visible = true;
         // the socket stones in their grooves, the collars' housings, the stop; the trestles, the lever and the brake post
-        V.stones = [0, 1].map((i) => { const P = pivotOf(gk, i); return A.box(1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z); });
+        V.stones = [0, 1].map((i) => { const P = pivotOf(gk, i); if (OR) { const k = socketStone(A.T, 1.4, 0.36, Ms.stoneD, new A.T.MeshStandardMaterial({ color: '#8E8272', roughness: 0.22, metalness: 0.1 })); k.position.set(P.x, FLOOR - 0.08, P.z); k.rotation.y = i; A.G.add(k); return k; } return A.box(1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z); });
         V.rings = [0, 1].map((i) => { const P = pivotOf(gk, i), r = new A.T.Mesh(new A.T.TorusGeometry(0.42, 0.12, 6, 14), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(P.x, FLOOR + LEAF_H + 0.15, P.z); A.G.add(r); r.visible = false; return r; });
         A.box(10, 0.22, 0.35, Ms.stoneD, F.c, FLOOR + 0.11, F.f + F.k * 0.12);
         A.box(10, 0.35, 0.3, Ms.stoneD, F.c, FLOOR + LEAF_H - 0.15, F.f + F.k * 0.1);

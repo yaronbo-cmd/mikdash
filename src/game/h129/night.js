@@ -11,6 +11,7 @@
  * The night's look (nightRig: the world's dark and the fire's light) serves the pack's finale too.
  * The model: model.js (slabFresh, slabStep, nightPts, SLAB). Places: BOOK.s07.night (its locks read from stage 04's gate entries).
  */
+import { marblePlate } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { SLAB, TILT, QUICK, LOSS, LINES, slabFresh, slabStep, slabTilt, nightPts, qOf, starsOf } from './model.js';
 import { SH7, mats7, box, own, setBusy, vaultWhole, slabDamage, walkHide } from './world.js';
 import { createVoices } from './sound129.js';
@@ -218,8 +219,8 @@ export const NIGHT = {
     box(X, MT.h7dark, sx - HS / 2 + 0.06, F16 + 0.004, sz - HS / 2 + 0.06, sx + HS / 2 - 0.06, F16 + 0.008, sz + HS / 2 - 0.06, root);   // (the hall's floor is whole under it: the pit is drawn as its dark mouth, the chain and keys in it)
     for (const [a, b, c, d] of [[-1, -1, 1, -0.94], [-1, 0.94, 1, 1], [-1, -0.94, -0.94, 0.94], [0.94, -0.94, 1, 0.94]]) box(X, MT.h7holy, sx + (a * HS) / 2, F16 + 0.004, sz + (b * HS) / 2, sx + (c * HS) / 2, F16 + 0.03, sz + (d * HS) / 2, root);
     const plate = new T.Group(); slab.add(plate);
-    const marble = new T.Mesh(X.props.geo.box, new T.MeshStandardMaterial({ color: '#EEE8DE', roughness: 0.6 })); marble.scale.set(HS, 0.12, HS); marble.position.set(0, 0.06, 0); marble.castShadow = true; plate.add(marble);
-    const RR = 0.26, ringM = new T.Mesh(new T.TorusGeometry(RR, 0.035, 6, 24), MT.h7bronze); ringM.rotation.x = Math.PI / 2; ringM.position.set(0, 0.15, 0); plate.add(ringM);
+    const marble = new T.Mesh(X.props.geo.box, new T.MeshStandardMaterial({ color: '#EEE8DE', roughness: 0.6 })); marble.scale.set(HS, 0.12, HS); marble.position.set(0, 0.06, 0); marble.castShadow = true; plate.add(marble); if (OR) { marble.visible = false; const q = marblePlate(T, HS, 0.12); q.position.copy(marble.position); plate.add(q); }
+    const RR = 0.26, ringM = new T.Mesh(new T.TorusGeometry(RR, 0.035, OR ? 12 : 6, OR ? 40 : 24), MT.h7bronze); ringM.rotation.x = Math.PI / 2; ringM.position.set(0, 0.15, 0); plate.add(ringM);
     for (const sg of [-1, 1]) box(X, MT.h7bronze, sg * RR - 0.05, 0.12, -0.05, sg * RR + 0.05, 0.17, 0.05, plate);   // (the ring's two staples)
     const haloM = new T.MeshBasicMaterial({ color: 0xFFD86A, transparent: true, opacity: 0.9, depthWrite: false }), haloF = new T.MeshBasicMaterial({ color: 0xFFE6A0, transparent: true, opacity: 0.3, depthWrite: false });
     const halos = [-1, 1].map((sg) => { const h = new T.Group(); h.position.set(sg * RR, 0.17, 0); h.rotation.x = -Math.PI / 2; h.add(new T.Mesh(new T.TorusGeometry(0.13, 0.008, 4, 32), haloF)); const arc = new T.Mesh(new T.TorusGeometry(0.13, 0.016, 4, 24, 1.9), haloM); h.add(arc); h.userData.arc = arc; plate.add(h); return h; });

@@ -6,6 +6,7 @@
  *  · the second goes onto the seat above and closes against it: the gap a dark line until it shuts;
  *  · 20 a stone; 40 for one aligned and in with one push. No crane.
  *  · after the pair the camera draws back for a second: the steps rise toward the Chel. */
+import { stepGeo } from '../olam/tnu-melacha.js';
 import { act3d } from '../h139/act3d.js';
 import { stepOf, mats3 } from './world3.js';
 import { B3 } from './ring.js';
@@ -29,7 +30,7 @@ export const MAALOT_ACT = {
     function lens(f) { X.camera.fov = f; X.camera.updateProjectionMatrix(); }
     function stoneStart() {
       const k = ks[S.i], s = stepOf(k), M3 = mats3(X);
-      const g = new T.Mesh(new T.BoxGeometry(s.D, 0.5, Wd - 0.06), M3.step); g.castShadow = true; A0.G.add(g);
+      const g = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, Wd - 0.06, 0) : new T.BoxGeometry(s.D, 0.5, Wd - 0.06), M3.step); g.castShadow = true; A0.G.add(g);
       const C = S.cur = { k, s, g, z: (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.3), x: 1.6, xT: 1.6, misses: 0 };
       // the shadow line: the edge of the step below (the first: the floor's edge of the flight)
       if (!S.line) { S.line = new T.Mesh(new T.BoxGeometry(1.6, 0.03, 0.04), new T.MeshBasicMaterial({ color: '#2A1E10' })); A0.G.add(S.line); }

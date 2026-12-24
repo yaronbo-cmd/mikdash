@@ -194,3 +194,28 @@ export function reedBrush(g, x, y, k) {
   g.fillStyle = '#8E3F2E'; g.fillRect(-5.2, -26, 10.4, 9); g.strokeStyle = '#5A2016'; g.lineWidth = 0.8; for (const j of [-24, -21.5, -19]) { g.beginPath(); g.moveTo(-5.2, j); g.lineTo(5.2, j); g.stroke(); }
   const h = g.createLinearGradient(0, -18, 0, 4); h.addColorStop(0, '#4A3420'); h.addColorStop(0.4, k > 0 ? '#8E1A18' : '#8A7050'); h.addColorStop(1, k > 0.25 ? '#D0181E' : k > 0 ? '#D9888A' : '#CFC4B0'); g.fillStyle = h; g.beginPath(); g.moveTo(-5, -18); g.bezierCurveTo(-9, -8, -4, 0, 0, 5); g.bezierCurveTo(4, 0, 9, -8, 5, -18); g.closePath(); g.fill(); g.restore();
 }
+
+/* ───────── a step's stone and a door's socket stone (objects 53, 88) ───────── */
+/** a long stone D deep (its nose at +x), h high, L long, centred on 0: a rounded nose, worn a little hollow in the middle by many feet */
+export function stepGeo(T, D, h, L, wear = 0.035) {
+  const S = new T.Shape(), x = D / 2, y = h / 2, r = Math.min(0.09, h * 0.2); S.moveTo(-x, -y); S.lineTo(x - 0.015, -y); S.lineTo(x, -y + 0.015); S.lineTo(x, y - r); S.quadraticCurveTo(x, y, x - r * 1.4, y); S.lineTo(0, y); S.lineTo(-x, y); S.closePath();
+  const g = new T.ExtrudeGeometry(S, { depth: L, steps: 28, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -L / 2); const P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const py = P.getY(i), px = P.getX(i), z = P.getZ(i) / (L / 2); if (py > y - r * 1.2) P.setY(i, py - wear * Math.exp(-(z * z) / 0.18) * Math.max(0, (px + x) / D)); if (px > x - 0.02) P.setX(i, px - 0.012 * Math.abs(Math.sin(P.getZ(i) * 2.3) * Math.sin(P.getZ(i) * 5.1 + py * 6))); }
+  g.computeVertexNormals(); return g;
+}
+/** a door's socket stone: rough outside, a round hollow in its top that the pivot polished; s across, h high, centred on 0 */
+export function socketStone(T, s, h, mat, dish) {
+  const g = new T.Group(), a = s / 2, sh = new T.Shape(); const P = [[-a, -a * 0.9], [-a * 0.7, -a], [a * 0.75, -a * 0.97], [a, -a * 0.6], [a * 0.96, a * 0.8], [a * 0.6, a], [-a * 0.8, a * 0.96], [-a * 0.98, a * 0.5]]; P.forEach(([x, z], i) => sh[i ? 'lineTo' : 'moveTo'](x, z)); sh.closePath();
+  const ho = new T.Path(); ho.absarc(0, 0, s * 0.3, 0, TAU, true); sh.holes.push(ho); const e = new T.ExtrudeGeometry(sh, { depth: h - 0.05, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.025, bevelSegments: 2, curveSegments: 20 }); e.rotateX(-PI / 2); e.translate(0, -h / 2 + 0.025, 0);
+  const b = new T.Mesh(e, mat); b.castShadow = b.receiveShadow = true; const d = new T.Mesh(new T.SphereGeometry(s * 0.33, 28, 10, 0, TAU, PI * 0.62, PI * 0.38), dish); d.scale.y = 0.55; d.position.y = h / 2 + 0.02; d.material.side = T.DoubleSide; g.add(b, d);
+  const rim = new T.Mesh(new T.TorusGeometry(s * 0.305, 0.018, 8, 32), dish); rim.rotation.x = PI / 2; rim.position.y = h / 2; g.add(rim); return g;
+}
+
+/** a dressed marble plate L across, h thick, centred: grey veins, softened edges (object 57) */
+export function marblePlate(T, L, h) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#EFEAE0'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 14; i++) { let x = rnd(i) * 256, y = rnd(i + 40) * 256, a = 0.6 + rnd(i + 80) * 0.5; g.strokeStyle = `rgba(112,108,112,${0.1 + rnd(i + 9) * 0.3})`; g.lineWidth = 0.6 + rnd(i + 3) * 2.4; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 14; k++) { a += (rnd(i * 31 + k) - 0.5) * 0.9; x += Math.cos(a) * 15; y += Math.sin(a) * 15; g.lineTo(x, y); } g.stroke(); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const S = new T.Shape(), b = 0.02, a = L / 2 - b; S.moveTo(-a, -a); S.lineTo(a, -a); S.lineTo(a, a); S.lineTo(-a, a); S.closePath();
+  const e = new T.ExtrudeGeometry(S, { depth: h - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 3 }); e.rotateX(-PI / 2); e.translate(0, -h / 2 + b, 0); const U = e.attributes.uv, P = e.attributes.position; for (let i = 0; i < U.count; i++) U.setXY(i, P.getX(i) / L + 0.5, P.getZ(i) / L + 0.5);
+  const m = new T.Mesh(e, new T.MeshStandardMaterial({ map: t, roughness: 0.35 })); m.castShadow = m.receiveShadow = true; return m;
+}

@@ -8,6 +8,7 @@
  * The wall's openings are holes again (stages.siteOpen + wallHoles: the pattern of h113/world.js).
  * LEAF FRAME: a leaf is a group at its pivot (the post's axis on the floor). Local +x along the leaf toward the opening's middle for the
  * west leaf (−x for the east one, built mirrored), local +z·k toward the court; θ (m-swing.js) turns it into the court. */
+import { socketStone } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
@@ -102,7 +103,8 @@ function gateGroup(T, gk) {
   Q.hung = new T.Group(); G.add(Q.hung);
   for (const i of [0, 1]) {
     const P = pivotOf(gk, i);
-    box(T, 1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z, Q.hung);
+    if (OR) { const k = socketStone(T, 1.4, 0.36, Ms.stoneD, new T.MeshStandardMaterial({ color: '#8E8272', roughness: 0.22, metalness: 0.1 })); k.position.set(P.x, FLOOR - 0.08, P.z); k.rotation.y = i; Q.hung.add(k); }   // ── tzevet-10 ──
+    else box(T, 1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z, Q.hung);
     const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.12, 6, 14), Ms.bronze); ring.rotation.x = Math.PI / 2; ring.position.set(P.x, FLOOR + LEAF_H + 0.15, P.z); Q.hung.add(ring);
     box(T, 1.2, 0.6, 0.6, Ms.bronze, P.x + (i ? 0.2 : -0.2), FLOOR + LEAF_H + 0.15, F.f + F.k * 0.05, Q.hung);
     // the three wedges round the collar (0°, 120°, 240° in the leaf's frame)

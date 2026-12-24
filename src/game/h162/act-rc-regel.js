@@ -13,7 +13,9 @@
 import { makeMusafRC, makeMasuot, HILLS } from './m-rc.js';
 import { makeRegel, makeRegLuach, BEAST, TILE } from './m-regel.js';
 import { person, hands } from './voice162.js';
-import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill } from './kit162.js';
+import * as MSU from '../olam/tnu-masua.js';   // ── tzevet-10 ──
+import { TNUOT as TN10 } from '../dmuyot/tnuot.js';
+import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill as hill0 } from './kit162.js';
 
 const PR = S6.par, RG = S6.regel;
 
@@ -113,11 +115,11 @@ export const MASUOT_ACT = stationAct({
   snapAt: ['answer'],
   hint(D) { if (D.phase === 'wrap') return 'כרכו את הלפיד: גררו כל חומר אל הכלונס, בסדר'; const L = D.link(); return D.lv === 1 ? 'ימין: מוליך ומביא, מעלה ומוריד — לאט ורחב. ואז הדליקו' : `עמדו על הפסגה, הביטו (שמאל), והניפו. ${L && L.via ? 'אין קו ישר? דרך גבעת הביניים' : ''}`; },
   draw(A, D, S) {
-    A.rr(0, 0, A.W, A.H, 0, 'rgba(5,8,25,.72)');
-    A.disc(A.W * 0.86, 70, 14, '#F6F2E6'); A.disc(A.W * 0.86 + 6, 66, 13, 'rgba(5,8,25,1)');   // (the thin crescent, in the west at dusk)
-    if (D.phase === 'wrap') { A.text('🪵', A.W / 2, A.H / 2 - 40, { px: 60 }); A.text(D.wraps.map((w) => WRAP.find((q) => q[0] === w)[1]).join(' '), A.W / 2, A.H / 2 + 30, { px: 26 }); WRAP.forEach((w, i) => { const r = wrapRect(A, i), used = D.wraps.includes(w[0]); A.rr(r.x, r.y, r.w, r.h, 14, used ? 'rgba(60,60,60,.4)' : 'rgba(70,50,30,.9)', '#E9C46A', 2); A.text(w[1], r.x + r.w / 2, r.y + 34, { px: 30 }); A.text(w[2], r.x + r.w / 2, r.y + 72, { px: 12 }); }); const f = A.has('wrap'); if (f) A.text(WRAP.find((q) => q[0] === f.data.w)[1], f.x, f.y, { px: 36 }); return; }
+    const N10 = TN10 && A.g; if (N10) MSU.sky(A.g, A.W, A.H, A.t); else A.rr(0, 0, A.W, A.H, 0, 'rgba(5,8,25,.72)');
+    A.disc(A.W * 0.86, 70, 14, '#F6F2E6'); A.disc(A.W * 0.86 + 6, 66, 13, N10 ? '#0C1130' : 'rgba(5,8,25,1)');   // (the thin crescent, in the west at dusk)
+    if (D.phase === 'wrap') { if (N10) { MSU.summit(A.g, A.W * 0.1, A.W * 0.9, A.H * 0.62, A.H, 0, 0); person(A, A.W / 2 - 250, A.H * 0.66, 1.9, { arms: { x: A.W / 2 - 200, y: A.H / 2 - 30 } }); person(A, A.W / 2 + 40, A.H * 0.67, 1.9, { arms: { x: A.W / 2 + 90, y: A.H / 2 - 40 }, ph: 3 }); MSU.pole(A.g, A.W / 2 - 230, A.H / 2 - 24, A.W / 2 + 230, A.H / 2 - 50, 20, ['erez', ...D.wraps]); } else { A.text('🪵', A.W / 2, A.H / 2 - 40, { px: 60 }); } if (!N10) A.text(D.wraps.map((w) => WRAP.find((q) => q[0] === w)[1]).join(' '), A.W / 2, A.H / 2 + 30, { px: 26 }); WRAP.forEach((w, i) => { const r = wrapRect(A, i), used = D.wraps.includes(w[0]); A.rr(r.x, r.y, r.w, r.h, 14, used ? 'rgba(60,60,60,.4)' : 'rgba(70,50,30,.9)', '#E9C46A', 2); A.text(w[1], r.x + r.w / 2, r.y + 34, { px: 30 }); A.text(w[2], r.x + r.w / 2, r.y + 72, { px: 12 }); }); const f = A.has('wrap'); if (f) A.text(WRAP.find((q) => q[0] === f.data.w)[1], f.x, f.y, { px: 36 }); return; }
     const L = D.link(); if (!L) return;
-    const top = A.H * 0.62, g = S.gaze * 120;
+    const top = A.H * 0.62, g = S.gaze * 120; const hill = N10 ? (_a, x, y, w, h, c, rim) => MSU.ridge(A.g, x, y, w * 0.62, h, c, rim, w < 200 ? y + h * 1.3 : A.H * 0.8, Math.round(w)) : hill0;
     // the far ridge line, the next peak, the fog / the shoulder / the middle hill (the material: what hides what)
     hill(A, A.W * 0.15 + g * 0.3, A.H * 0.36, A.W * 0.6, A.H * 0.2, 'rgba(28,36,64,.95)'); hill(A, A.W * 0.85 + g * 0.3, A.H * 0.38, A.W * 0.6, A.H * 0.18, 'rgba(28,36,64,.95)');
     const nx = A.W * 0.5 + g, ny = A.H * 0.26;
@@ -125,15 +127,16 @@ export const MASUOT_ACT = stationAct({
     if (L.fog) for (let i = 0; i < 4; i++) A.rr(-40 + i * A.W / 3 + 20 * Math.sin(A.t * 0.4 + i), A.H * 0.4 + (i % 2) * 8, A.W / 2.4, 34, 17, 'rgba(210,218,235,.32)');
     if (L.spot) { const hx = L.spot === 'east' ? 0.28 : 0.72; hill(A, A.W * hx + g * 0.6, A.H * 0.3, A.W * 0.34, A.H * 0.34, 'rgba(14,18,36,.99)'); }   // (a shoulder of this hill hides one side)
     if (L.via) { hill(A, A.W * 0.5 + g * 0.6, A.H * 0.3, A.W * 0.5, A.H * 0.3, 'rgba(14,20,40,.99)'); S.via = { x: A.W * 0.22 + g * 0.6, y: A.H * 0.4, r: 36 }; hill(A, S.via.x, S.via.y - 26, 110, 52, D.via ? 'rgba(120,90,40,.95)' : 'rgba(40,52,86,.98)', '#E9C46A'); } else S.via = null;   // (a ridge between: a middle hill to go through)
-    if (D.lit.includes(L.to)) flame(A, nx, ny, 0.6);
+    if (D.lit.includes(L.to)) { if (N10) MSU.blaze(A.g, nx, ny, 0.25, A.t + 3); else flame(A, nx, ny, 0.6); }
     D.lit.forEach((h, i) => A.disc(A.W * 0.08 + i * 16, 40, 5, '#FFB040'));
     A.text(HILLS[L.to], nx, ny + 34, { px: 14, c: 'rgba(255,240,210,.7)' });
     // this peak: three places to stand, and the pole
-    A.rr(A.W * 0.2, top - 10, A.W * 0.6, 50, 25, 'rgba(50,40,30,.95)');
-    for (const s of ['west', 'mid', 'east']) A.disc(A.W * SPOT_X[s], top, 14, D.spot === s ? '#E9C46A' : 'rgba(255,240,200,.25)');
+    if (N10) MSU.summit(A.g, A.W * 0.2, A.W * 0.8, top, A.H, D.flame, A.W * SPOT_X[D.spot]); else A.rr(A.W * 0.2, top - 10, A.W * 0.6, 50, 25, 'rgba(50,40,30,.95)');
+    for (const s of ['west', 'mid', 'east']) if (N10) MSU.stand(A.g, A.W * SPOT_X[s], top, D.spot === s); else A.disc(A.W * SPOT_X[s], top, 14, D.spot === s ? '#E9C46A' : 'rgba(255,240,200,.25)');
     const px = A.W * SPOT_X[D.spot], ph = 60 + 120 * S.pole;
+    if (N10) { const v = S.wv10 = (S.wv10 || 0) * 0.85 + 0.15 * (() => { const q = A.has('wave'); return q ? clamp((q.x0 - q.x) / 120, -1, 1) : 0; })(), hx = px + v * 40; person(A, px - 24, top + 6, 1.5, { arms: { x: px, y: top - 40 } }); MSU.pole(A.g, px, top, hx, top - ph - 60, 9, ['mshicha']); MSU.blaze(A.g, hx, top - ph - 62, D.flame, A.t, v); } else {
     A.seg({ x: px, y: top }, { x: px, y: top - ph }, '#7A4A1A', 7);
-    flame(A, px, top - ph, D.flame);
+    flame(A, px, top - ph, D.flame); }
     A.text(HILLS[L.from], px, top + 50, { px: 14 });
     S.lt = bigBtn(A, A.right().x - 110, A.right().y, '🔥', 'הדליקו', D.flame >= 0.7);
   },

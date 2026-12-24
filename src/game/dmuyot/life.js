@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { HERO_K } from './gova.js';   // ── bamai-1 ──
 import EYES from './eyes-data.js';
+import { peOf, PE_VERT_HEAD, PE_VERT, PE_FRAG_HEAD, PE_FRAG } from './pe.js';   // ── leviim ── (the mouth)
 
 export const lifeOn = () => { try { return new URLSearchParams(location.search).get('life') !== '0'; } catch (e) { return true; } };
 
@@ -36,10 +37,10 @@ function lifeMaterial(src, U) {
   const prev = src.onBeforeCompile;
   m.onBeforeCompile = function (sh, r) {
     if (prev) prev.call(this, sh, r);
-    sh.uniforms.uBlink = U.uBlink; sh.uniforms.uEyeC = U.uEyeC; sh.uniforms.uEyeR = U.uEyeR; sh.uniforms.uSkin = U.uSkin;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vEyeP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvEyeP = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uBlink; uniform vec3 uEyeC[2]; uniform vec3 uEyeR; uniform vec3 uSkin; varying vec3 vEyeP;')
-      .replace('#include <map_fragment>', BLINK_FRAG);
+    sh.uniforms.uBlink = U.uBlink; sh.uniforms.uEyeC = U.uEyeC; sh.uniforms.uEyeR = U.uEyeR; sh.uniforms.uSkin = U.uSkin; sh.uniforms.uPe = U.uPe; sh.uniforms.uPeM = U.uPeM; sh.uniforms.uPeS = U.uPeS;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vEyeP;\n' + PE_VERT_HEAD).replace('#include <begin_vertex>', '#include <begin_vertex>\nvEyeP = position;' + PE_VERT);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uBlink; uniform vec3 uEyeC[2]; uniform vec3 uEyeR; uniform vec3 uSkin; varying vec3 vEyeP;\n' + PE_FRAG_HEAD)
+      .replace('#include <map_fragment>', BLINK_FRAG.replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP' + PE_FRAG + '\n#endif'));
   };
   m.customProgramCacheKey = () => 'dmut-life';
   return m;
@@ -57,7 +58,8 @@ export function addLife(model, id, o = {}) {
   const bones = {}; model.traverse((n) => { if (n.isBone || n.type === 'Bone') bones[n.name] = n; });
   const chest = bones.mixamorigSpine2, neck = bones.mixamorigNeck, head = bones.mixamorigHead;
   const E = EYES[id];
-  const U = { uBlink: { value: 0 }, uEyeC: { value: [new THREE.Vector3(0, -99, 0), new THREE.Vector3(0, -99, 0)] }, uEyeR: { value: new THREE.Vector3(0.04, 0.04, 0.04) }, uSkin: { value: new THREE.Color(1, 0.7, 0.5) } };
+  const U = { uBlink: { value: 0 }, uEyeC: { value: [new THREE.Vector3(0, -99, 0), new THREE.Vector3(0, -99, 0)] }, uEyeR: { value: new THREE.Vector3(0.04, 0.04, 0.04) }, uSkin: { value: new THREE.Color(1, 0.7, 0.5) }, uPe: { value: new THREE.Vector4(0, 0, 0, 0) }, uPeM: { value: new THREE.Vector4(0, -99, 0, 0.04) }, uPeS: { value: new THREE.Vector4(0, 0.08, 0, 0) } };
+  const P = peOf(id); if (P) { U.uPeM.value.set(...P.m, P.w); U.uPeS.value.set(P.c, P.chin, 0, 0); if (P.eyes && !(E && E.e3 && E.e3.length === 2)) { P.eyes.forEach((b, i) => U.uEyeC.value[i].set(b[0], b[1], b[2])); U.uEyeR.value.set(0.013, 0.009, 0.03); U.uSkin.value.setRGB(P.skin[0] / 255, P.skin[1] / 255, P.skin[2] / 255, THREE.SRGBColorSpace); } }   // ── leviim ──
   if (E && E.e3 && E.e3.length === 2) {
     E.e3.forEach((b, i) => U.uEyeC.value[i].set(b[0], b[1], b[2])); U.uEyeR.value.set(E.e3[0][3], E.e3[0][4], E.e3[0][5]);
     U.uSkin.value.setRGB(E.skin[0] / 255, E.skin[1] / 255, E.skin[2] / 255, THREE.SRGBColorSpace);

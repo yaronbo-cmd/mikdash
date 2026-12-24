@@ -417,12 +417,14 @@ export function createDmut(id, o = {}) {
     if (CREW) breather();
     if (TNUOT && st.model) {   // ── tzevet-7 ── (the whole man leans back on his rope; his fingers close on what he holds)
       const L = st.brk ? 0 : LEAN[st.act] || 0; if (L || st.lean) { st.lean = (st.lean || 0) + (L - (st.lean || 0)) * Math.min(1, dt * 4); if (Math.abs(st.lean) < 0.002) st.lean = 0; st.model.rotation.x = st.lean; }
-      if (YAD && !(DMUT[id] || {}).animal) { const Q = FIST[st.act]; curl(api, 'R', api.tool ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
+      if (YAD && !(DMUT[id] || {}).animal) { const Q = (api.guf && api.guf.fist) || FIST[st.act]; curl(api, 'R', api.tool ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
     }
-    if (st.life) st.life.pre();
     if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }   // ── bamai-8 ── (the clip's own pose back first: the mixer writes only what changed)
+    if (api.guf) api.guf.pre();   // ── leviim ── (what was put on last comes off first)
+    if (st.life) st.life.pre();
     st.mixer.update(dt);
-    if (st.life) st.life.post(dt, st.act);
+    if (st.life) st.life.post(dt, api.guf ? 'work' : st.act);
+    if (api.guf) { api.guf.post(dt, api); if (st.life && api.guf.pe) st.life.U.uPe.value.fromArray(api.guf.pe); }   // ── leviim ── (olam/leviim/nagan.js: a singer's or a player's body, over the clip)
     if (st.hold || (st.holdFn && st.hw)) { let r = null; try { r = st.hold ? st.hold() : null; } catch (e) { r = null; } holdNow(r, dt); }   // ── bamai-8 ──
   }
   // ── bamai-8 ── HANDS THAT TAKE HOLD: each arm goes from the clip's pose to the thing in a quarter of a second and comes back so; to a far
@@ -449,8 +451,9 @@ export function createDmut(id, o = {}) {
     for (const s of ['R', 'L']) {
       const w = HW[s]; if (w <= 0) continue; const up = api.bone('arm' + s), lo = api.bone('fore' + s); if (!up || !lo) continue;
       keepQ(up); keepQ(lo); HW.q1.copy(up.quaternion); HW.q2.copy(lo.quaternion);
-      reachArms(api, s === 'R' ? HW.tR : null, s === 'L' ? HW.tL : null, HW.pole);
+      reachArms(api, s === 'R' ? HW.tR : null, s === 'L' ? HW.tL : null, (r && r['pole' + s]) || HW.pole);
       if (w < 1) { const e = w * w * (3 - 2 * w); up.quaternion.copy(HW.q1.slerp(up.quaternion, e)); lo.quaternion.copy(HW.q2.slerp(lo.quaternion, e)); up.updateMatrixWorld(true); }
+      if (r && r['q' + s]) { const hd = api.bone('hand' + s); if (hd) { keepQ(hd); lo.getWorldQuaternion(HW.q2).invert(); HW.q2.multiply(r['q' + s]); if (w < 1) hd.quaternion.slerp(HW.q2, w); else hd.quaternion.copy(HW.q2); hd.updateMatrixWorld(true); } }   // ── leviim ── (the palm itself turned to what it holds)
     }
     st.hw = HW.R + HW.L + HW.b;
   }

@@ -49,14 +49,14 @@ export function malbishMen(A, S, M) {
   const T = A.T, W = new T.MeshStandardMaterial({ color: '#F4EEDD', roughness: 1, side: T.DoubleSide }), C = new T.MeshStandardMaterial({ color: '#5B4596', roughness: 1, side: T.DoubleSide });
   const k = S.k, H = hands(T, k); k.position.set(M.x, FL, M.z); k.rotation.y = 0.9;
   const shirt = new T.Group(); shirt.position.copy(k.position); shirt.rotation.y = 0.9; shirt.userData.freeY = true; A.G.add(shirt); ambientDmut(shirt, 'naar-zakan-avoda', 3.5); const Hs = hands(T, shirt);
-  const b = kohenMesh(A, { id: 'kohen-memune' }), Hb = hands(T, b), g = {}; b.rotation.y = 0.9 + Math.PI; at(k, b.position, 1.75, 0, 0);   // (face to face; the eye sees the one's face and the other's shoulder)
+  const b = kohenMesh(A, { id: 'kohen-memune' }), Hb = hands(T, b), g = {}; at(k, b.position, 0.95, -1.55, 0); b.rotation.y = Math.atan2(k.position.x - b.position.x, k.position.z - b.position.z);   // (at his left, half turned: the eye sees both faces; before him he hid the man he dressed)
   for (const q of ['michnasayim', 'ketonet', 'avnet', 'migbaat']) { g[q] = cloth(T, q, W, C); g[q].visible = false; A.G.add(g[q]); }
   let near = 0, last = null, on = -1, t = 0, put = 1, ki = 0, white = 0; const c = new T.Vector3();
   return (dt, D) => {
     t += dt; const man = D.cur(), n = man ? man.on.length : 0; if (D.ki !== ki) { ki = D.ki; white = 2.2; on = 0; put = 0; } else if (n > on) { if (on >= 0) put = 0; on = n; }
     white = D.phase === 'dress' ? Math.max(0, white - dt) : 1; put = Math.min(1, put + dt / 0.7);
     k.visible = white > 0; shirt.visible = !k.visible;   // (all four on: he stands in white for a moment, then the next man comes)
-    for (const [p, h] of [[k, H], [shirt, Hs]]) { const w = 0.35 + 0.12 * Math.sin(t * 1.3); h.on = !(p === k && D.phase !== 'dress'); at(p, h.R, 0.42, 0.95, 2.0 + w * 0.3); at(p, h.L, 0.42, -0.95, 2.0 + w * 0.3); }
+    for (const [p, h] of [[k, H], [shirt, Hs]]) { const w = 0.35 + 0.12 * Math.sin(t * 1.3); h.on = !(p === k && D.phase !== 'dress'); at(p, h.R, 0.42, 0.95, 2.0 + w * 0.3); at(p, h.L, 0.5, -0.62, 1.75 + w * 0.3); }
     const drag = S.drag && S.drag.item, item = drag || (put < 1 ? last : null); if (drag) last = drag;
     near += ((item ? (drag ? 0.45 : 1) : 0) - near) * Math.min(1, dt * 6);
     for (const q in g) g[q].visible = q === item;

@@ -16,6 +16,7 @@ import { phrase, chant, person, hands as reachOut } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-9 ──
 import { panim3, chaluka3 } from '../olam/tnu-lechem.js';   // ── tzevet-9 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { musafsMen, MUSCAM } from './yad162.js';   // ── bamai-3 ──
 import { PEREK_NAME } from './cal162.js';
 
 const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.hfloor;
@@ -39,7 +40,7 @@ export const TEKIOT_ACT = stationAct({
   stand: { x: TQ.x + 2, z: TQ.z - 2 }, quiet: false,
   model: (lv, n) => makeTekiot({ lv, n }),
   place: () => ({ x: TQ.x, y: TQ.y + 2, z: TQ.z }),
-  cam: () => TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
+  cam: () => GOVA1 && TNUOT ? { eye: [TK7.x + 5.8, TK7.y + 4.9, TK7.z - 7], aim: [TK7.x - 3.4, TK7.y + 1.2, TK7.z + 2.6] } : TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.95 : 0.8; if (TNUOT) { S.k.position.set(TK7.x, TK7.y, TK7.z); trumpet7(A, S.k); } S.ring = []; S.done = []; },
   claim(f, A, D, S) {
     const b = D.blast(); if (!b) return null;
@@ -128,8 +129,8 @@ export const MUSAFS_ACT = stationAct({
   stand: { x: MS.ne.x, z: MS.ne.z }, quiet: { x0: -50, x1: -20, z0: -36, z1: 34 },
   model: (lv, n, X) => makeMusafs({ lv, n, perek: feed162(X).perek }),
   place: () => ({ x: MS.top.x, y: S6.top + 1, z: MS.top.z }),
-  cam: () => MS.cam,
-  build(A, D, S) { S.ka = kohenMesh(A); S.ka.position.set(MS.laneA.x, FL, MS.laneA.z); S.kb = kohenMesh(A); S.kb.position.set(MS.laneB.x, FL, MS.laneB.z); if (PB) S.kb.rotation.y = Math.PI; S.ph = -1; S.lv = [0, 0]; },
+  cam: () => (GOVA1 ? MUSCAM : MS.cam),
+  build(A, D, S) { S.ka = kohenMesh(A); S.ka.position.set(MS.laneA.x, FL, MS.laneA.z); S.kb = kohenMesh(A); S.kb.position.set(MS.laneB.x, FL, MS.laneB.z); if (PB) S.kb.rotation.y = Math.PI; S.ph = -1; S.lv = [0, 0]; if (GOVA1) S.men9 = musafsMen(A, S); },
   claim(f, A, D, S) {
     if (D.phase === 'lanes') { const i = f.x < A.W / 2 ? 0 : 1; const r = D.tap(i); if (r === 'early') A.buzz(8); return null; }
     if (D.phase === 'order') { const T = tiles(A); for (let i = 0; i < T.length; i++) if (inRect(f, T[i].r) && !D.order.includes(T[i].k)) { const r = D.put(T[i].k); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') A.buzz(30); return null; } }
@@ -137,10 +138,12 @@ export const MUSAFS_ACT = stationAct({
     return null;
   },
   frame(dt, A, D, S, X) {
+    if (S.men9) S.men9(dt, D, X);
     if (D.phase !== 'lanes') return;
     D.time(dt);
     const ph = Math.floor(D.t / 3.2); if (ph !== S.ph) { S.ph = ph; if (ph > 0) phrase(X, ph, D.voices); }   /* r1: the phrase closes with the song's own motif, not a chime */
     for (const i of [0, 1]) { const s = D.soon(i); if (s > 0.75 && S.lv[i] === 0 && !D.lanes[i].auto) { S.lv[i] = 1; A.buzz(i ? [6, 30, 6] : 12); } if (D.lanes[i].done) S.lv[i] = 2; }
+    if (S.men9) return;
     if (PB) { if (S.kb) S.kb.position.z = MS.laneB.z - (MS.laneB.z - 12.6) * D.prog(1); if (S.ka) S.ka.position.z = MS.laneA.z + (-21 - MS.laneA.z) * D.prog(0); return; }   // ── tzevet-5 ── (to the altar's foot and up the ramp, not into the stone; feet() gives the height)
     if (S.kb) S.kb.position.z = MS.laneB.z - (MS.laneB.z - MS.top.z) * D.prog(1) * 0.6;
     if (S.ka) S.ka.position.z = MS.laneA.z + (MS.top.z - MS.laneA.z) * D.prog(0) * 0.6;
@@ -160,6 +163,7 @@ export const MUSAFS_ACT = stationAct({
     const perek = PEREK_NAME[D.perek] || PEREK_NAME[0];
     A.rr(A.W / 2 - 150, 46, 300, 36, 18, 'rgba(60,40,90,.8)', '#C9B6FF', 2); A.text(`🎶 שירת הלויים: ${perek}`, A.W / 2, 64, { px: 16 });
     for (let v = 0; v < D.voices; v++) A.text('♪', A.W / 2 - (D.voices - 1) * 9 + v * 18, 96 + 4 * Math.sin(A.t * 5 + v), { px: 16, c: '#E0D4FF' });
+    if (D.phase === 'lanes' && S.men9) { for (const i of [0, 1]) if (D.waiting(i)) { const x = i ? A.W * 0.8 : A.W * 0.2, r = 44 + 5 * Math.sin(A.t * 9); A.disc(x, A.H * 0.62, r, 'rgba(255,210,74,.18)', '#FFD24A', 5); } return; }   /* ── bamai-3 ── (the men themselves are the sign; a ring only where the thumb goes) */
     if (D.phase === 'lanes') for (const i of [0, 1]) {
       const L = D.lanes[i], x = i ? A.W * 0.75 : A.W * 0.25, y = A.H / 2 + 40, s = D.soon(i);
       A.rr(x - 120, y - 90, 240, 180, 22, 'rgba(25,18,40,.45)', D.waiting(i) ? '#FFD24A' : 'rgba(255,240,200,.25)', D.waiting(i) ? 5 : 2);

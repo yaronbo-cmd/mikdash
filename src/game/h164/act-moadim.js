@@ -26,6 +26,7 @@ import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { desert, peakY, warm } from '../olam/tnu-midbar.js';
 import { basketBack, basketFront, rod, leaves, tongueDoor, street, planks } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
+import { bikurimMen, NACHCAM } from './yad164.js';   // ── bamai-3 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
@@ -238,8 +239,8 @@ export const BIKURIM_ACT = stationAct({
   stand: { x: BKR.gate.x + 4, z: BKR.gate.z + 3 }, quiet: false,
   model: (lv, n) => makeBikurim({ lv, n }),
   place: (D) => (D.phase === 'carry' ? { x: BKR.gate.x, y: FL + 2, z: BKR.gate.z } : { x: BKR.mizbe.x, y: FL + 2, z: BKR.mizbe.z }),
-  cam: (A, D) => (D.phase === 'carry' ? BKR.road : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
-  build(A, D, S) { S.hand = 0; try { const k = kohenMesh(A); k.position.set(BKR.mizbe.x + 3, FL, BKR.mizbe.z + 2); } catch (e) { /* */ } },
+  cam: (A, D) => (D.phase === 'carry' ? (GOVA1 ? { eye: [53.4, 11, 10.2], aim: [60.4, 8, 0] } : BKR.road) : GOVA1 && (D.phase === 'read' || D.phase === 'wave' || D.done) ? NACHCAM(BKR.mizbe) : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
+  build(A, D, S) { S.hand = 0; try { const k = kohenMesh(A); k.position.set(BKR.mizbe.x + 3, FL, BKR.mizbe.z + 2); S.k9 = k; if (GOVA1) S.men9 = bikurimMen(A, S, D, BKR.mizbe); } catch (e) { /* */ } },
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
       if (Math.hypot(f.x - A.W * 0.3, f.y - BY(A)) < 90) { D.choose('nitzarim'); A.snd('wood'); return null; }
@@ -258,7 +259,8 @@ export const BIKURIM_ACT = stationAct({
     if (f.role === 'say') { const r = D.repeat(A.t - f.data.t0); A.snd(r === 'ok' || r === 'wave' || r === 'done' ? 'chime' : 'ui'); }
     if (f.role === 'wave') { const d = dirOf(f); if (d) { const r = D.wave(d); A.snd(r === 'against' ? 'thud' : 'swoosh'); } }
   },
-  frame(dt, A, D, S) {
+  frame(dt, A, D, S, X) {
+    if (S.men9) S.men9(dt, D, X);
     if (D.phase === 'carry') { const w = A.has('walk'), b = A.has('bal'); const v = w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0; S.hand = b ? clamp((b.x - b.x0) / 120, -1, 1) : 0; D.carry(v, S.hand, dt); if (Math.abs(D.lean) > 0.3 && v > 0.05) A.buzz(4); }
   },
   on: {
@@ -292,6 +294,7 @@ export const BIKURIM_ACT = stationAct({
       DECOR.forEach((d, i) => { const x = A.W / 2 + (i - 1.5) * 80, y = A.H - 80; A.disc(x, y, 30, 'rgba(40,30,20,.6)', D.decor === d ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(DEC_IC[d], x, y, { px: 28, stroke: false }); });
       S.go = D.basket ? bigBtn(A, A.right().x, A.right().y - 60, '🧺', 'יוצאים') : null; return;
     }
+    if (D.phase === 'carry' && S.men9) return;   // ── bamai-3 ──
     if (D.phase === 'carry') {
       A.text('🐂', A.W * 0.16 + 10 * Math.sin(A.t * 2), A.H * 0.35, { px: 60, stroke: false }); A.text('🪈', A.W * 0.3, A.H * 0.3 + 6 * Math.sin(A.t * 6), { px: 34, stroke: false });
       basketPic(A, D, A.W * 0.6, A.H / 2 - 10 + 6 * Math.sin(D.walked * 30), { tilt: D.lean, shift: D.shifted });
@@ -299,9 +302,9 @@ export const BIKURIM_ACT = stationAct({
       return;
     }
     if (OR && D.phase === 'arrange') planks(A, BY(A) + 58);
-    if (D.events.some((e) => e.k === 'compare') && D.phase !== 'arrange') {   // as it left · as it arrived
+    if (!S.men9 && D.events.some((e) => e.k === 'compare') && D.phase !== 'arrange') {   // as it left · as it arrived
       if (D.lv >= 2) { basketPic(A, D, A.W * 0.22, BY(A), { list: MINIM }); basketPic(A, D, A.W * 0.5, BY(A), { list: MINIM, shift: D.shifted }); }
-    } else basketPic(A, D, A.W / 2, BY(A));
+    } else if (!S.men9 || D.phase === 'arrange') basketPic(A, D, A.W / 2, BY(A));
     if (D.phase === 'arrange') { const free = D.mat.filter((k) => !D.basketIn.includes(k)); free.forEach((k, i) => { const p = matAt(A, i); A.disc(p.x, p.y, 34, 'rgba(120,90,50,.85)', '#E9C46A', 2); A.text(ICON[k], p.x, p.y - 4, { px: 30, stroke: false }); A.text(MIN_HE[k], p.x, p.y + 44, { px: 13 }); }); return; }
     if (D.phase === 'read') {
       S.listen = bigBtn(A, A.left().x, A.left().y, '👂', 'שוב', !D.heard);
@@ -310,7 +313,7 @@ export const BIKURIM_ACT = stationAct({
       A.disc(A.right().x, A.right().y, 50, f ? 'rgba(120,200,120,.5)' : 'rgba(30,20,10,.5)', '#E9C46A', 3); A.text('🗣', A.right().x, A.right().y, { px: 30, stroke: false });
       return;
     }
-    if (D.phase === 'wave') { const d = D.kohenDir(), ph = (A.t * 1.2) % 1, v = { out: [-1, 0], in: [1, 0], up: [0, -1], down: [0, 1] }[d] || [0, 0]; A.text('✋', A.W * 0.72 + v[0] * 40 * ph, A.H / 2 + 90 + v[1] * 40 * ph, { px: 44, stroke: false }); }
+    if (D.phase === 'wave' && !S.men9) { const d = D.kohenDir(), ph = (A.t * 1.2) % 1, v = { out: [-1, 0], in: [1, 0], up: [0, -1], down: [0, 1] }[d] || [0, 0]; A.text('✋', A.W * 0.72 + v[0] * 40 * ph, A.H / 2 + 90 + v[1] * 40 * ph, { px: 44, stroke: false }); }
   },
 });
 

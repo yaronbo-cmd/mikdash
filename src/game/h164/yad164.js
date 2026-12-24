@@ -1,0 +1,42 @@
+/* ── bamai-3 (25.12.2026) ── h164/yad164.js — hands for the first fruits (report 33 §C6).
+ *   bikurimMen   on the road: the ox goes first, the flute beside it, he after them with the basket on his shoulder, two more behind; at the
+ *                altar: his two hands on the basket's lips, the kohen's hands under it, and the four move together out, back, up and down
+ *                (Bikkurim 3:3, 3:6). They were a drawn basket and three pictures of an ox, a flute and a hand.
+ * Off with ?gova=0. */
+import { FL, kohenMesh } from './kit164.js';
+import { kliMesh } from '../dmuyot/kelim.js';
+import { ambientDmut } from '../dmuyot/index.js';
+import { go, at, hands } from '../h159/yad159.js';
+
+const gy = (A, x, z) => { try { const y = A.ground(x, z); if (Number.isFinite(y)) return y; } catch (e) { /* */ } return 6; };
+/** the basket, full: barley and wheat below, olives and dates, pomegranates, figs on top, grapes round the lip */
+function basket(T, gold, h = 0.62) {
+  const g = new T.Group(), b = kliMesh('48-teni-v3', { h, metal: gold ? 1 : 0 }), M = (c, r = 0.55) => new T.MeshStandardMaterial({ color: c, roughness: r }), top = h * 0.92, R = h * 0.62; g.add(b);
+  const put = (n, r0, y, rad, m, sq = 1) => { for (let i = 0; i < n; i++) { const a = i * 2.4 + rad * 9, e = r0 * Math.sqrt((i + 0.5) / n), q = new T.Mesh(new T.SphereGeometry(rad, 10, 8), m); q.position.set(Math.cos(a) * e, y + 0.05 * (1 - e / r0), Math.sin(a) * e); q.scale.y = sq; q.castShadow = true; g.add(q); } };
+  put(9, R * 0.95, top - 0.04, 0.1, M('#A32A22', 0.45)); put(12, R * 0.75, top + 0.1, 0.08, M('#4A2A4E', 0.6), 1.15); for (let j = 0; j < 7; j++) { const a = j * 0.9; for (let i = 0; i < 7; i++) { const q = new T.Mesh(new T.SphereGeometry(0.042, 8, 6), M('#3E2348', 0.35)); q.position.set(Math.cos(a) * (R * 1.12) + 0.05 * Math.sin(i * 2.3), top - 0.02 - 0.055 * i, Math.sin(a) * (R * 1.12) + 0.05 * Math.cos(i * 2.9)); g.add(q); } }
+  return g;
+}
+export const NACHCAM = (P) => ({ eye: [P.x + 5.6, FL + 3.9, P.z + 9.6], aim: [P.x + 0.2, FL + 2.0, P.z + 1.4] });
+export function bikurimMen(A, S, D0, P) {
+  const T = A.T, k = kohenMesh(A, { robe: '#8A6A4A', id: 'ole-regel' }), H = hands(T, k), c = S.k9, C = hands(T, c), pals = [[5.2, -1.4, 'ole-regel-zaken'], [7.8, 0.9, 'olat-regel']].map(([dx, z, id], i) => { const m = kohenMesh(A, { robe: '#6A8A5A', id }), Hm = hands(T, m), b = basket(T, false, 0.5); A.G.add(b); return { m, Hm, b, dx, z, i }; });
+  const flt = kohenMesh(A, { robe: '#8A6AA0', id: 'ole-regel-kehe' }), Hf = hands(T, flt), reed = new T.Mesh(new T.CylinderGeometry(0.03, 0.04, 1.0, 10), new T.MeshStandardMaterial({ color: '#C9A868', roughness: 0.7 })); A.G.add(reed);
+  const ox = new T.Group(); A.G.add(ox); try { ambientDmut(ox, 'shor-masa', 3.4); } catch (e) { /* */ } ox.userData.own7 = true;
+  let b = null, kind = null, t = 0, w = new T.Vector3(), o = new T.Vector3(), camT = 0; const up = new T.Vector3(0, 1, 0), v = new T.Vector3(), cam = NACHCAM(P); let shot = false;
+  return (dt, D, X) => {
+    t += dt; if (kind !== D.basket) { kind = D.basket; if (b) A.G.remove(b); b = basket(T, D.basket === 'zahav', 0.62); A.G.add(b); }
+    const road = D.phase === 'carry', near = D.phase === 'read' || D.phase === 'wave' || D.done || D.phase === 'end'; for (const q of pals) { q.m.visible = q.b.visible = road; } flt.visible = reed.visible = ox.visible = road; k.visible = b.visible = road || near;
+    if (road) {
+      const x = 62 - 36 * D.walked; go(k, x, 0, -Math.PI / 2, dt, 'idle', 5); k.position.y = gy(A, k.position.x, 0); at(k, w, 0.12, 0.42, 3.05); b.position.copy(w); b.rotation.set(0.5 * D.lean, 0, 0); at(k, H.R, 0.3, 0.62, 3.1); at(k, H.L, 0.32, 0.2, 3.3); H.on = true;
+      for (const q of pals) { go(q.m, x + q.dx, q.z, -Math.PI / 2, dt, 'idle', 5); q.m.position.y = gy(A, q.m.position.x, q.z); const s = q.i ? 1 : -1; at(q.m, q.b.position, 0.1, 0.4 * s, 2.95); at(q.m, q.Hm.R, 0.3, s > 0 ? 0.6 : 0.1, 3.05); at(q.m, q.Hm.L, 0.3, s > 0 ? 0.15 : -0.6, 3.05); q.Hm.on = true; }
+      go(ox, x - 7.4, 1.5, -Math.PI / 2, dt, 'idle', 5); ox.position.y = gy(A, ox.position.x, 1.5); go(flt, x - 3.6, -1.9, -Math.PI / 2, dt, 'idle', 5); flt.position.y = gy(A, flt.position.x, -1.9);
+      at(flt, w, 0.34, 0, 2.86); at(flt, o, 1.05, 0.04, 2.35 + 0.04 * Math.sin(t * 3)); reed.position.lerpVectors(w, o, 0.5); reed.quaternion.setFromUnitVectors(up, v.subVectors(o, w).normalize()); Hf.R.lerpVectors(w, o, 0.72); Hf.L.lerpVectors(w, o, 0.42); Hf.on = true;
+      camT -= dt; if (camT <= 0) { camT = 0.25; const y = k.position.y; try { X.track([x - 8.6, y + 4.4, 10.2], [x - 1.6, y + 1.9, 0], 2.2, 0.6); } catch (e) { /* */ } } return;
+    }
+    if (!near) return; if (!shot && D.lv >= 2) { shot = true; try { X.shot(cam.eye, cam.aim, 0.1); } catch (e) { /* */ } }
+    k.position.y = c.position.y = FL; go(k, P.x + 1.35, P.z + 1.9, -Math.PI / 2, dt, 'idle', 30); go(c, P.x - 1.05, P.z + 1.9, Math.PI / 2, dt, 'idle', 30);
+    if (D.phase === 'read') { at(k, w, 0.12, 0.42, 3.05); b.position.copy(w); at(k, H.R, 0.3, 0.62, 3.1); at(k, H.L, 0.32, 0.2, 3.3); C.on = false; c.userData.dmutAct = 'talk'; return; }   /* (the basket is still on his shoulder while he reads: 3:6) */
+    c.userData.dmutAct = 'idle'; const f = A.has('wave'), d = D.phase === 'wave' ? D.kohenDir() : null, s = Math.sin(t * 2.2), h = f ? Math.max(-1, Math.min(1, (f.x - f.x0) / 110)) : 0, j = f ? Math.max(-1, Math.min(1, (f.y0 - f.y) / 110)) : 0, set = D.done && D.phase !== 'wave';
+    o.set((f ? 0.5 * h : d === 'out' ? -0.18 * (0.5 + 0.5 * s) : d === 'in' ? 0.18 * (0.5 + 0.5 * s) : 0), (f ? 0.6 * j : d === 'up' ? 0.2 * (0.5 + 0.5 * s) : d === 'down' ? -0.18 * (0.5 + 0.5 * s) : 0), 0); w.set(P.x + 0.15 + o.x, FL + 1.62 + o.y, P.z + 1.9); b.rotation.set(0, 0, 0); if (set) w.set(P.x + 0.1, FL + 0.05, P.z + 0.7);
+    b.position.x += (w.x - b.position.x) * Math.min(1, dt * 9); b.position.y += (w.y - b.position.y) * Math.min(1, dt * 9); b.position.z += (w.z - b.position.z) * Math.min(1, dt * 9); const p = b.position; H.on = C.on = !set; H.R.set(p.x + 0.22, p.y + 0.6, p.z - 0.4); H.L.set(p.x + 0.22, p.y + 0.6, p.z + 0.4); C.R.set(p.x - 0.12, p.y + 0.02, p.z + 0.26); C.L.set(p.x - 0.12, p.y + 0.02, p.z - 0.26); C.palm = true;
+  };
+}

@@ -36,7 +36,7 @@ export const CHAVITIN_ACT = stationAct({
   stand: { x: C3.x + 4, z: C3.z + 6 }, quiet: { x0: -20, x1: 10, z0: 0, z1: 28 },
   model: (lv, n) => makeChavitin({ lv, n }),
   place: () => ({ x: C3.pan.x, y: FL + 1.4, z: C3.pan.z }),
-  cam: () => (GOVA1 ? CHAVCAM : C3.cam),
+  cam: () => (GOVA1 ? CHAVCAM(C3) : C3.cam),
   build(A, D, S) {
     const T = A.T; if (TNUOT) { const t = tableMesh(T, 6, 2.4, 1); t.position.set(C3.x, FL, C3.z); A.G.add(t); } else A.box(6, 1, 2.4, A.mat('#B9A98A', { flatShading: true }), C3.x, FL + 0.5, C3.z);
     S.bowl = A.cyl(0.9, 0.5, A.mat('#8A6A3A'), A.G, 14); S.bowl.position.set(C3.x - 1.5, FL + 1.25, C3.z);
@@ -343,7 +343,7 @@ function nesech(A, S) {
   S.ns = (D, dt) => { const f = A.has('tilt'), w = D.phase === 'pour' && f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0; k += (w - k) * Math.min(1, dt * 7); jug.position.copy(K.position).addScaledVector(d, 0.74 + 0.1 * k); jug.position.y = TOP + 1.72 + (GOVA1 ? -0.5 : 0.1) * k; jug.quaternion.setFromAxisAngle(ax, 0.1 + 1.45 * k);
     const u = Math.min(1, D.fill || 0), on = k > 0.3 && D.phase === 'pour'; lvl.visible = u > 0.03; lvl.scale.setScalar(0.1 + 0.12 * u); lvl.position.set(C.x, TOP + 0.3 + 0.34 * u, C.z); run.visible = on; if (on) { const y1 = GOVA1 ? jug.position.y + 0.02 : TOP + 1.62, y0 = TOP + 0.34 + 0.3 * u; run.scale.set(0.7 + k, y1 - y0, 0.7 + k); run.position.set(C.x - d.x * 0.04, (y1 + y0) / 2, C.z - d.z * 0.04); } };
 }
-const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 26.2, 9.7] }, song: { eye: [-28, 22.6, 7.5], aim: [-12.5, 18.4, -1] } };   // ── bamai-2 ──
+const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 26.2, 9.7] }, song: { eye: [-21.8, 21.9, 10.6], aim: [-11.8, 18.9, 0.4] } };   // ── bamai-2 ──
 export const NISUCH_ACT = stationAct({
   k: 'nisuch', walk: 'הניסוך והשיר · הספלים בקרן מערבית־דרומית, הלויים על הדוכן',
   stand: { x: NS3.cups.x + 4, z: NS3.cups.z + 6 }, quiet: { x0: -60, x1: 0, z0: -30, z1: 30 },
@@ -354,6 +354,7 @@ export const NISUCH_ACT = stationAct({
     S.cup = A.cyl(0.35, 0.5, A.mat('#C8C8D0', { metalness: 0.7 }), A.G, 12); S.cup.position.set(NS3.cups.x, TOP + 0.3, NS3.cups.z);
     S.k = kohenMesh(A); S.k.position.set(NS3.cups.x + 1.6, TOP, NS3.cups.z + 1); if (OR3) nesech(A, S);
     S.lev = []; for (let i = 0; i < 8; i++) { const k = kohenMesh(A, { robe: '#D8D2C0' }); k.position.set(NS3.duchan.x, FL + 0.8, -12 + i * 3.4); k.rotation.y = -Math.PI / 2; S.lev.push(k); }
+    if (GOVA1 && TNUOT) { const m = S.mem9 = kohenMesh(A, { id: 'kohen-memune' }); m.position.set(NS3.duchan.x - 4.2, FL, 2.6); m.rotation.y = Math.PI / 2; m.userData.own7 = true; }   // ── bamai-3 ── (the overseer who gives the signs stands before them)
     S.view = 'pour'; S.taps = [];
   },
   frame(dt, A, D, S, X) {
@@ -361,6 +362,7 @@ export const NISUCH_ACT = stationAct({
     const v = D.phase === 'pour' ? 'pour' : 'song'; if (v !== S.view) { S.view = v; const c = (GOVA1 ? NISCAM : NS3.cam)[v]; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
     if (S.ns) S.ns(D, dt);
     if (D.phase === 'pour') { const f = A.has('tilt'); D.tilt(f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0, dt); }
+    if (S.mem9) S.mem9.userData.dmutAct = D.phase === 'call' ? 'signal' : 'idle';
     if (D.phase === 'call') { S.callT = (S.callT || 0) + dt; if (S.callT > 0.7 * D.seq().length + 0.6) { S.callT = 0; D.showDone(); } }
     // the three taps = terua: counted over 0.8 s
     if (S.taps.length && A.t - S.taps[0] > 0.8) { const n = S.taps.length; S.taps = []; if (n >= 3) D.sign('R'); }

@@ -96,17 +96,17 @@ export function nituachMen(A, S, NI, D) {
 export const HAACAM = { eye: [-17.2, 34, 4.4], aim: [-30.6, 25.4, -3.4] };
 export function haalaaMen(A, S, HL, D) {
   const T = A.T, k = kohenMesh(A), H = hands(T, k), m = kohenMesh(A), Hm = hands(T, m), P = HL.pyre, X0 = P.x - 5.9, v = new T.Vector3(), a0 = new T.Vector3(); let li = D.li, give = 1, back = 0, fly = [], t = 0;
-  k.position.set(X0, TOP, P.z); k.rotation.y = Math.PI / 2; m.position.set(X0 - 2.3, TOP, P.z + 1.6); m.rotation.y = Math.PI / 2;
+  k.position.set(X0, TOP, P.z); k.rotation.y = Math.PI / 2; m.position.set(X0 - 0.2, TOP, P.z + 2.1); m.rotation.y = Math.PI / 2;
   const ring = new T.Mesh(new T.RingGeometry(1.0, 1.16, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#FFE2A0', transparent: true, opacity: 0.85, depthWrite: false, depthTest: false })); ring.visible = false; S.aim = ring; A.G.add(ring); ring.position.set(P.x - 3, TOP + 1.2, P.z);
   let next = share((D.li + 1) % 8); next.scale.setScalar(1.15); A.G.add(next);
   S.toss = (mesh, x, y, z) => { fly.push({ mesh, t: 0, a: S.load.position.clone(), b: new T.Vector3(x, y, z) }); mesh.position.copy(S.load.position); back = -1; give = -0.25; };
   return (dt) => {
     t += dt; const f = A.has('load'); ring.visible = !!f; const z = Math.max(P.z - 4.4, Math.min(P.z + 4.4, f ? ring.position.z : k.position.z));
-    go(k, X0, z, Math.PI / 2, dt, 'idle', 3.6); go(m, X0 - 2.2, k.position.z + 1.7, 1.2, dt, 'idle', 3.2);
+    go(k, X0, z, Math.PI / 2, dt, 'idle', 3.6); go(m, X0 - 0.2, k.position.z + 2.1, 2.4, dt, 'idle', 3.2);
     back += ((f ? 1 : 0) - back) * Math.min(1, dt * (back < 0 ? 4 : 6));
     if (S.li9 !== D.li) { S.li9 = D.li; if (!D.done && D.li > li) { A.G.remove(next); next = share((D.li + 1) % 8); next.scale.setScalar(1.15); A.G.add(next); } li = D.li; }
     if (give < 1) give = Math.min(1, give + dt / 0.7); const u = ease(give); at(m, a0, 0.62, 0, 1.62); at(k, v, 0.66 - 0.2 * Math.max(0, back), 0, 1.72 + 0.03 * Math.sin(t * 2));
-    S.load.position.lerpVectors(a0, v, u); S.load.position.y += 0.3 * u * (1 - u) * 4 * 0.4; S.load.rotation.y = 0; S.load.visible = !D.done && give > 0;
+    S.load.position.lerpVectors(a0, v, u); S.load.position.y += 0.3 * u * (1 - u) * 4 * 0.4; S.load.rotation.y = Math.PI / 2; next.rotation.y = 2.4; S.load.visible = !D.done && give > 0;
     next.visible = !D.done && D.li + 1 < D.loads.length && give >= 1; next.position.copy(a0);
     const s = k.rotation.y, cx = Math.cos(s), sx = Math.sin(s), Q = S.load.position; H.on = !D.done; if (give > 0.45) { H.R.set(Q.x - cx * 0.42, Q.y - 0.14, Q.z + sx * 0.42); H.L.set(Q.x + cx * 0.42, Q.y - 0.14, Q.z - sx * 0.42); } else { at(k, H.R, 1.05, 0.3, 2.0); at(k, H.L, 1.05, -0.3, 2.0); }
     const q = give < 0.55 ? Q : a0, sm = Math.sin(m.rotation.y), cm = Math.cos(m.rotation.y); Hm.on = give < 0.55 || next.visible; Hm.R.set(q.x - cm * 0.42, q.y - 0.14, q.z + sm * 0.42); Hm.L.set(q.x + cm * 0.42, q.y - 0.14, q.z - sm * 0.42);
@@ -115,7 +115,7 @@ export function haalaaMen(A, S, HL, D) {
 }
 
 /* ── the griddle cakes: he stands at the table's edge with the dough under his hands, and by the pan when it fries ── */
-export const CHAVCAM = { eye: [-10.6, 21.6, 21.6], aim: [-5.6, 17.4, 12.2] };
+export const CHAVCAM = (C) => ({ eye: [C.x - 4.6, 21.6, C.z + 9.6], aim: [C.x + 0.4, 17.4, C.z + 0.2] });   // (from his own table: it had stayed where the table once was, inside the gate house)
 export function chavitinMen(A, S, C3) {
   const T = A.T, k = S.k, H = hands(T, k), z0 = C3.z - 0.62, x0 = C3.x - 1.2; let t = 0, run = 0, seen = null;
   S.bowl.position.set(x0, FL + 1, z0); S.dough.position.set(x0, FL + 1.3, z0); k.position.set(x0, FL, C3.z - 1.95); k.rotation.y = 0;

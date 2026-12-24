@@ -156,7 +156,7 @@ export const AVTINAS_ACT = stationAct({
   model: (lv, n) => makeAvtinas({ lv, n }),
   place: () => ({ x: AT.door.x, y: FL + 2, z: AT.door.z }),
   // ── tzevet-10 ── (the mortar hung over the crew like a picture on a wall: the eye comes over the real one, and they stand round it)
-  cam: () => (GOVA1 ? { eye: [AT.door.x - 0.6, FL + 5.6, AT.door.z - 7.2], aim: [AT.door.x + 0.35, FL + 1.35, AT.door.z - 1.9] } : TNUOT ? { eye: [AT.door.x, FL + 7.2, AT.door.z - 4.7], aim: [AT.door.x, FL + 1.05, AT.door.z - 2] } : AT.cam),
+  cam: () => (GOVA1 ? { eye: [AT.door.x - 0.8, FL + 6.2, AT.door.z - 9.4], aim: [AT.door.x + 0.5, FL + 1.75, AT.door.z - 1.9] } : TNUOT ? { eye: [AT.door.x, FL + 7.2, AT.door.z - 4.7], aim: [AT.door.x, FL + 1.05, AT.door.z - 2] } : AT.cam),
   build(A, D, S, X) {
     S.k = kohenMesh(A);
     if (TNUOT) { S.m = mortar3(A.T); A.G.add(S.m); S.m.position.set(AT.door.x, FL, AT.door.z - 2); S.k.position.set(AT.door.x + 2.1, FL, AT.door.z - 1.6); S.k.rotation.y = -Math.PI / 2 - 0.2; S.k.userData.dmutAct = 'bent work'; if (GOVA1) S.men9 = avtinasMen(A, S, { x: AT.door.x, z: AT.door.z - 2 }); }

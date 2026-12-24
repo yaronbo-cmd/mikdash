@@ -95,11 +95,11 @@ export const LIGHT = {
       if (A.phase === 'oil' || A.phase === 'oilcard') {
         let c = null; for (const k of cups) { const g = k.g.position; if (Math.abs(g.x - k.home[0]) + Math.abs(g.y - k.home[1]) + Math.abs(g.z - k.home[2]) > 0.05) c = k; }
         const bx = ML.bench[0], tx = c ? Math.max(bx - 1.9, Math.min(bx + 1.9, c.g.position.x + 0.3)) : bx + 0.4; F.x += (tx - F.x) * 0.12; F.z = ML.bench[2] + 1.05;
-        if (c) q.R.set(c.g.position.x, c.g.position.y + c.g.userData.s * 0.7, c.g.position.z + c.g.userData.s); else q.R.set(F.x - 0.5, FLOOR + 0.95, ML.bench[2] + 0.42);
-        q.L.set(F.x + 0.5, FLOOR + 0.95, ML.bench[2] + 0.42); q.look.copy(q.R); return q;
+        if (c) q.R.set(c.g.position.x, c.g.position.y + c.g.userData.s * 0.7, c.g.position.z + c.g.userData.s); else q.R.set(F.x + 0.5, FLOOR + 0.95, ML.bench[2] + 0.42);
+        q.L.set(F.x - 0.5, FLOOR + 0.95, ML.bench[2] + 0.42); q.look.copy(q.R); return q;
       }
       if (A.phase !== 'intro' && A.phase !== 'wick' && !(A.phase === 'between' && !S)) return null;
-      F.x = cx + pullDir[0] * 0.15; F.z = cz + 1.2; const hold = q.L, pull = q.R, a = pullDir[0] < 0 ? pull : hold, b = pullDir[0] < 0 ? hold : pull;   // (his right is to the west)
+      F.x = cx + pullDir[0] * 0.15; F.z = cz + 1.2; const hold = q.L, pull = q.R, a = hold, b = pull;   // (he faces north: his right is to the east; they were crossed)
       const len = WS && strip && strip.visible ? WS.len : 0.02;
       const ex = edgeX() + pullDir[0] * len, hx = cloth.position.x - pullDir[0] * CL * 0.22; if (pullDir[0] < 0) { a.set(ex, cy + 0.05, edge0Z + 0.1); b.set(hx, cy + 0.05, cz + 0.2); } else { b.set(ex, cy + 0.05, edge0Z + 0.1); a.set(hx, cy + 0.05, cz + 0.2); }
       q.look.set(ex, cy, edge0Z); return q;

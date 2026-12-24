@@ -16,18 +16,19 @@ import { person, hands } from './voice162.js';
 import { altarPanel, homePanel, homeTable, homeSeat, plate } from '../olam/tnu-panel.js'; import { OR } from '../olam/tnu-or.js'; import * as MSU from '../olam/tnu-masua.js';   // ── tzevet-10 ──
 import { TNUOT as TN10 } from '../dmuyot/tnuot.js';
 import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill as hill0 } from './kit162.js';
+import { GOVA1 } from '../dmuyot/gova.js'; import { musafRcMen, RCCAM } from './yad162.js';   // ── bamai-3 ──
 
 const PR = S6.par, RG = S6.regel;
 
 /* ───────── ו המוסף הגדול ───────── */
-const partRects = (A, D) => { const L = D.load(), n = L.parts.length, w = Math.min(96, (A.W - 80) / n - 8), x0 = A.W / 2 - (n * (w + 8)) / 2; return L.parts.map((p, i) => ({ x: x0 + i * (w + 8), y: A.H / 2 - 40, w, h: 80 })); };
+const partRects = (A, D) => { if (GOVA1) { const L = D.load(), n = L.parts.length, w = Math.min(96, (A.W - 80) / n - 8), x0 = A.W / 2 - (n * (w + 8)) / 2; return L.parts.map((p, i) => ({ x: x0 + i * (w + 8), y: 96, w, h: 56 })); } const L = D.load(), n = L.parts.length, w = Math.min(96, (A.W - 80) / n - 8), x0 = A.W / 2 - (n * (w + 8)) / 2; return L.parts.map((p, i) => ({ x: x0 + i * (w + 8), y: A.H / 2 - 40, w, h: 80 })); };
 export const MUSAFRC_ACT = stationAct({
   k: 'musafrc', walk: 'למרגלות הכבש · המוסף הגדול',
   stand: { x: PR.foot.x + 3, z: PR.foot.z + 2 }, quiet: { x0: -50, x1: -26, z0: 10, z1: 50 },
   model: (lv, n) => makeMusafRC({ lv, n }),
   place: () => ({ x: PR.foot.x, y: FL + 2, z: PR.foot.z }),
-  cam: () => PR.cam,
-  build(A, D, S) { S.bull = lambMesh(A, { kind: 'par' }); S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; },
+  cam: () => (GOVA1 ? RCCAM : PR.cam),
+  build(A, D, S) { S.bull = lambMesh(A, { kind: 'par' }); S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; if (GOVA1) S.men9 = musafRcMen(A, S); },
   claim(f, A, D, S) {
     if (D.phase === 'goat') { const r = f.x < A.W / 2 ? D.first('seir') : D.first('par'); A.snd(r === 'ok' ? 'starPop' : 'thud'); if (r === 'wait') A.pop(A.W / 2, 164, 'החטאת קודמת לעולה: השעיר קודם', '#FFC0A0'); return null; }
     if (D.phase === 'assign') {
@@ -44,7 +45,7 @@ export const MUSAFRC_ACT = stationAct({
     if (f.role === 'back' && f.y > A.H - 150) { D.unassign(f.data.from); A.snd('ui'); }
     if (f.role === 'horn') D.hornUp();
   },
-  frame(dt, A, D, S) { if (A.has('horn')) D.horn(dt); if (D.phase === 'march' || D.done) S.climb += (D.steps / 8 - S.climb) * Math.min(1, dt * 3); },
+  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); if (A.has('horn')) D.horn(dt); if (D.phase === 'march' || D.done) S.climb += (D.steps / 8 - S.climb) * Math.min(1, dt * 3); },
   on: {
     click(e, A) { A.snd('starPop'); A.buzz(15); },
     extra(e, A) { A.pop(A.W / 2, 164, 'כהן מיותר חוזר לשורה', '#FFE9C0'); },
@@ -63,16 +64,17 @@ export const MUSAFRC_ACT = stationAct({
       const R = partRects(A, D), L = D.load();
       L.parts.forEach((p, i) => { const r = R[i], lean = D.lean(D.li, i), sink = -lean * 26; A.rr(r.x, r.y + sink, r.w, r.h, 12, p.got === p.want ? 'rgba(200,150,120,.95)' : 'rgba(150,100,80,.9)', p.got === p.want ? '#FFE27A' : 'rgba(255,240,200,.3)', 3); A.text(p.he, r.x + r.w / 2, r.y + sink + 20, { px: 12 });
         /* r1: the kohanim walk to the part and lay their hands on it (no symbols dragged onto parts) */
+        if (S.men9) { for (let c = 0; c < p.got; c++) A.disc(r.x + r.w / 2 + (c - (p.got - 1) / 2) * 13, r.y + sink + r.h - 14, 4.5, '#FFF6DC'); return; }
         for (let c = 0; c < p.got; c++) { let px = r.x + 12 + (c % 3) * ((r.w - 24) / 2), py = r.y + sink + r.h + 34 + Math.floor(c / 3) * 10; const a = c === p.got - 1 && S.arrive && S.arrive[D.li + ':' + i]; if (a && A.t - a.t < 0.45) { const u = (A.t - a.t) / 0.45; px = a.x + (px - a.x) * u; py = a.y + (py - a.y) * u; } person(A, px, py, 0.55, { arms: { x: px, y: r.y + sink + r.h - 4 }, bob: a && A.t - a.t < 0.45, ph: c }); } });
       for (let c = 0; c < Math.min(D.pool, 36); c++) person(A, 40 + (c % 18) * ((A.W - 80) / 18), A.H - 84 + Math.floor(c / 18) * 28, 0.5, { ph: c });
-      A.text(L.k === 'par' ? '🐂 הפר' : '🐏 האיל', A.W / 2, A.H / 2 - 80, { px: 20 });
+      if (!S.men9) A.text(L.k === 'par' ? '🐂 הפר' : '🐏 האיל', A.W / 2, A.H / 2 - 80, { px: 20 });
       const f = A.has('carrier'); if (f) person(A, f.x, f.y + 20, 0.9, { arms: 'out', bob: true });
       return;
     }
     // the row on the ramp: 24 (or 35) in white, rising with the steps; heavy loads sway when the step is uneven
     const n = D.out().carriers, rx = A.W * 0.2, ry = A.H - 120, ex = A.W * 0.8, ey = 150;
-    A.seg({ x: rx - 30, y: ry + 30 }, { x: ex + 30, y: ey - 10 }, 'rgba(200,190,170,.7)', 26);
-    for (let i = 0; i < n; i++) { const u = clamp(S.climb * 0.5 + (i / n) * 0.5, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; person(A, rx + (ex - rx) * u + sw, ry + (ey - ry) * u, 0.5, { arms: 'up', ph: i }); }   /* (each carries his part up the ramp) */
+    if (!S.men9) A.seg({ x: rx - 30, y: ry + 30 }, { x: ex + 30, y: ey - 10 }, 'rgba(200,190,170,.7)', 26);
+    if (!S.men9) for (let i = 0; i < n; i++) { const u = clamp(S.climb * 0.5 + (i / n) * 0.5, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; person(A, rx + (ex - rx) * u + sw, ry + (ey - ry) * u, 0.5, { arms: 'up', ph: i }); }   /* (each carries his part up the ramp) */
     if (D.phase === 'horn') bigBtn(A, A.right().x, A.right().y, '🎺', 'החזיקו', true);
     if (D.phase === 'march') bigBtn(A, A.left().x, A.left().y, '👣', 'צעד', true);
   },

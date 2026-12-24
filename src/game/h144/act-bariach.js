@@ -60,7 +60,7 @@ export const BARIACH_ACT = {
         // ── bamai-2 ── (one man on each leaf, both palms on it: they hold the gate shut while the boy bolts it)
         if (HERO_K < 1 && A.lv !== 3) for (const [i, id] of [[0, 'banai-chason'], [1, 'uman-bniya']]) {
           const sd = i ? 1 : -1, x = F.c + sd * 4.1, g = new A.T.Group(), v = (dx, y) => new A.T.Vector3(x + dx, y, F.zb - F.k * 0.38), R = v(-0.42 * -F.k, FLOOR + 2.15), L = v(0.42 * -F.k, FLOOR + 2.15 + 0.1 * i), H = { R, L, palm: true };
-          g.position.set(x, FLOOR, F.zb + F.k * 1.25); g.rotation.y = Math.atan2(0, -F.k); g.userData.own7 = true; g.userData.dmutAct = 'idle'; g.userData.dmutReach = () => (M.part === 'open' || M.done ? null : H); A.G.add(g); ambientDmut(g, id, 3.5);
+          g.position.set(x, FLOOR, F.zb + F.k * 0.9); g.rotation.y = Math.atan2(0, -F.k); g.userData.own7 = true; g.userData.dmutAct = 'idle'; g.userData.dmutReach = () => (M.part === 'open' || M.done ? null : H); A.G.add(g); ambientDmut(g, id, 3.5);
         }
         A.stand = { x: F.c, z: F.inn(9) };
       },

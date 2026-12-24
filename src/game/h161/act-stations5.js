@@ -22,6 +22,7 @@ import { makeBirkat } from './m-birkat.js';
 import { makeMenorah, ORDER } from './m-menorah.js';
 import { stationAct, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
 import { TITLES } from './plan161.js';
+import { lampHand } from '../h160/act-stations4.js';   // ── tzevet-10 ──
 
 const GZ = S5.gazit, KE = S5.ketoret, BK = S5.birkat, MR = S5.menorah, HF = S5.hfloor;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -267,7 +268,7 @@ export const MENORAH_ACT = stationAct({
   model: (lv, n, X) => makeMenorah({ lv, n, morning: feed(X).morning }),
   place: () => ({ x: MR.x, y: MR.top, z: MR.z }),
   cam: () => (TNUOT ? MR.front : MR.cam),
-  build(A, D, S) { S.k = kohenMesh(A); if (TNUOT) { S.k.position.set(MR.stone.x, HF + 0.5, MR.stone.z); S.k.rotation.y = -Math.PI / 2; } else { S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; } S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
+  build(A, D, S) { S.k = kohenMesh(A); if (TNUOT) { S.k.position.set(MR.stone.x, HF + 0.5, MR.stone.z); S.k.rotation.y = -Math.PI / 2; lampHand(A, S.k, MR, () => { const i = D.target && D.target(); return i >= 0 ? i : 1; }); } else { S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; } S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
   frame(dt, A, D, S) {
     const r = A.has('carry'), l = A.has('palm');
     let v = 0;

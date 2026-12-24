@@ -162,6 +162,11 @@ export const ZAHAV_ACT = stationAct({
 });
 
 /* ───────── 12 הנרות ───────── */
+/** ── tzevet-10 ── he stands straight on the stone and his hand is at the lamp (he bent over the floor beside it, an arm in the air) */
+export function lampHand(A, k, N, at) {
+  const R = new A.T.Vector3(); k.userData.dmutAct = 'stand';
+  k.userData.dmutReach = () => { const i = at(), x = N.x + (3 - i) * 0.4, dx = x - k.position.x, dz = N.z - k.position.z, d = Math.hypot(dx, dz) || 1, m = Math.min(d, 1.45) / d; R.set(k.position.x + dx * m, N.top + 0.12 + 0.05 * Math.sin(A.t * 3.1), k.position.z + dz * m); return { R, L: null }; };
+}
 const lamp7 = (A, i) => A.scr(NE.x + (3 - i) * 0.4, NE.top + 0.02, NE.z);   // ── tzevet-7 ── (the seven lamps of the real menorah)
 const lampX = (A, i) => (TNUOT && A.landed ? lamp7(A, i).x : A.W / 2 + (3 - i) * Math.min(96, (A.W - 120) / 7));   // (index 0 = the eastern lamp, on the right of the screen; RTL)
 const LY = (A) => (TNUOT && A.landed ? lamp7(A, 3).y - 44 : A.H / 2 + 10);
@@ -183,7 +188,7 @@ export const NEROT_ACT = stationAct({
   model: (lv, n) => makeNerot({ lv, n }),
   place: () => ({ x: NE.x, y: NE.top, z: NE.z }),
   cam: () => (TNUOT ? NE.front : NE.cam),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - (TNUOT ? 0 : 0.6)); S.k.rotation.y = TNUOT ? -Math.PI / 2 : Math.PI; S.cur = -1; },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - (TNUOT ? 0 : 0.6)); S.k.rotation.y = TNUOT ? -Math.PI / 2 : Math.PI; S.cur = -1; if (TNUOT) lampHand(A, S.k, NE, () => (S.cur >= 0 ? S.cur : 2)); },
   frame(dt, A, D, S) {
     const f = A.has('pass'); if (!f) return;
     const i = lampAt(A, f); if (i !== S.cur) { if (S.cur >= 0) { const r = D.leave(S.cur); if (r === 'ok') A.snd('chime'); if (r === 'over') A.snd('thud'); } S.cur = i; }

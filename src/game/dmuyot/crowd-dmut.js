@@ -33,6 +33,8 @@ const STRIKE = new Set(['hammer', 'mallet', 'maul', 'pick', 'sledge']);
 /* ── tzevet-6 ── (R57) one budget of living bodies for all the crowd layers together: a phone 40, a computer 120 (?tkziv=N; ?tkziv=0 = each
  * layer by its own cap, as before). Every layer tells how far its people are; the nearest of ALL layers get the bodies. */
 const BUDGET = (() => { try { const q = /[?&#]tkziv=(\d+)/.exec(String(location.search) + String(location.hash)); if (q) return +q[1] || Infinity; return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(screen.width, screen.height) < 700 ? 40 : 120; } catch (e) { return Infinity; } })();
+// ── tzevet-10 ── (from a high look the hill stood empty, its sledges and stakes without a man: past 170 amot nobody was drawn. A computer sees to 260, still inside the one budget)
+const NEAR2 = (TZ5 && BUDGET > 40 && BUDGET < Infinity ? 260 : CROWD.NEAR) ** 2;
 const LAYERS = new Map();   // layer → { t, d: its sorted distances }
 let bT = 0;
 function farthest() {   // the distance at which the budget is full
@@ -106,7 +108,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
         const dx = a.x - cam.position.x, dy = a.y - cam.position.y, dz = a.z - cam.position.z; let d2 = dx * dx + dy * dy + dz * dz;
         if (TNU_D) { SP.center.set(a.x, a.y + 2, a.z); SP.radius = 3.5; if (!FR.intersectsSphere(SP)) d2 += 1e6; if (a.gang) d2 *= 0.25; }
         if (want.has(a)) d2 *= 0.85;   // ── tzevet-6 ── (who has a body keeps it at the border: no flicker)
-        if (d2 < CROWD.NEAR * CROWD.NEAR || (TNU_D && d2 - 1e6 < CROWD.NEAR * CROWD.NEAR && d2 >= 1e6)) near.push([d2, a]);
+        if (d2 < NEAR2 || (TNU_D && d2 - 1e6 < NEAR2 && d2 >= 1e6)) near.push([d2, a]);
       }
       near.sort((p, q) => p[0] - q[0]);
       LAYERS.set(LK, { t: performance.now(), d: near.slice(0, max).map((q) => q[0]) }); const far7 = cam ? farthest() : Infinity;   // ── tzevet-6 ──

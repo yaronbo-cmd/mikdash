@@ -364,7 +364,7 @@ export const GVUL_ACT = {
       X.shot([x + o[0] * 9 + 3, y + 5, z + o[1] * 9 + 3], [x, y + 2, z], 1.0);
       if (TNU3 && A0 && crewIn()) {   // ── tzevet-10 ── (the pole hung in the air three amot up with nobody near: two men hold it upright over its mark)
         Mst.G.position.y = y + 0.8; const sx = -o[1], sz = o[0];
-        [0, 1].forEach((i) => { const q = i ? -1 : 1, px = x + sx * 1.15 * q - o[0] * 0.25, pz = z + sz * 1.15 * q - o[1] * 0.25; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x, y: 0, z }); S.crew.act('c' + i, 'pull'); });
+        [0, 1].forEach((i) => { const q = i ? -1 : 1, px = x + sx * 0.82 * q - o[0] * 0.12, pz = z + sz * 0.82 * q - o[1] * 0.12; S.crew.put('c' + i, { x: px, y: gy(px, pz), z: pz }, { x, y: 0, z }); S.crew.act('c' + i, 'pull'); });
       }
       S.step = 'mast'; S.mastK = k; S.mastAfter = () => { st.masts[k] = 1; Mst.G.position.y = y; sfx('thud'); A0.buzz(18); try { X.dust(x, y + 0.2, z, 10, 3); } catch (e) { /* */ } later(700, () => plantThen(keys, after)); };
       A0.hint = 'מוט המטרה, עם הבד האדום: ימין נועץ אותו בסימן שעל הרצפה';

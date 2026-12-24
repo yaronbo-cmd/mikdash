@@ -16,6 +16,8 @@ import { createWave3, SUPPLIERS, PLACES, ROUTE, routeAt, NEED_E, TITLE_E, CEDAR_
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
 import { BASE } from '../base141/api.js';
+import { BOOK } from '../world/grid.js';   // ── nihul-olam ──
+const OLAM = (() => { try { return !/[?&#]nihulOlam=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();   // ── nihul-olam ──
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -23,6 +25,10 @@ const mmss = (ms) => { const s = Math.ceil(ms / 1000), m = Math.floor(s / 60); r
 const hashHas = (re) => { try { return re.test(location.hash || ''); } catch (e) { return false; } };
 
 const CSS = `
+.n155-mchip{position:fixed;z-index:43;transform:translate(-50%,-100%);direction:rtl;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:22px 22px 22px 6px;border:3px solid #1B1340;box-shadow:0 4px 0 #1B1340;background:#FFF8E6;color:#1B1340;font:900 15px Heebo,system-ui,sans-serif;cursor:pointer;max-width:min(320px,60vw)}
+.n155-mchip i{font-style:normal;font-size:24px}.n155-mchip small{display:block;font-weight:700;font-size:11.5px;opacity:.78}
+body.h109-act .n155-mchip{display:none}
+.n155-tabs{display:flex;gap:6px;padding:0 12px 6px}.n155-tabs button{flex:1;font:900 14px Heebo,system-ui;border:3px solid #1B1340;border-radius:12px;min-height:40px;background:#fff;color:#1B1340;cursor:pointer}.n155-tabs button.on{background:linear-gradient(#FFE266,#FFB21C)}
 .n155-dock{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:41;display:flex;gap:10px;direction:rtl;font-family:Heebo,system-ui,sans-serif;pointer-events:none}
 .n155-dock button{pointer-events:auto;position:relative;width:58px;height:58px;border-radius:16px;border:3px solid #1B1340;box-shadow:0 4px 0 #1B1340;background:linear-gradient(#FFF3D2,#E9C97E);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;color:#1B1340;font:900 10.5px Heebo,system-ui;line-height:1.05;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
 .n155-dock button i{font-style:normal;font-size:25px;line-height:1}
@@ -128,6 +134,7 @@ function start(g) {
     { k: 'store', ico: '🏛', n: 'מחסן', on: () => true, lock: '', dot: () => 0 },
     { k: 'msg', ico: '📯', n: 'שליחים', on: () => W2.open().messenger, lock: 'השליח הראשון מגיע אחרי שלב 2', dot: () => (W2.current() ? 1 : 0) + ((() => { try { return globalThis.__N156_EXT.dot('msg') | 0; } catch (e) { return 0; } })()) },   // ── b156 ── (+ the sea messenger) ── /b156 ──
   ];
+  if (OLAM) for (let i = ICONS.length - 1; i >= 0; i--) if (ICONS[i].k !== 'msg') ICONS.splice(i, 1);   // ── nihul-olam ── (orders, store, crews: in the world)
   let dockKey = '', unseen = 0;   // (shipments landed that I have not looked at yet)
   function dockSync() {
     const show = phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen && !busy;
@@ -171,7 +178,8 @@ function start(g) {
     if (soft && view.kind === 'orders') { const bd = sideEl.querySelector('.bd'); if (bd) { const top = bd.scrollTop; bd.innerHTML = body; bd.scrollTop = top; return; } }
     const E6 = globalThis.__N156_EXT;   // ── b156 ── (wave 4's own windows: their title and their way back) ── /b156 ──
     const back = view.kind === 'lib' || view.kind === 'letter' || !!(E6 && E6.backTo && E6.backTo(view.kind));
-    sideEl.innerHTML = `<div class="hd">${back ? `<button class="x" data-s="back" aria-label="חזור">›</button>` : ''}<h2 class="${view.kind === 'orders' ? 'tap' : ''}" ${view.kind === 'orders' ? 'data-s="lib"' : ''}>${TITLES[view.kind] || (E6 && E6.title ? E6.title(view.kind, view.arg) : '')}</h2><button class="x" data-s="x" aria-label="סגור">✕</button></div><div class="bd">${body}</div>`;
+    const tabs = OLAM && (view.kind === 'orders' || view.kind === 'store') && W3.open().scroll ? `<div class="n155-tabs"><button data-s="tab-orders" class="${view.kind === 'orders' ? 'on' : ''}">📜 להזמין</button><button data-s="tab-store" class="${view.kind === 'store' ? 'on' : ''}">🏛 המחסן</button></div>` : '';   // ── nihul-olam ── (one deal: two tabs)
+    sideEl.innerHTML = `<div class="hd">${back ? `<button class="x" data-s="back" aria-label="חזור">›</button>` : ''}<h2 class="${view.kind === 'orders' ? 'tap' : ''}" ${view.kind === 'orders' ? 'data-s="lib"' : ''}>${TITLES[view.kind] || (E6 && E6.title ? E6.title(view.kind, view.arg) : '')}</h2><button class="x" data-s="x" aria-label="סגור">✕</button></div>${tabs}<div class="bd">${body}</div>`;
   }
   const fundBox = () => { const t = W3.status(); return `<div class="n155-fund"><i>🏺</i><span>קופת הלשכה: ${t.fund} מעות<small>הקופה של ההר, לא של הכיס שלך. כל עבודה שאתה גומר מוסיפה לה, וגם הסוחר.</small></span></div>`; };
   function vOrders() {
@@ -255,6 +263,7 @@ function start(g) {
     try { const E = globalThis.__N156_EXT; if (E && E.click && E.click(k, b, view)) return; } catch (e2) { /* */ }   // ── b156 ── ── /b156 ──
     if (k === 'x') { snd('tap'); closeSide(); return; }
     if (k === 'back') { snd('tap'); const E6 = globalThis.__N156_EXT; side(view && view.kind === 'letter' ? 'lib' : (view && E6 && E6.backTo && E6.backTo(view.kind)) || 'orders'); return; }   // ── b156 ── ── /b156 ──
+    if (k === 'tab-orders' || k === 'tab-store') { snd('tap'); side(k.slice(4)); return; }   // ── nihul-olam ──
     if (k === 'lib') { snd('swoosh'); side('lib'); return; }
     if (k === 'letter') { snd('swoosh'); side('letter', b.dataset.k); return; }
     if (k === 'map') { snd('swoosh'); openMap(); return; }
@@ -425,9 +434,57 @@ function start(g) {
   /* ───────── the top bar: cedar and the fund ───────── */
   function barsUpdate() { try { U.barsUpdate(); } catch (e) { /* */ } }
   U.ext.addChip(() => { try { if (!W3.open().erez) return ''; const t = W3.status(); return `<div class="b41-res n150-m" title="ארז במחסן ההר ${t.free} מתוך ${t.cap} · בדרך ${t.way} · קופת הלשכה ${t.fund}"><span class="e">🌲</span><span>${t.free}${t.held ? `<small style="opacity:.8"> 🔒${t.held}</small>` : ''}${t.way ? `<small style="color:#FFE266"> ⏳+${t.way}</small>` : ''}</span></div><div class="b41-res n150-m" title="קופת הלשכה של ההר"><span class="e">🏺</span><span>${t.fund}</span></div>`; } catch (e) { return ''; } });
-  BASE.homeSlot('orders155', { label: 'הזמנות', icon: '<span style="font-size:30px;line-height:1">📜</span>', side: 'right', badge: () => { try { return W3.open().scroll ? W3.status().clocks : 0; } catch (e) { return 0; } }, onTap: () => { try { U.closeHome(); } catch (e) { /* */ } setTimeout(() => side(W3.open().scroll ? 'orders' : 'store'), 260); } });
+  if (!OLAM) BASE.homeSlot('orders155', { label: 'הזמנות', icon: '<span style="font-size:30px;line-height:1">📜</span>', side: 'right', badge: () => { try { return W3.open().scroll ? W3.status().clocks : 0; } catch (e) { return 0; } }, onTap: () => { try { U.closeHome(); } catch (e) { /* */ } setTimeout(() => side(W3.open().scroll ? 'orders' : 'store'), 260); } });
 
   setInterval(() => { try { if (W3.opening()) { persist(); barsUpdate(); pulse('orders'); } arrivals(); dockSync(); needSync(); if (phase() !== 'walk' && phase() !== 'off') { if (sideEl) closeSide(); } } catch (e) { /* */ } }, 1000);
+
+  /* ── nihul-olam ── (ירון 24.12.2026 approved: orders, suppliers, the wax seal and the store are ONE deal with a merchant who stands in the
+   *  world beside real piles — stones as stones, cedar as beams, as many as the hill's store holds; a tap on him opens the deal, its two tabs
+   *  the orders scroll and the store. Each stage has his fixed place: beside its delivery cart (BOOK.hamon.props), else its second fixed crew, by the quarry in stage 1.)
+   *  #nihulOlam=0 = the old dock and home buttons. ── */
+  const merchAt = () => {
+    try { const H9 = D(), SG = { wall: '2', sorag: '3', gates: '4', nashim: '5', nikanor: '6', lishka: '7', yesod: '8' }[H9 && H9.site]; const L = SG && BOOK.hamon && BOOK.hamon['s' + SG];
+      const C = SG && (BOOK.hamon.props || []).find((p) => p[0].includes(SG) && p[1] === 'cart');   // (beside the stage's delivery cart: the goods come in there)
+      const q = C ? [C[2], C[3]] : L && (L[1] || L[0]); if (q) { const [x, z] = q, d = Math.hypot(x, z) || 1, k = C ? 8 : 9; return [x - (x / d) * k, z - (z / d) * k]; } } catch (e) { /* */ }
+    const f = (BOOK.nihul && BOOK.nihul.flags || []).find((q) => q.station === 'n:quarry'); return f ? [f.x - 44, f.z + 30] : [15, -400]; };
+  let merch = null, merchG = null, pileKey = '';
+  const mChip = document.createElement('button'); mChip.className = 'n155-mchip'; mChip.style.display = 'none'; document.body.appendChild(mChip);
+  mChip.addEventListener('click', (e) => { e.stopPropagation(); snd('tap'); side(W3.open().scroll ? 'orders' : 'store'); });
+  function piles(X, at) {
+    const st = (() => { try { return globalThis.__N154.stat().free | 0; } catch (e) { return 0; } })(), ce = (() => { try { return W3.open().erez ? W3.status().free | 0 : 0; } catch (e) { return 0; } })();
+    const key = [at.join(), Math.min(12, st), Math.min(12, ce)].join('|'); if (key === pileKey && merchG && merchG.parent) return; pileKey = key;
+    const T = X.THREE; if (merchG) { merchG.parent && merchG.parent.remove(merchG); merchG.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
+    merchG = new T.Group(); const y = (() => { try { const v = X.ground(at[0], at[1]); return Number.isFinite(v) ? v : 0; } catch (e) { return 0; } })();
+    merchG.position.set(at[0], y, at[1]);
+    const SM = new T.MeshStandardMaterial({ color: 0xd8c9a6, roughness: 0.9 }), WM = new T.MeshStandardMaterial({ color: 0x8a5a32, roughness: 0.85 });
+    for (let i = 0; i < Math.min(12, st); i++) { const r = Math.floor(i / 4), j = i % 4; const m = new T.Mesh(new T.BoxGeometry(1.5, 0.75, 0.9), SM); m.position.set(2.2 + (j % 2) * 1.6 - r * 0.2, 0.38 + r * 0.76, -1 + Math.floor(j / 2) * 1.0); m.castShadow = true; merchG.add(m); }
+    for (let i = 0; i < Math.min(12, ce); i++) { const r = Math.floor(i / 4), j = i % 4; const m = new T.Mesh(new T.CylinderGeometry(0.28, 0.3, 6, 8), WM); m.rotation.z = Math.PI / 2; m.position.set(-3.4, 0.3 + r * 0.55, -0.9 + j * 0.62); m.castShadow = true; merchG.add(m); }
+    X.scene.add(merchG);
+  }
+  function merchSync() {
+    if (!OLAM) return;
+    const gg = gangOf(), d = D(), X = d && d.X;
+    const want = !!(gg && X && X.scene && phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen);
+    if (merchG) merchG.visible = want;
+    if (!want) { mChip.style.display = 'none'; return; }
+    const at = merchAt();
+    if (merch && merch.at !== at.join()) { gg.remove(merch); merch = null; }
+    if (!merch) { merch = gg.add(at[0], at[1] + 1.6, { variant: 'pilgrim', role: 'talk', crew: 1 }); if (merch) { merch.at = at.join(); gg.face(merch, at[0] * 0.8, at[1] * 0.8); } }
+    try { piles(X, at); } catch (e) { /* */ }
+    try {
+      const cam = X.camera, P = merchSync.P || (merchSync.P = new X.THREE.Vector3()), y = merchG ? merchG.position.y : 0;
+      P.set(at[0], y + 4.4, at[1] + 1.6); const far = P.distanceTo(cam.position) > 160; P.project(cam);
+      if (far) { mChip.style.display = 'none'; return; }
+      let x = P.x, yy = P.y, edge = 0; if (P.z > 1) { x = -x; yy = -Math.abs(yy) - 1; }
+      if (P.z > 1 || Math.abs(x) > 0.9 || yy < -0.85 || yy > 0.9) { const k = Math.max(Math.abs(x) / 0.84, Math.abs(yy) / 0.66, 1); x /= k; yy /= k; edge = x < 0 ? -1 : 1; }
+      mChip.style.left = ((x * 0.5 + 0.5) * innerWidth) + 'px'; mChip.style.top = ((-yy * 0.5 + 0.5) * innerHeight) + 'px';
+      const t = (() => { try { return globalThis.__N154.stat(); } catch (e) { return { free: 0 }; } })(), ce = (() => { try { return W3.open().erez ? W3.status() : null; } catch (e) { return null; } })();
+      mChip.innerHTML = `${edge < 0 ? '<b>◀</b>' : ''}<i>🧺</i><span>הסוחר<small>🪨 ${t.free | 0}${ce ? ` · 🌲 ${ce.free | 0}${ce.way ? ` (+${ce.way} בדרך)` : ''}` : ''} · ${W3.open().scroll ? 'להזמין' : 'המחסן'}</small></span>${edge > 0 ? '<b>▶</b>' : ''}`;
+      mChip.style.display = '';
+    } catch (e) { mChip.style.display = 'none'; }
+  }
+  (function mLoop() { try { merchSync(); } catch (e) { /* */ } requestAnimationFrame(mLoop); })();
+  // ── /nihul-olam ──
 
   setTimeout(() => {
     const h = (typeof location !== 'undefined' && location.hash) || '';
@@ -437,5 +494,5 @@ function start(g) {
     if (/#map155/.test(h)) openMap();
     if (/#store155/.test(h)) side('store');
   }, 3200);
-  try { globalThis.__N155 = { W3, forecast, keepStone, toast, barsUpdate, persist, draw: () => draw(), view: () => view, /* ── b156 ── ── /b156 ── */ side, closeSide, openMap, closeMap, goRafts, gateCard, dockSync, arrivals, dbg: () => ({ busy, B: [...BUSY], ph: phase(), home: U.isHomeOpen(), sum: !!U.summaryOpen, gate: !!gateEl }), need: () => need.style.display !== 'none', dock: () => dock.style.display !== 'none' }; } catch (e) { /* */ }
+  try { globalThis.__N155 = { W3, merchAt: OLAM ? merchAt : null, merchDbg: () => ({ g: merchG ? [merchG.children.length, merchG.visible, merchG.position.toArray()] : null, m: merch ? [merch.a.x, merch.a.z, merch.a.vis] : null }), /* ── nihul-olam ── */ forecast, keepStone, toast, barsUpdate, persist, draw: () => draw(), view: () => view, /* ── b156 ── ── /b156 ── */ side, closeSide, openMap, closeMap, goRafts, gateCard, dockSync, arrivals, dbg: () => ({ busy, B: [...BUSY], ph: phase(), home: U.isHomeOpen(), sum: !!U.summaryOpen, gate: !!gateEl }), need: () => need.style.display !== 'none', dock: () => dock.style.display !== 'none' }; } catch (e) { /* */ }
 }

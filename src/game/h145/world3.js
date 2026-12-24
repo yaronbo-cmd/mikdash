@@ -9,7 +9,7 @@
  *    open for the steps the child lays (stages.floorHook: he walks up them).
  * One group = two meshes (wood with vertex colours; both lattice layers on one tiling texture), its modules in order in the buffers,
  * so the WAVE (§2) reveals it module by module by the draw range. */
-import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── import { over } from '../olam/tnu-tzevet.js';
+import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-10 ──
 import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
 import { paintTablet } from './tablet3.js';

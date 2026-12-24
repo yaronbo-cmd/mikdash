@@ -73,8 +73,8 @@ function make(m, X) {
     for (const dx of [-0.45, 0.45]) { const w = gang.add(TZ.stand[0] + (HERO_K < 1 ? dx * 1.2 - 1.9 : dx), TZ.stand[1] - (HERO_K < 1 ? 1.5 : 0.8), { role: 'hold', item: 'jar', crew: 3, fx: TZ.stand[0], fz: TZ.stand[1] }); if (w && w.a) w.a.fixedY = NY; crew.push(w); }
   }
   // ── the camera: the bench from the south, the cups big (each about a quarter of the screen's width)
-  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 27 : DA.FOV;   // ── bamai-2 ──
-  const home = (d = 0) => { lens(X, FOV9); if (HERO_K < 1) X.shot([TZ.stand[0] + 1.3, NY + 3.3, TZ.stand[1] + 4.6], [TZ.stand[0] + 0.05, TOP + 0.5, TZ.stand[1] - 0.2], d); else X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 32 : DA.FOV;   // ── bamai-2 ──
+  const home = (d = 0) => { lens(X, FOV9); if (HERO_K < 1) X.shot([TZ.stand[0] + 1.6, NY + 2.55, TZ.stand[1] + 5.6], [TZ.stand[0] + 0.05, TOP + 0.8, TZ.stand[1] - 0.2], d); else X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const g2 = () => Math.max(MIN_GRIP * px360(), 26);
   const headScr = () => scrOf(head.getWorldPosition(new T.Vector3()));

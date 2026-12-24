@@ -19,6 +19,9 @@ const DO = { stand: null, 'bent work': 'bent', 'kneel work': 'kneel', carry: 'ca
 /** the works of the building stages with nobody at them → [bodies, act] */
 const AIDES = { sgira: [['banai-chason', 'uman-bniya'], 'bent'], maalot: [['uman-bniya', 'naar-zakan-avoda'], 'bent'], ot: [['uman-bniya', 'naar-avoda'], 'bent'], hash: [['banai-chason', 'naar-zakan-avoda'], 'push'],
   kanaf: [['uman-bniya', 'naar-zakan-avoda'], 'hammer'], bariach: [['banai-chason', 'uman-bniya'], 'push'], neila: [['levi-shoer', 'levi-shoer'], 'push'] };
+// ── bamai-2 ── (who stands round the stations whose own men now do the work: they stood in the fire's bed, on the walk, or inside his friend)
+const CAST9 = { haalaa: { m: [[-39.8, -8.2, 1.1, 'KM', 'stand'], [-40.6, 2.6, 1.7, 'K', 'stand']], top: 1 }, dam: { m: [[-48.9, -33, 1.4, 'K', 'kneel work'], [-52.5, -36.5, 1.1, 'K', 'stand']] },
+  nituach: { m: [[-45.2, -57.7, 0.1, 'K', 'bent work'], [-30.4, -57.7, -0.1, 'K', 'bent work'], [-41.5, -61, 0.3, 'KM', 'stand']] }, chavitin: { m: [[-3.1, 10.2, -0.5, 'K', 'bent work'], [-11.4, 9.4, 0.8, 'K', 'stand']] } };
 const open = (x, z) => x > -92 && Math.abs(z) < 67.5;
 const _a = new THREE.Vector3();
 
@@ -44,7 +47,7 @@ export function share(i) {
 const under = (g, k) => { const R = new THREE.Vector3(), L = new THREE.Vector3(), w = /kelim|sefalim|mincha/.test(k) ? 0.24 : 0.42; g.userData.dmutReach = () => { g.updateWorldMatrix(true, false); return { R: g.localToWorld(R.set(-w, 1.78, 0.58)), L: g.localToWorld(L.set(w, 1.78, 0.58)) }; }; };
 export function crewOf(A, m) {
   if (!TNUOT || !dmutOn()) return;
-  const C = CAST_B[m.k], own = (A.men7 || []).map((g) => g.position), y0 = own.length ? own[0].y : null, S = { men: [], walk: [], side: [] };
+  const C = (GOVA1 && CAST9[m.k]) || CAST_B[m.k], own = (A.men7 || []).map((g) => g.position), y0 = own.length ? own[0].y : null, S = { men: [], walk: [], side: [] };
   let n = 0; const id = (w) => { const L = BODY[w] || BODY.K; return L[n++ % L.length]; };
   if (C && (A.feetOf || (A.feetOf = []))) {   // (tzevet-10: a station whose child has no kohen of his own stood empty: the vessels' chamber)
     for (const [x, z, yaw, w, act] of C.m) {

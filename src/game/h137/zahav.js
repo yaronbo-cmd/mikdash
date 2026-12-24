@@ -100,10 +100,10 @@ function make(m, X) {
   function hands9() {
     if (A.finished) return null; const q = man9.q, w = at9(), set = (v, p) => v.set(p[0], p[1], p[2]);
     const tx = w ? Math.min(ZH.W + 48, w.x + 165) : ZH.W + 48; man9.x += (tx - man9.x) * 0.1;
-    const p = wallPt(S.k, man9.x, 0, 0.95), side = wallPt(S.k, man9.x - 110, 0, 0), F = q.feet; F.x = p[0]; F.z = p[2]; F.yaw = Math.atan2(side[0] - p[0], side[2] - p[2]);
+    const p = wallPt(S.k, man9.x, 0, 0.95), side = wallPt(S.k, man9.x - (w ? 110 : 60), 0, 0), F = q.feet; q.R = q.R || man9.R9; man9.R9 = q.R; F.x = p[0]; F.z = p[2]; F.yaw = Math.atan2(side[0] - p[0], side[2] - p[2]);
     const hy = p[1] - 2.15; if (man9.g0 == null) { X.stages.hero.lift(0); man9.g0 = X.stages.hero.position.y; } if (Math.abs(hy - man9.up) > 0.01) { man9.up = hy; X.stages.hero.lift(hy - man9.g0); }
-    if (w) set(q.R, S.phase === 'leaf' ? wallPt(S.k, w.x, ZH.H + 34, 0.2) : wallPt(S.k, w.x + 4, Math.max(0, Math.min(ZH.H, w.y)) - 16, 0.2)); else set(q.R, wallPt(S.k, man9.x - 85, 35, 0.3));
-    if (maskM && A.mask) { const m = maskWorld(); set(q.L, [m[0] + nrm[0] * 0.08, m[1], m[2] + nrm[1] * 0.08]); } else set(q.L, wallPt(S.k, man9.x - 95, -30, 0.12)); q.look.copy(q.R); return q;
+    if (w) set(q.R, S.phase === 'leaf' ? wallPt(S.k, w.x, ZH.H + 34, 0.2) : wallPt(S.k, w.x + 4, Math.max(0, Math.min(ZH.H, w.y)) - 16, 0.2)); else set(q.R, wallPt(S.k, man9.x - 30, 40, 0.1));
+    if (maskM && A.mask) { const m = maskWorld(); set(q.L, [m[0] + nrm[0] * 0.08, m[1], m[2] + nrm[1] * 0.08]); } else set(q.L, wallPt(S.k, man9.x - 80, -20, 0.08)); q.look.copy(q.R); if (!w) { q.look.copy(q.L); q.R = null; } return q;
   }
   // ── the view: square to the wall, a metre 100 dp; the segment and the cushion on its left
   const cam0 = X.camera, fov0 = cam0.fov;

@@ -17,6 +17,7 @@ import { gazitOpen } from '../h158/kit158.js';
 import { makeMadaf, makeKnafayim, makeChelki, makeMafteach, makeMaftechot, SHELF, PART_NAME, MEET, SIGNS, TODAY_IC, ASK, RINGS, SYMS, symsOf, styleOf } from './m-yachad.js';
 import { stationAct as act161, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, circle } from '../h161/kit161.js';
 import { BOOK } from '../world/grid.js';
+import { GOVA1 } from '../dmuyot/gova.js'; import { GATECAM, gateMen } from '../h160/yad160.js';   // ── bamai-2 ──
 import { TITLES, ICONS } from './plan163.js';
 import { SYMBOLS } from './bundle163.js';
 
@@ -153,9 +154,11 @@ export const KNAFAYIM_ACT = stationAct({
   stand: SR.stand, quiet: { x0: -120, x1: -80, z0: -20, z1: 20 }, fire: 0.15,
   model: (lv, n, X) => makeKnafayim({ lv, n, friend: friendOn(X), style: yOf(X).style }),
   place: () => ({ x: SR.gate.x, y: S4.hfloor + 4, z: 0 }),
-  cam: () => SR.cam.gate,
+  cam: () => (GOVA1 ? GATECAM(S4.hfloor).gate : SR.cam.gate),
+  build(A, D, S) { if (GOVA1) S.men9 = gateMen(A, kohenMesh(A), S4.hfloor, { noBar: true }); },   // ── bamai-2 ── (two men, each on his leaf)
   claim(f, A, D, S, X) { if (D.phase !== 'gate') return null; f.data = { y0: f.y }; if (f.x >= A.W / 2) return 'pushR'; if (friendOn(X)) return 'pushL'; return null; },
-  frame(dt, A, D) {
+  frame(dt, A, D, S) {
+    if (S.men9) S.men9(dt, 'gate', (D.a[0] + D.a[1]) / 2);
     const push = (role, i) => { const f = A.has(role); if (f) D.push(i, clamp((f.data.y0 - f.y) / 140, 0, 1)); };
     push('pushR', 0); if (D.friend) push('pushL', 1);
     D.time(dt);

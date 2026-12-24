@@ -406,8 +406,6 @@ export const GOLAH_ACT = {
         kohen.armT = [WASH.pitch + 0.8 * r * Math.sin(tt * 4.2), WASH.spread + r * Math.sin(tt * 5.3), WASH.pitch + 0.8 * r * Math.sin(tt * 4.2 + Math.PI), WASH.spread + r * Math.sin(tt * 5.3 + Math.PI)];
         AC.handWorld(kohen, 1, _h[0]); AC.handWorld(kohen, -1, _h[1]);
         const T1 = s.troughs[KS[0]], lv = clamp(T1.v / T1.size, 0, 1), ov = clamp((T1.v - T1.size) / GOLAH.OVER, 0, 1), yB = F0 - TS[2] + 0.03, yL = F0 - LINE_D, wy = yB + lv * (yL - yB) + ov * (F0 - 0.025 - yL);
-        // ── bamai-2 ── (nobody was seen at the wheel: each stands by the rim with his two hands closed on his line, and draws it down in turn)
-        if (HERO_K < 1) { const g = a.g9 || (a.g9 = { R: new THREE.Vector3(), L: new THREE.Vector3(), palm: true }), dx = WX - a.x, dz = lz - a.z, d = Math.hypot(dx, dz) || 1, y = a.y + 2.75 - 0.95 * (A.haul[i] > 0 ? Math.sin(Math.PI * 0.5 * (1 - A.haul[i])) : 0.35); g.R.set(a.x + (dx / d) * 1.05, y + 0.3, a.z + (dz / d) * 1.05); g.L.set(a.x + (dx / d) * 0.95, y, a.z + (dz / d) * 0.95); if (!a.dmutReach) a.dmutReach = () => (A.washOn ? null : a.g9); _h[0].copy(g.R); _h[1].copy(g.L); }
         const hx = (_h[0].x + _h[1].x) / 2, hy = Math.min(_h[0].y, _h[1].y) - 0.06, hz = (_h[0].z + _h[1].z) / 2, on = sm(0.2, 0.8, tt);
         if (on > 0.01) F.dribble = [[hx, hy, hz], [hx - 0.03, (hy + wy) / 2, hz], [hx - 0.05, wy, hz], 0.07 * on + 0.02, 0.035, on];
         A.wDrop = (A.wDrop || 0) + dt * 6 * on;
@@ -431,6 +429,8 @@ export const GOLAH_ACT = {
         const pitch = A.ph === 'play' || A.ph === 'intro' ? lerp(1.15, up ? 2.2 : 0.75, k) : 0.6;
         a.armT = [pitch, -0.12, pitch, -0.12]; a.bowT = 0.12 + 0.3 * k * (1 - up); a.knT = 0.15 * k;
         AC.handWorld(a, 1, _h[0]); AC.handWorld(a, -1, _h[1]);
+        // ── bamai-2 ── (nobody was seen at the wheel: each stands by the rim with his two hands closed on his line, and draws it down in turn)
+        if (HERO_K < 1) { const g = a.g9 || (a.g9 = { R: new THREE.Vector3(), L: new THREE.Vector3(), palm: true }), dx = WX - a.x, dz = lz - a.z, d = Math.hypot(dx, dz) || 1, y = a.y + 2.75 - 0.95 * (A.haul[i] > 0 ? Math.sin(Math.PI * 0.5 * (1 - A.haul[i])) : 0.35); g.R.set(a.x + (dx / d) * 1.05, y + 0.3, a.z + (dz / d) * 1.05); g.L.set(a.x + (dx / d) * 0.95, y, a.z + (dz / d) * 0.95); if (!a.dmutReach) a.dmutReach = () => (A.washOn ? null : a.g9); _h[0].copy(g.R); _h[1].copy(g.L); }
         const hx = (_h[0].x + _h[1].x) / 2, hy = (_h[0].y + _h[1].y) / 2, hz = (_h[0].z + _h[1].z) / 2;
         // (the line at the hands' height: from the wheel's side down to the empty bucket's bail)
         const u = clamp((AXLE - hy) / Math.max(0.5, AXLE - ebl[1]), 0, 1), rx = lerp(WX, ebl[0], u), rz = lerp(lz, ebl[2], u);

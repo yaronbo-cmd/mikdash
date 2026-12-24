@@ -13,7 +13,7 @@
  *    stream; the scatter: swipe a coal toward the amah (a coal in a groove: tap it first); C Shabbat: drag the psachter over them once.
  *  · 18 המגרפה: RIGHT pulls back and lets go: three beats (land, slide, stop) over the stones; then the voice and the three reactions
  *    together. */
-import { coalPic } from '../olam/tnu-pic.js';   // ── bamai-2 ──
+import { coalPic } from '../olam/tnu-pic.js'; import { GATECAM, gateMen, magrefaMan, ZAHCAM, zahavMan } from './yad160.js';   // ── bamai-2 ──
 import { GOVA1 } from '../dmuyot/gova.js';
 import { OR } from '../olam/tnu-or.js'; import { flagstone } from '../olam/tnu-pic.js';
 import { kliMesh } from '../dmuyot/kelim.js';   // ── tzevet-10 ──
@@ -36,15 +36,15 @@ export const SHAAR_ACT = stationAct({
   stand: SR.stand, quiet: { x0: -120, x1: -80, z0: -20, z1: 20 }, fire: 0.15,
   model: (lv, n) => makeShaar({ lv, n }),
   place: () => ({ x: SR.gate.x, y: HF + 4, z: 0 }),
-  cam: (A, D) => (D.phase === 'gate' || D.phase === 'end' ? SR.cam.gate : SR.cam.key),
+  cam: (A, D) => (GOVA1 ? GATECAM(HF) : SR.cam)[D.phase === 'gate' || D.phase === 'end' ? 'gate' : 'key'],
   build(A, D, S, X) {
     const T = X.THREE, gold = A.mat('#C9A23A', { metalness: 0.5, roughness: 0.5 });
     S.piv = [-1, 1].map((sd) => { const g = new T.Group(); g.position.set(SR.gate.x, HF, sd * SR.gate.w / 2); A.G.add(g); A.box(0.4, SR.gate.h, SR.gate.w / 2, gold, 0, SR.gate.h / 2, -sd * SR.gate.w / 4, g); if (BEIT) g.visible = false; return g; });   // ── tzevet-5 ── (the House's own leaves open: tnu-beit.js)
     S.k = kohenMesh(A); S.k.position.set(SR.gate.x - 4, HF, -1.5); S.k.rotation.y = Math.PI / 2;
-    S.nb = 0; S.tone = 0;
+    S.nb = 0; S.tone = 0; if (GOVA1 && BEIT) S.men9 = gateMen(A, S.k, HF);   // ── bamai-2 ──
   },
   frame(dt, A, D, S, X) {
-    D.time(dt);
+    D.time(dt); if (S.men9) S.men9(dt, D.phase, (D.leaves[0].a + D.leaves[1].a) / 2, D.bar);
     for (let i = 0; i < 2; i++) { const v = D.leaves[i].v; S['cr' + i] = (S['cr' + i] || 0) - dt; if (v > 0.05 && S['cr' + i] <= 0) { A.snd('creak'); S['cr' + i] = Math.max(0.18, 0.9 - v * 0.6); } }   // (each hinge creaks faster as its leaf runs: two creaks in one beat = one voice)
     S.piv.forEach((g, i) => { g.rotation.y = (i ? -1 : 1) * D.leaves[i].a * 1.35; });
     for (let i = 0; i < 2; i++) { const f = A.has('leaf' + i); if (f) D.push(i, clamp((f.y0 - f.y) / 160, 0, 1), dt); }
@@ -98,7 +98,8 @@ export const SHAAR_ACT = stationAct({
         A.button(L.x, L.y, 44, '💪', { label: 'יד', line: A.has('arm') ? '#FFD24A' : null });
       }
     }
-    if (D.phase === 'bar') { const w = 360, x = A.W / 2 - w / 2, y = A.H / 2; A.rr(x, y - 18, w, 36, 18, 'rgba(60,40,20,.85)', '#E9C46A', 3); A.rr(x + 4, y - 14, (w - 8) * D.bar, 28, 14, '#C9A23A'); A.text('⟵ הנגר ⟶', A.W / 2, y + 40, { px: 16 }); }
+    if (D.phase === 'bar' && S.men9) A.text('⟵ הנגר ⟶', A.W / 2, A.H - 90, { px: 18 });   // (the bolt itself moves in his hands)
+    else if (D.phase === 'bar') { const w = 360, x = A.W / 2 - w / 2, y = A.H / 2; A.rr(x, y - 18, w, 36, 18, 'rgba(60,40,20,.85)', '#E9C46A', 3); A.rr(x + 4, y - 14, (w - 8) * D.bar, 28, 14, '#C9A23A'); A.text('⟵ הנגר ⟶', A.W / 2, y + 40, { px: 16 }); }
     if (D.phase === 'gate') {
       // the gate seen from above, as it moves (rule 67 r1: no meters; the leaves' own swing, the hinges' creak and the meeting at the wall)
       const cx = A.W / 2, cy = A.H - 120, half = 110;
@@ -111,7 +112,7 @@ export const SHAAR_ACT = stationAct({
 
 /* ───────── 11 מזבח הזהב ───────── */
 const ZCELL = (A) => Math.min(44, (A.H - 250) / ZH.N);
-const zOrg = (A) => { const c = ZCELL(A); return { x: A.W / 2 - c * ZH.N / 2, y: 150, c }; };
+const zOrg = (A) => { const c = ZCELL(A); return { x: (GOVA1 ? Math.max(A.W * 0.35, 190 + c * ZH.N / 2) : A.W / 2) - c * ZH.N / 2, y: 150, c }; };
 const zCellAt = (A, f) => { const o = zOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return x >= 0 && y >= 0 && x < ZH.N && y < ZH.N ? { x, y } : null; };
 /** ── tzevet-10 ── the altar's gold top from above (it was one yellow square): beaten gold with its rim and four horns, the ash lying on it in a soft uneven layer */
 let ALT10 = null;
@@ -133,9 +134,9 @@ export const ZAHAV_ACT = stationAct({
   stand: ZA.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
   model: (lv, n) => makeZahav({ lv, n }),
   place: () => ({ x: ZA.x, y: ZA.y + 0.5, z: ZA.z }),
-  cam: () => ZA.cam,
-  build(A, D, S) { S.alt = A.box(1, 0.06, 1, A.mat('#8A8070'), ZA.x, ZA.y + 0.04, ZA.z); S.k = kohenMesh(A); S.k.position.set(ZA.stand.x, HF, ZA.stand.z); S.k.rotation.y = -2.3; if (OR) { S.tani = kliMesh('48-teni-v3', { h: 0.66, metal: 1 }); S.tani.position.set(ZA.x + 0.95, HF, ZA.z + 0.35); A.G.add(S.tani); return; } S.tani = A.cyl(0.3, 0.3, A.mat('#C9A23A', { metalness: 0.5 })); S.tani.position.set(ZA.x + 0.8, ZA.y + 0.15, ZA.z);   /* (Tamid 3:9, 6:1: the golden basket stands on the floor before him, not in the air beside the altar) */ },
-  frame(dt, A, D, S) { D.time(dt); const q = D.left() / D.total0; S.alt.material.color.setRGB(0.54 + 0.4 * (1 - q), 0.5 + 0.3 * (1 - q), 0.44 - 0.2 * (1 - q)); },
+  cam: () => (GOVA1 && OR ? ZAHCAM(ZA, HF) : ZA.cam),
+  build(A, D, S) { S.alt = A.box(1, 0.06, 1, A.mat('#8A8070'), ZA.x, ZA.y + 0.04, ZA.z); S.k = kohenMesh(A); S.k.position.set(ZA.stand.x, HF, ZA.stand.z); S.k.rotation.y = -2.3; if (OR) { S.tani = kliMesh('48-teni-v3', { h: 0.66, metal: 1 }); S.tani.position.set(ZA.x + 0.95, HF, ZA.z + 0.35); A.G.add(S.tani); if (GOVA1) S.men9 = zahavMan(A, S, ZA, HF, ZH.N); return; } S.tani = A.cyl(0.3, 0.3, A.mat('#C9A23A', { metalness: 0.5 })); S.tani.position.set(ZA.x + 0.8, ZA.y + 0.15, ZA.z);   /* (Tamid 3:9, 6:1: the golden basket stands on the floor before him, not in the air beside the altar) */ },
+  frame(dt, A, D, S) { D.time(dt); if (S.men9) S.men9(dt, D); const q = D.left() / D.total0; S.alt.material.color.setRGB(0.54 + 0.4 * (1 - q), 0.5 + 0.3 * (1 - q), 0.44 - 0.2 * (1 - q)); },
   claim(f, A, D, S) {
     if (D.phase === 'scoop') { if (hitBtn(f, S.sc)) { D.scoop(); A.snd('thud'); } return null; }
     if (D.phase !== 'sweep') return null;
@@ -306,7 +307,7 @@ export const MACHTA_ACT = stationAct({
 
 /* ───────── 18 המגרפה ───────── */
 const STONE = { whole: ['#D8D0C0'], wet: ['#7E98AC'], salt: ['#F2F0E6'], crack: ['#B8AC98'] };
-const mgOrg = (A) => { if (OR) { const c = Math.min((A.W - 260) / MG.COLS, (A.H - 330) / MG.ROWS, 118); return { x: A.W / 2 - c * MG.COLS / 2, y: 172, c }; } const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
+const mgOrg = (A) => { if (OR && GOVA1) { const c = Math.min(A.W * 0.4 / MG.COLS, (A.H - 330) / MG.ROWS, 100); return { x: 60, y: 172, c }; } if (OR) { const c = Math.min((A.W - 260) / MG.COLS, (A.H - 330) / MG.ROWS, 118); return { x: A.W / 2 - c * MG.COLS / 2, y: 172, c }; } const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
 /** the stone's own look (rule 67 r1, Gemini: no names): wet = a sky streak, salt = white crystals, cracked = a dark crack, whole = smooth */
 function stoneLook(A, s, p, c) {
   if (s === 'wet') { A.seg({ x: p.x - c * 0.3, y: p.y - c * 0.2 }, { x: p.x + c * 0.15, y: p.y - c * 0.32 }, 'rgba(220,240,255,.85)', 4); A.seg({ x: p.x - c * 0.1, y: p.y + c * 0.12 }, { x: p.x + c * 0.28, y: p.y }, 'rgba(220,240,255,.5)', 3); }
@@ -320,9 +321,9 @@ export const MAGREFA_ACT = stationAct({
   model: (lv, n) => makeMagrefa({ lv, n }),
   place: () => ({ x: -66, y: FL + 1, z: 0 }),
   cam: () => MF.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MF.from.x, FL, MF.from.z + 1); S.k.rotation.y = -Math.PI / 2; S.show = null; },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MF.from.x, FL, MF.from.z + 1); S.k.rotation.y = -Math.PI / 2; S.show = null; if (GOVA1) S.men9 = magrefaMan(A, S, MF); },
   frame(dt, A, D, S, X) {
-    if (!S.show) return; S.show.t += dt; const t = S.show.t;
+    if (S.men9) S.men9(dt, D); if (!S.show) return; S.show.t += dt; const t = S.show.t;
     if (!S.show.b2 && t > 0.7) { S.show.b2 = 1; A.snd('ui'); A.buzz(10); }
     if (!S.show.b3 && t > 1.4) { S.show.b3 = 1; A.snd('thud'); A.buzz(30); }
     if (!S.show.v && t > 1.8) { S.show.v = 1; const loud = D.power; A.snd('fanfare'); A.buzz([40, 30, 60]); try { const h = MF.high, k = 0.45 + 0.55 * loud; X.shot([MF.from.x + (h.eye[0] - MF.from.x) * k, FL + (h.eye[1] - FL) * k, (h.eye[2]) * k], h.aim, 1.2); } catch (e) { /* */ } }
@@ -333,8 +334,8 @@ export const MAGREFA_ACT = stationAct({
   on: {},
   hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה אחורה (למטה) ושחררו: זריקה אחת בין האולם ולמזבח' : D.lv === 2 ? 'זריקה אחת: נחתו על האבן המוארת. כל אבן מחליקה אחרת' : 'זריקה אחת: עצרו בדיוק על האבן המוארת שליד האולם. קראו את האבנים: ברק = מחליקה, גבישים לבנים = עוצרת, סדק = תופסת') : ''; },
   draw(A, D, S) {
-    const o = mgOrg(A);
-    if (OR) { A.g.save(); A.g.shadowColor = 'rgba(0,0,0,.55)'; A.g.shadowBlur = 18; A.g.shadowOffsetY = 8; A.g.fillStyle = '#5B4F3D'; A.g.fillRect(o.x, o.y, o.c * MG.COLS, o.c * MG.ROWS); A.g.restore(); } A.text('האולם', A.W / 2, o.y - 18, { px: 14 }); A.text('המזבח', A.W / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
+    const o = mgOrg(A), M9 = GOVA1 && OR; if (M9 && S.show && S.show.t < 2 && D.phase !== 'throw') { if (S.show.t > 0.72) A.text('1 נחיתה', 80, 160, { px: 15 }); if (S.show.t > 1.0) A.text('2 החלקה', 80, 186, { px: 15 }); if (S.show.t > 1.42) A.text('3 עצירה', 80, 212, { px: 15 }); return; }   // ── bamai-2 ── (the throw itself is seen, nothing over it)
+    if (OR) { A.g.save(); A.g.shadowColor = 'rgba(0,0,0,.55)'; A.g.shadowBlur = 18; A.g.shadowOffsetY = 8; A.g.fillStyle = '#5B4F3D'; A.g.fillRect(o.x, o.y, o.c * MG.COLS, o.c * MG.ROWS); A.g.restore(); } A.text('האולם', o.x + o.c * MG.COLS / 2, o.y - 18, { px: 14 }); A.text('המזבח', o.x + o.c * MG.COLS / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
     D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; if (OR) { flagstone(A, p.x, p.y, o.c, s, lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.8)' : null, lit ? 5 + Math.sin(A.t * 6) : 3, i + 1); return; } A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); stoneLook(A, s, p, o.c); });
     if (D.phase === 'throw') {
       const R = A.right(), f = A.has('pull');

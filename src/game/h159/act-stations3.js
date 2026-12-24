@@ -14,7 +14,7 @@
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
 import { mizrakPic } from '../olam/tnu-pic.js';   // ── bamai-2 ──
-import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { DAMCAM, NITCAM, HAACAM, CHAVCAM, damMen, nituachMen, haalaaMen, chavitinMen, nitX } from './yad159.js';   // ── bamai-2 ──
 import { kliMesh } from '../dmuyot/kelim.js'; import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { tableMesh, linenScreen, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
@@ -36,7 +36,7 @@ export const CHAVITIN_ACT = stationAct({
   stand: { x: C3.x + 4, z: C3.z + 6 }, quiet: { x0: -20, x1: 10, z0: 0, z1: 28 },
   model: (lv, n) => makeChavitin({ lv, n }),
   place: () => ({ x: C3.pan.x, y: FL + 1.4, z: C3.pan.z }),
-  cam: () => C3.cam,
+  cam: () => (GOVA1 ? CHAVCAM : C3.cam),
   build(A, D, S) {
     const T = A.T; if (TNUOT) { const t = tableMesh(T, 6, 2.4, 1); t.position.set(C3.x, FL, C3.z); A.G.add(t); } else A.box(6, 1, 2.4, A.mat('#B9A98A', { flatShading: true }), C3.x, FL + 0.5, C3.z);
     S.bowl = A.cyl(0.9, 0.5, A.mat('#8A6A3A'), A.G, 14); S.bowl.position.set(C3.x - 1.5, FL + 1.25, C3.z);
@@ -55,9 +55,10 @@ export const CHAVITIN_ACT = stationAct({
       for (const [x, z] of [[-0.95, 0], [0.95, 0], [0, -0.95]]) A.box(0.8, 1.1, 0.8, st, C3.pan.x + x, FL + 0.55, C3.pan.z + z);
       if (!TNUOT) A.box(1.1, 0.25, 1.1, A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 }), C3.pan.x, FL + 0.13, C3.pan.z);
     }
+    if (GOVA1 && TNUOT) S.men9 = chavitinMen(A, S, C3);   // ── bamai-2 ──
   },
   frame(dt, A, D, S) {
-    D.time(dt);
+    D.time(dt); if (S.men9) S.men9(dt, D);
     if ((D.phase === 'oil' || D.phase === 'water') && A.has('jug')) D.pour(dt * 0.22);
     const t = TEX[D.texture ? D.texture() : 'grain'] || TEX.grain; S.dough.material.color.set(t[1]);
     D.cakes.forEach((c, i) => { const m = S.cakes[i]; m.visible = D.phase === 'fry' && !c.out; const p = cakeXZ(c, i); m.position.set(p.x, FL + 1.32, p.z); const k = Math.min(1.45, c.c) / 1.45; m.material.color.setRGB(0.91 - 0.3 * k, 0.84 - 0.42 * k, 0.63 - 0.45 * k); });
@@ -123,7 +124,7 @@ export const DAM_ACT = stationAct({
   stand: { x: DA.ring.x + 3, z: DA.ring.z + 4 }, quiet: { x0: -70, x1: -10, z0: -45, z1: 20 },
   model: (lv, n) => makeDam({ lv, n }),
   place: (D) => { const c = cornerOf(D); return D.phase === 'zerika' || D.phase === 'pasul' ? { x: c.x, y: DA.line, z: c.z } : { x: DA.ring.x, y: FL + 1.5, z: DA.ring.z }; },
-  cam(A, D) { const p = D.phase; return p === 'zerika' || p === 'pasul' ? DA.cam[D.corner() || 'ne'] : p === 'rest' ? DA.cam.yesod : DA.cam.ring; },
+  cam(A, D) { const p = D.phase; if (GOVA1) return DAMCAM[p === 'zerika' || p === 'pasul' ? D.corner() || 'ne' : p === 'rest' ? 'yesod' : 'ring']; return p === 'zerika' || p === 'pasul' ? DA.cam[D.corner() || 'ne'] : p === 'rest' ? DA.cam.yesod : DA.cam.ring; },
   build(A, D, S) {
     S.lamb = lambMesh(A); S.lamb.position.set(DA.ring.x, FL, DA.ring.z); S.lamb.rotation.y = Math.PI / 2;
     S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), DA.ring.x + 1.6, FL + 1.3, DA.ring.z + 1.2); if (OR10) { A.G.remove(S.screen); S.screen = linenScreen(A.T, 4, 3.4); S.screen.position.set(DA.ring.x + 1.6, FL, DA.ring.z + 1.2); A.G.add(S.screen); } S.screen.visible = false;
@@ -131,13 +132,14 @@ export const DAM_ACT = stationAct({
     S.cup = A.cyl(0.22, 0.6, A.mat('#D8B84A', { metalness: 0.7, emissive: '#5A3A00', emissiveIntensity: 0.3 }), A.G, 12); S.cup.position.set(DA.ring.x + 1.2, FL + 1.4, DA.ring.z + 1); if (GOVA1) { S.cup.material = new A.T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }); const v = kliMesh('42-mizrak-v3', { h: 0.62, metal: 1 }); v.position.y = -0.3; S.cup.add(v); }   // ── bamai-2 ── (the mizrak itself, not a glowing drum)
     S.view = 'ring';
     if (TNUOT) { const R = new A.T.Vector3(), L = new A.T.Vector3(); S.k.userData.dmutReach = () => { if (!S.cup.visible || S.k.position.distanceTo(S.cup.position) > 2.6) return null; const c = S.cup.position; R.set(c.x, c.y, c.z + 0.25); L.set(c.x, c.y, c.z - 0.25); return { R, L }; }; }   // ── tzevet-7 ── (both hands on the bowl)
+    if (GOVA1 && TNUOT) S.men9 = damMen(A, S, DA);   // ── bamai-2 ──
   },
   frame(dt, A, D, S, X) {
     D.time(dt);
     const v = D.phase === 'zerika' || D.phase === 'pasul' ? D.corner() : D.phase === 'rest' ? 'yesod' : 'ring';
-    if (v !== S.view) { S.view = v; const c = DA.cam[v]; try { X.shot(c.eye, c.aim, 0.9); } catch (e) { /* */ } }
-    S.screen.visible = D.phase === 'screen' || D.phase === 'kabbala';
-    if (D.phase === 'holacha') { const L = A.has('level'); if (L) D.level((L.x - L.x0) / 90, dt); const u = D.step / DM.STEPS; S.k.position.set(DA.ring.x + 2 + (DA.ne.x - DA.ring.x) * u * 0.8, FL, DA.ring.z + 2 + (DA.ne.z - DA.ring.z) * u * 0.8); S.cup.position.set(S.k.position.x - 0.6, FL + 1.4, S.k.position.z); S.cup.rotation.z = D.tilt; }
+    if (v !== S.view) { S.view = v; const c = (GOVA1 ? DAMCAM : DA.cam)[v] || DA.cam[v]; try { X.shot(c.eye, c.aim, 0.9); } catch (e) { /* */ } }
+    if (S.men9) { S.men9(dt, D); if (D.phase === 'holacha') { const L = A.has('level'); if (L) D.level((L.x - L.x0) / 90, dt); } } else S.screen.visible = D.phase === 'screen' || D.phase === 'kabbala';
+    if (!S.men9 && D.phase === 'holacha') { const L = A.has('level'); if (L) D.level((L.x - L.x0) / 90, dt); const u = D.step / DM.STEPS; S.k.position.set(DA.ring.x + 2 + (DA.ne.x - DA.ring.x) * u * 0.8, FL, DA.ring.z + 2 + (DA.ne.z - DA.ring.z) * u * 0.8); S.cup.position.set(S.k.position.x - 0.6, FL + 1.4, S.k.position.z); S.cup.rotation.z = D.tilt; }
     if (D.phase === 'pasul') { S.pasulT = (S.pasulT || 0) + dt; if (S.pasulT > 1.6) { S.pasulT = 0; D.again(); } }
     if (D.phase === 'rest') { const f = A.has('pour'); D.pour(f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 160)) : 0, dt); }
   },
@@ -162,7 +164,7 @@ export const DAM_ACT = stationAct({
     caught(e, A) { A.pop(A.W / 2, 200, 'הממונה תפס את היד: מתחת לחוט!', '#FFC0A0'); },
     pasul(e, A) { A.buzz(60); A.snd('crack'); A.pop(A.W / 2, 200, 'מעל החוט: פסול. מביאים כבש אחר', '#FF8A6A'); },
     again(e, A) { A.pop(A.W / 2, 200, 'המזרק מלא שוב. מתחילים את הזריקה'); },
-    gift(e, A, D, S, X) { if (e.both && e.g >= 40) S.goldT = A.t; A.snd(e.both ? 'starPop' : 'ui'); if (e.both) try { const c = DA[e.corner]; X.sparks(c.x, DA.line - 1.5, c.z, 14); } catch (er) { /* */ } },
+    gift(e, A, D, S, X) { if (S.throw9) { S.thrKey = e.corner; S.throw9(); } if (e.both && e.g >= 40) S.goldT = A.t; A.snd(e.both ? 'starPop' : 'ui'); if (e.both) try { const c = DA[e.corner]; X.sparks(c.x, DA.line - 1.5, c.z, 14); } catch (er) { /* */ } },
     splash(e, A) { A.pop(A.W / 2, 220, 'חזק מדי: ניתז', '#FFC0A0'); },
     goldLine(e, A, D, S, X) { try { X.play('fanfare'); } catch (er) { /* */ } },
   },
@@ -197,12 +199,14 @@ export const NITUACH_ACT = stationAct({
   stand: { x: NI.x, z: NI.z + 6 }, quiet: { x0: -65, x1: -20, z0: -66, z1: -44 },
   model: (lv, n) => makeNituach({ lv, n }),
   place: () => ({ x: NI.x, y: FL + 1.6, z: NI.z }),
-  cam: () => NI.cam,
+  cam: () => (GOVA1 && TNUOT ? NITCAM : NI.cam),
   build(A, D, S) {
     if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.1, true); t.position.set(NI.x, FL, NI.z); A.G.add(t); } else A.box(5, 1.1, 2.2, A.mat('#E8E4DA', { flatShading: true }), NI.x, FL + 0.55, NI.z);   // ── tzevet-8 ──
     S.parts = []; for (let i = 0; i < 6; i++) { const b = A.box(0.7, 0.4, 0.6, A.mat('#E8E0CC', { flatShading: true }), NI.x - 1.8 + i * 0.7, FL + 1.3, NI.z); if (TNUOT) { const q = share(i); q.position.set(NI.x - 1.9 + i * 0.76, FL + 1.3, NI.z); q.rotation.y = Math.PI / 2; A.G.remove(b); A.G.add(q); S.parts.push(q); } else S.parts.push(b); }
     S.k = kohenMesh(A); if (OR10) { S.k.position.set(NI.x + 1.2, FL, NI.z - 1.9); S.k.rotation.y = 0; } else S.k.position.set(NI.x + 1, FL, NI.z + 2);   // (tzevet-10: behind the table; from this side the cut lay over his head)
+    if (GOVA1 && TNUOT) S.men9 = nituachMen(A, S, NI, D);   // ── bamai-2 ──
   },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt); },
   claim(f, A, D, S) {
     if (D.phase === 'cut') { S.path = [{ x: f.x, y: f.y }]; return 'knife'; }
     if (D.phase === 'rinse') { if (hitBtn(f, S.tap)) { D.run(); return null; } const c = cellAt(A, D, f); if (c) { D.turn(c.x, c.y); A.snd('ui'); } return null; }
@@ -213,25 +217,25 @@ export const NITUACH_ACT = stationAct({
     if (f.role !== 'knife') return;
     const P = S.path; S.path = null; if (!P || P.length < 3) return;
     const J = jointRects(A, D), j = J.findIndex((r) => P.some((p) => Math.abs(p.x - r.x) < 26 && Math.abs(p.y - r.y) < 60));
-    const bone = P.some((p) => Math.abs(p.y - (A.H / 2 + 10)) < 14 && P.length > 0 && Math.abs(p.x - (J[j] ? J[j].x : -999)) > 40);
+    const bone = P.some((p) => Math.abs(p.y - (J[0] && S.men9 ? J[0].y : A.H / 2 + 10)) < 14 && P.length > 0 && Math.abs(p.x - (J[j] ? J[j].x : -999)) > 40);
     const r = D.cut(j, bone); A.snd(r === 'broken' ? 'crack' : r === 'clean' ? 'chime' : 'ui');
     if (r === 'no') A.pop(A.W / 2, 220, 'קודם: ' + JOINTS[D.nextJoint()], '#FFC0A0');
   },
   on: {
-    cut(e, A, D, S) { const b = S.parts[e.j]; if (b) { b.position.y += 0.15; b.position.z += 0.4; } A.pop(A.W / 2, 200, e.bone ? 'נשברה עצם: חתכו במפרק' : e.name, e.bone ? '#FFC0A0' : '#CFF0C0'); },
+    cut(e, A, D, S) { const b = S.parts[e.j]; if (S.cut9) S.cut9(e.j); else if (b) { b.position.y += 0.15; b.position.z += 0.4; } A.pop(A.W / 2, 200, e.bone ? 'נשברה עצם: חתכו במפרק' : e.name, e.bone ? '#FFC0A0' : '#CFF0C0'); },
     toRinse(e, A) { A.pop(A.W / 2, 200, 'עכשיו הקרביים: הדיחו אותם בלשכת המדיחין'); },
     stream(e, A) { A.snd(e.spill ? 'thud' : 'chime'); if (e.spill) A.pop(A.W / 2, 200, 'המים נשפכו: סובבו צינור', '#FFC0A0'); },
     mixed(e, A) { A.pop(A.W / 2, 230, 'שתי הרשתות התערבבו', '#FFC0A0'); },
   },
   hint(D) { return D.phase === 'cut' ? `חתכו בקו אחד דרך המפרק: ${JOINTS[D.nextJoint()] || ''}` : D.phase === 'rinse' ? 'הקישו על צינור לסובב, ואז "פתחו": כל קערה צריכה שלוש שטיפות' : ''; },
   draw(A, D, S) {
-    if (OR10 && S.parts) S.parts.forEach((q, i) => { q.visible = D.phase !== 'cut' || i < D.cuts.length; });   // (a share is there when it is cut)
+    if (OR10 && S.parts && !S.men9) S.parts.forEach((q, i) => { q.visible = D.phase !== 'cut' || i < D.cuts.length; });   // (a share is there when it is cut)
     if (D.phase === 'cut') {
       const J = jointRects(A, D), y = A.H / 2 + 10;
-      if (TNUOT) side8(A, A.W / 2, y); else {
+      if (S.men9) { /* the side itself lies on the marble */ } else if (TNUOT) side8(A, A.W / 2, y); else {
       A.rr(A.W / 2 - 300, y - 50, 600, 100, 40, 'rgba(232,224,204,.92)', '#8A6A3A', 3);
       A.seg({ x: A.W / 2 - 290, y }, { x: A.W / 2 + 290, y }, 'rgba(255,255,255,.9)', 10); }
-      J.forEach((r, i) => { const done = i < D.cuts.length; A.seg({ x: r.x, y: r.y - 50 }, { x: r.x, y: r.y + 50 }, done ? '#9FD08A' : i === D.nextJoint() ? '#FFD24A' : 'rgba(120,90,50,.6)', i === D.nextJoint() ? 4 : 2, [6, 6]); });
+      J.forEach((r, i) => { if (S.men9) { if (i === D.nextJoint()) A.seg({ x: r.x, y: r.y - 46 }, { x: r.x, y: r.y + 46 }, '#FFD24A', 4, [7, 6]); return; } const done = i < D.cuts.length; A.seg({ x: r.x, y: r.y - 50 }, { x: r.x, y: r.y + 50 }, done ? '#9FD08A' : i === D.nextJoint() ? '#FFD24A' : 'rgba(120,90,50,.6)', i === D.nextJoint() ? 4 : 2, [6, 6]); });
       if (S.path) for (let i = 1; i < S.path.length; i++) A.seg(S.path[i - 1], S.path[i], '#B0202A', 3);
     }
     if (D.phase === 'rinse') {
@@ -264,7 +268,7 @@ function side8(A, cx, y) {
 const rotm = (m, r) => { let v = m; for (let i = 0; i < (r & 3); i++) v = ((v << 1) | (v >> 3)) & 15; return v; };
 function grid(A, D) { const B = D.board, s = Math.min(OR10 ? 128 : 78, (A.H - (OR10 ? 340 : 260)) / B.H, (A.W - 360) / B.W); return { s, x: A.W / 2 - (s * B.W) / 2, y: 190 }; }
 function cellAt(A, D, f) { const G = grid(A, D), x = Math.floor((f.x - G.x) / G.s), y = Math.floor((f.y - G.y) / G.s); return D.board.cells[y] && D.board.cells[y][x] ? { x, y } : null; }
-function jointRects(A, D) { const n = D.nCuts, y = A.H / 2 + 10; return Array.from({ length: n }, (_, i) => ({ x: A.W / 2 - 250 + (500 / (n - 1 || 1)) * i, y })); }
+function jointRects(A, D) { if (GOVA1 && TNUOT) return Array.from({ length: D.nCuts }, (_, i) => { const q = A.scr(nitX(NI, i, D.nCuts) + (D.nCuts > 3 ? 0.26 : 0.4), FL + 1.45, NI.z - 0.35); return { x: q.x, y: q.y }; }); const n = D.nCuts, y = A.H / 2 + 10; return Array.from({ length: n }, (_, i) => ({ x: A.W / 2 - 250 + (500 / (n - 1 || 1)) * i, y })); }
 
 /* ───────── 22 אברים למזבח ───────── */
 const fieldXZ = (i) => ({ x: HL.pyre.x - 3 + (i % HA.COLS) * 3, z: HL.pyre.z - 3 + Math.floor(i / HA.COLS) * 3 });
@@ -273,7 +277,7 @@ export const HAALAA_ACT = stationAct({
   stand: { x: HL.pyre.x + 6, z: HL.pyre.z + 6 }, quiet: { x0: -50, x1: -10, z0: -20, z1: 40 }, fire: 0.6,
   model: (lv, n, X) => { let spots = null; try { const s = X.M.shift(); spots = s && s.link && s.link.spots; } catch (e) { /* */ } return makeHaalaa({ lv, n, spots }); },
   place: (D) => { const l = D.laid[D.laid.length - 1]; const p = l ? fieldXZ(l.spot) : HL.pyre; return { x: p.x, y: TOP + 1, z: p.z }; },
-  cam: () => HL.cam,
+  cam: () => (GOVA1 && TNUOT ? HAACAM : HL.cam),
   build(A, D, S) {
     S.cells = Array.from({ length: HA.SPOTS }, (_, i) => { const p = fieldXZ(i); const b = A.box(2.6, 0.15, 2.6, A.mat('#7A3A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }).clone(), p.x, TOP + 0.08, p.z); return b; });
     if (TNUOT) {   // ── tzevet-7 ── (the great pyre: logs crosswise, glowing coals on them; and what he carries is the real share)
@@ -283,23 +287,23 @@ export const HAALAA_ACT = stationAct({
       S.fl10 = S.cells.flatMap((b, i) => { const p = fieldXZ(i); return [0, 1, 2].map((k) => { const f = flameMesh(T, 0.26 - 0.04 * k, 1.5 - 0.35 * k); f.position.set(p.x + 0.62 * Math.cos(k * 2.1 + i), TOP + 0.62, p.z + 0.62 * Math.sin(k * 2.1 + i)); f.userData.c = i; f.userData.ph = i * 1.7 + k * 2.3; A.G.add(f); return f; }); });
       S.load = share(0); S.load.scale.setScalar(1.3); S.li7 = 0; S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); A.G.add(S.load);
     } else S.load = A.box(1.1, 0.55, 0.9, A.mat('#E8E0CC', { flatShading: true }), HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
-    S.smoke = [];
+    S.smoke = []; if (GOVA1 && TNUOT) S.men9 = haalaaMen(A, S, HL, D);   // ── bamai-2 ──
   },
   frame(dt, A, D, S) {
     if (TNUOT) S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.1 + 0.16 * h, 0.05 + 0.03 * h, 0.035); b.material.emissive.setRGB(1, 0.09 + 0.13 * h, 0.01); b.material.emissiveIntensity = 0.04 + 0.62 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });   // ── tzevet-10 ── (glowing coals: they came out yellow like popcorn)
     else S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.25 + 0.6 * h, 0.12 + 0.3 * h * h, 0.08); b.material.emissive.setRGB(1, 0.25 + 0.35 * h, 0); b.material.emissiveIntensity = 0.05 + 0.9 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });
     if (S.fl10) for (const q of S.fl10) { const h = Math.max(0, D.heat[q.userData.c] - 0.25) / 0.75, p = q.userData.ph, t = A.t; q.visible = h > 0.05; q.scale.set(0.6 + 0.4 * h, h * (1 + 0.22 * Math.sin(t * 8.7 + p * 2) + 0.1 * Math.sin(t * 19 + p)), 0.6 + 0.4 * h); q.rotation.z = 0.09 * Math.sin(t * 5 + p); }
     const f = A.has('load');
-    if (f) { const p = A.onPlane(f.x, f.y - LIFT, { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p); const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; S.load.position.x += (p.x - S.load.position.x) * k; S.load.position.z += (p.z - S.load.position.z) * k; S.load.position.y = TOP + 1.2; S.over = i; } }
+    if (f) { const p = A.onPlane(f.x, f.y - LIFT, { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p), W = S.aim || S.load; const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; W.position.x += (p.x - W.position.x) * k; W.position.z += (p.z - W.position.z) * k; W.position.y = TOP + 1.2; S.over = i; } }
     if (TNUOT && S.li7 !== D.li && !D.done) { const n = share(D.li % 8); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }
-    S.load.visible = !D.done;
+    S.load.visible = !D.done; if (S.men9) S.men9(dt);
   },
   claim(f, A, D) { return D.phase === 'place' ? 'load' : null; },
   up(f, A, D, S) {
     if (f.role !== 'load') return;
-    const i = spotAt(S.load.position); if (i < 0 || !D.canUse(i)) { A.pop(A.W / 2, 220, i < 0 ? 'על המערכה' : 'כבר הנחתם שם'); return; }
+    const i = spotAt((S.aim || S.load).position); if (i < 0 || !D.canUse(i)) { A.pop(A.W / 2, 220, i < 0 ? 'על המערכה' : 'כבר הנחתם שם'); return; }
     const r = D.lay(i); A.snd(r === 'live' ? 'chime' : r === 'mid' ? 'thud' : 'crack');
-    const p = fieldXZ(i); if (TNUOT) { const s = share((D.li - 1 + 8) % 8); s.scale.setScalar(1.25); s.rotation.y = i * 1.7; s.position.set(p.x, TOP + 0.95 + 0.4 * (D.laid.filter((q) => q.spot === i).length - 1), p.z); A.G.add(s); S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); return; }
+    const p = fieldXZ(i); if (TNUOT) { const s = share((D.li - 1 + 8) % 8); s.scale.setScalar(1.25); s.rotation.y = i * 1.7; s.position.set(p.x, TOP + 0.95 + 0.4 * (D.laid.filter((q) => q.spot === i).length - 1), p.z); A.G.add(s); if (S.toss) { S.toss(s, s.position.x, s.position.y, s.position.z); return; } S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); return; }
     const b = A.box(1.0, 0.45, 0.8, A.mat('#E2DAC4', { flatShading: true }), p.x, TOP + 0.4 + 0.2 * D.laid.filter((q) => q.spot === i).length, p.z); void b;
     S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
   },
@@ -336,15 +340,16 @@ function nesech(A, S) {
   const K = S.k; K.position.set(C.x + 1.25, TOP, C.z + 0.55); K.rotation.y = Math.atan2(C.x - K.position.x, C.z - K.position.z); K.userData.own7 = true; K.userData.dmutAct = 'idle';
   const d = new T.Vector3(C.x - K.position.x, 0, C.z - K.position.z).normalize(), side = new T.Vector3(-d.z, 0, d.x), R = new T.Vector3(), L = new T.Vector3(); let k = 0; const ax = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), d);
   K.userData.dmutReach = () => (jug.visible ? { R: R.copy(jug.position).addScaledVector(side, 0.2).addScaledVector(d, -0.06), L: L.copy(jug.position).addScaledVector(side, -0.2).addScaledVector(d, -0.06) } : null);
-  S.ns = (D, dt) => { const f = A.has('tilt'), w = D.phase === 'pour' && f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0; k += (w - k) * Math.min(1, dt * 7); jug.position.copy(K.position).addScaledVector(d, 0.74 + 0.1 * k); jug.position.y = TOP + 1.72 + 0.1 * k; jug.quaternion.setFromAxisAngle(ax, 0.1 + 1.45 * k);
-    const u = Math.min(1, D.fill || 0), on = k > 0.3 && D.phase === 'pour'; lvl.visible = u > 0.03; lvl.scale.setScalar(0.1 + 0.12 * u); lvl.position.set(C.x, TOP + 0.3 + 0.34 * u, C.z); run.visible = on; if (on) { const y1 = TOP + 1.62, y0 = TOP + 0.34 + 0.3 * u; run.scale.set(0.7 + k, y1 - y0, 0.7 + k); run.position.set(C.x - d.x * 0.04, (y1 + y0) / 2, C.z - d.z * 0.04); } };
+  S.ns = (D, dt) => { const f = A.has('tilt'), w = D.phase === 'pour' && f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0; k += (w - k) * Math.min(1, dt * 7); jug.position.copy(K.position).addScaledVector(d, 0.74 + 0.1 * k); jug.position.y = TOP + 1.72 + (GOVA1 ? -0.5 : 0.1) * k; jug.quaternion.setFromAxisAngle(ax, 0.1 + 1.45 * k);
+    const u = Math.min(1, D.fill || 0), on = k > 0.3 && D.phase === 'pour'; lvl.visible = u > 0.03; lvl.scale.setScalar(0.1 + 0.12 * u); lvl.position.set(C.x, TOP + 0.3 + 0.34 * u, C.z); run.visible = on; if (on) { const y1 = GOVA1 ? jug.position.y + 0.02 : TOP + 1.62, y0 = TOP + 0.34 + 0.3 * u; run.scale.set(0.7 + k, y1 - y0, 0.7 + k); run.position.set(C.x - d.x * 0.04, (y1 + y0) / 2, C.z - d.z * 0.04); } };
 }
+const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 26.2, 9.7] }, song: { eye: [-28, 22.6, 7.5], aim: [-12.5, 18.4, -1] } };   // ── bamai-2 ──
 export const NISUCH_ACT = stationAct({
   k: 'nisuch', walk: 'הניסוך והשיר · הספלים בקרן מערבית־דרומית, הלויים על הדוכן',
   stand: { x: NS3.cups.x + 4, z: NS3.cups.z + 6 }, quiet: { x0: -60, x1: 0, z0: -30, z1: 30 },
   model: (lv, n) => makeNisuch({ lv, n }),
   place: () => ({ x: NS3.cups.x, y: TOP + 1, z: NS3.cups.z }),
-  cam: (A, D) => (D.phase === 'pour' ? NS3.cam.pour : NS3.cam.song),
+  cam: (A, D) => (GOVA1 ? NISCAM[D.phase === 'pour' ? 'pour' : 'song'] : D.phase === 'pour' ? NS3.cam.pour : NS3.cam.song),
   build(A, D, S) {
     S.cup = A.cyl(0.35, 0.5, A.mat('#C8C8D0', { metalness: 0.7 }), A.G, 12); S.cup.position.set(NS3.cups.x, TOP + 0.3, NS3.cups.z);
     S.k = kohenMesh(A); S.k.position.set(NS3.cups.x + 1.6, TOP, NS3.cups.z + 1); if (OR3) nesech(A, S);
@@ -353,7 +358,7 @@ export const NISUCH_ACT = stationAct({
   },
   frame(dt, A, D, S, X) {
     D.time(dt);
-    const v = D.phase === 'pour' ? 'pour' : 'song'; if (v !== S.view) { S.view = v; const c = NS3.cam[v]; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
+    const v = D.phase === 'pour' ? 'pour' : 'song'; if (v !== S.view) { S.view = v; const c = (GOVA1 ? NISCAM : NS3.cam)[v]; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
     if (S.ns) S.ns(D, dt);
     if (D.phase === 'pour') { const f = A.has('tilt'); D.tilt(f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0, dt); }
     if (D.phase === 'call') { S.callT = (S.callT || 0) + dt; if (S.callT > 0.7 * D.seq().length + 0.6) { S.callT = 0; D.showDone(); } }

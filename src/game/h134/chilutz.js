@@ -57,13 +57,13 @@ export function makeExtract(X, o) {
   });
   const dust = new T.Group(); root.add(dust);
   // ── the camera: low over the lip, round the core (the helping hand turns it)
-  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 31 : CA.FOV;
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 38 : CA.FOV;
   // ── bamai-2 ── the body came out of the horn by itself, with nobody there. He stands on the altar's top on the horn's inner side, over
   // against the eye, his two hands on the head (to tilt it) or in the rope's loop (to draw it up)
   const man9 = { a: null, feet: { x: h.core[0] + h.in[0], z: h.core[1] + h.in[1], yaw: 0 }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 1, y: 0, z: 0 }, look: new T.Vector3() } };
   function stand9(dt) {
     const mid = Math.atan2(h.in[1], h.in[0]); let w = A.yaw + Math.PI - mid; w = Math.atan2(Math.sin(w), Math.cos(w)); const to = mid + Math.max(-0.75, Math.min(0.75, w)); if (man9.a == null) man9.a = to; man9.a += (to - man9.a) * Math.min(1, dt * 2.5);
-    const f = man9.feet; f.x = h.core[0] + Math.cos(man9.a) * 1.25; f.z = h.core[1] + Math.sin(man9.a) * 1.25; f.yaw = Math.atan2(h.core[0] - f.x, h.core[1] - f.z);
+    const f = man9.feet; f.x = h.core[0] + Math.cos(man9.a) * 0.98; f.z = h.core[1] + Math.sin(man9.a) * 0.98; f.yaw = Math.atan2(h.core[0] - f.x, h.core[1] - f.z);
   }
   function hands9() {
     if (A.lift || A.dive || A.finished || (A.salt && A.salt.on)) return null; const dx = Math.sin(man9.feet.yaw), dz = Math.cos(man9.feet.yaw), rx = -dz, rz = dx, q = man9.q, pull = A.w ? A.w.k === 'pull' : S.rise > 0.05, g = pull ? 0.07 : hf + 0.03, y = pull ? CH + CA.LOOP + 0.06 : CH - 0.03;
@@ -72,8 +72,8 @@ export function makeExtract(X, o) {
   { const v = viewOf(c), d0 = lv === 1 ? DIRS[S.pts[0].d] : [v.f[0], v.f[1]]; A.yaw = Math.atan2(-d0[1], -d0[0]); }   // (level 1: from opposite its point: the strip shows from the first view)
   function home(d = 0) {
     lens(X, FOV9);
-    const R = HERO_K < 1 ? 4.1 : CA.R, ex = h.core[0] + Math.cos(A.yaw) * R, ez = h.core[1] + Math.sin(A.yaw) * R;
-    if (HERO_K < 1) X.shot([ex, Y + HH + 2.0, ez], [h.core[0], Y + HH + 0.55, h.core[1]], d); else X.shot([ex, Y + HH + CA.UP, ez], [h.core[0], Y + HH + 0.25, h.core[1]], d);
+    const R = HERO_K < 1 ? 4.7 : CA.R, ex = h.core[0] + Math.cos(A.yaw) * R, ez = h.core[1] + Math.sin(A.yaw) * R;
+    if (HERO_K < 1) X.shot([ex, Y + HH + 2.0, ez], [h.core[0], Y + HH + 1.0, h.core[1]], d); else X.shot([ex, Y + HH + CA.UP, ez], [h.core[0], Y + HH + 0.25, h.core[1]], d);
   }
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const headScr = () => scrOf(new T.Vector3(h.core[0], Y + CH * 0.95 + S.rise * CK.TEF, h.core[1]));

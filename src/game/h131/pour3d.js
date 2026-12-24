@@ -10,6 +10,7 @@
  *   POUR3D = { init, sync, frame, rest, owns }   the world's hooks (world.js): the patches and stains he left, from the save's marks
  */
 import { swapDmut, GOVA } from '../dmuyot/index.js';   // ── m168d ──
+import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NX, NZ, DX, W, D, H, X0, Z0, N, T, cellX, cellZ, mulberry32, stoneHeightAt, stoneRadiusScale } from './sim.js';
 import { LEVELS, frameOf, yawOf, toWorld, REED_R, REED_H, patchR, patchSeed, patchK } from './pourlv.js';

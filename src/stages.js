@@ -899,6 +899,11 @@ const GHOST_SOFT = new THREE.Color(1.15, 0.95, 0.62);  // the chapter showcase: 
    Sources for the look: barefoot on the Temple Mount (Berakhot 9:5, "לא יכנס להר הבית ... במנעלו"); the Herodian ashlar's
    drafted margins and flat boss (the stones of the Western Wall, archaeology); the tools (mallet, hammer, chisel, pick,
    wedges, plumb line): illustration of Roman-period masonry. The tunic, head cloth and sash: illustration. */
+/** ── bamai-2 ── the surveyors' mark on a stake: a strip of red cloth tied to its head, sagging and creased (it was a flat red board) */
+const degel9 = (put, x, y, z, yaw) => {
+  if (HERO_K === 1) { put(x, y, z, 0.05, 0.7, 1.0, yaw, '#B8352A'); return; }
+  let px = x, pz = z; for (let i = 0; i < 6; i++) { const a = yaw + 0.55 * Math.sin(i * 1.9 + x), w = 0.15; put(px + Math.sin(a) * w / 2, y - 0.32 - 0.035 * i * i, pz + Math.cos(a) * w / 2, 0.025, 0.4 - 0.035 * i, w * 1.08, a, i % 2 ? '#8E3226' : '#A43C2E'); px += Math.sin(a) * w; pz += Math.cos(a) * w; }
+};
 const HERO_S = HERO_K;   // ── bamai-1 ── (dmuyot/gova.js; ?gova=0 = 1.6)
 const HIDE_BODY = '(b < 15.5 || (b > 31.5 && b < 37.5))';   // ── m168 ── the old body's bones (dmuyot/hero-dmut.js BODY_BONES): 0–15 body, 32–37 beards, lids, avnet, belt ── /m168 ──
 const HJ = {   // joints in model space (bind pose)
@@ -1907,7 +1912,7 @@ export function createStages(ctx) {
         for (let k = 0; k < 4; k++) {
           const [ax, az] = cs[k], [bx, bz] = cs[(k + 1) % 4];
           put(ax, y0 + 0.9, az, 0.22, 2.0, 0.22, 0, '#6B4E31');
-          put(ax, y0 + 2.1, az, 0.05, 0.7, 1.0, k * 1.57 + 0.6, '#B8352A');
+          degel9(put, ax, y0 + 2.1, az, k * 1.57 + 0.6);
           const L = Math.hypot(bx - ax, bz - az);
           put((ax + bx) / 2, y0 + 1.25, (az + bz) / 2, 0.07, 0.07, L, Math.atan2(bx - ax, bz - az), '#EDE3C8');
         }
@@ -2139,7 +2144,7 @@ export function createStages(ctx) {
           for (let i = 0; i < k; i++) { const x = ax + (bx - ax) * i / k, z = az + (bz - az) * i / k; put(x, gy(x, z) + 0.8, z, 0.2, 1.8, 0.2, 0, '#6B4E31'); }
           if (st.id !== 'har') put((ax + bx) / 2, st.base + 1.3, (az + bz) / 2, 0.07, 0.07, L, yaw, '#E9DEC4');
           else for (let i = 0; i < k; i++) { const xa = ax + (bx - ax) * i / k, za = az + (bz - az) * i / k, xb = ax + (bx - ax) * (i + 1) / k, zb = az + (bz - az) * (i + 1) / k; const ya = gy(xa, za) + 1.3, yb = gy(xb, zb) + 1.3; put((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2, 0.07, 0.07, Math.hypot(xb - xa, zb - za, yb - ya), yaw, '#E9DEC4', -Math.atan2(yb - ya, Math.hypot(xb - xa, zb - za))); }
-          put(ax, gy(ax, az) + 2.05, az, 0.05, 0.7, 1.0, yaw + 0.6, '#B8352A');
+          degel9(put, ax, gy(ax, az) + 2.05, az, yaw + 0.6);
         }
         if (st.id !== 'har' && st.phase !== 'survey') {
           // foundation trenches along the edges, with spoil heaps beside them
@@ -6182,7 +6187,7 @@ export function createStages(ctx) {
     for (let k = 0; k <= survey.n; k++) {
       const t = 5 + k * 6, x = survey.x + survey.ux * t - survey.uz * 2, z = survey.z + survey.uz * t + survey.ux * 2, y = groundAt(x, z);
       put(x, y + 0.8, z, 0.2, 1.8, 0.2, 0, '#6B4E31');
-      if (k === survey.n) put(x, y + 2.0, z, 0.05, 0.7, 1.0, 0.6, '#B8352A');
+      if (k === survey.n) degel9(put, x, y + 2.0, z, 0.6);
       if (k) {
         const L = Math.hypot(x - px, z - pz, y - py), yaw = Math.atan2(x - px, z - pz), tilt = -Math.atan2(y - py, Math.hypot(x - px, z - pz));
         put((x + px) / 2, (y + py) / 2 + 1.3, (z + pz) / 2, 0.06, 0.06, L, yaw, '#EDE3C8', tilt);

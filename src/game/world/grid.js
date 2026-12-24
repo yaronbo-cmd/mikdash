@@ -124,6 +124,7 @@ function placesB(S) {
   sB3.nisuch.duchan.x = -11.5;
   Object.assign(sB4.machta, { pour: { x: -50, z: 20 }, stand: { x: -52, z: 24 }, cam: { eye: [-58, 23, 32], aim: [-50, 17, 20] } });   // (beside the ramp's foot, west of it)
   Object.assign(sB.moked, { wicket: { x: -159, z: -58.4 }, cam: { eye: [-150.5, 21.8, -42.5], aim: [-159.4, 18.4, -59] } });   // (R29: from the court, before its small gate to it)
+  Object.assign(sB.deshen.cam, { eye: [-23.5, 32.2, -1.5], aim: [-36.6, 25.6, -3.3] });   // (tzevet-10: from a man's height beside the heap, the court behind it; it looked straight down on a bare white field)
   sB.deshen.place.x = -26.7;   // (O7-deshen-4: beside the small ramp, not inside it)
   Object.assign(sB4.magrefa.cam, { eye: [-54.2, 20.6, 8.5], aim: [-62.5, 17, 0] });
   sB4.card4.sovev = 22; sB4.card4.cam.gate = gate;

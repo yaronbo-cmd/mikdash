@@ -33,7 +33,8 @@ const FC = `
     orH = wood * ((n - 0.5) * 0.30 * a + (r - 0.5) * 0.13 * a * (1.0 - vOrBig) + (f - 0.5) * 0.22 * b); }
   if (stone > 0.01) { float a = 1.0 - smoothstep(0.2, 0.7, px), b = 1.0 - smoothstep(0.03, 0.13, px);
     float n = orN(p * 1.15 + 11.0), m = orN(p * 5.5), f = orN(p * 17.0);
-    orH += stone * ((n - 0.5) * 0.15 * a + (m - 0.5) * 0.10 * a + (f - 0.5) * 0.12 * b - smoothstep(0.80, 0.92, m * 0.5 + f * 0.5) * 0.16 * b); }
+    orH += stone * ((n - 0.5) * 0.15 * a + (m - 0.5) * 0.10 * a + (f - 0.5) * 0.12 * b - smoothstep(0.80, 0.92, m * 0.5 + f * 0.5) * 0.16 * b);
+    float lime = stone * smoothstep(0.78, 0.92, mn); if (lime > 0.01) { float w = orN(p * vec3(0.32, 0.7, 0.32) + 5.0), s = orN(vec3(p.x * 0.9 + p.z * 2.6, p.y * 2.6, p.z * 0.9 - p.x * 2.2)); orH += lime * (-0.10 + (w - 0.5) * 0.22 * (1.0 - smoothstep(0.8, 3.0, px)) + (s - 0.5) * 0.12 * a); } }
   diffuseColor.rgb *= 1.0 + orH; }
 `;
 const FN = `
@@ -45,6 +46,7 @@ function ok(m) {
   if (!m || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial) || m.isMeshPhysicalMaterial) return false;
   if (m.map || m.normalMap || m.vertexColors || m.transparent || m.wireframe || m.alphaTest || m.userData.or === false) return false;
   if (own.call(m, 'onBeforeCompile') || own.call(m, 'customProgramCacheKey') || (m.metalness || 0) > 0.3) return false;
+  if (m.emissive && m.emissive.getHexString() === '3a3730' && m.color.getHexString() === 'ffffff') { m.color.set('#EDE7DB'); m.emissive.set('#211F1B'); return true; }   // (the altar's lime: a white that burned out to one flat sheet)
   return !(m.emissive && (m.emissiveIntensity == null ? 1 : m.emissiveIntensity) > 0.05 && m.emissive.r + m.emissive.g + m.emissive.b > 0.08);
 }
 export function skin(m) {

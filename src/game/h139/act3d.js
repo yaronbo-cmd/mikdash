@@ -13,6 +13,7 @@
  */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { crewOf, crew7 } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
+import { thing } from '../olam/tnu-pic.js';
 import { people } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { works } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { house } from '../olam/tnu-beit.js';   // ── tzevet-5 ──
@@ -125,7 +126,8 @@ export function act3d(m, X, def) {
   // ── the drawing kit (dp) ──
   const g0 = () => A.g;
   A.font = (px, w = 800) => `${w} ${px}px Heebo, system-ui, sans-serif`;
-  A.text = (s, x, y, o = {}) => { if (!o.raw && people(A, s, x, y, o.px || 16, (t, tx, ty) => A.text(t, tx, ty, { ...o, raw: true }))) return; const g = g0();   /* ── tzevet-9 ── (a person is a person, not a face emoji) */
+  A.text = (s, x, y, o = {}) => { if (TNUOT && typeof s === 'string' && s.length < 5 && thing(A, s, x, y, o.px || 16)) return;   /* ── tzevet-10 ── (what is held is the thing itself) */
+    if (!o.raw && people(A, s, x, y, o.px || 16, (t, tx, ty) => A.text(t, tx, ty, { ...o, raw: true }))) return; const g = g0();   /* ── tzevet-9 ── (a person is a person, not a face emoji) */
     g.save(); g.font = A.font(o.px || 16, o.w || 800); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; if (o.stroke !== false) { g.lineWidth = 4; g.strokeStyle = o.sc || 'rgba(20,12,4,.75)'; g.strokeText(s, x, y); } g.fillStyle = o.c || '#FFF6E0'; g.fillText(s, x, y); g.restore(); };
   A.disc = (x, y, r, fill, line, lw = 3) => { const g = g0(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } };
   A.rr = (x, y, w, h, r, fill, line, lw = 2) => { const g = g0(); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } };

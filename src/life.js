@@ -1,5 +1,6 @@
 // People, priests, Levites, doves, fire and the column of smoke. Also the shared animal herd (animals.js) and blob
 // shadows, and the hook through which the service layer (avodah3d.js) is advanced every frame (addUpdater).
+import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { rng } from './util.js';
 import { MENOROT } from './temple.js';
@@ -165,6 +166,8 @@ export function buildLife(scene, tex) {
     e.pos[i * 3] += dt * Math.sin(t * 0.3 + e.seed[i] * 6.28) * 0.35;
     e.size[i] = (2.4 + k * 26 + e.seed[i] * 2) * (0.7 + 0.3 * sm);
     e.alpha[i] = Math.min(1, e.age[i] / 3.5) * Math.pow(1 - k, 1.0) * Math.min(0.95, 0.62 * sm);
+    // ── tzevet-10 ── (object 99: a white ball half the altar wide lay over the altar and the men on it. A straight thin column now, clear low down)
+    if (OR) { e.size[i] = (1.7 + k * 12 + e.seed[i] * 1.4) * (0.7 + 0.3 * sm); e.alpha[i] *= 0.62; }
   });
   const flameCol = new THREE.Color(3.2, 1.55, 0.55);
   const spawnAt = (P, spread, life) => (e, i) => {

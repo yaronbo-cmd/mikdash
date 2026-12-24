@@ -5,6 +5,7 @@ const lg = (g, x0, y0, x1, y1, L) => { const q = g.createLinearGradient(x0, y0, 
 const rnd = (s) => { const v = Math.sin(s * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
 /** a basket, its wall from the rim (cy - h/2) to the foot (cy + h/2); body = the inside drawn first, front() later over the fruits */
+import { OR } from './tnu-or.js';
 export function basketBack(A, cx, cy, w, h, gold) {
   const g = A.g, t = cy - h / 2; g.save(); g.fillStyle = 'rgba(20,12,4,.3)'; g.beginPath(); g.ellipse(cx, cy + h / 2 + 4, w * 0.44, 12, 0, 0, 7); g.fill();
   wall(g, cx, cy, w, h); g.fillStyle = lg(g, 0, t, 0, t + h, gold ? [[0, '#8A6212'], [1, '#B48A2C']] : [[0, '#5A3A1C'], [1, '#7C5630']]); g.fill();
@@ -75,6 +76,15 @@ export function coals(A, n, at, col, m = n) {
   for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) {
     const a = at(x, y), b = at(x + 1, y), c = at(x + 1, y + 1), d = at(x, y + 1), k = col(x, y); if (!k) continue;
     const P = (u, v) => ({ x: a.x * (1 - u) * (1 - v) + b.x * u * (1 - v) + c.x * u * v + d.x * (1 - u) * v, y: a.y * (1 - u) * (1 - v) + b.y * u * (1 - v) + c.y * u * v + d.y * (1 - u) * v }), R = Math.hypot(b.x - a.x, b.y - a.y);
+    // ── tzevet-10 ── (they lay in straight rows of yellow pebbles: a glow in the bed, over it uneven lumps of char where they fell, the fire in their hearts)
+    if (OR) {
+      const m0 = P(0.5, 0.5); g.globalAlpha = 0.5; g.fillStyle = k; g.beginPath(); g.ellipse(m0.x, m0.y, R * 0.72, R * 0.6, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+      for (let j = 0; j < 7; j++) { const s = y * 97 + x * 13 + j * 5, p = P(-0.08 + 1.16 * rnd(s + 0.3), -0.08 + 1.16 * ((j + rnd(s + 0.6)) / 7)), r = R * (0.15 + 0.13 * rnd(s + 2)), t0 = rnd(s + 4) * 6, V = []; for (let i = 0; i < 9; i++) { const q = t0 + i * 0.698, rr = r * (0.74 + 0.44 * rnd(s + i * 3)); V.push([rr * Math.cos(q) * 1.12, rr * 0.84 * Math.sin(q)]); }
+        const poly = (z, dx, dy) => { g.beginPath(); V.forEach(([a1, b1], i) => { const [a2, b2] = V[(i + 1) % 9], mx = p.x + dx + z * (a1 + a2) / 2, my = p.y + dy + z * (b1 + b2) / 2; if (!i) g.moveTo(mx, my); else g.quadraticCurveTo(p.x + dx + z * a1, p.y + dy + z * b1, mx, my); }); g.quadraticCurveTo(p.x + dx + z * V[0][0], p.y + dy + z * V[0][1], p.x + dx + z * (V[0][0] + V[1][0]) / 2, p.y + dy + z * (V[0][1] + V[1][1]) / 2); g.closePath(); };
+        g.fillStyle = 'rgba(24,8,2,.55)'; poly(1.1, r * 0.08, r * 0.2); g.fill(); g.fillStyle = rnd(s + 9) > 0.7 ? '#4A2A1C' : '#2C1812'; poly(1, 0, 0); g.fill(); g.fillStyle = k; g.globalAlpha = 0.5 + 0.5 * rnd(s + 6); poly(0.78, r * 0.05, r * 0.08); g.fill(); g.globalAlpha = 0.55; g.fillStyle = '#FFE3A0'; poly(0.36 + 0.2 * rnd(s + 8), r * 0.02, r * 0.14); g.fill();
+        g.globalAlpha = 0.5; g.strokeStyle = 'rgba(34,12,4,.9)'; g.lineWidth = Math.max(0.8, r * 0.09); g.beginPath(); g.moveTo(p.x + V[1][0] * 0.8, p.y + V[1][1] * 0.8); g.lineTo(p.x + r * 0.12 * (rnd(s) - 0.5), p.y); g.lineTo(p.x + V[(5 + (s % 2)) % 9][0] * 0.8, p.y + V[(5 + (s % 2)) % 9][1] * 0.8); g.stroke(); g.fillStyle = 'rgba(196,186,176,.75)'; g.globalAlpha = 0.55 * rnd(s + 12); g.beginPath(); g.ellipse(p.x - r * 0.2, p.y - r * 0.5, r * 0.5, r * 0.16, -0.2, 0, 7); g.fill(); g.globalAlpha = 1; }
+      continue;
+    }
     for (let j = 0; j < 6; j++) { const s = y * 97 + x * 13 + j * 5, p = P(0.18 + 0.64 * ((j % 3) / 2) + 0.12 * (rnd(s) - 0.5), 0.27 + 0.46 * Math.floor(j / 3) + 0.14 * (rnd(s + 1) - 0.5)), r = R * (0.17 + 0.07 * rnd(s + 2)), sd = 5 + Math.floor(rnd(s + 3) * 3), t0 = rnd(s + 4) * 6;
       g.beginPath(); for (let i = 0; i < sd; i++) { const q = t0 + i * 2 * Math.PI / sd, rr = r * (0.8 + 0.4 * rnd(s + i)); g[i ? 'lineTo' : 'moveTo'](p.x + rr * Math.cos(q), p.y + rr * 0.82 * Math.sin(q)); } g.closePath();
       g.fillStyle = k; g.fill(); g.strokeStyle = 'rgba(28,10,4,.75)'; g.lineWidth = 1.2; g.stroke(); g.fillStyle = `rgba(255,225,150,${0.1 + 0.16 * rnd(s + 7)})`; g.beginPath(); g.arc(p.x - r * 0.25, p.y - r * 0.28, r * 0.3, 0, 7); g.fill(); }

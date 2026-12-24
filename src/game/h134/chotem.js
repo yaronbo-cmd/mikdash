@@ -49,22 +49,22 @@ function make(m, X) {
   for (const s of SIDES) castCup(s);
   // ── the bow drill: a spindle with its copper bit, the head (a stone cap), the bow and its string
   const drill = new T.Group(); root.add(drill);
-  const spindle = new T.Mesh(new T.CylinderGeometry(0.012, 0.012, 0.42, 8), Mt.y11wood); spindle.position.y = 0.21; drill.add(spindle);
-  const bit = new T.Mesh(new T.ConeGeometry(0.016, 0.05, 8), Mt.y11copper); bit.rotation.x = Math.PI; bit.position.y = -0.02; drill.add(bit);
-  const head = new T.Mesh(new T.CylinderGeometry(0.045, 0.05, 0.05, 12), Mt.y11white); head.position.y = 0.44; drill.add(head);
+  const spindle = new T.Mesh(new T.CylinderGeometry(0.011, 0.013, 0.42, 16), Mt.y11wood); spindle.position.y = 0.21; drill.add(spindle);
+  const bit = new T.Mesh(new T.ConeGeometry(0.016, 0.05, 18), Mt.y11copper); bit.rotation.x = Math.PI; bit.position.y = -0.02; drill.add(bit);
+  const head = new T.Mesh(OR ? new T.LatheGeometry([[0, -0.012], [0.022, -0.014], [0.04, -0.006], [0.05, 0.012], [0.046, 0.03], [0.03, 0.042], [0, 0.046]].map(([x, y]) => new T.Vector2(x, y)), 32) : new T.CylinderGeometry(0.045, 0.05, 0.05, 12), OR ? new T.MeshStandardMaterial({ color: '#C9BFAE', roughness: 0.75 }) : Mt.y11white); head.position.y = 0.44; drill.add(head);
   const bow = new T.Group(); drill.add(bow); bow.position.y = 0.24;
-  const bowArc = new T.Mesh(new T.TorusGeometry(0.22, 0.01, 6, 20, Math.PI * 0.7), Mt.y11woodD); bowArc.rotation.z = Math.PI * 0.15; bowArc.position.set(0, -0.12, 0.04); bow.add(bowArc);
+  const bowArc = new T.Mesh(new T.TorusGeometry(0.22, 0.01, 10, 44, Math.PI * 0.7), Mt.y11woodD); bowArc.rotation.z = Math.PI * 0.15; bowArc.position.set(0, -0.12, 0.04); bow.add(bowArc);
   const string = box(X, Mt.y11rope, -0.2, -0.003, 0.035, 0.2, 0.003, 0.041, bow);
   // (build 134, the review: the pressure had no picture — three beads up a little post beside the head light 1, 2, 3; a bead whose
   // pressure would tear the cup now is red, and lit it burns red)
   const redS = new T.MeshBasicMaterial({ color: '#E0402A' });
-  const gauge = [1, 2, 3].map((n) => { const q = new T.Mesh(new T.SphereGeometry(0.014, 8, 6), Mt.y11woodD); q.position.set(0.085, 0.405 + n * 0.03, 0); drill.add(q); return q; });
+  const gauge = [1, 2, 3].map((n) => { const q = new T.Mesh(new T.SphereGeometry(0.014, 18, 12), Mt.y11woodD); q.position.set(0.085, 0.405 + n * 0.03, 0); drill.add(q); return q; });
   box(X, Mt.y11woodD, 0.08, 0.41, -0.005, 0.09, 0.53, 0.005, drill);
   // level 1: the gold ring of the right bore round the drill's foot, and the bore's own ring
   const rightRing = new T.Mesh(new T.TorusGeometry(1, 0.06, 6, 28), Mt.y11glow); rightRing.rotation.x = Math.PI / 2; rightRing.visible = lv === 1; root.add(rightRing);
   // ── the test handle (wood), the basin under the stand (the world's), the smith and the kohen, two pourers
   const handle = new T.Group(); root.add(handle); handle.position.set(TZ.stand[0] + DA.HANDLE[0], TOP - 0.25, TZ.stand[1] + DA.HANDLE[1]);
-  box(X, Mt.y11woodD, -0.025, -0.25, -0.025, 0.025, 0.25, 0.025, handle); const knob = new T.Mesh(new T.SphereGeometry(0.05, 10, 8), Mt.y11wood); knob.position.y = 0.27; handle.add(knob);
+  box(X, Mt.y11woodD, -0.025, -0.25, -0.025, 0.025, 0.25, 0.025, handle); const knob = new T.Mesh(new T.SphereGeometry(0.05, 28, 18), Mt.y11wood); knob.position.y = 0.27; handle.add(knob);
   const Bt = createBeat(X), gang = createGang(X), crew = [];
   function castMen() {
     gang.clear(); crew.length = 0;

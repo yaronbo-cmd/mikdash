@@ -94,7 +94,7 @@ function straightOf(A, pts, z) {
 }
 
 /* ───────── מצורע ───────── */
-const LP = (A) => { const cx = A.W / 2, cy = A.H / 2 + 10, s = Math.min(1, (A.H - 200) / 360); return { cx, cy, s, ear: { L: { x: cx + 46 * s, y: cy - 130 * s }, R: { x: cx - 46 * s, y: cy - 130 * s } }, thumb: { L: { x: cx + 92 * s, y: cy + 20 * s }, R: { x: cx - 92 * s, y: cy + 20 * s } }, toe: { L: { x: cx + 30 * s, y: cy + 160 * s }, R: { x: cx - 30 * s, y: cy + 160 * s } }, head: { x: cx, y: cy - 150 * s } }; };   // (he FACES the child: his right is on the child's left)
+const LP = (A) => { const cx = A.W / 2, cy = A.H / 2 + 10, s = Math.min(OR ? 1.5 : 1, (A.H - 200) / 360), eX = OR ? Math.max(24 * s, 20) : 46 * s, tX = (OR ? 68 : 92) * s; return { cx, cy, s, ear: { L: { x: cx + eX, y: cy - 130 * s }, R: { x: cx - eX, y: cy - 130 * s } }, thumb: { L: { x: cx + tX, y: cy + 20 * s }, R: { x: cx - tX, y: cy + 20 * s } }, toe: { L: { x: cx + 30 * s, y: cy + 160 * s }, R: { x: cx - 30 * s, y: cy + 160 * s } }, head: { x: cx, y: cy - 150 * s } }; };   // (he FACES the child: his right is on the child's left)
 export const METZORA_ACT = stationAct({
   k: 'metzora', walk: 'כרטיס מצורע · בשער ניקנור, היום השמיני',
   stand: { x: K5.nikanor.x - 3, z: K5.nikanor.z + 3 }, quiet: { x0: -20, x1: 30, z0: -55, z1: 12 },
@@ -107,7 +107,7 @@ export const METZORA_ACT = stationAct({
     if (D.phase === 'sprinkle') return 'drop';   // (the palm too: a stroke starts there)
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'wave') return 'wave';
-    if (D.phase === 'blood' || D.phase === 'oil') { const P = LP(A); for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) if (Math.hypot(f.x - P[part][sd].x, f.y - P[part][sd].y) < 30) { const r = D.touch(part, sd); A.snd(r === 'ok' ? 'chime' : 'thud'); return null; } return null; }
+    if (D.phase === 'blood' || D.phase === 'oil') { const P = LP(A); for (const part of ['ear', 'thumb', 'toe']) for (const sd of f.x > P.cx ? ['L', 'R'] : ['R', 'L']) if (Math.hypot(f.x - P[part][sd].x, f.y - P[part][sd].y) < 30) { const r = D.touch(part, sd); A.snd(r === 'ok' ? 'chime' : 'thud'); return null; } return null; }
     if (D.phase === 'sprinkle') return 'drop';
     if (D.phase === 'head') { const P = LP(A); if (Math.hypot(f.x - P.head.x, f.y - P.head.y) < 50) D.headOil(); return null; }
     return null;
@@ -119,7 +119,7 @@ export const METZORA_ACT = stationAct({
   draw(A, D, S) {
     S.bt = [];
     if (D.phase === 'id') { panel(A, A.W / 2 - 160, 130, 320, 90, 'הביא'); A.text(D.rich ? '🐑 🐑 🐑 · 🫙 לוג שמן' : '🐑 · 🕊 🕊 · 🫙 לוג שמן', A.W / 2, 180, { px: 22 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '💰', 'עשיר'), go: () => D.say('rich') }, { ...bigBtn(A, A.left().x, A.left().y, '🤲', 'עני'), go: () => D.say('poor') }]; }
-    if (D.phase === 'wave') A.text(`🐑 🫙  ⇡⇣  ${D.waves}/2`, A.W / 2, A.H / 2, { px: 28 });
+    if (D.phase === 'wave') A.text(`🐑 🫙  ⇡⇣  ${D.waves}/2`, A.W / 2, A.H / 2 + (OR ? 110 : 0), { px: OR ? 46 : 28 });
     if (['blood', 'sprinkle', 'oil', 'head'].includes(D.phase)) {
       const P = LP(A), s = P.s;
       // ── tzevet-10 ── the man himself, facing us, and a small ring at each place to touch (a round head and a white board stood for him)

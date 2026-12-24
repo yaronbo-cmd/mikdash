@@ -6,6 +6,7 @@
  *  · A TAP ON A KOHEN = the prediction (no count before it). Then the count runs by itself, fast clicks, and stops on the true one:
  *    he steps forward and his gold sign lights (מחתה / סכין / מגרפה). Two lots (B, C): he steps OUT and the circle closes — seen —
  *    before the second prediction. */
+import { gluyRosh } from '../olam/tnu-levush.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { makePayis } from './m-payis.js';
 import { act3d } from '../h139/act3d.js';
@@ -103,7 +104,8 @@ export const PAYIS_ACT = {
       for (const k of men) { try { k.parent && k.parent.remove(k); } catch (e) { /* */ } }
       men = []; outMan = null;
       const N = D.ring.length;
-      for (let i = 0; i < N; i++) { const p = posOf(i, N), k = kohenMesh(A); k.position.set(p.x, FL, p.z); k.rotation.y = Math.atan2(P.x - p.x, P.z - p.z); k.scale.setScalar(TNUOT ? 1 : 0.85); men.push(k); if (i === D.start) { const tur = k.children[3]; if (tur) tur.visible = false; } }
+      for (let i = 0; i < N; i++) { const p = posOf(i, N), k = kohenMesh(A, i === D.start ? { id: 'kohen-tzair-bahir' } : {}); k.position.set(p.x, FL, p.z); k.rotation.y = Math.atan2(P.x - p.x, P.z - p.z); k.scale.setScalar(TNUOT ? 1 : 0.85); men.push(k); if (i === D.start) { const F = k.userData.dmutF; if (F) F.ready.then(() => gluyRosh(F)).catch(() => {});   // ── tzevet-10 ── (his turban is really off)
+        const tur = k.children[3]; if (tur) tur.visible = false; } }
       slide = null; lit = -1;
     }
     function manAt(A, x, y) { let best = -1, bd = 46; men.forEach((k, i) => { const q = A.scr(k.position.x, FL + 1.6, k.position.z), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = i; } }); return best; }

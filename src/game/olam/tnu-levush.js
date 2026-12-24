@@ -95,3 +95,23 @@ export function dressDmut(F, look, o = {}) {
   }
   return () => { for (const x of out) { try { if (x.parent) x.parent.remove(x); x.traverse((n) => { if (n.material && n.material.dispose) n.material.dispose(); }); } catch (e) { /* */ } } };
 }
+
+/** a head without its turban (the lot is counted from the man whose turban was lifted off, Yoma 25a): on this one man the white of the hat is
+ *  drawn in to the size of a head of hair and coloured as short curls → a function that puts the hat back */
+export function gluyRosh(F, hair = '#2A1C14') {
+  if (!OR || !F || !F.model) return () => {};
+  const back = []; F.model.traverse((n) => {
+    if (!n.isSkinnedMesh || n.name === 'levush' || !n.material || !n.material.map) return;
+    const old = n.material, m = old.clone(), prev = old.onBeforeCompile, key = old.customProgramCacheKey ? old.customProgramCacheKey() : '', c = new T.Color(hair);
+    m.onBeforeCompile = function (s, r) {
+      if (prev) prev.call(this, s, r); s.uniforms.uSear = { value: c };
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRosh;').replace('#include <begin_vertex>', `#include <begin_vertex>
+ { vec4 q = bindMatrix * vec4(position, 1.0); vRosh = q.xyz; float k = smoothstep(0.84, 0.92, q.y); vec3 o = vec3(0.0, 0.84, 0.0); q.xyz = mix(q.xyz, o + (q.xyz - o) * vec3(0.84, 0.68, 0.84) + 0.006 * vec3(sin(q.y * 190.0), sin(q.x * 170.0 + q.z * 120.0), sin(q.x * 200.0)), k); transformed += (inverse(bindMatrix) * q).xyz - position; }`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRosh; uniform vec3 uSear;').replace('#include <color_fragment>', `#include <color_fragment>
+ if (vRosh.y > 0.72) { float hi = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), lo = min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b)); float w = max(smoothstep(0.93, 0.95, vRosh.y), smoothstep(0.62, 0.74, lo / max(hi, 0.01)) * smoothstep(0.16, 0.3, lo) * smoothstep(0.78, 0.82, vRosh.y));
+  diffuseColor.rgb = mix(diffuseColor.rgb, uSear * (0.8 + 0.5 * smoothstep(0.1, 0.9, sin(vRosh.x * 210.0 + sin(vRosh.y * 90.0)) * sin(vRosh.z * 190.0 + vRosh.y * 160.0))), w); }`);
+    };
+    m.customProgramCacheKey = () => key + 'gluy'; n.material = m; back.push(() => { n.material = old; m.dispose(); });
+  });
+  return () => { for (const f of back) f(); };
+}

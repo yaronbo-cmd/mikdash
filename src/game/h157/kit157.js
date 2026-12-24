@@ -22,7 +22,7 @@ export function kohenMesh(A, o = {}) {
     const c = new T.Color(o.robe || WHITE), lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, kohen = lum > 0.62;
     const ids = kohen ? ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'] : ['ole-regel', 'olat-regel'];
     const id = o.id || ids[(KN++) % ids.length];
-    try { ambientDmut(g, o.id || who(A, kohen) || id, GOVA.kit); (A.men7 || (A.men7 = [])).push(g); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
+    try { g.userData.dmutF = ambientDmut(g, o.id || who(A, kohen) || id, GOVA.kit); (A.men7 || (A.men7 = [])).push(g); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
   }
   // ── /m168 ──
   // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder parts are deleted; empty places keep the children's order (callers

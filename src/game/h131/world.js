@@ -129,14 +129,15 @@ function siteBuild(X) {
   const T = X.THREE, M = mats(X), g = new T.Group(); g.name = 'h131-site'; X.props.root.add(g);
   const F = S8.floor;
   // the witness's stakes (tapered, a cut head: the props' stake)
-  for (const [, [x, z]] of Object.entries(S8.stakes)) { const s = new T.Mesh(X.props.geo.stake, M.y8wood); s.scale.set(1.6, 1.4, 1.6); s.position.set(x, F, z); s.castShadow = true; g.add(s); }
+  const stk = new T.Group(); g.add(stk);
+  for (const [, [x, z]] of Object.entries(S8.stakes)) { const s = new T.Mesh(X.props.geo.stake, M.y8wood); s.scale.set(1.6, 1.4, 1.6); s.position.set(x, F, z); s.castShadow = true; stk.add(s); }
   // the hearth by the frame: a ring of stones and the dead ash (the fire is the pour's)
   // (b131 look round 2: none when the pour keeps its hearth by the section — BOOK.s08.pourAt: this one was a leftover at the opening)
   if (!S8.pourAt) { const [x, z] = S8.fire; for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; rock(X, M.y8hearth, x + Math.cos(a) * 1.1, F + 0.15, z + Math.sin(a) * 1.1, 0.32, i, g); }
     const ash = new T.Mesh(new T.CircleGeometry(0.85, 16), M.y8ash); ash.rotation.x = -Math.PI / 2; ash.position.set(x, F + 0.02, z); g.add(ash); }
   const pile = new T.Group(); pile.name = 'h131-pile'; g.add(pile);
   const drawn = new T.Group(); drawn.name = 'h131-yesod'; g.add(drawn);
-  SH8.site = { g, pile, drawn, key: '' };
+  SH8.site = { g, pile, drawn, stk, key: '' };
 }
 /** what the save says stands at the altar: the pile of the pit's stones, the frame, the sections, the timbers, the white yesod */
 function siteSync(X, M) {
@@ -146,7 +147,7 @@ function siteSync(X, M) {
   const T = X.THREE, Mt = mats(X), F = S8.floor, Y1 = S8.top;
   for (const g of [S.pile, S.drawn]) while (g.children.length) g.remove(g.children[0]);
   // the pile from the pit: the stones he brought up (1, 1, 3) until the pour takes them into the frame
-  const pitN = (has('pit1') ? 1 : 0) + (has('pit2') ? 1 : 0) + (has('pit3') ? 3 : 0), used = has('pour3') || st.crews;
+  const pitN = (has('pit1') ? 1 : 0) + (has('pit2') ? 1 : 0) + (has('pit3') ? 3 : 0), used = has('pour3') || st.crews; S.stk.visible = !used;   // (tzevet-10: one of them stood on by the finished altar for ever)
   if (!used) { const [x, z] = S8.pile; for (let i = 0; i < pitN; i++) rock(X, i % 2 ? Mt.y8fieldD : Mt.y8field, x + (i % 3) * 1.4 - 1.4, F + 0.45 + Math.floor(i / 3) * 0.75, z + (i % 2) * 0.8 - 0.4, 0.8, 21 + i, S.pile); }
   // the frame: once its first work is done (the frame lane draws its own while it plays: FRAME3D)
   const finale = has('finale') || st.crews;

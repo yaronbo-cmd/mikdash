@@ -9,7 +9,8 @@
  *    crystals = circle; the memune's "הדק היטב" → a tap in his beat = a double pound.
  *  · שיירת העצים: the map: pick a caravan, draw its road cell by cell, a "חכה כאן" sign on the plaza, "צאו": the beats play back. */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
-import { tableMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
+import { tableMesh, bowlMesh, mound } from '../olam/tnu-props.js';
+import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-8 ──
 import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZES, SAM, AV } from './m-lishkot3.js';
 import { makeShayara, SY } from './m-shayara.js';
 import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
@@ -25,7 +26,7 @@ export const CHOTAMOT_ACT = stationAct({
   model: (lv, n) => makeChotamot({ lv, n }),
   place: () => ({ x: CT.x, y: FL + 2, z: CT.z }),
   cam: () => CT.cam,
-  build(A, D, S) { if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.35); t.position.set(CT.x, FL, CT.z); A.G.add(t); } else A.box(5, 1, 2.2, A.mat('#8A6A4A', { flatShading: true }), CT.x, FL + 0.5, CT.z); S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(CT.x - 3, FL, CT.z + 1.5); },
+  build(A, D, S) { if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.35); t.position.set(CT.x, FL, CT.z); A.G.add(t); [['#F4EEDF', 0.55], ['#C8A43A', 0], ['#7A1A3A', 0]].forEach(([c, up], i) => { const b = bowlMesh(A.T, 0.52, 0.62, '#D8DEE6'), q = mound(A.T, 0.44, up ? 0.2 : 0.01, c, i + 1, up ? 0.1 : 0); q.position.y = 0.42; b.add(q); b.position.set(CT.x + 0.2 + i * 1.3, FL + 1.35, CT.z + 0.2); A.G.add(b); }); } else A.box(5, 1, 2.2, A.mat('#8A6A4A', { flatShading: true }), CT.x, FL + 0.5, CT.z); S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(CT.x - 3, FL, CT.z + 1.5); },
   frame(dt, A, D, S) { const f = A.has('pour'); if (f && S.v) D.pour(S.v, Math.max(0, Math.min(1, (f.y0 - f.y) / 140)), dt); },
   claim(f, A, D, S) {
     if (D.phase === 'pour') { const v = vesAt(A, f); if (v && !D.portion().graded[v]) { S.v = v; return 'pour'; } return null; }
@@ -44,8 +45,9 @@ export const CHOTAMOT_ACT = stationAct({
       const p = D.portion(), sl = SEALS[p.seal];
       panel(A, 30, 160, 170, 90, 'החותם'); A.text('🔖 ' + sl.name, 115, 205, { px: 22 }); A.text('נסכי ' + sl.of, 115, 232, { px: 12 });
       vessels(A).forEach((r) => { const V = VES[r.v], fill = Math.min(V.top * 1.2, p.fill[r.v]), tgt = D.target(r.v), y = (q) => r.y + r.h - r.h * q / V.top;
-        A.rr(r.x, r.y, r.w, r.h, 12, 'rgba(240,236,224,.15)', p.graded[r.v] ? (p.graded[r.v] >= 40 ? '#9FD08A' : '#FFD24A') : '#FFE9A0', 3);
-        A.rr(r.x + 4, y(fill), r.w - 8, r.y + r.h - y(fill) - 4, 8, V.c);
+        if (TNUOT) { const e = V.top * 1.2, up = r.h * 0.2; bowl(A, r.x + r.w / 2, r.y + (r.h - up) / 2, r.w, r.h + up, Math.max(0, fill / e), V.c); if (p.graded[r.v]) A.disc(r.x + r.w / 2, r.y + r.h + 36, 6, p.graded[r.v] >= 40 ? '#9FD08A' : '#FFD24A'); }   // ── tzevet-10 ── (three silver measures: they were empty frames)
+        else { A.rr(r.x, r.y, r.w, r.h, 12, 'rgba(240,236,224,.15)', p.graded[r.v] ? (p.graded[r.v] >= 40 ? '#9FD08A' : '#FFD24A') : '#FFE9A0', 3);
+        A.rr(r.x + 4, y(fill), r.w - 8, r.y + r.h - y(fill) - 4, 8, V.c); }
         for (let q = 1; q <= V.top; q++) A.seg({ x: r.x, y: y(q) }, { x: r.x + 10, y: y(q) }, 'rgba(255,255,255,.5)', 2);
         A.seg({ x: r.x - 8, y: y(tgt) }, { x: r.x + r.w + 8, y: y(tgt) }, S.v === r.v ? '#FFF0A0' : 'rgba(255,240,160,.8)', S.v === r.v ? 7 : 4);   // (rule 67 r1, ChatGPT: a steady line, bold on the touched vessel)
         A.text(V.name, r.x + r.w / 2, r.y + r.h + 18, { px: 14 }); if (S.v === r.v) A.text('🫗', r.x + r.w / 2, r.y - 26, { px: 28, stroke: false }); });

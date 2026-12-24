@@ -11,7 +11,7 @@ const DAWN = new Set(['barkai', 'tlaim', 'kelim', 'evarim', 'chavitin', 'dam', '
   'gazit', 'chelki', 'tzvira', 'haktara', 'birkat', 'malbish']);
 const DUSK = new Set(['menorah', 'tekiot', 'kitot']);
 let M = null;
-export const setPlan = (m) => { M = m || M; if (ZMAN) globalThis.__B_ON = true; };
+export const setPlan = (m) => { M = m || M; if (ZMAN) { const first = !globalThis.__B_ON; globalThis.__B_ON = true; if (first) for (const t of [0, 3000]) setTimeout(() => { try { globalThis.__W4TICK && globalThis.__W4TICK(2); } catch (e) { /* */ } }, t); } };   // (the gates' world hears at once that the service has begun: Nikanor's gold plan stayed before its gate)
 /** the hour now; `old` = what the pack would have set */
 export function zman(old) {
   if (!ZMAN) return old;

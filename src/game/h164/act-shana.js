@@ -20,7 +20,7 @@ import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-
 import * as THREE7 from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
-import { table, tablet, beam, portal, shelf, tiers } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7, 10 ──
+import { table, tablet, beam, portal, shelf, tiers, trestle } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7, 10 ──
 import { TMUNA, man } from '../dmuyot/tmuna.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP } from './m-shana.js';
@@ -583,6 +583,7 @@ export const HAKHEL_ACT = stationAct({
   draw(A, D, S) {
     if (D.phase === 'bima') {
       const n = D.slots.length;
+      if (OR) { const a = slotAt(A, 0, n), b = slotAt(A, n - 1, n); trestle(A, Math.min(a.x, b.x) - 70, Math.max(a.x, b.x) + 70, a.y + 14, 78); }   // ── tzevet-10 ──
       D.slots.forEach((s, i) => { const p = slotAt(A, i, n); notch(A, p.x, p.y, s.s, false, s.beam != null ? 'rgba(200,150,90,.95)' : 'rgba(90,60,30,.5)'); });
       const f = A.has('beam');
       D.beams.forEach((b, i) => { if (b.used) return; const p = f && f.data.i === i ? f : beamAt(A, i, n); notch(A, p.x, p.y, b.s, true, 'rgba(200,150,90,.95)'); });

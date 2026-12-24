@@ -259,3 +259,12 @@ export function tiers(A, x0, x1, y, rise, n, foot) {
   for (let i = 0; i < n; i++) { const a = x0 - i * 14, b = x1 + i * 14, yy = y + i * rise, h = i === n - 1 ? foot : rise; g.fillStyle = '#F1E8D3'; g.beginPath(); g.moveTo(a + 8, yy - 12); g.lineTo(b - 8, yy - 12); g.lineTo(b, yy + 6); g.lineTo(a, yy + 6); g.fill(); g.fillStyle = lg(g, 0, yy + 6, 0, yy + 6 + h, [[0, '#D8CAA9'], [1, '#AA9974']]); g.fillRect(a, yy + 6, b - a, h); g.fillStyle = 'rgba(90,72,44,.35)'; for (let k = 1; k < 4; k++) g.fillRect(a + (b - a) * (k + (i % 2) * 0.4) / 4.4, yy + 8, 1.4, h - 2); }
   g.restore();
 }
+
+/** a carpenter's trestle: its top bar from x0 to x1 at y, spread legs h down to the floor and their shade there */
+export function trestle(A, x0, x1, y, h) {
+  const g = A.g; if (!g) return; g.save(); g.lineCap = 'butt'; g.fillStyle = 'rgba(24,18,10,.22)'; g.beginPath(); g.ellipse((x0 + x1) / 2 + 10, y + h, (x1 - x0) / 2 + 26, 9, 0, 0, 7); g.fill();
+  const leg = (x, d, c) => { g.strokeStyle = c; g.lineWidth = 10; g.beginPath(); g.moveTo(x, y + 8); g.lineTo(x + d, y + h); g.stroke(); g.strokeStyle = 'rgba(255,220,165,.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 3, y + 8); g.lineTo(x + d - 3, y + h); g.stroke(); };
+  for (const x of [x0 + 24, x1 - 24]) { leg(x, 14, '#5E3E20'); leg(x, -20, '#7C552C'); }
+  g.strokeStyle = '#6E4A26'; g.lineWidth = 7; g.beginPath(); g.moveTo(x0 + 16, y + h * 0.55); g.lineTo(x1 - 16, y + h * 0.55); g.stroke();
+  g.fillStyle = lg(g, 0, y, 0, y + 14, [[0, '#B98A50'], [1, '#7A5228']]); g.fillRect(x0, y, x1 - x0, 14); g.fillStyle = 'rgba(255,230,180,.4)'; g.fillRect(x0, y, x1 - x0, 1.6); g.restore();
+}

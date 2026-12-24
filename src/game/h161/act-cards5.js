@@ -104,7 +104,7 @@ export const METZORA_ACT = stationAct({
   model: (lv, n) => makeMetzora({ lv, n }),
   place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
   cam: () => (GOVA1 ? METCAM(K5.nikanor) : K5.cam.gate),
-  build(A, D, S) { S.m = kohenMesh(A, { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; S.m.userData.own7 = true; if (GOVA1) S.men9 = metzoraMen(A, S, K5.nikanor); },
+  build(A, D, S) { S.m = kohenMesh(A, GOVA1 ? { id: 'ole-regel' } : { robe: '#B0A890' }); S.m.position.set(K5.nikanor.x + 1.5, FL, K5.nikanor.z); S.m.rotation.y = -Math.PI / 2; S.m.userData.own7 = true; if (GOVA1) S.men9 = metzoraMen(A, S, K5.nikanor); },
   frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     if (D.phase === 'sprinkle') return 'drop';   // (the palm too: a stroke starts there)

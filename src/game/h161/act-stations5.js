@@ -25,6 +25,7 @@ import { TITLES } from './plan161.js';
 import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh } from '../olam/tnu-props.js';
 import { lampHand } from '../h160/act-stations4.js';   // ── tzevet-10 ──
 
+import { GOVA1 } from '../dmuyot/gova.js'; import { goldMan, GOLDCAM } from './yad161.js';   // ── bamai-3 ──
 const GZ = S5.gazit, KE = S5.ketoret, BK = S5.birkat, MR = S5.menorah, HF = S5.hfloor;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const feed = (X) => { try { return X.M.feed(); } catch (e) { return { q: 1, bed: null, morning: null, today: [], zachu: [] }; } };
@@ -103,9 +104,9 @@ export const TZVIRA_ACT = stationAct({
   stand: KE.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
   model: (lv, n, X) => makeTzvira({ lv, n, q: feed(X).q }),
   place: () => ({ x: KE.x, y: KE.y + 0.4, z: KE.z }),
-  cam: () => (TNUOT ? KNEAR : KE.cam),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.bed = A.box(0.9, 0.04, 0.9, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.6 }), KE.x, KE.y + 0.06, KE.z); S.bed.visible = false; },
-  frame(dt, A, D, S) { S.bed.visible = D.phase !== 'pour' && !TNUOT; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
+  cam: () => (GOVA1 ? GOLDCAM(KE) : TNUOT ? KNEAR : KE.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.bed = A.box(0.9, 0.04, 0.9, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.6 }), KE.x, KE.y + 0.06, KE.z); S.bed.visible = false; if (GOVA1) S.men9 = goldMan(A, S, KE, HF, KT.N, 'tzvira'); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); S.bed.visible = D.phase !== 'pour' && !TNUOT; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
   claim(f, A, D, S) {
     if (D.phase === 'spread' && hitBtn(f, S.br)) { D.bow(); return null; }   // (rule 67 r1 ChatGPT: one tap, not a two-thumb test)
     const c = tzCell(A, f);
@@ -157,10 +158,11 @@ export const HAKTARA_ACT = stationAct({
   stand: KE.stand, quiet: { x0: -130, x1: -60, z0: -10, z1: 10 }, fire: 0.05,
   model: (lv, n, X) => makeHaktara({ lv, n, bed: feed(X).bed }),
   place: () => ({ x: KE.x, y: KE.y + 1, z: KE.z }),
-  cam: (A, D) => (D.phase === 'withdraw' ? (TNUOT ? { eye: [-49, FL + 9.5, -27], aim: [-72, FL + 4.5, -3] } : KE.out) : TNUOT && (D.phase === 'wait' || D.phase === 'pour') ? KNEAR : KE.cam),
+  cam: (A, D) => (D.phase === 'withdraw' ? (TNUOT ? { eye: [-49, FL + 9.5, -27], aim: [-72, FL + 4.5, -3] } : KE.out) : TNUOT && (D.phase === 'wait' || D.phase === 'pour') ? (GOVA1 ? GOLDCAM(KE) : KNEAR) : KE.cam),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); if (TNUOT) { k.position.set(-74 - j * 1.7, HF, 3.4 - j * 3.1); k.rotation.y = Math.PI / 2; } return k; });   // ── tzevet-7 ── (they come out of the Ulam and go down its steps, as the eye outside sees them)
-    S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; },
+    S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; if (GOVA1) S.men9 = goldMan(A, S, KE, HF, KT.N, 'haktara'); },
   frame(dt, A, D, S) {
+    if (S.men9) S.men9(dt, D);
     if (D.phase === 'spoon') { const r = A.has('tilt'), l = A.has('gap'); S.tilt = r ? clamp((r.y0 - r.y) / 150, 0, 1) : 0; if (l) S.gap = clamp(S.gap0 + (l.x - l.x0) / 220, 0, 1); const q = D.spoon(S.tilt, S.gap, dt); if (q === 'scatter' && Math.random() < 0.2) A.buzz(6); }
     if (D.phase === 'withdraw') { S.wt += dt; S.out.forEach((k, j) => { if (TNUOT) { k.userData.own7 = true; if (S.wt < 0.5 + 0.4 * j) { k.userData.dmutAct = 'greet'; return; } k.userData.dmutAct = null; k.position.x = Math.min(-46 - j, k.position.x + dt * (4 + 0.35 * j)); const q = k.position.x; k.position.y = q < -76 ? HF : q > -55 ? FL : HF - (HF - FL) * (q + 76) / 21; k.rotation.y = Math.PI / 2; return; } k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * (8 + j)); k.rotation.y = Math.PI / 2; }); if (S.wt > 2.4) D.withdrawn(); }
     if (D.phase === 'wait') { S.wt += dt; const r = A.has('tilt'); if (r && (r.y0 - r.y) / 150 > 0.2) { if (!S.early) { S.early = 1; D.pour(1, dt); } } else S.early = 0; if (S.wt > 3.8) D.haktar(); }
@@ -205,8 +207,8 @@ export const HAKTARA_ACT = stationAct({
       if (TT) coals(A, KT.N, TT, (x, y) => coalColor(1, (D.lv === 3 ? line[line.length - 1 - y] ?? 1 : 1) * (0.85 + 0.15 * Math.sin(x * 3 + y)), A.t, 1)); else line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
       const hy = Y(D.pos);
       for (const s of S.smoke.slice(-120)) { const y = Y(s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
-      if (TNUOT) { palm(A, cx - 34, hy + 26, 30, -1, { turn: 0.35 }); palm(A, cx + 34, hy + 26, 30, 1, { turn: -0.35 }); } else { A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); }
-      if (S.tilt > 0.05 && D.phase === 'pour') A.seg({ x: cx, y: hy + 20 }, { x: cx, y: hy + 50 }, '#B08040', 2 + 6 * S.tilt);
+      if (S.men9) { /* (his own hands) */ } else if (TNUOT) { palm(A, cx - 34, hy + 26, 30, -1, { turn: 0.35 }); palm(A, cx + 34, hy + 26, 30, 1, { turn: -0.35 }); } else { A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); }
+      if (!S.men9 && S.tilt > 0.05 && D.phase === 'pour') A.seg({ x: cx, y: hy + 20 }, { x: cx, y: hy + 50 }, '#B08040', 2 + 6 * S.tilt);
     }
   },
 });

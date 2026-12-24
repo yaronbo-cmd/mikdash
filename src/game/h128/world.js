@@ -7,6 +7,7 @@
  * corner); the ground under the hero agreeing with what stands (stages.floorHook). The crews at work: masons in the yard, carriers.
  * Every place is the book's (BOOK.s06); every size a size.
  */
+import { OR } from '../olam/tnu-or.js';
 import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK, ringOf } from '../world/grid.js';
 import { ringPlan, CAP, tailX, Q } from './model.js';
@@ -207,22 +208,30 @@ export function wicketMesh(X, k, o = {}) {
   const w = WK.w, h = WK.h, f = -0.04;   // (on the face, toward the Azarah: −x)
   box(X, M.h6dark, f - 0.02, 0, -w / 2 - 0.12, f, h + 0.12, w / 2 + 0.12, g);
   box(X, M.h6bronze, f - 0.2, 0.02, -w / 2, f - 0.02, h, w / 2, g);
-  for (const y of [0.5, h / 2, h - 0.5]) box(X, M.h6bronzeD, f - 0.26, y - 0.08, -w / 2 + 0.06, f - 0.2, y + 0.08, w / 2 - 0.06, g);
+  // (24.12: the long bolt with the rails across it drew one great upright-and-crossbar on the door. Now: four framed panels, two on each
+  //  side, and the bolts run free in the channel between them; nothing crosses a bolt)
+  if (OR) for (const e of [-1, 1]) for (const [y0, y1] of [[0.18, h * 0.36], [h * 0.68, h - 0.18]]) {
+    const z0 = e > 0 ? 0.26 : -w / 2 + 0.1, z1 = e > 0 ? w / 2 - 0.1 : -0.26, t = 0.06;
+    box(X, M.h6bronzeD, f - 0.25, y0, z0, f - 0.2, y0 + t, z1, g); box(X, M.h6bronzeD, f - 0.25, y1 - t, z0, f - 0.2, y1, z1, g);
+    box(X, M.h6bronzeD, f - 0.25, y0, z0, f - 0.2, y1, z0 + t, g); box(X, M.h6bronzeD, f - 0.25, y0, z1 - t, f - 0.2, y1, z1, g);
+    const ros = new T.Mesh(new T.SphereGeometry(0.11, 20, 12), M.h6bronze); ros.scale.x = 0.5; ros.position.set(f - 0.2, (y0 + y1) / 2, (z0 + z1) / 2); g.add(ros);
+  } else for (const y of [0.5, h / 2, h - 0.5]) box(X, M.h6bronzeD, f - 0.26, y - 0.08, -w / 2 + 0.06, f - 0.2, y + 0.08, w / 2 - 0.06, g);
   // the bolts: the upper rises into the lintel, the lower drops into the sill (their travel: 0 open … 1 locked)
   // (o.bold, both wickets in one far frame: the bolt bars thick and bright, so their slide reads at that size — the owner 15.11)
   if (o.bold && !M.h6boltB) M.h6boltB = new T.MeshStandardMaterial({ color: 0xFFD27A, emissive: 0x8A5A10, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.6 });
-  const bz = o.bold ? 0.26 : 0.12, bx0 = o.bold ? f - 0.5 : f - 0.42, bm = o.bold ? M.h6boltB : M.h6bronzeD;
+  if (OR && !M.h6boltI) M.h6boltI = new T.MeshStandardMaterial({ color: 0x8C8378, roughness: 0.42, metalness: 0.75 });   // (iron: the bolt is told from the bronze door)
+  const bz = o.bold ? 0.26 : OR ? 0.09 : 0.12, bx0 = o.bold ? f - 0.5 : f - 0.42, bm = o.bold ? M.h6boltB : OR ? M.h6boltI : M.h6bronzeD;
   const up = box(X, bm, bx0, h * 0.55, -bz, f - 0.26, h - 0.2, bz, g), lo = box(X, bm, bx0, 0.2, -bz, f - 0.26, h * 0.45, bz, g);
   const lintel = box(X, M.h6pass, f - 0.5, h + 0.12, -0.5, f, h + 0.5, 0.5, g); void lintel;
   // the gear between them (its teeth: a toothed wheel), and its cover plate
   // (its axle across the door: a group turned so the wheel's own axis is the world's x; the wheel turns about it, its ten teeth round it)
   const gearG = new T.Group(); gearG.position.set(f - 0.34, h / 2, 0); gearG.rotation.z = Math.PI / 2; g.add(gearG);
-  const gear = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.12, 12), M.h6bronzeD); gearG.add(gear);
+  const gear = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.12, OR ? 32 : 12), M.h6bronzeD); gearG.add(gear);
   const teeth = []; for (let i = 0; i < 10; i++) { const a = i * TAU / 10, t2 = new T.Mesh(X.props.geo.box, M.h6bronzeD); t2.scale.set(0.1, 0.1, 0.07); t2.position.set(Math.cos(a) * 0.32, 0, Math.sin(a) * 0.32); t2.rotation.y = -a; gear.add(t2); teeth.push(t2); }
   const plate = box(X, M.h6bronzeD, f - 0.5, h / 2 - 0.55, -0.42, f - 0.44, h / 2 + 0.55, 0.42, g); plate.visible = !!o.plate;
   // the two ring handles (left = north side seen from the Azarah: the camera faces east, so the left is −z)
-  const ringL = new T.Mesh(new T.TorusGeometry(0.3, 0.05, 6, 18), M.h6bronze); ringL.rotation.y = Math.PI / 2; ringL.position.set(f - 0.55, h * 0.52, -0.55); g.add(ringL);
-  const ringR = new T.Mesh(new T.TorusGeometry(0.3, 0.05, 6, 18), M.h6bronze); ringR.rotation.y = Math.PI / 2; ringR.position.set(f - 0.55, h * 0.52, 0.55); g.add(ringR);
+  const ringL = new T.Mesh(new T.TorusGeometry(0.3, 0.05, OR ? 14 : 6, OR ? 48 : 18), M.h6bronze); ringL.rotation.y = Math.PI / 2; ringL.position.set(f - 0.55, h * 0.52, -0.55); g.add(ringL);
+  const ringR = new T.Mesh(new T.TorusGeometry(0.3, 0.05, OR ? 14 : 6, OR ? 48 : 18), M.h6bronze); ringR.rotation.y = Math.PI / 2; ringR.position.set(f - 0.55, h * 0.52, 0.55); g.add(ringR);
   for (const r of [ringL, ringR]) { const sp = box(X, M.h6bronzeD, -0.03, -0.03, -0.03, 0.03, 0.03, 0.31, r); sp.position.set(0, 0, 0); }
   // a bent tooth (from the save): a tooth of the gear bent askew, dark
   const bent = [o.tooth && o.tooth[0], o.tooth && o.tooth[1]];

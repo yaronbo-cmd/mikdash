@@ -49,7 +49,7 @@ const bx = (X, mat, cx, cy, cz, sx, sy, sz, parent, ry = 0, rz = 0) => {
 export function trestle(X, x, z, w = WD.TW, parent, yaw = 0) {
   const M = mats(X), g = new X.THREE.Group(); g.position.set(x, 0, z); g.rotation.y = yaw;
   bx(X, M.w5trestle, 0, F + WD.TH - 0.07, 0, 0.16, 0.14, w, g);
-  for (const e of [-1, 1]) for (const k of [-1, 1]) bx(X, M.w5trestle, k * 0.18, F + (WD.TH - 0.1) / 2, e * (w / 2 - 0.12), 0.09, WD.TH - 0.08, 0.09, g, 0, -k * 0.32);
+  for (const e of [-1, 1]) for (const k of [-1, 1]) bx(X, M.w5trestle, k * 0.21, F + (WD.TH - 0.1) / 2, e * (w / 2 - 0.12), 0.09, WD.TH - 0.05, 0.09, g, 0, k * 0.32);   // (the feet stand wide and meet under the beam: they stood on their points)
   parent.add(g); return g;
 }
 

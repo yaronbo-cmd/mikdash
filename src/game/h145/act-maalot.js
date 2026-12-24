@@ -63,14 +63,14 @@ export const MAALOT_ACT = {
       });
     }
     // ── tzevet-10 ── (K1-25: a step ten amot long glided to its seat alone) three men behind it lean on it with the player's finger
-    const MEN = [['m0', 'uman-bniya', -3.1], ['m1', 'naar-avoda', -5.3], ['m2', 'uman-bniya', -7.4]];
+    const MEN = [['m0', 'uman-bniya', -4.4], ['m1', 'naar-avoda', -6.5], ['m2', 'uman-bniya', -8.5]];
     function crewOn() {
       if (!OR || S.crew !== undefined) return; try { S.crew = makeCrew(A0, X); for (const [k, id] of MEN) S.crew.man(k, id, 'idle'); } catch (e) { S.crew = null; }
     }
     function crewFrame(dt) {
       const C = S.cur; if (!C || !OR) return; crewOn(); const s = C.s, near = zc + Wd / 2, face = s.face + C.x, mv = S.step === 'in' && C.x > 0.05;
       if (!S.crew) return;
-      MEN.forEach(([k, , dz], i) => { const z = near + dz + C.z * 0.5, x = face + 0.95 + (i % 2) * 0.12, h = Math.max(0, s.top - 0.5 * Math.ceil((x - s.face) / 0.5)); if (z < zc - Wd / 2 + 0.6) return; S.crew.put(k, { x, y: base + h, z }, { x: x - 3, z }); S.crew.act(k, mv || S.aligned > i * 0.1 ? 'push' : 'idle'); });
+      MEN.forEach(([k, , dz], i) => { const z = near + dz + C.z * 0.5, x = face + 0.95 + (i % 2) * 0.12, h = Math.max(0, s.top - 0.5 * Math.ceil((x - s.face) / 0.5)); if (z < zc - Wd / 2 + 0.6) return; S.crew.put(k, { x, y: base + h, z }, { x: x - 3, z }); S.crew.act(k, 'bent')   /* (the step is knee-high: they bend with their hands on it, at rest and in the push) */; });
       S.aligned = Math.max(0, (S.aligned || 0) - dt); S.crew.frame(dt);
     }
     const BTN = () => ({ x: A0.W - 92, y: A0.H - 92, r: 46 });

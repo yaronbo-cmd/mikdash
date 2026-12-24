@@ -6,7 +6,7 @@
  * Each maker gives a function called once a frame. Off with ?gova=0. */
 import { FL, kohenMesh } from './kit159.js';
 import { ambientDmut } from '../dmuyot/index.js';
-import { go, hands, at, ease } from './yad159.js';
+import { go, hands, at, ease } from './yad159.js'; import { wicker } from '../olam/tnu-props.js';
 
 const SP = { resin: '#D99A2C', bark: '#6A3C1C', crystal: '#EDE8DC' };
 export function avtinasMen(A, S, M) {   // M: the mortar's middle { x, z }
@@ -109,5 +109,37 @@ export function chotamotMan(A, S, CT) {
     jug.visible = pour; jug.position.set(bx, FL + 2.25, CT.z + 0.72); jug.rotation.set(-1.25 * tl, 0, 0); H.on = true;
     if (!pour) { flow.visible = false; H.palm = true; H.R.set(k.position.x - 0.5, FL + 1.45, CT.z + 0.85); H.L.set(k.position.x + 0.5, FL + 1.45, CT.z + 0.85); return; }
     H.palm = false; H.R.set(bx + 0.24, FL + 2.5, CT.z + 0.85); H.L.set(bx - 0.24, FL + 2.38, CT.z + 0.85); flow.visible = tl > 0.45; if (flow.visible) { flow.material.color.set(C[S.v] || '#C8A43A'); const a = FL + 2.4, b = FL + 1.75; flow.position.set(bx, (a + b) / 2, CT.z + 0.1); flow.scale.y = a - b; }
+  };
+}
+
+/* ── the thank-offering, the guilt-offering and the birds (cards of rank 3): the owner and the kohen stand face to face and what is
+   given passes between their hands (Menachot 5:6: the kohen's hand under the owner's); the kohen holds the bird at his chest ── */
+export const SCALECAM = (C) => ({ eye: [C.x - 7.4, FL + 4.2, C.z + 6.6], aim: [C.x - 1.5, FL + 1.9, C.z + 0.2] });
+export function todahMen(A, S, C) {
+  const T = A.T, o = S.owner, k = kohenMesh(A), Ho = hands(T, o), Hk = hands(T, k), x = C.x - 1.6, z = C.z + 0.3, bk = wicker(0.42), crust = ['#C98F4E', '#B97B3C', '#DDB374', '#A8652C'].map((c) => new T.MeshStandardMaterial({ color: c, roughness: 0.95 }));
+  const loaves = Array.from({ length: 13 }, (_, i) => { const m = new T.Mesh(new T.SphereGeometry(0.12, 12, 8).scale(1.25, i % 4 === 3 ? 0.7 : 0.32, 1), crust[i % 4]); const a = i * 2.4, r = 0.2 * Math.sqrt(i / 13); m.position.set(Math.cos(a) * r, 0.36 + 0.035 * (i >> 2), Math.sin(a) * r); m.rotation.y = a; bk.add(m); return m; }); void loaves;
+  A.G.add(bk); o.position.set(x + 0.9, FL, z); k.position.set(x - 0.95, FL, z); S.lamb.position.set(x + 1.7, FL, z - 1.7); S.lamb.rotation.y = -Math.PI / 2 - 0.4; let t = 0, ox = 0, oy = 0, u = 0;
+  return (dt, D) => {
+    t += dt; const w = D.phase === 'wave', f = A.has('wave'), last = S.wv && S.wv.dirs[S.wv.dirs.length - 1], tx = w && f ? (last === 'fwd' ? 0.3 : last === 'back' ? -0.3 : 0) : 0, ty = w && f ? (last === 'up' ? 0.55 : last === 'down' ? -0.35 : 0) : 0, q = Math.min(1, dt * 7);
+    ox += (tx - ox) * q; oy += (ty - oy) * q; u += ((D.phase === 'strip' ? 1 : 0) - u) * Math.min(1, dt * 2); go(o, x + 0.9, z, -Math.PI / 2, dt); go(k, x - 0.95, z, Math.PI / 2, dt); o.position.y = k.position.y = FL;
+    const bx = x + (w ? 0 : 0.32 - 0.75 * u), y = FL + 1.78 + oy + 0.02 * Math.sin(t * 1.4); bk.position.set(bx, y - 0.18, z + ox); Ho.palm = Hk.palm = true; Ho.on = u < 0.5; Hk.on = w || u > 0.5;
+    Ho.R.set(bx + 0.12, y - 0.14, z - 0.3 + ox); Ho.L.set(bx + 0.12, y - 0.14, z + 0.3 + ox); Hk.R.set(bx - 0.1, y - 0.2, z + 0.24 + ox); Hk.L.set(bx - 0.1, y - 0.2, z - 0.24 + ox); o.userData.dmutAct = Ho.on ? 'idle' : 'talk';
+  };
+}
+export function ashamMen(A, S, C) {
+  const T = A.T, o = S.owner, k = kohenMesh(A), Ho = hands(T, o), Hk = hands(T, k), x = C.x - 2.4, z = C.z + 0.8, silver = new T.MeshStandardMaterial({ color: '#D5DAE2', metalness: 0.75, roughness: 0.3 }), two = [0, 1].map(() => { const c = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.03, 18), silver); A.G.add(c); return c; }); let t = 0;
+  S.ram.position.set(x, FL, z); S.ram.rotation.y = -Math.PI / 2; o.position.set(x + 0.9, FL, z + 1.1); k.position.set(x - 1.5, FL, z + 0.9);
+  return (dt, D) => {   // the kohen feels the ram's mouth (its teeth tell its years); then the owner shows two silver sela'im on his palm (Leviticus 5:15; Keritot 6:6)
+    t += dt; const age = D.phase === 'age', val = D.phase === 'value'; go(k, age ? x - 1.55 : x - 1.6, z + (age ? 0.75 : 1.1), age ? Math.PI / 2 + 0.7 : Math.PI / 2, dt); go(o, x + (val ? 0.35 : 0.9), z + 1.15, val ? -Math.PI / 2 : Math.PI + 0.5, dt); o.position.y = k.position.y = FL;
+    Hk.on = age; Hk.palm = false; Hk.R.set(x - 0.98, FL + 1.28 + 0.03 * Math.sin(t * 2), z + 0.12); Hk.L.set(x - 0.85, FL + 1.62, z + 0.25); Ho.palm = val; Ho.on = age || val; if (val) { at(o, Ho.R, 0.7, 0.12, 1.92); at(o, Ho.L, 0.7, -0.1, 1.88); } else { Ho.R.set(x + 0.15, FL + 1.62, z + 0.3); Ho.L.set(x + 0.45, FL + 1.6, z + 0.35); }
+    two.forEach((c, i) => { c.visible = val; c.position.set(Ho.R.x - 0.06 + 0.02 * i, Ho.R.y + 0.1 + 0.03 * i, Ho.R.z + 0.05 - 0.1 * i); });
+  };
+}
+export const KINCAM = { eye: [-44.6, 20.4, 18.6], aim: [-37.4, 18, 14.4] };
+export function kinimMan(A, S) {
+  const T = A.T, k = S.k, H = hands(T, k), b = wicker(0.62, true).children.filter((q) => q.name === 'dove')[0], g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } }; b.scale.setScalar(1.25); A.G.add(b); let t = 0;
+  return (dt, D) => {   // he holds it at his chest, one hand under and one over its back; it looks about; for the act itself he goes behind the linen
+    t += dt; const m = D.phase === 'melika', x = m ? -38 : -36.6, z = m ? 12.4 : 15; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m;
+    at(k, H.R, 0.62, 0.16, 1.88); at(k, H.L, 0.66, -0.12, 2.14);
   };
 }

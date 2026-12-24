@@ -9,6 +9,7 @@
  *    blood to its corner and height — chatat LOW at SW (haza'a, then mitzui), olah HIGH at SE (mitzui); the end: olah to the fire,
  *    chatat to the kohanim. */
 import { PB } from '../olam/tnu-pb.js'; import { OR } from '../olam/tnu-or.js'; import { linenScreen } from '../olam/tnu-props.js'; import { altarWall } from '../olam/tnu-sade.js';   // ── tzevet-5 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { SCALECAM, KINCAM, todahMen, ashamMen, kinimMan } from './yad159b.js';   // ── bamai-3 ──
 import { makeTodah, makeAsham, makeKinim, LECHEM, LK4, AS, KN } from './m-cards3.js';
 import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
 
@@ -22,8 +23,9 @@ export const TODAH_ACT = stationAct({
   law: 'ארבעים לחמים, ארבעה מינים',
   model: (lv, n) => makeTodah({ lv, n }),
   place: () => ({ x: K3.scale.x, y: FL + 2, z: K3.scale.z }),
-  cam: () => K3.cam.scale,
-  build(A, D, S) { S.owner = kohenMesh(A, { robe: '#8A6A4A' }); S.owner.position.set(K3.scale.x - 2, FL, K3.scale.z + 1); S.lamb = lambMesh(A); S.lamb.position.set(K3.scale.x - 4, FL, K3.scale.z + 2); },
+  cam: () => (GOVA1 ? SCALECAM(K3.scale) : K3.cam.scale),
+  build(A, D, S) { S.owner = kohenMesh(A, { robe: '#8A6A4A' }); S.owner.position.set(K3.scale.x - 2, FL, K3.scale.z + 1); S.lamb = lambMesh(A); S.lamb.position.set(K3.scale.x - 4, FL, K3.scale.z + 2); if (GOVA1) S.men9 = todahMen(A, S, K3.scale); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     if (D.phase === 'sort') { if (hitBtn(f, S.back)) { const r = D.giveBack(); if (r === 'wrong') A.pop(A.W / 2, 220, 'עוד יש לחמים בסל'); return null; } const q = clusterAt(A, D, f); if (q) { f.data = { id: q.id }; S.drag = { x: f.x, y: f.y - LIFT, q }; return 'cluster'; } return null; }
     if (D.phase === 'teruma') { const t = trayAt(A, f); if (t) D.lift(t); return null; }
@@ -68,9 +70,10 @@ export const ASHAM_ACT = stationAct({
   law: 'איל בן שתי שנים, בשתי סלעים',
   model: (lv, n) => makeAsham({ lv, n }),
   place: (D) => (D.phase === 'blood' || D.phase === 'eat' ? { x: K3.north.x, y: FL + 2, z: K3.north.z } : { x: K3.scale.x, y: FL + 2, z: K3.scale.z }),
-  cam: () => K3.cam.scale,
-  build(A, D, S) { S.ram = lambMesh(A); S.ram.position.set(K3.scale.x - 3, FL, K3.scale.z + 1); S.ram.scale.setScalar(1.2); S.owner = kohenMesh(A, { robe: '#6A5A8A' }); S.owner.position.set(K3.scale.x - 5, FL, K3.scale.z + 2); S.view = 'scale'; },
+  cam: () => (GOVA1 ? SCALECAM(K3.scale) : K3.cam.scale),
+  build(A, D, S) { S.ram = lambMesh(A); S.ram.position.set(K3.scale.x - 3, FL, K3.scale.z + 1); S.ram.scale.setScalar(1.2); S.owner = kohenMesh(A, { robe: '#6A5A8A' }); S.owner.position.set(K3.scale.x - 5, FL, K3.scale.z + 2); S.view = 'scale'; if (GOVA1) S.men9 = ashamMen(A, S, K3.scale); },
   frame(dt, A, D, S, X) {
+    if (S.men9) S.men9(dt, D);
     const v = D.phase === 'place' || D.phase === 'blood' || D.phase === 'eat' ? 'north' : 'scale';
     if (v !== S.view) { S.view = v; const c = K3.cam[v]; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
     S.ram.scale.setScalar(D.ram.age === 2 ? 1.2 : 0.95);
@@ -123,9 +126,9 @@ export const KINIM_ACT = stationAct({
   law: 'מליקה, ופינה אחרת',
   model: (lv, n) => makeKinim({ lv, n }),
   place: (D) => ({ x: -38, y: KN.LINE + FL + 3, z: 10 }),
-  cam: () => K3.cam.birds,
-  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -38, (PB ? A.ground(-38, 14) : FL) + 1.3, 14); if (OR) { const g = linenScreen(A.T, 4.2, 3.4), y0 = S.screen.position.y - 1.3; S.screen.parent.add(g); S.screen.parent.remove(S.screen); S.screen = g; g.position.set(-38, y0, 14); } S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(-36, FL, 16); },
-  frame(dt, A, D, S) { S.screen.visible = D.phase === 'melika'; if (OR) { const m = D.phase === 'melika'; if (m !== S.mel7) { S.mel7 = m; S.k.position.set(m ? -38 : -36, S.k.position.y, m ? 12.6 : 16); if (PB) S.k.position.y = A.ground(S.k.position.x, S.k.position.z); } }   /* (he does it behind the linen, not before it) */ if (D.phase === 'melika') { S.mt = (S.mt || 0) + dt; if (S.mt > 2.2) D.melikaDone(); } },
+  cam: () => (GOVA1 ? KINCAM : K3.cam.birds),
+  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -38, (PB ? A.ground(-38, 14) : FL) + 1.3, 14); if (OR) { const g = linenScreen(A.T, 4.2, 3.4), y0 = S.screen.position.y - 1.3; S.screen.parent.add(g); S.screen.parent.remove(S.screen); S.screen = g; g.position.set(-38, y0, 14); } S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(-36, FL, 16); if (GOVA1) S.men9 = kinimMan(A, S); },
+  frame(dt, A, D, S) { S.screen.visible = D.phase === 'melika'; if (S.men9) S.men9(dt, D); else if (OR) { const m = D.phase === 'melika'; if (m !== S.mel7) { S.mel7 = m; S.k.position.set(m ? -38 : -36, S.k.position.y, m ? 12.6 : 16); if (PB) S.k.position.y = A.ground(S.k.position.x, S.k.position.z); } }   /* (he does it behind the linen, not before it) */ if (D.phase === 'melika') { S.mt = (S.mt || 0) + dt; if (S.mt > 2.2) D.melikaDone(); } },
   claim(f, A, D, S) {
     const b = birdAt(A, D, f);
     if (D.phase === 'sortOwners') { if (b) { D.lens(b.id); S.drag = { b, x: f.x, y: f.y }; return 'bird'; } return null; }

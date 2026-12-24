@@ -1,0 +1,113 @@
+/* ── bamai-3 (25.12.2026) ── h159/yad159b.js — the men of two of the chambers (report 33 §C: "re-direct").
+ *   avtinasMen   both his hands are on a long pestle and the pestle is in the mortar: a tap lifts and drops it, a circle of the finger takes
+ *                it round, a long drag scrapes. The spices lie IN the stone bowl and get smaller with the work (they were drawn on the glass).
+ *   malbishMen   the man who came with the torn garment stands in his plain shirt with his arms out, the dresser before him holds up the very
+ *                garment the child chose, in both hands; when all four are on he stands there in white.
+ * Each maker gives a function called once a frame. Off with ?gova=0. */
+import { FL, kohenMesh } from './kit159.js';
+import { ambientDmut } from '../dmuyot/index.js';
+import { go, hands, at, ease } from './yad159.js';
+
+const SP = { resin: '#D99A2C', bark: '#6A3C1C', crystal: '#EDE8DC' };
+export function avtinasMen(A, S, M) {   // M: the mortar's middle { x, z }
+  const T = A.T, k = S.k, H = hands(T, k), stone = new T.MeshStandardMaterial({ color: '#8C8476', roughness: 0.9 });
+  S.m.children[1].visible = false;
+  const rod = new T.Mesh(new T.LatheGeometry([[0, 0], [0.13, 0.02], [0.17, 0.12], [0.15, 0.3], [0.085, 0.55], [0.075, 1.9], [0.1, 2.02], [0.08, 2.12], [0, 2.14]].map((p) => new T.Vector2(...p)), 18), stone); rod.castShadow = true; A.G.add(rod);
+  k.position.set(M.x + 1.5, FL, M.z + 0.35); k.rotation.y = Math.atan2(-1.5, -0.35);
+  // the spices: 14 pieces of each kind on the bowl's hollow
+  const bits = {}, geo = { resin: new T.IcosahedronGeometry(0.075, 1), bark: new T.TorusGeometry(0.075, 0.026, 6, 10, 3.6), crystal: new T.OctahedronGeometry(0.075) };
+  const bitsOf = (q, n0) => { const g = new T.Group(), m = new T.MeshStandardMaterial({ color: SP[q], roughness: q === 'bark' ? 0.95 : 0.45, emissive: SP[q], emissiveIntensity: 0 }); g.userData.m = m;
+    for (let i = 0; i < 16; i++) { const a = i * 2.4 + n0 * 2.1, r = 0.12 + 0.44 * Math.sqrt(((i * 7 + n0 * 5) % 16) / 16), o = new T.Mesh(geo[q] || geo.resin, m); o.position.set(Math.cos(a) * r, 0.47 + 0.42 * r * r + n0 * 0.03, Math.sin(a) * r); o.rotation.set(i * 1.3, i * 2.1, i); o.castShadow = true; g.add(o); }
+    g.position.set(M.x, FL, M.z); A.G.add(g); return g; };
+  const tip = new T.Vector3(M.x, FL + 0.55, M.z), top = new T.Vector3(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(); let hit = 1, ang = 0, r = 0.1, t = 0;
+  S.pound9 = () => { hit = 0; };
+  return (dt, D) => {
+    t += dt; const f = A.has('pestle'); hit = Math.min(1, hit + dt / 0.42);
+    if (f && f.data) { let e = Math.atan2(-Math.sin(f.data.ang), -Math.cos(f.data.ang)) - ang; e = Math.atan2(Math.sin(e), Math.cos(e)); ang += e * Math.min(1, dt * 12); }   // (the eye looks from the north: right on the screen is west)
+    r += ((f ? 0.36 : 0.12) - r) * Math.min(1, dt * 7);
+    const lift = hit < 0.55 ? 0.62 * ease(hit / 0.55) : 0.62 * (1 - Math.pow((hit - 0.55) / 0.45, 2));
+    tip.set(M.x + Math.cos(ang) * r, FL + 0.5 + 0.3 * r * r + (hit < 1 ? lift : 0), M.z + Math.sin(ang) * r);
+    top.set(M.x + 0.62 + Math.cos(ang) * r * 0.25, tip.y + 2, M.z + 0.14 + Math.sin(ang) * r * 0.25); v.subVectors(top, tip).normalize(); rod.position.copy(tip); rod.quaternion.setFromUnitVectors(up, v);
+    H.R.copy(tip).addScaledVector(v, 1.72); H.L.copy(tip).addScaledVector(v, 1.32); H.axis = v; k.userData.dmutAct = 'idle';
+    const topQ = D.phase === 'grind' ? D.top() : null;
+    (D.pool || []).forEach((q, i) => { const g = bits[q] || (bits[q] = bitsOf(q, i)), n = Math.min(1, D.fine[q] || 0); g.userData.m.emissiveIntensity = q === topQ ? 0.28 + 0.14 * Math.sin(t * 5) : 0; g.children.forEach((o, j) => { o.scale.setScalar(1.15 - 0.85 * n); o.position.x += (Math.cos(ang) * 0.002 * (j % 3 - 1)) * (f ? 1 : 0); }); });
+  };
+}
+
+/** one garment as cloth, held by its two upper corners (the group's origin is between the two hands) */
+function cloth(T, item, W, C) {
+  const g = new T.Group();
+  if (item === 'migbaat') { const m = new T.Mesh(new T.SphereGeometry(0.34, 18, 10, 0, 7, 0, 1.7).scale(1, 0.95, 1), W); m.position.y = 0.02; g.add(m); for (let i = 0; i < 4; i++) { const r = new T.Mesh(new T.TorusGeometry(0.33 - i * 0.04, 0.055, 6, 20), W); r.rotation.set(Math.PI / 2 + 0.12 * (i % 2 ? 1 : -1), 0, 0); r.position.y = 0.02 + i * 0.075; g.add(r); } g.userData.w = 0.36; return g; }
+  const [w, h] = { michnasayim: [0.95, 1.25], ketonet: [1.05, 2.35], avnet: [1.5, 0.24] }[item], q = new T.PlaneGeometry(w, h, 16, 12), P = q.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), u = 0.5 - P.getY(i) / h; P.setX(i, x * (0.8 + 0.4 * u)); P.setZ(i, (0.03 + 0.07 * u) * Math.sin(x * 15) + (item === 'avnet' ? 0.1 * Math.cos(x * 2) : 0)); P.setY(i, P.getY(i) - h / 2 - 0.16 * (1 - 4 * x * x / w / w) * (1 - u)); }
+  if (item === 'michnasayim') { const I = q.index.array, N = []; for (let i = 0; i < I.length; i += 3) { const x = (P.getX(I[i]) + P.getX(I[i + 1]) + P.getX(I[i + 2])) / 3, y = P.getY(I[i]); if (Math.abs(x) < 0.09 && y < -h * 0.42) continue; N.push(I[i], I[i + 1], I[i + 2]); } q.setIndex(N); }
+  q.computeVertexNormals(); const m = new T.Mesh(q, item === 'avnet' ? C : W); m.castShadow = true; g.add(m);
+  if (item === 'ketonet') for (const s of [-1, 1]) { const a = new T.Mesh(new T.CylinderGeometry(0.17, 0.2, 0.95, 10, 1, true), W); a.position.set(s * 0.62, -0.5, 0); a.rotation.z = s * 0.28; a.castShadow = true; g.add(a); }
+  g.userData.w = w / 2 - 0.06; return g;
+}
+export function malbishMen(A, S, M) {
+  const T = A.T, W = new T.MeshStandardMaterial({ color: '#F4EEDD', roughness: 1, side: T.DoubleSide }), C = new T.MeshStandardMaterial({ color: '#5B4596', roughness: 1, side: T.DoubleSide });
+  const k = S.k, H = hands(T, k); k.position.set(M.x, FL, M.z); k.rotation.y = 0.9;
+  const shirt = new T.Group(); shirt.position.copy(k.position); shirt.rotation.y = 0.9; shirt.userData.freeY = true; A.G.add(shirt); ambientDmut(shirt, 'naar-zakan-avoda', 3.5); const Hs = hands(T, shirt);
+  const b = kohenMesh(A, { id: 'kohen-memune' }), Hb = hands(T, b), g = {}; b.rotation.y = 0.9 + Math.PI; at(k, b.position, 1.75, 0, 0);   // (face to face; the eye sees the one's face and the other's shoulder)
+  for (const q of ['michnasayim', 'ketonet', 'avnet', 'migbaat']) { g[q] = cloth(T, q, W, C); g[q].visible = false; A.G.add(g[q]); }
+  let near = 0, last = null, on = -1, t = 0, put = 1, ki = 0, white = 0; const c = new T.Vector3();
+  return (dt, D) => {
+    t += dt; const man = D.cur(), n = man ? man.on.length : 0; if (D.ki !== ki) { ki = D.ki; white = 2.2; on = 0; put = 0; } else if (n > on) { if (on >= 0) put = 0; on = n; }
+    white = D.phase === 'dress' ? Math.max(0, white - dt) : 1; put = Math.min(1, put + dt / 0.7);
+    k.visible = white > 0; shirt.visible = !k.visible;   // (all four on: he stands in white for a moment, then the next man comes)
+    for (const [p, h] of [[k, H], [shirt, Hs]]) { const w = 0.35 + 0.12 * Math.sin(t * 1.3); h.on = !(p === k && D.phase !== 'dress'); at(p, h.R, 0.42, 0.95, 2.0 + w * 0.3); at(p, h.L, 0.42, -0.95, 2.0 + w * 0.3); }
+    const drag = S.drag && S.drag.item, item = drag || (put < 1 ? last : null); if (drag) last = drag;
+    near += ((item ? (drag ? 0.45 : 1) : 0) - near) * Math.min(1, dt * 6);
+    for (const q in g) g[q].visible = q === item;
+    if (item) { const y = { michnasayim: 1.7, ketonet: 2.75, avnet: 1.95, migbaat: 3.0 }[item], o = g[item]; at(b, c, 0.62 + 0.45 * near, 0, y); o.position.copy(c); o.rotation.y = b.rotation.y; const w = o.userData.w; at(b, Hb.R, 0.62 + 0.45 * near, w, y); at(b, Hb.L, 0.62 + 0.45 * near, -w, y); Hb.on = true; }
+    else { at(b, Hb.R, 0.5, 0.3, 1.75); at(b, Hb.L, 0.5, -0.3, 1.75); }
+  };
+}
+
+/** the meal offering (h158/act-mincha.js): nobody stood at the table, and the closing hand was a drawing. Now the kohen stands behind it: he
+ *  pours the oil, sends his right hand down into the flour, closes three fingers, comes up with the kometz, burns it on the altar; and
+ *  the three who eat the rest come on their feet. o: { C, vessel, flour, deep, kohanim, tray, drag(), TB, PY, TOP } */
+export function minchaMen(A, o) {
+  const T = A.T, { C, TB, PY, TOP } = o, k = kohenMesh(A), H = hands(T, k), wh = new T.MeshStandardMaterial({ color: '#F4EEDF', roughness: 1 }), clay = new T.MeshStandardMaterial({ color: '#B9774A', roughness: 0.85 });
+  const jug = new T.Mesh(new T.LatheGeometry([[0, 0], [0.13, 0], [0.24, 0.16], [0.26, 0.32], [0.18, 0.5], [0.08, 0.6], [0.08, 0.72], [0.12, 0.76]].map((p) => new T.Vector2(...p)), 20), clay); jug.material.side = T.DoubleSide; jug.castShadow = true; A.G.add(jug);
+  const oil = new T.Mesh(new T.CylinderGeometry(0.02, 0.028, 1, 7), new T.MeshStandardMaterial({ color: '#C8A43A', roughness: 0.25 })); A.G.add(oil);
+  const fist = new T.Mesh(new T.SphereGeometry(0.13, 12, 8).scale(1.2, 0.8, 1), wh); A.G.add(fist);
+  const drops = []; for (let i = 0; i < 9; i++) { const d = new T.Mesh(new T.SphereGeometry(0.022, 5, 4), wh); A.G.add(d); drops.push(d); }
+  const yTop = FL + 1 + o.deep * 0.55 + 0.3, s0 = { x: TB.x - 0.15, z: TB.z - 1.85 }, fire = { x: PY.x + 3.1, z: PY.z + 2.2 }; let t = 0, x = 0, y = 0.8, ph = '', on = null;
+  k.position.set(s0.x, FL, s0.z); k.rotation.y = 0;
+  o.kohanim.forEach((q, i) => { q.position.set(TB.x - 15 - i * 1.5, FL, TB.z + 5 + i); });
+  return (dt) => {
+    t += dt; if (C.phase !== ph) { ph = C.phase; on = null; } const burn = ph === 'burn', dr = o.drag();
+    if (burn) { if (k.position.y < TOP - 1) k.position.set(fire.x, TOP, fire.z); k.rotation.y = Math.atan2(PY.x - fire.x, PY.z - fire.z); } else if (k.position.y > TOP - 1) k.position.set(s0.x, FL, s0.z);
+    k.userData.dmutAct = 'idle'; H.on = true; H.palm = false;
+    const v = A.scr(TB.x, FL + 1.4, TB.z), px = dr && !burn ? Math.max(-0.9, Math.min(0.9, (v.x - dr.x) / 160)) : 0.5, near = dr ? Math.max(0, 1 - Math.hypot(dr.x - v.x, dr.y - v.y) / 150) : 0;   // (he faces the eye: his left is the screen's right)
+    jug.visible = ph === 'oil'; oil.visible = jug.visible && near > 0.45; fist.visible = ['wipe', 'gather', 'burn'].includes(ph) || (ph === 'kemitza' && C.depth > 0.3 && y > 0.25); for (const d of drops) d.visible = ph === 'wipe' || (ph === 'kemitza' && C.zone() === 'more');
+    if (ph === 'oil') {
+      x += ((dr ? -px : -1.15) - x) * Math.min(1, dt * 9); const hx = TB.x + x, hy = yTop + 0.55 + 0.25 * (1 - near); jug.position.set(hx, hy, TB.z - 0.45); jug.rotation.set(1.35 * near, 0, 0);
+      H.R.set(hx - 0.25, hy + 0.32, TB.z - 0.5); H.L.set(hx + 0.24, hy + 0.2, TB.z - 0.5); const a = hy + 0.12, b = yTop - 0.05; oil.position.set(hx, (a + b) / 2, TB.z + 0.24); oil.scale.y = Math.max(0.01, a - b); return;
+    }
+    if (ph === 'kemitza') { y += ((C.depth > 0 ? 0.42 - 0.95 * Math.min(1, C.depth) : 0.7) - y) * Math.min(1, dt * 12); H.R.set(TB.x - 0.1, yTop + y, TB.z - 0.35); H.L.set(TB.x + 0.95, yTop + 0.12, TB.z - 0.85); }
+    else if (ph === 'wipe' || ph === 'gather') { y += (0.85 - y) * Math.min(1, dt * 5); H.R.set(TB.x - 0.15, yTop + y, TB.z - 0.6); if (ph === 'wipe') H.L.set(TB.x + 0.08 + 0.1 * Math.sin(t * 5), yTop + y + 0.18, TB.z - 0.55); else H.L.set(TB.x + 0.7 - 0.45 * Math.max(0, Math.sin(t * 2.4)), yTop + 0.08 + 0.7 * Math.max(0, Math.sin(t * 2.4)), TB.z - 0.6); }
+    else if (burn) { at(k, H.R, 1.25, 0.12, 1.75 + 0.06 * Math.sin(t * 2)); at(k, H.L, 0.9, -0.3, 1.7); }
+    else if (ph === 'which') { H.R.set(TB.x - 0.75, FL + 1.12, TB.z - 1.1); H.L.set(TB.x + 0.55, FL + 1.12, TB.z - 1.1); H.palm = true; }
+    else { H.R.set(o.tray.position.x - 0.7, o.tray.position.y + 0.35, o.tray.position.z - 0.35); H.L.set(TB.x + 0.8, FL + 1.12, TB.z - 1.1); if (ph !== 'rest') H.on = false; }
+    fist.position.copy(H.R); fist.position.y -= 0.05;
+    drops.forEach((d, i) => { const u = (t * 1.6 + i / 9) % 1; d.position.set(H.R.x + 0.1 * Math.sin(i * 5), H.R.y - 0.1 - u * u * Math.max(0.05, H.R.y - yTop), H.R.z + 0.08 * Math.cos(i * 7)); });
+    if (ph === 'rest' || ph === 'done') o.kohanim.forEach((q, i) => { q.visible = true; go(q, TB.x + 1.2 + i * 1.7 - 2.6, TB.z + 2.6 + (i === 1 ? 0.5 : 0), Math.PI - 0.25 * (i - 1), dt, i === 1 ? 'signal' : 'idle', 3.6); });
+  };
+}
+
+/** the chamber of the seals: Yochanan's man stands behind his table and pours from the jug in his two hands into the measure the finger holds */
+export function chotamotMan(A, S, CT) {
+  const T = A.T, k = S.k, H = hands(T, k), clay = new T.MeshStandardMaterial({ color: '#B9774A', roughness: 0.85, side: T.DoubleSide }), jug = new T.Mesh(new T.LatheGeometry([[0, 0], [0.13, 0], [0.24, 0.16], [0.26, 0.32], [0.18, 0.5], [0.08, 0.6], [0.08, 0.72], [0.12, 0.76]].map((p) => new T.Vector2(...p)), 20), clay); jug.castShadow = true; A.G.add(jug);
+  const C = { solet: '#F4EEDF', shemen: '#C8A43A', yayin: '#7A1A3A' }, flow = new T.Mesh(new T.CylinderGeometry(0.025, 0.035, 1, 7), new T.MeshStandardMaterial({ roughness: 0.4 })); A.G.add(flow); let x = 0.2, tl = 0;
+  k.position.set(CT.x + 0.6, FL, CT.z + 1.75); k.rotation.y = Math.PI;
+  return (dt, D) => {
+    const pour = D.phase === 'pour', f = A.has('pour'), i = S.v ? ['solet', 'shemen', 'yayin'].indexOf(S.v) : -1, want = i >= 0 ? 0.2 + i * 1.3 : x, bx = CT.x + x; x += (want - x) * Math.min(1, dt * 7);
+    tl += ((f && i >= 0 ? 0.25 + 1.15 * Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0) - tl) * Math.min(1, dt * 9); k.position.x = Math.max(CT.x + 0.4, Math.min(CT.x + 2.6, bx)); k.userData.dmutAct = 'idle';
+    jug.visible = pour; jug.position.set(bx, FL + 2.25, CT.z + 0.72); jug.rotation.set(-1.25 * tl, 0, 0); H.on = true;
+    if (!pour) { flow.visible = false; H.palm = true; H.R.set(k.position.x - 0.5, FL + 1.45, CT.z + 0.85); H.L.set(k.position.x + 0.5, FL + 1.45, CT.z + 0.85); return; }
+    H.palm = false; H.R.set(bx + 0.24, FL + 2.5, CT.z + 0.85); H.L.set(bx - 0.24, FL + 2.38, CT.z + 0.85); flow.visible = tl > 0.45; if (flow.visible) { flow.material.color.set(C[S.v] || '#C8A43A'); const a = FL + 2.4, b = FL + 1.75; flow.position.set(bx, (a + b) / 2, CT.z + 0.1); flow.scale.y = a - b; }
+  };
+}

@@ -8,6 +8,8 @@
  *    lamb picks it. The lamb checked in the chamber yesterday stands apart with its tag.
  *  · THE GOLD CUP: LEFT holds the cup in the ring at the lamb's mouth while it drinks.
  *  · THE THREE BLASTS at the upper gate: RIGHT taps on the memune's sign; three rings of sound spread over the city. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { barkaiMen } from './yad158.js';   // ── bamai-3 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { east, floorAt } from '../olam/tnu-barkai.js';   // ── tzevet-10 ──
 import { zmanHold } from '../olam/tnu-zman.js';
@@ -30,7 +32,7 @@ export const BARKAI_ACT = {
     const link = X.M.link ? X.M.link() : {};
     const D = makeBarkai({ lv, n: visitOf(X, 'barkai'), checked: !!link.tlaim });
     { const d = midGet({ X }, 'barkai'); if (d) D.restore(d); }
-    let ev = 0, dawnM = null, hebronM = null, moonM = null, fireM = null, clouds = [], lambs = [], cur = 1, tor = null, cupAt = null, waves = [], camPh = '', fov0 = null, memune = null, E = null, look2 = [];
+    let ev = 0, dawnM = null, hebronM = null, moonM = null, fireM = null, clouds = [], lambs = [], cur = 1, tor = null, cupAt = null, waves = [], camPh = '', fov0 = null, memune = null, E = null, men9 = null, look2 = [];
     const H = (() => { const d = dirOf(BK.HEBRON); return { x: B.eye[0] + d.x * B.far, z: B.eye[2] + d.z * B.far }; })();
     const def = {
       build(A) {
@@ -48,6 +50,7 @@ export const BARKAI_ACT = {
         D.lambs.forEach((q, i) => { const l = lambMesh(A, { old: true }); l.position.set(TL.x - 4 + i * 4 + (q.pre ? 3 : 0), FL, TL.z + (q.pre ? 4 : 0)); l.rotation.y = -Math.PI / 2; lambs.push(l); });
         memune = kohenMesh(A); memune.position.set(SH.x - 3, FL, SH.z + 3); memune.visible = false;
         { const l = new A.T.PointLight('#FFD9A0', 45, 18, 1.6); l.position.set(TL.x, FL + 6, TL.z + 2); A.G.add(l); }   // (the probe: the three lambs were shadows; the chamber's lamp over them)
+        if (GOVA1) men9 = barkaiMen(A, { D, eye: B.eye, floor: (x, z) => floorAt(T, A.G, x, B.eye[1], z), lambs, cur: () => cur, SH });   // ── bamai-3 ──
         A.stand = { x: TL.x, z: TL.z };
         quiet(true, { x0: -40, x1: 0, z0: -70, z1: 10 });
         try { fov0 = X.camera.fov; } catch (e) { fov0 = null; }
@@ -78,7 +81,7 @@ export const BARKAI_ACT = {
       },
       up(f, A) { if (f.role === 'torch') tor = null; if (f.role === 'cup') { cupAt = null; D.cup(false); } },
       frame(dt, A) {
-        D.tick(dt);
+        D.tick(dt); if (men9) men9(dt);
         if (D.phase === 'barkai') {
           try { X.track(B.eye, aimOf(), 9); X.camera.fov = 52 / D.zoom; X.camera.updateProjectionMatrix(); } catch (e) { /* */ }
           dawnM.material.opacity = Math.min(0.95, D.dawn * 1.1); dawnM.material.color.setRGB(0.16 + 0.8 * D.dawn, 0.16 + 0.5 * D.dawn, 0.33 + 0.2 * D.dawn);
@@ -121,7 +124,7 @@ export const BARKAI_ACT = {
           if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const r = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const r2 = D.lambs[nb] && !D.lambs[nb].pre ? D.lens(nb, s, sideOf(nb)) : null; { const w = worldSpot(cur, s), fq = A.scr(w.x, w.y, w.z); pairLens(A, tor.x, tor.y, ICON[s], !!r.mum, r.mum ? BMUM[r.mum].name : 'השוו: זה מול השכן', !!(r2 && r2.mum), fq); } } }
           A.text(lv === 3 ? 'יש מום שרואים רק מצד אחד: סובבו (שמאל)' : 'מי מהם תמים? השוו פרט מול פרט', A.W / 2, 150, { px: 15 });
         }
-        if (D.phase === 'cup') { const r = ringAt(A); A.disc(r.x, r.y, 48, D.cupIn ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.1)', '#FFD24A', 3); A.text('🏆', cupAt ? cupAt.x : r.x - 90, cupAt ? cupAt.y : r.y + 60, { px: 34, stroke: false }); A.rr(A.W / 2 - 80, 170, 160, 10, 5, 'rgba(30,20,10,.5)'); A.rr(A.W / 2 - 80, 170, 160 * Math.min(1, D.hold / BK.HOLD), 10, 5, '#FFD24A'); A.text('הטלה שותה רק כשהכוס יציבה', A.W / 2, 150, { px: 15 }); }
+        if (D.phase === 'cup') { const r = ringAt(A); A.disc(r.x, r.y, 48, D.cupIn ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.1)', '#FFD24A', 3); if (!men9) A.text('🏆', cupAt ? cupAt.x : r.x - 90, cupAt ? cupAt.y : r.y + 60, { px: 34, stroke: false }); A.rr(A.W / 2 - 80, 170, 160, 10, 5, 'rgba(30,20,10,.5)'); A.rr(A.W / 2 - 80, 170, 160 * Math.min(1, D.hold / BK.HOLD), 10, 5, '#FFD24A'); A.text('הטלה שותה רק כשהכוס יציבה', A.W / 2, 150, { px: 15 }); }
         if (D.phase === 'blast') {
           const s = A.scr(memune.position.x, FL + 3.4, memune.position.z); if (D.sign) { A.disc(s.x, s.y, 30 + 6 * Math.sin(A.t * 10), 'rgba(255,210,90,.3)', '#FFD24A', 4); A.text('תקעו!', s.x, s.y - 44, { px: 18, c: '#FFE9A0' }); }
           for (const w of waves) if (w.t < 2) A.disc(A.W / 2, A.H / 2, 40 + w.t * 260, null, `rgba(255,233,160,${Math.max(0, 0.8 - w.t * 0.4)})`, 4);

@@ -12,6 +12,7 @@
  *  · יג הפך: the overturned oil chamber — tap a jug to lift it (the wax shows), tap again for the lens (the seal), "זה הפך". Then drag oil
  *    from the jug to each of the seven iron spits and tap to light. Then drag the defiled stones to the chamber's door, rub a finger over
  *    each new stone (a flaw buzzes), and drag the whole ones onto the course. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { torchMesh, onStand } from '../h157/kit157.js';
 import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
@@ -127,10 +128,29 @@ function field3(A) {
   const zero = new THREE.Matrix4().makeScale(0, 0, 0); let sw = 0;
   W.frame = (dt, D) => {
     for (const q of W.m) { const up = D.busy > 0.15; if (up !== q.up) { q.t += dt; if (q.t > q.ph) { q.up = up; q.t = 0; } } else q.t = 0; q.k.userData.dmutAct = q.up ? 'cheer' : 'idle'; }
-    W.k.userData.dmutAct = D.phase === 'reap' ? 'bent' : D.busy > 0.15 ? 'signal' : 'idle';
+    if (GOVA1) reaper9(A, W, D, dt, cx, cz, gy); else W.k.userData.dmutAct = D.phase === 'reap' ? 'bent' : D.busy > 0.15 ? 'signal' : 'idle';
     if (D.swings > sw) { sw = D.swings; const x0 = cx - 4.5 + (sw - 1) * 3; W.o.forEach(([x, z], i) => { if (x > x0 && x < x0 + 3 && z > cz - 3) { a.setMatrixAt(i, zero); b.setMatrixAt(i, zero); } }); a.instanceMatrix.needsUpdate = b.instanceMatrix.needsUpdate = true; if (W.bk[sw - 1]) W.bk[sw - 1].visible = true; }
   };
   return W;
+}
+
+/** ── bamai-2 ── the reaper's hands: he bent with nothing in them. The sickle is in his right, the left holds the bunch; the finger's stroke is
+ *  the sickle's stroke, and after each he steps on to the next patch */
+function reaper9(A, W, D, dt, cx, cz, gy) {
+  const T = THREE, k = W.k; let S = W.r9;
+  if (!S) {
+    const iron = new T.MeshStandardMaterial({ color: '#8C9096', roughness: 0.35, metalness: 0.9, side: T.DoubleSide }), wood = new T.MeshStandardMaterial({ color: '#7E5530', roughness: 0.8 }), g = new T.Group(), P = [], I = [];
+    for (let i = 0; i <= 18; i++) { const u = i / 18, a = -0.35 + 3.0 * u, r = 0.52, w = 0.085 * Math.sin(Math.PI * Math.min(1, 0.2 + 0.8 * (1 - u))); P.push(Math.sin(a) * r, 0, r - Math.cos(a) * r, Math.sin(a) * (r - w), 0.004, r - Math.cos(a) * (r - w)); if (i) { const q = i * 2; I.push(q - 2, q - 1, q, q, q - 1, q + 1); } }
+    const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setIndex(I); b.computeVertexNormals(); g.add(new T.Mesh(b, iron)); const h = new T.Mesh(new T.CylinderGeometry(0.045, 0.055, 0.42, 10).rotateX(Math.PI / 2), wood); h.position.set(-0.16, 0, -0.2); h.rotation.y = 0.35; g.add(h); A.G.add(g);
+    const sh = new T.Group(), st = new T.MeshStandardMaterial({ color: '#CDAE58', roughness: 1 }); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.018 * Math.sqrt(i), m = new T.Mesh(new T.CylinderGeometry(0.01, 0.014, 1.5, 4), st); m.position.set(Math.cos(a) * r, 0.35, Math.sin(a) * r); m.rotation.set(Math.sin(a) * r * 2.2, 0, -Math.cos(a) * r * 2.2); sh.add(m); } A.G.add(sh);
+    S = W.r9 = { g, sh, R: new T.Vector3(), L: new T.Vector3(), t: 1, n: 0, on: false }; k.userData.own7 = true; k.userData.dmutReach = () => (S.on ? S : null);
+  }
+  if (D.swings > S.n) { S.n = D.swings; S.t = 0; } S.t = Math.min(1, S.t + dt / 0.6);
+  const reap = D.phase === 'reap', x = reap ? cx - 3 + 3 * Math.min(2, S.t < 0.7 ? Math.max(0, S.n - 1) : S.n) : cx, p = k.position, d = x - p.x, m = Math.abs(d) > 0.1; p.x += Math.sign(d) * Math.min(Math.abs(d), dt * 2.6); p.y = gy(p.x, p.z);
+  k.rotation.y = m ? Math.sign(d) * Math.PI / 2 : Math.PI; k.userData.dmutAct = m ? null : !reap && D.busy > 0.15 ? 'signal' : 'idle'; S.on = !m && (reap || !(D.busy > 0.15)); S.g.visible = S.sh.visible = true; S.sh.scale.setScalar(S.n ? 1 : 0.001);
+  const f = A.has('sickle'), w = f ? Math.min(1, Math.max(0, (f.y - f.y0) / 120)) : 0, s = S.t < 1 ? Math.sin(Math.PI * S.t) : 0, u = reap ? -0.55 * w + 1.15 * s : 0;   // (drawn back with the finger, through the stalks when it lets go)
+  const X = p.x, Z = p.z, y = p.y, low = reap ? 0.95 : 2.0; if (m) { const c = Math.sign(d); S.g.position.set(X, y + 1.5, Z + 0.42 * c); S.sh.position.set(X, y + 1.6, Z - 0.42 * c); return; }
+  S.g.position.set(X + 0.5 - 0.85 * Math.max(0, u) - 0.6 * Math.min(0, u), y + low + 0.1 * Math.abs(u), Z - 0.85 + 0.35 * Math.min(0, u)); S.g.rotation.set(0.05, Math.PI - 0.5 + 1.3 * u, 0); S.R.set(S.g.position.x + 0.1, S.g.position.y + 0.02, S.g.position.z + 0.2); S.L.set(X - 0.38, y + low + 0.3, Z - 0.92); S.sh.position.copy(S.L);
 }
 
 /* ───────── יא העומר ───────── */
@@ -139,7 +159,7 @@ export const OMER_ACT = stationAct({
   stand: { x: 40, z: 40 }, quiet: false,
   model: (lv, n) => makeOmer({ lv, n }),
   place: () => ({ x: 0, y: 30, z: 0 }),
-  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } if (OR10) globalThis.__EYE10 = { k: 'omer', y: Math.max(y, A.ground(OF7[0] + 7, OF7[1] + 18)) + 3 }; return { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
+  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } if (OR10) globalThis.__EYE10 = { k: 'omer', y: Math.max(y, A.ground(OF7[0] + 7, OF7[1] + 18)) + 3 }; return GOVA1 ? { eye: [OF7[0] + 10.5, y + 6, OF7[1] + 6], aim: [OF7[0] - 1.5, y + 2.1, OF7[1] - 0.2] } : { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
   build(A, D, S) { S.sw = 0; if (TNUOT) S.f3 = field3(A); },
   claim(f, A, D, S) {
     if (D.phase === 'call') { if (hitBtn(f, S.ask)) { const r = D.ask(); A.snd(r === 'hen' ? 'fanfare' : 'thud'); } return null; }

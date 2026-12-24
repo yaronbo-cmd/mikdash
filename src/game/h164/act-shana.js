@@ -18,6 +18,7 @@ import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
 import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
 import * as THREE7 from 'three';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { table, tablet, beam, portal, shelf, trestle } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7, 10 ──
@@ -78,7 +79,7 @@ export const SHOEVA_ACT = stationAct({
   model: (lv, n, X) => makeShoeva({ lv, n, day: feed164(X).day }),
   place: () => ({ x: SV.menorah.x, y: 30, z: SV.menorah.z }),
   /* ── tzevet-9 ── the young kohen climbs the menorah's own ladder (temple.js LAD7), and the camera climbs with him */
-  cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] } : D.phase === 'juggle' ? SV.cam : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
+  cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? (GOVA1 ? { eye: [p.x + 4.5, p.y + 5.2, p.z + 11.5], aim: [p.x - 0.6, p.y + 2.2, p.z] } : { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] }) : D.phase === 'juggle' ? SV.cam : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
   build(A, D, S) {
     S.f10 = feast(A);
     S.k = kohenMesh(A, { id: TNUOT ? 'naar-kehuna' : undefined }); S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2);
@@ -112,6 +113,11 @@ export const SHOEVA_ACT = stationAct({
       const on = D.phase !== 'juggle', want = D.phase === 'climb' ? D.rung / D.rungs : 1, d = want - S.y7; S.y7 += Math.sign(d) * Math.min(Math.abs(d), dt * 0.09 * Math.max(1, Math.abs(d) * 9));
       if (on) { S.at7(S.y7); S.k.userData.dmutAct = Math.abs(d) > 0.002 ? 'climb' : 'idle'; } else { S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2); S.k.rotation.y = 0.8; }
       S.jar7.visible = D.phase === 'climb' || D.phase === 'pour'; const p = S.k.position; S.jar7.position.set(p.x + 0.35, p.y + 2.1, p.z + 1.05); S.jar7.rotation.x = D.phase === 'climb' ? 0.7 * Math.sin(D.sw) : 0;
+      if (GOVA1) {   // ── bamai-2 ── (he went up with both arms hanging and the jar floated at his hip: it is on his left shoulder, the left hand on it, the right goes from rung to rung; at the top both hands tip it)
+        const c = S.h9 || (S.h9 = { R: new THREE7.Vector3(), L: new THREE7.Vector3(), y: p.y + 2.9, k: 0 }); if (!S.k.userData.dmutReach) S.k.userData.dmutReach = () => (S.jar7.visible ? c : null); S.jar7.scale.setScalar(0.72);
+        if (D.phase === 'climb') { const w = 0.16 * Math.sin(D.sw), ry = Math.ceil((p.y + 2.35) / 0.9) * 0.9; c.y += (ry - c.y) * Math.min(1, dt * 7); S.jar7.position.set(p.x + 0.12, p.y + 3.92, p.z + 0.62 + w); S.jar7.rotation.set(w * 1.6, 0, 0); c.R.set(p.x - 0.6, c.y, p.z - 0.3); c.L.set(p.x - 0.12, p.y + 3.42, p.z + 0.78 + w); }
+        else { c.k += ((A.has('tilt') ? 1 : 0) - c.k) * Math.min(1, dt * 5); S.jar7.position.set(p.x - 0.78 - 0.1 * c.k, p.y + 3.2 + 0.1 * c.k, p.z); S.jar7.rotation.set(0, 0, 0.15 + 1.35 * c.k); S.jar7.updateMatrixWorld(); S.jar7.localToWorld(c.R.set(0, -0.5, -0.42)); S.jar7.localToWorld(c.L.set(0, -0.7, 0.42)); }
+      }
     }
     if (D.phase === 'climb') D.time(dt, { hold: !!(A.has('gripL') && A.has('gripR')) });
     else if (D.phase === 'pour') { D.pour(!!A.has('tilt')); D.time(dt); }

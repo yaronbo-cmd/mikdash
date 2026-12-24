@@ -16,6 +16,8 @@ import { tableMesh, bowlMesh, mound } from '../olam/tnu-props.js';
 import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-8 ──
 import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZES, SAM, AV } from './m-lishkot3.js';
 import { makeShayara, SY } from './m-shayara.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { avtinasMen, malbishMen, chotamotMan } from './yad159b.js';   // ── bamai-3 ──
 import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
 
 const CT = S3.chotamot, MB = S3.malbish, AT = S3.avtinas;
@@ -29,8 +31,8 @@ export const CHOTAMOT_ACT = stationAct({
   model: (lv, n) => makeChotamot({ lv, n }),
   place: () => ({ x: CT.x, y: FL + 2, z: CT.z }),
   cam: () => CT.cam,
-  build(A, D, S) { if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.35); t.position.set(CT.x, FL, CT.z); A.G.add(t); [['#F4EEDF', 0.55], ['#C8A43A', 0], ['#7A1A3A', 0]].forEach(([c, up], i) => { const b = bowlMesh(A.T, 0.52, 0.62, '#D8DEE6'), q = mound(A.T, 0.44, up ? 0.2 : 0.01, c, i + 1, up ? 0.1 : 0); q.position.y = 0.42; b.add(q); b.position.set(CT.x + 0.2 + i * 1.3, FL + 1.35, CT.z + 0.2); A.G.add(b); }); } else A.box(5, 1, 2.2, A.mat('#8A6A4A', { flatShading: true }), CT.x, FL + 0.5, CT.z); S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(CT.x - 3, FL, CT.z + 1.5); },
-  frame(dt, A, D, S) { const f = A.has('pour'); if (f && S.v) D.pour(S.v, Math.max(0, Math.min(1, (f.y0 - f.y) / 140)), dt); },
+  build(A, D, S) { if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.35); t.position.set(CT.x, FL, CT.z); A.G.add(t); [['#F4EEDF', 0.55], ['#C8A43A', 0], ['#7A1A3A', 0]].forEach(([c, up], i) => { const b = bowlMesh(A.T, 0.52, 0.62, '#D8DEE6'), q = mound(A.T, 0.44, up ? 0.2 : 0.01, c, i + 1, up ? 0.1 : 0); q.position.y = 0.42; b.add(q); b.position.set(CT.x + 0.2 + i * 1.3, FL + 1.35, CT.z + 0.2); A.G.add(b); }); } else A.box(5, 1, 2.2, A.mat('#8A6A4A', { flatShading: true }), CT.x, FL + 0.5, CT.z); S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(CT.x - 3, FL, CT.z + 1.5); if (GOVA1 && TNUOT) S.men9 = chotamotMan(A, S, { x: CT.x, z: CT.z }); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); const f = A.has('pour'); if (f && S.v) D.pour(S.v, Math.max(0, Math.min(1, (f.y0 - f.y) / 140)), dt); },
   claim(f, A, D, S) {
     if (D.phase === 'pour') { const v = vesAt(A, f); if (v && !D.portion().graded[v]) { S.v = v; return 'pour'; } return null; }
     if (D.phase === 'table') { if (hitBtn(f, S.hek)) { res(A, D.settle('hekdesh')); return null; } if (hitBtn(f, S.yoc)) { res(A, D.settle('yochanan')); return null; } const s = tableAt(A, D, f, 'seals'); if (s) { S.line = { s, x: f.x, y: f.y }; return 'link'; } return null; }
@@ -87,8 +89,8 @@ export const MALBISH_ACT = stationAct({
   model: (lv, n) => makeMalbish({ lv, n }),
   place: () => ({ x: MB.x, y: FL + 2, z: MB.z }),
   cam: () => MB.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MB.x, FL, MB.z); if (TNUOT) { wardrobe(A, MB.x - 1.8, MB.z); S.k.rotation.y = 1.5; return; } S.post = A.box(0.2, 3.4, 0.2, A.mat('#8A6A3A'), MB.x + 1.4, FL + 1.7, MB.z); },
-  frame(dt, A, D, S) { const k = D.cur(); if (k && TNUOT) { S.k.scale.setScalar(0.88 + 0.12 * k.h); } else if (k) { S.k.scale.set(0.85 + 0.12 * k.g, 0.85 + 0.12 * k.h, 0.85 + 0.12 * k.g); } },
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MB.x, FL, MB.z); if (TNUOT) { wardrobe(A, MB.x - 1.8, MB.z); if (GOVA1) { S.men9 = malbishMen(A, S, { x: MB.x, z: MB.z }); return; } S.k.rotation.y = 1.5; return; } S.post = A.box(0.2, 3.4, 0.2, A.mat('#8A6A3A'), MB.x + 1.4, FL + 1.7, MB.z); },
+  frame(dt, A, D, S) { if (S.men9) { S.men9(dt, D); return; } const k = D.cur(); if (k && TNUOT) { S.k.scale.setScalar(0.88 + 0.12 * k.h); } else if (k) { S.k.scale.set(0.85 + 0.12 * k.g, 0.85 + 0.12 * k.h, 0.85 + 0.12 * k.g); } },
   claim(f, A, D, S) {
     if (D.phase === 'dress') { const t = tileAt(A, f); if (t) { S.drag = { ...t, x: f.x, y: f.y - LIFT }; return 'garb'; } return null; }
     if (D.phase === 'wicks') { const i = D.kohanim.findIndex((k) => !k.worn); if (i >= 0) { S.drag = { worn: i, x: f.x, y: f.y - LIFT }; return 'worn'; } }
@@ -154,12 +156,12 @@ export const AVTINAS_ACT = stationAct({
   model: (lv, n) => makeAvtinas({ lv, n }),
   place: () => ({ x: AT.door.x, y: FL + 2, z: AT.door.z }),
   // ── tzevet-10 ── (the mortar hung over the crew like a picture on a wall: the eye comes over the real one, and they stand round it)
-  cam: () => (TNUOT ? { eye: [AT.door.x, FL + 7.2, AT.door.z - 4.7], aim: [AT.door.x, FL + 1.05, AT.door.z - 2] } : AT.cam),
+  cam: () => (GOVA1 ? { eye: [AT.door.x - 0.6, FL + 5.6, AT.door.z - 7.2], aim: [AT.door.x + 0.35, FL + 1.35, AT.door.z - 1.9] } : TNUOT ? { eye: [AT.door.x, FL + 7.2, AT.door.z - 4.7], aim: [AT.door.x, FL + 1.05, AT.door.z - 2] } : AT.cam),
   build(A, D, S, X) {
     S.k = kohenMesh(A);
-    if (TNUOT) { S.m = mortar3(A.T); A.G.add(S.m); S.m.position.set(AT.door.x, FL, AT.door.z - 2); S.k.position.set(AT.door.x + 2.1, FL, AT.door.z - 1.6); S.k.rotation.y = -Math.PI / 2 - 0.2; S.k.userData.dmutAct = 'bent work'; }
+    if (TNUOT) { S.m = mortar3(A.T); A.G.add(S.m); S.m.position.set(AT.door.x, FL, AT.door.z - 2); S.k.position.set(AT.door.x + 2.1, FL, AT.door.z - 1.6); S.k.rotation.y = -Math.PI / 2 - 0.2; S.k.userData.dmutAct = 'bent work'; if (GOVA1) S.men9 = avtinasMen(A, S, { x: AT.door.x, z: AT.door.z - 2 }); }
     else { S.m = A.cyl(0.7, 0.8, A.mat('#7A7A80', { flatShading: true }), A.G, 12); S.m.position.set(AT.door.x, FL + 0.4, AT.door.z + 1); S.k.position.set(AT.door.x + 1.6, FL, AT.door.z + 1.6); } try { S.jar = X.M.st.stock | 0; } catch (e) { S.jar = 0; } },
-  frame(dt, A, D) { D.tick(dt); },
+  frame(dt, A, D, S) { D.tick(dt); if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) { if (D.phase !== 'grind') return null; f.data = { t: A.t, ang: Math.atan2(f.y - A.H / 2, f.x - A.W / 2), sw: 0, len: 0, lx: f.x, ly: f.y }; return 'pestle'; },
   move(f, A, D) {
     const c = { x: A.W / 2, y: A.H / 2 + 20 }, a = Math.atan2(f.y - c.y, f.x - c.x), d = f.data; let da = a - d.ang; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; d.ang = a; d.sw += Math.abs(da);
@@ -167,13 +169,13 @@ export const AVTINAS_ACT = stationAct({
     if (d.sw >= 1.2) { d.sw = 0; d.len = 0; D.stroke('circle'); A.snd('xpTick'); }
     else if (d.len >= 70 && d.sw < 0.5) { d.len = 0; d.sw = 0; D.stroke('scrape'); A.snd('ui'); }
   },
-  up(f, A, D) { if (Math.hypot(f.x - f.x0, f.y - f.y0) < 14) { D.stroke('pound'); A.snd('thud'); A.buzz(8); } },
+  up(f, A, D, S) { if (Math.hypot(f.x - f.x0, f.y - f.y0) < 14) { if (S.pound9) S.pound9(); D.stroke('pound'); A.snd('thud'); A.buzz(8); } },
   on: { call(e, A) { A.snd('bell'); }, echo(e, A) { A.pop(A.W / 2, 180, '"היטב הדק!" — הולם כפול', '#FFD24A'); A.buzz(20); }, powder(e, A, D, S, X) { try { X.dust(AT.door.x, FL + 1.4, AT.door.z + 1, 20, 1.2); X.play('chime'); } catch (er) { /* */ } } },
   hint(D) { if (D.phase !== 'grind') return ''; const m = D.top(); return `${SAM[m].name} למעלה: ${{ scrape: 'גרדו במשיכה ארוכה', pound: 'הלמו בהקשות', circle: 'אספו בסיבוב' }[SAM[m].move]}`; },
   draw(A, D, S) {
     const c = { x: A.W / 2, y: A.H / 2 + 20 }, m = D.phase === 'grind' ? D.top() : null;
-    if (TNUOT) mortar(A.g, c.x, c.y, 150); else A.disc(c.x, c.y, 150, 'rgba(90,90,96,.92)', '#C9C9D0', 6);
-    for (const q of D.pool) { const f = Math.min(1, D.fine[q]), n = Math.round(14 * (1 - f)) + 3; for (let i = 0; i < n; i++) { const a = i * 2.4 + q.length, r = (q === 'crystal' ? 120 : q === 'resin' ? 135 : 60) - (q === m ? 0 : 20) - i * (q === 'bark' ? 3 : 1); if (TNUOT) { crumb(A.g, q, c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 11 : 8.5) * (1 - f * 0.6), i + q.length, q === m); continue; } A.disc(c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 7 : 5) * (1 - f * 0.6), SAMC[q], q === m ? '#FFF' : null, 1); } }
+    if (S.men9) { /* (the real mortar, the real spices) */ } else if (TNUOT) mortar(A.g, c.x, c.y, 150); else A.disc(c.x, c.y, 150, 'rgba(90,90,96,.92)', '#C9C9D0', 6);
+    if (!S.men9) for (const q of D.pool) { const f = Math.min(1, D.fine[q]), n = Math.round(14 * (1 - f)) + 3; for (let i = 0; i < n; i++) { const a = i * 2.4 + q.length, r = (q === 'crystal' ? 120 : q === 'resin' ? 135 : 60) - (q === m ? 0 : 20) - i * (q === 'bark' ? 3 : 1); if (TNUOT) { crumb(A.g, q, c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 11 : 8.5) * (1 - f * 0.6), i + q.length, q === m); continue; } A.disc(c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 7 : 5) * (1 - f * 0.6), SAMC[q], q === m ? '#FFF' : null, 1); } }
     D.pool.forEach((q, i) => { const x = A.W / 2 - (D.pool.length - 1) * 80 + i * 160, f = Math.min(1, D.fine[q]); A.text(SAM[q].name, x, A.H - 70, { px: 14, c: q === m ? '#FFD24A' : '#FFF6E0' }); A.rr(x - 50, A.H - 54, 100, 10, 5, 'rgba(255,255,255,.15)'); A.rr(x - 50, A.H - 54, 100 * f, 10, 5, f >= 0.95 ? '#9FD08A' : '#FFD24A'); });
     if (D.phase === 'grind' && D.calls && !D.answered) A.text('"הדק היטב…" — הלמו!', c.x, c.y - 180, { px: 22, c: '#FFE9A0' });   // (rule 67 r1) the call stays until answered
     else if (D.phase === 'grind' && D.calls && D.t - D.lastCall < 2) A.text('"היטב הדק"', c.x, c.y - 180, { px: 18, c: '#CFF0C0' });

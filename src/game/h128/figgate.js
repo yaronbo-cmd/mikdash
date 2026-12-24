@@ -14,6 +14,7 @@
  * No randomness, no timers of its own: the director calls step(dt) from its frame.
  *   createFigGate({ THREE, camera, scene, actors: () => actors.js API, workers(fn | null), hero: { xyz(), show(v), keep() }, pose: (u) => { p, t, fov } | null })
  *   → { begin(focus), step(dt, focus), end(), report(), stats() } */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { FIGS } from '../../actors.js';
 import { GOVA } from '../dmuyot/gova.js';   // ── bamai-1 ──
 try { globalThis.__FIGS = FIGS; } catch (e) { /* (the probes' eyes) */ }
@@ -115,6 +116,9 @@ export function createFigGate(o) {
       // ── build 130 ── (gateKeep: an act's own man the work cannot read without — the gallery's torch bearer in the views from below, where
       //  the spectator's long lens on the lifted pose cut him and the far wall alone filled the frame — is never taken out) ── /build 130 ──
       if (a.gateKeep && a.gang) { hide(a, false); continue; }
+      // ── bamai-3 ── (a man whose hands hold the work's rope, bar or jar vanished and the rope hung by itself: he stays; and an own man the
+      //  frame's edge merely cuts stays too, as in any film; only one who truly stands between the eye and the work goes)
+      if (GOVA1 && a.gang && (a.dmutReach || !r.blk)) { n.own++; hide(a, false); continue; }
       const own = !!a.gang;   // (the packs' own men: a pack gang's — an act may set its men out before its first beat; the world's crews and life are not)
       // ── prusa1 ── (ירון 22.12: "כשאני מזיז מצלמה אני צריך לראות תנופת בנייה, לא רק 3 ניצבים": rule (a) of 15.11 is lifted — the
       //  world's crews and life stay in the act's picture, working; only one standing between the camera and the work goes. ?gate=old: as before) ── /prusa1 ──

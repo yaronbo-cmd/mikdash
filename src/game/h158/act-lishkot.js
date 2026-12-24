@@ -7,6 +7,7 @@
  *  · לשכת הכלים: STAGE 1 — the vessels come one by one; tap a stand (front row / back row) to set it where you choose. STAGE 2 — the
  *    memune asks a silhouette; tap the stand that holds it; a back stand behind a full front one is blocked: drag the front one away
  *    first. The vessels then wait at the stations. */
+import { etzimMan } from './yad158.js';   // ── bamai-3 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { kliMesh } from '../dmuyot/kelim.js';   // ── bamai-2 ──
 import { makeEtzim, makeTlaim, makeKelim, LK, TMUM, VESSELS } from './m-lishkot.js';
 import { WOODS } from '../h157/m-maaracha.js';
@@ -27,7 +28,7 @@ export const ETZIM_ACT = {
   make(m, X) {
     const lv = m.lv | 0 || 1, FL = floorOf(ET);
     const D = makeEtzim({ lv, n: visitOf(X, 'etzim') });
-    let ev = 0, meshes = {}, drag = null, held = null, lensOn = null, cracks = []; const crackAt = {};
+    let ev = 0, meshes = {}, drag = null, held = null, lensOn = null, men9 = null, cracks = []; const crackAt = {};
     const rowXZ = (r, i) => ({ x: ET.x - 4 + i * 1.4, z: ET.z - 3 + r * 2.4 });
     const bench = { x: ET.x + 4, z: ET.z + 1 }, side = { x: ET.x + 5, z: ET.z - 4 };
     const def = {
@@ -37,7 +38,8 @@ export const ETZIM_ACT = {
         else for (let r = 0; r < LK.ROWS; r++) A.box(4.4, 0.1, 1.8, A.mat('#5A4A3A', { transparent: true, opacity: 0.8 }), ET.x - 2.6, FL + 0.05, ET.z - 3 + r * 2.4);
         if (!TNUOT) A.box(2.4, 0.1, 2.4, A.mat('#7A3A2A', { transparent: true, opacity: 0.7 }), side.x, FL + 0.05, side.z);
         D.logs.forEach((q) => { const g = logMesh(A, q.w, 2, 1.2); g.visible = false; meshes[q.id] = g; });
-        if (TNUOT) for (const [x, z, y, a] of [[ET.x + 1, ET.z - 0.6, -Math.PI / 2, 'bent'], [ET.x - 6.4, ET.z - 4.4, Math.PI / 2, 'pickup']]) { const k = kohenMesh(A); k.position.set(x, FL, z); k.rotation.y = y; k.userData.own7 = true; k.userData.dmutAct = a; A.G.add(k); }   // ── tzevet-8 ── (the kohanim who go over the wood for worms: Middot 2:5)
+        if (GOVA1) men9 = etzimMan(A, { D, FL, bench, meshes, held: () => held, drag: () => drag });   // ── bamai-3 ──
+        if (TNUOT) for (const [x, z, y, a] of [...(GOVA1 ? [] : [[ET.x + 1, ET.z - 0.6, -Math.PI / 2, 'bent']]), [ET.x - 6.4, ET.z - 4.4, Math.PI / 2, 'pickup']]) { const k = kohenMesh(A); k.position.set(x, FL, z); k.rotation.y = y; k.userData.own7 = true; k.userData.dmutAct = a; A.G.add(k); }   // ── tzevet-8 ── (the kohanim who go over the wood for worms: Middot 2:5)
         A.stand = { x: ET.x, z: ET.z };
         show();
         quiet(true, { x0: ET.x - 20, x1: ET.x + 20, z0: ET.z - 20, z1: ET.z + 20 });
@@ -55,6 +57,7 @@ export const ETZIM_ACT = {
         show();
       },
       frame(dt, A) {
+        if (men9) men9(dt);
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];
           if (e.k === 'crack') crackAt[e.r] = D.logs.filter((q) => q.at).length;
@@ -71,7 +74,7 @@ export const ETZIM_ACT = {
         for (let r = 0; r < LK.ROWS; r++) if (D.rowCracked(r)) { const n = D.logs.filter((q) => q.at).length - (crackAt[r] || 0), u = Math.min(1, 0.3 + 0.17 * n), ra = rowXZ(r, -0.5), rb = rowXZ(r, 2.5), a = A.scr(ra.x, FL + 0.9, ra.z), b = A.scr(rb.x, FL + 0.9, rb.z); let px = a.x, py = a.y; for (let i = 1; i <= 8; i++) { const t = (i / 8) * u, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + (i % 2 ? -6 : 6); A.seg({ x: px, y: py }, { x, y }, '#FF6A3A', 3 + u * 2); px = x; py = y; } }
         const s = A.scr(side.x, FL + 0.2, side.z); A.text('פסול', s.x, s.y + 20, { px: 13, c: '#FFC0A0' });
         if (lensOn && held) { const q = D.logs.find((x) => x.id === held); lens(A, lensOn.x, lensOn.y, q.w === 'zayit' ? '🫒' : q.w === 'gefen' ? '🍇' : '🪵', q.worm || !WOODS[q.w].kosher, q.worm ? 'חור של תולעת' : `${WOODS[q.w].name}: ${WOODS[q.w].look}`, true); }
-        if (drag) A.text('🪵', drag.x, drag.y, { px: 34, stroke: false });
+        if (drag && !men9) A.text('🪵', drag.x, drag.y, { px: 34, stroke: false });
         A.text(`${D.family} · נשארו ${D.logs.filter((q) => !q.at).length}`, A.W / 2, 150, { px: 15 });
       },
       at() { return { x: ET.x, y: FL + 2, z: ET.z }; },

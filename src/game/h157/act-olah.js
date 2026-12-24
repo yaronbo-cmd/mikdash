@@ -19,6 +19,8 @@ import { MAR } from './m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
 import { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, cardN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { olahOwner } from '../h158/yad158.js';   // ── bamai-3 ──
 
 const O = SB.olah, U = 0.55, P = SB.maaracha;
 export const OLAH_ACT = {
@@ -30,7 +32,7 @@ export const OLAH_ACT = {
     const link = X.M.link ? X.M.link() : {};
     const C = makeOlah({ n: cardN(X), link });
     { const d = midGet({ X }, 'olah'); if (d) C.restore(d); }
-    let owner = null, lamb = null, lamb2 = null, torch = null, screen = null, parts = [], ev = 0, drag = null, tor = null, phaseCam = '', blood = 0, demoT = 0, leaving = 0;
+    let owner = null, lamb = null, lamb2 = null, torch = null, screen = null, parts = [], ev = 0, drag = null, tor = null, phaseCam = '', blood = 0, demoT = 0, leaving = 0, men9 = null;
     const lambAt = { x: O.gate.x, z: O.gate.z + 1.2 };
     const def = {
       build(A) {
@@ -43,7 +45,7 @@ export const OLAH_ACT = {
         for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#B8A390', { emissive: '#FFFFFF', emissiveIntensity: 0 })); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; if (TNUOT) { const q = share(i % 6); q.position.copy(b.position); q.visible = false; q.rotation.y = 0.5 * Math.sin(i * 2.1); q.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.userData.c0 = o.material.color.clone(); } }); q.material = b.material; A.G.remove(b); A.G.add(q); parts.push(q); } else parts.push(b); }   // ── tzevet-8 ── (the shares themselves, whitened by the salt)
         A.stand = { x: O.gate.stand.x, z: O.gate.stand.z };
         quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);
-        shapeLamb();
+        shapeLamb(); if (GOVA1) men9 = olahOwner(A, owner, C, lambAt);   // ── bamai-3 ──
       },
       cam() { return { eye: O.gate.cam.eye, aim: O.gate.cam.aim }; },
       ready(A) {
@@ -81,7 +83,7 @@ export const OLAH_ACT = {
         }
       },
       frame(dt, A) {
-        flick(torch, A.t);
+        flick(torch, A.t); if (men9) men9(dt);
         if (demoT > 0) { demoT -= dt; if (demoT <= 0) lamb2.visible = false; }
         if (C.phase === 'inspect') { lamb.rotation.y = Math.PI + C.yaw; if (tor) { const uv = uvOf(A, tor); C.shine(uv.u, uv.v, dt); torch.position.set(lambAt.x - 1.2, FL + 0.2, lambAt.z - 0.6); } }
         if (C.phase === 'semicha') C.step(dt);

@@ -11,6 +11,8 @@ import { makeMincha, MINCHOT, MKEYS, MN } from './m-mincha.js';
 import { act3d } from '../h139/act3d.js';
 import { S2, SB, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
 import { TITLES } from './plan158.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { minchaMen } from '../h159/yad159b.js';   // ── bamai-3 ──
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { tableMesh, panMesh, bowlMesh, mound } from '../olam/tnu-props.js';
 import { bowl, palm } from '../olam/tnu-pic.js';
@@ -25,12 +27,12 @@ export const MINCHA_ACT = {
     const lv = m.lv | 0 || 1;
     const C = makeMincha({ lv, n: visitOf(X, 'mincha') });
     { const d = midGet({ X }, 'mincha'); if (d) C.restore(d); }
-    let ev = 0, vessel = null, flour = null, drag = null, held = null, phaseCam = '', smoke = 0, kohanim = [], owner = null, lastTone = -1, tray = null, grainsLeft = MN.GRAINS;
+    let ev = 0, vessel = null, flour = null, drag = null, held = null, phaseCam = '', smoke = 0, kohanim = [], owner = null, lastTone = -1, tray = null, men9 = null, grainsLeft = MN.GRAINS;
     const V = C.V;
     const def = {
       build(A) {
         A.model = C; const T = A.T;
-        if (TNUOT) { const t = tableMesh(T, 7.4, 4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs; Shekalim 6:4)
+        if (TNUOT) { const t = tableMesh(T, GOVA1 ? 6.8 : 7.4, GOVA1 ? 2.9 : 4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs; Shekalim 6:4)
         A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
         const deep = { machavat: 0.25, marcheshet: 0.9, solet: 0.6, challot: 0.35, rekikim: 0.25 }[C.kind];
         vessel = new T.Mesh(new T.CylinderGeometry(1.4, 1.2, deep, 20, 1, true), A.mat(C.kind === 'solet' ? '#C9A43A' : '#3A3A3A', { side: T.DoubleSide, metalness: 0.5 })); vessel.position.set(TB.x, FL + 1 + deep / 2, TB.z); A.G.add(vessel);
@@ -41,10 +43,11 @@ export const MINCHA_ACT = {
         { const l = new T.PointLight('#FFE2B0', 40, 16, 1.6); l.position.set(TB.x, FL + 6, TB.z + 1); A.G.add(l); }
         for (let i = 0; i < 3; i++) { const k = kohenMesh(A); k.position.set(TB.x - 10 + i * 2, FL, TB.z + 8); k.visible = false; kohanim.push(k); }
         tray = A.box(2, 0.15, 1.2, A.mat('#C9A43A', { metalness: 0.5 }), TB.x + 2.5, FL + 1.05, TB.z - 1.5); if (TNUOT) { A.G.remove(tray); tray = bowlMesh(T, 0.8, 0.45, '#D8DEE6'); tray.position.set(TB.x + 2.4, FL + 1, TB.z - 1); const f = mound(T, 0.66, 0.22, '#F4EEDF', 5); f.position.y = 0.26; tray.add(f); A.G.add(tray); } tray.visible = false;
+        if (GOVA1 && TNUOT) { owner.position.set(TB.x - 3.9, FL, TB.z - 0.9); owner.rotation.y = 1.5; tray.position.z = TB.z - 0.45; men9 = minchaMen(A, { C, deep, kohanim, tray, drag: () => drag, TB, PY, TOP }); }   // ── bamai-3 ──
         A.stand = { x: TB.x, z: TB.z };
         quiet(true, { x0: -40, x1: 0, z0: 0, z1: 40 }, 0.2);
       },
-      cam() { return TB.cam; },
+      cam() { return GOVA1 ? { eye: [TB.x + 3.6, FL + 4.3, TB.z + 6.2], aim: [TB.x - 0.3, FL + 1.9, TB.z - 0.4] } : TB.cam; },
       ready(A) { onPhase(A, C.phase); if (lv === 1) X.line(`הכרטיס: ${V.name}`, 2600); },
       claim(f, A) {
         if (C.done) return null;
@@ -76,7 +79,7 @@ export const MINCHA_ACT = {
       frame(dt, A) {
         smoke = Math.max(0, smoke - dt);
         if (smoke > 0) { try { X.dust(PY.x, TOP + 2 + (3 - smoke) * 2, PY.z, 1, 0.3); } catch (e) { /* */ } }
-        camFor(A);
+        camFor(A); if (men9) men9(dt);
         for (; ev < C.events.length; ev++) {
           const e = C.events[ev];
           if (e.k === 'phase') onPhase(A, e.phase);
@@ -106,7 +109,7 @@ export const MINCHA_ACT = {
           A.rr(L.x - 38, fillY, 76, top - fillY, 18, C.zone() === 'more' ? '#FFF2CC' : '#F2EBD8'); }
           for (const [u, lbl] of [[MN.MID - MN.BAND, 'חסר'], [MN.MID, 'קומץ'], [MN.MID + MN.BAND, 'יתר']]) { const on = lbl === 'קומץ' && C.zone() === 'kometz'; A.seg({ x: L.x - 46, y: lineY(u) }, { x: L.x + 46, y: lineY(u) }, on ? '#FFD24A' : 'rgba(80,60,30,.8)', on ? 4 : 2); A.text(lbl, L.x + 66, lineY(u), { px: 12, c: on ? '#FFE9A0' : '#FFF6E0' }); }
           if (C.phase === 'wipe') { A.text('⇆ החליקו מעל הכף: מוחקים', L.x, L.y + 110, { px: 16, c: '#FFE9A0' }); for (let i = 0; i < 4; i++) A.disc(L.x + (i % 2 ? 48 : -48), lineY(1) + 10 + i * 12 + (A.t * 40 % 30), 4, '#FFF2CC'); }
-          const R2 = A.right(); if (TNUOT) palm(A, R2.x, R2.y + d * 120 - 60, 24, 1, { turn: Math.PI }); else A.text('✋', R2.x, R2.y + d * 120 - 60, { px: 40, stroke: false }); if (C.phase === 'kemitza' && d === 0) A.hand(R2.x, R2.y - 60);
+          const R2 = A.right(); if (men9) { /* (his own hand) */ } else if (TNUOT) palm(A, R2.x, R2.y + d * 120 - 60, 24, 1, { turn: Math.PI }); else A.text('✋', R2.x, R2.y + d * 120 - 60, { px: 40, stroke: false }); if (C.phase === 'kemitza' && d === 0) A.hand(R2.x, R2.y - 60);
           A.text(V.vessel + (lv >= 2 ? ' · העומק לפי הכלי' : ''), A.W / 2, 150, { px: 15 });
         }
         if (C.phase === 'gather') { const L = lensXY(A); A.disc(L.x, L.y, 60, 'rgba(240,236,220,.9)', '#FFD24A', 3); A.text(`קומץ · לבונה ${C.grains} מתוך ${MN.GRAINS}`, L.x, L.y + 80, { px: 14 }); for (let i = 0; i < grainsLeft; i++) { const p = { x: A.W - 120 - (i % 3) * 34, y: A.H - 160 + Math.floor(i / 3) * 34 }; A.text('⚪', p.x, p.y, { px: 22, stroke: false }); } if (drag) A.text('⚪', drag.x, drag.y, { px: 26, stroke: false }); }
@@ -122,7 +125,7 @@ export const MINCHA_ACT = {
       if (ph === 'gather' || ph === 'burn' || ph === 'rest') midSave(A, 'mincha', C.snapshot());
       if (ph === 'rest') { for (const k of kohanim) k.visible = true; tray.visible = true; }
     }
-    function camFor(A) { const ph = C.phase === 'burn' ? 'pyre' : 'table'; if (ph === phaseCam) return; phaseCam = ph; const c = ph === 'pyre' ? PY.cam : TB.cam; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } void A; }
+    function camFor(A) { const ph = C.phase === 'burn' ? 'pyre' : 'table'; if (ph === phaseCam) return; phaseCam = ph; const c = ph === 'pyre' ? PY.cam : GOVA1 ? { eye: [TB.x + 3.6, FL + 4.3, TB.z + 6.2], aim: [TB.x - 0.3, FL + 1.9, TB.z - 0.4] } : TB.cam; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } void A; }
     function whichXY(A, i) { return { x: A.W / 2 + (i - 2) * 134, y: A.H - 60 }; }
     function whichAt(A, x, y) { for (let i = 0; i < MKEYS.length; i++) { const b = whichXY(A, i); if (Math.abs(x - b.x) < 64 && Math.abs(y - b.y) < 28) return i; } return -1; }
     function jugXY(A, it) { const R = A.right(); return it === 'oil' ? { x: R.x, y: R.y - 20 } : { x: R.x - 110, y: R.y - 20 }; }

@@ -103,7 +103,7 @@ export const SIYUR_ACT = {
         // (behind him along the route, and to the court's middle side: the walls of the chambers never stand between)
         let cx = k.x, cz = k.z; if (kW) { const w = M.kohenW(); cx = (k.x + w.x) / 2; cz = (k.z + w.z) / 2; }
         const far = kW ? 1.9 : 1, dx = Math.sin(k.yaw), dz = Math.cos(k.yaw), side = cz < 0 ? 1 : -1;
-        if (OR && !kW && cz < -52) { try { X.track([cx - 5, FL + 14, cz + 12.5], [cx + 1.5, FL + 1.8, cz + 0.8], 2.2); } catch (e) { /* */ } } else   // (tzevet-10: along the north wall over the hooks' rail; the gate's posts stood before the eye)
+        if (OR && !kW && cz < -52) { try { X.track([cx - 6.5, FL + 13.5, cz + 6.8], [cx + 1.5, FL + 2, cz - 0.6], 2.2); } catch (e) { /* */ } } else   // (tzevet-10: along the north wall over the hooks' rail; the gate's posts stood before the eye)
         try { X.track([cx - dx * 11 * far, FL + 8 * far, cz - dz * 11 * far + side * 3 * far], [cx + dx * 5, FL + 2.6, cz + dz * 5], 2.2); } catch (e) { /* */ }
         // the model's events
         for (; ev < M.events.length; ev++) {

@@ -138,6 +138,7 @@ export function createH109Director(o) {
   }
   function camStep(dt) {
     if (!CAM.on) return;
+    try { if (act && act.close && phase === 'act' && !OV.on && view.closeCam) view.closeCam(true, 'h109'); } catch (e) { /* */ }   // ── tzevet-10 ── (the work before's own end let the near hold go after this one had begun: the eye was pushed 35 amot back, into the altar)
     if (CAM.chase && CAM.u >= 1) { const k = 1 - Math.exp(-dt * CAM.chase); CAM.p.lerp(CAM.p1, k); CAM.t.lerp(CAM.t1, k); }   // ── h114 ── ── /h114 ──
     else { CAM.u = Math.min(1, CAM.u + dt / CAM.dur); const k = ease(CAM.u); CAM.p.lerpVectors(CAM.p0, CAM.p1, k); CAM.t.lerpVectors(CAM.t0, CAM.t1, k); }
     // ── h115 ── the right thumb's look (rule 61): the act's shot turned round its aim and lifted toward the horizon ── /h115 ──

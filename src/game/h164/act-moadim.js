@@ -169,7 +169,7 @@ export const SHTEI_ACT = stationAct({
 });
 
 /* ───────── ד הביכורים ───────── */
-const ICON = { seorim: '🌾', chitim: '🌾', zeitim: '🫒', tmarim: '🌴', rimonim: '🔴', teenim: '🟣', anavim: '🍇' };
+const ICON = OR ? { seorim: 'שעורה', chitim: 'חיטה', zeitim: '🫒', tmarim: 'תמר', rimonim: 'רימון', teenim: 'תאנה', anavim: '🍇' } : { seorim: '🌾', chitim: '🌾', zeitim: '🫒', tmarim: '🌴', rimonim: '🔴', teenim: '🟣', anavim: '🍇' };   // ── tzevet-10 ── (drawn in olam/tnu-pic.js)
 const DEC_IC = { zayit: '🌿', perach: '🌸', kesher: '🎀', shibolet: '🌾' };
 const BY = (A) => A.H / 2 + 5;   // (the basket's middle: its rim clear of the hint bar)
 const matAt = (A, i) => ({ x: A.W / 2 + (i - 3) * Math.min(100, (A.W - 120) / 7), y: A.H - 90 });

@@ -28,6 +28,7 @@ export const BARIACH_ACT = {
     const V = {};
     const st = X.M && X.M.st, seed = ((st && st.seed) | 0) + ((st && st.visits.bariach) | 0) * 29 + 5;
     const def = {
+      kohen: HERO_K < 1 && m.lv !== 3,   // ── bamai-2 ── (he is seen: his hands do the work)
       build(A) {
         gk = gateOfWork(m, X); F = frameOf(gk);
         const R0 = (seed * 9301 + 49297) % 233280 / 233280;

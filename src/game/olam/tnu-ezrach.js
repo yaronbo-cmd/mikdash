@@ -90,7 +90,7 @@ export function crew7(A, dt) {
     for (const q of S.side) {
       if (!q.set || Math.hypot(at.x - q.ax, at.z - q.az) > 1.5) {   // a floor beside the thing: near first, then farther
         q.ax = at.x; q.az = at.z; q.to = null;
-        for (const d of [2.6, 3.6, 5, 6.5]) { const x = at.x + sx * d * q.sd, z = at.z + sz * d * q.sd, y = floorAt(A, x, z, null); if (y != null && y < at.y + 1.5 && y > at.y - 4.5) { q.to = { x, y, z }; break; } }
+        for (const d of A.kohen8 ? [5, 6.5, 8] : [2.6, 3.6, 5, 6.5]) { const x = at.x + sx * d * q.sd, z = at.z + sz * d * q.sd, y = floorAt(A, x, z, null); if (y != null && y < at.y + 1.5 && y > at.y - 4.5) { q.to = { x, y, z }; break; } }
         if (!q.to) { q.g.visible = false; q.set = true; continue; }
         if (!q.set || !q.g.visible) { q.g.position.set(q.to.x, q.to.y, q.to.z); q.g.visible = true; } q.set = true;
       }

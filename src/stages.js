@@ -4062,7 +4062,7 @@ export function createStages(ctx) {
     if (globalThis.__HERO_TOOL) { hero.held = globalThis.__HERO_TOOL; hero.toolIn = true; }   // ── m168j ── (robot: tools/p168/klei.cjs shows one tool in his hand)
     // ── site12 ── (N59) between strokes at the altar being built, never an iron tool in his hand: the wooden mallet
     if (!S && IRON_TOOLS[hero.held] && atAltar()) hero.held = 'mallet';
-    const want = S ? S.tool : hero.held;
+    const want = S ? S.tool : HNDS.fn && HNDS.w[0] > 0.3 && HNDS.w[1] > 0.3 ? 'line' : hero.held;   // ── bamai-2 ── (both hands on the work: the mallet is not in them)
     for (const k in TOOL_BONES) HN[TOOL_BONES[k]].scale.setScalar(k === want ? (HB.tierScale[HB.toolTier(k) - 1] || 1) : 1e-4);   // ── tools21 ── (the top tier's head is bigger)
     // ── tools21 ── hung or in hand: k eases to the target (to the hand ≤ 90 ms, to the hook 0.28 s)
     { const tgt = hero.toolIn ? 0 : 1; hero.hungK = hero.hungK == null ? 1 : hero.hungK; hero.hungK = tgt < hero.hungK ? Math.max(tgt, hero.hungK - dt / 0.09) : Math.min(tgt, hero.hungK + dt / 0.28); }
@@ -4115,7 +4115,7 @@ export function createStages(ctx) {
     if (H.door) {
       H.door.t += dt;
       const u = H.door.t / 0.22;
-      if (H.door.phase === 0) { H.fade = 1 - clamp(u, 0, 1); if (u >= 1) { if (HERO_K >= 1) dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); H.x = H.door.x; H.z = H.door.z; H.y = groundAt(H.x, H.z); H.door.phase = 1; H.door.t = 0; dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); } }
+      if (H.door.phase === 0) { H.fade = 1 - clamp(u, 0, 1); if (u >= 1) { if (HERO_K >= 1) dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); H.x = H.door.x; H.z = H.door.z; H.y = groundAt(H.x, H.z); H.door.phase = 1; H.door.t = 0; if (HERO_K >= 1) dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); } }
       else { H.fade = clamp(u, 0, 1); if (u >= 1) { H.door = null; H.fade = 1; } }
     } else if (TWD.on) moving = twinStep(H, dt);   // ── twin17 ── (the left thumb wins over a walk the game asked for: it goes on at the release) ── /twin17 ──
     else if (H.path) {
@@ -4135,7 +4135,7 @@ export function createStages(ctx) {
       }
     }
     // ── nav19 ── the compass's quick walk leaves a dust trail at his heels (one pooled burst every 50 ms); it ends with the walk
-    if (H.dash) { if (!H.path && !H.door) H.dash = 0; else if (moving && H.dash === 1 && (H.dashT -= dt) <= 0) { H.dashT = 0.05; dust.spawn(H.x, H.y + 0.3, H.z, 3, PO(1.2, 0.4, 1.6, 1.2, 0.9, 2.6, 0.9, -0.3, 1.6, 0.55)); } }
+    if (H.dash) { if (!H.path && !H.door) H.dash = 0; else if (moving && H.dash === 1 && (H.dashT -= dt) <= 0) { H.dashT = HERO_K < 1 ? 0.12 : 0.05; if (HERO_K < 1) dust.spawn(H.x, H.y + 0.1, H.z, 1, PO(0.5, 0.1, 0.5, 0.3, 0.25, 0.9, 0.6, -0.1, 1.6, 0.4)); else dust.spawn(H.x, H.y + 0.3, H.z, 3, PO(1.2, 0.4, 1.6, 1.2, 0.9, 2.6, 0.9, -0.3, 1.6, 0.55)); } }
     // ── /nav19 ──
     if (!moving && H.face) {
       const want = Math.atan2(H.face[0] - H.x, H.face[1] - H.z); let dy = want - H.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));

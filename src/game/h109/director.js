@@ -941,7 +941,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     sparks(x, y, z, n = 10) { try { S0.sparkBurst(x, y, z, n, 5, 6); } catch (e) { /* */ } },
     end: (res) => endAct(res),
     // ── h115 ── (ירון 10.11: the figure out where it has no work, the brief's figure rule) the kohen hidden for this act; back at its end ── /h115 ──
-    hands(fn) { try { if (S0.hero.hands) S0.hero.hands(BAMAI ? fn : null); } catch (e) { /* */ } },   // ── bamai-2 ── (fn() → { R, L, axis, look, stay }: his hands on the thing; let go at the act's end)
+    hands(fn) { try { if (S0.hero.hands) S0.hero.hands(BAMAI ? fn : null); globalThis.__YAD9 = !!(BAMAI && fn); } catch (e) { /* */ } },   // ── bamai-2 ── (fn() → { R, L, axis, look, stay }: his hands on the thing; let go at the act's end)
     kohen(v) { KOH.off = !v; try { S0.hero.show(!!v); } catch (e) { /* */ } },
     // ── h114 ── (ירון 9.11: an exact stop "צריך להיות תגובה מרגשת כמו 'הסתת רמה 4' — זה דופמין מדויק") the perfect moment: the level-up's
     // own stamp, fanfare and buzz, a fountain of sparks where it happened and a short shake ── /h114 ──

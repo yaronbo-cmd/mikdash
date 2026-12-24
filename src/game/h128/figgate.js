@@ -101,6 +101,7 @@ export function createFigGate(o) {
     }
     for (const [a, r] of res) {
       if (a === 'hero') {
+        if (globalThis.__YAD9) { if (G.heroOff) { G.heroOff = false; try { o.hero.show(true); } catch (e) { /* */ } } continue; }   // ── bamai-2 ── (his hands are on the thing: he is part of the picture, never taken out or moved)
         // (where his hands do the act's work (act.kohenWorks), the kohen is not taken out: he steps to the nearest place, within 4 amot
         //  on his own level, where he stands whole and out of the work's way at u 0 and u 0.3; only if there is none is he hidden)
         if ((r.cut || r.blk) && o.hero.works && o.hero.works() && o.hero.move) {

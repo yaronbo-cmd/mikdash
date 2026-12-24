@@ -176,7 +176,7 @@ export const BOLT = {
       close: true,
       begin() {
         FG.attach();
-        const c = CAM[m.id]; X.shot(c[0], c[1], 1.3);
+        const c = CAM[m.id], w9 = GOVA1 && !pair ? 1.4 : 1; X.shot(c[0].map((v, i) => c[1][i] + (v - c[1][i]) * w9), c[1], 1.3);   // ── bamai-2 ── (from a little farther: his feet are in the picture)
         const how = pair && MOUSE ? 'שני הפשפשים יחד: סובבו פשפש אחד, והשומר בשני מסובב איתכם · בקצב אחיד שניהם יינעלו יחד'
           : pair ? 'שני הפשפשים יחד: כל אגודל מסובב פשפש אחד, עם כיוון השעון · הצפוני שני סיבובים, הדרומי שלושה · שניהם צריכים להינעל באותו רגע'
           : m.id === 'wicketS' ? 'הלוח סגור: רק הצליל והרעד אומרים מתי השיניים אינן משלבות'

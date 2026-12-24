@@ -33,9 +33,10 @@ export const TLIYA_ACT = {
     const pivotScr = (A, i) => { const P = pivotOf(gk, i); return S(A, { x: P.x, y: FLOOR + 0.2, z: P.z }); };
     /** the loupe: in the middle; while the leaf swings, on the side away from its free edge (the edge is what the left hand holds) */
     const HOLD_DP = 110;   // dp of thumb travel per radian of the leaf held by its edge
-    const lp = (A) => { const p = M && M.part; if (Q && (p === 'swing' || p === 'wtune' || p === 'wtest' || p === 'wicket' || p === 'band')) { const e = edgeScr(A, M.leaf); return loupeAt(A, e.x > A.W / 2 ? -1 : 1); } return loupeAt(A, 0); };
+    const lp = (A) => { const p = M && M.part; if (Q && (p === 'swing' || p === 'wtune' || p === 'wtest' || p === 'wicket' || p === 'band')) { const e = edgeScr(A, M.leaf); return loupeAt(A, e.x > A.W / 2 ? -1 : 1); } return loupeAt(A, GOVA1 ? -1 : 0); };
     const edgeScr = (A, i) => S(A, onLeaf(A.T, Q.leaves[i], LEAF_W - 0.4, 9, 0));
     const def = {
+      kohen: GOVA1 && m.lv !== 3,   // ── bamai-2 ── (he is seen: his hands do the work)
       build(A) {
         gk = gateOfWork(m, X); F = frameOf(gk);
         M = makeTliya({ lv: A.lv, visit, seed }); A.model = M;

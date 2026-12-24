@@ -172,6 +172,7 @@ export function act3d(m, X, def) {
     A.kind7 = m.k;   // ── tzevet-7 ──
     try { hs = house(X, m.k); if (hs) hs.begin(); } catch (e) { hs = null; }   // ── tzevet-5 ── (the House's own vessels answer)
     try { def.build && def.build(A); } catch (e) { console.error('[h139] build', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); }
+    A.kohen8 = !!def.kohen;
     try { crewOf(A, m); } catch (e) { console.warn('[crew7]', m.id, e && e.message); }   // ── tzevet-6 ── (somebody is at every work)
     try { face(A, def.at ? def.at(A) : null); feet(A); } catch (e) { /* */ }   // ── tzevet-5 ── (Phase B's men on their floor, turned to their work)
     const c = def.cam ? def.cam(A) : null;

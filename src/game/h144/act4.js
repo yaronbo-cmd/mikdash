@@ -3,6 +3,7 @@
  * direction, right = the action, §0), a drag that is always relative to where the thumb touched (§3.0 "כל גרירה היא יחסית"), the sweep
  * over three pegs, and THE CLOSE LOOK: where exactness is asked the place is shown enlarged in a round window (the material itself:
  * wood, light, soot; no gauge, no number, §0), so that the 40 tolerance is ≥ 16 dp a side and the 20 one ≥ 32 dp. */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { act3d, addLabels, DP } from '../h139/act3d.js';
 import { leafMesh, frameOf, pivotOf, hideGate, FLOOR, LEAF_H, LEAF_W, POST_R, mats, floorFrom } from './world4.js';
 export { floorFrom };
@@ -77,7 +78,7 @@ export function endAll(A) { for (const f of A.onEnd || []) { try { f(); } catch 
 export function act4(m, X, def) {
   const d0 = def.dispose;
   let YD = null, ydTried = false;   // ── tnufa (23.12): the gate's building yard, see tnufa4.js ──
-  { const f0 = def.frame; def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!ydTried) { ydTried = true; YD = gateYard(A, X, gateOfWork(m, X), { delivery: !!def.tnuDelivery }); } if (YD) YD.frame(dt); } catch (e) { /* */ } return r; }; }
+  { const f0 = def.frame; def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!ydTried) { ydTried = true; YD = gateYard(A, X, gateOfWork(m, X), { delivery: !!def.tnuDelivery, night: TNUOT && !!def.tnuEvening }); } if (YD) YD.frame(dt); } catch (e) { /* */ } return r; }; }
   // ── tnufa: the workers raise their hands when the child's leaf is done (A.sent), and the evening's torches (neila) ──
   let cheered = false, TR = null;
   { const f1 = def.frame; def.frame = function (dt, A) { const r = f1.call(this, dt, A); try { if (YD && A.sent && !cheered) { cheered = true; YD.cheer(); } if (def.tnuEvening && !TR) { TR = gateTorches(A, def.tnuEvening); def.tnuLit = (g) => { TR && TR.lit(g); YD && YD.cheer(); }; } if (TR) TR.frame(dt); } catch (e) { /* */ } return r; }; }

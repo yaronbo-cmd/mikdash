@@ -73,7 +73,7 @@ export const MALBISH_ACT = stationAct({
   place: () => ({ x: MB.x, y: FL + 2, z: MB.z }),
   cam: () => MB.cam,
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MB.x, FL, MB.z); S.post = A.box(0.2, 3.4, 0.2, A.mat('#8A6A3A'), MB.x + 1.4, FL + 1.7, MB.z); },
-  frame(dt, A, D, S) { const k = D.cur(); if (k) { S.k.scale.set(0.85 + 0.12 * k.g, 0.85 + 0.12 * k.h, 0.85 + 0.12 * k.g); } },
+  frame(dt, A, D, S) { const k = D.cur(); if (k && TNUOT) { S.k.scale.setScalar(0.88 + 0.12 * k.h); } else if (k) { S.k.scale.set(0.85 + 0.12 * k.g, 0.85 + 0.12 * k.h, 0.85 + 0.12 * k.g); } },
   claim(f, A, D, S) {
     if (D.phase === 'dress') { const t = tileAt(A, f); if (t) { S.drag = { ...t, x: f.x, y: f.y - LIFT }; return 'garb'; } return null; }
     if (D.phase === 'wicks') { const i = D.kohanim.findIndex((k) => !k.worn); if (i >= 0) { S.drag = { worn: i, x: f.x, y: f.y - LIFT }; return 'worn'; } }

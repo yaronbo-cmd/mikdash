@@ -2,6 +2,7 @@
  * mends, the owner and his lamb), the night's light (a torch's point light that moves with its flame), the floor's height, the mid-save,
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { who, joy } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BOOK } from '../world/grid.js';
 import { stand } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (feet on the floor)
@@ -19,8 +20,8 @@ export function kohenMesh(A, o = {}) {
   if (dmutOn()) {
     const c = new T.Color(o.robe || WHITE), lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, kohen = lum > 0.62;
     const ids = kohen ? ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'] : ['ole-regel', 'olat-regel'];
-    const id = ids[(KN++) % ids.length];
-    try { ambientDmut(g, who(A, kohen) || id, GOVA.kit); (A.men7 || (A.men7 = [])).push(g); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
+    const id = o.id || ids[(KN++) % ids.length];
+    try { ambientDmut(g, o.id || who(A, kohen) || id, GOVA.kit); (A.men7 || (A.men7 = [])).push(g); g.userData.dmut = id; } catch (e) { /* the old figure below */ }
   }
   // ── /m168 ──
   // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder parts are deleted; empty places keep the children's order (callers
@@ -30,6 +31,11 @@ export function kohenMesh(A, o = {}) {
   return g;
 }
 let KN = 0;   // ── m168 ── (the figures in turn, so a row is not one face)
+/** ── tzevet-9 ── (D2-10: a burning torch stood on the floor by itself) a torch that nobody holds stands in a stone socket, h high */
+export function onStand(A, t, h = 1.5) {
+  if (!TNUOT) return t; const T = A.T, s = new T.Mesh(new T.CylinderGeometry(0.2, 0.42, h, 9), new T.MeshStandardMaterial({ color: '#B9AB8E', roughness: 0.95 })), cup = new T.Mesh(new T.CylinderGeometry(0.34, 0.2, 0.34, 9), new T.MeshStandardMaterial({ color: '#6A4A2A', roughness: 0.6, metalness: 0.4 }));
+  s.position.y = -h / 2 + 0.05; cup.position.y = 0.05; s.castShadow = true; t.add(s, cup); t.position.y += h > 2 ? 0 : h; return t;   // (over 2: the torch is already up there)
+}
 /** a torch: a stick, a flame, and a warm point light that moves with it (the night's only light near the kohen) */
 export function torchMesh(A, o = {}) {
   const T = A.T, g = new T.Group();

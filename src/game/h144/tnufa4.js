@@ -31,7 +31,7 @@ function tower(G, x, z, y0, H, k) {
 }
 /** the yard round gate gk; returns { frame(dt), dispose() } */
 export function gateYard(A, X, gk, o = {}) {
-  if (!TNU4 || !gk) return null;
+  if (!TNU4 || !gk || o.night) return null;
   const G = new THREE.Group(); A.G.add(G);
   let F; try { F = frameOf(gk); } catch (e) { return null; }
   const k = F.k, y0 = FLOOR, half = W4.half || 5, H = Math.ceil((LEAF_H + 4) / 5) * 5;

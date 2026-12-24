@@ -14,6 +14,7 @@ import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
 import { phrase, chant, person, hands as reachOut } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-9 ──
 import { PEREK_NAME } from './cal162.js';
 
 const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.hfloor;
@@ -25,8 +26,8 @@ export const TEKIOT_ACT = stationAct({
   stand: { x: TQ.x + 2, z: TQ.z - 2 }, quiet: false,
   model: (lv, n) => makeTekiot({ lv, n }),
   place: () => ({ x: TQ.x, y: TQ.y + 2, z: TQ.z }),
-  cam: () => TQ.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = 0.8; S.ring = []; S.done = []; },
+  cam: () => TNUOT ? { eye: [TQ.x + 9.5, TQ.y + 12, TQ.z - 5.4], aim: [TQ.x - 100, TQ.y - 26, TQ.z + 100] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.9 : 0.8; if (TNUOT) S.k.userData.dmutAct = 'horn'; S.ring = []; S.done = []; },
   claim(f, A, D, S) {
     const b = D.blast(); if (!b) return null;
     if (f.x < A.W * 0.45) { f.data = { a0: D.aim }; return 'aim'; }

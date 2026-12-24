@@ -10,6 +10,8 @@
  *  · LEVEL C, the upper storey's floor over שער הניצוץ: three beams, six boards (the height, then the push, then the pegs' sweep), the
  *    walk (LEFT leads the kohen; a board that jumps = its peg; boards that sink together = the beam under them), RIGHT taps the place;
  *    then the guard goes up. */
+import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
+import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { makeKanaf, KN } from './m-kanaf.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, sweepStart, sweepMove, loupe, loupeAt, board, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
@@ -304,6 +306,11 @@ export const KANAF_ACT = {
         const x = Fn.c - 5.5 + Fl.u * 11, row = Math.round(Fl.w * 5), z = boardZ(row);
         if (Fl.guardT >= 0) { Fl.guardT += dt; }
         Fl.kohen.position.set(x, FY + 1.6, z);
+        if (MNOF) {   // ── tzevet-10 ── (T3-91: a bare post went over the boards; now the guard walks them, and stamps where a board gives)
+          Fl.kohen.visible = false; if (!Fl.man7) { Fl.man7 = ish(A.X, 'levi-shoer'); (A.onEnd || (A.onEnd = [])).push(() => Fl.man7.stop()); Fl.p7 = { x, z, yaw: Math.PI / 2, t: 9 }; }
+          const p7 = Fl.p7, dx = x - p7.x, dz = z - p7.z, d = Math.hypot(dx, dz), k = d > 0.02 ? Math.min(1, 6 * dt / d) : 0; p7.x += dx * k; p7.z += dz * k; p7.t = d > 0.05 ? 0 : p7.t + dt; if (d > 0.05) p7.yaw = Math.atan2(dx, dz);
+          const f7 = Fd.faults || {}, bad = p7.t > 0.4 && f7.board === row && !Fd.fixed.peg; Fl.man7.at(p7.x, FY + 0.3, p7.z, p7.yaw, p7.t < 0.2 ? null : bad ? 'bent' : 'idle');
+        }
         const fa = Fd.faults || {}, q = Fd.faults && Fd.faults.quiet;
         const jump = !q && fa.board === row && !Fd.fixed.peg, sink = !q && fa.beam != null && !Fd.fixed.beam && Math.abs(x - beamX(fa.beam)) < 2.2;
         Fl.boards.forEach((b, i) => { b.position.y = FY + 0.15 - (sink ? 0.12 : 0) + (jump && i === row ? Math.abs(Math.sin(A.t * 14)) * 0.12 : 0); });

@@ -2,7 +2,7 @@
  * the visit number of any kind, a log mesh by its wood and thickness, a wrapped part, the lens with its "כך נראה שלם" twin, a drag
  * icon over the thumb, and a small world-anchored ring. No randomness. */
 import { BOOK } from '../world/grid.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, midSave, midGet, finishAct, LIFT, tag } from '../h157/kit157.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, midSave, midGet, finishAct, LIFT, tag } from '../h157/kit157.js';
 import { quiet as quiet157 } from '../h157/kit157.js';
 export const S2 = BOOK.sB2;
 export const visitOf = (X, k) => { try { const p = X.M.st.plays || {}; return (p[k + '1'] | 0) + (p[k + '2'] | 0) + (p[k + '3'] | 0); } catch (e) { return 0; } };

@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';
 import { ambientDmut, dmutOn } from '../dmuyot/index.js';
 import { CAST_B } from '../world/people.js';
+import { loadKli } from '../dmuyot/kelim.js';
 
 const BODY = { K: ['kohen-shura', 'naar-zakan-kehuna', 'kohen-tzair-bahir', 'naar-kehuna', 'kohen-tzair-kehe'], KM: ['kohen-memune'], KG: ['kohen-gadol-zahav'], Lg: ['levi-shoer'], Ls: ['levi-meshorer'],
   I: ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken'], IW: ['isha-ola-regel', 'olat-regel', 'naara-chag'], C: ['yalda-a', 'yeled-kehe', 'yalda-b'], W: ['uman-bniya', 'naar-zakan-avoda', 'banai-chason'] };
@@ -24,6 +25,18 @@ function add(A, id, x, y, z, yaw, act) {
   ambientDmut(g, id, 3.5 * (SMALL[id] || 1)); return g;
 }
 function floorAt(A, x, z, y0) { if (y0 != null && !open(x, z)) return y0; try { const y = A.ground(x, z); return Number.isFinite(y) ? y : y0; } catch (e) { return y0; } }
+
+/** a share of the offering in the arms (Tamid 4:3: nine priests, one behind the other): i 0 … 3 legs, 4 the breast, 5 the innards in their bowl,
+ *  6 the fine flour, 7 the wine; [the meat's own look, never a box] */
+let LM = null;
+export function share(i) {
+  if (!LM) { const m = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r }); LM = { meat: m('#A8493C', 0.6), fat: m('#EBD9C2', 0.7), bone: m('#F2EAD8', 0.8), flour: m('#F6EFDD', 1), wine: m('#5A1020', 0.4) }; }
+  const g = new THREE.Group(), put = (q, mt, x, y, z, rz = 0) => { const o = new THREE.Mesh(q, mt); o.position.set(x, y, z); o.rotation.z = rz; o.castShadow = true; g.add(o); return o; };
+  if (i < 4) { put(new THREE.LatheGeometry([[0, -0.52], [0.2, -0.46], [0.27, -0.25], [0.24, 0], [0.13, 0.3], [0.09, 0.5], [0, 0.52]].map((p) => new THREE.Vector2(...p)), 12), LM.meat, 0, 0, 0, 1.45 * (i % 2 ? -1 : 1)); put(new THREE.CylinderGeometry(0.05, 0.06, 0.34, 7), LM.bone, i % 2 ? 0.62 : -0.62, 0.07, 0, 1.45); put(new THREE.SphereGeometry(0.2, 9, 6).scale(1.3, 0.5, 0.9), LM.fat, i % 2 ? -0.22 : 0.22, 0.14, 0.02); }
+  else if (i === 4) { put(new THREE.SphereGeometry(0.42, 12, 8).scale(1.25, 0.42, 0.85), LM.meat, 0, 0, 0); for (let k = -2; k < 3; k++) put(new THREE.TorusGeometry(0.34, 0.03, 5, 12, Math.PI).scale(1, 0.5, 1).rotateY(Math.PI / 2), LM.bone, k * 0.17, 0.05, 0); }
+  else { loadKli(i === 7 ? '52-kad-shemen-v3' : '42-mizrak-v3').then((src) => { const o = src.clone(true); o.scale.setScalar(1); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), s = 0.95 / Math.max(0.01, b.max.y - b.min.y, b.max.x - b.min.x); o.scale.setScalar(s); o.position.y = -0.1; g.add(o); }).catch(() => {}); if (i < 7) put(new THREE.SphereGeometry(0.3, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.45, 1), i === 5 ? LM.meat : LM.flour, 0, 0.1, 0); }
+  return g;
+}
 
 export function crewOf(A, m) {
   if (!TNUOT || !dmutOn()) return;
@@ -43,12 +56,14 @@ export function crewOf(A, m) {
   }
   const key = Object.keys(AIDES).find((k) => String(m.k || '').startsWith(k) || String(m.id || '').startsWith(k));
   if (key && !C) { const [ids, act] = AIDES[key]; ids.forEach((q, i) => S.side.push({ g: add(A, q, 0, -500, 0, 0, null), sd: i ? 1 : -1, act, set: false })); }
-  if (S.men.length || S.walk.length || S.side.length) A.crew7 = S;
+  if (m.k === 'evarim' && own.length) { S.lead = A.men7[0]; S.line = S.men.splice(0); S.line.forEach((g, i) => { g.userData.dmutAct = null; const q = share(i); q.position.set(0, 1.95, 0.62); g.add(q); }); }   // (they walk behind the child, each with his own share)
+  if (S.men.length || S.walk.length || S.side.length || S.line) A.crew7 = S;
 }
 const _d = new THREE.Vector3();
 export function crew7(A, dt) {
   const S = A.crew7; if (!S || !A.X || !A.X.camera) return; const cam = A.X.camera.position;
   let at = null; try { at = A.at(); } catch (e) { return; } if (!at) return;
+  if (S.line) { const p = S.lead.position; S.line.forEach((g, i) => { const z = p.z + 2.5 * (i + 1), x = p.x + (i % 2 ? 0.35 : -0.35), q = g.position; const y = floorAt(A, x, z, null); q.set(x, y != null ? q.y + (y - q.y) * Math.min(1, dt * 8) : q.y, z); g.rotation.y = Math.PI + 0.06 * Math.sin(A.t * 0.7 + i * 2.1); }); }
   // nobody between the eye and the work
   S.chk = (S.chk || 0) - dt;
   if (S.chk <= 0) {

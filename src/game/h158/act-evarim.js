@@ -9,6 +9,7 @@
  *    when all is covered. Level C (rain on the day's board): first the kevesh itself is salted. The end: the parts in one tidy row,
  *    seen from above, a sound from the gate. */
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
 import { makeEvarim, EV, LOADS, PLACES } from './m-evarim.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { S2, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh } from './kit158.js';
@@ -32,7 +33,7 @@ export const EVARIM_ACT = {
       build(A) {
         A.model = D;
         kohen = kohenMesh(A); kohen.position.set(E.x0 + 4, FL, E.zFoot + 6);
-        part = wrapMesh(A, 1.0, 0.5, 0.8); kohen.add(part); part.position.set(0, 1.7, 0.6);
+        part = TNUOT ? share((D.li | 0) % 5) : wrapMesh(A, 1.0, 0.5, 0.8); kohen.add(part); part.position.set(0, TNUOT ? 1.95 : 1.7, 0.6);
         if (TNUOT) { const R = new A.T.Vector3(), L = new A.T.Vector3(); kohen.userData.dmutReach = () => { if (!part.visible || part.parent !== kohen) return null; kohen.localToWorld(R.set(-0.42, 1.55, 0.6)); kohen.localToWorld(L.set(0.42, 1.55, 0.6)); return { R, L }; }; kohen.userData.own7 = true; }   // ── tzevet-7 ── (both arms under the limb)
         for (const z of E.stones) { const s = A.box(1.6, 0.1, 1.2, A.mat('#E9C46A', { emissive: '#C08A1A', emissiveIntensity: 0.4 }), E.x0 + 4, yAt(Math.min(E.zFoot, z)) + 0.05, Math.min(E.zFoot, z)); s.rotation.x = Math.atan2(TOP - FL, E.zFoot - E.zTop) * (z < E.zFoot ? 1 : 0); }
         if (lv === 1) { const z = zOfU(PLACES[D.loadK()]); A.box(1.4, 0.08, 1.4, A.mat('#BFB6A4', { emissive: '#FFFFFF', emissiveIntensity: 0.2 }), E.west, yAt(z) + 0.05, z); }

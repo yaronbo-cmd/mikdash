@@ -18,6 +18,7 @@
  *  · LEVEL C (the sparks gate, three props): first two stones of the ascent course by the crane on two of three seats (the choice sets the
  *    load); a 10 s guided demo with no words (the hand taps the three, points at the one that trembles most, eases it a step); the third
  *    stone, after the release, is the load test. No finish: the ascent's bosses stay for stage 4. */
+import { chizuk, MNOF } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ──
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
@@ -46,7 +47,7 @@ export const MASHKOF_ACT = {
     const sAl = (s) => s - 7;   // the model's 0 … 14 → along the gate's frame
     const yaw = Math.atan2(-F.u.z, F.u.x);   // (a group whose local x is the frame's u: the tilt's sign)
     let SELM = null, A0 = null, L = null, props = [], strips = [], plat = null, course = null, seatMarks = [], seated = [], K = null, Bk = null, Zf = null;
-    let W = null, wev = 0;   // ── prusa2 ── the crew
+    let W = null, wev = 0, SH7 = null;   // ── prusa2 ── the crew
     let phase = 'lower', hang = 4, lift = 0, sel = -1, demo = null, guide = null, testT = -1, ev = 0, fallT = -1, hairM = null;
     const dref = { ev: 0 }, first = !(st.demoSeen && st.demoSeen.mashkof);
     const u0 = () => (M.st ? M.st.y : MASH.G * MASH.D);
@@ -65,6 +66,14 @@ export const MASHKOF_ACT = {
       // the lintel (its own group: local x along u, the tilt about the wall's normal)
       L = new T.Group(); L.rotation.order = 'YZX'; A.G.add(L);
       const lb = A.box(14, 2, TH, stone, 0, 1, 0, L); void lb;
+      if (MNOF) {   // ── tzevet-10 ── (K1-22: a beam of many tons came down out of the sky) shear-legs on the two jambs, stayed behind, the sling, and the rope down to the two who lower it
+        SH7 = new T.Group(); A.G.add(SH7); const Z = chizuk(T, SH7), P = (a, o, y) => { const q = F.at(a, o, y); return [q.x, q.y, q.z]; }, top = LY + 12.5;
+        for (const a of [-1, 1]) { Z.rod(P(a * 8.6, 0, LY), P(-a * 0.5, 0, top + 0.8), 0.75, 'dark'); let gy = G.y0; const q = F.at(a * 15, 13, 0); try { gy = A.ground(q.x, q.z); } catch (e) { /* */ } Z.stay(P(0, 0, top), [q.x, gy, q.z], 0.14); }
+        Z.rod(P(-4.6, 0, LY + 7), P(4.6, 0, LY + 7), 0.4, 'dark'); Z.pulley(P(0, 0, top - 0.6), 0.7); Z.rod(P(0, 0, top - 0.6), P(-10.3, -6.4, G.y0 + 2.3), 0.14, 'rope');
+        SH7.rp = [0, 1, 2].map(() => Z.rod([0, 0, 0], [0, 1, 0], 0.16, 'rope')); SH7.top = P(0, 0, top - 0.8);
+        SH7.at = () => { const on = phase === 'lower' || phase === 'recover'; for (const m of SH7.rp) m.visible = on; if (!on) return; const e = [-5, 5].map((x) => L.localToWorld(new T.Vector3(x, 2, 0))), h = [SH7.top[0], Math.min(SH7.top[1] - 0.6, (e[0].y + e[1].y) / 2 + 3.4), SH7.top[2]], up = new T.Vector3(0, 1, 0);
+          [[h, SH7.top], [[e[0].x, e[0].y, e[0].z], h], [[e[1].x, e[1].y, e[1].z], h]].forEach(([a, b], i) => { const d = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = d.length() || 0.01, m = SH7.rp[i]; m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); m.scale.y = l; m.quaternion.setFromUnitVectors(up, d.multiplyScalar(1 / l)); }); };
+      }
       // the props and their wedge pairs
       M.props.forEach((s, i) => {
         const g = new T.Group(); A.G.add(g);
@@ -83,7 +92,7 @@ export const MASHKOF_ACT = {
     }
     function place3() {
       // the lintel: its middle at the frame's 0, its underside at u(7), tilted by th (mm per amah → amot per amah at EX)
-      const c = F.at(0, 0, uy(7)); L.position.set(c.x, c.y, c.z); L.rotation.set(0, yaw, Math.atan((M.st ? M.st.th : 0) * EX));
+      const c = F.at(0, 0, uy(7)); L.position.set(c.x, c.y, c.z); L.rotation.set(0, yaw, Math.atan((M.st ? M.st.th : 0) * EX)); if (SH7) { L.updateMatrixWorld(true); SH7.at(); }
       const t = A0 ? A0.t : 0;
       props.forEach((P, i) => {
         if (P.gone) { if (P.fall >= 0 && P.fall < 1) { P.fall = Math.min(1, P.fall + 0.03); P.g.rotation.z = P.fall * 1.4 * (i % 2 ? 1 : -1); P.g.position.y -= 0.05; } return; }

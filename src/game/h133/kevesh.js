@@ -11,6 +11,7 @@
  * The right thumb is the camera (the director's look). No iron: wood, rope, stone, lime.
  *   KEVESH_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { mesi } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS, LOSS, SLABS_OF } from './model.js';
 import { fresh, load, save, step, slabNow, done, result, errOf, KM, wayOf } from './kevesh-model.js';
@@ -94,6 +95,9 @@ export const KEVESH_ACT = {
       const k = gang.add(-33.5, z - 2.5, { role: 'pull', item: 'rope', variant: 'kohen', fx: -38, fz: 42 }); if (k && k.a) k.a.fixedY = yOn(z - 2.5); men.push(k);
       void y;
     }
+    // ── tzevet-10 ── (K1-84: eleven tons went up behind three men: two more ropes to the two who held nothing, and six men with their hands on the slab's tail)
+    const M7 = mesi(X, [[-6.6, 3.3], [-4, 3.5], [-1.4, 3.3], [1.4, 3.5], [4, 3.3], [6.6, 3.5]], { get: () => (mov.visible ? mov : A.crewSeat && A.crewSeat.g) || null, y: (x, z) => yOn(z) });
+    const ropes7 = M7.men ? [0, 2].map((k) => ({ k, m: box(X, Mt.y10rope, -0.03, -0.03, 0, 0.03, 0.03, 1, root) })) : [];
     // ── the camera: the book's side view from the south-east, the whole kevesh along the screen, the altar up on the right
     const cam0 = X.camera, fov0 = cam0.fov;
     const home = (d = 0) => { lens(X, KA.FOV); X.shot(S10.cam.w3[0].slice(), S10.cam.w3[1].slice(), d); };
@@ -110,7 +114,7 @@ export const KEVESH_ACT = {
     function drawSlab(dt) {
       const P = slabNow(S), Mm = S.mo;
       mov.visible = !!P && !A.crewSeat;
-      if (!P || !Mm) { bar.visible = false; rope.visible = false; for (const c of rollers) c.visible = false; return; }
+      if (!P || !Mm) { bar.visible = false; rope.visible = false; for (const q of ropes7) q.m.visible = false; for (const c of rollers) c.visible = false; return; }
       const zU = zOf(Mm.s); lay(mov, zU, Mm.x, 0.4);
       win.visible = !!P.rabuva;
       // rollers under it, turning with it; the man brings the last round to the front
@@ -120,6 +124,8 @@ export const KEVESH_ACT = {
       const w = men[1], a = [-38 + Mm.x, yOn(zU) + 0.2, zU], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.1, w.a.z] : [-38, yOn(zU - 6) + 1, zU - 6];
       const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); rope.visible = L > 0.4;
       rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(KELIM ? 0.06 : 1, KELIM ? 0.06 : 1, L); rope.lookAt(b[0], b[1], b[2]);
+      for (const q of ropes7) { const w7 = men[q.k], dx = q.k ? 3 : -3; q.m.visible = !!(w7 && w7.a); if (!q.m.visible) continue; const a7 = [-38 + dx + Mm.x, yOn(zU) + 0.2, zU], b7 = [w7.a.x, (w7.a.fixedY || F) + 1.5, w7.a.z], l7 = Math.hypot(b7[0] - a7[0], b7[1] - a7[1], b7[2] - a7[2]);
+        q.m.position.set((a7[0] + b7[0]) / 2, (a7[1] + b7[1]) / 2, (a7[2] + b7[2]) / 2); q.m.scale.set(KELIM ? 0.06 : 1, KELIM ? 0.06 : 1, l7); q.m.lookAt(b7[0], b7[1], b7[2]); }
       // the lime bed (level 3): darkens from its edges inward over 12 s
       if (lv === 3) { const u = Math.min(1, S.tSlab / KM.LIME); lime.material.color.setRGB(0.91 - 0.45 * u, 0.89 - 0.47 * u, 0.85 - 0.48 * u); }
       for (const w2 of men.slice(0, 3)) if (w2) w2.role = TH.state === 'pull' ? 'pull' : Mm.brake > 0.05 ? 'brace' : 'hold';
@@ -224,7 +230,7 @@ export const KEVESH_ACT = {
       wants(p) { if (!p) return true; return p.x < innerWidth * 0.6; },
       holds() { return TH.on; },
       lensFov: KA.FOV,
-      end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('ramp', false); },
+      end() { A.ended = true; M7.stop(); FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('ramp', false); },
       at() { return atSlab(); },
       dbg() {
         const P = slabNow(S), Mm = S.mo, a = slabAt(), sc = X.scr(a.x, a.y, a.z), d = TH.dbg();

@@ -13,7 +13,7 @@
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeShelamim, BOWLS, SH } from './m-shelamim.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh, lens } from './kit158.js';
+import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh, lens } from './kit158.js';
 import { TITLES } from './plan158.js';
 
 const CD = S2.card, GATE = CD.gate, TB = CD.table, PY = SB.maaracha;
@@ -37,7 +37,7 @@ export const SHELAMIM_ACT = {
         courtLight = new A.T.PointLight('#E8DCC8', 0, 110, 1.4); courtLight.position.set(-28, FL + 34, 2); A.G.add(courtLight);
         owner = kohenMesh(A, { robe: '#7A8A5A' }); owner.position.set(at0.x + 1.5, FL, at0.z + 1.6); owner.rotation.y = -Math.PI / 2;
         beast = lambMesh(A, { old: true }); beast.position.set(at0.x, FL, at0.z); beast.rotation.y = Math.PI; if (!C.sheep) beast.scale.set(1.25, 1.2, 1.15);
-        torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(at0.x - 1.6, FL, at0.z - 1);
+        torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(at0.x - 1.6, FL, at0.z - 1); onStand(A, torch);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -30, FL + 1.5, -6); screen.visible = false;
         C.court.ways.forEach(() => { const k = kohenMesh(A); k.visible = false; walkers.push(k); });
         if (C.court.northBusy) { for (let i = 0; i < 4; i++) { const k = kohenMesh(A, { robe: '#8A6A4A' }); k.position.set(-46 + i * 4, FL, -36 - (i % 2) * 4); k.visible = false; busy.push(k); const l = lambMesh(A); l.position.set(-45 + i * 4, FL, -34 - (i % 2) * 4); l.visible = false; busy.push(l); } }

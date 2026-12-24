@@ -15,6 +15,7 @@
  * What stays: the gallery as he built it (st.gal[side]), drawn by world.js from the save for the rest of the game.
  * The model: model.js (spans, placeOk, blockedAt, testBelow, testAbove, galCheck, galPts). Every place: BOOK.s05.gal.
  */
+import { mesi } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { LEVELS, LINES, QUICK, LOSS, spans, colXZ, blockedAt, placeOk, testBelow, testAbove, galCheck, galPts, colPts, qOf, starsOf, solve, GAL, COL_H } from './model.js';
 import { SH130, GEO, Y, mats, box, galDraw, galClear, own, label, tag, frameOf, railOf, sinkAt } from './world.js';
 import { raiseAct } from './raise.js';
@@ -96,6 +97,7 @@ export const GALLERY = {
       rec.g = g; rec.piv = piv; rec.shaft = shaft;
     }
     const C = GB.sleds[side].slice(0, N).map((p, i) => { const r = { i, a: null, sled: { x: p[0], z: p[1] }, pos: { x: p[0], z: p[1] }, tgt: { x: p[0], z: p[1] }, drag: false }; lying(r); return r; });
+    const M7 = mesi(X, [[-1.5, 1.2], [1.5, 2.6], [-1.5, COL_H - 1], [1.5, COL_H - 2.4]], { get: () => { const r = C.find((q) => q.drag) || C.find((q) => q.g && q.g.visible && Math.hypot(q.tgt.x - q.pos.x, q.tgt.z - q.pos.z) > 0.2) || C.find((q) => q.a == null && q.g && q.g.visible); return r ? r.g : null; }, y: () => GEO.FLOOR });   // ── tzevet-10 ── (K1-75: three tons slid over the court with nobody at them)
     const placed = () => C.filter((r) => r.a != null);
     const colsNow = () => placed().map((r) => r.a);
     // the green ring where a dragged column will stand
@@ -725,7 +727,7 @@ export const GALLERY = {
       },
       holds() { return A.sub ? A.sub.holds() : false; },
       end() {
-        A.ended = true;
+        A.ended = true; M7.stop();
         try { if (A.ta) { document.documentElement.style.touchAction = A.ta[0]; document.body.style.touchAction = A.ta[1]; } } catch (e) { /* */ }
         if (A.sub) { try { A.sub.end(); } catch (e) { /* */ } A.sub = null; }
         crowdDrop(A.crowd); A.crowd = null;

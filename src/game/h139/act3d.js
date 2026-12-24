@@ -11,6 +11,7 @@
  *    word and no points, medium −20, severe −40 (X.loss: never under zero). The stars, and the full-screen perfect, are the director's.
  *  · no timer: nothing fails from waiting.
  */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { crewOf, crew7 } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
 import { people } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { works } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
@@ -154,7 +155,7 @@ export function act3d(m, X, def) {
     if (o.badge != null) { A.disc(x + r * 0.72, y - r * 0.72, 12, '#C08A1A', '#FFF', 2); A.text(String(o.badge), x + r * 0.72, y - r * 0.72 + 1, { px: 13, stroke: false }); }
   };
   A.hand = (x, y) => { const k = Math.sin(A.t * 5) * 8; A.text('👆', x, y + 26 + k, { px: 34, stroke: false }); };
-  A.pop = (x, y, s, c = '#FFE9A0') => A.pops.push({ x, y, s, c, t: 0 });
+  A.pop = (x, y, s, c = '#FFE9A0') => { if (TNUOT) for (let i = 0; i < 4 && A.pops.some((p) => p.t < 1 && Math.abs(p.x - x) < 260 && Math.abs(p.y - y) < 26); i++) y += 30; A.pops.push({ x, y, s, c, t: 0 }); };   // ── tzevet-9 ── (two lines were written one over the other)
   function popsDraw(dt) { for (let i = A.pops.length - 1; i >= 0; i--) { const p = A.pops[i]; p.t += dt; if (p.t > 1.4) { A.pops.splice(i, 1); continue; } const g = g0(); g.save(); g.globalAlpha = Math.max(0, 1 - p.t / 1.4); A.text(p.s, p.x, p.y - p.t * 40, { px: 20, c: p.c }); g.restore(); } }
   // ── the act ──
   let hs = null;   // ── tzevet-5 ── (tnu-beit.js)

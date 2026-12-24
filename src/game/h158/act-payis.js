@@ -6,9 +6,10 @@
  *  · A TAP ON A KOHEN = the prediction (no count before it). Then the count runs by itself, fast clicks, and stops on the true one:
  *    he steps forward and his gold sign lights (מחתה / סכין / מגרפה). Two lots (B, C): he steps OUT and the circle closes — seen —
  *    before the second prediction. */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { makePayis } from './m-payis.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, FL, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, gazitOpen, torchMesh } from './kit158.js';
+import { S2, FL, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, gazitOpen, torchMesh, onStand } from './kit158.js';
 import { TITLES } from './plan158.js';
 
 const P = S2.payis, SIGNS = ['🥄', '🔪', '🧹'];
@@ -31,7 +32,7 @@ export const PAYIS_ACT = {
         A.stand = { x: P.x, z: P.z };
         quiet(true, { x0: -100, x1: -62, z0: 58, z1: 82 }); unroof = gazitOpen();
         // the room before dawn: four torches on its stones and the lamp over the memune (the circle must read on a phone)
-        for (const [dx, dz] of [[-7, -6], [7, -6], [-7, 7], [7, 7]]) { const t = torchMesh(A, { i: 22, dist: 14 }); t.position.set(P.x + dx, FL, P.z + dz); }
+        for (const [dx, dz] of [[-7, -6], [7, -6], [-7, 7], [7, 7]]) { const t = torchMesh(A, { i: 22, dist: 14 }); t.position.set(P.x + dx, FL, P.z + dz); onStand(A, t); }
         { const l = new A.T.PointLight('#FFD9A0', 45, 24, 1.6); l.position.set(P.x, FL + 9, P.z); A.G.add(l); }
       },
       cam() { return P.cam; },
@@ -102,7 +103,7 @@ export const PAYIS_ACT = {
       for (const k of men) { try { k.parent && k.parent.remove(k); } catch (e) { /* */ } }
       men = []; outMan = null;
       const N = D.ring.length;
-      for (let i = 0; i < N; i++) { const p = posOf(i, N), k = kohenMesh(A); k.position.set(p.x, FL, p.z); k.rotation.y = Math.atan2(P.x - p.x, P.z - p.z); k.scale.setScalar(0.85); men.push(k); if (i === D.start) { const tur = k.children[3]; if (tur) tur.visible = false; } }
+      for (let i = 0; i < N; i++) { const p = posOf(i, N), k = kohenMesh(A); k.position.set(p.x, FL, p.z); k.rotation.y = Math.atan2(P.x - p.x, P.z - p.z); k.scale.setScalar(TNUOT ? 1 : 0.85); men.push(k); if (i === D.start) { const tur = k.children[3]; if (tur) tur.visible = false; } }
       slide = null; lit = -1;
     }
     function manAt(A, x, y) { let best = -1, bd = 46; men.forEach((k, i) => { const q = A.scr(k.position.x, FL + 1.6, k.position.z), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = i; } }); return best; }

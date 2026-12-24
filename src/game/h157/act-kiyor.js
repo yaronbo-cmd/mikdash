@@ -11,7 +11,7 @@
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeKiyor, KIY, SPIGOTS } from './m-kiyor.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
+import { SB, FL, kohenMesh, torchMesh, onStand, flick, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 export const KIYOR_ACT = {
@@ -31,8 +31,8 @@ export const KIYOR_ACT = {
         A.model = K;
         const s = SB.kiyor.stand;
         kohen = kohenMesh(A); kohen.position.set(s.x, FL, s.z); kohen.rotation.y = Math.atan2(SB.kiyor.x - s.x, SB.kiyor.z - s.z);
-        torch = torchMesh(A, { i: 14, dist: 12 }); torch.position.set(s.x + 1, FL, s.z - 3.5);
-        { const t2 = torchMesh(A, { i: 26, dist: 16 }); t2.position.set(SB.kiyor.x + 3.5, FL + 2.5, SB.kiyor.z + 4); A.t2 = t2; }   // (the kiyor's own torch on its stand: the bronze must be seen at night)
+        torch = torchMesh(A, { i: 14, dist: 12 }); torch.position.set(s.x + 1, FL, s.z - 3.5); onStand(A, torch);
+        { const t2 = torchMesh(A, { i: 26, dist: 16 }); t2.position.set(SB.kiyor.x + 3.5, FL + 2.5, SB.kiyor.z + 4); onStand(A, t2, 2.5); A.t2 = t2; }   // (the kiyor's own torch on its stand: the bronze must be seen at night)
         stream = new A.T.Mesh(new A.T.CylinderGeometry(0.12, 0.18, 3, 8), new A.T.MeshStandardMaterial({ color: '#9CD2F0', transparent: true, opacity: 0, emissive: '#2A5A7A', emissiveIntensity: 0.6 }));
         stream.position.set(SB.kiyor.x + 2.2, FL + 2, SB.kiyor.z); A.G.add(stream);
         bowl = A.cyl(2.2, 0.6, A.mat('#B8873A', { metalness: 0.6, roughness: 0.4 })); bowl.position.set(SB.kiyor.x, FL + (lv === 2 ? -3 : 3.2), SB.kiyor.z); bowl.visible = lv === 2;

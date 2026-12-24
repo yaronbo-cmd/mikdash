@@ -5,6 +5,7 @@
  * on the roller, יואב at the wall's foot; the oxen walking across the finished top at the end.
  * The slab's front face is laid so that the act's own screen mapping (P: the panel's rectangle) is the projection of its corners: every
  * touch, marker and line of build 165 lands on the clod it names. ?slice1=0: build 165's board. ── /prusa1 ── */
+import { go } from '../olam/tnu-mesi.js';   // ── tzevet-8 ──
 import * as THREE from 'three';
 import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
@@ -44,7 +45,7 @@ export function makeSlice1Ml(A, X, F, W, H, CELL) {
   const man = (id, act) => { if (!dmutOn()) return null; const Fm = createDmut(id, { scene: G, height: H0, act, crew: true }); Fm.ready.then(() => Fm.play(act)).catch(() => {}); S.crew.push(Fm); return Fm; };
   const yoav = man('banai-chason', 'idle'), raker = man('uman-bniya', 'push'), roller = man('naar-avoda', 'push'), driver = man('uman-bniya', 'walk');
   const rollerLog = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 3.2, 12), new THREE.MeshStandardMaterial({ color: '#B0A488', roughness: 0.9 })); rollerLog.castShadow = true; G.add(rollerLog);
-  const place = (Fm, p, look) => { if (!Fm) return; Fm.root.position.set(p.x, p.y, p.z); if (look) Fm.root.rotation.y = Math.atan2(look.x - p.x, look.z - p.z); };
+  const place = (Fm, p, look) => { if (!Fm) return; go(Fm, p.x, p.y, p.z, look ? Math.atan2(look.x - p.x, look.z - p.z) : Fm.root.rotation.y); };
   const playIf = (Fm, act) => { try { if (Fm && Fm.state().act !== act) Fm.play(act); } catch (e) { /* */ } };
   let el = null, until = 0;
   function say(key, text, ms = 2800) {

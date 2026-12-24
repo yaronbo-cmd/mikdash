@@ -12,12 +12,39 @@
  *  · יג הפך: the overturned oil chamber — tap a jug to lift it (the wax shows), tap again for the lens (the seal), "זה הפך". Then drag oil
  *    from the jug to each of the seven iron spits and tap to light. Then drag the defiled stones to the chamber's door, rub a finger over
  *    each new stone (a flaw buzzes), and drag the whole ones onto the course. */
+import * as THREE from 'three';
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
+import { loadKli } from '../dmuyot/kelim.js';
 import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
 import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from './m-chag.js';
 import { person, hands, hen, hallel, splash } from './voice162.js';
 import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, bazich, flame, dirOf, clamp, feed162 } from './kit162.js';
 
 const KI = S6.kitot, SF = S6.sefalim, PC = S6.pach;
+
+/** ── tzevet-9 ── a bowl of the blood, true size: our own mizrak, silver or gold, full or empty */
+function bowl3(A) {
+  const g = new THREE.Group(), red = new THREE.Mesh(new THREE.CircleGeometry(0.36, 16).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#7A0C10', roughness: 0.25 })), M = []; red.position.y = 0.36; g.add(red); g.visible = false; A.G.add(g);
+  loadKli('42-mizrak-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), s = 0.95 / Math.max(0.01, b.max.x - b.min.x); o.scale.setScalar(s); o.position.y = -b.min.y * s; red.position.y = (b.max.y - b.min.y) * s * 0.86; o.traverse((q) => { if (q.isMesh) { q.material = q.material.clone(); M.push(q.material); } }); g.add(o); }).catch(() => {});
+  return { g, set(p, silver, full) { g.visible = !!p; if (!p) return; g.position.copy(p); g.position.y -= 0.18; red.visible = full; for (const m of M) m.color.set(silver ? '#E6ECF6' : '#FFD070'); } };
+}
+/** the living row: five kohanim on the court's floor under the places the picture had, and three bowls that go from hand to hand */
+function row3(A, D, S, y) {
+  if (!S.r3) {
+    if (!A.landed) return true; S.r3 = { m: [], b: [bowl3(A), bowl3(A), bowl3(A)], t: [] };
+    for (let i = 0; i < 5; i++) { const p = A.onPlane(A.W * (0.1 + i * 0.2), y + 110, { x: 0, y: FL, z: 0 }), k = S.row[i]; if (!p || !k) { S.r3 = null; return false; } k.position.set(p.x, FL, p.z); const R = new THREE.Vector3(), L = new THREE.Vector3(); S.r3.t[i] = null; k.userData.dmutReach = () => { const q = S.r3 && S.r3.t[i]; if (!q) return null; const v = k.position, dx = q.x - v.x, dz = q.z - v.z, l = Math.hypot(dx, dz) || 1; R.set(q.x - dz / l * 0.42, q.y, q.z + dx / l * 0.42); L.set(q.x + dz / l * 0.42, q.y, q.z - dx / l * 0.42); return { R, L }; }; S.r3.m.push(k); }
+  }
+  const { m, b, t } = S.r3, f = A.has('pass'), pass = S.passT != null && A.t - S.passT < 0.5, cam = A.X.camera.position;
+  const hand = (i, j, k = 0.5) => { const a = m[i].position, c = m[j].position; return new THREE.Vector3(a.x + (c.x - a.x) * k * 0.55, FL + 2.05 + 0.05 * Math.sin(A.t * 2 + i), a.z + (c.z - a.z) * k * 0.55); }, front = (i) => { const a = m[i].position, dx = cam.x - a.x, dz = cam.z - a.z, l = Math.hypot(dx, dz) || 1; return new THREE.Vector3(a.x + dx / l * 0.75, FL + 1.95, a.z + dz / l * 0.75); };
+  t.fill(null); let face = [1, 2, 3, 4, 3];
+  b[0].set(null); b[1].set(null); b[2].set(null);
+  if (D.offered && !D.full) { const p = hand(4, 3, 0.55); t[4] = p; face[4] = 2; b[0].set(p, D.color() === 'silver', true); }
+  if (D.full) { const u = f ? clamp((f.x0 - f.x) / (A.W * 0.2), 0, 1) : 0, p = front(2).lerp(hand(1, 2, 0.6), u); t[2] = p; if (u > 0.5) t[1] = p; face[2] = u > 0.1 ? 1 : 3; b[1].set(p, D.full === 'silver', true); }
+  if (D.empty) { const p = hand(0, 1, 0.6); t[0] = p; b[2].set(p, true, false); }
+  if (pass) { const u = (A.t - S.passT) / 0.5, p = hand(1, 0, 0.2 + u); t[1] = p; face[1] = 0; if (!D.empty) b[2].set(p, D.color() !== 'silver', true); }
+  m.forEach((k, i) => { const q = m[face[i]].position, yaw = Math.atan2(q.x - k.position.x, q.z - k.position.z); let e = yaw - k.rotation.y; e = Math.atan2(Math.sin(e), Math.cos(e)); k.rotation.y += e * 0.12; });
+  return true;
+}
 
 /* ───────── י שלוש כתות ───────── */
 export const KITOT_ACT = stationAct({
@@ -26,7 +53,7 @@ export const KITOT_ACT = stationAct({
   model: (lv, n) => makeKitot({ lv, n }),
   place: () => ({ x: KI.yesod.x, y: FL + 2, z: KI.yesod.z }),
   cam: () => KI.cam,
-  build(A, D, S) { S.row = [0, 1, 2, 3].map((i) => { const k = kohenMesh(A); k.position.set(KI.rows[0].x, FL, KI.rows[0].z0 + i * 3); return k; }); },
+  build(A, D, S) { S.row = (TNUOT ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]).map((i) => { const k = kohenMesh(A); k.position.set(KI.rows[0].x, FL, KI.rows[0].z0 + i * 3); return k; }); },
   claim(f, A, D, S) {
     if (D.phase === 'gate') { if (hitBtn(f, S.g)) { const r = D.gate(); A.snd(r === 'shut' ? 'thud' : 'fanfare'); } return null; }
     if (D.phase === 'throw') return 'aim';
@@ -61,7 +88,8 @@ export const KITOT_ACT = stationAct({
     const sway = Math.sin(A.t * 3) * 6, fp = A.has('pass'), pass = S.passT != null && A.t - S.passT < 0.5;
     /* r1: the row is people: the right one holds the full bazich out to you, you (the middle) take and pass it, the left one reaches back
        for the empty; after a pass the next kohen leftward swings his arms on */
-    for (let i = 0; i < 5; i++) {
+    const r3 = TNUOT && row3(A, D, S, y);
+    if (!r3) for (let i = 0; i < 5; i++) {
       const px = A.W * 0.1 + i * A.W * 0.2, py = y + 110; let arms = 'down';
       if (i === 4 && D.offered && !D.full) arms = { x: A.W * 0.8 + sway, y: y - 6 };
       else if (i === 2 && (D.full || fp)) arms = { x: (fp ? fp.x : A.W / 2) + sway, y: (fp ? fp.y : y - 20) + 12 };
@@ -69,6 +97,7 @@ export const KITOT_ACT = stationAct({
       else if ((i === 1 || i === 0) && pass) arms = 'out';
       person(A, px, py, 1.5, { arms, ph: i, bob: i === 2 });
     }
+    if (r3) { if (D.kat.rows === 2 && D.full) { A.text('כסף ↖', A.W * 0.36, y - 50, { px: 16, c: '#E6ECF6' }); A.text('זהב ↙', A.W * 0.36, y + 60, { px: 16, c: '#FFD070' }); } return; }
     if (D.offered && !D.full) { const c = D.color(); bazich(A, A.W * 0.8 + sway, y - 20, 22, { silver: c === 'silver', blood: true }); }
     const f = A.has('pass'); if (D.full) { const p = f || { x: A.W / 2, y: y - 20 }; bazich(A, p.x + sway, p.y, 24, { silver: D.full === 'silver', blood: true }); }
     if (D.empty) bazich(A, A.W * 0.2 - sway, y - 20, 20, { silver: true, empty: true });

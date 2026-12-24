@@ -6,6 +6,7 @@
  *  · יואב on the course's top, guiding the stone down, cheering a locked joint; two masons dressing the stones already laid, with
  *    hammers in their hands; a pile of rough blocks by the wall;
  *  · יואב's few words at the moments that matter. ?slice1=0: build 165's act as it was. ── /prusa1 ── */
+import { go } from '../olam/tnu-mesi.js';   // ── tzevet-8 ──
 import { gripTool } from '../dmuyot/yad.js';   // ── tzevet-7 ──
 import * as THREE from 'three';
 import { CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
@@ -46,7 +47,7 @@ export function makeSlice1Ch(A, X) {
         el.style.opacity = '1'; until = S.t + ms / 1000;
     } catch (e) { /* */ }
   }
-  const place = (F, x, y, z, fx, fz) => { if (!F) return; F.root.position.set(x, y, z); F.root.rotation.y = Math.atan2(fx - x, fz - z); };
+  const place = (F, x, y, z, fx, fz) => { if (!F) return; go(F, x, y, z, Math.atan2(fx - x, fz - z)); };
   const playIf = (F, act) => { try { if (F && F.state().act !== act) F.play(act); } catch (e) { /* */ } };
   say('start', 'אני למעלה ומכוון. בחר אבן, הורד לאט, ואז הדק אותה אליי', 4200);
 

@@ -13,7 +13,7 @@ import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeOlah, MUMIM, OLAH, RINGS } from './m-olah.js';
 import { MAR } from './m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
-import { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, flick, cardN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
+import { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, cardN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const O = SB.olah, U = 0.55, P = SB.maaracha;
@@ -34,7 +34,7 @@ export const OLAH_ACT = {
         owner = kohenMesh(A, { robe: '#8A6A4A' }); owner.position.set(lambAt.x + 1.5, FL, lambAt.z + 1.6); owner.rotation.y = -Math.PI / 2;
         lamb = lambMesh(A, { old: true }); lamb.position.set(lambAt.x, FL, lambAt.z); lamb.rotation.y = Math.PI;
         lamb2 = lambMesh(A); lamb2.position.set(lambAt.x + 3, FL, lambAt.z + 4); lamb2.visible = false;
-        torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1);
+        torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1); onStand(A, torch);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); screen.visible = false;
         for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#B8A390', { emissive: '#FFFFFF', emissiveIntensity: 0 })); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; parts.push(b); }
         A.stand = { x: O.gate.stand.x, z: O.gate.stand.z };

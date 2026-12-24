@@ -69,7 +69,7 @@ export const YOLEDET_ACT = stationAct({
   model: (lv, n) => makeYoledet({ lv, n }),
   place: () => ({ x: K4.nikanor.x, y: FL + 2, z: K4.nikanor.z }),
   cam: () => K4.cam.gate,
-  build(A, D, S) { S.m = kohenMesh(A, { robe: '#6A5A8A' }); S.m.position.set(K4.nikanor.x + 2, FL, K4.nikanor.z + 1.5); },
+  build(A, D, S) { S.m = kohenMesh(A, { robe: '#6A5A8A', id: 'isha-ola-regel' }); S.m.position.set(K4.nikanor.x + 2, FL, K4.nikanor.z + 1.5); S.f = kohenMesh(A, { robe: '#6A5A8A', id: 'naara-chag' }); S.f.position.set(K4.nikanor.x + 3.4, FL, K4.nikanor.z + 2.7); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'blood') return 'blood';

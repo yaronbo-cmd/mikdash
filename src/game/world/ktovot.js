@@ -49,7 +49,7 @@ export const PROPS = [
   ['6', 'crane', 76, -36, -1.57], ['6', 'crane', 51, 41, PI], ['6', 'beams', 70, 18, 0], ['6', 'cart', 84, 0, 1.57],
   ['7', 'crane', -114, 41, -1.57], ['7', 'beams', -98, 54, 0], ['7', 'cart', -60, 48, 1.57],
   ['8', 'crane', -33, 41, PI], ['8', 'beams', -68, 30, 0], ['8', 'cart', -20, -40, -1.57], ['8', 'cart', -24, 28, 1.57],
-  ['23456789abcdef', 'kiln', 128, -392, -0.6],   // the lime kiln by the quarry (object 89)
+  ['23456789abcdef', 'kiln', 152, -552, 0.35],   // the lime kiln in the open field north of the Mount, down the wind from the market (object 89; not on the holy mountain)
 ];
 /** the men of every machine, by agent 1's rule (01-kelim.md, table F): crane = the rope man at its side (6.6, 10) and the signaller (-7, 5);
  *  cart = its driver (3.4, 9). They move with the machine: change PROPS and they follow */

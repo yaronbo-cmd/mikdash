@@ -140,9 +140,16 @@ export function buildTemple(B, P) {
   /* ───────── Azara floors: Ezrat Yisrael 13.5 → Duchan → Ezrat Kohanim 16 ───────── */
   S('wall');
   box('ash', -8, 6, -67.5, 0, 13.25, 67.5); box('pave', -8, 13.25, -67.5, 0, 13.5, 67.5, -999);
+  if (OR && !PLAIN) {   // ── tzevet-10 ── (the duchan's steps were three bare bands without a joint and read as a road of paint: slabs, each its length, a lip over the riser)
+    [[-9, -8, 14.5], [-10, -9, 15], [-11, -10, 15.5]].forEach(([x0, x1, y], j) => {
+      box('ash', x0, 6, -67.5, x1 - 0.08, y - 0.24, 67.5, -999); let z = -67.5, k = 0;
+      while (z < 67.4) { let L = 3.6 + 2.6 * Math.abs(Math.sin(k * 2.7 + j * 1.9)); if (z + L > 65.5) L = 67.5 - z; box('wmarble', x0, y - 0.24, z + 0.035, x1 + 0.03, y - 0.012 * (k % 3), z + L - 0.035, -999); z += L; k++; }
+    });
+  } else {
   box(PLAIN ? 'pave' : 'wmarble', -9, 6, -67.5, -8, 14.5, 67.5, -999);     // the 1-amah step on which the Duchan stands
   box(PLAIN ? 'pave' : 'wmarble', -10, 6, -67.5, -9, 15, 67.5, -999);      // three half-amah steps
   box(PLAIN ? 'pave' : 'wmarble', -11, 6, -67.5, -10, 15.5, 67.5, -999);
+  }
   box('ash', -187, 6, -67.5, -11, 15.75, 67.5); box('pave', -187, 15.75, -67.5, -11, 16, 67.5, -999);
   P('azara', -187, 6, -67.5, -12, 16, 67.5);
   P('duchan', -12, 6, -67.5, 0, 15.6, 67.5);

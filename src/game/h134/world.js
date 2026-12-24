@@ -14,6 +14,7 @@
  * the bench, the stand and the shelves too. The old game's 'karnot' model stays hidden (stages.stageOwn): this world draws the horns.
  *   SH11 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · hornGroup(X, c, st, o) · wallsAt11 · floorAt11
  */
+import { OR } from '../olam/tnu-or.js'; import { woodEnd, lump } from '../olam/tnu-even.js'; import { wickerBasket } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
@@ -59,8 +60,8 @@ export function hornGroup(X, c, st, o = {}) {
   }
   const core = h.core, ch = S11.tef * 6, half = h.coreHalf;
   if (!H.cored && !skip.core) {
-    const cm = box(X, Mt.y11wood, core[0] - half, Y, core[1] - half, core[0] + half, Y + ch, core[1] + half, g); cm.name = 'h134-core';
-    const loop = new T.Mesh(new T.TorusGeometry(0.11, 0.025, 6, 14), Mt.y11rope); loop.position.set(core[0], Y + ch + 0.1, core[1]); loop.name = 'h134-loop'; g.add(loop);
+    const cm = box(X, Mt.y11wood, core[0] - half, Y, core[1] - half, core[0] + half, Y + ch, core[1] + half, g); cm.name = 'h134-core'; if (OR) { const e = woodEnd(half * 2); e.position.set(core[0], Y + ch + 0.004, core[1]); e.name = 'h134-core-end'; g.add(e); }
+    const loop = new T.Mesh(new T.TorusGeometry(0.11, 0.025, 10, 30), Mt.y11rope); loop.position.set(core[0], Y + ch + 0.1, core[1]); loop.name = 'h134-loop'; g.add(loop);
   }
   if (H.cored && L) {
     // the hollow: the core's square open down to the altar's top, its inner faces dark
@@ -72,8 +73,13 @@ export function hornGroup(X, c, st, o = {}) {
     for (const q of [[x0 - t, z0 - t, x1 + t, z0], [x0 - t, z1, x1 + t, z1 + t], [x0 - t, z0, x0, z1], [x1, z0, x1 + t, z1]]) box(X, Mt.y11wood, q[0], Y, q[1], q[2], y1, q[3], g).name = 'h134-frame';
   }
   if (!H.packed && !skip.basket) {
+    if (OR) {   // ── tzevet-10 ── (a closed drum with six dice on its lid: a wicker basket with stones in it)
+      const [bx, bz] = h.basket, b = wickerBasket(T, 0.34, 0.32); b.position.set(bx, Y, bz); b.name = 'h134-basket'; g.add(b);
+      for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.24 * Math.sqrt((i % 9 + 0.5) / 9), q = new T.Mesh(lump(0.062 + 0.02 * ((i * 7) % 3), 2, 1, i), Mt['y11stone' + c]); q.position.set(bx + Math.cos(a) * r, Y + 0.17 + 0.085 * (i / 9 | 0) + 0.02 * (i % 3), bz + Math.sin(a) * r); q.rotation.set(i, i * 2, 0); q.castShadow = q.receiveShadow = true; g.add(q); }
+    } else {
     const [bx, bz] = h.basket, b = new T.Mesh(new T.CylinderGeometry(0.34, 0.26, 0.3, 12), Mt.y11basket); b.position.set(bx, Y + 0.15, bz); b.castShadow = true; b.name = 'h134-basket'; g.add(b);
     for (let i = 0; i < 6; i++) { const r = 0.12 + (i % 3) * 0.05, a = i * 2.1; box(X, Mt['y11stone' + c], bx + Math.cos(a) * r - 0.07, Y + 0.28, bz + Math.sin(a) * r - 0.05, bx + Math.cos(a) * r + 0.07, Y + 0.36, bz + Math.sin(a) * r + 0.05, g); }
+    }
   }
   marks(X, Mt, g, c, st);
   return g;

@@ -10,6 +10,7 @@
  *     light — and stays until a touch, or 4 s.
  *   CHIL_ACT = { icon, title, walkLine, stand, prepare, make } · makeExtract(X, o) → act
  */
+import { OR } from '../olam/tnu-or.js'; import { woodEnd } from '../olam/tnu-even.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS, CORNER_OF } from './model.js';
 import { fresh, load, save, tiltTo, tiltEnd, step, pullBy, pullEnd, lights, allFree, result, CK, DIRS } from './chilutz-model.js';
@@ -37,8 +38,8 @@ export function makeExtract(X, o) {
   if (!o.chained) { own('horn:' + c, true); root.add(hornGroup(X, c, Mo.st, { skip: { core: true, basket: true } })); }
   const core = new T.Group(); root.add(core); core.position.set(h.core[0], Y, h.core[1]);
   const hf = h.coreHalf, CH = 1;
-  const body = box(X, lv === 2 ? Mt.y11stoneNW : Mt.y11wood, -hf, 0, -hf, hf, CH, hf, core); body.name = 'h134-core';
-  const loop = new T.Mesh(new T.TorusGeometry(0.1, 0.022, 6, 16), Mt.y11rope); loop.position.set(0, CH + CA.LOOP, 0); core.add(loop);
+  const body = box(X, lv === 2 ? Mt.y11stoneNW : Mt.y11wood, -hf, 0, -hf, hf, CH, hf, core); body.name = 'h134-core'; if (OR && lv !== 2) { const e = woodEnd(hf * 2); e.position.y = CH + 0.004; core.add(e); }
+  const loop = new T.Mesh(new T.TorusGeometry(0.1, 0.022, 10, 30), Mt.y11rope); loop.position.set(0, CH + CA.LOOP, 0); core.add(loop);
   const rope = box(X, Mt.y11rope, -0.012, CH, -0.012, 0.012, CH + CA.LOOP - 0.09, 0.012, core);
   // the strips of light: one per point, in the gap on its side (level 1 wide and bright, level 3 thin)
   const strips = S.pts.map((p) => {

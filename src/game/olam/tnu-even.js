@@ -21,3 +21,15 @@ export function logGeo(len, r, seed = 0, n = 15, m = 7) {
     const c = new THREE.BufferGeometry(); c.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); c.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); c.setIndex(K); c.rotateZ(Math.PI / 2); c.computeVertexNormals(); caps.push(c); }
   return { body: g, caps };
 }
+let ENDM = null;
+/** the sawn end of a beam, w × d, facing up at 0: rings round a heart off the middle, cracks from the heart, the saw's faint marks */
+export function woodEnd(w, d = w) {
+  if (!ENDM) {
+    const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), R = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); }, X = S * 0.42, Y = S * 0.56;
+    g.fillStyle = '#B98552'; g.fillRect(0, 0, S, S); for (let k = 54; k > 0; k--) { const r = k * 8.4 + 3 * R(k); g.beginPath(); for (let i = 0; i <= 90; i++) { const a = i / 90 * 6.2832, q = r * (1 + 0.035 * Math.sin(a * 3 + k * 0.04) + 0.02 * Math.sin(a * 7 + k * 0.1)); g[i ? 'lineTo' : 'moveTo'](X + Math.cos(a) * q, Y + Math.sin(a) * q); } g.fillStyle = ['#C08C58', '#B57F4C', '#C79563', '#AD7846'][Math.floor(R(k + 7) * 4)]; g.fill(); g.strokeStyle = `rgba(96,56,24,${0.3 + 0.35 * R(k + 3)})`; g.lineWidth = 1 + 1.8 * R(k + 5); g.stroke(); }
+    for (let i = 0; i < 9; i++) { let a = i * 0.7 + R(i), x = X, y = Y; const n = 6 + 16 * R(i + 2) | 0; g.lineWidth = 2.6 - 1.4 * R(i + 4); g.strokeStyle = 'rgba(52,28,10,.7)'; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < n; j++) { x += Math.cos(a) * 14; y += Math.sin(a) * 14; a += (R(i * 9 + j) - 0.5) * 0.24; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 60; i++) { g.strokeStyle = i % 2 ? 'rgba(255,226,180,.12)' : 'rgba(70,40,14,.1)'; g.lineWidth = 1 + 2 * R(i); const y = R(i + 0.5) * S; g.beginPath(); g.moveTo(0, y); g.lineTo(S, y + 26 * (R(i + 3) - 0.5)); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ENDM = new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 }); ENDM.userData.or = false;
+  }
+  const q = new THREE.PlaneGeometry(w, d); q.rotateX(-Math.PI / 2); const m = new THREE.Mesh(q, ENDM); m.receiveShadow = true; return m;
+}

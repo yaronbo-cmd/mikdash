@@ -147,10 +147,11 @@ export function gildCushion(T) {
 }
 /** trodden soil seen from near: grains, clods and grit of many sizes (it tiles; pale, the material's colour tints it) */
 export function soilTex(T) {
-  if (cache.has('soil')) return cache.get('soil'); const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), im = g.createImageData(S, S), d = im.data, F = new Float32Array(S * S);
-  for (const [n, a, k] of [[6, 0.5, 1], [17, 0.42, 2], [48, 0.4, 3], [128, 0.42, 4], [256, 0.3, 5]]) { const L = new Float32Array(n * n); for (let i = 0; i < n * n; i++) L[i] = rnd(i * 1.13 + k * 77) - 0.5; for (let y = 0; y < S; y++) { const v = y / S * n, j = v | 0, f = v - j, fy = f * f * (3 - 2 * f), j1 = (j + 1) % n; for (let x = 0; x < S; x++) { const u = x / S * n, i = u | 0, e = u - i, fx = e * e * (3 - 2 * e), i1 = (i + 1) % n; F[y * S + x] += a * ((L[j * n + i] * (1 - fx) + L[j * n + i1] * fx) * (1 - fy) + (L[j1 * n + i] * (1 - fx) + L[j1 * n + i1] * fx) * fy); } } }
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const o = y * S + x, li = (F[o] - F[((y + S - 2) % S) * S + (x + S - 2) % S]) * 170, v = 196 + F[o] * 74 + li; d[o * 4] = v * 1.03; d[o * 4 + 1] = v; d[o * 4 + 2] = v * 0.95; d[o * 4 + 3] = 255; } g.putImageData(im, 0, 0);
-  for (let i = 0; i < 260; i++) { const x = rnd(i + 0.31) * S, y = rnd(i + 0.77) * S, q = 1 + 3.4 * rnd(i + 0.13) ** 3; g.fillStyle = 'rgba(60,44,26,.5)'; g.beginPath(); g.ellipse(x + 1, y + 1.2, q * 1.2, q * 0.9, i, 0, 7); g.fill(); g.fillStyle = `rgb(${214 + 34 * rnd(i) | 0},${204 + 34 * rnd(i) | 0},${184 + 34 * rnd(i) | 0})`; g.beginPath(); g.ellipse(x, y, q * 1.1, q * 0.8, i, 0, 7); g.fill(); }
+  if (cache.has('soil')) return cache.get('soil'); const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), im = g.createImageData(S, S), d = im.data, F = new Float32Array(S * S), F3 = new Float32Array(S * S);
+  for (const [n, a, k] of [[6, 0.5, 1], [17, 0.42, 2], [40, 0.36, 3], [97, 0.2, 4], [233, 0.16, 5]]) { if (k === 4) F3.set(F);   // (the light is read from the clods alone: from the finest grain it drew hairs)
+    const L = new Float32Array(n * n); for (let i = 0; i < n * n; i++) L[i] = rnd(i * 1.13 + k * 77) - 0.5; for (let y = 0; y < S; y++) { const v = y / S * n, j = v | 0, f = v - j, fy = f * f * (3 - 2 * f), j1 = (j + 1) % n; for (let x = 0; x < S; x++) { const u = x / S * n, i = u | 0, e = u - i, fx = e * e * (3 - 2 * e), i1 = (i + 1) % n; F[y * S + x] += a * ((L[j * n + i] * (1 - fx) + L[j * n + i1] * fx) * (1 - fy) + (L[j1 * n + i] * (1 - fx) + L[j1 * n + i1] * fx) * fy); } } }
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const o = y * S + x, li = (F3[o] - F3[((y + S - 4) % S) * S + (x + S - 3) % S]) * 62, v = 196 + F[o] * 72 + li; d[o * 4] = v * 1.03; d[o * 4 + 1] = v; d[o * 4 + 2] = v * 0.95; d[o * 4 + 3] = 255; } g.putImageData(im, 0, 0);
+  for (let i = 0; i < 900; i++) { const x = rnd(i + 0.31) * S, y = rnd(i + 0.77) * S, q = 0.7 + 3.2 * rnd(i + 0.13) ** 4; g.fillStyle = 'rgba(60,44,26,.5)'; g.beginPath(); g.ellipse(x + 1, y + 1.2, q * 1.2, q * 0.9, i, 0, 7); g.fill(); g.fillStyle = `rgb(${214 + 34 * rnd(i) | 0},${204 + 34 * rnd(i) | 0},${184 + 34 * rnd(i) | 0})`; g.beginPath(); g.ellipse(x, y, q * 1.1, q * 0.8, i, 0, 7); g.fill(); }
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; cache.set('soil', t); return t;
 }
 /** a round of real earth under a near work: soil, little stones and dry tufts, its edge fading into the wide ground. at(x, z) = the ground's height there (world), c = the ground's colour */
@@ -188,4 +189,15 @@ export function wallWindow(T, w, h, frame = '#C9B896') {
   const p = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t })); p.position.z = 0.03; g.add(p);
   const m = new T.MeshStandardMaterial({ color: frame, roughness: 0.95 }), f = 0.45; for (const [bw, bh, x, y] of [[w + 2 * f, f, 0, h / 2 + f / 2], [w + 2 * f + 0.3, f, 0, -h / 2 - f / 2], [f, h, -w / 2 - f / 2, 0], [f, h, w / 2 + f / 2, 0]]) { const o = new T.Mesh(new T.BoxGeometry(bw, bh, 0.3), m); o.position.set(x, y, 0.12); o.castShadow = o.receiveShadow = true; g.add(o); }
   return g;
+}
+
+let MARB = null;
+/** dressed white marble: soft clouds and thin grey veins that wander and fork; it repeats without a seam */
+export function marbleTex(T) {
+  if (MARB) return MARB; const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); let r = 77; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = '#FBFAF7'; g.fillRect(0, 0, N, N); const wrap = (f) => { for (const x of [-N, 0, N]) for (const y of [-N, 0, N]) { g.save(); g.translate(x, y); f(); g.restore(); } };
+  for (let i = 0; i < 60; i++) { const x = R() * N, y = R() * N, q = 30 + 90 * R(), k = i % 3 ? '214,210,204' : '255,255,255', a = 0.16 + 0.14 * R(); wrap(() => { const u = g.createRadialGradient(x, y, 0, x, y, q); u.addColorStop(0, `rgba(${k},${a})`); u.addColorStop(1, `rgba(${k},0)`); g.fillStyle = u; g.fillRect(x - q, y - q, q * 2, q * 2); }); }
+  const vein = (x, y, a, n, w, o) => { const P = [[x, y]], F = []; for (let i = 0; i < n; i++) { a += (R() - 0.5) * 0.75; x += Math.cos(a) * 15; y += Math.sin(a) * 15; P.push([x, y]); if (w > 1 && R() < 0.12) F.push([x, y, a + (R() < 0.5 ? 0.8 : -0.8)]); } wrap(() => { for (const [e, k] of [[w * 3.2, o * 0.22], [w, o]]) { g.strokeStyle = `rgba(126,124,128,${k})`; g.lineWidth = e; g.lineJoin = g.lineCap = 'round'; g.beginPath(); P.forEach(([p, q], i) => g[i ? 'lineTo' : 'moveTo'](p, q)); g.stroke(); } }); for (const [p, q, b] of F) vein(p, q, b, 4 + 7 * R() | 0, w * 0.55, o * 0.8); };
+  for (let i = 0; i < 9; i++) vein(R() * N, R() * N, 0.6 + (R() - 0.5) * 0.9, 16 + 16 * R() | 0, 1.1 + 1.5 * R(), 0.3 + 0.2 * R());
+  MARB = new T.CanvasTexture(c); MARB.colorSpace = T.SRGBColorSpace; MARB.wrapS = MARB.wrapT = T.RepeatWrapping; MARB.anisotropy = 8; return MARB;
 }

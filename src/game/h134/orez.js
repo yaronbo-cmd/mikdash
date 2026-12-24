@@ -13,6 +13,7 @@
  *   · the layer closes with a tap on the pot once 92 cells are covered and nothing is loose (a full ring closes by itself).
  *   OREZ_ACT · FIX_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { OR } from '../olam/tnu-or.js'; import { pot as sirPot } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS, CORNER_OF } from './model.js';
@@ -70,7 +71,7 @@ function makeOrez(m, X, mode) {
     for (const [x, z] of [[x0, z0], [x1 - 0.18, z0], [x0, z1 - 0.18], [x1 - 0.18, z1 - 0.18]]) box(X, Mt.y11woodD, x, Y - 3, z, x + 0.18, Y - 0.14, z + 0.18, root);
   }
   const pot = new T.Group(); root.add(pot); pot.position.copy(potAt);
-  { const b = new T.Mesh(new T.CylinderGeometry(0.17, 0.13, 0.22, 14), Mt.y11woodD); b.position.y = 0.11; pot.add(b); const p = new T.Mesh(new T.CircleGeometry(0.15, 14), Mt.y11pitch); p.rotation.x = -Math.PI / 2; p.position.y = 0.215; p.name = 'h134-pot-pitch'; pot.add(p); pot.userData.top = p; const gl = new T.Mesh(new T.TorusGeometry(0.2, 0.025, 6, 20), Mt.y11glow); gl.rotation.x = Math.PI / 2; gl.position.y = 0.23; gl.visible = false; pot.add(gl); pot.userData.glow = gl; }
+  { const b = new T.Mesh(new T.CylinderGeometry(0.17, 0.13, 0.22, 14), Mt.y11woodD); b.position.y = 0.11; pot.add(b); const iron = OR ? sirPot(0.175, '#17110D') : null; if (iron) { b.visible = false; pot.add(iron); } const p = new T.Mesh(new T.CircleGeometry(0.15, 14), Mt.y11pitch); p.rotation.x = -Math.PI / 2; p.position.y = iron ? 0.175 * 1.13 : 0.215; p.name = 'h134-pot-pitch'; pot.add(p); pot.userData.top = p; const gl = new T.Mesh(new T.TorusGeometry(0.2, 0.025, 6, 20), Mt.y11glow); gl.rotation.x = Math.PI / 2; gl.position.y = 0.23; gl.visible = false; pot.add(gl); pot.userData.glow = gl; }
   // the pebbles' meshes: one per pebble and orientation (cached)
   const GEO = new Map();
   const geoOf = (p, o) => { const k = p.id + ':' + o; if (!GEO.has(k)) GEO.set(k, pebbleGeo(T, orient(p.shape, o), p.i + 1 + (S.layer === 2 ? 20 : 0), LAYER_H)); return GEO.get(k); };

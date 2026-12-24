@@ -2,7 +2,7 @@
  * mends, the owner and his lamb), the night's light (a torch's point light that moves with its flame), the floor's height, the mid-save,
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
-import { flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
+import { flameMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-8 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { who, joy } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BOOK } from '../world/grid.js';
@@ -35,13 +35,19 @@ let KN = 0;   // ── m168 ── (the figures in turn, so a row is not one fa
 /** ── tzevet-9 ── (D2-10: a burning torch stood on the floor by itself) a torch that nobody holds stands in a stone socket, h high */
 export function onStand(A, t, h = 1.5) {
   if (!TNUOT) return t; const T = A.T, s = new T.Mesh(new T.CylinderGeometry(0.2, 0.42, h, 9), new T.MeshStandardMaterial({ color: '#B9AB8E', roughness: 0.95 })), cup = new T.Mesh(new T.CylinderGeometry(0.34, 0.2, 0.34, 9), new T.MeshStandardMaterial({ color: '#6A4A2A', roughness: 0.6, metalness: 0.4 }));
+  if (OR) {   // ── tzevet-10 ── (nine-sided cones: a turned stone foot, a bronze bowl with its lip)
+    const L = (P, m) => { const q = new T.Mesh(new T.LatheGeometry(P.map(([x, y]) => new T.Vector2(x, y)), 30), m); q.castShadow = q.receiveShadow = true; t.add(q); return q; };
+    L([[0, 0.02], [0.17, 0.02], [0.2, -0.05], [0.15, -0.12], [0.15, -h * 0.5], [0.2, -h * 0.62], [0.17, -h * 0.68], [0.26, -h * 0.8], [0.42, -h + 0.22], [0.46, -h + 0.18], [0.46, -h]], new T.MeshStandardMaterial({ color: '#C9BB9C', roughness: 0.9 }));
+    L([[0.12, -0.02], [0.24, 0.02], [0.34, 0.16], [0.38, 0.24], [0.41, 0.25], [0.4, 0.21], [0.35, 0.2], [0.22, 0.08], [0, 0.06]], new T.MeshStandardMaterial({ color: '#A8763E', roughness: 0.42, metalness: 0.7, side: T.DoubleSide })); t.position.y += h > 2 ? 0 : h; return t;
+  }
   s.position.y = -h / 2 + 0.05; cup.position.y = 0.05; s.castShadow = true; t.add(s, cup); t.position.y += h > 2 ? 0 : h; return t;   // (over 2: the torch is already up there)
 }
 /** a torch: a stick, a flame, and a warm point light that moves with it (the night's only light near the kohen) */
 export function torchMesh(A, o = {}) {
   const T = A.T, g = new T.Group();
-  const stick = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, 1.4, 6), A.mat('#6B4A2A')); stick.position.y = 0.7; g.add(stick);
-  if (TNUOT) { const h = new T.Mesh(new T.SphereGeometry(0.15, 14, 10).scale(1, 1.5, 1), new T.MeshStandardMaterial({ color: '#3A2416', roughness: 1, emissive: '#FF5A10', emissiveIntensity: 0.35 })); h.position.y = 1.42; g.add(h); }   // ── tzevet-8 ── (rags in oil round its head)
+  const stick = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, 1.4, 12), A.mat('#6B4A2A')); stick.position.y = 0.7; g.add(stick);
+  if (OR && TNUOT) { const rag = new T.MeshStandardMaterial({ color: '#4A3020', roughness: 1, emissive: '#FF5A10', emissiveIntensity: 0.12 }); for (let i = 0; i < 6; i++) { const q = new T.Mesh(new T.TorusGeometry(0.075 + 0.035 * Math.sin(0.6 + i * 0.45), 0.042, 8, 18), rag); q.rotation.set(Math.PI / 2 + 0.22 * Math.sin(i * 2.1), 0.2 * Math.cos(i * 1.7), 0); q.position.y = 1.24 + i * 0.058; g.add(q); } }
+  else if (TNUOT) { const h = new T.Mesh(new T.SphereGeometry(0.15, 14, 10).scale(1, 1.5, 1), new T.MeshStandardMaterial({ color: '#3A2416', roughness: 1, emissive: '#FF5A10', emissiveIntensity: 0.35 })); h.position.y = 1.42; g.add(h); }   // ── tzevet-8 ── (rags in oil round its head)
   const flame = TNUOT ? flameMesh(T, 0.22, 0.85) : new T.Mesh(new T.ConeGeometry(0.22, 0.6, 7), new T.MeshBasicMaterial({ color: '#FFB347' })); flame.position.y = TNUOT ? 1.45 : 1.65; g.add(flame);
   const light = new T.PointLight(o.color || '#FFB35C', o.i || 60, o.dist || 16, 1.6); light.position.y = 1.8; g.add(light);
   g.userData = { flame, light };

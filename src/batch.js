@@ -449,6 +449,7 @@ export class Batch {
   }
 }
 
+const GATE_REL = (() => { try { return !/[?&]or=0\b/.test(location.search); } catch (e) { return true; } })();   // ── tzevet-10 ──
 export const SHAAR = !(() => { try { return /[?&#]shaar=0\b/.test(location.search + location.hash); } catch (e) { return false; } })();
 export function mkParts(B) {
   const box = (k, ...a) => B.box(k, ...a);
@@ -496,6 +497,14 @@ export function mkParts(B) {
         const s0 = u + q * 0.06, s1 = u + q * 0.4, s2 = u + q * 0.54;
         b3(mat, Math.min(s0, s1), dy0 + 0.08, lo, Math.max(s0, s1), dy1 - 0.15, hi, -999);
         for (const t of [0.28, 0.6]) { const yy = dy0 + (dy1 - dy0) * t; b3(mat, Math.min(s1, s2), yy, lo + 0.3, Math.max(s1, s2), yy + 0.45, hi - 0.3, -999); }
+        if (GATE_REL) {   // ── tzevet-10 ── (a leaf of bronze was one bare sheet: a beaten rim, panels in steps with a boss in each, a ring to draw it by)
+          const Y0 = dy0 + 0.08, Y1 = dy1 - 0.15, H7 = Y1 - Y0, L7 = hi - lo, out = (k) => s1 + q * k, bx = (y0, n0, y1, n1, k) => b3(mat, Math.min(s1, out(k)), y0, n0, Math.max(s1, out(k)), y1, n1, -999);
+          bx(Y0, lo, Y0 + 0.4, hi, 0.1); bx(Y1 - 0.4, lo, Y1, hi, 0.1); bx(Y0, lo, Y1, lo + 0.32, 0.1); bx(Y0, hi - 0.32, Y1, hi, 0.1);
+          const zone = [[0.02, 0.28], [0.303, 0.6], [0.623, 0.98]], ball = (y, n, r, k = 0.8) => { const o = new THREE.SphereGeometry(r, 16, 10); o.scale(ns ? k : 1, 1, ns ? 1 : k); if (!ns) o.scale(1, 1, 1); o.translate(ns ? out(0.12) : n, y, ns ? n : out(0.12)); B.geo(mat, o, -999); };
+          for (const [t0, t1] of zone) { const n9 = Math.max(1, Math.round((t1 - t0) * H7 / 3.2)), h9 = (t1 - t0) * H7 / n9; for (let j = 0; j < n9; j++) for (let i = 0; i < 2; i++) { const a = lo + 0.42 + i * (L7 - 0.84) / 2, w9 = (L7 - 0.84) / 2, y = Y0 + t0 * H7 + j * h9; bx(y + 0.16, a + 0.12, y + h9 - 0.16, a + w9 - 0.12, 0.05); bx(y + 0.34, a + 0.3, y + h9 - 0.34, a + w9 - 0.3, 0.1); ball(y + h9 / 2, a + w9 / 2, Math.min(w9, h9) * 0.2); } }
+          for (const t of [0.28, 0.6]) for (let i = 0; i < 6; i++) { const o = new THREE.SphereGeometry(0.11, 10, 8); const n = lo + 0.62 + i * (L7 - 1.24) / 5, y = dy0 + (dy1 - dy0) * t + 0.225; o.translate(ns ? s2 : n, y, ns ? n : s2); B.geo(mat, o, -999); }
+          { const e = sg > 0 ? hi - 0.75 : lo + 0.75, o = new THREE.TorusGeometry(0.42, 0.07, 10, 26); if (ns) o.rotateY(Math.PI / 2); o.translate(ns ? s2 + q * 0.06 : e, dy0 + 5.1, ns ? e : s2 + q * 0.06); B.geo(mat, o, -999); }
+        }
       }
       return;
     }

@@ -11,7 +11,7 @@ export function tavla(T, marble, bronze) {
   const lid = new T.Group(); lid.position.set(-0.53, 0.05, 0); g.add(lid); add(new T.BoxGeometry(1.06, 0.1, 1.04), marble, 0.53, 0.05, 0, lid);
   const boss = add(new T.CylinderGeometry(0.1, 0.12, 0.05, 20), bronze, 0.66, 0.12, 0, lid); void boss; const ring = add(new T.TorusGeometry(0.17, 0.03, 12, 36), bronze, 0.66, 0.15, 0, lid); ring.rotation.x = Math.PI / 2; ring.rotation.y = 0.12;
   const keys = new T.Group(); keys.position.set(0.05, 0.05, 0); g.add(keys);
-  for (let i = 0; i < 5; i++) { const k = kliMesh('45-mafteach-v3', { h: 0.62 }), a = -0.7 + i * 0.35, h = new T.Group(); k.rotation.x = Math.PI / 2; k.position.z = 0.02; h.add(k); h.rotation.y = a + 0.9; h.position.set(-0.22, 0.012 * i, -0.2); keys.add(h); }
+  for (let i = 0; i < 5; i++) { const k = kliMesh('45-mafteach-v3', { h: 0.11 }), a = -0.7 + i * 0.35, h = new T.Group(); k.position.y = 0.01; h.add(k); h.rotation.y = a + 0.9; h.position.set(-0.05 + 0.04 * i, 0.02 * i, 0.05); keys.add(h); }
   for (let i = 0; i < 9; i++) { const l = add(new T.TorusGeometry(0.05, 0.014, 8, 16), iron, -0.42 + i * 0.075, 0.05 + 0.03 * Math.sin(i), -0.2 + 0.12 * Math.sin(i * 0.7), keys); l.rotation.set(i % 2 ? Math.PI / 2 : 0.3, i * 0.4, 0); l.scale.x = 1.4; }
   return { g, lid, ring, keys, set(k) { lid.rotation.z = 1.75 * Math.max(0, Math.min(1, k)); ring.rotation.y = 0.12 + 1.2 * Math.min(1, k * 3); keys.visible = keys.userData.taken ? false : k > 0.04; } };
 }

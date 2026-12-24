@@ -58,7 +58,7 @@ export function coalLook(m) {
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCoal; varying float vUpC;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCoal = position; vUpC = normal.y;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCoal; varying float vUpC;\nfloat coalN(vec3 p) { return 0.5 + 0.25 * sin(p.x * 5.3 + 1.7 * sin(p.z * 4.1)) + 0.25 * sin(p.z * 6.7 + 1.9 * sin(p.x * 3.3 + p.y * 5.0)); }')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat cN = coalN(vCoal) * 0.7 + 0.3 * coalN(vCoal * 4.3 + 2.0), cH = clamp(1.0 - vCoal.y * 1.5, 0.0, 1.0);\nfloat cG = smoothstep(0.42, 0.86, cN * 0.62 + cH * 0.34 - 0.26 * vUpC + 0.12);\ntotalEmissiveRadiance *= 0.04 + 1.25 * cG; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.28, 0.27), 0.5 * smoothstep(0.35, 0.95, vUpC) * (1.0 - cG));');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat cN = coalN(vCoal) * 0.7 + 0.3 * coalN(vCoal * 4.3 + 2.0), cH = clamp(1.05 - vCoal.y * 0.95, 0.0, 1.0);\nfloat cG = smoothstep(0.38, 0.84, cN * 0.62 + cH * 0.34 - 0.26 * vUpC + 0.12);\ntotalEmissiveRadiance *= 0.04 + 1.25 * cG; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.28, 0.27), 0.5 * smoothstep(0.35, 0.95, vUpC) * (1.0 - cG));');
   };
   m.customProgramCacheKey = () => 'coal10'; m.needsUpdate = true; return m;
 }

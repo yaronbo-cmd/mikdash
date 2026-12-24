@@ -131,6 +131,11 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
   //  groups of stage 1 already work in stage 0 ('01'). ?tnufa=0 = stage 1's crews only, as before. ── /tnufa ──
   const TNUFA = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
   const PROPS = TNUFA ? createProps(scene, ground, H.props) : null;   // ── tnufa ── the machines and stores (hamon-props.js)
+  // ── ayin-b ── (the physics eye, 24.12: "a crane's stone hangs directly above a worker" in stage 6) the ground under each crane's hanging
+  //  stone (5 amot round its hook, hamon-props.js local z 14) is kept clear of the city's walkers and of the fixed crews. ?tnufa=0 = old. ── /ayin-b ──
+  const HOOKS = TNUFA ? (H.props || []).filter((p) => p[1] === 'crane').map(([st, , x, z, yaw]) => ({ st, x: x + 14 * Math.sin(yaw || 0), z: z + 14 * Math.cos(yaw || 0) })) : [];
+  let hookStg = '';
+  const underHook = (x, z) => { for (const k of HOOKS) if (k.st.includes(hookStg) && Math.hypot(x - k.x, z - k.z) < 5) return true; return false; };
   const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012345' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5']), ...(H.s6 || []).map((q) => [q[0], q[1], q[2], q[3], '6']), ...(H.s7 || []).map((q) => [q[0], q[1], q[2], q[3], '7']), ...(H.s8 || []).map((q) => [q[0], q[1], q[2], q[3], '8'])] : []);
   // ── tnufa ── (ירון 23.12 06:35: "והפועלים הרבים ותחושת הבנייה איפה") every crew grows to a gang like build 68's: a rope team of 8 on
   //  one line, masons in a row of 7 each at his own block, 6 diggers; the new men stand on the group's own line, at fixed places.
@@ -199,11 +204,12 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     // ── tnufa ── (ירון 23.12: "האבן נוחתת על שיירת שוורים… ואז על בקתת המשחקים") while a stage-2 act runs, crews.js's random-placed crews and
     //  its ox train along the courts' north side are off: the fixed crews (s2) and the act's own crew are the work round the child
     if (PROPS) PROPS.sync(want && !night, stg);
+    if (hookStg !== (want ? stg : '')) { hookStg = want ? stg : ''; globalThis.__HAMON_HOOKS = HOOKS.filter((k) => hookStg && k.st.includes(hookStg)).map((k) => [k.x, k.z]); }   // ── ayin-b ── (actors.js reads them too: the Meshy passers-by)
     { const off = TNUFA && /[2-5]/.test(stg) && act; if (crews && crews.setEnabled && off !== crewsOff) { crewsOff = off; crews.setEnabled(!off); } }   // ── tnufa 6–8 ── (not 6–8: their acts' own people — the Gazit's court — are crews.js's actors, X.actors(); off, none was drawn) ── /tnufa ──
     for (const G of S1) {
       if (G.on && !(++G.tick % 8)) { for (const i of G.stones) stoneSet(i, true); ropeOf(G); }   // (the ground read again: the world's floor comes in late)
       const K = act && globalThis.__H109_KEEP, inK = (x, z) => !!K && x > K[0] && x < K[2] && z > K[1] && z < K[3];   // ── bitul 0–2 ── (a crew with a man in the act's ground goes for the act: nobody under the stone) ── /bitul ──
-      const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12) && !(K && G.men.some((a) => inK(a.x, a.z)));   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
+      const on = want && G.st.includes(stg) && !night && !(act && Math.hypot(G.ax - tx, G.az - tz) < 12) && !(K && G.men.some((a) => inK(a.x, a.z))) && !(hookStg && G.men.some((a) => underHook(a.x, a.z)));   // ── ayin-b ── (+ nobody under a crane's stone)   // ── prusa1 ── (was 45: the crews stay in sight around his act; only one standing in his own work goes) ── /prusa1 ──
       if (on === G.on) continue;
       G.on = on;
       for (const a of G.men) if (!a.s1lap) a.visT = on ? 1 : 0;
@@ -223,7 +229,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     const m = 70;
     for (const a of people) {
       if (a.s1) continue;
-      const inK = !!K && a.x > K[0] - m && a.x < K[2] + m && a.z > K[1] - m && a.z < K[3] + m;
+      const inK = (!!K && a.x > K[0] - m && a.x < K[2] + m && a.z > K[1] - m && a.z < K[3] + m) || (!!hookStg && underHook(a.x, a.z));   // ── ayin-b ── (or under a crane's stone)
       if (inK && !kept.has(a)) { kept.add(a); a.visT = 0; }
       else if (!inK && kept.has(a)) { kept.delete(a); if (!night) a.visT = 1; }
     }

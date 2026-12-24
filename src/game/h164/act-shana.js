@@ -15,7 +15,7 @@
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
 import { go } from '../olam/tnu-mesi.js';
-import { feast, nation } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
+import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
 import * as THREE7 from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
@@ -504,8 +504,8 @@ export const HAKHEL_ACT = stationAct({
   model: (lv, n, X) => makeHakhel({ lv, n, hakhelYear: feed164(X).hakhelYear }),
   place: () => ({ x: HK.bima.x, y: NASHIM + 3, z: HK.bima.z }),
   cam: () => HK.cam,
-  build(A, D, S) { S.n10 = nation(A); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + 3, NASHIM, HK.bima.z + 3); },
-  frame(dt, A, D, S) { if (S.n10) S.n10.frame(dt, D); },
+  build(A, D, S) { S.n10 = nation(A); S.b10 = bima(A, HK.bima); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + (S.b10 ? 5.4 : 3), NASHIM, HK.bima.z + (S.b10 ? 3.4 : 3)); if (S.b10) S.k.rotation.y = -1.9; },
+  frame(dt, A, D, S) { if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
   claim(f, A, D, S) {
     if (D.phase === 'bima') { const n = D.beams.length; for (let i = 0; i < n; i++) { const p = beamAt(A, i, n); if (!D.beams[i].used && Math.abs(f.x - p.x) < 50 && Math.abs(f.y - p.y) < 30) { f.data = { i }; return 'beam'; } } return null; }
     if (D.phase === 'gather') {

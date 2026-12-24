@@ -41,3 +41,20 @@ export function nation(A) {
   return { frame(dt, D) { const want = D.phase !== 'bima' && D.phase !== 'gather'; if (want && on < 0) on = A.t; if (!want) { on = -1; for (const q of P) q.g.visible = false; return; }
     for (const q of P) { const u = Math.min(1, Math.max(0, (A.t - on - q.w) / 3.2)); q.g.visible = u > 0; if (u < 1) { const k = 1 - u; q.g.position.set(q.x + 30 * k, F, q.z + (q.z > 0 ? -1 : 1) * 4 * k * Math.sin(u * 3.14)); } else if (!q.d) { q.d = true; q.g.position.set(q.x, F, q.z); } const s = (A.t + q.i * 2.3) % 23; q.g.userData.dmutAct = u >= 1 && s < 2.4 && q.i % 2 ? 'greet' : null; } } };
 }
+/** the king's wooden platform in the middle of the court (Sotah 7:8 "בימה של עץ"; its shape is an illustration): its posts stand, the beams wait in a
+ *  pile beside them; every beam the child fits lays its share of the floor, and the last one brings the steps, the rail and the seat */
+export function bima(A, at) {
+  if (!OR) return null;
+  const G = new THREE.Group(); G.position.set(at.x, F, at.z); A.G.add(G); const W = [['#9A6B3E', 0.86], ['#A97848', 0.8], ['#8A5D34', 0.9]].map(([c, r]) => new THREE.MeshStandardMaterial({ color: c, roughness: r })), H = 2;
+  const box = (p, w, h, d, x, y, z, m = 0, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), W[m]); o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  for (const x of [-2.8, 0, 2.8]) for (const z of [-2.6, 0, 2.6]) box(G, 0.34, H, 0.34, x, H / 2, z, 2);   // the posts
+  for (const z of [-2.6, 0, 2.6]) box(G, 6.2, 0.28, 0.26, 0, H - 0.14, z, 2);
+  for (const s of [-1, 1]) for (const x of [-1.4, 1.4]) { const b = box(G, 0.16, 2.9, 0.12, x, H * 0.48, s * 2.62, 0); b.rotation.z = (x > 0 ? 1 : -1) * 0.95; }
+  const deck = [], N = 15; for (let i = 0; i < N; i++) deck.push(box(G, 0.4, 0.14, 5.8 + 0.1 * rnd(i), -2.94 + i * 0.42, H + 0.07, 0.05 * (rnd(i, 2) - 0.5), i % 3));
+  const top = new THREE.Group(); G.add(top); for (let i = 0; i < 4; i++) { box(top, 0.52, 0.12, 2.2, 3.4 + i * 0.46, H - 0.4 - i * 0.45, 0, i % 2); } for (const z of [-1.05, 1.05]) { const b = box(top, 2.8, 0.2, 0.14, 4.05, 0.98, z, 2); b.rotation.z = -0.77; }
+  for (const z of [-2.8, 2.8]) { box(top, 6, 0.14, 0.14, 0, H + 1.35, z, 0); for (const x of [-2.9, -1, 1, 2.9]) box(top, 0.14, 1.3, 0.14, x, H + 0.72, z, 2); } box(top, 0.14, 0.14, 5.6, -2.95, H + 1.35, 0, 0);
+  const S = new THREE.Group(); S.position.set(-1.7, H + 0.14, 0); top.add(S); box(S, 1.1, 0.16, 1.3, 0, 0.95, 0, 1); box(S, 0.16, 1.7, 1.3, -0.5, 1.7, 0, 0); for (const z of [-0.6, 0.6]) { box(S, 0.95, 0.12, 0.14, 0, 1.45, z, 2); for (const x of [-0.45, 0.45]) box(S, 0.15, 0.95, 0.15, x, 0.47, z, 2); }
+  const cl = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 1.05), new THREE.MeshStandardMaterial({ color: '#7E1F3A', roughness: 0.95 })); cl.position.set(0.04, 1.08, 0); S.add(cl);
+  const pile = []; for (let i = 0; i < 9; i++) { const r = i < 4 ? 0 : i < 7 ? 1 : 2, k = i - [0, 4, 7][r]; pile.push(box(G, 5.4, 0.32, 0.36, 1 + 0.3 * rnd(i, 4), 0.17 + r * 0.33, 5.2 + k * 0.42 + r * 0.2, i % 3, 0.04 * (rnd(i, 5) - 0.5))); }
+  let last = -1; return { set(k) { if (k === last) return; last = k; deck.forEach((o, i) => { o.visible = i < Math.round(k * N); }); pile.forEach((o, i) => { o.visible = i < Math.ceil((1 - k) * 9); }); top.visible = k >= 1; } };
+}

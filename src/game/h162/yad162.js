@@ -19,7 +19,7 @@ export function musafsMen(A, S) {
   A.G.add(bowl, red, limb); a.position.set(-53.4, FL, 42); b.position.set(-42.6, rampY(41), 41); a.rotation.y = b.rotation.y = Math.PI;
   return (dt, D) => {
     t += dt; for (const i of [0, 1]) { const w = D.phase !== 'lanes' || D.lanes[i].done ? 0.12 : ease((D.soon(i) - 0.25) / 0.75); up[i] += (w - up[i]) * Math.min(1, dt * 7); }
-    const pa = Math.min(1, D.prog(0)), pb = Math.min(1, D.prog(1)); go(a, -53.4, 42 - 22 * pa, Math.PI, dt, 'idle', 5); a.position.y = FL; go(b, -42.6, 41 - 22 * pb, Math.PI, dt, 'idle', 5); b.position.y = rampY(b.position.z);
+    const pa = Math.min(1, D.prog(0)), pb = Math.min(1, D.prog(1)); go(a, -53.4, 42 - 18 * pa, Math.PI, dt, 'idle', 5); a.position.y = FL; go(b, -42.6, 41 - 18 * pb, Math.PI, dt, 'idle', 5); b.position.y = rampY(b.position.z);
     const ya = 1.75 + 1.75 * up[0] + 0.03 * Math.sin(t * 6), yb = 1.8 + 1.65 * up[1] + 0.03 * Math.sin(t * 5.3 + 1);
     at(a, bowl.position, 0.72 - 0.35 * up[0], 0, ya); red.position.set(bowl.position.x, bowl.position.y + 0.36, bowl.position.z); at(a, Ha.R, 0.7 - 0.35 * up[0], 0.28, ya + 0.12); at(a, Ha.L, 0.7 - 0.35 * up[0], -0.28, ya + 0.12);
     at(b, limb.position, 0.74 - 0.35 * up[1], 0, yb); limb.rotation.y = b.rotation.y; at(b, Hb.R, 0.7 - 0.35 * up[1], 0.36, yb - 0.1); at(b, Hb.L, 0.7 - 0.35 * up[1], -0.36, yb - 0.1); void v;

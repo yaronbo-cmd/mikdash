@@ -284,16 +284,19 @@ export function buildTemple(B, P) {
     box('wmarble', -78.8, 93, zc - 3.6, -71.6, 94.5, zc + 3.6, -999);
   }
   box('marble', -76, 94.5, -50, -72.4, 100, 50, -999);
-  box('gold', -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
+  // ── 25.12.2026 ── the owner: the House's front was never of gold (Bava Batra 4a: the Sages told Herod to leave the marble, "like the
+  // waves of the sea"). The bands and the coping, which had no source, are white marble; ?chazit=zahav = the gold bands as before.
+  const HAZIT = typeof location !== 'undefined' && /[?&]chazit=zahav\b/.test(location.search) ? 'gold' : 'wmarble';
+  box(HAZIT, -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
   // gold cornice band under the parapet (all round)
   if (BEIT) S('kodesh:chazit');   // ── tzevet-5 ── (the crown: the band, the parapet, the spikes; the four columns wait for the owner)
-  box('gold', -76, 109.6, -50.25, -75.75, 110.6, 50.25, -999);
-  box('gold', -92, 109.6, -50.25, -76, 110.6, -50, -999); box('gold', -92, 109.6, 50, -76, 110.6, 50.25, -999);
-  split((a, b) => { box('gold', a, 109.6, -35.25, b, 110.6, -35, -999); box('gold', a, 109.6, 35, b, 110.6, 35.25, -999); }, -176, -92);
+  box(HAZIT, -76, 109.6, -50.25, -75.75, 110.6, 50.25, -999);
+  box(HAZIT, -92, 109.6, -50.25, -76, 110.6, -50, -999); box(HAZIT, -92, 109.6, 50, -76, 110.6, 50.25, -999);
+  split((a, b) => { box(HAZIT, a, 109.6, -35.25, b, 110.6, -35, -999); box(HAZIT, a, 109.6, 35, b, 110.6, 35.25, -999); }, -176, -92);
   S('kodesh');
-  box('gold', -176.25, 109.6, -35, -176, 110.6, 35, -999);
+  box(HAZIT, -176.25, 109.6, -35, -176, 110.6, 35, -999);
   // parapet (מעקה, 3 amot)
-  const Pp = (x0, z0, x1, z1) => { box('marble', x0, 112, z0, x1, 115, z1, -999); box('gold', x0, 115, z0, x1, 115.22, z1, -999); };   // (world7: the spikes' gold coping — illustration)
+  const Pp = (x0, z0, x1, z1) => { box('marble', x0, 112, z0, x1, 115, z1, -999); box(HAZIT, x0, 115, z0, x1, 115.22, z1, -999); };   // (world7: the spikes' gold coping — illustration)
   S(BEIT ? 'kodesh:chazit' : 'ulam');
   Pp(-77, -50, -76, 50); Pp(-92, -50, -77, -49); Pp(-92, 49, -77, 50);
   if (BEIT) { Pp(-98, -49, -97, -35); Pp(-98, 35, -97, 49); Pp(-98, -50, -92, -49); Pp(-98, 49, -92, 50); } else { Pp(-92, -49, -91, -35); Pp(-92, 35, -91, 49); }   // (the new roof ends at x −98)
@@ -302,7 +305,7 @@ export function buildTemple(B, P) {
   Pp(-176, -34, -175, 34);
   // כלה עורב — gold spikes against the ravens (Middot 4:6)
   // (world7: 0.22 → 0.34 wide, on a gold coping — from the courts and the Mount of Olives the roofline now reads as a gold crest)
-  const spike = (x, z) => { S(x < KX ? 'kodesh' : x > (BEIT ? -98 : -92) ? (BEIT ? 'kodesh:chazit' : 'ulam') : 'heichal'); const g = new THREE.ConeGeometry(0.34, 1.0, 5); g.translate(x, 115.7, z); B.geo('gold', g, -999); };
+  const spike = (x, z) => { S(x < KX ? 'kodesh' : x > (BEIT ? -98 : -92) ? (BEIT ? 'kodesh:chazit' : 'ulam') : 'heichal'); const g = new THREE.ConeGeometry(0.34, 1.0, 5); g.translate(x, 115.7, z); B.geo(HAZIT === 'gold' ? 'gold' : 'iron', g, -999); };
   const lineSp = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 1.25)); for (let k = 0; k <= n; k++) spike(x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n); };
   lineSp(-76.5, -49.5, -76.5, 49.5);
   lineSp(-91.5, -49.5, -77.5, -49.5); lineSp(-91.5, 49.5, -77.5, 49.5);

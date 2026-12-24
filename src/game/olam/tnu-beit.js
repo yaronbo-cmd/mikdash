@@ -3,6 +3,7 @@
  *  - temple.js sends the service's own things (both pyres, the ash heap, the rings, the Ulam's tables, the House's crown) to sub-sets of
  *    the last stage, so the building stages that draw the altar and the Ulam themselves no longer hide them;
  *  - house(X, k) steps them aside while the child makes the same thing himself, and moves the real vessels as he works. */
+import { TNUOT } from '../dmuyot/tnuot.js';
 export const BEIT = (() => { try { return !/[?&#]beit=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 /** what is hidden while the child plays station k, because he makes it there */
 const ASIDE = { maaracha: ['maaracha'], haalaa: ['maaracha'], tapuach: ['maaracha', 'tapuach'], maaracha2: ['maaracha', 'maaracha2'], deshen: ['maaracha', 'tapuach'] };
@@ -17,7 +18,7 @@ const lamps = (H, f) => { const v = [0, 1, 2, 3, 4, 5, 6].map(f); H.setLamps([v[
 const VES = {
   shaar: (D, H) => H.setDoors(mean(D.leaves.map((l) => l.a))),
   knafayim: (D, H) => H.setDoors(mean(D.a)),
-  nerot: (D, H) => lamps(H, (i) => { const L = D.lamps[i], act = D.phase === 'late' ? D.late.includes(i) : i >= 2; return L.oilDone || (L.lit && (D.phase === 'plan' || !act)) ? 1 : 0; }),
+  nerot: (D, H) => lamps(H, (i) => { if (TNUOT && !D.done) return 0; const L = D.lamps[i], act = D.phase === 'late' ? D.late.includes(i) : i >= 2; return L.oilDone || (L.lit && (D.phase === 'plan' || !act)) ? 1 : 0; }),
   menorah: (D, H) => lamps(H, (i) => (D.lamps[i].lit ? 1 : 0)),
   tzvira: (D, H) => H.setGoldAltar({ coals: D.phase === 'pour' ? 0 : 1, smoke: 0 }),
   haktara: (D, H) => H.setGoldAltar({ coals: 1, smoke: D.done ? 1 : D.phase === 'pour' ? Math.max(0, 1 - D.left) : 0 }),

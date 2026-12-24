@@ -51,3 +51,9 @@ export function crumb(g, kind, x, y, r, seed, on) {
   else { const q = g.createRadialGradient(-r * 0.3, -r * 0.4, r * 0.1, 0, 0, r * 1.2); q.addColorStop(0, '#FFE7A0'); q.addColorStop(0.5, '#D99A2C'); q.addColorStop(1, '#8A5210'); g.fillStyle = q; g.beginPath(); g.ellipse(0, 0, r * 1.15, r * 0.85, 0, 0, 7); g.fill(); }
   g.restore();
 }
+/** the same mortar in the world: a stone bowl a man's knee high, its pestle leaning in it */
+export function mortar3(T) {
+  const g = new T.Group(), P = [[0, 0], [0.62, 0], [0.66, 0.1], [0.58, 0.22], [0.8, 0.62], [0.92, 1], [0.9, 1.06], [0.8, 1.06], [0.74, 0.9], [0.5, 0.55], [0, 0.42]].map(([x, y]) => new T.Vector2(x, y));
+  const m = new T.Mesh(new T.LatheGeometry(P, 36), new T.MeshStandardMaterial({ color: '#A39B8C', roughness: 0.95, side: T.DoubleSide })); m.castShadow = m.receiveShadow = true; g.add(m);
+  const q = new T.Mesh(new T.CapsuleGeometry(0.13, 1.1, 6, 14), new T.MeshStandardMaterial({ color: '#7D766A', roughness: 0.9 })); q.position.set(0.3, 1.1, 0.1); q.rotation.z = -0.55; q.castShadow = true; g.add(q); return g;
+}

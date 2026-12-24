@@ -209,7 +209,7 @@ export const NEROT_ACT = stationAct({
     if (!TNUOT) A.seg({ x: lampX(A, 6) - 30, y: y + 50 }, { x: lampX(A, 0) + 30, y: y + 50 }, '#C9A23A', 8);
     for (let i = 0; i < 7; i++) {
       const L = D.lamps[i], x = lampX(A, i), act = D.phase === 'plan' ? true : D.phase === 'late' ? D.late.includes(i) : NR.FIVE.includes(i);
-      if (TNUOT) { lampPic(A, x, y, L, act, S.sel === i, D.phase === 'oil' || D.phase === 'late', D.phase !== 'plan'); if ((L.lit && (D.phase === 'plan' || !act)) || L.oilDone) A.text('🔥', x + 25, y - 14 + 2 * Math.sin(A.t * 9 + i), { px: 20, stroke: false }); if (D.marks[i]) A.text({ now: 'להטיב', later: 'להניח', altar: 'להדליק' }[D.marks[i]], x, y - 48, { px: 12 }); if (i === 1) A.text('מערבי', x, y + 62, { px: 11, c: '#CFE0FF' }); continue; }   // ── tzevet-10 ──
+      if (TNUOT) { lampPic(A, x, y, L, act, S.sel === i, D.phase === 'oil' || D.phase === 'late', D.phase !== 'plan'); if ((L.lit && (D.phase === 'plan' || !act)) || L.oilDone) A.text('🔥', x + 26, y - 16 + 2 * Math.sin(A.t * 9 + i), { px: 34, stroke: false }); if (D.marks[i]) A.text({ now: 'להטיב', later: 'להניח', altar: 'להדליק' }[D.marks[i]], x, y - 48, { px: 12 }); if (i === 1) A.text('מערבי', x, y + 62, { px: 11, c: '#CFE0FF' }); continue; }   // ── tzevet-10 ──
       A.rr(x - 26, y - 10, 52, 60, 14, act ? 'rgba(201,162,58,.95)' : 'rgba(201,162,58,.45)', S.sel === i ? '#FFF' : '#8A6A2A', 3);
       if (!L.clean && act && D.phase !== 'plan') A.disc(x, y + 6, 12, '#4A4038');
       if (L.wick) A.seg({ x, y: y + 10 }, { x: x + (L.crooked ? 9 : 0), y: y - 10 }, '#FFF6E0', 4);

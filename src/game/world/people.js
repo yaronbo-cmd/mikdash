@@ -386,7 +386,7 @@ export const CAST_B = {   // Phase B, one line a station: m = [x, z, yaw, who, a
   asham: { m: [[-16.2,11.1,0,'K','stand'],[-7.2,21.3,-2.23,'I','stand']] },
   kinim: { m: [[-50.5,16,-2.42,'K','stand'],[-4.5,24,-1.57,'IW','stand']] },
   todah: { m: [[-17.9,11.9,0.79,'I','stand'],[-16.1,18.1,3.14,'K','carry'],[-21.1,12.1,1.19,'K','carry']] },
-  avtinas: { m: [[-38.2,58.9,0,'W','bent work'],[-40.7,66.2,2.5,'W','kneel work'],[-39.7,57.2,0.38,'W','stand']] },
+  avtinas: { m: [[-40.1,60.4,1.6,'W','bent work'],[-41.8,63.0,2.28,'W','kneel work'],[-38.9,63.3,2.88,'W','stand']] },
   chotamot: { m: [[-64.2,55.9,3.14,'KM','stand'],[-60.6,54.9,-1.75,'I','stand'],[-58.8,53.4,-1.5,'I','stand'],[-57.2,55.2,-1.7,'I','stand']] },
   malbish: { m: [[-63.9,43.9,-1.57,'KM','bent work'],[-64.2,47.3,-2.03,'K','stand'],[-62.9,40.7,-1.17,'K','stand']] },
   machta: { m: [[-51.6,17.5,1.2,'K','stand'],[-49.2,23.5,3.14,'K','bent work']] },

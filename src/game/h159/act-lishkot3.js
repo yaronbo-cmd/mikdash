@@ -8,7 +8,7 @@
  *  · בית אבטינס: the mortar seen from above; what is on top decides the move: resin = scrape (long drags), bark = pound (taps),
  *    crystals = circle; the memune's "הדק היטב" → a tap in his beat = a double pound.
  *  · שיירת העצים: the map: pick a caravan, draw its road cell by cell, a "חכה כאן" sign on the plaza, "צאו": the beats play back. */
-import { man, garb, garbTile, mortar, crumb } from '../olam/tnu-beged.js';   // ── tzevet-10 ──
+import { man, garb, garbTile, mortar, mortar3, crumb } from '../olam/tnu-beged.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { tableMesh, bowlMesh, mound } from '../olam/tnu-props.js';
 import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-8 ──
@@ -151,8 +151,12 @@ export const AVTINAS_ACT = stationAct({
   stand: { x: AT.door.x + 3, z: AT.door.z + 5 },
   model: (lv, n) => makeAvtinas({ lv, n }),
   place: () => ({ x: AT.door.x, y: FL + 2, z: AT.door.z }),
-  cam: () => AT.cam,
-  build(A, D, S, X) { S.m = A.cyl(0.7, 0.8, A.mat('#7A7A80', { flatShading: true }), A.G, 12); S.m.position.set(AT.door.x, FL + 0.4, AT.door.z + 1); S.k = kohenMesh(A); S.k.position.set(AT.door.x + 1.6, FL, AT.door.z + 1.6); try { S.jar = X.M.st.stock | 0; } catch (e) { S.jar = 0; } },
+  // ── tzevet-10 ── (the mortar hung over the crew like a picture on a wall: the eye comes over the real one, and they stand round it)
+  cam: () => (TNUOT ? { eye: [AT.door.x, FL + 7.2, AT.door.z - 4.7], aim: [AT.door.x, FL + 1.05, AT.door.z - 2] } : AT.cam),
+  build(A, D, S, X) {
+    S.k = kohenMesh(A);
+    if (TNUOT) { S.m = mortar3(A.T); A.G.add(S.m); S.m.position.set(AT.door.x, FL, AT.door.z - 2); S.k.position.set(AT.door.x + 2.1, FL, AT.door.z - 1.6); S.k.rotation.y = -Math.PI / 2 - 0.2; S.k.userData.dmutAct = 'bent work'; }
+    else { S.m = A.cyl(0.7, 0.8, A.mat('#7A7A80', { flatShading: true }), A.G, 12); S.m.position.set(AT.door.x, FL + 0.4, AT.door.z + 1); S.k.position.set(AT.door.x + 1.6, FL, AT.door.z + 1.6); } try { S.jar = X.M.st.stock | 0; } catch (e) { S.jar = 0; } },
   frame(dt, A, D) { D.tick(dt); },
   claim(f, A, D, S) { if (D.phase !== 'grind') return null; f.data = { t: A.t, ang: Math.atan2(f.y - A.H / 2, f.x - A.W / 2), sw: 0, len: 0, lx: f.x, ly: f.y }; return 'pestle'; },
   move(f, A, D) {

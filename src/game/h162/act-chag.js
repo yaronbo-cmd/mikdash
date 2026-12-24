@@ -16,6 +16,8 @@ import { torchMesh, onStand } from '../h157/kit157.js';
 import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
+import { bowl } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
+import { trumpet7 } from './act-shabbat.js';
 import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
 import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from './m-chag.js';
 import { person, hands, hen, hallel, splash } from './voice162.js';
@@ -192,22 +194,39 @@ export const OMER_ACT = stationAct({
 });
 
 /* ───────── יב שני הספלים ───────── */
+const pour7 = (c) => c.eff > 0.02 && c.src > 0;
+const SF7 = { walk: { eye: [SF.gate.x + 7.5, FL + 5.6, SF.gate.z - 24], aim: [SF.gate.x - 0.5, FL + 2.6, SF.gate.z - 8] }, pour: { eye: [SF.cups.x - 3.4, SF.cups.y + 4.4, SF.cups.z + 6], aim: [SF.cups.x + 0.2, SF.cups.y + 1.2, SF.cups.z - 0.9] } };
+// ── tzevet-7 ── he who carries the flask comes in through the Water gate, two kohanim blow at its sides (Sukkah 4:9); then he stands on the altar by the two bowls
+function flask7(A, k, S) {
+  const w = new THREE.Group(); A.G.add(w); S.fl = w;
+  loadKli('50-tzlochit-v3').then((s) => { if (!s) return; const o = s.clone(true), b = new THREE.Box3().setFromObject(o), z = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); o.position.sub(c); w.add(o); w.scale.setScalar(0.95 / Math.max(z.x, z.y, z.z)); }).catch(() => {});
+  const H = { R: new THREE.Vector3(), L: new THREE.Vector3() }; k.userData.own7 = true; k.userData.dmutReach = () => { const p = w.position, y = k.rotation.y, c = Math.cos(y) * 0.27, s = -Math.sin(y) * 0.27; H.R.set(p.x - c, p.y - 0.1, p.z - s); H.L.set(p.x + c, p.y - 0.1, p.z + s); return H; };
+}
 export const SEFALIM_ACT = stationAct({
   k: 'sefalim', walk: 'מן השילוח לשער המים',
   stand: { x: SF.gate.x, z: SF.gate.z - 3 }, quiet: { x0: -56, x1: -30, z0: 0, z1: 75 },
   model: (lv, n) => makeSefalim({ lv, n }),
   place: () => ({ x: SF.cups.x, y: SF.cups.y + 1, z: SF.cups.z }),
-  cam: (A, D) => (D.phase === 'walk' ? SF.walk : SF.cam),
-  build(A, D, S) { S.d = 0; S.tilt = 0; },
+  cam: (A, D) => (TNUOT ? (D.phase === 'walk' ? SF7.walk : SF7.pour) : D.phase === 'walk' ? SF.walk : SF.cam),
+  build(A, D, S) {
+    S.d = 0; S.tilt = 0; if (!TNUOT) return;
+    S.k = kohenMesh(A); flask7(A, S.k, S); S.gx = SF.gate.x; S.gz = SF.gate.z; S.tr = [-1, 1].map((d) => { const k = kohenMesh(A); k.position.set(S.gx + d * 5.4, FL, S.gz - 11); k.rotation.y = Math.PI - d * 0.55; trumpet7(A, k); return k; });
+    S.men = [[-6.8, -17], [7.4, -16.2], [-8.4, -13.4]].map(([x, z], i) => { const k = kohenMesh(A, i === 1 ? { robe: '#8A6A3A' } : {}); k.position.set(S.gx + x, FL, S.gz + z); k.rotation.y = Math.atan2(-x, 12); k.userData.own7 = true; k.userData.dmutAct = ['greet', 'cheer', 'bless'][i]; return k; });
+  },
   claim(f, A, D) { if (D.phase === 'walk') return f.x < A.W / 2 ? 'walk' : 'bal'; if (D.phase === 'pour') return f.x < A.W / 2 ? 'mayim' : 'yayin'; return null; },
   frame(dt, A, D, S, X) {
+    if (S.k) {   // ── tzevet-7 ──
+      const k = S.k; if (D.phase === 'walk') { const q = D.walked || 0, z = S.gz + 3 - 15 * q; let y = FL; try { const g = A.ground(S.gx, z); if (Number.isFinite(g) && Math.abs(g - FL) < 4) y = g; } catch (e) { /* */ } k.position.set(S.gx, y, z); k.rotation.y = Math.PI; k.userData.dmutAct = A.has('walk') ? null : 'idle'; }
+      else { k.position.set(SF.cups.x + 0.2, SF.cups.y, SF.cups.z - 1.7); k.rotation.y = 0; k.userData.dmutAct = 'idle'; S.tr.forEach((t) => { t.visible = true; }); }
+      const y = k.rotation.y, p = D.phase === 'pour' && D.cups.some((c) => c.eff > 0.02); S.fl.position.set(k.position.x + Math.sin(y) * 0.72, k.position.y + (D.phase === 'walk' ? 2.25 : 2.5), k.position.z + Math.cos(y) * 0.72); S.fl.rotation.set(p ? 0.9 : 0, y, D.phase === 'walk' ? -0.5 * S.tilt : 0);
+    }
     if (D.phase === 'walk') { const w = A.has('walk'), b = A.has('bal'); const v = w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0; S.d += v * dt; const sway = Math.sin(S.d * 5) * 0.6; const hand = b ? clamp((b.x - b.x0) / 120, -1, 1) : 0; S.tilt = sway + hand; D.walk(v, S.tilt, dt); return; }
     if (D.phase === 'pour') { S.sp = (S.sp || 0) + dt; if (S.sp > 0.22) { S.sp = 0; const e = Math.max(...D.cups.map((c) => (c.src > 0 ? c.eff : 0))); if (e > 0.02) splash(X, e); }
       const m = A.has('mayim'), y = A.has('yayin'); const rate = (f) => (f ? clamp((f.y0 - f.y) / 140, 0, 1) : 0); const fs = [m, y].filter(Boolean); const h = fs.length ? clamp(1 - fs.reduce((a, f) => a + f.y, 0) / fs.length / A.H, 0, 1) * 1.3 : 1; D.pour([rate(m), rate(y)], h, dt); }
   },
   on: {
     drip(e, A) { A.buzz(4); },
-    gate(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'בשער המים: תקעו, הריעו ותקעו. עולים בכבש ופונים לשמאל'); try { X.shot(SF.cam.eye, SF.cam.aim, 1.6); } catch (er) { /* */ } },
+    gate(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'בשער המים: תקעו, הריעו ותקעו. עולים בכבש ופונים לשמאל'); try { { const c = TNUOT ? SF7.pour : SF.cam; X.shot(c.eye, c.aim, TNUOT ? 0.1 : 1.6); } } catch (er) { /* */ } },
     over(e, A) { A.buzz(20); A.pop(A.W / 2, 164, 'הספל עולה על גדותיו: לאט יותר', '#FFC0A0'); },
     murmur(e, A) { A.snd('ui'); A.pop(A.W / 2, 194, '"הגבה ידך!"', '#FFE9C0'); },
     etrog(e, A) { A.snd('pop'); A.pop(A.W / 2, 194, '🍋 אתרוג עף! (צחוק בהמון) — הרימו את הידיים', '#FFE9C0'); },
@@ -219,15 +238,16 @@ export const SEFALIM_ACT = stationAct({
   hint(D) { return D.phase === 'walk' ? 'שמאל למעלה: הולכים. ימין לצדדים: מאזנים את הצלוחית' : D.lv === 1 ? 'שמאל: מוזגים מים לספל. שלא יעלה על גדותיו' : `שמאל — מים, ימין — יין. שיתרוקנו בבת אחת${D.lv === 3 ? '. אגודלים גבוהים במסך = ידיים גבוהות' : ''}`; },
   law: 'אחד מעובה ואחד דק, כדי שיהו שניהם כלין בבת אחת (סוכה ד, ט)',
   draw(A, D, S) {
-    if (D.phase === 'walk') { A.text('🏺', A.W / 2, A.H / 2, { px: 70 }); A.seg({ x: A.W / 2 - 50, y: A.H / 2 - 50 }, { x: A.W / 2 + 50 * Math.cos(S.tilt), y: A.H / 2 - 50 + 50 * Math.sin(S.tilt) }, 'rgba(160,210,255,.8)', 4); if (Math.abs(S.tilt) > 0.3) for (let i = 0; i < 3; i++) A.disc(A.W / 2 + Math.sign(S.tilt) * 50, A.H / 2 - 30 + ((A.t * 120 + i * 20) % 60), 3, '#A0D0FF'); return; }
+    if (D.phase === 'walk') { if (TNUOT && S.k) { if (Math.abs(S.tilt) > 0.3) { const p = A.scr(S.fl.position.x, S.fl.position.y, S.fl.position.z); for (let i = 0; i < 4; i++) A.disc(p.x - Math.sign(S.tilt) * (10 + 3 * i), p.y + ((A.t * 120 + i * 17) % 60), 3, '#A0D0FF'); } return; } A.text('🏺', A.W / 2, A.H / 2, { px: 70 }); A.seg({ x: A.W / 2 - 50, y: A.H / 2 - 50 }, { x: A.W / 2 + 50 * Math.cos(S.tilt), y: A.H / 2 - 50 + 50 * Math.sin(S.tilt) }, 'rgba(160,210,255,.8)', 4); if (Math.abs(S.tilt) > 0.3) for (let i = 0; i < 3; i++) A.disc(A.W / 2 + Math.sign(S.tilt) * 50, A.H / 2 - 30 + ((A.t * 120 + i * 20) % 60), 3, '#A0D0FF'); return; }
     D.cups.forEach((c, i) => {
       const one = D.cups.length === 1, x = one ? A.W / 2 : i ? A.W * 0.64 : A.W * 0.36, cy = A.H - 150, col = c.k === 'mayim' ? '#7AB8FF' : '#8A1A3A', side = i ? 1 : -1, H = 104;
       const fx = x + side * 92, fy = cy - 96 - 20 * (1 - c.src);   // (the flask beside the cup, tilted to pour; lighter as it empties)
-      A.rr(fx - 26, fy - 22, 52, 44, 14, c.k === 'mayim' ? '#D9B24A' : '#C9CED6', '#FFE27A', 2);
+      if (TNUOT) { const g = A.g; g.save(); g.translate(fx, fy); g.rotate(-side * (pour7(c) ? 1.25 : 0.25)); A.text('🫗', 0, 0, { px: 62, stroke: false }); g.restore(); } else A.rr(fx - 26, fy - 22, 52, 44, 14, c.k === 'mayim' ? '#D9B24A' : '#C9CED6', '#FFE27A', 2);
       const sy = cy + H / 2 - 4 - (H - 8) * clamp(c.lvl, 0, 1), hit = x - side * 10, pouring = c.eff > 0.02 && c.src > 0;
       if (pouring) A.seg({ x: fx - side * 24, y: fy }, { x: hit, y: sy }, col, 2 + 10 * c.eff);   // (the stream: its thickness is the pace)
+      if (TNUOT) bowl(A, x, cy, 124, H, c.lvl, col); else {
       A.rr(x - 52, cy - H / 2, 104, H, 16, 'rgba(210,215,225,.35)', '#E6ECF4', 4);
-      A.rr(x - 48, sy, 96, (H - 8) * clamp(c.lvl, 0, 1), 10, col);
+      A.rr(x - 48, sy, 96, (H - 8) * clamp(c.lvl, 0, 1), 10, col); }
       /* r1: the water is matter — where the stream meets the surface it rings out in ripples and splashes, the surface catches the light */
       if (c.lvl > 0.02) { const g = A.g; if (g) { g.save(); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, sy + 2, 46, 4, 0, 0, Math.PI * 2); g.stroke();
         if (pouring) for (let k = 0; k < 3; k++) { const u = ((A.t * (1.4 + c.eff * 2) + k / 3) % 1); g.strokeStyle = `rgba(255,255,255,${0.55 * (1 - u)})`; g.beginPath(); g.ellipse(hit, sy + 2, 6 + 34 * u, 1.5 + 4 * u, 0, 0, Math.PI * 2); g.stroke(); }

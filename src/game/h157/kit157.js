@@ -2,6 +2,7 @@
  * mends, the owner and his lamb), the night's light (a torch's point light that moves with its flame), the floor's height, the mid-save,
  * the visit number, the act's result with its one full-screen moment for a perfect station (rule: full-screen dopamine in every minigame).
  * No randomness. */
+import { flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { who, joy } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BOOK } from '../world/grid.js';
@@ -40,7 +41,8 @@ export function onStand(A, t, h = 1.5) {
 export function torchMesh(A, o = {}) {
   const T = A.T, g = new T.Group();
   const stick = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, 1.4, 6), A.mat('#6B4A2A')); stick.position.y = 0.7; g.add(stick);
-  const flame = new T.Mesh(new T.ConeGeometry(0.22, 0.6, 7), new T.MeshBasicMaterial({ color: '#FFB347' })); flame.position.y = 1.65; g.add(flame);
+  if (TNUOT) { const h = new T.Mesh(new T.SphereGeometry(0.15, 14, 10).scale(1, 1.5, 1), new T.MeshStandardMaterial({ color: '#3A2416', roughness: 1, emissive: '#FF5A10', emissiveIntensity: 0.35 })); h.position.y = 1.42; g.add(h); }   // ── tzevet-8 ── (rags in oil round its head)
+  const flame = TNUOT ? flameMesh(T, 0.22, 0.85) : new T.Mesh(new T.ConeGeometry(0.22, 0.6, 7), new T.MeshBasicMaterial({ color: '#FFB347' })); flame.position.y = TNUOT ? 1.45 : 1.65; g.add(flame);
   const light = new T.PointLight(o.color || '#FFB35C', o.i || 60, o.dist || 16, 1.6); light.position.y = 1.8; g.add(light);
   g.userData = { flame, light };
   A.G.add(g);

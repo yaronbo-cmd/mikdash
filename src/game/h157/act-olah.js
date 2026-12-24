@@ -10,6 +10,8 @@
  *  6. ON THE PYRE: each part to where the child's own pyre burns strong (its flames tall where the air flowed); a choked pyre smokes.
  *  7. THE END: the owner bows and leaves happy. */
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-8 ──
+import { tableMesh } from '../olam/tnu-props.js';
 import { makeOlah, MUMIM, OLAH, RINGS } from './m-olah.js';
 import { MAR } from './m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
@@ -36,7 +38,7 @@ export const OLAH_ACT = {
         lamb2 = lambMesh(A); lamb2.position.set(lambAt.x + 3, FL, lambAt.z + 4); lamb2.visible = false;
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(lambAt.x - 1.6, FL, lambAt.z - 1); onStand(A, torch);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), RINGS.x, FL + 1.5, RINGS.z + 2); screen.visible = false;
-        for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#B8A390', { emissive: '#FFFFFF', emissiveIntensity: 0 })); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; parts.push(b); }
+        for (let i = 0; i < OLAH.PARTS; i++) { const b = A.box(0.9, 0.45, 0.6, A.mat('#B8A390', { emissive: '#FFFFFF', emissiveIntensity: 0 })); b.position.set(O.salt.x - 1.5 + i, FL + 3.6 + i * 0.05, O.salt.z); b.visible = false; if (TNUOT) { const q = share(i % 6); q.position.copy(b.position); q.visible = false; q.rotation.y = 0.5 * Math.sin(i * 2.1); q.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.userData.c0 = o.material.color.clone(); } }); q.material = b.material; A.G.remove(b); A.G.add(q); parts.push(q); } else parts.push(b); }   // ── tzevet-8 ── (the shares themselves, whitened by the salt)
         A.stand = { x: O.gate.stand.x, z: O.gate.stand.z };
         quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);
         shapeLamb();
@@ -82,7 +84,7 @@ export const OLAH_ACT = {
         if (C.phase === 'inspect') { lamb.rotation.y = Math.PI + C.yaw; if (tor) { const uv = uvOf(A, tor); C.shine(uv.u, uv.v, dt); torch.position.set(lambAt.x - 1.2, FL + 0.2, lambAt.z - 0.6); } }
         if (C.phase === 'semicha') C.step(dt);
         // rule 67 r1 (ChatGPT): the salt is SEEN on each part — its colour goes white as the salt covers it, a full one glitters once
-        if (C.phase === 'salt') for (let i = 0; i < OLAH.PARTS; i++) { const mt = parts[i].material, u = Math.min(1, C.salt[i]); mt.color.setRGB(0.72 + 0.28 * u, 0.64 + 0.36 * u, 0.56 + 0.44 * u); mt.emissiveIntensity = u >= 1 ? 0.25 + 0.15 * Math.sin(A.t * 8 + i) : 0; if (u >= 1 && !parts[i].userData.gl) { parts[i].userData.gl = 1; try { X.sparks(parts[i].position.x, parts[i].position.y + 0.4, parts[i].position.z, 10); X.play('xpTick', { n: 3 + i }); } catch (e) { /* */ } } }
+        if (C.phase === 'salt') for (let i = 0; i < OLAH.PARTS; i++) { const mt = parts[i].material, u = Math.min(1, C.salt[i]); mt.color.setRGB(0.72 + 0.28 * u, 0.64 + 0.36 * u, 0.56 + 0.44 * u); if (TNUOT) parts[i].traverse((o) => { if (o.userData.c0) o.material.color.copy(o.userData.c0).lerp(mt.color, 0.62 * u); }); mt.emissiveIntensity = u >= 1 ? 0.25 + 0.15 * Math.sin(A.t * 8 + i) : 0; if (u >= 1 && !parts[i].userData.gl) { parts[i].userData.gl = 1; try { X.sparks(parts[i].position.x, parts[i].position.y + 0.4, parts[i].position.z, 10); X.play('xpTick', { n: 3 + i }); } catch (e) { /* */ } } }
         if (C.phase === 'blood') { blood -= dt; screen.visible = blood > 0; if (blood <= 0) C.bloodDone(); }
         if (leaving > 0) { leaving -= dt; if (TNUOT) { owner.userData.own7 = true; const go = leaving < 1.9; owner.userData.dmutAct = go ? null : 'greet'; if (go) { owner.rotation.y += (Math.PI / 2 - owner.rotation.y) * Math.min(1, dt * 7); owner.position.x += dt * 2.4; } } else owner.position.x += dt * 4; }
         camFor(A);

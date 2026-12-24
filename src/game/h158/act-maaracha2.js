@@ -12,6 +12,8 @@ import { WOODS } from '../h157/m-maaracha.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT, logMesh, lens } from './kit158.js';
 import { TITLES } from './plan158.js';
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { lumps, flameMesh } from '../olam/tnu-props.js';
 
 const P = S2.maaracha2, SE = P.seah, H = P.heap, GR = P.great;
 const slotXZ = (s) => ({ x: P.x - 1.6 + s * 0.8, z: P.z });
@@ -35,10 +37,10 @@ export const MAARACHA2_ACT = {
         const wall = new T.Mesh(new T.CylinderGeometry(0.9, 0.8, 2.4, 16, 1, true), A.mat('#8A6A3A', { side: T.DoubleSide, flatShading: true })); wall.position.set(SE.x, TOP + 1.2, SE.z); A.G.add(wall);
         fill = new T.Mesh(new T.CylinderGeometry(0.82, 0.8, 1, 16), A.mat('#FF6A2A', { emissive: '#FF4A00', emissiveIntensity: 0.6 })); fill.position.set(SE.x, TOP, SE.z); fill.scale.y = 0.01; A.G.add(fill);
         line = new T.Mesh(new T.TorusGeometry(0.92, 0.05, 6, 24), A.mat('#FFD24A', { emissive: '#FFD24A', emissiveIntensity: 0.8 })); line.rotation.x = Math.PI / 2; line.position.set(SE.x, TOP + 0.2 + 2 * 0.8, SE.z); A.G.add(line);
-        spill = new T.Mesh(new T.ConeGeometry(1.3, 0.4, 12), A.mat('#FF7A2A', { emissive: '#FF4A00', emissiveIntensity: 0.8 })); spill.position.set(SE.x, TOP + 2.5, SE.z); spill.visible = false; A.G.add(spill);
-        flame = new T.Mesh(new T.ConeGeometry(0.35, 0.9, 8), new T.MeshBasicMaterial({ color: '#FFB050' })); flame.visible = false; A.G.add(flame);
-        big = new T.Mesh(new T.ConeGeometry(1.1, 2.4, 8), new T.MeshBasicMaterial({ color: '#FFB050', transparent: true, opacity: 0.85 })); big.position.set(GR.x, TOP + 1.6, GR.z); big.visible = false; A.G.add(big);
-        for (let s = 0; s < M2.SLOTS; s++) { const p = slotXZ(s); A.box(0.6, 0.04, 2.4, A.mat('#3A332C', { transparent: true, opacity: 0.7 }), p.x, TOP + 0.02, p.z); }
+        spill = new T.Mesh(new T.ConeGeometry(1.3, 0.4, 12), A.mat('#FF7A2A', { emissive: '#FF4A00', emissiveIntensity: 0.8 })); if (TNUOT) spill.geometry = lumps(T, 2.2, 4, 40); spill.position.set(SE.x, TOP + (TNUOT ? 2.25 : 2.5), SE.z); spill.visible = false; A.G.add(spill);
+        flame = new T.Mesh(new T.ConeGeometry(0.35, 0.9, 8), new T.MeshBasicMaterial({ color: '#FFB050' })); if (TNUOT) flame = flameMesh(T, 0.32, 1); flame.visible = false; A.G.add(flame);
+        big = new T.Mesh(new T.ConeGeometry(1.1, 2.4, 8), new T.MeshBasicMaterial({ color: '#FFB050', transparent: true, opacity: 0.85 })); if (TNUOT) big = flameMesh(T, 0.95, 2.6); big.position.set(GR.x, TOP + (TNUOT ? 0.4 : 1.6), GR.z); big.visible = false; A.G.add(big);
+        for (let s = 0; s < M2.SLOTS; s++) { const p = slotXZ(s); if (TNUOT) { const l = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(0.6, 2.4)), new T.LineBasicMaterial({ color: '#8A7A5C' })); l.rotation.x = -Math.PI / 2; l.position.set(p.x, TOP + 0.04, p.z); A.G.add(l); } else A.box(0.6, 0.04, 2.4, A.mat('#3A332C', { transparent: true, opacity: 0.7 }), p.x, TOP + 0.02, p.z); }
         for (const l of D.laid) put(l.id, l.slot);
         A.stand = { x: P.x, z: P.z };
         quiet(true, { x0: -60, x1: -15, z0: -25, z1: 30 }, 0.15);

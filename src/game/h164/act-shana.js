@@ -18,6 +18,8 @@ import { go } from '../olam/tnu-mesi.js';
 import * as THREE7 from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
+import { table, tablet, beam } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
+import { TMUNA, man } from '../dmuyot/tmuna.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP } from './m-shana.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, inRect, flame, clamp, feed164 } from './kit164.js';
@@ -249,12 +251,13 @@ export const PARIM_ACT = stationAct({
   draw(A, D, S) {
     const { cx, cy, ry } = TB(A), R = ry * 0.8;
     if (D.phase === 'pais' || D.phase === 'one') { A.rr(0, 0, A.W, A.H, 0, 'rgba(10,10,20,.35)'); for (let i = 0; i < 12; i++) A.text('☝', cx - 220 + i * 40, cy, { px: 26, c: D.chosen === ((i * 2) % 24) ? '#FFD24A' : '#FFF6E0' }); if (D.phase === 'one') A.text('🐂', cx, cy - 90, { px: 60 }); return; }
-    A.disc(cx, cy, R * 0.72, 'rgba(150,140,120,.85)', '#5A5040', 4);
+    const T7 = TNUOT ? TB(A) : null; if (T7) table(A, cx, cy, T7.rx + 42, ry + 30); else A.disc(cx, cy, R * 0.72, 'rgba(150,140,120,.85)', '#5A5040', 4);   // ── tzevet-7 ── (one round table that carries all the tablets)
     const y = D.plan ? D.yesterday() : [], show = D.lv < 3;
     for (let i = 0; i < 24; i++) {
       const p = tabAt(A, i), b = D.board ? D.board[i] : null;
       const glow = D.phase === 'lambs' && D.lambAt() === i, mine = i === D.mine, pin = D.pair.includes(i);
-      A.rr(p.x - 22, p.y - 16, 44, 32, 6, glow ? 'rgba(255,230,150,.95)' : show && y.includes(i) && D.phase === 'start' ? 'rgba(200,180,130,.95)' : 'rgba(215,208,190,.95)', mine ? '#FFD24A' : pin ? '#7AB8FF' : '#6A6050', mine || pin ? 4 : 2);
+      if (T7) tablet(A, p.x, p.y, 46, 32, { glow, dark: show && y.includes(i) && D.phase === 'start', line: mine ? '#E0A020' : pin ? '#4A90E0' : 'rgba(90,76,50,.7)', lw: mine || pin ? 4 : 1.5 });
+      else A.rr(p.x - 22, p.y - 16, 44, 32, 6, glow ? 'rgba(255,230,150,.95)' : show && y.includes(i) && D.phase === 'start' ? 'rgba(200,180,130,.95)' : 'rgba(215,208,190,.95)', mine ? '#FFD24A' : pin ? '#7AB8FF' : '#6A6050', mine || pin ? 4 : 2);
       for (let g = 0; g < D.grooves[i]; g++) A.seg({ x: p.x - 14 + g * 6, y: p.y + 6 }, { x: p.x - 14 + g * 6, y: p.y + 13 }, '#4A4030', 2);
       A.text(MISHMAROT[i], p.x, p.y - 5, { px: 9, c: '#3A3020', stroke: false });
       if (b) { const ks = [...Array(b.bull).fill('bull'), ...Array(b.ram).fill('ram'), ...Array(b.goat).fill('goat'), ...Array(b.lamb).fill('lamb')]; ks.forEach((k, j) => A.text(TOK[k], p.x + (cx - p.x) * 0.24 + j * 14 - (ks.length - 1) * 7, p.y + (cy - p.y) * 0.3, { px: k === 'bull' ? 22 : 16, stroke: false })); }
@@ -483,7 +486,8 @@ export const KUPOT_ACT = stationAct({
 /* ───────── יב הקהל ───────── */
 const slotAt = (A, i, n) => ({ x: A.W / 2 + (i - (n - 1) / 2) * Math.min(130, (A.W - 120) / n), y: 190 });
 const beamAt = (A, i, n) => ({ x: A.W / 2 + (i - (n - 1) / 2) * Math.min(130, (A.W - 120) / n), y: A.H - 120 });
-const notch = (A, x, y, s, up, c) => { const w = 90; A.rr(x - w / 2, y - 12, w, 24, 4, c, '#5A3A1A', 2); s.forEach((t, j) => { if (t) A.rr(x - w / 2 + 8 + j * (w - 16) / s.length, up ? y - 22 : y + 10, (w - 16) / s.length - 6, 12, 2, c, '#5A3A1A', 1); }); };
+const notch = (A, x, y, s, up, c) => { const w = 90; if (TNUOT) { beam(A, x, y, 104, 26, s, up, c.endsWith(',.5)')); return; }   // ── tzevet-7 ── (squared timber, its tenons and its mortises)
+  A.rr(x - w / 2, y - 12, w, 24, 4, c, '#5A3A1A', 2); s.forEach((t, j) => { if (t) A.rr(x - w / 2 + 8 + j * (w - 16) / s.length, up ? y - 22 : y + 10, (w - 16) / s.length - 6, 12, 2, c, '#5A3A1A', 1); }); };
 // (build 164, the probe: the court's map ran from 0.28·H, its north passage under the law and the hint bar; now from 0.5·H, and west of
 // the 'תקעו' button)
 const GATE = { chulda1: { x: 0.12, y: 0.8 }, chulda2: { x: 0.24, y: 0.86 }, kiponos: { x: 0.08, y: 0.5 } };
@@ -561,7 +565,7 @@ export const HAKHEL_ACT = stationAct({
       return;
     }
     if (D.phase === 'handoff' || D.phase === 'read') {
-      D.stand.forEach((who, i) => { const p = figAt(A, i), F = FIG[who]; A.rr(p.x - 34, p.y - 10, 68, 90, 18, F.c, who === 'kg' ? '#FFD24A' : '#3A2A10', who === 'kg' ? 4 : 2); A.text(F.i, p.x, p.y - 30, { px: 44, stroke: false }); if (who === 'king') A.text('👑', p.x, p.y - 66, { px: 24, stroke: false }); if (who === 'kg') { A.rr(p.x - 14, p.y + 10, 28, 28, 4, 'rgba(230,190,60,.95)'); A.rr(p.x - 20, p.y - 58, 40, 8, 4, '#FFD24A'); } if (who === 'segan') A.seg({ x: p.x - 30, y: p.y + 40 }, { x: p.x + 30, y: p.y + 40 }, 'rgba(200,60,60,.8)', 3); });
+      D.stand.forEach((who, i) => { const p = figAt(A, i), F = FIG[who]; if (TNUOT && TMUNA && man(A, { chazan: 'levi-shoer', rosh: 'ole-regel-zaken', segan: 'kohen-memune', kg: 'kohen-gadol-zahav', king: 'menahel-avoda' }[who], D.holder() === who ? 'greet' : 'idle', p.x, p.y + 92, 168, { ph: i, yaw: 0.2 - i * 0.1 })) { if (who === 'king') A.text('👑', p.x, p.y - 82, { px: 34, stroke: false }); return; } A.rr(p.x - 34, p.y - 10, 68, 90, 18, F.c, who === 'kg' ? '#FFD24A' : '#3A2A10', who === 'kg' ? 4 : 2); A.text(F.i, p.x, p.y - 30, { px: 44, stroke: false }); if (who === 'king') A.text('👑', p.x, p.y - 66, { px: 24, stroke: false }); if (who === 'kg') { A.rr(p.x - 14, p.y + 10, 28, 28, 4, 'rgba(230,190,60,.95)'); A.rr(p.x - 20, p.y - 58, 40, 8, 4, '#FFD24A'); } if (who === 'segan') A.seg({ x: p.x - 30, y: p.y + 40 }, { x: p.x + 30, y: p.y + 40 }, 'rgba(200,60,60,.8)', 3); });
       const hi = D.stand.indexOf(D.holder()), hp = figAt(A, hi), f = A.has('scroll');
       S.scroll = f || { x: hp.x, y: hp.y + 30 };
       A.rr(S.scroll.x - 26, S.scroll.y - 14, 52, 28, 12, '#F4EEDD', '#8A6A3A', 3);

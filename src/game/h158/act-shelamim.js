@@ -15,6 +15,8 @@ import { makeShelamim, BOWLS, SH } from './m-shelamim.js';
 import { act3d } from '../h139/act3d.js';
 import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh, lens } from './kit158.js';
 import { TITLES } from './plan158.js';
+import { tableMesh, bowlMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
+import { share } from '../olam/tnu-ezrach.js';
 
 const CD = S2.card, GATE = CD.gate, TB = CD.table, PY = SB.maaracha;
 export const SHELAMIM_ACT = {
@@ -44,15 +46,16 @@ export const SHELAMIM_ACT = {
         if (C.court.northBusy) { board = A.box(2.2, 1.4, 0.15, A.mat('#3A2E1A', { emissive: '#C08A1A', emissiveIntensity: 0.3 }), CD.board.x, FL + 2.2, CD.board.z); }
         // the table with the three bowls and the parts
         const bx = { altar: -3, kohen: 0, owner: 3 };
-        for (const [k, dx] of Object.entries(bx)) { const b = new A.T.Mesh(new A.T.CylinderGeometry(0.9, 0.6, 0.5, 14), A.mat(k === 'altar' ? '#C08A1A' : k === 'kohen' ? '#E9E2CF' : '#8A6A4A', { flatShading: true, metalness: k === 'altar' ? 0.5 : 0 })); b.position.set(TB.x + dx, FL + 1.25, TB.z - 1.6); A.G.add(b); bowls[k] = b; }
+        for (const [k, dx] of Object.entries(bx)) { const b = new A.T.Mesh(new A.T.CylinderGeometry(0.9, 0.6, 0.5, 14), A.mat(k === 'altar' ? '#C08A1A' : k === 'kohen' ? '#E9E2CF' : '#8A6A4A', { flatShading: true, metalness: k === 'altar' ? 0.5 : 0 })); b.position.set(TB.x + dx, FL + 1.25, TB.z - 1.6); if (TNUOT) { const q = bowlMesh(A.T, 0.95, 0.6, { altar: '#D9AE3E', kohen: '#D8DEE6', owner: '#8A5E36' }[k], k === 'owner' ? 0 : 0.7); q.position.set(TB.x + dx, FL + 1, TB.z - 1.6); A.G.add(q); bowls[k] = q; } else { A.G.add(b); bowls[k] = b; } }
+        if (TNUOT) { const t = tableMesh(A.T, 9, 5.4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs, three vessels of three metals, and the shares themselves: they were brown plates)
         A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
-        C.parts.forEach((p, i) => { const w = wrapMesh(A, 0.8, 0.35, 0.6, p.to === 'altar' ? '#F1E6C8' : p.to === 'kohen' ? '#E8D8C0' : '#D8C8B0'); w.position.set(TB.x - 3.4 + (i % 4) * 2.2, FL + 1.2, TB.z + 0.6 + Math.floor(i / 4) * 1.4); w.visible = false; parts[p.id] = w; });
+        C.parts.forEach((p, i) => { const w = TNUOT ? share(p.to === 'altar' ? 5 : p.to === 'kohen' ? (i % 2 ? 4 : 0) : i % 4) : wrapMesh(A, 0.8, 0.35, 0.6, p.to === 'altar' ? '#F1E6C8' : p.to === 'kohen' ? '#E8D8C0' : '#D8C8B0'); w.position.set(TB.x - 3.4 + (i % 4) * 2.2, FL + 1.2, TB.z + 0.6 + Math.floor(i / 4) * 1.4); w.visible = false; if (TNUOT) { w.scale.setScalar(1.15); A.G.add(w); } parts[p.id] = w; });
         family = A.box(0.1, 0.1, 0.1, A.mat('#FFFFFF'), 0, 0, 0); family.visible = false;
         A.stand = { x: GATE.x - 5, z: GATE.z };
         shapeBeast();
         quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);
       },
-      cam() { return GATE.cam ? GATE.cam : CD.cam; },
+      cam() { const ph = C.phase; if (TNUOT && ph !== 'inspect' && ph !== 'semicha') return ph === 'place' || ph === 'blood' ? CD.court : ph === 'sort' || ph === 'wave' ? TB.cam : PY.cam; return GATE.cam ? GATE.cam : CD.cam; },
       ready(A) { onPhase(A, C.phase); },
       claim(f, A) {
         if (C.done) return null;

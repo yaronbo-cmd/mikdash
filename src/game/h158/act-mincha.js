@@ -11,6 +11,9 @@ import { makeMincha, MINCHOT, MKEYS, MN } from './m-mincha.js';
 import { act3d } from '../h139/act3d.js';
 import { S2, SB, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
 import { TITLES } from './plan158.js';
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { tableMesh, panMesh, bowlMesh, mound } from '../olam/tnu-props.js';
+import { bowl, palm } from '../olam/tnu-pic.js';
 
 const TB = S2.card.table, PY = SB.maaracha;
 export const MINCHA_ACT = {
@@ -27,14 +30,17 @@ export const MINCHA_ACT = {
     const def = {
       build(A) {
         A.model = C; const T = A.T;
+        if (TNUOT) { const t = tableMesh(T, 7.4, 4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs; Shekalim 6:4)
         A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
         const deep = { machavat: 0.25, marcheshet: 0.9, solet: 0.6, challot: 0.35, rekikim: 0.25 }[C.kind];
         vessel = new T.Mesh(new T.CylinderGeometry(1.4, 1.2, deep, 20, 1, true), A.mat(C.kind === 'solet' ? '#C9A43A' : '#3A3A3A', { side: T.DoubleSide, metalness: 0.5 })); vessel.position.set(TB.x, FL + 1 + deep / 2, TB.z); A.G.add(vessel);
+        if (TNUOT) { A.G.remove(vessel); vessel = C.kind === 'solet' ? bowlMesh(T, 1.35, 0.75, '#D8DEE6') : panMesh(T, 1.4, deep); vessel.position.set(TB.x, FL + 1, TB.z); A.G.add(vessel); }
         flour = new T.Mesh(new T.CylinderGeometry(1.3, 1.2, 0.2, 20), A.mat(C.kind === 'challot' || C.kind === 'rekikim' ? '#D9B37A' : '#F2EBD8')); flour.position.set(TB.x, FL + 1 + deep - 0.12, TB.z); A.G.add(flour);
+        if (TNUOT) { const cake = C.kind === 'challot' || C.kind === 'rekikim', c = cake ? '#D9B37A' : '#F4EEDF'; A.G.remove(flour); const r = C.kind === 'solet' ? 1.12 : 1.2; flour = mound(T, r, cake ? 0.06 : 0.3, c, 2, cake ? 0.02 : 0.1); flour.position.set(TB.x, FL + 1 + deep * 0.55, TB.z); A.G.add(flour); if (cake) for (let i = 0; i < 7; i++) { const q = new T.Mesh(new T.SphereGeometry(0.36, 22, 12).scale(1, C.kind === 'challot' ? 0.42 : 0.12, 1), new T.MeshStandardMaterial({ color: i % 2 ? '#D8A862' : '#C99650', roughness: 0.85 })); q.castShadow = true; q.position.set(i ? 0.72 * Math.cos(i * 1.047) : 0, 0.12 + (i ? 0 : 0.14), i ? 0.72 * Math.sin(i * 1.047) : 0); flour.add(q); } }
         owner = kohenMesh(A, { robe: '#5A6A8A' }); owner.position.set(TB.x - 2.4, FL, TB.z - 2.6); owner.rotation.y = Math.PI / 4;   // (behind the table, facing the camera: in front of it he stood in the lens's way)
         { const l = new T.PointLight('#FFE2B0', 40, 16, 1.6); l.position.set(TB.x, FL + 6, TB.z + 1); A.G.add(l); }
         for (let i = 0; i < 3; i++) { const k = kohenMesh(A); k.position.set(TB.x - 10 + i * 2, FL, TB.z + 8); k.visible = false; kohanim.push(k); }
-        tray = A.box(2, 0.15, 1.2, A.mat('#C9A43A', { metalness: 0.5 }), TB.x + 2.5, FL + 1.05, TB.z - 1.5); tray.visible = false;
+        tray = A.box(2, 0.15, 1.2, A.mat('#C9A43A', { metalness: 0.5 }), TB.x + 2.5, FL + 1.05, TB.z - 1.5); if (TNUOT) { A.G.remove(tray); tray = bowlMesh(T, 0.8, 0.45, '#D8DEE6'); tray.position.set(TB.x + 2.4, FL + 1, TB.z - 1); const f = mound(T, 0.66, 0.22, '#F4EEDF', 5); f.position.y = 0.26; tray.add(f); A.G.add(tray); } tray.visible = false;
         A.stand = { x: TB.x, z: TB.z };
         quiet(true, { x0: -40, x1: 0, z0: 0, z1: 40 }, 0.2);
       },
@@ -95,11 +101,12 @@ export const MINCHA_ACT = {
           A.disc(L.x, L.y, R + 10, 'rgba(240,226,200,.95)', '#FFD24A', 4);
           // the spoon: three thin lines (חסר / קומץ / יתר) and the flour rising in it
           const top = L.y + 40, h = 90, lineY = (u) => top - u * h * 1.6;
+          const T8 = TNUOT, fillY = lineY(Math.min(1, d)); if (T8) bowl(A, L.x, (lineY(1) + top) / 2, 92, top - lineY(1), Math.min(1, d), C.zone() === 'more' ? '#FFF2CC' : '#F2EBD8'); else {
           A.rr(L.x - 40, lineY(1) , 80, top - lineY(1), 20, 'rgba(120,100,70,.25)', '#8A6A3A', 2);
-          const fillY = lineY(Math.min(1, d)); A.rr(L.x - 38, fillY, 76, top - fillY, 18, C.zone() === 'more' ? '#FFF2CC' : '#F2EBD8');
+          A.rr(L.x - 38, fillY, 76, top - fillY, 18, C.zone() === 'more' ? '#FFF2CC' : '#F2EBD8'); }
           for (const [u, lbl] of [[MN.MID - MN.BAND, 'חסר'], [MN.MID, 'קומץ'], [MN.MID + MN.BAND, 'יתר']]) { const on = lbl === 'קומץ' && C.zone() === 'kometz'; A.seg({ x: L.x - 46, y: lineY(u) }, { x: L.x + 46, y: lineY(u) }, on ? '#FFD24A' : 'rgba(80,60,30,.8)', on ? 4 : 2); A.text(lbl, L.x + 66, lineY(u), { px: 12, c: on ? '#FFE9A0' : '#FFF6E0' }); }
           if (C.phase === 'wipe') { A.text('⇆ החליקו מעל הכף: מוחקים', L.x, L.y + 110, { px: 16, c: '#FFE9A0' }); for (let i = 0; i < 4; i++) A.disc(L.x + (i % 2 ? 48 : -48), lineY(1) + 10 + i * 12 + (A.t * 40 % 30), 4, '#FFF2CC'); }
-          const R2 = A.right(); A.text('✋', R2.x, R2.y + d * 120 - 60, { px: 40, stroke: false }); if (C.phase === 'kemitza' && d === 0) A.hand(R2.x, R2.y - 60);
+          const R2 = A.right(); if (TNUOT) palm(A, R2.x, R2.y + d * 120 - 60, 24, 1, { turn: Math.PI }); else A.text('✋', R2.x, R2.y + d * 120 - 60, { px: 40, stroke: false }); if (C.phase === 'kemitza' && d === 0) A.hand(R2.x, R2.y - 60);
           A.text(V.vessel + (lv >= 2 ? ' · העומק לפי הכלי' : ''), A.W / 2, 150, { px: 15 });
         }
         if (C.phase === 'gather') { const L = lensXY(A); A.disc(L.x, L.y, 60, 'rgba(240,236,220,.9)', '#FFD24A', 3); A.text(`קומץ · לבונה ${C.grains} מתוך ${MN.GRAINS}`, L.x, L.y + 80, { px: 14 }); for (let i = 0; i < grainsLeft; i++) { const p = { x: A.W - 120 - (i % 3) * 34, y: A.H - 160 + Math.floor(i / 3) * 34 }; A.text('⚪', p.x, p.y, { px: 22, stroke: false }); } if (drag) A.text('⚪', drag.x, drag.y, { px: 26, stroke: false }); }

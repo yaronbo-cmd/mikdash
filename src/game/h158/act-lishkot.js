@@ -12,6 +12,8 @@ import { WOODS } from '../h157/m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
 import { S2, lambMesh, kohenMesh, visitOf, finishAct, quiet, LIFT, logMesh, lens , pairLens } from './kit158.js';
 import { TITLES } from './plan158.js';
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { cradle, stand as stand8 } from '../olam/tnu-props.js';
 
 const ET = S2.etzim, TA = S2.tlaim, KE = S2.kelim;
 const floorOf = (o) => (o.floor != null ? o.floor : 16);
@@ -30,8 +32,9 @@ export const ETZIM_ACT = {
     const def = {
       build(A) {
         A.model = D;
-        for (let r = 0; r < LK.ROWS; r++) A.box(4.4, 0.1, 1.8, A.mat('#5A4A3A', { transparent: true, opacity: 0.8 }), ET.x - 2.6, FL + 0.05, ET.z - 3 + r * 2.4);
-        A.box(2.4, 0.1, 2.4, A.mat('#7A3A2A', { transparent: true, opacity: 0.7 }), side.x, FL + 0.05, side.z);
+        if (TNUOT) { for (let r = 0; r < LK.ROWS; r++) { const c = cradle(A.T, 4.6, 1.9); c.position.set(ET.x - 2.6, FL, ET.z - 3 + r * 2.4); A.G.add(c); } const c = cradle(A.T, 1.7, 2.1); c.position.set(side.x, FL, side.z); A.G.add(c); }   // ── tzevet-8 ── (the rows of the store are beds of beams the logs lie on: they were brown plates)
+        else for (let r = 0; r < LK.ROWS; r++) A.box(4.4, 0.1, 1.8, A.mat('#5A4A3A', { transparent: true, opacity: 0.8 }), ET.x - 2.6, FL + 0.05, ET.z - 3 + r * 2.4);
+        if (!TNUOT) A.box(2.4, 0.1, 2.4, A.mat('#7A3A2A', { transparent: true, opacity: 0.7 }), side.x, FL + 0.05, side.z);
         D.logs.forEach((q) => { const g = logMesh(A, q.w, 2, 1.2); g.visible = false; meshes[q.id] = g; });
         A.stand = { x: ET.x, z: ET.z };
         show();
@@ -146,7 +149,7 @@ export const KELIM_ACT = {
     const slotXZ = (s) => ({ x: KE.x - (D.cols - 1) * 1.0 + (+s.slice(1)) * 2.0,   /* (round 2, Gemini: a fixed gap between stands) */ z: KE.z + (s[0] === 'f' ? 1.4 : -1.4) });
     const allSlots = () => { const o = []; for (let c = 0; c < D.cols; c++) o.push('f' + c, 'b' + c); return o; };
     const def = {
-      build(A) { A.model = D; for (const s of allSlots()) { const p = slotXZ(s); A.box(1.3, s[0] === 'f' ? 0.9 : 1.4, 1.1, A.mat(s[0] === 'f' ? '#6B5A44' : '#54463A'), p.x, FL + (s[0] === 'f' ? 0.45 : 0.7), p.z); } A.stand = { x: KE.x, z: KE.z }; quiet(true, { x0: KE.x - 15, x1: KE.x + 15, z0: KE.z - 12, z1: KE.z + 12 }); },
+      build(A) { A.model = D; for (const s of allSlots()) { const p = slotXZ(s); if (TNUOT) { const g = stand8(A.T, 1.5, 1.1, s[0] === 'f' ? 0.9 : 1.4); g.position.set(p.x, FL, p.z); A.G.add(g); continue; } A.box(1.3, s[0] === 'f' ? 0.9 : 1.4, 1.1, A.mat(s[0] === 'f' ? '#6B5A44' : '#54463A'), p.x, FL + (s[0] === 'f' ? 0.45 : 0.7), p.z); } A.stand = { x: KE.x, z: KE.z }; quiet(true, { x0: KE.x - 15, x1: KE.x + 15, z0: KE.z - 12, z1: KE.z + 12 }); },
       cam() { return KE.cam; },
       ready(A) { A.hint = 'שלב 1: הקישו על עמדה כדי להניח שם את הכלי. אתם בוחרים איפה — אבל מה שמקדימה חוסם את מה שמאחור'; },
       claim(f, A) {
@@ -167,8 +170,8 @@ export const KELIM_ACT = {
       },
       frame(dt, A) { for (; ev < D.events.length; ev++) { const e = D.events[ev]; if (e.k === 'fetchStart') { A.hint = 'שלב 2: הממונה מבקש כלי. הקישו על העמדה שבה הוא נמצא'; A.snd('bell'); } if (e.k === 'fetched') { try { X.sparks(KE.x, FL + 2, KE.z, 10); } catch (er) { /* */ } } if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'הכלים בעמדות'), 900); } } A.drain(D, () => A.at()); },
       draw(g, A) {
-        for (const s of allSlots()) { const id = D.slots[s]; const p = slotXZ(s), q = A.scr(p.x, FL + (s[0] === 'f' ? 1.2 : 1.7), p.z); if (id) { const v = D.list.find((x) => x.id === id).v; A.text(VESSELS[v].icon, q.x, q.y, { px: 26, stroke: false, c: D.blocked(s) && D.phase === 'fetch' ? '#999' : '#FFF' }); } else A.disc(q.x, q.y, 8, 'rgba(255,255,255,.15)'); }
-        if (D.phase === 'arrange') { const q = D.list.find((x) => !x.slot); if (q) { const R = A.right(); A.text(VESSELS[q.v].icon, R.x, R.y, { px: 40, stroke: false }); A.text(VESSELS[q.v].name, R.x, R.y + 36, { px: 14 }); } A.text(`סודרו ${D.list.filter((x) => x.slot).length} מתוך ${D.list.length}`, A.W / 2, 150, { px: 15 }); }
+        for (const s of allSlots()) { const id = D.slots[s]; const p = slotXZ(s), q = A.scr(p.x, FL + (s[0] === 'f' ? 1.2 : 1.7), p.z); if (id) { const v = D.list.find((x) => x.id === id).v; A.text(VESSELS[v].icon, q.x, q.y - (TNUOT ? 14 : 0), { px: TNUOT ? 52 : 26, stroke: false, c: D.blocked(s) && D.phase === 'fetch' ? '#999' : '#FFF' }); } else A.disc(q.x, q.y, 8, 'rgba(255,255,255,.15)'); }
+        if (D.phase === 'arrange') { const q = D.list.find((x) => !x.slot); if (q) { const R = A.right(); A.text(VESSELS[q.v].icon, R.x, R.y, { px: TNUOT ? 64 : 40, stroke: false }); A.text(VESSELS[q.v].name, R.x, R.y + 36, { px: 14 }); } A.text(`סודרו ${D.list.filter((x) => x.slot).length} מתוך ${D.list.length}`, A.W / 2, 150, { px: 15 }); }
         if (D.phase === 'fetch' && !D.done) { const a = D.asks[D.ai]; A.rr(A.W / 2 - 120, 170, 240, 56, 18, 'rgba(30,20,10,.75)', '#FFD24A', 2); A.text(`הממונה: ${VESSELS[a].icon} ${VESSELS[a].name}`, A.W / 2, 198, { px: 20, c: '#FFE9A0' }); A.text(`בקשה ${D.ai + 1} מתוך 3`, A.W / 2, 150, { px: 14 }); }
         if (drag && held) { const id = D.slots[held]; if (id) A.text(VESSELS[D.list.find((x) => x.id === id).v].icon, drag.x, drag.y, { px: 30, stroke: false }); }
         if (blockCue && A.t - blockCue.t < 1.6 && D.slots[blockCue.s]) { const p = slotXZ(blockCue.s), q = A.scr(p.x, FL + 1.2, p.z), k = 0.5 + 0.5 * Math.sin((A.t - blockCue.t) * 10); A.disc(q.x, q.y, 24 + 5 * k, 'rgba(255,210,90,.22)', '#FFD24A', 4); A.text('⬅ ➡', q.x, q.y - 46 - 4 * k, { px: 22, c: '#FFE9A0' }); A.text('גררו הצידה', q.x, q.y + 40, { px: 14, c: '#FFE9A0' }); }   /* (round 2, Gemini: shorter, the arrows over the vessel so they never cover its neighbour) */

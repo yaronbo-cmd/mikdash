@@ -11,6 +11,8 @@
 import { makeLechem, makeBenachiya, makeNeilah, LP, BA, GATE_NAMES } from './m-lishkot4.js';
 import { makeShichin, makeAma, SC, AM } from './m-mayim.js';
 import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit160.js';
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
+import { tableMesh } from '../olam/tnu-props.js';
 
 const LC = S4.lechem, BN = S4.benachiya, NL = S4.neilah, MY = S4.mayim;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -23,7 +25,7 @@ export const LECHEM_ACT = stationAct({
   model: (lv, n) => makeLechem({ lv, n }),
   place: () => ({ x: LC.door.x, y: FL + 2, z: LC.door.z }),
   cam: () => LC.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
+  build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); if (TNUOT) { const t = tableMesh(A.T, 4, 2, 1.35); t.position.set(LC.door.x - 1, FL, LC.door.z + 2); A.G.add(t); } else A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
   frame(dt, A, D) { D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) D.raise(s, f.data.h0 + (f.y0 - f.y) / 220); } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }

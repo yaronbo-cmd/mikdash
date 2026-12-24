@@ -14,6 +14,7 @@
 import { TMUNA, man, KOH } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { TNUOT, row } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
+import { coals, palm } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
 import { gazitOpen } from '../h158/kit158.js';
 import { makeGazit } from './m-gazit.js';
 import { makeTzvira, makeHaktara, KT } from './m-ketoret.js';
@@ -39,7 +40,7 @@ function clueText(q) {
   return '';
 }
 const gzW = (n, i, out) => { const a = (i / n) * Math.PI * 2, R = GZ.r * (n > 12 ? 1.25 : 1) + (out ? 2.6 : 0); return { x: GZ.x + Math.cos(a) * R, z: GZ.z + Math.sin(a) * R, a }; };   // ── tzevet-9 ── (man i of the ring; who is told "aside" steps back)
-const gzPos = (A, D) => { const n = D.P.length; if (TNUOT && A.scr) return D.P.map((p, i) => { const w = gzW(n, i, p.out && D.phase !== 'fourth'), q = A.scr(w.x, FL + 5.2, w.z); return { x: q.x, y: q.y }; }); const rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
+const gzPos = (A, D) => { const n = D.P.length; if (TNUOT && A.scr) return D.P.map((p, i) => { const w = gzW(n, i, p.out && D.phase !== 'fourth'), q = A.scr(w.x, FL + 4.3, w.z); return { x: q.x, y: q.y }; }); const rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
 const gzR = (D) => (D.P.length > 12 ? 22 : TNUOT ? 26 : 30);
 const gzAt = (A, D, f) => { const P = gzPos(A, D), r = gzR(D) + 6; for (let i = 0; i < P.length; i++) if (Math.hypot(f.x - P[i].x, f.y - P[i].y) < r) return i; return -1; };
 export const GAZIT_ACT = stationAct({
@@ -47,7 +48,7 @@ export const GAZIT_ACT = stationAct({
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
-  cam: () => GZ.cam,
+  cam: () => (TNUOT ? { eye: [GZ.x, FL + 28.5, GZ.z - 17], aim: [GZ.x, FL, GZ.z - 2.2] } : GZ.cam),
   frame(dt, A, D, S) { if (TNUOT) S.ring.forEach((k, i) => { const w = gzW(D.P.length, i, D.P[i].out && D.phase !== 'fourth'), e = Math.min(1, dt * 2.4); k.position.x += (w.x - k.position.x) * e; k.position.z += (w.z - k.position.z) * e; }); },
   dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
   build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = TNUOT ? D.P.length : Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); const w = gzW(n, i); k.position.set(TNUOT ? w.x : GZ.x + Math.cos(a) * GZ.r, FL, TNUOT ? w.z : GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
@@ -91,15 +92,18 @@ export const GAZIT_ACT = stationAct({
 
 /* ───────── 19 צבירת הגחלים ───────── */
 const tzOrg = (A) => { const c = Math.min(52, (A.H - 230) / KT.N), w = c * KT.N; return { x: A.W / 2 - w / 2, y: 128, c, w }; };
-const tzCell = (A, f) => { const o = tzOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; };
+// ── tzevet-7 ── the coals lie ON the golden altar's own top (they were a sheet of squares hung in the air above it): the grid's corner → the world → the screen
+const TZ = 0.8 / KT.N, tzAt = (A) => (x, y) => A.scr(KE.x + (y - KT.N / 2) * TZ, KE.y + 0.05, KE.z - (x - KT.N / 2) * TZ);
+const KNEAR = { eye: [KE.x + 1.05, KE.y + 2.05, KE.z], aim: [KE.x + 0.06, KE.y, KE.z] };
+const tzCell = (A, f) => { if (TNUOT) { const p = A.onPlane(f.x, f.y, { x: KE.x, y: KE.y + 0.05, z: KE.z }); if (!p) return { x: -1, y: -1, in: false }; const x = Math.floor((KE.z - p.z) / TZ + KT.N / 2), y = Math.floor((p.x - KE.x) / TZ + KT.N / 2); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; } const o = tzOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; };
 export const TZVIRA_ACT = stationAct({
   k: 'tzvira', walk: 'צבירת הגחלים · על מזבח הזהב',
   stand: KE.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
   model: (lv, n, X) => makeTzvira({ lv, n, q: feed(X).q }),
   place: () => ({ x: KE.x, y: KE.y + 0.4, z: KE.z }),
-  cam: () => KE.cam,
+  cam: () => (TNUOT ? KNEAR : KE.cam),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.bed = A.box(0.9, 0.04, 0.9, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.6 }), KE.x, KE.y + 0.06, KE.z); S.bed.visible = false; },
-  frame(dt, A, D, S) { S.bed.visible = D.phase !== 'pour'; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
+  frame(dt, A, D, S) { S.bed.visible = D.phase !== 'pour' && !TNUOT; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
   claim(f, A, D, S) {
     if (D.phase === 'spread' && hitBtn(f, S.br)) { D.bow(); return null; }   // (rule 67 r1 ChatGPT: one tap, not a two-thumb test)
     const c = tzCell(A, f);
@@ -125,6 +129,15 @@ export const TZVIRA_ACT = stationAct({
   hint(D) { if (D.phase === 'pour') return 'הקישו היכן הערמה נופלת מן המחתה'; return `גררו מגחלת עבה אל דקה · גוש: הקישו${D.lv === 3 ? ' · הלוהטות לפס האמצעי' : ''} · נושם יחד? הקישו השתחוו`; },
   draw(A, D, S) {
     const o = tzOrg(A), m = D.mean() || 1, br = D.breath();
+    if (TNUOT) {
+      const at = tzAt(A), R = Math.abs(at(1, 0).x - at(0, 0).x);
+      if (D.zer) for (let i = 0; i < Math.min(8, D.zer); i++) { const p = at((i * 1.7) % KT.N, -0.35); A.disc(p.x, p.y, R * 0.16, 'rgba(30,20,10,.85)'); }
+      coals(A, KT.N, at, (x, y) => { const i = y * KT.N + x; return D.h[i] < 0.02 && D.phase === 'pour' ? null : D.phase === 'pour' ? 'rgb(74,60,52)' : coalColor(D.h[i] / m, D.heat[i], A.t, br); });
+      if (D.phase === 'pour') { const f = [0, 0, KT.N, 0, KT.N, KT.N, 0, KT.N], g = A.g; g.save(); g.setLineDash([8, 8]); g.lineWidth = 2; g.strokeStyle = 'rgba(255,226,122,.8)'; g.beginPath(); for (let i = 0; i < 8; i += 2) { const p = at(f[i], f[i + 1]); g[i ? 'lineTo' : 'moveTo'](p.x, p.y); } g.closePath(); g.stroke(); g.restore(); }
+      for (let y = 0; y < KT.N; y++) for (let x = 0; x < KT.N; x++) if (D.lumpAt(x, y) >= 0) { const p = at(x + 0.5, y + 0.5); A.disc(p.x, p.y + R * 0.08, R * 0.46, 'rgba(20,8,4,.6)'); A.disc(p.x, p.y, R * 0.42, 'rgb(66,34,20)', '#FF8A30', 2); A.disc(p.x - R * 0.12, p.y - R * 0.12, R * 0.14, 'rgba(255,170,90,.55)'); }
+      if (D.phase === 'spread') S.br = bigBtn(A, A.right().x, A.right().y, '🙇', 'השתחוו', D.breath() > 0.75, 40);
+      return;
+    }
     A.rr(o.x - 14, o.y - 14, o.w + 28, o.w + 28, 18, D.lv >= 2 ? 'rgba(201,162,58,.9)' : 'rgba(150,140,120,.8)', '#FFE27A', 4);   // (the zer: the gold rim)
     if (D.zer) for (let i = 0; i < Math.min(8, D.zer); i++) A.disc(o.x + ((i * 53) % o.w), o.y - 7, 6, 'rgba(30,20,10,.8)');
     for (let y = 0; y < KT.N; y++) for (let x = 0; x < KT.N; x++) {
@@ -142,11 +155,12 @@ export const HAKTARA_ACT = stationAct({
   stand: KE.stand, quiet: { x0: -130, x1: -60, z0: -10, z1: 10 }, fire: 0.05,
   model: (lv, n, X) => makeHaktara({ lv, n, bed: feed(X).bed }),
   place: () => ({ x: KE.x, y: KE.y + 1, z: KE.z }),
-  cam: (A, D) => (D.phase === 'withdraw' ? KE.out : KE.cam),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); return k; }); S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; },
+  cam: (A, D) => (D.phase === 'withdraw' ? (TNUOT ? { eye: [-38, FL + 9, 21], aim: [-70, FL + 5, -1] } : KE.out) : TNUOT && (D.phase === 'wait' || D.phase === 'pour') ? KNEAR : KE.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); if (TNUOT) { k.position.set(-74 - j * 1.7, HF, 3.4 - j * 3.1); k.rotation.y = Math.PI / 2; } return k; });   // ── tzevet-7 ── (they come out of the Ulam and go down its steps, as the eye outside sees them)
+    S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; },
   frame(dt, A, D, S) {
     if (D.phase === 'spoon') { const r = A.has('tilt'), l = A.has('gap'); S.tilt = r ? clamp((r.y0 - r.y) / 150, 0, 1) : 0; if (l) S.gap = clamp(S.gap0 + (l.x - l.x0) / 220, 0, 1); const q = D.spoon(S.tilt, S.gap, dt); if (q === 'scatter' && Math.random() < 0.2) A.buzz(6); }
-    if (D.phase === 'withdraw') { S.wt += dt; S.out.forEach((k, j) => { if (TNUOT) { k.userData.own7 = true; if (S.wt < 0.5 + 0.4 * j) { k.userData.dmutAct = 'greet'; return; } k.userData.dmutAct = null; k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * 4.2); if (S.wt > 2.3) k.visible = false; k.rotation.y = Math.PI / 2; return; } k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * (8 + j)); k.rotation.y = Math.PI / 2; }); if (S.wt > 2.4) D.withdrawn(); }
+    if (D.phase === 'withdraw') { S.wt += dt; S.out.forEach((k, j) => { if (TNUOT) { k.userData.own7 = true; if (S.wt < 0.5 + 0.4 * j) { k.userData.dmutAct = 'greet'; return; } k.userData.dmutAct = null; k.position.x = Math.min(-46 - j, k.position.x + dt * (4 + 0.35 * j)); const q = k.position.x; k.position.y = q < -76 ? HF : q > -55 ? FL : HF - (HF - FL) * (q + 76) / 21; k.rotation.y = Math.PI / 2; return; } k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * (8 + j)); k.rotation.y = Math.PI / 2; }); if (S.wt > 2.4) D.withdrawn(); }
     if (D.phase === 'wait') { S.wt += dt; const r = A.has('tilt'); if (r && (r.y0 - r.y) / 150 > 0.2) { if (!S.early) { S.early = 1; D.pour(1, dt); } } else S.early = 0; if (S.wt > 3.8) D.haktar(); }
     if (D.phase === 'pour') {
       const r = A.has('tilt'), l = A.has('pos');
@@ -177,18 +191,19 @@ export const HAKTARA_ACT = stationAct({
     const cx = A.W / 2, by = A.H - 150, w = Math.min(420, A.W - 300);
     if (S.burn > 0) A.rr(0, 0, A.W, A.H, 0, `rgba(255,60,20,${0.25 * S.burn})`);
     if (D.phase === 'spoon') {
-      const g = 40 + S.gap * 160; A.disc(cx - g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
-      A.disc(cx, by - 120, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text('🥄', cx, by - 120, { px: 26, stroke: false });
+      const g = 40 + S.gap * 160; if (TNUOT) { palm(A, cx - g / 2 - 4, by, 40, -1, { turn: 0.25 }); palm(A, cx + g / 2 + 4, by, 40, 1, { turn: -0.25 }); } else A.disc(cx - g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3); if (!TNUOT) A.disc(cx + g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
+      if (!TNUOT) A.disc(cx, by - 120, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text('🥄', cx, by - 120, { px: TNUOT ? 78 : 26, stroke: false });
       if (S.tilt > 0.05) A.seg({ x: cx, y: by - 92 }, { x: cx + (S.gap > KT.GAP ? 18 * Math.sin(A.t * 20) : 0), y: by - 30 }, '#B08040', 2 + 6 * S.tilt);
       A.rr(cx - 26, by - 26 + 30 * (1 - D.inHands), 52, 10 + 30 * D.inHands, 10, 'rgba(176,128,64,.9)');
     }
     if (D.phase === 'wait' || D.phase === 'pour') {
       // the bed (from 19), far = top of the strip, near = the bottom; the hands over it
       const line = (D.bed && D.bed.line) || [1, 1, 1, 1, 1, 1], top = 168, bot = by;
-      line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
-      const hy = top + (bot - top) * (1 - D.pos);
-      for (const s of S.smoke.slice(-120)) { const y = top + (bot - top) * (1 - s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
-      A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
+      const TT = TNUOT ? tzAt(A) : null, tm = TT && TT(KT.N / 2, 0), bm = TT && TT(KT.N / 2, KT.N), Y = (p) => (TT ? bm.y + (tm.y - bm.y) * p : top + (bot - top) * (1 - p));
+      if (TT) coals(A, KT.N, TT, (x, y) => coalColor(1, (D.lv === 3 ? line[line.length - 1 - y] ?? 1 : 1) * (0.85 + 0.15 * Math.sin(x * 3 + y)), A.t, 1)); else line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
+      const hy = Y(D.pos);
+      for (const s of S.smoke.slice(-120)) { const y = Y(s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
+      if (TNUOT) { palm(A, cx - 34, hy + 26, 30, -1, { turn: 0.35 }); palm(A, cx + 34, hy + 26, 30, 1, { turn: -0.35 }); } else { A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); }
       if (S.tilt > 0.05 && D.phase === 'pour') A.seg({ x: cx, y: hy + 20 }, { x: cx, y: hy + 50 }, '#B08040', 2 + 6 * S.tilt);
     }
   },

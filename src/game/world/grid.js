@@ -2576,7 +2576,7 @@ function sB5() {
       out: { eye: [-60, 60, 34], aim: [-110, 40, 0] }, withdraw: { x: -70, z: 0 }, src: 'תמיד ו, ב–ג' },
     // station 21: the Ulam's steps (x −76 at the top … −55 at the foot); the five stand south of their brothers; the people east of the steps
     birkat: { steps: { x0: ST.x0, x1: ST.x1, z0: -12, z1: 12, top: HF, foot: FL }, row: [-6, -3, 0, 3, 6].map((z) => ({ x: -74.5, z })), people: { x: -40, z: 0 },
-      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, near: { eye: [-52, HF + 4.5, 3], aim: [-74.5, HF + 2.2, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
+      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, near: { eye: [-60.5, HF + 3.4, 1.2], aim: [-74.5, HF + 2.3, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
     // station 24: the menorah in the evening (places.js MENORAH, MENORAH_STONE); the way out to the outer altar for level C
     menorah: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: -122.8, z: MN.z }, stand: { x: -121.6, z: MN.z - 1.5 }, altar: { x: -38, z: -3.5, y: 25 }, door: { x: -95, z: 0 },
       cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },

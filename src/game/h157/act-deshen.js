@@ -12,6 +12,8 @@ import { makeDeshen, DSH } from './m-deshen.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { SB, FL, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { lumps, mound } from '../olam/tnu-props.js';
 
 const H = SB.deshen.heap, PL = SB.deshen.place;
 const colZ = (c) => H.z + (c - (DSH.COLS - 1) / 2) * 0.9;
@@ -29,11 +31,11 @@ export const DESHEN_ACT = {
     const def = {
       build(A) {
         A.model = D;
-        for (let c = 0; c < DSH.COLS; c++) { const b = A.box(0.8, 0.5, 0.8, A.mat('#202020'), H.x, TOP + 0.25, colZ(c)); const ash = A.box(0.78, 0.2, 0.78, A.mat('#D8D2C8', { emissive: '#3A3530', emissiveIntensity: 0.4 }), H.x, TOP + 0.1, colZ(c)); cols.push({ b, ash }); }
+        for (let c = 0; c < DSH.COLS; c++) { const b = A.box(0.8, 0.5, 0.8, A.mat('#202020'), H.x, TOP + 0.25, colZ(c)); const ash = A.box(0.78, 0.2, 0.78, A.mat('#D8D2C8', { emissive: '#3A3530', emissiveIntensity: 0.4 }), H.x, TOP + 0.1, colZ(c)); if (TNUOT) { b.geometry = lumps(A.T, 1.15, c + 2, 24); b.geometry.translate(0, -0.25, 0); ash.geometry = mound(A.T, 0.72, 0.34, '#D8D2C8', c + 1, 0.14).geometry; ash.geometry.translate(0, -0.08, 0); ash.material = new A.T.MeshStandardMaterial({ color: '#CFC8BD', roughness: 1 }); } cols.push({ b, ash }); }   // ── tzevet-8 ── (lumps of coal and soft ash, not cubes)
         // level A's hint: the white stripe in a crack over the window
         const [a, b] = D.window(); const st = A.box(0.08, 0.04, (b - a + 1) * 0.9, A.mat('#FFFFFF', { emissive: '#FFFFFF', emissiveIntensity: 0.6 }), H.x - 0.45, TOP + 0.52, (colZ(a) + colZ(b)) / 2); st.visible = lv === 1; A.stripe = st;
         kohen = kohenMesh(A); kohen.position.set(H.x + 1, TOP, H.z + 6.5); kohen.rotation.y = Math.PI;   // (beside the heap, never between the camera and it)
-        mark = A.box(1.2, 0.3, 1.2, A.mat('#BFB6A4'), PL.x, FL + 0.15, PL.z); mark.visible = lv === 1;
+        mark = A.box(1.2, 0.3, 1.2, A.mat('#BFB6A4'), PL.x, FL + 0.15, PL.z); if (TNUOT) { mark.geometry = mound(A.T, 0.95, 0.3, '#BFB6A4', 3).geometry; mark.position.y = FL + 0.02; } mark.visible = lv === 1;
         A.stand = { x: H.x, z: H.z };
         quiet(true, { x0: -60, x1: -10, z0: -25, z1: 50 }, 0.15);
         syncCols();
@@ -84,7 +86,7 @@ export const DESHEN_ACT = {
           if (e.k === 'roll') A.buzz(14);
           if (e.k === 'fall') { A.snd('crack'); const g = A.box(0.25, 0.2, 0.25, A.mat('#FF7A2A', { emissive: '#FF5A00', emissiveIntensity: 1 }), kohen.position.x + 0.8, kohen.position.y + 0.1, kohen.position.z); fallenMeshes.push(g); }
           if (e.k === 'downDone') { A.hint = lv === 1 ? 'מניחים את הדשן ליד האבן, מזרחית לכבש' : 'מניחים את הדשן במזרח הכבש, כעשר אמות ממנו'; try { X.shot([-16, FL + 12, 40], [PL.x, FL, PL.z], 0.9); } catch (er) { /* */ } }
-          if (e.k === 'placed') { try { X.dust(PL.x, FL + 0.3, PL.z, 10, 1.5); X.sparks(PL.x, FL + 0.8, PL.z, e.grade >= 40 ? 14 : 4); } catch (er) { /* */ } const ash = A.box(0.9, 0.25, 0.9, A.mat('#D8D2C8'), PL.x + (e.d > 0.75 ? 1.5 : 0), FL + 0.12, PL.z); void ash; }
+          if (e.k === 'placed') { try { X.dust(PL.x, FL + 0.3, PL.z, 10, 1.5); X.sparks(PL.x, FL + 0.8, PL.z, e.grade >= 40 ? 14 : 4); } catch (er) { /* */ } const ash = A.box(0.9, 0.25, 0.9, A.mat('#D8D2C8'), PL.x + (e.d > 0.75 ? 1.5 : 0), FL + 0.12, PL.z); if (TNUOT) { ash.geometry = mound(A.T, 0.8, 0.45, '#D8D2C8', 7).geometry; ash.position.y = FL + 0.02; } }
           if (e.k === 'done') { const r = D.result(); finishAct(A, r, r.out, 'הדשן במקומו'); }
         }
         A.drain(D, () => A.at());

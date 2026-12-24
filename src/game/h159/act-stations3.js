@@ -15,6 +15,7 @@
  *    perek's end (tekia), up in the air = a breath (nothing). */
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
+import { tableMesh, bowlMesh, mound, panMesh, stoneMesh, lumps } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
 import { makeChavitin, CH } from './m-chavitin.js';
 import { makeDam, DM } from './m-dam.js';
@@ -34,17 +35,22 @@ export const CHAVITIN_ACT = stationAct({
   place: () => ({ x: C3.pan.x, y: FL + 1.4, z: C3.pan.z }),
   cam: () => C3.cam,
   build(A, D, S) {
-    A.box(6, 1, 2.4, A.mat('#B9A98A', { flatShading: true }), C3.x, FL + 0.5, C3.z);
+    const T = A.T; if (TNUOT) { const t = tableMesh(T, 6, 2.4, 1); t.position.set(C3.x, FL, C3.z); A.G.add(t); } else A.box(6, 1, 2.4, A.mat('#B9A98A', { flatShading: true }), C3.x, FL + 0.5, C3.z);
     S.bowl = A.cyl(0.9, 0.5, A.mat('#8A6A3A'), A.G, 14); S.bowl.position.set(C3.x - 1.5, FL + 1.25, C3.z);
     S.dough = A.cyl(0.75, 0.2, A.mat('#D9C9A0', { flatShading: true })); S.dough.position.set(C3.x - 1.5, FL + 1.5, C3.z);
     S.pan = A.cyl(1.4, 0.12, A.mat('#3A3A40', { metalness: 0.6 }), A.G, 20); S.pan.position.set(C3.pan.x, FL + 1.2, C3.pan.z);
+    if (TNUOT) {   // ── tzevet-8 ── (a kneading bowl of wood, a soft mound of dough, a griddle with its ears)
+      for (const o of [S.bowl, S.dough, S.pan]) A.G.remove(o);
+      S.bowl = bowlMesh(T, 0.95, 0.55, '#8A5E36', 0); S.bowl.position.set(C3.x - 1.5, FL + 1, C3.z); S.dough = mound(T, 0.78, 0.34, '#D9C9A0', 4, 0.05); S.dough.position.set(C3.x - 1.5, FL + 1.3, C3.z); S.pan = panMesh(T, 1.42, 0.16, '#55483E'); S.pan.position.set(C3.pan.x, FL + 1.12, C3.pan.z); A.G.add(S.bowl, S.dough, S.pan);
+    }
     S.cakes = Array.from({ length: 6 }, () => { const c = A.cyl(0.32, 0.08, A.mat('#E8D6A0', { flatShading: true, emissive: '#000000' }).clone(), A.G, 10); c.visible = false; return c; });
     S.k = kohenMesh(A); S.k.position.set(C3.x + 2.6, FL, C3.z + 1.6); S.k.rotation.y = Math.PI * 0.8;
     if (PB) {   // ── tzevet-4 ── (he stood inside the griddle, and it hung in the air: he works behind his table, it lies on a hearth of stones)
       S.k.position.set(C3.x - 0.6, FL, C3.z - 2); S.k.rotation.y = 0;
       const st = A.mat('#8E8068', { flatShading: true });
+      if (TNUOT) { [[-0.95, 0.1], [0.95, 0], [0, -0.95], [-0.7, -0.7], [0.72, -0.72]].forEach(([x, z], i) => { const s = stoneMesh(T, 0.85, 1.12, 0.8, i + 1); s.position.set(C3.pan.x + x, FL, C3.pan.z + z); s.rotation.y = i * 1.1; A.G.add(s); }); const e = new T.Mesh(lumps(T, 1.2, 3), A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 })); e.position.set(C3.pan.x, FL + 0.02, C3.pan.z); A.G.add(e); } else
       for (const [x, z] of [[-0.95, 0], [0.95, 0], [0, -0.95]]) A.box(0.8, 1.1, 0.8, st, C3.pan.x + x, FL + 0.55, C3.pan.z + z);
-      A.box(1.1, 0.25, 1.1, A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 }), C3.pan.x, FL + 0.13, C3.pan.z);
+      if (!TNUOT) A.box(1.1, 0.25, 1.1, A.mat('#FF7A2A', { emissive: '#FF5A10', emissiveIntensity: 0.8 }), C3.pan.x, FL + 0.13, C3.pan.z);
     }
   },
   frame(dt, A, D, S) {
@@ -190,8 +196,8 @@ export const NITUACH_ACT = stationAct({
   place: () => ({ x: NI.x, y: FL + 1.6, z: NI.z }),
   cam: () => NI.cam,
   build(A, D, S) {
-    A.box(5, 1.1, 2.2, A.mat('#E8E4DA', { flatShading: true }), NI.x, FL + 0.55, NI.z);
-    S.parts = []; for (let i = 0; i < 6; i++) { const b = A.box(0.7, 0.4, 0.6, A.mat('#E8E0CC', { flatShading: true }), NI.x - 1.8 + i * 0.7, FL + 1.3, NI.z); S.parts.push(b); }
+    if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.1, true); t.position.set(NI.x, FL, NI.z); A.G.add(t); } else A.box(5, 1.1, 2.2, A.mat('#E8E4DA', { flatShading: true }), NI.x, FL + 0.55, NI.z);   // ── tzevet-8 ──
+    S.parts = []; for (let i = 0; i < 6; i++) { const b = A.box(0.7, 0.4, 0.6, A.mat('#E8E0CC', { flatShading: true }), NI.x - 1.8 + i * 0.7, FL + 1.3, NI.z); if (TNUOT) { const q = share(i); q.position.set(NI.x - 1.9 + i * 0.76, FL + 1.3, NI.z); q.rotation.y = Math.PI / 2; A.G.remove(b); A.G.add(q); S.parts.push(q); } else S.parts.push(b); }
     S.k = kohenMesh(A); S.k.position.set(NI.x + 1, FL, NI.z + 2);
   },
   claim(f, A, D, S) {
@@ -218,8 +224,9 @@ export const NITUACH_ACT = stationAct({
   draw(A, D, S) {
     if (D.phase === 'cut') {
       const J = jointRects(A, D), y = A.H / 2 + 10;
+      if (TNUOT) side8(A, A.W / 2, y); else {
       A.rr(A.W / 2 - 300, y - 50, 600, 100, 40, 'rgba(232,224,204,.92)', '#8A6A3A', 3);
-      A.seg({ x: A.W / 2 - 290, y }, { x: A.W / 2 + 290, y }, 'rgba(255,255,255,.9)', 10);
+      A.seg({ x: A.W / 2 - 290, y }, { x: A.W / 2 + 290, y }, 'rgba(255,255,255,.9)', 10); }
       J.forEach((r, i) => { const done = i < D.cuts.length; A.seg({ x: r.x, y: r.y - 50 }, { x: r.x, y: r.y + 50 }, done ? '#9FD08A' : i === D.nextJoint() ? '#FFD24A' : 'rgba(120,90,50,.6)', i === D.nextJoint() ? 4 : 2, [6, 6]); });
       if (S.path) for (let i = 1; i < S.path.length; i++) A.seg(S.path[i - 1], S.path[i], '#B0202A', 3);
     }
@@ -240,6 +247,14 @@ export const NITUACH_ACT = stationAct({
     }
   },
 });
+/** ── tzevet-8 ── the side on the marble: the back's line along its middle (where one may not cut), the ribs, the thighs at its ends */
+function side8(A, cx, y) {
+  const g = A.g, W = 300, o = new Path2D(); o.moveTo(cx - W, y - 16); o.bezierCurveTo(cx - W * 0.92, y - 66, cx - W * 0.66, y - 60, cx - W * 0.5, y - 48); o.bezierCurveTo(cx - W * 0.2, y - 60, cx + W * 0.25, y - 60, cx + W * 0.5, y - 46); o.bezierCurveTo(cx + W * 0.7, y - 70, cx + W * 0.98, y - 58, cx + W, y - 8); o.bezierCurveTo(cx + W * 0.98, y + 58, cx + W * 0.7, y + 68, cx + W * 0.5, y + 46); o.bezierCurveTo(cx + W * 0.25, y + 60, cx - W * 0.2, y + 60, cx - W * 0.5, y + 48); o.bezierCurveTo(cx - W * 0.66, y + 60, cx - W * 0.92, y + 62, cx - W, y + 16); o.closePath();
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.shadowOffsetY = 7; const q = g.createLinearGradient(0, y - 60, 0, y + 64); q.addColorStop(0, '#D99A86'); q.addColorStop(0.5, '#C4705E'); q.addColorStop(1, '#A34E42'); g.fillStyle = q; g.fill(o); g.shadowColor = 'transparent'; g.clip(o);
+  g.strokeStyle = 'rgba(250,232,212,.55)'; g.lineWidth = 5; for (let i = -7; i < 8; i++) for (const s of [-1, 1]) { const x = cx + i * 20; g.beginPath(); g.moveTo(x, y + s * 6); g.quadraticCurveTo(x + 12, y + s * 26, x + 4, y + s * 46); g.stroke(); }
+  g.fillStyle = 'rgba(250,232,212,.5)'; for (const s of [-1, 1]) for (const [a, b, r] of [[0.78, 20, 26], [0.72, -26, 20]]) { g.beginPath(); g.ellipse(cx + s * W * a, y + b, r * 1.5, r * 0.5, s * 0.5, 0, 7); g.fill(); }
+  g.fillStyle = '#F4EADB'; for (let i = 0; i < 29; i++) { g.beginPath(); g.ellipse(cx - 290 + i * 20.7, y, 8.5, 6, 0, 0, 7); g.fill(); } g.restore(); g.save(); g.lineWidth = 2; g.strokeStyle = 'rgba(90,34,26,.7)'; g.stroke(o); g.restore();
+}
 const rotm = (m, r) => { let v = m; for (let i = 0; i < (r & 3); i++) v = ((v << 1) | (v >> 3)) & 15; return v; };
 function grid(A, D) { const B = D.board, s = Math.min(78, (A.H - 260) / B.H, (A.W - 360) / B.W); return { s, x: A.W / 2 - (s * B.W) / 2, y: 190 }; }
 function cellAt(A, D, f) { const G = grid(A, D), x = Math.floor((f.x - G.x) / G.s), y = Math.floor((f.y - G.y) / G.s); return D.board.cells[y] && D.board.cells[y][x] ? { x, y } : null; }

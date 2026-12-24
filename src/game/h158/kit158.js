@@ -1,6 +1,8 @@
 /* ── build 158 ── h158/kit158.js — what wave 2's acts share, on top of wave 1's kit (h157/kit157.js, unchanged): the book's new places,
  * the visit number of any kind, a log mesh by its wood and thickness, a wrapped part, the lens with its "כך נראה שלם" twin, a drag
  * icon over the thumb, and a small world-anchored ring. No randomness. */
+import { TNUOT as TN8 } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { bundleMesh } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
 export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, midSave, midGet, finishAct, LIFT, tag } from '../h157/kit157.js';
 import { quiet as quiet157 } from '../h157/kit157.js';
@@ -16,7 +18,7 @@ export function logMesh(A, w, thick = 2, len = 3.2, crack = false) {
   A.G.add(m); return m;
 }
 /** a linen-wrapped part (no flesh: DAM25) */
-export function wrapMesh(A, w = 1, h = 0.5, d = 0.7, c = '#E8E0CC') { const m = A.box(w, h, d, A.mat(c, { flatShading: true, emissive: '#FFFFFF', emissiveIntensity: 0 })); return m; }
+export function wrapMesh(A, w = 1, h = 0.5, d = 0.7, c = '#E8E0CC') { if (TN8) { const b = bundleMesh(A.T, w, h, d, c); A.G.add(b); return b; } const m = A.box(w, h, d, A.mat(c, { flatShading: true, emissive: '#FFFFFF', emissiveIntensity: 0 })); return m; }
 /** the lens: a round magnified detail, and beside it the same detail whole ("כך נראה שלם") */
 export function lens(A, x, y, icon, flaw, label, whole = true) {
   A.disc(x, y - 90, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(icon, x, y - 92, { px: 40, stroke: false });

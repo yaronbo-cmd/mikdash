@@ -9,6 +9,7 @@
  *    crystals = circle; the memune's "הדק היטב" → a tap in his beat = a double pound.
  *  · שיירת העצים: the map: pick a caravan, draw its road cell by cell, a "חכה כאן" sign on the plaza, "צאו": the beats play back. */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
+import { tableMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZES, SAM, AV } from './m-lishkot3.js';
 import { makeShayara, SY } from './m-shayara.js';
 import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
@@ -24,7 +25,7 @@ export const CHOTAMOT_ACT = stationAct({
   model: (lv, n) => makeChotamot({ lv, n }),
   place: () => ({ x: CT.x, y: FL + 2, z: CT.z }),
   cam: () => CT.cam,
-  build(A, D, S) { A.box(5, 1, 2.2, A.mat('#8A6A4A', { flatShading: true }), CT.x, FL + 0.5, CT.z); S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(CT.x - 3, FL, CT.z + 1.5); },
+  build(A, D, S) { if (TNUOT) { const t = tableMesh(A.T, 5, 2.2, 1.35); t.position.set(CT.x, FL, CT.z); A.G.add(t); } else A.box(5, 1, 2.2, A.mat('#8A6A4A', { flatShading: true }), CT.x, FL + 0.5, CT.z); S.k = kohenMesh(A, { robe: '#8A7A5A' }); S.k.position.set(CT.x - 3, FL, CT.z + 1.5); },
   frame(dt, A, D, S) { const f = A.has('pour'); if (f && S.v) D.pour(S.v, Math.max(0, Math.min(1, (f.y0 - f.y) / 140)), dt); },
   claim(f, A, D, S) {
     if (D.phase === 'pour') { const v = vesAt(A, f); if (v && !D.portion().graded[v]) { S.v = v; return 'pour'; } return null; }

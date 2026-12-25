@@ -306,7 +306,7 @@ function stepsBuild(X, S, skip = 0) {
 /* ───────── the passage through the gate house (its stones are the world's: cut out there; ours line it) ───────── */
 const HOLES = () => {
   const x0 = GT.x[0], x1 = GT.x[1], h = GT.half, R = STP.R1;
-  return [[x0 - 0.1, -h, x1 + 0.9, h], [x1 + 0.9, -R - 0.1, C0[0] + R + 0.1, R + 0.1], [x1, h + 1.35, x1 + 0.9, R + 0.1], [x1, -R - 0.1, x1 + 0.9, -h - 1.35]];
+  return [[x0 - 0.1, -h, x1 + 0.9, h], [x1 + 0.9, -R - 0.1, C0[0] + R + 0.1, R + 0.1], [x1 + 0.03, h, x1 + 0.9, R + 0.1], [x1 + 0.03, -R - 0.1, x1 + 0.9, -h]];   // ── bodkim ── (from the wall's face itself the holes ate the wall in a stair-shaped stain, and a stack of the old treads hung beside the passage)
 };
 /* the gate house's own ashlar on what we add to it (the passage's lining, its ceiling, the face over the rings): the site's own built
  * material — its map, normal map and course joints (its bcJ) — with uniforms of our own (no holes cut in it), and the world-space

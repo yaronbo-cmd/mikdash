@@ -25,7 +25,7 @@ const DARK = [0.13, 0.1, 0.075], WHITE = [1, 1, 1], OAK = [0.92, 0.78, 0.62], CL
 
 /* ───────── geometry ───────── */
 class Geo {
-  constructor(D) { this.D = D; this.p = []; this.n = []; this.uv = []; this.c = []; this.l = []; this.i = []; this.L = W1; this.C = WHITE; this.r = rng(99); }
+  constructor(D, lite) { this.D = D; this.lite = lite && !D; this.nth = 0;   /* (lite: a phone's far houses) */ this.p = []; this.n = []; this.uv = []; this.c = []; this.l = []; this.i = []; this.L = W1; this.C = WHITE; this.r = rng(99); }
   k(layer, c = WHITE, f = 1) { this.L = layer; this.C = f === 1 ? c : c.map((v) => v * f); return this; }
   quad(a, b, c, d, n, uv) {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
@@ -72,7 +72,7 @@ class Geo {
     const D = this.D, a = u - w / 2, b = u + w / 2, door = h > 3, N = 6, r = w / 2, ys = o.arch ? y + h - r : y + h, nrm = F[0] === 'z' ? [0, 0, F[2]] : [F[2], 0, 0];
     const arc = (k, R) => [u - Math.cos(Math.PI * k / N) * R, ys + Math.sin(Math.PI * k / N) * R];
     const fill = (d) => { this.fq(F, a, b, y, ys, d); if (o.arch) { for (let k = 0; k < N; k += 2) { const p = arc(k, r), q = arc(k + 1, r), s = arc(k + 2, r); this.quad(this.at(F, u, ys, d), this.at(F, ...p, d), this.at(F, ...q, d), this.at(F, ...s, d), nrm); } } };
-    if (!D) { this.k(door && !o.shop ? WOOD : PLAS, door && !o.shop ? OAK : DARK, door && !o.shop ? 0.5 : 1.3); this.fq(F, a, b, y, y + h, 0.08); return this; }
+    if (this.lite && this.nth++ % 2) return this; if (!D) { this.k(door && !o.shop ? WOOD : PLAS, door && !o.shop ? OAK : DARK, door && !o.shop ? 0.5 : 1.3); this.fq(F, a, b, y, y + h, 0.08); return this; }
     this.k(PLAS, DARK); fill(0.05);
     if (D === 1) {
       if (door && !o.shop) { this.k(WOOD, OAK, 0.85); this.fq(F, a + 0.1, b - 0.1, y, ys, 0.07); }
@@ -96,7 +96,7 @@ class Geo {
   }
   /* solid steps along x (from xa up to xb), against the wall whose plane is z0, w wide */
   steps(xa, xb, z0, w, y0, y1) {
-    const n = this.D > 1 ? Math.max(4, Math.round((y1 - y0) / 0.75)) : this.D ? 5 : 2, dir = Math.sign(xb - xa);
+    const n = this.D > 1 ? Math.max(4, Math.round((y1 - y0) / 0.75)) : this.D ? 5 : this.lite ? 1 : 2, dir = Math.sign(xb - xa);
     for (let i = 0; i < n; i++) { const a = xa + (xb - xa) * i / n, b = xa + (xb - xa) * (i + 1) / n, y = y0 + (y1 - y0) * (i + 1) / n; this.k(FIELD, WHITE, 1.03 + 0.06 * (i % 2)); this.box(Math.min(a, b), Math.max(a, b), DEEP, y, z0, z0 + w, 'bn' + (i === n - 1 ? '' : dir > 0 ? 'e' : 'w')); }
     return this;
   }
@@ -116,6 +116,7 @@ class Geo {
   }
   /* a pergola with a vine; its stem climbs a post */
   vine(x0, x1, z0, z1, y, h) {
+    if (this.lite) return this;
     if (!this.D) { this.k(PLAS, [0.3, 0.4, 0.16]); this.quad([x0, y + h, z0], [x0, y + h, z1], [x1, y + h, z1], [x1, y + h, z0], [0, 1, 0]); return this; }
     this.k(WOOD, OAK, 0.72); for (const x of [x0, x1]) for (const z of [z0, z1]) this.box(x - 0.14, x + 0.14, y, y + h, z - 0.14, z + 0.14, 'tb');
     if (this.D > 1) for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; this.box(x - 0.08, x + 0.08, y + h, y + h + 0.16, z0 - 0.5, z1 + 0.5); }
@@ -125,6 +126,7 @@ class Geo {
   }
   /* a cloth awning out of the wall z = zw over a door */
   awn(u, y, zw, w, out) {
+    if (this.lite) return this;
     if (!this.D) { this.k(CLOTH); this.quad([u - w / 2, y, zw], [u + w / 2, y, zw], [u + w / 2, y - 1, zw + out], [u - w / 2, y - 1, zw + out], [0, 1, 0.4]); return this; }
     const m = this.D > 1 ? 6 : 2, n = this.D > 1 ? 3 : 1, f = (t) => y - 1.1 * t - 0.35 * Math.sin(Math.PI * t);
     for (let i = 0; i < m; i++) { const a = u - w / 2 + w * i / m, b = a + w / m; if (i % 2) this.k(MAT, WHITE, 1.2); else this.k(CLOTH); for (let j = 0; j < n; j++) this.two([a, f(j / n), zw + out * j / n], [b, f(j / n), zw + out * j / n], [b, f((j + 1) / n), zw + out * (j + 1) / n], [a, f((j + 1) / n), zw + out * (j + 1) / n], [0, 0.93, 0.36]); if (this.D > 1) this.two([a, y - 1.1, zw + out], [b, y - 1.1, zw + out], [b - 0.1, y - 1.55, zw + out + 0.03], [a + 0.1, y - 1.55, zw + out + 0.03], [0, 0, 1]); }
@@ -222,7 +224,7 @@ export const HOUSES = {
     g.vine(-18.6, -12.6, 0.4, 8.4, 8, 3.7).mat(15.4, 8, 5, 4, 4, 1).laundry(-12, -4, 14.4, -6).jar(-10, 0.2, 7.6, 1.7).jar(9.8, 0.2, 7.4, 1.6).mat(4, 14.4, -5.6, 5, 3, 1).jar(10.8, 14.4, -3, 1.4);
   }],
 };
-const build = (key, D) => { const g = new Geo(D); HOUSES[key][2](g); return g.done(); };
+const build = (key, D, lite) => { const g = new Geo(D, lite); HOUSES[key][2](g); return g.done(); };
 
 /* ───────── the stones: one material over a texture array ───────── */
 function stones(hq) {
@@ -238,7 +240,7 @@ function stones(hq) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uStones = { value: tex };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 aC; attribute vec4 iK; attribute vec3 iG; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW;
+      attribute vec4 aC; attribute vec4 iK; attribute vec3 iG; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; varying float vBY;
       vec3 cloth(float s) { s = floor(mod(s, 7.0)); return s < 1.0 ? vec3(.74,.30,.20) : s < 2.0 ? vec3(.86,.62,.28) : s < 3.0 ? vec3(.36,.45,.62) : s < 4.0 ? vec3(1.2,1.12,.98) : s < 5.0 ? vec3(.62,.40,.27) : s < 6.0 ? vec3(.48,.55,.32) : vec3(.60,.26,.34); }`)
       .replace('#include <color_vertex>', `
       { float l = aC.a, own = 0.0; vec3 c = aC.rgb / 180.0; vec3 sc = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)), an = abs(normal);
@@ -248,16 +250,16 @@ function stones(hq) {
         vec3 t = instanceColor; if (own < .5) t = mix(vec3(1.0), t, l < 3.5 || l > 6.5 ? .75 : l < 4.5 ? .5 : .15);
         float g = position.y - iG.x - iG.y * position.x - iG.z * position.z;           // the height over the ground right here: dark and earthy at the foot
         float k = smoothstep(-0.4, 2.8, g); c *= t * mix(vec3(.5, .45, .39), vec3(1.0), k);
-        vBC = c; vBU = vec3(u, l); vBW = vec2(uv.x * .19 + iK.z, uv.y * .23 + iK.w); }`);
+        vBC = c; vBU = vec3(u, l); vBY = own > .5 ? position.y : 9.0; vBW = vec2(uv.x * .19 + iK.z, uv.y * .23 + iK.w); }`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      precision highp sampler2DArray; uniform sampler2DArray uStones; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; float bL;`)
+      precision highp sampler2DArray; uniform sampler2DArray uStones; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; varying float vBY; float bL, bT;`)
       .replace('#include <map_fragment>', `
-      { float l = floor(vBU.z + .5); vec3 q = texture(uStones, vec3(vBU.xy, l)).rgb; ${hq ? 'bL = dot(texture(uStones, vec3(vBU.xy, l), .7).rgb, vec3(.3, .5, .2));' : ''}
+      { float l = vBY < -1.2 ? 2.0 : floor(vBU.z + .5); bT = l; vec3 q = texture(uStones, vec3(vBU.xy, l)).rgb; ${hq ? 'bL = dot(texture(uStones, vec3(vBU.xy, l), .7).rgb, vec3(.3, .5, .2));' : ''}
         ${hq ? 'float w = texture(uStones, vec3(vBW, 3.0)).g; q *= mix(1.0, .62 + w * .56, l < 3.5 || l > 6.5 ? 1.0 : .35);' : ''}
-        diffuseColor.rgb *= q * vBC; }`)
+        diffuseColor.rgb *= q * vBC * (1.0 - .45 * smoothstep(-2.2, -1.25, vBY) * step(vBY, -1.2)); }   // (under the threshold: a terrace wall of rough stones, with a shade under its ledge)`)
       .replace('#include <color_fragment>', '');
     if (hq) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `
-      { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float l = floor(vBU.z + .5), far = 1.0 - smoothstep(40.0, 190.0, vViewPosition.z);   // the relief of the stones, out of their own light and shade
+      { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float l = bT, far = 1.0 - smoothstep(40.0, 190.0, vViewPosition.z);   // the relief of the stones, out of their own light and shade
         if (far > 0.0) { float hx = dot(texture(uStones, vec3(vBU.xy + dFdx(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL, hy = dot(texture(uStones, vec3(vBU.xy + dFdy(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL;
         vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (hx * r1 + hy * r2) * .26 * far; normal = normalize(abs(det) * normal - g); } }`);
   };
@@ -308,7 +310,7 @@ export function plan(C, B = BATIM) {
     const [half, H] = HOUSES[key]; let q = { x, z, ang, hw: w / 2, hd: d / 2, R: Math.hypot(w, d) / 2 }; let F = free(q, test); if (!F) return null;
     const lvl = (F) => { const h = F.map(([a, b]) => ground(a, b)); return { h, y: Math.max(h[4], Math.max(h[2], h[3]) - 1.4) + 0.1 }; }; let L = lvl(F), hi = Math.max(...L.h), lo = Math.min(...L.h); if (street) { const y = C.streetLevel(...F[4]); if (y !== null && y > L.y && y - L.y < 6) L.y = y; q.apron = y !== null; }
     if (hi - lo > 17) return null;
-    if (hi - L.y > H - 4.5 || L.y - lo > 14) { q = { ...q, ang: ang + Math.PI }; F = foot(x, z, q.ang, q.hw, q.hd); L = lvl(F); if (hi - L.y > H - 3.5 || L.y - lo > 14) return null; }   // the door on the side that opens down the hill
+    if (hi - L.y > H - 4.5 || L.y - lo > 10) { q = { ...q, ang: ang + Math.PI }; F = foot(x, z, q.ang, q.hw, q.hd); L = lvl(F); if (hi - L.y > H - 3.5 || L.y - lo > 10) return null; }   // the door on the side that opens down the hill
     const sx = w / (2 * half), sz = d / 20, sy = 0.93 + r() * 0.16, h = L.h, t = TINT[Math.floor(r() * TINT.length)], f = 0.95 + r() * 0.09;
     Object.assign(q, { key, y: L.y, sx, sy, sz, far, tint: t.map((v) => v * f), K: [wall(rich), wall(rich), r(), r()], H: H * sy,
       G: [((h[0] + h[1] + h[2] + h[3]) / 4 - L.y) / sy, ((h[1] + h[2] - h[0] - h[3]) / 2) / (2 * half) / sy, ((h[2] + h[3] - h[0] - h[1]) / 2) / 20 / sy] });
@@ -352,7 +354,7 @@ const STATE = { atlas: false, err: null, houses: 0, seen: null };
 /** { scene, C, phone } → { lamps, smoke, courtTrees, meshes, count } (as city.js buildHouses gave) */
 export function buildBatim(scene, C, o = {}) {
   const phone = !!o.phone, list = plan(C), mat = stones(!phone), keys = Object.keys(HOUSES), r = rng(515);
-  const NEAR = phone ? 95 : 210, MID = phone ? 330 : 600, REAL = phone ? 130 : 330;
+  const NEAR = phone ? 95 : 210, MID = phone ? 270 : 600, REAL = phone ? 130 : 330;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   const lamps = [], smoke = [], courtTrees = [], mats = new Float32Array(list.length * 16);
   list.forEach((q, i) => {
@@ -364,7 +366,7 @@ export function buildBatim(scene, C, o = {}) {
     if (near ? r() < 0.55 : r() < 0.24) lamps.push(...loc((r() - 0.5) * 9, 3.6 + (r() < 0.4 ? q.H * 0.5 : 0), 10.3));
   });
   const cap = keys.map((k) => list.filter((q) => q.key === k).length), T = [2, 1, 0].map((D) => keys.map((k, i) => {   // T[tier][house]
-    const g = build(k, D), n = cap[i], m = new THREE.InstancedMesh(g, mat, n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
+    const g = build(k, D, phone), n = cap[i], m = new THREE.InstancedMesh(g, mat, n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
     g.setAttribute('iK', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('iG', new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3));
     for (const a of [m.instanceMatrix, m.instanceColor, g.attributes.iK, g.attributes.iG]) a.setUsage(THREE.DynamicDrawUsage);
     m.count = 0; m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; m.matrixAutoUpdate = false; m.name = 'bayit-' + k + '-' + D; scene.add(m); return m;

@@ -19,6 +19,7 @@ import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
 import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
 import * as THREE7 from 'three';
+import { maalot } from '../olam/leviim/duchan.js';   // ── leviim ──
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { loadKli } from '../dmuyot/kelim.js';
@@ -75,6 +76,7 @@ const THIS7 = (S, D) => {
     if (!S.q7) return; const g = P2.gate, gate = D.phase === 'gate'; S.k.rotation.y = Math.atan2(4.6, -1);
     for (const q of S.q7) { const n = q.i - D.gi, k = q.root; if (n < 0 || !gate) { const u = go(k.r7 || (k.r7 = { root: k }), g.x - 6 - q.i, NASHIM, g.z - 9, Math.PI); k.visible = !(n < 0 && u); } else go(k.r7 || (k.r7 = { root: k }), g.x + 5.2 + n * 2.9, NASHIM, g.z + 1 - n * 1.7, Math.atan2(-3.2, 1 + n * 1.7)); }
 };
+const MACAM = { eye: [29.5, 12.6, 6.2], aim: [14.5, 12.6, -0.6] };   // ── leviim ── (the singers on the fifteen steps)
 export const SHOEVA_ACT = stationAct({
   k: 'shoeva', walk: 'עזרת הנשים · מוצאי יום טוב',
   stand: { x: SV.menorah.x + 6, z: SV.menorah.z + 6 },
@@ -83,7 +85,7 @@ export const SHOEVA_ACT = stationAct({
   /* ── tzevet-9 ── the young kohen climbs the menorah's own ladder (temple.js LAD7), and the camera climbs with him */
   cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? (GOVA1 ? { eye: [p.x + 4.5, p.y + 5.2, p.z + 11.5], aim: [p.x - 0.6, p.y + 2.2, p.z] } : { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] }) : D.phase === 'juggle' ? SV.cam : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
   build(A, D, S) {
-    S.f10 = feast(A);
+    S.f10 = feast(A); if (GOVA1 && TNUOT) S.ma9 = maalot(A);   // ── leviim ──
     S.k = kohenMesh(A, { id: TNUOT ? 'naar-kehuna' : undefined }); S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2);
     if (TNUOT) { S.k.userData.freeY = true; S.y7 = 0; S.at7 = (u) => { const y = NASHIM + 0.9 + u * 45; S.k.position.set(58 + 6.6 - Math.tan(0.12) * (y - 30) + 0.62, y, 26); S.k.rotation.y = -Math.PI / 2; }; S.at7(0); S.jar7 = new THREE7.Group(); A.G.add(S.jar7);
       loadKli('52-kad-shemen-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE7.Box3().setFromObject(o), s = 1.5 / Math.max(0.01, b.max.y - b.min.y); o.scale.setScalar(s); o.position.y = -b.max.y * s; S.jar7.add(o); }).catch(() => {}); }
@@ -144,7 +146,7 @@ export const SHOEVA_ACT = stationAct({
     pattern(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, `${['', '', 'שתיים', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה'][e.n]} באוויר!`); },
     more(e, A) { A.pop(A.W / 2, 194, 'עוד אבוקה: התבנית משתנה'); },
     rsg8(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'שמונה אבוקות, ואין נוגעות זו בזו: כרבן שמעון בן גמליאל'); sparks(X, SV.menorah, 30, 60); },
-    levites(e, A, D, S, X) { A.pop(A.W / 2, 224, 'הלויים בכלי שיר על חמש עשרה המעלות'); sparks(X, SV.steps, NASHIM + 4, 24); },
+    levites(e, A, D, S, X) { A.pop(A.W / 2, 224, 'הלויים בכלי שיר על חמש עשרה המעלות'); sparks(X, SV.steps, NASHIM + 4, 24); if (S.ma9) { shot(X, MACAM); setTimeout(() => { if (D.phase === 'juggle') shot(X, SV.cam); }, 6500); } },
   },
   snapAt: ['cupTop', 'garments', 'lit'],
   hint(D) {

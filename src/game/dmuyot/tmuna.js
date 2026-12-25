@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { createDmut, dmutOn, reachArms } from './index.js';
 import { YAD } from './yad.js';
 import { kliMesh, kelimOn } from './kelim.js';
+import { GOVA1 } from './gova.js'; import { nagan, PHRASE, BEAT } from '../olam/leviim/nagan.js'; import { chatzotzra, shofar } from '../olam/leviim/kelei-shir.js';   // ── leviim ── (act 'neg:kinor', 'neg:chatzotzra' …: he plays it)
 
 const W = 176, H = 224, FR = { walk: 6, carry: 6, cheer: 4, signal: 4, hammer: 4, dig: 4, bent: 3, idle: 3, bless: 2 };
 export const TMUNA = (() => { try { return YAD && dmutOn(); } catch (e) { return false; } })();
@@ -21,8 +22,8 @@ function setup() {
   LUT = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) { const c = i / 255; LUT[i] = 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055); }
 }
 function fig(id) {
-  let F = FIG.get(id); if (F) return F;
-  F = createDmut(id, { height: 3.5, vary: false, blob: false, sun: false, life: false }); F.root.position.set(0, 0, 0); FIG.set(id, F); return F;
+  let F = FIG.get(id); if (F) return F; const neg = /\|neg$/.test(id);
+  F = createDmut(neg ? id.slice(0, -4) : id, { height: 3.5, vary: false, blob: false, sun: false, life: neg ? undefined : false }); F.root.position.set(0, 0, 0); FIG.set(id, F); return F;
 }
 /** a tool, a vessel or a beast of ours, from a little above: [model, yaw, tilt] */
 const KL = { '🔨': ['23-patish-v4', 0.4, 0], '⛏': ['26-makosh-v4', 0.4, 0], '🪓': ['28-garzen-v4', 0.4, 0], '🪚': ['27-masor-v4', 0.4, 0], '🥄': ['46-kaf-v4', 0.5, 0], '📜': ['41-megila-v4', 0.3, 0],
@@ -38,7 +39,10 @@ const BY = { deshen: { '🥄': MH }, tzvira: { '🥄': MH }, payis: { '🥄': MH
 const kliOf = (e, kind) => (BY[kind] && BY[kind][e]) || KL[e] || null;
 const KM = new Map();
 // ── tzevet-10 ── (one vessel that was slow to arrive kept every other picture waiting behind it: whoever is ready goes first)
-const kliG = (id) => { let g = KM.get(id); if (!g) { g = kliMesh(id, { shadow: false }); KM.set(id, g); } return g; };
+/** ── leviim ── the two instruments that are blown, as they are in the hands of our men (they lie a little raised) */
+const NEGK = { '58-chatzotzra-v3': chatzotzra, '76-shofar-nedava-v3': () => shofar('yael') };
+const negKli = (id) => { const g = new THREE.Group(), i = NEGK[id](); i.rotation.set(-0.42, 1.25, 0, 'YXZ'); g.add(i); g.userData.kli = { loaded: true }; return g; };
+const kliG = (id) => { let g = KM.get(id); if (!g) { g = GOVA1 && NEGK[id] ? negKli(id) : kliMesh(id, { shadow: false }); KM.set(id, g); } return g; };
 function shootKli(J, R) {
   const [id, yaw, tilt] = J.m; const g = kliG(id);
   const K = g.userData.kli; if (K.err) { J.pic.bad = true; return true; } if (!K.loaded) return false;
@@ -48,9 +52,16 @@ function shootKli(J, R) {
   KCAM.position.set(c.x, c.y + r * 2.4, c.z + r * 6); KCAM.lookAt(c); snap(J, R, KCAM); SC.remove(g); return true;
 }
 let KCAM = null;
+function shootNeg(J, R, F) {   // ── leviim ── a moment of the phrase, out of J.n
+  const w = { userData: { dmutF: F } }, t0 = globalThis.__NAGAN_T; F.root.rotation.y = J.yaw; SC.add(F.root); F.root.visible = true; F.play('idle', { restart: true, fade: 0, at: 0.2 });
+  const S = nagan(w, J.act.slice(4), { seed: J.id.length + (J.id.charCodeAt(5) || 0), act: null }); if (!S) { J.pic.bad = true; SC.remove(F.root); return; }
+  try { globalThis.__NAGAN_T = 100 * PHRASE * BEAT + (J.k + 0.3) / J.n * PHRASE * BEAT; S.song = S.on = true; S.sing = S.up = S.blow = 1; F.update(0.0001); F.root.updateMatrixWorld(true); const r = w.userData.dmutReach(); for (let i = 0; i < 3; i++) F.holdNow(r, 1); F.root.updateMatrixWorld(true); snap(J, R, CAM); }
+  finally { globalThis.__NAGAN_T = t0; S.stop(); F.holdNow(null, 1); SC.remove(F.root); }
+}
 function shoot(J, R) {
   if (J.kli) return shootKli(J, R);
-  const F = fig(J.id); if (F.err) { J.pic.bad = true; return true; } if (!F.loaded) return false;
+  const NG = J.act.startsWith('neg:'), F = fig(NG ? J.id + '|neg' : J.id); if (F.err) { J.pic.bad = true; return true; } if (!F.loaded) return false;
+  if (NG) { shootNeg(J, R, F); return true; }
   F.root.rotation.y = J.yaw; SC.add(F.root); F.root.visible = true;
   F.play('idle', { restart: true, fade: 0 }); F.play(J.act, { restart: true, fade: 0, once: false, at: J.k / J.n }); F.update(0.0001); F.root.updateMatrixWorld(true);
   if (J.reach != null) { const c = Math.cos(J.reach) * 1.35, s = -Math.sin(J.reach) * 1.35, p = (d) => ({ x: c + d * 0.16, y: 2.75 + s, z: 0.75 }); try { reachArms(F, p(-1), p(1)); F.root.updateMatrixWorld(true); } catch (e) { /* */ } }
@@ -72,14 +83,14 @@ function snap(J, R, cam) {
 }
 function loop() {
   const R = globalThis.__T && globalThis.__T.renderer;
-  if (R && JOBS.length) { if (!RT) setup(); try { const i = JOBS.findIndex((J) => { if (J.kli) { const K = kliG(J.m[0]).userData.kli; return !K || K.loaded || K.err; } const F = fig(J.id); return F.loaded || F.err; }); if (i >= 0) { const J = JOBS[i]; if (shoot(J, R)) JOBS.splice(i, 1); } } catch (e) { const J = JOBS.shift(); if (J) J.pic.bad = true; console.warn('[tmuna]', e && e.message); } }
+  if (R && JOBS.length) { if (!RT) setup(); try { const i = JOBS.findIndex((J) => { if (J.kli) { const K = kliG(J.m[0]).userData.kli; return !K || K.loaded || K.err; } const F = fig(J.act.startsWith('neg:') ? J.id + '|neg' : J.id); return F.loaded || F.err; }); if (i >= 0) { const J = JOBS[i]; if (shoot(J, R)) JOBS.splice(i, 1); } } catch (e) { const J = JOBS.shift(); if (J) J.pic.bad = true; console.warn('[tmuna]', e && e.message); } }
   if (JOBS.length) requestAnimationFrame(loop); else on = false;
 }
 function pic(id, act, yaw, reach, big) {
   const r = reach == null ? null : Math.round(reach / (Math.PI / 8)) * Math.PI / 8, key = id + '|' + act + '|' + yaw + '|' + (r == null ? '' : r.toFixed(2)) + (big ? '|b' : '');
   let P = PIC.get(key); if (P) return P;
-  const n = r != null ? 1 : FR[act] || 1; P = { f: [], n, bad: false }; PIC.set(key, P);
-  for (let k = 0; k < n; k++) JOBS.push({ id, act, yaw, reach: r, k, n, pic: P, big });
+  const n = r != null ? 1 : act.startsWith('neg:') ? 6 : FR[act] || 1; P = { f: [], n, bad: false }; PIC.set(key, P);
+  for (let k = 0; k < n; k++) { const J = { id, act, yaw, reach: r, k, n, pic: P, big }, i = GOVA1 && !k ? JOBS.findIndex((q) => q.k > 0) : -1; if (i >= 0) JOBS.splice(i, 0, J); else JOBS.push(J); }   // ── leviim ── (first one picture of every man, then the rest of his movement)
   if (!on) { on = true; requestAnimationFrame(loop); }
   return P;
 }
@@ -89,7 +100,7 @@ export const pending = () => (TMUNA ? JOBS.length : 0);
 export function man(A, id, act, x, y, h, o = {}) {
   if (!TMUNA || !A.g) return false;
   const P = pic(id, act, o.yaw != null ? o.yaw : act === 'walk' || act === 'carry' ? 0.9 : 0.25, o.reach, h > 260); if (P.bad) return false;
-  const u = (A.t || 0) / (PACE[act] || 3) + (o.ph || 0) * 0.37, c = P.f[Math.floor((((u % 1) + 1) % 1) * P.n)] || P.f.find(Boolean); if (!c) return true;
+  const u = (A.t || 0) / (PACE[act] || (act.startsWith('neg:') ? PHRASE * BEAT : 3)) + (o.ph || 0) * 0.37, c = P.f[Math.floor((((u % 1) + 1) % 1) * P.n)] || P.f.find(Boolean); if (!c) return true;
   const g = A.g, s = h / 3.5, w = 3.456 * s, t = 4.4 * s, hh = w * H / W;   // (the picture's frame: 3.456 × 4.4 amot, feet 0.15 above its lower edge)
   g.save(); g.fillStyle = 'rgba(20,12,4,.28)'; g.beginPath(); g.ellipse(x, y, 0.62 * s, 0.16 * s, 0, 0, Math.PI * 2); g.fill();
   g.translate(x, 0); if (o.flip) g.scale(-1, 1); g.imageSmoothingQuality = 'high'; g.drawImage(c, -w / 2, y - t + 0.15 * s, w, hh); g.restore();

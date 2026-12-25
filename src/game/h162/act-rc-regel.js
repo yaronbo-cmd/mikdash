@@ -28,7 +28,7 @@ export const MUSAFRC_ACT = stationAct({
   model: (lv, n) => makeMusafRC({ lv, n }),
   place: () => ({ x: PR.foot.x, y: FL + 2, z: PR.foot.z }),
   cam: () => (GOVA1 ? RCCAM : PR.cam),
-  build(A, D, S) { S.bull = lambMesh(A, { kind: 'par' }); if (!GOVA1) S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; S.D9 = D; if (GOVA1) S.men9 = musafRcMen(A, S); },
+  build(A, D, S) { S.bull = lambMesh(A, { kind: 'par' }); if (!GOVA1) S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; S.D9 = D; if (GOVA1) { S.men9 = musafRcMen(A, S); A.tekia9 = () => ({ on: !!A.has('horn'), soon: D.phase === 'horn' && !A.has('horn'), ready: D.phase === 'horn' }); } },
   claim(f, A, D, S) {
     if (D.phase === 'goat') { const B9 = S.beasts9 ? S.beasts9() : [], h9 = B9.filter((b) => Math.abs(f.x - b.x) < 0.8 * (b.y0 - b.y1) && f.y < b.y0 + 30 && f.y > b.y1 - 60).sort((a, b) => Math.abs(f.x - a.x) - Math.abs(f.x - b.x))[0]; if (B9.length && !h9) return null; const r = h9 ? D.first(h9.k) : f.x < A.W / 2 ? D.first('seir') : D.first('par'); A.snd(r === 'ok' ? 'starPop' : 'thud'); if (r === 'wait') A.pop(A.W / 2, 164, 'החטאת קודמת לעולה: השעיר קודם', '#FFC0A0'); return null; }
     if (D.phase === 'assign') {

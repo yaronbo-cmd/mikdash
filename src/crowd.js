@@ -335,7 +335,7 @@ export function createCrowd(ctx) {
       [[3, -0.9, 'kinor'], [5, -0.3, 'nevel'], [5, 0.3, 'kinor'], [7, 0.9, 'cymbals'], [9, -0.5, 'nevel'], [9, 0.5, 'kinor']].forEach(([j, ph, item]) => {
         const R0 = 6 + 0.5 * j + 0.25, x = 10 + R0 * Math.cos(ph), z = R0 * Math.sin(ph);
         const l = person('levite', x, z, { item, y: 13.5 - 0.5 * j });
-        l.yaw = Math.PI / 2; l.playing = true;
+        l.yaw = Math.PI / 2; l.playing = true; l.neg = { maalot: true };   // ── leviim ──
       });
     } },
   };

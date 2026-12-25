@@ -17,6 +17,7 @@ import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, cl
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-9 ──
 import { panim3, chaluka3 } from '../olam/tnu-lechem.js';   // ── tzevet-9 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { musafsMen, MUSCAM } from './yad162.js';   // ── bamai-3 ──
+import { nagan, ish } from '../olam/leviim/nagan.js';   // ── leviim ──
 import { PEREK_NAME } from './cal162.js';
 
 const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.hfloor;
@@ -40,16 +41,18 @@ export const TEKIOT_ACT = stationAct({
   stand: { x: TQ.x + 2, z: TQ.z - 2 }, quiet: false,
   model: (lv, n) => makeTekiot({ lv, n }),
   place: () => ({ x: TQ.x, y: TQ.y + 2, z: TQ.z }),
-  cam: () => GOVA1 && TNUOT ? { eye: [TK7.x + 5.8, TK7.y + 4.9, TK7.z - 7], aim: [TK7.x - 3.4, TK7.y + 1.2, TK7.z + 2.6] } : TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.95 : 0.8; if (TNUOT) { S.k.position.set(TK7.x, TK7.y, TK7.z); trumpet7(A, S.k); } S.ring = []; S.done = []; },
+  cam: () => GOVA1 && TNUOT ? { eye: [TK7.x - 4.1, TK7.y + 3.3, TK7.z - 4.4], aim: [TK7.x - 0.9, TK7.y + 2.25, TK7.z + 0.4] } : TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
+  build(A, D, S) { if (GOVA1 && TNUOT) { S.k = ish(A, 'kohen-shura', TK7.x, TK7.y, TK7.z, -0.95); S.q9 = nagan(S.k, 'chatzotzra', { seed: 4 }); S.ring = []; S.done = []; return; }   // ── leviim ──
+    S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.95 : 0.8; if (TNUOT) { S.k.position.set(TK7.x, TK7.y, TK7.z); trumpet7(A, S.k); } S.ring = []; S.done = []; },
   claim(f, A, D, S) {
     const b = D.blast(); if (!b) return null;
     if (f.x < A.W * 0.45) { f.data = { a0: D.aim }; return 'aim'; }
-    if (b.k === 'teruah') { D.tap(A.t); A.snd('pop'); A.buzz(10); return null; }
+    if (b.k === 'teruah') { D.tap(A.t); S.tap9 = A.t; A.snd('pop'); A.buzz(10); return null; }
     S.tOn = 0; return 'blow';
   },
   move(f, A, D) { if (f.role === 'aim') D.setAim(f.data.a0 + (f.x - f.x0) / (A.W * 0.35)); },
-  frame(dt, A, D, S) { const f = A.has('blow'); if (f) { const s = clamp((f.y0 - f.y) / 170, 0, 1); D.blow(s, dt); if (Math.floor(A.t * 6) % 2 && D.ring > 0) A.buzz(4); } S.w = (S.w || 0) + dt; },
+  frame(dt, A, D, S) { const f = A.has('blow'); if (S.q9) { const b = D.blast(), q = S.q9; q.short = !!b && b.k === 'teruah'; q.on = q.short ? A.t - (S.tap9 || -9) < 0.16 : !!f; q.soon = !!b && !q.on; q.ready = !!b; }   // ── leviim ──
+    if (f) { const s = clamp((f.y0 - f.y) / 170, 0, 1); D.blow(s, dt); if (Math.floor(A.t * 6) % 2 && D.ring > 0) A.buzz(4); } S.w = (S.w || 0) + dt; },
   up(f, A, D) { if (f.role === 'blow') { const r = D.lift(); if (r === 'short') A.snd('thud'); } },
   on: {
     reach(e, A, D, S, X) { A.snd(e.cracked || e.torn ? 'crack' : 'fanfare'); S.done.push(e.to || 'all'); const z = ZONE[e.to]; A.pop(A.W / 2, 164, z ? ({ fields: 'העובדים בשדות פונים הביתה', market: 'התריסים בשוק נסגרים, חנות אחר חנות', houses: 'חלון אחרי חלון: נר דולק' })[e.to] : 'התקיעה עברה על פני כל העיר'); try { X.sparks(TQ.x, TQ.y + 3, TQ.z, 14); } catch (er) { /* */ } },

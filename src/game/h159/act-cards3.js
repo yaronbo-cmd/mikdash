@@ -49,9 +49,9 @@ export const TODAH_ACT = stationAct({
     if (D.phase === 'strip') { strips(A).forEach((s) => { if (S.drag && S.drag.s === s.k) return; drawStrip(A, s.x, s.y, s.k); }); if (S.drag) drawStrip(A, S.drag.x - 110, S.drag.y - 22, S.drag.s); const o = A.scr(K3.scale.x - 2, FL + 2, K3.scale.z + 1); A.disc(o.x, o.y, 40, null, '#FFD24A', 3); A.text('🤲', o.x, o.y, { px: 28, stroke: false }); }
   },
 });
-function trays(A) { const w = Math.min(170, (A.W - 100) / 4), y = A.H - 150; return LK4.map((k, i) => ({ k, x: A.W / 2 - 2 * (w + 10) + i * (w + 10), y, w, h: 100 })); }
+function trays(A) { const w = Math.min(170, (A.W - 100) / 4), y = A.H - (A.H < 460 ? 112 : 150); return LK4.map((k, i) => ({ k, x: A.W / 2 - 2 * (w + 10) + i * (w + 10), y, w, h: 100 })); }
 const trayAt = (A, f) => { const t = trays(A).find((r) => inRect(f, r)); return t ? t.k : null; };
-function clusterPos(A, i) { const per = 8, x = A.W / 2 + 280 - (i % per) * 80, y = 190 + Math.floor(i / per) * 66; return { x, y }; }
+function clusterPos(A, i) { if (A.H < 460) return { x: A.W / 2 + 315 - (i % 10) * 70, y: 164 + Math.floor(i / 10) * 48 };   /* (on a phone the second row lay on the trays) */ const per = 8, x = A.W / 2 + 280 - (i % per) * 80, y = 190 + Math.floor(i / per) * 66; return { x, y }; }
 function clusterAt(A, D, f) { const L = D.left(); for (let i = 0; i < L.length; i++) { const p = clusterPos(A, i); if (Math.abs(f.x - p.x) < 36 && Math.abs(f.y - p.y) < 28) return L[i]; } return null; }
 function drawCluster(A, q, x, y, alike) {
   const shine = q.kind === 'rakik' || q.kind === 'revucha', thick = q.kind === 'chala' ? 13 : q.kind === 'chametz' ? 15 : 9;

@@ -545,7 +545,8 @@ const notch = (A, x, y, s, up, c) => { const w = 90; if (TNUOT) { beam(A, x, y, 
 // (build 164, the probe: the court's map ran from 0.28·H, its north passage under the law and the hint bar; now from 0.5·H, and west of
 // the 'תקעו' button)
 const GATE = { chulda1: { x: 0.12, y: 0.8 }, chulda2: { x: 0.24, y: 0.86 }, kiponos: { x: 0.08, y: 0.5 } };
-const PASS = OR ? { S: { x: 0.4, y: 0.87 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
+const PH7 = OR && typeof innerHeight === 'number' && innerHeight < 460;   // (a phone: the bars take the top)
+const PASS = PH7 ? { S: { x: 0.46, y: 0.87 }, N: { x: 0.31, y: 0.62 }, E: { x: 0.79, y: 0.68 } } : OR ? { S: { x: 0.4, y: 0.87 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
 const WHO = { men: '👨', women: '👩', kids: '🧒', elders: '👴' };
 const FIG = { chazan: { i: '🧑‍💼', c: 'rgba(120,120,140,.9)' }, rosh: { i: '🧓', c: 'rgba(60,60,120,.9)' }, segan: { i: '🧑', c: 'rgba(245,245,245,.95)' }, kg: { i: '🧑', c: 'rgba(30,60,160,.95)' }, king: { i: '🤴', c: 'rgba(130,20,40,.95)' } };
 const figAt = (A, i) => ({ x: A.W / 2 + (i - 2) * Math.min(150, (A.W - 120) / 5), y: A.H / 2 + 20 });
@@ -610,7 +611,7 @@ export const HAKHEL_ACT = stationAct({
     }
     if (OR && TMUNA && D.phase === 'gather') {   // ── tzevet-10 ── (three walls' gates open on the court; the groups stand outside in their own bodies)
       const PEOPLE = { men: ['ole-regel', 'ole-regel-kehe', 'ole-regel'], women: ['isha-ola-regel', 'olat-regel', 'naara-chag'], kids: ['yalda-a', 'yeled-kehe', 'yalda-b'], elders: ['ole-regel-zaken', 'ole-regel-zaken', 'ole-regel-kehe'] };
-      for (const p of Object.keys(PASS)) { const g = { x: A.W * PASS[p].x, y: A.H * PASS[p].y }; portal(A, g.x, g.y + 44, Math.min(140, A.H * 0.3), D.groups.some((q) => q.p === p)); if (D.waves > 1) for (const [k, y] of [['א', -20], ['ב', 22]]) A.text(k, g.x, g.y + y, { px: 18, c: '#FFE9A0' }); }
+      for (const p of Object.keys(PASS)) { const g = { x: A.W * PASS[p].x, y: A.H * PASS[p].y }; portal(A, g.x, g.y + 44, Math.min(140, A.H * (PH7 ? 0.25 : 0.3)), D.groups.some((q) => q.p === p)); if (D.waves > 1) for (const [k, y] of [['א', -20], ['ב', 22]]) A.text(k, g.x, g.y + y, { px: 18, c: '#FFE9A0' }); }
       const crowd = (g, x, y, k) => PEOPLE[g.id].forEach((id, j) => man(A, id, k ? 'walk' : 'idle', x + (j - 1) * 30, y + (j === 1 ? 6 : 0), g.id === 'kids' ? 64 : 88, { ph: j * 1.9 + g.id.length, yaw: k ? 0.9 : 0.3 * (j - 1) }));
       const f = A.has('group'); D.groups.forEach((g, i) => { if (f && f.data.g === i) return; const q = GATE[g.gate], o = { x: A.W * q.x + (i === 3 ? 90 : 0), y: A.H * q.y }; if (g.p) { const t = { x: A.W * PASS[g.p].x, y: A.H * PASS[g.p].y + (D.waves > 1 ? (g.w === 1 ? -20 : 20) : 0) }; A.seg(o, t, 'rgba(255,230,150,.7)', 4, [10, 8]); crowd(g, t.x - 74, t.y + 44, 0); } else { A.disc(o.x, o.y + 4, 46, 'rgba(255,240,205,.22)', '#E9C46A', 2); crowd(g, o.x, o.y + 36, 0); } });
       if (f) crowd(D.groups[f.data.g], f.x, f.y + 40, 1);

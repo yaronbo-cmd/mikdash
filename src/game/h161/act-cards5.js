@@ -25,6 +25,7 @@ function drawShelves(A, R, names, fill) { R.forEach((r) => { A.rr(r.x, r.y, r.w,
 const swipeDir = (f) => { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 40) return null; return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'out' : 'in') : (dy < 0 ? 'up' : 'down'); };
 
 /* ───────── נזיר ───────── */
+const NZ_SH = { kivsa: 'כבשה', keves: 'כבש', ayil: 'איל', sal: 'סל', 'ayil*': 'איל' };
 const NZ_IC = { kivsa: '🐑♀', keves: '🐑', ayil: '🐏', sal: '🧺', 'ayil*': '🐏' };
 const NZ_NM = { chatat: 'חטאת', olah: 'עולה', shelamim: 'שלמים', sal: 'סל המצות', back: '↩ לבעלים' };
 export const NAZIR_ACT = stationAct({
@@ -67,7 +68,7 @@ export const NAZIR_ACT = stationAct({
   hint(D) { return { sort: D.wrongSet() ? 'גררו כל אחד למדף שלו (משהו חסר ומשהו עודף?)' : 'גררו כל אחד למדף שלו', confirm: `אשרו נגיעה אחת: ${NZ_NM[D.confNow() && D.confNow()[0]] || ''} — היכן?`, shave: D.zones.long ? 'שלושה מעברים לאורך הקימור: ימין, שמאל, אחור' : 'מעבר אחד ארוך על כל הראש', fire: 'גררו את השער אל תחת הדוד', wave: D.lv === 1 ? 'הניפו: ⟶ מוליך, ⟵ מביא, ⇡ מעלה, ⇣ מוריד' : 'התנופה: ארבע תנועות' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = [];
-    if (D.phase === 'sort') { drawShelves(A, shelves(A, ['chatat', 'olah', 'shelamim', 'sal', 'back']), NZ_NM, Object.fromEntries(D.placed.map((j) => [D.items[j] === 'kivsa' ? 'chatat' : D.items[j] === 'keves' ? 'olah' : D.items[j] === 'sal' ? 'sal' : 'shelamim', NZ_IC[D.items[j]]]))); const f = A.has('item'); trayPos(A, D.items.length).forEach((p, j) => { if (D.placed.includes(j)) return; const q = f && f.data && f.data.j === j ? f : p; A.disc(q.x, q.y, 34, 'rgba(250,245,235,.95)', '#8A6A3A', 3); A.text(NZ_IC[D.items[j]], q.x, q.y, { px: 22, stroke: false }); }); }
+    if (D.phase === 'sort') { drawShelves(A, shelves(A, ['chatat', 'olah', 'shelamim', 'sal', 'back']), NZ_NM, Object.fromEntries(D.placed.map((j) => [D.items[j] === 'kivsa' ? 'chatat' : D.items[j] === 'keves' ? 'olah' : D.items[j] === 'sal' ? 'sal' : 'shelamim', NZ_IC[D.items[j]]]))); const f = A.has('item'); trayPos(A, D.items.length).forEach((p, j) => { if (D.placed.includes(j)) return; const q = f && f.data && f.data.j === j ? f : p; A.disc(q.x, q.y, 34, 'rgba(250,245,235,.95)', '#8A6A3A', 3); const it = D.items[j]; if (!PB) A.text(NZ_IC[it], q.x, q.y, { px: 22, stroke: false }); else { A.text(NZ_IC[it].replace('♀', ''), q.x, q.y - 6, { px: it.startsWith('ayil') ? 30 : it === 'sal' ? 24 : 21, stroke: false }); A.text(NZ_SH[it], q.x, q.y + 20, { px: 13, stroke: false, c: '#3A2A18' }); } }); }   // (one ram's picture stood for the ewe lamb, the lamb and the ram: now by size and by name)
     if (D.phase === 'confirm') { const L = A.left(), R = A.right(); S.bt = [{ ...bigBtn(A, R.x, R.y, '⬆', 'למעלה, על הקרנות'), go: () => D.confirm('up') }, { ...bigBtn(A, L.x, L.y, '⬇', 'למטה'), go: () => D.confirm('down') }, { ...bigBtn(A, A.W / 2, A.H - 100, '🏛', 'בכל העזרה', true, 38), go: () => D.confirm('azara') }]; A.text(`${NZ_NM[D.confNow() && D.confNow()[0]] || ''}`, A.W / 2, 170, { px: 24 }); }
     if (D.phase === 'shave' || D.phase === 'fire') {
       const h = head(A); if (OR) { A.g.fillStyle = 'rgba(20,12,4,.42)'; A.g.fillRect(0, 0, A.W, A.H); headTop(A, h.x, h.y, h.r, D.zones); } else A.disc(h.x, h.y, h.r, 'rgba(232,200,160,.95)', '#8A6A3A', 3);

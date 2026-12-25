@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { rng, smooth } from './util.js';
 import { terrainH, setCityMask } from './world.js';
 import { PLAT } from './mount.js';
+import { batimOn, buildBatim } from './batim.js';   // ── batim ── (the houses: ?batim=0 = buildHouses() below, as before)
 const OR10 = !/[?&]or=0/.test(String(globalThis.location && location.search));   // ── tzevet-10 ── (objects 46, 49)
 
 /* ───────── the plan ───────── */
@@ -627,6 +628,16 @@ function buildHouses(scene, r, tex) {
   return { meshes, lamps, smoke, courtTrees, count: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.length])) };
 }
 
+// ── batim ── (the Upper Market's stalls alone: the same awnings at the same places as in buildHouses())
+function marketStalls(scene, r) {
+  const { x0, x1, z0, z1 } = MARKET, L = [], q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+  const stall = (x, z, ang) => { q.setFromAxisAngle(up, ang); L.push([new THREE.Matrix4().compose(new THREE.Vector3(x, terrainH(x, z) + 3.6, z), q, one), CLOTH[Math.floor(r() * CLOTH.length)]]); };
+  for (let x = x0 + 5; x < x1 - 3; x += 6.5) { stall(x, z0 + 1, 0); stall(x, z1 - 1, Math.PI); }
+  for (let z = z0 + 8; z < z1 - 6; z += 6.5) { stall(x0 + 1, z, Math.PI / 2); stall(x1 - 1, z, -Math.PI / 2); }
+  const m = new THREE.InstancedMesh(archetypes().awning.geo(), new THREE.MeshStandardMaterial({ roughness: 0.93, vertexColors: true }), L.length); L.forEach(([a, c], i) => { m.setMatrixAt(i, a); m.setColorAt(i, c); });
+  m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'city-shuk'; m.computeBoundingSphere(); scene.add(m);
+}
+
 /* ───────── oven smoke (dawn, dusk): one Points draw call; each column's puffs rise, drift, swell and fade in the shader ───────── */
 function buildSmoke(cols) {
   const N = 11, pos = new Float32Array(cols.length * N * 3), seed = new Float32Array(cols.length * N);
@@ -673,7 +684,8 @@ export function buildJerusalem(scene, B, P, opts = {}) {
   buildStreets(B);
   buildXystus(B);
   const olives = buildOlivet(B, r);
-  const H = buildHouses(scene, r, opts.houseTex);
+  const H = batimOn() ? buildBatim(scene, { REGIONS, clearOf, distMount, STEPPED, OPHEL }, { phone: opts.phone }) : buildHouses(scene, r, opts.houseTex);   // ── batim ──
+  if (batimOn()) marketStalls(scene, r);
   { const { x0, x1, z0, z1 } = MARKET, g = (x, z) => terrainH(x, z) + 0.45; B.slab('pave', [[x0, g(x0, z0), z0], [x0, g(x0, z1), z1], [x1, g(x1, z1), z1], [x1, g(x1, z0), z0]], 4); }
   const sm = buildSmoke(H.smoke.slice(0, 48)); scene.add(sm.pts);
   // lamps also along the stepped street (both curbs, every ~22 amot) and at the gates and Herod's towers
@@ -734,3 +746,5 @@ export const BEAUTY = {
   vision: { p: [740, 280, 200], p2: [612, 249, 171], t: [-110, 72, 5], time: 'golden', he: 'חזון הבית — מעל העיר העתיקה', down: { p: [612, 249, 171], t: [-110, 72, 5] }, end: { p: [224, 66, -39], t: [128, 9.5, -84] } },   // (end: the first boulder at 120 amot on the game's own bearing — the hero ≈ 45 px tall on a phone)
   siloamDawn: { p: [-300, -30, 1135], t: [-324, -92, 1330], time: 'dawn', he: 'בריכת השילוח והרחוב המדורג' },
 };
+/** ── batim ── the plan's tests for the houses (src/batim.js, tools/batim-ktovot.mjs) */
+export const CITY_PLAN = { REGIONS, clearOf, distMount, STEPPED, OPHEL };

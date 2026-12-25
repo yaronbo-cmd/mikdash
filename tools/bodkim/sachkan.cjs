@@ -23,6 +23,7 @@ const PORT = +process.argv[2], OUT = process.argv[3]; fs.mkdirSync(OUT, { recurs
       name = String(c.hash).replace(/[^a-z0-9]+/gi, ''); shared = { n: 0, stills: [] }; OUTD(); S = await load(ctx, 'phone', c.hash, DIR, shared, () => {}); await S.sleep(1500); await S.freezeNow('hit').catch(() => null); await run(c.ms || 1500); return shot('open');
     }
     if (!S) throw new Error('open a game first');
+    if (c.do === 'ev' && process.env.SACHKAN_EV) { const v = await S.ev((x) => { try { return JSON.stringify((0, eval)(x)); } catch (e) { return 'ERR ' + e.message; } }, c.x); console.log(v); await run(c.then || 0); return shot('ev'); }   // (the builder's own check of a fix, never a tester's)
     if (c.do === 'tap') { await S.touch('touchStart', [[c.x, c.y]]); await run(80); await S.touchEnd(); await run(c.then == null ? 500 : c.then); return shot('tap'); }
     if (c.do === 'wait') { await run(c.ms || 1000); return shot('wait'); }
     if (c.do === 'hold') { await S.touch('touchStart', [[c.x, c.y]]); await run(c.ms || 800); const p = c.mid ? await shot('mid') : null; await S.touchEnd(); await run(c.then == null ? 400 : c.then); const q = await shot('hold'); return p ? [p, q] : q; }

@@ -87,6 +87,7 @@ export const MAALOT_ACT = {
         if (S.step !== 'align') return null;
         const B = BTN();
         if (f.x < A.W / 2 && Math.hypot(f.x - B.x, f.y - B.y) > B.r + 10) { f.data = { z0: S.cur.z }; return 'align'; }
+        if (f.x < A.W / 2 || Math.hypot(f.x - B.x, f.y - B.y) > B.r + 70) return null;   // ── bodkim ── (a tap on a card, or anywhere at the right, pushed the stone and counted as a miss)
         push(); return 'btn';
       },
       move(f) {
@@ -99,7 +100,7 @@ export const MAALOT_ACT = {
       draw(g, A) {
         if (S.step !== 'align' || !S.cur) return;
         const B = BTN(); A.button(B.x, B.y, B.r, '◀', { label: 'דוחפים' });
-        const C = S.cur, s = C.s, y = base + s.top - 0.5, w = scr([s.face - s.D / 2, y, zc + Wd / 2]), ok = gap() <= TOL;
+        const C = S.cur, s = C.s, y = base + s.top - 0.5, w = scr([s.face - (HERO_K < 1 ? 0 : s.D / 2) + (HERO_K < 1 ? C.x : 0), y, zc + Wd / 2]), ok = gap() <= TOL;   // ── bodkim ── (the line stood at the seat, not at the stone's own corner: a stone right on it was refused)
         A.seg({ x: w.x, y: w.y - 24 }, { x: w.x, y: w.y + 24 }, ok ? '#7CFF8A' : '#FFE27A', 3);
       },
       at() { const s = stepOf(ks[Math.min(1, S.i)]); return { x: s.face, y: base + s.top + 0.5, z: zc }; },

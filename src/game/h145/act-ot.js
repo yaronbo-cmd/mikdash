@@ -147,6 +147,9 @@ export const OT_ACT = {
       }
       for (const L of W.letters) {
         for (const [node, n] of Object.entries(L.pools)) { if (!n) continue; const q = L.G.nodes[node] || L.G.nodes[(node.split(':')[1] && (L.segs.find((s) => s.id === node.split(':')[1]) || {}).a) || 't']; if (!q) continue; g.beginPath(); g.arc(L.x0 + q[0], L.y0 + q[1], 4 + n * 2.5, 0, Math.PI * 2); g.fillStyle = '#A80F14'; g.fill(); }
+        // ── bodkim ── (what is still missing in a letter he began blinks, when no paint runs)
+        if (!L.done && !L.flowing && S.step === 'paint' && L.segs.some((s) => s.wet.some((w) => w))) for (const s of L.segs) for (let c = 0; c < s.n; c++) if (!s.wet[c]) { const a = along(s.pts, c / s.n), b = along(s.pts, (c + 1) / s.n); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineWidth = gw * 0.9; g.strokeStyle = `rgba(255,214,90,${0.45 + 0.4 * Math.sin(S.t * 5)})`; g.stroke(); }
+        if (L.done && L.score < 40) { const a = Math.max(0, 1 - (S.t - (L.shineT || 0)) / 1.2); if (a > 0) { g.fillStyle = `rgba(255,220,120,${0.35 * a})`; g.fillRect(L.x0 - 6, L.y0 - 6, L.w + 12, 132); } }
         if (L.done && L.score === 40) { const a = Math.max(0, 1 - (S.t - (L.shineT || 0)) / 1.2); g.fillStyle = `rgba(255,220,120,${0.12 + 0.3 * a})`; g.fillRect(L.x0 - 6, L.y0 - 6, L.w + 12, 132); }
       }
       if (S.done) { const a = 0.25 + 0.2 * Math.sin(S.t * 4); g.fillStyle = `rgba(255,200,90,${a})`; g.fillRect(-10, -10, W.W + 20, W.H + 20); }

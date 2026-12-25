@@ -110,6 +110,7 @@ export function crew7(A, dt) {
   if (S.chk <= 0) {
     S.chk = 0.4; const vx = at.x - cam.x, vy = at.y - cam.y, vz = at.z - cam.z, L2 = vx * vx + vy * vy + vz * vz || 1;
     for (const g of [...S.men, ...S.walk.map((w) => w.g)]) { const p = g.position, k = ((p.x - cam.x) * vx + (p.y + 1.8 - cam.y) * vy + (p.z - cam.z) * vz) / L2; const d = Math.hypot(cam.x + vx * k - p.x, cam.y + vy * k - p.y - 1.8, cam.z + vz * k - p.z); g.visible = !(k < 0.97 && k > -0.05 && d < 2 + 1.2 * (1 - k)); }
+    for (const q of S.side) if (q.to) { const p = q.g.position, k = ((p.x - cam.x) * vx + (p.y + 1.8 - cam.y) * vy + (p.z - cam.z) * vz) / L2, d = Math.hypot(cam.x + vx * k - p.x, cam.y + vy * k - p.y - 1.8, cam.z + vz * k - p.z); q.g.visible = !(p.distanceTo(cam) < 5 || (k < 0.96 && k > -0.05 && d < 1.5)); }   // ── bodkim ── (the helper's own giant hand lay over the letters)
   }
   for (const w of S.walk) {
     w.s += w.v * dt; let s = w.s % (w.ring ? w.len : w.len * 2); const back = !w.ring && s > w.len; if (back) s = 2 * w.len - s;

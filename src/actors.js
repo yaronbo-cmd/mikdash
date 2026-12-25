@@ -279,6 +279,7 @@ const HOLD = {
 };
 const TNU_PERCH = (() => { try { return !/[?&#]tnufa=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();   // ── ayin ── (#tnufa=0 = old: figures on wall tops drawn) ── /ayin ──
 /** ctx: { scene, camera?, blobs, ground(x, z) } */
+const LENS9 = (() => { try { return !/[?&#]einayim=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();   // ── bodkim ── (?einayim=0: a passer-by may stand before the lens, as before)
 export function createActors(ctx) {
   const { scene, blobs } = ctx;
   let camera = ctx.camera || null;
@@ -512,6 +513,7 @@ export function createActors(ctx) {
       }
       if (!a.keepOff && !a.cast && HOOKS) { for (const k of HOOKS) if (Math.hypot(a.x - k[0], a.z - k[1]) < 5) { a.keepOff = true; break; } }   // ── ayin-b ── (24.12: nobody drawn under a crane's hanging stone; hamon.js publishes the hooks) ── /ayin-b ──
       if (a.fixedY !== undefined && !a.path && Math.abs(a.fixedY - a.y) > 6) a.y = a.fixedY;   // ── bamai-3 ── (a man put up on a scaffold or a wall began on the ground under it; if that ground was out of the picture he was never stepped, and never came up: the empty scaffolds)
+      if (KEEP && LENS9 && !a.keepOff && !a.cast && camera) { const c = camera.position, dx = a.x - c.x, dz = a.z - c.z, dy = a.y + 2 - c.y; if (dx * dx + dz * dz + dy * dy < 30) a.keepOff = true; }   // ── bodkim ── (the four testers 25.12: a worker's back or a giant hand filled the child's picture: nobody but the act's own people stands before the lens)
       let inView = a.vis > 0.001 && !a.gateOff && !a.keepOff;   // ── h128 ── (gateOff: the figures gate keeps a world figure out of an act's picture; it goes on living) ── /h128 ──
       if (inView && camera) {
         const dx = a.x - cx, dy = a.y - cy, dz = a.z - cz;

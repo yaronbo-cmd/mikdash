@@ -49,6 +49,7 @@ export function makeCrew(A, X, o = {}) {
     },
     frame(dt) {
       S.t += dt; if (S.cheerT > 0) S.cheerT -= dt;
+      if (X.camera) for (const F of Object.values(S.men)) { const p = F.root.position, c = X.camera.position; F.root.visible = Math.hypot(p.x - c.x, p.y + 2 - c.y, p.z - c.z) > 2.6; }   // ── bodkim ── (the act's own man steps out of the lens)
       for (const F of Object.values(S.men)) try { F.update(dt); if (F.__tool && --F.__toolN <= 0) { toolIn(F, F.__tool); F.__tool = null; } } catch (e) { /* */ }
       if (TNUOT) for (const F of Object.values(S.men)) try {   // ── tzevet-8 ──
         const J = F.__joy, W = F.__w, p = F.root.position;

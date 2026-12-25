@@ -20,7 +20,8 @@
  *    the line: straight, a nod; else the worst beam aimed again).
  * The world as built is h145/world3.js; while a place is worked here its standing pieces are hidden and the act draws its own. */
 import { swapDmut, GOVA, BAMAI } from '../dmuyot/index.js';   // ── m168d ──
-import { act3d } from '../h139/act3d.js';
+import { act3d, addLabels } from '../h139/act3d.js';
+addLabels({ bent: 'התעקם', step: 'לא בקו' });   // ── bodkim ── (the code's English word stood on the child's screen)
 import { makeCrew } from '../h146/slice2.js';
 import { propMesh } from '../olam/hamon-props.js';
 const TNU3 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
@@ -136,7 +137,14 @@ export const GVUL_ACT = {
     const eyeOf = (row) => [row.start[0] + row.nom[0] * SR.EYE_AHEAD, row.start[1] + row.nom[1] * SR.EYE_AHEAD];
     function eyeShot(row, Mst, sd, dur = 0.9) {
       const e = eyeOf(row); lens(eyeFov()); clothFor(e, Mst, sd);
+      clearLine(e, [Mst.x, Mst.z]);
       X.shot([e[0], gy(e[0], e[1]) + SR.EYE_H, e[1]], [Mst.x, mastY(Mst), Mst.z], dur);
+    }
+    // ── bodkim ── (the corner's second arm: the first arm's beam cart stood on the second eye, the whole picture was brown logs and nobody of the
+    //  four could aim.) A cart that stands on the eye or on the line of sight leaves while he aims.
+    function clearLine(e, m) {
+      const L = Math.hypot(m[0] - e[0], m[1] - e[1]) || 1, u = [(m[0] - e[0]) / L, (m[1] - e[1]) / L];
+      for (const q of Object.values(S.dep || {})) { if (!q.G) continue; const dx = q.x - e[0], dz = q.z - e[1], a = dx * u[0] + dz * u[1], b = Math.abs(dx * u[1] - dz * u[0]); q.G.visible = !(a > -7 && a < L && b < 5.5); }
     }
     /** the screen offset (dp) between a point (the pole's top half) and the cloth, as the eye sees it now */
     function devAt(px, pz, Mst) { const p = A0.scr(px, gy(px, pz) + 2.1, pz), c = A0.scr(Mst.x, mastY(Mst), Mst.z); return p.x - c.x; }
@@ -162,7 +170,7 @@ export const GVUL_ACT = {
       const o = [row.nom[1], -row.nom[0]], s = 1;
       const x = row.start[0] - row.nom[0] * 6 + o[0] * 7 * s, z = row.start[1] - row.nom[1] * 6 + o[1] * 7 * s;
       S.dep = S.dep || {}; const key = Math.round(x) + ':' + Math.round(z);
-      if (!S.dep[key]) { try { const Cg = propMesh('beams'); Cg.G.position.set(x, gy(x, z), z); Cg.G.rotation.y = Math.atan2(row.nom[0], row.nom[1]) + Math.PI / 2; add(Cg.G); } catch (e) { /* */ } S.dep[key] = { x, z }; }
+      if (!S.dep[key]) { let G9 = null; try { const Cg = propMesh('beams'); Cg.G.position.set(x, gy(x, z), z); Cg.G.rotation.y = Math.atan2(row.nom[0], row.nom[1]) + Math.PI / 2; add(Cg.G); G9 = Cg.G; } catch (e) { /* */ } S.dep[key] = { x, z, G: G9 }; }
       return S.dep[key];
     }
     function crewIn() { if (!S.crew) { try { S.crew = makeCrew(A0, X); S.crew.man('c0', 'uman-bniya', 'pull'); S.crew.man('c1', 'naar-avoda', 'pull'); } catch (e) { S.crew = null; } } return S.crew; }
@@ -432,7 +440,7 @@ export const GVUL_ACT = {
     function cornerMast(i) { return ensureMast(S.cn.axes[i].target); }
     function cornerEye(i, after) {
       const e = cornerEyePos(i), Mst = cornerMast(i), sd = sight(S.cn.axes[i].side);
-      S.cn.eye = i; lens(eyeFov()); clothFor(e, Mst, sd);
+      S.cn.eye = i; lens(eyeFov()); clothFor(e, Mst, sd); clearLine(e, [Mst.x, Mst.z]);
       X.shot([e[0], gy(e[0], e[1]) + SR.EYE_H, e[1]], [Mst.x, mastY(Mst), Mst.z], 0.8);
       S.step = 'cwait'; later(1000, () => { S.step = 'caim'; A0.hint = S.cn.locked[i] ? 'הציר הזה נעול. בחרו את העין השנייה' : 'שמאל: הזיזו את אדן הפינה לרוחב עד שהבד נעלם · ימין: הפין של הציר'; if (after) after(); });
     }
@@ -698,8 +706,8 @@ export const GVUL_ACT = {
         const C = S.cur;
         if (f.role === 'aim' && C) { const dx = (f.x - f.x0) / SR.INPUT_RATIO, lim = SR.MAX_DEV_DP / C.B.k; C.B.eT = Math.max(-lim, Math.min(lim, f.data.e0 + (dx / C.B.k) * (C.B.sgn || 1))); }
         if (f.role === 'frame' && C) C.md.frameOff = f.data.o0 + (f.x - f.x0) * 0.6;
-        if (f.role === 'layer' && C) { const ly = C.md.lay[C.layerK]; if (ly) ly.h = f.data.h0 + (f.y - f.y0) * 0.6; }
-        if (f.role === 'hlay' && S.hmd) S.hmd.lay[1].h = f.data.h0 + (f.y - f.y0) * 0.6;
+        if (f.role === 'layer' && C) { const ly = C.md.lay[C.layerK]; if (ly) ly.h = f.data.h0 + (f.y0 - f.y) * 0.6 /* ── bodkim ── the lattice goes with the finger */; }
+        if (f.role === 'hlay' && S.hmd) S.hmd.lay[1].h = f.data.h0 + (f.y0 - f.y) * 0.6 /* ── bodkim ── the lattice goes with the finger */;
         if (f.role === 'caim') {
           const cn = S.cn, i = cn.eye, a = cn.axes[i], c = cn.C.c, e = a.eye, d = Math.hypot(c[0] - e[0], c[1] - e[1]);
           const kk = kAt(c[0] + cn.off[0], c[1] + cn.off[1], a.across), dx = (f.x - f.x0) / SR.INPUT_RATIO, lim = SR.MAX_DEV_DP / kk.k;

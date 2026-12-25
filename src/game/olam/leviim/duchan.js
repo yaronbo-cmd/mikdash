@@ -1,6 +1,6 @@
 /* ── leviim (25.12.2026) ── olam/leviim/duchan.js — THE PLACES where they stand, one table for the whole game.
  *   DUCHAN   the platform of the Levites: over the court of Israel (floor 13.5) a step of one amah and on it three of half an amah (Middot 2:6): the
- *            treads x −9…−8 (14.5), −10…−9 (15), −11…−10 (15.5). Twelve stand on the two upper ones, a man on this and a man on that, their faces to the
+ *            treads x −9…−8 (14.5), −10…−9 (15), −11…−10 (15.5). Twelve stand on the upper one (lower down the edge of the court hides their feet), their faces to the
  *            altar in the west: "no fewer than twelve Levites stand on the duchan" (Arakhin 2:6). One cymbal, Ben Arza's, in the middle (Tamid 7:3).
  *   MAALOT   the fifteen round steps down to the women's court (Middot 2:5): their middle at x 10, step j's tread is 6 + j/2 … 6.5 + j/2 from it, 13.5 − j/2
  *            high; "and the Levites … on the fifteen steps … stand with instruments and say song" (Sukkah 5:4), their faces to the people in the east.
@@ -13,7 +13,7 @@ export const mine = (place, g) => { OWN[place] = g; };
 globalThis.__NEGOFF = (neg) => { for (const k in OWN) if (neg[k] && OWN[k]) { if (inScene(OWN[k])) return true; OWN[k] = null; } return false; };
 /** the Levite who stands i-th: no two brothers side by side */
 export const leviId = (i, k = 0) => DARK[(i * 5 + k * 2 + (i >> 2)) % DARK.length]; void LEVI_IDS;
-export const DU = Object.freeze({ up: [-10.5, 15.5], low: [-9.5, 15], step: 1.8 });
+export const DU = Object.freeze({ up: [-10.62, 15.5], low: [-10.34, 15.5], step: 1.8 });
 /** the world's own twelve (olam/hamon.js): [x, z] of man i */
 export const duchanAt = (i, n = 12) => [i === 5 || i % 2 === 0 ? DU.up[0] : DU.low[0], (i - (n - 1) / 2) * 2];
 export function duchan(A, o = {}) {

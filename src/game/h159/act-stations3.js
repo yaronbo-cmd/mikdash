@@ -356,7 +356,7 @@ export const NISUCH_ACT = stationAct({
     S.k = kohenMesh(A); S.k.position.set(NS3.cups.x + 1.6, TOP, NS3.cups.z + 1); if (OR3) nesech(A, S);
     S.lev = []; if (GOVA1 && TNUOT) S.du9 = duchan(A, { tokim: true }); else for (let i = 0; i < 8; i++) {   // ── leviim ── (twelve on the duchan's steps, and the two trumpets on both sides of the cymbal, Tamid 7:3)
       const k = kohenMesh(A, { robe: '#D8D2C0' }); k.position.set(NS3.duchan.x, FL + 0.8, -12 + i * 3.4); k.rotation.y = -Math.PI / 2; S.lev.push(k); }
-    if (GOVA1 && TNUOT) { const m = S.mem9 = kohenMesh(A, { id: 'kohen-memune' }); m.position.set(-14.4, FL, -7.6); m.rotation.y = Math.PI / 2; m.userData.own7 = true; }   // ── bamai-3 ── (the overseer who gives the signs stands before them)
+    if (GOVA1 && TNUOT) { const m = S.mem9 = kohenMesh(A, { id: 'kohen-memune' }); m.position.set(-14, FL, -6.3); m.rotation.y = Math.PI / 2; m.userData.own7 = true; }   // ── bamai-3 ── (the overseer who gives the signs stands before them)
     S.view = 'pour'; S.taps = [];
   },
   frame(dt, A, D, S, X) {

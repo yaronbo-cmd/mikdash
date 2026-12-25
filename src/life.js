@@ -1,5 +1,6 @@
 // People, priests, Levites, doves, fire and the column of smoke. Also the shared animal herd (animals.js) and blob
 // shadows, and the hook through which the service layer (avodah3d.js) is advanced every frame (addUpdater).
+import { GOVA1 } from './game/dmuyot/gova.js'; import { leviId, DU } from './game/olam/leviim/duchan.js';   // ── leviim ──
 import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { rng } from './util.js';
@@ -111,7 +112,12 @@ export function buildLife(scene, tex) {
   setInterval(() => gC.clear(), 30000);
   const cast = createActors({ scene, ground: (x, z) => floorAt(x, z, 0), max: 8, maxItems: 8, dmutMax: DAY_MAX, tag: 'life' });
   const kindOf = (c, i) => (c === WHITE ? 'kohen' : c === LEVI ? 'levite' : i % 3 === 1 ? 'woman' : 'pilgrim');
-  const people = st.map(([x, y, z, rot, c], i) => { const a = cast.add(kindOf(c, i), x, z, { ground: (X, Z) => floorAt(X, Z, y), yaw: rot, col: c === WHITE || c === LEVI ? undefined : '#' + c.getHexString() }); a.court = inCourts(x, y, z, c); a.visT = a.vis = 0; return a; });
+  // ── leviim ── (forty with empty hands looked every way: twenty on the steps now, their faces to the court of the women, each with his instrument or his voice; on the duchan the
+  // twelve of olam/hamon.js stand in the middle, these go on from them on both sides, "and they may add without end", Arakhin 2:6)
+  let n9 = 0;
+  const levi9 = (a, x, z) => { const up = x > 0, i = n9++; a.dmutId = leviId(i, 3); a.cast = true; if (up) { const j = Math.round((Math.hypot(x - 10, z) - 6.25) * 2), q9 = Math.round((Math.atan2(z, x - 10) + 1.2) / (2.4 / 7)); if ((q9 + (j - 1) / 3) % 2) { a.cleared = true; return; } a.yaw = Math.PI / 2 - 0.3 * Math.atan2(z, x - 10); a.neg = { maalot: true, kind: ['shir', 'kinor', 'nevel', 'shir', 'kinor'][i % 5], song: (t) => (t / 50) % 1 < 0.75 }; }
+    else { if (Math.abs(z) < 13) { a.cleared = true; return; } a.x = DU.up[0]; a.yaw = -Math.PI / 2; a.neg = { duchan: true, kind: i % 3 ? 'shir' : 'kinor', song: (t) => (t / 64) % 1 < 0.8 }; } };
+  const people = st.map(([x, y, z, rot, c], i) => { const a = cast.add(kindOf(c, i), x, z, { ground: (X, Z) => floorAt(X, Z, y), yaw: rot, col: c === WHITE || c === LEVI ? undefined : '#' + c.getHexString() }); a.court = inCourts(x, y, z, c); a.visT = a.vis = 0; if (GOVA1 && c === LEVI) levi9(a, x, z); return a; });
   const showN = (list, n) => list.forEach((a, i) => { a.visT = i < n && !a.cleared ? 1 : 0; });
 
   /* ── walkers ── */

@@ -66,7 +66,7 @@ const G_IC = { kohanim: '👨‍🦲', leviim: '🎶', israel: '🧔', yotzim: '
 // ── tzevet-9 ── the court itself answers him: six of each, standing about at first, and at their call each walks to his own post (they were faces in boxes)
 const KZ7 = { cam: GOVA1 ? { eye: [-20.8, FL + 7.4, 16.5], aim: [-9.8, FL + 1.7, -2.5] } : { eye: [-20.5, FL + 11.5, 25], aim: [-9.5, FL + 1, -3] },
   kohanim: { from: [-17, -7], to: (i) => [-20.4, 13 - i * 2.1, -Math.PI / 2], id: (i) => ['kohen-shura', 'naar-zakan-kehuna', 'kohen-tzair-kehe'][i % 3] },
-  leviim: { from: [-13, -16], to: (i) => (GOVA1 ? [i % 2 ? -9.5 : -10.5, -23 + i * 2.1, -Math.PI / 2] : [-8.6, -23 + i * 2.3, -Math.PI / 2]), id: (i) => (GOVA1 ? leviId(i) : ['levi-meshorer', 'levi-shoer'][i % 2]) },
+  leviim: { from: [-13, -16], to: (i) => (GOVA1 ? [i % 2 ? -10.34 : -10.62, -23 + i * 2.1, -Math.PI / 2] : [-8.6, -23 + i * 2.3, -Math.PI / 2]), id: (i) => (GOVA1 ? leviId(i) : ['levi-meshorer', 'levi-shoer'][i % 2]) },
   israel: { from: [-6, 9], to: (i) => [-3.2 - (i % 2) * 2, 8.4 + i * 1.7, -Math.PI / 2], id: (i) => ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken'][i % 3] },
   yotzim: { from: [-14, 5], to: (i) => [2 + i * 1.8, i % 2 ? 1.1 : -1.1, Math.PI / 2], id: (i) => ['naar-zakan-kehuna', 'kohen-shura'][i % 2] } };
 function feet7(A, x, z) { try { const y = A.ground(x, z); if (Number.isFinite(y) && Math.abs(y - FL) < 7) return y; } catch (e) { /* */ } return FL; }

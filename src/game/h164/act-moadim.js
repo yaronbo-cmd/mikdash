@@ -466,7 +466,9 @@ const YES = (A) => A.H - 50;
 const AM = (A) => Math.min((YES(A) - 150) / 12.6, A.W / 22);
 // ── tzevet-7 ── the willow is stood against the altar that is there: the eye south-east of it, level, so that the altar's own east side (x −23) and the
 // floor by it ARE the wall and the ground of the measure; u = the pixels of an amah at that side
-const AC = { eye: [-17.6, FL + 8.6, 44], aim: [-17.6, FL + 8.6, 14] }, AF = (A) => { const a = A.scr(-23, FL + 1, 14.5), b = A.scr(-23, FL + 11, 14.5); return { wall: a.x, yes: a.y, u: Math.max(6, (a.y - b.y) / 10) }; };
+/* ── middot ── (from (-17.6, 44) the row of the Levites stood ten amot before the lens: heads twice the size of the man at the altar. From farther, a little
+   to the west and higher the row begins far off, and the altar's whole east face, its ramp and its fire are over the man with the willow) */
+const AC = GOVA1 ? { eye: [-23.6, FL + 9.4, 52], aim: [-23.6, FL + 9.4, 14] } : { eye: [-17.6, FL + 8.6, 44], aim: [-17.6, FL + 8.6, 14] }, AF = (A) => { const a = A.scr(-23, FL + 1, 14.5), b = A.scr(-23, FL + 11, 14.5); return { wall: a.x, yes: a.y, u: Math.max(6, (a.y - b.y) / 10) }; };
 function willowPic(A, x0, y0, ang, len, u, o = {}) {   // a long rod with a leafy head; ang from the vertical toward the altar (left)
   const s = o.s == null ? len : o.s, ex = x0 - Math.sin(ang) * s * u, ey = y0 - Math.cos(ang) * s * u;
   const o2 = (len - s) * u, bend = (o.bend || 0) * u, hx = ex - Math.sin(ang) * o2, hy = ey - Math.cos(ang) * o2 + bend;
@@ -557,11 +559,14 @@ export const ARAVOT_ACT = stationAct({
     if (D.phase === 'motza') {
       const rx = A.W * 0.16; A.seg({ x: rx, y: yes }, { x: rx, y: yes - 11 * u }, '#8A6A3A', 8); for (let k = 0; k <= 11; k++) A.seg({ x: rx - 8, y: yes - k * u }, { x: rx + 8, y: yes - k * u }, '#E9C46A', 2);   // (the measuring rod of stage A, notched)
       AR.MOTZA.forEach((L, i) => willowPic(A, A.W * 0.3 + i * A.W * 0.13, yes, 0, L, u));
+      if (GOVA1) for (const q of ['idle', 'walk']) man(A, 'kohen-shura', q, -900, yes, 3.5 * u, { yaw: 0.9, reach: 0 });   // ── middot ── (his pictures are made now, out of sight, so that he is there when the next part opens)
       A.text('🏞 מוצא', A.W - 90, 170, { px: 18 }); return;
     }
     if (D.phase === 'gate') {
       const gx = A.W * (1.3 - D.p * 1.2); A.rr(gx - 10, 170, 20, yes - 170, 4, '#8A7A60'); A.rr(gx - 70, 146, 140, 24, 4, '#9A8A70', '#5A4A30', 2);   // (the gate and its lintel come toward you)
-      A.text('🧒', A.W * 0.3, yes - 20, { px: 46, stroke: false }); const t = A.has('tilt'), tl = t ? clamp((t.y - t.y0) / 140, 0, 1) : D.tilt;
+      const t = A.has('tilt'), tl = t ? clamp((t.y - t.y0) / 140, 0, 1) : D.tilt;
+      if (GOVA1 && man(A, 'kohen-shura', A.has('walk') ? 'walk' : 'idle', A.W * 0.3, yes, 3.5 * u, { yaw: 0.9, reach: 0 })) { willowPic(A, A.W * 0.3 + 0.55 * u, yes - 1.2 * u, -(0.12 + tl * 1.1), D.L, u); return; }   // ── middot ── (he and his willow by one measure: 3.5 amot and eleven)
+      A.text('🧒', A.W * 0.3, yes - 20, { px: 46, stroke: false });
       willowPic(A, A.W * 0.3 + 10, yes - 40, -(0.2 + tl * 1.1), D.L, u * 0.8); return;
     }
     if (F7 && (D.phase === 'hakafa' || D.phase === 'chibut')) { if (D.phase === 'chibut') { const y = A.H / 2 + 40 + 10 * Math.sin(A.t * 4); willowPic(A, A.W * 0.78, y + 70, 0.5, 5, 30, { s: 3.4, bend: 0.4 }); } return; }

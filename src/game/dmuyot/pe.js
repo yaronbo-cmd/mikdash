@@ -18,7 +18,8 @@ export const PE = {
   'kohen-zaken': { m: [0.0015, 0.6915, 0.1257], w: 0.03, c: -0.001, chin: 0.16, eyes: [[-0.041, 0.779, 0.1], [0.04, 0.779, 0.1]], skin: [185, 130, 95] },
   'kohen-tzair-kehe': { m: [0, 0.769, 0.112], w: 0.037, c: 0.002, chin: 0.065 },
 };
-export const peOf = (id) => (GOVA1 && PE[id]) || null;
+export const peKey = (id) => (PE[id] ? id : String(id).replace(/-(tchelet|chum|afor)$/, ''));
+export const peOf = (id) => (GOVA1 && PE[peKey(id)]) || null;
 export const PE_VERT_HEAD = 'uniform vec4 uPe; uniform vec4 uPeM; uniform vec4 uPeS;';   // uPeM = the lips' middle and half width; uPeS = [corner, chin, lips' z, 0]
 export const PE_VERT = `
   if (uPe.x + uPe.z > 0.001) {

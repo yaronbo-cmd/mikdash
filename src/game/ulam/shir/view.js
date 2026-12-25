@@ -16,6 +16,7 @@ import { makeJudge, buildChart, buildEndless, extendEndless, lanesFor, laneAt, c
 import { instrument } from '../../olam/tnu-neginah.js';   // ── tzevet-10 ──
 import { OR } from '../../olam/tnu-or.js';
 import { man } from '../../dmuyot/tmuna.js';
+import { GOVA1 } from '../../dmuyot/gova.js'; import { leviId } from '../../olam/leviim/duchan.js';   // ── leviim ──
 import { makeAudio, accompEvents, LOOK } from './audio.js';
 import { GOAL_LINE, SOURCES, TORCHES_SRC, endlessBars, endlessGrade } from './levels.js';
 
@@ -768,7 +769,8 @@ function drawFlames(g, W, H, Lo, T, torches, glow) {
   if (torches) for (let i = 0; i < 8; i++) fl(l + cw * (0.2 + (i * 0.6) / 7), H * 0.32 - 4, 3, i + 9);
   g.restore();
 }
-const LEVI = (g, T, i, x, y, s) => { try { return man({ g, t: T / 1000 }, i % 2 ? 'levi-shoer' : 'levi-meshorer', 'idle', x, y + s * 0.4, s * 4.6, { ph: i * 1.7, reach: 0.9 }); } catch (e) { return false; } };
+const NEG9 = { kinor: 'kinor', nevel: 'nevel', chalil: 'chalil', tziltzal: 'metziltayim' };   // ── leviim ──
+const LEVI = (g, T, i, x, y, s, kli) => { try { if (GOVA1 && kli) return man({ g, t: T / 1000 }, leviId(i), 'neg:' + NEG9[kli], x, y + s * 0.4, s * 4.6, { ph: i * 0.12, yaw: [0.3, -0.25, 0.1][i % 3] }); return man({ g, t: T / 1000 }, i % 2 ? 'levi-shoer' : 'levi-meshorer', 'idle', x, y + s * 0.4, s * 4.6, { ph: i * 1.7, reach: 0.9 }); } catch (e) { return false; } };
 /** the Levites on the steps, with their instruments; they lift them on a long streak */
 function drawLevites(g, W, H, Lo, T, combo) {
   const l = Lo.x[1] + Lo.w + 10, r = Lo.x[2] - 10, cw = r - l, base = Lo.yHit + 6, lift = combo >= 25 ? 4 + 2 * Math.sin(T / 120) : 0;
@@ -778,14 +780,14 @@ function drawLevites(g, W, H, Lo, T, combo) {
     for (let i = 0; i < 12 && ok; i++) {
       const back = i < 6, k = i % 6, st = back ? 7 : 3, half = cw * (0.98 - st * 0.036) / 2 * 0.8, u = (k + (back ? 0.5 : 0.32)) / 6 * 2 - 1 + ((i * 37) % 11 - 5) * 0.008, x = W / 2 + u * half, y = y0 - (st + 1) * up + Math.sqrt(1 - u * u * 0.6) * 9;
       g.fillStyle = 'rgba(30,18,10,0.35)'; g.beginPath(); g.ellipse(x, y + s * 0.2, s * 1.1, s * 0.28, 0, 0, TAU); g.fill();
-      ok = LEVI(g, T, i, x, y, s); if (!ok) break;
+      ok = LEVI(g, T, i, x, y, s, play[i]); if (!ok) break; if (GOVA1) continue;
       const lf = lift ? lift * (1 + 0.5 * Math.sin(T / 140 + i * 1.9)) : 1.2 * Math.sin(T / (330 + i * 23) + i); g.save(); g.translate(x + s * 0.35, y - s * 2.3 - lf); if (play[i] === 'chalil') g.rotate(1.4); drawInstrument(g, play[i], s * 0.95); g.restore();
     }
     if (ok) return;
   }
   for (let i = 0; i < 5; i++) {
     const x = l + cw * (0.18 + i * 0.16), y = base - (i % 2) * 10 - 20, s = Math.min(14, cw * 0.05);
-    if (OR && LEVI(g, T, i, x, y, s)) { g.save(); g.translate(x + s * 0.35, y - s * 2.3 - lift); if (ids[i] === 'chalil') g.rotate(1.4); drawInstrument(g, ids[i], s * 0.95); g.restore(); continue; }   // ── tzevet-10 ── (Levites of flesh and blood)
+    if (OR && LEVI(g, T, i, x, y, s, ids[i])) { if (GOVA1) continue; g.save(); g.translate(x + s * 0.35, y - s * 2.3 - lift); if (ids[i] === 'chalil') g.rotate(1.4); drawInstrument(g, ids[i], s * 0.95); g.restore(); continue; }   // ── tzevet-10 ── (Levites of flesh and blood)
     g.fillStyle = '#F4EEDC'; g.beginPath(); g.moveTo(x - s * 0.9, y); g.lineTo(x + s * 0.9, y); g.lineTo(x + s * 0.5, y - s * 2.6); g.lineTo(x - s * 0.5, y - s * 2.6); g.closePath(); g.fill();
     g.fillStyle = '#E2B48A'; g.beginPath(); g.arc(x, y - s * 3.1, s * 0.55, 0, TAU); g.fill();
     g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(x, y - s * 3.35, s * 0.5, Math.PI, 0); g.fill();

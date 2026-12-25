@@ -12,6 +12,15 @@ import { createDmut, idFor, GOVA, reachArms, BAMAI } from './index.js';
 import { gripTool } from './yad.js';   // ── tzevet-7 ──
 import { TNUOT } from './tnuot.js';
 import { giborA } from './gibor.js';   // ── m168h ──
+import { GOVA1 } from './gova.js'; import { nagan, now9 } from '../olam/leviim/nagan.js';   // ── leviim ──
+const NEG = { kinor: 'kinor', nevel: 'nevel', cymbals: 'metziltayim', halil: 'chalil', trumpet: 'chatzotzra' };   // ── leviim ── (what the old body held in a stick of a hand, a man of ours now plays: a.item, or a.neg = { kind, auto, song })
+function negOf(F, a) {
+  const k = GOVA1 && F.loaded ? ((a.neg && a.neg.kind) || NEG[a.item]) : null; if (F.neg && F.negK !== k) { F.neg.stop(); F.neg = null; }
+  if (!k) return null; if (!F.neg) { F.negG = { userData: { dmutF: F } }; F.neg = nagan(F.negG, k, { seed: a.dmutSeed || 1, auto: a.neg && a.neg.auto, act: null }); F.negK = k; if (!F.neg) return null; }
+  const S = F.neg, n = a.neg || {}; S.auto = n.auto || null;
+  if (k === 'chatzotzra') { if (!S.auto) { const b = a.blast; S.ready = !!(a.playing || n.ready); S.on = !!a.playing && !(b && b.stacc && (now9() / 0.2) % 1 > 0.66); S.short = !!(b && b.stacc); } } else S.song = n.song ? n.song(now9()) : a.playing !== false && (a.playing || !a.item);
+  return S;
+}
 
 const TNU_D = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), SP = new THREE.Sphere();
@@ -64,7 +73,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
     F = i >= 0 ? free.splice(i, 1)[0] : createDmut(id, { scene, visible: false, crew: true });
     pool.set(a, F); return F;
   }
-  function release(a) { const F = pool.get(a); if (!F) return; pool.delete(a); F.root.visible = false; F.follow(null); if (free.length < CROWD.POOL) free.push(F); else F.destroy(); }
+  function release(a) { const F = pool.get(a); if (!F) return; if (F.neg) { F.neg.stop(); F.neg = null; F.holdNow(null, 1); a.item7 = false; } pool.delete(a); F.root.visible = false; F.follow(null); if (free.length < CROWD.POOL) free.push(F); else F.destroy(); }
   /** the act a person's state shows */
   function actOf(a) {
     if (TNUOT) {   // ── tzevet-7 ── (agent 3: the act comes from what he IS doing, and it stays while he does it; T3-01 … T3-06)
@@ -131,7 +140,8 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
             a.item7 = TNUOT && !a.dmutTool && !!TOOL_OF[a.item]; gripTool(F, a.dmutTool || (a.item7 && TOOL_OF[a.item]) || null);   // ── tzevet-7 ── (yad.js: the handle in a closed fist)
           } catch (e) { /* (the swing alone) */ }
         }
-        F.update(dt);
+        const neg = negOf(F, a);   // ── leviim ──
+        F.update(dt); if (neg) { a.item7 = true; a.hand7 = null; const r = F.negG.userData.dmutReach; F.holdNow(r ? r() : null, dt); continue; }
         // ── tzevet-7 ── (D2-02) what he holds is drawn from HIS hand, not from the hand of the old body that is no longer seen; both his
         //  hands reach the thing that takes two (actors.js drawItem)
         if (TNUOT && F.loaded) {

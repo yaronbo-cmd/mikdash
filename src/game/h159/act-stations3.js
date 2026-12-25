@@ -17,6 +17,7 @@ import { mizrakPic } from '../olam/tnu-pic.js';   // ── bamai-2 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { DAMCAM, NITCAM, HAACAM, CHAVCAM, damMen, nituachMen, haalaaMen, chavitinMen, nitX } from './yad159.js';   // ── bamai-2 ──
 import { kliMesh } from '../dmuyot/kelim.js'; import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
+import { duchan } from '../olam/leviim/duchan.js';   // ── leviim ──
 import { tableMesh, linenScreen, bowlMesh, mound, panMesh, stoneMesh, lumps, coalLook, flameMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { slab, channel, basin, spout, drain, edge } from '../olam/tnu-tzinor.js'; import { OR as OR10 } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { PB } from '../world/grid.js';   // ── tzevet-4 ──
@@ -343,7 +344,7 @@ function nesech(A, S) {
   S.ns = (D, dt) => { const f = A.has('tilt'), w = D.phase === 'pour' && f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0; k += (w - k) * Math.min(1, dt * 7); jug.position.copy(K.position).addScaledVector(d, 0.74 + 0.1 * k); jug.position.y = TOP + 1.72 + (GOVA1 ? -0.5 : 0.1) * k; jug.quaternion.setFromAxisAngle(ax, 0.1 + 1.45 * k);
     const u = Math.min(1, D.fill || 0), on = k > 0.3 && D.phase === 'pour'; lvl.visible = u > 0.03; lvl.scale.setScalar(0.1 + 0.12 * u); lvl.position.set(C.x, TOP + 0.3 + 0.34 * u, C.z); run.visible = on; if (on) { const y1 = GOVA1 ? jug.position.y + 0.02 : TOP + 1.62, y0 = TOP + 0.34 + 0.3 * u; run.scale.set(0.7 + k, y1 - y0, 0.7 + k); run.position.set(C.x - d.x * 0.04, (y1 + y0) / 2, C.z - d.z * 0.04); } };
 }
-const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 26.2, 9.7] }, song: { eye: [-21.8, 21.9, 10.6], aim: [-11.8, 18.9, 0.4] } };   // ── bamai-2 ──
+const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 26.2, 9.7] }, song: { eye: [-19.6, 19.1, 7.4], aim: [-10.4, 17.7, -1.2] } };   // ── bamai-2 ──
 export const NISUCH_ACT = stationAct({
   k: 'nisuch', walk: 'הניסוך והשיר · הספלים בקרן מערבית־דרומית, הלויים על הדוכן',
   stand: { x: NS3.cups.x + 4, z: NS3.cups.z + 6 }, quiet: { x0: -60, x1: 0, z0: -30, z1: 30 },
@@ -353,8 +354,9 @@ export const NISUCH_ACT = stationAct({
   build(A, D, S) {
     S.cup = A.cyl(0.35, 0.5, A.mat('#C8C8D0', { metalness: 0.7 }), A.G, 12); S.cup.position.set(NS3.cups.x, TOP + 0.3, NS3.cups.z);
     S.k = kohenMesh(A); S.k.position.set(NS3.cups.x + 1.6, TOP, NS3.cups.z + 1); if (OR3) nesech(A, S);
-    S.lev = []; for (let i = 0; i < 8; i++) { const k = kohenMesh(A, { robe: '#D8D2C0' }); k.position.set(NS3.duchan.x, FL + 0.8, -12 + i * 3.4); k.rotation.y = -Math.PI / 2; S.lev.push(k); }
-    if (GOVA1 && TNUOT) { const m = S.mem9 = kohenMesh(A, { id: 'kohen-memune' }); m.position.set(NS3.duchan.x - 4.2, FL, 2.6); m.rotation.y = Math.PI / 2; m.userData.own7 = true; }   // ── bamai-3 ── (the overseer who gives the signs stands before them)
+    S.lev = []; if (GOVA1 && TNUOT) S.du9 = duchan(A, { tokim: true }); else for (let i = 0; i < 8; i++) {   // ── leviim ── (twelve on the duchan's steps, and the two trumpets on both sides of the cymbal, Tamid 7:3)
+      const k = kohenMesh(A, { robe: '#D8D2C0' }); k.position.set(NS3.duchan.x, FL + 0.8, -12 + i * 3.4); k.rotation.y = -Math.PI / 2; S.lev.push(k); }
+    if (GOVA1 && TNUOT) { const m = S.mem9 = kohenMesh(A, { id: 'kohen-memune' }); m.position.set(-14.4, FL, -7.6); m.rotation.y = Math.PI / 2; m.userData.own7 = true; }   // ── bamai-3 ── (the overseer who gives the signs stands before them)
     S.view = 'pour'; S.taps = [];
   },
   frame(dt, A, D, S, X) {
@@ -366,6 +368,7 @@ export const NISUCH_ACT = stationAct({
     if (D.phase === 'call') { S.callT = (S.callT || 0) + dt; if (S.callT > 0.7 * D.seq().length + 0.6) { S.callT = 0; D.showDone(); } }
     // the three taps = terua: counted over 0.8 s
     if (S.taps.length && A.t - S.taps[0] > 0.8) { const n = S.taps.length; S.taps = []; if (n >= 3) D.sign('R'); }
+    if (S.du9) { const b = S.bl9; if (b && (b.t -= dt) <= 0) S.bl9 = null; S.du9.sing(D.phase === 'song' && D.state === 'sing'); S.du9.blow(b && (!b.s || (b.t / 0.22) % 1 > 0.36), b && b.s, !b && D.phase === 'answer', D.phase !== 'pour'); }   // ── leviim ──
     S.lev.forEach((k, i) => { if (TNUOT) { const on = D.phase === 'song' && D.state === 'sing'; k.userData.own7 = true; k.position.y = FL + 0.8; k.rotation.z = on ? 0.045 * Math.sin(A.t * (1.8 + 0.13 * (i % 5)) + i * 1.7) : 0; return; } k.position.y = FL + 0.8 + (D.phase === 'song' && D.state === 'sing' ? 0.1 * Math.sin(A.t * 6 + i) : 0); });
   },
   claim(f, A, D, S) {
@@ -385,9 +388,9 @@ export const NISUCH_ACT = stationAct({
     poured(e, A) { A.snd(e.ok ? 'chime' : 'thud'); },
     overflow(e, A) { A.pop(A.W / 2, 220, 'עלה על גדותיו', '#FFC0A0'); },
     bow(e, A) { A.snd('ui'); A.pop(A.W / 2, 220, 'המנסך שוחה: עכשיו הסודרין!'); },
-    answered(e, A) { A.snd(e.s === 'T' ? 'bell' : e.s === 'R' ? 'xpTick' : 'pop'); },
+    answered(e, A, D, S) { if (e.s !== 'N') S.bl9 = { t: e.s === 'R' ? 1.3 : 1.6, s: e.s === 'R' }; A.snd(e.s === 'T' ? 'bell' : e.s === 'R' ? 'xpTick' : 'pop'); },
     wrong(e, A) { A.pop(A.W / 2, 220, 'לא כך: הממונה מראה שוב', '#FFC0A0'); },
-    tekia(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(-30, FL + 6, 0, 18); } catch (er) { /* */ } },
+    tekia(e, A, D, S, X) { S.bl9 = { t: 2 }; try { X.play('fanfare'); X.sparks(-30, FL + 6, 0, 18); } catch (er) { /* */ } },
     breath(e, A) { A.snd('xpTick'); },
     rest(e, A) { A.snd('bell'); A.buzz(10); },
     nod(e, A) { A.pop(A.W / 2, 220, e.on === 'breath' ? 'זו נשימה: הגל עוד באוויר' : 'באמצע המשפט: החצוצרות שותקות', '#DDE6FF'); },

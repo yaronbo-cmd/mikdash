@@ -4,6 +4,7 @@
 import { BOOK } from '../world/grid.js';
 import { initWorld } from '../h157/world157.js';
 import { OR } from '../olam/tnu-or.js'; import { woodMat, tableMesh } from '../olam/tnu-props.js'; import { kliMesh } from '../dmuyot/kelim.js';   // ── tzevet-10 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { chatzotzra } from '../olam/leviim/kelei-shir.js';   // ── leviim ──
 
 const S6 = BOOK.sB6, FL = S6.floor, LU = S6.luach, PR = S6.par;
 export const W12 = { g: null, key: '', board: null };
@@ -39,7 +40,7 @@ export function sync12(X, M, board) {
   if (key === W12.key) return; W12.key = key;
   while (g.children.length) g.remove(g.children[0]);
   if (board && OR) { const b = dayBoard(T, board.big, board.small); b.position.set(LU.x, LU.y, LU.z); b.lookAt(LU.cam.eye[0], LU.y, LU.cam.eye[2]); b.name = 'h162-luach'; g.add(b); W12.board = b; } else if (board) { const b = new T.Mesh(new T.BoxGeometry(3.2, 1.6, 0.12), [mat(T, '#5A3A1A'), mat(T, '#5A3A1A'), mat(T, '#5A3A1A'), mat(T, '#5A3A1A'), new T.MeshBasicMaterial({ map: boardTex(T, board.big, board.small) }), mat(T, '#5A3A1A')]); b.position.set(LU.x, LU.y + 2.2, LU.z); b.lookAt(LU.cam.eye[0], LU.y + 2.2, LU.cam.eye[2]); b.name = 'h162-luach'; g.add(b); W12.board = b; }
-  if (yom === 'rc' && OR) { const t = tableMesh(T, 1.2, 2.6, 1.5, true); t.position.set(PR.foot.x + 3, FL, PR.foot.z); g.add(t); for (const z of [-0.4, 0.4]) { const q = kliMesh('58-chatzotzra-v3', { h: 0.3 }); q.rotation.y = Math.PI / 2; q.position.set(PR.foot.x + 3, FL + 1.52, PR.foot.z + z); g.add(q); } }   // ── tzevet-10 ── (the two silver trumpets laid ready on a marble table)
+  if (yom === 'rc' && OR) { const t = tableMesh(T, 1.2, 2.6, 1.5, true); t.position.set(PR.foot.x + 3, FL, PR.foot.z); g.add(t); for (const z of [-0.4, 0.4]) { const q = GOVA1 ? chatzotzra() : kliMesh('58-chatzotzra-v3', { h: 0.3 }); q.rotation.y = Math.PI / 2; q.position.set(PR.foot.x + 3, FL + 1.52, PR.foot.z + z); g.add(q); } }   // ── tzevet-10 ── (the two silver trumpets laid ready on a marble table)
   else if (yom === 'rc') for (const dz of [-2.2, 2.2]) { const t = new T.Mesh(new T.CylinderGeometry(0.05, 0.22, 1.6, 8), mat(T, '#D8DCE4', { metalness: 0.6, roughness: 0.3 })); t.rotation.z = Math.PI / 2; t.position.set(PR.foot.x + 3, FL + 1.4, PR.foot.z + dz); t.name = 'h162-trumpet'; g.add(t); }
 }
 export function frame12() { const g = W12.g; if (!g) return; const t = performance.now() / 1000; g.children.forEach((c) => { if (c.name === 'h162-trumpet') c.rotation.x = 0.05 * Math.sin(t * 2); }); }

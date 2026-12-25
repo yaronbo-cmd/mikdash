@@ -28,6 +28,7 @@ import { desert, peakY, warm } from '../olam/tnu-midbar.js';
 import { basketBack, basketFront, rod, leaves, tongueDoor, street, planks } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
 import { bikurimMen, NACHCAM, SALCAM } from './yad164.js';   // ── bamai-3 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
+import { nagan, ish } from '../olam/leviim/nagan.js';   // ── leviim ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
@@ -338,17 +339,27 @@ function horns7(A, D, S) {
     loadKli('59-shofar-v4').then((s) => { if (!s) return; const o = (s.scene || s).clone(true), B = new A.T.Box3().setFromObject(o), z = B.getSize(new A.T.Vector3()), c = B.getCenter(new A.T.Vector3()), w = new A.T.Group(), m = Math.max(z.x, z.y, z.z); o.position.sub(c); w.add(o); w.scale.setScalar(1.25 / m); w.position.copy(at(0.98, m0 + 0.12)); w7 = w; w.rotation.y = y - (z.x >= z.z ? Math.PI / 2 : 0); A.G.add(w); }).catch(() => {});
   });
 }
+// ── leviim ── ("the shofar of Rosh Hashanah is of an ibex, straight … and two trumpets at the sides", RH 3:3; "on the fasts, of rams, bent … and two trumpets in the middle", 3:4): real
+// instruments in the hands of kohanim, at their lips; each breathes in before he blows, and he blows exactly as long as the thumb holds
+function toke9(A, D, S) {
+  const fast = D.mid !== 'shofar', M = fast ? [['kohen-tzair-kehe', 'shofarAyil', -3.1, 'L'], ['kohen-shura', 'chatzotzra', -1.05, 'R'], ['kohen-memune', 'chatzotzra', 1.05, 'R'], ['kohen-zaken', 'shofarAyil', 3.1, 'L']] : [['kohen-shura', 'chatzotzra', -2.1, 'L'], ['kohen-memune', 'shofar', 0, 'R'], ['kohen-tzair-kehe', 'chatzotzra', 2.1, 'L']];
+  S.t9 = M.map(([id, kind, z, h], i) => { const g = ish(A, id, TQ.x + (Math.abs(z) > 0.5 && !fast ? 0.35 : 0), FL, TQ.z + z, Math.PI / 2 + 0.05 * z), q = nagan(g, kind, { seed: 3 + i }); (S.m7 = S.m7 || []).push(g); return { q, h }; });
+  S.f9 = () => { let L = !!(D.L && D.L.t1 == null), R = !!(D.R && D.R.t1 == null), sh = false; if (D.blast() === 'terua' && D.phase === 'blow') { R = D.taps.some((y) => y.t1 == null || A.t - y.t1 < 0.05); sh = true; }
+    let soon = D.phase === 'blow' && !L && !R; if (D.phase === 'listen' && S.demo != null) { const t = S.demo, on = (f, d0) => DEMO.some(([a, d, k]) => f(k) && t >= a - d0 && t < a + d); L = on((k) => k === 'S', 0); R = on((k) => k !== 'S', 0); sh = on((k) => k === 'Y', 0.1); soon = !L && !R && on(() => true, 0.7); }
+    for (const { q, h } of S.t9) if (q) { q.on = h === 'L' ? L : R; q.short = h === 'R' && sh; q.soon = soon; q.ready = D.phase === 'blow' || D.phase === 'listen'; } };
+}
 const mouth7 = (A, S, i) => { const k = S.m7[i]; return A.scr(k.position.x + 2.1 * Math.sin(k.rotation.y), k.position.y + 2.9, k.position.z + 2.1 * Math.cos(k.rotation.y)); };
 export const TEKIOTRH_ACT = stationAct({
   k: 'tekiotrh', walk: 'העזרה · התקיעות',
   stand: { x: TQ.x + 4, z: TQ.z + 3 }, quiet: { x0: TQ.x - 8, x1: TQ.x + 8, z0: TQ.z - 8, z1: TQ.z + 8 },
   model: (lv, n, X) => makeTekiot({ lv, n, taanit: !!feed164(X).taanit }),
   place: () => ({ x: TQ.x, y: (TQ.y || FL) + 3, z: TQ.z }),
-  cam: () => (TNUOT ? { eye: [TQ.x + 8.6, FL + 3.7, TQ.z + 3.4], aim: [TQ.x, FL + 2.7, TQ.z] } : TQ.cam),   // ── tzevet-7 ── (their faces, and the horns at their mouths)
-  build(A, D, S) { S.demo = D.phase === 'listen' ? 0 : null; try { for (let i = -1; i <= 1; i++) { const k = kohenMesh(A); k.position.set(TQ.x, FL, TQ.z + i * (TNUOT ? 2.5 : 1.6)); if (PB) k.rotation.y = Math.PI / 2; if (TNUOT) (S.m7 = S.m7 || []).push(k); } if (TNUOT) horns7(A, D, S); } catch (e) { /* */ } },
+  cam: () => (GOVA1 && TNUOT ? { eye: [TQ.x + 7.4, FL + 3.3, TQ.z + 5.2], aim: [TQ.x + 0.5, FL + 2.0, TQ.z + 0.25] } : TNUOT ? { eye: [TQ.x + 8.6, FL + 3.7, TQ.z + 3.4], aim: [TQ.x, FL + 2.7, TQ.z] } : TQ.cam),   // ── tzevet-7 ── (their faces, and the horns at their mouths)
+  build(A, D, S) { S.demo = D.phase === 'listen' ? 0 : null; if (GOVA1 && TNUOT) { toke9(A, D, S); return; } try { for (let i = -1; i <= 1; i++) { const k = kohenMesh(A); k.position.set(TQ.x, FL, TQ.z + i * (TNUOT ? 2.5 : 1.6)); if (PB) k.rotation.y = Math.PI / 2; if (TNUOT) (S.m7 = S.m7 || []).push(k); } if (TNUOT) horns7(A, D, S); } catch (e) { /* */ } },
   claim(f, A, D) { if (D.phase !== 'blow') return null; const hand = f.x < A.W / 2 ? 'L' : 'R'; D.press(hand, A.t); return hand; },
   up(f, A, D) { if (f.role === 'L' || f.role === 'R') { const r = D.release(f.role, A.t); if (r === 'again') A.snd('thud'); } },
   frame(dt, A, D, S) {
+    if (S.f9) S.f9();
     if (D.phase === 'listen' && S.demo != null) { S.demo += dt; if (S.demo > 9.2) { S.demo = null; D.heard(); } }
     if (D.phase === 'blow' && D.R && D.R.t1 == null && Math.floor(A.t * 10) % 3 === 0) A.buzz(4);
   },
@@ -373,7 +384,7 @@ export const TEKIOTRH_ACT = stationAct({
     const cy = A.H / 2 + 10, mid = D.mid, side = D.sides;
     let Lon = !!(D.L && D.L.t1 == null), Ron = !!(D.R && D.R.t1 == null) || (D.blast() === 'terua' && D.taps.some((y) => y.t1 == null));
     if (D.phase === 'listen' && S.demo != null) { const t = S.demo; Lon = DEMO.some(([a, d, k]) => k === 'S' && t >= a && t < a + d); Ron = DEMO.some(([a, d, k]) => k !== 'S' && t >= a && t < a + d); }
-    if (TNUOT && S.m7) { const w = (i) => { const p = mouth7(A, S, i); for (let k = 0; k < 3; k++) { const t = (A.t * 1.6 + k / 3) % 1; A.disc(p.x, p.y, 10 + 46 * t, null, `rgba(255,240,200,${0.7 * (1 - t)})`, 3); } }; if (Lon) { w(0); w(2); } if (Ron) w(1); } else {
+    if (TNUOT && S.m7) { const w = (i) => { const p = mouth7(A, S, i); for (let k = 0; k < 3; k++) { const t = (A.t * 1.6 + k / 3) % 1; A.disc(p.x, p.y, 10 + 46 * t, null, `rgba(255,240,200,${0.7 * (1 - t)})`, 3); } }; if (S.t9) { S.t9.forEach((q, i) => { if (q.h === 'L' ? Lon : Ron) w(i); }); } else { if (Lon) { w(0); w(2); } if (Ron) w(1); } } else {
     if (mid === 'shofar') instr(A, A.W / 2, cy, 'shofar', Ron, 1); else { instr(A, A.W / 2 - 18, cy, 'chatzotzra', Ron, 1); instr(A, A.W / 2 + 18, cy, 'chatzotzra', Ron, 1); }
     if (side === 'chatzotzrot') { instr(A, A.W / 2 - 150, cy, 'chatzotzra', Lon, -1); instr(A, A.W / 2 + 150, cy, 'chatzotzra', Lon, 1); }   // (two trumpets, seen as two)
     else { instr(A, A.W / 2 - 150, cy, 'shofarot', Lon, -1); instr(A, A.W / 2 + 150, cy, 'shofarot', Lon, 1); }

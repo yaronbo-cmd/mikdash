@@ -16,6 +16,7 @@
  * at its start and out at its end. The ground under a path is read once from the world (the market's floor, the street's
  * steps) and kept. ?hamon=0 = the world as before. ── /m168n ── */
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-7 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { duchanAt, leviId } from './leviim/duchan.js'; import { HARKEV } from './leviim/nagan.js';   // ── leviim ──
 import { TZ5 } from './tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
@@ -198,15 +199,18 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     const G = { ax, az, on: false, men: [], stones: [], tick: 0, st: TNUFA ? st : '1', opt: opt || null };
     const WHO = { K: ['kohen', KOHEN_IDS], Lg: ['levite', ['levi-shoer']], Ls: ['levite', ['levi-meshorer']], I: ['pilgrim', null], F: ['pilgrim', null] }[opt && opt.who] || ['worker', CREW_IDS], body = (i) => (opt && opt.who === 'F' && i % 3 !== 1 ? 'woman' : WHO[0]);
     const CB = opt && opt.cast, idOf = (i, d) => (CB ? CB[i % CB.length][0] : d), scOf = (i) => (CB ? CB[i % CB.length][1] : undefined);   // ── tzevet-5 ── (which body stands where: by name)
+    const LV = GOVA1 && opt && opt.who === 'Ls' && men.length && !/overseer/.test(opt.t || '') ? (ax === -12 && men.length === 12 ? 'duchan' : 'chazara') : GOVA1 && opt && opt.who === 'K' && ax === -51 && az === 24 ? 'chalavim' : null;   // ── leviim ── (on the duchan · Levites who tune and rehearse · the two trumpets at the table of the fats)
     men.forEach(([x, z, yaw, act], i) => {
+      if (LV === 'duchan') [x, z] = duchanAt(i);
       const f = act === 'pull' ? -4.2 : 1.5, sx = x + Math.sin(yaw) * f, sz = z + Math.cos(yaw) * f;
       if (opt && opt.only) { /* everything they work on is in opt.o */ }
       else if (act === 'hammer') G.stones.push(stoneAdd(sx, sz, yaw + 0.2 * i, 1.9, 0.95, 1.2, null, 'mason'));
       else if (act === 'dig') G.stones.push(stoneAdd(sx, sz, yaw + 0.7, 1.4, 0.45, 1.4, null, 'dug'));
       if (act === 'pull') (G.pull = G.pull || []).push([x, z, yaw]);   // ── prusa1 ── (the rope: see ropeOf) ── /prusa1 ──
-      const a = person(body(i), x, z, { yaw, id: idOf(i, WHO[1] ? WHO[1][(g * 3 + i) % WHO[1].length] : undefined), scale: scOf(i), item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
+      const a = person(body(i), x, z, { yaw, id: LV === 'chalavim' ? ['kohen-shura', 'kohen-tzair-kehe'][i] : LV ? leviId(i, g) : idOf(i, WHO[1] ? WHO[1][(g * 3 + i) % WHO[1].length] : undefined), scale: scOf(i), item: null }   /* ── prusa1 ── (no old-rig item beside a Meshy body: it was drawn where the old hand would be, a pale ghost; the rope is ropeOf's) */);
       if (act === 'pull') (G.pullA = G.pullA || []).push(a);   // ── ayin ── (the rope follows the man himself: see ropeOf) ── /ayin ──
       if (opt) a.cast = true;   // (every place of the tables is tested by numbers: PERCH leaves him)
+      if (LV) a.neg = LV === 'chalavim' ? { kind: 'chatzotzra', auto: { rest: 24 } } : LV === 'duchan' ? { kind: HARKEV[12][i], duchan: true, song: (t) => (t / 64) % 1 < 0.8 } : { kind: ['nevel', 'kinor', 'metziltayim', 'kinor', 'shir', 'nevel'][i % 6], song: (t) => (t / (11 + i * 2.3) + i * 0.37) % 1 < 0.6 };
       a.dmutAct = TNUOT ? (act === 'unload' ? 'bent' : act) : act === 'dig' || act === 'unload' ? 'push' : act; if (act === 'hammer') a.dmutTool = i % 2 ? '24-makevet-v4' : '23-patish-v4'; else if (TNUOT && act === 'dig') a.dmutTool = OR && opt && opt.o ? toolFor(opt.o) : '26-makosh-v4'; if (act === 'pull') a.team7 = -0.02 * G.pullA.length; a.visT = 0; a.vis = 0; a.s1 = true; G.men.push(a);
       work(a, act === 'pull' ? [{ pose: 'lean' }, { pose: 'lift' }] : act === 'dig' ? [{ pose: 'lift' }, { pose: 'bow' }, { pose: 'carry' }] : [{ pose: 'lift' }, { pose: 'lean' }, { pose: 'lift' }], act === 'hammer' ? 0.9 : 1.6);
     });

@@ -15,7 +15,7 @@ function grain(k, a, b, n = 34) {   // wood: long fibres, a knot or two
   try { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d'); g.fillStyle = a; g.fillRect(0, 0, 128, 256); for (let i = 0; i < n * 3; i++) { const x = (i * 37.7) % 128; g.strokeStyle = b; g.globalAlpha = 0.08 + 0.22 * ((i * 7) % 5) / 5; g.lineWidth = 0.6 + (i % 4) * 0.7; g.beginPath(); for (let y = 0; y <= 256; y += 16) g.lineTo(x + 5 * Math.sin(y / 60 + i * 0.13) + 1.5 * Math.sin(y / 17 + i), y); g.stroke(); } t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; } catch (e) { /* node */ }
   return (M[k] = new THREE.MeshStandardMaterial({ map: t, color: t ? '#ffffff' : a, roughness: 0.5, metalness: 0 }));
 }
-const silver = () => mat('silver', { color: '#E9EDF3', metalness: 0.62, roughness: 0.24, emissive: '#7C8590', emissiveIntensity: 0.34, side: THREE.DoubleSide });
+const silver = () => mat('silver', { color: '#D3D3D1', metalness: 0.72, roughness: 0.27, emissive: '#6E6C68', emissiveIntensity: 0.22, side: THREE.DoubleSide });
 const gold = () => mat('gold', { color: '#F0BE4E', metalness: 0.62, roughness: 0.28, emissive: '#6A4408', emissiveIntensity: 0.4 });
 const bronze = () => mat('bronze', { color: '#D9A14C', metalness: 0.6, roughness: 0.3, emissive: '#5A3608', emissiveIntensity: 0.38, side: THREE.DoubleSide });
 const leather = () => mat('leather', { color: '#6B3F22', roughness: 0.85 }), gut = () => mat('gut', { color: '#FFF1CC', roughness: 0.45, emissive: '#8A7A50', emissiveIntensity: 0.35 });

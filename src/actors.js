@@ -503,6 +503,7 @@ export function createActors(ctx) {
       }
       a.keepOff = !!KEEP && (a.variant === 'pilgrim' || a.variant === 'woman') && !a.gang && !a.cast && a.x > KEEP[0] && a.x < KEEP[2] && a.z > KEEP[1] && a.z < KEEP[3];   // ── bitul 0–2 ── (a passer-by is not drawn inside a running act's ground, 70 amot round it: the physics eye saw a pilgrim standing in the giant's landing) ── /bitul ──
       if (ONLY !== null && older(a)) a.keepOff = true;
+      if (a.neg && globalThis.__NEGOFF && globalThis.__NEGOFF(a.neg)) a.keepOff = true;   // ── leviim ── (an act's own Levites stand on that platform now)
       if (PERCH && !a.keepOff && !a.cast && !a.gang && a.fixedY === undefined && !a.path) {   // ── ayin ── (the physics eye 24.12: workers standing on the tops of high walls, a
         //  ledge no one could climb to: a world figure whose floor stands 5+ amot above the floor 6 amot round it is not drawn; read again when he moves) ── /ayin ──
         const kx = Math.round(a.x), kz = Math.round(a.z);

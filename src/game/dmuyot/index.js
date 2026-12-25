@@ -67,6 +67,8 @@ export const DMUT = Object.freeze({
   // ── yaron 25.12.2026 ("מאשר") ── eight new people. Their files carry only the walk and the run; every other act comes from the figure named in `acts`
   // (the same skeleton; lend() below), and the young builder goes about in three more colours of tunic
   'levi-tzair': { he: 'לוי צעיר', role: 'levi', acts: 'levi-meshorer' }, 'kohen-zaken': { he: 'כהן זקן', role: 'kohen', acts: 'levi-meshorer' },
+  // ── leviim ── (their dress is not described: undyed and faintly dyed wool, so that twelve in a row are twelve men)
+  'levi-tzair-tchelet': { he: 'לוי צעיר, כותונת תכלכלה', role: 'levi', acts: 'levi-meshorer', file: 'levi-tzair', tint: 'lTchelet' }, 'levi-meshorer-chum': { he: 'לוי משורר, כותונת חומה בהירה', role: 'levi', file: 'levi-meshorer', tint: 'lChum' }, 'levi-shoer-afor': { he: 'לוי, כותונת אפרפרה', role: 'levi', file: 'levi-shoer', tint: 'lAfor' },
   'banai-zaken': { he: 'רב־בנאים זקן', role: 'uman', acts: 'levi-meshorer' }, 'banai-tzair': { he: 'בנאי צעיר', role: 'avoda', acts: 'levi-meshorer' },
   'banai-tzair-kachol': { he: 'בנאי צעיר, כותונת כחולה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bKachol' }, 'banai-tzair-adom': { he: 'בנאי צעיר, כותונת אדמדמה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bAdom' },
   'banai-tzair-yarok': { he: 'בנאי צעיר, כותונת ירקרקה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bYarok' },
@@ -195,7 +197,7 @@ function hash2(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; r
 function vnoise(x, y) { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
   return (hash2(ix, iy) * (1 - u) + hash2(ix + 1, iy) * u) * (1 - v) + (hash2(ix, iy + 1) * (1 - u) + hash2(ix + 1, iy + 1) * u) * v; }
 export function tintPixels(px, W, H, kind) {   // px: RGBA bytes (sRGB) → recoloured in place
-  const CLOTH = { bKachol: [0.42, 0.54, 0.68], bAdom: [0.72, 0.42, 0.33], bYarok: [0.52, 0.58, 0.4] }[kind];   // ── yaron 25.12 ── ("the builder in several colours": only the pale linen takes the dye, not the skin, the belt or the beard)
+  const CLOTH = { bKachol: [0.42, 0.54, 0.68], bAdom: [0.72, 0.42, 0.33], bYarok: [0.52, 0.58, 0.4], lTchelet: [0.7, 0.8, 0.9], lChum: [0.84, 0.69, 0.52], lAfor: [0.76, 0.77, 0.72] }[kind];   // ── yaron 25.12 ── ("the builder in several colours": only the pale linen takes the dye, not the skin, the belt or the beard)
   if (CLOTH) { const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; for (let i = 0; i < W * H * 4; i += 4) { const r = px[i], g = px[i + 1], b = px[i + 2], mx = Math.max(r, g, b), L = mx / 255, sat = mx ? (mx - Math.min(r, g, b)) / mx : 0, w = sm(0.42, 0.6, L) * (1 - sm(0.3, 0.42, sat)); if (w < 0.004) continue; for (let c = 0; c < 3; c++) px[i + c] = Math.round(px[i + c] * (1 - w) + w * 255 * Math.min(1, L * 1.12) * CLOTH[c]); } return px; }
   const T = TINTS[kind]; if (!T) return px;
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

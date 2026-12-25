@@ -9,7 +9,7 @@
  * together (one clock for the syllables and the strokes, a small lateness of each man's own); nothing else does. ?gova=0 = nobody calls this. */
 import * as THREE from 'three';
 import { ambientDmut } from '../../dmuyot/index.js';
-import { PE } from '../../dmuyot/pe.js';
+import { PE, peKey } from '../../dmuyot/pe.js';
 import { GOVA1 } from '../../dmuyot/gova.js';
 import { chatzotzra, shofar, kinor, nevel, metziltayim, chalil, makash } from './kelei-shir.js';
 
@@ -45,7 +45,7 @@ export function nagan(g, kind, o = {}) {
   let C = null; const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), q3 = new THREE.Quaternion(), RQ = new THREE.Quaternion(), RI = new THREE.Matrix4(), m1 = new THREE.Matrix4(), v = V(0, 0, 0), v1 = V(0, 0, 0), v2 = V(0, 0, 0), e1 = new THREE.Euler();
   function cal() {
     if (C) return C; const B = (n) => F.bone(n); let sk = null; F.model.traverse((n) => { if (n.isSkinnedMesh && !sk) sk = n; }); if (!sk || !B('head')) return null;
-    const hi = sk.skeleton.bones.indexOf(B('head')), inv = sk.skeleton.boneInverses[hi], P = PE[F.id] || PE['levi-shoer'];
+    const hi = sk.skeleton.bones.indexOf(B('head')), inv = sk.skeleton.boneInverses[hi], P = PE[peKey(F.id)] || PE['levi-shoer'];
     C = { lips: V(P.m[0], P.m[1], P.m[2] + 0.006).applyMatrix4(sk.bindMatrix).applyMatrix4(inv), headQ: new THREE.Quaternion().setFromRotationMatrix(m1.copy(inv).invert()), hs: F.model.scale.y * 1.9 / 3.5, sk };
     for (const s of ['R', 'L']) { const pre = s === 'R' ? 'mixamorigRightHand' : 'mixamorigLeftHand', mid = B(pre + 'Middle1'), ix = B(pre + 'Index1'), pk = B(pre + 'Pinky1') || B(pre + 'Ring1'); const f = mid ? mid.position.clone().normalize() : V(0, 1, 0), t = ix && pk ? ix.position.clone().sub(pk.position) : V(s === 'R' ? 1 : -1, 0, 0); t.addScaledVector(f, -t.dot(f)).normalize(); const n = t.clone().cross(f); C[s] = { inv: new THREE.Quaternion().setFromRotationMatrix(m1.makeBasis(t, f, n)).invert(), f, p: n.clone().multiplyScalar(s === 'R' ? 1 : -1) }; }
     return C;
@@ -128,7 +128,7 @@ export function nagan(g, kind, o = {}) {
     else if (W === 'time') { const b = vo.beat % 2, d = Math.abs(1 - 2 * cl(vo.f)); Pr.set(ch.x + (-0.3 + 0.1 * (b ? vo.f : 1 - vo.f)) * hs, ch.y + (-0.1 + 0.13 * d * sg) * hs, ch.z + 0.6 * hs); f0.set(0.1, 0.35, 1); p0.set(0.75, -0.6, 0.1); palm('R', Pr, f0, p0, 0); pole('R', -0.8, -1, -0.2); low('L'); guf.fist[0] = 0.35; }
     else { open('R', lift); open('L', lift + 0.02 * sw); }
   }
-  F.guf = guf; const u = g.userData; u.own7 = true; u.dmutAct = o.act || 'idle'; u.dmutReach = () => (live ? R : null); u.nagan = S;
+  F.guf = guf; const u = g.userData; u.own7 = true; u.dmutAct = o.act === undefined ? 'idle' : o.act; u.dmutReach = () => (live ? R : null); u.nagan = S;
   S.lipsAt = (out) => out.copy(lp).applyMatrix4(root.matrixWorld);
   S.stop = () => { F.guf = null; guf.pre(); for (const q of [inst, pick, cym && cym.a, cym && cym.b]) if (q && q.parent) q.parent.remove(q); u.dmutReach = null; u.nagan = null; };
   return S;
@@ -136,8 +136,8 @@ export function nagan(g, kind, o = {}) {
 
 /* ── the choir: who stands where, never two brothers side by side ── */
 export const LEVI_IDS = ['levi-tzair', 'levi-meshorer', 'levi-tzair', 'levi-shoer'];
-/** "no fewer than two nevalim and no more than six … no fewer than nine kinorot … and the cymbal alone" (Arakhin 2:3, 2:5); twelve on the duchan, "nine
- *  kinorot, two nevalim, one cymbal" (2:6). Fewer men than twelve: the same order, thinned */
+/** "no fewer than two nevalim and no more than six … no fewer than nine kinorot … and the cymbal alone" (Arakhin 2:3, 2:5); no fewer than twelve on the duchan
+ *  (2:6), which are nine kinorot, two nevalim and one cymbal. Fewer men than twelve: the same order, thinned */
 export const HARKEV = { 12: ['kinor', 'nevel', 'kinor', 'kinor', 'kinor', 'metziltayim', 'kinor', 'kinor', 'kinor', 'nevel', 'kinor', 'kinor'], 8: ['kinor', 'nevel', 'kinor', 'shir', 'metziltayim', 'kinor', 'nevel', 'kinor'] };
 /** a new man of ours in the scene: man(A, id, x, y, z, yaw) → g */
 export function ish(A, id, x, y, z, yaw, h = 3.5) { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw; g.userData.freeY = true; g.userData.own7 = true; g.userData.dmutAct = 'idle'; (A.G || A).add(g); g.userData.dmutF = ambientDmut(g, id, h); g.userData.dmut = id; return g; }

@@ -6,6 +6,7 @@
  * A man never stands between the child's eye and the work, never on another man, and never above the floor. ?tnuot=0 = nobody, as before. */
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { burden, blower } from './tnu-masa.js';   // ── tzevet-10 ──
+import { nagan } from './leviim/nagan.js';   // ── leviim ──
 import * as THREE from 'three';
 import { TNUOT } from '../dmuyot/tnuot.js';
 import { ambientDmut, dmutOn } from '../dmuyot/index.js';
@@ -28,7 +29,7 @@ const _a = new THREE.Vector3();
 
 function add(A, id, x, y, z, yaw, act) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw || 0; g.userData.dmutAct = act; g.userData.freeY = true; A.G.add(g);
-  ambientDmut(g, id, 3.5 * (SMALL[id] || 1)); return g;
+  g.userData.dmutF = ambientDmut(g, id, 3.5 * (SMALL[id] || 1)); return g;
 }
 function floorAt(A, x, z, y0) { if (y0 != null && !open(x, z)) return y0; try { const y = A.ground(x, z); return Number.isFinite(y) ? y : y0; } catch (e) { return y0; } }
 
@@ -62,10 +63,11 @@ export function crewOf(A, m) {
     for (const [x, z, yaw, w, act] of C.m) {
       if (own.some((p) => Math.hypot(p.x - x, p.z - z) < 1.3)) continue;
       const y = floorAt(A, x, z, y0); if (y == null) continue;
-      const g = add(A, id(w), x, y, z, yaw, DO[GOVA1 && !CAST9[m.k] && act === 'bent work' ? (n % 2 ? 'talk' : 'stand') : act] || null), nn = S.men.push(g);
+      const g = add(A, act === 'blow' && GOVA1 ? ['kohen-shura', 'kohen-tzair-kehe', 'kohen-memune'][n++ % 3] : id(w), x, y, z, yaw, DO[GOVA1 && !CAST9[m.k] && act === 'bent work' ? (n % 2 ? 'talk' : 'stand') : act] || null), nn = S.men.push(g);
       // ── tzevet-10 ── (what is in their hands: olam/tnu-masa.js)
       if (act === 'carry' && m.k !== 'evarim') { const q = burden(m.k, nn); if (q) { q.position.set(0, 1.95, 0.62); g.add(q); under(g, m.k); } if (GOVA1) haul(A, S, g, q, x, z, yaw || 0, y, nn); }
-      if (act === 'blow') { const q = blower(A, g, nn); if (q) (S.tick || (S.tick = [])).push(q); }
+      if (act === 'blow' && GOVA1 && g.userData.dmutF) { const q = nagan(g, 'chatzotzra', { seed: nn, auto: { rest: m.k === 'hakhel' ? 40 : 8 } }); if (q) (S.tick || (S.tick = [])).push(() => { if (!A.tekia9) return; q.auto = null; const e = A.tekia9(); q.on = !!e.on; q.short = !!e.short; q.soon = !!e.soon; q.ready = e.ready !== false; }); }
+      else if (act === 'blow') { const q = blower(A, g, nn); if (q) (S.tick || (S.tick = [])).push(q); }
     }
     for (const [w, k, road] of C.l || []) {
       const L = [0]; for (let i = 1; i < road.length; i++) L.push(L[i - 1] + Math.hypot(road[i][0] - road[i - 1][0], road[i][1] - road[i - 1][1]));
